@@ -117,7 +117,13 @@ O cookie essencial mantém a sessão e protege formulários. O consentimento opc
 
 Para lançar, defina `CONTROLLER_NAME` e `PRIVACY_CONTACT`, revise a política segundo a operação real e estabeleça os prazos dos backups, registros financeiros, atendimento aos titulares e contratos com operadores. As conversas podem revelar convicções religiosas. Inclua a retenção e a localização dos dados na hospedagem e nos fornecedores nessa revisão.
 
-### Publicar a versão de teste gratuita na Render
+### Domínio de produção e chaveiros NFC
+
+Grave `https://bibliadebolso.com/` como URL da tag. A raiz abre o leitor e sorteia um versículo. O endereço com `www` redireciona para ela. Na Cloudflare, os registros CNAME de `@` e `www` apontam para `bibliadebolso.onrender.com` em modo **DNS only**. A Render emite e renova os certificados HTTPS.
+
+O serviço de produção `bibliadebolso` usa uma instância de 0,5 CPU e 512 MB, com `PUBLIC_BASE_URL=https://bibliadebolso.com`. O cliente Web do Google tem os dois retornos HTTPS, `https://bibliadebolso.com/auth/google/callback` e `https://bibliadebolso.onrender.com/auth/google/callback`. Cada login deve terminar no mesmo domínio em que começou para o navegador enviar o cookie da sessão. Para verificar uma publicação, abra `/saude` no domínio principal e confira se mostra `ok`.
+
+### Publicar uma instalação de teste gratuita na Render
 
 O `render.yaml` cria um serviço Python no plano Free. O acervo bíblico vai no projeto, em `data/biblia.sqlite3`. O banco privado de contas, notas, conversas e cobranças fica no plano Free do Turso. A Render pode desligar o processo após 15 minutos sem visitas. A primeira abertura pelo NFC depois desse intervalo pode levar cerca de um minuto. Os serviços têm cotas de uso e a OpenAI cobra pelo uso da API. [Render Free](https://render.com/docs/free) · [Turso Free](https://turso.tech/pricing).
 

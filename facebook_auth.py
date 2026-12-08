@@ -14,6 +14,7 @@ import requests
 from flask import Blueprint, abort, flash, redirect, request, session, url_for
 
 import accounts
+from core import session_origin
 
 
 bp = Blueprint("facebook_auth", __name__, url_prefix="/auth/facebook")
@@ -40,7 +41,7 @@ def _callback_url():
     # Usar o endereço público configurado impede que um cabeçalho Host recebido
     # de fora mude o destino do código de autorização.
     base = accounts._setting("PUBLIC_BASE_URL").rstrip("/")
-    return base + url_for("facebook_auth.callback")
+    return session_origin(base) + url_for("facebook_auth.callback")
 
 
 def _start(signup):

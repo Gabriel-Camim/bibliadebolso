@@ -7,8 +7,21 @@ import hmac
 import secrets
 import sqlite3
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlsplit
 
-from flask import abort, current_app, g, request, session
+from flask import abort, current_app, g, has_request_context, request, session
+
+
+def session_origin(canonical):
+    """Retorna ao host que possui o cookie ao sair do Google, da Meta ou da Stripe."""
+    if has_request_context():
+        # O proxy da Render termina o TLS. Comparamos o host com sua origem HTTPS
+        # validada na inicialização e devolvemos o valor configurado pelo servidor.
+        # Um host desconhecido ou um cabeçalho encaminhado nunca vira destino.
+        assigned = current_app.config.get("RENDER_SERVICE_ORIGIN")
+        if assigned and request.host.lower() == urlsplit(assigned).netloc:
+            return assigned
+    return canonical
 
 
 def get_db():

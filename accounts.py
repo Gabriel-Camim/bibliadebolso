@@ -21,7 +21,7 @@ from requests.exceptions import RequestException
 from joserfc.errors import JoseError
 import phonenumbers
 
-from core import get_db
+from core import get_db, session_origin
 
 
 bp = Blueprint("accounts", __name__)
@@ -271,7 +271,7 @@ def _access_page(mode):
         "state": state, "next": destination, "policy": POLICY_VERSION if signup else None, "phone": phone,
     }
     public_url = _setting("PUBLIC_BASE_URL").rstrip("/") or "http://localhost:5000"
-    callback = public_url + url_for("accounts.google_callback")
+    callback = session_origin(public_url) + url_for("accounts.google_callback")
     client = current_app.extensions["accounts_google"].google
     try:
         return client.authorize_redirect(callback, state=state)

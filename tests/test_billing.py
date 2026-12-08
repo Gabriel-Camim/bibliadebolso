@@ -260,10 +260,16 @@ class BillingWebhookTest(unittest.TestCase):
             for order_id in ("outro-titular","producao","inexistente"):
                 self.assertEqual(self.client.post("/assinatura/portal",data={"order":order_id}).status_code,404)
             api.assert_not_called()
-            for order_id, customer in (("pedido","cus_antigo"),("atual","cus_novo")):
-                self.assertEqual(self.client.post("/assinatura/portal",data={"order":order_id}).status_code,303)
+            # O retorno do portal usa o mesmo host em que este leitor entrou.
+            app = self.client.application
+            app.config["RENDER_SERVICE_ORIGIN"] = "https://leitor-antigo.onrender.com"
+            for order_id, customer, origin in (("pedido", "cus_antigo", app.config["RENDER_SERVICE_ORIGIN"]),
+                                               ("atual", "cus_novo", app.config["PUBLIC_BASE_URL"])):
+                response = self.client.post("/assinatura/portal", base_url=origin, data={"order":order_id})
+                self.assertEqual(response.status_code,303)
                 self.assertEqual(api.call_args.args[1]["customer"],customer)
                 self.assertEqual(api.call_args.args[1]["configuration"],"bpc_teste")
+                self.assertEqual(api.call_args.args[1]["return_url"], origin + "/conta")
             # No ambiente de produção a seleção se inverte. Um pedido válido
             # do próprio titular em teste não abre uma sessão de produção.
             with patch("billing._live_mode",return_value=True):

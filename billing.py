@@ -34,7 +34,7 @@ from flask import (
 )
 
 from accounts import admin_required, login_required
-from core import get_db
+from core import get_db, session_origin
 
 
 bp = Blueprint("billing", __name__)
@@ -329,7 +329,7 @@ def _live_mode():
 
 def _origin():
     """Usa uma origem configurada pelo dono ao montar os retornos do checkout."""
-    origin = _config("PUBLIC_BASE_URL").rstrip("/")
+    origin = session_origin(_config("PUBLIC_BASE_URL").rstrip("/"))
     parts = urlsplit(origin)
     local = parts.hostname in {"127.0.0.1", "localhost", "::1"}
     if (not parts.hostname or parts.username or parts.password or parts.path or

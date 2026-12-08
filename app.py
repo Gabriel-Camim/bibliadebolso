@@ -60,12 +60,19 @@ def session_key(directory):
     return path.read_text(encoding="ascii").strip()
 
 
-def public_origin(configured, on_render):
-    """Resolve a origem que o Google e a Stripe usarão para voltar ao site."""
+def render_origin(on_render):
+    """Aceita somente o endereço HTTPS que a própria Render atribuiu ao serviço."""
+    assigned = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/").lower()
+    if on_render and re.fullmatch(r"https://[a-z0-9-]+\.onrender\.com", assigned):
+        return assigned
+    return ""
+
+
+def public_origin(configured, assigned):
+    """Define o endereço canônico usado nos links públicos de compartilhamento."""
     local = "http://127.0.0.1:5050"
     chosen = (configured or "").strip().rstrip("/")
-    if on_render:
-        assigned = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    if assigned:
         host = (urlsplit(chosen).hostname or "").rstrip(".")
         try:
             loopback = ip_address(host).is_loopback
@@ -75,8 +82,7 @@ def public_origin(configured, on_render):
         # Só a substituímos pela origem HTTPS gerada pela plataforma. Depois
         # de ativar o domínio próprio, a configuração dele terá precedência.
         if not chosen or loopback:
-            if re.fullmatch(r"https://[a-z0-9-]+\.onrender\.com", assigned, re.IGNORECASE):
-                return assigned
+            return assigned
     return chosen or local
 
 
@@ -117,7 +123,8 @@ def create_app(config=None):
     # A Render informa a URL HTTPS do serviço antes mesmo de configurar o domínio.
     # A mesma origem precisa ser usada pelo cookie e pelos retornos dos provedores.
     on_render = os.getenv("RENDER") == "true"
-    public_url = public_origin(options.get("PUBLIC_BASE_URL") or os.getenv("PUBLIC_BASE_URL"), on_render)
+    assigned = render_origin(on_render)
+    public_url = public_origin(options.get("PUBLIC_BASE_URL") or os.getenv("PUBLIC_BASE_URL"), assigned)
     # O disco da Render gratuita é temporário. Exigimos o banco remoto nesse
     # ambiente para que uma falha de configuração não crie contas descartáveis.
     backend = options.get("DATABASE_BACKEND") or os.getenv("DATABASE_BACKEND")
@@ -143,7 +150,7 @@ def create_app(config=None):
         SECRET_KEY=secret, DATABASE_BACKEND=backend, DATABASE=str(private / "site.sqlite3"),
         TURSO_DATABASE_URL=os.getenv("TURSO_DATABASE_URL", ""),
         TURSO_AUTH_TOKEN=os.getenv("TURSO_AUTH_TOKEN", ""),
-        PUBLIC_BASE_URL=public_url, SESSION_COOKIE_HTTPONLY=True,
+        PUBLIC_BASE_URL=public_url, RENDER_SERVICE_ORIGIN=assigned, SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=urlsplit(public_url).scheme == "https",
         SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
