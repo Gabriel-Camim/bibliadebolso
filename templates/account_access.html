@@ -5,12 +5,15 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="next" value="{{ next_url }}">
 {%- endmacro %}
+{% set fields = signup_values|default({}) %}
+{% set errors = signup_errors|default({}) %}
 {% macro policies() -%}
-  <label class="account-check"><input type="checkbox" name="accept_policies" value="yes" required>
+  <label class="account-check"><input type="checkbox" name="accept_policies" value="yes" {% if fields.get('accept_policies') %}checked{% endif %} {% if errors.get('accept_policies') %}aria-invalid="true" aria-describedby="policies-error"{% endif %} required>
     <span>Li e aceito os <a href="/termos" target="_blank" rel="noopener">termos de uso</a> e a <a href="/privacidade" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+  {% if errors.get('accept_policies') %}<small class="account-error" id="policies-error">{{ errors.accept_policies }}</small>{% endif %}
 {%- endmacro %}
 {% block content %}
-{% set selected = request.args.get('metodo') if signup else none %}
+{% set selected = request.args.get('metodo') if signup and request.endpoint != 'password_auth.signup' else none %}
 <section class="access-spread">
   <div class="access-art" aria-hidden="true">
     <img src="{{ url_for('static',filename='personagens/jesus-le.png') }}" class="access-guide" alt="">
@@ -30,16 +33,27 @@
       <p>{{ 'Guarde suas passagens, anotações e estudos em um só lugar.' if signup else 'Use a mesma forma de acesso do cadastro para reencontrar suas passagens e conversas.' }}</p>
       <form method="post" class="account-form" action="{{ url_for('password_auth.signup' if signup else 'password_auth.login') }}">
         {{ hidden_fields() }}
+        {% if errors %}
+        <div class="account-error-box" role="alert" tabindex="-1" autofocus>
+          <strong>{{ errors.get('conflict') or errors.get('database') or errors.get('wait') or 'Confira os campos indicados abaixo.' }}</strong>
+          {% if errors.get('conflict') %}<p>Se a conta for sua, <a href="{{ url_for('accounts.login',next=next_url) }}">entre com seu e-mail</a> ou <a href="{{ url_for('password_auth.forgot') }}">recupere a senha</a>. Para criar outra conta, use um nome e um e-mail disponíveis.</p>
+          {% elif errors.get('database') %}<p><a href="{{ url_for('accounts.login',next=next_url) }}">Tentar entrar</a></p>{% endif %}
+          <p>Digite a senha novamente ao reenviar o formulário.</p>
+        </div>
+        {% endif %}
         {% if signup %}
-          <label>Nome de usuário<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" required aria-describedby="username-hint"></label>
-          <small id="username-hint">De 3 a 32 caracteres. Use letras sem acento, números, ponto, hífen ou sublinhado.</small>
-          <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-          {{ phone_field() }}
+          <label>Nome de usuário<input name="username" value="{{ fields.get('username','') }}" autocomplete="username" spellcheck="false" minlength="3" maxlength="32" pattern="[\p{L}\p{N}][\p{L}\p{M}\p{N} ._\-]{2,31}" title="Use de 3 a 32 caracteres. Comece com uma letra ou número." required aria-describedby="username-hint{% if errors.username %} username-error{% endif %}" {% if errors.username %}aria-invalid="true"{% endif %}></label>
+          <small id="username-hint">Exemplo: João Silva. Também pode usar números, ponto, hífen e sublinhado.</small>
+          {% if errors.username %}<small class="account-error" id="username-error">{{ errors.username }}</small>{% endif %}
+          <label>E-mail<input type="email" name="email" value="{{ fields.get('email','') }}" autocomplete="email" maxlength="254" {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %} required></label>
+          {% if errors.email %}<small class="account-error" id="email-error">{{ errors.email }}</small>{% endif %}
+          {{ phone_field(fields.get('phone',''), errors.get('phone')) }}
         {% else %}
           <label>Nome de usuário ou e-mail<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
         {% endif %}
-        <label>Senha<input type="password" name="password" autocomplete="{{ 'new-password' if signup else 'current-password' }}" {% if signup %}minlength="12" maxlength="128" aria-describedby="password-hint"{% endif %} required></label>
+        <label>Senha<input type="password" name="password" autocomplete="{{ 'new-password' if signup else 'current-password' }}" {% if signup %}minlength="12" maxlength="128" aria-describedby="password-hint{% if errors.password %} password-error{% endif %}"{% endif %} {% if errors.password %}aria-invalid="true"{% endif %} required></label>
         {% if signup %}<small id="password-hint">Use de 12 a 128 caracteres.</small>{% endif %}
+        {% if errors.password %}<small class="account-error" id="password-error">{{ errors.password }}</small>{% endif %}
         {% if signup or request.args.get('aceite') == '1' %}{{ policies() }}{% endif %}
         <button class="button primary" type="submit">{{ 'Criar conta' if signup else 'Entrar' }}</button>
       </form>

@@ -6,6 +6,7 @@ enquanto o cadastro e os aceites ficam no banco da aplicação.
 """
 
 import os
+import unicodedata
 import re
 import secrets
 from functools import wraps
@@ -35,7 +36,10 @@ PHONE_HINT = "Informe um celular com DDD. Para outros países, comece com + e o 
 
 def normalized_mobile(value):
     """Confere o plano de numeração e grava uma forma única, como +5511998765432."""
-    value = (value or "").strip()
+    # Teclados móveis e contatos copiados podem usar espaço inseparável ou
+    # travessão. Esses separadores representam o mesmo telefone digitado à mão.
+    value = unicodedata.normalize("NFKC", value or "").strip().translate(
+        str.maketrans("‐‑‒–—−", "------"))
     # O analisador também entende ramais, letras e texto livre. No cadastro
     # aceitamos apenas um número e os separadores comuns de um campo telefônico.
     if not re.fullmatch(r"\+?[0-9() .-]{7,32}", value):

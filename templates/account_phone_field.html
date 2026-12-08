@@ -1,5 +1,6 @@
-{% macro phone_field(value='') -%}
+{% macro phone_field(value='', error=none) -%}
   <label>Celular com DDD<input name="phone" type="tel" autocomplete="tel" inputmode="tel"
-    maxlength="32" value="{{ value or '' }}" placeholder="(11) 99999-9999" aria-describedby="phone-hint" required></label>
+    maxlength="32" value="{{ value or '' }}" placeholder="(11) 99999-9999" aria-describedby="phone-hint{% if error %} phone-error{% endif %}" {% if error %}aria-invalid="true"{% endif %} required></label>
   <small id="phone-hint">Usado para atendimento da sua conta. Para números de fora do Brasil, inclua + e o código do país.</small>
+  {% if error %}<small class="account-error" id="phone-error">{{ error }}</small>{% endif %}
 {%- endmacro %}

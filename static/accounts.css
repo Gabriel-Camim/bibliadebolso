@@ -79,6 +79,10 @@
 .access-paper .account-form label:not(.account-check),.account-section .account-form label {display:grid;gap:.3rem;font:650 .88rem/1.4 var(--sans)}
 .access-paper .account-check {font-size:.83rem;line-height:1.45}
 .access-paper .account-form small {font-size:.75rem;color:#686555;margin-top:-.58rem}
+.access-paper .account-form .account-error {color:#863719;font-weight:650;margin-top:-.38rem}
+.account-form .account-error-box {border:1px solid #a95d3c;background:#fff3e8;border-radius:.5rem;padding:.8rem 1rem}
+.account-error-box p {margin:.3rem 0 0}
+.account-form input[aria-invalid="true"] {outline:2px solid #a95d3c;outline-offset:1px}
 .access-paper .button {justify-content:center}
 .access-divider {display:flex;align-items:center;gap:.65rem;font-size:.75rem;color:#646751;margin:1rem 0 .65rem}
 .access-divider::after,.access-divider::before {content:"";flex:1;border-top:1px solid #d6cfbc}

@@ -78,7 +78,7 @@ class PasswordAccess(TestCase):
         self.assertEqual(self.client.post("/auth/senha/cadastro", data=self.data).status_code, 400)
         for changes in (dict(accept_policies=""), dict(username="a"), dict(email="inválido"), dict(password="curta"),
                         dict(phone=""), dict(phone="11 3333-4444"), dict(phone="banana")):
-            self.assertEqual(urlsplit(self.signup(**changes).location).path, "/cadastro")
+            self.assertEqual(self.signup(**changes).status_code, 422)
         self.signup()
         self.post("/sair")
         self.signup(username="LEITOR.LOCAL", email="outra@example.test", password="uma senha diferente")
@@ -89,6 +89,47 @@ class PasswordAccess(TestCase):
             self.assertEqual(db.execute("SELECT created FROM account_totals").fetchone()[0], 1)
         with self.client.session_transaction() as s:
             self.assertNotIn("user_id", s)
+
+    def test_mobile_names_copied_phone_and_old_login(self):
+        # Copiar dos contatos pode trazer espaço inseparável e traço Unicode.
+        self.assertEqual(self.signup(username="João da Silva", phone="(11)\u00a098765–4321").location,
+                         "/biblioteca")
+        self.post("/sair")
+        self.assertEqual(self.login(login="JOA\u0303O DA SILVA").location, "/biblioteca")
+        self.post("/sair")
+        self.assertEqual(self.login(login=self.data["email"]).location, "/biblioteca")
+        self.assertEqual(self.signup(username="JOÃO DA SILVA", email="outro@example.test").status_code, 409)
+        with self.app.app_context():
+            db = get_db()
+            self.assertEqual(db.execute("SELECT name FROM users").fetchone()[0], "João da Silva")
+            self.assertEqual(db.execute("SELECT count(*) FROM password_credentials").fetchone()[0], 1)
+
+    def test_signup_shows_field_errors_without_replaying_password(self):
+        response = self.signup(username="Leitor QA", phone="123", password="segredo")
+        html = response.get_data(as_text=True)
+        self.assertEqual(response.status_code, 422)
+        for visible in ("Confira os campos", 'id="phone-error"', 'id="password-error"',
+                        'value="Leitor QA"', 'value="123"', self.data["email"], 'checked', 'autofocus'):
+            self.assertIn(visible, html)
+        self.assertNotIn("segredo", html)
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM password_limits").fetchone()[0], 0)
+        self.assertEqual(self.signup(username="Leitor QA").location, "/biblioteca")
+        self.post("/sair")
+        duplicate = self.signup(username="Leitor QA", email="nova@example.test")
+        self.assertEqual(duplicate.status_code, 409)
+        self.assertIn("recupere a senha", duplicate.get_data(as_text=True))
+        self.assertNotIn(self.password, duplicate.get_data(as_text=True))
+
+    def test_signup_reports_unconfirmed_database_write_without_losing_form(self):
+        import sqlite3
+        # O banco indisponível precisa produzir uma mensagem acionável; falhas
+        # de transporte podem chegar inclusive depois de um commit remoto.
+        with patch("password_auth._consume", side_effect=sqlite3.OperationalError("indisponível")):
+            failed = self.signup(username="Leitora QA")
+        self.assertEqual(failed.status_code, 503)
+        self.assertIn("Tentar entrar", failed.get_data(as_text=True))
+        self.assertIn('value="Leitora QA"', failed.get_data(as_text=True))
 
     def test_legacy_social_profile_is_not_claimed_by_its_email(self):
         with self.app.app_context():

@@ -9,6 +9,7 @@ import os
 import re
 import secrets
 import sqlite3
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from threading import BoundedSemaphore
 from time import time
@@ -18,7 +19,7 @@ from urllib.parse import urlsplit
 import requests
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, session, url_for
 from itsdangerous import BadData, URLSafeTimedSerializer
-from werkzeug.exceptions import TooManyRequests
+from werkzeug.exceptions import ServiceUnavailable, TooManyRequests
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import accounts
@@ -40,7 +41,6 @@ RESET_LIFETIME = 30 * 60
 # para um pico de solicitações não consumir a memória disponível.
 MAIL_POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="recuperacao")
 MAIL_SLOTS = BoundedSemaphore(16)
-USERNAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{2,31}")
 LOCAL_PART = re.compile(r"[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]+")
 DOMAIN_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 
@@ -78,6 +78,19 @@ def _email_key(value):
         return None
     normalized = f"{local.lower()}@{'.'.join(labels)}"
     return normalized if len(normalized) <= 254 else None
+
+
+def _username_key(value):
+    """O leitor pode usar um nome como 'João Silva' e digitar maiúsculas ao entrar."""
+    name = unicodedata.normalize("NFC", value.strip())
+    if not 3 <= len(name) <= 32 or not name[0].isalnum():
+        return None
+    # Uma marca combinante permite acentos escritos como caracteres separados.
+    # O SQLite compara ASCII sem diferença de caixa; casefold cuida do Unicode.
+    if any(not (char.isalnum() or char in " ._-" or unicodedata.category(char).startswith("M"))
+           for char in name[1:]):
+        return None
+    return " ".join(name.split()).casefold()
 
 
 def _bucket(kind, value):
@@ -272,28 +285,33 @@ def reset():
 def signup():
     """Cria usuário, credencial e aceite juntos. Basta o leitor ter uma sessão CSRF."""
     destination = accounts._safe_destination(request.form.get("next"))
-    remaining = _consume(_origin_limits("signup", SIGNUP_BY_ADDRESS))
-    if remaining:
-        return _limited(remaining)
     username = request.form.get("username", "").strip()
+    username_key = _username_key(username)
     email = request.form.get("email", "").strip()
     email_key = _email_key(email)
     phone = accounts.normalized_mobile(request.form.get("phone"))
     password = request.form.get("password", "")
+    errors = {}
+    if not username_key:
+        errors["username"] = "Use de 3 a 32 caracteres, começando com uma letra ou número. Espaços, acentos, ponto, hífen e sublinhado são aceitos."
+    if not email_key:
+        errors["email"] = "Confira o e-mail, por exemplo nome@exemplo.com."
+    if not phone:
+        errors["phone"] = accounts.PHONE_HINT
+    if not 12 <= len(password) <= 128:
+        errors["password"] = "Crie uma senha de 12 a 128 caracteres."
     if request.form.get("accept_policies") != "yes":
-        message = "Leia e aceite os termos e a política de privacidade para criar a conta."
-    elif not USERNAME.fullmatch(username):
-        message = "Use um nome de usuário de 3 a 32 caracteres. Comece com uma letra ou número. Você também pode usar ponto, hífen e sublinhado."
-    elif not email_key:
-        message = "Confira o endereço de e-mail informado."
-    elif not phone:
-        message = accounts.PHONE_HINT
-    elif not 12 <= len(password) <= 128:
-        message = "Crie uma senha de 12 a 128 caracteres."
-    else:
-        message = ""
-    if message:
-        return _return_to("accounts.signup", message, destination)
+        errors["accept_policies"] = "Leia e marque o aceite dos termos e da política de privacidade."
+    if errors:
+        return _signup_problem(errors, 422)
+
+    # Corrigir um campo não consome o orçamento de cadastros. O limite ainda
+    # é reservado antes de calcular o hash caro e antes de gravar o usuário.
+    remaining = _consume(_origin_limits("signup", SIGNUP_BY_ADDRESS))
+    if remaining:
+        minutes = max(1, (remaining + 59) // 60)
+        html, status = _signup_problem({"wait": f"Limite temporário de cadastros. Tente novamente em {minutes} min."}, 429)
+        return html, status, {"Retry-After": str(remaining)}
 
     # O identificador interno aleatório cabe na tabela original. Ele não usa
     # o e-mail como prova de identidade e não concede acesso administrativo.
@@ -306,16 +324,38 @@ def signup():
                                     VALUES(?,'password',?,?,?)""",
                                  (f"local:{uuid4().hex}", email, display_name, phone)).lastrowid
             db.execute("""INSERT INTO password_credentials(user_id,username,email_key,password_hash)
-                          VALUES(?,?,?,?)""", (user_id, username, email_key, hashed))
+                          VALUES(?,?,?,?)""", (user_id, username_key, email_key, hashed))
             db.execute("INSERT INTO account_consents(user_id,version) VALUES(?,?)", (user_id, accounts.POLICY_VERSION))
     except sqlite3.IntegrityError as error:
         # Uma corrida entre dois cadastros com os mesmos dados termina aqui.
         # O rollback desfaz também o incremento do contador de contas criadas.
         if error.sqlite_errorcode != sqlite3.SQLITE_CONSTRAINT_UNIQUE:
             raise
-        return _return_to("accounts.signup", "Não foi possível usar esse nome de usuário ou e-mail. Confira os dados ou entre na sua conta.", destination)
+        return _signup_problem({"conflict": "O nome de usuário ou o e-mail já está cadastrado."}, 409)
     _start_session(user_id, 1)
     return redirect(destination, code=303)
+
+
+def _signup_problem(errors, status):
+    """Mantém os valores de correção só no HTML da resposta, nunca a senha nem o cookie."""
+    fields = {name: request.form.get(name, "")[:limit] for name, limit in
+              (("username", 32), ("email", 254), ("phone", 32))}
+    fields["accept_policies"] = request.form.get("accept_policies") == "yes"
+    return render_template("account_access.html", signup=True, signup_values=fields, signup_errors=errors,
+                           next_url=accounts._safe_destination(request.form.get("next")),
+                           google_ready=bool(accounts._setting("GOOGLE_CLIENT_ID") and
+                                             accounts._setting("GOOGLE_CLIENT_SECRET"))), status
+
+
+@bp.errorhandler(sqlite3.OperationalError)
+def temporarily_unavailable(error):
+    """Uma falha de transporte do Turso pode deixar o resultado da gravação indeterminado."""
+    current_app.logger.warning("Banco indisponível em %s (%s)", request.endpoint,
+                               getattr(error, "sqlite_errorname", "transporte"))
+    if request.endpoint == "password_auth.signup":
+        return _signup_problem({"database": "A confirmação do cadastro está demorando. Tente entrar com seus dados. Se ainda não houver conta, tente o cadastro novamente."}, 503)
+    problem = ServiceUnavailable(description="A conexão com o banco está indisponível. Tente novamente em instantes.")
+    return render_template("error.html", error=problem), 503
 
 
 @bp.post("/auth/senha/entrar")
@@ -328,7 +368,7 @@ def login():
     if "@" in identifier:
         column, key = "email_key", _email_key(identifier) or ""
     else:
-        column, key = "username", identifier.lower() if USERNAME.fullmatch(identifier) else ""
+        column, key = "username", _username_key(identifier) or ""
     # Só as duas constantes acima entram no SQL. A entrada da pessoa é sempre
     # um parâmetro. A mesma credencial tem um único limite, mesmo usando o alias.
     user = db.execute(f"""SELECT p.user_id,p.password_hash,p.version,u.disabled,u.phone_e164
