@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% block title %}Planos de leitura · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
+{% block content %}
+<section class="rp-catalog" aria-labelledby="plans-title">
+  <header class="rp-intro">
+    <h1 id="plans-title">Planos de <em>leitura</em></h1>
+    <p>Escolha um tema e leia uma passagem por dia. Cada leitura traz uma pergunta para acompanhar o texto.</p>
+  </header>
+  <ul class="rp-shelf">
+    {% for plan in plans %}
+    {% set count = counts[plan.slug] %}
+    <li>
+      <a class="rp-publication rp-{{ plan.slug }}" href="{{ url_for('reading_plans.detail', slug=plan.slug) }}" aria-labelledby="title-{{ plan.slug }}" aria-describedby="desc-{{ plan.slug }} stats-{{ plan.slug }}">
+        <div class="rp-jacket">
+          <div class="rp-jacket-content">
+            <span class="rp-collection">{{ plan.collection }}</span>
+            <span class="rp-seal" aria-hidden="true">{{ icon(plan.icon, 37) }}</span>
+            <h2 id="title-{{ plan.slug }}">{{ plan.title }}</h2>
+          </div>
+        </div>
+        <div class="rp-caption">
+          <p id="desc-{{ plan.slug }}">{{ plan.description }}</p>
+          <div class="rp-card-meta" id="stats-{{ plan.slug }}">
+            <span>{{ plan.readings|length }} dias</span>
+            {% if count == plan.readings|length %}<span>{{ icon('check', 16) }} Plano concluído</span>
+            {% elif count %}<span>{{ count }} de {{ plan.readings|length }} lidos</span>
+            {% else %}<span>Ler plano {{ icon('book', 16) }}</span>{% endif %}
+          </div>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

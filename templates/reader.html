@@ -1,43 +1,54 @@
 {% extends "base.html" %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script>{% endblock %}
 {% block content %}
 <header class="reading-heading">
-  <h1>Seu versículo</h1>
-  <details class="appearance"><summary>{{ icon('settings',17) }} Ajustar leitura</summary>
-    <div class="appearance-controls"><label>Fonte<select id="reader-face">
-      <option value="classic">Clássica</option><option value="serif">Serifada</option><option value="sans">Sem serifa</option>
-    </select></label><label>Tamanho<select id="reader-size"><option value="normal">Normal</option><option value="large">Grande</option><option value="larger">Muito grande</option></select></label></div>
-  </details>
+  <div class="reader-heading-copy">
+    <div class="reading-dateline" data-reading-dateline hidden>{{ icon('sun',16) }} <time></time></div>
+    <h1>Seu <em>versículo</em></h1>
+    <p>Uma nova passagem da Bíblia a cada visita.</p>
+  </div>
+  {# As figuras têm planos separados para que o desenho responda ao sorteio.
+     As palavras ficam sobre a parte escura do panorama também no celular. #}
+  <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas ao amanhecer">
+    <div class="landscape"></div>
+    <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.png') }}" alt="">
+    <img class="cloud cloud-two" src="{{ url_for('static', filename='personagens/nuvem-ocre.png') }}" alt="">
+    <img id="shepherd" src="{{ url_for('static', filename='personagens/jesus-acolhe.png') }}" alt="">
+    <div class="flock" aria-hidden="true">
+      <span class="lamb-trail trail-one"><img class="lamb lamb-one" src="{{ url_for('static', filename='personagens/ovelha-passo-1.png') }}" alt=""></span>
+      <span class="lamb-trail trail-two"><img class="lamb lamb-two" src="{{ url_for('static', filename='personagens/ovelha-passo-2.png') }}" alt=""></span>
+    </div>
+  </figure>
 </header>
-<section class="folio" aria-label="Versículo sorteado">
-  <article class="passage">
+
+<div class="reading-desk">
+  <section class="folio" aria-label="Versículo sorteado">
     <div class="folio-heading">
-      <div class="edition"><span aria-hidden="true"></span> Bíblia Sagrada</div>
-      {% if draw_token %}
-      {# A fita abre a mesma coleção privada da Bíblia. Ao salvar, continuamos
-         na folha atual e o leitor escolhe quando quer ir ao índice. #}
-      <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
-        <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" name="book" value="{{ verse.book_code }}">
-          <input type="hidden" name="chapter" value="{{ verse.chapter }}">
-          <input type="hidden" name="start_verse" value="{{ verse.start_verse }}">
-          <button type="submit" title="Guardar esta passagem no índice da Bíblia">Marcar página</button>
-        </form>
-        <a href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>Ver no índice</a>
+      <h2 class="edition">{{ icon('book',18) }} Bíblia Sagrada</h2>
+      <details class="appearance"><summary aria-label="Ajustar leitura"><span class="reader-aa" aria-hidden="true">Aa</span><span>Ajustar leitura</span></summary>
+        <div class="appearance-controls"><label>Fonte<select id="reader-face">
+          <option value="classic">Clássica</option><option value="serif">Serifada</option><option value="sans">Sem serifa</option>
+        </select></label><label>Tamanho<select id="reader-size"><option value="normal">Normal</option><option value="large">Grande</option><option value="larger">Muito grande</option></select></label></div>
+      </details>
+    </div>
+    <article class="passage">
+      <div id="reading" aria-live="polite" aria-atomic="true">
+        <blockquote id="verse-text"{% if verse.text|length > 240 %} data-long{% endif %}>{{ verse.text }}</blockquote>
+        <p class="reference" id="verse-reference">{{ verse.reference }}</p>
       </div>
-      {% endif %}
-    </div>
-    <div id="reading" aria-live="polite">
-      <blockquote id="verse-text">{{ verse.text }}</blockquote>
-      <p class="reference" id="verse-reference">{{ verse.reference }}</p>
-    </div>
-    <div class="reader-actions">
-      <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
-      <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
-    </div>
+      <div class="reader-actions">
+        <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
+        <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
+      </div>
+      <div id="draw-error" role="status"></div>
+    </article>
     <div class="passage-links">
       <a id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',17) }} Navegar até o versículo</a>
+      <button type="button" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg>
+        Compartilhar
+      </button>
       {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -46,22 +57,41 @@
             {{ icon('bookmark',17) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span>
           </button>
         </form>
+        {# A fita e o favorito guardam informações distintas. O marcador abre o
+           índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
+        <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
+          <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="book" value="{{ verse.book_code }}">
+            <input type="hidden" name="chapter" value="{{ verse.chapter }}">
+            <input type="hidden" name="start_verse" value="{{ verse.start_verse }}">
+            <button type="submit" title="Guardar esta passagem no índice da Bíblia">Marcar página</button>
+          </form>
+          <a href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>Ver no índice</a>
+        </div>
       {% endif %}
     </div>
-    <div id="draw-error" role="status"></div>
-  </article>
-  {# A paisagem, o personagem e a lã de cada ovelha estão em planos separados.
-     O passeio continua entre sorteios. #}
-  <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas em uma colina ao amanhecer">
-    <div class="landscape" aria-hidden="true"></div>
-    <img class="cloud cloud-one" src="/static/personagens/nuvem-creme.png" alt="">
-    <img class="cloud cloud-two" src="/static/personagens/nuvem-ocre.png" alt="">
-    <img id="shepherd" src="/static/personagens/jesus-acolhe.png" alt="">
-    <div class="flock" aria-hidden="true">
-      <span class="lamb-trail trail-one"><img class="lamb lamb-one" src="/static/personagens/ovelha-passo-1.png" alt=""></span>
-      <span class="lamb-trail trail-two"><img class="lamb lamb-two" src="/static/personagens/ovelha-passo-2.png" alt=""></span>
+    {# Quando o navegador bloqueia a área de transferência, este campo ainda
+       permite selecionar e copiar o mesmo conteúdo manualmente. #}
+    <div class="share-fallback" data-share-fallback hidden>
+      <label for="share-passage">Copie a passagem e o link</label>
+      <textarea id="share-passage" rows="4" readonly></textarea>
+      <button type="button" data-close-share>Fechar</button>
     </div>
-    <div class="print-frame" aria-hidden="true"></div>
-  </figure>
-</section>
+  </section>
+
+  <aside class="reading-explore" aria-labelledby="explore-title">
+    <h2 id="explore-title">Explorar</h2>
+    <a class="explore-link" href="{{ url_for('reading_plans.index') }}">
+      <span class="explore-art art-plan" aria-hidden="true"><i></i></span>
+      <span><strong>Planos de leitura</strong><small>Leia por tema e acompanhe seu progresso.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
+    <a class="explore-link" href="{{ url_for('bible_search.index') }}">
+      <span class="explore-art art-search" aria-hidden="true"><i></i></span>
+      <span><strong>Buscar na Bíblia</strong><small>Encontre passagens por palavra ou referência.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
+  </aside>
+</div>
 {% endblock %}

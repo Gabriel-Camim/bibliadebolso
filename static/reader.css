@@ -1,70 +1,180 @@
-/* A folha e a gravura vivem lado a lado. A altura acompanha o texto em vez
-   de recortar uma passagem longa ou ampliada pelo controle de leitura. */
-body[data-view="reader"] {background:radial-gradient(ellipse at 18% 12%,#fbf9f0,transparent 68%),var(--paper)}
-body[data-view="reader"] .main-shell {margin-top:clamp(1.5rem,3vw,3rem);min-height:auto}
-.reading-heading {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:clamp(1rem,2vw,1.65rem)}
-.reading-heading h1 {margin:0;font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:1.01;letter-spacing:-.063em}
-.folio {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);position:relative;isolation:isolate;background:#fbf7eb url(papel.png);border:1px solid #b8ae92;border-radius:6px 12px 12px 6px;box-shadow:0 3px 0 -1px #efeadb,0 4px 0 -1px #c4baa2,0 7px 0 -2px #eee9d9,0 8px 0 -2px #c5bca7,0 19px 38px -27px #353724}
-.passage {padding:clamp(1.9rem,4vw,4.5rem);align-self:center;min-width:0}
-.folio-heading {display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
-.folio-bookmark :is(button,a) {display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:0 .15rem;background:transparent;color:#62543b;font:600 .78rem/1.3 var(--sans);text-decoration:none}
-.folio-bookmark :is(button,a):hover {text-decoration:underline}
-/* O corte em V e a trama acompanham o desenho da fita no livro. O nome da
-   ação continua como texto mesmo no celular e com imagens desabilitadas. */
-.folio-bookmark :is(button,a)::before {content:"";width:12px;height:20px;background:repeating-linear-gradient(90deg,#fff4ca25 0 1px,transparent 1px 3px),linear-gradient(90deg,#8e683b,#bd924e 50%,#856136);clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);opacity:.8}
-.folio-bookmark a::before {background:linear-gradient(90deg,#3a5543,#70836a 50%,#405d4b);opacity:1}
-.passage .edition {font-size:.73rem;letter-spacing:.14em;color:#79623e}
-.edition span {width:2.2rem;height:1px;background:#a38451}
-.passage blockquote {font:500 var(--reading-size,clamp(2rem,2.85vw,3.25rem))/1.23 var(--reading-face,var(--serif));letter-spacing:-.035em;margin:clamp(1.6rem,3.2vw,3rem) 0 1rem;text-wrap:pretty;overflow-wrap:anywhere}
-.reference {display:flex;align-items:center;gap:.6rem;font:italic 1.2rem/1.4 var(--serif);color:#74613d;margin:0}
-.reference::before {content:"";width:1.15rem;height:1px;background:#b79c6a}
-.reader-actions,.passage-links,.passage-links :is(a,button) {display:flex;align-items:center}
-.reader-actions {gap:.6rem;margin-top:clamp(1.45rem,2.6vw,2.6rem);flex-wrap:wrap}
-.passage-links {flex-wrap:wrap;gap:0 1rem;margin-top:.48rem}
-.passage-links :is(a,button) {min-height:40px;gap:.42rem;padding:.18rem 0;background:transparent;text-decoration:none;color:#555b49;font-size:.865rem;line-height:1.4}
-.passage-links :is(a,button):hover {text-decoration:underline}
-[data-favorite-button][aria-pressed="true"] svg {fill:#a88a48;stroke:#695b37}
-#draw-error:not(:empty) {margin-top:.6rem;color:#884427}
-.illustration {position:relative;overflow:hidden;isolation:isolate;align-self:stretch;margin:clamp(.65rem,1.3vw,1.15rem);margin-left:0;min-height:clamp(25rem,38vw,34rem);border-radius:2px 5px 5px 2px;background:#d8c397}
-.landscape,.print-frame,.flock {position:absolute;inset:0;pointer-events:none}
-.landscape {background:#d9c79e url(colinas-galileia.jpg) center center / cover no-repeat}
-.print-frame {z-index:4;inset:.55rem;border:1px solid #fff2c68c;box-shadow:0 0 0 1px #444a333b}
-#shepherd {position:absolute;z-index:2;left:47%;bottom:12%;height:clamp(9rem,19vw,16.5rem);width:auto;transform-origin:50% 95%;translate:-50% 0;filter:drop-shadow(0 7px 3px #533f2d3d);animation:shepherd-breath 4s ease-in-out infinite}
-.cloud {position:absolute;opacity:.75;filter:sepia(.18);pointer-events:none;animation:cloud-travel 19s ease-in-out infinite alternate}
-.cloud-one {width:24%;top:12%;left:6%}
-.cloud-two {width:15%;top:21%;left:58%;animation-delay:-7s;animation-duration:24s}
+/* As duas áreas têm papéis diferentes. O panorama recebe o leitor e a folha,
+   sem texto sobre a imagem, continua crescendo com versículos longos. */
+body[data-view="reader"] {
+  background:radial-gradient(ellipse at 14% 18%,#fcfaf2,transparent 68%),#f3f0e6;
+  --reader-green:#233d33;
+  --reader-rule:#d9d2bc;
+}
+body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.9vw,2.6rem) clamp(2.2rem,4vw,3.8rem);min-height:auto}
+.reading-heading {
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;min-height:clamp(12.4rem,20.5vw,17rem);
+  padding:clamp(1.7rem,4.3vw,4rem);border-radius:1rem;
+  background:#233c32;color:#fff9e8;
+}
+.reading-heading::after {
+  content:"";position:absolute;inset:.48rem;z-index:4;pointer-events:none;
+  border:1px solid #f2d99d45;border-radius:.65rem;
+}
+.reader-heading-copy {position:relative;z-index:3;max-width:52%;pointer-events:none}
+.reading-dateline {display:flex;align-items:center;gap:.5rem;color:#e8d7ab;font:600 .82rem/1.4 var(--sans)}
+.reading-dateline time::first-letter {text-transform:uppercase}
+.reading-heading h1 {
+  font:500 clamp(3.3rem,6.25vw,6.2rem)/.98 var(--serif);
+  letter-spacing:-.061em;margin:.6rem 0 .7rem;text-wrap:balance;
+}
+.reading-heading h1 em {font-weight:400;color:#f3d7a1}
+.reading-heading p {margin:0;color:#f2eedd;font-size:clamp(.94rem,1.22vw,1.12rem);line-height:1.4}
+.illustration,.landscape,.flock {position:absolute;inset:0;margin:0;pointer-events:none}
+.landscape {
+  background-image:linear-gradient(90deg,#233c32 0%,#233c32 18%,#233c32f5 32%,#233c329c 47%,transparent 65%),url(colinas-galileia.jpg);
+  background-size:100% 100%,79% auto;background-position:center,right 50%;background-repeat:no-repeat;
+}
+#shepherd {
+  position:absolute;z-index:2;left:73%;bottom:2%;height:87%;width:auto;
+  translate:-50% 0;transform-origin:50% 95%;filter:drop-shadow(0 6px 4px #3f2b1a55);
+  animation:shepherd-breath 5s ease-in-out infinite;
+}
+.cloud {position:absolute;opacity:.7;filter:sepia(.18);animation:cloud-travel 23s ease-in-out infinite alternate}
+.cloud-one {width:7.5%;top:8%;left:53%}
+.cloud-two {width:4.8%;top:18%;left:84%;animation-delay:-7s;animation-duration:28s}
 .flock {z-index:3}
-.lamb-trail {position:absolute;display:block;filter:drop-shadow(0 4px 2px #5c4c3840);animation:pasture-walk 14s linear infinite}
-.trail-one {width:18.5%;left:7%;bottom:9%;--stride:110%}
-.trail-two {width:14.5%;left:61%;bottom:17%;--stride:88%;animation-duration:11s;animation-delay:-4s}
-.lamb {display:block;width:100%;height:auto;transform-origin:50% 85%;animation:lamb-step .62s ease-in-out infinite}
+.lamb-trail {position:absolute;display:block;filter:drop-shadow(0 3px 2px #533c2652);animation:pasture-walk 19s linear infinite}
+.trail-one {width:6%;left:56%;bottom:8%;--stride:85%}
+.trail-two {width:5%;left:82%;bottom:10%;--stride:80%;animation-duration:15s;animation-delay:-3s}
+.lamb {width:100%;height:auto;display:block;transform-origin:50% 85%;animation:lamb-step .8s ease-in-out infinite}
 .trail-two .lamb {animation-delay:-.28s}
-.illustration.drawing .lamb {animation:lamb-hop .62s ease-out 2}
-.illustration.drawing #shepherd {animation:shepherd-nod .65s ease-out}
-#reading.reading-new {animation:ink-arrives .45s ease-out}
-@keyframes shepherd-breath {50% {transform:translateY(-3px) rotate(1.4deg)}}
-@keyframes shepherd-nod {45% {transform:translateY(-6px) rotate(-2deg)}}
+.illustration.drawing .lamb {animation:lamb-hop .7s ease-out 2}
+.illustration.drawing #shepherd {animation:shepherd-nod .7s ease-out}
+@keyframes shepherd-breath {50% {transform:translateY(-2px) rotate(1deg)}}
+@keyframes shepherd-nod {45% {transform:translateY(-4px) rotate(-2deg)}}
 @keyframes cloud-travel {from {transform:translateX(-13%)} to {transform:translateX(39%)}}
 @keyframes pasture-walk {0%,100% {transform:translateX(0) scaleX(1)} 47% {transform:translateX(var(--stride)) scaleX(1)} 50%,52% {transform:translateX(var(--stride)) scaleX(-1)} 96% {transform:translateX(0) scaleX(-1)}}
-@keyframes lamb-step {50% {transform:translateY(-3px) rotate(-2.1deg)}}
-@keyframes lamb-hop {50% {transform:translateY(-16px) rotate(-5deg)}}
-@keyframes ink-arrives {from {opacity:.15;transform:translateY(5px)} to {opacity:1;transform:none}}
-@media(max-width:57rem) {
-  .passage {padding:1.65rem}
-  .illustration {min-height:23rem}
+@keyframes lamb-step {50% {transform:translateY(-2px) rotate(-1.5deg)}}
+@keyframes lamb-hop {50% {transform:translateY(-9px) rotate(-4deg)}}
+
+.reading-desk {display:grid;grid-template-columns:minmax(0,2.5fr) minmax(15rem,1fr);gap:clamp(1.4rem,3vw,3rem);align-items:start;margin-top:clamp(1.2rem,2.4vw,2.1rem)}
+.folio {
+  min-width:0;position:relative;background:#fcf8ec url(papel.png);
+  border:1px solid #cfc4aa;border-left:4px solid #b89657;border-radius:.42rem .75rem .75rem .42rem;
+  box-shadow:0 3px 0 -1px #faf7ed,0 4px 0 -1px #cabea4,0 6px 0 -2px #faf7ed,0 7px 0 -2px #d2c9b5,0 17px 32px -26px #3e4122;
+  padding-inline:clamp(1.25rem,3.3vw,3.5rem);
 }
-@media(max-width:45rem) {
-  .reading-heading h1 {font-size:clamp(2rem,8vw,2.8rem)}
-  .appearance summary {font-size:.8rem;padding:.48rem .65rem}
-  .folio {display:flex;flex-direction:column;border-radius:.65rem}
-  .illustration {order:-1;margin:.55rem .55rem 0;height:clamp(9rem,37vw,15rem);min-height:0;border-radius:.27rem}
-  .landscape {background-position:center 57%}
-  #shepherd {height:79%;left:59%;bottom:5%}
-  .trail-one {width:11%;bottom:5%;left:28%}
-  .trail-two {width:9%;bottom:8%;left:69%}
-  .cloud-one {width:13%}
-  .cloud-two {width:9%}
-  .passage {align-self:stretch;padding:1.5rem 1.25rem 1.05rem}
-  .passage blockquote {font-size:var(--reading-size,clamp(1.65rem,6vw,2.25rem));margin:1.05rem 0 .75rem}
-  .reader-actions {margin-top:1.3rem}
+.folio-heading,.edition,.reader-actions,.passage-links,.passage-links :is(a,button) {display:flex;align-items:center}
+.folio-heading {justify-content:space-between;gap:1rem;border-bottom:1px solid var(--reader-rule);padding-block:.85rem}
+.folio .edition {margin:0;gap:.55rem;font:650 .79rem/1.3 var(--sans);letter-spacing:.13em;text-transform:uppercase;color:#725b34}
+.folio .appearance {z-index:6}
+.folio .appearance summary {background:transparent;min-height:40px;padding:.3rem .7rem;color:#4a503f;border-color:#d1cbb6;font-size:.82rem}
+.folio .appearance[open] summary {background:#ece9da}
+.reader-aa {font:600 1.05rem/1 var(--serif);letter-spacing:-.04em}
+.passage {padding-block:clamp(1.65rem,3vw,2.75rem) clamp(1.4rem,2.6vw,2.3rem)}
+#reading.reading-new {animation:ink-arrives .45s ease-out}
+@keyframes ink-arrives {from {opacity:.28;transform:translateY(4px)} to {opacity:1;transform:none}}
+.passage blockquote {
+  font:500 var(--reading-size,clamp(2rem,3.04vw,3.35rem))/1.22 var(--reading-face,var(--serif));
+  color:#293c30;letter-spacing:-.039em;overflow-wrap:anywhere;text-wrap:pretty;margin:0 0 1rem;
+}
+.passage blockquote[data-long] {font-size:var(--reading-size,clamp(1.7rem,2.5vw,2.55rem));line-height:1.31}
+.reference {display:flex;align-items:center;gap:.7rem;color:#795b2f;font:italic 1.15rem/1.4 var(--serif);margin:0}
+.reference::before {content:"";width:1.8rem;height:1px;background:#b39a62;flex:none}
+.reader-actions {gap:.65rem;flex-wrap:wrap;margin-top:clamp(1.35rem,2.4vw,2rem)}
+.reader-actions .button {min-height:44px}
+.reader-actions .primary {background:#2e493c;border-color:#2e493c}
+.reader-actions .primary:hover {background:#1d362a}
+#draw:disabled {opacity:.7;cursor:progress}
+#draw:disabled svg {animation:reader-spin .9s linear infinite}
+@keyframes reader-spin {to {transform:rotate(360deg)}}
+#draw-error:not(:empty) {color:#854721;margin-top:.7rem}
+.passage-links {gap:0 1.2rem;flex-wrap:wrap;border-top:1px solid var(--reader-rule);padding-block:.32rem}
+.passage-links :is(a,button) {max-width:100%;min-height:42px;gap:.44rem;padding:.22rem 0;background:transparent;color:#4d5646;text-decoration:none;font:550 .88rem/1.35 var(--sans)}
+.passage-links :is(a,button):hover {text-decoration:underline;text-underline-offset:.22em}
+.passage-links form {margin:0}
+[data-favorite-button][aria-pressed="true"] svg {fill:#b99a58;stroke:#715b33}
+.folio-bookmark :is(button,a)::before {
+  content:"";width:12px;height:17px;flex:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 74%,0 100%);
+  background:repeating-linear-gradient(90deg,#fff4ca25 0 1px,transparent 1px 3px),linear-gradient(90deg,#856335,#b99250 50%,#826032);
+}
+.folio-bookmark a::before {background:linear-gradient(90deg,#375044,#70836a 50%,#375044)}
+.share-fallback {display:grid;justify-items:start;gap:.5rem;border-top:1px solid var(--reader-rule);padding-block:1rem}
+.share-fallback label {font-size:.9rem;font-weight:600}
+.share-fallback textarea {width:100%;resize:vertical}
+.share-fallback button {padding:.6rem .9rem;background:#e7e8d8;border-radius:.4rem;font-weight:600}
+.reading-explore {min-width:0;padding-top:.7rem}
+.reading-explore h2 {
+  font:500 clamp(1.8rem,2.45vw,2.6rem)/1.08 var(--serif);color:var(--reader-green);
+  letter-spacing:-.045em;margin:0 0 .8rem;
+}
+.explore-link {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.83rem;align-items:center;
+  min-height:6.5rem;border-top:1px solid #cfcab9;padding:1.05rem .1rem;
+  text-decoration:none;color:var(--reader-green);
+}
+.explore-link:last-child {border-bottom:1px solid #cfcab9}
+.explore-link strong {display:block;font:600 clamp(1.11rem,1.4vw,1.42rem)/1.14 var(--serif);letter-spacing:-.032em}
+.explore-link small {display:block;line-height:1.45;color:#596052;font-size:.89rem;margin-top:.32rem}
+.explore-indicator {font:400 1.7rem/1 var(--serif);color:#7a765f;transition:transform .2s}
+.explore-link:hover strong {text-decoration:underline;text-underline-offset:.18em}
+.explore-link:hover .explore-indicator {transform:translateX(2px)}
+/* Miniaturas de encadernação em CSS, leves mesmo na conexão móvel do NFC. */
+.explore-art {position:relative;width:3.05rem;height:3.5rem;display:grid;place-items:center;overflow:hidden;border-radius:1.7rem 1.7rem .3rem .3rem;isolation:isolate}
+.art-plan {background:radial-gradient(circle at 20% 20%,#4d6650,transparent 68%),#28483c}
+.art-plan::before {content:"";position:absolute;inset:.28rem;border:1px solid #c8b68390;border-radius:inherit}
+.art-plan i {width:1.4rem;height:1.8rem;border:1px solid #f3d79f;border-left:3px solid #d1b57a;transform:rotate(-11deg);border-radius:2px 3px 3px 1px;box-shadow:2px 2px 0 -1px #f1d399;position:relative}
+.art-plan i::before,.art-plan i::after {content:"";position:absolute;left:26%;width:47%;height:1px;top:30%;background:#f4dba7}
+.art-plan i::after {top:44%}
+.art-search {background:radial-gradient(circle at 30% 20%,#eece92,transparent 80%),#c79455;color:#65462b}
+.art-search::before {content:"";position:absolute;inset:.28rem;border:1px solid #86673975;border-radius:inherit}
+.art-search i {width:1.25rem;height:1.25rem;margin:-.3rem .22rem 0 0;border:1.5px solid currentColor;border-radius:50%;position:relative}
+.art-search i::after {content:"";position:absolute;top:84%;left:82%;width:.73rem;height:2px;background:currentColor;transform-origin:0 50%;transform:rotate(50deg)}
+
+@media (max-width:60rem) {
+  .reading-desk {grid-template-columns:minmax(0,1fr)}
+  .reading-explore {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.5rem}
+  .reading-explore h2 {grid-column:1/-1}
+  .explore-link {border-bottom:1px solid #cfcab9}
+}
+@media (max-width:46rem) {
+  body[data-view="reader"] .main-shell {margin-top:1rem}
+  .reading-heading {min-height:clamp(8.5rem,25vw,12rem);padding:1.1rem 1.25rem;border-radius:.65rem}
+  .reading-heading::after {inset:.32rem;border-radius:.4rem}
+  .reader-heading-copy {max-width:63%}
+  .reading-dateline {font-size:.75rem;gap:.35rem}
+  .reading-dateline svg {width:13px}
+  .reading-heading h1 {font-size:clamp(2.1rem,7.6vw,3.65rem);margin:.38rem 0 .4rem}
+  .reading-heading p {font-size:.85rem;max-width:25ch}
+  .landscape {background-image:linear-gradient(90deg,#233c32 3%,#233c32fc 24%,#233c32e5 43%,#233c327d 60%,transparent 76%),url(colinas-galileia.jpg);background-size:100% 100%,auto 118%;background-position:center,right center}
+  #shepherd {left:79%;bottom:6%;height:74%}
+  .trail-one {width:9%;left:62%;bottom:7%}
+  .trail-two {width:7%;left:87%;bottom:12%;--stride:35%}
+  .cloud-one {width:10%;left:62%}
+  .cloud-two {width:6%;left:86%}
+  .reading-desk {gap:1.75rem}
+  .folio {padding-inline:1.15rem}
+  .folio-heading {padding-block:.6rem}
+  .passage blockquote {font-size:var(--reading-size,clamp(1.73rem,5.9vw,2.6rem));line-height:1.25}
+  .passage blockquote[data-long] {font-size:var(--reading-size,clamp(1.5rem,5vw,2.1rem))}
+  .passage-links {gap:0 .9rem}
+}
+@media (max-width:32rem) {
+  .reading-explore {display:block;padding-top:0}
+  .explore-link {min-height:5.4rem;padding:.82rem 0;border-bottom:0}
+  .explore-art {width:2.8rem;height:3.2rem}
+  .reader-actions {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.45rem}
+  .reader-actions .button {padding:.65rem .35rem;gap:.32rem;font-size:.86rem}
+  .folio .appearance summary {padding:.25rem .58rem}
+}
+@media (max-width:23rem) {
+  .folio {padding-inline:.85rem}
+  .reader-heading-copy {max-width:67%}
+  .reading-dateline {font-size:.7rem}
+  .folio .appearance summary span:last-child {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+  .reader-actions {grid-template-columns:minmax(0,1fr);align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce) {
+  .cloud,.lamb-trail {animation-duration:90s}
+  .lamb,#shepherd {animation-duration:12s}
+  .illustration.drawing .lamb,.illustration.drawing #shepherd {animation:none}
+  #reading.reading-new {animation:none}
+  .explore-indicator {transition:none}
 }

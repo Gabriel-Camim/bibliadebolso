@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ query ~ ' · ' if query else '' }}Buscar na Bíblia · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static',filename='bible_search.css') }}">{% endblock %}
+{% block content %}
+<div class="concordance">
+  <header class="search-intro{% if query %} compact{% endif %}">
+    <div class="search-copy">
+      <h1>Buscar na <em>Bíblia</em></h1>
+      <p>Lembra de uma palavra do versículo? Procure por ela ou digite uma referência, como João 3:16.</p>
+      <form class="word-form" action="{{ url_for('bible_search.index') }}" role="search">
+        <label class="word-field" for="word-query"><span>Palavra ou passagem</span>
+          <span class="word-input">{{ icon('search',21) }}<input id="word-query" name="q" type="search" maxlength="96" value="{{ query }}" required placeholder="Ex.: fé, bom pastor, Salmo 23"></span>
+        </label>
+        <label class="word-book" for="word-book">Livro
+          <select id="word-book" name="livro"><option value="">Toda a Bíblia</option>
+            {% for code, name in books.items() %}<option value="{{ code }}"{% if code == book %} selected{% endif %}>{{ name }}</option>{% endfor %}
+          </select>
+        </label>
+        <button class="button" type="submit">Buscar</button>
+      </form>
+      {% if not query %}<nav class="word-examples" aria-label="Sugestões de palavras"><span>Experimente</span>
+        {% for word in ['Esperança','Descanso','Sabedoria'] %}<a href="{{ url_for('bible_search.index', q=word) }}">{{ word }}</a>{% endfor %}
+      </nav>{% endif %}
+    </div>
+    {% if not query %}<a class="botanical-plate" href="{{ url_for('bible_search.index', q='oliveira') }}">
+      <img src="{{ url_for('static',filename='oliveira.jpg') }}" width="768" height="768" alt="">
+      <span><em>Oliveira</em><small>Encontrar na Bíblia {{ icon('search',14) }}</small></span>
+    </a>{% endif %}
+  </header>
+
+  {% if query %}
+    <section class="word-results" aria-labelledby="word-result-title">
+      <div class="word-section-title">
+        <h2 id="word-result-title">{{ 'Resultados' if rows else 'Busca por palavras' }}</h2>
+        {% if rows %}<span>{{ total }} {{ 'passagem encontrada' if total == 1 else 'passagens encontradas' }}</span>{% endif %}
+      </div>
+      {% for verse in rows %}
+        <article class="word-result">
+          <h3><a href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ verse.reference }}</a></h3>
+          <p>{% for part, matched in verse.text|search_fragments(words) %}{% if matched %}<mark>{{ part }}</mark>{% else %}{{ part }}{% endif %}{% endfor %}</p>
+          <div><a href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',16) }} Ler no capítulo</a>
+            <a href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',16) }} Estudar com IA</a></div>
+        </article>
+      {% else %}
+        <p class="word-empty">{% if message %}{{ message }}{% else %}Nenhuma passagem encontrada para <strong>“{{ query }}”</strong>{% if book %} em {{ books[book] }}{% endif %}. Tente uma palavra mais curta ou procure em toda a Bíblia.{% endif %}</p>
+        <a class="word-reset" href="{{ url_for('bible_search.index', q=query) if book and not message else url_for('bible_search.index') }}">{{ 'Buscar em todos os livros' if book and not message else 'Começar outra busca' }}</a>
+      {% endfor %}
+      {% if page_count > 1 %}<nav class="word-pages" aria-label="Páginas de resultados">
+        {% if page > 1 %}<a rel="prev" href="{{ url_for('bible_search.index',q=query,livro=book,pagina=page-1) }}">Anterior</a>{% endif %}
+        <span>Página {{ page }} de {{ page_count }}</span>
+        {% if page < page_count %}<a rel="next" href="{{ url_for('bible_search.index',q=query,livro=book,pagina=page+1) }}">Próxima</a>{% endif %}
+      </nav>{% endif %}
+    </section>
+  {% else %}
+    <section class="direct-passages" aria-labelledby="direct-title">
+      <h2 id="direct-title">Ir direto à passagem</h2>
+      <div class="direct-list">
+        {% for name, ref, code, chapter, number in [('O pastor e seu rebanho','Salmos 23:1','PSA',23,1),('Os lírios do campo','Mateus 6:28','MAT',6,28),('O caminho do amor','1 Coríntios 13:4','1CO',13,4)] %}
+          <a href="{{ url_for('bible.chapter',book_code=code,chapter=chapter,versiculo=number,_anchor='v' ~ number) }}"><span>{{ icon('book',16) }} {{ ref }}</span><strong>{{ name }}</strong></a>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
+{% endblock %}

@@ -14,7 +14,7 @@ from werkzeug.exceptions import HTTPException
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -26,10 +26,12 @@ import password_auth
 import bible_browser
 import bible_jump
 import bible_notes
+import bible_search
 import billing
 import core
 import corpus
 import library
+import reading_plans
 import study
 import tutorial
 
@@ -97,6 +99,7 @@ def initialize_database(backend):
             day TEXT PRIMARY KEY, visits INTEGER NOT NULL, verses INTEGER NOT NULL);
     """)
     accounts.init_accounts(db)
+    reading_plans.init_reading_plans(db)
     password_auth.init_password_auth(db)
     bible_notes.init_notes(db)
     library.init_library(db)
@@ -158,7 +161,8 @@ def create_app(config=None):
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
-                      bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, tutorial.bp):
+                      bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
+                      reading_plans.bp, tutorial.bp):
         app.register_blueprint(blueprint)
 
     with app.app_context():
@@ -248,7 +252,7 @@ def create_app(config=None):
         session["cookie_choice"] = choice
         target = request.form.get("back", "/")
         # Voltamos apenas a uma página local conhecida, sem redirecionamento externo.
-        safe = target in {"/","/sobre","/privacidade","/termos","/cadastro","/entrar","/conta","/assinatura","/estudo"}
+        safe = target in {"/","/sobre","/privacidade","/termos","/cadastro","/entrar","/conta","/assinatura","/estudo","/buscar","/planos"}
         if request.accept_mimetypes.best == "application/json":
             response = jsonify(choice=choice)
         else:

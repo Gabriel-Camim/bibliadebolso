@@ -3,6 +3,8 @@
 {% macro nav_items() %}
   <a href="/" {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>Versículo</a>
   <a href="{{ url_for('bible.index') }}" {% if request.blueprint=='bible' %}aria-current="page"{% endif %}>Bíblia</a>
+  <a href="{{ url_for('bible_search.index') }}" {% if request.blueprint=='bible_search' %}aria-current="page"{% endif %}>Buscar</a>
+  <a href="{{ url_for('reading_plans.index') }}" {% if request.blueprint=='reading_plans' %}aria-current="page"{% endif %}>Planos de leitura</a>
   <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>Estudo guiado</a>
   {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>Biblioteca</a>{% endif %}
 {% endmacro %}
@@ -12,7 +14,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f2e8">
-  <meta name="description" content="Abra um versículo, leia no seu ritmo e estude o contexto bíblico.">
+  <meta name="description" content="Descubra um versículo, procure palavras na Bíblia e siga planos de leitura no seu ritmo. Estude cada passagem com um guia de IA.">
   <title>{% block title %}bibliadebolso.com · Leitura bíblica{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='accounts.css') }}">
@@ -33,7 +35,8 @@
       <div class="nav-account">
         <details class="mobile-nav"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary><nav aria-label="Menu do site">{{ nav_items() }}<a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>Índice da Bíblia</a>{% if is_admin %}<a href="/admin">Administração</a>{% endif %}</nav></details>
         {% if is_admin %}<a class="admin-shortcut" href="/admin">Admin</a>{% endif %}
-        <a class="entry" href="{{ '/conta' if g.user else '/entrar' }}">{{ icon('user',16) }} {{ 'Minha conta' if g.user else 'Entrar' }}</a>
+        {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
+        <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else '/entrar' }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
       </div>
     </div>
   </header>

@@ -237,7 +237,10 @@ class StudyFlow(TestCase):
         before = int(datetime(2026, 12, 1, 2, 59, 59, tzinfo=timezone.utc).timestamp())
         self.assertEqual((_quota_month(before), _quota_month(before+1)), ("2026-11", "2026-12"))
         self.paid.return_value = False
-        with patch("study.time.time", return_value=before):
+        # Apenas o estudo volta à virada do mês. O Flask deve conferir o cookie
+        # no mesmo relógio usado para assiná-lo quando criamos a sessão no setUp.
+        with patch("study.time", wraps=time) as study_clock:
+            study_clock.time.return_value = before
             self.assertEqual(self.send(consent="on").status_code, 302)
         with self.app.app_context():
             db = get_db()

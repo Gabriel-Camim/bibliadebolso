@@ -1,0 +1,69 @@
+/* A folha de concordância usa a tipografia local da Bíblia. A gravura também
+   é um atalho real: selecionar a oliveira pesquisa a palavra na edição. */
+.concordance {max-width:76rem;margin:auto}
+.search-intro {display:grid;grid-template-columns:minmax(0,1fr) minmax(14rem,30%);overflow:hidden;background:#293e34;color:#fffaeb;border-radius:1rem}
+.search-copy {align-self:center;padding:clamp(1.5rem,4vw,3.75rem)}
+.search-intro h1 {margin:0;font-size:clamp(2.9rem,5.7vw,5.5rem);color:#faf4dd;line-height:1.03}
+.search-intro h1 em {font-weight:400;color:#e1c792}
+.search-copy>p {max-width:49ch;margin:1rem 0 1.5rem;color:#e8eade;line-height:1.55}
+.botanical-plate {position:relative;display:flex;min-height:14rem;align-items:end;isolation:isolate;overflow:hidden;background:#f2ddb2;color:#292f26;text-decoration:none}
+.botanical-plate img {position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.botanical-plate::before {content:"";position:absolute;z-index:-1;inset:50% 0 0;background:linear-gradient(transparent,#f0ddb8 94%);pointer-events:none}
+.botanical-plate:hover img {transform:scale(1.03)}
+.botanical-plate>span {width:100%;padding:1.1rem 1.5rem}
+.botanical-plate em {display:block;font:italic 2.3rem/1.1 var(--serif)}
+.botanical-plate small {display:flex;align-items:center;gap:.5rem;font-size:.87rem}
+.word-form {display:flex;align-items:end;gap:.55rem;flex-wrap:wrap}
+.word-form label {font-weight:600;font-size:.85rem;color:#f0e9d9}
+.word-field {flex:2 1 12rem;min-width:0}
+.word-input,.word-book select {margin-top:.35rem}
+.word-input {display:flex;align-items:center;gap:.5rem;background:#fffdf4;border-radius:.48rem;padding:0 .7rem;color:#425548}
+.word-input:focus-within {outline:3px solid #e9bd74;outline-offset:2px}
+.word-input input[type=search] {padding:.67rem 0;border:none;outline:none;flex:1;min-width:0;width:100%;background:transparent;font:400 1rem/1.45 var(--sans)}
+.word-book {flex:1 1 8rem;min-width:0;max-width:12rem;display:grid}
+.word-book select {width:100%;height:2.85rem;border:0;font-size:.95rem;color:#344438}
+.word-form .button {height:2.85rem;background:#e6c891;border-color:#e6c891;color:#2b382d}
+.word-form .button:hover {background:#f3daa8}
+.word-examples {display:flex;gap:.45rem .85rem;align-items:center;flex-wrap:wrap;margin-top:1.1rem;font-size:.88rem}
+.word-examples>span {color:#cfdbcf}
+.word-examples a {color:#fff2c9}
+.search-intro.compact {display:block}
+.compact .search-copy {padding:clamp(1.45rem,3.2vw,2.6rem)}
+.compact h1 {font-size:clamp(2.25rem,4vw,3.5rem)}
+.compact .word-form {max-width:54rem}
+.direct-passages,.word-results {margin-block:clamp(2rem,4vw,3.5rem)}
+.direct-list {display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.direct-list a {display:grid;gap:.6rem;padding:1.1rem .35rem;border-block:1px solid var(--line);text-decoration:none}
+.direct-list a:hover strong,.word-result h3 a:hover {text-decoration:underline;text-decoration-thickness:1px}
+.direct-list span,.word-result div a {display:inline-flex;align-items:center;gap:.4rem;color:#526447;font-size:.9rem;font-weight:600}
+.direct-list strong {font:500 clamp(1.25rem,2vw,1.65rem)/1.25 var(--serif)}
+.word-section-title {display:flex;align-items:baseline;gap:.45rem 1rem;justify-content:space-between;flex-wrap:wrap}
+.word-section-title h2 {margin-bottom:.65rem}
+.word-section-title>span,.word-pages span {color:var(--muted);font-size:.92rem}
+.word-result {border-top:1px solid #cdcdbb;padding:1.3rem .15rem;display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,3fr);gap:.5rem 1.5rem}
+.word-result h3,.word-result p {margin:0}
+.word-result h3 {font-size:1.32rem;font-weight:550}
+.word-result h3 a {text-decoration:none}
+.word-result p {font:400 clamp(1.1rem,1.6vw,1.32rem)/1.55 var(--serif);max-width:72ch}
+.word-result mark {color:inherit;background:#efdaa3;border-radius:.12rem}
+.word-result div {grid-column:2;display:flex;gap:.6rem 1.3rem;flex-wrap:wrap}
+.word-result div a,.word-reset {text-underline-offset:.22rem}
+.word-pages {display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.word-pages a {padding:.45rem .9rem;border:1px solid var(--line);border-radius:.4rem;text-decoration:none}
+.word-empty {margin:.8rem 0}
+@media(max-width:60rem) {.search-intro {grid-template-columns:minmax(0,1fr) 25%}}
+@media(max-width:44rem) {
+  .search-intro {display:flex;flex-direction:column}
+  .botanical-plate {min-height:6rem}
+  .botanical-plate>span {padding:.6rem 1.5rem;background:linear-gradient(90deg,#f1deb9 12%,transparent 76%)}
+  .botanical-plate img {object-position:50% 57%}
+  .botanical-plate::before {display:none}
+  .botanical-plate em {font-size:1.55rem}
+  .word-field {flex-basis:100%}
+  .word-book {max-width:none}
+  .direct-list {grid-template-columns:1fr;gap:0}
+  .direct-list a {border-bottom:none}
+  .word-result {display:block}
+  .word-result p {margin:.4rem 0 .65rem}
+}
+@media(prefers-reduced-motion:reduce) {.botanical-plate:hover img {transform:none}}

@@ -225,6 +225,7 @@ def login_required(view):
             # e revogar o consentimento. O envio de perguntas tem outra rota.
             "study.history", "study.chat", "study.delete_chat", "study.revoke",
             "library.index", "library.clear_history", "library.remove_favorite", "library.history_preference",
+            "reading_plans.progress",
         }:
             abort(403, description="O acesso aos estudos está suspenso.")
         return view(*args, **kwargs)

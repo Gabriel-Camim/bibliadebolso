@@ -1,0 +1,105 @@
+/* O catálogo usa a forma de livros de tecido: lombada, fio dourado e papel.
+   Os três volumes partilham a tipografia do leitor e diferem pela cor da capa. */
+.rp-catalog, .rp-detail {max-width:71rem;margin-inline:auto}
+.rp-intro, .rp-detail-heading {padding-block:.5rem clamp(1.5rem,3vw,2.7rem)}
+.rp-intro {display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:end;border-bottom:1px solid var(--line)}
+.rp-intro h1, .rp-detail-heading h1 {margin:0;color:#283e32;font:500 clamp(2.8rem,5.6vw,5rem)/1.04 var(--serif);letter-spacing:-.058em;text-wrap:balance}
+.rp-intro h1 em {color:#886134;font-weight:400}
+.rp-intro p, .rp-detail-heading p {color:#555c50;max-width:52ch;line-height:1.55;margin:0}
+.rp-shelf {list-style:none;margin:clamp(1.4rem,3vw,2.6rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.95rem,2.7vw,2.25rem)}
+.rp-shelf li {min-width:0}
+.rp-a-mesa-com-jesus {--cloth:#263f36;--light-cloth:#415c48;--foil:#f4dfab}
+.rp-quando-faltam-palavras {--cloth:#613e35;--light-cloth:#84594c;--foil:#ffe1b4}
+.rp-sabedoria-no-cotidiano {--cloth:#575432;--light-cloth:#74764a;--foil:#faebbd}
+.rp-publication {display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none;border-radius:.2rem}
+.rp-jacket {
+  position:relative;isolation:isolate;min-height:17.5rem;display:grid;padding:1.2rem 1.05rem 1.15rem 1.8rem;
+  color:var(--foil);background-color:var(--cloth);
+  background-image:linear-gradient(90deg,#0005 0%,transparent 2%,#fff2 3.2%,#0004 4%,transparent 6%),
+    repeating-linear-gradient(102deg,transparent 0 2px,#fff1 3px,transparent 4px),linear-gradient(120deg,var(--light-cloth),var(--cloth) 70%);
+  border:1px solid #0002;border-radius:.2rem .6rem .4rem .2rem;box-shadow:1px 3px 0 #d7cbb4,1px 4px 0 #968672,0 8px 16px #382f1d16;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.rp-jacket-content {padding:1rem .7rem 1.35rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;gap:.85rem;border:1px solid color-mix(in srgb,var(--foil) 48%,transparent);outline:1px solid color-mix(in srgb,var(--foil) 28%,transparent);outline-offset:-.32rem}
+.rp-collection {display:block;font-size:.8rem;line-height:1.4;letter-spacing:.07em;font-weight:650}
+.rp-seal {display:grid;place-items:center;min-height:3.3rem}
+.rp-seal svg {stroke-width:1.15}
+.rp-jacket h2 {margin:0;max-width:15ch;font:500 clamp(1.65rem,2.8vw,2.65rem)/1.05 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.rp-caption {flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.rp-caption p {margin:1.25rem 0;color:#4f564b;line-height:1.5}
+.rp-card-meta {display:flex;align-items:center;justify-content:space-between;gap:.4rem;border-top:1px solid var(--line);padding-top:.65rem;color:#384c3b;font-weight:650;font-size:.87rem}
+.rp-card-meta span,.rp-running-head span,.rp-reference,.rp-reflection h3,.rp-reflection a,.rp-complete {display:inline-flex;align-items:center;gap:.45rem}
+@media (hover:hover) {
+  .rp-publication:hover .rp-jacket {transform:translateY(-.24rem);box-shadow:1px 3px 0 #d7cbb4,1px 4px 0 #968672,0 12px 20px #382f1d29}
+}
+/* Uma página recebe a passagem inteira, com números discretos e fonte ampla.
+   O índice ao lado também funciona como navegação comum sem JavaScript. */
+.rp-detail-heading {max-width:54rem}
+.rp-back {display:inline-block;margin:0 0 .85rem;color:#5c674e;font-weight:600;font-size:.9rem}
+.rp-detail-heading p {margin:.85rem 0 0}
+.rp-desk {display:grid;align-items:start;grid-template-columns:minmax(13.2rem,.77fr) minmax(0,2fr);gap:clamp(1rem,3.3vw,3rem)}
+.rp-contents {background:#edece0;border:1px solid #d7d5c2;border-radius:.65rem;overflow:hidden}
+.rp-contents-head {padding:1.1rem 1.2rem .4rem}
+.rp-contents h2 {font:500 1.55rem/1.2 var(--serif);margin:0;color:#334536}
+.rp-contents p {margin:.6rem 0 .25rem;color:#465242;font-size:.87rem}
+.rp-contents progress {display:block;width:100%;height:.4rem;margin:.4rem 0 .6rem;accent-color:#3b5945;appearance:none;border:none;background:#d5d8c5;border-radius:1rem;overflow:hidden}
+.rp-contents progress::-webkit-progress-bar {background:#d5d8c5}
+.rp-contents progress::-webkit-progress-value {background:#3b5945}
+.rp-contents progress::-moz-progress-bar {background:#3b5945}
+.rp-contents ol {list-style:none;padding:.2rem .5rem .6rem;margin:0}
+.rp-contents li + li {border-top:1px solid #d5d6c8}
+.rp-contents nav a {display:flex;align-items:center;gap:.6rem;color:#3f493c;text-decoration:none;padding:.65rem .55rem;border-radius:.4rem;font-size:.93rem;min-height:3.2rem;font-weight:550}
+.rp-contents nav a:hover {background:#e3e6d7}
+.rp-contents nav a[aria-current] {background:#334b3b;color:#fff8e8}
+.rp-day-num {flex:0 0 1.6rem;height:1.6rem;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:500 .9rem var(--serif)}
+.rp-tick {display:inline-flex;margin-left:auto}
+.rp-paper {min-width:0;position:relative;padding:clamp(1.3rem,4.6vw,3.6rem);color:#332f24;background:#fffaf0 url(papel.png);border:1px solid #d9d1ba;border-radius:.32rem .75rem .75rem .32rem;box-shadow:0 3px 0 -1px #e1dac8,0 4px 0 -1px #beb7a4,0 10px 30px #51472f0d}
+.rp-running-head {display:flex;justify-content:space-between;gap:.5rem;align-items:center;padding-bottom:.85rem;border-bottom:1px solid #cfc5ad;color:#6d5a3a;font-weight:650;font-size:.85rem}
+.rp-paper h2 {margin:1.15rem 0 .7rem;font:500 clamp(2rem,4.4vw,3.55rem)/1.1 var(--serif);letter-spacing:-.042em;text-wrap:balance}
+.rp-reference {color:#39553e;font-weight:650;font-size:.95rem}
+.rp-scripture {padding-block:1.4rem .8rem;font:400 clamp(1.12rem,1.55vw,1.37rem)/1.68 var(--serif)}
+.rp-scripture p {margin:0 0 .42rem}
+.rp-scripture sup {font:700 .68em/0 var(--sans);color:#876439;vertical-align:super}
+.rp-reflection {padding:1rem 1.15rem;border-left:3px solid #a48448;background:#edece0;color:#334636}
+.rp-reflection h3 {margin:0;font:650 .92rem/1.4 var(--sans)}
+.rp-reflection p {margin:.45rem 0 .7rem;line-height:1.5}
+.rp-reflection a {font-size:.9rem;font-weight:650}
+.rp-mark {display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.4rem;scroll-margin:1rem}
+.rp-mark form {margin:0;flex:1 1 18rem}
+.rp-mark p {margin:0 0 .5rem;font-size:.9rem;color:#4b5647;max-width:45ch}
+.rp-mark p.rp-complete {margin-right:.55rem;font-weight:650}
+.rp-action-text,.rp-next {font:.92rem/1.45 var(--sans);font-weight:600;color:#39533b;text-decoration:underline;text-underline-offset:.2em;border:none;background:none;padding:.5rem 0}
+@media(max-width:52rem) {
+  .rp-intro {grid-template-columns:1fr;gap:.75rem}
+  .rp-shelf {gap:.9rem}
+  .rp-jacket {min-height:14.5rem;padding:.75rem .55rem .75rem .95rem}
+  .rp-desk {grid-template-columns:minmax(11rem,.74fr) minmax(0,1.8fr)}
+}
+@media(max-width:42rem) {
+  .rp-shelf {grid-template-columns:1fr;gap:1.4rem}
+  .rp-publication {display:grid;grid-template-columns:minmax(7.2rem, .68fr) minmax(0,1fr);gap:1rem;align-items:center}
+  .rp-jacket {min-height:12.5rem}
+  .rp-jacket-content {padding:.75rem .45rem .8rem;gap:.25rem}
+  .rp-jacket h2 {font-size:clamp(1.22rem,4.7vw,1.8rem)}
+  .rp-seal {min-height:2rem}
+  .rp-seal svg {width:1.8rem;height:1.8rem}
+  .rp-collection {font-size:.72rem;letter-spacing:0}
+  .rp-caption p {margin:0 0 .75rem}
+  .rp-card-meta {flex-wrap:wrap;align-items:start}
+  .rp-desk {grid-template-columns:1fr}
+  .rp-contents-head {display:flex;align-items:baseline;gap:.25rem .75rem;flex-wrap:wrap;padding:.75rem .9rem .3rem}
+  .rp-contents h2 {font-size:1.22rem;margin-right:auto}
+  .rp-contents p,.rp-contents progress {margin:0}
+  .rp-contents ol {display:flex;gap:.45rem;padding:.35rem .9rem .65rem}
+  .rp-contents li + li {border:0}
+  .rp-contents nav a {justify-content:center;position:relative;min-height:2.75rem;min-width:2.75rem;padding:.35rem}
+  .rp-day-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .rp-tick {position:absolute;right:0;bottom:0;background:#edece0;color:#36543a;border-radius:50%}
+}
+@media(max-width:22rem) {
+  .rp-publication {grid-template-columns:minmax(6.6rem,.68fr) minmax(0,1fr);gap:.7rem}
+  .rp-contents ol {gap:.15rem}
+}
+@media(prefers-reduced-motion:reduce) {
+  .rp-jacket {transition:none}
+}
