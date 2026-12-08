@@ -62,6 +62,41 @@ class BibleNotes(TestCase):
         self.assertEqual(self.submit(self.a, resource + "/excluir", revision=2).json["deleted_id"], note["id"])
         self.assertEqual(self.a.get(self.path).json["notes"], [])
 
+    def test_open_editor_from_draw_and_resume_the_same_private_notes_after_login(self):
+        # O sorteio de cada aba fornece o ID real e um link próprio, inclusive
+        # antes de a pessoa entrar. O retorno do login leva à mesma passagem.
+        fresh = self.guest.post("/leitor/novo", data={"csrf_token": "sessao-de-teste"}).json
+        shortcut = fresh["annotate_url"]
+        self.assertEqual(shortcut, f"/biblia/versiculo/{fresh['verse_id']}/anotar")
+        self.assertIn(f"next={shortcut}", self.guest.get(shortcut).location)
+        destination = self.a.get(shortcut).location
+        self.assertEqual(destination, f"/biblia/{fresh['book']}/{fresh['chapter']}?versiculo={fresh['start_verse']}#anotar")
+        self.a.post("/biblioteca/historico/preferencia", data={"csrf_token":"sessao-de-teste", "choice":"enable"})
+        self.assertIn("data-note-create", self.a.get(destination).get_data(as_text=True))
+
+        # Duas novas sessões leem as mesmas anotações e fitas daquele perfil.
+        self.submit(self.a)
+        quick = self.a.post(self.path + "/rapida", json={"book":"GEN", "chapter":1, "start_verse":3},
+                            headers={"X-CSRF-Token":"sessao-de-teste"}).json["note"]
+        reopened = self.client_for(1)
+        self.assertIn(fresh["reference"], reopened.get("/biblioteca?aba=historico").get_data(as_text=True))
+        self.assertNotIn(fresh["reference"], self.b.get("/biblioteca?aba=historico").get_data(as_text=True))
+        marks = reopened.get(self.path).json["notes"]
+        self.assertEqual(len(marks), 2)
+        written = next(note for note in marks if not note["quick"])
+        self.assertEqual(written["body"], self.content["body"])
+        self.assertEqual(next(note for note in marks if note["quick"])["id"], quick["id"])
+        self.assertEqual(self.b.get(self.path).json["notes"], [])
+        self.assertEqual(self.submit(self.b, f"{self.path}/{written['id']}/excluir").status_code, 404)
+        for mark in marks:
+            self.assertEqual(self.submit(reopened, f"{self.path}/{mark['id']}/excluir", revision=mark["revision"]).status_code, 200)
+        self.assertEqual(self.client_for(1).get(self.path).json["notes"], [])
+        # Excluir um marcador deixa o histórico autorizado intacto. A limpeza
+        # do próprio histórico também é refletida na próxima sessão da conta.
+        self.assertIn(fresh["reference"], self.a.get("/biblioteca?aba=historico").get_data(as_text=True))
+        self.a.post("/biblioteca/historico/limpar", data={"csrf_token":"sessao-de-teste"})
+        self.assertNotIn(fresh["reference"], reopened.get("/biblioteca?aba=historico").get_data(as_text=True))
+
     def test_selection_of_words_and_inclusive_verse_groups(self):
         verse = corpus.verse_by_id(1)["text"]
         start = verse.index("Deus")

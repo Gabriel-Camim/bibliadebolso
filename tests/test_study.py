@@ -4,6 +4,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import parse_qs, urlsplit
 from unittest import TestCase
 from unittest.mock import MagicMock, patch
 
@@ -98,6 +99,15 @@ class StudyFlow(TestCase):
                 session["last_verse"] = 99999999
             self.assertEqual(self.client.get("/estudo").location, "/estudar/2")
             self.assertEqual(draw.call_count, 2)
+        self.api.assert_not_called()
+
+    def test_every_guest_entry_preserves_its_destination_in_login(self):
+        guest = self.app.test_client()
+        for path in ("/estudo", "/estudar/1", "/estudo/1", "/estudo/historico"):
+            with self.subTest(path=path):
+                login = urlsplit(guest.get(path).location)
+                self.assertEqual(login.path, "/entrar")
+                self.assertEqual(parse_qs(login.query)["next"], [path])
         self.api.assert_not_called()
 
     def test_closed_connection_releases_generation_and_preserves_complete_history(self):
@@ -200,11 +210,21 @@ class StudyFlow(TestCase):
         self.assertEqual([json.loads(line) for line in retry.response][-1]["free_remaining"], 0)
         retry.close()
         denied = self.stream(token="6"*32)
-        self.assertEqual((denied.status_code, denied.json["url"]), (429, "/assinatura?verse_id=1"))
+        self.assertEqual((denied.status_code, denied.json["code"], denied.json["url"]),
+                         (429, "monthly_quota", "/assinatura?verse_id=1"))
         self.assertEqual(self.api.call_count, 5)
-        self.assertEqual(self.client.get("/estudo/1").status_code, 200)
+        history = self.client.get("/estudo/1").get_data(as_text=True)
+        self.assertIn('id="study-form"', history)
+        self.assertNotIn("open data-open-on-load", history)
+        new_study = self.client.get("/estudar/1").get_data(as_text=True)
+        self.assertIn("open data-open-on-load", new_study)
         self.assertEqual(self.client.post("/estudo/1/excluir", data={"csrf_token":"protecao"}).status_code, 302)
-        self.assertEqual(self.send(token="7"*32).status_code, 303)
+        # O formulário HTML mantém a pergunta na página e abre o mesmo aviso
+        # que as requisições de streaming usam para levar o leitor ao preço.
+        fallback = self.send(token="7"*32, question="Quero continuar meu estudo.")
+        self.assertEqual(fallback.status_code, 429)
+        self.assertIn("open data-open-on-load", fallback.get_data(as_text=True))
+        self.assertIn("Quero continuar meu estudo.", fallback.get_data(as_text=True))
         with self.app.app_context():
             db = get_db()
             self.assertEqual(db.execute("SELECT count(*) FROM study_chats").fetchone()[0], 0)
@@ -214,6 +234,40 @@ class StudyFlow(TestCase):
         self.assertEqual(self.send(token="8"*32).status_code, 302)
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT count(*) FROM study_free_prompts").fetchone()[0], 5)
+
+    def test_fifth_stream_survives_restart_and_owner_can_delete_privately(self):
+        # Exercita a quinta resposta pelo mesmo fluxo usado no navegador, e
+        # depois reabre o mesmo banco com uma instância nova para simular deploy.
+        self.paid.return_value = False
+        for i in range(1, FREE_PROMPTS):
+            self.send(token=str(i)*32, consent="on")
+        with patch("study.stream_openai", return_value=iter(["Última ", "resposta completa."])) as provider:
+            final_response = self.stream(chat_id=1, token="5"*32, question="Pergunta do quinto envio.")
+            events = [json.loads(line) for line in final_response.response]
+            final_response.close()
+            self.assertEqual([item["type"] for item in events], ["start", "delta", "delta", "done"])
+            self.assertEqual(events[-1]["free_remaining"], 0)
+            self.assertEqual(events[-1]["answer"], "Última resposta completa.")
+            provider.assert_called_once()
+        restarted = create_app({"TESTING": True, "SECRET_KEY": "isolado",
+                                "DATABASE": self.app.config["DATABASE"]})
+        self.client = restarted.test_client()
+        self.login(2)
+        self.assertNotIn("Explique a criação.", self.client.get("/estudo/historico").get_data(as_text=True))
+        self.assertEqual(self.client.get("/estudo/1").status_code, 404)
+        delete = "/estudo/1/excluir"
+        headers = {"Accept": "application/json"}
+        self.assertEqual(self.client.post(delete, data={"csrf_token":"protecao"}, headers=headers).status_code, 404)
+        self.login(1)
+        page = self.client.get("/estudo/1").get_data(as_text=True)
+        self.assertIn("Última resposta completa.", page)
+        self.assertNotIn("open data-open-on-load", page)
+        self.assertEqual(self.client.post(delete, data={"csrf_token":"protecao"}, headers=headers).json["deleted_id"], 1)
+        self.assertEqual(self.client.get("/estudo/1").status_code, 404)
+        with restarted.app_context():
+            db = get_db()
+            self.assertEqual(_free_remaining(db, 1, int(time.time())), 0)
+            self.assertEqual(db.execute("SELECT count(*) FROM study_cache WHERE chat_id=1").fetchone()[0], 0)
 
     def test_free_slot_reserved_during_stream_and_returned_on_disconnect(self):
         self.paid.return_value = False
@@ -284,7 +338,13 @@ class StudyFlow(TestCase):
         failed = self.send(consent="on")
         self.assertEqual(failed.status_code, 503)
         self.assertIn("Explique a criação.", failed.get_data(as_text=True))
+        # A reserva idempotente ainda existe, mas um rascunho sem resposta
+        # nunca aparece como conversa salva nem é reaberto pelo menu Estudo.
+        self.assertNotIn('data-thread-id="1"', self.client.get("/estudo/historico").get_data(as_text=True))
+        self.assertNotEqual(self.client.get("/estudo").location, "/estudo/1")
         self.api.side_effect = None
         self.assertEqual(self.send(chat_id=1).status_code, 302)
+        self.assertIn('data-thread-id="1"', self.client.get("/estudo/historico").get_data(as_text=True))
+        self.assertEqual(self.client.get("/estudo").location, "/estudo/1")
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT count(*) FROM study_turns").fetchone()[0], 1)

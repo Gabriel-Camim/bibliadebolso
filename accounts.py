@@ -197,6 +197,7 @@ def load_account():
         "accounts.login", "accounts.signup", "accounts.google_callback",
         "facebook_auth.login", "facebook_auth.signup", "facebook_auth.callback",
         "password_auth.login", "password_auth.signup", "password_auth.change_password",
+        "password_auth.forgot", "password_auth.reset",
         "billing.portal", "information", "cookies", "tutorial.remember",
     }:
         destination = request.full_path.rstrip("?") if request.method == "GET" else "/conta"

@@ -9,6 +9,7 @@ from flask import Blueprint, abort, g, jsonify, redirect, render_template, reque
 
 import corpus
 import library
+from accounts import login_required
 
 bp = Blueprint("bible", __name__, url_prefix="/biblia")
 
@@ -114,6 +115,19 @@ def locate(verse_id):
     if not verse:
         abort(404)
     return redirect(_verse_url(verse["book_code"], verse["chapter"], int(verse["verse"].split("-")[0])))
+
+
+@bp.get("/versiculo/<int:verse_id>/anotar")
+@login_required
+def annotate(verse_id):
+    """Após o login, abre o editor no verso escolhido, inclusive se veio de um sorteio."""
+    verse = corpus.verse_by_id(verse_id)
+    if not verse or not verse["text"]:
+        abort(404)
+    # O fragmento só instrui o navegador a abrir o editor. Guardar a nota
+    # exige o envio explícito do formulário protegido pela sessão.
+    return redirect(url_for("bible.chapter", book_code=verse["book_code"], chapter=verse["chapter"],
+                            versiculo=verse["start_verse"], _anchor="anotar"))
 
 
 def _verse_numbers(db, book, chapter):

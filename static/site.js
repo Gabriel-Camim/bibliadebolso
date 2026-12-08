@@ -173,6 +173,8 @@ if (draw) {
       document.querySelector("#verse-text").textContent = verse.text;
       document.querySelector("#verse-reference").textContent = verse.reference;
       studyLink.href = verse.study_url;
+      const noteLink = document.querySelector("#annotate-link");
+      if (noteLink) noteLink.href = verse.annotate_url;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
       // deste sorteio para que o perfil exiba a data correta ao salvar.
       document.querySelector("#bible-link").href = verse.bible_url;

@@ -147,11 +147,21 @@ def _chats(db, owner):
         SELECT c.id, c.reference, c.updated_at,
                coalesce((SELECT substr(t.question,1,90) FROM study_turns t
                          WHERE t.chat_id=c.id ORDER BY t.id LIMIT 1), c.reference) AS title
-        FROM study_chats c WHERE c.user_id=? ORDER BY c.updated_at DESC,c.id DESC
+        FROM study_chats c WHERE c.user_id=?
+          AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)
+        ORDER BY c.updated_at DESC,c.id DESC
     """, (owner,)).fetchall()
 
 
-def _compose(verse, chat=None, draft=None, error=None, status=200):
+def _latest_saved_chat(db, owner):
+    """Uma reserva da primeira pergunta permite repetir o envio. Só um par
+    de pergunta e resposta concluído deve aparecer no histórico do leitor."""
+    return db.execute("""SELECT c.id FROM study_chats c WHERE c.user_id=?
+        AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)
+        ORDER BY c.updated_at DESC,c.id DESC LIMIT 1""", (owner,)).fetchone()
+
+
+def _compose(verse, chat=None, draft=None, error=None, status=200, *, quota_blocked=False):
     """Monta a mesma tela para começar, retomar ou recuperar uma pergunta após erro."""
     db = get_db()
     turns = []
@@ -165,7 +175,12 @@ def _compose(verse, chat=None, draft=None, error=None, status=200):
         remaining = _free_remaining(db, g.user["id"], int(time.time()))
     return render_template(
         "study_chat.html", verse=verse, chat=chat, turns=turns, draft=draft, error=error,
-        active=not g.user["disabled"] and remaining != 0, remaining=remaining, free_limit=FREE_PROMPTS,
+        # O formulário continua disponível com saldo zero. A assinatura pode
+        # ter mudado em outra aba e a virada do mês também libera novos envios.
+        active=not g.user["disabled"], remaining=remaining, free_limit=FREE_PROMPTS,
+        # Abrir um novo estudo sem saldo equivale a pedir para conversar.
+        # Reabrir uma conversa salva preserva a leitura da quinta resposta.
+        quota_blocked=quota_blocked or (request.endpoint == "study.start" and remaining == 0),
         consented=_consented(db), token=secrets.token_hex(16), chats=_chats(db, g.user["id"]),
     ), status
 
@@ -173,9 +188,10 @@ def _compose(verse, chat=None, draft=None, error=None, status=200):
 @bp.get("/estudo")
 def index():
     """O menu Estudo retoma a conversa. Os links do leitor iniciam no verso escolhido."""
-    if g.user and not g.user["disabled"]:
-        recent = get_db().execute("""SELECT id FROM study_chats WHERE user_id=?
-                                     ORDER BY updated_at DESC,id DESC LIMIT 1""", (g.user["id"],)).fetchone()
+    if g.user is None:
+        return redirect(url_for("accounts.login", next=url_for("study.index")))
+    if not g.user["disabled"]:
+        recent = _latest_saved_chat(get_db(), g.user["id"])
         if recent:
             return redirect(url_for("study.chat", chat_id=recent["id"]))
     # O menu também funciona antes de qualquer leitura NFC. Se a passagem
@@ -194,7 +210,9 @@ def start(verse_id):
     if not verse or not verse["text"]:
         abort(404)
     if g.user is None:
-        return redirect(url_for("billing.offer", verse_id=verse_id))
+        # Entrar ou criar uma conta devolve o leitor a este versículo. Uma
+        # leitura da tela não consome uma das cinco respostas mensais.
+        return redirect(url_for("accounts.login", next=url_for("study.start", verse_id=verse_id)))
     if g.user["disabled"]:
         return redirect(url_for("study.history"))
     return _compose(verse)
@@ -533,9 +551,10 @@ def send():
                 offer = url_for("billing.offer", verse_id=verse_id)
                 message = "As cinco perguntas grátis deste mês já foram usadas ou estão em andamento."
                 if streaming:
-                    return jsonify(message=message, url=offer, free_remaining=0), 429
-                flash(message)
-                return redirect(offer, code=303)
+                    return jsonify(code="monthly_quota", message=message, url=offer, free_remaining=0), 429
+                # Sem JavaScript, a própria página mostra a oferta por cima
+                # da conversa. A pergunta recusada continua no campo de texto.
+                return _compose(verse, existing, question, status=429, quota_blocked=True)
     turn = _TurnRequest(chat_id, owner, lease, token, question, verse_id, verse["reference"], is_free)
     events = _turn_events(turn, streaming)
     if streaming:
@@ -569,8 +588,7 @@ def delete_chat(chat_id):
         if not removed:
             abort(404)
     if request.accept_mimetypes.best == "application/json":
-        latest = db.execute("SELECT id FROM study_chats WHERE user_id=? ORDER BY updated_at DESC,id DESC LIMIT 1",
-                            (owner,)).fetchone()
+        latest = _latest_saved_chat(db, owner)
         if latest:
             target = url_for("study.chat", chat_id=latest["id"])
         elif not g.user["disabled"]:

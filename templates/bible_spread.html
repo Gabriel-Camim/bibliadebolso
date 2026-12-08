@@ -61,8 +61,10 @@
                   {% if active and verse.text %}
                     <div class="verse-tools">
                       <a class="verse-study ai-attention" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',14) }} Estudar com a IA</a>
-                      {% if g.user and not g.user.disabled %}
-                        <button type="button" data-note-create>{{ icon('feather',14) }} Anotar</button>
+                      {% if not g.user %}
+                        <a class="verse-annotate" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',16) }} Anotar</a>
+                      {% elif not g.user.disabled %}
+                        <button class="verse-annotate" type="button" data-note-create aria-haspopup="dialog" aria-controls="bible-note-editor">{{ icon('feather',16) }} Anotar</button>
                         <form method="post" action="{{ url_for('library.favorite_verse', verse_id=verse.id) }}" data-favorite-form data-verse-id="{{ verse.id }}">
                           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                           <button type="submit" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>{{ icon('bookmark',14) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span></button>

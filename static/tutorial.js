@@ -18,10 +18,10 @@
       action:"Abrir a capa", afterLabel:"Gênesis · Capítulo 1", afterText:"¹ No princípio, Deus criou os céus e a terra.", afterAction:"Fechar a capa",
       target:"#bible-link, .main-nav a[href^='/biblia'], .scripture-verses a[data-select-passage]"},
     {tab:"Marcar", title:"Guarde a passagem", pose:"teaching", kind:"bookmark",
-      copy:"Com sua conta aberta, use “Marcar página” no versículo sorteado ou na Bíblia. A fita guarda o ponto da leitura em seu índice particular.",
+      copy:"Use “Anotar” para escrever sobre o versículo e escolher uma cor. Se quiser só guardar o ponto da leitura, toque em “Marcar página”. Sua conta reúne tudo no índice da Bíblia.",
       label:"Gênesis 1:1", excerpt:"No princípio, Deus criou os céus e a terra.",
       action:"Marcar página", afterLabel:"Marca-página de exemplo", afterText:"Gênesis 1:1 ficou marcado. O índice reúne as passagens que você guardar.", afterAction:"Desfazer exemplo",
-      target:"[data-bookmark-shortcut], [data-draw-bookmark] button, [data-draw-bookmark] a"},
+      target:"#annotate-link, .verse-annotate, [data-bookmark-shortcut]"},
     {tab:"Índice", title:"Volte ao ponto marcado", pose:"reading", kind:"index",
       copy:"Na Bíblia, abra “Índice” e escolha “Marca-páginas”. Selecione uma referência para voltar àquela página. No computador, o índice fica à esquerda.",
       label:"Índice da Bíblia", excerpt:"Encontre o ponto que você guardou.",
@@ -117,12 +117,14 @@
     }).then(response => { if (!response.ok) recorded = false; }).catch(() => { recorded = false; });
   }
 
-  function openTour(button = null) {
+  function openTour(button) {
     if (dialog.open) return;
     opener = button;
     document.documentElement.classList.add("tour-active");
     dialog.showModal();
     present(0);
+    button.title = "Rever tutorial";
+    button.setAttribute("aria-label", "Rever tutorial");
     remember();
   }
 
@@ -154,19 +156,5 @@
   for (const button of replayButtons) {
     button.hidden = false;
     button.addEventListener("click", () => openTour(button));
-  }
-  // O sinal vem da dobradiça, inclusive quando a rotação muda ao redimensionar
-  // a tela. Voltar de outra aba também respeita a abertura ainda em curso.
-  if (dialog.dataset.first === "1") {
-    let pending = true;
-    function begin() {
-      if (!pending || document.visibilityState === "hidden" || document.querySelector("[data-cover-opening]")) return;
-      pending = false;
-      if (!document.querySelector("dialog[open]")) openTour();
-    }
-    if (document.querySelector("[data-cover-opening]")) {
-      document.addEventListener("bible:cover-opened", begin, {once:true});
-    } else requestAnimationFrame(begin);
-    document.addEventListener("visibilitychange", () => { if (pending && !document.hidden) begin(); });
   }
 })();

@@ -396,7 +396,7 @@
     fields.title.value = entry.title || "";
     fields.body.value = entry.body || "";
     fields.color.value = entry.color || "gold";
-    dialog.querySelector("#note-editor-title").textContent = readOnly ? "Marca-página" : entry.id ? "Editar marcação" : "Marcar passagem";
+    dialog.querySelector("#note-editor-title").textContent = readOnly ? "Marca-página" : entry.id ? "Editar marcação" : "Anotar versículo";
     fields.title.readOnly = readOnly;
     fields.body.readOnly = readOnly;
     fields.start_verse.disabled = fields.end_verse.disabled = readOnly || Boolean(entry.quick);
@@ -514,5 +514,15 @@
     selectionButton.hidden = true; selectedText=null; passageFilter=null;
     paint();renderTree();
   });
+  // A folha do sorteio e a volta do login usam o mesmo verso ativo. Retirar
+  // o fragmento após abrir evita reabrir um rascunho ao atualizar a página.
+  if (location.hash === "#anotar") {
+    const opener = document.querySelector(".bible-selected [data-note-create]");
+    if (opener) {
+      opener.focus({preventScroll:true});
+      opener.click();
+      history.replaceState(history.state, "", location.pathname + location.search + "#" + opener.closest("li").id);
+    }
+  }
   loadNotes();
 })();

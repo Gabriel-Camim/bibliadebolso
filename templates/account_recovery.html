@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Redefinir senha' if reset else 'Recuperar acesso' }} · bibliadebolso.com{% endblock %}
+{% block content %}
+<section class="account-wrap"><div class="access-paper">
+  <h1>{{ 'Redefina sua senha' if reset else 'Esqueceu a senha?' }}</h1>
+  {% if error %}<p class="notice" role="alert">{{ error }}</p>{% endif %}
+  {% if not unavailable %}<form method="post" class="account-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if reset %}
+      {# O campo aceita colagem manual se o visitante desativar JavaScript. #}
+      <label data-reset-code {% if token %}hidden{% endif %}>Código do e-mail
+        <input name="token" value="{{ token|default('') }}" maxlength="512" required autocomplete="off" spellcheck="false">
+      </label>
+      <label>Nova senha (12 a 128 caracteres)<input type="password" name="new_password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <label>Repita a nova senha<input type="password" name="repeat_password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <button type="submit" class="button primary">Salvar nova senha</button>
+      <a href="{{ url_for('password_auth.forgot') }}">Solicitar outro link</a>
+    {% else %}
+      <p>Informe o e-mail que cadastrou com a sua senha. Para contas Google ou Facebook, use a recuperação de acesso do próprio provedor.</p>
+      <label>E-mail de cadastro<input type="email" name="email" maxlength="254" autocomplete="email" required></label>
+      <button type="submit" class="button primary">Solicitar link de recuperação</button>
+    {% endif %}
+  </form>{% else %}
+  <p>Se você se cadastrou com Google ou Facebook, recupere o acesso no provedor e use a mesma opção de entrada no site.</p>
+  {% endif %}
+  <p><a href="{{ url_for('accounts.login') }}">Voltar para entrar</a>
+    · <a href="/privacidade#contato">Canal de atendimento</a></p>
+</div></section>
+{% endblock %}
+{% block scripts %}{% if reset %}<script defer src="{{ url_for('static', filename='password_reset.js') }}"></script>{% endif %}{% endblock %}

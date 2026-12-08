@@ -99,5 +99,19 @@
   </template>
   <template id="new-thread-row">{{ row(none) }}</template>
 </article>
+{% if active %}
+{# A quinta resposta continua legível. O diálogo só abre quando o servidor
+   recusa uma tentativa adicional, mesmo que o saldo tenha mudado em outra aba. #}
+<dialog class="quota-dialog" id="study-quota-dialog" aria-labelledby="quota-title" aria-describedby="quota-explanation"
+        {% if quota_blocked %}open data-open-on-load{% endif %}>
+  <div class="quota-emblem" aria-hidden="true">{{ glyph('passage',22) }}</div>
+  <h2 id="quota-title">Limite mensal de perguntas</h2>
+  <p id="quota-explanation">As {{ free_limit }} perguntas gratuitas deste mês já foram usadas ou estão em andamento. Para continuar agora, conheça a assinatura do estudo guiado. O saldo gratuito se renova no dia 1º.</p>
+  <form method="dialog" class="quota-actions">
+    <a class="button primary" href="{{ url_for('billing.offer', verse_id=verse.id) }}">Ver plano e preço {{ glyph('arrow',15) }}</a>
+    <button class="button secondary" autofocus>Voltar à conversa</button>
+  </form>
+</dialog>
+{% endif %}
 {% endblock %}
 {% block scripts %}<script defer src="{{ url_for('static', filename='study.js') }}"></script>{% endblock %}

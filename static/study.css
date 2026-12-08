@@ -187,3 +187,18 @@
 .chat-prompts p { width:100%;margin:0 0 .22rem;color:#606653;font-size:.79rem;font-weight:630; }
 .chat-prompts button { display:inline-flex;align-items:center;gap:.4rem;padding:.42rem .64rem;border:1px solid #d8d6c5;border-radius:20px;background:#f6f5ea;color:#465140;font-size:.76rem;line-height:1.25; }
 .chat-prompts button:hover { background:#e9eddc;border-color:#bdc4aa; }
+
+/* O diálogo nativo mantém o teclado no aviso. A pergunta e o texto da
+   quinta resposta continuam no caderno quando a pessoa escolhe voltar. */
+.quota-dialog {
+  position:fixed; inset:0; height:fit-content;
+  width:min(29rem,calc(100% - 2rem)); max-height:calc(100dvh - 3rem);
+  margin:auto; padding:clamp(1.35rem,4vw,2rem); overflow:auto;
+  border:1px solid #c9b78e; border-radius:14px; background:#faf7ed; color:#363a2d;
+  box-shadow:0 14px 60px #1f281e42;
+}
+.quota-dialog::backdrop { background:#26302791; }
+.quota-emblem { display:grid;place-items:center;width:2.6rem;height:2.6rem;margin-bottom:.9rem;border-radius:50%;background:#e4e9d7;color:#415141; }
+.quota-dialog h2 { margin:0 0 .6rem; font:600 1.85rem/1.14 var(--serif); }
+.quota-dialog p { margin:0; line-height:1.58; }
+.quota-actions { display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.35rem; }

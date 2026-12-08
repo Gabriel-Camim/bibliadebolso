@@ -124,3 +124,20 @@ html.tour-active {overflow:hidden}
   .welcome-tour[open],.tour-scene img.tour-pose-enter {animation:none}
   .tour-booklet b {transition:none}
 }
+.tutorial-launch {
+  display:inline-flex;align-items:center;justify-content:center;gap:.42rem;min-height:44px;min-width:44px;
+  padding:.45rem .8rem;border:1px solid #ae956c;border-radius:99px;background:#f3e6c6;
+  color:#4c3c22;font:650 .88rem/1.1 var(--sans);white-space:nowrap;
+}
+.tutorial-launch:hover {background:#eadaae}
+.tutorial-question {display:grid;place-items:center;width:1.15rem;height:1.15rem;border:1.3px solid currentColor;border-radius:50%;font:700 .9rem/1 var(--sans)}
+@media(max-width:28rem) {
+  .nav-account {gap:.25rem}
+  .nav-account .entry {display:grid;place-items:center;width:2.55rem;height:2.65rem;padding:0}
+  .nav-account .entry span {display:none}
+  .tutorial-launch {gap:.3rem;padding:.42rem .55rem}
+}
+@media(max-width:23rem) {
+  .tutorial-launch {padding:0}
+  .tutorial-word {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}

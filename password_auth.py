@@ -9,10 +9,15 @@ import os
 import re
 import secrets
 import sqlite3
+from concurrent.futures import ThreadPoolExecutor
+from threading import BoundedSemaphore
 from time import time
 from uuid import uuid4
+from urllib.parse import urlsplit
 
+import requests
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, session, url_for
+from itsdangerous import BadData, URLSafeTimedSerializer
 from werkzeug.exceptions import TooManyRequests
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -29,7 +34,12 @@ WINDOW = 900
 LOGIN_BY_ACCOUNT = 10
 LOGIN_BY_ADDRESS = 120
 SIGNUP_BY_ADDRESS = 12
-RENDER_BURST = {"signup":24, "login":120}
+RENDER_BURST = {"signup":24, "login":120, "recovery":30}
+RESET_LIFETIME = 30 * 60
+# A resposta pública não espera o provedor de e-mail. A fila tem um limite
+# para um pico de solicitações não consumir a memória disponível.
+MAIL_POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="recuperacao")
+MAIL_SLOTS = BoundedSemaphore(16)
 USERNAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{2,31}")
 LOCAL_PART = re.compile(r"[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]+")
 DOMAIN_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
@@ -125,6 +135,137 @@ def _start_session(user_id, version):
     accounts._renew_session()
     session["user_id"] = user_id
     session["password_version"] = version
+
+
+def _reset_signer():
+    """Um contexto de assinatura exclusivo impede usar cookies de login como links."""
+    return URLSafeTimedSerializer(current_app.secret_key, salt="recuperacao-senha-v1",
+                                  signer_kwargs={"digest_method": hashlib.sha256})
+
+
+def _mail_settings():
+    """Lê os segredos só no servidor. O link usa a origem pública configurada."""
+    key = current_app.config.get("RESEND_API_KEY", os.getenv("RESEND_API_KEY", ""))
+    sender = current_app.config.get("PASSWORD_EMAIL_FROM", os.getenv("PASSWORD_EMAIL_FROM", ""))
+    origin = current_app.config["PUBLIC_BASE_URL"].rstrip("/")
+    parsed = urlsplit(origin)
+    local_http = parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
+    if (not key or not sender or not parsed.hostname or parsed.username or parsed.password
+            or parsed.path or parsed.query or parsed.fragment or not (parsed.scheme == "https" or local_http)):
+        return None
+    return key, sender, origin + url_for("password_auth.reset")
+
+
+def _deliver_if_registered(app, email, settings):
+    """Pesquisa e entrega fora da requisição para manter a resposta pública uniforme."""
+    try:
+        key, sender, base = settings
+        with app.app_context():
+            # A tabela de credenciais contém apenas cadastros por senha. Uma
+            # conta de provedor social pode ter o mesmo e-mail e permanece separada.
+            row = get_db().execute("""SELECT p.user_id,p.version,u.email FROM password_credentials p
+                                      JOIN users u ON u.id=p.user_id
+                                      WHERE p.email_key=? AND u.auth_provider='password'""", (email,)).fetchone()
+            if row is None:
+                return
+            token = _reset_signer().dumps([row["user_id"], row["version"], secrets.token_urlsafe(16)])
+            # A comparação aceita variação de caixa no formulário, mas o
+            # destinatário conserva a parte local do e-mail original da conta.
+            recipient = row["email"].split("@")[0] + "@" + email.split("@")[1]
+        # O fragmento (#) nunca vai para a URL dos logs HTTP do nosso site.
+        # A página coloca o código no formulário e o envia no corpo do POST.
+        body = ("Recebemos um pedido para redefinir sua senha na Bíblia de Bolso.\n\n"
+                f"{base}#{token}\n\nAbra o link em até 30 minutos. Se precisar digitar o código, "
+                f"copie a parte após o sinal #.\n\nSe você não fez o pedido, pode ignorar esta mensagem.")
+        response = requests.post(
+            "https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},
+            json={"from": sender, "to": [recipient], "subject": "Redefina sua senha na Bíblia de Bolso", "text": body},
+            timeout=(4, 10), allow_redirects=False,
+        )
+        receipt = response.json() if response.status_code == 200 else None
+        if not isinstance(receipt, dict) or not receipt.get("id"):
+            app.logger.warning("E-mail de recuperação sem confirmação do provedor (HTTP %d).", response.status_code)
+    except (requests.RequestException, ValueError, sqlite3.Error):
+        # Corpos de respostas, e-mail, token de recuperação e chaves não devem
+        # aparecer nos logs. Quem não receber a mensagem pode repetir o pedido.
+        app.logger.warning("Falha ao processar o envio de um e-mail de recuperação.")
+
+
+def _queue_recovery(email, settings):
+    """Limita entregas simultâneas e devolve a vaga mesmo quando o envio falha."""
+    if not MAIL_SLOTS.acquire(blocking=False):
+        return False
+    try:
+        task = MAIL_POOL.submit(_deliver_if_registered, current_app._get_current_object(), email, settings)
+    except RuntimeError:
+        MAIL_SLOTS.release()
+        return False
+    task.add_done_callback(lambda _future: MAIL_SLOTS.release())
+    return True
+
+
+@bp.route("/esqueci-a-senha", methods=["GET", "POST"])
+def forgot():
+    """Recebe pedidos sem revelar quais endereços possuem uma conta local."""
+    settings = _mail_settings()
+    if settings is None:
+        return render_template("account_recovery.html", reset=False, unavailable=True,
+                               error="A recuperação por e-mail está indisponível no momento. "
+                                     "Você pode usar o canal de atendimento abaixo."), 503
+    if request.method == "GET":
+        return render_template("account_recovery.html", reset=False)
+    email = _email_key(request.form.get("email", "").strip())
+    if not email:
+        return render_template("account_recovery.html", reset=False, error="Confira o endereço de e-mail."), 400
+    remaining = _consume(_origin_limits("recovery", 20))
+    if remaining:
+        return _limited(remaining)
+    # Aplicamos o mesmo limite de três mensagens por endereço em 15 minutos,
+    # inclusive para endereços inexistentes. Uma repetição recebe o mesmo aviso.
+    if not _consume([(_bucket("recovery-email", email), 3, WINDOW)]) and not _queue_recovery(email, settings):
+        return render_template("account_recovery.html", reset=False,
+                               error="O serviço está ocupado. Tente novamente em instantes."), 503
+    flash("Se o endereço estiver vinculado a uma conta por senha, você poderá receber um link. "
+          "Confira também a pasta de spam.")
+    return redirect(url_for("password_auth.forgot"), code=303)
+
+
+@bp.route("/redefinir-senha", methods=["GET", "POST"])
+def reset():
+    """Valida o link e substitui a senha uma única vez, sem abrir uma sessão."""
+    if request.method == "GET":
+        return render_template("account_recovery.html", reset=True)
+    token = request.form.get("token", "").strip()
+    invalid = "Este link é inválido, já foi usado ou expirou. Solicite outro link."
+    if not token or len(token) > 512:
+        return render_template("account_recovery.html", reset=True, error=invalid), 400
+    try:
+        user_id, version, _nonce = _reset_signer().loads(token, max_age=RESET_LIFETIME)
+    except (BadData, TypeError, ValueError):
+        return render_template("account_recovery.html", reset=True, error=invalid), 400
+    db = get_db()
+    credential = db.execute("SELECT password_hash FROM password_credentials WHERE user_id=? AND version=?",
+                            (user_id, version)).fetchone()
+    if credential is None:
+        return render_template("account_recovery.html", reset=True, error=invalid), 400
+    password = request.form.get("new_password", "")
+    if (not 12 <= len(password) <= 128 or password != request.form.get("repeat_password")
+            or check_password_hash(credential["password_hash"], password)):
+        return render_template("account_recovery.html", reset=True, token=token,
+                               error="Use uma senha nova de 12 a 128 caracteres e repita-a nos dois campos."), 400
+
+    # O UPDATE verifica a versão no instante de gravar. Mesmo duas abas com
+    # links válidos da mesma conta só conseguem trocar aquela versão uma vez.
+    hashed = generate_password_hash(password, method=HASH_METHOD)
+    with db:
+        changed = db.execute("UPDATE password_credentials SET password_hash=?,version=version+1 "
+                             "WHERE user_id=? AND version=?", (hashed, user_id, version)).rowcount
+        if not changed:
+            return render_template("account_recovery.html", reset=True, error=invalid), 400
+        db.execute("DELETE FROM password_limits WHERE bucket=?", (_bucket("login-account", f"id:{user_id}"),))
+    accounts._renew_session()
+    flash("Senha redefinida. Entre com a nova senha para continuar.")
+    return redirect(url_for("accounts.login"), code=303)
 
 
 @bp.post("/auth/senha/cadastro")

@@ -49,7 +49,7 @@ Cada conta gratuita pode concluir cinco perguntas de estudo por mês, somando to
 
 Em **Navegar até o versículo**, o leitor abre o capítulo no ponto da passagem. A Bíblia exibe duas páginas no computador e uma no celular. Use as setas, o índice de livros ou um gesto lateral no celular para navegar. Após entrar, cada perfil pode marcar favoritos na própria página e ativar o histórico de leitura na **Biblioteca**. O favorito de um sorteio feito durante aquela sessão mantém o horário original.
 
-Na primeira visita, um guia ilustrado apresenta o versículo, a Bíblia, a fita de marcação, o índice e o estudo com IA. Cada etapa pode ser experimentada dentro do tutorial. Use **Pular etapa** para avançar, **Pular tutorial** para voltar à leitura ou **Rever tutorial** no rodapé para recomeçar.
+A primeira visita já mostra o versículo. O botão **Tutorial** no topo, identificado por **?** em telas estreitas, abre um guia ilustrado sobre a leitura, as marcações, o índice e o estudo com IA. Cada etapa pode ser experimentada no guia. Use **Pular etapa** para avançar ou **Pular tutorial** para voltar à leitura.
 
 ### Índice e marca-páginas
 
@@ -61,7 +61,11 @@ Para guardar uma frase, entre na conta, selecione as palavras impressas e use **
 
 ## Configurar a entrada e o acesso ao painel
 
-**Usuário e senha.** O cadastro em `/cadastro` funciona sem serviços externos. A pessoa informa e-mail e celular e escolhe um nome de usuário e uma senha de 12 a 128 caracteres. Pode entrar com o nome ou o e-mail e trocar a senha em **Minha conta** usando a senha atual. A troca encerra as demais sessões desse login. O site ainda não envia e-mails de recuperação. Cadastros por métodos diferentes têm perfis separados, mesmo quando o e-mail coincide.
+**Usuário e senha.** O cadastro em `/cadastro` funciona sem serviços externos. A pessoa informa e-mail e celular e escolhe um nome de usuário e uma senha de 12 a 128 caracteres. Pode entrar com o nome ou o e-mail e trocar a senha em **Minha conta** usando a senha atual. A troca encerra as demais sessões desse login. Cadastros por métodos diferentes têm perfis separados, mesmo quando o e-mail coincide.
+
+**Esqueci minha senha.** A tela de entrada oferece recuperação para contas locais em `/esqueci-a-senha`. Verifique seu domínio de envio no Resend, configure uma chave de envio em `RESEND_API_KEY` e um remetente desse domínio em `PASSWORD_EMAIL_FROM`. Use o endereço do site em `PUBLIC_BASE_URL` e desative o rastreamento de cliques para os links de recuperação. O envio usa HTTPS, inclusive na Render Free. [API de envio do Resend](https://resend.com/docs/api-reference/emails/send-email)
+
+O link vai ao e-mail cadastrado, vale por 30 minutos e abre um formulário para escolher a nova senha. A versão da credencial torna o link de uso único e invalida os links e sessões anteriores quando a senha muda. Pedidos para contas sociais ou endereços desconhecidos mostram a mesma mensagem pública. Se o provedor recusar a mensagem, o log registra a falha sem gravar a chave, o endereço ou o link. No ambiente de testes, a caixa de e-mail é simulada.
 
 O celular também é solicitado ao concluir o cadastro por provedor externo. Contas anteriores completam esse campo na próxima entrada. O proprietário encontra o celular junto ao nome e e-mail no painel de contas.
 

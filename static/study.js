@@ -13,6 +13,7 @@
   const scrollport = page.querySelector("#chat-scrollport");
   const prompts = page.querySelector("#chat-prompts");
   const allowance = page.querySelector("[data-free-allowance]");
+  const quotaDialog = document.querySelector("#study-quota-dialog");
   const passage = page.querySelector(".passage-disclosure");
   let sending = false;
   let controller;
@@ -142,8 +143,22 @@
       allowance.querySelector("[data-remaining]").textContent = String(remaining);
       allowance.querySelector("[data-renewal]").hidden = remaining !== 0;
     }
-    if (form) form.hidden = remaining === 0;
-    if (prompts && remaining === 0) prompts.hidden = true;
+  }
+
+  function openQuotaDialog() {
+    if (!quotaDialog) return;
+    // showModal mantém o foco no diálogo e oferece Escape e navegação por
+    // teclado. O atributo open também permite ler a oferta sem JavaScript.
+    if (typeof quotaDialog.showModal === "function") {
+      if (quotaDialog.open) quotaDialog.close();
+      quotaDialog.showModal();
+    } else {
+      quotaDialog.setAttribute("open", "");
+    }
+  }
+  if (quotaDialog) {
+    if (quotaDialog.hasAttribute("data-open-on-load")) openQuotaDialog();
+    quotaDialog.addEventListener("close", () => question?.focus());
   }
 
   function setCurrent(id, url, title) {
@@ -319,6 +334,7 @@
     let text = "";
     let frame = 0;
     let done = false;
+    let reachedLimit = false;
     const paint = () => {
       frame = 0;
       // Ao subir na conversa, a pessoa pode continuar lendo sem ser puxada
@@ -348,7 +364,8 @@
           notice = problem.message || notice;
           updateAllowance(problem.free_remaining);
           const path = localPath(problem.url);
-          if (path) {
+          reachedLimit = response.status === 429 && problem.code === "monthly_quota";
+          if (path && !reachedLimit) {
             const action = element("a", "Continuar");
             action.href = path;
             errorBox.append(document.createTextNode(notice + " "), action);
@@ -359,7 +376,6 @@
       await receiveLines(response, chunk => {
         if (currentRequest !== uniqueRequest) return;
         if (chunk.type === "start") {
-          setCurrent(chunk.chat_id, chunk.url, message);
           form.querySelector(".chat-consent")?.remove();
         } else if (chunk.type === "delta") {
           text += chunk.text;
@@ -371,6 +387,9 @@
           if (!frame) frame = requestAnimationFrame(paint);
         } else if (chunk.type === "done") {
           done = true;
+          // Só a confirmação final significa que a resposta foi salva. Se o
+          // stream cair antes, o mesmo token recupera a tentativa original.
+          setCurrent(chunk.chat_id, chunk.url, message);
           updateAllowance(chunk.free_remaining);
           text = chunk.answer ?? text;
           cancelAnimationFrame(frame); paint();
@@ -389,8 +408,11 @@
       // para recuperar um envio que o servidor já tenha concluído.
       turn.remove();
       question.value = message;
-      if (!errorBox.textContent) errorBox.textContent = failure.name === "TypeError" ? "Não foi possível conectar. Tente novamente." : failure.message;
-      errorBox.hidden = false;
+      if (reachedLimit) openQuotaDialog();
+      else {
+        if (!errorBox.textContent) errorBox.textContent = failure.name === "TypeError" ? "Não foi possível conectar. Tente novamente." : failure.message;
+        errorBox.hidden = false;
+      }
       if (prompts && !transcript.childElementCount && !form.hidden) prompts.hidden = false;
       status.textContent = "";
     } finally {

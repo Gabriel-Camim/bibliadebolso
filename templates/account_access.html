@@ -43,6 +43,7 @@
         {% if signup or request.args.get('aceite') == '1' %}{{ policies() }}{% endif %}
         <button class="button primary" type="submit">{{ 'Criar conta' if signup else 'Entrar' }}</button>
       </form>
+      {% if not signup %}<p><a href="{{ url_for('password_auth.forgot') }}">Esqueci minha senha</a></p>{% endif %}
       <div class="access-divider"><span>ou continue com</span></div>
       <div class="access-social">
         {# O formulário de senha e os provedores são independentes. Escolher um

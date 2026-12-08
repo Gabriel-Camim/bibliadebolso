@@ -33,6 +33,10 @@
       </a>
       <nav class="main-nav" aria-label="Principal">{{ nav_items() }}</nav>
       <div class="nav-account">
+        {% set tour_label = 'Rever tutorial' if tutorial_seen else 'Abrir tutorial' %}
+        <button class="tutorial-launch" type="button" data-replay-tutorial aria-controls="welcome-tour" aria-haspopup="dialog" aria-label="{{ tour_label }}" title="{{ tour_label }}" hidden>
+          <span class="tutorial-question" aria-hidden="true">?</span><span class="tutorial-word">Tutorial</span>
+        </button>
         <details class="mobile-nav"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary><nav aria-label="Menu do site">{{ nav_items() }}<a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>Índice da Bíblia</a>{% if is_admin %}<a href="/admin">Administração</a>{% endif %}</nav></details>
         {% if is_admin %}<a class="admin-shortcut" href="/admin">Admin</a>{% endif %}
         {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
@@ -48,7 +52,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-foot"><span>{{ icon('book',17) }} Bíblia de Bolso</span>
-    <nav aria-label="Rodapé"><button type="button" data-replay-tutorial hidden>Rever tutorial</button><a href="/sobre">Sobre a IA</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
+    <nav aria-label="Rodapé"><a href="/sobre">Sobre a IA</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
   </footer>
   {# O aviso permanece no fluxo da página e não bloqueia a leitura do versículo. #}
   <aside class="cookie-box" id="cookie-box" aria-label="Preferências de cookies" {% if session.get('cookie_choice') %}hidden{% endif %}>

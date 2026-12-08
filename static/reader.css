@@ -162,6 +162,7 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.9vw,2.6rem) clam
   .explore-art {width:2.8rem;height:3.2rem}
   .reader-actions {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:.45rem}
   .reader-actions .button {padding:.65rem .35rem;gap:.32rem;font-size:.86rem}
+  .reader-actions:has(#annotate-link) #draw {grid-column:1 / -1;justify-self:start}
   .folio .appearance summary {padding:.25rem .58rem}
 }
 @media (max-width:23rem) {
@@ -169,7 +170,7 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.9vw,2.6rem) clam
   .reader-heading-copy {max-width:67%}
   .reading-dateline {font-size:.7rem}
   .folio .appearance summary span:last-child {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-  .reader-actions {grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .reader-actions {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce) {
   .cloud,.lamb-trail {animation-duration:90s}

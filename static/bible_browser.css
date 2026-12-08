@@ -120,6 +120,9 @@
 .verse-tools form { margin:0; }
 .verse-tools button { background:transparent; padding:0 .25rem; text-align:left; }
 .verse-tools .verse-study { background:#e8e3cf; border:1px solid #adb397; border-radius:5px; text-decoration:none; padding:.28rem .52rem; }
+.verse-tools :is(.verse-study,.verse-annotate) {min-height:42px;font-size:.82rem}
+.verse-tools .verse-annotate {gap:.4rem;padding:.32rem .68rem;border:1px solid #ac9269;border-radius:5px;background:#f6ecd3;color:#594625;text-decoration:none}
+.verse-tools .verse-annotate:hover {background:#eadcb9}
 .verse-tools button:disabled { cursor:default; }
 .volume-folio { display:grid; place-items:center; margin-top:auto; color:#78633f; font:italic 500 .93rem var(--serif); }
 .volume-folio span { display:flex; align-items:center; gap:.65rem; }

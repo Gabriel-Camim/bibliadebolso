@@ -1,4 +1,4 @@
-"""Verifica quem recebe o guia e a duração da escolha de cada leitor."""
+"""Verifica a abertura voluntária e a preferência de cada leitor."""
 import sqlite3
 from contextlib import closing
 from pathlib import Path
@@ -34,16 +34,18 @@ class ReadingTutorial(TestCase):
 
     def test_dismiss_and_replay_leave_verse_and_personal_data_untouched(self):
         page = self.client.get("/")
-        self.assertIn(b'data-first="1"', page.data)
+        self.assertNotIn(b'data-first=', page.data)
+        self.assertIn(b'aria-label="Abrir tutorial"', page.data)
         with self.client.session_transaction() as state:
             verse = state["last_verse"]
+            self.assertNotIn("tutorial_seen", state)
         self.assertEqual(self.client.post("/tutorial/visto").status_code, 400)
         self.assertTrue(self.post(self.client, "/tutorial/visto").json["ok"])
         self.assertIsNone(self.client.get_cookie(SEEN_COOKIE))
         with self.client.session_transaction() as state:
             self.assertEqual(state["last_verse"], verse)
         page = self.client.get("/biblia/GEN/1?versiculo=3")
-        self.assertIn(b'data-first="0"', page.data)
+        self.assertNotIn(b'data-first=', page.data)
         self.assertIn(b'data-replay-tutorial', page.data)
         self.assertIn(b'aria-current="location"', page.data)
         with self.app.app_context():
@@ -51,24 +53,24 @@ class ReadingTutorial(TestCase):
 
     def test_persistent_guest_choice_requires_optional_cookie_permission(self):
         self.client.get("/")
-        self.post(self.client, "/tutorial/visto")
         self.post(self.client, "/cookies", choice="preferences")
+        self.post(self.client, "/tutorial/visto")
         self.assertEqual(self.client.get_cookie(SEEN_COOKIE).value, "1")
         self.client.delete_cookie("session")
-        self.assertIn(b'data-first="0"', self.client.get("/").data)
+        self.assertNotIn(b'data-first=', self.client.get("/").data)
         self.post(self.client, "/cookies", choice="essential")
         self.assertIsNone(self.client.get_cookie(SEEN_COOKIE))
 
     def test_known_guest_and_payment_screen_do_not_trigger_first_tour(self):
-        self.assertIn(b'data-first="0"', self.client.get("/assinatura").data)
+        self.assertNotIn(b'data-first=', self.client.get("/assinatura").data)
         with self.client.session_transaction() as state:
             state["last_verse"] = 12
-        self.assertIn(b'data-first="0"', self.client.get("/").data)
+        self.assertNotIn(b'data-first=', self.client.get("/").data)
 
     def test_signed_profile_remembers_across_devices_after_first_tour(self):
         with self.client.session_transaction() as state:
             state["user_id"] = 1
-        self.assertIn(b'data-first="0"', self.client.get("/").data)
+        self.assertNotIn(b'data-first=', self.client.get("/").data)
         with self.app.app_context():
             db = get_db()
             with db:
@@ -77,9 +79,9 @@ class ReadingTutorial(TestCase):
         new_browser = self.app.test_client()
         with new_browser.session_transaction() as state:
             state["user_id"] = 2
-        self.assertIn(b'data-first="1"', new_browser.get("/biblia/GEN/1").data)
+        self.assertIn(b'aria-label="Abrir tutorial"', new_browser.get("/biblia/GEN/1").data)
         self.post(new_browser, "/tutorial/visto")
         other_device = self.app.test_client()
         with other_device.session_transaction() as state:
             state["user_id"] = 2
-        self.assertIn(b'data-first="0"', other_device.get("/").data)
+        self.assertIn(b'aria-label="Rever tutorial"', other_device.get("/").data)

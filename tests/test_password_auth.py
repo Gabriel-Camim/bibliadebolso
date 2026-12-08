@@ -1,9 +1,11 @@
 """Exercita as rotas públicas de autenticação com sessões e banco descartáveis."""
 from pathlib import Path
+from concurrent.futures import Future, ThreadPoolExecutor
+from threading import Barrier
 import os
 from tempfile import TemporaryDirectory
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from urllib.parse import parse_qs, urlsplit
 
 from werkzeug.security import check_password_hash
@@ -220,3 +222,150 @@ class PasswordAccess(TestCase):
         self.post("/conta/excluir", dict(confirmation="EXCLUIR"))
         with self.app.app_context():
             self.assertIsNone(get_db().execute("SELECT * FROM password_credentials").fetchone())
+
+    def recovery_mailbox(self):
+        """Usa a rota e o formato real da API. Só o transporte externo é simulado."""
+        mailbox = []
+        self.app.config.update(RESEND_API_KEY="re_teste", PASSWORD_EMAIL_FROM="contas@example.test",
+                               PUBLIC_BASE_URL="https://biblia.example.test")
+
+        def send(url, *, headers, json, timeout, allow_redirects):
+            self.assertEqual(url, "https://api.resend.com/emails")
+            self.assertFalse(allow_redirects)
+            mailbox.append(json)
+            return Mock(status_code=200, json=lambda: {"id":"entrega-simulada"})
+
+        def run_now(func, *args):
+            # Em produção uma thread envia. Executá-la aqui já deixa o e-mail
+            # disponível para o teste, sem depender de esperas artificiais.
+            done = Future()
+            done.set_result(func(*args))
+            return done
+
+        self.enterContext(patch("password_auth.requests.post", side_effect=send))
+        self.enterContext(patch.object(password_auth.MAIL_POOL, "submit", side_effect=run_now))
+        return mailbox
+
+    def request_reset(self, mailbox):
+        result = self.post("/esqueci-a-senha", {"email": self.data["email"]})
+        self.assertEqual(result.status_code, 303)
+        email = mailbox[-1]
+        self.assertEqual(email["to"], ["Leitor+Site@example.test"])
+        link = next(line for line in email["text"].splitlines() if line.startswith("https://"))
+        parts = urlsplit(link)
+        self.assertEqual(parts.netloc, "biblia.example.test")
+        self.assertEqual(parts.path, "/redefinir-senha")
+        self.assertEqual(parts.query, "")
+        return parts.fragment
+
+    def reset_form(self, token, password="nova frase segura de teste"):
+        return {"token": token, "new_password": password, "repeat_password": password}
+
+    def test_reset_delivered_once_persists_and_revokes_sessions(self):
+        self.signup()
+        mailbox = self.recovery_mailbox()
+        old_session = self.app.test_client()
+        self.login(client=old_session)
+        code = self.request_reset(mailbox)
+        another_code = self.request_reset(mailbox)
+        form = self.reset_form(code)
+        self.assertEqual(self.client.post("/redefinir-senha", data=form).status_code, 400)  # sem CSRF
+        self.assertEqual(self.post("/redefinir-senha", {**form, "repeat_password":"diferente"}).status_code, 400)
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(code, self.password)).status_code, 400)
+        self.assertEqual(self.post("/redefinir-senha", form).location, "/entrar")
+        self.assertEqual(self.post("/redefinir-senha", form).status_code, 400)
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(another_code)).status_code, 400)
+        self.assertEqual(urlsplit(old_session.get("/conta").location).path, "/entrar")
+        self.assertEqual(urlsplit(self.login().location).path, "/entrar")
+        self.assertEqual(self.login(password=form["new_password"]).location, "/biblioteca")
+        with self.app.app_context():
+            credential = get_db().execute("SELECT version,password_hash FROM password_credentials").fetchone()
+            self.assertEqual(credential["version"], 2)
+            self.assertTrue(check_password_hash(credential["password_hash"], form["new_password"]))
+
+    def test_expiration_tampering_change_and_deletion(self):
+        self.signup()
+        mailbox = self.recovery_mailbox()
+        # Avançar o relógio do Flask invalidaria também os cookies desse
+        # navegador. Emitimos apenas o token de teste com data antiga.
+        with self.app.app_context(), patch("itsdangerous.timed.TimestampSigner.get_timestamp", return_value=100):
+            old = password_auth._reset_signer().dumps([1, 1, "aleatorio"])
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(old)).status_code, 400)
+        valid = self.request_reset(mailbox)
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(valid+"abc")).status_code, 400)
+        self.post("/conta/senha", {"current_password": self.password, "new_password":"outra senha segura local"})
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(valid)).status_code, 400)
+        before_deletion = self.request_reset(mailbox)
+        self.post("/conta/excluir", {"confirmation":"ERRADO"})
+        self.assertEqual(self.client.get("/conta").status_code, 200)
+        self.post("/conta/excluir", {"confirmation":"EXCLUIR"})
+        self.assertEqual(self.post("/redefinir-senha", self.reset_form(before_deletion)).status_code, 400)
+        with self.app.app_context():
+            self.assertIsNone(get_db().execute("SELECT id FROM users").fetchone())
+            self.assertEqual(get_db().execute("SELECT created FROM account_totals").fetchone()[0], 1)
+
+    def test_delivery_unconfigured_failure_and_unknown_identity(self):
+        self.signup()
+        self.app.config.update(RESEND_API_KEY="", PASSWORD_EMAIL_FROM="")
+        unavailable = self.client.get("/esqueci-a-senha")
+        self.assertEqual(unavailable.status_code, 503)
+        self.assertIn("/privacidade#contato", unavailable.get_data(as_text=True))
+        self.assertEqual(self.post("/esqueci-a-senha", {"email": self.data["email"]}).status_code, 503)
+        mailbox = self.recovery_mailbox()
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name) VALUES('abc','social@example.test','Social')")
+        for email in ("social@example.test", "sem-conta@example.test"):
+            self.assertEqual(self.post("/esqueci-a-senha", {"email": email}).status_code, 303)
+        self.assertEqual(mailbox, [])
+        with (self.assertLogs(self.app.logger, level="WARNING") as logs,
+              patch("password_auth.requests.post", return_value=Mock(status_code=403))):
+            self.assertEqual(self.post("/esqueci-a-senha", {"email": self.data["email"]}).status_code, 303)
+        self.assertIn("HTTP 403", logs.output[0])
+        self.assertNotIn("leitor", logs.output[0].lower())
+        self.assertNotIn("re_teste", logs.output[0])
+        self.assertEqual(self.post("/esqueci-a-senha", {"email":"invalido"}).status_code, 400)
+
+    def test_reset_quota_and_delete_with_subscription(self):
+        self.signup()
+        mailbox = self.recovery_mailbox()
+        for _ in range(4):
+            self.assertEqual(self.post("/esqueci-a-senha", {"email": self.data["email"]}).status_code, 303)
+        self.assertEqual(len(mailbox), 3)
+        self.app.config["STRIPE_SECRET_KEY"] = "sk_test_exemplo"
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("""INSERT INTO billing_orders
+                    (id,user_id,created,offer_revision,payload,state,customer,subscription,sub_status)
+                    VALUES('pedido',1,0,1,'{}','complete','cliente','assinatura','active')""")
+        self.post("/conta/excluir", {"confirmation":"EXCLUIR"})
+        self.assertEqual(self.client.get("/conta").status_code, 200)
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE billing_orders SET sub_status='canceled'")
+        self.post("/conta/excluir", {"confirmation":"EXCLUIR"})
+        with self.app.app_context():
+            self.assertIsNone(get_db().execute("SELECT * FROM password_credentials").fetchone())
+            self.assertIsNone(get_db().execute("SELECT user_id FROM billing_orders").fetchone()[0])
+
+    def test_two_browsers_cannot_consume_the_same_reset(self):
+        self.signup()
+        token = self.request_reset(self.recovery_mailbox())
+        gate = Barrier(2, timeout=5)
+        real_hash = password_auth.generate_password_hash
+        def together(secret, *, method):
+            # Ambos os POSTs já verificaram token e versão. Depois dessa
+            # barreira eles competem para confirmar no mesmo arquivo de banco.
+            gate.wait()
+            return real_hash(secret, method=method)
+        def submit(secret):
+            browser = self.app.test_client()
+            return self.post("/redefinir-senha", self.reset_form(token, secret), browser).status_code
+        with patch("password_auth.generate_password_hash", side_effect=together), ThreadPoolExecutor(2) as pool:
+            results = list(pool.map(submit, ["senha segura do navegador A", "senha segura do navegador B"]))
+        self.assertEqual(sorted(results), [303, 400])
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT version FROM password_credentials").fetchone()[0], 2)

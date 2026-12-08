@@ -39,6 +39,9 @@
       </div>
       <div class="reader-actions">
         <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
+        {% if not g.user or not g.user.disabled %}
+          <a class="button secondary" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',17) }} Anotar</a>
+        {% endif %}
         <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
       </div>
       <div id="draw-error" role="status"></div>

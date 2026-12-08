@@ -241,6 +241,7 @@ def create_app(config=None):
                        book=verse["book_code"], chapter=verse["chapter"], start_verse=verse["start_verse"],
                        bookmark_index_url=bookmark_index_url(verse),
                        bible_url=url_for("bible.locate", verse_id=verse["id"]),
+                       annotate_url=url_for("bible.annotate", verse_id=verse["id"]),
                        study_url=url_for("study.start", verse_id=verse["id"]))
 
     @app.get("/sobre")

@@ -88,8 +88,8 @@ class ReaderFlow(TestCase):
         self.assertEqual(generated.json["study_url"], f"/estudar/{third}")
         landing = self.client.get(generated.json["study_url"], follow_redirects=True)
         self.assertEqual(landing.status_code, 200)
-        self.assertEqual(landing.request.path, "/assinatura")
-        self.assertEqual(landing.request.args["verse_id"], str(third))
+        self.assertEqual(landing.request.path, "/entrar")
+        self.assertEqual(landing.request.args["next"], f"/estudar/{third}")
         db = sqlite3.connect(self.database)
         try:
             self.assertEqual(db.execute("SELECT sum(visits), sum(verses) FROM daily_metrics").fetchone(), (2, 3))

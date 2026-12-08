@@ -1,7 +1,6 @@
 {# showModal() coloca a cena na camada superior do navegador. O JavaScript
    só pede a primeira ilustração quando alguém realmente entra no tutorial. #}
 <dialog class="welcome-tour" id="welcome-tour" aria-labelledby="tour-title" aria-describedby="tour-copy"
-        data-first="{{ '1' if g.offer_tutorial and request.endpoint and not error else '0' }}"
         data-seen-url="{{ url_for('tutorial.remember') }}" data-token="{{ csrf_token() }}"
         data-welcome="{{ url_for('static',filename='personagens/jesus-acolhe.png') }}"
         data-reading="{{ url_for('static',filename='personagens/jesus-le.png') }}"
