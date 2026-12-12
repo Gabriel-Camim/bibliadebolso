@@ -68,7 +68,14 @@ DEFAULT_SETTINGS = {
     "pickup_enabled": "0", "pickup_text": "Retirada em mãos combinada pelo WhatsApp.",
     "whatsapp": "", "contact_email": "", "abandon_coupon": "",
     "affiliate_shop_pct": "10",        # comissão do afiliado sobre o valor dos produtos
+    # Melhor Envio (cotação real e etiquetas). O token fica na variável MELHOR_ENVIO_TOKEN, nunca aqui.
+    "me_enabled": "0", "me_insure": "1", "me_services": "", "me_extra_cents": "0",
+    "me_origin_cep": "", "me_width_cm": "11", "me_height_cm": "3", "me_length_cm": "16", "me_weight_g": "120",
+    "me_from_name": "", "me_from_document": "", "me_from_ie": "", "me_from_phone": "", "me_from_email": "",
+    "me_from_street": "", "me_from_number": "", "me_from_complement": "", "me_from_district": "",
+    "me_from_city": "", "me_from_uf": "",
 }
+ME_KEYS = [k for k in DEFAULT_SETTINGS if k.startswith("me_")]
 SEED_PRODUCT = {
     "slug": "biblia-nfc", "name": "Bíblia NFC · Chaveiro",
     "tagline": "A Palavra no seu chaveiro. Encoste o celular e abra o versículo do dia.",
@@ -117,6 +124,8 @@ ORDER_COLUMNS = {
     "invoice_number": "TEXT NOT NULL DEFAULT ''", "invoice_key": "TEXT NOT NULL DEFAULT ''", "invoice_url": "TEXT NOT NULL DEFAULT ''",
     "invoice_date": "TEXT NOT NULL DEFAULT ''", "cost_cents": "INTEGER NOT NULL DEFAULT 0",
     "mail_tracking_at": "INTEGER NOT NULL DEFAULT 0", "preparing_at": "INTEGER", "internal_note": "TEXT NOT NULL DEFAULT ''",
+    "me_service": "INTEGER NOT NULL DEFAULT 0", "me_label_id": "TEXT NOT NULL DEFAULT ''",
+    "me_status": "TEXT NOT NULL DEFAULT ''", "me_cost_cents": "INTEGER NOT NULL DEFAULT 0",
 }
 
 
@@ -323,7 +332,7 @@ def cart_items(db, cart):
     return items
 
 
-def price_cart(db, cart, uf="", coupon=None, method="stripe", delivery="envio"):
+def price_cart(db, cart, uf="", coupon=None, method="stripe", delivery="envio", option=None):
     items = cart_items(db, cart)
     quantity = sum(q for _, q in items)
     subtotal = sum(p["price_cents"] * q for p, q in items)
@@ -340,6 +349,11 @@ def price_cart(db, cart, uf="", coupon=None, method="stripe", delivery="envio"):
     pix_discount = round((subtotal - discount) * pix_pct / 100)
     after = subtotal - discount - pix_discount
     ship = shipping_for(uf, after, delivery) if (uf or delivery == "retirada") else None
+    if option and delivery != "retirada":
+        # Opção cotada no Melhor Envio: vale o preço e o prazo reais; o frete grátis por valor continua valendo.
+        free_at_now = setting_int("free_shipping_cents")
+        free_now = after >= free_at_now > 0
+        ship = (0 if free_now else option["price"], option["min"], option["max"], free_now)
     shipping = 0
     if ship and delivery != "retirada":
         # O frete grátis por valor zera a tabela por estado; o valor fixo por item que você definiu num anúncio continua valendo.
@@ -432,7 +446,7 @@ def _product_page(db, item, review_rows, social_count):
         "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, tiers=tiers,
         sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
-        handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1")
+        handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active())
 
 
 @bp.get("/loja/midia/<int:media_id>")
@@ -460,6 +474,113 @@ def shipping_quote():
     ship = priced["ship"]
     return jsonify(price=ship[0], min=ship[1], max=ship[2], free=ship[3], free_missing=priced["free_missing"],
                    handling=setting_int("handling_days")) if ship else (jsonify(error="Não entregamos nesse estado."), 404)
+
+
+# ───────────────────────── Melhor Envio ─────────────────────────
+
+def me_active():
+    """Cotação real ligada: o administrador ativou e o token existe."""
+    import melhor_envio
+    return setting("me_enabled") == "1" and melhor_envio.configured()
+
+
+def _me_settings():
+    return {key: setting(key) for key in ME_KEYS}
+
+
+def _box_for(entries):
+    """Caixa única do pedido. `entries` = [(peso_unitario_g, unidades)]. Sem peso cadastrado, vale o peso padrão por unidade."""
+    import melhor_envio
+    units = sum(max(1, int(q)) for _, q in entries)
+    known = all(w > 0 for w, _ in entries) and entries
+    grams = sum(w * q for w, q in entries) if known else 0
+    return melhor_envio.package(units, grams, _me_settings())
+
+
+def _cart_entries(items):
+    return [(p["weight_g"], q * max(1, p["pack_qty"])) for p, q in items]
+
+
+_me_hits = {}
+
+
+def _me_throttled():
+    """No máximo 40 consultas ao Melhor Envio a cada 10 minutos por visitante (o cache já poupa as repetidas)."""
+    ip = (request.access_route[0] if request.access_route else request.remote_addr) or "?"
+    now = time.time()
+    hits = [t for t in _me_hits.get(ip, []) if now - t < 600]
+    if len(hits) >= 40:
+        _me_hits[ip] = hits
+        return True
+    hits.append(now)
+    if len(_me_hits) > 2000:
+        _me_hits.clear()
+    _me_hits[ip] = hits
+    return False
+
+
+def me_options(db, items, after, cep):
+    """Opções cotadas para o carrinho e CEP. Levanta MelhorEnvioError."""
+    import melhor_envio
+    box = _box_for(_cart_entries(items))
+    return melhor_envio.quote(cep, box, after, _me_settings())
+
+
+@bp.get("/loja/frete/opcoes")
+def shipping_options():
+    """Opções reais de frete (Correios, Jadlog…) para o CEP, já com o total do pedido para cada uma."""
+    import melhor_envio
+    db = get_db()
+    prime(db)
+    if not me_active():
+        return jsonify(enabled=False)
+    cep = re.sub(r"\D", "", request.args.get("cep", ""))[:8]
+    if len(cep) != 8:
+        return jsonify(error="Informe o CEP com 8 números."), 400
+    if _me_throttled():
+        return jsonify(error="Muitas consultas seguidas. Espere um instante."), 429
+    slug = request.args.get("slug", "")
+    qty = max(1, min(request.args.get("qty", 1, type=int) or 1, 100))
+    cart = {slug: qty} if slug else _cart()
+    user = current_user()
+    coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
+    base = price_cart(db, cart, "", coupon, "stripe")
+    if not base["lines"]:
+        return jsonify(error="Seu carrinho está vazio."), 400
+    try:
+        options = me_options(db, base["lines"], base["after"], cep)
+    except melhor_envio.MelhorEnvioError as exc:
+        current_app.logger.warning("Melhor Envio (cotação): %s", exc)
+        return jsonify(error="Não conseguimos calcular o frete agora.", fallback=True), 503
+    if not options:
+        return jsonify(error="Nenhuma transportadora atende esse CEP com essa embalagem.", options=[]), 404
+    out = []
+    for opt in options:
+        stripe = price_cart(db, cart, "", coupon, "stripe", option=opt)
+        pix = price_cart(db, cart, "", coupon, "pix", option=opt)
+        out.append({"service": opt["service"], "label": opt["label"], "min": opt["min"], "max": opt["max"], "ship": stripe["shipping"], "free": stripe["ship"][3] if stripe["ship"] else False,
+                    "total": stripe["total"], "total_pix": pix["total"]})
+    return jsonify(enabled=True, options=out, handling=setting_int("handling_days"))
+
+
+def _chosen_option(db, coupon, cep, service):
+    """Confere no servidor a opção escolhida (o preço nunca vem do navegador). Devolve (opção|None, erro|'').
+    Se o Melhor Envio estiver fora do ar, o pedido segue com a tabela por estado."""
+    import melhor_envio
+    base = price_cart(db, _cart(), "", coupon, "stripe")
+    try:
+        options = me_options(db, base["lines"], base["after"], cep)
+    except melhor_envio.MelhorEnvioError as exc:
+        current_app.logger.warning("Melhor Envio (checkout): %s", exc)
+        return None, ""
+    if not options:
+        return None, ""
+    if not service:
+        return None, "Escolha a forma de envio."
+    for opt in options:
+        if opt["service"] == service:
+            return opt, ""
+    return None, "A forma de envio escolhida mudou. Escolha de novo."
 
 
 # ───────────────────────── Carrinho ─────────────────────────
@@ -563,7 +684,7 @@ def checkout():
                                pix=price_cart(db, _cart(), uf, coupon, "pix"), coupon=coupon, ufs=UFS, uf=uf,
                                user=user, method=method, delivery=delivery,
                                pickup=setting("pickup_enabled") == "1", pix_pct=setting_int("manual_pix_pct"),
-                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready())
+                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready(), me=me_active())
     form = request.form
     uf = form.get("uf", "").upper()
     delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
@@ -577,7 +698,12 @@ def checkout():
         if uf not in UFS: errors.append("Escolha o estado.")
         if len(cep) != 8: errors.append("O CEP precisa ter 8 números.")
         if not (street and _clean(form.get("street_no")) and district and city): errors.append("Complete o endereço de entrega.")
-    priced = price_cart(db, _cart(), uf, coupon, method, delivery)
+    option = None
+    if delivery == "envio" and not errors and me_active():
+        option, why = _chosen_option(db, coupon, cep, form.get("me_service", type=int))
+        if why:
+            errors.append(why)
+    priced = price_cart(db, _cart(), uf, coupon, method, delivery, option)
     if delivery == "envio" and not priced["ship"] and uf in UFS: errors.append("Não entregamos nesse estado.")
     for product_row, qty in priced["lines"]:
         if qty > product_row["stock"]:
@@ -601,8 +727,8 @@ def checkout():
     try:
         db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
                       city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
-                      gift_message,status,livemode,created,channel,company,document,cost_cents)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                      gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service)
+                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                    (order_id, _next_number(db), user["id"] if user else None, email, name,
                     _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
                     _clean(form.get("complement"), 60), district, city, uf if delivery == "envio" else "",
@@ -610,7 +736,8 @@ def checkout():
                     priced["shipping"], priced["total"], coupon["code"] if coupon else "", affiliate_id,
                     _clean(form.get("gift_message"), 240) if form.get("gift") else "",
                     "awaiting_pix" if method == "pix" else "pending", _live(), _now(), channel,
-                    _clean(form.get("company"), 120), re.sub(r"[^0-9A-Za-z./-]", "", form.get("document", ""))[:20], cost_total))
+                    _clean(form.get("company"), 120), re.sub(r"[^0-9A-Za-z./-]", "", form.get("document", ""))[:20], cost_total,
+                    option["label"][:40] if option else "", option["service"] if option else 0))
         db.commit()
     except Exception:
         db.rollback()
@@ -751,6 +878,9 @@ def estimate(order, db=None):
 def tracking_url(order):
     if not order["tracking"]:
         return ""
+    if order["me_label_id"]:
+        import melhor_envio
+        return melhor_envio.tracking_link(order["tracking"])
     return "https://rastreamento.correios.com.br/app/index.php?objeto=" + order["tracking"] if \
         order["carrier"].lower() in ("", "correios", "pac", "sedex") else ""
 
@@ -1039,6 +1169,9 @@ def admin_order(order_id):
                               WHERE id=? AND status IN ('paid','preparing','shipped')""",
                            (now, _clean(request.form.get("carrier"), 30) or "Correios",
                             _clean(request.form.get("tracking"), 40).upper(), order_id))
+            elif action in ("me_comprar", "me_rastrear", "me_etiqueta"):
+                db.commit()
+                return _me_action(db, row, action)
             elif action == "entregue":
                 db.execute("UPDATE shop_orders SET status='delivered',delivered_at=? WHERE id=? AND status='shipped'", (now, order_id))
             elif action == "cancelar":
@@ -1065,7 +1198,129 @@ def admin_order(order_id):
         return redirect(url_for("shop.admin_order", order_id=order_id), code=303)
     codes = db.execute("SELECT * FROM shop_nfc WHERE order_id=? ORDER BY idx", (order_id,)).fetchall()
     return render_template("admin_shop_order.html", o=row, items=json.loads(row["items"]), labels=STATUS_LABEL,
-                           codes=codes, base=_site_base(), money=_money, track=tracking_url(row))
+                           codes=codes, base=_site_base(), money=_money, track=tracking_url(row),
+                           me=_me_state(row))
+
+
+def _me_state(row):
+    """O que o painel mostra sobre a etiqueta deste pedido."""
+    import melhor_envio
+    if row["delivery"] == "retirada":
+        return None
+    settings = _me_settings()
+    return {"configured": melhor_envio.configured(), "env": melhor_envio.environment(),
+            "missing": melhor_envio.missing_sender(settings), "service": row["me_service"],
+            "label": row["me_label_id"], "status": row["me_status"], "cost": row["me_cost_cents"],
+            "can_buy": row["status"] in ("paid", "preparing") and not row["me_label_id"]}
+
+
+def _order_lines_for_label(db, row):
+    lines = json.loads(row["items"])
+    prepared, entries = [], []
+    for line in lines:
+        product = db.execute("SELECT weight_g,pack_qty FROM shop_products WHERE slug=?", (line["slug"],)).fetchone()
+        weight = product["weight_g"] if product else 0
+        units = line["qty"] * max(1, line.get("pack", 1))
+        entries.append((weight, units))
+        prepared.append({"name": line["name"], "qty": line["qty"], "unit": line["unit"]})
+    return prepared, entries
+
+
+def _me_action(db, row, action):
+    """Compra a etiqueta, devolve o link de impressão ou puxa o rastreio. Mensagens claras, nada de estourar."""
+    import melhor_envio
+    order_id = row["id"]
+    back = redirect(url_for("shop.admin_order", order_id=order_id), code=303)
+    try:
+        if action == "me_comprar":
+            if row["me_label_id"] or row["status"] not in ("paid", "preparing"):
+                flash("Este pedido não pode comprar etiqueta agora.")
+                return back
+            settings = _me_settings()
+            missing = melhor_envio.missing_sender(settings)
+            if missing:
+                flash("Falta preencher em Configuração da loja: " + ", ".join(missing) + ".")
+                return back
+            if not row["me_service"]:
+                flash("Este pedido foi feito sem cotação do Melhor Envio. Registre o envio manualmente.")
+                return back
+            document = re.sub(r"\D", "", row["document"] or request.form.get("document", ""))
+            if len(document) not in (11, 14):
+                flash("Informe o CPF ou CNPJ do destinatário (a transportadora exige).")
+                return back
+            lines, entries = _order_lines_for_label(db, row)
+            result = melhor_envio.buy_label(row, lines, _box_for(entries), row["me_service"], document, settings)
+            with db:
+                db.execute("UPDATE shop_orders SET me_label_id=?, me_status=?, me_cost_cents=?, document=? WHERE id=?",
+                           (result["id"], result["status"], result["price"], document, order_id))
+            flash("Etiqueta comprada e gerada. Agora é só imprimir.", "toast")
+        elif action == "me_etiqueta":
+            if not row["me_label_id"]:
+                flash("Ainda não há etiqueta neste pedido.")
+                return back
+            return redirect(melhor_envio.label_url(row["me_label_id"]), code=303)
+        else:
+            sync_tracking(db, row)
+            flash("Rastreio atualizado.", "toast")
+    except melhor_envio.MelhorEnvioError as exc:
+        flash("Melhor Envio: " + str(exc))
+    return back
+
+
+def sync_tracking(db, row):
+    """Lê o rastreio da etiqueta e, quando há código, marca o pedido como enviado (e depois entregue)."""
+    import melhor_envio
+    info = melhor_envio.tracking([row["me_label_id"]]).get(row["me_label_id"]) or {}
+    return apply_tracking(db, row["id"], info.get("tracking") or "", str(info.get("status") or ""),
+                          delivered=bool(info.get("delivered_at")))
+
+
+def apply_tracking(db, order_id, code, status, delivered=False):
+    now = _now()
+    code = re.sub(r"[^0-9A-Za-z]", "", code or "").upper()[:40]
+    with db:
+        if status:
+            db.execute("UPDATE shop_orders SET me_status=? WHERE id=?", (status[:30], order_id))
+        if code:
+            db.execute("""UPDATE shop_orders SET status='shipped', shipped_at=coalesce(shipped_at,?), tracking=?,
+                          carrier=CASE WHEN carrier='' THEN 'Melhor Envio' ELSE carrier END,
+                          mail_shipped=CASE WHEN tracking=? THEN mail_shipped ELSE 0 END
+                          WHERE id=? AND status IN ('paid','preparing','shipped')""", (now, code, code, order_id))
+        if delivered:
+            db.execute("UPDATE shop_orders SET status='delivered', delivered_at=? WHERE id=? AND status='shipped'", (now, order_id))
+    return code
+
+
+@bp.post("/loja/webhook/melhorenvio")
+def melhor_envio_webhook():
+    """Avisos do Melhor Envio (postado, entregue…). Só vale com a assinatura X-ME-Signature correta."""
+    import melhor_envio
+    body = request.get_data()
+    if not melhor_envio.valid_signature(body, request.headers.get("X-ME-Signature", "")):
+        return jsonify(error="assinatura inválida"), 401
+    payload = request.get_json(silent=True) or {}
+    data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
+    label_id = str(data.get("id") or data.get("order_id") or "")
+    event = str(payload.get("event") or "")
+    if not label_id:
+        return jsonify(ok=True)
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_orders WHERE me_label_id=?", (label_id,)).fetchone()
+    if row is None:
+        return jsonify(ok=True)
+    delivered = event == "order.delivered"
+    code = str(data.get("tracking") or "")
+    if event in ("order.posted", "order.delivered") and not code:
+        try:
+            code = (melhor_envio.tracking([label_id]).get(label_id) or {}).get("tracking") or ""
+        except melhor_envio.MelhorEnvioError:
+            code = ""
+    apply_tracking(db, row["id"], code, event.replace("order.", ""), delivered=delivered)
+    try:
+        flush_emails()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar e-mails do pedido %s", row["id"])
+    return jsonify(ok=True)
 
 
 @bp.get("/ademir/loja/nfc.csv")
@@ -1112,8 +1367,12 @@ def admin_config():
 
         with db:
             for key in DEFAULT_SETTINGS:
-                if key == "pickup_enabled":
+                if key in ("pickup_enabled", "me_enabled", "me_insure"):
                     value = "1" if form.get(key) else "0"
+                elif key in ("me_origin_cep", "me_from_document", "me_from_phone"):
+                    value = re.sub(r"\D", "", form.get(key, ""))[:20]
+                elif key == "me_services":
+                    value = ",".join(re.findall(r"\d+", form.get(key, "")))[:60]
                 elif key not in form:
                     continue
                 elif key.endswith("_cents"):
@@ -1133,7 +1392,10 @@ def admin_config():
         return redirect(url_for("shop.admin_config"), code=303)
     settings = {k: setting(k) for k in DEFAULT_SETTINGS}
     ship = {r["uf"]: r for r in db.execute("SELECT * FROM shop_shipping")}
-    return render_template("admin_shop_config.html", s=settings, ship=ship, regions=REGIONS, money=_money)
+    import melhor_envio
+    return render_template("admin_shop_config.html", s=settings, ship=ship, regions=REGIONS, money=_money,
+                           me_env="produção" if melhor_envio.environment() == "production" else "teste (sandbox)",
+                           me_token=melhor_envio.configured(), webhook_url=_site_base() + "/loja/webhook/melhorenvio")
 
 
 def _money_in(text):

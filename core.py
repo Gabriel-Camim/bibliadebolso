@@ -166,8 +166,8 @@ def csrf_token():
 
 
 def protect_forms():
-    """O webhook usa a assinatura da Stripe. Os formulários usam o token de sessão."""
-    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint == "billing.webhook":
+    """Os webhooks usam a assinatura do provedor (Stripe, Melhor Envio). Os formulários usam o token de sessão."""
+    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook"):
         return
     supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
     expected = session.get("_csrf", "")

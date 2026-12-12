@@ -108,3 +108,17 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
   Outros módulos pedem som com `window.dispatchEvent(new CustomEvent("biblia:sound", {detail:"chime"}))` ou `data-sfx="nome"` no elemento (`none` silencia).
 - **Trilhas**: `python tools/make_audio.py` gera `static/audio/{amanhecer,calmaria,noite-estrelada}.m4a` (96 s, laço, síntese própria; precisa de numpy, scipy, ffmpeg).
   O service worker não intercepta `/static/audio/` (pedidos Range). A música abaixa quando outro áudio (voz) toca.
+
+## Rodada 3i
+
+- **Folheador** (`bible_browser.js`, `/biblia/paginas.json`): barra de páginas abaixo do livro; arrastar faz folhas voarem, soltar navega. Teclado com debounce de 600 ms.
+- **/oracao** (`prayer.py`, `oracao.html/css/js`): altar virtual com velas, luz, Jesus ouvindo, silêncio com tempo e trilha `presenca` (4ª faixa, `tools/make_audio.py presenca`).
+- **Sons**: brisa no menu/barra, papel ao virar página. `sound.js` expõe `pick(id)` e `state`, e dispara `biblia:sound-state`.
+
+## Melhor Envio (`melhor_envio.py`)
+
+- Variáveis na Render: `MELHOR_ENVIO_TOKEN`, `MELHOR_ENVIO_ENV` (`sandbox` padrão | `production`), `MELHOR_ENVIO_CONTACT`, `MELHOR_ENVIO_WEBHOOK_SECRET`.
+- Ligar em `/ademir/loja/configuracao` ("Frete real · Melhor Envio"): CEP de origem, caixa, remetente. Desligado ou sem token, a loja usa a tabela por estado.
+- Checkout: `/loja/frete/opcoes?cep=` devolve opções com total; o servidor recota e confere `me_service` no POST (o preço nunca vem do navegador). Se a API cair, o pedido segue pela tabela.
+- Pedido no painel: comprar etiqueta (cart → checkout com saldo da carteira → generate), imprimir, atualizar rastreio. Webhook: `POST /loja/webhook/melhorenvio` com `X-ME-Signature` (HMAC-SHA256 do corpo com o segredo do app).
+- Testes: `tests/test_melhor_envio.py` (API simulada). Nunca foi chamada a API real a partir daqui (a rede do contêiner não alcança o Melhor Envio).

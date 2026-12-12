@@ -13,12 +13,15 @@
       <label>E-mail<input name="email" type="email" required autocomplete="email" value="{{ user.email if user and user['email'] else '' }}"></label>
       <label>WhatsApp (para avisos do envio)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></label>
       {% if pickup %}<fieldset class="choice"><legend>Entrega</legend>
-        <label><input type="radio" name="delivery" value="envio" {{ 'checked' if delivery!='retirada' }}> Envio pelos Correios</label>
+        <label><input type="radio" name="delivery" value="envio" {{ 'checked' if delivery!='retirada' }}> Envio pelo Brasil todo</label>
         <label><input type="radio" name="delivery" value="retirada" {{ 'checked' if delivery=='retirada' }}> Retirada em mãos</label></fieldset>{% endif %}
       <div id="address" {{ 'hidden' if delivery=='retirada' }}>
         <h2>Endereço de entrega</h2>
         <div class="two"><label>CEP<input name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000"></label>
           <label>Estado<select name="uf" autocomplete="address-level1"><option value="">Escolha</option>{% for u in ufs %}<option {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select></label></div>
+        {% if me %}<fieldset class="choice me-box" id="me-box" data-url="{{ url_for('shop.shipping_options') }}" hidden>
+          <legend>Forma de envio</legend><div id="me-list" aria-live="polite"><p class="shop-fine">Digite o CEP para ver as opções.</p></div>
+          <input type="hidden" name="me_service" id="me-service"></fieldset>{% endif %}
         <label>Rua<input name="street" autocomplete="address-line1"></label>
         <div class="two"><label>Número<input name="street_no" autocomplete="off"></label><label>Complemento<input name="complement" autocomplete="address-line2"></label></div>
         <div class="two"><label>Bairro<input name="district"></label><label>Cidade<input name="city" autocomplete="address-level2"></label></div>
@@ -28,9 +31,9 @@
       <h2>Pagamento</h2>
       <fieldset class="choice pay">
         <label class="pay-opt"><input type="radio" name="method" value="stripe" {{ 'checked' if method!='pix' }} {{ 'disabled' if not stripe_ready }}>
-          <span><strong>Cartão ou PIX pela Stripe</strong><small>{{ 'Pagamento seguro. Pedido confirmado na hora.' if stripe_ready else 'Em preparação.' }}</small></span><b>{{ c.total|brl if method!='pix' else '' }}</b></label>
+          <span><strong>Cartão ou PIX pela Stripe</strong><small>{{ 'Pagamento seguro. Pedido confirmado na hora.' if stripe_ready else 'Em preparação.' }}</small></span><b id="pay-stripe-total">{{ c.total|brl if method!='pix' else '' }}</b></label>
         {% if pix_enabled or pix_pct %}<label class="pay-opt"><input type="radio" name="method" value="pix" {{ 'checked' if method=='pix' or not stripe_ready }}>
-          <span><strong>PIX manual{% if pix_pct %} · {{ pix_pct }}% a mais de desconto{% endif %}</strong><small>Você paga e confirmamos em algumas horas.</small></span><b>{{ pix.total|brl }}</b></label>{% endif %}
+          <span><strong>PIX manual{% if pix_pct %} · {{ pix_pct }}% a mais de desconto{% endif %}</strong><small>Você paga e confirmamos em algumas horas.</small></span><b id="pay-pix-total">{{ pix.total|brl }}</b></label>{% endif %}
       </fieldset>
       <button class="button primary shop-cta" type="submit">Confirmar pedido</button>
       <p class="shop-fine">{{ icon('shield',14) }} 7 dias para desistir, por lei. Seus dados servem só para a entrega e o contato sobre o pedido.</p>
@@ -40,8 +43,8 @@
       <dl class="sum"><div><dt>Produtos</dt><dd>{{ c.subtotal|brl }}</dd></div>
         {% if c.discount %}<div class="ok"><dt>Desconto ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
         {% if c.pix_discount %}<div class="ok"><dt>Desconto PIX</dt><dd>− {{ c.pix_discount|brl }}</dd></div>{% endif %}
-        <div><dt>Frete</dt><dd>{% if not c.ship %}calculado pelo estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
-        <div class="total"><dt>Total</dt><dd>{{ c.total|brl }}</dd></div></dl>
+        <div><dt>Frete</dt><dd id="sum-ship">{% if not c.ship %}{{ 'calculado pelo CEP' if me else 'calculado pelo estado' }}{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
+        <div class="total"><dt>Total</dt><dd id="sum-total">{{ c.total|brl }}</dd></div></dl>
       <p class="shop-fine">O valor final é conferido pelo servidor com o estado escolhido.</p>
     </aside>
   </form>

@@ -23,6 +23,32 @@
   <label>E-mail de contato<input name="contact_email" value="{{ s.contact_email }}"></label>
   <label class="check"><input type="checkbox" name="pickup_enabled" {{ 'checked' if s.pickup_enabled=='1' }}> Permitir retirada em mãos</label>
   <label>Texto da retirada<input name="pickup_text" value="{{ s.pickup_text }}"></label></div>
+<div class="card admin-form" id="melhor-envio"><h2>Frete real · Melhor Envio</h2>
+  <p class="shop-fine">Cota Correios, Jadlog e outras no checkout e compra a etiqueta pelo painel do pedido.
+    O token fica só no servidor (variável <code>MELHOR_ENVIO_TOKEN</code> na Render). Ambiente atual: <strong>{{ me_env }}</strong>
+    · token {{ 'configurado' if me_token else 'não configurado' }}. Se o Melhor Envio sair do ar, o checkout usa a tabela por estado abaixo.</p>
+  <label class="check"><input type="checkbox" name="me_enabled" {{ 'checked' if s.me_enabled=='1' }}> Usar cotação real no checkout</label>
+  <label class="check"><input type="checkbox" name="me_insure" {{ 'checked' if s.me_insure=='1' }}> Declarar o valor do pedido (seguro)</label>
+  <div class="two"><label>CEP de origem<input name="me_origin_cep" inputmode="numeric" value="{{ s.me_origin_cep }}" placeholder="00000000"></label>
+    <label>Acréscimo por pedido (R$)<input name="me_extra_cents" value="{{ '%.2f'|format(s.me_extra_cents|int/100) }}"></label></div>
+  <label>Serviços permitidos (números separados por vírgula; vazio = todos)<input name="me_services" value="{{ s.me_services }}" placeholder="1,2,3,4 (1 PAC, 2 SEDEX, 3 .Package, 4 .Com)"></label>
+  <h3>Caixa padrão (uma unidade)</h3>
+  <div class="two"><label>Largura (cm)<input name="me_width_cm" inputmode="numeric" value="{{ s.me_width_cm }}"></label>
+    <label>Comprimento (cm)<input name="me_length_cm" inputmode="numeric" value="{{ s.me_length_cm }}"></label></div>
+  <div class="two"><label>Altura por até 3 unidades (cm)<input name="me_height_cm" inputmode="numeric" value="{{ s.me_height_cm }}"></label>
+    <label>Peso por unidade com embalagem (g)<input name="me_weight_g" inputmode="numeric" value="{{ s.me_weight_g }}"></label></div>
+  <h3>Remetente (aparece na etiqueta)</h3>
+  <div class="two"><label>Nome ou razão social<input name="me_from_name" value="{{ s.me_from_name }}"></label>
+    <label>CPF ou CNPJ<input name="me_from_document" inputmode="numeric" value="{{ s.me_from_document }}"></label></div>
+  <div class="two"><label>Inscrição estadual (vazio = ISENTO)<input name="me_from_ie" value="{{ s.me_from_ie }}"></label>
+    <label>Telefone com DDD<input name="me_from_phone" inputmode="tel" value="{{ s.me_from_phone }}"></label></div>
+  <label>E-mail do remetente<input name="me_from_email" type="email" value="{{ s.me_from_email }}"></label>
+  <label>Rua<input name="me_from_street" value="{{ s.me_from_street }}"></label>
+  <div class="two"><label>Número<input name="me_from_number" value="{{ s.me_from_number }}"></label><label>Complemento<input name="me_from_complement" value="{{ s.me_from_complement }}"></label></div>
+  <div class="two"><label>Bairro<input name="me_from_district" value="{{ s.me_from_district }}"></label><label>Cidade<input name="me_from_city" value="{{ s.me_from_city }}"></label></div>
+  <label>Estado (UF)<input name="me_from_uf" maxlength="2" value="{{ s.me_from_uf }}"></label>
+  <p class="shop-fine">Aviso dos envios (webhook): cadastre no Melhor Envio o endereço <code>{{ webhook_url }}</code> e coloque o segredo do aplicativo em <code>MELHOR_ENVIO_WEBHOOK_SECRET</code>.</p>
+</div>
 {% for region, ufs in regions.items() %}<div class="card"><h2>Frete · {{ region }}</h2><table class="admin-table"><thead><tr><th>UF</th><th>Preço (R$)</th><th>Prazo mín.</th><th>Prazo máx.</th></tr></thead><tbody>
   {% for uf in ufs.split() %}<tr><td>{{ uf }}</td><td><input name="ship_{{ uf }}" value="{{ '%.2f'|format(ship[uf].price_cents/100) }}" size="7"></td><td><input name="min_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_min }}"></td><td><input name="max_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_max }}"></td></tr>{% endfor %}</tbody></table></div>{% endfor %}
 <button class="button primary" type="submit">Salvar tudo</button></form></section>{% endblock %}

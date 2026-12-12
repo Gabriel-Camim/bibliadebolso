@@ -47,6 +47,71 @@
   $$('input[name=method]').forEach(r => r.addEventListener('change', () => {
     const u = new URL(location.href); u.searchParams.set('method', r.value); history.replaceState(null, '', u);
   }));
+
+  // Frete real (Melhor Envio): CEP → opções com preço e prazo. No checkout a escolha entra no pedido.
+  const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const quoteBox = $('#me-box') || $('[data-me-quote]');
+  if (quoteBox) {
+    const checkout = quoteBox.id === 'me-box';
+    const input = checkout ? $('input[name=cep]') : $('.me-cep', quoteBox);
+    const list = checkout ? $('#me-list') : $('.me-list', quoteBox);
+    const hidden = $('#me-service');
+    let last = '', seq = 0, options = [];
+    const method = () => (($('input[name=method]:checked') || {}).value) === 'pix' ? 'pix' : 'stripe';
+    const apply = o => {
+      if (!checkout || !o) return;
+      hidden.value = o.service;
+      const ship = $('#sum-ship'), total = $('#sum-total'), s = $('#pay-stripe-total'), p = $('#pay-pix-total');
+      if (ship) ship.textContent = o.free ? 'grátis' : brl(o.ship);
+      if (total) total.textContent = brl(method() === 'pix' ? o.total_pix : o.total);
+      if (s) s.textContent = method() === 'pix' ? '' : brl(o.total);
+      if (p) p.textContent = brl(o.total_pix);
+    };
+    const days = o => o.min === o.max ? `${o.max} dia${o.max > 1 ? 's' : ''} úteis` : `${o.min} a ${o.max} dias úteis`;
+    const draw = () => {
+      list.textContent = '';
+      options.forEach((o, i) => {
+        const row = document.createElement('label'); row.className = 'pay-opt me-opt';
+        const text = document.createElement('span');
+        const name = document.createElement('strong'); name.textContent = o.label;
+        const small = document.createElement('small'); small.textContent = days(o);
+        text.append(name, small);
+        const price = document.createElement('b'); price.textContent = o.free ? 'Grátis' : brl(o.ship);
+        if (checkout) {
+          const r = document.createElement('input'); r.type = 'radio'; r.name = 'me_choice'; r.value = o.service; r.checked = i === 0;
+          r.addEventListener('change', () => apply(o));
+          row.append(r);
+        }
+        row.append(text, price);
+        list.append(row);
+      });
+      apply(options[0]);
+    };
+    const run = async () => {
+      const d = (input.value || '').replace(/\D/g, '');
+      if (d.length !== 8 || d === last) return;
+      last = d; const mine = ++seq;
+      list.innerHTML = '<p class="shop-fine">Calculando o frete…</p>';
+      if (checkout) quoteBox.hidden = false;
+      try {
+        const q = new URLSearchParams({ cep: d });
+        if (!checkout) { q.set('slug', quoteBox.dataset.slug); q.set('qty', ($('.tier input:checked') || {}).value || 1); }
+        const res = await fetch(quoteBox.dataset.url + '?' + q);
+        const data = await res.json();
+        if (mine !== seq) return;
+        if (!res.ok || !data.options) {
+          options = []; if (checkout) hidden.value = '';
+          list.innerHTML = ''; const p = document.createElement('p'); p.className = 'shop-fine';
+          p.textContent = data.fallback ? 'Não deu para calcular agora; o frete pela tabela do estado será aplicado.' : (data.error || 'Não foi possível calcular.');
+          list.append(p); return;
+        }
+        options = data.options; draw();
+      } catch { if (mine === seq) list.innerHTML = '<p class="shop-fine">Sem conexão. Tente de novo.</p>'; }
+    };
+    if (input) { input.addEventListener('input', () => { if (!checkout) { const x = input.value.replace(/\D/g, '').slice(0, 8); input.value = x.length > 5 ? x.slice(0, 5) + '-' + x.slice(5) : x; } run(); });
+      input.addEventListener('blur', run); }
+    $$('input[name=method]').forEach(r => r.addEventListener('change', () => apply(options.find(o => String(o.service) === hidden.value) || options[0])));
+  }
   // Copiar chave PIX
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($(b.dataset.copy).textContent); b.textContent = 'Copiado'; } catch {}
