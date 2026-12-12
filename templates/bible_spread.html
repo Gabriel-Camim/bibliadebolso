@@ -8,7 +8,7 @@
 {% endmacro %}
 {% macro folio(number) -%}{{ '{:,}'.format(number).replace(',', '.') }}{%- endmacro %}
 
-  <div class="scripture-desk" data-book-desk data-open-book="{{ book_code }}" data-open-chapter="{{ chapter }}" data-open-verse="{{ selected.start_verse if selected else '' }}" data-page-title="{{ page_title }}">
+  <div class="scripture-desk" data-book-desk data-open-book="{{ book_code }}" data-open-chapter="{{ chapter }}" data-open-verse="{{ selected.start_verse if selected else '' }}" data-page-title="{{ page_title }}" data-chapter-leaves="{{ leaf_ranges }}">
     <div class="volume-legend"><span>{{ icon('book',14) }} {{ books[book_code] }} <i>/</i> Capítulo {{ chapter }}</span>
       {% if quick_target and not (g.user and g.user.disabled) %}
         {% set target_url = verse_url(current.book, current.chapter, quick_target.start_verse) %}

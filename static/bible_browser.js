@@ -151,6 +151,9 @@
     }
   }
 
+  // O narrador pede páginas por aqui para manter a animação e o som de virar.
+  document.addEventListener("bible:go", event => openBook(new URL(event.detail.url, location.origin), event.detail.direction));
+
   reader.addEventListener("click", event => {
     const link = event.target.closest("a[data-book-turn],a[data-select-passage],a[data-tree-go]");
     if (!link || event.defaultPrevented || event.button !== 0 || event.altKey ||

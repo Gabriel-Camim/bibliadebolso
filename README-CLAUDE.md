@@ -122,3 +122,10 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Checkout: `/loja/frete/opcoes?cep=` devolve opções com total; o servidor recota e confere `me_service` no POST (o preço nunca vem do navegador). Se a API cair, o pedido segue pela tabela.
 - Pedido no painel: comprar etiqueta (cart → checkout com saldo da carteira → generate), imprimir, atualizar rastreio. Webhook: `POST /loja/webhook/melhorenvio` com `X-ME-Signature` (HMAC-SHA256 do corpo com o segredo do app).
 - Testes: `tests/test_melhor_envio.py` (API simulada). Nunca foi chamada a API real a partir daqui (a rede do contêiner não alcança o Melhor Envio).
+
+## Narrador da Bíblia (ver NARRACAO.md)
+
+- Gerador no PC: `tools/gerar_biblia_audio.py` (+ `narracao-1-piloto.bat`, `narracao-2-gerar-tudo.bat`), lógica em `bible_narration.py`. Saída `LIVRO/NNN.mp3|json` + `index.json`; mp3 a 32 kbps CBR, então bytes→segundos é exato.
+- Site: `bible_narration.base_url()` (`BIBLE_AUDIO_BASE_URL` https, ou `instance/biblia-audio`/`BIBLE_AUDIO_DIR` servido por `/biblia/audio/...` com Range). Sem áudio, o botão "Ouvir" nem é renderizado.
+- Player: `static/narrator.js` (barra sticky; destaca `li.narrating`; vira páginas pelo evento `bible:go` ouvido em `bible_browser.js`; segue para o próximo capítulo narrado). O desk traz `data-chapter-leaves` = [[folha local, primeiro, último, número global]].
+- Upload para R2: `tools/enviar_audio_r2.py` (boto3, não testado contra R2 real). Nunca foi chamada a ElevenLabs real daqui; o gerador foi testado com um servidor de mentira.

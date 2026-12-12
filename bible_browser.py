@@ -1,4 +1,6 @@
 """Índice e paginação da Bíblia Portuguesa Mundial exibida como um livro aberto."""
+import json
+import re
 from contextlib import closing
 from dataclasses import dataclass
 from functools import lru_cache
@@ -7,6 +9,7 @@ from operator import itemgetter
 
 from flask import Blueprint, abort, g, jsonify, redirect, render_template, request, url_for
 
+import bible_narration
 import corpus
 import library
 from accounts import login_required
@@ -126,6 +129,35 @@ def page_map():
     return response
 
 
+@bp.get("/audio/index.json")
+def narration_index():
+    """Quais capítulos já têm narração (lido do disco quando o áudio é servido por aqui)."""
+    import bible_narration
+    from flask import send_from_directory
+    folder = bible_narration.audio_dir()
+    if not (folder / "index.json").exists():
+        abort(404)
+    resp = send_from_directory(folder, "index.json", mimetype="application/json", conditional=True)
+    resp.headers["Cache-Control"] = "public, max-age=300"
+    return resp
+
+
+@bp.get("/audio/<book_code>/<name>")
+def narration_file(book_code, name):
+    """Um capítulo narrado (mp3) ou os tempos dos versículos (json). send_from_directory aceita Range, então dá para pular."""
+    import bible_narration
+    from flask import send_from_directory
+    if book_code not in corpus.BOOKS or not re.fullmatch(r"\d{3}\.(mp3|json)", name):
+        abort(404)
+    folder = bible_narration.audio_dir() / book_code
+    if not (folder / name).is_file():
+        abort(404)
+    resp = send_from_directory(folder, name, conditional=True,
+                               mimetype="audio/mpeg" if name.endswith(".mp3") else "application/json")
+    resp.headers["Cache-Control"] = "public, max-age=86400"
+    return resp
+
+
 @bp.get("/versiculo/<int:verse_id>")
 def locate(verse_id):
     """Tanto o NFC quanto a biblioteca usam o ID permanente do versículo."""
@@ -234,4 +266,6 @@ def chapter(book_code, chapter):
                            selected=selected, saved=saved, verse_url=_verse_url, total_pages=len(leaves),
                            previous_spread=page_link(left - 2), next_spread=page_link(left + 2),
                            previous_leaf=page_link(current.number - 2), next_leaf=page_link(current.number),
-                           number_url=url_for("bible.passage_numbers", book_code="BOOK", chapter=999))
+                           number_url=url_for("bible.passage_numbers", book_code="BOOK", chapter=999),
+                           leaf_ranges=json.dumps([[l.local, l.first, l.last, l.number] for l in chapters]),
+                           narration=bible_narration.base_url())
