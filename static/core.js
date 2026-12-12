@@ -266,6 +266,41 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
 
+// Olho para mostrar ou esconder a senha em todos os campos de senha (login, cadastro, troca e recuperação).
+(() => {
+  const eye = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const eyeOff = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.2A10.5 10.5 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  document.querySelectorAll('input[type="password"]').forEach(input => {
+    if (input.closest(".pw-field")) return;
+    const wrap = document.createElement("span");
+    wrap.className = "pw-field";
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "pw-toggle";
+    button.setAttribute("aria-pressed", "false");
+    const paint = shown => {
+      input.type = shown ? "text" : "password";
+      button.setAttribute("aria-pressed", String(shown));
+      button.setAttribute("aria-label", shown ? "Esconder a senha" : "Mostrar a senha");
+      button.title = shown ? "Esconder a senha" : "Mostrar a senha";
+      button.innerHTML = shown ? eyeOff : eye;
+    };
+    paint(false);
+    button.addEventListener("click", () => {
+      const end = input.selectionStart;
+      paint(input.type === "password");
+      input.focus({ preventScroll: true });
+      try { input.setSelectionRange(end, end); } catch {}
+    });
+    // A senha nunca fica visível ao enviar o formulário nem ao voltar para a página pelo histórico.
+    input.form?.addEventListener("submit", () => paint(false));
+    window.addEventListener("pagehide", () => paint(false));
+    wrap.appendChild(button);
+  });
+})();
+
 /* ── tutorial.js ── */
 /* Abre o tutorial. A jornada em si (tour.js + tour.css, uns 60 KB) só é baixada quando alguém toca no botão,
    ou quando o dedo/mouse se aproxima dele; as demais páginas não pagam por isso. */

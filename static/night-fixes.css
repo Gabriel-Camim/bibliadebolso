@@ -36,3 +36,6 @@
 :root[data-theme="night"] .live-assistant{background:#2d2816}
 :root[data-theme="night"] .live-close:hover,:root[data-theme="night"] .live-close:focus-visible{background:#ffffff1a}
 :root[data-theme="night"] .live-chip{color:#e0d8c3;border-color:#5a4d2e}
+:root[data-theme="night"] .pw-toggle{color:#cdbb97}
+:root[data-theme="night"] .pw-toggle:hover{background:#ffffff14}
+:root[data-theme="night"] .pw-toggle[aria-pressed="true"]{color:#f0cf86}

@@ -269,3 +269,11 @@ button:not(:disabled):active,.button:active,a.explore-link:active{transform:scal
 .mobile-logout{margin:0;border-top:1px solid var(--line)}
 .mobile-logout button{width:100%;padding:.75rem 1rem;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .mobile-logout button:hover,.mobile-logout button:focus-visible{background:var(--surface-3)}
+
+/* Olho de senha: o botão fica dentro do campo, sem mudar a largura dele. */
+.pw-field {position:relative;display:flex;align-items:center;width:100%}
+.pw-field > input {width:100%;padding-right:2.9rem !important}
+.pw-toggle {position:absolute;right:.2rem;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border:0;border-radius:.45rem;background:transparent;color:#6a5638;cursor:pointer}
+.pw-toggle:hover {background:#8a6a2c1a}
+.pw-toggle:focus-visible {outline:2px solid var(--accent,#8a6a2c);outline-offset:1px}
+.pw-toggle[aria-pressed="true"] {color:#8a5a14}

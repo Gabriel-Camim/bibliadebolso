@@ -32,7 +32,7 @@ from flask import (Blueprint, after_this_request, Response, abort, current_app, 
                    render_template, request, session, url_for)
 
 from accounts import admin_required, current_user, login_required
-from core import get_db
+from core import get_db, query_many
 
 bp = Blueprint("shop", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
@@ -180,8 +180,39 @@ def init_shop(db):
 
 
 def setting(key):
+    snap = _snap()
+    if snap is not None:
+        return snap["settings"].get(key, DEFAULT_SETTINGS[key])
     row = get_db().execute("SELECT value FROM shop_settings WHERE key=?", (key,)).fetchone()
     return row["value"] if row else DEFAULT_SETTINGS[key]
+
+
+# Vitrine, produto e carrinho só leem. Em vez de uma ida ao banco remoto por configuração, por produto e por estado
+# (eram 26 só na página do produto), `prime()` traz tudo de uma vez e guarda na requisição. Páginas que gravam não chamam
+# `prime()`, então continuam lendo o banco a cada consulta e enxergam as próprias gravações.
+_SNAPSHOT_SQL = (("SELECT key,value FROM shop_settings", ()), ("SELECT * FROM shop_products ORDER BY sort,id", ()),
+                 ("SELECT * FROM shop_shipping", ()))
+
+
+def _snap():
+    try:
+        return g.get("shop_snap")
+    except RuntimeError:
+        return None
+
+
+def prime(db, extra=()):
+    """Carrega configurações, produtos e fretes (mais as consultas extras) em uma só viagem. Devolve os cursores extras."""
+    extra = list(extra)
+    results = query_many(db, list(_SNAPSHOT_SQL) + extra)
+    products = results[1].fetchall()
+    g.shop_snap = {
+        "settings": {row["key"]: row["value"] for row in results[0].fetchall()},
+        "products": products,
+        "by_slug": {row["slug"]: row for row in products},
+        "shipping": {row["uf"]: row for row in results[2].fetchall()},
+    }
+    return results[3:]
 
 
 def setting_int(key):
@@ -216,7 +247,11 @@ def shipping_for(uf, subtotal_after, delivery="envio"):
     """Devolve (centavos, dias_min, dias_max, gratis)."""
     if delivery == "retirada" and setting("pickup_enabled") == "1":
         return 0, 0, 0, True
-    row = get_db().execute("SELECT * FROM shop_shipping WHERE uf=?", ((uf or "").upper(),)).fetchone()
+    snap = _snap()
+    if snap is not None:
+        row = snap["shipping"].get((uf or "").upper())
+    else:
+        row = get_db().execute("SELECT * FROM shop_shipping WHERE uf=?", ((uf or "").upper(),)).fetchone()
     if not row:
         return None
     free = subtotal_after >= setting_int("free_shipping_cents") > 0
@@ -261,7 +296,8 @@ def available(db, product):
     pack = max(1, product["pack_qty"])
     base = product["base_slug"]
     if base and base != product["slug"]:
-        row = db.execute("SELECT stock FROM shop_products WHERE slug=?", (base,)).fetchone()
+        snap = _snap()
+        row = snap["by_slug"].get(base) if snap is not None else db.execute("SELECT stock FROM shop_products WHERE slug=?", (base,)).fetchone()
         return (row["stock"] if row else 0) // pack
     return product["stock"] // pack
 
@@ -269,8 +305,13 @@ def available(db, product):
 def cart_items(db, cart):
     """Linhas do carrinho como dicionários: price_cents já traz a faixa de quantidade e stock traz a disponibilidade."""
     items = []
+    snap = _snap()
     for slug, qty in cart.items():
-        row = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
+        if snap is not None:
+            row = snap["by_slug"].get(slug)
+            row = row if row is not None and row["active"] else None
+        else:
+            row = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
         if not row or qty <= 0:
             continue
         product = dict(row)
@@ -323,16 +364,24 @@ def _cart():
     return cart if isinstance(cart, dict) else {}
 
 
-def _social_proof(db):
-    count = db.execute("""SELECT coalesce(sum(json_extract(j.value,'$.qty')),0) FROM shop_orders o,
-                          json_each(o.items) j WHERE o.status IN ('paid','preparing','shipped','delivered')
-                          AND o.livemode=?""", (_live(),)).fetchone()[0]
+_SOCIAL_SQL = """SELECT coalesce(sum(json_extract(j.value,'$.qty')),0) FROM shop_orders o,
+                 json_each(o.items) j WHERE o.status IN ('paid','preparing','shipped','delivered')
+                 AND o.livemode=?"""
+
+
+def _social_count(count):
     return int(count) if count >= setting_int("social_proof_min") else 0
 
 
-def _reviews(db, product_id):
-    rows = db.execute("SELECT * FROM shop_reviews WHERE product_id=? AND status='approved' ORDER BY created DESC LIMIT 20",
-                      (product_id,)).fetchall()
+def _social_proof(db):
+    return _social_count(db.execute(_SOCIAL_SQL, (_live(),)).fetchone()[0])
+
+
+_REVIEWS_SQL = "SELECT * FROM shop_reviews WHERE product_id=? AND status='approved' ORDER BY created DESC LIMIT 20"
+
+
+def _reviews(db, product_id, rows=None):
+    rows = db.execute(_REVIEWS_SQL, (product_id,)).fetchall() if rows is None else rows
     avg = round(sum(r["rating"] for r in rows) / len(rows), 1) if rows else 0
     return rows, avg
 
@@ -346,30 +395,42 @@ def shop_context():
     return {"cart_count": count}
 
 
+_FIRST_RETAIL = "(SELECT id FROM shop_products WHERE active=1 AND kind='varejo' ORDER BY sort,id LIMIT 1)"
+
+
 @bp.get("/loja")
 def home():
     db = get_db()
-    products = db.execute("SELECT * FROM shop_products WHERE active=1 AND kind='varejo' ORDER BY sort, id").fetchall()
+    # Com um único produto a vitrine é a própria página dele: sem redirecionamento e na mesma viagem ao banco.
+    reviews, social = prime(db, [(_REVIEWS_SQL.replace("product_id=?", "product_id=" + _FIRST_RETAIL), ()), (_SOCIAL_SQL, (_live(),))])
+    products = [row for row in _snap()["products"] if row["active"] and row["kind"] == "varejo"]
     if len(products) == 1:
-        return redirect(url_for("shop.product", slug=products[0]["slug"]), code=302)
+        return _product_page(db, products[0], reviews.fetchall(), social.fetchone()[0])
     return render_template("shop_home.html", products=products, images=product_images)
 
 
 @bp.get("/loja/<slug>")
 def product(slug):
     db = get_db()
-    item = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
-    if item is None:
+    review_rows, social = prime(db, [(_REVIEWS_SQL.replace("product_id=?", "product_id=(SELECT id FROM shop_products WHERE slug=?)"), (slug,)),
+                                     (_SOCIAL_SQL, (_live(),))])
+    item = _snap()["by_slug"].get(slug)
+    if item is None or not item["active"]:
         abort(404)
     if item["kind"] == "lote":
         return redirect(url_for("shop.wholesale") + "#" + slug, code=302)
-    reviews, avg = _reviews(db, item["id"])
+    return _product_page(db, item, review_rows.fetchall(), social.fetchone()[0])
+
+
+def _product_page(db, item, review_rows, social_count):
+    slug = item["slug"]
+    reviews, avg = _reviews(db, item["id"], review_rows)
     uf = session.get("uf", "")
     one = price_cart(db, {slug: 1}, uf)
     tiers = [(q, price_cart(db, {slug: q}, uf)) for q in (1, 2, 3) if q == 1 or item["stock"] >= q]
     return render_template(
         "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, tiers=tiers,
-        sold=_social_proof(db), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
+        sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
         handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1")
 
@@ -388,6 +449,7 @@ def media(media_id):
 def shipping_quote():
     """Estimativa de prazo e valor para o estado informado."""
     db = get_db()
+    prime(db)
     uf = request.args.get("uf", "").upper()[:2]
     qty = max(1, min(request.args.get("qty", 1, type=int), 10))
     slug = request.args.get("slug", "")
@@ -405,9 +467,10 @@ def shipping_quote():
 @bp.post("/loja/carrinho/adicionar")
 def cart_add():
     db = get_db()
+    prime(db)
     slug = request.form.get("slug", "")
-    product_row = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
-    if product_row is None:
+    product_row = _snap()["by_slug"].get(slug)
+    if product_row is None or not product_row["active"]:
         abort(404)
     qty = max(1, request.form.get("qty", 1, type=int) or 1)
     cart = dict(_cart())
@@ -427,10 +490,11 @@ def cart_add():
 @bp.post("/loja/carrinho/atualizar")
 def cart_update():
     db = get_db()
+    prime(db)
     cart = {}
     for slug in list(_cart()):
         qty = request.form.get("qty_" + slug, type=int)
-        row = db.execute("SELECT * FROM shop_products WHERE slug=?", (slug,)).fetchone()
+        row = _snap()["by_slug"].get(slug)
         if qty and qty > 0 and row:
             cart[slug] = max(row["min_qty"], min(qty, row["max_qty"], max(available(db, row), 0)))
     session["cart"] = cart
@@ -458,6 +522,7 @@ def cart_coupon():
 @bp.get("/loja/carrinho")
 def cart():
     db = get_db()
+    prime(db)
     coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
     uf = session.get("uf", "")
     priced = price_cart(db, _cart(), uf, coupon, "stripe")
@@ -480,6 +545,8 @@ def _next_number(db):
 @bp.route("/loja/finalizar", methods=["GET", "POST"])
 def checkout():
     db = get_db()
+    if request.method == "GET":
+        prime(db)          # só leitura: configurações, produtos e fretes numa única viagem
     user = current_user()
     coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
     if not cart_items(db, _cart()):
@@ -876,8 +943,9 @@ def scheduled_tasks():
 @bp.get("/loja/atacado")
 def wholesale():
     db = get_db()
+    prime(db)
     lots = []
-    for row in db.execute("SELECT * FROM shop_products WHERE active=1 AND kind='lote' ORDER BY sort, id"):
+    for row in (r for r in _snap()["products"] if r["active"] and r["kind"] == "lote"):
         item = dict(row)
         item["tier_list"] = parse_tiers(row["tiers"]) or [(row["min_qty"], row["price_cents"])]
         item["available"] = available(db, row)

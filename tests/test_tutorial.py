@@ -108,3 +108,14 @@ class TourBundle(TestCase):
         self.assertEqual(script.count("mount(demo, c)"), 7)
         self.assertIn("window.BibliaTour", script)
         self.assertIn('data-seen-url', self.client.get("/").get_data(as_text=True))
+
+
+class PasswordToggle(TestCase):
+    def test_script_and_styles_for_the_password_eye_ship_in_the_bundles(self):
+        from pathlib import Path
+        static = Path(__file__).resolve().parent.parent / "static"
+        script = (static / "core.js").read_text(encoding="utf-8")
+        self.assertIn('input[type="password"]', script)
+        self.assertIn("Mostrar a senha", script)
+        self.assertIn(".pw-toggle", (static / "core.css").read_text(encoding="utf-8"))
+        self.assertIn(".pw-toggle", (static / "night-all.css").read_text(encoding="utf-8"))

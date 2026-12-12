@@ -281,7 +281,8 @@ class TursoTransactions(TestCase):
             session["_csrf"] = "formulario-de-teste"
         client.post("/auth/senha/cadastro", data=dict(username="leitor", email="leitor@example.test", csrf_token="formulario-de-teste",
                     password="uma-senha-de-teste", phone="(11) 98765-4321", accept_policies="yes"))
-        paths = ("/", "/hoje", "/conta", "/estudar/1", "/estudo/historico", "/praticar", "/trilhas", "/assinatura", "/biblioteca")
+        paths = ("/", "/hoje", "/conta", "/estudar/1", "/estudo/historico", "/praticar", "/trilhas", "/assinatura", "/biblioteca",
+                 "/loja", "/loja/biblia-nfc", "/loja/carrinho", "/loja/atacado")
         for path in paths:
             client.get(path)                                   # aquece os caches de conta e jornada
         for path in paths:
