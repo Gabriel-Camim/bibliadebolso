@@ -76,35 +76,7 @@
     const g = voice(t0, peak * level(), dur, Math.min(0.03, dur / 3));
     src.connect(f); f.connect(g); src.start(t0); src.stop(t0 + dur + 0.05);
   }
-  // Brisa: ruído suave que passa de um lado ao outro, com um fio de ar mais agudo por cima.
-  function wind(t0, dur, peak) {
-    const n = Math.floor(ctx.sampleRate * (dur + 0.1)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < n; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; d[i] = last * 9; }   // ruído marrom: grave e macio
-    const src = ctx.createBufferSource(); src.buffer = buf;
-    const body = ctx.createBiquadFilter(); body.type = "bandpass"; body.Q.value = 0.55;
-    body.frequency.setValueAtTime(300, t0); body.frequency.linearRampToValueAtTime(720, t0 + dur * 0.5); body.frequency.linearRampToValueAtTime(380, t0 + dur);
-    const air = ctx.createBiquadFilter(); air.type = "bandpass"; air.Q.value = 1.4;
-    air.frequency.setValueAtTime(1500, t0); air.frequency.linearRampToValueAtTime(2300, t0 + dur * 0.55); air.frequency.linearRampToValueAtTime(1300, t0 + dur);
-    const bodyGain = ctx.createGain(), airGain = ctx.createGain(), swell = ctx.createGain();
-    bodyGain.gain.value = 1; airGain.gain.value = 0.18;
-    const level0 = peak * level();
-    swell.gain.setValueAtTime(0.0001, t0);
-    swell.gain.linearRampToValueAtTime(level0, t0 + dur * 0.42);
-    swell.gain.linearRampToValueAtTime(0.0001, t0 + dur);
-    src.connect(body); body.connect(bodyGain); bodyGain.connect(swell);
-    src.connect(air); air.connect(airGain); airGain.connect(swell);
-    let out = swell;
-    if (ctx.createStereoPanner) {
-      const pan = ctx.createStereoPanner();
-      pan.pan.setValueAtTime(-0.45, t0); pan.pan.linearRampToValueAtTime(0.45, t0 + dur);
-      swell.connect(pan); out = pan;
-    }
-    out.connect(master);
-    src.start(t0); src.stop(t0 + dur + 0.1);
-  }
   const SOUNDS = {
-    breeze: t => wind(t, 1.05, 0.1),
     tap: t => { tone(760, t, 0.07, 0.16, "sine", 520); tone(1520, t, 0.04, 0.04); },
     on: t => { tone(660, t, 0.09, 0.15); tone(990, t + 0.08, 0.14, 0.15, "sine", 0, 0.3); },
     off: t => { tone(880, t, 0.09, 0.13); tone(587, t + 0.08, 0.14, 0.12); },
@@ -138,8 +110,8 @@
     if (marked) { if (marked.dataset.sfx !== "none") play(marked.dataset.sfx); return; }
     const favorite = event.target.closest("[data-favorite-button]");
     if (favorite) return play("spark");
-    // Botões e links do menu do alto e da barra de baixo: uma brisa passando.
-    if (event.target.closest(".masthead, .tabbar")) return play("breeze");
+    // Botões e links do menu do alto e da barra de baixo usam o mesmo toque dos demais botões.
+    if (event.target.closest(".masthead a, .tabbar a")) return play("tap");
     if (event.target.closest("button, .button, summary, [role=button], .vt, label.tier")) play("tap");
   }, true);
   // Outros módulos (tutorial, jornada, estudo) pedem um som sem depender deste arquivo estar carregado.
