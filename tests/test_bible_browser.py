@@ -217,3 +217,19 @@ class BibleBrowserFlow(TestCase):
                      "/biblia/GEN/51", "/biblia/GEN/1?versiculo=999", "/biblia/versiculo/999999999"):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 404)
+
+
+class PageScrubber(TestCase):
+    def test_page_map_lets_the_browser_find_any_of_the_leaves(self):
+        with TemporaryDirectory() as folder:
+            app = create_app({"TESTING": True, "SECRET_KEY": "x" * 40, "DATABASE": Path(folder) / "s.sqlite3", "APP_DATA_DIR": folder})
+            client = app.test_client()
+            data = client.get("/biblia/paginas.json").get_json()
+            _, _, leaves = _contents()
+            self.assertEqual(data["total"], len(leaves))
+            self.assertEqual(sum(count for _, _, chapters in data["books"] for _, count in chapters), len(leaves))
+            self.assertEqual(data["books"][0][0], leaves[0].book)
+            self.assertIn("max-age", client.get("/biblia/paginas.json").headers["Cache-Control"])
+            page = client.get("/biblia/GEN/3").get_data(as_text=True)
+            self.assertIn("data-page-scrub", page)
+            self.assertIn(f'max="{len(leaves)}"', page)

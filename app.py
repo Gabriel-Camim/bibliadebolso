@@ -46,6 +46,7 @@ import plans
 import realtime
 import telemetry
 import voice
+import prayer
 import tutorial
 import verse_quality
 
@@ -190,7 +191,7 @@ def create_app(config=None):
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, journey.bp, affiliates.bp, shop.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, journey.bp, affiliates.bp, shop.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -335,7 +336,9 @@ def create_app(config=None):
         # O navegador deve pedir um novo versículo após o refresh e não deve
         # guardar uma cópia em cache das páginas privadas.
         if request.endpoint != "static":
-            response.headers["Cache-Control"] = "no-store"
+            # Só respostas que se declaram públicas (mapa de páginas, imagens da loja) mantêm o cache que pediram.
+            if "public" not in response.headers.get("Cache-Control", ""):
+                response.headers["Cache-Control"] = "no-store"
         elif response.status_code in (200, 304) and asset_version:
             if request.args.get("v") == asset_version:
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"

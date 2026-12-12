@@ -65,6 +65,21 @@ def bell_voice(freq, dur, bright=1.0):
     return (sig + click * np.sin(2 * np.pi * freq * 3 * t)) * env(n, 0.003, 0.35)
 
 
+def choir_voice(freq, dur, rng):
+    """Coro suave: harmônicos com ênfase de vogal aberta ("ah"), vibrato lento que entra devagar e duas vozes levemente desafinadas."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    sig = np.zeros(n)
+    for detune in (0.0, 0.0045):
+        f = freq * (1 + detune)
+        vib = 1 + 0.005 * np.sin(2 * np.pi * rng.uniform(4.6, 5.6) * t + rng.uniform(0, 6)) * np.clip(t / 2.5, 0, 1)
+        phase = 2 * np.pi * np.cumsum(f * vib) / SR
+        for k in range(1, 8):
+            formant = 1 + 2.2 * np.exp(-(((k * f) - 800) / 260) ** 2) + 1.2 * np.exp(-(((k * f) - 1150) / 300) ** 2)
+            sig += (formant / k ** 1.15) * np.sin(k * phase)
+    return lowpass(sig, 3600) * env(n, 3.0, 3.6, 1.5)
+
+
 def sub_voice(freq, dur):
     n = int(dur * SR)
     t = np.arange(n) / SR
@@ -123,6 +138,14 @@ TRACKS = {
             dict(bass=36, pad=[52, 55, 59, 62, 67], scale=[60, 62, 64, 67, 69, 72, 74, 76]),
             dict(bass=43, pad=[50, 55, 57, 62, 67], scale=[59, 62, 64, 67, 69, 71, 74, 76]),
         ]),
+    "presenca": dict(
+        title="Presença", seed=53, style="prayer",
+        chords=[  # Ré, Lá com Dó#, Si menor 9, Sol maior 9: um acorde a cada dois compassos
+            dict(bass=38, pad=[50, 57, 62, 66, 69], voice=[74, 78, 81], scale=[78, 81, 83, 86, 88]),
+            dict(bass=37, pad=[49, 57, 61, 64, 69], voice=[73, 76, 81], scale=[76, 80, 81, 85, 88]),
+            dict(bass=35, pad=[47, 54, 57, 61, 66], voice=[73, 78, 81], scale=[78, 81, 83, 85, 90]),
+            dict(bass=43, pad=[55, 59, 62, 66, 69], voice=[74, 79, 83], scale=[74, 79, 81, 83, 86]),
+        ]),
     "noite-estrelada": dict(
         title="Noite estrelada", seed=37,
         chords=[  # Mi bemol maior 9, Dó menor 9, Lá bemol maior 7, Si bemol sus2
@@ -140,6 +163,25 @@ def render(name, spec):
     buf = np.zeros((2, int(total * SR)))
     chords = spec["chords"]
     for bar in range(BARS):
+        if spec.get("style") == "prayer":
+            if bar % 2:
+                continue
+            chord = chords[(bar // 2) % 4]
+            rnd = bar // 4
+            start = bar * BAR
+            for k, note in enumerate(chord["pad"]):
+                place(buf, pad_voice(midi(note), 2 * BAR + 3.6, rng), max(start - 0.8, 0.0), pan=0.2 + 0.6 * (k / 4), gain=0.075)
+            if rnd in (1, 2, 3, 4):
+                place(buf, sub_voice(midi(chord["bass"]), 2 * BAR + 1.8), start, 0.5, 0.22)
+                for k, note in enumerate(chord["voice"]):
+                    place(buf, choir_voice(midi(note), 2 * BAR + 3.4, rng), start + 0.25 * k, pan=0.3 + 0.2 * k, gain=0.05)
+            if rnd in (2, 3, 4):
+                for step in range(2):
+                    note = int(rng.choice(chord["scale"]))
+                    place(buf, bell_voice(midi(note), 6.0, 0.9), start + (1.5 + 3.5 * step) * BEAT + float(rng.uniform(0, 0.8)), pan=float(rng.uniform(0.3, 0.7)), gain=0.07)
+            if rnd in (1, 3, 5) and bar % 4 == 0:
+                place(buf, air(rng, BAR * 4 + 1.5)[: int((BAR * 4 + 1.5) * SR)] * env(int((BAR * 4 + 1.5) * SR), 3, 4), start, 0.5, 0.016)
+            continue
         chord = chords[bar % 4]
         rnd = bar // 4                                  # 0..5: as camadas entram aos poucos e saem no fim, para o laço fechar
         start = bar * BAR
@@ -181,7 +223,10 @@ def render(name, spec):
 def main():
     wav_only = "--wav-only" in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
+    only = [a for a in sys.argv[1:] if not a.startswith("--")]
     for name, spec in TRACKS.items():
+        if only and name not in only:
+            continue
         audio = render(name, spec)
         wav = Path("/tmp") / f"{name}.wav"
         wavfile.write(wav, SR, audio)

@@ -62,6 +62,7 @@
       {% if not g.user %}<p class="bonus-note">Entre na sua conta para guardar a sequência, os pontos e as conquistas.</p>{% endif %}
     </section>
     <a class="practice-card" href="{{ url_for('reading_plans.index') }}"><span class="glyph">{{ icon('path',22) }}</span><h2>Trilhas de estudo</h2><p>Um caminho curto por tema, com contexto e uma prática por dia. Cada dia concluído rende +15.</p></a>
+    <a class="practice-card" href="{{ url_for('prayer.room') }}"><span class="glyph">{{ icon('heart',22) }}</span><h2>Ambiente de oração</h2><p>Um altar com velas, música suave e a presença de Cristo para você orar com calma.</p></a>
     {# Oferta contextual: só fatos reais (preço, frete e desconto vêm das configurações da loja). #}
     <a class="practice-card shop-nudge" href="{{ url_for('shop.home') }}"><span class="glyph">{{ icon('nfc',22) }}</span>
       <h2>{% if g.user and journey_chip().streak >= 3 %}{{ journey_chip().streak }} dias seguidos. Leve a Palavra no bolso{% else %}Bíblia NFC: o versículo no seu chaveiro{% endif %}</h2>

@@ -1,0 +1,79 @@
+{% from 'icons.html' import icon %}
+<!doctype html>
+<html lang="pt-BR" data-cookies="{{ session.get('cookie_choice', '') }}" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#120d0a">
+  <meta name="description" content="Um lugar calmo para orar: um altar com velas, a presença de Cristo e música ambiente.">
+  <title>Ambiente de oração · bibliadebolso.com</title>
+  <link rel="icon" href="{{ url_for('static',filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="preload" as="image" href="{{ url_for('static',filename='personagens/jesus-escuta.webp') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='oracao.css') }}">
+</head>
+<body>
+<main class="pz" id="oracao" data-lit="0" data-sound-src="{{ url_for('static', filename='sound.js') }}">
+  <h1 class="sr">Ambiente de oração</h1>
+  <p class="sr" role="status" id="pz-live"></p>
+
+  <div class="pz-wall" aria-hidden="true"></div>
+  <div class="pz-window" aria-hidden="true"><div class="pz-view"></div><div class="pz-dusk"></div></div>
+  <div class="pz-rays" aria-hidden="true"></div>
+  <div class="pz-halo" aria-hidden="true"></div>
+  <img class="pz-christ" src="{{ url_for('static',filename='personagens/jesus-escuta.webp') }}" alt="Jesus, atento, ouvindo a sua oração" width="350" height="530" decoding="async">
+  <canvas class="pz-motes" aria-hidden="true"></canvas>
+
+  <div class="pz-altar">
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="pz-stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3b30"/><stop offset="1" stop-color="#1c1511"/></linearGradient>
+        <linearGradient id="pz-linen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd4"/><stop offset="1" stop-color="#d9c9a4"/></linearGradient>
+        <linearGradient id="pz-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6de"/><stop offset="1" stop-color="#eadbb7"/></linearGradient>
+        <linearGradient id="pz-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d88a"/><stop offset=".5" stop-color="#c8962f"/><stop offset="1" stop-color="#ecc86f"/></linearGradient>
+        <linearGradient id="pz-runner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a3430"/><stop offset="1" stop-color="#5a1f1f"/></linearGradient>
+        <radialGradient id="pz-bible-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path d="M70 124h860v176H70z" fill="url(#pz-stone)"/>
+      <path d="M70 124h860" stroke="#00000055" stroke-width="3"/>
+      <g fill="none" stroke="#c8962f55" stroke-width="2"><path d="M130 166h740v110H130z"/><path d="M150 180h700v82H150z" stroke-opacity=".5"/></g>
+      <path d="M40 48h920v76H40z" fill="url(#pz-linen)"/>
+      <path d="M40 112h920v12H40z" fill="url(#pz-gold)"/>
+      <g fill="url(#pz-gold)">{% for i in range(0,23) %}<path d="M{{ 52 + i*40 }} 124l7 16 7-16z"/>{% endfor %}</g>
+      <path d="M392 48h216v172l-12 16-12-16-12 16-12-16-12 16-12-16-12 16-12-16-12 16-12-16-12 16-12-16-12 16-12-16z" fill="url(#pz-runner)" opacity=".96"/>
+      <path d="M392 48h216v9H392z" fill="url(#pz-gold)"/>
+      <g stroke="url(#pz-gold)" stroke-width="9" stroke-linecap="round"><path d="M500 92v76M470 116h60"/></g>
+      <path d="M62 22h876l22 26H40z" fill="url(#pz-top)"/>
+      <path d="M62 22h876" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      <ellipse cx="500" cy="34" rx="150" ry="22" fill="url(#pz-bible-glow)"/>
+      <g class="pz-bible">
+        <path d="M430 22l66 4v22l-76-4z" fill="#fffaf0" stroke="#b79a5a" stroke-width="1.2"/>
+        <path d="M570 22l-66 4v22l76-4z" fill="#fffaf0" stroke="#b79a5a" stroke-width="1.2"/>
+        <path d="M497 26h6v22h-6z" fill="#c8962f"/>
+        <g stroke="#b9a883" stroke-width="1.2"><path d="M442 30l46 3M441 35l47 3M440 40l48 3"/><path d="M558 30l-46 3M559 35l-47 3M560 40l-48 3"/></g>
+        <path d="M412 46l86 6 86-6-6 6-80 6-80-6z" fill="#7a2e2a"/>
+      </g>
+    </svg>
+    {% for left, height in [(13, 1.05), (24, 1.35), (36, 1.0), (64, 1.0), (76, 1.35), (87, 1.05)] %}
+    <button class="pz-candle" type="button" style="--x:{{ left }}%;--h:{{ height }}" aria-pressed="false" aria-label="Vela {{ loop.index }}: acender">
+      <span class="pz-glow"></span><span class="pz-flame"><i></i></span><span class="pz-wick"></span><span class="pz-wax"></span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <div class="pz-line" aria-hidden="true"><p></p></div>
+
+  <div class="pz-ui">
+    <a class="pz-btn pz-exit" href="/" aria-label="Sair do ambiente de oração">{{ icon('close',18) }}<span>Sair</span></a>
+    <div class="pz-tools">
+      <button class="pz-btn" type="button" id="pz-music" aria-pressed="false">{{ icon('music',18) }}<span>Música de oração</span></button>
+      <button class="pz-btn pz-icon" type="button" data-sound-open data-src="{{ url_for('static', filename='sound.js') }}" aria-haspopup="dialog" aria-label="Volume e sons" title="Volume e sons">{{ icon('settings',18) }}</button>
+      <button class="pz-btn" type="button" id="pz-timer" aria-label="Marcar um tempo de silêncio"><span class="pz-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle class="pz-arc" cx="12" cy="12" r="10" pathLength="100"/></svg></span><span id="pz-timer-label">Silêncio</span></button>
+      <button class="pz-btn pz-icon" type="button" id="pz-full" aria-label="Tela cheia" title="Tela cheia" hidden>{{ icon('expand',18) }}</button>
+    </div>
+    <p class="pz-hint" id="pz-hint">Toque nas velas para acendê-las</p>
+  </div>
+  <div class="pz-amen" id="pz-amen" hidden><p>Vá em paz.</p><button class="pz-btn" type="button" id="pz-stay">Ficar mais um pouco</button><a class="pz-btn" href="/">Voltar ao site</a></div>
+</main>
+<script defer src="{{ url_for('static',filename='oracao.js') }}"></script>
+</body>
+</html>

@@ -108,6 +108,24 @@ def index():
                             abrir=1 if not request.args else None))
 
 
+@bp.get("/paginas.json")
+def page_map():
+    """Quantas folhas cada capítulo tem, na ordem do livro. Com isso o folheador calcula, no próprio aparelho,
+    em que livro e capítulo cai qualquer página enquanto a pessoa arrasta a barra (são 8.558 folhas)."""
+    _, _, leaves = _contents()
+    books, last = [], None
+    for leaf in leaves:
+        if last is None or last[0] != leaf.book:
+            books.append([leaf.book, corpus.BOOKS[leaf.book], []])
+        if last is None or last[:2] != (leaf.book, leaf.chapter):
+            books[-1][2].append([leaf.chapter, 0])
+        books[-1][2][-1][1] += 1
+        last = (leaf.book, leaf.chapter)
+    response = jsonify(total=len(leaves), books=books)
+    response.headers["Cache-Control"] = "public, max-age=86400"
+    return response
+
+
 @bp.get("/versiculo/<int:verse_id>")
 def locate(verse_id):
     """Tanto o NFC quanto a biblioteca usam o ID permanente do versículo."""

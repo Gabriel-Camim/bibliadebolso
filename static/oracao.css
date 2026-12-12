@@ -1,0 +1,103 @@
+/* Ambiente de oração: um altar, velas, a luz de uma janela e a presença de Cristo. Tudo desenhado aqui, sem arquivos pesados. */
+@font-face {font-family:Baskervville;src:url(fonts/Baskervville.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:"DM Sans";src:url(fonts/DM-Sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+*,*::before,*::after {box-sizing:border-box}
+html,body {margin:0;height:100%;background:#120d0a;overscroll-behavior:none}
+.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.pz {--w:min(96vw,64rem);--ah:calc(var(--w)*.3);--ch:min(54vh,84vw,34rem);--warm:.25;--sit:calc(var(--ah)*.9 - var(--ch)*.25);
+  position:fixed;inset:0;overflow:hidden;color:#f5ecd2;font:400 1rem/1.4 "DM Sans",system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+@supports (height:100dvh) {.pz {--ch:min(54dvh,84vw,34rem)}}
+.pz-wall {position:absolute;inset:0;background:
+  radial-gradient(120% 80% at 50% 38%,#4b3626 0%,#2a1d15 42%,#120d0a 82%),
+  repeating-linear-gradient(90deg,#ffffff05 0 1px,transparent 1px 90px)}
+.pz-window {position:absolute;left:50%;top:5vh;transform:translateX(-50%);width:min(84vw,47rem);height:calc(100vh - 5vh - var(--ah)*.62);overflow:hidden;
+  border-radius:50% 50% 0 0/24% 24% 0 0;box-shadow:0 0 0 .55rem #24190f,0 0 0 .7rem #b58a3b77,0 0 80px #ffb45a33,inset 0 0 70px #000b}
+@supports (height:100dvh) {.pz-window {top:5dvh;height:calc(100dvh - 5dvh - var(--ah)*.62)}}
+.pz-view {position:absolute;inset:-4%;background:url(colinas-galileia-800.webp) 62% 48%/cover;filter:saturate(.85) brightness(.78) blur(1.5px);transform:scale(1.04);animation:pz-drift 80s ease-in-out infinite alternate}
+.pz-dusk {position:absolute;inset:0;background:linear-gradient(#2b1a4a99 0%,#8a456a44 40%,#ffa85a55 78%,#ffd89a66 100%)}
+@keyframes pz-drift {to {transform:scale(1.1) translate(-1.5%,1%)}}
+
+.pz-rays {position:absolute;left:50%;top:-8%;width:150vmax;height:120vmax;transform:translateX(-50%);pointer-events:none;mix-blend-mode:screen;opacity:.55;
+  background:repeating-conic-gradient(from 168deg at 50% 0%,#ffe9b300 0deg,#ffe9b32b 2.6deg,#ffe9b300 6deg,#ffe9b300 11deg);
+  -webkit-mask-image:linear-gradient(#000 0%,#0000 62%);mask-image:linear-gradient(#000 0%,#0000 62%);animation:pz-rays 14s ease-in-out infinite alternate}
+@keyframes pz-rays {from {opacity:.35;transform:translateX(-50%) rotate(-1.2deg)}to {opacity:.62;transform:translateX(-50%) rotate(1.2deg)}}
+.pz-halo {position:absolute;left:50%;bottom:calc(var(--sit) + var(--ch)*.52);width:calc(var(--ch)*1.7);height:calc(var(--ch)*1.7);transform:translate(-50%,50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff1c4cc 0%,#ffd47a88 22%,#ffb34a33 46%,#ff9a2a00 70%);mix-blend-mode:screen;animation:pz-breathe 7s ease-in-out infinite}
+@keyframes pz-breathe {0%,100% {opacity:.78;transform:translate(-50%,50%) scale(1)}50% {opacity:1;transform:translate(-50%,50%) scale(1.07)}}
+.pz-christ {position:absolute;left:50%;bottom:var(--sit);height:var(--ch);width:auto;transform:translateX(-50%);pointer-events:none;
+  filter:drop-shadow(0 0 1.6rem #ffd88a99) drop-shadow(0 0 .4rem #ffe9b3aa);animation:pz-float 8s ease-in-out infinite}
+@keyframes pz-float {0%,100% {transform:translateX(-50%) translateY(0)}50% {transform:translateX(-50%) translateY(-.45rem)}}
+.pz-motes {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* Altar */
+.pz-altar {position:absolute;left:50%;bottom:0;width:var(--w);height:var(--ah);transform:translateX(-50%);filter:drop-shadow(0 -6px 20px #0009)}
+.pz-altar svg {position:absolute;inset:0;width:100%;height:100%}
+.pz-bible {filter:drop-shadow(0 0 6px #ffe3a566)}
+.pz-candle {--cw:calc(var(--w)*.024);position:absolute;left:var(--x);bottom:calc(100% - 38/300*100%);width:var(--cw);height:calc(var(--w)*.085*var(--h));transform:translateX(-50%);padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.pz-candle::before {content:"";position:absolute;inset:calc(var(--cw)*-.9) calc(var(--cw)*-1.2) 0}
+.pz-wax {position:absolute;inset:0;border-radius:.3rem .3rem .12rem .12rem;background:linear-gradient(90deg,#c9b88e 0%,#fff4d6 38%,#f3e4bd 66%,#bfae84 100%);box-shadow:inset 0 .3rem .4rem #00000022,0 .35rem .5rem #0006}
+.pz-wax::before {content:"";position:absolute;left:8%;right:8%;top:-.12rem;height:.42rem;border-radius:50%;background:#fff9e6}
+.pz-wax::after {content:"";position:absolute;left:26%;top:.2rem;width:16%;height:1.4rem;border-radius:0 0 .4rem .4rem;background:#fffaf0;opacity:.85}
+.pz-wick {position:absolute;left:50%;top:-.52rem;width:2px;height:.5rem;background:#2a1a10;transform:translateX(-50%);border-radius:2px}
+.pz-flame {position:absolute;left:50%;bottom:calc(100% - .02rem);width:calc(var(--cw)*.9);height:calc(var(--cw)*2.2);margin-left:calc(var(--cw)*-.45);transform-origin:50% 100%;opacity:0;transform:scale(.1);
+  transition:opacity .8s ease,transform .9s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.pz-flame::before {content:"";position:absolute;inset:0;border-radius:50% 50% 50% 50%/78% 78% 22% 22%;clip-path:polygon(50% 0,92% 56%,92% 100%,8% 100%,8% 56%);
+  background:radial-gradient(ellipse at 50% 80%,#fff5c8 0%,#ffd45e 28%,#ff9a2e 62%,#ff5a0000 82%);filter:blur(.7px)}
+.pz-flame i {position:absolute;left:50%;bottom:6%;width:34%;height:52%;transform:translateX(-50%);border-radius:50%/65% 65% 35% 35%;background:radial-gradient(#fffdf2,#ffeaa8);filter:blur(1px);opacity:.95}
+.pz-glow {position:absolute;left:50%;bottom:calc(100% + var(--cw)*1.1);width:calc(var(--w)*.3);height:calc(var(--w)*.3);transform:translate(-50%,50%) scale(.5);border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,#ffc76acc 0%,#ff983a55 28%,#ff7a1a14 52%,transparent 70%);transition:opacity 1s ease,transform 1.2s ease}
+.pz-candle[aria-pressed=true] .pz-flame {opacity:1;transform:scale(1);animation:pz-flick var(--fd,2.6s) ease-in-out var(--fl,0s) infinite}
+.pz-candle[aria-pressed=true] .pz-glow {opacity:1;transform:translate(-50%,50%) scale(1);animation:pz-glow var(--fd,2.6s) ease-in-out var(--fl,0s) infinite}
+.pz-candle:focus-visible {outline:2px solid #ffe9a8;outline-offset:.5rem;border-radius:.4rem}
+@keyframes pz-flick {0%,100% {transform:scale(1,1) skewX(0) rotate(0)}18% {transform:scale(.94,1.07) skewX(-2deg) rotate(-1deg)}37% {transform:scale(1.04,.95) skewX(2.5deg) rotate(1.2deg)}61% {transform:scale(.97,1.1) skewX(-1.5deg) rotate(-.6deg)}82% {transform:scale(1.02,.97) skewX(1deg) rotate(.8deg)}}
+@keyframes pz-glow {0%,100% {opacity:1}30% {opacity:.82}60% {opacity:.95}80% {opacity:.78}}
+.pz::after {content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:var(--warm);transition:opacity 1.6s ease;
+  background:radial-gradient(70% 60% at 50% 78%,#ff9a3a66,transparent 70%)}
+.pz::before {content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 18vmin 4vmin #000d}
+
+/* Palavras que surgem e somem */
+.pz-line {position:absolute;left:0;right:0;top:calc(10vh + env(safe-area-inset-top));z-index:4;display:grid;place-items:center;padding:0 1.5rem;pointer-events:none}
+.pz-line p {margin:0;max-width:34rem;text-align:center;font:italic 400 clamp(1.25rem,3.6vw,2rem)/1.3 Baskervville,Georgia,serif;color:#fff1cf;text-shadow:0 2px 18px #000c;opacity:0;transform:translateY(.4rem);transition:opacity 2.2s ease,transform 2.2s ease}
+.pz-line p.on {opacity:1;transform:none}
+
+/* Controles: aparecem ao tocar e somem quando a pessoa fica quieta */
+.pz-ui {position:absolute;inset:0;z-index:5;pointer-events:none;padding:max(.9rem,env(safe-area-inset-top)) .9rem max(.9rem,env(safe-area-inset-bottom))}
+.pz-ui > * {pointer-events:auto}
+.pz-btn {display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border:1px solid #f5ecd22e;border-radius:99px;background:#120d0acc;color:#f5ecd2;font:500 .84rem "DM Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .7s ease,background .2s,border-color .2s}
+.pz-btn:hover {background:#2a1d15e6;border-color:#f5ecd266}
+.pz-btn[aria-pressed=true] {border-color:#e6bf6a;color:#ffe9a8}
+.pz-btn:focus-visible {outline:2px solid #ffe9a8;outline-offset:2px}
+.pz-btn svg {flex:none}
+.pz-icon {padding:.55rem}
+.pz-exit {position:absolute;left:.9rem;top:max(.9rem,env(safe-area-inset-top))}
+.pz-tools {position:absolute;right:.9rem;top:max(.9rem,env(safe-area-inset-top));display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.5rem;max-width:calc(100vw - 7rem)}
+.pz-hint {position:absolute;left:0;right:0;bottom:max(1rem,env(safe-area-inset-bottom));margin:0;text-align:center;font-size:.85rem;color:#f5ecd2b0;letter-spacing:.02em;pointer-events:none;transition:opacity 1.2s ease}
+.pz[data-idle] .pz-btn:not(:focus-visible) {opacity:0;pointer-events:none}
+.pz[data-hint-done] .pz-hint {opacity:0}
+.pz-ring {position:relative;width:1.1rem;height:1.1rem;display:inline-grid}
+.pz-ring svg {width:100%;height:100%;transform:rotate(-90deg)}
+.pz-ring circle {fill:none;stroke:#f5ecd255;stroke-width:2.4}
+.pz-ring .pz-arc {stroke:#ffd878;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--prog,0)*100);transition:stroke-dashoffset 1s linear}
+.pz-amen {position:absolute;inset:0;z-index:8;display:grid;place-content:center;justify-items:center;gap:1rem;background:#0a0705d9;text-align:center;animation:pz-fade 1.6s ease both}
+.pz-amen[hidden] {display:none}
+.pz-amen p {margin:0 0 .6rem;font:italic 400 clamp(2rem,7vw,3.4rem)/1.1 Baskervville,Georgia,serif;color:#ffe9b3;text-shadow:0 0 30px #ffb45a88}
+@keyframes pz-fade {from {opacity:0}}
+
+@media (max-width:42rem) {
+  .pz {--ah:calc(var(--w)*.4);--ch:min(60vh,100vw)}
+  @supports (height:100dvh) {.pz {--ch:min(60dvh,100vw)}}
+  .pz-candle {height:calc(var(--w)*.1*var(--h))}
+  .pz-tools {max-width:calc(100vw - 6.2rem)}
+  .pz-btn span:not(.pz-ring) {font-size:.8rem}
+  .pz-btn {padding:.5rem .8rem}
+  .pz-tools #pz-music span {display:none}
+  .pz-tools #pz-music {padding:.55rem}
+  .pz-candle {--cw:calc(var(--w)*.03)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .pz-view,.pz-rays,.pz-halo,.pz-christ {animation:none}
+  .pz-candle[aria-pressed=true] .pz-flame,.pz-candle[aria-pressed=true] .pz-glow {animation:none}
+  .pz-line p,.pz-flame,.pz-glow {transition-duration:.01s}
+}

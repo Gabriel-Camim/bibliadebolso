@@ -93,4 +93,12 @@
       </div>
       <span class="leaf-control-pair">{{ turn_link(next_spread,true,'double') }}{{ turn_link(next_leaf,true,'single') }}</span>
     </nav>
+      <div class="page-scrub" data-page-scrub data-map-url="{{ url_for('bible.page_map') }}" data-total="{{ total_pages }}" data-current="{{ current.number }}" hidden>
+      <span class="scrub-end" aria-hidden="true">Gn</span>
+      <div class="scrub-track">
+        <output class="scrub-bubble" aria-hidden="true"><b></b><small></small></output>
+        <input type="range" min="1" max="{{ total_pages }}" step="1" value="{{ current.number }}" aria-label="Folhear a Bíblia: arraste para ir a outra página">
+      </div>
+      <span class="scrub-end" aria-hidden="true">Ap</span>
+    </div>
   </div>

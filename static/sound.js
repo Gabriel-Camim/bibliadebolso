@@ -11,6 +11,7 @@
     { id: "amanhecer", name: "Amanhecer", note: "Harpa suave e luz da manhã" },
     { id: "calmaria", name: "Calmaria", note: "Pad quente para ler e orar" },
     { id: "noite-estrelada", name: "Noite estrelada", note: "Sinos lentos, para o fim do dia" },
+    { id: "presenca", name: "Presença", note: "Coro suave e silêncio, para orar" },
   ];
   const DEFAULTS = { sfx: false, music: false, track: "amanhecer", sfxVol: 0.6, musicVol: 0.5 };
   const base = "/static/audio/";
@@ -75,16 +76,47 @@
     const g = voice(t0, peak * level(), dur, Math.min(0.03, dur / 3));
     src.connect(f); f.connect(g); src.start(t0); src.stop(t0 + dur + 0.05);
   }
+  // Brisa: ruído suave que passa de um lado ao outro, com um fio de ar mais agudo por cima.
+  function wind(t0, dur, peak) {
+    const n = Math.floor(ctx.sampleRate * (dur + 0.1)), buf = ctx.createBuffer(1, n, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < n; i++) { last = (last + 0.04 * (Math.random() * 2 - 1)) / 1.04; d[i] = last * 9; }   // ruído marrom: grave e macio
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const body = ctx.createBiquadFilter(); body.type = "bandpass"; body.Q.value = 0.55;
+    body.frequency.setValueAtTime(300, t0); body.frequency.linearRampToValueAtTime(720, t0 + dur * 0.5); body.frequency.linearRampToValueAtTime(380, t0 + dur);
+    const air = ctx.createBiquadFilter(); air.type = "bandpass"; air.Q.value = 1.4;
+    air.frequency.setValueAtTime(1500, t0); air.frequency.linearRampToValueAtTime(2300, t0 + dur * 0.55); air.frequency.linearRampToValueAtTime(1300, t0 + dur);
+    const bodyGain = ctx.createGain(), airGain = ctx.createGain(), swell = ctx.createGain();
+    bodyGain.gain.value = 1; airGain.gain.value = 0.18;
+    const level0 = peak * level();
+    swell.gain.setValueAtTime(0.0001, t0);
+    swell.gain.linearRampToValueAtTime(level0, t0 + dur * 0.42);
+    swell.gain.linearRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(body); body.connect(bodyGain); bodyGain.connect(swell);
+    src.connect(air); air.connect(airGain); airGain.connect(swell);
+    let out = swell;
+    if (ctx.createStereoPanner) {
+      const pan = ctx.createStereoPanner();
+      pan.pan.setValueAtTime(-0.45, t0); pan.pan.linearRampToValueAtTime(0.45, t0 + dur);
+      swell.connect(pan); out = pan;
+    }
+    out.connect(master);
+    src.start(t0); src.stop(t0 + dur + 0.1);
+  }
   const SOUNDS = {
+    breeze: t => wind(t, 1.05, 0.1),
     tap: t => { tone(760, t, 0.07, 0.16, "sine", 520); tone(1520, t, 0.04, 0.04); },
     on: t => { tone(660, t, 0.09, 0.15); tone(990, t + 0.08, 0.14, 0.15, "sine", 0, 0.3); },
     off: t => { tone(880, t, 0.09, 0.13); tone(587, t + 0.08, 0.14, 0.12); },
-    page: t => { noise(t, 0.24, 700, 2800, 0.9, 0.22); tone(130, t, 0.09, 0.1, "sine", 80); },
+    // Folha de papel: um raspão que sobe, o ar da página e o toque dela pousando.
+    page: t => { noise(t, 0.2, 1300, 5200, 0.8, 0.5); noise(t + 0.07, 0.16, 3400, 1100, 0.7, 0.32, "highpass"); tone(150, t + 0.2, 0.09, 0.16, "sine", 75); },
+    flick: t => { noise(t, 0.075, 2600, 5200, 1, 0.55); },
     flip: t => { noise(t, 0.05, 3200, 2400, 1.5, 0.3, "highpass"); noise(t + 0.075, 0.05, 3600, 2600, 1.5, 0.22, "highpass"); tone(310, t, 0.05, 0.08, "triangle", 220); },
     mark: t => { noise(t, 0.28, 1100, 3400, 1.1, 0.3); tone(880, t + 0.1, 0.22, 0.07, "sine", 0, 0.4); },
     spark: t => { [1568, 2093, 2637].forEach((f, i) => bell(f, t + i * 0.065, 0.11, 0.55)); },
     chime: t => { [1046.5, 1318.5, 1568].forEach((f, i) => bell(f, t + i * 0.1, 0.15, 1.1)); },
     level: t => { [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => bell(f, t + i * 0.11, 0.15, 1.5)); },
+    ignite: t => { noise(t, 0.2, 2400, 800, 0.9, 0.34); tone(180, t + 0.02, 0.16, 0.1, "sine", 120); bell(1760, t + 0.1, 0.05, 0.6); },
     soft: t => { tone(196, t, 0.2, 0.18, "triangle", 165); tone(165, t + 0.16, 0.26, 0.16, "triangle", 130); },
   };
   function play(name) {
@@ -106,9 +138,8 @@
     if (marked) { if (marked.dataset.sfx !== "none") play(marked.dataset.sfx); return; }
     const favorite = event.target.closest("[data-favorite-button]");
     if (favorite) return play("spark");
-    if (event.target.closest("[data-theme-toggle]")) return play("flip");
-    const link = event.target.closest("a[href]");
-    if (link && link.closest(".main-nav, .mobile-nav")) return play("page");
+    // Botões e links do menu do alto e da barra de baixo: uma brisa passando.
+    if (event.target.closest(".masthead, .tabbar")) return play("breeze");
     if (event.target.closest("button, .button, summary, [role=button], .vt, label.tier")) play("tap");
   }, true);
   // Outros módulos (tutorial, jornada, estudo) pedem um som sem depender deste arquivo estar carregado.
@@ -202,6 +233,7 @@
 
   /* ───────────── Botões do site e painel ───────────── */
   function paint() {
+    window.dispatchEvent(new CustomEvent("biblia:sound-state"));
     const playing = prefs.music && audio && !audio.paused;
     for (const b of document.querySelectorAll("[data-sound-open]")) {
       b.classList.toggle("is-on", !!(playing || prefs.sfx));
@@ -296,7 +328,7 @@
 
   window.BibliaSound = {
     play, preview, toggle: open, open, close, tracks: TRACKS, get prefs() { return { ...prefs }; },
-    setMusic, setSfx,
+    setMusic, setSfx, pick: pickTrack,
     get state() { return { playing: !!audio && !audio.paused, time: audio ? audio.currentTime : 0, volume: audio ? audio.volume : 0, src: audio ? audio.currentSrc : "", ctx: ctx ? ctx.state : "none", error: audio && audio.error ? audio.error.code : 0 }; },
   };
   paint();

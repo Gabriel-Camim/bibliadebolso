@@ -63,6 +63,7 @@
   // foco e ser lida por leitores de tela durante a passagem da animação.
   function turnPaper(oldDesk, newDesk, direction) {
     if (!direction) return;
+    window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "page"}));
     const mobile = smallScreen.matches;
     const forward = direction === "next";
     const face = oldDesk.querySelector(mobile ? ".leaf-current" : forward ? ".recto" : ".verso");
@@ -184,6 +185,94 @@
       openBook(new URL(target.href), direction);
     }
   }, {passive:false});
+  // Folheador: a barra de páginas vira várias folhas de uma vez enquanto é arrastada, mostra onde se está (livro, capítulo,
+  // página) e só abre a página escolhida quando a pessoa solta. O mapa de capítulos (uns 8 KB) é baixado na primeira vez.
+  let pageMap = null, mapLoading = null;
+  function loadMap(url) {
+    if (pageMap) return Promise.resolve(pageMap);
+    return mapLoading || (mapLoading = fetch(url, {credentials: "same-origin"}).then(r => r.json()).then(data => {
+      const flat = []; let start = 1;
+      for (const [code, name, chapters] of data.books) for (const [chapter, count] of chapters) { flat.push({code, name, chapter, start, count}); start += count; }
+      return (pageMap = {total: data.total, flat});
+    }).catch(() => { mapLoading = null; return null; }));
+  }
+  function locatePage(map, page) {
+    let lo = 0, hi = map.flat.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (map.flat[mid].start <= page) lo = mid; else hi = mid - 1; }
+    const entry = map.flat[lo];
+    return {...entry, local: page - entry.start + 1};
+  }
+  const flickMotion = !window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const scrub = {timer: 0, pointer: false, last: 0, lastSpawn: 0, lastSound: 0, lastChapter: ""};
+  function showScrub() { reader.querySelectorAll("[data-page-scrub]").forEach(box => { box.hidden = false; }); }
+  showScrub();
+  document.addEventListener("bible:opened", showScrub);
+
+  function flickSheet(desk, direction) {
+    if (!flickMotion) return;
+    const sheets = desk.querySelector(".volume-sheets");
+    if (!sheets || sheets.querySelectorAll(".flick-sheet").length > 5) return;
+    const sheet = document.createElement("i");
+    sheet.className = "flick-sheet flick-" + direction;
+    sheet.setAttribute("aria-hidden", "true");
+    sheets.append(sheet);
+    sheet.addEventListener("animationend", () => sheet.remove());
+    setTimeout(() => sheet.remove(), 700);
+  }
+  function paintScrub(input) {
+    const box = input.closest("[data-page-scrub]"), page = Number(input.value), total = Number(input.max);
+    const bubble = box.querySelector(".scrub-bubble");
+    box.style.setProperty("--p", String((page - 1) / Math.max(1, total - 1)));
+    const where = pageMap ? locatePage(pageMap, page) : null;
+    bubble.querySelector("b").textContent = where ? where.name + " " + where.chapter : "Página " + page;
+    bubble.querySelector("small").textContent = where ? "Página " + page.toLocaleString("pt-BR") + " de " + total.toLocaleString("pt-BR") : "";
+    input.setAttribute("aria-valuetext", where ? "Página " + page + ", " + where.name + " " + where.chapter : "Página " + page);
+    return where;
+  }
+  async function commitScrub(box) {
+    const input = box.querySelector("input"), page = Number(input.value), from = Number(box.dataset.current);
+    if (page === from) return;
+    const map = await loadMap(box.dataset.mapUrl);
+    if (!map || Number(input.value) !== page) return;
+    const where = locatePage(map, page);
+    const url = new URL("/biblia/" + where.code + "/" + where.chapter + (where.local > 1 ? "?folha=" + where.local : ""), location.origin);
+    box.classList.remove("on");
+    openBook(url, page > from ? "next" : "previous");
+  }
+  reader.addEventListener("pointerdown", event => {
+    const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
+    scrub.pointer = true; loadMap(input.closest("[data-page-scrub]").dataset.mapUrl);
+    input.closest("[data-page-scrub]").classList.add("on");
+  });
+  addEventListener("pointerup", () => { scrub.pointer = false; });
+  reader.addEventListener("focusin", event => {
+    const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
+    loadMap(input.closest("[data-page-scrub]").dataset.mapUrl); paintScrub(input);
+  });
+  reader.addEventListener("input", event => {
+    const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
+    const box = input.closest("[data-page-scrub]"), page = Number(input.value);
+    box.classList.add("on");
+    const where = paintScrub(input), key = where ? where.code + where.chapter : "";
+    const direction = page >= (scrub.last || Number(box.dataset.current)) ? "next" : "previous";
+    scrub.last = page;
+    const now = performance.now();
+    if (now - scrub.lastSpawn > 70) { scrub.lastSpawn = now; flickSheet(box.closest("[data-book-desk]"), direction); }
+    // Um tique de papel a cada folha que passa, sem metralhar: mais espaçado quando se arrasta rápido.
+    if (now - scrub.lastSound > (key !== scrub.lastChapter ? 55 : 110)) { scrub.lastSound = now; scrub.lastChapter = key; window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "flick"})); }
+    clearTimeout(scrub.timer);
+    if (!scrub.pointer) scrub.timer = setTimeout(() => commitScrub(box), 600);     // teclado: espera parar de teclar
+  });
+  reader.addEventListener("change", event => {
+    const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
+    clearTimeout(scrub.timer);
+    commitScrub(input.closest("[data-page-scrub]"));
+  });
+  reader.addEventListener("focusout", event => {
+    const box = event.target.closest("[data-page-scrub]"); if (box && !scrub.pointer) box.classList.remove("on");
+  });
+  addEventListener("pointerup", () => { setTimeout(() => reader.querySelectorAll("[data-page-scrub].on").forEach(box => { if (!box.contains(document.activeElement)) box.classList.remove("on"); }), 900); });
+
   // O botão Voltar restaura inclusive os controles nativos e o verso marcado.
   window.addEventListener("popstate", () => location.reload());
 

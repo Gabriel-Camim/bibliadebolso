@@ -127,7 +127,7 @@ class SoundAssets(TestCase):
         static = Path(__file__).resolve().parent.parent / "static"
         script = (static / "sound.js").read_text(encoding="utf-8")
         ids = re.findall(r'\{ id: "([a-z-]+)", name:', script)
-        self.assertEqual(len(ids), 3)
+        self.assertEqual(len(ids), 4)
         for track in ids:
             file = static / "audio" / f"{track}.m4a"
             self.assertTrue(file.is_file(), track)
