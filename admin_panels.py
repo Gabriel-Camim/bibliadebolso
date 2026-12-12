@@ -2,6 +2,7 @@
 import csv
 import io
 import os
+import re
 import time
 
 from flask import Blueprint, Response, current_app, flash, g, jsonify, redirect, render_template, request, url_for
@@ -100,6 +101,7 @@ def users_csv():
 
 # ───────────────────────── Painel da IA ─────────────────────────
 import os
+import re
 import sqlite3
 import time
 from contextlib import closing
@@ -318,6 +320,17 @@ def ai_save():
                 if not low <= value <= high:
                     raise ValueError(f"{key}: use um valor entre {low} e {high}.")
                 numbers[key] = value
+            if form.get("live_provider", "openai") not in ("openai", "elevenlabs"):
+                raise ValueError("Provedor da conversa ao vivo inválido.")
+            agent = (form.get("eleven_agent_id") or "").strip()
+            live_voice = (form.get("eleven_live_voice_id") or "").strip()
+            if not re.fullmatch(r"[A-Za-z0-9_\-]{0,80}", agent) or not re.fullmatch(r"[A-Za-z0-9]{0,40}", live_voice):
+                raise ValueError("Código do agente ou da voz com caracteres inválidos.")
+            if form.get("live_provider") == "elevenlabs" and not agent:
+                raise ValueError("Para usar a ElevenLabs na conversa ao vivo, cole o código do agente (Agent ID).")
+            telemetry.save_setting(db, "live_provider", form.get("live_provider", "openai"))
+            telemetry.save_setting(db, "eleven_agent_id", agent)
+            telemetry.save_setting(db, "eleven_live_voice_id", live_voice)
             telemetry.save_setting(db, "realtime_enabled", int(form.get("realtime_enabled") == "1"))
             telemetry.save_setting(db, "realtime_model", form["realtime_model"])
             telemetry.save_setting(db, "realtime_voice", form["realtime_voice"])

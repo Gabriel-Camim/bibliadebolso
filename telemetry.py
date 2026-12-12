@@ -36,6 +36,8 @@ DEFAULT_PRICES = {
     "gpt-realtime-2.1": {"per_minute": 0.06},
     "gpt-realtime-2": {"per_minute": 0.06},
     "gpt-realtime-2.1-mini": {"per_minute": 0.02},
+    # Agente de voz da ElevenLabs: por minuto de conversa (referência; o valor real depende do seu plano e da LLM do agente).
+    "elevenlabs-agent": {"per_minute": 0.10},
     # ElevenLabs cobra por caractere. Valor de referência da tabela de API; seu plano pode custar diferente. Ajuste em /ademir/ia.
     "eleven_v4": {"per_1k_chars": 0.10},
     "eleven_multilingual_v2": {"per_1k_chars": 0.10},
@@ -58,6 +60,9 @@ DEFAULT_SETTINGS = {
     "realtime_enabled": 1,
     "realtime_model": "gpt-realtime-2.1",   # o gpt-realtime-2 funciona até 1/jun/2027; o 2.1 é o sucessor direto
     "realtime_voice": "marin",
+    "live_provider": "openai",              # openai | elevenlabs (agente de voz da ElevenLabs)
+    "eleven_agent_id": os.getenv("ELEVENLABS_AGENT_ID", ""),
+    "eleven_live_voice_id": "",             # vazio = usa a voz escolhida em "Voz: leitura em voz alta"
     "realtime_minutes_paid": 60,            # minutos de conversa ao vivo por mês para quem assina (e o dono)
     "realtime_minutes_free": 0,
     "realtime_max_session_min": 10,         # teto de cada conversa

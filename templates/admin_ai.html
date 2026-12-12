@@ -103,10 +103,22 @@
     <p class="note warn">O <code>gpt-realtime-2</code> será desligado pela OpenAI em 1º de junho de 2027; o <code>gpt-realtime-2.1</code> é o sucessor direto e é o padrão.</p>
     {% set l = (live.usage[0] if live.usage else {}) %}
     <p>Nos últimos {{ n }} dias: <b>{{ l.sessions or 0 }}</b> conversas · <b>{{ ((l.seconds or 0) / 60)|round(1) }}</b> minutos · <b>{{ (l.people or 0) }}</b> pessoas · custo estimado <b>{{ (l.cost or 0)|reais_fino }}</b></p>
+    <details class="note"><summary><b>Como usar a ElevenLabs na conversa ao vivo</b> (uma vez só)</summary>
+      <ol>
+        <li>Na ElevenLabs, abra <b>Agents</b> e crie um agente em branco (idioma Português). O texto do agente pode ser qualquer um: o site envia o texto certo a cada conversa.</li>
+        <li>Em <b>Security</b> do agente, ative os overrides de <b>System prompt</b>, <b>First message</b>, <b>Language</b> e <b>Voice ID</b>. Se algum ficar desligado, a conversa abre com o texto padrão do agente.</li>
+        <li>Em <b>Tools</b>, adicione uma ferramenta do tipo <b>Client</b> chamada <code>buscar_passagens</code>, com um parâmetro de texto obrigatório <code>consulta</code>, e marque <b>Wait for response</b>. Descrição: "Busca versículos na Bíblia para fundamentar a resposta. Use sempre que for citar a Bíblia."</li>
+        <li>A chave <code>ELEVENLABS_API_KEY</code> (a mesma da leitura) precisa da permissão de <b>ElevenLabs Agents</b>/Conversational AI, além das de voz. Copie o <b>Agent ID</b>, cole aqui, escolha "ElevenLabs" e salve.</li>
+      </ol>
+      <p>O custo é por minuto de conversa e depende do seu plano e do modelo de linguagem do agente. Ajuste o valor de <code>elevenlabs-agent</code> na tabela de preços para o painel estimar o gasto.</p>
+    </details>
     <form method="post" class="formgrid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="realtime">
       <label>Conversa ao vivo<select name="realtime_enabled"><option value="1"{% if cfg.realtime_enabled %} selected{% endif %}>Ligada</option><option value="0"{% if not cfg.realtime_enabled %} selected{% endif %}>Desligada</option></select></label>
-      <label>Modelo<select name="realtime_model">{% for m in live.models %}<option{% if m == cfg.realtime_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
-      <label>Voz<select name="realtime_voice">{% for v in live.voices %}<option{% if v == cfg.realtime_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Quem fala na conversa<select name="live_provider"><option value="openai"{% if cfg.live_provider != 'elevenlabs' %} selected{% endif %}>OpenAI Realtime</option><option value="elevenlabs"{% if cfg.live_provider == 'elevenlabs' %} selected{% endif %}>ElevenLabs (agente de voz)</option></select></label>
+      <label>ElevenLabs: código do agente (Agent ID)<input name="eleven_agent_id" value="{{ cfg.eleven_agent_id }}" placeholder="agent_…" autocomplete="off"></label>
+      <label>ElevenLabs: voz da conversa (vazio = a mesma da leitura)<input name="eleven_live_voice_id" value="{{ cfg.eleven_live_voice_id }}" autocomplete="off"></label>
+      <label>OpenAI: modelo<select name="realtime_model">{% for m in live.models %}<option{% if m == cfg.realtime_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+      <label>OpenAI: voz<select name="realtime_voice">{% for v in live.voices %}<option{% if v == cfg.realtime_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
       <label>Minutos por mês: quem assina<input type="number" name="realtime_minutes_paid" min="0" max="1000" value="{{ cfg.realtime_minutes_paid }}"></label>
       <label>Minutos por mês: grátis (0 = só assinantes)<input type="number" name="realtime_minutes_free" min="0" max="1000" value="{{ cfg.realtime_minutes_free }}"></label>
       <label>Duração máxima de cada conversa (min)<input type="number" name="realtime_max_session_min" min="1" max="60" value="{{ cfg.realtime_max_session_min }}"></label>

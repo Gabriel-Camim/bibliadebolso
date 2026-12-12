@@ -204,6 +204,10 @@ def create_app(config=None):
     # O navegador reaproveita os arquivos públicos entre telas. A versão no
     # endereço muda a cada deploy para CSS e JS novos chegarem imediatamente.
     asset_version = os.getenv("RENDER_GIT_COMMIT", "")[:12]
+    app.config["ASSET_VERSION"] = asset_version or "dev"
+    # Os pacotes core.css/core.js/night-all.css saem dos arquivos-fonte; se alguém editou um fonte, regrava.
+    import assets_build
+    assets_build.ensure()
 
     @app.url_defaults
     def version_static_assets(endpoint, values):

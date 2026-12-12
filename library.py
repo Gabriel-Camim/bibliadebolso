@@ -13,7 +13,7 @@ from flask import Blueprint, abort, current_app, flash, jsonify, redirect, rende
 from itsdangerous import BadData, URLSafeTimedSerializer
 
 from accounts import current_user, login_required
-from core import defer_write, csrf_token, get_db, write_one
+from core import defer_write, csrf_token, get_db, query_many, write_one
 from corpus import verse_by_id
 
 
@@ -180,9 +180,11 @@ def index():
                    ON f.verse_id=h.verse_id AND f.user_id=h.user_id
                    WHERE h.user_id=? ORDER BY h.occurred_at DESC,h.id DESC LIMIT ? OFFSET ?"""
     # Uma linha adicional informa se existe página seguinte sem contar toda a tabela.
-    rows = db.execute(query, (user_id, PAGE_SIZE + 1, (page - 1) * PAGE_SIZE)).fetchall()
+    row_cursor, consent_cursor = query_many(db, [(query, (user_id, PAGE_SIZE + 1, (page - 1) * PAGE_SIZE)),
+                                                 ("SELECT 1 FROM library_history_consent WHERE user_id=?", (user_id,))])
+    rows = row_cursor.fetchall()
     entries = [dict(row, verse=verse_by_id(row["verse_id"])) for row in rows[:PAGE_SIZE]]
-    consent = db.execute("SELECT 1 FROM library_history_consent WHERE user_id=?", (user_id,)).fetchone()
+    consent = consent_cursor.fetchone()
     return render_template("library.html", tab=tab, entries=entries, page=page,
                            has_more=len(rows) > PAGE_SIZE, history_enabled=bool(consent))
 

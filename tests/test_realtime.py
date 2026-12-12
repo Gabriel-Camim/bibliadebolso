@@ -123,3 +123,40 @@ class RealtimeTest(TestCase):
         with self.app.app_context():
             telemetry.save_setting(get_db(), "realtime_enabled", 0)
         self.assertNotIn("data-live", self.owner.get("/estudar/1").get_data(as_text=True))
+
+    def test_elevenlabs_provider_returns_signed_url_and_overrides_never_the_api_key(self):
+        form = dict(csrf_token="tok", section="realtime", realtime_enabled="1", realtime_model="gpt-realtime-2.1", realtime_voice="marin",
+                    realtime_minutes_paid="60", realtime_minutes_free="0", realtime_max_session_min="10",
+                    live_provider="elevenlabs", eleven_agent_id="agent_abc123", eleven_live_voice_id="")
+        self.assertEqual(self.owner.post("/ademir/ia", data={**form, "eleven_agent_id": ""}).status_code, 302)   # sem agente: não salva
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["live_provider"], "openai")
+        self.owner.post("/ademir/ia", data=form)
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["live_provider"], "elevenlabs")
+        # Sem a chave da ElevenLabs, cai na OpenAI em vez de quebrar.
+        with patch("realtime.requests.post", return_value=Reply(body={"value": "ek"})):
+            self.assertEqual(self.start(self.owner, consent=True).get_json()["provider"], "openai")
+        self.app.config["ELEVENLABS_API_KEY"] = "xi-chave-secreta"
+        with patch("realtime.requests.get", return_value=Reply(body={"signed_url": "wss://api.elevenlabs.io/v1/convai/conversation?x=1"})) as get:
+            ok = self.start(self.owner, consent=True)
+        data = ok.get_json()
+        self.assertEqual((ok.status_code, data["provider"], data["model"]), (200, "elevenlabs", "elevenlabs-agent"))
+        self.assertTrue(data["signed_url"].startswith("wss://"))
+        self.assertIn("Gênesis 1:1", data["overrides"]["prompt"])
+        self.assertEqual(data["overrides"]["language"], "pt")
+        self.assertNotIn("xi-chave-secreta", ok.get_data(as_text=True))
+        self.assertEqual(get.call_args.kwargs["params"], {"agent_id": "agent_abc123"})
+        self.assertEqual(get.call_args.kwargs["headers"], {"xi-api-key": "xi-chave-secreta"})
+        # A sessão é cobrada pelo tempo do servidor, com o preço do agente.
+        with self.app.app_context():
+            get_db().execute("UPDATE ai_usage SET ts=ts-120 WHERE id=?", (data["id"],)); get_db().commit()
+        done = self.owner.post("/api/realtime/fim", json={"id": data["id"]}, headers={"X-CSRF-Token": "tok"}).get_json()
+        self.assertGreaterEqual(done["seconds"], 120)
+        with self.app.app_context():
+            cost = get_db().execute("SELECT cost_usd FROM ai_usage WHERE id=?", (data["id"],)).fetchone()[0]
+        self.assertAlmostEqual(cost, 0.10 * done["seconds"] / 60, places=4)
+        with patch("realtime.requests.get", return_value=Reply(status=401)):
+            self.assertEqual(self.start(self.owner).status_code, 502)
+        page = self.owner.get("/estudar/1").get_data(as_text=True)
+        self.assertIn("ElevenLabs", page)

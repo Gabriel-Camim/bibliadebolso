@@ -28,6 +28,7 @@ import corpus
 import plans
 import study
 import telemetry
+import voice as voice_lib
 from accounts import _is_owner, login_required
 from core import get_db
 
@@ -56,8 +57,24 @@ TOOL = {
 }
 
 
+ELEVEN_AGENT_MODEL = "elevenlabs-agent"
+
+
+def _eleven_key():
+    return current_app.config.get("ELEVENLABS_API_KEY") or os.getenv("ELEVENLABS_API_KEY")
+
+
+def provider():
+    """Quem fala na conversa ao vivo. A ElevenLabs só vale com chave E agente configurado; senão cai na OpenAI."""
+    if telemetry.conf("live_provider") == "elevenlabs" and _eleven_key() and (telemetry.conf("eleven_agent_id") or "").strip():
+        return "elevenlabs"
+    return "openai"
+
+
 def available():
-    return bool(telemetry.conf("realtime_enabled") and (current_app.config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")))
+    if not telemetry.conf("realtime_enabled"):
+        return False
+    return bool(provider() == "elevenlabs" or current_app.config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY"))
 
 
 def _key():
@@ -91,6 +108,25 @@ def _instructions(db, verse):
     return f"{base}\n\n{study.GROUNDING}\n{LIVE_RULES}{context}"
 
 
+def _eleven_session(db, verse):
+    """Pede à ElevenLabs uma URL assinada (curta) para o navegador falar direto com o agente. A chave fica no servidor."""
+    agent = telemetry.conf("eleven_agent_id").strip()
+    response = requests.get("https://api.elevenlabs.io/v1/convai/conversation/get-signed-url",
+                            params={"agent_id": agent}, headers={"xi-api-key": _eleven_key()}, timeout=(5, 15))
+    if response.status_code != 200:
+        current_app.logger.warning("ElevenLabs recusou a sessão ao vivo (HTTP %s): %s", response.status_code,
+                                   voice_lib._why(response))
+        raise RuntimeError("eleven_session")
+    url = response.json().get("signed_url")
+    if not url:
+        raise RuntimeError("eleven_session")
+    first = (f"Oi! Vamos conversar sobre {verse['reference']}? O que você quer saber?" if verse
+             else "Oi! Sobre o que você quer conversar hoje?")
+    return {"signed_url": url, "overrides": {
+        "prompt": _instructions(db, verse), "first_message": first, "language": "pt",
+        "voice_id": (telemetry.conf("eleven_live_voice_id") or telemetry.conf("eleven_voice_id") or voice_lib.DEFAULT_ELEVEN_VOICE).strip()}}
+
+
 def _mint(session):
     safety = hashlib.sha256(f"{current_app.secret_key}|{g.user['id']}".encode()).hexdigest()[:32]
     return requests.post(
@@ -120,7 +156,8 @@ def start():
     wallet = plans.usage(db, g.user["id"], g.user, now)
     if wallet and not wallet["unlimited"]:
         # O saldo de créditos do plano também limita: converte os créditos restantes em segundos de conversa.
-        per_second = telemetry.minutes_cost(telemetry.conf("realtime_model"), 1) * float(telemetry.conf("usd_brl")) * 100
+        per_second = telemetry.minutes_cost(ELEVEN_AGENT_MODEL if provider() == "elevenlabs" else telemetry.conf("realtime_model"), 1) \
+            * float(telemetry.conf("usd_brl")) * 100
         if wallet["exhausted"] or (per_second and wallet["left"] / per_second < 20):
             return jsonify(**plans.exhausted_reply(wallet)), 402
         if per_second:
@@ -129,8 +166,19 @@ def start():
         message = ("Você usou os minutos de conversa ao vivo deste mês. Eles renovam no dia 1º." if allowance
                    else "A conversa ao vivo faz parte do plano de IA.")
         return jsonify(code="no_minutes", message=message, url=url_for("billing.offer", verse_id=verse["id"] if verse else None)), 402
-    model = telemetry.conf("realtime_model")
     max_seconds = int(min(left, int(telemetry.conf("realtime_max_session_min")) * 60))
+    if provider() == "elevenlabs":
+        try:
+            extra = _eleven_session(db, verse)
+        except (RuntimeError, requests.RequestException, ValueError):
+            return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+        with db:
+            cursor = db.execute("""INSERT INTO ai_usage(ts,day,user_id,kind,model,status,is_paid,voice)
+                                   VALUES(?,?,?,?,?,?,?,1)""",
+                                (now, datetime.fromtimestamp(now, telemetry.BRT).strftime("%Y-%m-%d"), g.user["id"], "realtime",
+                                 ELEVEN_AGENT_MODEL, "open", int(paid)))
+        return jsonify(id=cursor.lastrowid, provider="elevenlabs", model=ELEVEN_AGENT_MODEL, max_seconds=max_seconds, **extra)
+    model = telemetry.conf("realtime_model")
     session = {
         "type": "realtime", "model": model, "instructions": _instructions(db, verse),
         "output_modalities": ["audio"], "max_output_tokens": 700,
@@ -160,7 +208,7 @@ def start():
                                VALUES(?,?,?,?,?,?,?,1)""",
                             (now, datetime.fromtimestamp(now, telemetry.BRT).strftime("%Y-%m-%d"), g.user["id"], "realtime",
                              model, "open", int(paid)))
-    return jsonify(id=cursor.lastrowid, secret=secret, model=model, max_seconds=max_seconds)
+    return jsonify(id=cursor.lastrowid, provider="openai", secret=secret, model=model, max_seconds=max_seconds)
 
 
 @bp.post("/api/realtime/fim")
@@ -204,3 +252,4 @@ def search():
 
 def install(app):
     app.jinja_env.globals["live_available"] = lambda: available()
+    app.jinja_env.globals["live_provider"] = lambda: provider()

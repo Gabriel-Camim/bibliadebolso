@@ -248,14 +248,19 @@ def manual_license(user_id):
                             page=request.form.get("page", 1, type=int)), code=303)
 
 
-def _manageable_order(db, user_id):
-    """Inclui assinantes inadimplentes para que consigam atualizar o cartão."""
-    return db.execute("""
+def _manageable_statement(user_id):
+    return ("""
         SELECT * FROM billing_orders WHERE user_id=? AND livemode=? AND customer IS NOT NULL
         AND state='complete'
         AND coalesce(sub_status,'') NOT IN ('canceled','incomplete_expired')
         ORDER BY created DESC LIMIT 1
-    """, (user_id, _live_mode())).fetchone()
+    """, (user_id, _live_mode()))
+
+
+def _manageable_order(db, user_id):
+    """Inclui assinantes inadimplentes para que consigam atualizar o cartão."""
+    sql, args = _manageable_statement(user_id)
+    return db.execute(sql, args).fetchone()
 
 
 def portal_orders(db, user_id, order_id=None):
@@ -265,6 +270,12 @@ def portal_orders(db, user_id, order_id=None):
     portal mostra só as faturas daquele cliente. O pedido local permite ao
     leitor escolher entre eles sem expor os identificadores da Stripe.
     """
+    sql, args = portal_statement(user_id, order_id)
+    return portal_options(db.execute(sql, args))
+
+
+def portal_statement(user_id, order_id=None):
+    """A consulta de portal_orders separada, para entrar numa leitura em lote."""
     sql = """SELECT o.id,o.customer,o.created,o.sub_status FROM billing_orders o
              WHERE o.user_id=? AND o.livemode=? AND o.customer IS NOT NULL
              AND (o.state='complete' OR EXISTS (
@@ -278,9 +289,13 @@ def portal_orders(db, user_id, order_id=None):
     # Colocamos o contrato atual primeiro e os cadastros anteriores por data.
     sql += """ ORDER BY coalesce(o.sub_status,'') IN ('canceled','incomplete_expired'),
                o.created DESC,o.id DESC"""
+    return sql, args
+
+
+def portal_options(rows):
     options = []
     seen_customers = set()
-    for row in db.execute(sql, args):
+    for row in rows:
         if row["customer"] not in seen_customers:
             options.append(row)
             seen_customers.add(row["customer"])
@@ -425,19 +440,25 @@ def offer():
     db = get_db()
     uid = g.user["id"] if g.user else None
     coupon = affiliates.session_coupon(g.user)
-    offer_row = get_offer(db)
     try:
         import plans
-        tiers = [p for p in plans.catalog(db, published_only=True) if not p["base"]]
-        base_credits = next((p["credits"] for p in plans.catalog(db) if p["base"]), 0)
-        equivalents = {p["code"]: plans.equivalents(db, p["credits"]) for p in plans.catalog(db, published_only=True)}
+        offer_row, everything, extras = plans.catalog_batch(db, extra=[_manageable_statement(uid)] if uid else [])
+        manageable = extras[0].fetchone() if uid else None
+        catalog = [p for p in everything if p["published"]]
+        tiers = [p for p in catalog if not p["base"]]
+        base_credits = next((p["credits"] for p in everything if p["base"]), 0)
+        equivalents = {p["code"]: plans.equivalents(db, p["credits"]) for p in catalog}
     except Exception:      # a vitrine nunca cai por causa dos níveis (ex.: banco ainda sem as tabelas novas)
-        tiers, base_credits, equivalents = [], 0, {}
+        offer_row = get_offer(db)
+        manageable = _manageable_order(db, uid) if uid else None
+        catalog, tiers, base_credits, equivalents = [], [], 0, {}
+    firsts = {p["code"]: affiliates.discounted_first_month(p["price_cents"], coupon) for p in catalog} if coupon else {}
     return render_template("billing_offer.html", offer=offer_row, coupon=coupon, tiers=tiers, base_credits=base_credits, equivalents=equivalents,
+                           catalog=catalog, firsts=firsts, free_questions=5,
                            coupon_text=affiliates.describe(coupon) if coupon else "",
                            first_price=affiliates.discounted_first_month(offer_row["price_cents"], coupon) if coupon else None,
                            verse_id=request.args.get("verse_id", type=int),
-                           manageable=_manageable_order(db, uid) if uid else None,
+                           manageable=manageable,
                            ready=_configured(), live=_live_mode())
 
 

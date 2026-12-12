@@ -72,7 +72,7 @@
         <div><strong>Conversa ao vivo</strong><small>Fale e interrompa quando quiser, como numa ligação.</small></div>
         <div><span class="live-timer" data-live-timer aria-hidden="true"></span> <button class="button secondary small" type="button" data-live-toggle aria-pressed="false">Começar a conversar</button></div>
       </div>
-      {% if not consented %}<label class="live-consent"><input type="checkbox" data-live-consent><span>Autorizo enviar minha voz e o contexto à OpenAI para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade">Privacidade</a></span></label>{% endif %}
+      {% if not consented %}<label class="live-consent"><input type="checkbox" data-live-consent><span>Autorizo enviar minha voz e o contexto ao provedor de voz ({{ 'ElevenLabs' if live_provider() == 'elevenlabs' else 'OpenAI' }}) para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade">Privacidade</a></span></label>{% endif %}
       <p class="live-status" role="status" data-live-status></p>
       <ol class="live-log" data-live-log aria-live="polite"></ol>
     </section>

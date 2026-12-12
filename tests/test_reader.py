@@ -113,9 +113,9 @@ class ReaderFlow(TestCase):
             app = create_app(dict(TESTING=True, DATABASE=self.database, SECRET_KEY="teste"))
         client = app.test_client()
         page = client.get("/")
-        self.assertIn("site.css?v=aa1234567890", page.get_data(as_text=True))
+        self.assertIn("core.css?v=aa1234567890", page.get_data(as_text=True))
         self.assertEqual(page.headers["Cache-Control"], "no-store")
-        with client.get("/static/site.css?v=aa1234567890") as css:
+        with client.get("/static/core.css?v=aa1234567890") as css:
             self.assertIn("immutable", css.headers["Cache-Control"])
             self.assertNotIn("Set-Cookie", css.headers)
 

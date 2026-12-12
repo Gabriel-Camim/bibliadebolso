@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
+{% block head %}<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)"><link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
 {% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
 <header class="reading-heading">

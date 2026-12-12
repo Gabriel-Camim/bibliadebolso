@@ -18,6 +18,10 @@
         ('suporte','Suporte','panel.support','chat')] %}
       <a href="{{ url_for(endpoint) }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
+      <form method="post" action="{{ url_for('accounts.logout') }}" class="pn-logout">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">{{ icon('logout',16) }}<span>Sair da conta</span></button>
+      </form>
     </nav>
   </aside>
   <section class="pn-main">{% block panel %}{% endblock %}</section>

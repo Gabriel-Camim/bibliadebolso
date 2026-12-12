@@ -21,6 +21,7 @@ from flask import Blueprint, current_app, flash, g, redirect, render_template, r
 import billing
 import telemetry
 from accounts import _is_owner, admin_required, login_required
+import core
 from core import get_db
 
 bp = Blueprint("plans", __name__)
@@ -71,14 +72,29 @@ def _tier(row):
 
 
 def catalog(db, published_only=False):
+    rows = catalog_with_offer(db)[1]
+    return [p for p in rows if p["published"]] if published_only else rows
+
+
+def catalog_with_offer(db):
+    """(linha da oferta, todos os planos) numa única viagem ao banco; a vitrine precisa dos dois."""
+    return catalog_batch(db)[:2]
+
+
+def catalog_batch(db, extra=()):
+    """Como catalog_with_offer, levando outras leituras na mesma viagem. Devolve (oferta, planos, cursores das extras)."""
     mode = int(billing._live_mode())
-    offer = billing.get_offer(db)
-    meta = db.execute("SELECT name,credits FROM billing_plan_meta WHERE livemode=?", (mode,)).fetchone()
+    # As três leituras vão numa só viagem ao banco.
+    offer_rows, meta_rows, tier_rows, *extra_cursors = core.query_many(db, [
+        (f"SELECT * FROM {billing._offer_table()} WHERE id=1", ()),
+        ("SELECT name,credits FROM billing_plan_meta WHERE livemode=?", (mode,)),
+        ("SELECT * FROM billing_tiers WHERE livemode=? ORDER BY sort,price_cents", (mode,)), *extra])
+    offer, meta = offer_rows.fetchone(), meta_rows.fetchone()
     base = dict(code=BASE, name=meta["name"] if meta else "Essencial", title=offer["title"], description=offer["description"],
                 note=offer["note"], price_cents=offer["price_cents"], credits=meta["credits"] if meta else BASE_CREDITS,
                 published=bool(offer["published"]), revision=offer["revision"], sort=0, base=True)
-    rows = [base] + [_tier(r) for r in db.execute("SELECT * FROM billing_tiers WHERE livemode=? ORDER BY sort,price_cents", (mode,))]
-    return [p for p in rows if p["published"]] if published_only else rows
+    rows = [base] + [_tier(r) for r in tier_rows]
+    return offer, rows, extra_cursors
 
 
 def get_plan(db, code):
@@ -108,12 +124,15 @@ def _calendar_month(now):
 
 def active_order(db, user_id):
     """O pedido com período pago vigente (mesmas regras de billing._paid_period), com o fim do período."""
-    return db.execute("""
+    return db.execute(_ACTIVE_ORDER_SQL, (user_id, int(billing._live_mode()), int(time.time()))).fetchone()
+
+
+_ACTIVE_ORDER_SQL = """
         SELECT o.id, o.plan, o.subscription, o.customer, max(i.period_end) AS period_end
         FROM billing_orders o JOIN billing_invoices i ON i.order_id=o.id
         WHERE o.user_id=? AND o.livemode=? AND coalesce(o.sub_status,'') NOT IN ('canceled','unpaid','incomplete_expired','paused')
           AND i.period_end>? AND i.amount + coalesce((SELECT sum(a.amount) FROM billing_adjustments a WHERE a.invoice=i.invoice),0)>0
-        GROUP BY o.id ORDER BY period_end DESC LIMIT 1""", (user_id, int(billing._live_mode()), int(time.time()))).fetchone()
+        GROUP BY o.id ORDER BY period_end DESC LIMIT 1"""
 
 
 def credits_for_cost(cost_usd):
@@ -123,20 +142,34 @@ def credits_for_cost(cost_usd):
 def cost_between(db, user_id, start, end, now=None):
     """Custo em US$ do que a pessoa usou na IA no período. Conversa ao vivo aberta conta pelo tempo decorrido."""
     now = now or int(time.time())
-    total = db.execute(f"""SELECT coalesce(sum(cost_usd),0) FROM ai_usage WHERE user_id=? AND ts>=? AND ts<? AND status='ok' AND {BILLABLE_SQL}""",
-                       (user_id, start, end)).fetchone()[0]
     cap = int(telemetry.conf("realtime_max_session_min")) * 60
-    for row in db.execute("SELECT ts, model FROM ai_usage WHERE user_id=? AND kind='realtime' AND status='open' AND ts>=? AND ts<?", (user_id, start, end)):
+    total_rows, open_rows = core.query_many(db, [
+        (f"""SELECT coalesce(sum(cost_usd),0) FROM ai_usage WHERE user_id=? AND ts>=? AND ts<? AND status='ok' AND {BILLABLE_SQL}""",
+         (user_id, start, end)),
+        ("SELECT ts, model FROM ai_usage WHERE user_id=? AND kind='realtime' AND status='open' AND ts>=? AND ts<?", (user_id, start, end))])
+    total = total_rows.fetchone()[0]
+    for row in open_rows:
         total += telemetry.minutes_cost(row["model"], min(cap, max(0, now - row["ts"])))
     return float(total)
 
 
 def usage(db, user_id, user=None, now=None):
     """Franquia de créditos do assinante no período atual. None para quem não tem plano pago."""
+    return usage_with(db, user_id, user, now)[0]
+
+
+def usage_with(db, user_id, user=None, now=None, extra=()):
+    """Como usage(), mas leva junto outras leituras na mesma viagem ao banco. Devolve (franquia, cursores das extras)."""
     now = now or int(time.time())
-    order = active_order(db, user_id)
-    manual = db.execute("SELECT expires_at FROM study_manual_licenses WHERE user_id=? AND livemode=? AND (expires_at IS NULL OR expires_at>?)",
-                        (user_id, int(billing._live_mode()), now)).fetchone()
+    cursors = core.query_many(db, [
+        (_ACTIVE_ORDER_SQL, (user_id, int(billing._live_mode()), int(time.time()))),
+        ("SELECT expires_at FROM study_manual_licenses WHERE user_id=? AND livemode=? AND (expires_at IS NULL OR expires_at>?)",
+         (user_id, int(billing._live_mode()), now)), *extra])
+    order, manual = cursors[0].fetchone(), cursors[1].fetchone()
+    return _franchise(db, user_id, user, now, order, manual), cursors[2:]
+
+
+def _franchise(db, user_id, user, now, order, manual):
     owner = bool(user and _is_owner(user))
     if not order and not manual and not owner:
         return None
@@ -176,10 +209,15 @@ def exhausted_reply(info):
 # Equivalências para a pessoa entender o saldo. Valores aproximados, calculados do custo médio real quando houver.
 def equivalents(db, credits):
     usd_brl = float(telemetry.conf("usd_brl"))
-    row = db.execute("SELECT avg(cost_usd), count(*) FROM (SELECT cost_usd FROM ai_usage WHERE kind='chat' AND status='ok' AND cost_usd>0 ORDER BY id DESC LIMIT 500)").fetchone()
-    avg = row[0] if row[1] >= 20 else 0.002          # com poucos dados reais, usa uma média de referência
+    # A média não depende do plano: uma consulta por página, não uma por cartão.
+    if "plan_avg_question" not in g:
+        row = db.execute("SELECT avg(cost_usd), count(*) FROM (SELECT cost_usd FROM ai_usage WHERE kind='chat' AND status='ok' AND cost_usd>0 ORDER BY id DESC LIMIT 500)").fetchone()
+        g.plan_avg_question = row[0] if row[1] >= 20 else 0.002          # com poucos dados reais, usa uma média de referência
+    avg = g.plan_avg_question
     per_question = max(0.2, avg * usd_brl * 100)
-    per_minute_live = telemetry.minutes_cost(telemetry.conf("realtime_model"), 60) * usd_brl * 100 or 33
+    import realtime
+    live_model = realtime.ELEVEN_AGENT_MODEL if realtime.provider() == "elevenlabs" else telemetry.conf("realtime_model")
+    per_minute_live = telemetry.minutes_cost(live_model, 60) * usd_brl * 100 or 33
     per_read = max(1.0, 900 / 1000 * telemetry.settings()["prices"].get(telemetry.conf("eleven_model"), {}).get("per_1k_chars", 0.10) * usd_brl * 100)
     return dict(questions=int(credits / per_question), live_minutes=int(credits / per_minute_live), reads=int(credits / per_read))
 

@@ -262,6 +262,33 @@ class TursoTransactions(TestCase):
         self.assertEqual(restarted.get("/biblia/marcacoes").json["notes"][0]["body"], "Voltar aqui.")
         self.assertEqual(restarted.get("/saude").status_code, 200)
 
+    def test_logged_in_pages_cost_at_most_one_round_trip(self):
+        """Cada ida ao Turso custa dezenas de milissegundos: as páginas principais leem tudo numa só viagem."""
+        import accounts
+        import core
+        import journey
+        from app import create_app
+        config = dict(SECRET_KEY="somente-para-o-ensaio", DATABASE_BACKEND="turso", TURSO_DATABASE_URL="libsql://leitor.turso.io",
+                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost")
+        app = create_app(config)
+        client = app.test_client()
+        accounts._user_cache.clear()
+        journey._summary_cache.clear()
+        self.addCleanup(core._flusher.update, app=None)
+        self.addCleanup(core._deferred.clear)
+        self.addCleanup(core._visits.clear)
+        with client.session_transaction() as session:
+            session["_csrf"] = "formulario-de-teste"
+        client.post("/auth/senha/cadastro", data=dict(username="leitor", email="leitor@example.test", csrf_token="formulario-de-teste",
+                    password="uma-senha-de-teste", phone="(11) 98765-4321", accept_policies="yes"))
+        paths = ("/", "/hoje", "/conta", "/estudar/1", "/estudo/historico", "/praticar", "/trilhas", "/assinatura", "/biblioteca")
+        for path in paths:
+            client.get(path)                                   # aquece os caches de conta e jornada
+        for path in paths:
+            before = self.post.call_count
+            self.assertEqual(client.get(path).status_code, 200, path)
+            self.assertLessEqual(self.post.call_count - before, 1, f"{path}: mais de uma ida ao Turso")
+
     def test_production_mode_pages_use_batches_cache_and_background_writes(self):
         """Com TESTING desligado (como na Render): conta em cache, leituras em lote e contadores gravados em fila."""
         import time
@@ -275,6 +302,8 @@ class TursoTransactions(TestCase):
         client = app.test_client()
         accounts._user_cache.clear()
         journey._summary_cache.clear()
+        core._deferred.clear()
+        core._visits.clear()
         core.FLUSH_EVERY = 0.2
         self.addCleanup(setattr, core, "FLUSH_EVERY", 4.0)
         self.addCleanup(core._flusher.update, app=None)      # o gravador não toca o banco depois do teste

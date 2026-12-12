@@ -2,6 +2,7 @@
 {% block title %}Estudo guiado · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='billing.css') }}">{% endblock %}
 {% block content %}
+{% set study_url = url_for('study.start', verse_id=verse_id) if verse_id else url_for('study.index') %}
 {# Esta página acolhe quem chegou do leitor. A referência segue na entrada
    com Google e na sessão de pagamento para poder voltar ao mesmo versículo. #}
 <section class="billing-page offer-page">
@@ -19,10 +20,8 @@
           <button class="button primary">Gerenciar assinatura</button>
         </form>
       {% elif offer.published and ready %}
-        <p class="billing-price">{{ offer.price_cents|brl }} <small>por mês</small></p>
         {% if coupon %}
-          <p class="coupon-line"><strong>Cupom {{ coupon.code }}</strong>: {{ coupon_text }}.
-            Primeira mensalidade: <strong>{{ first_price|brl }}</strong>.</p>
+          <p class="coupon-line"><strong>Cupom {{ coupon.code }}</strong>: {{ coupon_text }}. O desconto aparece no valor da primeira mensalidade de cada plano abaixo.</p>
           <form method="post" action="{{ url_for('affiliates.remove_coupon') }}" class="coupon-form">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
@@ -39,31 +38,7 @@
             </form>
           </details>
         {% endif %}
-        {% if base_credits %}<p class="billing-fine">Inclui {{ base_credits|creditos }} créditos de IA por mês, o bastante para cerca de {{ equivalents.essencial.questions|creditos }} perguntas, ou {{ equivalents.essencial.live_minutes }} minutos de conversa ao vivo. O saldo renova junto com a assinatura.</p>{% endif %}
-        <p class="billing-fine">Cobrança mensal recorrente no cartão. Você pode cancelar em Minha conta.</p>
-        {% if g.user %}
-          <form method="post" action="{{ url_for('billing.checkout') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <input type="hidden" name="plan" value="essencial">
-            <input type="hidden" name="revision" value="{{ offer.revision }}">
-            <input type="hidden" name="offer_mode" value="{{ 'live' if live else 'test' }}">
-            {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
-            <button class="button primary ai-attention">Assinar estudo guiado</button>
-          </form>
-          {% if tiers %}
-          <div class="offer-tiers"><p class="billing-fine">Precisa de mais? Escolha direto um plano maior:</p>
-            {% for t in tiers %}
-            <form method="post" action="{{ url_for('billing.checkout') }}" class="offer-tier">
-              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="plan" value="{{ t.code }}">
-              <input type="hidden" name="revision" value="{{ t.revision }}"><input type="hidden" name="offer_mode" value="{{ 'live' if live else 'test' }}">
-              {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
-              <span><strong>{{ t.name }}</strong> · {{ t.price_cents|brl }}/mês<small>{{ t.credits|creditos }} créditos · ≈ {{ equivalents[t.code].questions|creditos }} perguntas ou {{ equivalents[t.code].live_minutes }} min ao vivo</small></span>
-              <button class="button secondary small" type="submit">Assinar {{ t.name }}</button>
-            </form>{% endfor %}
-          </div>{% endif %}
-        {% else %}
-          <a class="button primary ai-attention" href="{{ url_for('accounts.login', next=url_for('billing.offer', verse_id=verse_id)) }}">Entrar para assinar</a>
-        {% endif %}
+        <p class="billing-fine">Cobrança mensal recorrente no cartão. Cancele quando quiser em Minha conta. O saldo de créditos renova junto com a assinatura.</p>
       {% else %}
         <p class="billing-status">As assinaturas estão em preparação. A leitura de versículos está disponível gratuitamente.</p>
         <a class="button secondary" href="/">Continuar a leitura</a>
@@ -89,4 +64,54 @@
     </aside>
   </div>
 </section>
+
+{% if offer.published and ready and not manageable and catalog %}
+<section class="plan-compare" aria-labelledby="plans-title">
+  <h2 id="plans-title">Escolha o seu plano</h2>
+  <p class="plan-compare-lead">Todos usam o mesmo guia de estudos. O que muda é o saldo de créditos de IA por mês: quando acaba, ele volta na renovação, ou você sobe de plano quando quiser.</p>
+  <div class="plan-grid" data-plans="{{ catalog|length + 1 }}">
+    <article class="plan-card plan-free">
+      <h3>Grátis</h3>
+      <p class="plan-price">R$ 0 <small>para sempre</small></p>
+      <ul>
+        <li>{{ free_questions }} perguntas por mês ao guia de estudos</li>
+        <li>Leitura, busca, trilhas e jornada</li>
+        <li>Notas de contexto por versículo</li>
+      </ul>
+      {% if g.user %}<a class="button secondary" href="{{ study_url }}">Abrir meu estudo</a>
+      {% else %}<a class="button secondary" href="{{ url_for('accounts.signup', next=study_url) }}">Criar conta gratuita</a>{% endif %}
+    </article>
+    {% for p in catalog %}
+    {% set eq = equivalents[p.code] %}
+    {% set featured = (catalog|length > 2 and loop.index == 2) or (catalog|length == 2 and loop.last) %}
+    <article class="plan-card{% if featured %} is-featured{% endif %}">
+      {% if featured %}<span class="plan-flag">Mais escolhido</span>{% endif %}
+      <h3>{{ p.name }}</h3>
+      <p class="plan-price">{{ p.price_cents|brl }} <small>por mês</small></p>
+      {% if firsts.get(p.code) is not none and coupon %}<p class="plan-first">Primeira mensalidade: <strong>{{ firsts[p.code]|brl }}</strong></p>{% endif %}
+      <ul>
+        <li><strong>{{ p.credits|creditos }}</strong> créditos de IA por mês</li>
+        <li>≈ <strong>{{ eq.questions|creditos }}</strong> perguntas ao guia de estudos</li>
+        <li>ou ≈ <strong>{{ eq.live_minutes }}</strong> min de conversa ao vivo por voz</li>
+        <li>ou ≈ <strong>{{ eq.reads|creditos }}</strong> leituras de versículo em voz alta</li>
+        <li>Tudo do plano Grátis{% if not loop.first %}{% if loop.index == 2 %} e do {{ catalog[0].name }}{% else %} e dos planos menores{% endif %}{% endif %}</li>
+      </ul>
+      {% if g.user %}
+      <form method="post" action="{{ url_for('billing.checkout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="plan" value="{{ p.code }}">
+        <input type="hidden" name="revision" value="{{ p.revision }}">
+        <input type="hidden" name="offer_mode" value="{{ 'live' if live else 'test' }}">
+        {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
+        <button class="button {{ 'primary' if featured else 'secondary' }}" type="submit">Assinar {{ p.name }}</button>
+      </form>
+      {% else %}
+      <a class="button {{ 'primary' if featured else 'secondary' }}" href="{{ url_for('accounts.login', next=url_for('billing.offer', verse_id=verse_id)) }}">Entrar para assinar</a>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <p class="billing-fine plan-compare-note">Os números são estimativas pelo custo médio de uso. Você acompanha o saldo real em Minha conta › Plano e uso.</p>
+</section>
+{% endif %}
 {% endblock %}

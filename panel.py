@@ -87,8 +87,8 @@ def _fmt_day(stamp):
 
 
 def _context(section, **extra):
-    db = get_db()
-    extra.setdefault("profile", profile_of(db, g.user["id"]))
+    if "profile" not in extra:
+        extra["profile"] = profile_of(get_db(), g.user["id"])
     return dict(section=section, is_owner_account=_is_owner(g.user), **extra)
 
 
@@ -97,17 +97,23 @@ def _context(section, **extra):
 def overview():
     """Renderizada por accounts.profile (/conta)."""
     import plans
-    from billing import portal_orders
     db = get_db()
-    info = plans.usage(db, g.user["id"], g.user)
-    tickets = db.execute("SELECT count(*) FROM support_tickets WHERE user_id=? AND status='answered'", (g.user["id"],)).fetchone()[0]
-    counts = dict(
-        favorites=db.execute("SELECT count(*) FROM library_favorites WHERE user_id=?", (g.user["id"],)).fetchone()[0],
-        notes=db.execute("SELECT count(*) FROM bible_notes WHERE user_id=?", (g.user["id"],)).fetchone()[0],
-        chats=db.execute("SELECT count(*) FROM study_chats WHERE user_id=?", (g.user["id"],)).fetchone()[0])
+    uid = g.user["id"]
+    portal_sql, portal_args = billing.portal_statement(uid)
+    # Franquia, contagens, cobranças e perfil: uma só viagem ao banco.
+    info, (count_rows, portal_rows, profile_rows) = plans.usage_with(db, uid, g.user, extra=[
+        ("""SELECT (SELECT count(*) FROM support_tickets WHERE user_id=? AND status='answered'),
+                   (SELECT count(*) FROM library_favorites WHERE user_id=?),
+                   (SELECT count(*) FROM bible_notes WHERE user_id=?),
+                   (SELECT count(*) FROM study_chats WHERE user_id=?)""", (uid, uid, uid, uid)),
+        (portal_sql, tuple(portal_args)),
+        ("SELECT * FROM user_profiles WHERE user_id=?", (uid,))])
+    row = count_rows.fetchone()
+    tickets, counts = row[0], dict(favorites=row[1], notes=row[2], chats=row[3])
+    profile = profile_rows.fetchone() or profile_of(db, uid)
     return render_template("panel_overview.html", user=g.user, info=info, answered=tickets, counts=counts,
-                           billing_orders=portal_orders(db, g.user["id"]),
-                           **_context("visao"))
+                           billing_orders=billing.portal_options(portal_rows),
+                           **_context("visao", profile=profile))
 
 
 # ───────────────────────── Perfil e foto ─────────────────────────

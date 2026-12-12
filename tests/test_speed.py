@@ -97,3 +97,24 @@ class SpeedTest(TestCase):
         self.assertIn(2, journey._summary_cache)
         journey.forget_summary(2)
         self.assertNotIn(2, journey._summary_cache)
+
+
+class BundleTest(TestCase):
+    def test_bundles_are_up_to_date_and_pages_load_few_files(self):
+        import assets_build
+        self.assertEqual(assets_build.ensure(write=False), [], "rode: python assets_build.py")
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        app = create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=directory / "t.sqlite3", APP_DATA_DIR=str(directory)))
+        html = app.test_client().get("/").get_data(as_text=True)
+        self.assertLessEqual(html.count('rel="stylesheet"'), 4)      # core, os da página (leitor) e night
+        self.assertLess(html.index("core.css"), html.index("reader.css"))
+        self.assertLess(html.index("reader.css"), html.index("night-all.css"))   # o tema noturno precisa vir por último
+        self.assertIn("core.js", html)
+        self.assertNotIn("tutorial.js", html)
+
+    def test_service_worker_uses_navigation_preload(self):
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        app = create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=directory / "t.sqlite3", APP_DATA_DIR=str(directory)))
+        worker = app.test_client().get("/sw.js").get_data(as_text=True)
+        self.assertIn("navigationPreload.enable()", worker)
+        self.assertIn("preloadResponse", worker)

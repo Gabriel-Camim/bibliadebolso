@@ -6,7 +6,11 @@ self.addEventListener("install", event => {
   event.waitUntil(caches.open(STATIC).then(cache => cache.addAll([FALLBACK, "/static/favicon.svg"])).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== STATIC).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  // A busca da página começa junto com o despertar do service worker, sem esperar por ele.
+  event.waitUntil(Promise.all([
+    self.registration.navigationPreload ? self.registration.navigationPreload.enable() : null,
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== STATIC).map(k => caches.delete(k))))
+  ]).then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", event => {
   const request = event.request;
@@ -21,6 +25,6 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (request.mode === "navigate") {
-    event.respondWith(fetch(request).catch(() => caches.match(FALLBACK)));
+    event.respondWith((event.preloadResponse || Promise.resolve()).then(early => early || fetch(request)).catch(() => caches.match(FALLBACK)));
   }
 });

@@ -146,7 +146,7 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
   .reading-dateline svg {width:13px}
   .reading-heading h1 {font-size:clamp(2.1rem,7.6vw,3.65rem);margin:.45rem 0 .4rem}
   .reading-heading p {font-size:.85rem;max-width:25ch}
-  .landscape {background-image:linear-gradient(90deg,var(--forest) 3%,color-mix(in srgb,var(--forest) 99%,transparent) 24%,color-mix(in srgb,var(--forest) 90%,transparent) 43%,color-mix(in srgb,var(--forest) 50%,transparent) 60%,transparent 76%),url(colinas-galileia.webp);background-size:100% 100%,auto 118%;background-position:center,right center}
+  .landscape {background-image:linear-gradient(90deg,var(--forest) 3%,color-mix(in srgb,var(--forest) 99%,transparent) 24%,color-mix(in srgb,var(--forest) 90%,transparent) 43%,color-mix(in srgb,var(--forest) 50%,transparent) 60%,transparent 76%),url(colinas-galileia-800.webp);background-size:100% 100%,auto 118%;background-position:center,right center}
   #shepherd {left:79%;bottom:6%;height:74%}
   .trail-one {width:9%;left:62%;bottom:7%}
   .trail-two {width:7%;left:87%;bottom:12%;--stride:35%}

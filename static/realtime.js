@@ -8,7 +8,7 @@
   const log = root.querySelector("[data-live-log]");
   const consent = root.querySelector("[data-live-consent]");
   const timerEl = root.querySelector("[data-live-timer]");
-  let pc = null, channel = null, stream = null, audioEl = null, session = null, timer = null, started = 0, active = false;
+  let pc = null, channel = null, stream = null, audioEl = null, session = null, timer = null, started = 0, active = false, eleven = null;
   let assistantLine = null;
   const handled = new Set();
 
@@ -38,6 +38,7 @@
       }
     } catch { say("Sem conexão com o servidor."); button.disabled = false; return; }
     session = data;
+    if (data.provider === "elevenlabs") { await beginEleven(data); return; }
     try {
       stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}});
     } catch {
@@ -65,6 +66,52 @@
     button.disabled = false; button.textContent = "Encerrar"; button.setAttribute("aria-pressed", "true");
     root.classList.add("is-live");
     log.replaceChildren();
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  // ElevenLabs (agente de voz): o SDK abre o microfone, toca a voz e trata interrupções; o servidor só entregou a URL assinada.
+  let sdkPromise = null;
+  const loadSdk = () => sdkPromise || (sdkPromise = new Promise((resolve, reject) => {
+    if (window.ElevenConversation) return resolve(window.ElevenConversation);
+    const tag = Object.assign(document.createElement("script"), {src: root.dataset.sdk || "/static/vendor/elevenlabs/client.js", async: true});
+    tag.onload = () => window.ElevenConversation ? resolve(window.ElevenConversation) : reject(new Error("sdk"));
+    tag.onerror = () => { sdkPromise = null; reject(new Error("sdk")); };
+    document.head.append(tag);
+  }));
+  async function beginEleven(data) {
+    say("Conectando a voz…");
+    try {
+      const Conversation = await loadSdk();
+      const o = data.overrides || {};
+      eleven = await Conversation.startSession({
+        signedUrl: data.signed_url,
+        overrides: {agent: {prompt: {prompt: o.prompt}, firstMessage: o.first_message, language: o.language}, tts: {voiceId: o.voice_id}},
+        workletPaths: {rawAudioProcessor: "/static/vendor/elevenlabs/rawAudioProcessor.js", audioConcatProcessor: "/static/vendor/elevenlabs/audioConcatProcessor.js"},
+        clientTools: {
+          buscar_passagens: async args => {
+            say("Consultando a Bíblia…");
+            let output = {passagens: []};
+            try {
+              const response = await post(root.dataset.search, {consulta: (args || {}).consulta, verse_id: Number(root.dataset.verse)});
+              if (response.ok) output = await response.json();
+            } catch {}
+            return JSON.stringify(output);
+          }
+        },
+        onMessage: m => { const text = (m.message || "").trim(); if (text) line(m.source === "user" || m.role === "user" ? "user" : "assistant", text); },
+        onModeChange: m => say(m.mode === "speaking" ? "Falando…" : "Pode falar. Eu escuto e você pode me interromper."),
+        onDisconnect: () => { if (active) { say("A conversa terminou."); finish(); } },
+        onError: () => say("A voz encontrou um problema nesta conversa."),
+      });
+    } catch {
+      say("Não consegui conectar a voz agora. Confira o microfone e tente de novo."); await endSession(); return;
+    }
+    active = true; started = Date.now();
+    button.disabled = false; button.textContent = "Encerrar"; button.setAttribute("aria-pressed", "true");
+    root.classList.add("is-live");
+    log.replaceChildren();
+    say("Pode falar. Eu escuto e você pode me interromper.");
     tick();
     timer = setInterval(tick, 1000);
   }
@@ -115,6 +162,7 @@
     clearInterval(timer); timer = null; active = false;
     try { channel && channel.close(); } catch {}
     try { pc && pc.close(); } catch {}
+    if (eleven) { const c = eleven; eleven = null; try { await c.endSession(); } catch {} }
     if (stream) stream.getTracks().forEach(t => t.stop());
     if (audioEl) { audioEl.srcObject = null; audioEl = null; }
     pc = channel = stream = null; assistantLine = null;

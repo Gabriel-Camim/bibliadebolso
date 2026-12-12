@@ -334,11 +334,14 @@ def mark_read():
 @bp.get("/praticar")
 def practice():
     user = current_user()
-    due = 0
+    due, quiz_done = 0, False
     if user:
-        due = get_db().execute("SELECT coalesce(sum(due_day<=?),0) FROM memo_cards WHERE user_id=?",
-                               (today().isoformat(), user["id"])).fetchone()[0]
-    quiz_done = bool(user) and _quest_state(user["id"], today())["quiz"]
+        # Cartões vencidos e missão do quiz numa só viagem ao banco.
+        due_rows, kind_rows = query_many(get_db(), [
+            ("SELECT coalesce(sum(due_day<=?),0) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"])),
+            ("SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user["id"], today().isoformat()))])
+        due = due_rows.fetchone()[0]
+        quiz_done = "quiz" in {row[0] for row in kind_rows}
     return render_template("praticar.html", due=due, quiz_done=quiz_done, moods=MOODS)
 
 

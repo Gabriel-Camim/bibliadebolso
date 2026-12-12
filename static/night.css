@@ -7,7 +7,7 @@
 :root[data-theme="night"] .account-table td,:root[data-theme="night"] .account-table th{border-bottom:1px solid #3d301e}
 :root[data-theme="night"] .account-form input:not([type="checkbox"], [type="hidden"]),:root[data-theme="night"] .account-admin input[type="search"]{background:#1c180e;color:#e3d4c8}
 :root[data-theme="night"] .access-spread{border:1px solid #3e3623;background:#1e1a0e}
-:root[data-theme="night"] .access-art{background:#58472a url(colinas-galileia.webp) 65% 50% / cover}
+:root[data-theme="night"] .access-art{background:#58472a url(colinas-galileia-800.webp) 65% 50% / cover}
 :root[data-theme="night"] .access-paper p{color:#bec2b6}
 :root[data-theme="night"] .access-paper .account-form small{color:#bcbaad}
 :root[data-theme="night"] .access-paper .account-form .account-error{color:#dbb0a0}
@@ -22,7 +22,7 @@
 :root[data-theme="night"] .tour-head{border-bottom:1px solid #362f1e}
 :root[data-theme="night"] .tour-head > span{color:#ced2bf}
 :root[data-theme="night"] .tour-head > span svg{color:#d2ba91}
-:root[data-theme="night"] .tour-window{background:linear-gradient(180deg,#25201238 0%,#9b83442b 64%,#5a614071),url(colinas-galileia.webp) 48% 64% / auto 102%;border:1px solid #5c4e2c}
+:root[data-theme="night"] .tour-window{background:linear-gradient(180deg,#25201238 0%,#9b83442b 64%,#5a614071),url(colinas-galileia-800.webp) 48% 64% / auto 102%;border:1px solid #5c4e2c}
 :root[data-theme="night"] .tour-window::before{border:1px solid #302b17a6}
 :root[data-theme="night"] .tour-lesson .tour-phase,:root[data-theme="night"] .tour-example-reference{color:#dac19d}
 :root[data-theme="night"] #tour-copy{color:#c3c3b6}
@@ -160,7 +160,7 @@
 :root[data-theme="night"] .billing-fine,:root[data-theme="night"] .billing-status{color:#d0beab}
 :root[data-theme="night"] .offer-page .billing-hero{background:#231f11 url(papel.png)}
 :root[data-theme="night"] .offer-page .billing-back{color:#c0bdb0}
-:root[data-theme="night"] .example-land{background:#4e3f25 url(colinas-galileia.webp) center 55%/cover}
+:root[data-theme="night"] .example-land{background:#4e3f25 url(colinas-galileia-800.webp) center 55%/cover}
 :root[data-theme="night"] .example-chat{background:#211e10}
 :root[data-theme="night"] .example-chat .example-question{background:#242917}
 /* library */
@@ -213,7 +213,7 @@
 :root[data-theme="night"] .chapter-copy h2{color:#d7d6c7}
 :root[data-theme="night"] .chapter-copy blockquote{color:#ccc6b7}
 :root[data-theme="night"] .chapter-copy a{color:#c3ceb7}
-:root[data-theme="night"] .chapter-scene{background:#453a21 url(colinas-galileia.webp) 65% center/cover}
+:root[data-theme="night"] .chapter-scene{background:#453a21 url(colinas-galileia-800.webp) 65% center/cover}
 :root[data-theme="night"] .reader-bubble{background:#232818;border:1px solid #29301d}
 :root[data-theme="night"] .reader-bubble p{color:#c4d0c4}
 :root[data-theme="night"] .assistant-label{color:#c4d0c3}

@@ -1,0 +1,1 @@
+@elevenlabs/client 1.42.0 (MIT) empacotado com esbuild; veja tools/vendor-elevenlabs.md para atualizar.

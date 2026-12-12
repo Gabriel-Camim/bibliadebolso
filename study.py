@@ -23,8 +23,9 @@ from flask import (
 )
 
 from accounts import admin_required, login_required
+import billing
 from billing import has_study_license
-from core import get_db
+from core import get_db, query_many
 from corpus import random_verse, search_passages, verse_by_id
 from study_format import study_markdown
 
@@ -182,16 +183,19 @@ def _owned_chat(chat_id):
     return row
 
 
-def _chats(db, owner):
-    """A lista lateral usa a primeira pergunta como título e só lê chats do titular."""
-    return db.execute("""
+_CHATS_SQL = """
         SELECT c.id, c.reference, c.updated_at,
                coalesce((SELECT substr(t.question,1,90) FROM study_turns t
                          WHERE t.chat_id=c.id ORDER BY t.id LIMIT 1), c.reference) AS title
         FROM study_chats c WHERE c.user_id=?
           AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)
         ORDER BY c.updated_at DESC,c.id DESC
-    """, (owner,)).fetchall()
+    """
+
+
+def _chats(db, owner):
+    """A lista lateral usa a primeira pergunta como título e só lê chats do titular."""
+    return db.execute(_CHATS_SQL, (owner,)).fetchall()
 
 
 def _latest_saved_chat(db, owner):
@@ -212,11 +216,20 @@ def _compose(verse, chat=None, draft=None, error=None, status=200, *, quota_bloc
     if draft is None:
         draft = "" if turns else f"Quero estudar {verse['reference']}. Qual é o contexto desta passagem?"
     remaining = wallet = None
-    if not g.user["disabled"] and not has_study_license(db, g.user["id"]):
-        remaining = _free_remaining(db, g.user["id"], int(time.time()))
+    # Licença, saldo grátis, aceite e lista lateral numa única viagem ao banco.
+    uid, now, mode = g.user["id"], int(time.time()), billing._live_mode()
+    license_sql = ("""SELECT EXISTS(SELECT 1 FROM study_manual_licenses
+             WHERE user_id=? AND livemode=? AND (expires_at IS NULL OR expires_at>?)) OR """ + billing._paid_period("?"))
+    license_rows, free_rows, consent_rows, chat_rows = query_many(db, [
+        (license_sql, (uid, mode, now, uid, mode, now)),
+        (FREE_USAGE_SQL, (uid, _quota_month(now), now)),
+        ("SELECT 1 FROM study_consents WHERE user_id=? AND version=?", (uid, CONSENT_VERSION)),
+        (_CHATS_SQL, (uid,))])
+    if not g.user["disabled"] and not bool(license_rows.fetchone()[0]):
+        remaining = max(0, int(telemetry.conf("free_prompts")) - free_rows.fetchone()[0])
     elif not g.user["disabled"]:
         import plans
-        wallet = plans.usage(db, g.user["id"], g.user)
+        wallet = plans.usage(db, uid, g.user)
     return render_template(
         "study_chat.html", verse=verse, wallet=wallet, chat=chat, turns=turns, draft=draft, error=error,
         # O formulário continua disponível com saldo zero. A assinatura pode
@@ -225,7 +238,7 @@ def _compose(verse, chat=None, draft=None, error=None, status=200, *, quota_bloc
         # Abrir um novo estudo sem saldo equivale a pedir para conversar.
         # Reabrir uma conversa salva preserva a leitura da quinta resposta.
         quota_blocked=quota_blocked or (request.endpoint == "study.start" and remaining == 0),
-        consented=_consented(db), token=secrets.token_hex(16), chats=_chats(db, g.user["id"]),
+        consented=consent_rows.fetchone() is not None, token=secrets.token_hex(16), chats=chat_rows.fetchall(),
     ), status
 
 
@@ -641,8 +654,10 @@ def send():
 @bp.get("/estudo/historico")
 @login_required
 def history():
-    db = get_db()
-    return render_template("study_history.html", chats=_chats(db, g.user["id"]), consented=_consented(db))
+    chat_rows, consent_rows = query_many(get_db(), [
+        (_CHATS_SQL, (g.user["id"],)),
+        ("SELECT 1 FROM study_consents WHERE user_id=? AND version=?", (g.user["id"], CONSENT_VERSION))])
+    return render_template("study_history.html", chats=chat_rows.fetchall(), consented=consent_rows.fetchone() is not None)
 
 
 @bp.post("/estudo/<int:chat_id>/excluir")
