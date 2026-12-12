@@ -176,6 +176,48 @@ class VoiceTest(TestCase):
         self.assertIn("api.openai.com", post.call_args.args[0])
         self.assertEqual(post.call_args.kwargs["json"]["voice"], "cedar")
 
+    def test_elevenlabs_failure_is_shown_not_hidden_behind_openai_and_basic_settings_are_retried(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        owner = app.test_client()
+        with owner.session_transaction() as s:
+            s.update(user_id=1, _csrf="tok")
+        sent = []
+
+        def refuse(url, **kwargs):
+            sent.append((url, kwargs["json"].get("model_id"), sorted(kwargs["json"]["voice_settings"])))
+            return Reply(status=400, body={"detail": {"status": "invalid_voice_settings", "message": "speed not supported"}})
+        with patch("voice.requests.post", side_effect=refuse):
+            bad = owner.post("/ademir/ia/voz-teste", data={"provider": "elevenlabs", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
+        self.assertEqual(bad.status_code, 502)
+        self.assertIn("invalid_voice_settings: speed not supported", bad.get_json()["message"])
+        self.assertTrue(all("elevenlabs" in url for url, *_ in sent))          # nada foi para a OpenAI
+        self.assertEqual(len(sent), 3)
+        self.assertEqual(sent[-1][2], ["similarity_boost", "stability"])          # última tentativa: só ajustes básicos
+
+        def basic_only(url, **kwargs):
+            return Reply() if "style" not in kwargs["json"]["voice_settings"] else Reply(status=400)
+        with patch("voice.requests.post", side_effect=basic_only):
+            ok = owner.post("/ademir/ia/voz-teste", data={"provider": "elevenlabs", "text": "Outro texto"}, headers={"X-CSRF-Token": "tok"})
+        self.assertEqual(ok.status_code, 200)
+
+    def test_voice_list_reports_why_it_is_empty(self):
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
+        owner = app.test_client()
+        with owner.session_transaction() as s:
+            s.update(user_id=1, _csrf="tok")
+        voice._voices_memo.update(at=0.0, rows=[])
+        denied = Reply(status=401, body={"detail": {"status": "missing_permissions", "message": "needs voices_read"}})
+        with patch("voice.requests.get", return_value=denied):
+            page = owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn("Não consegui listar as vozes", page)
+        self.assertIn("missing_permissions", page)
+        voice._voices_memo.update(at=0.0, rows=[])
+        good = Reply(body={"voices": [{"voice_id": "v1", "name": "Ana", "labels": {"language": "pt"}}]})
+        with patch("voice.requests.get", return_value=good):
+            page = owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn("Ana · pt", page)
+        voice._voices_memo.update(at=0.0, rows=[])
+
     def test_voice_test_is_owner_only_and_elevenlabs_costs_per_character(self):
         app = self.build(OPENAI_API_KEY="sk-a")
         guest = app.test_client()

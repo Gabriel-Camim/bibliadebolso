@@ -79,6 +79,7 @@
       <label>OpenAI: voz<select name="tts_voice">{% for v in vz.openai_voices %}<option{% if v == cfg.tts_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
       <div><button class="button">Salvar voz</button></div>
     </form>
+    {% if vz.has_eleven and not vz.eleven_voices %}<p class="note warn">Não consegui listar as vozes da sua conta{% if vz.voices_error %} ({{ vz.voices_error }}){% endif %}. Se o motivo for permissão, na ElevenLabs abra <b>API Keys</b>, edite a chave e ative <b>Voices: Read</b> (e <b>Text to Speech: Access</b>). Enquanto isso, cole o código da voz no campo ao lado e clique em <b>Salvar voz</b>.</p>{% endif %}
     <p class="note">Para uma voz em português: no site da ElevenLabs, abra a Voice Library, filtre por "Portuguese", adicione a voz à sua conta e escolha aqui (ou cole o código). Vozes da biblioteca exigem plano pago na API.</p>
 
     <h3>Ouvir e comparar</h3>

@@ -211,7 +211,7 @@ def ai_panel():
                                              count(DISTINCT user_id) people FROM ai_usage WHERE kind='realtime' AND day>=?""", (first,))),
         vz=dict(provider=voice_lib.primary(), has_openai=voice_lib.has_key("openai"), has_eleven=voice_lib.has_key("elevenlabs"),
                 openai_voices=voice_lib.OPENAI_VOICES, openai_models=voice_lib.OPENAI_MODELS, eleven_models=voice_lib.ELEVEN_MODELS,
-                eleven_voices=voice_lib.eleven_voices(), default_voice=voice_lib.DEFAULT_ELEVEN_VOICE,
+                eleven_voices=voice_lib.eleven_voices(), voices_error=voice_lib.last_error['voices'], default_voice=voice_lib.DEFAULT_ELEVEN_VOICE,
                 usage=metrics._rows(db, """SELECT model, status, count(*) calls, sum(cache_hit) hits, sum(chars) chars, sum(cost_usd) cost
                                            FROM ai_usage WHERE kind='tts' AND day>=? GROUP BY model, status ORDER BY calls DESC""", (first,)),
                 sample=_voice_sample(db)))
@@ -271,9 +271,11 @@ def voice_test():
         return jsonify(message="Falta a chave deste provedor no .env."), 503
     started = time.monotonic()
     try:
-        audio, cached, model = voice_lib.synthesize(text, provider=provider)
+        audio, cached, model = voice_lib.synthesize(text, provider=provider, strict=True)
     except RuntimeError:
-        return jsonify(message="O provedor recusou o pedido. Confira a chave, o crédito e o código da voz."), 502
+        detail = voice_lib.last_error["eleven"] if provider == "elevenlabs" else ""
+        return jsonify(message="O provedor recusou o pedido. Confira a chave, o crédito e o código da voz."
+                               + (f" Resposta da ElevenLabs: {detail}" if detail else "")), 502
     telemetry.record_ai(get_db(), "tts", user_id=g.user["id"], model=model, chars=len(voice_lib.speakable(text)),
                         seconds=len(text) / max(1, telemetry.conf("chars_per_minute_speech")) * 60, cache_hit=cached,
                         latency_ms=int((time.monotonic() - started) * 1000))

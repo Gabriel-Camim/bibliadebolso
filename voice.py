@@ -122,20 +122,51 @@ def _openai(text):
     return response.content, model
 
 
-def _eleven(text):
-    voice_id = telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE
+last_error = {"eleven": "", "voices": ""}
+
+
+def _why(response):
+    """Motivo curto devolvido pela ElevenLabs (ex.: 'quota_exceeded: ...'), sem dados sensíveis."""
+    try:
+        detail = response.json().get("detail")
+        if isinstance(detail, dict):
+            detail = f"{detail.get('status', '')}: {detail.get('message', '')}".strip(": ")
+        elif isinstance(detail, list):
+            detail = "; ".join(f"{'.'.join(str(x) for x in d.get('loc', []))} {d.get('msg', '')}" for d in detail[:3])
+        text = str(detail or response.text)
+    except (ValueError, AttributeError):
+        text = getattr(response, "text", "") or ""
+    return " ".join(text.split())[:240]
+
+
+def _eleven_attempts():
+    """Combinações tentadas em ordem: o modelo escolhido, o de reserva e, por fim, só os ajustes básicos de voz."""
     settings = _eleven_settings()
-    voice_settings = {"stability": settings["stability"], "similarity_boost": 0.75, "style": settings["style"],
-                      "use_speaker_boost": True, "speed": settings["speed"]}
-    for model in dict.fromkeys([telemetry.conf("eleven_model"), ELEVEN_FALLBACK_MODEL]):
+    full = {"stability": settings["stability"], "similarity_boost": 0.75, "style": settings["style"],
+            "use_speaker_boost": True, "speed": settings["speed"]}
+    basic = {"stability": settings["stability"], "similarity_boost": 0.75}
+    chosen, fallback = telemetry.conf("eleven_model"), ELEVEN_FALLBACK_MODEL
+    attempts = [(chosen, full)]
+    if fallback != chosen:
+        attempts.append((fallback, full))
+    attempts.append((fallback, basic))
+    return attempts
+
+
+def _eleven(text):
+    voice_id = (telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE).strip()
+    last_error["eleven"] = ""
+    for model, voice_settings in _eleven_attempts():
         response = requests.post(
             f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}", params={"output_format": "mp3_44100_128"},
             headers={"xi-api-key": eleven_key(), "Accept": "audio/mpeg"},
             json={"text": text, "model_id": model, "voice_settings": voice_settings}, timeout=(5, 90))
         if response.status_code == 200 and response.content:
             return response.content, model
-        current_app.logger.warning("Voz ElevenLabs recusada (HTTP %s, modelo %s)", response.status_code, model)
-        if response.status_code not in (400, 404, 422):     # modelo ou ajuste não aceito: tenta o modelo de reserva
+        reason = _why(response)
+        last_error["eleven"] = f"HTTP {response.status_code} ({model}): {reason}"
+        current_app.logger.warning("Voz ElevenLabs recusada (HTTP %s, modelo %s): %s", response.status_code, model, reason)
+        if response.status_code not in (400, 404, 422):     # modelo ou ajuste não aceito: tenta a próxima combinação
             break
     raise RuntimeError("tts_failed")
 
@@ -174,11 +205,9 @@ def split_for_stream(text):
 def _open_stream(name, text, before="", after=""):
     """Abre a resposta HTTP do provedor em modo fluxo. RuntimeError se recusar."""
     if name == "elevenlabs":
-        voice_id = telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE
-        settings = _eleven_settings()
-        voice_settings = {"stability": settings["stability"], "similarity_boost": 0.75, "style": settings["style"],
-                          "use_speaker_boost": True, "speed": settings["speed"]}
-        for model in dict.fromkeys([telemetry.conf("eleven_model"), ELEVEN_FALLBACK_MODEL]):
+        voice_id = (telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE).strip()
+        last_error["eleven"] = ""
+        for model, voice_settings in _eleven_attempts():
             body = {"text": text, "model_id": model, "voice_settings": voice_settings}
             if before:
                 body["previous_text"] = before[-300:]
@@ -190,8 +219,10 @@ def _open_stream(name, text, before="", after=""):
                                      json=body, timeout=(5, 60), stream=True)
             if response.status_code == 200:
                 return response, model
+            reason = _why(response)
             response.close()
-            current_app.logger.warning("Voz ElevenLabs recusada (HTTP %s, modelo %s)", response.status_code, model)
+            last_error["eleven"] = f"HTTP {response.status_code} ({model}): {reason}"
+            current_app.logger.warning("Voz ElevenLabs (fluxo) recusada (HTTP %s, modelo %s): %s", response.status_code, model, reason)
             if response.status_code not in (400, 404, 422):
                 break
         raise RuntimeError("tts_failed")
@@ -288,7 +319,7 @@ def stream(text, provider=None):
     raise RuntimeError("tts_failed")
 
 
-def synthesize(text, provider=None):
+def synthesize(text, provider=None, strict=False):
     """Devolve (bytes MP3, veio_do_cache, modelo_usado). RuntimeError se faltar chave ou todos falharem."""
     if not telemetry.conf("tts_enabled"):
         raise RuntimeError("disabled")
@@ -312,6 +343,8 @@ def synthesize(text, provider=None):
         try:
             audio, used = _eleven(text) if name == "elevenlabs" else _openai(text)
         except (RuntimeError, requests.RequestException):
+            if strict:          # no teste do painel, mostrar a falha em vez de trocar de provedor em silêncio
+                raise RuntimeError("tts_failed")
             continue
         path.write_bytes(audio)
         return audio, False, used
@@ -326,19 +359,28 @@ def eleven_voices():
         return []
     if time.monotonic() - _voices_memo["at"] < 600 and _voices_memo["rows"]:
         return _voices_memo["rows"]
+    last_error["voices"] = ""
+    rows = []
     try:
-        response = requests.get("https://api.elevenlabs.io/v1/voices", headers={"xi-api-key": eleven_key()}, timeout=(5, 15))
-        rows = []
-        if response.status_code == 200:
-            for v in response.json().get("voices", []):
-                labels = v.get("labels") or {}
-                rows.append(dict(id=v["voice_id"], name=v.get("name", ""),
-                                 note=", ".join(x for x in (labels.get("language"), labels.get("accent"), labels.get("gender"),
-                                                            labels.get("descriptive")) if x)))
-            rows.sort(key=lambda r: (not r["note"].lower().startswith(("pt", "portug")), r["name"].lower()))
+        # v2 é a rota atual; a antiga /v1/voices serve de reserva para chaves sem a permissão nova.
+        for url, params in (("https://api.elevenlabs.io/v2/voices", {"page_size": 100}), ("https://api.elevenlabs.io/v1/voices", {})):
+            response = requests.get(url, params=params, headers={"xi-api-key": eleven_key()}, timeout=(5, 15))
+            if response.status_code == 200:
+                for v in response.json().get("voices", []):
+                    labels = v.get("labels") or {}
+                    rows.append(dict(id=v["voice_id"], name=v.get("name", ""),
+                                     note=", ".join(x for x in (labels.get("language"), labels.get("accent"), labels.get("gender"),
+                                                                labels.get("descriptive")) if x)))
+                rows.sort(key=lambda r: (not r["note"].lower().startswith(("pt", "portug")), r["name"].lower()))
+                last_error["voices"] = ""
+                break
+            last_error["voices"] = f"HTTP {response.status_code}: {_why(response)}"
         _voices_memo.update(at=time.monotonic(), rows=rows)
+        if not rows and last_error["voices"]:
+            current_app.logger.warning("Lista de vozes ElevenLabs indisponível (%s)", last_error["voices"])
         return rows
     except (requests.RequestException, ValueError, KeyError):
+        last_error["voices"] = "sem resposta da ElevenLabs"
         return []
 
 
