@@ -24,3 +24,15 @@
 /* A folha que gira leva a mesma superfície escura e o mesmo texto claro nas duas faces. */
 :root[data-theme="night"] .turning-sheet .page-facsimile{background-color:#272113;color:#eadfc6}
 :root[data-theme="night"] .turning-sheet .page-facsimile .scripture-verses{color:#efe5cd}
+
+/* Rodada 3e: cores escuras que sobravam no modo noite (texto quase preto sobre fundo escuro). */
+:root[data-theme="night"] .chat-desk,:root[data-theme="night"] .chat-archive{--ink-chat:#ebe4d0;--paper-chat:#1d190e;--hair:#3a3220;--gold-ink:#d8b873}
+:root[data-theme="night"] .chat-desk h1,:root[data-theme="night"] .chat-archive h1,
+:root[data-theme="night"] .chat-desk h2,:root[data-theme="night"] .chat-desk h3{color:#efe8d4}
+:root[data-theme="night"] .live-card{background:#25200f;border-color:#4a3f26;color:#e6dfc9}
+:root[data-theme="night"] .live-card :is(strong,small,span,a,label){color:inherit}
+:root[data-theme="night"] .live-card a{color:#e0c48a}
+:root[data-theme="night"] .live-user{background:#3a2f18}
+:root[data-theme="night"] .live-assistant{background:#2d2816}
+:root[data-theme="night"] .live-close:hover,:root[data-theme="night"] .live-close:focus-visible{background:#ffffff1a}
+:root[data-theme="night"] .live-chip{color:#e0d8c3;border-color:#5a4d2e}

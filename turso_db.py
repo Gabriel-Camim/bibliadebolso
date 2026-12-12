@@ -278,6 +278,28 @@ class Connection:
             reply = self._send([statement], close=True)[0]
         return Cursor(reply["result"], self.row_factory, writes)
 
+    def query_many(self, statements):
+        """Várias leituras independentes em UMA ida ao Turso. Devolve um cursor por consulta, na ordem."""
+        statements = list(statements)
+        if self.in_transaction:
+            return [self.execute(sql, params) for sql, params in statements]
+        operations = [_execute("PRAGMA foreign_keys=ON"), _execute("PRAGMA foreign_keys")]
+        operations += [_execute(sql, params) for sql, params in statements]
+        replies = self._send(operations, close=True)
+        self._check_keys(replies[1])
+        return [Cursor(reply["result"], self.row_factory) for reply in replies[2:2 + len(statements)]]
+
+    def execute_batch(self, statements):
+        """Várias escritas independentes (cada uma atômica) em UMA ida ao Turso. Uso: contadores e histórico."""
+        statements = list(statements)
+        if not statements:
+            return []
+        if self.in_transaction:
+            return [self.execute(sql, params) for sql, params in statements]
+        self._open_checked()
+        replies = self._send([_execute(sql, params) for sql, params in statements], close=True)
+        return [Cursor(reply["result"], self.row_factory, True) for reply in replies[:len(statements)]]
+
     def executemany(self, sql, parameter_sets):
         result = Cursor(write=True)
         for params in parameter_sets:

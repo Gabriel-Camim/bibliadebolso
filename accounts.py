@@ -6,6 +6,7 @@ enquanto o cadastro e os aceites ficam no banco da aplicação.
 """
 
 import os
+import time
 import unicodedata
 import re
 import secrets
@@ -155,6 +156,7 @@ def _renew_session():
     cookie_choice = session.get("cookie_choice")
     last_verse = session.get("last_verse")
     saw_tutorial = session.get("tutorial_seen")
+    forget_user(session.get("user_id"))
     session.clear()
     if cookie_choice in {"essential", "preferences"}:
         session["cookie_choice"] = cookie_choice
@@ -171,6 +173,37 @@ def _is_owner(user):
                 and user["auth_provider"] == "google" and user["google_sub"] == owner)
 
 
+# A conta é relida do banco remoto a cada poucos segundos, não a cada página. Qualquer alteração feita por este
+# servidor (celular, suspensão, exclusão, senha) apaga a entrada na hora; o prazo curto cobre o resto.
+_USER_TTL = 15.0
+_user_cache = {}
+
+
+def _cached_user(key):
+    if current_app.config.get("TESTING"):
+        return None
+    hit = _user_cache.get(key)
+    if hit and hit[0] > time.monotonic():
+        return hit[1]
+    return None
+
+
+def _remember_user(key, row):
+    if row is None:
+        return None
+    user = dict(row)
+    if not current_app.config.get("TESTING"):
+        if len(_user_cache) > 5000:
+            _user_cache.clear()
+        _user_cache[key] = (time.monotonic() + _USER_TTL, user)
+    return user
+
+
+def forget_user(user_id=None):
+    for key in [k for k in _user_cache if user_id is None or k[0] == user_id]:
+        _user_cache.pop(key, None)
+
+
 @bp.before_app_request
 def load_account():
     """Revalida a conta no banco mesmo que o navegador traga uma sessão antiga."""
@@ -182,15 +215,19 @@ def load_account():
     user_id = session.get("user_id")
     if user_id is None:
         return
-    db = get_db()
-    if "password_version" in session:
-        # Um único acesso ao banco remoto lê a conta e valida a versão da
-        # senha. Uma troca de senha invalida imediatamente as sessões antigas.
-        g.user = db.execute("""SELECT u.* FROM users u JOIN password_credentials p ON p.user_id=u.id
-                               WHERE u.id=? AND u.auth_provider='password' AND p.version=?""",
-                            (user_id, session["password_version"])).fetchone()
-    else:
-        g.user = db.execute("SELECT * FROM users WHERE id=? AND auth_provider!='password'", (user_id,)).fetchone()
+    key = (user_id, session.get("password_version"))
+    g.user = _cached_user(key)
+    if g.user is None:
+        db = get_db()
+        if "password_version" in session:
+            # Um único acesso ao banco remoto lê a conta e valida a versão da
+            # senha. Uma troca de senha invalida imediatamente as sessões antigas.
+            row = db.execute("""SELECT u.* FROM users u JOIN password_credentials p ON p.user_id=u.id
+                                WHERE u.id=? AND u.auth_provider='password' AND p.version=?""",
+                             (user_id, session["password_version"])).fetchone()
+        else:
+            row = db.execute("SELECT * FROM users WHERE id=? AND auth_provider!='password'", (user_id,)).fetchone()
+        g.user = _remember_user(key, row)
     if g.user is None:
         _renew_session()
         return
@@ -403,6 +440,7 @@ def phone():
     db = get_db()
     with db:
         db.execute("UPDATE users SET phone_e164=? WHERE id=?", (number, user["id"]))
+        forget_user(user["id"])
         if completing:
             db.execute("INSERT OR IGNORE INTO account_consents(user_id,version) VALUES(?,?)",
                        (user["id"], POLICY_VERSION))
@@ -444,6 +482,7 @@ def delete_account():
             allowed = can_delete_account(user_id)
             if allowed:
                 db.execute("DELETE FROM users WHERE id = ?", (user_id,))
+                forget_user(user_id)
     if not allowed:
         flash("Encerre a assinatura no portal ou aguarde o checkout pendente expirar para excluir a conta.")
         return redirect(url_for("accounts.profile"))
@@ -496,6 +535,7 @@ def set_access(user_id):
                              (int(action == "suspender"), user_id))
         if not updated.rowcount:
             abort(404)
+    forget_user(user_id)
     flash("Acesso atualizado.")
     return redirect(url_for("accounts.admin_home", q=request.form.get("q", "")[:200],
                             page=request.form.get("page", 1, type=int)))

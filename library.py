@@ -13,7 +13,7 @@ from flask import Blueprint, abort, current_app, flash, jsonify, redirect, rende
 from itsdangerous import BadData, URLSafeTimedSerializer
 
 from accounts import current_user, login_required
-from core import csrf_token, get_db, write_one
+from core import defer_write, csrf_token, get_db, write_one
 from corpus import verse_by_id
 
 
@@ -64,7 +64,7 @@ def _record(verse_id, kind, when):
                     FROM library_history WHERE user_id=?
                     ORDER BY occurred_at DESC,id DESC LIMIT 1), 0)"""
         args += (verse_id, user["id"])
-    write_one(sql, args)
+    defer_write(sql, args)       # o histórico não precisa atrasar a abertura da página
 
 
 def _signer():

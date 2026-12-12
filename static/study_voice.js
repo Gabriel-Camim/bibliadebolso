@@ -45,7 +45,7 @@
   toggle.addEventListener("change", () => { mode = toggle.checked; syncVoiceField(); if (!mode) { stopAudio(); stopListening(true); } });
 
   function stopAudio() {
-    if (audio) { audio.pause(); audio = null; }
+    if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
     if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     speaking = false; stopButton.hidden = true;
@@ -128,14 +128,21 @@
     stopAudio();
     speaking = true; stopButton.hidden = false;
     try {
-      const response = await fetch("/api/voz/resposta", {method: "POST", headers: {"Content-Type": "application/json", "X-CSRF-Token": token}, body: JSON.stringify({chat_id: chatId})});
-      if (!response.ok) throw Error();
-      const blob = await response.blob();
-      if (!speaking) return;
-      audioUrl = URL.createObjectURL(blob);
-      audio = new Audio(audioUrl);
-      audio.onended = () => { stopAudio(); if (mode) startListening(); };
-      await audio.play();
+      const finished = () => { stopAudio(); if (mode) startListening(); };
+      audio = new Audio("/api/voz/fluxo?chat=" + Number(chatId));
+      audio.onended = finished;
+      try { await audio.play(); }
+      catch {
+        if (!speaking) return;
+        const response = await fetch("/api/voz/resposta", {method: "POST", headers: {"Content-Type": "application/json", "X-CSRF-Token": token}, body: JSON.stringify({chat_id: chatId})});
+        if (!response.ok) throw Error();
+        const blob = await response.blob();
+        if (!speaking) return;
+        audioUrl = URL.createObjectURL(blob);
+        audio = new Audio(audioUrl);
+        audio.onended = finished;
+        await audio.play();
+      }
       say("Lendo a resposta em voz alta…");
     } catch {
       speaking = false; stopButton.hidden = true;

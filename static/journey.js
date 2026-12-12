@@ -22,7 +22,7 @@
   let playing = null;   // {button, audio, url}
   const stopSpeaking = () => {
     if (playing) {
-      if (playing.audio) playing.audio.pause();
+      if (playing.audio) { playing.audio.pause(); playing.audio.removeAttribute("src"); playing.audio.load(); }
       if (playing.url) URL.revokeObjectURL(playing.url);
       playing.button.setAttribute("aria-pressed", "false");
       playing = null;
@@ -52,14 +52,24 @@
       const text = [...document.querySelectorAll(button.dataset.speak)].map(n => n.textContent.trim()).join(". ");
       try {
         if (!button.dataset.speakToken) throw new Error("sem texto assinado");
-        const response = await post("/api/voz/texto", {token: button.dataset.speakToken}, true);
-        if (!response.ok) throw new Error(String(response.status));
-        const blob = await response.blob();
-        if (!playing || playing.button !== button) return;     // a pessoa parou ou trocou de botão
-        playing.url = URL.createObjectURL(blob);
-        playing.audio = new Audio(playing.url);
-        playing.audio.onended = stopSpeaking;
-        await playing.audio.play();
+        // O áudio começa a tocar assim que chegam os primeiros bytes (GET em fluxo): sem esperar o arquivo inteiro.
+        const audio = new Audio("/api/voz/fluxo?t=" + encodeURIComponent(button.dataset.speakToken));
+        playing.audio = audio;
+        audio.onended = stopSpeaking;
+        try { await audio.play(); }
+        catch (error) {
+          if (!playing || playing.button !== button) return;
+          // Alguns navegadores (iOS) não tocam fluxo sem tamanho: cai no modo de arquivo inteiro.
+          const response = await post("/api/voz/texto", {token: button.dataset.speakToken}, true);
+          if (!response.ok) throw new Error(String(response.status));
+          const blob = await response.blob();
+          if (!playing || playing.button !== button) return;
+          playing.url = URL.createObjectURL(blob);
+          playing.audio = new Audio(playing.url);
+          playing.audio.onended = stopSpeaking;
+          await playing.audio.play();
+        }
+        audio.onerror = () => { if (playing && playing.button === button && audio.currentTime === 0) { stopSpeaking(); deviceVoice(button, text); } };
       } catch {
         if (playing && playing.button === button) { playing = null; deviceVoice(button, text); }
       }

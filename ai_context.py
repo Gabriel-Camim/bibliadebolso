@@ -23,7 +23,7 @@ from collections import defaultdict, deque
 from pathlib import Path
 
 import requests
-from flask import Blueprint, Response, abort, current_app, g, jsonify, request
+from flask import Blueprint, Response, abort, current_app, g, jsonify, request, stream_with_context
 
 import corpus
 import study
@@ -210,6 +210,69 @@ def _speak(text, billable=False):
         return jsonify(message="A voz está indisponível agora."), 503
     _log_tts(voice.speakable(text), cached, started, model=model, billable=billable)
     return _audio(audio, cached)
+
+
+def _speak_stream(text, billable=False):
+    """Mesma voz, mas em fluxo: o <audio> começa a tocar quando chegam os primeiros bytes (GET, para ir em src=)."""
+    started = time.monotonic()
+    user = current_user()
+    user_id = user["id"] if user else None
+    try:
+        chunks, info = voice.stream(text)
+    except RuntimeError:
+        _log_tts(text, False, started, "error", billable=billable)
+        return jsonify(message="A voz está indisponível agora."), 503
+
+    def body():
+        try:
+            yield from chunks
+        finally:
+            # O registro de uso sai DEPOIS do áudio, sem atrasar o primeiro som.
+            try:
+                seconds = len(info["spoken"]) / max(1, telemetry.conf("chars_per_minute_speech")) * 60
+                telemetry.record_ai(get_db(), "tts", user_id=user_id, model=info["model"] or telemetry.conf("tts_model"),
+                                    chars=info["chars"], seconds=seconds, cache_hit=info["cached"],
+                                    status="ok" if info["done"] else "error", voice=billable,
+                                    latency_ms=int((time.monotonic() - started) * 1000))
+            except Exception:
+                current_app.logger.warning("Uso de voz não registrado.")
+    response = Response(stream_with_context(body()), mimetype="audio/mpeg",
+                        headers={"Cache-Control": "private, max-age=86400", "X-Accel-Buffering": "no",
+                                 "X-Voice-Cache": "hit" if info["cached"] else "miss"})
+    response.direct_passthrough = True      # sem gzip nem buffer: cada pedaço sai assim que existe
+    return response
+
+
+@bp.get("/api/voz/fluxo")
+def speak_flow():
+    """Áudio em fluxo para src= do <audio>. Aceita texto assinado (t), versículo (verse) ou resposta de chat (chat)."""
+    billable = False
+    if request.args.get("t"):
+        text = voice.read_speech_token(request.args["t"])
+        if not text:
+            abort(400)
+    elif request.args.get("verse", type=int):
+        data = context_for(request.args.get("verse", type=int))
+        if data is None:
+            abort(404)
+        text = spoken_text(data, "verso" if request.args.get("parts") == "verso" else "completo")
+    elif request.args.get("chat", type=int):
+        if current_user() is None:
+            abort(401)
+        row = get_db().execute("""SELECT t.answer FROM study_turns t JOIN study_chats c ON c.id=t.chat_id
+                                  WHERE c.id=? AND c.user_id=? ORDER BY t.id DESC LIMIT 1""",
+                               (request.args.get("chat", type=int), g.user["id"])).fetchone()
+        if row is None:
+            abort(404)
+        blocked = _plan_blocked()
+        if blocked:
+            return blocked
+        text, billable = clean_markdown(row["answer"]), True
+    else:
+        abort(400)
+    if _limited("tts", 30, 600):
+        return jsonify(message="Muitos áudios em pouco tempo. Tente de novo em alguns minutos."), 429
+    return _speak_stream(text, billable)
 
 
 def _plan_blocked():

@@ -59,13 +59,15 @@ class ReaderFlow(TestCase):
     def test_waitress_receives_the_render_port_and_the_correct_local_default(self):
         # Substituímos apenas o servidor para conferir os argumentos reais
         # da entrada python app.py sem abrir portas nos testes.
-        with patch("app.create_app", return_value=self.app), patch("waitress.serve") as serve, patch("builtins.print"):
+        with patch("app.create_app", return_value=self.app), patch("app.warm_up"), patch("waitress.serve") as serve, patch("builtins.print"):
             with patch.dict(os.environ, {"RENDER":"true", "PORT":"12000", "BIND_HOST":"127.0.0.1"}):
                 serve_site()
-                serve.assert_called_with(self.app, host="0.0.0.0", port=12000)
+                serve.assert_called_with(self.app, host="0.0.0.0", port=12000, threads=16, connection_limit=200,
+                                         channel_timeout=60, cleanup_interval=10)
             with patch.dict(os.environ, {"RENDER":"", "PORT":"", "BIND_HOST":""}):
                 serve_site()
-                serve.assert_called_with(self.app, host="127.0.0.1", port=5050)
+                serve.assert_called_with(self.app, host="127.0.0.1", port=5050, threads=16, connection_limit=200,
+                                         channel_timeout=60, cleanup_interval=10)
 
     def test_refresh_button_and_study_keep_the_current_reference(self):
         first = self.client.get("/")

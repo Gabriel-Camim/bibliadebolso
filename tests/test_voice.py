@@ -27,6 +27,18 @@ class SpeakableTest(TestCase):
         self.assertEqual(voice.speakable("Ele disse — vá."), "Ele disse, vá.")
 
 
+class StreamReply(Reply):
+    def __init__(self, parts, status=200):
+        super().__init__(status=status, content=b"".join(parts))
+        self.parts = parts
+
+    def iter_content(self, chunk_size=1):
+        yield from self.parts
+
+    def close(self):
+        pass
+
+
 class VoiceTest(TestCase):
     def build(self, **config):
         directory = Path(self.enterContext(TemporaryDirectory()))
@@ -90,6 +102,45 @@ class VoiceTest(TestCase):
         self.assertEqual((ok.status_code, ok.mimetype), (200, "audio/mpeg"))
         self.assertEqual((forged.status_code, free.status_code), (400, 400))
         self.assertEqual(post.call_count, 1)
+
+    def test_split_for_stream_starts_short_and_keeps_sentences(self):
+        text = "Primeira frase curta. " + "Outra frase um pouco maior para encher a fatia. " * 12
+        chunks = voice.split_for_stream(text)
+        self.assertLessEqual(len(chunks[0]), voice.FIRST_CHUNK + 60)
+        self.assertGreater(len(chunks), 1)
+        self.assertEqual(" ".join(chunks).split(), text.split())
+        self.assertEqual(voice.split_for_stream("Curto."), ["Curto."])
+
+    def test_stream_endpoint_sends_first_bytes_caches_and_logs_after(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        guest = app.test_client()
+        with app.test_request_context():
+            token = voice.speech_token("Primeira frase. " + "Mais uma frase de bom tamanho para dividir o áudio em fatias. " * 8)
+        calls = []
+
+        def fake_post(url, **kwargs):
+            calls.append(kwargs["json"]["text"])
+            return StreamReply([b"ID3", b"-" + str(len(calls)).encode()])
+        with patch("voice.requests.post", side_effect=fake_post):
+            first = guest.get("/api/voz/fluxo", query_string={"t": token})
+            body = first.get_data()
+            again = guest.get("/api/voz/fluxo", query_string={"t": token})
+            bad = guest.get("/api/voz/fluxo", query_string={"t": token + "x"})
+        self.assertEqual((first.status_code, first.mimetype, first.headers["X-Voice-Cache"]), (200, "audio/mpeg", "miss"))
+        self.assertTrue(body.startswith(b"ID3"))
+        self.assertGreater(len(calls), 1)                 # primeira fatia + as demais em paralelo
+        self.assertEqual(again.headers["X-Voice-Cache"], "hit")
+        self.assertEqual(again.get_data(), body)
+        self.assertEqual(bad.status_code, 400)
+        with app.app_context():
+            rows = get_db().execute("SELECT status, cache_hit FROM ai_usage WHERE kind='tts' ORDER BY id").fetchall()
+        self.assertEqual([(r[0], r[1]) for r in rows], [("ok", 0), ("ok", 1)])
+
+    def test_stream_endpoint_degrades_without_voice(self):
+        app = self.build()
+        with app.test_request_context():
+            token = voice.speech_token("Sem chave.")
+        self.assertEqual(app.test_client().get("/api/voz/fluxo", query_string={"t": token}).status_code, 503)
 
     def test_pages_carry_signed_tokens(self):
         app = self.build(OPENAI_API_KEY="sk-a")

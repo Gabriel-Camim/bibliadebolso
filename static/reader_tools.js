@@ -138,6 +138,56 @@
     });
   }
 
+  // Mais ações: copiar, WhatsApp e ouvir só o versículo. Sempre leem o versículo que está na tela agora.
+  const current = () => ({
+    reference: document.querySelector("#verse-reference").textContent.trim(),
+    verse: verseElement.textContent.trim(),
+    url: new URL(document.querySelector("#bible-link").pathname, button.dataset.publicOrigin || window.location.origin).href
+  });
+  const toast = message => window.dispatchEvent(new CustomEvent("site:toast", {detail: {message}}));
+  const copyButton = document.querySelector("[data-verse-copy]");
+  if (copyButton && navigator.clipboard?.writeText) {
+    copyButton.hidden = false;
+    copyButton.addEventListener("click", async () => {
+      const c = current();
+      try { await navigator.clipboard.writeText(c.verse + "\n— " + c.reference); toast(c.reference + " copiado."); }
+      catch { toast("Não consegui copiar. Use Compartilhar."); }
+    });
+  }
+  document.querySelector("[data-verse-whatsapp]")?.addEventListener("click", () => {
+    const c = current();
+    const text = "“" + c.verse + "”\n— " + c.reference + "\n\n" + c.url;
+    window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+  });
+  const listenButton = document.querySelector("[data-verse-listen]");
+  if (listenButton) {
+    listenButton.hidden = false;
+    let audio = null;
+    const stop = () => {
+      if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      listenButton.setAttribute("aria-pressed", "false");
+      listenButton.querySelector("span").textContent = "Ouvir";
+    };
+    const device = text => {
+      if (!("speechSynthesis" in window)) { toast("A leitura em voz alta não está disponível agora."); stop(); return; }
+      const speech = new SpeechSynthesisUtterance(text);
+      speech.lang = "pt-BR"; speech.rate = .92; speech.onend = speech.onerror = stop;
+      speechSynthesis.speak(speech);
+    };
+    listenButton.addEventListener("click", async () => {
+      if (listenButton.getAttribute("aria-pressed") === "true") { stop(); return; }
+      const c = current();
+      listenButton.setAttribute("aria-pressed", "true");
+      listenButton.querySelector("span").textContent = "Parar";
+      const id = document.querySelector("#study-link").pathname.split("/").pop();
+      audio = new Audio("/api/voz/fluxo?parts=verso&verse=" + encodeURIComponent(id));
+      audio.onended = stop;
+      try { await audio.play(); } catch { if (audio) { stop(); listenButton.setAttribute("aria-pressed", "true"); device(c.verse + ". " + c.reference); } }
+    });
+    document.addEventListener("verse:changed", stop);
+  }
+
   // Um toque fora dos ajustes ou Escape devolve a área de leitura à passagem.
   const settings = document.querySelector(".folio .appearance");
   document.addEventListener("click", event => {

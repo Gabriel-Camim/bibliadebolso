@@ -3,6 +3,8 @@
   const SECTIONS = [["contexto", "Contexto"], ["significado", "O que significa"], ["aplicacao", "Para a vida"], ["reflexao", "Para refletir"]];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cache = new Map();
+  const THINK_MS = 5000;
+  const THINK_STEPS = ["Lendo o versículo…", "Buscando o contexto do livro…", "Pensando no que significa…", "Ligando à vida de hoje…", "Escrevendo a nota…"];
   document.querySelectorAll("[data-aic]").forEach(start);
 
   function start(root) {
@@ -12,7 +14,7 @@
     let run = 0, audio = null, audioUrl = null, speaking = false;
 
     function stopVoice() {
-      if (audio) { audio.pause(); audio = null; }
+      if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
       if (audioUrl) { URL.revokeObjectURL(audioUrl); audioUrl = null; }
       if ("speechSynthesis" in window) speechSynthesis.cancel();
       speaking = false;
@@ -38,7 +40,8 @@
       stopVoice();
       root.dataset.verseId = id;
       root.querySelectorAll("[data-aic-chat]").forEach(a => { a.href = `/estudar/${id}?voz=1`; });
-      body.innerHTML = '<div class="aic-thinking" data-aic-thinking><i></i><i></i><i></i><span>Preparando a nota deste versículo…</span></div>';
+      body.innerHTML = '<div class="aic-thinking" data-aic-thinking role="status"><i></i><i></i><i></i><span>Lendo o versículo…</span></div>';
+      const began = performance.now();
       let data = cache.get(id);
       try {
         if (!data) {
@@ -49,7 +52,17 @@
         }
       } catch { if (token === run) body.innerHTML = '<p class="aic-error">Não foi possível carregar a nota agora.</p>'; return; }
       if (token !== run) return;
-      await wait(reduced ? 0 : 650);
+      // "Pensando": 5 s antes de a nota começar a aparecer, contados desde o clique (a busca já faz parte da espera).
+      // Um toque na animação pula a espera.
+      const thinkingMs = data.ai ? THINK_MS : 700;
+      const note = body.querySelector("[data-aic-thinking] span");
+      let skipped = false;
+      body.firstElementChild?.addEventListener("click", () => { skipped = true; }, {once: true});
+      let step = 0;
+      while (!skipped && token === run && performance.now() - began < thinkingMs) {
+        if (note && data.ai) note.textContent = THINK_STEPS[Math.min(THINK_STEPS.length - 1, Math.floor((performance.now() - began) / (thinkingMs / THINK_STEPS.length)))];
+        await wait(120);
+      }
       if (token !== run) return;
       root.dataset.ai = data.ai ? "1" : "0";
       label.textContent = data.ai ? "Nota de estudo" : "Sobre o livro";
@@ -103,16 +116,23 @@
       listen.setAttribute("aria-pressed", "true");
       listen.querySelector("span").textContent = "Parar";
       try {
-        const response = await fetch("/api/voz/falar", {method: "POST", headers: {"Content-Type": "application/json", "X-CSRF-Token": root.dataset.token},
-                                                       body: JSON.stringify({verse_id: Number(id)})});
-        if (!speaking) return;
-        if (!response.ok) throw Error(String(response.status));
-        const blob = await response.blob();
-        if (!speaking) return;
-        audioUrl = URL.createObjectURL(blob);
-        audio = new Audio(audioUrl);
+        // Em fluxo: o som começa quando chegam os primeiros bytes.
+        audio = new Audio("/api/voz/fluxo?verse=" + Number(id));
         audio.onended = stopVoice;
-        await audio.play();
+        try { await audio.play(); }
+        catch {
+          if (!speaking) return;
+          const response = await fetch("/api/voz/falar", {method: "POST", headers: {"Content-Type": "application/json", "X-CSRF-Token": root.dataset.token},
+                                                         body: JSON.stringify({verse_id: Number(id)})});
+          if (!speaking) return;
+          if (!response.ok) throw Error(String(response.status));
+          const blob = await response.blob();
+          if (!speaking) return;
+          audioUrl = URL.createObjectURL(blob);
+          audio = new Audio(audioUrl);
+          audio.onended = stopVoice;
+          await audio.play();
+        }
       } catch {
         // Sem voz do servidor, usamos a voz do aparelho com o mesmo conteúdo.
         const data = cache.get(id);

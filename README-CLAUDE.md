@@ -70,3 +70,10 @@ Nada foi ligado em produção. Para ir ao ar no futuro: chaves `sk_live_`, novo 
 
 ## Login com Google
 O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Google Cloud > APIs e serviços > Credenciais > seu ID de cliente > URIs de redirecionamento autorizados. Para o `.bat`: `http://127.0.0.1:5055/auth/google/callback`. Para o site: `https://SEU-DOMINIO/auth/google/callback`.
+
+## Rodada 3e: velocidade, voz em fluxo e botões do versículo
+
+- **Menos idas ao banco remoto (Turso).** Conta e resumo da jornada ficam em cache de 15 s / 30 s (apagados quando o próprio servidor altera a conta ou a jornada); contadores diários e histórico vão para uma fila gravada em lote a cada ~4 s por um thread (`core.defer_write`, `core.flush_deferred`); leituras independentes viajam juntas (`core.query_many`, `turso_db.Connection.query_many/execute_batch`). Nos testes (`TESTING`) tudo grava na hora. Página inicial: de 11 para 3 consultas; `/hoje`: de 365 para 4.
+- **Servidor.** gzip para HTML/CSS/JS/JSON (estáticos comprimidos uma vez e guardados em memória), 16 threads do waitress (`WEB_THREADS`), aquecimento dos versículos do dia ao iniciar (`app.warm_up`), `touch-action: manipulation` e retorno visual ao toque.
+- **Voz.** `GET /api/voz/fluxo` (`t=` texto assinado, `verse=`, `chat=`): primeira frase curta em fluxo (ElevenLabs `/stream` ou OpenAI) e o restante em paralelo; o arquivo completo vai para o cache em disco; o registro de uso é feito depois do áudio. O navegador usa `<audio src>`; se não aceitar fluxo, volta ao modo antigo (POST + blob) e, por fim, à voz do aparelho. **Não foi possível testar contra a ElevenLabs/OpenAI reais; só com respostas simuladas.**
+- **Interface.** "x" para fechar "Conversa ao vivo" (com atalho para reabrir); grade de ações do versículo (ouvir, copiar, WhatsApp, compartilhar, imagem, navegar, favoritar, memorizar, marcar página); contraste do modo noite corrigido no estudo guiado e no cartão ao vivo; 5 s de "pensando" antes de a nota do versículo começar a aparecer (toque para pular).

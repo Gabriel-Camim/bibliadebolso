@@ -276,9 +276,12 @@ def record_event(kind, path="", detail="", user_id=None):
            device, browser, os_name, (request.accept_languages.best or "")[:5], detail[:200])
     with _lock:
         _buffer.append(row)
-        due = len(_buffer) >= 20 or time.monotonic() - _flushed_at[0] > 30
-    if current_app.config.get("TESTING") or due:
+        overflow = len(_buffer) >= 500
+    if current_app.config.get("TESTING") or overflow:
         flush()
+    else:
+        import core      # em produção, o gravador em segundo plano leva o lote ao banco
+        core._ensure_flusher()
 
 
 def flush(db=None):

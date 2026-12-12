@@ -13,7 +13,9 @@ hash de provedor, modelo, voz, ajustes e texto; o mesmo texto nunca é cobrado d
 import hashlib
 import os
 import re
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -135,6 +137,154 @@ def _eleven(text):
         current_app.logger.warning("Voz ElevenLabs recusada (HTTP %s, modelo %s)", response.status_code, model)
         if response.status_code not in (400, 404, 422):     # modelo ou ajuste não aceito: tenta o modelo de reserva
             break
+    raise RuntimeError("tts_failed")
+
+
+# ───────────────────────── Voz em fluxo (começa a tocar antes de o áudio terminar) ─────────────────────────
+
+FIRST_CHUNK = 160      # a primeira fatia é curta para o primeiro som sair rápido
+NEXT_CHUNK = 650
+
+
+def _cache_path(name, text):
+    if name == "elevenlabs":
+        fingerprint = (f"elevenlabs|{telemetry.conf('eleven_model')}|"
+                       f"{telemetry.conf('eleven_voice_id') or DEFAULT_ELEVEN_VOICE}|{_eleven_settings()}")
+    else:
+        fingerprint = f"openai|{telemetry.conf('tts_model')}|{telemetry.conf('tts_voice')}"
+    return _audio_dir() / f"{hashlib.sha256(f'{fingerprint}|{text}'.encode()).hexdigest()[:40]}.mp3"
+
+
+def split_for_stream(text):
+    """Divide em frases: uma fatia inicial curta e depois fatias maiores. Cada uma termina em fim de frase."""
+    sentences = re.split(r"(?<=[.!?…])\s+|\n+", text)
+    chunks, current, limit = [], "", FIRST_CHUNK
+    for sentence in (x.strip() for x in sentences):
+        if not sentence:
+            continue
+        if current and len(current) + len(sentence) + 1 > limit:
+            chunks.append(current)
+            current, limit = "", NEXT_CHUNK
+        current = f"{current} {sentence}".strip()
+    if current:
+        chunks.append(current)
+    return chunks or [text]
+
+
+def _open_stream(name, text, before="", after=""):
+    """Abre a resposta HTTP do provedor em modo fluxo. RuntimeError se recusar."""
+    if name == "elevenlabs":
+        voice_id = telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE
+        settings = _eleven_settings()
+        voice_settings = {"stability": settings["stability"], "similarity_boost": 0.75, "style": settings["style"],
+                          "use_speaker_boost": True, "speed": settings["speed"]}
+        for model in dict.fromkeys([telemetry.conf("eleven_model"), ELEVEN_FALLBACK_MODEL]):
+            body = {"text": text, "model_id": model, "voice_settings": voice_settings}
+            if before:
+                body["previous_text"] = before[-300:]
+            if after:
+                body["next_text"] = after[:300]
+            response = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/stream",
+                                     params={"output_format": "mp3_44100_128"},
+                                     headers={"xi-api-key": eleven_key(), "Accept": "audio/mpeg"},
+                                     json=body, timeout=(5, 60), stream=True)
+            if response.status_code == 200:
+                return response, model
+            response.close()
+            current_app.logger.warning("Voz ElevenLabs recusada (HTTP %s, modelo %s)", response.status_code, model)
+            if response.status_code not in (400, 404, 422):
+                break
+        raise RuntimeError("tts_failed")
+    model = telemetry.conf("tts_model")
+    payload = {"model": model, "voice": telemetry.conf("tts_voice"), "input": text, "response_format": "mp3"}
+    if model.startswith("gpt-4o"):
+        payload["instructions"] = OPENAI_STYLE
+    response = requests.post("https://api.openai.com/v1/audio/speech", headers={"Authorization": f"Bearer {openai_key()}"},
+                             json=payload, timeout=(5, 60), stream=True)
+    if response.status_code != 200:
+        response.close()
+        current_app.logger.warning("Voz OpenAI recusada (HTTP %s)", response.status_code)
+        raise RuntimeError("tts_failed")
+    return response, model
+
+
+def stream(text, provider=None):
+    """Devolve (gerador de bytes MP3, info). info["done"] vira True ao final e traz cached/model.
+
+    Se o áudio já está em disco, sai inteiro na hora. Senão, a primeira fatia da frase chega em fluxo enquanto
+    as demais são sintetizadas em paralelo; no fim, o arquivo completo é guardado no cache.
+    """
+    if not telemetry.conf("tts_enabled"):
+        raise RuntimeError("disabled")
+    text = speakable(text)[:MAX_CHARS]
+    if not text:
+        raise RuntimeError("empty")
+    first = provider if provider in ("elevenlabs", "openai") and has_key(provider) else primary()
+    if not has_key(first):
+        raise RuntimeError("missing_key")
+    order = [first] + [p for p in ("elevenlabs", "openai") if p != first and has_key(p)]
+    info = {"cached": False, "model": "", "done": False, "chars": len(text), "spoken": text}
+    for name in order:
+        path = _cache_path(name, text)
+        if path.exists():
+            info.update(cached=True, model=telemetry.conf("eleven_model" if name == "elevenlabs" else "tts_model"))
+            data = path.read_bytes()
+
+            def whole():
+                info["done"] = True
+                yield data
+            return whole(), info
+    app = current_app._get_current_object()
+    chunks = split_for_stream(text)
+    for name in order:
+        path = _cache_path(name, text)
+        try:
+            opened, model = _open_stream(name, chunks[0], "", chunks[1] if len(chunks) > 1 else "")
+        except (RuntimeError, requests.RequestException):
+            continue
+        info["model"] = model
+        pool = ThreadPoolExecutor(max_workers=3)
+
+        def fetch_rest(index):
+            with app.app_context():
+                response, _ = _open_stream(name, chunks[index], " ".join(chunks[:index]),
+                                           chunks[index + 1] if index + 1 < len(chunks) else "")
+                try:
+                    return response.content
+                finally:
+                    response.close()
+        futures = [pool.submit(fetch_rest, i) for i in range(1, len(chunks))]
+
+        def generate(opened=opened, futures=futures, pool=pool, path=path):
+            collected, ok = [], True
+            try:
+                for block in opened.iter_content(chunk_size=2048):
+                    if block:
+                        collected.append(block)
+                        yield block
+                for future in futures:
+                    try:
+                        block = future.result(timeout=70)
+                    except Exception:
+                        ok = False
+                        break
+                    collected.append(block)
+                    yield block
+            except (requests.RequestException, GeneratorExit):
+                ok = False
+                raise
+            finally:
+                opened.close()
+                pool.shutdown(wait=False, cancel_futures=True)
+                info["done"] = True
+                if ok and collected:
+                    try:
+                        tmp = path.with_suffix(f".{threading.get_ident()}.part")
+                        tmp.write_bytes(b"".join(collected))
+                        tmp.replace(path)
+                    except OSError:
+                        pass
+        return generate(), info
     raise RuntimeError("tts_failed")
 
 

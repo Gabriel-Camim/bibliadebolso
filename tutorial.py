@@ -36,4 +36,6 @@ def remember():
     """O pedido parte do botão e é idempotente. A sessão do sorteio fica intacta."""
     if g.user and not g.user["tutorial_seen"]:
         write_one("UPDATE users SET tutorial_seen=1 WHERE id=? AND tutorial_seen=0", (g.user["id"],))
+        from accounts import forget_user
+        forget_user(g.user["id"])
     return sync_preference_cookie(jsonify(ok=True), seen=True)

@@ -10,15 +10,16 @@ abas ou reenviar um formulário nunca soma pontos duas vezes.
 """
 import random
 import re
+import time
 from contextlib import closing
 from datetime import date, datetime, timedelta, timezone
 
-from flask import Blueprint, abort, g, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, g, jsonify, redirect, render_template, request, url_for
 
 import corpus
 import verse_quality
 from accounts import current_user, login_required
-from core import get_db, write_one
+from core import get_db, query_many, write_one
 from journey_content import BADGES, FAMOUS, LEVELS, MOOD_BY_SLUG, MOODS, PRAYERS, QUIZ_BOOKS
 
 bp = Blueprint("journey", __name__)
@@ -154,6 +155,7 @@ def award(kind, ref="", xp=None, detail=""):
                        (user["id"], today().isoformat(), kind, str(ref), points, detail))
     created = bool(getattr(cursor, "rowcount", 1))
     g.pop("_journey", None)
+    forget_summary(user["id"])
     if created and kind in {"verse_read", "quiz", "memo_add", "memo_review"}:
         _maybe_complete_quests(user["id"])
     return created
@@ -172,6 +174,7 @@ def _maybe_complete_quests(user_id):
         write_one("""INSERT INTO journey_events(user_id, day, kind, ref, xp) VALUES(?,?,?,?,?)
                      ON CONFLICT(user_id, day, kind, ref) DO NOTHING""",
                   (user_id, today().isoformat(), "quests", "", XP["quests"]))
+        forget_summary(user_id)
 
 
 def _streaks(days):
@@ -203,6 +206,14 @@ def level_for(xp):
             "next_at": nxt[0] if nxt else None, "progress": progress}
 
 
+# O resumo da jornada aparece no cabeçalho de TODA página. Guardamos por 30 s e apagamos a cada gravação nossa.
+_summary_cache = {}
+
+
+def forget_summary(user_id):
+    _summary_cache.pop(user_id, None)
+
+
 def summary():
     """Resumo barato do perfil. Uma consulta de eventos por requisição."""
     user = current_user()
@@ -210,8 +221,15 @@ def summary():
         return None
     if "_journey" in g:
         return g._journey
-    rows = get_db().execute(
-        "SELECT day, kind, ref, xp, detail FROM journey_events WHERE user_id=?", (user["id"],)).fetchall()
+    cached = _summary_cache.get(user["id"])
+    if cached and cached[0] > time.monotonic() and cached[2] == today().isoformat() and not current_app.config.get("TESTING"):
+        g._journey = cached[1]
+        return g._journey
+    # Eventos e cartões em UMA ida ao banco remoto.
+    event_rows, card_rows = query_many(get_db(), [
+        ("SELECT day, kind, ref, xp, detail FROM journey_events WHERE user_id=?", (user["id"],)),
+        ("SELECT count(*), coalesce(sum(box>=5),0) FROM memo_cards WHERE user_id=?", (user["id"],))])
+    rows = event_rows.fetchall()
     days = {r[0] for r in rows}
     xp = sum(r[3] for r in rows)
     current, best = _streaks(days)
@@ -223,11 +241,11 @@ def summary():
              "quizzes": sum(r[1] == "quiz" for r in rows),
              "perfect_quizzes": sum(r[1] == "quiz" and r[4].count("🟩") == 5 for r in rows),
              "moods": len({r[2] for r in rows if r[1] == "mood"})}
-    cards = get_db().execute("SELECT count(*), coalesce(sum(box>=5),0) FROM memo_cards WHERE user_id=?",
-                             (user["id"],)).fetchone()
+    cards = card_rows.fetchone()
     stats["cards"], stats["mastered"] = cards[0], cards[1]
     g._journey = {"streak": current, "best": best, "xp": xp, "level": level_for(xp), "stats": stats,
                   "done_today": todays in days, "days": days, "events": rows}
+    _summary_cache[user["id"]] = (time.monotonic() + 30.0, g._journey, todays)
     return g._journey
 
 
@@ -289,13 +307,17 @@ def next_due_text(user_id):
 def hoje():
     verse = daily_verse()
     user = current_user()
-    state = _quest_state(user["id"], today()) if user else {"read": False, "quiz": False, "memo": False, "bonus": False}
+    state = {"read": False, "quiz": False, "memo": False, "bonus": False}
     due = 0
     total_cards = 0
     if user:
-        due, total_cards = get_db().execute(
-            "SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?",
-            (today().isoformat(), user["id"])).fetchone()
+        kinds_rows, card_rows = query_many(get_db(), [
+            ("SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user["id"], today().isoformat())),
+            ("SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"]))])
+        kinds = {row[0] for row in kinds_rows}
+        state = {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
+                 "memo": bool(kinds & {"memo_add", "memo_review"}), "bonus": "quests" in kinds}
+        due, total_cards = card_rows.fetchone()
     done = sum(state[k] for k in ("read", "quiz", "memo"))
     return render_template("hoje.html", verse=verse, prayer=daily_prayer(), state=state, done=done,
                            due=due, total_cards=total_cards, moods=MOODS, today=today())
@@ -403,6 +425,7 @@ def memo_add():
                           ON CONFLICT(user_id, verse_id) DO NOTHING""",
                        (user["id"], verse_id, today().isoformat(), today().isoformat()))
     added = bool(getattr(cursor, "rowcount", 1))
+    forget_summary(user["id"])
     if added:
         award("memo_add", verse_id)
     if request.headers.get("X-Requested-With") == "fetch":
@@ -431,6 +454,7 @@ def memo_rate():
     due = today() + timedelta(days=INTERVALS[box] if grade != "again" else 1)
     write_one("UPDATE memo_cards SET box=?, due_day=?, reviews=reviews+1 WHERE user_id=? AND verse_id=?",
               (box, due.isoformat(), user["id"], verse_id))
+    forget_summary(user["id"])
     first = award("memo_review", verse_id)
     return jsonify(ok=True, box=box, next=due.isoformat(), xp=XP["memo_review"] if first else 0)
 
@@ -443,6 +467,7 @@ def memo_remove():
     except ValueError:
         abort(400)
     write_one("DELETE FROM memo_cards WHERE user_id=? AND verse_id=?", (current_user()["id"], verse_id))
+    forget_summary(current_user()["id"])
     return redirect(url_for("journey.deck"), code=303)
 
 

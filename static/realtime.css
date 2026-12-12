@@ -1,4 +1,4 @@
-.live-card{box-sizing:border-box;width:min(100%,736px);margin-inline:auto;border:1px solid var(--line,#d9c9a6);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(255,255,255,.35)}
+.live-card{position:relative;box-sizing:border-box;width:min(100%,736px);margin-inline:auto;border:1px solid var(--line,#d9c9a6);border-radius:16px;padding:14px 16px;margin-bottom:12px;background:rgba(255,255,255,.35)}
 .live-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .live-head strong{display:block}
 .live-head small{opacity:.75}
@@ -12,3 +12,11 @@
 .live-consent{display:flex;gap:8px;align-items:flex-start;font-size:.82rem;margin-top:8px}
 .live-log:empty{display:none}
 .live-status:empty{display:none}
+
+.live-card[hidden]{display:none}
+.live-close{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:inherit;font-size:1.9rem;line-height:1;cursor:pointer;opacity:.75;display:grid;place-items:center;transition:background .15s,opacity .15s}
+.live-close:hover,.live-close:focus-visible{opacity:1;background:rgba(0,0,0,.08)}
+.live-head{padding-right:34px}
+.live-chip{display:block;margin:0 auto 10px;border:1px dashed var(--line,#d9c9a6);border-radius:999px;background:transparent;color:inherit;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;opacity:.8}
+.live-chip:hover,.live-chip:focus-visible{opacity:1;border-style:solid}
+.live-chip[hidden]{display:none}

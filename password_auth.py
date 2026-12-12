@@ -276,6 +276,7 @@ def reset():
         if not changed:
             return render_template("account_recovery.html", reset=True, error=invalid), 400
         db.execute("DELETE FROM password_limits WHERE bucket=?", (_bucket("login-account", f"id:{user_id}"),))
+    accounts.forget_user(user_id)
     accounts._renew_session()
     flash("Senha redefinida. Entre com a nova senha para continuar.")
     return redirect(url_for("accounts.login"), code=303)
@@ -433,6 +434,7 @@ def change_password():
         if changed:
             db.execute("DELETE FROM password_limits WHERE bucket=?", (bucket,))
     if changed:
+        accounts.forget_user(user["id"])
         _start_session(user["id"], credential["version"] + 1)
         flash("Senha alterada. Os outros dispositivos precisam entrar novamente.")
     else:

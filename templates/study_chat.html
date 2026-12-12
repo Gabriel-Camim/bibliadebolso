@@ -67,6 +67,7 @@
     {% if active and live_available() %}
     <section class="live-card" data-live aria-label="Conversa ao vivo" data-verse="{{ verse.id }}"
              data-start="{{ url_for('realtime.start') }}" data-finish="{{ url_for('realtime.finish') }}" data-search="{{ url_for('realtime.search') }}" data-token="{{ csrf_token() }}">
+      <button class="live-close" type="button" data-live-close aria-label="Fechar conversa ao vivo" title="Fechar">&times;</button>
       <div class="live-head">
         <div><strong>Conversa ao vivo</strong><small>Fale e interrompa quando quiser, como numa ligação.</small></div>
         <div><span class="live-timer" data-live-timer aria-hidden="true"></span> <button class="button secondary small" type="button" data-live-toggle aria-pressed="false">Começar a conversar</button></div>

@@ -1,4 +1,5 @@
 """Entrada do bibliadebolso.com. Execute "python app.py" para abrir a versão local."""
+import gzip
 import os
 import re
 import secrets
@@ -292,6 +293,39 @@ def create_app(config=None):
             response = redirect(target if safe else "/")
         return tutorial.sync_preference_cookie(response)
 
+    compressible = ("text/html", "text/css", "application/javascript", "text/javascript", "application/json",
+                    "image/svg+xml", "application/manifest+json", "text/plain")
+    squeezed = {}
+
+    @app.after_request
+    def compress(response):
+        # gzip reduz páginas e arquivos de estilo em 70-85 %; no celular isso é a maior parte da espera.
+        if (response.status_code != 200 or response.is_streamed and not response.direct_passthrough
+                or "Content-Encoding" in response.headers or "gzip" not in request.headers.get("Accept-Encoding", "")
+                or not (response.mimetype or "").startswith(compressible) and response.mimetype not in compressible):
+            return response
+        response.headers.add("Vary", "Accept-Encoding")
+        key = None
+        if request.endpoint == "static":
+            key = (request.path, response.headers.get("ETag"))
+            if key[1] and key in squeezed:
+                response.direct_passthrough = False
+                response.set_data(squeezed[key])
+                response.headers["Content-Encoding"] = "gzip"
+                return response
+        response.direct_passthrough = False
+        raw = response.get_data()
+        if len(raw) < 600:
+            return response
+        packed = gzip.compress(raw, compresslevel=6 if key else 4, mtime=0)
+        if key and key[1]:
+            if len(squeezed) > 300:
+                squeezed.clear()
+            squeezed[key] = packed
+        response.set_data(packed)
+        response.headers["Content-Encoding"] = "gzip"
+        return response
+
     @app.after_request
     def response_headers(response):
         # O navegador deve pedir um novo versículo após o refresh e não deve
@@ -315,6 +349,20 @@ def create_app(config=None):
     return app
 
 
+def warm_up(app):
+    """Aquece, antes do primeiro visitante, o que seria resolvido na primeira requisição."""
+    import threading
+
+    def work():
+        try:
+            with app.app_context():
+                import daily_verses
+                daily_verses.daily_refs()      # ~350 consultas ao texto bíblico, uma vez só por processo
+        except Exception:
+            app.logger.warning("Aquecimento incompleto.")
+    threading.Thread(target=work, name="aquecimento", daemon=True).start()
+
+
 def serve_site():
     """Inicia o mesmo servidor usado no PowerShell e na Render."""
     from waitress import serve
@@ -324,7 +372,10 @@ def serve_site():
     host = "0.0.0.0" if on_render else (os.getenv("BIND_HOST") or "127.0.0.1")
     port = int(os.getenv("PORT") or ("10000" if on_render else "5050"))
     print(f"Servidor escutando em {host}:{port}", flush=True)
-    serve(create_app(), host=host, port=port)
+    app = create_app()
+    warm_up(app)
+    serve(app, host=host, port=port, threads=int(os.getenv("WEB_THREADS") or 16), connection_limit=200,
+          channel_timeout=60, cleanup_interval=10)
 
 
 if __name__ == "__main__":

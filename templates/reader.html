@@ -47,36 +47,41 @@
       <div id="draw-error" role="status"></div>
     </article>
     {% include "_ai_context.html" %}
-    <div class="passage-links">
-      <a id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',17) }} Navegar até o versículo</a>
-      <button type="button" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg>
-        Compartilhar
-      </button>
-      <button type="button" data-share-image hidden>{{ icon('image',17) }} Salvar como imagem</button>
-      {% if draw_token %}
+    <nav class="vact" aria-label="Ações do versículo">
+      <p class="vact-label">Fazer mais com este versículo</p>
+      <div class="verse-grid">
+        <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
+        <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
+        <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
+        <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
+        <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
+        <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Navegar até o versículo</span></a>
+        {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <input type="hidden" id="favorite-receipt" name="draw_token" value="{{ draw_token }}">
-          <button type="submit" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>
-            {{ icon('bookmark',17) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span>
+          <button type="submit" class="vt" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>
+            {{ icon('heart',20) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span>
           </button>
         </form>
         {# A fita e o favorito guardam informações distintas. O marcador abre o
            índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
-        <button type="button" data-memo-current>{{ icon('layers',17) }} Memorizar</button>
+        <button type="button" class="vt" data-memo-current>{{ icon('layers',20) }}<span>Memorizar</span></button>
         <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
           <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="book" value="{{ verse.book_code }}">
             <input type="hidden" name="chapter" value="{{ verse.chapter }}">
             <input type="hidden" name="start_verse" value="{{ verse.start_verse }}">
-            <button type="submit" title="Guardar esta passagem no índice da Bíblia">Marcar página</button>
+            <button type="submit" class="vt" title="Guardar esta passagem no índice da Bíblia">{{ icon('bookmark',20) }}<span>Marcar página</span></button>
           </form>
-          <a href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>Ver no índice</a>
+          <a class="vt" href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>{{ icon('bookmark',20) }}<span>Ver no índice</span></a>
         </div>
-      {% endif %}
-    </div>
+        {% else %}
+        <a class="vt" href="{{ url_for('accounts.login') }}" title="Entre para guardar favoritos, memorizar e marcar páginas">{{ icon('heart',20) }}<span>Entrar para guardar</span></a>
+        {% endif %}
+      </div>
+    </nav>
     {# Quando o navegador bloqueia a área de transferência, este campo ainda
        permite selecionar e copiar o mesmo conteúdo manualmente. #}
     <div class="share-fallback" data-share-fallback hidden>

@@ -184,6 +184,25 @@ class TursoTransactions(TestCase):
         self.conn.rollback()
         self.assertEqual(self.conn.execute("SELECT count(*) FROM leitura").fetchone()[0], 1)
 
+    def test_query_many_is_one_trip_and_execute_batch_applies_every_write(self):
+        self.conn.executescript("""CREATE TABLE perfil(id INTEGER PRIMARY KEY, nome TEXT);
+            CREATE TABLE leitura(dono INTEGER REFERENCES perfil(id)); INSERT INTO perfil VALUES(1,'Ana');""")
+        before = self.post.call_count
+        names, total = self.conn.query_many([("SELECT nome FROM perfil WHERE id=?", (1,)), ("SELECT count(*) FROM leitura", ())])
+        self.assertEqual(self.post.call_count - before, 1)
+        self.assertEqual((names.fetchone()[0], total.fetchone()[0]), ("Ana", 0))
+        self.assertFalse(self.transport.streams)
+        before = self.post.call_count
+        cursors = self.conn.execute_batch([("INSERT INTO leitura VALUES(?)", (1,)), ("INSERT INTO leitura VALUES(?)", (1,)),
+                                           ("UPDATE perfil SET nome=? WHERE id=1", ("Bia",))])
+        self.assertEqual(self.post.call_count - before, 2)         # confirmação das chaves + o lote
+        self.assertEqual(len(cursors), 3)
+        self.assertEqual(self.conn.execute("SELECT count(*), (SELECT nome FROM perfil) FROM leitura").fetchone(), (2, "Bia"))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.conn.execute_batch([("INSERT INTO leitura VALUES(?)", (99,))])
+        self.assertFalse(self.transport.streams)
+        self.assertEqual(self.conn.execute_batch([]), [])
+
     def test_lost_commit_is_never_resent(self):
         self.conn.execute("CREATE TABLE marcador(nome TEXT)")
         self.conn.execute("BEGIN IMMEDIATE")
@@ -242,3 +261,39 @@ class TursoTransactions(TestCase):
         self.assertEqual(entered.status_code, 303)
         self.assertEqual(restarted.get("/biblia/marcacoes").json["notes"][0]["body"], "Voltar aqui.")
         self.assertEqual(restarted.get("/saude").status_code, 200)
+
+    def test_production_mode_pages_use_batches_cache_and_background_writes(self):
+        """Com TESTING desligado (como na Render): conta em cache, leituras em lote e contadores gravados em fila."""
+        import time
+        import accounts
+        import core
+        import journey
+        from app import create_app
+        config = dict(SECRET_KEY="somente-para-o-ensaio", DATABASE_BACKEND="turso", TURSO_DATABASE_URL="libsql://leitor.turso.io",
+                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost")
+        app = create_app(config)
+        client = app.test_client()
+        accounts._user_cache.clear()
+        journey._summary_cache.clear()
+        core.FLUSH_EVERY = 0.2
+        self.addCleanup(setattr, core, "FLUSH_EVERY", 4.0)
+        self.addCleanup(core._flusher.update, app=None)      # o gravador não toca o banco depois do teste
+        with client.session_transaction() as session:
+            session["_csrf"] = "formulario-de-teste"
+        created = client.post("/auth/senha/cadastro", data=dict(username="leitor", email="leitor@example.test", csrf_token="formulario-de-teste",
+                              password="uma-senha-de-teste", phone="(11) 98765-4321", accept_policies="yes"))
+        self.assertEqual(created.status_code, 303)
+        for path in ("/", "/hoje", "/conta"):
+            self.assertEqual(client.get(path).status_code, 200, path)
+        client.get("/hoje")
+        before = self.post.call_count
+        self.assertEqual(client.get("/hoje").status_code, 200)
+        # Conta e jornada vêm do cache: sobram poucas viagens (cartões/missões em lote, leitura do verso do dia).
+        self.assertLessEqual(self.post.call_count - before, 3)
+        deadline = time.monotonic() + 5
+        total = 0
+        while time.monotonic() < deadline and total < 1:
+            time.sleep(0.2)
+            with app.app_context():
+                total = core.get_db().execute("SELECT coalesce(sum(visits),0) FROM daily_metrics").fetchone()[0]
+        self.assertEqual(total, 1)          # a abertura da página inicial, gravada pela fila

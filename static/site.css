@@ -258,3 +258,8 @@ code {background:var(--surface-3);padding:.1em .4em;border-radius:.3rem;font-siz
 @media (max-width:80rem) and (min-width:48.01rem) {.tutorial-launch .tutorial-word {display:none}.tutorial-launch {padding-inline:.6rem}}
 
 .cart-badge{display:inline-grid;place-items:center;min-width:1.2em;height:1.2em;padding:0 .3em;border-radius:999px;background:#b3402a;color:#fff;font-size:.72rem;font-weight:700;vertical-align:1px}
+
+/* Resposta imediata ao toque: sem atraso de duplo toque e com retorno visual em todos os botões. */
+a,button,summary,label,select,input,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:not(:disabled):active,.button:active,a.explore-link:active{transform:scale(.97);transition-duration:.06s}
+@media (prefers-reduced-motion:reduce){button:not(:disabled):active,.button:active,a.explore-link:active{transform:none}}

@@ -126,5 +126,16 @@
   async function finish() { if (session) await endSession(); }
 
   button.addEventListener("click", () => { active || button.disabled ? finish() : begin(); });
+
+  // "x": fecha o cartão (encerrando a conversa, se houver) e deixa um atalho discreto para reabrir.
+  const closeButton = root.querySelector("[data-live-close]");
+  const chip = Object.assign(document.createElement("button"), {type: "button", className: "live-chip", hidden: true,
+                                                                  textContent: "Conversa ao vivo"});
+  root.after(chip);
+  const remember = value => { try { sessionStorage.setItem("live-closed", value ? "1" : ""); } catch {} };
+  const setClosed = closed => { root.hidden = closed; chip.hidden = !closed; remember(closed); };
+  closeButton?.addEventListener("click", async () => { setClosed(true); if (session) await finish(); });
+  chip.addEventListener("click", () => { setClosed(false); button.focus(); });
+  try { if (sessionStorage.getItem("live-closed") === "1") setClosed(true); } catch {}
   window.addEventListener("pagehide", () => { if (session) { post(root.dataset.finish, {id: session.id}); } });
 })();

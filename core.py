@@ -3,9 +3,12 @@
 Cada requisição ganha uma conexão própria. Assim as alterações de um usuário
 não são misturadas com a transação em andamento de outro usuário.
 """
+import atexit
 import hmac
 import secrets
 import sqlite3
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlsplit
 
@@ -56,6 +59,105 @@ def write_one(sql, parameters):
         return db.execute(sql, parameters)
 
 
+def query_many(db, statements):
+    """Várias leituras em uma só viagem quando o banco é remoto; em SQLite local, uma após a outra."""
+    statements = list(statements)
+    if hasattr(db, "query_many"):
+        return db.query_many(statements)
+    return [db.execute(sql, params) for sql, params in statements]
+
+
+def run_batch(db, statements):
+    """Várias escritas independentes em uma só viagem (Turso) ou em uma transação (SQLite)."""
+    statements = list(statements)
+    if hasattr(db, "execute_batch"):
+        return db.execute_batch(statements)
+    with db:
+        return [db.execute(sql, params) for sql, params in statements]
+
+
+# Escritas que não precisam atrasar a resposta (contadores, histórico). Em produção vão para uma fila e um
+# thread as grava em lote a cada poucos segundos; nos testes gravam na hora para os resultados serem determinísticos.
+_deferred = []
+_visits = {}
+_defer_lock = threading.Lock()
+_flusher = {"thread": None, "app": None}
+FLUSH_EVERY = 4.0
+
+
+def defer_write(sql, parameters=()):
+    if current_app.config.get("TESTING") or not current_app.config.get("DEFER_WRITES", True):
+        return write_one(sql, parameters)
+    with _defer_lock:
+        _deferred.append((sql, tuple(parameters)))
+        overflow = len(_deferred) >= 200
+    _ensure_flusher()
+    if overflow:
+        flush_deferred()
+
+
+def _ensure_flusher():
+    _flusher["app"] = current_app._get_current_object()      # sempre o app mais recente (testes criam vários)
+    if _flusher["thread"] is not None and _flusher["thread"].is_alive():
+        return
+    _flusher["app"] = current_app._get_current_object()
+
+    def loop():
+        while True:
+            waited = 0.0
+            while waited < FLUSH_EVERY:        # passos curtos: mudar FLUSH_EVERY vale na hora
+                time.sleep(0.1)
+                waited += 0.1
+            app = _flusher["app"]
+            if app is None:          # nenhum app ativo (usado por testes para pausar o gravador)
+                continue
+            try:
+                with app.app_context():
+                    flush_deferred()
+            except Exception:       # o gravador nunca morre por causa de um erro de rede
+                app.logger.warning("Falha ao gravar a fila em segundo plano.")
+    thread = threading.Thread(target=loop, name="gravador", daemon=True)
+    _flusher["thread"] = thread
+    thread.start()
+    atexit.register(_flush_at_exit)
+
+
+def _flush_at_exit():
+    app = _flusher["app"]
+    if app is not None:
+        try:
+            with app.app_context():
+                flush_deferred()
+        except Exception:
+            pass
+
+
+def flush_deferred():
+    """Grava, em uma ida ao banco, tudo que está na fila (inclusive os eventos de visitantes)."""
+    import telemetry
+    with _defer_lock:
+        batch, _deferred[:] = _deferred[:], []
+        visits = dict(_visits)
+        _visits.clear()
+    statements = list(batch)
+    for day, (opened, verses) in visits.items():
+        statements.append(("""INSERT INTO daily_metrics(day, visits, verses) VALUES (?, ?, ?)
+                              ON CONFLICT(day) DO UPDATE SET visits=visits+excluded.visits, verses=verses+excluded.verses""",
+                           (day, opened, verses)))
+    db = get_db()
+    if statements:
+        try:
+            run_batch(db, statements)
+        except Exception:
+            with _defer_lock:      # não perde: tenta de novo no próximo ciclo (limitado para não crescer sem fim)
+                if len(_deferred) < 2000:
+                    _deferred[:0] = batch
+                for day, (opened, verses) in visits.items():
+                    entry = _visits.setdefault(day, [0, 0]); entry[0] += opened; entry[1] += verses
+            raise
+    telemetry.flush(db)
+
+
 def csrf_token():
     """O navegador devolve este valor no formulário para confirmar sua origem."""
     if "_csrf" not in session:
@@ -76,8 +178,15 @@ def protect_forms():
 def record_reading(*, opened):
     """Soma totais por dia, sem persistir IP, identificador de tag ou lista de leitores."""
     today = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
-    # O incremento acontece dentro do banco para não perder contagens simultâneas.
-    write_one("""
-        INSERT INTO daily_metrics(day, visits, verses) VALUES (?, ?, 1)
-        ON CONFLICT(day) DO UPDATE SET visits=visits+excluded.visits, verses=verses+1
-    """, (today, int(opened)))
+    if current_app.config.get("TESTING") or not current_app.config.get("DEFER_WRITES", True):
+        # O incremento acontece dentro do banco para não perder contagens simultâneas.
+        write_one("""
+            INSERT INTO daily_metrics(day, visits, verses) VALUES (?, ?, 1)
+            ON CONFLICT(day) DO UPDATE SET visits=visits+excluded.visits, verses=verses+1
+        """, (today, int(opened)))
+        return
+    with _defer_lock:         # várias aberturas viram uma única gravação por dia
+        entry = _visits.setdefault(today, [0, 0])
+        entry[0] += int(opened)
+        entry[1] += 1
+    _ensure_flusher()
