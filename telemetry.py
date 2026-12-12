@@ -40,6 +40,7 @@ DEFAULT_PRICES = {
     "eleven_v4": {"per_1k_chars": 0.10},
     "eleven_multilingual_v2": {"per_1k_chars": 0.10},
     "eleven_v3": {"per_1k_chars": 0.10},
+    "eleven_flash_v2_5": {"per_1k_chars": 0.05},
     "gpt-4o-mini-transcribe": {"per_minute": 0.003},
 }
 DEFAULT_SETTINGS = {

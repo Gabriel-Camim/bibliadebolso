@@ -121,7 +121,7 @@ class VoiceTest(TestCase):
         def fake_post(url, **kwargs):
             calls.append(kwargs["json"]["text"])
             return StreamReply([b"ID3", b"-" + str(len(calls)).encode()])
-        with patch("voice.requests.post", side_effect=fake_post):
+        with patch("voice.requests.post", side_effect=fake_post), patch("voice.SPLIT_STREAM", True):
             first = guest.get("/api/voz/fluxo", query_string={"t": token})
             body = first.get_data()
             again = guest.get("/api/voz/fluxo", query_string={"t": token})
@@ -135,6 +135,20 @@ class VoiceTest(TestCase):
         with app.app_context():
             rows = get_db().execute("SELECT status, cache_hit FROM ai_usage WHERE kind='tts' ORDER BY id").fetchall()
         self.assertEqual([(r[0], r[1]) for r in rows], [("ok", 0), ("ok", 1)])
+
+    def test_stream_is_one_continuous_request_by_default(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        with app.test_request_context():
+            token = voice.speech_token("Primeira frase. " + "Mais uma frase de bom tamanho para o áudio. " * 20)
+        calls = []
+
+        def fake_post(url, **kwargs):
+            calls.append(url)
+            return StreamReply([b"ID3", b"audio"])
+        with patch("voice.requests.post", side_effect=fake_post):
+            response = app.test_client().get("/api/voz/fluxo", query_string={"t": token})
+            response.get_data()
+        self.assertEqual(len(calls), 1)            # sem emendas entre arquivos, logo sem pausa no meio
 
     def test_stream_endpoint_degrades_without_voice(self):
         app = self.build()

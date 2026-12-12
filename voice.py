@@ -27,7 +27,7 @@ import telemetry
 ROOT = Path(__file__).resolve().parent
 OPENAI_VOICES = ("marin", "cedar", "coral", "sage", "nova", "shimmer", "alloy", "ash", "ballad", "echo", "fable", "onyx", "verse")
 OPENAI_MODELS = ("gpt-4o-mini-tts", "tts-1-hd")
-ELEVEN_MODELS = ("eleven_v4", "eleven_multilingual_v2", "eleven_v3")
+ELEVEN_MODELS = ("eleven_v4", "eleven_multilingual_v2", "eleven_v3", "eleven_flash_v2_5")
 ELEVEN_FALLBACK_MODEL = "eleven_multilingual_v2"
 DEFAULT_ELEVEN_VOICE = "JBFqnCBsd6RMkjVDRZzb"   # "George", voz padrão da ElevenLabs. Troque por uma voz em português em /ademir/ia.
 PROVIDERS = ("auto", "elevenlabs", "openai")
@@ -173,6 +173,9 @@ def _eleven(text):
 
 # ───────────────────────── Voz em fluxo (começa a tocar antes de o áudio terminar) ─────────────────────────
 
+# Dividir em fatias deixava uma pausa audível entre elas (cada arquivo MP3 traz um pedacinho de silêncio no fim).
+# Por padrão, um único pedido em fluxo: o som começa nos primeiros bytes e sai contínuo até o fim.
+SPLIT_STREAM = False
 FIRST_CHUNK = 160      # a primeira fatia é curta para o primeiro som sair rápido
 NEXT_CHUNK = 650
 
@@ -266,7 +269,7 @@ def stream(text, provider=None):
                 yield data
             return whole(), info
     app = current_app._get_current_object()
-    chunks = split_for_stream(text)
+    chunks = split_for_stream(text) if SPLIT_STREAM else [text]
     for name in order:
         path = _cache_path(name, text)
         try:
