@@ -301,6 +301,30 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 })();
 
+// Sons e música: o painel e os efeitos (sound.js) só são baixados quando alguém abre o botão ou já deixou os sons ligados.
+(() => {
+  const buttons = [...document.querySelectorAll("[data-sound-open]")];
+  if (!buttons.length) return;
+  let loading = null;
+  const load = () => loading || (loading = new Promise((resolve, reject) => {
+    const script = Object.assign(document.createElement("script"), { src: buttons[0].dataset.src, async: true });
+    script.onload = () => window.BibliaSound ? resolve(window.BibliaSound) : reject(new Error("sound"));
+    script.onerror = () => { loading = null; reject(new Error("sound")); };
+    document.head.append(script);
+  }));
+  for (const button of buttons) {
+    button.hidden = false;
+    for (const type of ["pointerenter", "touchstart", "focus"]) button.addEventListener(type, () => { load().catch(() => {}); }, { once: true, passive: true });
+    button.addEventListener("click", () => {
+      const menu = button.closest("details"); if (menu) menu.removeAttribute("open");
+      load().then(sound => sound.toggle(button)).catch(() => { button.title = "Não consegui abrir os sons agora."; });
+    });
+  }
+  let saved = {};
+  try { saved = JSON.parse((document.documentElement.dataset.cookies === "preferences" ? localStorage : sessionStorage).getItem("biblia.som.v1") || "{}"); } catch {}
+  if (saved.sfx || saved.music) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
+})();
+
 /* ── tutorial.js ── */
 /* Abre o tutorial. A jornada em si (tour.js + tour.css, uns 60 KB) só é baixada quando alguém toca no botão,
    ou quando o dedo/mouse se aproxima dele; as demais páginas não pagam por isso. */
@@ -452,7 +476,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
       });
       const data = await response.json();
       button.textContent = data.added ? "No baralho ✓" : "Já no baralho";
-      if (data.added) toast("Versículo guardado para memorizar: +5 pontos.");
+      if (data.added) { toast("Versículo guardado para memorizar: +5 pontos."); window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"})); }
     } catch { button.disabled = false; form.submit(); }
   }));
 
@@ -467,6 +491,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     try {
       const data = await (await fetch("/memorizar/adicionar", {method: "POST", credentials: "same-origin", body, headers: {"X-Requested-With": "fetch"}})).json();
       toast(data.added ? "Versículo guardado para memorizar: +5 pontos." : "Este versículo já está no seu baralho.");
+      if (data.added) window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"}));
     } catch { toast("Não foi possível guardar agora."); }
     button.disabled = false;
   });
@@ -543,6 +568,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         try { const r = await post(memo.dataset.rateUrl, {verse_id: card.id, grade}); gained += r.xp; }
         catch { toast("Não foi possível salvar esta revisão."); }
       }
+      window.dispatchEvent(new CustomEvent("biblia:sound", {detail: grade >= 3 ? "chime" : "flip"}));
       position += 1; next();
     };
     const practice = card => {

@@ -17,6 +17,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith("/static/audio/")) return;      // áudio usa pedidos parciais (Range): o navegador cuida do cache
   if (url.pathname.startsWith("/static/")) {
     event.respondWith(caches.match(request).then(hit => hit || fetch(request).then(response => {
       if (response.ok) { const copy = response.clone(); caches.open(STATIC).then(cache => cache.put(request, copy)); }

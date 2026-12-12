@@ -112,7 +112,7 @@
       });
       const data = await response.json();
       button.textContent = data.added ? "No baralho ✓" : "Já no baralho";
-      if (data.added) toast("Versículo guardado para memorizar: +5 pontos.");
+      if (data.added) { toast("Versículo guardado para memorizar: +5 pontos."); window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"})); }
     } catch { button.disabled = false; form.submit(); }
   }));
 
@@ -127,6 +127,7 @@
     try {
       const data = await (await fetch("/memorizar/adicionar", {method: "POST", credentials: "same-origin", body, headers: {"X-Requested-With": "fetch"}})).json();
       toast(data.added ? "Versículo guardado para memorizar: +5 pontos." : "Este versículo já está no seu baralho.");
+      if (data.added) window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"}));
     } catch { toast("Não foi possível guardar agora."); }
     button.disabled = false;
   });
@@ -203,6 +204,7 @@
         try { const r = await post(memo.dataset.rateUrl, {verse_id: card.id, grade}); gained += r.xp; }
         catch { toast("Não foi possível salvar esta revisão."); }
       }
+      window.dispatchEvent(new CustomEvent("biblia:sound", {detail: grade >= 3 ? "chime" : "flip"}));
       position += 1; next();
     };
     const practice = card => {

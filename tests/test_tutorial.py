@@ -119,3 +119,23 @@ class PasswordToggle(TestCase):
         self.assertIn("Mostrar a senha", script)
         self.assertIn(".pw-toggle", (static / "core.css").read_text(encoding="utf-8"))
         self.assertIn(".pw-toggle", (static / "night-all.css").read_text(encoding="utf-8"))
+
+
+class SoundAssets(TestCase):
+    def test_every_track_listed_in_the_player_exists_and_the_menu_has_the_button(self):
+        import re
+        static = Path(__file__).resolve().parent.parent / "static"
+        script = (static / "sound.js").read_text(encoding="utf-8")
+        ids = re.findall(r'\{ id: "([a-z-]+)", name:', script)
+        self.assertEqual(len(ids), 3)
+        for track in ids:
+            file = static / "audio" / f"{track}.m4a"
+            self.assertTrue(file.is_file(), track)
+            self.assertLess(file.stat().st_size, 1_200_000, "faixa pesada demais para baixar sob demanda")
+        with TemporaryDirectory() as folder:
+            app = create_app({"TESTING": True, "SECRET_KEY": "x" * 40, "DATABASE": Path(folder) / "s.sqlite3", "APP_DATA_DIR": folder})
+            page = app.test_client().get("/entrar").get_data(as_text=True)
+            self.assertEqual(page.count("data-sound-open"), 2)
+            self.assertIn("sound.js", page)
+            self.assertNotIn("audio/", page)            # as trilhas só são pedidas depois que a pessoa liga a música
+            self.assertIn("/static/audio/", script)

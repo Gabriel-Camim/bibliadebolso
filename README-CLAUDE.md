@@ -94,3 +94,17 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Carrega sob demanda: `tutorial.js` (pequeno, vai em todas as páginas) só baixa `tour.js` + `tour.css` quando alguém abre (ou chega perto do botão). Nada do tutorial altera dados; só `POST /tutorial/visto`.
 - No celular pequeno o botão "?" do topo some; o menu ganhou "Tutorial".
 - Teclado: setas, Esc. Respeita `prefers-reduced-motion`. Se mudar `tour.js/tour.css`, nada a regerar (só `core.*` e `night-all.css` são pacotes: `python assets_build.py`).
+
+
+## Rodada 3h: loja rápida, olho de senha, sons e trilhas
+
+- **Loja**: `shop.prime(db, extra)` traz configurações, produtos, fretes (e consultas extras) em UMA ida ao banco e guarda em `g.shop_snap`;
+  `setting()`, `shipping_for()`, `cart_items()` e `available()` leem desse instantâneo quando ele existe. Só handlers de leitura chamam `prime()`
+  (vitrine, produto, carrinho, atacado, frete, GET do checkout, adicionar/atualizar carrinho). Handlers que gravam e voltam a ler NÃO devem usar.
+  `/loja` com um só produto renderiza a página dele direto (sem redirecionar). Teste: `test_logged_in_pages_cost_at_most_one_round_trip`.
+- **Senha**: `site.js` envolve todo `input[type=password]` em `.pw-field` com botão `.pw-toggle` (volta a "oculto" ao enviar e ao sair da página).
+- **Sons** (`static/sound.js`, carregado sob demanda pelo botão `data-sound-open`): efeitos sintetizados com Web Audio (tap, page, flip, mark, spark,
+  chime, level, soft, on/off), tocam só se a pessoa ligou (começa desligado; preferências em localStorage só com aceite, senão sessionStorage).
+  Outros módulos pedem som com `window.dispatchEvent(new CustomEvent("biblia:sound", {detail:"chime"}))` ou `data-sfx="nome"` no elemento (`none` silencia).
+- **Trilhas**: `python tools/make_audio.py` gera `static/audio/{amanhecer,calmaria,noite-estrelada}.m4a` (96 s, laço, síntese própria; precisa de numpy, scipy, ffmpeg).
+  O service worker não intercepta `/static/audio/` (pedidos Range). A música abaixa quando outro áudio (voz) toca.

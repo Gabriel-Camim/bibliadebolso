@@ -96,6 +96,9 @@
     return () => { alive = false; cancelAnimationFrame(raf); removeEventListener("resize", resize); };
   }
 
+  // Pedido de som: só toca se a pessoa ligou os efeitos em "Sons e música" (sound.js escuta este evento).
+  const snd = name => window.dispatchEvent(new CustomEvent("biblia:sound", {detail: name}));
+
   function burst(x, y, n = 36, power = 1) {
     if (REDUCED || !confetti) return;
     const colors = ["#ffd34d", "#fff1b8", "#e9b949", "#7ccf9a", "#ffffff", "#f08a8a", "#8ec5ff"];
@@ -392,6 +395,7 @@
     root.querySelectorAll("[data-stop]").forEach(b => b.addEventListener("click", () => { if (started) present(Number(b.dataset.stop)); }));
     root.querySelector("[data-back]").addEventListener("click", () => present(index - 1));
     root.querySelector("[data-next]").addEventListener("click", forward);
+    root.querySelectorAll("[data-next],[data-stop]").forEach(b => { b.dataset.sfx = "none"; });    // o som de página toca em present()
     root.querySelector("[data-find]").addEventListener("click", findOnPage);
     root.querySelector("[data-start]").addEventListener("click", begin);
     root.querySelectorAll("[data-end]").forEach(b => b.addEventListener("click", () => finish()));
@@ -409,6 +413,7 @@
         if (chapter !== index) return;
         const line = root.querySelector(".tz-task"); if (line) { line.classList.add("ok"); line.classList.remove("pulse"); }
         demoBox.classList.add("done");
+        snd(chapter < 6 ? "chime" : "level");
         root.querySelector("[data-next]").classList.add("ready");
         lamb.classList.remove("hop"); void lamb.offsetWidth; lamb.classList.add("hop");
         toast(chapter < 6 ? "Luz acesa! Você concluiu esta etapa." : "Jornada completa!");
@@ -435,6 +440,9 @@
       demoBox.classList.remove("done"); demoBox.replaceChildren();
       const note = card.querySelector(".tz-note"); note.hidden = !chapter.note; note.textContent = chapter.note || "";
       chapter.mount(demoBox, makeCtx(index));
+      demoBox.querySelectorAll(".d-sw").forEach(el => { el.dataset.sfx = "mark"; });
+      demoBox.querySelectorAll(".d-fc").forEach(el => { el.dataset.sfx = "flip"; });
+      if (!first && direction) snd("page");
       if (done.has(index) && index < 6) { const t = root.querySelector(".tz-task"); if (t) { t.classList.add("ok"); t.classList.remove("pulse"); } }
       // guia
       const guide = root.querySelector(".tz-guide");

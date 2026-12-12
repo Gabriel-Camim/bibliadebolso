@@ -299,3 +299,27 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     wrap.appendChild(button);
   });
 })();
+
+// Sons e música: o painel e os efeitos (sound.js) só são baixados quando alguém abre o botão ou já deixou os sons ligados.
+(() => {
+  const buttons = [...document.querySelectorAll("[data-sound-open]")];
+  if (!buttons.length) return;
+  let loading = null;
+  const load = () => loading || (loading = new Promise((resolve, reject) => {
+    const script = Object.assign(document.createElement("script"), { src: buttons[0].dataset.src, async: true });
+    script.onload = () => window.BibliaSound ? resolve(window.BibliaSound) : reject(new Error("sound"));
+    script.onerror = () => { loading = null; reject(new Error("sound")); };
+    document.head.append(script);
+  }));
+  for (const button of buttons) {
+    button.hidden = false;
+    for (const type of ["pointerenter", "touchstart", "focus"]) button.addEventListener(type, () => { load().catch(() => {}); }, { once: true, passive: true });
+    button.addEventListener("click", () => {
+      const menu = button.closest("details"); if (menu) menu.removeAttribute("open");
+      load().then(sound => sound.toggle(button)).catch(() => { button.title = "Não consegui abrir os sons agora."; });
+    });
+  }
+  let saved = {};
+  try { saved = JSON.parse((document.documentElement.dataset.cookies === "preferences" ? localStorage : sessionStorage).getItem("biblia.som.v1") || "{}"); } catch {}
+  if (saved.sfx || saved.music) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
+})();

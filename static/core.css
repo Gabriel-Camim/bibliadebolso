@@ -278,6 +278,7 @@ button:not(:disabled):active,.button:active,a.explore-link:active{transform:scal
 .pw-toggle:hover {background:#8a6a2c1a}
 .pw-toggle:focus-visible {outline:2px solid var(--accent,#8a6a2c);outline-offset:1px}
 .pw-toggle[aria-pressed="true"] {color:#8a5a14}
+@media(max-width:30rem){.sound-launch{display:none}}
 
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
