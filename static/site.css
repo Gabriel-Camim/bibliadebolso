@@ -264,6 +264,8 @@ a,button,summary,label,select,input,[role="button"]{touch-action:manipulation;-w
 button:not(:disabled):active,.button:active,a.explore-link:active{transform:scale(.97);transition-duration:.06s}
 @media (prefers-reduced-motion:reduce){button:not(:disabled):active,.button:active,a.explore-link:active{transform:none}}
 
+.mobile-tour{display:block;width:100%;padding:.65rem .9rem;border:0;border-radius:.65rem;background:transparent;color:inherit;font:inherit;font-weight:550;text-align:left;cursor:pointer}
+.mobile-tour:hover{background:var(--surface-3)}
 .mobile-logout{margin:0;border-top:1px solid var(--line)}
 .mobile-logout button{width:100%;padding:.75rem 1rem;border:0;background:transparent;color:inherit;font:inherit;font-weight:600;text-align:left;cursor:pointer}
 .mobile-logout button:hover,.mobile-logout button:focus-visible{background:var(--surface-3)}

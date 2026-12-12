@@ -88,3 +88,9 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
   - Arquivos do site: 7 CSS + 3 JS viraram 3 pacotes (`core.css`, `night-all.css`, `core.js`), gerados por `assets_build.py` a partir dos arquivos de sempre (o app regrava sozinho se um fonte mudar; também dá para rodar `python assets_build.py`). Páginas pedem 7 a 19 arquivos em vez de 14 a 27.
   - Imagem das colinas em versão de 800 px para celular e miniaturas (de 193 KB para 82 KB) e pré-carregada no leitor.
   - Service worker com *navigation preload* e cache limpo a cada deploy.
+
+## Tutorial novo ("A jornada")
+- Tela cheia: abertura, 6 etapas em que a pessoa mexe de verdade (aproximar o chaveiro, ações do versículo, abrir o livro e grifar, cartão de memorização, estudo com a IA e conversa ao vivo, missões da jornada) e um final com confete e atalhos. O céu muda de hora a cada etapa, a ovelhinha anda pela trilha, e "Mostrar no site" acende um holofote no botão de verdade.
+- Carrega sob demanda: `tutorial.js` (pequeno, vai em todas as páginas) só baixa `tour.js` + `tour.css` quando alguém abre (ou chega perto do botão). Nada do tutorial altera dados; só `POST /tutorial/visto`.
+- No celular pequeno o botão "?" do topo some; o menu ganhou "Tutorial".
+- Teclado: setas, Esc. Respeita `prefers-reduced-motion`. Se mudar `tour.js/tour.css`, nada a regerar (só `core.*` e `night-all.css` são pacotes: `python assets_build.py`).

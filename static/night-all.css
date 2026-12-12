@@ -19,25 +19,6 @@
 :root[data-theme="night"] .social-option:hover:enabled,:root[data-theme="night"] .access-social a:hover{background:#262413}
 :root[data-theme="night"] .social-mark.google{color:#8ca9d3}
 /* tutorial */
-:root[data-theme="night"] .welcome-tour{color:#d7d6cc;background:#211e10 url(papel.png);border:1px solid #463a22}
-:root[data-theme="night"] .tour-head{border-bottom:1px solid #362f1e}
-:root[data-theme="night"] .tour-head > span{color:#ced2bf}
-:root[data-theme="night"] .tour-head > span svg{color:#d2ba91}
-:root[data-theme="night"] .tour-window{background:linear-gradient(180deg,#25201238 0%,#9b83442b 64%,#5a614071),url(colinas-galileia-800.webp) 48% 64% / auto 102%;border:1px solid #5c4e2c}
-:root[data-theme="night"] .tour-window::before{border:1px solid #302b17a6}
-:root[data-theme="night"] .tour-lesson .tour-phase,:root[data-theme="night"] .tour-example-reference{color:#dac19d}
-:root[data-theme="night"] #tour-copy{color:#c3c3b6}
-:root[data-theme="night"] .tour-example{border:1px solid #423a20;background:linear-gradient(135deg,#242011,#2b2715)}
-:root[data-theme="night"] .tour-example-reference{color:#c6c6ae}
-:root[data-theme="night"] .welcome-tour .tour-demo-button{border:1px solid #494a39;color:#c7d0be;background:#201d0f}
-:root[data-theme="night"] .tour-demo-button:hover{background:#272c16}
-:root[data-theme="night"] .tour-demo-button[aria-pressed=true]{background:#272f18}
-:root[data-theme="night"] .tour-find{color:#bec3ae}
-:root[data-theme="night"] .tour-booklet{background:repeating-linear-gradient(#3b331d 0 2px,#231f11 2px 4px)}
-:root[data-theme="night"] .tour-route button{border-bottom:3px solid #363020;color:#bbbcaf}
-:root[data-theme="night"] .tour-route button[data-past]{border-color:#584e31}
-:root[data-theme="night"] .tour-route button[aria-current=step]{color:#d6d1bb}
-:root[data-theme="night"] .tour-prev{border:1px solid #3e3c2b}
 :root[data-theme="night"] .tutorial-launch{border:1px solid #625136;background:#312a18;color:#e0d1b9}
 :root[data-theme="night"] .tutorial-launch:hover{background:#3c341d}
 /* bible_browser */

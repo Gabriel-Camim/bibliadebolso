@@ -85,3 +85,26 @@ class ReadingTutorial(TestCase):
         with other_device.session_transaction() as state:
             state["user_id"] = 2
         self.assertIn(b'aria-label="Rever tutorial"', other_device.get("/").data)
+
+
+class TourBundle(TestCase):
+    def setUp(self):
+        directory = self.enterContext(TemporaryDirectory())
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="teste-de-guia", DATABASE=Path(directory) / "t.sqlite3", APP_DATA_DIR=directory))
+        self.client = self.app.test_client()
+
+    def test_page_ships_only_an_empty_dialog_and_lazy_loads_the_tour(self):
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn('id="welcome-tour"', html)
+        self.assertIn("data-script=", html)
+        self.assertNotIn("tour.js\"></script>", html)               # o pacote só baixa quando abrem o tutorial
+        self.assertIn("data-replay-tutorial", html)
+        self.assertIn('class="mobile-tour"', html)                   # no celular pequeno o botão do topo some: o menu o substitui
+        for name in ("tour.js", "tour.css"):
+            self.assertEqual(self.client.get("/static/" + name).status_code, 200)
+
+    def test_every_chapter_has_a_demo_and_the_dialog_keeps_its_endpoints(self):
+        script = (Path(__file__).parent.parent / "static" / "tour.js").read_text(encoding="utf-8")
+        self.assertEqual(script.count("mount(demo, c)"), 7)
+        self.assertIn("window.BibliaTour", script)
+        self.assertIn('data-seen-url', self.client.get("/").get_data(as_text=True))
