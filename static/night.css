@@ -1,0 +1,246 @@
+/* Gerado por tools/make_night.py: tema Noite para os estilos de cada área. */
+/* accounts */
+:root[data-theme="night"] .account-card,:root[data-theme="night"] .account-table{border:1px solid #3d301e;background:#1f1a0f}
+:root[data-theme="night"] .account-switch,:root[data-theme="night"] .account-section{border-top:1px solid #3d301e}
+:root[data-theme="night"] .account-stats div{background:#2b2315;border:1px solid #3d301e}
+:root[data-theme="night"] .account-stats dt{color:#d0bfae}
+:root[data-theme="night"] .account-table td,:root[data-theme="night"] .account-table th{border-bottom:1px solid #3d301e}
+:root[data-theme="night"] .account-form input:not([type="checkbox"], [type="hidden"]),:root[data-theme="night"] .account-admin input[type="search"]{background:#1c180e;color:#e3d4c8}
+:root[data-theme="night"] .access-spread{border:1px solid #3e3623;background:#1e1a0e}
+:root[data-theme="night"] .access-art{background:#58472a url(colinas-galileia.webp) 65% 50% / cover}
+:root[data-theme="night"] .access-paper p{color:#bec2b6}
+:root[data-theme="night"] .access-paper .account-form small{color:#bcbaad}
+:root[data-theme="night"] .access-paper .account-form .account-error{color:#dbb0a0}
+:root[data-theme="night"] .account-form .account-error-box{background:#221810}
+:root[data-theme="night"] .access-divider{color:#bcbfad}
+:root[data-theme="night"] .access-divider::after,:root[data-theme="night"] .access-divider::before{border-top:1px solid #393323}
+:root[data-theme="night"] .social-option{border:1px solid #3e3c2c;background:#1c1a0e;color:#cdd4ca}
+:root[data-theme="night"] .social-option:hover:enabled,:root[data-theme="night"] .access-social a:hover{background:#262413}
+:root[data-theme="night"] .social-mark.google{color:#8ca9d3}
+/* tutorial */
+:root[data-theme="night"] .welcome-tour{color:#d7d6cc;background:#211e10 url(papel.png);border:1px solid #463a22}
+:root[data-theme="night"] .tour-head{border-bottom:1px solid #362f1e}
+:root[data-theme="night"] .tour-head > span{color:#ced2bf}
+:root[data-theme="night"] .tour-head > span svg{color:#d2ba91}
+:root[data-theme="night"] .tour-window{background:linear-gradient(180deg,#25201238 0%,#9b83442b 64%,#5a614071),url(colinas-galileia.webp) 48% 64% / auto 102%;border:1px solid #5c4e2c}
+:root[data-theme="night"] .tour-window::before{border:1px solid #302b17a6}
+:root[data-theme="night"] .tour-lesson .tour-phase,:root[data-theme="night"] .tour-example-reference{color:#dac19d}
+:root[data-theme="night"] #tour-copy{color:#c3c3b6}
+:root[data-theme="night"] .tour-example{border:1px solid #423a20;background:linear-gradient(135deg,#242011,#2b2715)}
+:root[data-theme="night"] .tour-example-reference{color:#c6c6ae}
+:root[data-theme="night"] .welcome-tour .tour-demo-button{border:1px solid #494a39;color:#c7d0be;background:#201d0f}
+:root[data-theme="night"] .tour-demo-button:hover{background:#272c16}
+:root[data-theme="night"] .tour-demo-button[aria-pressed=true]{background:#272f18}
+:root[data-theme="night"] .tour-find{color:#bec3ae}
+:root[data-theme="night"] .tour-booklet{background:repeating-linear-gradient(#3b331d 0 2px,#231f11 2px 4px)}
+:root[data-theme="night"] .tour-route button{border-bottom:3px solid #363020;color:#bbbcaf}
+:root[data-theme="night"] .tour-route button[data-past]{border-color:#584e31}
+:root[data-theme="night"] .tour-route button[aria-current=step]{color:#d6d1bb}
+:root[data-theme="night"] .tour-prev{border:1px solid #3e3c2b}
+:root[data-theme="night"] .tutorial-launch{border:1px solid #625136;background:#312a18;color:#e0d1b9}
+:root[data-theme="night"] .tutorial-launch:hover{background:#3c341d}
+/* bible_browser */
+:root[data-theme="night"] .scripture-titles h1{color:#dbd6ce}
+:root[data-theme="night"] .scripture-tools summary{border:1px solid #413a2a;background:#211c10;color:#d3cfc4}
+:root[data-theme="night"] .scripture-tools summary:hover,:root[data-theme="night"] .scripture-tools details[open] summary{background:#2e2717}
+:root[data-theme="night"] .scripture-popup{background:#1d190e;border:1px solid #483d2a}
+:root[data-theme="night"] .scripture-popup select{border:1px solid #423a2b;background:#1d190e}
+:root[data-theme="night"] .scripture-desk{background-image:radial-gradient(ellipse at 50% 41%, #5e6957 0%,#46584855 47%,#1d2c2677 100%),
+                    repeating-linear-gradient(116deg,#13131305 0 1px,transparent 1px 5px)}
+:root[data-theme="night"] .bookmark-shortcut:is(a),:root[data-theme="night"] .bookmark-shortcut button{border:1px solid #5d4f2d69}
+:root[data-theme="night"] .bookmark-shortcut button[data-saved] svg{fill:#544829;stroke:#39301b}
+:root[data-theme="night"] .volume-cover:focus-visible{outline:2px solid #544429}
+:root[data-theme="night"] .volume-page{background-color:#272113}
+:root[data-theme="night"] .volume-page.verso{background-image:linear-gradient(90deg,#4e453032,transparent 4%,#201a1025 76%,#4c3f2740 94%,#8d795665 99.4%,#594b37bb),url("papel.png")}
+:root[data-theme="night"] .volume-page.recto,:root[data-theme="night"] .volume-endpaper{background-image:linear-gradient(90deg,#806c50a8,#59492d59 2.1%,#352e1a17 7%,transparent 80%,#5e513728 100%),url("papel.png")}
+:root[data-theme="night"] .volume-sheets::after{background:linear-gradient(90deg,#63513b66,#29231454)}
+:root[data-theme="night"] .volume-running{border-bottom:1px solid #5f51364f;color:#cbbca5}
+:root[data-theme="night"] .volume-opening p{color:#c6b9a3}
+:root[data-theme="night"] .chapter-flourish{color:#ceb98f}
+:root[data-theme="night"] .scripture-verses sup{color:#cfba94}
+:root[data-theme="night"] .scripture-verses [data-select-passage]:hover{background:#61532f42}
+:root[data-theme="night"] .scripture-verses .bible-selected [data-select-passage]{background:#4f462680}
+:root[data-theme="night"] .initial-cap{color:#dbc3a0}
+:root[data-theme="night"] .verse-tools :is(a,button){color:#c6d0b9}
+:root[data-theme="night"] .verse-tools .verse-study{background:#322d18;border:1px solid #464a36}
+:root[data-theme="night"] .verse-tools .verse-annotate{background:#2c2515;color:#deceb0}
+:root[data-theme="night"] .verse-tools .verse-annotate:hover{background:#39301b}
+:root[data-theme="night"] .volume-folio{color:#cdbca0}
+:root[data-theme="night"] .volume-folio span::before,:root[data-theme="night"] .volume-folio span::after{background:#574a3466}
+:root[data-theme="night"] .volume-endpaper{background-color:#38311b;color:#c1b18d}
+:root[data-theme="night"] .leaf-turn{border:1px solid #403f2c75}
+:root[data-theme="night"] .book-guide{color:#bbb3a3}
+:root[data-theme="night"] .book-guide kbd{border:1px solid #3c3322}
+:root[data-theme="night"] .volume-cover[data-turn="next"] .recto::after,:root[data-theme="night"] .volume-cover[data-turn="previous"] .verso::after{background:linear-gradient(95deg,#4534182f,#2e28162b 43%,transparent 78%)}
+@media (max-width:760px){:root[data-theme="night"] .volume-page.leaf-current{background-image:linear-gradient(90deg,#8d744e44,#463b222e 3%,transparent 10%,#201a0f28 92%,#a189612e),url("papel.png")}}
+:root[data-theme="night"] .turning-sheet .page-facsimile{background:#272113 url(papel.png)}
+:root[data-theme="night"] .book-intro{background:linear-gradient(90deg,#17281e,#425342 3%,#28392c 5%,#51604a 6%,transparent 8%),
+    radial-gradient(ellipse at 73% 12%,#61715255,transparent 64%),
+    repeating-linear-gradient(104deg,#13131308 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(14deg,#0f271707 0 1px,#334936 1px 3px)}
+:root[data-theme="night"] .book-intro::before,:root[data-theme="night"] .book-intro::after{border:1px solid #5e502f99}
+:root[data-theme="night"] .book-intro::after{border-color:#5f512e4f}
+:root[data-theme="night"] .cover-cross{background:linear-gradient(90deg,#a88c58,#3e361e,#b29b63)}
+:root[data-theme="night"] .cover-cross::after{background:linear-gradient(#38311b,#ac925f)}
+:root[data-theme="night"] .cover-flourish::before,:root[data-theme="night"] .cover-flourish::after{background:#5c4e2c}
+/* bible_index */
+:root[data-theme="night"] .bible-index{color:#c8d1c3;border:1px solid #3d3423;background:#242011}
+:root[data-theme="night"] .index-title svg{color:#b4bea3}
+:root[data-theme="night"] .index-tabs{background:#2c281a}
+:root[data-theme="night"] .index-tabs button{color:#bebeb0}
+:root[data-theme="night"] .index-tabs button[aria-pressed=true]{background:#1d1a0e;color:#c3d3c1}
+:root[data-theme="night"] .tree-division{color:#c3ba9f}
+:root[data-theme="night"] .tree-book > summary svg{color:#aeb2a0}
+:root[data-theme="night"] .tree-book[open] > summary{color:#bdd1bc;background:#252b1a}
+:root[data-theme="night"] .bible-tree summary:hover{background:#2a291a}
+:root[data-theme="night"] .branch-caret{color:#babba2}
+:root[data-theme="night"] .tree-chapters{border-left:1px solid #383625}
+:root[data-theme="night"] .tree-chapter[open] > summary{color:#c0cab5}
+:root[data-theme="night"] .tree-passages{border-left:1px solid #383625}
+:root[data-theme="night"] .chapter-entry{color:#b9c2ae}
+:root[data-theme="night"] .verse-grid a{color:#c7c8b7}
+:root[data-theme="night"] .verse-grid a:hover{background:#2d2d1c}
+@media (max-width:960px){:root[data-theme="night"] .index-open{border:1px solid #413a2a;color:#d3cfc4;background:#211c10}}
+/* bible_jump */
+:root[data-theme="night"] .bible-jump label{color:#bbc3b8}
+:root[data-theme="night"] .bible-jump > div{border:1px solid #434334;background:#1d190e}
+:root[data-theme="night"] .bible-jump input{color:#c9d1c7}
+:root[data-theme="night"] .bible-jump small:not(:empty){color:#d8ac98}
+:root[data-theme="night"] .concordance-link{color:#bdcbb9}
+/* bible_notes */
+:root[data-theme="night"] .scripture-verses [data-note-book]::selection,:root[data-theme="night"] .scripture-verses [data-note-book] *::selection{background:#4c4124;color:#d9dad2}
+:root[data-theme="night"] .verse-tools [data-note-create],:root[data-theme="night"] .verse-tools [data-note-related]{color:#bfccbb}
+:root[data-theme="night"] .note-selection{border:1px solid #5d553b}
+:root[data-theme="night"] .note-collection{color:#c9d2c2}
+:root[data-theme="night"] .note-search{color:#b9bfb4}
+:root[data-theme="night"] .note-collection .note-search input{background:#1d1a0e}
+:root[data-theme="night"] .note-filter,:root[data-theme="night"] .note-retry{border:1px solid #434131;background:#272313;color:#c6d0bd}
+:root[data-theme="night"] .note-empty,:root[data-theme="night"] .note-guest p{color:#b7bcad}
+:root[data-theme="night"] .note-branch{border-left:1px solid #3a3828}
+:root[data-theme="night"] .note-chapter > summary{color:#afb6a8}
+:root[data-theme="night"] .note-total{color:#aeb5ac}
+:root[data-theme="night"] .note-row > a[aria-current=location]{background:#242a16}
+:root[data-theme="night"] [data-bookmark-count]{background:#2e3320;color:#becdba}
+:root[data-theme="night"] .verse-grid a[data-with-bookmarks][aria-current=location]::after{background:#40351f}
+:root[data-theme="night"] .tree-passages .chapter-marks{background:#302817;color:#d9bea7}
+:root[data-theme="night"] .note-row strong{color:#c6d1c0}
+:root[data-theme="night"] .note-row small{color:#b7b9ac}
+:root[data-theme="night"] .note-row button{color:#bac0ae}
+:root[data-theme="night"] .note-row button:hover{background:#2d2d1b}
+:root[data-theme="night"] .note-editor{border:1px solid #464333;color:#ced3c9;background:#211d10}
+:root[data-theme="night"] .note-editor-top > span{color:#ccbfa2}
+:root[data-theme="night"] .note-editor-top > button{background:#2a2614;color:#c0c7b6}
+:root[data-theme="night"] .note-reference{color:#b9c4ae}
+:root[data-theme="night"] .note-quote{border-left:3px solid #61512f;color:#c4bfb2}
+:root[data-theme="night"] .note-editor label:not(.note-swatch),:root[data-theme="night"] .note-colors legend{color:#c3cabe}
+:root[data-theme="night"] .note-editor :is(select,input[type=text],input[name=title],textarea){background:#1d190e;border:1px solid #3f3d2c;color:#cdd4ca}
+:root[data-theme="night"] .note-optional{color:#b0b1a4}
+:root[data-theme="night"] .note-swatch:has(input:checked){border-color:#525544;background:#292816}
+:root[data-theme="night"] .note-chip svg{color:#c4d1c3}
+:root[data-theme="night"] .note-personal{color:#b4b7ac}
+:root[data-theme="night"] .note-error{color:#d8a298}
+:root[data-theme="night"] .note-editor-actions,:root[data-theme="night"] .note-confirm{border-top:1px solid #373422}
+:root[data-theme="night"] .note-cancel{border:1px solid #3f3e2e;color:#bfc7b9}
+:root[data-theme="night"] .note-delete{color:#d3a194}
+/* bible_search */
+:root[data-theme="night"] .botanical-plate{background:#382f1b;color:#d2d8cf}
+:root[data-theme="night"] .botanical-plate::before{background:linear-gradient(transparent,#372d1a 94%)}
+:root[data-theme="night"] .word-input{background:#1e1b0e;color:#b8c8bd}
+:root[data-theme="night"] .word-input:focus-within{outline:3px solid #504127}
+:root[data-theme="night"] .word-book select{color:#c2d0c6}
+:root[data-theme="night"] .word-form .button{background:#473a22;border-color:#473a22;color:#c9d6cb}
+:root[data-theme="night"] .word-form .button:hover{background:#3b311d}
+:root[data-theme="night"] .direct-list span,:root[data-theme="night"] .word-result div a{color:#b7c6ae}
+:root[data-theme="night"] .word-result{border-top:1px solid #383829}
+:root[data-theme="night"] .word-result mark{background:#3e351e}
+@media (max-width:44rem){:root[data-theme="night"] .botanical-plate>span{background:linear-gradient(90deg,#362d1a 12%,transparent 76%)}}
+/* billing */
+:root[data-theme="night"] .billing-hero{border:1px solid #443721;background:#221c10;color:#e5d6c7}
+:root[data-theme="night"] .billing-back,:root[data-theme="night"] .billing-settings a{color:#dfc7ab}
+:root[data-theme="night"] .billing-fine,:root[data-theme="night"] .billing-status{color:#d0beab}
+:root[data-theme="night"] .offer-page .billing-hero{background:#231f11 url(papel.png)}
+:root[data-theme="night"] .offer-page .billing-back{color:#c0bdb0}
+:root[data-theme="night"] .example-land{background:#4e3f25 url(colinas-galileia.webp) center 55%/cover}
+:root[data-theme="night"] .example-chat{background:#211e10}
+:root[data-theme="night"] .example-chat .example-question{background:#242917}
+/* library */
+:root[data-theme="night"] .library-options{background:#2a2214}
+:root[data-theme="night"] .library-card{background:#1d190e}
+/* reading_plans */
+:root[data-theme="night"] .rp-intro h1,:root[data-theme="night"] .rp-detail-heading h1{color:#c4d9ce}
+:root[data-theme="night"] .rp-intro h1 em{color:#d6b794}
+:root[data-theme="night"] .rp-intro p,:root[data-theme="night"] .rp-detail-heading p{color:#b9beb5}
+:root[data-theme="night"] .rp-jacket{background-image:linear-gradient(90deg,#0005 0%,transparent 2%,#13131322 3.2%,#0004 4%,transparent 6%),
+    repeating-linear-gradient(102deg,transparent 0 2px,#13131311 3px,transparent 4px),linear-gradient(120deg,var(--light-cloth),var(--cloth) 70%)}
+:root[data-theme="night"] .rp-caption p{color:#bcc1b8}
+:root[data-theme="night"] .rp-card-meta{color:#bdcebf}
+:root[data-theme="night"] .rp-back{color:#b8c1ad}
+:root[data-theme="night"] .rp-contents{background:#282617;border:1px solid #363423}
+:root[data-theme="night"] .rp-contents h2{color:#c1d1c4}
+:root[data-theme="night"] .rp-contents p{color:#bdc7ba}
+:root[data-theme="night"] .rp-contents progress{background:#313423}
+:root[data-theme="night"] .rp-contents progress::-webkit-progress-bar{background:#313423}
+:root[data-theme="night"] .rp-contents li + li{border-top:1px solid #313125}
+:root[data-theme="night"] .rp-contents nav a{color:#c2cbc0}
+:root[data-theme="night"] .rp-contents nav a:hover{background:#282c1b}
+:root[data-theme="night"] .rp-paper{color:#dbd7cb;background:#1f1a0f url(papel.png);border:1px solid #3b3421}
+:root[data-theme="night"] .rp-running-head{border-bottom:1px solid #413926;color:#d0c0a6}
+:root[data-theme="night"] .rp-reference{color:#b7cebb}
+:root[data-theme="night"] .rp-scripture sup{color:#d2b795}
+:root[data-theme="night"] .rp-reflection{background:#282617;color:#c0d1c3}
+:root[data-theme="night"] .rp-mark p{color:#bbc4b8}
+:root[data-theme="night"] .rp-action-text,:root[data-theme="night"] .rp-next{color:#b8ceba}
+@media (max-width:42rem){:root[data-theme="night"] .rp-tick{background:#282617;color:#b7d1ba}}
+/* study */
+:root[data-theme="night"] .rail-emblem{border:1px solid #554c2980}
+:root[data-theme="night"] .new-thread{color:#c8d6cb;background:#362e1a;border:1px solid #302917}
+:root[data-theme="night"] .new-thread:hover{background:#2c2615}
+:root[data-theme="night"] .thread-row.thread-current{background:#2d2a1614;border-color:#443e2a40}
+:root[data-theme="night"] .thread-row:hover{background:#2622120c}
+:root[data-theme="night"] .thread-delete summary:hover{background:#13131322}
+:root[data-theme="night"] .thread-delete form{border:1px solid #524730;background:#211c10;color:#dfd5c7}
+:root[data-theme="night"] .thread-delete form button{border:1px solid #4a3e27}
+:root[data-theme="night"] .rail-history{border-top:1px solid #3c3b2338}
+:root[data-theme="night"] .chat-main{background:#1e1a0e}
+:root[data-theme="night"] .chat-bar{border-bottom:1px solid #332d1d;background:#1d190e}
+:root[data-theme="night"] .chat-guide-mark{border:1px solid #433820;background:radial-gradient(circle at 50% 28%,#2e2716,#483c23)}
+:root[data-theme="night"] .chat-name > span{color:#b4b7ab}
+:root[data-theme="night"] .bar-bible{color:#bfc4b6}
+:root[data-theme="night"] .passage-disclosure > summary{color:#cacab5}
+:root[data-theme="night"] .passage-disclosure > summary strong{color:#c6d1c0}
+:root[data-theme="night"] .chapter-card{background:#2a2514 url(papel.png);border:1px solid #41361f}
+:root[data-theme="night"] .chapter-edition{color:#d6c59f}
+:root[data-theme="night"] .chapter-copy h2{color:#d7d6c7}
+:root[data-theme="night"] .chapter-copy blockquote{color:#ccc6b7}
+:root[data-theme="night"] .chapter-copy a{color:#c3ceb7}
+:root[data-theme="night"] .chapter-scene{background:#453a21 url(colinas-galileia.webp) 65% center/cover}
+:root[data-theme="night"] .reader-bubble{background:#232818;border:1px solid #29301d}
+:root[data-theme="night"] .reader-bubble p{color:#c4d0c4}
+:root[data-theme="night"] .assistant-label{color:#c4d0c3}
+:root[data-theme="night"] .assistant-label small{color:#c6ba9f;border:1px solid #3b3421}
+:root[data-theme="night"] .chat-prose h3{color:#c6cfc2}
+:root[data-theme="night"] .chat-prose code{background:#2b2515}
+:root[data-theme="night"] .chat-sources summary{color:#bac5b1}
+:root[data-theme="night"] .chat-sources ul{border-left:2px solid #463d22;color:#c3c1b5}
+:root[data-theme="night"] .chat-sources li a{color:#beccb8}
+:root[data-theme="night"] .compose-dock{background:#1f1b0f;border-top:1px solid #302a1a}
+:root[data-theme="night"] .study-allowance{color:#c8c7b8}
+:root[data-theme="night"] .study-allowance strong{color:#dbd2bc}
+:root[data-theme="night"] .study-subscribe{border:1px solid #5b4c2c;background:#292314;color:#e1ceb1}
+:root[data-theme="night"] .chat-consent{color:#bfbab0}
+:root[data-theme="night"] .compose-box{border:1px solid #403d2b;background:#1d190e}
+:root[data-theme="night"] .compose-box textarea{color:#d3d3c9}
+:root[data-theme="night"] .compose-box textarea::placeholder{color:#adaea1}
+:root[data-theme="night"] .guide-disclosure{color:#b2b3a9}
+:root[data-theme="night"] .chat-error{color:#d8a599}
+:root[data-theme="night"] .chat-archive .thread-row{border-color:#3b3321;background:#201d0f}
+:root[data-theme="night"] .chat-archive .empty-threads{color:#bfbbb0}
+@media (max-width:800px){:root[data-theme="night"] .chat-hamburger:hover{background:#2a2514}}
+:root[data-theme="night"] .chat-prompts p{color:#b8bdae}
+:root[data-theme="night"] .chat-prompts button{border:1px solid #343223;background:#242211;color:#c0c9ba}
+:root[data-theme="night"] .chat-prompts button:hover{background:#262b16;border-color:#3c412d}
+:root[data-theme="night"] .quota-dialog{border:1px solid #524528;background:#221e10;color:#d1d4c8}
+:root[data-theme="night"] .quota-emblem{background:#272d19;color:#bbc8bb}
+
+:root[data-theme="night"] img:not([src*="personagens"]):not([src*="colinas"]) {filter:brightness(.92)}
+:root[data-theme="night"] .reading-heading .landscape {filter:brightness(.82) saturate(.9)}

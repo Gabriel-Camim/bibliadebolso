@@ -16,8 +16,8 @@
 {% set selected = request.args.get('metodo') if signup and request.endpoint != 'password_auth.signup' else none %}
 <section class="access-spread">
   <div class="access-art" aria-hidden="true">
-    <img src="{{ url_for('static',filename='personagens/jesus-le.png') }}" class="access-guide" alt="">
-    <img src="{{ url_for('static',filename='personagens/ovelha-passo-1.png') }}" class="access-lamb" alt="">
+    <img src="{{ url_for('static',filename='personagens/jesus-le.webp') }}" class="access-guide" alt="">
+    <img src="{{ url_for('static',filename='personagens/ovelha-passo-1.webp') }}" class="access-lamb" alt="">
   </div>
   <div class="access-paper">
     <h1>{{ 'Crie sua conta' if signup else 'Entre na sua conta' }}</h1>

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Meus pedidos · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop"><div class="page-head"><div><span class="tag">Loja</span><h1>Meus pedidos</h1></div></div>
+  <div class="card table-card"><table class="admin-table"><thead><tr><th>Pedido</th><th>Data</th><th>Status</th><th>Total</th></tr></thead><tbody>
+  {% for o in orders %}<tr><td><a href="{{ url_for('shop.order', order_id=o.id) }}">#{{ o.number }}</a></td><td>{{ o.created|billing_time }}</td><td>{{ labels[o.status] }}</td><td>{{ o.total|brl }}</td></tr>
+  {% else %}<tr><td colspan="4" class="muted">Você ainda não fez pedidos. <a href="{{ url_for('shop.home') }}">Ver a loja</a></td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

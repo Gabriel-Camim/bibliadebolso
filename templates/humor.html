@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Como você está · ' ~ mood[1] if mood else 'Como você está hoje?' }} · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Palavra para o momento</span><h1>Como você está hoje?</h1>
+  <p>Não existe sentimento errado. Escolha o que mais se parece com agora.</p></div></div>
+<div class="mood-grid" role="list">{% for m in moods %}<a role="listitem" class="mood-chip" href="{{ url_for('journey.mood', slug=m[0]) }}" {% if mood and mood[0]==m[0] %}aria-current="page"{% endif %}><span aria-hidden="true">{{ m[2] }}</span>{{ m[1] }}</a>{% endfor %}</div>
+{% if mood %}
+<section class="card mood-hero" style="margin-top:1.4rem" aria-live="polite">
+  <span class="tag"><span aria-hidden="true">{{ mood[2] }}</span> {{ mood[1] }}</span>
+  <h2>{{ mood[3] }}</h2>
+  <p>{{ mood[4] }}</p>
+  <div class="step">{{ icon('compass',20) }}<div><strong>Um passo pequeno</strong>{{ mood[5] }}</div></div>
+</section>
+<div class="verse-list">
+  {% for v in verses %}
+  <article class="card verse-card">
+    <blockquote id="mv-{{ v.id }}">{{ v.text }}</blockquote><cite id="mr-{{ v.id }}">{{ v.reference }}</cite>
+    <div class="btn-row">
+      <button class="button secondary small" type="button" data-speak="#mv-{{ v.id }}, #mr-{{ v.id }}" data-speak-token="{{ speak_token(v.text ~ '. ' ~ v.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',16) }} Ouvir</button>
+      {% if g.user %}<form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ v.id }}"><input type="hidden" name="next" value="{{ url_for('journey.mood', slug=mood[0]) }}"><button class="button secondary small" type="submit">{{ icon('layers',16) }} Memorizar</button></form>{% endif %}
+      <a class="button secondary small" href="{{ url_for('study.start', verse_id=v.id) }}">{{ icon('spark',16) }} Estudar</a>
+      <a class="link-quiet" href="{{ url_for('bible.locate', verse_id=v.id) }}">Ler no capítulo</a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

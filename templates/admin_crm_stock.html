@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, tile %}
+{% block title %}Estoque · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Estoque e produção</h1><p>O estoque cai sozinho quando um pedido é pago e volta quando é reembolsado. Aqui você lança o que produziu, perdeu ou deu de brinde.</p></div></div>
+  {{ nav('crm') }}
+  <article class="card"><div class="scroll"><table><thead><tr><th>Produto</th><th class="n">No estoque</th><th class="n">Já vendido, a enviar</th><th class="n">Custo unit.</th><th class="n">Valor em estoque</th></tr></thead><tbody>
+    {% for p in products if p.kind == 'varejo' or not p.base_slug %}<tr><td>{{ p.name }}<br><small class="muted">{{ p.sku or p.slug }}</small></td>
+      <td class="n">{{ p.stock }}{% if p.stock <= low %} <span class="pill warn">baixo</span>{% endif %}</td><td class="n">{{ committed.get(p.slug, 0) }}</td>
+      <td class="n">{{ money(p.cost_cents) if p.cost_cents else '—' }}</td><td class="n">{{ money(p.stock * p.cost_cents) }}</td></tr>{% endfor %}</tbody></table></div>
+    <p class="note">Lotes que tiram do estoque de outro produto não aparecem aqui: o saldo é o do produto-base.</p></article>
+  <article class="card"><h2>Lançar movimentação</h2>
+    <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Produto<select name="slug">{% for p in products if p.kind == 'varejo' or not p.base_slug %}<option value="{{ p.slug }}">{{ p.name }}</option>{% endfor %}</select></label>
+      <label>Motivo<select name="reason">{% for k, v in reasons.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+      <label>Quantidade<input name="qty" type="number" min="1" required style="width:6rem"></label>
+      <label>Sinal (só ajuste)<select name="sign"><option value="+">+ soma</option><option value="-">− subtrai</option></select></label>
+      <label>Custo unitário (R$, produção)<input name="unit_cost" inputmode="decimal" style="width:7rem"></label>
+      <label>Observação<input name="note" maxlength="200"></label>
+      <button class="button">Registrar</button></form></article>
+  <article class="card"><h2>Últimas movimentações</h2>
+    <div class="scroll"><table><thead><tr><th>Quando</th><th>Produto</th><th>Motivo</th><th class="n">Qtd.</th><th>Obs.</th></tr></thead><tbody>
+      {% for m in moves %}<tr><td>{{ when(m.created) }}</td><td>{{ m.slug }}</td><td>{{ reasons.get(m.reason, m.reason) }}</td><td class="n">{{ '%+d'|format(m.delta) }}</td><td>{{ m.note }}</td></tr>{% else %}<tr><td colspan="5" class="muted">Sem movimentações.</td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endblock %}

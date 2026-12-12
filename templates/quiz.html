@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Quiz do dia · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="quiz-shell">
+  <div class="page-head"><div><span class="tag">{{ icon('target',14) }} {{ today.strftime('%d/%m') }}</span><h1>Quiz do dia</h1><p>Cinco perguntas, as mesmas para todo mundo hoje.</p></div></div>
+  {% if result %}
+  <section class="card" style="text-align:center">
+    <p class="tag">Você já fez o quiz de hoje</p>
+    <p class="result-score">{{ result.score }}/5</p>
+    <p class="result-grid" aria-label="{{ result.score }} de 5 acertos">{{ result.grid }}</p>
+    <p class="muted">Você ganhou {{ result.xp }} pontos. As perguntas mudam amanhã.</p>
+    <div class="btn-row" style="justify-content:center"><button class="button" type="button" data-share-text="Quiz do dia · bibliadebolso.com&#10;{{ today.strftime('%d/%m') }} · {{ result.score }}/5&#10;{{ result.grid }}">{{ icon('share',17) }} Compartilhar resultado</button>
+    <a class="button secondary" href="{{ url_for('journey.memorize') }}">Memorizar agora</a></div>
+  </section>
+  {% else %}
+  <section class="card" id="quiz-root" data-url="{{ url_for('journey.quiz_answer') }}">
+    <script type="application/json" id="quiz-data">{{ questions|tojson }}</script>
+    <div class="progress-dots" id="quiz-dots"></div>
+    <div id="quiz-stage" aria-live="polite"></div>
+    {% if not g.user %}<p class="muted" style="margin-top:1.2rem">Sem conta, o quiz funciona, mas os pontos e a sequência não ficam guardados.</p>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

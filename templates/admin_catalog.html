@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Catálogo · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Catálogo da loja</h1>
+    <p>Anúncios de <strong>varejo</strong> (uma unidade, com combo 2 e 3 unidades) e de <strong>lote</strong> (pacotes com preço por faixa de quantidade). Configure preço, estoque, custo, desconto e frete de cada um.</p></div></div>
+  {{ nav('catalog') }}
+  <article class="card"><h2>Regras gerais</h2>
+    <p class="note">Combo no varejo: {{ bundle2 }}% com 2 unidades e {{ bundle3 }}% com 3 ou mais. Frete grátis a partir de {{ money(free_at) }} (vale para todos). Valores por estado, retirada, PIX e prazos em <a href="{{ url_for('shop.admin_config') }}">Configuração da loja</a>.</p></article>
+  <article class="card table-card"><div class="scroll"><table><thead><tr><th>Anúncio</th><th>Tipo</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Margem</th><th>Faixas</th><th>Frete</th><th class="n">Estoque</th><th></th></tr></thead><tbody>
+    {% for p in products %}<tr>
+      <td><strong>{{ p.name }}</strong>{% if not p.active %} <span class="pill">rascunho</span>{% endif %}<br><small class="muted">{{ p.sku or p.slug }}{% if p.kind == 'lote' %} · {{ p.pack_qty }} un. por item · mín. {{ p.min_qty }}{% endif %}</small></td>
+      <td><span class="pill {{ 'gold' if p.kind == 'lote' else '' }}">{{ 'Lote' if p.kind == 'lote' else 'Varejo' }}</span></td>
+      <td class="n">{{ money(p.price_cents) }}</td><td class="n">{{ money(p.cost_cents) if p.cost_cents else '—' }}</td>
+      <td class="n">{% if p.cost_cents %}{{ money(p.margin) }} <small class="muted">({{ (100 * p.margin / p.price_cents)|round|int if p.price_cents else 0 }}%)</small>{% else %}—{% endif %}</td>
+      <td>{% for q, pr in p.tier_list %}<small>{{ q }}+: {{ money(pr) }}</small><br>{% else %}<small class="muted">—</small>{% endfor %}</td>
+      <td>{{ {'tabela':'por estado','fixo':'fixo ' ~ money(p.ship_flat_cents) ~ '/item','gratis':'grátis'}[p.ship_mode] }}</td>
+      <td class="n">{{ p.available }}{% if p.available <= low %} <span class="pill warn">baixo</span>{% endif %}</td>
+      <td><a class="button secondary small" href="{{ url_for('shop.admin_product', product_id=p.id) }}">Editar</a></td></tr>
+    {% endfor %}</tbody></table></div></article>
+  <article class="card"><h2>Novo anúncio</h2>
+    <form method="post" action="{{ url_for('shop.admin_product_new') }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome<input name="name" required maxlength="120" placeholder="Lote com 10 Bíblias NFC"></label>
+      <label>Tipo<select name="kind"><option value="lote">Lote (várias unidades)</option><option value="varejo">Varejo (unidade)</option></select></label>
+      <button class="button">Criar rascunho</button></form>
+    <p class="note">O anúncio nasce oculto, com preço, imagens e estoque do produto principal como ponto de partida.</p></article>
+</section>
+{% endblock %}

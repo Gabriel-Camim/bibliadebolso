@@ -89,8 +89,8 @@ class BillingWebhookTest(unittest.TestCase):
         # O mesmo formulário atende o dono no painel real. Na suíte de cobrança
         # basta registrar o destino do redirect, sem trocar a sessão Google.
         app = self.client.application
-        app.add_url_rule("/admin", endpoint="accounts.admin_home", view_func=lambda: "")
-        route = "/admin/contas/1/licenca"
+        app.add_url_rule("/ademir", endpoint="accounts.admin_home", view_func=lambda: "")
+        route = "/ademir/contas/1/licenca"
         grant = {"action":"conceder", "offer_mode":"test"}
         self.assertEqual(self.client.post(route, data=grant).status_code, 303)
         with app.app_context():
@@ -100,7 +100,7 @@ class BillingWebhookTest(unittest.TestCase):
             self.assertIsNone(billing.admin_license_status(self.db, [{"id":1}])[1]["last_day"])
         self.assertEqual(self.client.post(route, data={**grant, "until":"2090-03-12"}).status_code, 303)
         self.assertEqual(self.client.post(route, data={**grant, "until":"2000-01-02"}).status_code, 400)
-        self.assertEqual(self.client.post("/admin/contas/99/licenca", data=grant).status_code, 404)
+        self.assertEqual(self.client.post("/ademir/contas/99/licenca", data=grant).status_code, 404)
         with app.app_context():
             self.assertEqual(billing.admin_license_status(self.db, [{"id":1}])[1]["last_day"].isoformat(), "2090-03-12")
         # Se a instalação mudar de teste para produção, a licença de teste não
@@ -191,7 +191,7 @@ class BillingWebhookTest(unittest.TestCase):
     def test_sandbox_publication_never_opens_live_offer(self):
         form = {"title":"Plano de teste","description":"Estudo em ambiente de testes.",
                 "price":"29,90","revision":"1","published":"on","offer_mode":"test"}
-        self.assertEqual(self.client.post("/admin/checkout",data=form).status_code,302)
+        self.assertEqual(self.client.post("/ademir/checkout",data=form).status_code,302)
         self.assertEqual(billing.get_offer(self.db)["price_cents"],2990)
         self.assertTrue(billing.get_offer(self.db)["published"])
         with patch("billing._live_mode",return_value=True):
@@ -199,9 +199,9 @@ class BillingWebhookTest(unittest.TestCase):
             self.assertEqual(billing.get_offer(self.db)["price_cents"],0)
             # Uma aba de administração de teste, ainda aberta após a troca de
             # ambiente, não publica sua oferta no ambiente real simulado.
-            self.client.post("/admin/checkout",data=form)
+            self.client.post("/ademir/checkout",data=form)
             self.assertFalse(billing.get_offer(self.db)["published"])
-            self.client.post("/admin/checkout",data=dict(form,offer_mode="live",price="12,00"))
+            self.client.post("/ademir/checkout",data=dict(form,offer_mode="live",price="12,00"))
             self.assertEqual(billing.get_offer(self.db)["price_cents"],1200)
             with patch("billing._stripe") as gateway:
                 self.client.post("/checkout",data={"offer_mode":"test","revision":"2"})

@@ -1,0 +1,48 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Plano e uso</h1><p>Seu plano inclui um saldo de créditos por período. Os créditos medem o custo real da IA que você usa.</p></header>
+{% if ready and not live %}<p class="pn-note"><strong>Ambiente de teste.</strong> Os pagamentos são simulados.</p>{% endif %}
+
+{% if info %}
+<article class="pn-card">
+  <h2>Plano {{ info.name }}</h2>
+  {% if info.unlimited %}
+    <p>Conta do proprietário: uso sem limite.</p>
+  {% else %}
+  <p class="pn-big">{{ info.left|creditos }} <small>de {{ info.allowance|creditos }} créditos restantes</small></p>
+  <div class="pn-meter" role="img" aria-label="{{ info.pct }}% do saldo usado"><i style="width:{{ info.pct }}%"{% if info.pct >= 90 %} class="hot"{% endif %}></i></div>
+  <p class="pn-small">Usado {{ info.pct }}% · período de {{ info.start|dia }} a {{ info.end|dia }}. {% if info.source == 'assinatura' %}O saldo volta inteiro quando a assinatura renova.{% else %}O saldo volta no início do próximo mês.{% endif %}</p>
+  {% if eq %}<p class="pn-small">Com o saldo cheio, isso rende em média cerca de <strong>{{ eq.questions|creditos }} perguntas</strong>, ou <strong>{{ eq.live_minutes }} minutos</strong> de conversa ao vivo, ou <strong>{{ eq.reads|creditos }} respostas lidas em voz</strong>. É uma estimativa: cada uso consome conforme seu tamanho.</p>{% endif %}
+  {% if info.exhausted %}<p class="pn-note warn" role="status">Seu saldo acabou. O guia de estudos fica pausado até a renovação{% if higher %}, ou até você subir de plano{% endif %}. A leitura da Bíblia continua livre.</p>
+  {% elif info.pct >= 80 %}<p class="pn-note">Seu saldo está acabando.</p>{% endif %}
+  {% endif %}
+  {% if order and info.source == 'assinatura' %}
+  <form method="post" action="{{ url_for('billing.portal') }}" class="pn-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="order" value="{{ order.id }}">
+    <button class="button secondary small">Cartão, recibos e cancelamento</button></form>{% endif %}
+</article>
+
+{% if higher %}
+<article class="pn-card">
+  <h2>Subir de plano</h2>
+  <p class="pn-small">O novo plano vale na hora e o saldo aumenta. A Stripe cobra só a diferença proporcional aos dias que faltam neste período.</p>
+  <div class="pn-tiers">{% for p in higher %}
+    <form method="post" action="{{ url_for('plans.upgrade') }}" class="pn-tier">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="plan" value="{{ p.code }}"><input type="hidden" name="revision" value="{{ p.revision }}">
+      <h3>{{ p.name }}</h3><p class="pn-big">{{ p.price_cents|brl }}<small>/mês</small></p>
+      <p class="pn-small">{{ p.credits|creditos }} créditos · ≈ {{ eq_for(p.credits).questions|creditos }} perguntas ou {{ eq_for(p.credits).live_minutes }} min ao vivo</p>
+      {% if p.description %}<p class="pn-small">{{ p.description }}</p>{% endif %}
+      <button class="button primary" type="submit"{% if info.source != 'assinatura' %} disabled{% endif %}>Mudar para {{ p.name }}</button>
+    </form>{% endfor %}</div>
+  <p class="pn-small">Para reduzir o plano ou cancelar, use o portal de cobrança acima; a mudança vale na próxima renovação.</p>
+</article>
+{% endif %}
+
+{% else %}
+<article class="pn-card">
+  <h2>Plano gratuito</h2>
+  <p>A leitura da Bíblia, favoritos e anotações são gratuitos. Você tem {{ free_left }} de {{ free_limit }} perguntas gratuitas ao guia neste mês.</p>
+  <p class="pn-small">Com o estudo guiado você ganha um saldo mensal de créditos para perguntas, conversa ao vivo e leitura em voz.</p>
+  <a class="button primary" href="{{ url_for('billing.offer') }}">Ver planos</a>
+</article>
+{% endif %}
+{% endblock %}

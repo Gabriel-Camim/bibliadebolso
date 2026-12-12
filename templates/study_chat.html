@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% from 'study_parts.html' import glyph, row, sources, assistant_label with context %}
 {% block title %}{{ verse.reference }} · Estudo guiado · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='study.css') }}">{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='study.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='study_voice.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='realtime.css') }}">{% endblock %}
 {% block content %}
 <article class="chat-desk" data-chat-workspace data-current="{{ chat.id if chat else '' }}"
          data-fresh="{{ url_for('study.start', verse_id=verse.id) }}" data-history="{{ url_for('study.history') }}"
@@ -24,7 +24,7 @@
   <section class="chat-main" aria-label="Conversa com o guia">
     <header class="chat-bar">
       <button class="chat-hamburger" type="button" aria-label="Abrir conversas" aria-controls="chat-rail" aria-expanded="false">{{ glyph('menu',21) }}</button>
-      <div class="chat-guide-mark" aria-hidden="true"><img id="guide-face" src="/static/personagens/jesus-acolhe.png" alt=""></div>
+      <div class="chat-guide-mark" aria-hidden="true"><img id="guide-face" src="/static/personagens/jesus-acolhe.webp" alt=""></div>
       <div class="chat-name"><h1>Guia de estudos</h1><span>Assistente de IA</span></div>
       <a class="bar-bible" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ glyph('passage',17) }} <span>Abrir Bíblia</span></a>
       <noscript><a href="{{ url_for('study.history') }}">Conversas</a></noscript>
@@ -35,9 +35,9 @@
         <summary>{{ glyph('passage',16) }} Passagem em estudo <strong>{{ verse.reference }}</strong><span aria-hidden="true">⌄</span></summary>
         <section class="chapter-card" aria-label="Passagem em estudo">
           <div class="chapter-scene" aria-hidden="true">
-            <img class="study-cloud" src="/static/personagens/nuvem-creme.png" alt="">
-            <img class="study-shepherd" src="/static/personagens/jesus-le.png" alt="">
-            <img class="study-lamb" src="/static/personagens/ovelha-passo-1.png" alt="">
+            <img class="study-cloud" src="/static/personagens/nuvem-creme.webp" alt="">
+            <img class="study-shepherd" src="/static/personagens/jesus-le.webp" alt="">
+            <img class="study-lamb" src="/static/personagens/ovelha-passo-1.webp" alt="">
           </div>
           <div class="chapter-copy">
             <p class="chapter-edition">{{ glyph('passage',15) }} Passagem em estudo</p>
@@ -64,7 +64,26 @@
       </div>
     </div>
     <div class="compose-dock">
+    {% if active and live_available() %}
+    <section class="live-card" data-live aria-label="Conversa ao vivo" data-verse="{{ verse.id }}"
+             data-start="{{ url_for('realtime.start') }}" data-finish="{{ url_for('realtime.finish') }}" data-search="{{ url_for('realtime.search') }}" data-token="{{ csrf_token() }}">
+      <div class="live-head">
+        <div><strong>Conversa ao vivo</strong><small>Fale e interrompa quando quiser, como numa ligação.</small></div>
+        <div><span class="live-timer" data-live-timer aria-hidden="true"></span> <button class="button secondary small" type="button" data-live-toggle aria-pressed="false">Começar a conversar</button></div>
+      </div>
+      {% if not consented %}<label class="live-consent"><input type="checkbox" data-live-consent><span>Autorizo enviar minha voz e o contexto à OpenAI para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade">Privacidade</a></span></label>{% endif %}
+      <p class="live-status" role="status" data-live-status></p>
+      <ol class="live-log" data-live-log aria-live="polite"></ol>
+    </section>
+    {% endif %}
       {% if not g.user.disabled %}
+      {% if wallet and not wallet.unlimited %}
+      <div class="study-allowance study-wallet{% if wallet.exhausted %} is-empty{% endif %}" role="status">
+        <span>{% if wallet.exhausted %}Seu saldo de créditos do plano {{ wallet.name }} acabou. O guia volta na renovação ({{ wallet.end|dia }}).{% else %}Saldo do plano {{ wallet.name }}: <strong>{{ wallet.left|creditos }}</strong> de {{ wallet.allowance|creditos }} créditos.{% endif %}
+          {% if wallet.exhausted or wallet.pct >= 80 %}<a href="{{ url_for('plans.account_plan') }}">{{ 'Subir de plano' if wallet.source == 'assinatura' else 'Ver plano' }}</a>{% endif %}</span>
+        <i class="wallet-bar" aria-hidden="true"><b style="width:{{ wallet.pct }}%"></b></i>
+      </div>
+      {% endif %}
       <div class="study-allowance" data-free-allowance {% if remaining is none %}hidden{% endif %}>
         <span role="status"><strong data-remaining>{{ remaining if remaining is not none else '' }}</strong> de {{ free_limit }} perguntas grátis disponíveis neste mês.<small data-renewal {% if remaining != 0 %}hidden{% endif %}> A franquia renova no dia 1º.</small></span>
         <a class="study-subscribe ai-attention" href="{{ url_for('billing.offer', verse_id=verse.id) }}">Assinar o plano de IA {{ glyph('external',13) }}</a>
@@ -76,7 +95,7 @@
         <input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="chat_id" value="{{ chat.id if chat else '' }}">
         {% if not consented %}
         <label class="chat-consent"><input type="checkbox" name="consent" required>
-          <span>Autorizo salvar a conversa e enviar minhas perguntas, o contexto e as passagens à OpenAI. As mensagens podem revelar convicções religiosas. Posso revogar o aceite e apagar o histórico. <a href="/privacidade">Privacidade</a></span>
+          <span>Autorizo salvar a conversa e enviar minhas perguntas (inclusive as faladas, em áudio, que não ficam guardadas por nós), o contexto e as passagens à OpenAI. As mensagens podem revelar convicções religiosas. Posso revogar o aceite e apagar o histórico. <a href="/privacidade">Privacidade</a></span>
         </label>
         {% endif %}
         <p class="chat-error" id="chat-error" role="alert" {% if not error %}hidden{% endif %}>{{ error or '' }}</p>
@@ -114,4 +133,4 @@
 </dialog>
 {% endif %}
 {% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='study.js') }}"></script>{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='study.js') }}"></script><script defer src="{{ url_for('static', filename='study_voice.js') }}"></script><script defer src="{{ url_for('static', filename='realtime.js') }}"></script>{% endblock %}

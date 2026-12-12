@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Leads · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Leads de atacado</h1><p>Pedidos de orçamento feitos em /loja/atacado e contatos que você cadastra. Mova pelo funil, registre o valor negociado e o próximo passo.</p></div></div>
+  {{ nav('crm') }}
+  <div class="period" role="group" aria-label="Etapa"><a href="{{ url_for('crm.leads') }}"{% if not current %} aria-current="true"{% endif %}>Todos</a>
+    {% for key, label in stages %}<a href="?etapa={{ key }}"{% if current == key %} aria-current="true"{% endif %}>{{ label }} ({{ counts.get(key, 0) }})</a>{% endfor %}</div>
+  <details class="card"><summary><strong>Cadastrar contato</strong></summary>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="novo">
+      <div class="formgrid"><label>Nome<input name="name" required maxlength="120"></label><label>E-mail<input name="email" type="email" maxlength="160"></label><label>Telefone<input name="phone" maxlength="30"></label>
+        <label>Empresa ou igreja<input name="company" maxlength="120"></label><label>Quantidade<input name="qty" type="number" min="0"></label><label>Valor estimado (R$)<input name="value" inputmode="decimal"></label>
+        <label>Origem<select name="source"><option>manual</option><option>whatsapp</option><option>instagram</option><option>indicacao</option><option>evento</option></select></label></div>
+      <label>Observação<textarea name="message" maxlength="800"></textarea></label><button class="button small">Adicionar</button></form></details>
+  {% for l in leads %}
+  <article class="card"><h2>{{ l.name }}{% if l.company %} · {{ l.company }}{% endif %} <span class="pill gold">{{ l.qty }} un.</span></h2>
+    <p class="note">{{ l.email }}{% if l.phone %} · {{ l.phone }}{% endif %} · origem {{ l.source }} · entrou em {{ when(l.created) }}</p>
+    {% if l.message %}<p>{{ l.message }}</p>{% endif %}
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="atualizar"><input type="hidden" name="id" value="{{ l.id }}">
+      <div class="formgrid"><label>Etapa<select name="stage">{% for key, label in stages %}<option value="{{ key }}" {{ 'selected' if key == l.stage }}>{{ label }}</option>{% endfor %}</select></label>
+        <label>Valor (R$)<input name="value" inputmode="decimal" value="{{ '%.2f'|format(l.value_cents/100) if l.value_cents else '' }}"></label>
+        <label>Próxima ação<input name="next_action" value="{{ l.next_action }}" maxlength="160"></label><label>Quando<input type="date" name="next_day" value="{{ l.next_day }}"></label></div>
+      <label>Anotar contato<input name="note" maxlength="600" placeholder="Falei por WhatsApp, quer 60 unidades..."></label><button class="button secondary small">Salvar</button></form>
+    {% for n in notes.get(l.id, []) %}<p class="note"><strong>{{ n.created|quando }}</strong> · {{ n.body }}</p>{% endfor %}
+  </article>
+  {% else %}<article class="card"><p class="muted">Nenhum lead nesta etapa.</p></article>{% endfor %}
+</section>
+{% endblock %}

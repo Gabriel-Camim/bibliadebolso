@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, tile %}
+{% block title %}{{ c.name }} · campanha{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Campanha</span><h1>{{ c.name }}</h1>
+    <p>{{ c.platform }}{% if c.affiliate_code %} · link {{ base }}/r/{{ c.affiliate_code }}{% endif %}{% if c.utm %} · UTM {{ c.utm }}{% endif %}</p></div>
+    <a class="button secondary" href="{{ url_for('crm.campaigns') }}">Campanhas</a></div>
+  {{ nav('campaigns') }}
+  <dl class="tiles">
+    {{ tile('Investido', money(r.spend), 'divulgação ' ~ money(c.cost_cents) ~ ' · brindes ' ~ money(c.gift_cost_cents) ~ ' · comissões ' ~ money(r.commission)) }}
+    {{ tile('Receita', money(r.total_revenue), 'assinaturas ' ~ money(r.revenue) ~ ' · loja ' ~ money(r.shop_revenue)) }}
+    {{ tile('Lucro / ROI', money(r.profit) ~ ' / ' ~ (((r.roi * 100)|round|int ~ '%') if r.roi is not none else '—'), 'receita menos tudo o que foi investido') }}
+    {{ tile('Custo por cliente (CPA)', money(r.cpa|round|int) if r.cpa is not none else '—', r.customers ~ ' clientes: ' ~ r.subscribers ~ ' assinantes + ' ~ r.shop_orders ~ ' compras na loja') }}
+    {{ tile('Cadastros pelo link', r.signups, (r.clicks ~ ' cliques no link do afiliado') if r.clicks else 'defina o início para filtrar por data') }}
+    {{ tile('Assinaturas ativas agora', r.active_subs, r.subscribers ~ ' já pagaram alguma fatura') }}
+    {{ tile('Custo por mil (CPM)', money(r.cpm|round|int) if r.cpm is not none else '—', 'divulgação ÷ alcance × 1000') }}
+    {{ tile('Engajamento', ((r.engagement * 100)|round(2) ~ '%') if r.engagement is not none else '—', 'curtidas, comentários, compart. e salvamentos ÷ alcance') }}
+    {% if c.utm %}{{ tile('Visitantes pela UTM', r.utm_visitors, r.utm_signups ~ ' cadastros') }}{% endif %}
+  </dl>
+  <article class="card"><h2>Dados da campanha</h2>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="formgrid">
+        <label>Nome<input name="name" value="{{ c.name }}" maxlength="120"></label>
+        <label>Status<select name="status">{% for s in ['ativa','pausada','encerrada'] %}<option {{ 'selected' if c.status == s }}>{{ s }}</option>{% endfor %}</select></label>
+        <label>Plataforma<input name="platform" value="{{ c.platform }}" maxlength="30"></label>
+        <label>Início<input type="date" name="start_day" value="{{ c.start_day }}"></label><label>Fim<input type="date" name="end_day" value="{{ c.end_day }}"></label>
+        <label>Tag UTM<input name="utm" value="{{ c.utm }}" maxlength="60"></label>
+        <label>Valor pago pela divulgação (R$)<input name="cost" inputmode="decimal" value="{{ '%.2f'|format(c.cost_cents/100) }}"></label>
+        <label>Brindes e amostras (R$)<input name="gift_cost" inputmode="decimal" value="{{ '%.2f'|format(c.gift_cost_cents/100) }}"></label>
+        <label>Seguidores<input name="followers" type="number" min="0" value="{{ c.followers }}"></label>
+        <label>Alcance<input name="reach" type="number" min="0" value="{{ c.reach }}"></label>
+        <label>Impressões<input name="impressions" type="number" min="0" value="{{ c.impressions }}"></label>
+        <label>Visitas ao perfil<input name="profile_visits" type="number" min="0" value="{{ c.profile_visits }}"></label>
+        <label>Cliques informados<input name="reported_clicks" type="number" min="0" value="{{ c.reported_clicks }}"></label>
+        <label>Posts<input name="posts" type="number" min="0" value="{{ c.posts }}"></label>
+        <label>Reels<input name="reels" type="number" min="0" value="{{ c.reels }}"></label>
+        <label>Stories<input name="stories" type="number" min="0" value="{{ c.stories }}"></label>
+        <label>Lives<input name="lives" type="number" min="0" value="{{ c.lives }}"></label>
+        <label>Curtidas<input name="likes" type="number" min="0" value="{{ c.likes }}"></label>
+        <label>Comentários<input name="comments" type="number" min="0" value="{{ c.comments }}"></label>
+        <label>Compartilhamentos<input name="shares" type="number" min="0" value="{{ c.shares }}"></label>
+        <label>Salvamentos<input name="saves" type="number" min="0" value="{{ c.saves }}"></label>
+      </div><label>Observações<textarea name="notes" maxlength="600">{{ c.notes }}</textarea></label>
+      <button class="button">Salvar</button></form>
+    <p class="note">Alcance, curtidas e afins você copia dos relatórios da própria rede social. Cadastros, assinaturas, vendas e comissões vêm do site e não precisam ser digitados.</p></article>
+</section>
+{% endblock %}

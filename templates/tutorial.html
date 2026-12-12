@@ -2,10 +2,10 @@
    só pede a primeira ilustração quando alguém realmente entra no tutorial. #}
 <dialog class="welcome-tour" id="welcome-tour" aria-labelledby="tour-title" aria-describedby="tour-copy"
         data-seen-url="{{ url_for('tutorial.remember') }}" data-token="{{ csrf_token() }}"
-        data-welcome="{{ url_for('static',filename='personagens/jesus-acolhe.png') }}"
-        data-reading="{{ url_for('static',filename='personagens/jesus-le.png') }}"
-        data-teaching="{{ url_for('static',filename='personagens/jesus-ensina.png') }}"
-        data-listening="{{ url_for('static',filename='personagens/jesus-escuta.png') }}">
+        data-welcome="{{ url_for('static',filename='personagens/jesus-acolhe.webp') }}"
+        data-reading="{{ url_for('static',filename='personagens/jesus-le.webp') }}"
+        data-teaching="{{ url_for('static',filename='personagens/jesus-ensina.webp') }}"
+        data-listening="{{ url_for('static',filename='personagens/jesus-escuta.webp') }}">
   <header class="tour-head">
     <span>{{ icon('emblem',20) }} Primeiros passos</span>
     <button type="button" class="tour-dismiss" data-end-tour>Pular tutorial {{ icon('close',14) }}</button>

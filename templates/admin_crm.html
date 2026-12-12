@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, tile %}
+{% block title %}CRM · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>CRM e operação da loja</h1>
+    <p>O que precisa de ação agora: pedidos para enviar, PIX para conferir, leads de atacado e estoque. Nota fiscal e envio são feitos por fora; aqui você registra o número da nota e o código de rastreio e o cliente é avisado por e-mail.</p></div>
+    <div class="btn-row"><a class="button secondary" href="{{ url_for('crm.customers') }}">Clientes</a><a class="button secondary" href="{{ url_for('crm.leads') }}">Leads</a><a class="button secondary" href="{{ url_for('crm.stock') }}">Estoque</a></div></div>
+  {{ nav('crm') }}
+  <dl class="tiles">
+    {{ tile('Para enviar', queue|length, 'pagos, aguardando postagem') }}
+    {{ tile('PIX a conferir', pix|length, 'aguardando pagamento manual') }}
+    {{ tile('Leads abertos', (stages.get('novo',0) + stages.get('contato',0) + stages.get('orcamento',0) + stages.get('negociacao',0)), 'no funil: ' ~ money(pipeline)) }}
+    {{ tile('Pedidos pagos', orders, customers ~ ' clientes') }}
+    {{ tile('Faturamento', money(revenue), 'frete cobrado ' ~ money(shipping)) }}
+    {{ tile('Margem sobre produtos', money(margin), 'custo de produção ' ~ money(cost) ~ ' · descontos ' ~ money(discounts)) }}
+  </dl>
+  {% if not cost %}<p class="note">A margem só aparece quando os anúncios têm o custo de produção preenchido em <a href="{{ url_for('shop.admin_catalog') }}">Catálogo</a>.</p>{% endif %}
+
+  <article class="card"><h2>Fila de expedição</h2>
+    {% for o in queue %}<details class="card" style="margin:.5rem 0"><summary><strong>#{{ o.number }}</strong> · {{ o.name }}{% if o.company %} ({{ o.company }}){% endif %} · {{ o.city }}/{{ o.uf }} · {{ money(o.total) }} · <span class="pill {{ 'gold' if o.channel == 'atacado' else '' }}">{{ labels[o.status] }}{% if o.channel == 'atacado' %} · atacado{% endif %}</span></summary>
+      <p class="note">{{ o.street }}, {{ o.street_no }} {{ o.complement }} · {{ o.district }} · CEP {{ o.cep }} · {{ o.email }}{% if o.phone %} · {{ o.phone }}{% endif %}{% if o.document %} · documento {{ o.document }}{% endif %}</p>
+      {% include "_dispatch_form.html" %}
+      <p class="note"><a href="{{ url_for('shop.admin_order', order_id=o.id) }}">Abrir pedido completo</a></p></details>
+    {% else %}<p class="muted">Nenhum pedido esperando envio.</p>{% endfor %}</article>
+
+  {% if pix %}<article class="card"><h2>PIX aguardando conferência</h2>
+    <div class="scroll"><table><thead><tr><th>Pedido</th><th>Cliente</th><th class="n">Valor</th><th></th></tr></thead><tbody>{% for o in pix %}
+      <tr><td>#{{ o.number }}</td><td>{{ o.name }}<br><small class="muted">{{ o.email }}</small></td><td class="n">{{ money(o.total) }}</td><td><a class="button secondary small" href="{{ url_for('shop.admin_order', order_id=o.id) }}">Conferir</a></td></tr>{% endfor %}</tbody></table></div></article>{% endif %}
+
+  <div class="grid2">
+    <article class="card"><h2>Funil de atacado</h2>
+      <ul class="hbars">{% for key, label in stage_list %}<li><span class="hb-label">{{ label }}</span><span class="hb-track"><i style="width:{{ [100, stages.get(key,0) * 20]|min }}%"></i></span><span class="hb-val">{{ stages.get(key,0) }}</span></li>{% endfor %}</ul>
+      {% if due %}<h3>Retornos para hoje ou atrasados</h3>{% for l in due %}<p class="note"><strong>{{ l.name }}</strong>{% if l.company %} ({{ l.company }}){% endif %}: {{ l.next_action or 'retornar' }} · {{ l.next_day }}</p>{% endfor %}{% endif %}
+      <p class="note"><a href="{{ url_for('crm.leads') }}">Abrir leads</a></p></article>
+    <article class="card"><h2>Estoque baixo</h2>
+      {% for p in low %}<p class="note"><strong>{{ p.name }}</strong>: {{ p.stock }} unidades</p>{% else %}<p class="muted">Tudo acima do mínimo.</p>{% endfor %}
+      <p class="note"><a href="{{ url_for('crm.stock') }}">Registrar produção ou ajuste</a></p></article>
+  </div>
+</section>
+{% endblock %}

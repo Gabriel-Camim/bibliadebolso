@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Afiliados · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><span class="tag">{{ icon('heart',14) }} Programa de afiliados</span><h1>Indique e ganhe</h1>
+    <p>Compartilhe o estudo guiado com quem você conhece. A cada mensalidade paga por uma pessoa que você indicou, você recebe {{ rate }}% do valor.</p></div>
+</div>
+
+{% if not affiliate %}
+<div class="grid-2">
+  <section class="card">
+    <h2>Como funciona</h2>
+    <ol class="how">
+      <li><strong>Você recebe um link e um cupom.</strong> Quem entra pelo seu link ganha {{ welcome }}% de desconto na primeira mensalidade, automaticamente.</li>
+      <li><strong>Seus indicados assinam.</strong> Cada fatura paga por eles gera {{ rate }}% de comissão para você, mês após mês.</li>
+      <li><strong>Você recebe por PIX.</strong> Quando o saldo passar de {{ minimum|brl }}, o pagamento é feito pelo site.</li>
+    </ol>
+    <p class="muted">Reembolsos e contestações reduzem a comissão da fatura correspondente. Não vale indicar a si mesmo nem usar o próprio cupom.</p>
+  </section>
+  <form method="post" class="card stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Quero participar</h2>
+    <label class="check"><input type="checkbox" name="accept"> Li e aceito as regras do programa.</label>
+    <button class="button primary" type="submit">Criar meu link</button>
+  </form>
+</div>
+{% else %}
+<div class="stat-row">
+  <div class="stat"><strong>{{ affiliate.clicks }}</strong><span>cliques no link</span></div>
+  <div class="stat"><strong>{{ signups }}</strong><span>cadastros</span></div>
+  <div class="stat"><strong>{{ customers }}</strong><span>assinantes</span></div>
+  <div class="stat"><strong>{{ pending|brl }}</strong><span>a receber</span></div>
+</div>
+<div class="grid-2">
+  <section class="card stack">
+    <h2>Seu link e seu cupom</h2>
+    <div><label for="aff-link" class="muted">Link de indicação</label>
+      <div class="btn-row"><input id="aff-link" readonly value="{{ link }}" size="34" data-select-all>
+        <button class="button secondary small" type="button" data-copy="#aff-link">Copiar</button>
+        <a class="button small" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Estou estudando a Bíblia com ajuda de IA no bibliadebolso.com. Entre pelo meu link e ganhe desconto: ' ~ link)|urlencode }}">WhatsApp</a></div></div>
+    {% if coupon %}<p>Cupom <strong>{{ coupon.code }}</strong>: {{ describe(coupon) }}. Já vem aplicado para quem entra pelo link.</p>{% endif %}
+    <p class="muted">Comissão de {{ rate }}% sobre cada fatura paga. Já pago a você: {{ paid|brl }}.</p>
+    <form method="post" class="btn-row">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="pix" class="visually-concealed">Chave PIX</label>
+      <input id="pix" name="pix_key" maxlength="140" value="{{ affiliate.pix_key }}" placeholder="Chave PIX para receber">
+      <button class="button secondary small" type="submit">Salvar PIX</button>
+    </form>
+    {% if pending >= minimum %}<p class="done-badge">{{ icon('check',16) }} Saldo disponível para pagamento. Avisaremos pelo PIX salvo.</p>
+    {% else %}<p class="muted">Pagamento a partir de {{ minimum|brl }}. Faltam {{ (minimum - pending)|brl if pending < minimum else '' }}.</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Últimas comissões</h2>
+    {% if recent %}<ul class="commissions">{% for c in recent %}<li><span>{{ c.created|billing_time }}</span><strong class="{{ 'neg' if c.amount_cents < 0 }}">{{ c.amount_cents|brl }}</strong></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Ainda não há comissões. Assim que um indicado pagar, elas aparecem aqui.</p>{% endif %}
+  </section>
+</div>
+{% endif %}
+{% endblock %}

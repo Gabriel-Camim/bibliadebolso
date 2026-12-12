@@ -20,15 +20,47 @@
         </form>
       {% elif offer.published and ready %}
         <p class="billing-price">{{ offer.price_cents|brl }} <small>por mês</small></p>
+        {% if coupon %}
+          <p class="coupon-line"><strong>Cupom {{ coupon.code }}</strong>: {{ coupon_text }}.
+            Primeira mensalidade: <strong>{{ first_price|brl }}</strong>.</p>
+          <form method="post" action="{{ url_for('affiliates.remove_coupon') }}" class="coupon-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
+            <button class="link-quiet" type="submit">Remover cupom</button>
+          </form>
+        {% else %}
+          <details class="coupon-box"><summary>Tem um cupom?</summary>
+            <form method="post" action="{{ url_for('affiliates.apply_coupon') }}" class="coupon-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
+              <label class="visually-concealed" for="coupon-code">Código do cupom</label>
+              <input id="coupon-code" name="code" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Código do cupom">
+              <button class="button secondary small" type="submit">Aplicar</button>
+            </form>
+          </details>
+        {% endif %}
+        {% if base_credits %}<p class="billing-fine">Inclui {{ base_credits|creditos }} créditos de IA por mês, o bastante para cerca de {{ equivalents.essencial.questions|creditos }} perguntas, ou {{ equivalents.essencial.live_minutes }} minutos de conversa ao vivo. O saldo renova junto com a assinatura.</p>{% endif %}
         <p class="billing-fine">Cobrança mensal recorrente no cartão. Você pode cancelar em Minha conta.</p>
         {% if g.user %}
           <form method="post" action="{{ url_for('billing.checkout') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="plan" value="essencial">
             <input type="hidden" name="revision" value="{{ offer.revision }}">
             <input type="hidden" name="offer_mode" value="{{ 'live' if live else 'test' }}">
             {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
             <button class="button primary ai-attention">Assinar estudo guiado</button>
           </form>
+          {% if tiers %}
+          <div class="offer-tiers"><p class="billing-fine">Precisa de mais? Escolha direto um plano maior:</p>
+            {% for t in tiers %}
+            <form method="post" action="{{ url_for('billing.checkout') }}" class="offer-tier">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="plan" value="{{ t.code }}">
+              <input type="hidden" name="revision" value="{{ t.revision }}"><input type="hidden" name="offer_mode" value="{{ 'live' if live else 'test' }}">
+              {% if verse_id %}<input type="hidden" name="verse_id" value="{{ verse_id }}">{% endif %}
+              <span><strong>{{ t.name }}</strong> · {{ t.price_cents|brl }}/mês<small>{{ t.credits|creditos }} créditos · ≈ {{ equivalents[t.code].questions|creditos }} perguntas ou {{ equivalents[t.code].live_minutes }} min ao vivo</small></span>
+              <button class="button secondary small" type="submit">Assinar {{ t.name }}</button>
+            </form>{% endfor %}
+          </div>{% endif %}
         {% else %}
           <a class="button primary ai-attention" href="{{ url_for('accounts.login', next=url_for('billing.offer', verse_id=verse_id)) }}">Entrar para assinar</a>
         {% endif %}
@@ -46,7 +78,7 @@
       {% endif %}
     </div>
     <aside class="offer-example" aria-label="Exemplo de conversa com o guia de estudos">
-      <div class="example-land"><img src="/static/personagens/jesus-ensina.png" alt=""><img class="example-lamb" src="/static/personagens/ovelha-passo-2.png" alt=""></div>
+      <div class="example-land"><img src="/static/personagens/jesus-ensina.webp" alt=""><img class="example-lamb" src="/static/personagens/ovelha-passo-2.webp" alt=""></div>
       <div class="example-chat">
         <p class="example-heading">{{ icon('spark',16) }} Conversa de exemplo</p>
         <p class="example-question">Por que o Salmo 23 chama Deus de pastor?</p>

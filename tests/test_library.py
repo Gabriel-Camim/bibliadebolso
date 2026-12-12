@@ -25,7 +25,7 @@ class PersonalLibrary(TestCase):
         # A mesma referência repetida permite verificar se guardamos cada sorteio
         # no histórico e apenas um marcador nos favoritos.
         self.verse = verse_by_id(1)
-        self.enterContext(patch("corpus.random_verse", return_value=self.verse))
+        self.enterContext(patch("verse_quality.random_presentable", return_value=self.verse))
 
     def client_for(self, user_id):
         client = self.app.test_client()

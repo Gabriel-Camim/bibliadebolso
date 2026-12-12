@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Hoje · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><span class="tag">{{ icon('calendar',14) }} {{ today.strftime('%d/%m/%Y') }}</span>
+    <h1>Hoje</h1>
+    <p>Um versículo, três pequenas missões e um minuto de oração. O suficiente para manter o hábito vivo.</p></div>
+  {% if g.user %}{% set j = journey_chip() %}
+  <a class="button secondary" href="{{ url_for('journey.journey_page') }}">{{ icon('flame',17) }} Sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }} · {{ j.xp }} pts</a>{% endif %}
+</div>
+
+<div class="grid-2">
+  <div class="stack">
+    <section class="card daily" aria-labelledby="daily-title">
+      <span class="tag">{{ icon('sun',14) }} Versículo do dia</span>
+      <blockquote id="daily-text">{{ verse.text }}</blockquote>
+      <p class="reference" id="daily-ref">{{ verse.reference }}</p>
+      <div class="btn-row">
+        {% if g.user %}
+          {% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
+          {% else %}<button class="button primary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}
+        {% else %}
+          <a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Entrar para contar minha sequência</a>
+        {% endif %}
+        <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
+        {% if g.user %}
+        <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
+          <button class="button secondary" type="submit">{{ icon('layers',17) }} Memorizar</button></form>{% endif %}
+        <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar com a IA</a>
+      </div>
+    </section>
+    {% include "_ai_context.html" %}
+
+    <section class="card prayer">
+      <span class="tag">{{ icon('heart',14) }} {{ prayer.weekday }} · {{ prayer.title }}</span>
+      <p id="prayer-text">{{ prayer.text }}</p>
+      <button class="button secondary small" type="button" data-speak="#prayer-text" data-speak-token="{{ speak_token(prayer.text) }}" aria-pressed="false" hidden>{{ icon('headphones',16) }} Ouvir oração</button>
+    </section>
+
+    <section class="card">
+      <h2>Como você está hoje?</h2>
+      <p class="muted">Escolha um sentimento e receba passagens para ele, com uma reflexão e um passo pequeno.</p>
+      <div class="mood-grid">{% for m in moods %}<a class="mood-chip" href="{{ url_for('journey.mood', slug=m[0]) }}"><span aria-hidden="true">{{ m[2] }}</span>{{ m[1] }}</a>{% endfor %}</div>
+    </section>
+  </div>
+
+  <aside class="stack">
+    <section class="card">
+      <div class="quest-head">
+        <div class="ring" style="--p:{{ (done * 100 / 3)|round|int }}"><strong>{{ done }}/3</strong></div>
+        <div><h2>Missões do dia</h2><p>{% if done == 3 %}Tudo feito. Até amanhã!{% else %}Complete as três e ganhe +15 pontos.{% endif %}</p></div>
+      </div>
+      <ul class="quests">
+        <li class="{{ 'is-done' if state.read }}"><a href="#daily-title" onclick="document.getElementById('daily-text').scrollIntoView({behavior:'smooth',block:'center'});return false"><span class="dot">{{ icon('check',15) }}</span><span><strong>Ler o versículo do dia</strong><small>Leia e toque em “Li hoje”</small></span><span class="reward">+10</span></a></li>
+        <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>Quiz do dia</strong><small>5 perguntas rápidas</small></span><span class="reward">até +35</span></a></li>
+        <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Fixe a Palavra na memória</small></span><span class="reward">+5</span></a></li>
+      </ul>
+      {% if state.bonus %}<p class="bonus-note done-badge">{{ icon('trophy',16) }} Bônus de +15 pontos garantido hoje.</p>{% endif %}
+      {% if not g.user %}<p class="bonus-note">Entre na sua conta para guardar a sequência, os pontos e as conquistas.</p>{% endif %}
+    </section>
+    <a class="practice-card" href="{{ url_for('reading_plans.index') }}"><span class="glyph">{{ icon('path',22) }}</span><h2>Trilhas de estudo</h2><p>Um caminho curto por tema, com contexto e uma prática por dia. Cada dia concluído rende +15.</p></a>
+    {# Oferta contextual: só fatos reais (preço, frete e desconto vêm das configurações da loja). #}
+    <a class="practice-card shop-nudge" href="{{ url_for('shop.home') }}"><span class="glyph">{{ icon('nfc',22) }}</span>
+      <h2>{% if g.user and journey_chip().streak >= 3 %}{{ journey_chip().streak }} dias seguidos. Leve a Palavra no bolso{% else %}Bíblia NFC: o versículo no seu chaveiro{% endif %}</h2>
+      <p>Encoste o celular e o versículo do dia abre na hora. Cada toque também conta na sua jornada.</p></a>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}{{ p.name }} · produto{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="page-head"><div><span class="tag">Administração</span><h1>{{ p.name }}</h1></div><a class="button secondary" href="{{ url_for('shop.admin_catalog') }}">Catálogo</a></div>
+<div class="ap">{{ nav('catalog') }}</div>
+<form method="post" enctype="multipart/form-data" class="card admin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Nome<input name="name" value="{{ p.name }}" required></label>
+  <label>Preço (R$)<input name="price" value="{{ '%.2f'|format(p.price_cents/100) }}" required></label>
+  <label>Preço “de” (R$, opcional; só use se já vendeu por esse valor)<input name="compare" value="{{ '%.2f'|format(p.compare_cents/100) if p.compare_cents else '' }}"></label>
+  <label>Tipo de anúncio<select name="kind"><option value="varejo" {{ 'selected' if p.kind == 'varejo' }}>Varejo (unidade)</option><option value="lote" {{ 'selected' if p.kind == 'lote' }}>Lote (pacote)</option></select></label>
+  <label>Código interno (SKU)<input name="sku" value="{{ p.sku }}" maxlength="40"></label>
+  <label>Estoque (unidades; lote com produto-base usa o estoque dele)<input name="stock" type="number" min="0" value="{{ p.stock }}"></label>
+  <label>Unidades dentro de cada item (lote)<input name="pack_qty" type="number" min="1" value="{{ p.pack_qty }}"></label>
+  <label>Tirar estoque de (lote)<select name="base_slug"><option value="">Estoque próprio</option>{% for b in bases %}<option value="{{ b.slug }}" {{ 'selected' if p.base_slug == b.slug }}>{{ b.name }}</option>{% endfor %}</select></label>
+  <label>Compra mínima (itens)<input name="min_qty" type="number" min="1" value="{{ p.min_qty }}"></label>
+  <label>Compra máxima (itens)<input name="max_qty" type="number" min="1" value="{{ p.max_qty }}"></label>
+  <label>Preço por faixa de quantidade (uma por linha: “10 = 42,00” → a partir de 10 itens, cada um sai por R$ 42,00)<textarea name="tiers" rows="4" placeholder="10 = 42,00&#10;50 = 38,00">{{ tiers_text }}</textarea></label>
+  <label>Custo de produção por item (R$, para calcular a margem)<input name="cost" value="{{ '%.2f'|format(p.cost_cents/100) }}"></label>
+  <label>Peso por item (g)<input name="weight_g" type="number" min="0" value="{{ p.weight_g }}"></label>
+  <label>Frete<select name="ship_mode"><option value="tabela" {{ 'selected' if p.ship_mode == 'tabela' }}>Tabela por estado</option><option value="fixo" {{ 'selected' if p.ship_mode == 'fixo' }}>Valor fixo por item</option><option value="gratis" {{ 'selected' if p.ship_mode == 'gratis' }}>Frete grátis neste anúncio</option></select></label>
+  <label>Valor fixo por item (R$, se “fixo”)<input name="ship_flat" value="{{ '%.2f'|format(p.ship_flat_cents/100) }}"></label>
+  <label>Dias extras de produção<input name="lead_days" type="number" min="0" value="{{ p.lead_days }}"></label>
+  <label>Frase de apoio<input name="tagline" value="{{ p.tagline }}"></label>
+  <label>Descrição<textarea name="description" rows="5">{{ p.description }}</textarea></label>
+  <label class="check"><input type="checkbox" name="active" {{ 'checked' if p.active }}> À venda</label>
+  <label class="check"><input type="checkbox" name="nfc" {{ 'checked' if p.nfc }}> Gera código NFC por unidade</label>
+  <h2>Fotos</h2>
+  <div class="thumb-admin">{% for src in images %}<figure><img src="{{ src }}" alt="Foto {{ loop.index }}" width="80" height="96">
+    <figcaption><button class="button secondary small" name="remove_image" value="{{ loop.index0 }}">Remover</button>
+    {% if not loop.first %}<button class="button secondary small" name="first_image" value="{{ loop.index0 }}">Principal</button>{% endif %}</figcaption></figure>{% endfor %}</div>
+  <label>Adicionar foto (JPG, PNG ou WebP, até 1,5 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  <button class="button primary" type="submit">Salvar</button></form></section>{% endblock %}

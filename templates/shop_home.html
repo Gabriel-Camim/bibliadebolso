@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Loja · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop"><div class="page-head"><div><span class="tag">Loja</span><h1>Leve a Palavra com você</h1></div></div>
+  <div class="shop-cards">{% for p in products %}<a class="card shop-card" href="{{ url_for('shop.product', slug=p.slug) }}">
+    <img src="{{ images(p)[0] }}" alt="" width="160" height="190" loading="lazy"><h2>{{ p.name }}</h2><p>{{ p.tagline }}</p><strong>{{ p.price_cents|brl }}</strong></a>
+  {% else %}<p class="muted">Nenhum produto disponível no momento.</p>{% endfor %}</div></section>
+{% endblock %}

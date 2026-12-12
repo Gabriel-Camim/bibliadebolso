@@ -1,0 +1,72 @@
+# bibliadebolso.com · versão Claude (v2)
+
+## Como rodar
+1. Copie `.env.example` para `.env` (ao lado de `app.py`) e preencha só o que for usar. Nunca envie o `.env` a ninguém.
+2. Rode `python tools/preflight.py`: diz o que falta, se a Stripe está em teste ou produção e quais endereços cadastrar no Google, Facebook e Stripe. Não imprime segredos.
+3. Duplo clique em `abrir-site.bat` (porta 5055). Ou `python app.py` com `PORT=5055`.
+4. Testes: `python -m pytest tests -q`.
+
+## O que há de novo nesta rodada
+- **Modo escuro** legível em todas as telas (`static/night-fixes.css`).
+- **Nota de estudo por versículo** (`ai_context.py`, `static/ai_context.js`): contexto, significado, aplicação e pergunta, em estrutura padronizada, mostrados com efeito de digitação sob o versículo (página inicial e Hoje). O texto é gerado **uma vez** para todos os versículos com `tools/gerar_contexto.py` (API de lote da OpenAI, metade do preço) e fica em `data/contexto.sqlite3`. Enquanto não existir, o site mostra a introdução do livro. O efeito de digitação é visual: o texto já está pronto.
+- **Voz**: botão Ouvir (OpenAI `gpt-4o-mini-tts`, voz coral, com cache em disco e limite por visitante), microfone no estudo guiado (`gpt-4o-mini-transcribe`), modo "conversa por voz" (fala, resposta em streaming mais curta, leitura em áudio e escuta de novo). Sem chave, o navegador usa a voz do aparelho.
+- **Trilhas de estudo** (antigos planos): 11 trilhas por necessidade (paz, dor, perdão, amor, coragem, propósito, Jesus em Marcos, oração, sabedoria), 62 dias, cada um com passagem, contexto, pergunta e prática. Retomar de onde parou, filtro por tema, conclusão rende insígnia e 30 pontos. `/planos/...` redireciona para `/trilhas/...` e o progresso antigo foi mantido.
+- **System prompt** reescrito (`study.py`): método de resposta, tom, neutralidade entre tradições, segurança (CVV 188), limites e modo voz. Quem ainda usava o texto padrão antigo recebe o novo; texto editado em `/ademir/agente` não é tocado.
+- **Loja da Bíblia NFC** (`shop.py`): vitrine, carrinho, frete próprio por região, cupons, PIX manual e Stripe (teste), pedidos, estoque, códigos NFC únicos, avaliações verificadas, gatilhos de compra com fatos reais (estoque baixo, frete grátis, desconto por quantidade, prazo de entrega), comissão de afiliado, painel em `/ademir/loja`.
+- **Versículo do dia e sorteio** (`verse_quality.py`, `daily_verses.py`): lista escolhida à mão (~290 passagens) e filtro automático que descarta trechos que dependem do contexto, listas de nomes, ritos e violência. Títulos de salmo são removidos na exibição.
+- **SEO e offline**: `robots.txt`, `sitemap.xml`, canonical, página offline e service worker que só guarda arquivos estáticos.
+
+## Rodada 3: marketplace completo (admin em `/ademir`, barra de abas em todas as telas)
+- **Métricas** `/ademir/metricas`: visitantes, DAU/WAU/MAU, funil (visita → conta → usou IA → assinou → pagou), origem/meio/campanha/dispositivo/navegador/idioma/horário, MRR, churn, pagantes x grátis, receita da loja, custo de IA total, por resposta, por usuário grátis e pago, economia do cache e margem. Telemetria própria em `telemetry.py` (`ai_usage`, `site_events`, `user_acquisition`), sem cookie novo, sem IP guardado, respeitando DNT/GPC.
+- **Usuários (ICP)** `/ademir/usuarios`: perfil por conta (origem, UF pelo DDD, dispositivo, plano, perguntas, custo de IA, receita, margem), segmentos e CSV.
+- **IA** `/ademir/ia`: arquitetura (RAG em espaço vetorial TF-IDF com as dimensões reais, memória da conversa, prompt, janela de contexto, cache de prompt, TTS/STT), uso e atribuição de tokens, perguntas restantes por pessoa, tamanho do banco e **configuração editável** (modelo, saída máxima, perguntas grátis, memória, voz, preços, cotação e teto mensal).
+- **Catálogo** `/ademir/loja/catalogo`: anúncios de varejo e de **lote** (unidades por item, preço por faixa de quantidade, mínimo/máximo, custo e margem, frete por tabela/fixo/grátis, prazo extra de produção, estoque compartilhado com o produto-base). Página pública `/loja/atacado` com pedido de orçamento.
+- **CRM/ERP** `/ademir/crm`: fila de expedição, nota fiscal **registrada manualmente** (número, chave, link), código de rastreio, e-mail de confirmação de compra e de rastreio ao cliente, clientes (segmentos, notas, tags, CSV), leads de atacado em funil, estoque e produção.
+- **Afiliados** `/ademir/afiliados`: cadastro pelo admin (sem precisar de conta), link `/r/CÓDIGO` e cupom de 50% por 3 meses na assinatura da IA, comissão de 20% sobre o que o assinante realmente pagar (limite opcional de meses). **Campanhas** `/ademir/campanhas`: seguidores, alcance, posts/reels/stories, custo, brindes e resultado real (cadastros, assinaturas, vendas, comissões, CPA, ROI).
+- **Cliente**: `/loja/pedido/<id>` com linha do tempo, previsão e rastreio; `/acompanhar` busca por número do pedido + e-mail.
+- Custos de IA são **estimativas** a partir da tabela de preços editável em `/ademir/ia`; confira com a fatura da OpenAI.
+
+## Rodada 3d: painel do usuário e planos por crédito
+- **Botão "Admin"** do canto superior direito removido (o painel segue em `/ademir`, só por endereço).
+- **Painel da conta** (`/conta`): Visão geral, Perfil (foto, @usuário, bio, igreja, cidade, versículo preferido, visibilidade privado/membros/público), Conta e dados (senha, baixar meus dados em JSON, excluir conta), Plano e uso, Faturas, Privacidade e permissões, Suporte (chamados com resposta no painel; admin em `/ademir/suporte`). O perfil público fica em `/u/seu_nome` e nasce **privado**. Foto: `pip install Pillow` recorta em quadrado e remove EXIF; sem Pillow aceita até 200 KB.
+- **Planos por crédito** (admin em `/ademir/planos`): 1 crédito = R$ 0,01 de custo real de IA (mesmo registro do painel de IA). Padrão **Essencial R$ 29,99 = 1.200 créditos/mês**, mais **Plus R$ 59,99 = 2.600** e **Pro R$ 119,99 = 5.400** (valores iniciais; edite à vontade). Conta no saldo: respostas do guia, conversa ao vivo, transcrição e respostas lidas em voz. Não conta: leitura da Bíblia e áudio público dos versículos. Saldo zerado = a IA pausa até a renovação da assinatura (ou upgrade em `/conta/plano`, cobrança proporcional pela Stripe). O proprietário é ilimitado. A tela admin mostra a margem por plano (pior caso = gastar tudo) já descontando taxa do cartão e imposto (campos editáveis; confira com seu contador/contrato).
+- **Páginas da Bíblia**: corrigida a letra espelhada por 2 s ao virar a página, e o véu da virada no tema escuro.
+
+## Conversa ao vivo (Realtime)
+
+- Card "Conversa ao vivo" no chat de estudo. O navegador fala direto com a OpenAI por WebRTC; o servidor só gera uma **chave temporária** (a chave real nunca sai dele), confere os minutos do mês e mede o tempo.
+- A IA tem a ferramenta `buscar_passagens`: antes de citar um versículo ela consulta o banco do site (`/api/realtime/buscar`) e usa só o texto devolvido.
+- Ajustes em `/ademir/ia > Conversa ao vivo`: modelo (`gpt-realtime-2.1` padrão; o `gpt-realtime-2` funciona até 1/jun/2027), voz, minutos por mês (assinantes e grátis, padrão 60 e 0) e duração máxima por conversa. Custo estimado por minuto na tabela de preços (editável).
+- NÃO verificado com a OpenAI de verdade (sem chave no ambiente de desenvolvimento): confira o primeiro teste em `/estudar/<id>`. Se a OpenAI recusar algum campo opcional da sessão, o servidor tenta de novo com a versão simples (sem legenda do que você disse).
+
+## Voz (leitura em voz alta)
+
+- **Principal: ElevenLabs.** Ponha `ELEVENLABS_API_KEY` no `.env`, reinicie, abra `/ademir/ia` e use o card **Voz**: escolha a voz (de preferência em português, adicionada da Voice Library à sua conta), o modelo (`eleven_v4`, com `eleven_multilingual_v2` de reserva automática) e ouça lado a lado com a OpenAI antes de decidir.
+- **Reserva: OpenAI**, voz `marin` (a recomendada pela OpenAI para qualidade). Se o provedor escolhido falhar, o outro é tentado.
+- **Prazo:** a OpenAI desliga `gpt-4o-mini-tts` e `tts-1-hd` em **6/jan/2027**; o substituto (`gpt-realtime-2.1-mini`) não atende `/v1/audio/speech`. Depois dessa data, só a ElevenLabs lê em voz alta.
+- Os botões "Ouvir" de `/hoje`, da oração e do humor agora usam a mesma voz (texto assinado pelo servidor, ninguém usa o site como voz grátis). A voz do aparelho só entra se a voz natural falhar, e o site avisa.
+- A referência vira fala ("Primeira Coríntios, capítulo 13, versículos 4 a 7") antes de ir ao provedor, o que melhora muito a naturalidade.
+- Custo: ElevenLabs cobra por caractere (tabela editável em `/ademir/ia`); o mesmo texto nunca é cobrado duas vezes (cache em `instance/tts`). No servidor, aponte `APP_DATA_DIR` para um disco que persiste.
+
+## Gerar as notas de estudo sem pagar API (modelo aberto no seu PC)
+1. Instale o Ollama (https://ollama.com/download).
+2. Duplo clique em `notas-1-amostra.bat`: baixa o `qwen3:8b` e gera 20 notas em `amostra-notas.txt` para você avaliar.
+3. Se gostar, `notas-2-gerar-tudo.bat` gera todas (as do versículo do dia e do sorteio primeiro). Pode parar e continuar quando quiser.
+Modelo maior = melhor texto e mais lento: `qwen3:14b` (12-16 GB de VRAM) ou `qwen3:32b` (24 GB); edite a linha `set MODELO=` nos dois `.bat`. Cada nota passa por validação (formato, tamanho, português do Brasil, sem Markdown) e as reprovadas são refeitas.
+Sem placa de vídeo o processo é muito lento. Alternativa gratuita com limite diário: `--api openai --url https://api.groq.com/openai/v1 --chave-env GROQ_API_KEY --modelo llama-3.3-70b-versatile`.
+
+## Gerar as notas de estudo pela OpenAI (paga, uma vez)
+```
+python tools/gerar_contexto.py estimar        # custo aproximado, sem gastar
+python tools/gerar_contexto.py rapido --n 20  # 20 versículos agora, para avaliar a qualidade
+python tools/gerar_contexto.py enviar         # envia os lotes
+python tools/gerar_contexto.py status
+python tools/gerar_contexto.py baixar         # grava em data/contexto.sqlite3
+```
+Custo estimado: cerca de US$ 12 para os 38 mil versículos (confira os preços atuais). Leia as 20 amostras antes de enviar tudo.
+
+## Stripe: continua em TESTE
+Nada foi ligado em produção. Para ir ao ar no futuro: chaves `sk_live_`, novo webhook com o `whsec_` de produção, `PUBLIC_BASE_URL` https, domínio verificado no Resend, e um pedido real de baixo valor para conferir ponta a ponta.
+
+## Login com Google
+O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Google Cloud > APIs e serviços > Credenciais > seu ID de cliente > URIs de redirecionamento autorizados. Para o `.bat`: `http://127.0.0.1:5055/auth/google/callback`. Para o site: `https://SEU-DOMINIO/auth/google/callback`.

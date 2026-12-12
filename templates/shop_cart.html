@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Carrinho · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop shop-cart">
+  <div class="page-head"><div><span class="tag">Loja</span><h1>Seu carrinho</h1></div></div>
+  {% if not c.lines %}
+    <div class="card"><p>Seu carrinho está vazio.</p><a class="button primary" href="{{ url_for('shop.home') }}">Ver a Bíblia NFC</a></div>
+  {% else %}
+  <div class="cart-grid">
+    <form method="post" action="{{ url_for('shop.cart_update') }}" class="card cart-items">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% for p, q in c.lines %}
+      <div class="cart-line"><img src="{{ images(p)[0] }}" alt="" width="64" height="78">
+        <div><strong>{{ p.name }}</strong><small>{{ p.price_cents|brl }} cada</small></div>
+        <label class="qty"><span class="visually-concealed">Quantidade</span><input type="number" name="qty_{{ p.slug }}" value="{{ q }}" min="0" max="{{ [p.max_qty, p.stock]|min }}"></label>
+        <strong>{{ (p.price_cents * q)|brl }}</strong></div>{% endfor %}
+      <div class="cart-uf"><label for="cart-uf">Entregar em</label><select id="cart-uf" name="uf"><option value="">Escolha o estado</option>{% for u in ufs %}<option value="{{ u }}" {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>
+        <button class="button secondary small" type="submit">Atualizar</button></div>
+    </form>
+    <aside class="card cart-summary">
+      <h2>Resumo</h2>
+      {% if c.free_missing and c.free_at %}<div class="free-bar" role="status"><span style="width:{{ [100, (c.after * 100 // c.free_at)]|min }}%"></span></div>
+        <p class="shop-fine">{{ icon('truck',14) }} Faltam <strong>{{ c.free_missing|brl }}</strong> para o frete grátis.</p>
+      {% elif c.free_at %}<p class="shop-fine ok">{{ icon('check',14) }} Você ganhou frete grátis.</p>{% endif %}
+      {% if c.next_bundle %}<p class="shop-fine">{{ icon('gift',14) }} Leve mais {{ c.next_bundle[0] }} e ganhe {{ c.next_bundle[1] }}% de desconto.</p>{% endif %}
+      <dl class="sum"><div><dt>Produtos</dt><dd>{{ c.subtotal|brl }}</dd></div>
+        {% if c.discount %}<div class="ok"><dt>{{ 'Cupom ' ~ coupon.code if c.discount_reason=='coupon' else 'Desconto por quantidade' }} ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
+        <div><dt>Frete{% if c.ship and c.ship[1] %} <small>({{ c.ship[1] }}–{{ c.ship[2] }} dias úteis)</small>{% endif %}</dt>
+          <dd>{% if not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
+        <div class="total"><dt>Total</dt><dd>{{ c.total|brl }}</dd></div></dl>
+      {% if pix and pix.pix_discount %}<p class="shop-fine ok">{{ icon('check',14) }} No PIX manual: <strong>{{ pix.total|brl }}</strong> ({{ pix_pct }}% a mais de desconto).</p>{% endif %}
+      <a class="button primary shop-cta" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
+      {% if coupon %}<form method="post" action="{{ url_for('shop.cart_coupon') }}" class="coupon-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="remover" value="1"><p class="shop-fine">Cupom <strong>{{ coupon.code }}</strong> <button class="link-quiet">remover</button></p></form>
+      {% else %}<details class="coupon-box"><summary>Tem um cupom?</summary><form method="post" action="{{ url_for('shop.cart_coupon') }}" class="coupon-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="code" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código do cupom"><button class="button secondary small">Aplicar</button></form></details>{% endif %}
+    </aside>
+  </div>{% endif %}
+</section>
+{% endblock %}

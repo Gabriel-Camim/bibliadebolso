@@ -1,0 +1,44 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Conta e dados</h1><p>Como você entra, o que guardamos e como levar ou apagar tudo.</p></header>
+
+<article class="pn-card">
+  <h2>Acesso</h2>
+  <dl class="pn-facts">
+    <div><dt>Nome</dt><dd>{{ user.name }}</dd></div>
+    <div><dt>E-mail</dt><dd>{{ user.email or '—' }}</dd></div>
+    <div><dt>Celular</dt><dd>{{ user.phone_e164 or 'Pendente' }} <a href="{{ url_for('accounts.phone') }}">{{ 'Editar' if user.phone_e164 else 'Informar' }}</a></dd></div>
+    <div><dt>Forma de acesso</dt><dd>{{ {'google':'Google','facebook':'Facebook','password':'Usuário e senha'}[user.auth_provider] }}{% if username %} · {{ username }}{% endif %}</dd></div>
+    <div><dt>Conta criada em</dt><dd>{{ created }}</dd></div>
+  </dl>
+  {% if user.auth_provider in ('google','facebook') %}<p class="pn-small">Para mudar nome ou e-mail, altere no {{ 'Google' if user.auth_provider == 'google' else 'Facebook' }} e entre novamente.</p>{% endif %}
+</article>
+
+{% if user.auth_provider == 'password' %}
+<form class="pn-card pn-form" method="post" action="{{ url_for('password_auth.change_password') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Alterar senha</h2>
+  <label>Senha atual<input type="password" name="current_password" autocomplete="current-password" required></label>
+  <label>Nova senha<input type="password" name="new_password" autocomplete="new-password" minlength="12" maxlength="128" required><small>De 12 a 128 caracteres.</small></label>
+  <div class="pn-actions"><button class="button primary" type="submit">Salvar nova senha</button></div>
+</form>
+{% endif %}
+
+<article class="pn-card">
+  <h2>Seus dados</h2>
+  <p>Baixe uma cópia em JSON do que guardamos sobre você: perfil, favoritos, anotações, conversas com o guia, assinaturas e pedidos. Senhas e dados de cartão nunca entram no arquivo (o cartão fica só na Stripe).</p>
+  <a class="button secondary" href="{{ url_for('panel.export_data') }}" download>Baixar meus dados</a>
+  <p class="pn-small"><a href="/privacidade#contato">Falar com o canal de dados pessoais</a></p>
+</article>
+
+<article class="pn-card pn-danger">
+  <h2>Excluir minha conta</h2>
+  <p>Remove cadastro, perfil, foto, anotações e conversas. Isso não pode ser desfeito. Se houver uma assinatura ativa, cancele-a antes, em <a href="{{ url_for('plans.account_plan') }}">Plano e uso</a>.</p>
+  <form method="post" action="{{ url_for('accounts.delete_account') }}" class="pn-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="visually-concealed" for="del-confirm">Digite EXCLUIR</label>
+    <input id="del-confirm" name="confirmation" autocomplete="off" placeholder="Digite EXCLUIR" required>
+    <button class="button danger" type="submit">Excluir conta</button>
+  </form>
+</article>
+{% endblock %}

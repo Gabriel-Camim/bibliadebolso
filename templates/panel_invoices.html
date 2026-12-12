@@ -1,0 +1,40 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Faturas</h1><p>Cobranças da assinatura e pedidos da loja.</p></header>
+
+<article class="pn-card">
+  <h2>Assinatura</h2>
+  {% if rows %}
+  <div class="pn-scroll"><table class="pn-table">
+    <thead><tr><th>Período até</th><th>Plano</th><th class="n">Valor</th><th>Situação</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr><td>{{ fmt_day(r.period_end) }}</td><td>{{ names.get(r.plan, r.plan) }}{% if not r.livemode %} <small class="pn-tag">teste</small>{% endif %}</td>
+        <td class="n">{{ r.amount|brl }}</td>
+        <td>{% if r.net <= 0 %}Estornada{% elif r.net < r.amount %}Reembolso parcial{% else %}Paga{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<p class="pn-small">Ainda não há faturas de assinatura.</p>{% endif %}
+  {% if billing_orders %}
+  <form method="post" action="{{ url_for('billing.portal') }}" class="pn-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if billing_orders|length > 1 %}
+    <label for="bo">Contratação</label>
+    <select id="bo" name="order">{% for order in billing_orders %}<option value="{{ order.id }}">{{ order.created|billing_time }}{% if order.sub_status in ('canceled','incomplete_expired') %} · encerrada{% endif %}</option>{% endfor %}</select>
+    {% else %}<input type="hidden" name="order" value="{{ billing_orders[0].id }}">{% endif %}
+    <button class="button secondary" type="submit">Recibos, cartão e cancelamento</button>
+  </form>
+  <p class="pn-small">O portal da Stripe tem os recibos em PDF e permite trocar o cartão ou cancelar.</p>
+  {% endif %}
+</article>
+
+{% if shop %}
+<article class="pn-card">
+  <h2>Pedidos da loja</h2>
+  <div class="pn-scroll"><table class="pn-table">
+    <thead><tr><th>Pedido</th><th>Data</th><th>Status</th><th class="n">Total</th></tr></thead>
+    <tbody>{% for o in shop %}<tr><td><a href="{{ url_for('shop.order', order_id=o.id) }}">{{ o.number }}</a></td>
+      <td>{{ fmt_day(o.created) }}</td><td>{{ labels.get(o.status, o.status) }}</td><td class="n">{{ o.total|brl }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</article>
+{% endif %}
+{% endblock %}

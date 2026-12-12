@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_avatar.html" import avatar %}
+{% block title %}Minha conta · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='account_panel.css') }}">{% endblock %}
+{% block content %}
+<div class="pn">
+  <aside class="pn-side" aria-label="Painel da conta">
+    <div class="pn-me">
+      {{ avatar(profile, profile.display_name or g.user.name, 'lg') }}
+      <div><strong>{{ profile.display_name or g.user.name }}</strong>
+        <small>{% if profile.handle %}@{{ profile.handle }}{% else %}{{ g.user.email or 'Sem e-mail' }}{% endif %}</small></div>
+    </div>
+    <nav class="pn-nav">
+      {% for key, label, endpoint, glyph in [
+        ('visao','Visão geral','accounts.profile','home'), ('perfil','Perfil','panel.profile_edit','user'),
+        ('dados','Conta e dados','panel.account_data','shield'), ('plano','Plano e uso','plans.account_plan','spark'),
+        ('faturas','Faturas','panel.invoices','book'), ('privacidade','Privacidade e permissões','panel.privacy','lock'),
+        ('suporte','Suporte','panel.support','chat')] %}
+      <a href="{{ url_for(endpoint) }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </aside>
+  <section class="pn-main">{% block panel %}{% endblock %}</section>
+</div>
+{% endblock %}

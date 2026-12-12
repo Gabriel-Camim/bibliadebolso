@@ -95,7 +95,7 @@
 .chapter-copy h2 { margin:0 0 .48rem; color:#3a392a; font:550 clamp(1.6rem,2.65vw,2.3rem)/1.02 var(--serif);letter-spacing:-.04em; }
 .chapter-copy blockquote { margin:0 0 .8rem; color:#554e3c; font:italic 1.06rem/1.42 var(--serif); overflow-wrap:anywhere; }
 .chapter-copy a { width:fit-content;display:inline-flex;align-items:center;gap:.3rem; color:#48543a;font-size:.77rem;font-weight:700;text-decoration:none; }
-.chapter-scene { position:absolute;inset:0 0 0 62%;overflow:hidden;pointer-events:none;background:#ddcba1 url(colinas-galileia.jpg) 65% center/cover;mask-image:linear-gradient(90deg,transparent,#000 42%); }
+.chapter-scene { position:absolute;inset:0 0 0 62%;overflow:hidden;pointer-events:none;background:#ddcba1 url(colinas-galileia.webp) 65% center/cover;mask-image:linear-gradient(90deg,transparent,#000 42%); }
 .study-cloud { position:absolute;top:12%;left:17%;width:26%;opacity:.8;animation:study-drift 14s ease-in-out infinite alternate; }
 .study-shepherd { position:absolute;right:18%;bottom:9%;width:49%;height:78%;object-fit:contain; object-position:center bottom; z-index:1; animation:study-breathe 4.8s ease-in-out infinite; transform-origin:bottom center; }
 .study-lamb { position:absolute;right:6%;bottom:6%;width:27%;height:27%;object-fit:contain;z-index:2;animation:study-wander 9s ease-in-out infinite; }
@@ -202,3 +202,10 @@
 .quota-dialog h2 { margin:0 0 .6rem; font:600 1.85rem/1.14 var(--serif); }
 .quota-dialog p { margin:0; line-height:1.58; }
 .quota-actions { display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.35rem; }
+
+/* Saldo de créditos do plano pago, acima do campo de pergunta. */
+.study-wallet {display:grid;gap:.35rem}
+.study-wallet a {margin-left:.4rem;font-weight:650}
+.study-wallet .wallet-bar {display:block;height:.28rem;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.study-wallet .wallet-bar b {display:block;height:100%;background:var(--gold);border-radius:99px}
+.study-wallet.is-empty .wallet-bar b {background:var(--danger)}

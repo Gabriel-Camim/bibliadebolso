@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Chamado #{{ t.id }} · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Suporte</span><h1>#{{ t.id }} · {{ t.subject }}</h1><p>{{ t.name }} · {{ t.email or 'sem e-mail' }} · {{ t.category }} · {{ {'open':'aberto','answered':'respondido','closed':'encerrado'}[t.status] }}</p></div></div>
+  {{ nav('support') }}
+  <article class="card">{% for m in messages %}<div style="margin:0 0 1rem"><strong>{{ 'Usuário' if m.author == 'user' else 'Equipe' }} · {{ fmt_day(m.ts) }}</strong><p style="white-space:pre-wrap;margin:.2rem 0">{{ m.body }}</p></div>{% endfor %}</article>
+  {% if t.status != 'closed' %}<form method="post" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Resposta<textarea name="body" rows="5" maxlength="4000" style="width:100%"></textarea></label>
+    <p><button class="button primary" name="action" value="reply">Responder</button> <button class="button secondary" name="action" value="close">Encerrar sem responder</button></p>
+  </form>{% endif %}
+  <p><a href="{{ url_for('panel.admin_support') }}">← Voltar</a></p>
+</section>
+{% endblock %}

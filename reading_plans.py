@@ -1,7 +1,8 @@
-"""Planos de leitura editoriais e o progresso particular de cada leitor.
+"""Trilhas de estudo: caminhos curtos por necessidade, com passagem, contexto, pergunta e prática.
 
-Os roteiros são conteúdo do site. Cada trecho vem diretamente do mesmo acervo
-da Bíblia aberta. Só a escolha explícita de marcar um dia escreve no banco privado.
+O conteúdo editorial está em trails_content.py. Cada trecho vem do mesmo acervo da Bíblia
+aberta. Só a escolha explícita de marcar um dia escreve no banco privado. O nome interno
+(reading_plans) e a tabela continuam os mesmos para preservar o progresso de quem já usava os planos.
 """
 from contextlib import closing
 from dataclasses import dataclass
@@ -11,9 +12,13 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 import corpus
 from accounts import login_required
 from core import get_db, write_one
+from trails_content import CATEGORIES, TRAILS
 
 
-bp = Blueprint("reading_plans", __name__, url_prefix="/planos")
+bp = Blueprint("reading_plans", __name__, url_prefix="/trilhas")
+# Os endereços antigos continuam funcionando: /planos/... leva para /trilhas/...
+legacy = Blueprint("planos_legado", __name__)
+CATEGORY_NAMES = dict(CATEGORIES)
 
 
 @dataclass(frozen=True)
@@ -25,7 +30,9 @@ class Reading:
     chapter: int
     first: int
     last: int
+    context: str
     question: str
+    practice: str
 
     @property
     def key(self):
@@ -38,57 +45,27 @@ class Reading:
 
 @dataclass(frozen=True)
 class Plan:
-    """A chave curta e estável também compõe o endereço compartilhável do plano."""
+    """Uma trilha. O nome da classe é antigo; a chave curta compõe o endereço compartilhável."""
 
     slug: str
     title: str
-    description: str
-    collection: str
+    category: str
     icon: str
-    readings: tuple[Reading, ...]
+    colors: tuple
+    minutes: int
+    level: str
+    need: str
+    description: str
+    readings: tuple
+
+    @property
+    def collection(self):
+        return CATEGORY_NAMES[self.category]
 
 
-# Cada dia tem uma pergunta original para ajudar a voltar ao próprio texto.
-# Acrescentar um dia aqui o disponibiliza a todos, preservando as marcas anteriores.
 PLANS = {
-    plan.slug: plan for plan in (
-        Plan("a-mesa-com-jesus", "À mesa com Jesus",
-             "Três refeições no evangelho de Lucas. Observe quem recebe o convite, quem serve e quem ganha lugar à mesa.",
-             "Evangelhos", "emblem", (
-                 Reading("Um convite inesperado", "LUK", 5, 27, 32,
-                         "Levi deixa tudo e, logo depois, oferece um banquete. Quem se aproxima de Jesus nessa mesa? Quem prefere ficar à distância?"),
-                 Reading("Os lugares do banquete", "LUK", 14, 7, 14,
-                         "Jesus começa falando a quem foi convidado e termina falando a quem convida. O que muda quando você lê o conselho de cada lado da mesa?"),
-                 Reading("O pão em Emaús", "LUK", 24, 28, 35,
-                         "Os viajantes convidam Jesus a ficar. Quem toma a iniciativa quando o pão chega à mesa? Releia o gesto que abre os olhos dos dois."),
-             )),
-        Plan("quando-faltam-palavras", "Quando faltam palavras",
-             "Quatro salmos emprestam palavras para a alegria, a inquietação, a espera e a gratidão.",
-             "Salmos", "feather", (
-                 Reading("Olhar para o céu", "PSA", 8, 3, 9,
-                         "O olhar do salmista passa da lua e das estrelas para os seres humanos. Que responsabilidade acompanha essa mudança de escala?"),
-                 Reading("Repetir uma pergunta", "PSA", 13, 1, 6,
-                         "Leia o salmo em voz baixa. Em que ponto as perguntas dão lugar a um pedido? Que palavras aparecem só no final?"),
-                 Reading("Aprender a esperar", "PSA", 130, 1, 8,
-                         "Compare a espera de quem ora com a das sentinelas. Quando o salmista passa de uma experiência pessoal para um convite a Israel?"),
-                 Reading("Dar nome ao que é bom", "PSA", 103, 1, 5,
-                         "A quem o salmista se dirige logo no início? Observe os verbos usados para lembrar os benefícios que recebeu."),
-             )),
-        Plan("sabedoria-no-cotidiano", "Sabedoria no cotidiano",
-             "Cinco leituras aproximam a sabedoria bíblica de decisões que cabem em um dia comum.",
-             "Vida cotidiana", "leaf", (
-                 Reading("Antes de responder", "JAS", 1, 19, 25,
-                         "O trecho começa falando de ouvir e termina falando de fazer. O que a imagem do espelho acrescenta a esse percurso?"),
-                 Reading("Escolher as palavras", "PRO", 15, 1, 4,
-                         "Quais consequências aparecem ao lado de cada modo de falar? Pense em uma conversa em que a primeira resposta fez diferença."),
-                 Reading("Pedir companhia", "ECC", 4, 9, 12,
-                         "Observe as situações concretas em que duas pessoas se ajudam. Qual delas lembra uma ajuda que você já deu ou recebeu?"),
-                 Reading("Reparar em quem passa", "LUK", 10, 30, 37,
-                         "Que verbos descrevem o cuidado do samaritano? Leia devagar para perceber o que ele faz depois do primeiro socorro."),
-                 Reading("Deixar o amanhã chegar", "MAT", 6, 25, 34,
-                         "Por que Jesus convida quem escuta a observar aves e flores? Como a última frase conversa com as imagens anteriores?"),
-             )),
-    )
+    row[0]: Plan(*row[:9], tuple(Reading(*day) for day in row[9]))
+    for row in TRAILS
 }
 
 
@@ -117,13 +94,27 @@ def _completed():
     return completed
 
 
+def _next_day(plan, done):
+    return next((i for i, reading in enumerate(plan.readings, 1) if reading.key not in done), None)
+
+
 @bp.get("")
 def index():
     """O catálogo abre para visitantes; somente a pessoa autenticada vê o próprio progresso."""
     completed = _completed()
     counts = {plan.slug: sum(day.key in completed[plan.slug] for day in plan.readings)
               for plan in PLANS.values()}
-    return render_template("reading_plans.html", plans=PLANS.values(), counts=counts)
+    theme = request.args.get("tema")
+    if theme not in CATEGORY_NAMES:
+        theme = None
+    shown = [plan for plan in PLANS.values() if theme in (None, plan.category)]
+    # Retomar: a trilha começada e não terminada com mais dias lidos.
+    started = [plan for plan in PLANS.values() if 0 < counts[plan.slug] < len(plan.readings)]
+    resume = max(started, key=lambda plan: counts[plan.slug], default=None)
+    resume_day = _next_day(resume, completed[resume.slug]) if resume else None
+    finished = sum(counts[plan.slug] == len(plan.readings) for plan in PLANS.values())
+    return render_template("reading_plans.html", plans=shown, counts=counts, categories=CATEGORIES, theme=theme,
+                           resume=resume, resume_day=resume_day, finished=finished, total=len(PLANS))
 
 
 @bp.get("/<slug>")
@@ -135,7 +126,7 @@ def detail(slug, day=None):
         abort(404)
     completed = _completed()[slug]
     if day is None:
-        day = next((i for i, reading in enumerate(plan.readings, 1) if reading.key not in completed), 1)
+        day = _next_day(plan, completed) or 1
     if not 1 <= day <= len(plan.readings):
         abort(404)
     reading = plan.readings[day - 1]
@@ -147,8 +138,9 @@ def detail(slug, day=None):
             AND start_verse<=? AND end_verse>=? AND text<>'' ORDER BY start_verse
         """, (reading.book, reading.chapter, reading.last, reading.first)).fetchall()
     count = sum(item.key in completed for item in plan.readings)
+    related = [other for other in PLANS.values() if other.category == plan.category and other.slug != slug][:2]
     return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
-                           verses=verses, completed=completed, count=count)
+                           verses=verses, completed=completed, count=count, related=related)
 
 
 @bp.post("/<slug>/dia/<int:day>/progresso")
@@ -165,7 +157,18 @@ def progress(slug, day):
             abort(403, description="Sua conta está suspensa para novas marcas de leitura.")
         write_one("""INSERT INTO reading_plan_days(user_id, plan_slug, reading_key) VALUES(?,?,?)
                      ON CONFLICT(user_id, plan_slug, reading_key) DO NOTHING""", key)
-        flash(f"Dia {day} marcado como lido.", "toast")
+        import journey
+        journey.award("plan_day", f"{slug}:{plan.readings[day - 1].key}")
+        done = {r[0] for r in get_db().execute(
+            "SELECT reading_key FROM reading_plan_days WHERE user_id=? AND plan_slug=?", (g.user["id"], slug))}
+        already = get_db().execute("SELECT 1 FROM journey_events WHERE user_id=? AND kind='trail_done' AND ref=?",
+                                   (g.user["id"], slug)).fetchone()
+        if all(reading.key in done for reading in plan.readings):
+            if not already:
+                journey.award("trail_done", slug)
+            flash(f"Trilha concluída: {plan.title}. Parabéns!", "toast")
+        else:
+            flash(f"Dia {day} marcado como lido.", "toast")
     elif state == "unread":
         write_one("DELETE FROM reading_plan_days WHERE user_id=? AND plan_slug=? AND reading_key=?", key)
         flash(f"Marca de leitura do dia {day} removida.", "toast")
@@ -173,3 +176,11 @@ def progress(slug, day):
         abort(400)
     # Permanecer no dia lido permite revisitar a pergunta e desfazer o toque.
     return redirect(url_for("reading_plans.detail", slug=slug, day=day, _anchor="progresso"), code=303)
+
+
+@legacy.route("/planos", defaults={"rest": ""}, methods=["GET", "POST"])
+@legacy.route("/planos/<path:rest>", methods=["GET", "POST"])
+def old_address(rest):
+    """308 preserva o método, então um formulário antigo ainda chega ao destino."""
+    target = "/trilhas" + (("/" + rest) if rest else "")
+    return redirect(target, code=308)

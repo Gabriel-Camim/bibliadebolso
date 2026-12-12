@@ -413,12 +413,9 @@ def phone():
 @bp.get("/conta")
 @login_required
 def profile():
-    """Mostra os dados que a pessoa pode consultar sobre a própria conta."""
-    from billing import portal_orders
-
-    user = current_user()
-    return render_template("account_profile.html", user=user,
-                           billing_orders=portal_orders(get_db(), user["id"]))
+    """Visão geral do painel da pessoa. O painel completo vive em panel.py."""
+    import panel
+    return panel.overview()
 
 
 @bp.post("/conta/excluir")
@@ -455,7 +452,7 @@ def delete_account():
     return redirect("/")
 
 
-@bp.get("/admin")
+@bp.get("/ademir")
 @admin_required
 def admin_home():
     """Mostra totais e uma página de cadastros por vez, sem abrir conversas."""
@@ -484,7 +481,7 @@ def admin_home():
     )
 
 
-@bp.post("/admin/contas/<int:user_id>/acesso")
+@bp.post("/ademir/contas/<int:user_id>/acesso")
 @admin_required
 def set_access(user_id):
     """Suspende ou reativa estudos. O titular mantém acesso ao portal financeiro."""

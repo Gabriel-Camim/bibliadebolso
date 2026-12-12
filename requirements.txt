@@ -10,3 +10,5 @@ waitress>=3.0,<4
 phonenumberslite>=9,<10
 # No Windows, fornece ao zoneinfo as regras do fuso do painel financeiro.
 tzdata>=2025.2
+# Foto de perfil: recorta, reduz e remove EXIF. Opcional (sem ela a foto precisa ter até 200 KB).
+Pillow>=10

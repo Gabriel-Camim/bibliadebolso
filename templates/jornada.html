@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Minha jornada · bibliadebolso.com{% endblock %}
+{% block content %}
+<section class="hero-stats">
+  <div class="flame-big" aria-label="Sequência de {{ data.streak }} dias"><div><strong>{{ data.streak }}</strong><small>dia{{ '' if data.streak==1 else 's' }}</small></div></div>
+  <div>
+    <h2>{{ data.level.name }}</h2>
+    <p>{{ data.xp }} pontos{% if data.level.next_at %} · faltam {{ data.level.next_at - data.xp }} para {{ data.level.next_name }}{% endif %}</p>
+    <div class="xp-bar" role="progressbar" aria-valuenow="{{ data.level.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ data.level.progress }}%"></i></div>
+    <p style="margin-top:.7rem">{% if data.done_today %}Hoje já conta na sua sequência.{% else %}Faça qualquer atividade hoje para manter a sequência.{% endif %}</p>
+  </div>
+</section>
+<div class="stat-row">
+  <div class="stat"><strong>{{ data.best }}</strong><span>melhor sequência</span></div>
+  <div class="stat"><strong>{{ data.stats.days }}</strong><span>dias ativos</span></div>
+  <div class="stat"><strong>{{ data.stats.cards }}</strong><span>versículos guardados</span></div>
+  <div class="stat"><strong>{{ data.stats.quizzes }}</strong><span>quizzes feitos</span></div>
+</div>
+<div class="grid-2">
+  <section class="card"><h2>Últimas semanas</h2>
+    <div class="heat" role="img" aria-label="Dias ativos nas últimas 14 semanas">{% for col in grid %}<div>{% for c in col %}<i class="{{ 'on' if c.on }} {{ 'future' if c.future }}" title="{{ c.date }}"></i>{% endfor %}</div>{% endfor %}</div></section>
+  <section class="card"><h2>Continue de onde parou</h2><div class="stack">
+    <a class="button" href="{{ url_for('journey.hoje') }}">{{ icon('flame',17) }} Missões de hoje</a>
+    <a class="button secondary" href="{{ url_for('journey.memorize') }}">{{ icon('layers',17) }} Memorizar</a>
+    <a class="button secondary" href="{{ url_for('affiliates.dashboard') }}">{{ icon('heart',17) }} Indicar e ganhar</a></div></section>
+</div>
+<h2 style="margin:1.6rem 0 .8rem">Conquistas</h2>
+<div class="badges">{% for b in badges %}<article class="badge {{ 'have' if b.have }}"><span class="emoji" aria-hidden="true">{{ b.emoji }}</span><strong>{{ b.title }}</strong><small>{{ b.text }}</small>{% if not b.have %}<div class="bar"><i style="width:{{ (b.progress * 100 / b.need)|round|int }}%"></i></div>{% endif %}</article>{% endfor %}</div>
+{% endblock %}

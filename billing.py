@@ -15,6 +15,7 @@ Assim, os textos digitados no painel são tratados como dados. “Commit”
 confirma em conjunto as alterações de uma transação. “Rollback” as desfaz.
 """
 
+import affiliates
 import hashlib
 import hmac
 import json
@@ -61,7 +62,8 @@ def init_billing(db):
             livemode INTEGER NOT NULL DEFAULT 0,
             payload TEXT NOT NULL, session_id TEXT UNIQUE,
             state TEXT NOT NULL DEFAULT 'pending', customer TEXT,
-            subscription TEXT UNIQUE, sub_status TEXT, status_time INTEGER DEFAULT 0
+            subscription TEXT UNIQUE, sub_status TEXT, status_time INTEGER DEFAULT 0,
+            plan TEXT NOT NULL DEFAULT 'essencial'
         );
         -- Uma segunda aba pode recuperar a mesma tentativa. O índice protege
         -- inclusive quando há duas instâncias do servidor atendendo o leitor.
@@ -105,6 +107,14 @@ def init_billing(db):
             PRIMARY KEY(user_id,livemode)
         );
     """)
+    _ensure_plan_column(db)
+
+
+def _ensure_plan_column(db):
+    """Bancos criados antes dos níveis de plano não têm a coluna; a oferta antiga vira o nível base."""
+    columns = {row[1] for row in db.execute("PRAGMA table_info(billing_orders)")}
+    if "plan" not in columns:
+        db.execute("ALTER TABLE billing_orders ADD COLUMN plan TEXT NOT NULL DEFAULT 'essencial'")
 
 
 def get_offer(db):
@@ -199,7 +209,7 @@ def admin_license_status(db, users):
     return result
 
 
-@bp.post("/admin/contas/<int:user_id>/licenca")
+@bp.post("/ademir/contas/<int:user_id>/licenca")
 @admin_required
 def manual_license(user_id):
     """Somente o dono pode conceder, renovar ou revogar o acesso manual desta conta."""
@@ -375,12 +385,57 @@ def _stripe(path, fields=None, *, idem=None, version="2024-06-20"):
         raise StripeUnavailable from error
 
 
+def _plan_row(db, code):
+    """O nível base é a oferta histórica (billing_offer*); os demais vêm de plans.billing_tiers."""
+    if (code or "essencial") == "essencial":
+        return get_offer(db)
+    import plans
+    return plans.get_plan(db, code)
+
+
+def upgrade_subscription(db, order, target):
+    """Sobe a assinatura existente para um nível mais caro, cobrando a diferença proporcional.
+
+    A Stripe exige um Price para trocar o item de uma assinatura. Criamos o Price do nível sob demanda,
+    com chave de idempotência por (ambiente, nível, valor, revisão): repetir o clique não duplica nada.
+    payment_behavior=error_if_incomplete impede deixar a assinatura em estado pendente se o cartão recusar a diferença.
+    """
+    mode = "live" if _live_mode() else "test"
+    subscription = _stripe("subscriptions/" + order["subscription"])
+    item = subscription["items"]["data"][0]["id"]
+    price = _stripe("prices", {
+        "currency": "brl", "unit_amount": target["price_cents"], "recurring[interval]": "month",
+        "product_data[name]": "Estudo guiado · " + target["name"], "metadata[plan]": target["code"],
+    }, idem=f"preco-{mode}-{target['code']}-{target['price_cents']}-{target['revision']}")
+    _stripe("subscriptions/" + order["subscription"], {
+        "items[0][id]": item, "items[0][price]": price["id"], "proration_behavior": "create_prorations",
+        "payment_behavior": "error_if_incomplete", "metadata[plan]": target["code"],
+    }, idem=f"upgrade-{order['id']}-{target['code']}-{target['revision']}")
+    stamp = int(time.time())
+    with db:
+        db.execute("UPDATE billing_orders SET plan=? WHERE id=?", (target["code"], order["id"]))
+        db.execute("INSERT OR IGNORE INTO billing_events(id,order_id,created,kind,reference,amount) VALUES(?,?,?,?,?,?)",
+                   (f"local/upgrade/{order['id']}/{target['code']}/{target['revision']}", order["id"], stamp,
+                    "plan.upgraded", target["code"], target["price_cents"]))
+
+
 @bp.get("/assinatura")
 def offer():
     """Mostra a passagem de origem e a oferta também para leitores sem conta."""
     db = get_db()
     uid = g.user["id"] if g.user else None
-    return render_template("billing_offer.html", offer=get_offer(db),
+    coupon = affiliates.session_coupon(g.user)
+    offer_row = get_offer(db)
+    try:
+        import plans
+        tiers = [p for p in plans.catalog(db, published_only=True) if not p["base"]]
+        base_credits = next((p["credits"] for p in plans.catalog(db) if p["base"]), 0)
+        equivalents = {p["code"]: plans.equivalents(db, p["credits"]) for p in plans.catalog(db, published_only=True)}
+    except Exception:      # a vitrine nunca cai por causa dos níveis (ex.: banco ainda sem as tabelas novas)
+        tiers, base_credits, equivalents = [], 0, {}
+    return render_template("billing_offer.html", offer=offer_row, coupon=coupon, tiers=tiers, base_credits=base_credits, equivalents=equivalents,
+                           coupon_text=affiliates.describe(coupon) if coupon else "",
+                           first_price=affiliates.discounted_first_month(offer_row["price_cents"], coupon) if coupon else None,
                            verse_id=request.args.get("verse_id", type=int),
                            manageable=_manageable_order(db, uid) if uid else None,
                            ready=_configured(), live=_live_mode())
@@ -450,8 +505,9 @@ def checkout():
     # depois do commit, permitindo que outros leitores continuem usando o site.
     db.execute("BEGIN IMMEDIATE")
     try:
-        plan = get_offer(db)
-        if (not _form_matches_stripe_mode() or not plan["published"]
+        plan_code = request.form.get("plan") or "essencial"
+        plan = _plan_row(db, plan_code)
+        if (plan is None or not _form_matches_stripe_mode() or not plan["published"]
                 or request.form.get("revision", type=int) != plan["revision"]):
             db.rollback()
             flash("A oferta mudou. Confira os detalhes antes de continuar.")
@@ -463,18 +519,39 @@ def checkout():
         mode = _live_mode()
         order = db.execute("SELECT * FROM billing_orders WHERE user_id=? AND livemode=? AND state='pending'",
                            (uid, mode)).fetchone()
+        stale = None
+        if order and order["plan"] != plan_code:
+            # A pessoa trocou de plano antes de pagar: a tentativa anterior não vale mais. (Mudança de preço no
+            # mesmo plano segue o caminho antigo abaixo: recupera a sessão e a expira.)
+            stale = order
+            db.execute("UPDATE billing_orders SET state='expired' WHERE id=?", (order["id"],))
+            order = None
         if not order:
             token = uuid.uuid4().hex
             now = int(time.time())
             payload = _checkout_fields(plan, token, now)
+            # O cupom da sessão é revalidado aqui. A Stripe aplica o desconto
+            # e confere o limite de usos; o site só registra a vinculação.
+            coupon = affiliates.checkout_coupon(db, g.user)
+            if coupon:
+                payload["discounts[0][coupon]"] = coupon["code"]
             db.execute("""INSERT INTO billing_orders
-                (id,user_id,verse_id,offer_revision,created,payload,livemode) VALUES(?,?,?,?,?,?,?)""",
-                       (token, uid, verse_id, plan["revision"], now, json.dumps(payload), mode))
+                (id,user_id,verse_id,offer_revision,created,payload,livemode,plan) VALUES(?,?,?,?,?,?,?,?)""",
+                       (token, uid, verse_id, plan["revision"], now, json.dumps(payload), mode, plan_code))
+            if coupon:
+                affiliates.record_redemption(db, token, coupon, uid)
             order = db.execute("SELECT * FROM billing_orders WHERE id=?", (token,)).fetchone()
         db.commit()
     except Exception:
         db.rollback()
         raise
+    if stale:
+        try:      # melhor esforço: impede pagar sem querer a sessão do plano abandonado
+            abandoned = {"id": stale["session_id"]} if stale["session_id"] else _recover_attempt(stale)
+            if abandoned and abandoned.get("id") and abandoned.get("status", "open") == "open":
+                _stripe("checkout/sessions/" + abandoned["id"] + "/expire", {})
+        except StripeUnavailable:
+            pass
     try:
         # A Stripe exige ao menos 30 minutos para a expiração de uma sessão
         # nova. Passada essa janela de criação, reconciliamos a tentativa
@@ -486,9 +563,9 @@ def checkout():
         # A resposta de uma criação pode ter se perdido. Mesmo que o POST
         # idempotente a recupere agora, jamais devolvemos a URL de outra revisão.
         # Conferimos de novo após a rede: o dono pode ter editado a oferta.
-        current_offer = get_offer(db)
+        current_offer = _plan_row(db, order["plan"])
         if checkout_session["status"] == "open" and (
-                not current_offer["published"] or order["offer_revision"] != current_offer["revision"]):
+                current_offer is None or not current_offer["published"] or order["offer_revision"] != current_offer["revision"]):
             checkout_session = _stripe("checkout/sessions/" + checkout_session["id"] + "/expire", {})
     except StripeUnavailable:
         flash("O checkout está temporariamente indisponível. Tente novamente.")
@@ -728,6 +805,7 @@ def _record_adjustment(db, key, order_id, invoice, category, amount, stamp, stat
         AND NOT (billing_adjustments.status IN ('failed','canceled')
         AND excluded.status='succeeded')""",
                (key, order_id, invoice, category, amount, stamp, status or ""))
+    affiliates.on_adjustment(db, order_id, key, amount, status or "", stamp)
 
 
 def _process_event(db, event, prepared):
@@ -742,6 +820,12 @@ def _process_event(db, event, prepared):
     stamp = event["created"]
     amount = None
     order_id = None
+    # Pedidos da loja (Bíblia NFC) usam a mesma conta Stripe, mas outra tabela.
+    if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
+            and (obj.get("metadata") or {}).get("shop_order"):
+        import shop
+        shop.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)
+        return
     if kind in ("checkout.session.completed", "checkout.session.expired"):
         token = (obj.get("metadata") or {}).get("order")
         order = db.execute("SELECT id FROM billing_orders WHERE id=? AND livemode=?",
@@ -753,6 +837,8 @@ def _process_event(db, event, prepared):
                     THEN state ELSE ? END,session_id=?,customer=coalesce(?,customer),
                     subscription=coalesce(?,subscription) WHERE id=?""",
                        (state, reference, _id(obj.get("customer")), _id(obj.get("subscription")), order_id))
+            if state == "complete":
+                affiliates.on_checkout_complete(db, order_id)
     elif kind in SUBSCRIPTION_EVENTS:
         token = (obj.get("metadata") or {}).get("order")
         order = db.execute("SELECT * FROM billing_orders WHERE (id=? OR subscription=?) AND livemode=?",
@@ -790,6 +876,7 @@ def _process_event(db, event, prepared):
                 db.execute("""INSERT OR IGNORE INTO billing_invoices
                     (invoice,order_id,charge,amount,period_end) VALUES(?,?,?,?,?)""",
                            (reference, order_id, prepared["charge"], amount, _subscription_period(obj)))
+                affiliates.on_invoice_paid(db, order_id, reference, amount, stamp)
     elif kind in ADJUSTMENT_EVENTS and obj.get("currency")=="brl":
         order_id, invoice = prepared["order_id"], prepared["invoice"]
         if order_id:
@@ -849,11 +936,16 @@ def webhook():
     except Exception:
         db.rollback()
         raise
+    try:
+        import shop
+        shop.flush_emails()
+    except Exception:  # e-mail nunca deve fazer a Stripe repetir o evento
+        current_app.logger.warning("Falha ao enviar e-mails de pedidos da loja.")
     return "", 204
 
 
-@bp.get("/admin/checkout")
-@bp.post("/admin/checkout")
+@bp.get("/ademir/checkout")
+@bp.post("/ademir/checkout")
 @admin_required
 def admin_checkout():
     """Administra detalhes enviados ao checkout e pagina todas as operações."""
@@ -898,7 +990,7 @@ EVENT_LABELS = {
     "checkout.started": "Checkout iniciado",
     "checkout.session.completed": "Checkout concluído", "checkout.session.expired": "Checkout expirado",
     "customer.subscription.created": "Assinatura criada", "customer.subscription.updated": "Assinatura atualizada",
-    "customer.subscription.deleted": "Assinatura encerrada", "invoice.paid": "Fatura paga",
+    "customer.subscription.deleted": "Assinatura encerrada", "plan.upgraded": "Upgrade de plano", "invoice.paid": "Fatura paga",
     "invoice.payment_failed": "Pagamento recusado", "refund.created": "Reembolso criado",
     "refund.updated": "Reembolso atualizado", "refund.failed": "Falha no reembolso",
     "charge.dispute.funds_withdrawn": "Contestação debitada",

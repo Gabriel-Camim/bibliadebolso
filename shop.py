@@ -1,0 +1,1223 @@
+"""Loja da Bíblia NFC: catálogo, carrinho, frete próprio, pagamento e pedidos.
+
+Princípios
+- O servidor sempre recalcula preços, descontos e frete. O navegador só envia
+  produto, quantidade, estado e dados de entrega.
+- Pagamento por Stripe Checkout (cartão e PIX, conforme o painel da Stripe) ou por
+  PIX manual com desconto. O dono confirma o PIX no painel.
+- O envio é do próprio dono: tabela de frete por estado, retirada opcional e código
+  de rastreio informado no painel.
+- Cada unidade paga gera um código NFC. Gravado na tag, ele abre /n/<código>, que
+  leva ao Versículo do dia e dá pontos na Jornada de quem toca o chaveiro.
+- Gatilhos de compra só usam fatos reais: estoque, faixa de frete grátis, desconto
+  por quantidade, prazo de entrega e avaliações de compradores verificados.
+
+Os dados desta loja ficam em tabelas próprias (shop_*). Nada aqui altera as
+assinaturas existentes. A confirmação de pagamento chega por billing.py
+(webhook assinado), que chama on_session().
+"""
+import base64
+import csv
+import io
+import json
+import os
+import re
+import secrets
+import time
+import unicodedata
+from datetime import datetime, timedelta, timezone
+
+import requests
+from flask import (Blueprint, after_this_request, Response, abort, current_app, flash, g, jsonify, redirect,
+                   render_template, request, session, url_for)
+
+from accounts import admin_required, current_user, login_required
+from core import get_db
+
+bp = Blueprint("shop", __name__)
+BRASILIA = timezone(timedelta(hours=-3))
+CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"
+STATUS_LABEL = {
+    "pending": "Aguardando pagamento", "awaiting_pix": "Aguardando PIX", "paid": "Pago",
+    "preparing": "Em preparação", "shipped": "Enviado", "delivered": "Entregue",
+    "cancelled": "Cancelado", "refunded": "Reembolsado",
+}
+OPEN_STATUSES = ("pending", "awaiting_pix")
+UFS = ("AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO").split()
+REGIONS = {
+    "Sudeste": "SP RJ MG ES", "Sul": "PR SC RS", "Centro-Oeste": "DF GO MT MS",
+    "Nordeste": "BA SE AL PE PB RN CE PI MA", "Norte": "AM PA AC RO RR AP TO",
+}
+DEFAULT_SHIPPING = {  # UF: (centavos, dias mínimos, dias máximos)
+    **{uf: (1490, 3, 6) for uf in REGIONS["Sudeste"].split()},
+    **{uf: (1790, 4, 8) for uf in REGIONS["Sul"].split()},
+    **{uf: (1990, 5, 9) for uf in REGIONS["Centro-Oeste"].split()},
+    **{uf: (2290, 6, 11) for uf in REGIONS["Nordeste"].split()},
+    **{uf: (2690, 8, 14) for uf in REGIONS["Norte"].split()},
+}
+DEFAULT_SETTINGS = {
+    "free_shipping_cents": "9900",     # frete grátis a partir deste subtotal (já com descontos)
+    "bundle2_pct": "10",               # 2 unidades
+    "bundle3_pct": "15",               # 3 ou mais
+    "manual_pix_pct": "5",             # desconto extra no PIX manual (0 desliga)
+    "pix_key": "",
+    "pix_instructions": "Faça o PIX e envie o comprovante respondendo ao e-mail de confirmação ou pelo WhatsApp.",
+    "handling_days": "2",              # dias úteis para postar depois do pagamento
+    "low_stock": "12",                 # mostra “restam N” quando o estoque cai a este valor
+    "social_proof_min": "10",          # só exibe “N enviadas” a partir deste total real
+    "pickup_enabled": "0", "pickup_text": "Retirada em mãos combinada pelo WhatsApp.",
+    "whatsapp": "", "contact_email": "", "abandon_coupon": "",
+    "affiliate_shop_pct": "10",        # comissão do afiliado sobre o valor dos produtos
+}
+SEED_PRODUCT = {
+    "slug": "biblia-nfc", "name": "Bíblia NFC · Chaveiro",
+    "tagline": "A Palavra no seu chaveiro. Encoste o celular e abra o versículo do dia.",
+    "description": ("Uma Bíblia em miniatura impressa em 3D, com capa preta, páginas brancas e detalhes dourados. "
+                    "Dentro dela há uma tag NFC de 25 mm: ao encostar o celular, o site abre o Versículo do dia "
+                    "e registra a sua sequência na Jornada. Tamanho aproximado de 42 × 52 mm, com 10 mm de espessura. "
+                    "Acompanha argola para chaves."),
+    "price_cents": 4990, "compare_cents": 0, "stock": 25, "sort": 1,
+}
+SPECS = [("Tamanho", "42 × 52 mm, 10 mm de espessura"), ("Cores", "Preto, branco e dourado"),
+         ("Tag NFC", "25 mm, embutida no miolo"), ("Funciona com", "iPhone XS ou mais novo e Android com NFC"),
+         ("Envio", "Postagem própria, com código de rastreio")]
+FAQ = [
+    ("Como funciona o NFC?", "Basta aproximar a parte de trás do celular do chaveiro. O navegador abre o Versículo do dia no bibliadebolso.com. Não precisa instalar aplicativo."),
+    ("Funciona no meu celular?", "Funciona em iPhones a partir do XS e na maioria dos Androids com NFC ligado. Capas muito grossas ou metálicas podem atrapalhar a leitura."),
+    ("Posso devolver?", "Sim. Por lei, em compras online você tem 7 dias após o recebimento para desistir. Fale com a gente e combinamos a devolução."),
+    ("Quanto tempo leva para chegar?", "Postamos em poucos dias úteis depois da confirmação do pagamento. O prazo da transportadora aparece no carrinho, conforme o seu estado."),
+    ("O que acontece se eu não tiver NFC?", "O chaveiro continua sendo uma Bíblia de bolso. Dá para abrir o site normalmente pelo endereço impresso na embalagem."),
+]
+
+
+# ───────────────────────── Banco ─────────────────────────
+
+def _add_columns(db, table, columns):
+    have = {row[1] for row in db.execute(f"PRAGMA table_info({table})")}
+    for name, ddl in columns.items():
+        if name not in have:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}")
+
+
+PRODUCT_COLUMNS = {
+    "kind": "TEXT NOT NULL DEFAULT 'varejo'",          # varejo (unidade) ou lote (pacote com várias unidades)
+    "sku": "TEXT NOT NULL DEFAULT ''",
+    "pack_qty": "INTEGER NOT NULL DEFAULT 1",          # unidades físicas dentro de cada item vendido
+    "base_slug": "TEXT NOT NULL DEFAULT ''",           # de qual produto sai o estoque (vazio = estoque próprio)
+    "min_qty": "INTEGER NOT NULL DEFAULT 1", "max_qty": "INTEGER NOT NULL DEFAULT 10",
+    "tiers": "TEXT NOT NULL DEFAULT '[]'",             # [[quantidade mínima, preço unitário em centavos], ...]
+    "cost_cents": "INTEGER NOT NULL DEFAULT 0",        # custo de produção por item vendido, para a margem
+    "weight_g": "INTEGER NOT NULL DEFAULT 0",
+    "ship_mode": "TEXT NOT NULL DEFAULT 'tabela'",     # tabela (por estado), fixo (valor por item) ou gratis
+    "ship_flat_cents": "INTEGER NOT NULL DEFAULT 0",
+    "lead_days": "INTEGER NOT NULL DEFAULT 0",         # dias extras de produção (lotes grandes)
+}
+ORDER_COLUMNS = {
+    "channel": "TEXT NOT NULL DEFAULT 'varejo'", "company": "TEXT NOT NULL DEFAULT ''", "document": "TEXT NOT NULL DEFAULT ''",
+    "invoice_number": "TEXT NOT NULL DEFAULT ''", "invoice_key": "TEXT NOT NULL DEFAULT ''", "invoice_url": "TEXT NOT NULL DEFAULT ''",
+    "invoice_date": "TEXT NOT NULL DEFAULT ''", "cost_cents": "INTEGER NOT NULL DEFAULT 0",
+    "mail_tracking_at": "INTEGER NOT NULL DEFAULT 0", "preparing_at": "INTEGER", "internal_note": "TEXT NOT NULL DEFAULT ''",
+}
+
+
+def init_shop(db):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS shop_products (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, name TEXT NOT NULL,
+            tagline TEXT NOT NULL DEFAULT '', description TEXT NOT NULL DEFAULT '',
+            price_cents INTEGER NOT NULL CHECK(price_cents>=0), compare_cents INTEGER NOT NULL DEFAULT 0,
+            stock INTEGER NOT NULL DEFAULT 0, active INTEGER NOT NULL DEFAULT 1,
+            images TEXT NOT NULL DEFAULT '[]', nfc INTEGER NOT NULL DEFAULT 1, sort INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS shop_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS shop_shipping (
+            uf TEXT PRIMARY KEY, price_cents INTEGER NOT NULL, days_min INTEGER NOT NULL, days_max INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS shop_media (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, mime TEXT NOT NULL, data TEXT NOT NULL, created INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS shop_orders (
+            id TEXT PRIMARY KEY, number INTEGER NOT NULL UNIQUE, user_id INTEGER, email TEXT NOT NULL,
+            name TEXT NOT NULL, phone TEXT NOT NULL DEFAULT '', cep TEXT NOT NULL DEFAULT '',
+            street TEXT NOT NULL DEFAULT '', street_no TEXT NOT NULL DEFAULT '', complement TEXT NOT NULL DEFAULT '',
+            district TEXT NOT NULL DEFAULT '', city TEXT NOT NULL DEFAULT '', uf TEXT NOT NULL DEFAULT '',
+            delivery TEXT NOT NULL DEFAULT 'envio', method TEXT NOT NULL DEFAULT 'stripe',
+            items TEXT NOT NULL, subtotal INTEGER NOT NULL, discount INTEGER NOT NULL DEFAULT 0,
+            pix_discount INTEGER NOT NULL DEFAULT 0, shipping INTEGER NOT NULL DEFAULT 0, total INTEGER NOT NULL,
+            coupon TEXT NOT NULL DEFAULT '', affiliate_id INTEGER, gift_message TEXT NOT NULL DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'pending', session_id TEXT, livemode INTEGER NOT NULL DEFAULT 0,
+            created INTEGER NOT NULL, paid_at INTEGER, shipped_at INTEGER, delivered_at INTEGER,
+            carrier TEXT NOT NULL DEFAULT '', tracking TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '',
+            mail_paid INTEGER NOT NULL DEFAULT 0, mail_shipped INTEGER NOT NULL DEFAULT 0,
+            reminded INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS shop_orders_status ON shop_orders(status, created);
+        CREATE INDEX IF NOT EXISTS shop_orders_user ON shop_orders(user_id, created);
+        CREATE TABLE IF NOT EXISTS shop_nfc (
+            code TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
+            idx INTEGER NOT NULL, user_id INTEGER, taps INTEGER NOT NULL DEFAULT 0, last_tap INTEGER
+        );
+        CREATE TABLE IF NOT EXISTS shop_reviews (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, order_id TEXT NOT NULL UNIQUE,
+            name TEXT NOT NULL, rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), body TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending', created INTEGER NOT NULL
+        );
+    """)
+    _add_columns(db, "shop_products", PRODUCT_COLUMNS)
+    _add_columns(db, "shop_orders", ORDER_COLUMNS)
+    if not db.execute("SELECT 1 FROM shop_products LIMIT 1").fetchone():
+        images = json.dumps(["static:shop/capa-frente.svg", "static:shop/capa-verso.svg"])
+        with db:
+            db.execute("""INSERT INTO shop_products(slug,name,tagline,description,price_cents,compare_cents,stock,images,sort)
+                          VALUES(?,?,?,?,?,?,?,?,?)""",
+                       (SEED_PRODUCT["slug"], SEED_PRODUCT["name"], SEED_PRODUCT["tagline"], SEED_PRODUCT["description"],
+                        SEED_PRODUCT["price_cents"], SEED_PRODUCT["compare_cents"], SEED_PRODUCT["stock"], images,
+                        SEED_PRODUCT["sort"]))
+    if not db.execute("SELECT 1 FROM shop_shipping LIMIT 1").fetchone():
+        with db:
+            db.executemany("INSERT INTO shop_shipping(uf,price_cents,days_min,days_max) VALUES(?,?,?,?)",
+                           [(uf, *vals) for uf, vals in DEFAULT_SHIPPING.items()])
+
+
+def setting(key):
+    row = get_db().execute("SELECT value FROM shop_settings WHERE key=?", (key,)).fetchone()
+    return row["value"] if row else DEFAULT_SETTINGS[key]
+
+
+def setting_int(key):
+    try:
+        return int(setting(key))
+    except ValueError:
+        return int(DEFAULT_SETTINGS[key] or 0)
+
+
+def _now():
+    return int(time.time())
+
+
+def _live():
+    from billing import _live_mode
+    return int(_live_mode())
+
+
+# ───────────────────────── Preço e frete ─────────────────────────
+
+def product_images(product):
+    out = []
+    for ref in json.loads(product["images"] or "[]"):
+        if ref.startswith("static:"):
+            out.append(url_for("static", filename=ref[7:]))
+        elif ref.startswith("media:"):
+            out.append(url_for("shop.media", media_id=int(ref[6:])))
+    return out
+
+
+def shipping_for(uf, subtotal_after, delivery="envio"):
+    """Devolve (centavos, dias_min, dias_max, gratis)."""
+    if delivery == "retirada" and setting("pickup_enabled") == "1":
+        return 0, 0, 0, True
+    row = get_db().execute("SELECT * FROM shop_shipping WHERE uf=?", ((uf or "").upper(),)).fetchone()
+    if not row:
+        return None
+    free = subtotal_after >= setting_int("free_shipping_cents") > 0
+    return (0 if free else row["price_cents"]), row["days_min"], row["days_max"], free
+
+
+def bundle_percent(quantity):
+    if quantity >= 3:
+        return setting_int("bundle3_pct")
+    if quantity == 2:
+        return setting_int("bundle2_pct")
+    return 0
+
+
+def shop_coupon(code, user=None):
+    """Cupom válido para a loja. Retorna (cupom, motivo)."""
+    import affiliates
+    coupon = affiliates.get_coupon(code) if code else None
+    ok, reason = affiliates.validate(coupon, user, scope="loja")
+    return (coupon if ok else None), reason
+
+
+def parse_tiers(raw):
+    try:
+        tiers = sorted((int(q), int(p)) for q, p in json.loads(raw or "[]"))
+    except (ValueError, TypeError):
+        return []
+    return [(q, p) for q, p in tiers if q > 0 and p >= 0]
+
+
+def tier_price(product, qty):
+    """Preço unitário pela maior faixa de quantidade já atingida."""
+    price = product["price_cents"]
+    for minimum, tier in parse_tiers(product["tiers"]):
+        if qty >= minimum:
+            price = tier
+    return price
+
+
+def available(db, product):
+    """Quantos itens deste anúncio ainda podem ser vendidos. Lotes tiram do estoque do produto-base."""
+    pack = max(1, product["pack_qty"])
+    base = product["base_slug"]
+    if base and base != product["slug"]:
+        row = db.execute("SELECT stock FROM shop_products WHERE slug=?", (base,)).fetchone()
+        return (row["stock"] if row else 0) // pack
+    return product["stock"] // pack
+
+
+def cart_items(db, cart):
+    """Linhas do carrinho como dicionários: price_cents já traz a faixa de quantidade e stock traz a disponibilidade."""
+    items = []
+    for slug, qty in cart.items():
+        row = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
+        if not row or qty <= 0:
+            continue
+        product = dict(row)
+        qty = max(product["min_qty"], min(int(qty), product["max_qty"]))
+        product["list_price_cents"] = row["price_cents"]
+        product["price_cents"] = tier_price(row, qty)
+        product["stock"] = available(db, row)
+        items.append((product, qty))
+    return items
+
+
+def price_cart(db, cart, uf="", coupon=None, method="stripe", delivery="envio"):
+    items = cart_items(db, cart)
+    quantity = sum(q for _, q in items)
+    subtotal = sum(p["price_cents"] * q for p, q in items)
+    # Desconto por combo e cupom valem só para o varejo; o lote já tem a sua tabela de preços por faixa.
+    retail = [(p, q) for p, q in items if p["kind"] == "varejo"]
+    retail_qty = sum(q for _, q in retail)
+    retail_subtotal = sum(p["price_cents"] * q for p, q in retail)
+    pct_bundle = bundle_percent(retail_qty)
+    pct_coupon = coupon["percent_off"] if coupon else 0
+    pct = max(pct_bundle, pct_coupon)
+    discount = round(retail_subtotal * pct / 100)
+    reason = ("coupon" if pct_coupon >= pct_bundle else "bundle") if pct else ""
+    pix_pct = setting_int("manual_pix_pct") if method == "pix" else 0
+    pix_discount = round((subtotal - discount) * pix_pct / 100)
+    after = subtotal - discount - pix_discount
+    ship = shipping_for(uf, after, delivery) if (uf or delivery == "retirada") else None
+    shipping = 0
+    if ship and delivery != "retirada":
+        # O frete grátis por valor zera a tabela por estado; o valor fixo por item que você definiu num anúncio continua valendo.
+        table_part = 0 if ship[3] else (ship[0] if any(p["ship_mode"] == "tabela" for p, _ in items) else 0)
+        flat_part = sum(p["ship_flat_cents"] * q for p, q in items if p["ship_mode"] == "fixo")
+        shipping = table_part + flat_part
+        lead = max((p["lead_days"] for p, _ in items), default=0)
+        ship = (shipping, ship[1] + lead, ship[2] + lead, shipping == 0)
+    free_at = setting_int("free_shipping_cents")
+    return {
+        "lines": items, "quantity": quantity, "subtotal": subtotal, "discount": discount, "discount_pct": pct,
+        "discount_reason": reason, "pix_discount": pix_discount, "after": after, "ship": ship,
+        "shipping": shipping, "total": after + shipping,
+        "free_missing": max(0, free_at - after) if free_at and quantity else 0, "free_at": free_at,
+        "next_bundle": (2 - retail_qty, setting_int("bundle2_pct")) if retail_qty == 1 and setting_int("bundle2_pct") else
+                       ((3 - retail_qty, setting_int("bundle3_pct")) if retail_qty == 2 and setting_int("bundle3_pct") else None),
+    }
+
+
+def _cart():
+    cart = session.get("cart")
+    return cart if isinstance(cart, dict) else {}
+
+
+def _social_proof(db):
+    count = db.execute("""SELECT coalesce(sum(json_extract(j.value,'$.qty')),0) FROM shop_orders o,
+                          json_each(o.items) j WHERE o.status IN ('paid','preparing','shipped','delivered')
+                          AND o.livemode=?""", (_live(),)).fetchone()[0]
+    return int(count) if count >= setting_int("social_proof_min") else 0
+
+
+def _reviews(db, product_id):
+    rows = db.execute("SELECT * FROM shop_reviews WHERE product_id=? AND status='approved' ORDER BY created DESC LIMIT 20",
+                      (product_id,)).fetchall()
+    avg = round(sum(r["rating"] for r in rows) / len(rows), 1) if rows else 0
+    return rows, avg
+
+
+# ───────────────────────── Vitrine ─────────────────────────
+
+@bp.app_context_processor
+def shop_context():
+    cart = session.get("cart") if session else None
+    count = sum(v for v in cart.values() if isinstance(v, int)) if isinstance(cart, dict) else 0
+    return {"cart_count": count}
+
+
+@bp.get("/loja")
+def home():
+    db = get_db()
+    products = db.execute("SELECT * FROM shop_products WHERE active=1 AND kind='varejo' ORDER BY sort, id").fetchall()
+    if len(products) == 1:
+        return redirect(url_for("shop.product", slug=products[0]["slug"]), code=302)
+    return render_template("shop_home.html", products=products, images=product_images)
+
+
+@bp.get("/loja/<slug>")
+def product(slug):
+    db = get_db()
+    item = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
+    if item is None:
+        abort(404)
+    if item["kind"] == "lote":
+        return redirect(url_for("shop.wholesale") + "#" + slug, code=302)
+    reviews, avg = _reviews(db, item["id"])
+    uf = session.get("uf", "")
+    one = price_cart(db, {slug: 1}, uf)
+    tiers = [(q, price_cart(db, {slug: q}, uf)) for q in (1, 2, 3) if q == 1 or item["stock"] >= q]
+    return render_template(
+        "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, tiers=tiers,
+        sold=_social_proof(db), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
+        bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
+        handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1")
+
+
+@bp.get("/loja/midia/<int:media_id>")
+def media(media_id):
+    row = get_db().execute("SELECT mime,data FROM shop_media WHERE id=?", (media_id,)).fetchone()
+    if row is None:
+        abort(404)
+    resp = Response(base64.b64decode(row["data"]), mimetype=row["mime"])
+    resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    return resp
+
+
+@bp.get("/loja/frete")
+def shipping_quote():
+    """Estimativa de prazo e valor para o estado informado."""
+    db = get_db()
+    uf = request.args.get("uf", "").upper()[:2]
+    qty = max(1, min(request.args.get("qty", 1, type=int), 10))
+    slug = request.args.get("slug", "")
+    if uf not in UFS:
+        return jsonify(error="Estado inválido."), 400
+    session["uf"] = uf
+    priced = price_cart(db, {slug: qty} if slug else _cart(), uf)
+    ship = priced["ship"]
+    return jsonify(price=ship[0], min=ship[1], max=ship[2], free=ship[3], free_missing=priced["free_missing"],
+                   handling=setting_int("handling_days")) if ship else (jsonify(error="Não entregamos nesse estado."), 404)
+
+
+# ───────────────────────── Carrinho ─────────────────────────
+
+@bp.post("/loja/carrinho/adicionar")
+def cart_add():
+    db = get_db()
+    slug = request.form.get("slug", "")
+    product_row = db.execute("SELECT * FROM shop_products WHERE slug=? AND active=1", (slug,)).fetchone()
+    if product_row is None:
+        abort(404)
+    qty = max(1, request.form.get("qty", 1, type=int) or 1)
+    cart = dict(_cart())
+    cart[slug] = min(product_row["max_qty"], max(product_row["min_qty"], cart.get(slug, 0) + qty))
+    stock = available(db, product_row)
+    if cart[slug] > stock:
+        cart[slug] = max(stock, 0)
+        flash("Temos apenas %d em estoque." % stock if stock else "Produto esgotado no momento.")
+        if not cart[slug]:
+            cart.pop(slug)
+    elif cart[slug] == product_row["min_qty"] and product_row["min_qty"] > 1 and qty < product_row["min_qty"]:
+        flash(f"A compra mínima deste anúncio é de {product_row['min_qty']}.")
+    session["cart"] = cart
+    return redirect(url_for("shop.cart") if request.form.get("go") != "stay" else url_for("shop.product", slug=slug), code=303)
+
+
+@bp.post("/loja/carrinho/atualizar")
+def cart_update():
+    db = get_db()
+    cart = {}
+    for slug in list(_cart()):
+        qty = request.form.get("qty_" + slug, type=int)
+        row = db.execute("SELECT * FROM shop_products WHERE slug=?", (slug,)).fetchone()
+        if qty and qty > 0 and row:
+            cart[slug] = max(row["min_qty"], min(qty, row["max_qty"], max(available(db, row), 0)))
+    session["cart"] = cart
+    uf = request.form.get("uf", "").upper()
+    if uf in UFS:
+        session["uf"] = uf
+    return redirect(url_for("shop.cart"), code=303)
+
+
+@bp.post("/loja/carrinho/cupom")
+def cart_coupon():
+    code = request.form.get("code", "").strip()
+    if request.form.get("remover"):
+        session.pop("shop_coupon", None)
+    else:
+        coupon, reason = shop_coupon(code, current_user())
+        if coupon:
+            session["shop_coupon"] = coupon["code"]
+            flash(f"Cupom {coupon['code']} aplicado.", "toast")
+        else:
+            flash(reason or "Digite o código do cupom.")
+    return redirect(url_for("shop.cart"), code=303)
+
+
+@bp.get("/loja/carrinho")
+def cart():
+    db = get_db()
+    coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
+    uf = session.get("uf", "")
+    priced = price_cart(db, _cart(), uf, coupon, "stripe")
+    pix = price_cart(db, _cart(), uf, coupon, "pix") if setting_int("manual_pix_pct") else None
+    return render_template("shop_cart.html", c=priced, pix=pix, pix_pct=setting_int("manual_pix_pct"), coupon=coupon, uf=uf, ufs=UFS,
+                           images=product_images, pickup=setting("pickup_enabled") == "1")
+
+
+# ───────────────────────── Checkout ─────────────────────────
+
+def _clean(value, limit=120):
+    return re.sub(r"\s+", " ", (value or "")).strip()[:limit]
+
+
+def _next_number(db):
+    row = db.execute("SELECT coalesce(max(number),1000)+1 FROM shop_orders").fetchone()
+    return row[0]
+
+
+@bp.route("/loja/finalizar", methods=["GET", "POST"])
+def checkout():
+    db = get_db()
+    user = current_user()
+    coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
+    if not cart_items(db, _cart()):
+        flash("Seu carrinho está vazio.")
+        return redirect(url_for("shop.home"))
+    method = request.values.get("method", "stripe")
+    method = method if method in ("stripe", "pix") else "stripe"
+    if method == "pix" and not setting_int("manual_pix_pct") and not setting("pix_key"):
+        method = "stripe"
+    delivery = request.values.get("delivery", "envio")
+    if request.method == "GET":
+        uf = session.get("uf", "")
+        return render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery),
+                               pix=price_cart(db, _cart(), uf, coupon, "pix"), coupon=coupon, ufs=UFS, uf=uf,
+                               user=user, method=method, delivery=delivery,
+                               pickup=setting("pickup_enabled") == "1", pix_pct=setting_int("manual_pix_pct"),
+                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready())
+    form = request.form
+    uf = form.get("uf", "").upper()
+    delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
+    name, email = _clean(form.get("name")), _clean(form.get("email"), 160).lower()
+    cep = re.sub(r"\D", "", form.get("cep", ""))[:8]
+    street, district, city = _clean(form.get("street")), _clean(form.get("district")), _clean(form.get("city"))
+    errors = []
+    if len(name) < 3: errors.append("Informe o nome completo.")
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email): errors.append("Informe um e-mail válido.")
+    if delivery == "envio":
+        if uf not in UFS: errors.append("Escolha o estado.")
+        if len(cep) != 8: errors.append("O CEP precisa ter 8 números.")
+        if not (street and _clean(form.get("street_no")) and district and city): errors.append("Complete o endereço de entrega.")
+    priced = price_cart(db, _cart(), uf, coupon, method, delivery)
+    if delivery == "envio" and not priced["ship"] and uf in UFS: errors.append("Não entregamos nesse estado.")
+    for product_row, qty in priced["lines"]:
+        if qty > product_row["stock"]:
+            errors.append(f"“{product_row['name']}” tem apenas {product_row['stock']} em estoque.")
+    if not priced["lines"]: errors.append("Seu carrinho está vazio.")
+    if method == "stripe" and not _stripe_ready(): errors.append("O pagamento online ainda está em preparação. Escolha PIX.")
+    if errors:
+        for message in errors:
+            flash(message)
+        return redirect(url_for("shop.checkout", method=method, delivery=delivery), code=303)
+    session["uf"] = uf if uf in UFS else session.get("uf", "")
+    import affiliates
+    affiliate_id = coupon["affiliate_id"] if coupon and coupon["affiliate_id"] else affiliates.session_affiliate_id()
+    order_id = secrets.token_urlsafe(9)
+    lines = [{"slug": p["slug"], "name": p["name"], "qty": q, "unit": p["price_cents"], "nfc": p["nfc"],
+              "pack": p["pack_qty"], "base": p["base_slug"] or p["slug"], "cost": p["cost_cents"], "kind": p["kind"]}
+             for p, q in priced["lines"]]
+    channel = "atacado" if any(p["kind"] == "lote" for p, _ in priced["lines"]) else "varejo"
+    cost_total = sum(p["cost_cents"] * q for p, q in priced["lines"])
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
+                      city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
+                      gift_message,status,livemode,created,channel,company,document,cost_cents)
+                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                   (order_id, _next_number(db), user["id"] if user else None, email, name,
+                    _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
+                    _clean(form.get("complement"), 60), district, city, uf if delivery == "envio" else "",
+                    delivery, method, json.dumps(lines), priced["subtotal"], priced["discount"], priced["pix_discount"],
+                    priced["shipping"], priced["total"], coupon["code"] if coupon else "", affiliate_id,
+                    _clean(form.get("gift_message"), 240) if form.get("gift") else "",
+                    "awaiting_pix" if method == "pix" else "pending", _live(), _now(), channel,
+                    _clean(form.get("company"), 120), re.sub(r"[^0-9A-Za-z./-]", "", form.get("document", ""))[:20], cost_total))
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    if method == "pix":
+        return redirect(url_for("shop.order", order_id=order_id), code=303)
+    return _start_stripe(order_id)
+
+
+def _stripe_ready():
+    from billing import _configured
+    return _configured()
+
+
+def _stripe_fields(order, lines):
+    from billing import _origin
+    origin = _origin()
+    fields = {"mode": "payment", "client_reference_id": order["id"], "customer_email": order["email"],
+              "success_url": f"{origin}/loja/retorno?order={order['id']}", "cancel_url": f"{origin}/loja/pedido/{order['id']}",
+              "metadata[shop_order]": order["id"], "payment_intent_data[metadata][shop_order]": order["id"],
+              "locale": "pt-BR", "expires_at": str(_now() + 31 * 60)}
+    discount_left = order["discount"]
+    base = order["subtotal"]
+    for i, line in enumerate(lines):
+        raw = line["unit"] * line["qty"]
+        share = round(order["discount"] * raw / base) if base else 0
+        share = min(share, discount_left)
+        discount_left -= share
+        amount = raw - share
+        fields[f"line_items[{i}][quantity]"] = "1"
+        fields[f"line_items[{i}][price_data][currency]"] = "brl"
+        fields[f"line_items[{i}][price_data][unit_amount]"] = str(amount)
+        label = line["name"] + (f" × {line['qty']}" if line["qty"] > 1 else "")
+        fields[f"line_items[{i}][price_data][product_data][name]"] = label
+    if order["shipping"] > 0:
+        j = len(lines)
+        fields[f"line_items[{j}][quantity]"] = "1"
+        fields[f"line_items[{j}][price_data][currency]"] = "brl"
+        fields[f"line_items[{j}][price_data][unit_amount]"] = str(order["shipping"])
+        fields[f"line_items[{j}][price_data][product_data][name]"] = f"Frete para {order['uf']}"
+    return fields
+
+
+def _start_stripe(order_id):
+    from billing import StripeUnavailable, _stripe
+    db = get_db()
+    order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    try:
+        if order["session_id"]:
+            existing = _stripe("checkout/sessions/" + order["session_id"])
+            if existing.get("status") == "open":
+                return redirect(existing["url"], code=303)
+            if existing.get("status") == "complete":
+                return redirect(url_for("shop.returned", order=order_id), code=303)
+        sess = _stripe("checkout/sessions", _stripe_fields(order, json.loads(order["items"])),
+                       idem=f"shop-{order_id}-{int(time.time() // 600)}")
+    except StripeUnavailable:
+        flash("O pagamento está temporariamente indisponível. Tente novamente em instantes.")
+        return redirect(url_for("shop.order", order_id=order_id), code=303)
+    with db:
+        db.execute("UPDATE shop_orders SET session_id=? WHERE id=?", (sess["id"], order_id))
+    return redirect(sess["url"], code=303)
+
+
+@bp.post("/loja/pedido/<order_id>/pagar")
+def pay_again(order_id):
+    db = get_db()
+    order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if order is None or order["status"] != "pending" or order["method"] != "stripe":
+        abort(404)
+    return _start_stripe(order_id)
+
+
+@bp.get("/loja/retorno")
+def returned():
+    """Volta da Stripe. Se o webhook ainda não chegou, consulta a sessão uma vez."""
+    from billing import StripeUnavailable, _stripe
+    db = get_db()
+    order_id = request.args.get("order", "")
+    order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if order is None:
+        abort(404)
+    if order["status"] == "pending" and order["session_id"]:
+        try:
+            sess = _stripe("checkout/sessions/" + order["session_id"])
+            if sess.get("payment_status") == "paid":
+                db.execute("BEGIN IMMEDIATE")
+                try:
+                    mark_paid(db, order_id, _now())
+                    db.commit()
+                except Exception:
+                    db.rollback()
+                    raise
+        except StripeUnavailable:
+            pass
+    return redirect(url_for("shop.order", order_id=order_id), code=303)
+
+
+# ───────────────────────── Pedido do cliente ─────────────────────────
+
+def _timeline(order):
+    """Etapas do pedido para o cliente. 'now' marca a etapa em andamento."""
+    status = order["status"]
+    if status in ("cancelled", "refunded"):
+        return [("Pedido feito", order["created"], ""), ("Pedido cancelado" if status == "cancelled" else "Pedido reembolsado", None, "now")]
+    rank = {"pending": 0, "awaiting_pix": 0, "paid": 1, "preparing": 2, "shipped": 3, "delivered": 4}[status]
+    steps = [("Pedido feito", order["created"], "Recebemos o seu pedido."),
+             ("Pagamento confirmado", order["paid_at"], "Pagamento aprovado."),
+             ("Em preparação", order["preparing_at"] or (order["paid_at"] if rank >= 2 else None), "Estamos separando e embalando o seu pedido."),
+             ("Enviado", order["shipped_at"], "O pedido saiu com o código de rastreio abaixo."),
+             ("Entregue", order["delivered_at"], "Pedido entregue.")]
+    out = []
+    for index, (label, stamp, text) in enumerate(steps):
+        state = "done" if index < rank or (index == rank and index in (0, 4)) else ("now" if index == rank else "")
+        if index == 0 and rank == 0:
+            state = "now" if order["status"] in OPEN_STATUSES else "done"
+        out.append((label, stamp, state, text))
+    return out
+
+
+def estimate(order, db=None):
+    """Janela de entrega prevista, a partir do pagamento. Devolve texto ou ''."""
+    if order["status"] in ("cancelled", "refunded", "delivered", "pending", "awaiting_pix") or order["delivery"] == "retirada":
+        return ""
+    db = db or get_db()
+    row = db.execute("SELECT days_min,days_max FROM shop_shipping WHERE uf=?", (order["uf"],)).fetchone()
+    if not row or not order["paid_at"]:
+        return ""
+    lead = 0
+    for line in json.loads(order["items"]):
+        item = db.execute("SELECT lead_days FROM shop_products WHERE slug=?", (line["slug"],)).fetchone()
+        lead = max(lead, item["lead_days"] if item else 0)
+    start = order["shipped_at"] or (order["paid_at"] + (setting_int("handling_days") + lead) * 86400)
+    first, last = datetime.fromtimestamp(start + row["days_min"] * 86400, BRASILIA), datetime.fromtimestamp(start + row["days_max"] * 86400, BRASILIA)
+    return f"{first:%d/%m} a {last:%d/%m}"
+
+
+def tracking_url(order):
+    if not order["tracking"]:
+        return ""
+    return "https://rastreamento.correios.com.br/app/index.php?objeto=" + order["tracking"] if \
+        order["carrier"].lower() in ("", "correios", "pac", "sedex") else ""
+
+
+@bp.get("/loja/pedido/<order_id>")
+def order(order_id):
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if row is None:
+        abort(404)
+    codes = db.execute("SELECT * FROM shop_nfc WHERE order_id=? ORDER BY idx", (order_id,)).fetchall()
+    review = db.execute("SELECT * FROM shop_reviews WHERE order_id=?", (order_id,)).fetchone()
+    return render_template("shop_order.html", o=row, items=json.loads(row["items"]), labels=STATUS_LABEL,
+                           timeline=_timeline(row), eta=estimate(row, db), track=tracking_url(row), codes=codes, review=review,
+                           pix_key=setting("pix_key"), pix_text=setting("pix_instructions"),
+                           whatsapp=re.sub(r"\D", "", setting("whatsapp")), stripe_ready=_stripe_ready(),
+                           pickup_text=setting("pickup_text"), base=_site_base())
+
+
+def _site_base():
+    from billing import _origin
+    return _origin() or request.url_root.rstrip("/")
+
+
+@bp.get("/loja/meus-pedidos")
+@login_required
+def my_orders():
+    rows = get_db().execute("SELECT * FROM shop_orders WHERE user_id=? ORDER BY created DESC", (g.user["id"],)).fetchall()
+    return render_template("shop_orders.html", orders=rows, labels=STATUS_LABEL)
+
+
+@bp.post("/loja/pedido/<order_id>/avaliar")
+def review(order_id):
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if row is None or row["status"] not in ("shipped", "delivered"):
+        abort(404)
+    rating = request.form.get("rating", type=int)
+    body = _clean(request.form.get("body"), 600)
+    if rating not in (1, 2, 3, 4, 5) or len(body) < 10:
+        flash("Dê uma nota e escreva ao menos uma frase.")
+        return redirect(url_for("shop.order", order_id=order_id), code=303)
+    item = json.loads(row["items"])[0]
+    product_row = db.execute("SELECT id FROM shop_products WHERE slug=?", (item["slug"],)).fetchone()
+    first = row["name"].split()[0]
+    with db:
+        db.execute("""INSERT OR IGNORE INTO shop_reviews(product_id,order_id,name,rating,body,created)
+                      VALUES(?,?,?,?,?,?)""", (product_row["id"], order_id, first, rating, body, _now()))
+    flash("Obrigado! Sua avaliação aparece depois de aprovada.", "toast")
+    return redirect(url_for("shop.order", order_id=order_id), code=303)
+
+
+# ───────────────────────── Pagamento confirmado ─────────────────────────
+
+def _code():
+    return "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
+
+
+def mark_paid(db, order_id, stamp):
+    """Idempotente. Deve ser chamada dentro de uma transação aberta."""
+    cursor = db.execute("""UPDATE shop_orders SET status='paid', paid_at=? WHERE id=? AND status IN ('pending','awaiting_pix')""",
+                        (stamp, order_id))
+    if not cursor.rowcount:
+        return False
+    order_row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    index = 0
+    for line in json.loads(order_row["items"]):
+        units = line["qty"] * max(1, line.get("pack", 1))
+        db.execute("UPDATE shop_products SET stock=max(stock-?,0) WHERE slug=?", (units, line.get("base") or line["slug"]))
+        if line.get("nfc"):
+            for _ in range(units):
+                index += 1
+                db.execute("INSERT INTO shop_nfc(code,order_id,idx) VALUES(?,?,?)", (_code(), order_id, index))
+    if order_row["coupon"]:
+        db.execute("UPDATE coupons SET uses=uses+1 WHERE code=?", (order_row["coupon"],))
+    try:
+        import affiliates
+        affiliates.on_shop_paid(db, order_row, stamp)
+    except Exception:  # comissão nunca pode impedir a confirmação do pedido
+        current_app.logger.warning("Falha ao registrar comissão do pedido %s", order_id)
+    return True
+
+
+def on_session(db, obj, kind):
+    """Chamado por billing._process_event para sessões criadas por esta loja."""
+    order_id = (obj.get("metadata") or {}).get("shop_order")
+    if not order_id:
+        return False
+    if kind == "checkout.session.completed" and obj.get("payment_status") == "paid":
+        if mark_paid(db, order_id, int(time.time())):
+            @after_this_request
+            def _confirm(response):
+                try:
+                    flush_emails()      # o cliente recebe a confirmação na hora; a rotina agendada cobre eventuais falhas
+                except Exception:
+                    current_app.logger.warning("Falha ao enviar a confirmação do pedido %s", order_id)
+                return response
+    elif kind == "checkout.session.expired":
+        db.execute("UPDATE shop_orders SET status='cancelled' WHERE id=? AND status='pending'", (order_id,))
+    return True
+
+
+# ───────────────────────── E-mails ─────────────────────────
+
+def _send_mail(to, subject, text):
+    key, sender = os.environ.get("RESEND_API_KEY"), os.environ.get("PASSWORD_EMAIL_FROM")
+    if not key or not sender:
+        return False
+    try:
+        response = requests.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},
+                                 json={"from": sender, "to": [to], "subject": subject, "text": text},
+                                 timeout=(4, 10), allow_redirects=False)
+        return response.status_code == 200
+    except requests.RequestException:
+        return False
+
+
+def _items_text(order):
+    lines = []
+    for item in json.loads(order["items"]):
+        pack = f" (lote de {item['pack']})" if item.get("pack", 1) > 1 else ""
+        lines.append(f"  {item['qty']} × {item['name']}{pack} — {_money(item['unit'] * item['qty'])}")
+    return "\n".join(lines)
+
+
+def _address_text(order):
+    if order["delivery"] == "retirada":
+        return "Retirada em mãos (combinaremos pelo WhatsApp)."
+    return (f"{order['street']}, {order['street_no']} {order['complement']} · {order['district']} · {order['city']}/{order['uf']} · CEP {order['cep']}")
+
+
+def flush_emails():
+    """Envia ao cliente a confirmação de compra e, quando houver, o código de rastreio. Cada e-mail sai uma única vez."""
+    db = get_db()
+    base = _site_base()
+    sent = 0
+    for o in db.execute("SELECT * FROM shop_orders WHERE status IN ('paid','preparing','shipped','delivered') AND mail_paid=0 LIMIT 20"):
+        body = (f"Olá, {o['name'].split()[0]}!\n\nRecebemos o pagamento do pedido #{o['number']}. Obrigado pela compra!\n\n"
+                f"Itens:\n{_items_text(o)}\n\nFrete: {'grátis' if not o['shipping'] else _money(o['shipping'])}\n"
+                f"Total: {_money(o['total'])}\n\nEntrega em: {_address_text(o)}\n\n"
+                f"Assim que o pedido for postado, enviaremos o código de rastreio por e-mail.\n"
+                f"Acompanhe a qualquer momento: {base}/loja/pedido/{o['id']}\n\nBíblia de Bolso")
+        if _send_mail(o["email"], f"Compra confirmada · pedido #{o['number']}", body):
+            with db:
+                db.execute("UPDATE shop_orders SET mail_paid=1 WHERE id=?", (o["id"],))
+            sent += 1
+    for o in db.execute("SELECT * FROM shop_orders WHERE status IN ('shipped','delivered') AND mail_shipped=0 AND tracking!='' LIMIT 20"):
+        link = tracking_url(o)
+        body = (f"Olá, {o['name'].split()[0]}! Seu pedido #{o['number']} foi postado.\n\n"
+                f"Transportadora: {o['carrier'] or 'Correios'}\nCódigo de rastreio: {o['tracking']}"
+                + (f"\nRastrear: {link}" if link else "") +
+                f"\n\nPrevisão e detalhes: {base}/loja/pedido/{o['id']}\n\nBíblia de Bolso")
+        if _send_mail(o["email"], f"Pedido #{o['number']} a caminho · código de rastreio", body):
+            with db:
+                db.execute("UPDATE shop_orders SET mail_shipped=1, mail_tracking_at=? WHERE id=?", (_now(), o["id"]))
+            sent += 1
+    return sent
+
+
+def remind_abandoned(hours=1):
+    """Lembra de pedidos criados e não pagos. Um lembrete por pedido, no máximo."""
+    db = get_db()
+    base = _site_base()
+    cutoff = _now() - hours * 3600
+    sent = 0
+    code = setting("abandon_coupon")
+    for o in db.execute("""SELECT * FROM shop_orders WHERE status='pending' AND reminded=0 AND created<?
+                           AND created>? LIMIT 20""", (cutoff, _now() - 3 * 86400)):
+        extra = f"\n\nUse o cupom {code} no carrinho para um desconto." if code else ""
+        body = (f"Olá, {o['name'].split()[0]}! Seu pedido #{o['number']} da Bíblia NFC ficou esperando o pagamento.\n"
+                f"Para retomar: {base}/loja/pedido/{o['id']}{extra}\n\nBíblia de Bolso")
+        if _send_mail(o["email"], "Sua Bíblia NFC está reservada", body):
+            with db:
+                db.execute("UPDATE shop_orders SET reminded=1 WHERE id=?", (o["id"],))
+            sent += 1
+    return sent
+
+
+@bp.get("/loja/tarefas")
+def scheduled_tasks():
+    """Chamada por um agendador (cron) com ?token=. Envia e-mails e lembretes."""
+    expected = os.environ.get("CRON_TOKEN", "")
+    if not expected or not secrets.compare_digest(request.args.get("token", ""), expected):
+        abort(404)
+    return jsonify(emails=flush_emails(), reminders=remind_abandoned())
+
+
+# ───────────────────────── Atacado e acompanhamento ─────────────────────────
+
+@bp.get("/loja/atacado")
+def wholesale():
+    db = get_db()
+    lots = []
+    for row in db.execute("SELECT * FROM shop_products WHERE active=1 AND kind='lote' ORDER BY sort, id"):
+        item = dict(row)
+        item["tier_list"] = parse_tiers(row["tiers"]) or [(row["min_qty"], row["price_cents"])]
+        item["available"] = available(db, row)
+        item["units"] = max(1, row["pack_qty"])
+        lots.append(item)
+    return render_template("shop_wholesale.html", lots=lots, images=product_images, free_at=setting_int("free_shipping_cents"),
+                           whatsapp=re.sub(r"\D", "", setting("whatsapp")), handling=setting_int("handling_days"))
+
+
+@bp.route("/acompanhar", methods=["GET", "POST"])
+def track():
+    """Consulta pública: número do pedido + e-mail usado na compra. Limita tentativas por sessão."""
+    found = None
+    if request.method == "POST":
+        attempts = [t for t in session.get("track_tries", []) if t > _now() - 600]
+        if len(attempts) >= 8:
+            flash("Muitas tentativas. Aguarde alguns minutos e tente de novo.")
+            return render_template("shop_track.html"), 429
+        session["track_tries"] = attempts + [_now()]
+        number = re.sub(r"\D", "", request.form.get("number", ""))[:9]
+        email = request.form.get("email", "").strip().lower()
+        row = get_db().execute("SELECT id FROM shop_orders WHERE number=? AND lower(email)=?", (int(number or 0), email)).fetchone()
+        if row:
+            return redirect(url_for("shop.order", order_id=row["id"]), code=303)
+        flash("Não encontramos um pedido com esse número e e-mail. Confira os dados do e-mail de confirmação.")
+    return render_template("shop_track.html", found=found)
+
+
+# ───────────────────────── NFC ─────────────────────────
+
+@bp.get("/n/<code>")
+def nfc_tap(code):
+    """Endereço gravado na tag. Registra o toque e abre o Versículo do dia."""
+    code = code.upper()
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_nfc WHERE code=?", (code,)).fetchone()
+    if row is None:
+        return redirect(url_for("journey.hoje"), code=302)
+    user = current_user()
+    with db:
+        db.execute("UPDATE shop_nfc SET taps=taps+1,last_tap=?,user_id=coalesce(user_id,?) WHERE code=?",
+                   (_now(), user["id"] if user else None, code))
+    if user:
+        import journey
+        journey.award("nfc", code, 5, "Toque no chaveiro")
+    return redirect(url_for("journey.hoje", nfc=1), code=302)
+
+
+# ───────────────────────── Administração ─────────────────────────
+
+def _money(cents):
+    return f"R$ {cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+@bp.get("/ademir/loja")
+@admin_required
+def admin_home():
+    db = get_db()
+    status = request.args.get("status", "")
+    live = _live()
+    sql = "SELECT * FROM shop_orders WHERE livemode=?" + (" AND status=?" if status in STATUS_LABEL else "") + " ORDER BY created DESC LIMIT 200"
+    orders = db.execute(sql, (live, status) if status in STATUS_LABEL else (live,)).fetchall()
+    stats = {r["status"]: r for r in db.execute(
+        "SELECT status,count(*) n,coalesce(sum(total),0) t FROM shop_orders WHERE livemode=? GROUP BY status", (live,))}
+    revenue = sum(r["t"] for s, r in stats.items() if s in ("paid", "preparing", "shipped", "delivered"))
+    products = db.execute("SELECT * FROM shop_products ORDER BY sort,id").fetchall()
+    return render_template("admin_shop.html", orders=orders, stats=stats, labels=STATUS_LABEL, status=status,
+                           revenue=revenue, products=products, live=bool(live), money=_money,
+                           low=setting_int("low_stock"), pending_reviews=db.execute(
+                               "SELECT count(*) FROM shop_reviews WHERE status='pending'").fetchone()[0])
+
+
+@bp.route("/ademir/loja/pedidos/<order_id>", methods=["GET", "POST"])
+@admin_required
+def admin_order(order_id):
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if row is None:
+        abort(404)
+    if request.method == "POST":
+        action = request.form.get("action")
+        now = _now()
+        db.execute("BEGIN IMMEDIATE")
+        try:
+            if action == "pago":
+                mark_paid(db, order_id, now)
+            elif action == "preparar":
+                db.execute("UPDATE shop_orders SET status='preparing', preparing_at=? WHERE id=? AND status='paid'", (now, order_id))
+            elif action == "enviar":
+                db.execute("""UPDATE shop_orders SET status='shipped',shipped_at=?,carrier=?,tracking=?,mail_shipped=0
+                              WHERE id=? AND status IN ('paid','preparing','shipped')""",
+                           (now, _clean(request.form.get("carrier"), 30) or "Correios",
+                            _clean(request.form.get("tracking"), 40).upper(), order_id))
+            elif action == "entregue":
+                db.execute("UPDATE shop_orders SET status='delivered',delivered_at=? WHERE id=? AND status='shipped'", (now, order_id))
+            elif action == "cancelar":
+                db.execute("UPDATE shop_orders SET status='cancelled' WHERE id=? AND status IN ('pending','awaiting_pix')", (order_id,))
+            elif action == "reembolsar":
+                if db.execute("UPDATE shop_orders SET status='refunded' WHERE id=? AND status IN ('paid','preparing','shipped','delivered')",
+                              (order_id,)).rowcount:
+                    for line in json.loads(row["items"]):
+                        db.execute("UPDATE shop_products SET stock=stock+? WHERE slug=?",
+                                   (line["qty"] * max(1, line.get("pack", 1)), line.get("base") or line["slug"]))
+                    try:
+                        import affiliates
+                        affiliates.on_shop_refund(db, row, now)
+                    except Exception:
+                        current_app.logger.warning("Falha ao estornar comissão do pedido %s", order_id)
+            elif action == "nota":
+                db.execute("UPDATE shop_orders SET notes=? WHERE id=?", (_clean(request.form.get("notes"), 500), order_id))
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        flush_emails()
+        flash("Pedido atualizado.", "toast")
+        return redirect(url_for("shop.admin_order", order_id=order_id), code=303)
+    codes = db.execute("SELECT * FROM shop_nfc WHERE order_id=? ORDER BY idx", (order_id,)).fetchall()
+    return render_template("admin_shop_order.html", o=row, items=json.loads(row["items"]), labels=STATUS_LABEL,
+                           codes=codes, base=_site_base(), money=_money, track=tracking_url(row))
+
+
+@bp.get("/ademir/loja/nfc.csv")
+@admin_required
+def admin_nfc_csv():
+    """Lista de códigos e endereços para gravar nas tags."""
+    base = _site_base()
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["pedido", "unidade", "codigo", "url", "toques"])
+    for r in get_db().execute("""SELECT o.number,n.idx,n.code,n.taps FROM shop_nfc n JOIN shop_orders o ON o.id=n.order_id
+                                 ORDER BY o.number,n.idx"""):
+        writer.writerow([r["number"], r["idx"], r["code"], f"{base}/n/{r['code']}", r["taps"]])
+    return Response(buf.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=nfc-codigos.csv"})
+
+
+@bp.get("/ademir/loja/pedidos.csv")
+@admin_required
+def admin_orders_csv():
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["numero", "data", "status", "nome", "email", "telefone", "cep", "endereco", "cidade", "uf",
+                     "itens", "total", "rastreio"])
+    for o in get_db().execute("SELECT * FROM shop_orders ORDER BY number DESC"):
+        items = "; ".join(f"{i['qty']}x {i['name']}" for i in json.loads(o["items"]))
+        when = datetime.fromtimestamp(o["created"], BRASILIA).strftime("%Y-%m-%d %H:%M")
+        writer.writerow([o["number"], when, o["status"], o["name"], o["email"], o["phone"], o["cep"],
+                         f"{o['street']}, {o['street_no']} {o['complement']} - {o['district']}", o["city"], o["uf"],
+                         items, o["total"] / 100, o["tracking"]])
+    return Response(buf.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=pedidos.csv"})
+
+
+@bp.route("/ademir/loja/configuracao", methods=["GET", "POST"])
+@admin_required
+def admin_config():
+    db = get_db()
+    if request.method == "POST":
+        form = request.form
+
+        def to_cents(text):
+            return str(int(round(float((text or "0").replace(",", ".")) * 100)))
+
+        with db:
+            for key in DEFAULT_SETTINGS:
+                if key == "pickup_enabled":
+                    value = "1" if form.get(key) else "0"
+                elif key not in form:
+                    continue
+                elif key.endswith("_cents"):
+                    value = to_cents(form[key])
+                elif key.endswith(("_pct", "_days", "_min")) or key == "low_stock":
+                    value = str(max(0, int(float((form[key] or "0").replace(",", ".")))))
+                else:
+                    value = form[key].strip()[:400]
+                db.execute("INSERT INTO shop_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                           (key, value))
+            for uf in UFS:
+                if f"ship_{uf}" in form:
+                    db.execute("UPDATE shop_shipping SET price_cents=?,days_min=?,days_max=? WHERE uf=?",
+                               (int(to_cents(form[f"ship_{uf}"])), form.get(f"min_{uf}", type=int) or 1,
+                                form.get(f"max_{uf}", type=int) or 1, uf))
+        flash("Configurações salvas.", "toast")
+        return redirect(url_for("shop.admin_config"), code=303)
+    settings = {k: setting(k) for k in DEFAULT_SETTINGS}
+    ship = {r["uf"]: r for r in db.execute("SELECT * FROM shop_shipping")}
+    return render_template("admin_shop_config.html", s=settings, ship=ship, regions=REGIONS, money=_money)
+
+
+def _money_in(text):
+    """Aceita 49,90 ou 49.90 e devolve centavos."""
+    text = (text or "0").strip().replace("R$", "").replace(" ", "")
+    if "," in text:
+        text = text.replace(".", "").replace(",", ".")
+    try:
+        value = int(round(float(text) * 100))
+    except ValueError:
+        raise ValueError("Confira os valores em reais.")
+    if value < 0 or value > 100_000_000:
+        raise ValueError("Valor fora do intervalo.")
+    return value
+
+
+def _tiers_text(raw):
+    return "\n".join(f"{q} = {p / 100:.2f}".replace(".", ",") for q, p in parse_tiers(raw))
+
+
+def _parse_tiers_text(text):
+    """Uma faixa por linha: '50 = 38,00' (a partir de 50 unidades, cada uma sai por R$ 38,00)."""
+    tiers = {}
+    for line in (text or "").splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"\s*(\d{1,6})\s*[=:;]\s*([\d.,]+)\s*", line)
+        if not match:
+            raise ValueError(f"Faixa inválida: “{line.strip()[:40]}”. Use o formato 50 = 38,00.")
+        tiers[int(match.group(1))] = _money_in(match.group(2))
+    return json.dumps(sorted([q, p] for q, p in tiers.items()))
+
+
+def _product_fields(form, row=None):
+    """Valida o formulário do produto. Ordem: campos até 'active' (7), depois os demais (sem 'images')."""
+    kind = form.get("kind", "varejo")
+    if kind not in ("varejo", "lote"):
+        raise ValueError("Tipo de anúncio inválido.")
+    ship_mode = form.get("ship_mode", "tabela")
+    if ship_mode not in ("tabela", "fixo", "gratis"):
+        raise ValueError("Modo de frete inválido.")
+    pack = max(1, min(form.get("pack_qty", 1, type=int) or 1, 100000))
+    min_qty = max(1, form.get("min_qty", 1, type=int) or 1)
+    max_qty = max(min_qty, min(form.get("max_qty", 10, type=int) or 10, 100000))
+    return (_clean(form.get("name"), 120) or (row["name"] if row is not None else ""), _clean(form.get("tagline"), 200),
+            (form.get("description") or "").strip()[:2000], _money_in(form.get("price")), _money_in(form.get("compare")),
+            max(0, form.get("stock", type=int) or 0), 1 if form.get("active") else 0,
+            1 if form.get("nfc") else 0, kind, _clean(form.get("sku"), 40), pack if kind == "lote" else 1,
+            re.sub(r"[^a-z0-9-]", "", form.get("base_slug", "").lower())[:60] if kind == "lote" else "", min_qty, max_qty,
+            _parse_tiers_text(form.get("tiers")), _money_in(form.get("cost")), max(0, form.get("weight_g", type=int) or 0), ship_mode,
+            _money_in(form.get("ship_flat")), max(0, form.get("lead_days", type=int) or 0))
+
+
+@bp.get("/ademir/loja/catalogo")
+@admin_required
+def admin_catalog():
+    db = get_db()
+    rows = []
+    for row in db.execute("SELECT * FROM shop_products ORDER BY kind, sort, id"):
+        item = dict(row)
+        item["available"] = available(db, row)
+        item["margin"] = row["price_cents"] - row["cost_cents"]
+        item["tier_list"] = parse_tiers(row["tiers"])
+        rows.append(item)
+    return render_template("admin_catalog.html", products=rows, money=_money, low=setting_int("low_stock"),
+                           free_at=setting_int("free_shipping_cents"), bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"))
+
+
+@bp.post("/ademir/loja/catalogo/novo")
+@admin_required
+def admin_product_new():
+    db = get_db()
+    kind = "lote" if request.form.get("kind") == "lote" else "varejo"
+    name = _clean(request.form.get("name"), 120)
+    if len(name) < 3:
+        flash("Dê um nome ao anúncio.")
+        return redirect(url_for("shop.admin_catalog"), code=303)
+    slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).strip("-")[:50] or "produto"
+    base_slug = slug
+    n = 2
+    while db.execute("SELECT 1 FROM shop_products WHERE slug=?", (slug,)).fetchone():
+        slug, n = f"{base_slug}-{n}", n + 1
+    base = db.execute("SELECT * FROM shop_products WHERE kind='varejo' ORDER BY sort,id LIMIT 1").fetchone()
+    with db:
+        cursor = db.execute("""INSERT INTO shop_products(slug,name,tagline,description,price_cents,stock,active,images,nfc,sort,kind,pack_qty,base_slug,
+                               min_qty,max_qty,ship_mode,cost_cents) VALUES(?,?,?,?,?,?,0,?,?,?,?,?,?,?,?,?,?)""",
+                           (slug, name, "", "", base["price_cents"] if base else 0, 0, base["images"] if base else "[]", base["nfc"] if base else 1, 50,
+                            kind, 10 if kind == "lote" else 1, base["slug"] if (base and kind == "lote") else "", 1 if kind == "lote" else 1,
+                            200 if kind == "lote" else 10, "tabela", base["cost_cents"] * (10 if kind == "lote" else 1) if base else 0))
+    flash("Anúncio criado como rascunho. Preencha os dados e marque “À venda” para publicar.")
+    return redirect(url_for("shop.admin_product", product_id=cursor.lastrowid), code=303)
+
+
+@bp.route("/ademir/loja/produtos/<int:product_id>", methods=["GET", "POST"])
+@admin_required
+def admin_product(product_id):
+    db = get_db()
+    row = db.execute("SELECT * FROM shop_products WHERE id=?", (product_id,)).fetchone()
+    if row is None:
+        abort(404)
+    if request.method == "POST":
+        form = request.form
+        images = json.loads(row["images"])
+        upload = request.files.get("image")
+        if upload and upload.filename:
+            data = upload.read(1_500_001)
+            mime = upload.mimetype
+            if mime not in ("image/jpeg", "image/png", "image/webp") or len(data) > 1_500_000:
+                flash("Envie uma imagem JPG, PNG ou WebP de até 1,5 MB.")
+                return redirect(url_for("shop.admin_product", product_id=product_id), code=303)
+            with db:
+                media_id = db.execute("INSERT INTO shop_media(mime,data,created) VALUES(?,?,?)",
+                                      (mime, base64.b64encode(data).decode(), _now())).lastrowid
+            images.append(f"media:{media_id}")
+        remove = form.get("remove_image", type=int)
+        if remove is not None and 0 <= remove < len(images):
+            images.pop(remove)
+        first = form.get("first_image", type=int)
+        if first is not None and 0 < first < len(images):
+            images.insert(0, images.pop(first))
+        try:
+            fields = _product_fields(form, row)
+        except ValueError as error:
+            flash(str(error))
+            return redirect(url_for("shop.admin_product", product_id=product_id), code=303)
+        with db:
+            db.execute("""UPDATE shop_products SET name=?,tagline=?,description=?,price_cents=?,compare_cents=?,stock=?,
+                          active=?,images=?,nfc=?,kind=?,sku=?,pack_qty=?,base_slug=?,min_qty=?,max_qty=?,tiers=?,cost_cents=?,
+                          weight_g=?,ship_mode=?,ship_flat_cents=?,lead_days=? WHERE id=?""", (*fields[:7], json.dumps(images), *fields[7:], product_id))
+        flash("Produto salvo.", "toast")
+        return redirect(url_for("shop.admin_product", product_id=product_id), code=303)
+    return render_template("admin_shop_product.html", p=row, images=product_images(row), tiers_text=_tiers_text(row["tiers"]),
+                           bases=db.execute("SELECT slug,name FROM shop_products WHERE kind='varejo' AND id!=?", (product_id,)).fetchall(),
+                           is_new=False, money=_money)
+
+
+@bp.route("/ademir/loja/avaliacoes", methods=["GET", "POST"])
+@admin_required
+def admin_reviews():
+    db = get_db()
+    if request.method == "POST":
+        status = "approved" if request.form.get("action") == "aprovar" else "rejected"
+        with db:
+            db.execute("UPDATE shop_reviews SET status=? WHERE id=?", (status, request.form.get("id", type=int)))
+        return redirect(url_for("shop.admin_reviews"), code=303)
+    rows = db.execute("SELECT * FROM shop_reviews ORDER BY (status='pending') DESC, created DESC LIMIT 100").fetchall()
+    return render_template("admin_shop_reviews.html", reviews=rows)
+
+
+@bp.post("/ademir/loja/tarefas")
+@admin_required
+def admin_run_tasks():
+    sent = flush_emails() + remind_abandoned()
+    flash(f"{sent} e-mail(s) enviado(s)." if sent else "Nenhum e-mail pendente, ou o envio de e-mail não está configurado.", "toast")
+    return redirect(url_for("shop.admin_home"), code=303)

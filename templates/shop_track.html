@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Acompanhar pedido · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="shop">
+  <div class="page-head"><div><span class="tag">Loja</span><h1>Acompanhar pedido</h1>
+    <p>Digite o número do pedido e o e-mail usado na compra. Os dois estão no e-mail de confirmação.</p></div></div>
+  <form method="post" class="card" style="max-width:34rem">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Número do pedido<input name="number" inputmode="numeric" required maxlength="9" placeholder="1001"></label>
+    <label>E-mail da compra<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+    <button class="button primary" type="submit">Ver meu pedido</button>
+    {% if g.user %}<p class="shop-fine">Com a conta conectada, você também vê todos em <a href="{{ url_for('shop.my_orders') }}">Meus pedidos</a>.</p>{% endif %}
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Afiliados · bibliadebolso.com{% endblock %}
+{% block content %}
+<section class="ap">
+<div class="page-head"><div><span class="tag">Administração</span><h1>Afiliados</h1>
+  <p>Cadastre quem divulga o site. Cada afiliado recebe um link e um cupom de {{ partner_percent }}% de desconto na mensalidade da IA por {{ partner_months }} meses para quem assinar por ele, e ganha comissão sobre o que o assinante realmente pagar. Saldo pendente já desconta reembolsos e contestações. Pagamento mínimo: {{ minimum|brl }}.</p></div></div>
+{{ nav('aff') }}
+
+<article class="card"><h2>Cadastrar afiliado</h2>
+  <form method="post" action="{{ url_for('affiliates.admin_affiliate_create') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="formgrid">
+      <label>Nome<input name="name" required maxlength="120"></label>
+      <label>E-mail<input name="email" type="email" maxlength="160"></label>
+      <label>Telefone<input name="phone" maxlength="30"></label>
+      <label>Perfil principal (@)<input name="handle" maxlength="60" placeholder="usuario"></label>
+      <label>Plataforma<select name="platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>WhatsApp</option><option>Blog</option><option>Igreja</option><option>Outra</option></select></label>
+      <label>Seguidores<input name="followers" type="number" min="0" value="0"></label>
+      <label>Código do link e do cupom<input name="code" maxlength="20" placeholder="em branco = automático"></label>
+      <label>Desconto no cupom (%)<input name="percent" type="number" min="1" max="100" value="{{ partner_percent }}"></label>
+      <label>Meses de desconto<input name="months" type="number" min="1" max="36" value="{{ partner_months }}"></label>
+      <label>Comissão (%)<input name="rate" type="number" min="0" max="80" value="{{ default_rate }}"></label>
+      <label>Limite de meses de comissão<input name="commission_months" type="number" min="0" max="120" value="0"></label>
+      <label>Chave PIX<input name="pix_key" maxlength="140"></label>
+    </div>
+    <label>Observações<textarea name="notes" maxlength="500"></textarea></label>
+    <p class="note">Limite de meses de comissão: 0 paga a comissão em toda fatura paga pela pessoa indicada; um número limita a esse tanto de cobranças por assinante. Se já existir uma conta com o mesmo e-mail, ela é vinculada e a pessoa passa a ver o painel em /afiliados.</p>
+    <button class="button">Cadastrar e gerar link</button>
+  </form></article>
+
+<article class="card table-card">
+  <table class="admin-table"><thead><tr><th>Afiliado</th><th>Link e cupom</th><th>Cliques</th><th>Cadastros</th><th>Pendente</th><th>Pago</th><th>Comissão</th><th></th></tr></thead><tbody>
+  {% for a in affiliates %}<tr>
+    <td>{{ a.display_name or '(conta excluída)' }}{% if a.handle %} <small class="muted">@{{ a.handle }}{% if a.platform %} · {{ a.platform }}{% endif %}{% if a.followers %} · {{ a.followers|num }} seg.{% endif %}</small>{% endif %}<br><small class="muted">{{ a.display_email or '' }}{% if a.pix_key %} · PIX: {{ a.pix_key }}{% endif %}</small></td>
+    <td><strong>{{ a.code }}</strong>{% if not a.active %} <span class="tag">inativo</span>{% endif %}<br><small class="muted">{{ base }}/r/{{ a.code }}</small></td>
+    <td>{{ a.clicks }}</td><td>{{ a.signups }}</td><td>{{ a.pending|brl }}</td><td>{{ a.paid|brl }}</td>
+    <td><form method="post" action="{{ url_for('affiliates.admin_affiliate_update', affiliate_id=a.id) }}" class="btn-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="taxa"><input name="rate" type="number" min="0" max="80" value="{{ a.rate_percent }}" style="width:4.5rem"> %<button class="button secondary small">Salvar</button></form>{% if a.commission_months %}<small class="muted">até {{ a.commission_months }} meses por assinante</small>{% endif %}</td>
+    <td class="btn-row">
+      {% if a.pending >= minimum %}<form method="post" action="{{ url_for('affiliates.admin_affiliate_update', affiliate_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="pagar"><button class="button small">Marcar como pago</button></form>{% endif %}
+      <form method="post" action="{{ url_for('affiliates.admin_affiliate_update', affiliate_id=a.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="alternar"><button class="button secondary small">{{ 'Desativar' if a.active else 'Reativar' }}</button></form>
+    </td></tr>
+  {% else %}<tr><td colspan="8" class="muted">Nenhum afiliado ainda.</td></tr>{% endfor %}
+  </tbody></table>
+</article>
+</section>
+{% endblock %}

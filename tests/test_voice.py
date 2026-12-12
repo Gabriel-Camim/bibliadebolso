@@ -1,0 +1,137 @@
+"""Voz: texto falado, ElevenLabs principal, OpenAI de reserva, texto assinado e tela de teste do painel."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+import ai_context
+import telemetry
+import voice
+from app import create_app
+from core import get_db
+
+
+class Reply:
+    def __init__(self, status=200, content=b"ID3audio", body=None):
+        self.status_code, self.content, self._body = status, content, body or {}
+
+    def json(self):
+        return self._body
+
+
+class SpeakableTest(TestCase):
+    def test_references_are_spoken_not_spelled(self):
+        self.assertEqual(voice.speakable("Gênesis 1:1"), "Gênesis capítulo 1, versículo 1")
+        self.assertEqual(voice.speakable("1 Coríntios 13:4-7"), "Primeira Coríntios capítulo 13, versículos 4 a 7")
+        self.assertEqual(voice.speakable("2 Reis 13:15"), "Segundo Reis capítulo 13, versículo 15")
+        self.assertEqual(voice.speakable("Ele disse — vá."), "Ele disse, vá.")
+
+
+class VoiceTest(TestCase):
+    def build(self, **config):
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=directory / "t.sqlite3",
+                              APP_DATA_DIR=str(directory), OWNER_GOOGLE_SUB="dono", **config))
+        with app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('dono','dono@example.invalid','Dono','+5511987654321')")
+        return app
+
+    def setUp(self):
+        for var in ("ELEVENLABS_API_KEY", "OPENAI_API_KEY"):
+            self.enterContext(patch.dict("os.environ", {var: ""}))
+
+    def test_elevenlabs_is_primary_when_keyed_and_cached(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        with app.app_context(), patch("voice.requests.post", return_value=Reply()) as post:
+            audio, cached, model = voice.synthesize("Salmos 23:1")
+            again = voice.synthesize("Salmos 23:1")
+        self.assertEqual((audio, cached, model), (b"ID3audio", False, "eleven_v4"))
+        self.assertTrue(again[1])
+        self.assertEqual(post.call_count, 1)
+        url = post.call_args.args[0]
+        self.assertIn("api.elevenlabs.io/v1/text-to-speech/", url)
+        self.assertEqual(post.call_args.kwargs["headers"]["xi-api-key"], "xi-b")
+        self.assertIn("capítulo 23", post.call_args.kwargs["json"]["text"])
+        self.assertIn("speed", post.call_args.kwargs["json"]["voice_settings"])
+
+    def test_model_falls_back_then_provider_falls_back(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=422), Reply()]) as post:
+            _, _, model = voice.synthesize("Olá")
+        self.assertEqual(model, "eleven_multilingual_v2")
+        self.assertEqual(post.call_count, 2)
+        with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=401), Reply()]) as post:
+            _, _, model = voice.synthesize("Outro texto")
+        self.assertEqual(model, "gpt-4o-mini-tts")
+        self.assertIn("api.openai.com", post.call_args.args[0])
+
+    def test_openai_only_and_missing_keys(self):
+        app = self.build(OPENAI_API_KEY="sk-a")
+        with app.app_context(), patch("voice.requests.post", return_value=Reply()) as post:
+            voice.synthesize("Texto")
+        self.assertEqual(post.call_args.kwargs["json"]["voice"], "marin")
+        app = self.build()
+        with app.app_context(), self.assertRaises(RuntimeError):
+            voice.synthesize("Texto")
+
+    def test_signed_text_endpoint(self):
+        app = self.build(OPENAI_API_KEY="sk-a")
+        guest = app.test_client()
+        with guest.session_transaction() as s:
+            s["_csrf"] = "gtok"
+        with app.test_request_context():
+            token = voice.speech_token("Pelo texto assinado.")
+        with patch("voice.requests.post", return_value=Reply()) as post:
+            ok = guest.post("/api/voz/texto", json={"token": token}, headers={"X-CSRF-Token": "gtok"})
+            forged = guest.post("/api/voz/texto", json={"token": token + "x"}, headers={"X-CSRF-Token": "gtok"})
+            free = guest.post("/api/voz/texto", json={"token": "texto livre"}, headers={"X-CSRF-Token": "gtok"})
+        self.assertEqual((ok.status_code, ok.mimetype), (200, "audio/mpeg"))
+        self.assertEqual((forged.status_code, free.status_code), (400, 400))
+        self.assertEqual(post.call_count, 1)
+
+    def test_pages_carry_signed_tokens(self):
+        app = self.build(OPENAI_API_KEY="sk-a")
+        page = app.test_client().get("/hoje").get_data(as_text=True)
+        self.assertIn("data-speak-token=", page)
+
+    def test_admin_voice_panel_save_and_test(self):
+        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        owner = app.test_client()
+        with owner.session_transaction() as s:
+            s["user_id"] = 1
+            s["_csrf"] = "tok"
+        listing = Reply(body={"voices": [{"voice_id": "abcDEF1234567890", "name": "Camila", "labels": {"language": "pt", "accent": "brasileiro"}}]})
+        with patch("voice.requests.get", return_value=listing):
+            page = owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn("Camila", page)
+        self.assertIn("Ouvir na ElevenLabs", page)
+        self.assertIn("6 de janeiro de 2027", page)
+        form = dict(csrf_token="tok", section="voice", tts_provider="elevenlabs", tts_model="gpt-4o-mini-tts", tts_voice="cedar",
+                    eleven_model="eleven_v3", eleven_voice_id="abcDEF1234567890", eleven_stability="0,5", eleven_style="0.1", eleven_speed="1.0")
+        owner.post("/ademir/ia", data=form)
+        with app.app_context():
+            cfg = telemetry.settings(fresh=True)
+        self.assertEqual((cfg["tts_voice"], cfg["eleven_model"], cfg["eleven_voice_id"], cfg["eleven_stability"]),
+                         ("cedar", "eleven_v3", "abcDEF1234567890", 0.5))
+        owner.post("/ademir/ia", data={**form, "eleven_voice_id": "../etc", "tts_voice": "marin"})
+        with app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["tts_voice"], "cedar")     # entrada inválida não grava nada
+        with patch("voice.requests.post", return_value=Reply()) as post:
+            ok = owner.post("/ademir/ia/voz-teste", data={"provider": "openai", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
+            bad = owner.post("/ademir/ia/voz-teste", data={"provider": "x", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
+        self.assertEqual((ok.status_code, ok.headers["X-Voice-Model"], bad.status_code), (200, "gpt-4o-mini-tts", 400))
+        self.assertIn("api.openai.com", post.call_args.args[0])
+        self.assertEqual(post.call_args.kwargs["json"]["voice"], "cedar")
+
+    def test_voice_test_is_owner_only_and_elevenlabs_costs_per_character(self):
+        app = self.build(OPENAI_API_KEY="sk-a")
+        guest = app.test_client()
+        with guest.session_transaction() as s:
+            s["_csrf"] = "gtok"
+        self.assertIn(guest.post("/ademir/ia/voz-teste", data={"provider": "openai", "text": "x"}, headers={"X-CSRF-Token": "gtok"}).status_code, (302, 401, 403))
+        with app.app_context():
+            telemetry.record_ai(get_db(), "tts", user_id=1, model="eleven_v4", chars=2000, seconds=120)
+            row = get_db().execute("SELECT cost_usd FROM ai_usage WHERE model='eleven_v4'").fetchone()
+        self.assertAlmostEqual(row["cost_usd"], 0.20, places=6)       # 2 mil caracteres × US$ 0,10 por mil

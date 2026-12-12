@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Suporte · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Suporte</h1><p>Chamados abertos pelos usuários no painel da conta.</p></div>
+    <div class="period">{% for key, label in [('open','Abertos'),('answered','Respondidos'),('closed','Encerrados'),('all','Todos')] %}<a href="?status={{ key }}"{% if key == status %} aria-current="true"{% endif %}>{{ label }}{% if key != 'all' and counts.get(key) %} ({{ counts[key] }}){% endif %}</a>{% endfor %}</div></div>
+  {{ nav('support') }}
+  <article class="card">{% if rows %}<div class="scroll"><table>
+    <thead><tr><th>#</th><th>Assunto</th><th>Pessoa</th><th>Atualizado</th><th>Status</th></tr></thead>
+    <tbody>{% for t in rows %}<tr><td>{{ t.id }}</td><td><a href="{{ url_for('panel.admin_ticket', ticket_id=t.id) }}">{{ t.subject }}</a></td>
+      <td>{{ t.name }}<br><small class="muted">{{ t.email }}</small></td><td>{{ fmt_day(t.updated) }}</td><td>{{ {'open':'Aberto','answered':'Respondido','closed':'Encerrado'}[t.status] }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% else %}<p class="muted">Nenhum chamado nesta lista.</p>{% endif %}</article>
+</section>
+{% endblock %}

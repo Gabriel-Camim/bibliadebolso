@@ -1,0 +1,48 @@
+"""robots.txt, sitemap.xml, service worker e página offline."""
+from flask import Blueprint, Response, current_app, render_template, url_for
+
+bp = Blueprint("seo", __name__)
+PUBLIC_PAGES = ("reader", "bible.index", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
+                "affiliates.dashboard")
+
+
+def _origin():
+    return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/")
+
+
+@bp.get("/robots.txt")
+def robots():
+    lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /api/",
+             "Disallow: /loja/pedido", "Disallow: /loja/carrinho", "Disallow: /loja/finalizar", "Disallow: /n/",
+             f"Sitemap: {_origin()}/sitemap.xml"]
+    return Response("\n".join(lines) + "\n", mimetype="text/plain")
+
+
+@bp.get("/sitemap.xml")
+def sitemap():
+    from reading_plans import PLANS
+    paths = []
+    for endpoint in PUBLIC_PAGES:
+        try:
+            paths.append(url_for(endpoint))
+        except Exception:   # um endereço ainda inexistente não deve derrubar o mapa
+            continue
+    for slug, plan in PLANS.items():
+        paths.append(url_for("reading_plans.detail", slug=slug))
+    body = "".join(f"<url><loc>{_origin()}{path}</loc></url>" for path in paths)
+    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
+    return Response(xml, mimetype="application/xml")
+
+
+@bp.get("/sw.js")
+def service_worker():
+    """Na raiz para controlar o site todo. Só guarda arquivos estáticos e a página offline."""
+    response = Response(render_template("sw.js"), mimetype="text/javascript")
+    response.headers["Cache-Control"] = "no-cache"
+    response.headers["Service-Worker-Allowed"] = "/"
+    return response
+
+
+@bp.get("/offline")
+def offline():
+    return render_template("offline.html")

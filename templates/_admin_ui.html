@@ -1,0 +1,35 @@
+{# Peças visuais compartilhadas entre as telas de administração. Gráficos são SVG puro, sem biblioteca. #}
+{% macro nav(active) %}
+<nav class="admin-nav" aria-label="Administração">
+  {% for key, label, endpoint in [
+    ('home','Contas','accounts.admin_home'), ('metrics','Métricas','admin_panels.overview'), ('users','Usuários (ICP)','admin_panels.users'),
+    ('ia','IA','admin_panels.ai_panel'), ('shop','Pedidos','shop.admin_home'), ('catalog','Catálogo','shop.admin_catalog'), ('crm','CRM','crm.home'),
+    ('aff','Afiliados','affiliates.admin_affiliates'), ('campaigns','Campanhas','crm.campaigns'),
+    ('coupons','Cupons','affiliates.admin_coupons'), ('plans','Planos','plans.admin_plans'), ('support','Suporte','panel.admin_support'), ('billing','Checkout','billing.admin_checkout')] %}
+  <a href="{{ url_for(endpoint) }}"{% if key == active %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{% macro spark(values, label='', height=48, color='var(--gold)') %}
+{% set top = (values|max) or 1 %}{% set n = values|length %}
+<svg class="spark" viewBox="0 0 {{ n * 10 }} {{ height }}" preserveAspectRatio="none" role="img" aria-label="{{ label }}" style="width:100%;height:{{ height }}px">
+  {% for v in values %}{% set h = ((v / top) * (height - 4))|round(1) %}
+  <rect x="{{ loop.index0 * 10 + 1 }}" y="{{ height - h - 1 }}" width="8" height="{{ h if h > 0 else 0.6 }}" rx="1.5" fill="{{ color }}" opacity="{{ 0.95 if loop.last else 0.55 }}"><title>{{ label }}: {{ v }}</title></rect>
+  {% endfor %}
+</svg>
+{% endmacro %}
+
+{% macro bars(rows, key='visitors', fmt='') %}
+{% set top = (rows|map(attribute=key)|max) if rows else 1 %}
+<ul class="hbars">
+  {% for r in rows %}<li><span class="hb-label">{{ r.label }}</span>
+    <span class="hb-track"><i style="width:{{ (100 * r[key] / (top or 1))|round(1) }}%"></i></span>
+    <span class="hb-val">{{ r[key] }}{% if r.share is defined %} <small>{{ (r.share * 100)|round|int }}%</small>{% endif %}</span></li>
+  {% else %}<li class="muted">Ainda sem dados.</li>{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro tile(label, value, hint='') %}
+<div class="tile"><dt>{{ label }}</dt><dd>{{ value }}</dd>{% if hint %}<small>{{ hint }}</small>{% endif %}</div>
+{% endmacro %}

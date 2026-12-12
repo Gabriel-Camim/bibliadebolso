@@ -397,6 +397,7 @@
           addSources(turn.querySelector(".assistant-reply"), chunk.sources);
           form.elements.token.value = chunk.next_token;
           status.textContent = "Resposta concluída.";
+          document.dispatchEvent(new CustomEvent("study:answer", {detail:{chat_id:chunk.chat_id, form, text}}));
         } else if (chunk.type === "error") {
           throw Error(chunk.message || "O guia está indisponível. Tente novamente.");
         }

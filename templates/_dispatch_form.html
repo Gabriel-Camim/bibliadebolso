@@ -1,0 +1,15 @@
+{# Formulário de expedição: nota fiscal emitida por fora + código de rastreio. Cada envio avisa o cliente por e-mail. #}
+<form method="post" action="{{ url_for('crm.dispatch', order_id=o.id) }}" class="dispatch">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="formgrid">
+    <label>Nota fiscal nº<input name="invoice_number" value="{{ o.invoice_number }}" maxlength="30"></label>
+    <label>Data da nota<input name="invoice_date" type="date" value="{{ o.invoice_date }}"></label>
+    <label>Chave de acesso (44 dígitos)<input name="invoice_key" value="{{ o.invoice_key }}" inputmode="numeric" maxlength="48"></label>
+    <label>Link da nota (opcional)<input name="invoice_url" type="url" value="{{ o.invoice_url }}" maxlength="300"></label>
+    <label>Transportadora<input name="carrier" value="{{ o.carrier or 'Correios' }}" maxlength="30"></label>
+    <label>Código de rastreio<input name="tracking" value="{{ o.tracking }}" maxlength="40" placeholder="AA123456789BR"></label>
+  </div>
+  <label>Anotação interna<input name="internal_note" value="{{ o.internal_note }}" maxlength="500"></label>
+  <div class="btn-row"><button class="button secondary small" name="save" value="1">Só salvar nota</button>
+    <button class="button small" name="ship" value="1">{{ 'Atualizar rastreio e avisar' if o.status in ('shipped','delivered') else 'Enviar e avisar o cliente' }}</button></div>
+</form>

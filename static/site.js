@@ -8,6 +8,9 @@ const size = document.querySelector("#reader-size");
 const fonts = {classic: 'Baskervville,"Palatino Linotype",Georgia,serif', serif:'Georgia,serif', sans:'"DM Sans","Segoe UI",sans-serif'};
 const sizes = {normal:"", large:"clamp(2.35rem,4vw,3.5rem)", larger:"clamp(2.8rem,5vw,4.2rem)"};
 const preferenceKey = "biblia.aparencia.v1";
+const themeKey = "biblia.tema.v1";
+const themeOrder = ["day", "sepia", "night"];
+const themeNames = {day: "Dia", sepia: "Sépia", night: "Noite"};
 // O mesmo aviso atende aos favoritos e às conversas. Usar textContent impede
 // que uma mensagem do servidor ou um título seja interpretado como marcação.
 function showToast(message, error = false) {
@@ -25,6 +28,41 @@ window.addEventListener("site:toast", event => {
 for (const flash of document.querySelectorAll(".toast-flash")) {
   showToast(flash.textContent.trim());
   flash.remove();
+}
+
+// Tema: dia, sépia ou noite. Com o aceite das preferências a escolha fica no
+// navegador. Sem o aceite, ela vale só nesta aba, para não voltar ao padrão a
+// cada página aberta.
+const themeToggle = document.querySelector("[data-theme-toggle]");
+let themeHint = false;
+function storeTheme() {
+  try {
+    if (root.dataset.cookies === "preferences") localStorage.setItem(themeKey, root.dataset.theme);
+    else sessionStorage.setItem(themeKey, root.dataset.theme);
+  } catch {}
+}
+function paintTheme() {
+  const name = themeNames[root.dataset.theme] || "Dia";
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(root).getPropertyValue("--theme-color").trim() || meta.content;
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-label", "Tema " + name + ". Alternar tema");
+    themeToggle.title = "Tema: " + name;
+  }
+}
+if (themeToggle) {
+  themeToggle.hidden = false;
+  paintTheme();
+  themeToggle.addEventListener("click", () => {
+    const next = themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length];
+    root.dataset.theme = next;
+    storeTheme();
+    paintTheme();
+    if (root.dataset.cookies !== "preferences" && !themeHint) {
+      themeHint = true;
+      showToast("Tema " + themeNames[next] + ". Para lembrar nas próximas visitas, aceite as preferências em Cookies.");
+    }
+  });
 }
 
 function markFavorite(button, saved) {
@@ -67,12 +105,14 @@ document.addEventListener("submit", async event => {
 // Fechar o menu compacto ao sair dele facilita alternar entre o menu do site
 // e as conversas do chat em uma tela pequena. O elemento details funciona sem JS.
 const compactMenu = document.querySelector(".mobile-nav");
-document.addEventListener("click", event => {
-  if (compactMenu.open && !compactMenu.contains(event.target)) compactMenu.open = false;
-});
-compactMenu.addEventListener("keydown", event => {
-  if (event.key === "Escape") { compactMenu.open = false; compactMenu.querySelector("summary").focus(); }
-});
+if (compactMenu) {
+  document.addEventListener("click", event => {
+    if (compactMenu.open && !compactMenu.contains(event.target)) compactMenu.open = false;
+  });
+  compactMenu.addEventListener("keydown", event => {
+    if (event.key === "Escape") { compactMenu.open = false; compactMenu.querySelector("summary").focus(); }
+  });
+}
 
 function applyReading(save) {
   if (!face || !size) return;
@@ -107,8 +147,8 @@ cookieBox.querySelector("form").addEventListener("submit", async (event) => {
     if (!response.ok) throw Error();
     root.dataset.cookies = (await response.json()).choice;
     if (root.dataset.cookies === "essential") {
-      try { localStorage.removeItem(preferenceKey); } catch {}
-    } else applyReading(true);
+      try { localStorage.removeItem(preferenceKey); localStorage.removeItem(themeKey); } catch {}
+    } else { applyReading(true); storeTheme(); }
     cookieBox.hidden = true;
   } catch {
     // O envio HTML mantém o formulário usável se a atualização em segundo plano falhar.
@@ -165,7 +205,7 @@ if (draw) {
     clearTimeout(settleTimer);
     draw.disabled = true;
     document.querySelector("#draw-error").textContent = "";
-    jesus.src = "/static/personagens/jesus-le.png";
+    jesus.src = "/static/personagens/jesus-le.webp";
     try {
       const response = await fetch("/leitor/novo", {method:"POST",headers:{"X-CSRF-Token":draw.dataset.token}});
       if (!response.ok) throw Error();
@@ -173,6 +213,7 @@ if (draw) {
       document.querySelector("#verse-text").textContent = verse.text;
       document.querySelector("#verse-reference").textContent = verse.reference;
       studyLink.href = verse.study_url;
+      document.dispatchEvent(new CustomEvent("verse:changed", {detail:{id:verse.verse_id, study_url:verse.study_url}}));
       const noteLink = document.querySelector("#annotate-link");
       if (noteLink) noteLink.href = verse.annotate_url;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
@@ -203,8 +244,8 @@ if (draw) {
       studyLink.classList.add("ai-attention");
       reading.classList.remove("reading-new");
       requestAnimationFrame(() => reading.classList.add("reading-new"));
-      jesus.src = "/static/personagens/jesus-ensina.png";
-      lamb.src = "/static/personagens/ovelha-salta.png";
+      jesus.src = "/static/personagens/jesus-ensina.webp";
+      lamb.src = "/static/personagens/ovelha-salta.webp";
       scene.classList.add("drawing");
     } catch {
       document.querySelector("#draw-error").textContent = "O sorteio falhou. Tente novamente.";
@@ -212,9 +253,14 @@ if (draw) {
       draw.disabled = false;
       settleTimer = setTimeout(() => {
         scene.classList.remove("drawing");
-        jesus.src = "/static/personagens/jesus-acolhe.png";
-        lamb.src = "/static/personagens/ovelha-passo-1.png";
+        jesus.src = "/static/personagens/jesus-acolhe.webp";
+        lamb.src = "/static/personagens/ovelha-passo-1.webp";
       },1100);
     }
   });
+}
+
+// Modo offline: registra o service worker (só arquivos estáticos e uma página de aviso).
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }

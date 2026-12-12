@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Praticar · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="tag">{{ icon('target',14) }} Praticar</span><h1>Treine a Palavra</h1>
+  <p>Três jeitos curtos de ficar com a Bíblia na cabeça e no coração.</p></div></div>
+<div class="practice-grid">
+  <a class="practice-card" href="{{ url_for('journey.quiz') }}"><span class="glyph">{{ icon('target',24) }}</span><h2>Quiz do dia</h2><p>Cinco perguntas novas por dia, as mesmas para todo mundo. Compartilhe seu resultado.</p><span class="pill">{{ 'Feito hoje ✓' if quiz_done else 'Novo hoje' }}</span></a>
+  <a class="practice-card" href="{{ url_for('journey.memorize') }}"><span class="glyph">{{ icon('layers',24) }}</span><h2>Memorizar</h2><p>Preencha as lacunas e revise no tempo certo, do jeito que a memória funciona.</p><span class="pill">{{ due ~ ' para revisar' if due else 'Escolha versículos' }}</span></a>
+  <a class="practice-card" href="{{ url_for('journey.moods') }}"><span class="glyph">{{ icon('heart',24) }}</span><h2>Como estou hoje</h2><p>Escolha um sentimento e receba passagens, uma reflexão e um passo pequeno.</p><span class="pill">{{ moods|length }} sentimentos</span></a>
+</div>
+<div class="practice-more">
+  <a class="practice-card" href="{{ url_for('reading_plans.index') }}"><span class="glyph">{{ icon('path',22) }}</span><h2>Trilhas de estudo</h2><p>Caminhos por tema, com uma prática por dia.</p></a>
+  <a class="practice-card" href="{{ url_for('study.index') }}"><span class="glyph">{{ icon('spark',22) }}</span><h2>Estudo guiado</h2><p>Converse com a IA sobre o contexto de qualquer passagem.</p></a>
+</div>
+{% endblock %}

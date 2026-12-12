@@ -85,7 +85,7 @@
       {% if not open_cover %}<i aria-hidden="true" class="volume-ribbon"></i>{% endif %}
     </div>
     <nav class="leaf-controls" aria-label="Virar páginas">
-      <span class="volume-lamb" aria-hidden="true"><img alt="" src="{{ url_for('static',filename='personagens/ovelha-passo-1.png') }}"><img class="lamb-stride" alt="" src="{{ url_for('static',filename='personagens/ovelha-passo-2.png') }}"></span>
+      <span class="volume-lamb" aria-hidden="true"><img alt="" src="{{ url_for('static',filename='personagens/ovelha-passo-1.webp') }}"><img class="lamb-stride" alt="" src="{{ url_for('static',filename='personagens/ovelha-passo-2.webp') }}"></span>
       <span class="leaf-control-pair">{{ turn_link(previous_spread,false,'double') }}{{ turn_link(previous_leaf,false,'single') }}</span>
       <div class="leaf-position">
         <span class="leaf-double">{% if spread|length == 2 %}Páginas {{ folio(spread[0][0].number) }}–{{ folio(spread[1][0].number) }}{% else %}Página {{ folio(current.number) }}{% endif %} de {{ folio(total_pages) }}</span>

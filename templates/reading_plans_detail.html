@@ -3,18 +3,19 @@
 {% block title %}{{ plan.title }} · Dia {{ day }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
 {% block content %}
-<div class="rp-detail rp-{{ plan.slug }}">
+<div class="rp-detail" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
   <header class="rp-detail-heading">
-    <a class="rp-back" href="{{ url_for('reading_plans.index') }}">Planos de leitura</a>
+    <a class="rp-back" href="{{ url_for('reading_plans.index') }}">Trilhas de estudo</a>
     <h1>{{ plan.title }}</h1>
     <p>{{ plan.description }}</p>
+    <p class="rp-need">{{ plan.minutes }} min por dia · {{ plan.level }} · {{ plan.need }}</p>
   </header>
   <div class="rp-desk">
-    <aside class="rp-contents" aria-label="Dias e progresso do plano">
+    <aside class="rp-contents" aria-label="Dias e progresso da trilha">
       <div class="rp-contents-head">
-        <h2>Dias do plano</h2>
+        <h2>Dias da trilha</h2>
         {% if g.user %}
-          <p>{{ 'Plano concluído' if count == plan.readings|length else 'Seu progresso' }} · {{ count }} de {{ plan.readings|length }}</p>
+          <p>{{ 'Trilha concluída' if count == plan.readings|length else 'Seu progresso' }} · {{ count }} de {{ plan.readings|length }}</p>
           <progress value="{{ count }}" max="{{ plan.readings|length }}" aria-label="Dias lidos"></progress>
         {% endif %}
       </div>
@@ -34,6 +35,7 @@
       <div class="rp-running-head"><span>{{ icon(plan.icon, 17) }} {{ plan.collection }}</span><span>Dia {{ day }} de {{ plan.readings|length }}</span></div>
       <h2 id="rp-current-title">{{ reading.title }}</h2>
       <a class="rp-reference" href="{{ url_for('bible.chapter', book_code=reading.book, chapter=reading.chapter, versiculo=reading.first) }}">{{ icon('book', 17) }} {{ reading.reference }}</a>
+      <div class="rp-context"><h3>Contexto</h3><p>{{ reading.context }}</p></div>
       <div class="rp-scripture" aria-label="Texto de {{ reading.reference }}">
         {% for verse in verses %}<p><sup>{{ verse.verse }}</sup> {{ verse.text }}</p>{% endfor %}
       </div>
@@ -41,6 +43,10 @@
         <h3 id="rp-reflection-title">{{ icon('feather', 18) }} Para refletir</h3>
         <p>{{ reading.question }}</p>
         {% if verses %}<a href="{{ url_for('study.start', verse_id=verses[0].id) }}">Estudar o primeiro versículo com IA {{ icon('spark', 15) }}</a>{% endif %}
+      </section>
+      <section class="rp-practice" aria-labelledby="rp-practice-title">
+        <h3 id="rp-practice-title">{{ icon('target', 16) }} Prática de hoje</h3>
+        <p>{{ reading.practice }}</p>
       </section>
       <div class="rp-mark" id="progresso">
         {% if g.user and (reading.key in completed or not g.user.disabled) %}
@@ -60,10 +66,18 @@
         {% if day < plan.readings|length %}
           <a class="rp-next" rel="next" href="{{ url_for('reading_plans.detail', slug=plan.slug, day=day+1) }}">Próximo dia</a>
         {% else %}
-          <a class="rp-next" href="{{ url_for('reading_plans.index') }}">Explorar outros planos</a>
+          <a class="rp-next" href="{{ url_for('reading_plans.index') }}">Explorar outras trilhas</a>
         {% endif %}
       </div>
     </article>
   </div>
+  {% if count == plan.readings|length and g.user %}
+  <div class="rp-finish"><strong>Você concluiu esta trilha.</strong> Ganhou a insígnia de trilha concluída e 30 pontos.
+    {% if related %}Próxima sugestão: <a href="{{ url_for('reading_plans.detail', slug=related[0].slug) }}">{{ related[0].title }}</a>.{% else %}<a href="{{ url_for('reading_plans.index') }}">Escolha outra trilha</a>.{% endif %}</div>
+  {% endif %}
+  {% if related %}
+  <section class="rp-more" aria-label="Trilhas do mesmo tema"><h2>Mais em {{ plan.collection }}</h2>
+    <ul>{% for other in related %}<li><a href="{{ url_for('reading_plans.detail', slug=other.slug) }}"><strong>{{ other.title }}</strong><br><small>{{ other.readings|length }} dias · {{ other.need }}</small></a></li>{% endfor %}</ul></section>
+  {% endif %}
 </div>
 {% endblock %}

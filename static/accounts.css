@@ -67,7 +67,7 @@
 /* O mesmo caderno recebe login e cadastro. A arte usa a paisagem e os
    personagens locais; em telas pequenas, vira uma faixa acima do formulário. */
 .access-spread {display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1fr);width:min(56rem,100%);margin:2.25rem auto;overflow:hidden;border:1px solid #d4cab4;border-radius:1rem;background:#fffcf3;box-shadow:0 12px 44px #45371c13}
-.access-art {position:relative;min-height:22rem;overflow:hidden;background:#ccad7a url(colinas-galileia.jpg) 65% 50% / cover}
+.access-art {position:relative;min-height:22rem;overflow:hidden;background:#ccad7a url(colinas-galileia.webp) 65% 50% / cover}
 .access-guide {position:absolute;bottom:16%;left:17%;width:62%;filter:drop-shadow(0 5px 4px #56422a29)}
 .access-lamb {position:absolute;bottom:12%;right:8%;width:29%;animation:account-lamb 9s ease-in-out infinite alternate}
 @keyframes account-lamb { to {transform:translate(-25%,-2px) rotate(-2deg)} }

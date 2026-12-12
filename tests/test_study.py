@@ -305,16 +305,16 @@ class StudyFlow(TestCase):
             self.assertEqual(_free_remaining(db, 1, before+1), 5)
 
     def test_settings_affect_next_answer_and_owner_only(self):
-        self.assertEqual(self.client.get("/admin/agente").status_code, 200)
+        self.assertEqual(self.client.get("/ademir/agente").status_code, 200)
         data = {"csrf_token":"protecao", "system_message":"Escreva em frases curtas.", "temperature":"0.75"}
-        self.assertEqual(self.client.post("/admin/agente", data={**data,"temperature":"nan"}).status_code, 400)
-        self.assertEqual(self.client.post("/admin/agente", data=data).status_code, 302)
+        self.assertEqual(self.client.post("/ademir/agente", data={**data,"temperature":"nan"}).status_code, 400)
+        self.assertEqual(self.client.post("/ademir/agente", data=data).status_code, 302)
         self.assertEqual(self.send(consent="on").status_code, 302)
         settings = self.api.call_args.args[3]
         self.assertEqual(settings["system_message"], data["system_message"])
         self.assertEqual(settings["temperature"], 0.75)
         self.login(2)
-        self.assertEqual(self.client.get("/admin/agente").status_code, 403)
+        self.assertEqual(self.client.get("/ademir/agente").status_code, 403)
 
     def test_context_survives_expiry_and_obeys_both_limits(self):
         """A janela fria precisa reproduzir ordem e conteúdo da janela quente."""

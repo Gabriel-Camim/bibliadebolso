@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Usuários · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Quem são os usuários</h1>
+    <p>Perfil de cada conta: de onde veio, onde mora (pelo DDD do celular), quanto usa a IA, quanto custa e quanto já gerou de receita. Use para descobrir o seu cliente ideal.</p></div>
+    <a class="button secondary" href="{{ url_for('admin_panels.users_csv', q=search) }}">Baixar CSV</a></div>
+  {{ nav('users') }}
+  <div class="grid2">
+    {% for key, title in [('source','Por origem'),('uf','Por estado (DDD)'),('device','Por dispositivo'),('region','Por região')] %}
+    <article class="card"><h2>{{ title }}</h2>
+      <div class="scroll"><table><thead><tr><th>{{ title[4:]|capitalize }}</th><th class="n">Contas</th><th class="n">Pagantes</th><th class="n">Conversão</th><th class="n">Receita</th><th class="n">Custo IA</th></tr></thead><tbody>
+        {% for b in segments[key] %}<tr><td>{{ b.label }}</td><td class="n">{{ b.users }}</td><td class="n">{{ b.paid }}</td><td class="n">{{ b.conv|pct(0) }}</td><td class="n">{{ b.ltv|brl }}</td><td class="n">{{ b.cost|reais }}</td></tr>
+        {% else %}<tr><td colspan="6" class="muted">Sem contas ainda.</td></tr>{% endfor %}
+      </tbody></table></div></article>
+    {% endfor %}
+  </div>
+  <article class="card"><h2>Contas</h2>
+    <form method="get" class="inline" role="search"><label>Nome ou e-mail<input type="search" name="q" value="{{ search }}" maxlength="100"></label><button class="button secondary">Buscar</button></form>
+    <div class="scroll"><table><thead><tr><th>Pessoa</th><th>Origem</th><th>Local</th><th>Plano</th><th class="n">Perguntas</th><th class="n">Custo IA</th><th class="n">Receita</th><th class="n">Margem</th><th>Visto por último</th></tr></thead><tbody>
+      {% for r in rows %}<tr>
+        <td><strong>{{ r.name }}</strong><br><small class="muted">{{ r.email }} · desde {{ r.created_at[:10] }}</small></td>
+        <td>{{ r.source }}{% if r.campaign %}<br><small class="muted">{{ r.campaign }}</small>{% endif %}{% if r.affiliate %}<br><small class="muted">afiliado {{ r.affiliate }}</small>{% endif %}</td>
+        <td>{{ r.uf or '—' }}<br><small class="muted">{{ r.device or '' }}</small></td>
+        <td><span class="pill {{ 'ok' if r.paid else '' }}">{{ 'Pago' if r.paid else 'Grátis' }}</span></td>
+        <td class="n">{{ r.prompts }}</td><td class="n">{{ r.ai_cost_brl|reais_fino }}</td>
+        <td class="n">{{ r.ltv_cents|brl }}{% if r.shop_orders %}<br><small class="muted">{{ r.shop_orders }} pedido(s) na loja</small>{% endif %}</td>
+        <td class="n">{{ r.margin_cents|brl }}</td><td>{{ r.last_seen|quando }}</td></tr>
+      {% else %}<tr><td colspan="9" class="muted">Nenhuma conta encontrada.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="note">Estado vem do DDD do celular cadastrado. A origem é gravada na primeira vez que a pessoa entra na conta, a partir do link que ela usou (UTM, indicação de afiliado ou site de onde veio).</p>
+    <nav class="account-actions">{% if page > 1 %}<a href="?q={{ search }}&page={{ page-1 }}">Anterior</a>{% endif %}{% if more %}<a href="?q={{ search }}&page={{ page+1 }}">Próxima</a>{% endif %}</nav>
+  </article>
+</section>
+{% endblock %}

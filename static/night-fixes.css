@@ -1,0 +1,26 @@
+/* Correções do tema Noite que não vêm do gerador (tools/make_night.py).
+   Páginas do livro seguem escuras, com texto de papel antigo em creme. */
+:root[data-theme="night"] .scripture{--ink-book:#eadfc6}
+:root[data-theme="night"] .volume-page{color:#eadfc6}
+:root[data-theme="night"] .volume-opening h2,
+:root[data-theme="night"] .scripture-verses{color:#efe5cd}
+:root[data-theme="night"] .volume-running{color:#b9a982;border-bottom-color:#b99f6a40}
+:root[data-theme="night"] .volume-opening p{color:#cdbb92}
+:root[data-theme="night"] .chapter-flourish{color:#d3b46f}
+:root[data-theme="night"] .chapter-flourish::before,:root[data-theme="night"] .chapter-flourish::after{background:#b99f6a99}
+:root[data-theme="night"] .scripture-verses sup{color:#e2c27b}
+:root[data-theme="night"] .initial-cap{color:#ebc67e}
+:root[data-theme="night"] .scripture-verses [data-select-passage]:hover{background:#d9b86a33}
+:root[data-theme="night"] .scripture-verses .bible-selected [data-select-passage]{background:#d9b86a40;box-shadow:0 1px 0 #d9b86a}
+:root[data-theme="night"] .verse-tools :is(a,button){color:#d7dcc4}
+:root[data-theme="night"] .verse-tools .verse-study{background:#2b3322;border-color:#5b664a;color:#e3e9d0}
+:root[data-theme="night"] .verse-tools .verse-annotate{background:#3a2f1a;border-color:#8a7040;color:#f0dcae}
+:root[data-theme="night"] .verse-tools .verse-annotate:hover{background:#4a3b20}
+
+/* Virada de página no tema Noite: o brilho de luz que corre sobre a folha nova era creme claro e
+   desbotava o texto creme por meio segundo. À noite a folha só ganha sombra, nunca luz. */
+:root[data-theme="night"] .volume-cover[data-turn] .recto::after,
+:root[data-theme="night"] .volume-cover[data-turn] .verso::after{background:linear-gradient(95deg,#0000003d,#00000014 43%,transparent 78%)}
+/* A folha que gira leva a mesma superfície escura e o mesmo texto claro nas duas faces. */
+:root[data-theme="night"] .turning-sheet .page-facsimile{background-color:#272113;color:#eadfc6}
+:root[data-theme="night"] .turning-sheet .page-facsimile .scripture-verses{color:#efe5cd}

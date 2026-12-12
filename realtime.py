@@ -1,0 +1,206 @@
+"""Conversa ao vivo por voz (OpenAI Realtime).
+
+Como funciona
+  1. O navegador pede uma sessão em POST /api/realtime/sessao.
+  2. O servidor confere conta, consentimento e minutos do mês, e pede à OpenAI uma CHAVE TEMPORÁRIA
+     (client secret) já com as instruções, a voz e a ferramenta de busca bíblica. A chave real
+     nunca sai do servidor.
+  3. O navegador fala direto com a OpenAI por WebRTC (microfone e áudio de resposta em tempo real).
+  4. Quando a IA precisa citar a Bíblia, ela chama a ferramenta buscar_passagens; o navegador pergunta
+     a POST /api/realtime/buscar (que usa o mesmo banco do chat) e devolve o resultado à IA.
+  5. Ao terminar, POST /api/realtime/fim fecha a sessão. O tempo cobrado é o medido pelo SERVIDOR
+     (início menos fim), não o que o navegador disser.
+
+Custo: o Realtime cobra por tokens de áudio; o painel estima por minuto (preço editável em /ademir/ia).
+Só assinantes (e o dono) têm minutos por padrão; veja os ajustes "realtime_*" no painel.
+"""
+import hashlib
+import json
+import os
+import time
+from datetime import datetime
+
+import requests
+from flask import Blueprint, current_app, g, jsonify, request, url_for
+
+import billing
+import corpus
+import plans
+import study
+import telemetry
+from accounts import _is_owner, login_required
+from core import get_db
+
+bp = Blueprint("realtime", __name__)
+REALTIME_MODELS = ("gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-realtime-2")
+REALTIME_VOICES = ("marin", "cedar", "coral", "sage", "shimmer", "alloy", "ash", "ballad", "echo", "verse")
+TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe"
+_last_search = {}
+
+LIVE_RULES = (
+    "CONVERSA AO VIVO POR VOZ: você está falando com a pessoa agora, por áudio. Fale em português do Brasil, como em uma "
+    "conversa calma entre amigos: frases curtas, tom acolhedor, sem listas, sem títulos e sem Markdown. Respostas de uns "
+    "15 a 40 segundos, no máximo; se o assunto pedir mais, ofereça continuar. Diga as referências por extenso ('João, "
+    "capítulo 3, versículo 16'). Deixe a pessoa interromper e responda ao que ela disser por último. Se não entender, "
+    "peça para repetir em vez de adivinhar.\n"
+    "FERRAMENTA: antes de citar ou explicar qualquer versículo que não esteja no contexto abaixo, chame buscar_passagens "
+    "com a pergunta da pessoa e use SÓ o texto devolvido. Nunca cite de memória nem invente referências."
+)
+
+TOOL = {
+    "type": "function", "name": "buscar_passagens",
+    "description": "Busca versículos na Bíblia Portuguesa Mundial para fundamentar a resposta. Use sempre que for citar a Bíblia.",
+    "parameters": {"type": "object", "properties": {
+        "consulta": {"type": "string", "description": "A pergunta da pessoa ou a referência, por exemplo 'Salmos 23:1' ou 'o que a Bíblia diz sobre ansiedade'."}},
+        "required": ["consulta"]},
+}
+
+
+def available():
+    return bool(telemetry.conf("realtime_enabled") and (current_app.config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")))
+
+
+def _key():
+    return current_app.config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")
+
+
+def _month_prefix(now):
+    return datetime.fromtimestamp(now, telemetry.BRT).strftime("%Y-%m")
+
+
+def seconds_used(db, user_id, now):
+    """Segundos de conversa ao vivo no mês. Sessão aberta e esquecida conta até o limite de uma sessão."""
+    cap = int(telemetry.conf("realtime_max_session_min")) * 60
+    row = db.execute("""SELECT coalesce(sum(CASE WHEN status='open' THEN min(?, ?-ts) ELSE seconds END), 0)
+                        FROM ai_usage WHERE kind='realtime' AND user_id=? AND day LIKE ?""",
+                     (cap, now, user_id, _month_prefix(now) + "%")).fetchone()
+    return float(row[0] or 0)
+
+
+def allowance_seconds(db, user):
+    paid = _is_owner(user) or billing.has_study_license(db, user["id"])
+    return int(telemetry.conf("realtime_minutes_paid" if paid else "realtime_minutes_free")) * 60, paid
+
+
+def _instructions(db, verse):
+    base = db.execute("SELECT system_message FROM study_config WHERE id=1").fetchone()["system_message"]
+    context = ""
+    if verse:
+        context = (f"\n\nCONTEXTO: a pessoa está estudando {verse['reference']}: \"{verse['text']}\". "
+                   "Comece cumprimentando com uma frase curta e perguntando o que ela quer saber sobre essa passagem.")
+    return f"{base}\n\n{study.GROUNDING}\n{LIVE_RULES}{context}"
+
+
+def _mint(session):
+    safety = hashlib.sha256(f"{current_app.secret_key}|{g.user['id']}".encode()).hexdigest()[:32]
+    return requests.post(
+        "https://api.openai.com/v1/realtime/client_secrets",
+        headers={"Authorization": f"Bearer {_key()}", "OpenAI-Safety-Identifier": safety},
+        json={"expires_after": {"anchor": "created_at", "seconds": 120}, "session": session}, timeout=(5, 20))
+
+
+@bp.post("/api/realtime/sessao")
+@login_required
+def start():
+    db = get_db()
+    if not available():
+        return jsonify(message="A conversa ao vivo está indisponível agora."), 503
+    if g.user["disabled"]:
+        return jsonify(message="Conta suspensa."), 403
+    payload = request.get_json(silent=True) or {}
+    if not study._consented(db):
+        if payload.get("consent") is not True:
+            return jsonify(code="consent", message="Confirme a autorização de uso da sua voz e das suas mensagens para começar."), 403
+        with db:
+            db.execute("INSERT OR REPLACE INTO study_consents(user_id,version) VALUES(?,?)", (g.user["id"], study.CONSENT_VERSION))
+    now = int(time.time())
+    verse = corpus.verse_by_id(int(payload.get("verse_id") or 0)) if payload.get("verse_id") else None
+    allowance, paid = allowance_seconds(db, g.user)
+    left = allowance - seconds_used(db, g.user["id"], now)
+    wallet = plans.usage(db, g.user["id"], g.user, now)
+    if wallet and not wallet["unlimited"]:
+        # O saldo de créditos do plano também limita: converte os créditos restantes em segundos de conversa.
+        per_second = telemetry.minutes_cost(telemetry.conf("realtime_model"), 1) * float(telemetry.conf("usd_brl")) * 100
+        if wallet["exhausted"] or (per_second and wallet["left"] / per_second < 20):
+            return jsonify(**plans.exhausted_reply(wallet)), 402
+        if per_second:
+            left = min(left, wallet["left"] / per_second)
+    if left < 20:
+        message = ("Você usou os minutos de conversa ao vivo deste mês. Eles renovam no dia 1º." if allowance
+                   else "A conversa ao vivo faz parte do plano de IA.")
+        return jsonify(code="no_minutes", message=message, url=url_for("billing.offer", verse_id=verse["id"] if verse else None)), 402
+    model = telemetry.conf("realtime_model")
+    max_seconds = int(min(left, int(telemetry.conf("realtime_max_session_min")) * 60))
+    session = {
+        "type": "realtime", "model": model, "instructions": _instructions(db, verse),
+        "output_modalities": ["audio"], "max_output_tokens": 700,
+        "audio": {"input": {"transcription": {"model": TRANSCRIBE_MODEL, "language": "pt"},
+                            "turn_detection": {"type": "semantic_vad"}, "noise_reduction": {"type": "near_field"}},
+                  "output": {"voice": telemetry.conf("realtime_voice")}},
+        "tools": [TOOL], "tool_choice": "auto",
+    }
+    try:
+        response = _mint(session)
+        if response.status_code in (400, 422):
+            # Se algum campo opcional não for aceito, tenta de novo só com o essencial (sem legenda do que a pessoa disse).
+            lean = {k: session[k] for k in ("type", "model", "instructions", "tools", "tool_choice")}
+            lean["audio"] = {"output": session["audio"]["output"]}
+            current_app.logger.warning("Realtime recusou a sessão completa (HTTP %s); tentando a versão simples", response.status_code)
+            response = _mint(lean)
+        if response.status_code != 200:
+            current_app.logger.warning("Realtime recusou a sessão (HTTP %s)", response.status_code)
+            return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+        secret = response.json().get("value")
+    except (requests.RequestException, ValueError):
+        return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+    if not secret:
+        return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+    with db:
+        cursor = db.execute("""INSERT INTO ai_usage(ts,day,user_id,kind,model,status,is_paid,voice)
+                               VALUES(?,?,?,?,?,?,?,1)""",
+                            (now, datetime.fromtimestamp(now, telemetry.BRT).strftime("%Y-%m-%d"), g.user["id"], "realtime",
+                             model, "open", int(paid)))
+    return jsonify(id=cursor.lastrowid, secret=secret, model=model, max_seconds=max_seconds)
+
+
+@bp.post("/api/realtime/fim")
+@login_required
+def finish():
+    db = get_db()
+    payload = request.get_json(silent=True) or {}
+    row = db.execute("SELECT id, ts, model FROM ai_usage WHERE id=? AND user_id=? AND kind='realtime' AND status='open'",
+                     (int(payload.get("id") or 0), g.user["id"])).fetchone()
+    if row is None:
+        return jsonify(ok=True)       # já fechada, ou não é desta pessoa
+    cap = int(telemetry.conf("realtime_max_session_min")) * 60 + 60
+    seconds = max(0, min(cap, int(time.time()) - row["ts"]))
+    cost = telemetry.minutes_cost(row["model"], seconds)
+    with db:
+        db.execute("UPDATE ai_usage SET seconds=?, cost_usd=?, status='ok', latency_ms=? WHERE id=?",
+                   (seconds, cost, int(seconds * 1000), row["id"]))
+    return jsonify(ok=True, seconds=seconds)
+
+
+@bp.post("/api/realtime/buscar")
+@login_required
+def search():
+    """Ferramenta da IA: devolve versículos do banco do site para ela citar com fidelidade."""
+    payload = request.get_json(silent=True) or {}
+    query = str(payload.get("consulta") or "").strip()[:300]
+    if not query:
+        return jsonify(passagens=[])
+    now = time.monotonic()
+    if now - _last_search.get(g.user["id"], 0) < 0.8:      # no máximo ~1 busca por segundo por pessoa
+        return jsonify(message="Aguarde um instante."), 429
+    _last_search[g.user["id"]] = now
+    try:
+        verse_id = int(payload.get("verse_id") or 0) or None
+    except (TypeError, ValueError):
+        verse_id = None
+    found = corpus.search_passages(query, verse_id, limit=5)
+    return jsonify(passagens=[{"referencia": p["reference"], "texto": p["text"]} for p in found],
+                   aviso="Cite somente estas passagens. Se nenhuma responder, diga isso.")
+
+
+def install(app):
+    app.jinja_env.globals["live_available"] = lambda: available()

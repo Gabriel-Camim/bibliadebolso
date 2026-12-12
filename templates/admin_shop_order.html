@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Pedido #{{ o.number }} · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="ap">{{ nav('shop') }}</div>
+<div class="page-head"><div><span class="tag">Pedido #{{ o.number }}</span><h1>{{ labels[o.status] }}</h1><p>{{ o.created|billing_time }} · {{ money(o.total) }} · {{ 'PIX manual' if o.method=='pix' else 'Stripe' }}</p></div>
+  <a class="button secondary" href="{{ url_for('shop.admin_home') }}">Todos os pedidos</a></div>
+<div class="order-grid">
+  <div class="card"><h2>Cliente e entrega</h2>
+    <p><strong>{{ o.name }}</strong><br>{{ o.email }}{% if o.phone %}<br>{{ o.phone }}{% endif %}</p>
+    {% if o.delivery == 'retirada' %}<p>Retirada em mãos.</p>{% else %}<p>{{ o.street }}, {{ o.street_no }} {{ o.complement }}<br>{{ o.district }} · {{ o.city }}/{{ o.uf }}<br>CEP {{ o.cep }}</p>{% endif %}
+    {% if o.gift_message %}<p>Presente. Cartão: “{{ o.gift_message }}”</p>{% endif %}
+    {% if o.coupon %}<p>Cupom: <strong>{{ o.coupon }}</strong></p>{% endif %}
+    <h3>Itens</h3>{% for i in items %}<p>{{ i.qty }} × {{ i.name }} · {{ money(i.unit*i.qty) }}</p>{% endfor %}
+    <p>Frete {{ money(o.shipping) }} · Desconto {{ money(o.discount + o.pix_discount) }}</p></div>
+  <div class="card"><h2>Ações</h2>
+    <div class="btn-row">
+      {% macro act(name, label, cls='secondary') %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="{{ name }}"><button class="button {{ cls }} small">{{ label }}</button></form>{% endmacro %}
+      {% if o.status in ('pending','awaiting_pix') %}{{ act('pago','Marcar como pago','primary') }}{{ act('cancelar','Cancelar') }}{% endif %}
+      {% if o.status == 'paid' %}{{ act('preparar','Em preparação') }}{% endif %}
+      {% if o.status in ('paid','preparing','shipped','delivered') %}{{ act('reembolsar','Marcar reembolso') }}{% endif %}
+      {% if o.status == 'shipped' %}{{ act('entregue','Marcar entregue') }}{% endif %}</div>
+    {% if o.status in ('paid','preparing','shipped','delivered') %}<h3>Nota fiscal e envio</h3>{% include "_dispatch_form.html" %}
+    <p class="shop-fine">A nota é emitida fora do site; aqui você só registra os dados. Ao enviar com o código de rastreio, o cliente recebe o e-mail.</p>{% endif %}
+    <form method="post" class="admin-form compact"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="nota">
+      <label>Anotação interna<textarea name="notes" rows="2">{{ o.notes }}</textarea></label><button class="button secondary small">Salvar nota</button></form>
+    {% if track %}<p><a href="{{ track }}" target="_blank" rel="noopener">Rastreio nos Correios</a></p>{% endif %}</div></div>
+{% if codes %}<div class="card"><h2>Códigos NFC deste pedido</h2>{% for c in codes %}<p><code>{{ base }}/n/{{ c.code }}</code> · {{ c.taps }} toque(s)</p>{% endfor %}</div>{% endif %}
+</section>{% endblock %}

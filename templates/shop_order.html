@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Pedido #{{ o.number }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="shop shop-order">
+  <div class="page-head"><div><span class="tag">Pedido #{{ o.number }}</span><h1>{{ labels[o.status] }}</h1>
+    <p>{{ o.created|billing_time }} · {{ o.total|brl }}</p></div>
+    <a class="button secondary" href="{{ url_for('shop.home') }}">Voltar à loja</a></div>
+  <div class="order-grid">
+    <div class="card">
+      <ol class="timeline track">{% for label, stamp, state, text in timeline %}<li class="{{ state }}"><span></span><div><strong>{{ label }}</strong>{% if stamp %}<small>{{ stamp|billing_time }}</small>{% elif state == 'now' %}<small>{{ text }}</small>{% endif %}</div></li>{% endfor %}</ol>
+      {% if eta %}<p class="shop-fine">{{ icon('truck',14) }} Previsão de entrega: <strong>{{ eta }}</strong> (estimativa; depende da transportadora).</p>{% endif %}
+      {% if o.status == 'pending' and o.method == 'stripe' %}
+        <form method="post" action="{{ url_for('shop.pay_again', order_id=o.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button primary" {{ 'disabled' if not stripe_ready }}>Pagar agora</button></form>
+      {% elif o.status == 'awaiting_pix' %}
+        <div class="pix-box"><h2>Pague por PIX</h2><p>Valor: <strong>{{ o.total|brl }}</strong></p>
+          {% if pix_key %}<p>Chave PIX: <code id="pix-key">{{ pix_key }}</code> <button type="button" class="button secondary small" data-copy="#pix-key">Copiar</button></p>{% endif %}
+          <p>{{ pix_text }}</p>
+          {% if whatsapp %}<a class="button secondary" href="https://wa.me/{{ whatsapp }}?text=Pedido%20%23{{ o.number }}%20pago%20por%20PIX">Enviar comprovante no WhatsApp</a>{% endif %}</div>
+      {% endif %}
+      {% if o.tracking %}<p class="track">{{ icon('truck',18) }} {{ o.carrier }}: <strong>{{ o.tracking }}</strong>{% if track %} · <a href="{{ track }}" rel="noopener" target="_blank">Rastrear</a>{% endif %}</p>{% endif %}
+    </div>
+    <div class="card"><h2>Itens</h2>{% for i in items %}<div class="cart-line mini"><span>{{ i.qty }} × {{ i.name }}</span><strong>{{ (i.unit*i.qty)|brl }}</strong></div>{% endfor %}
+      <dl class="sum">{% if o.discount %}<div class="ok"><dt>Desconto</dt><dd>− {{ o.discount|brl }}</dd></div>{% endif %}{% if o.pix_discount %}<div class="ok"><dt>Desconto PIX</dt><dd>− {{ o.pix_discount|brl }}</dd></div>{% endif %}
+        <div><dt>Frete</dt><dd>{{ 'grátis' if not o.shipping else (o.shipping|brl) }}</dd></div><div class="total"><dt>Total</dt><dd>{{ o.total|brl }}</dd></div></dl>
+      {% if o.delivery == 'retirada' %}<p class="shop-fine">{{ pickup_text }}</p>{% else %}<p class="shop-fine">{{ o.street }}, {{ o.street_no }} {{ o.complement }} · {{ o.district }} · {{ o.city }}/{{ o.uf }} · CEP {{ o.cep }}</p>{% endif %}
+      {% if o.invoice_number %}<p class="shop-fine">Nota fiscal nº {{ o.invoice_number }}{% if o.invoice_url %} · <a href="{{ o.invoice_url }}" rel="noopener" target="_blank">ver nota</a>{% endif %}</p>{% endif %}
+      {% if o.gift_message %}<p class="shop-fine">{{ icon('gift',14) }} Cartão: “{{ o.gift_message }}”</p>{% endif %}</div>
+  </div>
+  {% if codes %}<div class="card nfc-box"><h2>{{ icon('nfc',20) }} Ative o seu chaveiro</h2>
+    <p>Cada Bíblia NFC já chega com a tag gravada. Se o endereço não abrir, grave um destes links na tag com qualquer app de NFC.</p>
+    {% for c in codes %}<p><code>{{ base }}/n/{{ c.code }}</code> <small>{{ c.taps }} toque(s)</small></p>{% endfor %}</div>{% endif %}
+  {% if o.status in ('shipped','delivered') and not review %}
+  <form class="card review-form" method="post" action="{{ url_for('shop.review', order_id=o.id) }}"><h2>Como foi?</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset class="rating"><legend>Nota</legend>{% for n in (5,4,3,2,1) %}<input type="radio" id="r{{ n }}" name="rating" value="{{ n }}"><label for="r{{ n }}" title="{{ n }} estrelas">★</label>{% endfor %}</fieldset>
+    <label>Sua avaliação<textarea name="body" rows="3" maxlength="600" required></textarea></label><button class="button primary">Enviar</button></form>
+  {% elif review %}<p class="shop-fine">Obrigado pela avaliação ({{ 'publicada' if review.status=='approved' else 'em análise' }}).</p>{% endif %}
+</section>
+<script defer src="{{ url_for('static', filename='shop.js') }}"></script>
+{% endblock %}

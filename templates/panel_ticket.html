@@ -1,0 +1,16 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><a class="pn-back" href="{{ url_for('panel.support') }}">← Suporte</a><h1>#{{ t.id }} · {{ t.subject }}</h1>
+  <p><span class="pn-tag {{ t.status }}">{{ {'open':'Aberto','answered':'Respondido','closed':'Encerrado'}[t.status] }}</span> · aberto em {{ fmt_day(t.created) }}</p></header>
+<div class="pn-thread">
+  {% for m in messages %}<div class="pn-msg {{ m.author }}"><b>{{ 'Você' if m.author == 'user' else 'Equipe' }} · {{ fmt_day(m.ts) }}</b><p>{{ m.body }}</p></div>{% endfor %}
+</div>
+{% if t.status != 'closed' %}
+<form method="post" class="pn-card pn-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>Responder<textarea name="body" rows="3" maxlength="4000" required></textarea></label>
+  <div class="pn-actions"><button class="button primary" type="submit">Enviar</button></div>
+</form>
+<form method="post" action="{{ url_for('panel.ticket_close', ticket_id=t.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link-quiet">Marcar como resolvido e encerrar</button></form>
+{% endif %}
+{% endblock %}

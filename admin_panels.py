@@ -1,0 +1,347 @@
+"""Telas de administração: métricas, perfil dos usuários e painel da IA."""
+import csv
+import io
+import os
+import time
+
+from flask import Blueprint, Response, current_app, flash, g, jsonify, redirect, render_template, request, url_for
+
+import metrics
+import telemetry
+import voice as voice_lib
+from accounts import admin_required
+from core import get_db
+
+bp = Blueprint("admin_panels", __name__)
+PERIODS = (7, 30, 90)
+
+
+def _period():
+    n = request.args.get("dias", 30, type=int)
+    return n if n in PERIODS else 30
+
+
+@bp.get("/ademir/metricas")
+@admin_required
+def overview():
+    db, n = get_db(), _period()
+    telemetry.flush(db)
+    return render_template(
+        "admin_metrics.html", n=n, periods=PERIODS, audience=metrics.audience(db, n), subs=metrics.subscriptions(db),
+        ai=metrics.ai_summary(db, n), funnel=metrics.funnel(db, n), shop=metrics.shop_summary(db, n),
+        aff=metrics.affiliate_summary(db), top_users=metrics.top_ai_users(db, n),
+        sources=metrics.breakdown(db, "source", n), mediums=metrics.breakdown(db, "medium", n),
+        devices=metrics.breakdown(db, "device", n), browsers=metrics.breakdown(db, "browser", n),
+        systems=metrics.breakdown(db, "os", n), langs=metrics.breakdown(db, "lang", n),
+        campaigns=metrics.breakdown(db, "campaign", n))
+
+
+def _profile_rows(db, search, limit, offset):
+    rows = metrics.user_profiles(db, search, limit, offset)
+    rate = telemetry.conf("usd_brl")
+    for r in rows:
+        r["uf"] = telemetry.uf_from_phone(r["phone_e164"])
+        r["region"] = telemetry.REGION.get(r["uf"], "")
+        r["ai_cost_brl"] = r["ai_cost"] * rate
+        r["ltv_cents"] = r["subscription_cents"] + r["shop_cents"]
+        r["margin_cents"] = r["ltv_cents"] - int(r["ai_cost_brl"] * 100)
+    return rows
+
+
+@bp.get("/ademir/usuarios")
+@admin_required
+def users():
+    db = get_db()
+    search = request.args.get("q", "").strip()[:100]
+    page = max(1, request.args.get("page", 1, type=int))
+    rows = _profile_rows(db, search, 51, (page - 1) * 50)
+    return render_template("admin_users.html", rows=rows[:50], more=len(rows) > 50, page=page, search=search,
+                           segments=_segments(db))
+
+
+def _segments(db):
+    """ICP em números: de onde vêm e onde estão as pessoas que mais valem a pena."""
+    rows = _profile_rows(db, "", 5000, 0)
+    out = {}
+    for key in ("source", "device", "uf", "region"):
+        bucket = {}
+        for r in rows:
+            label = r[key] or "—"
+            b = bucket.setdefault(label, dict(label=label, users=0, paid=0, ltv=0, cost=0.0))
+            b["users"] += 1
+            b["paid"] += 1 if r["paid"] else 0
+            b["ltv"] += r["ltv_cents"]
+            b["cost"] += r["ai_cost_brl"]
+        out[key] = sorted(bucket.values(), key=lambda b: (-b["ltv"], -b["users"]))[:10]
+        for b in out[key]:
+            b["conv"] = metrics.safe_div(b["paid"], b["users"])
+    return out
+
+
+@bp.get("/ademir/usuarios.csv")
+@admin_required
+def users_csv():
+    rows = _profile_rows(get_db(), request.args.get("q", "").strip()[:100], 20000, 0)
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["id", "nome", "email", "celular", "cadastro", "UF", "regiao", "origem", "meio", "campanha", "afiliado", "dispositivo",
+                     "idioma", "pagante", "perguntas_ia", "custo_ia_brl", "receita_assinatura_brl", "receita_loja_brl", "pedidos_loja", "visitas"])
+    for r in rows:
+        def cell(value):    # evita que uma planilha execute fórmulas colocadas em nome ou e-mail
+            text = str(value)
+            return "'" + text if text[:1] in "=+-@\t\r" else text
+        writer.writerow([r["id"], cell(r["name"]), cell(r["email"]), r["phone_e164"] or "", r["created_at"][:10], r["uf"], r["region"],
+                         cell(r["source"]), cell(r["medium"]), cell(r["campaign"]), cell(r["affiliate"]), r["device"], r["lang"],
+                         "sim" if r["paid"] else "não", r["prompts"], f"{r['ai_cost_brl']:.2f}", f"{r['subscription_cents'] / 100:.2f}",
+                         f"{r['shop_cents'] / 100:.2f}", r["shop_orders"], r["views"]])
+    return Response("﻿" + out.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=usuarios-bibliadebolso.csv"})
+
+
+# ───────────────────────── Painel da IA ─────────────────────────
+import os
+import sqlite3
+import time
+from contextlib import closing
+
+from flask import current_app, flash, redirect, url_for
+
+# Modelos que aceitam o ajuste de temperatura usado pelo agente. Janela de contexto e saída máxima vêm da documentação
+# pública da OpenAI e podem mudar; por isso aparecem como referência, não como limite aplicado pelo site.
+MODELS = {
+    "gpt-4.1-mini": dict(context=1_047_576, output=32_768, note="Rápido e barato; padrão do site."),
+    "gpt-4.1": dict(context=1_047_576, output=32_768, note="Mais capaz e cerca de 5× mais caro."),
+    "gpt-4o-mini": dict(context=128_000, output=16_384, note="Mais barato, menos capaz em português teológico."),
+}
+INTS = dict(max_output_tokens=(100, 4000), max_output_tokens_voice=(100, 2000), free_prompts=(0, 500),
+            context_pairs=(0, 40), context_chars=(2000, 200000))
+
+
+def _db_footprint(db):
+    """Tamanho do banco e das tabelas principais. Cada consulta é opcional: o Turso não expõe todos os recursos do SQLite."""
+    out = dict(bytes=None, tables=[])
+    try:
+        pages = db.execute("PRAGMA page_count").fetchone()[0]
+        size = db.execute("PRAGMA page_size").fetchone()[0]
+        out["bytes"] = pages * size
+    except Exception:
+        pass
+    for table in ("users", "study_chats", "study_turns", "study_cache", "ai_usage", "site_events", "shop_orders", "journey_events",
+                  "billing_orders", "billing_invoices", "memo_cards", "affiliates", "coupons"):
+        try:
+            out["tables"].append((table, db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]))
+        except Exception:
+            continue
+    return out
+
+
+def _corpus_dimensions():
+    """A busca da Bíblia usa um espaço vetorial esparso (TF-IDF): cada palavra do vocabulário é uma dimensão."""
+    try:
+        import corpus
+        with closing(corpus._connect()) as c:
+            return dict(terms=c.execute("SELECT count(*) FROM terms").fetchone()[0],
+                        postings=c.execute("SELECT count(*) FROM postings").fetchone()[0],
+                        verses=c.execute("SELECT count(*) FROM verses").fetchone()[0])
+    except Exception:
+        return dict(terms=0, postings=0, verses=0)
+
+
+def _context_data_exists():
+    try:
+        import ai_context
+        return ai_context.context_total()
+    except Exception:
+        return None
+
+
+@bp.get("/ademir/ia")
+@admin_required
+def ai_panel():
+    import billing
+    import study
+    db = get_db()
+    now = int(time.time())
+    month = study._quota_month(now)
+    n = _period()
+    cfg = telemetry.settings(db, fresh=True)
+    first = metrics.days_back(n)[0]
+    chat = db.execute("""SELECT count(*) calls, avg(input_tokens) avg_in, avg(output_tokens) avg_out, max(input_tokens) max_in,
+                         sum(input_tokens) tin, sum(cached_tokens) tcached, sum(output_tokens) tout, avg(history_pairs) pairs,
+                         avg(passages) passages, avg(latency_ms) latency, avg(CASE WHEN first_token_ms>0 THEN first_token_ms END) ttft,
+                         sum(CASE WHEN status!='ok' THEN 1 ELSE 0 END) errors, sum(voice) voice_calls
+                         FROM ai_usage WHERE kind='chat' AND day>=?""", (first,)).fetchone()
+    chat = dict(chat)
+    window = MODELS.get(cfg["model"], dict(context=0, output=0, note=""))
+    avg_in = chat["avg_in"] or 0
+    # Quantos usuários ainda têm perguntas grátis neste mês, e quantas.
+    free_rows = db.execute("""SELECT u.id, u.name, u.email, count(p.reservation) used FROM users u
+                              LEFT JOIN study_free_prompts p ON p.user_id=u.id AND p.month=? AND p.chat_id IS NULL
+                              WHERE u.disabled=0 GROUP BY u.id ORDER BY used DESC, u.id DESC LIMIT 40""", (month,)).fetchall()
+    free_limit = int(cfg["free_prompts"])
+    people = []
+    for r in free_rows:
+        paid = billing.has_study_license(db, r["id"])
+        people.append(dict(name=r["name"], email=r["email"], used=r["used"], left=None if paid else max(0, free_limit - r["used"]), paid=paid))
+    attribution = metrics._rows(db, """SELECT kind, voice, is_paid, count(*) calls, sum(input_tokens) tin, sum(cached_tokens) tcached,
+                                       sum(output_tokens) tout, sum(cost_usd) cost FROM ai_usage WHERE day>=? GROUP BY kind, voice, is_paid
+                                       ORDER BY cost DESC""", (first,))
+    by_model = metrics._rows(db, """SELECT model, count(*) calls, sum(input_tokens+output_tokens) tokens, sum(cost_usd) cost
+                                    FROM ai_usage WHERE day>=? AND model!='' GROUP BY model ORDER BY cost DESC""", (first,))
+    tts = db.execute("SELECT count(*), sum(cache_hit), sum(chars) FROM ai_usage WHERE kind='tts' AND day>=?", (first,)).fetchone()
+    tts_dir = os.path.join(current_app.config.get("APP_DATA_DIR") or os.getenv("APP_DATA_DIR") or "instance", "tts")
+    tts_bytes = tts_files = 0
+    if os.path.isdir(tts_dir):
+        for name in os.listdir(tts_dir):
+            try:
+                tts_bytes += os.path.getsize(os.path.join(tts_dir, name))
+                tts_files += 1
+            except OSError:
+                pass
+    cache_rows = db.execute("SELECT count(*), coalesce(sum(length(value)),0) FROM study_cache WHERE expires>?", (now,)).fetchone()
+    return render_template(
+        "admin_ai.html", cfg=cfg, models=MODELS, window=window, chat=chat, n=n, periods=PERIODS, ai=metrics.ai_summary(db, n),
+        subs=metrics.subscriptions(db), people=people, free_limit=free_limit, month=month, attribution=attribution, by_model=by_model,
+        footprint=_db_footprint(db), dims=_corpus_dimensions(), tts=dict(calls=tts[0] or 0, hits=tts[1] or 0, chars=tts[2] or 0, bytes=tts_bytes, files=tts_files),
+        convo_cache=dict(rows=cache_rows[0], bytes=cache_rows[1]), prompt_fill=(avg_in / window["context"]) if window["context"] else 0,
+        context_notes=_context_data_exists(), top_users=metrics.top_ai_users(db, n), prompt_cache=metrics.safe_div(chat["tcached"] or 0, chat["tin"] or 0),
+        study_cfg=db.execute("SELECT system_message, temperature FROM study_config WHERE id=1").fetchone(),
+        live=dict(models=realtime_models(), voices=realtime_voices(),
+                  usage=metrics._rows(db, """SELECT count(*) sessions, sum(CASE WHEN status='open' THEN 0 ELSE seconds END) seconds, sum(cost_usd) cost,
+                                             count(DISTINCT user_id) people FROM ai_usage WHERE kind='realtime' AND day>=?""", (first,))),
+        vz=dict(provider=voice_lib.primary(), has_openai=voice_lib.has_key("openai"), has_eleven=voice_lib.has_key("elevenlabs"),
+                openai_voices=voice_lib.OPENAI_VOICES, openai_models=voice_lib.OPENAI_MODELS, eleven_models=voice_lib.ELEVEN_MODELS,
+                eleven_voices=voice_lib.eleven_voices(), default_voice=voice_lib.DEFAULT_ELEVEN_VOICE,
+                usage=metrics._rows(db, """SELECT model, status, count(*) calls, sum(cache_hit) hits, sum(chars) chars, sum(cost_usd) cost
+                                           FROM ai_usage WHERE kind='tts' AND day>=? GROUP BY model, status ORDER BY calls DESC""", (first,)),
+                sample=_voice_sample(db)))
+
+
+def realtime_models():
+    import realtime
+    return realtime.REALTIME_MODELS
+
+
+def realtime_voices():
+    import realtime
+    return realtime.REALTIME_VOICES
+
+
+def _voice_sample(db):
+    return ("O Senhor é o meu pastor; nada me faltará. Em verdes pastos me faz repousar; "
+            "guia-me mansamente a águas tranquilas. Salmos 23:1-2.")
+
+
+def _save_voice(db, form):
+    import re
+    choice = form.get("tts_provider", "")
+    if choice not in voice_lib.PROVIDERS:
+        raise ValueError("Escolha o provedor de voz.")
+    model = form.get("tts_model", "")
+    if model not in voice_lib.OPENAI_MODELS:
+        raise ValueError("Modelo de voz da OpenAI inválido.")
+    if form.get("tts_voice", "") not in voice_lib.OPENAI_VOICES:
+        raise ValueError("Voz da OpenAI inválida.")
+    eleven_model = form.get("eleven_model", "")
+    if eleven_model not in voice_lib.ELEVEN_MODELS:
+        raise ValueError("Modelo da ElevenLabs inválido.")
+    voice_id = (form.get("eleven_voice_id") or "").strip()
+    if voice_id and not re.fullmatch(r"[A-Za-z0-9]{10,40}", voice_id):
+        raise ValueError("O código da voz da ElevenLabs tem só letras e números (de 10 a 40 caracteres).")
+    numbers = {}
+    for key, low, high in (("eleven_stability", 0, 1), ("eleven_style", 0, 1), ("eleven_speed", 0.7, 1.2)):
+        number = float((form.get(key) or "").replace(",", "."))
+        if not low <= number <= high:
+            raise ValueError(f"{key.replace('eleven_', '')}: use um valor entre {low} e {high}.")
+        numbers[key] = number
+    for key, value in (("tts_provider", choice), ("tts_model", model), ("tts_voice", form["tts_voice"]),
+                       ("eleven_model", eleven_model), ("eleven_voice_id", voice_id), *numbers.items()):
+        telemetry.save_setting(db, key, value)
+
+
+@bp.post("/ademir/ia/voz-teste")
+@admin_required
+def voice_test():
+    """Gera um áudio de teste com o provedor pedido, usando a voz já salva. Para comparar antes de decidir."""
+    provider = request.form.get("provider", "")
+    text = (request.form.get("text") or "").strip()[:900]
+    if provider not in ("elevenlabs", "openai") or not text:
+        return jsonify(message="Escolha o provedor e escreva um texto."), 400
+    if not voice_lib.has_key(provider):
+        return jsonify(message="Falta a chave deste provedor no .env."), 503
+    started = time.monotonic()
+    try:
+        audio, cached, model = voice_lib.synthesize(text, provider=provider)
+    except RuntimeError:
+        return jsonify(message="O provedor recusou o pedido. Confira a chave, o crédito e o código da voz."), 502
+    telemetry.record_ai(get_db(), "tts", user_id=g.user["id"], model=model, chars=len(voice_lib.speakable(text)),
+                        seconds=len(text) / max(1, telemetry.conf("chars_per_minute_speech")) * 60, cache_hit=cached,
+                        latency_ms=int((time.monotonic() - started) * 1000))
+    return Response(audio, mimetype="audio/mpeg", headers={"X-Voice-Model": model, "Cache-Control": "no-store"})
+
+
+@bp.post("/ademir/ia")
+@admin_required
+def ai_save():
+    db = get_db()
+    form = request.form
+    section = form.get("section")
+    try:
+        if section == "config":
+            model = form.get("model", "")
+            if model not in MODELS:
+                raise ValueError("Modelo inválido.")
+            telemetry.save_setting(db, "model", model)
+            for key, (low, high) in INTS.items():
+                value = int(form.get(key, ""))
+                if not low <= value <= high:
+                    raise ValueError(f"{key}: use um valor entre {low} e {high}.")
+                telemetry.save_setting(db, key, value)
+            telemetry.save_setting(db, "tts_enabled", int(form.get("tts_enabled") == "1"))
+            telemetry.save_setting(db, "stt_enabled", int(form.get("stt_enabled") == "1"))
+            if "tts_voice" in form:
+                if form["tts_voice"] not in voice_lib.OPENAI_VOICES:
+                    raise ValueError("Voz inválida.")
+                telemetry.save_setting(db, "tts_voice", form["tts_voice"])
+        elif section == "voice":
+            _save_voice(db, form)
+        elif section == "realtime":
+            import realtime
+            if form.get("realtime_model") not in realtime.REALTIME_MODELS or form.get("realtime_voice") not in realtime.REALTIME_VOICES:
+                raise ValueError("Modelo ou voz da conversa ao vivo inválidos.")
+            limits = dict(realtime_minutes_paid=(0, 1000), realtime_minutes_free=(0, 1000), realtime_max_session_min=(1, 60))
+            numbers = {}
+            for key, (low, high) in limits.items():
+                value = int(form.get(key, ""))
+                if not low <= value <= high:
+                    raise ValueError(f"{key}: use um valor entre {low} e {high}.")
+                numbers[key] = value
+            telemetry.save_setting(db, "realtime_enabled", int(form.get("realtime_enabled") == "1"))
+            telemetry.save_setting(db, "realtime_model", form["realtime_model"])
+            telemetry.save_setting(db, "realtime_voice", form["realtime_voice"])
+            for key, value in numbers.items():
+                telemetry.save_setting(db, key, value)
+        elif section == "money":
+            rate = float(form.get("usd_brl", "").replace(",", "."))
+            budget = float(form.get("budget_brl_month", "0").replace(",", ".") or 0)
+            if not 1 <= rate <= 50 or budget < 0:
+                raise ValueError("Cotação ou teto fora do intervalo.")
+            telemetry.save_setting(db, "usd_brl", rate)
+            telemetry.save_setting(db, "budget_brl_month", budget)
+            prices = {}
+            for key, value in form.items():
+                if key.startswith("price|") and value.strip():
+                    _, model, field = key.split("|", 2)
+                    if field not in ("in", "cached", "out", "per_minute", "per_1k_chars"):
+                        continue
+                    number = float(value.replace(",", "."))
+                    if not 0 <= number <= 1000:
+                        raise ValueError("Preço fora do intervalo.")
+                    prices.setdefault(model, {})[field] = number
+            telemetry.save_setting(db, "prices", prices)
+        else:
+            raise ValueError("Seção desconhecida.")
+        flash("Configuração salva.")
+    except (ValueError, KeyError) as error:
+        flash(f"Não salvei: {error}")
+    return redirect(url_for("admin_panels.ai_panel"))

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Campanhas · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Campanhas de afiliados</h1>
+    <p>Organize cada divulgação: alcance, quantidade de posts, reels e stories, quanto você pagou, e o que de fato voltou em cadastros, assinaturas e vendas da loja. O custo por cliente e o retorno são calculados com o que o afiliado trouxe pelo link e pelo cupom.</p></div></div>
+  {{ nav('campaigns') }}
+  <article class="card"><h2>Nova campanha</h2>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="formgrid">
+        <label>Nome<input name="name" required maxlength="120" placeholder="Natal com a Ana"></label>
+        <label>Afiliado<select name="affiliate_id"><option value="">Sem afiliado</option>{% for a in affiliates %}<option value="{{ a.id }}">{{ a.label }} ({{ a.code }})</option>{% endfor %}</select></label>
+        <label>Plataforma<select name="platform"><option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>WhatsApp</option><option>Blog</option><option>Outra</option></select></label>
+        <label>Início<input type="date" name="start_day"></label><label>Fim<input type="date" name="end_day"></label>
+        <label>Valor pago pela divulgação (R$)<input name="cost" inputmode="decimal" value="0"></label>
+        <label>Custo de brindes/amostras (R$)<input name="gift_cost" inputmode="decimal" value="0"></label>
+        <label>Tag UTM (opcional)<input name="utm" maxlength="60" placeholder="natal-ana"></label>
+      </div><label>Observações<textarea name="notes" maxlength="600"></textarea></label>
+      <button class="button">Criar campanha</button></form>
+    <p class="note">A tag UTM mede visitas e cadastros de links com <code>?utm_source=instagram&utm_campaign=natal-ana</code> mesmo sem afiliado.</p></article>
+  {% for c, r in cards %}
+  <article class="card"><h2><a href="{{ url_for('crm.campaign', campaign_id=c.id) }}">{{ c.name }}</a> <span class="pill {{ 'ok' if c.status == 'ativa' else '' }}">{{ c.status }}</span></h2>
+    <p class="note">{{ c.platform }}{% if c.affiliate_name %} · {{ c.affiliate_name }} ({{ c.affiliate_code }}){% endif %}{% if c.start_day %} · {{ c.start_day }}{% if c.end_day %} a {{ c.end_day }}{% endif %}{% endif %}</p>
+    <dl class="tiles">
+      <div class="tile"><dt>Investido</dt><dd>{{ money(r.spend) }}</dd><small>divulgação + brindes + comissões</small></div>
+      <div class="tile"><dt>Receita</dt><dd>{{ money(r.total_revenue) }}</dd><small>assinaturas {{ money(r.revenue) }} · loja {{ money(r.shop_revenue) }}</small></div>
+      <div class="tile"><dt>Retorno (ROI)</dt><dd>{{ ((r.roi * 100)|round|int ~ '%') if r.roi is not none else '—' }}</dd><small>lucro {{ money(r.profit) }}</small></div>
+      <div class="tile"><dt>Clientes</dt><dd>{{ r.customers }}</dd><small>custo por cliente {{ money(r.cpa|round|int) if r.cpa is not none else '—' }}</small></div>
+      <div class="tile"><dt>Cadastros</dt><dd>{{ r.signups }}</dd><small>{{ c.reach|num }} de alcance · {{ r.pieces }} peças</small></div>
+    </dl></article>
+  {% else %}<article class="card"><p class="muted">Nenhuma campanha ainda.</p></article>{% endfor %}
+</section>
+{% endblock %}

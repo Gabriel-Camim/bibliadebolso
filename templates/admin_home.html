@@ -1,14 +1,13 @@
 {% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
 {% block title %}Administração · bibliadebolso.com{% endblock %}
 {% block content %}
 <section class="account-admin">
   <header>
     <h1>Administração</h1>
-    <nav class="account-actions" aria-label="Configurações administrativas">
-      <a class="button secondary" href="{{ url_for('billing.admin_checkout') }}">Checkout e vendas</a>
-      <a class="button secondary" href="{{ url_for('study.settings') }}">Configurar agente</a>
-    </nav>
+    <a class="button secondary" href="{{ url_for('study.settings') }}">Configurar agente</a>
   </header>
+  <div class="ap">{{ nav('home') }}</div>
   {# O total de contas criadas é histórico. A busca abaixo mostra somente os
      cadastros que ainda existem, inclusive os que tiveram estudos suspensos. #}
   <dl class="account-stats">

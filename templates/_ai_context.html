@@ -1,0 +1,14 @@
+{# Nota de estudo por versículo. O texto vem pronto de /api/contexto/<id> e aparece com efeito de digitação. #}
+<section class="aic" data-aic data-verse-id="{{ verse.id }}" data-token="{{ csrf_token() }}" aria-label="Nota de estudo deste versículo" {% if aic_autoplay is defined and not aic_autoplay %}data-lazy{% endif %}>
+  <header class="aic-head">
+    <span class="aic-tag">{{ icon('spark',14) }} <span data-aic-label>Nota de estudo</span> <small>gerada por IA</small></span>
+    <div class="aic-actions">
+      <button type="button" class="aic-btn" data-aic-listen aria-pressed="false">{{ icon('volume',16) }} <span>Ouvir</span></button>
+      <a class="aic-btn" data-aic-chat href="{{ url_for('study.start', verse_id=verse.id, voz=1) }}">{{ icon('mic',16) }} <span>Conversar</span></a>
+    </div>
+  </header>
+  <div class="aic-body" data-aic-body aria-live="polite">
+    <div class="aic-thinking" data-aic-thinking><i></i><i></i><i></i><span>Preparando a nota deste versículo…</span></div>
+  </div>
+  <p class="aic-foot">A IA pode errar. Confira sempre o texto bíblico e, se quiser, <a data-aic-chat href="{{ url_for('study.start', verse_id=verse.id, voz=1) }}">pergunte mais</a>.</p>
+</section>

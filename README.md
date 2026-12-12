@@ -75,7 +75,7 @@ O celular também é solicitado ao concluir o cadastro por provedor externo. Con
 
 1. No Google Cloud, configure o consentimento OAuth e um cliente do tipo **Aplicativo da Web**. Para a configuração local sugerida, cadastre a URI de retorno exata `http://127.0.0.1:5050/auth/google/callback`. Para produção, use `https://bibliadebolso.com/auth/google/callback`.
 2. Coloque o identificador em `GOOGLE_CLIENT_ID` e o segredo em `GOOGLE_CLIENT_SECRET`. Em modo de testes do Google, inclua sua conta entre os usuários permitidos.
-3. Cadastre-se em `/cadastro`, entre em **Minha conta**, copie o identificador Google exibido ali e configure `OWNER_GOOGLE_SUB`. Após reiniciar, essa identidade terá acesso a `/admin`. O cadastro inicial por si só não concede administração.
+3. Cadastre-se em `/cadastro`, entre em **Minha conta**, copie o identificador Google exibido ali e configure `OWNER_GOOGLE_SUB`. Após reiniciar, essa identidade terá acesso a `/ademir`. O cadastro inicial por si só não concede administração.
 4. Em **Configurar agente**, edite a instrução de sistema e a temperatura. Em **Checkout e vendas**, configure e publique a oferta.
 5. Em **Contas**, abra a licença da pessoa. Conceda o acesso com uma data final opcional, altere a validade ou revogue a concessão. A licença vale no ambiente selecionado (teste ou produção). Use o checkout com cartão de teste quando quiser exercitar também o registro de uma venda e sua fatura.
 
@@ -92,7 +92,7 @@ O celular também é solicitado ao concluir o cadastro por provedor externo. Con
    - `refund.created`, `refund.updated`, `refund.failed`
    - `charge.dispute.funds_withdrawn`, `charge.dispute.funds_reinstated`
 
-5. Em `/admin/checkout`, informe nome, descrição, preço mensal em reais e mensagem junto ao botão de pagamento. Marque a publicação quando quiser abrir a oferta. Alterações de preço aplicam-se às novas assinaturas.
+5. Em `/ademir/checkout`, informe nome, descrição, preço mensal em reais e mensagem junto ao botão de pagamento. Marque a publicação quando quiser abrir a oferta. Alterações de preço aplicam-se às novas assinaturas.
 6. Faça uma compra de teste e acompanhe o retorno ao versículo. Confira a fatura no painel, teste renovação, estorno e cancelamento. Antes de vender, ative a conta na Stripe e configure chaves e destino de webhook de produção. As receitas de teste ficam separadas.
 
 O faturamento bruto soma as faturas pagas geradas pelo site. A receita ajustada considera os reembolsos e os movimentos de contestação. As taxas do processador, tributos e repasses bancários são conciliados no extrato da Stripe. O histórico lista as operações recebidas por webhook.

@@ -79,7 +79,7 @@ class FacebookAccess(TestCase):
         user = self.db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
         self.assertEqual((user["auth_provider"], user["email"]), ("facebook", "nome@example.test"))
         self.assertEqual(user["phone_e164"], "+5511987654321")
-        self.assertEqual(self.client.get("/admin").status_code, 403)
+        self.assertEqual(self.client.get("/ademir").status_code, 403)
         self.assertEqual(self.db.execute("SELECT created FROM account_totals").fetchone()[0], 2)
         # O titular Facebook continua sendo identificado pelo mesmo subject
         # quando entra novamente com endereço de contato alterado ou omitido.

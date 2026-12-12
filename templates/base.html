@@ -3,25 +3,62 @@
 {% macro nav_items() %}
   <a href="/" {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>Versículo</a>
   <a href="{{ url_for('bible.index') }}" {% if request.blueprint=='bible' %}aria-current="page"{% endif %}>Bíblia</a>
-  <a href="{{ url_for('bible_search.index') }}" {% if request.blueprint=='bible_search' %}aria-current="page"{% endif %}>Buscar</a>
-  <a href="{{ url_for('reading_plans.index') }}" {% if request.blueprint=='reading_plans' %}aria-current="page"{% endif %}>Planos de leitura</a>
+  <a href="{{ url_for('journey.hoje') }}" {% if request.endpoint in ('journey.hoje','journey.journey_page') %}aria-current="page"{% endif %}>Hoje</a>
+  <a href="{{ url_for('journey.practice') }}" {% if request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood') %}aria-current="page"{% endif %}>Praticar</a>
+  <a href="{{ url_for('reading_plans.index') }}" {% if request.blueprint=='reading_plans' %}aria-current="page"{% endif %}>Trilhas</a>
   <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>Estudo guiado</a>
+  <a href="{{ url_for('shop.home') }}" {% if request.blueprint=='shop' %}aria-current="page"{% endif %}>Loja{% if cart_count %} <span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>
   {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>Biblioteca</a>{% endif %}
 {% endmacro %}
 <!doctype html>
-<html lang="pt-BR" data-cookies="{{ session.get('cookie_choice', '') }}">
+<html lang="pt-BR" data-cookies="{{ session.get('cookie_choice', '') }}" data-theme="day">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f2e8">
-  <meta name="description" content="Descubra um versículo, procure palavras na Bíblia e siga planos de leitura no seu ritmo. Estude cada passagem com um guia de IA.">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  {# O tema é definido antes da primeira pintura para a página não piscar. A
+     escolha só é lembrada entre visitas quando o visitante aceitou as
+     preferências. Sem aceite, vale a preferência do aparelho e a escolha
+     feita nesta aba. #}
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try {
+        t = (d.dataset.cookies === "preferences" && localStorage.getItem("biblia.tema.v1")) || sessionStorage.getItem("biblia.tema.v1");
+      } catch (e) {}
+      if (t !== "day" && t !== "sepia" && t !== "night") {
+        t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+      }
+      d.dataset.theme = t;
+    })();
+  </script>
+  <meta name="theme-color" content="#f6f1e4">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="{% block description %}Descubra um versículo, procure palavras na Bíblia e siga planos de leitura no seu ritmo. Estude cada passagem com um guia de IA.{% endblock %}">
   <title>{% block title %}bibliadebolso.com · Leitura bíblica{% endblock %}</title>
+  {% if config.PUBLIC_BASE_URL %}<link rel="canonical" href="{{ config.PUBLIC_BASE_URL.rstrip('/') ~ request.path }}">{% endif %}
+  <link rel="icon" href="{{ url_for('static',filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ url_for('static',filename='icons/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('static',filename='manifest.webmanifest') }}">
+  <meta property="og:site_name" content="Bíblia de Bolso">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="Um versículo a cada toque. Leia a Bíblia, busque palavras e estude cada passagem.">
+  <meta property="og:image" content="{{ (config.PUBLIC_BASE_URL or '') ~ url_for('static',filename='og-card.jpg') }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="{{ url_for('static',filename='fonts/Baskervville.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url_for('static',filename='fonts/DM-Sans.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static',filename='site.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='accounts.css') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='tutorial.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='journey.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='admin_panels.css') }}">
   {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='night.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static',filename='night-fixes.css') }}">
   <script defer src="{{ url_for('static',filename='site.js') }}"></script>
   <script defer src="{{ url_for('static',filename='tutorial.js') }}"></script>
+  <script defer src="{{ url_for('static',filename='journey.js') }}"></script>
 </head>
 <body data-view="{{ request.endpoint }}">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -37,8 +74,12 @@
         <button class="tutorial-launch" type="button" data-replay-tutorial aria-controls="welcome-tour" aria-haspopup="dialog" aria-label="{{ tour_label }}" title="{{ tour_label }}" hidden>
           <span class="tutorial-question" aria-hidden="true">?</span><span class="tutorial-word">Tutorial</span>
         </button>
-        <details class="mobile-nav"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary><nav aria-label="Menu do site">{{ nav_items() }}<a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>Índice da Bíblia</a>{% if is_admin %}<a href="/admin">Administração</a>{% endif %}</nav></details>
-        {% if is_admin %}<a class="admin-shortcut" href="/admin">Admin</a>{% endif %}
+        {% if g.user %}{% set j = journey_chip() %}<a class="streak-chip{% if j.done_today %} is-lit{% endif %}" href="{{ url_for('journey.journey_page') }}" title="Sua jornada: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}" aria-label="Sua jornada: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}">{{ icon('flame',17) }}<span>{{ j.streak }}</span></a>{% endif %}
+        <a class="theme-toggle search-launch" href="{{ url_for('bible_search.index') }}" aria-label="Buscar na Bíblia" title="Buscar na Bíblia">{{ icon('search',18) }}</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema" hidden>
+          <span class="t-day">{{ icon('sun',18) }}</span><span class="t-sepia">{{ icon('sepia',18) }}</span><span class="t-night">{{ icon('moon',18) }}</span>
+        </button>
+        <details class="mobile-nav"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary><nav aria-label="Menu do site">{{ nav_items() }}<a href="{{ url_for('bible_search.index') }}">Buscar</a><a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>Índice da Bíblia</a></nav></details>
         {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
         <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else '/entrar' }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
       </div>
@@ -52,16 +93,24 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-foot"><span>{{ icon('book',17) }} Bíblia de Bolso</span>
-    <nav aria-label="Rodapé"><a href="/sobre">Sobre a IA</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
+    <nav aria-label="Rodapé"><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
   </footer>
   {# O aviso permanece no fluxo da página e não bloqueia a leitura do versículo. #}
   <aside class="cookie-box" id="cookie-box" aria-label="Preferências de cookies" {% if session.get('cookie_choice') %}hidden{% endif %}>
-    <div><strong>Preferências de cookies</strong><p>Usamos cookies essenciais. Você também pode permitir que este navegador lembre suas preferências de fonte e tamanho. <a href="/privacidade">Privacidade</a></p></div>
+    <div><strong>Preferências de cookies</strong><p>Usamos cookies essenciais. Você também pode permitir que este navegador lembre suas preferências de fonte, tamanho e tema. <a href="/privacidade">Privacidade</a></p></div>
     <form method="post" action="/cookies"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="{{ request.path }}">
       <button class="button secondary" name="choice" value="essential">Só essenciais</button>
       <button class="button secondary" name="choice" value="preferences">Aceitar preferências</button>
     </form>
   </aside>
+  {# No celular, as cinco áreas principais ficam ao alcance do polegar. #}
+  <nav class="tabbar" aria-label="Áreas do site">
+    <a href="/" {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>{{ icon('sun',22) }}<span>Início</span></a>
+    <a href="{{ url_for('bible.index') }}" {% if request.blueprint=='bible' %}aria-current="page"{% endif %}>{{ icon('book',22) }}<span>Bíblia</span></a>
+    <a href="{{ url_for('journey.hoje') }}" {% if request.endpoint in ('journey.hoje','journey.journey_page') %}aria-current="page"{% endif %}>{{ icon('flame',22) }}<span>Hoje</span></a>
+    <a href="{{ url_for('journey.practice') }}" {% if request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood') %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>
+    <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo</span></a>
+  </nav>
   {% block scripts %}{% endblock %}
   {% include 'tutorial.html' %}
 </body></html>

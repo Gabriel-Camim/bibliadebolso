@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, tile %}
+{% block title %}Planos · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Planos e créditos</h1>
+    <p>Cada plano dá um saldo de créditos por período. 1 crédito = R$ 0,01 de custo real de IA (conforme o <a href="{{ url_for('admin_panels.ai_panel') }}">painel de IA</a>). Quando o saldo acaba, a IA pausa até a renovação ou até o upgrade.</p></div></div>
+  {{ nav('plans') }}
+  <p class="muted">Ambiente editado agora: <strong>{{ 'PRODUÇÃO (Stripe ao vivo)' if live else 'teste' }}</strong>. Planos de teste e de produção são separados.</p>
+
+  <dl class="tiles">
+    {% for p in plans %}{% set m = margins[p.code] %}
+    {{ tile(p.name ~ (' (padrão)' if p.base else ''), p.price_cents|brl, ('publicado' if p.published else 'rascunho') ~ ' · pior caso ' ~ m.worst_pct|string|replace('.', ',') ~ '% de margem') }}
+    {% endfor %}
+  </dl>
+
+  <article class="card"><h2>Margem por plano</h2>
+    <p class="note">"Pior caso" = o assinante gasta TODO o saldo. "Metade" = gasta metade. O líquido já desconta a taxa do cartão e o imposto configurados abaixo.</p>
+    <div class="scroll"><table><thead><tr><th>Plano</th><th class="n">Preço</th><th class="n">Taxa + imposto</th><th class="n">Líquido</th><th class="n">Créditos (custo máx.)</th><th class="n">Sobra, pior caso</th><th class="n">Sobra, metade</th></tr></thead><tbody>
+      {% for p in plans %}{% set m = margins[p.code] %}<tr><td>{{ p.name }}</td><td class="n">{{ p.price_cents|brl }}</td><td class="n">{{ ((m.fee + m.tax) / 100)|reais }}</td>
+        <td class="n">{{ (m.net / 100)|reais }}</td><td class="n">{{ (p.credits / 100)|reais }}</td>
+        <td class="n"{% if m.worst < 0 %} style="color:var(--danger)"{% endif %}>{{ (m.worst / 100)|reais }} ({{ m.worst_pct|string|replace('.', ',') }}%)</td>
+        <td class="n">{{ (m.half / 100)|reais }} ({{ m.half_pct|string|replace('.', ',') }}%)</td></tr>{% endfor %}
+    </tbody></table></div>
+    <p class="note">Estimativa em linguagem comum para o cliente: {% for p in plans %}{{ p.name }} ≈ {{ eq[p.code].questions|creditos }} perguntas ou {{ eq[p.code].live_minutes }} min de conversa ao vivo{{ '; ' if not loop.last else '.' }}{% endfor %}</p>
+  </article>
+
+  <article class="card"><h2>Custos e impostos usados na margem</h2>
+    <form method="post" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="offer_mode" value="{{ mode }}"><input type="hidden" name="section" value="economics">
+      <label>Taxa do cartão (%)<input name="plan_fee_pct" value="{{ cfg.plan_fee_pct }}" inputmode="decimal"></label>
+      <label>Taxa fixa por cobrança (centavos)<input name="plan_fee_fixed_cents" value="{{ cfg.plan_fee_fixed_cents }}" inputmode="decimal"></label>
+      <label>Imposto sobre faturamento (%)<input name="plan_tax_pct" value="{{ cfg.plan_tax_pct }}" inputmode="decimal"></label>
+      <button class="button secondary small">Salvar</button>
+    </form>
+    <p class="note">Valores de referência. Confirme a taxa no seu contrato Stripe e o imposto com seu contador.</p>
+  </article>
+
+  {% for p in plans %}
+  <article class="card"><h2>{{ p.name }}{% if p.base %} <small class="muted">(plano padrão, preço editado em <a href="{{ url_for('billing.admin_checkout') }}">Checkout</a>)</small>{% endif %}</h2>
+    {% if p.base %}
+    <form method="post" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="offer_mode" value="{{ mode }}"><input type="hidden" name="section" value="base">
+      <label>Nome<input name="name" value="{{ p.name }}" maxlength="40"></label>
+      <label>Créditos por período<input name="credits" value="{{ p.credits }}" inputmode="numeric"></label>
+      <button class="button secondary small">Salvar</button>
+    </form>
+    <p class="note">Preço atual: {{ p.price_cents|brl }}/mês · {{ 'publicado' if p.published else 'ainda não publicado' }}. A edição do preço e a publicação ficam na tela de Checkout.</p>
+    {% else %}
+    <form method="post" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="offer_mode" value="{{ mode }}"><input type="hidden" name="section" value="tier">
+      <input type="hidden" name="code" value="{{ p.code }}"><input type="hidden" name="revision" value="{{ p.revision }}">
+      <label>Nome<input name="name" value="{{ p.name }}" maxlength="40"></label>
+      <label>Preço mensal (R$)<input name="price" value="{{ '%d,%02d' % (p.price_cents // 100, p.price_cents % 100) }}" inputmode="decimal"></label>
+      <label>Créditos<input name="credits" value="{{ p.credits }}" inputmode="numeric"></label>
+      <label>Ordem<input name="sort" value="{{ p.sort }}" inputmode="numeric"></label>
+      <label style="flex:1 1 100%">Descrição<input name="description" value="{{ p.description }}" maxlength="200" style="width:100%"></label>
+      <label><input type="checkbox" name="published"{% if p.published %} checked{% endif %}> Publicado</label>
+      <button class="button secondary small">Salvar</button>
+    </form>
+    <p class="note">Mudar preço ou créditos cria uma nova revisão: quem estava na página aberta precisa recarregar para contratar. Assinantes atuais seguem com o que já contrataram; o upgrade usa o preço vigente.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+
+  <article class="card"><h2>Novo plano</h2>
+    <form method="post" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="offer_mode" value="{{ mode }}"><input type="hidden" name="section" value="new">
+      <label>Código (a-z, 0-9, -)<input name="code" maxlength="24" placeholder="familia"></label>
+      <label>Nome<input name="name" maxlength="40" placeholder="Família"></label>
+      <button class="button secondary small">Criar rascunho</button>
+    </form>
+  </article>
+</section>
+{% endblock %}

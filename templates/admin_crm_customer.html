@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, tile %}
+{% block title %}{{ email }} · cliente{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Cliente</span><h1>{{ orders[0].name }}</h1><p>{{ email }}{% if orders[0].phone %} · {{ orders[0].phone }}{% endif %}{% if orders[0].company %} · {{ orders[0].company }}{% endif %}{% if orders[0].document %} · documento {{ orders[0].document }}{% endif %}</p></div>
+    <a class="button secondary" href="{{ url_for('crm.customers') }}">Clientes</a></div>
+  {{ nav('crm') }}
+  <dl class="tiles">
+    {{ tile('Total gasto', money(spent), count ~ ' pedido(s) pago(s)') }}
+    {{ tile('Conta no site', 'Sim' if user else 'Não', ('Assinante da IA' if subscribed else 'Plano grátis') if user else 'comprou como visitante') }}
+    {% if user %}{{ tile('Veio de', user.source or 'direto', user.campaign or '') }}{% endif %}
+  </dl>
+  <div class="grid2">
+    <article class="card"><h2>Pedidos</h2>
+      <div class="scroll"><table><thead><tr><th>Pedido</th><th>Status</th><th class="n">Total</th><th>Nota</th><th>Rastreio</th></tr></thead><tbody>
+        {% for o in orders %}<tr><td><a href="{{ url_for('shop.admin_order', order_id=o.id) }}">#{{ o.number }}</a><br><small class="muted">{{ o.created|quando }}</small></td><td>{{ labels[o.status] }}{% if o.channel == 'atacado' %} · atacado{% endif %}</td><td class="n">{{ money(o.total) }}</td><td>{{ o.invoice_number or '—' }}</td><td>{{ o.tracking or '—' }}</td></tr>{% endfor %}</tbody></table></div></article>
+    <article class="card"><h2>Anotações e tags</h2>
+      <form method="post" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="action" value="tags">
+        <label>Tags (separe por vírgula)<input name="tags" value="{{ tags }}" maxlength="200" placeholder="igreja, revenda, vip"></label><button class="button secondary small">Salvar tags</button></form>
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="action" value="nota">
+        <label>Nova anotação<textarea name="body" maxlength="800" required></textarea></label><button class="button small">Adicionar</button></form>
+      {% for n in notes %}<p class="note"><strong>{{ n.created|quando }}</strong><br>{{ n.body }}</p>{% endfor %}
+      {% if leads %}<h3>Leads</h3>{% for l in leads %}<p class="note">{{ l.created|quando }} · {{ stage_label[l.stage] }} · {{ l.qty }} un.</p>{% endfor %}{% endif %}</article>
+  </div>
+</section>
+{% endblock %}

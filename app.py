@@ -14,13 +14,15 @@ from werkzeug.exceptions import HTTPException
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 9
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
 # Carregamos os módulos só depois das variáveis locais. Assim um cliente que
 # leia a configuração ao ser importado também recebe os valores desta instalação.
 import accounts
+import ai_context
+import affiliates
 import facebook_auth
 import password_auth
 import bible_browser
@@ -30,10 +32,21 @@ import bible_search
 import billing
 import core
 import corpus
+import journey
 import library
 import reading_plans
+import seo
+import shop
 import study
+import admin_panels
+import crm
+import panel
+import plans
+import realtime
+import telemetry
+import voice
 import tutorial
+import verse_quality
 
 
 def session_key(directory):
@@ -111,6 +124,13 @@ def initialize_database(backend):
     library.init_library(db)
     billing.init_billing(db)
     study.init_study(db)
+    journey.init_journey(db)
+    affiliates.init_affiliates(db)
+    shop.init_shop(db)
+    telemetry.init_telemetry(db)
+    crm.init_crm(db)
+    plans.init_plans(db)
+    panel.init_panel(db)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
 
@@ -169,8 +189,13 @@ def create_app(config=None):
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, tutorial.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, journey.bp, affiliates.bp, shop.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
+    telemetry.install(app)
+    voice.install(app)
+    realtime.install(app)
+    plans.install(app)
+    telemetry.register_filters(app)
 
     with app.app_context():
         initialize_database(backend)
@@ -186,7 +211,7 @@ def create_app(config=None):
 
     def draw_verse(opened):
         """Emite o recibo do sorteio junto com o texto que o leitor vai ver."""
-        verse = corpus.random_verse(session.get("last_verse"))
+        verse = verse_quality.random_presentable(session.get("last_verse"))
         session["last_verse"] = verse["id"]
         core.record_reading(opened=opened)
         # Para um leitor já autenticado, o recibo comprova de qual sorteio
@@ -276,7 +301,7 @@ def create_app(config=None):
         elif response.status_code in (200, 304) and asset_version:
             if request.args.get("v") == asset_version:
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
-            elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2")):
+            elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"

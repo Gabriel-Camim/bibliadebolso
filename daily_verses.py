@@ -1,0 +1,54 @@
+"""Versículo do dia: lista escolhida à mão, com passagens inteiras, acolhedoras e conhecidas.
+
+Cada referência é conferida contra o acervo ao carregar. As que não existirem, ou que não
+se leem bem sozinhas, ficam de fora. A ordem muda a cada ciclo sem repetir antes de acabar.
+"""
+import re
+from journey_content import FAMOUS
+from verse_quality import presentable
+
+EXTRA = """
+GEN2:18 GEN12:2 GEN50:20 EXO15:2 EXO33:14 LEV19:18 NUM23:19 DEU7:9 DEU10:12 DEU33:27 JOS24:15 1SA2:2 1SA12:24 2SA22:31
+1CH16:34 2CH15:7 2CH16:9 NEH8:10 JOB23:10 JOB42:2
+PSA3:3 PSA4:8 PSA5:3 PSA9:9 PSA16:11 PSA18:2 PSA18:30 PSA19:14 PSA25:4 PSA25:5 PSA28:7 PSA31:24 PSA33:4 PSA34:4 PSA34:18
+PSA36:5 PSA37:7 PSA37:23 PSA40:1 PSA46:1 PSA56:3 PSA57:1 PSA63:1 PSA73:23 PSA86:5 PSA90:14 PSA94:19 PSA98:1 PSA100:5
+PSA103:1 PSA103:2 PSA103:12 PSA107:1 PSA118:1 PSA118:6 PSA119:114 PSA119:130 PSA121:7 PSA121:8 PSA130:5 PSA136:1 PSA138:8
+PSA139:1 PSA139:23 PSA143:8 PSA145:3 PSA147:3 PSA147:11
+PRO1:7 PRO2:6 PRO3:6 PRO4:7 PRO10:12 PRO12:25 PRO14:29 PRO15:13 PRO16:9 PRO16:24 PRO17:22 PRO18:21 PRO19:21 PRO24:16
+PRO27:1 PRO28:13 PRO29:25 PRO31:25 PRO31:30
+ECC3:11 ISA6:8 ISA12:2 ISA30:15 ISA30:21 ISA41:13 ISA43:19 ISA44:22 ISA46:4 ISA49:15 ISA54:10 ISA58:11 ISA66:13
+JER1:5 JER17:7 JER33:3 LAM3:23 DAN12:3 HOS10:12 JOL2:13 MIC7:7 MIC7:18 NAM1:7 ZEC4:6
+MAT5:7 MAT5:8 MAT5:16 MAT5:44 MAT6:34 MAT7:12 MAT10:31 MAT11:29 MAT16:26 MAT19:26 MAT24:35
+MRK9:23 MRK11:24 MRK12:30 LUK2:14 LUK6:36 LUK6:37 LUK10:27 LUK12:7 LUK12:34 LUK15:10 LUK18:27 LUK19:10
+JHN3:17 JHN4:24 JHN6:35 JHN8:32 JHN10:10 JHN11:25 JHN12:46 JHN13:35 JHN14:1 JHN14:15 JHN15:9 JHN15:12 JHN15:16 JHN17:3 JHN20:29
+ACT2:21 ACT4:12 ACT17:28 ACT20:35
+ROM1:16 ROM3:23 ROM5:1 ROM6:23 ROM8:18 ROM8:31 ROM8:37 ROM10:9 ROM10:13 ROM12:18 ROM12:21 ROM13:10 ROM15:4
+1CO10:31 1CO15:57 1CO15:58 2CO4:16 2CO4:18 2CO5:7 2CO9:7
+GAL5:1 GAL5:13 GAL6:2 EPH2:10 EPH4:2 EPH4:29 EPH5:2 EPH6:10
+PHP2:3 PHP3:14 PHP4:4 PHP4:19 COL3:2 COL3:15 COL3:17 1TH5:11 1TH5:17 2TH3:3 1TI4:12 1TI6:6 2TI4:7
+HEB4:12 HEB10:23 HEB11:6 HEB12:2 HEB13:8 HEB13:16 JAS1:12 JAS1:22 JAS4:10 JAS5:16 1PE4:8 2PE3:9 2PE3:18
+1JN3:1 1JN3:18 1JN4:7 1JN4:18 1JN5:14 REV21:5
+"""
+
+
+def _refs():
+    seen, refs = set(), []
+    for item in list(FAMOUS) + [(m.group(1), int(m.group(2)), int(m.group(3)))
+                                for m in re.finditer(r"(\w{3})(\d+):(\d+)", EXTRA)]:
+        if item not in seen:
+            seen.add(item)
+            refs.append(item)
+    return refs
+
+
+_CHECKED = None
+
+
+def daily_refs():
+    """Referências aprovadas. Resolve o texto uma vez por processo."""
+    global _CHECKED
+    if _CHECKED is None:
+        import journey
+        _CHECKED = tuple(ref for ref in _refs()
+                         if (v := journey.verse_by_reference(*ref)) and presentable(v["text"]))
+    return _CHECKED

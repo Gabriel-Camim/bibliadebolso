@@ -1,0 +1,3 @@
+{% macro avatar(profile, name, size='md') %}
+<span class="pn-avatar pn-{{ size }}" aria-hidden="true">{% if profile.avatar_version %}<img src="{{ url_for('panel.avatar', user_id=profile.user_id, v=profile.avatar_version) }}" alt="" loading="lazy">{% else %}<b>{{ (name or '?')[:1]|upper }}</b>{% endif %}</span>
+{% endmacro %}

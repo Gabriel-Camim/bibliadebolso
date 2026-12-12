@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, spark, bars, tile %}
+{% block title %}IA · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>IA: arquitetura, uso e configuração</h1>
+    <p>Como o agente de estudos funciona por dentro, quanto cada pessoa ainda pode perguntar, quanto isso custa e o que você pode ajustar sem mexer em código.</p></div>
+    <div class="period" role="group" aria-label="Período">{% for p in periods %}<a href="?dias={{ p }}"{% if p == n %} aria-current="true"{% endif %}>{{ p }} dias</a>{% endfor %}</div></div>
+  {{ nav('ia') }}
+
+  <dl class="tiles">
+    {{ tile('Modelo', cfg.model, window.note) }}
+    {{ tile('Perguntas (' ~ n ~ 'd)', chat.calls|num, (chat.errors or 0) ~ ' com erro · ' ~ (chat.voice_calls or 0) ~ ' por voz') }}
+    {{ tile('Tokens médios por pergunta', (chat.avg_in or 0)|num ~ ' → ' ~ (chat.avg_out or 0)|num, 'entrada → saída') }}
+    {{ tile('Primeiro token', (chat.ttft or 0)|num ~ ' ms', 'resposta completa em ' ~ (chat.latency or 0)|num ~ ' ms') }}
+    {{ tile('Premium ativos', subs.paying_users + subs.manual, 'e ' ~ subs.free_users ~ ' no plano grátis') }}
+    {{ tile('Custo no período', ai.cost_brl|reais, 'cotação R$ ' ~ ai.rate|string|replace('.', ',') ~ ' por US$') }}
+  </dl>
+
+  <div class="grid2">
+    <article class="card"><h2>Arquitetura do agente</h2>
+      <div class="arch">
+        <div class="layer"><b>1 · Entrada</b>Pergunta do leitor (texto ou voz). Voz: transcrição pelo modelo de STT, depois o mesmo caminho do texto.</div>
+        <div class="layer"><b>2 · Recuperação (RAG)</b>A Bíblia é indexada em um <strong>espaço vetorial esparso (TF-IDF)</strong> com <strong>{{ dims.terms|num }}</strong> dimensões, uma por palavra do vocabulário, e {{ dims.postings|num }} pesos guardados para {{ dims.verses|num }} versículos. A similaridade é cosseno. Não há embeddings densos hoje; seriam, por exemplo, 1.536 dimensões (text-embedding-3-small) ou 3.072 (text-embedding-3-large).</div>
+        <div class="layer"><b>3 · Memória da conversa</b>Os últimos <strong>{{ cfg.context_pairs }}</strong> pares pergunta/resposta, até <strong>{{ cfg.context_chars|num }}</strong> caracteres, vão no prompt. Um cache por conversa evita reler o banco a cada turno ({{ convo_cache.rows }} conversas em cache, {{ (convo_cache.bytes / 1024)|round|int }} KB). Em média entram {{ (chat.pairs or 0)|round(1) }} pares e {{ (chat.passages or 0)|round(1) }} passagens por pergunta.</div>
+        <div class="layer"><b>4 · Prompt</b>Instrução do sistema (editável em <a href="{{ url_for('study.settings') }}">Configurar agente</a>, temperatura {{ study_cfg.temperature }}), trechos da Bíblia como fonte, histórico e a pergunta. Nada é enviado com <code>store</code> ligado na OpenAI.</div>
+        <div class="layer"><b>5 · Modelo</b>{{ cfg.model }} · janela de contexto de referência {{ window.context|num }} tokens (a pergunta média usa {{ (prompt_fill * 100)|round(2) }}% dela) · saída máxima configurada {{ cfg.max_output_tokens }} tokens (voz: {{ cfg.max_output_tokens_voice }}).</div>
+        <div class="layer"><b>6 · Cache de prompt (KV cache)</b>A OpenAI reaproveita automaticamente o início idêntico do prompt (a partir de 1.024 tokens), o que reduz custo e tempo. O site não controla isso diretamente; ele ajuda mantendo a instrução do sistema fixa no começo. Taxa observada: <strong>{{ prompt_cache|pct }}</strong> dos tokens de entrada.</div>
+        <div class="layer"><b>7 · Saída</b>Resposta em streaming (SSE). Voz: texto limpo enviado ao TTS, áudio guardado em disco por hash do texto ({{ tts.files }} arquivos, {{ (tts.bytes / 1048576)|round(1) }} MB; {{ tts.hits }} de {{ tts.calls }} pedidos saíram do cache).</div>
+        <div class="layer"><b>8 · Notas por versículo</b>{% if context_notes %}{{ context_notes|num }} notas geradas por IA disponíveis.{% else %}O arquivo de notas ainda não foi gerado; o site mostra a introdução do livro no lugar. Gere com <code>tools/gerar_contexto.py</code>.{% endif %}</div>
+      </div></article>
+
+    <article class="card"><h2>Memória e banco</h2>
+      <p class="note">Tamanho do banco: <strong>{% if footprint.bytes is not none %}{{ (footprint.bytes / 1048576)|round(2) }} MB{% else %}indisponível neste tipo de banco{% endif %}</strong></p>
+      <div class="scroll"><table><thead><tr><th>Tabela</th><th class="n">Linhas</th></tr></thead><tbody>
+        {% for name, count in footprint.tables %}<tr><td>{{ name }}</td><td class="n">{{ count|num }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <p class="note">As tabelas <code>ai_usage</code> e <code>site_events</code> crescem com o uso. Cada linha tem poucas dezenas de bytes e nenhuma contém texto de conversa.</p></article>
+  </div>
+
+  <article class="card"><h2>Atribuição de tokens e custo</h2>
+    <div class="scroll"><table><thead><tr><th>Serviço</th><th>Plano</th><th class="n">Chamadas</th><th class="n">Tokens in</th><th class="n">Em cache</th><th class="n">Tokens out</th><th class="n">Custo US$</th></tr></thead><tbody>
+      {% for r in attribution %}<tr><td>{{ {'chat':'Resposta','tts':'Voz (TTS)','stt':'Transcrição','context':'Contexto','realtime':'Conversa ao vivo'}.get(r.kind, r.kind) }}{% if r.voice and r.kind == 'chat' %} · por voz{% endif %}</td><td>{{ 'Pago' if r.is_paid else 'Grátis' }}</td>
+        <td class="n">{{ r.calls|num }}</td><td class="n">{{ r.tin|num }}</td><td class="n">{{ r.tcached|num }}</td><td class="n">{{ r.tout|num }}</td><td class="n">{{ '%.4f'|format(r.cost or 0) }}</td></tr>
+      {% else %}<tr><td colspan="7" class="muted">Ainda sem uso registrado. Os números aparecem a partir da primeira pergunta feita com a chave da OpenAI ativa.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <h3>Por modelo</h3>
+    <div class="scroll"><table><thead><tr><th>Modelo</th><th class="n">Chamadas</th><th class="n">Tokens</th><th class="n">Custo US$</th></tr></thead><tbody>
+      {% for r in by_model %}<tr><td>{{ r.model }}</td><td class="n">{{ r.calls|num }}</td><td class="n">{{ r.tokens|num }}</td><td class="n">{{ '%.4f'|format(r.cost or 0) }}</td></tr>{% else %}<tr><td colspan="4" class="muted">—</td></tr>{% endfor %}
+    </tbody></table></div>
+    <h3>Tokens por dia (respostas)</h3>{{ spark(ai.tokens_day, 'tokens') }}
+    <h3>Maiores consumidores</h3>
+    <div class="scroll"><table><thead><tr><th>Pessoa</th><th>Plano</th><th class="n">Perguntas</th><th class="n">Tokens</th><th class="n">Custo</th></tr></thead><tbody>
+      {% for u in top_users %}<tr><td>{{ u.name }}<br><small class="muted">{{ u.email }}</small></td><td>{{ 'Pago' if u.paid else 'Grátis' }}</td><td class="n">{{ u.calls }}</td><td class="n">{{ u.tokens|num }}</td><td class="n">{{ u.cost_brl|reais_fino }}</td></tr>{% else %}<tr><td colspan="5" class="muted">—</td></tr>{% endfor %}
+    </tbody></table></div></article>
+
+  <article class="card"><h2>Perguntas disponíveis por pessoa ({{ month }})</h2>
+    <p class="note">Plano grátis: {{ free_limit }} perguntas por mês. Quem tem assinatura ou licença não tem limite de perguntas.</p>
+    <div class="scroll"><table><thead><tr><th>Pessoa</th><th>Plano</th><th class="n">Usadas no mês</th><th class="n">Restantes</th></tr></thead><tbody>
+      {% for p in people %}<tr><td>{{ p.name }}<br><small class="muted">{{ p.email }}</small></td><td><span class="pill {{ 'ok' if p.paid else '' }}">{{ 'Premium' if p.paid else 'Grátis' }}</span></td>
+        <td class="n">{{ p.used }}</td><td class="n">{{ 'ilimitado' if p.paid else p.left }}</td></tr>{% else %}<tr><td colspan="4" class="muted">Sem contas.</td></tr>{% endfor %}
+    </tbody></table></div></article>
+
+  <article class="card" id="voz"><h2>Voz: leitura em voz alta</h2>
+    {% if not vz.has_eleven and not vz.has_openai %}<p class="note warn">Nenhuma chave de voz no .env: o site usa a voz do aparelho, que é a mais robótica. Coloque <code>ELEVENLABS_API_KEY</code> (recomendado) ou <code>OPENAI_API_KEY</code> e reinicie.</p>{% endif %}
+    <p class="note warn">A OpenAI desliga <code>gpt-4o-mini-tts</code> e <code>tts-1-hd</code> em <b>6 de janeiro de 2027</b>, e o substituto dela não atende este tipo de leitura. Por isso a ElevenLabs é a voz principal quando há chave; a OpenAI fica de reserva.</p>
+    <p>Em uso agora: <b>{{ {'elevenlabs':'ElevenLabs','openai':'OpenAI'}[vz.provider] }}</b>
+      · ElevenLabs {{ 'com chave' if vz.has_eleven else 'sem chave' }} · OpenAI {{ 'com chave' if vz.has_openai else 'sem chave' }}</p>
+    <form method="post" class="formgrid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="voice">
+      <label>Provedor<select name="tts_provider">{% for v, t in [('auto','Automático (ElevenLabs se houver chave)'),('elevenlabs','ElevenLabs'),('openai','OpenAI')] %}<option value="{{ v }}"{% if v == cfg.tts_provider %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
+      <label>ElevenLabs: modelo<select name="eleven_model">{% for m in vz.eleven_models %}<option{% if m == cfg.eleven_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+      <label>ElevenLabs: voz da sua conta
+        <select data-eleven-pick><option value="">— escolher da lista —</option>{% for v in vz.eleven_voices %}<option value="{{ v.id }}"{% if v.id == cfg.eleven_voice_id %} selected{% endif %}>{{ v.name }}{% if v.note %} · {{ v.note }}{% endif %}</option>{% endfor %}</select></label>
+      <label>ElevenLabs: código da voz<input name="eleven_voice_id" value="{{ cfg.eleven_voice_id }}" placeholder="{{ vz.default_voice }}" autocomplete="off"></label>
+      <label>Estabilidade (0 a 1)<input name="eleven_stability" inputmode="decimal" value="{{ cfg.eleven_stability }}"></label>
+      <label>Expressividade (0 a 1)<input name="eleven_style" inputmode="decimal" value="{{ cfg.eleven_style }}"></label>
+      <label>Velocidade (0,7 a 1,2)<input name="eleven_speed" inputmode="decimal" value="{{ cfg.eleven_speed }}"></label>
+      <label>OpenAI: modelo<select name="tts_model">{% for m in vz.openai_models %}<option{% if m == cfg.tts_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+      <label>OpenAI: voz<select name="tts_voice">{% for v in vz.openai_voices %}<option{% if v == cfg.tts_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <div><button class="button">Salvar voz</button></div>
+    </form>
+    <p class="note">Para uma voz em português: no site da ElevenLabs, abra a Voice Library, filtre por "Portuguese", adicione a voz à sua conta e escolha aqui (ou cole o código). Vozes da biblioteca exigem plano pago na API.</p>
+
+    <h3>Ouvir e comparar</h3>
+    <form data-voice-lab data-endpoint="{{ url_for('admin_panels.voice_test') }}" data-token="{{ csrf_token() }}">
+      <label>Texto de teste<textarea name="text" rows="3" maxlength="900">{{ vz.sample }}</textarea></label>
+      <div class="btn-row">
+        <button class="button secondary" type="button" data-provider="elevenlabs"{% if not vz.has_eleven %} disabled{% endif %}>Ouvir na ElevenLabs</button>
+        <button class="button secondary" type="button" data-provider="openai"{% if not vz.has_openai %} disabled{% endif %}>Ouvir na OpenAI</button>
+        <span class="muted" data-voice-status role="status"></span>
+      </div>
+      <audio controls hidden data-voice-audio></audio>
+    </form>
+    <p class="note">Salve a voz antes de testar: o teste usa o que está salvo. Cada teste novo é cobrado uma vez (o mesmo texto repetido sai do cache).</p>
+    {% if vz.usage %}<div class="scroll"><table><thead><tr><th>Modelo</th><th>Situação</th><th class="n">Pedidos</th><th class="n">Do cache</th><th class="n">Caracteres</th><th class="n">Custo</th></tr></thead><tbody>
+      {% for r in vz.usage %}<tr><td>{{ r.model or '—' }}</td><td>{{ 'ok' if r.status == 'ok' else 'falhou' }}</td><td class="n">{{ r.calls }}</td><td class="n">{{ r.hits or 0 }}</td><td class="n">{{ r.chars or 0 }}</td><td class="n">{{ r.cost|reais_fino }}</td></tr>{% endfor %}
+    </tbody></table></div>{% endif %}
+  </article>
+
+  <article class="card" id="ao-vivo"><h2>Conversa ao vivo (Realtime)</h2>
+    <p class="note">A pessoa fala e interrompe como numa ligação; a voz sai direto da OpenAI, sem atraso. O custo é por minuto de áudio (estimativa; o preço está na tabela abaixo e você pode ajustar). A IA consulta o banco da Bíblia do site antes de citar um versículo.</p>
+    <p class="note warn">O <code>gpt-realtime-2</code> será desligado pela OpenAI em 1º de junho de 2027; o <code>gpt-realtime-2.1</code> é o sucessor direto e é o padrão.</p>
+    {% set l = (live.usage[0] if live.usage else {}) %}
+    <p>Nos últimos {{ n }} dias: <b>{{ l.sessions or 0 }}</b> conversas · <b>{{ ((l.seconds or 0) / 60)|round(1) }}</b> minutos · <b>{{ (l.people or 0) }}</b> pessoas · custo estimado <b>{{ (l.cost or 0)|reais_fino }}</b></p>
+    <form method="post" class="formgrid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="realtime">
+      <label>Conversa ao vivo<select name="realtime_enabled"><option value="1"{% if cfg.realtime_enabled %} selected{% endif %}>Ligada</option><option value="0"{% if not cfg.realtime_enabled %} selected{% endif %}>Desligada</option></select></label>
+      <label>Modelo<select name="realtime_model">{% for m in live.models %}<option{% if m == cfg.realtime_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+      <label>Voz<select name="realtime_voice">{% for v in live.voices %}<option{% if v == cfg.realtime_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Minutos por mês: quem assina<input type="number" name="realtime_minutes_paid" min="0" max="1000" value="{{ cfg.realtime_minutes_paid }}"></label>
+      <label>Minutos por mês: grátis (0 = só assinantes)<input type="number" name="realtime_minutes_free" min="0" max="1000" value="{{ cfg.realtime_minutes_free }}"></label>
+      <label>Duração máxima de cada conversa (min)<input type="number" name="realtime_max_session_min" min="1" max="60" value="{{ cfg.realtime_max_session_min }}"></label>
+      <div><button class="button">Salvar conversa ao vivo</button></div>
+    </form>
+  </article>
+
+  <div class="grid2">
+    <article class="card"><h2>Ajustes do agente</h2>
+      <form method="post" class="formgrid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="config">
+        <label>Modelo<select name="model">{% for m in models %}<option value="{{ m }}"{% if m == cfg.model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
+        <label>Saída máxima (texto)<input type="number" name="max_output_tokens" min="100" max="4000" value="{{ cfg.max_output_tokens }}"></label>
+        <label>Saída máxima (voz)<input type="number" name="max_output_tokens_voice" min="100" max="2000" value="{{ cfg.max_output_tokens_voice }}"></label>
+        <label>Perguntas grátis por mês<input type="number" name="free_prompts" min="0" max="500" value="{{ cfg.free_prompts }}"></label>
+        <label>Pares na memória<input type="number" name="context_pairs" min="0" max="40" value="{{ cfg.context_pairs }}"></label>
+        <label>Caracteres de contexto<input type="number" name="context_chars" min="2000" max="200000" value="{{ cfg.context_chars }}"></label>
+        <label>Ler em voz alta<select name="tts_enabled"><option value="1"{% if cfg.tts_enabled %} selected{% endif %}>Ligado</option><option value="0"{% if not cfg.tts_enabled %} selected{% endif %}>Desligado</option></select></label>
+        <label>Conversa por voz (STT)<select name="stt_enabled"><option value="1"{% if cfg.stt_enabled %} selected{% endif %}>Ligado</option><option value="0"{% if not cfg.stt_enabled %} selected{% endif %}>Desligado</option></select></label>
+        <div><button class="button">Salvar ajustes</button></div>
+      </form>
+      <p class="note">As mudanças valem em até 20 segundos. Mais memória e mais saída melhoram a resposta e aumentam o custo por pergunta. O prompt e a temperatura ficam em <a href="{{ url_for('study.settings') }}">Configurar agente</a>.</p></article>
+
+    <article class="card"><h2>Preços e teto de gasto</h2>
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="money">
+        <div class="formgrid">
+          <label>Cotação (R$ por US$)<input name="usd_brl" inputmode="decimal" value="{{ cfg.usd_brl }}"></label>
+          <label>Teto mensal de IA (R$, 0 = sem teto)<input name="budget_brl_month" inputmode="decimal" value="{{ cfg.budget_brl_month }}"></label>
+        </div>
+        <div class="scroll"><table><thead><tr><th>Modelo</th><th class="n">Entrada</th><th class="n">Entrada em cache</th><th class="n">Saída</th><th class="n">Por minuto</th><th class="n">Por mil caracteres</th></tr></thead><tbody>
+          {% for m, p in cfg.prices.items() %}<tr><td>{{ m }}</td>
+            {% for f in ['in','cached','out','per_minute','per_1k_chars'] %}<td class="n">{% if f in p %}<input style="width:5.2rem" name="price|{{ m }}|{{ f }}" inputmode="decimal" value="{{ p[f] }}" aria-label="{{ m }} {{ f }}">{% endif %}</td>{% endfor %}</tr>{% endfor %}
+        </tbody></table></div>
+        <p class="note warn">Preços em US$ por 1 milhão de tokens (ou por minuto, nos modelos de voz). São valores iniciais de referência: confira na tabela de preços da OpenAI e ajuste. O custo exibido é uma estimativa, não a fatura.</p>
+        <button class="button">Salvar preços</button>
+      </form></article>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static',filename='admin_voice.js') }}"></script>{% endblock %}

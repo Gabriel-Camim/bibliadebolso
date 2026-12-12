@@ -1,0 +1,31 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Privacidade e permissões</h1><p>Você decide o que o site pode fazer com seus dados. Mudanças valem na hora.</p></header>
+
+<form method="post" class="pn-card pn-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Visibilidade do perfil</h2>
+  <fieldset class="pn-choices"><legend class="visually-concealed">Quem pode ver seu perfil</legend>
+    {% for value, label, hint in visibilities %}
+    <label class="pn-radio"><input type="radio" name="visibility" value="{{ value }}"{% if profile.visibility == value %} checked{% endif %}><span><strong>{{ label }}</strong><small>{{ hint }}</small></span></label>
+    {% endfor %}
+  </fieldset>
+  <h2>Avisos por e-mail</h2>
+  <label class="pn-check"><input type="checkbox" name="notify_account"{% if profile.notify_account %} checked{% endif %}> Avisos da conta e da cobrança (recibos, falhas de pagamento)</label>
+  <label class="pn-check"><input type="checkbox" name="notify_study"{% if profile.notify_study %} checked{% endif %}> Lembretes de estudo e versículo do dia</label>
+  <label class="pn-check"><input type="checkbox" name="notify_news"{% if profile.notify_news %} checked{% endif %}> Novidades e ofertas do site</label>
+  <div class="pn-actions"><button class="button primary" type="submit">Salvar preferências</button></div>
+</form>
+
+<article class="pn-card">
+  <h2>Permissões já dadas</h2>
+  <ul class="pn-perms">
+    <li><div><strong>Termos e privacidade</strong><small>{{ ('Aceitos em ' ~ account_consent) if account_consent else 'Sem registro de aceite.' }}</small></div></li>
+    <li><div><strong>Guia de estudos com IA</strong><small>{% if study_consent %}Suas perguntas são enviadas ao provedor de IA para gerar a resposta. {{ chats }} conversa{{ '' if chats==1 else 's' }} guardada{{ '' if chats==1 else 's' }}.{% else %}Você não autorizou o envio de perguntas.{% endif %}</small></div>
+      {% if study_consent %}<form method="post" action="{{ url_for('study.revoke') }}" onsubmit="return confirm('Revogar o consentimento e apagar as conversas com o guia?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">Revogar e apagar conversas</button></form>{% endif %}</li>
+    <li><div><strong>Histórico de leitura</strong><small>{{ 'O site guarda os versículos que você abre, para você retomar de onde parou.' if history_consent else 'Não estamos guardando seu histórico.' }}</small></div>
+      <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Gerenciar</a></li>
+    <li><div><strong>Voz e microfone</strong><small>O microfone só liga quando você toca em falar. O áudio é enviado para transcrição e não fica guardado em sua conta. A permissão é controlada pelo navegador.</small></div></li>
+  </ul>
+</article>
+{% endblock %}

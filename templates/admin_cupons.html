@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Cupons · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="tag">Administração</span><h1>Cupons</h1>
+  <p>Cada cupom é criado também na Stripe, que aplica o desconto e controla o limite de usos. Ambiente: <strong>{{ 'produção' if live else 'teste' }}</strong>.</p></div>
+  <a class="button secondary" href="{{ url_for('affiliates.admin_affiliates') }}">Afiliados</a></div>
+<form method="post" class="card admin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Novo cupom</h2>
+  <label>Código<input name="code" maxlength="20" required placeholder="BEMVINDO10"></label>
+  <label>Desconto (%)<input name="percent" type="number" min="1" max="100" required value="10"></label>
+  <label>Duração<select name="duration"><option value="once">Primeira mensalidade</option><option value="repeating">Vários meses</option><option value="forever">Sempre</option></select></label>
+  <label>Meses (se vários)<input name="months" type="number" min="2" max="36"></label>
+  <label>Vale para<select name="scope"><option value="assinatura">Assinatura de IA</option><option value="loja">Loja (Bíblia NFC)</option><option value="todos">Assinatura e loja</option></select></label>
+  <label>Limite de usos<input name="max_uses" type="number" min="1" placeholder="sem limite"></label>
+  <label>Válido até<input name="expires" type="date"></label>
+  <button class="button primary" type="submit">Criar cupom</button>
+</form>
+<div class="card table-card">
+  <table class="admin-table"><thead><tr><th>Código</th><th>Desconto</th><th>Usos</th><th>Validade</th><th>Afiliado</th><th>Stripe</th><th></th></tr></thead><tbody>
+  {% for c in coupons %}<tr>
+    <td><strong>{{ c.code }}</strong>{% if not c.active %} <span class="tag">inativo</span>{% endif %}</td>
+    <td>{{ describe(c) }}</td><td>{{ c.uses }}{% if c.max_uses %} / {{ c.max_uses }}{% endif %}</td>
+    <td>{{ c.expires_day or 'sem prazo' }}</td><td>{{ c.affiliate_code or '—' }}</td>
+    <td>{{ 'sincronizado' if c[column] else 'pendente' }}</td>
+    <td class="btn-row">
+      {% if not c[column] %}<form method="post" action="{{ url_for('affiliates.admin_coupon_action', code=c.code, action='sincronizar') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">Sincronizar</button></form>{% endif %}
+      <form method="post" action="{{ url_for('affiliates.admin_coupon_action', code=c.code, action='alternar') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">{{ 'Desativar' if c.active else 'Ativar' }}</button></form>
+    </td></tr>
+  {% else %}<tr><td colspan="7" class="muted">Nenhum cupom ainda.</td></tr>{% endfor %}
+  </tbody></table>
+</div>
+{% endblock %}

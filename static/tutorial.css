@@ -32,7 +32,7 @@ html.tour-active {overflow:hidden}
 .tour-window {
   position:absolute;inset:.2rem 0 .3rem;overflow:hidden;z-index:-1;
   border-radius:55% 55% .5rem .5rem / 40% 40% .5rem .5rem;
-  background:linear-gradient(180deg,#fff6de38 0%,#9b83442b 64%,#5a614071),url(colinas-galileia.jpg) 48% 64% / auto 102%;
+  background:linear-gradient(180deg,#fff6de38 0%,#9b83442b 64%,#5a614071),url(colinas-galileia.webp) 48% 64% / auto 102%;
   border:1px solid #c3ad78;box-shadow:inset 0 0 24px #72572b20;
 }
 .tour-window::before {

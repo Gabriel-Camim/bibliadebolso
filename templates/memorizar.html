@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Memorizar · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="memo-stage">
+  <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Memorização</span><h1>Memorizar</h1>
+    <p>Preencha as lacunas e diga o quanto foi fácil. O site agenda a próxima revisão no tempo certo.</p></div>
+    {% if not guest %}<a class="button secondary" href="{{ url_for('journey.deck') }}">Meu baralho ({{ total }})</a>{% endif %}</div>
+  {% if guest %}<div class="banner"><p><strong>Modo de demonstração.</strong> Entre na sua conta para guardar versículos e receber revisões agendadas.</p><a class="button small" href="{{ url_for('accounts.signup', next=url_for('journey.memorize')) }}">Criar conta</a></div>{% endif %}
+  {% if cards %}
+  <section class="card" id="memo-root" data-rate-url="{{ url_for('journey.memo_rate') }}" data-guest="{{ 'true' if guest else 'false' }}">
+    <script type="application/json" id="memo-data">{{ cards|tojson }}</script>
+    <div class="memo-progress"><i id="memo-bar"></i></div>
+    <div id="memo-stage" aria-live="polite"></div>
+  </section>
+  {% else %}
+  <section class="card" style="text-align:center">
+    <h2>{% if total %}Tudo revisado por hoje{% else %}Seu baralho está vazio{% endif %}</h2>
+    <p class="muted">{% if total %}A próxima revisão será {{ next_due or 'em breve' }}.{% else %}Adicione versículos pelo botão “Memorizar” no versículo do dia, nos humores e no leitor.{% endif %}</p>
+    <div class="btn-row" style="justify-content:center"><a class="button" href="{{ url_for('journey.hoje') }}">Ver o versículo do dia</a><a class="button secondary" href="{{ url_for('journey.moods') }}">Escolher por sentimento</a></div>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

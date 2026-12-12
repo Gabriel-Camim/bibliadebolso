@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Avaliações · loja{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="page-head"><div><span class="tag">Administração</span><h1>Avaliações</h1><p>Só compradores verificados enviam avaliações. Nada é publicado sem a sua aprovação.</p></div><a class="button secondary" href="{{ url_for('shop.admin_home') }}">Voltar</a></div>
+{% for r in reviews %}<div class="card"><p class="stars">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }} <small>{{ r.name }} · {{ r.status }}</small></p><p>{{ r.body }}</p>
+  <form method="post" class="btn-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ r.id }}">
+    <button class="button primary small" name="action" value="aprovar">Aprovar</button><button class="button secondary small" name="action" value="rejeitar">Rejeitar</button></form></div>
+{% else %}<p class="muted">Nenhuma avaliação ainda.</p>{% endfor %}</section>{% endblock %}

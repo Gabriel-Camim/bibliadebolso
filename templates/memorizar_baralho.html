@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Meu baralho · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="memo-stage">
+  <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Baralho</span><h1>Meus versículos</h1><p>{{ cards|length }} guardado{{ '' if cards|length==1 else 's' }}. Os pontos mostram o quanto cada um já está firme.</p></div>
+    <a class="button" href="{{ url_for('journey.memorize') }}">Revisar agora</a></div>
+  <div class="deck-list">
+  {% for c in cards %}<article class="card deck-item"><div><strong>{{ c.reference }}</strong> {% if c.due_now %}<span class="tag">para revisar</span>{% endif %}<blockquote>{{ c.text }}</blockquote></div>
+    <div><div class="boxes" aria-label="Nível {{ c.box }} de 6">{% for i in range(6) %}<i class="{{ 'on' if i < c.box }}"></i>{% endfor %}</div>
+    <form method="post" action="{{ url_for('journey.memo_remove') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ c.id }}"><button class="link-quiet" type="submit">Remover</button></form></div></article>
+  {% else %}<div class="card"><p class="muted">Nenhum versículo ainda. Use “Memorizar” no versículo do dia.</p></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

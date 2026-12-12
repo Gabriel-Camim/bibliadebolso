@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_avatar.html" import avatar %}
+{% block title %}{{ name }} (@{{ p.handle }}) · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='account_panel.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<article class="pn-public">
+  {{ avatar(p, name, 'xl') }}
+  <h1>{{ name }}</h1>
+  <p class="pn-handle">@{{ p.handle }}{% if p.visibility == 'members' %} · visível a membros{% endif %}</p>
+  {% if p.bio %}<p class="pn-bio">{{ p.bio }}</p>{% endif %}
+  <dl class="pn-facts">
+    {% if p.church %}<div><dt>Igreja</dt><dd>{{ p.church }}{% if p.denomination %} · {{ p.denomination }}{% endif %}</dd></div>{% endif %}
+    {% if p.city %}<div><dt>Cidade</dt><dd>{{ p.city }}{% if p.uf %}/{{ p.uf }}{% endif %}</dd></div>{% endif %}
+    {% if p.favorite_verse %}<div><dt>Versículo preferido</dt><dd>{{ p.favorite_verse }}</dd></div>{% endif %}
+    <div><dt>Leitor desde</dt><dd>{{ since }}</dd></div>
+    <div><dt>Dias de estudo</dt><dd>{{ days_active }}</dd></div>
+  </dl>
+  {% if mine %}<a class="button secondary" href="{{ url_for('panel.profile_edit') }}">Editar meu perfil</a>{% endif %}
+</article>
+{% endblock %}

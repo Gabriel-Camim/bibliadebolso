@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Atacado · Bíblia NFC em lote · bibliadebolso.com{% endblock %}
+{% block description %}Bíblia NFC em lote para igrejas, eventos, lojas e revenda, com preço por faixa de quantidade e envio para todo o Brasil.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop shop-wholesale">
+  <div class="page-head"><div><span class="tag">Loja · atacado</span><h1>Bíblia NFC em lote</h1>
+    <p>Para igrejas, eventos, grupos, lojas e revenda. Quanto maior a quantidade, menor o preço de cada unidade. Cupons e combos do varejo não se somam ao preço de lote.</p></div>
+    <a class="button secondary" href="{{ url_for('shop.home') }}">Comprar 1 unidade</a></div>
+  {% if lots %}
+  <div class="lot-grid">
+  {% for l in lots %}
+    <article class="card lot-card" id="{{ l.slug }}">
+      <h2>{{ l.name }}</h2>
+      {% if l.tagline %}<p>{{ l.tagline }}</p>{% endif %}
+      <p class="shop-fine">Cada item contém <strong>{{ l.units }}</strong> {{ 'unidade' if l.units == 1 else 'unidades' }}. Compra mínima: {{ l.min_qty }} {{ 'item' if l.min_qty == 1 else 'itens' }}.{% if l.lead_days %} Produção sob encomenda: +{{ l.lead_days }} dias úteis.{% endif %}</p>
+      <table class="tier-table"><thead><tr><th>A partir de</th><th>Preço por item</th><th>Por unidade</th></tr></thead><tbody>
+        {% for q, price in l.tier_list %}<tr><td>{{ q }} {{ 'item' if q == 1 else 'itens' }}</td><td><strong>{{ price|brl }}</strong></td><td>{{ (price / l.units)|round|int|brl }}</td></tr>{% endfor %}
+      </tbody></table>
+      {% if l.available >= l.min_qty %}
+      <form method="post" action="{{ url_for('shop.cart_add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="slug" value="{{ l.slug }}">
+        <label>Quantidade de itens<input type="number" name="qty" min="{{ l.min_qty }}" max="{{ [l.max_qty, l.available]|min }}" value="{{ l.min_qty }}"></label>
+        <button class="button primary" type="submit">Adicionar ao carrinho</button></form>
+      <p class="shop-fine">{{ l.available }} disponíveis agora.{% if free_at %} Frete grátis a partir de {{ free_at|brl }} em compras.{% endif %}</p>
+      {% else %}<p class="shop-fine warn">Sem estoque para este lote agora. Peça um orçamento abaixo e produzimos para você.</p>{% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  {% else %}
+  <div class="card"><p>Ainda não temos lotes prontos publicados. Peça um orçamento e respondemos com valor e prazo.</p></div>
+  {% endif %}
+
+  <form method="post" action="{{ url_for('crm.quote_request') }}" class="card" id="orcamento" style="margin-top:1.2rem">
+    <h2>Precisa de outra quantidade ou personalização?</h2>
+    <p>Conte o que você precisa. Respondemos com orçamento e prazo em até 1 dia útil.{% if whatsapp %} Se preferir, chame no <a href="https://wa.me/{{ whatsapp }}">WhatsApp</a>.{% endif %}</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div style="display:none" aria-hidden="true"><label>Não preencha<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="formgrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem">
+      <label>Nome<input name="name" required maxlength="120" autocomplete="name"></label>
+      <label>E-mail<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+      <label>WhatsApp<input name="phone" maxlength="30" autocomplete="tel"></label>
+      <label>Igreja, empresa ou evento<input name="company" maxlength="120"></label>
+      <label>Quantidade de unidades<input name="qty" type="number" min="1" required></label>
+    </div>
+    <label>Mensagem<textarea name="message" rows="3" maxlength="800" placeholder="Data do evento, estado de entrega, cores..."></textarea></label>
+    <button class="button primary" type="submit">Pedir orçamento</button>
+  </form>
+</section>
+{% endblock %}

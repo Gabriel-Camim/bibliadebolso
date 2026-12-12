@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Clientes · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Clientes da loja</h1><p>Reunidos pelo e-mail das compras. Abra um cliente para ver pedidos, anotações e de onde ele veio.</p></div>
+    <a class="button secondary" href="{{ url_for('crm.customers_csv') }}">Baixar CSV</a></div>
+  {{ nav('crm') }}
+  <article class="card"><form method="get" class="inline" role="search"><label>Buscar<input type="search" name="q" value="{{ search }}" maxlength="100" placeholder="nome, e-mail ou empresa"></label><button class="button secondary">Buscar</button></form>
+    <div class="scroll"><table><thead><tr><th>Cliente</th><th>Segmento</th><th>UF</th><th class="n">Pedidos</th><th class="n">Total gasto</th><th>Último pedido</th><th>Tags</th></tr></thead><tbody>
+      {% for r in rows %}<tr><td><a href="{{ url_for('crm.customer', email=r.email) }}"><strong>{{ r.name }}</strong></a>{% if r.company %}<br><small class="muted">{{ r.company }}</small>{% endif %}<br><small class="muted">{{ r.email }}</small></td>
+        <td><span class="pill {{ 'gold' if r.segment in ('Atacado','Recorrente') else '' }}">{{ r.segment }}</span>{% if r.at_risk %} <span class="pill warn">sem comprar há 6+ meses</span>{% endif %}</td>
+        <td>{{ r.uf or '—' }}</td><td class="n">{{ r.orders }}</td><td class="n">{{ money(r.spent) }}</td><td>{{ r.last_order|quando }}</td><td>{{ r.tags or '' }}</td></tr>
+      {% else %}<tr><td colspan="7" class="muted">Nenhum cliente ainda.</td></tr>{% endfor %}</tbody></table></div></article>
+</section>
+{% endblock %}

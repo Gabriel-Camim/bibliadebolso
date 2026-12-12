@@ -1,0 +1,24 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Suporte</h1><p>Conte o que aconteceu. Respondemos aqui no painel{% if g.user.email %} e avisamos por e-mail{% endif %}.</p></header>
+
+<form method="post" class="pn-card pn-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Novo chamado</h2>
+  <label>Assunto<select name="category">{% for value, label in categories %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
+  <label>Resumo<input name="subject" maxlength="120" required minlength="4"></label>
+  <label>O que aconteceu?<textarea name="body" rows="5" maxlength="4000" required minlength="10"></textarea><small>Não envie senhas nem números de cartão.</small></label>
+  <div class="pn-actions"><button class="button primary" type="submit">Enviar chamado</button></div>
+</form>
+
+<article class="pn-card">
+  <h2>Seus chamados</h2>
+  {% if tickets %}
+  <ul class="pn-tickets">{% for t in tickets %}
+    <li><a href="{{ url_for('panel.ticket', ticket_id=t.id) }}"><strong>#{{ t.id }} · {{ t.subject }}</strong>
+      <small>{{ fmt_day(t.updated) }}</small></a>
+      <span class="pn-tag {{ t.status }}">{{ {'open':'Aberto','answered':'Respondido','closed':'Encerrado'}[t.status] }}</span></li>
+  {% endfor %}</ul>
+  {% else %}<p class="pn-small">Você ainda não abriu nenhum chamado.</p>{% endif %}
+</article>
+{% endblock %}

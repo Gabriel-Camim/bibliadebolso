@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Loja · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="ap">{{ nav('shop') }}</div>
+<div class="page-head"><div><span class="tag">Administração</span><h1>Loja da Bíblia NFC</h1>
+  <p>Ambiente: <strong>{{ 'produção' if live else 'teste' }}</strong>. Receita confirmada: <strong>{{ money(revenue) }}</strong>.</p></div>
+  <div class="btn-row"><a class="button secondary" href="{{ url_for('shop.admin_config') }}">Frete e regras</a>
+    <a class="button secondary" href="{{ url_for('shop.admin_reviews') }}">Avaliações{% if pending_reviews %} ({{ pending_reviews }}){% endif %}</a>
+    <a class="button secondary" href="{{ url_for('shop.admin_nfc_csv') }}">Códigos NFC (CSV)</a>
+    <a class="button secondary" href="{{ url_for('shop.admin_orders_csv') }}">Pedidos (CSV)</a>
+    <form method="post" action="{{ url_for('shop.admin_run_tasks') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">Enviar e-mails pendentes</button></form></div></div>
+<div class="stat-row">
+  {% for key in ('awaiting_pix','pending','paid','preparing','shipped','delivered') %}<a class="stat{{ ' on' if status==key }}" href="?status={{ key }}"><strong>{{ stats[key].n if key in stats else 0 }}</strong><span>{{ labels[key] }}</span></a>{% endfor %}
+  {% if status %}<a class="stat" href="{{ url_for('shop.admin_home') }}"><strong>×</strong><span>Limpar filtro</span></a>{% endif %}</div>
+<div class="card table-card"><h2>Produtos</h2><table class="admin-table"><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}{% if not p.active %} <span class="tag">oculto</span>{% endif %}</td><td>{{ money(p.price_cents) }}</td>
+  <td>{{ p.stock }}{% if p.stock <= low %} <span class="tag warn">baixo</span>{% endif %}</td><td><a class="button secondary small" href="{{ url_for('shop.admin_product', product_id=p.id) }}">Editar</a></td></tr>{% endfor %}</tbody></table></div>
+<div class="card table-card"><h2>Pedidos</h2><table class="admin-table"><thead><tr><th>#</th><th>Cliente</th><th>Destino</th><th>Pagamento</th><th>Total</th><th>Status</th></tr></thead><tbody>
+{% for o in orders %}<tr><td><a href="{{ url_for('shop.admin_order', order_id=o.id) }}">#{{ o.number }}</a></td><td>{{ o.name }}<br><small>{{ o.email }}</small></td><td>{{ o.city }}{{ '/' ~ o.uf if o.uf else 'retirada' if o.delivery=='retirada' else '' }}</td>
+  <td>{{ 'PIX manual' if o.method=='pix' else 'Stripe' }}</td><td>{{ money(o.total) }}</td><td>{{ labels[o.status] }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Nenhum pedido.</td></tr>{% endfor %}</tbody></table></div>
+</section>{% endblock %}

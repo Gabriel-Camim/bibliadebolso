@@ -65,7 +65,7 @@ class PasswordAccess(TestCase):
         for login in ("LEITOR.LOCAL", "LEITOR+SITE@example.test"):
             self.post("/sair")
             self.assertEqual(self.login(login=login).location, "/biblioteca")
-            self.assertEqual(self.client.get("/admin").status_code, 403)
+            self.assertEqual(self.client.get("/ademir").status_code, 403)
             with self.client.session_transaction() as s:
                 self.assertEqual(s["user_id"], user["id"])
                 self.assertEqual(s["last_verse"], 7)
@@ -145,7 +145,7 @@ class PasswordAccess(TestCase):
             self.assertEqual(rows[0]["auth_provider"], "google")
         with self.client.session_transaction() as s:
             self.assertEqual(s["user_id"], rows[1]["id"])
-        self.assertEqual(self.client.get("/admin").status_code, 403)
+        self.assertEqual(self.client.get("/ademir").status_code, 403)
 
     def test_old_account_keeps_its_library_destination_and_can_correct_phone(self):
         self.signup()
@@ -187,11 +187,11 @@ class PasswordAccess(TestCase):
                     VALUES('subject-google-dono','dono@example.test','Responsável','+12025550123')""").lastrowid
         with owner_client.session_transaction() as cookie:
             cookie["user_id"] = owner_id
-        admin = owner_client.get("/admin")
+        admin = owner_client.get("/ademir")
         self.assertEqual(admin.status_code, 200)
         for detail in ("leitor.local", self.data["email"], "+5511987654321", "Licença de estudo"):
             self.assertIn(detail, admin.get_data(as_text=True))
-        self.assertEqual(self.client.get("/admin").status_code, 403)
+        self.assertEqual(self.client.get("/ademir").status_code, 403)
         self.assertNotIn("+12025550123", self.client.get("/conta").get_data(as_text=True))
 
     def test_public_stylesheet_skips_account_lookup_even_while_logged_in(self):

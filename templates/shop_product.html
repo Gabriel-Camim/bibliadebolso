@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
+<meta name="description" content="{{ p.tagline }}">
+<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.tagline,
+ "offers":{"@type":"Offer","priceCurrency":"BRL","price":'%.2f'|format(p.price_cents/100),"availability":"https://schema.org/InStock" if p.stock>0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endblock %}
+{% block content %}
+<section class="shop shop-product">
+  <nav class="shop-crumb" aria-label="Você está em"><a href="{{ url_for('reader') }}">Início</a> / <span>Loja</span></nav>
+  <div class="shop-grid">
+    <div class="shop-gallery">
+      <div class="shop-stage" id="stage"><img id="stage-img" src="{{ images[0] }}" alt="{{ p.name }}, capa da frente" width="460" height="560"></div>
+      {% if images|length > 1 %}<div class="shop-thumbs">
+        {% for src in images %}<button type="button" class="thumb{{ ' on' if loop.first }}" data-src="{{ src }}" aria-label="Foto {{ loop.index }}"><img src="{{ src }}" alt="" width="64" height="76" loading="lazy"></button>{% endfor %}
+      </div>{% endif %}
+      <ul class="shop-nfc-steps" aria-label="Como funciona">
+        <li><span>{{ icon('nfc',22) }}</span><strong>Encoste o celular</strong><small>no chaveiro, sem aplicativo</small></li>
+        <li><span>{{ icon('book',22) }}</span><strong>Abra o versículo do dia</strong><small>com explicação e voz</small></li>
+        <li><span>{{ icon('spark',22) }}</span><strong>Ganhe pontos</strong><small>cada toque soma na sua Jornada</small></li>
+      </ul>
+    </div>
+    <div class="shop-buy">
+      <span class="tag">Bíblia NFC</span>
+      <h1>{{ p.name }}</h1>
+      {% if reviews %}<p class="shop-rating" aria-label="Nota média {{ avg }} de 5">{{ icon('star',16) }} <strong>{{ avg }}</strong> <span>({{ reviews|length }} avaliações de compradores)</span></p>{% endif %}
+      <p class="shop-tagline">{{ p.tagline }}</p>
+      <form method="post" action="{{ url_for('shop.cart_add') }}" id="buy-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="slug" value="{{ p.slug }}">
+        {% if p.stock > 0 %}
+        <fieldset class="tiers"><legend>Quantidade</legend>
+          {% for q, t in tiers %}
+          <label class="tier"><input type="radio" name="qty" value="{{ q }}" {{ 'checked' if q==1 }} data-total="{{ t.after|brl }}" data-each="{{ (t.after // q)|brl }}">
+            <span class="tier-body"><strong>{{ q }} {{ 'unidade' if q==1 else 'unidades' }}</strong>
+              <em>{% if t.discount_pct and q>1 %}{{ t.discount_pct }}% de desconto{% elif q==1 %}preço normal{% endif %}</em></span>
+            <span class="tier-price"><strong>{{ t.after|brl }}</strong>{% if t.discount %}<s>{{ t.subtotal|brl }}</s>{% endif %}</span>
+          </label>{% endfor %}
+        </fieldset>
+        <p class="shop-price"><strong id="price-now">{{ tiers[0][1].after|brl }}</strong>
+          {% if p.compare_cents > p.price_cents %}<s>{{ p.compare_cents|brl }}</s>{% endif %}</p>
+        <button class="button primary shop-cta" type="submit">{{ icon('bag',18) }} Adicionar ao carrinho</button>
+        {% if p.stock <= low %}<p class="shop-stock warn">Restam apenas {{ p.stock }} em estoque.</p>{% endif %}
+        {% else %}<p class="shop-stock warn">Esgotado no momento. Volte em breve.</p>{% endif %}
+      </form>
+      <div class="shop-ship" data-slug="{{ p.slug }}">
+        <label for="ship-uf">{{ icon('truck',16) }} Calcule frete e prazo</label>
+        <div class="ship-row"><select id="ship-uf"><option value="">Estado</option>{% for u in ufs %}<option value="{{ u }}" {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>
+          <output id="ship-out" aria-live="polite">{% if one.ship %}{{ 'Frete grátis' if one.ship[3] else one.ship[0]|brl }} · {{ one.ship[1] }} a {{ one.ship[2] }} dias úteis{% endif %}</output></div>
+        <p class="shop-fine">{% if free_at %}Frete grátis em compras a partir de {{ free_at|brl }}. {% endif %}Postamos em até {{ handling }} dias úteis após o pagamento.{% if pickup %} Retirada em mãos disponível.{% endif %}</p>
+      </div>
+      <ul class="shop-trust">
+        <li>{{ icon('shield',18) }} 7 dias para desistir, por lei</li>
+        <li>{{ icon('lock',18) }} Pagamento seguro pela Stripe ou PIX</li>
+        <li>{{ icon('truck',18) }} Envio com código de rastreio</li>
+        {% if sold %}<li>{{ icon('heart',18) }} {{ sold }} Bíblias NFC já enviadas</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+
+  <div class="shop-cols">
+    <article class="card"><h2>Sobre o produto</h2><p>{{ p.description }}</p>
+      <h3>Detalhes</h3><dl class="specs">{% for k, v in specs %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl></article>
+    <article class="card"><h2>Perguntas frequentes</h2>
+      {% for q, a in faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</article>
+  </div>
+
+  {% if reviews %}<section class="card shop-reviews"><h2>Quem comprou</h2>
+    {% for r in reviews %}<blockquote><p class="stars" aria-label="{{ r.rating }} de 5">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</p><p>{{ r.body }}</p><footer>{{ r.name }} · compra verificada</footer></blockquote>{% endfor %}</section>{% endif %}
+
+  {% if p.stock > 0 %}<div class="shop-sticky" id="sticky-buy" hidden>
+    <div><strong>{{ p.name }}</strong><span id="sticky-price">{{ tiers[0][1].after|brl }}</span></div>
+    <button class="button primary" type="submit" form="buy-form">Comprar</button></div>{% endif %}
+</section>
+<script defer src="{{ url_for('static', filename='shop.js') }}"></script>
+{% endblock %}

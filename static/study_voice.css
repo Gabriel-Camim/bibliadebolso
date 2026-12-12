@@ -1,0 +1,10 @@
+.chat-mic{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line,#d9c9a6);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;margin-right:6px;align-self:flex-end}
+.chat-mic:hover{background:rgba(122,75,28,.12)}
+.chat-mic.is-listening{background:#b3402a;color:#fff;border-color:transparent;animation:voice-pulse 1.2s infinite}
+.voice-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.85rem;margin:0 0 8px;opacity:.9}
+.voice-bar label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.voice-bar small{opacity:.7}
+.voice-stop,.reply-listen{border:1px solid var(--line,#d9c9a6);background:transparent;color:inherit;border-radius:999px;padding:5px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.reply-listen{margin-top:8px}
+@keyframes voice-pulse{0%{box-shadow:0 0 0 0 rgba(179,64,42,.5)}70%{box-shadow:0 0 0 12px rgba(179,64,42,0)}100%{box-shadow:0 0 0 0 rgba(179,64,42,0)}}
+@media (prefers-reduced-motion:reduce){.chat-mic.is-listening{animation:none}}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Frete e regras · loja{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop">
+<div class="page-head"><div><span class="tag">Administração</span><h1>Frete e regras da loja</h1></div><a class="button secondary" href="{{ url_for('shop.admin_home') }}">Voltar</a></div>
+<form method="post">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="card admin-form"><h2>Regras de venda</h2>
+  <label>Frete grátis a partir de (R$)<input name="free_shipping_cents" value="{{ '%.2f'|format(s.free_shipping_cents|int/100) }}"></label>
+  <label>Desconto para 2 unidades (%)<input name="bundle2_pct" type="number" min="0" max="50" value="{{ s.bundle2_pct }}"></label>
+  <label>Desconto para 3 ou mais (%)<input name="bundle3_pct" type="number" min="0" max="50" value="{{ s.bundle3_pct }}"></label>
+  <label>Desconto extra no PIX manual (%)<input name="manual_pix_pct" type="number" min="0" max="30" value="{{ s.manual_pix_pct }}"></label>
+  <label>Dias úteis para postar<input name="handling_days" type="number" min="0" max="30" value="{{ s.handling_days }}"></label>
+  <label>Mostrar “restam N” a partir de<input name="low_stock" type="number" min="0" value="{{ s.low_stock }}"></label>
+  <label>Mostrar “N enviadas” a partir de<input name="social_proof_min" type="number" min="1" value="{{ s.social_proof_min }}"></label>
+  <label>Comissão do afiliado na loja (%)<input name="affiliate_shop_pct" type="number" min="0" max="50" value="{{ s.affiliate_shop_pct }}"></label>
+  <label>Cupom no lembrete de carrinho<input name="abandon_coupon" value="{{ s.abandon_coupon }}" placeholder="opcional"></label></div>
+<div class="card admin-form"><h2>Contato, PIX e retirada</h2>
+  <label>Chave PIX<input name="pix_key" value="{{ s.pix_key }}"></label>
+  <label>Instruções do PIX<textarea name="pix_instructions" rows="2">{{ s.pix_instructions }}</textarea></label>
+  <label>WhatsApp (com DDD)<input name="whatsapp" value="{{ s.whatsapp }}" placeholder="5511900000000"></label>
+  <label>E-mail de contato<input name="contact_email" value="{{ s.contact_email }}"></label>
+  <label class="check"><input type="checkbox" name="pickup_enabled" {{ 'checked' if s.pickup_enabled=='1' }}> Permitir retirada em mãos</label>
+  <label>Texto da retirada<input name="pickup_text" value="{{ s.pickup_text }}"></label></div>
+{% for region, ufs in regions.items() %}<div class="card"><h2>Frete · {{ region }}</h2><table class="admin-table"><thead><tr><th>UF</th><th>Preço (R$)</th><th>Prazo mín.</th><th>Prazo máx.</th></tr></thead><tbody>
+  {% for uf in ufs.split() %}<tr><td>{{ uf }}</td><td><input name="ship_{{ uf }}" value="{{ '%.2f'|format(ship[uf].price_cents/100) }}" size="7"></td><td><input name="min_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_min }}"></td><td><input name="max_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_max }}"></td></tr>{% endfor %}</tbody></table></div>{% endfor %}
+<button class="button primary" type="submit">Salvar tudo</button></form></section>{% endblock %}

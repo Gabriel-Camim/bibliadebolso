@@ -1,0 +1,42 @@
+{% extends "_panel.html" %}
+{% block panel %}
+<header class="pn-head"><h1>Olá, {{ (profile.display_name or user.name).split(' ')[0] }}</h1>
+  <p>Seu espaço no bibliadebolso.com: perfil, plano, faturas e preferências.</p></header>
+{% if user.disabled %}<p class="pn-note warn" role="status">O acesso aos estudos está suspenso. Você ainda pode consultar e apagar seus dados.</p>{% endif %}
+{% if answered %}<p class="pn-note"><a href="{{ url_for('panel.support') }}">Você tem {{ answered }} resposta{{ '' if answered==1 else 's' }} do suporte.</a></p>{% endif %}
+
+<div class="pn-grid">
+  <article class="pn-card">
+    <h2>Plano</h2>
+    {% if info %}
+      <p class="pn-big">{{ info.name }}</p>
+      <div class="pn-meter" role="img" aria-label="{{ info.pct }}% do saldo usado"><i style="width:{{ info.pct }}%"{% if info.pct >= 90 %} class="hot"{% endif %}></i></div>
+      <p class="pn-small">{% if info.unlimited %}Uso ilimitado (conta do proprietário).{% else %}{{ info.left|creditos }} de {{ info.allowance|creditos }} créditos restantes · renova em {{ info.end|dia }}.{% endif %}</p>
+    {% else %}
+      <p class="pn-big">Gratuito</p>
+      <p class="pn-small">Leitura ilimitada e algumas perguntas ao guia por mês.</p>
+    {% endif %}
+    <a class="button secondary small" href="{{ url_for('plans.account_plan') }}">{{ 'Ver plano e uso' if info else 'Conhecer o estudo guiado' }}</a>
+  </article>
+  <article class="pn-card">
+    <h2>Seu estudo</h2>
+    <dl class="pn-facts">
+      <div><dt>Versículos favoritos</dt><dd><a href="{{ url_for('library.index') }}">{{ counts.favorites }}</a></dd></div>
+      <div><dt>Anotações na Bíblia</dt><dd><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">{{ counts.notes }}</a></dd></div>
+      <div><dt>Conversas com o guia</dt><dd><a href="/estudo/historico">{{ counts.chats }}</a></dd></div>
+    </dl>
+    <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Histórico de leitura</a>
+  </article>
+  <article class="pn-card">
+    <h2>Contato</h2>
+    <p class="pn-small">{{ user.name }}{% if user.email %}<br>{{ user.email }}{% endif %}<br>Celular · {{ user.phone_e164 or 'Pendente' }}
+      <a href="{{ url_for('accounts.phone') }}">{{ 'Editar' if user.phone_e164 else 'Informar celular' }}</a></p>
+    <a class="button secondary small" href="{{ url_for('panel.account_data') }}">Conta e dados</a>
+  </article>
+  <article class="pn-card">
+    <h2>Perfil</h2>
+    <p class="pn-small">{% if profile.handle %}@{{ profile.handle }} · {{ {'private':'privado','members':'visível a membros','public':'público'}[profile.visibility] }}{% else %}Complete seu perfil com foto, igreja e versículo preferido. Ele nasce privado.{% endif %}</p>
+    <a class="button secondary small" href="{{ url_for('panel.profile_edit') }}">Editar perfil</a>
+  </article>
+</div>
+{% endblock %}

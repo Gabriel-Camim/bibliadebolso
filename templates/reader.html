@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}">{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script>{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
 <header class="reading-heading">
   <div class="reader-heading-copy">
@@ -12,12 +12,12 @@
      As palavras ficam sobre a parte escura do panorama também no celular. #}
   <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas ao amanhecer">
     <div class="landscape"></div>
-    <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.png') }}" alt="">
-    <img class="cloud cloud-two" src="{{ url_for('static', filename='personagens/nuvem-ocre.png') }}" alt="">
-    <img id="shepherd" src="{{ url_for('static', filename='personagens/jesus-acolhe.png') }}" alt="">
+    <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.webp') }}" alt="">
+    <img class="cloud cloud-two" src="{{ url_for('static', filename='personagens/nuvem-ocre.webp') }}" alt="">
+    <img id="shepherd" src="{{ url_for('static', filename='personagens/jesus-acolhe.webp') }}" alt="">
     <div class="flock" aria-hidden="true">
-      <span class="lamb-trail trail-one"><img class="lamb lamb-one" src="{{ url_for('static', filename='personagens/ovelha-passo-1.png') }}" alt=""></span>
-      <span class="lamb-trail trail-two"><img class="lamb lamb-two" src="{{ url_for('static', filename='personagens/ovelha-passo-2.png') }}" alt=""></span>
+      <span class="lamb-trail trail-one"><img class="lamb lamb-one" src="{{ url_for('static', filename='personagens/ovelha-passo-1.webp') }}" alt=""></span>
+      <span class="lamb-trail trail-two"><img class="lamb lamb-two" src="{{ url_for('static', filename='personagens/ovelha-passo-2.webp') }}" alt=""></span>
     </div>
   </figure>
 </header>
@@ -46,12 +46,14 @@
       </div>
       <div id="draw-error" role="status"></div>
     </article>
+    {% include "_ai_context.html" %}
     <div class="passage-links">
       <a id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',17) }} Navegar até o versículo</a>
       <button type="button" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/></svg>
         Compartilhar
       </button>
+      <button type="button" data-share-image hidden>{{ icon('image',17) }} Salvar como imagem</button>
       {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -62,6 +64,7 @@
         </form>
         {# A fita e o favorito guardam informações distintas. O marcador abre o
            índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
+        <button type="button" data-memo-current>{{ icon('layers',17) }} Memorizar</button>
         <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
           <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -85,14 +88,29 @@
 
   <aside class="reading-explore" aria-labelledby="explore-title">
     <h2 id="explore-title">Explorar</h2>
+    <a class="explore-link" href="{{ url_for('journey.hoje') }}">
+      <span class="explore-art art-plan" aria-hidden="true"><i></i></span>
+      <span><strong>Hoje: missões e quiz</strong><small>Mantenha sua sequência com 3 passos rápidos.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
     <a class="explore-link" href="{{ url_for('reading_plans.index') }}">
       <span class="explore-art art-plan" aria-hidden="true"><i></i></span>
-      <span><strong>Planos de leitura</strong><small>Leia por tema e acompanhe seu progresso.</small></span>
+      <span><strong>Trilhas de estudo</strong><small>Paz, perdão, coragem: um passo por dia.</small></span>
       <span class="explore-indicator" aria-hidden="true">›</span>
     </a>
     <a class="explore-link" href="{{ url_for('bible_search.index') }}">
       <span class="explore-art art-search" aria-hidden="true"><i></i></span>
       <span><strong>Buscar na Bíblia</strong><small>Encontre passagens por palavra ou referência.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
+    <a class="explore-link" href="{{ url_for('bible.index') }}">
+      <span class="explore-art art-bible" aria-hidden="true"><i></i></span>
+      <span><strong>Ler a Bíblia</strong><small>Abra o livro e vire as páginas, capítulo a capítulo.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
+    <a class="explore-link" href="/estudo">
+      <span class="explore-art art-study" aria-hidden="true"><i></i></span>
+      <span><strong>Estudo guiado</strong><small>Converse com a IA sobre o contexto de cada passagem.</small></span>
       <span class="explore-indicator" aria-hidden="true">›</span>
     </a>
   </aside>

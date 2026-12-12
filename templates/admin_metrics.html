@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav, spark, bars, tile %}
+{% block title %}Métricas · administração{% endblock %}
+{% block content %}
+<section class="ap">
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Métricas</h1>
+    <p>Visão única do negócio: audiência, aquisição, receita, loja, afiliados e custo da IA. Valores em reais; o custo de IA é uma estimativa que você ajusta em <a href="{{ url_for('admin_panels.ai_panel') }}">IA</a>.</p></div>
+    <div class="period" role="group" aria-label="Período">
+      {% for p in periods %}<a href="?dias={{ p }}"{% if p == n %} aria-current="true"{% endif %}>{{ p }} dias</a>{% endfor %}
+    </div></div>
+  {{ nav('metrics') }}
+
+  {% if not subs.live %}<p class="note warn">Modo de teste da Stripe: os valores de receita vêm de compras de teste e não são dinheiro real.</p>{% endif %}
+
+  <dl class="tiles">
+    {{ tile('Contas', audience.users_total|num, audience.total_signups|num ~ ' novas em ' ~ n ~ ' dias') }}
+    {{ tile('Ativos hoje / 7d / 30d', audience.dau|num ~ ' / ' ~ audience.wau|num ~ ' / ' ~ audience.mau|num, 'contas com login que visitaram') }}
+    {{ tile('Visitantes (' ~ n ~ 'd)', audience.total_visitors|num, audience.total_views|num ~ ' páginas vistas') }}
+    {{ tile('MRR', subs.mrr_cents|brl, subs.active ~ ' assinaturas ativas') }}
+    {{ tile('Pagantes / grátis', (subs.paying_users + subs.manual) ~ ' / ' ~ subs.free_users, 'inclui ' ~ subs.manual ~ ' licenças manuais') }}
+    {{ tile('Churn acumulado', subs.churn|pct, subs.canceled ~ ' de ' ~ subs.started ~ ' assinaturas') }}
+    {{ tile('Custo de IA (' ~ n ~ 'd)', ai.cost_brl|reais, 'US$ ' ~ '%.2f'|format(ai.total_cost)) }}
+    {{ tile('Margem após IA (mensal)', ai.margin_brl|reais, 'MRR menos custo de IA do período') }}
+  </dl>
+
+  <div class="grid2">
+    <article class="card"><h2>Visitas por dia</h2>{{ spark(audience.views, 'visitas') }}
+      <p class="note">Visitantes únicos por dia: {{ audience.visitors[-7:]|join(' · ') }} (últimos 7). O identificador do visitante muda a cada dia e não guarda o IP.</p></article>
+    <article class="card"><h2>Novas contas por dia</h2>{{ spark(audience.signups, 'cadastros') }}
+      <p class="note">Contas ativas por dia: {{ audience.active[-7:]|join(' · ') }} (últimos 7).</p></article>
+  </div>
+
+  <article class="card"><h2>Funil</h2>
+    <ol class="funnel">
+      {% set top = funnel[0].value or 1 %}
+      {% for s in funnel %}<li><span>{{ s.label }}</span><span class="bar"><i style="width:{{ (100 * s.value / top)|round(1) if top else 0 }}%"></i></span>
+        <span>{{ s.value|num }}{% if s.rate is not none %} <small class="muted">({{ s.rate|pct }} da etapa anterior)</small>{% endif %}</span></li>{% endfor %}
+    </ol></article>
+
+  <div class="grid3">
+    <article class="card"><h2>Origem do tráfego</h2>{{ bars(sources) }}</article>
+    <article class="card"><h2>Meio</h2>{{ bars(mediums) }}<h3>Campanhas (UTM)</h3>{{ bars(campaigns) }}</article>
+    <article class="card"><h2>Dispositivo</h2>{{ bars(devices) }}<h3>Sistema</h3>{{ bars(systems) }}</article>
+    <article class="card"><h2>Navegador</h2>{{ bars(browsers) }}</article>
+    <article class="card"><h2>Idioma</h2>{{ bars(langs) }}</article>
+    <article class="card"><h2>Horário de acesso</h2>{{ spark(audience.hours, 'visitas por hora', 56) }}<p class="note">0 h à esquerda, 23 h à direita (horário de Brasília).</p></article>
+  </div>
+
+  <article class="card"><h2>Custo da IA</h2>
+    <dl class="tiles">
+      {{ tile('Custo por resposta', ai.cost_per_answer|reais_fino, 'média no período') }}
+      {{ tile('Por usuário grátis', ai.cost_per_free_user|reais_fino, 'dividido por todos os grátis (' ~ subs.free_users ~ ')') }}
+      {{ tile('Por usuário pago', ai.cost_per_paid_user|reais_fino, 'dividido por todos os pagantes') }}
+      {{ tile('Grátis que usaram', ai.cost_per_active_free|reais_fino, ai.free.users ~ ' pessoas · ' ~ ai.free.cost|round(2) ~ ' US$') }}
+      {{ tile('Pagos que usaram', ai.cost_per_active_paid|reais_fino, ai.paid.users ~ ' pessoas · ' ~ ai.paid.cost|round(2) ~ ' US$') }}
+      {{ tile('Economia do cache', ai.cache_saving_brl|reais_fino, ai.cache_rate|pct ~ ' dos tokens de entrada em cache') }}
+    </dl>
+    {% if ai.budget and ai.month_cost_brl > ai.budget %}<p class="note warn">O custo do mês ({{ ai.month_cost_brl|reais }}) passou do teto de {{ ai.budget|reais }} definido em IA.</p>{% endif %}
+    <h3>Custo por dia</h3>{{ spark(ai.cost_day, 'custo US$') }}
+    <div class="scroll"><table><thead><tr><th>Serviço</th><th class="n">Chamadas</th><th class="n">Tokens in</th><th class="n">em cache</th><th class="n">Tokens out</th><th class="n">Caracteres</th><th class="n">Segundos</th><th class="n">Erros</th><th class="n">Latência</th><th class="n">Custo US$</th></tr></thead><tbody>
+      {% for r in ai.by_kind %}<tr><td>{{ {'chat':'Respostas do agente','tts':'Voz (TTS)','stt':'Transcrição (STT)','context':'Contexto dos versículos','realtime':'Conversa ao vivo'}.get(r.kind, r.kind) }}</td>
+        <td class="n">{{ r.calls|num }}</td><td class="n">{{ r.input_tokens|num }}</td><td class="n">{{ r.cached_tokens|num }}</td><td class="n">{{ r.output_tokens|num }}</td><td class="n">{{ r.chars|num }}</td><td class="n">{{ r.seconds|num }}</td><td class="n">{{ r.errors|num }}</td><td class="n">{{ r.latency|num }} ms</td><td class="n">{{ '%.4f'|format(r.cost or 0) }}</td></tr>
+      {% else %}<tr><td colspan="10" class="muted">Nenhum uso de IA registrado neste período.</td></tr>{% endfor %}
+    </tbody></table></div>
+    <h3>Quem mais consome</h3>
+    <div class="scroll"><table><thead><tr><th>Pessoa</th><th>Plano</th><th class="n">Perguntas</th><th class="n">Tokens</th><th class="n">Custo</th></tr></thead><tbody>
+      {% for u in top_users %}<tr><td>{{ u.name }}<br><small class="muted">{{ u.email }}</small></td><td>{{ 'Pago' if u.paid else 'Grátis' }}</td><td class="n">{{ u.calls }}</td><td class="n">{{ u.tokens|num }}</td><td class="n">{{ u.cost_brl|reais_fino }}</td></tr>
+      {% else %}<tr><td colspan="5" class="muted">Sem consumo registrado.</td></tr>{% endfor %}
+    </tbody></table></div></article>
+
+  <div class="grid2">
+    <article class="card"><h2>Loja</h2>
+      <dl class="tiles">
+        {{ tile('Receita', shop.revenue_cents|brl, shop.orders ~ ' pedidos pagos') }}
+        {{ tile('Ticket médio', shop.aov_cents|brl) }}
+        {{ tile('Conversão do checkout', shop.conversion|pct, shop.created ~ ' pedidos iniciados') }}
+        {{ tile('Carrinhos em aberto', shop.abandoned, 'aguardando pagamento') }}
+        {{ tile('Frete cobrado', shop.shipping_cents|brl) }}
+        {{ tile('Descontos dados', shop.discounts_cents|brl) }}
+      </dl>
+      <h3>Receita por dia</h3>{{ spark(shop.revenue_day, 'receita') }}
+      <h3>Por estado</h3>
+      {% for r in shop.uf %}<p class="note">{{ r.uf }}: {{ r.n }} pedidos · {{ r.revenue|brl }}</p>{% else %}<p class="note">Sem pedidos pagos.</p>{% endfor %}
+      <p class="note"><a href="{{ url_for('crm.home') }}">Abrir CRM da loja</a></p></article>
+    <article class="card"><h2>Assinaturas</h2>
+      <dl class="tiles">
+        {{ tile('Faturamento bruto', subs.sales.gross_cents|brl, subs.sales.paid_count ~ ' cobranças') }}
+        {{ tile('Reembolsos', subs.sales.refund_cents|brl) }}
+        {{ tile('Ticket por assinante', subs.arpu_cents|brl, 'valor da última cobrança') }}
+      </dl>
+      <div class="scroll"><table><thead><tr><th>Mês</th><th class="n">Cobranças</th><th class="n">Receita</th></tr></thead><tbody>
+        {% for m in subs.monthly %}<tr><td>{{ m.month }}</td><td class="n">{{ m.n }}</td><td class="n">{{ m.cents|brl }}</td></tr>{% else %}<tr><td colspan="3" class="muted">Sem cobranças.</td></tr>{% endfor %}
+      </tbody></table></div>
+      <h3>Afiliados</h3>
+      <p class="note">{{ aff.affiliates }} ativos · {{ aff.clicks|num }} cliques · {{ aff.signups }} cadastros · comissões {{ aff.commissions_cents|brl }} (a pagar {{ aff.pending_cents|brl }}). <a href="{{ url_for('crm.campaigns') }}">Ver campanhas e ROI</a></p></article>
+  </div>
+
+  <article class="card"><h2>Páginas mais vistas</h2>
+    <div class="scroll"><table><thead><tr><th>Página</th><th class="n">Visualizações</th><th class="n">Visitantes</th></tr></thead><tbody>
+      {% for p in audience.pages %}<tr><td>{{ p.path }}</td><td class="n">{{ p.views|num }}</td><td class="n">{{ p.visitors|num }}</td></tr>{% else %}<tr><td colspan="3" class="muted">As visitas começam a aparecer aqui assim que o site recebe acessos.</td></tr>{% endfor %}
+    </tbody></table></div></article>
+</section>
+{% endblock %}

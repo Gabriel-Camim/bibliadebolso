@@ -208,7 +208,12 @@
 .turn-previous {left:0;transform-origin:right center;--turn-angle:180deg}
 .turning-sheet .page-facsimile {position:absolute;inset:0;display:flex;min-height:0;overflow:hidden;backface-visibility:hidden;background:#faf2de url(papel.png);box-shadow:3px 2px 9px #59442233}
 .turning-sheet .back {transform:rotateY(180deg)}
-@keyframes paper-turn {from {transform:rotateY(0deg)} 55% {filter:brightness(.86)} to {transform:rotateY(var(--turn-angle))}}
+/* Nada de filter na folha: ele desliga o preserve-3d e o navegador passa a mostrar
+   a frente espelhada no lugar do verso (texto invertido durante a virada).
+   O sombreamento do meio da virada fica numa camada própria de cada face. */
+@keyframes paper-turn {from {transform:rotateY(0deg)} to {transform:rotateY(var(--turn-angle))}}
+.turning-sheet .page-facsimile::after {content:"";position:absolute;inset:0;background:#2b1d0a;opacity:0;pointer-events:none;animation:paper-shade .62s ease-in-out both}
+@keyframes paper-shade {50% {opacity:.15}}
 @media(min-width:761px) and (max-height:850px) {
   .main-shell:has(.scripture) {margin-top:1.05rem}
   .scripture-toolbar {margin-bottom:.8rem}

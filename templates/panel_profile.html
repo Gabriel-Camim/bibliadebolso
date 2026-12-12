@@ -1,0 +1,50 @@
+{% extends "_panel.html" %}
+{% from "_avatar.html" import avatar %}
+{% block panel %}
+<header class="pn-head"><h1>Perfil</h1><p>É assim que você aparece para outras pessoas, quando escolher mostrar seu perfil.</p></header>
+
+<article class="pn-card">
+  <h2>Foto</h2>
+  <div class="pn-photo">
+    {{ avatar(profile, profile.display_name or g.user.name, 'xl') }}
+    <div>
+      <form method="post" action="{{ url_for('panel.avatar_upload') }}" enctype="multipart/form-data" class="pn-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="visually-concealed" for="photo">Escolher foto</label>
+        <input id="photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" required>
+        <button class="button primary small" type="submit">Enviar foto</button>
+      </form>
+      {% if profile.avatar_version %}
+      <form method="post" action="{{ url_for('panel.avatar_remove') }}" class="pn-inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="link-quiet" type="submit">Remover foto</button>
+      </form>{% endif %}
+      <p class="pn-small">JPG, PNG ou WebP até 4 MB. {% if pillow %}A foto é recortada em quadrado e os dados de localização da câmera são removidos.{% else %}Sem a biblioteca Pillow neste servidor, a foto precisa ter até 200 KB.{% endif %}</p>
+    </div>
+  </div>
+</article>
+
+<form method="post" class="pn-card pn-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Sobre você</h2>
+  <label>Nome de exibição<input name="display_name" maxlength="60" value="{{ profile.display_name }}" placeholder="{{ g.user.name }}" autocomplete="nickname"></label>
+  <label>Nome de usuário
+    <span class="pn-prefix"><b>@</b><input name="handle" maxlength="24" pattern="[a-z0-9_]{3,24}" value="{{ profile.handle or '' }}" autocapitalize="none" spellcheck="false" placeholder="maria_silva"></span>
+    <small>3 a 24 letras minúsculas, números ou _. Seu endereço será /u/seu_nome.</small></label>
+  <label>Sobre mim<textarea name="bio" maxlength="280" rows="3" placeholder="Uma frase sobre sua caminhada de fé.">{{ profile.bio }}</textarea><small>Até 280 caracteres.</small></label>
+  <div class="pn-two">
+    <label>Igreja ou comunidade<input name="church" maxlength="80" value="{{ profile.church }}"></label>
+    <label>Denominação<input name="denomination" maxlength="60" value="{{ profile.denomination }}" placeholder="opcional"></label>
+    <label>Cidade<input name="city" maxlength="60" value="{{ profile.city }}"></label>
+    <label>UF<input name="uf" maxlength="2" value="{{ profile.uf }}" pattern="[A-Za-z]{2}" placeholder="SP" style="text-transform:uppercase"></label>
+  </div>
+  <label>Versículo preferido<input name="favorite_verse" maxlength="120" value="{{ profile.favorite_verse }}" placeholder="Ex.: Salmo 23:1"></label>
+  <fieldset class="pn-choices"><legend>Quem pode ver seu perfil</legend>
+    {% for value, label, hint in visibilities %}
+    <label class="pn-radio"><input type="radio" name="visibility" value="{{ value }}"{% if profile.visibility == value %} checked{% endif %}><span><strong>{{ label }}</strong><small>{{ hint }}</small></span></label>
+    {% endfor %}
+  </fieldset>
+  <div class="pn-actions"><button class="button primary" type="submit">Salvar perfil</button>
+    {% if profile.handle and profile.visibility != 'private' %}<a class="button secondary" href="{{ url_for('panel.public_profile', handle=profile.handle) }}">Ver como os outros veem</a>{% endif %}</div>
+</form>
+{% endblock %}
