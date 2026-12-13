@@ -298,7 +298,7 @@ def quote(cep, box, declared_cents, settings):
     data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
     options = parse_quote(data, settings)
     if not options:
-        current_app.logger.warning("Melhor Envio sem opções para %s (caixa %s): %s", cep, box, "; ".join(refusals(data)) or "resposta vazia")
+        current_app.logger.warning("Melhor Envio sem opções para %s (caixa %s): %s", cep, box, "; ".join(refusals(data)) or "resposta vazia: " + json.dumps(data, ensure_ascii=False)[:500])
     if options:     # resposta vazia não fica guardada: corrigir a configuração vale na hora
         with _lock:
             if len(_cache) > 400:
@@ -310,7 +310,7 @@ def quote(cep, box, declared_cents, settings):
 def refusals(data):
     """Por que cada serviço ficou de fora: ['Correios PAC: dimensões abaixo do mínimo', ...]."""
     out = []
-    for item in data if isinstance(data, list) else []:
+    for item in _services(data):
         if isinstance(item, dict) and item.get("error"):
             company = ((item.get("company") or {}).get("name") or "").strip()
             out.append(f"{company} {item.get('name') or item.get('id')}".strip() + f": {str(item['error'])[:160]}")
@@ -329,7 +329,17 @@ def diagnose(cep, box, settings):
     return parse_quote(data, {}), refusals(data), (len(data) if isinstance(data, list) else 0), raw
 
 
+def _services(data):
+    """A lista de serviços, venha ela solta ou dentro de {"data": [...]}."""
+    if isinstance(data, dict):
+        for key in ("data", "services", "quotes"):
+            if isinstance(data.get(key), list):
+                return data[key]
+    return data if isinstance(data, list) else []
+
+
 def parse_quote(data, settings):
+    data = _services(data)
     allowed = {int(x) for x in re.findall(r"\d+", settings.get("me_services") or "")}
     try:
         extra = int(float(settings.get("me_extra_cents") or 0))
