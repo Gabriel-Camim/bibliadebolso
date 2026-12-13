@@ -284,7 +284,7 @@
         return task("Vire o cartão e diga como foi");
       }
     },
-    { pose:"listening", kicker:"Estudo guiado", title:"Pergunte à IA sobre a passagem", copy:"A IA lê o capítulo, consulta a Bíblia do site e responde mostrando as fontes. Você tem 5 perguntas grátis por mês. Escolha uma pergunta e envie.",
+    { pose:"listening", kicker:"Estudo guiado", title:"Pergunte à IA sobre a passagem", copy:"A IA lê o capítulo, consulta a Bíblia do site e responde mostrando as fontes. Todo mês você tem uma cota grátis de IA. Escolha uma pergunta e envie.",
       says:"Pode perguntar. Eu mostro de onde veio a resposta.", target:"#study-link, .verse-study, .main-nav a[href='/estudo']", spot:"O Estudo guiado começa aqui.",
       mount(demo, c) {
         demo.innerHTML = `<div class="d-chat"><div class="d-thread" aria-live="polite"></div>
@@ -353,7 +353,7 @@
         return task("Cumpra as 3 missões (<span data-count>0</span>/3)");
       }
     },
-    { pose:"welcome", kicker:"Pronto", title:"Agora é com você", copy:"Você já conhece o caminho. Leia seu versículo, abra a Bíblia, memorize, estude e volte amanhã. A leitura é sempre gratuita; a IA tem 5 perguntas grátis por mês, e há planos para quem quiser mais.",
+    { pose:"welcome", kicker:"Pronto", title:"Agora é com você", copy:"Você já conhece o caminho. Leia seu versículo, abra a Bíblia, memorize, estude e volte amanhã. A leitura é sempre gratuita; a IA tem uma cota grátis todo mês, e há planos para quem quiser mais.",
       says:"Boa leitura! Estarei aqui quando precisar.", target:"", spot:"",
       mount(demo, c) {
         const lit = [0, 1, 2, 3, 4, 5].filter(n => done.has(n)).length;

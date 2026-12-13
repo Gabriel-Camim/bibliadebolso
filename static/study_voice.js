@@ -8,22 +8,16 @@
   const status = document.querySelector("#study-status");
   const token = form.elements.csrf_token.value;
   const chatInput = form.elements.chat_id;
-  let mode = new URLSearchParams(location.search).get("voz") === "1";
+  let mode = false;                       // vira verdadeiro quando a pessoa fala a pergunta; digitar desliga
+
   let recorder = null, stream = null, chunks = [], audio = null, audioUrl = null, listening = false, speaking = false;
   let audioContext = null, silenceTimer = null;
 
-  const mic = Object.assign(document.createElement("button"), {type: "button", className: "chat-mic", title: "Falar com o guia"});
-  mic.setAttribute("aria-label", "Falar com o guia");
-  mic.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
-  box.insertBefore(mic, box.querySelector(".chat-send"));
-
-  const bar = document.createElement("div");
-  bar.className = "voice-bar";
-  bar.innerHTML = '<label><input type="checkbox" data-voice-mode> Conversa por voz <small>(o guia responde em áudio e escuta em seguida)</small></label><button type="button" class="voice-stop" hidden>Parar áudio</button>';
-  form.insertBefore(bar, box);
-  const toggle = bar.querySelector("[data-voice-mode]");
-  const stopButton = bar.querySelector(".voice-stop");
-  toggle.checked = mode;
+  const mic = form.querySelector("[data-dictate]");
+  if (!mic) return;
+  mic.hidden = false;
+  const stopButton = Object.assign(document.createElement("button"), {type: "button", className: "voice-stop", hidden: true, textContent: "Parar áudio"});
+  form.insertBefore(stopButton, box);
   syncVoiceField();
 
   function syncVoiceField() {
@@ -42,7 +36,8 @@
     return false;
   }
 
-  toggle.addEventListener("change", () => { mode = toggle.checked; syncVoiceField(); if (!mode) { stopAudio(); stopListening(true); } });
+  // Digitar volta ao modo texto: o guia deixa de ouvir e de responder em voz sozinho.
+  question.addEventListener("input", () => { if (mode && !listening) { mode = false; syncVoiceField(); } });
 
   function stopAudio() {
     if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
@@ -57,7 +52,7 @@
     if (stream) stream.getTracks().forEach(t => t.stop());
     if (audioContext) { audioContext.close().catch(() => {}); audioContext = null; }
     stream = null; recorder = null; listening = false;
-    mic.classList.remove("is-listening");
+    mic.classList.remove("is-listening"); mic.style.removeProperty("--lvl");
     mic.setAttribute("aria-pressed", "false");
   }
   function stopListening(discard = false) {
@@ -85,7 +80,7 @@
     listening = true;
     mic.classList.add("is-listening");
     mic.setAttribute("aria-pressed", "true");
-    say("Ouvindo… toque no microfone para enviar.");
+    say("Ouvindo… fale a sua pergunta. Toque no microfone para enviar.");
     // Detecta o fim da fala: silêncio de 1,6 s depois de a pessoa ter falado.
     try {
       audioContext = new (window.AudioContext || window.webkitAudioContext)();
@@ -99,6 +94,7 @@
         analyser.getByteTimeDomainData(data);
         let peak = 0; for (const v of data) peak = Math.max(peak, Math.abs(v - 128));
         const now = performance.now();
+        mic.style.setProperty("--lvl", Math.min(1, peak / 70).toFixed(2));
         if (peak > 14) { spoke = true; quietSince = now; }
         if ((spoke && now - quietSince > 1600) || now - started > 60000) { stopListening(); return; }
         requestAnimationFrame(tick);
@@ -115,6 +111,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok) { fail(result.message || "Não foi possível transcrever agora."); say(""); return; }
       if (!result.text) { say("Não entendi. Tente de novo."); return; }
+      mode = true; syncVoiceField();
       question.value = result.text;
       question.dispatchEvent(new Event("input", {bubbles: true}));
       say("");
@@ -158,10 +155,10 @@
     const replies = document.querySelectorAll(".assistant-reply");
     const last = replies[replies.length - 1];
     if (!last || last.querySelector(".reply-listen")) return;
-    const button = Object.assign(document.createElement("button"), {type: "button", className: "reply-listen", textContent: "Ouvir resposta"});
+    const button = Object.assign(document.createElement("button"), {type: "button", className: "reply-listen"});
+    button.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4m4-7v10m4-13v16m4-12v8m4-5v2"/></svg> Ouvir resposta';
     button.addEventListener("click", () => speak(chatId));
-    last.append(button);
+    const tools = Object.assign(document.createElement("div"), {className: "reply-tools"});
+    tools.append(button); last.append(tools);
   }
-  // Ao abrir pelo botão “Conversar”, o guia fica pronto para ouvir.
-  if (mode) say("Conversa por voz ativada. Toque no microfone e faça sua pergunta.");
 })();

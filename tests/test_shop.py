@@ -183,6 +183,22 @@ class ShopTest(TestCase):
             self.assertIn('aria-label="Loja"', html)                          # submenu: Pedidos, Catálogo, Frete e regras, Avaliações
             self.assertIn("/ademir/loja/configuracao", html)
 
+    def test_owner_adds_a_video_next_to_the_photos(self):
+        form = dict(name="Bíblia NFC · Chaveiro", price="49,90", compare="", stock="50", active="on", nfc="on", kind="varejo",
+                    video_url="https://www.youtube.com/watch?v=dQw4w9WgXcQ")
+        self.assertIn(self.post(self.owner, "/ademir/loja/produtos/1", **form).status_code, (302, 303))
+        images = self.query("SELECT images FROM shop_products WHERE id=1")[0][0]
+        self.assertIn("video:yt:dQw4w9WgXcQ", images)
+        page = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        self.assertIn('data-kind="youtube"', page)
+        self.assertIn("youtube-nocookie.com/embed/dQw4w9WgXcQ", page)
+        self.assertNotIn("<iframe", page)                                   # só carrega depois do toque
+        admin = self.owner.get("/ademir/loja/produtos/1").get_data(as_text=True)
+        self.assertIn("YouTube", admin)
+        form["video_url"] = "https://exemplo.com/pagina"
+        self.post(self.owner, "/ademir/loja/produtos/1", **form)
+        self.assertEqual(self.query("SELECT images FROM shop_products WHERE id=1")[0][0], images)    # link inválido não entra
+
     def test_nfc_tap_counts_and_awards_xp(self):
         self.add(self.partner, 1)
         self.checkout(self.partner, method="pix")

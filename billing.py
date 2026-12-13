@@ -843,6 +843,11 @@ def _process_event(db, event, prepared):
     order_id = None
     # Pedidos da loja (Bíblia NFC) usam a mesma conta Stripe, mas outra tabela.
     if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
+            and (obj.get("metadata") or {}).get("donation"):
+        import donations
+        donations.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)
+        return
+    if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
             and (obj.get("metadata") or {}).get("shop_order"):
         import shop
         shop.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)

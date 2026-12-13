@@ -107,7 +107,7 @@ class RealtimeTest(TestCase):
 
     def test_chat_page_shows_card_and_admin_saves_settings(self):
         page = self.owner.get("/estudar/1").get_data(as_text=True)
-        self.assertIn("data-live", page)
+        self.assertIn("data-call", page)
         self.assertIn("realtime.js", page)
         form = dict(csrf_token="tok", section="realtime", realtime_enabled="1", realtime_model="gpt-realtime-2.1-mini", realtime_voice="cedar",
                     realtime_minutes_paid="30", realtime_minutes_free="3", realtime_max_session_min="5")
@@ -122,7 +122,7 @@ class RealtimeTest(TestCase):
         self.assertIn("Conversa ao vivo (Realtime)", self.owner.get("/ademir/ia").get_data(as_text=True))
         with self.app.app_context():
             telemetry.save_setting(get_db(), "realtime_enabled", 0)
-        self.assertNotIn("data-live", self.owner.get("/estudar/1").get_data(as_text=True))
+        self.assertNotIn("data-call", self.owner.get("/estudar/1").get_data(as_text=True))
 
     def test_elevenlabs_provider_returns_signed_url_and_overrides_never_the_api_key(self):
         form = dict(csrf_token="tok", section="realtime", realtime_enabled="1", realtime_model="gpt-realtime-2.1", realtime_voice="marin",

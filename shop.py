@@ -255,14 +255,54 @@ def _live():
 
 # ───────────────────────── Preço e frete ─────────────────────────
 
-def product_images(product):
+def video_ref(url):
+    """Valida o link de vídeo informado pelo dono e devolve a referência guardada em `images`.
+    Aceita YouTube e Vimeo (tocam dentro da página, só depois do toque) ou um arquivo .mp4/.webm em https."""
+    from urllib.parse import parse_qs, urlparse
+    text = (url or "").strip()
+    if not text:
+        raise ValueError("Cole o link do vídeo.")
+    if not re.match(r"^https?://", text, re.I):
+        text = "https://" + text
+    parts = urlparse(text)
+    host = (parts.hostname or "").lower().removeprefix("www.").removeprefix("m.")
+    if host in ("youtube.com", "youtube-nocookie.com", "youtu.be"):
+        segments = [x for x in parts.path.split("/") if x]
+        code = (segments[0] if host == "youtu.be" and segments else
+                parse_qs(parts.query).get("v", [""])[0] or (segments[1] if len(segments) > 1 and segments[0] in ("shorts", "embed", "live", "v") else ""))
+        if re.fullmatch(r"[\w-]{11}", code or ""):
+            return "video:yt:" + code
+        raise ValueError("Não encontrei o código do vídeo nesse link do YouTube.")
+    if host in ("vimeo.com", "player.vimeo.com"):
+        found = re.search(r"/(\d{6,12})(?:$|[/?])", parts.path + "/")
+        if found:
+            return "video:vi:" + found.group(1)
+        raise ValueError("Não encontrei o código do vídeo nesse link do Vimeo.")
+    if parts.scheme == "https" and re.search(r"\.(mp4|webm|m4v|mov)$", parts.path, re.I) and len(text) <= 400:
+        return "video:url:" + text
+    raise ValueError("Use um link do YouTube, do Vimeo ou de um arquivo .mp4/.webm em https.")
+
+
+def product_media(product):
+    """Fotos e vídeos do anúncio, na ordem do dono: [{i, kind, src, label}]. kind: image, youtube, vimeo ou file."""
     out = []
-    for ref in json.loads(product["images"] or "[]"):
+    for i, ref in enumerate(json.loads(product["images"] or "[]")):
         if ref.startswith("static:"):
-            out.append(url_for("static", filename=ref[7:]))
+            out.append({"i": i, "kind": "image", "src": url_for("static", filename=ref[7:])})
         elif ref.startswith("media:"):
-            out.append(url_for("shop.media", media_id=int(ref[6:])))
+            out.append({"i": i, "kind": "image", "src": url_for("shop.media", media_id=int(ref[6:]))})
+        elif ref.startswith("video:yt:"):
+            out.append({"i": i, "kind": "youtube", "src": f"https://www.youtube-nocookie.com/embed/{ref[9:]}?autoplay=1&rel=0&playsinline=1&modestbranding=1"})
+        elif ref.startswith("video:vi:"):
+            out.append({"i": i, "kind": "vimeo", "src": f"https://player.vimeo.com/video/{ref[9:]}?autoplay=1&dnt=1"})
+        elif ref.startswith("video:url:"):
+            out.append({"i": i, "kind": "file", "src": ref[10:]})
     return out
+
+
+def product_images(product):
+    """Só as fotos (listas, carrinho e vitrine usam a primeira)."""
+    return [m["src"] for m in product_media(product) if m["kind"] == "image"]
 
 
 def shipping_for(uf, subtotal_after, delivery="envio"):
@@ -468,7 +508,7 @@ def _product_page(db, item, review_rows, social_count):
     table = _qty_table(db, item) if item["stock"] > 0 else []
     in_cart = _cart().get(slug, 0)
     return render_template(
-        "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, table=table,
+        "shop_product.html", p=item, images=product_images(item) or [url_for("static", filename="shop/capa-frente.svg")], media=product_media(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, table=table,
         sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
         handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active(), in_cart=in_cart,
@@ -1821,6 +1861,13 @@ def admin_product(product_id):
                 media_id = db.execute("INSERT INTO shop_media(mime,data,created) VALUES(?,?,?)",
                                       (mime, base64.b64encode(data).decode(), _now())).lastrowid
             images.append(f"media:{media_id}")
+        video = (form.get("video_url") or "").strip()
+        if video:
+            try:
+                images.append(video_ref(video))
+            except ValueError as error:
+                flash(str(error))
+                return redirect(url_for("shop.admin_product", product_id=product_id), code=303)
         remove = form.get("remove_image", type=int)
         if remove is not None and 0 <= remove < len(images):
             images.pop(remove)
@@ -1838,7 +1885,7 @@ def admin_product(product_id):
                           weight_g=?,ship_mode=?,ship_flat_cents=?,lead_days=? WHERE id=?""", (*fields[:7], json.dumps(images), *fields[7:], product_id))
         flash("Produto salvo.", "toast")
         return redirect(url_for("shop.admin_product", product_id=product_id), code=303)
-    return render_template("admin_shop_product.html", p=row, images=product_images(row), tiers_text=_tiers_text(row["tiers"]),
+    return render_template("admin_shop_product.html", p=row, images=product_media(row), tiers_text=_tiers_text(row["tiers"]),
                            bases=db.execute("SELECT slug,name FROM shop_products WHERE kind='varejo' AND id!=?", (product_id,)).fetchall(),
                            is_new=False, money=_money)
 

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Sobre nós · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='donate.css') }}">{% endblock %}
+{% block content %}
+<article class="about">
+  <header class="about-hero">
+    <p class="eyebrow">{{ icon('book',16) }} SOBRE NÓS</p>
+    <h1>A Palavra por perto, todos os dias.</h1>
+    <p class="lead">O bibliadebolso nasceu de uma ideia simples: a Bíblia não precisa ficar na estante. Ela pode caber no bolso, no chaveiro, no celular e na rotina de quem quer ler com calma, entender melhor e voltar amanhã.</p>
+  </header>
+
+  <section aria-labelledby="what">
+    <h2 id="what">O que você encontra aqui</h2>
+    <div class="about-grid">
+      <div class="about-card">{{ icon('book',24) }}<h3>Leitura gratuita</h3><p>A Bíblia inteira para ler, buscar, favoritar e anotar. Sem pagar para ler.</p></div>
+      <div class="about-card">{{ icon('nfc',24) }}<h3>Versículo no chaveiro</h3><p>A Bíblia NFC: encoste o celular e o versículo do dia abre na hora, sem aplicativo.</p></div>
+      <div class="about-card">{{ icon('spark',24) }}<h3>Estudo guiado</h3><p>Um guia de IA que lê a passagem com você e mostra de onde vem cada resposta, para você conferir.</p></div>
+      <div class="about-card">{{ icon('flame',24) }}<h3>Hábito de verdade</h3><p>Planos de leitura, memorização, orações e uma jornada que valoriza voltar um pouquinho a cada dia.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how">Como pensamos</h2>
+    <ul class="about-list">
+      <li><strong>A leitura é de graça.</strong> O que for pago existe para sustentar o projeto, nunca para trancar a Palavra.</li>
+      <li><strong>A IA ajuda, não decide por você.</strong> Ela pode errar. Por isso mostra as passagens que consultou e convida você a conferir. Para orientação pastoral, converse com alguém da sua comunidade.</li>
+      <li><strong>Calma antes de pressa.</strong> Sem alarmes, sem culpa e sem placar contra os outros. A ideia é você voltar porque faz bem.</li>
+      <li><strong>Respeito aos seus dados.</strong> O que fica guardado e por quê está explicado, em português simples, na <a href="/privacidade">Política de privacidade</a>.</li>
+    </ul>
+  </section>
+
+  <section class="about-next" aria-labelledby="next">
+    <h2 id="next">O que vem a seguir: o aplicativo</h2>
+    <p>Hoje o bibliadebolso é um site. Queremos levá-lo também para um aplicativo no seu celular, mais perto de você. Isso custa tempo, testes e as taxas das lojas de aplicativos, e é para isso que existe a página de <a href="{{ url_for('donations.donate') }}">doações</a>. Doar é totalmente opcional; a leitura continua gratuita para todo mundo.</p>
+    <p><a class="button primary" href="{{ url_for('donations.donate') }}">{{ icon('heart',17) }} Conheça o projeto do aplicativo</a></p>
+  </section>
+
+  <section aria-labelledby="talk">
+    <h2 id="talk">Fale com a gente</h2>
+    {% set channel = config.get('PRIVACY_CONTACT', '')|trim %}
+    <p>Sugestão, dúvida, erro encontrado ou só vontade de contar como a Bíblia de Bolso fez parte do seu dia:
+      {% if '@' in channel and ':' not in channel and '/' not in channel %}<a href="mailto:{{ channel }}">{{ channel }}</a>{% elif channel.startswith('https://') %}<a href="{{ channel }}">abra nosso canal de atendimento</a>{% else %}use o canal de atendimento indicado na <a href="/privacidade">Política de privacidade</a>{% endif %}. Lemos tudo.</p>
+  </section>
+</article>
+{% endblock %}

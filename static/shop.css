@@ -185,3 +185,14 @@
 .shop-trust.compact {margin:.9rem 0 0;font-size:.86rem;gap:.35rem}
 .pay-one {cursor:default;grid-template-columns:1fr auto}
 .cart-summary .shop-cta {width:100%;text-align:center;margin-top:.8rem}
+
+/* Vídeo junto das fotos */
+.shop-stage{position:relative;overflow:hidden}
+.stage-video{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:#111;z-index:2}
+.stage-video[hidden]{display:none}
+.stage-video iframe,.stage-video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.thumb-play{display:grid;place-items:center;align-content:center;gap:.1rem;width:64px;min-width:64px;height:76px;border-radius:8px;border:1px solid var(--line);background:linear-gradient(160deg,#2e4333,#16211a);color:#f6e8c0;font-size:1.2rem}
+.thumb-play small{font-size:.62rem;letter-spacing:.04em;opacity:.85}
+.thumb-play.on{outline:2px solid var(--gold)}
+.thumb-video{display:grid;place-items:center;width:80px;height:96px;border-radius:8px;background:linear-gradient(160deg,#2e4333,#16211a);color:#f6e8c0;font-size:1.4rem;text-align:center}
+.thumb-video small{display:block;font-size:.65rem}

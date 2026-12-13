@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Doações · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='donate.css') }}">{% endblock %}
+{% block content %}
+<article class="about donate">
+  <header class="about-hero">
+    <p class="eyebrow">{{ icon('heart',16) }} DOAÇÕES</p>
+    <h1>Ajude o bibliadebolso a virar aplicativo</h1>
+    <p class="lead">Hoje o bibliadebolso é um site. Queremos lançar também um aplicativo, para levar a Bíblia, o versículo do dia e o estudo guiado ainda mais perto de você. Se esse sonho faz sentido para você, o seu apoio ajuda a chegar lá.</p>
+  </header>
+
+  <section class="donate-know" aria-labelledby="know">
+    <h2 id="know">Antes de doar, o que você precisa saber</h2>
+    <ul>
+      <li><strong>É voluntário.</strong> Ninguém precisa doar para ler ou usar o site. A leitura da Bíblia continua gratuita.</li>
+      <li><strong>Não é uma compra.</strong> A doação não dá produto, desconto, plano ou qualquer vantagem na sua conta.</li>
+      <li><strong>Sem nota fiscal ou recibo para imposto.</strong> O bibliadebolso não emite recibo para dedução do imposto de renda.</li>
+      <li><strong>Não prometemos uma data</strong> de lançamento. Avisamos aqui, nas atualizações, como o trabalho está andando.</li>
+      <li><strong>Doou por engano?</strong> Escreva para a gente e resolvemos.</li>
+    </ul>
+  </section>
+
+  {% if cfg.show_progress %}
+  <section class="donate-progress" aria-label="Andamento da arrecadação">
+    <p><strong>{{ money(total) }}</strong> de {{ money(cfg.goal) }} para o aplicativo</p>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span style="width:{{ pct }}%"></span></div>
+    <small>{% if count %}{{ count }} apoio{{ '' if count == 1 else 's' }} até agora. Obrigado.{% else %}Ainda não recebemos apoios. Se quiser, seja o primeiro.{% endif %}</small>
+  </section>
+  {% endif %}
+
+  <section class="donate-box" aria-labelledby="give">
+    <h2 id="give">Quanto você quer apoiar?</h2>
+    {% if ready %}
+    <form method="post" action="{{ url_for('donations.donate_start') }}" data-donate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="amounts"><legend class="visually-hidden">Valor do apoio</legend>
+        {% for cents in presets %}<label class="amount"><input type="radio" name="amount" value="{{ cents }}"{{ ' checked' if loop.index == 2 }}><span>{{ money(cents) }}</span></label>{% endfor %}
+        <label class="amount"><input type="radio" name="amount" value="outro"><span>Outro valor</span></label>
+      </fieldset>
+      <label class="custom" data-custom hidden>Valor (de {{ money(min_cents) }} a {{ money(max_cents) }})
+        <input name="custom" inputmode="decimal" placeholder="R$ 0,00" autocomplete="off"></label>
+      <label class="who">Como podemos te chamar? <small>(opcional; não aparece para ninguém)</small>
+        <input name="name" maxlength="60" autocomplete="given-name" value="{{ (user.name or '').split(' ')[0] if user else '' }}"></label>
+      <button class="button primary donate-go" type="submit">{{ icon('heart',18) }} <span data-donate-label>Apoiar</span></button>
+      <p class="shop-fine">Você vai para a página de pagamento segura da Stripe. As formas de pagamento disponíveis aparecem lá. Não guardamos dados de cartão.</p>
+    </form>
+    {% else %}
+    <p class="soon"><strong>As doações ainda não estão abertas.</strong> Estamos preparando tudo com cuidado. Obrigado pela vontade de ajudar; volte em breve.</p>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="where">
+    <h2 id="where">Para onde vai o apoio</h2>
+    <p>Só para o aplicativo e para manter o projeto funcionando:</p>
+    <ul class="about-list">
+      <li>taxas e contas nas lojas de aplicativos (Apple e Google);</li>
+      <li>desenvolvimento, design e testes em aparelhos de verdade;</li>
+      <li>servidores e voz/IA do aplicativo;</li>
+      <li>atendimento e correções depois do lançamento.</li>
+    </ul>
+  </section>
+
+  {% if cfg.updates %}
+  <section class="donate-updates" aria-labelledby="upd">
+    <h2 id="upd">Atualizações</h2>
+    {% for para in cfg.updates.split('\n\n') %}<p>{{ para }}</p>{% endfor %}
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <details><summary>Preciso criar conta para doar?</summary><p>Não. Você só informa o valor e paga na Stripe.</p></details>
+    <details><summary>Vocês veem os dados do meu cartão?</summary><p>Não. O pagamento acontece dentro da Stripe. Nós só recebemos a confirmação, o valor e o e-mail que você informar lá.</p></details>
+    <details><summary>O que acontece com o meu nome?</summary><p>Nada: o nome é opcional, serve só para agradecer a você, e não é publicado.</p></details>
+    <details><summary>Quero ajudar de outro jeito.</summary><p>Contar para um amigo, compartilhar um versículo e mandar sugestões já ajudam muito. Escreva pelo canal em <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p></details>
+  </section>
+</article>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='donate.js') }}"></script>{% endblock %}

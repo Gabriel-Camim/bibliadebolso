@@ -4,10 +4,21 @@
   const brl = c => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const token = () => (($('input[name=csrf_token]') || {}).value) || '';
 
-  // ───────── Galeria
+  // ───────── Galeria (fotos e vídeos). O vídeo só carrega depois do toque.
+  const stageImg = $('#stage-img'), stageVideo = $('#stage-video');
+  const clearVideo = () => { if (stageVideo) { stageVideo.replaceChildren(); stageVideo.hidden = true; } if (stageImg) stageImg.hidden = false; };
   $$('.thumb').forEach(b => b.addEventListener('click', () => {
-    $('#stage-img').src = b.dataset.src;
     $$('.thumb').forEach(x => x.classList.toggle('on', x === b));
+    const kind = b.dataset.kind || 'image';
+    if (kind === 'image') { clearVideo(); stageImg.src = b.dataset.src; return; }
+    stageVideo.replaceChildren();
+    let el;
+    if (kind === 'file') { el = document.createElement('video'); el.src = b.dataset.src; el.controls = true; el.autoplay = true; el.playsInline = true; el.preload = 'metadata'; }
+    else {
+      el = document.createElement('iframe'); el.src = b.dataset.src; el.title = 'Vídeo do produto'; el.loading = 'lazy';
+      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; el.allowFullscreen = true; el.referrerPolicy = 'strict-origin-when-cross-origin';
+    }
+    stageVideo.append(el); stageVideo.hidden = false; stageImg.hidden = true;
   }));
 
   // ───────── Prazos em dias úteis → datas

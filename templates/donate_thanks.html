@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Obrigado · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='donate.css') }}">{% endblock %}
+{% block content %}
+<article class="about donate thanks">
+  <header class="about-hero">
+    <p class="eyebrow">{{ icon('heart',16) }} OBRIGADO</p>
+    {% if paid %}
+    <h1>Recebemos o seu apoio.</h1>
+    <p class="lead">Obrigado por acreditar nisso com a gente. Seu apoio de {{ money(cents) }} vai direto para o aplicativo. Vamos contar como o trabalho está andando na página de doações.</p>
+    {% else %}
+    <h1>Estamos confirmando o seu pagamento.</h1>
+    <p class="lead">Se você concluiu o pagamento, a confirmação chega em instantes. Pode fechar esta página, não precisa fazer nada.</p>
+    {% endif %}
+    <p><a class="button secondary" href="{{ url_for('reader') }}">Voltar a ler</a> <a class="button secondary" href="{{ url_for('donations.donate') }}">Ver as atualizações</a></p>
+  </header>
+</article>
+{% endblock %}

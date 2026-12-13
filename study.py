@@ -168,6 +168,24 @@ def _free_remaining(db, owner, now):
     return max(0, int(telemetry.conf("free_prompts")) - row[0])
 
 
+# A cota grátis é mostrada como uma barra de percentagem (como uma cota de tokens), sem dizer quantas perguntas são.
+# Cada resposta gasta uma fatia de tamanho diferente; ao esgotar, a barra chega a zero.
+_SLICES = (27, 22, 19, 17, 15)
+
+
+def free_pct(remaining, limit):
+    """Percentagem da cota gratuita que ainda resta (100 = cheia, 0 = esgotada)."""
+    if remaining is None or limit <= 0:
+        return None
+    remaining, used = max(0, min(int(remaining), limit)), limit - max(0, min(int(remaining), limit))
+    if remaining == 0:
+        return 0
+    if used == 0:
+        return 100
+    weights = [_SLICES[i % len(_SLICES)] for i in range(limit)]
+    return max(1, round(100 - 100 * sum(weights[:used]) / sum(weights)))
+
+
 def _consented(db):
     """O aceite do site ou o simples pagamento não autorizam o envio das mensagens."""
     return db.execute("SELECT 1 FROM study_consents WHERE user_id=? AND version=?",
@@ -235,6 +253,7 @@ def _compose(verse, chat=None, draft=None, error=None, status=200, *, quota_bloc
         # O formulário continua disponível com saldo zero. A assinatura pode
         # ter mudado em outra aba e a virada do mês também libera novos envios.
         active=not g.user["disabled"], remaining=remaining, free_limit=int(telemetry.conf("free_prompts")),
+        free_pct=free_pct(remaining, int(telemetry.conf("free_prompts"))),
         # Abrir um novo estudo sem saldo equivale a pedir para conversar.
         # Reabrir uma conversa salva preserva a leitura da quinta resposta.
         quota_blocked=quota_blocked or (request.endpoint == "study.start" and remaining == 0),
@@ -399,7 +418,7 @@ def _finish_event(chat_id, answer, sources, remaining):
               for source in sources]
     return {"type": "done", "chat_id": chat_id, "url": url_for("study.chat", chat_id=chat_id),
             "answer": answer, "sources": linked, "next_token": secrets.token_hex(16),
-            "free_remaining": remaining}
+            "free_remaining": remaining, "free_pct": free_pct(remaining, int(telemetry.conf("free_prompts")))}
 
 
 def _store_turn(db, turn, answer, sources, history):
@@ -632,9 +651,9 @@ def send():
             if not reserved.rowcount:
                 db.rollback()  # Inclui qualquer chat vazio criado por esta tentativa.
                 offer = url_for("billing.offer", verse_id=verse_id)
-                message = "As cinco perguntas grátis deste mês já foram usadas ou estão em andamento."
+                message = "Sua cota gratuita deste mês acabou (ou está em uso nesta conta). Ela renova no dia 1º."
                 if streaming:
-                    return jsonify(code="monthly_quota", message=message, url=offer, free_remaining=0), 429
+                    return jsonify(code="monthly_quota", message=message, url=offer, free_remaining=0, free_pct=0), 429
                 # Sem JavaScript, a própria página mostra a oferta por cima
                 # da conversa. A pergunta recusada continua no campo de texto.
                 return _compose(verse, existing, question, status=429, quota_blocked=True)

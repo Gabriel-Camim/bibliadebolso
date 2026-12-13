@@ -209,3 +209,51 @@
 .study-wallet .wallet-bar {display:block;height:.28rem;border-radius:99px;background:var(--surface-3);overflow:hidden}
 .study-wallet .wallet-bar b {display:block;height:100%;background:var(--gold);border-radius:99px}
 .study-wallet.is-empty .wallet-bar b {background:var(--danger)}
+
+/* ───────── Chat redesenhado (mobile primeiro) ───────── */
+.bar-bible { margin-left:auto; padding:.5rem .6rem; border-radius:999px; }
+.bar-bible:hover { background:#f1edde; text-decoration:none; }
+.bar-call { display:inline-flex; align-items:center; gap:.42rem; flex:none; margin-left:.15rem; padding:.52rem 1rem; border:0; border-radius:999px;
+  background:#34503a; color:#f8ebc7; font-size:.86rem; font-weight:680; box-shadow:0 2px 0 #243728; transition:transform .15s, background .15s; }
+.bar-call:hover { background:#2a4130; transform:translateY(-1px); }
+.bar-call:active { transform:translateY(1px); box-shadow:none; }
+
+.compose-dock { padding:.55rem 0 .5rem; border-top:1px solid #e9e3d3; background:linear-gradient(#fcfaf4,#faf7ee); }
+.study-allowance.quota-line { display:flex; align-items:center; flex-wrap:nowrap; gap:.65rem; margin-bottom:.5rem; font-size:.74rem; color:#6b6a57; }
+.quota-line[hidden] { display:none; }
+.quota-line .q-label { flex:none; white-space:nowrap; }
+.quota-line .q-bar { flex:1 1 auto; min-width:2.5rem; max-width:9rem; height:.32rem; border-radius:99px; background:#e7e1d0; overflow:hidden; }
+.quota-line .q-bar b { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#c1a15a,#6f8d5c); transition:width .6s cubic-bezier(.2,.8,.2,1); }
+.quota-line[data-low] .q-bar b, .quota-line.is-empty .q-bar b { background:#c4793a; }
+.quota-line strong { font-variant-numeric:tabular-nums; color:#4a432c; font-weight:680; }
+.quota-line .q-sub { margin-left:auto; flex:none; padding:.22rem .7rem; border:1px solid #cdb98a; border-radius:999px; background:#faf1d9; color:#5b431c; font-weight:680; text-decoration:none; }
+.quota-line .q-sub:hover { background:#f5e6bd; }
+.quota-line .q-sub[hidden] { display:none; }
+.chat-composer .compose-box { align-items:flex-end; gap:.3rem; padding:.32rem .35rem .32rem .35rem; border-radius:1.7rem; background:#fffdf8; border-color:#cdc7b0; box-shadow:0 3px 14px #3a32200f; }
+.compose-box textarea { padding:.55rem .35rem; min-height:2.4rem; max-height:7.5rem; font-size:1rem; line-height:1.4; }
+.compose-box .chat-send { width:2.55rem; height:2.55rem; }
+.chat-mic { flex:none; width:2.55rem; height:2.55rem; display:grid; place-items:center; border-radius:50%; border:0; background:#eef0e2; color:#3d4f3a; position:relative; transition:background .15s; }
+.chat-mic[hidden] { display:none; }
+.chat-mic:hover { background:#e2e8d2; }
+.chat-mic.is-listening { background:#b3402a; color:#fff; animation:none; box-shadow:0 0 0 calc(4px + var(--lvl,0) * 14px) rgba(179,64,42,.22); transition:box-shadow .08s; }
+.voice-stop { display:flex; margin:0 auto .5rem; align-items:center; gap:.4rem; border:1px solid #cdb98a; border-radius:999px; background:#faf1d9; color:#5b431c; padding:.35rem .9rem; font-size:.8rem; font-weight:650; }
+.voice-stop[hidden] { display:none; }
+.reply-tools { display:flex; gap:.4rem; margin-top:.7rem; }
+.reply-listen { display:inline-flex; align-items:center; gap:.4rem; margin:0; padding:.32rem .8rem; border:1px solid #d9d1bb; border-radius:999px; background:#fbf8ef; color:#4a5740; font-size:.78rem; font-weight:650; }
+.reply-listen:hover { background:#f1eedd; }
+.guide-disclosure { margin-top:.3rem; }
+.chat-consent { padding:.6rem .75rem; border:1px solid #e0d6b9; border-radius:12px; background:#fbf6e6; }
+@media (max-width:560px) {
+  .bar-bible span { display:none; }
+  .bar-call { padding:.5rem .85rem; }
+  .quota-line .q-label { font-size:.72rem; }
+  .chat-composer .compose-box { border-radius:1.6rem; }
+  .chat-name > span { display:none; }
+  .chat-bar { padding:.5rem .8rem; }
+  .guide-disclosure { font-size:.66rem; }
+}
+:root[data-theme="night"] .compose-dock { background:#1b170c; border-top-color:#332d1d; }
+:root[data-theme="night"] .compose-box { background:#241f12; border-color:#3d3521; }
+:root[data-theme="night"] .chat-mic { background:#2d2918; color:#dfe6cf; }
+:root[data-theme="night"] .quota-line { color:#b4b3a0; } :root[data-theme="night"] .quota-line strong { color:#e8dfc3; } :root[data-theme="night"] .quota-line .q-bar { background:#332d1d; }
+:root[data-theme="night"] .bar-bible:hover { background:#2a2515; }

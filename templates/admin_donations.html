@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Doações · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="ap">{{ nav('donations') }}</div>
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Doações</h1>
+    <p>Apoio voluntário para o aplicativo. A página pública só abre quando você liga aqui. Revise os textos de <a href="{{ url_for('donations.donate') }}">/doacoes</a> antes de ligar.</p></div></div>
+  <div class="card"><p><strong>{{ money(total) }}</strong> recebidos em {{ count }} doaç{{ 'ão' if count == 1 else 'ões' }} pagas (modo atual da Stripe).</p></div>
+  <form method="post" class="admin-form card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="check"><input type="checkbox" name="enabled" {{ 'checked' if cfg.enabled }}> Doações abertas ao público</label>
+    <label>Meta de arrecadação (R$, opcional)<input name="goal" value="{{ '%.2f'|format(cfg.goal/100) if cfg.goal else '' }}" inputmode="decimal" placeholder="0,00"></label>
+    <label class="check"><input type="checkbox" name="show_progress" {{ 'checked' if cfg.show_progress }}> Mostrar a barra de andamento na página (só se houver meta)</label>
+    <label>Atualizações para os apoiadores (separe os parágrafos com uma linha em branco)<textarea name="updates" rows="6" maxlength="2000">{{ cfg.updates }}</textarea></label>
+    <button class="button primary" type="submit">Salvar</button>
+  </form>
+  <h2>Últimas doações</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Data</th><th>Valor</th><th>Nome</th><th>E-mail</th><th>Situação</th></tr></thead><tbody>
+    {% for r in rows %}<tr><td>{{ r.created|dia }}</td><td>{{ money(r.amount_cents) }}</td><td>{{ r.name }}</td><td>{{ r.email }}</td><td>{{ 'Paga' if r.status == 'paid' else 'Aguardando pagamento' }}</td></tr>
+    {% else %}<tr><td colspan="5">Nenhuma ainda.</td></tr>{% endfor %}</tbody></table></div>
+</section>{% endblock %}

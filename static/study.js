@@ -136,12 +136,17 @@
 
   // O servidor calcula o saldo entre todos os chats da conta. Não subtraímos
   // nada no navegador ao clicar, pois uma resposta interrompida libera a vaga.
-  function updateAllowance(remaining) {
+  function updateAllowance(remaining, pct) {
     if (!allowance || remaining === undefined) return;
     allowance.hidden = remaining === null;
-    if (Number.isInteger(remaining)) {
-      allowance.querySelector("[data-remaining]").textContent = String(remaining);
-      allowance.querySelector("[data-renewal]").hidden = remaining !== 0;
+    if (typeof pct === "number") {
+      const fill = allowance.querySelector("[data-q-fill]"), text = allowance.querySelector("[data-q-pct]");
+      const label = allowance.querySelector("[data-q-label]"), sub = allowance.querySelector("[data-q-sub]");
+      if (fill) fill.style.width = pct + "%";
+      if (text) text.textContent = pct + "%";
+      if (label) label.textContent = pct === 0 ? "Cota gratuita do mês esgotada · renova dia 1º" : "Cota gratuita do mês";
+      if (sub) sub.hidden = pct > 60;
+      allowance.toggleAttribute("data-low", pct <= 25);
     }
   }
 
@@ -362,7 +367,7 @@
         if (type.includes("application/json")) {
           const problem = await response.json();
           notice = problem.message || notice;
-          updateAllowance(problem.free_remaining);
+          updateAllowance(problem.free_remaining, problem.free_pct);
           const path = localPath(problem.url);
           reachedLimit = response.status === 429 && problem.code === "monthly_quota";
           if (path && !reachedLimit) {
@@ -390,7 +395,7 @@
           // Só a confirmação final significa que a resposta foi salva. Se o
           // stream cair antes, o mesmo token recupera a tentativa original.
           setCurrent(chunk.chat_id, chunk.url, message);
-          updateAllowance(chunk.free_remaining);
+          updateAllowance(chunk.free_remaining, chunk.free_pct);
           text = chunk.answer ?? text;
           cancelAnimationFrame(frame); paint();
           indicator.remove();

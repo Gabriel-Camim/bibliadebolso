@@ -47,7 +47,7 @@
       {% if g.user %}
         <a class="billing-back" href="{{ study_url }}">Abrir meu estudo com IA</a>
       {% else %}
-        <p class="billing-fine">Com sua conta, você pode fazer cinco perguntas gratuitas por mês.</p>
+        <p class="billing-fine">Com sua conta, você tem uma cota gratuita de IA todo mês.</p>
         <a class="billing-back" href="{{ url_for('accounts.login', next=study_url) }}">Entrar para experimentar</a>
         <a class="billing-back" href="{{ url_for('accounts.signup', next=study_url) }}">Criar conta gratuita</a>
       {% endif %}

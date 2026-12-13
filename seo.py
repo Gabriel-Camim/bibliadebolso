@@ -3,7 +3,7 @@ from flask import Blueprint, Response, current_app, render_template, url_for
 
 bp = Blueprint("seo", __name__)
 PUBLIC_PAGES = ("reader", "bible.index", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
-                "affiliates.dashboard")
+                "affiliates.dashboard", "donations.about", "donations.donate")
 
 
 def _origin():

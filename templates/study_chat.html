@@ -26,7 +26,8 @@
       <button class="chat-hamburger" type="button" aria-label="Abrir conversas" aria-controls="chat-rail" aria-expanded="false">{{ glyph('menu',21) }}</button>
       <div class="chat-guide-mark" aria-hidden="true"><img id="guide-face" src="/static/personagens/jesus-acolhe.webp" alt=""></div>
       <div class="chat-name"><h1>Guia de estudos</h1><span>Assistente de IA</span></div>
-      <a class="bar-bible" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ glyph('passage',17) }} <span>Abrir Bíblia</span></a>
+      <a class="bar-bible" href="{{ url_for('bible.locate', verse_id=verse.id) }}" aria-label="Abrir a Bíblia nesta passagem">{{ glyph('passage',18) }} <span>Bíblia</span></a>
+      {% if active and live_available() %}<button class="bar-call" type="button" data-call-open aria-haspopup="dialog">{{ glyph('phone',17) }} <span>Ligar</span></button>{% endif %}
       <noscript><a href="{{ url_for('study.history') }}">Conversas</a></noscript>
     </header>
     <div class="chat-scrollport" id="chat-scrollport" tabindex="0" aria-label="Mensagens e passagem de origem">
@@ -64,30 +65,20 @@
       </div>
     </div>
     <div class="compose-dock">
-    {% if active and live_available() %}
-    <section class="live-card" data-live aria-label="Conversa ao vivo" data-verse="{{ verse.id }}"
-             data-start="{{ url_for('realtime.start') }}" data-finish="{{ url_for('realtime.finish') }}" data-search="{{ url_for('realtime.search') }}" data-token="{{ csrf_token() }}">
-      <button class="live-close" type="button" data-live-close aria-label="Fechar conversa ao vivo" title="Fechar">&times;</button>
-      <div class="live-head">
-        <div><strong>Conversa ao vivo</strong><small>Fale e interrompa quando quiser, como numa ligação.</small></div>
-        <div><span class="live-timer" data-live-timer aria-hidden="true"></span> <button class="button secondary small" type="button" data-live-toggle aria-pressed="false">Começar a conversar</button></div>
-      </div>
-      {% if not consented %}<label class="live-consent"><input type="checkbox" data-live-consent><span>Autorizo enviar minha voz e o contexto ao provedor de voz ({{ 'ElevenLabs' if live_provider() == 'elevenlabs' else 'OpenAI' }}) para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade">Privacidade</a></span></label>{% endif %}
-      <p class="live-status" role="status" data-live-status></p>
-      <ol class="live-log" data-live-log aria-live="polite"></ol>
-    </section>
-    {% endif %}
       {% if not g.user.disabled %}
       {% if wallet and not wallet.unlimited %}
-      <div class="study-allowance study-wallet{% if wallet.exhausted %} is-empty{% endif %}" role="status">
-        <span>{% if wallet.exhausted %}Seu saldo de créditos do plano {{ wallet.name }} acabou. O guia volta na renovação ({{ wallet.end|dia }}).{% else %}Saldo do plano {{ wallet.name }}: <strong>{{ wallet.left|creditos }}</strong> de {{ wallet.allowance|creditos }} créditos.{% endif %}
-          {% if wallet.exhausted or wallet.pct >= 80 %}<a href="{{ url_for('plans.account_plan') }}">{{ 'Subir de plano' if wallet.source == 'assinatura' else 'Ver plano' }}</a>{% endif %}</span>
-        <i class="wallet-bar" aria-hidden="true"><b style="width:{{ wallet.pct }}%"></b></i>
+      <div class="study-allowance quota-line{% if wallet.exhausted %} is-empty{% endif %}" role="status">
+        <span class="q-label">{% if wallet.exhausted %}Créditos do plano {{ wallet.name }} esgotados · renovam em {{ wallet.end|dia }}{% else %}Plano {{ wallet.name }}{% endif %}</span>
+        <i class="q-bar" aria-hidden="true"><b style="width:{{ 100 - wallet.pct }}%"></b></i>
+        <strong>{{ 100 - wallet.pct }}%</strong>
+        {% if wallet.exhausted or wallet.pct >= 80 %}<a class="q-sub" href="{{ url_for('plans.account_plan') }}">{{ 'Subir de plano' if wallet.source == 'assinatura' else 'Ver plano' }}</a>{% endif %}
       </div>
       {% endif %}
-      <div class="study-allowance" data-free-allowance {% if remaining is none %}hidden{% endif %}>
-        <span role="status"><strong data-remaining>{{ remaining if remaining is not none else '' }}</strong> de {{ free_limit }} perguntas grátis disponíveis neste mês.<small data-renewal {% if remaining != 0 %}hidden{% endif %}> A franquia renova no dia 1º.</small></span>
-        <a class="study-subscribe ai-attention" href="{{ url_for('billing.offer', verse_id=verse.id) }}">Assinar o plano de IA {{ glyph('external',13) }}</a>
+      <div class="study-allowance quota-line" data-free-allowance {% if remaining is none %}hidden{% endif %}{% if free_pct is not none and free_pct <= 25 %} data-low{% endif %}>
+        <span class="q-label" data-q-label>{% if free_pct == 0 %}Cota gratuita do mês esgotada · renova dia 1º{% else %}Cota gratuita do mês{% endif %}</span>
+        <i class="q-bar" aria-hidden="true"><b data-q-fill style="width:{{ free_pct if free_pct is not none else 0 }}%"></b></i>
+        <strong data-q-pct>{{ free_pct if free_pct is not none else '' }}{% if free_pct is not none %}%{% endif %}</strong>
+        <a class="q-sub" data-q-sub href="{{ url_for('billing.offer', verse_id=verse.id) }}"{% if free_pct is none or free_pct > 60 %} hidden{% endif %}>Assinar</a>
       </div>
       {% endif %}
       {% if active %}
@@ -102,7 +93,8 @@
         <p class="chat-error" id="chat-error" role="alert" {% if not error %}hidden{% endif %}>{{ error or '' }}</p>
         <div class="compose-box">
           <label class="visually-concealed" for="question">Sua mensagem para o guia de estudos</label>
-          <textarea id="question" name="question" rows="2" maxlength="3000" required placeholder="Pergunte sobre a passagem…">{{ draft }}</textarea>
+          <button class="chat-mic" type="button" data-dictate hidden aria-pressed="false" aria-label="Falar em vez de digitar" title="Falar em vez de digitar">{{ glyph('mic',20) }}</button>
+          <textarea id="question" name="question" rows="1" maxlength="3000" required placeholder="Pergunte sobre a passagem…">{{ draft }}</textarea>
           <button class="chat-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">{{ glyph('send',20) }}</button>
         </div>
       </form>
@@ -118,6 +110,34 @@
     </section>
   </template>
   <template id="new-thread-row">{{ row(none) }}</template>
+{% if active and live_available() %}
+<div class="call" data-call role="dialog" aria-modal="true" aria-labelledby="call-title" hidden
+     data-verse="{{ verse.id }}" data-start="{{ url_for('realtime.start') }}" data-finish="{{ url_for('realtime.finish') }}" data-search="{{ url_for('realtime.search') }}" data-token="{{ csrf_token() }}"
+     data-consented="{{ 1 if consented else 0 }}">
+  <div class="call-top">
+    <div class="call-who"><span id="call-title">Guia de estudos</span><small data-call-state>Pronto para ligar</small></div>
+    <span class="call-timer" data-call-timer aria-label="Tempo restante" hidden></span>
+  </div>
+  <div class="call-stage">
+    <div class="call-orb" data-call-orb>
+      <canvas data-call-canvas aria-hidden="true"></canvas>
+      <img src="/static/personagens/jesus-acolhe.webp" alt="" class="call-face">
+    </div>
+  </div>
+  <div class="call-intro" data-call-intro>
+    <p>Converse com o guia como numa ligação: fale, ouça e interrompa quando quiser. A conversa fica escrita aqui na tela.</p>
+    {% if not consented %}<label class="call-consent"><input type="checkbox" data-call-consent><span>Autorizo enviar minha voz e o contexto ao provedor de voz ({{ 'ElevenLabs' if live_provider() == 'elevenlabs' else 'OpenAI' }}) para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a></span></label>{% endif %}
+  </div>
+  <ol class="call-log" data-call-log aria-live="polite" aria-label="Conversa"></ol>
+  <p class="call-note" role="status" data-call-note></p>
+  <div class="call-controls">
+    <button class="call-btn call-mute" type="button" data-call-mute aria-pressed="false" hidden><span class="ic">{{ glyph('mic',24) }}</span><span class="lb">Silenciar</span></button>
+    <button class="call-btn call-start" type="button" data-call-start><span class="ic">{{ glyph('phone',26) }}</span><span class="lb">Ligar</span></button>
+    <button class="call-btn call-end" type="button" data-call-end hidden><span class="ic">{{ glyph('hangup',26) }}</span><span class="lb">Encerrar</span></button>
+    <button class="call-btn call-back" type="button" data-call-close><span class="ic">{{ glyph('keyboard',24) }}</span><span class="lb">Voltar ao texto</span></button>
+  </div>
+</div>
+{% endif %}
 </article>
 {% if active %}
 {# A quinta resposta continua legível. O diálogo só abre quando o servidor
@@ -125,8 +145,8 @@
 <dialog class="quota-dialog" id="study-quota-dialog" aria-labelledby="quota-title" aria-describedby="quota-explanation"
         {% if quota_blocked %}open data-open-on-load{% endif %}>
   <div class="quota-emblem" aria-hidden="true">{{ glyph('passage',22) }}</div>
-  <h2 id="quota-title">Limite mensal de perguntas</h2>
-  <p id="quota-explanation">As {{ free_limit }} perguntas gratuitas deste mês já foram usadas ou estão em andamento. Para continuar agora, conheça a assinatura do estudo guiado. O saldo gratuito se renova no dia 1º.</p>
+  <h2 id="quota-title">Sua cota gratuita deste mês acabou</h2>
+  <p id="quota-explanation">Você usou toda a cota gratuita do estudo guiado neste mês. Para continuar agora, conheça o plano de IA. A cota gratuita se renova no dia 1º.</p>
   <form method="dialog" class="quota-actions">
     <a class="button primary" href="{{ url_for('billing.offer', verse_id=verse.id) }}">Ver plano e preço {{ glyph('arrow',15) }}</a>
     <button class="button secondary" autofocus>Voltar à conversa</button>

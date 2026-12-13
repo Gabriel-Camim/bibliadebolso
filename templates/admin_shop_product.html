@@ -27,9 +27,12 @@
   <label>Descrição<textarea name="description" rows="5">{{ p.description }}</textarea></label>
   <label class="check"><input type="checkbox" name="active" {{ 'checked' if p.active }}> À venda</label>
   <label class="check"><input type="checkbox" name="nfc" {{ 'checked' if p.nfc }}> Gera código NFC por unidade</label>
-  <h2>Fotos</h2>
-  <div class="thumb-admin">{% for src in images %}<figure><img src="{{ src }}" alt="Foto {{ loop.index }}" width="80" height="96">
-    <figcaption><button class="button secondary small" name="remove_image" value="{{ loop.index0 }}">Remover</button>
-    {% if not loop.first %}<button class="button secondary small" name="first_image" value="{{ loop.index0 }}">Principal</button>{% endif %}</figcaption></figure>{% endfor %}</div>
-  <label>Adicionar foto (JPG, PNG ou WebP, até 1,5 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  <h2>Fotos e vídeos</h2>
+  <div class="thumb-admin">{% for m in images %}<figure>
+    {% if m.kind == 'image' %}<img src="{{ m.src }}" alt="Foto {{ loop.index }}" width="80" height="96">{% else %}<span class="thumb-video" title="Vídeo" role="img" aria-label="Vídeo {{ loop.index }}">▶ <small>{{ {'youtube':'YouTube','vimeo':'Vimeo','file':'Arquivo'}[m.kind] }}</small></span>{% endif %}
+    <figcaption><button class="button secondary small" name="remove_image" value="{{ m.i }}">Remover</button>
+    {% if not loop.first %}<button class="button secondary small" name="first_image" value="{{ m.i }}">Principal</button>{% endif %}</figcaption></figure>{% endfor %}</div>
+  <label>Adicionar foto (JPG, PNG ou WebP, até 1 MB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+  <label>Adicionar vídeo (link do YouTube, Vimeo ou de um arquivo .mp4)<input name="video_url" type="url" inputmode="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="off"></label>
+  <p class="shop-fine">O vídeo aparece junto das fotos na página do produto e só carrega quando o cliente toca nele. Para vídeos longos, suba no YouTube como “não listado” e cole o link aqui.</p>
   <button class="button primary" type="submit">Salvar</button></form></section>{% endblock %}
