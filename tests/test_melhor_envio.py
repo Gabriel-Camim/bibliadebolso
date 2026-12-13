@@ -327,6 +327,14 @@ class MelhorEnvioTest(TestCase):
     def test_product_page_has_a_calculate_button(self):
         self.assertIn('class="button secondary me-go"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 
+    def test_a_single_service_object_or_wrapped_list_is_understood(self):
+        one = {"id": 34, "name": "Loggi Ponto", "price": "9.72", "custom_price": "9.72", "custom_delivery_range": {"min": 3, "max": 6},
+               "company": {"name": "Loggi"}}
+        for data in (one, {"data": [one]}, {"0": one}, [one]):
+            options = melhor_envio.parse_quote(data, {})
+            self.assertEqual([(o["service"], o["price"], o["min"], o["max"]) for o in options], [(34, 972, 3, 6)])
+        self.assertEqual(melhor_envio.refusals({"id": 5, "name": "X", "error": "indisponível"}), ["X: indisponível"])
+
     def test_disabled_without_token(self):
         with patch.dict("os.environ", {}, clear=False):
             self.app.config["MELHOR_ENVIO_TOKEN"] = ""

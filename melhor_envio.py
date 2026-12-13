@@ -335,6 +335,10 @@ def _services(data):
         for key in ("data", "services", "quotes"):
             if isinstance(data.get(key), list):
                 return data[key]
+        if data.get("id") is not None and ("price" in data or "custom_price" in data or "error" in data):
+            return [data]          # com um único serviço disponível a API pode devolver o objeto solto, sem lista
+        if all(isinstance(v, dict) for v in data.values()) and data:
+            return list(data.values())   # ou um objeto indexado por número
     return data if isinstance(data, list) else []
 
 
