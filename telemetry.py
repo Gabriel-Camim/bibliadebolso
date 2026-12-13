@@ -325,6 +325,9 @@ def install(app):
     @app.after_request
     def log_view(response):
         try:
+            # Carregamento antecipado do navegador (prefetch) ainda não é uma visita: só conta quando a pessoa abre de fato.
+            if "prefetch" in request.headers.get("Sec-Purpose", "").lower():
+                return response
             if (request.method == "GET" and response.status_code == 200 and not request.path.startswith(SKIP_PREFIXES)
                     and response.mimetype == "text/html"):
                 user = getattr(g, "user", None)

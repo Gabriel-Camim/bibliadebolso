@@ -118,3 +118,33 @@ class BundleTest(TestCase):
         worker = app.test_client().get("/sw.js").get_data(as_text=True)
         self.assertIn("navigationPreload.enable()", worker)
         self.assertIn("preloadResponse", worker)
+
+
+class PrefetchTest(TestCase):
+    """O navegador carrega a próxima página antes do toque; isso não pode virar visita nem mudar contagens."""
+
+    def setUp(self):
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=directory / "t.sqlite3", APP_DATA_DIR=str(directory)))
+        self.client = self.app.test_client()
+
+    def views(self):
+        import core
+        with self.app.app_context():
+            return core.get_db().execute("SELECT COUNT(*) FROM site_events WHERE kind='view' AND path='/trilhas'").fetchone()[0]
+
+    def test_prefetch_is_not_counted_as_a_visit_but_a_real_open_is(self):
+        headers = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/120 Safari/537.36"}
+        self.client.get("/trilhas", headers={**headers, "Sec-Purpose": "prefetch"})
+        self.assertEqual(self.views(), 0)
+        self.client.get("/trilhas", headers=headers)
+        self.assertEqual(self.views(), 1)
+
+    def test_pages_declare_which_links_may_be_prefetched_and_leave_out_side_effects(self):
+        page = self.client.get("/trilhas").get_data(as_text=True)
+        self.assertIn('type="speculationrules"', page)
+        rules = page.split('type="speculationrules">')[1].split("</script>")[0]
+        self.assertIn('"eagerness":"moderate"', rules)
+        for leaf in ("/loja/frete*", "/loja/webhook/*"):
+            self.assertIn(leaf, rules)
+        self.assertNotIn('"/"', rules.split('"not"')[0])      # a página inicial sorteia versículo: nunca é carregada antes
