@@ -1,5 +1,5 @@
 /* Ambiente de oração: velas que se acendem ao toque, poeira de luz, frases que surgem devagar e um tempo de silêncio opcional.
-   Nada aqui envia dados: o que a pessoa reza fica só com ela. */
+   O que a pessoa reza fica só com ela. O único sinal enviado é o do botão "Orar junto", e só se ela tocar nele. */
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
@@ -81,6 +81,26 @@
     const saved = JSON.parse((document.documentElement.dataset.cookies === "preferences" ? localStorage : sessionStorage).getItem("biblia.som.v1") || "{}");
     if (saved.sfx || saved.music) loadSound().then(paintMusic).catch(() => {});
   } catch {}
+
+
+  /* ───── Orar junto: só um número, e só depois que a pessoa toca no botão ───── */
+  const together = $("#pz-together"), togetherLabel = $("#pz-together-label");
+  if (together) {
+    const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => (b % 36).toString(36)).join("");
+    let token = "", beat = 0;
+    const paint = n => { togetherLabel.textContent = together.getAttribute("aria-pressed") === "true" ? (n <= 1 ? "Você está orando junto" : "Orando junto com " + (n - 1) + (n - 1 === 1 ? " pessoa" : " pessoas")) : (n ? "Orar junto · " + n + " agora" : "Orar junto"); };
+    const send = leave => fetch(room.dataset.presenceUrl, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json", "X-CSRF-Token": room.dataset.csrf}, body: JSON.stringify({token, leave: !!leave})})
+      .then(r => r.json()).then(b => { if (!leave) paint(b.n); }).catch(() => {});
+    together.addEventListener("click", () => {
+      const on = together.getAttribute("aria-pressed") !== "true";
+      together.setAttribute("aria-pressed", String(on));
+      if (on) {
+        token = rand(); send(false); beat = setInterval(() => { if (!document.hidden) send(false); }, 30000);
+        live.textContent = "Você está orando junto. Só um número anônimo é mostrado."; snd("chime");
+      } else { clearInterval(beat); send(true); paint(0); live.textContent = "Você deixou de orar junto."; }
+    });
+    addEventListener("pagehide", () => { if (token && together.getAttribute("aria-pressed") === "true") send(true); });
+  }
 
   /* ───── Tempo de silêncio ───── */
   const timerButton = $("#pz-timer"), label = $("#pz-timer-label"), amen = $("#pz-amen");

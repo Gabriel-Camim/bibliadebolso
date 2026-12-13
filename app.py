@@ -15,7 +15,7 @@ from werkzeug.exceptions import HTTPException
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -135,6 +135,7 @@ def initialize_database(backend):
     plans.init_plans(db)
     panel.init_panel(db)
     gifts.init_gifts(db)
+    prayer.init_prayer(db)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
 

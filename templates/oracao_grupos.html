@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Grupos de oração · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
+{% block content %}
+<div class="grp-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Oração</span><h1>Grupos de oração</h1>
+    <p>Um lugar privado para família, célula ou amigos pedirem oração uns pelos outros. Até 10 pessoas por grupo, só entra quem recebe o convite.</p></div>
+    <a class="button secondary" href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a></div>
+  {% if groups %}
+  <div class="grp-list">
+    {% for g in groups %}
+    <a class="card grp-item" href="{{ url_for('prayer.group', code=g.code) }}">
+      <strong>{{ g.name }}</strong>
+      <span class="muted">{{ g.people }} {{ 'pessoa' if g.people == 1 else 'pessoas' }} · {{ g.open }} {{ 'pedido em aberto' if g.open == 1 else 'pedidos em aberto' }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <section class="card grp-form">
+    <h2>Criar um grupo</h2>
+    <form method="post" action="{{ url_for('prayer.group_new') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome do grupo<input name="name" maxlength="50" placeholder="Ex.: Família Silva" required></label>
+      <button class="button primary" type="submit">Criar grupo</button>
+    </form>
+  </section>
+  <section class="card grp-form">
+    <h2>Entrar com um convite</h2>
+    <form method="post" action="{{ url_for('prayer.group_join_code') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Código ou link do convite<input name="code" maxlength="120" autocomplete="off" required></label>
+      <button class="button secondary" type="submit">Procurar grupo</button>
+    </form>
+  </section>
+  <p class="muted grp-note">Você pode participar de até {{ limit }} grupos. Os pedidos só aparecem para quem está no grupo.</p>
+</div>
+{% endblock %}

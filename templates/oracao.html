@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='oracao.css') }}">
 </head>
 <body>
-<main class="pz" id="oracao" data-lit="0" data-sound-src="{{ url_for('static', filename='sound.js') }}">
+<main class="pz" id="oracao" data-lit="0" data-csrf="{{ csrf_token() }}" data-presence-url="{{ url_for('prayer.presence') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
   <h1 class="sr">Ambiente de oração</h1>
   <p class="sr" role="status" id="pz-live"></p>
 
@@ -70,6 +70,8 @@
       <button class="pz-btn" type="button" id="pz-timer" aria-label="Marcar um tempo de silêncio"><span class="pz-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle class="pz-arc" cx="12" cy="12" r="10" pathLength="100"/></svg></span><span id="pz-timer-label">Silêncio</span></button>
       <button class="pz-btn pz-icon" type="button" id="pz-full" aria-label="Tela cheia" title="Tela cheia" hidden>{{ icon('expand',18) }}</button>
     </div>
+    <div class="pz-together"><button class="pz-btn" type="button" id="pz-together" aria-pressed="false" data-count="{{ together }}">{{ icon('heart',18) }}<span id="pz-together-label">Orar junto{% if together %} · {{ together }} agora{% endif %}</span></button>
+      <a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('user',18) }}<span>Grupos de oração</span></a></div>
     <p class="pz-hint" id="pz-hint">Toque nas velas para acendê-las</p>
   </div>
   <div class="pz-amen" id="pz-amen" hidden><p>Vá em paz.</p><button class="pz-btn" type="button" id="pz-stay">Ficar mais um pouco</button><a class="pz-btn" href="/">Voltar ao site</a></div>

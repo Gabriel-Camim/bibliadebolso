@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}{{ group.name }} · Grupos de oração{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
+{% block content %}
+<div class="grp-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Grupo de oração</span><h1>{{ group.name }}</h1>
+    <p>{{ people|length }} de {{ max_people }} pessoas: {% for p in people %}{{ first_name(p.name) }}{{ ', ' if not loop.last }}{% endfor %}.</p></div>
+    <a class="button secondary" href="{{ url_for('prayer.groups') }}">Meus grupos</a></div>
+
+  <section class="card grp-form">
+    <h2>Fazer um pedido</h2>
+    <form method="post" action="{{ url_for('prayer.request_add', code=group.code) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Pelo que o grupo pode orar? <small>(até {{ request_max }} letras)</small>
+        <textarea name="body" rows="3" maxlength="{{ request_max }}" required></textarea></label>
+      <button class="button primary" type="submit">Enviar pedido</button>
+    </form>
+  </section>
+
+  <div class="grp-requests">
+    {% for r in requests %}
+    <article class="card grp-request{{ ' is-answered' if r.answered_at }}" id="p{{ r.id }}">
+      <header><strong>{{ first_name(r.name) }}</strong><time class="muted">{{ r.created_at | quando }}</time>
+        {% if r.answered_at %}<span class="grp-badge">Deus respondeu</span>{% endif %}</header>
+      <p>{{ r.body }}</p>
+      <footer>
+        {% if r.user_id != me.id %}
+        <form method="post" action="{{ url_for('prayer.request_prayed', code=group.code, request_id=r.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button small{{ ' secondary' if r.i_prayed }}" type="submit" {% if r.i_prayed %}disabled{% endif %}>{{ 'Você orou' if r.i_prayed else 'Orei por isso' }}</button>
+        </form>
+        {% endif %}
+        <span class="muted">{% if r.prayed %}{{ r.prayed }} {{ 'pessoa orou' if r.prayed == 1 else 'pessoas oraram' }}{% else %}Ninguém orou ainda{% endif %}</span>
+        {% if r.user_id == me.id %}
+        <form method="post" action="{{ url_for('prayer.request_answered', code=group.code, request_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button small secondary" type="submit">{{ 'Reabrir' if r.answered_at else 'Marcar como respondido' }}</button></form>
+        {% endif %}
+        {% if r.user_id == me.id or is_owner %}
+        <form method="post" action="{{ url_for('prayer.request_delete', code=group.code, request_id=r.id) }}" onsubmit="return confirm('Apagar este pedido?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button small secondary" type="submit">Apagar</button></form>
+        {% endif %}
+      </footer>
+    </article>
+    {% else %}
+    <p class="muted center">Ainda não há pedidos. Faça o primeiro.</p>
+    {% endfor %}
+  </div>
+
+  <section class="card grp-form">
+    <h2>Convidar</h2>
+    <p class="muted">Mande este link para quem você quer no grupo. Só entra quem tiver o link ou o código <strong>{{ group.code }}</strong>.</p>
+    <label>Link do convite<input value="{{ invite }}" readonly onfocus="this.select()"></label>
+    <a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Entre no nosso grupo de oração: ' ~ invite) | urlencode }}">{{ icon('send',18) }} Convidar por WhatsApp</a>
+    {% if is_owner and people|length > 1 %}
+    <details class="grp-admin"><summary>Gerenciar pessoas</summary>
+      {% for p in people if p.id != me.id %}
+      <form method="post" action="{{ url_for('prayer.group_remove_member', code=group.code, member_id=p.id) }}" onsubmit="return confirm('Tirar {{ first_name(p.name) }} do grupo?')">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{{ first_name(p.name) }} <button class="button small secondary" type="submit">Tirar do grupo</button></form>
+      {% endfor %}
+    </details>
+    {% endif %}
+  </section>
+
+  <div class="grp-leave">
+    <form method="post" action="{{ url_for('prayer.group_leave', code=group.code) }}" onsubmit="return confirm('Sair deste grupo?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Sair do grupo</button></form>
+    {% if is_owner %}<form method="post" action="{{ url_for('prayer.group_delete', code=group.code) }}" onsubmit="return confirm('Apagar o grupo e todos os pedidos? Isso não pode ser desfeito.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar o grupo</button></form>{% endif %}
+  </div>
+</div>
+{% endblock %}

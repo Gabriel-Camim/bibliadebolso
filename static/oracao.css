@@ -101,3 +101,8 @@ html,body {margin:0;height:100%;background:#120d0a;overscroll-behavior:none}
   .pz-candle[aria-pressed=true] .pz-flame,.pz-candle[aria-pressed=true] .pz-glow {animation:none}
   .pz-line p,.pz-flame,.pz-glow {transition-duration:.01s}
 }
+
+/* Orar junto: um número anônimo, só enquanto a pessoa quiser */
+.pz-together {position:absolute;left:0;right:0;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 1.8rem);display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-inline:.8rem}
+.pz-together .pz-btn[aria-pressed="true"] {background:#2a1d10ee;border-color:#f6d88a;color:#f6d88a}
+.pz-together .pz-btn[aria-pressed="true"] svg {fill:#f6d88a;stroke:#f6d88a}

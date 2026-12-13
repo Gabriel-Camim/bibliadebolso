@@ -1,0 +1,25 @@
+.grp-wrap {max-width:42rem;margin-inline:auto;display:grid;gap:1rem}
+.grp-list {display:grid;gap:.7rem}
+.grp-item {display:grid;gap:.2rem;text-decoration:none;color:inherit;padding:1rem 1.2rem}
+.grp-item strong {font:700 1.15rem var(--serif)}
+.grp-item:hover,.grp-item:focus-visible {border-color:var(--gold)}
+.grp-form {display:grid;gap:.9rem}
+.grp-form h2 {margin:0}
+.grp-form form {display:grid;gap:.8rem}
+.grp-form label {display:grid;gap:.3rem;font-weight:600}
+.grp-form label small {font-weight:400;color:var(--muted)}
+.grp-form input,.grp-form textarea {padding:.7rem .8rem;border:1.5px solid var(--line-2);border-radius:.7rem;background:var(--surface);font:400 1rem var(--sans);color:inherit;width:100%}
+.grp-form textarea {resize:vertical}
+.grp-requests {display:grid;gap:.8rem}
+.grp-request {display:grid;gap:.6rem}
+.grp-request header {display:flex;flex-wrap:wrap;align-items:baseline;gap:.5rem .8rem}
+.grp-request header time {font-size:.85rem}
+.grp-request p {margin:0;white-space:pre-line;font:400 1.05rem/1.55 var(--sans)}
+.grp-request footer {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem}
+.grp-request footer form {display:block}
+.grp-request.is-answered {border-left:4px solid var(--ok)}
+.grp-badge {padding:.15rem .6rem;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,var(--surface));color:var(--ink);font:700 .8rem var(--sans)}
+.grp-admin {margin-top:.4rem}
+.grp-admin form {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.4rem 0}
+.grp-leave {display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
+.grp-note,.center {text-align:center}

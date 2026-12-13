@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Convite para um grupo de oração · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
+{% block content %}
+<div class="grp-wrap">
+  <section class="card grp-form" style="text-align:center">
+    <span class="tag">{{ icon('heart',14) }} Convite</span>
+    <h1>{{ group.name }}</h1>
+    <p>Grupo de oração com {{ people }} {{ 'pessoa' if people == 1 else 'pessoas' }}. Ao entrar, você vê os pedidos do grupo e os outros veem os seus.</p>
+    {% if full %}
+      <p class="muted">Este grupo já está completo.</p>
+    {% else %}
+    <form method="post" action="{{ url_for('prayer.group_join', code=group.code) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button primary" type="submit">Entrar no grupo</button>
+    </form>
+    {% endif %}
+    <p><a href="{{ url_for('prayer.groups') }}">Voltar</a></p>
+  </section>
+</div>
+{% endblock %}
