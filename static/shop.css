@@ -135,3 +135,53 @@
 .me-test-result .notice p {margin:.2rem 0;overflow-wrap:anywhere}
 .me-quote .ship-row {display:flex;gap:.5rem;align-items:center}
 .me-quote .me-go {white-space:nowrap}
+
+/* Quantidade: seletor − / + em vez de três botões */
+.qty-block {display:grid;gap:.55rem;margin:0 0 1rem}
+.qty-block > label {font:650 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.qty-row {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.stepper {display:inline-flex;align-items:stretch;border:1.5px solid var(--line-2);border-radius:.9rem;background:var(--surface);overflow:hidden}
+.stepper .step {width:2.7rem;border:0;background:transparent;color:var(--ink);font:500 1.4rem var(--sans);cursor:pointer}
+.stepper .step:hover {background:var(--surface-2)}
+.stepper .step:active {background:var(--surface-3)}
+.stepper input {width:3.4rem;border:0;border-inline:1px solid var(--line);text-align:center;font:650 1.1rem var(--sans);background:transparent;color:var(--ink);padding:.6rem 0;-moz-appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button {-webkit-appearance:none;margin:0}
+.stepper.small .step {width:2.2rem;font-size:1.2rem}.stepper.small input {width:2.8rem;padding:.4rem 0;font-size:1rem}
+.qty-row .shop-price {margin:0;flex-wrap:wrap}
+.shop-price small {color:var(--muted);font-size:.85rem}
+.shop-price s.compare {font-size:.95rem}
+.qty-hint {margin:0;font-size:.9rem;color:var(--ok);font-weight:600;min-height:1.2em}
+.qty-hint a {color:inherit}
+.deal-steps {list-style:none;margin:0;padding:0;display:flex;gap:.5rem;flex-wrap:wrap}
+.deal-steps li {display:grid;padding:.45rem .8rem;border:1.5px solid var(--line);border-radius:.8rem;font-size:.82rem;color:var(--muted)}
+.deal-steps li strong {color:var(--ink-2)}
+.deal-steps li.on {border-color:var(--gold);background:var(--surface-2);color:var(--ink)}
+.deal-steps li.on span {color:var(--ok);font-weight:600}
+.buy-actions {display:grid;grid-template-columns:1.4fr 1fr;gap:.6rem;margin:.4rem 0 .6rem}
+@media (max-width:30rem){.buy-actions{grid-template-columns:1fr}}
+.incart {margin:.2rem 0}
+.bulk-card {display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:.8rem 0;padding:.9rem 1rem;border:1.5px dashed var(--line-2);border-radius:1rem;background:var(--surface)}
+.bulk-card div {display:grid;gap:.15rem;flex:1 1 14rem}
+.bulk-card strong {display:flex;gap:.4rem;align-items:center}
+.bulk-card span {color:var(--muted);font-size:.88rem}
+
+/* Carrinho */
+.cart-main {display:grid;gap:1rem;align-content:start}
+.cart-line {grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"img name step total" "img name remove remove"}
+.cart-line img {grid-area:img}.cart-name {grid-area:name}.cart-line .stepper {grid-area:step}.cart-total {grid-area:total;text-align:right}.cart-remove {grid-area:remove;justify-self:end;font-size:.82rem}
+@media (max-width:34rem){.cart-line{grid-template-columns:auto 1fr auto;grid-template-areas:"img name name" "img step total" "img remove remove"}.cart-line .stepper{justify-self:start}}
+.cart-line small.warn {color:#b3402a}
+.cart-nudge {display:flex;gap:.5rem;align-items:center;margin:.8rem 0 0;padding:.6rem .8rem;border-radius:.8rem;background:var(--surface-2);font-size:.92rem}
+.cart-ship h2,.cart-more h2 {display:flex;gap:.5rem;align-items:center;margin:0 0 .6rem;font-size:1.2rem}
+.cart-ship .ship-row {display:flex;gap:.5rem}
+.cart-ship .me-cep {max-width:11rem}
+.cart-ship .me-list,.me-box .me-list {display:grid;gap:.5rem;margin:.7rem 0}
+.me-opt.on {border-color:var(--gold);background:var(--surface-2);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.me-opt small {display:block}
+.cart-more .more-grid {display:grid;gap:.6rem}
+.cart-more form {display:grid;grid-template-columns:auto 1fr auto;gap:.8rem;align-items:center}
+.cart-more small {display:block;color:var(--muted)}
+.cart-empty {text-align:center;padding:2rem 1rem}
+.shop-trust.compact {margin:.9rem 0 0;font-size:.86rem;gap:.35rem}
+.pay-one {cursor:default;grid-template-columns:1fr auto}
+.cart-summary .shop-cta {width:100%;text-align:center;margin-top:.8rem}

@@ -168,6 +168,10 @@ def init_shop(db):
             code TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
             idx INTEGER NOT NULL, user_id INTEGER, taps INTEGER NOT NULL DEFAULT 0, last_tap INTEGER
         );
+        CREATE TABLE IF NOT EXISTS shop_carts (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            cart TEXT NOT NULL DEFAULT '{}', updated INTEGER NOT NULL DEFAULT 0
+        );
         CREATE TABLE IF NOT EXISTS shop_addresses (
             user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
             phone TEXT NOT NULL DEFAULT '', cep TEXT NOT NULL DEFAULT '', street TEXT NOT NULL DEFAULT '',
@@ -445,17 +449,30 @@ def product(slug):
     return _product_page(db, item, review_rows.fetchall(), social.fetchone()[0])
 
 
+def _qty_table(db, item):
+    """Preço do pedido para cada quantidade possível (1 até o limite), para o seletor mostrar o total na hora."""
+    limit = max(1, min(item["max_qty"], item["stock"], 30))
+    rows = []
+    for q in range(max(1, item["min_qty"]), limit + 1):
+        priced = price_cart(db, {item["slug"]: q}, "")
+        rows.append({"q": q, "total": priced["after"], "full": priced["subtotal"], "pct": priced["discount_pct"] if priced["discount"] else 0,
+                     "each": priced["after"] // q, "free_missing": priced["free_missing"]})
+    return rows
+
+
 def _product_page(db, item, review_rows, social_count):
     slug = item["slug"]
     reviews, avg = _reviews(db, item["id"], review_rows)
     uf = session.get("uf", "")
     one = price_cart(db, {slug: 1}, uf)
-    tiers = [(q, price_cart(db, {slug: q}, uf)) for q in (1, 2, 3) if q == 1 or item["stock"] >= q]
+    table = _qty_table(db, item) if item["stock"] > 0 else []
+    in_cart = _cart().get(slug, 0)
     return render_template(
-        "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, tiers=tiers,
+        "shop_product.html", p=item, images=product_images(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, table=table,
         sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
-        handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active())
+        handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active(), in_cart=in_cart,
+        limit=table[-1]["q"] if table else 0)
 
 
 @bp.get("/loja/midia/<int:media_id>")
@@ -535,10 +552,31 @@ def me_options(db, items, after, cep):
     return melhor_envio.quote(cep, box, after, _me_settings())
 
 
+def _option_rows(db, cart, coupon, cep):
+    """Opções reais de frete para o carrinho e o CEP, já com o total do pedido para cada uma.
+    Devolve (linhas, None) ou (None, (corpo, status))."""
+    import melhor_envio
+    base = price_cart(db, cart, "", coupon, "stripe")
+    if not base["lines"]:
+        return None, ({"error": "Seu carrinho está vazio."}, 400)
+    try:
+        options = me_options(db, base["lines"], base["after"], cep)
+    except melhor_envio.MelhorEnvioError as exc:
+        current_app.logger.warning("Melhor Envio (cotação): %s", exc)
+        return None, ({"error": "Não conseguimos calcular o frete agora.", "fallback": True}, 503)
+    if not options:
+        return None, ({"error": "Nenhuma transportadora atende esse CEP com essa embalagem.", "options": []}, 404)
+    rows = []
+    for opt in options:
+        priced = price_cart(db, cart, "", coupon, "stripe", option=opt)
+        rows.append({"service": opt["service"], "label": opt["label"], "min": opt["min"], "max": opt["max"], "ship": priced["shipping"],
+                     "free": priced["ship"][3] if priced["ship"] else False, "total": priced["total"]})
+    return rows, None
+
+
 @bp.get("/loja/frete/opcoes")
 def shipping_options():
-    """Opções reais de frete (Correios, Jadlog…) para o CEP, já com o total do pedido para cada uma."""
-    import melhor_envio
+    """Opções reais de frete (Correios, Jadlog…) para o CEP."""
     db = get_db()
     prime(db)
     if not me_active():
@@ -551,25 +589,50 @@ def shipping_options():
     slug = request.args.get("slug", "")
     qty = max(1, min(request.args.get("qty", 1, type=int) or 1, 100))
     cart = {slug: qty} if slug else _cart()
-    user = current_user()
-    coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
-    base = price_cart(db, cart, "", coupon, "stripe")
-    if not base["lines"]:
-        return jsonify(error="Seu carrinho está vazio."), 400
+    coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
+    rows, failure = _option_rows(db, cart, coupon, cep)
+    if failure:
+        return jsonify(**failure[0]), failure[1]
+    return jsonify(enabled=True, options=rows, handling=setting_int("handling_days"))
+
+
+def _saved_option(db, coupon):
+    """Opção de frete que o cliente guardou no carrinho, conferida de novo no servidor (o preço nunca vem do navegador)."""
+    import melhor_envio
+    choice = session.get("ship")
+    if not (isinstance(choice, dict) and me_active() and _cart()):
+        return None
+    base = price_cart(db, _cart(), "", coupon, "stripe")
     try:
-        options = me_options(db, base["lines"], base["after"], cep)
-    except melhor_envio.MelhorEnvioError as exc:
-        current_app.logger.warning("Melhor Envio (cotação): %s", exc)
-        return jsonify(error="Não conseguimos calcular o frete agora.", fallback=True), 503
-    if not options:
-        return jsonify(error="Nenhuma transportadora atende esse CEP com essa embalagem.", options=[]), 404
-    out = []
-    for opt in options:
-        stripe = price_cart(db, cart, "", coupon, "stripe", option=opt)
-        pix = price_cart(db, cart, "", coupon, "pix", option=opt)
-        out.append({"service": opt["service"], "label": opt["label"], "min": opt["min"], "max": opt["max"], "ship": stripe["shipping"], "free": stripe["ship"][3] if stripe["ship"] else False,
-                    "total": stripe["total"], "total_pix": pix["total"]})
-    return jsonify(enabled=True, options=out, handling=setting_int("handling_days"))
+        options = me_options(db, base["lines"], base["after"], choice.get("cep", ""))
+    except melhor_envio.MelhorEnvioError:
+        return None
+    return next((o for o in options if o["service"] == choice.get("service")), None)
+
+
+@bp.post("/loja/carrinho/frete")
+def cart_ship():
+    """Guarda no carrinho o CEP e a forma de envio escolhidos; devolve os valores para o resumo."""
+    db = get_db()
+    prime(db)
+    if request.form.get("limpar"):
+        session.pop("ship", None)
+        return jsonify(ok=True)
+    if not me_active():
+        return jsonify(error="Frete por CEP indisponível."), 400
+    cep = re.sub(r"\D", "", request.form.get("cep", ""))[:8]
+    service = request.form.get("service", type=int)
+    if len(cep) != 8 or not service:
+        return jsonify(error="Informe o CEP e a forma de envio."), 400
+    coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
+    rows, failure = _option_rows(db, _cart(), coupon, cep)
+    if failure:
+        return jsonify(**failure[0]), failure[1]
+    row = next((r for r in rows if r["service"] == service), None)
+    if row is None:
+        return jsonify(error="Essa forma de envio não está mais disponível. Escolha de novo."), 409
+    session["ship"] = {"cep": cep, "service": service}
+    return jsonify(ok=True, option=row)
 
 
 def _chosen_option(db, coupon, cep, service):
@@ -614,7 +677,13 @@ def cart_add():
     elif cart[slug] == product_row["min_qty"] and product_row["min_qty"] > 1 and qty < product_row["min_qty"]:
         flash(f"A compra mínima deste anúncio é de {product_row['min_qty']}.")
     session["cart"] = cart
-    return redirect(url_for("shop.cart") if request.form.get("go") != "stay" else url_for("shop.product", slug=slug), code=303)
+    _persist_cart(db)
+    if request.form.get("go") == "stay":
+        flash("Adicionado ao carrinho.", "toast")
+        return redirect(url_for("shop.product", slug=slug), code=303)
+    if request.form.get("go") == "checkout":
+        return redirect(url_for("shop.checkout"), code=303)
+    return redirect(url_for("shop.cart"), code=303)
 
 
 @bp.post("/loja/carrinho/atualizar")
@@ -625,9 +694,14 @@ def cart_update():
     for slug in list(_cart()):
         qty = request.form.get("qty_" + slug, type=int)
         row = _snap()["by_slug"].get(slug)
+        if slug == request.form.get("remove"):
+            continue
         if qty and qty > 0 and row:
             cart[slug] = max(row["min_qty"], min(qty, row["max_qty"], max(available(db, row), 0)))
     session["cart"] = cart
+    _persist_cart(db)
+    if not cart:
+        session.pop("ship", None)
     uf = request.form.get("uf", "").upper()
     if uf in UFS:
         session["uf"] = uf
@@ -652,14 +726,50 @@ def cart_coupon():
 @bp.get("/loja/carrinho")
 def cart():
     db = get_db()
-    prime(db)
-    coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
+    user = current_user()
+    extras = [(_SOCIAL_SQL, (_live(),))] + ([("SELECT cart FROM shop_carts WHERE user_id=?", (user["id"],))] if user else [])
+    cursors = prime(db, extras)
+    sold = _social_count(cursors[0].fetchone()[0])
+    _restore_cart(cursors[1].fetchone() if user else None)
+    coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
     me = me_active()
     uf = "" if me else session.get("uf", "")
-    priced = price_cart(db, _cart(), uf, coupon, "stripe")
-    pix = price_cart(db, _cart(), uf, coupon, "pix") if setting_int("manual_pix_pct") else None
-    return render_template("shop_cart.html", c=priced, pix=pix, pix_pct=setting_int("manual_pix_pct"), coupon=coupon, uf=uf, ufs=UFS,
-                           images=product_images, pickup=setting("pickup_enabled") == "1", me=me)
+    option = _saved_option(db, coupon) if me else None
+    priced = price_cart(db, _cart(), uf, coupon, "stripe", option=option)
+    ship = session.get("ship") if option else None
+    others = [row for row in _snap()["products"] if row["active"] and row["kind"] == "varejo" and row["slug"] not in _cart() and available(db, row) > 0][:3]
+    return render_template("shop_cart.html", c=priced, coupon=coupon, uf=uf, ufs=UFS, images=product_images,
+                           pickup=setting("pickup_enabled") == "1", me=me, ship=ship, option=option, others=others,
+                           handling=setting_int("handling_days"), sold=sold)
+
+
+def _persist_cart(db):
+    """Quem está logado leva o carrinho para qualquer aparelho."""
+    user = current_user()
+    if not user:
+        return
+    with db:
+        db.execute("""INSERT INTO shop_carts(user_id,cart,updated) VALUES(?,?,?)
+                      ON CONFLICT(user_id) DO UPDATE SET cart=excluded.cart,updated=excluded.updated""",
+                   (user["id"], json.dumps(_cart()), _now()))
+
+
+def _restore_cart(row):
+    """Carrinho vazio neste aparelho e conta com carrinho salvo (linha shop_carts já lida): devolve os itens ainda à venda."""
+    if row is None or _cart():
+        return
+    try:
+        saved = json.loads(row["cart"])
+    except ValueError:
+        saved = {}
+    cart = {}
+    for slug, qty in (saved.items() if isinstance(saved, dict) else []):
+        product_row = _snap()["by_slug"].get(slug)
+        stock = available(None, product_row) if product_row is not None and product_row["active"] else 0
+        if stock > 0 and isinstance(qty, int):
+            cart[slug] = max(product_row["min_qty"], min(qty, product_row["max_qty"], stock))
+    if cart:
+        session["cart"] = cart
 
 
 # ───────────────────────── Checkout ─────────────────────────
@@ -676,27 +786,29 @@ def _next_number(db):
 @bp.route("/loja/finalizar", methods=["GET", "POST"])
 def checkout():
     db = get_db()
-    if request.method == "GET":
-        prime(db)          # só leitura: configurações, produtos e fretes numa única viagem
     user = current_user()
+    cursors = []
+    if request.method == "GET":
+        # só leitura: configurações, produtos, fretes, carrinho salvo e endereço salvo numa única viagem
+        cursors = prime(db, ([("SELECT cart FROM shop_carts WHERE user_id=?", (user["id"],)), ("SELECT * FROM shop_addresses WHERE user_id=?", (user["id"],))] if user else []))
     coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
     if not cart_items(db, _cart()):
         flash("Seu carrinho está vazio.")
         return redirect(url_for("shop.home"))
-    method = request.values.get("method", "stripe")
-    method = method if method in ("stripe", "pix") else "stripe"
-    if method == "pix" and not setting_int("manual_pix_pct") and not setting("pix_key"):
-        method = "stripe"
+    method = "stripe"          # o pagamento é só pela Stripe (cartão ou PIX dentro dela)
     delivery = request.values.get("delivery", "envio")
     if request.method == "GET":
-        saved = _saved_address(db, user)
-        uf = (saved["uf"] if saved else "") if me_active() else session.get("uf", "")
-        return render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery),
-                               pix=price_cart(db, _cart(), uf, coupon, "pix"), coupon=coupon, ufs=UFS, uf=uf,
-                               user=user, method=method, delivery=delivery,
-                               pickup=setting("pickup_enabled") == "1", pix_pct=setting_int("manual_pix_pct"),
-                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready(), me=me_active(),
-                               saved=saved)
+        _restore_cart(cursors[0].fetchone() if user else None)
+        row = cursors[1].fetchone() if user else None
+        saved = dict(row) if row else None
+        me = me_active()
+        option = _saved_option(db, coupon) if me else None
+        uf = (saved["uf"] if saved else "") if me else session.get("uf", "")
+        choice = session.get("ship") if option else None
+        return render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery, option),
+                               coupon=coupon, ufs=UFS, uf=uf, user=user, method=method, delivery=delivery,
+                               pickup=setting("pickup_enabled") == "1", stripe_ready=_stripe_ready(), me=me,
+                               saved=saved, ship=choice, option=option, handling=setting_int("handling_days"))
     form = request.form
     uf = form.get("uf", "").upper()
     delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
@@ -937,6 +1049,15 @@ def returned():
                     raise
         except StripeUnavailable:
             pass
+        order = db.execute("SELECT status FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if order is not None and order["status"] in ("paid", "preparing", "shipped", "delivered"):
+        # Pedido pago: o carrinho, o frete guardado e o cupom já cumpriram o papel.
+        for key in ("cart", "ship", "shop_coupon"):
+            session.pop(key, None)
+        user = current_user()
+        if user:
+            with db:
+                db.execute("DELETE FROM shop_carts WHERE user_id=?", (user["id"],))
     return redirect(url_for("shop.order", order_id=order_id), code=303)
 
 

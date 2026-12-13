@@ -280,6 +280,15 @@ button:not(:disabled):active,.button:active,a.explore-link:active{transform:scal
 .pw-toggle[aria-pressed="true"] {color:#8a5a14}
 @media(max-width:30rem){.sound-launch{display:none}}
 
+/* Carrinho fixo: sempre à mão em qualquer página quando há itens, e em toda a loja */
+.cart-fab {position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5.2rem);z-index:40;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem .95rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.22);text-decoration:none;font:650 .9rem var(--sans);transition:transform .15s}
+.cart-fab:hover {transform:translateY(-2px)}
+.cart-fab .cart-badge {position:absolute;top:-.35rem;right:-.2rem;box-shadow:0 0 0 2px var(--bg,#fff)}
+.cart-fab-label {display:none}
+body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
+@media (min-width:56rem){.cart-fab{bottom:1.4rem;right:1.4rem}.cart-fab-label{display:inline}}
+@media print{.cart-fab{display:none}}
+
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
    mantém a explicação dos aceites legível também em telas de computador. */
@@ -672,4 +681,10 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .meter i {display:block;height:100%;background:var(--accent)}
 .meter.hot i {background:var(--danger)}
 @media (max-width:640px){.hbars li{grid-template-columns:5.5rem 1fr auto}.funnel li{grid-template-columns:1fr}}
+
+/* Submenu da Loja no painel do dono: Pedidos, Catálogo, Frete e regras, Avaliações. */
+.admin-subnav { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.35rem 0 1rem; padding: .35rem; border: 1px solid var(--line, #d9d0bd); border-radius: 12px; background: var(--surface, #fffdf8); }
+.admin-subnav a { padding: .4rem .8rem; border-radius: 8px; font-size: .9rem; text-decoration: none; color: inherit; }
+.admin-subnav a:hover { background: rgba(120, 90, 40, .1); }
+.admin-subnav a[aria-current="page"] { background: var(--ink, #2b2418); color: var(--paper, #fffdf8); }
 

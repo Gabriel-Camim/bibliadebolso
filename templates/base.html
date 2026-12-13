@@ -31,6 +31,32 @@
       d.dataset.theme = t;
     })();
   </script>
+  {# Música ligada: a faixa começa a tocar já no <head>, antes do resto da página carregar, para quase não haver silêncio
+     entre uma tela e outra. O sound.js (que carrega depois) assume esse mesmo elemento de áudio. #}
+  <script>
+    (function () {
+      try {
+        var d = document.documentElement, st = d.dataset.cookies === "preferences" ? localStorage : sessionStorage;
+        var p = JSON.parse(st.getItem("biblia.som.v1") || "{}");
+        if (!p.music || !window.Audio) return;
+        var track = /^[a-z-]+$/.test(p.track || "") ? p.track : "amanhecer";
+        var s = JSON.parse(sessionStorage.getItem("biblia.som.pos") || "null"), at = 0;
+        if (s && s.track === track && Date.now() - s.at < 45000) at = s.time + (Date.now() - s.at) / 1000;
+        var a = new Audio(); a.loop = true; a.preload = "auto"; a.volume = 0;
+        a.dataset.track = track; a.dataset.resumed = at ? "1" : ""; a.dataset.early = "1";
+        var vol = Math.min(1, Math.max(0, +p.musicVol || 0)) * 0.8;
+        a.addEventListener("loadedmetadata", function () {
+          try { if (at && a.duration) a.currentTime = at % a.duration; } catch (e) {}
+          var r = a.play();
+          if (r && r.then) r.then(function () {
+            var i = 0, iv = setInterval(function () { i++; try { a.volume = Math.min(1, vol * i / 8); } catch (e) {} if (i >= 8) clearInterval(iv); }, 30);
+          }, function () {});
+        }, { once: true });
+        a.src = "/static/audio/" + track + ".m4a";
+        window.__bibliaAudio = a;
+      } catch (e) {}
+    })();
+  </script>
   <meta name="theme-color" content="#f6f1e4">
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta name="description" content="{% block description %}Descubra um versículo, procure palavras na Bíblia e siga planos de leitura no seu ritmo. Estude cada passagem com um guia de IA.{% endblock %}">
@@ -106,6 +132,9 @@
     <a href="{{ url_for('journey.practice') }}" {% if request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood') %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>
     <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo</span></a>
   </nav>
+  {% if cart_count or request.path.startswith('/loja') %}{% if not request.path.startswith(('/loja/carrinho', '/loja/finalizar', '/ademir')) %}
+  <a class="cart-fab" href="{{ url_for('shop.cart') }}" aria-label="Carrinho{% if cart_count %}, {{ cart_count }} {{ 'item' if cart_count == 1 else 'itens' }}{% endif %}">{{ icon('bag',22) }}<span class="cart-fab-label">Carrinho</span>{% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}</a>
+  {% endif %}{% endif %}
   {% block scripts %}{% endblock %}
   {% include 'tutorial.html' %}
 </body></html>

@@ -346,7 +346,7 @@ def create_app(config=None):
             # Só respostas que se declaram públicas (mapa de páginas, imagens da loja) mantêm o cache que pediram.
             if "public" not in response.headers.get("Cache-Control", ""):
                 response.headers["Cache-Control"] = "no-store"
-        elif response.status_code in (200, 304) and asset_version:
+        elif response.status_code in (200, 206, 304) and asset_version:       # 206: o navegador pede o áudio aos pedaços (Range)
             if request.args.get("v") == asset_version:
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):

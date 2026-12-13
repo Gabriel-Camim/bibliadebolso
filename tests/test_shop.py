@@ -89,7 +89,7 @@ class ShopTest(TestCase):
         self.add(self.guest, 1)
         one = self.guest.get("/loja/carrinho").get_data(as_text=True)
         self.assertIn("49,90", one)
-        self.assertIn("Leve mais 1 e ganhe 10%", one)
+        self.assertIn("ganhe <strong>10% de desconto</strong>", one)
         self.add(self.guest, 1)
         two = self.guest.get("/loja/carrinho").get_data(as_text=True)
         self.assertIn("Desconto por quantidade (10%)", two)
@@ -136,16 +136,20 @@ class ShopTest(TestCase):
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(23,)])
         self.assertEqual(self.query("SELECT count(*) FROM shop_nfc"), [(2,)])
 
-    def test_manual_pix_discount_and_owner_confirmation(self):
+    def test_payment_is_only_stripe_and_the_owner_still_runs_the_order(self):
         self.add(self.guest, 1)
-        response = self.checkout(self.guest, method="pix")
+        checkout = self.guest.get("/loja/finalizar").get_data(as_text=True)
+        self.assertNotIn("PIX manual", checkout)
+        self.assertNotIn("pela Stripe", checkout)
+        self.assertIn("Cartão ou PIX", checkout)
+        response = self.checkout(self.guest, method="pix")        # um pedido antigo de PIX manual no formulário não vale mais
         self.assertEqual(response.status_code, 303)
+        self.assertTrue(response.headers["Location"].startswith("https://checkout.stripe.test/"))
         order = self.query("SELECT id,pix_discount,total,status FROM shop_orders")[0]
-        self.assertEqual(order[1:], (250, 4990 - 250 + 1490, "awaiting_pix"))
-        self.assertIn("Pague por PIX", self.guest.get(f"/loja/pedido/{order[0]}").get_data(as_text=True))
-        # Só o dono confirma.
+        self.assertEqual(order[1:], (0, 4990 + 1490, "pending"))
+        # Só o dono mexe no pedido.
         self.assertEqual(self.post(self.guest, f"/ademir/loja/pedidos/{order[0]}", action="pago").status_code in (302, 303, 403, 404), True)
-        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("awaiting_pix",)])
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("pending",)])
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="pago")
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="enviar", carrier="Correios", tracking="ab123456789br")
@@ -153,6 +157,31 @@ class ShopTest(TestCase):
         self.assertEqual(row, ("shipped", "AB123456789BR"))
         page = self.guest.get(f"/loja/pedido/{order[0]}").get_data(as_text=True)
         self.assertIn("rastreamento.correios.com.br", page)
+
+    def test_quantity_stepper_cart_button_and_more_than_three_units(self):
+        page = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        self.assertIn('id="qty"', page)
+        self.assertIn("lote", page.lower())                      # caminho para compra em quantidade
+        self.add(self.guest, 6)
+        cart = self.guest.get("/loja/carrinho").get_data(as_text=True)
+        self.assertIn('name="qty_biblia-nfc" value="6"', cart)
+        self.assertIn("cart-fab", self.guest.get("/loja").get_data(as_text=True))       # botão fixo do carrinho
+        self.assertNotIn("cart-fab", cart)                                              # e some na própria página do carrinho
+        removed = self.post(self.guest, "/loja/carrinho/atualizar", remove="biblia-nfc")
+        self.assertIn(removed.status_code, (302, 303))
+        self.assertNotIn('name="qty_biblia-nfc"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+
+    def test_admin_menu_has_a_shop_tab_and_keeps_the_menu_everywhere(self):
+        for path in ("/ademir/cupons", "/ademir/afiliados", "/ademir/loja/configuracao", "/ademir/loja/avaliacoes"):
+            html = self.owner.get(path).get_data(as_text=True)
+            self.assertIn('aria-label="Administração"', html, path)
+            self.assertIn('href="/ademir/loja"', html, path)                # aba "Loja" no menu de cima
+            self.assertIn('href="/ademir/cupons"', html, path)
+            self.assertIn('href="/ademir/afiliados"', html, path)
+        shop_pages = [self.owner.get(p).get_data(as_text=True) for p in ("/ademir/loja/configuracao", "/ademir/loja/avaliacoes")]
+        for html in shop_pages:
+            self.assertIn('aria-label="Loja"', html)                          # submenu: Pedidos, Catálogo, Frete e regras, Avaliações
+            self.assertIn("/ademir/loja/configuracao", html)
 
     def test_nfc_tap_counts_and_awards_xp(self):
         self.add(self.partner, 1)
@@ -191,8 +220,8 @@ class ShopTest(TestCase):
         order = self.query("SELECT id,discount,coupon,affiliate_id FROM shop_orders")[0]
         self.assertEqual(order[1:], (499, code, 1))
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="pago")
-        # 10% de (49,90 − 10% cupom − 5% PIX) = comissão sobre os produtos
-        base = 4990 - 499 - round((4990 - 499) * 5 / 100)
+        # 10% de (49,90 − 10% cupom) = comissão sobre os produtos
+        base = 4990 - 499
         self.assertEqual(self.query("SELECT amount_cents FROM affiliate_commissions"), [(round(base * 10 / 100),)])
         self.assertEqual(self.query("SELECT uses FROM coupons WHERE code=?", code), [(1,)])
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="reembolsar")

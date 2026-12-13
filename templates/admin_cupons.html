@@ -1,9 +1,11 @@
 {% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
 {% block title %}Cupons · bibliadebolso.com{% endblock %}
 {% block content %}
+<section class="ap">{{ nav('coupons') }}</section>
 <div class="page-head"><div><span class="tag">Administração</span><h1>Cupons</h1>
   <p>Cada cupom é criado também na Stripe, que aplica o desconto e controla o limite de usos. Ambiente: <strong>{{ 'produção' if live else 'teste' }}</strong>.</p></div>
-  <a class="button secondary" href="{{ url_for('affiliates.admin_affiliates') }}">Afiliados</a></div>
+</div>
 <form method="post" class="card admin-form">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h2>Novo cupom</h2>

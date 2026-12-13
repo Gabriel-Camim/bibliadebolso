@@ -50,3 +50,9 @@
 .meter i {display:block;height:100%;background:var(--accent)}
 .meter.hot i {background:var(--danger)}
 @media (max-width:640px){.hbars li{grid-template-columns:5.5rem 1fr auto}.funnel li{grid-template-columns:1fr}}
+
+/* Submenu da Loja no painel do dono: Pedidos, Catálogo, Frete e regras, Avaliações. */
+.admin-subnav { display: flex; flex-wrap: wrap; gap: .35rem; margin: -.35rem 0 1rem; padding: .35rem; border: 1px solid var(--line, #d9d0bd); border-radius: 12px; background: var(--surface, #fffdf8); }
+.admin-subnav a { padding: .4rem .8rem; border-radius: 8px; font-size: .9rem; text-decoration: none; color: inherit; }
+.admin-subnav a:hover { background: rgba(120, 90, 40, .1); }
+.admin-subnav a[aria-current="page"] { background: var(--ink, #2b2418); color: var(--paper, #fffdf8); }

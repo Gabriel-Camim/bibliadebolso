@@ -28,20 +28,37 @@
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <input type="hidden" name="slug" value="{{ p.slug }}">
         {% if p.stock > 0 %}
-        <fieldset class="tiers"><legend>Quantidade</legend>
-          {% for q, t in tiers %}
-          <label class="tier"><input type="radio" name="qty" value="{{ q }}" {{ 'checked' if q==1 }} data-total="{{ t.after|brl }}" data-each="{{ (t.after // q)|brl }}">
-            <span class="tier-body"><strong>{{ q }} {{ 'unidade' if q==1 else 'unidades' }}</strong>
-              <em>{% if t.discount_pct and q>1 %}{{ t.discount_pct }}% de desconto{% elif q==1 %}preço normal{% endif %}</em></span>
-            <span class="tier-price"><strong>{{ t.after|brl }}</strong>{% if t.discount %}<s>{{ t.subtotal|brl }}</s>{% endif %}</span>
-          </label>{% endfor %}
-        </fieldset>
-        <p class="shop-price"><strong id="price-now">{{ tiers[0][1].after|brl }}</strong>
-          {% if p.compare_cents > p.price_cents %}<s>{{ p.compare_cents|brl }}</s>{% endif %}</p>
-        <button class="button primary shop-cta" type="submit">{{ icon('bag',18) }} Adicionar ao carrinho</button>
+        <div class="qty-block" id="qty-block" data-table='{{ table|tojson }}' data-free="{{ free_at }}" data-name="{{ p.name }}">
+          <label for="qty">Quantidade</label>
+          <div class="qty-row">
+            <div class="stepper"><button type="button" class="step" data-step="-1" aria-label="Diminuir a quantidade">−</button>
+              <input id="qty" name="qty" type="number" inputmode="numeric" min="{{ p.min_qty }}" max="{{ limit }}" value="{{ p.min_qty if p.min_qty > 1 else 1 }}" aria-describedby="qty-hint">
+              <button type="button" class="step" data-step="1" aria-label="Aumentar a quantidade">+</button></div>
+            <p class="shop-price"><strong id="price-now">{{ table[0].total|brl }}</strong> <s id="price-full" hidden></s>
+              {% if p.compare_cents > p.price_cents %}<s class="compare">{{ p.compare_cents|brl }}</s>{% endif %}
+              <small id="price-each"></small></p>
+          </div>
+          <p class="qty-hint" id="qty-hint" aria-live="polite"></p>
+          <ul class="deal-steps" aria-label="Descontos por quantidade">
+            <li data-q="1"><strong>1 un.</strong><span>preço normal</span></li>
+            {% if bundle2 %}<li data-q="2"><strong>2 un.</strong><span>{{ bundle2 }}% de desconto</span></li>{% endif %}
+            {% if bundle3 %}<li data-q="3"><strong>3 ou mais</strong><span>{{ bundle3 }}% de desconto</span></li>{% endif %}
+          </ul>
+          {% if free_at %}<div class="free-bar" id="free-bar" role="status" hidden><span id="free-fill"></span></div><p class="shop-fine" id="free-text"></p>{% endif %}
+        </div>
+        {% if in_cart %}<p class="shop-fine incart">{{ icon('bag',14) }} Você já tem {{ in_cart }} no carrinho. <a href="{{ url_for('shop.cart') }}">Ver carrinho</a></p>{% endif %}
+        <div class="buy-actions">
+          <button class="button primary shop-cta" type="submit">{{ icon('bag',18) }} Adicionar ao carrinho</button>
+          <button class="button secondary" type="submit" name="go" value="checkout">Comprar agora</button>
+        </div>
         {% if p.stock <= low %}<p class="shop-stock warn">Restam apenas {{ p.stock }} em estoque.</p>{% endif %}
         {% else %}<p class="shop-stock warn">Esgotado no momento. Volte em breve.</p>{% endif %}
       </form>
+      <aside class="bulk-card" aria-label="Compra em lote">
+        <div><strong>{{ icon('gift',18) }} Precisa de mais{% if limit %} de {{ limit }}{% endif %}?</strong>
+          <span>Lotes para igreja, evento, grupo e revenda, com preço por faixa e envio para o Brasil todo.</span></div>
+        <a class="button secondary small" href="{{ url_for('shop.wholesale') }}">Ver preços de atacado</a>
+      </aside>
       <div class="shop-ship" data-slug="{{ p.slug }}">
         {% if me %}<div class="me-quote" data-me-quote data-url="{{ url_for('shop.shipping_options') }}" data-slug="{{ p.slug }}">
           <label for="me-cep">{{ icon('truck',16) }} Calcule o frete e o prazo pelo CEP</label>
@@ -73,7 +90,7 @@
     {% for r in reviews %}<blockquote><p class="stars" aria-label="{{ r.rating }} de 5">{{ '★' * r.rating }}{{ '☆' * (5 - r.rating) }}</p><p>{{ r.body }}</p><footer>{{ r.name }} · compra verificada</footer></blockquote>{% endfor %}</section>{% endif %}
 
   {% if p.stock > 0 %}<div class="shop-sticky" id="sticky-buy" hidden>
-    <div><strong>{{ p.name }}</strong><span id="sticky-price">{{ tiers[0][1].after|brl }}</span></div>
+    <div><strong>{{ p.name }}</strong><span id="sticky-price">{{ table[0].total|brl if table else "" }}</span></div>
     <button class="button primary" type="submit" form="buy-form">Comprar</button></div>{% endif %}
 </section>
 <script defer src="{{ url_for('static', filename='shop.js') }}"></script>

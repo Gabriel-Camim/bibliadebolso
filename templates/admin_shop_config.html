@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
 {% block title %}Frete e regras · loja{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
 {% block content %}
-<section class="shop admin-shop">
+<section class="shop admin-shop"><div class="ap">{{ nav('shopcfg') }}</div>
 <div class="page-head"><div><span class="tag">Administração</span><h1>Frete e regras da loja</h1></div><a class="button secondary" href="{{ url_for('shop.admin_home') }}">Voltar</a></div>
 <div class="card admin-form" id="me-conexao"><h2>Conexão com o Melhor Envio</h2>
   {% if me_conn.mode == 'oauth' %}

@@ -3,40 +3,76 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
 {% block content %}
 <section class="shop shop-cart">
-  <div class="page-head"><div><span class="tag">Loja</span><h1>Seu carrinho</h1></div></div>
+  <div class="page-head"><div><span class="tag">Loja</span><h1>Seu carrinho</h1></div>
+    <a class="button secondary" href="{{ url_for('shop.home') }}">Continuar comprando</a></div>
   {% if not c.lines %}
-    <div class="card"><p>Seu carrinho está vazio.</p><a class="button primary" href="{{ url_for('shop.home') }}">Ver a Bíblia NFC</a></div>
+    <div class="card cart-empty"><p>Seu carrinho está vazio.</p>
+      <p class="shop-fine">Encoste o celular no chaveiro e o versículo do dia abre na hora, sem aplicativo.</p>
+      <a class="button primary" href="{{ url_for('shop.home') }}">Ver a Bíblia NFC</a></div>
   {% else %}
   <div class="cart-grid">
-    <form method="post" action="{{ url_for('shop.cart_update') }}" class="card cart-items">
+    <div class="cart-main">
+    <form method="post" action="{{ url_for('shop.cart_update') }}" class="card cart-items" id="cart-form">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% for p, q in c.lines %}
       <div class="cart-line"><img src="{{ images(p)[0] }}" alt="" width="64" height="78">
-        <div><strong>{{ p.name }}</strong><small>{{ p.price_cents|brl }} cada</small></div>
-        <label class="qty"><span class="visually-concealed">Quantidade</span><input type="number" name="qty_{{ p.slug }}" value="{{ q }}" min="0" max="{{ [p.max_qty, p.stock]|min }}"></label>
-        <strong>{{ (p.price_cents * q)|brl }}</strong></div>{% endfor %}
-      {% if me %}<p class="shop-fine cart-uf">{{ icon('truck',14) }} O frete é calculado pelo CEP na próxima etapa, com as opções de transportadora.</p>
-      <button class="button secondary small" type="submit">Atualizar quantidades</button>
-      {% else %}<div class="cart-uf"><label for="cart-uf">Entregar em</label><select id="cart-uf" name="uf"><option value="">Escolha o estado</option>{% for u in ufs %}<option value="{{ u }}" {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>
-        <button class="button secondary small" type="submit">Atualizar</button></div>{% endif %}
+        <div class="cart-name"><strong>{{ p.name }}</strong>
+          <small>{{ p.price_cents|brl }} cada{% if p.kind == 'lote' %} · lote{% endif %}</small>
+          {% if p.stock <= 5 and p.stock > 0 %}<small class="warn">Restam {{ p.stock }} em estoque</small>{% endif %}</div>
+        <div class="stepper small"><button type="button" class="step" data-step="-1" aria-label="Diminuir">−</button>
+          <input type="number" name="qty_{{ p.slug }}" value="{{ q }}" min="{{ p.min_qty }}" max="{{ [p.max_qty, p.stock]|min }}" inputmode="numeric" aria-label="Quantidade de {{ p.name }}">
+          <button type="button" class="step" data-step="1" aria-label="Aumentar">+</button></div>
+        <strong class="cart-total">{{ (p.price_cents * q)|brl }}</strong>
+        <button class="link-quiet cart-remove" type="submit" name="remove" value="{{ p.slug }}" formnovalidate aria-label="Remover {{ p.name }}">Remover</button></div>{% endfor %}
+      <noscript><button class="button secondary small" type="submit">Atualizar quantidades</button></noscript>
+      {% if c.next_bundle %}<p class="cart-nudge">{{ icon('gift',16) }} Leve mais <strong>{{ c.next_bundle[0] }}</strong> e ganhe <strong>{{ c.next_bundle[1] }}% de desconto</strong> no pedido todo.</p>{% endif %}
     </form>
+
+    {% if me %}
+    <section class="card cart-ship" id="cart-ship" data-url="{{ url_for('shop.shipping_options') }}" data-save="{{ url_for('shop.cart_ship') }}"
+             data-cep="{{ ship.cep if ship else '' }}" data-service="{{ ship.service if ship else '' }}" data-handling="{{ handling }}">
+      <h2>{{ icon('truck',18) }} Frete e prazo</h2>
+      <label for="cart-cep">Seu CEP</label>
+      <div class="ship-row"><input id="cart-cep" class="me-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code" value="{{ ship.cep if ship else '' }}">
+        <button class="button secondary me-go" type="button">Calcular</button></div>
+      <div class="me-list" aria-live="polite"><p class="shop-fine">Digite o CEP para ver as transportadoras, os prazos e escolher a sua.</p></div>
+      <p class="shop-fine" id="cart-eta" aria-live="polite"></p>
+      <p class="shop-fine">{{ icon('lock',14) }} Guardamos a sua escolha: ela já vem marcada na finalização.</p>
+    </section>
+    {% endif %}
+
+    {% if others %}<section class="card cart-more"><h2>Combina com</h2>
+      <div class="more-grid">{% for o in others %}
+        <form method="post" action="{{ url_for('shop.cart_add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="slug" value="{{ o.slug }}">
+          <img src="{{ images(o)[0] }}" alt="" width="56" height="68" loading="lazy"><div><strong>{{ o.name }}</strong><small>{{ o.price_cents|brl }}</small></div>
+          <button class="button secondary small" type="submit">Adicionar</button></form>{% endfor %}</div></section>{% endif %}
+    </div>
+
     <aside class="card cart-summary">
       <h2>Resumo</h2>
-      {% if c.free_missing and c.free_at %}<div class="free-bar" role="status"><span style="width:{{ [100, (c.after * 100 // c.free_at)]|min }}%"></span></div>
-        <p class="shop-fine">{{ icon('truck',14) }} Faltam <strong>{{ c.free_missing|brl }}</strong> para o frete grátis.</p>
-      {% elif c.free_at %}<p class="shop-fine ok">{{ icon('check',14) }} Você ganhou frete grátis.</p>{% endif %}
-      {% if c.next_bundle %}<p class="shop-fine">{{ icon('gift',14) }} Leve mais {{ c.next_bundle[0] }} e ganhe {{ c.next_bundle[1] }}% de desconto.</p>{% endif %}
+      {% if c.free_at %}
+        {% if c.free_missing %}<div class="free-bar" role="status"><span style="width:{{ [100, (c.after * 100 // c.free_at)]|min }}%"></span></div>
+          <p class="shop-fine">{{ icon('truck',14) }} Faltam <strong>{{ c.free_missing|brl }}</strong> para o frete grátis.</p>
+        {% else %}<p class="shop-fine ok">{{ icon('check',14) }} Você ganhou frete grátis.</p>{% endif %}
+      {% endif %}
       <dl class="sum"><div><dt>Produtos</dt><dd>{{ c.subtotal|brl }}</dd></div>
         {% if c.discount %}<div class="ok"><dt>{{ 'Cupom ' ~ coupon.code if c.discount_reason=='coupon' else 'Desconto por quantidade' }} ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
-        <div><dt>Frete{% if c.ship and c.ship[1] %} <small>({{ c.ship[1] }}–{{ c.ship[2] }} dias úteis)</small>{% endif %}</dt>
-          <dd>{% if not c.ship and me %}calculado pelo CEP{% elif not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
-        <div class="total"><dt>Total</dt><dd>{{ c.total|brl }}</dd></div></dl>
-      {% if pix and pix.pix_discount %}<p class="shop-fine ok">{{ icon('check',14) }} No PIX manual: <strong>{{ pix.total|brl }}</strong> ({{ pix_pct }}% a mais de desconto).</p>{% endif %}
-      <a class="button primary shop-cta" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
+        <div><dt>Frete{% if option %} <small id="sum-ship-name">({{ option.label }})</small>{% else %}<small id="sum-ship-name"></small>{% endif %}</dt>
+          <dd id="sum-ship">{% if me and not option %}escolha acima{% elif not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
+        <div class="total"><dt>Total</dt><dd id="sum-total">{{ c.total|brl }}</dd></div></dl>
+      {% if me and not option %}<p class="shop-fine" id="sum-note">O total final aparece assim que você escolher o frete.</p>{% endif %}
+      <a class="button primary shop-cta" id="go-checkout" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
+      <ul class="shop-trust compact">
+        <li>{{ icon('lock',16) }} Pagamento seguro, no cartão ou PIX</li>
+        <li>{{ icon('shield',16) }} 7 dias para desistir, por lei</li>
+        <li>{{ icon('truck',16) }} Postamos em até {{ handling }} dias úteis, com rastreio</li>
+        {% if sold %}<li>{{ icon('heart',16) }} {{ sold }} Bíblias NFC já enviadas</li>{% endif %}
+      </ul>
       {% if coupon %}<form method="post" action="{{ url_for('shop.cart_coupon') }}" class="coupon-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="remover" value="1"><p class="shop-fine">Cupom <strong>{{ coupon.code }}</strong> <button class="link-quiet">remover</button></p></form>
       {% else %}<details class="coupon-box"><summary>Tem um cupom?</summary><form method="post" action="{{ url_for('shop.cart_coupon') }}" class="coupon-form">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input name="code" maxlength="24" autocomplete="off" autocapitalize="characters" placeholder="Código" aria-label="Código do cupom"><button class="button secondary small">Aplicar</button></form></details>{% endif %}
     </aside>
   </div>{% endif %}
 </section>
+<script defer src="{{ url_for('static', filename='shop.js') }}"></script>
 {% endblock %}

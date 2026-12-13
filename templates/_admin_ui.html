@@ -1,14 +1,23 @@
 {# Peças visuais compartilhadas entre as telas de administração. Gráficos são SVG puro, sem biblioteca. #}
 {% macro nav(active) %}
+{% set shop_keys = ['shop','catalog','shopcfg','reviews'] %}
 <nav class="admin-nav" aria-label="Administração">
   {% for key, label, endpoint in [
     ('home','Contas','accounts.admin_home'), ('metrics','Métricas','admin_panels.overview'), ('users','Usuários (ICP)','admin_panels.users'),
-    ('ia','IA','admin_panels.ai_panel'), ('shop','Pedidos','shop.admin_home'), ('catalog','Catálogo','shop.admin_catalog'), ('crm','CRM','crm.home'),
-    ('aff','Afiliados','affiliates.admin_affiliates'), ('campaigns','Campanhas','crm.campaigns'),
-    ('coupons','Cupons','affiliates.admin_coupons'), ('plans','Planos','plans.admin_plans'), ('support','Suporte','panel.admin_support'), ('billing','Checkout','billing.admin_checkout')] %}
+    ('ia','IA','admin_panels.ai_panel'), ('shop','Loja','shop.admin_home'), ('crm','CRM','crm.home'),
+    ('aff','Afiliados','affiliates.admin_affiliates'), ('coupons','Cupons','affiliates.admin_coupons'), ('campaigns','Campanhas','crm.campaigns'),
+    ('plans','Planos','plans.admin_plans'), ('support','Suporte','panel.admin_support'), ('billing','Checkout','billing.admin_checkout')] %}
+  <a href="{{ url_for(endpoint) }}"{% if key == active or (key == 'shop' and active in shop_keys) %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% if active in shop_keys %}
+<nav class="admin-nav admin-subnav" aria-label="Loja">
+  {% for key, label, endpoint in [('shop','Pedidos','shop.admin_home'), ('catalog','Catálogo','shop.admin_catalog'),
+    ('shopcfg','Frete e regras','shop.admin_config'), ('reviews','Avaliações','shop.admin_reviews')] %}
   <a href="{{ url_for(endpoint) }}"{% if key == active %} aria-current="page"{% endif %}>{{ label }}</a>
   {% endfor %}
 </nav>
+{% endif %}
 {% endmacro %}
 
 {% macro spark(values, label='', height=48, color='var(--gold)') %}

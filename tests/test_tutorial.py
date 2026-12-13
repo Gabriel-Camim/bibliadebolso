@@ -137,5 +137,5 @@ class SoundAssets(TestCase):
             page = app.test_client().get("/entrar").get_data(as_text=True)
             self.assertEqual(page.count("data-sound-open"), 2)
             self.assertIn("sound.js", page)
-            self.assertNotIn("audio/", page)            # as trilhas só são pedidas depois que a pessoa liga a música
+            self.assertNotIn("amanhecer.m4a", page)     # nenhuma trilha é pedida antes de a pessoa ligar a música (o script do head só pede se já estiver ligada)
             self.assertIn("/static/audio/", script)

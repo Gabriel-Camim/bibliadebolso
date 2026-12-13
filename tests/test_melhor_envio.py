@@ -35,6 +35,8 @@ class Response:
 
 class MelhorEnvioTest(TestCase):
     def setUp(self):
+        self.enterContext(patch("shop._stripe_ready", return_value=True))        # o pagamento é só Stripe: nos testes ela é simulada
+        self.enterContext(patch("shop._start_stripe", side_effect=lambda order_id: __import__("flask").redirect(f"/loja/pedido/{order_id}", code=303)))
         melhor_envio.clear_cache()
         directory = self.enterContext(TemporaryDirectory())
         self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=Path(directory) / "t.sqlite3",
@@ -102,7 +104,6 @@ class MelhorEnvioTest(TestCase):
         first = data["options"][0]
         self.assertEqual(first["ship"], 1800)
         self.assertEqual(first["total"], 4990 + 1800)
-        self.assertLess(first["total_pix"], first["total"])
         method, url, body, headers = self.calls[0]
         self.assertTrue(url.startswith("https://sandbox.melhorenvio.com.br"))
         self.assertEqual(headers["Authorization"], "Bearer token-de-teste")
@@ -237,7 +238,7 @@ class MelhorEnvioTest(TestCase):
         self.assertNotIn('id="ship-uf"', product)
         cart = self.guest.get("/loja/carrinho").get_data(as_text=True)
         self.assertNotIn('id="cart-uf"', cart)
-        self.assertIn("calculado pelo CEP", cart)
+        self.assertIn('id="cart-ship"', cart)
         # desligada, volta o seletor por estado
         self.post(self.owner, "/ademir/loja/configuracao", me_origin_cep="01310-100", free_shipping_cents="0")
         self.assertIn('id="ship-uf"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))

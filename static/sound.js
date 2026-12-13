@@ -134,8 +134,10 @@
   }
   function ensureAudio() {
     if (audio) return audio;
-    audio = new Audio();
-    audio.loop = true; audio.preload = "auto"; audio.volume = 0;
+    // Música já ligada: o <head> da página começou a tocar a faixa; aqui só se assume esse mesmo elemento.
+    audio = window.__bibliaAudio || new Audio();
+    window.__bibliaAudio = null;
+    if (!audio.dataset.early) { audio.loop = true; audio.preload = "auto"; audio.volume = 0; }
     audio.addEventListener("timeupdate", rememberPosition);
     audio.addEventListener("play", paint); audio.addEventListener("pause", paint);
     return audio;
@@ -156,6 +158,14 @@
   function startMusic(fromStart = false) {
     const el = ensureAudio();
     let resumed = false;
+    if (el.dataset.early && el.dataset.track === prefs.track) {
+      // Já está tocando (ou esperando o toque da pessoa): não troca a faixa nem reinicia.
+      delete el.dataset.early;
+      if (!el.paused) { waiting = false; mediaSession(); el.volume = Math.max(el.volume, 0); fadeTo(target(), 250); return; }
+      if (el.readyState >= 1) return go(el);
+      el.addEventListener("loadedmetadata", () => go(el), { once: true });
+      return;
+    }
     if (el.dataset.track !== prefs.track) {
       el.dataset.track = prefs.track;
       el.src = trackUrl();

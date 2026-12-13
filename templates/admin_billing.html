@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% from "_admin_ui.html" import nav %}
 {% block title %}Checkout e vendas · bibliadebolso.com{% endblock %}
 {% block content %}
 <section class="account-admin billing-page">
   <link rel="stylesheet" href="{{ url_for('static', filename='billing.css') }}">
-  <a class="billing-back" href="{{ url_for('accounts.admin_home') }}">← Administração</a>
+  <div class="ap">{{ nav('billing') }}</div>
   <h1>Checkout e vendas</h1>
   {# Os valores vêm dos webhooks, inclusive nas renovações automáticas. O
      valor ajustado desconta estornos e inclui movimentos de contestação. #}
