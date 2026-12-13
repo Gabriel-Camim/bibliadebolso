@@ -250,6 +250,15 @@ def _why(data):
 
 # ───────────────────────── Embalagem e cotação ─────────────────────────
 
+DEFAULT_SERVICES = "1,2,3,4,17,34"   # PAC, SEDEX, .Package, .Com, Mini Envios, Loggi Ponto
+
+
+def _requested(settings):
+    """Serviços pedidos na cotação: os permitidos no admin ou, se vazio, os principais. A resposta diz quais a conta atende."""
+    chosen = ",".join(re.findall(r"\d+", (settings or {}).get("me_services") or ""))
+    return chosen or DEFAULT_SERVICES
+
+
 MIN_BOX = {"width": 11, "length": 16, "height": 2}
 
 
@@ -294,9 +303,11 @@ def quote(cep, box, declared_cents, settings):
     body = {"from": {"postal_code": origin}, "to": {"postal_code": cep},
             "products": [{"id": "pacote", "width": box["width"], "height": box["height"], "length": box["length"],
                           "weight": box["weight"], "insurance_value": insured, "quantity": 1}],
-            "options": {"receipt": False, "own_hand": False}}
+            "options": {"receipt": False, "own_hand": False}, "services": _requested(settings)}
     data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
     options = parse_quote(data, settings)
+    if options and refusals(data):
+        current_app.logger.info("Melhor Envio: serviços recusados para %s: %s", cep, "; ".join(refusals(data)))
     if not options:
         current_app.logger.warning("Melhor Envio sem opções para %s (caixa %s): %s", cep, box, "; ".join(refusals(data)) or "resposta vazia: " + json.dumps(data, ensure_ascii=False)[:500])
     if options:     # resposta vazia não fica guardada: corrigir a configuração vale na hora
@@ -323,7 +334,7 @@ def diagnose(cep, box, settings):
     body = {"from": {"postal_code": origin}, "to": {"postal_code": _digits(cep)},
             "products": [{"id": "pacote", "width": box["width"], "height": box["height"], "length": box["length"],
                           "weight": box["weight"], "insurance_value": 0, "quantity": 1}],
-            "options": {"receipt": False, "own_hand": False}}
+            "options": {"receipt": False, "own_hand": False}, "services": _requested(settings)}
     data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
     raw = json.dumps(data, ensure_ascii=False)[:400] if data not in (None, "") else "(vazio)"
     return parse_quote(data, {}), refusals(data), (len(data) if isinstance(data, list) else 0), raw
