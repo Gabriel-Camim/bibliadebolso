@@ -191,6 +191,45 @@ class MelhorEnvioTest(TestCase):
         self.guest.post("/loja/webhook/melhorenvio", data=body, headers={"X-ME-Signature": sig}, content_type="application/json")
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "delivered")
 
+    def test_webhook_accepts_base64_signature_and_the_app_secret(self):
+        import base64
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET me_label_id='b64-etiqueta'")
+        body = json.dumps({"event": "order.posted", "data": {"id": "b64-etiqueta", "tracking": "zz9"}}).encode()
+        sig = base64.b64encode(hmac.new(b"segredo-me", body, hashlib.sha256).digest()).decode()
+        ok = self.guest.post("/loja/webhook/melhorenvio", data=body, headers={"X-ME-Signature": sig}, content_type="application/json")
+        self.assertEqual(ok.status_code, 200)
+        self.assertEqual(self.query("SELECT tracking FROM shop_orders")[0][0], "ZZ9")
+        # também vale o segredo do aplicativo (client secret), sem variável extra
+        self.app.config["MELHOR_ENVIO_CLIENT_SECRET"] = "segredo-do-app"
+        with patch.dict("os.environ", {"MELHOR_ENVIO_WEBHOOK_SECRET": ""}):
+            sig2 = base64.b64encode(hmac.new(b"segredo-do-app", body, hashlib.sha256).digest()).decode()
+            with self.app.app_context():
+                self.assertTrue(melhor_envio.valid_signature(body, sig2))
+                self.assertFalse(melhor_envio.valid_signature(body, ""))
+
+    def test_registration_ping_gets_200_but_unsigned_news_about_an_order_is_refused(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET me_label_id='real-1'")
+        for body in (b"", b"{}", json.dumps({"event": "test", "data": {"id": "nao-existe"}}).encode()):
+            ping = self.guest.post("/loja/webhook/melhorenvio", data=body, content_type="application/json")
+            self.assertEqual(ping.status_code, 200)
+        forged = json.dumps({"event": "order.delivered", "data": {"id": "real-1"}}).encode()
+        self.assertEqual(self.guest.post("/loja/webhook/melhorenvio", data=forged, content_type="application/json").status_code, 401)
+        self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")
+
     def test_disabled_without_token(self):
         with patch.dict("os.environ", {}, clear=False):
             self.app.config["MELHOR_ENVIO_TOKEN"] = ""

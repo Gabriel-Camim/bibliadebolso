@@ -13,6 +13,7 @@ Variáveis de ambiente (na Render):
 
 As medidas da embalagem, os dados do remetente e o CEP de origem ficam em /ademir/loja/configuracao.
 """
+import base64
 import hashlib
 import hmac
 import math
@@ -397,12 +398,23 @@ def tracking_link(code):
     return "https://melhorrastreio.com.br/rastreio/" + code if code else ""
 
 
+def webhook_secrets():
+    """Chaves aceitas na assinatura: a do aviso (se houver) e o segredo do aplicativo, que é o que o Melhor Envio usa."""
+    return [s for s in (webhook_secret(), client_secret()) if s]
+
+
 def valid_signature(body, header):
-    secret = webhook_secret()
-    if not secret or not header:
+    """X-ME-Signature = HMAC-SHA256 do corpo com o segredo do aplicativo; aceita base64 (o que eles enviam) e hexadecimal."""
+    header = (header or "").strip()
+    if header[:7].lower() == "sha256=":
+        header = header[7:]
+    if not header:
         return False
-    expected = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
-    return hmac.compare_digest(expected, header.strip().lower().removeprefix("sha256="))
+    for secret in webhook_secrets():
+        mac = hmac.new(secret.encode(), body, hashlib.sha256)
+        if hmac.compare_digest(base64.b64encode(mac.digest()).decode(), header) or hmac.compare_digest(mac.hexdigest(), header.lower()):
+            return True
+    return False
 
 
 def clear_cache():

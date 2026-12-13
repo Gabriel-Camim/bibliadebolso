@@ -93,6 +93,19 @@ class OauthTest(TestCase):
             self.assertTrue(melhor_envio.configured())
             self.assertEqual(melhor_envio.connection()["mode"], "oauth")
 
+    def test_connecting_turns_the_zip_quote_on_and_the_admin_says_so(self):
+        self.build()
+        with self.app.app_context():
+            from shop import setting
+            self.assertEqual(setting("me_enabled"), "0")
+        self.connect()
+        with self.app.app_context():
+            from shop import setting
+            self.assertEqual(setting("me_enabled"), "1")
+        page = self.owner.get("/ademir/loja/configuracao").get_data(as_text=True)
+        self.assertIn("calculadora por CEP", page)
+        self.assertIn("falta o <strong>CEP de origem</strong>", page)
+
     def test_return_with_wrong_state_or_error_stores_nothing(self):
         self.build()
         self.owner.get("/ademir/loja/melhorenvio/conectar")

@@ -1297,16 +1297,21 @@ def melhor_envio_webhook():
     """Avisos do Melhor Envio (postado, entregue…). Só vale com a assinatura X-ME-Signature correta."""
     import melhor_envio
     body = request.get_data()
-    if not melhor_envio.valid_signature(body, request.headers.get("X-ME-Signature", "")):
-        return jsonify(error="assinatura inválida"), 401
-    payload = request.get_json(silent=True) or {}
+    signed = melhor_envio.valid_signature(body, request.headers.get("X-ME-Signature", ""))
+    payload = request.get_json(silent=True, force=True)
+    payload = payload if isinstance(payload, dict) else {}
     data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
     label_id = str(data.get("id") or data.get("order_id") or "")
     event = str(payload.get("event") or "")
-    if not label_id:
-        return jsonify(ok=True)
     db = get_db()
-    row = db.execute("SELECT * FROM shop_orders WHERE me_label_id=?", (label_id,)).fetchone()
+    row = db.execute("SELECT * FROM shop_orders WHERE me_label_id=?", (label_id,)).fetchone() if label_id else None
+    if not signed:
+        # O teste feito ao cadastrar a URL no Melhor Envio não toca em nenhum pedido: responde 200 sem fazer nada.
+        # Já um aviso sem assinatura válida sobre um pedido nosso é recusado (e fica no log).
+        if row is not None:
+            current_app.logger.warning("Aviso do Melhor Envio recusado: assinatura inválida (pedido %s)", row["id"])
+            return jsonify(error="assinatura inválida"), 401
+        return jsonify(ok=True, ignored=True)
     if row is None:
         return jsonify(ok=True)
     delivered = event == "order.delivered"
@@ -1398,6 +1403,7 @@ def admin_config():
                            me_env="produção" if melhor_envio.environment() == "production" else "teste (sandbox)",
                            me_token=melhor_envio.configured(), webhook_url=_site_base() + "/loja/webhook/melhorenvio",
                            me_conn=melhor_envio.connection(), me_oauth_ready=melhor_envio.oauth_ready(),
+                           me_live=me_active(), me_origin_ok=len(re.sub(r"\D", "", setting("me_origin_cep"))) == 8,
                            me_redirect=_site_base() + "/ademir/loja/melhorenvio/retorno")
 
 
@@ -1476,7 +1482,11 @@ def me_return():
     else:
         try:
             melhor_envio.connect(request.args["code"], _site_base() + "/ademir/loja/melhorenvio/retorno")
-            flash("Melhor Envio conectado. O acesso será renovado sozinho.")
+            db = get_db()
+            with db:  # conectar já liga a cotação real no checkout
+                db.execute("INSERT INTO shop_settings(key,value) VALUES('me_enabled','1') ON CONFLICT(key) DO UPDATE SET value='1'")
+            flash("Melhor Envio conectado e cotação por CEP ligada. O acesso será renovado sozinho."
+                  + ("" if len(re.sub(r"\D", "", setting("me_origin_cep"))) == 8 else " Falta preencher o CEP de origem abaixo."))
         except melhor_envio.MelhorEnvioError as exc:
             flash(str(exc))
     return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))

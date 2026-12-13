@@ -43,6 +43,10 @@
   <p class="shop-fine">Cota Correios, Jadlog e outras no checkout e compra a etiqueta pelo painel do pedido.
     O acesso fica só no servidor (veja “Conexão” acima). Ambiente atual: <strong>{{ me_env }}</strong>
     · token {{ 'configurado' if me_token else 'não configurado' }}. Se o Melhor Envio sair do ar, o checkout usa a tabela por estado abaixo.</p>
+  <p class="shop-fine"><strong>Na loja agora:</strong>
+    {% if me_live %}calculadora por CEP <strong>ligada</strong> na página do produto e no checkout.
+    {% else %}calculadora por CEP <strong>desligada</strong>{% if not me_token %}: falta conectar ao Melhor Envio{% elif s.me_enabled != '1' %}: marque “Usar cotação real” abaixo e salve{% endif %}.{% endif %}
+    {% if me_live and not me_origin_ok %}<br>Mas falta o <strong>CEP de origem</strong> abaixo: sem ele a cotação falha e o checkout usa a tabela por estado.{% endif %}</p>
   <label class="check"><input type="checkbox" name="me_enabled" {{ 'checked' if s.me_enabled=='1' }}> Usar cotação real no checkout</label>
   <label class="check"><input type="checkbox" name="me_insure" {{ 'checked' if s.me_insure=='1' }}> Declarar o valor do pedido (seguro)</label>
   <div class="two"><label>CEP de origem<input name="me_origin_cep" inputmode="numeric" value="{{ s.me_origin_cep }}" placeholder="00000000"></label>
@@ -63,7 +67,7 @@
   <div class="two"><label>Número<input name="me_from_number" value="{{ s.me_from_number }}"></label><label>Complemento<input name="me_from_complement" value="{{ s.me_from_complement }}"></label></div>
   <div class="two"><label>Bairro<input name="me_from_district" value="{{ s.me_from_district }}"></label><label>Cidade<input name="me_from_city" value="{{ s.me_from_city }}"></label></div>
   <label>Estado (UF)<input name="me_from_uf" maxlength="2" value="{{ s.me_from_uf }}"></label>
-  <p class="shop-fine">Aviso dos envios (webhook): cadastre no Melhor Envio o endereço <code>{{ webhook_url }}</code> e coloque o segredo do aplicativo em <code>MELHOR_ENVIO_WEBHOOK_SECRET</code>.</p>
+  <p class="shop-fine">Aviso dos envios (webhook): cadastre no Melhor Envio o endereço <code>{{ webhook_url }}</code> (o segredo do aplicativo já é usado para conferir a assinatura; não precisa de variável extra).</p>
 </div>
 {% for region, ufs in regions.items() %}<div class="card"><h2>Frete · {{ region }}</h2><table class="admin-table"><thead><tr><th>UF</th><th>Preço (R$)</th><th>Prazo mín.</th><th>Prazo máx.</th></tr></thead><tbody>
   {% for uf in ufs.split() %}<tr><td>{{ uf }}</td><td><input name="ship_{{ uf }}" value="{{ '%.2f'|format(ship[uf].price_cents/100) }}" size="7"></td><td><input name="min_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_min }}"></td><td><input name="max_{{ uf }}" type="number" min="0" value="{{ ship[uf].days_max }}"></td></tr>{% endfor %}</tbody></table></div>{% endfor %}
