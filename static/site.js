@@ -321,5 +321,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   }
   let saved = {};
   try { saved = JSON.parse((document.documentElement.dataset.cookies === "preferences" ? localStorage : sessionStorage).getItem("biblia.som.v1") || "{}"); } catch {}
-  if (saved.sfx || saved.music) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
+  // Com a música ligada o arquivo carrega já, para a faixa seguir de uma página para outra sem silêncio; só os efeitos esperam o navegador ficar livre.
+  if (saved.music) load().catch(() => {});
+  else if (saved.sfx) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
 })();

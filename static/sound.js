@@ -148,19 +148,31 @@
   function resumeTime() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(POS) || "null");
-      // Só retoma no mesmo ponto quando é a mesma faixa e a pessoa acabou de trocar de página.
-      if (saved && saved.track === prefs.track && Date.now() - saved.at < 20000) return Math.max(0, saved.time - 0.3);
+      // Retoma do ponto em que a página anterior parou (somando o tempo da troca) quando é a mesma faixa e a troca foi agora há pouco.
+      if (saved && saved.track === prefs.track && Date.now() - saved.at < 45000) return Math.max(0, saved.time + (Date.now() - saved.at) / 1000);
     } catch {}
     return 0;
   }
   function startMusic(fromStart = false) {
     const el = ensureAudio();
+    let resumed = false;
     if (el.dataset.track !== prefs.track) {
       el.dataset.track = prefs.track;
       el.src = trackUrl();
-      if (!fromStart) { const at = resumeTime(); if (at) el.addEventListener("loadedmetadata", () => { try { el.currentTime = at; } catch {} }, { once: true }); }
+      const at = fromStart ? 0 : resumeTime();
+      if (at) {
+        resumed = true;
+        // Posiciona antes de tocar, para não aparecer um pedaço do começo da faixa; a faixa é um laço, então vale o resto da divisão.
+        el.addEventListener("loadedmetadata", () => { try { if (el.duration) el.currentTime = at % el.duration; } catch {} }, { once: true });
+      }
     }
-    el.play().then(() => { waiting = false; fadeTo(target(), 1800); mediaSession(); })
+    el.dataset.resumed = resumed ? "1" : (el.dataset.resumed || "");
+    // Retomando, o som só começa depois do salto para o ponto certo (senão se ouve um instante do começo da faixa).
+    if (resumed) { el.preload = "auto"; el.addEventListener("loadedmetadata", () => go(el), { once: true }); return; }
+    go(el);
+  }
+  function go(el) {
+    el.play().then(() => { waiting = false; fadeTo(target(), el.dataset.resumed ? 250 : 1800); el.dataset.resumed = ""; mediaSession(); })
       .catch(() => { waiting = true; });          // o navegador só deixa tocar depois de um toque da pessoa
   }
   function stopMusic() {
@@ -186,6 +198,7 @@
     event.target.addEventListener("pause", release, { once: true }); event.target.addEventListener("ended", release, { once: true });
   }, true);
   window.addEventListener("pagehide", rememberPosition);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") rememberPosition(); });
 
   function setMusic(on) {
     prefs.music = !!on; save();

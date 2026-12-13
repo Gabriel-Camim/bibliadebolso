@@ -342,7 +342,7 @@ def create_app(config=None):
         elif response.status_code in (200, 304) and asset_version:
             if request.args.get("v") == asset_version:
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
-            elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest")):
+            elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
