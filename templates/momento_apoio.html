@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Você não está sozinho · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='momento.css') }}">{% endblock %}
+{% block content %}
+<div class="mo-wrap">
+  <section class="card mo-care">
+    <h1>Obrigado por contar. Você não precisa passar por isso sozinho.</h1>
+    <p>O que você escreveu é sério, e merece o cuidado de uma pessoa de verdade, agora. Um plano de leitura não é o que você precisa neste momento.</p>
+    <ul class="mo-phones">
+      <li><strong>188</strong> <span>CVV: conversa por telefone, chat ou e-mail, 24 horas, de graça</span></li>
+      <li><strong>192</strong> <span>SAMU: emergência de saúde</span></li>
+      <li><strong>190</strong> <span>Polícia, se houver perigo agora</span></li>
+      {% if abuse %}<li><strong>180</strong> <span>Central de Atendimento à Mulher, 24 horas</span></li>
+      <li><strong>100</strong> <span>Disque Direitos Humanos: violência contra crianças, idosos e outros</span></li>{% endif %}
+    </ul>
+    <p>Se puder, avise agora uma pessoa de confiança (da família, da igreja ou amiga) e fique perto dela. Se estiver em perigo imediato, ligue 192 ou 190.</p>
+    <p class="muted">Este site e a IA não substituem ajuda profissional. Nada do que você escreveu foi guardado.</p>
+    <p><a class="button secondary" href="{{ url_for('helpme.home') }}">Voltar</a></p>
+  </section>
+</div>
+{% endblock %}

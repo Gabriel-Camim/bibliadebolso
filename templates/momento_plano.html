@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ plan.title }} · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='momento.css') }}">{% endblock %}
+{% block content %}
+<div class="mo-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('compass',14) }} Plano de 3 dias</span><h1>{{ plan.title }}</h1>
+    {% if plan.intro %}<p>{{ plan.intro }}</p>{% endif %}</div>
+    <a class="button secondary" href="{{ url_for('helpme.home') }}">Outro plano</a></div>
+  {% for day in plan.days %}
+  {% set n = loop.index %}
+  <article class="card mo-day{{ ' is-done' if done and (done // (2 ** (n - 1))) % 2 == 1 }}" id="dia{{ n }}">
+    <header><span class="mo-n">Dia {{ n }}</span><h2>{{ day.title }}</h2></header>
+    {% for p in day.passages %}
+    <blockquote class="mo-verse"><p>{{ p.text }}</p><footer><a href="{{ url_for('bible.locate', verse_id=p.id) }}">{{ p.reference }}</a></footer></blockquote>
+    {% endfor %}
+    <p class="mo-reflection">{{ day.reflection }}</p>
+    <div class="mo-prayer"><strong>Oração</strong><p>{{ day.prayer }}</p></div>
+    <p><strong>Para pensar:</strong> {{ day.question }}</p>
+    {% if day.step %}<p><strong>Um passo pequeno:</strong> {{ day.step }}</p>{% endif %}
+    {% if saved %}
+    <form method="post" action="{{ url_for('helpme.mark_day', plan_id=plan_id, day=n) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if done and (done // (2 ** (n - 1))) % 2 == 1 %}<span class="mo-badge">Dia feito</span>{% else %}<button class="button secondary small" type="submit">Marcar dia {{ n }} como feito</button>{% endif %}</form>
+    {% endif %}
+  </article>
+  {% endfor %}
+  <p class="muted mo-note">{% if plan.source == 'ai' %}Plano personalizado por inteligência artificial; os versículos vêm da Bíblia do site, mas confira o contexto de cada passagem. {% endif %}Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Em sofrimento intenso, ligue 188 (CVV, 24 horas, gratuito).</p>
+  {% if not saved %}<p class="mo-note">Quer guardar este plano e marcar os dias? <a href="{{ url_for('accounts.login', next=url_for('helpme.home')) }}">Entre na sua conta</a>.</p>{% endif %}
+  {% if saved %}<form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" class="mo-note" onsubmit="return confirm('Apagar este plano?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar este plano</button></form>{% endif %}
+</div>
+{% endblock %}

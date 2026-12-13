@@ -1,0 +1,31 @@
+.mo-wrap {max-width:42rem;margin-inline:auto;display:grid;gap:1rem}
+.mo-form {display:grid;gap:.9rem}
+.mo-form label {display:grid;gap:.3rem;font-weight:600}
+.mo-form label.check {display:flex;gap:.5rem;align-items:flex-start;font-weight:500}
+.mo-form label small {font-weight:400;color:var(--muted)}
+.mo-form textarea {padding:.7rem .8rem;border:1.5px solid var(--line-2);border-radius:.7rem;background:var(--surface);font:400 1rem var(--sans);color:inherit;width:100%;resize:vertical}
+.mo-note {font-size:.92rem}
+.mo-themes h2,.mo-mine h2 {font-size:1.1rem}
+.mo-chips {display:flex;flex-wrap:wrap;gap:.45rem}
+.mo-chips .chip {padding:.45rem .85rem;border:1.5px solid var(--line-2);border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;color:inherit;background:var(--surface)}
+.mo-chips .chip:hover,.mo-chips .chip:focus-visible {border-color:var(--gold)}
+.mo-mine {display:grid;gap:.6rem}
+.mo-item {display:grid;gap:.2rem;text-decoration:none;color:inherit;padding:.9rem 1.1rem}
+.mo-item:hover {border-color:var(--gold)}
+.mo-day {display:grid;gap:.8rem}
+.mo-day header {display:grid;gap:.1rem}
+.mo-day h2 {margin:0}
+.mo-n {color:var(--gold);font:700 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.mo-day p {margin:0}
+.mo-verse {margin:0;padding:.8rem 1rem;border-left:4px solid var(--gold);background:var(--surface-3);border-radius:0 .8rem .8rem 0}
+.mo-verse p {font:500 1.1rem/1.6 var(--serif);margin:0 0 .3rem}
+.mo-verse footer a {color:var(--muted);font:600 .92rem var(--sans)}
+.mo-reflection {color:var(--ink-2)}
+.mo-prayer {padding:.8rem 1rem;border-radius:.8rem;background:color-mix(in srgb,var(--gold) 10%,var(--surface))}
+.mo-prayer p {margin:.2rem 0 0;font-style:italic}
+.mo-day.is-done {border-left:4px solid var(--ok)}
+.mo-badge {display:inline-block;padding:.2rem .7rem;border-radius:99px;background:color-mix(in srgb,var(--ok) 18%,var(--surface));font:700 .85rem var(--sans)}
+.mo-care {display:grid;gap:1rem}
+.mo-phones {list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mo-phones li {display:flex;gap:.8rem;align-items:baseline;padding:.7rem 1rem;border:1.5px solid var(--line-2);border-radius:.8rem;background:var(--surface)}
+.mo-phones strong {font:700 1.5rem var(--serif);min-width:3.2ch}

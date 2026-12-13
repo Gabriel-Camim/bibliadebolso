@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}O que estou passando · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='momento.css') }}">{% endblock %}
+{% block content %}
+<div class="mo-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('compass',14) }} Para o seu momento</span><h1>O que você está passando?</h1>
+    <p>Escreva em uma frase. Você recebe um plano de 3 dias com passagens, uma oração, uma pergunta para pensar e um passo pequeno.</p></div></div>
+  <form method="post" class="card mo-form" action="{{ url_for('helpme.create') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Em uma frase
+      <textarea name="sentence" rows="3" maxlength="{{ sentence_max }}" required placeholder="Ex.: Estou ansioso com uma entrevista de emprego."></textarea></label>
+    {% if ai_ok %}
+    <label class="check"><input type="checkbox" name="ai" value="1"{% if ai_left %} checked{% else %} disabled{% endif %}> Personalizar com IA <small>({{ ai_left }} de {{ ai_per_day }} hoje; a frase é enviada à OpenAI e não é guardada)</small></label>
+    {% endif %}
+    <button class="button primary" type="submit">Montar meu plano</button>
+    <p class="muted mo-note">Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Se você estiver sofrendo muito, o CVV atende 24 horas pelo <strong>188</strong>, de graça.</p>
+  </form>
+  <section class="mo-themes" aria-labelledby="mo-themes-h">
+    <h2 id="mo-themes-h">Ou escolha um tema</h2>
+    <div class="mo-chips">
+      {% for t in themes %}<a class="chip" href="{{ url_for('helpme.home', tema=t[0]) }}">{{ t[1] }}</a>{% endfor %}
+    </div>
+  </section>
+  {% if mine %}
+  <section class="mo-mine"><h2>Seus planos</h2>
+    {% for m in mine %}<a class="card mo-item" href="{{ url_for('helpme.show', plan_id=m.id) }}"><strong>{{ m.title }}</strong><span class="muted">{{ m.created_at | quando }} · {{ m.done }} de 3 dias</span></a>{% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
