@@ -15,8 +15,10 @@
         <div><strong>{{ p.name }}</strong><small>{{ p.price_cents|brl }} cada</small></div>
         <label class="qty"><span class="visually-concealed">Quantidade</span><input type="number" name="qty_{{ p.slug }}" value="{{ q }}" min="0" max="{{ [p.max_qty, p.stock]|min }}"></label>
         <strong>{{ (p.price_cents * q)|brl }}</strong></div>{% endfor %}
-      <div class="cart-uf"><label for="cart-uf">Entregar em</label><select id="cart-uf" name="uf"><option value="">Escolha o estado</option>{% for u in ufs %}<option value="{{ u }}" {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>
-        <button class="button secondary small" type="submit">Atualizar</button></div>
+      {% if me %}<p class="shop-fine cart-uf">{{ icon('truck',14) }} O frete é calculado pelo CEP na próxima etapa, com as opções de transportadora.</p>
+      <button class="button secondary small" type="submit">Atualizar quantidades</button>
+      {% else %}<div class="cart-uf"><label for="cart-uf">Entregar em</label><select id="cart-uf" name="uf"><option value="">Escolha o estado</option>{% for u in ufs %}<option value="{{ u }}" {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>
+        <button class="button secondary small" type="submit">Atualizar</button></div>{% endif %}
     </form>
     <aside class="card cart-summary">
       <h2>Resumo</h2>
@@ -27,7 +29,7 @@
       <dl class="sum"><div><dt>Produtos</dt><dd>{{ c.subtotal|brl }}</dd></div>
         {% if c.discount %}<div class="ok"><dt>{{ 'Cupom ' ~ coupon.code if c.discount_reason=='coupon' else 'Desconto por quantidade' }} ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
         <div><dt>Frete{% if c.ship and c.ship[1] %} <small>({{ c.ship[1] }}–{{ c.ship[2] }} dias úteis)</small>{% endif %}</dt>
-          <dd>{% if not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
+          <dd>{% if not c.ship and me %}calculado pelo CEP{% elif not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
         <div class="total"><dt>Total</dt><dd>{{ c.total|brl }}</dd></div></dl>
       {% if pix and pix.pix_discount %}<p class="shop-fine ok">{{ icon('check',14) }} No PIX manual: <strong>{{ pix.total|brl }}</strong> ({{ pix_pct }}% a mais de desconto).</p>{% endif %}
       <a class="button primary shop-cta" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>

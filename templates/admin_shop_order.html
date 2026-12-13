@@ -9,7 +9,8 @@
 <div class="order-grid">
   <div class="card"><h2>Cliente e entrega</h2>
     <p><strong>{{ o.name }}</strong><br>{{ o.email }}{% if o.phone %}<br>{{ o.phone }}{% endif %}</p>
-    {% if o.delivery == 'retirada' %}<p>Retirada em mãos.</p>{% else %}<p>{{ o.street }}, {{ o.street_no }} {{ o.complement }}<br>{{ o.district }} · {{ o.city }}/{{ o.uf }}<br>CEP {{ o.cep }}</p>{% endif %}
+    {% if o.delivery == 'retirada' %}<p>Retirada em mãos.</p>{% else %}<p>{{ o.street }}, {{ o.street_no }} {{ o.complement }}<br>{{ o.district }} · {{ o.city }}/{{ o.uf }}<br>CEP {{ o.cep }}</p>
+      {% if o.reference %}<p>Ponto de referência: {{ o.reference }}</p>{% endif %}{% if o.buyer_notes %}<p>Observações do cliente: {{ o.buyer_notes }}</p>{% endif %}{% endif %}
     {% if o.gift_message %}<p>Presente. Cartão: “{{ o.gift_message }}”</p>{% endif %}
     {% if o.coupon %}<p>Cupom: <strong>{{ o.coupon }}</strong></p>{% endif %}
     <h3>Itens</h3>{% for i in items %}<p>{{ i.qty }} × {{ i.name }} · {{ money(i.unit*i.qty) }}</p>{% endfor %}

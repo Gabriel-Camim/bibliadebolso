@@ -127,6 +127,7 @@ ORDER_COLUMNS = {
     "mail_tracking_at": "INTEGER NOT NULL DEFAULT 0", "preparing_at": "INTEGER", "internal_note": "TEXT NOT NULL DEFAULT ''",
     "me_service": "INTEGER NOT NULL DEFAULT 0", "me_label_id": "TEXT NOT NULL DEFAULT ''",
     "me_status": "TEXT NOT NULL DEFAULT ''", "me_cost_cents": "INTEGER NOT NULL DEFAULT 0",
+    "reference": "TEXT NOT NULL DEFAULT ''", "buyer_notes": "TEXT NOT NULL DEFAULT ''",   # ponto de referência e observações do cliente
 }
 
 
@@ -166,6 +167,13 @@ def init_shop(db):
         CREATE TABLE IF NOT EXISTS shop_nfc (
             code TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES shop_orders(id) ON DELETE CASCADE,
             idx INTEGER NOT NULL, user_id INTEGER, taps INTEGER NOT NULL DEFAULT 0, last_tap INTEGER
+        );
+        CREATE TABLE IF NOT EXISTS shop_addresses (
+            user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+            phone TEXT NOT NULL DEFAULT '', cep TEXT NOT NULL DEFAULT '', street TEXT NOT NULL DEFAULT '',
+            street_no TEXT NOT NULL DEFAULT '', apt TEXT NOT NULL DEFAULT '', complement TEXT NOT NULL DEFAULT '',
+            district TEXT NOT NULL DEFAULT '', city TEXT NOT NULL DEFAULT '', uf TEXT NOT NULL DEFAULT '',
+            reference TEXT NOT NULL DEFAULT '', notes TEXT NOT NULL DEFAULT '', updated INTEGER NOT NULL DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS shop_reviews (
             id INTEGER PRIMARY KEY AUTOINCREMENT, product_id INTEGER NOT NULL, order_id TEXT NOT NULL UNIQUE,
@@ -646,11 +654,12 @@ def cart():
     db = get_db()
     prime(db)
     coupon, _ = shop_coupon(session.get("shop_coupon"), current_user()) if session.get("shop_coupon") else (None, "")
-    uf = session.get("uf", "")
+    me = me_active()
+    uf = "" if me else session.get("uf", "")
     priced = price_cart(db, _cart(), uf, coupon, "stripe")
     pix = price_cart(db, _cart(), uf, coupon, "pix") if setting_int("manual_pix_pct") else None
     return render_template("shop_cart.html", c=priced, pix=pix, pix_pct=setting_int("manual_pix_pct"), coupon=coupon, uf=uf, ufs=UFS,
-                           images=product_images, pickup=setting("pickup_enabled") == "1")
+                           images=product_images, pickup=setting("pickup_enabled") == "1", me=me)
 
 
 # ───────────────────────── Checkout ─────────────────────────
@@ -680,12 +689,14 @@ def checkout():
         method = "stripe"
     delivery = request.values.get("delivery", "envio")
     if request.method == "GET":
-        uf = session.get("uf", "")
+        saved = _saved_address(db, user)
+        uf = (saved["uf"] if saved else "") if me_active() else session.get("uf", "")
         return render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery),
                                pix=price_cart(db, _cart(), uf, coupon, "pix"), coupon=coupon, ufs=UFS, uf=uf,
                                user=user, method=method, delivery=delivery,
                                pickup=setting("pickup_enabled") == "1", pix_pct=setting_int("manual_pix_pct"),
-                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready(), me=me_active())
+                               pix_enabled=bool(setting("pix_key")) , stripe_ready=_stripe_ready(), me=me_active(),
+                               saved=saved)
     form = request.form
     uf = form.get("uf", "").upper()
     delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
@@ -699,6 +710,9 @@ def checkout():
         if uf not in UFS: errors.append("Escolha o estado.")
         if len(cep) != 8: errors.append("O CEP precisa ter 8 números.")
         if not (street and _clean(form.get("street_no")) and district and city): errors.append("Complete o endereço de entrega.")
+    apt, complement = _clean(form.get("apt"), 40), _clean(form.get("complement"), 60)
+    complement_full = " · ".join(part for part in (("Apto/bloco " + apt) if apt else "", complement) if part)[:100]
+    reference, buyer_notes = _clean(form.get("reference"), 140), _clean(form.get("buyer_notes"), 400)
     option = None
     if delivery == "envio" and not errors and me_active():
         option, why = _chosen_option(db, coupon, cep, form.get("me_service", type=int))
@@ -728,17 +742,26 @@ def checkout():
     try:
         db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
                       city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
-                      gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                      gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
+                      reference,buyer_notes)
+                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                    (order_id, _next_number(db), user["id"] if user else None, email, name,
                     _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
-                    _clean(form.get("complement"), 60), district, city, uf if delivery == "envio" else "",
+                    complement_full, district, city, uf if delivery == "envio" else "",
                     delivery, method, json.dumps(lines), priced["subtotal"], priced["discount"], priced["pix_discount"],
                     priced["shipping"], priced["total"], coupon["code"] if coupon else "", affiliate_id,
                     _clean(form.get("gift_message"), 240) if form.get("gift") else "",
                     "awaiting_pix" if method == "pix" else "pending", _live(), _now(), channel,
                     _clean(form.get("company"), 120), re.sub(r"[^0-9A-Za-z./-]", "", form.get("document", ""))[:20], cost_total,
-                    option["label"][:40] if option else "", option["service"] if option else 0))
+                    option["label"][:40] if option else "", option["service"] if option else 0, reference, buyer_notes))
+        if user and delivery == "envio" and form.get("save_address"):
+            db.execute("""INSERT INTO shop_addresses(user_id,phone,cep,street,street_no,apt,complement,district,city,uf,reference,notes,updated)
+                          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,cep=excluded.cep,
+                          street=excluded.street,street_no=excluded.street_no,apt=excluded.apt,complement=excluded.complement,
+                          district=excluded.district,city=excluded.city,uf=excluded.uf,reference=excluded.reference,
+                          notes=excluded.notes,updated=excluded.updated""",
+                       (user["id"], _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20), apt, complement,
+                        district, city, uf, reference, buyer_notes, _now()))
         db.commit()
     except Exception:
         db.rollback()
@@ -746,6 +769,86 @@ def checkout():
     if method == "pix":
         return redirect(url_for("shop.order", order_id=order_id), code=303)
     return _start_stripe(order_id)
+
+
+# ───────────────────────── CEP e endereço salvo ─────────────────────────
+
+def _saved_address(db, user):
+    if not user:
+        return None
+    row = db.execute("SELECT * FROM shop_addresses WHERE user_id=?", (user["id"],)).fetchone()
+    return dict(row) if row else None
+
+
+_cep_cache = {}
+_cep_hits = {}
+
+
+def lookup_cep(cep):
+    """Rua, bairro, cidade e estado de um CEP (ViaCEP, com a BrasilAPI de reserva). None se não achar."""
+    cep = re.sub(r"\D", "", cep or "")
+    if len(cep) != 8:
+        return None
+    hit = _cep_cache.get(cep)
+    if hit and time.time() - hit[0] < 86400:
+        return hit[1]
+    found = None
+    for url, parse in (
+            (f"https://viacep.com.br/ws/{cep}/json/",
+             lambda d: None if d.get("erro") else {"street": d.get("logradouro", ""), "district": d.get("bairro", ""),
+                                                   "city": d.get("localidade", ""), "uf": d.get("uf", "")}),
+            (f"https://brasilapi.com.br/api/cep/v2/{cep}",
+             lambda d: {"street": d.get("street", ""), "district": d.get("neighborhood", ""),
+                        "city": d.get("city", ""), "uf": d.get("state", "")} if d.get("city") else None)):
+        try:
+            response = requests.get(url, timeout=4, headers={"User-Agent": "bibliadebolso.com"})
+            if response.status_code == 200:
+                found = parse(response.json())
+                if found:
+                    break
+        except (requests.RequestException, ValueError):
+            continue
+    if found:
+        found = {k: str(v)[:120] for k, v in found.items()}
+        if found["uf"].upper() not in UFS:
+            found = None
+    if found or len(_cep_cache) < 5000:
+        if found:
+            _cep_cache[cep] = (time.time(), found)
+    return found
+
+
+@bp.get("/loja/cep/<cep>")
+def cep_lookup(cep):
+    """Endereço pelo CEP, para o checkout abrir o formulário já preenchido."""
+    cep = re.sub(r"\D", "", cep)
+    if len(cep) != 8:
+        return jsonify(error="CEP inválido."), 400
+    ip = (request.access_route[0] if request.access_route else request.remote_addr) or "?"
+    now = time.time()
+    hits = [t for t in _cep_hits.get(ip, []) if now - t < 600]
+    if len(hits) >= 40:
+        _cep_hits[ip] = hits
+        return jsonify(error="Muitas consultas seguidas. Espere um instante."), 429
+    hits.append(now)
+    if len(_cep_hits) > 2000:
+        _cep_hits.clear()
+    _cep_hits[ip] = hits
+    found = lookup_cep(cep)
+    if not found:
+        return jsonify(error="Não achamos esse CEP. Preencha o endereço à mão."), 404
+    return jsonify(found)
+
+
+@bp.post("/loja/endereco/apagar")
+def address_delete():
+    user = current_user()
+    if user:
+        db = get_db()
+        with db:
+            db.execute("DELETE FROM shop_addresses WHERE user_id=?", (user["id"],))
+        flash("Endereço salvo apagado.")
+    return redirect(url_for("shop.checkout"), code=303)
 
 
 def _stripe_ready():
@@ -1010,7 +1113,8 @@ def _items_text(order):
 def _address_text(order):
     if order["delivery"] == "retirada":
         return "Retirada em mãos (combinaremos pelo WhatsApp)."
-    return (f"{order['street']}, {order['street_no']} {order['complement']} · {order['district']} · {order['city']}/{order['uf']} · CEP {order['cep']}")
+    extra = f" · Referência: {order['reference']}" if order["reference"] else ""
+    return (f"{order['street']}, {order['street_no']} {order['complement']} · {order['district']} · {order['city']}/{order['uf']} · CEP {order['cep']}{extra}")
 
 
 def flush_emails():

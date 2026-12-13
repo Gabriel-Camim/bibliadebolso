@@ -24,7 +24,7 @@
     <div class="card"><h2>Itens</h2>{% for i in items %}<div class="cart-line mini"><span>{{ i.qty }} × {{ i.name }}</span><strong>{{ (i.unit*i.qty)|brl }}</strong></div>{% endfor %}
       <dl class="sum">{% if o.discount %}<div class="ok"><dt>Desconto</dt><dd>− {{ o.discount|brl }}</dd></div>{% endif %}{% if o.pix_discount %}<div class="ok"><dt>Desconto PIX</dt><dd>− {{ o.pix_discount|brl }}</dd></div>{% endif %}
         <div><dt>Frete</dt><dd>{{ 'grátis' if not o.shipping else (o.shipping|brl) }}</dd></div><div class="total"><dt>Total</dt><dd>{{ o.total|brl }}</dd></div></dl>
-      {% if o.delivery == 'retirada' %}<p class="shop-fine">{{ pickup_text }}</p>{% else %}<p class="shop-fine">{{ o.street }}, {{ o.street_no }} {{ o.complement }} · {{ o.district }} · {{ o.city }}/{{ o.uf }} · CEP {{ o.cep }}</p>{% endif %}
+      {% if o.delivery == 'retirada' %}<p class="shop-fine">{{ pickup_text }}</p>{% else %}<p class="shop-fine">{{ o.street }}, {{ o.street_no }} {{ o.complement }} · {{ o.district }} · {{ o.city }}/{{ o.uf }} · CEP {{ o.cep }}{% if o.reference %} · Referência: {{ o.reference }}{% endif %}</p>{% endif %}
       {% if o.invoice_number %}<p class="shop-fine">Nota fiscal nº {{ o.invoice_number }}{% if o.invoice_url %} · <a href="{{ o.invoice_url }}" rel="noopener" target="_blank">ver nota</a>{% endif %}</p>{% endif %}
       {% if o.gift_message %}<p class="shop-fine">{{ icon('gift',14) }} Cartão: “{{ o.gift_message }}”</p>{% endif %}</div>
   </div>

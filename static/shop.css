@@ -118,3 +118,10 @@
 .tier-table th,.tier-table td {padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left}
 .lot-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1.1rem}
 .lot-card {display:grid;gap:.7rem;align-content:start}
+
+/* Checkout por CEP: o endereço abre depois do CEP, junto com as opções de frete */
+#addr-more[hidden] {display:none}
+#addr-more {display:grid;gap:.75rem;margin-top:.25rem}
+#cep-note {min-height:1.2em;margin:.1rem 0 .4rem}
+#addr-more textarea {width:100%;resize:vertical}
+.me-quote .me-cep {max-width:11rem}

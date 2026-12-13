@@ -252,14 +252,16 @@ def _why(data):
 def package(units, grams, settings):
     """Uma única caixa para o pedido: dimensões da caixa padrão (a altura cresce a cada 3 unidades) e peso somado."""
     def number(key, default):
+        """Aceita 11,5 e 11.5. Vazio, zero ou texto inválido usam o padrão; centésimos de centímetro não valem a pena."""
         try:
-            return max(1, int(float(settings.get(key) or default)))
+            value = float(str(settings.get(key) or default).replace(",", "."))
         except ValueError:
             return default
-    base_weight = number("me_weight_g", 120)
+        return round(value, 1) if value >= 0.5 else default
+    base_weight = int(number("me_weight_g", 120))
     total = grams if grams > 0 else base_weight * max(1, units)
     steps = max(1, math.ceil(max(1, units) / 3))
-    return {"width": number("me_width_cm", 11), "height": number("me_height_cm", 3) * steps,
+    return {"width": number("me_width_cm", 11), "height": round(number("me_height_cm", 3) * steps, 1),
             "length": number("me_length_cm", 16), "weight": round(total / 1000, 3)}
 
 
@@ -363,6 +365,9 @@ def buy_label(order, items, box, service, document, settings):
     """Cart → pagamento com o saldo da carteira → geração. Devolve o que guardar no pedido."""
     recipient = _party(order["name"], document, order["street"], order["street_no"], order["complement"], order["district"],
                        order["city"], order["uf"], order["cep"], order["phone"] or settings.get("me_from_phone"), order["email"])
+    note = " | ".join(part for part in (order["reference"], order["buyer_notes"]) if part)[:200]
+    if note:
+        recipient["note"] = note
     declared = round(order["subtotal"] / 100, 2)
     body = {"service": int(service), "from": sender(settings), "to": recipient,
             "products": [{"name": line["name"][:60], "quantity": str(line["qty"]), "unitary_value": f"{line['unit'] / 100:.2f}"} for line in items],

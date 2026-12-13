@@ -39,6 +39,33 @@
     const d = cep.value.replace(/\D/g, '').slice(0, 8);
     cep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
   });
+  // Checkout: o CEP completo abre o endereço já preenchido (rua, bairro, cidade e estado), pronto para número e complemento
+  const more = $('#addr-more'), note = $('#cep-note');
+  let cepSeen = '', cepSeq = 0;
+  const fill = (name, value) => {
+    const el = $(`[name=${name}]`); if (!el || !value) return;
+    if (el.value && el.dataset.auto !== '1') return;      // o que a pessoa digitou ou veio do perfil não é sobrescrito
+    el.value = value; el.dataset.auto = '1';
+  };
+  $$('#addr-more input, #addr-more select').forEach(el => el.addEventListener('input', () => { el.dataset.auto = '0'; }));
+  const lookup = async () => {
+    const d = (cep.value || '').replace(/\D/g, '');
+    if (d.length !== 8 || d === cepSeen) return;
+    cepSeen = d; const mine = ++cepSeq;
+    if (more) more.hidden = false;
+    if (note) note.textContent = 'Buscando o endereço…';
+    try {
+      const res = await fetch(`/loja/cep/${d}`);
+      const a = await res.json();
+      if (mine !== cepSeq) return;
+      if (!res.ok) { if (note) note.textContent = a.error || 'Não achamos esse CEP. Preencha o endereço à mão.'; return; }
+      fill('street', a.street); fill('district', a.district); fill('city', a.city); fill('uf', a.uf);
+      if (note) note.textContent = a.street ? 'Confira o endereço e complete o número.' : 'CEP geral da cidade: informe a rua e o bairro.';
+      const no = $('[name=street_no]'); if (no && !no.value) no.focus({ preventScroll: true });
+    } catch { if (mine === cepSeq && note) note.textContent = 'Sem conexão. Preencha o endereço à mão.'; }
+  };
+  if (cep && more) { cep.addEventListener('input', lookup); cep.addEventListener('blur', lookup);
+    if ((cep.value || '').replace(/\D/g, '').length === 8) cepSeen = cep.value.replace(/\D/g, ''); }
   const gift = $('#gift');
   if (gift) gift.addEventListener('change', () => { $('#gift-box').hidden = !gift.checked; });
   $$('input[name=delivery]').forEach(r => r.addEventListener('change', () => {
@@ -111,6 +138,7 @@
     if (input) { input.addEventListener('input', () => { if (!checkout) { const x = input.value.replace(/\D/g, '').slice(0, 8); input.value = x.length > 5 ? x.slice(0, 5) + '-' + x.slice(5) : x; } run(); });
       input.addEventListener('blur', run); }
     $$('input[name=method]').forEach(r => r.addEventListener('change', () => apply(options.find(o => String(o.service) === hidden.value) || options[0])));
+    if (checkout && input) run();   // endereço salvo: já mostra as opções
   }
   // Copiar chave PIX
   $$('[data-copy]').forEach(b => b.addEventListener('click', async () => {

@@ -53,9 +53,9 @@
     <label>Acréscimo por pedido (R$)<input name="me_extra_cents" value="{{ '%.2f'|format(s.me_extra_cents|int/100) }}"></label></div>
   <label>Serviços permitidos (números separados por vírgula; vazio = todos)<input name="me_services" value="{{ s.me_services }}" placeholder="1,2,3,4 (1 PAC, 2 SEDEX, 3 .Package, 4 .Com)"></label>
   <h3>Caixa padrão (uma unidade)</h3>
-  <div class="two"><label>Largura (cm)<input name="me_width_cm" inputmode="numeric" value="{{ s.me_width_cm }}"></label>
-    <label>Comprimento (cm)<input name="me_length_cm" inputmode="numeric" value="{{ s.me_length_cm }}"></label></div>
-  <div class="two"><label>Altura por até 3 unidades (cm)<input name="me_height_cm" inputmode="numeric" value="{{ s.me_height_cm }}"></label>
+  <div class="two"><label>Largura (cm)<input name="me_width_cm" inputmode="decimal" value="{{ s.me_width_cm }}"></label>
+    <label>Comprimento (cm)<input name="me_length_cm" inputmode="decimal" value="{{ s.me_length_cm }}"></label></div>
+  <div class="two"><label>Altura por até 3 unidades (cm)<input name="me_height_cm" inputmode="decimal" value="{{ s.me_height_cm }}"></label>
     <label>Peso por unidade com embalagem (g)<input name="me_weight_g" inputmode="numeric" value="{{ s.me_weight_g }}"></label></div>
   <h3>Remetente (aparece na etiqueta)</h3>
   <div class="two"><label>Nome ou razão social<input name="me_from_name" value="{{ s.me_from_name }}"></label>

@@ -230,6 +230,67 @@ class MelhorEnvioTest(TestCase):
         self.assertEqual(self.guest.post("/loja/webhook/melhorenvio", data=forged, content_type="application/json").status_code, 401)
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")
 
+    def test_with_zip_quote_on_there_is_no_state_picker(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        product = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        self.assertIn('id="me-cep"', product)
+        self.assertNotIn('id="ship-uf"', product)
+        cart = self.guest.get("/loja/carrinho").get_data(as_text=True)
+        self.assertNotIn('id="cart-uf"', cart)
+        self.assertIn("calculado pelo CEP", cart)
+        # desligada, volta o seletor por estado
+        self.post(self.owner, "/ademir/loja/configuracao", me_origin_cep="01310-100", free_shipping_cents="0")
+        self.assertIn('id="ship-uf"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
+
+    def test_cep_lookup_fills_the_address_and_is_cached(self):
+        import shop
+        shop._cep_cache.clear()
+        calls = []
+
+        def fake_get(url, timeout=None, headers=None):
+            calls.append(url)
+            if "viacep" in url and "99999999" in url:
+                return Response({"erro": True})
+            if "viacep" in url:
+                return Response({"logradouro": "Praça da Sé", "bairro": "Sé", "localidade": "São Paulo", "uf": "SP"})
+            return Response({}, 404)
+        with patch("shop.requests.get", side_effect=fake_get):
+            found = self.guest.get("/loja/cep/01001-000")
+            self.assertEqual(found.get_json(), {"street": "Praça da Sé", "district": "Sé", "city": "São Paulo", "uf": "SP"})
+            self.guest.get("/loja/cep/01001000")
+            self.assertEqual(len([c for c in calls if "01001000" in c]), 1)        # a segunda vem do cache
+            self.assertEqual(self.guest.get("/loja/cep/99999999").status_code, 404)
+            self.assertEqual(self.guest.get("/loja/cep/123").status_code, 400)
+
+    def test_checkout_keeps_apartment_reference_and_notes_and_saves_them_to_the_profile(self):
+        self.post(self.owner, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        fields = dict(ADDRESS, name="Dono", me_service="1", street_no="45", apt="12 B", complement="fundos",
+                      reference="perto da padaria", buyer_notes="tocar o interfone", save_address="on", delivery="envio")
+        self.assertEqual(self.post(self.owner, "/loja/finalizar", **fields).status_code, 303)
+        row = self.query("SELECT complement,reference,buyer_notes,street_no FROM shop_orders")[0]
+        self.assertEqual(row, ("Apto/bloco 12 B · fundos", "perto da padaria", "tocar o interfone", "45"))
+        saved = self.query("SELECT cep,apt,complement,reference,notes,uf FROM shop_addresses WHERE user_id=1")[0]
+        self.assertEqual(saved, ("01001000", "12 B", "fundos", "perto da padaria", "tocar o interfone", "SP"))
+        page = self.owner.get("/loja/finalizar").get_data(as_text=True)
+        for text in ("perto da padaria", "tocar o interfone", "12 B", "01001000", "Apagar o endereço salvo"):
+            self.assertIn(text, page)
+        self.post(self.owner, "/loja/endereco/apagar")
+        self.assertEqual(self.query("SELECT count(*) FROM shop_addresses")[0][0], 0)
+
+    def test_guest_checkout_saves_nothing_and_unchecked_box_saves_nothing(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", save_address="on", **ADDRESS)
+        self.assertEqual(self.query("SELECT count(*) FROM shop_addresses")[0][0], 0)
+        self.post(self.owner, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.owner, "/loja/finalizar", me_service="1", **dict(ADDRESS, name="Dono"))
+        self.assertEqual(self.query("SELECT count(*) FROM shop_addresses")[0][0], 0)
+
+    def test_box_accepts_decimals_with_comma_or_dot(self):
+        box = melhor_envio.package(4, 0, {"me_width_cm": "11,5", "me_length_cm": "16.5", "me_height_cm": "2,4", "me_weight_g": "130"})
+        self.assertEqual((box["width"], box["length"], box["height"], box["weight"]), (11.5, 16.5, 4.8, 0.52))
+        junk = melhor_envio.package(1, 0, {"me_width_cm": "abc", "me_length_cm": "0", "me_height_cm": "", "me_weight_g": "x"})
+        self.assertEqual((junk["width"], junk["length"], junk["height"]), (11, 16, 3))
+
     def test_disabled_without_token(self):
         with patch.dict("os.environ", {}, clear=False):
             self.app.config["MELHOR_ENVIO_TOKEN"] = ""
