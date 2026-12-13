@@ -121,7 +121,8 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Ligar em `/ademir/loja/configuracao` ("Frete real · Melhor Envio"): CEP de origem, caixa, remetente. Desligado ou sem token, a loja usa a tabela por estado.
 - Checkout: `/loja/frete/opcoes?cep=` devolve opções com total; o servidor recota e confere `me_service` no POST (o preço nunca vem do navegador). Se a API cair, o pedido segue pela tabela.
 - Pedido no painel: comprar etiqueta (cart → checkout com saldo da carteira → generate), imprimir, atualizar rastreio. Webhook: `POST /loja/webhook/melhorenvio` com `X-ME-Signature` (HMAC-SHA256 do corpo com o segredo do app).
-- Testes: `tests/test_melhor_envio.py` (API simulada). Nunca foi chamada a API real a partir daqui (a rede do contêiner não alcança o Melhor Envio).
+- Login oficial (OAuth): `MELHOR_ENVIO_CLIENT_ID` + `MELHOR_ENVIO_CLIENT_SECRET` na Render; botão "Conectar ao Melhor Envio" em `/ademir/loja/configuracao`. Tokens ficam na tabela `me_oauth` (um ambiente por vez), renovados antes de vencer (margem de 10 min) e uma vez após um 401. O `MELHOR_ENVIO_TOKEN` fixo continua como alternativa sem renovação. Endereço de retorno: `<site>/ademir/loja/melhorenvio/retorno`. Passo a passo em `MELHOR-ENVIO.md`. As URLs `/oauth/authorize` e `/oauth/token` seguem a documentação e o padrão OAuth2, mas não foram chamadas de verdade daqui.
+- Testes: `tests/test_melhor_envio.py` e `tests/test_melhor_envio_oauth.py` (API simulada). Nunca foi chamada a API real a partir daqui (a rede do contêiner não alcança o Melhor Envio).
 
 ## Narrador da Bíblia (ver NARRACAO.md)
 

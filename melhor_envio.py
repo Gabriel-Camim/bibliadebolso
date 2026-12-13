@@ -3,7 +3,10 @@
 Documentação: https://docs.melhorenvio.com.br/ (rotas /api/v2/me/...). O token fica só no servidor.
 
 Variáveis de ambiente (na Render):
-  MELHOR_ENVIO_TOKEN           token do aplicativo (Área Dev do Melhor Envio). Sem ele a integração fica desligada.
+  MELHOR_ENVIO_CLIENT_ID       ID do aplicativo (Área Dev do Melhor Envio) para o login oficial (OAuth).
+  MELHOR_ENVIO_CLIENT_SECRET   segredo do aplicativo. Com os dois, o botão "Conectar" do admin guarda o acesso e o renova sozinho
+                               (o acesso dura 30 dias e a renovação 45, segundo a documentação).
+  MELHOR_ENVIO_TOKEN           alternativa simples: um token fixo. Não é renovado: vencendo, é preciso gerar outro.
   MELHOR_ENVIO_ENV             "sandbox" (padrão, para testar sem gastar) ou "production".
   MELHOR_ENVIO_CONTACT         e-mail técnico que o Melhor Envio exige no User-Agent (cai em SUPPORT_EMAIL).
   MELHOR_ENVIO_WEBHOOK_SECRET  segredo do aplicativo, para conferir a assinatura X-ME-Signature dos avisos.
@@ -40,16 +43,151 @@ def _env(name, default=""):
     return (current_app.config.get(name) or os.getenv(name) or default).strip()
 
 
-def token():
-    return _env("MELHOR_ENVIO_TOKEN")
-
-
 def environment():
     return "production" if _env("MELHOR_ENVIO_ENV", "sandbox").lower() == "production" else "sandbox"
 
 
+# ───────────────────────── Login oficial (OAuth) ─────────────────────────
+# O acesso fica na tabela me_oauth e numa cópia na memória (a hospedagem roda um processo só). Só vale para o ambiente em que
+# foi conectado: trocar sandbox por produção exige conectar de novo.
+
+OAUTH_DDL = """
+    CREATE TABLE IF NOT EXISTS me_oauth (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        env TEXT NOT NULL, access_token TEXT NOT NULL, refresh_token TEXT NOT NULL DEFAULT '',
+        expires_at INTEGER NOT NULL, scope TEXT NOT NULL DEFAULT '', updated_at INTEGER NOT NULL
+    );
+"""
+SCOPES = ("cart-read cart-write shipping-calculate shipping-companies shipping-checkout shipping-generate shipping-print "
+          "shipping-tracking orders-read ecommerce-shipping")
+REFRESH_MARGIN = 600            # renova quando faltam menos de 10 minutos
+_oauth = {"loaded": False, "row": None}
+
+
+def init_oauth(db):
+    db.executescript(OAUTH_DDL)
+    _oauth.update(loaded=False, row=None)
+
+
+def client_id():
+    return _env("MELHOR_ENVIO_CLIENT_ID")
+
+
+def client_secret():
+    return _env("MELHOR_ENVIO_CLIENT_SECRET")
+
+
+def oauth_ready():
+    return bool(client_id() and client_secret())
+
+
+def _stored():
+    """A conexão salva para o ambiente atual (ou None)."""
+    if not _oauth["loaded"]:
+        from core import get_db
+        row = get_db().execute("SELECT env, access_token, refresh_token, expires_at, scope, updated_at FROM me_oauth WHERE id=1").fetchone()
+        _oauth["row"] = dict(row) if row else None
+        _oauth["loaded"] = True
+    row = _oauth["row"]
+    return row if row and row["env"] == environment() else None
+
+
+def _save(data, scope=""):
+    from core import get_db
+    now = int(time.time())
+    expires = now + max(60, int(data.get("expires_in") or 2592000))
+    row = {"env": environment(), "access_token": data["access_token"], "refresh_token": data.get("refresh_token", ""),
+           "expires_at": expires, "scope": scope or (_oauth["row"] or {}).get("scope", ""), "updated_at": now}
+    db = get_db()
+    with db:
+        db.execute("""INSERT INTO me_oauth(id,env,access_token,refresh_token,expires_at,scope,updated_at) VALUES(1,?,?,?,?,?,?)
+                      ON CONFLICT(id) DO UPDATE SET env=excluded.env, access_token=excluded.access_token,
+                      refresh_token=excluded.refresh_token, expires_at=excluded.expires_at, scope=excluded.scope,
+                      updated_at=excluded.updated_at""",
+                   (row["env"], row["access_token"], row["refresh_token"], row["expires_at"], row["scope"], now))
+    _oauth.update(loaded=True, row=row)
+
+
+def _token_call(payload):
+    """Troca de código ou renovação. Devolve o JSON da resposta ou levanta MelhorEnvioError."""
+    try:
+        response = requests.post(BASES[environment()] + "/oauth/token", json=payload, timeout=(4, 12),
+                                 headers={"Accept": "application/json", "User-Agent": _user_agent()})
+    except requests.RequestException:
+        raise MelhorEnvioError("O Melhor Envio não respondeu agora.")
+    try:
+        data = response.json()
+    except ValueError:
+        data = {}
+    if response.status_code >= 400 or not data.get("access_token"):
+        raise MelhorEnvioError("O Melhor Envio recusou a autorização. Conecte de novo pelo admin.", auth=True, status=response.status_code)
+    return data
+
+
+def authorize_url(redirect_uri, state):
+    from urllib.parse import urlencode
+    return BASES[environment()] + "/oauth/authorize?" + urlencode(
+        {"client_id": client_id(), "redirect_uri": redirect_uri, "response_type": "code", "scope": SCOPES, "state": state})
+
+
+def connect(code, redirect_uri):
+    data = _token_call({"grant_type": "authorization_code", "client_id": client_id(), "client_secret": client_secret(),
+                        "redirect_uri": redirect_uri, "code": code})
+    _save(data, SCOPES)
+    _cache.clear()
+
+
+def disconnect():
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("DELETE FROM me_oauth")
+    _oauth.update(loaded=True, row=None)
+    _cache.clear()
+
+
+def refresh(stale=None):
+    """Usa o token de renovação. Só uma renovação por vez: quem espera a vez vê que o acesso já mudou e reaproveita.
+    `stale` é o acesso que acabou de falhar ou estar perto de vencer; se já não for o salvo, outra requisição renovou."""
+    with _refresh_lock:
+        row = _stored()
+        if not row or not row["refresh_token"] or not oauth_ready():
+            raise MelhorEnvioError("A conexão com o Melhor Envio venceu. Conecte de novo pelo admin.", auth=True)
+        if stale and row["access_token"] != stale:
+            return
+        data = _token_call({"grant_type": "refresh_token", "client_id": client_id(), "client_secret": client_secret(),
+                            "refresh_token": row["refresh_token"]})
+        _save(data)
+
+
+_refresh_lock = threading.Lock()
+
+
+def connection():
+    """Estado para o painel: de onde vem o acesso e até quando vale."""
+    row = _stored()
+    if row:
+        return {"mode": "oauth", "expires_at": row["expires_at"], "scope": row["scope"], "can_refresh": bool(row["refresh_token"])}
+    if _env("MELHOR_ENVIO_TOKEN"):
+        return {"mode": "token"}
+    return {"mode": "none"}
+
+
+def token():
+    row = _stored()
+    if row:
+        if row["expires_at"] - time.time() < REFRESH_MARGIN and row["refresh_token"] and oauth_ready():
+            try:
+                refresh(row["access_token"])
+            except MelhorEnvioError:
+                pass
+            row = _stored() or row
+        return row["access_token"]
+    return _env("MELHOR_ENVIO_TOKEN")
+
+
 def configured():
-    return bool(token())
+    return bool(_stored() or _env("MELHOR_ENVIO_TOKEN"))
 
 
 def webhook_secret():
@@ -61,22 +199,30 @@ def _user_agent():
     return f"bibliadebolso.com ({contact})"
 
 
-def _request(method, path, payload=None, timeout=(4, 12)):
+def _request(method, path, payload=None, timeout=(4, 12), _retry=True):
     if not configured():
         raise MelhorEnvioError("O token do Melhor Envio não está configurado.", auth=True)
+    sent = token()
     try:
         response = requests.request(
             method, BASES[environment()] + path, json=payload, timeout=timeout,
             headers={"Accept": "application/json", "Content-Type": "application/json",
-                     "Authorization": "Bearer " + token(), "User-Agent": _user_agent()})
+                     "Authorization": "Bearer " + sent, "User-Agent": _user_agent()})
     except requests.RequestException:
         raise MelhorEnvioError("O Melhor Envio não respondeu agora.")
     try:
         data = response.json()
     except ValueError:
         data = {}
+    if response.status_code == 401 and _stored() and _retry:
+        try:
+            refresh(sent)
+        except MelhorEnvioError:
+            pass
+        else:
+            return _request(method, path, payload, timeout, _retry=False)
     if response.status_code in (401, 403):
-        raise MelhorEnvioError("O Melhor Envio recusou o token (vencido ou sem permissão). Gere um novo na Área Dev.", auth=True, status=response.status_code)
+        raise MelhorEnvioError("O Melhor Envio recusou o acesso (vencido ou sem permissão). No admin da loja, toque em “Conectar ao Melhor Envio”.", auth=True, status=response.status_code)
     if response.status_code == 429:
         raise MelhorEnvioError("Muitas consultas ao Melhor Envio. Tente de novo em instantes.", status=429)
     if response.status_code >= 400:

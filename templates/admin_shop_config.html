@@ -4,6 +4,22 @@
 {% block content %}
 <section class="shop admin-shop">
 <div class="page-head"><div><span class="tag">Administração</span><h1>Frete e regras da loja</h1></div><a class="button secondary" href="{{ url_for('shop.admin_home') }}">Voltar</a></div>
+<div class="card admin-form" id="me-conexao"><h2>Conexão com o Melhor Envio</h2>
+  {% if me_conn.mode == 'oauth' %}
+  <p class="shop-fine"><strong>Conectado</strong> ({{ me_env }}). O acesso vale até {{ me_conn.expires_at | quando }} e é renovado sozinho{% if not me_conn.can_refresh %}, mas esta conexão não trouxe renovação: conecte de novo antes de vencer{% endif %}.</p>
+  <form method="post" action="{{ url_for('shop.me_disconnect') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary" type="submit">Desconectar</button></form>
+  {% elif me_conn.mode == 'token' %}
+  <p class="shop-fine"><strong>Token fixo</strong> ({{ me_env }}), vindo da variável <code>MELHOR_ENVIO_TOKEN</code>. Ele não é renovado: quando vencer, o frete real para e o checkout usa a tabela por estado. {% if me_oauth_ready %}Para renovação automática, conecte abaixo.{% endif %}</p>
+  {% else %}
+  <p class="shop-fine">Ainda não conectado ({{ me_env }}). O checkout usa a tabela de frete por estado.</p>
+  {% endif %}
+  {% if me_oauth_ready %}
+  <a class="button primary" href="{{ url_for('shop.me_connect') }}">{{ 'Conectar de novo' if me_conn.mode == 'oauth' else 'Conectar ao Melhor Envio' }}</a>
+  {% else %}
+  <p class="shop-fine">Para o login oficial, crie o aplicativo na Área Dev do Melhor Envio com este endereço de retorno e coloque o ID e o segredo na Render (<code>MELHOR_ENVIO_CLIENT_ID</code> e <code>MELHOR_ENVIO_CLIENT_SECRET</code>).</p>
+  {% endif %}
+  <p class="shop-fine">Endereço de retorno do aplicativo: <code>{{ me_redirect }}</code></p>
+</div>
 <form method="post">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <div class="card admin-form"><h2>Regras de venda</h2>
@@ -25,7 +41,7 @@
   <label>Texto da retirada<input name="pickup_text" value="{{ s.pickup_text }}"></label></div>
 <div class="card admin-form" id="melhor-envio"><h2>Frete real · Melhor Envio</h2>
   <p class="shop-fine">Cota Correios, Jadlog e outras no checkout e compra a etiqueta pelo painel do pedido.
-    O token fica só no servidor (variável <code>MELHOR_ENVIO_TOKEN</code> na Render). Ambiente atual: <strong>{{ me_env }}</strong>
+    O acesso fica só no servidor (veja “Conexão” acima). Ambiente atual: <strong>{{ me_env }}</strong>
     · token {{ 'configurado' if me_token else 'não configurado' }}. Se o Melhor Envio sair do ar, o checkout usa a tabela por estado abaixo.</p>
   <label class="check"><input type="checkbox" name="me_enabled" {{ 'checked' if s.me_enabled=='1' }}> Usar cotação real no checkout</label>
   <label class="check"><input type="checkbox" name="me_insure" {{ 'checked' if s.me_insure=='1' }}> Declarar o valor do pedido (seguro)</label>

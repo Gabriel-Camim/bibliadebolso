@@ -15,7 +15,7 @@ from werkzeug.exceptions import HTTPException
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -48,6 +48,7 @@ import telemetry
 import voice
 import prayer
 import gifts
+import melhor_envio
 import helpme
 import tutorial
 import verse_quality
@@ -131,6 +132,7 @@ def initialize_database(backend):
     journey.init_journey(db)
     affiliates.init_affiliates(db)
     shop.init_shop(db)
+    melhor_envio.init_oauth(db)
     telemetry.init_telemetry(db)
     crm.init_crm(db)
     plans.init_plans(db)

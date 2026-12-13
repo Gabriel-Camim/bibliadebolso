@@ -22,6 +22,7 @@ import io
 import json
 import os
 import re
+import hmac
 import secrets
 import time
 import unicodedata
@@ -1395,7 +1396,9 @@ def admin_config():
     import melhor_envio
     return render_template("admin_shop_config.html", s=settings, ship=ship, regions=REGIONS, money=_money,
                            me_env="produção" if melhor_envio.environment() == "production" else "teste (sandbox)",
-                           me_token=melhor_envio.configured(), webhook_url=_site_base() + "/loja/webhook/melhorenvio")
+                           me_token=melhor_envio.configured(), webhook_url=_site_base() + "/loja/webhook/melhorenvio",
+                           me_conn=melhor_envio.connection(), me_oauth_ready=melhor_envio.oauth_ready(),
+                           me_redirect=_site_base() + "/ademir/loja/melhorenvio/retorno")
 
 
 def _money_in(text):
@@ -1447,6 +1450,45 @@ def _product_fields(form, row=None):
             re.sub(r"[^a-z0-9-]", "", form.get("base_slug", "").lower())[:60] if kind == "lote" else "", min_qty, max_qty,
             _parse_tiers_text(form.get("tiers")), _money_in(form.get("cost")), max(0, form.get("weight_g", type=int) or 0), ship_mode,
             _money_in(form.get("ship_flat")), max(0, form.get("lead_days", type=int) or 0))
+
+
+@bp.get("/ademir/loja/melhorenvio/conectar")
+@admin_required
+def me_connect():
+    import melhor_envio
+    if not melhor_envio.oauth_ready():
+        flash("Falta colocar MELHOR_ENVIO_CLIENT_ID e MELHOR_ENVIO_CLIENT_SECRET na Render.")
+        return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+    state = secrets.token_urlsafe(24)
+    session["me_state"] = state
+    return redirect(melhor_envio.authorize_url(_site_base() + "/ademir/loja/melhorenvio/retorno", state))
+
+
+@bp.get("/ademir/loja/melhorenvio/retorno")
+@admin_required
+def me_return():
+    import melhor_envio
+    expected = session.pop("me_state", "")
+    if not expected or not hmac.compare_digest(expected, request.args.get("state", "")):
+        flash("A resposta do Melhor Envio não bate com o pedido feito. Tente conectar de novo.")
+    elif request.args.get("error") or not request.args.get("code"):
+        flash("A conexão com o Melhor Envio foi cancelada ou recusada.")
+    else:
+        try:
+            melhor_envio.connect(request.args["code"], _site_base() + "/ademir/loja/melhorenvio/retorno")
+            flash("Melhor Envio conectado. O acesso será renovado sozinho.")
+        except melhor_envio.MelhorEnvioError as exc:
+            flash(str(exc))
+    return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+
+
+@bp.post("/ademir/loja/melhorenvio/desconectar")
+@admin_required
+def me_disconnect():
+    import melhor_envio
+    melhor_envio.disconnect()
+    flash("Melhor Envio desconectado.")
+    return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
 
 
 @bp.get("/ademir/loja/catalogo")
