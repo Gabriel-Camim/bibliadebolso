@@ -121,8 +121,22 @@
     const hidden = $('#me-service'), etaEl = $('#cart-eta') || $('#me-eta');
     const handling = +box.dataset.handling || 0;
     let wanted = box.dataset.service || '', last = '', seq = 0, options = [];
+    const hold = (name, value) => {            // no produto, a escolha viaja com o formulário de compra
+      const form = $('#buy-form'); if (!form) return;
+      let h = $('input[data-ship=' + name + ']', form);
+      if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = name; h.dataset.ship = name; form.append(h); }
+      h.value = value;
+    };
     const summary = o => {
-      if (mode === 'product' || !o) return;
+      if (mode === 'product') {
+        if (!o) return;
+        hold('ship_cep', input.value.replace(/\D/g, '')); hold('ship_service', o.service);
+        let note = $('.me-picked', box);
+        if (!note) { note = document.createElement('p'); note.className = 'shop-fine me-picked'; note.setAttribute('role', 'status'); box.append(note); }
+        note.textContent = `Frete escolhido: ${o.label} · ${o.free ? 'grátis' : brl(o.ship)} · chega ${day(window_(o, handling)[0])} a ${day(window_(o, handling)[1])}. Ele já vai marcado no carrinho.`;
+        return;
+      }
+      if (!o) return;
       if (hidden) hidden.value = o.service;
       const ship = $('#sum-ship'), total = $('#sum-total'), s = $('#pay-stripe-total'), nm = $('#sum-ship-name'), nt = $('#sum-note');
       if (ship) ship.textContent = o.free ? 'grátis' : brl(o.ship);
@@ -150,7 +164,7 @@
         small.textContent = `${days(o)} · chega ${day(lo)} a ${day(hi)}`;
         text.append(name, small);
         const price = document.createElement('b'); price.textContent = o.free ? 'Grátis' : brl(o.ship);
-        if (mode !== 'product') {
+        {
           const r = document.createElement('input'); r.type = 'radio'; r.name = 'me_choice'; r.value = o.service; r.checked = chosen === o;
           r.addEventListener('change', () => { $$('.me-opt', list).forEach(l => l.classList.toggle('on', $('input', l).checked)); pick(o, true); });
           row.append(r);
@@ -158,7 +172,7 @@
         }
         row.append(text, price); list.append(row);
       });
-      if (mode === 'product') { if (etaEl) etaEl.textContent = ''; return; }
+      if (mode === 'product') { if (chosen) pick(chosen, false); return; }
       if (chosen) { const first = String(chosen.service) !== (box.dataset.service || ''); pick(chosen, mode === 'cart' && first); }
     };
     const run = async force => {

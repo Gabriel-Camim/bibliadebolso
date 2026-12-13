@@ -678,6 +678,11 @@ def cart_add():
         flash(f"A compra mínima deste anúncio é de {product_row['min_qty']}.")
     session["cart"] = cart
     _persist_cart(db)
+    # Frete já escolhido na página do produto: vai para o carrinho (o servidor confere o valor de novo ao mostrar).
+    ship_cep = re.sub(r"\D", "", request.form.get("ship_cep", ""))[:8]
+    ship_service = request.form.get("ship_service", type=int)
+    if len(ship_cep) == 8 and ship_service and me_active():
+        session["ship"] = {"cep": ship_cep, "service": ship_service}
     if request.form.get("go") == "stay":
         flash("Adicionado ao carrinho.", "toast")
         return redirect(url_for("shop.product", slug=slug), code=303)

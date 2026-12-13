@@ -243,6 +243,14 @@ class MelhorEnvioTest(TestCase):
         self.post(self.owner, "/ademir/loja/configuracao", me_origin_cep="01310-100", free_shipping_cents="0")
         self.assertIn('id="ship-uf"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 
+    def test_shipping_picked_on_the_product_page_arrives_in_the_cart(self):
+        first = self.guest.get("/loja/frete/opcoes?cep=01001000&slug=biblia-nfc&qty=1").get_json()["options"][1]
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1, ship_cep="01001-000", ship_service=first["service"])
+        with self.guest.session_transaction() as sess:
+            self.assertEqual(sess["ship"], {"cep": "01001000", "service": first["service"]})
+        cart = self.guest.get("/loja/carrinho").get_data(as_text=True)
+        self.assertIn(f'data-service="{first["service"]}"', cart)
+
     def test_cep_lookup_fills_the_address_and_is_cached(self):
         import shop
         shop._cep_cache.clear()
