@@ -1,4 +1,4 @@
-"""Sobre nós e Doações: abertas só quando o dono liga, valor validado, pagamento pela Stripe e confirmação por webhook."""
+"""Sobre nós e Ajude-nos: abertas só quando o dono liga, valor validado, pagamento pela Stripe e confirmação por webhook."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase

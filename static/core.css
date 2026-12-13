@@ -289,6 +289,17 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 @media (min-width:56rem){.cart-fab{bottom:1.4rem;right:1.4rem}.cart-fab-label{display:inline}}
 @media print{.cart-fab{display:none}}
 
+/* Com Sobre nós e Ajude-nos no menu, a barra fica mais compacta em telas médias e vira "Menu" nas menores. */
+@media (min-width:68.01rem) and (max-width:100rem) {
+  .nav-shell {gap:.5rem}
+  .main-nav {gap:.02rem;padding:.2rem}
+  .main-nav a {padding:.4rem .4rem;font-size:.8rem}
+}
+@media (min-width:68.01rem) and (max-width:92rem) {
+  .main-nav,.admin-shortcut {display:none}
+  .mobile-nav {display:block}
+}
+
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
    mantém a explicação dos aceites legível também em telas de computador. */

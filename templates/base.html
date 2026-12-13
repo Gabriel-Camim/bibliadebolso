@@ -9,6 +9,8 @@
   <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>Estudo guiado</a>
   <a href="{{ url_for('shop.home') }}" {% if request.blueprint=='shop' %}aria-current="page"{% endif %}>Loja{% if cart_count %} <span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>
   {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>Biblioteca</a>{% endif %}
+  <a href="{{ url_for('donations.about') }}" {% if request.endpoint=='donations.about' %}aria-current="page"{% endif %}>Sobre nós</a>
+  <a href="{{ url_for('donations.donate') }}" {% if request.endpoint in ('donations.donate','donations.thanks') %}aria-current="page"{% endif %}>Ajude-nos</a>
 {% endmacro %}
 <!doctype html>
 <html lang="pt-BR" data-cookies="{{ session.get('cookie_choice', '') }}" data-theme="day">
@@ -114,7 +116,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-foot"><span>{{ icon('book',17) }} Bíblia de Bolso</span>
-    <nav aria-label="Rodapé"><a href="{{ url_for('donations.about') }}">Sobre nós</a><a href="{{ url_for('donations.donate') }}">Doações</a><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
+    <nav aria-label="Rodapé"><a href="{{ url_for('donations.about') }}">Sobre nós</a><a href="{{ url_for('donations.donate') }}">Ajude-nos</a><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><button type="button" data-cookies-open>Cookies</button></nav>
   </footer>
   {# O aviso permanece no fluxo da página e não bloqueia a leitura do versículo. #}
   <aside class="cookie-box" id="cookie-box" aria-label="Preferências de cookies" {% if session.get('cookie_choice') %}hidden{% endif %}>
