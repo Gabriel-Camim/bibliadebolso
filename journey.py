@@ -26,7 +26,7 @@ bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
 # Intervalos de revisão, em dias, para cada caixa do baralho (método de Leitner).
 INTERVALS = (1, 2, 4, 8, 16, 32, 64)
-XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30}
+XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5}
 # Os 66 livros canônicos usados nas perguntas "de que livro é este versículo?".
 CANON = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM "
          "EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH "
@@ -156,7 +156,7 @@ def award(kind, ref="", xp=None, detail=""):
     created = bool(getattr(cursor, "rowcount", 1))
     g.pop("_journey", None)
     forget_summary(user["id"])
-    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review"}:
+    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game"}:
         _maybe_complete_quests(user["id"])
     return created
 
@@ -165,7 +165,7 @@ def _quest_state(user_id, day):
     kinds = {row[0] for row in get_db().execute(
         "SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user_id, day.isoformat()))}
     return {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
-            "memo": bool(kinds & {"memo_add", "memo_review"}), "bonus": "quests" in kinds}
+            "memo": bool(kinds & {"memo_add", "memo_review", "memo_game"}), "bonus": "quests" in kinds}
 
 
 def _maybe_complete_quests(user_id):
@@ -316,7 +316,7 @@ def hoje():
             ("SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"]))])
         kinds = {row[0] for row in kinds_rows}
         state = {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
-                 "memo": bool(kinds & {"memo_add", "memo_review"}), "bonus": "quests" in kinds}
+                 "memo": bool(kinds & {"memo_add", "memo_review", "memo_game"}), "bonus": "quests" in kinds}
         due, total_cards = card_rows.fetchone()
     done = sum(state[k] for k in ("read", "quiz", "memo"))
     return render_template("hoje.html", verse=verse, prayer=daily_prayer(), state=state, done=done,
@@ -488,6 +488,60 @@ def deck():
                           "reference": verse["reference"], "text": verse["text"],
                           "due_now": due <= today().isoformat()})
     return render_template("memorizar_baralho.html", cards=cards)
+
+
+# ───────────────────────── Jogos de memorização ─────────────────────────
+
+GAME_MODES = ("relampago", "monte", "revele")
+
+
+def _game_pool():
+    """Até 24 versículos curtos: primeiro os do baralho de quem entrou, depois os mais conhecidos."""
+    pool, seen = [], set()
+
+    def add(verse):
+        if verse and verse["id"] not in seen and 30 <= len(verse["text"]) <= 240:
+            seen.add(verse["id"])
+            pool.append({"id": verse["id"], "reference": verse["reference"], "text": verse["text"]})
+
+    user = current_user()
+    if user:
+        rows = get_db().execute("SELECT verse_id FROM memo_cards WHERE user_id=? ORDER BY box, due_day LIMIT 24",
+                                (user["id"],)).fetchall()
+        for (verse_id,) in rows:
+            add(corpus.verse_by_id(verse_id))
+    famous = list(FAMOUS)
+    random.Random(today().isoformat()).shuffle(famous)
+    for ref in famous:
+        if len(pool) >= 24:
+            break
+        add(verse_by_reference(*ref))
+    return pool
+
+
+@bp.get("/memorizar/jogo")
+def memo_game():
+    user = current_user()
+    return render_template("memorizar_jogo.html", pool=_game_pool(), guest=user is None,
+                           in_deck=[c[0] for c in get_db().execute(
+                               "SELECT verse_id FROM memo_cards WHERE user_id=?", (user["id"],))] if user else [])
+
+
+@bp.post("/memorizar/jogo/fim")
+@login_required
+def memo_game_end():
+    """Um jogo por modo e por dia rende pontos. O placar vem do navegador, então só vale como incentivo."""
+    payload = request.get_json(silent=True) or {}
+    mode = payload.get("mode")
+    try:
+        score = int(payload.get("score"))
+    except (TypeError, ValueError):
+        abort(400)
+    if mode not in GAME_MODES or not 0 <= score <= 200:
+        abort(400)
+    needed = {"relampago": 5, "monte": 3, "revele": 3}[mode]
+    first = score >= needed and award("memo_game", mode, detail=str(score))
+    return jsonify(ok=True, xp=XP["memo_game"] if first else 0, needed=needed)
 
 
 @bp.get("/jornada")

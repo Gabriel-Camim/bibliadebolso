@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Jogos de memorização · bibliadebolso.com{% endblock %}
+{% block content %}
+<div class="memo-stage">
+  <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Memorização</span><h1>Jogos</h1>
+    <p>Três jeitos rápidos de fixar versículos. Jogar uma vez por modo no dia soma pontos na sua jornada.</p></div>
+    <a class="button secondary" href="{{ url_for('journey.memorize') }}">Revisão com lacunas</a></div>
+  <section class="card game-root" id="game-root" data-end-url="{{ url_for('journey.memo_game_end') }}" data-add-url="{{ url_for('journey.memo_add') }}" data-guest="{{ 'true' if guest else 'false' }}">
+    <script type="application/json" id="game-data">{{ {"pool": pool, "inDeck": in_deck}|tojson }}</script>
+    <div id="game-menu" class="game-menu">
+      <button type="button" class="game-pick" data-mode="relampago"><strong>Relâmpago</strong><span>60 segundos para completar a palavra que falta. Quantas você acerta?</span></button>
+      <button type="button" class="game-pick" data-mode="monte"><strong>Monte o versículo</strong><span>As partes vêm embaralhadas. Toque na ordem certa.</span></button>
+      <button type="button" class="game-pick" data-mode="revele"><strong>Revele em partes</strong><span>Diga o versículo de cabeça e vá abrindo uma parte por vez para conferir.</span></button>
+    </div>
+    <div id="game-stage" class="game-stage" aria-live="polite" hidden></div>
+  </section>
+  {% if guest %}<p class="muted game-note">Entre na sua conta para ganhar pontos e jogar com os versículos do seu baralho.</p>{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='memo_game.js') }}"></script>{% endblock %}

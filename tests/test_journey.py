@@ -53,6 +53,23 @@ class JourneyTest(TestCase):
         self.assertEqual(self.visitor.get("/jornada").status_code, 302)
         self.assertEqual(self.visitor.get("/afiliados").status_code, 302)
 
+    def test_games_page_has_enough_verses_and_scores_once_per_mode_per_day(self):
+        page = self.visitor.get("/memorizar/jogo")
+        self.assertEqual(page.status_code, 200)
+        import json, re
+        data = json.loads(re.search(r'id="game-data">(.*?)</script>', page.get_data(as_text=True), re.S).group(1))
+        self.assertGreaterEqual(len(data["pool"]), 12)
+        self.assertTrue(all(30 <= len(v["text"]) <= 240 for v in data["pool"]))
+        self.assertEqual(self.post_json(self.visitor, "/memorizar/jogo/fim", {"mode": "monte", "score": 5}).status_code, 302)
+        for bad in ({"mode": "x", "score": 3}, {"mode": "monte", "score": -1}, {"mode": "monte", "score": 999}, {"mode": "monte"}):
+            self.assertEqual(self.post_json(self.user, "/memorizar/jogo/fim", bad).status_code, 400, bad)
+        low = self.post_json(self.user, "/memorizar/jogo/fim", {"mode": "relampago", "score": 2}).get_json()
+        self.assertEqual(low["xp"], 0)
+        first = self.post_json(self.user, "/memorizar/jogo/fim", {"mode": "relampago", "score": 9}).get_json()
+        again = self.post_json(self.user, "/memorizar/jogo/fim", {"mode": "relampago", "score": 12}).get_json()
+        self.assertEqual((first["xp"], again["xp"]), (5, 0))
+        self.assertIn(("2026-03-10", "memo_game", "relampago", 5), self.events())
+
     def test_every_mood_resolves_all_its_verses(self):
         for mood in MOODS:
             response = self.visitor.get(f"/humor/{mood[0]}")
