@@ -220,7 +220,7 @@ SEARCH_ENGINES = {"google": "google", "bing": "bing", "duckduckgo": "duckduckgo"
                   "t.me": "telegram", "telegram": "telegram", "linkedin": "linkedin", "pinterest": "pinterest",
                   "chatgpt": "chatgpt", "openai": "chatgpt", "perplexity": "perplexity"}
 SKIP_PREFIXES = ("/static/", "/ademir", "/api/", "/saude", "/sw.js", "/robots.txt", "/sitemap.xml", "/webhooks/", "/loja/midia",
-                 "/cookies", "/offline")
+                 "/cookies", "/offline", "/p/", "/presente/acompanhar/")
 
 
 def parse_agent(agent):

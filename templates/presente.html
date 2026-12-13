@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Presentear um versículo · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='gift.css') }}">{% endblock %}
+{% block content %}
+<div class="gift-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('send',14) }} Presente</span><h1>Presentear um versículo</h1>
+    <p>Escolha uma passagem, escreva um recado curto e mande o cartão por WhatsApp. Não precisa de conta.</p></div></div>
+  {% if error %}<div class="banner gift-error" role="alert"><p>{{ error }}</p></div>{% endif %}
+  <form method="post" class="card gift-form" action="{{ url_for('gifts.create') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if verse %}
+    <input type="hidden" name="verse_id" id="gift-verse-id" value="{{ verse.id }}">
+    <blockquote class="gift-verse" id="gift-verse"><p>{{ verse.text }}</p><footer>{{ verse.reference }}</footer></blockquote>
+    {% endif %}
+    <label>Outro versículo? Escreva a passagem
+      <input name="reference" value="{{ form.reference }}" placeholder="Ex.: Salmos 23:1" autocomplete="off" maxlength="40"></label>
+    <p class="muted gift-hint">Se preencher aqui, vale esta passagem no lugar da de cima. Ou escolha por como a pessoa está:</p>
+    <div class="gift-chips">
+      {% for s in suggestions %}<a class="chip" href="{{ url_for('gifts.create', v=s.id) }}">{{ s.label }}</a>{% endfor %}
+    </div>
+    <div class="gift-row">
+      <label>Para quem <small>(opcional)</small><input name="to_name" value="{{ form.to_name }}" maxlength="{{ name_max }}" autocomplete="off"></label>
+      <label>De <small>(seu nome)</small><input name="from_name" value="{{ form.from_name }}" maxlength="{{ name_max }}" autocomplete="given-name"></label>
+    </div>
+    <label>Recado <small>(opcional, até {{ message_max }} letras, sem links)</small>
+      <textarea name="message" rows="4" maxlength="{{ message_max }}" placeholder="Estava pensando em você e lembrei deste versículo.">{{ form.message }}</textarea></label>
+    <button class="button primary" type="submit">Criar cartão</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Seu cartão está pronto · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='gift.css') }}">{% endblock %}
+{% block content %}
+<div class="gift-wrap">
+  <div class="page-head"><div><span class="tag">{{ icon('send',14) }} Presente</span><h1>Seu cartão está pronto</h1>
+    <p>Mande o link para quem você quer presentear. Guarde esta página: é por ela que você vê se o cartão já foi aberto.</p></div></div>
+  <section class="card gift-ready">
+    <blockquote class="gift-verse"><p>{{ verse.text }}</p><footer>{{ verse.reference }}</footer></blockquote>
+    {% if card.message %}<p class="gift-message">{{ card.message }}</p>{% endif %}
+    <label>Link do cartão<input id="gift-link" value="{{ link }}" readonly onfocus="this.select()"></label>
+    <div class="btn-row">
+      <a class="button primary" href="{{ whatsapp }}" target="_blank" rel="noopener">{{ icon('send',18) }} Mandar por WhatsApp</a>
+      <button class="button secondary" type="button" data-copy="#gift-link">Copiar link</button>
+      <a class="button secondary" href="{{ url_for('gifts.show', code=card.code) }}">Ver como fica</a>
+    </div>
+  </section>
+  <section class="card gift-status" aria-live="polite">
+    <h2>Já abriram?</h2>
+    {% if card.opens %}
+      <p><strong>Sim.</strong> Aberto {{ card.opens }} {{ 'vez' if card.opens == 1 else 'vezes' }} por pessoas diferentes.
+         Primeira abertura em {{ card.first_opened_at | quando }}.</p>
+    {% else %}
+      <p>Ainda não. Quando alguém abrir, este aviso muda. Atualize a página para conferir.</p>
+    {% endif %}
+    <p class="muted">Quem só vê a prévia do link no WhatsApp não conta como abertura.</p>
+  </section>
+  <p class="center"><a href="{{ url_for('gifts.create') }}">Criar outro cartão</a></p>
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  const input = document.querySelector(b.dataset.copy); input.select();
+  try { await navigator.clipboard.writeText(input.value); b.textContent = "Link copiado"; } catch { document.execCommand && document.execCommand("copy"); }
+}));
+</script>
+{% endblock %}

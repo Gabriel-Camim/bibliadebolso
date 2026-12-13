@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% set who = card.from_name %}
+{% block title %}{{ (who ~ ' mandou' if who else 'Alguém mandou') }} um versículo para você · bibliadebolso.com{% endblock %}
+{% block og_description %}{{ verse.reference }} · {{ verse.text[:140] }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow, noarchive"><link rel="stylesheet" href="{{ url_for('static', filename='gift.css') }}">{% endblock %}
+{% block content %}
+<div class="gift-wrap">
+  <article class="gift-card" aria-label="Cartão com um versículo">
+    <p class="gift-to">{% if card.to_name %}Para {{ card.to_name }}{% else %}Para você{% endif %}</p>
+    <blockquote class="gift-verse gift-verse-big"><p>{{ verse.text }}</p><footer>{{ verse.reference }}</footer></blockquote>
+    {% if card.message %}<p class="gift-message">{{ card.message }}</p>{% endif %}
+    {% if who %}<p class="gift-from">Com carinho, {{ who }}</p>{% endif %}
+  </article>
+  <div class="btn-row gift-actions">
+    <a class="button primary" href="{{ read_url }}">Ler {{ verse.reference }} na Bíblia</a>
+    <a class="button secondary" href="{{ url_for('gifts.create', v=verse.id) }}">Mandar um versículo para alguém</a>
+  </div>
+  <p class="muted center gift-foot">Bíblia de Bolso · um versículo a cada toque</p>
+</div>
+{% endblock %}

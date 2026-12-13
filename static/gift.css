@@ -1,0 +1,28 @@
+.gift-wrap {max-width:40rem;margin-inline:auto}
+.gift-form {display:grid;gap:1rem}
+.gift-form label {display:grid;gap:.3rem;font-weight:600}
+.gift-form label small {font-weight:400;color:var(--muted)}
+.gift-form input,.gift-form textarea,.gift-ready input {padding:.7rem .8rem;border:1.5px solid var(--line-2);border-radius:.7rem;background:var(--surface);font:400 1rem var(--sans);color:inherit;width:100%}
+.gift-form textarea {resize:vertical}
+.gift-row {display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+@media (max-width:520px) {.gift-row {grid-template-columns:1fr}}
+.gift-hint {margin:0;font-size:.92rem}
+.gift-chips {display:flex;flex-wrap:wrap;gap:.4rem}
+.gift-chips .chip {padding:.4rem .8rem;border:1.5px solid var(--line-2);border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;color:inherit;background:var(--surface)}
+.gift-chips .chip:hover,.gift-chips .chip:focus-visible {border-color:var(--gold)}
+.gift-verse {margin:0;padding:1rem 1.2rem;border-left:4px solid var(--gold);background:var(--surface-3);border-radius:0 .8rem .8rem 0}
+.gift-verse p {margin:0 0 .5rem;font:500 1.2rem/1.6 var(--serif)}
+.gift-verse footer {color:var(--muted);font:600 .95rem var(--sans)}
+.gift-error {margin-bottom:1rem}
+.gift-ready,.gift-status {display:grid;gap:1rem;margin-bottom:1rem}
+.gift-ready label {display:grid;gap:.3rem;font-weight:600}
+.gift-status h2 {margin:0}
+.gift-message {white-space:pre-line;margin:0;font:400 1.05rem/1.6 var(--sans)}
+.gift-card {margin:1.5rem 0;padding:2rem 1.6rem;border-radius:1.4rem;background:var(--surface);box-shadow:var(--shadow-2,0 8px 30px rgba(60,40,10,.12));border:1px solid var(--line-2);display:grid;gap:1.2rem}
+.gift-to {margin:0;color:var(--muted);font:700 .85rem var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.gift-verse-big {background:transparent;border-left-color:var(--gold);padding-left:1.2rem}
+.gift-verse-big p {font-size:clamp(1.4rem,4.5vw,1.9rem)}
+.gift-from {margin:0;text-align:right;font:italic 1.1rem var(--serif)}
+.gift-actions {justify-content:center}
+.gift-foot {margin-top:1.4rem}
+.center {text-align:center}
