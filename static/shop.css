@@ -125,3 +125,9 @@
 #cep-note {min-height:1.2em;margin:.1rem 0 .4rem}
 #addr-more textarea {width:100%;resize:vertical}
 .me-quote .me-cep {max-width:11rem}
+
+/* Formulário do admin: parágrafos, títulos e pares de campos ocupam a linha inteira */
+.admin-form > p, .admin-form > h3, .admin-form > .two, .admin-form > .check, .admin-form > .me-test {grid-column:1/-1}
+.admin-form .two {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;align-items:end}
+.admin-form .me-test {display:flex;gap:.6rem;align-items:end;flex-wrap:wrap}
+.admin-form .me-test label {flex:1 1 12rem}

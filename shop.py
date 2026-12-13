@@ -1596,6 +1596,32 @@ def me_return():
     return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
 
 
+@bp.post("/ademir/loja/melhorenvio/testar")
+@admin_required
+def me_test():
+    """Cotação de teste: mostra o que cada transportadora respondeu e, se recusou, por quê."""
+    import melhor_envio
+    cep = re.sub(r"\D", "", request.form.get("cep", ""))[:8]
+    if len(cep) != 8:
+        flash("Digite um CEP de destino com 8 números para testar.")
+        return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+    settings = _me_settings()
+    box = melhor_envio.package(1, 0, settings)
+    size = f"{box['width']:g} × {box['length']:g} × {box['height']:g} cm, {box['weight'] * 1000:g} g"
+    try:
+        options, refused, total = melhor_envio.diagnose(cep, box, settings)
+    except melhor_envio.MelhorEnvioError as exc:
+        flash(f"Teste de cotação para {cep}: o Melhor Envio devolveu erro. {exc} (caixa enviada: {size})")
+        return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+    lines = [f"{o['label']} {_money(o['price'])} ({o['min']} a {o['max']} dias)" for o in options[:6]]
+    text = f"Teste de cotação para {cep} (caixa enviada: {size}). "
+    text += ("Opções: " + "; ".join(lines) + ". ") if lines else f"Nenhuma opção ({total} serviço(s) na resposta). "
+    if refused:
+        text += "Recusados: " + "; ".join(refused[:5]) + "."
+    flash(text[:900])
+    return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+
+
 @bp.post("/ademir/loja/melhorenvio/desconectar")
 @admin_required
 def me_disconnect():

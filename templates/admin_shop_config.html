@@ -47,6 +47,10 @@
     {% if me_live %}calculadora por CEP <strong>ligada</strong> na página do produto e no checkout.
     {% else %}calculadora por CEP <strong>desligada</strong>{% if not me_token %}: falta conectar ao Melhor Envio{% elif s.me_enabled != '1' %}: marque “Usar cotação real” abaixo e salve{% endif %}.{% endif %}
     {% if me_live and not me_origin_ok %}<br>Mas falta o <strong>CEP de origem</strong> abaixo: sem ele a cotação falha e o checkout usa a tabela por estado.{% endif %}</p>
+  <div class="me-test"><label>Testar cotação para o CEP<input id="me-test-cep" inputmode="numeric" maxlength="9" placeholder="CEP de destino"></label>
+    <button class="button secondary" type="submit" formaction="{{ url_for('shop.me_test') }}" formnovalidate
+            onclick="this.form.querySelector('#me-test-hidden').value=document.getElementById('me-test-cep').value">Testar</button>
+    <input type="hidden" name="cep" id="me-test-hidden"></div>
   <label class="check"><input type="checkbox" name="me_enabled" {{ 'checked' if s.me_enabled=='1' }}> Usar cotação real no checkout</label>
   <label class="check"><input type="checkbox" name="me_insure" {{ 'checked' if s.me_insure=='1' }}> Declarar o valor do pedido (seguro)</label>
   <div class="two"><label>CEP de origem<input name="me_origin_cep" inputmode="numeric" value="{{ s.me_origin_cep }}" placeholder="00000000"></label>

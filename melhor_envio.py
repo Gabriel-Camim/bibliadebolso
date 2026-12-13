@@ -249,6 +249,9 @@ def _why(data):
 
 # ───────────────────────── Embalagem e cotação ─────────────────────────
 
+MIN_BOX = {"width": 11, "length": 16, "height": 2}
+
+
 def package(units, grams, settings):
     """Uma única caixa para o pedido: dimensões da caixa padrão (a altura cresce a cada 3 unidades) e peso somado."""
     def number(key, default):
@@ -261,8 +264,10 @@ def package(units, grams, settings):
     base_weight = int(number("me_weight_g", 120))
     total = grams if grams > 0 else base_weight * max(1, units)
     steps = max(1, math.ceil(max(1, units) / 3))
-    return {"width": number("me_width_cm", 11), "height": round(number("me_height_cm", 3) * steps, 1),
-            "length": number("me_length_cm", 16), "weight": round(total / 1000, 3)}
+    # Os Correios recusam pacotes abaixo de 11 × 16 × 2 cm (largura × comprimento × altura): sem isso nenhum serviço responde.
+    return {"width": max(MIN_BOX["width"], number("me_width_cm", 11)),
+            "height": max(MIN_BOX["height"], round(number("me_height_cm", 3) * steps, 1)),
+            "length": max(MIN_BOX["length"], number("me_length_cm", 16)), "weight": max(0.1, round(total / 1000, 3))}
 
 
 def _digits(value):
@@ -289,12 +294,36 @@ def quote(cep, box, declared_cents, settings):
             "products": [{"id": "pacote", "width": box["width"], "height": box["height"], "length": box["length"],
                           "weight": box["weight"], "insurance_value": insured, "quantity": 1}],
             "options": {"receipt": False, "own_hand": False}}
-    options = parse_quote(_request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9)), settings)
+    data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
+    options = parse_quote(data, settings)
+    if not options:
+        current_app.logger.warning("Melhor Envio sem opções para %s (caixa %s): %s", cep, box, "; ".join(refusals(data)) or "resposta vazia")
     with _lock:
         if len(_cache) > 400:
             _cache.clear()
         _cache[key] = (now, [dict(o) for o in options])
     return options
+
+
+def refusals(data):
+    """Por que cada serviço ficou de fora: ['Correios PAC: dimensões abaixo do mínimo', ...]."""
+    out = []
+    for item in data if isinstance(data, list) else []:
+        if isinstance(item, dict) and item.get("error"):
+            company = ((item.get("company") or {}).get("name") or "").strip()
+            out.append(f"{company} {item.get('name') or item.get('id')}".strip() + f": {str(item['error'])[:160]}")
+    return out
+
+
+def diagnose(cep, box, settings):
+    """Cotação de teste sem cache, para o administrador ver o que cada serviço respondeu."""
+    origin = _digits(settings.get("me_origin_cep"))
+    body = {"from": {"postal_code": origin}, "to": {"postal_code": _digits(cep)},
+            "products": [{"id": "pacote", "width": box["width"], "height": box["height"], "length": box["length"],
+                          "weight": box["weight"], "insurance_value": 0, "quantity": 1}],
+            "options": {"receipt": False, "own_hand": False}}
+    data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
+    return parse_quote(data, {}), refusals(data), (len(data) if isinstance(data, list) else 0)
 
 
 def parse_quote(data, settings):

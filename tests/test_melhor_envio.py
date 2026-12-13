@@ -291,6 +291,21 @@ class MelhorEnvioTest(TestCase):
         junk = melhor_envio.package(1, 0, {"me_width_cm": "abc", "me_length_cm": "0", "me_height_cm": "", "me_weight_g": "x"})
         self.assertEqual((junk["width"], junk["length"], junk["height"]), (11, 16, 3))
 
+    def test_box_never_goes_below_the_carrier_minimums(self):
+        box = melhor_envio.package(1, 0, {"me_width_cm": "10", "me_length_cm": "5", "me_height_cm": "1", "me_weight_g": "50"})
+        self.assertEqual((box["width"], box["length"], box["height"], box["weight"]), (11, 16, 2, 0.1))
+
+    def test_admin_test_quote_shows_what_each_service_said_and_why_one_refused(self):
+        page = self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="03461-050", csrf_token="x")
+        self.assertEqual(page.status_code, 302)
+        text = self.owner.get("/ademir/loja/configuracao").get_data(as_text=True)
+        self.assertIn("Teste de cotação para 03461050", text)
+        self.assertIn("Jadlog .Package", text)
+        self.assertIn("Recusados: X Quebrado: Serviço indisponível", text)
+        self.assertIn("11 × 16 × 3 cm", text)
+        bad = self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="12")
+        self.assertIn("8 números", self.owner.get("/ademir/loja/configuracao").get_data(as_text=True))
+
     def test_disabled_without_token(self):
         with patch.dict("os.environ", {}, clear=False):
             self.app.config["MELHOR_ENVIO_TOKEN"] = ""
