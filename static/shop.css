@@ -131,3 +131,7 @@
 .admin-form .two {display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.8rem;align-items:end}
 .admin-form .me-test {display:flex;gap:.6rem;align-items:end;flex-wrap:wrap}
 .admin-form .me-test label {flex:1 1 12rem}
+.admin-form > .me-test-result {grid-column:1/-1}
+.me-test-result .notice p {margin:.2rem 0;overflow-wrap:anywhere}
+.me-quote .ship-row {display:flex;gap:.5rem;align-items:center}
+.me-quote .me-go {white-space:nowrap}

@@ -15,6 +15,7 @@ As medidas da embalagem, os dados do remetente e o CEP de origem ficam em /ademi
 """
 import base64
 import hashlib
+import json
 import hmac
 import math
 import os
@@ -298,10 +299,11 @@ def quote(cep, box, declared_cents, settings):
     options = parse_quote(data, settings)
     if not options:
         current_app.logger.warning("Melhor Envio sem opções para %s (caixa %s): %s", cep, box, "; ".join(refusals(data)) or "resposta vazia")
-    with _lock:
-        if len(_cache) > 400:
-            _cache.clear()
-        _cache[key] = (now, [dict(o) for o in options])
+    if options:     # resposta vazia não fica guardada: corrigir a configuração vale na hora
+        with _lock:
+            if len(_cache) > 400:
+                _cache.clear()
+            _cache[key] = (now, [dict(o) for o in options])
     return options
 
 
@@ -323,7 +325,8 @@ def diagnose(cep, box, settings):
                           "weight": box["weight"], "insurance_value": 0, "quantity": 1}],
             "options": {"receipt": False, "own_hand": False}}
     data = _request("POST", "/api/v2/me/shipment/calculate", body, timeout=(4, 9))
-    return parse_quote(data, {}), refusals(data), (len(data) if isinstance(data, list) else 0)
+    raw = json.dumps(data, ensure_ascii=False)[:400] if data not in (None, "") else "(vazio)"
+    return parse_quote(data, {}), refusals(data), (len(data) if isinstance(data, list) else 0), raw
 
 
 def parse_quote(data, settings):

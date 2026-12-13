@@ -116,7 +116,8 @@
     };
     const run = async () => {
       const d = (input.value || '').replace(/\D/g, '');
-      if (d.length !== 8 || d === last) return;
+      if (d.length !== 8) { if (!checkout && last === '' && d.length) list.innerHTML = '<p class="shop-fine">Digite o CEP com 8 números.</p>'; return; }
+      if (d === last) return;
       last = d; const mine = ++seq;
       list.innerHTML = '<p class="shop-fine">Calculando o frete…</p>';
       if (checkout) quoteBox.hidden = false;
@@ -135,6 +136,11 @@
         options = data.options; draw();
       } catch { if (mine === seq) list.innerHTML = '<p class="shop-fine">Sem conexão. Tente de novo.</p>'; }
     };
+    const go = $('.me-go', quoteBox);
+    if (go && input) {
+      go.addEventListener('click', () => { last = ''; run(); });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); last = ''; run(); } });
+    }
     if (input) { input.addEventListener('input', () => { if (!checkout) { const x = input.value.replace(/\D/g, '').slice(0, 8); input.value = x.length > 5 ? x.slice(0, 5) + '-' + x.slice(5) : x; } run(); });
       input.addEventListener('blur', run); }
     $$('input[name=method]').forEach(r => r.addEventListener('change', () => apply(options.find(o => String(o.service) === hidden.value) || options[0])));

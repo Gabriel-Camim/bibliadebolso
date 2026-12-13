@@ -1507,7 +1507,7 @@ def admin_config():
                            me_env="produção" if melhor_envio.environment() == "production" else "teste (sandbox)",
                            me_token=melhor_envio.configured(), webhook_url=_site_base() + "/loja/webhook/melhorenvio",
                            me_conn=melhor_envio.connection(), me_oauth_ready=melhor_envio.oauth_ready(),
-                           me_live=me_active(), me_origin_ok=len(re.sub(r"\D", "", setting("me_origin_cep"))) == 8,
+                           me_test=session.pop("me_test", None), me_live=me_active(), me_origin_ok=len(re.sub(r"\D", "", setting("me_origin_cep"))) == 8,
                            me_redirect=_site_base() + "/ademir/loja/melhorenvio/retorno")
 
 
@@ -1599,27 +1599,30 @@ def me_return():
 @bp.post("/ademir/loja/melhorenvio/testar")
 @admin_required
 def me_test():
-    """Cotação de teste: mostra o que cada transportadora respondeu e, se recusou, por quê."""
+    """Cotação de teste: mostra o que o Melhor Envio respondeu e, se recusou algum serviço, por quê. O resultado aparece no próprio bloco."""
     import melhor_envio
-    cep = re.sub(r"\D", "", request.form.get("cep", ""))[:8]
-    if len(cep) != 8:
-        flash("Digite um CEP de destino com 8 números para testar.")
-        return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+    cep = re.sub(r"\D", "", request.form.get("cep", ""))[:8] or "01001000"
     settings = _me_settings()
     box = melhor_envio.package(1, 0, settings)
     size = f"{box['width']:g} × {box['length']:g} × {box['height']:g} cm, {box['weight'] * 1000:g} g"
+    origin = re.sub(r"\D", "", settings.get("me_origin_cep", ""))
+    lines = [f"Teste para o CEP {cep}, saindo de {origin or 'CEP de origem em branco'}.", f"Caixa enviada: {size}."]
+    if cep == origin:
+        lines.append("Atenção: o destino é igual ao CEP de origem; teste com outro CEP.")
     try:
-        options, refused, total = melhor_envio.diagnose(cep, box, settings)
+        options, refused, total, raw = melhor_envio.diagnose(cep, box, settings)
+        if options:
+            lines.append("Opções: " + "; ".join(f"{o['label']} {_money(o['price'])} ({o['min']} a {o['max']} dias)" for o in options[:6]) + ".")
+        else:
+            lines.append(f"Nenhuma opção. O Melhor Envio devolveu {total} serviço(s).")
+        if refused:
+            lines.append("Recusados: " + "; ".join(refused[:6]) + ".")
+        if not options:
+            lines.append("Resposta bruta: " + raw)
     except melhor_envio.MelhorEnvioError as exc:
-        flash(f"Teste de cotação para {cep}: o Melhor Envio devolveu erro. {exc} (caixa enviada: {size})")
-        return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
-    lines = [f"{o['label']} {_money(o['price'])} ({o['min']} a {o['max']} dias)" for o in options[:6]]
-    text = f"Teste de cotação para {cep} (caixa enviada: {size}). "
-    text += ("Opções: " + "; ".join(lines) + ". ") if lines else f"Nenhuma opção ({total} serviço(s) na resposta). "
-    if refused:
-        text += "Recusados: " + "; ".join(refused[:5]) + "."
-    flash(text[:900])
-    return redirect(url_for("shop.admin_config", _anchor="melhor-envio"))
+        lines.append(f"O Melhor Envio devolveu erro: {exc}")
+    session["me_test"] = lines
+    return redirect(url_for("shop.admin_config", _anchor="me-test-result"), code=303)
 
 
 @bp.post("/ademir/loja/melhorenvio/desconectar")

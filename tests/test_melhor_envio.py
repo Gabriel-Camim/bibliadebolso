@@ -295,16 +295,37 @@ class MelhorEnvioTest(TestCase):
         box = melhor_envio.package(1, 0, {"me_width_cm": "10", "me_length_cm": "5", "me_height_cm": "1", "me_weight_g": "50"})
         self.assertEqual((box["width"], box["length"], box["height"], box["weight"]), (11, 16, 2, 0.1))
 
-    def test_admin_test_quote_shows_what_each_service_said_and_why_one_refused(self):
-        page = self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="03461-050", csrf_token="x")
-        self.assertEqual(page.status_code, 302)
+    def test_admin_test_quote_shows_the_result_inside_the_block(self):
+        page = self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="03461-050")
+        self.assertEqual(page.status_code, 303)
+        self.assertTrue(page.headers["Location"].endswith("#me-test-result"))
         text = self.owner.get("/ademir/loja/configuracao").get_data(as_text=True)
-        self.assertIn("Teste de cotação para 03461050", text)
+        self.assertIn('id="me-test-result"', text)
+        self.assertIn("Teste para o CEP 03461050", text)
         self.assertIn("Jadlog .Package", text)
         self.assertIn("Recusados: X Quebrado: Serviço indisponível", text)
         self.assertIn("11 × 16 × 3 cm", text)
-        bad = self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="12")
-        self.assertIn("8 números", self.owner.get("/ademir/loja/configuracao").get_data(as_text=True))
+        again = self.owner.get("/ademir/loja/configuracao").get_data(as_text=True)
+        self.assertNotIn("Teste para o CEP", again)                      # aparece uma vez só
+        # sem CEP usa um padrão; destino igual à origem é avisado; resposta vazia mostra o texto bruto
+        self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="")
+        self.assertIn("Teste para o CEP 01001000", self.owner.get("/ademir/loja/configuracao").get_data(as_text=True))
+        self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="01310100")
+        self.assertIn("igual ao CEP de origem", self.owner.get("/ademir/loja/configuracao").get_data(as_text=True))
+        with patch("melhor_envio.requests.request", return_value=Response([])):
+            self.post(self.owner, "/ademir/loja/melhorenvio/testar", cep="01001000")
+        empty = self.owner.get("/ademir/loja/configuracao").get_data(as_text=True)
+        self.assertIn("Nenhuma opção", empty)
+        self.assertIn("Resposta bruta: []", empty)
+
+    def test_an_empty_quote_is_not_kept_in_the_cache(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        with patch("melhor_envio.requests.request", return_value=Response([])):
+            self.assertEqual(self.guest.get("/loja/frete/opcoes?cep=01001000").status_code, 404)
+        self.assertTrue(self.guest.get("/loja/frete/opcoes?cep=01001000").get_json()["enabled"])
+
+    def test_product_page_has_a_calculate_button(self):
+        self.assertIn('class="button secondary me-go"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 
     def test_disabled_without_token(self):
         with patch.dict("os.environ", {}, clear=False):
