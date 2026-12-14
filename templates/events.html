@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Eventos cristãos perto de você · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block content %}
+<section class="ev">
+  <header class="ev-head">
+    <div>
+      <p class="eyebrow">{{ icon('pin',16) }} EVENTOS</p>
+      <h1>Eventos cristãos no mapa</h1>
+      <p class="lead">Cultos, estudos bíblicos, oração e encontros perto de você. Qualquer pessoa pode divulgar um evento.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('events.create') }}">{{ icon('plus',16) }} Criar evento</a>
+  </header>
+
+  <form class="ev-tools" method="get" data-ev-filters>
+    <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar cidade ou endereço" aria-label="Buscar cidade ou endereço" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button><button type="button" class="button secondary" data-ev-near>{{ icon('compass',16) }}<span>Perto de mim</span></button></div>
+    <div class="ev-chips" role="group" aria-label="Filtros">
+      <select name="quando" aria-label="Quando"><option value="">Qualquer data</option>{% for k, label in (('hoje','Hoje'),('semana','Próximos 7 dias'),('mes','Próximos 30 dias')) %}<option value="{{ k }}" {{ 'selected' if when == k }}>{{ label }}</option>{% endfor %}</select>
+      <select name="cat" aria-label="Tipo"><option value="">Todos os tipos</option>{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if cat == k }}>{{ label }}</option>{% endfor %}</select>
+    </div>
+  </form>
+  <p class="ev-note" data-ev-note role="status"></p>
+
+  <div class="ev-layout">
+    <div class="ev-map" data-events-map data-mode="list" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-data="{{ url_for('events.data') }}" data-geocode="{{ url_for('events.geocode') }}" role="region" aria-label="Mapa de eventos"></div>
+    <ol class="ev-list" data-ev-list aria-label="Lista de eventos">
+      {% for e in events %}
+      <li><a href="{{ url_for('events.detail', event_id=e.id) }}"><span class="ev-when">{{ quando(e.starts_at) }}</span><strong>{{ e.title }}</strong><span class="ev-meta">{{ icon('pin',14) }} {{ e.place }} · {{ categories.get(e.category, 'Outro') }}{% if e.going %} · {{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% endif %}</span></a></li>
+      {% else %}
+      <li class="ev-empty">Nenhum evento por aqui ainda. Que tal criar o primeiro?</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}

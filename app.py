@@ -15,7 +15,7 @@ from werkzeug.exceptions import HTTPException
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 16
+SCHEMA_VERSION = 17
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -37,7 +37,9 @@ import journey
 import library
 import reading_plans
 import seo
+import community
 import donations
+import events
 import shop
 import study
 import admin_panels
@@ -134,6 +136,8 @@ def initialize_database(backend):
     affiliates.init_affiliates(db)
     shop.init_shop(db)
     donations.init_donations(db)
+    community.init_community(db)
+    events.init_events(db)
     melhor_envio.init_oauth(db)
     telemetry.init_telemetry(db)
     crm.init_crm(db)
@@ -198,9 +202,10 @@ def create_app(config=None):
     app.before_request(core.protect_forms)
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
+    community.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
