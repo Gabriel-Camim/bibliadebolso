@@ -169,7 +169,7 @@ def create_app(config=None):
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
         # Em um serviço Render com disco pago, APP_DATA_DIR pode apontar
         # diretamente para o ponto de montagem escolhido no painel.
-        if on_render and not ("DATABASE" in options and options.get("TESTING")):
+        if on_render and os.getenv("PREVIEW") != "1" and not ("DATABASE" in options and options.get("TESTING")):
             if not os.getenv("APP_DATA_DIR") or private == Path(private.anchor) or not private.is_mount():
                 raise RuntimeError("No plano Render Free, defina DATABASE_BACKEND=turso. "
                                    "Para SQLite na Render, APP_DATA_DIR deve apontar para o disco montado.")
