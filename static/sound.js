@@ -156,6 +156,7 @@
     return 0;
   }
   function startMusic(fromStart = false) {
+    if (window.__bibliaHold) return;              // chat de voz aberto: a música fica parada
     const el = ensureAudio();
     let resumed = false;
     if (el.dataset.early && el.dataset.track === prefs.track) {
@@ -210,6 +211,22 @@
   window.addEventListener("pagehide", rememberPosition);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") rememberPosition(); });
 
+  let held = false, heldWasPlaying = false;
+  function hold(on) {                // o chat de voz para a música (sem mudar a preferência) e a devolve ao terminar
+    if (on) {
+      if (held) return;
+      held = true; window.__bibliaHold = true;
+      heldWasPlaying = !!audio && !audio.paused;
+      waiting = false;
+      if (audio) { clearInterval(fadeTimer); audio.pause(); }
+    } else {
+      if (!held && !window.__bibliaHold) return;
+      if (!held) heldWasPlaying = prefs.music;     // a pausa veio antes deste script carregar
+      held = false; window.__bibliaHold = false;
+      if (prefs.music && heldWasPlaying) startMusic();
+      heldWasPlaying = false;
+    }
+  }
   function setMusic(on) {
     prefs.music = !!on; save();
     if (on) startMusic(); else stopMusic();
@@ -323,7 +340,7 @@
 
   window.BibliaSound = {
     play, preview, toggle: open, open, close, tracks: TRACKS, get prefs() { return { ...prefs }; },
-    setMusic, setSfx, pick: pickTrack,
+    setMusic, setSfx, pick: pickTrack, hold,
     get state() { return { playing: !!audio && !audio.paused, time: audio ? audio.currentTime : 0, volume: audio ? audio.volume : 0, src: audio ? audio.currentSrc : "", ctx: ctx ? ctx.state : "none", error: audio && audio.error ? audio.error.code : 0 }; },
   };
   paint();

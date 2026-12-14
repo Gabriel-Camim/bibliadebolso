@@ -1,10 +1,10 @@
-// Ligação ao vivo com o guia: tela cheia, espectro circular (ouvindo/falando) e legendas da conversa.
+// Chat de voz com o guia: tela cheia, espectro circular (ouvindo/falando) e legendas da conversa.
 // Voz por WebRTC direto com a OpenAI (chave temporária do servidor) ou pelo agente da ElevenLabs.
 (() => {
   const root = document.querySelector("[data-call]");
   const openers = document.querySelectorAll("[data-call-open]");
   if (!root || !window.RTCPeerConnection || !navigator.mediaDevices) { openers.forEach(b => { b.hidden = true; }); return; }
-  document.body.append(root);            // fora do caderno e do cabeçalho do site: a ligação cobre a tela toda
+  document.body.append(root);            // fora do caderno e do cabeçalho do site: o chat de voz cobre a tela toda
   const $ = s => root.querySelector(s);
   const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || root.dataset.token || "";
   const els = {
@@ -18,8 +18,19 @@
   const handled = new Set();
 
   // ───────── estado e legendas
-  const LABEL = {idle: "Pronto para ligar", connecting: "Conectando…", listening: "Ouvindo você", thinking: "Pensando…", speaking: "Falando", searching: "Consultando a Bíblia…", ended: "Conversa encerrada"};
+  const LABEL = {idle: "Pronto para começar", connecting: "Conectando…", listening: "Ouvindo você", thinking: "Pensando…", speaking: "Falando", searching: "Consultando a Bíblia…", ended: "Conversa encerrada"};
+  // A música do site para assim que o chat de voz começa e só volta (se estava tocando) quando ele termina.
+  let heldWas = false;
+  function holdMusic(on) {
+    const s = window.BibliaSound;
+    if (s && s.hold) { s.hold(on); return; }
+    window.__bibliaHold = on;
+    const a = window.__bibliaAudio;
+    if (on) { heldWas = !!a && !a.paused; if (a) a.pause(); }
+    else if (heldWas && a) { heldWas = false; a.play().catch(() => {}); }
+  }
   function setState(next, label) {
+    if (next === "idle" || next === "ended") holdMusic(false);
     state = next; root.dataset.state = next === "listening" || next === "thinking" || next === "speaking" || next === "searching" ? "live" : next;
     root.dataset.phase = next;
     els.state.textContent = label || LABEL[next] || "";
@@ -133,7 +144,7 @@
     if (!active) {
       setState("idle"); els.intro.hidden = false;
       els.start.hidden = false; els.end.hidden = true; els.mute.hidden = true; els.close.hidden = false;
-      els.start.querySelector(".lb").textContent = els.log.children.length ? "Ligar de novo" : "Ligar";
+      els.start.querySelector(".lb").textContent = els.log.children.length ? "Iniciar de novo" : "Iniciar chat de voz";
     }
     startDraw(); els.start.focus({preventScroll: true});
   }
@@ -157,13 +168,13 @@
   // ───────── ligar
   async function begin() {
     if (els.consent && !els.consent.checked) { note("Marque a autorização para conversar por voz."); els.consent.focus(); return; }
-    note(""); els.start.disabled = true; setState("connecting");
+    note(""); els.start.disabled = true; holdMusic(true); setState("connecting");
     let data;
     try {
       const response = await post(root.dataset.start, {verse_id: Number(root.dataset.verse), consent: els.consent ? els.consent.checked : undefined});
       data = await response.json().catch(() => ({}));
       if (!response.ok) {
-        note(data.message || "Não consegui abrir a conversa ao vivo.", data.url ? {url: data.url, text: "Ver o plano de IA"} : null);
+        note(data.message || "Não consegui abrir o chat de voz.", data.url ? {url: data.url, text: "Ver o plano de IA"} : null);
         els.start.disabled = false; setState("idle"); return;
       }
     } catch { note("Sem conexão com o servidor."); els.start.disabled = false; setState("idle"); return; }
@@ -309,7 +320,7 @@
     pc = channel = stream = ctx = inAn = outAn = null; assistantLine = null; dropGhost(); muted = false;
     els.timer.hidden = true; els.end.hidden = true; els.mute.hidden = true; els.close.hidden = false; els.start.hidden = false; els.start.disabled = false;
     els.mute.querySelector(".ic").innerHTML = MIC_ON;
-    els.start.querySelector(".lb").textContent = (had || hadLines) ? "Ligar de novo" : "Ligar";
+    els.start.querySelector(".lb").textContent = (had || hadLines) ? "Iniciar de novo" : "Iniciar chat de voz";
     setState(had ? "ended" : "idle");
     if (had && hadLines) offerCopy();
     if (session) { const id = session.id; session = null; try { await post(root.dataset.finish, {id}); } catch {} }
@@ -328,7 +339,7 @@
   window.addEventListener("pagehide", () => { if (session) { post(root.dataset.finish, {id: session.id}); } });
   document.addEventListener("visibilitychange", () => { if (!root.hidden && document.visibilityState === "visible") startDraw(); });
 
-  // Chegou por "Conversar" (?voz=1): a tela da ligação já abre, pronta para ligar.
+  // Chegou por "Conversar" (?voz=1): a tela do chat de voz já abre, pronta para começar.
   try {
     const url = new URL(location.href);
     if (url.searchParams.get("voz") === "1") { url.searchParams.delete("voz"); history.replaceState(null, "", url); setTimeout(open, 250); }

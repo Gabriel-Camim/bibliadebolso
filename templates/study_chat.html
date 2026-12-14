@@ -27,7 +27,7 @@
       <div class="chat-guide-mark" aria-hidden="true"><img id="guide-face" src="/static/personagens/jesus-acolhe.webp" alt=""></div>
       <div class="chat-name"><h1>Guia de estudos</h1><span>Assistente de IA</span></div>
       <a class="bar-bible" href="{{ url_for('bible.locate', verse_id=verse.id) }}" aria-label="Abrir a Bíblia nesta passagem">{{ glyph('passage',18) }} <span>Bíblia</span></a>
-      {% if active and live_available() %}<button class="bar-call" type="button" data-call-open aria-haspopup="dialog">{{ glyph('phone',17) }} <span>Ligar</span></button>{% endif %}
+      {% if active and live_available() %}<button class="bar-call" type="button" data-call-open aria-haspopup="dialog">{{ glyph('phone',17) }} <span>Chat de voz</span></button>{% endif %}
       <noscript><a href="{{ url_for('study.history') }}">Conversas</a></noscript>
     </header>
     <div class="chat-scrollport" id="chat-scrollport" tabindex="0" aria-label="Mensagens e passagem de origem">
@@ -115,7 +115,7 @@
      data-verse="{{ verse.id }}" data-start="{{ url_for('realtime.start') }}" data-finish="{{ url_for('realtime.finish') }}" data-search="{{ url_for('realtime.search') }}" data-token="{{ csrf_token() }}"
      data-consented="{{ 1 if consented else 0 }}">
   <div class="call-top">
-    <div class="call-who"><span id="call-title">Guia de estudos</span><small data-call-state>Pronto para ligar</small></div>
+    <div class="call-who"><span id="call-title">Guia de estudos</span><small data-call-state>Pronto para começar</small></div>
     <span class="call-timer" data-call-timer aria-label="Tempo restante" hidden></span>
   </div>
   <div class="call-stage">
@@ -125,14 +125,14 @@
     </div>
   </div>
   <div class="call-intro" data-call-intro>
-    <p>Converse com o guia como numa ligação: fale, ouça e interrompa quando quiser. A conversa fica escrita aqui na tela.</p>
+    <p>Converse com o guia por voz: fale, ouça e interrompa quando quiser. A conversa fica escrita aqui na tela. A música do site para enquanto o chat de voz estiver aberto.</p>
     {% if not consented %}<label class="call-consent"><input type="checkbox" data-call-consent><span>Autorizo enviar minha voz e o contexto ao provedor de voz ({{ 'ElevenLabs' if live_provider() == 'elevenlabs' else 'OpenAI' }}) para esta conversa e salvar o aceite. O áudio não fica guardado por nós. <a href="/privacidade" target="_blank" rel="noopener">Privacidade</a></span></label>{% endif %}
   </div>
   <ol class="call-log" data-call-log aria-live="polite" aria-label="Conversa"></ol>
   <p class="call-note" role="status" data-call-note></p>
   <div class="call-controls">
     <button class="call-btn call-mute" type="button" data-call-mute aria-pressed="false" hidden><span class="ic">{{ glyph('mic',24) }}</span><span class="lb">Silenciar</span></button>
-    <button class="call-btn call-start" type="button" data-call-start><span class="ic">{{ glyph('phone',26) }}</span><span class="lb">Ligar</span></button>
+    <button class="call-btn call-start" type="button" data-call-start><span class="ic">{{ glyph('phone',26) }}</span><span class="lb">Iniciar chat de voz</span></button>
     <button class="call-btn call-end" type="button" data-call-end hidden><span class="ic">{{ glyph('hangup',26) }}</span><span class="lb">Encerrar</span></button>
     <button class="call-btn call-back" type="button" data-call-close><span class="ic">{{ glyph('keyboard',24) }}</span><span class="lb">Voltar ao texto</span></button>
   </div>

@@ -1,4 +1,4 @@
-/* Ligação ao vivo com o guia: tela cheia, espectro circular e legendas. */
+/* Chat de voz com o guia: tela cheia, espectro circular e legendas. */
 html.call-open, html.call-open body { overflow:hidden; }
 .call { position:fixed; inset:0; z-index:2000; display:flex; flex-direction:column; height:100dvh; color:#f4efdd; overflow:hidden;
   padding:max(.8rem,env(safe-area-inset-top)) 1.1rem max(.9rem,env(safe-area-inset-bottom));
