@@ -38,6 +38,7 @@ import library
 import reading_plans
 import seo
 import community
+import staging
 import donations
 import events
 import shop
@@ -148,6 +149,8 @@ def initialize_database(backend):
     helpme.init_helpme(db)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
+    if staging.active():
+        staging.seed(db)
 
 
 def create_app(config=None):
@@ -173,7 +176,7 @@ def create_app(config=None):
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
         # Em um serviço Render com disco pago, APP_DATA_DIR pode apontar
         # diretamente para o ponto de montagem escolhido no painel.
-        if on_render and not ("DATABASE" in options and options.get("TESTING")):
+        if on_render and not staging.active() and not ("DATABASE" in options and options.get("TESTING")):
             if not os.getenv("APP_DATA_DIR") or private == Path(private.anchor) or not private.is_mount():
                 raise RuntimeError("No plano Render Free, defina DATABASE_BACKEND=turso. "
                                    "Para SQLite na Render, APP_DATA_DIR deve apontar para o disco montado.")
@@ -203,9 +206,10 @@ def create_app(config=None):
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     community.init_app(app)
+    staging.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, staging.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)

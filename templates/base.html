@@ -84,6 +84,7 @@
   <script defer src="{{ url_for('static',filename='core.js') }}"></script>
 </head>
 <body data-view="{{ request.endpoint }}">
+  {% if staging_on %}<div class="staging-bar" role="note">HOMOLOGAÇÃO · dados de teste, nada aqui é real · <a href="/homologacao">trocar de conta</a></div>{% endif %}
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <div class="nav-shell">

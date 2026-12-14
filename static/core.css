@@ -300,6 +300,9 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .mobile-nav {display:block}
 }
 
+.staging-bar { position: sticky; top: 0; z-index: 3000; padding: .35rem .8rem; background: #b3261e; color: #fff; text-align: center; font: 600 .78rem/1.3 var(--sans, system-ui); letter-spacing: .02em; }
+.staging-bar a { color: #fff; text-decoration: underline; }
+
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
    mantém a explicação dos aceites legível também em telas de computador. */

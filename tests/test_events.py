@@ -126,3 +126,29 @@ class EventsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StagingTest(unittest.TestCase):
+    def test_inert_without_flag_and_seeds_with_it(self):
+        import os, tempfile, pathlib
+        d = pathlib.Path(tempfile.mkdtemp())
+        base = {"TESTING": True, "SECRET_KEY": "x" * 40, "DATABASE": d / "t.sqlite3", "APP_DATA_DIR": str(d)}
+        os.environ.pop("STAGING", None)
+        c = create_app(base).test_client()
+        self.assertEqual(c.get("/homologacao").status_code, 404)
+        self.assertNotIn("staging-bar", c.get("/").get_data(as_text=True))
+        os.environ["STAGING"] = "1"
+        try:
+            d2 = pathlib.Path(tempfile.mkdtemp())
+            app = create_app({**base, "DATABASE": d2 / "t.sqlite3", "APP_DATA_DIR": str(d2), "OWNER_GOOGLE_SUB": "staging-dono"})
+            c = app.test_client()
+            page = c.get("/homologacao")
+            self.assertEqual(page.status_code, 200)
+            self.assertEqual(page.headers["X-Robots-Tag"], "noindex, nofollow, noarchive")
+            with c.session_transaction() as s:
+                s["_csrf"] = "tok"
+            self.assertEqual(c.post("/homologacao/entrar", data={"csrf_token": "tok", "quem": "dono"}).status_code, 303)
+            self.assertIn("Culto de domingo", c.get("/eventos").get_data(as_text=True))
+            self.assertEqual(c.get("/ademir/comunidade").status_code, 200)       # o dono de homologação é o dono do site
+        finally:
+            os.environ.pop("STAGING", None)

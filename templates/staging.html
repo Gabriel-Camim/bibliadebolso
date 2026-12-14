@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Homologação · bibliadebolso.com{% endblock %}
+{% block content %}
+<article class="about">
+  <header class="about-hero"><p class="eyebrow">HOMOLOGAÇÃO</p><h1>Ambiente de testes</h1>
+    <p class="lead">Aqui o site roda com dados de exemplo e um banco temporário (zera a cada atualização). Entre como uma das contas para testar. Nada daqui vai para o site de verdade.</p></header>
+  <form method="post" action="{{ url_for('staging.enter') }}" class="about-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% for key, name, sub, email in people %}
+    <div class="about-card"><h3>{{ name }}</h3><p>{{ 'Dono: vê o painel Admin e tudo, mesmo com a comunidade desligada.' if key == 'dono' else 'Conta comum de teste.' }}</p>
+      <button class="button primary" name="quem" value="{{ key }}">Entrar como {{ name.split(' ')[0] }}</button></div>
+    {% endfor %}
+  </form>
+  <p style="margin-top:1.5rem"><a href="{{ url_for('events.index') }}">Ir para os eventos</a> · <a href="/ademir/comunidade">Admin da comunidade</a></p>
+</article>
+{% endblock %}
