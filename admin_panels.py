@@ -312,7 +312,7 @@ def ai_save():
         elif section == "realtime":
             import realtime
             if form.get("realtime_model") not in realtime.REALTIME_MODELS or form.get("realtime_voice") not in realtime.REALTIME_VOICES:
-                raise ValueError("Modelo ou voz da conversa ao vivo inválidos.")
+                raise ValueError("Modelo ou voz do chat de voz inválidos.")
             limits = dict(realtime_minutes_paid=(0, 1000), realtime_minutes_free=(0, 1000), realtime_max_session_min=(1, 60))
             numbers = {}
             for key, (low, high) in limits.items():

@@ -1,4 +1,4 @@
-"""Conversa ao vivo (Realtime): sessão com chave temporária, minutos por mês, busca bíblica e cobrança pelo tempo do servidor."""
+"""Chat de voz (Realtime): sessão com chave temporária, minutos por mês, busca bíblica e cobrança pelo tempo do servidor."""
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -119,7 +119,7 @@ class RealtimeTest(TestCase):
         self.owner.post("/ademir/ia", data={**form, "realtime_model": "gpt-4"})
         with self.app.app_context():
             self.assertEqual(telemetry.settings(fresh=True)["realtime_model"], "gpt-realtime-2.1-mini")
-        self.assertIn("Conversa ao vivo (Realtime)", self.owner.get("/ademir/ia").get_data(as_text=True))
+        self.assertIn("Chat de voz (Realtime)", self.owner.get("/ademir/ia").get_data(as_text=True))
         with self.app.app_context():
             telemetry.save_setting(get_db(), "realtime_enabled", 0)
         self.assertNotIn("data-call", self.owner.get("/estudar/1").get_data(as_text=True))
