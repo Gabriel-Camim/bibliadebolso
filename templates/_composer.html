@@ -1,0 +1,21 @@
+{# Formulário de publicar. Variáveis: groups (onde pode publicar), group (fixo), verse (versículo anexado), back #}
+{% from 'icons.html' import icon %}
+<form class="sp-compose" method="post" action="{{ url_for('social.publish') }}" enctype="multipart/form-data" data-compose>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="voltar" value="{{ back or request.full_path.rstrip('?') }}">
+  {% if verse %}<input type="hidden" name="verse" value="{{ verse.id }}"><blockquote class="sp-verse sp-verse-attached"><p>{{ verse.text }}</p><cite>{{ verse.reference }}</cite></blockquote>{% endif %}
+  <label class="visually-hidden" for="sp-body">Escreva sua publicação</label>
+  <textarea id="sp-body" name="body" rows="3" maxlength="2000" placeholder="{{ 'Escreva algo para a página…' if group else 'Compartilhe uma palavra, um testemunho ou um pedido de oração…' }}"></textarea>
+  <div class="sp-previews" data-previews></div>
+  <div class="sp-compose-row">
+    <label class="sp-chip"><input type="radio" name="kind" value="post" checked> Publicação</label>
+    <label class="sp-chip"><input type="radio" name="kind" value="oracao"> Pedido de oração</label>
+    <label class="sp-btn" title="Adicionar fotos">{{ icon('image',18) }}<span>Fotos</span><input type="file" name="fotos" accept="image/*" multiple hidden data-photos></label>
+    <button type="button" class="sp-btn" data-toggle-video>{{ icon('play',18) }}<span>Vídeo</span></button>
+    {% if group %}<input type="hidden" name="group" value="{{ group.slug }}">
+    {% elif groups %}<label class="sp-where"><span class="visually-hidden">Onde publicar</span><select name="group"><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' else '' }}</option>{% endfor %}</select></label>{% endif %}
+    <button class="button primary sp-send" type="submit">Publicar</button>
+  </div>
+  <input class="sp-video" name="video" type="url" placeholder="Cole o link do vídeo (YouTube, Vimeo ou arquivo .mp4)" hidden data-video>
+  <p class="sp-note" data-compose-note role="status"></p>
+</form>

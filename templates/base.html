@@ -9,6 +9,7 @@
   <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>Estudo guiado</a>
   <a href="{{ url_for('shop.home') }}" {% if request.blueprint=='shop' %}aria-current="page"{% endif %}>Loja{% if cart_count %} <span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>
   {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>Biblioteca</a>{% endif %}
+  {% if community_on() %}<a href="{{ url_for('social.feed') }}" {% if request.blueprint=='social' %}aria-current="page"{% endif %}>Comunidade</a>{% endif %}
   {% if community_on() %}<a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>Eventos</a>{% endif %}
   <a href="{{ url_for('donations.about') }}" {% if request.endpoint=='donations.about' %}aria-current="page"{% endif %}>Sobre nós</a>
   <a href="{{ url_for('donations.donate') }}" {% if request.endpoint in ('donations.donate','donations.thanks') %}aria-current="page"{% endif %}>Ajude-nos</a>

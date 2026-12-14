@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Grupos e páginas · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="sp">{% include '_community_tabs.html' %}
+  <div class="sp-col">
+    <header class="sp-pagehead"><div><h1>Grupos e páginas</h1><p class="lead"><strong>Comunidades</strong> são grupos em que todos os membros publicam (célula, jovens, estudo). <strong>Páginas</strong> são de igrejas e ministérios: só a equipe publica e as pessoas seguem.</p></div>
+      {% if g.user %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_group', tipo='comunidade') }}">Criar comunidade</a> <a class="button secondary" href="{{ url_for('social.new_group', tipo='pagina') }}">Criar página</a></div>{% endif %}</header>
+    <form class="sp-filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Buscar grupo ou página" aria-label="Buscar"><select name="tipo" aria-label="Tipo"><option value="">Todos</option><option value="comunidade" {{ 'selected' if kind == 'comunidade' }}>Comunidades</option><option value="pagina" {{ 'selected' if kind == 'pagina' }}>Páginas</option></select><button class="button secondary">Filtrar</button></form>
+    {% if mine %}<h2>Os meus</h2><div class="sp-grid">{% for x in mine %}<a class="sp-group" href="{{ url_for('social.group', slug=x.slug) }}"><span class="sp-tag">{{ 'Página' if x.kind == 'pagina' else 'Comunidade' }}</span><strong>{{ x.name }}</strong></a>{% endfor %}</div>{% endif %}
+    <h2>Descobrir</h2>
+    <div class="sp-grid">{% for x in rows %}<a class="sp-group" href="{{ url_for('social.group', slug=x.slug) }}"><span class="sp-tag">{{ 'Página' if x.kind == 'pagina' else 'Comunidade' }}</span><strong>{{ x.name }}</strong><span>{{ x.about[:110] }}</span><small>{{ x.members }} {{ 'seguidor' if x.kind == 'pagina' else 'membro' }}{{ '' if x.members == 1 else 'es' if x.kind == 'pagina' else 's' }}</small></a>
+    {% else %}<p class="sp-empty">Nada por aqui ainda. Crie a primeira!</p>{% endfor %}</div>
+  </div></section>
+{% endblock %}

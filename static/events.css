@@ -55,3 +55,11 @@
   .ev-map { height: 50vh; min-height: 18rem; }
   .ev-row { grid-template-columns: 1fr 1fr; } .ev-row label:last-child { grid-column: 1 / -1; }
 }
+
+.ev-live { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: #b3261e; color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+.ev-live-box { margin: 1rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); display: grid; gap: .7rem; }
+.ev-live-box .sp-embed { position: relative; aspect-ratio: 16/9; border-radius: .9rem; overflow: hidden; background: #1c2a20; }
+.ev-live-box .sp-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ev-live-box .sp-play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem; width: 100%; border: 0; background: none; color: #fff; cursor: pointer; font-weight: 650; }
+.ev-live-tag { margin: 0; } .ev-live-form { display: grid; gap: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); } .ev-live-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.ev-mode { margin: 0; }

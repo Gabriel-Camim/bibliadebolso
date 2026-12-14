@@ -36,11 +36,35 @@ def seed(db):
         day = datetime.now(BRT).replace(hour=19, minute=0, second=0, microsecond=0)
         rows = (("Culto de domingo", "culto", 2, 1, -26.3044, -48.8487, "Centro, Joinville", "Rua do Príncipe, 100", 1, 0, "Culto de celebração para toda a família."),
                 ("Estudo bíblico de Romanos", "estudo", 2, 2, -23.5614, -46.6559, "Bela Vista, São Paulo", "Av. Paulista, 900", 1, 0, "Estudo semanal. Traga sua Bíblia."),
-                ("Célula na casa da Ana", "familia", 2, 3, -22.9068, -43.1729, "Botafogo, Rio de Janeiro", "Rua Voluntários da Pátria, 45, apto 3", 0, 0, "Encontro pequeno em casa. O endereço aparece para quem confirmar."))
+                ("Célula na casa da Ana", "familia", 2, 3, -22.9068, -43.1729, "Botafogo, Rio de Janeiro", "Rua Voluntários da Pátria, 45, apto 3", 0, 0, "Encontro pequeno em casa. O endereço aparece para quem confirmar."),
+                ("Curso de Teologia Básica (online)", "estudo", 3, 4, 0, 0, "Online", "", 1, 1, "Aulas ao vivo pelo YouTube, com material de apoio."))
         for title, cat, owner, ahead, lat, lng, place, address, exact, online, text in rows:
             start = int((day + timedelta(days=ahead)).timestamp())
-            db.execute("INSERT INTO events(user_id,title,description,category,starts_at,place,address,lat,lng,exact,created) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                       (owner, title, text, cat, start, place, address, lat, lng, exact, int(time.time())))
+            db.execute("INSERT INTO events(user_id,title,description,category,starts_at,place,address,lat,lng,exact,created,online) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (owner, title, text, cat, start, place, address, lat, lng, exact, int(time.time()), online))
+
+
+def seed_social(db):
+    """Algumas publicações, uma comunidade e uma página para a homologação não nascer vazia."""
+    if db.execute("SELECT 1 FROM posts LIMIT 1").fetchone():
+        return
+    now = int(time.time())
+    with db:
+        for uid, handle, name in ((1, "dono", "Dono do site"), (2, "ana_souza", "Ana Souza"), (3, "beto_lima", "Beto Lima"), (4, "clara_ribeiro", "Clara Ribeiro")):
+            db.execute("INSERT OR IGNORE INTO profiles(user_id,handle,name,bio,city,created) VALUES(?,?,?,?,?,?)",
+                       (uid, handle, name, "Bem-vindo(a) à comunidade!" if uid == 2 else "", "Joinville" if uid == 2 else "", now))
+        db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created) VALUES('comunidade','jovens-da-esperanca','Jovens da Esperança','Grupo de jovens: estudos, louvor e amizade.',2,?)", (now,))
+        db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created) VALUES('pagina','igreja-esperanca','Igreja Esperança','Página oficial: avisos, cultos e eventos.',2,?)", (now,))
+        for gid, uid, role in ((1, 2, "dono"), (1, 3, "membro"), (2, 2, "dono"), (2, 3, "membro"), (2, 4, "membro")):
+            db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,?,?)", (gid, uid, role, now))
+        rows = ((2, None, 0, "post", "Que alegria ver essa comunidade nascendo! Deus seja louvado.", 23, now - 7200),
+                (3, None, 0, "oracao", "Peço oração pela minha mãe, que fará uma cirurgia na quinta-feira.", None, now - 5400),
+                (2, 2, 1, "post", "Culto de domingo às 18h. Traga um amigo!", None, now - 3600),
+                (4, 1, 0, "post", "Quem vem para o estudo de quarta?", None, now - 1800))
+        for uid, gid, as_page, kind, body, verse, created in rows:
+            db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,created) VALUES(?,?,?,?,?,?,?)", (uid, gid, as_page, kind, body, verse, created))
+        db.execute("INSERT INTO post_likes(post_id,user_id,created) VALUES(1,3,?),(1,4,?),(2,2,?),(2,4,?)", (now, now, now, now))
+        db.execute("INSERT INTO post_comments(post_id,user_id,body,created) VALUES(2,2,'Estou orando por ela, irmão. Deus no controle!',?)", (now,))
 
 
 @bp.get("/homologacao")

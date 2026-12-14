@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Meu perfil · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="sp">{% include '_community_tabs.html' %}
+  <div class="sp-col"><h1>Meu perfil na comunidade</h1>
+    <form method="post" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome<input name="name" value="{{ me.name }}" maxlength="60" required></label>
+      <label>Seu @ (como as pessoas te encontram)<input name="handle" value="{{ me.handle }}" maxlength="24" pattern="[a-z0-9_]{3,24}" required></label>
+      <label>Cidade (opcional)<input name="city" value="{{ me.city }}" maxlength="60"></label>
+      <label>Sobre você<textarea name="bio" rows="3" maxlength="280">{{ me.bio }}</textarea></label>
+      <button class="button primary">Salvar</button> <a class="button secondary" href="{{ url_for('social.profile', handle=me.handle) }}">Ver meu perfil</a>
+    </form>
+    <p class="sp-note">Seu perfil é público para quem visitar a comunidade. Não mostramos seu e-mail nem telefone.</p>
+  </div></section>
+{% endblock %}

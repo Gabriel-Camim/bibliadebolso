@@ -92,11 +92,20 @@ def admin():
                 db.execute("UPDATE events SET hidden=1 WHERE id=?", (request.form.get("event", type=int),))
                 db.execute("UPDATE community_reports SET resolved=1 WHERE kind='event' AND target_id=?", (request.form.get("event", type=int),))
                 flash("Evento ocultado.")
+            elif action in ("hide_post", "hide_comment", "hide_group"):
+                kind, table = {"hide_post": ("post", "posts"), "hide_comment": ("comment", "post_comments"), "hide_group": ("grupo", "groups")}[action]
+                target = request.form.get("target", type=int)
+                db.execute(f"UPDATE {table} SET hidden=1 WHERE id=?", (target,))
+                db.execute("UPDATE community_reports SET resolved=1 WHERE kind=? AND target_id=?", (kind, target))
+                flash("Ocultado.")
             elif action == "show_event":
                 db.execute("UPDATE events SET hidden=0 WHERE id=?", (request.form.get("event", type=int),))
         _flag[0] = 0.0
         return redirect(url_for("community.admin"), code=303)
-    reports = db.execute("""SELECT r.*, u.name AS reporter, e.title AS event_title, e.hidden AS event_hidden
+    reports = db.execute("""SELECT r.*, u.name AS reporter, e.title AS event_title, e.hidden AS event_hidden,
+                            CASE r.kind WHEN 'post' THEN (SELECT substr(body,1,140) FROM posts WHERE id=r.target_id)
+                                        WHEN 'comment' THEN (SELECT substr(body,1,140) FROM post_comments WHERE id=r.target_id)
+                                        WHEN 'grupo' THEN (SELECT name FROM groups WHERE id=r.target_id) END AS snippet
                             FROM community_reports r LEFT JOIN users u ON u.id=r.reporter_id
                             LEFT JOIN events e ON r.kind='event' AND e.id=r.target_id
                             WHERE r.resolved=0 ORDER BY r.created DESC LIMIT 100""").fetchall()

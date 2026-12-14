@@ -7,18 +7,34 @@
     try { if (navigator.share) { await navigator.share(data); return; } } catch { return; }
     try { await navigator.clipboard.writeText(data.url); share.textContent = "Link copiado"; } catch { prompt("Copie o link:", data.url); }
   });
+  document.querySelectorAll("[data-mode]").forEach(r => r.addEventListener("change", sync));
+  function sync() {
+    const online = (document.querySelector("[data-mode]:checked") || {}).value === "online";
+    document.querySelectorAll("[data-presencial]").forEach(el => { el.hidden = online; });
+    document.querySelectorAll("[data-online-only]").forEach(el => { el.hidden = !online; });
+    document.querySelectorAll("[data-presencial] input[name=place]").forEach(el => { el.required = !online; });
+    if (!online && window.__evMap) setTimeout(() => window.__evMap.resize(), 50);
+  }
+  if (document.querySelector("[data-mode]")) sync();
+  const play = document.querySelector(".sp-embed .sp-play");
+  if (play) play.addEventListener("click", () => {
+    const box = play.closest(".sp-embed");
+    const frame = Object.assign(document.createElement("iframe"), {src: box.dataset.embed + "?autoplay=1", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true, title: "Transmissão"});
+    box.replaceChildren(frame);
+  });
   if (!root || !window.maplibregl) return;
 
   const mode = root.dataset.mode;
   const note = document.querySelector("[data-ev-note]");
   const say = text => { if (note) note.textContent = text || ""; };
   const BRAZIL = [-52.5, -14.5];
-  const style = {version: 8, sources: {base: {type: "raster", tiles: [root.dataset.tiles], tileSize: 256, maxzoom: 19, attribution: root.dataset.attribution}},
+  const style = root.dataset.style || {version: 8, sources: {base: {type: "raster", tiles: [root.dataset.tiles], tileSize: 256, maxzoom: 19, attribution: root.dataset.attribution}},
     layers: [{id: "base", type: "raster", source: "base"}]};
   const lat0 = parseFloat(root.dataset.lat), lng0 = parseFloat(root.dataset.lng);
   const hasPoint = Number.isFinite(lat0) && Number.isFinite(lng0);
   const map = new maplibregl.Map({container: root, style, center: hasPoint ? [lng0, lat0] : BRAZIL, zoom: hasPoint ? (mode === "view" ? 14 : 15) : 3.6,
     attributionControl: {compact: true}, cooperativeGestures: mode !== "pick" && matchMedia("(pointer:coarse)").matches});
+  window.__evMap = map;
   map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
 
   const pinEl = cat => { const b = document.createElement("button"); b.type = "button"; b.className = "pin"; b.dataset.cat = cat || ""; b.setAttribute("aria-label", "Evento"); return b; };
@@ -77,13 +93,14 @@
   const clearMarkers = () => { while (markers.length) markers.pop().remove(); };
   function renderList(pins) {
     list.replaceChildren();
+    pins = pins.concat(window.__evOnline || []);
     if (!pins.length) { const li = document.createElement("li"); li.className = "ev-empty"; li.textContent = "Nenhum evento nesta região. Afaste o mapa ou crie o primeiro."; list.append(li); return; }
     for (const p of pins) {
       const li = document.createElement("li"), a = document.createElement("a");
       a.href = p.url;
       const w = document.createElement("span"); w.className = "ev-when"; w.textContent = p.when;
       const t = document.createElement("strong"); t.textContent = p.title;
-      const m = document.createElement("span"); m.className = "ev-meta"; m.textContent = p.place + (p.going ? ` · ${p.going} confirmado${p.going === 1 ? "" : "s"}` : "");
+      const m = document.createElement("span"); m.className = "ev-meta"; m.textContent = (p.online ? "Online" : p.place) + (p.going ? ` · ${p.going} confirmado${p.going === 1 ? "" : "s"}` : "");
       a.append(w, t, m); li.append(a); li.dataset.id = p.id; list.append(li);
     }
   }
@@ -107,10 +124,12 @@
     try {
       const r = await fetch(`${root.dataset.data}?${q}`, {headers: {Accept: "application/json"}});
       if (!r.ok) throw Error();
-      const {pins} = await r.json();
+      const {pins, online} = await r.json();
       if (mine !== seq) return;
+      window.__evOnline = online || [];
       renderPins(pins); renderList(pins);
-      say(pins.length ? `${pins.length} evento${pins.length === 1 ? "" : "s"} ${fit ? "no total" : "nesta região"}.` : "");
+      const total = pins.length + window.__evOnline.length;
+      say(total ? `${total} evento${total === 1 ? "" : "s"} ${fit ? "no total" : "nesta região"}.` : "");
       if (fit && pins.length) {
         const bounds = new maplibregl.LngLatBounds();
         pins.forEach(p => bounds.extend([p.lng, p.lat]));

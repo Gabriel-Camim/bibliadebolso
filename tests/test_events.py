@@ -114,6 +114,43 @@ class EventsTest(unittest.TestCase):
             self.assertEqual(self.ana.post("/eventos/novo", data=self.form()).status_code, 303)
         self.assertIn("5 eventos hoje", self.ana.post("/eventos/novo", data=self.form()).get_data(as_text=True))
 
+    def test_online_event_and_live_only_by_organizer(self):
+        self.enable()
+        ok = self.ana.post("/eventos/novo", data=self.form(mode="online", lat="", lng="", place="", live_url="https://youtu.be/dQw4w9WgXcQ"))
+        self.assertEqual(ok.status_code, 303)
+        location = ok.headers["Location"]
+        event_id = int(location.rsplit("/", 1)[1])
+        data = self.guest.get("/eventos/dados").json
+        self.assertEqual(data["pins"], [])                         # online não tem pino
+        self.assertEqual(data["online"][0]["title"], "Estudo de Romanos")
+        page = self.guest.get(location).get_data(as_text=True)
+        self.assertIn("Evento online", page)
+        self.assertNotIn("youtube-nocookie", page)                 # ainda não está ao vivo
+        # só o organizador liga; nem outro usuário nem o dono do site
+        for c in (self.beto, self.owner):
+            self.assertEqual(c.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "iniciar"}).status_code, 403)
+        self.assertEqual(self.guest.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "iniciar"}).status_code, 302)
+        self.ana.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "iniciar"})
+        live = self.guest.get(location).get_data(as_text=True)
+        self.assertIn("AO VIVO", live)
+        self.assertIn("youtube-nocookie.com/embed/dQw4w9WgXcQ", live)
+        self.assertNotIn('name="acao" value="encerrar"', live)     # visitante não vê os controles
+        self.assertIn('value="encerrar"', self.ana.get(location).get_data(as_text=True))
+        bad = self.ana.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "salvar", "link": "https://exemplo.com/x"}, follow_redirects=True)
+        self.assertIn("YouTube", bad.get_data(as_text=True))
+        self.ana.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "encerrar"})
+        self.assertNotIn("AO VIVO", self.guest.get(location).get_data(as_text=True).split("ev-detail-grid")[0])
+        self.assertEqual(len(self.guest.get("/eventos/dados?modo=presencial").json["online"]), 0)
+
+    def test_private_event_live_needs_confirmation(self):
+        self.enable()
+        location = self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", live_url="https://youtu.be/dQw4w9WgXcQ")).headers["Location"]
+        event_id = int(location.rsplit("/", 1)[1])
+        self.ana.post(f"/eventos/{event_id}/transmissao", data={"csrf_token": "tok", "acao": "iniciar"})
+        self.assertNotIn("youtube-nocookie", self.beto.get(location).get_data(as_text=True))
+        self.beto.post(f"/eventos/{event_id}/presenca", data={"csrf_token": "tok", "status": "vou"})
+        self.assertIn("youtube-nocookie", self.beto.get(location).get_data(as_text=True))
+
     def test_filters_and_bbox(self):
         self.enable()
         self.ana.post("/eventos/novo", data=self.form())

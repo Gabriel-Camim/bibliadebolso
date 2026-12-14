@@ -24,7 +24,7 @@ bp = Blueprint("events", __name__)
 BRT = ZoneInfo("America/Sao_Paulo")
 CATEGORIES = {"culto": "Culto ou missa", "estudo": "Estudo bíblico", "oracao": "Oração", "jovens": "Jovens", "familia": "Família",
               "voluntariado": "Voluntariado", "musica": "Música e louvor", "outro": "Outro"}
-OSM_TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+OPENFREEMAP = "https://tiles.openfreemap.org/styles/liberty"
 _DOW = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 _MON = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 MAX_PER_DAY = 5
@@ -38,7 +38,8 @@ def init_events(db):
             title TEXT NOT NULL, description TEXT NOT NULL DEFAULT '', category TEXT NOT NULL DEFAULT 'outro',
             starts_at INTEGER NOT NULL, ends_at INTEGER, place TEXT NOT NULL DEFAULT '', address TEXT NOT NULL DEFAULT '',
             lat REAL NOT NULL, lng REAL NOT NULL, exact INTEGER NOT NULL DEFAULT 1, capacity INTEGER,
-            created INTEGER NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0
+            created INTEGER NOT NULL, cancelled INTEGER NOT NULL DEFAULT 0, hidden INTEGER NOT NULL DEFAULT 0,
+            online INTEGER NOT NULL DEFAULT 0, live_ref TEXT NOT NULL DEFAULT '', live_on INTEGER NOT NULL DEFAULT 0
         );
         CREATE INDEX IF NOT EXISTS events_when ON events(hidden, cancelled, starts_at);
         CREATE INDEX IF NOT EXISTS events_owner ON events(user_id, created);
@@ -47,6 +48,10 @@ def init_events(db):
             status TEXT NOT NULL DEFAULT 'vou', created INTEGER NOT NULL, PRIMARY KEY(event_id, user_id)
         );
     """)
+    have = {r["name"] for r in db.execute("PRAGMA table_info(events)")}
+    for column, ddl in (("online", "INTEGER NOT NULL DEFAULT 0"), ("live_ref", "TEXT NOT NULL DEFAULT ''"), ("live_on", "INTEGER NOT NULL DEFAULT 0")):
+        if column not in have:
+            db.execute(f"ALTER TABLE events ADD COLUMN {column} {ddl}")
 
 
 def _now():
@@ -63,16 +68,16 @@ def _clean(text, limit):
     return re.sub(r"[ \t]+", " ", re.sub(r"[\x00-\x08\x0b-\x1f]", "", text or "")).strip()[:limit]
 
 
-def _tiles():
-    return current_app.config.get("MAP_TILE_URL") or os.getenv("MAP_TILE_URL") or OSM_TILES
-
-
 def _attribution():
     return current_app.config.get("MAP_ATTRIBUTION") or os.getenv("MAP_ATTRIBUTION") or "© colaboradores do OpenStreetMap"
 
 
 def _map_attrs():
-    return {"tiles": _tiles(), "attribution": _attribution()}
+    """Padrão: estilo vetorial do OpenFreeMap (sem chave, feito para MapLibre). MAP_TILE_URL troca por tiles raster (MapTiler, Stadia…).
+    O OpenStreetMap público exige Referer e o site usa Referrer-Policy same-origin, então ele bloqueia (403)."""
+    raster = current_app.config.get("MAP_TILE_URL") or os.getenv("MAP_TILE_URL")
+    style = "" if raster else (current_app.config.get("MAP_STYLE_URL") or os.getenv("MAP_STYLE_URL") or OPENFREEMAP)
+    return {"style": style, "tiles": raster or "", "attribution": _attribution()}
 
 
 def _end(row):
@@ -91,7 +96,7 @@ def _public_point(event, see):
 
 def _pin(event, see, going_count):
     lat, lng = _public_point(event, see)
-    return {"id": event["id"], "title": event["title"], "cat": event["category"], "lat": lat, "lng": lng,
+    return {"id": event["id"], "title": event["title"], "cat": event["category"], "lat": lat, "lng": lng, "online": bool(event["online"]),
             "when": quando(event["starts_at"]), "place": event["place"], "going": going_count,
             "url": url_for("events.detail", event_id=event["id"])}
 
@@ -121,12 +126,17 @@ def _upcoming(db, args):
     try:
         w, s, e, n = (float(args[k]) for k in ("w", "s", "e", "n"))
         if all(map(math.isfinite, (w, s, e, n))):
-            sql += " AND e.lat BETWEEN ? AND ?"
+            sql += " AND (e.online=1 OR (e.lat BETWEEN ? AND ?"
             params += [min(s, n), max(s, n)]
-            sql += (" AND e.lng BETWEEN ? AND ?" if w <= e else " AND (e.lng >= ? OR e.lng <= ?)")
+            sql += (" AND e.lng BETWEEN ? AND ?))" if w <= e else " AND (e.lng >= ? OR e.lng <= ?)))")
             params += [w, e]
     except (KeyError, ValueError):
         pass
+    mode = args.get("modo", "")
+    if mode == "online":
+        sql += " AND e.online=1"
+    elif mode == "presencial":
+        sql += " AND e.online=0"
     sql += " ORDER BY e.starts_at LIMIT 200"
     return db.execute(sql, params).fetchall()
 
@@ -144,7 +154,7 @@ def index():
     gate()
     db = get_db()
     rows = _upcoming(db, request.args)
-    return render_template("events.html", events=rows, categories=CATEGORIES, quando=quando, cat=request.args.get("cat", ""),
+    return render_template("events.html", mode=request.args.get("modo", ""), events=rows, categories=CATEGORIES, quando=quando, cat=request.args.get("cat", ""),
                            when=request.args.get("quando", ""), map=_map_attrs())
 
 
@@ -156,12 +166,13 @@ def data():
     rows = _upcoming(db, request.args)
     mine = _going_ids(db, user, [r["id"] for r in rows])
     pins = [_pin(r, _can_see_place(r, user, r["id"] in mine), r["going"]) for r in rows]
-    return jsonify(pins=pins)
+    # Evento online não tem pino: entra só na lista, para quem filtra por região também ver as aulas e cultos pela internet.
+    return jsonify(pins=[p for p in pins if not p["online"]], online=[p for p in pins if p["online"]])
 
 
 def _form_values(form):
     return {k: form.get(k, "") for k in ("title", "description", "category", "date", "time", "end_time", "place", "address", "lat", "lng",
-                                         "capacity", "privacy")}
+                                         "capacity", "privacy", "mode", "live_url")}
 
 
 def _validate(form, editing=False):
@@ -188,29 +199,53 @@ def _validate(form, editing=False):
         end_ts = int(end.timestamp())
         if end_ts <= start_ts:
             end_ts += 86400                # termina depois da meia-noite
-    try:
-        lat, lng = float(form.get("lat", "")), float(form.get("lng", ""))
-    except ValueError:
-        return None, "Marque o local do evento no mapa."
-    if not (math.isfinite(lat) and math.isfinite(lng) and -90 <= lat <= 90 and -180 <= lng <= 180):
-        return None, "O local marcado no mapa não é válido."
-    place = _clean(form.get("place"), 80)
-    if not place:
-        return None, "Informe o bairro e a cidade (aparece para todos)."
+    online = form.get("mode") == "online"
+    live_ref = ""
+    if form.get("live_url", "").strip():
+        try:
+            live_ref = _live_ref(form["live_url"])
+        except ValueError as error:
+            return None, str(error)
+    if online:
+        lat = lng = 0.0
+        place = "Online"
+    else:
+        try:
+            lat, lng = float(form.get("lat", "")), float(form.get("lng", ""))
+        except ValueError:
+            return None, "Marque o local do evento no mapa."
+        if not (math.isfinite(lat) and math.isfinite(lng) and -90 <= lat <= 90 and -180 <= lng <= 180):
+            return None, "O local marcado no mapa não é válido."
+        place = _clean(form.get("place"), 80)
+        if not place:
+            return None, "Informe o bairro e a cidade (aparece para todos)."
     capacity = None
     if form.get("capacity", "").strip():
         if not form["capacity"].strip().isdigit() or not (1 <= int(form["capacity"]) <= 100000):
             return None, "O limite de vagas deve ser um número entre 1 e 100000."
         capacity = int(form["capacity"])
     return {"title": title, "description": _clean(form.get("description"), 2000), "category": category, "starts_at": start_ts,
-            "ends_at": end_ts, "place": place, "address": _clean(form.get("address"), 160), "lat": round(lat, 6), "lng": round(lng, 6),
-            "exact": 0 if form.get("privacy") == "confirmados" else 1, "capacity": capacity}, None
+            "ends_at": end_ts, "place": place, "address": "" if online else _clean(form.get("address"), 160), "lat": round(lat, 6), "lng": round(lng, 6),
+            "exact": 0 if (form.get("privacy") == "confirmados" and not online) else 1, "capacity": capacity, "online": int(online), "live_ref": live_ref}, None
+
+
+def _live_ref(url):
+    """Só YouTube e Vimeo (os mesmos players do site). A transmissão em si roda no provedor; aqui entra o link."""
+    from shop import video_ref
+    ref = video_ref(url)
+    if not ref.startswith(("video:yt:", "video:vi:")):
+        raise ValueError("Para transmissão ao vivo use um link do YouTube ou do Vimeo.")
+    return ref
+
+
+def _live_url(ref):
+    return {"video:yt:": "https://youtu.be/", "video:vi:": "https://vimeo.com/"}.get(ref[:9], "") + ref[9:] if ref else ""
 
 
 def _blank():
     tomorrow = datetime.now(BRT) + timedelta(days=1)
     return {"title": "", "description": "", "category": "culto", "date": tomorrow.strftime("%Y-%m-%d"), "time": "19:00", "end_time": "",
-            "place": "", "address": "", "lat": "", "lng": "", "capacity": "", "privacy": "todos"}
+            "place": "", "address": "", "lat": "", "lng": "", "capacity": "", "privacy": "todos", "mode": "presencial", "live_url": ""}
 
 
 @bp.route("/eventos/novo", methods=["GET", "POST"])
@@ -232,10 +267,11 @@ def create():
             flash(error)
         else:
             with db:
-                cursor = db.execute("""INSERT INTO events(user_id,title,description,category,starts_at,ends_at,place,address,lat,lng,exact,capacity,created)
-                                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                cursor = db.execute("""INSERT INTO events(user_id,title,description,category,starts_at,ends_at,place,address,lat,lng,exact,capacity,created,online,live_ref)
+                                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                                     (user["id"], fields["title"], fields["description"], fields["category"], fields["starts_at"], fields["ends_at"],
-                                     fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"], _now()))
+                                     fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"], _now(),
+                                     fields["online"], fields["live_ref"]))
                 db.execute("INSERT OR IGNORE INTO event_rsvps(event_id,user_id,status,created) VALUES(?,?,?,?)",
                            (cursor.lastrowid, user["id"], "vou", _now()))
             flash("Evento criado. Compartilhe o link com quem você quer convidar.")
@@ -264,7 +300,8 @@ def edit(event_id):
     values = {"title": event["title"], "description": event["description"], "category": event["category"], "date": start.strftime("%Y-%m-%d"),
               "time": start.strftime("%H:%M"), "end_time": datetime.fromtimestamp(event["ends_at"], BRT).strftime("%H:%M") if event["ends_at"] else "",
               "place": event["place"], "address": event["address"], "lat": str(event["lat"]), "lng": str(event["lng"]),
-              "capacity": str(event["capacity"] or ""), "privacy": "todos" if event["exact"] else "confirmados"}
+              "capacity": str(event["capacity"] or ""), "privacy": "todos" if event["exact"] else "confirmados",
+              "mode": "online" if event["online"] else "presencial", "live_url": _live_url(event["live_ref"])}
     if request.method == "POST":
         values = _form_values(request.form)
         fields, error = _validate(request.form, editing=True)
@@ -272,9 +309,10 @@ def edit(event_id):
             flash(error)
         else:
             with db:
-                db.execute("""UPDATE events SET title=?,description=?,category=?,starts_at=?,ends_at=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?
+                db.execute("""UPDATE events SET title=?,description=?,category=?,starts_at=?,ends_at=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?,online=?,live_ref=?
                               WHERE id=?""", (fields["title"], fields["description"], fields["category"], fields["starts_at"], fields["ends_at"],
-                                              fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"], event_id))
+                                              fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"],
+                                              fields["online"], fields["live_ref"], event_id))
             flash("Evento atualizado.")
             return redirect(url_for("events.detail", event_id=event_id), code=303)
     return render_template("event_form.html", v=values, categories=CATEGORIES, editing=event, map=_map_attrs())
@@ -294,8 +332,12 @@ def detail(event_id):
     maybe = db.execute("SELECT count(*) AS n FROM event_rsvps WHERE event_id=? AND status='talvez'", (event_id,)).fetchone()["n"]
     full = bool(event["capacity"]) and event["going"] >= event["capacity"] and not (mine and mine["status"] == "vou")
     is_owner = bool(user and (user["id"] == event["user_id"] or _is_owner(user)))
+    organizer = bool(user and user["id"] == event["user_id"])
+    from social import video_embed
+    embed = video_embed(event["live_ref"]) if event["live_ref"] else None
     return render_template("event_detail.html", e=event, quando=quando, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
-                           going=going, maybe=maybe, full=full, is_owner=is_owner, finished=_end(event) < _now(), reasons=REPORT_REASONS,
+                           going=going, maybe=maybe, full=full, is_owner=is_owner, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),
+                           watch=see or organizer, finished=_end(event) < _now(), reasons=REPORT_REASONS,
                            map=_map_attrs(), first_name=lambda n: (n or "").split(" ")[0])
 
 
@@ -325,6 +367,42 @@ def rsvp(event_id):
     return redirect(url_for("events.detail", event_id=event_id), code=303)
 
 
+@bp.post("/eventos/<int:event_id>/transmissao")
+@login_required
+def live(event_id):
+    """Só o organizador define o link e liga/desliga a transmissão ao vivo do evento."""
+    gate()
+    db = get_db()
+    user = current_user()
+    event = _load(db, event_id)
+    if user["id"] != event["user_id"]:
+        abort(403)
+    action = request.form.get("acao")
+    try:
+        ref = _live_ref(request.form["link"]) if request.form.get("link", "").strip() else event["live_ref"]
+    except ValueError as error:
+        flash(str(error))
+        return redirect(url_for("events.detail", event_id=event_id), code=303)
+    if action == "iniciar":
+        if not ref:
+            flash("Cole o link da transmissão (YouTube ou Vimeo) para iniciar.")
+        elif event["cancelled"]:
+            flash("O evento está cancelado.")
+        else:
+            with db:
+                db.execute("UPDATE events SET live_ref=?, live_on=1 WHERE id=?", (ref, event_id))
+            flash("Transmissão no ar. Quem confirmou presença já pode assistir.")
+    elif action == "encerrar":
+        with db:
+            db.execute("UPDATE events SET live_on=0 WHERE id=?", (event_id,))
+        flash("Transmissão encerrada.")
+    else:
+        with db:
+            db.execute("UPDATE events SET live_ref=? WHERE id=?", (ref, event_id))
+        flash("Link salvo.")
+    return redirect(url_for("events.detail", event_id=event_id), code=303)
+
+
 @bp.post("/eventos/<int:event_id>/cancelar")
 @login_required
 def cancel(event_id):
@@ -335,7 +413,7 @@ def cancel(event_id):
     if not (user["id"] == event["user_id"] or _is_owner(user)):
         abort(403)
     with db:
-        db.execute("UPDATE events SET cancelled=1 WHERE id=?", (event_id,))
+        db.execute("UPDATE events SET cancelled=1, live_on=0 WHERE id=?", (event_id,))
     flash("Evento cancelado. Ele sai do mapa.")
     return redirect(url_for("events.detail", event_id=event_id), code=303)
 
