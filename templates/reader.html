@@ -2,14 +2,8 @@
 {% block head %}<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)"><link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
 {% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
-<header class="reading-heading">
-  <div class="reader-heading-copy">
-    <div class="reading-dateline" data-reading-dateline hidden>{{ icon('sun',16) }} <time></time></div>
-    <h1>Seu <em>versículo</em></h1>
-    <p>Uma nova passagem da Bíblia a cada visita.</p>
-  </div>
-  {# As figuras têm planos separados para que o desenho responda ao sorteio.
-     As palavras ficam sobre a parte escura do panorama também no celular. #}
+{# Cartão do versículo. As figuras têm planos separados para que o desenho responda ao sorteio. #}
+<article class="p-hero" aria-labelledby="palavra">
   <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas ao amanhecer">
     <div class="landscape"></div>
     <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.webp') }}" alt="">
@@ -20,105 +14,115 @@
       <span class="lamb-trail trail-two"><img class="lamb lamb-two" src="{{ url_for('static', filename='personagens/ovelha-passo-2.webp') }}" alt=""></span>
     </div>
   </figure>
-</header>
-
-<div class="reading-desk">
-  <section class="folio" aria-label="Versículo sorteado">
-    <div class="folio-heading">
-      <h2 class="edition">{{ icon('book',18) }} Bíblia Sagrada</h2>
-      <details class="appearance"><summary aria-label="Ajustar leitura"><span class="reader-aa" aria-hidden="true">Aa</span><span>Ajustar leitura</span></summary>
-        <div class="appearance-controls"><label>Fonte<select id="reader-face">
-          <option value="classic">Clássica</option><option value="serif">Serifada</option><option value="sans">Sem serifa</option>
-        </select></label><label>Tamanho<select id="reader-size"><option value="normal">Normal</option><option value="large">Grande</option><option value="larger">Muito grande</option></select></label></div>
-      </details>
+  <div class="p-content">
+    <h1 id="palavra">{{ icon('sunrise',22) }} Versículo para você</h1>
+    <div id="reading" aria-live="polite" aria-atomic="true">
+      <blockquote id="verse-text" data-size="{{ 'xl' if verse.text|length < 77 else 'lg' if verse.text|length < 120 else 'md' if verse.text|length < 171 else 'sm' }}">{{ verse.text }}</blockquote>
+      <p class="reference" id="verse-reference">{{ verse.reference }}</p>
     </div>
-    <article class="passage">
-      <div id="reading" aria-live="polite" aria-atomic="true">
-        <blockquote id="verse-text"{% if verse.text|length > 240 %} data-long{% endif %}>{{ verse.text }}</blockquote>
-        <p class="reference" id="verse-reference">{{ verse.reference }}</p>
+    <div class="p-actions">
+      <button class="p-listen" type="button" data-verse-listen aria-pressed="false" hidden>{{ icon('play',17) }}<span>Ouvir</span></button>
+      <a class="p-study ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',18) }} Estudar com a IA</a>
+      {% if draw_token %}
+      <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" id="favorite-receipt" name="draw_token" value="{{ draw_token }}">
+        <button type="submit" class="p-round" title="Guardar nos favoritos" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>{{ icon('heart',20) }}<span class="visually-concealed" data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span></button>
+      </form>
+      {% endif %}
+      <button class="p-round" type="button" title="Compartilhar" aria-label="Compartilhar" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}</button>
+      <button class="p-round" type="button" title="Mais opções" aria-label="Mais opções do versículo" data-open-options>{{ icon('more',22) }}</button>
+    </div>
+    <div id="draw-error" role="status"></div>
+  </div>
+  <button id="draw" class="p-draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',17) }} Novo versículo</button>
+</article>
+
+<section class="p-note" aria-label="Nota de estudo">
+  {% include "_ai_context.html" %}
+</section>
+
+<section class="p-section" aria-labelledby="for-today">
+  <header><h2 id="for-today">Para hoje</h2>
+    <p class="reading-dateline p-date" data-reading-dateline hidden>{{ icon('calendar',17) }}<time></time></p>
+  </header>
+  <div class="p-tasks">
+    {% for url,glyph,title,desc,tone in [(url_for('journey.hoje'),'book','Leitura diária','Versículo do dia','sage'),(url_for('prayer.room'),'hands','Oração','Pausa guiada','sand'),(url_for('journey.quiz'),'quiz','Quiz bíblico','5 perguntas','lilac'),(url_for('journey.memorize'),'layers','Memorizar','Revisar cartões','blue')] %}
+    <a class="p-task {{ tone }}" href="{{ url }}">
+      <span>{{ icon(glyph,24) }}</span>
+      <div><h3>{{ title }}</h3><small>{{ desc }}</small></div>
+      {{ icon('right',16) }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="p-section" aria-labelledby="trilhas">
+  <header><h2 id="trilhas">Trilhas de estudo</h2>
+    <a class="p-all" href="{{ url_for('reading_plans.index') }}">Ver todas {{ icon('arrow',17) }}</a>
+  </header>
+  <div class="p-trails">
+    {% for slug in ['amar-de-verdade','paz-para-a-mente','aprender-a-perdoar'] %}
+    {% set p = plans[slug] %}
+    <a class="p-card" href="{{ url_for('reading_plans.detail', slug=p.slug) }}">
+      <div><img src="{{ url_for('static', filename=p.cover) }}" alt="" width="880" height="440" loading="lazy">
+        <span>{{ icon('calendar',15) }} {{ p.readings|length }} dias</span>
       </div>
-      <div class="reader-actions">
-        <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
-        {% if not g.user or not g.user.disabled %}
-          <a class="button secondary" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',17) }} Anotar</a>
-        {% endif %}
-        <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
-      </div>
-      <div id="draw-error" role="status"></div>
-    </article>
-    {% include "_ai_context.html" %}
-    <nav class="vact" aria-label="Ações do versículo">
-      <p class="vact-label">Fazer mais com este versículo</p>
-      <div class="verse-grid">
-        <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
-        <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
-        <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
-        <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
-        <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
-        <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
-        <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Navegar até o versículo</span></a>
-        {% if draw_token %}
-        <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
+      <h3>{{ p.title }}</h3>
+      <p>{{ icon('clock',15) }} {{ p.minutes }} min por dia <i></i> {{ p.collection }}</p>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="p-section p-personal" aria-label="Para você">
+  <a href="{{ url_for('journey.moods') }}">{{ icon('heart',24) }}<div><h3>Como você se sente?</h3><p>Encontre uma passagem para este momento.</p></div>{{ icon('arrow',19) }}</a>
+  <a href="{{ url_for('prayer.groups') }}">{{ icon('hands',24) }}<div><h3>Grupos de oração</h3><p>Ore com quem você ama e acompanhe os pedidos.</p></div>{{ icon('arrow',19) }}</a>
+</section>
+
+{# Mais ações do versículo: a mesma grade de antes, agora em uma janela. #}
+<dialog class="p-panel" id="options-panel" aria-label="Mais opções do versículo">
+  <header class="p-head"><h2>Mais com este versículo</h2><button type="button" class="a-plain" data-dismiss aria-label="Fechar">{{ icon('close',22) }}</button></header>
+  <nav class="vact" aria-label="Ações do versículo">
+    <div class="verse-grid">
+      <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
+      <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
+      <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
+      <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
+      <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Navegar até o versículo</span></a>
+      {% if not g.user or not g.user.disabled %}
+      <a class="vt" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',20) }}<span>Anotar</span></a>
+      {% endif %}
+      {% if draw_token %}
+      <button type="button" class="vt" data-memo-current>{{ icon('layers',20) }}<span>Memorizar</span></button>
+      {# A fita e o favorito guardam informações distintas. O marcador abre o
+         índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
+      <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
+        <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <input type="hidden" id="favorite-receipt" name="draw_token" value="{{ draw_token }}">
-          <button type="submit" class="vt" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>
-            {{ icon('heart',20) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span>
-          </button>
+          <input type="hidden" name="book" value="{{ verse.book_code }}">
+          <input type="hidden" name="chapter" value="{{ verse.chapter }}">
+          <input type="hidden" name="start_verse" value="{{ verse.start_verse }}">
+          <button type="submit" class="vt" title="Guardar esta passagem no índice da Bíblia">{{ icon('bookmark',20) }}<span>Marcar página</span></button>
         </form>
-        {# A fita e o favorito guardam informações distintas. O marcador abre o
-           índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
-        <button type="button" class="vt" data-memo-current>{{ icon('layers',20) }}<span>Memorizar</span></button>
-        <div class="folio-bookmark" data-draw-bookmark data-verse-id="{{ verse.id }}">
-          <form method="post" action="{{ url_for('bible_notes.quick') }}"{% if bookmarked %} hidden{% endif %}>
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <input type="hidden" name="book" value="{{ verse.book_code }}">
-            <input type="hidden" name="chapter" value="{{ verse.chapter }}">
-            <input type="hidden" name="start_verse" value="{{ verse.start_verse }}">
-            <button type="submit" class="vt" title="Guardar esta passagem no índice da Bíblia">{{ icon('bookmark',20) }}<span>Marcar página</span></button>
-          </form>
-          <a class="vt" href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>{{ icon('bookmark',20) }}<span>Ver no índice</span></a>
-        </div>
-        {% else %}
-        <a class="vt" href="{{ url_for('accounts.login') }}" title="Entre para guardar favoritos, memorizar e marcar páginas">{{ icon('heart',20) }}<span>Entrar para guardar</span></a>
-        {% endif %}
+        <a class="vt" href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>{{ icon('bookmark',20) }}<span>Ver no índice</span></a>
       </div>
-    </nav>
-    {# Quando o navegador bloqueia a área de transferência, este campo ainda
-       permite selecionar e copiar o mesmo conteúdo manualmente. #}
-    <div class="share-fallback" data-share-fallback hidden>
-      <label for="share-passage">Copie a passagem e o link</label>
-      <textarea id="share-passage" rows="4" readonly></textarea>
-      <button type="button" data-close-share>Fechar</button>
+      {% else %}
+      <a class="vt" href="{{ url_for('accounts.login') }}" title="Entre para guardar favoritos, memorizar e marcar páginas">{{ icon('heart',20) }}<span>Entrar para guardar</span></a>
+      {% endif %}
     </div>
-  </section>
-
-  <aside class="reading-explore" aria-labelledby="explore-title">
-    <h2 id="explore-title">Explorar</h2>
-    <a class="explore-link" href="{{ url_for('journey.hoje') }}">
-      <span class="explore-art art-plan" aria-hidden="true"><i></i></span>
-      <span><strong>Hoje: missões e quiz</strong><small>Mantenha sua sequência com 3 passos rápidos.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
-    <a class="explore-link" href="{{ url_for('reading_plans.index') }}">
-      <span class="explore-art art-plan" aria-hidden="true"><i></i></span>
-      <span><strong>Trilhas de estudo</strong><small>Paz, perdão, coragem: um passo por dia.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
-    <a class="explore-link" href="{{ url_for('bible_search.index') }}">
-      <span class="explore-art art-search" aria-hidden="true"><i></i></span>
-      <span><strong>Buscar na Bíblia</strong><small>Encontre passagens por palavra ou referência.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
-    <a class="explore-link" href="{{ url_for('bible.index') }}">
-      <span class="explore-art art-bible" aria-hidden="true"><i></i></span>
-      <span><strong>Ler a Bíblia</strong><small>Abra o livro e vire as páginas, capítulo a capítulo.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
-    <a class="explore-link" href="/estudo">
-      <span class="explore-art art-study" aria-hidden="true"><i></i></span>
-      <span><strong>Estudo guiado</strong><small>Converse com a IA sobre o contexto de cada passagem.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
-  </aside>
-</div>
+  </nav>
+  <details class="appearance folio-appearance"><summary aria-label="Ajustar leitura"><span class="reader-aa" aria-hidden="true">Aa</span><span>Ajustar leitura</span></summary>
+    <div class="appearance-controls"><label>Fonte<select id="reader-face">
+      <option value="classic">Clássica</option><option value="serif">Serifada</option><option value="sans">Sem serifa</option>
+    </select></label><label>Tamanho<select id="reader-size"><option value="normal">Normal</option><option value="large">Grande</option><option value="larger">Muito grande</option></select></label></div>
+  </details>
+  {# Quando o navegador bloqueia a área de transferência, este campo ainda
+     permite selecionar e copiar o mesmo conteúdo manualmente. #}
+  <div class="share-fallback" data-share-fallback hidden>
+    <label for="share-passage">Copie a passagem e o link</label>
+    <textarea id="share-passage" rows="4" readonly></textarea>
+    <button type="button" data-close-share>Fechar</button>
+  </div>
+</dialog>
 {% endblock %}

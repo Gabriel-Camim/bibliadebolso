@@ -15,6 +15,8 @@ def robots():
     lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /api/",
              "Disallow: /loja/pedido", "Disallow: /loja/carrinho", "Disallow: /loja/finalizar", "Disallow: /n/", "Disallow: /p/", "Disallow: /presente/acompanhar/",
              f"Sitemap: {_origin()}/sitemap.xml"]
+    if current_app.config.get("PREVIEW"):
+        lines = ["User-agent: *", "Disallow: /"]
     return Response("\n".join(lines) + "\n", mimetype="text/plain")
 
 
