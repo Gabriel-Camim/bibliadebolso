@@ -282,6 +282,7 @@ def create_app(config=None):
                        bookmark_index_url=bookmark_index_url(verse),
                        bible_url=url_for("bible.locate", verse_id=verse["id"]),
                        annotate_url=url_for("bible.annotate", verse_id=verse["id"]),
+                       gift_url=url_for("gifts.create", v=verse["id"]),
                        study_url=url_for("study.start", verse_id=verse["id"]))
 
     @app.get("/sobre")

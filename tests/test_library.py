@@ -114,6 +114,9 @@ class PersonalLibrary(TestCase):
         self.assertIn("data-draw-bookmark", html)
         self.assertIn('action="/biblia/marcacoes/rapida"', html)
         verse = self.post(self.first, "/leitor/novo").json
+        # "Presentear" acompanha o versículo sorteado, como "Estudar" e "Anotar".
+        self.assertIn('id="gift-link"', html)
+        self.assertEqual(verse["gift_url"], f"/presente?v={verse['verse_id']}")
         self.assertFalse(verse["bookmarked"])
         mark = self.first.post("/biblia/marcacoes/rapida", data={
             "book":verse["book"], "chapter":verse["chapter"], "start_verse":verse["start_verse"],
