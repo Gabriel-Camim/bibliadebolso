@@ -59,7 +59,7 @@
         {% if c.discount %}<div class="ok"><dt>{{ 'Cupom ' ~ coupon.code if c.discount_reason=='coupon' else 'Desconto por quantidade' }} ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
         <div><dt>Frete{% if option %} <small id="sum-ship-name">({{ option.label }})</small>{% else %}<small id="sum-ship-name"></small>{% endif %}</dt>
           <dd id="sum-ship">{% if me and not option %}escolha acima{% elif not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
-        <div class="total"><dt>Total</dt><dd id="sum-total">{{ c.total|brl }}</dd></div></dl>
+        <div class="total"><dt>Total</dt><dd id="sum-total" data-neutral="{{ (c.total - c.shipping)|brl }}">{{ c.total|brl }}</dd></div></dl>
       {% if me and not option %}<p class="shop-fine" id="sum-note">O total final aparece assim que você escolher o frete.</p>{% endif %}
       <a class="button primary shop-cta" id="go-checkout" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
       <ul class="shop-trust compact">

@@ -333,6 +333,29 @@ class MelhorEnvioTest(TestCase):
             self.assertEqual(self.guest.get("/loja/frete/opcoes?cep=01001000").status_code, 404)
         self.assertTrue(self.guest.get("/loja/frete/opcoes?cep=01001000").get_json()["enabled"])
 
+    def test_checkout_refuses_a_cep_that_no_carrier_serves(self):
+        """Sem transportadora para o CEP, o pedido não segue com a tabela por estado nem com o endereço do CEP antigo."""
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        with patch("melhor_envio.requests.request", return_value=Response([])):
+            response = self.post(self.guest, "/loja/finalizar", me_service="1", **{**ADDRESS, "cep": "00000-000"})
+        self.assertEqual(response.status_code, 303)
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
+        self.assertIn("Nenhuma transportadora atende esse CEP", self.guest.get("/loja/finalizar").get_data(as_text=True))
+
+    def test_product_and_cart_use_the_same_posting_days(self):
+        """A vitrine somava 0 dia de postagem e o carrinho 2: a mesma cotação mostrava datas diferentes."""
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        product = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        cart = self.guest.get("/loja/carrinho").get_data(as_text=True)
+        import re
+        grab = lambda html, marker: re.search(marker + r'[^>]*data-handling="(\d+)"', html) or re.search(r'data-handling="(\d+)"[^>]*' + marker, html)
+        self.assertEqual(grab(product, "data-me-quote").group(1), grab(cart, 'id="cart-ship"').group(1))
+
+    def test_summary_has_a_neutral_total_for_when_the_quote_is_lost(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/finalizar").get_data(as_text=True))
+        self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+
     def test_product_page_has_a_calculate_button(self):
         self.assertIn('class="button secondary me-go"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 

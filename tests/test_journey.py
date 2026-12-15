@@ -47,6 +47,13 @@ class JourneyTest(TestCase):
         with self.app.app_context():
             return [tuple(r) for r in get_db().execute("SELECT day,kind,ref,xp FROM journey_events ORDER BY day,kind,ref")]
 
+    def test_visitor_on_today_is_offered_signup_and_login_that_come_back(self):
+        html = self.visitor.get("/hoje").get_data(as_text=True)
+        self.assertIn("Criar conta para contar minha sequência", html)
+        self.assertNotIn("Entrar para contar minha sequência", html)     # o botão dizia "Entrar" e abria o cadastro
+        self.assertIn('href="/cadastro?next=/hoje"', html)
+        self.assertIn('href="/entrar?next=/hoje"', html)
+
     def test_public_pages_open_for_visitors(self):
         for path in ("/hoje", "/praticar", "/humor", "/quiz", "/memorizar"):
             self.assertEqual(self.visitor.get(path).status_code, 200, path)

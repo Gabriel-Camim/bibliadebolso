@@ -62,7 +62,7 @@
         <a class="button secondary small" href="{{ url_for('shop.wholesale') }}">Ver preços de atacado</a>
       </aside>
       <div class="shop-ship" data-slug="{{ p.slug }}">
-        {% if me %}<div class="me-quote" data-me-quote data-url="{{ url_for('shop.shipping_options') }}" data-slug="{{ p.slug }}">
+        {% if me %}<div class="me-quote" data-me-quote data-url="{{ url_for('shop.shipping_options') }}" data-slug="{{ p.slug }}" data-handling="{{ handling }}">
           <label for="me-cep">{{ icon('truck',16) }} Calcule o frete e o prazo pelo CEP</label>
           <div class="ship-row"><input id="me-cep" class="me-cep" inputmode="numeric" maxlength="9" placeholder="00000-000" autocomplete="postal-code">
             <button class="button secondary me-go" type="button">Calcular</button></div>

@@ -105,12 +105,14 @@
     const d = (cep.value || '').replace(/\D/g, '');
     if (d.length !== 8 || d === cepSeen) return;
     cepSeen = d; const mine = ++cepSeq;
+    // O endereço preenchido sozinho pertence ao CEP anterior: sai antes de buscar o novo.
+    $$('#addr-more input, #addr-more select').forEach(el => { if (el.dataset.auto === '1') { el.value = ''; el.dataset.auto = '0'; } });
     if (more) more.hidden = false;
     if (note) note.textContent = 'Buscando o endereço…';
     try {
       const res = await fetch(`/loja/cep/${d}`); const a = await res.json();
       if (mine !== cepSeq) return;
-      if (!res.ok) { if (note) note.textContent = a.error || 'Não achamos esse CEP. Preencha o endereço à mão.'; return; }
+      if (!res.ok) { if (note) note.textContent = (a.error || 'Não achamos esse CEP.') + ' Confira o CEP ou preencha o endereço à mão.'; return; }
       fill('street', a.street); fill('district', a.district); fill('city', a.city); fill('uf', a.uf);
       if (note) note.textContent = a.street ? 'Confira o endereço e complete o número.' : 'CEP geral da cidade: informe a rua e o bairro.';
       const no = $('[name=street_no]'); if (no && !no.value) no.focus({ preventScroll: true });
@@ -157,6 +159,18 @@
       if (nt) nt.remove();
       if (etaEl) etaEl.textContent = etaText(o, handling);
     };
+    // Sem cotação válida (CEP incompleto, inexistente ou sem transportadora): o resumo volta ao estado sem frete.
+    const neutral = () => {
+      const ship = $('#sum-ship'), total = $('#sum-total'), s = $('#pay-stripe-total'), nm = $('#sum-ship-name');
+      if (mode === 'product') { $$('input[data-ship]', $('#buy-form') || document).forEach(h => h.remove()); const n = $('.me-picked', box); if (n) n.remove(); return; }
+      if (hidden) hidden.value = '';
+      wanted = '';
+      if (ship) ship.textContent = mode === 'cart' ? 'escolha acima' : 'calculado pelo CEP';
+      if (nm) nm.textContent = '';
+      if (total && total.dataset.neutral) { total.textContent = total.dataset.neutral; if (s) s.textContent = total.dataset.neutral; }
+      if (etaEl) etaEl.textContent = '';
+      if (mode === 'cart') fetch(box.dataset.save, { method: 'POST', headers: { 'X-CSRF-Token': token(), 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ limpar: '1' }) }).catch(() => {});
+    };
     const save = async o => {
       if (mode !== 'cart') return;
       const body = new URLSearchParams({ cep: input.value.replace(/\D/g, ''), service: o.service });
@@ -188,7 +202,7 @@
     };
     const run = async force => {
       const d = (input.value || '').replace(/\D/g, '');
-      if (d.length !== 8) { if (mode === 'product' && d.length) list.innerHTML = '<p class="shop-fine">Digite o CEP com 8 números.</p>'; return; }
+      if (d.length !== 8) { if (last) { last = ''; options = []; neutral(); if (mode !== 'product') list.textContent = ''; } if (mode === 'product' && d.length) list.innerHTML = '<p class="shop-fine">Digite o CEP com 8 números.</p>'; return; }
       if (d === last && !force) return;
       last = d; const mine = ++seq;
       list.innerHTML = '<p class="shop-fine">Calculando o frete…</p>';
@@ -199,13 +213,13 @@
         const res = await fetch(box.dataset.url + '?' + q); const data = await res.json();
         if (mine !== seq) return;
         if (!res.ok || !data.options) {
-          options = []; if (hidden) hidden.value = '';
+          options = []; neutral();
           list.innerHTML = ''; const p = document.createElement('p'); p.className = 'shop-fine';
           p.textContent = data.fallback ? 'Não deu para calcular agora; tente de novo em instantes.' : (data.error || 'Não foi possível calcular.');
           list.append(p); return;
         }
         options = data.options; draw();
-      } catch { if (mine === seq) list.innerHTML = '<p class="shop-fine">Sem conexão. Tente de novo.</p>'; }
+      } catch { if (mine === seq) { options = []; neutral(); last = ''; list.innerHTML = '<p class="shop-fine">Sem conexão. Tente de novo.</p>'; } }
     };
     quoteRun = run;
     const go = $('.me-go', box);

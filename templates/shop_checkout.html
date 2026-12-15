@@ -50,7 +50,7 @@
       <dl class="sum"><div><dt>Produtos</dt><dd>{{ c.subtotal|brl }}</dd></div>
         {% if c.discount %}<div class="ok"><dt>Desconto ({{ c.discount_pct }}%)</dt><dd>− {{ c.discount|brl }}</dd></div>{% endif %}
         <div><dt>Frete</dt><dd id="sum-ship">{% if not c.ship %}{{ 'calculado pelo CEP' if me else 'calculado pelo estado' }}{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
-        <div class="total"><dt>Total</dt><dd id="sum-total">{{ c.total|brl }}</dd></div></dl>
+        <div class="total"><dt>Total</dt><dd id="sum-total" data-neutral="{{ (c.total - c.shipping)|brl }}">{{ c.total|brl }}</dd></div></dl>
       <p class="shop-fine">O valor final é conferido pelo servidor com o CEP e a forma de envio escolhidos.</p>
     </aside>
   </form>

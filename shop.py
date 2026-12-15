@@ -686,7 +686,7 @@ def _chosen_option(db, coupon, cep, service):
         current_app.logger.warning("Melhor Envio (checkout): %s", exc)
         return None, ""
     if not options:
-        return None, ""
+        return None, "Nenhuma transportadora atende esse CEP. Confira o CEP e tente de novo."
     if not service:
         return None, "Escolha a forma de envio."
     for opt in options:

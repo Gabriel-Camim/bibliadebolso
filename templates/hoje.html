@@ -22,7 +22,8 @@
           {% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
           {% else %}<button class="button primary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}
         {% else %}
-          <a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Entrar para contar minha sequência</a>
+          <a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Criar conta para contar minha sequência</a>
+          <a class="button secondary" href="{{ url_for('accounts.login', next=url_for('journey.hoje')) }}">Já tenho conta</a>
         {% endif %}
         <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
         {% if g.user %}
