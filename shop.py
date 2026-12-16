@@ -69,7 +69,7 @@ DEFAULT_SETTINGS = {
     "pickup_enabled": "0", "pickup_text": "Retirada em mãos combinada pelo WhatsApp.",
     "whatsapp": "", "contact_email": "", "abandon_coupon": "",
     # Quem vende (Decreto 7.962/2013 pede nome, CPF ou CNPJ e endereço na loja online). Edite no painel quando abrir o CNPJ.
-    "seller_name": "", "seller_doc": "CPF 523.748.098-54", "seller_address": "", "warranty_days": "30",
+    "seller_name": "", "seller_email": "lobbyprint3d@gmail.com", "seller_doc": "CPF 523.748.098-54", "seller_address": "", "warranty_days": "30",
     "affiliate_shop_pct": "10",        # comissão do afiliado sobre o valor dos produtos
     # Melhor Envio (cotação real e etiquetas). O token fica na variável MELHOR_ENVIO_TOKEN, nunca aqui.
     "me_enabled": "0", "me_insure": "1", "me_services": "", "me_extra_cents": "0",
@@ -777,7 +777,7 @@ SELLER_FALLBACK_EMAIL = "lobbyprint3d@gmail.com"
 def policy():
     """Quem vende, direito de arrependimento, troca por defeito e garantia, num endereço fixo para o rodapé e o checkout."""
     return render_template("shop_policy.html", name=setting("seller_name"), doc=setting("seller_doc"),
-                           address=setting("seller_address"), email=setting("contact_email") or SELLER_FALLBACK_EMAIL,
+                           address=setting("seller_address"), email=setting("seller_email") or setting("contact_email") or SELLER_FALLBACK_EMAIL,
                            whatsapp=re.sub(r"\D", "", setting("whatsapp")), warranty=setting_int("warranty_days"),
                            handling=setting_int("handling_days"))
 
