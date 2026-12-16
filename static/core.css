@@ -857,3 +857,27 @@ html.focus-reading .bible-reading {max-width:1180px;margin-inline:auto}
 .tree-empty {margin:.4rem 0 .8rem;font-size:.85rem;color:var(--muted)}
 .tree-book[hidden],.tree-division[hidden] {display:none}
 
+/* Barra única de seleção na Bíblia. */
+.sel-bar:not([hidden]) {position:fixed;z-index:44;left:50%;translate:-50% 0;bottom:max(1rem,env(safe-area-inset-bottom));display:flex;align-items:center;gap:.4rem;
+  padding:.4rem .5rem .4rem .9rem;max-width:calc(100% - 1.2rem);background:var(--surface);color:var(--ink);border:1px solid var(--line-2,var(--line));border-radius:1.2rem;
+  box-shadow:0 18px 44px #1a241c3d;animation:sel-up .22s ease both;font:600 .84rem/1.1 var(--sans)}
+@keyframes sel-up {from {opacity:0;transform:translateY(10px)}}
+.sel-ref {flex:none;color:var(--muted);font-weight:700;padding-right:.3rem;border-right:1px solid var(--line);margin-right:.1rem;white-space:nowrap}
+.sel-actions {display:flex;gap:.15rem;overflow-x:auto;scrollbar-width:none}
+.sel-actions::-webkit-scrollbar {display:none}
+.sel-bar button {display:inline-flex;align-items:center;gap:.4rem;border:0;background:transparent;color:inherit;font:inherit;padding:.55rem .7rem;border-radius:.8rem;cursor:pointer;white-space:nowrap;min-height:44px}
+.sel-bar button:hover,.sel-bar button:focus-visible,.sel-bar button[aria-pressed="true"] {background:var(--a-soft,var(--surface-2));color:var(--a-green,var(--accent))}
+.sel-bar button[aria-busy="true"] {opacity:.55;pointer-events:none}
+.sel-bar .sel-close {padding:.55rem;flex:none}
+html.sel-open .note-selection {display:none !important}
+html.sel-open .verse-tools :is(.verse-study,.verse-annotate,form[data-favorite-form]) {display:none}
+@media (max-width:900px) {
+  .sel-bar:not([hidden]) {bottom:calc(64px + env(safe-area-inset-bottom) + .6rem);width:calc(100% - 1.2rem);padding-left:.6rem}
+  .sel-ref {display:none}
+  .sel-actions {flex:1;justify-content:space-between}
+  .sel-actions button {flex-direction:column;gap:.2rem;padding:.45rem .5rem;font-size:.68rem;font-weight:600}
+}
+@media (prefers-reduced-motion:reduce) {.sel-bar:not([hidden]) {animation:none}}
+html.focus-reading .sel-bar:not([hidden]) {bottom:max(1rem,env(safe-area-inset-bottom))}
+@media (max-width:900px) {.sel-long {display:none} .sel-actions button {padding:.45rem .3rem;min-width:0;flex:1 1 0}}
+

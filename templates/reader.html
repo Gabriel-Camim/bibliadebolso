@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block head %}<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)"><link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='verse_card.js') }}"></script><script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
 {# Cartão do versículo. As figuras têm planos separados para que o desenho responda ao sorteio. #}
 <article class="p-hero" aria-labelledby="palavra" data-sky="{{ sky.name }}"{% if sky.dark %} data-dark{% endif %} data-sky-url="{{ url_for('sky.sky') }}">

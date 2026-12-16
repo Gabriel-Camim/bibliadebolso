@@ -123,3 +123,15 @@ class ShellAndHome(TestCase):
         js = (STATIC / "bible_browser.js").read_text(encoding="utf-8")
         self.assertIn('event.key === "Escape"', js)
         self.assertIn("requestFullscreen", js)
+
+    def test_bible_selection_bar_for_guests_and_verse_ids(self):
+        html = self.client.get("/biblia/JHN/3?versiculo=16").get_data(as_text=True)
+        self.assertIn("data-sel-bar", html)
+        self.assertIn('data-logged="false"', html)
+        for action in ("highlight", "note", "study", "listen", "image", "favorite"):
+            self.assertIn(f'data-sel="{action}"', html)
+        self.assertRegex(html, r'data-select-passage data-verse-id="\d+"')
+        self.assertIn("selection_bar.js", html)
+        js = (STATIC / "selection_bar.js").read_text(encoding="utf-8")
+        self.assertIn("needLogin", js)
+        self.assertTrue((STATIC / "verse_card.js").exists())

@@ -346,6 +346,7 @@
     selectionButton.querySelector("span").textContent = inChapter ? "Marcar seleção" : "Selecione um capítulo por vez";
     if (inChapter) selectedText = {...first.location,end_verse:last.location.end_verse,start_offset:first.slice.first,
       end_offset:last.slice.last,excerpt:parts.map(part=>part.slice.text).join(" ").slice(0,250)};
+    window.dispatchEvent(new CustomEvent("bible:selection", {detail: selectedText}));
     const rect = range.getBoundingClientRect();
     if (rect.bottom < 0 || rect.top > innerHeight) return;
     selectionButton.hidden = false;
@@ -510,6 +511,7 @@
       else {passageFilter=entry;filter.value="";renderTree();document.dispatchEvent(new Event("bible:show-notes"));}
     } else openEditor({...entry,excerpt:textNodes(link).map(node=>node.data).join("").slice(0,220)});
   });
+  document.addEventListener("bible:notes-changed",loadNotes);
   document.addEventListener("bible:opened",()=>{
     selectionButton.hidden = true; selectedText=null; passageFilter=null;
     paint();renderTree();

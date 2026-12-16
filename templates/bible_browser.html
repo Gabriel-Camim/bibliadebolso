@@ -39,6 +39,22 @@
   </div>{% endif %}
   {% include 'bible_spread.html' %}
   {% include 'bible_notes_editor.html' %}
+  <div class="sel-bar" data-sel-bar role="toolbar" aria-label="Ações para o trecho selecionado" hidden
+       data-logged="{{ 'true' if g.user and not g.user.disabled else 'false' }}" data-csrf="{{ csrf_token() }}"
+       data-login="{{ url_for('accounts.login') }}" data-study="{{ url_for('study.start', verse_id=0) }}"
+       data-favorite="{{ url_for('library.favorite_verse', verse_id=0) }}" data-notes="{{ url_for('bible_notes.index') }}"
+       data-voice="/api/voz/fluxo">
+    <span class="sel-ref" data-sel-ref aria-live="polite"></span>
+    <div class="sel-actions">
+      <button type="button" data-sel="highlight">{{ icon('feather',17) }}<span>Grifar</span></button>
+      <button type="button" data-sel="note">{{ icon('journal',17) }}<span>Anotar</span></button>
+      <button type="button" data-sel="study">{{ icon('spark',17) }}<span>Estudar<span class="sel-long"> com IA</span></span></button>
+      <button type="button" data-sel="listen" aria-pressed="false">{{ icon('headphones',17) }}<span>Ouvir</span></button>
+      <button type="button" data-sel="image">{{ icon('image',17) }}<span>Imagem</span></button>
+      <button type="button" data-sel="favorite">{{ icon('heart',17) }}<span>Favoritar</span></button>
+    </div>
+    <button type="button" class="sel-close" data-sel="close" aria-label="Fechar barra de seleção">{{ icon('close',16) }}</button>
+  </div>
   <div class="book-guide"><span>{{ icon('feather',15) }} Toque em um versículo para anotar ou estudar.</span>
     <span class="book-guide-keys"><kbd>←</kbd> <kbd>→</kbd> Virar páginas · <kbd>F</kbd> Foco</span></div>
   </div>
@@ -50,4 +66,6 @@
   {% if narration %}<script defer src="{{ url_for('static', filename='narrator.js') }}"></script>{% endif %}
   <script defer src="{{ url_for('static', filename='bible_notes.js') }}"></script>
   <script defer src="{{ url_for('static', filename='bible_jump.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='verse_card.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='selection_bar.js') }}"></script>
 {% endblock %}
