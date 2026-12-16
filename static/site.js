@@ -138,20 +138,6 @@ document.querySelector("[data-cookies-open]").addEventListener("click", () => {
   cookieBox.hidden = false;
   cookieBox.querySelector("button").focus();
 });
-// Personalizar: abre o detalhamento e troca os dois botões rápidos por "Salvar escolha".
-{
-  const custom = cookieBox.querySelector("[data-cookie-custom]"), save = cookieBox.querySelector("[data-cookie-save]");
-  const panel = cookieBox.querySelector("#cookie-custom"), remember = cookieBox.querySelector("#cookie-remember");
-  if (custom) {
-    custom.hidden = false;
-    custom.addEventListener("click", () => {
-      const open = panel.hidden;
-      panel.hidden = !open; save.hidden = !open; custom.setAttribute("aria-expanded", String(open));
-      if (open) remember.focus();
-    });
-    remember.addEventListener("change", () => { save.value = remember.checked ? "preferences" : "essential"; });
-  }
-}
 cookieBox.querySelector("form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -224,11 +210,7 @@ if (draw) {
       const response = await fetch("/leitor/novo", {method:"POST",headers:{"X-CSRF-Token":draw.dataset.token}});
       if (!response.ok) throw Error();
       const verse = await response.json();
-      const verseBox = document.querySelector("#verse-text");
-      verseBox.textContent = verse.text;
-      const size = verse.text.length;
-      verseBox.dataset.size = size < 77 ? "xl" : size < 120 ? "lg" : size < 171 ? "md" : "sm";     // o tamanho da letra acompanha o do versículo
-      Object.assign(verseBox.dataset, {book: verse.book, chapter: String(verse.chapter), start: String(verse.start_verse)});
+      document.querySelector("#verse-text").textContent = verse.text;
       document.querySelector("#verse-reference").textContent = verse.reference;
       studyLink.href = verse.study_url;
       document.dispatchEvent(new CustomEvent("verse:changed", {detail:{id:verse.verse_id, study_url:verse.study_url}}));

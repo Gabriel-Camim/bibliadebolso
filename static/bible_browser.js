@@ -87,37 +87,6 @@
     setTimeout(() => sheet.remove(), 850);
   }
 
-  // Modo foco: tela cheia só com o texto. Setas e deslizar continuam virando as folhas; Esc (ou o botão) sai.
-  const focusKey = "biblia.foco.v1", focusButton = reader.querySelector("[data-focus-toggle]");
-  function setFocus(on, remember = true) {
-    const root = document.documentElement;
-    root.classList.toggle("focus-reading", on);
-    if (focusButton) {
-      focusButton.setAttribute("aria-pressed", String(on));
-      focusButton.querySelector("span").textContent = on ? "Sair do foco" : "Foco";
-    }
-    if (remember) { try { sessionStorage.setItem(focusKey, on ? "1" : ""); } catch {} }
-    if (on && root.requestFullscreen && !document.fullscreenElement) root.requestFullscreen().catch(() => {});
-    if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
-    if (on) reader.querySelector("#livro")?.focus({preventScroll: true});
-  }
-  if (focusButton) {
-    focusButton.hidden = false;
-    focusButton.addEventListener("click", () => setFocus(!document.documentElement.classList.contains("focus-reading")));
-    // Sair da tela cheia pelo navegador (Esc) também sai do foco.
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && document.documentElement.classList.contains("focus-reading")) setFocus(false);
-    });
-    try { if (sessionStorage.getItem(focusKey)) setFocus(true, false); } catch {}
-    document.addEventListener("keydown", event => {
-      const root = document.documentElement;
-      if (event.key === "Escape" && root.classList.contains("focus-reading") && !document.querySelector("dialog[open],.scripture-tools details[open]")) { setFocus(false); return; }
-      if ((event.key === "f" || event.key === "F") && !event.ctrlKey && !event.metaKey && !event.altKey &&
-          !event.target.closest("input,select,textarea,button,[contenteditable=true],#indice-biblico")) { event.preventDefault(); setFocus(!root.classList.contains("focus-reading")); }
-    });
-    window.addEventListener("pagehide", () => {});
-  }
-
   // A navegação por setas também funciona para quem lê com teclado. Quando
   // um seletor, menu ou formulário tem o foco, as setas mantêm sua função.
   document.addEventListener("keydown", event => {

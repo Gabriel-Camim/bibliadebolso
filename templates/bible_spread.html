@@ -55,7 +55,7 @@
                 {# Duas páginas podem atravessar a fronteira de capítulos. A âncora
                    curta pertence sempre ao capítulo solicitado pelo leitor. #}
                 <li id="{{ 'v' if leaf.book==book_code and leaf.chapter==chapter else 'p' ~ leaf.number ~ '-v' }}{{ verse.start_verse }}" {% if active %}class="bible-selected"{% endif %}>
-                  <a href="{{ verse_url(leaf.book, leaf.chapter, verse.start_verse) }}" data-select-passage data-verse-id="{{ verse.id }}" draggable="false"
+                  <a href="{{ verse_url(leaf.book, leaf.chapter, verse.start_verse) }}" data-select-passage draggable="false"
                      data-note-book="{{ leaf.book }}" data-note-chapter="{{ leaf.chapter }}" data-note-start="{{ verse.start_verse }}" data-note-end="{{ verse.verse.split('-')[-1] }}" data-note-book-name="{{ books[leaf.book] }}"
                      title="Selecionar {{ books[leaf.book] }} {{ leaf.chapter }}:{{ verse.verse }}" {% if active %}aria-current="location"{% endif %}><sup>{{ verse.verse }}</sup>{% if verse.text %}{% if leaf.local == 1 and loop.first %}<span class="initial-cap">{{ verse.text[:1] }}</span>{{ verse.text[1:] }}{% else %}{{ verse.text }}{% endif %}{% else %}<em>Sem texto nesta edição.</em>{% endif %}</a>
                   {% if active and verse.text %}

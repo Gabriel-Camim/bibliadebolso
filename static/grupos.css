@@ -23,8 +23,3 @@
 .grp-admin form {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.4rem 0}
 .grp-leave {display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem}
 .grp-note,.center {text-align:center}
-.grp-trail h2 {margin:.4rem 0 .2rem;font:600 1.3rem var(--serif)}.grp-trail h2 a {color:inherit;text-decoration:none}
-.grp-trail-people {list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.45rem}
-.grp-trail-people li {display:grid;grid-template-columns:7rem 1fr 3rem;gap:.6rem;align-items:center}
-.grp-trail-people progress {width:100%;height:.6rem;accent-color:var(--a-green,var(--accent))}
-.grp-trail-people small {color:var(--muted);text-align:right}

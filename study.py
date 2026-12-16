@@ -291,8 +291,7 @@ def start(verse_id):
         return redirect(url_for("accounts.login", next=url_for("study.start", verse_id=verse_id)))
     if g.user["disabled"]:
         return redirect(url_for("study.history"))
-    # O resumo da semana do diário chega como rascunho: nada é enviado até a pessoa apertar enviar.
-    return _compose(verse, draft=session.pop("diary_draft", None))
+    return _compose(verse)
 
 
 @bp.get("/estudo/<int:chat_id>")

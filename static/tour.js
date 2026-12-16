@@ -232,7 +232,7 @@
       }
     },
     { pose:"reading", kicker:"Bíblia", title:"Abra o livro e grife", copy:"A Bíblia inteira está no site, com índice, busca e notas. Abra a capa, toque numa palavra e depois em outra para selecionar o trecho, e escolha uma cor.",
-      says:"Gênesis, capítulo 1. Toque nas palavras!", target:".a-rail a[href^='/biblia'], .tabbar a[href^='/biblia']", spot:"A Bíblia completa fica aqui.",
+      says:"Gênesis, capítulo 1. Toque nas palavras!", target:".main-nav a[href^='/biblia']", spot:"A Bíblia completa fica aqui.",
       mount(demo, c) {
         const verses = GENESIS.map(([n, t]) => `<sup>${n}</sup>` + t.split(" ").map(w => `<span class="d-w" role="presentation">${w}</span>`).join(" ")).join(" ");
         demo.innerHTML = `<div class="d-book-wrap"><div class="d-book"><div class="d-pages"><h4>Gênesis · Capítulo 1</h4><p>${verses}</p></div>
@@ -261,7 +261,7 @@
       }
     },
     { pose:"reading", kicker:"Memória", title:"Guarde e nunca esqueça", copy:"Marque a página para voltar depois e transforme o versículo num cartão de memorização. Ele volta no dia certo, cada vez mais espaçado.",
-      says:"Repetir na hora certa faz o versículo ficar.", target:".a-rail a[href*='praticar'], .a-drawer a[href*='praticar']", spot:"Memorize e pratique aqui.",
+      says:"Repetir na hora certa faz o versículo ficar.", target:".main-nav a[href*='praticar']", spot:"Memorize e pratique aqui.",
       mount(demo, c) {
         demo.innerHTML = `<div class="d-mem"><div class="d-mark-row"><div class="d-page">Provérbios 3:5<span class="d-ribbon"></span></div><button type="button" class="d-mark" aria-pressed="false">${ic("bookmark", 15)}Marcar página</button></div>
           <div class="d-card-wrap"><button type="button" class="d-fc" aria-label="Virar o cartão"><span class="face front"><small>Complete o versículo · toque para virar</small><p>Confie no <i class="d-blank">Senhor</i> de todo o seu <i class="d-blank">coração</i>.</p></span>
@@ -285,7 +285,7 @@
       }
     },
     { pose:"listening", kicker:"Estudo guiado", title:"Pergunte à IA sobre a passagem", copy:"A IA lê o capítulo, consulta a Bíblia do site e responde mostrando as fontes. Todo mês você tem uma cota grátis de IA. Escolha uma pergunta e envie.",
-      says:"Pode perguntar. Eu mostro de onde veio a resposta.", target:"#study-link, .verse-study, .a-rail a[href='/estudo'], .tabbar a[href='/estudo']", spot:"O Estudo guiado começa aqui.",
+      says:"Pode perguntar. Eu mostro de onde veio a resposta.", target:"#study-link, .verse-study, .main-nav a[href='/estudo']", spot:"O Estudo guiado começa aqui.",
       mount(demo, c) {
         demo.innerHTML = `<div class="d-chat"><div class="d-thread" aria-live="polite"></div>
           <div class="d-chips">${[["ctx", "Contexto histórico"], ["rel", "Passagens relacionadas"], ["app", "Aplicar na vida"]].map(([k, l], i) => `<button type="button" class="d-chip${i ? "" : " on"}" data-k="${k}">${l}</button>`).join("")}</div>
@@ -326,7 +326,7 @@
       note:"Demonstração: no site, a IA responde com base nas passagens da Bíblia e pode errar. Confira sempre as referências."
     },
     { pose:"welcome", kicker:"Jornada", title:"Um hábito que cresce", copy:"Cada dia tem três missões pequenas. Cumpra todas para ganhar um bônus e manter a sequência acesa. Toque nas missões para cumprir.",
-      says:"Um pouco por dia vale mais do que muito de vez em quando.", target:".streak-chip, .a-rail a[href*='hoje'], .tabbar a[href*='hoje']", spot:"Sua sequência de dias aparece aqui.",
+      says:"Um pouco por dia vale mais do que muito de vez em quando.", target:".streak-chip, .main-nav a[href*='hoje']", spot:"Sua sequência de dias aparece aqui.",
       mount(demo, c) {
         const QUESTS = [["Ler o versículo do dia", "book", 10], ["Fazer o quiz", "target", 15], ["Memorizar um cartão", "spark", 10]];
         demo.innerHTML = `<div class="d-jour"><div class="d-streak"><div class="d-flame">${ic("flame", 34)}</div><div><strong data-days>6</strong><span>dias seguidos</span></div>

@@ -127,22 +127,3 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 .rp-caption .rp-need{margin:.9rem 0 .4rem}
 .rp-caption p:not(.rp-need){margin:0 0 1rem}
 .rp-card-meta{margin-top:auto}
-
-/* Mapa do caminho */
-.rp-map {margin:1rem 0 1.2rem;overflow-x:auto;scrollbar-width:thin;padding:.4rem 0 .6rem}
-.rp-map ol {list-style:none;margin:0;padding:0 .4rem;display:flex;align-items:center;min-width:max-content}
-.rp-stop {display:flex;align-items:center}
-.rp-stop + .rp-stop::before {content:"";width:clamp(1.2rem,3vw,2.2rem);height:0;border-top:3px dotted var(--line-2,#c9bfa1)}
-.rp-stop.rp-done + .rp-stop::before,.rp-stop.rp-done + .rp-end::before {border-top-style:solid;border-color:var(--foil,#b8893a)}
-.rp-stop a {display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--line-2,#c9bfa1);background:var(--surface);color:var(--muted);font:700 .85rem var(--sans);text-decoration:none}
-.rp-stop.rp-done a {background:var(--cloth,#2f4a3a);border-color:var(--cloth,#2f4a3a);color:#fff}
-.rp-stop.rp-now a {border-color:var(--foil,#b8893a);color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--foil,#b8893a) 25%,transparent);transform:scale(1.1)}
-.rp-stop a:focus-visible {outline:3px solid var(--foil,#b8893a);outline-offset:3px}
-.rp-end {color:var(--foil,#b8893a);font-size:1.4rem}
-.rp-diary,.rp-group {margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:.9rem;background:color-mix(in srgb,var(--surface) 70%,transparent)}
-.rp-diary h3,.rp-group h3 {margin:0 0 .6rem;display:flex;gap:.45rem;align-items:center}
-.rp-diary textarea {width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line-2,var(--line));border-radius:.7rem;padding:.65rem .8rem;margin-bottom:.6rem;resize:vertical}
-.rp-line {margin:.5rem 0 0;padding-left:.7rem;border-left:3px solid var(--foil,#b8893a);white-space:pre-wrap}
-.rp-group-form {margin:.4rem 0}
-@media (prefers-reduced-motion:reduce) {.rp-stop.rp-now a {transform:none}}
-.rp-diary .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

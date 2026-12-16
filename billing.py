@@ -344,11 +344,7 @@ def billing_metrics(db):
 def _config(key):
     """Flask pode injetar valores de teste. Em produção usamos o ambiente."""
     value = current_app.config.get(key) if has_app_context() else None
-    value = value or os.environ.get(key, "")
-    # Na prévia só existe pagamento de teste: chaves de produção do Stripe são ignoradas.
-    if key.startswith("STRIPE_") and value.startswith(("sk_live_", "rk_live_")) and has_app_context() and current_app.config.get("PREVIEW"):
-        return ""
-    return value
+    return value or os.environ.get(key, "")
 
 
 def _live_mode():

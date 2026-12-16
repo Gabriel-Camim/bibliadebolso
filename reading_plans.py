@@ -62,56 +62,11 @@ class Plan:
     def collection(self):
         return CATEGORY_NAMES[self.category]
 
-    @property
-    def cover(self):
-        return "arte/" + COVERS.get(self.slug, "colinas") + ".webp"
-
-
-# Ilustração de capa de cada trilha (static/arte/<nome>.webp).
-COVERS = {
-    "paz-para-a-mente": "mar", "quando-a-dor-chega": "deserto",
-    "aprender-a-perdoar": "bosque", "amar-de-verdade": "colinas",
-    "coragem-para-seguir": "montanha", "proposito-e-chamado": "trigo",
-    "jesus-em-marcos": "galileia", "a-mesa-com-jesus": "mesa",
-    "aprender-a-orar": "capela", "quando-faltam-palavras": "noite",
-    "sabedoria-no-cotidiano": "pergaminho",
-}
-
 
 PLANS = {
     row[0]: Plan(*row[:9], tuple(Reading(*day) for day in row[9]))
     for row in TRAILS
 }
-
-
-PROGRESS_SQL = "SELECT plan_slug, reading_key FROM reading_plan_days WHERE user_id=? ORDER BY rowid"
-
-
-def continue_from(rows):
-    """Mesma regra de continue_trail, a partir das linhas de PROGRESS_SQL (permite ler tudo numa só viagem)."""
-    rows = [(r[0], r[1]) for r in rows]
-    plan = PLANS.get(rows[-1][0]) if rows else None
-    if plan is None:
-        return None
-    done = {key for slug, key in rows if slug == plan.slug}
-    for number, reading in enumerate(plan.readings, 1):
-        if reading.key not in done:
-            return plan, number
-    return None
-
-
-def continue_trail(user_id):
-    """(trilha, próximo dia) da trilha em que a pessoa marcou leitura por último e ainda não terminou; None se não houver."""
-    db = get_db()
-    last = db.execute("SELECT plan_slug FROM reading_plan_days WHERE user_id=? ORDER BY rowid DESC LIMIT 1", (user_id,)).fetchone()
-    plan = PLANS.get(last["plan_slug"]) if last else None
-    if plan is None:
-        return None
-    done = {r[0] for r in db.execute("SELECT reading_key FROM reading_plan_days WHERE user_id=? AND plan_slug=?", (user_id, plan.slug))}
-    for number, reading in enumerate(plan.readings, 1):
-        if reading.key not in done:
-            return plan, number
-    return None
 
 
 def init_reading_plans(db):
@@ -184,15 +139,7 @@ def detail(slug, day=None):
         """, (reading.book, reading.chapter, reading.last, reading.first)).fetchall()
     count = sum(item.key in completed for item in plan.readings)
     related = [other for other in PLANS.values() if other.category == plan.category and other.slug != slug][:2]
-    groups, lines = [], []
-    if g.user:
-        db = get_db()
-        groups = db.execute("""SELECT g.code, g.name, g.owner_id, t.plan_slug AS trail FROM prayer_groups g
-                               JOIN prayer_members m ON m.group_id=g.id LEFT JOIN prayer_group_trails t ON t.group_id=g.id
-                               WHERE m.user_id=? ORDER BY m.joined_at DESC""", (g.user["id"],)).fetchall()
-        lines = db.execute("SELECT id, body, created_at FROM diary_entries WHERE user_id=? AND prompt=? ORDER BY created_at DESC LIMIT 5",
-                           (g.user["id"], reading.question)).fetchall()
-    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading, groups=groups, lines=lines,
+    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
                            verses=verses, completed=completed, count=count, related=related)
 
 

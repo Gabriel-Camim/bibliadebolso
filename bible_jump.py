@@ -32,10 +32,6 @@ ALIASES.update({
 })
 
 
-class NotAReference(ValueError):
-    """A entrada não é um livro nem uma página: provavelmente uma palavra para a busca completa."""
-
-
 def _book(label):
     # A acentuação distingue o livro de Jó da abreviatura de João.
     return "JOB" if label.strip().casefold() == "jó" else ALIASES.get(_key(label))
@@ -62,7 +58,7 @@ def destination(query):
     ref = re.fullmatch(r"(.+?)\s*(\d{1,3})(?:\s*[:,]\s*(\d{1,3}))?", query)
     book = _book(ref[1]) if ref else None
     if not book:
-        raise NotAReference("Não parece uma referência. Buscando a palavra em toda a Bíblia…")
+        raise ValueError("Use uma referência como João 3:16, ou o número da página.")
     chapter = int(ref[2])
     if (book, chapter) not in chapters:
         raise ValueError(f"Confira o capítulo escolhido para {corpus.BOOKS[book]}.")
@@ -87,25 +83,7 @@ def locate():
         target = destination(request.args.get("q", ""))
     except ValueError as error:
         if wants_json:
-            body = {"message": str(error)}
-            if isinstance(error, NotAReference):
-                # Palavra comum (amor, perdão, ...): o cliente segue para a busca completa.
-                body["search"] = url_for("bible_search.index", q=" ".join(request.args.get("q", "").split()))
-            return jsonify(**body), 422
-        if isinstance(error, NotAReference):
-            return redirect(url_for("bible_search.index", q=" ".join(request.args.get("q", "").split())))
+            return jsonify(message=str(error)), 422
         flash(str(error))
         return redirect(url_for("bible.index", indice=1, _anchor="indice-biblico"))
     return jsonify(url=target) if wants_json else redirect(target)
-
-
-@bp.app_context_processor
-def _aliases_for_index():
-    """Apelidos de cada livro (sem acento e sem espaço) para o filtro ao digitar no índice."""
-    def aliases():
-        import json
-        found = {}
-        for key, code in ALIASES.items():
-            found.setdefault(code, []).append(key)
-        return json.dumps(found, separators=(",", ":"))
-    return {"book_aliases_json": aliases}

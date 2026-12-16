@@ -1,16 +1,14 @@
-{% extends "embed_base.html" if embed else "base.html" %}
+{% extends "base.html" %}
 {% block title %}Carrinho · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
 {% block content %}
 <section class="shop shop-cart">
-  {% if embed %}<div class="page-head"><h1>Seu carrinho</h1></div>
-  {% else %}<div class="page-head"><div><span class="tag">Loja</span><h1>Seu carrinho</h1></div>
-    <a class="button secondary" href="{{ url_for('shop.home') }}">Continuar comprando</a></div>{% endif %}
+  <div class="page-head"><div><span class="tag">Loja</span><h1>Seu carrinho</h1></div>
+    <a class="button secondary" href="{{ url_for('shop.home') }}">Continuar comprando</a></div>
   {% if not c.lines %}
     <div class="card cart-empty"><p>Seu carrinho está vazio.</p>
       <p class="shop-fine">Encoste o celular no chaveiro e o versículo do dia abre na hora, sem aplicativo.</p>
-      <a class="button primary" href="{{ url_for('shop.home') }}">Ver a Bíblia NFC</a>
-      {% if embed %}<button class="button secondary" type="button" data-close-panel>Fechar</button>{% endif %}</div>
+      <a class="button primary" href="{{ url_for('shop.home') }}">Ver a Bíblia NFC</a></div>
   {% else %}
   <div class="cart-grid">
     <div class="cart-main">

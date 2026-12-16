@@ -9,13 +9,13 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
-from flask import Flask, abort, g, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import HTTPException, NotFound
 
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 18
+SCHEMA_VERSION = 16
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -29,8 +29,6 @@ import password_auth
 import bible_browser
 import bible_jump
 import bible_notes
-import diary
-import games
 import bible_search
 import billing
 import core
@@ -38,9 +36,7 @@ import corpus
 import journey
 import library
 import reading_plans
-import bible_narration
 import seo
-import sky
 import donations
 import shop
 import study
@@ -131,7 +127,6 @@ def initialize_database(backend):
     reading_plans.init_reading_plans(db)
     password_auth.init_password_auth(db)
     bible_notes.init_notes(db)
-    diary.init_diary(db)
     library.init_library(db)
     billing.init_billing(db)
     study.init_study(db)
@@ -155,12 +150,7 @@ def create_app(config=None):
     """Monta os módulos e permite usar um banco temporário durante os testes."""
     app = Flask(__name__)
     options = config or {}
-    # Modo prévia: banco SQLite temporário (some quando o processo para), nunca o Turso, e sem dados de clientes.
-    preview = bool(options.get("PREVIEW")) or os.getenv("PREVIEW") == "1"
     private = Path(os.getenv("APP_DATA_DIR") or (ROOT / "instance")).resolve()
-    if preview and "DATABASE" not in options:
-        import tempfile
-        private = Path(tempfile.mkdtemp(prefix="biblia-previa-")).resolve()
     # A Render informa a URL HTTPS do serviço antes mesmo de configurar o domínio.
     # A mesma origem precisa ser usada pelo cookie e pelos retornos dos provedores.
     on_render = os.getenv("RENDER") == "true"
@@ -172,8 +162,6 @@ def create_app(config=None):
     if "DATABASE" in options and "DATABASE_BACKEND" not in options:
         backend = "sqlite"  # Bancos temporários passados pelos testes são locais.
     backend = backend or ("turso" if on_render else "sqlite")
-    if preview:
-        backend = "sqlite"
     if backend not in {"sqlite", "turso"}:
         raise ValueError("DATABASE_BACKEND deve ser sqlite ou turso.")
     secret = options.get("SECRET_KEY") or os.getenv("SECRET_KEY")
@@ -181,7 +169,7 @@ def create_app(config=None):
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
         # Em um serviço Render com disco pago, APP_DATA_DIR pode apontar
         # diretamente para o ponto de montagem escolhido no painel.
-        if on_render and os.getenv("PREVIEW") != "1" and not ("DATABASE" in options and options.get("TESTING")):
+        if on_render and not ("DATABASE" in options and options.get("TESTING")):
             if not os.getenv("APP_DATA_DIR") or private == Path(private.anchor) or not private.is_mount():
                 raise RuntimeError("No plano Render Free, defina DATABASE_BACKEND=turso. "
                                    "Para SQLite na Render, APP_DATA_DIR deve apontar para o disco montado.")
@@ -191,15 +179,13 @@ def create_app(config=None):
         raise RuntimeError("Configure SECRET_KEY permanente no serviço que usa Turso.")
     app.config.update(
         SECRET_KEY=secret, DATABASE_BACKEND=backend, DATABASE=str(private / "site.sqlite3"),
-        TURSO_DATABASE_URL="" if preview else os.getenv("TURSO_DATABASE_URL", ""),
-        TURSO_AUTH_TOKEN="" if preview else os.getenv("TURSO_AUTH_TOKEN", ""),
+        TURSO_DATABASE_URL=os.getenv("TURSO_DATABASE_URL", ""),
+        TURSO_AUTH_TOKEN=os.getenv("TURSO_AUTH_TOKEN", ""),
         PUBLIC_BASE_URL=public_url, RENDER_SERVICE_ORIGIN=assigned, SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=urlsplit(public_url).scheme == "https",
         SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=60*60*24*30, SESSION_REFRESH_EACH_REQUEST=False, MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
-        # PREVIEW=1 marca um ambiente de pré-visualização (faixa no topo, sem indexação). Nunca definido na produção.
-        PREVIEW=preview,
     )
     if config:
         app.config.update(config)
@@ -213,8 +199,8 @@ def create_app(config=None):
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
-                      bible_browser.bp, library.bp, bible_notes.bp, diary.bp, games.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, sky.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -282,25 +268,9 @@ def create_app(config=None):
             verse, receipt = corpus.verse_by_id(resume[1]), resume[2]
         else:
             verse, receipt = draw_verse(opened=True)
-        saved = bookmarked = False
-        trail = None
-        if user and receipt:
-            # Favorito, marca-página e progresso das trilhas: uma só viagem ao banco remoto.
-            owner = user["id"]
-            key = bible_notes.quick_key(verse["book_code"], verse["chapter"], verse["start_verse"], verse["end_verse"])
-            flags, progress = core.query_many(core.get_db(), [
-                ("""SELECT EXISTS(SELECT 1 FROM library_favorites WHERE user_id=? AND verse_id=?),
-                           EXISTS(SELECT 1 FROM bible_notes WHERE user_id=? AND request_id=?)""", (owner, verse["id"], owner, key)),
-                (reading_plans.PROGRESS_SQL, (owner,))])
-            row = flags.fetchone()
-            saved, bookmarked = bool(row[0]), bool(row[1])
-            trail = reading_plans.continue_from(progress.fetchall())
-        elif user:
-            trail = reading_plans.continue_from(core.query_many(core.get_db(), [(reading_plans.PROGRESS_SQL, (user["id"],))])[0].fetchall())
+        saved, bookmarked = draw_marks(verse, receipt)
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
-                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
-                               plans=reading_plans.PLANS, sky=sky.phase(), narration_base=bible_narration.base_url(),
-                               resume=trail)
+                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse))
 
     @app.post("/leitor/novo")
     def next_verse():
@@ -384,12 +354,9 @@ def create_app(config=None):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
-        if app.config.get("PREVIEW"):
-            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
-        # Só o carrinho pode ser aberto dentro do nosso próprio site (painel lateral); o resto nunca vai em quadro.
-        response.headers["X-Frame-Options"] = "SAMEORIGIN" if request.path.startswith("/loja/carrinho") else "DENY"
+        response.headers["X-Frame-Options"] = "DENY"
         response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
         if app.config["SESSION_COOKIE_SECURE"] or request.is_secure:
             response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains

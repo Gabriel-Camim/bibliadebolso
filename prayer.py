@@ -49,18 +49,6 @@ DDL = """
         answered_at INTEGER
     );
     CREATE INDEX IF NOT EXISTS prayer_request_group ON prayer_requests(group_id, created_at DESC);
-    CREATE TABLE IF NOT EXISTS prayer_group_trails (
-        group_id INTEGER PRIMARY KEY REFERENCES prayer_groups(id) ON DELETE CASCADE,
-        plan_slug TEXT NOT NULL,
-        started_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
-        started_at INTEGER NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS prayer_group_trail_joins (
-        group_id INTEGER NOT NULL REFERENCES prayer_groups(id) ON DELETE CASCADE,
-        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-        joined_at INTEGER NOT NULL,
-        PRIMARY KEY (group_id, user_id)
-    );
     CREATE TABLE IF NOT EXISTS prayer_prayed (
         request_id INTEGER NOT NULL REFERENCES prayer_requests(id) ON DELETE CASCADE,
         user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -224,68 +212,9 @@ def group(code):
                                     FROM prayer_requests r JOIN users u ON u.id=r.user_id WHERE r.group_id=?
                                     ORDER BY (r.answered_at IS NOT NULL), r.created_at DESC, r.id DESC LIMIT ?""",
                                  (user["id"], group["id"], REQUESTS_SHOWN)).fetchall()
-    import reading_plans
-    trail_row = get_db().execute("SELECT plan_slug FROM prayer_group_trails WHERE group_id=?", (group["id"],)).fetchone()
-    trail = None
-    if trail_row and trail_row["plan_slug"] in reading_plans.PLANS:
-        plan = reading_plans.PLANS[trail_row["plan_slug"]]
-        total = len(plan.readings)
-        keys = [r.key for r in plan.readings]
-        marks = ",".join("?" * len(keys))
-        # Só aparece o progresso de quem escolheu participar da trilha do grupo.
-        rows = get_db().execute(f"""SELECT u.id, u.name,
-                   (SELECT COUNT(*) FROM reading_plan_days d WHERE d.user_id=u.id AND d.plan_slug=? AND d.reading_key IN ({marks})) AS done
-                   FROM prayer_group_trail_joins j JOIN users u ON u.id=j.user_id WHERE j.group_id=? ORDER BY done DESC, j.joined_at""",
-                                (plan.slug, *keys, group["id"])).fetchall()
-        trail = {"plan": plan, "total": total, "people": rows, "joined": any(r["id"] == user["id"] for r in rows)}
-    return render_template("oracao_grupo.html", trail=trail, group=group, people=people, requests=requests_, me=user,
+    return render_template("oracao_grupo.html", group=group, people=people, requests=requests_, me=user,
                            is_owner=group["owner_id"] == user["id"], first_name=_first_name, request_max=REQUEST_MAX,
                            max_people=GROUP_MAX_MEMBERS, invite=url_for("prayer.group", code=group["code"], _external=True))
-
-
-@bp.post("/oracao/grupos/<code>/trilha")
-@login_required
-def group_trail(code):
-    """Escolhe a trilha que o grupo faz junto. Qualquer membro começa; só o dono troca ou encerra."""
-    import reading_plans
-    user = current_user()
-    group, _ = _group_for(code, user)
-    slug = request.form.get("slug", "")
-    if request.form.get("action") == "stop":
-        if group["owner_id"] != user["id"]:
-            abort(403)
-        write_one("DELETE FROM prayer_group_trails WHERE group_id=?", (group["id"],))
-        write_one("DELETE FROM prayer_group_trail_joins WHERE group_id=?", (group["id"],))
-        flash("Trilha do grupo encerrada.")
-        return redirect(url_for("prayer.group", code=code), code=303)
-    if slug not in reading_plans.PLANS:
-        abort(404)
-    current = get_db().execute("SELECT 1 FROM prayer_group_trails WHERE group_id=?", (group["id"],)).fetchone()
-    if current and group["owner_id"] != user["id"]:
-        abort(403, description="O grupo já faz uma trilha. Só quem criou o grupo pode trocá-la.")
-    now = int(time.time())
-    if current:
-        write_one("DELETE FROM prayer_group_trail_joins WHERE group_id=?", (group["id"],))
-    write_one("INSERT OR REPLACE INTO prayer_group_trails(group_id,plan_slug,started_by,started_at) VALUES(?,?,?,?)",
-              (group["id"], slug, user["id"], now))
-    write_one("INSERT OR IGNORE INTO prayer_group_trail_joins(group_id,user_id,joined_at) VALUES(?,?,?)", (group["id"], user["id"], now))
-    flash("Trilha escolhida. Cada pessoa participa quando quiser.")
-    return redirect(url_for("prayer.group", code=code), code=303)
-
-
-@bp.post("/oracao/grupos/<code>/trilha/participar")
-@login_required
-def group_trail_join(code):
-    user = current_user()
-    group, _ = _group_for(code, user)
-    if not get_db().execute("SELECT 1 FROM prayer_group_trails WHERE group_id=?", (group["id"],)).fetchone():
-        abort(404)
-    if request.form.get("action") == "leave":
-        write_one("DELETE FROM prayer_group_trail_joins WHERE group_id=? AND user_id=?", (group["id"], user["id"]))
-    else:
-        write_one("INSERT OR IGNORE INTO prayer_group_trail_joins(group_id,user_id,joined_at) VALUES(?,?,?)",
-                  (group["id"], user["id"], int(time.time())))
-    return redirect(url_for("prayer.group", code=code), code=303)
 
 
 @bp.post("/oracao/grupos/<code>/entrar")
@@ -303,7 +232,6 @@ def group_leave(code):
     user = current_user()
     group, _ = _group_for(code, user)
     write_one("DELETE FROM prayer_members WHERE group_id=? AND user_id=?", (group["id"], user["id"]))
-    write_one("DELETE FROM prayer_group_trail_joins WHERE group_id=? AND user_id=?", (group["id"], user["id"]))
     remaining = get_db().execute("SELECT user_id FROM prayer_members WHERE group_id=? ORDER BY joined_at LIMIT 1", (group["id"],)).fetchone()
     if remaining is None:
         write_one("DELETE FROM prayer_groups WHERE id=?", (group["id"],))
@@ -321,7 +249,6 @@ def group_remove_member(code, member_id):
     if group["owner_id"] != user["id"] or member_id == user["id"]:
         abort(403)
     write_one("DELETE FROM prayer_members WHERE group_id=? AND user_id=?", (group["id"], member_id))
-    write_one("DELETE FROM prayer_group_trail_joins WHERE group_id=? AND user_id=?", (group["id"], member_id))
     return redirect(url_for("prayer.group", code=code), code=303)
 
 

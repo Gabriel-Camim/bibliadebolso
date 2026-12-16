@@ -36,20 +36,3 @@ class BibleJump(TestCase):
                 error = self.client.get("/biblia/localizar", query_string={"q":query}, headers=headers)
                 self.assertEqual(error.status_code, 422)
                 self.assertTrue(error.json["message"])
-
-    def test_common_word_points_to_full_search_but_wrong_chapter_does_not(self):
-        headers = {"Accept": "application/json"}
-        word = self.client.get("/biblia/localizar", query_string={"q": "perdão"}, headers=headers)
-        self.assertEqual(word.status_code, 422)
-        self.assertIn("/buscar", word.json["search"])
-        self.assertIn("q=perd", word.json["search"])
-        wrong = self.client.get("/biblia/localizar", query_string={"q": "João 99"}, headers=headers)
-        self.assertNotIn("search", wrong.json)
-        plain = self.client.get("/biblia/localizar", query_string={"q": "perdão"})
-        self.assertIn("/buscar", plain.location)
-
-    def test_index_carries_book_aliases_for_live_filter(self):
-        html = self.client.get("/biblia/JHN/3").get_data(as_text=True)
-        self.assertIn("data-aliases=", html)
-        self.assertIn("joao", html)
-        self.assertIn("data-tree-empty", html)
