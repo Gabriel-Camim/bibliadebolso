@@ -94,9 +94,9 @@ SPECS = [("Tamanho", "42 × 52 mm, 10 mm de espessura"), ("Cores", "Preto, branc
 FAQ = [
     ("Como funciona o NFC?", "Basta aproximar a parte de trás do celular do chaveiro. O navegador abre o Versículo do dia no bibliadebolso.com. Não precisa instalar aplicativo."),
     ("Funciona no meu celular?", "Funciona em iPhones a partir do XS e na maioria dos Androids com NFC ligado. Capas muito grossas ou metálicas podem atrapalhar a leitura."),
-    ("Posso devolver?", "Sim. Por lei, em compras online você tem 7 dias após o recebimento para desistir. Fale com a gente e combinamos a devolução."),
-    ("Quanto tempo leva para chegar?", "Postamos em poucos dias úteis depois da confirmação do pagamento. O prazo da transportadora aparece no carrinho, conforme o seu estado."),
-    ("O que acontece se eu não tiver NFC?", "O chaveiro continua sendo uma Bíblia de bolso. Dá para abrir o site normalmente pelo endereço impresso na embalagem."),
+    ("Posso devolver?", "Sim. Por lei, em compras online você tem 7 dias após o recebimento para desistir. O contato e o passo a passo estão em Trocas e garantia, no rodapé. Se a peça chegar com defeito de fabricação, ela tem 30 dias de garantia."),
+    ("Quanto tempo leva para chegar?", "Postamos em até 2 dias úteis depois da confirmação do pagamento. O prazo da transportadora aparece no carrinho, conforme o seu estado."),
+    ("O que acontece se eu não tiver NFC?", "O chaveiro continua sendo uma Bíblia de bolso. Dá para abrir o site normalmente, digitando bibliadebolso.com no navegador."),
 ]
 
 
@@ -868,7 +868,7 @@ def checkout():
                                coupon=coupon, ufs=UFS, uf=uf, user=user, method=method, delivery=delivery,
                                pickup=setting("pickup_enabled") == "1", stripe_ready=_stripe_ready(), me=me,
                                saved=saved, ship=choice, option=option, handling=setting_int("handling_days"),
-                               seller_label=" · ".join(p for p in (setting("seller_name"), setting("seller_doc")) if p))
+                               seller_label=" · ".join(p for p in (setting("seller_name") or "Bíblia de Bolso", setting("seller_doc")) if p))
     form = request.form
     uf = form.get("uf", "").upper()
     delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
@@ -1295,6 +1295,14 @@ def mark_paid(db, order_id, stamp, revive=False):
         affiliates.on_shop_paid(db, order_row, stamp)
     except Exception:  # comissão nunca pode impedir a confirmação do pedido
         current_app.logger.warning("Falha ao registrar comissão do pedido %s", order_id)
+    try:
+        import notify          # o aviso entra na fila na mesma transação do pagamento; quem envia é notify.flush()
+        floor = setting_int("low_stock")
+        low = [f"Estoque baixo: {r['name']} ({r['stock']})" for r in db.execute(
+            "SELECT name,stock FROM shop_products WHERE active=1 AND stock<=?", (floor,))]
+        notify.queue(db, "pedido_pago", notify.order_paid_text(order_row, low))
+    except Exception:
+        current_app.logger.warning("Falha ao enfileirar o aviso do pedido %s", order_id)
     return True
 
 
@@ -1350,6 +1358,12 @@ def _address_text(order):
     return (f"{order['street']}, {order['street_no']} {order['complement']} · {order['district']} · {order['city']}/{order['uf']} · CEP {order['cep']}{extra}")
 
 
+def _support_line(base):
+    """Rodapé dos e-mails: onde falar com a loja e onde estão trocas e garantia."""
+    email = setting("seller_email") or setting("contact_email") or SELLER_FALLBACK_EMAIL
+    return f"Dúvidas, troca ou garantia: {email} · {base}/loja/trocas-e-garantia"
+
+
 def flush_emails():
     """Envia ao cliente a confirmação de compra e, quando houver, o código de rastreio. Cada e-mail sai uma única vez."""
     db = get_db()
@@ -1360,7 +1374,7 @@ def flush_emails():
                 f"Itens:\n{_items_text(o)}\n\nFrete: {'grátis' if not o['shipping'] else _money(o['shipping'])}\n"
                 f"Total: {_money(o['total'])}\n\nEntrega em: {_address_text(o)}\n\n"
                 f"Assim que o pedido for postado, enviaremos o código de rastreio por e-mail.\n"
-                f"Acompanhe a qualquer momento: {base}/loja/pedido/{o['id']}\n\nBíblia de Bolso")
+                f"Acompanhe a qualquer momento: {base}/loja/pedido/{o['id']}\n\n{_support_line(base)}\n\nBíblia de Bolso")
         if _send_mail(o["email"], f"Compra confirmada · pedido #{o['number']}", body):
             with db:
                 db.execute("UPDATE shop_orders SET mail_paid=1 WHERE id=?", (o["id"],))
@@ -1370,11 +1384,16 @@ def flush_emails():
         body = (f"Olá, {o['name'].split()[0]}! Seu pedido #{o['number']} foi postado.\n\n"
                 f"Transportadora: {o['carrier'] or 'Correios'}\nCódigo de rastreio: {o['tracking']}"
                 + (f"\nRastrear: {link}" if link else "") +
-                f"\n\nPrevisão e detalhes: {base}/loja/pedido/{o['id']}\n\nBíblia de Bolso")
+                f"\n\nPrevisão e detalhes: {base}/loja/pedido/{o['id']}\n\n{_support_line(base)}\n\nBíblia de Bolso")
         if _send_mail(o["email"], f"Pedido #{o['number']} a caminho · código de rastreio", body):
             with db:
                 db.execute("UPDATE shop_orders SET mail_shipped=1, mail_tracking_at=? WHERE id=?", (_now(), o["id"]))
             sent += 1
+    try:
+        import notify
+        notify.flush(db)       # avisos do dono por WhatsApp saem junto, com a mesma rotina
+    except Exception:
+        current_app.logger.warning("Falha ao enviar os avisos por WhatsApp.")
     return sent
 
 
@@ -1403,7 +1422,11 @@ def scheduled_tasks():
     expected = os.environ.get("CRON_TOKEN", "")
     if not expected or not secrets.compare_digest(request.args.get("token", "").encode(), expected.encode()):
         abort(404)
-    return jsonify(emails=flush_emails(), reminders=remind_abandoned())
+    result = dict(emails=flush_emails(), reminders=remind_abandoned())
+    if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
+        import notify
+        result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
+    return jsonify(result)
 
 
 # ───────────────────────── Atacado e acompanhamento ─────────────────────────
@@ -1540,6 +1563,11 @@ def admin_order(order_id):
                         affiliates.on_shop_refund(db, row, now)
                     except Exception:
                         current_app.logger.warning("Falha ao estornar comissão do pedido %s", order_id)
+                    try:
+                        import notify
+                        notify.queue(db, "pedido_reembolsado", f"↩️ Pedido #{row['number']} reembolsado · {notify._money(row['total'])}")
+                    except Exception:
+                        current_app.logger.warning("Falha ao enfileirar o aviso do reembolso %s", order_id)
             elif action == "nota":
                 db.execute("UPDATE shop_orders SET notes=? WHERE id=?", (_clean(request.form.get("notes"), 500), order_id))
             db.commit()
@@ -1986,6 +2014,31 @@ def admin_reviews():
         return redirect(url_for("shop.admin_reviews"), code=303)
     rows = db.execute("SELECT * FROM shop_reviews ORDER BY (status='pending') DESC, created DESC LIMIT 100").fetchall()
     return render_template("admin_shop_reviews.html", reviews=rows)
+
+
+@bp.route("/ademir/notificacoes", methods=["GET", "POST"])
+@admin_required
+def admin_notify():
+    """Avisos do dono por WhatsApp: estado da configuração, teste e relatório sob demanda."""
+    import notify
+    db = get_db()
+    if request.method == "POST":
+        action = request.form.get("action")
+        if not notify.configured():
+            flash("Defina WHATSAPP_TOKEN, WHATSAPP_PHONE_ID e WHATSAPP_TO na Render primeiro.")
+        elif action == "teste":
+            ok, error = notify.send_now("✅ Teste de aviso · Bíblia de Bolso. Se você leu isto, o WhatsApp está funcionando.")
+            flash("Mensagem de teste enviada." if ok else f"Não enviei: {error}", "toast" if ok else "")
+        elif action == "relatorio":
+            ok, error = notify.send_now(notify.report(db, _live()))
+            flash("Relatório enviado." if ok else f"Não enviei: {error}", "toast" if ok else "")
+        elif action == "fila":
+            flash(f"{notify.flush(db)} aviso(s) enviado(s) da fila.", "toast")
+        return redirect(url_for("shop.admin_notify"), code=303)
+    recent = [dict(r, when=datetime.fromtimestamp(r["created"], BRASILIA).strftime("%d/%m %H:%M")) for r in db.execute(
+        "SELECT kind,text,created,sent_at,tries,last_error FROM notify_outbox ORDER BY id DESC LIMIT 15")]
+    return render_template("admin_notify.html", configured=notify.configured(), pending=notify.pending(db), recent=recent,
+                           template=bool(os.environ.get("WHATSAPP_TEMPLATE")), cron=bool(os.environ.get("CRON_TOKEN")))
 
 
 @bp.post("/ademir/loja/tarefas")

@@ -1,0 +1,136 @@
+"""Avisos e relatórios por WhatsApp (API oficial WhatsApp Cloud, da Meta).
+
+Como funciona
+  Os eventos (pedido pago, reembolso, estoque baixo, assinatura) entram numa fila (`notify_outbox`) NA MESMA transação do
+  fato que os causou, então nunca se perde um aviso nem se envia o de um pagamento que não se confirmou. Quem envia é
+  `flush()`, chamado junto com o envio de e-mails da loja e pelo agendador (`/loja/tarefas`). Falha de rede só adia: a
+  mensagem fica na fila e tenta de novo (até 5 vezes). Nada aqui pode derrubar o pedido ou o webhook da Stripe.
+
+Variáveis na Render (nada é gravado no banco nem aparece no painel)
+  WHATSAPP_TOKEN     token permanente do usuário do sistema (Meta Business)
+  WHATSAPP_PHONE_ID  identificador do número de telefone da API (não é o número em si)
+  WHATSAPP_TO        seu número com DDI e DDD, só dígitos (ex.: 5511999990000)
+  WHATSAPP_TEMPLATE  (opcional) nome de um modelo aprovado com UMA variável no corpo, para receber mesmo sem ter falado
+                     com o número nas últimas 24 h; sem ele, a mensagem é texto livre (a Meta só entrega dentro da janela)
+  WHATSAPP_LANG      (opcional) idioma do modelo, padrão pt_BR
+"""
+import os
+import re
+import time
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+import requests
+from flask import current_app
+
+GRAPH = "https://graph.facebook.com/v21.0"
+MAX_TRIES = 5
+BRT = ZoneInfo("America/Sao_Paulo")
+
+
+def init_notify(db):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS notify_outbox (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, text TEXT NOT NULL,
+            created INTEGER NOT NULL, sent_at INTEGER, tries INTEGER NOT NULL DEFAULT 0, last_error TEXT NOT NULL DEFAULT '');
+        CREATE INDEX IF NOT EXISTS notify_outbox_pending ON notify_outbox(sent_at, tries);
+    """)
+
+
+def _env(key):
+    return (os.environ.get(key) or "").strip()
+
+
+def configured():
+    return bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID") and re.fullmatch(r"\d{10,15}", _env("WHATSAPP_TO")))
+
+
+def queue(db, kind, text):
+    """Coloca um aviso na fila. Chamar dentro da transação do fato; não faz nada se o WhatsApp não está configurado."""
+    if not configured():
+        return False
+    db.execute("INSERT INTO notify_outbox(kind,text,created) VALUES(?,?,?)", (kind, text[:900], int(time.time())))
+    return True
+
+
+def _post(text):
+    """(ok, erro). O erro nunca contém o token."""
+    body = {"messaging_product": "whatsapp", "to": _env("WHATSAPP_TO")}
+    template = _env("WHATSAPP_TEMPLATE")
+    if template:
+        body.update(type="template", template={"name": template, "language": {"code": _env("WHATSAPP_LANG") or "pt_BR"},
+                                              "components": [{"type": "body", "parameters": [{"type": "text", "text": text.replace("\n", " · ")[:900]}]}]})
+    else:
+        body.update(type="text", text={"body": text, "preview_url": False})
+    try:
+        reply = requests.post(f"{GRAPH}/{_env('WHATSAPP_PHONE_ID')}/messages", json=body, timeout=(4, 10), allow_redirects=False,
+                              headers={"Authorization": "Bearer " + _env("WHATSAPP_TOKEN")})
+    except requests.RequestException as error:
+        return False, type(error).__name__
+    if reply.status_code == 200:
+        return True, ""
+    try:
+        detail = (reply.json().get("error") or {}).get("message", "")
+    except ValueError:
+        detail = ""
+    return False, f"HTTP {reply.status_code} {detail}"[:200]
+
+
+def send_now(text):
+    """Envio direto (teste e relatório sob demanda). Devolve (ok, erro)."""
+    if not configured():
+        return False, "WhatsApp não configurado."
+    return _post(text)
+
+
+def flush(db, limit=10):
+    """Envia a fila pendente, em ordem. Devolve quantas saíram."""
+    if not configured():
+        return 0
+    sent = 0
+    rows = db.execute("SELECT id,text FROM notify_outbox WHERE sent_at IS NULL AND tries<? ORDER BY id LIMIT ?", (MAX_TRIES, limit)).fetchall()
+    for row in rows:
+        ok, error = _post(row["text"])
+        with db:
+            if ok:
+                db.execute("UPDATE notify_outbox SET sent_at=?, last_error='' WHERE id=?", (int(time.time()), row["id"]))
+                sent += 1
+            else:
+                db.execute("UPDATE notify_outbox SET tries=tries+1, last_error=? WHERE id=?", (error, row["id"]))
+        if not ok:
+            current_app.logger.warning("WhatsApp: envio falhou (%s)", error)
+            break              # se um falhou (token, rede), os próximos também; tenta de novo na próxima rotina
+    return sent
+
+
+def pending(db):
+    return db.execute("SELECT count(*) FROM notify_outbox WHERE sent_at IS NULL AND tries<?", (MAX_TRIES,)).fetchone()[0]
+
+
+def _money(cents):
+    return "R$ " + f"{cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def report(db, live):
+    """Resumo do dia (fuso de São Paulo) para mandar ao dono."""
+    now = datetime.now(BRT)
+    start = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
+    paid = db.execute("SELECT count(*), coalesce(sum(total),0) FROM shop_orders WHERE livemode=? AND paid_at>=?", (live, start)).fetchone()
+    waiting = db.execute("SELECT count(*) FROM shop_orders WHERE livemode=? AND status IN ('paid','preparing')", (live,)).fetchone()[0]
+    stock = db.execute("SELECT name, stock FROM shop_products WHERE active=1 ORDER BY sort,id LIMIT 3").fetchall()
+    users = db.execute("SELECT count(*) FROM users WHERE date(created_at, '-3 hours')=?", (now.strftime("%Y-%m-%d"),)).fetchone()[0]
+    reviews = db.execute("SELECT count(*) FROM shop_reviews WHERE status='pending'").fetchone()[0]
+    lines = [f"📊 Bíblia de Bolso · {now.strftime('%d/%m %H:%M')}",
+             f"Pedidos pagos hoje: {paid[0]} ({_money(paid[1])})",
+             f"Aguardando envio: {waiting}",
+             f"Novas contas hoje: {users}"]
+    lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
+    if reviews:
+        lines.append(f"Avaliações para aprovar: {reviews}")
+    return "\n".join(lines)
+
+
+def order_paid_text(order, low_stock_lines=()):
+    place = f"{order['city']}/{order['uf']}" if order["city"] else "retirada"
+    text = f"💰 Pedido #{order['number']} pago · {_money(order['total'])} · {place}"
+    return text + "".join("\n⚠️ " + line for line in low_stock_lines)

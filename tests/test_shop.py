@@ -256,3 +256,74 @@ class ShopTest(TestCase):
         self.add(self.guest, 2)
         self.assertIn("1", self.guest.get("/loja/carrinho").get_data(as_text=True))
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(1,)])
+
+    ENV = {"WHATSAPP_TOKEN": "tok-secreto", "WHATSAPP_PHONE_ID": "1234567890", "WHATSAPP_TO": "5511999990000"}
+
+    def test_nothing_is_queued_or_sent_when_whatsapp_is_not_configured(self):
+        import notify
+        with patch.dict("os.environ", {k: "" for k in self.ENV}):
+            self.assertFalse(notify.configured())
+            self.add(self.guest, 1)
+            with self.app.app_context():
+                self.assertFalse(notify.queue(get_db(), "x", "y"))
+                self.assertEqual(notify.flush(get_db()), 0)
+            self.assertEqual(self.owner.get("/ademir/notificacoes").status_code, 200)
+            self.assertIn("Ainda não configurado", self.owner.get("/ademir/notificacoes").get_data(as_text=True))
+
+    def test_paid_order_is_queued_with_the_payment_and_flushed_to_the_cloud_api(self):
+        import notify, shop
+        class Reply:
+            status_code = 200
+            def json(self): return {}
+        with patch.dict("os.environ", self.ENV), patch("notify.requests.post", return_value=Reply()) as post:
+            with self.app.app_context():
+                db = get_db()
+                with db:
+                    db.execute("""INSERT INTO shop_orders(id,number,email,name,items,subtotal,total,status,created,city,uf,livemode)
+                                  VALUES('o1',101,'a@b.c','Ana','[{"slug":"biblia-nfc","name":"Bíblia NFC","qty":1,"unit":2990,"pack":1}]',2990,2990,'pending',1,'São Paulo','SP',0)""")
+                    shop.mark_paid(db, "o1", 5)
+                rows = db.execute("SELECT kind,text,sent_at FROM notify_outbox").fetchall()
+                self.assertEqual([r["kind"] for r in rows], ["pedido_pago"])
+                self.assertIn("#101", rows[0]["text"])
+                self.assertIn("R$ 29,90", rows[0]["text"])
+                self.assertEqual(notify.flush(db), 1)
+                self.assertIsNotNone(db.execute("SELECT sent_at FROM notify_outbox").fetchone()[0])
+                self.assertEqual(notify.flush(db), 0)                      # cada aviso sai uma vez só
+        url = post.call_args.args[0]
+        self.assertTrue(url.endswith("/1234567890/messages"))
+        self.assertEqual(post.call_args.kwargs["json"]["to"], "5511999990000")
+        self.assertEqual(post.call_args.kwargs["json"]["type"], "text")
+        self.assertEqual(post.call_args.kwargs["headers"]["Authorization"], "Bearer tok-secreto")
+
+    def test_failure_keeps_the_message_and_never_leaks_the_token(self):
+        import notify
+        class Bad:
+            status_code = 401
+            def json(self): return {"error": {"message": "Invalid OAuth access token"}}
+        with patch.dict("os.environ", self.ENV), patch("notify.requests.post", return_value=Bad()):
+            with self.app.app_context():
+                db = get_db()
+                with db:
+                    notify.queue(db, "teste", "oi")
+                self.assertEqual(notify.flush(db), 0)
+                row = db.execute("SELECT sent_at,tries,last_error FROM notify_outbox").fetchone()
+                self.assertEqual((row["sent_at"], row["tries"]), (None, 1))
+                self.assertNotIn("tok-secreto", row["last_error"])
+            page = self.owner.get("/ademir/notificacoes").get_data(as_text=True)
+            self.assertNotIn("tok-secreto", page)
+            self.assertIn("na fila", page)
+
+    def test_admin_test_report_and_template_mode(self):
+        import notify
+        class Ok:
+            status_code = 200
+            def json(self): return {}
+        env = {**self.ENV, "WHATSAPP_TEMPLATE": "aviso_site"}
+        with patch.dict("os.environ", env), patch("notify.requests.post", return_value=Ok()) as post:
+            self.assertIn(self.post(self.owner, "/ademir/notificacoes", action="relatorio").status_code, (302, 303))
+        body = post.call_args.kwargs["json"]
+        self.assertEqual(body["type"], "template")
+        self.assertEqual(body["template"]["name"], "aviso_site")
+        self.assertIn("Pedidos pagos hoje", body["template"]["components"][0]["parameters"][0]["text"])
+        self.assertNotEqual(self.post(self.guest, "/ademir/notificacoes", action="teste").status_code, 200)   # só o dono entra
+        self.assertNotEqual(self.guest.get("/ademir/notificacoes").status_code, 200)

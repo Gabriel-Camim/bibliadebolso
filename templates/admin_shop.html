@@ -8,6 +8,7 @@
   <p>Ambiente: <strong>{{ 'produção' if live else 'teste' }}</strong>. Receita confirmada: <strong>{{ money(revenue) }}</strong>.</p></div>
   <div class="btn-row"><a class="button secondary" href="{{ url_for('shop.admin_config') }}">Frete e regras</a>
     <a class="button secondary" href="{{ url_for('shop.admin_reviews') }}">Avaliações{% if pending_reviews %} ({{ pending_reviews }}){% endif %}</a>
+    <a class="button secondary" href="{{ url_for('shop.admin_notify') }}">Avisos no WhatsApp</a>
     <a class="button secondary" href="{{ url_for('shop.admin_nfc_csv') }}">Códigos NFC (CSV)</a>
     <a class="button secondary" href="{{ url_for('shop.admin_orders_csv') }}">Pedidos (CSV)</a>
     <form method="post" action="{{ url_for('shop.admin_run_tasks') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">Enviar e-mails pendentes</button></form></div></div>
