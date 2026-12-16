@@ -83,6 +83,7 @@
   <script defer src="{{ url_for('static',filename='core.js') }}"></script>
 </head>
 <body data-view="{{ request.endpoint }}">
+  {% if config.HOMOLOGACAO %}<div class="homologacao" role="note" style="position:sticky;top:0;z-index:1000;padding:.35rem 1rem;text-align:center;font:600 .85rem/1.3 system-ui,sans-serif;background:#ffd54a;color:#3a2a00">Homologação · versão de ensaio, os dados podem sumir e nenhum pagamento é real</div>{% endif %}
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <div class="nav-shell">

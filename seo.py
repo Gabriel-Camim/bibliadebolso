@@ -14,6 +14,8 @@ def _origin():
 
 @bp.get("/robots.txt")
 def robots():
+    if current_app.config.get("HOMOLOGACAO"):
+        return Response("User-agent: *\nDisallow: /\n", mimetype="text/plain")
     lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /api/",
              "Disallow: /loja/pedido", "Disallow: /loja/carrinho", "Disallow: /loja/finalizar", "Disallow: /n/", "Disallow: /p/", "Disallow: /presente/acompanhar/",
              f"Sitemap: {_origin()}/sitemap.xml"]

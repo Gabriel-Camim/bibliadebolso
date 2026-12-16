@@ -1485,7 +1485,7 @@ def on_adjustment(db, order_id, obj, kind, stamp, refunded=0):
 
 def _send_mail(to, subject, text):
     key, sender = os.environ.get("RESEND_API_KEY"), os.environ.get("PASSWORD_EMAIL_FROM")
-    if not key or not sender:
+    if not key or not sender or os.environ.get("HOMOLOGACAO") == "1":     # homologação não manda e-mail
         return False
     try:
         response = requests.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},

@@ -164,7 +164,7 @@ def _mail_settings():
     origin = current_app.config["PUBLIC_BASE_URL"].rstrip("/")
     parsed = urlsplit(origin)
     local_http = parsed.scheme == "http" and parsed.hostname in {"localhost", "127.0.0.1", "::1"}
-    if (not key or not sender or not parsed.hostname or parsed.username or parsed.password
+    if (not key or not sender or current_app.config.get("HOMOLOGACAO") or not parsed.hostname or parsed.username or parsed.password
             or parsed.path or parsed.query or parsed.fragment or not (parsed.scheme == "https" or local_http)):
         return None
     return key, sender, origin + url_for("password_auth.reset")
