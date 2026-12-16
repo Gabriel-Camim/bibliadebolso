@@ -127,6 +127,7 @@
     try {
       const finished = () => { stopAudio(); if (mode) startListening(); };
       audio = new Audio("/api/voz/fluxo?chat=" + Number(chatId));
+      if (window.BibliaVoice) window.BibliaVoice(audio, stopAudio);
       audio.onended = finished;
       try { await audio.play(); }
       catch {
@@ -137,6 +138,7 @@
         if (!speaking) return;
         audioUrl = URL.createObjectURL(blob);
         audio = new Audio(audioUrl);
+        if (window.BibliaVoice) window.BibliaVoice(audio, stopAudio);
         audio.onended = finished;
         await audio.play();
       }

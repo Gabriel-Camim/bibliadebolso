@@ -22,6 +22,94 @@ function showToast(message, error = false) {
   region.replaceChildren(note);
   setTimeout(() => note.remove(), 3600);
 }
+// Voz gravada de um versículo: o trecho dele dentro do mp3 do capítulo narrado.
+// verseNarration(id) começa a buscar já ao mostrar o versículo; no toque em Ouvir o trecho
+// costuma estar pronto e o som sai dentro do próprio toque (o iPhone exige isso).
+// entry.clip é {src, start, end}, ou null quando o capítulo ainda não tem narração.
+const narrationClips = new Map();
+window.verseNarration = verseId => {
+  const id = Number(verseId);
+  if (!narrationClips.has(id)) {
+    const entry = {done: false, clip: null};
+    entry.promise = (async () => {
+      try {
+        const info = await fetch("/biblia/narracao/versiculo/" + id).then(r => r.ok ? r.json() : null);
+        if (!info) return null;
+        const times = await fetch(info.timings).then(r => r.ok ? r.json() : null);
+        const marks = times && times.v;
+        if (!marks) return null;
+        const i = marks.findIndex(m => m[0] === info.verse);
+        if (i < 0) return null;
+        const start = marks[i][1], end = i + 1 < marks.length ? marks[i + 1][1] : times.d;
+        return end > start ? {src: info.audio, start, end} : null;
+      } catch { return null; }
+    })().then(clip => { entry.done = true; entry.clip = clip; return clip; });
+    narrationClips.set(id, entry);
+  }
+  return narrationClips.get(id);
+};
+// Um <audio> que toca só o trecho do versículo e para no fim dele. onEnd roda uma vez.
+window.verseClipAudio = (clip, onEnd) => {
+  const audio = new Audio(clip.src + "#t=" + clip.start.toFixed(2) + "," + clip.end.toFixed(2));
+  let done = false;
+  const finish = () => { if (done) return; done = true; audio.pause(); if (onEnd) onEnd(); };
+  audio.addEventListener("loadedmetadata", () => { if (Math.abs(audio.currentTime - clip.start) > .3) audio.currentTime = clip.start; }, {once: true});
+  audio.addEventListener("timeupdate", () => { if (audio.currentTime >= clip.end - .05) finish(); });
+  audio.addEventListener("pause", () => { if (audio.currentTime >= clip.end - .3) finish(); });
+  audio.addEventListener("ended", finish);
+  return window.BibliaVoice(audio, onEnd);
+};
+
+// Controle único das vozes (narração, Ouvir, respostas lidas). Cada player se registra aqui.
+// A música segue tocando e os sons de botão tocam por cima dela (sound.js); a voz só abaixa a música
+// enquanto fala. Uma voz nova encerra a anterior, e esconder a aba pausa as vozes, a não ser que a
+// pessoa tenha ligado "Continuar com a tela apagada" em Sons e música.
+(() => {
+  // <audio> → função que devolve o botão dele ao estado parado. Players de um uso só (com essa função)
+  // saem daqui quando terminam ou são descartados; o da narração (sem função) é reaproveitado e fica.
+  const voices = new Map();
+  let speaking = 0;
+  const tell = () => window.dispatchEvent(new CustomEvent("biblia:voice", {detail: speaking}));
+  const halt = el => {
+    if (el.paused) return;
+    el.pause();
+    const stop = voices.get(el);
+    if (stop) stop();
+  };
+  const hush = except => {
+    for (const el of voices.keys()) if (el !== except) halt(el);
+    if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  };
+  const keepPlaying = () => {
+    try {
+      const store = root.dataset.cookies === "preferences" ? localStorage : sessionStorage;
+      return !!JSON.parse(store.getItem("biblia.som.v1") || "{}").background;
+    } catch { return false; }
+  };
+  const register = (el, stop) => {
+    if (!el || voices.has(el)) return el;
+    voices.set(el, stop || null);
+    let on = false;
+    el.addEventListener("play", () => {
+      // Pedido que terminou de carregar com a aba já escondida: não começa a falar no fundo.
+      if (document.visibilityState === "hidden" && !keepPlaying()) { halt(el); return; }
+      if (!on) { on = true; speaking++; }
+      hush(el); tell();
+    });
+    const down = () => { if (on) { on = false; speaking = Math.max(0, speaking - 1); tell(); } };
+    for (const type of ["pause", "ended", "emptied", "error"]) el.addEventListener(type, down);
+    if (stop) for (const type of ["ended", "emptied", "error"]) el.addEventListener(type, () => voices.delete(el));
+    return el;
+  };
+  register.hush = () => hush(null);    // antes de usar a voz do aparelho, que não passa por um <audio>
+  register.keepPlaying = keepPlaying;
+  Object.defineProperty(register, "speaking", {get: () => speaking});
+  Object.defineProperty(register, "players", {get: () => voices.size});
+  window.BibliaVoice = register;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && !keepPlaying()) hush(null);
+  });
+})();
 window.addEventListener("site:toast", event => {
   if (event.detail?.message) showToast(event.detail.message, Boolean(event.detail.error));
 });

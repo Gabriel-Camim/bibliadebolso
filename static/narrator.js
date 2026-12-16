@@ -8,6 +8,7 @@
   const toggle = reader.querySelector("[data-narrate-toggle]");
   if (!bar || !toggle) return;
   const audio = bar.querySelector("audio");
+  if (window.BibliaVoice) window.BibliaVoice(audio);      // entra no controle único: abaixa a música e cala outras vozes
   const ctl = name => bar.querySelector('[data-nr="' + name + '"]');
   const playBtn = ctl("play"), seek = ctl("seek"), speedBtn = ctl("speed");
   const titleEl = bar.querySelector("[data-nr-title]"), timeEl = bar.querySelector("[data-nr-time]");
@@ -50,8 +51,12 @@
 
   function paint() {
     const playing = !audio.paused && !audio.ended;
+    // Pausada no meio (pela pessoa ou porque a aba foi para trás): o botão oferece continuar de onde parou.
+    const resumable = !playing && started && audio.currentTime > 0 && !audio.ended;
     playBtn.textContent = playing ? "⏸" : "▶";
-    playBtn.setAttribute("aria-label", playing ? "Pausar" : "Ouvir");
+    playBtn.setAttribute("aria-label", playing ? "Pausar" : resumable ? "Continuar" : "Ouvir");
+    const word = toggle.lastChild;
+    if (word && word.nodeType === 3) word.textContent = resumable && same(now, here()) ? " Continuar" : " Ouvir";
     toggle.classList.toggle("on", !bar.hidden && playing);
   }
 

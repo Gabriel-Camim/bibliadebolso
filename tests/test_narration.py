@@ -165,6 +165,38 @@ class NarrationRoutesTest(TestCase):
         self.assertEqual(self.client.get("/biblia/audio/XXX/001.mp3").status_code, 404)
         self.assertEqual(self.client.get("/biblia/audio/JHN/001.txt").status_code, 404)
 
+    def test_verse_listen_finds_its_clip_in_the_chapter_narration(self):
+        from journey import verse_by_reference
+        with self.app.app_context():
+            john = verse_by_reference("JHN", 1, 1)["id"]
+            genesis = verse_by_reference("GEN", 1, 1)["id"]
+        clip = self.client.get(f"/biblia/narracao/versiculo/{john}")
+        self.assertEqual(clip.get_json(), {"audio": "/biblia/audio/JHN/001.mp3", "timings": "/biblia/audio/JHN/001.json", "verse": 1})
+        self.assertEqual(self.client.get(clip.get_json()["timings"]).status_code, 200)
+        # Capítulo ainda sem narração: 404, e o botão Ouvir segue com a voz gerada.
+        self.assertEqual(self.client.get(f"/biblia/narracao/versiculo/{genesis}").status_code, 404)
+        self.assertEqual(self.client.get("/biblia/narracao/versiculo/999999999").status_code, 404)
+        self.app.config["BIBLE_AUDIO_DIR"] = str(Path(self.folder) / "vazio")
+        self.assertEqual(self.client.get(f"/biblia/narracao/versiculo/{john}").status_code, 404)
+
+    def test_verse_clip_points_to_the_remote_narration(self):
+        from journey import verse_by_reference
+        self.app.config["BIBLE_AUDIO_BASE_URL"] = "https://audio.exemplo.invalid/"
+        with self.app.app_context():
+            genesis = verse_by_reference("GEN", 1, 3)["id"]
+        self.assertEqual(self.client.get(f"/biblia/narracao/versiculo/{genesis}").get_json(),
+                         {"audio": "https://audio.exemplo.invalid/GEN/001.mp3",
+                          "timings": "https://audio.exemplo.invalid/GEN/001.json", "verse": 3})
+
+    def test_verse_buttons_ask_for_the_recorded_voice(self):
+        from journey import verse_by_reference
+        with self.app.app_context():
+            john = verse_by_reference("JHN", 1, 1)["id"]
+        self.assertIn('data-speak-verse="', self.client.get("/hoje").get_data(as_text=True))
+        core = (Path(__file__).resolve().parent.parent / "static" / "core.js").read_text(encoding="utf-8")
+        self.assertIn("window.verseNarration", core)
+        self.assertIn("/biblia/narracao/versiculo/", core)
+
     def test_fragment_carries_leaf_ranges(self):
         html = self.client.get("/biblia/JHN/1", headers={"X-Bible-Chapter": "JHN/1"}).get_data(as_text=True)
         self.assertIn("data-chapter-leaves=", html)

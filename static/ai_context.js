@@ -105,6 +105,7 @@
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "pt-BR"; utterance.rate = 0.95;
       utterance.onend = utterance.onerror = stopVoice;
+      if (window.BibliaVoice) window.BibliaVoice.hush();
       speechSynthesis.speak(utterance);
       return true;
     }
@@ -118,6 +119,7 @@
       try {
         // Em fluxo: o som começa quando chegam os primeiros bytes.
         audio = new Audio("/api/voz/fluxo?verse=" + Number(id));
+        if (window.BibliaVoice) window.BibliaVoice(audio, stopVoice);
         audio.onended = stopVoice;
         try { await audio.play(); }
         catch {
@@ -130,6 +132,7 @@
           if (!speaking) return;
           audioUrl = URL.createObjectURL(blob);
           audio = new Audio(audioUrl);
+          if (window.BibliaVoice) window.BibliaVoice(audio, stopVoice);
           audio.onended = stopVoice;
           await audio.play();
         }

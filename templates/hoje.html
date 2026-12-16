@@ -25,7 +25,7 @@
           <a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Criar conta para contar minha sequência</a>
           <a class="button secondary" href="{{ url_for('accounts.login', next=url_for('journey.hoje')) }}">Já tenho conta</a>
         {% endif %}
-        <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
+        <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-verse="{{ verse.id }}" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
         {% if g.user %}
         <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">

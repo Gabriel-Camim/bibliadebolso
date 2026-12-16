@@ -129,6 +129,25 @@ def page_map():
     return response
 
 
+@bp.get("/narracao/versiculo/<int:verse_id>")
+def narration_clip(verse_id):
+    """Onde está a voz gravada de um versículo: o mp3 do capítulo e os tempos para tocar só o trecho dele.
+
+    404 quando o capítulo ainda não foi narrado; aí o botão Ouvir usa a voz gerada como antes."""
+    verse = corpus.verse_by_id(verse_id)
+    base = bible_narration.base_url()
+    if verse is None or not base:
+        abort(404)
+    stem = f"{verse['book_code']}/{verse['chapter']:03d}"
+    if base == "/biblia/audio":
+        folder = bible_narration.audio_dir()
+        if not ((folder / f"{stem}.mp3").is_file() and (folder / f"{stem}.json").is_file()):
+            abort(404)
+    resp = jsonify(audio=f"{base}/{stem}.mp3", timings=f"{base}/{stem}.json", verse=verse["start_verse"])
+    resp.headers["Cache-Control"] = "public, max-age=300"
+    return resp
+
+
 @bp.get("/audio/index.json")
 def narration_index():
     """Quais capítulos já têm narração (lido do disco quando o áudio é servido por aqui)."""
