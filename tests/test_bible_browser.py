@@ -59,6 +59,24 @@ class BibleBrowserFlow(TestCase):
                                "DATABASE": Path(folder) / "leitor.db"})
         self.client = self.app.test_client()
 
+    def test_focus_mode_button_and_rules_hide_the_page_chrome_but_keep_the_narrator(self):
+        page = self.client.get("/biblia/JHN/3").get_data(as_text=True)
+        self.assertIn('data-focus-toggle aria-pressed="false"', page)
+        static = Path(__file__).resolve().parents[1] / "static"
+        css = (static / "bible_browser.css").read_text(encoding="utf-8")
+        hidden = css.split("html.reading-focus :is(", 1)[1].split(")", 1)[0]
+        for part in (".masthead", ".tabbar", ".cart-fab", ".bible-index", ".site-foot"):
+            self.assertIn(part, hidden)
+        self.assertNotIn("narrator", hidden)                          # quem estava ouvindo continua ouvindo
+        self.assertIn("html.reading-focus .scripture-verses", css)    # letra maior
+        js = (static / "bible_browser.js").read_text(encoding="utf-8")
+        self.assertIn('event.key === "Escape"', js)
+        self.assertIn("setFocus(false)", js)
+        self.assertIn("requestFullscreen", js)
+        # abrir as marcações (que moram no índice escondido pelo foco) sai do foco antes
+        notes = js.split('"bible:show-notes"', 1)[1].split("\n", 1)[0]
+        self.assertIn("setFocus(false)", notes)
+
     def test_selection_and_draw_link_reach_the_same_chapter_and_study(self):
         # O sorteio fornece um ID e os seletores usam livro, capítulo e verso.
         # Os dois caminhos precisam destacar a mesma linha da mesma edição.
@@ -233,3 +251,4 @@ class PageScrubber(TestCase):
             page = client.get("/biblia/GEN/3").get_data(as_text=True)
             self.assertIn("data-page-scrub", page)
             self.assertIn(f'max="{len(leaves)}"', page)
+

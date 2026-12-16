@@ -172,9 +172,14 @@ class ShopTest(TestCase):
         self.assertIn('name="qty_biblia-nfc" value="6"', cart)
         self.assertIn("cart-fab", self.guest.get("/loja").get_data(as_text=True))       # botão fixo do carrinho
         self.assertNotIn("cart-fab", cart)                                              # e some na própria página do carrinho
+        home = self.guest.get("/").get_data(as_text=True)
+        self.assertIn('class="theme-toggle cart-launch"', home)                        # fora da loja, a sacola fica no cabeçalho
+        self.assertIn('<span class="cart-badge">6</span>', home)
+        self.assertNotIn("cart-fab", home)                                              # sem botão flutuante por cima do versículo
         removed = self.post(self.guest, "/loja/carrinho/atualizar", remove="biblia-nfc")
         self.assertIn(removed.status_code, (302, 303))
         self.assertNotIn('name="qty_biblia-nfc"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+        self.assertNotIn("cart-launch", self.guest.get("/").get_data(as_text=True))     # carrinho vazio: nada no cabeçalho
 
     def test_admin_menu_has_a_shop_tab_and_keeps_the_menu_everywhere(self):
         for path in ("/ademir/cupons", "/ademir/afiliados", "/ademir/loja/configuracao", "/ademir/loja/avaliacoes"):
@@ -510,3 +515,122 @@ class ShopTest(TestCase):
             with self.app.test_request_context():
                 self.assertEqual(shop.remind_abandoned(), 0)
         mail.assert_not_called()
+
+    # ── Reserva de estoque e cupom no "Pagar agora" e no pagamento atrasado ──
+    def make_coupon(self, code="UMAVEZ", max_uses=1):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("""INSERT INTO coupons(code,percent_off,duration,max_uses,created_day,scope)
+                              VALUES(?,10,'once',?,'2026-12-01','loja')""", (code, max_uses))
+        return code
+
+    def age_orders(self, seconds=3600):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET created=created-?", (seconds,))
+
+    def test_pay_again_after_the_hold_expired_checks_stock_first(self):
+        self.add(self.guest, 2)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.age_orders()                                  # a reserva de 35 minutos venceu
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_products SET stock=1")
+        self.stripe_calls.clear()
+        reply = self.post(self.guest, f"/loja/pedido/{order_id}/pagar")
+        self.assertTrue(reply.headers["Location"].endswith(f"/loja/pedido/{order_id}"))
+        self.assertNotIn("checkout/sessions", [path for path, _ in self.stripe_calls])
+        page = self.guest.get(f"/loja/pedido/{order_id}").get_data(as_text=True)
+        self.assertIn("Não deu para pagar este pedido agora", page)
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_products SET stock=25")
+        reply = self.post(self.guest, f"/loja/pedido/{order_id}/pagar")
+        self.assertEqual(reply.headers["Location"], "https://checkout.stripe.test/cs_test_1")
+        self.assertIsNotNone(self.query("SELECT reserved_at FROM shop_orders")[0][0])   # a reserva foi renovada
+
+    def test_late_payment_without_stock_warns_the_owner(self):
+        self.add(self.guest, 2)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_products SET stock=1")
+        obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
+        self.assertEqual(self.webhook("evt_tarde", "checkout.session.completed", obj), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])     # o dinheiro entrou: o pedido vale
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(0,)])
+        self.assertIn("Estoque insuficiente", self.query("SELECT internal_note FROM shop_orders")[0][0])
+
+    def test_single_use_coupon_cannot_be_held_twice_by_the_same_email(self):
+        code = self.make_coupon()
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        self.checkout(self.guest)
+        with self.app.app_context():                        # pedido antigo de PIX manual: segura o cupom e não é cancelado sozinho
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET status='awaiting_pix', method='pix'")
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        page = self.checkout(self.guest).get_data(as_text=True)
+        self.assertIn("reservado num pedido em aberto com este e-mail", page)
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(1,)])
+
+    def test_redoing_the_order_with_a_single_use_coupon_releases_the_old_one(self):
+        code = self.make_coupon()
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        self.checkout(self.guest)
+        first = self.query("SELECT id FROM shop_orders")[0][0]
+        self.stripe_calls.clear()
+        self.checkout(self.guest)                           # voltou do pagamento e finalizou de novo
+        rows = dict(self.query("SELECT id,status FROM shop_orders"))
+        self.assertEqual(rows.pop(first), "cancelled")
+        self.assertEqual(list(rows.values()), ["pending"])
+        self.assertIn("checkout/sessions/cs_test_1/expire", [path for path, _ in self.stripe_calls])
+        # A sessão antiga ainda foi paga: o pedido volta a valer, mas o dono fica sabendo do cupom usado a mais.
+        new = next(iter(rows))
+        for event, order_id in (("evt_a", first), ("evt_b", new)):
+            obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
+            self.assertEqual(self.webhook(event, "checkout.session.completed", obj), 204)
+        notes = [note for (note,) in self.query("SELECT internal_note FROM shop_orders ORDER BY created")]
+        self.assertTrue(any("usado além do limite" in note for note in notes))
+
+    def test_another_browser_with_the_same_email_cannot_cancel_a_pending_order(self):
+        code = self.make_coupon()
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        self.checkout(self.guest)
+        first = self.query("SELECT id FROM shop_orders")[0][0]
+        stranger = self.app.test_client()            # outra pessoa que só sabe o e-mail e o cupom
+        self.add(stranger, 1)
+        self.post(stranger, "/loja/carrinho/cupom", code=code)
+        self.stripe_calls.clear()
+        page = self.checkout(stranger).get_data(as_text=True)
+        self.assertEqual(self.query("SELECT id,status FROM shop_orders"), [(first, "pending")])
+        self.assertNotIn("checkout/sessions/cs_test_1/expire", [path for path, _ in self.stripe_calls])
+        self.assertIn("reservado num pedido em aberto", page)
+
+    def test_limited_coupon_is_once_per_email(self):
+        code = self.make_coupon(max_uses=5)
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
+        self.webhook("evt_c", "checkout.session.completed", obj)
+        other = self.app.test_client()
+        self.add(other, 1)
+        self.post(other, "/loja/carrinho/cupom", code=code)
+        page = self.checkout(other).get_data(as_text=True)    # outro aparelho, mesmo e-mail
+        self.assertIn("vale uma vez por pessoa", page)
+        self.add(other, 1)
+        self.checkout(other, email="outra@example.invalid")
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders WHERE lower(email)='outra@example.invalid'"), [(1,)])

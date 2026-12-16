@@ -89,10 +89,37 @@
 
   // A navegação por setas também funciona para quem lê com teclado. Quando
   // um seletor, menu ou formulário tem o foco, as setas mantêm sua função.
+  // Modo foco: esconde cabeçalho, abas, carrinho, índice e rodapé e aumenta a letra; o narrador continua.
+  // Onde o navegador deixa, também entra em tela cheia (o mesmo jeito da sala de oração). Esc sai.
+  const root = document.documentElement;
+  const focusButton = reader.querySelector("[data-focus-toggle]");
+  const focusKey = "biblia.foco.v1";
+  function setFocus(on) {
+    root.classList.toggle("reading-focus", on);
+    focusButton.setAttribute("aria-pressed", String(on));
+    focusButton.querySelector("[data-focus-label]").textContent = on ? "Sair do foco" : "Foco";
+    try { on ? sessionStorage.setItem(focusKey, "1") : sessionStorage.removeItem(focusKey); } catch (error) { /* aba privada */ }
+    if (on && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else if (!on && document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+  if (focusButton) {
+    focusButton.hidden = false;
+    focusButton.addEventListener("click", () => setFocus(!root.classList.contains("reading-focus")));
+    // Esc dentro da tela cheia só sai dela: o foco sai junto, para a pessoa não ficar presa sem o menu.
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("reading-focus")) setFocus(false); });
+    // Marcações abrem o índice, que o foco esconde: sai do foco antes, para não ficar só o fundo escuro na tela.
+    document.addEventListener("bible:show-notes", () => { if (root.classList.contains("reading-focus")) setFocus(false); });
+    try { if (sessionStorage.getItem(focusKey)) { root.classList.add("reading-focus"); focusButton.setAttribute("aria-pressed", "true"); focusButton.querySelector("[data-focus-label]").textContent = "Sair do foco"; } } catch (error) { /* aba privada */ }
+  }
+
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       const open = reader.querySelector(".scripture-tools details[open]");
-      if (open) { open.open = false; open.querySelector("summary").focus(); }
+      if (open) { open.open = false; open.querySelector("summary").focus(); return; }
+      if (focusButton && root.classList.contains("reading-focus") && !document.querySelector("dialog[open]")) { setFocus(false); focusButton.focus(); }
       return;
     }
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||

@@ -153,6 +153,7 @@ ORDER_COLUMNS = {
     "reference": "TEXT NOT NULL DEFAULT ''", "buyer_notes": "TEXT NOT NULL DEFAULT ''",   # ponto de referência e observações do cliente
     "expired_at": "INTEGER",   # a sessão da Stripe expirou sem pagamento (diferente de um cancelamento feito no painel)
     "refunds_seen": "TEXT NOT NULL DEFAULT ''",   # ids dos reembolsos parciais já avisados, separados por espaço
+    "reserved_at": "INTEGER",  # quando o "Pagar agora" renovou a reserva de estoque e cupom (vazio = vale a data do pedido)
     # Prazo escolhido no checkout, em dias úteis: preparo (postagem + produção) e trânsito da opção de frete.
     # 0/0/0 em pedidos antigos: a previsão cai na tabela por estado.
     "eta_prep": "INTEGER NOT NULL DEFAULT 0", "eta_min": "INTEGER NOT NULL DEFAULT 0", "eta_max": "INTEGER NOT NULL DEFAULT 0",
@@ -999,7 +1000,8 @@ def checkout():
     eta = _eta_parts(priced) if delivery == "envio" else (0, 0, 0)
     db.execute("BEGIN IMMEDIATE")
     try:
-        short = _unavailable(db, lines, coupon, email)             # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
+        superseded = _release_own_coupon_holds(db, email, coupon, user)
+        short = _unavailable(db, lines, coupon, email, order_id)   # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
         if short:
             db.rollback()
             return _checkout_again(db, user, coupon, method, delivery, uf, option, form,
@@ -1031,6 +1033,8 @@ def checkout():
     except Exception:
         db.rollback()
         raise
+    _remember_own_order(order_id)
+    _expire_sessions(superseded)
     if method == "pix":
         return redirect(url_for("shop.order", order_id=order_id), code=303)
     return _start_stripe(order_id)
@@ -1040,29 +1044,36 @@ RESERVE_SECONDS = 35 * 60          # a sessão da Stripe expira em 31 min; pedid
 PIX_RESERVE_SECONDS = 48 * 3600
 
 
-def _reserved_orders(db, except_email=""):
-    """Pedidos ainda não pagos que seguram estoque e cupom: (linhas, cupom)."""
+def _reserved_orders(db, except_order=""):
+    """Pedidos ainda não pagos que seguram estoque e cupom: (e-mail, linhas, cupom)."""
     now = _now()
-    rows = db.execute("""SELECT items, coupon FROM shop_orders WHERE ((status='pending' AND created>?)
-                         OR (status='awaiting_pix' AND created>?)) AND lower(email)<>lower(?)""",
-                      (now - RESERVE_SECONDS, now - PIX_RESERVE_SECONDS, except_email)).fetchall()
-    return [(json.loads(r["items"]), r["coupon"]) for r in rows]
+    rows = db.execute("""SELECT email, items, coupon FROM shop_orders WHERE ((status='pending' AND coalesce(reserved_at,created)>?)
+                         OR (status='awaiting_pix' AND coalesce(reserved_at,created)>?)) AND id<>?""",
+                      (now - RESERVE_SECONDS, now - PIX_RESERVE_SECONDS, except_order)).fetchall()
+    return [(r["email"].lower(), json.loads(r["items"]), r["coupon"]) for r in rows]
 
 
-def _unavailable(db, lines, coupon, email=""):
-    """Mensagens se o estoque (menos o que outros pedidos em aberto seguram) ou o cupom não cobrem este pedido."""
+def _unavailable(db, lines, coupon, email="", order_id=""):
+    """Mensagens se o estoque (menos o que outros pedidos em aberto seguram) ou o cupom não cobrem este pedido.
+
+    O estoque ignora os outros pedidos em aberto do mesmo e-mail: quem refaz o próprio pedido não disputa com ele mesmo.
+    O cupom com limite de usos conta todos, o mesmo e-mail inclusive, e só vale uma vez por e-mail."""
+    email = (email or "").lower()
     held = {}
-    coupon_held = 0
-    for items, code in _reserved_orders(db, email):       # quem refaz o próprio pedido não disputa com ele mesmo
+    coupon_held = coupon_held_here = 0
+    for owner, items, code in _reserved_orders(db, order_id):
         if coupon and code == coupon["code"]:
             coupon_held += 1
+            coupon_held_here += owner == email
+        if owner == email:
+            continue
         for line in items:
             base = line.get("base") or line["slug"]
             held[base] = held.get(base, 0) + line["qty"] * max(1, line.get("pack", 1))
     need = {}
     names = {}
     for line in lines:
-        base = line["base"]
+        base = line.get("base") or line["slug"]
         need[base] = need.get(base, 0) + line["qty"] * max(1, line.get("pack", 1))
         names[base] = line["name"]
     messages = []
@@ -1072,9 +1083,56 @@ def _unavailable(db, lines, coupon, email=""):
         if units > free:
             messages.append(f"“{names[base]}” tem apenas {free} disponível agora (outros pedidos em andamento seguram o resto)."
                             if free else f"“{names[base]}” esgotou enquanto você finalizava.")
-    if coupon and "max_uses" in coupon.keys() and coupon["max_uses"] is not None and coupon["uses"] + coupon_held >= coupon["max_uses"]:
-        messages.append("Esse cupom acabou de ser usado por outro pedido.")
+    if coupon and _limited(coupon):
+        if email and db.execute("""SELECT 1 FROM shop_orders WHERE lower(email)=? AND coupon=? AND id<>?
+                                   AND status IN ('paid','preparing','shipped','delivered')""",
+                                (email, coupon["code"], order_id)).fetchone():
+            messages.append("Esse cupom vale uma vez por pessoa, e este e-mail já usou.")
+        elif coupon_held_here and coupon["uses"] + coupon_held >= coupon["max_uses"]:
+            messages.append("Esse cupom já está reservado num pedido em aberto com este e-mail. Pague esse pedido pelo link "
+                            "do e-mail de confirmação ou espere cerca de meia hora para a reserva acabar.")
+        elif coupon["uses"] + coupon_held >= coupon["max_uses"]:
+            messages.append("Esse cupom acabou de ser usado por outro pedido.")
     return messages
+
+
+def _limited(coupon):
+    return "max_uses" in coupon.keys() and coupon["max_uses"] is not None
+
+
+OWN_ORDERS_KEY = "shop_open_orders"     # pedidos criados nesta sessão do navegador (prova de que são de quem está aqui)
+
+
+def _remember_own_order(order_id):
+    session[OWN_ORDERS_KEY] = (session.get(OWN_ORDERS_KEY, []) + [order_id])[-5:]
+
+
+def _release_own_coupon_holds(db, email, coupon, user=None):
+    """Quem refez o próprio pedido com um cupom de uso limitado: os pedidos anteriores ainda não pagos deixam de segurar
+    o cupom. Só valem pedidos desta pessoa de verdade (da conta logada ou criados nesta sessão do navegador), porque o
+    e-mail digitado no checkout não prova nada. Devolve as sessões da Stripe a encerrar depois da transação."""
+    if not coupon or not _limited(coupon):
+        return []
+    mine = [i for i in session.get(OWN_ORDERS_KEY, []) if isinstance(i, str)][-5:]
+    marks = ",".join("?" * len(mine)) or "''"
+    rows = db.execute(f"""SELECT id, session_id FROM shop_orders WHERE lower(email)=lower(?) AND coupon=?
+                          AND status='pending' AND method='stripe' AND (id IN ({marks}) OR (user_id IS NOT NULL AND user_id=?))""",
+                      (email, coupon["code"], *mine, user["id"] if user else None)).fetchall()
+    for row in rows:
+        db.execute("UPDATE shop_orders SET status='cancelled', expired_at=? WHERE id=? AND status='pending'", (_now(), row["id"]))
+    return [row["session_id"] for row in rows if row["session_id"]]
+
+
+def _expire_sessions(session_ids):
+    """Fecha na Stripe as sessões de pedidos substituídos, para ninguém pagar duas vezes com o mesmo cupom."""
+    if not session_ids or not _stripe_ready():
+        return
+    from billing import StripeUnavailable, _stripe
+    for sid in session_ids:
+        try:
+            _stripe(f"checkout/sessions/{sid}/expire", {})
+        except StripeUnavailable:
+            pass     # se a sessão já expirou ou foi paga, mark_paid avisa o dono do cupom usado a mais
 
 
 # ───────────────────────── CEP e endereço salvo ─────────────────────────
@@ -1218,6 +1276,22 @@ def pay_again(order_id):
     order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
     if order is None or order["status"] != "pending" or order["method"] != "stripe":
         abort(404)
+    if (order["reserved_at"] or order["created"]) <= _now() - RESERVE_SECONDS:
+        # A reserva de estoque e cupom deste pedido já venceu: confere de novo antes de abrir outro pagamento.
+        import affiliates
+        coupon = affiliates.get_coupon(order["coupon"]) if order["coupon"] else None
+        db.execute("BEGIN IMMEDIATE")
+        try:
+            short = _unavailable(db, json.loads(order["items"]), coupon, order["email"], order_id)
+            if not short:
+                db.execute("UPDATE shop_orders SET reserved_at=? WHERE id=?", (_now(), order_id))
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        if short:
+            flash("Não deu para pagar este pedido agora. " + " ".join(short) + " Faça um novo pedido pela loja.")
+            return redirect(url_for("shop.order", order_id=order_id), code=303)
     return _start_stripe(order_id)
 
 
@@ -1396,15 +1470,28 @@ def mark_paid(db, order_id, stamp, revive=False):
         return False
     order_row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
     index = 0
+    alerts = []
     for line in json.loads(order_row["items"]):
         units = line["qty"] * max(1, line.get("pack", 1))
-        db.execute("UPDATE shop_products SET stock=max(stock-?,0) WHERE slug=?", (units, line.get("base") or line["slug"]))
+        base = line.get("base") or line["slug"]
+        product = db.execute("SELECT name, stock FROM shop_products WHERE slug=?", (base,)).fetchone()
+        if product is not None and product["stock"] < units:
+            # O pagamento chegou (às vezes depois de a reserva vencer) e não há estoque para tudo: o dono precisa saber.
+            alerts.append(f"Estoque insuficiente: {product['name']} tinha {product['stock']} e o pedido pede {units}")
+        db.execute("UPDATE shop_products SET stock=max(stock-?,0) WHERE slug=?", (units, base))
         if line.get("nfc"):
             for _ in range(units):
                 index += 1
                 db.execute("INSERT INTO shop_nfc(code,order_id,idx) VALUES(?,?,?)", (_code(), order_id, index))
     if order_row["coupon"]:
+        used = db.execute("SELECT uses, max_uses FROM coupons WHERE code=?", (order_row["coupon"],)).fetchone()
+        if used is not None and used["max_uses"] is not None and used["uses"] >= used["max_uses"]:
+            alerts.append(f"Cupom {order_row['coupon']} usado além do limite ({used['uses'] + 1} de {used['max_uses']})")
         db.execute("UPDATE coupons SET uses=uses+1 WHERE code=?", (order_row["coupon"],))
+    if alerts:
+        current_app.logger.warning("Pedido %s pago com alerta: %s", order_id, "; ".join(alerts))
+        note = "; ".join(alerts)
+        db.execute("UPDATE shop_orders SET internal_note=trim(internal_note || ' ' || ?) WHERE id=?", (note[:400], order_id))
     try:
         import affiliates
         affiliates.on_shop_paid(db, order_row, stamp)
@@ -1413,7 +1500,7 @@ def mark_paid(db, order_id, stamp, revive=False):
     try:
         import notify          # o aviso entra na fila na mesma transação do pagamento; quem envia é notify.flush()
         floor = setting_int("low_stock")
-        low = [f"Estoque baixo: {r['name']} ({r['stock']})" for r in db.execute(
+        low = alerts + [f"Estoque baixo: {r['name']} ({r['stock']})" for r in db.execute(
             "SELECT name,stock FROM shop_products WHERE active=1 AND stock<=?", (floor,))]
         notify.queue(db, "pedido_pago", notify.order_paid_text(order_row, low))
     except Exception:

@@ -374,3 +374,16 @@
 .nr-time { font-size: .72rem; opacity: .75; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .scripture-verses li.narrating { background: linear-gradient(90deg, rgba(212,168,67,.30), rgba(212,168,67,.08)); border-radius: .35rem; box-shadow: -.4rem 0 0 rgba(212,168,67,.30), .4rem 0 0 rgba(212,168,67,.08); transition: background .35s; }
 @media (max-width: 600px) { .narrator { gap: .2rem; padding: .35rem .4rem; } .nr-btn { min-width: 2rem; height: 2rem; } .nr-time { display: none; } }
+
+/* Modo foco: só o livro, com letra maior. O narrador e o botão de sair continuam à vista. */
+.focus-open { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .45rem .8rem; border: 1px solid #c9c0ab; border-radius: 7px; color: #403c30; background: #fbf8ef; font: 600 .82rem var(--sans, inherit); cursor: pointer; }
+.focus-open[hidden] { display: none; }
+.focus-open[aria-pressed="true"] { background: #b88a2e; border-color: #b88a2e; color: #fff; }
+:root[data-theme="night"] .focus-open { border-color: #413a2a; color: #d3cfc4; background: #211c10; }
+:root[data-theme="night"] .focus-open[aria-pressed="true"] { background: #b88a2e; color: #fff; }
+html.reading-focus :is(.masthead, .tabbar, .site-foot, .cart-fab, .cookie-box, .bible-index, .index-open, .book-guide, .scripture-titles) { display: none !important; }
+html.reading-focus .scripture { display: block; }
+html.reading-focus .main-shell { padding-top: .8rem; padding-bottom: .8rem; }
+html.reading-focus .scripture-toolbar { justify-content: flex-end; margin-bottom: .6rem; }
+html.reading-focus .scripture-verses { font-size: calc(var(--reading-size, 2rem) * .76); }
+@media (max-width: 760px) { html.reading-focus .scripture-verses { font-size: calc(var(--reading-size, 1.88rem) * .74); } }
