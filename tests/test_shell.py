@@ -112,3 +112,14 @@ class ShellAndHome(TestCase):
         self.assertIn("background: false", js)
         tools = (STATIC / "reader_tools.js").read_text(encoding="utf-8")
         self.assertIn('"biblia:background"', tools)
+
+    def test_bible_focus_mode_button_and_styles(self):
+        html = self.client.get("/biblia/JHN/3").get_data(as_text=True)
+        self.assertIn("data-focus-toggle", html)
+        self.assertIn('aria-pressed="false"', html)
+        css = (STATIC / "shell.css").read_text(encoding="utf-8")
+        self.assertIn("html.focus-reading", css)
+        self.assertIn("prefers-reduced-motion", css)
+        js = (STATIC / "bible_browser.js").read_text(encoding="utf-8")
+        self.assertIn('event.key === "Escape"', js)
+        self.assertIn("requestFullscreen", js)

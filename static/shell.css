@@ -135,3 +135,20 @@ body .button {box-shadow:none;border-radius:12px}
 body:has(.chat-desk) .cookie-box:not([hidden]) {bottom:max(.9rem,env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce) {.cookie-box:not([hidden]) {animation:none}}
 @media (min-width:901px) {.cookie-box:not([hidden]) {left:calc(50% + 113px)}}   /* centraliza no conteúdo, ao lado da barra lateral */
+
+/* Modo foco de leitura da Bíblia: só o livro, letra maior. */
+.focus-open {display:inline-flex;align-items:center;gap:.4rem}
+.focus-open[aria-pressed="true"] {background:var(--a-soft,var(--surface-2));color:var(--a-green,var(--accent))}
+html.focus-reading body {overflow-x:hidden}
+html.focus-reading :is(.a-rail,.a-top,.tabbar,.site-foot,.cookie-box:not([hidden]),.cart-fab,.preview-bar,.book-guide,.bible-index:not(.drawer-open),.toast-stack) {display:none !important}
+html.focus-reading body {padding:0 !important;margin:0 !important}
+html.focus-reading body>.main-shell {width:min(1500px,100%);margin:0 auto;padding:.5rem clamp(.5rem,2vw,2rem) 1rem}
+html.focus-reading .scripture-toolbar {position:sticky;top:0;z-index:30;opacity:.6;transition:opacity .2s;margin-bottom:.3rem}
+html.focus-reading .scripture-toolbar:hover,html.focus-reading .scripture-toolbar:focus-within {opacity:1}
+html.focus-reading .scripture-titles {display:none}
+html.focus-reading .scripture-verses {font-size:calc(var(--reading-size,1.88rem) * .78);line-height:1.7}
+html.focus-reading .volume-legend {opacity:.7}
+@media (max-width:850px) {html.focus-reading .scripture-verses {font-size:calc(var(--reading-size,1.82rem) * .74)}}
+@media (prefers-reduced-motion:reduce) {html.focus-reading .scripture-toolbar {transition:none}}
+html.focus-reading .scripture {display:block}
+html.focus-reading .bible-reading {max-width:1180px;margin-inline:auto}
