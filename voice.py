@@ -1,14 +1,13 @@
-"""Voz: texto em áudio MP3, com dois provedores e cache em disco.
+"""Voz: texto em áudio MP3, pela ElevenLabs, com cache em disco.
 
-Provedores
-  elevenlabs  voz principal quando há ELEVENLABS_API_KEY. Soa mais natural em português.
-  openai      reserva (e voz principal sem chave da ElevenLabs). ATENÇÃO: a OpenAI anunciou o
-              desligamento de gpt-4o-mini-tts e tts-1-hd em 6/jan/2027; o substituto indicado
-              (gpt-realtime-2.1-mini) não atende /v1/audio/speech. Por isso a ElevenLabs é o caminho.
+Provedor
+  elevenlabs  única voz do servidor (ELEVENLABS_API_KEY). Sem chave, ou se ela recusar, a API responde 503 e o
+              navegador usa a voz do próprio aparelho.
+  A OpenAI saiu da leitura em voz alta: ela desliga gpt-4o-mini-tts e tts-1-hd em 6/jan/2027, e o substituto
+  indicado (gpt-realtime-2.1-mini) não atende /v1/audio/speech. A transcrição e a conversa ao vivo continuam nela.
 
-Escolha em /ademir/ia > Voz. "auto" usa ElevenLabs se houver chave, senão OpenAI. Se o provedor
-escolhido falhar, o outro é tentado antes de desistir. O áudio fica em instance/tts, nomeado por um
-hash de provedor, modelo, voz, ajustes e texto; o mesmo texto nunca é cobrado duas vezes.
+Modelo e voz em /ademir/ia > Voz. Se o modelo escolhido recusar, o de reserva é tentado antes de desistir. O áudio
+fica em instance/tts, nomeado por um hash de modelo, voz, ajustes e texto; o mesmo texto nunca é cobrado duas vezes.
 """
 import hashlib
 import os
@@ -25,15 +24,10 @@ from itsdangerous import BadSignature, URLSafeTimedSerializer
 import telemetry
 
 ROOT = Path(__file__).resolve().parent
-OPENAI_VOICES = ("marin", "cedar", "coral", "sage", "nova", "shimmer", "alloy", "ash", "ballad", "echo", "fable", "onyx", "verse")
-OPENAI_MODELS = ("gpt-4o-mini-tts", "tts-1-hd")
 ELEVEN_MODELS = ("eleven_v4", "eleven_multilingual_v2", "eleven_v3", "eleven_flash_v2_5")
 ELEVEN_FALLBACK_MODEL = "eleven_multilingual_v2"
 DEFAULT_ELEVEN_VOICE = "JBFqnCBsd6RMkjVDRZzb"   # "George", voz padrão da ElevenLabs. Troque por uma voz em português em /ademir/ia.
-PROVIDERS = ("auto", "elevenlabs", "openai")
-OPENAI_STYLE = ("Fale em português do Brasil, com voz calorosa e tranquila, de quem lê a Bíblia para um amigo. "
-                "Ritmo pausado e natural, com pequenas pausas entre as frases. Faça uma pausa curta entre a leitura do "
-                "versículo e a explicação. Não soe como locutor de rádio nem como assistente virtual.")
+PROVIDERS = ("elevenlabs",)
 SPEECH_SALT = "fala-v1"
 MAX_CHARS = 3800
 
@@ -72,27 +66,20 @@ def speakable(text):
 
 # ───────────────────────── Configuração ─────────────────────────
 
-def openai_key():
-    return current_app.config.get("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY")
-
-
 def eleven_key():
     return current_app.config.get("ELEVENLABS_API_KEY") or os.getenv("ELEVENLABS_API_KEY")
 
 
 def available():
-    return bool(eleven_key() or openai_key())
+    return bool(eleven_key())
 
 
 def has_key(provider):
-    return bool(eleven_key() if provider == "elevenlabs" else openai_key())
+    return provider == "elevenlabs" and bool(eleven_key())
 
 
 def primary():
-    choice = telemetry.conf("tts_provider")
-    if choice in ("elevenlabs", "openai") and has_key(choice):
-        return choice
-    return "elevenlabs" if eleven_key() else "openai"
+    return "elevenlabs"
 
 
 def _audio_dir():
@@ -108,19 +95,6 @@ def _eleven_settings():
 
 
 # ───────────────────────── Provedores ─────────────────────────
-
-def _openai(text):
-    model = telemetry.conf("tts_model")
-    payload = {"model": model, "voice": telemetry.conf("tts_voice"), "input": text, "response_format": "mp3"}
-    if model.startswith("gpt-4o"):          # tts-1-hd não aceita instruções
-        payload["instructions"] = OPENAI_STYLE
-    response = requests.post("https://api.openai.com/v1/audio/speech",
-                             headers={"Authorization": f"Bearer {openai_key()}"}, json=payload, timeout=(5, 60))
-    if response.status_code != 200 or not response.content:
-        current_app.logger.warning("Voz OpenAI recusada (HTTP %s)", response.status_code)
-        raise RuntimeError("tts_failed")
-    return response.content, model
-
 
 last_error = {"eleven": "", "voices": ""}
 
@@ -181,11 +155,8 @@ NEXT_CHUNK = 650
 
 
 def _cache_path(name, text):
-    if name == "elevenlabs":
-        fingerprint = (f"elevenlabs|{telemetry.conf('eleven_model')}|"
-                       f"{telemetry.conf('eleven_voice_id') or DEFAULT_ELEVEN_VOICE}|{_eleven_settings()}")
-    else:
-        fingerprint = f"openai|{telemetry.conf('tts_model')}|{telemetry.conf('tts_voice')}"
+    fingerprint = (f"elevenlabs|{telemetry.conf('eleven_model')}|"
+                   f"{telemetry.conf('eleven_voice_id') or DEFAULT_ELEVEN_VOICE}|{_eleven_settings()}")
     return _audio_dir() / f"{hashlib.sha256(f'{fingerprint}|{text}'.encode()).hexdigest()[:40]}.mp3"
 
 
@@ -206,40 +177,28 @@ def split_for_stream(text):
 
 
 def _open_stream(name, text, before="", after=""):
-    """Abre a resposta HTTP do provedor em modo fluxo. RuntimeError se recusar."""
-    if name == "elevenlabs":
-        voice_id = (telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE).strip()
-        last_error["eleven"] = ""
-        for model, voice_settings in _eleven_attempts():
-            body = {"text": text, "model_id": model, "voice_settings": voice_settings}
-            if before:
-                body["previous_text"] = before[-300:]
-            if after:
-                body["next_text"] = after[:300]
-            response = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/stream",
-                                     params={"output_format": "mp3_44100_128"},
-                                     headers={"xi-api-key": eleven_key(), "Accept": "audio/mpeg"},
-                                     json=body, timeout=(5, 60), stream=True)
-            if response.status_code == 200:
-                return response, model
-            reason = _why(response)
-            response.close()
-            last_error["eleven"] = f"HTTP {response.status_code} ({model}): {reason}"
-            current_app.logger.warning("Voz ElevenLabs (fluxo) recusada (HTTP %s, modelo %s): %s", response.status_code, model, reason)
-            if response.status_code not in (400, 404, 422):
-                break
-        raise RuntimeError("tts_failed")
-    model = telemetry.conf("tts_model")
-    payload = {"model": model, "voice": telemetry.conf("tts_voice"), "input": text, "response_format": "mp3"}
-    if model.startswith("gpt-4o"):
-        payload["instructions"] = OPENAI_STYLE
-    response = requests.post("https://api.openai.com/v1/audio/speech", headers={"Authorization": f"Bearer {openai_key()}"},
-                             json=payload, timeout=(5, 60), stream=True)
-    if response.status_code != 200:
+    """Abre a resposta HTTP da ElevenLabs em modo fluxo. RuntimeError se recusar."""
+    voice_id = (telemetry.conf("eleven_voice_id") or DEFAULT_ELEVEN_VOICE).strip()
+    last_error["eleven"] = ""
+    for model, voice_settings in _eleven_attempts():
+        body = {"text": text, "model_id": model, "voice_settings": voice_settings}
+        if before:
+            body["previous_text"] = before[-300:]
+        if after:
+            body["next_text"] = after[:300]
+        response = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/stream",
+                                 params={"output_format": "mp3_44100_128"},
+                                 headers={"xi-api-key": eleven_key(), "Accept": "audio/mpeg"},
+                                 json=body, timeout=(5, 60), stream=True)
+        if response.status_code == 200:
+            return response, model
+        reason = _why(response)
         response.close()
-        current_app.logger.warning("Voz OpenAI recusada (HTTP %s)", response.status_code)
-        raise RuntimeError("tts_failed")
-    return response, model
+        last_error["eleven"] = f"HTTP {response.status_code} ({model}): {reason}"
+        current_app.logger.warning("Voz ElevenLabs (fluxo) recusada (HTTP %s, modelo %s): %s", response.status_code, model, reason)
+        if response.status_code not in (400, 404, 422):
+            break
+    raise RuntimeError("tts_failed")
 
 
 def stream(text, provider=None):
@@ -253,15 +212,14 @@ def stream(text, provider=None):
     text = speakable(text)[:MAX_CHARS]
     if not text:
         raise RuntimeError("empty")
-    first = provider if provider in ("elevenlabs", "openai") and has_key(provider) else primary()
-    if not has_key(first):
+    if not eleven_key():
         raise RuntimeError("missing_key")
-    order = [first] + [p for p in ("elevenlabs", "openai") if p != first and has_key(p)]
+    order = ["elevenlabs"]
     info = {"cached": False, "model": "", "done": False, "chars": len(text), "spoken": text}
     for name in order:
         path = _cache_path(name, text)
         if path.exists():
-            info.update(cached=True, model=telemetry.conf("eleven_model" if name == "elevenlabs" else "tts_model"))
+            info.update(cached=True, model=telemetry.conf("eleven_model"))
             data = path.read_bytes()
 
             def whole():
@@ -329,29 +287,18 @@ def synthesize(text, provider=None, strict=False):
     text = speakable(text)[:MAX_CHARS]
     if not text:
         raise RuntimeError("empty")
-    first = provider if provider in ("elevenlabs", "openai") and has_key(provider) else primary()
-    order = [first] + [p for p in ("elevenlabs", "openai") if p != first and has_key(p)]
-    if not has_key(first):
+    if not eleven_key():
         raise RuntimeError("missing_key")
-    for name in order:
-        if name == "elevenlabs":
-            model = telemetry.conf("eleven_model")
-            fingerprint = f"elevenlabs|{model}|{telemetry.conf('eleven_voice_id') or DEFAULT_ELEVEN_VOICE}|{_eleven_settings()}"
-        else:
-            model = telemetry.conf("tts_model")
-            fingerprint = f"openai|{model}|{telemetry.conf('tts_voice')}"
-        path = _audio_dir() / f"{hashlib.sha256(f'{fingerprint}|{text}'.encode()).hexdigest()[:40]}.mp3"
-        if path.exists():
-            return path.read_bytes(), True, model
-        try:
-            audio, used = _eleven(text) if name == "elevenlabs" else _openai(text)
-        except (RuntimeError, requests.RequestException):
-            if strict:          # no teste do painel, mostrar a falha em vez de trocar de provedor em silêncio
-                raise RuntimeError("tts_failed")
-            continue
-        path.write_bytes(audio)
-        return audio, False, used
-    raise RuntimeError("tts_failed")
+    model = telemetry.conf("eleven_model")
+    path = _cache_path("elevenlabs", text)
+    if path.exists():
+        return path.read_bytes(), True, model
+    try:
+        audio, used = _eleven(text)
+    except requests.RequestException:
+        raise RuntimeError("tts_failed")
+    path.write_bytes(audio)
+    return audio, False, used
 
 
 # ───────────────────────── Vozes da conta ElevenLabs ─────────────────────────

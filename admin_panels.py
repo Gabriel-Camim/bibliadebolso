@@ -212,8 +212,7 @@ def ai_panel():
         live=dict(models=realtime_models(), voices=realtime_voices(), plans=plans.catalog(db),
                   usage=metrics._rows(db, """SELECT count(*) sessions, sum(CASE WHEN status='open' THEN 0 ELSE seconds END) seconds, sum(cost_usd) cost,
                                              count(DISTINCT user_id) people FROM ai_usage WHERE kind='realtime' AND day>=?""", (first,))),
-        vz=dict(provider=voice_lib.primary(), has_openai=voice_lib.has_key("openai"), has_eleven=voice_lib.has_key("elevenlabs"),
-                openai_voices=voice_lib.OPENAI_VOICES, openai_models=voice_lib.OPENAI_MODELS, eleven_models=voice_lib.ELEVEN_MODELS,
+        vz=dict(has_eleven=voice_lib.has_key("elevenlabs"), eleven_models=voice_lib.ELEVEN_MODELS,
                 eleven_voices=voice_lib.eleven_voices(), voices_error=voice_lib.last_error['voices'], default_voice=voice_lib.DEFAULT_ELEVEN_VOICE,
                 usage=metrics._rows(db, """SELECT model, status, count(*) calls, sum(cache_hit) hits, sum(chars) chars, sum(cost_usd) cost
                                            FROM ai_usage WHERE kind='tts' AND day>=? GROUP BY model, status ORDER BY calls DESC""", (first,)),
@@ -237,14 +236,6 @@ def _voice_sample(db):
 
 def _save_voice(db, form):
     import re
-    choice = form.get("tts_provider", "")
-    if choice not in voice_lib.PROVIDERS:
-        raise ValueError("Escolha o provedor de voz.")
-    model = form.get("tts_model", "")
-    if model not in voice_lib.OPENAI_MODELS:
-        raise ValueError("Modelo de voz da OpenAI inválido.")
-    if form.get("tts_voice", "") not in voice_lib.OPENAI_VOICES:
-        raise ValueError("Voz da OpenAI inválida.")
     eleven_model = form.get("eleven_model", "")
     if eleven_model not in voice_lib.ELEVEN_MODELS:
         raise ValueError("Modelo da ElevenLabs inválido.")
@@ -257,26 +248,25 @@ def _save_voice(db, form):
         if not low <= number <= high:
             raise ValueError(f"{key.replace('eleven_', '')}: use um valor entre {low} e {high}.")
         numbers[key] = number
-    for key, value in (("tts_provider", choice), ("tts_model", model), ("tts_voice", form["tts_voice"]),
-                       ("eleven_model", eleven_model), ("eleven_voice_id", voice_id), *numbers.items()):
+    for key, value in (("eleven_model", eleven_model), ("eleven_voice_id", voice_id), *numbers.items()):
         telemetry.save_setting(db, key, value)
 
 
 @bp.post("/ademir/ia/voz-teste")
 @admin_required
 def voice_test():
-    """Gera um áudio de teste com o provedor pedido, usando a voz já salva. Para comparar antes de decidir."""
-    provider = request.form.get("provider", "")
+    """Gera um áudio de teste na ElevenLabs, usando a voz já salva. Para ouvir antes de decidir."""
+    provider = request.form.get("provider", "elevenlabs")
     text = (request.form.get("text") or "").strip()[:900]
-    if provider not in ("elevenlabs", "openai") or not text:
-        return jsonify(message="Escolha o provedor e escreva um texto."), 400
+    if provider != "elevenlabs" or not text:
+        return jsonify(message="Escreva um texto para testar."), 400
     if not voice_lib.has_key(provider):
         return jsonify(message="Falta a chave deste provedor no .env."), 503
     started = time.monotonic()
     try:
         audio, cached, model = voice_lib.synthesize(text, provider=provider, strict=True)
     except RuntimeError:
-        detail = voice_lib.last_error["eleven"] if provider == "elevenlabs" else ""
+        detail = voice_lib.last_error["eleven"]
         return jsonify(message="O provedor recusou o pedido. Confira a chave, o crédito e o código da voz."
                                + (f" Resposta da ElevenLabs: {detail}" if detail else "")), 502
     telemetry.record_ai(get_db(), "tts", user_id=g.user["id"], model=model, chars=len(voice_lib.speakable(text)),
@@ -304,10 +294,6 @@ def ai_save():
                 telemetry.save_setting(db, key, value)
             telemetry.save_setting(db, "tts_enabled", int(form.get("tts_enabled") == "1"))
             telemetry.save_setting(db, "stt_enabled", int(form.get("stt_enabled") == "1"))
-            if "tts_voice" in form:
-                if form["tts_voice"] not in voice_lib.OPENAI_VOICES:
-                    raise ValueError("Voz inválida.")
-                telemetry.save_setting(db, "tts_voice", form["tts_voice"])
         elif section == "voice":
             _save_voice(db, form)
         elif section == "realtime":

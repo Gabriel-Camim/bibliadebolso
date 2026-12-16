@@ -67,9 +67,6 @@ DEFAULT_SETTINGS = {
     "realtime_minutes_free": 0,
     "realtime_minutes_by_plan": {},         # {"plus": 120}: minutos por mês de cada plano; plano ausente usa "quem assina"
     "realtime_max_session_min": 10,         # teto de cada conversa
-    "tts_provider": "auto",            # auto | elevenlabs | openai
-    "tts_model": os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
-    "tts_voice": os.getenv("OPENAI_TTS_VOICE", "marin"),
     "eleven_model": os.getenv("ELEVENLABS_MODEL", "eleven_v4"),
     "eleven_voice_id": os.getenv("ELEVENLABS_VOICE_ID", ""),
     "eleven_stability": 0.5,

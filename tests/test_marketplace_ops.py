@@ -87,13 +87,13 @@ class OpsTest(TestCase):
 
     def test_ai_settings_validate_and_apply(self):
         ok = self.post(self.owner, "/ademir/ia", section="config", model="gpt-4.1-mini", max_output_tokens="700", max_output_tokens_voice="300",
-                       free_prompts="3", context_pairs="6", context_chars="9000", tts_voice="nova", tts_enabled="1", stt_enabled="1")
+                       free_prompts="3", context_pairs="6", context_chars="9000", tts_enabled="1", stt_enabled="1")
         self.assertEqual(ok.status_code, 302)
         with self.app.app_context():
             cfg = telemetry.settings(fresh=True)
-        self.assertEqual((cfg["free_prompts"], cfg["context_pairs"], cfg["tts_voice"]), (3, 6, "nova"))
+        self.assertEqual((cfg["free_prompts"], cfg["context_pairs"], cfg["tts_enabled"]), (3, 6, 1))
         self.post(self.owner, "/ademir/ia", section="config", model="gpt-9", max_output_tokens="700", max_output_tokens_voice="300",
-                  free_prompts="3", context_pairs="6", context_chars="9000", tts_voice="nova")
+                  free_prompts="3", context_pairs="6", context_chars="9000")
         with self.app.app_context():
             self.assertEqual(telemetry.settings(fresh=True)["model"], "gpt-4.1-mini")
         self.post(self.owner, "/ademir/ia", section="money", usd_brl="6,10", budget_brl_month="100", **{"price|gpt-4.1-mini|in": "0,5"})

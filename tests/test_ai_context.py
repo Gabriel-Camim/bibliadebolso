@@ -31,7 +31,8 @@ class AiContextTest(TestCase):
         db.commit(); db.close()
         self.enterContext(patch.object(ai_context, "CONTEXT_FILE", context_file))
         self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=directory / "t.sqlite3",
-                                   APP_DATA_DIR=str(directory), OPENAI_API_KEY="sk-teste"))
+                                   APP_DATA_DIR=str(directory), OPENAI_API_KEY="sk-teste",
+                                   ELEVENLABS_API_KEY="xi-teste"))
         with self.app.app_context():
             database = get_db()
             with database:
@@ -66,9 +67,10 @@ class AiContextTest(TestCase):
         self.assertEqual(second.headers["X-Voice-Cache"], "hit")
         self.assertEqual(post.call_count, 1)
         sent = post.call_args.kwargs["json"]
-        self.assertIn("Contexto A.", sent["input"])       # texto montado no servidor
-        self.assertEqual(sent["model"], "gpt-4o-mini-tts")
-        self.assertEqual(sent["voice"], "marin")
+        self.assertIn("Contexto A.", sent["text"])        # texto montado no servidor
+        self.assertEqual(sent["model_id"], "eleven_v4")
+        self.assertIn("api.elevenlabs.io", post.call_args.args[0])
+        self.assertNotIn("xi-teste", first.get_data(as_text=True))
 
     def test_speak_needs_csrf_and_known_verse_and_degrades(self):
         self.assertEqual(self.guest.post("/api/voz/falar", json={"verse_id": 1}).status_code, 400)

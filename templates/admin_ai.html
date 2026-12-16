@@ -62,12 +62,10 @@
     </tbody></table></div></article>
 
   <article class="card" id="voz"><h2>Voz: leitura em voz alta</h2>
-    {% if not vz.has_eleven and not vz.has_openai %}<p class="note warn">Nenhuma chave de voz no .env: o site usa a voz do aparelho, que é a mais robótica. Coloque <code>ELEVENLABS_API_KEY</code> (recomendado) ou <code>OPENAI_API_KEY</code> e reinicie.</p>{% endif %}
-    <p class="note warn">A OpenAI desliga <code>gpt-4o-mini-tts</code> e <code>tts-1-hd</code> em <b>6 de janeiro de 2027</b>, e o substituto dela não atende este tipo de leitura. Por isso a ElevenLabs é a voz principal quando há chave; a OpenAI fica de reserva.</p>
-    <p>Em uso agora: <b>{{ {'elevenlabs':'ElevenLabs','openai':'OpenAI'}[vz.provider] }}</b>
-      · ElevenLabs {{ 'com chave' if vz.has_eleven else 'sem chave' }} · OpenAI {{ 'com chave' if vz.has_openai else 'sem chave' }}</p>
+    {% if not vz.has_eleven %}<p class="note warn">Sem <code>ELEVENLABS_API_KEY</code> no .env: o site usa a voz do aparelho, que é a mais robótica. Coloque a chave e reinicie.</p>{% endif %}
+    <p class="note">A leitura em voz alta usa só a ElevenLabs. A OpenAI saiu desta parte porque desliga <code>gpt-4o-mini-tts</code> e <code>tts-1-hd</code> em 6 de janeiro de 2027; a transcrição e a conversa ao vivo continuam nela. Se a ElevenLabs falhar, o site usa a voz do aparelho.</p>
+    <p>ElevenLabs: <b>{{ 'com chave' if vz.has_eleven else 'sem chave' }}</b></p>
     <form method="post" class="formgrid"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="voice">
-      <label>Provedor<select name="tts_provider">{% for v, t in [('auto','Automático (ElevenLabs se houver chave)'),('elevenlabs','ElevenLabs'),('openai','OpenAI')] %}<option value="{{ v }}"{% if v == cfg.tts_provider %} selected{% endif %}>{{ t }}</option>{% endfor %}</select></label>
       <label>ElevenLabs: modelo<select name="eleven_model">{% for m in vz.eleven_models %}<option{% if m == cfg.eleven_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
       <label>ElevenLabs: voz da sua conta
         <select data-eleven-pick><option value="">— escolher da lista —</option>{% for v in vz.eleven_voices %}<option value="{{ v.id }}"{% if v.id == cfg.eleven_voice_id %} selected{% endif %}>{{ v.name }}{% if v.note %} · {{ v.note }}{% endif %}</option>{% endfor %}</select></label>
@@ -75,19 +73,16 @@
       <label>Estabilidade (0 a 1)<input name="eleven_stability" inputmode="decimal" value="{{ cfg.eleven_stability }}"></label>
       <label>Expressividade (0 a 1)<input name="eleven_style" inputmode="decimal" value="{{ cfg.eleven_style }}"></label>
       <label>Velocidade (0,7 a 1,2)<input name="eleven_speed" inputmode="decimal" value="{{ cfg.eleven_speed }}"></label>
-      <label>OpenAI: modelo<select name="tts_model">{% for m in vz.openai_models %}<option{% if m == cfg.tts_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
-      <label>OpenAI: voz<select name="tts_voice">{% for v in vz.openai_voices %}<option{% if v == cfg.tts_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
       <div><button class="button">Salvar voz</button></div>
     </form>
     {% if vz.has_eleven and not vz.eleven_voices %}<p class="note warn">Não consegui listar as vozes da sua conta{% if vz.voices_error %} ({{ vz.voices_error }}){% endif %}. Se o motivo for permissão, na ElevenLabs abra <b>API Keys</b>, edite a chave e ative <b>Voices: Read</b> (e <b>Text to Speech: Access</b>). Enquanto isso, cole o código da voz no campo ao lado e clique em <b>Salvar voz</b>.</p>{% endif %}
     <p class="note">Para uma voz em português: no site da ElevenLabs, abra a Voice Library, filtre por "Portuguese", adicione a voz à sua conta e escolha aqui (ou cole o código). Vozes da biblioteca exigem plano pago na API.</p>
 
-    <h3>Ouvir e comparar</h3>
+    <h3>Ouvir antes de salvar</h3>
     <form data-voice-lab data-endpoint="{{ url_for('admin_panels.voice_test') }}" data-token="{{ csrf_token() }}">
       <label>Texto de teste<textarea name="text" rows="3" maxlength="900">{{ vz.sample }}</textarea></label>
       <div class="btn-row">
         <button class="button secondary" type="button" data-provider="elevenlabs"{% if not vz.has_eleven %} disabled{% endif %}>Ouvir na ElevenLabs</button>
-        <button class="button secondary" type="button" data-provider="openai"{% if not vz.has_openai %} disabled{% endif %}>Ouvir na OpenAI</button>
         <span class="muted" data-voice-status role="status"></span>
       </div>
       <audio controls hidden data-voice-audio></audio>
