@@ -1,5 +1,6 @@
 """Entrada do bibliadebolso.com. Execute "python app.py" para abrir a versão local."""
 import gzip
+import hashlib
 import os
 import re
 import secrets
@@ -219,18 +220,36 @@ def create_app(config=None):
     with app.app_context():
         initialize_database(backend)
 
-    # O navegador reaproveita os arquivos públicos entre telas. A versão no
-    # endereço muda a cada deploy para CSS e JS novos chegarem imediatamente.
+    # O navegador reaproveita os arquivos públicos entre telas. Cada arquivo leva no endereço
+    # a impressão do próprio conteúdo: uma publicação só faz baixar de novo o que mudou nela,
+    # e o resto (fontes, imagens, música, estilos) continua vindo do cache do aparelho.
     asset_version = os.getenv("RENDER_GIT_COMMIT", "")[:12]
     app.config["ASSET_VERSION"] = asset_version or "dev"
     # Os pacotes core.css/core.js/night-all.css saem dos arquivos-fonte; se alguém editou um fonte, regrava.
     import assets_build
     assets_build.ensure()
+    file_versions = {}
+
+    def file_version(filename):
+        """Impressão curta do conteúdo de um arquivo de static/ (lida uma vez por processo)."""
+        if filename not in file_versions:
+            stamp = ""
+            try:
+                root = Path(app.static_folder).resolve()
+                path = (root / filename).resolve()
+                if path.is_relative_to(root) and path.is_file():
+                    stamp = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+            except (OSError, ValueError):
+                stamp = ""
+            if len(file_versions) > 2000:
+                file_versions.clear()
+            file_versions[filename] = stamp
+        return file_versions[filename] or asset_version
 
     @app.url_defaults
     def version_static_assets(endpoint, values):
-        if asset_version and endpoint == "static":
-            values.setdefault("v", asset_version)
+        if asset_version and endpoint == "static" and values.get("filename"):
+            values.setdefault("v", file_version(values["filename"]))
 
     def draw_verse(opened):
         """Emite o recibo do sorteio junto com o texto que o leitor vai ver."""
@@ -371,7 +390,7 @@ def create_app(config=None):
             if "public" not in response.headers.get("Cache-Control", ""):
                 response.headers["Cache-Control"] = "no-store"
         elif response.status_code in (200, 206, 304) and asset_version:       # 206: o navegador pede o áudio aos pedaços (Range)
-            if request.args.get("v") == asset_version:
+            if request.args.get("v") == file_version((request.view_args or {}).get("filename", "")):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"

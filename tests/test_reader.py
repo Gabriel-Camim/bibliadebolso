@@ -1,4 +1,5 @@
 """Testes do caminho real do chaveiro ao estudo. Usam uma sessão e um banco descartáveis."""
+import hashlib
 import os
 import sqlite3
 from contextlib import closing
@@ -131,11 +132,26 @@ class ReaderFlow(TestCase):
             app = create_app(dict(TESTING=True, DATABASE=self.database, SECRET_KEY="teste"))
         client = app.test_client()
         page = client.get("/")
-        self.assertIn("core.css?v=aa1234567890", page.get_data(as_text=True))
+        static = Path(app.static_folder)
+        stamp = hashlib.sha256((static / "core.css").read_bytes()).hexdigest()[:12]
+        # Cada arquivo leva a impressão do próprio conteúdo, não a da publicação: o que não mudou continua no cache.
+        self.assertIn(f"core.css?v={stamp}", page.get_data(as_text=True))
+        self.assertNotIn("core.css?v=aa1234567890", page.get_data(as_text=True))
         self.assertEqual(page.headers["Cache-Control"], "no-store")
-        with client.get("/static/core.css?v=aa1234567890") as css:
+        with client.get(f"/static/core.css?v={stamp}") as css:
             self.assertIn("immutable", css.headers["Cache-Control"])
             self.assertNotIn("Set-Cookie", css.headers)
+        # Um endereço com outra versão (página antiga) não fica guardado para sempre.
+        with client.get("/static/core.css?v=aa1234567890") as css:
+            self.assertNotIn("immutable", css.headers.get("Cache-Control", ""))
+        # Outra publicação com os mesmos arquivos mantém os mesmos endereços.
+        with patch.dict(os.environ, {"RENDER_GIT_COMMIT": "bb9876543210987654321"}):
+            again = create_app(dict(TESTING=True, DATABASE=self.database, SECRET_KEY="teste"))
+        self.assertIn(f"core.css?v={stamp}", again.test_client().get("/").get_data(as_text=True))
+        # Um caminho que sai de static/ não é lido para calcular a versão.
+        with app.test_request_context():
+            from flask import url_for
+            self.assertIn("v=aa1234567890", url_for("static", filename="../app.py"))
 
     def test_public_draw_has_navigation_but_no_favorite(self):
         """A página pública e o botão de novo sorteio obedecem à mesma regra."""
