@@ -99,6 +99,16 @@ class LojaPedidoTest(TestCase):
         self.assertIn("R$ 129,00", page)
         self.assertNotIn("Postamos em até 2 dias úteis", page)
 
+    def test_faq_does_not_promise_free_shipping_on_fixed_shipping_products(self):
+        self.set(free_shipping_cents=9900)
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_products SET ship_mode='fixo', ship_flat_cents=1500 WHERE slug='biblia-nfc'")
+        page = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        self.assertIn("frete fixo de R$ 15,00 por unidade", page)
+        self.assertNotIn("o frete é grátis", page)
+
     def test_policy_states_legal_warranty_and_return_freight(self):
         self.set(warranty_days=30)
         page = self.guest.get("/loja/trocas-e-garantia").get_data(as_text=True)

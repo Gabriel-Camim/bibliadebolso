@@ -95,12 +95,18 @@ SPECS = [("Tamanho", "42 × 52 mm, 10 mm de espessura"), ("Cores", "Preto, branc
 LEGAL_WARRANTY_DAYS = 90   # art. 26, II, do CDC: produto durável
 
 
-def faq():
-    """Perguntas frequentes com os números do painel (prazo de postagem, garantia, frete grátis)."""
+def faq(product=None):
+    """Perguntas frequentes com os números do painel (prazo de postagem, garantia) e a regra de frete do produto."""
     handling, warranty, free_at = setting_int("handling_days"), setting_int("warranty_days"), setting_int("free_shipping_cents")
     post = f"em até {handling} dia{'s' if handling != 1 else ''} út{'eis' if handling != 1 else 'il'}" if handling else "no mesmo dia útil"
     how = "pelo seu CEP" if me_active() else "conforme o seu estado"
-    free = f" Acima de {_money(free_at)} em produtos, o frete é grátis." if free_at else ""
+    mode = product["ship_mode"] if product is not None else "tabela"
+    if mode == "gratis":
+        free = " O frete deste produto é grátis."
+    elif mode == "fixo":   # o valor fixo por item continua valendo acima da faixa de frete grátis (price_cart)
+        free = f" Este produto tem frete fixo de {_money(product['ship_flat_cents'])} por unidade, mesmo em pedidos grandes."
+    else:
+        free = f" Acima de {_money(free_at)} em produtos, o frete é grátis." if free_at else ""
     shop_warranty = (f" Além disso, a loja dá {warranty} dias de garantia contra defeito de fabricação, somados à garantia legal."
                      if warranty else "")
     return [
@@ -530,7 +536,7 @@ def _product_page(db, item, review_rows, social_count):
     table = _qty_table(db, item) if item["stock"] > 0 else []
     in_cart = _cart().get(slug, 0)
     return render_template(
-        "shop_product.html", p=item, images=product_images(item) or [url_for("static", filename="shop/capa-frente.svg")], media=product_media(item), specs=SPECS, faq=faq(), reviews=reviews, avg=avg, table=table,
+        "shop_product.html", p=item, images=product_images(item) or [url_for("static", filename="shop/capa-frente.svg")], media=product_media(item), specs=SPECS, faq=faq(item), reviews=reviews, avg=avg, table=table,
         sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
         handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active(), in_cart=in_cart,
