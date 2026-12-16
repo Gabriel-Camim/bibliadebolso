@@ -1,0 +1,183 @@
+"""Robôs: quem pode entrar, quem fica de fora e quanto cada um baixa do site.
+
+- robots.txt pede aos robôs que coletam textos para treinar IA que não entrem. Buscadores (Google, Bing, DuckDuckGo)
+  e os robôs que só buscam uma página quando alguém pergunta algo a um assistente continuam liberados.
+- Quem ignora o pedido e se identifica como um desses robôs recebe 403 com corpo mínimo, então quase não gasta banda.
+- A cada 10 minutos sai uma linha no registro do servidor com os pedidos e os bytes de cada tipo de visitante,
+  para saber quem consome a banda. Nada vai para o banco e nenhum IP inteiro é gravado.
+"""
+import ipaddress
+import threading
+import time
+
+# Robôs que coletam textos para treinar modelos de IA. O nome é o que aparece no robots.txt e no User-Agent.
+# Google-Extended e Applebot-Extended são só nomes de robots.txt: Google e Apple usam para saber se podem treinar IA,
+# sem mudar a busca. Por isso valem no robots.txt e não no bloqueio por User-Agent.
+AI_TRAINING_BOTS = (
+    "GPTBot", "ClaudeBot", "anthropic-ai", "Claude-Web", "CCBot", "Google-Extended", "Applebot-Extended",
+    "Bytespider", "meta-externalagent", "FacebookBot", "Amazonbot", "cohere-ai", "cohere-training-data-crawler",
+    "Diffbot", "ImagesiftBot", "Omgilibot", "omgili", "PetalBot", "AI2Bot", "Timpibot", "PanguBot", "YouBot",
+    "Kangaroo Bot", "Webzio-Extended", "TikTokSpider",
+)
+ROBOTS_TXT_ONLY = {"Google-Extended", "Applebot-Extended", "Webzio-Extended"}
+BLOCKED_AGENTS = tuple(name.lower() for name in AI_TRAINING_BOTS if name not in ROBOTS_TXT_ONLY)
+
+# Nomes conhecidos que aparecem no resumo com o próprio nome (os de IA acima também aparecem).
+KNOWN_AGENTS = AI_TRAINING_BOTS + (
+    "Googlebot", "Google-InspectionTool", "GoogleOther", "AdsBot-Google", "Storebot-Google", "bingbot", "BingPreview",
+    "DuckDuckBot", "YandexBot", "Baiduspider", "Applebot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot",
+    "Perplexity-User", "Claude-User", "Claude-SearchBot", "facebookexternalhit", "WhatsApp", "Twitterbot",
+    "LinkedInBot", "TelegramBot", "Slackbot", "Discordbot", "AhrefsBot", "SemrushBot", "MJ12bot", "DotBot",
+    "DataForSeoBot", "BLEXBot", "Barkrowler", "SeekportBot", "serpstatbot", "SeznamBot", "Qwantbot",
+    "UptimeRobot", "python-requests", "python-httpx", "aiohttp", "curl", "Wget", "Go-http-client",
+    "okhttp", "axios", "node-fetch", "Scrapy", "HeadlessChrome",
+)
+_KNOWN_LOWER = tuple((name.lower(), name) for name in KNOWN_AGENTS)
+_GENERIC_BOT_WORDS = ("bot", "crawl", "spider", "scrap", "fetch", "http", "headless", "python", "java/")
+
+# Endereços que só redirecionam ou pedem login: para um robô são milhares de links novos que não levam a nada.
+EXTRA_DISALLOW = ("/biblia/versiculo/", "/entrar", "/presente", "/leitor/")
+
+WINDOW_SECONDS = 600
+MAX_KEYS = 400          # limite de linhas guardadas por janela, para a memória não crescer com caminhos ou agentes estranhos
+
+
+def robots_lines(base_disallow, sitemap_url):
+    """Monta o robots.txt: primeiro um bloco que fecha o site aos robôs de treino de IA, depois a regra geral."""
+    lines = [f"User-agent: {name}" for name in AI_TRAINING_BOTS]
+    lines += ["Disallow: /", ""]
+    lines.append("User-agent: *")
+    lines += [f"Disallow: {path}" for path in tuple(base_disallow) + EXTRA_DISALLOW]
+    lines.append(f"Sitemap: {sitemap_url}")
+    return lines
+
+
+def classify(agent):
+    """Devolve (nome do visitante, é robô de treino bloqueado?). Navegadores comuns viram 'navegador'."""
+    agent = (agent or "").strip()
+    if not agent:
+        return "sem agente", False
+    low = agent.lower()
+    blocked = any(name in low for name in BLOCKED_AGENTS)
+    for name_low, name in _KNOWN_LOWER:
+        if name_low in low:
+            return name, blocked
+    if any(word in low for word in _GENERIC_BOT_WORDS):
+        return "outro robô: " + agent[:80], blocked
+    return "navegador", blocked
+
+
+def path_group(path):
+    """Agrupa o caminho pelos dois primeiros pedaços (/biblia/gen/1 -> /biblia/gen) para o resumo não explodir."""
+    parts = [p for p in (path or "/").split("/") if p][:2]
+    if parts and parts[0] == "static":
+        return "/static"
+    return "/" + "/".join(parts)
+
+
+def ip_block(ip):
+    """Só a rede (/24 no IPv4, /48 no IPv6), nunca o IP inteiro."""
+    try:
+        addr = ipaddress.ip_address((ip or "").strip())
+    except ValueError:
+        return "?"
+    prefix = 24 if addr.version == 4 else 48
+    return str(ipaddress.ip_network(f"{addr}/{prefix}", strict=False))
+
+
+def _human(n):
+    for unit in ("B", "KB", "MB", "GB"):
+        if n < 1024 or unit == "GB":
+            return f"{n:.0f} {unit}" if unit == "B" else f"{n:.1f} {unit}"
+        n /= 1024
+    return f"{n:.1f} GB"
+
+
+class TrafficCounter:
+    """Soma pedidos e bytes por visitante numa janela de tempo e devolve a linha de resumo quando ela fecha."""
+
+    def __init__(self, window=WINDOW_SECONDS, clock=time.monotonic):
+        self.window = window
+        self.clock = clock
+        self.lock = threading.Lock()
+        self._reset(clock())
+
+    def _reset(self, now):
+        self.started = now
+        self.total = [0, 0]
+        self.agents = {}         # nome -> [pedidos, bytes, bloqueados]
+        self.paths = {}          # (nome, grupo de caminho) -> pedidos
+        self.browser_nets = {}   # rede -> pedidos, só para 'navegador' (robôs que fingem ser navegador)
+
+    def add(self, name, path, size, blocked=False, ip=""):
+        """Conta um pedido. Devolve a linha de resumo se a janela anterior acabou de fechar, ou None."""
+        line = None
+        with self.lock:
+            now = self.clock()
+            if now - self.started >= self.window:
+                line = self._summary(now)
+                self._reset(now)
+            self.total[0] += 1
+            self.total[1] += size
+            entry = self.agents.get(name)
+            if entry is None and len(self.agents) < MAX_KEYS:
+                entry = self.agents[name] = [0, 0, 0]
+            if entry is not None:
+                entry[0] += 1
+                entry[1] += size
+                entry[2] += int(blocked)
+            key = (name, path_group(path))
+            if key in self.paths or len(self.paths) < MAX_KEYS:
+                self.paths[key] = self.paths.get(key, 0) + 1
+            if name == "navegador":
+                net = ip_block(ip)
+                if net in self.browser_nets or len(self.browser_nets) < MAX_KEYS:
+                    self.browser_nets[net] = self.browser_nets.get(net, 0) + 1
+        return line
+
+    def _summary(self, now):
+        minutes = max(1, round((now - self.started) / 60))
+        if not self.total[0]:
+            return None
+        parts = [f"Tráfego {minutes} min: {self.total[0]} pedidos, {_human(self.total[1])}"]
+        ranked = sorted(self.agents.items(), key=lambda item: item[1][1], reverse=True)[:8]
+        for name, (count, size, blocked) in ranked:
+            top = sorted(((g, c) for (n, g), c in self.paths.items() if n == name), key=lambda item: item[1], reverse=True)[:3]
+            where = ", ".join(f"{g} {c}" for g, c in top)
+            extra = f", {blocked} bloqueados" if blocked else ""
+            parts.append(f"{name}: {count} pedidos, {_human(size)}{extra} ({where})")
+        busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 300), key=lambda item: item[1], reverse=True)[:3]
+        if busy:
+            parts.append("redes de 'navegador' com muitos pedidos: " + ", ".join(f"{n} {c}" for n, c in busy))
+        return " | ".join(parts)
+
+
+counter = TrafficCounter()
+
+
+def install(app):
+    """Liga o bloqueio dos robôs de treino de IA e o resumo de tráfego. Registre antes da compressão,
+    porque o Flask roda os after_request de trás para frente e o tamanho contado deve ser o já comprimido."""
+    from flask import Response, request
+
+    import core
+
+    @app.before_request
+    def refuse_ai_training_bots():
+        name, blocked = classify(request.headers.get("User-Agent"))
+        request.environ["biblia.agent"] = (name, blocked)
+        if blocked and request.path != "/robots.txt":
+            return Response("", status=403, headers={"Cache-Control": "public, max-age=86400"})
+
+    @app.after_request
+    def count_traffic(response):
+        try:
+            name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
+            size = response.content_length or 0
+            line = counter.add(name, request.path, size, blocked=blocked and response.status_code == 403,
+                               ip=core.client_ip() if name == "navegador" else "")
+            if line:
+                print(line, flush=True)
+        except Exception as error:     # o resumo nunca pode derrubar uma página
+            app.logger.warning("Falha no resumo de tráfego: %s", type(error).__name__)
+        return response
