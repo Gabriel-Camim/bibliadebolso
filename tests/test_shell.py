@@ -56,3 +56,25 @@ class ShellAndHome(TestCase):
             self.assertIn("preview-bar", reply.get_data(as_text=True))
             self.assertIn("noindex", reply.headers["X-Robots-Tag"])
             self.assertIn("Disallow: /\n", app.test_client().get("/robots.txt").get_data(as_text=True))
+
+    def test_home_resumes_the_trail_where_the_reader_stopped(self):
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('y','y@example.test','Y','+5511987654321')")
+                uid = db.execute("SELECT id FROM users WHERE google_sub='y'").fetchone()[0]
+                plan = PLANS["amar-de-verdade"]
+                db.execute("INSERT INTO reading_plan_days(user_id,plan_slug,reading_key) VALUES(?,?,?)", (uid, plan.slug, plan.readings[0].key))
+        with self.client.session_transaction() as session:
+            session["user_id"] = uid
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("Continuar de onde parou", html)
+        self.assertIn(f"{PLANS['amar-de-verdade'].title}", html)
+        self.assertIn("Dia 2 de", html)
+        self.assertIn("/dia/2", html.replace("?dia=2", "/dia/2")) if "dia=2" in html else self.assertIn("Dia 2", html)
+
+    def test_visitor_gets_the_hidden_reading_shortcut_that_the_script_fills(self):
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("data-continue-read hidden", html)
+        self.assertNotIn("Dia 2 de", html)

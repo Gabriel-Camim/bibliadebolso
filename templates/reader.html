@@ -50,6 +50,23 @@
   {% include "_ai_context.html" %}
 </section>
 
+{% if resume %}{% set rplan, rday = resume %}
+<section class="p-section p-resume" aria-label="Continuar de onde parou">
+  <a class="p-continue" href="{{ url_for('reading_plans.detail', slug=rplan.slug, day=rday) }}">
+    <img src="{{ url_for('static', filename=rplan.cover) }}" alt="" width="220" height="110" loading="lazy">
+    <span><small>Continuar de onde parou</small><strong>{{ rplan.title }}</strong><em>Dia {{ rday }} de {{ rplan.readings|length }}</em></span>
+    {{ icon('arrow',19) }}
+  </a>
+</section>
+{% endif %}
+<section class="p-section p-resume" aria-label="Continuar a leitura da Bíblia" data-continue-read hidden>
+  <a class="p-continue" href="/biblia">
+    <span class="p-continue-icon">{{ icon('book',26) }}</span>
+    <span><small>Continuar de onde parou</small><strong data-continue-label>Bíblia</strong><em>Retomar a leitura</em></span>
+    {{ icon('arrow',19) }}
+  </a>
+</section>
+
 <section class="p-section" aria-labelledby="for-today">
   <header><h2 id="for-today">Para hoje</h2>
     <p class="reading-dateline p-date" data-reading-dateline hidden>{{ icon('calendar',17) }}<time></time></p>

@@ -684,3 +684,25 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 })();
 
+/* Continuar de onde parou: guarda o último capítulo aberto (no aparelho, só se o leitor aceitou preferências) e o mostra na página inicial. */
+(() => {
+  const key = "biblia.continuar.v1";
+  const store = document.documentElement.dataset.cookies === "preferences" ? localStorage : sessionStorage;
+  try {
+    const m = location.pathname.match(/^\/biblia\/([A-Za-z0-9]+)\/(\d+)\/?$/);
+    if (m) {
+      const label = (document.querySelector("main h1")?.textContent || "").trim().replace(/\s+/g, " ");
+      if (label) store.setItem(key, JSON.stringify({url: location.pathname, label: label.slice(0, 60), ts: Date.now()}));
+    }
+    const box = document.querySelector("[data-continue-read]");
+    if (box && !document.querySelector(".p-continue[href*='/trilhas/']")) {
+      const saved = JSON.parse(store.getItem(key) || sessionStorage.getItem(key) || "null");
+      if (saved && /^\/biblia\//.test(saved.url)) {
+        box.querySelector("a").href = saved.url;
+        box.querySelector("[data-continue-label]").textContent = saved.label;
+        box.hidden = false;
+      }
+    }
+  } catch (e) { /* armazenamento bloqueado: segue sem o atalho */ }
+})();
+

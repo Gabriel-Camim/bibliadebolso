@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
-from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import HTTPException, NotFound
 
 ROOT = Path(__file__).resolve().parent
@@ -274,7 +274,8 @@ def create_app(config=None):
         saved, bookmarked = draw_marks(verse, receipt)
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
                                bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
-                               plans=reading_plans.PLANS, sky=sky.phase())
+                               plans=reading_plans.PLANS, sky=sky.phase(),
+                               resume=reading_plans.continue_trail(g.user["id"]) if g.user else None)
 
     @app.post("/leitor/novo")
     def next_verse():

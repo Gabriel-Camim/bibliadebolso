@@ -210,3 +210,17 @@ body[data-view="reader"] .main-shell {margin-top:0}
   .sky-wash,.sun,.moon,.stars {transition:none}
   .stars:not([data-off]) {animation:none;opacity:.8}
 }
+
+/* Continuar de onde parou */
+.p-resume {margin-bottom:-.4rem}
+.p-continue {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;padding:.7rem 1.1rem .7rem .7rem;background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;text-decoration:none;color:var(--ink);transition:transform .18s,border-color .18s,box-shadow .18s}
+.p-continue:hover {transform:translateY(-2px);border-color:var(--gold);box-shadow:var(--shadow-2)}
+.p-continue:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.p-continue img {width:6.2rem;height:3.6rem;object-fit:cover;border-radius:.8rem}
+.p-continue-icon {display:grid;place-items:center;width:6.2rem;height:3.6rem;border-radius:.8rem;background:color-mix(in srgb,var(--gold) 18%,var(--surface));color:var(--gold-ink)}
+.p-continue small {display:block;color:var(--gold-ink);font:700 .72rem/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.p-continue strong {display:block;font:500 1.3rem/1.2 var(--serif);letter-spacing:-.03em;margin:.15rem 0}
+.p-continue em {font-style:normal;color:var(--muted);font-size:.88rem}
+.p-continue>svg {color:var(--muted)}
+[data-continue-read][hidden] {display:none}
+@media (max-width:520px) {.p-continue img,.p-continue-icon {width:4.4rem;height:3rem}}

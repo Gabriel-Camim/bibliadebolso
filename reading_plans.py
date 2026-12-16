@@ -84,6 +84,20 @@ PLANS = {
 }
 
 
+def continue_trail(user_id):
+    """(trilha, próximo dia) da trilha em que a pessoa marcou leitura por último e ainda não terminou; None se não houver."""
+    db = get_db()
+    last = db.execute("SELECT plan_slug FROM reading_plan_days WHERE user_id=? ORDER BY rowid DESC LIMIT 1", (user_id,)).fetchone()
+    plan = PLANS.get(last["plan_slug"]) if last else None
+    if plan is None:
+        return None
+    done = {r[0] for r in db.execute("SELECT reading_key FROM reading_plan_days WHERE user_id=? AND plan_slug=?", (user_id, plan.slug))}
+    for number, reading in enumerate(plan.readings, 1):
+        if reading.key not in done:
+            return plan, number
+    return None
+
+
 def init_reading_plans(db):
     """A chave composta impede duplicatas e a cascata acompanha a exclusão da conta."""
     db.executescript("""
