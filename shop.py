@@ -975,7 +975,7 @@ def checkout():
     cost_total = sum(p["cost_cents"] * q for p, q in priced["lines"])
     db.execute("BEGIN IMMEDIATE")
     try:
-        superseded = _release_own_coupon_holds(db, email, coupon)
+        superseded = _release_own_coupon_holds(db, email, coupon, user)
         short = _unavailable(db, lines, coupon, email, order_id)   # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
         if short:
             db.rollback()
@@ -1007,6 +1007,7 @@ def checkout():
     except Exception:
         db.rollback()
         raise
+    _remember_own_order(order_id)
     _expire_sessions(superseded)
     if method == "pix":
         return redirect(url_for("shop.order", order_id=order_id), code=303)
@@ -1033,10 +1034,11 @@ def _unavailable(db, lines, coupon, email="", order_id=""):
     O cupom com limite de usos conta todos, o mesmo e-mail inclusive, e só vale uma vez por e-mail."""
     email = (email or "").lower()
     held = {}
-    coupon_held = 0
+    coupon_held = coupon_held_here = 0
     for owner, items, code in _reserved_orders(db, order_id):
         if coupon and code == coupon["code"]:
             coupon_held += 1
+            coupon_held_here += owner == email
         if owner == email:
             continue
         for line in items:
@@ -1060,6 +1062,9 @@ def _unavailable(db, lines, coupon, email="", order_id=""):
                                    AND status IN ('paid','preparing','shipped','delivered')""",
                                 (email, coupon["code"], order_id)).fetchone():
             messages.append("Esse cupom vale uma vez por pessoa, e este e-mail já usou.")
+        elif coupon_held_here and coupon["uses"] + coupon_held >= coupon["max_uses"]:
+            messages.append("Esse cupom já está reservado num pedido em aberto com este e-mail. Pague esse pedido pelo link "
+                            "do e-mail de confirmação ou espere cerca de meia hora para a reserva acabar.")
         elif coupon["uses"] + coupon_held >= coupon["max_uses"]:
             messages.append("Esse cupom acabou de ser usado por outro pedido.")
     return messages
@@ -1069,13 +1074,24 @@ def _limited(coupon):
     return "max_uses" in coupon.keys() and coupon["max_uses"] is not None
 
 
-def _release_own_coupon_holds(db, email, coupon):
-    """O mesmo e-mail refez o pedido com um cupom de uso limitado: os pedidos anteriores dele ainda não pagos pelo
-    cartão deixam de segurar o cupom. Devolve as sessões da Stripe a encerrar depois da transação."""
+OWN_ORDERS_KEY = "shop_open_orders"     # pedidos criados nesta sessão do navegador (prova de que são de quem está aqui)
+
+
+def _remember_own_order(order_id):
+    session[OWN_ORDERS_KEY] = (session.get(OWN_ORDERS_KEY, []) + [order_id])[-5:]
+
+
+def _release_own_coupon_holds(db, email, coupon, user=None):
+    """Quem refez o próprio pedido com um cupom de uso limitado: os pedidos anteriores ainda não pagos deixam de segurar
+    o cupom. Só valem pedidos desta pessoa de verdade (da conta logada ou criados nesta sessão do navegador), porque o
+    e-mail digitado no checkout não prova nada. Devolve as sessões da Stripe a encerrar depois da transação."""
     if not coupon or not _limited(coupon):
         return []
-    rows = db.execute("""SELECT id, session_id FROM shop_orders WHERE lower(email)=lower(?) AND coupon=?
-                         AND status='pending' AND method='stripe'""", (email, coupon["code"])).fetchall()
+    mine = [i for i in session.get(OWN_ORDERS_KEY, []) if isinstance(i, str)][-5:]
+    marks = ",".join("?" * len(mine)) or "''"
+    rows = db.execute(f"""SELECT id, session_id FROM shop_orders WHERE lower(email)=lower(?) AND coupon=?
+                          AND status='pending' AND method='stripe' AND (id IN ({marks}) OR (user_id IS NOT NULL AND user_id=?))""",
+                      (email, coupon["code"], *mine, user["id"] if user else None)).fetchall()
     for row in rows:
         db.execute("UPDATE shop_orders SET status='cancelled', expired_at=? WHERE id=? AND status='pending'", (_now(), row["id"]))
     return [row["session_id"] for row in rows if row["session_id"]]

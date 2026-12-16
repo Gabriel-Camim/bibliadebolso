@@ -575,7 +575,7 @@ class ShopTest(TestCase):
         self.add(self.guest, 1)
         self.post(self.guest, "/loja/carrinho/cupom", code=code)
         page = self.checkout(self.guest).get_data(as_text=True)
-        self.assertIn("Esse cupom acabou de ser usado", page)
+        self.assertIn("reservado num pedido em aberto com este e-mail", page)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(1,)])
 
     def test_redoing_the_order_with_a_single_use_coupon_releases_the_old_one(self):
@@ -597,6 +597,21 @@ class ShopTest(TestCase):
             self.assertEqual(self.webhook(event, "checkout.session.completed", obj), 204)
         notes = [note for (note,) in self.query("SELECT internal_note FROM shop_orders ORDER BY created")]
         self.assertTrue(any("usado além do limite" in note for note in notes))
+
+    def test_another_browser_with_the_same_email_cannot_cancel_a_pending_order(self):
+        code = self.make_coupon()
+        self.add(self.guest, 1)
+        self.post(self.guest, "/loja/carrinho/cupom", code=code)
+        self.checkout(self.guest)
+        first = self.query("SELECT id FROM shop_orders")[0][0]
+        stranger = self.app.test_client()            # outra pessoa que só sabe o e-mail e o cupom
+        self.add(stranger, 1)
+        self.post(stranger, "/loja/carrinho/cupom", code=code)
+        self.stripe_calls.clear()
+        page = self.checkout(stranger).get_data(as_text=True)
+        self.assertEqual(self.query("SELECT id,status FROM shop_orders"), [(first, "pending")])
+        self.assertNotIn("checkout/sessions/cs_test_1/expire", [path for path, _ in self.stripe_calls])
+        self.assertIn("reservado num pedido em aberto", page)
 
     def test_limited_coupon_is_once_per_email(self):
         code = self.make_coupon(max_uses=5)
