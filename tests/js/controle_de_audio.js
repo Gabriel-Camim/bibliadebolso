@@ -30,5 +30,13 @@ out.abaEscondida = {narracaoPausada: narracao.paused, falando: voice.speaking};
 saved["biblia.som.v1"] = JSON.stringify({background: true});
 visibility = "visible"; narracao.play(); visibility = "hidden"; onVisibility();
 out.telaApagada = {narracaoSegue: !narracao.paused};
+// Um "Ouvir" que só começa depois de a aba ir para trás (a busca demorou) não fala no fundo.
+saved["biblia.som.v1"] = "{}"; narracao.pause();
+const tarde = voice(new Player(), () => stopped.push("tarde"));
+tarde.play(); out.comecouEscondida = {parou: tarde.paused, avisou: stopped.includes("tarde"), falando: voice.speaking};
+// Players de um uso só saem do registro quando acabam ou são descartados; a narração fica.
+visibility = "visible";
+for (const p of [ouvir, nota, tarde]) p.fire("emptied");
+out.registro = voice.players;
 out.volumes = ducks;
 console.log(JSON.stringify(out));

@@ -65,7 +65,9 @@ window.verseClipAudio = (clip, onEnd) => {
 // enquanto fala. Uma voz nova encerra a anterior, e esconder a aba pausa as vozes, a não ser que a
 // pessoa tenha ligado "Continuar com a tela apagada" em Sons e música.
 (() => {
-  const voices = new Map();            // <audio> → função que devolve o botão dele ao estado parado
+  // <audio> → função que devolve o botão dele ao estado parado. Players de um uso só (com essa função)
+  // saem daqui quando terminam ou são descartados; o da narração (sem função) é reaproveitado e fica.
+  const voices = new Map();
   let speaking = 0;
   const tell = () => window.dispatchEvent(new CustomEvent("biblia:voice", {detail: speaking}));
   const halt = el => {
@@ -88,14 +90,21 @@ window.verseClipAudio = (clip, onEnd) => {
     if (!el || voices.has(el)) return el;
     voices.set(el, stop || null);
     let on = false;
-    el.addEventListener("play", () => { if (!on) { on = true; speaking++; } hush(el); tell(); });
+    el.addEventListener("play", () => {
+      // Pedido que terminou de carregar com a aba já escondida: não começa a falar no fundo.
+      if (document.visibilityState === "hidden" && !keepPlaying()) { halt(el); return; }
+      if (!on) { on = true; speaking++; }
+      hush(el); tell();
+    });
     const down = () => { if (on) { on = false; speaking = Math.max(0, speaking - 1); tell(); } };
     for (const type of ["pause", "ended", "emptied", "error"]) el.addEventListener(type, down);
+    if (stop) for (const type of ["ended", "emptied", "error"]) el.addEventListener(type, () => voices.delete(el));
     return el;
   };
   register.hush = () => hush(null);    // antes de usar a voz do aparelho, que não passa por um <audio>
   register.keepPlaying = keepPlaying;
   Object.defineProperty(register, "speaking", {get: () => speaking});
+  Object.defineProperty(register, "players", {get: () => voices.size});
   window.BibliaVoice = register;
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && !keepPlaying()) hush(null);

@@ -178,4 +178,6 @@ class AudioControl(TestCase):
         self.assertEqual(out["fim"], {"falando": 0})
         self.assertEqual(out["abaEscondida"], {"narracaoPausada": True, "falando": 0})
         self.assertEqual(out["telaApagada"], {"narracaoSegue": True})
+        self.assertEqual(out["comecouEscondida"], {"parou": True, "avisou": True, "falando": 0})
+        self.assertEqual(out["registro"], 1)              # só a narração, que é reaproveitada
         self.assertNotIn(0, out["volumes"][:3])        # trocar de voz não devolve a música ao volume cheio no meio
