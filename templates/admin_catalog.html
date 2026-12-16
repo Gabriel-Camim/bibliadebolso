@@ -7,7 +7,7 @@
     <p>Anúncios de <strong>varejo</strong> (uma unidade, com combo 2 e 3 unidades) e de <strong>lote</strong> (pacotes com preço por faixa de quantidade). Configure preço, estoque, custo, desconto e frete de cada um.</p></div></div>
   {{ nav('catalog') }}
   <article class="card"><h2>Regras gerais</h2>
-    <p class="note">Combo no varejo: {{ bundle2 }}% com 2 unidades e {{ bundle3 }}% com 3 ou mais. Frete grátis a partir de {{ money(free_at) }} (vale para todos). Valores por estado, retirada, PIX e prazos em <a href="{{ url_for('shop.admin_config') }}">Configuração da loja</a>.</p></article>
+    <p class="note">Combo no varejo: {{ bundle2 }}% com 2 unidades e {{ bundle3 }}% com 3 ou mais. Frete grátis a partir de {{ money(free_at) }} (vale para todos). Valores por estado, retirada e prazos em <a href="{{ url_for('shop.admin_config') }}">Configuração da loja</a>.</p></article>
   <article class="card table-card"><div class="scroll"><table><thead><tr><th>Anúncio</th><th>Tipo</th><th class="n">Preço</th><th class="n">Custo</th><th class="n">Margem</th><th>Faixas</th><th>Frete</th><th class="n">Estoque</th><th></th></tr></thead><tbody>
     {% for p in products %}<tr>
       <td><strong>{{ p.name }}</strong>{% if not p.active %} <span class="pill">rascunho</span>{% endif %}<br><small class="muted">{{ p.sku or p.slug }}{% if p.kind == 'lote' %} · {{ p.pack_qty }} un. por item · mín. {{ p.min_qty }}{% endif %}</small></td>

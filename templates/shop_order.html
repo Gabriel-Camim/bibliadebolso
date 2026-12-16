@@ -9,7 +9,7 @@
   <div class="order-grid">
     <div class="card">
       <ol class="timeline track">{% for label, stamp, state, text in timeline %}<li class="{{ state }}"><span></span><div><strong>{{ label }}</strong>{% if stamp %}<small>{{ stamp|billing_time }}</small>{% elif state == 'now' %}<small>{{ text }}</small>{% endif %}</div></li>{% endfor %}</ol>
-      {% if eta %}<p class="shop-fine">{{ icon('truck',14) }} Previsão de entrega: <strong>{{ eta }}</strong> (estimativa; depende da transportadora).</p>{% endif %}
+      {% if eta %}<p class="shop-fine">{{ icon('truck',14) }} Previsão de entrega: <strong>{{ eta }}</strong> (estimativa em dias úteis, sem contar feriados; depende da transportadora).</p>{% endif %}
       {% if o.status == 'pending' and o.method == 'stripe' %}
         <form method="post" action="{{ url_for('shop.pay_again', order_id=o.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button class="button primary" {{ 'disabled' if not stripe_ready }}>Pagar agora</button></form>
@@ -31,6 +31,12 @@
   {% if codes %}<div class="card nfc-box"><h2>{{ icon('nfc',20) }} Ative o seu chaveiro</h2>
     <p>Cada Bíblia NFC já chega com a tag gravada. Se o endereço não abrir, grave um destes links na tag com qualquer app de NFC.</p>
     {% for c in codes %}<p><code>{{ base }}/n/{{ c.code }}</code> <small>{{ c.taps }} toque(s)</small></p>{% endfor %}</div>{% endif %}
+  <aside class="card order-help"><h2>Precisa de ajuda?</h2>
+    <p>Fale com a gente informando o pedido #{{ o.number }}.</p>
+    <p class="help-actions">{% if whatsapp %}<a class="button secondary small" href="https://wa.me/{{ whatsapp }}?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20pedido%20%23{{ o.number }}" rel="noopener">WhatsApp</a>{% endif %}
+      <a class="button secondary small" href="mailto:{{ support_email }}?subject=Pedido%20%23{{ o.number }}">{{ support_email }}</a>
+      <a class="button secondary small" href="{{ url_for('shop.policy') }}">Trocas e garantia</a></p>
+    <p class="shop-fine">Para voltar a esta página depois, use <a href="{{ url_for('shop.track') }}">Acompanhar pedido</a> com o número e o e-mail da compra.</p></aside>
   {% if o.status in ('shipped','delivered') and not review %}
   <form class="card review-form" method="post" action="{{ url_for('shop.review', order_id=o.id) }}"><h2>Como foi?</h2>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
