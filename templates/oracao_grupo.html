@@ -7,6 +7,25 @@
     <p>{{ people|length }} de {{ max_people }} pessoas: {% for p in people %}{{ first_name(p.name) }}{{ ', ' if not loop.last }}{% endfor %}.</p></div>
     <a class="button secondary" href="{{ url_for('prayer.groups') }}">Meus grupos</a></div>
 
+  {% if trail %}
+  <section class="card grp-trail" aria-labelledby="grp-trail-title">
+    <span class="tag">{{ icon('route',14) }} Trilha do grupo</span>
+    <h2 id="grp-trail-title"><a href="{{ url_for('reading_plans.detail', slug=trail.plan.slug) }}">{{ trail.plan.title }}</a></h2>
+    <p class="muted">{{ trail.total }} dias. Só aparece aqui o progresso de quem escolheu participar.</p>
+    <ul class="grp-trail-people">
+      {% for p in trail.people %}<li><span>{{ first_name(p.name) }}</span><progress value="{{ p.done }}" max="{{ trail.total }}" aria-label="Dias lidos por {{ first_name(p.name) }}"></progress><small>{{ p.done }}/{{ trail.total }}</small></li>
+      {% else %}<li class="muted">Ninguém participou ainda.</li>{% endfor %}
+    </ul>
+    <div class="btn-row">
+      <form method="post" action="{{ url_for('prayer.group_trail_join', code=group.code) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if trail.joined %}<button class="button secondary small" name="action" value="leave" type="submit">Sair da trilha</button>
+        {% else %}<button class="button primary small" type="submit">Participar da trilha</button>{% endif %}</form>
+      <a class="button secondary small" href="{{ url_for('reading_plans.detail', slug=trail.plan.slug) }}">Abrir a trilha</a>
+      {% if is_owner %}<form method="post" action="{{ url_for('prayer.group_trail', code=group.code) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" name="action" value="stop" type="submit">Encerrar</button></form>{% endif %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="card grp-form">
     <h2>Fazer um pedido</h2>
     <form method="post" action="{{ url_for('prayer.request_add', code=group.code) }}">

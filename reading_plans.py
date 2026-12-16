@@ -184,7 +184,15 @@ def detail(slug, day=None):
         """, (reading.book, reading.chapter, reading.last, reading.first)).fetchall()
     count = sum(item.key in completed for item in plan.readings)
     related = [other for other in PLANS.values() if other.category == plan.category and other.slug != slug][:2]
-    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
+    groups, lines = [], []
+    if g.user:
+        db = get_db()
+        groups = db.execute("""SELECT g.code, g.name, g.owner_id, t.plan_slug AS trail FROM prayer_groups g
+                               JOIN prayer_members m ON m.group_id=g.id LEFT JOIN prayer_group_trails t ON t.group_id=g.id
+                               WHERE m.user_id=? ORDER BY m.joined_at DESC""", (g.user["id"],)).fetchall()
+        lines = db.execute("SELECT id, body, created_at FROM diary_entries WHERE user_id=? AND prompt=? ORDER BY created_at DESC LIMIT 5",
+                           (g.user["id"], reading.question)).fetchall()
+    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading, groups=groups, lines=lines,
                            verses=verses, completed=completed, count=count, related=related)
 
 

@@ -209,7 +209,17 @@ def _clean(fields):
     prompt = fields.get("prompt") or None
     if prompt is not None and (not isinstance(prompt, str) or prompt != todays_prompt()):
         prompt = None              # só vale a pergunta do dia atual
-    tags = ",".join(_tags(fields.get("tags", "") if isinstance(fields.get("tags", ""), str) else ""))
+    tag_list = _tags(fields.get("tags", "") if isinstance(fields.get("tags", ""), str) else "")
+    trail = fields.get("trail")
+    if isinstance(trail, str) and ":" in trail:
+        # Linha escrita num dia de trilha: guarda a pergunta do dia da trilha e marca com o nome dela.
+        import reading_plans
+        slug, _, number = trail.partition(":")
+        plan = reading_plans.PLANS.get(slug)
+        if plan is not None and number.isdigit() and 1 <= int(number) <= len(plan.readings):
+            prompt = plan.readings[int(number) - 1].question
+            tag_list = [slug] + [t for t in tag_list if t != slug][:4]
+    tags = ",".join(tag_list)
     prayer = 1 if str(fields.get("is_prayer", "")).lower() in {"1", "true", "on", "sim"} else 0
     return body.strip(), mood, tags, prompt, prayer
 
@@ -218,7 +228,7 @@ def _done(message, status=200):
     if request.is_json or request.accept_mimetypes.best == "application/json":
         return jsonify(message=message), status
     flash(message, "toast")
-    return redirect(request.form.get("next") if (request.form.get("next") or "").startswith("/diario") else url_for("diary.index"), code=303)
+    return redirect(request.form.get("next") if re.match(r"^/(diario|trilhas/[a-z0-9-]+/dia/\d+)(\?|#|$)", request.form.get("next") or "") else url_for("diary.index"), code=303)
 
 
 @bp.post("/diario")

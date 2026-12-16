@@ -9,7 +9,7 @@ from app import create_app
 from core import get_db
 
 
-class DiaryTests(TestCase):
+class DiaryBase:
     def setUp(self):
         folder = self.enterContext(TemporaryDirectory())
         self.app = create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=Path(folder) / "d.db"))
@@ -29,6 +29,9 @@ class DiaryTests(TestCase):
     def post(self, path, **data):
         return self.client.post(path, data={"csrf_token": "t", **data})
 
+
+
+class DiaryTests(DiaryBase, TestCase):
     def test_requires_login(self):
         anon = self.app.test_client()
         r = anon.get("/diario")
@@ -121,3 +124,61 @@ class DiaryTests(TestCase):
         html = self.client.get("/").get_data(as_text=True)
         self.assertIn('href="/diario"', html)
         self.assertIn("Disallow: /diario", self.client.get("/robots.txt").get_data(as_text=True))
+
+
+class TrailIntegration(DiaryBase, TestCase):
+    """Etapa 13: dia de trilha escreve no diário e grupo de oração faz a trilha junto."""
+
+    def test_trail_day_line_goes_to_diary_with_the_question_and_trail_tag(self):
+        import reading_plans
+        slug = next(iter(reading_plans.PLANS))
+        plan = reading_plans.PLANS[slug]
+        page = self.client.get(f"/trilhas/{slug}/dia/1").get_data(as_text=True)
+        self.assertIn("Escrever no diário", page)
+        self.assertIn('class="rp-map"', page)
+        r = self.post("/diario", body="Aprendi a esperar", trail=f"{slug}:1", next=f"/trilhas/{slug}/dia/1")
+        self.assertEqual(r.status_code, 303)
+        self.assertTrue(r.location.endswith(f"/trilhas/{slug}/dia/1"))
+        diary_page = self.client.get("/diario?marcador=" + slug).get_data(as_text=True)
+        self.assertIn("Aprendi a esperar", diary_page)
+        self.assertIn(plan.readings[0].question, diary_page)
+        again = self.client.get(f"/trilhas/{slug}/dia/1").get_data(as_text=True)
+        self.assertIn("Aprendi a esperar", again)
+
+    def test_trail_hijack_via_next_is_ignored(self):
+        r = self.post("/diario", body="x", next="//evil.example/")
+        self.assertTrue(r.location.endswith("/diario"))
+
+    def test_group_trail_flow_and_opt_in_progress(self):
+        import reading_plans
+        slug = next(iter(reading_plans.PLANS))
+        self.post("/oracao/grupos/novo", name="Família")
+        with self.app.app_context():
+            code = get_db().execute("SELECT code FROM prayer_groups").fetchone()[0]
+            get_db().execute("INSERT INTO prayer_members(group_id,user_id,joined_at) VALUES(1,2,0)")
+            get_db().commit()
+        self.assertIn("Começar com Família", self.client.get(f"/trilhas/{slug}/dia/1").get_data(as_text=True))
+        self.assertEqual(self.post(f"/oracao/grupos/{code}/trilha", slug=slug).status_code, 303)
+        page = self.client.get(f"/oracao/grupos/{code}").get_data(as_text=True)
+        self.assertIn("Trilha do grupo", page)
+        self.assertIn("Ana", page)                       # quem começou participa
+        self.login(2)
+        page2 = self.client.get(f"/oracao/grupos/{code}").get_data(as_text=True)
+        self.assertNotIn("Beto</span><progress", page2)    # Beto ainda não escolheu participar
+        self.assertEqual(self.post(f"/oracao/grupos/{code}/trilha", slug=slug).status_code, 403)  # só o dono troca
+        self.post(f"/oracao/grupos/{code}/trilha/participar")
+        self.assertIn("Beto</span><progress", self.client.get(f"/oracao/grupos/{code}").get_data(as_text=True))
+        self.assertEqual(self.post(f"/oracao/grupos/{code}/trilha", action="stop").status_code, 403)
+        self.login(1)
+        self.assertEqual(self.post(f"/oracao/grupos/{code}/trilha", action="stop").status_code, 303)
+        self.assertNotIn("grp-trail-title", self.client.get(f"/oracao/grupos/{code}").get_data(as_text=True))
+
+    def test_completion_art_button_and_script(self):
+        import reading_plans
+        slug = next(iter(reading_plans.PLANS))
+        plan = reading_plans.PLANS[slug]
+        for number in range(1, len(plan.readings) + 1):
+            self.post(f"/trilhas/{slug}/dia/{number}/progresso", state="read")
+        page = self.client.get(f"/trilhas/{slug}/dia/1").get_data(as_text=True)
+        self.assertIn("data-trail-art", page)
+        self.assertIn("trail_art.js", page)
