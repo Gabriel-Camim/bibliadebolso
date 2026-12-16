@@ -1417,23 +1417,31 @@ def _owner_notice(db, kind, text):
         current_app.logger.warning("Falha ao enfileirar o aviso %s", kind)
 
 
-def order_for_adjustment(db, obj):
-    """Acha o pedido da loja de um reembolso ou contestação. Pode consultar a Stripe,
-    então billing._prepare_event chama esta função fora da transação."""
+def prepare_adjustment(db, obj, kind):
+    """Acha o pedido da loja de um reembolso ou contestação. Consulta a Stripe,
+    então billing._prepare_event chama esta função fora da transação.
+    Devolve None quando não é da loja, ou {"shop_order": id, "refunded": centavos já reembolsados na cobrança}."""
+    from billing import _stripe
     order_id = (obj.get("metadata") or {}).get("shop_order")
     intent = obj.get("payment_intent")
     intent = intent.get("id") if isinstance(intent, dict) else intent
     if not order_id and intent:
         # O checkout da loja grava shop_order nos metadados do PaymentIntent.
-        from billing import _stripe
         order_id = (_stripe("payment_intents/" + intent).get("metadata") or {}).get("shop_order")
-    if order_id and db.execute("SELECT 1 FROM shop_orders WHERE id=?", (order_id,)).fetchone():
-        return order_id
-    return None
+    if not (order_id and db.execute("SELECT 1 FROM shop_orders WHERE id=?", (order_id,)).fetchone()):
+        return None
+    refunded = 0
+    charge = obj.get("charge")
+    charge = charge.get("id") if isinstance(charge, dict) else charge
+    if kind.startswith("refund.") and charge:
+        # Vários reembolsos parciais podem somar o total. A cobrança traz a soma já reembolsada.
+        refunded = int(_stripe("charges/" + charge).get("amount_refunded") or 0)
+    return {"shop_order": order_id, "refunded": refunded}
 
 
-def on_adjustment(db, order_id, obj, kind, stamp):
+def on_adjustment(db, order_id, obj, kind, stamp, refunded=0):
     """Chamado por billing._process_event, dentro da transação, para reembolsos e contestações da loja."""
+    from billing import StripeUnavailable
     row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
     if row is None:
         return
@@ -1442,9 +1450,13 @@ def on_adjustment(db, order_id, obj, kind, stamp):
         # Reembolso pendente ou recusado não muda nada. Parcial só avisa: o pedido segue valendo.
         if obj.get("status") != "succeeded":
             return
-        if amount >= row["total"]:
+        if row["status"] in ("pending", "awaiting_pix", "cancelled"):
+            # O reembolso chegou antes da confirmação do pagamento. Pedimos à Stripe para
+            # reenviar depois, em vez de esquecer o reembolso e marcar o pedido como pago.
+            raise StripeUnavailable
+        if max(amount, refunded) >= row["total"]:
             apply_refund(db, row, stamp)
-        else:
+        elif row["status"] != "refunded":
             _owner_notice(db, "pedido_reembolsado",
                           f"↩️ Reembolso parcial no pedido #{row['number']} · {_money(amount)} de {_money(row['total'])}. O pedido continua ativo.")
     elif kind == "charge.dispute.funds_withdrawn":

@@ -447,3 +447,14 @@ class MelhorEnvioTest(TestCase):
     def test_package_grows_with_units(self):
         box = melhor_envio.package(4, 0, {})
         self.assertEqual((box["width"], box["height"], box["length"], box["weight"]), (11, 6, 16, 0.48))
+
+
+class PartyDocumentTest(TestCase):
+    def test_alphanumeric_cnpj_keeps_its_letters_and_goes_as_company_document(self):
+        party = melhor_envio._party("Loja", "12.ABC.345/01DE-35", "Rua", "1", "", "Centro", "Cidade", "SP",
+                                    "01001-000", "11999990000", "a@example.invalid")
+        self.assertEqual(party["company_document"], "12ABC34501DE35")
+        self.assertNotIn("document", party)
+        person = melhor_envio._party("Ana", "529.982.247-25", "Rua", "1", "", "Centro", "Cidade", "SP",
+                                     "01001-000", "11999990000", "a@example.invalid")
+        self.assertEqual(person["document"], "52998224725")

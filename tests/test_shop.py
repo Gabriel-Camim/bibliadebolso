@@ -369,9 +369,13 @@ class ShopTest(TestCase):
         total = self.query("SELECT total FROM shop_orders")[0][0]
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(23,)])
 
+        refunded = {"cents": 0}
+
         def stripe_with_intent(path, fields=None, **kwargs):
             if path == "payment_intents/pi_loja":
                 return {"id": "pi_loja", "metadata": {"shop_order": order_id}}
+            if path == "charges/ch_loja":
+                return {"id": "ch_loja", "amount_refunded": refunded["cents"]}
             raise AssertionError("consulta inesperada: " + path)
         self.stripe.side_effect = stripe_with_intent
         dispute = {"id": "dp_1", "amount": total, "currency": "brl", "charge": "ch_loja", "payment_intent": "pi_loja",
@@ -381,6 +385,7 @@ class ShopTest(TestCase):
         # Um reembolso parcial avisa, mas o pedido continua valendo.
         partial = {"id": "re_1", "amount": 1000, "currency": "brl", "status": "succeeded",
                    "charge": "ch_loja", "payment_intent": "pi_loja"}
+        refunded["cents"] = 1000
         self.assertEqual(self.webhook("evt_parcial", "refund.created", partial), 204)
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
         # Um reembolso integral feito no painel da Stripe chega ao pedido e devolve o estoque.
@@ -388,11 +393,57 @@ class ShopTest(TestCase):
                    "charge": "ch_loja", "payment_intent": "pi_loja"}
         self.assertEqual(self.webhook("evt_pendente", "refund.created", pending), 204)
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
+        refunded["cents"] = 1000 + total
         self.assertEqual(self.webhook("evt_integral", "refund.updated", dict(pending, status="succeeded")), 204)
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
         # A repetição não devolve o estoque duas vezes.
         self.assertEqual(self.webhook("evt_integral_2", "refund.updated", dict(pending, status="succeeded")), 204)
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
+
+    def test_partial_refunds_that_add_up_to_the_total_refund_the_order(self):
+        order_id = self.pay(1)
+        total = self.query("SELECT total FROM shop_orders")[0][0]
+        refunded = {"cents": 0}
+
+        def stripe_with_intent(path, fields=None, **kwargs):
+            if path == "payment_intents/pi_loja":
+                return {"id": "pi_loja", "metadata": {"shop_order": order_id}}
+            if path == "charges/ch_loja":
+                return {"id": "ch_loja", "amount_refunded": refunded["cents"]}
+            raise AssertionError("consulta inesperada: " + path)
+        self.stripe.side_effect = stripe_with_intent
+        first, second = 2000, total - 2000
+        for event_id, refund_id, value in (("evt_a", "re_a", first), ("evt_b", "re_b", second)):
+            refunded["cents"] += value
+            self.assertEqual(self.webhook(event_id, "refund.created", {
+                "id": refund_id, "amount": value, "currency": "brl", "status": "succeeded",
+                "charge": "ch_loja", "payment_intent": "pi_loja"}), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
+
+    def test_refund_that_arrives_before_the_payment_is_redelivered(self):
+        self.add(self.guest, 1)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        total = self.query("SELECT total FROM shop_orders")[0][0]
+
+        def stripe_with_intent(path, fields=None, **kwargs):
+            if path == "payment_intents/pi_loja":
+                return {"id": "pi_loja", "metadata": {"shop_order": order_id}}
+            if path == "charges/ch_loja":
+                return {"id": "ch_loja", "amount_refunded": total}
+            raise AssertionError("consulta inesperada: " + path)
+        self.stripe.side_effect = stripe_with_intent
+        refund = {"id": "re_cedo", "amount": total, "currency": "brl", "status": "succeeded",
+                  "charge": "ch_loja", "payment_intent": "pi_loja"}
+        # Antes da confirmação, a Stripe recebe 503 e reenvia depois.
+        self.assertEqual(self.webhook("evt_cedo", "refund.created", refund), 503)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("pending",)])
+        paid = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
+        self.assertEqual(self.webhook("evt_pago", "checkout.session.completed", paid), 204)
+        self.assertEqual(self.webhook("evt_cedo", "refund.created", refund), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
 
     def test_reminder_reaches_checkouts_that_stripe_expired_and_brings_the_cart_back(self):
