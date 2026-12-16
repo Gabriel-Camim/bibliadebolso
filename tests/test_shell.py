@@ -78,3 +78,10 @@ class ShellAndHome(TestCase):
         html = self.client.get("/").get_data(as_text=True)
         self.assertIn("data-continue-read hidden", html)
         self.assertNotIn("Dia 2 de", html)
+
+    def test_listen_button_knows_where_the_prerecorded_narration_lives(self):
+        self.assertIn('data-narration=""', self.client.get("/").get_data(as_text=True))
+        self.app.config["BIBLE_AUDIO_BASE_URL"] = "https://audio.exemplo.invalid/"
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn('data-narration="https://audio.exemplo.invalid"', html)
+        self.assertRegex(html, r'id="verse-text" data-book="[A-Z0-9]+" data-chapter="\d+" data-start="\d+"')

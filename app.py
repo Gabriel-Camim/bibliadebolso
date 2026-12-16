@@ -36,6 +36,7 @@ import corpus
 import journey
 import library
 import reading_plans
+import bible_narration
 import seo
 import sky
 import donations
@@ -274,7 +275,7 @@ def create_app(config=None):
         saved, bookmarked = draw_marks(verse, receipt)
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
                                bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
-                               plans=reading_plans.PLANS, sky=sky.phase(),
+                               plans=reading_plans.PLANS, sky=sky.phase(), narration_base=bible_narration.base_url(),
                                resume=reading_plans.continue_trail(g.user["id"]) if g.user else None)
 
     @app.post("/leitor/novo")

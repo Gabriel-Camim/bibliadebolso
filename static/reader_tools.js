@@ -175,11 +175,41 @@
       speech.lang = "pt-BR"; speech.rate = .92; speech.onend = speech.onerror = stop;
       speechSynthesis.speak(speech);
     };
+    // 1) narração pronta do capítulo, só o trecho do versículo; 2) voz gerada (/api/voz/fluxo); 3) voz do aparelho.
+    const narrationBase = (listenButton.dataset.narration || "").replace(/\/$/, "");
+    let narrationIndex = null;
+    const pad = n => String(n).padStart(3, "0");
+    async function narratedSegment() {
+      const box = verseElement;
+      if (!narrationBase || !box.dataset.book) return null;
+      try {
+        if (!narrationIndex) narrationIndex = await fetch(narrationBase + "/index.json").then(r => r.ok ? r.json() : Promise.reject());
+        const book = box.dataset.book, chapter = box.dataset.chapter, start = Number(box.dataset.start);
+        if (!(narrationIndex[book] && narrationIndex[book][chapter])) return null;
+        const base = narrationBase + "/" + book + "/" + pad(chapter);
+        const meta = await fetch(base + ".json").then(r => r.ok ? r.json() : Promise.reject());
+        const marks = meta.v || [];
+        const at = marks.findIndex(m => m[0] === start);
+        if (at < 0) return null;
+        const from = marks[at][1], to = marks[at + 1] ? marks[at + 1][1] : meta.d;
+        return {src: base + ".mp3", from, to};
+      } catch { return null; }
+    }
     listenButton.addEventListener("click", async () => {
       if (listenButton.getAttribute("aria-pressed") === "true") { stop(); return; }
       const c = current();
       listenButton.setAttribute("aria-pressed", "true");
       listenButton.querySelector("span").textContent = "Parar";
+      const verseAtClick = verseElement.dataset.start + verseElement.dataset.chapter + verseElement.dataset.book;
+      const piece = await narratedSegment();
+      if (listenButton.getAttribute("aria-pressed") !== "true" || verseAtClick !== verseElement.dataset.start + verseElement.dataset.chapter + verseElement.dataset.book) return;
+      if (piece) {
+        audio = new Audio(piece.src);
+        audio.addEventListener("loadedmetadata", () => { audio.currentTime = piece.from; }, {once: true});
+        audio.addEventListener("timeupdate", () => { if (audio && audio.currentTime >= piece.to - .05) stop(); });
+        audio.onended = stop;
+        try { await audio.play(); return; } catch { if (audio) { audio.pause(); audio = null; } }
+      }
       const id = document.querySelector("#study-link").pathname.split("/").pop();
       audio = new Audio("/api/voz/fluxo?parts=verso&verse=" + encodeURIComponent(id));
       audio.onended = stop;

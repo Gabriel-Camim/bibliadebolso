@@ -211,7 +211,11 @@ if (draw) {
       const response = await fetch("/leitor/novo", {method:"POST",headers:{"X-CSRF-Token":draw.dataset.token}});
       if (!response.ok) throw Error();
       const verse = await response.json();
-      document.querySelector("#verse-text").textContent = verse.text;
+      const verseBox = document.querySelector("#verse-text");
+      verseBox.textContent = verse.text;
+      const size = verse.text.length;
+      verseBox.dataset.size = size < 77 ? "xl" : size < 120 ? "lg" : size < 171 ? "md" : "sm";     // o tamanho da letra acompanha o do versículo
+      Object.assign(verseBox.dataset, {book: verse.book, chapter: String(verse.chapter), start: String(verse.start_verse)});
       document.querySelector("#verse-reference").textContent = verse.reference;
       studyLink.href = verse.study_url;
       document.dispatchEvent(new CustomEvent("verse:changed", {detail:{id:verse.verse_id, study_url:verse.study_url}}));

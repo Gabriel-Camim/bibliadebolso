@@ -25,11 +25,11 @@
   <div class="p-content">
     <h1 id="palavra">{{ icon('sunrise',22) }} Versículo para você</h1>
     <div id="reading" aria-live="polite" aria-atomic="true">
-      <blockquote id="verse-text" data-size="{{ 'xl' if verse.text|length < 77 else 'lg' if verse.text|length < 120 else 'md' if verse.text|length < 171 else 'sm' }}">{{ verse.text }}</blockquote>
+      <blockquote id="verse-text" data-book="{{ verse.book_code }}" data-chapter="{{ verse.chapter }}" data-start="{{ verse.start_verse }}" data-size="{{ 'xl' if verse.text|length < 77 else 'lg' if verse.text|length < 120 else 'md' if verse.text|length < 171 else 'sm' }}">{{ verse.text }}</blockquote>
       <p class="reference" id="verse-reference">{{ verse.reference }}</p>
     </div>
     <div class="p-actions">
-      <button class="p-listen" type="button" data-verse-listen aria-pressed="false" hidden>{{ icon('play',17) }}<span>Ouvir</span></button>
+      <button class="p-listen" type="button" data-verse-listen data-narration="{{ narration_base }}" aria-pressed="false" hidden>{{ icon('play',17) }}<span>Ouvir</span></button>
       <a class="p-study ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',18) }} Estudar com a IA</a>
       {% if draw_token %}
       <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
