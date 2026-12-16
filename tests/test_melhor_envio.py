@@ -369,6 +369,51 @@ class MelhorEnvioTest(TestCase):
                 shop.on_session(db, {"metadata": {"shop_order": order_id}, "payment_status": "paid"}, "checkout.session.completed")
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")
 
+    def test_open_orders_hold_stock_so_the_last_unit_is_not_sold_twice(self):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_products SET stock=1 WHERE slug='biblia-nfc'")
+        other = self.app.test_client()
+        with other.session_transaction() as session:
+            session["_csrf"] = "csrf-other"
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(other, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 1)
+        self.post(other, "/loja/finalizar", me_service="1", **{**ADDRESS, "email": "outra@example.invalid"})
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 1)       # o segundo não passa
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)              # quem refaz o seu não disputa consigo
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 2)
+
+    def test_refund_button_returns_the_money_on_stripe_and_only_then_marks_the_order(self):
+        import billing
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        path = f"/ademir/loja/pedidos/{order_id}"
+        self.post(self.owner, path, action="pago")
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET method='stripe', session_id='cs_1' WHERE id=?", (order_id,))
+        calls = []
+
+        def fake(route, fields=None, **kw):
+            calls.append((route, fields))
+            if route.startswith("checkout/sessions/"):
+                return {"payment_intent": "pi_1"}
+            return {"id": "re_1"}
+
+        with patch("billing._stripe", side_effect=billing.StripeUnavailable):
+            self.post(self.owner, path, action="reembolsar_stripe")
+        self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")          # Stripe fora: nada muda
+        with patch("billing._stripe", side_effect=fake):
+            self.post(self.owner, path, action="reembolsar_stripe")
+        self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "refunded")
+        refund = next(c for c in calls if c[0] == "refunds")[1]
+        self.assertEqual(refund["payment_intent"], "pi_1")
+
     def test_product_page_has_a_calculate_button(self):
         self.assertIn('class="button secondary me-go"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 

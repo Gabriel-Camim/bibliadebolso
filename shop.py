@@ -897,6 +897,12 @@ def checkout():
     cost_total = sum(p["cost_cents"] * q for p, q in priced["lines"])
     db.execute("BEGIN IMMEDIATE")
     try:
+        short = _unavailable(db, lines, coupon, email)             # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
+        if short:
+            db.rollback()
+            for message in short:
+                flash(message)
+            return redirect(url_for("shop.checkout", method=method, delivery=delivery), code=303)
         db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
                       city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
                       gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
@@ -926,6 +932,47 @@ def checkout():
     if method == "pix":
         return redirect(url_for("shop.order", order_id=order_id), code=303)
     return _start_stripe(order_id)
+
+
+RESERVE_SECONDS = 35 * 60          # a sessão da Stripe expira em 31 min; pedidos pendentes seguram o estoque até lá
+PIX_RESERVE_SECONDS = 48 * 3600
+
+
+def _reserved_orders(db, except_email=""):
+    """Pedidos ainda não pagos que seguram estoque e cupom: (linhas, cupom)."""
+    now = _now()
+    rows = db.execute("""SELECT items, coupon FROM shop_orders WHERE ((status='pending' AND created>?)
+                         OR (status='awaiting_pix' AND created>?)) AND lower(email)<>lower(?)""",
+                      (now - RESERVE_SECONDS, now - PIX_RESERVE_SECONDS, except_email)).fetchall()
+    return [(json.loads(r["items"]), r["coupon"]) for r in rows]
+
+
+def _unavailable(db, lines, coupon, email=""):
+    """Mensagens se o estoque (menos o que outros pedidos em aberto seguram) ou o cupom não cobrem este pedido."""
+    held = {}
+    coupon_held = 0
+    for items, code in _reserved_orders(db, email):       # quem refaz o próprio pedido não disputa com ele mesmo
+        if coupon and code == coupon["code"]:
+            coupon_held += 1
+        for line in items:
+            base = line.get("base") or line["slug"]
+            held[base] = held.get(base, 0) + line["qty"] * max(1, line.get("pack", 1))
+    need = {}
+    names = {}
+    for line in lines:
+        base = line["base"]
+        need[base] = need.get(base, 0) + line["qty"] * max(1, line.get("pack", 1))
+        names[base] = line["name"]
+    messages = []
+    for base, units in need.items():
+        row = db.execute("SELECT stock FROM shop_products WHERE slug=?", (base,)).fetchone()
+        free = max(0, (row["stock"] if row else 0) - held.get(base, 0))
+        if units > free:
+            messages.append(f"“{names[base]}” tem apenas {free} disponível agora (outros pedidos em andamento seguram o resto)."
+                            if free else f"“{names[base]}” esgotou enquanto você finalizava.")
+    if coupon and "max_uses" in coupon.keys() and coupon["max_uses"] is not None and coupon["uses"] + coupon_held >= coupon["max_uses"]:
+        messages.append("Esse cupom acabou de ser usado por outro pedido.")
+    return messages
 
 
 # ───────────────────────── CEP e endereço salvo ─────────────────────────
@@ -1434,6 +1481,21 @@ def admin_order(order_id):
     if request.method == "POST":
         action = request.form.get("action")
         now = _now()
+        if action == "reembolsar_stripe":
+            if row["status"] not in ("paid", "preparing", "shipped", "delivered") or row["method"] != "stripe" or not row["session_id"]:
+                flash("Este pedido não tem pagamento na Stripe para reembolsar.")
+                return redirect(url_for("shop.admin_order", order_id=order_id), code=303)
+            from billing import StripeUnavailable, _stripe
+            try:
+                intent = (_stripe("checkout/sessions/" + row["session_id"]).get("payment_intent") or "")
+                if not intent:
+                    raise StripeUnavailable
+                _stripe("refunds", {"payment_intent": intent, "reason": "requested_by_customer",
+                                    "metadata[shop_order]": order_id}, idem=f"shop-refund-{order_id}")
+            except StripeUnavailable:
+                flash("Não consegui reembolsar na Stripe agora. Nada foi alterado no pedido; confira no painel da Stripe e tente de novo.")
+                return redirect(url_for("shop.admin_order", order_id=order_id), code=303)
+            action = "reembolsar"            # o dinheiro já voltou: registra no pedido, devolve ao estoque e estorna a comissão
         db.execute("BEGIN IMMEDIATE")
         try:
             if action == "pago":
@@ -1452,7 +1514,7 @@ def admin_order(order_id):
                 db.execute("UPDATE shop_orders SET status='delivered',delivered_at=? WHERE id=? AND status='shipped'", (now, order_id))
             elif action == "cancelar":
                 db.execute("UPDATE shop_orders SET status='cancelled' WHERE id=? AND status IN ('pending','awaiting_pix')", (order_id,))
-            elif action == "reembolsar":
+            elif action in ("reembolsar", "reembolso_manual"):
                 if db.execute("UPDATE shop_orders SET status='refunded' WHERE id=? AND status IN ('paid','preparing','shipped','delivered')",
                               (order_id,)).rowcount:
                     for line in json.loads(row["items"]):

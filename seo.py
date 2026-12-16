@@ -1,5 +1,7 @@
 """robots.txt, sitemap.xml, service worker e página offline."""
-from flask import g, Blueprint, Response, current_app, render_template, url_for
+from flask import g, Blueprint, Response, current_app, render_template, request, url_for
+
+from accounts import admin_required
 
 bp = Blueprint("seo", __name__)
 PUBLIC_PAGES = ("reader", "bible.index", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
@@ -47,3 +49,15 @@ def service_worker():
 def offline():
     g.user = None            # o service worker guarda esta página para todos: nada da conta de quem a instalou
     return render_template("offline.html")
+
+
+@bp.get("/ademir/ip")
+@admin_required
+def client_ip_diagnostic():
+    """Mostra só os cabeçalhos que dizem de onde você veio, para decidir qual deles o limite por IP pode confiar."""
+    names = ("X-Forwarded-For", "X-Real-Ip", "CF-Connecting-IP", "True-Client-IP", "Fly-Client-IP", "Forwarded", "X-Forwarded-Proto")
+    seen = {name: request.headers.get(name) for name in names if request.headers.get(name)}
+    seen["remote_addr (o que o servidor enxerga)"] = request.remote_addr
+    seen["access_route"] = ", ".join(request.access_route)
+    body = "\n".join(f"{key}: {value}" for key, value in seen.items())
+    return Response(body + "\n", mimetype="text/plain", headers={"Cache-Control": "no-store"})
