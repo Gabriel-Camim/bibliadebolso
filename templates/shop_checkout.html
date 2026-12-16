@@ -2,43 +2,51 @@
 {% block title %}Finalizar compra · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
 {% block content %}
+{% macro bad(field) %}{% if errors.get(field) %} aria-invalid="true" aria-describedby="err-{{ field }}"{% endif %}{% endmacro %}
+{% macro why(field) %}{% if errors.get(field) %}<small class="field-error" id="err-{{ field }}">{{ errors[field] }}</small>{% endif %}{% endmacro %}
 <section class="shop shop-checkout">
   <div class="page-head"><div><span class="tag">Loja</span><h1>Finalizar compra</h1></div>
     <a class="button secondary" href="{{ url_for('shop.cart') }}">Voltar ao carrinho</a></div>
   <form method="post" class="cart-grid" id="checkout-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <div class="card checkout-fields">
+      {% if errors %}<div class="checkout-errors" role="alert" tabindex="-1" id="checkout-errors">
+        <strong>Falta pouco: confira {{ 'o campo marcado' if errors|length == 1 else 'os campos marcados' }}.</strong>
+        {% if errors.get('geral') %}<p>{{ errors['geral'] }}</p>{% endif %}
+        <p class="shop-fine">O que você já digitou continua aqui.</p></div>{% endif %}
       <h2>Seus dados</h2>
-      <label>Nome completo<input name="name" required autocomplete="name" value="{{ user.name if user and user['name'] else '' }}"></label>
-      <label>E-mail<input name="email" type="email" required autocomplete="email" value="{{ user.email if user and user['email'] else '' }}"></label>
-      <label>WhatsApp (para avisos do envio)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="{{ saved.phone if saved else '' }}"></label>
+      <label>Nome completo<input name="name" required autocomplete="name"{{ bad('name') }} value="{{ typed.name if typed else (user.name if user and user['name'] else '') }}">{{ why('name') }}</label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"{{ bad('email') }} value="{{ typed.email if typed else (user.email if user and user['email'] else '') }}">{{ why('email') }}</label>
+      <label>WhatsApp (para avisos do envio)<input name="phone" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" value="{{ (filled or saved or {}).phone or '' }}"></label>
+      <label>CPF ou CNPJ{% if not me %} (opcional){% endif %}<input name="document" autocapitalize="characters" spellcheck="false" autocomplete="off" maxlength="18" placeholder="000.000.000-00"{{ ' data-need-envio required' if me and delivery != 'retirada' else (' data-need-envio' if me else '') }}{{ bad('document') }} value="{{ typed.document if typed else '' }}">
+        <small class="shop-fine">A transportadora exige para emitir a etiqueta. Usamos só para o envio e a nota.</small>{{ why('document') }}</label>
       {% if pickup %}<fieldset class="choice"><legend>Entrega</legend>
         <label><input type="radio" name="delivery" value="envio" {{ 'checked' if delivery!='retirada' }}> Envio pelo Brasil todo</label>
         <label><input type="radio" name="delivery" value="retirada" {{ 'checked' if delivery=='retirada' }}> Retirada em mãos</label></fieldset>{% endif %}
       <div id="address" {{ 'hidden' if delivery=='retirada' }}>
         <h2>Endereço de entrega</h2>
-        {% set a = saved or {} %}
-        <label>CEP<input name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000" value="{{ (ship.cep if ship else a.cep) or '' }}"></label>
+        {% set a = filled or saved or {} %}
+        <label>CEP<input name="cep" inputmode="numeric" maxlength="9" autocomplete="postal-code" placeholder="00000-000"{{ bad('cep') }} value="{{ (ship.cep if ship else a.cep) or '' }}">{{ why('cep') }}</label>
         <p class="shop-fine" id="cep-note" aria-live="polite">{% if me %}Digite o CEP: o endereço e o frete aparecem logo abaixo.{% endif %}</p>
         <div id="addr-more" {{ 'hidden' if me and not (a.cep or ship) }}>
         {% if me %}<fieldset class="choice me-box" id="me-box" data-url="{{ url_for('shop.shipping_options') }}" data-service="{{ ship.service if ship else '' }}" data-handling="{{ handling }}" hidden>
           <legend>Forma de envio e valor</legend><div id="me-list" aria-live="polite"><p class="shop-fine">Calculando…</p></div>
-          <input type="hidden" name="me_service" id="me-service" value="{{ ship.service if ship else '' }}"><p class="shop-fine" id="me-eta" aria-live="polite"></p></fieldset>{% endif %}
-        <label>Rua<input name="street" autocomplete="address-line1" value="{{ a.street or '' }}"></label>
-        <div class="two"><label>Número<input name="street_no" autocomplete="off" value="{{ a.street_no or '' }}" placeholder="123 ou s/n"></label>
+          <input type="hidden" name="me_service" id="me-service" value="{{ ship.service if ship else '' }}"><p class="shop-fine" id="me-eta" aria-live="polite"></p>{{ why('me_service') }}</fieldset>{% endif %}
+        <label>Rua<input name="street" autocomplete="address-line1"{{ bad('street') }} value="{{ a.street or '' }}">{{ why('street') }}</label>
+        <div class="two"><label>Número<input name="street_no" autocomplete="off"{{ bad('street_no') }} value="{{ a.street_no or '' }}" placeholder="123 ou s/n">{{ why('street_no') }}</label>
           <label>Apto / bloco<input name="apt" autocomplete="off" value="{{ a.apt or '' }}" placeholder="opcional"></label></div>
         <label>Complemento<input name="complement" autocomplete="address-line2" value="{{ a.complement or '' }}" placeholder="casa dos fundos, condomínio… (opcional)"></label>
-        <div class="two"><label>Bairro<input name="district" value="{{ a.district or '' }}"></label><label>Cidade<input name="city" autocomplete="address-level2" value="{{ a.city or '' }}"></label></div>
-        <label>Estado<select name="uf" autocomplete="address-level1"><option value="">Escolha</option>{% for u in ufs %}<option {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select></label>
+        <div class="two"><label>Bairro<input name="district"{{ bad('district') }} value="{{ a.district or '' }}">{{ why('district') }}</label><label>Cidade<input name="city" autocomplete="address-level2"{{ bad('city') }} value="{{ a.city or '' }}">{{ why('city') }}</label></div>
+        <label>Estado<select name="uf" autocomplete="address-level1"{{ bad('uf') }}><option value="">Escolha</option>{% for u in ufs %}<option {{ 'selected' if u==uf }}>{{ u }}</option>{% endfor %}</select>{{ why('uf') }}</label>
         <label>Ponto de referência<input name="reference" maxlength="140" value="{{ a.reference or '' }}" placeholder="perto da padaria, portão azul… (opcional)"></label>
         <label>Observações para a entrega<textarea name="buyer_notes" rows="2" maxlength="400" placeholder="horário, portaria, recado ao entregador… (opcional)">{{ a.notes or '' }}</textarea></label>
-        {% if user %}<label class="check"><input type="checkbox" name="save_address" checked> Salvar este endereço no meu perfil para as próximas compras</label>
+        {% if user %}<label class="check"><input type="checkbox" name="save_address" {{ 'checked' if not typed or typed.save_address }}> Salvar este endereço no meu perfil para as próximas compras</label>
           {% if saved %}<button class="link-quiet" type="submit" formaction="{{ url_for('shop.address_delete') }}" formnovalidate>Apagar o endereço salvo</button>{% endif %}
         {% else %}<p class="shop-fine">{{ icon('lock',14) }} <a href="{{ url_for('accounts.login', next=url_for('shop.checkout')) }}">Entre na sua conta</a> para salvar o endereço e agilizar as próximas compras.</p>{% endif %}
         </div>
       </div>
-      <label class="check"><input type="checkbox" name="gift" id="gift"> {{ icon('gift',16) }} É um presente</label>
-      <label id="gift-box" hidden>Mensagem no cartão (opcional)<textarea name="gift_message" maxlength="240" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="gift" id="gift" {{ 'checked' if typed and typed.gift }}> {{ icon('gift',16) }} É um presente</label>
+      <label id="gift-box" {{ '' if typed and typed.gift else 'hidden' }}>Mensagem no cartão (opcional)<textarea name="gift_message" maxlength="240" rows="3">{{ typed.gift_message if typed else '' }}</textarea></label>
       <h2>Pagamento</h2>
       <div class="pay-opt pay-one"><span><strong>Cartão ou PIX</strong><small>{{ 'Pagamento seguro. Pedido confirmado na hora.' if stripe_ready else 'O pagamento online está em preparação.' }}</small></span><b id="pay-stripe-total">{{ c.total|brl }}</b></div>
       <button class="button primary shop-cta" type="submit" {{ 'disabled' if not stripe_ready }}>{{ icon('lock',18) }} Ir para o pagamento</button>

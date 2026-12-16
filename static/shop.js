@@ -122,7 +122,22 @@
     if ((cep.value || '').replace(/\D/g, '').length === 8) cepSeen = cep.value.replace(/\D/g, ''); }
   const gift = $('#gift');
   if (gift) gift.addEventListener('change', () => { $('#gift-box').hidden = !gift.checked; });
-  $$('input[name=delivery]').forEach(r => r.addEventListener('change', () => { $('#address').hidden = r.value === 'retirada' && r.checked; }));
+  $$('input[name=delivery]').forEach(r => r.addEventListener('change', () => {
+    const pickup = r.value === 'retirada' && r.checked;
+    $('#address').hidden = pickup;
+    const doc = $('[data-need-envio]'); if (doc) doc.required = !pickup;   // CPF/CNPJ só é obrigatório quando há envio
+  }));
+  // Volta do servidor com erro: foco no primeiro campo marcado (ou no aviso, se o erro não é de um campo).
+  const errs = $('#checkout-errors');
+  if (errs) { const first = $('.checkout-fields [aria-invalid="true"]'); (first || errs).focus(); }
+  const docField = $('input[name=document]');
+  if (docField) docField.addEventListener('input', () => {        // máscara: 000.000.000-00 ou 00.000.000/0000-00 (o CNPJ novo aceita letras)
+    const d = docField.value.toUpperCase().replace(/[^0-9A-Z]/g, '').slice(0, 14);
+    const cpf = d.length <= 11 && /^\d*$/.test(d);
+    const parts = cpf ? [[0, 3, ''], [3, 6, '.'], [6, 9, '.'], [9, 11, '-']]
+                      : [[0, 2, ''], [2, 5, '.'], [5, 8, '.'], [8, 12, '/'], [12, 14, '-']];
+    docField.value = parts.map(([a, b, sep]) => d.slice(a, b) ? sep + d.slice(a, b) : '').join('');
+  });
 
   // ───────── Frete real (Melhor Envio): CEP → opções com preço, prazo e data. Produto mostra, carrinho guarda, checkout envia.
   let quoteRun = null;

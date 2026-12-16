@@ -110,7 +110,12 @@ class ShopTest(TestCase):
     def test_server_recomputes_totals_and_validates_address(self):
         self.add(self.guest, 1)
         bad = self.checkout(self.guest, cep="123")
-        self.assertEqual(bad.status_code, 303)
+        # O erro volta na mesma página, com o que a pessoa digitou e o campo marcado.
+        self.assertEqual(bad.status_code, 422)
+        page = bad.get_data(as_text=True)
+        self.assertIn("checkout-errors", page)
+        self.assertIn('value="Joana Silva"', page)
+        self.assertIn('aria-invalid="true"', page)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(0,)])
         # Um preço enviado pelo navegador é ignorado.
         response = self.checkout(self.guest, total="1", price="1")
@@ -327,3 +332,106 @@ class ShopTest(TestCase):
         self.assertIn("Pedidos pagos hoje", body["template"]["components"][0]["parameters"][0]["text"])
         self.assertNotEqual(self.post(self.guest, "/ademir/notificacoes", action="teste").status_code, 200)   # só o dono entra
         self.assertNotEqual(self.guest.get("/ademir/notificacoes").status_code, 200)
+
+    # ── Checkout com CPF, reembolso e contestação vindos da Stripe e lembrete de carrinho ──
+
+    def pay(self, qty=2):
+        self.add(self.guest, qty)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders ORDER BY created DESC LIMIT 1")[0][0]
+        obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
+        self.assertEqual(self.webhook("evt_pago_" + order_id, "checkout.session.completed", obj), 204)
+        return order_id
+
+    def test_document_check_digits(self):
+        import shop
+        self.assertTrue(shop.valid_document("52998224725"))
+        self.assertFalse(shop.valid_document("52998224724"))
+        self.assertTrue(shop.valid_document("11222333000181"))
+        self.assertFalse(shop.valid_document("11222333000182"))
+        self.assertFalse(shop.valid_document("11111111111"))
+        self.assertFalse(shop.valid_document("123"))
+        # CNPJ alfanumérico, exemplo publicado pela Receita Federal.
+        self.assertTrue(shop.valid_document("12.ABC.345/01DE-35"))
+        self.assertFalse(shop.valid_document("12.ABC.345/01DE-36"))
+
+    def test_wrong_document_keeps_the_form_and_saves_digits_only(self):
+        self.add(self.guest, 1)
+        bad = self.checkout(self.guest, document="529.982.247-24")
+        self.assertEqual(bad.status_code, 422)
+        self.assertIn("err-document", bad.get_data(as_text=True))
+        self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(0,)])
+        self.assertEqual(self.checkout(self.guest, document="529.982.247-25").status_code, 303)
+        self.assertEqual(self.query("SELECT document FROM shop_orders"), [("52998224725",)])
+
+    def test_refund_and_dispute_made_in_stripe_reach_the_order(self):
+        order_id = self.pay(2)
+        total = self.query("SELECT total FROM shop_orders")[0][0]
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(23,)])
+
+        def stripe_with_intent(path, fields=None, **kwargs):
+            if path == "payment_intents/pi_loja":
+                return {"id": "pi_loja", "metadata": {"shop_order": order_id}}
+            raise AssertionError("consulta inesperada: " + path)
+        self.stripe.side_effect = stripe_with_intent
+        dispute = {"id": "dp_1", "amount": total, "currency": "brl", "charge": "ch_loja", "payment_intent": "pi_loja",
+                   "status": "needs_response", "balance_transactions": []}
+        self.assertEqual(self.webhook("evt_disputa", "charge.dispute.funds_withdrawn", dispute), 204)
+        self.assertIn("Contestação aberta", self.query("SELECT notes FROM shop_orders")[0][0])
+        # Um reembolso parcial avisa, mas o pedido continua valendo.
+        partial = {"id": "re_1", "amount": 1000, "currency": "brl", "status": "succeeded",
+                   "charge": "ch_loja", "payment_intent": "pi_loja"}
+        self.assertEqual(self.webhook("evt_parcial", "refund.created", partial), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
+        # Um reembolso integral feito no painel da Stripe chega ao pedido e devolve o estoque.
+        pending = {"id": "re_2", "amount": total, "currency": "brl", "status": "pending",
+                   "charge": "ch_loja", "payment_intent": "pi_loja"}
+        self.assertEqual(self.webhook("evt_pendente", "refund.created", pending), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
+        self.assertEqual(self.webhook("evt_integral", "refund.updated", dict(pending, status="succeeded")), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
+        # A repetição não devolve o estoque duas vezes.
+        self.assertEqual(self.webhook("evt_integral_2", "refund.updated", dict(pending, status="succeeded")), 204)
+        self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
+
+    def test_reminder_reaches_checkouts_that_stripe_expired_and_brings_the_cart_back(self):
+        import shop
+        self.add(self.guest, 1)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        expired = {"id": "cs_test_1", "payment_status": "unpaid", "metadata": {"shop_order": order_id}}
+        self.assertEqual(self.webhook("evt_expirou", "checkout.session.expired", expired), 204)
+        self.assertEqual(self.query("SELECT status FROM shop_orders"), [("cancelled",)])
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET created=created-7200")
+        mails = []
+        with patch("shop._send_mail", side_effect=lambda to, subject, text: mails.append((to, subject, text)) or True):
+            with self.app.test_request_context():
+                self.assertEqual(shop.remind_abandoned(), 1)
+                self.assertEqual(shop.remind_abandoned(), 0)        # um lembrete só
+        self.assertIn("ficou no carrinho", mails[0][1])
+        self.assertIn(f"/loja/pedido/{order_id}/retomar", mails[0][2])
+        fresh = self.app.test_client()
+        back = fresh.get(f"/loja/pedido/{order_id}/retomar")
+        self.assertEqual(back.status_code, 303)
+        self.assertTrue(back.headers["Location"].endswith("/loja/carrinho"))
+        with fresh.session_transaction() as saved:
+            self.assertEqual(saved["cart"], {"biblia-nfc": 1})
+
+    def test_owner_cancellation_gets_no_reminder(self):
+        import shop
+        self.add(self.guest, 1)
+        self.checkout(self.guest)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="cancelar")
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET created=created-7200")
+        with patch("shop._send_mail", return_value=True) as mail:
+            with self.app.test_request_context():
+                self.assertEqual(shop.remind_abandoned(), 0)
+        mail.assert_not_called()

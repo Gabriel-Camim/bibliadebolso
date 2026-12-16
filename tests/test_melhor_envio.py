@@ -13,7 +13,8 @@ from app import create_app
 from core import get_db
 
 ADDRESS = dict(name="Joana Silva", email="joana@example.invalid", phone="11999990000", cep="01001-000", uf="SP",
-               street="Praça da Sé", street_no="1", district="Sé", city="São Paulo", method="pix")
+               street="Praça da Sé", street_no="1", district="Sé", city="São Paulo", method="pix",
+               document="529.982.247-25")
 
 QUOTE = [
     {"id": 2, "name": "SEDEX", "price": "35.90", "custom_price": "35.90", "custom_delivery_range": {"min": 1, "max": 2},
@@ -133,8 +134,8 @@ class MelhorEnvioTest(TestCase):
     def test_checkout_requires_and_trusts_server_price(self):
         self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         response = self.post(self.guest, "/loja/finalizar", **ADDRESS)       # sem escolher
-        self.assertEqual(response.status_code, 303)
-        self.assertIn("/loja/finalizar", response.headers["Location"])
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("err-me_service", response.get_data(as_text=True))
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
         response = self.post(self.guest, "/loja/finalizar", me_service="999", **ADDRESS)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
@@ -150,7 +151,12 @@ class MelhorEnvioTest(TestCase):
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         path = f"/ademir/loja/pedidos/{order_id}"
         self.post(self.owner, path, action="pago")
-        # sem documento do destinatário a compra não acontece
+        # Pedidos antigos, de antes do CPF no checkout, podem não ter documento:
+        # sem ele a compra da etiqueta não acontece e o dono informa no painel.
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET document=''")
         self.post(self.owner, path, action="me_comprar")
         self.assertEqual(self.query("SELECT me_label_id FROM shop_orders")[0][0], "")
         self.post(self.owner, path, action="me_comprar", document="529.982.247-25")
@@ -339,9 +345,10 @@ class MelhorEnvioTest(TestCase):
         self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         with patch("melhor_envio.requests.request", return_value=Response([])):
             response = self.post(self.guest, "/loja/finalizar", me_service="1", **{**ADDRESS, "cep": "00000-000"})
-        self.assertEqual(response.status_code, 303)
+        # O aviso volta na mesma página, ao lado da escolha do frete.
+        self.assertEqual(response.status_code, 422)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
-        self.assertIn("Nenhuma transportadora atende esse CEP", self.guest.get("/loja/finalizar").get_data(as_text=True))
+        self.assertIn("Nenhuma transportadora atende esse CEP", response.get_data(as_text=True))
 
     def test_product_and_cart_use_the_same_posting_days(self):
         """A vitrine somava 0 dia de postagem e o carrinho 2: a mesma cotação mostrava datas diferentes."""
