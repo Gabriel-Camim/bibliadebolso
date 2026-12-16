@@ -59,7 +59,7 @@ DEFAULT_SETTINGS = {
     "plan_tax_pct": 6.0,                    # imposto sobre o faturamento (ajuste ao seu regime)
     "realtime_enabled": 1,
     "realtime_model": "gpt-realtime-2.1",   # o gpt-realtime-2 funciona até 1/jun/2027; o 2.1 é o sucessor direto
-    "realtime_voice": "marin",
+    "realtime_voice": "cedar",                # masculina; o tom de pastor vem das instruções em realtime.LIVE_RULES
     "live_provider": "openai",              # openai | elevenlabs (agente de voz da ElevenLabs)
     "eleven_agent_id": os.getenv("ELEVENLABS_AGENT_ID", ""),
     "eleven_live_voice_id": "",             # vazio = usa a voz escolhida em "Voz: leitura em voz alta"

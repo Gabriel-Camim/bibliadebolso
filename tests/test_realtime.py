@@ -50,7 +50,8 @@ class RealtimeTest(TestCase):
         sent = post.call_args.kwargs
         self.assertEqual(sent["headers"]["Authorization"], "Bearer sk-teste-nao-vaza")
         session = sent["json"]["session"]
-        self.assertEqual(session["audio"]["output"]["voice"], "marin")
+        self.assertEqual(session["audio"]["output"]["voice"], "cedar")                 # masculina por padrão
+        self.assertIn("pastor", session["instructions"])                             # tom calmo e acolhedor
         self.assertEqual(session["tools"][0]["name"], "buscar_passagens")
         self.assertIn("Gênesis 1:1", session["instructions"])                  # contexto do versículo aberto
         self.assertLessEqual(data["max_seconds"], 600)
@@ -108,6 +109,7 @@ class RealtimeTest(TestCase):
         page = self.owner.get("/ademir/ia").get_data(as_text=True)
         self.assertIn('name="rtmin_plus"', page)
         self.assertIn('value="120"', page)
+        self.assertIn('<option value="cedar">cedar · masculina', page)              # o painel diz quais vozes são masculinas
 
     def test_other_people_cannot_close_my_session_and_search_is_grounded(self):
         with patch("realtime.requests.post", return_value=Reply(body={"value": "ek"})):
