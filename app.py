@@ -381,7 +381,8 @@ def create_app(config=None):
             response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
-        response.headers["X-Frame-Options"] = "DENY"
+        # Só o carrinho pode ser aberto dentro do nosso próprio site (painel lateral); o resto nunca vai em quadro.
+        response.headers["X-Frame-Options"] = "SAMEORIGIN" if request.path.startswith("/loja/carrinho") else "DENY"
         response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
         if app.config["SESSION_COOKIE_SECURE"] or request.is_secure:
             response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains

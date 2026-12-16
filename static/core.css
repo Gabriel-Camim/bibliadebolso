@@ -881,3 +881,23 @@ html.sel-open .verse-tools :is(.verse-study,.verse-annotate,form[data-favorite-f
 html.focus-reading .sel-bar:not([hidden]) {bottom:max(1rem,env(safe-area-inset-bottom))}
 @media (max-width:900px) {.sel-long {display:none} .sel-actions button {padding:.45rem .3rem;min-width:0;flex:1 1 0}}
 
+/* ───────── Carrinho em painel lateral ───────── */
+.cart-drawer {position:fixed;inset:0;z-index:90}
+.cart-drawer[hidden] {display:none}
+.cart-drawer-back {position:absolute;inset:0;background:rgba(10,24,17,.52)}
+.cart-drawer-panel {position:absolute;top:0;right:0;bottom:0;width:min(100%,31rem);display:flex;flex-direction:column;background:var(--bg);color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.28);animation:cart-in .22s ease-out}
+.cart-drawer-panel header {display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}
+.cart-drawer-panel header strong {font:600 1.2rem var(--serif);margin-right:auto}
+.cart-drawer-full {font-size:.85rem;color:var(--muted)}
+.cart-drawer-x {width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.cart-drawer-panel iframe {flex:1;width:100%;border:0;background:var(--bg)}
+html.cart-open {overflow:hidden}
+@keyframes cart-in {from {transform:translateX(100%)} to {transform:none}}
+@media (prefers-reduced-motion:reduce) {.cart-drawer-panel {animation:none}}
+html[data-embed] .cart-grid {display:block}
+html[data-embed] .cart-main,html[data-embed] .cart-summary {max-width:none}
+html[data-embed] .cart-summary {position:static;margin-top:1rem}
+html[data-embed] .page-head {margin-bottom:.8rem}html[data-embed] .page-head h1 {display:none}
+html[data-embed] .shop,html[data-embed] .shop-cart {padding:0;margin:0;max-width:none}
+html[data-embed] .cart-nudge {display:block}
+

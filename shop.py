@@ -725,6 +725,8 @@ def cart_add():
     ship_service = request.form.get("ship_service", type=int)
     if len(ship_cep) == 8 and ship_service and me_active():
         session["ship"] = {"cep": ship_cep, "service": ship_service}
+    if request.headers.get("X-Cart-Panel"):
+        return jsonify(ok=True, count=sum(v for v in cart.values() if isinstance(v, int)))
     if request.form.get("go") == "stay":
         flash("Adicionado ao carrinho.", "toast")
         return redirect(url_for("shop.product", slug=slug), code=303)
@@ -782,6 +784,11 @@ def policy():
                            handling=setting_int("handling_days"))
 
 
+def _embedded():
+    """O carrinho aberto no painel lateral (um iframe da própria página) vem sem menu, rodapé nem música."""
+    return request.args.get("painel") == "1" or request.headers.get("Sec-Fetch-Dest") == "iframe"
+
+
 @bp.get("/loja/carrinho")
 def cart():
     db = get_db()
@@ -799,7 +806,7 @@ def cart():
     others = [row for row in _snap()["products"] if row["active"] and row["kind"] == "varejo" and row["slug"] not in _cart() and available(db, row) > 0][:3]
     return render_template("shop_cart.html", c=priced, coupon=coupon, uf=uf, ufs=UFS, images=product_images,
                            pickup=setting("pickup_enabled") == "1", me=me, ship=ship, option=option, others=others,
-                           handling=setting_int("handling_days"), sold=sold)
+                           handling=setting_int("handling_days"), sold=sold, embed=_embedded())
 
 
 def _persist_cart(db):

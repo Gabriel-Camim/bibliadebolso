@@ -1,0 +1,44 @@
+{% from 'icons.html' import icon %}
+<!doctype html>
+{# Versão sem menu, rodapé, música nem cookies: é o que aparece dentro do painel lateral do carrinho. #}
+<html lang="pt-BR" data-theme="day" data-embed="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>{% block title %}Carrinho{% endblock %}</title>
+  <base target="_top">
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem("biblia.tema.v1") || sessionStorage.getItem("biblia.tema.v1"); } catch (e) {}
+      if (t !== "day" && t !== "sepia" && t !== "night") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+      d.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static',filename='core.css') }}">
+  {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{{ url_for('static',filename='night-all.css') }}">
+  <style>html,body{background:var(--bg)}body{padding:0}.main-shell{margin:0;padding:.9rem 1rem 6rem;max-width:none}</style>
+</head>
+<body data-view="{{ request.endpoint }}" class="embed">
+  <main id="conteudo" class="main-shell">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="{{ 'toast-flash' if category=='toast' else 'notice' }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {# Os formulários continuam dentro do painel; só os links (finalizar, ver produto) saem dele. #}
+  <script>
+    document.querySelectorAll("form").forEach(function (f) { f.target = "_self"; });
+    (function () {
+      var count = {{ cart_count|default(0) }};
+      try { parent.postMessage({ type: "biblia-cart", count: count }, location.origin); } catch (e) {}
+      document.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-close-panel]");
+        if (a) { e.preventDefault(); try { parent.postMessage({ type: "biblia-cart-close" }, location.origin); } catch (x) {} }
+      });
+    })();
+  </script>
+</body></html>

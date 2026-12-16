@@ -256,3 +256,29 @@ class ShopTest(TestCase):
         self.add(self.guest, 2)
         self.assertIn("1", self.guest.get("/loja/carrinho").get_data(as_text=True))
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(1,)])
+
+    def test_cart_panel_is_a_bare_page_that_can_sit_in_our_own_frame(self):
+        self.add(self.guest, 2)
+        full = self.guest.get("/loja/carrinho")
+        self.assertEqual(full.headers["X-Frame-Options"], "SAMEORIGIN")
+        self.assertIn("site-foot", full.get_data(as_text=True))
+        panel = self.guest.get("/loja/carrinho?painel=1")
+        html = panel.get_data(as_text=True)
+        self.assertEqual(panel.headers["X-Frame-Options"], "SAMEORIGIN")
+        self.assertNotIn("site-foot", html)                       # sem rodapé, menu, cookies
+        self.assertNotIn("cookie-box", html)
+        self.assertNotIn("__bibliaAudio", html)                   # sem música dentro do painel
+        self.assertIn('name="qty_biblia-nfc" value="2"', html)    # mesmo carrinho, mesmos cálculos
+        self.assertIn('id="go-checkout"', html)
+        self.assertIn('data-embed="1"', html)
+        via_header = self.guest.get("/loja/carrinho", headers={"Sec-Fetch-Dest": "iframe"}).get_data(as_text=True)
+        self.assertIn('data-embed="1"', via_header)
+        self.assertEqual(self.guest.get("/loja").headers["X-Frame-Options"], "DENY")   # o resto continua sem quadro
+
+    def test_add_for_the_panel_answers_json_with_the_new_count(self):
+        reply = self.guest.post("/loja/carrinho/adicionar", data={"csrf_token": self.csrf(self.guest), "slug": "biblia-nfc", "qty": 2},
+                                headers={"X-Cart-Panel": "1"})
+        self.assertEqual(reply.status_code, 200)
+        self.assertEqual(reply.get_json(), {"ok": True, "count": 2})
+        self.assertIn("cart_drawer.js", self.guest.get("/loja").get_data(as_text=True))
+        self.assertNotIn("cart_drawer.js", self.guest.get("/loja/carrinho").get_data(as_text=True))
