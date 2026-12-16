@@ -46,7 +46,6 @@
       </div>
       <div id="draw-error" role="status"></div>
     </article>
-    {% include "_ai_context.html" %}
     <nav class="vact" aria-label="Ações do versículo">
       <p class="vact-label">Fazer mais com este versículo</p>
       <div class="verse-grid">
@@ -83,6 +82,7 @@
         {% endif %}
       </div>
     </nav>
+    {% include "_ai_context.html" %}
     {# Quando o navegador bloqueia a área de transferência, este campo ainda
        permite selecionar e copiar o mesmo conteúdo manualmente. #}
     <div class="share-fallback" data-share-fallback hidden>

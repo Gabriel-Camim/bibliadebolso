@@ -73,15 +73,16 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
 @keyframes reader-spin {to {transform:rotate(360deg)}}
 #draw-error:not(:empty) {color:var(--danger);margin-top:.7rem}
 /* Ações do versículo: grade de botões com ícone, de fácil toque. */
-.vact {border-top:1px solid var(--line);padding-block:1rem .9rem}
-.vact-label {margin:0 0 .65rem;font:650 .74rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
-.verse-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(7.1rem,1fr));gap:.5rem}
+/* Fica logo abaixo dos botões principais, antes da nota de estudo: um painel baixo, com os ícones lado a lado. */
+.vact {margin-block:.2rem 1.1rem;padding:.55rem;border:1px solid var(--line);border-radius:1.1rem;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.vact-label {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.verse-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem}
 .verse-grid form,.verse-grid .folio-bookmark {display:contents;margin:0}
 .verse-grid [hidden] {display:none!important}
 .vt {
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.38rem;min-height:4.4rem;padding:.65rem .4rem;
-  border:1px solid var(--line);border-radius:.9rem;background:var(--surface-2,var(--surface));color:var(--ink);
-  font:600 .8rem/1.2 var(--sans);text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:3.9rem;padding:.5rem .3rem;
+  border:1px solid transparent;border-radius:.8rem;background:transparent;color:var(--ink);
+  font:600 .72rem/1.15 var(--sans);text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;
   transition:transform .12s ease,border-color .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent
 }
 .vt svg {color:var(--gold-ink);transition:transform .15s}
@@ -97,7 +98,14 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
 :root[data-theme="night"] .vt {color:var(--ink);background:color-mix(in srgb,var(--surface) 88%,#fff 4%)}
 :root[data-theme="night"] .vt svg {color:var(--gold)}
 :root[data-theme="night"] .vact-label {color:var(--ink-2)}
-@media (max-width:560px) {.verse-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}.vt {min-height:4.1rem;font-size:.76rem}}
+/* No celular a faixa corre para o lado (uma linha só, com encaixe), em vez de ocupar a tela com três fileiras. */
+@media (max-width:560px) {
+  .vact {padding:.4rem;margin-inline:-.2rem}
+  .verse-grid {display:flex;overflow-x:auto;gap:.25rem;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .verse-grid::-webkit-scrollbar {display:none}
+  .verse-grid .vt {flex:0 0 5.2rem;scroll-snap-align:start}
+}
 @media (prefers-reduced-motion:reduce) {.vt,.vt svg {transition:none}[data-verse-listen][aria-pressed="true"] svg {animation:none}}
 .share-fallback {display:grid;justify-items:start;gap:.5rem;border-top:1px solid var(--line);padding-block:1rem}
 .share-fallback label {font-size:.9rem;font-weight:600}
