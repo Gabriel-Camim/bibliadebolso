@@ -283,6 +283,9 @@ button:not(:disabled):active,.button:active,a.explore-link:active{transform:scal
 @media(max-width:30rem){.sound-launch{display:none}}
 
 /* Carrinho fixo: sempre à mão em qualquer página quando há itens, e em toda a loja */
+.cart-launch {position:relative;text-decoration:none}
+.cart-launch:hover {transform:none}
+.cart-launch .cart-badge {position:absolute;top:-.3rem;right:-.35rem;box-shadow:0 0 0 2px var(--bg,#fff)}
 .cart-fab {position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5.2rem);z-index:40;display:inline-flex;align-items:center;gap:.5rem;padding:.7rem .95rem;border-radius:999px;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.22);text-decoration:none;font:650 .9rem var(--sans);transition:transform .15s}
 .cart-fab:hover {transform:translateY(-2px)}
 .cart-fab .cart-badge {position:absolute;top:-.35rem;right:-.2rem;box-shadow:0 0 0 2px var(--bg,#fff)}
