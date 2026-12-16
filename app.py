@@ -30,6 +30,7 @@ import bible_browser
 import bible_jump
 import bible_notes
 import diary
+import games
 import bible_search
 import billing
 import core
@@ -205,7 +206,7 @@ def create_app(config=None):
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
-                      bible_browser.bp, library.bp, bible_notes.bp, diary.bp, bible_jump.bp, bible_search.bp,
+                      bible_browser.bp, library.bp, bible_notes.bp, diary.bp, games.bp, bible_jump.bp, bible_search.bp,
                       reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, sky.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)

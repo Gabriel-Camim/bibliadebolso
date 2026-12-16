@@ -182,3 +182,50 @@ class TrailIntegration(DiaryBase, TestCase):
         page = self.client.get(f"/trilhas/{slug}/dia/1").get_data(as_text=True)
         self.assertIn("data-trail-art", page)
         self.assertIn("trail_art.js", page)
+
+
+class GamesTests(DiaryBase, TestCase):
+    def test_hub_and_pages_render(self):
+        self.assertIn("Jogos da Bíblia", self.client.get("/praticar/jogos").get_data(as_text=True))
+        for slug in ("complete", "livros", "linha", "quem"):
+            page = self.client.get(f"/praticar/jogos/{slug}")
+            self.assertEqual(page.status_code, 200, slug)
+            self.assertIn(f'data-slug="{slug}"', page.get_data(as_text=True))
+        self.assertEqual(self.client.get("/praticar/jogos/nada").status_code, 404)
+
+    def test_rounds_are_well_formed(self):
+        data = self.client.get("/api/jogos/complete").json["rounds"]
+        self.assertGreaterEqual(len(data), 3)
+        for r in data:
+            self.assertEqual(len(r["options"]), 4)
+            self.assertIn(r["answer"], r["options"])
+            self.assertEqual(len({o.lower() for o in r["options"]}), 4)
+        for slug in ("livros", "linha"):
+            for r in self.client.get(f"/api/jogos/{slug}").json["rounds"]:
+                ranks = [i["rank"] for i in r["items"]]
+                self.assertEqual(len(ranks), 5)
+                self.assertEqual(len(set(ranks)), 5)
+        for r in self.client.get("/api/jogos/quem").json["rounds"]:
+            self.assertIn(r["answer"], r["options"])
+            self.assertNotIn(r["answer"].split()[-1], r["quote"].split()[:1])
+        self.assertEqual(self.client.get("/api/jogos/xyz").status_code, 404)
+
+    def test_book_order_matches_canon(self):
+        import corpus
+        import journey
+        for r in self.client.get("/api/jogos/livros").json["rounds"]:
+            for item in r["items"]:
+                self.assertEqual(corpus.BOOKS[journey.CANON[item["rank"]]], item["name"])
+
+    def test_finish_awards_once_per_day_and_validates(self):
+        self.assertEqual(self.client.post("/api/jogos/complete/fim", json={"score": 9}, headers={"X-CSRF-Token": "t"}).status_code, 400)
+        first = self.client.post("/api/jogos/complete/fim", json={"score": 4}, headers={"X-CSRF-Token": "t"})
+        self.assertEqual(first.json["xp"], 5)
+        again = self.client.post("/api/jogos/complete/fim", json={"score": 5}, headers={"X-CSRF-Token": "t"})
+        self.assertEqual(again.json["xp"], 0)
+        low = self.client.post("/api/jogos/livros/fim", json={"score": 1}, headers={"X-CSRF-Token": "t"})
+        self.assertEqual(low.json["xp"], 0)
+        anon = self.app.test_client()
+        with anon.session_transaction() as s:
+            s["_csrf"] = "t"
+        self.assertIn(anon.post("/api/jogos/complete/fim", json={"score": 5}, headers={"X-CSRF-Token": "t"}).status_code, (302, 401, 403))

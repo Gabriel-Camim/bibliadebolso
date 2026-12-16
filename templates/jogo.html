@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Jogos da Bíblia{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='games.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='games.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="tag">{{ icon('target',14) }} Jogos da Bíblia</span><h1>{{ title }}</h1><p>{{ blurb }}</p></div>
+  <a class="button secondary" href="{{ url_for('games.hub') }}">Outros jogos</a></div>
+<section class="card gm" id="gm" data-slug="{{ slug }}" data-api="{{ url_for('games.rounds', slug=slug) }}" data-end="{{ url_for('games.finish', slug=slug) }}"
+         data-csrf="{{ csrf_token() }}" data-guest="{{ 'true' if guest else 'false' }}" data-needed="{{ needed }}" aria-labelledby="gm-title">
+  <noscript><p>Este jogo precisa de JavaScript.</p></noscript>
+  <h2 id="gm-title" class="sr">{{ title }}</h2>
+  <div class="gm-top"><span data-gm-count aria-live="polite"></span><span data-gm-score></span></div>
+  <div class="gm-body" data-gm-body><p class="muted">Carregando…</p></div>
+  <p class="gm-feedback" data-gm-feedback role="status" aria-live="polite"></p>
+  <div class="gm-actions" data-gm-actions></div>
+</section>
+{% if guest %}<p class="muted game-note">Entre na sua conta para somar pontos na jornada. Você pode jogar sem entrar.</p>{% endif %}
+{% endblock %}

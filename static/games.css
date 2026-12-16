@@ -1,0 +1,24 @@
+.gm {max-width:42rem;margin-inline:auto;display:grid;gap:.9rem}
+.gm-top {display:flex;justify-content:space-between;color:var(--muted);font-weight:600;font-size:.9rem}
+.gm-prompt {font:500 clamp(1.25rem,2.6vw,1.6rem)/1.45 var(--serif);margin:0}
+.gm-gap {display:inline-block;min-width:4.5rem;border-bottom:3px solid var(--foil,var(--gold,#b8893a));text-align:center;font-weight:700}
+.gm-gap.ok {color:var(--a-green,#2f6b4a);border-color:currentColor}.gm-gap.bad {color:#a3402f;border-color:currentColor}
+.gm-ref {color:var(--muted);font-size:.9rem;margin:.2rem 0 0}
+.gm-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));gap:.6rem}
+.gm-opt {font:600 1rem var(--sans);padding:.85rem 1rem;min-height:48px;border:1px solid var(--line-2,var(--line));border-radius:.9rem;background:var(--surface);color:var(--ink);cursor:pointer;text-align:center}
+.gm-opt:hover:not(:disabled),.gm-opt:focus-visible {border-color:var(--a-green,var(--accent));background:var(--a-soft,var(--surface-2))}
+.gm-opt:disabled {cursor:default}
+.gm-opt.ok {background:var(--a-green,#2f6b4a);border-color:var(--a-green,#2f6b4a);color:#fff}
+.gm-opt.bad {background:#f3dcd6;border-color:#a3402f;color:#6b231a}
+:root[data-theme="night"] .gm-opt.bad {background:#4a2620;color:#f6d6cf}
+.gm-pool,.gm-line {list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.gm-line {counter-reset:gm;border:2px dashed var(--line-2,var(--line));border-radius:1rem;padding:.6rem;min-height:3.4rem}
+.gm-line li {counter-increment:gm;display:flex;gap:.6rem;align-items:center;padding:.55rem .8rem;border-radius:.7rem;background:var(--a-soft,var(--surface-2));font-weight:600}
+.gm-line li::before {content:counter(gm);display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--a-green,var(--accent));color:#fff;font-size:.8rem;flex:none}
+.gm-line li.ok {outline:2px solid var(--a-green,#2f6b4a)}.gm-line li.bad {outline:2px solid #a3402f}
+.gm-hint {color:var(--muted);font-size:.85rem;margin:0}
+.gm-feedback {min-height:1.4em;margin:0;font-weight:600}
+.gm-actions {display:flex;gap:.6rem;flex-wrap:wrap}
+.gm-end {text-align:center;display:grid;gap:.6rem}.gm-end strong {font:600 2rem var(--serif)}
+.gm .sr {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gm-body {display:grid;gap:.8rem}

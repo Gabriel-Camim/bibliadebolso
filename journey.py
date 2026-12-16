@@ -26,7 +26,7 @@ bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
 # Intervalos de revisão, em dias, para cada caixa do baralho (método de Leitner).
 INTERVALS = (1, 2, 4, 8, 16, 32, 64)
-XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10}
+XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "game": 5, "oracao_grupo": 2, "momento_dia": 10}
 # Os 66 livros canônicos usados nas perguntas "de que livro é este versículo?".
 CANON = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM "
          "EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH "

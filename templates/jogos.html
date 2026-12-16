@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Jogos da Bíblia · Bíblia de Bolso{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="tag">{{ icon('target',14) }} Praticar</span><h1>Jogos da Bíblia</h1>
+  <p>{{ rounds }} rodadas curtas. Acertando {{ needed }} ou mais você soma pontos na sua jornada (uma vez por jogo, por dia).</p></div>
+  <a class="button secondary" href="{{ url_for('journey.practice') }}">Voltar a Praticar</a></div>
+<div class="practice-grid">
+  {% for slug, (title, blurb, ico) in games.items() %}
+  <a class="practice-card" href="{{ url_for('games.play', slug=slug) }}"><span class="glyph">{{ icon(ico,24) }}</span><h2>{{ title }}</h2><p>{{ blurb }}</p><span class="pill">Jogar</span></a>
+  {% endfor %}
+</div>
+<p class="muted game-note"><a href="{{ url_for('journey.memo_game') }}">Também há os jogos de memorização</a>: relâmpago, monte o versículo e revele em partes.</p>
+{% endblock %}
