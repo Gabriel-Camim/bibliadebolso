@@ -110,6 +110,8 @@
     focusButton.addEventListener("click", () => setFocus(!root.classList.contains("reading-focus")));
     // Esc dentro da tela cheia só sai dela: o foco sai junto, para a pessoa não ficar presa sem o menu.
     document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && root.classList.contains("reading-focus")) setFocus(false); });
+    // Marcações abrem o índice, que o foco esconde: sai do foco antes, para não ficar só o fundo escuro na tela.
+    document.addEventListener("bible:show-notes", () => { if (root.classList.contains("reading-focus")) setFocus(false); });
     try { if (sessionStorage.getItem(focusKey)) { root.classList.add("reading-focus"); focusButton.setAttribute("aria-pressed", "true"); focusButton.querySelector("[data-focus-label]").textContent = "Sair do foco"; } } catch (error) { /* aba privada */ }
   }
 

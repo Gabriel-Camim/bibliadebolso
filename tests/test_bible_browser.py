@@ -73,6 +73,9 @@ class BibleBrowserFlow(TestCase):
         self.assertIn('event.key === "Escape"', js)
         self.assertIn("setFocus(false)", js)
         self.assertIn("requestFullscreen", js)
+        # abrir as marcações (que moram no índice escondido pelo foco) sai do foco antes
+        notes = js.split('"bible:show-notes"', 1)[1].split("\n", 1)[0]
+        self.assertIn("setFocus(false)", notes)
 
     def test_selection_and_draw_link_reach_the_same_chapter_and_study(self):
         # O sorteio fornece um ID e os seletores usam livro, capítulo e verso.
