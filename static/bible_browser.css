@@ -350,7 +350,7 @@
 .flick-previous {left:0;transform-origin:right center;animation-name:flick-previous}
 @keyframes flick-next {from{transform:perspective(1800px) rotateY(0);opacity:.95}to{transform:perspective(1800px) rotateY(-175deg);opacity:.15}}
 @keyframes flick-previous {from{transform:perspective(1800px) rotateY(0);opacity:.95}to{transform:perspective(1800px) rotateY(175deg);opacity:.15}}
-@media (max-width:760px) {.page-scrub{bottom:calc(4.9rem + env(safe-area-inset-bottom))}.flick-sheet {width:100%;left:0}.flick-next{transform-origin:left center}.flick-previous{transform-origin:left center;animation-name:flick-next}.page-scrub{gap:.55rem}}
+@media (max-width:760px) {.page-scrub{bottom:calc(4.9rem + env(safe-area-inset-bottom))}.flick-sheet {width:100%;left:0}.flick-next{transform-origin:left center}.flick-previous{transform-origin:right center}.page-scrub{gap:.55rem}}
 @media (prefers-reduced-motion:reduce) {.flick-sheet{display:none}.scrub-bubble{transition:none}}
 
 /* ── Narrador ── */
