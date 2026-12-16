@@ -242,11 +242,12 @@ def _open_stream(name, text, before="", after=""):
     return response, model
 
 
-def stream(text, provider=None):
+def stream(text, provider=None, cache_only=False):
     """Devolve (gerador de bytes MP3, info). info["done"] vira True ao final e traz cached/model.
 
     Se o áudio já está em disco, sai inteiro na hora. Senão, a primeira fatia da frase chega em fluxo enquanto
     as demais são sintetizadas em paralelo; no fim, o arquivo completo é guardado no cache.
+    cache_only=True: só devolve áudio já guardado; sem ele, RuntimeError("not_cached") e nada é cobrado.
     """
     if not telemetry.conf("tts_enabled"):
         raise RuntimeError("disabled")
@@ -268,6 +269,8 @@ def stream(text, provider=None):
                 info["done"] = True
                 yield data
             return whole(), info
+    if cache_only:
+        raise RuntimeError("not_cached")
     app = current_app._get_current_object()
     chunks = split_for_stream(text) if SPLIT_STREAM else [text]
     for name in order:
@@ -322,8 +325,9 @@ def stream(text, provider=None):
     raise RuntimeError("tts_failed")
 
 
-def synthesize(text, provider=None, strict=False):
-    """Devolve (bytes MP3, veio_do_cache, modelo_usado). RuntimeError se faltar chave ou todos falharem."""
+def synthesize(text, provider=None, strict=False, cache_only=False):
+    """Devolve (bytes MP3, veio_do_cache, modelo_usado). RuntimeError se faltar chave ou todos falharem.
+    cache_only=True: só áudio já guardado; sem ele, RuntimeError("not_cached")."""
     if not telemetry.conf("tts_enabled"):
         raise RuntimeError("disabled")
     text = speakable(text)[:MAX_CHARS]
@@ -343,6 +347,8 @@ def synthesize(text, provider=None, strict=False):
         path = _audio_dir() / f"{hashlib.sha256(f'{fingerprint}|{text}'.encode()).hexdigest()[:40]}.mp3"
         if path.exists():
             return path.read_bytes(), True, model
+        if cache_only:
+            continue
         try:
             audio, used = _eleven(text) if name == "elevenlabs" else _openai(text)
         except (RuntimeError, requests.RequestException):
@@ -351,7 +357,7 @@ def synthesize(text, provider=None, strict=False):
             continue
         path.write_bytes(audio)
         return audio, False, used
-    raise RuntimeError("tts_failed")
+    raise RuntimeError("not_cached" if cache_only else "tts_failed")
 
 
 # ───────────────────────── Vozes da conta ElevenLabs ─────────────────────────
