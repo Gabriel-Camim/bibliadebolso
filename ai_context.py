@@ -9,6 +9,7 @@ Contexto
 Voz
   /api/voz/falar     converte em áudio o versículo e a explicação (somente conteúdo
                      do próprio site, nunca texto livre enviado pelo navegador).
+                     Visitante sem conta só ouve o que já está gravado; voz nova pede a conta (401).
   /api/voz/resposta  lê a última resposta de um chat do próprio usuário.
   /api/voz/transcrever transcreve a pergunta falada (somente conta logada).
 Sem OPENAI_API_KEY a API responde 503 e o navegador usa a voz do próprio aparelho.
@@ -200,12 +201,23 @@ def _log_tts(text, cached, started, status="ok", model="", billable=False):
                         latency_ms=int((time.monotonic() - started) * 1000))
 
 
+LOGIN_FOR_VOICE = "Entre na sua conta para ouvir com a voz natural."
+
+
+def _visitor_reply():
+    """Visitante sem conta só ouve áudio já gravado. Gerar voz nova custa, então pede a entrada na conta
+    (o navegador cai na voz do aparelho). Sem isso, um script gastava a cota da ElevenLabs de todos."""
+    return jsonify(message=LOGIN_FOR_VOICE, login=True), 401
+
+
 def _speak(text, billable=False):
     """Converte em áudio, registra o uso e devolve a resposta HTTP. billable=True: conta na franquia do plano."""
     started = time.monotonic()
     try:
-        audio, cached, model = voice.synthesize(text)
-    except RuntimeError:
+        audio, cached, model = voice.synthesize(text, cache_only=current_user() is None)
+    except RuntimeError as error:
+        if str(error) == "not_cached":
+            return _visitor_reply()
         _log_tts(text, False, started, "error", billable=billable)
         return jsonify(message="A voz está indisponível agora."), 503
     _log_tts(voice.speakable(text), cached, started, model=model, billable=billable)
@@ -218,8 +230,10 @@ def _speak_stream(text, billable=False):
     user = current_user()
     user_id = user["id"] if user else None
     try:
-        chunks, info = voice.stream(text)
-    except RuntimeError:
+        chunks, info = voice.stream(text, cache_only=user is None)
+    except RuntimeError as error:
+        if str(error) == "not_cached":
+            return _visitor_reply()
         _log_tts(text, False, started, "error", billable=billable)
         return jsonify(message="A voz está indisponível agora."), 503
 
