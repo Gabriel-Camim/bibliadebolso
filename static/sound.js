@@ -13,7 +13,7 @@
     { id: "noite-estrelada", name: "Noite estrelada", note: "Sinos lentos, para o fim do dia" },
     { id: "presenca", name: "Presença", note: "Coro suave e silêncio, para orar" },
   ];
-  const DEFAULTS = { sfx: false, music: false, track: "amanhecer", sfxVol: 0.6, musicVol: 0.5 };
+  const DEFAULTS = { sfx: false, music: false, track: "amanhecer", sfxVol: 0.6, musicVol: 0.5, background: false };
   const base = "/static/audio/";
 
   // O que a pessoa escolheu fica no aparelho só se aceitou as preferências; senão vale nesta aba.
@@ -201,15 +201,29 @@
     navigator.mediaSession.setActionHandler("play", () => setMusic(true));
     navigator.mediaSession.setActionHandler("pause", () => setMusic(false));
   }
-  // A leitura em voz alta e a conversa ao vivo ganham o primeiro plano: a música abaixa enquanto elas tocam.
-  document.addEventListener("play", event => {
-    if (event.target === audio || !(event.target instanceof HTMLMediaElement)) return;
-    ducked++; if (audio && !audio.paused) fadeTo(target(), 400);
-    const release = () => { ducked = Math.max(0, ducked - 1); if (audio && !audio.paused) fadeTo(target(), 900); };
-    event.target.addEventListener("pause", release, { once: true }); event.target.addEventListener("ended", release, { once: true });
-  }, true);
+  // As vozes (narração, Ouvir, respostas lidas) avisam pelo controle único do site: a música abaixa
+  // suavemente enquanto alguém fala e volta ao volume dela no fim. Os efeitos tocam por cima, sem mexer nela.
+  function duck(count) {
+    const next = count > 0 ? 1 : 0;
+    if (next === ducked) return;
+    ducked = next;
+    if (audio && !audio.paused) fadeTo(target(), ducked ? 400 : 900);
+  }
+  window.addEventListener("biblia:voice", event => duck(Number(event.detail) || 0));
+  duck(window.BibliaVoice ? window.BibliaVoice.speaking : 0);
   window.addEventListener("pagehide", rememberPosition);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") rememberPosition(); });
+  // Aba escondida (ou tela bloqueada): a música pausa e volta sozinha quando a pessoa retorna,
+  // a não ser que ela tenha ligado "Continuar com a tela apagada".
+  let hiddenPaused = false;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      rememberPosition();
+      if (!prefs.background && audio && !audio.paused) { hiddenPaused = true; clearInterval(fadeTimer); audio.pause(); }
+    } else if (hiddenPaused) {
+      hiddenPaused = false;
+      if (prefs.music && !held && !window.__bibliaHold && audio) { audio.volume = 0; go(audio); }
+    }
+  });
 
   let held = false, heldWasPlaying = false;
   function hold(on) {                // o chat de voz para a música (sem mudar a preferência) e a devolve ao terminar
@@ -231,6 +245,9 @@
     prefs.music = !!on; save();
     if (on) startMusic(); else stopMusic();
     paint(); sync();
+  }
+  function setBackground(on) {
+    prefs.background = !!on; save(); sync();
   }
   function setSfx(on) {
     prefs.sfx = !!on; save();
@@ -285,6 +302,7 @@
     if (!panel) return;
     panel.querySelector("[data-sw=sfx]").setAttribute("aria-checked", String(prefs.sfx));
     panel.querySelector("[data-sw=music]").setAttribute("aria-checked", String(prefs.music));
+    panel.querySelector("[data-sw=background]").setAttribute("aria-checked", String(prefs.background));
     for (const t of panel.querySelectorAll(".snd-track")) t.setAttribute("aria-checked", String(t.dataset.id === prefs.track));
     panel.querySelector("[data-vol=music]").value = prefs.musicVol;
     panel.querySelector("[data-vol=sfx]").value = prefs.sfxVol;
@@ -312,6 +330,8 @@
         <button class="snd-sw" type="button" role="switch" data-sw="music" data-sfx="none" aria-label="Música ambiente"></button></div>
       <div class="snd-tracks" role="radiogroup" aria-label="Trilha">${TRACKS.map(t =>
         `<button class="snd-track" type="button" role="radio" data-sfx="none" data-id="${t.id}"><span class="snd-dot"></span><span><b>${t.name}</b><small>${t.note}</small></span></button>`).join("")}</div>
+      <div class="snd-row"><div><strong>Continuar com a tela apagada</strong><small>Narração, leitura e música seguem com o celular bloqueado ou em outra aba</small></div>
+        <button class="snd-sw" type="button" role="switch" data-sw="background" data-sfx="none" aria-label="Continuar com a tela apagada"></button></div>
       <label class="snd-vol">Volume da música<input type="range" min="0.05" max="1" step="0.05" data-vol="music"></label>
       <label class="snd-vol">Volume dos efeitos<input type="range" min="0.05" max="1" step="0.05" data-vol="sfx"></label>
       <div class="snd-test"><span>Ouvir os efeitos</span>
@@ -323,6 +343,7 @@
       if (el.matches(".snd-x")) close();
       else if (el.dataset.sw === "sfx") setSfx(!prefs.sfx);
       else if (el.dataset.sw === "music") setMusic(!prefs.music);
+      else if (el.dataset.sw === "background") setBackground(!prefs.background);
       else if (el.dataset.id) pickTrack(el.dataset.id);
       else if (el.dataset.test) preview(el.dataset.test);
     });
@@ -340,7 +361,7 @@
 
   window.BibliaSound = {
     play, preview, toggle: open, open, close, tracks: TRACKS, get prefs() { return { ...prefs }; },
-    setMusic, setSfx, pick: pickTrack, hold,
+    setMusic, setSfx, setBackground, pick: pickTrack, hold,
     get state() { return { playing: !!audio && !audio.paused, time: audio ? audio.currentTime : 0, volume: audio ? audio.volume : 0, src: audio ? audio.currentSrc : "", ctx: ctx ? ctx.state : "none", error: audio && audio.error ? audio.error.code : 0 }; },
   };
   paint();

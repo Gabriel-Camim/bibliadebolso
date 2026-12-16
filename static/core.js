@@ -58,8 +58,50 @@ window.verseClipAudio = (clip, onEnd) => {
   audio.addEventListener("timeupdate", () => { if (audio.currentTime >= clip.end - .05) finish(); });
   audio.addEventListener("pause", () => { if (audio.currentTime >= clip.end - .3) finish(); });
   audio.addEventListener("ended", finish);
-  return audio;
+  return window.BibliaVoice(audio, onEnd);
 };
+
+// Controle único das vozes (narração, Ouvir, respostas lidas). Cada player se registra aqui.
+// A música segue tocando e os sons de botão tocam por cima dela (sound.js); a voz só abaixa a música
+// enquanto fala. Uma voz nova encerra a anterior, e esconder a aba pausa as vozes, a não ser que a
+// pessoa tenha ligado "Continuar com a tela apagada" em Sons e música.
+(() => {
+  const voices = new Map();            // <audio> → função que devolve o botão dele ao estado parado
+  let speaking = 0;
+  const tell = () => window.dispatchEvent(new CustomEvent("biblia:voice", {detail: speaking}));
+  const halt = el => {
+    if (el.paused) return;
+    el.pause();
+    const stop = voices.get(el);
+    if (stop) stop();
+  };
+  const hush = except => {
+    for (const el of voices.keys()) if (el !== except) halt(el);
+    if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  };
+  const keepPlaying = () => {
+    try {
+      const store = root.dataset.cookies === "preferences" ? localStorage : sessionStorage;
+      return !!JSON.parse(store.getItem("biblia.som.v1") || "{}").background;
+    } catch { return false; }
+  };
+  const register = (el, stop) => {
+    if (!el || voices.has(el)) return el;
+    voices.set(el, stop || null);
+    let on = false;
+    el.addEventListener("play", () => { if (!on) { on = true; speaking++; } hush(el); tell(); });
+    const down = () => { if (on) { on = false; speaking = Math.max(0, speaking - 1); tell(); } };
+    for (const type of ["pause", "ended", "emptied", "error"]) el.addEventListener(type, down);
+    return el;
+  };
+  register.hush = () => hush(null);    // antes de usar a voz do aparelho, que não passa por um <audio>
+  register.keepPlaying = keepPlaying;
+  Object.defineProperty(register, "speaking", {get: () => speaking});
+  window.BibliaVoice = register;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && !keepPlaying()) hush(null);
+  });
+})();
 window.addEventListener("site:toast", event => {
   if (event.detail?.message) showToast(event.detail.message, Boolean(event.detail.error));
 });
@@ -444,6 +486,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     speech.onend = speech.onerror = stopSpeaking;
     button.setAttribute("aria-pressed", "true");
     playing = {button};
+    if (window.BibliaVoice) window.BibliaVoice.hush();
     speechSynthesis.speak(speech);
     toast("Usando a voz do aparelho. A voz natural está indisponível agora.");
   };
@@ -471,6 +514,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         if (!button.dataset.speakToken) throw new Error("sem texto assinado");
         // O áudio começa a tocar assim que chegam os primeiros bytes (GET em fluxo): sem esperar o arquivo inteiro.
         const audio = new Audio("/api/voz/fluxo?t=" + encodeURIComponent(button.dataset.speakToken));
+        if (window.BibliaVoice) window.BibliaVoice(audio, stopSpeaking);
         playing.audio = audio;
         audio.onended = stopSpeaking;
         try { await audio.play(); }
@@ -483,6 +527,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           if (!playing || playing.button !== button) return;
           playing.url = URL.createObjectURL(blob);
           playing.audio = new Audio(playing.url);
+          if (window.BibliaVoice) window.BibliaVoice(playing.audio, stopSpeaking);
           playing.audio.onended = stopSpeaking;
           await playing.audio.play();
         }

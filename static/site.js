@@ -57,8 +57,50 @@ window.verseClipAudio = (clip, onEnd) => {
   audio.addEventListener("timeupdate", () => { if (audio.currentTime >= clip.end - .05) finish(); });
   audio.addEventListener("pause", () => { if (audio.currentTime >= clip.end - .3) finish(); });
   audio.addEventListener("ended", finish);
-  return audio;
+  return window.BibliaVoice(audio, onEnd);
 };
+
+// Controle único das vozes (narração, Ouvir, respostas lidas). Cada player se registra aqui.
+// A música segue tocando e os sons de botão tocam por cima dela (sound.js); a voz só abaixa a música
+// enquanto fala. Uma voz nova encerra a anterior, e esconder a aba pausa as vozes, a não ser que a
+// pessoa tenha ligado "Continuar com a tela apagada" em Sons e música.
+(() => {
+  const voices = new Map();            // <audio> → função que devolve o botão dele ao estado parado
+  let speaking = 0;
+  const tell = () => window.dispatchEvent(new CustomEvent("biblia:voice", {detail: speaking}));
+  const halt = el => {
+    if (el.paused) return;
+    el.pause();
+    const stop = voices.get(el);
+    if (stop) stop();
+  };
+  const hush = except => {
+    for (const el of voices.keys()) if (el !== except) halt(el);
+    if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  };
+  const keepPlaying = () => {
+    try {
+      const store = root.dataset.cookies === "preferences" ? localStorage : sessionStorage;
+      return !!JSON.parse(store.getItem("biblia.som.v1") || "{}").background;
+    } catch { return false; }
+  };
+  const register = (el, stop) => {
+    if (!el || voices.has(el)) return el;
+    voices.set(el, stop || null);
+    let on = false;
+    el.addEventListener("play", () => { if (!on) { on = true; speaking++; } hush(el); tell(); });
+    const down = () => { if (on) { on = false; speaking = Math.max(0, speaking - 1); tell(); } };
+    for (const type of ["pause", "ended", "emptied", "error"]) el.addEventListener(type, down);
+    return el;
+  };
+  register.hush = () => hush(null);    // antes de usar a voz do aparelho, que não passa por um <audio>
+  register.keepPlaying = keepPlaying;
+  Object.defineProperty(register, "speaking", {get: () => speaking});
+  window.BibliaVoice = register;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden" && !keepPlaying()) hush(null);
+  });
+})();
 window.addEventListener("site:toast", event => {
   if (event.detail?.message) showToast(event.detail.message, Boolean(event.detail.error));
 });
