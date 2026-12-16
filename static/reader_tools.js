@@ -178,11 +178,13 @@
       if (!("speechSynthesis" in window)) { toast("A leitura em voz alta não está disponível agora."); stop(); return; }
       const speech = new SpeechSynthesisUtterance(text);
       speech.lang = "pt-BR"; speech.rate = .92; speech.onend = speech.onerror = stop;
+      if (window.BibliaVoice) window.BibliaVoice.hush();
       speechSynthesis.speak(speech);
     };
     // Sem narração gravada deste capítulo: voz gerada pelo servidor e, se falhar, a do aparelho.
     const generated = async (mine, c) => {
       audio = new Audio("/api/voz/fluxo?parts=verso&verse=" + encodeURIComponent(verseId()));
+      if (window.BibliaVoice) window.BibliaVoice(audio, stop);
       audio.onended = stop;
       try { await audio.play(); } catch { if (mine === turn) { if (audio) { audio.pause(); audio = null; } device(c.verse + ". " + c.reference); } }
     };

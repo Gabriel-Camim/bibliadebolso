@@ -39,6 +39,7 @@
     speech.onend = speech.onerror = stopSpeaking;
     button.setAttribute("aria-pressed", "true");
     playing = {button};
+    if (window.BibliaVoice) window.BibliaVoice.hush();
     speechSynthesis.speak(speech);
     // 401: visitante sem conta só ouve o que já está gravado; a voz natural nova pede a conta.
     toast(needsLogin ? "Usando a voz do aparelho. Entre na sua conta para ouvir com a voz natural."
@@ -68,6 +69,7 @@
         if (!button.dataset.speakToken) throw new Error("sem texto assinado");
         // O áudio começa a tocar assim que chegam os primeiros bytes (GET em fluxo): sem esperar o arquivo inteiro.
         const audio = new Audio("/api/voz/fluxo?t=" + encodeURIComponent(button.dataset.speakToken));
+        if (window.BibliaVoice) window.BibliaVoice(audio, stopSpeaking);
         playing.audio = audio;
         audio.onended = stopSpeaking;
         try { await audio.play(); }
@@ -80,6 +82,7 @@
           if (!playing || playing.button !== button) return;
           playing.url = URL.createObjectURL(blob);
           playing.audio = new Audio(playing.url);
+          if (window.BibliaVoice) window.BibliaVoice(playing.audio, stopSpeaking);
           playing.audio.onended = stopSpeaking;
           await playing.audio.play();
         }

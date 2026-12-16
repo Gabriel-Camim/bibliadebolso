@@ -139,3 +139,45 @@ class SoundAssets(TestCase):
             self.assertIn("sound.js", page)
             self.assertNotIn("amanhecer.m4a", page)     # nenhuma trilha é pedida antes de a pessoa ligar a música (o script do head só pede se já estiver ligada)
             self.assertIn("/static/audio/", script)
+
+
+class AudioControl(TestCase):
+    """Controle único das vozes: a música segue, os sons de botão tocam por cima, a voz abaixa a música."""
+    static = Path(__file__).resolve().parent.parent / "static"
+
+    def test_every_voice_player_joins_the_single_controller(self):
+        for name, uses in {"reader_tools.js": 1, "ai_context.js": 2, "study_voice.js": 2, "narrator.js": 1, "journey.js": 2}.items():
+            script = (self.static / name).read_text(encoding="utf-8")
+            self.assertGreaterEqual(script.count("window.BibliaVoice("), uses, name)
+        for name in ("reader_tools.js", "ai_context.js", "journey.js"):      # a voz do aparelho também cala as outras
+            self.assertIn("window.BibliaVoice.hush()", (self.static / name).read_text(encoding="utf-8"), name)
+        core = (self.static / "core.js").read_text(encoding="utf-8")
+        self.assertIn("window.BibliaVoice = register", core)
+        self.assertIn("return window.BibliaVoice(audio, onEnd)", core)
+
+    def test_music_ducks_for_voices_and_has_the_screen_off_option(self):
+        sound = (self.static / "sound.js").read_text(encoding="utf-8")
+        self.assertIn('window.addEventListener("biblia:voice"', sound)
+        self.assertNotIn('document.addEventListener("play"', sound)   # só via o controle: áudio fora da página não avisava
+        self.assertIn('data-sw="background"', sound)
+        self.assertIn("Continuar com a tela apagada", sound)
+        self.assertIn("Continuar", (self.static / "narrator.js").read_text(encoding="utf-8"))
+
+    def test_controller_behaviour_in_a_fake_browser(self):
+        import json
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node não instalado")
+        harness = Path(__file__).resolve().parent / "js" / "controle_de_audio.js"
+        out = json.loads(subprocess.run([node, str(harness), str(self.static / "site.js")],
+                                        capture_output=True, text=True, check=True, timeout=30).stdout)
+        self.assertEqual(out["primeira"], {"falando": 1, "cancelouAparelho": 1})
+        self.assertEqual(out["segunda"], {"ouvirParou": True, "parados": ["ouvir"], "falando": 1})
+        self.assertEqual(out["fim"], {"falando": 0})
+        self.assertEqual(out["abaEscondida"], {"narracaoPausada": True, "falando": 0})
+        self.assertEqual(out["telaApagada"], {"narracaoSegue": True})
+        self.assertEqual(out["comecouEscondida"], {"parou": True, "avisou": True, "falando": 0})
+        self.assertEqual(out["registro"], 1)              # só a narração, que é reaproveitada
+        self.assertNotIn(0, out["volumes"][:3])        # trocar de voz não devolve a música ao volume cheio no meio
