@@ -218,7 +218,7 @@ def equivalents(db, credits):
     import realtime
     live_model = realtime.ELEVEN_AGENT_MODEL if realtime.provider() == "elevenlabs" else telemetry.conf("realtime_model")
     per_minute_live = telemetry.minutes_cost(live_model, 60) * usd_brl * 100 or 33
-    per_read = max(1.0, 900 / 1000 * telemetry.settings()["prices"].get(telemetry.conf("eleven_model"), {}).get("per_1k_chars", 0.10) * usd_brl * 100)
+    per_read = max(1.0, 900 / 1000 * telemetry.settings()["prices"].get(telemetry.conf("eleven_model"), {}).get("per_1k_chars", 0.08) * usd_brl * 100)
     return dict(questions=int(credits / per_question), live_minutes=int(credits / per_minute_live), reads=int(credits / per_read))
 
 

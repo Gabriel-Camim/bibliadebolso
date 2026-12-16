@@ -269,7 +269,8 @@ class TursoTransactions(TestCase):
         import journey
         from app import create_app
         config = dict(SECRET_KEY="somente-para-o-ensaio", DATABASE_BACKEND="turso", TURSO_DATABASE_URL="libsql://leitor.turso.io",
-                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost")
+                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost",
+                      PTAX_AUTO=False)    # sem buscar a cotação do dólar na rede durante o ensaio
         app = create_app(config)
         client = app.test_client()
         accounts._user_cache.clear()
@@ -298,7 +299,8 @@ class TursoTransactions(TestCase):
         import journey
         from app import create_app
         config = dict(SECRET_KEY="somente-para-o-ensaio", DATABASE_BACKEND="turso", TURSO_DATABASE_URL="libsql://leitor.turso.io",
-                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost")
+                      TURSO_AUTH_TOKEN="token-de-ensaio", PUBLIC_BASE_URL="http://localhost",
+                      PTAX_AUTO=False)    # sem buscar a cotação do dólar na rede durante o ensaio
         app = create_app(config)
         client = app.test_client()
         accounts._user_cache.clear()
