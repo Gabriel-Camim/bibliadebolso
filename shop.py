@@ -131,6 +131,7 @@ ORDER_COLUMNS = {
     "me_status": "TEXT NOT NULL DEFAULT ''", "me_cost_cents": "INTEGER NOT NULL DEFAULT 0",
     "reference": "TEXT NOT NULL DEFAULT ''", "buyer_notes": "TEXT NOT NULL DEFAULT ''",   # ponto de referência e observações do cliente
     "expired_at": "INTEGER",   # a sessão da Stripe expirou sem pagamento (diferente de um cancelamento feito no painel)
+    "refunds_seen": "TEXT NOT NULL DEFAULT ''",   # ids dos reembolsos parciais já avisados, separados por espaço
 }
 
 
@@ -1457,6 +1458,13 @@ def on_adjustment(db, order_id, obj, kind, stamp, refunded=0):
         if max(amount, refunded) >= row["total"]:
             apply_refund(db, row, stamp)
         elif row["status"] != "refunded":
+            # A Stripe pode mandar refund.created e depois refund.updated do mesmo reembolso
+            # (por exemplo quando acrescenta o número do estorno). O dono recebe um aviso por reembolso.
+            refund_id = obj.get("id") or ""
+            seen = (row["refunds_seen"] or "").split()
+            if refund_id in seen:
+                return
+            db.execute("UPDATE shop_orders SET refunds_seen=? WHERE id=?", (" ".join(seen + [refund_id]).strip(), order_id))
             _owner_notice(db, "pedido_reembolsado",
                           f"↩️ Reembolso parcial no pedido #{row['number']} · {_money(amount)} de {_money(row['total'])}. O pedido continua ativo.")
     elif kind == "charge.dispute.funds_withdrawn":
