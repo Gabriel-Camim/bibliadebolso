@@ -108,3 +108,7 @@ class AuditFixesTest(TestCase):
         self.assertEqual([r["status"] for r in rows], ["ok", "ok"])
         self.assertEqual(rows[1]["seconds"], 300)                      # a recente conta o tempo real
         self.assertLessEqual(rows[0]["seconds"], 11 * 60)              # a esquecida conta no máximo o teto
+
+    def test_gigantic_ids_are_a_404_not_a_500(self):
+        for path in ("/biblia/versiculo/99999999999999999999999", "/avatar/99999999999999999999999", "/estudar/99999999999999999999999"):
+            self.assertEqual(self.visitor.get(path).status_code, 404, path)

@@ -8,6 +8,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import melhor_envio
+import shop
 from app import create_app
 from core import get_db
 
@@ -355,6 +356,18 @@ class MelhorEnvioTest(TestCase):
         self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/finalizar").get_data(as_text=True))
         self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+
+    def test_a_payment_that_arrives_after_cancellation_revives_the_order(self):
+        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="cancelar")
+        self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "cancelled")
+        with self.app.test_request_context("/"):
+            db = shop.get_db()
+            with db:
+                shop.on_session(db, {"metadata": {"shop_order": order_id}, "payment_status": "paid"}, "checkout.session.completed")
+        self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")
 
     def test_product_page_has_a_calculate_button(self):
         self.assertIn('class="button secondary me-go"', self.guest.get("/loja/biblia-nfc").get_data(as_text=True))

@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
-from werkzeug.exceptions import HTTPException
+from werkzeug.exceptions import HTTPException, NotFound
 
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
@@ -361,6 +361,10 @@ def create_app(config=None):
         if app.config["SESSION_COOKIE_SECURE"] or request.is_secure:
             response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains
         return response
+
+    @app.errorhandler(OverflowError)
+    def number_too_large(error):
+        return readable_error(NotFound())
 
     @app.errorhandler(HTTPException)
     def readable_error(error):

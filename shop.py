@@ -1209,9 +1209,11 @@ def _code():
     return "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
 
 
-def mark_paid(db, order_id, stamp):
-    """Idempotente. Deve ser chamada dentro de uma transação aberta."""
-    cursor = db.execute("""UPDATE shop_orders SET status='paid', paid_at=? WHERE id=? AND status IN ('pending','awaiting_pix')""",
+def mark_paid(db, order_id, stamp, revive=False):
+    """Idempotente. Deve ser chamada dentro de uma transação aberta.
+    revive=True: o dinheiro entrou na Stripe, então um pedido cancelado antes disso volta a valer."""
+    allowed = "('pending','awaiting_pix','cancelled')" if revive else "('pending','awaiting_pix')"
+    cursor = db.execute(f"""UPDATE shop_orders SET status='paid', paid_at=? WHERE id=? AND status IN {allowed}""",
                         (stamp, order_id))
     if not cursor.rowcount:
         return False
@@ -1240,7 +1242,10 @@ def on_session(db, obj, kind):
     if not order_id:
         return False
     if kind == "checkout.session.completed" and obj.get("payment_status") == "paid":
-        if mark_paid(db, order_id, int(time.time())):
+        was = db.execute("SELECT status FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+        if was and was["status"] == "cancelled":
+            current_app.logger.warning("Pagamento recebido para o pedido %s, que estava cancelado: o pedido foi reativado", order_id)
+        if mark_paid(db, order_id, int(time.time()), revive=True):
             @after_this_request
             def _confirm(response):
                 try:
