@@ -252,3 +252,19 @@ class PageScrubber(TestCase):
             self.assertIn("data-page-scrub", page)
             self.assertIn(f'max="{len(leaves)}"', page)
 
+    def test_scrubber_sheet_follows_the_finger(self):
+        static = Path(__file__).resolve().parents[1] / "static"
+        js = (static / "bible_browser.js").read_text(encoding="utf-8")
+        # rumo ao fim do livro a folha vai da esquerda para a direita (animação "previous"), e o contrário rumo ao início
+        motion = js.split("function scrubMotion(towardEnd)", 1)[1].split("}", 1)[0]
+        self.assertIn('towardEnd ? "previous" : "next"', motion)
+        self.assertIn("openBook(url, scrubMotion(page > from))", js)
+        self.assertIn("scrubMotion(page >= (scrub.last", js)
+        # o gesto na própria página continua como num livro: puxar para a esquerda avança
+        self.assertIn('const direction = dx < 0 ? "next" : "previous";', js)
+        # no celular a folha que volta gira presa à direita, então também corre da esquerda para a direita
+        css = (static / "bible_browser.css").read_text(encoding="utf-8")
+        mobile = css.split(".flick-sheet {width:100%;left:0}", 1)[1].split("}}", 1)[0]
+        self.assertIn(".flick-previous{transform-origin:right center", mobile)
+        self.assertNotIn("animation-name:flick-next", mobile)
+

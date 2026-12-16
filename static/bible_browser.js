@@ -267,7 +267,13 @@
     const where = locatePage(map, page);
     const url = new URL("/biblia/" + where.code + "/" + where.chapter + (where.local > 1 ? "?folha=" + where.local : ""), location.origin);
     box.classList.remove("on");
-    openBook(url, page > from ? "next" : "previous");
+    openBook(url, scrubMotion(page > from));
+  }
+  // Na barra, a folha acompanha o dedo: arrastar para a direita (rumo ao Apocalipse) leva a folha da esquerda
+  // para a direita, e arrastar para a esquerda a leva da direita para a esquerda. É o contrário do gesto na
+  // página, onde puxar a folha da direita para a esquerda avança, como num livro de verdade.
+  function scrubMotion(towardEnd) {
+    return towardEnd ? "previous" : "next";
   }
   reader.addEventListener("pointerdown", event => {
     const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
@@ -284,7 +290,7 @@
     const box = input.closest("[data-page-scrub]"), page = Number(input.value);
     box.classList.add("on");
     const where = paintScrub(input), key = where ? where.code + where.chapter : "";
-    const direction = page >= (scrub.last || Number(box.dataset.current)) ? "next" : "previous";
+    const direction = scrubMotion(page >= (scrub.last || Number(box.dataset.current)));
     scrub.last = page;
     const now = performance.now();
     if (now - scrub.lastSpawn > 70) { scrub.lastSpawn = now; flickSheet(box.closest("[data-book-desk]"), direction); }
