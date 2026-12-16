@@ -1,4 +1,4 @@
-"""Voz: texto falado, ElevenLabs principal, OpenAI de reserva, texto assinado e tela de teste do painel."""
+"""Voz: texto falado, ElevenLabs como única voz do servidor, texto assinado e tela de teste do painel."""
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -76,28 +76,31 @@ class VoiceTest(TestCase):
         self.assertIn("capítulo 23", post.call_args.kwargs["json"]["text"])
         self.assertIn("speed", post.call_args.kwargs["json"]["voice_settings"])
 
-    def test_model_falls_back_then_provider_falls_back(self):
+    def test_model_falls_back_and_openai_is_never_used(self):
         app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
         with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=422), Reply()]) as post:
             _, _, model = voice.synthesize("Olá")
         self.assertEqual(model, "eleven_multilingual_v2")
         self.assertEqual(post.call_count, 2)
-        with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=401), Reply()]) as post:
-            _, _, model = voice.synthesize("Outro texto")
-        self.assertEqual(model, "gpt-4o-mini-tts")
-        self.assertIn("api.openai.com", post.call_args.args[0])
+        with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=401), Reply()]) as post, \
+                self.assertRaises(RuntimeError):
+            voice.synthesize("Outro texto")
+        self.assertEqual(post.call_count, 1)                # chave recusada: desiste, sem cair na OpenAI
+        self.assertIn("api.elevenlabs.io", post.call_args.args[0])
 
-    def test_openai_only_and_missing_keys(self):
-        app = self.build(OPENAI_API_KEY="sk-a")
-        with app.app_context(), patch("voice.requests.post", return_value=Reply()) as post:
+    def test_openai_key_alone_gives_no_voice(self):
+        app = self.build(OPENAI_API_KEY="sk-a")         # a OpenAI desliga a leitura em voz alta em 6/jan/2027
+        with app.app_context(), patch("voice.requests.post", return_value=Reply()) as post, self.assertRaises(RuntimeError):
             voice.synthesize("Texto")
-        self.assertEqual(post.call_args.kwargs["json"]["voice"], "marin")
+        self.assertEqual(post.call_count, 0)
+        with app.app_context():
+            self.assertFalse(voice.available())
         app = self.build()
         with app.app_context(), self.assertRaises(RuntimeError):
             voice.synthesize("Texto")
 
     def test_signed_text_endpoint(self):
-        app = self.build(OPENAI_API_KEY="sk-a")
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
         guest = self.member(app)
         with app.test_request_context():
             token = voice.speech_token("Pelo texto assinado.")
@@ -110,7 +113,7 @@ class VoiceTest(TestCase):
         self.assertEqual(post.call_count, 1)
 
     def test_visitor_only_hears_audio_already_recorded(self):
-        app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
         visitor = app.test_client()
         with visitor.session_transaction() as s:
             s["_csrf"] = "gtok"
@@ -201,22 +204,23 @@ class VoiceTest(TestCase):
         self.assertIn("Camila", page)
         self.assertIn("Ouvir na ElevenLabs", page)
         self.assertIn("6 de janeiro de 2027", page)
-        form = dict(csrf_token="tok", section="voice", tts_provider="elevenlabs", tts_model="gpt-4o-mini-tts", tts_voice="cedar",
+        self.assertNotIn("Ouvir na OpenAI", page)
+        form = dict(csrf_token="tok", section="voice",
                     eleven_model="eleven_v3", eleven_voice_id="abcDEF1234567890", eleven_stability="0,5", eleven_style="0.1", eleven_speed="1.0")
         owner.post("/ademir/ia", data=form)
         with app.app_context():
             cfg = telemetry.settings(fresh=True)
-        self.assertEqual((cfg["tts_voice"], cfg["eleven_model"], cfg["eleven_voice_id"], cfg["eleven_stability"]),
-                         ("cedar", "eleven_v3", "abcDEF1234567890", 0.5))
-        owner.post("/ademir/ia", data={**form, "eleven_voice_id": "../etc", "tts_voice": "marin"})
+        self.assertEqual((cfg["eleven_model"], cfg["eleven_voice_id"], cfg["eleven_stability"]),
+                         ("eleven_v3", "abcDEF1234567890", 0.5))
+        owner.post("/ademir/ia", data={**form, "eleven_voice_id": "../etc", "eleven_model": "eleven_v4"})
         with app.app_context():
-            self.assertEqual(telemetry.settings(fresh=True)["tts_voice"], "cedar")     # entrada inválida não grava nada
+            self.assertEqual(telemetry.settings(fresh=True)["eleven_model"], "eleven_v3")     # entrada inválida não grava nada
         with patch("voice.requests.post", return_value=Reply()) as post:
-            ok = owner.post("/ademir/ia/voz-teste", data={"provider": "openai", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
-            bad = owner.post("/ademir/ia/voz-teste", data={"provider": "x", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
-        self.assertEqual((ok.status_code, ok.headers["X-Voice-Model"], bad.status_code), (200, "gpt-4o-mini-tts", 400))
-        self.assertIn("api.openai.com", post.call_args.args[0])
-        self.assertEqual(post.call_args.kwargs["json"]["voice"], "cedar")
+            ok = owner.post("/ademir/ia/voz-teste", data={"provider": "elevenlabs", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
+            old = owner.post("/ademir/ia/voz-teste", data={"provider": "openai", "text": "Teste"}, headers={"X-CSRF-Token": "tok"})
+        self.assertEqual((ok.status_code, ok.headers["X-Voice-Model"], old.status_code), (200, "eleven_v3", 400))
+        self.assertEqual(post.call_count, 1)
+        self.assertIn("api.elevenlabs.io", post.call_args.args[0])
 
     def test_elevenlabs_failure_is_shown_not_hidden_behind_openai_and_basic_settings_are_retried(self):
         app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")

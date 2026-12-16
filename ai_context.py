@@ -12,7 +12,7 @@ Voz
                      Visitante sem conta só ouve o que já está gravado; voz nova pede a conta (401).
   /api/voz/resposta  lê a última resposta de um chat do próprio usuário.
   /api/voz/transcrever transcreve a pergunta falada (somente conta logada).
-Sem OPENAI_API_KEY a API responde 503 e o navegador usa a voz do próprio aparelho.
+Sem ELEVENLABS_API_KEY a voz responde 503 e o navegador usa a voz do próprio aparelho.
 """
 import hashlib
 import json
@@ -196,7 +196,7 @@ def _limited(kind, limit, window):
 def _log_tts(text, cached, started, status="ok", model="", billable=False):
     user = current_user()
     seconds = len(text) / max(1, telemetry.conf("chars_per_minute_speech")) * 60
-    telemetry.record_ai(get_db(), "tts", user_id=user["id"] if user else None, model=model or telemetry.conf("tts_model"),
+    telemetry.record_ai(get_db(), "tts", user_id=user["id"] if user else None, model=model or telemetry.conf("eleven_model"),
                         chars=len(text), seconds=seconds, cache_hit=cached, status=status, voice=billable,
                         latency_ms=int((time.monotonic() - started) * 1000))
 
@@ -244,7 +244,7 @@ def _speak_stream(text, billable=False):
             # O registro de uso sai DEPOIS do áudio, sem atrasar o primeiro som.
             try:
                 seconds = len(info["spoken"]) / max(1, telemetry.conf("chars_per_minute_speech")) * 60
-                telemetry.record_ai(get_db(), "tts", user_id=user_id, model=info["model"] or telemetry.conf("tts_model"),
+                telemetry.record_ai(get_db(), "tts", user_id=user_id, model=info["model"] or telemetry.conf("eleven_model"),
                                     chars=info["chars"], seconds=seconds, cache_hit=info["cached"],
                                     status="ok" if info["done"] else "error", voice=billable,
                                     latency_ms=int((time.monotonic() - started) * 1000))
