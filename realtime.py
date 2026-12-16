@@ -94,9 +94,22 @@ def seconds_used(db, user_id, now):
     return float(row[0] or 0)
 
 
+def plan_minutes(code):
+    """Minutos mensais de conversa ao vivo do plano; o padrão de "quem assina" vale quando o plano não tem número próprio."""
+    own = telemetry.conf("realtime_minutes_by_plan") or {}
+    value = own.get(code)
+    return int(value) if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else int(telemetry.conf("realtime_minutes_paid"))
+
+
 def allowance_seconds(db, user):
-    paid = _is_owner(user) or billing.has_study_license(db, user["id"])
-    return int(telemetry.conf("realtime_minutes_paid" if paid else "realtime_minutes_free")) * 60, paid
+    if _is_owner(user):
+        return int(telemetry.conf("realtime_minutes_paid")) * 60, True
+    order = plans.active_order(db, user["id"])
+    if order:                                            # assinatura: vale o número do plano contratado
+        return plan_minutes(order["plan"] or plans.BASE) * 60, True
+    if billing.has_study_license(db, user["id"]):        # licença manual: conta como o plano base
+        return plan_minutes(plans.BASE) * 60, True
+    return int(telemetry.conf("realtime_minutes_free")) * 60, False
 
 
 def _instructions(db, verse):

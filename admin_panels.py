@@ -8,6 +8,7 @@ import time
 from flask import Blueprint, Response, current_app, flash, g, jsonify, redirect, render_template, request, url_for
 
 import metrics
+import plans
 import telemetry
 import voice as voice_lib
 from accounts import admin_required
@@ -208,7 +209,7 @@ def ai_panel():
         convo_cache=dict(rows=cache_rows[0], bytes=cache_rows[1]), prompt_fill=(avg_in / window["context"]) if window["context"] else 0,
         context_notes=_context_data_exists(), top_users=metrics.top_ai_users(db, n), prompt_cache=metrics.safe_div(chat["tcached"] or 0, chat["tin"] or 0),
         study_cfg=db.execute("SELECT system_message, temperature FROM study_config WHERE id=1").fetchone(),
-        live=dict(models=realtime_models(), voices=realtime_voices(),
+        live=dict(models=realtime_models(), voices=realtime_voices(), plans=plans.catalog(db),
                   usage=metrics._rows(db, """SELECT count(*) sessions, sum(CASE WHEN status='open' THEN 0 ELSE seconds END) seconds, sum(cost_usd) cost,
                                              count(DISTINCT user_id) people FROM ai_usage WHERE kind='realtime' AND day>=?""", (first,))),
         vz=dict(provider=voice_lib.primary(), has_openai=voice_lib.has_key("openai"), has_eleven=voice_lib.has_key("elevenlabs"),
@@ -328,6 +329,14 @@ def ai_save():
                 raise ValueError("Código do agente ou da voz com caracteres inválidos.")
             if form.get("live_provider") == "elevenlabs" and not agent:
                 raise ValueError("Para usar a ElevenLabs na conversa ao vivo, cole o código do agente (Agent ID).")
+            by_plan = {}
+            for plan in plans.catalog(db):
+                raw = (form.get("rtmin_" + plan["code"]) or "").strip()
+                if raw:
+                    if not (raw.isdigit() and 0 <= int(raw) <= 1000):
+                        raise ValueError(f"Minutos do plano {plan['name']}: use um valor entre 0 e 1000.")
+                    by_plan[plan["code"]] = int(raw)
+            telemetry.save_setting(db, "realtime_minutes_by_plan", by_plan)
             telemetry.save_setting(db, "live_provider", form.get("live_provider", "openai"))
             telemetry.save_setting(db, "eleven_agent_id", agent)
             telemetry.save_setting(db, "eleven_live_voice_id", live_voice)

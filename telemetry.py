@@ -65,6 +65,7 @@ DEFAULT_SETTINGS = {
     "eleven_live_voice_id": "",             # vazio = usa a voz escolhida em "Voz: leitura em voz alta"
     "realtime_minutes_paid": 60,            # minutos de conversa ao vivo por mês para quem assina (e o dono)
     "realtime_minutes_free": 0,
+    "realtime_minutes_by_plan": {},         # {"plus": 120}: minutos por mês de cada plano; plano ausente usa "quem assina"
     "realtime_max_session_min": 10,         # teto de cada conversa
     "tts_provider": "auto",            # auto | elevenlabs | openai
     "tts_model": os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),

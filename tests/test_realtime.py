@@ -85,6 +85,30 @@ class RealtimeTest(TestCase):
         with patch("realtime.requests.post", return_value=Reply(body={"value": "ek"})):
             self.assertEqual(self.start(self.owner).status_code, 402)           # 2 min liberados, 2 min usados
 
+    def test_each_plan_has_its_own_voice_minutes(self):
+        import realtime
+        form = dict(csrf_token="tok", section="realtime", realtime_enabled="1", realtime_model="gpt-realtime-2.1", realtime_voice="marin",
+                    realtime_minutes_paid="60", realtime_minutes_free="0", realtime_max_session_min="10",
+                    rtmin_essencial="30", rtmin_plus="120", rtmin_pro="")
+        self.assertIn(self.owner.post("/ademir/ia", data=form).status_code, (302, 303))
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["realtime_minutes_by_plan"], {"essencial": 30, "plus": 120})
+            self.assertEqual((realtime.plan_minutes("essencial"), realtime.plan_minutes("plus"), realtime.plan_minutes("pro")), (30, 120, 60))
+            user = {"id": 2, "email": "x@example.test", "disabled": 0, "google_sub": "x", "auth_provider": "google"}                      # assinante de um plano; o "pro" cai no padrão de quem assina
+            for code, minutes in (("essencial", 30), ("plus", 120), ("pro", 60)):
+                with patch("realtime.plans.active_order", return_value={"plan": code}):
+                    self.assertEqual(realtime.allowance_seconds(get_db(), user), (minutes * 60, True))
+            with patch("realtime.plans.active_order", return_value=None), patch("realtime.billing.has_study_license", return_value=True):
+                self.assertEqual(realtime.allowance_seconds(get_db(), user)[0], 30 * 60)      # licença manual = plano base
+            with patch("realtime.plans.active_order", return_value=None):
+                self.assertEqual(realtime.allowance_seconds(get_db(), user), (0, False))      # sem plano: franquia grátis (0)
+        bad = self.owner.post("/ademir/ia", data={**form, "rtmin_plus": "5000"})
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["realtime_minutes_by_plan"]["plus"], 120)   # valor fora do limite não salva
+        page = self.owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn('name="rtmin_plus"', page)
+        self.assertIn('value="120"', page)
+
     def test_other_people_cannot_close_my_session_and_search_is_grounded(self):
         with patch("realtime.requests.post", return_value=Reply(body={"value": "ek"})):
             session = self.start(self.owner, consent=True).get_json()
