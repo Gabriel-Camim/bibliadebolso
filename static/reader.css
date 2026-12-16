@@ -163,3 +163,50 @@ body[data-view="reader"] .main-shell {margin-top:0}
 }
 @media (max-width:520px) {.p-tasks {grid-template-columns:1fr}.p-task>span {width:2.7rem;height:2.7rem}}
 @media print {.p-hero {box-shadow:none}.illustration {display:none}.p-content {width:auto}}
+
+/* ── Céu dinâmico: Brasília, nascer e pôr do sol de São Paulo, Lua na fase do dia ───────────────────────────────
+   As camadas ficam entre a paisagem e o desenho: Jesus e as ovelhinhas nunca mudam, só o céu atrás deles. */
+.sky {position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky-wash {position:absolute;inset:0;mix-blend-mode:multiply;background:var(--wash,transparent);transition:background 2.4s ease,opacity 2.4s ease}
+.p-hero {--wash:transparent;--sun-glow:#fff3c4}
+.p-hero[data-sky="madrugada"] {--wash:linear-gradient(180deg,#27315f 0%,#3b3f72 38%,#8a6c78 100%)}
+.p-hero[data-sky="nascer"]    {--wash:linear-gradient(180deg,#e9a98a 0%,#f6c79b 42%,#fbe3b4 100%)}
+.p-hero[data-sky="manha"]     {--wash:linear-gradient(180deg,#bfe0f2 0%,#e6f1f0 45%,#fff6dc 100%)}
+.p-hero[data-sky="tarde"]     {--wash:linear-gradient(180deg,#f3d58d 0%,#f6e0a6 45%,#fff0c9 100%)}
+.p-hero[data-sky="por"]       {--wash:linear-gradient(180deg,#c9608a 0%,#f08a5d 40%,#f7c07a 100%);--sun-glow:#ffcf8a}
+.p-hero[data-sky="noite"]     {--wash:linear-gradient(180deg,#141d44 0%,#1f2b5a 45%,#2f3a62 100%)}
+.sun,.moon {position:absolute;left:calc(var(--sky-min,57%) + var(--sky-span,35%) * var(--sky-p,.5));top:var(--sky-y,30%);translate:-50% -50%;border-radius:50%;opacity:0;
+  transition:left 2.4s ease,top 2.4s ease,opacity 1.6s ease}
+.sun {width:clamp(2.2rem,5vw,3.6rem);aspect-ratio:1;background:radial-gradient(circle,#fffbe6 0 30%,var(--sun-glow) 31% 52%,#fff3c400 72%);
+  box-shadow:0 0 2.2rem 0.6rem color-mix(in srgb,var(--sun-glow) 55%,transparent)}
+.sun[data-show="sol"] {opacity:.95}
+.moon {width:clamp(1.8rem,3.6vw,2.7rem);aspect-ratio:1;background:#f7f2dc;overflow:hidden;box-shadow:0 0 1.4rem .2rem #f7f2dc66}
+.moon[data-show="lua"] {opacity:.96}
+.moon i {position:absolute;inset:0;border-radius:50%;background:#1d2750;opacity:.92;
+  /* a sombra desliza de lado: Lua nova = sombra inteira, cheia = fora do disco; crescente ilumina a direita, minguante a esquerda */
+  transform:translateX(calc(var(--waxing) * var(--lit) * -100%))}
+.moon {outline:1px solid #f7f2dc55;outline-offset:-1px}
+.stars {position:absolute;inset:0 0 38% 0;opacity:0;transition:opacity 2.4s ease;
+  background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 27% 56%,#fff 99%,transparent),
+    radial-gradient(1.6px 1.6px at 41% 14%,#fff 99%,transparent),radial-gradient(1.1px 1.1px at 53% 48%,#fff 99%,transparent),
+    radial-gradient(1.5px 1.5px at 66% 26%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 78% 10%,#fff 99%,transparent),
+    radial-gradient(1.3px 1.3px at 88% 40%,#fff 99%,transparent),radial-gradient(1px 1px at 35% 34%,#fff 99%,transparent),
+    radial-gradient(1.4px 1.4px at 94% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 6% 46%,#fff 99%,transparent)}
+.stars:not([data-off]) {opacity:.85;animation:stars-twinkle 6s ease-in-out infinite alternate}
+@keyframes stars-twinkle {from {opacity:.55} to {opacity:.95}}
+.p-hero[data-sky="madrugada"] .landscape::after,.p-hero[data-sky="noite"] .landscape::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0a1a2e66,#0d1d1588);mix-blend-mode:multiply}
+.p-hero[data-sky="por"] .landscape::after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,#d9703f22,#7a3b3a33);mix-blend-mode:multiply}
+#shepherd,.flock,.cloud {z-index:2}
+.flock {z-index:3}
+/* Nas fases escuras o cartão inteiro escurece, como no tema noite, para o texto seguir legível */
+.p-hero[data-dark] {--fade:#10201a;--hero-ink:var(--on-forest,#f4efdf)}
+.p-hero[data-dark] .p-content h1 {color:var(--gold-ink)}
+.p-hero[data-dark] .p-study,.p-hero[data-dark] .p-round {background:#ffffff10;color:var(--on-forest,#f4efdf);border-color:#ffffff30}
+.p-hero[data-sky="nascer"],.p-hero[data-sky="por"] {--fade:#fbe5c2}
+:root[data-theme="sepia"] .p-hero[data-sky="nascer"],:root[data-theme="sepia"] .p-hero[data-sky="por"] {--fade:#efd2a0}
+:root[data-theme="night"] .p-hero[data-sky]:not([data-dark]) {--fade:#10201a}
+@media (max-width:850px) {.illustration {--sky-min:10%;--sky-span:80%}}
+@media (prefers-reduced-motion:reduce) {
+  .sky-wash,.sun,.moon,.stars {transition:none}
+  .stars:not([data-off]) {animation:none;opacity:.8}
+}

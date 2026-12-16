@@ -37,6 +37,7 @@ import journey
 import library
 import reading_plans
 import seo
+import sky
 import donations
 import shop
 import study
@@ -202,7 +203,7 @@ def create_app(config=None):
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, sky.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -273,7 +274,7 @@ def create_app(config=None):
         saved, bookmarked = draw_marks(verse, receipt)
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
                                bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
-                               plans=reading_plans.PLANS)
+                               plans=reading_plans.PLANS, sky=sky.phase())
 
     @app.post("/leitor/novo")
     def next_verse():

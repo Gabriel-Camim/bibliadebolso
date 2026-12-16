@@ -3,9 +3,17 @@
 {% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
 {# Cartão do versículo. As figuras têm planos separados para que o desenho responda ao sorteio. #}
-<article class="p-hero" aria-labelledby="palavra">
-  <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas ao amanhecer">
+<article class="p-hero" aria-labelledby="palavra" data-sky="{{ sky.name }}"{% if sky.dark %} data-dark{% endif %} data-sky-url="{{ url_for('sky.sky') }}">
+  <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas, {{ {'madrugada':'na madrugada','nascer':'ao nascer do sol','manha':'de manhã','tarde':'à tarde','por':'ao pôr do sol','noite':'à noite'}[sky.name] }}"
+          style="--sky-p:{{ sky.p }};--sky-y:{{ sky.y }}%">
     <div class="landscape"></div>
+    <div class="sky" aria-hidden="true">
+      <div class="sky-wash"></div>
+      <div class="stars"{% if not sky.stars %} data-off{% endif %}></div>
+      <div class="sun" data-show="{{ 'sol' if sky.body == 'sol' else '' }}"></div>
+      <div class="moon" data-show="{{ 'lua' if sky.body == 'lua' else '' }}" data-phase="{{ sky.moon.slug }}" title="{{ sky.moon.name }}"
+           style="--lit:{{ sky.moon.lit }};--waxing:{{ 1 if sky.moon.waxing else -1 }}"><i></i></div>
+    </div>
     <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.webp') }}" alt="">
     <img class="cloud cloud-two" src="{{ url_for('static', filename='personagens/nuvem-ocre.webp') }}" alt="">
     <img id="shepherd" src="{{ url_for('static', filename='personagens/jesus-acolhe.webp') }}" alt="">
