@@ -136,13 +136,15 @@
           audio.onended = stopVoice;
           await audio.play();
         }
-      } catch {
+      } catch (error) {
         // Sem voz do servidor, usamos a voz do aparelho com o mesmo conteúdo.
         const data = cache.get(id);
         if (!speaking) return;
         const text = data ? [data.reference, data.text, ...(data.ai ? SECTIONS.map(([k]) => data[k]) : [data.contexto])].filter(Boolean).join(". ") : "";
         if (!text || !browserVoice(text)) stopVoice();
-        else window.dispatchEvent(new CustomEvent("site:toast", {detail: {message: "Usando a voz do aparelho. A voz natural está indisponível agora."}}));
+        else window.dispatchEvent(new CustomEvent("site:toast", {detail: {message: error && error.message === "401"
+          ? "Usando a voz do aparelho. Entre na sua conta para ouvir com a voz natural."
+          : "Usando a voz do aparelho. A voz natural está indisponível agora."}}));
       }
     });
 
