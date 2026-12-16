@@ -42,7 +42,7 @@
   <div class="sel-bar" data-sel-bar role="toolbar" aria-label="Ações para o trecho selecionado" hidden
        data-logged="{{ 'true' if g.user and not g.user.disabled else 'false' }}" data-csrf="{{ csrf_token() }}"
        data-login="{{ url_for('accounts.login') }}" data-study="{{ url_for('study.start', verse_id=0) }}"
-       data-favorite="{{ url_for('library.favorite_verse', verse_id=0) }}" data-notes="{{ url_for('bible_notes.index') }}"
+       {% if g.user %}data-favorite="{{ url_for('library.favorite_verse', verse_id=0) }}" {% endif %}data-notes="{{ url_for('bible_notes.index') }}"
        data-voice="/api/voz/fluxo">
     <span class="sel-ref" data-sel-ref aria-live="polite"></span>
     <div class="sel-actions">

@@ -14,7 +14,7 @@ def _origin():
 
 @bp.get("/robots.txt")
 def robots():
-    lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /api/",
+    lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /diario", "Disallow: /api/",
              "Disallow: /loja/pedido", "Disallow: /loja/carrinho", "Disallow: /loja/finalizar", "Disallow: /n/", "Disallow: /p/", "Disallow: /presente/acompanhar/",
              f"Sitemap: {_origin()}/sitemap.xml"]
     if current_app.config.get("PREVIEW"):

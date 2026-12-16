@@ -14,7 +14,8 @@
 {{ item(url_for('journey.hoje'), 'sun', 'Meu dia', request.endpoint=='journey.hoje') }}
 {{ item(url_for('journey.practice'), 'target', 'Praticar', request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood')) }}
 {{ item(url_for('prayer.room'), 'hands', 'Oração', request.blueprint=='prayer') }}
-{% if g.user %}{{ item(url_for('library.index'), 'library', 'Biblioteca', request.blueprint=='library') }}
+{% if g.user %}{{ item(url_for('diary.index'), 'journal', 'Diário', request.blueprint=='diary') }}
+{{ item(url_for('library.index'), 'library', 'Biblioteca', request.blueprint=='library') }}
 {{ item(url_for('journey.journey_page'), 'trophy', 'Conquistas', request.endpoint=='journey.journey_page') }}{% endif %}
 {% endmacro %}
 {% macro extras() %}

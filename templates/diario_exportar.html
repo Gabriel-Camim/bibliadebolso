@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Meu diário · Bíblia de Bolso</title>
+<style>
+  body{font:16px/1.6 Georgia,serif;color:#222;max-width:42rem;margin:2rem auto;padding:0 1rem}
+  h1{font-size:1.7rem;margin:0}.meta{color:#666;margin:.2rem 0 1.5rem;font-family:system-ui,sans-serif;font-size:.9rem}
+  .bar{font-family:system-ui,sans-serif;margin-bottom:1.5rem}.bar button{font:inherit;padding:.5rem 1rem;cursor:pointer}
+  article{break-inside:avoid;border-top:1px solid #ccc;padding:.8rem 0}
+  h2{font:600 .85rem system-ui,sans-serif;color:#555;margin:0 0 .2rem}blockquote{margin:.3rem 0;padding-left:.8rem;border-left:3px solid #bba;color:#444;font-style:italic}
+  p{margin:.3rem 0;white-space:pre-wrap}.tags{color:#666;font-size:.85rem}
+  @media print{.bar{display:none}body{margin:0}}
+</style></head><body>
+<div class="bar"><button type="button" onclick="window.print()">Imprimir ou salvar como PDF</button></div>
+<h1>Meu diário</h1>
+<p class="meta">{{ name }} · gerado em {{ generated.strftime('%d/%m/%Y') }} · bibliadebolso.com</p>
+{% for e in items %}
+<article>
+  <h2>{{ e.day.strftime('%d/%m/%Y') }}{% if e.ref %} · {{ e.ref }}{% elif e.is_prayer %} · Oração{% endif %}{% if e.answered %} · respondida{% endif %}{% if e.mood_label %} · {{ e.mood_label }}{% endif %}</h2>
+  {% if e.prompt %}<p><em>{{ e.prompt }}</em></p>{% endif %}
+  {% if e.excerpt %}<blockquote>{{ e.excerpt }}</blockquote>{% endif %}
+  {% if e.title %}<p><strong>{{ e.title }}</strong></p>{% endif %}
+  {% if e.body %}<p>{{ e.body }}</p>{% endif %}
+  {% if e.tags %}<p class="tags">{% for t in e.tags %}#{{ t }} {% endfor %}</p>{% endif %}
+</article>
+{% endfor %}
+</body></html>

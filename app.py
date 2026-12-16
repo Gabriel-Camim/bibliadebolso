@@ -15,7 +15,7 @@ from werkzeug.exceptions import HTTPException, NotFound
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 16
+SCHEMA_VERSION = 17
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -29,6 +29,7 @@ import password_auth
 import bible_browser
 import bible_jump
 import bible_notes
+import diary
 import bible_search
 import billing
 import core
@@ -129,6 +130,7 @@ def initialize_database(backend):
     reading_plans.init_reading_plans(db)
     password_auth.init_password_auth(db)
     bible_notes.init_notes(db)
+    diary.init_diary(db)
     library.init_library(db)
     billing.init_billing(db)
     study.init_study(db)
@@ -203,7 +205,7 @@ def create_app(config=None):
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
-                      bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
+                      bible_browser.bp, library.bp, bible_notes.bp, diary.bp, bible_jump.bp, bible_search.bp,
                       reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, sky.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
@@ -272,11 +274,25 @@ def create_app(config=None):
             verse, receipt = corpus.verse_by_id(resume[1]), resume[2]
         else:
             verse, receipt = draw_verse(opened=True)
-        saved, bookmarked = draw_marks(verse, receipt)
+        saved = bookmarked = False
+        trail = None
+        if user and receipt:
+            # Favorito, marca-página e progresso das trilhas: uma só viagem ao banco remoto.
+            owner = user["id"]
+            key = bible_notes.quick_key(verse["book_code"], verse["chapter"], verse["start_verse"], verse["end_verse"])
+            flags, progress = core.query_many(core.get_db(), [
+                ("""SELECT EXISTS(SELECT 1 FROM library_favorites WHERE user_id=? AND verse_id=?),
+                           EXISTS(SELECT 1 FROM bible_notes WHERE user_id=? AND request_id=?)""", (owner, verse["id"], owner, key)),
+                (reading_plans.PROGRESS_SQL, (owner,))])
+            row = flags.fetchone()
+            saved, bookmarked = bool(row[0]), bool(row[1])
+            trail = reading_plans.continue_from(progress.fetchall())
+        elif user:
+            trail = reading_plans.continue_from(core.query_many(core.get_db(), [(reading_plans.PROGRESS_SQL, (user["id"],))])[0].fetchall())
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
                                bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
                                plans=reading_plans.PLANS, sky=sky.phase(), narration_base=bible_narration.base_url(),
-                               resume=reading_plans.continue_trail(g.user["id"]) if g.user else None)
+                               resume=trail)
 
     @app.post("/leitor/novo")
     def next_verse():

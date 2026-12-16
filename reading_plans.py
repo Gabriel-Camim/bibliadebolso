@@ -84,6 +84,22 @@ PLANS = {
 }
 
 
+PROGRESS_SQL = "SELECT plan_slug, reading_key FROM reading_plan_days WHERE user_id=? ORDER BY rowid"
+
+
+def continue_from(rows):
+    """Mesma regra de continue_trail, a partir das linhas de PROGRESS_SQL (permite ler tudo numa só viagem)."""
+    rows = [(r[0], r[1]) for r in rows]
+    plan = PLANS.get(rows[-1][0]) if rows else None
+    if plan is None:
+        return None
+    done = {key for slug, key in rows if slug == plan.slug}
+    for number, reading in enumerate(plan.readings, 1):
+        if reading.key not in done:
+            return plan, number
+    return None
+
+
 def continue_trail(user_id):
     """(trilha, próximo dia) da trilha em que a pessoa marcou leitura por último e ainda não terminou; None se não houver."""
     db = get_db()
