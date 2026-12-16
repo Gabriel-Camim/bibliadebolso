@@ -11,7 +11,7 @@ import time
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, session, url_for
 
 from accounts import admin_required, current_user
-from core import get_db
+from core import client_ip, get_db
 
 bp = Blueprint("donations", __name__)
 
@@ -61,7 +61,7 @@ def _money(cents):
 
 
 def _throttled():
-    ip = (request.access_route[0] if request.access_route else request.remote_addr) or "?"
+    ip = client_ip()
     now = time.time()
     recent = [t for t in _hits.get(ip, []) if now - t < 600]
     if len(recent) >= 8:

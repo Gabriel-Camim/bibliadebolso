@@ -33,6 +33,12 @@
   <label>Mostrar “N enviadas” a partir de<input name="social_proof_min" type="number" min="1" value="{{ s.social_proof_min }}"></label>
   <label>Comissão do afiliado na loja (%)<input name="affiliate_shop_pct" type="number" min="0" max="50" value="{{ s.affiliate_shop_pct }}"></label>
   <label>Cupom no lembrete de carrinho<input name="abandon_coupon" value="{{ s.abandon_coupon }}" placeholder="opcional"></label></div>
+<div class="card admin-form"><h2>Quem vende e garantia</h2>
+  <p class="shop-fine">Aparece em Trocas e garantia, no rodapé da loja e no checkout. Quando abrir o CNPJ, troque o documento.</p>
+  <label>Nome ou razão social<input name="seller_name" value="{{ s.seller_name }}"></label>
+  <label>CPF ou CNPJ (como deve aparecer)<input name="seller_doc" value="{{ s.seller_doc }}" placeholder="CNPJ 00.000.000/0001-00"></label>
+  <label>Endereço (cidade e estado bastam para começar)<input name="seller_address" value="{{ s.seller_address }}" placeholder="Rua, número, bairro, cidade/UF, CEP"></label>
+  <label>Dias de garantia contra defeito<input name="warranty_days" type="number" min="0" value="{{ s.warranty_days }}"></label></div>
 <div class="card admin-form"><h2>Contato, PIX e retirada</h2>
   <label>Chave PIX<input name="pix_key" value="{{ s.pix_key }}"></label>
   <label>Instruções do PIX<textarea name="pix_instructions" rows="2">{{ s.pix_instructions }}</textarea></label>

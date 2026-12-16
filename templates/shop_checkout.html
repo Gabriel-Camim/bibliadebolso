@@ -42,7 +42,8 @@
       <h2>Pagamento</h2>
       <div class="pay-opt pay-one"><span><strong>Cartão ou PIX</strong><small>{{ 'Pagamento seguro. Pedido confirmado na hora.' if stripe_ready else 'O pagamento online está em preparação.' }}</small></span><b id="pay-stripe-total">{{ c.total|brl }}</b></div>
       <button class="button primary shop-cta" type="submit" {{ 'disabled' if not stripe_ready }}>{{ icon('lock',18) }} Ir para o pagamento</button>
-      <ul class="shop-trust compact"><li>{{ icon('lock',16) }} Pagamento seguro</li><li>{{ icon('shield',16) }} 7 dias para desistir, por lei</li><li>{{ icon('truck',16) }} Postamos em até {{ handling }} dias úteis, com rastreio</li></ul>
+      <p class="shop-fine">Ao continuar, você confirma os dados acima e está de acordo com a <a href="{{ url_for('shop.policy') }}">política de trocas e garantia</a> e a <a href="/privacidade">política de privacidade</a>. Vendido por {{ seller_label }}.</p>
+      <ul class="shop-trust compact"><li>{{ icon('lock',16) }} Pagamento seguro</li><li>{{ icon('shield',16) }} <a href="{{ url_for('shop.policy') }}">7 dias para desistir, por lei</a></li><li>{{ icon('truck',16) }} Postamos em até {{ handling }} dias úteis, com rastreio</li></ul>
       <p class="shop-fine">Seus dados servem só para a entrega e o contato sobre o pedido.</p>
     </div>
     <aside class="card cart-summary"><h2>Seu pedido</h2>

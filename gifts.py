@@ -17,7 +17,7 @@ import bible_browser
 import bible_jump
 import corpus
 from accounts import current_user
-from core import get_db, write_one
+from core import client_ip, get_db, write_one
 from journey_content import MOODS
 
 bp = Blueprint("gifts", __name__)
@@ -61,7 +61,7 @@ def _clean(text, limit):
 
 
 def _throttled():
-    ip = (request.access_route[0] if request.access_route else request.remote_addr) or "?"
+    ip = client_ip()
     now = time.time()
     limit, window = CREATE_LIMIT
     recent = [t for t in _hits.get(ip, []) if now - t < window]

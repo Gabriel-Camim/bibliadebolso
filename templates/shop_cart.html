@@ -64,7 +64,7 @@
       <a class="button primary shop-cta" id="go-checkout" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
       <ul class="shop-trust compact">
         <li>{{ icon('lock',16) }} Pagamento seguro, no cartão ou PIX</li>
-        <li>{{ icon('shield',16) }} 7 dias para desistir, por lei</li>
+        <li>{{ icon('shield',16) }} <a href="{{ url_for('shop.policy') }}">7 dias para desistir, por lei</a></li>
         <li>{{ icon('truck',16) }} Postamos em até {{ handling }} dias úteis, com rastreio</li>
         {% if sold %}<li>{{ icon('heart',16) }} {{ sold }} Bíblias NFC já enviadas</li>{% endif %}
       </ul>

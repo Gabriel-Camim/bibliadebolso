@@ -30,7 +30,7 @@ import study
 import telemetry
 import voice
 from accounts import current_user, login_required
-from core import get_db
+from core import client_ip, get_db
 
 bp = Blueprint("ai_context", __name__)
 ROOT = Path(__file__).resolve().parent
@@ -181,7 +181,7 @@ def _key():
 def _limited(kind, limit, window):
     """Limite simples por visitante (conta ou endereço). Acertos de cache não contam."""
     user = current_user()
-    who = f"u{user['id']}" if user else (request.headers.get("Fly-Client-IP") or request.remote_addr or "anon")
+    who = f"u{user['id']}" if user else client_ip()
     queue = _hits[(kind, who)]
     now = time.monotonic()
     while queue and now - queue[0] > window:

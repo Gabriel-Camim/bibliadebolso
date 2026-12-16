@@ -190,3 +190,13 @@ def record_reading(*, opened):
         entry[0] += int(opened)
         entry[1] += 1
     _ensure_flusher()
+
+
+def client_ip():
+    """IP real de quem pediu. Na Render o tráfego chega pela Cloudflare, que sobrescreve CF-Connecting-IP e True-Client-IP,
+    então o cliente não consegue forjá-los. X-Forwarded-For não é usado: a hospedagem apenas acrescenta valores a ele."""
+    for name in ("CF-Connecting-IP", "True-Client-IP"):
+        value = (request.headers.get(name) or "").strip()
+        if value and len(value) <= 45:
+            return value
+    return request.remote_addr or "?"

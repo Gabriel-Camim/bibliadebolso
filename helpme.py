@@ -17,7 +17,7 @@ import corpus
 import helpme_content as content
 import telemetry
 from accounts import current_user, login_required
-from core import get_db, write_one
+from core import client_ip, get_db, write_one
 from gifts import _clean, verse_from_text
 
 bp = Blueprint("helpme", __name__)
@@ -185,7 +185,7 @@ def _validate(raw):
 # ───────────────────────── Páginas ─────────────────────────
 
 def _throttled():
-    ip = (request.access_route[0] if request.access_route else request.remote_addr) or "?"
+    ip = client_ip()
     now = time.time()
     recent = [t for t in _hits.get(ip, []) if now - t < 3600]
     if len(recent) >= 20:

@@ -73,7 +73,7 @@
         <p class="shop-fine">{% if free_at %}Frete grátis em compras a partir de {{ free_at|brl }}. {% endif %}Postamos em até {{ handling }} dias úteis após o pagamento.{% if pickup %} Retirada em mãos disponível.{% endif %}</p>
       </div>
       <ul class="shop-trust">
-        <li>{{ icon('shield',18) }} 7 dias para desistir, por lei</li>
+        <li>{{ icon('shield',18) }} <a href="{{ url_for('shop.policy') }}">7 dias para desistir, por lei</a></li>
         <li>{{ icon('lock',18) }} Pagamento seguro pela Stripe ou PIX</li>
         <li>{{ icon('truck',18) }} Envio com código de rastreio</li>
         {% if sold %}<li>{{ icon('heart',18) }} {{ sold }} Bíblias NFC já enviadas</li>{% endif %}

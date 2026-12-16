@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from flask import current_app, g, request, session
 
-from core import get_db
+from core import client_ip, get_db
 
 BRT = ZoneInfo("America/Sao_Paulo")
 
@@ -258,7 +258,7 @@ def classify_source(args, referrer, own_host):
 def _visitor_id():
     day = datetime.now(BRT).strftime("%Y-%m-%d")
     secret = str(current_app.config.get("SECRET_KEY") or "")
-    ip = request.headers.get("Fly-Client-IP") or request.headers.get("X-Forwarded-For", "").split(",")[0].strip() or request.remote_addr or ""
+    ip = client_ip()
     raw = f"{day}|{ip}|{request.headers.get('User-Agent', '')}"
     return hmac.new(secret.encode(), raw.encode(), hashlib.sha256).hexdigest()[:16]
 

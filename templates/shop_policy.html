@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Trocas, devolução e garantia · bibliadebolso.com{% endblock %}
+{% block description %}Quem vende a Bíblia NFC, como desistir da compra em 7 dias e como pedir troca por defeito de fábrica.{% endblock %}
+{% block content %}
+<article class="legal">
+  <p class="eyebrow">LOJA · TROCAS E GARANTIA</p>
+  <h1>Trocas, devolução e garantia</h1>
+  <h2>Quem vende</h2>
+  <p>{% if name %}{{ name }} · {% endif %}{{ doc }}{% if address %} · {{ address }}{% endif %}.<br>
+     Contato: <a href="mailto:{{ email }}">{{ email }}</a>{% if whatsapp %} · <a href="https://wa.me/{{ whatsapp }}" rel="noopener">WhatsApp</a>{% endif %}.</p>
+  <h2>Desistir da compra: 7 dias</h2>
+  <p>Como a compra é feita pela internet, você pode desistir em até 7 dias corridos depois de receber o produto, sem dar motivo
+     (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49" rel="noopener">art. 49 do Código de Defesa do Consumidor</a>).
+     Escreva para {{ email }} com o número do pedido. O valor pago, inclusive o frete, volta pelo mesmo meio de pagamento.</p>
+  <h2>Troca por defeito de fábrica</h2>
+  <p>Se a peça chegar com defeito de fabricação, por exemplo uma tag que não lê ou uma peça trincada, trocamos por uma nova.
+     Mande fotos ou um vídeo curto e o número do pedido para {{ email }}.</p>
+  <h2>Garantia</h2>
+  <p>A Bíblia NFC tem {{ warranty }} dias de garantia contra defeito de fabricação, contados do recebimento. Essa garantia vale
+     sem prejuízo da garantia legal prevista no Código de Defesa do Consumidor.
+     Não cobre dano por mau uso, queda, calor excessivo ou desgaste normal.</p>
+  <h2>Envio</h2>
+  <p>Postamos em até {{ handling }} dias úteis depois da confirmação do pagamento, com código de rastreio por e-mail.</p>
+  <p><a class="button primary" href="{{ url_for('shop.home') }}">Voltar à loja</a></p>
+</article>
+{% endblock %}

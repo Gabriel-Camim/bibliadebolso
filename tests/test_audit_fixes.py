@@ -112,3 +112,26 @@ class AuditFixesTest(TestCase):
     def test_gigantic_ids_are_a_404_not_a_500(self):
         for path in ("/biblia/versiculo/99999999999999999999999", "/avatar/99999999999999999999999", "/estudar/99999999999999999999999"):
             self.assertEqual(self.visitor.get(path).status_code, 404, path)
+
+    def test_policy_page_identifies_the_seller_and_keeps_the_seven_days(self):
+        html = self.visitor.get("/loja/trocas-e-garantia").get_data(as_text=True)
+        self.assertIn("CPF 523.748.098-54", html)
+        self.assertIn("lobbyprint3d@gmail.com", html)
+        self.assertIn("7 dias", html)
+        self.assertIn("30 dias de garantia", html)
+        self.assertIn("/loja/trocas-e-garantia", self.visitor.get("/").get_data(as_text=True))
+
+    def test_checkout_names_the_seller(self):
+        self.visitor.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "x"})
+        with self.visitor.session_transaction() as session:
+            session["_csrf"] = "t"
+        self.visitor.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "t"})
+        html = self.visitor.get("/loja/finalizar").get_data(as_text=True)
+        self.assertIn("Vendido por", html)
+
+    def test_client_ip_comes_from_cloudflare_not_from_forwarded_for(self):
+        from core import client_ip
+        with self.app.test_request_context("/", headers={"X-Forwarded-For": "6.6.6.6", "CF-Connecting-IP": "187.1.2.3"}):
+            self.assertEqual(client_ip(), "187.1.2.3")
+        with self.app.test_request_context("/", headers={"X-Forwarded-For": "6.6.6.6"}, environ_base={"REMOTE_ADDR": "10.0.0.5"}):
+            self.assertEqual(client_ip(), "10.0.0.5")

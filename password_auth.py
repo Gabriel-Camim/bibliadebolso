@@ -23,7 +23,7 @@ from werkzeug.exceptions import ServiceUnavailable, TooManyRequests
 from werkzeug.security import check_password_hash, generate_password_hash
 
 import accounts
-from core import get_db
+from core import client_ip, get_db
 
 bp = Blueprint("password_auth", __name__)
 
@@ -108,7 +108,7 @@ def _origin_limits(action, maximum):
         # limita o custo de gerar hashes e cadastros mesmo com cookies novos.
         return [(_bucket(action + "-session", session["_csrf"]), maximum, WINDOW),
                 (_bucket(action + "-service", "render"), RENDER_BURST[action], 60)]
-    return [(_bucket(action + "-address", request.remote_addr or ""), maximum, WINDOW)]
+    return [(_bucket(action + "-address", client_ip()), maximum, WINDOW)]
 
 
 def _consume(limits):
