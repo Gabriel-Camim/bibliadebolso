@@ -3,8 +3,9 @@
 Princípios
 - O servidor sempre recalcula preços, descontos e frete. O navegador só envia
   produto, quantidade, estado e dados de entrega.
-- Pagamento por Stripe Checkout (cartão e PIX, conforme o painel da Stripe) ou por
-  PIX manual com desconto. O dono confirma o PIX no painel.
+- Pagamento só por Stripe Checkout (cartão e PIX, conforme o painel da Stripe).
+  Pedidos antigos de PIX manual (awaiting_pix) continuam aparecendo e podem ser
+  confirmados no painel, mas o checkout não cria mais esse tipo.
 - O envio é do próprio dono: tabela de frete por estado, retirada opcional e código
   de rastreio informado no painel.
 - Cada unidade paga gera um código NFC. Gravado na tag, ele abre /n/<código>, que
@@ -91,13 +92,27 @@ SEED_PRODUCT = {
 SPECS = [("Tamanho", "42 × 52 mm, 10 mm de espessura"), ("Cores", "Preto, branco e dourado"),
          ("Tag NFC", "25 mm, embutida no miolo"), ("Funciona com", "iPhone XS ou mais novo e Android com NFC"),
          ("Envio", "Postagem própria, com código de rastreio")]
-FAQ = [
-    ("Como funciona o NFC?", "Basta aproximar a parte de trás do celular do chaveiro. O navegador abre o Versículo do dia no bibliadebolso.com. Não precisa instalar aplicativo."),
-    ("Funciona no meu celular?", "Funciona em iPhones a partir do XS e na maioria dos Androids com NFC ligado. Capas muito grossas ou metálicas podem atrapalhar a leitura."),
-    ("Posso devolver?", "Sim. Por lei, em compras online você tem 7 dias após o recebimento para desistir. O contato e o passo a passo estão em Trocas e garantia, no rodapé. Se a peça chegar com defeito de fabricação, ela tem 30 dias de garantia."),
-    ("Quanto tempo leva para chegar?", "Postamos em até 2 dias úteis depois da confirmação do pagamento. O prazo da transportadora aparece no carrinho, conforme o seu estado."),
-    ("O que acontece se eu não tiver NFC?", "O chaveiro continua sendo uma Bíblia de bolso. Dá para abrir o site normalmente, digitando bibliadebolso.com no navegador."),
-]
+LEGAL_WARRANTY_DAYS = 90   # art. 26, II, do CDC: produto durável
+
+
+def faq():
+    """Perguntas frequentes com os números do painel (prazo de postagem, garantia, frete grátis)."""
+    handling, warranty, free_at = setting_int("handling_days"), setting_int("warranty_days"), setting_int("free_shipping_cents")
+    post = f"em até {handling} dia{'s' if handling != 1 else ''} út{'eis' if handling != 1 else 'il'}" if handling else "no mesmo dia útil"
+    how = "pelo seu CEP" if me_active() else "conforme o seu estado"
+    free = f" Acima de {_money(free_at)} em produtos, o frete é grátis." if free_at else ""
+    shop_warranty = (f" Além disso, a loja dá {warranty} dias de garantia contra defeito de fabricação, somados à garantia legal."
+                     if warranty else "")
+    return [
+        ("Como funciona o NFC?", "Basta aproximar a parte de trás do celular do chaveiro. O navegador abre o Versículo do dia no bibliadebolso.com. Não precisa instalar aplicativo."),
+        ("Funciona no meu celular?", "Funciona em iPhones a partir do XS e na maioria dos Androids com NFC ligado. Capas muito grossas ou metálicas podem atrapalhar a leitura."),
+        ("Posso devolver?", "Sim. Por lei, em compras online você tem 7 dias após o recebimento para desistir, e o frete de volta fica por nossa conta. "
+                            f"Se a peça tiver defeito de fabricação, a garantia legal é de {LEGAL_WARRANTY_DAYS} dias.{shop_warranty} "
+                            "O contato e o passo a passo estão em Trocas e garantia, no rodapé."),
+        ("Quanto tempo leva para chegar?", f"Postamos {post} depois da confirmação do pagamento. O prazo da transportadora, em dias úteis, aparece no carrinho, calculado {how}.{free}"),
+        ("Como acompanho o meu pedido?", "Pelo link do e-mail de confirmação ou em Acompanhar pedido, no rodapé, com o número do pedido e o e-mail da compra."),
+        ("O que acontece se eu não tiver NFC?", "O chaveiro continua sendo uma Bíblia de bolso. Dá para abrir o site normalmente, digitando bibliadebolso.com no navegador."),
+    ]
 
 
 # ───────────────────────── Banco ─────────────────────────
@@ -132,6 +147,9 @@ ORDER_COLUMNS = {
     "reference": "TEXT NOT NULL DEFAULT ''", "buyer_notes": "TEXT NOT NULL DEFAULT ''",   # ponto de referência e observações do cliente
     "expired_at": "INTEGER",   # a sessão da Stripe expirou sem pagamento (diferente de um cancelamento feito no painel)
     "refunds_seen": "TEXT NOT NULL DEFAULT ''",   # ids dos reembolsos parciais já avisados, separados por espaço
+    # Prazo escolhido no checkout, em dias úteis: preparo (postagem + produção) e trânsito da opção de frete.
+    # 0/0/0 em pedidos antigos: a previsão cai na tabela por estado.
+    "eta_prep": "INTEGER NOT NULL DEFAULT 0", "eta_min": "INTEGER NOT NULL DEFAULT 0", "eta_max": "INTEGER NOT NULL DEFAULT 0",
 }
 
 
@@ -512,7 +530,7 @@ def _product_page(db, item, review_rows, social_count):
     table = _qty_table(db, item) if item["stock"] > 0 else []
     in_cart = _cart().get(slug, 0)
     return render_template(
-        "shop_product.html", p=item, images=product_images(item) or [url_for("static", filename="shop/capa-frente.svg")], media=product_media(item), specs=SPECS, faq=FAQ, reviews=reviews, avg=avg, table=table,
+        "shop_product.html", p=item, images=product_images(item) or [url_for("static", filename="shop/capa-frente.svg")], media=product_media(item), specs=SPECS, faq=faq(), reviews=reviews, avg=avg, table=table,
         sold=_social_count(social_count), low=setting_int("low_stock"), one=one, uf=uf, ufs=UFS,
         bundle2=setting_int("bundle2_pct"), bundle3=setting_int("bundle3_pct"), free_at=setting_int("free_shipping_cents"),
         handling=setting_int("handling_days"), pickup=setting("pickup_enabled") == "1", me=me_active(), in_cart=in_cart,
@@ -781,7 +799,7 @@ def policy():
     return render_template("shop_policy.html", name=setting("seller_name"), doc=setting("seller_doc"),
                            address=setting("seller_address"), email=setting("seller_email") or setting("contact_email") or SELLER_FALLBACK_EMAIL,
                            whatsapp=re.sub(r"\D", "", setting("whatsapp")), warranty=setting_int("warranty_days"),
-                           handling=setting_int("handling_days"))
+                           handling=setting_int("handling_days"), legal=LEGAL_WARRANTY_DAYS)
 
 
 @bp.get("/loja/carrinho")
@@ -972,6 +990,7 @@ def checkout():
              for p, q in priced["lines"]]
     channel = "atacado" if any(p["kind"] == "lote" for p, _ in priced["lines"]) else "varejo"
     cost_total = sum(p["cost_cents"] * q for p, q in priced["lines"])
+    eta = _eta_parts(priced) if delivery == "envio" else (0, 0, 0)
     db.execute("BEGIN IMMEDIATE")
     try:
         short = _unavailable(db, lines, coupon, email)             # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
@@ -982,8 +1001,8 @@ def checkout():
         db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
                       city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
                       gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
-                      reference,buyer_notes)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                      reference,buyer_notes,eta_prep,eta_min,eta_max)
+                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                    (order_id, _next_number(db), user["id"] if user else None, email, name,
                     _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
                     complement_full, district, city, uf if delivery == "envio" else "",
@@ -992,7 +1011,8 @@ def checkout():
                     _clean(form.get("gift_message"), 240) if form.get("gift") else "",
                     "awaiting_pix" if method == "pix" else "pending", _live(), _now(), channel,
                     _clean(form.get("company"), 120), document, cost_total,
-                    option["label"][:40] if option else "", option["service"] if option else 0, reference, buyer_notes))
+                    option["label"][:40] if option else "", option["service"] if option else 0, reference, buyer_notes,
+                    *eta))
         if user and delivery == "envio" and form.get("save_address"):
             db.execute("""INSERT INTO shop_addresses(user_id,phone,cep,street,street_no,apt,complement,district,city,uf,reference,notes,updated)
                           VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET phone=excluded.phone,cep=excluded.cep,
@@ -1251,20 +1271,48 @@ def _timeline(order):
     return out
 
 
+def _eta_parts(priced):
+    """(preparo, trânsito mínimo, trânsito máximo) em dias úteis, como o checkout mostrou ao cliente."""
+    ship = priced.get("ship")
+    if not ship:
+        return (0, 0, 0)
+    lead = max((p["lead_days"] for p, _ in priced["lines"]), default=0)
+    return (setting_int("handling_days") + lead, max(0, ship[1] - lead), max(0, ship[2] - lead))
+
+
+def add_business_days(stamp, days):
+    """Data (em Brasília) depois de `days` dias úteis, contando de segunda a sexta. Feriados não entram na conta."""
+    day = datetime.fromtimestamp(stamp, BRASILIA)
+    while days > 0:
+        day += timedelta(days=1)
+        if day.weekday() < 5:
+            days -= 1
+    return day
+
+
 def estimate(order, db=None):
-    """Janela de entrega prevista, a partir do pagamento. Devolve texto ou ''."""
+    """Janela de entrega prevista em dias úteis, a partir do pagamento (ou da postagem). Devolve texto ou ''."""
     if order["status"] in ("cancelled", "refunded", "delivered", "pending", "awaiting_pix") or order["delivery"] == "retirada":
         return ""
-    db = db or get_db()
-    row = db.execute("SELECT days_min,days_max FROM shop_shipping WHERE uf=?", (order["uf"],)).fetchone()
-    if not row or not order["paid_at"]:
+    if not order["paid_at"]:
         return ""
-    lead = 0
-    for line in json.loads(order["items"]):
-        item = db.execute("SELECT lead_days FROM shop_products WHERE slug=?", (line["slug"],)).fetchone()
-        lead = max(lead, item["lead_days"] if item else 0)
-    start = order["shipped_at"] or (order["paid_at"] + (setting_int("handling_days") + lead) * 86400)
-    first, last = datetime.fromtimestamp(start + row["days_min"] * 86400, BRASILIA), datetime.fromtimestamp(start + row["days_max"] * 86400, BRASILIA)
+    if order["eta_max"]:
+        prep, low, high = order["eta_prep"], order["eta_min"], order["eta_max"]
+    else:   # pedido de antes de o prazo ficar guardado: tabela por estado de hoje
+        db = db or get_db()
+        row = db.execute("SELECT days_min,days_max FROM shop_shipping WHERE uf=?", (order["uf"],)).fetchone()
+        if not row:
+            return ""
+        lead = 0
+        for line in json.loads(order["items"]):
+            item = db.execute("SELECT lead_days FROM shop_products WHERE slug=?", (line["slug"],)).fetchone()
+            lead = max(lead, item["lead_days"] if item else 0)
+        prep, low, high = setting_int("handling_days") + lead, row["days_min"], row["days_max"]
+    if order["shipped_at"]:
+        start = order["shipped_at"]
+    else:
+        start = add_business_days(order["paid_at"], prep).timestamp()
+    first, last = add_business_days(start, low), add_business_days(start, high)
     return f"{first:%d/%m} a {last:%d/%m}"
 
 
@@ -1290,7 +1338,7 @@ def order(order_id):
                            timeline=_timeline(row), eta=estimate(row, db), track=tracking_url(row), codes=codes, review=review,
                            pix_key=setting("pix_key"), pix_text=setting("pix_instructions"),
                            whatsapp=re.sub(r"\D", "", setting("whatsapp")), stripe_ready=_stripe_ready(),
-                           pickup_text=setting("pickup_text"), base=_site_base())
+                           pickup_text=setting("pickup_text"), base=_site_base(), support_email=_support_email())
 
 
 def _site_base():
@@ -1511,10 +1559,15 @@ def _address_text(order):
     return (f"{order['street']}, {order['street_no']} {order['complement']} · {order['district']} · {order['city']}/{order['uf']} · CEP {order['cep']}{extra}")
 
 
+def _support_email():
+    return setting("seller_email") or setting("contact_email") or SELLER_FALLBACK_EMAIL
+
+
 def _support_line(base):
-    """Rodapé dos e-mails: onde falar com a loja e onde estão trocas e garantia."""
-    email = setting("seller_email") or setting("contact_email") or SELLER_FALLBACK_EMAIL
-    return f"Dúvidas, troca ou garantia: {email} · {base}/loja/trocas-e-garantia"
+    """Rodapé dos e-mails: onde acompanhar o pedido, onde falar com a loja e onde estão trocas e garantia."""
+    email = _support_email()
+    return (f"Acompanhar pedido: {base}/acompanhar\n"
+            f"Dúvidas, troca ou garantia: {email} · {base}/loja/trocas-e-garantia")
 
 
 def flush_emails():
@@ -1646,16 +1699,27 @@ def wholesale():
                            whatsapp=re.sub(r"\D", "", setting("whatsapp")), handling=setting_int("handling_days"))
 
 
+_track_hits = {}
+TRACK_TRIES_SESSION, TRACK_TRIES_IP = 8, 20    # por 10 minutos; o limite por IP pega quem apaga o cookie a cada tentativa
+
+
 @bp.route("/acompanhar", methods=["GET", "POST"])
 def track():
-    """Consulta pública: número do pedido + e-mail usado na compra. Limita tentativas por sessão."""
+    """Consulta pública: número do pedido + e-mail usado na compra. Limita tentativas por sessão e por IP."""
     found = None
     if request.method == "POST":
-        attempts = [t for t in session.get("track_tries", []) if t > _now() - 600]
-        if len(attempts) >= 8:
+        now = _now()
+        attempts = [t for t in session.get("track_tries", []) if t > now - 600]
+        ip = client_ip()
+        hits = [t for t in _track_hits.get(ip, []) if t > now - 600]
+        if len(attempts) >= TRACK_TRIES_SESSION or len(hits) >= TRACK_TRIES_IP:
+            _track_hits[ip] = hits
             flash("Muitas tentativas. Aguarde alguns minutos e tente de novo.")
             return render_template("shop_track.html"), 429
-        session["track_tries"] = attempts + [_now()]
+        session["track_tries"] = attempts + [now]
+        if len(_track_hits) > 2000:
+            _track_hits.clear()
+        _track_hits[ip] = hits + [now]
         number = re.sub(r"\D", "", request.form.get("number", ""))[:9]
         email = request.form.get("email", "").strip().lower()
         row = get_db().execute("SELECT id FROM shop_orders WHERE number=? AND lower(email)=?", (int(number or 0), email)).fetchone()

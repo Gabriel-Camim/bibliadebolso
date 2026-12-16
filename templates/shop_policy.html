@@ -11,16 +11,22 @@
   <h2>Desistir da compra: 7 dias</h2>
   <p>Como a compra é feita pela internet, você pode desistir em até 7 dias corridos depois de receber o produto, sem dar motivo
      (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49" rel="noopener">art. 49 do Código de Defesa do Consumidor</a>).
-     Escreva para {{ email }} com o número do pedido. O valor pago, inclusive o frete, volta pelo mesmo meio de pagamento.</p>
+     Escreva para {{ email }} com o número do pedido. O frete de volta fica por nossa conta: mandamos um código de postagem
+     ou devolvemos o que você pagar para enviar. O valor pago, inclusive o frete da compra, volta pelo mesmo meio de pagamento.</p>
   <h2>Troca por defeito de fábrica</h2>
   <p>Se a peça chegar com defeito de fabricação, por exemplo uma tag que não lê ou uma peça trincada, trocamos por uma nova.
-     Mande fotos ou um vídeo curto e o número do pedido para {{ email }}.</p>
+     Mande fotos ou um vídeo curto e o número do pedido para {{ email }}. O envio da peça com defeito e o da nova ficam por nossa conta.
+     Se a troca não for resolvida em até 30 dias, você pode escolher o dinheiro de volta
+     (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art18" rel="noopener">art. 18 do CDC</a>).</p>
   <h2>Garantia</h2>
-  <p>A Bíblia NFC tem {{ warranty }} dias de garantia contra defeito de fabricação, contados do recebimento. Essa garantia vale
-     sem prejuízo da garantia legal prevista no Código de Defesa do Consumidor.
-     Não cobre dano por mau uso, queda, calor excessivo ou desgaste normal.</p>
+  <p>Pela lei, você tem {{ legal }} dias para reclamar de defeito em produto durável, contados do recebimento
+     (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art26" rel="noopener">art. 26 do CDC</a>).
+     {% if warranty %}A loja soma a essa garantia legal mais {{ warranty }} dias de garantia contra defeito de fabricação
+     (<a href="https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art50" rel="noopener">art. 50 do CDC</a>).{% endif %}
+     A garantia não cobre dano por mau uso, queda, calor excessivo ou desgaste normal.</p>
   <h2>Envio</h2>
-  <p>Postamos em até {{ handling }} dias úteis depois da confirmação do pagamento, com código de rastreio por e-mail.</p>
+  <p>Postamos em até {{ handling }} dias úteis depois da confirmação do pagamento, com código de rastreio por e-mail.
+     Para ver onde está o seu pedido, use <a href="{{ url_for('shop.track') }}">Acompanhar pedido</a> com o número e o e-mail da compra.</p>
   <p><a class="button primary" href="{{ url_for('shop.home') }}">Voltar à loja</a></p>
 </article>
 {% endblock %}

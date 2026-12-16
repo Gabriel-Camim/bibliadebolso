@@ -27,7 +27,6 @@
   <label>Frete grátis a partir de (R$)<input name="free_shipping_cents" value="{{ '%.2f'|format(s.free_shipping_cents|int/100) }}"></label>
   <label>Desconto para 2 unidades (%)<input name="bundle2_pct" type="number" min="0" max="50" value="{{ s.bundle2_pct }}"></label>
   <label>Desconto para 3 ou mais (%)<input name="bundle3_pct" type="number" min="0" max="50" value="{{ s.bundle3_pct }}"></label>
-  <label>Desconto extra no PIX manual (%)<input name="manual_pix_pct" type="number" min="0" max="30" value="{{ s.manual_pix_pct }}"></label>
   <label>Dias úteis para postar<input name="handling_days" type="number" min="0" max="30" value="{{ s.handling_days }}"></label>
   <label>Mostrar “restam N” a partir de<input name="low_stock" type="number" min="0" value="{{ s.low_stock }}"></label>
   <label>Mostrar “N enviadas” a partir de<input name="social_proof_min" type="number" min="1" value="{{ s.social_proof_min }}"></label>
@@ -40,9 +39,8 @@
   <label>E-mail do vendedor (trocas e desistência)<input name="seller_email" type="email" value="{{ s.seller_email }}"></label>
   <label>Endereço (cidade e estado bastam para começar)<input name="seller_address" value="{{ s.seller_address }}" placeholder="Rua, número, bairro, cidade/UF, CEP"></label>
   <label>Dias de garantia contra defeito<input name="warranty_days" type="number" min="0" value="{{ s.warranty_days }}"></label></div>
-<div class="card admin-form"><h2>Contato, PIX e retirada</h2>
-  <label>Chave PIX<input name="pix_key" value="{{ s.pix_key }}"></label>
-  <label>Instruções do PIX<textarea name="pix_instructions" rows="2">{{ s.pix_instructions }}</textarea></label>
+<div class="card admin-form"><h2>Contato e retirada</h2>
+  <p class="shop-fine">O PIX é pago dentro da Stripe, junto com o cartão. O WhatsApp e o e-mail aparecem no bloco “Precisa de ajuda?” de cada pedido.</p>
   <label>WhatsApp (com DDD)<input name="whatsapp" value="{{ s.whatsapp }}" placeholder="5511900000000"></label>
   <label>E-mail de contato<input name="contact_email" value="{{ s.contact_email }}"></label>
   <label class="check"><input type="checkbox" name="pickup_enabled" {{ 'checked' if s.pickup_enabled=='1' }}> Permitir retirada em mãos</label>

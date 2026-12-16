@@ -203,3 +203,6 @@
 .checkout-errors p{margin:.3rem 0 0}
 .field-error{display:block;margin-top:.25rem;color:var(--danger);font-size:.84rem;font-weight:600}
 .checkout-fields [aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+.order-help {margin-top:1rem}
+.order-help .help-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.order-help .help-actions a {word-break:break-all}
