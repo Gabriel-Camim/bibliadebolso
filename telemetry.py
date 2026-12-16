@@ -70,8 +70,9 @@ PRICE_NOTES = {
     "eleven_flash_v2_5": "ElevenLabs · tabela da API",
     "gpt-4o-mini-transcribe": "OpenAI · sai do ar em 26/02/2027",
 }
-# Valores que o código usava antes. Quem salvou a tabela no painel gravou todos os preços, inclusive os que nem mexeu;
-# um valor salvo igual ao padrão antigo é tratado como "não mexi" e dá lugar ao preço novo.
+# Valores que o código usava antes. Quem salvou a tabela no painel antes desta versão gravou todos os preços, inclusive
+# os que nem mexeu; nessa tabela antiga, um valor igual ao padrão antigo é tratado como "não mexi" e dá lugar ao preço
+# novo. Depois que o dono salva a tabela de novo (prices_version 2), tudo o que ele gravar vale, mesmo que seja 0,10.
 LEGACY_PRICES = {
     "eleven_v4": {"per_1k_chars": (0.10,)},
     "eleven_multilingual_v2": {"per_1k_chars": (0.10,)},
@@ -112,6 +113,7 @@ DEFAULT_SETTINGS = {
     "usd_brl": 5.50,                # cotação manual: vale quando a PTAX está desligada ou o Banco Central não responde
     "usd_brl_auto": 1,              # 1 = usa a PTAX de venda do Banco Central do último dia útil
     "usd_brl_ptax": {},             # {"rate": 5.43, "date": "2026-12-15", "fetched_at": 1765900000}; gravado sozinho
+    "prices_version": 1,            # 2 = tabela salva já no formato novo (só o que difere do código)
     "budget_brl_month": 0,          # 0 = sem teto; acima disso o painel avisa
     "chars_per_minute_speech": 900,
 }
@@ -185,7 +187,7 @@ def settings(db=None, fresh=False):
                 values[key] = loaded
     except Exception:
         pass   # banco ainda sem a tabela (primeira inicialização)
-    values["prices_saved"] = _merge_prices(values["prices"], saved_prices)
+    values["prices_saved"] = _merge_prices(values["prices"], saved_prices, legacy=values.get("prices_version", 1) < 2)
     _apply_rate(values)
     with _lock:
         _cache.update(at=time.monotonic(), values=values)
@@ -193,8 +195,9 @@ def settings(db=None, fresh=False):
     return values
 
 
-def _merge_prices(prices, saved):
-    """Põe os preços salvos no painel por cima dos do código. Devolve os modelos em que o painel muda algum valor."""
+def _merge_prices(prices, saved, legacy=False):
+    """Põe os preços salvos no painel por cima dos do código. Devolve os modelos em que o painel muda algum valor.
+    legacy=True só para a tabela salva antes desta versão, que gravava todos os preços de uma vez."""
     changed = set()
     for model, row in (saved or {}).items():
         if not isinstance(row, dict):
@@ -203,8 +206,8 @@ def _merge_prices(prices, saved):
         for field, value in row.items():
             if not isinstance(value, (int, float)):
                 continue
-            legacy = LEGACY_PRICES.get(model, {}).get(field, ())
-            if any(abs(value - old) < 1e-9 for old in legacy):
+            old_defaults = LEGACY_PRICES.get(model, {}).get(field, ()) if legacy else ()
+            if any(abs(value - old) < 1e-9 for old in old_defaults):
                 continue       # era só o preço antigo do código, gravado junto quando a tabela foi salva
             if abs(value - DEFAULT_PRICES.get(model, {}).get(field, -1)) > 1e-9:
                 changed.add(model)

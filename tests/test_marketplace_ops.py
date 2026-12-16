@@ -106,6 +106,10 @@ class OpsTest(TestCase):
         self.assertEqual(cfg["prices"]["gpt-4.1-mini"]["in"], 0.5)
         self.assertEqual(cfg["prices"]["gpt-4.1-mini"]["out"], 1.6)
         self.assertEqual(stored, {"gpt-4.1-mini": {"in": 0.5}})  # só o que mudou fica salvo; o resto segue o código
+        self.post(self.owner, "/ademir/ia", section="money", usd_brl="6,10", budget_brl_month="100",
+                  **{"price|eleven_v4|per_1k_chars": "0,10"})     # igual ao padrão antigo, mas escolhido agora
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["prices"]["eleven_v4"]["per_1k_chars"], 0.10)
         html = self.owner.get("/ademir/ia").get_data(as_text=True)
         self.assertIn("valor salvo no painel", html)
         self.assertIn("conferido em 16/12/2026", html)

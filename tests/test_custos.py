@@ -49,6 +49,10 @@ class CustosTest(unittest.TestCase):
         self.assertEqual(cfg["prices"]["eleven_v4"]["per_1k_chars"], 0.08)      # 0,10 era só o padrão antigo
         self.assertEqual(cfg["prices"]["gpt-4.1-mini"]["out"], 2.5)              # mudança de verdade continua valendo
         self.assertEqual(cfg["prices_saved"], ["gpt-4.1-mini"])
+        self.save_raw("prices_version", 2)        # tabela salva já no formato novo: 0,10 agora é escolha do dono
+        cfg = telemetry.settings(self.db, fresh=True)
+        self.assertEqual(cfg["prices"]["eleven_v4"]["per_1k_chars"], 0.10)
+        self.assertEqual(cfg["prices_saved"], ["eleven_v4", "gpt-4.1-mini"])
 
     def test_ptax_replaces_manual_rate_only_while_recent(self):
         today = datetime.now(telemetry.BRT).date()

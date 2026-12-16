@@ -357,6 +357,7 @@ def ai_save():
                     if abs(number - telemetry.DEFAULT_PRICES.get(model, {}).get(field, -1)) > 1e-9:
                         prices.setdefault(model, {})[field] = number
             telemetry.save_setting(db, "prices", prices)
+            telemetry.save_setting(db, "prices_version", 2)
         else:
             raise ValueError("Seção desconhecida.")
         flash("Configuração salva.")
