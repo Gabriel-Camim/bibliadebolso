@@ -103,3 +103,12 @@ class ShellAndHome(TestCase):
         self.client.post("/cookies", data={"choice": "essential", "csrf_token": "t"})
         html = self.client.get("/").get_data(as_text=True)
         self.assertRegex(html, r'id="cookie-box"[^>]*hidden')
+
+    def test_background_pause_script_and_option(self):
+        js = (STATIC / "sound.js").read_text(encoding="utf-8")
+        self.assertIn('visibilityState === "hidden"', js)
+        self.assertIn("toBackground", js)
+        self.assertIn("Continuar tocando em segundo plano", js)
+        self.assertIn("background: false", js)
+        tools = (STATIC / "reader_tools.js").read_text(encoding="utf-8")
+        self.assertIn('"biblia:background"', tools)

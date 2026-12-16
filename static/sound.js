@@ -13,7 +13,7 @@
     { id: "noite-estrelada", name: "Noite estrelada", note: "Sinos lentos, para o fim do dia" },
     { id: "presenca", name: "Presença", note: "Coro suave e silêncio, para orar" },
   ];
-  const DEFAULTS = { sfx: false, music: false, track: "amanhecer", sfxVol: 0.6, musicVol: 0.5 };
+  const DEFAULTS = { sfx: false, music: false, track: "amanhecer", sfxVol: 0.6, musicVol: 0.5, background: false };
   const base = "/static/audio/";
 
   // O que a pessoa escolheu fica no aparelho só se aceitou as preferências; senão vale nesta aba.
@@ -209,7 +209,25 @@
     event.target.addEventListener("pause", release, { once: true }); event.target.addEventListener("ended", release, { once: true });
   }, true);
   window.addEventListener("pagehide", rememberPosition);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") rememberPosition(); });
+  // Segundo plano: ao sair da aba (ou apagar a tela) a música, a narração e o Ouvir param; ao voltar, a música retoma se tocava.
+  // Quem quiser manter o som tocando liga "Continuar tocando em segundo plano" no painel de Sons.
+  let bgPaused = false;
+  function toBackground() {
+    if (prefs.background || window.__bibliaHold) return;       // chat de voz aberto também continua
+    bgPaused = !!audio && !audio.paused && prefs.music;
+    if (audio) { clearInterval(fadeTimer); audio.pause(); }
+    for (const el of document.querySelectorAll("audio,video")) if (el !== audio && !el.paused) el.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    window.dispatchEvent(new CustomEvent("biblia:background"));
+  }
+  function toForeground() {
+    if (!bgPaused) return;
+    bgPaused = false;
+    if (prefs.music && !window.__bibliaHold) startMusic();
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { rememberPosition(); toBackground(); } else toForeground();
+  });
 
   let held = false, heldWasPlaying = false;
   function hold(on) {                // o chat de voz para a música (sem mudar a preferência) e a devolve ao terminar
@@ -285,6 +303,7 @@
     if (!panel) return;
     panel.querySelector("[data-sw=sfx]").setAttribute("aria-checked", String(prefs.sfx));
     panel.querySelector("[data-sw=music]").setAttribute("aria-checked", String(prefs.music));
+    panel.querySelector("[data-sw=bg]").setAttribute("aria-checked", String(!!prefs.background));
     for (const t of panel.querySelectorAll(".snd-track")) t.setAttribute("aria-checked", String(t.dataset.id === prefs.track));
     panel.querySelector("[data-vol=music]").value = prefs.musicVol;
     panel.querySelector("[data-vol=sfx]").value = prefs.sfxVol;
@@ -310,6 +329,8 @@
         <button class="snd-sw" type="button" role="switch" data-sw="sfx" data-sfx="none" aria-label="Efeitos sonoros"></button></div>
       <div class="snd-row"><div><strong>Música ambiente</strong><small>Toca em laço enquanto você lê</small></div>
         <button class="snd-sw" type="button" role="switch" data-sw="music" data-sfx="none" aria-label="Música ambiente"></button></div>
+      <div class="snd-row"><div><strong>Continuar tocando em segundo plano</strong><small>Mantém a música e a narração ao sair da aba ou apagar a tela</small></div>
+        <button class="snd-sw" type="button" role="switch" data-sfx="none" data-sw="bg" aria-label="Continuar tocando em segundo plano"></button></div>
       <div class="snd-tracks" role="radiogroup" aria-label="Trilha">${TRACKS.map(t =>
         `<button class="snd-track" type="button" role="radio" data-sfx="none" data-id="${t.id}"><span class="snd-dot"></span><span><b>${t.name}</b><small>${t.note}</small></span></button>`).join("")}</div>
       <label class="snd-vol">Volume da música<input type="range" min="0.05" max="1" step="0.05" data-vol="music"></label>
@@ -323,6 +344,7 @@
       if (el.matches(".snd-x")) close();
       else if (el.dataset.sw === "sfx") setSfx(!prefs.sfx);
       else if (el.dataset.sw === "music") setMusic(!prefs.music);
+      else if (el.dataset.sw === "bg") { prefs.background = !prefs.background; save(); sync(); }
       else if (el.dataset.id) pickTrack(el.dataset.id);
       else if (el.dataset.test) preview(el.dataset.test);
     });
@@ -339,7 +361,7 @@
   }
 
   window.BibliaSound = {
-    play, preview, toggle: open, open, close, tracks: TRACKS, get prefs() { return { ...prefs }; },
+    play, preview, toggle: open, open, close, tracks: TRACKS, get prefs() { return { ...prefs }; }, toBackground, toForeground,
     setMusic, setSfx, pick: pickTrack, hold,
     get state() { return { playing: !!audio && !audio.paused, time: audio ? audio.currentTime : 0, volume: audio ? audio.volume : 0, src: audio ? audio.currentSrc : "", ctx: ctx ? ctx.state : "none", error: audio && audio.error ? audio.error.code : 0 }; },
   };

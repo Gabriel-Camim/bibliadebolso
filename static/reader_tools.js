@@ -169,6 +169,7 @@
       listenButton.setAttribute("aria-pressed", "false");
       listenButton.querySelector("span").textContent = "Ouvir";
     };
+    window.addEventListener("biblia:background", stop);        // aba em segundo plano: a leitura em voz alta para
     const device = text => {
       if (!("speechSynthesis" in window)) { toast("A leitura em voz alta não está disponível agora."); stop(); return; }
       const speech = new SpeechSynthesisUtterance(text);
