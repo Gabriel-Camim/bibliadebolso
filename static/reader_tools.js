@@ -162,8 +162,13 @@
   const listenButton = document.querySelector("[data-verse-listen]");
   if (listenButton) {
     listenButton.hidden = false;
-    let audio = null;
+    let audio = null, turn = 0;
+    const verseId = () => document.querySelector("#study-link").pathname.split("/").pop();
+    // Já busca a voz gravada do versículo na tela, para o toque em Ouvir tocar na hora.
+    const narration = () => window.verseNarration ? window.verseNarration(verseId()) : null;
+    narration();
     const stop = () => {
+      turn++;
       if (audio) { audio.pause(); audio.removeAttribute("src"); audio.load(); audio = null; }
       if ("speechSynthesis" in window) speechSynthesis.cancel();
       listenButton.setAttribute("aria-pressed", "false");
@@ -175,17 +180,26 @@
       speech.lang = "pt-BR"; speech.rate = .92; speech.onend = speech.onerror = stop;
       speechSynthesis.speak(speech);
     };
+    // Sem narração gravada deste capítulo: voz gerada pelo servidor e, se falhar, a do aparelho.
+    const generated = async (mine, c) => {
+      audio = new Audio("/api/voz/fluxo?parts=verso&verse=" + encodeURIComponent(verseId()));
+      audio.onended = stop;
+      try { await audio.play(); } catch { if (mine === turn) { if (audio) { audio.pause(); audio = null; } device(c.verse + ". " + c.reference); } }
+    };
     listenButton.addEventListener("click", async () => {
       if (listenButton.getAttribute("aria-pressed") === "true") { stop(); return; }
       const c = current();
+      const mine = ++turn;
       listenButton.setAttribute("aria-pressed", "true");
       listenButton.querySelector("span").textContent = "Parar";
-      const id = document.querySelector("#study-link").pathname.split("/").pop();
-      audio = new Audio("/api/voz/fluxo?parts=verso&verse=" + encodeURIComponent(id));
-      audio.onended = stop;
-      try { await audio.play(); } catch { if (audio) { stop(); listenButton.setAttribute("aria-pressed", "true"); device(c.verse + ". " + c.reference); } }
+      const entry = narration();
+      const clip = entry ? (entry.done ? entry.clip : await entry.promise) : null;
+      if (mine !== turn) return;
+      if (!clip) { await generated(mine, c); return; }
+      audio = window.verseClipAudio(clip, stop);
+      try { await audio.play(); } catch { if (mine === turn) { audio.pause(); audio = null; await generated(mine, c); } }
     });
-    document.addEventListener("verse:changed", stop);
+    document.addEventListener("verse:changed", () => { stop(); narration(); });
   }
 
   // Um toque fora dos ajustes ou Escape devolve a área de leitura à passagem.
