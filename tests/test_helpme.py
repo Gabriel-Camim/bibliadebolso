@@ -129,6 +129,8 @@ class HelpmeTest(TestCase):
             response = self.ask(self.user, "ansioso com a entrevista", ai="1")
         payload = post.call_args.kwargs["json"]
         self.assertFalse(payload["store"])
+        self.assertEqual((payload["model"], payload["reasoning_effort"]), ("gpt-6-luna", "none"))
+        self.assertNotIn("temperature", payload)
         self.assertIn("ansioso com a entrevista", payload["messages"][1]["content"])
         self.assertNotIn("Pessoa 1", json.dumps(payload))
         row = self.plans()[0]

@@ -56,7 +56,7 @@ PRICE_NOTES = {
     "gpt-4.1-mini": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
     "gpt-4.1": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
     "gpt-4o-mini": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
-    "gpt-6-luna": "OpenAI · substituto indicado para os modelos acima",
+    "gpt-6-luna": "OpenAI · modelo do chat de texto desde 16/12/2026",
     "gpt-4o-mini-tts": "OpenAI · sai do ar em 06/01/2027",
     "tts-1-hd": "OpenAI · sai do ar em 06/01/2027",
     "gpt-realtime-2.1": "OpenAI · estimativa por minuto a partir do preço por token",
@@ -79,12 +79,23 @@ LEGACY_PRICES = {
     "eleven_v3": {"per_1k_chars": (0.10,)},
     "eleven_flash_v2_5": {"per_1k_chars": (0.05,)},
 }
+# Modelos de texto que a OpenAI desliga. Se o painel ainda tiver um deles salvo, o site usa o substituto indicado,
+# para o chat não parar no dia do desligamento.
+RETIRED_TEXT_MODELS = {
+    "gpt-4.1-mini": "gpt-6-luna",
+    "gpt-4.1": "gpt-6-luna",
+    "gpt-4o-mini": "gpt-6-luna",
+    "gpt-5-mini": "gpt-6-luna",
+}
+# Modelos de raciocínio: recebem reasoning_effort em vez de temperatura. "none" responde sem a etapa de raciocínio,
+# com a mesma rapidez de antes e sem tokens extras na conta.
+REASONING_MODELS = {"gpt-6-luna": "none"}
 PTAX_URL = ("https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
             "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)")
 PTAX_REFRESH_SECONDS = 6 * 3600     # procura a cotação nova a cada 6 horas
 PTAX_MAX_AGE_DAYS = 10              # PTAX mais velha que isso deixa de valer e volta a cotação manual
 DEFAULT_SETTINGS = {
-    "model": "gpt-4.1-mini",
+    "model": "gpt-6-luna",                  # o gpt-4.1-mini sai do ar em 14/jan/2027; a OpenAI indica o gpt-6-luna
     "max_output_tokens": 900,
     "max_output_tokens_voice": 450,
     "free_prompts": 5,
@@ -187,6 +198,8 @@ def settings(db=None, fresh=False):
                 values[key] = loaded
     except Exception:
         pass   # banco ainda sem a tabela (primeira inicialização)
+    values["model_saved"] = values["model"]
+    values["model"] = RETIRED_TEXT_MODELS.get(values["model"], values["model"])
     values["prices_saved"] = _merge_prices(values["prices"], saved_prices, legacy=values.get("prices_version", 1) < 2)
     _apply_rate(values)
     with _lock:
@@ -304,6 +317,14 @@ def save_setting(db, key, value):
 
 def conf(name):
     return settings()[name]
+
+
+def sampling(model, temperature):
+    """Parte do pedido à OpenAI que muda com o modelo: temperatura nos modelos antigos, reasoning_effort nos de
+    raciocínio (a OpenAI não promete aceitar temperatura neles)."""
+    if model in REASONING_MODELS:
+        return {"reasoning_effort": REASONING_MODELS[model]}
+    return {"temperature": temperature}
 
 
 # ───────────────────────── Custos ─────────────────────────

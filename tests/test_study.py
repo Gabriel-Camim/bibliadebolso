@@ -151,6 +151,9 @@ class StudyFlow(TestCase):
             self.assertEqual([e["type"] for e in events], ["start", "delta", "error"])
             self.assertTrue(api.call_args.kwargs["stream"])
             self.assertTrue(api.call_args.kwargs["json"]["stream"])
+            self.assertEqual(api.call_args.kwargs["json"]["model"], "gpt-6-luna")
+            self.assertEqual(api.call_args.kwargs["json"]["reasoning_effort"], "none")
+            self.assertNotIn("temperature", api.call_args.kwargs["json"])   # a OpenAI não promete aceitar no gpt-6-luna
             http.__exit__.assert_called_once()
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM study_turns").fetchone()[0], 0)
@@ -305,7 +308,9 @@ class StudyFlow(TestCase):
             self.assertEqual(_free_remaining(db, 1, before+1), 5)
 
     def test_settings_affect_next_answer_and_owner_only(self):
-        self.assertEqual(self.client.get("/ademir/agente").status_code, 200)
+        page = self.client.get("/ademir/agente")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("não usa a temperatura", page.get_data(as_text=True))
         data = {"csrf_token":"protecao", "system_message":"Escreva em frases curtas.", "temperature":"0.75"}
         self.assertEqual(self.client.post("/ademir/agente", data={**data,"temperature":"nan"}).status_code, 400)
         self.assertEqual(self.client.post("/ademir/agente", data=data).status_code, 302)
