@@ -85,17 +85,34 @@ class OpsTest(TestCase):
         self.assertIn("Custo da IA", html)
         self.assertIn("Respostas do agente", html)
 
+    def test_panel_warns_when_saved_model_is_retired_and_saving_records_the_swap(self):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT OR REPLACE INTO ai_settings(key,value) VALUES('model','\"gpt-4.1-mini\"')")
+            cfg = telemetry.settings(fresh=True)
+        self.assertEqual((cfg["model"], cfg["model_saved"]), ("gpt-6-luna", "gpt-4.1-mini"))
+        html = self.owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn("O painel tinha o <code>gpt-4.1-mini</code> salvo", html)
+        self.assertIn('raciocínio "none"', html)
+        self.post(self.owner, "/ademir/ia", section="config", model="gpt-6-luna", max_output_tokens="900", max_output_tokens_voice="450",
+                  free_prompts="5", context_pairs="12", context_chars="32000", tts_enabled="1", stt_enabled="1")
+        with self.app.app_context():
+            self.assertEqual(telemetry.settings(fresh=True)["model_saved"], "gpt-6-luna")
+        self.assertNotIn("O painel tinha o", self.owner.get("/ademir/ia").get_data(as_text=True))
+
     def test_ai_settings_validate_and_apply(self):
-        ok = self.post(self.owner, "/ademir/ia", section="config", model="gpt-4.1-mini", max_output_tokens="700", max_output_tokens_voice="300",
+        ok = self.post(self.owner, "/ademir/ia", section="config", model="gpt-6-luna", max_output_tokens="700", max_output_tokens_voice="300",
                        free_prompts="3", context_pairs="6", context_chars="9000", tts_enabled="1", stt_enabled="1")
         self.assertEqual(ok.status_code, 302)
         with self.app.app_context():
             cfg = telemetry.settings(fresh=True)
         self.assertEqual((cfg["free_prompts"], cfg["context_pairs"], cfg["tts_enabled"]), (3, 6, 1))
-        self.post(self.owner, "/ademir/ia", section="config", model="gpt-9", max_output_tokens="700", max_output_tokens_voice="300",
-                  free_prompts="3", context_pairs="6", context_chars="9000")
-        with self.app.app_context():
-            self.assertEqual(telemetry.settings(fresh=True)["model"], "gpt-4.1-mini")
+        for invalid in ("gpt-9", "gpt-4.1-mini"):     # o gpt-4.1-mini sai do ar e não pode mais ser escolhido
+            self.post(self.owner, "/ademir/ia", section="config", model=invalid, max_output_tokens="700", max_output_tokens_voice="300",
+                      free_prompts="3", context_pairs="6", context_chars="9000")
+            with self.app.app_context():
+                self.assertEqual(telemetry.settings(fresh=True)["model"], "gpt-6-luna")
         self.post(self.owner, "/ademir/ia", section="money", usd_brl="6,10", budget_brl_month="100",
                   **{"price|gpt-4.1-mini|in": "0,5", "price|eleven_v4|per_1k_chars": "0,08"})
         with self.app.app_context():

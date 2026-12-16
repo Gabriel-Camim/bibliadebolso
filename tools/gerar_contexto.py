@@ -28,14 +28,15 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import corpus  # noqa: E402
 from ai_context import BOOK_INTRO  # noqa: E402
+import telemetry  # noqa: E402
 
-MODEL = os.getenv("CONTEXT_MODEL", "gpt-4.1-mini")
+MODEL = os.getenv("CONTEXT_MODEL", "gpt-6-luna")
 OUT = ROOT / "data" / "contexto.sqlite3"
 WORK = ROOT / "instance" / "contexto_lotes"
 STATE = WORK / "estado.json"
 API = "https://api.openai.com/v1"
 CHUNK = int(os.getenv("CONTEXT_CHUNK", "1500"))
-PRICE_IN, PRICE_OUT = 0.20 / 1e6, 0.80 / 1e6   # gpt-4.1-mini em lote, US$ por token (confira a tabela atual)
+PRICE_IN, PRICE_OUT = 0.05 / 1e6, 0.25 / 1e6   # gpt-6-luna em lote (metade do preço normal), US$ por token; confira a tabela atual
 
 SYSTEM = """Você escreve notas de estudo para um site de Bíblia em português do Brasil. O texto bíblico é a Bíblia Portuguesa Mundial (BPM).
 Para o versículo indicado, escreva exatamente cinco campos, em português simples e caloroso, sem jargão e sem sermão:
@@ -97,7 +98,7 @@ def request_body(source, verse_id):
     verse = corpus._public(source.execute(f"SELECT {corpus.FIELDS} FROM verses WHERE id=?", (verse_id,)).fetchone())
     prompt = (f"Livro: {verse['book']} ({BOOK_INTRO.get(verse['book_code'], '')})\n"
               f"Versículo: {verse['reference']}\n{verse['text']}\n\nVersículos vizinhos para entender o contexto:\n{neighbors(source, verse)}")
-    return {"model": MODEL, "temperature": 0.4, "max_completion_tokens": 600, "response_format": SCHEMA, "store": False,
+    return {"model": MODEL, **telemetry.sampling(MODEL, 0.4), "max_completion_tokens": 600, "response_format": SCHEMA, "store": False,
             "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]}
 
 

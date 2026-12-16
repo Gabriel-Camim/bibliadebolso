@@ -109,12 +109,11 @@ from contextlib import closing
 
 from flask import current_app, flash, redirect, url_for
 
-# Modelos que aceitam o ajuste de temperatura usado pelo agente. Janela de contexto e saída máxima vêm da documentação
-# pública da OpenAI e podem mudar; por isso aparecem como referência, não como limite aplicado pelo site.
+# Modelos de texto que o painel deixa escolher. Janela de contexto e saída máxima vêm da documentação pública da
+# OpenAI (conferida em 16/12/2026) e podem mudar; por isso aparecem como referência, não como limite aplicado pelo site.
+# gpt-4.1-mini, gpt-4.1 e gpt-4o-mini saíram da lista: a OpenAI desliga os três em 14/01/2027.
 MODELS = {
-    "gpt-4.1-mini": dict(context=1_047_576, output=32_768, note="Rápido e barato; padrão do site."),
-    "gpt-4.1": dict(context=1_047_576, output=32_768, note="Mais capaz e cerca de 5× mais caro."),
-    "gpt-4o-mini": dict(context=128_000, output=16_384, note="Mais barato, menos capaz em português teológico."),
+    "gpt-6-luna": dict(context=1_050_000, output=128_000, note="Padrão do site; substituto indicado pela OpenAI para o gpt-4.1-mini."),
 }
 INTS = dict(max_output_tokens=(100, 4000), max_output_tokens_voice=(100, 2000), free_prompts=(0, 500),
             context_pairs=(0, 40), context_chars=(2000, 200000))
@@ -203,7 +202,7 @@ def ai_panel():
                 pass
     cache_rows = db.execute("SELECT count(*), coalesce(sum(length(value)),0) FROM study_cache WHERE expires>?", (now,)).fetchone()
     return render_template(
-        "admin_ai.html", cfg=cfg, models=MODELS, price_notes=telemetry.PRICE_NOTES, prices_checked=telemetry.PRICES_CHECKED, window=window, chat=chat, n=n, periods=PERIODS, ai=metrics.ai_summary(db, n),
+        "admin_ai.html", cfg=cfg, models=MODELS, reasoning_models=telemetry.REASONING_MODELS, price_notes=telemetry.PRICE_NOTES, prices_checked=telemetry.PRICES_CHECKED, window=window, chat=chat, n=n, periods=PERIODS, ai=metrics.ai_summary(db, n),
         subs=metrics.subscriptions(db), people=people, free_limit=free_limit, month=month, attribution=attribution, by_model=by_model,
         footprint=_db_footprint(db), dims=_corpus_dimensions(), tts=dict(calls=tts[0] or 0, hits=tts[1] or 0, chars=tts[2] or 0, bytes=tts_bytes, files=tts_files),
         convo_cache=dict(rows=cache_rows[0], bytes=cache_rows[1]), prompt_fill=(avg_in / window["context"]) if window["context"] else 0,

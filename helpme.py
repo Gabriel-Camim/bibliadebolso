@@ -145,7 +145,7 @@ def ai_plan(sentence, user):
             "https://api.openai.com/v1/chat/completions", headers={"Authorization": f"Bearer {key}"},
             json={"model": model, "messages": [{"role": "system", "content": AI_SYSTEM},
                                                {"role": "user", "content": f"O que a pessoa está passando: {sentence}"}],
-                  "response_format": {"type": "json_object"}, "temperature": 0.6, "max_completion_tokens": 1400, "store": False},
+                  "response_format": {"type": "json_object"}, **telemetry.sampling(model, 0.6), "max_completion_tokens": 1400, "store": False},
             timeout=(5, 40))
         response.raise_for_status()
         body = response.json()

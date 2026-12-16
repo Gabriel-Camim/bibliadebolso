@@ -32,7 +32,6 @@ from study_format import study_markdown
 
 bp = Blueprint("study", __name__)
 bp.add_app_template_filter(study_markdown, "study_markdown")
-MODEL = "gpt-4.1-mini"  # Este modelo da API aceita ajuste de temperatura.
 STREAM_TYPE = "application/x-ndjson"  # Cada linha é um documento JSON completo.
 # Ao ampliar a quantidade de conversa enviada ao provedor, pedimos novo
 # consentimento no próximo envio. Os estudos já salvos continuam acessíveis.
@@ -347,7 +346,7 @@ def stream_openai(question, passages, history, settings, voice=False, sink=None)
     with requests.post(
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {key}"},
-        json={"model": telemetry.conf("model"), "messages": messages, "temperature": settings["temperature"],
+        json={"model": telemetry.conf("model"), "messages": messages, **telemetry.sampling(telemetry.conf("model"), settings["temperature"]),
               "max_completion_tokens": int(telemetry.conf("max_output_tokens_voice" if voice else "max_output_tokens")),
               "store": False, "stream": True, "stream_options": {"include_usage": True}},
         stream=True, timeout=(5, 55),
@@ -738,4 +737,4 @@ def settings():
                 db.execute("UPDATE study_config SET system_message=?, temperature=? WHERE id=1", (prompt, temperature))
             flash("Configurações do agente salvas.")
             return redirect(url_for("study.settings"))
-    return render_template("study_settings.html", settings=values, error=error, model=telemetry.conf("model")), 400 if error else 200
+    return render_template("study_settings.html", settings=values, error=error, model=telemetry.conf("model"), uses_temperature=telemetry.conf("model") not in telemetry.REASONING_MODELS), 400 if error else 200

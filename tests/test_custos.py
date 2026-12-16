@@ -54,6 +54,18 @@ class CustosTest(unittest.TestCase):
         self.assertEqual(cfg["prices"]["eleven_v4"]["per_1k_chars"], 0.10)
         self.assertEqual(cfg["prices_saved"], ["eleven_v4", "gpt-4.1-mini"])
 
+    def test_text_chat_uses_gpt_6_luna_and_retired_models_fall_back_to_it(self):
+        cfg = telemetry.settings(self.db, fresh=True)
+        self.assertEqual(cfg["model"], "gpt-6-luna")
+        self.assertEqual(cfg["prices"]["gpt-6-luna"], {"in": 0.10, "cached": 0.01, "out": 0.50})
+        for retired in ("gpt-4.1-mini", "gpt-4.1", "gpt-4o-mini", "gpt-5-mini"):
+            self.save_raw("model", retired)
+            self.assertEqual(telemetry.settings(self.db, fresh=True)["model"], "gpt-6-luna", retired)
+
+    def test_reasoning_model_gets_reasoning_effort_instead_of_temperature(self):
+        self.assertEqual(telemetry.sampling("gpt-6-luna", 0.7), {"reasoning_effort": "none"})
+        self.assertEqual(telemetry.sampling("modelo-antigo", 0.7), {"temperature": 0.7})
+
     def test_ptax_replaces_manual_rate_only_while_recent(self):
         today = datetime.now(telemetry.BRT).date()
         self.save_raw("usd_brl_ptax", {"rate": 5.4321, "date": (today - timedelta(days=1)).isoformat(), "fetched_at": int(time.time())})

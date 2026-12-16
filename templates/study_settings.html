@@ -13,7 +13,7 @@
     <textarea id="system_message" name="system_message" maxlength="8000" rows="8" required>{{ settings.system_message }}</textarea>
     <label for="temperature">Temperatura</label>
     <input id="temperature" name="temperature" type="number" min="0" max="2" step="any" required value="{{ settings.temperature }}" aria-describedby="temp-help">
-    <small id="temp-help">Valores perto de zero favorecem respostas consistentes. Aumentar o valor permite mais variação entre respostas.</small>
+    <small id="temp-help">{% if uses_temperature %}Valores perto de zero favorecem respostas consistentes. Aumentar o valor permite mais variação entre respostas.{% else %}O {{ model }} é um modelo de raciocínio e não usa a temperatura. O valor fica guardado para o caso de voltar a um modelo que use.{% endif %}</small>
     <button class="button primary">Salvar configurações</button>
   </form>
 </section>
