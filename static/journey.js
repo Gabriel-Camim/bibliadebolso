@@ -30,7 +30,7 @@
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     speakButtons.forEach(b => b.setAttribute("aria-pressed", "false"));
   };
-  const deviceVoice = (button, text) => {
+  const deviceVoice = (button, text, needsLogin) => {
     if (!("speechSynthesis" in window)) { toast("A leitura em voz alta não está disponível agora."); return; }
     const speech = new SpeechSynthesisUtterance(text);
     speech.lang = "pt-BR"; speech.rate = .92;
@@ -40,7 +40,9 @@
     button.setAttribute("aria-pressed", "true");
     playing = {button};
     speechSynthesis.speak(speech);
-    toast("Usando a voz do aparelho. A voz natural está indisponível agora.");
+    // 401: visitante sem conta só ouve o que já está gravado; a voz natural nova pede a conta.
+    toast(needsLogin ? "Usando a voz do aparelho. Entre na sua conta para ouvir com a voz natural."
+                     : "Usando a voz do aparelho. A voz natural está indisponível agora.");
   };
   speakButtons.forEach(button => {
     button.hidden = false;
@@ -70,8 +72,8 @@
           await playing.audio.play();
         }
         audio.onerror = () => { if (playing && playing.button === button && audio.currentTime === 0) { stopSpeaking(); deviceVoice(button, text); } };
-      } catch {
-        if (playing && playing.button === button) { playing = null; deviceVoice(button, text); }
+      } catch (error) {
+        if (playing && playing.button === button) { playing = null; deviceVoice(button, text, error && error.message === "401"); }
       }
     });
   });
