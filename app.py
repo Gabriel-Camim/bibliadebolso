@@ -159,6 +159,8 @@ def create_app(config=None):
     # A Render informa a URL HTTPS do serviço antes mesmo de configurar o domínio.
     # A mesma origem precisa ser usada pelo cookie e pelos retornos dos provedores.
     on_render = os.getenv("RENDER") == "true"
+    # Homologação: cópia de ensaio, fora do Google, sem mensagens a clientes e com dados descartáveis.
+    staging = os.getenv("HOMOLOGACAO") == "1"
     assigned = render_origin(on_render)
     public_url = public_origin(options.get("PUBLIC_BASE_URL") or os.getenv("PUBLIC_BASE_URL"), assigned)
     # O disco da Render gratuita é temporário. Exigimos o banco remoto nesse
@@ -174,7 +176,7 @@ def create_app(config=None):
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
         # Em um serviço Render com disco pago, APP_DATA_DIR pode apontar
         # diretamente para o ponto de montagem escolhido no painel.
-        if on_render and not ("DATABASE" in options and options.get("TESTING")):
+        if on_render and not staging and not ("DATABASE" in options and options.get("TESTING")):
             if not os.getenv("APP_DATA_DIR") or private == Path(private.anchor) or not private.is_mount():
                 raise RuntimeError("No plano Render Free, defina DATABASE_BACKEND=turso. "
                                    "Para SQLite na Render, APP_DATA_DIR deve apontar para o disco montado.")
@@ -191,6 +193,7 @@ def create_app(config=None):
         SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=60*60*24*30, SESSION_REFRESH_EACH_REQUEST=False, MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
+        HOMOLOGACAO=staging,
     )
     if config:
         app.config.update(config)
@@ -373,6 +376,8 @@ def create_app(config=None):
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if app.config.get("HOMOLOGACAO"):
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")

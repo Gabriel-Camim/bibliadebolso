@@ -344,7 +344,17 @@ def billing_metrics(db):
 def _config(key):
     """Flask pode injetar valores de teste. Em produção usamos o ambiente."""
     value = current_app.config.get(key) if has_app_context() else None
-    return value or os.environ.get(key, "")
+    value = value or os.environ.get(key, "")
+    # Na homologação uma chave de produção é ignorada: lá nenhum pagamento pode ser de verdade.
+    if key == "STRIPE_SECRET_KEY" and value.startswith(("sk_live_", "rk_live_")) and _staging():
+        return ""
+    return value
+
+
+def _staging():
+    if has_app_context() and current_app.config.get("HOMOLOGACAO"):
+        return True
+    return os.environ.get("HOMOLOGACAO") == "1"
 
 
 def _live_mode():

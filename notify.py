@@ -42,6 +42,8 @@ def _env(key):
 
 
 def configured():
+    if _env("HOMOLOGACAO") == "1":      # a homologação nunca fala com o WhatsApp de verdade
+        return False
     return bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID") and re.fullmatch(r"\d{10,15}", _env("WHATSAPP_TO")))
 
 
