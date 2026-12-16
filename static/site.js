@@ -22,6 +22,43 @@ function showToast(message, error = false) {
   region.replaceChildren(note);
   setTimeout(() => note.remove(), 3600);
 }
+// Voz gravada de um versículo: o trecho dele dentro do mp3 do capítulo narrado.
+// verseNarration(id) começa a buscar já ao mostrar o versículo; no toque em Ouvir o trecho
+// costuma estar pronto e o som sai dentro do próprio toque (o iPhone exige isso).
+// entry.clip é {src, start, end}, ou null quando o capítulo ainda não tem narração.
+const narrationClips = new Map();
+window.verseNarration = verseId => {
+  const id = Number(verseId);
+  if (!narrationClips.has(id)) {
+    const entry = {done: false, clip: null};
+    entry.promise = (async () => {
+      try {
+        const info = await fetch("/biblia/narracao/versiculo/" + id).then(r => r.ok ? r.json() : null);
+        if (!info) return null;
+        const times = await fetch(info.timings).then(r => r.ok ? r.json() : null);
+        const marks = times && times.v;
+        if (!marks) return null;
+        const i = marks.findIndex(m => m[0] === info.verse);
+        if (i < 0) return null;
+        const start = marks[i][1], end = i + 1 < marks.length ? marks[i + 1][1] : times.d;
+        return end > start ? {src: info.audio, start, end} : null;
+      } catch { return null; }
+    })().then(clip => { entry.done = true; entry.clip = clip; return clip; });
+    narrationClips.set(id, entry);
+  }
+  return narrationClips.get(id);
+};
+// Um <audio> que toca só o trecho do versículo e para no fim dele. onEnd roda uma vez.
+window.verseClipAudio = (clip, onEnd) => {
+  const audio = new Audio(clip.src + "#t=" + clip.start.toFixed(2) + "," + clip.end.toFixed(2));
+  let done = false;
+  const finish = () => { if (done) return; done = true; audio.pause(); if (onEnd) onEnd(); };
+  audio.addEventListener("loadedmetadata", () => { if (Math.abs(audio.currentTime - clip.start) > .3) audio.currentTime = clip.start; }, {once: true});
+  audio.addEventListener("timeupdate", () => { if (audio.currentTime >= clip.end - .05) finish(); });
+  audio.addEventListener("pause", () => { if (audio.currentTime >= clip.end - .3) finish(); });
+  audio.addEventListener("ended", finish);
+  return audio;
+};
 window.addEventListener("site:toast", event => {
   if (event.detail?.message) showToast(event.detail.message, Boolean(event.detail.error));
 });

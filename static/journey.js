@@ -46,12 +46,24 @@
   };
   speakButtons.forEach(button => {
     button.hidden = false;
+    // Versículo com narração gravada: já busca o trecho para tocar na hora do toque.
+    const narration = () => button.dataset.speakVerse && window.verseNarration ? window.verseNarration(button.dataset.speakVerse) : null;
+    narration();
     button.addEventListener("click", async () => {
       if (button.getAttribute("aria-pressed") === "true") { stopSpeaking(); return; }
       stopSpeaking();
       button.setAttribute("aria-pressed", "true");
       playing = {button};
       const text = [...document.querySelectorAll(button.dataset.speak)].map(n => n.textContent.trim()).join(". ");
+      const entry = narration();
+      const clip = entry ? (entry.done ? entry.clip : await entry.promise) : null;
+      if (!playing || playing.button !== button) return;
+      if (clip) {
+        const audio = window.verseClipAudio(clip, stopSpeaking);
+        playing.audio = audio;
+        try { await audio.play(); return; }
+        catch { if (!playing || playing.button !== button) return; audio.pause(); playing.audio = null; }
+      }
       try {
         if (!button.dataset.speakToken) throw new Error("sem texto assinado");
         // O áudio começa a tocar assim que chegam os primeiros bytes (GET em fluxo): sem esperar o arquivo inteiro.
