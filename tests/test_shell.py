@@ -57,6 +57,30 @@ class ShellAndHome(TestCase):
             self.assertIn("noindex", reply.headers["X-Robots-Tag"])
             self.assertIn("Disallow: /\n", app.test_client().get("/robots.txt").get_data(as_text=True))
 
+    def test_preview_mode_uses_a_throwaway_sqlite_with_the_store_catalog_and_no_customers(self):
+        import os
+        from unittest.mock import patch
+        env = {"PREVIEW": "1", "DATABASE_BACKEND": "turso", "TURSO_DATABASE_URL": "libsql://producao.invalid",
+               "TURSO_AUTH_TOKEN": "segredo-que-nao-deve-ser-usado", "SECRET_KEY": "isolado", "STRIPE_SECRET_KEY": "sk_live_nao_usar"}
+        with patch.dict(os.environ, env):
+            app = create_app({"TESTING": True})
+            self.assertEqual(app.config["DATABASE_BACKEND"], "sqlite")        # nunca o banco de produção
+            self.assertEqual(app.config["TURSO_DATABASE_URL"], "")
+            self.assertIn("biblia-previa-", app.config["DATABASE"])             # pasta temporária própria
+            client = app.test_client()
+            with app.app_context():
+                from core import get_db
+                db = get_db()
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM users").fetchone()[0], 0)        # sem dados de clientes
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM shop_orders").fetchone()[0], 0)
+                self.assertGreaterEqual(db.execute("SELECT COUNT(*) FROM shop_products WHERE active=1").fetchone()[0], 1)
+                import billing
+                self.assertEqual(billing._config("STRIPE_SECRET_KEY"), "")         # só pagamento de teste
+            html = client.get("/loja").get_data(as_text=True)
+            self.assertIn("preview-bar", html)
+            self.assertIn("Bíblia NFC", html)                                      # mesmo catálogo da loja
+            self.assertIn("noindex", client.get("/loja").headers["X-Robots-Tag"])
+
     def test_home_resumes_the_trail_where_the_reader_stopped(self):
         with self.app.app_context():
             from core import get_db

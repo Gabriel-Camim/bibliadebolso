@@ -160,3 +160,14 @@ O desenvolvimento local continua a usar SQLite. O Dockerfile também permite hos
 ```
 
 Os testes de integração usam bancos temporários e simulam os provedores externos para permitir repetição sem cobranças.
+
+## Modo prévia (PREVIEW=1)
+
+Serve para mostrar um visual novo sem tocar na produção. Com `PREVIEW=1` o site:
+
+- mostra a faixa "Pré-visualização" no topo e responde `noindex` (cabeçalho e `robots.txt`);
+- usa um SQLite temporário (`biblia-previa-…`, some quando o processo para) e **ignora** `DATABASE_BACKEND`/Turso;
+- vem sem clientes, pedidos ou contas; o catálogo da loja é o mesmo do código (Bíblia NFC, lote etc.);
+- ignora chaves `sk_live_`/`rk_live_` do Stripe: só pagamento de teste.
+
+Rodar local: `PREVIEW=1 python app.py` (ou waitress, como em produção). Nunca defina `PREVIEW` no serviço de produção.

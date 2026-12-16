@@ -155,7 +155,12 @@ def create_app(config=None):
     """Monta os módulos e permite usar um banco temporário durante os testes."""
     app = Flask(__name__)
     options = config or {}
+    # Modo prévia: banco SQLite temporário (some quando o processo para), nunca o Turso, e sem dados de clientes.
+    preview = bool(options.get("PREVIEW")) or os.getenv("PREVIEW") == "1"
     private = Path(os.getenv("APP_DATA_DIR") or (ROOT / "instance")).resolve()
+    if preview and "DATABASE" not in options:
+        import tempfile
+        private = Path(tempfile.mkdtemp(prefix="biblia-previa-")).resolve()
     # A Render informa a URL HTTPS do serviço antes mesmo de configurar o domínio.
     # A mesma origem precisa ser usada pelo cookie e pelos retornos dos provedores.
     on_render = os.getenv("RENDER") == "true"
@@ -167,6 +172,8 @@ def create_app(config=None):
     if "DATABASE" in options and "DATABASE_BACKEND" not in options:
         backend = "sqlite"  # Bancos temporários passados pelos testes são locais.
     backend = backend or ("turso" if on_render else "sqlite")
+    if preview:
+        backend = "sqlite"
     if backend not in {"sqlite", "turso"}:
         raise ValueError("DATABASE_BACKEND deve ser sqlite ou turso.")
     secret = options.get("SECRET_KEY") or os.getenv("SECRET_KEY")
@@ -184,15 +191,15 @@ def create_app(config=None):
         raise RuntimeError("Configure SECRET_KEY permanente no serviço que usa Turso.")
     app.config.update(
         SECRET_KEY=secret, DATABASE_BACKEND=backend, DATABASE=str(private / "site.sqlite3"),
-        TURSO_DATABASE_URL=os.getenv("TURSO_DATABASE_URL", ""),
-        TURSO_AUTH_TOKEN=os.getenv("TURSO_AUTH_TOKEN", ""),
+        TURSO_DATABASE_URL="" if preview else os.getenv("TURSO_DATABASE_URL", ""),
+        TURSO_AUTH_TOKEN="" if preview else os.getenv("TURSO_AUTH_TOKEN", ""),
         PUBLIC_BASE_URL=public_url, RENDER_SERVICE_ORIGIN=assigned, SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=urlsplit(public_url).scheme == "https",
         SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=60*60*24*30, SESSION_REFRESH_EACH_REQUEST=False, MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
         # PREVIEW=1 marca um ambiente de pré-visualização (faixa no topo, sem indexação). Nunca definido na produção.
-        PREVIEW=os.getenv("PREVIEW") == "1",
+        PREVIEW=preview,
     )
     if config:
         app.config.update(config)
