@@ -209,7 +209,7 @@ def ai_panel():
         convo_cache=dict(rows=cache_rows[0], bytes=cache_rows[1]), prompt_fill=(avg_in / window["context"]) if window["context"] else 0,
         context_notes=_context_data_exists(), top_users=metrics.top_ai_users(db, n), prompt_cache=metrics.safe_div(chat["tcached"] or 0, chat["tin"] or 0),
         study_cfg=db.execute("SELECT system_message, temperature FROM study_config WHERE id=1").fetchone(),
-        live=dict(models=realtime_models(), voices=realtime_voices(), plans=plans.catalog(db),
+        live=dict(models=realtime_models(), voices=realtime_voices(), voice_notes=realtime_voice_notes(), plans=plans.catalog(db),
                   usage=metrics._rows(db, """SELECT count(*) sessions, sum(CASE WHEN status='open' THEN 0 ELSE seconds END) seconds, sum(cost_usd) cost,
                                              count(DISTINCT user_id) people FROM ai_usage WHERE kind='realtime' AND day>=?""", (first,))),
         vz=dict(has_eleven=voice_lib.has_key("elevenlabs"), eleven_models=voice_lib.ELEVEN_MODELS,
@@ -227,6 +227,11 @@ def realtime_models():
 def realtime_voices():
     import realtime
     return realtime.REALTIME_VOICES
+
+
+def realtime_voice_notes():
+    import realtime
+    return realtime.VOICE_NOTES
 
 
 def _voice_sample(db):

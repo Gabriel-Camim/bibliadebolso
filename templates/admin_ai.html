@@ -113,7 +113,7 @@
       <label>ElevenLabs: código do agente (Agent ID)<input name="eleven_agent_id" value="{{ cfg.eleven_agent_id }}" placeholder="agent_…" autocomplete="off"></label>
       <label>ElevenLabs: voz da conversa (vazio = a mesma da leitura)<input name="eleven_live_voice_id" value="{{ cfg.eleven_live_voice_id }}" autocomplete="off"></label>
       <label>OpenAI: modelo<select name="realtime_model">{% for m in live.models %}<option{% if m == cfg.realtime_model %} selected{% endif %}>{{ m }}</option>{% endfor %}</select></label>
-      <label>OpenAI: voz<select name="realtime_voice">{% for v in live.voices %}<option{% if v == cfg.realtime_voice %} selected{% endif %}>{{ v }}</option>{% endfor %}</select></label>
+      <label>OpenAI: voz<select name="realtime_voice">{% for v in live.voices %}<option value="{{ v }}"{% if v == cfg.realtime_voice %} selected{% endif %}>{{ v }}{% if live.voice_notes[v] %} · {{ live.voice_notes[v] }}{% endif %}</option>{% endfor %}</select></label>
       <label>Minutos por mês: quem assina<input type="number" name="realtime_minutes_paid" min="0" max="1000" value="{{ cfg.realtime_minutes_paid }}"></label>
       {% for p in live.plans %}<label>Minutos por mês: plano {{ p.name }} (vazio = igual a "quem assina")<input type="number" name="rtmin_{{ p.code }}" min="0" max="1000" value="{{ (cfg.realtime_minutes_by_plan or {}).get(p.code, '') }}" placeholder="{{ cfg.realtime_minutes_paid }}"></label>{% endfor %}
       <label>Minutos por mês: grátis (0 = só assinantes)<input type="number" name="realtime_minutes_free" min="0" max="1000" value="{{ cfg.realtime_minutes_free }}"></label>

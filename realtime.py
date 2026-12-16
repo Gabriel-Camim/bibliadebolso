@@ -34,7 +34,11 @@ from core import get_db
 
 bp = Blueprint("realtime", __name__)
 REALTIME_MODELS = ("gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-realtime-2")
-REALTIME_VOICES = ("marin", "cedar", "coral", "sage", "shimmer", "alloy", "ash", "ballad", "echo", "verse")
+REALTIME_VOICES = ("cedar", "ash", "echo", "verse", "ballad", "marin", "coral", "sage", "shimmer", "alloy")
+# O timbre vem da voz; o jeito de falar (calma, ritmo, tom de pastor) vem das instruções abaixo.
+VOICE_NOTES = {"cedar": "masculina, recomendada pela OpenAI", "ash": "masculina", "echo": "masculina", "verse": "masculina",
+               "ballad": "masculina", "marin": "feminina, recomendada pela OpenAI", "coral": "feminina", "sage": "feminina",
+               "shimmer": "feminina", "alloy": "neutra"}
 TRANSCRIBE_MODEL = "gpt-4o-mini-transcribe"
 _last_search = {}
 
@@ -44,6 +48,8 @@ LIVE_RULES = (
     "15 a 40 segundos, no máximo; se o assunto pedir mais, ofereça continuar. Diga as referências por extenso ('João, "
     "capítulo 3, versículo 16'). Deixe a pessoa interromper e responda ao que ela disser por último. Se não entender, "
     "peça para repetir em vez de adivinhar.\n"
+    "TOM: fale como um pastor experiente e acolhedor conversando com alguém da igreja: voz grave e serena, ritmo pausado, "
+    "com calma e ternura, sem pressa, sem empolgação de locutor e sem pregar sermão. Faça pequenas pausas entre as ideias.\n"
     "FERRAMENTA: antes de citar ou explicar qualquer versículo que não esteja no contexto abaixo, chame buscar_passagens "
     "com a pergunta da pessoa e use SÓ o texto devolvido. Nunca cite de memória nem invente referências."
 )
