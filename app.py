@@ -169,7 +169,7 @@ def create_app(config=None):
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
         # Em um serviço Render com disco pago, APP_DATA_DIR pode apontar
         # diretamente para o ponto de montagem escolhido no painel.
-        if on_render and not ("DATABASE" in options and options.get("TESTING")):
+        if on_render and os.getenv("PREVIEW") != "1" and not ("DATABASE" in options and options.get("TESTING")):
             if not os.getenv("APP_DATA_DIR") or private == Path(private.anchor) or not private.is_mount():
                 raise RuntimeError("No plano Render Free, defina DATABASE_BACKEND=turso. "
                                    "Para SQLite na Render, APP_DATA_DIR deve apontar para o disco montado.")
@@ -186,6 +186,8 @@ def create_app(config=None):
         SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=60*60*24*30, SESSION_REFRESH_EACH_REQUEST=False, MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
+        # PREVIEW=1 marca um ambiente de pré-visualização (faixa no topo, sem indexação). Nunca definido na produção.
+        PREVIEW=os.getenv("PREVIEW") == "1",
     )
     if config:
         app.config.update(config)
@@ -270,7 +272,8 @@ def create_app(config=None):
             verse, receipt = draw_verse(opened=True)
         saved, bookmarked = draw_marks(verse, receipt)
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
-                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse))
+                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
+                               plans=reading_plans.PLANS)
 
     @app.post("/leitor/novo")
     def next_verse():
@@ -354,6 +357,8 @@ def create_app(config=None):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
+        if app.config.get("PREVIEW"):
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Frame-Options"] = "DENY"

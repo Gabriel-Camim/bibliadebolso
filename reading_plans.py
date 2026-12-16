@@ -62,6 +62,21 @@ class Plan:
     def collection(self):
         return CATEGORY_NAMES[self.category]
 
+    @property
+    def cover(self):
+        return "arte/" + COVERS.get(self.slug, "colinas") + ".webp"
+
+
+# Ilustração de capa de cada trilha (static/arte/<nome>.webp).
+COVERS = {
+    "paz-para-a-mente": "mar", "quando-a-dor-chega": "deserto",
+    "aprender-a-perdoar": "bosque", "amar-de-verdade": "colinas",
+    "coragem-para-seguir": "montanha", "proposito-e-chamado": "trigo",
+    "jesus-em-marcos": "galileia", "a-mesa-com-jesus": "mesa",
+    "aprender-a-orar": "capela", "quando-faltam-palavras": "noite",
+    "sabedoria-no-cotidiano": "pergaminho",
+}
+
 
 PLANS = {
     row[0]: Plan(*row[:9], tuple(Reading(*day) for day in row[9]))

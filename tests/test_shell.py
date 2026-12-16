@@ -1,0 +1,58 @@
+"""Navegação nova (barra lateral, gaveta, abas) e página inicial em cartões."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+
+from app import create_app
+from reading_plans import PLANS
+
+STATIC = Path(__file__).resolve().parent.parent / "static"
+
+
+class ShellAndHome(TestCase):
+    def setUp(self):
+        folder = self.enterContext(TemporaryDirectory())
+        self.app = create_app({"TESTING": True, "SECRET_KEY": "isolado", "DATABASE": Path(folder) / "t.db"})
+        self.client = self.app.test_client()
+
+    def test_menu_has_every_main_area_in_rail_and_drawer(self):
+        html = self.client.get("/").get_data(as_text=True)
+        for label in ("Início", "Bíblia", "Trilhas", "Estudo com IA", "Meu dia", "Praticar", "Oração", "Loja", "Sobre nós", "Ajude-nos"):
+            self.assertGreaterEqual(html.count(f"<span>{label}</span>"), 2, label)   # barra lateral e gaveta
+        self.assertIn('class="tabbar"', html)
+        self.assertIn('class="a-search', html)
+        self.assertNotIn("Biblioteca</span>", html)     # só para quem entrou
+
+    def test_signed_in_menu_adds_library_and_logout(self):
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('x','x@example.test','X','+5511987654321')")
+            uid = db.execute("SELECT id FROM users WHERE google_sub='x'").fetchone()[0]
+        with self.client.session_transaction() as session:
+            session["user_id"] = uid
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertIn("<span>Biblioteca</span>", html)
+        self.assertIn("<span>Conquistas</span>", html)
+        self.assertIn("<span>Sair da conta</span>", html)
+
+    def test_home_keeps_the_shepherd_and_the_verse_tools(self):
+        html = self.client.get("/").get_data(as_text=True)
+        for needle in ('id="shepherd"', 'id="verse-text"', 'id="verse-reference"', 'id="draw"', 'id="study-link"',
+                       'id="gift-link"', 'id="options-panel"', "Para hoje", "Trilhas de estudo"):
+            self.assertIn(needle, html, needle)
+
+    def test_every_trail_has_a_cover_image(self):
+        for plan in PLANS.values():
+            self.assertTrue((STATIC / plan.cover).is_file(), plan.slug)
+
+    def test_preview_banner_only_when_enabled(self):
+        self.assertNotIn("preview-bar", self.client.get("/").get_data(as_text=True))
+        self.assertNotIn("X-Robots-Tag", self.client.get("/").headers)
+        with TemporaryDirectory() as folder:
+            app = create_app({"TESTING": True, "SECRET_KEY": "isolado", "DATABASE": Path(folder) / "p.db", "PREVIEW": True})
+            reply = app.test_client().get("/")
+            self.assertIn("preview-bar", reply.get_data(as_text=True))
+            self.assertIn("noindex", reply.headers["X-Robots-Tag"])
+            self.assertIn("Disallow: /\n", app.test_client().get("/robots.txt").get_data(as_text=True))

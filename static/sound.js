@@ -111,7 +111,7 @@
     const favorite = event.target.closest("[data-favorite-button]");
     if (favorite) return play("spark");
     // Botões e links do menu do alto e da barra de baixo usam o mesmo toque dos demais botões.
-    if (event.target.closest(".masthead a, .tabbar a")) return play("tap");
+    if (event.target.closest(".a-rail a, .a-top a, .a-drawer a, .tabbar a")) return play("tap");
     if (event.target.closest("button, .button, summary, [role=button], .vt, label.tier")) play("tap");
   }, true);
   // Outros módulos (tutorial, jornada, estudo) pedem um som sem depender deste arquivo estar carregado.

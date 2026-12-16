@@ -189,7 +189,7 @@
   }
 
   // Um toque fora dos ajustes ou Escape devolve a área de leitura à passagem.
-  const settings = document.querySelector(".folio .appearance");
+  const settings = document.querySelector(".folio-appearance");
   document.addEventListener("click", event => {
     if (settings.open && !settings.contains(event.target)) settings.open = false;
   });
@@ -198,5 +198,14 @@
       settings.open = false;
       settings.querySelector("summary").focus();
     }
+  });
+
+  // Janela com as demais ações do versículo.
+  const options = document.getElementById("options-panel");
+  document.querySelector("[data-open-options]")?.addEventListener("click", () => options.showModal());
+  options.addEventListener("click", event => {
+    const box = options.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    if (event.target.closest("[data-dismiss]") || outside) options.close();
   });
 })();

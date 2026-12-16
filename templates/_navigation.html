@@ -1,0 +1,60 @@
+{% from "icons.html" import icon %}
+{# Navegação do site: barra lateral no computador, gaveta e barra de abas no celular.
+   As três versões usam a mesma lista e a mesma indicação de página atual. #}
+{% macro brand() %}<a class="a-brand" href="/" aria-label="Bíblia de Bolso — início"><span class="brand-mark">{{ icon('emblem',22) }}</span><span>Bíblia de Bolso</span></a>{% endmacro %}
+{% macro item(path, glyph, label, active, tag='') %}
+<a href="{{ path }}" {% if active %}aria-current="page"{% endif %}>{{ icon(glyph,21) }}<span>{{ label }}</span>{% if tag %}<b class="cart-badge" aria-label="{{ tag }} no carrinho">{{ tag }}</b>{% endif %}</a>
+{% endmacro %}
+{% macro pages() %}
+{{ item('/', 'home', 'Início', request.endpoint=='reader') }}
+{{ item(url_for('bible.index'), 'book', 'Bíblia', request.blueprint=='bible') }}
+{{ item(url_for('reading_plans.index'), 'route', 'Trilhas', request.blueprint=='reading_plans') }}
+{{ item('/estudo', 'spark', 'Estudo com IA', request.blueprint=='study' or request.path=='/assinatura') }}
+<small>Minha jornada</small>
+{{ item(url_for('journey.hoje'), 'sun', 'Meu dia', request.endpoint=='journey.hoje') }}
+{{ item(url_for('journey.practice'), 'target', 'Praticar', request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood')) }}
+{{ item(url_for('prayer.room'), 'hands', 'Oração', request.blueprint=='prayer') }}
+{% if g.user %}{{ item(url_for('library.index'), 'library', 'Biblioteca', request.blueprint=='library') }}
+{{ item(url_for('journey.journey_page'), 'trophy', 'Conquistas', request.endpoint=='journey.journey_page') }}{% endif %}
+{% endmacro %}
+{% macro extras() %}
+{{ item(url_for('shop.home'), 'bag', 'Loja', request.blueprint=='shop', cart_count) }}
+{{ item(url_for('donations.about'), 'chat', 'Sobre nós', request.endpoint=='donations.about') }}
+{{ item(url_for('donations.donate'), 'heart', 'Ajude-nos', request.endpoint in ('donations.donate','donations.thanks')) }}
+<button type="button" class="mobile-tour" data-replay-tutorial aria-controls="welcome-tour" aria-haspopup="dialog" aria-label="{{ 'Rever tutorial' if tutorial_seen else 'Abrir tutorial' }}" hidden>{{ icon('help',21) }}<span>Como usar</span></button>
+{% if g.user %}<form method="post" action="{{ url_for('accounts.logout') }}" class="mobile-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">{{ icon('logout',21) }}<span>Sair da conta</span></button></form>{% endif %}
+{% endmacro %}
+<aside class="a-rail">
+  {{ brand() }}
+  <nav aria-label="Principal" class="a-links">{{ pages() }}</nav>
+  <nav aria-label="Mais opções" class="a-links a-extra">{{ extras() }}</nav>
+</aside>
+<header class="a-top">
+  <button class="a-plain a-open" aria-label="Menu do site" aria-controls="a-drawer" aria-haspopup="dialog" type="button">{{ icon('menu',23) }}</button>
+  {{ brand() }}
+  <a class="a-search search-launch" href="{{ url_for('bible_search.index') }}" aria-label="Buscar na Bíblia">{{ icon('search',21) }}<span>Buscar na Bíblia</span><kbd>Ctrl K</kbd></a>
+  <div class="a-utils">
+    {% if g.user %}{% set j = journey_chip() %}<a class="streak-chip{% if j.done_today %} is-lit{% endif %}" href="{{ url_for('journey.journey_page') }}" title="Sua jornada: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}" aria-label="Sua jornada: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}">{{ icon('flame',19) }}<span>{{ j.streak }}</span></a>{% endif %}
+    <button type="button" class="a-plain a-music sound-launch" data-sound-open data-src="{{ url_for('static', filename='sound.js') }}" aria-haspopup="dialog" aria-label="Sons e música" title="Sons e música" hidden>{{ icon('music',21) }}</button>
+    <button type="button" class="a-plain a-theme theme-toggle" data-theme-toggle hidden aria-label="Alternar tema" title="Alternar tema"><span class="t-day">{{ icon('sun',21) }}</span><span class="t-sepia">{{ icon('sepia',21) }}</span><span class="t-night">{{ icon('moon',21) }}</span></button>
+    {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
+    <a href="{{ '/conta' if g.user else url_for('accounts.login', next=request.full_path.rstrip('?') if request.method == 'GET' and request.endpoint not in ('accounts.login','accounts.signup') else None) }}" class="a-login entry" aria-label="{{ account_label }}" title="{{ account_label }}">{{ icon('user',18) }}<span>{{ account_label }}</span></a>
+  </div>
+</header>
+<dialog class="a-drawer" id="a-drawer" aria-label="Menu do site">
+  <header>{{ brand() }}<button type="button" class="a-plain" aria-label="Fechar menu">{{ icon('close',22) }}</button></header>
+  <nav class="a-links" aria-label="Navegação">{{ pages() }}
+    <small>Outras opções</small>
+    <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('layers',21) }}<span>Índice da Bíblia</span></a>
+    <a href="{{ url_for('bible_search.index') }}">{{ icon('search',21) }}<span>Buscar na Bíblia</span></a>
+    <button type="button" class="mobile-tour mobile-sound" data-sound-open data-src="{{ url_for('static', filename='sound.js') }}" aria-haspopup="dialog" hidden>{{ icon('music',21) }}<span>Sons e música</span></button>
+    {{ extras() }}
+  </nav>
+</dialog>
+<nav class="tabbar" aria-label="Áreas do site">
+  {{ item('/', 'home', 'Início', request.endpoint=='reader') }}
+  {{ item(url_for('bible.index'), 'book', 'Bíblia', request.blueprint=='bible') }}
+  {{ item(url_for('journey.hoje'), 'sun', 'Meu dia', request.endpoint in ('journey.hoje','journey.journey_page')) }}
+  {{ item(url_for('reading_plans.index'), 'route', 'Trilhas', request.blueprint=='reading_plans') }}
+  {{ item('/estudo', 'spark', 'Estudo', request.blueprint=='study' or request.path=='/assinatura') }}
+</nav>
