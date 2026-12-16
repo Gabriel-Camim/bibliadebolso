@@ -229,3 +229,26 @@ class GamesTests(DiaryBase, TestCase):
         with anon.session_transaction() as s:
             s["_csrf"] = "t"
         self.assertIn(anon.post("/api/jogos/complete/fim", json={"score": 5}, headers={"X-CSRF-Token": "t"}).status_code, (302, 401, 403))
+
+
+class FlockTests(DiaryBase, TestCase):
+    def test_journey_page_has_flock_collections_shelf_and_secret_badges(self):
+        page = self.client.get("/jornada").get_data(as_text=True)
+        self.assertIn("Seu rebanho", page)
+        self.assertIn("Sua estante", page)
+        self.assertIn("0 de 66 livros", page)
+        self.assertIn("Conquista escondida", page)
+        self.assertNotIn("Cem dias de Palavra", page)             # escondida até ser conquistada
+        self.assertIn("Sequência", page)
+        self.assertIn("dia de graça", page)
+
+    def test_flock_grows_with_badges_and_shelf_lights_books(self):
+        self.client.post("/biblia/marcacoes", json={"book": "JHN", "chapter": 3, "start_verse": 16, "end_verse": 16,
+                                                    "color": "gold", "title": "", "body": ""}, headers={"X-CSRF-Token": "t"})
+        for n in range(7):
+            self.post("/diario", body=f"entrada {n}")
+        page = self.client.get("/jornada").get_data(as_text=True)
+        self.assertIn("1 de 66 livros", page)
+        self.assertIn("João: aberto", page)
+        self.assertIn("Diário em dia", page)                      # a escondida revelada com 7 entradas
+        self.assertRegex(page, r"[1-9]\d* ovelhinhas?")

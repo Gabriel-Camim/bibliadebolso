@@ -118,9 +118,23 @@ class JourneyTest(TestCase):
         with self.app.test_request_context():
             pass
         self.assertEqual(self._summary()["streak"], 3)
-        self.day = date(2026, 3, 14)  # pulou um dia inteiro: a sequência recomeça
+        self.day = date(2026, 3, 14)  # pulou um dia, mas a semana ainda tem o dia de graça: a sequência segue
+        self.assertEqual(self._summary()["streak"], 3)
+        self.day = date(2026, 3, 15)  # pulou dois dias seguidos: a sequência recomeça
         self.assertEqual(self._summary()["streak"], 0)
         self.assertEqual(self._summary()["best"], 3)
+
+    def test_streak_grace_day_is_one_per_week(self):
+        def streak(days, today_):
+            self.day = today_
+            return journey._streaks([d.isoformat() for d in days])
+        mon = date(2026, 3, 9)                          # segunda-feira
+        # Segunda, quarta (pulou terça) e sexta (pulou quinta): o segundo pulo na mesma semana quebra.
+        self.assertEqual(streak([mon, mon + timedelta(2)], mon + timedelta(2)), (2, 2))
+        self.assertEqual(streak([mon, mon + timedelta(2), mon + timedelta(4)], mon + timedelta(4)), (1, 2))
+        # Semanas diferentes têm um dia de graça cada: sexta -> domingo(pulou sábado) é da mesma semana; segunda -> quarta, de outra.
+        days = [mon, mon + timedelta(2), mon + timedelta(7), mon + timedelta(9)]
+        self.assertEqual(streak(days, mon + timedelta(9)), (2, 2))
 
     def _summary(self):
         with self.app.test_request_context():

@@ -24,6 +24,31 @@
     <a class="button secondary" href="{{ url_for('journey.memorize') }}">{{ icon('layers',17) }} Memorizar</a>
     <a class="button secondary" href="{{ url_for('affiliates.dashboard') }}">{{ icon('heart',17) }} Indicar e ganhar</a></div></section>
 </div>
+<link rel="stylesheet" href="{{ url_for('static', filename='flock.css') }}">
+<section class="card flock" aria-labelledby="flock-title">
+  <h2 id="flock-title">Seu rebanho</h2>
+  <p>{% if flock %}{{ flock }} {{ 'ovelhinha' if flock == 1 else 'ovelhinhas' }}: cada conquista traz uma para o pasto.{% else %}Cada conquista traz uma ovelhinha para o pasto. A primeira está a um passo.{% endif %}
+</p>
+  <div class="flock-field" role="img" aria-label="Rebanho com {{ flock }} ovelhinhas">
+    {% for n in range([flock, 24]|min) %}<img src="{{ url_for('static', filename='personagens/ovelha-passo-' ~ (1 + n % 2) ~ '.webp') }}" alt="" loading="lazy" style="--n:{{ n }}">{% endfor %}
+    {% if flock > 24 %}<span class="flock-more">+{{ flock - 24 }}</span>{% endif %}
+  </div>
+  <p class="muted flock-note">Sequência com dia de graça: pular um dia por semana não zera a sua sequência.</p>
+</section>
+
 <h2 style="margin:1.6rem 0 .8rem">Conquistas</h2>
-<div class="badges">{% for b in badges %}<article class="badge {{ 'have' if b.have }}"><span class="emoji" aria-hidden="true">{{ b.emoji }}</span><strong>{{ b.title }}</strong><small>{{ b.text }}</small>{% if not b.have %}<div class="bar"><i style="width:{{ (b.progress * 100 / b.need)|round|int }}%"></i></div>{% endif %}</article>{% endfor %}</div>
+{% for c in collections %}
+<section class="collection" aria-labelledby="col-{{ loop.index }}">
+  <h3 id="col-{{ loop.index }}">{{ c.name }} <small>{{ c.have }} de {{ c.badges|length }}</small></h3>
+  <div class="badges">{% for b in c.badges %}{% if b.secret and not b.have %}
+    <article class="badge secret"><span class="emoji" aria-hidden="true">❔</span><strong>Conquista escondida</strong><small>Continue usando o site para descobrir.</small></article>
+    {% else %}<article class="badge {{ 'have' if b.have }}"><span class="emoji" aria-hidden="true">{{ b.emoji }}</span><strong>{{ b.title }}</strong><small>{{ b.text }}</small>{% if not b.have %}<div class="bar"><i style="width:{{ (b.progress * 100 / b.need)|round|int }}%"></i></div>{% endif %}</article>{% endif %}{% endfor %}</div>
+</section>
+{% endfor %}
+
+<section class="card shelf" aria-labelledby="shelf-title">
+  <h2 id="shelf-title">Sua estante <small>{{ touched }} de 66 livros</small></h2>
+  <p class="muted">Acendem os livros em que você anotou, favoritou ou fez um dia de trilha.</p>
+  <ol class="shelf-books">{% for b in shelf %}<li class="{{ 'have' if b.have }}" title="{{ b.name }}"><span class="sr">{{ b.name }}{{ ': aberto' if b.have else ': ainda não' }}</span><span aria-hidden="true">{{ b.name[:3] }}</span></li>{% endfor %}</ol>
+</section>
 {% endblock %}

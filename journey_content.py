@@ -99,6 +99,25 @@ BADGES = (
     ("trilheiro", "Trilha concluída", "Chegou ao fim de uma trilha de estudo.", "⛰️", "trails_done", 1),
 )
 
+# Conquistas escondidas: só aparecem com nome depois de conquistadas.
+SECRET_BADGES = (
+    ("cem-dias", "Cem dias de Palavra", "Manteve a sequência por 100 dias.", "👑", "best_streak", 100),
+    ("jogador", "Mestre dos jogos", "Jogou 10 vezes nos jogos da Bíblia.", "🎲", "games", 10),
+    ("escritor", "Diário em dia", "Escreveu 7 entradas no diário.", "✍️", "diary", 7),
+    ("intercessor", "Intercessor", "Orou por pedidos de grupos 10 vezes.", "🙏", "group_prayers", 10),
+    ("explorador", "Explorador da Palavra", "Tocou em 20 livros da Bíblia.", "🧭", "books", 20),
+)
+
+# Coleções de conquistas, na ordem em que aparecem.
+COLLECTIONS = (
+    ("Sequência", ("primeiro-passo", "tres-dias", "uma-semana", "um-mes", "cem-dias")),
+    ("Palavra do dia", ("leitor-fiel", "quiz-perfeito", "quiz-10", "coracao-aberto")),
+    ("Memória", ("memoria-5", "memoria-20", "firme")),
+    ("Trilhas e estudo", ("no-plano", "trilheiro", "explorador")),
+    ("Escrita e oração", ("escritor", "intercessor")),
+    ("Jogos", ("jogador",)),
+)
+
 # Versículo do dia: passagens conhecidas e acolhedoras, para uma pessoa abrir a
 # Bíblia pela manhã. A data escolhe a posição, sem guardar nada.
 FAMOUS = (

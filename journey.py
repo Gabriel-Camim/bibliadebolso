@@ -20,7 +20,7 @@ import corpus
 import verse_quality
 from accounts import current_user, login_required
 from core import get_db, query_many, write_one
-from journey_content import BADGES, FAMOUS, LEVELS, MOOD_BY_SLUG, MOODS, PRAYERS, QUIZ_BOOKS
+from journey_content import BADGES, COLLECTIONS, SECRET_BADGES, FAMOUS, LEVELS, MOOD_BY_SLUG, MOODS, PRAYERS, QUIZ_BOOKS
 
 bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
@@ -177,24 +177,36 @@ def _maybe_complete_quests(user_id):
         forget_summary(user_id)
 
 
+def _week(day):
+    year, week, _ = day.isocalendar()
+    return year, week
+
+
 def _streaks(days):
-    """Sequência atual (ainda viva se a última atividade foi ontem) e a melhor de todas."""
+    """Sequência atual e a melhor de todas, com um dia de graça por semana.
+
+    Pular exatamente um dia não quebra a sequência, desde que aquela semana (segunda a domingo)
+    ainda não tenha usado o seu dia de graça. O dia pulado não soma pontos nem dias à contagem."""
     parsed = sorted({date.fromisoformat(d) for d in days})
     best = run = 0
+    used = set()
     previous = None
     for d in parsed:
-        run = run + 1 if previous and (d - previous).days == 1 else 1
+        gap = (d - previous).days if previous else 0
+        if previous and gap == 1:
+            run += 1
+        elif previous and gap == 2 and _week(previous + timedelta(days=1)) not in used:
+            used.add(_week(previous + timedelta(days=1)))
+            run += 1
+        else:
+            run, used = 1, set()
         best = max(best, run)
         previous = d
-    current = 0
-    cursor = today()
-    if cursor not in set(parsed):
-        cursor -= timedelta(days=1)
-    have = set(parsed)
-    while cursor in have:
-        current += 1
-        cursor -= timedelta(days=1)
-    return current, best
+    if previous is None:
+        return 0, 0
+    behind = (today() - previous).days
+    alive = behind <= 1 or (behind == 2 and _week(previous + timedelta(days=1)) not in used)
+    return (run if alive else 0), best
 
 
 def level_for(xp):
@@ -251,8 +263,42 @@ def summary():
 
 def badges(stats):
     return [{"slug": s, "title": t, "text": d, "emoji": e, "have": stats.get(key, 0) >= need,
-             "progress": min(stats.get(key, 0), need), "need": need}
-            for s, t, d, e, key, need in BADGES]
+             "progress": min(stats.get(key, 0), need), "need": need, "secret": s in SECRET_SLUGS}
+            for s, t, d, e, key, need in BADGES + SECRET_BADGES]
+
+
+SECRET_SLUGS = {row[0] for row in SECRET_BADGES}
+
+
+def collections(all_badges):
+    """Agrupa as conquistas por coleção. Conquistas escondidas só mostram o nome depois de conquistadas."""
+    by_slug = {b["slug"]: b for b in all_badges}
+    out = []
+    for name, slugs in COLLECTIONS:
+        items = [by_slug[s] for s in slugs if s in by_slug]
+        out.append({"name": name, "badges": items, "have": sum(b["have"] for b in items)})
+    return out
+
+
+def books_touched(user_id):
+    """Livros em que a pessoa anotou, favoritou ou estudou numa trilha (uma só visita ao banco para os dois primeiros)."""
+    import corpus
+    db = get_db()
+    note_rows, trail_rows, fav_rows = query_many(db, [
+        ("SELECT DISTINCT book FROM bible_notes WHERE user_id=?", (user_id,)),
+        ("SELECT DISTINCT reading_key FROM reading_plan_days WHERE user_id=?", (user_id,)),
+        ("SELECT verse_id FROM library_favorites WHERE user_id=? LIMIT 400", (user_id,))])
+    found = {r[0] for r in note_rows.fetchall()}
+    found |= {r[0].split("-")[0] for r in trail_rows.fetchall()}
+    ids = [r[0] for r in fav_rows.fetchall()]
+    if ids:
+        from contextlib import closing
+        with closing(corpus._connect()) as cdb:
+            for i in range(0, len(ids), 200):
+                chunk = ids[i:i + 200]
+                found |= {r[0] for r in cdb.execute(
+                    "SELECT DISTINCT book_code FROM verses WHERE id IN (%s)" % ",".join("?" * len(chunk)), chunk)}
+    return {code for code in found if code in CANON}
 
 
 def heatmap(days, weeks=14):
@@ -547,6 +593,16 @@ def memo_game_end():
 @bp.get("/jornada")
 @login_required
 def journey_page():
+    import corpus
     data = summary()
-    return render_template("jornada.html", data=data, badges=badges(data["stats"]),
-                           grid=heatmap(data["days"]), today=today())
+    user = current_user()
+    touched = books_touched(user["id"])
+    diary_rows, = query_many(get_db(), [("SELECT count(*) FROM diary_entries WHERE user_id=?", (user["id"],))])
+    stats = dict(data["stats"], books=len(touched), diary=diary_rows.fetchone()[0],
+                 games=sum(r[1] == "game" for r in data["events"]),
+                 group_prayers=sum(r[1] == "oracao_grupo" for r in data["events"]))
+    all_badges = badges(stats)
+    flock = sum(b["have"] for b in all_badges)
+    shelf = [{"code": c, "name": corpus.BOOKS[c], "have": c in touched} for c in CANON]
+    return render_template("jornada.html", data=data, badges=all_badges, collections=collections(all_badges), flock=flock,
+                           shelf=shelf, touched=len(touched), grid=heatmap(data["days"]), today=today())
