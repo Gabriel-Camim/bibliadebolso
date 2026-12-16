@@ -8,7 +8,8 @@
   </div>
   <section id="bible-index-books" aria-labelledby="index-books-tab">
     {% include 'bible_jump.html' %}
-    <nav class="bible-tree" aria-label="Livros, capítulos e versículos" data-number-url="{{ number_url }}">
+    <p class="tree-empty" data-tree-empty role="status" hidden>Nenhum livro com esse nome. Aperte Enter para buscar a palavra em toda a Bíblia.</p>
+    <nav class="bible-tree" data-aliases="{{ book_aliases_json() }}" aria-label="Livros, capítulos e versículos" data-number-url="{{ number_url }}">
         {% for code,name in books.items() if by_book[code] %}
           {% if code in ['GEN','MAT'] %}<h2 class="tree-division">{{ 'Antigo Testamento' if code=='GEN' else 'Novo Testamento' }}</h2>{% endif %}
           <details class="tree-book" data-tree-book="{{ code }}" data-book-name="{{ name }}" data-chapters="{{ by_book[code]|join(',') }}" data-chapter-url="{{ url_for('bible.chapter', book_code=code, chapter=999) }}"{% if code == book_code %} open{% endif %}>

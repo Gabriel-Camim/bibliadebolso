@@ -854,4 +854,6 @@ html.focus-reading .volume-legend {opacity:.7}
 @media (prefers-reduced-motion:reduce) {html.focus-reading .scripture-toolbar {transition:none}}
 html.focus-reading .scripture {display:block}
 html.focus-reading .bible-reading {max-width:1180px;margin-inline:auto}
+.tree-empty {margin:.4rem 0 .8rem;font-size:.85rem;color:var(--muted)}
+.tree-book[hidden],.tree-division[hidden] {display:none}
 
