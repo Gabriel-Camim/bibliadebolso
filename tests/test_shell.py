@@ -85,3 +85,21 @@ class ShellAndHome(TestCase):
         html = self.client.get("/").get_data(as_text=True)
         self.assertIn('data-narration="https://audio.exemplo.invalid"', html)
         self.assertRegex(html, r'id="verse-text" data-book="[A-Z0-9]+" data-chapter="\d+" data-start="\d+"')
+
+    def test_cookie_window_is_fixed_has_no_close_button_and_offers_customizing(self):
+        html = self.client.get("/").get_data(as_text=True)
+        box = html[html.index('id="cookie-box"'):html.index("</aside>", html.index('id="cookie-box"'))]
+        self.assertIn('role="dialog"', box)
+        for label in ("Só essenciais", "Aceitar preferências", "Personalizar", "Salvar escolha"):
+            self.assertIn(label, box)
+        self.assertNotIn("Fechar", box)
+        self.assertNotIn("close", box.lower().replace("cookie-custom", ""))
+        css = (STATIC / "shell.css").read_text(encoding="utf-8")
+        self.assertIn(".cookie-box:not([hidden]) {position:fixed", css)
+
+    def test_cookie_window_disappears_once_a_choice_is_made(self):
+        with self.client.session_transaction() as session:
+            session["_csrf"] = "t"
+        self.client.post("/cookies", data={"choice": "essential", "csrf_token": "t"})
+        html = self.client.get("/").get_data(as_text=True)
+        self.assertRegex(html, r'id="cookie-box"[^>]*hidden')

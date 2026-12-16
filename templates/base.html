@@ -84,11 +84,19 @@
     <nav aria-label="Rodapé"><a href="{{ url_for('donations.about') }}">Sobre nós</a><a href="{{ url_for('donations.donate') }}">Ajude-nos</a><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="{{ url_for('shop.policy') }}">Trocas e garantia</a><button type="button" data-cookies-open>Cookies</button></nav>
   </footer>
   {# O aviso permanece no fluxo da página e não bloqueia a leitura do versículo. #}
-  <aside class="cookie-box" id="cookie-box" aria-label="Preferências de cookies" {% if session.get('cookie_choice') %}hidden{% endif %}>
-    <div><strong>Preferências de cookies</strong><p>Usamos cookies essenciais. Você também pode permitir que este navegador lembre suas preferências de fonte, tamanho e tema. <a href="/privacidade">Privacidade</a></p></div>
+  <aside class="cookie-box" id="cookie-box" role="dialog" aria-modal="false" aria-labelledby="cookie-title" {% if session.get('cookie_choice') %}hidden{% endif %}>
+    <div class="cookie-text"><strong id="cookie-title">Preferências de cookies</strong>
+      <p>Usamos cookies essenciais. Você também pode permitir que este navegador lembre suas preferências de fonte, tamanho e tema, os sons e onde você parou. <a href="/privacidade">Privacidade</a></p>
+      <div class="cookie-custom" id="cookie-custom" hidden>
+        <p><b>Essenciais</b>: sessão, segurança dos formulários e carrinho. Ficam sempre ativos.</p>
+        <label class="check"><input type="checkbox" id="cookie-remember" checked> <span><b>Lembrar minhas preferências</b>: fonte, tamanho, tema, sons e a última leitura, só neste navegador.</span></label>
+      </div>
+    </div>
     <form method="post" action="/cookies"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="back" value="{{ request.path }}">
       <button class="button secondary" name="choice" value="essential">Só essenciais</button>
       <button class="button secondary" name="choice" value="preferences">Aceitar preferências</button>
+      <button class="button secondary" type="button" data-cookie-custom aria-expanded="false" aria-controls="cookie-custom" hidden>Personalizar</button>
+      <button class="button primary" name="choice" value="preferences" data-cookie-save hidden>Salvar escolha</button>
     </form>
   </aside>
   {% if cart_count or request.path.startswith('/loja') %}{% if not request.path.startswith(('/loja/carrinho', '/loja/finalizar', '/ademir')) %}

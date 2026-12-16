@@ -139,6 +139,20 @@ document.querySelector("[data-cookies-open]").addEventListener("click", () => {
   cookieBox.hidden = false;
   cookieBox.querySelector("button").focus();
 });
+// Personalizar: abre o detalhamento e troca os dois botões rápidos por "Salvar escolha".
+{
+  const custom = cookieBox.querySelector("[data-cookie-custom]"), save = cookieBox.querySelector("[data-cookie-save]");
+  const panel = cookieBox.querySelector("#cookie-custom"), remember = cookieBox.querySelector("#cookie-remember");
+  if (custom) {
+    custom.hidden = false;
+    custom.addEventListener("click", () => {
+      const open = panel.hidden;
+      panel.hidden = !open; save.hidden = !open; custom.setAttribute("aria-expanded", String(open));
+      if (open) remember.focus();
+    });
+    remember.addEventListener("change", () => { save.value = remember.checked ? "preferences" : "essential"; });
+  }
+}
 cookieBox.querySelector("form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
