@@ -172,9 +172,14 @@ class ShopTest(TestCase):
         self.assertIn('name="qty_biblia-nfc" value="6"', cart)
         self.assertIn("cart-fab", self.guest.get("/loja").get_data(as_text=True))       # botão fixo do carrinho
         self.assertNotIn("cart-fab", cart)                                              # e some na própria página do carrinho
+        home = self.guest.get("/").get_data(as_text=True)
+        self.assertIn('class="theme-toggle cart-launch"', home)                        # fora da loja, a sacola fica no cabeçalho
+        self.assertIn('<span class="cart-badge">6</span>', home)
+        self.assertNotIn("cart-fab", home)                                              # sem botão flutuante por cima do versículo
         removed = self.post(self.guest, "/loja/carrinho/atualizar", remove="biblia-nfc")
         self.assertIn(removed.status_code, (302, 303))
         self.assertNotIn('name="qty_biblia-nfc"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+        self.assertNotIn("cart-launch", self.guest.get("/").get_data(as_text=True))     # carrinho vazio: nada no cabeçalho
 
     def test_admin_menu_has_a_shop_tab_and_keeps_the_menu_everywhere(self):
         for path in ("/ademir/cupons", "/ademir/afiliados", "/ademir/loja/configuracao", "/ademir/loja/avaliacoes"):

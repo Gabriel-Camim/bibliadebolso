@@ -15,6 +15,7 @@
     <div class="scripture-titles"><h1>Bíblia Sagrada</h1></div>
     <div class="scripture-tools">
       {% if narration %}<button class="narrate-open" type="button" data-narrate-toggle hidden>{{ icon('headphones',16) }} Ouvir</button>{% endif %}
+      <button class="focus-open" type="button" data-focus-toggle aria-pressed="false" title="Modo foco: só o texto, letra maior (Esc sai)" hidden>{{ icon('expand',16) }} <span data-focus-label>Foco</span></button>
       <a class="index-open" data-open-bible-index href="#indice-biblico" aria-controls="indice-biblico">{{ icon('menu',16) }} Índice</a>
       <details class="scripture-appearance"><summary aria-label="Ajustar leitura" title="Ajustar leitura"><span class="type-icon">Aa</span></summary>
         <div class="scripture-popup">
