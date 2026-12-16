@@ -358,7 +358,7 @@ def create_app(config=None):
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
-        if request.headers.get("X-Forwarded-Proto") == "https" or request.is_secure:
+        if app.config["SESSION_COOKIE_SECURE"] or request.is_secure:
             response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains
         return response
 

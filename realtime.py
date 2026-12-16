@@ -135,6 +135,17 @@ def _mint(session):
         json={"expires_after": {"anchor": "created_at", "seconds": 120}, "session": session}, timeout=(5, 20))
 
 
+def _close_open_sessions(db, user_id, now):
+    """Sessões esquecidas ou abertas em paralelo contavam só o teto, sem somar a duração de cada uma."""
+    cap = int(telemetry.conf("realtime_max_session_min")) * 60 + 60
+    rows = db.execute("SELECT id, ts, model FROM ai_usage WHERE user_id=? AND kind='realtime' AND status='open'", (user_id,)).fetchall()
+    with db:
+        for row in rows:
+            seconds = max(0, min(cap, now - row["ts"]))
+            db.execute("UPDATE ai_usage SET seconds=?, cost_usd=?, status='ok', latency_ms=? WHERE id=?",
+                       (seconds, telemetry.minutes_cost(row["model"], seconds), int(seconds * 1000), row["id"]))
+
+
 @bp.post("/api/realtime/sessao")
 @login_required
 def start():
@@ -150,6 +161,7 @@ def start():
         with db:
             db.execute("INSERT OR REPLACE INTO study_consents(user_id,version) VALUES(?,?)", (g.user["id"], study.CONSENT_VERSION))
     now = int(time.time())
+    _close_open_sessions(db, g.user["id"], now)       # uma conversa por vez: a anterior fecha pelo tempo real que durou
     verse = corpus.verse_by_id(int(payload.get("verse_id") or 0)) if payload.get("verse_id") else None
     allowance, paid = allowance_seconds(db, g.user)
     left = allowance - seconds_used(db, g.user["id"], now)

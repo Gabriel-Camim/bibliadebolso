@@ -31,10 +31,11 @@ class AuditFixesTest(TestCase):
         return client
 
     def test_security_headers(self):
-        response = self.visitor.get("/", headers={"X-Forwarded-Proto": "https"})
+        self.assertNotIn("Strict-Transport-Security", self.visitor.get("/").headers)        # local, sem https
+        self.app.config["SESSION_COOKIE_SECURE"] = True                                      # como na produção
+        response = self.visitor.get("/")
         self.assertIn("microphone=(self)", response.headers["Permissions-Policy"])
         self.assertIn("max-age=", response.headers["Strict-Transport-Security"])
-        self.assertNotIn("Strict-Transport-Security", self.visitor.get("/").headers)
 
     def test_sitemap_has_no_page_that_redirects_to_login(self):
         self.assertNotIn("/afiliados", self.visitor.get("/sitemap.xml").get_data(as_text=True))
@@ -91,3 +92,19 @@ class AuditFixesTest(TestCase):
             self.assertEqual(helpme.risk_kind(text), "abuse", text)
         for text in ("vou morrer de rir", "estou morrendo de saudade", "ansioso com a prova"):
             self.assertIsNone(helpme.risk_kind(text), text)
+
+    def test_parallel_voice_sessions_are_closed_with_their_real_duration(self):
+        import time
+        import realtime
+        now = int(time.time())
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                for started in (now - 300, now - 100000):
+                    db.execute("INSERT INTO ai_usage(ts,day,user_id,kind,model,status,is_paid,voice) VALUES(?,?,?,?,?,?,?,1)",
+                               (started, "2026-12-15", 1, "realtime", "gpt-realtime", "open", 0))
+            realtime._close_open_sessions(db, 1, now)
+            rows = db.execute("SELECT seconds,status FROM ai_usage WHERE kind='realtime' ORDER BY ts").fetchall()
+        self.assertEqual([r["status"] for r in rows], ["ok", "ok"])
+        self.assertEqual(rows[1]["seconds"], 300)                      # a recente conta o tempo real
+        self.assertLessEqual(rows[0]["seconds"], 11 * 60)              # a esquecida conta no máximo o teto
