@@ -406,6 +406,7 @@ def complete_social_login(provider, subject_key, email, display_name, accepted_p
     # associar o navegador ao cadastro; o formulário seguinte recebe novo CSRF.
     _renew_session()
     session["user_id"] = user_id
+    session.permanent = True              # a sequência diária não pode acabar quando o navegador fecha
     if user and not (user["phone_e164"] or phone):
         return redirect(url_for("accounts.phone", next=destination))
     if user and user["disabled"]:

@@ -195,7 +195,7 @@ def customers_csv():
         def cell(v):
             t = str(v or "")
             return "'" + t if t[:1] in "=+-@\t\r" else t
-        writer.writerow([cell(r["email"]), cell(r["name"]), cell(r["company"]), r["phone"] or "", r["uf"], r["segment"], r["orders"],
+        writer.writerow([cell(r["email"]), cell(r["name"]), cell(r["company"]), cell(r["phone"]), cell(r["uf"]), cell(r["segment"]), r["orders"],
                          f"{r['spent'] / 100:.2f}", datetime.fromtimestamp(r["last_order"], BRT).strftime("%Y-%m-%d"), cell(r["tags"])])
     return Response("﻿" + out.getvalue(), mimetype="text/csv", headers={"Content-Disposition": "attachment; filename=clientes-loja.csv"})
 

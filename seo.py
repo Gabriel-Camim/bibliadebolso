@@ -1,9 +1,9 @@
 """robots.txt, sitemap.xml, service worker e página offline."""
-from flask import Blueprint, Response, current_app, render_template, url_for
+from flask import g, Blueprint, Response, current_app, render_template, url_for
 
 bp = Blueprint("seo", __name__)
 PUBLIC_PAGES = ("reader", "bible.index", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
-                "affiliates.dashboard", "donations.about", "donations.donate")
+                "donations.about", "donations.donate")
 
 
 def _origin():
@@ -45,4 +45,5 @@ def service_worker():
 
 @bp.get("/offline")
 def offline():
+    g.user = None            # o service worker guarda esta página para todos: nada da conta de quem a instalou
     return render_template("offline.html")

@@ -208,7 +208,7 @@
 :root[data-theme="night"] .study-allowance{color:#c8c7b8}
 :root[data-theme="night"] .study-allowance strong{color:#dbd2bc}
 :root[data-theme="night"] .study-subscribe{border:1px solid #5b4c2c;background:#292314;color:#e1ceb1}
-:root[data-theme="night"] .chat-consent{color:#bfbab0}
+:root[data-theme="night"] .chat-consent{color:#cfcabd;background:#262010;border-color:#403823}
 :root[data-theme="night"] .compose-box{border:1px solid #403d2b;background:#1d190e}
 :root[data-theme="night"] .compose-box textarea{color:#d3d3c9}
 :root[data-theme="night"] .compose-box textarea::placeholder{color:#adaea1}

@@ -158,7 +158,10 @@ def progress(slug, day):
         write_one("""INSERT INTO reading_plan_days(user_id, plan_slug, reading_key) VALUES(?,?,?)
                      ON CONFLICT(user_id, plan_slug, reading_key) DO NOTHING""", key)
         import journey
-        journey.award("plan_day", f"{slug}:{plan.readings[day - 1].key}")
+        ref = f"{slug}:{plan.readings[day - 1].key}"
+        if not get_db().execute("SELECT 1 FROM journey_events WHERE user_id=? AND kind='plan_day' AND ref=?",
+                                (g.user["id"], ref)).fetchone():       # desmarcar e marcar de novo em outro dia não paga de novo
+            journey.award("plan_day", ref)
         done = {r[0] for r in get_db().execute(
             "SELECT reading_key FROM reading_plan_days WHERE user_id=? AND plan_slug=?", (g.user["id"], slug))}
         already = get_db().execute("SELECT 1 FROM journey_events WHERE user_id=? AND kind='trail_done' AND ref=?",

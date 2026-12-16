@@ -183,7 +183,7 @@ def create_app(config=None):
         TURSO_AUTH_TOKEN=os.getenv("TURSO_AUTH_TOKEN", ""),
         PUBLIC_BASE_URL=public_url, RENDER_SERVICE_ORIGIN=assigned, SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SECURE=urlsplit(public_url).scheme == "https",
-        SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=1024*1024,
+        SESSION_COOKIE_SAMESITE="Lax", PERMANENT_SESSION_LIFETIME=60*60*24*30, SESSION_REFRESH_EACH_REQUEST=False, MAX_CONTENT_LENGTH=1024*1024,
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
     )
@@ -357,6 +357,9 @@ def create_app(config=None):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "same-origin"
         response.headers["X-Frame-Options"] = "DENY"
+        response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
+        if request.headers.get("X-Forwarded-Proto") == "https" or request.is_secure:
+            response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains
         return response
 
     @app.errorhandler(HTTPException)

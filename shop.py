@@ -1334,7 +1334,7 @@ def remind_abandoned(hours=1):
 def scheduled_tasks():
     """Chamada por um agendador (cron) com ?token=. Envia e-mails e lembretes."""
     expected = os.environ.get("CRON_TOKEN", "")
-    if not expected or not secrets.compare_digest(request.args.get("token", ""), expected):
+    if not expected or not secrets.compare_digest(request.args.get("token", "").encode(), expected.encode()):
         abort(404)
     return jsonify(emails=flush_emails(), reminders=remind_abandoned())
 
@@ -1617,6 +1617,9 @@ def admin_nfc_csv():
 @bp.get("/ademir/loja/pedidos.csv")
 @admin_required
 def admin_orders_csv():
+    def safe(v):                                           # =, +, -, @ no começo viram fórmula na planilha
+        t = str(v if v is not None else "")
+        return "'" + t if t[:1] in "=+-@\t\r" else t
     buf = io.StringIO()
     writer = csv.writer(buf)
     writer.writerow(["numero", "data", "status", "nome", "email", "telefone", "cep", "endereco", "cidade", "uf",
@@ -1624,9 +1627,9 @@ def admin_orders_csv():
     for o in get_db().execute("SELECT * FROM shop_orders ORDER BY number DESC"):
         items = "; ".join(f"{i['qty']}x {i['name']}" for i in json.loads(o["items"]))
         when = datetime.fromtimestamp(o["created"], BRASILIA).strftime("%Y-%m-%d %H:%M")
-        writer.writerow([o["number"], when, o["status"], o["name"], o["email"], o["phone"], o["cep"],
-                         f"{o['street']}, {o['street_no']} {o['complement']} - {o['district']}", o["city"], o["uf"],
-                         items, o["total"] / 100, o["tracking"]])
+        writer.writerow([o["number"], when, o["status"], safe(o["name"]), safe(o["email"]), safe(o["phone"]), o["cep"],
+                         safe(f"{o['street']}, {o['street_no']} {o['complement']} - {o['district']}"), safe(o["city"]), safe(o["uf"]),
+                         safe(items), o["total"] / 100, safe(o["tracking"])])
     return Response(buf.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": "attachment; filename=pedidos.csv"})
 
@@ -1745,7 +1748,7 @@ def me_connect():
 def me_return():
     import melhor_envio
     expected = session.pop("me_state", "")
-    if not expected or not hmac.compare_digest(expected, request.args.get("state", "")):
+    if not expected or not hmac.compare_digest(expected.encode(), request.args.get("state", "").encode()):
         flash("A resposta do Melhor Envio não bate com o pedido feito. Tente conectar de novo.")
     elif request.args.get("error") or not request.args.get("code"):
         flash("A conexão com o Melhor Envio foi cancelada ou recusada.")

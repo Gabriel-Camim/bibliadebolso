@@ -172,9 +172,13 @@ def _process_image(raw):
     try:
         Image.MAX_IMAGE_PIXELS = 40_000_000
         picture = Image.open(io.BytesIO(raw))
+        if picture.width * picture.height > 16_000_000:       # lê só o cabeçalho; decodificar 80 Mpx custa ~500 MB de memória
+            raise ValueError("Essa imagem é grande demais. Use uma foto de até 16 megapixels.")
         picture.load()
         picture = ImageOps.exif_transpose(picture)
         picture = ImageOps.fit(picture.convert("RGB"), (AVATAR_SIDE, AVATAR_SIDE), Image.LANCZOS)
+    except ValueError:
+        raise
     except Exception:
         raise ValueError("Não consegui abrir essa imagem. Tente outra foto.")
     out = io.BytesIO()

@@ -184,6 +184,15 @@ CRISIS_TERMS = (
     "tirar a minha vida", "nao quero mais viver", "nao aguento mais viver", "suicid", "me suicidar", "sumir do mundo",
     "melhor sem mim", "me machucar", "me cortar", "automutil", "me enforcar", "tomar todos os remedios", "pensando em morrer",
     "pensamentos de morte", "desistir de viver", "nao quero estar aqui",
+    "vontade de morrer", "vontade de me matar", "vontade de sumir", "vontade de desaparecer", "propria vida", "cansei de viver",
+    "cansada de viver", "nao quero mais existir", "queria nao existir", "queria nao ter nascido", "queria morrer", "quero sumir",
+    "acabar com tudo", "me jogar d", "me jogar na frente", "me atirar", "me esfaquear", "dar fim a minha vida", "dar um fim na minha vida",
+    "nao vejo saida", "ninguem sentiria minha falta", "nao tenho motivo para viver", "nao tenho mais motivos para viver",
 )
+# "vou morrer de rir" não é crise: essas expressões saem do texto antes da checagem.
+IDIOMS = ("morrer de rir", "morrendo de rir", "morrer de vergonha", "morrer de fome", "morrer de sono", "morrer de saudade",
+          "morrendo de saudade", "morrendo de fome", "morrendo de sono", "morrendo de vergonha", "morrer de medo de perder", "morrer de calor",
+          "morrer de frio", "morrendo de calor", "morrendo de frio")
 ABUSE_TERMS = ("abuso", "abusad", "estupr", "violencia domestic", "me bate", "me bateu", "apanh", "agredid", "ameaca de morte",
-               "me ameaca", "medo dele me matar")
+               "me ameaca", "medo dele me matar", "me espanca", "me agride", "me agrediu", "me machuca", "me machucou", "me bateram",
+               "me esmurra", "me soca", "me maltrata", "me xinga e", "tenho medo dele", "tenho medo dela", "medo de voltar para casa")

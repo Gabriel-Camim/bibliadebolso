@@ -83,7 +83,7 @@ def _cents(text):
         text = text.replace(".", "").replace(",", ".")
     try:
         value = round(float(text) * 100)
-    except ValueError:
+    except (ValueError, OverflowError):
         return None
     return value if value > 0 else None
 

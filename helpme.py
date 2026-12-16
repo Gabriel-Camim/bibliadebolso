@@ -48,6 +48,8 @@ def init_helpme(db):
 
 def risk_kind(sentence):
     folded = corpus._fold(sentence)
+    for idiom in content.IDIOMS:
+        folded = folded.replace(idiom, " ")
     if any(term in folded for term in content.CRISIS_TERMS):
         return "crisis"
     if any(term in folded for term in content.ABUSE_TERMS):

@@ -8,7 +8,7 @@ import re
 import secrets
 import time
 
-from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
 
 from accounts import current_user, login_required
 from core import get_db, write_one
@@ -100,9 +100,29 @@ def _first_name(name):
     return (name or "").split(" ")[0] or "Alguém"
 
 
+MISSES_PER_HOUR = 15
+
+
+def _too_many_misses(user_id, add=False):
+    """Adivinhar o convite de um grupo de oração é a única forma de entrar sem ser chamado; limita as tentativas."""
+    now = time.time()
+    misses = current_app.extensions.setdefault("prayer_misses", {})      # user_id -> instantes dos códigos errados
+    recent = [t for t in misses.get(user_id, []) if now - t < 3600]
+    if add:
+        recent.append(now)
+    misses[user_id] = recent
+    if len(misses) > 5000:
+        for key in [k for k, v in misses.items() if not v or now - v[-1] > 3600]:
+            misses.pop(key, None)
+    return len(recent) >= MISSES_PER_HOUR
+
+
 def _group_for(code, user, *, member_required=True):
+    if _too_many_misses(user["id"]):
+        abort(429, description="Muitas tentativas com códigos que não existem. Tente de novo mais tarde.")
     group = get_db().execute("SELECT * FROM prayer_groups WHERE code=?", (code.lower(),)).fetchone()
     if group is None:
+        _too_many_misses(user["id"], add=True)
         abort(404)
     member = get_db().execute("SELECT 1 FROM prayer_members WHERE group_id=? AND user_id=?",
                               (group["id"], user["id"])).fetchone()
@@ -153,11 +173,15 @@ def group_new():
     if get_db().execute("SELECT COUNT(*) FROM prayer_members WHERE user_id=?", (user["id"],)).fetchone()[0] >= GROUPS_PER_PERSON:
         flash(f"Você já participa de {GROUPS_PER_PERSON} grupos. Saia de um para criar outro.")
         return redirect(url_for("prayer.groups"), code=303)
-    code = secrets.token_hex(4)
+    code = secrets.token_hex(8)
     write_one("INSERT INTO prayer_groups(code,name,owner_id,created_at) VALUES(?,?,?,?)", (code, name, user["id"], int(time.time())))
     group, _ = _group_for(code, user, member_required=False)
     _join(group, user)
     return redirect(url_for("prayer.group", code=code), code=303)
+
+
+def get_current_id():
+    return current_user()["id"]
 
 
 @bp.post("/oracao/grupos/entrar")
@@ -165,7 +189,10 @@ def group_new():
 def group_join_code():
     code = re.sub(r"[^a-f0-9]", "", (request.form.get("code", "").strip().lower().rsplit("/", 1)[-1]))
     row = get_db().execute("SELECT 1 FROM prayer_groups WHERE code=?", (code,)).fetchone() if code else None
+    if _too_many_misses(get_current_id()):
+        abort(429, description="Muitas tentativas com códigos que não existem. Tente de novo mais tarde.")
     if row is None:
+        _too_many_misses(get_current_id(), add=True)
         flash("Não achei esse grupo. Confira o código do convite.")
         return redirect(url_for("prayer.groups"), code=303)
     return redirect(url_for("prayer.group", code=code), code=303)

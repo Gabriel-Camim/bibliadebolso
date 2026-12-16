@@ -249,7 +249,7 @@ code {background:var(--surface-3);padding:.1em .4em;border-radius:.3rem;font-siz
   html {scroll-behavior:auto}
   .ai-attention {--light-lap:24s}
   .ai-attention::before,.ai-attention::after {opacity:.8}
-  *,*::before,*::after {transition-duration:.01ms!important}
+  *,*::before,*::after {transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 @media print {
   .masthead,.tabbar,.cookie-box,.site-foot,.toast-stack {display:none}

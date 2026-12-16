@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ p.name }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ p.tagline }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
-<meta name="description" content="{{ p.tagline }}">
 <script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.tagline,
  "offers":{"@type":"Offer","priceCurrency":"BRL","price":'%.2f'|format(p.price_cents/100),"availability":"https://schema.org/InStock" if p.stock>0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endblock %}
 {% block content %}

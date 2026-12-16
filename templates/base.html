@@ -104,7 +104,7 @@
         </button>
         <details class="mobile-nav"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary><nav aria-label="Menu do site">{{ nav_items() }}<a href="{{ url_for('bible_search.index') }}">Buscar</a><a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>Índice da Bíblia</a><a href="{{ url_for('prayer.room') }}">Orar</a><button type="button" class="mobile-tour mobile-sound" data-sound-open data-src="{{ url_for('static', filename='sound.js') }}" aria-haspopup="dialog" hidden>Sons e música</button><button type="button" class="mobile-tour" data-replay-tutorial aria-controls="welcome-tour" aria-haspopup="dialog" hidden>{{ 'Rever tutorial' if tutorial_seen else 'Tutorial' }}</button>{% if g.user %}<form method="post" action="{{ url_for('accounts.logout') }}" class="mobile-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sair da conta</button></form>{% endif %}</nav></details>
         {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
-        <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else '/entrar' }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
+        <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else url_for('accounts.login', next=request.full_path.rstrip('?') if request.method == 'GET' and request.endpoint not in ('accounts.login','accounts.signup') else None) }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
       </div>
     </div>
   </header>
