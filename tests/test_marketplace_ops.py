@@ -96,12 +96,20 @@ class OpsTest(TestCase):
                   free_prompts="3", context_pairs="6", context_chars="9000")
         with self.app.app_context():
             self.assertEqual(telemetry.settings(fresh=True)["model"], "gpt-4.1-mini")
-        self.post(self.owner, "/ademir/ia", section="money", usd_brl="6,10", budget_brl_month="100", **{"price|gpt-4.1-mini|in": "0,5"})
+        self.post(self.owner, "/ademir/ia", section="money", usd_brl="6,10", budget_brl_month="100",
+                  **{"price|gpt-4.1-mini|in": "0,5", "price|eleven_v4|per_1k_chars": "0,08"})
         with self.app.app_context():
             cfg = telemetry.settings(fresh=True)
+            stored = json.loads(get_db().execute("SELECT value FROM ai_settings WHERE key='prices'").fetchone()[0])
         self.assertEqual(cfg["usd_brl"], 6.1)
+        self.assertEqual(cfg["usd_brl_source"], "manual")       # PTAX desligada: o formulário não marcou a opção
         self.assertEqual(cfg["prices"]["gpt-4.1-mini"]["in"], 0.5)
         self.assertEqual(cfg["prices"]["gpt-4.1-mini"]["out"], 1.6)
+        self.assertEqual(stored, {"gpt-4.1-mini": {"in": 0.5}})  # só o que mudou fica salvo; o resto segue o código
+        html = self.owner.get("/ademir/ia").get_data(as_text=True)
+        self.assertIn("valor salvo no painel", html)
+        self.assertIn("conferido em 16/12/2026", html)
+        self.assertIn("sai do ar em 14/01/2027", html)
 
     def test_uf_from_phone(self):
         self.assertEqual(telemetry.uf_from_phone("+5521987654321"), "RJ")

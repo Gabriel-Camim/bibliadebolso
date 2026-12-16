@@ -203,7 +203,7 @@ def ai_panel():
                 pass
     cache_rows = db.execute("SELECT count(*), coalesce(sum(length(value)),0) FROM study_cache WHERE expires>?", (now,)).fetchone()
     return render_template(
-        "admin_ai.html", cfg=cfg, models=MODELS, window=window, chat=chat, n=n, periods=PERIODS, ai=metrics.ai_summary(db, n),
+        "admin_ai.html", cfg=cfg, models=MODELS, price_notes=telemetry.PRICE_NOTES, prices_checked=telemetry.PRICES_CHECKED, window=window, chat=chat, n=n, periods=PERIODS, ai=metrics.ai_summary(db, n),
         subs=metrics.subscriptions(db), people=people, free_limit=free_limit, month=month, attribution=attribution, by_model=by_model,
         footprint=_db_footprint(db), dims=_corpus_dimensions(), tts=dict(calls=tts[0] or 0, hits=tts[1] or 0, chars=tts[2] or 0, bytes=tts_bytes, files=tts_files),
         convo_cache=dict(rows=cache_rows[0], bytes=cache_rows[1]), prompt_fill=(avg_in / window["context"]) if window["context"] else 0,
@@ -342,6 +342,7 @@ def ai_save():
             if not 1 <= rate <= 50 or budget < 0:
                 raise ValueError("Cotação ou teto fora do intervalo.")
             telemetry.save_setting(db, "usd_brl", rate)
+            telemetry.save_setting(db, "usd_brl_auto", int(form.get("usd_brl_auto") == "1"))
             telemetry.save_setting(db, "budget_brl_month", budget)
             prices = {}
             for key, value in form.items():
@@ -352,7 +353,9 @@ def ai_save():
                     number = float(value.replace(",", "."))
                     if not 0 <= number <= 1000:
                         raise ValueError("Preço fora do intervalo.")
-                    prices.setdefault(model, {})[field] = number
+                    # Só grava o que difere do código: assim, quando o código atualiza um preço, ele vale aqui também.
+                    if abs(number - telemetry.DEFAULT_PRICES.get(model, {}).get(field, -1)) > 1e-9:
+                        prices.setdefault(model, {})[field] = number
             telemetry.save_setting(db, "prices", prices)
         else:
             raise ValueError("Seção desconhecida.")

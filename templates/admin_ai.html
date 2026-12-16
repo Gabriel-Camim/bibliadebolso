@@ -140,14 +140,17 @@
     <article class="card"><h2>Preços e teto de gasto</h2>
       <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="section" value="money">
         <div class="formgrid">
-          <label>Cotação (R$ por US$)<input name="usd_brl" inputmode="decimal" value="{{ cfg.usd_brl }}"></label>
+          <label>Cotação manual (R$ por US$)<input name="usd_brl" inputmode="decimal" value="{{ cfg.usd_brl_manual }}"></label>
+          <label>Cotação do dia<select name="usd_brl_auto"><option value="1"{% if cfg.usd_brl_auto %} selected{% endif %}>PTAX do Banco Central</option><option value="0"{% if not cfg.usd_brl_auto %} selected{% endif %}>Só a manual</option></select></label>
           <label>Teto mensal de IA (R$, 0 = sem teto)<input name="budget_brl_month" inputmode="decimal" value="{{ cfg.budget_brl_month }}"></label>
         </div>
-        <div class="scroll"><table><thead><tr><th>Modelo</th><th class="n">Entrada</th><th class="n">Entrada em cache</th><th class="n">Saída</th><th class="n">Por minuto</th><th class="n">Por mil caracteres</th></tr></thead><tbody>
+        <p class="note">Cotação em uso: <strong>R$ {{ '%.4f'|format(cfg.usd_brl) }}</strong>{% if cfg.usd_brl_source == 'ptax' %}, PTAX de venda do Banco Central de {{ cfg.usd_brl_date[8:10] }}/{{ cfg.usd_brl_date[5:7] }}/{{ cfg.usd_brl_date[:4] }}{% elif cfg.usd_brl_auto %}, valor manual (a PTAX ainda não chegou ou está velha){% else %}, valor manual{% endif %}.</p>
+        <div class="scroll"><table><thead><tr><th>Modelo</th><th class="n">Entrada</th><th class="n">Entrada em cache</th><th class="n">Saída</th><th class="n">Por minuto</th><th class="n">Por mil caracteres</th><th>Origem</th></tr></thead><tbody>
           {% for m, p in cfg.prices.items() %}<tr><td>{{ m }}</td>
-            {% for f in ['in','cached','out','per_minute','per_1k_chars'] %}<td class="n">{% if f in p %}<input style="width:5.2rem" name="price|{{ m }}|{{ f }}" inputmode="decimal" value="{{ p[f] }}" aria-label="{{ m }} {{ f }}">{% endif %}</td>{% endfor %}</tr>{% endfor %}
+            {% for f in ['in','cached','out','per_minute','per_1k_chars'] %}<td class="n">{% if f in p %}<input style="width:5.2rem" name="price|{{ m }}|{{ f }}" inputmode="decimal" value="{{ p[f] }}" aria-label="{{ m }} {{ f }}">{% endif %}</td>{% endfor %}
+            <td class="small">{% if m in cfg.prices_saved %}<strong>valor salvo no painel</strong>{% elif m in price_notes %}{{ price_notes[m] }} · conferido em {{ prices_checked[8:10] }}/{{ prices_checked[5:7] }}/{{ prices_checked[:4] }}{% else %}sem referência no código{% endif %}</td></tr>{% endfor %}
         </tbody></table></div>
-        <p class="note warn">Preços em US$ por 1 milhão de tokens (ou por minuto, nos modelos de voz). São valores iniciais de referência: confira na tabela de preços da OpenAI e ajuste. O custo exibido é uma estimativa, não a fatura.</p>
+        <p class="note warn">Preços em US$ por 1 milhão de tokens (ou por minuto, nos modelos de voz). Só os valores que você mudar ficam salvos; os outros acompanham as atualizações do código. O custo exibido é uma estimativa, não a fatura.</p>
         <button class="button">Salvar preços</button>
       </form></article>
   </div>

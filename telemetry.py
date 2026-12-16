@@ -14,7 +14,7 @@ import json
 import re
 import threading
 import time
-from datetime import datetime
+from datetime import date, datetime
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
@@ -25,26 +25,63 @@ from core import client_ip, get_db
 BRT = ZoneInfo("America/Sao_Paulo")
 
 # Preços em US$ por 1 milhão de tokens (texto) ou por minuto (voz). São PONTOS DE PARTIDA: o dono ajusta em /ademir/ia.
+# Conferidos nas páginas oficiais da OpenAI e da ElevenLabs na data de PRICES_CHECKED.
+PRICES_CHECKED = "2026-12-16"
 DEFAULT_PRICES = {
     "gpt-4.1-mini": {"in": 0.40, "cached": 0.10, "out": 1.60},
     "gpt-4.1": {"in": 2.00, "cached": 0.50, "out": 8.00},
     "gpt-4o-mini": {"in": 0.15, "cached": 0.075, "out": 0.60},
-    "gpt-5-mini": {"in": 0.25, "cached": 0.025, "out": 2.00},
+    "gpt-6-luna": {"in": 0.10, "cached": 0.01, "out": 0.50},
     "gpt-4o-mini-tts": {"per_minute": 0.015},
     "tts-1-hd": {"per_minute": 0.030},
-    # Conversa ao vivo: estimativa por minuto (áudio de entrada contínuo + fala da IA metade do tempo). Confira na sua fatura e ajuste.
+    # Conversa ao vivo: a OpenAI cobra por token de áudio (cerca de 600 tokens por minuto de quem fala e 1.200 por minuto
+    # da IA). Com o microfone aberto o tempo todo e a IA falando metade do tempo, o gpt-realtime-2.1 (US$ 32 e US$ 64 por
+    # milhão) dá uns US$ 0,058 por minuto, e o mini (US$ 10 e US$ 20) uns US$ 0,018. Arredondado para cima por causa do
+    # histórico que a conversa reenvia a cada resposta.
     "gpt-realtime-2.1": {"per_minute": 0.06},
     "gpt-realtime-2": {"per_minute": 0.06},
     "gpt-realtime-2.1-mini": {"per_minute": 0.02},
     # Agente de voz da ElevenLabs: por minuto de conversa (referência; o valor real depende do seu plano e da LLM do agente).
     "elevenlabs-agent": {"per_minute": 0.10},
-    # ElevenLabs cobra por caractere. Valor de referência da tabela de API; seu plano pode custar diferente. Ajuste em /ademir/ia.
-    "eleven_v4": {"per_1k_chars": 0.10},
-    "eleven_multilingual_v2": {"per_1k_chars": 0.10},
-    "eleven_v3": {"per_1k_chars": 0.10},
-    "eleven_flash_v2_5": {"per_1k_chars": 0.05},
+    # ElevenLabs cobra por caractere (tabela da API, igual em todos os planos pagos). Ajuste em /ademir/ia se o seu contrato for outro.
+    "eleven_v4": {"per_1k_chars": 0.08},
+    "eleven_v4_turbo": {"per_1k_chars": 0.04},
+    "eleven_multilingual_v2": {"per_1k_chars": 0.08},
+    "eleven_v3": {"per_1k_chars": 0.08},
+    "eleven_flash_v2_5": {"per_1k_chars": 0.04},
     "gpt-4o-mini-transcribe": {"per_minute": 0.003},
 }
+# O que o painel mostra ao lado de cada preço: de onde veio e se o modelo vai sair do ar.
+PRICE_NOTES = {
+    "gpt-4.1-mini": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
+    "gpt-4.1": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
+    "gpt-4o-mini": "OpenAI · sai do ar em 14/01/2027 (substituto: gpt-6-luna)",
+    "gpt-6-luna": "OpenAI · substituto indicado para os modelos acima",
+    "gpt-4o-mini-tts": "OpenAI · sai do ar em 06/01/2027",
+    "tts-1-hd": "OpenAI · sai do ar em 06/01/2027",
+    "gpt-realtime-2.1": "OpenAI · estimativa por minuto a partir do preço por token",
+    "gpt-realtime-2": "OpenAI · sai do ar em 01/06/2027 (substituto: gpt-realtime-2.1)",
+    "gpt-realtime-2.1-mini": "OpenAI · estimativa por minuto a partir do preço por token",
+    "elevenlabs-agent": "ElevenLabs · referência, não conferido (depende do plano e da LLM do agente)",
+    "eleven_v4": "ElevenLabs · tabela da API",
+    "eleven_v4_turbo": "ElevenLabs · tabela da API",
+    "eleven_multilingual_v2": "ElevenLabs · tabela da API",
+    "eleven_v3": "ElevenLabs · tabela da API",
+    "eleven_flash_v2_5": "ElevenLabs · tabela da API",
+    "gpt-4o-mini-transcribe": "OpenAI · sai do ar em 26/02/2027",
+}
+# Valores que o código usava antes. Quem salvou a tabela no painel gravou todos os preços, inclusive os que nem mexeu;
+# um valor salvo igual ao padrão antigo é tratado como "não mexi" e dá lugar ao preço novo.
+LEGACY_PRICES = {
+    "eleven_v4": {"per_1k_chars": (0.10,)},
+    "eleven_multilingual_v2": {"per_1k_chars": (0.10,)},
+    "eleven_v3": {"per_1k_chars": (0.10,)},
+    "eleven_flash_v2_5": {"per_1k_chars": (0.05,)},
+}
+PTAX_URL = ("https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/"
+            "CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)")
+PTAX_REFRESH_SECONDS = 6 * 3600     # procura a cotação nova a cada 6 horas
+PTAX_MAX_AGE_DAYS = 10              # PTAX mais velha que isso deixa de valer e volta a cotação manual
 DEFAULT_SETTINGS = {
     "model": "gpt-4.1-mini",
     "max_output_tokens": 900,
@@ -72,7 +109,9 @@ DEFAULT_SETTINGS = {
     "eleven_stability": 0.5,
     "eleven_style": 0.2,
     "eleven_speed": 0.95,
-    "usd_brl": 5.50,
+    "usd_brl": 5.50,                # cotação manual: vale quando a PTAX está desligada ou o Banco Central não responde
+    "usd_brl_auto": 1,              # 1 = usa a PTAX de venda do Banco Central do último dia útil
+    "usd_brl_ptax": {},             # {"rate": 5.43, "date": "2026-12-15", "fetched_at": 1765900000}; gravado sozinho
     "budget_brl_month": 0,          # 0 = sem teto; acima disso o painel avisa
     "chars_per_minute_speech": 900,
 }
@@ -133,6 +172,7 @@ def settings(db=None, fresh=False):
     db = db or get_db()
     values = dict(DEFAULT_SETTINGS)
     values["prices"] = json.loads(json.dumps(DEFAULT_PRICES))
+    saved_prices = {}
     try:
         for key, raw in db.execute("SELECT key,value FROM ai_settings"):
             try:
@@ -140,15 +180,113 @@ def settings(db=None, fresh=False):
             except ValueError:
                 continue
             if key == "prices" and isinstance(loaded, dict):
-                for model, row in loaded.items():
-                    values["prices"].setdefault(model, {}).update(row)
+                saved_prices = loaded
             elif key in DEFAULT_SETTINGS:
                 values[key] = loaded
     except Exception:
         pass   # banco ainda sem a tabela (primeira inicialização)
+    values["prices_saved"] = _merge_prices(values["prices"], saved_prices)
+    _apply_rate(values)
     with _lock:
         _cache.update(at=time.monotonic(), values=values)
+    _maybe_refresh_ptax(values)
     return values
+
+
+def _merge_prices(prices, saved):
+    """Põe os preços salvos no painel por cima dos do código. Devolve os modelos em que o painel muda algum valor."""
+    changed = set()
+    for model, row in (saved or {}).items():
+        if not isinstance(row, dict):
+            continue
+        target = prices.setdefault(model, {})
+        for field, value in row.items():
+            if not isinstance(value, (int, float)):
+                continue
+            legacy = LEGACY_PRICES.get(model, {}).get(field, ())
+            if any(abs(value - old) < 1e-9 for old in legacy):
+                continue       # era só o preço antigo do código, gravado junto quando a tabela foi salva
+            if abs(value - DEFAULT_PRICES.get(model, {}).get(field, -1)) > 1e-9:
+                changed.add(model)
+            target[field] = value
+    return sorted(changed)
+
+
+def _apply_rate(values):
+    """Escolhe a cotação: a PTAX do Banco Central quando ligada e recente; senão, a manual."""
+    values["usd_brl_manual"] = values["usd_brl"]
+    values["usd_brl_source"] = "manual"
+    values["usd_brl_date"] = ""
+    ptax = values.get("usd_brl_ptax") or {}
+    if not values.get("usd_brl_auto") or not isinstance(ptax, dict):
+        return
+    try:
+        rate, day = float(ptax.get("rate")), datetime.strptime(str(ptax.get("date")), "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return
+    if 1 <= rate <= 50 and (datetime.now(BRT).date() - day).days <= PTAX_MAX_AGE_DAYS:
+        values.update(usd_brl=rate, usd_brl_source="ptax", usd_brl_date=day.isoformat())
+
+
+def fetch_ptax(now=None):
+    """Cotação PTAX de venda do último dia útil, direto da API de dados abertos do Banco Central. None se falhar."""
+    import requests
+    today = datetime.fromtimestamp(now or time.time(), BRT).date()
+    params = {"@dataInicial": "'" + date.fromordinal(today.toordinal() - 7).strftime("%m-%d-%Y") + "'",
+              "@dataFinalCotacao": "'" + today.strftime("%m-%d-%Y") + "'",
+              "$format": "json", "$select": "cotacaoVenda,dataHoraCotacao"}
+    try:
+        response = requests.get(PTAX_URL, params=params, timeout=(5, 15))
+        if response.status_code != 200:
+            return None
+        rows = response.json().get("value") or []
+        last = max(rows, key=lambda r: str(r.get("dataHoraCotacao", "")))
+        rate, day = float(last["cotacaoVenda"]), str(last["dataHoraCotacao"])[:10]
+        datetime.strptime(day, "%Y-%m-%d")
+    except (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return {"rate": round(rate, 4), "date": day} if 1 <= rate <= 50 else None
+
+
+def refresh_ptax(db):
+    """Busca e grava a PTAX. Em caso de falha, grava só a hora da tentativa e mantém a última cotação boa."""
+    found = fetch_ptax()
+    current = settings(db, fresh=True).get("usd_brl_ptax") or {}
+    if found:
+        save_setting(db, "usd_brl_ptax", dict(found, fetched_at=int(time.time())))
+    else:
+        save_setting(db, "usd_brl_ptax", dict(current, fetched_at=int(time.time())))
+        current_app.logger.warning("Não consegui buscar a cotação PTAX no Banco Central; segue a última cotação conhecida.")
+    return found
+
+
+_ptax_job = {"thread": None}
+
+
+def _maybe_refresh_ptax(values):
+    """Em produção, busca a PTAX em segundo plano quando a última tentativa tem mais de 6 horas. Nunca atrasa a página."""
+    try:
+        app = current_app._get_current_object()
+    except RuntimeError:
+        return
+    if app.config.get("TESTING") or not app.config.get("PTAX_AUTO", True) or not values.get("usd_brl_auto"):
+        return
+    ptax = values.get("usd_brl_ptax") if isinstance(values.get("usd_brl_ptax"), dict) else {}
+    if time.time() - float(ptax.get("fetched_at") or 0) < PTAX_REFRESH_SECONDS:
+        return
+    with _lock:
+        if _ptax_job["thread"] is not None and _ptax_job["thread"].is_alive():
+            return
+
+        def run():
+            try:
+                with app.app_context():
+                    refresh_ptax(get_db())
+            except Exception:
+                app.logger.warning("Falha ao atualizar a cotação PTAX.")
+
+        _ptax_job["thread"] = threading.Thread(target=run, name="ptax", daemon=True)
+        _ptax_job["thread"].start()
 
 
 def save_setting(db, key, value):

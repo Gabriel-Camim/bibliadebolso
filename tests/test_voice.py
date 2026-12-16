@@ -273,4 +273,4 @@ class VoiceTest(TestCase):
         with app.app_context():
             telemetry.record_ai(get_db(), "tts", user_id=1, model="eleven_v4", chars=2000, seconds=120)
             row = get_db().execute("SELECT cost_usd FROM ai_usage WHERE model='eleven_v4'").fetchone()
-        self.assertAlmostEqual(row["cost_usd"], 0.20, places=6)       # 2 mil caracteres × US$ 0,10 por mil
+        self.assertAlmostEqual(row["cost_usd"], 0.16, places=6)       # 2 mil caracteres × US$ 0,08 por mil

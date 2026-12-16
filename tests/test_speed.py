@@ -16,7 +16,7 @@ class SpeedTest(TestCase):
     def build(self, **config):
         directory = Path(self.enterContext(TemporaryDirectory()))
         app = create_app(dict(SECRET_KEY="somente-no-teste-1234567890", DATABASE=directory / "t.sqlite3",
-                              APP_DATA_DIR=str(directory), OWNER_GOOGLE_SUB="dono", **config))
+                              APP_DATA_DIR=str(directory), OWNER_GOOGLE_SUB="dono", PTAX_AUTO=False, **config))
         with app.app_context():
             db = get_db()
             with db:
