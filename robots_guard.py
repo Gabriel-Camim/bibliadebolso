@@ -167,13 +167,15 @@ def install(app):
         name, blocked = classify(request.headers.get("User-Agent"))
         request.environ["biblia.agent"] = (name, blocked)
         if blocked and request.path != "/robots.txt":
-            return Response("", status=403, headers={"Cache-Control": "public, max-age=86400"})
+            # Sem cache compartilhado: a mesma URL continua aberta para navegadores e buscadores.
+            return Response("", status=403, headers={"Cache-Control": "no-store", "Vary": "User-Agent"})
 
     @app.after_request
     def count_traffic(response):
         try:
             name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
-            size = response.content_length or 0
+            # HEAD só manda cabeçalhos: o Content-Length fala do GET, não do que saiu.
+            size = 0 if request.method == "HEAD" else (response.content_length or 0)
             line = counter.add(name, request.path, size, blocked=blocked and response.status_code == 403,
                                ip=core.client_ip() if name == "navegador" else "")
             if line:

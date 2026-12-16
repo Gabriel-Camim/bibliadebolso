@@ -92,6 +92,8 @@ class NoSite(TestCase):
         page = client.get("/", headers={"User-Agent": GPTBOT})
         self.assertEqual(page.status_code, 403)
         self.assertEqual(page.get_data(), b"")
+        self.assertEqual(page.headers.get("Cache-Control"), "no-store")
+        self.assertIn("User-Agent", page.headers.get("Vary", ""))
         self.assertEqual(client.get("/biblia", headers={"User-Agent": BYTESPIDER}).status_code, 403)
         robots = client.get("/robots.txt", headers={"User-Agent": GPTBOT})
         self.assertEqual(robots.status_code, 200)
@@ -113,3 +115,11 @@ class NoSite(TestCase):
         after = robots_guard.counter.total
         if after[0] == before[0] + 1:      # a janela pode ter virado no meio; nesse caso só confere que não quebrou
             self.assertEqual(after[1] - before[1], page.content_length)
+
+    def test_head_counts_no_body(self):
+        app = self.build(HOMOLOGACAO="")
+        before = robots_guard.counter.total[:]
+        page = app.test_client().head("/robots.txt", headers={"User-Agent": CHROME})
+        after = robots_guard.counter.total
+        if after[0] == before[0] + 1:
+            self.assertEqual(after[1], before[1])
