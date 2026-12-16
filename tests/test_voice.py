@@ -50,6 +50,14 @@ class VoiceTest(TestCase):
                 db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('dono','dono@example.invalid','Dono','+5511987654321')")
         return app
 
+    def member(self, app):
+        """Cliente com conta (o dono, id 1): só quem tem conta gera voz nova."""
+        client = app.test_client()
+        with client.session_transaction() as s:
+            s["user_id"] = 1
+            s["_csrf"] = "gtok"
+        return client
+
     def setUp(self):
         for var in ("ELEVENLABS_API_KEY", "OPENAI_API_KEY"):
             self.enterContext(patch.dict("os.environ", {var: ""}))
@@ -93,9 +101,7 @@ class VoiceTest(TestCase):
 
     def test_signed_text_endpoint(self):
         app = self.build(ELEVENLABS_API_KEY="xi-b")
-        guest = app.test_client()
-        with guest.session_transaction() as s:
-            s["_csrf"] = "gtok"
+        guest = self.member(app)
         with app.test_request_context():
             token = voice.speech_token("Pelo texto assinado.")
         with patch("voice.requests.post", return_value=Reply()) as post:
@@ -105,6 +111,28 @@ class VoiceTest(TestCase):
         self.assertEqual((ok.status_code, ok.mimetype), (200, "audio/mpeg"))
         self.assertEqual((forged.status_code, free.status_code), (400, 400))
         self.assertEqual(post.call_count, 1)
+
+    def test_visitor_only_hears_audio_already_recorded(self):
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
+        visitor = app.test_client()
+        with visitor.session_transaction() as s:
+            s["_csrf"] = "gtok"
+        with app.test_request_context():
+            token = voice.speech_token("Ainda não gravado.")
+        with patch("voice.requests.post", side_effect=AssertionError("visitante não gera voz")):
+            streamed = visitor.get("/api/voz/fluxo", query_string={"t": token})
+            whole = visitor.post("/api/voz/texto", json={"token": token}, headers={"X-CSRF-Token": "gtok"})
+        self.assertEqual((streamed.status_code, whole.status_code), (401, 401))
+        self.assertTrue(streamed.get_json()["login"])
+        # Depois que alguém com conta ouviu, o áudio está gravado e o visitante ouve de graça.
+        with patch("voice.requests.post", return_value=StreamReply([b"ID3", b"gravado"])):
+            self.member(app).get("/api/voz/fluxo", query_string={"t": token}).get_data()
+        with patch("voice.requests.post", side_effect=AssertionError("visitante não gera voz")):
+            again = visitor.get("/api/voz/fluxo", query_string={"t": token})
+            again_whole = visitor.post("/api/voz/texto", json={"token": token}, headers={"X-CSRF-Token": "gtok"})
+        self.assertEqual((again.status_code, again.headers["X-Voice-Cache"]), (200, "hit"))
+        self.assertEqual(again.get_data(), b"ID3gravado")
+        self.assertEqual((again_whole.status_code, again_whole.get_data()), (200, b"ID3gravado"))
 
     def test_split_for_stream_starts_short_and_keeps_sentences(self):
         text = "Primeira frase curta. " + "Outra frase um pouco maior para encher a fatia. " * 12
@@ -116,7 +144,7 @@ class VoiceTest(TestCase):
 
     def test_stream_endpoint_sends_first_bytes_caches_and_logs_after(self):
         app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
-        guest = app.test_client()
+        guest = self.member(app)
         with app.test_request_context():
             token = voice.speech_token("Primeira frase. " + "Mais uma frase de bom tamanho para dividir o áudio em fatias. " * 8)
         calls = []
@@ -149,7 +177,7 @@ class VoiceTest(TestCase):
             calls.append(url)
             return StreamReply([b"ID3", b"audio"])
         with patch("voice.requests.post", side_effect=fake_post):
-            response = app.test_client().get("/api/voz/fluxo", query_string={"t": token})
+            response = self.member(app).get("/api/voz/fluxo", query_string={"t": token})
             response.get_data()
         self.assertEqual(len(calls), 1)            # sem emendas entre arquivos, logo sem pausa no meio
 

@@ -60,8 +60,8 @@ class AiContextTest(TestCase):
 
     def test_speak_caches_audio_and_hides_key(self):
         with patch("ai_context.requests.post", return_value=FakeResponse()) as post:
-            first = self.guest.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "gtok"})
-            second = self.guest.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "gtok"})
+            first = self.client.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "tok"})
+            second = self.client.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "tok"})
         self.assertEqual(first.status_code, 200)
         self.assertEqual(first.mimetype, "audio/mpeg")
         self.assertEqual(second.headers["X-Voice-Cache"], "hit")
@@ -72,15 +72,27 @@ class AiContextTest(TestCase):
         self.assertIn("api.elevenlabs.io", post.call_args.args[0])
         self.assertNotIn("xi-teste", first.get_data(as_text=True))
 
+    def test_visitor_hears_only_recorded_verse_audio(self):
+        with patch("ai_context.requests.post", side_effect=AssertionError("visitante não gera voz")):
+            denied = self.guest.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "gtok"})
+            streamed = self.guest.get("/api/voz/fluxo?verse=1")
+        self.assertEqual((denied.status_code, streamed.status_code), (401, 401))
+        self.assertIn("Entre na sua conta", denied.get_json()["message"])
+        with patch("ai_context.requests.post", return_value=FakeResponse()):
+            self.assertEqual(self.client.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "tok"}).status_code, 200)
+        with patch("ai_context.requests.post", side_effect=AssertionError("visitante não gera voz")):
+            recorded = self.guest.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "gtok"})
+        self.assertEqual((recorded.status_code, recorded.headers["X-Voice-Cache"]), (200, "hit"))
+
     def test_speak_needs_csrf_and_known_verse_and_degrades(self):
         self.assertEqual(self.guest.post("/api/voz/falar", json={"verse_id": 1}).status_code, 400)
         self.assertEqual(self.guest.post("/api/voz/falar", json={"verse_id": 5**20}, headers={"X-CSRF-Token": "gtok"}).status_code, 404)
         with patch("ai_context.requests.post", return_value=FakeResponse(status=500)):
-            self.assertEqual(self.guest.post("/api/voz/falar", json={"verse_id": 2}, headers={"X-CSRF-Token": "gtok"}).status_code, 503)
+            self.assertEqual(self.client.post("/api/voz/falar", json={"verse_id": 2}, headers={"X-CSRF-Token": "tok"}).status_code, 503)
 
     def test_speak_rate_limit(self):
         with patch("ai_context.requests.post", return_value=FakeResponse()):
-            codes = [self.guest.post("/api/voz/falar", json={"verse_id": i}, headers={"X-CSRF-Token": "gtok"}).status_code for i in range(1, 15)]
+            codes = [self.client.post("/api/voz/falar", json={"verse_id": i}, headers={"X-CSRF-Token": "tok"}).status_code for i in range(1, 15)]
         self.assertIn(429, codes)
         self.assertEqual(codes[0], 200)
 

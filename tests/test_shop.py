@@ -422,6 +422,30 @@ class ShopTest(TestCase):
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
 
+    def test_partial_refund_is_told_to_the_owner_once_even_when_stripe_updates_it(self):
+        order_id = self.pay(1)
+
+        def stripe_with_intent(path, fields=None, **kwargs):
+            if path == "payment_intents/pi_loja":
+                return {"id": "pi_loja", "metadata": {"shop_order": order_id}}
+            if path == "charges/ch_loja":
+                return {"id": "ch_loja", "amount_refunded": 1000}
+            raise AssertionError("consulta inesperada: " + path)
+        self.stripe.side_effect = stripe_with_intent
+        refund = {"id": "re_parcial", "amount": 1000, "currency": "brl", "status": "succeeded",
+                  "charge": "ch_loja", "payment_intent": "pi_loja"}
+        with patch.dict("os.environ", self.ENV), patch("notify.requests.post", return_value=type("Reply", (), {"status_code": 200, "json": lambda self: {}})()):
+            self.assertEqual(self.webhook("evt_p1", "refund.created", refund), 204)
+            # A Stripe acrescenta o número do estorno e manda refund.updated do mesmo reembolso.
+            self.assertEqual(self.webhook("evt_p2", "refund.updated", dict(refund, destination_details={"card": {"reference": "123"}})), 204)
+            other = dict(refund, id="re_parcial_2", amount=500)
+            self.assertEqual(self.webhook("evt_p3", "refund.created", other), 204)
+        notices = self.query("SELECT text FROM notify_outbox WHERE kind='pedido_reembolsado'")
+        self.assertEqual(len(notices), 2)
+        self.assertIn("R$ 10,00", notices[0][0])
+        self.assertIn("R$ 5,00", notices[1][0])
+        self.assertNotEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
+
     def test_refund_that_arrives_before_the_payment_is_redelivered(self):
         self.add(self.guest, 1)
         self.checkout(self.guest)
