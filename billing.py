@@ -802,6 +802,10 @@ def _prepare_event(db, event):
         # de estorno, o conciliador localiza o vínculo pelo Invoice Payment.
         return {"order": order, "charge": charge}
     if kind in ADJUSTMENT_EVENTS and obj.get("currency") == "brl":
+        import shop
+        shop_adjustment = shop.prepare_adjustment(db, obj, kind)
+        if shop_adjustment:
+            return shop_adjustment
         order_id, invoice = _order_for_charge(db, _id(obj.get("charge")), obj.get("payment_intent"))
         return {"order_id": order_id, "invoice": invoice}
     if kind in SUBSCRIPTION_EVENTS and obj["status"] not in FINAL_STATUSES:
@@ -851,6 +855,10 @@ def _process_event(db, event, prepared):
             and (obj.get("metadata") or {}).get("shop_order"):
         import shop
         shop.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)
+        return
+    if kind in ADJUSTMENT_EVENTS and prepared.get("shop_order"):
+        import shop
+        shop.on_adjustment(db, prepared["shop_order"], obj, kind, stamp, prepared.get("refunded", 0))
         return
     if kind in ("checkout.session.completed", "checkout.session.expired"):
         token = (obj.get("metadata") or {}).get("order")

@@ -196,3 +196,10 @@
 .thumb-play.on{outline:2px solid var(--gold)}
 .thumb-video{display:grid;place-items:center;width:80px;height:96px;border-radius:8px;background:linear-gradient(160deg,#2e4333,#16211a);color:#f6e8c0;font-size:1.4rem;text-align:center}
 .thumb-video small{display:block;font-size:.65rem}
+
+/* Checkout: erros ao lado do campo, sem perder o que foi digitado */
+.checkout-errors{border:1px solid var(--danger);border-radius:.8rem;padding:.8rem 1rem;margin-bottom:1rem;background:var(--surface)}
+.checkout-errors strong{color:var(--danger)}
+.checkout-errors p{margin:.3rem 0 0}
+.field-error{display:block;margin-top:.25rem;color:var(--danger);font-size:.84rem;font-weight:600}
+.checkout-fields [aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}

@@ -390,7 +390,7 @@ def parse_quote(data, settings):
 # ───────────────────────── Etiqueta ─────────────────────────
 
 def _party(name, document, street, number, complement, district, city, uf, cep, phone, email, state_register=None):
-    doc = _digits(document)
+    doc = re.sub(r"[^0-9A-Z]", "", (document or "").upper())     # o CNPJ alfanumérico (desde julho de 2026) tem letras
     party = {"name": name, "address": street, "number": number or "s/n", "complement": complement or "", "district": district,
              "city": city, "state_abbr": (uf or "").upper(), "country_id": "BR", "postal_code": _digits(cep),
              "phone": _digits(phone), "email": email}

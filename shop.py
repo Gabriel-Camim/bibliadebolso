@@ -130,6 +130,7 @@ ORDER_COLUMNS = {
     "me_service": "INTEGER NOT NULL DEFAULT 0", "me_label_id": "TEXT NOT NULL DEFAULT ''",
     "me_status": "TEXT NOT NULL DEFAULT ''", "me_cost_cents": "INTEGER NOT NULL DEFAULT 0",
     "reference": "TEXT NOT NULL DEFAULT ''", "buyer_notes": "TEXT NOT NULL DEFAULT ''",   # ponto de referência e observações do cliente
+    "expired_at": "INTEGER",   # a sessão da Stripe expirou sem pagamento (diferente de um cancelamento feito no painel)
 }
 
 
@@ -842,6 +843,60 @@ def _next_number(db):
     return row[0]
 
 
+def clean_document(text):
+    """Só números e letras maiúsculas: o CNPJ alfanumérico (desde julho de 2026) tem letras nas 12 primeiras posições."""
+    return re.sub(r"[^0-9A-Z]", "", (text or "").upper())[:14]
+
+
+def valid_document(text):
+    """CPF (11 números) ou CNPJ (14 posições, numérico ou alfanumérico) com os dígitos verificadores certos."""
+    doc = clean_document(text)
+    if len(doc) == 11 and doc.isdigit() and doc != doc[0] * 11:
+        nums = [int(d) for d in doc]
+        for size in (9, 10):
+            total = sum(n * w for n, w in zip(nums[:size], range(size + 1, 1, -1)))
+            if (total * 10 % 11) % 10 != nums[size]:
+                return False
+        return True
+    if len(doc) != 14 or not doc[12:].isdigit() or doc == doc[0] * 14:
+        return False
+    values = [ord(c) - 48 for c in doc]          # regra da Receita: o valor de cada caractere é o código ASCII menos 48
+    for size in (12, 13):
+        weights = list(range(size - 7, 1, -1)) + list(range(9, 1, -1))
+        total = sum(v * w for v, w in zip(values[:size], weights))
+        check = 11 - total % 11
+        if (0 if check >= 10 else check) != values[size]:
+            return False
+    return True
+
+
+def _checkout_page(db, user, coupon, method, delivery, uf, option, *, saved=None, ship=None, me=None,
+                   typed=None, filled=None, errors=None, status=200):
+    me = me_active() if me is None else me
+    html = render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery, option),
+                           coupon=coupon, ufs=UFS, uf=uf, user=user, method=method, delivery=delivery,
+                           pickup=setting("pickup_enabled") == "1", stripe_ready=_stripe_ready(), me=me,
+                           saved=saved, ship=ship, option=option, handling=setting_int("handling_days"),
+                           typed=typed, filled=filled, errors=errors or {},
+                           seller_label=" · ".join(p for p in (setting("seller_name") or "Bíblia de Bolso", setting("seller_doc")) if p))
+    return html, status
+
+
+def _checkout_again(db, user, coupon, method, delivery, uf, option, form, errors):
+    """Mostra o checkout de novo com o que a pessoa digitou e o erro ao lado de cada campo (sem redirecionar)."""
+    filled = {key: form.get(key, "") for key in ("phone", "cep", "street", "street_no", "apt", "complement",
+                                                  "district", "city", "reference")}
+    filled["notes"] = form.get("buyer_notes", "")
+    typed = {key: form.get(key, "") for key in ("name", "email", "document", "gift_message")}
+    typed["gift"] = bool(form.get("gift"))
+    typed["save_address"] = bool(form.get("save_address"))
+    service = form.get("me_service", "")
+    ship = {"cep": re.sub(r"\D", "", form.get("cep", ""))[:8], "service": service} if service else None
+    saved = _saved_address(db, user)
+    return _checkout_page(db, user, coupon, method, delivery, uf, option, saved=saved, ship=ship,
+                          typed=typed, filled=filled, errors=errors, status=422)
+
+
 @bp.route("/loja/finalizar", methods=["GET", "POST"])
 def checkout():
     db = get_db()
@@ -864,43 +919,49 @@ def checkout():
         option = _saved_option(db, coupon) if me else None
         uf = (saved["uf"] if saved else "") if me else session.get("uf", "")
         choice = session.get("ship") if option else None
-        return render_template("shop_checkout.html", c=price_cart(db, _cart(), uf, coupon, method, delivery, option),
-                               coupon=coupon, ufs=UFS, uf=uf, user=user, method=method, delivery=delivery,
-                               pickup=setting("pickup_enabled") == "1", stripe_ready=_stripe_ready(), me=me,
-                               saved=saved, ship=choice, option=option, handling=setting_int("handling_days"),
-                               seller_label=" · ".join(p for p in (setting("seller_name") or "Bíblia de Bolso", setting("seller_doc")) if p))
+        return _checkout_page(db, user, coupon, method, delivery, uf, option, saved=saved, ship=choice, me=me)
     form = request.form
     uf = form.get("uf", "").upper()
     delivery = "retirada" if (form.get("delivery") == "retirada" and setting("pickup_enabled") == "1") else "envio"
     name, email = _clean(form.get("name")), _clean(form.get("email"), 160).lower()
     cep = re.sub(r"\D", "", form.get("cep", ""))[:8]
     street, district, city = _clean(form.get("street")), _clean(form.get("district")), _clean(form.get("city"))
-    errors = []
-    if len(name) < 3: errors.append("Informe o nome completo.")
-    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email): errors.append("Informe um e-mail válido.")
+    document = clean_document(form.get("document", ""))
+    errors = {}                       # campo -> mensagem; "geral" para o que não é de um campo só
+    def fail(field, message):
+        errors.setdefault(field, message)
+    if len(name) < 3: fail("name", "Informe o nome completo.")
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email): fail("email", "Informe um e-mail válido.")
+    me = me_active()
+    if document and not valid_document(document):
+        fail("document", "Confira o CPF ou CNPJ: os números não batem.")
     if delivery == "envio":
-        if uf not in UFS: errors.append("Escolha o estado.")
-        if len(cep) != 8: errors.append("O CEP precisa ter 8 números.")
-        if not (street and _clean(form.get("street_no")) and district and city): errors.append("Complete o endereço de entrega.")
+        if not document and me: fail("document", "Informe o CPF ou CNPJ. A transportadora exige para emitir a etiqueta.")
+        if uf not in UFS: fail("uf", "Escolha o estado.")
+        if len(cep) != 8: fail("cep", "O CEP precisa ter 8 números.")
+        if not street: fail("street", "Informe a rua.")
+        if not _clean(form.get("street_no")): fail("street_no", "Informe o número (ou s/n).")
+        if not district: fail("district", "Informe o bairro.")
+        if not city: fail("city", "Informe a cidade.")
     apt, complement = _clean(form.get("apt"), 40), _clean(form.get("complement"), 60)
     complement_full = " · ".join(part for part in (("Apto/bloco " + apt) if apt else "", complement) if part)[:100]
     reference, buyer_notes = _clean(form.get("reference"), 140), _clean(form.get("buyer_notes"), 400)
     option = None
-    if delivery == "envio" and not errors and me_active():
+    if delivery == "envio" and not errors and me:
         option, why = _chosen_option(db, coupon, cep, form.get("me_service", type=int))
         if why:
-            errors.append(why)
+            fail("me_service", why)
     priced = price_cart(db, _cart(), uf, coupon, method, delivery, option)
-    if delivery == "envio" and not priced["ship"] and uf in UFS: errors.append("Não entregamos nesse estado.")
-    for product_row, qty in priced["lines"]:
-        if qty > product_row["stock"]:
-            errors.append(f"“{product_row['name']}” tem apenas {product_row['stock']} em estoque.")
-    if not priced["lines"]: errors.append("Seu carrinho está vazio.")
-    if method == "stripe" and not _stripe_ready(): errors.append("O pagamento online ainda está em preparação. Escolha PIX.")
+    if delivery == "envio" and not priced["ship"] and uf in UFS: fail("uf", "Não entregamos nesse estado.")
+    stock_msgs = [f"“{product_row['name']}” tem apenas {product_row['stock']} em estoque."
+                  for product_row, qty in priced["lines"] if qty > product_row["stock"]]
+    if stock_msgs: fail("geral", " ".join(stock_msgs) + " Ajuste a quantidade no carrinho.")
+    if not priced["lines"]:
+        flash("Seu carrinho está vazio.")
+        return redirect(url_for("shop.home"))
+    if method == "stripe" and not _stripe_ready(): fail("geral", "O pagamento online ainda está em preparação. Tente de novo mais tarde.")
     if errors:
-        for message in errors:
-            flash(message)
-        return redirect(url_for("shop.checkout", method=method, delivery=delivery), code=303)
+        return _checkout_again(db, user, coupon, method, delivery, uf, option, form, errors)
     session["uf"] = uf if uf in UFS else session.get("uf", "")
     import affiliates
     affiliate_id = coupon["affiliate_id"] if coupon and coupon["affiliate_id"] else affiliates.session_affiliate_id()
@@ -915,9 +976,8 @@ def checkout():
         short = _unavailable(db, lines, coupon, email)             # dentro da transação: dois pedidos simultâneos não passam pelo mesmo estoque
         if short:
             db.rollback()
-            for message in short:
-                flash(message)
-            return redirect(url_for("shop.checkout", method=method, delivery=delivery), code=303)
+            return _checkout_again(db, user, coupon, method, delivery, uf, option, form,
+                                   {"geral": " ".join(short) + " Ajuste a quantidade no carrinho."})
         db.execute("""INSERT INTO shop_orders(id,number,user_id,email,name,phone,cep,street,street_no,complement,district,
                       city,uf,delivery,method,items,subtotal,discount,pix_discount,shipping,total,coupon,affiliate_id,
                       gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
@@ -930,7 +990,7 @@ def checkout():
                     priced["shipping"], priced["total"], coupon["code"] if coupon else "", affiliate_id,
                     _clean(form.get("gift_message"), 240) if form.get("gift") else "",
                     "awaiting_pix" if method == "pix" else "pending", _live(), _now(), channel,
-                    _clean(form.get("company"), 120), re.sub(r"[^0-9A-Za-z./-]", "", form.get("document", ""))[:20], cost_total,
+                    _clean(form.get("company"), 120), document, cost_total,
                     option["label"][:40] if option else "", option["service"] if option else 0, reference, buyer_notes))
         if user and delivery == "envio" and form.get("save_address"):
             db.execute("""INSERT INTO shop_addresses(user_id,phone,cep,street,street_no,apt,complement,district,city,uf,reference,notes,updated)
@@ -1324,8 +1384,93 @@ def on_session(db, obj, kind):
                     current_app.logger.warning("Falha ao enviar a confirmação do pedido %s", order_id)
                 return response
     elif kind == "checkout.session.expired":
-        db.execute("UPDATE shop_orders SET status='cancelled' WHERE id=? AND status='pending'", (order_id,))
+        db.execute("UPDATE shop_orders SET status='cancelled', expired_at=? WHERE id=? AND status='pending'",
+                   (int(time.time()), order_id))
     return True
+
+
+def apply_refund(db, row, stamp):
+    """Marca o pedido como reembolsado, devolve o estoque, estorna a comissão e avisa o dono.
+
+    Idempotente: só age em pedido pago. Serve ao botão do painel e ao aviso da Stripe,
+    então um reembolso feito direto no painel da Stripe também chega ao pedido."""
+    if not db.execute("UPDATE shop_orders SET status='refunded' WHERE id=? AND status IN ('paid','preparing','shipped','delivered')",
+                      (row["id"],)).rowcount:
+        return False
+    for line in json.loads(row["items"]):
+        db.execute("UPDATE shop_products SET stock=stock+? WHERE slug=?",
+                   (line["qty"] * max(1, line.get("pack", 1)), line.get("base") or line["slug"]))
+    try:
+        import affiliates
+        affiliates.on_shop_refund(db, row, stamp)
+    except Exception:
+        current_app.logger.warning("Falha ao estornar comissão do pedido %s", row["id"])
+    _owner_notice(db, "pedido_reembolsado", f"↩️ Pedido #{row['number']} reembolsado · {_money(row['total'])}")
+    return True
+
+
+def _owner_notice(db, kind, text):
+    try:
+        import notify
+        notify.queue(db, kind, text)
+    except Exception:
+        current_app.logger.warning("Falha ao enfileirar o aviso %s", kind)
+
+
+def prepare_adjustment(db, obj, kind):
+    """Acha o pedido da loja de um reembolso ou contestação. Consulta a Stripe,
+    então billing._prepare_event chama esta função fora da transação.
+    Devolve None quando não é da loja, ou {"shop_order": id, "refunded": centavos já reembolsados na cobrança}."""
+    from billing import _stripe
+    order_id = (obj.get("metadata") or {}).get("shop_order")
+    intent = obj.get("payment_intent")
+    intent = intent.get("id") if isinstance(intent, dict) else intent
+    if not order_id and intent:
+        # O checkout da loja grava shop_order nos metadados do PaymentIntent.
+        order_id = (_stripe("payment_intents/" + intent).get("metadata") or {}).get("shop_order")
+    if not (order_id and db.execute("SELECT 1 FROM shop_orders WHERE id=?", (order_id,)).fetchone()):
+        return None
+    refunded = 0
+    charge = obj.get("charge")
+    charge = charge.get("id") if isinstance(charge, dict) else charge
+    if kind.startswith("refund.") and charge:
+        # Vários reembolsos parciais podem somar o total. A cobrança traz a soma já reembolsada.
+        refunded = int(_stripe("charges/" + charge).get("amount_refunded") or 0)
+    return {"shop_order": order_id, "refunded": refunded}
+
+
+def on_adjustment(db, order_id, obj, kind, stamp, refunded=0):
+    """Chamado por billing._process_event, dentro da transação, para reembolsos e contestações da loja."""
+    from billing import StripeUnavailable
+    row = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if row is None:
+        return
+    amount = int(obj.get("amount") or 0)
+    if kind.startswith("refund."):
+        # Reembolso pendente ou recusado não muda nada. Parcial só avisa: o pedido segue valendo.
+        if obj.get("status") != "succeeded":
+            return
+        if row["status"] in ("pending", "awaiting_pix", "cancelled"):
+            # O reembolso chegou antes da confirmação do pagamento. Pedimos à Stripe para
+            # reenviar depois, em vez de esquecer o reembolso e marcar o pedido como pago.
+            raise StripeUnavailable
+        if max(amount, refunded) >= row["total"]:
+            apply_refund(db, row, stamp)
+        elif row["status"] != "refunded":
+            _owner_notice(db, "pedido_reembolsado",
+                          f"↩️ Reembolso parcial no pedido #{row['number']} · {_money(amount)} de {_money(row['total'])}. O pedido continua ativo.")
+    elif kind == "charge.dispute.funds_withdrawn":
+        when = datetime.fromtimestamp(stamp, timezone(timedelta(hours=-3))).strftime("%d/%m/%Y")
+        note = f"Contestação aberta na Stripe em {when} ({_money(amount)})."
+        if note not in (row["notes"] or ""):
+            db.execute("UPDATE shop_orders SET notes=? WHERE id=?",
+                       ((note + " " + (row["notes"] or "")).strip()[:500], order_id))
+            _owner_notice(db, "pedido_contestado",
+                          f"⚠️ Contestação no pedido #{row['number']} · {_money(amount)} saiu do saldo. "
+                          "Confira o pedido antes de enviar e responda pelo painel da Stripe.")
+    elif kind == "charge.dispute.funds_reinstated":
+        _owner_notice(db, "pedido_contestado",
+                      f"✅ Contestação do pedido #{row['number']} resolvida a favor da loja · {_money(amount)} voltou ao saldo.")
 
 
 # ───────────────────────── E-mails ─────────────────────────
@@ -1398,22 +1543,69 @@ def flush_emails():
 
 
 def remind_abandoned(hours=1):
-    """Lembra de pedidos criados e não pagos. Um lembrete por pedido, no máximo."""
+    """Lembra quem começou a pagar e não terminou. Um lembrete por pessoa a cada carrinho, no máximo.
+
+    A sessão da Stripe expira em cerca de meia hora e o pedido vira 'cancelled' (com expired_at).
+    Por isso o lembrete também vale para esses pedidos, mas nunca para um cancelamento feito no painel
+    nem para quem comprou depois."""
     db = get_db()
     base = _site_base()
     cutoff = _now() - hours * 3600
+    since = _now() - 3 * 86400
     sent = 0
+    done = set()
     code = setting("abandon_coupon")
-    for o in db.execute("""SELECT * FROM shop_orders WHERE status='pending' AND reminded=0 AND created<?
-                           AND created>? LIMIT 20""", (cutoff, _now() - 3 * 86400)):
-        extra = f"\n\nUse o cupom {code} no carrinho para um desconto." if code else ""
-        body = (f"Olá, {o['name'].split()[0]}! Seu pedido #{o['number']} da Bíblia NFC ficou esperando o pagamento.\n"
-                f"Para retomar: {base}/loja/pedido/{o['id']}{extra}\n\nBíblia de Bolso")
-        if _send_mail(o["email"], "Sua Bíblia NFC está reservada", body):
+    rows = db.execute("""SELECT * FROM shop_orders o WHERE o.reminded=0 AND o.created<? AND o.created>?
+                           AND (o.status='pending' OR (o.status='cancelled' AND o.expired_at IS NOT NULL))
+                           AND NOT EXISTS (SELECT 1 FROM shop_orders p WHERE lower(p.email)=lower(o.email) AND p.created>=o.created
+                                           AND p.status IN ('awaiting_pix','paid','preparing','shipped','delivered'))
+                           ORDER BY o.created DESC LIMIT 20""", (cutoff, since)).fetchall()
+    for o in rows:
+        email = o["email"].lower()
+        if email in done:
+            continue
+        done.add(email)
+        extra = f"\n\nUse o cupom {code} no carrinho para ganhar um desconto." if code else ""
+        body = (f"Olá, {o['name'].split()[0]}! Você separou a Bíblia NFC, mas o pagamento não foi concluído.\n\n"
+                f"Os itens continuam esperando por você. É só voltar ao carrinho: {base}/loja/pedido/{o['id']}/retomar{extra}\n\n"
+                f"{_support_line(base)}\n\nBíblia de Bolso")
+        if _send_mail(o["email"], "Sua Bíblia NFC ficou no carrinho", body):
             with db:
-                db.execute("UPDATE shop_orders SET reminded=1 WHERE id=?", (o["id"],))
+                # Marca todas as tentativas recentes desta pessoa, para ela receber um lembrete só.
+                db.execute("""UPDATE shop_orders SET reminded=1 WHERE lower(email)=? AND created>?
+                              AND status IN ('pending','cancelled')""", (email, since))
             sent += 1
     return sent
+
+
+@bp.get("/loja/pedido/<order_id>/retomar")
+def resume(order_id):
+    """Link do lembrete: põe de volta no carrinho os itens de um pedido que não foi pago."""
+    db = get_db()
+    row = db.execute("SELECT items,status FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+    if row is None:
+        abort(404)
+    if row["status"] not in ("pending", "cancelled"):
+        return redirect(url_for("shop.order", order_id=order_id), code=303)
+    prime(db)
+    cart = dict(_cart())
+    missing = False
+    for line in json.loads(row["items"]):
+        product_row = _snap()["by_slug"].get(line.get("slug"))
+        if product_row is None or not product_row["active"]:
+            missing = True
+            continue
+        qty = min(product_row["max_qty"], max(product_row["min_qty"], int(line.get("qty") or 1)),
+                  max(available(db, product_row), 0))
+        if qty > 0:
+            cart[line["slug"]] = qty
+        else:
+            missing = True
+    session["cart"] = cart
+    _persist_cart(db)
+    if missing:
+        flash("Algum item do seu pedido acabou ou mudou. Confira o carrinho antes de pagar.")
+    return redirect(url_for("shop.cart"), code=303)
 
 
 @bp.get("/loja/tarefas")
@@ -1553,21 +1745,7 @@ def admin_order(order_id):
             elif action == "cancelar":
                 db.execute("UPDATE shop_orders SET status='cancelled' WHERE id=? AND status IN ('pending','awaiting_pix')", (order_id,))
             elif action in ("reembolsar", "reembolso_manual"):
-                if db.execute("UPDATE shop_orders SET status='refunded' WHERE id=? AND status IN ('paid','preparing','shipped','delivered')",
-                              (order_id,)).rowcount:
-                    for line in json.loads(row["items"]):
-                        db.execute("UPDATE shop_products SET stock=stock+? WHERE slug=?",
-                                   (line["qty"] * max(1, line.get("pack", 1)), line.get("base") or line["slug"]))
-                    try:
-                        import affiliates
-                        affiliates.on_shop_refund(db, row, now)
-                    except Exception:
-                        current_app.logger.warning("Falha ao estornar comissão do pedido %s", order_id)
-                    try:
-                        import notify
-                        notify.queue(db, "pedido_reembolsado", f"↩️ Pedido #{row['number']} reembolsado · {notify._money(row['total'])}")
-                    except Exception:
-                        current_app.logger.warning("Falha ao enfileirar o aviso do reembolso %s", order_id)
+                apply_refund(db, row, now)
             elif action == "nota":
                 db.execute("UPDATE shop_orders SET notes=? WHERE id=?", (_clean(request.form.get("notes"), 500), order_id))
             db.commit()
@@ -1625,7 +1803,7 @@ def _me_action(db, row, action):
             if not row["me_service"]:
                 flash("Este pedido foi feito sem cotação do Melhor Envio. Registre o envio manualmente.")
                 return back
-            document = re.sub(r"\D", "", row["document"] or request.form.get("document", ""))
+            document = clean_document(row["document"] or request.form.get("document", ""))
             if len(document) not in (11, 14):
                 flash("Informe o CPF ou CNPJ do destinatário (a transportadora exige).")
                 return back

@@ -108,6 +108,24 @@ class ReaderFlow(TestCase):
             self.assertEqual(reply.json, {"choice":choice})
         self.assertEqual(self.client.get("/privacidade").status_code, 200)
 
+    def test_cookie_choice_is_remembered_after_the_browser_closes(self):
+        self.client.get("/")
+        with self.client.session_transaction() as saved:
+            token = saved["_csrf"]
+        reply = self.client.post("/cookies", data={"choice": "essential", "csrf_token": token, "back": "/ler?x=1"})
+        self.assertEqual(reply.status_code, 302)
+        self.assertTrue(reply.headers["Location"].endswith("/ler?x=1"))
+        cookie = self.client.get_cookie("biblia_cookies")
+        self.assertEqual(cookie.value, "essential")
+        # Outro endereço nunca vira destino.
+        outside = self.client.post("/cookies", data={"choice": "essential", "csrf_token": token, "back": "//exemplo.invalid"})
+        self.assertFalse(outside.headers["Location"].startswith("//"))
+        # Navegador reaberto: a sessão some, a escolha fica e o aviso não volta.
+        later = self.app.test_client()
+        later.set_cookie("biblia_cookies", "essential")
+        page = later.get("/").get_data(as_text=True)
+        self.assertRegex(page, r'id="cookie-box"[^>]*hidden')
+
     def test_published_assets_can_be_cached_while_readings_remain_fresh(self):
         with patch.dict(os.environ, {"RENDER_GIT_COMMIT": "aa1234567890123456789"}):
             app = create_app(dict(TESTING=True, DATABASE=self.database, SECRET_KEY="teste"))

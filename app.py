@@ -56,6 +56,9 @@ import tutorial
 import verse_quality
 
 
+CONSENT_COOKIE = "biblia_cookies"          # escolha de cookies (essencial): "essential" ou "preferences"
+CONSENT_MAX_AGE = 60 * 60 * 24 * 365
+
 def session_key(directory):
     """Preserva sessões locais após reiniciar. Em produção configure SECRET_KEY."""
     configured = os.getenv("SECRET_KEY")
@@ -302,13 +305,26 @@ def create_app(config=None):
             abort(400)
         session["cookie_choice"] = choice
         target = request.form.get("back", "/")
-        # Voltamos apenas a uma página local conhecida, sem redirecionamento externo.
-        safe = target in {"/","/sobre","/privacidade","/termos","/cadastro","/entrar","/conta","/assinatura","/estudo","/buscar","/planos"}
+        # Voltamos só a um caminho deste site (nunca a outro domínio).
+        safe = (target.startswith("/") and not target.startswith("//") and "\\" not in target
+                and len(target) <= 300 and not any(ord(ch) < 32 for ch in target))
         if request.accept_mimetypes.best == "application/json":
             response = jsonify(choice=choice)
         else:
             response = redirect(target if safe else "/")
+        # A sessão de quem não tem conta acaba ao fechar o navegador; a escolha fica guardada por 12 meses.
+        response.set_cookie(CONSENT_COOKIE, choice, max_age=CONSENT_MAX_AGE, path="/", samesite="Lax",
+                            secure=app.config["SESSION_COOKIE_SECURE"], httponly=True)
         return tutorial.sync_preference_cookie(response)
+
+    @app.before_request
+    def restore_cookie_choice():
+        # Recupera a escolha guardada quando a sessão é nova (navegador reaberto).
+        # Arquivos estáticos ficam de fora para continuarem sem Set-Cookie e cacheáveis.
+        if request.endpoint != "static" and "cookie_choice" not in session:
+            saved = request.cookies.get(CONSENT_COOKIE)
+            if saved in {"essential", "preferences"}:
+                session["cookie_choice"] = saved
 
     compressible = ("text/html", "text/css", "application/javascript", "text/javascript", "application/json",
                     "image/svg+xml", "application/manifest+json", "text/plain")
