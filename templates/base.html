@@ -77,6 +77,7 @@
   <link rel="preload" href="{{ url_for('static',filename='fonts/Baskervville.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ url_for('static',filename='fonts/DM-Sans.woff2') }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ url_for('static',filename='core.css') }}">
+  {% if admin_page is defined %}<link rel="stylesheet" href="{{ url_for('static',filename='admin_panels.css') }}">{% endif %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{{ url_for('static',filename='night-all.css') }}">
   <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":["/hoje","/hoje/*","/biblia","/biblia/*","/trilhas","/trilhas/*","/praticar","/loja","/loja/*","/conta","/conta/*","/jornada","/oracao","/buscar","/biblioteca","/biblioteca/*","/quiz","/memorizar","/humor","/humor/*","/assinatura"]},{"not":{"href_matches":["/biblia/marcacoes*","/*.json","/loja/frete*","/loja/midia/*","/loja/webhook/*","/loja/finalizar*","/loja/pagar*"]}},{"not":{"selector_matches":"[data-no-prefetch], [download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
