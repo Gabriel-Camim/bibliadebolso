@@ -246,6 +246,29 @@ cookieBox.querySelector("form").addEventListener("submit", async (event) => {
   }
 });
 
+// A paisagem do versículo segue a hora de Brasília. O servidor já manda o
+// período certo; aqui só atualizamos se a aba ficar aberta ou voltar do cache.
+// Os limites são os mesmos de scene_time.py.
+const sceneClock = document.querySelector("#illustration[data-period]");
+if (sceneClock) {
+  let labels = {};
+  try { labels = JSON.parse(sceneClock.dataset.periodLabels || "{}"); } catch {}
+  const periodOf = hour => hour >= 5 && hour < 8 ? "amanhecer" : hour >= 8 && hour < 16 ? "dia"
+    : hour >= 16 && hour < 19 ? "entardecer" : "noite";
+  const updateScene = () => {
+    try {
+      const hour = Number(new Intl.DateTimeFormat("en-US", {timeZone:"America/Sao_Paulo", hour:"numeric", hourCycle:"h23"}).format(new Date()));
+      const period = periodOf(hour % 24);
+      if (sceneClock.dataset.period === period) return;
+      sceneClock.dataset.period = period;
+      if (labels[period]) sceneClock.setAttribute("aria-label", labels[period]);
+    } catch {}
+  };
+  updateScene();
+  setInterval(updateScene, 5 * 60 * 1000);
+  addEventListener("pageshow", updateScene);
+}
+
 const draw = document.querySelector("#draw");
 if (draw) {
   const scene = document.querySelector("#illustration");
