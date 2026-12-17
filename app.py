@@ -10,7 +10,7 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
-from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import HTTPException, NotFound, RequestEntityTooLarge
 
 ROOT = Path(__file__).resolve().parent
@@ -395,7 +395,12 @@ def create_app(config=None):
         if request.endpoint != "static":
             # Só respostas que se declaram públicas (mapa de páginas, imagens da loja) mantêm o cache que pediram.
             if "public" not in response.headers.get("Cache-Control", ""):
-                response.headers["Cache-Control"] = "no-store"
+                # Visitante sem conta: a página pode ficar na memória do navegador para o "voltar"
+                # (mantém a rolagem), mas é sempre conferida de novo ao abrir ou recarregar e nunca
+                # fica guardada em servidores no caminho. Com conta aberta, nada fica guardado.
+                anonymous_page = (request.method == "GET" and response.status_code == 200
+                                  and response.mimetype == "text/html" and getattr(g, "user", None) is None)
+                response.headers["Cache-Control"] = "private, no-cache" if anonymous_page else "no-store"
         elif response.status_code in (200, 206, 304) and asset_version:       # 206: o navegador pede o áudio aos pedaços (Range)
             if request.args.get("v") == file_version((request.view_args or {}).get("filename", "")):
                 response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
