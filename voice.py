@@ -25,7 +25,9 @@ import telemetry
 
 ROOT = Path(__file__).resolve().parent
 ELEVEN_MODELS = ("eleven_v4", "eleven_v4_turbo", "eleven_multilingual_v2", "eleven_v3", "eleven_flash_v2_5")
-ELEVEN_FALLBACK_MODEL = "eleven_multilingual_v2"
+# A reserva também é das baratas (US$ 0,04 por mil caracteres): se o modelo principal recusar, o áudio não passa a
+# custar o dobro.
+ELEVEN_FALLBACK_MODEL = "eleven_flash_v2_5"
 DEFAULT_ELEVEN_VOICE = "JBFqnCBsd6RMkjVDRZzb"   # "George", voz padrão da ElevenLabs. Troque por uma voz em português em /ademir/ia.
 PROVIDERS = ("elevenlabs",)
 SPEECH_SALT = "fala-v1"

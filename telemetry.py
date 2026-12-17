@@ -116,7 +116,7 @@ DEFAULT_SETTINGS = {
     "realtime_minutes_free": 0,
     "realtime_minutes_by_plan": {},         # {"plus": 120}: minutos por mês de cada plano; plano ausente usa "quem assina"
     "realtime_max_session_min": 10,         # teto de cada conversa
-    "eleven_model": os.getenv("ELEVENLABS_MODEL", "eleven_v4"),
+    "eleven_model": os.getenv("ELEVENLABS_MODEL", "eleven_v4_turbo"),   # metade do preço do v4; a narração gravada da Bíblia não passa por aqui
     "eleven_voice_id": os.getenv("ELEVENLABS_VOICE_ID", ""),
     "eleven_stability": 0.5,
     "eleven_style": 0.2,
