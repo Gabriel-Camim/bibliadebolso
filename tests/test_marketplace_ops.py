@@ -192,6 +192,24 @@ class OpsTest(TestCase):
         self.assertEqual(self.query("SELECT stage, value_cents FROM crm_leads"), [("negociacao", 900000)])
         self.assertIn("Pediu desconto", self.owner.get("/ademir/crm/leads").get_data(as_text=True))
 
+    def test_quote_request_reaches_the_seller_without_a_contact_email(self):
+        import os
+        import shop
+        sent = []
+        env = {"WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_TO": "5511999990000", "HOMOLOGACAO": ""}
+        with patch.dict(os.environ, env), \
+             patch("shop._send_mail", side_effect=lambda to, subject, text: sent.append((to, subject, text)) or True):
+            self.post(self.guest, "/loja/atacado/orcamento", name="Pedro Alves", email="pedro@example.invalid", qty="200", company="Igreja Nova")
+            with self.app.app_context():
+                seller = shop._support_email()
+        self.assertEqual(len(sent), 1)
+        self.assertEqual(sent[0][0], seller)
+        self.assertIn("Igreja Nova", sent[0][2])
+        outbox = self.query("SELECT kind, text FROM notify_outbox")
+        self.assertEqual(len(outbox), 1)
+        self.assertEqual(outbox[0][0], "orcamento_atacado")
+        self.assertIn("200 unidades", outbox[0][1])
+
     # ── CRM: nota, rastreio, e-mail ──
     def paid_order(self):
         self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
