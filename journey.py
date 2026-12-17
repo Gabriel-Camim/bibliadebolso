@@ -433,7 +433,12 @@ def memo_add():
         award("memo_add", verse_id)
     if request.headers.get("X-Requested-With") == "fetch":
         return jsonify(ok=True, added=added)
-    return redirect(request.form.get("next") or url_for("journey.memorize"), code=303)
+    target = request.form.get("next", "")
+    # Volta só a um caminho deste site, nunca a outro domínio.
+    if not (target.startswith("/") and not target.startswith("//") and "\\" not in target and len(target) <= 300
+            and not any(ord(ch) < 32 for ch in target)):
+        target = url_for("journey.memorize")
+    return redirect(target, code=303)
 
 
 @bp.post("/memorizar/avaliar")

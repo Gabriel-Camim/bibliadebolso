@@ -159,6 +159,16 @@ class JourneyTest(TestCase):
         self.post_form(self.user, "/memorizar/remover", verse_id=verse["id"])
         self.assertEqual(self.post_form(self.user, "/memorizar/adicionar", verse_id=0).status_code, 404)
 
+
+    def test_memorization_only_goes_back_inside_the_site(self):
+        verse = journey.daily_verse(self.day)
+        outside = self.post_form(self.user, "/memorizar/adicionar", verse_id=verse["id"], next="https://golpe.example/")
+        self.assertEqual(outside.headers["Location"], "/memorizar")
+        inside = self.post_form(self.user, "/memorizar/adicionar", verse_id=verse["id"], next="/hoje")
+        self.assertEqual(inside.headers["Location"], "/hoje")
+        for bad in ("//golpe.example/", "/\\golpe.example"):
+            self.assertEqual(self.post_form(self.user, "/memorizar/adicionar", verse_id=verse["id"], next=bad).headers["Location"], "/memorizar")
+
     def test_plan_day_awards_points_and_badges_unlock(self):
         from reading_plans import PLANS
         slug = next(iter(PLANS))

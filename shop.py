@@ -1176,9 +1176,10 @@ def lookup_cep(cep):
         found = {k: str(v)[:120] for k, v in found.items()}
         if found["uf"].upper() not in UFS:
             found = None
-    if found or len(_cep_cache) < 5000:
-        if found:
-            _cep_cache[cep] = (time.time(), found)
+    if found:
+        if len(_cep_cache) >= 5000:          # teto de memória: recomeça em vez de crescer sem fim
+            _cep_cache.clear()
+        _cep_cache[cep] = (time.time(), found)
     return found
 
 
@@ -1445,7 +1446,11 @@ def review(order_id):
         flash("Dê uma nota e escreva ao menos uma frase.")
         return redirect(url_for("shop.order", order_id=order_id), code=303)
     item = json.loads(row["items"])[0]
-    product_row = db.execute("SELECT id FROM shop_products WHERE slug=?", (item["slug"],)).fetchone()
+    product_row = db.execute("SELECT id FROM shop_products WHERE slug=?", (item["slug"],)).fetchone() \
+        or db.execute("SELECT id FROM shop_products WHERE slug=?", (item.get("base") or item["slug"],)).fetchone()
+    if product_row is None:              # o produto saiu da loja depois da compra
+        flash("Este produto não está mais na loja, então não dá para avaliá-lo.")
+        return redirect(url_for("shop.order", order_id=order_id), code=303)
     first = row["name"].split()[0]
     with db:
         db.execute("""INSERT OR IGNORE INTO shop_reviews(product_id,order_id,name,rating,body,created)
