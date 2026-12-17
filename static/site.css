@@ -380,10 +380,11 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .site-menu .mobile-logout {border-top:1px solid var(--line);padding-top:.3rem}
 .site-menu .mobile-logout button {border-radius:.65rem;color:var(--muted)}
 
-/* Celular: o painel ocupa a largura da tela e não repete Início, Bíblia, Hoje, Praticar e Estudo (estão na barra de abas). */
+/* Celular: o painel ocupa a largura da tela e não repete Início, Bíblia, Hoje, Praticar e Estudo (estão na barra de abas).
+   Na conversa de estudo a barra de abas some, então ali o menu mostra todos os destinos. */
 @media (max-width:48rem) {
   .site-menu > .menu-panel {position:fixed;left:.6rem;right:.6rem;width:auto;top:calc(58px + .5rem);max-height:calc(100dvh - 58px - 6.2rem - env(safe-area-inset-bottom))}
-  .site-menu .menu-destinations a:is([data-nav="inicio"],[data-nav="biblia"],[data-nav="hoje"],[data-nav="praticar"],[data-nav="estudo"]) {display:none}
+  body:not(:has(.chat-desk)) .site-menu .menu-destinations a:is([data-nav="inicio"],[data-nav="biblia"],[data-nav="hoje"],[data-nav="praticar"],[data-nav="estudo"]) {display:none}
   .site-menu .menu-destinations {grid-template-columns:1fr 1fr;gap:.3rem;padding-top:.1rem}
   .site-menu .menu-destinations a {justify-content:center;border:1px solid var(--line);background:var(--surface-2)}
 }
