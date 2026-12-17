@@ -155,6 +155,27 @@ class TrafficCounter:
 counter = TrafficCounter()
 
 
+class _CountedBody:
+    """Envolve uma resposta em fluxo (áudio, resposta da IA aos poucos) sem tamanho conhecido:
+    soma os bytes conforme saem e avisa ao fechar, sem segurar o fluxo nem esquecer de fechar o gerador."""
+
+    def __init__(self, body, done):
+        self.body, self.done, self.size = body, done, 0
+
+    def __iter__(self):
+        for chunk in self.body:
+            self.size += len(chunk) if isinstance(chunk, (bytes, bytearray, memoryview)) else len(str(chunk).encode())
+            yield chunk
+
+    def close(self):
+        try:
+            close = getattr(self.body, "close", None)
+            if close:
+                close()
+        finally:
+            self.done(self.size)
+
+
 def install(app):
     """Liga o bloqueio dos robôs de treino de IA e o resumo de tráfego. Registre antes da compressão,
     porque o Flask roda os after_request de trás para frente e o tamanho contado deve ser o já comprimido."""
@@ -176,11 +197,22 @@ def install(app):
             name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
             # HEAD, 304 e 204 só mandam cabeçalhos: o Content-Length ainda fala do arquivo, não do que saiu.
             no_body = request.method == "HEAD" or response.status_code in (204, 304) or response.status_code < 200
-            size = 0 if no_body else (response.content_length or 0)
-            line = counter.add(name, request.path, size, blocked=blocked and response.status_code == 403,
-                               ip=core.client_ip() if name == "navegador" else "")
-            if line:
-                print(line, flush=True)
+            path, ip = request.path, core.client_ip() if name == "navegador" else ""
+            denied = blocked and response.status_code == 403
+
+            def record(size):
+                try:
+                    line = counter.add(name, path, size, blocked=denied, ip=ip)
+                    if line:
+                        print(line, flush=True)
+                except Exception as error:     # o resumo nunca pode derrubar uma página
+                    app.logger.warning("Falha no resumo de tráfego: %s", type(error).__name__)
+
+            if not no_body and response.content_length is None and response.is_streamed:
+                # Fluxo sem tamanho: conta o que de fato sair, quando a resposta for fechada.
+                response.response = _CountedBody(response.response, record)
+            else:
+                record(0 if no_body else (response.content_length or 0))
         except Exception as error:     # o resumo nunca pode derrubar uma página
             app.logger.warning("Falha no resumo de tráfego: %s", type(error).__name__)
         return response

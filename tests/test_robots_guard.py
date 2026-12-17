@@ -136,3 +136,26 @@ class NoSite(TestCase):
         after = robots_guard.counter.total
         if after[0] == before[0] + 1:
             self.assertEqual(after[1], before[1])
+
+    def test_streamed_bytes_are_counted_when_sent(self):
+        from flask import Response
+        app = self.build(HOMOLOGACAO="")
+        closed = []
+
+        def body():
+            try:
+                yield b"a" * 1000
+                yield "é" * 500          # texto vira 1000 bytes em UTF-8
+            finally:
+                closed.append(True)
+
+        app.add_url_rule("/teste-fluxo", "teste_fluxo", lambda: Response(body(), mimetype="audio/mpeg"))
+        client = app.test_client()
+        before = robots_guard.counter.total[:]
+        page = client.get("/teste-fluxo", headers={"User-Agent": CHROME})
+        self.assertEqual(len(page.get_data()), 2000)
+        page.close()
+        self.assertEqual(closed, [True])           # o gerador continua sendo fechado
+        after = robots_guard.counter.total
+        if after[0] == before[0] + 1:
+            self.assertEqual(after[1] - before[1], 2000)
