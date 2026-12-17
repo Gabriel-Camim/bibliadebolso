@@ -236,6 +236,35 @@ class ShopTest(TestCase):
         self.post(self.owner, "/ademir/loja/avaliacoes", id=review_id, action="aprovar")
         self.assertIn("compra verificada", self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
 
+
+    def test_review_of_a_product_removed_from_the_shop_is_explained(self):
+        self.add(self.guest, 1)
+        self.checkout(self.guest, method="pix")
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="enviar", carrier="Correios", tracking="AA1")
+        with self.app.app_context():
+            with get_db() as db:
+                db.execute("DELETE FROM shop_products")
+        response = self.post(self.guest, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito, chegou rápido!")
+        self.assertEqual(response.status_code, 303)
+        self.assertEqual(self.query("SELECT count(*) FROM shop_reviews"), [(0,)])
+
+    def test_cep_cache_stays_bounded(self):
+        import shop
+        reply = type("R", (), {"status_code": 200, "json": lambda self: {"logradouro": "Rua", "bairro": "B", "localidade": "C", "uf": "SP"}})()
+        saved = dict(shop._cep_cache)
+        try:
+            shop._cep_cache.clear()
+            shop._cep_cache.update({f"{n:08d}": (time.time(), {}) for n in range(5000)})
+            with patch("shop.requests.get", return_value=reply):
+                self.assertEqual(shop.lookup_cep("99999-999")["city"], "C")
+            self.assertLessEqual(len(shop._cep_cache), 5000)
+            self.assertIn("99999999", shop._cep_cache)
+        finally:
+            shop._cep_cache.clear()
+            shop._cep_cache.update(saved)
+
     def test_shop_coupon_and_affiliate_commission(self):
         self.post(self.partner, "/afiliados", accept="on")
         code = self.query("SELECT code FROM affiliates")[0][0]

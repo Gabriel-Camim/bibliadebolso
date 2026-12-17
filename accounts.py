@@ -200,7 +200,7 @@ def _remember_user(key, row):
 
 
 def forget_user(user_id=None):
-    for key in [k for k in _user_cache if user_id is None or k[0] == user_id]:
+    for key in [k for k in list(_user_cache) if user_id is None or k[0] == user_id]:   # cópia: outra thread pode gravar agora
         _user_cache.pop(key, None)
 
 
