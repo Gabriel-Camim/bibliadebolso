@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% set admin_page = true %}{# carrega admin_panels.css, fora do pacote de todo visitante #}
 {% from "_admin_ui.html" import nav %}
 {% block title %}Frete e regras · loja{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
