@@ -174,8 +174,9 @@ def install(app):
     def count_traffic(response):
         try:
             name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
-            # HEAD só manda cabeçalhos: o Content-Length fala do GET, não do que saiu.
-            size = 0 if request.method == "HEAD" else (response.content_length or 0)
+            # HEAD, 304 e 204 só mandam cabeçalhos: o Content-Length ainda fala do arquivo, não do que saiu.
+            no_body = request.method == "HEAD" or response.status_code in (204, 304) or response.status_code < 200
+            size = 0 if no_body else (response.content_length or 0)
             line = counter.add(name, request.path, size, blocked=blocked and response.status_code == 403,
                                ip=core.client_ip() if name == "navegador" else "")
             if line:

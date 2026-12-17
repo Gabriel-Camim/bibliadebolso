@@ -123,3 +123,16 @@ class NoSite(TestCase):
         after = robots_guard.counter.total
         if after[0] == before[0] + 1:
             self.assertEqual(after[1], before[1])
+
+    def test_not_modified_counts_no_body(self):
+        client = self.build(HOMOLOGACAO="").test_client()
+        first = client.get("/static/bible_browser.css", headers={"User-Agent": CHROME})
+        self.assertEqual(first.status_code, 200)
+        tag = first.headers.get("ETag")
+        self.assertTrue(tag)
+        before = robots_guard.counter.total[:]
+        again = client.get("/static/bible_browser.css", headers={"User-Agent": CHROME, "If-None-Match": tag})
+        self.assertEqual(again.status_code, 304)
+        after = robots_guard.counter.total
+        if after[0] == before[0] + 1:
+            self.assertEqual(after[1], before[1])
