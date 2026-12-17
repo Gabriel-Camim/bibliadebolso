@@ -9,7 +9,7 @@
 .bible-jump small:not(:empty) {display:block;margin-top:.5rem;color:#84482d;font-size:.8rem}
 .concordance-link {display:inline-flex;align-items:center;gap:.4rem;margin-top:.65rem;color:#43533e;font-size:.82rem;text-underline-offset:.2em}
 .bible-jump small[data-found]:not(:empty) {color:#4c5649}
-.jump-results {list-style:none;margin:.6rem 0 0;padding:0;display:grid;gap:.35rem}
+.jump-results {list-style:none;margin:.6rem 0 0;padding:0 .15rem 0 0;display:grid;gap:.35rem;max-height:min(16rem,36dvh);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .jump-results a {display:block;padding:.5rem .6rem;border:1px solid #d9d6c3;border-radius:.4rem;background:#fffcf5;color:#343d32;text-decoration:none;font-size:.82rem;line-height:1.45}
 .jump-results a:hover, .jump-results a:focus-visible {border-color:#817040}
 .jump-results strong {display:block;margin-bottom:.15rem;font:600 .78rem/1.4 var(--sans);color:#354635}
