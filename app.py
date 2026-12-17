@@ -10,8 +10,8 @@ from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
-from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
-from werkzeug.exceptions import HTTPException, NotFound
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
+from werkzeug.exceptions import HTTPException, NotFound, RequestEntityTooLarge
 
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
@@ -414,6 +414,13 @@ def create_app(config=None):
     @app.errorhandler(OverflowError)
     def number_too_large(error):
         return readable_error(NotFound())
+
+    @app.errorhandler(RequestEntityTooLarge)
+    def upload_too_large(error):
+        if request.endpoint == "panel.avatar_upload":        # foto de celular grande: volta ao perfil com o motivo
+            flash("A foto passa de 4 MB. Escolha uma menor ou tire um print dela.")
+            return redirect(url_for("panel.profile_edit"), code=303)
+        return readable_error(error)
 
     @app.errorhandler(HTTPException)
     def readable_error(error):
