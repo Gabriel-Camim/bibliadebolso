@@ -67,7 +67,7 @@ class VoiceTest(TestCase):
         with app.app_context(), patch("voice.requests.post", return_value=Reply()) as post:
             audio, cached, model = voice.synthesize("Salmos 23:1")
             again = voice.synthesize("Salmos 23:1")
-        self.assertEqual((audio, cached, model), (b"ID3audio", False, "eleven_v4"))
+        self.assertEqual((audio, cached, model), (b"ID3audio", False, "eleven_v4_turbo"))
         self.assertTrue(again[1])
         self.assertEqual(post.call_count, 1)
         url = post.call_args.args[0]
@@ -80,7 +80,7 @@ class VoiceTest(TestCase):
         app = self.build(OPENAI_API_KEY="sk-a", ELEVENLABS_API_KEY="xi-b")
         with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=422), Reply()]) as post:
             _, _, model = voice.synthesize("Olá")
-        self.assertEqual(model, "eleven_multilingual_v2")
+        self.assertEqual(model, "eleven_flash_v2_5")
         self.assertEqual(post.call_count, 2)
         with app.app_context(), patch("voice.requests.post", side_effect=[Reply(status=401), Reply()]) as post, \
                 self.assertRaises(RuntimeError):
@@ -274,3 +274,15 @@ class VoiceTest(TestCase):
             telemetry.record_ai(get_db(), "tts", user_id=1, model="eleven_v4", chars=2000, seconds=120)
             row = get_db().execute("SELECT cost_usd FROM ai_usage WHERE model='eleven_v4'").fetchone()
         self.assertAlmostEqual(row["cost_usd"], 0.16, places=6)       # 2 mil caracteres × US$ 0,08 por mil
+
+
+class CheapVoiceTest(TestCase):
+    def test_spoken_answers_and_their_backup_use_the_half_price_models(self):
+        import telemetry
+        prices = telemetry.DEFAULT_PRICES
+        main = telemetry.DEFAULT_SETTINGS["eleven_model"]
+        self.assertIn(main, voice.ELEVEN_MODELS)
+        self.assertIn(voice.ELEVEN_FALLBACK_MODEL, voice.ELEVEN_MODELS)
+        self.assertNotEqual(main, voice.ELEVEN_FALLBACK_MODEL)          # a reserva é outro modelo de verdade
+        for model in (main, voice.ELEVEN_FALLBACK_MODEL):
+            self.assertLessEqual(prices[model]["per_1k_chars"], prices["eleven_v4"]["per_1k_chars"] / 2, model)

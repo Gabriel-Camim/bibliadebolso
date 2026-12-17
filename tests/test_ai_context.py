@@ -68,7 +68,7 @@ class AiContextTest(TestCase):
         self.assertEqual(post.call_count, 1)
         sent = post.call_args.kwargs["json"]
         self.assertIn("Contexto A.", sent["text"])        # texto montado no servidor
-        self.assertEqual(sent["model_id"], "eleven_v4")
+        self.assertEqual(sent["model_id"], "eleven_v4_turbo")
         self.assertIn("api.elevenlabs.io", post.call_args.args[0])
         self.assertNotIn("xi-teste", first.get_data(as_text=True))
 
