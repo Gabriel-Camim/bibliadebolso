@@ -137,7 +137,7 @@ class ReaderFlow(TestCase):
         # Cada arquivo leva a impressão do próprio conteúdo, não a da publicação: o que não mudou continua no cache.
         self.assertIn(f"core.css?v={stamp}", page.get_data(as_text=True))
         self.assertNotIn("core.css?v=aa1234567890", page.get_data(as_text=True))
-        self.assertEqual(page.headers["Cache-Control"], "no-store")
+        self.assertEqual(page.headers["Cache-Control"], "private, no-cache")
         with client.get(f"/static/core.css?v={stamp}") as css:
             self.assertIn("immutable", css.headers["Cache-Control"])
             self.assertNotIn("Set-Cookie", css.headers)
