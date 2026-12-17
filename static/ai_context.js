@@ -40,7 +40,10 @@
       stopVoice();
       root.dataset.verseId = id;
       root.querySelectorAll("[data-aic-chat]").forEach(a => { a.href = `/estudar/${id}?voz=1`; });
-      body.innerHTML = '<div class="aic-thinking" data-aic-thinking role="status"><i></i><i></i><i></i><span>Lendo o versículo…</span></div>';
+      // A região é anunciada pelo leitor de tela. Enquanto a nota "pensa" e aparece palavra por palavra,
+      // aria-busy segura o anúncio, que sai uma vez só com o texto inteiro.
+      body.setAttribute("aria-busy", "true");
+      body.innerHTML = '<div class="aic-thinking" data-aic-thinking><i></i><i></i><i></i><span>Lendo o versículo…</span></div>';
       const began = performance.now();
       let data = cache.get(id);
       try {
@@ -50,7 +53,7 @@
           data = await response.json();
           cache.set(id, data);
         }
-      } catch { if (token === run) body.innerHTML = '<p class="aic-error">Não foi possível carregar a nota agora.</p>'; return; }
+      } catch { if (token === run) { body.innerHTML = '<p class="aic-error">Não foi possível carregar a nota agora.</p>'; body.setAttribute("aria-busy", "false"); } return; }
       if (token !== run) return;
       // "Pensando": 5 s antes de a nota começar a aparecer, contados desde o clique (a busca já faz parte da espera).
       // Um toque na animação pula a espera.
@@ -87,10 +90,12 @@
         if (token !== run) return;
       }
       body.removeEventListener("click", skip);
+      body.setAttribute("aria-busy", "false");
     }
 
     function render(data) {
       body.innerHTML = "";
+      body.setAttribute("aria-busy", "false");
       if (data.titulo && data.ai) { const t = document.createElement("h3"); t.className = "aic-title"; t.textContent = data.titulo; body.append(t); }
       for (const [key, name] of SECTIONS) {
         if (!data[key]) continue;

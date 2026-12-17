@@ -7,7 +7,7 @@
       <a class="aic-btn" data-aic-chat href="{{ url_for('study.start', verse_id=verse.id, voz=1) }}">{{ icon('mic',16) }} <span>Conversar</span></a>
     </div>
   </header>
-  <div class="aic-body" data-aic-body aria-live="polite">
+  <div class="aic-body" data-aic-body aria-live="polite" aria-busy="true">
     <div class="aic-thinking" data-aic-thinking><i></i><i></i><i></i><span>Preparando a nota deste versículo…</span></div>
   </div>
   <p class="aic-foot">A IA pode errar. Confira sempre o texto bíblico e, se quiser, <a data-aic-chat href="{{ url_for('study.start', verse_id=verse.id, voz=1) }}">pergunte mais</a>.</p>
