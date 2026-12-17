@@ -19,8 +19,9 @@ Texto livre só chega se você escreveu para o número do site nas últimas 24 h
 aprovação e defina `WHATSAPP_TEMPLATE=nome_do_modelo` (e `WHATSAPP_LANG`, se não for `pt_BR`).
 
 ## Relatório diário
-Defina `CRON_TOKEN` e agende (cron da Render, ou qualquer agendador) uma chamada por dia a
-`https://SEU-DOMINIO/loja/tarefas?token=SEU_CRON_TOKEN&relatorio=1`. Essa mesma rotina envia e-mails pendentes e a fila de
+Defina `CRON_TOKEN` e agende (cron da Render, ou qualquer agendador) uma chamada a
+`https://SEU-DOMINIO/loja/tarefas` com o cabeçalho `X-Cron-Token: SEU_CRON_TOKEN` (de hora em hora para os lembretes,
+e uma vez por dia com `?relatorio=1`). O token no cabeçalho não aparece nos registros de acesso. Essa mesma rotina envia e-mails pendentes e a fila de
 avisos. O botão "Enviar relatório agora" faz o mesmo sob demanda.
 
 ## Como é seguro
