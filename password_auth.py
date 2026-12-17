@@ -39,6 +39,13 @@ RENDER_BURST = {"signup":24, "login":120, "recovery":30}
 RESET_LIFETIME = 30 * 60
 # A resposta pública não espera o provedor de e-mail. A fila tem um limite
 # para um pico de solicitações não consumir a memória disponível.
+# Cada hash scrypt usa cerca de 32 MiB. Com 16 linhas de atendimento, uma
+# rajada de entradas e cadastros passaria dos 512 MB do servidor. Só dois
+# hashes rodam ao mesmo tempo; quem espera demais recebe "tente de novo".
+HASH_SLOTS = BoundedSemaphore(int(os.getenv("PASSWORD_HASH_SLOTS") or 2))
+HASH_WAIT = 15
+# Campo que fica invisível para pessoas. Robôs que preenchem tudo o completam.
+TRAP_FIELD = "endereco_do_site"
 MAIL_POOL = ThreadPoolExecutor(max_workers=2, thread_name_prefix="recuperacao")
 MAIL_SLOTS = BoundedSemaphore(16)
 LOCAL_PART = re.compile(r"[a-zA-Z0-9!#$%&'*+\/=?^_`{|}~.-]+")
@@ -93,6 +100,33 @@ def _username_key(value):
     return " ".join(name.split()).casefold()
 
 
+def _with_hash_slot(work, *args, **options):
+    """Roda um hash caro dentro do limite de memória do servidor."""
+    if not HASH_SLOTS.acquire(timeout=HASH_WAIT):
+        raise ServiceUnavailable(description="Muitas pessoas entrando ao mesmo tempo. Tente novamente em instantes.")
+    try:
+        return work(*args, **options)
+    finally:
+        HASH_SLOTS.release()
+
+
+def _hash_password(password):
+    return _with_hash_slot(generate_password_hash, password, method=HASH_METHOD)
+
+
+def _password_matches(hashed, password):
+    return _with_hash_slot(check_password_hash, hashed, password)
+
+
+def _cloudflare_ip():
+    """IP do visitante quando o pedido passou pela Cloudflare; vazio se não passou."""
+    for name in ("CF-Connecting-IP", "True-Client-IP"):
+        value = (request.headers.get(name) or "").strip()
+        if value and len(value) <= 45:
+            return value
+    return ""
+
+
 def _bucket(kind, value):
     """A janela de tentativas armazena uma chave opaca, sem IP ou e-mail em claro."""
     secret = current_app.secret_key
@@ -106,8 +140,14 @@ def _origin_limits(action, maximum):
     if os.environ.get("RENDER") == "true":
         # A sessão assinada separa leitores legítimos. Um teto geral curto
         # limita o custo de gerar hashes e cadastros mesmo com cookies novos.
-        return [(_bucket(action + "-session", session["_csrf"]), maximum, WINDOW),
-                (_bucket(action + "-service", "render"), RENDER_BURST[action], 60)]
+        limits = [(_bucket(action + "-session", session["_csrf"]), maximum, WINDOW),
+                  (_bucket(action + "-service", "render"), RENDER_BURST[action], 60)]
+        # Sem um teto por IP, um robô que troca de sessão gasta sozinho o teto
+        # geral e trava o cadastro e a entrada de todo mundo.
+        address = _cloudflare_ip()
+        if address:
+            limits.insert(0, (_bucket(action + "-address", address), maximum, WINDOW))
+        return limits
     return [(_bucket(action + "-address", client_ip()), maximum, WINDOW)]
 
 
@@ -264,13 +304,13 @@ def reset():
         return render_template("account_recovery.html", reset=True, error=invalid), 400
     password = request.form.get("new_password", "")
     if (not 12 <= len(password) <= 128 or password != request.form.get("repeat_password")
-            or check_password_hash(credential["password_hash"], password)):
+            or _password_matches(credential["password_hash"], password)):
         return render_template("account_recovery.html", reset=True, token=token,
                                error="Use uma senha nova de 12 a 128 caracteres e repita-a nos dois campos."), 400
 
     # O UPDATE verifica a versão no instante de gravar. Mesmo duas abas com
     # links válidos da mesma conta só conseguem trocar aquela versão uma vez.
-    hashed = generate_password_hash(password, method=HASH_METHOD)
+    hashed = _hash_password(password)
     with db:
         changed = db.execute("UPDATE password_credentials SET password_hash=?,version=version+1 "
                              "WHERE user_id=? AND version=?", (hashed, user_id, version)).rowcount
@@ -306,6 +346,9 @@ def signup():
         errors["accept_policies"] = "Leia e marque o aceite dos termos e da política de privacidade."
     if errors:
         return _signup_problem(errors, 422)
+    if request.form.get(TRAP_FIELD):
+        # Não gasta o teto geral de cadastros nem calcula hash para um robô.
+        return _signup_problem({"wait": "Não foi possível concluir o cadastro. Tente novamente."}, 422)
 
     # Corrigir um campo não consome o orçamento de cadastros. O limite ainda
     # é reservado antes de calcular o hash caro e antes de gravar o usuário.
@@ -318,7 +361,7 @@ def signup():
     # O identificador interno aleatório cabe na tabela original. Ele não usa
     # o e-mail como prova de identidade e não concede acesso administrativo.
     display_name = request.form.get("name", "").strip()[:200] or username
-    hashed = generate_password_hash(password, method=HASH_METHOD)
+    hashed = _hash_password(password)
     db = get_db()
     try:
         with db:
@@ -382,7 +425,7 @@ def login():
         return _limited(remaining)
     # Mesmo um usuário inexistente passa pela verificação de um hash válido.
     # Evitamos assim uma resposta rápida que denunciaria quais e-mails existem.
-    valid = 0 < len(password) <= 128 and check_password_hash(user["password_hash"] if user else DUMMY_HASH, password)
+    valid = 0 < len(password) <= 128 and _password_matches(user["password_hash"] if user else DUMMY_HASH, password)
     if not valid or user is None:
         return _return_to("accounts.login", "Usuário, e-mail ou senha incorretos.", destination)
     with db:
@@ -422,10 +465,10 @@ def change_password():
         return _limited(remaining)
     db = get_db()
     credential = db.execute("SELECT password_hash,version FROM password_credentials WHERE user_id=?", (user["id"],)).fetchone()
-    if not credential or not 0 < len(old) <= 128 or not check_password_hash(credential["password_hash"], old):
+    if not credential or not 0 < len(old) <= 128 or not _password_matches(credential["password_hash"], old):
         flash("Confira a sua senha atual.")
         return redirect(return_path, code=303)
-    hashed = generate_password_hash(new, method=HASH_METHOD)
+    hashed = _hash_password(new)
     with db:
         # A versão impede que duas abas usando a senha antiga substituam uma
         # a alteração da outra. Cada gravação bem-sucedida avança a versão.

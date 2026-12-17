@@ -48,6 +48,8 @@
           <label>E-mail<input type="email" name="email" value="{{ fields.get('email','') }}" autocomplete="email" maxlength="254" {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %} required></label>
           {% if errors.email %}<small class="account-error" id="email-error">{{ errors.email }}</small>{% endif %}
           {{ phone_field(fields.get('phone',''), errors.get('phone')) }}
+          {# Fica fora da tela e fora do leitor de tela: só robôs preenchem. #}
+          <div class="account-trap" aria-hidden="true"><label>Endereço do site<input name="endereco_do_site" value="" tabindex="-1" autocomplete="off"></label></div>
         {% else %}
           <label>Nome de usuário ou e-mail<input name="login" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
         {% endif %}
