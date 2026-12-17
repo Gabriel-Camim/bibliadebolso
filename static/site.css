@@ -110,8 +110,8 @@ h2 {font-size:1.85rem;line-height:1.2;font-weight:500;letter-spacing:-.025em}
 .mobile-nav summary,.appearance summary {display:flex;gap:.48rem;align-items:center;list-style:none}
 .mobile-nav summary {border:1px solid var(--line-2);border-radius:99px;padding:.45rem .8rem;background:var(--surface);font-size:.86rem;font-weight:600}
 .mobile-nav summary::-webkit-details-marker,.appearance summary::-webkit-details-marker {display:none}
-.mobile-nav nav {position:absolute;right:0;top:calc(100% + 12px);z-index:35;min-width:13rem;background:var(--surface);border:1px solid var(--line);padding:.4rem;box-shadow:var(--shadow-2);border-radius:1rem}
-.mobile-nav nav a {display:block;padding:.65rem .9rem;border-radius:.65rem;text-decoration:none;font-weight:550}
+.mobile-nav > nav {position:absolute;right:0;top:calc(100% + 12px);z-index:35;min-width:13rem;background:var(--surface);border:1px solid var(--line);padding:.4rem;box-shadow:var(--shadow-2);border-radius:1rem}
+.mobile-nav > nav a {display:block;padding:.65rem .9rem;border-radius:.65rem;text-decoration:none;font-weight:550}
 .mobile-nav a:hover {background:var(--surface-3)}
 .mobile-nav a[aria-current] {background:var(--accent);color:var(--accent-ink)}
 
@@ -332,17 +332,15 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 /* Texto só para leitores de tela (título da página, legendas). */
 .visually-hidden {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
-/* ───────── Barra do computador (sprint de design, dez/2026) ─────────
-   Antes, abaixo de 92rem (1472px) toda a navegação virava um botão "Menu": em notebooks
-   de 1280 a 1440px não havia nenhum link visível. Agora os seis destinos principais
-   ficam sempre à vista a partir de 64rem (1024px), e o resto (Sobre nós, Ajude-nos, Biblioteca,
-   Orar, Tutorial, Sons) vai para "Mais". O tutorial vira um ícone discreto, para que
-   "Entrar" seja o botão de conta mais claro do topo. */
-.mobile-nav .more-word {display:none}
+/* ───────── Topo e menu (sprints de design, dez/2026) ─────────
+   Topo: marca, seis destinos (a partir de 1024px), Buscar, Menu e Conta. Os destinos têm
+   os mesmos nomes no topo, no menu e na barra de abas. O painel do menu agrupa o resto:
+   Ferramentas, Ajustes (tema, sons, tutorial) e Bíblia de Bolso. No celular ele não repete
+   o que já está na barra de abas. */
 @media (min-width:48.01rem) {
-  .tutorial-launch {min-width:2.4rem;min-height:2.4rem;padding:0;border-color:var(--line-2);background:var(--surface);color:var(--ink)}
-  .tutorial-launch:hover {background:var(--surface-2);border-color:var(--gold)}
-  .tutorial-launch .tutorial-word {display:none}
+  .nav-account .tutorial-launch {min-width:2.4rem;min-height:2.4rem;padding:0;border-color:var(--line-2);background:var(--surface);color:var(--ink)}
+  .nav-account .tutorial-launch:hover {background:var(--surface-2);border-color:var(--gold)}
+  .nav-account .tutorial-launch .tutorial-word {display:none}
   .tutorial-question {border-width:1.5px;font-size:.78rem}
 }
 @media (min-width:64rem) {
@@ -350,12 +348,50 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .main-nav {display:flex;gap:.1rem;padding:.22rem;margin-inline:auto}
   .main-nav a {padding:.42rem .78rem;font-size:.86rem}
   .mobile-nav {display:block}
-  .mobile-nav .menu-word {display:none}
-  .mobile-nav .more-word {display:inline}
-  .mobile-nav nav .nav-primary {display:none}
   .nav-account {gap:.38rem}
-  .nav-account .tutorial-launch,.nav-account .sound-launch {display:none}
+  .menu-destinations {display:none!important}
+  .site-menu .menu-destinations + .menu-group {border-top:0}
 }
 @media (min-width:64rem) and (max-width:80rem) {
   .main-nav a {padding:.42rem .55rem;font-size:.84rem}
 }
+
+.site-menu > .menu-panel {
+  position:absolute;right:0;top:calc(100% + 12px);z-index:35;width:min(20rem,calc(100vw - 1.5rem));
+  display:grid;gap:.15rem;padding:.45rem;max-height:calc(100dvh - 5.5rem);overflow:auto;overscroll-behavior:contain;
+  background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;box-shadow:var(--shadow-2)
+}
+.site-menu .menu-group {display:grid;gap:.05rem;padding:.35rem 0;margin:0}
+.site-menu .menu-group + .menu-group {border-top:1px solid var(--line)}
+.site-menu .menu-title {margin:.15rem .75rem .3rem;font:650 .72rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.site-menu .menu-group a,.site-menu .mobile-tour {display:flex;align-items:center;gap:.65rem;min-height:2.6rem;padding:.5rem .75rem;border-radius:.65rem;font-weight:550;text-decoration:none;color:var(--ink)}
+.site-menu .menu-group a svg,.site-menu .mobile-tour svg {flex:none;color:var(--gold-ink)}
+.site-menu .menu-group a:hover,.site-menu .mobile-tour:hover {background:var(--surface-3)}
+.site-menu .menu-group a[aria-current] {background:var(--accent);color:var(--accent-ink)}
+.site-menu .menu-group a[aria-current] svg {color:inherit}
+.site-menu .menu-destinations a {font:600 1.02rem/1.2 var(--serif);letter-spacing:-.01em}
+.site-menu .menu-about a {min-height:2.3rem;font-size:.9rem;color:var(--muted)}
+.site-menu .menu-about a:hover {color:var(--ink)}
+.theme-choice {display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;margin:0 .4rem .3rem;padding:.22rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface-2)}
+.theme-choice[hidden] {display:none}
+.theme-choice button {display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.3rem;border:0;border-radius:.6rem;background:transparent;color:var(--muted);font:600 .84rem var(--sans);cursor:pointer}
+.theme-choice button:hover {color:var(--ink)}
+.theme-choice button[aria-checked="true"] {background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.site-menu .mobile-logout {border-top:1px solid var(--line);padding-top:.3rem}
+.site-menu .mobile-logout button {border-radius:.65rem;color:var(--muted)}
+
+/* Celular: o painel ocupa a largura da tela e não repete Início, Bíblia, Hoje, Praticar e Estudo (estão na barra de abas).
+   Na conversa de estudo a barra de abas some, então ali o menu mostra todos os destinos. */
+@media (max-width:48rem) {
+  .site-menu > .menu-panel {position:fixed;left:.6rem;right:.6rem;width:auto;top:calc(58px + .5rem);max-height:calc(100dvh - 58px - 6.2rem - env(safe-area-inset-bottom))}
+  body:not(:has(.chat-desk)) .site-menu .menu-destinations a:is([data-nav="inicio"],[data-nav="biblia"],[data-nav="hoje"],[data-nav="praticar"],[data-nav="estudo"]) {display:none}
+  .site-menu .menu-destinations {grid-template-columns:1fr 1fr;gap:.3rem;padding-top:.1rem}
+  .site-menu .menu-destinations a {justify-content:center;border:1px solid var(--line);background:var(--surface-2)}
+}
+
+/* Sprint 2: o brilho girando em volta de "Estudar com a IA" foi desligado. Era o único
+   efeito "tecnológico" num site de tom sereno; o botão já se destaca pela cor sólida.
+   A classe continua no HTML (o sorteio a reinicia); para religar, apague esta regra. */
+.ai-attention::before,.ai-attention::after {content:none;animation:none}
+/* Sprint 2: no computador a sacola já está no topo; o botão flutuante só aparece no celular e no tablet. */
+@media (min-width:64rem) {.cart-fab {display:none}}

@@ -49,7 +49,7 @@ class JourneyTest(TestCase):
 
     def test_visitor_on_today_is_offered_signup_and_login_that_come_back(self):
         html = self.visitor.get("/hoje").get_data(as_text=True)
-        self.assertIn("Criar conta para contar minha sequência", html)
+        self.assertIn("Crie uma conta para guardar a sequência", html)
         self.assertNotIn("Entrar para contar minha sequência", html)     # o botão dizia "Entrar" e abria o cadastro
         self.assertIn('href="/cadastro?next=/hoje"', html)
         self.assertIn('href="/entrar?next=/hoje"', html)

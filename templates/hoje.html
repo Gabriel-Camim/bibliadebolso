@@ -22,9 +22,6 @@
         {% if g.user %}
           {% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
           {% else %}<button class="button primary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}
-        {% else %}
-          <a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Criar conta para contar minha sequência</a>
-          <a class="button secondary" href="{{ url_for('accounts.login', next=url_for('journey.hoje')) }}">Já tenho conta</a>
         {% endif %}
         <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-verse="{{ verse.id }}" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
         {% if g.user %}
@@ -61,7 +58,12 @@
         <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Fixe a Palavra na memória</small></span><span class="reward">+5</span></a></li>
       </ul>
       {% if state.bonus %}<p class="bonus-note done-badge">{{ icon('trophy',16) }} Bônus de +15 pontos garantido hoje.</p>{% endif %}
-      {% if not g.user %}<p class="bonus-note">Entre na sua conta para guardar a sequência, os pontos e as conquistas.</p>{% endif %}
+      {# Para quem não entrou, o convite fica onde o ganho é visível: ao lado das missões e dos pontos. #}
+      {% if not g.user %}<div class="quest-join">
+        <p>Crie uma conta para guardar a sequência, os pontos e as conquistas.</p>
+        <div class="btn-row"><a class="button primary" href="{{ url_for('accounts.signup', next=url_for('journey.hoje')) }}">{{ icon('flame',17) }} Criar conta</a>
+        <a class="link-quiet" href="{{ url_for('accounts.login', next=url_for('journey.hoje')) }}">Já tenho conta</a></div>
+      </div>{% endif %}
     </section>
     <a class="practice-card" href="{{ url_for('reading_plans.index') }}"><span class="glyph">{{ icon('path',22) }}</span><h2>Trilhas de estudo</h2><p>Um caminho curto por tema, com contexto e uma prática por dia. Cada dia concluído rende +15.</p></a>
     <a class="practice-card" href="{{ url_for('prayer.room') }}"><span class="glyph">{{ icon('heart',22) }}</span><h2>Ambiente de oração</h2><p>Um altar com velas, música suave e a presença de Cristo para você orar com calma.</p></a>

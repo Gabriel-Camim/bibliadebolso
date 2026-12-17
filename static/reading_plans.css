@@ -127,3 +127,5 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 .rp-caption .rp-need{margin:.9rem 0 .4rem}
 .rp-caption p:not(.rp-need){margin:0 0 1rem}
 .rp-card-meta{margin-top:auto}
+/* Sprint 2: no catálogo o cartão tem um texto só (para quem é a trilha), em tamanho de leitura. */
+.rp-caption .rp-need{margin:.9rem 0 1rem;font-style:normal;opacity:1;font-size:.98rem;color:var(--ink-2,#4f564b)}
