@@ -246,13 +246,18 @@ def quote_request():
     if recent >= 3:
         flash("Recebemos seus pedidos de orçamento. Responderemos em breve.")
         return redirect(url_for("shop.wholesale"), code=303)
+    qty, company = _int(form.get("qty"), 0, 0, 1_000_000), _clean(form.get("company"), 120)
+    who = f"{name} ({company})" if company else name
     with db:
         db.execute("""INSERT INTO crm_leads(created,updated,source,name,email,phone,company,qty,message) VALUES(?,?,?,?,?,?,?,?,?)""",
-                   (_now(), _now(), "atacado", name, email, _clean(form.get("phone"), 30), _clean(form.get("company"), 120),
-                    _int(form.get("qty"), 0, 0, 1_000_000), (form.get("message") or "").strip()[:800]))
-    notify = shop.setting("contact_email")
-    if notify:
-        shop._send_mail(notify, "Novo pedido de orçamento (atacado)", f"{name} <{email}> quer {_int(form.get('qty'))} unidades.\nAbra o CRM para responder.")
+                   (_now(), _now(), "atacado", name, email, _clean(form.get("phone"), 30), company,
+                    qty, (form.get("message") or "").strip()[:800]))
+        # A página promete resposta em 1 dia útil, então o aviso não pode depender só do e-mail de contato do painel:
+        # sem ele, vai para o e-mail de quem vende; e também pelo WhatsApp, quando estiver configurado.
+        import notify
+        notify.queue(db, "orcamento_atacado", f"Novo pedido de orçamento (atacado): {who} quer {qty} unidades. Abra o CRM para responder.")
+    shop._send_mail(shop.setting("contact_email") or shop._support_email(), "Novo pedido de orçamento (atacado)",
+                    f"{who} <{email}> quer {qty} unidades.\nAbra o CRM para responder.")
     flash("Recebemos o seu pedido. Retornamos com o orçamento em até 1 dia útil.")
     return redirect(url_for("shop.wholesale"), code=303)
 
