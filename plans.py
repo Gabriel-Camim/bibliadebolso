@@ -30,7 +30,7 @@ BASE = "essencial"
 BASE_CREDITS = 1200
 DEFAULT_PRICE_CENTS = 2999
 TIER_SEEDS = (
-    ("plus", "Plus", "Mais conversa ao vivo e leitura em voz para quem estuda todos os dias.", 5999, 2600, 10),
+    ("plus", "Plus", "Mais chat de voz e leitura em voz para quem estuda todos os dias.", 5999, 2600, 10),
     ("pro", "Pro", "Para líderes, grupos de estudo e uso intenso.", 11999, 5400, 20),
 )
 # Contas que contam na franquia (o que a pessoa USA na IA). Leitura em voz dos versículos do site não conta.
