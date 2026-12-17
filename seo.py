@@ -16,10 +16,12 @@ def _origin():
 def robots():
     if current_app.config.get("HOMOLOGACAO"):
         return Response("User-agent: *\nDisallow: /\n", mimetype="text/plain")
-    lines = ["User-agent: *", "Disallow: /ademir", "Disallow: /conta", "Disallow: /estudo", "Disallow: /api/",
-             "Disallow: /loja/pedido", "Disallow: /loja/carrinho", "Disallow: /loja/finalizar", "Disallow: /n/", "Disallow: /p/", "Disallow: /presente/acompanhar/",
-             f"Sitemap: {_origin()}/sitemap.xml"]
-    return Response("\n".join(lines) + "\n", mimetype="text/plain")
+    import robots_guard
+    base = ("/ademir", "/conta", "/estudo", "/api/", "/loja/pedido", "/loja/carrinho", "/loja/finalizar", "/n/", "/p/",
+            "/presente/acompanhar/")
+    lines = robots_guard.robots_lines(base, f"{_origin()}/sitemap.xml")
+    return Response("\n".join(lines) + "\n", mimetype="text/plain",
+                    headers={"Cache-Control": "public, max-age=3600"})
 
 
 @bp.get("/sitemap.xml")

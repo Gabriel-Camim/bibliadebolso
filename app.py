@@ -37,6 +37,7 @@ import corpus
 import journey
 import library
 import reading_plans
+import robots_guard
 import seo
 import donations
 import shop
@@ -204,6 +205,8 @@ def create_app(config=None):
 
     # Cada blueprint agrupa páginas de um assunto. A proteção de formulários
     # também cobre as rotas administrativas e as que apagam dados.
+    # Primeiro: recusa robôs de treino de IA antes de qualquer outro trabalho e conta o tráfego (já comprimido).
+    robots_guard.install(app)
     app.before_request(core.protect_forms)
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
