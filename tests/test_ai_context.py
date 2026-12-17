@@ -164,3 +164,16 @@ class SeoTest(AiContextTest):
         self.assertNotEqual(genesis, psalm)
         self.assertLess(len(genesis), 200)
         self.assertIn("João 3:16", description("/biblia/JHN/3?versiculo=16"))
+
+    def test_each_public_page_has_its_own_description(self):
+        import re
+        sitemap = self.guest.get("/sitemap.xml").get_data(as_text=True)
+        paths = [p for p in re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc>", sitemap)
+                 if not p.startswith("/biblia/")]
+        owners = {}
+        for path in paths:
+            page = self.guest.get(path).get_data(as_text=True)
+            text = re.search(r'name="description" content="([^"]*)"', page).group(1)
+            self.assertLess(len(text), 200, path)
+            self.assertNotIn(text, owners, f"{path} repete a descrição de {owners.get(text)}")
+            owners[text] = path

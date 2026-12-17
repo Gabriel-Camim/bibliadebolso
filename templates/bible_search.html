@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ query ~ ' · ' if query else '' }}Buscar na Bíblia · bibliadebolso.com{% endblock %}
+{% block description %}Busque palavras e temas em toda a Bíblia e encontre as passagens com o versículo e o capítulo.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static',filename='bible_search.css') }}">{% endblock %}
 {% block content %}
 <div class="concordance">
