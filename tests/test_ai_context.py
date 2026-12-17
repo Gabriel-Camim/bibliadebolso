@@ -177,3 +177,24 @@ class SeoTest(AiContextTest):
             self.assertLess(len(text), 200, path)
             self.assertNotIn(text, owners, f"{path} repete a descrição de {owners.get(text)}")
             owners[text] = path
+
+    def test_pages_have_a_main_title_and_working_aria_references(self):
+        import re
+        sitemap = self.guest.get("/sitemap.xml").get_data(as_text=True)
+        paths = [p for p in re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc>", sitemap)
+                 if not p.startswith("/biblia/")] + ["/biblia/GEN/1"]
+        pages = [(self.guest, p) for p in paths] + [(self.client, p) for p in ("/hoje", "/jornada", "/biblia/GEN/1")]
+        for client, path in pages:
+            page = client.get(path).get_data(as_text=True)
+            self.assertEqual(len(re.findall(r"<h1\b", page)), 1, path)
+            ids = set(re.findall(r'\bid="([^"]+)"', page))
+            for refs in re.findall(r'aria-(?:labelledby|describedby|controls)="([^"]+)"', page):
+                for ref in refs.split():
+                    self.assertIn(ref, ids, f"{path} aponta para #{ref}, que não existe")
+
+    def test_study_note_is_announced_once_when_ready(self):
+        page = self.guest.get("/hoje").get_data(as_text=True)
+        self.assertIn('aria-live="polite" aria-busy="true"', page)
+        script = self.guest.get("/static/ai_context.js").get_data(as_text=True)
+        self.assertEqual(script.count('setAttribute("aria-busy", "false")'), 3)
+        self.assertNotIn('data-aic-thinking role="status"', script)

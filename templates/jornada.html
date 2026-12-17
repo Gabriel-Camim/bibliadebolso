@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Minha jornada · bibliadebolso.com{% endblock %}
 {% block content %}
+<h1 class="visually-hidden">Minha jornada</h1>
 <section class="hero-stats">
   <div class="flame-big" aria-label="Sequência de {{ data.streak }} dias"><div><strong>{{ data.streak }}</strong><small>dia{{ '' if data.streak==1 else 's' }}</small></div></div>
   <div>
