@@ -31,8 +31,52 @@ class BibleJump(TestCase):
         headers = {"Accept":"application/json"}
         result = self.client.get("/biblia/localizar", query_string={"q":"Página " + total}, headers=headers)
         self.assertEqual(result.json["url"], f"/biblia/{last.book}/{last.chapter}?folha={last.local}")
-        for query in ("Página 0", str(last.number+1), "João 3:170", "João 99", "um lugar"):
+        for query in ("Página 0", str(last.number+1), "João 3:170", "João 99", "de"):
             with self.subTest(query=query):
                 error = self.client.get("/biblia/localizar", query_string={"q":query}, headers=headers)
                 self.assertEqual(error.status_code, 422)
                 self.assertTrue(error.json["message"])
+
+
+class WordsInIndex(TestCase):
+    """Uma palavra no índice mostra os primeiros versículos sem sair da página."""
+    def setUp(self):
+        folder = self.enterContext(TemporaryDirectory())
+        self.client = create_app(dict(TESTING=True, SECRET_KEY="teste",
+                                      DATABASE=Path(folder) / "words.db")).test_client()
+
+    def test_word_returns_first_verses_as_json(self):
+        result = self.client.get("/biblia/localizar", query_string={"q":"Oliveira"},
+                                 headers={"Accept":"application/json"})
+        self.assertEqual(result.status_code, 200)
+        data = result.json
+        self.assertEqual(data["words"], ["oliveira"])
+        self.assertTrue(1 <= len(data["results"]) <= 5)
+        self.assertGreaterEqual(data["total"], len(data["results"]))
+        self.assertEqual(data["more"], "/buscar?q=Oliveira")
+        first = data["results"][0]
+        self.assertTrue(first["url"].startswith("/biblia/versiculo/"))
+        self.assertIn("oliveira", first["text"].lower())
+        self.assertRegex(first["reference"], r"\d+:\d+$")
+
+    def test_word_without_javascript_goes_to_full_search(self):
+        result = self.client.get("/biblia/localizar", query_string={"q":"bom pastor"})
+        self.assertEqual(result.status_code, 302)
+        self.assertEqual(result.location, "/buscar?q=bom+pastor")
+
+    def test_word_with_no_match_returns_empty_list(self):
+        result = self.client.get("/biblia/localizar", query_string={"q":"xyzwq"},
+                                 headers={"Accept":"application/json"})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(result.json["results"], [])
+
+    def test_references_still_open_the_passage(self):
+        result = self.client.get("/biblia/localizar", query_string={"q":"João 3:16"},
+                                 headers={"Accept":"application/json"})
+        self.assertEqual(result.json["url"], "/biblia/JHN/3?versiculo=16#v16")
+        self.assertNotIn("results", result.json)
+
+    def test_index_form_mentions_words(self):
+        page = self.client.get("/biblia/GEN/1").get_data(as_text=True)
+        self.assertIn("Buscar passagem, página ou palavra", page)
+        self.assertIn("data-jump-results", page)

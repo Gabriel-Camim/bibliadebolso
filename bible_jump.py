@@ -58,7 +58,7 @@ def destination(query):
     ref = re.fullmatch(r"(.+?)\s*(\d{1,3})(?:\s*[:,]\s*(\d{1,3}))?", query)
     book = _book(ref[1]) if ref else None
     if not book:
-        raise ValueError("Use uma referência como João 3:16, ou o número da página.")
+        raise ValueError("Use uma referência como João 3:16, o número da página ou uma palavra.")
     chapter = int(ref[2])
     if (book, chapter) not in chapters:
         raise ValueError(f"Confira o capítulo escolhido para {corpus.BOOKS[book]}.")
@@ -75,12 +75,38 @@ def destination(query):
     return bible_browser._verse_url(book, chapter, row["start_verse"])
 
 
+RESULTS_IN_INDEX = 5
+
+
+def _word_results(query):
+    """Palavras soltas são buscadas no mesmo índice da concordância.
+
+    O índice mostra só os primeiros versículos. A lista completa continua em
+    /buscar, com filtro por livro e páginas de resultados.
+    """
+    import bible_search  # bible_search importa este módulo; a importação tardia evita o ciclo.
+    if len(query) > 80 or bible_search._is_reference(query):
+        return None
+    words = tuple(dict.fromkeys(corpus._words(query)))
+    if not words:
+        return None
+    rows, total = bible_search._passages(words, "", 1)
+    return dict(words=words, total=total, more=url_for("bible_search.index", q=query),
+                results=[dict(reference=row["reference"], text=row["text"],
+                              url=url_for("bible.locate", verse_id=row["id"]))
+                         for row in rows[:RESULTS_IN_INDEX]])
+
+
 @bp.get("/biblia/localizar")
 def locate():
-    """A busca funciona por formulário comum e também mostra erros no índice via JS."""
+    """A busca funciona por formulário comum e também mostra resultados e erros no índice via JS."""
     wants_json = request.accept_mimetypes.best == "application/json"
+    query = " ".join(request.args.get("q", "").split())
+    found = _word_results(query)
+    if found is not None:
+        return jsonify(found) if wants_json else redirect(found["more"])
     try:
-        target = destination(request.args.get("q", ""))
+        target = destination(query)
     except ValueError as error:
         if wants_json:
             return jsonify(message=str(error)), 422
