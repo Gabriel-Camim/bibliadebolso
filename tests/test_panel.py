@@ -1,5 +1,6 @@
 """Painel do usuário: perfil, foto, visibilidade, exportação de dados, suporte e exclusão da conta."""
 import io
+import os
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -105,6 +106,21 @@ class PanelTest(TestCase):
             self.assertEqual(r.status_code, 200)
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT count(*) FROM user_avatars").fetchone()[0], 0)
+
+    def test_avatar_accepts_the_promised_4_mb_and_explains_bigger(self):
+        self.save_profile(self.maria)
+        buf = io.BytesIO()
+        Image.frombytes("RGB", (900, 900), os.urandom(900 * 900 * 3)).save(buf, "PNG")   # ruído: ~2,4 MB
+        self.assertGreater(len(buf.getvalue()), 2 * 1024 * 1024)
+        up = self.maria.post("/conta/foto", data={"csrf_token": "tok", "photo": (io.BytesIO(buf.getvalue()), "grande.png")}, content_type="multipart/form-data")
+        self.assertEqual(up.status_code, 303)
+        self.assertEqual(self.maria.get("/avatar/2").status_code, 200)
+        huge = self.maria.post("/conta/foto", data={"csrf_token": "tok", "photo": (io.BytesIO(b"x" * (5 * 1024 * 1024)), "enorme.png")},
+                               content_type="multipart/form-data", follow_redirects=True)
+        self.assertEqual(huge.status_code, 200)
+        self.assertIn("passa de 4 MB", huge.get_data(as_text=True))
+        other = self.maria.post("/conta/perfil", data={"csrf_token": "tok", "bio": "x" * (2 * 1024 * 1024)})
+        self.assertEqual(other.status_code, 413)                              # o teto geral continua nas outras rotas
 
     def test_csrf_is_required_for_panel_posts(self):
         self.assertEqual(self.maria.post("/conta/perfil", data={"handle": "abc"}).status_code, 400)
