@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from '_post.html' import card %}
+{% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="sp">{% include '_community_tabs.html' %}
+  <div class="sp-col">
+    <header class="sp-profile sp-grouphead">
+      <span class="sp-avatar lg sq" aria-hidden="true">{{ grp.name[0]|upper }}</span>
+      <div><span class="sp-tag">{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}</span><h1>{{ grp.name }}</h1>
+        {% if grp.about %}<p class="sp-bio">{{ grp.about }}</p>{% endif %}
+        <p class="sp-counts"><strong>{{ members }}</strong> {{ 'seguidor' if grp.kind == 'pagina' else 'membro' }}{{ '' if members == 1 else ('es' if grp.kind == 'pagina' else 's') }}{% if team %} · equipe: {% for t in team %}<a href="{{ url_for('social.profile', handle=t.handle) if t.handle else '#' }}">{{ t.name.split(' ')[0] }}</a>{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
+        {% if g.user %}
+          {% if member %}
+            {% if grp.owner_id != g.user.id %}<form method="post" action="{{ url_for('social.leave', slug=grp.slug) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Deixar de seguir' if grp.kind == 'pagina' else 'Sair do grupo' }} ✓</button></form>{% endif %}
+          {% else %}<form method="post" action="{{ url_for('social.join', slug=grp.slug) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary">{{ 'Seguir' if grp.kind == 'pagina' else 'Participar' }}</button></form>{% endif %}
+        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para {{ 'seguir' if grp.kind == 'pagina' else 'participar' }}</a>{% endif %}
+        <button type="button" class="button secondary" data-share data-url="{{ url_for('social.group', slug=grp.slug, _external=True) }}">Compartilhar</button>
+        {% if g.user and grp.owner_id == g.user.id %}
+        <details class="sp-team"><summary>Equipe</summary><form method="post" action="{{ url_for('social.team', slug=grp.slug) }}" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label>@ de um membro<input name="handle" placeholder="ana_souza" required></label><button class="button secondary" name="acao" value="promover">Tornar moderador</button> <button class="button secondary" name="acao" value="remover">Tirar da equipe</button></form></details>{% endif %}
+        {% if g.user and grp.owner_id != g.user.id %}<details class="sp-more"><summary>Denunciar</summary><form method="post" action="{{ url_for('social.flag', kind='grupo', target_id=grp.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}"><select name="reason">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Enviar</button></form></details>{% endif %}
+      </div>
+    </header>
+    {% if can_post %}{% include '_composer.html' %}{% elif grp.kind == 'pagina' %}<p class="sp-note">Nesta página só a equipe publica. Você acompanha as novidades por aqui e na aba Seguindo.</p>{% endif %}
+    {% for p in posts %}{{ card(p, reasons) }}{% else %}<p class="sp-empty">Ainda não há publicações aqui.</p>{% endfor %}
+    {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.group', slug=grp.slug, antes=more) }}">Ver mais antigas</a></p>{% endif %}
+  </div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='social.js') }}"></script>{% endblock %}

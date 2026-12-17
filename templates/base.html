@@ -83,6 +83,7 @@
 </head>
 <body data-view="{{ request.endpoint }}">
   {% if config.HOMOLOGACAO %}<div class="homologacao" role="note" style="position:sticky;top:0;z-index:1000;padding:.35rem 1rem;text-align:center;font:600 .85rem/1.3 system-ui,sans-serif;background:#ffd54a;color:#3a2a00">Homologação · versão de ensaio, os dados podem sumir e nenhum pagamento é real</div>{% endif %}
+  {% if staging_on %}<div class="staging-bar" role="note">Demonstração da comunidade · dados de teste, nada aqui é real · <a href="/homologacao">trocar de conta</a></div>{% endif %}
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
   <header class="masthead">
     <div class="nav-shell">
@@ -110,6 +111,8 @@
               <a href="{{ url_for('bible_search.index') }}">{{ icon('search',17) }}Buscar na Bíblia</a>
               <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('book',17) }}Índice da Bíblia</a>
               <a href="{{ url_for('prayer.room') }}">{{ icon('heart',17) }}Orar</a>
+              {% if community_on() %}<a href="{{ url_for('social.feed') }}" {% if request.blueprint=='social' %}aria-current="page"{% endif %}>{{ icon('users',17) }}Comunidade</a>
+              <a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>{{ icon('pin',17) }}Eventos</a>{% endif %}
               {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>{% endif %}
             </nav>
             <div class="menu-group" role="group" aria-label="Ajustes">

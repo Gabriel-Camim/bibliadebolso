@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% set admin_page = true %}{# carrega admin_panels.css, fora do pacote de todo visitante #}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Comunidade · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">{% endblock %}
+{% block content %}
+<section class="shop admin-shop"><div class="ap">{{ nav('community') }}</div>
+  <div class="page-head"><div><span class="tag">Administração</span><h1>Comunidade</h1>
+    <p>Eventos com mapa e, em breve, a rede social. Fica desligada para o público até você ligar aqui; você (dono) vê tudo mesmo desligada, para testar.</p></div></div>
+  <form method="post" class="admin-form card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="settings">
+    <label class="check"><input type="checkbox" name="enabled" {{ 'checked' if on }}> Comunidade aberta ao público</label>
+    <button class="button primary" type="submit">Salvar</button>
+  </form>
+  <h2>Denúncias abertas</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivo</th><th>Quem</th><th></th></tr></thead><tbody>
+    {% for r in reports %}<tr><td>{{ r.created|dia }}</td>
+      <td>{% if r.kind == 'event' %}<a href="{{ url_for('events.detail', event_id=r.target_id) }}">{{ r.event_title or ('evento ' ~ r.target_id) }}</a>{% elif r.kind == 'post' %}<a href="{{ url_for('social.post_page', post_id=r.target_id) }}">Publicação {{ r.target_id }}</a><br><small>{{ r.snippet }}</small>{% elif r.kind == 'comment' %}Comentário {{ r.target_id }}<br><small>{{ r.snippet }}</small>{% else %}Grupo: {{ r.snippet }}{% endif %}</td>
+      <td>{{ reasons.get(r.reason, r.reason) }}{% if r.note %}<br><small>{{ r.note }}</small>{% endif %}</td><td>{{ r.reporter }}</td>
+      <td><form method="post" style="display:flex;gap:.4rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
+        {% else %}<input type="hidden" name="target" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_{{ r.kind }}">Ocultar</button>{% endif %}
+        <input type="hidden" name="id" value="{{ r.id }}"><button class="button secondary" name="action" value="resolve">Resolvida</button></form></td></tr>
+    {% else %}<tr><td colspan="5">Nenhuma denúncia aberta.</td></tr>{% endfor %}</tbody></table></div>
+  <h2>Últimos eventos</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Data</th><th>Evento</th><th>Organizador</th><th>Confirmados</th><th>Situação</th><th></th></tr></thead><tbody>
+    {% for e in events %}<tr><td>{{ e.starts_at|dia }}</td><td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td><td>{{ e.organizer }}</td><td>{{ e.going }}</td>
+      <td>{{ 'Oculto' if e.hidden else ('Cancelado' if e.cancelled else 'No ar') }}</td>
+      <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="event" value="{{ e.id }}">
+        {% if e.hidden %}<button class="button secondary" name="action" value="show_event">Mostrar</button>{% else %}<button class="button secondary" name="action" value="hide_event">Ocultar</button>{% endif %}</form></td></tr>
+    {% else %}<tr><td colspan="6">Nenhum evento ainda.</td></tr>{% endfor %}</tbody></table></div>
+</section>{% endblock %}

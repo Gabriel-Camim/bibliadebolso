@@ -1,0 +1,85 @@
+// Comunidade: Amém sem recarregar, vídeo sob demanda, compartilhar, fotos reduzidas no celular antes de enviar.
+(() => {
+  const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
+
+  document.addEventListener("submit", async event => {
+    const form = event.target.closest("[data-like]");
+    if (!form) return;
+    event.preventDefault();
+    const button = form.querySelector("button"), count = form.querySelector("[data-like-count]");
+    try {
+      const r = await fetch(form.action, {method: "POST", headers: {Accept: "application/json", "X-CSRF-Token": csrf()}});
+      if (!r.ok) throw Error();
+      const j = await r.json();
+      button.setAttribute("aria-pressed", j.liked ? "true" : "false");
+      count.textContent = j.count || "";
+    } catch { form.submit(); }
+  });
+
+  document.addEventListener("click", async event => {
+    const play = event.target.closest(".sp-embed .sp-play");
+    if (play) {
+      const box = play.closest(".sp-embed");
+      const frame = Object.assign(document.createElement("iframe"), {src: box.dataset.embed + (box.dataset.embed.includes("?") ? "&" : "?") + "autoplay=1", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true, title: "Vídeo", loading: "lazy"});
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      box.replaceChildren(frame); box.classList.add("on");
+      return;
+    }
+    const share = event.target.closest("[data-share]");
+    if (share) {
+      const url = share.dataset.url;
+      try { if (navigator.share) { await navigator.share({url}); return; } } catch { return; }
+      try { await navigator.clipboard.writeText(url); const s = share.querySelector("span") || share; s.textContent = "Link copiado"; } catch { prompt("Copie o link:", url); }
+    }
+  });
+
+  const form = document.querySelector("[data-compose]");
+  if (!form) return;
+  const input = form.querySelector("[data-photos]"), previews = form.querySelector("[data-previews]"), note = form.querySelector("[data-compose-note]");
+  const video = form.querySelector("[data-video]");
+  form.querySelector("[data-toggle-video]").addEventListener("click", () => { video.hidden = !video.hidden; if (!video.hidden) video.focus(); });
+  let files = [];
+
+  function paint() {
+    previews.replaceChildren();
+    files.forEach((f, i) => {
+      const box = document.createElement("div"); box.className = "sp-prev";
+      const img = document.createElement("img"); img.alt = "Prévia"; img.src = URL.createObjectURL(f);
+      const rm = document.createElement("button"); rm.type = "button"; rm.textContent = "×"; rm.setAttribute("aria-label", "Remover foto");
+      rm.addEventListener("click", () => { files.splice(i, 1); paint(); });
+      box.append(img, rm); previews.append(box);
+    });
+  }
+  input.addEventListener("change", () => {
+    files = files.concat([...input.files]).slice(0, 6);
+    input.value = ""; paint();
+    if (files.length >= 6) note.textContent = "No máximo 6 fotos por publicação.";
+  });
+
+  // Fotos de celular chegam a 5–10 MB: reduzimos para 1600 px antes de enviar (o servidor também confere).
+  async function shrink(file) {
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size < 400 * 1024) return file;
+    try {
+      const bmp = await createImageBitmap(file, {imageOrientation: "from-image"});
+      const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+      c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(res => c.toBlob(res, "image/jpeg", 0.86));
+      return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", {type: "image/jpeg"}) : file;
+    } catch { return file; }
+  }
+
+  form.addEventListener("submit", async event => {
+    if (!files.length) return;                       // sem fotos: envio normal do formulário
+    event.preventDefault();
+    const send = form.querySelector(".sp-send"); send.disabled = true; note.textContent = "Enviando fotos…";
+    const data = new FormData(form);
+    data.delete("fotos");
+    for (const f of files) data.append("fotos", await shrink(f));
+    try {
+      const r = await fetch(form.action, {method: "POST", body: data, headers: {"X-CSRF-Token": csrf()}, redirect: "follow"});
+      if (r.status === 413) { note.textContent = "As fotos são grandes demais. Envie menos fotos."; send.disabled = false; return; }
+      location.href = r.url || form.querySelector('[name="voltar"]').value;
+    } catch { note.textContent = "Não consegui enviar agora. Tente de novo."; send.disabled = false; }
+  });
+})();

@@ -1,0 +1,39 @@
+{% from 'icons.html' import icon %}
+{% macro card(p, reasons, full=False) %}
+{% set mine_or_owner = g.user and (p.user_id == g.user.id or site_owner()) %}
+<article class="sp-card {{ 'sp-prayer' if p.kind == 'oracao' }}" id="p{{ p.id }}">
+  <header class="sp-head">
+    <span class="sp-avatar" aria-hidden="true">{{ (p.author or '?')[0]|upper }}</span>
+    <div class="sp-who">
+      {% if p.as_page %}<a class="sp-name" href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.author }}</a>
+      {% else %}<a class="sp-name" href="{{ url_for('social.profile', handle=p.handle) if p.handle else '#' }}">{{ p.user_name }}</a>{% endif %}
+      <span class="sp-meta">{% if p.handle and not p.as_page %}@{{ p.handle }} · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
+    </div>
+    {% if p.kind == 'oracao' %}<span class="sp-badge">{{ icon('heart',13) }} Pedido de oração</span>{% endif %}
+  </header>
+  {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
+  {% if p.verse %}<blockquote class="sp-verse"><p>{{ p.verse.text }}</p><cite><a href="{{ url_for('bible.locate', verse_id=p.verse.id) }}">{{ p.verse.reference }}</a></cite></blockquote>{% endif %}
+  {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media', media_id=f.id) ~ '/mini' if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
+  {% if p.embed %}
+    {% if p.embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ p.embed[1] }}"></video>
+    {% else %}<div class="sp-embed" data-embed="{{ p.embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}
+  {% endif %}
+  <div class="sp-actions">
+    {% if g.user %}
+    <form method="post" action="{{ url_for('social.like', post_id=p.id) }}" data-like><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}#p{{ p.id }}">
+      <button type="submit" class="sp-act" aria-pressed="{{ 'true' if p.liked else 'false' }}">{{ icon('heart',17) }}<span data-like-label>{{ ('Orei' if p.kind == 'oracao' else 'Amém') }}</span> <b data-like-count>{{ p.likes or '' }}</b></button></form>
+    {% else %}<a class="sp-act" href="{{ url_for('accounts.login', next=request.path) }}">{{ icon('heart',17) }}<span>{{ 'Orei' if p.kind == 'oracao' else 'Amém' }}</span> <b>{{ p.likes or '' }}</b></a>{% endif %}
+    <a class="sp-act" href="{{ url_for('social.post_page', post_id=p.id) }}#comentarios">{{ icon('chat',17) }}<span>Comentar</span> <b>{{ p.comments or '' }}</b></a>
+    <button type="button" class="sp-act" data-share data-url="{{ url_for('social.post_page', post_id=p.id, _external=True) }}">{{ icon('share',17) }}<span>Compartilhar</span></button>
+    {% if g.user %}
+    <details class="sp-more"><summary aria-label="Mais opções">⋯</summary>
+      <div class="sp-menu">
+        {% if mine_or_owner %}<form method="post" action="{{ url_for('social.delete_post', post_id=p.id) }}" onsubmit="return confirm('Apagar esta publicação?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Apagar publicação</button></form>{% endif %}
+        {% if p.user_id != g.user.id %}<form method="post" action="{{ url_for('social.flag', kind='post', target_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
+          <select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Denunciar</button></form>{% endif %}
+      </div></details>
+    {% endif %}
+  </div>
+  {% if not full and p.recent %}<ul class="sp-recent">{% for c in p.recent %}<li><strong>{{ c.name.split(' ')[0] }}</strong> {{ c.body }}</li>{% endfor %}{% if p.comments > p.recent|length %}<li class="sp-more-c"><a href="{{ url_for('social.post_page', post_id=p.id) }}#comentarios">Ver todos os {{ p.comments }} comentários</a></li>{% endif %}</ul>{% endif %}
+</article>
+{% endmacro %}

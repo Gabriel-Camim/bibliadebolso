@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}{{ e.title }} · Eventos · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block content %}
+{% set section = 'eventos' %}{% include '_community_tabs.html' %}
+<article class="ev ev-detail">
+  <p class="ev-back"><a href="{{ url_for('events.index') }}">← Todos os eventos</a></p>
+  {% if e.cancelled %}<p class="notice">Este evento foi cancelado pelo organizador.</p>{% elif e.hidden %}<p class="notice">Este evento está oculto para o público.</p>{% elif finished %}<p class="notice">Este evento já aconteceu.</p>{% endif %}
+  <header class="ev-head"><div>
+    <p class="eyebrow">{{ icon('calendar',16) }} {{ categories.get(e.category, 'Outro')|upper }}</p>
+    <h1>{{ e.title }}</h1>
+    <p class="lead">{{ quando(e.starts_at) }}{% if e.ends_at %} até {{ quando(e.ends_at).split(' · ')[1] }}{% endif %}</p>
+    <p class="ev-meta">{{ icon('pin',15) }} {{ e.place }} · organizado por {{ first_name(e.organizer) }}</p>
+  </div></header>
+
+  {% if e.online or e.live_ref %}
+  <section class="ev-live-box" aria-label="Transmissão ao vivo">
+    {% if e.live_on %}<p class="ev-live-tag"><span class="ev-live">● AO VIVO</span> agora</p>{% endif %}
+    {% if embed and e.live_on and watch %}
+      <div class="sp-embed" data-embed="{{ embed[1] }}"><button type="button" class="sp-play" aria-label="Assistir à transmissão">{{ icon('play',30) }}<span>Assistir à transmissão</span></button></div>
+    {% elif embed and e.live_on %}<p class="ev-hint">Confirme presença para assistir à transmissão deste evento.</p>
+    {% elif e.live_ref and not finished and not e.cancelled %}<p class="ev-hint">A transmissão começa no horário do evento. Volte aqui e toque em assistir.</p>
+    {% elif finished and e.live_ref %}<p class="ev-hint">A transmissão foi encerrada.</p>
+    {% else %}<p class="ev-hint">O organizador ainda não definiu o link da transmissão.</p>{% endif %}
+    {% if organizer and not e.cancelled %}
+    <form method="post" action="{{ url_for('events.live', event_id=e.id) }}" class="ev-live-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Link da transmissão (YouTube ou Vimeo)<input name="link" type="url" value="{{ live_url }}" placeholder="https://youtube.com/live/…"></label>
+      <div class="btn-row">{% if e.live_on %}<button class="button secondary" name="acao" value="encerrar">Encerrar transmissão</button>{% else %}<button class="button primary" name="acao" value="iniciar">Iniciar transmissão</button>{% endif %}
+        <button class="button secondary" name="acao" value="salvar">Salvar link</button></div>
+      <p class="ev-hint">Comece a transmitir no YouTube ou Vimeo pelo celular ou computador, cole o link aqui e toque em iniciar. Só você controla isso.</p></form>
+    {% endif %}
+  </section>
+  {% endif %}
+  <div class="ev-detail-grid">
+    <div>
+      {% if e.description %}<div class="ev-desc">{% for para in e.description.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
+      {% if not e.online %}<section class="ev-card" aria-label="Local">
+        <h2>Local</h2>
+        {% if see %}<p>{{ e.address or e.place }}</p>{% else %}<p>{{ e.place }}</p><p class="ev-hint">O endereço exato aparece para quem confirmar presença. No mapa, a região é aproximada.</p>{% endif %}
+        <div class="ev-map ev-map-view" data-events-map data-mode="view" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-lat="{{ lat }}" data-lng="{{ lng }}" data-exact="{{ 1 if see else 0 }}" role="region" aria-label="Mapa do local"></div>
+        {% if see %}<p class="ev-links"><a href="https://www.openstreetmap.org/?mlat={{ lat }}&mlon={{ lng }}#map=17/{{ lat }}/{{ lng }}" rel="noopener" target="_blank">Abrir no OpenStreetMap</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={{ lat }},{{ lng }}" rel="noopener" target="_blank">Como chegar</a></p>{% endif %}
+      </section>{% else %}<section class="ev-card"><h2>Evento online</h2><p>Acontece pela internet. Confirme presença e volte aqui no horário para assistir.</p></section>{% endif %}
+    </div>
+    <aside class="ev-side">
+      <section class="ev-card" aria-label="Presença">
+        <h2>{{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% if maybe %} · {{ maybe }} talvez{% endif %}{% if e.capacity %} · {{ e.capacity }} vagas{% endif %}</h2>
+        {% if going %}<p class="ev-going">{% for g in going %}{{ first_name(g.name) }}{{ ', ' if not loop.last }}{% endfor %}{% if e.going > going|length %} e mais {{ e.going - going|length }}{% endif %}</p>{% endif %}
+        {% if not e.cancelled and not finished %}
+          {% if g.user %}
+          <form method="post" action="{{ url_for('events.rsvp', event_id=e.id) }}" class="ev-rsvp"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button {{ 'primary' if mine == 'vou' else 'secondary' }}" name="status" value="vou" {{ 'disabled' if full }}>{{ 'Eu vou ✓' if mine == 'vou' else ('Vagas esgotadas' if full else 'Eu vou') }}</button>
+            <button class="button {{ 'primary' if mine == 'talvez' else 'secondary' }}" name="status" value="talvez">{{ 'Talvez ✓' if mine == 'talvez' else 'Talvez' }}</button>
+            {% if mine %}<button class="button secondary" name="status" value="nao">Remover</button>{% endif %}
+          </form>
+          {% else %}<p><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para confirmar presença</a></p>{% endif %}
+        {% endif %}
+        <button type="button" class="button secondary" data-ev-share data-title="{{ e.title }}" data-url="{{ url_for('events.detail', event_id=e.id, _external=True) }}">{{ icon('share',16) }} Compartilhar</button>
+      </section>
+      {% if is_owner %}
+      <section class="ev-card" aria-label="Organizador"><h2>Organizador</h2>
+        <p><a class="button secondary" href="{{ url_for('events.edit', event_id=e.id) }}">{{ icon('feather',16) }} Editar</a></p>
+        {% if not e.cancelled %}<form method="post" action="{{ url_for('events.cancel', event_id=e.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary" onclick="return confirm('Cancelar este evento? Ele sai do mapa.')">Cancelar evento</button></form>{% endif %}
+      </section>
+      {% elif g.user %}
+      <details class="ev-report"><summary>Denunciar este evento</summary>
+        <form method="post" action="{{ url_for('events.flag', event_id=e.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+          <input name="note" maxlength="300" placeholder="Quer explicar? (opcional)"><button class="button secondary">Enviar denúncia</button></form></details>
+      {% endif %}
+    </aside>
+  </div>
+</article>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}

@@ -395,3 +395,6 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .ai-attention::before,.ai-attention::after {content:none;animation:none}
 /* Sprint 2: no computador a sacola já está no topo; o botão flutuante só aparece no celular e no tablet. */
 @media (min-width:64rem) {.cart-fab {display:none}}
+
+.staging-bar { position: sticky; top: 0; z-index: 3000; padding: .35rem .8rem; background: #b3261e; color: #fff; text-align: center; font: 600 .78rem/1.3 var(--sans, system-ui); letter-spacing: .02em; }
+.staging-bar a { color: #fff; text-decoration: underline; }

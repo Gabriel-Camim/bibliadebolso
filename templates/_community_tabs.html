@@ -1,0 +1,7 @@
+<nav class="sp-tabs" aria-label="Comunidade">
+  <a href="{{ url_for('social.feed') }}" {% if section == 'feed' and tab != 'seguindo' %}aria-current="page"{% endif %}>Início</a>
+  {% if g.user %}<a href="{{ url_for('social.feed', aba='seguindo') }}" {% if section == 'feed' and tab == 'seguindo' %}aria-current="page"{% endif %}>Seguindo</a>{% endif %}
+  <a href="{{ url_for('social.groups') }}" {% if section == 'grupos' %}aria-current="page"{% endif %}>Grupos e páginas</a>
+  <a href="{{ url_for('events.index') }}" {% if section == 'eventos' %}aria-current="page"{% endif %}>Eventos</a>
+  {% if g.user %}<a href="{{ url_for('social.edit_profile') }}" {% if section == 'perfil' %}aria-current="page"{% endif %}>Meu perfil</a>{% endif %}
+</nav>
