@@ -331,3 +331,31 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 
 /* Texto só para leitores de tela (título da página, legendas). */
 .visually-hidden {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ───────── Barra do computador (sprint de design, dez/2026) ─────────
+   Antes, abaixo de 92rem (1472px) toda a navegação virava um botão "Menu": em notebooks
+   de 1280 a 1440px não havia nenhum link visível. Agora os seis destinos principais
+   ficam sempre à vista a partir de 64rem (1024px), e o resto (Sobre nós, Ajude-nos, Biblioteca,
+   Orar, Tutorial, Sons) vai para "Mais". O tutorial vira um ícone discreto, para que
+   "Entrar" seja o botão de conta mais claro do topo. */
+.mobile-nav .more-word {display:none}
+@media (min-width:48.01rem) {
+  .tutorial-launch {min-width:2.4rem;min-height:2.4rem;padding:0;border-color:var(--line-2);background:var(--surface);color:var(--ink)}
+  .tutorial-launch:hover {background:var(--surface-2);border-color:var(--gold)}
+  .tutorial-launch .tutorial-word {display:none}
+  .tutorial-question {border-width:1.5px;font-size:.78rem}
+}
+@media (min-width:64rem) {
+  .nav-shell {gap:.75rem}
+  .main-nav {display:flex;gap:.1rem;padding:.22rem;margin-inline:auto}
+  .main-nav a {padding:.42rem .78rem;font-size:.86rem}
+  .mobile-nav {display:block}
+  .mobile-nav .menu-word {display:none}
+  .mobile-nav .more-word {display:inline}
+  .mobile-nav nav .nav-primary {display:none}
+  .nav-account {gap:.38rem}
+  .nav-account .tutorial-launch,.nav-account .sound-launch {display:none}
+}
+@media (min-width:64rem) and (max-width:80rem) {
+  .main-nav a {padding:.42rem .55rem;font-size:.84rem}
+}

@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "taste-skill": {
+      "source": { "source": "github", "repo": "Leonxlnx/taste-skill" }
+    },
+    "agent-browser": {
+      "source": { "source": "github", "repo": "vercel-labs/agent-browser" }
+    }
+  },
+  "enabledPlugins": {
+    "taste-skill@taste-skill": true,
+    "agent-browser@agent-browser": true
+  }
+}
