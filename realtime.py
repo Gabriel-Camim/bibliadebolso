@@ -170,7 +170,7 @@ def _close_open_sessions(db, user_id, now):
 def start():
     db = get_db()
     if not available():
-        return jsonify(message="A conversa ao vivo está indisponível agora."), 503
+        return jsonify(message="O chat de voz está indisponível agora."), 503
     if g.user["disabled"]:
         return jsonify(message="Conta suspensa."), 403
     payload = request.get_json(silent=True) or {}
@@ -194,15 +194,15 @@ def start():
         if per_second:
             left = min(left, wallet["left"] / per_second)
     if left < 20:
-        message = ("Você usou os minutos de conversa ao vivo deste mês. Eles renovam no dia 1º." if allowance
-                   else "A conversa ao vivo faz parte do plano de IA.")
+        message = ("Você usou os minutos de chat de voz deste mês. Eles renovam no dia 1º." if allowance
+                   else "O chat de voz faz parte do plano de IA.")
         return jsonify(code="no_minutes", message=message, url=url_for("billing.offer", verse_id=verse["id"] if verse else None)), 402
     max_seconds = int(min(left, int(telemetry.conf("realtime_max_session_min")) * 60))
     if provider() == "elevenlabs":
         try:
             extra = _eleven_session(db, verse)
         except (RuntimeError, requests.RequestException, ValueError):
-            return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+            return jsonify(message="Não consegui abrir o chat de voz agora."), 502
         with db:
             cursor = db.execute("""INSERT INTO ai_usage(ts,day,user_id,kind,model,status,is_paid,voice)
                                    VALUES(?,?,?,?,?,?,?,1)""",
@@ -228,12 +228,12 @@ def start():
             response = _mint(lean)
         if response.status_code != 200:
             current_app.logger.warning("Realtime recusou a sessão (HTTP %s)", response.status_code)
-            return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+            return jsonify(message="Não consegui abrir o chat de voz agora."), 502
         secret = response.json().get("value")
     except (requests.RequestException, ValueError):
-        return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+        return jsonify(message="Não consegui abrir o chat de voz agora."), 502
     if not secret:
-        return jsonify(message="Não consegui abrir a conversa ao vivo agora."), 502
+        return jsonify(message="Não consegui abrir o chat de voz agora."), 502
     with db:
         cursor = db.execute("""INSERT INTO ai_usage(ts,day,user_id,kind,model,status,is_paid,voice)
                                VALUES(?,?,?,?,?,?,?,1)""",
