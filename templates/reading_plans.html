@@ -35,8 +35,8 @@
           </div>
         </div>
         <div class="rp-caption">
-          <p class="rp-need">{{ plan.need }}</p>
-          <p id="desc-{{ plan.slug }}">{{ plan.description }}</p>
+          {# Um texto só no cartão: para quem é a trilha. A descrição completa fica na página dela. #}
+          <p class="rp-need" id="desc-{{ plan.slug }}">{{ plan.need }}</p>
           <div class="rp-card-meta" id="stats-{{ plan.slug }}">
             <span>{{ plan.readings|length }} dias · {{ plan.minutes }} min</span>
             {% if count == plan.readings|length %}<span>{{ icon('check', 16) }} Trilha concluída</span>

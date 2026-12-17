@@ -144,7 +144,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-foot"><span>{{ icon('book',17) }} Bíblia de Bolso</span>
-    <nav aria-label="Rodapé"><a href="{{ url_for('donations.about') }}">Sobre nós</a><a href="{{ url_for('donations.donate') }}">Ajude-nos</a><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="{{ url_for('shop.track') }}">Acompanhar pedido</a><a href="{{ url_for('shop.policy') }}">Trocas e garantia</a><button type="button" data-cookies-open>Cookies</button></nav>
+    <nav aria-label="Rodapé"><a href="{{ url_for('shop.home') }}">Bíblia NFC</a><a href="{{ url_for('donations.about') }}">Sobre nós</a><a href="{{ url_for('donations.donate') }}">Ajude-nos</a><a href="/sobre">Sobre a IA</a><a href="{{ url_for('affiliates.dashboard') }}">Afiliados</a><a href="/privacidade">Privacidade</a><a href="/termos">Termos</a><a href="{{ url_for('shop.track') }}">Acompanhar pedido</a><a href="{{ url_for('shop.policy') }}">Trocas e garantia</a><button type="button" data-cookies-open>Cookies</button></nav>
   </footer>
   {# O aviso fica fixo no pé da tela até a pessoa escolher, sem escurecer nem bloquear o versículo. #}
   <aside class="cookie-box" id="cookie-box" aria-label="Preferências de cookies" {% if session.get('cookie_choice') %}hidden{% endif %}>

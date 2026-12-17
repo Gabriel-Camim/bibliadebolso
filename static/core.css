@@ -389,6 +389,13 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .site-menu .menu-destinations a {justify-content:center;border:1px solid var(--line);background:var(--surface-2)}
 }
 
+/* Sprint 2: o brilho girando em volta de "Estudar com a IA" foi desligado. Era o único
+   efeito "tecnológico" num site de tom sereno; o botão já se destaca pela cor sólida.
+   A classe continua no HTML (o sorteio a reinicia); para religar, apague esta regra. */
+.ai-attention::before,.ai-attention::after {content:none;animation:none}
+/* Sprint 2: no computador a sacola já está no topo; o botão flutuante só aparece no celular e no tablet. */
+@media (min-width:64rem) {.cart-fab {display:none}}
+
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
    mantém a explicação dos aceites legível também em telas de computador. */
@@ -729,4 +736,9 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .game-big {font:700 4rem/1 var(--serif);margin:.4rem 0;text-align:center}
 .game-note {text-align:center;margin-top:1rem}
 @media (prefers-reduced-motion:reduce) {.word-bank button.is-wrong {animation:none}}
+
+/* Convite para criar conta, dentro do cartão de missões (sprint 2). */
+.quest-join {margin-top:.9rem;padding-top:.85rem;border-top:1px solid var(--line)}
+.quest-join p {margin:0 0 .6rem;font-size:.9rem;color:var(--muted)}
+.quest-join .btn-row {display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
 
