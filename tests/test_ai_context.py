@@ -139,3 +139,28 @@ class SeoTest(AiContextTest):
         self.assertIn(worker.headers["Cache-Control"], ("no-cache", "no-store"))
         self.assertIn("/offline", worker.get_data(as_text=True))
         self.assertEqual(self.guest.get("/offline").status_code, 200)
+
+    def test_sitemap_lists_every_chapter_and_only_final_addresses(self):
+        import re
+        sitemap = self.guest.get("/sitemap.xml").get_data(as_text=True)
+        paths = re.findall(r"<loc>https?://[^/<]+(/[^<]*)</loc>", sitemap)
+        self.assertIn("/biblia/GEN/1", paths)
+        self.assertIn("/biblia/REV/22", paths)
+        self.assertIn("/humor/ansioso", paths)
+        self.assertNotIn("/biblia", paths)          # só redireciona para Gênesis 1
+        self.assertEqual(len(paths), len(set(paths)))
+        for path in [p for p in paths if not p.startswith("/biblia/")] + ["/biblia/GEN/1", "/biblia/PSA/23"]:
+            self.assertEqual(self.guest.get(path).status_code, 200, path)
+
+    def test_each_chapter_has_its_own_description(self):
+        import re
+        def description(path):
+            page = self.guest.get(path).get_data(as_text=True)
+            return re.search(r'name="description" content="([^"]*)"', page).group(1)
+        genesis, psalm = description("/biblia/GEN/1"), description("/biblia/PSA/23")
+        self.assertIn("Gênesis 1", genesis)
+        self.assertIn("No princípio", genesis)
+        self.assertIn("Salmos 23", psalm)
+        self.assertNotEqual(genesis, psalm)
+        self.assertLess(len(genesis), 200)
+        self.assertIn("João 3:16", description("/biblia/JHN/3?versiculo=16"))

@@ -214,6 +214,15 @@ def passage_numbers(book_code, chapter):
         return jsonify(_verse_numbers(db, book_code, chapter))
 
 
+def _description(reference, text):
+    """Resumo próprio de cada capítulo para a busca: a referência e o começo do texto, sem cortar palavra."""
+    text = " ".join((text or "").split())
+    if len(text) > 120:
+        text = text[:120].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    lead = f"Leia {reference} na Bíblia de Bolso."
+    return f"{lead} “{text}”" if text else lead
+
+
 @bp.get("/<book_code>/<int:chapter>")
 def chapter(book_code, chapter):
     """Abre a dupla de folhas que contém a página ou referência solicitada."""
@@ -278,8 +287,10 @@ def chapter(book_code, chapter):
     page_title = f"{corpus.BOOKS[book_code]} {chapter}"
     if selected:
         page_title += f":{selected['verse']}"
+    page_description = _description(page_title, selected["text"] if selected and selected["text"] else
+                                    (quick_target["text"] if quick_target and current.local == 1 else ""))
     return render_template(template, books=corpus.BOOKS, by_book=by_book, book_code=book_code,
-                           page_title=page_title + " · bibliadebolso.com",
+                           page_title=page_title + " · bibliadebolso.com", page_description=page_description,
                            chapter=chapter, numbers=numbers, current=current, spread=spread,
                            open_cover=open_cover, quick_target=quick_target,
                            selected=selected, saved=saved, verse_url=_verse_url, total_pages=len(leaves),
