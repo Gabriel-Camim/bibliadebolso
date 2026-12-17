@@ -16,7 +16,11 @@ from werkzeug.exceptions import HTTPException, NotFound
 ROOT = Path(__file__).resolve().parent
 # Incremente ao acrescentar uma migração em qualquer init_* abaixo. A versão
 # só é registrada após todas as tabelas, colunas e índices ficarem prontos.
-SCHEMA_VERSION = 17
+# Um banco que já registrou a versão atual pula todas as migrações.
+# O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
+# (rede social e modo prévia), então não pode ser reusado. O teste
+# tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
+SCHEMA_VERSION = 19
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
