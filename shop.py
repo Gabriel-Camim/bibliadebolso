@@ -69,8 +69,9 @@ DEFAULT_SETTINGS = {
     "social_proof_min": "10",          # só exibe “N enviadas” a partir deste total real
     "pickup_enabled": "0", "pickup_text": "Retirada em mãos combinada pelo WhatsApp.",
     "whatsapp": "", "contact_email": "", "abandon_coupon": "",
-    # Quem vende (Decreto 7.962/2013 pede nome, CPF ou CNPJ e endereço na loja online). Edite no painel quando abrir o CNPJ.
-    "seller_name": "", "seller_email": "lobbyprint3d@gmail.com", "seller_doc": "CPF 523.748.098-54", "seller_address": "", "warranty_days": "30",
+    # Quem vende (Decreto 7.962/2013 pede nome, CPF ou CNPJ e endereço na loja online). O documento fica só no painel,
+    # nunca no código: o repositório é público.
+    "seller_name": "", "seller_email": "lobbyprint3d@gmail.com", "seller_doc": "", "seller_address": "", "warranty_days": "30",
     "affiliate_shop_pct": "10",        # comissão do afiliado sobre o valor dos produtos
     # Melhor Envio (cotação real e etiquetas). O token fica na variável MELHOR_ENVIO_TOKEN, nunca aqui.
     "me_enabled": "0", "me_insure": "1", "me_services": "", "me_extra_cents": "0",

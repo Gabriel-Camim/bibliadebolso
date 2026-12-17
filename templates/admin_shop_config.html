@@ -36,7 +36,7 @@
 <div class="card admin-form"><h2>Quem vende e garantia</h2>
   <p class="shop-fine">Aparece em Trocas e garantia, no rodapé da loja e no checkout. Quando abrir o CNPJ, troque o documento.</p>
   <label>Nome ou razão social<input name="seller_name" value="{{ s.seller_name }}"></label>
-  <label>CPF ou CNPJ (como deve aparecer)<input name="seller_doc" value="{{ s.seller_doc }}" placeholder="CNPJ 00.000.000/0001-00"></label>
+  <label>CPF ou CNPJ (como deve aparecer)<input name="seller_doc" value="{{ s.seller_doc }}" placeholder="CNPJ 00.000.000/0001-00">{% if not s.seller_doc %}<small class="shop-fine">Falta o documento: a lei pede CPF ou CNPJ na página de trocas e no checkout.</small>{% endif %}</label>
   <label>E-mail do vendedor (trocas e desistência)<input name="seller_email" type="email" value="{{ s.seller_email }}"></label>
   <label>Endereço (cidade e estado bastam para começar)<input name="seller_address" value="{{ s.seller_address }}" placeholder="Rua, número, bairro, cidade/UF, CEP"></label>
   <label>Dias de garantia contra defeito<input name="warranty_days" type="number" min="0" value="{{ s.warranty_days }}"></label></div>

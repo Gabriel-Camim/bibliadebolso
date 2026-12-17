@@ -114,8 +114,12 @@ class AuditFixesTest(TestCase):
             self.assertEqual(self.visitor.get(path).status_code, 404, path)
 
     def test_policy_page_identifies_the_seller_and_keeps_the_seven_days(self):
+        with self.app.app_context():
+            db = get_db()
+            with db:          # o documento vem do painel, nunca do código
+                db.execute("INSERT INTO shop_settings(key,value) VALUES('seller_doc','CPF 000.000.001-91')")
         html = self.visitor.get("/loja/trocas-e-garantia").get_data(as_text=True)
-        self.assertIn("CPF 523.748.098-54", html)
+        self.assertIn("CPF 000.000.001-91", html)
         self.assertIn("lobbyprint3d@gmail.com", html)
         self.assertIn("7 dias", html)
         self.assertIn("30 dias de garantia", html)
@@ -135,3 +139,12 @@ class AuditFixesTest(TestCase):
             self.assertEqual(client_ip(), "187.1.2.3")
         with self.app.test_request_context("/", headers={"X-Forwarded-For": "6.6.6.6"}, environ_base={"REMOTE_ADDR": "10.0.0.5"}):
             self.assertEqual(client_ip(), "10.0.0.5")
+
+
+class SellerDocumentTest(TestCase):
+    def test_no_personal_document_is_written_in_the_code(self):
+        import re
+        import shop
+        self.assertEqual(shop.DEFAULT_SETTINGS["seller_doc"], "")
+        source = (Path(__file__).resolve().parent.parent / "shop.py").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}", source))
