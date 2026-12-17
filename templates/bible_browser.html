@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ page_title }}{% endblock %}
+{% block description %}{{ page_description }}{% endblock %}
 {% block head %}
   <link rel="stylesheet" href="{{ url_for('static', filename='bible_browser.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='bible_index.css') }}">

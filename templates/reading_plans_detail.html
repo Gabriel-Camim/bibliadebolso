@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from 'icons.html' import icon %}
 {% block title %}{{ plan.title }} · Dia {{ day }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ plan.description }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
 {% block content %}
 <div class="rp-detail" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">

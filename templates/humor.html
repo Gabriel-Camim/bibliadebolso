@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ 'Como você está · ' ~ mood[1] if mood else 'Como você está hoje?' }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ mood[3] ~ ' ' ~ mood[4] if mood else 'Escolha como você está agora e receba passagens da Bíblia para esse momento: ansiedade, cansaço, tristeza, gratidão e mais.' }}{% endblock %}
 {% block content %}
 <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Palavra para o momento</span><h1>Como você está hoje?</h1>
   <p>Não existe sentimento errado. Escolha o que mais se parece com agora.</p></div></div>

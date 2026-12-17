@@ -1,11 +1,15 @@
 """robots.txt, sitemap.xml, service worker e página offline."""
+from markupsafe import escape
 from flask import g, Blueprint, Response, current_app, render_template, request, url_for
 
 from accounts import admin_required
 
 bp = Blueprint("seo", __name__)
-PUBLIC_PAGES = ("reader", "bible.index", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
-                "donations.about", "donations.donate")
+# /biblia não entra: ele só redireciona para Gênesis 1, e o mapa deve listar endereços finais.
+PUBLIC_PAGES = ("reader", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
+                "donations.about", "donations.donate", "bible_search.index", "prayer.room", "journey.moods",
+                "helpme.home", "shop.wholesale", "shop.policy")
+INFORMATION_PAGES = ("/sobre", "/privacidade", "/termos")
 
 
 def _origin():
@@ -33,11 +37,21 @@ def sitemap():
             paths.append(url_for(endpoint))
         except Exception:   # um endereço ainda inexistente não deve derrubar o mapa
             continue
+    paths.extend(INFORMATION_PAGES)
     for slug, plan in PLANS.items():
         paths.append(url_for("reading_plans.detail", slug=slug))
-    body = "".join(f"<url><loc>{_origin()}{path}</loc></url>" for path in paths)
+    from journey_content import MOODS
+    for mood in MOODS:
+        paths.append(url_for("journey.mood", slug=mood[0]))
+    # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
+    from bible_browser import _contents
+    by_book = _contents()[0]
+    for book_code, chapters in by_book.items():
+        for chapter in chapters:
+            paths.append(url_for("bible.chapter", book_code=book_code, chapter=chapter))
+    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path in dict.fromkeys(paths))
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
-    return Response(xml, mimetype="application/xml")
+    return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
 
 @bp.get("/sw.js")

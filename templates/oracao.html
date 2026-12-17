@@ -7,6 +7,7 @@
   <meta name="theme-color" content="#120d0a">
   <meta name="description" content="Um lugar calmo para orar: um altar com velas, a presença de Cristo e música ambiente.">
   <title>Ambiente de oração · bibliadebolso.com</title>
+  {% if config.PUBLIC_BASE_URL %}<link rel="canonical" href="{{ config.PUBLIC_BASE_URL.rstrip('/') ~ request.path }}">{% endif %}
   <link rel="icon" href="{{ url_for('static',filename='favicon.svg') }}" type="image/svg+xml">
   <link rel="preload" as="image" href="{{ url_for('static',filename='personagens/jesus-escuta.webp') }}">
   <link rel="stylesheet" href="{{ url_for('static',filename='oracao.css') }}">
