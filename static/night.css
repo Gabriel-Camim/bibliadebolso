@@ -88,6 +88,11 @@
 :root[data-theme="night"] .bible-jump input{color:#c9d1c7}
 :root[data-theme="night"] .bible-jump small:not(:empty){color:#d8ac98}
 :root[data-theme="night"] .concordance-link{color:#bdcbb9}
+:root[data-theme="night"] .bible-jump small[data-found]:not(:empty){color:#bbc3b8}
+:root[data-theme="night"] .jump-results a{border-color:#434334;background:#1d190e;color:#c9d1c7}
+:root[data-theme="night"] .jump-results strong{color:#dfe6dc}
+:root[data-theme="night"] .jump-results mark{background:#5a4c22;color:inherit}
+:root[data-theme="night"] .jump-more{color:#bdcbb9}
 /* bible_notes */
 :root[data-theme="night"] .scripture-verses [data-note-book]::selection,:root[data-theme="night"] .scripture-verses [data-note-book] *::selection{background:#4c4124;color:#d9dad2}
 :root[data-theme="night"] .verse-tools [data-note-create],:root[data-theme="night"] .verse-tools [data-note-related]{color:#bfccbb}
