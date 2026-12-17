@@ -101,3 +101,5 @@
   .access-guide {height:90%;width:auto;bottom:.1rem;left:55%}
   .access-lamb {height:41%;width:auto;bottom:.1rem;right:16%}
 }
+/* Campo-isca do cadastro: fora da tela para pessoas, visível para robôs que leem o HTML. */
+.account-trap {position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}

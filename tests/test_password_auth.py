@@ -248,6 +248,44 @@ class PasswordAccess(TestCase):
             for row in rows:
                 self.assertRegex(row["bucket"], r"^[0-9a-f]{64}$")
 
+    def test_render_limits_each_cloudflare_address_even_with_new_sessions(self):
+        """Um robô que troca de sessão não esgota sozinho o teto geral de cadastros."""
+        with (patch.dict(os.environ, {"RENDER":"true"}), patch.object(password_auth, "SIGNUP_BY_ADDRESS", 1),
+              patch.dict(password_auth.RENDER_BURST, {"signup":5})):
+            replies = []
+            for index, address in enumerate(("203.0.113.9", "203.0.113.9", "198.51.100.4")):
+                client = self.app.test_client()
+                with client.session_transaction() as s:
+                    s["_csrf"] = f"robo-{index}"
+                data = {**self.data, "username":f"robo{index}", "email":f"robo{index}@example.test",
+                        "csrf_token":f"robo-{index}"}
+                replies.append(client.post("/auth/senha/cadastro", data=data,
+                                           headers={"CF-Connecting-IP":address},
+                                           environ_overrides={"REMOTE_ADDR":"10.0.0.7"}))
+        self.assertEqual(replies[0].location, "/biblioteca")
+        self.assertEqual(replies[1].status_code, 429)
+        self.assertEqual(replies[2].location, "/biblioteca")
+
+    def test_trap_field_refuses_signup_without_spending_the_limit(self):
+        with patch.object(password_auth, "_hash_password") as hashing:
+            reply = self.signup(endereco_do_site="http://spam.example")
+        self.assertEqual(reply.status_code, 422)
+        hashing.assert_not_called()
+        with self.app.app_context():
+            db = get_db()
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM users").fetchone()[0], 0)
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM password_limits").fetchone()[0], 0)
+        self.assertIn(b'name="endereco_do_site"', self.client.get("/cadastro").data)
+        self.assertEqual(self.signup().location, "/biblioteca")
+
+    def test_busy_hash_slots_answer_try_again_instead_of_waiting_forever(self):
+        self.signup()
+        with (patch.object(password_auth, "HASH_WAIT", 0.01),
+              patch.object(password_auth.HASH_SLOTS, "acquire", return_value=False)):
+            reply = self.login(client=self.app.test_client())
+        self.assertEqual(reply.status_code, 503)
+        self.assertEqual(self.login(client=self.app.test_client()).location, "/biblioteca")
+
     def test_changing_password_revokes_other_browsers(self):
         self.signup()
         other = self.app.test_client()

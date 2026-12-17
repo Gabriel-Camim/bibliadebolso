@@ -410,6 +410,8 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .access-guide {height:90%;width:auto;bottom:.1rem;left:55%}
   .access-lamb {height:41%;width:auto;bottom:.1rem;right:16%}
 }
+/* Campo-isca do cadastro: fora da tela para pessoas, visível para robôs que leem o HTML. */
+.account-trap {position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 
 /* ── tutorial.css ── */
 /* Só o botão que abre o tutorial. O tutorial em si (tour.css / tour.js) carrega quando alguém o abre. */
