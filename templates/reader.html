@@ -10,8 +10,9 @@
   </div>
   {# As figuras têm planos separados para que o desenho responda ao sorteio.
      As palavras ficam sobre a parte escura do panorama também no celular. #}
-  <figure class="illustration" id="illustration" aria-label="Jesus com ovelhas nas colinas ao amanhecer">
+  <figure class="illustration" id="illustration" data-period="{{ period }}" data-period-labels="{{ scene_labels|tojson|forceescape }}" aria-label="{{ scene_label }}">
     <div class="landscape"></div>
+    <div class="sky-light" aria-hidden="true"></div>
     <img class="cloud cloud-one" src="{{ url_for('static', filename='personagens/nuvem-creme.webp') }}" alt="">
     <img class="cloud cloud-two" src="{{ url_for('static', filename='personagens/nuvem-ocre.webp') }}" alt="">
     <img id="shepherd" src="{{ url_for('static', filename='personagens/jesus-acolhe.webp') }}" alt="">

@@ -42,6 +42,7 @@ import journey
 import library
 import reading_plans
 import robots_guard
+import scene_time
 import seo
 import donations
 import shop
@@ -303,8 +304,11 @@ def create_app(config=None):
         else:
             verse, receipt = draw_verse(opened=True)
         saved, bookmarked = draw_marks(verse, receipt)
+        period = scene_time.period()
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
-                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse))
+                               bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
+                               period=period, scene_label=scene_time.LABELS[period],
+                               scene_labels=scene_time.LABELS)
 
     @app.post("/leitor/novo")
     def next_verse():
