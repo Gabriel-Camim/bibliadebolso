@@ -306,6 +306,30 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .mobile-nav {display:block}
 }
 
+/* Topo em telas estreitas (celular e janela pequena): tudo cabe sem empurrar "Entrar" para fora da tela.
+   Até 40rem os botões viram só ícones; abaixo disso Tutorial, Busca e Sons saem do topo (continuam no Menu);
+   e, se ainda faltar espaço, o nome do site é que encolhe, nunca os botões. */
+@media (max-width:40rem) {
+  .nav-shell {gap:.5rem}
+  .brand {min-width:0;flex:0 1 auto;overflow:hidden}
+  .brand > span:last-child {min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .nav-account {flex:none;gap:.35rem}
+  .nav-account .tutorial-launch {min-width:2.4rem;min-height:2.4rem;padding:0}
+  .nav-account .tutorial-launch .tutorial-word {display:none}
+  .nav-account .sound-launch {display:none}
+  .mobile-nav summary {width:2.4rem;height:2.4rem;justify-content:center;padding:0}
+  .mobile-nav summary > span {display:none}
+  .nav-account .entry {display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0}
+  .nav-account .entry span {display:none}
+}
+@media (max-width:30rem) {
+  .nav-account .tutorial-launch,.nav-account .search-launch {display:none}
+  .brand {font-size:1.12rem}
+}
+@media (max-width:24rem) {
+  .brand .domain {display:none}
+}
+
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor
    mantém a explicação dos aceites legível também em telas de computador. */
