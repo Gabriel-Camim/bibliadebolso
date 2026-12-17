@@ -12,6 +12,8 @@
   {% else %}O canal de atendimento aguarda configuração pelo responsável pelo site.{% endif %}
 {%- endmacro %}
 {% block title %}{{ titles[page] }} · bibliadebolso.com{% endblock %}
+{% set descriptions={'sobre':'Como funciona o estudo com IA da Bíblia de Bolso, qual edição bíblica usamos e como conferir as respostas no contexto.','privacidade':'Como a Bíblia de Bolso trata seus dados: conta, leitura, pagamentos e como pedir acesso ou exclusão.','termos':'As condições de uso da Bíblia de Bolso: cota gratuita do estudo com IA, assinatura, cancelamento e direito de arrependimento.'} %}
+{% block description %}{{ descriptions[page] }}{% endblock %}
 {% block content %}
 <article class="legal">
   <p class="eyebrow">{{ icon('book',16) }} BÍBLIA DE BOLSO</p>
