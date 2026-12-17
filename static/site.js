@@ -137,20 +137,32 @@ function paintTheme() {
     themeToggle.setAttribute("aria-label", "Tema " + name + ". Alternar tema");
     themeToggle.title = "Tema: " + name;
   }
+  for (const option of document.querySelectorAll("[data-theme-set]")) {
+    option.setAttribute("aria-checked", String(option.dataset.themeSet === root.dataset.theme));
+  }
 }
+function chooseTheme(next) {
+  root.dataset.theme = next;
+  storeTheme();
+  paintTheme();
+  if (root.dataset.cookies !== "preferences" && !themeHint) {
+    themeHint = true;
+    showToast("Tema " + themeNames[next] + ". Para lembrar nas próximas visitas, aceite as preferências em Cookies.");
+  }
+}
+// No menu, o tema é uma escolha direta entre três opções (em vez de um botão que gira).
+for (const group of document.querySelectorAll("[data-theme-choice]")) {
+  group.hidden = false;
+  group.addEventListener("click", event => {
+    const option = event.target.closest("[data-theme-set]");
+    if (option && themeOrder.includes(option.dataset.themeSet)) chooseTheme(option.dataset.themeSet);
+  });
+}
+paintTheme();
 if (themeToggle) {
   themeToggle.hidden = false;
   paintTheme();
-  themeToggle.addEventListener("click", () => {
-    const next = themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length];
-    root.dataset.theme = next;
-    storeTheme();
-    paintTheme();
-    if (root.dataset.cookies !== "preferences" && !themeHint) {
-      themeHint = true;
-      showToast("Tema " + themeNames[next] + ". Para lembrar nas próximas visitas, aceite as preferências em Cookies.");
-    }
-  });
+  themeToggle.addEventListener("click", () => chooseTheme(themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length]));
 }
 
 function markFavorite(button, saved) {

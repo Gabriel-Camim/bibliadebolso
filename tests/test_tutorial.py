@@ -84,7 +84,9 @@ class ReadingTutorial(TestCase):
         other_device = self.app.test_client()
         with other_device.session_transaction() as state:
             state["user_id"] = 2
-        self.assertIn(b'aria-label="Rever tutorial"', other_device.get("/").data)
+        seen = other_device.get("/").data
+        self.assertNotIn(b'aria-label="Abrir tutorial"', seen)     # depois de visto, o "?" sai do topo
+        self.assertIn(b'Rever tutorial</button>', seen)            # e o tutorial continua no menu
 
 
 class TourBundle(TestCase):
@@ -135,7 +137,7 @@ class SoundAssets(TestCase):
         with TemporaryDirectory() as folder:
             app = create_app({"TESTING": True, "SECRET_KEY": "x" * 40, "DATABASE": Path(folder) / "s.sqlite3", "APP_DATA_DIR": folder})
             page = app.test_client().get("/entrar").get_data(as_text=True)
-            self.assertEqual(page.count("data-sound-open"), 2)
+            self.assertEqual(page.count("data-sound-open"), 1)      # o botão de sons fica no menu (Ajustes)
             self.assertIn("sound.js", page)
             self.assertNotIn("amanhecer.m4a", page)     # nenhuma trilha é pedida antes de a pessoa ligar a música (o script do head só pede se já estiver ligada)
             self.assertIn("/static/audio/", script)
