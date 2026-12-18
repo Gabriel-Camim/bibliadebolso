@@ -22,6 +22,7 @@
   {% elif g.user and finished %}
   <div class="rp-resume"><div class="rp-resume-text"><strong>{{ finished }} de {{ total }} trilhas concluídas</strong><small>Escolha a próxima abaixo.</small></div></div>
   {% endif %}
+  <p class="rp-by-book"><a href="{{ url_for('reading_plans.books_index') }}">{{ icon('book', 16) }} Ver as lições por livro da Bíblia</a></p>
   <div class="rp-filters">
   {% if g.user %}
   <ul class="rp-themes rp-shelves" aria-label="Minha estante">

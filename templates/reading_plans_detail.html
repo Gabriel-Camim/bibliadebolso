@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 {% from 'icons.html' import icon %}
 {% from '_mascots.html' import mascot as draw_mascot %}
-{% block title %}{{ plan.title }} · Dia {{ day }} · bibliadebolso.com{% endblock %}
-{% block description %}{{ plan.description }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
+{% block title %}{{ reading.title }} ({{ reading.reference }}) · {{ plan.title }}, dia {{ day }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ (reading.extra.abertura if reading.extra else reading.context)|truncate(155, True, '…') }}{% endblock %}
+{% block og_description %}{{ (reading.extra.abertura if reading.extra else reading.context)|truncate(155, True, '…') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": reading.title ~ " (" ~ reading.reference ~ ")",
+  "description": (reading.extra.abertura if reading.extra else reading.context), "inLanguage": "pt-BR", "isAccessibleForFree": true,
+  "learningResourceType": "Estudo bíblico", "timeRequired": "PT" ~ plan.minutes ~ "M", "educationalLevel": plan.level,
+  "isPartOf": {"@type": "Course", "name": plan.title, "description": plan.description,
+               "provider": {"@type": "Organization", "name": "Bíblia de Bolso"}}}|tojson }}</script>{% endblock %}
 {% block content %}
 <div class="rp-detail" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
   <header class="rp-detail-heading">
@@ -92,6 +98,15 @@
         <p>{{ reading.question }}</p>
         {% if deep and deep.pergunta_grupo %}<p class="rp-group"><strong>Para conversar em grupo:</strong> {{ deep.pergunta_grupo }}</p>{% endif %}
         {% if verses %}<a href="{{ url_for('study.start', verse_id=verses[0].id) }}">Estudar o primeiro versículo com IA {{ icon('spark', 15) }}</a>{% endif %}
+        {% if key_verse %}
+        <div class="rp-key">
+          <p><small>Versículo-chave</small>“{{ key_verse.text }}” <cite>{{ key_verse.reference }}</cite></p>
+          {% if g.user %}<form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ key_verse.id }}">
+            <input type="hidden" name="next" value="{{ url_for('reading_plans.detail', slug=plan.slug, day=day) }}">
+            <button class="button secondary small" type="submit">{{ icon('layers', 15) }} Guardar no baralho de memorização</button></form>{% endif %}
+        </div>
+        {% endif %}
       </section>
       <section class="rp-practice" aria-labelledby="rp-practice-title">
         <h3 id="rp-practice-title">{{ icon('target', 16) }} Prática de hoje</h3>

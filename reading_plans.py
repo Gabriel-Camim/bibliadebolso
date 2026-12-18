@@ -191,6 +191,31 @@ def _notes(slug):
         "SELECT reading_key, body FROM trail_notes WHERE user_id=? AND plan_slug=? AND body<>''", (g.user["id"], slug))}
 
 
+def _by_book():
+    """Livro → lições (trilha, dia, leitura) cuja passagem principal está nele, na ordem da Bíblia."""
+    books = {}
+    for plan in PLANS.values():
+        for day, reading in enumerate(plan.readings, 1):
+            books.setdefault(reading.book, []).append((plan, day, reading))
+    for items in books.values():
+        items.sort(key=lambda x: (x[2].chapter, x[2].first))
+    return {code: books[code] for code in corpus.BOOKS if code in books}
+
+
+@bp.get("/livros")
+def books_index():
+    books = _by_book()
+    return render_template("reading_plans_books.html", books=books, book_names=corpus.BOOKS, book=None, items=None)
+
+
+@bp.get("/livro/<book>")
+def book_page(book):
+    books = _by_book()
+    if book not in books:
+        abort(404)
+    return render_template("reading_plans_books.html", books=books, book_names=corpus.BOOKS, book=book, items=books[book])
+
+
 @bp.get("/<slug>")
 @bp.get("/<slug>/dia/<int:day>")
 def detail(slug, day=None):
@@ -232,7 +257,8 @@ def detail(slug, day=None):
         st = achievements.state()
         mascot = st["equipped"]["mascot"]
     following = plan.readings[day] if day < len(plan.readings) else None
-    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
+    key_verse = _key_verse(reading)
+    return render_template("reading_plans_detail.html", key_verse=key_verse, plan=plan, day=day, reading=reading,
                            verses=verses, completed=completed, count=count, related=related, notes=notes,
                            note=notes.get(reading.key, ""), following=following, mascot=mascot,
                            support=support, links=links, tags=trails_deep.TAGS,
@@ -337,3 +363,52 @@ def old_address(rest):
     """308 preserva o método, então um formulário antigo ainda chega ao destino."""
     target = "/trilhas" + (("/" + rest) if rest else "")
     return redirect(target, code=308)
+
+
+# ───────────────────── Ligações com o resto do site ─────────────────────
+
+def _key_verse(reading):
+    """Versículo-chave da lição (para o baralho de memorização): o marcado no conteúdo ou o primeiro da passagem."""
+    import journey
+    book, chapter, verse = (reading.extra or {}).get("chave") or (reading.book, reading.chapter, reading.first)
+    return journey.verse_by_reference(book, chapter, verse)
+
+
+_VERSE_INDEX = {}
+
+
+def trail_for_verse(book, chapter, verse):
+    """(trilha, dia) em que um versículo é a leitura do dia. Trilhas profundas têm preferência."""
+    if not _VERSE_INDEX:
+        for plan in sorted(PLANS.values(), key=lambda p: p.deep is None, reverse=True):
+            for day, reading in enumerate(plan.readings, 1):
+                for v in range(reading.first, reading.last + 1):
+                    _VERSE_INDEX[(reading.book, reading.chapter, v)] = (plan, day)
+        # Depois, passagens de apoio e conexões das trilhas profundas (sem tomar o lugar de uma leitura principal).
+        for plan in PLANS.values():
+            for day, reading in enumerate(plan.readings, 1):
+                extra = reading.extra or {}
+                for b, c, first, last in [*extra.get("apoio", []), *[x["ref"] for x in extra.get("conexoes", [])]]:
+                    for v in range(first, last + 1):
+                        _VERSE_INDEX.setdefault((b, c, v), (plan, day))
+    return _VERSE_INDEX.get((book, chapter, verse))
+
+
+# Humor do dia → trilhas que conversam com ele (a primeira é a sugestão principal).
+MOOD_TRAILS = {
+    "ansioso": ("paz-para-a-mente", "aprender-a-orar"), "cansado": ("paz-para-a-mente", "quando-faltam-palavras"),
+    "com-medo": ("coragem-para-seguir", "paz-para-a-mente"), "sem-rumo": ("proposito-e-chamado", "sabedoria-no-cotidiano"),
+    "grato": ("quando-faltam-palavras", "a-mesa-com-jesus"), "alegre": ("amar-de-verdade", "jesus-em-marcos"),
+    "sozinho": ("perdidos-e-achados", "a-mesa-com-jesus"), "de-luto": ("quando-a-dor-chega", "quando-faltam-palavras"),
+    "com-raiva": ("aprender-a-perdoar", "amar-de-verdade"), "culpado": ("perdidos-e-achados", "aprender-a-perdoar"),
+    "sem-forcas": ("coragem-para-seguir", "quando-a-dor-chega"), "com-duvida": ("jesus-em-marcos", "sabedoria-no-cotidiano"),
+}
+
+
+def trails_for_mood(slug):
+    return [PLANS[s] for s in MOOD_TRAILS.get(slug, ()) if s in PLANS]
+
+
+@bp.record_once
+def _globals(state):
+    state.app.jinja_env.globals.update(trail_for_verse=trail_for_verse, trails_for_mood=trails_for_mood)

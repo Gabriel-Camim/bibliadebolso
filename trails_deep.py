@@ -93,6 +93,8 @@ def check(data):
             problems.append(f"{where}: são esperadas de 3 a 5 conexões")
         if lesson.get("curiosidade", {}).get("tag") not in TAGS:
             problems.append(f"{where}: curiosidade sem marca válida (consenso, tradicao ou debate)")
+        if lesson.get("chave") and not passage(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2]):
+            problems.append(f"{where}: versículo-chave inexistente {lesson['chave']}")
         if len(lesson.get("ensinamento", [])) < 2:
             problems.append(f"{where}: ensinamento precisa de pelo menos 2 parágrafos")
     return problems
