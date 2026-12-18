@@ -98,6 +98,8 @@ def compute_stats(rows, until, extra=None):
         "group_prayers": sum(r[1] == "oracao_grupo" for r in rows),
         "quests": sum(r[1] == "quests" for r in rows),
         "comebacks": comebacks,
+        "course_lessons": sum(r[1] == "aula" for r in rows),
+        "courses_done": len({r[2] for r in rows if r[1] == "curso_done"}),
     }
     for key in ("cards", "mastered", "notes", "posts", "friends", "amens_given", "prayers_given"):
         stats[key] = int(extra.get(key, 0) or 0)
@@ -244,9 +246,24 @@ def after_award(kind):
         logging.getLogger(__name__).exception("falha ao checar conquistas")
 
 
+# Eventos de cursos das páginas: viram atividade do dia (contam para o foguinho) e alimentam conquistas.
+COURSE_EVENTS = {"aula_concluida": "aula", "curso_concluido": "curso_done"}
+
+
 def emit(db, user_id, event, data=None):
-    """Gancho para a comunidade avisar um acontecimento (igreja, grupo, oração) depois do commit.
+    """Gancho para a comunidade avisar um acontecimento (igreja, grupo, oração, curso) depois do commit.
     Se for a pessoa logada, as conquistas são recalculadas agora; senão, na próxima ação dela."""
+    data = data or {}
+    if event in COURSE_EVENTS:
+        import journey
+        kind = COURSE_EVENTS[event]
+        ref = f"{data.get('course_id', '')}:{data.get('lesson_id', '')}" if kind == "aula" else str(data.get("course_id", ""))
+        db.execute("""INSERT INTO journey_events(user_id, day, kind, ref, xp, detail) VALUES(?,?,?,?,?,'')
+                      ON CONFLICT(user_id, day, kind, ref) DO NOTHING""",
+                   (user_id, journey.today().isoformat(), kind, ref, journey.XP[kind]))
+        db.commit()
+        journey.forget_summary(user_id)
+        g.pop("_journey", None)
     user = current_user()
     if user is not None and user["id"] == user_id:
         after_social()

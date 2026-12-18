@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
+from markupsafe import escape
 from app import create_app
 from core import get_db
 from reading_plans import PLANS
@@ -47,7 +48,7 @@ class ReadingPlans(TestCase):
                     html = page.get_data(as_text=True)
                     self.assertIn(f'<sup>{reading.first}</sup>', html)
                     self.assertIn(f'<sup>{reading.last}</sup>', html)
-                    self.assertIn(reading.question, html)
+                    self.assertIn(str(escape(reading.question)), html)
                     self.assertIn(f"/biblia/{reading.book}/{reading.chapter}?versiculo={reading.first}", html)
                     self.assertIn("/estudar/", html)
                     self.assertIn("Entrar para salvar meu progresso", html)

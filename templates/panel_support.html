@@ -5,8 +5,8 @@
 <form method="post" class="pn-card pn-form">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h2>Novo chamado</h2>
-  <label>Assunto<select name="category">{% for value, label in categories %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></label>
-  <label>Resumo<input name="subject" maxlength="120" required minlength="4"></label>
+  <label>Assunto<select name="category">{% for value, label in categories %}<option value="{{ value }}"{% if request.args.get('categoria') == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Resumo<input name="subject" maxlength="120" required minlength="4" value="{{ request.args.get('assunto', '')[:120] }}"></label>
   <label>O que aconteceu?<textarea name="body" rows="5" maxlength="4000" required minlength="10"></textarea><small>Não envie senhas nem números de cartão.</small></label>
   <div class="pn-actions"><button class="button primary" type="submit">Enviar chamado</button></div>
 </form>

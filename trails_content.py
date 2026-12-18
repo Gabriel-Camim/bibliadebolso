@@ -341,3 +341,13 @@ CLOSING = {
     "quando-faltam-palavras": ("ROM", 8, 26, "Quando as palavras faltam, o Espírito ora junto."),
     "sabedoria-no-cotidiano": ("JAS", 1, 5, "Sabedoria se pede todo dia, e quem pede recebe."),
 }
+
+# Famílias de trilhas (o catálogo completo e o plano de geração estão no documento do projeto).
+FAMILIES = (
+    ("livros", "Livros", "Um livro da Bíblia lido por seções, com contexto e ensinamento."),
+    ("temas", "Temas", "Um assunto seguido de Gênesis a Apocalipse."),
+    ("historias", "Histórias e personagens", "Pessoas reais da Bíblia, com quedas e recomeços."),
+    ("parabolas", "Parábolas e ensinos", "As histórias que Jesus contou, lidas devagar."),
+    ("imagens", "Imagens e metáforas", "Água, pão, luz, caminho: imagens que atravessam a Bíblia."),
+    ("necessidades", "Necessidades", "Para o que você está vivendo agora."),
+)

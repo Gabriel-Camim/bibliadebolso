@@ -243,3 +243,49 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 :root[data-theme="night"] .rp-resume{background:var(--surface)}
 :root[data-theme="night"] .rp-contents nav .rp-path a[aria-current]{background:#ffffff10;color:var(--ink)}
 :root[data-theme="night"] .rp-paper .rp-notebook{background:#ffffff08}
+
+/* Trilhas profundas: lição com abertura, ensinamento, palavra-chave, conexões e curiosidade */
+.rp-deep-badge {display:inline-block;margin-top:.35rem;padding:.12rem .5rem;border:1px solid color-mix(in srgb,var(--foil) 55%,transparent);border-radius:99px;color:var(--foil);font:700 .66rem/1.5 var(--sans);letter-spacing:.07em;text-transform:uppercase}
+.rp-intro {margin:0 0 1.4rem;padding:1rem 1.15rem;border-left:3px solid var(--cloth);background:color-mix(in srgb,var(--cloth) 6%,var(--surface));border-radius:0 .6rem .6rem 0}
+.rp-intro p {margin:0 0 .6rem;line-height:1.6}
+.rp-intro h3 {margin:.8rem 0 .4rem;font:700 .78rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rp-intro ul {margin:0;padding-left:1.1rem;display:grid;gap:.3rem}
+.rp-closing {margin-top:1.6rem}
+.rp-opening {margin:0 0 1.2rem;font:italic 400 1.18rem/1.55 var(--serif);color:var(--ink-2)}
+.rp-support {margin:.6rem 0 1.4rem;color:var(--muted);font-size:.92rem}
+.rp-support a {color:var(--gold-ink)}
+.rp-teaching {margin:1.6rem 0}
+.rp-teaching h3, .rp-links h3, .rp-prayer h3 {display:flex;align-items:center;gap:.45rem;margin:0 0 .7rem;font:600 1.05rem var(--sans);color:var(--ink)}
+.rp-teaching p {margin:0 0 .85rem;line-height:1.7;max-width:68ch}
+.rp-word {margin:1.4rem 0;padding:1rem 1.15rem;border:1px solid var(--line);border-radius:.7rem;background:var(--surface)}
+.rp-word-term {display:block;font:600 1.15rem/1.3 var(--serif);color:var(--ink)}
+.rp-word p {margin:.45rem 0 0;line-height:1.6;color:var(--ink-2)}
+.rp-links {margin:1.6rem 0}
+.rp-links details {border-top:1px solid var(--line)}
+.rp-links details:last-child {border-bottom:1px solid var(--line)}
+.rp-links summary {display:grid;grid-template-columns:minmax(7.5rem,auto) 1fr;gap:.3rem 1rem;padding:.8rem 0;cursor:pointer;list-style:none}
+.rp-links summary::-webkit-details-marker {display:none}
+.rp-links summary strong {color:var(--gold-ink);font-size:.92rem;white-space:nowrap}
+.rp-links summary span {line-height:1.5;color:var(--ink-2)}
+.rp-links summary:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.rp-links blockquote {margin:0 0 .5rem;padding:.6rem .9rem;border-left:2px solid var(--gold);font:1rem/1.6 var(--serif);color:var(--ink)}
+.rp-links blockquote sup {color:var(--muted);font-size:.7em}
+.rp-links details > a {display:inline-block;margin:0 0 .9rem;font-size:.88rem;color:var(--gold-ink)}
+.rp-curious {margin:1.6rem 0;padding:1rem 1.15rem;border-radius:.7rem;background:color-mix(in srgb,var(--gold) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--gold) 25%,transparent)}
+.rp-curious h3 {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .5rem;font:600 1rem var(--sans)}
+.rp-curious p {margin:0;line-height:1.6}
+.rp-tag {padding:.1rem .5rem;border-radius:99px;font:700 .68rem/1.6 var(--sans);letter-spacing:.04em;text-transform:uppercase;background:var(--surface);border:1px solid var(--line-2);color:var(--muted)}
+.rp-tag-debate {color:var(--gold-ink);border-color:var(--gold)}
+.rp-group {margin-top:.6rem;color:var(--ink-2)}
+.rp-prayer {margin:1.6rem 0 1rem}
+.rp-prayer p {margin:0;font:italic 1.05rem/1.6 var(--serif);color:var(--ink-2)}
+.rp-takeaway {margin:1.4rem 0;padding:1rem 0;border-block:1px solid var(--line);font:500 1.3rem/1.35 var(--serif);text-align:center;color:var(--ink);text-wrap:balance}
+.rp-honest {margin:1.2rem 0 0;font-size:.88rem;color:var(--muted)}
+.rp-honest summary {cursor:pointer;width:max-content;max-width:100%}
+.rp-honest p {margin:.5rem 0;line-height:1.55}
+.rp-honest a {color:var(--gold-ink)}
+@media(max-width:42rem){
+  .rp-links summary {grid-template-columns:1fr}
+  .rp-opening {font-size:1.08rem}
+  .rp-takeaway {font-size:1.15rem}
+}
