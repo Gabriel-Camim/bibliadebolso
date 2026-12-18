@@ -171,10 +171,11 @@ UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024}
 
 
 def protect_forms():
-    """Os webhooks usam a assinatura do provedor (Stripe, Melhor Envio). Os formulários usam o token de sessão."""
+    """Os webhooks usam a assinatura do provedor (Stripe, Melhor Envio). Os formulários usam o token de sessão.
+    Sair dos e-mails da comunidade usa o token secreto do link (o clique único do Gmail chega sem sessão)."""
     if request.endpoint in UPLOAD_LIMITS:          # antes de ler o formulário, senão o teto geral já recusa
         request.max_content_length = UPLOAD_LIMITS[request.endpoint]
-    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook"):
+    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe"):
         return
     supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
     expected = session.get("_csrf", "")

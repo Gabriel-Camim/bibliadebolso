@@ -304,7 +304,7 @@ class FriendsTest(unittest.TestCase):
 
     def test_page_links_are_validated_and_only_staff_posts(self):
         bad = self.form("ana", "/comunidade/grupos/novo", [("kind", "pagina"), ("category", "musica"), ("name", "Banda Luz"), ("action", "ouvir"), ("action_url", "javascript:alert(1)")])
-        self.assertEqual(bad.status_code, 200)
+        self.assertEqual(bad.status_code, 400)
         self.assertIn("Confira o link", bad.get_data(as_text=True))
         self.form("ana", "/comunidade/grupos/novo", [("kind", "pagina"), ("category", "musica"), ("name", "Banda Luz"), ("action", "ouvir"),
                   ("action_url", "open.spotify.com/artist/x"), ("instagram", "@bandaluz")])

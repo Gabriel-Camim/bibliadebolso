@@ -42,11 +42,30 @@
     </div>
     <div class="pe-media">
       <div class="pe-cover">{% if d.cover_media %}<img src="{{ url_for('social.media', media_id=d.cover_media) }}" alt="Capa atual" data-preview-cover>{% else %}<img alt="" hidden data-preview-cover>{% endif %}
-        <label class="pe-pick pe-pick-cover">{{ icon('camera', 18) }}<span>{{ 'Trocar capa' if d.cover_media else 'Adicionar capa' }}</span><input type="file" name="capa" accept="image/*" hidden data-preview="cover"></label></div>
+        <label class="pe-pick pe-pick-cover">{{ icon('camera', 18) }}<span>{{ 'Trocar capa' if d.cover_media else 'Adicionar capa' }}</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-preview="cover" data-min-w="960" data-min-h="360"></label></div>
       <div class="pe-face"><span data-preview-face-wrap>{% if d.icon_media %}<img class="av av-xl av-sq" src="{{ url_for('social.media_mini', media_id=d.icon_media) }}" alt="">{% else %}<span class="av av-xl av-initial av-sq" aria-hidden="true" data-live-initial>{{ (v.name or '?')[0]|upper }}</span>{% endif %}</span>
-        <label class="pe-pick pe-pick-face" aria-label="Escolher ícone">{{ icon('camera', 18) }}<input type="file" name="icone" accept="image/*" hidden data-preview="face"></label></div>
+        <label class="pe-pick pe-pick-face" aria-label="Escolher ícone">{{ icon('camera', 18) }}<input type="file" name="icone" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-preview="face" data-min-w="200" data-min-h="200"></label></div>
     </div>
+    <p class="pe-hint gf-imghint" data-img-hint>Capa: <b>{{ cover_hint.rec }} px</b> (proporção {{ cover_hint.ratio }}), mínimo {{ cover_hint.min }}. Ícone: <b>{{ icon_hint.rec }} px</b>, quadrado, mínimo {{ icon_hint.min }}. JPG, PNG, WebP ou GIF de até {{ cover_hint.max_mb }} MB cada; fotos de celular de alta resolução servem, nós reduzimos.</p>
+    <p class="gf-error" role="alert" data-img-error hidden></p>
     {% if editing %}<p class="gf-row">{% if d.cover_media %}<label class="check"><input type="checkbox" name="sem_capa" value="1"> Remover a capa</label>{% endif %}{% if d.icon_media %}<label class="check"><input type="checkbox" name="sem_icone" value="1"> Remover o ícone</label>{% endif %}</p>{% endif %}
+  </section>
+
+  <section class="pe-sec" data-step="Detalhes" aria-labelledby="gf-det">
+    <h2 id="gf-det">Detalhes <small>(opcionais, ajudam as pessoas a encontrar)</small></h2>
+    <div class="pe-grid">
+      {% if page %}
+      <label class="pe-wide">Frase de apresentação<input name="tagline" maxlength="140" value="{{ d.tagline }}" placeholder="Ex.: Levando pão e Palavra às ruas de Joinville desde 2009"></label>
+      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" value="{{ d.founded or '' }}" placeholder="Ex.: 2009"></label>
+      {% else %}
+      <label>Para quem é<select name="audience">{% for k, label in audiences.items() %}<option value="{{ k }}" {{ 'selected' if d.audience == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Cidade<input name="city" maxlength="60" value="{{ d.city }}" placeholder="Ex.: Joinville (SC) — ou: On-line"></label>
+      <label class="pe-wide">Livro ou tema que estão estudando<input name="study" maxlength="80" value="{{ d.study }}" placeholder="Ex.: Romanos, capítulo 8"></label>
+      {% endif %}
+      <label>Tradição ou denominação<input name="tradition" maxlength="60" value="{{ d.tradition }}" placeholder="Ex.: Batista, interdenominacional"></label>
+      <label class="pe-wide">Assuntos <small>(até 5, separados por vírgula)</small><input name="tags" maxlength="140" value="{{ d.tags|join(', ') }}" placeholder="Ex.: oração, jovens, louvor"></label>
+      {% if not page %}<label class="pe-wide">Mensagem de boas-vindas<textarea name="welcome" rows="3" maxlength="400" placeholder="Aparece para quem acaba de entrar. Ex.: Que bom ter você! Apresente-se e conte de qual igreja é.">{{ d.welcome }}</textarea></label>{% endif %}
+    </div>
   </section>
 
   {% if not page %}
@@ -65,12 +84,16 @@
 
   <section class="pe-sec" data-step="Regras" aria-labelledby="gf-regras">
     <h2 id="gf-regras">Regras e publicações</h2>
-    <fieldset class="gf-rules"><legend class="visually-hidden">Regras do grupo</legend>
-      {% for k, text in rules.items() %}<label class="check"><input type="checkbox" name="rules" value="{{ k }}" {{ 'checked' if k in d.rules }}><span>{{ text }}</span></label>{% endfor %}
+    <p class="pe-hint">Marque as que valem aqui. Elas aparecem na página do grupo e para quem pede para entrar.</p>
+    {% for title, items in rule_groups.items() %}
+    <fieldset class="gf-rules"><legend>{{ title }}</legend>
+      {% for k, text in items.items() %}<label class="check"><input type="checkbox" name="rules" value="{{ k }}" {{ 'checked' if k in d.rules }}><span>{{ text }}</span></label>{% endfor %}
     </fieldset>
-    <div class="pe-grid">
-      {% for i in range(2) %}<label class="pe-wide">{{ 'Regra sua' if i == 0 else 'Outra regra sua' }} <small>(opcional)</small><input name="custom_rule" maxlength="140" value="{{ d.custom_rules[i] if d.custom_rules|length > i else '' }}"></label>{% endfor %}
-    </div>
+    {% endfor %}
+    <fieldset class="gf-custom" data-custom-rules><legend>Regras suas <small>(até {{ max_custom }})</small></legend>
+      {% for i in range(max_custom) %}<input name="custom_rule" maxlength="140" value="{{ d.custom_rules[i] if d.custom_rules|length > i else '' }}" aria-label="Regra sua {{ i + 1 }}" placeholder="Ex.: Fotos do encontro só com autorização de todos" {% if i > 0 and d.custom_rules|length <= i %}data-extra{% endif %}>{% endfor %}
+      <button type="button" class="button secondary small" data-add-rule hidden>Adicionar outra regra</button>
+    </fieldset>
     <fieldset class="pe-radios"><legend>Quem publica</legend>
       {% for k, label in post_modes.items() %}<label class="check"><input type="radio" name="post_mode" value="{{ k }}" {{ 'checked' if d.post_mode == k }}><span>{{ label }}</span></label>{% endfor %}
     </fieldset>
@@ -81,18 +104,40 @@
     <div class="pe-grid">
       <label>Dia<select name="meet_day"><option value="">Sem encontro fixo</option>{% for w in weekdays %}<option value="{{ loop.index0 }}" {{ 'selected' if d.meet_day == loop.index0 }}>{{ w }}</option>{% endfor %}</select></label>
       <label>Horário<input type="time" name="meet_time" value="{{ d.meet_time }}"></label>
+      <label>Formato<select name="meet_mode">{% for k, label in meet_modes.items() %}<option value="{{ k }}" {{ 'selected' if d.meet_mode == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Link da chamada <small>(on-line)</small><input name="meet_link" maxlength="200" inputmode="url" value="{{ d.meet_link }}" placeholder="meet.google.com/…"></label>
       <label class="pe-wide">Onde<input name="meet_place" maxlength="120" value="{{ d.meet_place }}" placeholder="Ex.: Casa da Ana, Rua das Flores 120 — ou: On-line"></label>
-      <label class="check pe-wide"><input type="checkbox" name="meet_public" {{ 'checked' if not d.meet_private }}><span>Mostrar o lugar para quem ainda não é membro<small>Deixe desmarcado quando for na casa de alguém.</small></span></label>
+      <label class="check pe-wide"><input type="checkbox" name="meet_public" {{ 'checked' if not d.meet_private }}><span>Mostrar o lugar e o link para quem ainda não é membro<small>Deixe desmarcado quando for na casa de alguém.</small></span></label>
     </div>
   </section>
   {% else %}
+  <section class="pe-sec" data-step="Regras" aria-labelledby="gf-regras-p">
+    <h2 id="gf-regras-p">Regras para quem comenta</h2>
+    <p class="pe-hint">Na página só a equipe publica. As regras valem para os comentários e aparecem para os seguidores.</p>
+    {% for title, items in rule_groups.items() if title != 'Encontros' %}
+    <fieldset class="gf-rules"><legend>{{ title }}</legend>
+      {% for k, text in items.items() %}<label class="check"><input type="checkbox" name="rules" value="{{ k }}" {{ 'checked' if k in d.rules }}><span>{{ text }}</span></label>{% endfor %}
+    </fieldset>
+    {% endfor %}
+    <fieldset class="gf-custom" data-custom-rules><legend>Regras suas <small>(até {{ max_custom }})</small></legend>
+      {% for i in range(max_custom) %}<input name="custom_rule" maxlength="140" value="{{ d.custom_rules[i] if d.custom_rules|length > i else '' }}" aria-label="Regra sua {{ i + 1 }}" {% if i > 0 and d.custom_rules|length <= i %}data-extra{% endif %}>{% endfor %}
+      <button type="button" class="button secondary small" data-add-rule hidden>Adicionar outra regra</button>
+    </fieldset>
+  </section>
+
   <section class="pe-sec" data-step="Contato" aria-labelledby="gf-contato">
     <h2 id="gf-contato">Contato e botão de ação</h2>
     <div class="pe-grid">
       <label>Site<input name="site" value="{{ d.site }}" maxlength="200" inputmode="url" placeholder="exemplo.com.br"></label>
       <label>Instagram<span class="pe-at"><span aria-hidden="true">@</span><input name="instagram" value="{{ d.instagram }}" maxlength="40" autocapitalize="none" spellcheck="false"></span></label>
       <label>Contato público<input name="contact" value="{{ d.contact }}" maxlength="120" placeholder="E-mail ou telefone da secretaria"><small>Aparece para qualquer pessoa. Não use o seu número pessoal.</small></label>
+      <label>E-mail<input name="email" type="email" value="{{ d.email }}" maxlength="120" placeholder="contato@exemplo.com.br"></label>
+      <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" value="{{ d.whatsapp }}" maxlength="20" placeholder="(47) 99999-0000"><small>Vira um botão de conversa. Use o número da secretaria.</small></label>
+      <label>Canal no YouTube<input name="youtube" value="{{ d.youtube }}" maxlength="200" inputmode="url" placeholder="youtube.com/@seucanal"></label>
+      <label>Spotify<input name="spotify" value="{{ d.spotify }}" maxlength="200" inputmode="url" placeholder="open.spotify.com/…"></label>
       <label>Onde atua<input name="area" value="{{ d.area }}" maxlength="120" placeholder="Ex.: Joinville e região"></label>
+      <label>Endereço público <small>(opcional)</small><input name="address" value="{{ d.address }}" maxlength="160" placeholder="Rua, número, bairro, cidade"></label>
+      <label class="pe-wide">Horários de atendimento<input name="hours" value="{{ d.hours }}" maxlength="120" placeholder="Ex.: Seg. a sex., 9h às 17h"></label>
       <label>Botão principal<select name="action">{% for k, label in actions.items() %}<option value="{{ k }}" {{ 'selected' if d.action == k }}>{{ label }}</option>{% endfor %}</select></label>
       <label>Link do botão<input name="action_url" value="{{ d.action_url }}" maxlength="200" inputmode="url" placeholder="Para Inscreva-se, Ouça agora ou Visite o site"></label>
     </div>
@@ -140,10 +185,17 @@
 {% block community_scripts %}<script>
 (() => {
   const form = document.querySelector('.gf');
-  // Prévia de capa e ícone
+  // Prévia de capa e ícone, com o limite de tamanho conferido antes de enviar
+  const maxBytes = {{ max_photo_bytes }}, imgError = form.querySelector('[data-img-error]');
+  const say = text => { imgError.textContent = text; imgError.hidden = !text; };
   form.querySelectorAll('[data-preview]').forEach(input => input.addEventListener('change', () => {
-    const file = input.files[0]; if (!file) return;
+    const file = input.files[0]; say(''); if (!file) return;
+    if (file.size > maxBytes) { say(`Essa imagem tem ${(file.size / 1048576).toFixed(1)} MB. O máximo é ${Math.round(maxBytes / 1048576)} MB.`); input.value = ''; return; }
     const url = URL.createObjectURL(file);
+    const probe = new Image(); probe.onload = () => {
+      if (probe.naturalWidth < +input.dataset.minW || probe.naturalHeight < +input.dataset.minH)
+        say(`Essa imagem tem ${probe.naturalWidth} × ${probe.naturalHeight} px e pode ficar borrada. Recomendado: pelo menos ${input.dataset.minW} × ${input.dataset.minH} px.`);
+    }; probe.src = url;
     if (input.dataset.preview === 'cover') { const img = form.querySelector('[data-preview-cover]'); img.src = url; img.hidden = false; }
     else form.querySelector('[data-preview-face-wrap]').innerHTML = '<img class="av av-xl av-sq" alt="" src="' + url + '">';
   }));
@@ -164,11 +216,19 @@
     const priv = form.querySelector('[data-live="privacy"]:checked'); form.querySelectorAll('[data-live-out="privacy"]').forEach(x => { if (priv) x.textContent = 'Comunidade ' + priv.dataset.label.toLowerCase(); });
   };
   form.addEventListener('input', live); form.addEventListener('change', live);
+  // Regras próprias: mostra um campo por vez
+  form.querySelectorAll('[data-custom-rules]').forEach(box => {
+    const add = box.querySelector('[data-add-rule]'), extras = () => [...box.querySelectorAll('[data-extra]')];
+    extras().forEach(x => { x.hidden = true; });
+    add.hidden = !extras().length;
+    add.addEventListener('click', () => { const x = extras()[0]; if (x) { x.hidden = false; x.removeAttribute('data-extra'); x.focus(); } add.hidden = !extras().length; });
+  });
   // Passo a passo (sem JS, tudo aparece numa página)
   if (!form.hasAttribute('data-wizard')) return;
   const steps = [...form.querySelectorAll('[data-step]')], progress = form.querySelector('[data-progress]');
   const back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
-  let at = 0;
+  const errorField = {{ error_field|tojson }};
+  let at = Math.max(0, errorField ? steps.findIndex(st => st.querySelector(`[name="${errorField}"]`)) : 0);
   const show = () => {
     steps.forEach((s, i) => { s.hidden = i !== at; });
     progress.hidden = false; progress.textContent = `Passo ${at + 1} de ${steps.length} · ${steps[at].dataset.step}`;
@@ -182,6 +242,13 @@
     at = Math.min(at + 1, steps.length - 1); show(); window.scrollTo({top: 0});
   });
   back.addEventListener('click', () => { at = Math.max(at - 1, 0); show(); window.scrollTo({top: 0}); });
+  // Enter num campo avança o passo em vez de enviar o formulário pela metade
+  form.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches('input') && at < steps.length - 1) { e.preventDefault(); next.click(); }
+  });
+  // Ao enviar: trava o botão para não mandar duas vezes
+  form.addEventListener('submit', () => { submit.disabled = true; submit.textContent = 'Enviando…'; });
   show();
+  if (errorField) form.querySelector(`[name="${errorField}"]`)?.focus();
 })();
 </script>{% endblock %}

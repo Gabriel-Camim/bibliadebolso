@@ -2,8 +2,8 @@
 {% from 'icons.html' import icon %}
 {% from '_mascots.html' import mascot as draw_mascot %}
 {% block title %}{{ reading.title }} ({{ reading.reference }}) · {{ plan.title }}, dia {{ day }} · bibliadebolso.com{% endblock %}
-{% block description %}{{ (reading.extra.abertura if reading.extra else reading.context)|truncate(155, True, '…') }}{% endblock %}
-{% block og_description %}{{ (reading.extra.abertura if reading.extra else reading.context)|truncate(155, True, '…') }}{% endblock %}
+{% block description %}{{ ((reading.extra.abertura if reading.extra else reading.context) if request.view_args.get('day') else plan.description)|truncate(155, True, '…') }}{% endblock %}
+{% block og_description %}{{ ((reading.extra.abertura if reading.extra else reading.context) if request.view_args.get('day') else plan.description)|truncate(155, True, '…') }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">
 <script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": reading.title ~ " (" ~ reading.reference ~ ")",
   "description": (reading.extra.abertura if reading.extra else reading.context), "inLanguage": "pt-BR", "isAccessibleForFree": true,
