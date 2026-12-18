@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 35
+SCHEMA_VERSION = 36
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -271,7 +271,18 @@ def create_app(config=None):
     file_versions = {}
 
     def file_version(filename):
-        """Impressão curta do conteúdo de um arquivo de static/ (lida uma vez por processo)."""
+        """Impressão curta do conteúdo de um arquivo de static/ (lida uma vez por processo).
+
+        Sem RENDER_GIT_COMMIT (desenvolvimento), a data do arquivo também entra na conta: quem edita um arquivo
+        com o site rodando recebe o endereço novo sem reiniciar."""
+        mtime = None
+        if not asset_version and filename in file_versions:
+            try:
+                mtime = (Path(app.static_folder) / filename).stat().st_mtime_ns
+            except (OSError, ValueError):
+                mtime = None
+            if file_versions[filename][1] != mtime:
+                del file_versions[filename]
         if filename not in file_versions:
             stamp = ""
             try:
@@ -279,17 +290,23 @@ def create_app(config=None):
                 path = (root / filename).resolve()
                 if path.is_relative_to(root) and path.is_file():
                     stamp = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+                    mtime = path.stat().st_mtime_ns if not asset_version else None
             except (OSError, ValueError):
                 stamp = ""
             if len(file_versions) > 2000:
                 file_versions.clear()
-            file_versions[filename] = stamp
-        return file_versions[filename] or asset_version
+            file_versions[filename] = (stamp, mtime)
+        return file_versions[filename][0] or asset_version
 
     @app.url_defaults
     def version_static_assets(endpoint, values):
-        if asset_version and endpoint == "static" and values.get("filename"):
-            values.setdefault("v", file_version(values["filename"]))
+        # Também sem RENDER_GIT_COMMIT (o site rodando no computador): sem a impressão no endereço, o service
+        # worker serviria para sempre a cópia antiga de um arquivo que mudou. Os cabeçalhos de cache longo
+        # continuam só na publicação (veja response_headers).
+        if endpoint == "static" and values.get("filename"):
+            version = file_version(values["filename"])
+            if version:
+                values.setdefault("v", version)
 
     def draw_verse(opened):
         """Emite o recibo do sorteio junto com o texto que o leitor vai ver."""
