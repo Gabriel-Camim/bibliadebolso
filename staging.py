@@ -139,13 +139,13 @@ def _seed_marco(db):
 
 
 def _seed_birthdates(db):
-    """Ana, Beto e Clara já têm data de nascimento (o aniversário da Ana cai daqui a dois dias, para aparecer na coluna).
-    O dono fica sem, para a demonstração mostrar a pergunta de idade na primeira entrada."""
+    """Todas as contas de exemplo já têm data de nascimento (o aniversário da Ana cai daqui a dois dias, para aparecer na coluna).
+    O banco da homologação é recriado a cada atualização; sem data, o dono teria de responder a pergunta de idade toda vez."""
     from datetime import date, timedelta
     soon = date.today() + timedelta(days=2)
     ana = soon.replace(year=1995) if (soon.month, soon.day) != (2, 29) else date(1995, 3, 1)
     with db:
-        for uid, born in ((2, ana.isoformat()), (3, "1990-06-14"), (4, "1998-09-03")):
+        for uid, born in ((1, "1988-03-21"), (2, ana.isoformat()), (3, "1990-06-14"), (4, "1998-09-03")):
             db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (uid,))
             db.execute("UPDATE social_prefs SET birthdate=? WHERE user_id=? AND birthdate IS NULL", (born, uid))
         db.execute("UPDATE user_profiles SET church='Igreja Esperança' WHERE user_id IN (2,3) AND (church IS NULL OR church='')")

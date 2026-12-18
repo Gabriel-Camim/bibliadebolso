@@ -572,9 +572,13 @@ def _qr_svg(text):
     except ImportError:
         return ""
     out = io.BytesIO()
-    segno.make(text, error="m").save(out, kind="svg", scale=8, border=2, dark="#1d2a22", light="#ffffff", xmldecl=False, svgns=True,
-                                     title="QR code do convite", nl=False)
-    return out.getvalue().decode()
+    qr = segno.make(text, error="m")
+    qr.save(out, kind="svg", scale=8, border=4, dark="#1d2a22", light="#ffffff", xmldecl=False, svgns=True,
+            title="QR code do convite", nl=False)
+    # Sem viewBox o navegador corta o desenho quando o CSS encolhe o SVG; com ele, o QR escala inteiro.
+    side = qr.symbol_size(scale=8, border=4)[0]
+    size = f'width="{side}" height="{side}"'
+    return out.getvalue().decode().replace(size, f'{size} viewBox="0 0 {side} {side}"', 1)
 
 
 @bp.get("/comunidade/g/<slug>/igreja/qr.svg")
