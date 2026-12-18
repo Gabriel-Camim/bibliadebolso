@@ -301,16 +301,25 @@
     animation-play-state:paused;
   }
 }
+@media (scripting:enabled) and (max-width:760px) {
+  .opening-leaf[data-cover-opening]:not([data-cover-visible]) > .book-intro {
+    animation-play-state:paused;
+  }
+}
 @media(max-width:760px) {
   /* Na edição de uma página, o capítulo já está impresso por baixo. Ao
      passar pela vertical, a capa sai pela margem esquerda, fora da folha. */
   .opening-leaf {display:contents}
   .hinged-volume .volume-sheets {overflow:clip;perspective:var(--cover-perspective);perspective-origin:left center}
+  /* A gravação fica na parte visível da tela, como no computador. Uma
+     perspectiva curta faz a capa girar como porta, e não só encolher. */
+  .hinged-volume {--cover-perspective:900px;--cover-duration:1.7s}
   .book-intro {
     z-index:2;inset:0;border-radius:4px;transform-origin:left center;transform:rotateY(-100deg);
+    align-content:start;grid-template-rows:min(100%,max(12rem,100svh - 18rem));
   }
   .opening-leaf[data-cover-opening] > .book-intro {
-    animation:open-mobile-cover var(--cover-duration) var(--cover-easing) both;
+    animation:open-mobile-cover var(--cover-duration) var(--cover-easing) .6s both;
   }
   .hinged-volume .volume-ribbon {right:24%;z-index:1}
 }
