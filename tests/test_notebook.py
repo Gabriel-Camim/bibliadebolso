@@ -27,40 +27,71 @@ class NotebookTest(unittest.TestCase):
         self.assertEqual(r.status_code, 303)
         return int(r.headers["Location"].rstrip("/").split("/")[-1])
 
-    def test_page_with_blocks_in_any_order(self):
+    def save(self, pid, content, title="Estudo de João", revision=None, who="ana"):
+        if revision is None:
+            revision = self.db("SELECT revision FROM notebook_pages WHERE id=?", (pid,))[0]["revision"]
+        return self.c[who].post(f"/caderno/p/{pid}/texto", data=json.dumps({"content": content, "title": title, "revision": revision}),
+                                content_type="application/json", headers={"X-CSRF-Token": "tok", "Accept": "application/json"})
+
+    def test_text_editor_saves_clean_html_with_embeds(self):
         pid = self.new_page()
         nid = self.mark()
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="texto", body="Começo do estudo")
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="marcacao", note_id=nid)
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="passagem", ref="João 3:16-17")
-        first = self.db("SELECT id FROM notebook_blocks WHERE kind='texto'")[0]["id"]
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="texto", body="Entre o começo e a marcação", depois=first)
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="texto", body="No topo", depois=0)
+        embed = self.c["ana"].get(f"/caderno/p/{pid}/embutir?tipo=passagem&valor=João 3:16-17").get_json()
+        self.assertTrue(embed["ok"])
+        self.assertIn("Porque Deus amou o mundo", embed["html"])
+        self.assertIn('data-ref="JHN.3.16.17"', embed["html"])
+        self.assertFalse(self.c["ana"].get(f"/caderno/p/{pid}/embutir?tipo=passagem&valor=Livro 99:1").get_json()["ok"])
+        self.assertEqual(self.c["beto"].get(f"/caderno/p/{pid}/embutir?tipo=marcacao&valor={nid}").status_code, 404)
+        dirty = ('<h1 style="color:red" onclick="x()">Romanos</h1><p>Texto <b>forte</b> e <i>leve</i><script>alert(1)</script></p>'
+                 f'<figure data-embed="marcacao" data-ref="{nid}" contenteditable="false"><figcaption>lixo</figcaption></figure>'
+                 '<p><a href="javascript:alert(1)">ruim</a> <a href="https://exemplo.org">bom</a> <mark data-tone="rose">grifo</mark></p>'
+                 '<figure data-embed="passagem" data-ref="JHN.3.16.17"><blockquote>texto antigo</blockquote></figure><img src=x onerror=alert(1)>')
+        r = self.save(pid, dirty, title="Romanos e João")
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        stored = self.db("SELECT content, title FROM notebook_pages WHERE id=?", (pid,))[0]
+        self.assertEqual(stored["title"], "Romanos e João")
+        for bad in ("script", "onclick", "style=", "javascript:", "onerror", "<img", "lixo", "texto antigo"):
+            self.assertNotIn(bad, stored["content"])
+        for good in ("<h2>Romanos</h2>", "<strong>forte</strong>", "<em>leve</em>", 'href="https://exemplo.org"', '<mark data-tone="rose">grifo</mark>',
+                     f'<figure data-embed="marcacao" data-ref="{nid}"></figure>'):
+            self.assertIn(good, stored["content"])
         html = self.page("ana", f"/caderno/p/{pid}")
-        order = [html.index(t) for t in ("No topo", "Começo do estudo", "Entre o começo e a marcação", "Deus amou primeiro.", "João 3:16–17")]
-        self.assertEqual(order, sorted(order))
+        self.assertIn("Deus amou primeiro.", html)              # a marcação aparece montada
         self.assertIn("Porque Deus amou o mundo", html)
-        bad = self.post("ana", f"/caderno/p/{pid}/blocos", kind="passagem", ref="Livro 99:1")
-        self.assertEqual(bad.status_code, 303)
-        self.assertEqual(self.db("SELECT count(*) n FROM notebook_blocks")[0]["n"], 5)
-        # subir e tirar
-        last = self.db("SELECT id FROM notebook_blocks WHERE kind='passagem'")[0]["id"]
-        self.post("ana", f"/caderno/p/{pid}/bloco/{last}", acao="subir")
-        html = self.page("ana", f"/caderno/p/{pid}")
-        self.assertLess(html.index("João 3:16–17"), html.index("Deus amou primeiro."))
-        self.post("ana", f"/caderno/p/{pid}/bloco/{last}", acao="tirar")
-        self.assertNotIn("João 3:16–17", self.page("ana", f"/caderno/p/{pid}"))
-        # a marcação editada no leitor muda na página; apagada, fica a cópia
+        # a outra aba com revisão velha não sobrescreve
+        self.assertEqual(self.save(pid, "<p>velho</p>", revision=0).status_code, 409)
+        # editar a marcação no leitor muda a página; apagar deixa a cópia
         self.c["ana"].post(f"/biblia/marcacoes/{nid}/excluir", data=json.dumps({"revision": 1}), content_type="application/json",
                            headers={"X-CSRF-Token": "tok", "Accept": "application/json"})
-        self.assertIn("cópia guardada", self.page("ana", f"/caderno/p/{pid}"))
+        page = self.page("ana", f"/caderno/p/{pid}")
+        self.assertIn("Cópia guardada", page)
+        self.assertIn("Deus amou primeiro.", page)
         # páginas são de cada um
         self.assertEqual(self.c["beto"].get(f"/caderno/p/{pid}").status_code, 404)
+        self.assertEqual(self.save(pid, "<p>x</p>", who="beto", revision=0).status_code, 404)
         self.assertEqual(self.post("beto", f"/caderno/p/{pid}/blocos", kind="texto", body="x").status_code, 404)
-        self.assertEqual(self.post("beto", f"/caderno/p/{pid}/blocos", kind="marcacao", note_id=nid).status_code, 404)
+
+    def test_put_on_page_appends_and_old_block_pages_are_converted(self):
+        pid = self.new_page()
+        nid = self.mark()
+        self.post("ana", f"/caderno/p/{pid}/blocos", kind="marcacao", note_id=nid)
+        self.post("ana", f"/caderno/p/{pid}/blocos", kind="passagem", ref="Salmos 23:1")
+        content = self.db("SELECT content FROM notebook_pages WHERE id=?", (pid,))[0]["content"]
+        self.assertLess(content.index('data-embed="marcacao"'), content.index('data-embed="passagem"'))
         other = self.new_page("beto", "Do Beto")
-        self.post("beto", f"/caderno/p/{other}/blocos", kind="marcacao", note_id=self.mark("ana", start_verse=17, end_verse=17))
-        self.assertEqual(self.db("SELECT count(*) n FROM notebook_blocks WHERE page_id=?", (other,))[0]["n"], 0)
+        self.post("beto", f"/caderno/p/{other}/blocos", kind="marcacao", note_id=nid)       # marcação de outra pessoa não entra
+        self.assertEqual(self.db("SELECT content FROM notebook_pages WHERE id=?", (other,))[0]["content"], "")
+        # página da primeira versão (em blocos) vira texto
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                old = db.execute("INSERT INTO notebook_pages(user_id,title,created,updated) VALUES(2,'Antiga',0,0)").lastrowid
+                db.execute("INSERT INTO notebook_blocks(page_id,pos,kind,body,created,updated) VALUES(?,1,'texto','Primeiro parágrafo',0,0)", (old,))
+                db.execute("INSERT INTO notebook_blocks(page_id,pos,kind,book,chapter,start_verse,end_verse,created,updated) VALUES(?,2,'passagem','JHN',3,16,16,0,0)", (old,))
+        page = self.page("ana", f"/caderno/p/{old}")
+        self.assertIn("Primeiro parágrafo", page)
+        self.assertIn("Porque Deus amou o mundo", page)
+        self.assertIn('data-ref="JHN.3.16.16"', self.db("SELECT content FROM notebook_pages WHERE id=?", (old,))[0]["content"])
 
     def test_trails_become_pages_and_answers_can_move(self):
         import reading_plans
@@ -77,14 +108,14 @@ class NotebookTest(unittest.TestCase):
 
     def test_share_link_feed_and_chat(self):
         pid = self.new_page()
-        self.post("ana", f"/caderno/p/{pid}/blocos", kind="texto", body="Notas do culto de domingo")
+        self.save(pid, "<p>Notas do culto de domingo</p>")
         self.assertEqual(self.db("SELECT share_token FROM notebook_pages")[0]["share_token"], None)
         self.post("ana", f"/caderno/p/{pid}", acao="link")
         token = self.db("SELECT share_token FROM notebook_pages")[0]["share_token"]
         shared = self.guest.get(f"/caderno/ver/{token}")
         self.assertEqual(shared.status_code, 200)
         self.assertIn("Notas do culto de domingo", shared.get_data(as_text=True))
-        self.assertNotIn("Pôr na página", shared.get_data(as_text=True))
+        self.assertNotIn("contenteditable", shared.get_data(as_text=True))
         self.post("ana", f"/caderno/p/{pid}", acao="novo_link")
         self.assertEqual(self.guest.get(f"/caderno/ver/{token}").status_code, 404)
         self.post("ana", f"/caderno/p/{pid}", acao="sem_link")

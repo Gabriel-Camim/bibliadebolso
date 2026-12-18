@@ -6,19 +6,25 @@ Como se encaixa no que já existia
   guardada quando ela entrou no caderno.
 - As respostas das trilhas (trail_notes) continuam sendo escritas na trilha. Cada trilha com respostas vira uma página
   pronta do caderno (/caderno/trilha/<slug>), e qualquer resposta pode ser posta também numa página própria.
-- Páginas novas são livres: título, uma linha de descrição e blocos em qualquer ordem (texto, marcação, passagem,
-  resposta de trilha). Cada bloco pode subir, descer ou sair, e um bloco novo entra em qualquer ponto da página.
+- Cada página é uma folha de texto (editor no navegador): títulos, negrito, itálico, listas, citação, marca-texto e link.
+  No meio do texto entram marcações, passagens e respostas de trilha, guardadas como <figure data-embed> vazias e
+  montadas na hora de mostrar. O HTML que chega do navegador passa por notebook_html.clean (lista fechada de marcas).
+- A primeira versão guardava blocos (notebook_blocks). Essas páginas viram texto na primeira leitura (content_of).
 
 Compartilhar
 - Toda página nasce privada. "Link de leitura" cria um endereço que qualquer pessoa com o link abre, sem editar.
 - Publicar no feed e mandar pelo chat ligam esse link (avisando) e levam um cartão da página.
 """
+import html
 import re
 import secrets
 import time
 from contextlib import closing
 
 from flask import Blueprint, abort, flash, jsonify, redirect, render_template, request, url_for
+from markupsafe import Markup
+
+import notebook_html
 
 import bible_jump
 import corpus
@@ -29,7 +35,6 @@ from core import get_db
 bp = Blueprint("caderno", __name__, url_prefix="/caderno")
 KINDS = ("texto", "marcacao", "passagem", "trilha")
 MAX_PAGES = 200
-MAX_BLOCKS = 300
 TEXT_MAX = 5000
 TITLE_MAX = 90
 
@@ -53,7 +58,17 @@ def init(db):
             created INTEGER NOT NULL, updated INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS notebook_blocks_page ON notebook_blocks(page_id, pos);
+        CREATE TABLE IF NOT EXISTS notebook_snapshots (
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            kind TEXT NOT NULL, ref TEXT NOT NULL, text TEXT NOT NULL DEFAULT '',
+            PRIMARY KEY(user_id, kind, ref)
+        );
     """)
+    cols = {r[1] for r in db.execute("PRAGMA table_info(notebook_pages)")}
+    if "content" not in cols:
+        db.execute("ALTER TABLE notebook_pages ADD COLUMN content TEXT")          # NULL: página antiga, em blocos
+    if "revision" not in cols:
+        db.execute("ALTER TABLE notebook_pages ADD COLUMN revision INTEGER NOT NULL DEFAULT 0")
 
 
 def _now():
@@ -73,8 +88,15 @@ def _page(db, page_id, user):
 
 
 def pages(db, user):
-    return db.execute("""SELECT p.*, (SELECT count(*) FROM notebook_blocks b WHERE b.page_id=p.id) AS blocks
-                         FROM notebook_pages p WHERE p.user_id=? ORDER BY p.updated DESC""", (user["id"],)).fetchall()
+    out = []
+    for p in db.execute("SELECT * FROM notebook_pages WHERE user_id=? ORDER BY updated DESC", (user["id"],)).fetchall():
+        item = dict(p)
+        content = content_of(db, p)
+        item["lead"] = notebook_html.plain(content, 140)
+        item["words"] = len(notebook_html.plain(content, 10 ** 6).split())
+        item.pop("content")
+        out.append(item)
+    return out
 
 
 # ───────── passagens
@@ -129,91 +151,142 @@ def _trail_answer(db, user_id, slug, key):
             "url": url_for("reading_plans.detail", slug=slug, day=day, _anchor="caderno")}
 
 
-def render_blocks(db, page):
-    """Blocos prontos para o modelo. Marcações e respostas de trilha são lidas na hora; se sumiram, vale a cópia."""
-    out = []
-    for b in db.execute("SELECT * FROM notebook_blocks WHERE page_id=? ORDER BY pos, id", (page["id"],)):
-        item = dict(b)
-        if b["kind"] == "marcacao":
-            note = _note(db, b["note_id"], page["user_id"]) if b["note_id"] else None
-            if note:
-                item.update(title=note["title"], text=note["body"], color=note["color"], excerpt=note["excerpt"],
-                            ref=reference(note["book"], note["chapter"], note["start_verse"], note["end_verse"]),
-                            url=chapter_url(note["book"], note["chapter"], note["start_verse"]))
-                if not note["excerpt"]:
-                    item["excerpt"] = " ".join(v["text"] for v in verses(note["book"], note["chapter"], note["start_verse"], note["end_verse"]))[:600]
-            else:
-                item.update(title="", text=b["snapshot"], color="none", excerpt="", ref=b["body"], url=None, gone=True)
-        elif b["kind"] == "passagem":
-            item.update(ref=reference(b["book"], b["chapter"], b["start_verse"], b["end_verse"]),
-                        url=chapter_url(b["book"], b["chapter"], b["start_verse"]),
-                        verses=verses(b["book"], b["chapter"], b["start_verse"], b["end_verse"]))
-        elif b["kind"] == "trilha":
-            answer = _trail_answer(db, page["user_id"], b["plan_slug"], b["reading_key"])
-            if answer:
-                item.update(ref=f"{answer['plan'].title} · dia {answer['day']}", question=answer["reading"].question,
-                            passage=answer["reading"].reference, text=answer["body"] or b["snapshot"], url=answer["url"])
-            else:
-                item.update(ref="Trilha", question="", passage="", text=b["snapshot"], url=None, gone=True)
-        out.append(item)
-    return out
+# ───────── embutidos (marcação, passagem, resposta de trilha) dentro do texto
+def passage_ref(book, chapter, start, end):
+    return f"{book}.{chapter}.{start}.{end}"
 
 
-def _position(db, page_id, after):
-    """Posição para entrar depois do bloco `after` (0 = no topo; None = no fim)."""
-    rows = [r["pos"] for r in db.execute("SELECT pos FROM notebook_blocks WHERE page_id=? ORDER BY pos, id", (page_id,))]
-    if not rows:
-        return 1.0
-    if after is None:
-        return rows[-1] + 1
-    if after == 0:
-        return rows[0] - 1
-    here = db.execute("SELECT pos FROM notebook_blocks WHERE id=? AND page_id=?", (after, page_id)).fetchone()
-    if here is None:
-        return rows[-1] + 1
-    later = [p for p in rows if p > here["pos"]]
-    return (here["pos"] + later[0]) / 2 if later else here["pos"] + 1
-
-
-def add_block(db, page, user, form):
-    """Cria um bloco a partir de um formulário. Devolve (ok, mensagem)."""
-    kind = form.get("kind")
-    if kind not in KINDS:
-        return False, "Escolha o que pôr na página."
-    if db.execute("SELECT count(*) FROM notebook_blocks WHERE page_id=?", (page["id"],)).fetchone()[0] >= MAX_BLOCKS:
-        return False, "Esta página já está cheia. Crie outra página."
-    after = form.get("depois", type=int) if form.get("depois") not in (None, "") else None
-    now = _now()
-    fields = {"kind": kind, "body": "", "note_id": None, "book": None, "chapter": None, "start_verse": None, "end_verse": None,
-              "plan_slug": None, "reading_key": None, "snapshot": ""}
-    if kind == "texto":
-        fields["body"] = _clean(form.get("body"), TEXT_MAX)
-        if not fields["body"]:
-            return False, "Escreva algo antes de pôr na página."
-    elif kind == "marcacao":
-        note = _note(db, form.get("note_id", type=int), user["id"])
-        if note is None:
-            return False, "Essa marcação não foi encontrada."
-        fields.update(note_id=note["id"], body=reference(note["book"], note["chapter"], note["start_verse"], note["end_verse"]),
-                      snapshot=(note["title"] + "\n" if note["title"] else "") + note["body"])
-    elif kind == "passagem":
-        try:
-            book, chapter, start, end = parse_reference(form.get("ref"))
-        except ValueError as error:
-            return False, str(error)
-        fields.update(book=book, chapter=chapter, start_verse=start, end_verse=end)
-    else:
-        plan, _, key = (form.get("answer") or "").partition("|")
-        plan, key = (plan, key) if key else (form.get("plan"), form.get("key"))
-        answer = _trail_answer(db, user["id"], plan, key)
-        if answer is None or not answer["body"]:
-            return False, "Essa resposta da trilha não foi encontrada."
-        fields.update(plan_slug=plan, reading_key=key, snapshot=answer["body"])
+def _snapshot(db, user_id, kind, ref, text):
     with db:
-        db.execute("""INSERT INTO notebook_blocks(page_id,pos,kind,body,note_id,book,chapter,start_verse,end_verse,plan_slug,reading_key,snapshot,created,updated)
-                      VALUES(:page,:pos,:kind,:body,:note_id,:book,:chapter,:start_verse,:end_verse,:plan_slug,:reading_key,:snapshot,:now,:now)""",
-                   {**fields, "page": page["id"], "pos": _position(db, page["id"], after), "now": now})
-        db.execute("UPDATE notebook_pages SET updated=? WHERE id=?", (now, page["id"]))
+        db.execute("""INSERT INTO notebook_snapshots(user_id,kind,ref,text) VALUES(?,?,?,?)
+                      ON CONFLICT(user_id,kind,ref) DO UPDATE SET text=excluded.text""", (user_id, kind, ref, text[:3000]))
+
+
+def _gone(db, user_id, kind, ref, fallback):
+    """Embutido cuja origem sumiu: mostra a cópia (1ª linha = rótulo)."""
+    snap = db.execute("SELECT text FROM notebook_snapshots WHERE user_id=? AND kind=? AND ref=?", (user_id, kind, ref)).fetchone()
+    label, _, text = (snap["text"] if snap else "").partition("\n")
+    return {"kind": kind, "ref": ref, "gone": True, "label": (label or fallback) + " · apagada" if kind == "marcacao" else (label or fallback), "text": text}
+
+
+def remember(db, user_id, content):
+    """Guarda a cópia de cada marcação e resposta de trilha que está na página (para quando a origem for apagada)."""
+    for kind, ref in notebook_html.embeds(content):
+        if kind == "passagem":
+            continue
+        data = embed_data(db, user_id, kind, ref)
+        if data and not data.get("gone"):
+            body = "\n".join(x for x in (data.get("title"), data.get("text")) if x)
+            _snapshot(db, user_id, kind, ref, data["label"] + "\n" + body)
+
+
+def embed_data(db, user_id, kind, ref):
+    """Dados de um embutido para o modelo, lidos na hora. None se o ref não faz sentido."""
+    if kind == "marcacao":
+        note = _note(db, int(ref), user_id) if ref.isdigit() else None
+        if note is None:
+            return _gone(db, user_id, kind, ref, "Marcação")
+        excerpt = note["excerpt"] or " ".join(v["text"] for v in verses(note["book"], note["chapter"], note["start_verse"], note["end_verse"]))[:600]
+        return {"kind": kind, "ref": ref, "label": reference(note["book"], note["chapter"], note["start_verse"], note["end_verse"]),
+                "url": chapter_url(note["book"], note["chapter"], note["start_verse"]), "tone": note["color"], "excerpt": excerpt,
+                "title": note["title"], "text": note["body"]}
+    if kind == "passagem":
+        try:
+            book, chapter, start, end = ref.split(".")
+            chapter, start, end = int(chapter), int(start), int(end)
+        except ValueError:
+            return None
+        if book not in corpus.BOOKS:
+            return None
+        found = verses(book, chapter, start, end)
+        if not found:
+            return None
+        return {"kind": kind, "ref": ref, "label": reference(book, chapter, start, end), "url": chapter_url(book, chapter, start), "verses": found}
+    if kind == "trilha":
+        slug, _, key = ref.partition("|")
+        answer = _trail_answer(db, user_id, slug, key)
+        if answer is None or not answer["body"]:
+            return _gone(db, user_id, kind, ref, "Resposta de trilha")
+        return {"kind": kind, "ref": ref, "label": f"{answer['plan'].title} · dia {answer['day']}", "url": answer["url"],
+                "passage": answer["reading"].reference, "question": answer["reading"].question, "text": answer["body"]}
+    return None
+
+
+def render_embed(db, user_id, kind, ref, editable=False):
+    data = embed_data(db, user_id, kind, ref)
+    if data is None:
+        return ""
+    return render_template("_caderno_embed.html", e=data, editable=editable)
+
+
+def render_content(db, page, editable=False):
+    return Markup(notebook_html.render(content_of(db, page), lambda k, r: render_embed(db, page["user_id"], k, r, editable)))
+
+
+def make_embed(db, user, kind, value):
+    """Valida o pedido de embutido e devolve (ref, erro). value: id da marcação, 'João 3:16' ou 'slug|chave'."""
+    value = (value or "").strip()
+    if kind == "marcacao":
+        note = _note(db, int(value), user["id"]) if value.isdigit() else None
+        if note is None:
+            return None, "Essa marcação não foi encontrada."
+        return value, None
+    if kind == "passagem":
+        try:
+            return passage_ref(*parse_reference(value)), None
+        except ValueError as error:
+            return None, str(error)
+    if kind == "trilha":
+        slug, _, key = value.partition("|")
+        answer = _trail_answer(db, user["id"], slug, key)
+        if answer is None or not answer["body"]:
+            return None, "Essa resposta da trilha não foi encontrada."
+        return value, None
+    return None, "Escolha o que inserir."
+
+
+def content_of(db, page):
+    """Texto da página. Páginas da primeira versão (em blocos) viram texto na primeira leitura."""
+    if page["content"] is not None:
+        return page["content"]
+    parts = []
+    for b in db.execute("SELECT * FROM notebook_blocks WHERE page_id=? ORDER BY pos, id", (page["id"],)):
+        if b["kind"] == "texto":
+            parts += [f"<p>{html.escape(para).replace(chr(10), '<br>')}</p>" for para in b["body"].split("\n\n") if para.strip()]
+        elif b["kind"] == "marcacao" and b["note_id"]:
+            _snapshot(db, page["user_id"], "marcacao", str(b["note_id"]), b["body"] + "\n" + b["snapshot"])
+            parts.append(f'<figure data-embed="marcacao" data-ref="{b["note_id"]}"></figure>')
+        elif b["kind"] == "passagem":
+            parts.append(f'<figure data-embed="passagem" data-ref="{passage_ref(b["book"], b["chapter"], b["start_verse"], b["end_verse"])}"></figure>')
+        elif b["kind"] == "trilha":
+            ref = f'{b["plan_slug"]}|{b["reading_key"]}'
+            _snapshot(db, page["user_id"], "trilha", ref, "Resposta de trilha\n" + b["snapshot"])
+            parts.append(f'<figure data-embed="trilha" data-ref="{html.escape(ref)}"></figure>')
+    content = notebook_html.clean("".join(parts))
+    with db:
+        db.execute("UPDATE notebook_pages SET content=? WHERE id=?", (content, page["id"]))
+    return content
+
+
+def append(db, page, user, form):
+    """Põe algo no fim da página (do leitor, da trilha ou das marcações). Devolve (ok, mensagem)."""
+    kind = form.get("kind")
+    if kind == "texto":
+        body = _clean(form.get("body"), TEXT_MAX)
+        if not body:
+            return False, "Escreva algo antes de pôr na página."
+        piece = "".join(f"<p>{html.escape(p)}</p>" for p in body.split("\n\n") if p.strip())
+    else:
+        value = form.get("note_id") if kind == "marcacao" else form.get("ref") if kind == "passagem" else (
+            form.get("answer") or f'{form.get("plan")}|{form.get("key")}')
+        ref, error = make_embed(db, user, kind, value)
+        if error:
+            return False, error
+        piece = f'<figure data-embed="{kind}" data-ref="{html.escape(ref)}"></figure>'
+    content = notebook_html.clean(content_of(db, page) + piece)
+    remember(db, user["id"], piece)
+    with db:
+        db.execute("UPDATE notebook_pages SET content=?, revision=revision+1, updated=? WHERE id=?", (content, _now(), page["id"]))
     return True, "Posto na página."
 
 
@@ -229,24 +302,17 @@ def share_on(db, page):
 
 def page_card(db, page_id):
     """Cartão de uma página compartilhada (para o feed e o chat). Só sai se o link de leitura estiver ligado."""
-    row = db.execute("""SELECT p.id, p.title, p.about, p.share_token, COALESCE(NULLIF(pr.display_name,''), u.name) AS owner,
-                        (SELECT count(*) FROM notebook_blocks b WHERE b.page_id=p.id) AS blocks
+    row = db.execute("""SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS owner
                         FROM notebook_pages p JOIN users u ON u.id=p.user_id LEFT JOIN user_profiles pr ON pr.user_id=p.user_id
                         WHERE p.id=?""", (page_id,)).fetchone()
     if row is None or not row["share_token"]:
         return None
     card = dict(row)
     card["url"] = url_for("caderno.shared", token=row["share_token"])
-    first = db.execute("""SELECT body, kind, book, chapter, start_verse, end_verse FROM notebook_blocks WHERE page_id=? ORDER BY pos, id LIMIT 1""",
-                       (page_id,)).fetchone()
-    card["lead"] = ""
-    if first is not None:
-        if first["kind"] == "texto":
-            card["lead"] = first["body"][:220]
-        elif first["kind"] == "passagem":
-            card["lead"] = reference(first["book"], first["chapter"], first["start_verse"], first["end_verse"])
-        else:
-            card["lead"] = first["body"][:220]
+    content = content_of(db, row)
+    card["lead"] = notebook_html.plain(content)
+    card["embeds"] = len(notebook_html.embeds(content))
+    card.pop("content", None)
     return card
 
 
@@ -285,11 +351,11 @@ def new_page():
         return redirect(url_for("caderno.index"), code=303)
     now = _now()
     with db:
-        pid = db.execute("INSERT INTO notebook_pages(user_id,title,about,created,updated) VALUES(?,?,?,?,?)",
+        pid = db.execute("INSERT INTO notebook_pages(user_id,title,about,content,created,updated) VALUES(?,?,?,'',?,?)",
                          (user["id"], title, _clean(request.form.get("about"), 200), now, now)).lastrowid
     page = db.execute("SELECT * FROM notebook_pages WHERE id=?", (pid,)).fetchone()
     if request.form.get("kind"):                       # "nova página" direto do leitor ou da trilha: já leva o primeiro bloco
-        ok, message = add_block(db, page, user, request.form)
+        ok, message = append(db, page, user, request.form)
         if request.headers.get("X-Requested-With") == "fetch":
             return jsonify(ok=ok, message=message, page={"id": pid, "title": title, "url": url_for("caderno.page", page_id=pid)}), 200 if ok else 400
     elif request.headers.get("X-Requested-With") == "fetch":
@@ -310,17 +376,51 @@ def page(page_id):
     user = current_user()
     row = _page(db, page_id, user)
     marks = db.execute("""SELECT id, book, chapter, start_verse, end_verse, title FROM bible_notes WHERE user_id=?
-                          ORDER BY updated_at DESC LIMIT 80""", (user["id"],)).fetchall()
+                          ORDER BY updated_at DESC LIMIT 120""", (user["id"],)).fetchall()
     answers = []
-    for t in _trails(db, user)[:8]:
+    for t in _trails(db, user)[:10]:
         bodies = {r["reading_key"]: r["body"] for r in db.execute(
             "SELECT reading_key, body FROM trail_notes WHERE user_id=? AND plan_slug=? AND body<>''", (user["id"], t["plan"].slug))}
         for day, r in enumerate(t["plan"].readings, start=1):
             if r.key in bodies:
-                answers.append({"plan": t["plan"].slug, "key": r.key, "label": f"{t['plan'].title} · dia {day}: {bodies[r.key][:60]}"})
-    return render_template("caderno_pagina.html", page=row, blocks=render_blocks(db, row), owner=True,
+                answers.append({"value": f"{t['plan'].slug}|{r.key}", "label": f"{t['plan'].title} · dia {day}: {bodies[r.key][:60]}"})
+    row = db.execute("SELECT * FROM notebook_pages WHERE id=?", (page_id,)).fetchone()
+    return render_template("caderno_pagina.html", page=row, body=render_content(db, row, editable=True), owner=True,
                            marks=[{"id": m["id"], "label": reference(m["book"], m["chapter"], m["start_verse"], m["end_verse"]) + (f" · {m['title']}" if m["title"] else "")} for m in marks],
                            answers=answers, share_url=url_for("caderno.shared", token=row["share_token"], _external=True) if row["share_token"] else None)
+
+
+@bp.post("/p/<int:page_id>/texto")
+@login_required
+def save_text(page_id):
+    """Salvamento do editor (automático). Recusa se a página mudou noutra aba depois que esta abriu."""
+    db = get_db()
+    row = _page(db, page_id, current_user())
+    data = request.get_json(silent=True) or {}
+    if data.get("revision") is not None and int(data["revision"]) != row["revision"]:
+        return jsonify(ok=False, message="Esta página foi mudada em outra aba. Recarregue para ver a versão mais nova.",
+                       revision=row["revision"]), 409
+    content = notebook_html.clean(data.get("content", ""))
+    remember(db, row["user_id"], content)
+    title = _clean(data.get("title"), TITLE_MAX) or row["title"]
+    with db:
+        db.execute("UPDATE notebook_pages SET content=?, title=?, revision=revision+1, updated=? WHERE id=?",
+                   (content, title, _now(), page_id))
+    return jsonify(ok=True, revision=row["revision"] + 1)
+
+
+@bp.get("/p/<int:page_id>/embutir")
+@login_required
+def embed(page_id):
+    """HTML de um embutido para o editor inserir onde está o cursor."""
+    db = get_db()
+    user = current_user()
+    _page(db, page_id, user)
+    kind = request.args.get("tipo")
+    ref, error = make_embed(db, user, kind, request.args.get("valor"))
+    if error:
+        return jsonify(ok=False, message=error), 400
+    return jsonify(ok=True, html=render_embed(db, user["id"], kind, ref, editable=True))
 
 
 @bp.post("/p/<int:page_id>")
@@ -360,47 +460,12 @@ def add(page_id):
     db = get_db()
     user = current_user()
     row = _page(db, page_id, user)
-    ok, message = add_block(db, row, user, request.form)
+    ok, message = append(db, row, user, request.form)
     if request.headers.get("X-Requested-With") == "fetch":
         return jsonify(ok=ok, message=message, url=url_for("caderno.page", page_id=page_id)), 200 if ok else 400
     flash(message)
     back = request.form.get("voltar") or url_for("caderno.page", page_id=page_id)
     return redirect(back if back.startswith("/") and not back.startswith("//") else url_for("caderno.page", page_id=page_id), code=303)
-
-
-@bp.post("/p/<int:page_id>/bloco/<int:block_id>")
-@login_required
-def block(page_id, block_id):
-    db = get_db()
-    _page(db, page_id, current_user())
-    b = db.execute("SELECT * FROM notebook_blocks WHERE id=? AND page_id=?", (block_id, page_id)).fetchone()
-    if b is None:
-        abort(404)
-    action = request.form.get("acao")
-    with db:
-        if action == "salvar" and b["kind"] == "texto":
-            body = _clean(request.form.get("body"), TEXT_MAX)
-            if body:
-                db.execute("UPDATE notebook_blocks SET body=?, updated=? WHERE id=?", (body, _now(), block_id))
-            else:
-                db.execute("DELETE FROM notebook_blocks WHERE id=?", (block_id,))
-        elif action in ("subir", "descer"):
-            op, order = ("<", "DESC") if action == "subir" else (">", "ASC")
-            other = db.execute(f"SELECT id, pos FROM notebook_blocks WHERE page_id=? AND (pos {op} ? OR (pos=? AND id {op} ?)) ORDER BY pos {order}, id {order} LIMIT 1",
-                               (page_id, b["pos"], b["pos"], block_id)).fetchone()
-            if other:
-                db.execute("UPDATE notebook_blocks SET pos=? WHERE id=?", (other["pos"], block_id))
-                db.execute("UPDATE notebook_blocks SET pos=? WHERE id=?", (b["pos"], other["id"]))
-                if other["pos"] == b["pos"]:        # posições iguais: separa para a troca valer
-                    db.execute("UPDATE notebook_blocks SET pos=pos+? WHERE id=?", (-0.001 if action == "subir" else 0.001, block_id))
-        elif action == "tirar":
-            db.execute("DELETE FROM notebook_blocks WHERE id=?", (block_id,))
-        else:
-            abort(400)
-        db.execute("UPDATE notebook_pages SET updated=? WHERE id=?", (_now(), page_id))
-    if request.headers.get("X-Requested-With") == "fetch":
-        return jsonify(ok=True)
-    return redirect(url_for("caderno.page", page_id=page_id, _anchor=f"b{block_id}" if action != "tirar" else None), code=303)
 
 
 @bp.get("/ver/<token>")
@@ -412,7 +477,7 @@ def shared(token):
     owner = db.execute("""SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av
                           FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.id=?""", (row["user_id"],)).fetchone()
     user = current_user()
-    resp = render_template("caderno_pagina.html", page=row, blocks=render_blocks(db, row), owner=bool(user and user["id"] == row["user_id"]),
+    resp = render_template("caderno_pagina.html", page=row, body=render_content(db, row), owner=bool(user and user["id"] == row["user_id"]),
                            shared=True, author=owner)
     return resp, 200, {"X-Robots-Tag": "noindex"}
 

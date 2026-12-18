@@ -100,14 +100,16 @@ def seed_social(db):
                                                 ("PSA", 23, 1, "sage", "", "Ler em dias difíceis.")):
             db.execute("""INSERT INTO bible_notes(user_id,book,chapter,start_verse,end_verse,color,title,body,created_at,updated_at)
                           VALUES(1,?,?,?,?,?,?,?,?,?)""", (book, ch, v, v, color, title, body, now - 7200, now - 7200))
-        db.execute("INSERT INTO notebook_pages(user_id,title,about,created,updated) VALUES(1,'Estudo de João 3','Para o grupo de quarta',?,?)", (now - 5000, now - 900))
-        for pos, kind, body, note, ref in ((1, "texto", "Nicodemos vem de noite. Jesus não começa pela regra, começa pelo nascer de novo.", None, None),
-                                           (2, "marcacao", "João 3:16", 1, None),
-                                           (3, "passagem", "", None, ("JHN", 3, 17, 18)),
-                                           (4, "texto", "Pergunta para o grupo: o que muda quando o amor vem antes da resposta?", None, None)):
-            book, ch, sv, ev = ref or (None, None, None, None)
-            db.execute("""INSERT INTO notebook_blocks(page_id,pos,kind,body,note_id,book,chapter,start_verse,end_verse,created,updated)
-                          VALUES(1,?,?,?,?,?,?,?,?,?,?)""", (pos, kind, body, note, book, ch, sv, ev, now, now))
+        content = ("<h2>Nicodemos, de noite</h2>"
+                   "<p>Nicodemos vem de noite. Jesus não começa pela regra, começa pelo <strong>nascer de novo</strong>.</p>"
+                   '<figure data-embed="marcacao" data-ref="1"></figure>'
+                   "<p>O versículo mais conhecido vem logo depois de uma conversa difícil. O amor vem <em>antes</em> da resposta.</p>"
+                   '<figure data-embed="passagem" data-ref="JHN.3.17.18"></figure>'
+                   "<h3>Para o grupo de quarta</h3>"
+                   "<ul><li>O que muda quando o amor vem antes da resposta?</li><li>Onde você se vê na conversa de Nicodemos?</li></ul>"
+                   "<blockquote>Ler em voz alta antes de começar.</blockquote>")
+        db.execute("INSERT INTO notebook_pages(user_id,title,about,content,created,updated) VALUES(1,'Estudo de João 3','Para o grupo de quarta',?,?,?)",
+                   (content, now - 5000, now - 900))
         # A Igreja Esperança é uma igreja: endereço, cultos e membros (Ana pastora, Beto membro, Clara aguardando).
         db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
                       join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',

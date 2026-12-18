@@ -1,28 +1,15 @@
 {% extends "base.html" %}
+{% set editing = owner and not shared %}
 {% block title %}{{ page.title }} · Caderno{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='caderno.css') }}">{% if shared %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
 {% block content %}
 <div class="nb nb-sheet-wrap">
-  {% if owner and not shared %}<nav class="nb-crumbs"><a href="{{ url_for('caderno.index') }}">‹ Meu caderno</a></nav>{% endif %}
-  <article class="nb-sheet">
-    <header class="nb-sheet-head">
-      {% if owner and not shared %}
-      <details class="nb-title-edit"><summary><h1>{{ page.title }}</h1>{% if page.about %}<p>{{ page.about }}</p>{% endif %}<span class="nb-edit-hint">Editar nome</span></summary>
-        <form method="post" action="{{ url_for('caderno.edit_page', page_id=page.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <label>Nome<input name="title" value="{{ page.title }}" maxlength="90" required></label>
-          <label>Sobre o quê<input name="about" value="{{ page.about }}" maxlength="200"></label>
-          <div class="nb-row"><button class="button primary" name="acao" value="salvar">Salvar</button>
-            <button class="nb-danger" name="acao" value="apagar" onclick="return confirm('Apagar esta página? As marcações e as respostas das trilhas continuam guardadas.')">Apagar página</button></div>
-        </form></details>
-      {% else %}
-      <h1>{{ page.title }}</h1>{% if page.about %}<p>{{ page.about }}</p>{% endif %}
-      {% if author %}<p class="nb-by">Do caderno de {% if author.handle %}<a href="{{ url_for('social.profile', handle=author.handle) }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</p>{% endif %}
-      {% endif %}
-    </header>
-
-    {% if owner and not shared %}
-    <details class="nb-share"><summary>{{ icon('share', 16) }} Compartilhar{% if page.share_token %} <small>· link ligado</small>{% endif %}</summary>
-      <div class="nb-share-body">
+  {% if editing %}
+  <div class="nb-bar">
+    <a class="nb-back" href="{{ url_for('caderno.index') }}">‹ Meu caderno</a>
+    <span class="nb-status" data-nb-status role="status" aria-live="polite">Salvo</span>
+    <details class="nb-pop nb-share"><summary class="button secondary" aria-label="Compartilhar">{{ icon('share', 15) }} <span class="nb-wide">Compartilhar</span>{% if page.share_token %}<b class="nb-dot" aria-label="link ligado"></b>{% endif %}</summary>
+      <div class="nb-pop-body">
         <form method="post" action="{{ url_for('caderno.edit_page', page_id=page.id) }}" class="nb-share-link"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% if share_url %}
           <label for="nb-link">Quem tiver este link lê a página, sem editar</label>
@@ -47,55 +34,82 @@
         {% endif %}
       </div>
     </details>
-    {% endif %}
+    <details class="nb-pop nb-more"><summary aria-label="Mais opções">⋯</summary>
+      <div class="nb-pop-body">
+        <form method="post" action="{{ url_for('caderno.edit_page', page_id=page.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nb-danger" name="acao" value="apagar" onclick="return confirm('Apagar esta página? As marcações e as respostas das trilhas continuam guardadas.')">Apagar página</button></form>
+      </div>
+    </details>
+  </div>
 
-    <ol class="nb-blocks">
-      {% for b in blocks %}
-      {% if owner and not shared %}<li class="nb-gap" aria-hidden="false"><button type="button" class="nb-gap-btn" data-nb-after="{{ blocks[loop.index0 - 1].id if not loop.first else 0 }}" hidden>+ inserir aqui</button></li>{% endif %}
-      <li class="nb-block nb-k-{{ b.kind }}" id="b{{ b.id }}">
-        {% include '_caderno_block.html' %}
-        {% if owner and not shared %}
-        <div class="nb-tools">
-          <form method="post" action="{{ url_for('caderno.block', page_id=page.id, block_id=b.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            {% if not loop.first %}<button name="acao" value="subir" aria-label="Subir">↑</button>{% endif %}
-            {% if not loop.last %}<button name="acao" value="descer" aria-label="Descer">↓</button>{% endif %}
-            <button name="acao" value="tirar" aria-label="Tirar da página" title="Tirar da página">×</button>
-          </form>
-          {% if b.kind == 'texto' %}<details class="nb-edit"><summary>Editar</summary>
-            <form method="post" action="{{ url_for('caderno.block', page_id=page.id, block_id=b.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <textarea name="body" rows="5" maxlength="5000" aria-label="Texto">{{ b.body }}</textarea>
-              <button class="button primary" name="acao" value="salvar">Salvar</button></form></details>{% endif %}
-        </div>
-        {% endif %}
-      </li>
-      {% else %}
-      <li class="nb-blank">{% if owner and not shared %}Página em branco. Escreva algo ou traga uma marcação, uma passagem ou uma resposta de trilha.{% else %}Esta página ainda está em branco.{% endif %}</li>
-      {% endfor %}
-    </ol>
+  <div class="nb-tools" role="toolbar" aria-label="Formatação" data-nb-toolbar>
+    <label class="visually-hidden" for="nb-block">Estilo do parágrafo</label>
+    <select id="nb-block" data-nb-block>
+      <option value="p">Texto</option><option value="h2">Título</option><option value="h3">Subtítulo</option><option value="blockquote">Citação</option>
+    </select>
+    <span class="nb-sep" aria-hidden="true"></span>
+    <button type="button" data-cmd="bold" aria-label="Negrito (Ctrl+B)" title="Negrito (Ctrl+B)" aria-pressed="false"><b>N</b></button>
+    <button type="button" data-cmd="italic" aria-label="Itálico (Ctrl+I)" title="Itálico (Ctrl+I)" aria-pressed="false"><i>I</i></button>
+    <button type="button" data-cmd="underline" aria-label="Sublinhado (Ctrl+U)" title="Sublinhado (Ctrl+U)" aria-pressed="false"><u>S</u></button>
+    <button type="button" data-cmd="strikeThrough" aria-label="Riscado" title="Riscado" aria-pressed="false"><s>R</s></button>
+    <details class="nb-pop nb-tones"><summary aria-label="Marca-texto" title="Marca-texto"><span class="nb-hl" aria-hidden="true">A</span></summary>
+      <div class="nb-pop-body nb-tone-list">{% for tone, name in [('gold','Mel'),('sage','Sálvia'),('rose','Rosa'),('blue','Céu')] %}
+        <button type="button" data-mark="{{ tone }}" data-tone="{{ tone }}"><span class="nb-swatch" aria-hidden="true"></span>{{ name }}</button>{% endfor %}
+        <button type="button" data-mark="">Sem marca-texto</button></div>
+    </details>
+    <span class="nb-sep" aria-hidden="true"></span>
+    <button type="button" data-cmd="insertUnorderedList" aria-label="Lista" title="Lista" aria-pressed="false">•&#8202;≡</button>
+    <button type="button" data-cmd="insertOrderedList" aria-label="Lista numerada" title="Lista numerada" aria-pressed="false">1.≡</button>
+    <details class="nb-pop nb-linkpop"><summary aria-label="Link" title="Link">{{ icon('link', 16) }}</summary>
+      <div class="nb-pop-body"><form data-nb-link><label>Endereço do link<input name="href" type="url" placeholder="https://"></label>
+        <div class="nb-row"><button class="button secondary">Pôr link</button><button type="button" class="nb-linkbtn" data-nb-unlink>Tirar link</button></div></form></div>
+    </details>
+    <button type="button" data-cmd="insertHorizontalRule" aria-label="Linha separadora" title="Linha separadora">―</button>
+    <span class="nb-sep" aria-hidden="true"></span>
+    <button type="button" class="nb-insert-btn" data-nb-insert-open>{{ icon('plus', 15) }} Inserir</button>
+  </div>
+  {% else %}
+  {% if owner %}<nav class="nb-crumbs"><a href="{{ url_for('caderno.page', page_id=page.id) }}">‹ Voltar a editar</a></nav>{% endif %}
+  {% endif %}
 
-    {% if owner and not shared %}
-    <section class="nb-add" id="nb-add" aria-labelledby="nb-add-h">
-      <h2 id="nb-add-h" data-nb-add-title>Adicionar ao fim da página</h2>
-      <form method="post" action="{{ url_for('caderno.add', page_id=page.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        <input type="hidden" name="depois" value="" data-nb-after-field>
-        <fieldset class="nb-kinds"><legend class="visually-hidden">O que pôr</legend>
-          <label><input type="radio" name="kind" value="texto" checked><span>Texto</span></label>
-          <label><input type="radio" name="kind" value="marcacao" {{ 'disabled' if not marks }}><span>Marcação</span></label>
-          <label><input type="radio" name="kind" value="passagem"><span>Passagem</span></label>
-          <label><input type="radio" name="kind" value="trilha" {{ 'disabled' if not answers }}><span>Resposta de trilha</span></label>
-        </fieldset>
-        <div class="nb-field" data-for="texto"><label class="visually-hidden" for="nb-body">Texto</label><textarea id="nb-body" name="body" rows="4" maxlength="5000" placeholder="Escreva aqui. Deixe uma linha em branco para separar parágrafos."></textarea></div>
-        <div class="nb-field" data-for="marcacao"><label>Qual marcação<select name="note_id">{% for m in marks %}<option value="{{ m.id }}">{{ m.label }}</option>{% endfor %}</select></label></div>
-        <div class="nb-field" data-for="passagem"><label>Referência<input name="ref" placeholder="Ex.: João 3:16-18" autocomplete="off"></label></div>
-        <div class="nb-field" data-for="trilha"><label>Qual resposta<select name="answer">{% for a in answers %}<option value="{{ a.plan }}|{{ a.key }}">{{ a.label }}</option>{% endfor %}</select></label></div>
-        <div class="nb-row"><button class="button primary">Pôr na página</button><button type="button" class="nb-linkbtn" data-nb-add-reset hidden>Voltar para o fim</button></div>
-      </form>
-    </section>
-    {% elif shared %}
+  <article class="nb-sheet">
+    {% if editing %}
+    <h1 class="nb-title" contenteditable="plaintext-only" spellcheck="true" data-nb-title data-placeholder="Sem título">{{ page.title }}</h1>
+    <div class="nb-doc" contenteditable="true" spellcheck="true" data-nb-editor role="textbox" aria-multiline="true" aria-label="Texto da página"
+         data-save="{{ url_for('caderno.save_text', page_id=page.id) }}" data-embed-url="{{ url_for('caderno.embed', page_id=page.id) }}"
+         data-revision="{{ page.revision }}" data-csrf="{{ csrf_token() }}" data-placeholder="Comece a escrever. Use Inserir para trazer uma marcação, uma passagem ou uma resposta de trilha.">{{ body }}</div>
+    <noscript><p class="nb-note">O editor precisa de JavaScript ligado.</p></noscript>
+    {% else %}
+    <header class="nb-sheet-head">
+      <h1>{{ page.title }}</h1>
+      {% if author %}<p class="nb-by">Do caderno de {% if author.handle %}<a href="{{ url_for('social.profile', handle=author.handle) }}">{{ author.name }}</a>{% else %}{{ author.name }}{% endif %}</p>{% endif %}
+    </header>
+    <div class="nb-doc">{{ body }}</div>
+    {% if shared %}
     <footer class="nb-sheet-foot"><p>Feito no caderno do Bíblia de Bolso, que junta marcações da Bíblia, respostas das trilhas e anotações.</p>
       <a class="button secondary" href="{{ url_for('caderno.index') if g.user else url_for('accounts.login', next=url_for('caderno.index')) }}">{{ 'Abrir meu caderno' if g.user else 'Criar meu caderno' }}</a></footer>
     {% endif %}
+    {% endif %}
   </article>
 </div>
+
+{% if editing %}
+<dialog class="nb-dialog" id="nb-insert" aria-labelledby="nb-insert-h">
+  <form method="dialog" data-nb-insert>
+    <h2 id="nb-insert-h">Inserir no texto</h2>
+    <fieldset class="nb-kinds"><legend class="visually-hidden">O que inserir</legend>
+      <label><input type="radio" name="tipo" value="marcacao" {{ 'disabled' if not marks else 'checked' }}><span>Marcação</span></label>
+      <label><input type="radio" name="tipo" value="passagem" {{ 'checked' if not marks }}><span>Passagem</span></label>
+      <label><input type="radio" name="tipo" value="trilha" {{ 'disabled' if not answers }}><span>Resposta de trilha</span></label>
+    </fieldset>
+    <div class="nb-field" data-for="marcacao"><label>Qual marcação<select name="marcacao">{% for m in marks %}<option value="{{ m.id }}">{{ m.label }}</option>{% endfor %}</select></label>
+      {% if not marks %}<p class="nb-note">Você ainda não marcou nada na Bíblia.</p>{% endif %}</div>
+    <div class="nb-field" data-for="passagem"><label>Referência<input name="passagem" placeholder="Ex.: João 3:16-18" autocomplete="off"></label></div>
+    <div class="nb-field" data-for="trilha"><label>Qual resposta<select name="trilha">{% for a in answers %}<option value="{{ a.value }}">{{ a.label }}</option>{% endfor %}</select></label></div>
+    <p class="nb-error" data-nb-insert-error role="alert" hidden></p>
+    <div class="nb-row nb-dialog-actions"><button type="button" class="button secondary" data-nb-insert-close>Cancelar</button><button class="button primary" value="ok">Inserir</button></div>
+  </form>
+</dialog>
+{% endif %}
 {% endblock %}
-{% block scripts %}{% if owner and not shared %}<script src="{{ url_for('static', filename='caderno.js') }}" defer></script>{% endif %}{% endblock %}
+{% block scripts %}{% if editing %}<script src="{{ url_for('static', filename='caderno.js') }}" defer></script>{% endif %}{% endblock %}

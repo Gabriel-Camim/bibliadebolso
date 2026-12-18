@@ -19,8 +19,8 @@
           <button class="button primary">Criar página</button>
         </form></details></li>
       {% for p in pages %}<li><a class="nb-card" href="{{ url_for('caderno.page', page_id=p.id) }}">
-        <strong>{{ p.title }}</strong>{% if p.about %}<span>{{ p.about }}</span>{% endif %}
-        <small>{{ p.blocks }} {{ 'item' if p.blocks == 1 else 'itens' }} · {{ p.updated|ago }}{% if p.share_token %} · {{ icon('link', 12) }} com link{% endif %}</small></a></li>{% endfor %}
+        <strong>{{ p.title }}</strong>{% if p.lead %}<span>{{ p.lead }}</span>{% elif p.about %}<span>{{ p.about }}</span>{% endif %}
+        <small>{{ p.words }} palavra{{ 's' if p.words != 1 }} · {{ p.updated|ago }}{% if p.share_token %} · {{ icon('link', 12) }} com link{% endif %}</small></a></li>{% endfor %}
     </ul>
   </section>
 
