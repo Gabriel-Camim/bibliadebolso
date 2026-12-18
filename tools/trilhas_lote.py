@@ -1,21 +1,22 @@
-"""Geração das trilhas profundas em lote com a API da Anthropic (modo econômico escolhido pelo dono).
+"""Geração das trilhas profundas em lote com a API da Anthropic.
 
-Fluxo, uma etapa por comando (cada etapa grava em data/trilhas/_trabalho/, nada vai para o site sozinho):
+Configuração aprovada pelo dono: Sonnet 5.5 escreve, Sonnet 5.5 critica, conferidor automático gratuito, e toda
+lição com nota abaixo de 4, problema do conferidor ou conexão que o versículo não sustenta é reescrita sozinha
+e conferida de novo (até 2 rodadas). O que ainda falhar fica marcado para revisão humana.
 
-  1. roteiro <slug> --familia F --titulo "..." --pedido "..." --licoes N
-        Uma chamada ao Sonnet 5.5 propõe o roteiro (passagens e títulos). Uma pessoa revisa o arquivo
-        _trabalho/roteiros/<slug>.json antes de seguir. Referências inexistentes são recusadas na hora.
-  2. enviar <slug> [<slug> ...]
-        Manda um lote: uma lição por pedido, Sonnet 5.5 escreve recebendo o texto real das passagens.
-  3. receber <id-do-lote>
-        Baixa o resultado, monta _trabalho/rascunhos/<slug>.json e roda o conferidor automático.
-        Em seguida manda o lote de crítica (Haiku 5.5), que lê o texto real de cada conexão.
-  4. receber <id-do-lote-de-critica>
-        Grava _trabalho/rascunhos/<slug>.critica.json com nota de 1 a 5 e problemas por lição.
-  validar
-        Confere todos os roteiros sem custo (referências, campos, capa). Rode antes de enviar.
-  5. publicar <slug>
-        Só copia para data/trilhas/ se o conferidor não achar nada. A revisão humana vem antes disso.
+Fluxo (tudo grava em data/trilhas/_trabalho/, nada vai para o site sozinho):
+
+  validar                       confere todos os roteiros sem custo. Rode antes de enviar.
+  enviar <slug> [...] | --todas manda o lote de redação (uma lição por pedido, com o texto real das passagens).
+  acompanhar                    fica de olho nos lotes: ao terminar um, recebe e manda o próximo passo
+                                (crítica, reescrita, nova crítica). Sai quando não sobra nada pendente.
+  receber <id-do-lote>          o mesmo que acompanhar faz, para um lote só.
+  situacao                      lições aprovadas, em andamento e para revisão humana, e o gasto real até agora.
+  reenviar                      manda de novo os pedidos que falharam.
+  publicar <slug> --revisado-por "Nome"   copia para data/trilhas/ se o conferidor não achar nada.
+
+Teto de gasto: nenhum lote novo sai se o gasto real somado (lido do uso de cada resposta) mais a estimativa do
+lote passar de --limite (US$ 20 por padrão).
 
 Credenciais: `ant auth login` (ou ANTHROPIC_API_KEY). Instale com `pip install anthropic`.
 A rede do ambiente da nuvem não alcança a API; rode no seu computador.
@@ -23,8 +24,8 @@ A rede do ambiente da nuvem não alcança a API; rode no seu computador.
 import argparse
 import json
 import re
-import shutil
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -32,8 +33,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import trails_deep  # noqa: E402
 from trails_content import FAMILIES  # noqa: E402
 
-WRITER_MODEL = "claude-sonnet-5-5"
-REVIEWER_MODEL = "claude-haiku-5-5"
+MODELS = {"sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5", "opus": "claude-opus-5-5"}
+# US$ por milhão de tokens no lote (metade do preço normal): entrada, saída, leitura de cache, escrita de cache.
+PRICES = {"claude-sonnet-5-5": (1.0, 5.0, 0.05, 1.25), "claude-haiku-5-5": (0.05, 0.25, 0.005, 0.0625),
+          "claude-opus-5-5": (2.0, 10.0, 0.10, 2.5)}
+WRITER_MODEL = MODELS["sonnet"]
+REVIEWER_MODEL = MODELS["sonnet"]
+MAX_ROUNDS = 2
+LIMIT_USD = 20.0
+# Estimativa por pedido (tokens de entrada, de saída) para o teto de gasto, com folga.
+EST = {"escrever": (11000, 4500), "reescrever": (14000, 4500), "criticar": (9000, 2500)}
 WORK = trails_deep.DIR / "_trabalho"
 PILOT = trails_deep.DIR / "perdidos-e-achados.json"
 
@@ -42,9 +51,13 @@ várias igrejas cristãs (católicos, evangélicos, ortodoxos) e para quem está
 
 Regras de conteúdo:
 - O texto bíblico vem da Bíblia Portuguesa Mundial e é entregue a você. Só cite entre aspas duplas trechos que
-  aparecem IGUAIS nas passagens recebidas (principal, apoio ou conexões). Qualquer outra citação usa aspas simples ‘ ’.
+  aparecem IGUAIS, palavra por palavra, nos textos recebidos. Qualquer outra citação usa aspas simples ‘ ’.
+- Uma citação seguida de referência, como "..." (Sl 69:9), precisa estar exatamente naquele versículo. Na dúvida,
+  parafraseie sem aspas.
 - Referências no formato do sistema: [CÓDIGO, capítulo, primeiro, último], com códigos como GEN, EXO, PSA, ISA, MAT,
-  MRK, LUK, JHN, ACT, ROM. Use apenas referências que você tem certeza que existem e dizem o que você afirma.
+  MRK, LUK, JHN, ACT, ROM. No texto corrido use abreviações como Gn 1:1, Sl 23:1-4, Lc 15:20.
+- Conexões: quando receber um banco de conexões candidatas com texto, escolha SOMENTE entre elas. Cada conexão
+  precisa dizer algo que o texto do versículo realmente diz. Tudo é conferido depois contra o texto real.
 - Curiosidade: marque "consenso" (estudiosos concordam), "tradicao" (vem da tradição, sem prova) ou "debate".
   Na dúvida, prefira "debate" ou corte a curiosidade. Nada de números, datas ou nomes inventados.
 - Palavra-chave em hebraico ou grego só quando o significado é consolidado; senão, null.
@@ -59,11 +72,36 @@ oracao até 340; frase até 150 e terminando com a referência entre parênteses
 
 Responda SOMENTE com o JSON da lição, sem texto antes ou depois."""
 
-REVIEW = """Você revisa lições de estudo bíblico antes da revisão humana. Receberá a lição em JSON e o texto real de
-todas as passagens que ela usa. Verifique: (1) cada conexão diz algo que o versículo realmente diz; (2) citações e
-fatos históricos plausíveis e sem invenção; (3) a curiosidade está marcada de forma honesta; (4) não toma partido
-de uma denominação; (5) tom acolhedor e claro. Responda SOMENTE com JSON:
-{"nota": 1-5, "problemas": ["..."], "sugestoes": ["..."]}"""
+REVIEW = """Você é o revisor rigoroso de lições de estudo bíblico do bibliadebolso.com. Recebe a lição em JSON e o
+texto real (Bíblia Portuguesa Mundial) de toda passagem que ela usa ou cita. Compare cada afirmação com esse texto.
+
+Conte como PROBLEMA (cada um gera reescrita automática):
+- conexão cujo versículo não diz o que a lição afirma, ou ligação forçada;
+- frase atribuída a um versículo que não está nele, ou citação entre aspas duplas que não é idêntica ao texto;
+- fato histórico, número, data, nome ou costume inventado ou apresentado com mais certeza do que tem;
+- curiosidade com marca desonesta (tradição ou debate apresentado como consenso);
+- tomar partido de uma denominação em tema disputado, ou linguagem contra judeus;
+- promessa de prosperidade, culpa, erro de português ou travessão (—).
+Detalhes de estilo e melhorias opcionais vão em "sugestoes", que não geram reescrita.
+
+Em "conexoes", avalie TODAS as conexões da lição, na ordem: sustenta = true só se o texto real do versículo
+apoia a ligação descrita. Nota de 1 a 5: 5 pronta para publicar; 4 boa com detalhes; 3 ou menos precisa reescrita.
+Cada problema deve dizer onde está e como corrigir, em uma frase."""
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "nota": {"type": "integer"},
+        "problemas": {"type": "array", "items": {"type": "string"}},
+        "sugestoes": {"type": "array", "items": {"type": "string"}},
+        "conexoes": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"ref": {"type": "string"}, "sustenta": {"type": "boolean"}, "motivo": {"type": "string"}},
+            "required": ["ref", "sustenta", "motivo"], "additionalProperties": False}},
+    },
+    "required": ["nota", "problemas", "sugestoes", "conexoes"],
+    "additionalProperties": False,
+}
 
 LESSON_KEYS = ("titulo", "passagem", "apoio", "abertura", "contexto", "ensinamento", "palavra_chave", "conexoes",
                "curiosidade", "pergunta", "pergunta_grupo", "pratica", "oracao", "frase")
@@ -109,6 +147,44 @@ def _system():
              "cache_control": {"type": "ephemeral"}}]
 
 
+def _review_system():
+    return [{"type": "text", "text": REVIEW, "cache_control": {"type": "ephemeral"}}]
+
+
+def _ref_texts(refs):
+    texts = []
+    for ref in refs:
+        try:
+            texts.append(_text_of(*ref))
+        except ValueError as error:
+            texts.append(f"[{error}]")
+    return texts
+
+
+def _lesson_refs(lesson):
+    """Toda referência que a lição usa: passagem, apoio, conexões e as citadas no meio do texto."""
+    refs = [lesson["passagem"], *lesson.get("apoio", []), *[c.get("ref") for c in lesson.get("conexoes", [])]]
+    body = json.dumps({k: v for k, v in lesson.items() if k not in ("passagem", "apoio", "chave")}, ensure_ascii=False)
+    refs += [list(r[:4]) for r in trails_deep.inline_refs(body)]
+    seen, out = set(), []
+    for ref in refs:
+        key = json.dumps(ref)
+        if key not in seen:
+            seen.add(key)
+            out.append(ref)
+    return out
+
+
+def _candidates_block(planned):
+    pool = planned.get("conexoes_candidatas") or []
+    if not pool:
+        return ("Não há banco de conexões candidatas para esta lição: escolha de 3 a 5 conexões que você tem certeza "
+                "de que existem e dizem o que você afirma. Elas serão conferidas contra o texto real.")
+    lines = [f"{json.dumps(c['ref'])} ({c.get('por_que', '')})\n{_text_of(*c['ref'])}" for c in pool]
+    return ("Banco de conexões candidatas (use SOMENTE estas nas conexoes, de 3 a 5, e só se o texto sustentar):\n\n"
+            + "\n\n".join(lines))
+
+
 def _save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=1) + "\n"
@@ -127,7 +203,7 @@ def cmd_outline(args):
               '"levar": ["3 itens"], "licoes": [{"titulo": "...", "passagem": ["LUK", 15, 1, 7], '
               '"apoio": [["MAT", 18, 12, 14]], "foco": "o que a lição quer ensinar"}]}\n'
               "Cada passagem principal com 5 a 25 versículos.")
-    message = _client().messages.create(model=WRITER_MODEL, max_tokens=16000, system=_system(),
+    message = _client().messages.create(model=MODELS[args.escritor], max_tokens=16000, system=_system(),
                                         output_config={"effort": "medium"},
                                         messages=[{"role": "user", "content": prompt}])
     path = WORK / "roteiros" / f"{args.slug}.json"
@@ -169,6 +245,11 @@ def check_outline(outline):
                 _text_of(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2])
             except (TypeError, ValueError) as error:
                 problems.append(f"lição {n}: chave {error}")
+        for c in lesson.get("conexoes_candidatas", []):
+            try:
+                _text_of(*c["ref"])
+            except (TypeError, ValueError, KeyError) as error:
+                problems.append(f"lição {n}: conexão candidata {error}")
         if not lesson.get("titulo") or not lesson.get("foco"):
             problems.append(f"lição {n}: falta título ou foco")
     return problems
@@ -189,69 +270,231 @@ def cmd_validate(args):
     return 1 if bad else 0
 
 
-# ───────────── 2. enviar (redação) ─────────────
+# ───────────── pedidos ─────────────
 
-def _lesson_request(outline, index, lesson):
+def _outline(slug):
+    return json.loads((WORK / "roteiros" / f"{slug}.json").read_text(encoding="utf-8"))
+
+
+def _params(model, system, content, max_tokens=16000, effort="medium", schema=None):
+    config = {"effort": effort}
+    if schema:
+        config["format"] = {"type": "json_schema", "schema": schema}
+    return {"model": model, "max_tokens": max_tokens, "system": system, "output_config": config,
+            "messages": [{"role": "user", "content": content}]}
+
+
+def _lesson_request(outline, index, lesson, model=WRITER_MODEL):
     parts = [_text_of(*lesson["passagem"])] + [_text_of(*ref) for ref in lesson.get("apoio", [])]
     prompt = (f"Trilha: {outline['title']} ({outline['family']}). Lição {index + 1} de {len(outline['licoes'])}.\n"
               f"Título sugerido: {lesson['titulo']}\nFoco: {lesson.get('foco', '')}\n"
               f"passagem = {json.dumps(lesson['passagem'])}; apoio = {json.dumps(lesson.get('apoio', []))}\n\n"
-              "Texto das passagens:\n\n" + "\n\n".join(parts) +
+              "Texto das passagens:\n\n" + "\n\n".join(parts) + "\n\n" + _candidates_block(lesson) +
               f"\n\nEscreva a lição com exatamente estas chaves: {', '.join(LESSON_KEYS)}.")
-    return {"custom_id": f"escrever__{outline['slug']}__{index}",
-            "params": {"model": WRITER_MODEL, "max_tokens": 16000, "system": _system(),
-                       "output_config": {"effort": "medium"},
-                       "messages": [{"role": "user", "content": prompt}]}}
+    return {"custom_id": f"escrever__{outline['slug']}__{index}__0", "params": _params(model, _system(), prompt)}
 
 
-def build_write_requests(slugs):
+def _rewrite_request(slug, index, lesson, problems, rnd, model=WRITER_MODEL):
+    planned = _outline(slug)["licoes"][index]
+    prompt = ("Esta lição foi reprovada na conferência. Reescreva corrigindo TODOS os problemas abaixo e mantendo o "
+              "que estava certo. Conexão que o versículo não sustenta: troque por outra do banco de candidatas ou "
+              "retire (mínimo de 3). Citação que não confere: copie o texto exato ou parafraseie sem aspas.\n\n"
+              "Problemas:\n- " + "\n- ".join(problems) +
+              "\n\nLição atual:\n" + json.dumps(lesson, ensure_ascii=False) +
+              "\n\nTexto real de tudo que a lição usa:\n\n" + "\n\n".join(_ref_texts(_lesson_refs(lesson))) +
+              "\n\n" + _candidates_block(planned) +
+              f"\n\nResponda com a lição inteira, com exatamente estas chaves: {', '.join(LESSON_KEYS)}.")
+    return {"custom_id": f"reescrever__{slug}__{index}__{rnd}", "params": _params(model, _system(), prompt)}
+
+
+def _review_request(slug, index, lesson, rnd=0, model=REVIEWER_MODEL):
+    content = ("Lição:\n" + json.dumps(lesson, ensure_ascii=False) + "\n\nTexto real das passagens:\n\n"
+               + "\n\n".join(_ref_texts(_lesson_refs(lesson))))
+    return {"custom_id": f"criticar__{slug}__{index}__{rnd}",
+            "params": _params(model, _review_system(), content, max_tokens=8000, schema=REVIEW_SCHEMA)}
+
+
+def build_write_requests(slugs, model=WRITER_MODEL):
     requests = []
     for slug in slugs:
-        outline = json.loads((WORK / "roteiros" / f"{slug}.json").read_text(encoding="utf-8"))
-        requests += [_lesson_request(outline, i, lesson) for i, lesson in enumerate(outline["licoes"])]
+        outline = _outline(slug)
+        requests += [_lesson_request(outline, i, lesson, model) for i, lesson in enumerate(outline["licoes"])]
     return requests
 
 
+# ───────────── estado e gasto ─────────────
+
+def _state_path(slug):
+    return WORK / "rascunhos" / f"{slug}.estado.json"
+
+
+def _state(slug):
+    path = _state_path(slug)
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"licoes": {}}
+
+
+def _lot_records():
+    folder = WORK / "lotes"
+    return [(p, json.loads(p.read_text(encoding="utf-8"))) for p in sorted(folder.glob("*.json"))] if folder.exists() else []
+
+
+def _usage_cost(model, usage):
+    p_in, p_out, p_read, p_write = PRICES.get(model, PRICES[MODELS["opus"]])
+    return (getattr(usage, "input_tokens", 0) * p_in + getattr(usage, "output_tokens", 0) * p_out
+            + (getattr(usage, "cache_read_input_tokens", 0) or 0) * p_read
+            + (getattr(usage, "cache_creation_input_tokens", 0) or 0) * p_write) / 1e6
+
+
+def spent():
+    """Gasto real somado dos lotes recebidos, mais a estimativa dos que ainda estão rodando."""
+    total = 0.0
+    for _, record in _lot_records():
+        total += record.get("gasto_real", record.get("estimativa", 0.0))
+    return total
+
+
+def _real_average(kind):
+    """Custo médio real por pedido nos lotes já recebidos deste tipo (None se ainda não houver)."""
+    lots = [r for _, r in _lot_records() if r.get("tipo") == kind and r.get("recebido") and r.get("pedidos")]
+    if not lots:
+        return None
+    return sum(r["gasto_real"] for r in lots) / sum(r["pedidos"] for r in lots)
+
+
+def estimate(requests):
+    """Usa o custo real médio dos lotes anteriores do mesmo tipo (com 20% de folga); sem histórico, a estimativa fixa."""
+    total = 0.0
+    for request in requests:
+        kind = request["custom_id"].split("__")[0]
+        average = _real_average(kind)
+        if average is not None:
+            total += average * 1.2
+            continue
+        p_in, p_out, _, _ = PRICES.get(request["params"]["model"], PRICES[MODELS["opus"]])
+        tokens_in, tokens_out = EST[kind]
+        total += (tokens_in * p_in + tokens_out * p_out) / 1e6
+    return total
+
+
+def _submit(client, requests, kind, models, limit):
+    if not requests:
+        return None
+    cost = estimate(requests)
+    if spent() + cost > limit:
+        sys.exit(f"Parado pelo teto: já gasto ~US$ {spent():.2f}, este lote ~US$ {cost:.2f}, teto US$ {limit:.2f}. "
+                 "Nada foi enviado. Aumente --limite se o dono aprovar.")
+    batch = client.messages.batches.create(requests=requests)
+    _save(WORK / "lotes" / f"{batch.id}.json", {"tipo": kind, "pedidos": len(requests), "estimativa": round(cost, 4),
+                                                "modelos": models, "recebido": False,
+                                                "ids": [r["custom_id"] for r in requests]})
+    print(f"Lote de {kind} {batch.id}: {len(requests)} pedidos, ~US$ {cost:.2f}.")
+    return batch.id
+
+
 def cmd_send(args):
-    requests = build_write_requests(args.slugs)
-    batch = _client().messages.batches.create(requests=requests)
-    _save(WORK / "lotes" / f"{batch.id}.json", {"tipo": "escrever", "slugs": args.slugs, "pedidos": len(requests)})
-    print(f"Lote {batch.id} com {len(requests)} lições enviado. Em até 24 h: receber {batch.id}")
+    slugs = sorted(p.stem for p in (WORK / "roteiros").glob("*.json")) if args.todas else args.slugs
+    if not slugs:
+        sys.exit("Diga quais trilhas (ou --todas).")
+    bad = [slug for slug in slugs if check_outline(_outline(slug))]
+    if bad:
+        sys.exit("Roteiros com problema (rode validar): " + ", ".join(bad))
+    models = {"escritor": MODELS[args.escritor], "critico": MODELS[args.critico]}
+    requests = build_write_requests(slugs, models["escritor"])
+    _submit(_client(), requests, "escrever", models, args.limite)
+    print("Depois: python tools/trilhas_lote.py acompanhar")
 
 
-# ───────────── 3 e 4. receber ─────────────
+# ───────────── receber: escrita → crítica → reescrita → crítica ─────────────
 
-def _assemble(slug, lessons):
-    outline = json.loads((WORK / "roteiros" / f"{slug}.json").read_text(encoding="utf-8"))
+def _assemble(slug, state):
+    outline = _outline(slug)
     draft = {key: outline.get(key) for key in ("slug", "title", "family", "description", "need", "introducao", "levar")}
+    models = state.get("modelos", {})
     draft.update(category=outline.get("category", "jesus"), icon=outline.get("icon", "book"),
                  colors=outline.get("colors", ["#3d3a5c", "#5b5784", "#efe2b8"]), minutes=outline.get("minutes", 12),
                  level="Profundo", encerramento=outline.get("encerramento", ""), next=None, closing=None,
-                 revisao={"feito_por": f"Escrito com {WRITER_MODEL}, criticado por {REVIEWER_MODEL}.", "data": None, "versao": 1},
-                 lessons=[lessons[i] for i in sorted(lessons)])
+                 revisao={"feito_por": f"Escrito com {models.get('escritor', WRITER_MODEL)}, criticado e corrigido com "
+                                       f"{models.get('critico', REVIEWER_MODEL)}.", "data": None, "versao": 1},
+                 lessons=[state["licoes"][str(i)]["licao"] for i in range(len(outline["licoes"]))
+                          if state["licoes"].get(str(i), {}).get("licao")])
     draft["cover"] = outline.get("cover", "colinas")
     draft["deuterocanonico"] = bool(outline.get("deuterocanonico"))
-    # Passagens e versículo-chave vêm do roteiro aprovado, nunca da redação (o progresso depende delas).
-    for i, lesson in zip(sorted(lessons), draft["lessons"]):
-        planned = outline["licoes"][i]
-        lesson["passagem"], lesson["apoio"] = planned["passagem"], planned.get("apoio", [])
-        if planned.get("chave"):
-            lesson["chave"] = planned["chave"]
     return draft
 
 
-def _review_request(slug, index, lesson):
-    refs = [lesson["passagem"], *lesson.get("apoio", []), *[c["ref"] for c in lesson.get("conexoes", [])]]
-    texts = []
-    for ref in refs:
+def _fix_from_outline(slug, index, lesson):
+    # Passagens e versículo-chave vêm do roteiro aprovado, nunca da redação (o progresso depende delas).
+    planned = _outline(slug)["licoes"][index]
+    lesson["passagem"], lesson["apoio"] = planned["passagem"], planned.get("apoio", [])
+    if planned.get("chave"):
+        lesson["chave"] = planned["chave"]
+    return lesson
+
+
+def _verdict(review, checker):
+    """Problemas que mandam a lição para reescrita: os do conferidor, os do crítico e conexões não sustentadas."""
+    problems = list(checker) + list(review.get("problemas", []))
+    problems += [f"conexão {c['ref']} não sustentada pelo texto: {c.get('motivo', '')}"
+                 for c in review.get("conexoes", []) if not c.get("sustenta")]
+    if review.get("nota", 0) < 4 and not problems:
+        problems.append(f"nota {review.get('nota')} do revisor; aplique as sugestões: " + "; ".join(review.get("sugestoes", [])))
+    return problems
+
+
+def receive(client, batch_id, limit):
+    record_path = WORK / "lotes" / f"{batch_id}.json"
+    record = json.loads(record_path.read_text(encoding="utf-8")) if record_path.exists() else {"modelos": {}}
+    models = {"escritor": record.get("modelos", {}).get("escritor", WRITER_MODEL),
+              "critico": record.get("modelos", {}).get("critico", REVIEWER_MODEL)}
+    states, failed, cost = {}, [], 0.0
+    next_reviews, next_rewrites = [], []
+    for result in client.messages.batches.results(batch_id):
+        kind, slug, index, rnd = result.custom_id.split("__")
+        index, rnd = int(index), int(rnd)
+        state = states.setdefault(slug, _state(slug))
+        state["modelos"] = models
+        entry = state["licoes"].setdefault(str(index), {"rodada": 0})
+        message = result.result.message if result.result.type == "succeeded" else None
+        if message is not None:
+            cost += _usage_cost(message.model, message.usage)
         try:
-            texts.append(_text_of(*ref))
-        except ValueError as error:
-            texts.append(f"[{error}]")
-    content = "Lição:\n" + json.dumps(lesson, ensure_ascii=False) + "\n\nTexto real das passagens:\n\n" + "\n\n".join(texts)
-    return {"custom_id": f"criticar__{slug}__{index}",
-            "params": {"model": REVIEWER_MODEL, "max_tokens": 4000, "system": REVIEW,
-                       "output_config": {"effort": "low"}, "messages": [{"role": "user", "content": content}]}}
+            if message is None or message.stop_reason == "refusal":
+                raise ValueError(result.result.type if message is None else "recusa")
+            data = _json_from(_message_text(message))
+        except (ValueError, json.JSONDecodeError) as error:
+            failed.append(result.custom_id)
+            entry.update(situacao="falhou", etapa=kind, erro=str(error))
+            continue
+        if kind in ("escrever", "reescrever"):
+            lesson = _fix_from_outline(slug, index, data)
+            entry.update(licao=lesson, rodada=rnd, situacao="criticando",
+                         conferidor=trails_deep.check_lesson(lesson, None, index + 1))
+            next_reviews.append(_review_request(slug, index, lesson, rnd, models["critico"]))
+        else:
+            entry["critica"] = data
+            problems = _verdict(data, entry.get("conferidor", []))
+            entry["problemas"] = problems
+            if not problems:
+                entry["situacao"] = "aprovada"
+            elif rnd < MAX_ROUNDS:
+                entry["situacao"] = "reescrevendo"
+                next_rewrites.append(_rewrite_request(slug, index, entry["licao"], problems, rnd + 1, models["escritor"]))
+            else:
+                entry["situacao"] = "revisao_humana"
+    for slug, state in states.items():
+        _save(_state_path(slug), state)
+        _save(WORK / "rascunhos" / f"{slug}.json", _assemble(slug, state))
+        counts = {}
+        for entry in state["licoes"].values():
+            counts[entry.get("situacao")] = counts.get(entry.get("situacao"), 0) + 1
+        print(f"{slug}: " + ", ".join(f"{v} {k}" for k, v in sorted(counts.items(), key=lambda kv: str(kv[0]))))
+    record.update(recebido=True, gasto_real=round(cost, 4), falhas=failed)
+    _save(record_path, record)
+    print(f"Lote {batch_id}: gasto real US$ {cost:.2f}; total até agora ~US$ {spent():.2f}.")
+    if failed:
+        print(f"{len(failed)} pedido(s) sem resultado utilizável; `reenviar` manda de novo.")
+    _submit(client, next_reviews, "criticar", models, limit)
+    _submit(client, next_rewrites, "reescrever", models, limit)
 
 
 def cmd_receive(args):
@@ -259,37 +502,71 @@ def cmd_receive(args):
     batch = client.messages.batches.retrieve(args.batch_id)
     if batch.processing_status != "ended":
         sys.exit(f"Lote ainda em {batch.processing_status}. Tente mais tarde.")
-    by_slug, failed = {}, []
-    for result in client.messages.batches.results(args.batch_id):
-        kind, slug, index = result.custom_id.split("__")
-        if result.result.type != "succeeded":
-            failed.append(result.custom_id)
-            continue
-        try:
-            by_slug.setdefault(slug, {})[int(index)] = _json_from(_message_text(result.result.message))
-        except (ValueError, json.JSONDecodeError):
-            failed.append(result.custom_id)
-    if failed:
-        print("Sem resultado utilizável (reenvie):", ", ".join(failed))
-    if kind == "criticar":
-        for slug, notes in by_slug.items():
-            _save(WORK / "rascunhos" / f"{slug}.critica.json", [notes[i] for i in sorted(notes)])
-            low = [i + 1 for i in sorted(notes) if notes[i].get("nota", 0) < 4]
-            print(f"{slug}: crítica salva; lições com nota abaixo de 4: {low or 'nenhuma'}")
+    receive(client, args.batch_id, args.limite)
+
+
+def cmd_follow(args):
+    client = _client()
+    while True:
+        pending = [path.stem for path, record in _lot_records() if not record.get("recebido")]
+        if not pending:
+            print("Nenhum lote pendente.")
+            return cmd_status(args)
+        for batch_id in pending:
+            if client.messages.batches.retrieve(batch_id).processing_status == "ended":
+                receive(client, batch_id, args.limite)
+        time.sleep(args.intervalo)
+
+
+def cmd_retry(args):
+    models = None
+    requests = []
+    for path in sorted((WORK / "rascunhos").glob("*.estado.json")):
+        slug = path.name[:-len(".estado.json")]
+        state = _state(slug)
+        models = state.get("modelos") or {"escritor": WRITER_MODEL, "critico": REVIEWER_MODEL}
+        for index, entry in state["licoes"].items():
+            if entry.get("situacao") != "falhou":
+                continue
+            i, rnd = int(index), entry.get("rodada", 0)
+            if entry.get("etapa") == "criticar":
+                requests.append(_review_request(slug, i, entry["licao"], rnd, models["critico"]))
+            elif entry.get("etapa") == "reescrever":
+                requests.append(_rewrite_request(slug, i, entry["licao"], entry.get("problemas", []), rnd + 1, models["escritor"]))
+            else:
+                requests.append(_lesson_request(_outline(slug), i, _outline(slug)["licoes"][i], models["escritor"]))
+            entry["situacao"] = "reenviada"
+        _save(path, state)
+    if not requests:
+        print("Nada para reenviar.")
         return
-    reviews = []
-    for slug, lessons in by_slug.items():
-        draft = _assemble(slug, lessons)
-        _save(WORK / "rascunhos" / f"{slug}.json", draft)
-        problems = trails_deep.check(draft)
-        print(f"{slug}: {len(lessons)} lições, conferidor: {'ok' if not problems else f'{len(problems)} problema(s)'}")
-        for item in problems:
-            print("   -", item)
-        reviews += [_review_request(slug, i, lessons[i]) for i in sorted(lessons)]
-    if reviews and not args.sem_critica:
-        review = client.messages.batches.create(requests=reviews)
-        _save(WORK / "lotes" / f"{review.id}.json", {"tipo": "criticar", "slugs": list(by_slug), "pedidos": len(reviews)})
-        print(f"Lote de crítica {review.id} enviado. Depois: receber {review.id}")
+    by_kind = {}
+    for request in requests:
+        by_kind.setdefault(request["custom_id"].split("__")[0], []).append(request)
+    client = _client()
+    for kind, group in by_kind.items():
+        _submit(client, group, kind, models, args.limite)
+
+
+def cmd_status(args):
+    totals = {}
+    for path in sorted((WORK / "rascunhos").glob("*.estado.json")):
+        slug = path.name[:-len(".estado.json")]
+        state = _state(slug)
+        human = [int(i) + 1 for i, e in state["licoes"].items() if e.get("situacao") == "revisao_humana"]
+        for entry in state["licoes"].values():
+            totals[entry.get("situacao")] = totals.get(entry.get("situacao"), 0) + 1
+        total = len(_outline(slug)["licoes"])
+        ok = sum(1 for e in state["licoes"].values() if e.get("situacao") == "aprovada")
+        print(f"{slug}: {ok}/{total} aprovadas" + (f"; revisão humana nas lições {human}" if human else ""))
+    print("Total: " + (", ".join(f"{v} {k}" for k, v in sorted(totals.items(), key=lambda kv: str(kv[0]))) or "nada ainda"))
+    print(f"Gasto até agora: ~US$ {spent():.2f}")
+    done = sum(v for k, v in totals.items() if k in ("aprovada", "revisao_humana"))
+    pending = sum(v for k, v in totals.items() if k not in ("aprovada", "revisao_humana"))
+    if done and not pending:
+        all_lessons = sum(len(_outline(p.stem)["licoes"]) for p in (WORK / "roteiros").glob("*.json"))
+        per = spent() / done
+        print(f"Custo real por lição concluída: US$ {per:.3f}. Projeção para as {all_lessons} lições: ~US$ {per * all_lessons:.2f}")
 
 
 # ───────────── 5. publicar ─────────────
@@ -297,6 +574,12 @@ def cmd_receive(args):
 def cmd_publish(args):
     source = WORK / "rascunhos" / f"{args.slug}.json"
     draft = json.loads(source.read_text(encoding="utf-8"))
+    state = _state(args.slug)
+    if len(draft["lessons"]) != len(_outline(args.slug)["licoes"]):
+        sys.exit("Não publicado: ainda faltam lições neste rascunho.")
+    human = [int(i) + 1 for i, e in state["licoes"].items() if e.get("situacao") == "revisao_humana"]
+    if human:
+        print(f"Atenção: as lições {human} foram marcadas para revisão humana; confira-as no rascunho.")
     problems = trails_deep.check(draft)
     if problems:
         sys.exit("Não publicado; o conferidor encontrou:\n - " + "\n - ".join(problems))
@@ -311,24 +594,39 @@ def cmd_publish(args):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="cmd", required=True)
-    outline = sub.add_parser("roteiro")
+
+    def with_models(p):
+        p.add_argument("--escritor", choices=sorted(MODELS), default="sonnet")
+        p.add_argument("--critico", choices=sorted(MODELS), default="sonnet")
+        return p
+
+    def with_limit(p):
+        p.add_argument("--limite", type=float, default=LIMIT_USD, help="teto de gasto total em US$")
+        return p
+
+    outline = with_models(sub.add_parser("roteiro"))
     outline.add_argument("slug")
     outline.add_argument("--familia", required=True)
     outline.add_argument("--titulo", required=True)
     outline.add_argument("--pedido", required=True)
     outline.add_argument("--licoes", type=int, default=7)
-    send = sub.add_parser("enviar")
-    send.add_argument("slugs", nargs="+")
-    receive = sub.add_parser("receber")
-    receive.add_argument("batch_id")
-    receive.add_argument("--sem-critica", action="store_true")
+    send = with_limit(with_models(sub.add_parser("enviar")))
+    send.add_argument("slugs", nargs="*")
+    send.add_argument("--todas", action="store_true")
+    receive_p = with_limit(sub.add_parser("receber"))
+    receive_p.add_argument("batch_id")
+    follow = with_limit(sub.add_parser("acompanhar"))
+    follow.add_argument("--intervalo", type=int, default=120, help="segundos entre consultas")
+    with_limit(sub.add_parser("reenviar"))
+    sub.add_parser("situacao")
     sub.add_parser("validar")
     publish = sub.add_parser("publicar")
     publish.add_argument("slug")
     publish.add_argument("--revisado-por")
     args = parser.parse_args(argv)
-    {"roteiro": cmd_outline, "enviar": cmd_send, "receber": cmd_receive, "publicar": cmd_publish, "validar": cmd_validate}[args.cmd](args)
+    return {"roteiro": cmd_outline, "enviar": cmd_send, "receber": cmd_receive, "acompanhar": cmd_follow,
+            "reenviar": cmd_retry, "situacao": cmd_status, "publicar": cmd_publish, "validar": cmd_validate}[args.cmd](args)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

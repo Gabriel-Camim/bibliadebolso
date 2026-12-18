@@ -43,6 +43,62 @@
     "1SA",
     1,
     15
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1SA",
+      2,
+      1,
+      3
+     ],
+     "por_que": "Depois do silêncio, Ana ora de novo, agora em voz alta: o coração exulta no SENHOR, e não há Rocha como o nosso Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      142,
+      1,
+      3
+     ],
+     "por_que": "Davi na caverna derrama a sua queixa diante de Deus e conta as suas angústias, como Ana derramou a alma."
+    },
+    {
+     "ref": [
+      "LAM",
+      2,
+      19,
+      19
+     ],
+     "por_que": "Lamentações manda derramar o coração como água diante do Senhor, de noite, pelas crianças que desmaiam."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "por_que": "Em tudo, pela oração e súplica, apresentem seus pedidos a Deus, e a paz de Deus guardará o coração."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      6,
+      7
+     ],
+     "por_que": "Lancem sobre ele todas as preocupações, porque ele cuida de vocês: Ana sai do santuário sem o rosto abatido."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      17,
+      18
+     ],
+     "por_que": "Os justos clamam e o SENHOR ouve; ele está perto dos que têm o coração quebrantado."
+    }
    ]
   },
   {
@@ -66,6 +122,62 @@
     "MAT",
     6,
     9
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ECC",
+      5,
+      1,
+      2
+     ],
+     "por_que": "Deus está nos céus e você na terra, portanto que as suas palavras sejam poucas: o oposto das muitas palavras vazias."
+    },
+    {
+     "ref": [
+      "PRO",
+      30,
+      7,
+      9
+     ],
+     "por_que": "Uma oração antiga pede só a porção de pão necessária, nem pobreza nem riqueza, como o pão de cada dia."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      39,
+      42
+     ],
+     "por_que": "No Getsêmani, Jesus vive o que ensinou: 'Meu Pai, seja feita a tua vontade'."
+    },
+    {
+     "ref": [
+      "JHN",
+      12,
+      27,
+      28
+     ],
+     "por_que": "Com a alma angustiada, Jesus ora 'Pai, glorifica o teu nome', o mesmo pedido que abre o Pai-Nosso."
+    },
+    {
+     "ref": [
+      "MAT",
+      18,
+      21,
+      22
+     ],
+     "por_que": "Pedro pergunta quantas vezes perdoar, e Jesus responde: setenta vezes sete. O perdão pedido se estende ao irmão."
+    },
+    {
+     "ref": [
+      "ISA",
+      63,
+      16,
+      16
+     ],
+     "por_que": "Muito antes do Pai-Nosso, Isaías já ora: 'Você, SENHOR, é o nosso Pai'."
+    }
    ]
   },
   {
@@ -89,6 +201,62 @@
     "LUK",
     11,
     9
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "HEB",
+      4,
+      14,
+      16
+     ],
+     "por_que": "Acheguemo-nos com confiança ao trono da graça: Jesus compreende as nossas fraquezas."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      5,
+      6
+     ],
+     "por_que": "Se falta sabedoria, peça a Deus, que dá generosamente a todos, sem censurar."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      2,
+      3
+     ],
+     "por_que": "Tiago diz que muitas vezes não temos porque não pedimos, ou pedimos com motivos errados."
+    },
+    {
+     "ref": [
+      "1JN",
+      5,
+      14,
+      15
+     ],
+     "por_que": "A confiança de quem ora: se pedirmos segundo a vontade de Deus, ele nos ouve."
+    },
+    {
+     "ref": [
+      "ISA",
+      62,
+      6,
+      7
+     ],
+     "por_que": "Sentinelas que não se calam: 'não lhe deem descanso', a mesma insistência do amigo à meia-noite."
+    },
+    {
+     "ref": [
+      "GEN",
+      32,
+      24,
+      29
+     ],
+     "por_que": "Jacó luta até o raiar do dia e diz: 'Não o deixarei ir, a não ser que me abençoe'."
+    }
    ]
   },
   {
@@ -112,6 +280,62 @@
     "LUK",
     18,
     13
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      51,
+      15,
+      17
+     ],
+     "por_que": "O mesmo salmo de confissão diz que Deus não despreza um coração quebrantado e contrito."
+    },
+    {
+     "ref": [
+      "ISA",
+      57,
+      15,
+      15
+     ],
+     "por_que": "O Alto e Sublime habita também com o contrito e humilde de espírito, como o cobrador que não erguia os olhos."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      8,
+      9
+     ],
+     "por_que": "Se dizemos que não temos pecado, enganamos a nós mesmos; se confessamos, ele é fiel para perdoar."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      6,
+      10
+     ],
+     "por_que": "Deus resiste aos soberbos e dá graça aos humildes; humilhem-se diante do Senhor, e ele os exaltará."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      7,
+      9
+     ],
+     "por_que": "Paulo deixa de contar com a própria justiça, que vem da lei, e busca a justiça que vem de Deus pela fé."
+    },
+    {
+     "ref": [
+      "MIC",
+      6,
+      8,
+      8
+     ],
+     "por_que": "Praticar a justiça, amar a misericórdia e andar humildemente com Deus: o que o SENHOR pede."
+    }
    ]
   },
   {
@@ -135,6 +359,62 @@
     "PSA",
     62,
     5
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      46,
+      10,
+      11
+     ],
+     "por_que": "'Aquietem-se, e saibam que eu sou Deus': o silêncio diante de Deus como refúgio."
+    },
+    {
+     "ref": [
+      "ISA",
+      30,
+      15,
+      15
+     ],
+     "por_que": "No retorno e no descanso vocês serão salvos; a força estará na quietude e na confiança."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      30
+     ],
+     "por_que": "Jesus chama os cansados e sobrecarregados e promete descanso para as suas almas."
+    },
+    {
+     "ref": [
+      "PSA",
+      37,
+      7,
+      7
+     ],
+     "por_que": "Descanse no SENHOR e espere pacientemente por ele, sem se irritar com quem prospera no mal."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      25,
+      26
+     ],
+     "por_que": "É bom que o homem espere e aguarde em silêncio pela salvação do SENHOR."
+    },
+    {
+     "ref": [
+      "PSA",
+      116,
+      5,
+      7
+     ],
+     "por_que": "'Volte ao seu descanso, minha alma': o salmista fala consigo mesmo, como em Salmos 62."
+    }
    ]
   },
   {
@@ -158,6 +438,62 @@
     "ROM",
     8,
     26
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      65,
+      24,
+      24
+     ],
+     "por_que": "Antes que clamem, eu responderei; enquanto ainda estiverem falando, eu ouvirei."
+    },
+    {
+     "ref": [
+      "PSA",
+      38,
+      9,
+      9
+     ],
+     "por_que": "Todo o meu desejo está diante de ti, e o meu gemido não está oculto: Deus ouve até o que não vira palavra."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      15,
+      16
+     ],
+     "por_que": "No mesmo capítulo, o Espírito nos faz clamar 'Aba! Pai!' e testemunha que somos filhos de Deus."
+    },
+    {
+     "ref": [
+      "HEB",
+      7,
+      25,
+      25
+     ],
+     "por_que": "Jesus vive para sempre para interceder pelos que se aproximam de Deus por meio dele."
+    },
+    {
+     "ref": [
+      "2CO",
+      12,
+      9,
+      10
+     ],
+     "por_que": "'O meu poder se aperfeiçoa na fraqueza': Paulo aprende a não esconder a própria fraqueza."
+    },
+    {
+     "ref": [
+      "PSA",
+      5,
+      1,
+      3
+     ],
+     "por_que": "O salmista pede que Deus considere a sua meditação e, de manhã, apresenta os pedidos e aguarda."
+    }
    ]
   }
  ]

@@ -25,8 +25,29 @@ ABBR = {"Gn": "GEN", "Êx": "EXO", "Lv": "LEV", "Nm": "NUM", "Dt": "DEU", "Js": 
         "Mq": "MIC", "Sf": "ZEP", "Zc": "ZEC", "Ml": "MAL", "Mt": "MAT", "Mc": "MRK", "Lc": "LUK", "Jo": "JHN", "At": "ACT",
         "Rm": "ROM", "1Co": "1CO", "2Co": "2CO", "Gl": "GAL", "Ef": "EPH", "Fp": "PHP", "Cl": "COL", "1Ts": "1TH", "Hb": "HEB",
         "Tg": "JAS", "1Pe": "1PE", "2Pe": "2PE", "1Jo": "1JN", "Ap": "REV"}
-INLINE_REF = re.compile(r"\b(" + "|".join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r") (\d+):(\d+)(?:-(\d+))?")
+INLINE_REF = re.compile(r"\b(" + "|".join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r") (\d+):(\d+)(?:[-–](\d+))?")
 QUOTE = re.compile(r"\"([^\"]+)\"|“([^”]+)”")
+VERSE_NOTE = re.compile(r"^\s*\(vv?\. (\d+)(?:[-–](\d+))?\)")
+_NAMED = []
+
+
+def _named_ref():
+    """Referências escritas com o nome do livro por extenso (‘Salmo 69:9’, ‘1 Samuel 3:10’)."""
+    if not _NAMED and corpus.BOOKS:
+        names = {name: code for code, name in corpus.BOOKS.items()}
+        names.update({"Salmo": "PSA", "Cantares": "SNG", "Cântico dos Cânticos": "SNG"})
+        _NAMED.append((names, re.compile(r"(?<![\wÀ-ú])(" + "|".join(sorted(map(re.escape, names), key=len, reverse=True))
+                                         + r") (\d+):(\d+)(?:[-–](\d+))?")))
+    return _NAMED[0] if _NAMED else ({}, None)
+
+
+def inline_refs(text):
+    """Toda referência citada no meio de um texto: (código, capítulo, primeiro, último, início, fim)."""
+    found = [(ABBR[m[1]], int(m[2]), int(m[3]), int(m[4] or m[3]), m.start(), m.end()) for m in INLINE_REF.finditer(text)]
+    names, pattern = _named_ref()
+    if pattern:
+        found += [(names[m[1]], int(m[2]), int(m[3]), int(m[4] or m[3]), m.start(), m.end()) for m in pattern.finditer(text)]
+    return sorted(found, key=lambda r: r[4])
 
 
 def passage(book, chapter, first, last):
@@ -52,6 +73,82 @@ def _normalize(text):
     return re.sub(r"[\s“”\"'‘’.,;:!?()—–-]+", " ", text).strip().lower()
 
 
+def _texts(*refs):
+    out = []
+    for ref in refs:
+        out += [r[2] for r in passage(*ref)]
+    return _normalize(" ".join(out))
+
+
+def _attributed(field, quote_end, main):
+    """Referência que vem logo depois de uma citação, ‘"..." (Sl 69:9)’ ou ‘"..." (v. 20)’."""
+    tail = field[quote_end:quote_end + 40]
+    note = VERSE_NOTE.match(tail)
+    if note:
+        first = int(note[1])
+        return (main[0], main[1], first, int(note[2] or first))
+    if tail.lstrip().startswith("("):
+        refs = inline_refs(tail[:tail.find(")") + 1] if ")" in tail else tail)
+        if refs:
+            return refs[0][:4]
+    return None
+
+
+def check_lesson(lesson, data=None, n=1):
+    """Problemas de uma lição. O gerador usa isto lição a lição; check() junta tudo para a trilha."""
+    where = f"lição {n}"
+    problems = []
+    main = tuple(lesson["passagem"])
+    refs = [main] + [tuple(r) for r in lesson.get("apoio", [])] + [tuple(c["ref"]) for c in lesson.get("conexoes", [])]
+    for ref in refs:
+        if len(ref) != 4 or not passage(*ref):
+            problems.append(f"{where}: referência inexistente {' '.join(map(str, ref))}")
+            return problems
+    connections = [c["texto"] for c in lesson.get("conexoes", [])]
+    fields = [lesson.get("abertura", ""), lesson.get("contexto", ""), *lesson.get("ensinamento", []),
+              (lesson.get("palavra_chave") or {}).get("texto", ""), lesson.get("curiosidade", {}).get("texto", ""), *connections]
+    texts = list(refs)
+    for field in fields:
+        for book, chapter, first, last, _, _ in inline_refs(field):
+            if not passage(book, chapter, first, last):
+                problems.append(f"{where}: referência citada no texto não existe: {book} {chapter}:{first}")
+            else:
+                texts.append((book, chapter, first, last))
+    haystack = _texts(*texts)
+    own = {c["texto"]: tuple(c["ref"]) for c in lesson.get("conexoes", [])}
+    # Aspas duplas = texto bíblico, e precisa estar no versículo a que a frase o atribui.
+    for field in fields:
+        for match in QUOTE.finditer(field):
+            text = match[1] or match[2]
+            target = _attributed(field, match.end(), main)
+            if target is None and field in own:
+                # Numa conexão, a citação sem referência é do próprio versículo ligado (ou da passagem do dia).
+                target = own[field]
+            for piece in re.split(r"\.\.\.|…", text):
+                quoted = _normalize(piece)
+                if len(quoted) < 12:
+                    continue
+                if target is not None and passage(*target):
+                    if quoted not in _texts(target) and not (field in own and quoted in _texts(main)):
+                        problems.append(f"{where}: citação atribuída a {ref_label(*target)} não está nesse texto: \"{piece.strip()}\"")
+                elif quoted not in haystack and not _cites_this_verse_only(quoted, data or {"lessons": [lesson]}):
+                    problems.append(f"{where}: citação não encontrada nas passagens usadas: \"{piece.strip()}\"")
+    for field, limit in LIMITS.items():
+        if len(lesson.get(field, "")) > limit:
+            problems.append(f"{where}: {field} passa de {limit} caracteres")
+    if not 3 <= len(lesson.get("conexoes", [])) <= 5:
+        problems.append(f"{where}: são esperadas de 3 a 5 conexões")
+    if lesson.get("curiosidade", {}).get("tag") not in TAGS:
+        problems.append(f"{where}: curiosidade sem marca válida (consenso, tradicao ou debate)")
+    if lesson.get("chave") and not passage(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2]):
+        problems.append(f"{where}: versículo-chave inexistente {lesson['chave']}")
+    if len(lesson.get("ensinamento", [])) < 2:
+        problems.append(f"{where}: ensinamento precisa de pelo menos 2 parágrafos")
+    if "—" in json.dumps(lesson, ensure_ascii=False):
+        problems.append(f"{where}: usa travessão (—); troque por vírgula, dois-pontos ou ponto")
+    return problems
+
+
 def check(data):
     """Lista de problemas encontrados. Vazia = a trilha pode ir ao ar (depois da revisão humana por amostragem)."""
     problems = []
@@ -61,42 +158,7 @@ def check(data):
         if not data.get(key):
             problems.append(f"campo obrigatório ausente: {key}")
     for n, lesson in enumerate(data.get("lessons", []), 1):
-        where = f"lição {n}"
-        refs = [tuple(lesson["passagem"])] + [tuple(r) for r in lesson.get("apoio", [])] + [tuple(c["ref"]) for c in lesson.get("conexoes", [])]
-        texts = []
-        for book, chapter, first, last in refs:
-            rows = passage(book, chapter, first, last)
-            if not rows:
-                problems.append(f"{where}: referência inexistente {book} {chapter}:{first}-{last}")
-            texts += [r[2] for r in rows]
-        fields = [lesson.get("abertura", ""), lesson.get("contexto", ""), *lesson.get("ensinamento", []),
-                  (lesson.get("palavra_chave") or {}).get("texto", ""), lesson.get("curiosidade", {}).get("texto", ""),
-                  *[c["texto"] for c in lesson.get("conexoes", [])]]
-        body = " ".join(fields)
-        for abbr, chapter, first, last in INLINE_REF.findall(body):
-            rows = passage(ABBR[abbr], int(chapter), int(first), int(last or first))
-            if not rows:
-                problems.append(f"{where}: referência citada no texto não existe: {abbr} {chapter}:{first}")
-            texts += [r[2] for r in rows]
-        haystack = _normalize(" ".join(texts))
-        # Aspas duplas = texto bíblico. Para termos e nomes que não são citação, o conteúdo usa aspas simples ‘ ’.
-        for field in fields:
-            for a, b in QUOTE.findall(field):
-                for piece in re.split(r"\.\.\.|…", a or b):
-                    quoted = _normalize(piece)
-                    if len(quoted) >= 12 and quoted not in haystack and not _cites_this_verse_only(quoted, data):
-                        problems.append(f"{where}: citação não encontrada nas passagens usadas: \"{piece.strip()}\"")
-        for field, limit in LIMITS.items():
-            if len(lesson.get(field, "")) > limit:
-                problems.append(f"{where}: {field} passa de {limit} caracteres")
-        if not 3 <= len(lesson.get("conexoes", [])) <= 5:
-            problems.append(f"{where}: são esperadas de 3 a 5 conexões")
-        if lesson.get("curiosidade", {}).get("tag") not in TAGS:
-            problems.append(f"{where}: curiosidade sem marca válida (consenso, tradicao ou debate)")
-        if lesson.get("chave") and not passage(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2]):
-            problems.append(f"{where}: versículo-chave inexistente {lesson['chave']}")
-        if len(lesson.get("ensinamento", [])) < 2:
-            problems.append(f"{where}: ensinamento precisa de pelo menos 2 parágrafos")
+        problems += check_lesson(lesson, data, n)
     return problems
 
 
