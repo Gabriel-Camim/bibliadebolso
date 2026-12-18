@@ -96,6 +96,16 @@ class PrayerMoreTest(unittest.TestCase):
         self.assertEqual(self.guest.post(f"/oracao/lembrete/sair/{token}").status_code, 200)
         self.assertFalse(self.db("SELECT 1 FROM prayer_reminders"))
 
+    def test_empty_trail_notebook_does_not_say_deleted(self):
+        from reading_plans import PLANS
+        slug = next(iter(PLANS))
+        self.post("ana", f"/trilhas/{slug}/dia/1/caderno", body="")
+        page = self.page("ana", f"/trilhas/{slug}?dia=1")
+        self.assertNotIn("Anotação apagada", page)
+        self.post("ana", f"/trilhas/{slug}/dia/1/caderno", body="Minha resposta")
+        self.post("ana", f"/trilhas/{slug}/dia/1/caderno", body="")
+        self.assertIn("Anotação apagada", self.page("ana", f"/trilhas/{slug}?dia=1"))
+
 
 if __name__ == "__main__":
     unittest.main()
