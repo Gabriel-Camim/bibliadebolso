@@ -332,6 +332,13 @@
   /* A projeção paralela mantém as bordas horizontais e a altura da página
      constante. A capa chega ao mesmo encaixe por um único gesto suave. */
   .hinged-volume {--cover-perspective:none;--cover-duration:1.9s;--cover-easing:ease-in-out}
+  /* O site.css encurta toda animação para .01ms com !important quando o
+     sistema pede menos movimento (Windows com "Efeitos de animação"
+     desligado). Isso fazia a capa pular direto para aberta. A abertura
+     suave acima é a versão pensada para esse caso. */
+  .opening-leaf[data-cover-opening],.opening-leaf[data-cover-opening] > .book-intro {
+    animation-duration:var(--cover-duration)!important;
+  }
 }
 
 /* Folheador: barra para ir a qualquer das 8.558 páginas, virando várias folhas enquanto se arrasta. */
