@@ -16,12 +16,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 import trails_deep  # noqa: E402
 
-# Preços por milhão de tokens com 50% de desconto de lote, conferidos em 18/12/2026. Revise antes de usar.
+# Preços por milhão de tokens já com os 50% de desconto de lote (tabela de 18/12/2026). Revise antes de usar.
 MODELS = {
-    "opus": ("claude-opus-5-5", 2.50, 12.50),
-    "sonnet": ("claude-sonnet-5-5", 1.50, 7.50),
-    "haiku": ("claude-haiku-5-5", 0.50, 2.50),
+    "opus": ("claude-opus-5-5", 2.00, 10.00),
+    "sonnet": ("claude-sonnet-5-5", 1.00, 5.00),
+    "haiku": ("claude-haiku-5-5", 0.05, 0.25),
 }
+# Escolha do dono (18/12/2026): modo econômico.
+WRITER, REVIEWER = "sonnet", "haiku"
 # Tokens por lição (a lição piloto tem cerca de 1.150 tokens; a saída inclui folga): instruções + passagens + notas do site na entrada; JSON da lição na saída.
 DRAFT_IN, DRAFT_OUT = 9000, 1800
 REVIEW_IN, REVIEW_OUT = 7000, 900
@@ -29,7 +31,7 @@ REWRITE_SHARE, MARGIN = 0.30, 1.15
 BRL = 5.7256
 
 
-def estimate(lessons, writer="opus", reviewer="sonnet"):
+def estimate(lessons, writer=WRITER, reviewer=REVIEWER):
     _, w_in, w_out = MODELS[writer]
     _, r_in, r_out = MODELS[reviewer]
     draft = (DRAFT_IN * w_in + DRAFT_OUT * w_out) / 1e6
@@ -54,7 +56,7 @@ def cmd_check(slugs):
 
 
 def cmd_budget(lessons):
-    for writer, reviewer in (("opus", "sonnet"), ("sonnet", "haiku"), ("sonnet", "sonnet")):
+    for writer, reviewer in ((WRITER, REVIEWER), ("opus", "sonnet"), ("sonnet", "sonnet")):
         usd = estimate(lessons, writer, reviewer)
         print(f"{MODELS[writer][0]} escreve, {MODELS[reviewer][0]} confere: US$ {usd:,.2f} (R$ {usd * BRL:,.2f})")
     return 0

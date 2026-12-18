@@ -26,6 +26,7 @@ uma em andamento e um marco no feed.
 - Conteúdo em `data/trilhas/<slug>.json`, carregado por `trails_deep.py` e somado a `reading_plans.PLANS` (família, introdução, lições ricas). O texto bíblico vem sempre da Bíblia do site.
 - Cada lição: abertura, contexto, passagem, passagens de apoio, ensinamento em parágrafos, palavra-chave opcional, conexões (com o versículo mostrado ao abrir), curiosidade marcada (consenso, tradição, debate), pergunta, pergunta para grupo, prática, oração e frase.
 - Conferência automática: `python tools/gerar_trilhas.py conferir` (toda referência existe; todo trecho entre aspas duplas aparece igual nas passagens usadas). Citações que não são da Bíblia usam aspas simples ‘ ’. Os testes rodam o conferidor em todas as trilhas.
-- Orçamento: `python tools/gerar_trilhas.py orcamento --licoes 468`.
+- Orçamento: `python tools/gerar_trilhas.py orcamento --licoes 468` (modo econômico escolhido: Sonnet 5.5 escreve, Haiku 5.5 critica).
+- Geração em lote: `tools/trilhas_lote.py` (roteiro, enviar, receber, publicar). Rode no seu computador com `pip install anthropic` e `ant auth login`; a nuvem não alcança a API. Nada é publicado sem o conferidor limpo e `--revisado-por`.
 - Filtro por tipo em `/trilhas?familia=`. "Avisar um erro" abre um chamado de suporte na categoria "Erro no conteúdo de estudo".
 - Cursos das páginas: `achievements.emit(db, uid, "aula_concluida" | "curso_concluido", {...})` viram atividade do dia e alimentam 4 conquistas novas.

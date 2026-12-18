@@ -79,3 +79,20 @@ class DeepPagesTest(TestCase):
             self.assertEqual([tuple(r) for r in rows], [("aula", "7:1"), ("curso_done", "7")])
             have = {r[0] for r in db.execute("SELECT slug FROM user_achievements WHERE user_id=1")}
         self.assertTrue({"primeira-aula", "curso-concluido"} <= have)
+
+
+class BatchToolTest(TestCase):
+    def test_requests_carry_real_verse_text_and_refuse_bad_references(self):
+        import sys
+        sys.path.insert(0, "tools")
+        import trilhas_lote as lote
+        pilot = json.loads(lote.PILOT.read_text(encoding="utf-8"))
+        outline = {"slug": "teste", "title": "Teste", "family": "parabolas",
+                   "licoes": [{"titulo": "A ovelha", "passagem": ["LUK", 15, 1, 7], "apoio": [], "foco": "x"}]}
+        request = lote._lesson_request(outline, 0, outline["licoes"][0])
+        self.assertEqual(request["params"]["model"], "claude-sonnet-5-5")
+        self.assertIn("Qual de vocês", request["params"]["messages"][0]["content"])
+        review = lote._review_request("teste", 0, pilot["lessons"][0])
+        self.assertEqual(review["params"]["model"], "claude-haiku-5-5")
+        with self.assertRaises(ValueError):
+            lote._text_of("LUK", 99, 1, 2)
