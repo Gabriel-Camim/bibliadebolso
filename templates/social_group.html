@@ -3,6 +3,8 @@
 {% from '_listbar.html' import listbar, pager %}
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
+{% if church %}{% set section = 'igrejas' %}{% endif %}
+{% block community_head %}{% if church and church.c.lat is not none %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}{% endblock %}
 {% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block main %}
 <section class="sp">
@@ -49,6 +51,7 @@
       {% if details.tags %}<p class="gp-tags">{% for t in details.tags %}<a href="{{ url_for('social.groups', q=t) }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
       {% if details.rule_texts %}<details class="gp-rules"><summary>Regras do grupo ({{ details.rule_texts|length }})</summary><ol>{% for r in details.rule_texts %}<li>{{ r }}</li>{% endfor %}</ol></details>{% endif %}
     </section>{% endif %}
+    {% if church %}{% include '_church.html' %}{% endif %}
     {% if staff and (pending or waiting or (grp.kind != 'pagina' and invite)) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
       {% if pending %}<h2>Pedidos para entrar ({{ pending|length }})</h2>
         <ul class="sp-people">{% for x in pending %}<li><div class="sp-person">{{ avatar(x.id, x.name, x.av, 'md') }}<div class="sp-who"><span class="sp-name">{{ x.name }}</span>{% if x.handle %}<span class="sp-meta">@{{ x.handle }}</span>{% endif %}{% for q, a in x.answers %}<span class="gp-answer"><b>{{ q }}</b> {{ a or '(sem resposta)' }}</span>{% endfor %}</div>
@@ -72,3 +75,4 @@
     {% endif %}
   </div></section>
 {% endblock %}
+{% block community_scripts %}{% if church and church.c.lat is not none %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endif %}{% endblock %}

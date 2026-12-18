@@ -1,0 +1,53 @@
+{# Bloco da igreja na página do grupo. Variável: church (churches.page_context) #}
+{% from '_face.html' import avatar %}
+{% set ch = church.c %}
+<section class="ch" id="igreja" aria-labelledby="ch-h">
+  <h2 id="ch-h" class="visually-hidden">A igreja</h2>
+  {% if church.invited and not church.mine %}<p class="ch-invited">Você recebeu o convite da {{ grp.name }}. Siga a página para ver os avisos e, se congrega aqui, registre-se como membro.</p>{% endif %}
+  <div class="ch-grid">
+    <div class="ch-card ch-when">
+      <h3>Cultos</h3>
+      {% if church.next %}<p class="ch-next"><span>{{ church.next.when }}</span> <b>{{ church.next.time }}</b> · {{ church.next.item.label or church.next.item.kind_label }}</p>{% endif %}
+      {% if church.services %}<ul class="ch-week">{% for s in church.services %}<li><span>{{ s.day }}</span><b>{{ s.time }}</b><small>{{ s.label or s.kind_label }}</small></li>{% endfor %}</ul>
+      {% else %}<p class="pe-hint">A igreja ainda não informou os horários.</p>{% endif %}
+    </div>
+    <div class="ch-card ch-where">
+      <h3>Onde fica</h3>
+      <p>{% if ch.address %}{{ ch.address }}<br>{% endif %}{{ ch.district ~ ', ' if ch.district }}{{ ch.city }} ({{ ch.uf }})</p>
+      {% if ch.denomination %}<p class="ch-den">{{ ch.denomination }}</p>{% endif %}
+      {% if ch.accessibility %}<p class="ch-acc"><b>Acessibilidade:</b> {{ ch.accessibility }}</p>{% endif %}
+      {% if ch.lat is not none %}<div class="ev-map ch-map" data-events-map data-mode="view" data-style="{{ church.map.style }}" data-tiles="{{ church.map.tiles }}" data-attribution="{{ church.map.attribution }}" data-lat="{{ ch.lat }}" data-lng="{{ ch.lng }}" data-exact="1" role="region" aria-label="Mapa da igreja"></div>
+      <p><a href="{{ church.osm }}" target="_blank" rel="noopener">Abrir no mapa</a></p>{% endif %}
+    </div>
+  </div>
+
+  <div class="ch-card ch-member">
+    {% if church.mine %}
+      {% if church.mine.status == 'pendente' %}<p><b>Pedido enviado.</b> A equipe da igreja confirma que você é membro.</p>
+      {% else %}<p><b>Você é membro{{ ' · ' ~ church.mine.role_title if church.mine.role_title }}.</b>{% if church.mine.is_primary %} Esta é a sua igreja principal.{% endif %}</p>{% endif %}
+      <details class="ch-prefs"><summary>Quem vê que você é membro: {{ church.visibility[church.mine.visibility] }}</summary>
+        <form method="post" action="{{ url_for('social.church_link_prefs', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for k, label in church.visibility.items() %}<label class="check"><input type="radio" name="visibilidade" value="{{ k }}" {{ 'checked' if church.mine.visibility == k }}><span>{{ label }}</span></label>{% endfor %}
+          {% if not church.mine.is_primary %}<label class="check"><input type="checkbox" name="principal" value="1"><span>Tornar esta a minha igreja principal</span></label>{% endif %}
+          <p class="cr-row"><button class="button secondary">Salvar</button></p></form>
+        <form method="post" action="{{ url_for('social.leave_church', slug=grp.slug) }}" onsubmit="return confirm('Apagar o seu vínculo com esta igreja?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Cancelar pedido' if church.mine.status == 'pendente' else 'Deixar de ser membro' }}</button></form>
+      </details>
+    {% elif g.user and church.full %}<p class="pe-hint">Você já é membro de 3 igrejas, o máximo. Para entrar nesta, saia de uma delas.</p>
+    {% elif g.user %}
+      <details class="ch-join" {{ 'open' if church.invited }}><summary class="button primary">Sou membro desta igreja</summary>
+        <form method="post" action="{{ url_for('social.join_church', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if code %}<input type="hidden" name="convite" value="{{ code }}">{% endif %}
+          <fieldset class="pe-radios"><legend>Quem pode ver que você é membro</legend>
+            {% for k, label in church.visibility.items() %}<label class="check"><input type="radio" name="visibilidade" value="{{ k }}" {{ 'checked' if k == 'igreja' }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
+          <label class="check"><input type="checkbox" name="principal" value="1"><span>É a minha igreja principal</span></label>
+          <label class="check ch-consent"><input type="checkbox" name="consentimento" value="1" required><span>Autorizo a Bíblia de Bolso a registrar que sou membro desta igreja e a mostrar isso só para quem eu escolhi acima. <small>Filiação religiosa é dado sensível (LGPD, art. 11). Você pode apagar o vínculo quando quiser, aqui mesmo.</small></span></label>
+          <p class="cr-row"><button class="button primary">{{ 'Entrar como membro' if church.invited or ch.join_policy == 'aberta' else 'Pedir para ser membro' }}</button></p>
+        </form></details>
+    {% else %}<p><a class="button primary" href="{{ url_for('accounts.login', next=request.full_path) }}">Entrar para seguir ou ser membro</a></p>{% endif %}
+    <p class="ch-count">{% if church.show_count %}{{ church.count }} membro{{ 's' if church.count != 1 }} no site{% endif %}
+      {% if church.staff or (church.mine and church.mine.status == 'ativo' and ch.members_list == 'membros') %} · <a href="{{ url_for('social.church_members', slug=grp.slug) }}">{{ 'Membros e pedidos' if church.staff else 'Ver membros' }}{% if church.pending %} ({{ church.pending }} novo{{ 's' if church.pending > 1 }}){% endif %}</a>{% endif %}</p>
+  </div>
+
+  {% if church.leaders %}<div class="ch-card"><h3>Liderança</h3><ul class="ch-people">{% for p in church.leaders %}<li>{{ avatar(p.user_id, p.name, p.av, 'sm') }}<span><a href="{{ url_for('social.profile', handle=p.handle) if p.handle else '#' }}">{{ p.name }}</a><small>{{ p.role_title or church.roles[p.role] }}</small></span></li>{% endfor %}</ul></div>{% endif %}
+  {% if church.links %}<div class="ch-card"><h3>Células e ministérios</h3><ul class="ch-links">{% for l in church.links %}<li><a href="{{ url_for('social.group', slug=l.slug) }}">{{ l.name }}</a><small>{{ 'aberto' if l.privacy == 'publica' else 'com aprovação' }}</small></li>{% endfor %}</ul></div>{% endif %}
+  {% if church.staff %}<p class="ch-admin"><a class="button secondary" href="{{ url_for('social.church_invite', slug=grp.slug) }}">Convidar a igreja (link e QR)</a> <a class="button secondary" href="{{ url_for('social.edit_church', slug=grp.slug) }}">Cultos, endereço e células</a></p>{% endif %}
+</section>

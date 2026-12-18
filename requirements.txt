@@ -12,3 +12,5 @@ phonenumberslite>=9,<10
 tzdata>=2025.2
 # Foto de perfil: recorta, reduz e remove EXIF. Opcional (sem ela a foto precisa ter até 200 KB).
 Pillow>=10
+# QR code do convite das igrejas (SVG, sem dependências).
+segno>=1.6,<2

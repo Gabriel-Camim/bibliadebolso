@@ -216,7 +216,7 @@ def suggestions(db, me, limit=SUGGESTIONS):
         seen.add(r["id"])
     if len(out) < limit:
         for r in db.execute(f"""SELECT m2.user_id AS id, min(g.name) AS gname FROM group_members m1 JOIN group_members m2 ON m2.group_id=m1.group_id
-                                JOIN groups g ON g.id=m1.group_id AND g.hidden=0 JOIN users u ON u.id=m2.user_id AND u.disabled=0
+                                JOIN groups g ON g.id=m1.group_id AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles) JOIN users u ON u.id=m2.user_id AND u.disabled=0
                                 WHERE m1.user_id=:me AND m2.user_id NOT IN ({excluded}) GROUP BY m2.user_id LIMIT 40""", {"me": me}):
             if r["id"] not in seen:
                 out.append({"id": r["id"], "reason": f"Também está em {r['gname']}", "mutual": 0})
@@ -400,7 +400,9 @@ def friend_list(handle):
 KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de amizade", "comentario": "comentou sua publicação",
              "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido",
              "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo", "grupo_dono": "passou para você a responsabilidade pelo grupo",
-             "curso_concluido": "concluiu o seu curso"}
+             "curso_concluido": "concluiu o seu curso",
+             "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
+             "igreja_cargo": "registrou o seu cargo na igreja"}
 
 
 @bp.get("/comunidade/avisos")
@@ -410,7 +412,7 @@ def notifications_page():
     db = get_db()
     me = current_user()
     rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name FROM notifications n
-                         LEFT JOIN groups gr ON n.kind LIKE 'grupo%' AND gr.id=n.ref
+                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

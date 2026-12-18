@@ -112,6 +112,8 @@ def init_social(db):
     group_setup.init(db)
     import courses
     courses.init(db)
+    import churches
+    churches.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -748,7 +750,7 @@ def profile(handle):
     counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
                            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
-    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0
+    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
                            AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
                            ORDER BY g.name LIMIT 12""", (person["user_id"], user["id"] if user else 0)).fetchall()
     relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
@@ -774,7 +776,8 @@ def profile(handle):
     elif tab == "fotos":
         shown, _ = _posts(db, user, "p.user_id=? AND p.as_page=0 AND EXISTS (SELECT 1 FROM post_media pm WHERE pm.post_id=p.id)", (person["user_id"],), limit=60)
         photos = [dict(f, post_id=p["id"]) for p in shown for f in p["photos"]]
-    return render_template("social_profile.html", person=person, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
+    church_list = churches.churches_of(db, person["user_id"], user)
+    return render_template("social_profile.html", person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
                            social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
                            open_profile=open_profile, journey=journey_box)
@@ -841,7 +844,8 @@ def edit_profile():
             return redirect(url_for("social.profile", handle=handle), code=303)
     return render_template("social_profile_edit.html", me=mine, section="perfil", prefs=friends.prefs(db, user["id"]),
                            who_options=friends.WHO_CAN_REQUEST, list_options=friends.LIST_VISIBILITY,
-                           mail=social_mail.prefs(db, user["id"]), mail_modes=social_mail.MODES, mail_topics=social_mail.TOPICS)
+                           mail=social_mail.prefs(db, user["id"]), mail_modes=social_mail.MODES, mail_topics=social_mail.TOPICS,
+                           church_hint=churches.suggestions_for_text(db, user["id"]), my_churches=churches.churches_of(db, user["id"], user))
 
 
 # ───────── comunidades e páginas
@@ -1082,7 +1086,8 @@ def group(slug):
                            cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
                            invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS,
-                           welcome_new=bool(member and member["created"] > _now() - 7 * 86400))
+                           welcome_new=bool(member and member["created"] > _now() - 7 * 86400),
+                           church=churches.page_context(db, g, user, code))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -1233,3 +1238,4 @@ def init_app(app):
 
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
+import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)

@@ -29,7 +29,7 @@
   {% else %}
   <section class="pe-sec" data-step="Categoria" aria-labelledby="gf-cat">
     <h2 id="gf-cat">Que tipo de página é?</h2>
-    <p class="pe-hint">Páginas são para quem fala em público: ministério, obra social, banda, pregador, editora. Para a sua igreja, em breve haverá um caminho próprio, com membros e agenda de cultos.</p>
+    <p class="pe-hint">Páginas são para quem fala em público: ministério, obra social, banda, pregador, editora. É uma igreja? <a href="{{ url_for('social.new_church') }}">Cadastre pela página de igrejas</a>, que tem membros, agenda de cultos e convite por QR code.</p>
     <div class="gf-cards">{% for k, label in categories.items() %}<label class="gf-card"><input type="radio" name="category" value="{{ k }}" {{ 'checked' if d.category == k or (not d.category and loop.first) }}><b>{{ label }}</b></label>{% endfor %}</div>
   </section>
   {% endif %}

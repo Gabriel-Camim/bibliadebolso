@@ -75,6 +75,17 @@ def seed_social(db):
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))
         db.execute("INSERT INTO notifications(user_id,kind,actor_id,created) VALUES(1,'pedido',4,?)", (now,))
+        # A Igreja Esperança é uma igreja: endereço, cultos e membros (Ana pastora, Beto membro, Clara aguardando).
+        db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
+                      join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',
+                      'Rua do Príncipe, 500',-26.3044,-48.8456,'aprovacao','membros',2,?)""", (now,))
+        for day, hour, kind, label in ((6, "09:00", "escola", "Escola bíblica"), (6, "18:00", "culto", "Culto da família"), (2, "20:00", "oracao", ""), (4, "20:00", "jovens", "")):
+            db.execute("INSERT INTO church_services(group_id,weekday,time,kind,label) VALUES(2,?,?,?,?)", (day, hour, kind, label))
+        for uid, status, role, title in ((2, "ativo", "pastor", "Pastora"), (3, "ativo", "membro", ""), (4, "pendente", "membro", "")):
+            db.execute("""INSERT OR IGNORE INTO church_members(group_id,user_id,status,role,role_title,is_primary,visibility,consent_version,consent_at,requested_at,approved_at)
+                          VALUES(2,?,?,?,?,1,'igreja',1,?,?,?)""", (uid, status, role, title, now, now, now if status == "ativo" else None))
+        db.execute("INSERT OR IGNORE INTO church_links(church_id,group_id,created) VALUES(2,1,?)", (now,))
+        db.execute("UPDATE groups SET invite_code='convite-esperanca' WHERE id=2 AND invite_code IS NULL")
     _seed_marco(db)
 
 

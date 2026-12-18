@@ -1,0 +1,57 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from 'icons.html' import icon %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block title %}Cultos e endereço · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<form method="post" class="pe ch-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p><h1>Cultos, endereço e células</h1></div>
+    <a href="{{ url_for('social.edit_group', slug=grp.slug) }}">Nome, imagens e contato</a></header>
+  <section class="pe-sec"><h2>Cultos e reuniões</h2>
+    <div data-svc-list>{% for s in svcs %}<div class="ch-svc" data-svc>
+      <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}" {{ 'selected' if s.weekday == loop.index0 }}>{{ w }}</option>{% endfor %}</select></label>
+      <label>Horário<input type="time" name="svc_time" value="{{ s.time }}"></label>
+      <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}" {{ 'selected' if s.kind == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Nome<input name="svc_label" maxlength="60" value="{{ s.label }}"></label>
+      <button type="button" class="sp-linkbtn" data-svc-del>Tirar</button></div>{% endfor %}</div>
+    <template data-svc-template><div class="ch-svc" data-svc>
+      <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}">{{ w }}</option>{% endfor %}</select></label>
+      <label>Horário<input type="time" name="svc_time"></label>
+      <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label>
+      <label>Nome<input name="svc_label" maxlength="60"></label>
+      <button type="button" class="sp-linkbtn" data-svc-del>Tirar</button></div></template>
+    <button type="button" class="button secondary small" data-svc-add>Acrescentar horário</button>
+  </section>
+  <section class="pe-sec"><h2>Endereço</h2>
+    <div class="pe-grid">
+      <label>Denominação<input name="denomination" value="{{ c.denomination }}" maxlength="60" list="ch-dens"><datalist id="ch-dens">{% for x in denominations %}<option value="{{ x }}">{% endfor %}</datalist></label>
+      <label>Bairro ou congregação<input name="district" value="{{ c.district }}" maxlength="60"></label>
+      <label class="pe-wide">Endereço<input name="address" value="{{ c.address }}" maxlength="160"></label>
+      <label class="pe-wide">Acessibilidade<input name="accessibility" value="{{ c.accessibility }}" maxlength="160"></label>
+    </div>
+    <p class="pe-hint">{{ c.city }} ({{ c.uf }}). Para mudar a cidade, fale com o suporte: ela identifica a igreja.</p>
+    <div class="ev-pick">
+      <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button></div>
+      <p class="ev-note" data-ev-note role="status"></p>
+      <div class="ev-map ev-map-pick" data-events-map data-mode="pick" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-geocode="{{ url_for('events.geocode') }}" data-lat="{{ c.lat if c.lat is not none else '' }}" data-lng="{{ c.lng if c.lng is not none else '' }}" role="region" aria-label="Mapa"></div>
+      <input type="hidden" name="lat" value="{{ c.lat if c.lat is not none else '' }}" data-ev-lat><input type="hidden" name="lng" value="{{ c.lng if c.lng is not none else '' }}" data-ev-lng>
+    </div>
+  </section>
+  <section class="pe-sec"><h2>Membros</h2>
+    <fieldset class="pe-radios"><legend>Pedidos para ser membro</legend>{% for k, label in policies.items() %}<label class="check"><input type="radio" name="join_policy" value="{{ k }}" {{ 'checked' if c.join_policy == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
+    <fieldset class="pe-radios"><legend>Lista de membros</legend>{% for k, label in lists.items() %}<label class="check"><input type="radio" name="members_list" value="{{ k }}" {{ 'checked' if c.members_list == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
+  </section>
+  <section class="pe-sec"><h2>Células e ministérios</h2>
+    {% if mine %}<p class="pe-hint">Comunidades em que você está na equipe. As marcadas aparecem na página da igreja (as secretas nunca aparecem).</p>
+    <fieldset class="gf-rules"><legend class="visually-hidden">Ligar comunidades</legend>{% for x in mine %}<label class="check"><input type="checkbox" name="ligar" value="{{ x.id }}" {{ 'checked' if x.id in linked }}><span>{{ x.name }}</span></label>{% endfor %}</fieldset>
+    {% else %}<p class="pe-hint">Crie a célula ou o ministério como comunidade e volte aqui para ligar à igreja. <a href="{{ url_for('social.new_group', tipo='comunidade', modelo='celula') }}">Criar célula</a></p>{% endif %}
+  </section>
+  <div class="pe-save"><button class="button primary">Salvar</button><a class="button secondary" href="{{ url_for('social.group', slug=grp.slug) }}">Cancelar</a></div>
+</form>
+{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>
+<script>(() => { const f = document.querySelector('.ch-form'), list = f.querySelector('[data-svc-list]'), tpl = f.querySelector('[data-svc-template]'), add = f.querySelector('[data-svc-add]');
+  const sync = () => { add.hidden = list.children.length >= {{ max_services }}; };
+  add.addEventListener('click', () => { list.append(tpl.content.cloneNode(true)); sync(); });
+  list.addEventListener('click', e => { if (e.target.matches('[data-svc-del]')) { e.target.closest('[data-svc]').remove(); sync(); } }); sync(); })();</script>{% endblock %}
