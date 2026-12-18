@@ -6,7 +6,7 @@
   <div class="sp-col">
     <header class="dm-head"><h1>Mensagens</h1>
       <p class="sp-meta">Conversas só entre amigos. Só vocês dois leem o que foi escrito.</p></header>
-    {% if sending %}<p class="dm-note">Escolha para quem enviar{{ ' a publicação' if sending.post else ' o versículo' }}.</p>{% endif %}
+    {% if sending %}<p class="dm-note">Escolha para quem enviar {{ 'a publicação' if sending.post else ('a página do caderno' if sending.caderno else 'o versículo') }}.</p>{% endif %}
     {% if chats %}
     <ul class="dm-list">{% for c in chats %}<li>
       <a class="dm-row{{ ' is-new' if c.unread }}" href="{{ url_for('social.conversation', handle=c.person.handle, **sending) }}">

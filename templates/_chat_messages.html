@@ -4,6 +4,8 @@
     {% else %}
       {% set a = m.attachment %}
       {% if a and a.kind == 'versiculo' %}<a class="dm-card dm-verse" href="{{ a.url }}"><small>{{ a.reference }}</small><span>{{ a.text }}</span></a>
+      {% elif a and a.kind == 'caderno' and a.missing %}<span class="dm-card dm-missing">O link desta página do caderno foi desligado.</span>
+      {% elif a and a.kind == 'caderno' %}<a class="dm-card dm-page" href="{{ a.url }}"><small>Página do caderno de {{ a.owner }}</small><strong>{{ a.title }}</strong>{% if a.lead %}<span>{{ a.lead }}</span>{% endif %}</a>
       {% elif a and a.kind == 'post' and a.missing %}<span class="dm-card dm-missing">Esta publicação não está mais disponível para você.</span>
       {% elif a and a.kind == 'post' %}<a class="dm-card" href="{{ a.url }}">{% if a.photo %}<img src="{{ url_for('social.media', media_id=a.photo) }}" alt="" loading="lazy">{% endif %}<small>{{ 'Pedido de oração de ' if a.prayer else 'Publicação de ' }}{{ a.author }}</small><span>{{ a.body }}</span></a>{% endif %}
       {% if m.body %}<p>{{ m.body }}</p>{% endif %}

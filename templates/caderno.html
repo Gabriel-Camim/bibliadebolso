@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Meu caderno · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='caderno.css') }}">{% endblock %}
+{% block content %}
+<div class="nb">
+  <header class="nb-head">
+    <span class="nb-eyebrow">{{ icon('feather', 15) }} Caderno</span>
+    <h1>Meu caderno</h1>
+    <p>Junte numa página as marcações que você faz na Bíblia, as respostas das trilhas, passagens e o que mais quiser escrever. Só você vê, até decidir compartilhar.</p>
+  </header>
+
+  <section class="nb-section" aria-labelledby="nb-pages-h">
+    <div class="nb-section-head"><h2 id="nb-pages-h">Páginas</h2></div>
+    <ul class="nb-grid">
+      <li><details class="nb-new"{% if not pages %} open{% endif %}><summary><span class="nb-plus" aria-hidden="true">+</span>Nova página</summary>
+        <form method="post" action="{{ url_for('caderno.new_page') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label>Nome da página<input name="title" maxlength="90" required placeholder="Ex.: Estudo de Romanos"></label>
+          <label>Sobre o quê <small>(opcional)</small><input name="about" maxlength="200" placeholder="Ex.: Anotações do grupo de quarta"></label>
+          <button class="button primary">Criar página</button>
+        </form></details></li>
+      {% for p in pages %}<li><a class="nb-card" href="{{ url_for('caderno.page', page_id=p.id) }}">
+        <strong>{{ p.title }}</strong>{% if p.about %}<span>{{ p.about }}</span>{% endif %}
+        <small>{{ p.blocks }} {{ 'item' if p.blocks == 1 else 'itens' }} · {{ p.updated|ago }}{% if p.share_token %} · {{ icon('link', 12) }} com link{% endif %}</small></a></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="nb-section" aria-labelledby="nb-trails-h">
+    <div class="nb-section-head"><h2 id="nb-trails-h">Trilhas</h2><a href="{{ url_for('reading_plans.index') }}">Ver trilhas</a></div>
+    {% if trails %}<ul class="nb-grid">{% for t in trails %}<li><a class="nb-card nb-trail" href="{{ url_for('caderno.trail', slug=t.plan.slug) }}" style="--nb-a: {{ t.plan.colors[0] }}">
+      <strong>{{ t.plan.title }}</strong><small>{{ t.count }} resposta{{ 's' if t.count > 1 }} de {{ t.plan.readings|length }} dias</small></a></li>{% endfor %}</ul>
+    {% else %}<p class="nb-empty">As respostas que você guarda no caderno de cada trilha aparecem aqui, uma página por trilha.</p>{% endif %}
+  </section>
+
+  <section class="nb-section" aria-labelledby="nb-marks-h">
+    <div class="nb-section-head"><h2 id="nb-marks-h">Marcações da Bíblia</h2>{% if total_marks %}<a href="{{ url_for('caderno.marks') }}">Todas ({{ total_marks }})</a>{% endif %}</div>
+    {% if marks %}<ul class="nb-marks">{% for m in marks %}<li class="nb-mark" data-tone="{{ m.color }}"><a href="{{ url_for('caderno.marks', _anchor='m' ~ m.id) }}"><small>{{ m.ref }}</small>{% if m.title %}<strong>{{ m.title }}</strong>{% endif %}{% if m.body %}<span>{{ m.body }}</span>{% endif %}</a></li>{% endfor %}</ul>
+    {% else %}<p class="nb-empty">Marque um versículo ou um trecho na <a href="{{ url_for('bible.index') }}">Bíblia</a> e escreva o que quer lembrar. Depois é só pôr a marcação numa página.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

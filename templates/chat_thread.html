@@ -26,7 +26,7 @@
   <form class="dm-compose" method="post" action="{{ url_for('social.send', handle=other.handle) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     {% if preview and preview.ok %}<div class="dm-attach"><input type="hidden" name="{{ preview.kind }}" value="{{ preview.id }}">
-      <span><small>{{ 'Enviando a publicação' if preview.kind == 'post' else 'Enviando o versículo' }}</small>{{ preview.text }}</span>
+      <span><small>{{ {'post': 'Enviando a publicação', 'versiculo': 'Enviando o versículo', 'caderno': 'Enviando a página do caderno (o link de leitura dela será ligado)'}[preview.kind] }}</small>{{ preview.text }}</span>
       <a href="{{ url_for('social.conversation', handle=other.handle) }}" aria-label="Tirar anexo">×</a></div>{% endif %}
     <label class="visually-hidden" for="dm-body">Mensagem para {{ other.name }}</label>
     <textarea id="dm-body" name="body" rows="1" maxlength="2000" placeholder="{{ 'Escreva algo junto (opcional)' if preview and preview.ok else 'Escreva uma mensagem' }}" {% if not (preview and preview.ok) %}required{% endif %}></textarea>

@@ -26,6 +26,8 @@
     </fieldset>
     <label>Título <span class="note-optional">opcional</span><input name="title" maxlength="100" placeholder="Dê um nome a esta passagem"></label>
     <label>Anotação <span class="note-optional">opcional</span><textarea name="body" rows="3" maxlength="3000" placeholder="O que você quer lembrar ao reler?"></textarea></label>
+    <label class="note-notebook" data-note-notebook hidden>Pôr também numa página do caderno <span class="note-optional">opcional</span>
+      <select name="notebook_page" data-pages-url="{{ url_for('caderno.pages_json') }}"><option value="">Não pôr agora</option></select></label>
     <p class="note-personal">A marcação fica no seu perfil. Você pode editá-la ou apagá-la.</p>
     <p class="note-error" data-note-error role="alert" hidden></p>
     <footer class="note-editor-actions">

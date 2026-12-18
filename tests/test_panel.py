@@ -20,6 +20,8 @@ def png(size=(600, 300), color=(30, 90, 60)):
 
 class PanelTest(TestCase):
     def setUp(self):
+        import community
+        community._flag[0] = 0.0          # a leitura "comunidade ligada" fica 20 s em memória; outro teste pode tê-la deixado ligada
         directory = Path(self.enterContext(TemporaryDirectory()))
         self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=directory / "t.sqlite3", APP_DATA_DIR=str(directory),
                                    OWNER_GOOGLE_SUB="dono"))

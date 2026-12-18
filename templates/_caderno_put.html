@@ -1,0 +1,15 @@
+{# "Pôr numa página": escolhe uma página existente ou cria uma nova com este item. Variáveis: pages, fields (dict), label #}
+<details class="nb-put"><summary>{{ icon('feather', 14) }} Pôr numa página</summary>
+  <div class="nb-put-body">
+    {% if pages %}<form method="post" action="{{ url_for('caderno.add', page_id=pages[0].id) }}" data-nb-put>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
+      {% for k, v in fields.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+      <label>Página<select data-nb-page>{% for p in pages %}<option value="{{ url_for('caderno.add', page_id=p.id) }}">{{ p.title }}</option>{% endfor %}</select></label>
+      <button class="button secondary">Pôr</button></form>{% endif %}
+    <form method="post" action="{{ url_for('caderno.new_page') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% for k, v in fields.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+      <label>{{ 'Ou numa página nova' if pages else 'Numa página nova' }}<input name="title" maxlength="90" required placeholder="Nome da página"></label>
+      <button class="button secondary">Criar e pôr</button></form>
+  </div>
+</details>

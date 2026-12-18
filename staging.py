@@ -95,6 +95,19 @@ def seed_social(db):
                                              (2, "Se puder, ore pela mãe do Beto também.", "post", 2, 600)):
             db.execute("INSERT INTO dm_messages(thread_id,sender_id,body,kind,ref,created) VALUES(1,?,?,?,?,?)", (sender, body, kind, ref, now - ago))
         db.execute("INSERT INTO dm_state(thread_id,user_id,last_read) VALUES(1,1,2),(1,2,4)")
+        # Caderno do dono: duas marcações na Bíblia e uma página com texto, marcação e passagem.
+        for book, ch, v, color, title, body in (("JHN", 3, 16, "gold", "O centro de tudo", "Deus amou primeiro, antes de qualquer resposta minha."),
+                                                ("PSA", 23, 1, "sage", "", "Ler em dias difíceis.")):
+            db.execute("""INSERT INTO bible_notes(user_id,book,chapter,start_verse,end_verse,color,title,body,created_at,updated_at)
+                          VALUES(1,?,?,?,?,?,?,?,?,?)""", (book, ch, v, v, color, title, body, now - 7200, now - 7200))
+        db.execute("INSERT INTO notebook_pages(user_id,title,about,created,updated) VALUES(1,'Estudo de João 3','Para o grupo de quarta',?,?)", (now - 5000, now - 900))
+        for pos, kind, body, note, ref in ((1, "texto", "Nicodemos vem de noite. Jesus não começa pela regra, começa pelo nascer de novo.", None, None),
+                                           (2, "marcacao", "João 3:16", 1, None),
+                                           (3, "passagem", "", None, ("JHN", 3, 17, 18)),
+                                           (4, "texto", "Pergunta para o grupo: o que muda quando o amor vem antes da resposta?", None, None)):
+            book, ch, sv, ev = ref or (None, None, None, None)
+            db.execute("""INSERT INTO notebook_blocks(page_id,pos,kind,body,note_id,book,chapter,start_verse,end_verse,created,updated)
+                          VALUES(1,?,?,?,?,?,?,?,?,?,?)""", (pos, kind, body, note, book, ch, sv, ev, now, now))
         # A Igreja Esperança é uma igreja: endereço, cultos e membros (Ana pastora, Beto membro, Clara aguardando).
         db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
                       join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',

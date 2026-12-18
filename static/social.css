@@ -722,3 +722,11 @@
 .dm-error { grid-column: 1 / -1; margin: 0; padding: .4rem .6rem; border-radius: .6rem; background: #b3261e1a; color: #b3261e; font-size: .88rem; font-weight: 600; }
 .dm-closed { margin: 0; padding: .9rem 1rem; border-radius: .9rem; background: var(--surface-2); color: var(--muted); text-align: center; }
 @media (min-width: 1024px) { .dm-compose { bottom: 1rem; } }
+.sp-page { position: relative; display: grid; gap: .3rem; margin: .5rem 0; padding: .9rem 1rem .9rem 1.3rem; border: 1px solid var(--line); border-radius: .4rem .9rem .9rem .4rem; background: var(--surface-2); color: var(--ink); text-decoration: none; }
+.sp-page::before { content: ""; position: absolute; inset: .55rem auto .55rem .5rem; width: 2px; border-radius: 2px; background: var(--gold); }
+.sp-page:hover { border-color: var(--gold); }
+.sp-page small { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); font-size: .8rem; }
+.sp-page small:first-child { color: var(--gold-ink); font-weight: 700; }
+.sp-page b { font: 400 1.3rem/1.2 var(--serif); }
+.sp-page span { color: var(--ink-2); font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dm-page strong { font: 400 1.15rem/1.2 var(--serif); }

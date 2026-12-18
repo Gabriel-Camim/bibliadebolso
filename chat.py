@@ -23,7 +23,7 @@ bp = social.bp
 BODY_MAX = 2000
 PER_DAY = 400
 PAGE = 50
-KINDS = ("texto", "post", "versiculo")
+KINDS = ("texto", "post", "versiculo", "caderno")
 
 
 def init(db):
@@ -115,6 +115,8 @@ def _preview(m, user):
         return mine + "mensagem apagada"
     if m["kind"] == "post":
         return mine + "enviou uma publicação" + (f": {m['body'][:60]}" if m["body"] else "")
+    if m["kind"] == "caderno":
+        return mine + "enviou uma página do caderno" + (f": {m['body'][:60]}" if m["body"] else "")
     if m["kind"] == "versiculo":
         return mine + "enviou um versículo" + (f": {m['body'][:60]}" if m["body"] else "")
     return mine + m["body"][:90]
@@ -140,6 +142,10 @@ def _attachment(db, m, user):
     if m["kind"] == "versiculo" and m["ref"]:
         v = corpus.verse_by_id(m["ref"])
         return {"kind": "versiculo", "text": v["text"], "reference": v["reference"], "url": url_for("bible.locate", verse_id=v["id"])} if v else None
+    if m["kind"] == "caderno" and m["ref"]:
+        import notebook
+        card = notebook.page_card(db, m["ref"])
+        return {"kind": "caderno", **card} if card else {"kind": "caderno", "missing": True}
     if m["kind"] == "post" and m["ref"]:
         posts, _ = social._posts(db, user, "p.id=?", (m["ref"],))
         if not posts:
@@ -180,7 +186,7 @@ def messages():
 
 def _sending():
     """Algo para enviar escolhido antes de abrir a conversa (?post=ID ou ?versiculo=ID), repassado ao link de cada amigo."""
-    for key in ("post", "versiculo"):
+    for key in ("post", "versiculo", "caderno"):
         value = request.args.get(key, type=int)
         if value:
             return {key: value}
@@ -208,6 +214,9 @@ def conversation(handle):
     if pending.get("post"):
         posts, _ = social._posts(db, user, "p.id=?", (pending["post"],))
         preview = {"kind": "post", "id": pending["post"], "text": posts[0]["body"][:200] if posts else "", "ok": bool(posts)}
+    elif pending.get("caderno"):
+        page = db.execute("SELECT id, title FROM notebook_pages WHERE id=? AND user_id=?", (pending["caderno"], user["id"])).fetchone()
+        preview = {"kind": "caderno", "id": page["id"], "text": page["title"], "ok": True} if page else None
     elif pending.get("versiculo"):
         v = corpus.verse_by_id(pending["versiculo"])
         preview = {"kind": "versiculo", "id": v["id"], "text": f"{v['reference']} · {v['text'][:160]}", "ok": True} if v else None
@@ -239,6 +248,13 @@ def send(handle):
         kind, ref = "post", request.form.get("post", type=int)
         if not social._posts(db, user, "p.id=?", (ref,))[0]:
             return refuse("Essa publicação não está disponível.")
+    elif request.form.get("caderno", type=int):
+        kind, ref = "caderno", request.form.get("caderno", type=int)
+        page = db.execute("SELECT * FROM notebook_pages WHERE id=? AND user_id=?", (ref, user["id"])).fetchone()
+        if page is None:
+            return refuse("Essa página do caderno não foi encontrada.")
+        import notebook
+        notebook.share_on(db, page)              # quem recebe abre a página pelo link de leitura
     elif request.form.get("versiculo", type=int):
         kind, ref = "versiculo", request.form.get("versiculo", type=int)
         if corpus.verse_by_id(ref) is None:

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Marcações · Caderno{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='caderno.css') }}">{% endblock %}
+{% block content %}
+<div class="nb nb-sheet-wrap">
+  <nav class="nb-crumbs"><a href="{{ url_for('caderno.index') }}">‹ Meu caderno</a></nav>
+  <article class="nb-sheet">
+    <header class="nb-sheet-head"><span class="nb-eyebrow">Caderno</span><h1>Marcações da Bíblia</h1>
+      <p>Tudo o que você marcou no leitor, da mais recente para a mais antiga. Para mudar a cor ou o texto, abra a passagem.</p></header>
+    <ol class="nb-blocks">
+      {% for m in items %}<li class="nb-block" id="m{{ m.id }}">
+        <figure class="nb-mark-block" data-tone="{{ m.color }}">
+          <figcaption><a href="{{ m.url }}">{{ m.ref }}</a> · {{ m.updated_at|ago }}</figcaption>
+          {% if m.excerpt %}<blockquote>{{ m.excerpt }}</blockquote>{% endif %}
+          {% if m.title %}<strong>{{ m.title }}</strong>{% endif %}
+          {% if m.body %}<p>{{ m.body }}</p>{% endif %}
+        </figure>
+        {% with fields={'kind': 'marcacao', 'note_id': m.id} %}{% include '_caderno_put.html' %}{% endwith %}
+      </li>{% else %}<li class="nb-blank">Nenhuma marcação ainda. Abra a <a href="{{ url_for('bible.index') }}">Bíblia</a>, toque num versículo e escolha "Marcar".</li>{% endfor %}
+    </ol>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='caderno.js') }}" defer></script>{% endblock %}

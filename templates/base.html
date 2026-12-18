@@ -122,6 +122,7 @@
               <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('book',17) }}Índice da Bíblia</a>
               <a href="{{ url_for('prayer.room') }}">{{ icon('heart',17) }}Orar</a>
               {% if community_on() %}<a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>{{ icon('pin',17) }}Eventos</a>{% endif %}
+              {% if g.user %}<a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>{% endif %}
               {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>{% endif %}
             </nav>
             <div class="menu-group" role="group" aria-label="Ajustes">

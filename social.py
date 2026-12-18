@@ -120,6 +120,8 @@ def init_social(db):
     prayer_social.init(db)
     import chat
     chat.init(db)
+    import notebook
+    notebook.init_social(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -396,6 +398,7 @@ def _decorate(db, rows):
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
         r["course"] = courses.course_card(db, r["course_id"]) if r.get("course_id") else None
+        r["notebook"] = notebook.page_card(db, r["notebook_page"]) if r.get("notebook_page") else None
     import achievements
     achievements.decorate_posts(db, rows)
     return rows
@@ -1264,3 +1267,4 @@ import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e me
 import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
 import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)
 import chat  # noqa: E402,F401  (mensagens diretas entre amigos 16+)
+import notebook  # noqa: E402,F401  (caderno: publicar uma página no feed)

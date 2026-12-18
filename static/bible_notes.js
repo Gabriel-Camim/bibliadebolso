@@ -383,9 +383,22 @@
     quote.hidden = !draft.excerpt;
     quote.textContent = draft.excerpt || "";
   }
+  let notebookLoaded = false;
+  async function loadNotebook() {
+    const pick = fields.notebook_page;
+    if (!pick || notebookLoaded || readOnly) return;
+    notebookLoaded = true;
+    try {
+      const response = await fetch(pick.dataset.pagesUrl, {headers:{Accept:"application/json"}});
+      const data = await response.json();
+      data.pages.forEach(page => pick.add(new Option(page.title, page.id)));
+      dialog.querySelector("[data-note-notebook]").hidden = !data.pages.length;
+    } catch (error) { notebookLoaded = false; }
+  }
   async function openEditor(entry) {
     if (saving) return;
     form.reset();
+    loadNotebook();
     // Um token por criação permite repetir após falha de rede sem duplicar.
     // Em um teste pelo IP local do computador, alguns celulares disponibilizam
     // getRandomValues mesmo quando randomUUID requer uma conexão HTTPS.
@@ -470,6 +483,14 @@
       notes = notes.filter(note=>note.id !== (remove ? current.id : result.note.id));
       if (!remove) notes.push(result.note);
       loaded = true;
+      const pagePick = fields.notebook_page;
+      if (!remove && pagePick && pagePick.value) {
+        const put = new FormData();
+        put.append("csrf_token", fields.csrf_token.value); put.append("kind", "marcacao"); put.append("note_id", result.note.id);
+        const sent = await fetch(`/caderno/p/${pagePick.value}/blocos`, {method:"POST", body:put, headers:{"X-Requested-With":"fetch"}}).catch(()=>null);
+        if (sent && sent.ok) result.message += ` Posta em "${pagePick.selectedOptions[0].textContent}".`;
+        pagePick.value = "";
+      }
       dialog.close(); paint(); renderTree(); notify(result.message);
       await loadNotes();
     } catch (error) {
