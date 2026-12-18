@@ -116,6 +116,7 @@ def compute_stats(rows, until, extra=None):
         "course_lessons": sum(r[1] == "aula" for r in rows),
         "courses_done": len({r[2] for r in rows if r[1] == "curso_done"}),
         "moments": len({r[0] for r in rows if r[1] == "momento_dia"}),
+        "plans_done": len({r[2] for r in rows if r[1] == "momento_fim"}),
         "walks": sum(r[1] == "caminho" for r in rows),
         "games": sum(r[1] == "memo_game" for r in rows),
         "game_modes": len({r[2] for r in rows if r[1] == "memo_game"}),

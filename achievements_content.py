@@ -84,6 +84,10 @@ _ladder("palavra", "moments",
         ("momento-1", "Um momento com Deus", "Conclua o momento do dia pela primeira vez.", "comum", 1),
         ("momento-30", "Trinta momentos", "Conclua o momento do dia 30 vezes.", "rara", 30),
         ("momento-200", "Hábito de quietude", "Conclua o momento do dia 200 vezes.", "epica", 200))
+_ladder("palavra", "plans_done",
+        ("plano-1", "Plano concluído", "Chegue ao fim de um plano de O que estou passando (pronto ou sob medida).", "rara", 1),
+        ("plano-5", "Cinco planos até o fim", "Conclua 5 planos de O que estou passando.", "epica", 5),
+        ("plano-20", "Companhia em cada fase", "Conclua 20 planos de O que estou passando.", "lendaria", 20))
 _ladder("palavra", "favorites",
         ("favorito-1", "Versículo guardado", "Guarde o primeiro versículo na Biblioteca.", "comum", 1),
         ("favorito-25", "Estante de versículos", "Guarde 25 versículos na Biblioteca.", "rara", 25),

@@ -37,6 +37,11 @@ class CatalogContent(TestCase):
         for slug, *_rest, key, _need in ACHIEVEMENTS:
             self.assertIn(key, stats, slug)
 
+    def test_finished_personal_plans_count_once_each(self):
+        rows = [("2026-03-01", "momento_fim", "7", 30, "Ansiedade"), ("2026-03-02", "momento_fim", "7", 30, "Ansiedade"),
+                ("2026-03-09", "momento_fim", "9", 30, "Luto")]
+        self.assertEqual(achievements.compute_stats(rows, date(2026, 3, 10), {})["plans_done"], 2)
+
     def test_levels_and_mascots_go_far(self):
         self.assertEqual(len(LEVELS), 20)
         self.assertLessEqual({m for _f, _t, m in LEVELS}, set(MASCOTS))
