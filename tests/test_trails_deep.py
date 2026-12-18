@@ -79,8 +79,8 @@ class DeepPagesTest(TestCase):
 
     def test_index_filters_by_family(self):
         html = self.c.get("/trilhas?familia=parabolas").get_data(as_text=True)
-        self.assertIn("Perdidos", html)
-        self.assertNotIn("Quando a cabeça", html)
+        self.assertIn("A ovelha, a moeda e o filho", html)
+        self.assertNotIn("Aquietem-se", html)
         self.assertIn("Estudo profundo", self.c.get("/trilhas").get_data(as_text=True))
 
     def test_course_events_count_for_the_day_and_unlock_achievements(self):

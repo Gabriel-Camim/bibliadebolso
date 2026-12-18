@@ -18,7 +18,7 @@
 <section class="mood-trails" aria-labelledby="mood-trails-title">
   <h2 id="mood-trails-title">Uma trilha para este momento</h2>
   <ul>{% for plan in suggested %}<li><a href="{{ url_for('reading_plans.detail', slug=plan.slug) }}" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
-    <span class="mood-trail-cover">{{ cover_art(plan.cover, 'humor-' ~ plan.slug) }}</span>
+    <span class="mood-trail-cover">{{ cover_art(plan.cover, 'humor-' ~ plan.slug, plan.slug) }}</span>
     <span><strong>{{ plan.title }}</strong><small>{{ plan.readings|length }} dias · {{ plan.minutes }} min · {{ plan.need }}</small></span></a></li>{% endfor %}</ul>
 </section>
 {% endif %}

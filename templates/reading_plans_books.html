@@ -18,7 +18,7 @@
   <ol class="rp-book-lessons">
     {% for plan, day, reading in items %}
     <li><a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=day) }}" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
-      <span class="rp-book-cover">{{ cover_art(plan.cover, 'livro-' ~ plan.slug ~ '-' ~ day) }}</span>
+      <span class="rp-book-cover">{{ cover_art(plan.cover, 'livro-' ~ plan.slug ~ '-' ~ day, plan.slug) }}</span>
       <span><small>{{ reading.reference }}</small><strong>{{ reading.title }}</strong><span>{{ plan.title }}, dia {{ day }}{% if plan.deep %} · Estudo profundo{% endif %}</span></span>
     </a></li>
     {% endfor %}

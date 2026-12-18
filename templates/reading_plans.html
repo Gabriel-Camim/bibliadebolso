@@ -13,7 +13,7 @@
   {% if resume %}
   {% set rdone = completed[resume.slug] %}
   <div class="rp-resume" style="--cloth:{{ resume.colors[0] }};--light-cloth:{{ resume.colors[1] }};--foil:{{ resume.colors[2] }}">
-    <span class="rp-resume-cover" aria-hidden="true">{{ cover_art(resume.cover, 'resume') }}</span>
+    <span class="rp-resume-cover" aria-hidden="true">{{ cover_art(resume.cover, 'resume', resume.slug) }}</span>
     <div class="rp-resume-text"><small>Continue de onde parou</small><strong>{{ resume.title }}</strong>
       <small>Dia {{ resume_day }} de {{ resume.readings|length }} · {{ resume.readings[resume_day-1].title }}</small>
       <ol class="rp-dots" aria-label="{{ counts[resume.slug] }} de {{ resume.readings|length }} dias feitos">{% for item in resume.readings %}<li class="{{ 'on' if item.key in rdone }}{{ ' now' if loop.index == resume_day }}"></li>{% endfor %}</ol></div>
@@ -53,7 +53,7 @@
             <span class="rp-collection">{{ plan.family_name if plan.deep else plan.collection }}</span>
             {% if plan.deep %}<span class="rp-deep-badge">Estudo profundo</span>{% endif %}
             <h2 id="title-{{ plan.slug }}">{{ plan.title }}</h2>
-            <span class="rp-art">{{ cover_art(plan.cover, plan.slug) }}</span>
+            <span class="rp-art">{{ cover_art(plan.cover, plan.slug, plan.slug) }}</span>
           </div>
         </div>
         <div class="rp-caption">
