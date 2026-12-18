@@ -289,3 +289,26 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
   .rp-opening {font-size:1.08rem}
   .rp-takeaway {font-size:1.15rem}
 }
+
+/* Capas em gravura (templates/_covers.html): a cena ocupa a parte de baixo da capa, dentro da moldura. */
+.rp-jacket-content {justify-content:flex-start;gap:.55rem;overflow:hidden}
+.rp-jacket h2 {margin-top:.2rem}
+.rp-art {display:block;margin:auto -.7rem -1.35rem;width:calc(100% + 1.4rem);aspect-ratio:240/128}
+.rp-art .cv, .rp-resume-cover .cv {display:block;width:100%;height:100%}
+.cv .hatch {stroke:var(--foil);stroke-width:.5;opacity:.12}
+.cv .ln {fill:none;stroke:var(--foil);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.cv .dash {stroke-dasharray:3 4}
+.cv .glow, .cv .loaf {fill:var(--foil)}
+.cv .loaf {opacity:.8}
+.cv .halo-in {stop-color:var(--foil);stop-opacity:.35}
+.cv .halo-out {stop-color:var(--foil);stop-opacity:0}
+.cv .far {fill:color-mix(in srgb,var(--light-cloth) 78%,var(--foil) 12%)}
+.cv .mid {fill:color-mix(in srgb,var(--cloth) 72%,var(--light-cloth))}
+.cv .near {fill:color-mix(in srgb,var(--cloth) 78%,#000)}
+.cv .water {fill:color-mix(in srgb,var(--cloth) 85%,var(--foil) 10%)}
+.cv .road, .cv .sail, .cv .cloud {fill:color-mix(in srgb,var(--foil) 30%,var(--light-cloth))}
+.cv .sheep, .cv .snow {fill:color-mix(in srgb,var(--foil) 80%,var(--light-cloth))}
+.rp-resume-cover {overflow:hidden;padding:0}
+@media(max-width:42rem){
+  .rp-art {margin:auto -.45rem -.8rem;width:calc(100% + .9rem)}
+}

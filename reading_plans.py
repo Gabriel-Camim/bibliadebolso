@@ -13,7 +13,7 @@ import corpus
 from accounts import login_required
 from core import get_db, write_one
 import trails_deep
-from trails_content import CATEGORIES, CLOSING, FAMILIES, NEXT, TRAILS
+from trails_content import CATEGORIES, CLOSING, COVERS, FAMILIES, NEXT, TRAILS
 
 
 bp = Blueprint("reading_plans", __name__, url_prefix="/trilhas")
@@ -65,6 +65,10 @@ class Plan:
     @property
     def collection(self):
         return CATEGORY_NAMES[self.category]
+
+    @property
+    def cover(self):
+        return (self.deep or {}).get("cover") or COVERS.get(self.slug, "colinas")
 
     @property
     def family_name(self):

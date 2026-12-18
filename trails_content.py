@@ -351,3 +351,11 @@ FAMILIES = (
     ("imagens", "Imagens e metáforas", "Água, pão, luz, caminho: imagens que atravessam a Bíblia."),
     ("necessidades", "Necessidades", "Para o que você está vivendo agora."),
 )
+
+# Cena da gravura na capa de cada trilha (templates/_covers.html). Trilhas profundas escolhem no JSON ("cover").
+COVERS = {
+    "paz-para-a-mente": "lago", "quando-a-dor-chega": "aurora", "aprender-a-perdoar": "encontro",
+    "amar-de-verdade": "casa", "coragem-para-seguir": "subida", "proposito-e-chamado": "campo",
+    "jesus-em-marcos": "barco", "a-mesa-com-jesus": "mesa", "aprender-a-orar": "lamparina",
+    "quando-faltam-palavras": "lira", "sabedoria-no-cotidiano": "arvore", "perdidos-e-achados": "ovelha",
+}
