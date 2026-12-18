@@ -1,7 +1,0 @@
-{# Convite do Caminho de Belém (só em dezembro; some quando as 25 janelas estão acesas). #}
-{% set nat = natal_invite() %}
-{% if nat %}<a class="natal-invite" href="{{ nat.url }}">
-  <span class="natal-invite-day" aria-hidden="true">{{ nat.day }}</span>
-  <span><strong>{% if nat.after %}Caminho de Belém: ainda dá para acender o que faltou{% elif nat.pending %}A janela de hoje está esperando{% else %}Janela de hoje acesa{% endif %}</strong>
-    <small>Caminho de Belém · {% if nat.lit %}{{ nat.lit }} de {{ nat.total }} janelas acesas{% else %}25 janelas até o Natal, uma promessa por dia{% endif %}</small></span>
-  <span class="natal-invite-go" aria-hidden="true">{{ 'Abrir' if nat.pending or nat.after else 'Ver' }}</span></a>{% endif %}

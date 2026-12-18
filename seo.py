@@ -8,7 +8,7 @@ bp = Blueprint("seo", __name__)
 # /biblia não entra: ele só redireciona para Gênesis 1, e o mapa deve listar endereços finais.
 PUBLIC_PAGES = ("reader", "journey.hoje", "journey.practice", "reading_plans.index", "shop.home",
                 "donations.about", "donations.donate", "bible_search.index", "prayer.room", "journey.moods",
-                "helpme.home", "shop.wholesale", "shop.policy", "natal.page")
+                "helpme.home", "shop.wholesale", "shop.policy")
 INFORMATION_PAGES = ("/sobre", "/privacidade", "/termos")
 
 
@@ -46,7 +46,6 @@ def sitemap():
         paths.extend(url_for("reading_plans.detail", slug=slug, day=day) for day in range(1, len(plan.readings) + 1))
     for book in _by_book():
         paths.append(url_for("reading_plans.book_page", book=book))
-    paths.extend(url_for("natal.door", day=day) for day in range(1, 26))
     from journey_content import MOODS
     for mood in MOODS:
         paths.append(url_for("journey.mood", slug=mood[0]))

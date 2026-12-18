@@ -494,12 +494,3 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .retro-invite:hover .retro-invite-go {background:#fff8e4}
 .retro-invite:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:30rem) {.retro-invite {gap:.7rem;padding:.8rem .9rem}.retro-invite-year {font-size:1.5rem}}
-
-/* Convite do Caminho de Belém (Hoje e página inicial, em dezembro). Noite própria, igual à cena da página. */
-.natal-invite {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin:1rem 0 .8rem;padding:.85rem 1.1rem;border-radius:1rem;text-decoration:none;color:#fbf3dc;background:radial-gradient(60% 140% at 8% 0,rgba(246,212,136,.22),transparent 70%),linear-gradient(120deg,#0b1230,#27224a 70%,#43294a);box-shadow:var(--shadow-1)}
-.natal-invite-day {display:grid;place-items:center;width:2.6rem;height:3.1rem;border-radius:99px 99px .5rem .5rem;background:radial-gradient(90% 70% at 50% 62%,#fff3c9 0,#f6c768 50%,#c9862f 100%);color:#3a2408;font:500 1.35rem/1 var(--serif);box-shadow:0 0 22px -4px rgba(246,200,104,.8)}
-.natal-invite strong {display:block;font:500 1.1rem/1.2 var(--serif);color:#fbf3dc}
-.natal-invite small {display:block;margin-top:.15rem;color:#c3c8e2;font-size:.85rem;line-height:1.35}
-.natal-invite-go {padding:.45rem .95rem;border-radius:99px;background:#f6d488;color:#1b1433;font-weight:650;font-size:.9rem}
-.natal-invite:hover .natal-invite-go {background:#ffe3a3}
-.natal-invite:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
