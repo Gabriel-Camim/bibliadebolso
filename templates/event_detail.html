@@ -56,7 +56,7 @@
           </form>
           {% else %}<p><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para confirmar presença</a></p>{% endif %}
         {% endif %}
-        <button type="button" class="button secondary" data-ev-share data-title="{{ e.title }}" data-url="{{ url_for('events.detail', event_id=e.id, _external=True) }}">{{ icon('share',16) }} Compartilhar</button>
+        <button type="button" class="button secondary" data-share-sheet data-kind="Evento" data-title="{{ e.title }}" data-text="{{ quando(e.starts_at) }} · {{ e.place }}" data-url="{{ url_for('events.detail', event_id=e.id) }}">{{ icon('share',16) }} Compartilhar</button>
       </section>
       <section class="ev-card" aria-label="Fotos do evento">
         <h2>Fotos</h2>

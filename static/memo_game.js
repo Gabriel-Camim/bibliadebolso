@@ -17,7 +17,7 @@
   const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
   const el = (tag, attrs = {}, ...kids) => {
     const node = Object.assign(document.createElement(tag), attrs);
-    for (const kid of kids) node.append(kid);
+    for (const kid of kids) if (kid != null) node.append(kid);
     return node;
   };
   const bestKey = "biblia.jogo.melhor";
@@ -56,6 +56,7 @@
   function show(...nodes) { menu.hidden = true; stage.hidden = false; stage.replaceChildren(...nodes); stage.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" }); }
   function backToMenu() { stage.hidden = true; stage.replaceChildren(); menu.hidden = false; menu.querySelector("button")?.focus(); }
 
+  const NAMES = { relampago: "Relâmpago", monte: "Monte o versículo", revele: "Revele em partes" };
   async function finish(mode, score, label) {
     const best = saveBest(mode, score);
     let note = "";
@@ -71,7 +72,10 @@
       el("p", { className: "muted", textContent: `Seu melhor neste aparelho: ${best}. ${note}` }),
       el("div", { className: "btn-row" },
         el("button", { className: "button", type: "button", textContent: "Jogar de novo", onclick: () => start(mode) }),
-        el("button", { className: "button secondary", type: "button", textContent: "Outros jogos", onclick: backToMenu })));
+        el("button", { className: "button secondary", type: "button", textContent: "Outros jogos", onclick: backToMenu }),
+        window.shareSheet ? el("button", { className: "button secondary", type: "button", textContent: "Compartilhar", onclick: () => window.shareSheet({
+          kind: "Jogo de memorização", url: "/memorizar/jogo", title: `${NAMES[mode] || "Jogo"}: ${label === "Tempo!" ? score + " acertos em 60 segundos" : label}`,
+          message: `${NAMES[mode] || "Jogo"} · bibliadebolso.com\n${label === "Tempo!" ? score + " acertos em 60 segundos" : label}` }) }) : null));
   }
 
   /* ── Relâmpago ── */

@@ -150,6 +150,10 @@ def init_study(db):
               AND month<NEW.month AND chat_id IS NULL;
         END;
     """)
+    # Link de leitura de uma conversa, ligado só quando a pessoa escolhe compartilhar (e desligável).
+    if "share_token" not in {r[1] for r in db.execute("PRAGMA table_info(study_chats)")}:
+        db.execute("ALTER TABLE study_chats ADD COLUMN share_token TEXT")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS study_share ON study_chats(share_token)")
     db.execute("INSERT OR IGNORE INTO study_config VALUES(1, ?, 0.5)", (DEFAULT_PROMPT,))
     # Quem ainda usa o texto padrão antigo recebe o novo. Textos editados pelo dono ficam como estão.
     db.execute("UPDATE study_config SET system_message=? WHERE id=1 AND system_message=?",
@@ -676,6 +680,46 @@ def history():
         (_CHATS_SQL, (g.user["id"],)),
         ("SELECT 1 FROM study_consents WHERE user_id=? AND version=?", (g.user["id"], CONSENT_VERSION))])
     return render_template("study_history.html", chats=chat_rows.fetchall(), consented=consent_rows.fetchone() is not None)
+
+
+@bp.post("/estudo/<int:chat_id>/compartilhar")
+@login_required
+def share_chat(chat_id):
+    """Liga (ou, com acao=desligar, desliga) o link de leitura da conversa. Perguntas de estudo podem revelar convicções,
+    então nada fica visível a outra pessoa até o dono pedir. Devolve o cartão para a folha de Compartilhar."""
+    db = get_db()
+    conversation = _owned_chat(chat_id)
+    if request.form.get("acao") == "desligar":
+        with db:
+            db.execute("UPDATE study_chats SET share_token=NULL WHERE id=?", (chat_id,))
+        flash("O link de leitura desta conversa foi desligado. Quem tinha o link não consegue mais abrir.", "toast")
+        return redirect(url_for("study.chat", chat_id=chat_id), code=303)
+    token = conversation["share_token"]
+    if not token:
+        token = secrets.token_urlsafe(12)
+        with db:
+            db.execute("UPDATE study_chats SET share_token=? WHERE id=?", (token, chat_id))
+    first = db.execute("SELECT question FROM study_turns WHERE chat_id=? ORDER BY id LIMIT 1", (chat_id,)).fetchone()
+    return jsonify(url=url_for("study.shared", token=token), title=f"Estudo de {conversation['reference']}",
+                   text=(first["question"][:200] if first else ""), kind="Estudo guiado com IA")
+
+
+@bp.get("/estudo/ver/<token>")
+def shared(token):
+    """Leitura de uma conversa que o dono compartilhou. Sem campo de pergunta e fora dos buscadores."""
+    db = get_db()
+    conversation = db.execute("""SELECT c.*, u.name AS owner_name FROM study_chats c JOIN users u ON u.id=c.user_id
+                                 WHERE c.share_token=?""", (token,)).fetchone() if token else None
+    if conversation is None:
+        abort(404)
+    turns = [{**dict(r), "sources": json.loads(r["sources"])}
+             for r in db.execute("SELECT question, answer, sources FROM study_turns WHERE chat_id=? ORDER BY id", (conversation["id"],))]
+    mine = g.user is not None and g.user["id"] == conversation["user_id"]
+    response = current_app.make_response(render_template(
+        "study_shared.html", chat=conversation, turns=turns, verse=verse_by_id(conversation["verse_id"]),
+        owner=(conversation["owner_name"] or "Alguém").split(" ")[0], mine=mine))
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+    return response
 
 
 @bp.post("/estudo/<int:chat_id>/excluir")

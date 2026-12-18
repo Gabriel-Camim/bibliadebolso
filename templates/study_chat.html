@@ -27,6 +27,7 @@
       <div class="chat-guide-mark" aria-hidden="true"><img id="guide-face" src="/static/personagens/jesus-acolhe.webp" alt=""></div>
       <div class="chat-name"><h1>Guia de estudos</h1><span>Assistente de IA</span></div>
       <a class="bar-bible" href="{{ url_for('bible.locate', verse_id=verse.id) }}" aria-label="Abrir a Bíblia nesta passagem">{{ glyph('passage',18) }} <span>Bíblia</span></a>
+      {% if chat and turns %}<button class="bar-bible bar-share" type="button" data-share-sheet data-prepare="{{ url_for('study.share_chat', chat_id=chat.id) }}" aria-label="Compartilhar esta conversa">{{ glyph('share',17) }} <span>Compartilhar</span></button>{% endif %}
       {% if active and live_available() %}<button class="bar-call" type="button" data-call-open aria-haspopup="dialog">{{ glyph('phone',17) }} <span>Chat de voz</span></button>{% endif %}
       <noscript><a href="{{ url_for('study.history') }}">Conversas</a></noscript>
     </header>

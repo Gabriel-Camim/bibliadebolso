@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% from 'study_parts.html' import sources, assistant_label with context %}
+{% block title %}Estudo de {{ chat.reference }} · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='study.css') }}">{% endblock %}
+{% block content %}
+<article class="study-shared">
+  <header class="shared-head">
+    <span class="tag">{{ icon('spark',14) }} Estudo guiado com IA</span>
+    <h1>Estudo de {{ chat.reference }}</h1>
+    <p>{{ 'Você compartilhou esta conversa.' if mine else owner ~ ' compartilhou esta conversa com você.' }} As respostas são de um assistente de IA: confira sempre no texto bíblico.</p>
+  </header>
+  {% if mine %}<div class="shared-owner"><span>Quem tem o link consegue ler as perguntas e as respostas.</span>
+    <a class="button secondary small" href="{{ url_for('study.chat', chat_id=chat.id) }}">Voltar à conversa</a>
+    <form method="post" action="{{ url_for('study.share_chat', chat_id=chat.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" name="acao" value="desligar">Desligar o link</button></form></div>{% endif %}
+  {% if verse %}<section class="chapter-card" aria-label="Passagem em estudo" style="margin:1rem 0"><div class="chapter-copy"><h2>{{ verse.reference }}</h2><blockquote>{{ verse.text }}</blockquote><a href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler o capítulo</a></div></section>{% endif %}
+  {% for turn in turns %}
+  <section class="chat-turn">
+    <div class="reader-bubble"><span class="visually-concealed">{{ owner }} perguntou</span><p>{{ turn.question }}</p></div>
+    <div class="assistant-reply">{{ assistant_label() }}<div class="chat-prose">{{ turn.answer|study_markdown }}</div>{{ sources(turn.sources) }}</div>
+  </section>
+  {% else %}<p class="muted">Esta conversa ainda não tem respostas.</p>{% endfor %}
+  {% if not mine %}<div class="shared-cta"><span>Quer estudar esta passagem do seu jeito?</span>
+    <a class="button primary" href="{{ url_for('study.start', verse_id=chat.verse_id) }}">{{ icon('spark',16) }} Estudar com a IA</a></div>{% endif %}
+  <div class="btn-row" style="margin-top:1rem"><button class="button secondary small" type="button" data-share-sheet data-kind="Estudo guiado com IA" data-url="{{ request.path }}" data-title="Estudo de {{ chat.reference }}" data-text="{{ turns[0].question[:200] if turns else '' }}">{{ icon('share',16) }} Compartilhar</button></div>
+</article>
+{% endblock %}

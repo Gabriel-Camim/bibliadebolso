@@ -215,6 +215,20 @@ def forget_user(user_id=None):
         _user_cache.pop(key, None)
 
 
+# Nome, @ e foto do perfil vêm na mesma leitura da conta: o chip "quem está logado" do topo não custa outra ida ao banco.
+_PROFILE_COLUMNS = "pr.display_name AS profile_name, pr.handle AS profile_handle, pr.avatar_version AS profile_av"
+
+
+def _read_account(db, user_id, extra, join):
+    if "password_version" in session:
+        # Um único acesso ao banco remoto lê a conta e valida a versão da
+        # senha. Uma troca de senha invalida imediatamente as sessões antigas.
+        return db.execute(f"""SELECT u.*, {extra} FROM users u JOIN password_credentials p ON p.user_id=u.id {join}
+                              WHERE u.id=? AND u.auth_provider='password' AND p.version=?""",
+                          (user_id, session["password_version"])).fetchone()
+    return db.execute(f"SELECT u.*, {extra} FROM users u {join} WHERE u.id=? AND u.auth_provider!='password'", (user_id,)).fetchone()
+
+
 @bp.before_app_request
 def load_account():
     """Revalida a conta no banco mesmo que o navegador traga uma sessão antiga."""
@@ -230,14 +244,12 @@ def load_account():
     g.user = _cached_user(key)
     if g.user is None:
         db = get_db()
-        if "password_version" in session:
-            # Um único acesso ao banco remoto lê a conta e valida a versão da
-            # senha. Uma troca de senha invalida imediatamente as sessões antigas.
-            row = db.execute("""SELECT u.* FROM users u JOIN password_credentials p ON p.user_id=u.id
-                                WHERE u.id=? AND u.auth_provider='password' AND p.version=?""",
-                             (user_id, session["password_version"])).fetchone()
-        else:
-            row = db.execute("SELECT * FROM users WHERE id=? AND auth_provider!='password'", (user_id,)).fetchone()
+        try:
+            row = _read_account(db, user_id, _PROFILE_COLUMNS, "LEFT JOIN user_profiles pr ON pr.user_id=u.id")
+        except Exception as error:          # banco sem a tabela de perfis (apps mínimos de teste): lê só a conta
+            if "user_profiles" not in str(error):
+                raise
+            row = _read_account(db, user_id, "NULL AS profile_name, NULL AS profile_handle, NULL AS profile_av", "")
         g.user = _remember_user(key, row)
     if g.user is None:
         _renew_session()
