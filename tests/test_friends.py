@@ -164,8 +164,15 @@ class FriendsTest(unittest.TestCase):
         first = self.c["ana"].get("/comunidade")
         self.assertEqual(first.status_code, 302)
         self.assertIn("/comunidade/idade", first.headers["Location"])
-        self.assertEqual(self.post("ana", "/comunidade/publicar", body="oi", audience="publico").status_code, 403)
+        early = self.post("ana", "/comunidade/publicar", body="oi", audience="publico")
+        self.assertEqual(early.status_code, 303)
+        self.assertIn("/comunidade/idade", early.headers["Location"])
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM posts").fetchone()[0], 0)
         self.assertEqual(self.c["ana"].get("/eventos").status_code, 200)              # ver eventos continua livre
+        form = self.c["ana"].post("/eventos/novo", data={"csrf_token": "tok"}, headers={"Referer": "http://localhost/eventos"})
+        self.assertEqual(form.status_code, 303)                                        # formulário comum vai para a pergunta de idade
+        self.assertIn("/comunidade/idade?next=/eventos", form.headers["Location"])
         self.assertIn("Confira a data", self.post("ana", "/comunidade/idade", birthdate="2999-01-01").get_data(as_text=True))
         young = date.today().replace(year=date.today().year - 15, day=1).isoformat()
         self.post("ana", "/comunidade/idade", birthdate=young, next="/comunidade")

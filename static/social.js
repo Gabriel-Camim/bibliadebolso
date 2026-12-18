@@ -46,6 +46,12 @@
   if (!form) return;
   const input = form.querySelector("[data-photos]"), previews = form.querySelector("[data-previews]"), note = form.querySelector("[data-compose-note]");
   const video = form.querySelector("[data-video]");
+  // Em grupo ou página a publicação é aberta (ainda não há grupos privados): o seletor de público some e o aviso diz isso.
+  const where = form.querySelector("[data-where]"), aud = form.querySelector(".sp-audience");
+  where?.addEventListener("change", () => {
+    if (aud) aud.hidden = !!where.value;
+    note.textContent = where.value ? "Publicações em grupos e páginas ficam visíveis para todos por enquanto." : "";
+  });
   form.querySelector("[data-toggle-video]").addEventListener("click", () => { video.hidden = !video.hidden; if (!video.hidden) video.focus(); });
   let files = [];
 
@@ -86,9 +92,11 @@
     data.delete("fotos");
     for (const f of files) data.append("fotos", await shrink(f));
     try {
-      const r = await fetch(form.action, {method: "POST", body: data, headers: {"X-CSRF-Token": csrf()}, redirect: "follow"});
+      const r = await fetch(form.action, {method: "POST", body: data, headers: {"X-CSRF-Token": csrf(), "X-Requested-With": "fetch", Accept: "application/json"}});
       if (r.status === 413) { note.textContent = "As fotos são grandes demais. Envie menos fotos."; send.disabled = false; return; }
-      location.href = r.url || form.querySelector('[name="voltar"]').value;
+      const j = await r.json().catch(() => ({}));
+      if (!j.ok) { note.textContent = j.message || "Não consegui publicar. Tente de novo."; send.disabled = false; return; }
+      location.href = j.go;
     } catch { note.textContent = "Não consegui enviar agora. Tente de novo."; send.disabled = false; }
   });
 })();

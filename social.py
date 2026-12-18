@@ -164,15 +164,19 @@ def save_photos(db, user_id, files):
     return ids
 
 
-@bp.get("/m/<media_id>")
 @bp.get("/m/<media_id>/mini")
-def media(media_id):
+def media_mini(media_id):
+    return media(media_id, mini=True)
+
+
+@bp.get("/m/<media_id>")
+def media(media_id, mini=False):
     gate()
     row = get_db().execute("SELECT mime, data, thumb FROM media WHERE id=?", (media_id,)).fetchone()
     if row is None:
         abort(404)
     from flask import Response
-    body = row["thumb"] if request.path.endswith("/mini") else row["data"]
+    body = row["thumb"] if mini else row["data"]
     return Response(bytes(body), mimetype=row["mime"], headers={"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"})
 
 
@@ -340,8 +344,16 @@ def publish():
     if user["disabled"]:
         abort(403)
     back = request.form.get("voltar") or url_for("social.feed")
-    if not back.startswith("/") or back.startswith("//"):
+    if not back.startswith("/") or back.startswith(("//", "/\\")):
         back = url_for("social.feed")
+    by_script = request.headers.get("X-Requested-With") == "fetch"     # envio com fotos (social.js): responde em JSON
+
+    def refuse(message):
+        """Erro: no envio por script o texto digitado fica na tela e o aviso aparece ao lado do botão."""
+        if by_script:
+            return jsonify(ok=False, message=message), 400
+        flash(message)
+        return redirect(back, code=303)
     body = _text(request.form.get("body"), 2000)
     kind = "oracao" if request.form.get("kind") == "oracao" else "post"
     audience = request.form.get("audience") if request.form.get("audience") in friends.AUDIENCES else friends.DEFAULT_AUDIENCE
@@ -353,21 +365,17 @@ def publish():
         try:
             video = video_ref(request.form["video"])
         except ValueError as error:
-            flash(str(error))
-            return redirect(back, code=303)
+            return refuse(str(error))
     group = None
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
         if group is None or not _can_post(group, _member(db, group["id"], user)):
-            flash("Você não pode publicar nesse lugar.")
-            return redirect(back, code=303)
+            return refuse("Você não pode publicar nesse lugar.")
     files = [f for f in request.files.getlist("fotos") if f and f.filename]
     if not (body or video or verse_id or files):
-        flash("Escreva algo, anexe uma foto, um vídeo ou um versículo.")
-        return redirect(back, code=303)
+        return refuse("Escreva algo, anexe uma foto, um vídeo ou um versículo.")
     if _throttle("posts", user["id"], "user_id", POSTS_PER_DAY):
-        flash("Você já publicou bastante hoje. Tente de novo amanhã.")
-        return redirect(back, code=303)
+        return refuse("Você já publicou bastante hoje. Tente de novo amanhã.")
     try:
         with db:
             media_ids = save_photos(db, user["id"], files)
@@ -378,13 +386,12 @@ def publish():
             for pos, media_id in enumerate(media_ids):
                 db.execute("INSERT INTO post_media(post_id,media_id,pos) VALUES(?,?,?)", (cursor.lastrowid, media_id, pos))
     except ValueError as error:
-        flash(str(error))
-        return redirect(back, code=303)
+        return refuse(str(error))
     profile_for(db, user)
     import achievements
     achievements.after_social()
     flash("Publicado.")
-    return redirect(back, code=303)
+    return jsonify(ok=True, go=back) if by_script else redirect(back, code=303)
 
 
 @bp.get("/comunidade/p/<int:post_id>")

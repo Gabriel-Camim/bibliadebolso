@@ -68,7 +68,7 @@
     {% else %}<p class="sp-empty">Nenhum amigo ainda.</p>{% endif %}
 
   {% else %}
-    {% if photos %}<ul class="pf-photos">{% for f in photos %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media', media_id=f.id) }}/mini" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>
+    {% if photos %}<ul class="pf-photos">{% for f in photos %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media_mini', media_id=f.id) }}" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>
     {% else %}<p class="sp-empty">Nenhuma foto publicada{{ ' que você possa ver' if not mine }}.</p>{% endif %}
   {% endif %}
   </div>

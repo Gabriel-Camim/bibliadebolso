@@ -298,3 +298,5 @@
 .cm-rail .sp-person.is-compact .sp-person-act { flex-basis: 100%; justify-content: flex-start; padding-left: 2.85rem; }
 .pe-grid label { align-content: start; }
 .cm-main .ev-head h1 { font: 720 clamp(1.5rem, 4vw, 1.9rem)/1.15 var(--sans); letter-spacing: -.02em; }
+.sp-audience[hidden] { display: none; }
+@media (max-width: 48rem) { .pe-save { bottom: calc(4.4rem + env(safe-area-inset-bottom)); } }

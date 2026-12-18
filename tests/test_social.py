@@ -76,6 +76,17 @@ class SocialTest(unittest.TestCase):
         self.assertEqual((img.status_code, img.mimetype), (200, "image/webp"))
         self.assertIn("immutable", img.headers["Cache-Control"])
         self.assertEqual(self.guest.get(f"/m/{rows[0]['id']}/mini").status_code, 200)
+        feed = self.ana.get("/comunidade").get_data(as_text=True)          # a página aponta para endereços que existem
+        self.assertIn(f"/m/{rows[0]['id']}/mini", feed)
+        self.assertNotIn("/mini/mini", feed)
+        js = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "texto que não pode sumir", "fotos": [(io.BytesIO(b"nao sou imagem"), "a.png")]},
+                           content_type="multipart/form-data", headers={"X-Requested-With": "fetch"})
+        self.assertEqual(js.status_code, 400)
+        self.assertIn("JPG, PNG", js.get_json()["message"])
+        ok = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "com foto", "fotos": [(png(), "c.png")]},
+                           content_type="multipart/form-data", headers={"X-Requested-With": "fetch"})
+        self.assertTrue(ok.get_json()["ok"])
+        self.assertIn("Publicado.", self.ana.get(ok.get_json()["go"]).get_data(as_text=True))
         bad = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "x", "fotos": [(io.BytesIO(b"nao sou imagem"), "a.png")]}, content_type="multipart/form-data")
         self.assertEqual(bad.status_code, 303)
         self.assertIn("JPG, PNG", self.ana.get("/comunidade").get_data(as_text=True))
