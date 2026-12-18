@@ -60,6 +60,8 @@ DDL = """
 
 def init_prayer(db):
     db.executescript(DDL)
+    import prayer_personal
+    prayer_personal.init(db)
 
 
 # ───────────────────────── Sala e presença ─────────────────────────
@@ -69,14 +71,41 @@ def _prune(now):
         del _present[key]
 
 
-def present_count():
+def present_count(room=""):
+    """Quantos oram agora. room "" é a sala geral; "igreja:<id>" é a sala da reunião de oração de uma igreja."""
     _prune(time.time())
-    return len(_present)
+    return sum(1 for (r, _) in _present if r == room)
+
+
+def _church_room(slug):
+    """A igreja da sala (?igreja=slug), se existir e for visível; None para a sala geral."""
+    if not slug or not re.fullmatch(r"[a-z0-9-]{1,80}", slug):
+        return None
+    db = get_db()
+    row = db.execute("""SELECT g.id, g.slug, g.name FROM groups g JOIN church_profiles c ON c.group_id=g.id
+                        WHERE g.slug=? AND g.hidden=0 AND c.status<>'suspensa'""", (slug,)).fetchone()
+    return dict(row) if row else None
 
 
 @bp.get("/oracao")
 def room():
-    return render_template("oracao.html", together=present_count())
+    import prayer_social
+    user = current_user()
+    church = _church_room(request.args.get("igreja", ""))
+    room_key = f"igreja:{church['id']}" if church else ""
+    data = {"requests": [], "answered": [], "targets": [], "live": None, "joined": False}
+    db = get_db()
+    if church:
+        data["live"] = prayer_social.live_meeting(db, church["id"])
+    if prayer_social.can_join(user):
+        data.update(joined=True, requests=prayer_social.requests_for(db, user, church["id"] if church else None),
+                    answered=prayer_social.answered_for(db, user, church["id"] if church else None),
+                    targets=prayer_social.post_targets(db, user))
+    import prayer_personal
+    guided = request.args.get("guiada", type=int)
+    return render_template("oracao.html", together=present_count(room_key), church=church, room_key=room_key,
+                           guide=prayer_personal.guide_data(db, user), guided=guided if guided in prayer_personal.GUIDED else None,
+                           guided_options=prayer_personal.GUIDED, **data)
 
 
 @bp.post("/oracao/presenca")
@@ -84,14 +113,16 @@ def presence():
     """Sinal de quem escolheu orar junto. Sem conta, sem IP guardado: só um código aleatório na memória."""
     payload = request.get_json(silent=True) or {}
     token = str(payload.get("token", ""))
+    room = str(payload.get("room", ""))
+    room = room if re.fullmatch(r"(igreja:\d{1,9})?", room) else ""
     now = time.time()
     _prune(now)
     if re.fullmatch(r"[a-z0-9]{16,32}", token):
         if payload.get("leave"):
-            _present.pop(token, None)
-        elif token in _present or len(_present) < 5000:
-            _present[token] = now
-    return jsonify(n=len(_present))
+            _present.pop((room, token), None)
+        elif (room, token) in _present or len(_present) < 5000:
+            _present[(room, token)] = now
+    return jsonify(n=present_count(room))
 
 
 # ───────────────────────── Grupos ─────────────────────────
@@ -343,3 +374,6 @@ def request_delete(code, request_id):
         abort(403)
     write_one("DELETE FROM prayer_requests WHERE id=?", (request_id,))
     return redirect(url_for("prayer.group", code=code), code=303)
+
+
+import prayer_personal  # noqa: E402,F401  (diário, lembrete e oração guiada, no mesmo blueprint)

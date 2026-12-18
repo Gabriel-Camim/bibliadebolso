@@ -4,6 +4,9 @@
 <section class="ch" id="igreja" aria-labelledby="ch-h">
   <h2 id="ch-h" class="visually-hidden">A igreja</h2>
   {% if church.invited and not church.mine %}<p class="ch-invited">Você recebeu o convite da {{ grp.name }}. Siga a página para ver os avisos e, se congrega aqui, registre-se como membro.</p>{% endif %}
+  {% if church.live %}<a class="ch-live" href="{{ url_for('prayer.room', igreja=grp.slug) }}"><span class="ch-live-dot" aria-hidden="true"></span>
+    <span><b>{{ 'Reunião de oração agora' if church.live.started else 'Reunião de oração às ' ~ church.live.time }}</b><small>{% if church.praying %}{{ church.praying }} orando na sala · {% endif %}Entre na sala e ore com a igreja, de onde estiver</small></span>
+    <span class="button primary small">Entrar na sala</span></a>{% endif %}
   <div class="ch-grid">
     <div class="ch-card ch-when">
       <h3>Cultos</h3>

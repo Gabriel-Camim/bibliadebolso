@@ -10,10 +10,11 @@
     <div class="sp-who">
       {% if p.as_page %}<a class="sp-name" href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.author }}</a>
       {% else %}<a class="sp-name" href="{{ url_for('social.profile', handle=p.handle) if p.handle else '#' }}">{{ p.user_name }}</a>{% endif %}
-      <span class="sp-meta">{% if p.kind == 'oracao' %}<span class="sp-kindtag">pede oração</span> · {% elif p.kind == 'testemunho' %}<span class="sp-kindtag">conta um testemunho</span> · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if not p.group_id and p.audience and p.audience != 'publico' %} · <span class="sp-aud" title="Quem pode ver">{{ icon('lock',12) }} {{ AUDIENCES[p.audience] }}</span>{% endif %}{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
+      <span class="sp-meta">{% if p.kind == 'oracao' %}<span class="sp-kindtag">{{ 'pedido respondido' if p.answered_at else 'pede oração' }}</span> · {% elif p.kind == 'testemunho' %}<span class="sp-kindtag">conta um testemunho</span> · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if not p.group_id and p.audience and p.audience != 'publico' %} · <span class="sp-aud" title="Quem pode ver">{{ icon('lock',12) }} {{ AUDIENCES[p.audience] }}</span>{% endif %}{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
     </div>
   </header>
   {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
+  {% if p.kind == 'oracao' and p.answered_at %}<div class="sp-answer"><p class="sp-answer-tag">{{ candle(16) }} Deus respondeu{% if p.answered_at %} · {{ p.answered_at|ago }}{% endif %}</p>{% if p.answer %}<p class="sp-answer-text">{{ p.answer }}</p>{% endif %}</div>{% endif %}
   {% if p.kind == 'marco' and p.marco %}{% set mk = p.marco %}
   <a class="sp-marco sp-marco-{{ mk.kind }}" href="{{ mk.link }}"{% if mk.plan %} style="--cloth:{{ mk.plan.colors[0] }};--foil:{{ mk.plan.colors[2] }}"{% endif %}>
     <span class="sp-marco-art">{% if mk.medal %}{{ medal(mk.medal, 60) }}{% elif mk.plan %}<span class="sp-marco-book">{{ icon(mk.plan.icon, 26) }}</span>{% else %}{{ mascot(mk.mascot, 60, lit=True) }}{% endif %}</span>
@@ -41,6 +42,11 @@
       <div class="sp-menu">
         {% set here = request.full_path.rstrip('?') %}
         <form method="post" action="{{ url_for('social.save_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#p{{ p.id }}"><button class="sp-linkbtn">{{ 'Tirar dos salvos' if p.saved else 'Salvar para depois' }}</button></form>
+        {% if p.kind == 'oracao' and g.user.id == p.user_id %}<details class="sp-answer-form"><summary class="sp-linkbtn">{{ 'Editar o testemunho' if p.answered_at else 'Deus respondeu' }}</summary>
+          <form method="post" action="{{ url_for('social.answered', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#p{{ p.id }}">
+            <label>Conte como foi <small>(opcional)</small><textarea name="answer" maxlength="600" rows="3" placeholder="Quem orou com você recebe um aviso.">{{ p.answer or '' }}</textarea></label>
+            <button class="button primary small">{{ 'Salvar' if p.answered_at else 'Marcar como respondido' }}</button>
+            {% if p.answered_at %}<button class="sp-linkbtn" name="acao" value="desfazer">Voltar a pedir oração</button>{% endif %}</form></details>{% endif %}
         {% if p.pin_here %}<form method="post" action="{{ url_for('social.pin_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}"><button class="sp-linkbtn">{{ 'Desafixar' if p.pin_here in p.pins else ('Fixar no topo do grupo' if p.pin_here == 'grupo' else 'Fixar no meu perfil') }}</button></form>{% endif %}
         {% if p.pin_feed %}<form method="post" action="{{ url_for('social.pin_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="onde" value="feed"><input type="hidden" name="voltar" value="{{ here }}"><button class="sp-linkbtn">{{ 'Desafixar do feed geral' if 'feed' in p.pins else 'Fixar no feed para todos' }}</button></form>{% endif %}
         {% if mine_or_owner %}<form method="post" action="{{ url_for('social.delete_post', post_id=p.id) }}" onsubmit="return confirm('Apagar esta publicação?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Apagar publicação</button></form>{% endif %}

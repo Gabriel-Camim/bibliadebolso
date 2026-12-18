@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Diário de oração · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
+{% block content %}
+<div class="grp-wrap pd">
+  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Oração</span><h1>Diário de oração</h1>
+    <p>Só você vê o que escreve aqui: sua lista de oração, as respostas de Deus e as gratidões do dia.</p></div></div>
+
+  <section class="card pd-guide" aria-labelledby="pd-guide-h">
+    <h2 id="pd-guide-h">Oração guiada</h2>
+    <p>Um roteiro calmo na sala de oração: aquietar, adorar, agradecer, confessar, interceder pela sua lista e entregar.</p>
+    <p class="pd-row">{% for m in guided %}<a class="button {{ 'primary' if m == 10 else 'secondary' }}" href="{{ url_for('prayer.room', guiada=m) }}">{{ m }} minutos</a>{% endfor %}</p>
+    {% if stats.n %}<p class="muted">Este mês: {{ stats.n }} {{ 'oração guiada' if stats.n == 1 else 'orações guiadas' }}, {{ stats.m }} minutos.</p>{% endif %}
+  </section>
+
+  <section class="card grp-form" aria-labelledby="pd-add-h">
+    <h2 id="pd-add-h">Escrever</h2>
+    <form method="post" action="{{ url_for('prayer.journal_add') }}" class="pd-add"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="pd-kinds"><legend class="visually-hidden">Tipo</legend>{% for k, label in kinds.items() %}<label><input type="radio" name="kind" value="{{ k }}" {{ 'checked' if loop.first }} data-pd-kind><span>{{ label }}</span></label>{% endfor %}</fieldset>
+      <label data-pd-person>Por quem <small>(opcional)</small><input name="person" maxlength="60" placeholder="Ex.: Minha mãe, Pedro do trabalho"></label>
+      <label>Texto<textarea name="body" rows="3" maxlength="600" required placeholder="Pelo que você quer orar?"></textarea></label>
+      <p><button class="button primary">Guardar</button></p>
+    </form>
+  </section>
+
+  <section class="pd-sec" id="lista" aria-labelledby="pd-list-h">
+    <h2 id="pd-list-h">Minha lista <small>{{ open_items|length }}</small></h2>
+    {% if open_items %}<ul class="pd-list">{% for r in open_items %}<li class="card">
+      <p class="pd-who">{% if r.person %}<b>{{ r.person }}</b> · {% endif %}desde {{ r.created|ago }}{% if r.prayed_at %} · orou {{ r.prayed_at|ago }}{% endif %}</p>
+      <p class="pd-body">{{ r.body }}</p>
+      <div class="pd-act">
+        <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" name="acao" value="orei">Orei hoje</button></form>
+        <details><summary class="button secondary small">Deus respondeu</summary>
+          <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}" class="pd-answer"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label>Como foi <small>(opcional)</small><textarea name="answer" rows="2" maxlength="600"></textarea></label>
+            <button class="button primary small" name="acao" value="respondido">Guardar a resposta</button></form></details>
+        <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}" onsubmit="return confirm('Apagar este pedido?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="pd-link" name="acao" value="apagar">Apagar</button></form>
+      </div></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Sua lista está vazia. Escreva acima por quem você quer orar.</p>{% endif %}
+  </section>
+
+  <section class="card grp-form" id="lembrete" aria-labelledby="pd-rem-h">
+    <h2 id="pd-rem-h">Lembrete diário</h2>
+    {% if mail_on %}<form method="post" action="{{ url_for('prayer.reminder') }}" class="pd-rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Me lembre por e-mail às<select name="hora"><option value="">Não quero lembrete</option>{% for h in hours %}<option value="{{ h }}" {{ 'selected' if reminder == h }}>{{ h }}h</option>{% endfor %}</select></label>
+      <button class="button secondary">Salvar</button></form>
+      <p class="muted">Horário de Brasília. O e-mail traz até 5 pedidos da sua lista e o link da oração guiada.</p>
+    {% else %}<p class="muted">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o lembrete.</p>{% endif %}
+  </section>
+
+  {% if answered %}<section class="pd-sec" id="respondidos" aria-labelledby="pd-ans-h"><h2 id="pd-ans-h">Deus respondeu <small>{{ answered|length }}</small></h2>
+    <ul class="pd-list">{% for r in answered %}<li class="card pd-answered"><p class="pd-who">{% if r.person %}<b>{{ r.person }}</b> · {% endif %}respondido {{ r.answered_at|ago }}</p><p class="pd-body">{{ r.body }}</p>{% if r.answer %}<p class="pd-answer-text">{{ r.answer }}</p>{% endif %}
+      <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="pd-link" name="acao" value="reabrir">Voltar para a lista</button></form></li>{% endfor %}</ul></section>{% endif %}
+
+  {% if thanks %}<section class="pd-sec" id="gratidao" aria-labelledby="pd-thx-h"><h2 id="pd-thx-h">Gratidão</h2>
+    <ul class="pd-list pd-compact">{% for r in thanks %}<li class="card"><p class="pd-body">{{ r.body }}</p><p class="pd-who">{{ r.created|ago }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if notes %}<section class="pd-sec" id="notas" aria-labelledby="pd-notes-h"><h2 id="pd-notes-h">Anotações</h2>
+    <ul class="pd-list pd-compact">{% for r in notes %}<li class="card"><p class="pd-body">{{ r.body }}</p><p class="pd-who">{{ r.created|ago }}</p></li>{% endfor %}</ul></section>{% endif %}
+
+  <p class="center"><a class="button secondary" href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a> <a class="button secondary" href="{{ url_for('prayer.groups') }}">Grupos de oração</a></p>
+</div>
+<script>(() => { const p = document.querySelector('[data-pd-person]'); document.querySelectorAll('[data-pd-kind]').forEach(r => r.addEventListener('change', () => { p.hidden = r.value !== 'pedido' || !r.checked; })); })();</script>
+{% endblock %}

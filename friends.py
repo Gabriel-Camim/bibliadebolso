@@ -398,7 +398,7 @@ def friend_list(handle):
 
 
 KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de amizade", "comentario": "comentou sua publicação",
-             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido",
+             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido", "oracao_respondida": "contou que o pedido pelo qual você orou foi respondido",
              "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo", "grupo_dono": "passou para você a responsabilidade pelo grupo",
              "curso_concluido": "concluiu o seu curso",
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",

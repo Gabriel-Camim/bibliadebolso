@@ -116,6 +116,8 @@ def init_social(db):
     churches.init(db)
     import gallery
     gallery.init(db)
+    import prayer_social
+    prayer_social.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -1258,3 +1260,4 @@ def init_app(app):
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
 import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
+import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)

@@ -66,11 +66,22 @@ def seed_social(db):
         rows = ((2, None, 0, "post", "Que alegria ver essa comunidade nascendo! Deus seja louvado.", 23, now - 7200),
                 (3, None, 0, "oracao", "Peço oração pela minha mãe, que fará uma cirurgia na quinta-feira.", None, now - 5400),
                 (2, 2, 1, "post", "Culto de domingo às 18h. Traga um amigo!", None, now - 3600),
-                (4, 1, 0, "post", "Quem vem para o estudo de quarta?", None, now - 1800))
+                (4, 1, 0, "post", "Quem vem para o estudo de quarta?", None, now - 1800),
+                (4, 2, 0, "oracao", "Orem pelo meu novo emprego, começo na segunda.", None, now - 9000),
+                (3, 2, 0, "oracao", "Pela viagem missionária dos jovens em janeiro: saúde e recursos.", None, now - 8000),
+                (2, 2, 0, "oracao", "Pela recuperação do irmão Jorge, internado desde sábado.", None, now - 6 * 86400))
         for uid, gid, as_page, kind, body, verse, created in rows:
             db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,created) VALUES(?,?,?,?,?,?,?)", (uid, gid, as_page, kind, body, verse, created))
         db.execute("INSERT INTO post_likes(post_id,user_id,created) VALUES(1,3,?),(1,4,?),(2,2,?),(2,4,?)", (now, now, now, now))
         db.execute("INSERT INTO post_comments(post_id,user_id,body,created) VALUES(2,2,'Estou orando por ela, irmão. Deus no controle!',?)", (now,))
+        # um pedido da igreja já respondido (vira testemunho) e o diário de oração da Ana
+        db.execute("UPDATE posts SET answered_at=?, answer='O Jorge teve alta ontem. Obrigada a todos que oraram!' WHERE body LIKE 'Pela recuperação do irmão Jorge%'", (now - 86400,))
+        db.execute("INSERT INTO post_likes(post_id,user_id,created) SELECT id,3,? FROM posts WHERE body LIKE 'Pela recuperação do irmão Jorge%'", (now,))
+        for kind, person, body, ago in (("pedido", "Minha mãe", "Que a cirurgia de quinta corra bem e a recuperação seja rápida.", 3),
+                                        ("pedido", "Pedro do trabalho", "Que ele encontre paz no casamento.", 9),
+                                        ("pedido", "", "Sabedoria para liderar a reunião de líderes.", 1),
+                                        ("gratidao", "", "Pelo batismo de domingo e pelas doze vidas.", 2)):
+            db.execute("INSERT INTO prayer_journal(user_id,kind,person,body,created) VALUES(2,?,?,?,?)", (kind, person, body, now - ago * 86400))
         # Ana e Beto são amigos, Beto e Clara também; Clara pediu amizade ao dono. Assim aparecem pedidos e amigos de amigos.
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))

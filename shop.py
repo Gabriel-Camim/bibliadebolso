@@ -1780,6 +1780,11 @@ def scheduled_tasks():
         result["comunidade"] = social_mail.flush()
     except Exception:                       # a loja não para por causa da comunidade
         current_app.logger.warning("Falha ao enviar os avisos da comunidade por e-mail.")
+    try:                                    # lembrete diário de oração (quem marcou a hora no diário)
+        import prayer_personal
+        result["oracao"] = prayer_personal.flush_reminders()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar os lembretes de oração.")
     if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]

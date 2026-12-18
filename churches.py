@@ -255,7 +255,10 @@ def page_context(db, g, user, code=None):
     items = services(db, g["id"], insiders=insider)
     mine_count = db.execute("SELECT count(*) FROM church_members WHERE user_id=?", (user["id"],)).fetchone()[0] if user else 0
     import events
-    return {"c": c, "mine": mine, "staff": staff, "count": count, "show_count": staff or (mine and mine["status"] == "ativo") or count >= MIN_PUBLIC_COUNT,
+    import prayer_social
+    from prayer import present_count
+    live = prayer_social.live_meeting(db, g["id"])
+    return {"live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "staff": staff, "count": count, "show_count": staff or (mine and mine["status"] == "ativo") or count >= MIN_PUBLIC_COUNT,
             "pending": pending, "leaders": leaders, "links": links, "services": items, "next": next_service(items),
             "invited": bool(code), "full": mine_count >= MAX_CHURCHES and not mine, "map": events._map_attrs(),
             "visibility": VISIBILITY, "roles": ROLES, "consent_version": CONSENT_VERSION,

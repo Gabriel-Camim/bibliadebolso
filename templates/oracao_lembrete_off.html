@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Lembrete de oração · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="sp-mailoff">
+  <h1>Lembrete de oração</h1>
+  {% if ask %}<p>Quer parar de receber o lembrete diário de oração por e-mail?</p>
+  <form method="post"><button class="button primary">Parar de receber</button></form>
+  {% else %}<p>Pronto. Você não recebe mais o lembrete de oração. Dá para ligar de novo no seu <a href="{{ url_for('prayer.journal') }}">diário de oração</a>.</p>{% endif %}
+</section>
+{% endblock %}
