@@ -1,7 +1,10 @@
-{# Capas das trilhas: gravuras em SVG desenhadas com as cores da própria trilha (--cloth, --light-cloth, --foil).
-   Sem imagem externa nem IA: leves, nítidas em qualquer tela e coerentes nos três temas.
-   Cada trilha escolhe uma cena em trails_content.COVERS (ou "cover" no JSON das trilhas profundas). #}
-{% macro cover_art(scene, uid) -%}
+{# Capas das trilhas. Com o slug, usa a ilustração própria da trilha (static/capas/<slug>.webp), no traço dos
+   personagens do site. Sem ilustração, cai na gravura em SVG com as cores da trilha (--cloth, --light-cloth, --foil);
+   a cena vem de trails_content.COVERS (ou "cover" no JSON das trilhas profundas). #}
+{% macro cover_art(scene, uid, slug=none) -%}
+{% if slug and slug in illustrated_covers -%}
+<img class="cv cv-img" src="{{ url_for('static', filename='capas/' ~ slug ~ '.webp') }}" alt="" width="750" height="500" loading="lazy" decoding="async">
+{%- else -%}
 <svg class="cv" viewBox="0 0 240 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
   <defs>
     <pattern id="hatch-{{ uid }}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h4" class="hatch"/></pattern>
@@ -126,4 +129,5 @@
     <path class="ln" d="M40 104 c6 -6 12 -6 18 0 M170 94 c6 -6 12 -6 18 0"/>
   {% endif %}
 </svg>
+{%- endif %}
 {%- endmacro %}

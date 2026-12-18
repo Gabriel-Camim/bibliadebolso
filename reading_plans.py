@@ -6,6 +6,7 @@ aberta. Só a escolha explícita de marcar um dia escreve no banco privado. O no
 """
 from contextlib import closing
 from dataclasses import dataclass
+from pathlib import Path
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
 
@@ -416,6 +417,11 @@ def trails_for_mood(slug):
     return [PLANS[s] for s in MOOD_TRAILS.get(slug, ()) if s in PLANS]
 
 
+# Capas ilustradas, uma por trilha (static/capas/<slug>.webp). Trilha sem arquivo usa a gravura de _covers.html.
+ILLUSTRATED_COVERS = frozenset(p.stem for p in (Path(__file__).resolve().parent / "static" / "capas").glob("*.webp"))
+
+
 @bp.record_once
 def _globals(state):
-    state.app.jinja_env.globals.update(trail_for_verse=trail_for_verse, trails_for_mood=trails_for_mood)
+    state.app.jinja_env.globals.update(trail_for_verse=trail_for_verse, trails_for_mood=trails_for_mood,
+                                       illustrated_covers=ILLUSTRATED_COVERS)
