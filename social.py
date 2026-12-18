@@ -18,6 +18,7 @@ from community import REPORT_REASONS, gate, report
 from core import get_db
 import panel
 import friends
+import group_setup
 
 bp = Blueprint("social", __name__)
 
@@ -90,6 +91,7 @@ def init_social(db):
             created INTEGER NOT NULL, PRIMARY KEY(group_id, user_id)
         );
     """)
+    group_setup.init(db)
 
 
 def _now():
@@ -300,10 +302,11 @@ def _my_groups(db, user):
                          WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
 
 
-def _can_post(group, member):
+def _can_post(group, member, mode="todos"):
+    """Página: só a equipe. Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
     if group is None:
         return True
-    if group["kind"] == "pagina":
+    if group["kind"] == "pagina" or mode == "equipe":
         return bool(member and member["role"] in ("dono", "mod"))
     return member is not None
 
@@ -380,10 +383,11 @@ def publish():
             video = video_ref(request.form["video"])
         except ValueError as error:
             return refuse(str(error))
-    group = None
+    group, mode = None, "todos"
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
-        if group is None or not _can_post(group, _member(db, group["id"], user)):
+        mode = group_setup.load(db, group["id"])["post_mode"] if group else "todos"
+        if group is None or not _can_post(group, _member(db, group["id"], user), mode):
             return refuse("Você não pode publicar nesse lugar.")
     files = [f for f in request.files.getlist("fotos") if f and f.filename]
     if not (body or video or verse_id or files):
@@ -395,14 +399,15 @@ def publish():
             media_ids = save_photos(db, user["id"], files)
             as_page = 1 if group and group["kind"] == "pagina" else 0
             audience = "publico" if group else audience        # no grupo vale a privacidade do grupo
-            cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience) VALUES(?,?,?,?,?,?,?,?,?)",
-                                (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now(), audience))
+            waiting = bool(group and mode == "aprovacao" and not _staff(_member(db, group["id"], user)))
+            cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience,hidden) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                                (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now(), audience, 2 if waiting else 0))
             for pos, media_id in enumerate(media_ids):
                 db.execute("INSERT INTO post_media(post_id,media_id,pos) VALUES(?,?,?)", (cursor.lastrowid, media_id, pos))
     except ValueError as error:
         return refuse(str(error))
     profile_for(db, user)
-    flash("Publicado.")
+    flash("Enviado. A equipe do grupo aprova antes de aparecer." if waiting else "Publicado.")
     return jsonify(ok=True, go=back) if by_script else redirect(back, code=303)
 
 
@@ -658,34 +663,160 @@ def groups():
     return render_template("social_groups.html", rows=db.execute(sql, args).fetchall(), mine=_my_groups(db, user), kind=kind, q=q, section="grupos")
 
 
+def _group_form_values(kind, base=None, details=None):
+    tpl = request.args.get("modelo") if request.args.get("modelo") in group_setup.TEMPLATES else "outro"
+    preset = group_setup.TEMPLATES[tpl]
+    v = dict(base or {"kind": kind, "name": "", "about": "", "privacy": preset["privacy"]})
+    d = dict(details or {**group_setup.DEFAULTS, "template": tpl, "rules": list(preset["rules"]), "post_mode": preset["post_mode"]})
+    return v, d
+
+
+def _save_group_media(db, user_id, details):
+    """Capa e ícone opcionais; 'sem_capa' e 'sem_icone' apagam."""
+    for field, column in (("capa", "cover_media"), ("icone", "icon_media")):
+        upload = request.files.get(field)
+        if upload and upload.filename:
+            ids = save_photos(db, user_id, [upload])
+            if ids:
+                details[column] = ids[0]
+        elif request.form.get("sem_" + field):
+            details[column] = None
+
+
+def _render_group_form(v, d, editing=None):
+    return render_template("social_group_form.html", v=v, d=d, editing=editing, section="grupos", privacy_options=PRIVACY,
+                           templates=group_setup.TEMPLATES, rules=group_setup.RULES, categories=group_setup.PAGE_CATEGORIES,
+                           actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES, weekdays=group_setup.WEEKDAYS,
+                           max_questions=group_setup.MAX_QUESTIONS)
+
+
 @bp.route("/comunidade/grupos/novo", methods=["GET", "POST"])
 @login_required
 def new_group():
+    """Criar comunidade ou página: um formulário em passos (o JS mostra um passo por vez; sem JS, é uma página só)."""
     gate()
     db = get_db()
     user = current_user()
-    values = {"kind": request.args.get("tipo", "comunidade"), "name": "", "about": "", "privacy": "publica"}
+    kind = "pagina" if (request.form.get("kind") or request.args.get("tipo")) == "pagina" else "comunidade"
+    v, d = _group_form_values(kind)
     if request.method == "POST":
-        values = {"kind": "pagina" if request.form.get("kind") == "pagina" else "comunidade", "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 600),
-                  "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY else "publica"}
-        if values["kind"] == "pagina":
-            values["privacy"] = "publica"
-        slug = _slug(values["name"])
-        if len(values["name"]) < 3 or len(slug) < 3:
-            flash("Dê um nome com pelo menos 3 letras.")
-        elif _throttle("groups", user["id"], "owner_id", GROUPS_PER_DAY):
-            flash("Você já criou grupos demais hoje. Tente amanhã.")
-        else:
+        v = {"kind": kind, "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 1200),
+             "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY and kind == "comunidade" else "publica"}
+        slug = _slug(v["name"])
+        try:
+            d = group_setup.from_form(request.form, kind, d)
+            if len(v["name"]) < 3 or len(slug) < 3:
+                raise ValueError("Dê um nome com pelo menos 3 letras.")
+            if _throttle("groups", user["id"], "owner_id", GROUPS_PER_DAY):
+                raise ValueError("Você já criou grupos demais hoje. Tente amanhã.")
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
                 slug = f"{slug}-{secrets.randbelow(9000) + 1000}"
             with db:
+                _save_group_media(db, user["id"], d)
                 cursor = db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created,privacy,invite_code) VALUES(?,?,?,?,?,?,?,?)",
-                                    (values["kind"], slug, values["name"], values["about"], user["id"], _now(), values["privacy"], secrets.token_urlsafe(9)))
+                                    (kind, slug, v["name"], v["about"], user["id"], _now(), v["privacy"], secrets.token_urlsafe(9)))
                 db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,?,?)", (cursor.lastrowid, user["id"], "dono", _now()))
-            profile_for(db, user)
-            flash("Pronto! Convide pessoas compartilhando o link.")
-            return redirect(url_for("social.group", slug=slug), code=303)
-    return render_template("social_group_new.html", v=values, section="grupos", privacy_options=PRIVACY)
+                group_setup.save(db, cursor.lastrowid, d)
+        except ValueError as problem:
+            flash(str(problem))
+            return _render_group_form(v, d)
+        profile_for(db, user)
+        flash("Pronto! Agora convide pessoas pelo link de convite." if kind == "comunidade" else "Página criada. Publique a primeira novidade.")
+        return redirect(url_for("social.group", slug=slug), code=303)
+    return _render_group_form(v, d)
+
+
+@bp.route("/comunidade/g/<slug>/editar", methods=["GET", "POST"])
+@login_required
+def edit_group(slug):
+    """Dono e moderadores editam os detalhes; só o dono muda privacidade, transfere ou encerra."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    member = _member(db, g["id"], user)
+    if not _staff(member):
+        abort(403)
+    owner = g["owner_id"] == user["id"]
+    v = {"kind": g["kind"], "name": g["name"], "about": g["about"], "privacy": g["privacy"]}
+    d = group_setup.load(db, g["id"])
+    if request.method == "POST":
+        v.update(name=_text(request.form.get("name"), 60) or g["name"], about=_text(request.form.get("about"), 1200))
+        try:
+            d = group_setup.from_form(request.form, g["kind"], d)
+            with db:
+                _save_group_media(db, user["id"], d)
+                db.execute("UPDATE groups SET name=?, about=? WHERE id=?", (v["name"], v["about"], g["id"]))
+                group_setup.save(db, g["id"], d)
+        except ValueError as problem:
+            flash(str(problem))
+            return _render_group_form(v, d, editing=g)
+        flash("Alterações salvas.")
+        return redirect(url_for("social.group", slug=slug), code=303)
+    members = []
+    if owner:
+        members = [dict(r) for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_members WHERE group_id=? AND user_id!=?) LIMIT 200""",
+                                              (g["id"], user["id"]))]
+    return render_template("social_group_form.html", v=v, d=d, editing=g, owner=owner, members=members, section="grupos", privacy_options=PRIVACY,
+                           templates=group_setup.TEMPLATES, rules=group_setup.RULES, categories=group_setup.PAGE_CATEGORIES,
+                           actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES, weekdays=group_setup.WEEKDAYS,
+                           max_questions=group_setup.MAX_QUESTIONS)
+
+
+@bp.post("/comunidade/g/<slug>/transferir")
+@login_required
+def transfer_group(slug):
+    """O dono passa o grupo para outro membro e continua na equipe como moderador."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    target = request.form.get("user_id", type=int)
+    if g["owner_id"] != user["id"] or not target or target == user["id"]:
+        abort(403)
+    if not db.execute("SELECT 1 FROM group_members WHERE group_id=? AND user_id=?", (g["id"], target)).fetchone():
+        abort(404)
+    with db:
+        db.execute("UPDATE groups SET owner_id=? WHERE id=?", (target, g["id"]))
+        db.execute("UPDATE group_members SET role='dono' WHERE group_id=? AND user_id=?", (g["id"], target))
+        db.execute("UPDATE group_members SET role='mod' WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
+        friends.notify(db, target, "grupo_dono", user["id"], g["id"])
+    flash("Pronto. O grupo agora tem um novo responsável, e você segue na equipe.")
+    return redirect(url_for("social.group", slug=slug), code=303)
+
+
+@bp.post("/comunidade/g/<slug>/encerrar")
+@login_required
+def close_group(slug):
+    """O dono encerra o grupo: ele some da lista e das buscas (publicações ficam guardadas para a moderação)."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    if g["owner_id"] != user["id"] or request.form.get("confirmar") != g["slug"]:
+        abort(403)
+    with db:
+        db.execute("UPDATE groups SET hidden=1 WHERE id=?", (g["id"],))
+    flash(f"{g['name']} foi encerrado.")
+    return redirect(url_for("social.groups"), code=303)
+
+
+@bp.post("/comunidade/g/<slug>/aprovar/<int:post_id>")
+@login_required
+def approve_post(slug, post_id):
+    """Grupos com aprovação: a equipe publica ou descarta o que chegou."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    if not _staff(_member(db, g["id"], user)):
+        abort(403)
+    with db:
+        if request.form.get("acao") == "publicar":
+            db.execute("UPDATE posts SET hidden=0 WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"]))
+        else:
+            db.execute("DELETE FROM posts WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"]))
+    return redirect(url_for("social.group", slug=slug), code=303)
 
 
 def _group(db, slug, code=None):
@@ -717,13 +848,25 @@ def group(slug):
     team = db.execute("""SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, m.role FROM group_members m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id
                          WHERE m.group_id=? AND m.role IN ('dono','mod') ORDER BY m.role DESC LIMIT 8""", (g["id"],)).fetchall()
     requested = bool(user and not member and db.execute("SELECT 1 FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user["id"])).fetchone())
-    pending = []
+    import json
+    details = group_setup.load(db, g["id"])
+    pending, waiting = [], []
     if _staff(member):
-        pending = [dict(r) for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_requests WHERE group_id=?) LIMIT 50""", (g["id"],))]
+        answers = {r["user_id"]: r["answers"] for r in db.execute("SELECT user_id, answers FROM group_requests WHERE group_id=?", (g["id"],))}
+        for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_requests WHERE group_id=?) LIMIT 50""", (g["id"],)):
+            try:
+                got = json.loads(answers.get(r["id"]) or "[]")
+            except ValueError:
+                got = []
+            pending.append(dict(r, answers=list(zip(details["questions"], got))))
+        waiting = db.execute("""SELECT p.id, p.body, p.kind, p.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
+                                LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=2 ORDER BY p.id LIMIT 30""", (g["id"],)).fetchall()
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
-    return render_template("social_group.html", grp=g, group=g if _can_post(g, member) else None, member=member, can_post=_can_post(g, member), posts=posts, more=more, members=members, team=team,
+    can_post = _can_post(g, member, details["post_mode"])
+    return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
+                           cover=details["cover_media"], icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
-                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member))
+                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS)
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -745,7 +888,10 @@ def join(slug):
             db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user["id"], _now()))
             db.execute("DELETE FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
         elif g["privacy"] == "fechada":
-            if db.execute("INSERT OR IGNORE INTO group_requests(group_id,user_id,created) VALUES(?,?,?)", (g["id"], user["id"], _now())).rowcount:
+            import json
+            answers = [_text(a, 300) for a in request.form.getlist("resposta")][:group_setup.MAX_QUESTIONS]
+            if db.execute("INSERT OR IGNORE INTO group_requests(group_id,user_id,created,answers) VALUES(?,?,?,?)",
+                          (g["id"], user["id"], _now(), json.dumps(answers, ensure_ascii=False))).rowcount:
                 for r in db.execute("SELECT user_id FROM group_members WHERE group_id=? AND role IN ('dono','mod')", (g["id"],)).fetchall():
                     friends.notify(db, r["user_id"], "grupo_pedido", user["id"], g["id"])
             flash("Pedido enviado. A equipe do grupo vai responder.")
