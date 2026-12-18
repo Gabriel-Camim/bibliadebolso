@@ -1,0 +1,133 @@
+{# Capas das trilhas. Com o slug, usa a ilustração própria da trilha (static/capas/<slug>.webp), no traço dos
+   personagens do site. Sem ilustração, cai na gravura em SVG com as cores da trilha (--cloth, --light-cloth, --foil);
+   a cena vem de trails_content.COVERS (ou "cover" no JSON das trilhas profundas). #}
+{% macro cover_art(scene, uid, slug=none) -%}
+{% if slug and slug in illustrated_covers -%}
+<img class="cv cv-img" src="{{ url_for('static', filename='capas/' ~ slug ~ '.webp') }}" alt="" width="750" height="500" loading="lazy" decoding="async">
+{%- else -%}
+<svg class="cv" viewBox="0 0 240 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="hatch-{{ uid }}" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2h4" class="hatch"/></pattern>
+    <radialGradient id="halo-{{ uid }}"><stop offset="0" class="halo-in"/><stop offset="1" class="halo-out"/></radialGradient>
+  </defs>
+  <rect width="240" height="150" fill="url(#hatch-{{ uid }})"/>
+  {% if scene == 'lago' %}
+    <circle cx="172" cy="40" r="30" fill="url(#halo-{{ uid }})"/>
+    <circle cx="172" cy="40" r="11" class="glow"/>
+    <path class="far" d="M0 96 L28 74 42 84 70 58 96 86 118 70 146 92 170 76 196 90 222 72 240 84 V100 H0Z"/>
+    <path class="ln" d="M28 74 L42 84 M70 58 L83 72 M222 72 L231 79"/>
+    <rect y="98" width="240" height="52" class="water"/>
+    <path class="ln" d="M150 108h44 M160 116h24 M166 124h12 M20 112h30 M60 128h40 M120 138h50 M196 132h28"/>
+    <path class="near" d="M0 150 V130 C22 126 34 136 52 134 S70 128 84 150Z"/>
+    <path class="ln" d="M14 128 v-14 m0 4 l-4 -4 m4 8 l5 -5 M30 131 v-10 m0 3 l-3 -3"/>
+  {% elif scene == 'aurora' %}
+    <path class="sun-rays ln" d="M178 94 L178 52 M178 94 L208 64 M178 94 L148 64 M178 94 L220 84 M178 94 L136 84"/>
+    <circle cx="178" cy="96" r="18" class="glow"/>
+    <path class="cloud" d="M28 52 a14 14 0 0 1 26 -8 a18 18 0 0 1 32 6 a11 11 0 0 1 4 21 H30 a10 10 0 0 1 -2 -19Z"/>
+    <path class="ln" d="M38 78 l-5 12 M52 78 l-5 12 M66 78 l-5 12 M80 78 l-5 12 M45 96 l-4 9 M59 96 l-4 9 M73 96 l-4 9"/>
+    <path class="far" d="M0 104 C40 92 80 98 120 94 S200 88 240 98 V150 H0Z"/>
+    <path class="mid" d="M0 124 C50 112 90 120 140 112 S210 116 240 110 V150 H0Z"/>
+    <path class="ln" d="M100 128 c6 -6 10 -2 14 -8 M118 120 v-8 m0 0 c-3 -5 -2 -9 0 -12 c2 3 3 7 0 12"/>
+  {% elif scene == 'encontro' %}
+    <circle cx="120" cy="60" r="28" fill="url(#halo-{{ uid }})"/>
+    <circle cx="120" cy="64" r="10" class="glow"/>
+    <path class="far" d="M0 82 C40 70 80 76 120 72 S200 66 240 78 V150 H0Z"/>
+    <path class="mid" d="M0 102 C40 92 70 100 112 92 S190 96 240 90 V150 H0Z"/>
+    <path class="road" d="M120 74 C112 92 70 110 18 150 H56 C88 118 116 96 120 74Z M120 74 C126 96 160 116 226 150 H190 C150 120 126 96 120 74Z"/>
+    <path class="ln" d="M120 74 C112 92 70 110 18 150 M120 74 C116 96 88 118 56 150 M120 74 C126 96 160 116 226 150 M120 74 C126 96 150 120 190 150"/>
+  {% elif scene == 'casa' %}
+    <circle cx="52" cy="40" r="7" class="glow"/><path class="ln" d="M46 34 a8 8 0 1 0 10 10"/>
+    <path class="far" d="M0 98 C60 86 120 94 240 84 V150 H0Z"/>
+    <path class="mid" d="M96 104 V72 L124 50 152 72 V104Z"/>
+    <path class="ln" d="M90 76 L124 48 158 76 M96 72 V104 H152 V72"/>
+    <rect x="108" y="80" width="12" height="12" class="glow"/>
+    <rect x="130" y="84" width="10" height="20" class="near"/>
+    <path class="ln" d="M114 80 v12 M108 86 h12"/>
+    <path class="near" d="M176 104 c-12 -6 -14 -22 -4 -30 c-2 -14 16 -20 22 -8 c12 -2 16 14 8 22 c6 10 -6 20 -14 16Z"/>
+    <path class="ln" d="M188 104 v18 M66 104 v16"/>
+    <path class="near" d="M66 106 c-10 -4 -12 -18 -2 -24 c2 -12 18 -10 18 2 c10 4 6 22 -6 22Z"/>
+    <path class="mid" d="M0 112 C60 106 180 112 240 104 V150 H0Z"/>
+    <path class="road" d="M124 112 C118 126 108 138 96 150 H140 C134 138 130 126 124 112Z"/>
+  {% elif scene == 'subida' %}
+    <path class="far" d="M0 120 L64 60 92 82 140 24 196 86 214 72 240 96 V150 H0Z"/>
+    <path class="snow" d="M140 24 L128 40 136 38 142 46 150 36 154 40Z"/>
+    <path class="ln" d="M140 24 L196 86 M64 60 L80 76"/>
+    <path class="ln dash" d="M150 40 C160 52 128 60 138 72 S170 84 150 96 S112 106 120 122"/>
+    <path class="mid" d="M0 128 C60 116 120 126 240 114 V150 H0Z"/>
+    <path class="glow" d="M70 132 c-6 -6 -4 -14 2 -20 c0 6 4 6 4 2 c6 6 6 14 0 18Z"/>
+    <path class="ln" d="M62 136 l20 -6 M62 130 l20 6"/>
+    <circle cx="73" cy="124" r="18" fill="url(#halo-{{ uid }})"/>
+  {% elif scene == 'campo' %}
+    <path class="ln" d="M176 36 v-16 m0 32 v16 m-16 -16 h-16 m32 0 h16 M166 26 l-6 -6 m26 26 l6 6 M186 26 l6 -6 m-26 26 l-6 6"/>
+    <circle cx="176" cy="36" r="5" class="glow"/>
+    <circle cx="176" cy="36" r="24" fill="url(#halo-{{ uid }})"/>
+    <path class="far" d="M0 86 C60 80 160 84 240 78 V150 H0Z"/>
+    <path class="ln" d="M120 84 L-40 150 M120 84 L10 150 M120 84 L60 150 M120 84 L110 150 M120 84 L160 150 M120 84 L210 150 M120 84 L260 150 M120 84 L300 150"/>
+    <path class="ln" d="M36 92 v-22 m0 6 c-8 -2 -10 -10 -6 -14 c4 4 6 8 6 14 m0 -4 c6 -2 10 -8 8 -14 c-4 2 -8 6 -8 14"/>
+  {% elif scene == 'barco' %}
+    <path class="far" d="M0 78 C30 64 60 74 90 66 S160 60 190 70 S230 66 240 70 V92 H0Z"/>
+    <rect y="90" width="240" height="60" class="water"/>
+    <path class="ln" d="M20 102h40 M90 110h30 M150 104h50 M40 122h60 M150 126h40 M10 140h50 M120 142h70"/>
+    <path class="mid" d="M86 112 H156 L146 124 H96Z"/>
+    <path class="ln" d="M86 112 H156 L146 124 H96Z M120 112 V54"/>
+    <path class="sail" d="M122 56 C140 70 146 90 142 108 H122Z"/>
+    <path class="ln" d="M122 56 C140 70 146 90 142 108"/>
+    <path class="ln" d="M190 40 c4 -4 8 -4 10 0 c2 -4 6 -4 10 0 M60 34 c3 -3 6 -3 8 0 c2 -3 5 -3 8 0"/>
+  {% elif scene == 'mesa' %}
+    <path class="ln" d="M120 0 V26"/>
+    <path class="glow" d="M110 26 h20 l-4 8 h-12Z"/>
+    <circle cx="120" cy="36" r="34" fill="url(#halo-{{ uid }})"/>
+    <path class="mid" d="M24 96 H216 L236 118 H4Z"/>
+    <path class="ln" d="M24 96 H216 L236 118 H4Z M16 118 V150 M224 118 V150"/>
+    <path class="near" d="M4 118 H236 V126 H4Z"/>
+    <path class="loaf" d="M62 98 c0 -14 46 -14 46 0Z"/>
+    <path class="ln" d="M70 92 l6 -6 M82 90 l6 -6 M94 92 l6 -6"/>
+    <path class="glow" d="M138 76 h22 c0 10 -4 14 -11 14 s-11 -4 -11 -14Z"/>
+    <path class="ln" d="M149 90 v6 m-7 2 h14"/>
+    <path class="ln" d="M174 100 c10 -6 22 -6 30 0"/>
+  {% elif scene == 'lamparina' %}
+    <circle cx="34" cy="30" r="1.6" class="glow"/><circle cx="66" cy="18" r="1.2" class="glow"/><circle cx="196" cy="24" r="1.6" class="glow"/><circle cx="214" cy="52" r="1.1" class="glow"/><circle cx="150" cy="14" r="1.2" class="glow"/>
+    <path class="far" d="M0 108 C60 98 180 104 240 96 V150 H0Z"/>
+    <circle cx="120" cy="84" r="40" fill="url(#halo-{{ uid }})"/>
+    <path class="mid" d="M90 112 c0 -12 14 -16 30 -16 s34 4 40 -2 c-2 10 -8 18 -20 18 h-50Z"/>
+    <path class="ln" d="M90 112 c0 -12 14 -16 30 -16 s34 4 40 -2 c-2 10 -8 18 -20 18 h-50Z M108 112 l-4 8 h40 l-4 -8"/>
+    <path class="glow" d="M98 98 c-6 -8 -2 -18 4 -24 c0 8 6 8 6 2 c6 8 4 18 -2 22Z"/>
+  {% elif scene == 'lira' %}
+    <path class="far" d="M0 110 C40 96 80 104 120 98 S200 92 240 102 V150 H0Z"/>
+    <circle cx="120" cy="104" r="16" class="glow"/>
+    <path class="ln" d="M120 104 m-30 0 h-20 m100 0 h-20 M120 80 v-12 M100 86 l-8 -8 M140 86 l8 -8"/>
+    <path class="mid" d="M0 124 C60 116 180 122 240 114 V150 H0Z"/>
+    <path class="ln" d="M96 40 c-14 0 -18 18 -6 26 c6 6 8 14 8 24 h44 c0 -10 2 -18 8 -24 c12 -8 8 -26 -6 -26 M96 40 c2 8 0 14 -4 18 M144 40 c-2 8 0 14 4 18 M100 52 H140"/>
+    <path class="ln" d="M108 52 v38 M116 52 v38 M124 52 v38 M132 52 v38"/>
+    <path class="ln" d="M44 50 c3 -3 6 -3 8 0 c2 -3 5 -3 8 0 M176 36 c3 -3 6 -3 8 0 c2 -3 5 -3 8 0 M190 54 c2 -2 4 -2 6 0 c2 -2 4 -2 6 0"/>
+  {% elif scene == 'arvore' %}
+    <circle cx="190" cy="34" r="9" class="glow"/>
+    <path class="far" d="M0 100 C60 92 160 98 240 90 V150 H0Z"/>
+    <path class="near" d="M120 22 c-26 0 -42 18 -36 38 c-14 8 -10 30 8 30 c4 10 20 12 28 6 c8 6 26 4 30 -6 c18 0 22 -22 8 -30 c6 -20 -12 -38 -38 -38Z"/>
+    <path class="ln" d="M120 22 c-26 0 -42 18 -36 38 c-14 8 -10 30 8 30 c4 10 20 12 28 6 c8 6 26 4 30 -6 c18 0 22 -22 8 -30 c6 -20 -12 -38 -38 -38Z"/>
+    <path class="mid" d="M114 96 h12 l4 20 h-20Z"/>
+    <path class="ln" d="M120 70 v40 M120 84 l-12 -10 M120 80 l12 -12 M110 116 c-6 2 -10 6 -12 10 M130 116 c6 2 10 6 12 10"/>
+    <circle cx="100" cy="52" r="2.4" class="glow"/><circle cx="138" cy="44" r="2.4" class="glow"/><circle cx="128" cy="66" r="2.4" class="glow"/><circle cx="106" cy="72" r="2.4" class="glow"/>
+    <path class="water" d="M160 150 C150 136 182 128 170 116 S200 104 240 106 V122 C214 120 196 128 200 136 S186 146 196 150Z"/>
+    <path class="ln" d="M176 136 h12 M206 118 h14"/>
+  {% elif scene == 'ovelha' %}
+    <path d="M150 22 a16 16 0 1 0 14 24 a12 12 0 1 1 -14 -24Z" class="glow"/>
+    <circle cx="40" cy="26" r="1.5" class="glow"/><circle cx="96" cy="16" r="1.2" class="glow"/><circle cx="210" cy="30" r="1.6" class="glow"/>
+    <path class="far" d="M0 96 C40 70 90 62 140 76 S210 96 240 90 V150 H0Z"/>
+    <path class="sheep" d="M110 66 c-4 -8 4 -14 10 -10 c4 -6 14 -4 14 4 c8 0 10 10 2 12 c0 6 -8 8 -12 4 c-4 4 -12 2 -12 -4 c-6 0 -8 -6 -2 -6Z"/>
+    <path class="ln" d="M110 66 c-4 -8 4 -14 10 -10 c4 -6 14 -4 14 4 c8 0 10 10 2 12 c0 6 -8 8 -12 4 c-4 4 -12 2 -12 -4 c-6 0 -8 -6 -2 -6Z M118 74 v6 M130 74 v6"/>
+    <path class="near" d="M136 60 c4 -4 10 -2 10 4 c0 4 -4 6 -8 4Z"/>
+    <path class="mid" d="M0 120 C60 108 150 118 240 106 V150 H0Z"/>
+    <path class="ln" d="M196 132 c0 -24 2 -40 10 -44 c6 -2 10 4 6 10"/>
+    <circle cx="58" cy="120" r="22" fill="url(#halo-{{ uid }})"/>
+    <path class="ln" d="M48 128 h20 l-3 6 h-14Z M58 114 v6"/>
+    <path class="glow" d="M58 112 c-4 -4 -2 -10 1 -12 c0 4 3 4 3 1 c3 4 2 9 -1 11Z"/>
+  {% else %}
+    <circle cx="176" cy="44" r="12" class="glow"/>
+    <path class="far" d="M0 96 C40 80 90 90 130 80 S210 76 240 86 V150 H0Z"/>
+    <path class="mid" d="M0 118 C60 104 150 116 240 104 V150 H0Z"/>
+    <path class="ln" d="M40 104 c6 -6 12 -6 18 0 M170 94 c6 -6 12 -6 18 0"/>
+  {% endif %}
+</svg>
+{%- endif %}
+{%- endmacro %}

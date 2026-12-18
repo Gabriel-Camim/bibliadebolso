@@ -1,0 +1,607 @@
+{
+ "slug": "jesus-em-marcos",
+ "title": "Quem é este, que até o vento obedece?",
+ "family": "necessidades",
+ "description": "Sete cenas do evangelho mais curto, com contexto e uma prática para cada dia.",
+ "need": "Você quer conhecer Jesus pelos relatos mais diretos, sem pressa e sem pressupostos.",
+ "introducao": "Marcos é o evangelho mais curto e o mais apressado: não tem nascimento nem genealogia, e a palavra imediatamente aparece o tempo todo. Jesus surge adulto no Jordão, chama pescadores, cura, acalma tempestades, alimenta multidões, ensina que grandeza é servir, sofre no Getsêmani e deixa um túmulo vazio. A tradição antiga liga o texto às lembranças de Pedro. Esta trilha percorre sete cenas, do batismo à ressurreição, sem pressupostos e sem pressa, com contexto e uma prática para cada dia, para quem quer conhecer Jesus pelos relatos mais diretos.",
+ "levar": [
+  "Conhecer Jesus pelas cenas mais diretas do evangelho de Marcos.",
+  "Perceber como Jesus responde ao medo, à necessidade e à ambição dos discípulos.",
+  "Deixar o final aberto de Marcos convidar você a continuar a história."
+ ],
+ "category": "jesus",
+ "icon": "book",
+ "colors": [
+  "#2f3f5a",
+  "#4d6286",
+  "#dfe8f6"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você atravessou Marcos do Jordão ao túmulo vazio. O evangelho termina com mulheres assustadas, quase em suspenso, como quem passa a história adiante. Agora é a sua vez de contar o que viu.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Começo: batismo e chamado",
+   "passagem": [
+    "MRK",
+    1,
+    9,
+    20
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Marcos não perde tempo. Não há nascimento, nem anjos, nem estrebaria. Jesus chega já adulto, entra na água e a história começa a correr. Repare no ritmo: palavras como \"imediatamente\" e \"logo\" pedem pressa, e também uma pergunta sobre o que andamos adiando.",
+   "contexto": "Marcos é o evangelho mais curto e mais direto. Começa com a pregação de João Batista, que, ecoando Isaías 40:3, chamava o povo a preparar o caminho do Senhor no deserto. Jesus vem de Nazaré, uma vila da Galileia, e é batizado por João no Jordão (v. 9). Depois o texto avança em passos rápidos: batismo, deserto, pregação, chamado dos primeiros discípulos. Simão, André, Tiago e João eram pescadores, gente de trabalho comum, com redes, barco e família. Marcos conta pouco sobre eles e quase nada sobre o que pensaram.",
+   "ensinamento": [
+    "O batismo traz uma cena de abertura: \"Tu és o meu Filho amado; tenho grande prazer em ti.\" (v. 11). Repare na ordem. Jesus ainda não pregou, não curou ninguém, não realizou nada. A voz fala antes de qualquer obra. Cristãos de diferentes tradições entendem o batismo de modos diversos, mas muitos leitores veem aqui um começo marcado por identidade e amor, e só depois por tarefa.",
+    "Em seguida, \"Imediatamente o Espírito o impeliu para o deserto\" (v. 12). Marcos conta pouco: quarenta dias, tentação, animais selvagens, anjos que serviam (v. 13). Não descreve as tentações, ao contrário de outros evangelhos. Deixa o essencial em silêncio: o caminho começa num lugar difícil, e Jesus não o atravessa sozinho. Depois, Jesus anuncia: \"O tempo está cumprido, e o Reino de Deus está próximo! Arrependam-se e creiam no evangelho.\" (v. 15). Arrepender-se aqui é mudar de direção, não se afundar em culpa.",
+    "Então vem o chamado à beira do mar. Jesus diz: \"Sigam-me, e eu farei de vocês pescadores de homens.\" (v. 17). Marcos conta que \"Imediatamente eles deixaram as suas redes e o seguiram\" (v. 18). Ele não explica o que Simão e André sentiram, nem o que disseram em casa. Com Tiago e João, o texto observa que deixaram o pai, Zebedeu, no barco com os empregados (v. 20). Marcos apenas registra o passo dado, sem prometer que as dúvidas desaparecem. Talvez o convite para nós seja pequeno: dar o passo que está ao alcance, sem esperar entender tudo."
+   ],
+   "palavra_chave": {
+    "termo": "Imediatamente (grego euthýs)",
+    "texto": "Marcos usa essa palavra dezenas de vezes. Nesta passagem, a tradução traz \"Imediatamente\" nos v. 12, 18 e 20, e \"Logo\" no v. 10. Ela dá ao evangelho um ritmo de urgência, como se a história não parasse de avançar. Não é uma ordem para agir sem pensar, mas uma marca do estilo de Marcos: quando Jesus chama, algo se move."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      3,
+      3
+     ],
+     "texto": "\"Preparem o caminho do SENHOR no deserto!\" Marcos abre seu evangelho com essa voz no deserto, e a cena do Jordão mostra que o caminho preparado leva a Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      2,
+      7,
+      7
+     ],
+     "texto": "O salmo diz: \"Você é meu filho. Hoje eu me tornei seu pai.\" Não é a mesma frase da voz do batismo, mas muitos leitores ouvem aqui um eco: a palavra de Deus a um rei escolhido ajuda a entender o que a voz do céu diz sobre Jesus."
+    },
+    {
+     "ref": [
+      "ISA",
+      42,
+      1,
+      1
+     ],
+     "texto": "O servo em quem Deus se agrada e sobre quem coloca o seu Espírito lembra a cena do batismo, com o Espírito descendo e a voz do céu."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      2,
+      2
+     ],
+     "texto": "Moisés lembra ao povo os quarenta anos no deserto, tempo de prova. Os quarenta dias de Jesus no deserto despertam esse eco."
+    },
+    {
+     "ref": [
+      "1KI",
+      19,
+      19,
+      21
+     ],
+     "texto": "Elias lança o manto sobre Eliseu, que está arando, e Eliseu deixa os bois e vai atrás dele. A semelhança é o chamado que interrompe o trabalho. A diferença é clara: Eliseu pede para beijar o pai e a mãe antes, volta, prepara uma refeição e só então segue Elias. Em Marcos, o \"imediatamente\" dos pescadores é mais direto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Marcos não traz o nascimento de Jesus e começa pela pregação de João Batista. Muitos estudiosos veem nisso uma escolha de estilo: ele vai direto à vida pública de Jesus e ao seu chamado."
+   },
+   "pergunta": "Que pequena coisa você vem empurrando para depois, e o que mudaria se desse esse passo hoje?",
+   "pergunta_grupo": "Por que será que Marcos conta tão pouco sobre o que os pescadores sentiram ao deixar as redes? O que isso nos diz sobre o modo de responder a um chamado?",
+   "pratica": "Escolha uma coisa pequena que você vem adiando, uma conversa, um pedido de desculpas, um hábito. Dê o primeiro passo hoje, em poucos minutos, sem esperar sentir-se pronto.",
+   "oracao": "Deus, obrigado por me chamar de filho amado antes de eu fazer qualquer coisa. Dá-me coragem para largar as minhas redes pequenas e dar o passo que tenho adiado. Fica comigo no deserto e na estrada. Amém.",
+   "frase": "Sigam-me, e eu farei de vocês pescadores de homens. (Mc 1:17)",
+   "chave": [
+    "MRK",
+    1,
+    17
+   ]
+  },
+  {
+   "titulo": "Quatro amigos e um telhado",
+   "passagem": [
+    "MRK",
+    2,
+    1,
+    12
+   ],
+   "chave": [
+    "MRK",
+    2,
+    5
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     17,
+     20
+    ]
+   ],
+   "abertura": "Uma casa cheia, uma porta bloqueada e um homem que não pode andar. Quatro amigos não aceitam o 'não dá'. Leia a cena e repare no que Jesus enxerga primeiro, antes de qualquer milagre.",
+   "contexto": "Jesus entra novamente em Cafarnaum e logo se ouve que ele está em casa. A multidão é tanta que \"não havia mais lugar, nem mesmo perto da porta\" (v. 2). Sem conseguir chegar até ele, os quatro homens removem o telhado e baixam a maca diante de Jesus (v. 4). Lucas conta a mesma cena e acrescenta que havia fariseus e mestres da lei sentados ali, e que os homens subiram ao telhado (Lc 5:17-19). Entre os presentes, alguns escribas pensam consigo mesmos, sem dizer nada em voz alta (v. 6). A cena reúne, então, três grupos: os que carregam, o que é carregado e os que questionam.",
+   "ensinamento": [
+    "Marcos nota um detalhe fácil de perder: \"Jesus, vendo a fé deles\" (v. 5). O que ele vê é a fé dos amigos, que se mostra em ação: trazer, remover o telhado, baixar a maca (v. 3-4). Lucas acrescenta que eles subiram ao telhado (Lc 5:19). O texto não registra palavras deles. O paralítico também não pede nada. Mesmo assim, Jesus responde. A fé aqui é cuidado concreto de quem não aceita deixar o outro sozinho com a sua necessidade.",
+    "Então vem a surpresa: \"Filho, os seus pecados estão perdoados\" (v. 5). O texto não diz o que as pessoas esperavam, mas uma leitura possível é que a cura fosse o pedido mais óbvio, e Jesus começa por outro lugar. Também é possível ouvir em \"Filho\" uma palavra de proximidade. Os escribas pensam: \"Quem pode perdoar pecados senão somente Deus?\" (v. 7). A pergunta deles é séria, e Jesus a leva a sério. Ele responde com um sinal visível: \"levante-se, pegue a sua maca e vá para a sua casa\" (v. 11). Ele une esse sinal à autoridade de perdoar pecados (v. 10). Cristãos de diferentes tradições leem esse momento como um dos sinais de quem Jesus é.",
+    "O fim é simples e bonito: o homem \"se levantou, pegou imediatamente a maca e saiu diante de todos\" (v. 12). A maca, que o carregava, agora é carregada por ele. Todos ficam maravilhados e glorificam a Deus. A lição não promete que toda necessidade seja resolvida do mesmo modo. Ela mostra que Jesus enxerga a pessoa inteira, o corpo e o coração, e que ninguém precisa chegar até ele sozinho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      3,
+      3
+     ],
+     "texto": "O salmista louva a Deus, \"que perdoa todos os seus pecados, que cura todas as suas doenças\". Na casa de Cafarnaum, perdão e cura aparecem juntos diante dos olhos de todos."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      25,
+      25
+     ],
+     "texto": "Deus diz: \"Eu, eu mesmo, sou o que apaga as suas transgressões por amor de mim\". Isso ajuda a entender a pergunta dos escribas: perdoar pecados é coisa de Deus."
+    },
+    {
+     "ref": [
+      "ECC",
+      4,
+      9,
+      10
+     ],
+     "texto": "\"Melhor é serem dois do que um\", e, se caírem, um levantará o seu companheiro. Os quatro amigos vivem essa sabedoria de forma literal."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      2,
+      2
+     ],
+     "texto": "Paulo pede: \"Carreguem os fardos uns dos outros\". Os quatro homens carregam a maca, e o gesto mostra como essa palavra pode ser vivida na prática."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Marcos diz que os amigos removeram o telhado e Lucas fala em subir ao telhado e descer pelas telhas. Estudiosos discutem como era a construção da casa e como eles chegaram lá em cima. Por isso, os detalhes físicos da cena são reconstruções possíveis, não certezas."
+   },
+   "pergunta": "Quem carregou você quando você não conseguia chegar sozinho, e a quem você poderia servir assim?",
+   "pergunta_grupo": "O que nosso grupo pode fazer, de modo concreto, para levar alguém até Jesus esta semana?",
+   "pratica": "Pense em uma pessoa que está cansada ou sem forças. Hoje, mande uma mensagem, faça uma visita ou ofereça uma ajuda prática, e ore por ela.",
+   "oracao": "Senhor Jesus, tu vês o que está por trás do que pedimos. Obrigado por quem me carregou até ti. Torna-me um amigo que não desiste. Perdoa o que pesa em mim e me levanta para caminhar. Amém.",
+   "frase": "Jesus, vendo a fé deles, disse ao paralítico: Filho, os seus pecados estão perdoados. (Mc 2:5)"
+  },
+  {
+   "titulo": "A tempestade",
+   "passagem": [
+    "MRK",
+    4,
+    35,
+    41
+   ],
+   "chave": [
+    "MRK",
+    4,
+    40
+   ],
+   "apoio": [
+    [
+     "PSA",
+     107,
+     28,
+     30
+    ]
+   ],
+   "abertura": "Quase todo mundo já viveu uma noite em que tudo parecia afundar e Deus parecia dormir. Esta cena de Marcos não esconde esse sentimento. Leia reparando em quem Jesus atende primeiro, e em como ele trata a pergunta assustada dos discípulos.",
+   "contexto": "Jesus acabou de ensinar a multidão por parábolas, à beira do lago. Ao cair da tarde, ele diz: \"Passemos para o outro lado\" (v. 35). A ordem é dele, e o destino também. O lago é cercado de colinas, e muitos estudiosos explicam que o vento pode descer delas e levantar ondas de repente. É provável que alguns discípulos, pescadores de profissão, conhecessem bem esse lago, mas o texto não diz isso. O que ele diz é que o barco \"já estava se enchendo de água\" (v. 37). A situação era séria, mesmo para quem entendia de barcos.",
+   "ensinamento": [
+    "O detalhe mais humano da cena é este: Jesus estava \"na popa, dormindo sobre um travesseiro\" (v. 38). Os discípulos o acordam com uma pergunta que soa como acusação: \"Mestre, não te importas que pereçamos?\" Não é uma oração educada. É a pergunta crua de quem tem medo. Marcos a registra sem suavizar, e isso já diz algo: a Bíblia deixa espaço para a pergunta honesta.",
+    "Repare na ordem do que Jesus faz. Primeiro ele \"repreendeu o vento e disse ao mar: ‘Paz! Aquiete-se!’\" (v. 39). Só depois se volta para os discípulos. A tempestade é tratada como algo que precisa ser contido, e o resultado é \"grande calmaria\". Só então vem a pergunta a eles: \"Por que vocês estão com tanto medo?\" (v. 40). Jesus não corrige o medo antes de socorrer. Ele age, e depois conversa. Muitos leitores veem aí um cuidado: o socorro não espera que a nossa fé esteja em ordem.",
+    "A reação final surpreende: eles \"ficaram com muito medo\" (v. 41). O medo da tempestade dá lugar a outro, o espanto diante de quem manda no vento. A pergunta deles, \"Quem é este?\", é uma das perguntas centrais do Evangelho de Marcos. A tempestade não foi apenas um problema resolvido. Foi uma revelação sobre quem estava no barco. Isso não explica por que algumas tempestades demoram a passar, mas indica onde colocar o olhar: em quem está conosco."
+   ],
+   "palavra_chave": {
+    "termo": "Repreendeu (grego epitimáō)",
+    "texto": "O verbo traduzido por \"repreendeu\" (v. 39) é o mesmo que Marcos usa quando Jesus manda calar um espírito impuro (Mc 1:25). Ao usá-lo aqui, o evangelista mostra Jesus falando com o vento e o mar com firmeza e autoridade, como quem ordena que algo hostil se acalme."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      107,
+      28,
+      30
+     ],
+     "texto": "\"Então clamam ao SENHOR em sua angústia, e ele os tira da sua aflição.\" O salmo descreve gente em apuros que clama a Deus e é atendida, e fala de tempestade que vira calmaria. Os discípulos vivem a mesma cena, com Jesus no barco."
+    },
+    {
+     "ref": [
+      "PSA",
+      89,
+      9,
+      9
+     ],
+     "texto": "O salmista diz a Deus: \"Tu dominas o ímpeto do mar. Quando as suas ondas se levantam, tu as acalmas.\" Em Marcos, Jesus faz o que Israel cantava que Deus fazia."
+    },
+    {
+     "ref": [
+      "JON",
+      1,
+      4,
+      6
+     ],
+     "texto": "Jonas também dorme no meio de uma grande tempestade, nas partes mais profundas do navio, e é o capitão do navio quem o acorda. Há um contraste claro: Jonas dormia depois de fugir de Deus, e o capitão o chama para clamar por socorro. Em Marcos, Jesus dorme no barco e os discípulos o acordam pedindo ajuda a ele mesmo, que acalma a tempestade."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      1,
+      2
+     ],
+     "texto": "O salmo afirma que Deus é refúgio e fortaleza, socorro bem presente na angústia, e que por isso não temeremos, ainda que a terra mude. É a mesma confiança que Jesus procura despertar nos discípulos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O lago que Marcos chama de mar é de água doce e fica abaixo do nível do mar, cercado de colinas. Há quem sugira que isso ajude a explicar ventos repentinos na região, mas o texto bíblico não entra nesse detalhe: ele destaca quem acalma a tempestade."
+   },
+   "pergunta": "Qual é a sua tempestade agora? Que pergunta honesta você ainda não levou a Deus, com medo de parecer falta de fé?",
+   "pergunta_grupo": "Jesus acalma o vento antes de falar sobre a fé. O que isso sugere sobre como podemos cuidar de quem está com medo?",
+   "pratica": "Hoje, escreva em uma frase simples a pergunta que você tem feito sobre a sua tempestade, do jeito que ela vem. Leia-a em voz alta a Deus, sem enfeitar.",
+   "oracao": "Senhor, tu conheces o vento que me assusta. Não sei por que a travessia está tão difícil, e às vezes te sinto longe. Escuta a minha pergunta com paciência. Fica no meu barco, acalma o que eu não consigo acalmar e me ensina a confiar em ti. Amém.",
+   "frase": "Ele despertou, repreendeu o vento e disse ao mar: Paz! (Mc 4:39)"
+  },
+  {
+   "titulo": "Pães repartidos",
+   "passagem": [
+    "MRK",
+    6,
+    30,
+    44
+   ],
+   "chave": [
+    "MRK",
+    6,
+    37
+   ],
+   "apoio": [
+    [
+     "2KI",
+     4,
+     42,
+     44
+    ]
+   ],
+   "abertura": "Os discípulos voltaram cansados e sem tempo nem para comer. Então chegou uma multidão. A reação deles é muito humana: mandar todo mundo embora. Jesus propõe outra saída, e ela começa com uma pergunta simples sobre o que já estava ao alcance.",
+   "contexto": "Os apóstolos acabavam de voltar de uma missão e contaram a Jesus tudo o que haviam feito e ensinado (v. 30). Jesus os convida a um lugar deserto para descansar, mas a multidão chega primeiro, a pé, vinda de todas as cidades (v. 32-33). Em vez de se irritar, Jesus \"teve compaixão deles, porque eram como ovelhas sem pastor\" (v. 34). A imagem do pastor é conhecida na Bíblia: ela lembra o povo que precisa de quem o conduza e cuide dele. A cena acontece num lugar deserto, longe de comércio, e já é tarde.",
+   "ensinamento": [
+    "Os discípulos fazem uma conta razoável: o lugar é deserto, a hora é tardia, o povo precisa comprar pão (v. 35-36). Não é maldade, é realismo. Mas Jesus responde: \"Deem-lhes vocês mesmos de comer\" (v. 37). A ordem parece impossível, e eles dizem isso: duzentos denários de pão seriam uma quantia enorme. A pergunta de Jesus muda o foco da falta para o que existe: \"Quantos pães vocês têm? Vão ver.\" (v. 38).",
+    "A resposta é pequena: \"Cinco, e dois peixes\" (v. 38). Jesus manda o povo se sentar em grupos na grama verde, e então age em gestos simples: toma os pães e os peixes, olha para o céu, abençoa, parte e dá aos discípulos para que distribuam (v. 41). Repare no detalhe: o alimento passa pelas mãos deles. Os discípulos não produzem o milagre, mas participam dele. Jesus parte do que eles tinham, por pouco que fosse.",
+    "O resultado é claro: \"Todos comeram e ficaram satisfeitos\" (v. 42). Ainda sobraram doze cestos (v. 43), e o texto registra cinco mil homens que comeram (v. 44). A lição não promete que Deus fará tudo o que quisermos, nem nos pede culpa pelo que falta. Ela mostra que Jesus começa pelo que já está em nossas mãos, mesmo quando parece pouco demais."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "2KI",
+      4,
+      42,
+      44
+     ],
+     "texto": "Eliseu manda dar ao povo vinte pães de cevada, e o servo pergunta se isso bastaria para cem homens. A palavra do SENHOR diz que comerão e ainda sobrará, e assim acontece. A cena ecoa a de Marcos: pouco pão, muita gente e sobra."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      2
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" Marcos diz que Jesus viu ovelhas sem pastor e teve compaixão. O salmo ajuda a ouvir esse cuidado de pastor na cena da grama verde."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      8,
+      11
+     ],
+     "texto": "João conta a mesma cena e acrescenta que os cinco pães de cevada e os dois peixes estavam com um rapaz. André pergunta o que é isso para tantos, e mesmo assim Jesus toma os pães, dá graças e distribui."
+    },
+    {
+     "ref": [
+      "MAT",
+      14,
+      15,
+      21
+     ],
+     "texto": "Mateus traz o mesmo paralelo: os discípulos pedem que Jesus despeça as multidões, e ele responde que eles mesmos lhes deem algo para comer. Os dois evangelhos guardam a mesma ordem de Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A multiplicação dos pães é narrada nos quatro evangelhos (Mt 14, Mc 6, Lc 9 e Jo 6). Alguns leitores sugerem que isso mostra o peso da cena na memória das primeiras comunidades, mas essa é uma leitura possível, não algo que o texto afirme."
+   },
+   "pergunta": "O que você tem em mãos, mesmo que pareça pouco, e ainda não colocou diante de Jesus?",
+   "pergunta_grupo": "Em que situações da nossa comunidade é mais fácil dizer ‘despeça-os’ do que ‘deem-lhes vocês mesmos de comer’?",
+   "pratica": "Hoje, separe algo pequeno que você tem (um tempo, uma refeição, uma visita, uma palavra) e ofereça a alguém que precisa.",
+   "oracao": "Senhor, tantas vezes olho para o que falta e esqueço o que tenho. Toma o pouco que trago, abençoa e reparte por minhas mãos. Dá-me um coração como o teu, que enxerga a multidão com compaixão. Amém.",
+   "frase": "Deem-lhes vocês mesmos de comer. (Mc 6:37)"
+  },
+  {
+   "titulo": "Quem é o maior",
+   "passagem": [
+    "MRK",
+    10,
+    35,
+    45
+   ],
+   "apoio": [
+    [
+     "PHP",
+     2,
+     5,
+     8
+    ]
+   ],
+   "abertura": "Quase todo mundo já quis ser reconhecido, ter um lugar à mesa, ser lembrado. Marcos mostra dois amigos de Jesus fazendo esse pedido de frente, sem disfarce. A resposta de Jesus vira de cabeça para baixo o que costumamos chamar de grandeza.",
+   "contexto": "Pouco antes, Jesus havia dito aos discípulos que seria entregue, condenado e morto (Mc 10:33-34). Em seguida, Tiago e João pedem os lugares à direita e à esquerda dele, ‘na sua glória’ (v. 37). Eles pensavam num reino com tronos. Jesus fala de um cálice e de um batismo, imagens que no contexto apontam para o sofrimento que o esperava. Os outros dez ficam indignados (v. 41), o que sugere que o desejo de ser o primeiro não era só dos dois. A conversa acontece no caminho para Jerusalém.",
+   "ensinamento": [
+    "O pedido dos dois começa de um jeito curioso: \"queremos que o senhor faça por nós o que lhe pedirmos\" (v. 35). Jesus não se irrita. Pergunta: \"O que vocês querem que eu lhes faça?\" (v. 36). Ele deixa o desejo vir à tona antes de corrigi-lo. Depois diz: \"Vocês não sabem o que estão pedindo\" (v. 38). Eles queriam a glória sem enxergar o caminho até ela. Dizem \"Somos capazes\", e Jesus responde que eles beberão o cálice e serão batizados com o batismo dele (v. 39). Muitos leitores entendem que essas imagens apontam para o sofrimento que também os esperava, mas o texto não detalha isso aqui. Sobre os lugares de honra, Jesus diz que cabem àqueles para quem foram preparados (v. 40).",
+    "Então Jesus chama todos os doze e compara dois modelos. Os governantes das nações \"as dominam, e os seus líderes exercem autoridade sobre elas\" (v. 42). \"Mas não será assim entre vocês\" (v. 43). A grandeza na comunidade de Jesus se mede ao contrário: \"quem quiser tornar-se grande entre vocês deverá ser o seu servo\" (v. 43). E quem quiser ser o primeiro deverá ser \"escravo de todos\" (v. 44). Jesus não condena a vontade de fazer algo grande. Ele muda o que significa ser grande.",
+    "O fundamento vem no último versículo: \"o próprio Filho do Homem não veio para ser servido, mas para servir e dar a sua vida como resgate por muitos\" (v. 45). Jesus não pede aos discípulos nada que ele mesmo não faça. Cristãos de diferentes tradições refletem de maneiras variadas sobre o sentido do ‘resgate’, mas todos reconhecem aqui um Mestre que serve até o fim. Filipenses 2:5-8 fala do mesmo caminho, e muitos estudiosos propõem que esse trecho seja um hino antigo: Cristo \"esvaziou a si mesmo, assumindo a forma de servo\" (Fp 2:7). Servir, então, não é um castigo para os pequenos. É o jeito de Jesus ser grande."
+   ],
+   "palavra_chave": {
+    "termo": "Servo (grego diákonos)",
+    "texto": "Em \"deverá ser o seu servo\" (v. 43), a palavra grega é diákonos, de onde vem ‘diácono’. É um termo ligado a quem presta serviço a outros. No v. 44, \"escravo\" traduz doûlos, palavra que indica uma condição de submissão total a outro. Os dois termos juntos mostram como a inversão de Jesus é radical."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PHP",
+      2,
+      5,
+      8
+     ],
+     "texto": "Paulo diz que Cristo \"esvaziou a si mesmo, assumindo a forma de servo\". É o mesmo caminho de Marcos 10:45 contado em outra voz: quem tinha o direito de ser servido escolheu servir."
+    },
+    {
+     "ref": [
+      "MRK",
+      9,
+      33,
+      35
+     ],
+     "texto": "Antes, no caminho, os discípulos discutiam quem era o maior. Jesus responde que quem quiser ser o primeiro será \"o último de todos, e o servo de todos\". O tema volta porque custa a ser aprendido."
+    },
+    {
+     "ref": [
+      "JHN",
+      13,
+      12,
+      15
+     ],
+     "texto": "Depois de lavar os pés dos discípulos, Jesus diz que deu o exemplo para que eles façam também. O serviço deixa de ser ideia e vira gesto."
+    },
+    {
+     "ref": [
+      "ISA",
+      53,
+      10,
+      12
+     ],
+     "texto": "O texto de Isaías fala de um servo que \"levou os pecados de muitos\". Muitos leitores cristãos ouvem eco dele na expressão \"por muitos\" de Marcos 10:45."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      13,
+      13
+     ],
+     "texto": "Paulo pede que, por meio do amor, sejamos \"servos uns dos outros\". Mostra que a inversão de Jesus é um modo de viver da comunidade, e não só uma cena isolada."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Mateus, quem se aproxima de Jesus com o pedido é a mãe dos filhos de Zebedeu (Mt 20:20). Em Marcos, o pedido sai da boca de Tiago e João (v. 35). Há quem veja dois relatos do mesmo episódio com ênfases diferentes, e há quem proponha outras formas de harmonizar as duas versões. O texto não resolve a questão."
+   },
+   "pergunta": "Em que situação você tem desejado ser notado e reconhecido, e o que mudaria se escolhesse servir?",
+   "pergunta_grupo": "Onde vocês veem, na comunidade ou na família, a diferença entre exercer autoridade e servir? O que ajudaria a viver o v. 43?",
+   "pratica": "Escolha hoje um serviço pequeno que ninguém vai ver nem agradecer: lavar uma louça, arrumar algo para outra pessoa, ajudar sem contar. Faça em silêncio.",
+   "oracao": "Senhor Jesus, tu não vieste para ser servido, mas para servir. Cura em mim a vontade de aparecer e de ser o primeiro. Ensina-me a servir sem ser visto e sem esperar agradecimento. Que eu aprenda contigo o que é ser grande. Amém.",
+   "frase": "O Filho do Homem veio para servir e dar a sua vida. (Mc 10:45)",
+   "chave": [
+    "MRK",
+    10,
+    45
+   ]
+  },
+  {
+   "titulo": "Getsêmani",
+   "passagem": [
+    "MRK",
+    14,
+    32,
+    42
+   ],
+   "apoio": [
+    [
+     "HEB",
+     5,
+     7,
+     8
+    ]
+   ],
+   "abertura": "Quase todo mundo já orou com medo. Às vezes a gente tenta disfarçar até na oração, como se Deus não soubesse. No Getsêmani, Jesus mostra outro caminho: dizer ao Pai exatamente o que sente, sem esconder nada.",
+   "contexto": "Estamos na noite da prisão de Jesus. Ele chega com os discípulos a um lugar chamado Getsêmani (v. 32). Leva consigo Pedro, Tiago e João, e Marcos diz que ele \"começou a ficar muito angustiado e aflito\" (v. 33). É um retrato raro: o Mestre sem pose, pedindo companhia e vigilância. A palavra ‘cálice’ aparece na oração de Jesus (v. 36). No Antigo Testamento, o cálice às vezes é imagem do juízo de Deus, como em Isaías 51:17, e muitos leitores a entendem assim aqui. Cristãos de diferentes tradições refletem de modos variados sobre o que esse cálice significa, mas todos reconhecem a seriedade da hora.",
+   "ensinamento": [
+    "Jesus não começa com palavras bonitas. Começa com a verdade: \"A minha alma está profundamente triste, até a morte\" (v. 34). Ele diz isso aos amigos e depois diz ao Pai. Prostrado em terra, pede que, se fosse possível, aquela hora passasse dele (v. 35). Não há vergonha em pedir alívio. A fé que aparece aqui não é ausência de medo, é levar o medo para dentro da oração.",
+    "O centro da cena é a própria oração: \"Aba, Pai, todas as coisas te são possíveis. Por favor, afasta de mim este cálice. Contudo, não o que eu desejo, mas o que tu desejas\" (v. 36). Repare na ordem. Primeiro vem a intimidade, ‘Aba, Pai’. Depois o pedido sincero. Por fim a entrega. O ‘contudo’ não apaga o desejo anterior, ele o coloca nas mãos de Deus. Marcos conta que Jesus se afastou de novo e orou \"dizendo as mesmas palavras\" (v. 39). Isso sugere que voltar a Deus com o mesmo pedido, mais de uma vez, pode ser parte de uma oração sincera.",
+    "Enquanto isso, os discípulos dormem. Jesus os repreende com uma pergunta direta a Pedro: \"Não pôde vigiar nem uma hora?\" (v. 37). No mesmo passo, reconhece o limite humano: \"O espírito, na verdade, está disposto, mas a carne é fraca\" (v. 38). Ele leva a sério a falha deles e conhece a fraqueza deles. O texto de Hebreus ajuda a ler a cena: ele ofereceu \"orações e súplicas, com intenso clamor e lágrimas\" (Hb 5:7). Quem sofre pode encontrar nele alguém que passou por isso. E, ao fim, Jesus diz: \"Levantem-se! Vamos!\" (v. 42). A oração não tira a noite escura, mas dá pés para atravessá-la."
+   ],
+   "palavra_chave": {
+    "termo": "Aba (aramaico)",
+    "texto": "‘Aba’ é a palavra aramaica para ‘pai’, usada no convívio familiar. Marcos a conserva no original e depois a traduz como \"Pai\" (v. 36). Ela mostra que, mesmo na hora mais pesada, Jesus ora com confiança de filho. Paulo também usa a expressão ao falar da vida dos que pertencem a Deus (Rm 8:15)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "HEB",
+      5,
+      7,
+      7
+     ],
+     "texto": "O autor de Hebreus lembra que Jesus ofereceu \"orações e súplicas, com intenso clamor e lágrimas\". Isso mostra que a angústia do Getsêmani foi real, e que levar a dor a Deus é um caminho que Jesus mesmo percorreu."
+    },
+    {
+     "ref": [
+      "HEB",
+      5,
+      8,
+      8
+     ],
+     "texto": "\"embora fosse Filho, aprendeu a obediência por meio das coisas que sofreu.\" O versículo ajuda a entender o ‘contudo’ de Jesus: obediência que passa pela dor, não por cima dela."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      39,
+      39
+     ],
+     "texto": "Mateus conta a mesma cena e registra o pedido de Jesus ao Pai: \"afasta de mim este cálice; contudo, não seja como eu desejo, mas como tu desejas.\" Ler os dois relatos juntos mostra que a entrega na oração foi lembrada em mais de um evangelho."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      15,
+      15
+     ],
+     "texto": "Paulo lembra que o clamor \"Aba! Pai!\" também está na boca de quem recebeu o Espírito de adoção. A oração de Jesus no Getsêmani se torna modelo de confiança filial para quem ora com medo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O texto de Marcos só diz que era ‘um lugar chamado Getsêmani’ (v. 32). Pela tradição, o nome costuma ser ligado a ‘prensa de azeite’ e o lugar, situado perto de Jerusalém, no monte das Oliveiras. Essas informações vêm de fora desta passagem e não são provadas por ela."
+   },
+   "pergunta": "Que medo você tem evitado levar a Deus por achar que ele não deveria existir em quem tem fé?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser companhia para quem está angustiado, sem dormir nem apressar a dor da pessoa?",
+   "pratica": "Hoje, escreva em duas ou três frases o que você teme. Leia isso a Deus em voz baixa e termine com: ‘Contudo, não o que eu desejo, mas o que tu desejas.’",
+   "oracao": "Pai, tu sabes do meu medo antes de eu dizer. Hoje eu o digo sem enfeite. Ouve o que eu desejo e segura o que eu não entendo. Dá-me coragem para me levantar e caminhar contigo. Amém.",
+   "frase": "Aba, Pai, todas as coisas te são possíveis. (Mc 14:36)",
+   "chave": [
+    "MRK",
+    14,
+    36
+   ]
+  },
+  {
+   "titulo": "O túmulo vazio",
+   "passagem": [
+    "MRK",
+    16,
+    1,
+    8
+   ],
+   "chave": [
+    "MRK",
+    16,
+    6
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     3,
+     8
+    ]
+   ],
+   "abertura": "O Evangelho de Marcos, em muitos manuscritos antigos, termina de um jeito que desconcerta: mulheres tomadas de tremor e espanto, um túmulo aberto e silêncio. Parece faltar algo. Talvez o final seja justamente o convite: a história não acaba na página, ela continua em quem lê.",
+   "contexto": "Depois da crucificação, veio o sábado, dia de descanso. Passado ele, três mulheres compraram especiarias para ungir o corpo de Jesus (v. 1). Era um gesto de cuidado com quem elas davam por morto. Elas saem bem cedo, no primeiro dia da semana, e a preocupação delas é prática: quem rolaria a pedra? Muitos estudiosos observam que, em muitos manuscritos antigos, o Evangelho termina no versículo 8. Versões posteriores acrescentaram um final mais longo. As tradições cristãs leem esses acréscimos de modos diferentes, e a lição fica com o texto que todos reconhecem.",
+   "ensinamento": [
+    "As mulheres chegam com uma preocupação pequena e concreta: \"Quem rolará para nós a pedra da entrada do sepulcro?\" (v. 3). Elas não esperavam nenhuma surpresa. Mas ao olhar para cima, viram \"que a pedra havia sido rolada\" (v. 4). Antes de qualquer explicação, o problema que elas carregavam já tinha sido resolvido por outro. Muitas vezes a história de Deus começa assim: ele age antes de nós termos terminado de nos preocupar.",
+    "O jovem de túnica branca diz o essencial: \"Ele ressuscitou! Ele não está aqui.\" (v. 6). Em seguida vem uma tarefa: ir dizer aos discípulos e a Pedro que Jesus vai à frente deles para a Galileia (v. 7). Repare em Pedro, citado pelo nome. Os Evangelhos contam que ele havia negado Jesus (Mc 14:66-72), e a mensagem o inclui mesmo assim. A Galileia é a região onde Jesus vinha caminhando com os discípulos, e o texto promete que lá eles o verão. O Ressuscitado não chama de volta para um palco, mas para o caminho.",
+    "Então vem o final abrupto: \"Elas saíram, e fugiram do sepulcro, pois estavam tomadas de tremor e espanto\" (v. 8). O versículo termina dizendo que elas \"não disseram nada a ninguém; pois estavam com medo\". É um final honesto sobre o medo. Mas o próprio texto mostra que o silêncio não foi a última palavra: sabemos da ressurreição porque alguém falou. Paulo, escrevendo aos coríntios, resume o que foi transmitido: Cristo morreu, foi sepultado, ressuscitou e apareceu a muitos (1Co 15:3-8). Assim, o final aberto de Marcos pergunta ao leitor: e você, o que fará com esta notícia?"
+   ],
+   "palavra_chave": {
+    "termo": "Ressuscitou (grego egérthē, de egeírō)",
+    "texto": "O verbo em \"Ele ressuscitou!\" (v. 6) é egérthē, uma forma do verbo egeírō, que significa ‘levantar’ ou ‘despertar’. Egérthē está no aoristo passivo, o que muitos leitores entendem como indicação de que Jesus foi levantado por Deus. O verbo egeírō aparece em outras passagens do Novo Testamento ligadas à ressurreição."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1CO",
+      15,
+      3,
+      4
+     ],
+     "texto": "Paulo diz que Cristo morreu, foi sepultado e \"ressuscitou ao terceiro dia, segundo as Escrituras\". É um anúncio paralelo ao do jovem no túmulo: os dois proclamam a ressurreição, e Paulo acrescenta a morte pelos pecados e o sepultamento num resumo da fé."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      5,
+      5
+     ],
+     "texto": "Paulo cita que Jesus \"apareceu a Cefas\", o nome de Pedro. Isso complementa a menção especial a Pedro em Marcos 16:7: a mensagem o alcançou, e o Ressuscitado também apareceu a ele."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      6,
+      6
+     ],
+     "texto": "Paulo lembra que Jesus apareceu a mais de quinhentos irmãos de uma só vez, e que a maioria ainda vivia. O silêncio das mulheres no final de Marcos não impediu que muitos testemunhassem."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      8,
+      8
+     ],
+     "texto": "Paulo diz que apareceu a ele \"como a um nascido fora de tempo\". Mostra que o anúncio alcança até quem chega tarde."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos manuscritos antigos terminam Marcos no versículo 8, e outros trazem um final mais longo (Mc 16:9-20) ou um final curto. Estudiosos discutem se Marcos quis terminar ali, de propósito, ou se o final original se perdeu. Cristãos de diferentes tradições leem esses acréscimos de maneiras diversas."
+   },
+   "pergunta": "Qual \"pedra\" você teme não conseguir mover, e o que mudaria se Deus já tivesse cuidado dela?",
+   "pergunta_grupo": "O que o medo das mulheres nos diz sobre como a fé começa? E o que nos faz continuar a história que Marcos deixa aberta?",
+   "pratica": "Hoje, conte a uma pessoa de confiança uma coisa que você recebeu de Deus, mesmo que seja pequena. Fale com simplicidade, sem medo de errar as palavras.",
+   "oracao": "Senhor, tantas vezes carrego pedras que não consigo mover. Obrigado porque o túmulo está aberto e tu vais à minha frente. Dá-me coragem quando eu tiver medo, para que eu leve adiante a notícia que recebi. Amém.",
+   "frase": "Ele ressuscitou! Ele não está aqui. (Mc 16:6)"
+  }
+ ],
+ "cover": "barco",
+ "deuterocanonico": false
+}

@@ -1,0 +1,971 @@
+{
+ "slug": "exodo-da-escravidao-a-alianca",
+ "title": "Êxodo: o mar se abre, a lei desce",
+ "family": "livros",
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#5e2f26",
+  "#83483b",
+  "#f5dcc8"
+ ],
+ "cover": "subida",
+ "minutes": 12,
+ "description": "Doze passos do Egito ao Sinai: o clamor ouvido, o nome revelado, a Páscoa, o mar, o maná, os mandamentos, o bezerro de ouro e a glória que enche a tenda.",
+ "need": "Você se sente preso a algo que não escolheu e quer ver como Deus conduz um povo da escravidão à liberdade.",
+ "introducao": "Êxodo quer dizer saída. O livro começa com um povo esmagado por trabalho forçado e termina com Deus morando no meio desse povo. Entre um ponto e outro há parteiras corajosas, um líder relutante, uma noite de Páscoa, um mar aberto, pão que cai do céu e uma aliança no monte. Há também murmuração, medo e um bezerro de ouro, porque sair do Egito foi mais rápido do que tirar o Egito do coração. Esta trilha percorre o livro em ordem e acompanha uma pergunta: que tipo de Deus liberta, e que tipo de povo ele está formando? A resposta aparece no próprio nome que ele revela a Moisés.",
+ "levar": [
+  "Ver a libertação do Egito como o centro da fé de Israel, lembrado em toda a Bíblia.",
+  "Entender os mandamentos como palavras de um Deus que já libertou, e não como preço para ser libertado.",
+  "Reconhecer no deserto o lugar em que Deus forma confiança, um dia de pão por vez."
+ ],
+ "encerramento": "Do clamor no Egito à nuvem sobre a tenda, você viu um Deus que ouve, desce, liberta e continua indo junto mesmo com um povo de dura cerviz. A liberdade que ele dá vem com um caminho e com a sua presença. Que você ande nele lembrando de onde ele já te tirou.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Parteiras que temeram a Deus",
+   "passagem": [
+    "EXO",
+    1,
+    8,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "EXO",
+    1,
+    17
+   ],
+   "foco": "Um novo rei transforma medo em política: trabalho forçado e depois a ordem de matar os meninos hebreus. Sifrá e Puá, parteiras que a história guardou pelo nome enquanto o faraó fica sem nome, desobedecem porque temem a Deus. Explorar a resistência silenciosa de gente comum diante de ordens injustas e perguntar onde o temor de Deus me pede para dizer não.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      13,
+      14
+     ],
+     "por_que": "Deus já tinha dito a Abrão: a descendência dele seria estrangeira, serviria e seria afligida, e depois sairia."
+    },
+    {
+     "ref": [
+      "PSA",
+      105,
+      24,
+      25
+     ],
+     "por_que": "O salmo resume o começo do Êxodo: Deus multiplicou o povo, e os egípcios passaram a odiá-lo e conspirar."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      17,
+      19
+     ],
+     "por_que": "Estêvão relembra o rei que não conhecia José e forçou os hebreus a abandonar os recém-nascidos."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      23,
+      23
+     ],
+     "por_que": "Os pais de Moisés esconderam o menino e não tiveram medo do mandamento do rei, como as parteiras."
+    },
+    {
+     "ref": [
+      "EXO",
+      2,
+      1,
+      4
+     ],
+     "por_que": "Logo depois, outra mulher desafia a ordem: a mãe de Moisés o esconde e a irmã vigia de longe."
+    },
+    {
+     "ref": [
+      "MAT",
+      2,
+      13,
+      16
+     ],
+     "por_que": "Séculos depois, Herodes manda matar os meninos de Belém, e o menino Jesus escapa indo para o Egito."
+    }
+   ]
+  },
+  {
+   "titulo": "Estrangeiro em Midiã, e um Deus que ouve",
+   "passagem": [
+    "EXO",
+    2,
+    15,
+    25
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     23,
+     29
+    ]
+   ],
+   "chave": [
+    "EXO",
+    2,
+    24
+   ],
+   "foco": "Depois de matar um egípcio e ser rejeitado pelos próprios irmãos (v. 11-14), Moisés foge para Midiã. Junto a um poço, defende as filhas de um sacerdote, é acolhido, casa-se e dá ao filho um nome que lembra a vida de estrangeiro. Enquanto ele parece ter recomeçado longe de tudo, o povo clama no Egito e Deus ouve, lembra, vê e compreende (v. 23-25). Explorar os anos escondidos como parte da preparação, com o resumo de Estêvão em Atos 7, e a pergunta: o que fazer quando parece que o tempo de Deus passou.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      2,
+      11,
+      14
+     ],
+     "por_que": "O que levou à fuga: Moisés mata um egípcio, e o próprio irmão hebreu pergunta quem o fez juiz."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      7,
+      9
+     ],
+     "por_que": "Logo depois, Deus diz a Moisés: vi a aflição do meu povo, ouvi o seu clamor, conheço as suas dores."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      24,
+      27
+     ],
+     "por_que": "Hebreus diz que Moisés escolheu ser maltratado com o povo de Deus em vez dos tesouros do Egito."
+    },
+    {
+     "ref": [
+      "GEN",
+      29,
+      9,
+      12
+     ],
+     "por_que": "Outro encontro junto a um poço: Jacó, longe de casa, rola a pedra e dá de beber ao rebanho de Raquel."
+    },
+    {
+     "ref": [
+      "EXO",
+      23,
+      9,
+      9
+     ],
+     "por_que": "A lei lembra: vocês conhecem o coração do estrangeiro, pois foram estrangeiros no Egito, como Moisés em Midiã."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      6,
+      6
+     ],
+     "por_que": "'Este pobre clamou, e o SENHOR o ouviu': o mesmo Deus que ouve o gemido do povo."
+    }
+   ]
+  },
+  {
+   "titulo": "Eu sou o que sou",
+   "passagem": [
+    "EXO",
+    3,
+    13,
+    22
+   ],
+   "apoio": [
+    [
+     "JHN",
+     8,
+     58,
+     58
+    ]
+   ],
+   "chave": [
+    "EXO",
+    3,
+    14
+   ],
+   "foco": "Diante da sarça, Moisés pede o nome de quem o envia, e Deus responde \"EU SOU O QUE SOU\", ligando esse nome ao Deus de Abraão, Isaque e Jacó. Explicar com cuidado que o nome escrito em português como SENHOR traduz quatro letras hebraicas que a tradição judaica, por reverência, não pronuncia, e que o nome fala de presença fiel mais que de definição. Ligar com o \"EU SOU\" de Jesus em João 8:58 e perguntar como esse nome responde ao medo de Moisés e ao nosso.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      43,
+      10,
+      11
+     ],
+     "por_que": "Em Isaías, Deus diz 'eu sou ele' e 'eu, eu mesmo, sou o SENHOR; além de mim não há salvador'."
+    },
+    {
+     "ref": [
+      "REV",
+      1,
+      8,
+      8
+     ],
+     "por_que": "O Senhor Deus se apresenta como 'o que é, que era e que há de vir', outra forma de falar do nome eterno."
+    },
+    {
+     "ref": [
+      "MAL",
+      3,
+      6,
+      6
+     ],
+     "por_que": "'Eu, o SENHOR, não mudo': por isso os filhos de Jacó não são consumidos."
+    },
+    {
+     "ref": [
+      "MAT",
+      22,
+      31,
+      32
+     ],
+     "por_que": "Jesus cita 'Eu sou o Deus de Abraão, de Isaque e de Jacó' e conclui que ele é Deus de vivos."
+    },
+    {
+     "ref": [
+      "EXO",
+      12,
+      35,
+      36
+     ],
+     "por_que": "O que Deus anunciou na sarça se cumpre: os egípcios dão prata, ouro e roupas, e o povo sai."
+    },
+    {
+     "ref": [
+      "PSA",
+      135,
+      13,
+      13
+     ],
+     "por_que": "'O teu nome, SENHOR, dura para sempre': o nome dado na sarça vale para todas as gerações."
+    }
+   ]
+  },
+  {
+   "titulo": "Promessas que o povo não conseguiu ouvir",
+   "passagem": [
+    "EXO",
+    6,
+    1,
+    9
+   ],
+   "apoio": [],
+   "chave": [
+    "EXO",
+    6,
+    7
+   ],
+   "foco": "Depois do primeiro fracasso diante do faraó, Deus repete promessas em sequência: tirarei, livrarei, resgatarei, tomarei vocês como povo, serei o seu Deus. Mas o povo não consegue ouvir, \"por causa da angústia de espírito e da cruel escravidão\" (v. 9). Explorar com compaixão que o sofrimento pode tapar os ouvidos para boas notícias, sem culpa, e que Deus não retira a promessa por isso; pergunta: o que a exaustão anda me impedindo de ouvir.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      5,
+      20,
+      23
+     ],
+     "por_que": "O fracasso que vem antes: o povo culpa Moisés, e ele reclama com Deus: por que me enviaste?"
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      7,
+      8
+     ],
+     "por_que": "A promessa de ser o Deus deles e dar a terra já tinha sido feita a Abraão, numa aliança perpétua."
+    },
+    {
+     "ref": [
+      "JER",
+      31,
+      33,
+      33
+     ],
+     "por_que": "Jeremias repete a fórmula da aliança: serei o seu Deus, e eles serão o meu povo."
+    },
+    {
+     "ref": [
+      "PRO",
+      13,
+      12,
+      12
+     ],
+     "por_que": "A esperança adiada adoece o coração: ajuda a entender por que o povo, exausto, não conseguiu ouvir."
+    },
+    {
+     "ref": [
+      "DEU",
+      7,
+      7,
+      8
+     ],
+     "por_que": "Deus redimiu o povo da casa da escravidão não por ser numeroso, mas porque o ama e guarda o juramento."
+    },
+    {
+     "ref": [
+      "2CO",
+      1,
+      20,
+      20
+     ],
+     "por_que": "Por mais numerosas que sejam as promessas de Deus, em Cristo está o 'Sim'."
+    }
+   ]
+  },
+  {
+   "titulo": "Sangue na porta, pão sem fermento",
+   "passagem": [
+    "EXO",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     5,
+     7,
+     8
+    ]
+   ],
+   "chave": [
+    "EXO",
+    12,
+    13
+   ],
+   "foco": "Na noite da saída, cada família separa um cordeiro, marca a porta e come às pressas, vestida para a viagem. A Páscoa vira memorial a ser celebrado por todas as gerações, e as famílias judaicas a celebram até hoje. Mostrar que cristãos leem em Jesus a Páscoa (1Co 5:7), e que as tradições entendem de modos diferentes a ligação entre a Páscoa e a ceia do Senhor, sem tomar partido; pergunta: que memórias da ação de Deus a minha casa celebra.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      12,
+      24,
+      27
+     ],
+     "por_que": "Quando os filhos perguntarem o que significa o culto, a família conta a história: a Páscoa é para lembrar."
+    },
+    {
+     "ref": [
+      "DEU",
+      16,
+      1,
+      3
+     ],
+     "por_que": "Pão sem fermento, pão da aflição, porque saíram às pressas, para lembrar a saída todos os dias da vida."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      15,
+      20
+     ],
+     "por_que": "Jesus celebra a Páscoa com os discípulos e fala do pão e do cálice da nova aliança no seu sangue."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      29,
+      29
+     ],
+     "por_que": "João Batista aponta Jesus: eis o Cordeiro de Deus, que tira o pecado do mundo."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      18,
+      19
+     ],
+     "por_que": "Redimidos com o sangue precioso de Cristo, como de um cordeiro sem defeito."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      33,
+      36
+     ],
+     "por_que": "João vê na cruz a Escritura cumprida: nenhum dos seus ossos será quebrado."
+    }
+   ]
+  },
+  {
+   "titulo": "Fiquem firmes e vejam",
+   "passagem": [
+    "EXO",
+    14,
+    5,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     77,
+     16,
+     20
+    ]
+   ],
+   "chave": [
+    "EXO",
+    14,
+    14
+   ],
+   "foco": "Mal o povo sai, o faraó se arrepende e corre atrás com todos os carros do Egito. Encurralado junto ao mar, o povo entra em pânico e chega a dizer que preferia a escravidão. Moisés responde: não tenham medo, fiquem firmes, o SENHOR lutará por vocês. Explorar o medo que faz a escravidão parecer segura, a confiança que espera em Deus antes de ver o caminho, o Salmo 77 que lembra pegadas de Deus no mar \"que não foram conhecidas\", e a pergunta: diante de qual mar eu estou agora.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      14,
+      29,
+      31
+     ],
+     "por_que": "O final da cena: o povo atravessa em terra seca, vê a obra do SENHOR, teme e crê."
+    },
+    {
+     "ref": [
+      "2CH",
+      20,
+      15,
+      17
+     ],
+     "por_que": "Josafá ouve o mesmo chamado diante de outro exército: fiquem parados e vejam a salvação do SENHOR."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      16,
+      19
+     ],
+     "por_que": "O Deus que fez caminho no mar promete fazer uma coisa nova: caminho no deserto."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      29,
+      29
+     ],
+     "por_que": "Hebreus lê a travessia como fé: passaram pelo Mar Vermelho como em terra seca."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      1,
+      2
+     ],
+     "por_que": "Paulo lembra que todos os pais passaram pelo mar debaixo da nuvem."
+    },
+    {
+     "ref": [
+      "NUM",
+      14,
+      2,
+      4
+     ],
+     "por_que": "A vontade de voltar ao Egito reaparece no deserto: 'vamos escolher um líder e voltar'."
+    }
+   ]
+  },
+  {
+   "titulo": "O cântico do outro lado do mar",
+   "passagem": [
+    "EXO",
+    15,
+    1,
+    13
+   ],
+   "apoio": [],
+   "chave": [
+    "EXO",
+    15,
+    2
+   ],
+   "foco": "Do outro lado do mar, Moisés e o povo cantam: o SENHOR é a minha força e o meu cântico, quem é como tu? É um dos cânticos mais antigos da Bíblia e celebra Deus como libertador dos oprimidos, com imagens de guerra comuns no mundo antigo que pedem leitura cuidadosa, sem festejar a morte de ninguém. Destacar o v. 13, que fala de amor leal e de um Deus que guia o povo à sua habitação, e perguntar que livramento da minha vida ainda não virou cântico.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      15,
+      20,
+      21
+     ],
+     "por_que": "Miriã, a profetisa, pega o tamborim e as mulheres respondem com dança e o mesmo refrão."
+    },
+    {
+     "ref": [
+      "REV",
+      15,
+      2,
+      4
+     ],
+     "por_que": "Em Apocalipse, os vencedores junto a um mar de vidro cantam o cântico de Moisés e do Cordeiro."
+    },
+    {
+     "ref": [
+      "PSA",
+      118,
+      14,
+      15
+     ],
+     "por_que": "O salmo repete a frase do cântico: o SENHOR é a minha força e o meu cântico."
+    },
+    {
+     "ref": [
+      "ISA",
+      12,
+      1,
+      2
+     ],
+     "por_que": "Isaías também repete: o SENHOR é a minha força e o meu cântico, e se tornou a minha salvação."
+    },
+    {
+     "ref": [
+      "MIC",
+      7,
+      18,
+      19
+     ],
+     "por_que": "'Quem é Deus como tu?': Miqueias pergunta como o cântico e lança os pecados nas profundezas do mar."
+    },
+    {
+     "ref": [
+      "PSA",
+      86,
+      8,
+      10
+     ],
+     "por_que": "Não há ninguém como tu entre os deuses, nem obras como as tuas."
+    }
+   ]
+  },
+  {
+   "titulo": "Pão para hoje",
+   "passagem": [
+    "EXO",
+    16,
+    1,
+    18
+   ],
+   "apoio": [
+    [
+     "2CO",
+     8,
+     13,
+     15
+    ],
+    [
+     "JHN",
+     6,
+     31,
+     35
+    ]
+   ],
+   "chave": [
+    "EXO",
+    16,
+    4
+   ],
+   "foco": "No deserto, o povo murmura com saudade das panelas do Egito, e Deus responde com codornizes e com um pão desconhecido, chamado pela pergunta \"o que é isso?\". O maná vem na medida de cada dia, e quem colhe muito não tem sobra, nem quem colhe pouco tem falta. Explorar a confiança diária, a leitura de Paulo sobre partilha em 2 Coríntios 8 e a de Jesus como pão da vida em João 6; pergunta: o que significa para mim viver com o pão de hoje.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      8,
+      2,
+      3
+     ],
+     "por_que": "Moisés explica o maná: Deus deixou o povo ter fome para ensinar que não se vive só de pão."
+    },
+    {
+     "ref": [
+      "NUM",
+      11,
+      4,
+      6
+     ],
+     "por_que": "A saudade do Egito volta: peixes, pepinos, cebolas, 'e agora só este maná'."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      23,
+      25
+     ],
+     "por_que": "O salmo chama o maná de alimento do céu e pão dos anjos."
+    },
+    {
+     "ref": [
+      "NEH",
+      9,
+      20,
+      21
+     ],
+     "por_que": "Neemias relembra: o maná não faltou, e por quarenta anos nada lhes faltou."
+    },
+    {
+     "ref": [
+      "EXO",
+      16,
+      31,
+      35
+     ],
+     "por_que": "O maná tinha gosto de biscoito com mel, e um ômer foi guardado para as gerações verem."
+    },
+    {
+     "ref": [
+      "JOS",
+      5,
+      11,
+      12
+     ],
+     "por_que": "O maná cessa quando o povo come do fruto da terra: pão diário até a chegada."
+    }
+   ]
+  },
+  {
+   "titulo": "Braços cansados, mãos amparadas",
+   "passagem": [
+    "EXO",
+    17,
+    8,
+    13
+   ],
+   "apoio": [
+    [
+     "GAL",
+     6,
+     2,
+     2
+    ]
+   ],
+   "chave": [
+    "EXO",
+    17,
+    12
+   ],
+   "foco": "Enquanto Josué luta no vale, Moisés ergue as mãos no alto da colina, e quando elas pesam, Arão e Hur o fazem sentar numa pedra e seguram seus braços até o pôr do sol. Concentrar a lição na imagem do líder que não aguenta sozinho e da comunidade que sustenta, sem glorificar a guerra. Ligar com \"carreguem os fardos uns dos outros\" (Gl 6:2) e perguntar quem precisa que eu segure os seus braços, e de quem eu preciso aceitar ajuda.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      18,
+      17,
+      18
+     ],
+     "por_que": "Pouco depois, Jetro diz a Moisés: isso é pesado demais para você, não consegue fazer sozinho."
+    },
+    {
+     "ref": [
+      "DEU",
+      25,
+      17,
+      18
+     ],
+     "por_que": "Amaleque atacou a retaguarda, os fracos, exaustos e cansados: o contexto da batalha."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      3,
+      4
+     ],
+     "por_que": "'Fortaleçam as mãos fracas e firmem os joelhos vacilantes': o que Arão e Hur fizeram."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      12,
+      13
+     ],
+     "por_que": "'Ergam as mãos caídas': Hebreus usa a mesma imagem para a comunidade que se ajuda."
+    },
+    {
+     "ref": [
+      "ECC",
+      4,
+      9,
+      10
+     ],
+     "por_que": "Melhor serem dois do que um: se um cair, o outro o levanta."
+    },
+    {
+     "ref": [
+      "1TI",
+      2,
+      8,
+      8
+     ],
+     "por_que": "Paulo deseja que se ore em todo lugar levantando mãos santas."
+    }
+   ]
+  },
+  {
+   "titulo": "Dez palavras para gente livre",
+   "passagem": [
+    "EXO",
+    20,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "EXO",
+     19,
+     4,
+     6
+    ],
+    [
+     "MAT",
+     22,
+     36,
+     40
+    ]
+   ],
+   "chave": [
+    "EXO",
+    20,
+    2
+   ],
+   "foco": "No Sinai, Deus lembra primeiro que carregou o povo \"sobre asas de águias\" (Êx 19:4), e os mandamentos também começam com uma lembrança: \"Eu sou o SENHOR, o seu Deus, que o tirou da terra do Egito\". Mostrar que as dez palavras protegem a liberdade recebida, dando lugar a Deus, ao descanso, à família, à vida, ao casamento, aos bens e à verdade do próximo, e que judeus, católicos, ortodoxos e protestantes as dividem e numeram de maneiras diferentes, sem tomar partido. Ligar com o resumo de Jesus em Mateus 22 e perguntar qual dessas palavras mais me liberta hoje.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "por_que": "Em Deuteronômio, o sábado se apoia na lembrança: você foi escravo no Egito, e o servo também deve descansar."
+    },
+    {
+     "ref": [
+      "DEU",
+      6,
+      20,
+      23
+     ],
+     "por_que": "Quando o filho perguntar o sentido das leis, a resposta começa assim: éramos escravos do faraó."
+    },
+    {
+     "ref": [
+      "PSA",
+      19,
+      7,
+      11
+     ],
+     "por_que": "A lei do SENHOR é perfeita e restaura a alma, mais doce que o mel: mandamento como presente."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      10,
+      12
+     ],
+     "por_que": "Tiago cita os mandamentos e chama a lei de 'lei da liberdade'."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      13,
+      14
+     ],
+     "por_que": "Chamados para a liberdade, sirvam uns aos outros pelo amor: toda a lei se cumpre em amar o próximo."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      15,
+      15
+     ],
+     "por_que": "Jesus liga mandamento a amor: se vocês me amam, guardem os meus mandamentos."
+    }
+   ]
+  },
+  {
+   "titulo": "Um bezerro de ouro e um intercessor",
+   "passagem": [
+    "EXO",
+    32,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     106,
+     19,
+     23
+    ]
+   ],
+   "chave": [
+    "EXO",
+    32,
+    11
+   ],
+   "foco": "Com Moisés demorando no monte, o povo pede deuses que possa ver, e Arão molda um bezerro com os brincos que trouxeram do Egito, chamando a festa de \"festa ao SENHOR\". A queda vem logo depois da aliança e mostra como a impaciência fabrica um deus controlável. Explorar a intercessão ousada de Moisés, que lembra a Deus as suas promessas, e o Salmo 106, que o descreve de pé \"na brecha\"; pergunta: que bezerros a pressa já me fez fabricar.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      32,
+      30,
+      32
+     ],
+     "por_que": "No dia seguinte, Moisés volta a interceder e chega a pedir: perdoa, ou risca-me do teu livro."
+    },
+    {
+     "ref": [
+      "1KI",
+      12,
+      28,
+      30
+     ],
+     "por_que": "Jeroboão repete o erro com dois bezerros e quase as mesmas palavras: eis os seus deuses que os tiraram do Egito."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      39,
+      41
+     ],
+     "por_que": "Estêvão diz que, ao pedir o bezerro, o povo voltou para o Egito no coração."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      6,
+      7
+     ],
+     "por_que": "Paulo cita a festa do bezerro como exemplo: o povo sentou-se para comer e levantou-se para se divertir."
+    },
+    {
+     "ref": [
+      "DEU",
+      9,
+      18,
+      20
+     ],
+     "por_que": "Moisés conta que jejuou quarenta dias e orou também por Arão."
+    },
+    {
+     "ref": [
+      "1JN",
+      2,
+      1,
+      2
+     ],
+     "por_que": "Se alguém pecar, temos um Conselheiro junto ao Pai: Jesus intercede pelos que caem."
+    }
+   ]
+  },
+  {
+   "titulo": "A nuvem sobre a tenda",
+   "passagem": [
+    "EXO",
+    40,
+    34,
+    38
+   ],
+   "apoio": [
+    [
+     "EXO",
+     34,
+     5,
+     7
+    ],
+    [
+     "JHN",
+     1,
+     14,
+     14
+    ]
+   ],
+   "chave": [
+    "EXO",
+    40,
+    34
+   ],
+   "foco": "Depois do bezerro de ouro, Deus renova a aliança e proclama o próprio nome: misericordioso, gracioso, tardio em irar-se, abundante em bondade e verdade (Êx 34:6). O livro termina com a tenda montada no meio do acampamento e a glória do SENHOR enchendo o lugar, e com a nuvem guiando o povo em todas as jornadas. Mostrar o arco do livro, que começa com o povo servindo ao faraó e termina com Deus morando no meio do povo, e ligar com João 1:14, \"o Verbo se fez carne e viveu entre nós\"; pergunta: como eu reconheço a presença de Deus guiando as minhas jornadas.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      33,
+      14,
+      16
+     ],
+     "por_que": "Depois do bezerro, Moisés insiste: se a tua presença não for conosco, não nos faças subir daqui."
+    },
+    {
+     "ref": [
+      "1KI",
+      8,
+      10,
+      11
+     ],
+     "por_que": "Na dedicação do templo, a nuvem enche a casa, e a glória do SENHOR impede os sacerdotes de ficar."
+    },
+    {
+     "ref": [
+      "JON",
+      4,
+      2,
+      2
+     ],
+     "por_que": "Jonas cita o nome proclamado no Sinai: gracioso, misericordioso, lento para a ira, rico em amor leal."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      10
+     ],
+     "por_que": "O salmo repete o mesmo nome e acrescenta: ele não nos tratou segundo os nossos pecados."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      3,
+      3
+     ],
+     "por_que": "No fim da Bíblia, a morada de Deus está com as pessoas, e ele habitará com elas."
+    },
+    {
+     "ref": [
+      "MAT",
+      17,
+      5,
+      5
+     ],
+     "por_que": "No monte, uma nuvem luminosa cobre os discípulos e a voz diz: este é o meu Filho amado."
+    }
+   ]
+  }
+ ]
+}

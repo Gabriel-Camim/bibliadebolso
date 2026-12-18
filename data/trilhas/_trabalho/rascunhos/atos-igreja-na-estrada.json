@@ -1,0 +1,1124 @@
+{
+ "slug": "atos-igreja-na-estrada",
+ "title": "Atos: até os confins da terra",
+ "family": "livros",
+ "description": "Catorze cenas de Atos, de Jerusalém a Roma: uma comunidade pequena que o Espírito empurra para a estrada, cruzando fronteiras de língua, povo e costume.",
+ "need": "Você quer entender como a igreja começou e o que aquela comunidade em movimento tem a dizer à sua fé hoje.",
+ "introducao": "Atos é a segunda parte da obra de Lucas. O evangelho terminava em Jerusalém; Atos começa ali e termina em Roma, com Paulo pregando \"sem impedimento\". No caminho, o livro segue a promessa do primeiro capítulo: testemunhas em Jerusalém, na Judeia, em Samaria e até os confins da terra. Quem empurra a história é o Espírito Santo, e quase sempre para fora da zona de conforto: um eunuco etíope, um centurião romano, um carcereiro grego, filósofos em Atenas. A igreja erra, discute, se reúne para decidir e volta para a estrada. Esta trilha acompanha esse movimento e pergunta para onde o Espírito está empurrando você.",
+ "levar": [
+  "Ver Atos como um movimento em círculos que se abrem, de Jerusalém aos confins da terra.",
+  "Reconhecer o Espírito Santo como protagonista que conduz a igreja para além das fronteiras.",
+  "Encontrar nas primeiras comunidades um modelo de oração, partilha, coragem e diálogo."
+ ],
+ "category": "rumo",
+ "icon": "flame",
+ "colors": [
+  "#6a3518",
+  "#924d27",
+  "#fbe2c0"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Atos não tem um final arrumado. Paulo está preso em Roma, numa casa alugada, recebendo quem chega e falando do Reino com toda a ousadia. A história fica aberta porque continua: a estrada que começou em Jerusalém passa agora pela sua rua. Que você caminhe com a mesma liberdade.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Até os confins da terra",
+   "passagem": [
+    "ACT",
+    1,
+    1,
+    11
+   ],
+   "apoio": [],
+   "abertura": "Os discípulos fazem uma pergunta sobre datas e recebem uma tarefa. Quase sempre é assim: queremos saber quando, e Deus nos diz o que fazer agora. Leia o começo de Atos reparando no que Jesus responde e no que ele deixa sem resposta.",
+   "contexto": "Atos é a segunda parte de uma obra de Lucas. O primeiro livro, o Evangelho, também é dirigido a Teófilo (v. 1; Lc 1:3). Lucas resume o que Jesus 'começou a fazer e a ensinar' e sugere que Atos continuará a história. Durante quarenta dias o Ressuscitado apareceu aos apóstolos com 'muitas provas' e falou sobre o Reino de Deus (v. 3). Eles esperavam um reino para Israel, e a pergunta do v. 6 mostra isso. Jerusalém era o centro religioso do povo, e é ali que devem esperar. O mapa do v. 8 vai do centro até a periferia: Jerusalém, Judeia, Samaria e o mundo inteiro. Os samaritanos eram vizinhos com quem os judeus tinham velhas tensões, o que torna a ordem ainda mais ousada.",
+   "ensinamento": [
+    "Os discípulos perguntam: \"Senhor, é agora que restaurará o reino a Israel?\" (v. 6). Não é uma pergunta tola. Eles viram o Ressuscitado e queriam ver a esperança do povo cumprida. Jesus não os repreende nem nega o reino. Diz apenas: \"Não cabe a vocês saber os tempos ou as épocas que o Pai estabeleceu por sua própria autoridade\" (v. 7). O calendário fica nas mãos do Pai. A curiosidade sobre o futuro não é o centro do chamado.",
+    "No lugar da data vem uma promessa e uma missão: \"vocês receberão poder quando o Espírito Santo descer sobre vocês. E serão minhas testemunhas\" (v. 8). Testemunha é quem conta o que viu e viveu, não quem domina. O poder prometido não é para exibição, é para a tarefa. O mapa começa perto, em Jerusalém, e termina longe, \"até os confins da terra\". Esse roteiro organiza o livro inteiro, e a história de Atos mostra a mensagem cruzando fronteiras.",
+    "Depois Jesus é elevado e uma nuvem o oculta (v. 9). Os discípulos ficam de olhos fixos no céu, até que dois homens vestidos de branco perguntam: \"por que vocês estão olhando para o céu?\" (v. 11). A pergunta não condena a saudade, mas devolve os pés ao chão. O mesmo Jesus \"voltará do mesmo modo como o viram subir\". Cristãos de diferentes tradições entendem de modos variados como e quando isso acontecerá, mas o texto une a esperança da volta com a tarefa de hoje. Quem espera o Senhor não fica parado: caminha na estrada que ele abriu."
+   ],
+   "palavra_chave": {
+    "termo": "Testemunhas (grego mártys)",
+    "texto": "A palavra traduzida por \"testemunhas\" (v. 8) é mártys, quem dá testemunho do que viu ou conhece. Com o tempo, como muitos deram a vida por sua fé, dela vem a nossa palavra 'mártir'. Em Atos, porém, o sentido básico é o de quem conta com fidelidade o que sabe de Jesus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      24,
+      49,
+      49
+     ],
+     "texto": "No fim do Evangelho, Jesus também diz que enviará 'a promessa do Pai' e manda ficar na cidade. Atos retoma exatamente esse ponto."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      28
+     ],
+     "texto": "Joel anuncia que Deus derramará o seu Espírito sobre toda a carne. A promessa de Atos 1 aponta para o cumprimento dessa esperança antiga."
+    },
+    {
+     "ref": [
+      "ISA",
+      49,
+      6,
+      6
+     ],
+     "texto": "Isaías fala de uma luz que alcança 'até os confins da terra'. A expressão do v. 8 ecoa essa visão de uma salvação que não fica só em Israel."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      19,
+      20
+     ],
+     "texto": "Em Mateus, o Ressuscitado também envia os discípulos a todas as nações e promete estar com eles. É a mesma missão, contada de outro ângulo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos veem em Atos 1:8 um índice do livro: os capítulos iniciais se passam em Jerusalém, depois a mensagem chega à Judeia e a Samaria, e por fim segue pelo mundo mediterrâneo até Roma."
+   },
+   "pergunta": "Que pergunta sobre o futuro ocupa seu coração e talvez esteja tomando o lugar da tarefa que está nas suas mãos hoje?",
+   "pergunta_grupo": "Quem são os 'samaritanos' do nosso tempo, pessoas próximas mas distantes de nós, a quem a comunidade ainda não chegou?",
+   "pratica": "Escolha uma pessoa perto de você, da família, do trabalho ou da vizinhança, e conte a ela, de modo simples, algo bom que você viveu com Deus esta semana.",
+   "oracao": "Senhor Jesus, tu não me deste datas, deste uma missão e a tua companhia. Tira meus olhos da ansiedade e firma meus pés no caminho de hoje. Dá-me coragem para ser testemunha, em casa e longe. Amém.",
+   "frase": "Vocês serão minhas testemunhas até os confins da terra. (At 1:8)",
+   "chave": [
+    "ACT",
+    1,
+    8
+   ]
+  },
+  {
+   "titulo": "Vento, fogo e muitas línguas",
+   "passagem": [
+    "ACT",
+    2,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "GEN",
+     11,
+     1,
+     9
+    ]
+   ],
+   "abertura": "Um som vindo do céu, fogo que pousa sobre cabeças, gente de toda parte ouvindo a mesma mensagem na língua da infância. Pentecostes é uma cena barulhenta e cheia de cores. Repare no que o Espírito faz com as diferenças.",
+   "contexto": "Pentecostes era uma festa judaica, celebrada cinquenta dias depois da Páscoa, e Jerusalém ficava cheia de visitantes. Por isso o texto fala de judeus piedosos \"de todas as nações sob o céu\" (At 2:5). A lista dos versículos 9 a 11 vai do Oriente ao Egito, da Ásia a Roma. Os discípulos de Jesus estavam reunidos, como Ele havia pedido, esperando o Espírito. Na outra ponta da Bíblia, em Gênesis 11, a humanidade tinha \"uma só língua e uma só fala\" e a usou para construir uma torre em torno do próprio nome. O resultado foi a dispersão e a confusão de línguas.",
+   "ensinamento": [
+    "A cena começa com sons e sinais: \"um som, como de um vento impetuoso\" e \"línguas como de fogo\" (v. 2-3). Repare no \"como\". Lucas descreve algo difícil de dizer com palavras e usa comparações. O fogo não fica em um só lugar: \"uma pousou sobre cada um deles\" (v. 3). O Espírito chega a cada pessoa, não só a um líder. E o resultado é que todos começam a falar \"conforme o Espírito lhes concedia\" (v. 4).",
+    "Aqui o contraste com Babel ajuda. Em Gênesis, o povo dizia: \"vamos fazer um nome para nós\" (Gn 11:4), e o SENHOR confundiu a língua deles. Em Atos, o assunto são \"as obras maravilhosas de Deus\" (v. 11), e não o nome de quem fala. Em Babel, as línguas separavam. Em Pentecostes, cada um ouve \"na nossa própria língua materna\" (v. 8). O Espírito não faz todos falarem igual: as diferenças continuam, e mesmo assim a mensagem chega. A unidade não apaga ninguém.",
+    "A reação da multidão é dividida. Uns ficam \"maravilhados e perplexos\" e perguntam: \"O que significa isto?\" (v. 12). Outros zombam: \"Eles estão cheios de vinho novo\" (v. 13). Diante do que Deus faz, sempre há quem pergunte e quem descarte. Sobre o falar em línguas hoje, cristãos de diferentes tradições entendem de formas distintas. Alguns creem que o dom continua como experiência atual; outros veem Pentecostes como um sinal único para o início da igreja; outros ainda sustentam posições intermediárias. Todos podem concordar com o centro do texto: Deus faz sua mensagem alcançar pessoas de todos os povos."
+   ],
+   "palavra_chave": {
+    "termo": "Línguas (grego glôssai)",
+    "texto": "A palavra grega glôssa significa ‘língua’, tanto o órgão da fala quanto um idioma. No v. 3 ela aparece nas \"línguas como de fogo\", e no v. 4 no falar \"em outras línguas\". O texto usa a mesma palavra para o sinal visível e para a fala, e no v. 6 e no v. 8 fala de cada um ouvir na sua própria língua."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      11,
+      7,
+      7
+     ],
+     "texto": "\"Venham, vamos descer e confundir ali a língua deles.\" Em Babel, a língua dividida é consequência de um projeto humano. Pentecostes mostra o movimento oposto, com a comunicação restaurada."
+    },
+    {
+     "ref": [
+      "GEN",
+      11,
+      4,
+      4
+     ],
+     "texto": "\"Vamos fazer um nome para nós.\" O desejo de engrandecer o próprio nome contrasta com Atos 2, onde todos falam das obras maravilhosas de Deus."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      8,
+      8
+     ],
+     "texto": "Jesus prometeu que os discípulos receberiam poder quando o Espírito Santo viesse sobre eles e seriam testemunhas até os confins da terra. Pentecostes é o começo visível dessa promessa."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      28
+     ],
+     "texto": "Joel anuncia que Deus derramaria o seu Espírito sobre toda a carne. Na sequência de Atos 2, Pedro cita essa profecia para explicar o que a multidão acabara de ver."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Pentecostes vem do grego e quer dizer ‘quinquagésimo’, ou seja, o quinquagésimo dia depois da Páscoa. Era uma festa judaica de colheita, por isso Jerusalém estava cheia de visitantes de outras terras."
+   },
+   "pergunta": "Onde você tende a buscar unidade apagando diferenças, e o que mudaria se ela aceitasse as diferenças?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher pessoas de línguas, culturas e jeitos de orar diferentes sem exigir que todas se pareçam?",
+   "pratica": "Hoje, converse com alguém de um meio diferente do seu e peça que conte como ele fala de Deus no dia a dia. Escute sem corrigir.",
+   "oracao": "Deus, obrigado porque o teu Espírito fala a cada pessoa de um modo que ela entende. Livra-me de construir torres em torno do meu nome. Ensina-me a ouvir quem é diferente de mim e a louvar as tuas obras com todos. Amém.",
+   "frase": "Nós os ouvimos falar em nossas línguas as obras maravilhosas de Deus! (At 2:11)",
+   "chave": [
+    "ACT",
+    2,
+    4
+   ]
+  },
+  {
+   "titulo": "Uma comunidade em volta da mesa",
+   "passagem": [
+    "ACT",
+    2,
+    37,
+    47
+   ],
+   "chave": [
+    "ACT",
+    2,
+    42
+   ],
+   "apoio": [],
+   "abertura": "Depois de um discurso que tocou o coração, a pergunta mais honesta é a mais simples: o que faremos? Atos 2 responde com um caminho e com um retrato. O caminho é o arrependimento. O retrato é uma comunidade que come, ora, aprende e reparte.",
+   "contexto": "Pedro acabou de falar em Jerusalém, no dia de Pentecostes, e disse que Jesus, a quem alguns haviam entregado à morte, foi levantado por Deus. Quem ouviu ficou ‘compungido no coração’, como diz o v. 37. A multidão era formada por judeus e por pessoas de vários lugares, que estavam na cidade para a festa. A pergunta deles nasce de um coração tocado, não de curiosidade. A resposta de Pedro vem em poucas palavras (v. 38-39), e o texto termina com um resumo da vida do primeiro grupo de seguidores de Jesus (v. 42-47).",
+   "ensinamento": [
+    "A resposta de Pedro tem dois verbos: \"Arrependam-se\" e \"seja batizado\" (v. 38). Arrepender-se é mudar de rumo, voltar-se para Deus. O batismo é o sinal público dessa mudança, ligado ao perdão dos pecados e ao dom do Espírito Santo. Cristãos de diferentes tradições entendem essa ligação de maneiras distintas. Para alguns, o batismo é o meio pelo qual Deus age para perdoar e dar o Espírito. Para outros, é o sinal visível de uma fé que já recebeu esse perdão. Há ainda quem batize bebês e quem batize só quem professa a fé. Todos encontram aqui a promessa que, segundo o v. 39, é \"para vocês e para os seus filhos\".",
+    "O v. 42 resume a vida da comunidade em quatro marcas: \"perseveravam na doutrina dos apóstolos e na comunhão, no partir do pão e nas orações\". Ensino, convivência, mesa e oração. Perseverar sugere constância, não entusiasmo de um dia. Sobre o ‘partir do pão’, cristãos de diferentes tradições entendem de modos diversos. Alguns veem aí a Ceia do Senhor ou a Eucaristia. Outros veem uma refeição comum, com sentido de comunhão. Muitos leem as duas coisas juntas, já que o v. 46 fala de pão partido nas casas, com refeições feitas com alegria.",
+    "A fé desse grupo também aparece no bolso. Todos \"tinham tudo em comum\" (v. 44), e os bens vendidos eram distribuídos \"conforme cada um tinha necessidade\" (v. 45). O texto mostra, sim, a venda de propriedades e bens. Mas não diz que alguém fosse obrigado a isso: essa é uma leitura sobre o que o texto não afirma. O que ele mostra é um povo que olhava as necessidades uns dos outros e agia. Ao mesmo tempo, o grupo frequentava o templo, louvava a Deus e era visto com simpatia pelo povo (v. 46-47). A igreja nascente não se fechou: sua vida em comum chamava atenção de quem passava por perto."
+   ],
+   "palavra_chave": {
+    "termo": "Comunhão (grego koinonía)",
+    "texto": "A palavra traduzida por \"comunhão\" (v. 42) vem da ideia de ter algo em comum, participar junto. Ela fala de uma partilha real de vida, e não apenas de estar no mesmo lugar. Combina com o v. 44, em que os que criam \"tinham tudo em comum\"."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      28
+     ],
+     "texto": "Joel anuncia que Deus derramaria o seu Espírito sobre toda a carne. Pedro cita essa profecia no mesmo discurso (At 2:17), e o dom do Espírito prometido no v. 38 retoma essa esperança."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      19,
+      19
+     ],
+     "texto": "Jesus manda fazer discípulos e batizá-los. O batismo de Atos 2 mostra essa ordem sendo vivida logo no começo da igreja."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      19,
+      19
+     ],
+     "texto": "Na última ceia, Jesus tomou o pão, deu graças e o partiu. Muitos leitores ouvem eco desse gesto no ‘partir do pão’ da comunidade."
+    },
+    {
+     "ref": [
+      "ACT",
+      4,
+      32,
+      32
+     ],
+     "texto": "Mais adiante, Lucas volta a descrever o grupo: \"de um só coração e alma\", com todas as coisas em comum. A partilha de Atos 2 não foi um momento isolado."
+    },
+    {
+     "ref": [
+      "ROM",
+      6,
+      4,
+      4
+     ],
+     "texto": "Paulo liga o batismo a uma vida nova. Isso ajuda a ler o batismo de Atos 2 como o início de um caminho, não apenas um rito."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem se o ‘partir do pão’ de Atos 2:42 já indica a celebração da Ceia ou uma refeição comum da comunidade. O texto não resolve a questão, e por isso as tradições cristãs leem essa expressão de formas diferentes."
+   },
+   "pergunta": "Das quatro marcas do v. 42, qual está mais fraca na sua vida hoje, e que passo pequeno poderia fortalecê-la?",
+   "pergunta_grupo": "O que a nossa comunidade faz hoje que se parece com a mesa, a oração e a partilha de Atos 2?",
+   "pratica": "Convide alguém para uma refeição simples nesta semana, em casa ou fora. Antes de comer, façam juntos uma oração curta de gratidão.",
+   "oracao": "Deus, tu nos chamas a mudar de rumo e a caminhar juntos. Ensina-me a perseverar no que é bom, a orar, a ouvir e a partilhar o que tenho. Torna a minha mesa um lugar de alegria e de acolhida. Amém.",
+   "frase": "E perseveravam na doutrina dos apóstolos e na comunhão, no partir do pão e nas orações. (At 2:42)"
+  },
+  {
+   "titulo": "Não tenho prata nem ouro",
+   "passagem": [
+    "ACT",
+    3,
+    1,
+    10
+   ],
+   "chave": [
+    "ACT",
+    3,
+    6
+   ],
+   "apoio": [],
+   "abertura": "Muita gente passava por aquele homem todos os dias. Ele fazia parte da paisagem da porta do templo. Hoje, dois homens fazem algo diferente: param, olham de verdade e oferecem o que têm. Repare no que muda quando alguém é visto.",
+   "contexto": "Neste dia, Pedro e João subiam ao templo na hora da oração, a nona hora (v. 1). Pela prática comum de contar as horas no mundo antigo, isso seria por volta das três da tarde. O homem era coxo desde o ventre da mãe e dependia de outros para chegar à porta do templo chamada Formosa, onde era colocado diariamente (v. 2). O texto apenas mostra que ele pedia esmolas aos que entravam no templo. Pedir ali era o meio de sustento que ele tinha. Esta é a primeira cura narrada em Atos depois de Pentecostes, e ela abre caminho para o discurso de Pedro que vem a seguir.",
+   "ensinamento": [
+    "O texto diz que Pedro e João \"olharam fixamente\" para ele, e Pedro disse: \"Olhe para nós\" (v. 4). Quem pede esmola costuma ser visto de relance, ou nem isso. Os dois param e criam um encontro. O homem \"lhes deu atenção, esperando receber deles alguma coisa\" (v. 5). Ele espera moedas, e é natural que espere. Muitas vezes também esperamos de Deus apenas o que já imaginamos caber na nossa necessidade.",
+    "Então vem a frase central: \"Não tenho prata nem ouro, mas o que tenho, isso lhe dou\" (v. 6). Pedro não finge ter o que não tem, e também não se desculpa e vai embora. Numa leitura possível, o que ele tem é o nome de Jesus Cristo, o Nazareno, em quem a ordem seguinte se apoia. Depois faz algo simples: toma o homem pela mão direita e o levanta (v. 7). A palavra é acompanhada de um gesto, de contato. A ajuda que vem de Deus costuma passar por mãos concretas.",
+    "O resultado é uma explosão de alegria: ele entra no templo \"andando, saltando e louvando a Deus\" (v. 8). Quem antes ficava à porta agora entra. O povo o reconhece e fica \"admirados e espantados\" (v. 10). O texto não diz que a igreja deve desprezar o dinheiro, nem que ajudar com recursos seja pouco. Ele mostra que, mesmo quando faltam recursos, sobra algo a oferecer: atenção, presença, oração e a esperança que vem de Cristo. Cristãos de diferentes tradições entendem de modos variados como a cura se relaciona com a vida da igreja hoje, mas todos podem reconhecer aqui um convite a olhar de frente para quem sofre."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      35,
+      5,
+      6
+     ],
+     "texto": "Isaías anuncia que \"o coxo saltará como um cervo\". A cena de Atos 3 faz lembrar essa promessa de restauração, com o homem saltando e louvando."
+    },
+    {
+     "ref": [
+      "LUK",
+      5,
+      17,
+      26
+     ],
+     "texto": "Um paralítico se levanta, pega a maca e vai para casa, glorificando a Deus. A cena lembra a de Atos 3: alguém que não andava se levanta e louva a Deus, e todos ficam em espanto."
+    },
+    {
+     "ref": [
+      "LUK",
+      10,
+      33,
+      34
+     ],
+     "texto": "O samaritano viu o ferido, aproximou-se e cuidou dele. Como Pedro e João, ele não passou direto por quem estava caído."
+    },
+    {
+     "ref": [
+      "ACT",
+      4,
+      8,
+      10
+     ],
+     "texto": "Pedro explica aos governantes que o homem está são em nome de Jesus Cristo, o Nazareno. O texto mostra que a cura é atribuída a esse nome."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto chama a porta de Formosa, mas não diz qual era exatamente. Estudiosos discutem qual entrada do complexo do templo em Jerusalém corresponde a esse nome, e não há consenso."
+   },
+   "pergunta": "Quem você costuma ver só de relance? O que mudaria se você parasse e olhasse de verdade?",
+   "pergunta_grupo": "Quando nossa comunidade tem poucos recursos, o que ainda temos para oferecer a quem precisa?",
+   "pratica": "Hoje, ao cruzar com alguém que pede ajuda, pare, olhe nos olhos e cumprimente. Se puder, ofereça também algo concreto. Se não puder, ofereça atenção e uma oração.",
+   "oracao": "Senhor, tira de mim o olhar apressado. Ensina-me a ver quem está à porta. Quando me faltar prata e ouro, lembra-me do que recebi de ti e dá-me coragem para repartir. Amém.",
+   "frase": "Não tenho prata nem ouro, mas o que tenho, isso lhe dou. (At 3:6)"
+  },
+  {
+   "titulo": "Uma oração por coragem, não por proteção",
+   "passagem": [
+    "ACT",
+    4,
+    23,
+    37
+   ],
+   "chave": [
+    "ACT",
+    4,
+    31
+   ],
+   "apoio": [
+    [
+     "PSA",
+     2,
+     1,
+     2
+    ]
+   ],
+   "abertura": "Quando a ameaça vem, o primeiro pedido costuma ser que ela pare. Aqui a comunidade ora de outro jeito. Leia a oração deles e repare no centro dela: eles pedem que Deus olhe para as ameaças e lhes dê ousadia.",
+   "contexto": "Pedro e João acabaram de ser presos e interrogados pelos líderes do templo por falarem de Jesus. Foram soltos com a ordem de se calar. Eles voltam para os companheiros e contam tudo (v. 23). A reação é orar juntos, em voz alta (v. 24). A oração começa lembrando quem Deus é, criador do céu, da terra e do mar. Depois cita o Salmo 2, que fala de nações e reis em fúria contra o Senhor e seu Ungido (v. 25-26). Para eles, o que acontecera com Jesus e agora com os apóstolos já estava refletido nessas palavras antigas.",
+   "ensinamento": [
+    "A oração tem três passos. Primeiro, olha para Deus: \"tu és Deus, que fizeste o céu, a terra, o mar e tudo o que neles há\" (v. 24). Depois, lê a situação à luz da Escritura, com o Salmo 2 (v. 25-27). Só então vem o pedido: \"olha para as suas ameaças e concede aos teus servos que falem a tua palavra com toda a ousadia\" (v. 29). Eles pedem que Deus olhe para as ameaças. Não pedem que ele as remova. O pedido central é por coragem para continuar. A oração ainda acrescenta que Deus estenda a mão \"para curar\" e que sinais e maravilhas sejam feitos pelo nome de Jesus (v. 30). Coragem e ação de Deus caminham juntas no pedido.",
+    "A resposta é visível: \"o lugar onde estavam reunidos tremeu. Todos ficaram cheios do Espírito Santo e falavam a palavra de Deus com ousadia\" (v. 31). Repare que a coragem é dada a todos, não apenas a Pedro e João. E o texto não diz que as ameaças sumiram. Cristãos de diferentes tradições entendem de modos variados o que significa ser cheio do Espírito, mas todos podem ver aqui que a ousadia é dom recebido, não fruto de força de vontade.",
+    "Logo depois, o texto muda de cena. A comunidade era \"de um só coração e alma\" (v. 32) e \"não havia entre eles nenhum necessitado\" (v. 34). Barnabé, ao vender um campo e depositar o dinheiro aos pés dos apóstolos (v. 36-37), é um exemplo concreto. A distribuição era feita \"conforme a necessidade de cada um\" (v. 35). Aqui vai uma leitura desta lição, não uma afirmação do texto: oração, coragem e partilha podem caminhar juntas, como se a mesma graça que solta a voz também abrisse as mãos. O texto mostra as cenas lado a lado, e cabe a nós pensar na ligação."
+   ],
+   "palavra_chave": {
+    "termo": "Ousadia (grego parresía)",
+    "texto": "A palavra traduzida por \"ousadia\" nos v. 29 e 31 corresponde ao grego parresía, que indica falar com franqueza, sem esconder nada, em público. Ela marca o modo como os apóstolos anunciavam Jesus. No v. 13, a tradução também fala em \"ousadia\" de Pedro e João, e o sentido é próximo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      2,
+      1,
+      2
+     ],
+     "texto": "É o salmo que a comunidade cita. Reis e governantes se reúnem \"contra o SENHOR e contra o seu Ungido\". Em Atos 4:26 o texto traz \"Cristo\" no lugar de \"Ungido\", e os primeiros cristãos reconhecem nele a sua própria situação."
+    },
+    {
+     "ref": [
+      "ACT",
+      4,
+      13,
+      13
+     ],
+     "texto": "Antes da oração, os líderes já tinham notado a ousadia de Pedro e João. A comunidade pede mais do que já havia visto neles."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      44,
+      45
+     ],
+     "texto": "Já no começo da igreja, os que criam tinham tudo em comum e distribuíam conforme cada um tinha necessidade. A cena de Atos 4 mostra que isso continuava."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      8,
+      8
+     ],
+     "texto": "Jesus prometeu que seus discípulos receberiam poder quando o Espírito Santo descesse sobre eles, para serem suas testemunhas. A oração e o tremor do lugar mostram essa promessa em ação."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O texto diz que os apóstolos chamavam José de Barnabé, nome que, traduzido, é ‘Filho da Consolação’ (v. 36). Ele era levita, natural de Chipre. O nome de nascimento era José."
+   },
+   "pergunta": "Diante de algo que você teme, você costuma pedir que o problema acabe ou coragem para seguir fiel dentro dele?",
+   "pergunta_grupo": "Como a nossa comunidade pode viver a ligação entre coragem para falar e generosidade para repartir?",
+   "pratica": "Hoje, nomeie em oração uma ameaça ou medo que você enfrenta. Em vez de pedir só que suma, peça ousadia para agir bem diante dele. Depois, veja se há alguém por perto a quem você possa ajudar com algo concreto.",
+   "oracao": "Senhor, tu fizeste o céu, a terra e o mar, e nada me escapa ao teu olhar. Olha para os meus medos. Dá-me coragem para falar e fazer o que é certo. Abre também as minhas mãos para repartir com quem precisa. Amém.",
+   "frase": "Concede aos teus servos que falem a tua palavra com toda a ousadia. (At 4:29)"
+  },
+  {
+   "titulo": "As viúvas esquecidas",
+   "passagem": [
+    "ACT",
+    6,
+    1,
+    7
+   ],
+   "chave": [
+    "ACT",
+    6,
+    3
+   ],
+   "apoio": [],
+   "abertura": "A igreja crescia, e com o crescimento veio o primeiro problema interno. Não foi uma heresia nem uma perseguição. Foi uma queixa sobre comida e sobre pessoas que estavam ficando de fora. Veja o que a comunidade faz com essa reclamação.",
+   "contexto": "Nos primeiros capítulos de Atos, a comunidade de Jerusalém divide bens e cuida dos necessitados (At 4:34-35). Agora o número de discípulos aumenta, e o serviço diário não dá conta de todos. Os ‘helenistas’ eram judeus de cultura e língua grega. Os ‘hebreus’ eram judeus da região, ligados ao aramaico e ao hebraico. Muitos estudiosos entendem que a tensão tinha a ver com língua e origem. As viúvas eram um grupo muito vulnerável, pois dependiam da ajuda da comunidade. A Lei de Moisés já pedia cuidado com elas (Dt 24:19-21).",
+   "ensinamento": [
+    "O texto diz que ‘surgiu uma queixa’ (v. 1). Ninguém é chamado de murmurador, e a queixa não é tratada como falta de fé. Os doze convocam toda a multidão dos discípulos (v. 2) e levam o assunto a sério. Uma igreja saudável não precisa fingir que está tudo bem. Ela escuta quando alguém diz: ‘estão nos esquecendo’.",
+    "Os apóstolos reconhecem o seu limite: dizem que não é apropriado abandonar a palavra de Deus para servir às mesas (v. 2). Isso não rebaixa o serviço aos pobres. Quer dizer que o trabalho é grande e precisa ser dividido. Pedem que a comunidade escolha sete homens ‘de boa reputação, cheios do Espírito Santo e de sabedoria’ (v. 3). Repare que o povo escolhe. Os nomes da lista (v. 5) são todos gregos, e um deles, Nicolau, era prosélito, isto é, alguém de outro povo que se uniu ao judaísmo. Quem estava na margem recebe a responsabilidade de resolver o problema que o atingia.",
+    "O fim da cena é simples. Eles oram e impõem as mãos (v. 6). Depois vem o resultado: ‘A palavra de Deus crescia’ (v. 7). A justiça cuidada no dia a dia não atrapalha o anúncio do evangelho, ela o sustenta. Cristãos de diferentes tradições veem nesses sete de modos variados, alguns como os primeiros diáconos, outros como um grupo de serviço específico daquele momento. Em qualquer leitura, a lição permanece: ouvir, repartir o cuidado e confiar em quem antes era esquecido."
+   ],
+   "palavra_chave": {
+    "termo": "Serviço (grego diakonia)",
+    "texto": "No texto, a palavra aparece no ‘serviço diário’ (v. 1) e ‘servir às mesas’ (v. 2) vem de um termo da mesma família. É a mesma raiz de ‘diácono’. Ela indica o trabalho concreto de servir, e o texto usa palavra da mesma família para o ‘ministério da palavra’ no v. 4. Os dois trabalhos recebem o mesmo nome."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      4,
+      34,
+      35
+     ],
+     "texto": "Diz que ninguém passava necessidade entre eles e que se distribuía a cada um conforme a sua necessidade. É o ideal que a queixa de Atos 6 testa quando a comunidade cresce."
+    },
+    {
+     "ref": [
+      "DEU",
+      24,
+      19,
+      21
+     ],
+     "texto": "A Lei de Moisés manda deixar parte da colheita para o estrangeiro, o órfão e a viúva. O cuidado com as viúvas já fazia parte da fé de Israel."
+    },
+    {
+     "ref": [
+      "EXO",
+      18,
+      17,
+      23
+     ],
+     "texto": "Jetro diz a Moisés que o trabalho é pesado demais para fazer sozinho e sugere escolher homens capazes para ajudar. Como em Atos 6, repartir a tarefa protege o líder e o povo."
+    },
+    {
+     "ref": [
+      "ACT",
+      8,
+      5,
+      6
+     ],
+     "texto": "Filipe, um dos sete, aparece anunciando Cristo em Samaria. Quem foi escolhido para servir às mesas não ficou preso a essa tarefa e seguiu no caminho do evangelho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto de Atos 6 não chama os sete de ‘diáconos’. Ele usa palavras da família de ‘serviço’. Estudiosos e tradições discordam se esse foi o início do ofício de diácono ou um grupo de ajuda para aquela necessidade."
+   },
+   "pergunta": "Quem hoje está sendo esquecido no seu grupo ou na sua igreja, e o que seria preciso para você ouvir essa queixa?",
+   "pergunta_grupo": "Como podemos dar responsabilidade real a pessoas que costumam ficar na margem da nossa comunidade?",
+   "pratica": "Pense em uma pessoa que raramente é ouvida no seu meio. Esta semana, pergunte a ela como está e escute sem se defender.",
+   "oracao": "Deus, abre meus ouvidos para as queixas de quem é esquecido. Livra-me de fingir que está tudo bem. Ensina-me a dividir o cuidado e a confiar em quem está à margem. Que o teu povo cresça pela justiça e pelo amor. Amém.",
+   "frase": "Escolham entre vocês sete homens de boa reputação, cheios do Espírito Santo e de sabedoria. (At 6:3)"
+  },
+  {
+   "titulo": "Estêvão vê o céu aberto",
+   "passagem": [
+    "ACT",
+    7,
+    54,
+    60
+   ],
+   "chave": [
+    "ACT",
+    7,
+    60
+   ],
+   "apoio": [
+    [
+     "LUK",
+     23,
+     34,
+     34
+    ],
+    [
+     "LUK",
+     23,
+     46,
+     46
+    ]
+   ],
+   "abertura": "Há cenas na Bíblia que doem de ler. Esta é uma delas. Mas no meio da pedra e do grito, o texto nos leva a olhar para cima, para onde Estêvão olha, e depois para baixo, para o que ele diz aos que o machucam.",
+   "contexto": "Estêvão era um dos sete escolhidos para servir na igreja de Jerusalém (At 6:5). Acusado diante do conselho, ele fez um longo discurso e percorreu a história de Israel, de Abraão até o templo. No fim, afirmou que o povo resistia ao Espírito Santo. É aí que nossa passagem começa. A reação é de fúria. A lapidação, a morte a pedradas, era uma punição prevista na Lei para certos crimes. Aqui, muitos estudiosos debatem se houve um julgamento formal ou se a multidão perdeu o controle. O texto mostra uma cena violenta e sem calma: gritos, ouvidos tapados e todos avançando juntos. É também a primeira vez que Saulo aparece em Atos.",
+   "ensinamento": [
+    "Quando a raiva sobe, Estêvão faz o oposto: ele olha para o alto. O texto diz que ele estava \"cheio do Espírito Santo\" e viu \"a glória de Deus, e Jesus em pé à direita de Deus\" (v. 55). Em outras passagens do Novo Testamento, Jesus aparece sentado à direita de Deus (Cl 3:1; Hb 1:3). Aqui ele está em pé. Cristãos de diferentes tradições costumam ler esse detalhe como um sinal de que Jesus acolhe e acompanha o seu servo naquela hora. O céu aberto não tira a dor, mas mostra que Estêvão não está sozinho.",
+    "Depois vêm as orações. \"Senhor Jesus, recebe o meu espírito!\" (v. 59) lembra o que Jesus disse na cruz: \"Pai, nas tuas mãos entrego o meu espírito!\" (Lc 23:46). E \"Senhor, não lhes imputes este pecado!\" (v. 60) ecoa o pedido de Jesus: \"Pai, perdoa-lhes, pois eles não sabem o que estão fazendo.\" (Lc 23:34). Estêvão não ensaia uma vingança. Ele se ajoelha e pede em alta voz pelos que o matam. Perdoar aqui não é fingir que o mal foi pequeno. É entregar o julgamento a Deus e recusar-se a pagar ódio com ódio.",
+    "No meio da cena aparece um detalhe fácil de perder: as testemunhas colocaram as vestes \"aos pés de um jovem chamado Saulo\" (v. 58). Ninguém ali imaginava o que viria. Esse mesmo Saulo se tornaria Paulo, um dos maiores mensageiros de Jesus. O texto não diz que a oração de Estêvão causou isso, e não precisamos afirmar tanto. Mas deixa a pergunta no ar: o que Deus faz com um perdão dado em meio à dor? Às vezes, planta uma semente que só vemos crescer muito depois."
+   ],
+   "palavra_chave": {
+    "termo": "Mártir (grego mártys)",
+    "texto": "A palavra grega mártys significa ‘testemunha’. Em Atos 22:20, ela é usada justamente para Estêvão, chamado de testemunha de Jesus. Com o tempo, a igreja passou a usar a palavra para quem permanecia fiel a Jesus até a morte. Por isso, muitos cristãos lembram Estêvão como o primeiro mártir. Ele foi testemunha com palavras e também com a forma como enfrentou o fim."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      23,
+      34,
+      34
+     ],
+     "texto": "\"Pai, perdoa-lhes, pois eles não sabem o que estão fazendo.\" O pedido de Estêvão pelos seus algozes segue de perto o de Jesus na cruz."
+    },
+    {
+     "ref": [
+      "LUK",
+      23,
+      46,
+      46
+     ],
+     "texto": "\"Pai, nas tuas mãos entrego o meu espírito!\" Estêvão entrega o espírito a Jesus com palavras parecidas, como quem aprendeu a morrer olhando para o Mestre."
+    },
+    {
+     "ref": [
+      "PSA",
+      31,
+      5,
+      5
+     ],
+     "texto": "O salmista diz: \"Nas tuas mãos entrego o meu espírito\". É uma oração de confiança que ajuda a entender a entrega de Jesus na cruz e a de Estêvão."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensinou a orar \"pelos que os maltratam e os perseguem\". Estêvão vive esse ensino no momento mais difícil."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O nome Estêvão vem do grego Stéphanos, que significa ‘coroa’ ou ‘guirlanda’. Isso é fato da língua. Já a ideia de que ele recebeu a ‘coroa do martírio’ vem da tradição cristã, que fez do significado do nome uma imagem da sua morte. O texto de Atos não faz essa ligação."
+   },
+   "pergunta": "Quando alguém lhe faz mal, para onde você costuma olhar primeiro: para a ofensa ou para Deus?",
+   "pergunta_grupo": "Como podemos orar por quem nos fere sem fingir que a dor não existe?",
+   "pratica": "Pense em alguém que lhe magoou. Hoje, ore por essa pessoa por um minuto, usando só as palavras do v. 60, sem pedir que o sentimento mude na hora.",
+   "oracao": "Senhor Jesus, tu vês o que eu sofro e estás perto. Dá-me olhos para te ver quando a raiva à minha volta é grande. Ensina-me a pedir o bem até para quem me fere. Recebe o meu coração e cuida de mim. Amém.",
+   "frase": "Senhor, não lhes imputes este pecado! (At 7:60)"
+  },
+  {
+   "titulo": "Uma carruagem na estrada do deserto",
+   "passagem": [
+    "ACT",
+    8,
+    26,
+    40
+   ],
+   "chave": [
+    "ACT",
+    8,
+    35
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     7,
+     8
+    ],
+    [
+     "ISA",
+     56,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Um anjo manda Filipe para uma estrada deserta. Parece um desvio sem sentido. Mas é ali que passa uma carruagem, e dentro dela um homem lendo Isaías sem entender. Repare em quem dá cada passo: Deus envia, Filipe corre, o homem pergunta.",
+   "contexto": "Atos 8 mostra o evangelho saindo de Jerusalém. Antes, Filipe esteve em Samaria. Agora vai para o sul, no caminho que desce de Jerusalém a Gaza, descrito como um deserto (v. 26). O homem que ele encontra vem da Etiópia, era um eunuco de grande autoridade sob Candace, rainha dos etíopes, responsável por todos os tesouros dela (v. 27). Tinha ido a Jerusalém para adorar. O texto não diz se ele era judeu, simpatizante da fé de Israel ou outra coisa, e não vamos supor. Sabemos que a Lei trazia restrições para certos homens na assembleia do SENHOR (Dt 23:1). Ele viajava longe para adorar, mas voltava lendo um rolo que não conseguia compreender sozinho.",
+   "ensinamento": [
+    "Filipe não começa com um sermão. Começa com uma pergunta: \"Você entende o que está lendo?\" (v. 30). A resposta do eunuco é humilde: \"Como poderei, a menos que alguém me explique?\" (v. 31). Um alto funcionário convida um desconhecido a subir na carruagem e sentar-se ao seu lado. A fé aqui nasce de uma conversa, com perguntas honestas e alguém disposto a caminhar junto.",
+    "O texto que ele lia era Isaías: \"Ele foi levado como ovelha ao matadouro\" (v. 32). O eunuco pergunta se o profeta fala de si mesmo ou de outra pessoa (v. 34). Então Filipe, \"partindo desta Escritura, anunciou-lhe Jesus\" (v. 35). Os cristãos, desde cedo, leram nesse servo sofredor a figura de Jesus. O texto de Atos não diz o que o eunuco sentiu ao ler. Podemos apenas notar que a imagem de alguém calado, humilhado e tirado da terra (v. 33) não é distante de quem conhece o desprezo, e que ele quis entender.",
+    "Então vem a pergunta mais ousada: \"Eis aqui água. O que me impede de ser batizado?\" (v. 36). Há uma pista em Isaías. O profeta diz que o eunuco não deve dizer: \"Eis que sou uma árvore seca\" (Is 56:3). A promessa seguinte, de um nome melhor do que o de filhos e de filhas, é dirigida aos eunucos que guardam os sábados e se apegam à aliança (Is 56:4-5). Atos não diz que o eunuco se enquadrava nisso, então não afirmamos que a promessa se aplica a ele. Podemos dizer que Isaías já abria espaço para quem se sentia excluído. Em Atos, o eunuco desce à água, é batizado e segue \"cheio de alegria\" (v. 39). Algumas traduções trazem um versículo 37, com uma confissão de fé. Ele não aparece nos manuscritos mais antigos, por isso a Bíblia Portuguesa Mundial o omite. Cristãos de diferentes tradições entendem o batismo de maneiras distintas, mas todos podem ver nesta cena alguém de fora sendo acolhido no caminho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      53,
+      7,
+      7
+     ],
+     "texto": "Este é o mesmo trecho de Isaías que o eunuco lia, com palavras um pouco diferentes: o servo é oprimido, não abre a boca e é comparado a um cordeiro levado ao matadouro e a uma ovelha calada diante dos tosquiadores. É o ponto de partida de Filipe."
+    },
+    {
+     "ref": [
+      "ISA",
+      53,
+      8,
+      8
+     ],
+     "texto": "O versículo fala do servo levado pela opressão e cortado da terra dos viventes, por causa da desobediência do povo. Ajuda a entender por que o eunuco perguntou de quem o profeta falava."
+    },
+    {
+     "ref": [
+      "ISA",
+      56,
+      3,
+      3
+     ],
+     "texto": "Isaías manda que o eunuco não diga: \"Eis que sou uma árvore seca.\" O profeta já reconhecia a dor de quem temia ser separado do povo de Deus, e isso ilumina a cena da estrada sem afirmar que o eunuco de Atos se encaixava nela."
+    },
+    {
+     "ref": [
+      "DEU",
+      23,
+      1,
+      1
+     ],
+     "texto": "Este versículo da Lei restringe a entrada de certos homens na assembleia do SENHOR. Ajuda a perceber o peso de uma barreira antiga e por que a pergunta sobre o batismo chama tanto a atenção."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O versículo 37 não aparece nos manuscritos gregos mais antigos. Por isso muitas Bíblias modernas o omitem ou o colocam em nota. Estudiosos costumam ver nele uma confissão batismal acrescentada mais tarde, e a numeração segue de 36 para 38."
+   },
+   "pergunta": "Que parte da Escritura você lê há tempo sem entender, e quem poderia caminhar ao seu lado nela?",
+   "pergunta_grupo": "Que barreiras, antigas ou atuais, fazem alguém sentir que está de fora, e como podemos ser como Filipe e abrir a porta?",
+   "pratica": "Hoje, escolha um texto bíblico que você não entende e leia-o em voz alta. Depois, converse sobre ele com alguém de confiança, em vez de ler sozinho.",
+   "oracao": "Deus, obrigado por enviar quem se aproxime de mim no deserto. Abre meus olhos para a tua Palavra e me ensina a perguntar com humildade. Que eu nunca feche a porta a quem se sente de fora. Amém.",
+   "frase": "O que me impede de ser batizado? (At 8:36)"
+  },
+  {
+   "titulo": "Irmão Saulo",
+   "passagem": [
+    "ACT",
+    9,
+    1,
+    19
+   ],
+   "chave": [
+    "ACT",
+    9,
+    17
+   ],
+   "apoio": [],
+   "abertura": "Ananias recebe uma ordem que parece absurda: procurar o homem que veio prender os cristãos. Ele tem medo, e com razão. Mesmo assim, a primeira palavra que diz ao perseguidor é uma só: ‘Irmão’. Vale reparar no que essa palavra custa.",
+   "contexto": "Atos 9 mostra Saulo a caminho de Damasco com cartas do sumo sacerdote para as sinagogas, a fim de levar presos para Jerusalém os que fossem \"do Caminho\", homens e mulheres (v. 2). Era assim que os primeiros seguidores de Jesus eram conhecidos. O leitor de Atos já encontrou Saulo antes: ele guardava as vestes dos que apedrejaram Estêvão (At 7:58), e Atos 8:1-3 o apresenta como alguém que concordava com aquela morte e perseguia a igreja. Aqui, o próprio Ananias diz que Saulo tinha autoridade dos principais sacerdotes para prender os que invocam o nome do Senhor (v. 14). Ananias é um discípulo de Damasco, sem nenhum cargo citado no texto. Ele é um dos que Saulo vinha prender.",
+   "ensinamento": [
+    "A cena começa com uma luz e uma pergunta: \"Saulo, Saulo, por que você me persegue?\" (v. 4). Jesus não diz que Saulo persegue os discípulos. Diz \"me persegue\". Muitos leitores veem aqui a ideia de que Jesus se identifica com os seus seguidores. Saulo responde com outra pergunta: \"Quem és tu, Senhor?\" (v. 5). Ele fica sem ver e precisa ser conduzido pela mão (v. 8). Por três dias não come nem bebe (v. 9). O Senhor diz a Ananias que ele está orando (v. 11). O texto mostra aqui um tempo de silêncio e escuridão, não apenas um brilho passageiro.",
+    "Entra Ananias, e a história ganha um segundo protagonista. Ele atende ao chamado com \"Aqui estou, Senhor\" (v. 10), mas não esconde o medo: \"tenho ouvido de muitos a respeito desse homem, de quanto mal ele fez aos teus santos em Jerusalém\" (v. 13). O texto não o repreende por isso. O Senhor ouve a objeção e responde com uma missão: Saulo é \"um instrumento escolhido\" (v. 15). Ananias vai. Podemos ver nele uma coragem que não depende de ausência de medo: ele obedece mesmo com a objeção ainda dita em voz alta.",
+    "Então vem o gesto central: Ananias entra na casa, impõe as mãos e diz: \"Irmão Saulo\" (v. 17). Antes de qualquer explicação, ele chama o perseguidor de irmão. Logo em seguida, algo como escamas cai dos olhos de Saulo, ele volta a ver, levanta-se e é batizado (v. 18). Depois toma alimento, se fortalece e passa vários dias com os discípulos que estavam em Damasco (v. 19), os mesmos que ele viera prender. Cristãos de diferentes tradições entendem o batismo de maneiras distintas, mas todos reconhecem aqui um recomeço dentro da comunidade. A graça age em Saulo, e também passa pelas mãos e pela boca de Ananias."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      58,
+      60
+     ],
+     "texto": "Estêvão clama \"Senhor, não lhes imputes este pecado!\", e as testemunhas colocam as suas vestes aos pés de um jovem chamado Saulo. É a primeira aparição dele, e Atos 9 mostra o rumo inesperado que essa história toma."
+    },
+    {
+     "ref": [
+      "ACT",
+      22,
+      12,
+      16
+     ],
+     "texto": "Quando Paulo conta a própria conversão, Ananias aparece como homem piedoso segundo a lei, de quem os judeus de Damasco davam bom testemunho. Na versão de Paulo, ele também o chama de \"Irmão Saulo\". Paulo fez questão de incluir esse detalhe no seu relato."
+    },
+    {
+     "ref": [
+      "GAL",
+      1,
+      13,
+      16
+     ],
+     "texto": "Paulo escreve que perseguia a igreja de Deus de modo extremo e que Deus o chamou pela sua graça. Ele mesmo reconhece a virada como obra de Deus."
+    },
+    {
+     "ref": [
+      "1TI",
+      1,
+      13,
+      15
+     ],
+     "texto": "Paulo diz que foi blasfemo, perseguidor e insolente, mas alcançou misericórdia. É o testemunho de quem foi recebido sem merecer."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensina a amar os inimigos e a orar pelos que perseguem. Ananias dá um exemplo concreto: recebe como irmão quem era uma ameaça para ele."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Atos, o nome Paulo passa a ser usado a partir do capítulo 13, e o texto não explica a mudança. Estudiosos discutem o motivo. Alguns sugerem que Saulo já tinha dois nomes desde antes, um hebraico e outro romano, e que Atos passou a usar o segundo quando a missão chegou ao mundo de língua grega. Outros propõem explicações diferentes. O texto de Atos 9 chama o personagem de Saulo, e o relato não diz que o nome mudou na conversão."
+   },
+   "pergunta": "Quem é a pessoa mais difícil para você chamar de irmão ou irmã, e o que o medo de Ananias ensina sobre isso?",
+   "pergunta_grupo": "Como nossa comunidade pode acolher alguém que antes foi visto como ameaça ou adversário?",
+   "pratica": "Pense em alguém de quem você se afastou por medo ou mágoa. Hoje, ore por essa pessoa pelo nome, e peça a Deus um passo pequeno de aproximação.",
+   "oracao": "Senhor, tu que paraste Saulo no caminho, para também os meus passos apressados. Dá-me a coragem de Ananias, que foi com medo e obedeceu. Abre meus olhos para ver irmãos onde vejo só ameaças. Que a minha primeira palavra seja de acolhida. Amém.",
+   "frase": "Irmão Saulo, o Senhor enviou-me para que você recupere a visão. (At 9:17)"
+  },
+  {
+   "titulo": "Deus não faz acepção de pessoas",
+   "passagem": [
+    "ACT",
+    10,
+    34,
+    48
+   ],
+   "chave": [
+    "ACT",
+    10,
+    34
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     9,
+     16
+    ]
+   ],
+   "abertura": "Pedro era um judeu fiel, e sua vida tinha regras claras sobre com quem comer e onde entrar. Um dia, Deus mexeu nesse mapa. Esta lição mostra um apóstolo aprendendo, aos poucos, que o amor de Deus é maior do que ele imaginava.",
+   "contexto": "Cornélio era um centurião romano, ou seja, um oficial do exército que dominava a região. Para um judeu fiel, entrar na casa de um não judeu era um passo difícil, por causa das regras de pureza e convivência. Antes de chegar lá, Pedro tem uma visão no terraço: um grande lençol desce do céu com todo tipo de animal, e uma voz diz para ele matar e comer (At 10:13). Ele reage com firmeza: nunca comeu nada comum ou impuro (v. 14). A resposta vem em seguida: \"O que Deus purificou, você não deve chamar de impuro\" (v. 15). A cena se repete três vezes. Pedro ainda está pensando no que significa quando os mensageiros de Cornélio batem à porta.",
+   "ensinamento": [
+    "O discurso começa com uma confissão: \"Verdadeiramente percebo que Deus não faz acepção de pessoas\" (v. 34). Repare no verbo. Pedro diz que percebe, como quem acabou de entender. Ele não ensina de cima uma lição antiga; fala como alguém que foi corrigido há pouco. Isso é encorajador. Até um apóstolo precisou de uma visão, de um convite e de uma casa estranha para enxergar melhor.",
+    "Depois, Pedro resume a história de Jesus: ele foi ungido com o Espírito e com poder, andou fazendo o bem, foi morto e ressuscitou ao terceiro dia (v. 38-40). E afirma que Jesus é \"o Senhor de todos\" (v. 36). A frase derruba qualquer divisão. Se Jesus é Senhor de todos, ninguém é estrangeiro demais para ouvir a boa notícia. O perdão chega a \"todo aquele que nele crê\" (v. 43).",
+    "Então algo interrompe o sermão: \"Enquanto Pedro ainda falava estas palavras, o Espírito Santo caiu sobre todos os que ouviam a palavra\" (v. 44). Os companheiros judeus de Pedro ficam maravilhados (v. 45). Pedro tira a conclusão: se eles receberam o Espírito assim como nós, quem poderia impedir o batismo? (v. 47). Cristãos de diferentes tradições entendem de modos distintos a relação entre batismo e Espírito, mas todos podem ver aqui que Deus abriu a porta antes de Pedro. A pergunta que sobra para nós é: que portas Deus já abriu e nós ainda estamos guardando fechadas?"
+   ],
+   "palavra_chave": {
+    "termo": "Acepção de pessoas (grego prosopolemptes)",
+    "texto": "A expressão traduzida por \"acepção de pessoas\" (v. 34) vem de um termo grego formado por ‘rosto’ e ‘receber’. Fala de quem trata alguém melhor ou pior pela aparência, pela origem ou pela posição. O texto diz que Deus não julga assim."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "Deus diz a Abraão que nele serão abençoadas todas as famílias da terra. A casa de Cornélio mostra essa promessa chegando a gente de outro povo."
+    },
+    {
+     "ref": [
+      "ACT",
+      11,
+      1,
+      3
+     ],
+     "texto": "Quando Pedro volta a Jerusalém, alguns o criticam por ter entrado na casa de homens incircuncisos e comido com eles. Mostra que a mudança custou caro e que a igreja precisou aprendê-la em conjunto."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      28,
+      28
+     ],
+     "texto": "Paulo escreve que não há judeu nem grego, escravo nem livre, e que todos são um em Cristo Jesus. É o mesmo princípio vivido na casa de Cornélio."
+    },
+    {
+     "ref": [
+      "ROM",
+      10,
+      12,
+      12
+     ],
+     "texto": "Paulo afirma que não há distinção entre judeu e grego, pois o mesmo Senhor é Senhor de todos. Ecoa o que Pedro diz no v. 36."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos veem na conversão de Cornélio um ponto de virada em Atos: é a primeira vez que o Evangelho entra, de modo marcante, na casa de um não judeu, e a história é contada em detalhes e repetida no capítulo 11."
+   },
+   "pergunta": "Que pessoa ou grupo você tem dificuldade de ver como alguém a quem Deus também quer receber?",
+   "pergunta_grupo": "Que fronteiras, visíveis ou invisíveis, a nossa comunidade precisa atravessar para acolher quem ainda está de fora?",
+   "pratica": "Escolha hoje uma pessoa diferente de você, por origem, opinião ou estilo de vida. Ore por ela pelo nome e dê um passo simples de aproximação: um cumprimento, uma conversa, um convite.",
+   "oracao": "Senhor de todos, obrigado por não tratares ninguém com favoritismo. Corrige os meus preconceitos, como corrigiste Pedro. Dá-me coragem para atravessar portas que tu já abriste. Que eu receba o outro como tu o recebes. Amém.",
+   "frase": "Deus não faz acepção de pessoas. (At 10:34)"
+  },
+  {
+   "titulo": "Uma reunião para não impor fardos",
+   "passagem": [
+    "ACT",
+    15,
+    6,
+    21
+   ],
+   "chave": [
+    "ACT",
+    15,
+    11
+   ],
+   "apoio": [],
+   "abertura": "Toda comunidade enfrenta, cedo ou tarde, um conflito que parece capaz de dividi-la. A igreja de Atos não fugiu do seu. Ela se reuniu, ouviu, contou o que Deus estava fazendo e voltou às Escrituras. Vale ver como isso aconteceu.",
+   "contexto": "Os primeiros seguidores de Jesus eram quase todos judeus. Quando pessoas de outras nações começaram a crer, surgiu uma pergunta séria: elas precisavam ser circuncidadas e seguir a Lei de Moisés para fazer parte do povo de Deus? Alguns em Antioquia ensinavam que sim, e Paulo e Barnabé discordaram com firmeza. Por isso o assunto foi levado a Jerusalém, onde apóstolos e presbíteros se reuniram para examiná-lo (v. 6). Não era um detalhe de costume. Estava em jogo o que significa ser salvo e como judeus e não judeus poderiam viver juntos como uma só família.",
+   "ensinamento": [
+    "A reunião começa depois de “muita discussão” (v. 7). O texto não esconde a tensão. Então Pedro lembra um fato: Deus deu o Espírito Santo aos não judeus, “assim como fez conosco” (v. 8). Se Deus já os acolheu, a igreja não pode exigir mais. Ele chama a exigência de um jugo que nem os pais nem eles mesmos foram capazes de suportar (v. 10). E conclui: “cremos que somos salvos pela graça do Senhor Jesus, assim como eles” (v. 11). A salvação chega do mesmo jeito para todos.",
+    "Depois, algo marcante: “Toda a multidão ficou em silêncio” (v. 12). Barnabé e Paulo contam os sinais e maravilhas que Deus fez entre as nações. Ninguém discursa para vencer. Todos ouvem. Em seguida Tiago retoma o relato de Simeão, que a maioria dos leitores entende ser Pedro, e mostra que isso concorda com os profetas (v. 14-15). A experiência e a Escritura caminham juntas: o que Deus está fazendo hoje não contradiz o que ele disse antes, e a Escritura ajuda a entender o que se vê.",
+    "O parecer de Tiago é pastoral: “não perturbemos aqueles dentre os gentios que se convertem a Deus” (v. 19). Ele pede apenas algumas orientações práticas, ligadas a ídolos, à imoralidade sexual e a certos alimentos (v. 20), e lembra que Moisés é lido nas sinagogas todos os sábados (v. 21), o que sugere um cuidado com a convivência entre judeus e gentios. Cristãos de diferentes tradições discutem o alcance exato dessas orientações. O ponto central, porém, é claro: a porta se abre sem impor fardos que Deus não pediu. Isso não é frouxidão. É confiar que a graça sustenta quem se volta a Deus."
+   ],
+   "palavra_chave": {
+    "termo": "Jugo (grego zygós)",
+    "texto": "A palavra traduzida por “jugo” (v. 10) designa a peça de madeira que unia animais de carga para puxarem o peso. Pedro usa a imagem para falar de um peso que, nas palavras dele, nem os pais nem eles mesmos foram capazes de suportar."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      10,
+      44,
+      45
+     ],
+     "texto": "Na casa onde Pedro falava, o Espírito Santo foi derramado também sobre os gentios. Quando Pedro diz que Deus deu o Espírito a eles como a nós (At 15:8), provavelmente se refere a esse episódio."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      8,
+      8
+     ],
+     "texto": "Paulo escreve que pela graça fomos salvos por meio da fé, e que isso é dom de Deus. Isso ecoa a conclusão de Pedro no concílio: a salvação é dom, para judeus e gentios."
+    },
+    {
+     "ref": [
+      "GAL",
+      2,
+      16,
+      16
+     ],
+     "texto": "Paulo afirma que o homem não é justificado pelas obras da lei, mas pela fé em Jesus Cristo. O texto toca na mesma questão discutida em Jerusalém."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      30
+     ],
+     "texto": "Jesus convida os cansados e sobrecarregados a virem a ele e diz que o seu jugo é suave e o seu fardo é leve. Isso combina com a recusa em pôr sobre os discípulos um jugo pesado demais."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Quando Tiago diz “Simeão” (v. 14), a maioria dos leitores entende que ele se refere a Simão Pedro, em uma forma do nome mais próxima do hebraico. O texto, porém, não explica isso, e a identificação vem da leitura comum. Muitos estudiosos também entendem que esse Tiago é o irmão de Jesus que liderava a igreja de Jerusalém."
+   },
+   "pergunta": "Em que situação você precisa ouvir com mais calma antes de decidir o que exigir de alguém?",
+   "pergunta_grupo": "Como a nossa comunidade pode unir escuta, testemunho e Escritura quando surge um desacordo?",
+   "pratica": "Pense em uma regra ou expectativa que você costuma cobrar dos outros. Pergunte-se se ela vem de Deus ou do hábito. Converse com alguém de confiança.",
+   "oracao": "Senhor, obrigado por me salvar pela tua graça, como salvaste a todos. Livra-me de pôr pesos que tu não pediste sobre os outros. Ensina-me a ouvir antes de falar e a buscar a tua vontade nas Escrituras. Amém.",
+   "frase": "Cremos que somos salvos pela graça do Senhor Jesus. (At 15:11)"
+  },
+  {
+   "titulo": "Um terremoto e um carcereiro",
+   "passagem": [
+    "ACT",
+    16,
+    22,
+    34
+   ],
+   "chave": [
+    "ACT",
+    16,
+    31
+   ],
+   "apoio": [],
+   "abertura": "Costas feridas, pés no tronco, escuridão total. É nesse cenário que Paulo e Silas fazem algo inesperado: cantam. A cena de Filipos mostra o que acontece quando o louvor chega a um lugar onde ninguém o espera, e quem acaba alcançado por ele.",
+   "contexto": "Paulo e Silas chegaram a Filipos, cidade da Macedônia, e a pregação deles gerou uma grande confusão. Uma multidão se levantou, e os magistrados mandaram açoitá-los com varas (v. 22). Em seguida, foram entregues ao carcereiro, com ordem de guardá-los com segurança. Ele os pôs no cárcere interior, a parte mais protegida, e prendeu os pés deles no tronco (v. 24). O carcereiro cumpria ordens. Uma leitura possível é que ele ainda não era um homem de fé e não esperava ouvir o evangelho naquela noite, mas o texto não diz isso. Esta cena é o começo da igreja de Filipos, a mesma que, mais tarde, receberia a carta aos Filipenses.",
+   "ensinamento": [
+    "O texto diz que, por volta da meia-noite, Paulo e Silas \"oravam e cantavam hinos a Deus, e os prisioneiros os escutavam\" (v. 25). Repare no detalhe: havia outros ouvindo. O louvor deles não apagou a dor nem explicou a injustiça. Ainda assim, foi dirigido a Deus no pior momento. E, sem que eles planejassem, tornou-se testemunho para quem estava ao redor.",
+    "Então vem o terremoto: as portas se abriram e as correntes de todos se soltaram (v. 26). O carcereiro acordou, viu as portas abertas e puxou a espada para se matar, pensando que os prisioneiros tivessem fugido (v. 27). Paulo gritou: \"Não faça mal a si mesmo, pois estamos todos aqui!\" (v. 28). Paulo impediu o carcereiro de se matar. O carcereiro, tremendo, perguntou: \"Senhores, o que devo fazer para ser salvo?\" (v. 30). A resposta foi simples: \"Creia no Senhor Jesus Cristo, e você será salvo, você e a sua casa\" (v. 31).",
+    "O final é cheio de gestos concretos. Na mesma hora da noite, o carcereiro lavou os ferimentos de Paulo e Silas (v. 33). Quem tinha cuidado do tronco passou a cuidar das feridas. Ele foi batizado, levou os dois para casa e pôs comida diante deles (v. 33-34). O texto fecha dizendo que ele \"alegrou-se muito com toda a sua casa, por ter crido em Deus\". A fé que nasce ali se mostra em cuidado, mesa e alegria compartilhada. Cristãos de diferentes tradições entendem o batismo de modos diversos. O texto mostra a palavra pregada a toda a casa (v. 32) e a alegria de todos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      34,
+      1,
+      1
+     ],
+     "texto": "O salmista diz: \"Bendirei o SENHOR em todo o tempo.\" O salmo fala de louvar a Deus em todo o tempo, e Paulo e Silas oram e cantam à meia-noite, na prisão."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      4,
+      4
+     ],
+     "texto": "\"Alegrem-se no Senhor sempre!\" Paulo escreve isso à igreja nascida em Filipos. É uma ligação sugerida: quem lê a carta pode lembrar do canto na prisão e da alegria na casa do carcereiro, embora o versículo não mencione essa cena."
+    },
+    {
+     "ref": [
+      "ROM",
+      10,
+      9,
+      9
+     ],
+     "texto": "Paulo diz que quem confessar que Jesus é Senhor e crer no coração será salvo. É um eco da resposta dada ao carcereiro: crer no Senhor Jesus."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensina a amar os inimigos e a fazer o bem aos que maltratam. Ao impedir o carcereiro de se ferir, Paulo e Silas agem de um modo que lembra esse ensino."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Filipos era uma colônia romana, o que ajuda a entender o peso dos magistrados e do carcereiro na cena. Alguns estudiosos veem a casa do carcereiro como um dos primeiros grupos de crentes da cidade, ao lado da casa de Lídia, mencionada no mesmo capítulo."
+   },
+   "pergunta": "Que canção você pode oferecer a Deus hoje, mesmo sem entender tudo o que está vivendo?",
+   "pergunta_grupo": "Como podemos cuidar, de modo concreto, de quem hoje parece estar do outro lado, como o carcereiro estava?",
+   "pratica": "Hoje, cante ou leia em voz baixa um hino ou salmo que você ama, mesmo num dia difícil. Depois, faça um gesto simples de cuidado por alguém: uma mensagem, um prato de comida, um favor.",
+   "oracao": "Senhor, tu estás comigo mesmo à meia-noite. Ensina-me a te louvar quando a dor é grande e a resposta demora. Abre meus olhos para quem está perto e precisa de cuidado. Que a minha casa seja lugar de mesa posta e de alegria. Amém.",
+   "frase": "Creia no Senhor Jesus Cristo, e você será salvo, você e a sua casa. (At 16:31)"
+  },
+  {
+   "titulo": "Um altar ao deus desconhecido",
+   "passagem": [
+    "ACT",
+    17,
+    22,
+    34
+   ],
+   "chave": [
+    "ACT",
+    17,
+    27
+   ],
+   "apoio": [],
+   "abertura": "Paulo chega a uma cidade cheia de imagens e não começa com uma bronca. Ele começa olhando. Repare no que ele vê, no que ele escolhe citar e em como a plateia reage no fim.",
+   "contexto": "Atenas era famosa pela filosofia e pela variedade de cultos. Paulo fala no Areópago, lugar de debate público da cidade, diante de pessoas que não conheciam as Escrituras de Israel. Por isso ele não cita os profetas. Ele parte de um altar que viu na cidade (v. 23) e de palavras de poetas conhecidos por eles (v. 28). O discurso vai da criação até o juízo e a ressurreição. É um modelo de como falar da fé a quem não compartilha o mesmo ponto de partida.",
+   "ensinamento": [
+    "Paulo abre com um elogio sincero: \"percebo que em todas as coisas vocês são muito religiosos\" (v. 22). Depois aponta o altar com a inscrição \"A UM DEUS DESCONHECIDO\" (v. 23). Ele não zomba da busca dos atenienses. Ele a toma a sério e diz: aquilo que vocês adoram sem conhecer, eu posso lhes anunciar. Dialogar com respeito começa por perceber o que o outro já busca.",
+    "Em seguida, ele fala de um Deus que fez o mundo e \"não habita em templos feitos por mãos\" (v. 24). É um Deus que dá a todos \"a vida, a respiração e todas as coisas\" (v. 25). Ele fez os povos \"para que buscassem ao Senhor\", embora ele \"não esteja longe de cada um de nós\" (v. 27). No v. 28, Paulo diz que nele vivemos, nos movemos e existimos, e então lembra que alguns poetas dos próprios atenienses disseram: ‘Pois nós também somos sua descendência’. Ele usa a cultura local como ponte, sem abrir mão da mensagem. E a mensagem é firme: Deus ordena que todos se arrependam e deu a garantia do juízo ao ressuscitar Jesus (v. 30-31).",
+    "A reação é dividida: \"alguns zombaram\", outros pediram para ouvir de novo, e alguns creram, entre eles Dionísio e uma mulher chamada Dâmaris (v. 32-34). Paulo não controla o resultado. Ele fala com clareza e com respeito, e deixa a resposta com cada um. Falar bem não garante aplausos, mas honra quem escuta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      27,
+      27
+     ],
+     "texto": "O texto diz que Deus criou o homem à sua própria imagem. Isso combina com o argumento de Paulo de que somos descendência de Deus e, por isso, não faz sentido reduzi-lo a ouro, prata ou pedra."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      7,
+      7
+     ],
+     "texto": "O salmista pergunta: \"Para onde eu poderia ir, fugindo do teu Espírito?\" É uma ideia próxima da de um Deus que não está longe de cada um de nós."
+    },
+    {
+     "ref": [
+      "ISA",
+      44,
+      9,
+      20
+     ],
+     "texto": "Isaías descreve com ironia quem faz um deus com a mesma madeira que queima para se aquecer e assar pão. É um tema semelhante ao do v. 29, em que Paulo diz que a natureza divina não é como ouro, prata ou pedra moldados pela arte humana."
+    },
+    {
+     "ref": [
+      "JER",
+      29,
+      13,
+      13
+     ],
+     "texto": "\"Vocês me buscarão e me encontrarão, quando me buscarem de todo o seu coração.\" Combina com o v. 27, em que Paulo diz que os povos foram feitos para buscar a Deus e podem encontrá-lo."
+    },
+    {
+     "ref": [
+      "1PE",
+      3,
+      15,
+      15
+     ],
+     "texto": "Pedro pede que os cristãos estejam sempre preparados para responder a quem pedir a razão da esperança que há neles, \"com humildade e temor\". O discurso de Paulo mostra uma resposta dada com atenção ao outro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos ligam a frase do v. 28, ‘Pois nós também somos sua descendência’, a um poeta grego, com frequência apontando Arato, mas há discussão sobre a origem exata. Paulo usa o verso como ponte, sem dizer que o poeta tinha a revelação completa."
+   },
+   "pergunta": "O que as pessoas ao seu redor já buscam, mesmo sem saber o nome, e como você poderia começar a conversa por aí?",
+   "pergunta_grupo": "Como podemos falar da nossa fé sem desprezar a cultura e as perguntas de quem pensa diferente?",
+   "pratica": "Escolha uma pessoa que pensa diferente de você. Nesta semana, faça duas perguntas sinceras sobre o que ela valoriza e escute sem corrigir.",
+   "oracao": "Deus, tu não estás longe de nenhum de nós. Ensina-me a ver o que o outro procura, a falar com respeito e a confiar em ti quanto à resposta. Que eu seja honesto e gentil. Amém.",
+   "frase": "Ele não está longe de cada um de nós. (At 17:27)"
+  },
+  {
+   "titulo": "Em Roma, sem impedimento",
+   "passagem": [
+    "ACT",
+    28,
+    16,
+    31
+   ],
+   "chave": [
+    "ACT",
+    28,
+    31
+   ],
+   "apoio": [],
+   "abertura": "O livro de Atos termina sem um desfecho tradicional. Não há julgamento, nem sentença, nem despedida de Paulo. A última imagem é uma casa alugada com a porta aberta. Repare no que o texto escolhe deixar por último.",
+   "contexto": "Paulo chega a Roma como prisioneiro. Os capítulos anteriores contam uma viagem longa e perigosa, mas este trecho começa já na chegada. Ele apelou a César, e por isso está ali (v. 19). Recebe permissão para morar por conta própria, sempre com um soldado a guardá-lo (v. 16). Mesmo preso, a primeira coisa que faz é convocar os líderes dos judeus da cidade (v. 17). Ele explica que não fez nada contra o povo nem contra os costumes dos pais, e que está preso com aquela corrente por causa da esperança de Israel (v. 20). Os líderes respondem com abertura: não receberam cartas contra ele e querem ouvir o que ele pensa (v. 21-22).",
+   "ensinamento": [
+    "Num dia marcado, muitas pessoas vão ao alojamento de Paulo. Ele passa da manhã até a tarde testificando sobre o Reino de Deus e persuadindo-os a respeito de Jesus, a partir da lei de Moisés e dos profetas (v. 23). Repare no método: conversa longa, com as Escrituras que ele e os ouvintes partilhavam. Paulo argumenta e persuade com firmeza, e mais adiante fala duro (v. 25-28). O resultado é honesto: \"Alguns creram nas coisas que foram ditas, e outros não creram\" (v. 24). O texto não esconde a divisão nem condena quem discordou.",
+    "Como não concordavam entre si, os ouvintes partiram, e Paulo citou Isaías sobre um coração que se torna insensível (v. 25-27). Essa palavra é antiga: em Isaías 6:9-10, ela já descrevia o endurecimento do povo no tempo do profeta, e Paulo a retoma. Depois ele declara que a salvação de Deus é enviada às nações, e que elas ouvirão (v. 28). Quando ele disse isso, os judeus partiram, discutindo intensamente entre si (v. 29). Atos não nos conta o estado de espírito de Paulo, mas é possível ler essa cena à luz de Romanos 9:1-3, onde ele fala de grande tristeza e dor por seus irmãos de Israel. Ele também havia dito que não tinha nada de que acusar a sua nação (v. 19). Essa é uma inferência, não algo que Atos afirme. Cristãos de diferentes tradições entendem de modos variados o que o v. 28 significa para a relação entre igreja e Israel, e vale ler com humildade.",
+    "O final é quase um sussurro. Paulo fica dois anos inteiros em casa alugada, recebe \"a todos os que vinham a ele\" e prega o Reino com toda a ousadia, \"sem impedimento\" (v. 30-31). O mensageiro está preso, mas a mensagem anda solta. Uma leitura possível é que a última palavra grega do livro sugere que a história continua, e que Atos termina aberto porque a missão não dependia só de Paulo. Mas o texto não explica isso, e outros estudiosos veem o final de outro modo."
+   ],
+   "palavra_chave": {
+    "termo": "Sem impedimento (grego akōlýtōs)",
+    "texto": "É a última palavra de Atos no original grego e quer dizer ‘sem ser barrado’, ‘sem obstáculo’. Ela contrasta com a corrente de Paulo (v. 20): o corpo está preso, mas o anúncio não está."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PHP",
+      1,
+      12,
+      14
+     ],
+     "texto": "Paulo escreve que o que lhe aconteceu contribuiu para o progresso do Evangelho, e que a maioria dos irmãos ganhou confiança por causa de suas prisões. É um cenário parecido com o de Atos 28, contado pelo próprio Paulo."
+    },
+    {
+     "ref": [
+      "ISA",
+      6,
+      9,
+      10
+     ],
+     "texto": "É o texto que Paulo cita no v. 26-27. No original, Deus manda dizer ao povo que ouve sem entender e fala em endurecer o coração. Isso mostra que o endurecimento já existia no tempo de Isaías, e Paulo retoma a palavra para explicar a divisão diante dele."
+    },
+    {
+     "ref": [
+      "ROM",
+      9,
+      1,
+      3
+     ],
+     "texto": "Paulo diz ter grande tristeza e dor incessante no coração por seus irmãos, seus parentes segundo a carne. Ajuda a ler com cuidado a fala de Atos 28:28, sem ver nela desprezo por Israel."
+    },
+    {
+     "ref": [
+      "2TI",
+      2,
+      9,
+      9
+     ],
+     "texto": "Paulo fala de ser acorrentado como um criminoso, e afirma: \"a palavra de Deus não está acorrentada\". É uma ideia próxima do \"sem impedimento\" de Atos em uma frase."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      8,
+      8
+     ],
+     "texto": "Jesus diz que os discípulos seriam suas testemunhas em Jerusalém, na Judeia e Samaria, e até os confins da terra. Roma pode ser vista como mais um passo desse caminho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem por que Atos termina sem contar o que aconteceu com Paulo depois dos dois anos. Alguns pensam que o livro foi concluído nesse ponto no tempo; outros veem um final aberto proposital, para dizer que a missão continua. O texto não responde."
+   },
+   "pergunta": "Que limite, uma corrente sua, parece impedir você de servir, e como Deus poderia agir mesmo dentro dele?",
+   "pergunta_grupo": "Como podemos conversar com quem pensa diferente sobre a fé, como Paulo fez, sem forçar e sem desistir da amizade?",
+   "pratica": "Abra a porta de casa, ou uma conversa, para alguém esta semana. Ofereça um café ou uma ligação e ouça com calma, sem pressa de convencer.",
+   "oracao": "Deus, obrigado porque a tua palavra não fica presa. Ensina-me a acolher quem pensa diferente com respeito e coragem. Que a minha casa, meu trabalho e minhas conversas sejam lugares abertos para o teu Reino. Amém.",
+   "frase": "Paulo recebia a todos, pregando o Reino de Deus com toda a ousadia, sem impedimento. (At 28:30-31)"
+  }
+ ],
+ "cover": "barco",
+ "deuterocanonico": false
+}

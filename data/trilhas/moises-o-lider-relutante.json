@@ -1,0 +1,661 @@
+{
+ "slug": "moises-o-lider-relutante",
+ "title": "Moisés: do cesto no rio à sarça que arde",
+ "family": "historias",
+ "description": "Oito cenas de Moisés: salvo das águas, fugitivo, cheio de desculpas, sobrecarregado, criticado, intercessor, até ver a terra de longe.",
+ "need": "Você recebeu uma responsabilidade maior do que se sente capaz de carregar.",
+ "introducao": "Moisés é lembrado como o grande libertador e legislador de Israel, mas os textos mostram um homem que tentou fazer justiça com as próprias mãos, fugiu, passou quarenta anos cuidando de ovelhas e, quando chamado, pediu que Deus mandasse outra pessoa. Ao longo do caminho ele se queixa, se cansa, aprende a dividir o peso e intercede pelo povo que reclama dele. Esta trilha segue essa liderança relutante do rio Nilo ao monte Nebo e pergunta o que sustenta alguém que não se sente à altura da tarefa.",
+ "levar": [
+  "Ver na relutância de Moisés um começo honesto, e não um defeito que desqualifica.",
+  "Aprender com Jetro que liderar bem inclui dividir o peso.",
+  "Guardar o pedido de Moisés: mais do que sucesso, a presença de Deus no caminho."
+ ],
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#5a3424",
+  "#7d4c37",
+  "#f3dcc2"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você caminhou com Moisés do cesto no rio ao alto do monte Nebo. Ele não entrou na terra, mas viveu perto de Deus como poucos. Que a tarefa que pesa sobre você seja levada com a mesma companhia e com gente ao seu lado.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Um cesto no rio",
+   "passagem": [
+    "EXO",
+    2,
+    1,
+    10
+   ],
+   "chave": [
+    "EXO",
+    2,
+    10
+   ],
+   "apoio": [],
+   "abertura": "A história de um dos maiores líderes da Bíblia começa sem nenhum líder. Começa com um bebê escondido, uma mãe cansada e um cesto na beira do rio. Leia reparando em quem age, e em como cada gesto parece pequeno demais para mudar alguma coisa.",
+   "contexto": "Antes deste trecho, o livro de Êxodo conta que o faraó ordenou que todo filho que nascesse fosse lançado no rio (Êx 1:22). Os hebreus viviam como escravos no Egito. A família de Moisés vem da casa de Levi, mas o texto não dá o nome dos pais nesta cena. Eles aparecem depois, em Êx 6:20. Alguns leitores notam que o \"cesto de papiro\" (v. 3), revestido de piche, lembra a arca de Noé. Alguns estudiosos notam que o hebraico usa a mesma palavra para os dois objetos, mas essa observação não aparece no texto em português. O rio é o Nilo, que era ao mesmo tempo ameaça e esperança: o decreto mandava os meninos para a água, e é da água que este menino será tirado.",
+   "ensinamento": [
+    "A primeira atitude é da mãe. Ela viu que o filho era \"um menino formoso\" e o escondeu por três meses (v. 2). Quando já não podia mais escondê-lo, pegou um cesto de papiro, o revestiu com betume e piche e o deixou entre os juncos (v. 3). Não é uma fuga heroica. É o que uma mãe consegue fazer. Uma leitura possível é que ela não sabia como terminaria e fez o que estava ao seu alcance. O texto não descreve seus pensamentos, apenas seus gestos, e eles foram feitos sem discurso.",
+    "Depois entra a irmã, que \"ficou de longe, para ver o que lhe aconteceria\" (v. 4). Quando a filha do faraó abre o cesto, o texto diz que o bebê chorava, que ela teve compaixão dele e disse: \"Este é um dos filhos dos hebreus\" (v. 6). O texto mostra que ela reconheceu o menino como hebreu e, mesmo assim, teve compaixão. Não diz mais do que isso sobre o que ela pensava. A irmã então se aproxima e oferece: chamar uma ama dentre as mulheres hebreias (v. 7). A irmã e a filha do faraó, de mundos diferentes, chegam juntas a uma solução que protege a vida.",
+    "O resultado tem um toque de ironia. A mãe amamenta o próprio filho e ainda recebe salário (v. 9). O menino cresce e se torna filho da filha do faraó (v. 10), na casa do mesmo poder que ordenara a morte dos meninos. O texto não menciona Deus nesta cena, e muitos leitores notam isso: a ação divina pode ser percebida nos bastidores, através de gestos humanos. Cristãos de diferentes tradições costumam ver aqui que Deus pode começar grandes libertações por pequenas atitudes de coragem e cuidado. A mãe, a irmã e a filha do faraó não aparecem como líderes de um povo. Mas, sem elas, esta história não seria a mesma."
+   ],
+   "palavra_chave": {
+    "termo": "Moisés (hebraico Mosheh)",
+    "texto": "O texto liga o nome ao verbo ‘tirar’: \"Porque eu o tirei da água\" (v. 10). O nome lembra a ação da filha do faraó. Em hebraico, o som do nome combina com o verbo ‘tirar’ (mashah). Alguns estudiosos também notam uma possível origem egípcia do nome, ligada à ideia de ‘filho’ ou ‘nascido’. Os dois sentidos podem coexistir, mas o texto bíblico destaca apenas o primeiro, o da água."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      1,
+      17,
+      17
+     ],
+     "texto": "As parteiras temeram a Deus e não fizeram o que o rei do Egito ordenou, mas deixaram os meninos vivos. Antes do cesto, outras mulheres já tinham recusado o decreto, e a vida foi protegida por quem não obedeceu à ordem injusta."
+    },
+    {
+     "ref": [
+      "GEN",
+      6,
+      14,
+      14
+     ],
+     "texto": "Deus manda Noé fazer uma arca e revesti-la com piche por dentro e por fora. O cesto de Moisés também é revestido com piche (Êx 2:3). Alguns leitores veem nisso um eco entre duas vidas preservadas sobre as águas, mas é uma observação de leitores, não algo que o texto afirme."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      23,
+      23
+     ],
+     "texto": "A carta aos Hebreus diz que Moisés foi escondido por três meses por seus pais, \"pela fé\", porque viram que ele era um menino formoso e não tiveram medo do mandamento do rei. O Novo Testamento lê o esconder do menino como ato de fé."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      21,
+      21
+     ],
+     "texto": "Estêvão recorda que, quando Moisés foi abandonado, a filha do Faraó o recolheu e o criou como seu próprio filho. Séculos depois, a cena ainda é contada como parte da história de Moisés."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O texto de Êxodo 2 não diz o nome da filha do faraó, nem o da mãe e da irmã de Moisés neste trecho. O nome de Joquebede, mãe de Moisés, aparece em Êx 6:20, mas aqui as mulheres são lembradas pelo que fazem, não pelo nome."
+   },
+   "pergunta": "Que gesto pequeno, ao seu alcance, pode proteger uma vida ao seu redor?",
+   "pergunta_grupo": "Qual das três mulheres você mais se parece hoje: a que protege, a que observa ou a que se compadece? Por quê?",
+   "pratica": "Pense em uma pessoa vulnerável perto de você. Hoje, faça uma coisa concreta por ela: uma visita, uma ligação, uma ajuda, um cuidado.",
+   "oracao": "Deus da vida, obrigado pelas pessoas que, sem fazer barulho, protegeram quem não podia se defender. Dá-me olhos para ver quem precisa de abrigo e coragem para agir, mesmo quando o gesto parecer pequeno. Amém.",
+   "frase": "O bebê chorava. Ela teve compaixão dele. (Êx 2:6)"
+  },
+  {
+   "titulo": "Justiça com as próprias mãos",
+   "passagem": [
+    "EXO",
+    2,
+    11,
+    15
+   ],
+   "chave": [
+    "EXO",
+    2,
+    14
+   ],
+   "apoio": [
+    [
+     "EXO",
+     2,
+     23,
+     25
+    ],
+    [
+     "ACT",
+     7,
+     23,
+     29
+    ]
+   ],
+   "abertura": "Ver uma injustiça e sentir o sangue ferver não é pecado. O difícil é o que fazemos com essa raiva. Moisés tinha um motivo justo para se indignar, mas o caminho que escolheu o levou ao deserto. Vamos olhar essa cena com cuidado.",
+   "contexto": "Moisés cresceu no palácio do Faraó, mas o texto diz que ele \"saiu até os seus irmãos\" (v. 11). Ele sabia a qual povo pertencia. Os hebreus viviam sob trabalho forçado no Egito, e Moisés viu na pele deles o peso das cargas. Ao ver um egípcio espancando um hebreu, agiu sozinho e às escondidas. O relato de Atos acrescenta que ele tinha quarenta anos (At 7:23). No dia seguinte, a cena se repete, mas agora a briga é entre dois hebreus. A resposta que Moisés recebe mostra que a atitude do dia anterior não foi vista como libertação.",
+   "ensinamento": [
+    "Moisés \"olhou para um lado e para o outro e, vendo que não havia ninguém, matou o egípcio\" (v. 12). O texto não o elogia nem o condena em voz alta, mas deixa pistas. Quem olha para os lados antes de agir parece saber que algo não está certo. A dor com o sofrimento do seu povo era real. O método, porém, foi a violência e o segredo. A indignação justa pode nascer de um bom coração e ainda assim sair torta.",
+    "No dia seguinte, a pergunta de um hebreu o atinge: \"Quem o constituiu príncipe e juiz sobre nós?\" (v. 14). Moisés queria ajudar, mas ninguém o havia chamado para aquele papel daquele modo. Atos diz que ele \"supunha que seus irmãos entenderiam que Deus, por meio dele, lhes estava dando livramento; mas eles não entenderam\" (At 7:25). Moisés teve medo e fugiu para Midiã (v. 15). O homem que quis libertar acabou sentado sozinho junto a um poço, longe de tudo.",
+    "A história não termina ali. Mais adiante, o texto diz que o clamor do povo subiu a Deus: \"Deus ouviu o gemido deles\" e \"Deus viu os filhos de Israel, e Deus compreendeu\" (Êx 2:24-25). A libertação não dependia do braço impaciente de Moisés. O texto mostra Deus ouvindo, vendo e lembrando-se da aliança com Abraão, Isaque e Jacó. Isso não apaga o erro, mas dá esperança: Deus pode transformar uma indignação desajeitada, depois de um tempo de quietude, em serviço preparado por ele. A trilha continua."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      4,
+      10,
+      10
+     ],
+     "texto": "Deus diz a Caim: \"A voz do sangue do seu irmão clama a mim desde a terra.\" É um paralelo com a cena de Moisés: o sangue de uma vítima não passa despercebido a Deus, mesmo quando alguém tenta esconder o que fez."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo escreve: \"Não busquem vingança para si mesmos, amados, mas deem lugar à ira de Deus.\" Mostra o outro caminho para quem sente indignação diante da injustiça."
+    },
+    {
+     "ref": [
+      "TIT",
+      3,
+      2,
+      2
+     ],
+     "texto": "Paulo pede que os cristãos sejam \"gentis, demonstrando toda humildade para com todos\". A força de Moisés ainda precisaria ser moldada em gentileza e humildade."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      20,
+      20
+     ],
+     "texto": "Tiago diz que \"a ira do homem não produz a justiça de Deus\". É uma síntese do que o episódio ensina."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos divergem sobre como julgar o ato de Moisés. Alguns o veem como defesa legítima de um oprimido, outros como violência precipitada. Atos fala em ‘defender’ e ‘vingar’ o oprimido (At 7:24), mas o próprio Moisés teve medo e fugiu. O texto deixa a pergunta aberta."
+   },
+   "pergunta": "Que indignação justa em você já saiu do jeito errado? O que ela poderia ter sido se fosse levada a Deus primeiro?",
+   "pergunta_grupo": "Como podemos agir diante de uma injustiça sem repetir o erro de Moisés e sem ficar parados?",
+   "pratica": "Pense numa injustiça que o incomoda hoje. Antes de agir, escreva o que você sente, ore por quem sofre e escolha um passo pequeno, aberto e sem violência.",
+   "oracao": "Deus, tu vês o que me indigna e o que sofre ao meu redor. Cuida da minha raiva para que ela não fira ninguém. Ensina-me a agir com paciência, verdade e amor, e a confiar que tu ouves o clamor dos aflitos. Amém.",
+   "frase": "Deus ouviu o gemido deles, e Deus se lembrou da sua aliança. (Êx 2:24)"
+  },
+  {
+   "titulo": "Manda outra pessoa",
+   "passagem": [
+    "EXO",
+    4,
+    1,
+    17
+   ],
+   "chave": [
+    "EXO",
+    4,
+    12
+   ],
+   "apoio": [
+    [
+     "JER",
+     1,
+     6,
+     8
+    ]
+   ],
+   "abertura": "Depois da sarça ardente, seria de esperar um Moisés pronto para partir. Mas ele continua a levantar objeções, uma atrás da outra. Se você já procurou uma boa razão para não fazer o que sabia que devia, vai se reconhecer aqui.",
+   "contexto": "Na sarça, Deus chamou Moisés para tirar o povo do Egito. Moisés já tinha perguntado quem era ele para ir (Êx 3:11) e qual era o nome de Deus (Êx 3:13). Agora vêm três novas resistências. A primeira: ‘eles não vão acreditar em mim’ (v. 1). A segunda: ‘não sou eloquente’ (v. 10). A terceira é a mais direta: ‘envie outra pessoa’ (v. 13). Deus responde a cada uma. Dá sinais para a dúvida do povo, promete estar com a boca de Moisés e, por fim, fala de Arão como companheiro. O texto também registra que a ira do SENHOR se acendeu (v. 14). Deus leva a sério a recusa, mas não abandona Moisés.",
+   "ensinamento": [
+    "A primeira objeção é sobre os outros: \"eles não crerão em mim\" (v. 1). Deus pergunta: \"O que é isso na sua mão?\" (v. 2). Moisés responde: \"Uma vara.\" Era algo comum, que ele já tinha. Ela vira serpente e volta a ser vara. Deus não pede a Moisés que tenha outra coisa, e sim que entregue o que já tem. Os sinais seguintes, a mão leprosa e curada e a água que vira sangue, mostram que Deus se preocupa com a dúvida de quem vai ouvir, não só com a de quem é enviado.",
+    "A segunda objeção é sobre si mesmo: \"sou lento de fala e lento de língua\" (v. 10). A resposta de Deus é uma pergunta: \"Quem fez a boca do homem?\" (v. 11). Depois vem a promessa: \"eu estarei com a sua boca, e lhe ensinarei o que você deverá falar\" (v. 12). Deus não nega a limitação de Moisés. Ele muda o ponto de apoio: a tarefa não depende da eloquência de Moisés, e sim da presença de quem o envia.",
+    "Então Moisés diz o que talvez já sentisse desde o início: \"envie outra pessoa\" (v. 13). Aqui a desculpa cai e sobra a vontade de não ir. A resposta de Deus tem firmeza e cuidado ao mesmo tempo. A ira do SENHOR se acende, mas ele ainda assim fala de Arão, que já estava vindo ao encontro de Moisés (v. 14). Ninguém precisa carregar o chamado sozinho. E o texto termina com a vara de volta à mão de Moisés: \"Você levará esta vara em sua mão\" (v. 17). O chamado continua de pé, agora com companhia."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      1,
+      6,
+      8
+     ],
+     "texto": "Jeremias também se defende: \"não sei falar; pois sou um menino\". Deus responde: \"eu estou com você para livrá-lo\". A promessa não é idêntica à de Moisés, que ouve falar da boca e do ensino, mas há uma semelhança: a presença de Deus no lugar da autossuficiência."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      11,
+      12
+     ],
+     "texto": "Antes mesmo dos sinais, Moisés pergunta: \"Quem sou eu, para que eu vá a Faraó e tire os filhos de Israel do Egito?\" Deus responde: \"Certamente eu estarei com você\". Em Êxodo 4:12 a promessa reaparece de outra forma: Deus estará com a boca de Moisés. A ideia central, a presença de Deus, é retomada."
+    },
+    {
+     "ref": [
+      "EXO",
+      7,
+      1,
+      2
+     ],
+     "texto": "Deus diz que Arão será o profeta de Moisés e falará ao faraó. Aqui Arão aparece nesse papel de porta-voz que Êxodo 4 anunciou."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      19,
+      20
+     ],
+     "texto": "Jesus envia os discípulos e termina com uma promessa: \"Eis que estou com vocês sempre, até o fim dos tempos.\" O chamado de Deus continua vindo junto com a presença dele."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Moisés diz ser \"lento de fala e lento de língua\" (v. 10). Estudiosos discutem o que isso significa: gagueira, falta de prática com a língua do Egito, timidez ou simples insegurança. O texto não explica, e talvez por isso muita gente se reconheça nele."
+   },
+   "pergunta": "Qual é a sua desculpa mais frequente diante de uma tarefa que Deus coloca à sua frente?",
+   "pergunta_grupo": "Quem foi o ‘Arão’ de vocês, alguém que os ajudou a cumprir algo que parecia grande demais?",
+   "pratica": "Escreva a desculpa que você mais usa. Ao lado, copie a promessa de Êx 4:12. Depois, peça a alguém de confiança que caminhe com você nessa tarefa.",
+   "oracao": "Senhor, tu conheces as minhas desculpas, até as que eu não confesso. Não me deixes escondido atrás delas. Dá-me coragem para dar o primeiro passo e humildade para aceitar a companhia que me ofereces. Amém.",
+   "frase": "Eu estarei com a sua boca, e lhe ensinarei o que você deverá falar. (Êx 4:12)"
+  },
+  {
+   "titulo": "Quando piorou antes de melhorar",
+   "passagem": [
+    "EXO",
+    5,
+    15,
+    23
+   ],
+   "chave": [
+    "EXO",
+    5,
+    22
+   ],
+   "apoio": [
+    [
+     "EXO",
+     6,
+     6,
+     7
+    ],
+    [
+     "EXO",
+     14,
+     13,
+     14
+    ]
+   ],
+   "abertura": "Moisés obedeceu a Deus e foi falar com o faraó. O resultado? Tudo ficou pior. Quem já fez a coisa certa e viu a vida complicar vai se reconhecer nesta cena. Repare no que Moisés faz depois: ele não desiste e não se cala. Ele vai a Deus.",
+   "contexto": "Moisés e Arão pediram ao faraó que deixasse o povo sair para adorar a Deus. Segundo o relato dos oficiais, não se dava mais palha para os tijolos, mas a cota diária continuava a mesma (v. 16, 18). Os oficiais israelitas, responsáveis por entregar a cota, disseram ao faraó que eram espancados (v. 16). O faraó respondeu que eles estavam ociosos e mandou que voltassem ao trabalho. Ao saírem da presença dele, encontraram Moisés e Arão no caminho (v. 20). Em vez de esperança, havia acusação. O povo já sofria, e agora sentia que o pedido de liberdade tinha colocado a vida de todos em risco.",
+   "ensinamento": [
+    "Os oficiais dizem a Moisés e Arão que eles os fizeram \"exalar mau cheiro aos olhos de Faraó\" (v. 21). É uma dor real, dita a quem estava mais perto. Quando as coisas pioram, é comum procurar um culpado. Moisés poderia ter se defendido ou desistido. O texto mostra outro caminho: ele carrega a acusação para dentro da oração.",
+    "\"Senhor, por que trouxeste mal sobre este povo? Por que me enviaste?\" (v. 22). A pergunta é franca, quase áspera, e o texto não a corrige nem a condena. Moisés ainda diz \"Senhor\" e ainda fala com Deus, não sobre Deus. Ele termina com uma queixa: \"tu não resgataste o teu povo de forma alguma!\" (v. 23). A Bíblia deixa espaço para orações assim: honestas, sem verniz, feitas por quem confia o bastante para reclamar.",
+    "A resposta de Deus vem no capítulo seguinte, e não é uma explicação detalhada. É uma promessa: \"os tirarei de debaixo das cargas dos egípcios\" e \"Eu serei o seu Deus\" (Êx 6:6-7). Mais adiante, diante do mar, Moisés diz ao povo: \"O SENHOR lutará por vocês, e vocês ficarão quietos\" (Êx 14:14). Aquele que perguntou ‘por que me enviaste?’ recebeu uma promessa de que o pior momento não seria a última palavra. Isso não explica toda dor, mas mostra que Deus não abandona quem ora no meio dela."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      2,
+      23,
+      24
+     ],
+     "texto": "Antes mesmo de Moisés voltar ao Egito, o texto diz que \"Deus ouviu o gemido deles, e Deus se lembrou da sua aliança\". O sofrimento de Êxodo 5 não aconteceu longe do olhar de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "O salmista pergunta \"Até quando, SENHOR?\" e fala com Deus sem disfarces. É outro exemplo de oração que leva a dor e a pergunta diretamente a Ele."
+    },
+    {
+     "ref": [
+      "JER",
+      20,
+      7,
+      7
+     ],
+     "texto": "Jeremias diz a Deus: \"tu me persuadiste, e eu fui persuadido. Tu és mais forte do que eu, e prevaleceste.\" Como Moisés, ele leva a Deus uma queixa pesada sobre a missão que recebeu, e a leva falando diretamente com Ele."
+    },
+    {
+     "ref": [
+      "HAB",
+      1,
+      2,
+      2
+     ],
+     "texto": "Habacuque pergunta \"até quando clamarei, e tu não ouvirás?\". A Bíblia guarda mais de uma voz que pergunta a Deus em meio à injustiça."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto de Êxodo 5 não explica como a palha era usada. Muitos estudiosos entendem que, na fabricação de tijolos de barro no mundo antigo, a palha era misturada ao barro, e por isso o trabalho de juntá-la seria tão pesado. Mas esse é um detalhe de fora da passagem, e os estudiosos discutem como funcionava na prática."
+   },
+   "pergunta": "Que pergunta difícil você tem evitado levar a Deus, com medo de que ela soe como falta de fé?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem obedeceu a Deus e, mesmo assim, está passando por um tempo pior?",
+   "pratica": "Escreva em poucas linhas uma oração começando com ‘Senhor, por que...?’. Leia-a para Deus em voz alta e termine repetindo Êxodo 6:7: \"Eu serei o seu Deus\".",
+   "oracao": "Senhor, tu sabes o peso que carrego e as perguntas que me assustam. Como Moisés, eu venho a ti sem disfarce. Escuta a minha queixa e sustenta a minha confiança. Lembra-me de que ainda não vi o fim da história. Amém.",
+   "frase": "Moisés voltou ao SENHOR e disse: ‘Senhor, por que trouxeste mal sobre este povo?’ (Êx 5:22)"
+  },
+  {
+   "titulo": "Pesado demais para você",
+   "passagem": [
+    "EXO",
+    18,
+    13,
+    24
+   ],
+   "chave": [
+    "EXO",
+    18,
+    18
+   ],
+   "apoio": [
+    [
+     "EXO",
+     17,
+     11,
+     12
+    ]
+   ],
+   "abertura": "Moisés tinha tirado um povo inteiro do Egito. Mesmo assim, ainda não sabia pedir ajuda. Quem o alertou foi um estrangeiro que apenas olhou com atenção e disse o que viu. Às vezes o conselho de que precisamos vem de fora da nossa rotina.",
+   "contexto": "Israel já estava no deserto. Jetro, sogro de Moisés, foi visitar o genro. No dia seguinte, viu Moisés sentado para julgar o povo, que ficou em pé ao redor dele da manhã até a tarde (v. 13). Moisés explica que as pessoas vinham a ele para consultar a Deus, e que ele julgava as questões e fazia conhecer os estatutos e as leis de Deus (v. 15-16). Não havia má intenção em nada disso. Era serviço sincero, mas sem divisão. Algo parecido aparece pouco antes, na batalha contra Amaleque, quando as mãos de Moisés ficaram pesadas e outros o ajudaram (Êx 17:11-12).",
+   "ensinamento": [
+    "Jetro não começa elogiando nem criticando a pessoa. Começa com uma pergunta: \"Que é isso que você faz pelo povo?\" (v. 14). Depois fala com franqueza: \"Isso que você faz não é bom\" (v. 17). Note que ele não diz que o trabalho é ruim. Diz que o modo de fazê-lo vai desgastar Moisés e o povo que está com ele, pois \"isso é pesado demais para você\" (v. 18). Carregar tudo sozinho pode parecer dedicação, mas, nesse caso, Jetro enxerga um peso grande demais para uma pessoa só.",
+    "O conselho é prático. Moisés continua como representante do povo diante de Deus e ensina os estatutos e o caminho (v. 19-20). Mas escolhe homens capazes, que temem a Deus, íntegros, e os coloca como chefes de milhares, de cem, de cinquenta e de dez (v. 21). As questões menores ficam com eles, e as importantes chegam a Moisés (v. 22). A divisão não tira a autoridade de Moisés. Ela a protege. E o povo também ganha: irá para o seu lugar em paz (v. 23).",
+    "Depois vem o gesto mais difícil: \"Moisés deu ouvidos à voz de seu sogro, e fez tudo o que ele tinha dito\" (v. 24). O grande líder aceitou ser corrigido por um estrangeiro, alguém de fora de Israel. Isso lembra a batalha contra Amaleque, quando as mãos de Moisés ficaram pesadas e Arão e Hur as seguraram, um de cada lado (Êx 17:12). Nos dois episódios, o cansaço não é vergonha. É um limite humano, e Deus costuma responder a ele com pessoas ao lado."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      17,
+      12,
+      12
+     ],
+     "texto": "Arão e Hur seguraram as mãos de Moisés, um de cada lado, até o pôr do sol. É a mesma lição em outra cena: o líder sustentado por outros."
+    },
+    {
+     "ref": [
+      "NUM",
+      11,
+      16,
+      17
+     ],
+     "texto": "Deus manda Moisés reunir setenta anciãos para que eles levem o fardo do povo com ele, \"para que você não o carregue sozinho\". O próprio Deus confirma o princípio de dividir a carga."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      2,
+      2
+     ],
+     "texto": "Paulo escreve: \"Carreguem os fardos uns dos outros\". O que Jetro aconselhou a Moisés vira estilo de vida para a comunidade cristã."
+    },
+    {
+     "ref": [
+      "ECC",
+      4,
+      9,
+      10
+     ],
+     "texto": "\"Melhor é serem dois do que um\", porque, se caírem, um levantará o seu companheiro. A sabedoria de Eclesiastes diz em poucas palavras o que Moisés aprendeu no deserto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos têm posições diferentes sobre o momento desta visita de Jetro. Alguns a situam antes da entrega da Lei no Sinai; outros pensam que o relato foi colocado aqui por razões de organização do livro. Seja qual for a ordem, a mensagem sobre dividir responsabilidades permanece."
+   },
+   "pergunta": "O que você carrega sozinho que poderia dividir com alguém, e o que o impede de pedir ajuda?",
+   "pergunta_grupo": "Como a nossa comunidade pode ajudar quem está sobrecarregado a dividir o que carrega, sem fazê-lo sentir culpa?",
+   "pratica": "Escreva uma tarefa ou preocupação que você leva sozinho. Hoje, converse com uma pessoa de confiança e peça ajuda com uma parte concreta dela.",
+   "oracao": "Deus, tu conheces o peso que carrego e os motivos pelos quais não peço ajuda. Dá-me humildade para ouvir bons conselhos e coragem para dividir. Põe ao meu lado pessoas que segurem minhas mãos, e faze de mim alguém que segura as de outros. Amém.",
+   "frase": "Isso é pesado demais para você. Você não é capaz de realizá-lo sozinho. (Êx 18:18)"
+  },
+  {
+   "titulo": "Mostra-me a tua glória",
+   "passagem": [
+    "EXO",
+    33,
+    12,
+    23
+   ],
+   "chave": [
+    "EXO",
+    33,
+    14
+   ],
+   "apoio": [
+    [
+     "EXO",
+     32,
+     11,
+     14
+    ]
+   ],
+   "abertura": "Depois de uma grande queda, Moisés poderia ter pedido só uma coisa: que o plano continuasse. Terra, caminho, vitória. Mas ele pede algo mais simples e mais fundo. Pede Deus. Leia a conversa como quem escuta um amigo falando com outro.",
+   "contexto": "O povo acabara de fazer o bezerro de ouro (Ex 32). Moisés havia intercedido, e o texto diz que o SENHOR desistiu do mal que dissera que faria (Ex 32:14). Agora a promessa da terra continua, mas há uma dúvida: quem irá com eles? Esse diálogo lembra a tenda do encontro, onde Moisés falava com Deus (Ex 33:7-11). É nesse clima de proximidade e de tensão que ele conversa. Ele não exige nada por mérito próprio. Apoia-se no favor que Deus mesmo disse ter por ele e na lembrança de que aquele povo é de Deus (v. 13).",
+   "ensinamento": [
+    "Moisés começa com franqueza: Deus mandou subir, mas não disse quem iria junto (v. 12). Em vez de seguir em silêncio, ele fala. Pede para conhecer o caminho de Deus, e lembra: \"esta nação é o seu povo\" (v. 13). Ele não se separa do povo que errou. Pede por ele. Deus responde com uma promessa: \"A minha presença irá com você, e eu lhe darei descanso\" (v. 14).",
+    "Então vem a frase que dá o tom da cena: \"Se a sua presença não for comigo, não nos faça subir daqui\" (v. 15). Moisés parece preferir ficar parado com Deus a avançar sem ele. Para ele, o que distingue aquele povo dos outros não é a terra nem a força, mas o fato de Deus ir junto (v. 16). Deus concorda: \"Farei também isto que você falou\" (v. 17). Chegar ao destino perde o sentido se o caminho for feito sem a presença de quem chama.",
+    "O pedido seguinte é ousado: \"Por favor, mostre-me a sua glória\" (v. 18). Deus não recusa tudo. Promete fazer passar \"toda a minha bondade\" e proclamar o nome do SENHOR (v. 19). Mas há limite: \"Você não pode ver a minha face\" (v. 20). Então Deus coloca Moisés numa fenda da rocha e o cobre com a mão até passar (v. 22-23). A glória, aqui, vem como bondade e cuidado. Moisés não vê tudo, mas vê o bastante para continuar. Cristãos de diferentes tradições leem essa cena de modos próprios, mas todos podem notar o essencial: Deus se revela de um jeito que a pessoa consegue suportar."
+   ],
+   "palavra_chave": {
+    "termo": "Presença (hebraico panim, literalmente 'face')",
+    "texto": "A palavra hebraica por trás de \"presença\" no v. 14 e no v. 15 é panim, que literalmente quer dizer 'face' ou 'rosto'. A tradução varia: aqui ela aparece como \"presença\", e nos v. 20 e 23 o texto fala em \"face\". Por isso, a promessa de que a presença de Deus irá com Moisés pode ser ouvida como a promessa de um rosto voltado para ele. Deus promete ir junto de modo real, mesmo sem mostrar o rosto."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      34,
+      6,
+      7
+     ],
+     "texto": "Logo depois, Deus passa diante de Moisés e proclama o seu nome. Ele é \"misericordioso e gracioso\" e perdoa a iniquidade, o que mostra o sentido da \"bondade\" prometida em Ex 33:19. O mesmo texto diz que Deus \"de maneira nenhuma terá por inocente o culpado\": a bondade dele não ignora a justiça."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      8,
+      9
+     ],
+     "texto": "O salmista diz \"Buscarei a tua face, SENHOR\" e pede: \"Não escondas de mim a tua face.\" É o mesmo desejo de Moisés, agora na oração de quem vem depois."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      14,
+      14
+     ],
+     "texto": "João diz que o Verbo \"viveu entre nós\" e que \"vimos a sua glória\". Cristãos leem aqui a presença de Deus que, de modo novo, caminha com o seu povo."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      20,
+      20
+     ],
+     "texto": "Jesus diz: \"Eis que estou com vocês sempre, até o fim dos tempos.\" Ecoa a promessa feita a Moisés: o caminho não é feito sozinho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto fala em ver as \"costas\" de Deus, mas não explica o que isso significa. Estudiosos e tradições divergem: alguns leem como uma imagem de ver apenas os efeitos da passagem de Deus, outros como um modo de dizer que a visão plena não é possível. O texto deixa a imagem aberta."
+   },
+   "pergunta": "Se Deus lhe desse o destino que você quer, mas sem sua presença no caminho, você aceitaria?",
+   "pergunta_grupo": "Como podemos pedir a Deus que vá conosco, sem esquecer das pessoas que erraram e que ainda são o povo dele?",
+   "pratica": "Antes de uma decisão importante hoje, pare por um minuto e diga a Deus: ‘Se a tua presença não for comigo, não me faças subir daqui’. Depois, siga com calma.",
+   "oracao": "Senhor, tantas vezes eu peço o destino e esqueço de pedir a ti. Vai comigo. Cobre-me quando eu não puder suportar o que é grande demais. Mostra-me a tua bondade no caminho, e dá-me descanso. Amém.",
+   "frase": "Se a sua presença não for comigo, não nos faça subir daqui. (Êx 33:15)"
+  },
+  {
+   "titulo": "Criticado pelos próprios irmãos",
+   "passagem": [
+    "NUM",
+    12,
+    1,
+    13
+   ],
+   "chave": [
+    "NUM",
+    12,
+    3
+   ],
+   "apoio": [],
+   "abertura": "Algumas das críticas mais doloridas não vêm de estranhos. Vêm de quem cresceu conosco, de quem esteve ao nosso lado. Nesta história, Moisés é criticado por Miriã e Arão, seus irmãos. Repare no que ele faz e no que não faz.",
+   "contexto": "Miriã e Arão falam contra Moisés por causa da mulher cuxita com quem ele se casou (v. 1). O texto não explica quem ela era, e os estudiosos discutem isso. O motivo mais profundo aparece no v. 2: eles questionam a posição de Moisés e perguntam se o SENHOR não falou também com eles. A crítica ao casamento parece ser a porta de entrada para uma disputa de lugar. Entre os dois pontos da cena, o narrador faz uma pausa para dizer quem é Moisés: \"muito humilde\" (v. 3). Logo depois, o texto avisa que \"o SENHOR ouviu isso\" (v. 2), e a cena muda de tom.",
+   "ensinamento": [
+    "O texto diz que \"o SENHOR ouviu isso\" (v. 2). Moisés não responde à acusação, pelo menos não no relato. Quem toma a palavra é Deus, por iniciativa própria. Ele chama os três para a Tenda do Encontro (v. 4) e fala com Arão e Miriã. Isso não significa que toda crítica seja injusta. Mas, lido junto com o v. 3, o silêncio de Moisés parece combinar com a humildade que o narrador destaca: alguém que não sente necessidade de se provar a cada ataque.",
+    "Deus explica a relação especial que tem com Moisés: \"Ele é fiel em toda a minha casa\" (v. 7). E faz uma pergunta que desarma: \"Por que, então, vocês não tiveram medo de falar contra o meu servo, contra Moisés?\" (v. 8). O texto leva a sério o peso de falar contra aquele a quem Deus confiou uma missão. A ira do SENHOR se acende contra os dois (v. 9), e Miriã aparece leprosa, branca como a neve (v. 10). Repare que o relato mostra a doença só em Miriã, embora a ira fosse contra ambos. O texto não explica a diferença, e convém não dizer mais do que ele diz. Arão reconhece: \"agimos como tolos\" (v. 11).",
+    "Então vem o gesto que dá nome à lição: \"Moisés clamou ao SENHOR, dizendo: ‘Cura-a, ó Deus, eu te imploro!’\" (v. 13). Quem foi criticado é quem intercede. Moisés não cobra o preço nem aproveita a situação. A humildade do v. 3 ganha rosto aqui: não parece fraqueza, mas um coração que não deixa a ofensa virar amargura. Isso não é fingir que a dor não existiu. É levar a dor a Deus e pedir bem para quem errou."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensina a amar os inimigos e a \"orem pelos que os maltratam e os perseguem\". Moisés faz algo muito próximo quando ora pela cura de quem falou contra ele."
+    },
+    {
+     "ref": [
+      "LUK",
+      23,
+      34,
+      34
+     ],
+     "texto": "Na cruz, Jesus diz: \"Pai, perdoa-lhes, pois eles não sabem o que estão fazendo.\" É a mesma direção do clamor de Moisés: pedir bem a quem fez mal."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo escreve: \"A vingança pertence a mim; eu retribuirei, diz o Senhor.\" Em Números, Moisés não pede que Deus o defenda: é Deus quem assume a causa do seu servo, por iniciativa própria (v. 4-10)."
+    },
+    {
+     "ref": [
+      "HEB",
+      3,
+      5,
+      5
+     ],
+     "texto": "O autor de Hebreus diz que Moisés foi fiel em toda a sua casa como servo. É uma retomada direta do que Deus diz em Nm 12:7."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Quem era a mulher cuxita? Alguns estudiosos pensam que seria uma nova esposa vinda da região da Etiópia ou do sul do Egito; outros sugerem que seria Zípora, chamada por outro nome. O texto não resolve a questão."
+   },
+   "pergunta": "Quando alguém próximo critica você, o que costuma vir primeiro: defesa, mágoa ou oração?",
+   "pergunta_grupo": "Como podemos corrigir uns aos outros na comunidade sem usar a crítica para disputar lugar ou poder?",
+   "pratica": "Pense em alguém que já criticou você de modo injusto. Hoje, em oração, peça por essa pessoa o bem que Moisés pediu para Miriã, com o nome dela.",
+   "oracao": "Senhor, tu ouves o que dizem de mim e o que eu digo dos outros. Cura em mim a mágoa e o desejo de me defender a todo custo. Ensina-me a levar a ti a minha dor e a pedir bem para quem me feriu. Amém.",
+   "frase": "Moisés clamou ao SENHOR: “Cura-a, ó Deus, eu te imploro!” (Nm 12:13)"
+  },
+  {
+   "titulo": "Ver a terra de longe",
+   "passagem": [
+    "DEU",
+    34,
+    1,
+    12
+   ],
+   "chave": [
+    "DEU",
+    34,
+    10
+   ],
+   "apoio": [
+    [
+     "NUM",
+     20,
+     10,
+     12
+    ],
+    [
+     "MAT",
+     17,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Quase todo mundo já começou algo que não verá terminado. Um filho a criar, uma comunidade, um trabalho que outros vão continuar. A última cena da vida de Moisés fala com quem carrega um projeto maior do que os seus anos.",
+   "contexto": "Deuteronômio termina com Israel ainda do lado de fora da terra. Moisés sobe das campinas de Moabe ao monte Nebo, ao topo de Pisga, em frente a Jericó (v. 1). Ali o SENHOR lhe mostra toda a terra, de Gileade até Dã e até o mar Ocidental, e também o sul e o vale de Jericó até Zoar (v. 1-3). Por que ele não entra? Números 20 lembra o episódio da rocha. Moisés feriu a rocha duas vezes, e o SENHOR disse a ele e a Arão: \"Como vocês não creram em mim, para me santificar aos olhos dos filhos de Israel\", não introduziriam a assembleia na terra (Nm 20:12). O texto de Deuteronômio não repete essa explicação. Ele quer que o leitor fique com a despedida, o luto do povo e a passagem da liderança para Josué.",
+   "ensinamento": [
+    "O SENHOR diz: \"Eu fiz com que você a visse com os seus olhos, mas você não atravessará para lá\" (v. 4). A frase tem as duas coisas juntas: a promessa cumprida e a porta fechada para ele. Não há tentativa de suavizar. A terra jurada a Abraão, a Isaque e a Jacó é real, e Moisés a vê. Pode-se ler assim: ver de longe não é um prêmio de consolação, e sim um sinal de que a promessa é mais antiga e mais ampla do que uma só vida. Essa é uma leitura desta lição, não algo que o texto declare.",
+    "O texto o honra sem esconder o limite. Ele é chamado \"o servo do SENHOR\" (v. 5) e morre \"de acordo com a palavra do SENHOR\". No v. 6, o sujeito de \"sepultou\" não vem escrito, mas pelo contexto se entende que é o próprio SENHOR. E \"ninguém sabe onde fica o seu túmulo\" (v. 6). Aos cento e vinte anos, seus olhos \"não haviam escurecido\" (v. 7). O povo chora trinta dias (v. 8). Depois a vida segue: Josué estava \"cheio do espírito de sabedoria\", pois Moisés havia imposto as mãos sobre ele (v. 9). Parte da obra de Moisés foi preparar quem viria depois dele.",
+    "O elogio final é raro: nunca mais se levantou em Israel um profeta como Moisés, \"a quem o SENHOR conheceu face a face\" (v. 10). O texto destaca essa proximidade como o seu elogio final. Séculos depois, no monte da transfiguração, \"Moisés e Elias apareceram a eles, conversando com ele\" (Mt 17:3). Cristãos de diferentes tradições veem nessa cena um sinal de que Moisés não ficou fora da história de Deus. Ele aparece de novo, perto de Jesus, num monte alto."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "NUM",
+      20,
+      12,
+      12
+     ],
+     "texto": "O SENHOR diz que Moisés e Arão não introduziriam a assembleia na terra, porque não creram nele para santificá-lo aos olhos dos filhos de Israel. Aqui está o motivo declarado do limite que a cena final mostra, e isso ajuda a ler Nebo sem esconder a dor."
+    },
+    {
+     "ref": [
+      "MAT",
+      17,
+      3,
+      3
+     ],
+     "texto": "\"Eis que Moisés e Elias apareceram a eles, conversando com ele.\" Moisés reaparece junto a Jesus, e a história que parecia parada em Nebo continua."
+    },
+    {
+     "ref": [
+      "MAT",
+      17,
+      1,
+      2
+     ],
+     "texto": "Jesus leva Pedro, Tiago e João a um alto monte, e ali seu rosto brilha como o sol. Moisés morreu num monte, e Moisés aparece conversando com Jesus noutro monte alto, logo em seguida (v. 3)."
+    },
+    {
+     "ref": [
+      "DEU",
+      34,
+      9,
+      9
+     ],
+     "texto": "Josué estava cheio do espírito de sabedoria porque Moisés havia imposto as mãos sobre ele. Mostra o que fica quando alguém sai de cena: pessoas preparadas para continuar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Deuteronômio 34 narra a morte de Moisés, e por isso leitores se perguntam quem a escreveu. A tradição antiga atribui o livro a Moisés e entende o final como acréscimo, mas estudiosos discordam sobre como e quando o texto chegou à forma atual."
+   },
+   "pergunta": "Que parte da sua obra outros vão terminar, e como você pode prepará-los hoje?",
+   "pergunta_grupo": "Como nossa comunidade pode honrar quem começou projetos que talvez não veja concluídos?",
+   "pratica": "Escolha uma pessoa mais nova a quem você pode passar algo que aprendeu. Hoje, converse com ela por dez minutos e ofereça sua ajuda.",
+   "oracao": "Senhor, tu conheces o que começo e o que não vou ver terminado. Livra-me da pressa de ter tudo concluído. Ensina-me a preparar quem vem depois e a confiar que a tua promessa é maior que os meus anos. Amém.",
+   "frase": "Nunca mais se levantou em Israel um profeta como Moisés. (Dt 34:10)"
+  }
+ ],
+ "cover": "lago",
+ "deuterocanonico": false
+}

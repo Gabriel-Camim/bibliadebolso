@@ -1,0 +1,12 @@
+{# Rosto na comunidade: foto da conta (rota social.photo) quando existe, senão a inicial num dos 6 tons da paleta.
+   size: xs | sm | md | lg | xl. shape: 'pessoa' (círculo) | 'arco' (igreja e página, o arco do logotipo) | 'grupo' (quadrado arredondado). #}
+{% macro avatar(user_id, name, av=0, size='md', shape='pessoa') -%}
+{%- set extra = ' av-arch' if shape == 'arco' else (' av-sq' if shape == 'grupo' else '') -%}
+{%- if av %}<img class="av av-{{ size }}{{ extra }}" src="{{ url_for('social.photo', user_id=user_id, v=av) }}" alt="" loading="lazy" width="80" height="80">
+{%- else %}<span class="av av-{{ size }} av-initial av-c{{ ((user_id or (name|length)) % 6) + 1 }}{{ extra }}" aria-hidden="true">{{ (name or '?')[0]|upper }}</span>{% endif -%}
+{%- endmacro %}
+
+{# Vela do pedido de oração: corpo, pavio e chama (a chama acende quando a pessoa ora). #}
+{% macro candle(size=18) -%}
+<svg class="candle" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11h6v10H9z M12 11V9"/><path class="flame" d="M12 2.5c1.6 1.8 2.2 3 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1 .6-2.2 2.2-4z" fill="currentColor" stroke="none"/></svg>
+{%- endmacro %}

@@ -157,7 +157,7 @@ class ReaderFlow(TestCase):
         """A página pública e o botão de novo sorteio obedecem à mesma regra."""
         self.assertEqual(self.client.head("/").status_code, 200)
         html = self.client.get("/").get_data(as_text=True)
-        self.assertIn("Navegar até o versículo", html)
+        self.assertIn("Ler no capítulo", html)
         self.assertNotIn("Favoritar", html)
         self.assertNotIn("favorite-receipt", html)
         with self.client.session_transaction() as saved:

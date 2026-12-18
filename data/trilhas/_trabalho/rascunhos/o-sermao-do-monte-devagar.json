@@ -1,0 +1,689 @@
+{
+ "slug": "o-sermao-do-monte-devagar",
+ "title": "Bem-aventurados, sem pressa",
+ "family": "parabolas",
+ "description": "Oito leituras lentas de Mateus 5 a 7: as bem-aventuranças, o sal e a luz, a reconciliação, a palavra verdadeira, o amor ao inimigo, o tesouro, o juízo e a casa sobre a rocha.",
+ "need": "Você quer conhecer de perto o ensino central de Jesus e deixar que ele mexa na vida prática.",
+ "introducao": "O Sermão do Monte reúne em três capítulos de Mateus o coração do ensino de Jesus. Ele começa chamando de felizes os pobres, os que choram e os perseguidos, e termina com a imagem de duas casas, uma sobre a rocha e outra sobre a areia. No meio, fala de raiva, reconciliação, inimigos, dinheiro, julgamento e oração. Muitos já leram o sermão como ideal impossível; Jesus o apresenta como caminho para quem ouve e pratica. Esta trilha lê o sermão devagar, em oito trechos, deixando de fora o Pai-Nosso e as preocupações com o amanhã, que já aparecem em outras trilhas, e pergunta o que muda quando essas palavras saem do papel.",
+ "levar": [
+  "Ler as bem-aventuranças como notícia de felicidade para quem o mundo não chama de feliz.",
+  "Perceber que Jesus leva a Lei ao coração: raiva, reconciliação, palavra verdadeira, amor ao inimigo.",
+  "Guardar o fim do sermão: ouvir e praticar é construir sobre a rocha."
+ ],
+ "category": "jesus",
+ "icon": "sun",
+ "colors": [
+  "#33443a",
+  "#4f6657",
+  "#ece4c6"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você subiu o monte e ouviu Jesus devagar, trecho por trecho. O sermão não termina com uma regra, mas com uma casa que resiste à tempestade porque foi construída sobre a prática. Escolha uma frase destes dias e viva-a nesta semana.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Felizes os que choram",
+   "passagem": [
+    "MAT",
+    5,
+    1,
+    12
+   ],
+   "chave": [
+    "MAT",
+    5,
+    3
+   ],
+   "apoio": [
+    [
+     "LUK",
+     6,
+     20,
+     23
+    ]
+   ],
+   "abertura": "Jesus sobe o monte, senta e começa a falar. Mas não abre com ordens. Abre com uma palavra de bênção para quem sofre. Ao ler, em vez de perguntar o que você precisa fazer, pergunte: qual destas frases descreve o meu momento?",
+   "contexto": "Mateus diz que Jesus viu as multidões e subiu ao monte (v. 1). Quando ele se assentou, os discípulos se aproximaram. Sentar-se era uma postura comum de mestres, e o texto o apresenta ensinando. O Sermão do Monte começa aqui e vai de Mt 5 a 7. As bem-aventuranças são sua porta de entrada. A palavra ‘bem-aventurados’ também pode ser traduzida por ‘felizes’ ou ‘abençoados’. Lucas traz uma versão mais curta, com quatro bem-aventuranças, ditas diretamente a ‘vocês’ (Lc 6:20-23). Mateus e Lucas organizam o material de modos diferentes, e isso nos ajuda a ver a mesma boa notícia por dois ângulos.",
+   "ensinamento": [
+    "Repare na forma das frases. Cada bênção tem duas partes: uma situação difícil e uma promessa. Os pobres em espírito, os que choram, os que têm fome e sede de justiça. Nenhuma delas começa com ‘faça isto’. Jesus não elogia a dor por si mesma. Ele anuncia que, para quem está nela, o Reino está perto: \"deles é o Reino dos Céus\" (v. 3). Em Lucas, a mesma notícia soa direta: \"o Reino de Deus é de vocês\" (Lc 6:20).",
+    "A promessa aos que choram é simples e humana: \"eles serão consolados\" (v. 4). O texto não pede que você disfarce a tristeza nem que a explique. Ela é reconhecida e recebe um futuro. Lucas diz algo parecido: \"vocês rirão\" (Lc 6:21). Algo semelhante vale para a fome e sede de justiça: \"eles serão saciados\" (v. 6). Quem sente falta de que as coisas sejam corrigidas não é visto como alguém problemático, mas como alguém que Deus vai atender.",
+    "O final fala de perseguição, e o tom não é de culpa. Jesus diz: \"Alegrem-se e exultem\" (v. 12). A alegria não vem de gostar de ser maltratado. O texto dá dois motivos: \"grande é a sua recompensa nos céus\" e a companhia dos profetas, que também foram perseguidos. Quem sofre por fidelidade não está só. Cristãos de diferentes tradições leem essas bênçãos de modos variados, como retrato de um caráter, como convite ou como promessa do Reino. Em todos esses modos, o ponto de partida é o mesmo: Deus se aproxima de quem está por baixo."
+   ],
+   "palavra_chave": {
+    "termo": "Bem-aventurado (grego makários)",
+    "texto": "É a palavra traduzida por \"Bem-aventurados\" (v. 3). Descreve alguém que está em uma situação favorável aos olhos de Deus, e não apenas alguém que se sente alegre. Por isso a bênção alcança quem chora: o motivo da felicidade é o que Deus faz, não o que a pessoa sente."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      61,
+      1,
+      3
+     ],
+     "texto": "Isaías fala de boas-novas aos humildes e de consolo a todos os que pranteiam. As bem-aventuranças soam como eco dessa promessa, agora dita por Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      37,
+      11,
+      11
+     ],
+     "texto": "O salmo diz que os humildes herdarão a terra. Em Mt 5:5, Jesus fala dos mansos que herdarão a terra: o vocabulário é próximo, mas não idêntico. Ele ecoa a promessa e liga seu ensino à esperança do povo de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "O SENHOR está perto dos que têm o coração quebrantado. Isso mostra o fundo do que Jesus diz aos que choram: Deus se aproxima de quem está ferido."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "\"Os que semeiam em lágrimas colherão com alegria.\" O salmo mostra, em outra imagem, que o choro não é a última palavra."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em latim, a palavra usada para ‘bem-aventurados’ é beati, e daí vem o nome ‘beatitudes’ em muitas línguas. No português, o termo ‘bem-aventuranças’ é a forma tradicional de chamar essa lista."
+   },
+   "pergunta": "Qual destas bênçãos descreve o seu momento hoje, e o que muda quando você a ouve como notícia, não como exigência?",
+   "pergunta_grupo": "Por que Jesus começa o sermão com bênçãos e não com ordens? O que isso diz sobre como acolhemos quem sofre?",
+   "pratica": "Escolha uma bem-aventurança que tenha tocado você. Escreva-a num papel, leia-a em voz alta três vezes hoje e deixe-a à vista.",
+   "oracao": "Senhor Jesus, tu viste a multidão e subiste para falar conosco. Eu venho com o que tenho: cansaço, perda, fome de justiça. Ajuda-me a ouvir tuas palavras como bênção, e não como peso. Consola quem chora perto de mim. Amém.",
+   "frase": "Bem-aventurados os que choram, pois eles serão consolados. (Mt 5:4)"
+  },
+  {
+   "titulo": "Sal e luz",
+   "passagem": [
+    "MAT",
+    5,
+    13,
+    20
+   ],
+   "chave": [
+    "MAT",
+    5,
+    16
+   ],
+   "apoio": [],
+   "abertura": "Jesus não diz aos discípulos: ‘tentem ser sal’ ou ‘um dia serão luz’. Ele diz que eles já são. Antes de qualquer tarefa, vem uma identidade. Leia o trecho perguntando o que muda quando alguém se sabe sal e luz.",
+   "contexto": "Estamos no começo do Sermão do Monte. Logo depois das bem-aventuranças, Jesus fala aos seus discípulos com duas imagens do dia a dia: sal e luz. O sal servia para dar sabor e também para conservar alimentos. A candeia era uma lamparina de azeite, a luz da casa à noite. Depois, a partir do v. 17, Jesus esclarece como ele se relaciona com a Lei e os Profetas, as Escrituras que o povo já conhecia. Ele não chega para apagar o que veio antes. E fala de uma justiça maior do que a dos escribas e fariseus, que eram respeitados justamente pelo cuidado com a Lei.",
+   "ensinamento": [
+    "\"Vocês são o sal da terra\" (v. 13) e \"Vocês são a luz do mundo\" (v. 14). O \"vocês\" está no plural: fala-se de uma comunidade, não de heróis solitários. Sal só serve quando sai do saleiro e entra na comida. Luz só serve quando ilumina. Jesus não pede que os discípulos fabriquem essa identidade. Ele a declara e, a partir dela, chama à ação. A imagem da cidade sobre um monte (v. 14) lembra que uma vida segundo Deus, quando é real, não passa despercebida.",
+    "O v. 16 dá o alvo: \"deixem a luz de vocês brilhar diante dos homens, para que vejam as suas boas obras e glorifiquem o Pai de vocês, que está nos céus\". Repare no verbo: deixem brilhar. A luz não precisa de esforço para aparecer, precisa apenas de não ser coberta. E o destino do brilho não é aplaudir quem ilumina, mas levar o olhar ao Pai. Isso protege de dois erros: esconder a fé por medo e exibi-la por vaidade. A pergunta é onde o cesto está e para quem aponta a luz.",
+    "Nos v. 17-20, Jesus diz que veio \"cumprir\" a Lei e os Profetas, não destruí-los. Cristãos de diferentes tradições debatem como esse cumprimento se aplica a cada mandamento, mas todos ouvem aqui o respeito de Jesus pelas Escrituras. Então vem a frase que surpreende: a justiça dos discípulos deve exceder a dos escribas e fariseus (v. 20). Não se trata de fazer mais regras. O restante do sermão mostra que Jesus fala de uma justiça que chega ao coração, onde a boa obra nasce de dentro e não só aparece por fora."
+   ],
+   "palavra_chave": {
+    "termo": "Cumprir (grego plēroō)",
+    "texto": "O verbo grego traduzido por \"cumprir\" (v. 17) pode significar ‘encher, completar’. Com esse sentido, a frase de Jesus sugere que ele não veio anular a Lei, mas levá-la ao seu pleno sentido. Por isso ele pode dizer que não veio destruir a Lei e os Profetas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      58,
+      6,
+      8
+     ],
+     "texto": "Isaías diz que a luz de quem reparte o pão com o faminto e acolhe os pobres desabrigados \"romperá como a manhã\" (v. 8). A luz de que Jesus fala se parece com essas boas obras concretas."
+    },
+    {
+     "ref": [
+      "ISA",
+      49,
+      6,
+      6
+     ],
+     "texto": "O servo de Deus é dado como \"luz para as nações\". Jesus estende essa vocação aos discípulos ao dizer que eles são a luz do mundo."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      14,
+      15
+     ],
+     "texto": "Paulo escreve que os cristãos aparecem \"como luzes no mundo\". É o mesmo chamado do v. 14, repetido a uma comunidade real."
+    },
+    {
+     "ref": [
+      "1PE",
+      2,
+      12,
+      12
+     ],
+     "texto": "Pedro pede uma boa conduta entre as nações, para que, vendo as boas obras, glorifiquem a Deus. É quase um eco do v. 16."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"a menor letra ou um pequeno traço\" (v. 18) é entendida, em geral, como referência a pequenos detalhes das letras hebraicas. Muitos estudiosos entendem que Jesus usa uma imagem de exagero, para dizer que nada da Lei ficará sem sentido ou sem cumprimento."
+   },
+   "pergunta": "Onde a sua luz está escondida debaixo de um cesto: por medo, por cansaço ou por querer aparecer menos?",
+   "pergunta_grupo": "Que boa obra simples, feita por alguém da nossa comunidade, levou você a pensar em Deus e não só na pessoa?",
+   "pratica": "Escolha hoje uma boa obra pequena e discreta: ajudar alguém, ouvir com atenção, agradecer. Faça sem contar a ninguém e ofereça a Deus.",
+   "oracao": "Pai, tu me chamas de sal e de luz antes de eu fazer qualquer coisa. Tira o cesto que esconde a minha vida e guarda-me da vaidade. Que as minhas obras apontem para ti. Amém.",
+   "frase": "Deixem a luz de vocês brilhar diante dos homens. (Mt 5:16)"
+  },
+  {
+   "titulo": "Primeiro, o irmão",
+   "passagem": [
+    "MAT",
+    5,
+    21,
+    26
+   ],
+   "chave": [
+    "MAT",
+    5,
+    24
+   ],
+   "apoio": [],
+   "abertura": "Quase ninguém ouve o mandamento 'não matarás' e se sente acusado. Jesus sabe disso. Por isso leva a ordem para um lugar mais perto de casa: o que acontece dentro de nós e o que dizemos ao outro. Leia e pergunte: de quem eu me lembro quando chego para orar?",
+   "contexto": "Estamos no Sermão do Monte. Jesus repete o padrão: \"Vocês ouviram o que foi dito aos antigos\" e depois mostra o alcance mais fundo da Lei (v. 21). O mandamento de não matar vinha dos Dez Mandamentos (Êx 20:13). Jesus não o revoga. Ele aponta a raiz: a ira guardada e o desprezo em palavras. 'Raca' era um insulto, e muitos estudiosos o entendem como algo como 'vazio' ou 'cabeça oca'. A 'Geena' era o nome do vale fora de Jerusalém, usado por Jesus como imagem de juízo grave. Para quem ia ao templo, a cena do altar era bem concreta: a oferta era um ato sagrado e central da vida religiosa.",
+   "ensinamento": [
+    "Jesus começa pelo que todos aceitam: matar é errado. Depois diz que \"qualquer que se irar contra seu irmão sem motivo estará sujeito a julgamento\" (v. 22). Ele não condena todo sentimento de raiva, e a expressão \"sem motivo\" importa. O alvo é a ira que se instala e vira desprezo. As palavras 'Raca' e 'tolo' mostram o caminho: do coração para a boca, e da boca para a ruptura. Matar começa muito antes do golpe.",
+    "Então vem a cena do altar: \"deixe a sua oferta ali diante do altar, vá e reconcilie-se primeiro com seu irmão; então volte e ofereça a sua oferta\" (v. 24). Repare que a pessoa não é quem ofendeu: ela se lembra de que o irmão \"tem alguma coisa contra\" ela (v. 23). Mesmo assim, ela deve ir. A oração e a oferta não são trocadas pela reconciliação, mas esperam por ela. A ordem é clara: primeiro o irmão, depois o altar. Isso não quer dizer que Deus fique longe até tudo se resolver. Quer dizer que adorar de coração dividido contradiz o que se diz ao orar.",
+    "O v. 25 acrescenta urgência: \"Entre em acordo com o seu adversário depressa\". Adiar piora o caso. Convém ler isso com cuidado. Reconciliar-se pede que a pessoa dê o seu passo, mas nem sempre depende só dela, e nem sempre é seguro. Em situações de abuso ou violência, aproximar-se pode expor alguém a mais dano. Nesses casos, proteção, distância e ajuda de pessoas de confiança fazem parte de agir com justiça. O texto convida a desarmar o próprio coração, perdoar quando for possível e buscar a paz, sem exigir que a vítima volte ao perigo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      13,
+      13
+     ],
+     "texto": "Aqui está o mandamento que Jesus cita no v. 21. Ele não o abole, mas mostra que a vida do outro é protegida desde o coração."
+    },
+    {
+     "ref": [
+      "LEV",
+      19,
+      17,
+      17
+     ],
+     "texto": "A Lei já falava de não alimentar ódio no coração contra o irmão. O ensino de Jesus tem raízes profundas na própria Escritura."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      18,
+      18
+     ],
+     "texto": "Paulo pede que, \"se possível\", no que depender de nós, vivamos em paz com todos. A frase reconhece que a paz tem limites e também pede esforço."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      26,
+      26
+     ],
+     "texto": "Paulo diz que podemos nos irar sem pecar, mas não devemos deixar o sol se pôr sobre a nossa ira. Isso combina com a urgência do v. 25."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      15,
+      15
+     ],
+     "texto": "João liga o ódio ao irmão com o homicídio. É o mesmo passo que Jesus dá aqui: a raiz do ato está dentro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O sentido exato de 'Raca' é discutido. Muitos estudiosos acham que vem de uma palavra aramaica de desprezo, algo como 'vazio'. O ponto central do texto não depende da tradução exata: é o desprezo que fere o outro."
+   },
+   "pergunta": "Com quem você precisa conversar antes de orar? O que seria um primeiro passo pequeno e seguro?",
+   "pergunta_grupo": "Como distinguir reconciliação saudável de uma aproximação que coloca alguém em risco? Como a comunidade pode ajudar?",
+   "pratica": "Hoje, antes de orar, pergunte a Deus se há alguém com quem uma conversa está pendente. Se houver e for seguro, escreva uma mensagem curta e sincera. Se não for seguro, fale com alguém de confiança.",
+   "oracao": "Deus, tu vês o que guardo no coração. Mostra-me o que preciso desarmar e dá-me coragem para o primeiro passo. Onde a aproximação não for segura, protege-me e guia-me a quem possa ajudar. Amém.",
+   "frase": "Vá e reconcilie-se primeiro com seu irmão; então volte e ofereça a sua oferta. (Mt 5:24)"
+  },
+  {
+   "titulo": "Sim, sim; não, não",
+   "passagem": [
+    "MAT",
+    5,
+    33,
+    37
+   ],
+   "chave": [
+    "MAT",
+    5,
+    37
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     12,
+     12
+    ]
+   ],
+   "abertura": "Quando alguém diz 'juro por Deus', costumamos prestar mais atenção. Mas por que a palavra comum precisaria de reforço? Jesus faz uma pergunta incômoda: e se a sua palavra simples já bastasse?",
+   "contexto": "Neste trecho do Sermão do Monte, Jesus repete um padrão: 'vocês ouviram o que foi dito... mas eu lhes digo'. Ele não joga fora a Lei. Ele vai ao coração dela. O ensino antigo pedia que ninguém fizesse falsos juramentos e que se cumprisse o que foi prometido ao Senhor (v. 33). Na vida comum, jurar por coisas como o céu, a terra ou Jerusalém podia virar um jeito de dar peso a uma fala, e talvez de deixar uma saída aberta. Jesus mostra que tudo isso pertence a Deus: o céu é o trono dele, a terra é o estrado de seus pés, Jerusalém é a cidade do grande Rei (v. 34-35). Nada serve de escudo para a palavra humana.",
+   "ensinamento": [
+    "Jesus diz: \"não jurem de forma alguma\" (v. 34). Ele não mira só as palavras proibidas, mas o hábito de reforçar o que dizemos para sermos acreditados. Até a própria cabeça, ele lembra, não está sob nosso controle: \"vocês não podem tornar um só cabelo branco ou preto\" (v. 36). Quem jura promete como se fosse dono do futuro e das coisas, e não é.",
+    "Então vem a proposta: \"Mas que o ‘Sim’ de vocês seja ‘Sim’, e o ‘Não’ seja ‘Não’\" (v. 37). É um convite à simplicidade. Uma palavra confiável não precisa de enfeite. Se o que digo e o que faço andam juntos, ninguém exige um juramento. Jesus chama de problema o que passa disso: \"vem do Maligno\". O ponto parece ser a desconfiança e a mentira que tornam o reforço necessário.",
+    "Cristãos de diferentes tradições entendem este texto de maneiras distintas. Alguns leem como proibição de todo juramento, inclusive o feito em tribunais. Outros entendem que Jesus fala do uso leviano de juramentos no dia a dia e aceitam o juramento solene exigido por uma autoridade. Todos concordam no centro: a verdade deve ser simples e a palavra dada deve ser cumprida. Tiago repete o conselho e acrescenta o motivo: para que vocês não caiam em hipocrisia (Tg 5:12)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      7,
+      7
+     ],
+     "texto": "O terceiro mandamento trata do uso do nome de Deus. Jesus leva esse cuidado adiante: a palavra de quem segue a Deus deve ser tão séria que não use o nome dele como reforço."
+    },
+    {
+     "ref": [
+      "LEV",
+      19,
+      12,
+      12
+     ],
+     "texto": "A Lei já pedia que não se jurasse falsamente pelo nome de Deus. Jesus retoma essa raiz e a leva ao hábito de falar a verdade sempre."
+    },
+    {
+     "ref": [
+      "ISA",
+      66,
+      1,
+      1
+     ],
+     "texto": "Isaías diz que o céu é o trono de Deus e a terra, o estrado de seus pés. Jesus usa essa imagem para mostrar que nenhuma dessas coisas pertence a nós, por isso não servem de garantia."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      25,
+      25
+     ],
+     "texto": "Paulo pede que cada um fale a verdade ao próximo. É o mesmo espírito do 'sim' que é 'sim': a verdade como marca da vida em comunidade."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos e igrejas divergem sobre se Jesus proíbe todo juramento, inclusive o de tribunal, ou se fala sobretudo do hábito de jurar para reforçar a conversa comum. Algumas tradições evitam juramentos por esse versículo. Outras aceitam o juramento público quando exigido."
+   },
+   "pergunta": "Em que situações a sua palavra precisa de reforço para ser acreditada, e o que isso diz sobre a confiança ao seu redor?",
+   "pergunta_grupo": "O que ajuda uma comunidade a ter palavras confiáveis, de modo que ninguém precise 'jurar' para ser ouvido?",
+   "pratica": "Hoje, repare nas vezes em que você diz 'prometo', 'juro' ou 'de verdade' e troque por um simples sim ou não. Cumpra com cuidado uma pequena promessa que fez.",
+   "oracao": "Senhor, tu és a verdade. Livra-me de enfeitar o que digo e de prometer o que não posso cumprir. Faz de mim alguém em quem se possa confiar, em casa, no trabalho e na igreja. Amém.",
+   "frase": "Que o ‘Sim’ de vocês seja ‘Sim’, e o ‘Não’ seja ‘Não’. (Mt 5:37)"
+  },
+  {
+   "titulo": "Amar os inimigos",
+   "passagem": [
+    "MAT",
+    5,
+    38,
+    48
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     17,
+     21
+    ]
+   ],
+   "abertura": "Jesus faz aqui um dos pedidos mais difíceis de todo o Sermão do Monte. Ele não pede para fingir que não dói. Pede um jeito novo de responder ao mal, que não copia o mal. Leia devagar e repare no que Jesus oferece no lugar da vingança.",
+   "contexto": "‘Olho por olho, e dente por dente’ vem da Lei de Moisés (Êx 21:24) e funcionava como limite: a punição não podia passar do dano. Jesus vai além do limite e propõe outro caminho (v. 38-39). O pedido para dar a outra face, entregar a capa e andar a segunda milha usa cenas do cotidiano. Muitos estudiosos veem aqui exemplos de resposta criativa e sem violência, e não regras para aceitar qualquer abuso. Quanto à milha, o texto fala de alguém ‘forçado’ a caminhar, o que sugere uma imposição de autoridade (v. 41). Nada disso diz que o abuso seja vontade de Deus. Os v. 43-48 passam do que fazer com a ofensa para o que fazer com a pessoa: amar o inimigo.",
+   "ensinamento": [
+    "Os três primeiros exemplos têm algo em comum: a pessoa não revida, mas também não desaparece. Quem oferece a outra face, deixa a capa junto com a túnica ou vai a segunda milha continua agindo, e de forma livre. Para muitos leitores, é uma resistência sem violência: recusa-se a devolver o mal na mesma moeda e mostra-se que o outro não manda no que o coração vai fazer. Isso não significa ficar calado diante de injustiça nem permanecer em perigo. Proteger a si mesmo e a quem é vulnerável é compatível com não odiar.",
+    "Depois vem o centro: \"amem os seus inimigos, abençoem os que os amaldiçoam, façam o bem aos que os odeiam e orem pelos que os maltratam e os perseguem\" (v. 44). São quatro verbos, e todos são ações. Jesus não pede um sentimento caloroso por quem fez mal. Pede bênção, bem e oração. A razão está no v. 45: o Pai \"faz o seu sol nascer sobre maus e bons\". O sol e a chuva não escolhem quem merece. Ser filho desse Pai é parecer-se com ele nesse cuidado amplo.",
+    "O v. 46-47 desmonta a ideia de que amar quem nos ama já é grande coisa. Até os cobradores de impostos, tão malvistos na época, faziam isso. O convite é a ir além. Por fim, \"sejam perfeitos, assim como o Pai de vocês\" (v. 48) vem logo depois do amor sem fronteiras. Nesse contexto, perfeição parece significar um amor completo, que não deixa ninguém de fora, e não ausência de falhas. Paulo ecoa o ensino quando diz: \"vençam o mal com o bem\" (Rm 12:21)."
+   ],
+   "palavra_chave": {
+    "termo": "Perfeitos (grego téleioi)",
+    "texto": "A palavra traduzida por \"perfeitos\" (v. 48) vem de télos, que fala de fim, meta, algo completo e amadurecido. No contexto, o que se completa é o amor que alcança também o inimigo, como o Pai faz com o sol e a chuva (v. 45). Por isso muitos leitores entendem a palavra como maturidade no amor, e não como ausência de erros."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      12,
+      21,
+      21
+     ],
+     "texto": "\"Não se deixem vencer pelo mal, mas vençam o mal com o bem.\" Paulo resume o ensino de Jesus: responder ao mal com bem é a forma de não ser derrotado por ele."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      17,
+      17
+     ],
+     "texto": "\"Não retribuam a ninguém mal por mal.\" É o contrário da lógica do olho por olho e mostra que a primeira comunidade cristã entendeu o ensino desse jeito."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      18,
+      18
+     ],
+     "texto": "\"Se for possível, no que depender de vocês, vivam em paz com todos os homens.\" Paulo reconhece que a paz depende de duas partes, então amar o inimigo não é aceitar tudo. É fazer a sua parte."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      20,
+      20
+     ],
+     "texto": "Paulo manda dar de comer e de beber ao inimigo. É o amor em gestos concretos, como pede Jesus ao falar em fazer o bem a quem odeia."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "\"A vingança pertence a mim; eu retribuirei, diz o Senhor.\" Entregar a vingança a Deus liberta o coração para não carregar o ódio."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão ‘brasas vivas sobre a cabeça’ (Rm 12:20) é discutida há séculos. Alguns leem como uma imagem de vergonha que leva o inimigo ao arrependimento. Outros veem uma imagem de gesto de bondade que desperta o outro. Os estudiosos não têm uma única resposta."
+   },
+   "pergunta": "Por quem você pode orar hoje sem desejar o mal?",
+   "pergunta_grupo": "Como podemos amar quem nos feriu sem aceitar que o abuso continue? Onde está a diferença?",
+   "pratica": "Pense em uma pessoa com quem você tem mágoa. Hoje, faça uma oração curta por ela, pedindo algo bom para a vida dela, e se for seguro, pense em um pequeno gesto de bem.",
+   "oracao": "Pai, tu fazes o sol nascer sobre bons e maus. Cura em mim o desejo de revidar. Ensina-me a orar por quem me feriu, a buscar justiça sem ódio e a pedir proteção quando eu precisar. Faz-me parecido contigo. Amém.",
+   "frase": "Amem os seus inimigos e orem pelos que os perseguem. (Mt 5:44)",
+   "chave": [
+    "MAT",
+    5,
+    44
+   ]
+  },
+  {
+   "titulo": "Onde está o seu tesouro",
+   "passagem": [
+    "MAT",
+    6,
+    16,
+    24
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Quase todo mundo diz que o dinheiro não manda no seu coração. Jesus propõe um teste simples e sem pressa: olhar para onde o tesouro está. Esta lição pede que você olhe para as suas práticas escondidas e para as suas contas com a mesma honestidade.",
+   "contexto": "Estamos no meio do Sermão do Monte. Antes deste trecho, Jesus fala de dar esmola sem tocar trombeta (Mt 6:1-4). Agora ele aplica o mesmo princípio ao jejum, ao dinheiro e à lealdade do coração. O jejum era uma prática religiosa conhecida e respeitada, e por isso podia virar vitrine. Jesus não cancela o jejum, apenas pede que ele seja vivido diante do Pai. Depois o foco muda do olhar dos outros para aquilo que guardamos. Traça e ferrugem lembram que bens se desgastam, e ladrões lembram que podem ser levados. No fim, aparece a palavra ‘Mamom’, que remete a riqueza e posses. Aqui ela surge como algo a que alguém pode se dedicar, em lugar de Deus.",
+   "ensinamento": [
+    "Jesus começa pelo jejum: \"quando jejuar, unja a cabeça e lave o rosto\" (v. 17). Em vez de exibir cansaço, a pessoa se arruma como em um dia comum. O problema não é a prática, é a plateia. Quem faz algo religioso para ser visto, diz Jesus, já recebeu a sua recompensa (v. 16), isto é, o aplauso. A promessa é que \"o seu Pai, que vê em secreto, o recompensará\" (v. 18). Jejuar, dar e orar em segredo treina o coração a viver diante de Deus, e não diante de espectadores.",
+    "Então vem a frase central: \"onde estiver o seu tesouro, aí também estará o seu coração\" (v. 21). Jesus não condena ter casa, comida ou salário. Ele aponta uma direção: o coração acompanha o que valorizamos. Por isso o extrato bancário também pode ser uma forma de oração, ou de confissão. O que sustentamos com tempo e dinheiro mostra o que amamos. Os tesouros no céu não são um prêmio para quem se sente culpado, mas um convite para investir no que não se estraga. Cristãos de diferentes tradições entendem de modos variados como isso se traduz na vida prática.",
+    "A imagem do olho completa o quadro: \"O olho é a candeia do corpo\" (v. 22). Um olho bom deixa a luz entrar e orienta a vida inteira. Quando a ambição ou o medo turvam a visão, até o que parecia luz pode virar escuridão (v. 23). Por fim, Jesus diz que ninguém pode servir a dois senhores (v. 24). Não é um sermão contra as necessidades reais, que ele mesmo reconhece mais adiante no mesmo capítulo (Mt 6:25-32, fora do trecho desta lição). É um aviso sobre quem manda. Há um ditado popular, que não vem da Bíblia, segundo o qual o dinheiro é bom servo e mau senhor. Ele ajuda a resumir o aviso de Jesus."
+   ],
+   "palavra_chave": {
+    "termo": "Mamom (aramaico mamona)",
+    "texto": "A palavra ‘Mamom’ vem do aramaico e se refere a riqueza e bens. Alguns estudiosos veem nela também a ideia de aquilo em que se confia, mas esse sentido é debatido. No texto, Jesus a coloca como alternativa a Deus: \"Vocês não podem servir a Deus e a Mamom\" (v. 24). O ponto não é o dinheiro em si, mas a lealdade que lhe entregamos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      12,
+      15,
+      21
+     ],
+     "texto": "Jesus diz que a vida de um homem não consiste na abundância dos bens que ele possui e conta a história do homem rico que acumulou para si, mas não era rico para com Deus. É o mesmo alerta sobre onde guardamos o tesouro."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      6,
+      10
+     ],
+     "texto": "Paulo diz que a piedade com contentamento é grande lucro e que o amor ao dinheiro é \"uma raiz de todos os tipos de males\". Ele não aponta o dinheiro como única causa, mas mostra o perigo de amá-lo, em sintonia com o aviso de Jesus sobre servir a Mamom."
+    },
+    {
+     "ref": [
+      "PRO",
+      11,
+      28,
+      28
+     ],
+     "texto": "O provérbio diz: \"Quem confia nas suas riquezas cairá\". Reforça a ideia de que bens não são um lugar seguro para o coração."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      5
+     ],
+     "texto": "O autor de Hebreus pede: \"Sejam livres do amor ao dinheiro, contentando-se com o que vocês têm\", porque Deus prometeu não abandonar. A liberdade do dinheiro nasce da presença de Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      58,
+      6,
+      8
+     ],
+     "texto": "Isaías mostra que o jejum que agrada a Deus se liga a repartir o pão com o faminto. Une, como Jesus, a prática religiosa sincera e o cuidado concreto com o próximo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra ‘hipócrita’ vem do grego e era usada para atores de teatro, que representavam um papel, em geral com máscara. Muitos estudiosos entendem que o uso por Jesus lembra essa ideia de encenação, mas o texto não explica a escolha da palavra."
+   },
+   "pergunta": "O que o uso do seu dinheiro e do seu tempo revela hoje sobre o seu coração?",
+   "pergunta_grupo": "Que prática de fé costuma virar vitrine para nós, e como poderíamos vivê-la mais em secreto?",
+   "pratica": "Olhe os seus gastos do último mês. Escolha um item que revele o que você ama e um que gostaria de mudar. Depois, faça uma pequena doação sem contar a ninguém.",
+   "oracao": "Pai, tu vês em secreto e isso me consola. Livra-me de fazer o bem para ser aplaudido. Ensina-me a guardar tesouros que não se estragam. Cura o meu olhar para que eu veja com clareza e te sirva com liberdade. Amém.",
+   "frase": "Onde estiver o seu tesouro, aí também estará o seu coração. (Mt 6:21)",
+   "chave": [
+    "MAT",
+    6,
+    21
+   ]
+  },
+  {
+   "titulo": "A trave no próprio olho",
+   "passagem": [
+    "MAT",
+    7,
+    1,
+    12
+   ],
+   "apoio": [],
+   "abertura": "É fácil enxergar o defeito alheio. Difícil é notar o nosso. Jesus usa uma imagem quase engraçada para mostrar isso: alguém com uma viga no olho, oferecendo ajuda para tirar um grão de poeira do olho do outro. Leia devagar e repare em quem você reconhece na cena.",
+   "contexto": "Estamos perto do fim do Sermão do Monte, o longo ensino de Jesus a seus discípulos e à multidão (Mt 5-7). Nesta parte, Jesus fala de como viver diante dos outros e diante do Pai. O trecho tem três blocos: a advertência sobre julgar (v. 1-5), um aviso sobre discernimento (v. 6) e o convite a pedir ao Pai (v. 7-11). Tudo se resume na chamada regra de ouro (v. 12). O texto diz que essa regra é \"a lei e os profetas\", ou seja, o resumo das Escrituras que os ouvintes de Jesus conheciam. A palavra ‘cisco’ aponta para uma partícula pequena; ‘trave’ é uma viga de madeira. O contraste é proposital.",
+   "ensinamento": [
+    "Jesus começa com uma ordem curta: \"Não julguem, para que vocês não sejam julgados\" (v. 1). Ele não diz que devemos ficar sem opinião nem fingir que o mal não existe. Logo depois, ele mesmo fala em tirar o cisco do olho do irmão (v. 5) e em saber a quem entregar o que é santo (v. 6). O alvo é o julgamento de quem se coloca acima, sem olhar para si. A medida que usamos volta para nós (v. 2). Isso convida à humildade, não à indiferença.",
+    "A cena do cisco e da trave pede uma ordem: \"Tire primeiro a trave do seu próprio olho, e então você verá claramente\" (v. 5). Quem corrige sem se examinar enxerga mal e machuca. Quem se examina primeiro costuma corrigir com mais cuidado, porque conhece o peso da própria trave. Jesus chama de \"hipócrita\" quem quer ajudar sem se ver. É um convite a começar por dentro, sem culpa esmagadora, mas com honestidade.",
+    "Depois vem o convite: \"Peçam, e lhes será dado. Busquem, e encontrarão. Batam, e lhes será aberto\" (v. 7). Jesus compara Deus a um pai que não dá pedra a quem pede pão (v. 9). Se pais imperfeitos sabem dar \"boas dádivas\", \"quanto mais o seu Pai, que está nos céus\" (v. 11). Só então vem a regra de ouro: \"tudo o que vocês desejam que os homens lhes façam, façam também a eles\" (v. 12). Quem recebe do Pai aprende a tratar o outro como gostaria de ser tratado. Muitos leitores veem aqui a ligação entre os dois assuntos: o Pai generoso forma pessoas generosas."
+   ],
+   "palavra_chave": {
+    "termo": "Hipócrita (grego hypokritḗs)",
+    "texto": "A palavra \"Hipócrita\" (v. 5) vem do vocabulário do teatro grego, onde designava o ator que usava máscara e representava um papel. Jesus a usa para quem mostra preocupação com o outro, mas não olha para si mesmo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      6,
+      37,
+      38
+     ],
+     "texto": "Lucas traz um ensino paralelo: não julgar, perdoar e dar, e a medida usada volta para nós. Ajuda a ver que a advertência de Mateus fazia parte do ensino de Jesus em mais de um momento."
+    },
+    {
+     "ref": [
+      "ROM",
+      2,
+      1,
+      1
+     ],
+     "texto": "Paulo afirma que quem julga os outros pratica as mesmas coisas, e por isso não tem desculpa. É o eco da trave no próprio olho."
+    },
+    {
+     "ref": [
+      "LUK",
+      11,
+      9,
+      13
+     ],
+     "texto": "Lucas registra o convite a pedir, buscar e bater e a comparação com pais que dão coisas boas aos filhos. Mostra que a confiança no Pai era um ensino central de Jesus."
+    },
+    {
+     "ref": [
+      "LEV",
+      19,
+      18,
+      18
+     ],
+     "texto": "A Lei manda amar o próximo como a si mesmo. A regra de ouro de Jesus dá a esse mandamento um jeito prático: pense no que você gostaria de receber e faça isso."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      5,
+      5
+     ],
+     "texto": "Tiago diz que quem tem falta de sabedoria deve pedir a Deus, que dá a todos generosamente. É o convite de pedir do v. 7 aplicado à vida diária."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A frase do v. 12 é chamada de ‘regra de ouro’ por tradição posterior, não pelo texto bíblico. Formas parecidas aparecem em outras culturas antigas. Em Mateus, o ensino de Jesus se destaca por vir como resumo da Lei e dos profetas, ligado ao amor ativo, não só a evitar o mal."
+   },
+   "pergunta": "Em quem você tem visto só o cisco? O que poderia mudar se você olhasse primeiro para a sua trave?",
+   "pergunta_grupo": "Como podemos corrigir uns aos outros sem julgar de cima, seguindo a ordem que Jesus indica no v. 5?",
+   "pratica": "Pense em uma pessoa de quem você costuma reclamar. Hoje, antes de falar dela, peça a Deus que mostre sua própria trave. Depois faça por ela algo que você gostaria de receber.",
+   "oracao": "Pai, tu me dás coisas boas antes mesmo de eu saber pedir. Mostra-me a minha trave com ternura, sem me esmagar. Livra-me da pressa de julgar. Ensina-me a tratar cada pessoa como eu gostaria de ser tratado. Amém.",
+   "frase": "Peçam, e lhes será dado. Busquem, e encontrarão. Batam, e lhes será aberto. (Mt 7:7)",
+   "chave": [
+    "MAT",
+    7,
+    12
+   ]
+  },
+  {
+   "titulo": "A casa sobre a rocha",
+   "passagem": [
+    "MAT",
+    7,
+    24,
+    29
+   ],
+   "apoio": [
+    [
+     "MAT",
+     7,
+     13,
+     20
+    ],
+    [
+     "JAS",
+     1,
+     22,
+     25
+    ]
+   ],
+   "abertura": "O Sermão do Monte não termina com uma teoria, mas com duas casas debaixo da mesma tempestade. De fora, elas parecem iguais. A diferença está onde ninguém olha: no alicerce. Jesus fecha o sermão com uma pergunta silenciosa: o que você faz com o que ouviu?",
+   "contexto": "Este é o fim do Sermão do Monte, que começou com as bem-aventuranças (Mt 5:3). Antes da parábola das casas, Jesus fala de uma porta estreita e de falsos profetas que se reconhecem pelos frutos (Mt 7:13-20). Nos dois quadros, o que vale é o que aparece na vida, não só o que se diz. Em seguida vem a imagem das duas casas, com a mesma chuva, as mesmas inundações e os mesmos ventos. Construir sobre rocha ou sobre areia é uma imagem fácil de entender. O texto ainda registra o espanto da multidão, pois Jesus ensinava com autoridade, e não como os escribas (v. 28-29).",
+   "ensinamento": [
+    "Repare no que as duas casas têm em comum. Ambas foram construídas, ambas enfrentaram a mesma chuva, e os dois homens ouviram as mesmas palavras: \"Todo aquele que ouve estas minhas palavras\" (v. 24 e v. 26). A parábola não separa quem ouve de quem ignora. Ela separa quem ouve e pratica de quem ouve e não pratica. Isso é um convite honesto: ouvir já é bom, mas não é o fim do caminho.",
+    "A tempestade também não é castigo para um dos dois. A chuva cai sobre as duas casas. Seguir Jesus não promete uma vida sem ventos, e sim um alicerce que aguenta quando eles vêm. A casa sobre a rocha \"não caiu, pois estava firmada sobre a rocha\" (v. 25). Já a outra caiu, e o texto diz que \"foi grande a sua queda\" (v. 27). O texto é sério, mas não é feito para assustar. É feito para nos fazer olhar o chão em que pisamos.",
+    "Tiago diz algo muito próximo: \"sejam praticantes da palavra, e não apenas ouvintes, enganando a si mesmos\" (Tg 1:22). Praticar não é cumprir tudo de uma vez nem ser perfeito. É dar um passo concreto com uma palavra concreta. O sermão acaba com a multidão maravilhada, mas a pergunta fica para cada um: qual palavra deste sermão vai virar tijolo na sua casa esta semana?"
+   ],
+   "palavra_chave": {
+    "termo": "Praticar (grego poiéō)",
+    "texto": "O verbo traduzido por ‘as pratica’ (v. 24) vem de um verbo comum no grego, que significa fazer, realizar. Jesus não pede só concordar com as palavras, mas fazê-las. Tiago usa a mesma raiz: o substantivo que ele emprega, traduzido por \"praticantes\" (Tg 1:22), vem do mesmo verbo e expressa a mesma ideia de quem faz."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      7,
+      21,
+      21
+     ],
+     "texto": "Logo antes das duas casas, Jesus diz que não basta chamá-lo de Senhor: é preciso fazer a vontade do Pai. A parábola das casas ilustra essa mesma ideia."
+    },
+    {
+     "ref": [
+      "MAT",
+      7,
+      16,
+      16
+     ],
+     "texto": "\"Pelos seus frutos vocês os conhecerão.\" Frutos e alicerce falam da mesma coisa: o que é verdadeiro aparece no que se vive."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      22,
+      22
+     ],
+     "texto": "Tiago pede que sejam praticantes da palavra, e não apenas ouvintes. É quase um comentário direto à parábola das duas casas."
+    },
+    {
+     "ref": [
+      "PSA",
+      1,
+      3,
+      3
+     ],
+     "texto": "O salmo compara quem se firma na palavra de Deus a uma árvore plantada junto a correntes de águas, que dá o seu fruto na estação própria. Fica a imagem de raiz funda e vida que dá fruto, sem promessa de riqueza."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos leitores veem na rocha a pessoa e as palavras de Jesus, e na areia a vida construída sem elas. Cristãos de diferentes tradições entendem de modos um pouco distintos outros textos sobre a rocha, como Mt 16:18, mas aqui o texto aponta para ouvir e praticar as palavras de Jesus."
+   },
+   "pergunta": "Que palavra deste sermão você vai praticar nesta semana, mesmo que seja um passo pequeno?",
+   "pergunta_grupo": "Onde vocês já viram uma tempestade revelar o alicerce de uma vida, de uma família ou de uma comunidade?",
+   "pratica": "Escolha uma frase do Sermão do Monte que tocou você nesta trilha. Escreva em um papel e faça uma ação concreta com ela até domingo.",
+   "oracao": "Senhor Jesus, obrigado por falares comigo com autoridade e com ternura. Não me deixes só ouvir. Ensina-me a praticar a tua palavra, um passo de cada vez. Sê tu o meu alicerce quando a chuva vier. Amém.",
+   "frase": "Quem ouve as palavras de Jesus e as pratica constrói sobre a rocha. (Mt 7:24)",
+   "chave": [
+    "MAT",
+    7,
+    24
+   ]
+  }
+ ],
+ "cover": "colinas",
+ "deuterocanonico": false
+}

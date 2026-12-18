@@ -1,0 +1,698 @@
+{
+ "slug": "mulheres-que-mudaram-a-historia",
+ "title": "Elas também abriram caminho",
+ "family": "historias",
+ "description": "Nove mulheres da Bíblia que agiram com coragem, sabedoria e fé em momentos decisivos, das filhas de Zelofeade a Priscila.",
+ "need": "Você quer conhecer mulheres da Bíblia que agiram com coragem em tempos difíceis.",
+ "introducao": "Em sociedades em que as mulheres tinham pouca voz pública, a Bíblia guarda histórias de mulheres que mudaram o rumo dos acontecimentos. Cinco irmãs pedem e conseguem mudar a lei da herança. Uma estrangeira de Jericó arrisca a vida pelos espiões. Débora julga Israel. Abigail impede um massacre com uma palavra na hora certa. Hulda confirma o livro que dá início a uma reforma. Nos evangelhos, uma mulher doente toca o manto de Jesus, uma samaritana leva a cidade até ele e as mulheres são as primeiras a anunciar a ressurreição. Em Atos, Priscila ensina um pregador. Esta trilha pergunta o que a coragem delas ensina hoje.",
+ "levar": [
+  "Conhecer mulheres da Bíblia cuja coragem e sabedoria mudaram o rumo de um povo.",
+  "Perceber que Deus age por meio de pessoas que a sociedade da época deixava à margem.",
+  "Encontrar nelas modelos concretos de fé que age, pede justiça, ensina e testemunha."
+ ],
+ "category": "rumo",
+ "icon": "sun",
+ "colors": [
+  "#5a2e4a",
+  "#7e4869",
+  "#f4dde5"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você conheceu irmãs que pediram justiça, uma estrangeira, uma juíza, uma profetisa, uma doente anônima, as primeiras testemunhas da ressurreição e uma mestra da igreja nascente. Nenhuma delas esperou permissão para fazer o bem. Que a coragem delas encontre lugar nas suas escolhas.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "As filhas que pediram herança",
+   "passagem": [
+    "NUM",
+    27,
+    1,
+    11
+   ],
+   "chave": [
+    "NUM",
+    27,
+    7
+   ],
+   "apoio": [],
+   "abertura": "Cinco irmãs ficaram sem pai e sem terra. Em vez de aceitar o silêncio, foram juntas até a porta da Tenda do Encontro e fizeram um pedido claro. A resposta mudou a vida delas e a de muitas famílias depois.",
+   "contexto": "Israel está no deserto, a caminho da terra prometida. A terra seria repartida entre as famílias, e a herança normalmente passava de pai para filho. Zelofeade morreu sem filhos homens, e suas cinco filhas corriam o risco de ficar sem lugar na partilha. O texto dá os nomes delas: Maalá, Noa, Hogla, Milca e Tirza (v. 1). Elas pertenciam à tribo de Manassés, descendente de José. O pedido é feito em público, diante de Moisés, do sacerdote Eleazar, dos líderes e de toda a congregação, à porta da Tenda do Encontro (v. 2). Alguns leitores veem nessa cena um ato de coragem, já que elas falaram diante de tanta gente. O texto, porém, não comenta isso: apenas diz que elas se apresentaram e falaram.",
+   "ensinamento": [
+    "O pedido delas é simples e bem pensado. Explicam que o pai não esteve entre os que se juntaram contra o SENHOR na companhia de Corá, mas que \"morreu em seu próprio pecado\" e não teve filhos (v. 3). O texto não detalha que pecado foi esse. Depois fazem uma pergunta: \"Por que o nome de nosso pai deveria ser tirado do meio de sua família, por não ter tido um filho?\" (v. 4). Elas não atacam ninguém nem exigem privilégios. Apontam uma falha que deixaria uma família apagada e pedem: \"Dê-nos uma propriedade\".",
+    "Moisés não responde por conta própria. O texto diz: \"Moisés levou a causa delas perante o SENHOR\" (v. 5). A resposta vem sem rodeios: \"As filhas de Zelofeade falam o que é justo\" (v. 7). Deus confirma o pedido e manda que a herança passe para elas. Podemos notar que a justiça aqui nasce do pedido de quem sentia o peso da falta, e não de quem tinha poder. Podemos notar também que quem estava diretamente afetado foi quem apontou o problema.",
+    "O caso vira regra para todos: se um homem morrer sem filho, a herança vai para a filha (v. 8), e há uma ordem para os outros casos (v. 9-11). A coragem das cinco irmãs ajudou outras famílias que ainda nem existiam. Cristãos de diferentes tradições leem esse relato como exemplo de que Deus se importa com quem fica de fora e escuta quem fala com respeito. Cada um de nós pode se perguntar: que injustiça eu enxergo e posso levar a quem tem condição de mudá-la?"
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "NUM",
+      36,
+      1,
+      2
+     ],
+     "texto": "Os chefes de Gileade se aproximam de Moisés e dos líderes e citam a ordem do SENHOR de dar a herança de Zelofeade às suas filhas. Mostra que o caso continuou sendo lembrado depois."
+    },
+    {
+     "ref": [
+      "JOS",
+      17,
+      3,
+      4
+     ],
+     "texto": "Quando a terra é repartida, as filhas de Zelofeade vão a Eleazar, a Josué e aos líderes, lembram a ordem do SENHOR e recebem herança entre os irmãos de seu pai. A promessa saiu do papel e virou terra de verdade."
+    },
+    {
+     "ref": [
+      "PRO",
+      31,
+      8,
+      9
+     ],
+     "texto": "\"Abra a sua boca em favor do mudo\", diz o texto, e o chamado é para julgar com justiça e fazer justiça ao pobre e ao necessitado. As cinco irmãs abriram a boca por si mesmas e, com isso, por outras famílias."
+    },
+    {
+     "ref": [
+      "LUK",
+      18,
+      1,
+      5
+     ],
+     "texto": "Jesus conta de uma viúva que vai sempre ao juiz pedindo: \"Defende-me do meu adversário!\" Como as filhas de Zelofeade, ela não desiste de pedir o que é justo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O caso das filhas de Zelofeade volta em Números 36, onde os chefes de Gileade levantam uma preocupação a respeito da herança delas (36:1-2). Muitos leitores veem nesse capítulo um complemento à regra de Números 27, e há quem discuta como as duas passagens se relacionam. Vale ler o capítulo inteiro para ver a resposta dada."
+   },
+   "pergunta": "Que injustiça você enxerga e poderia levar, com respeito e coragem, a quem pode mudá-la?",
+   "pergunta_grupo": "O que ajudou as cinco irmãs a serem ouvidas? Como podemos apoiar quem tem coragem de pedir justiça?",
+   "pratica": "Pense em uma situação injusta perto de você. Escreva em duas frases o que está errado e a quem você poderia levar isso. Dê hoje um primeiro passo.",
+   "oracao": "Deus justo, obrigado por ouvir quem fala o que é justo. Abre meus olhos para ver quem ficou de fora. Dá-me coragem e respeito para falar, e humildade para escutar. Amém.",
+   "frase": "As filhas de Zelofeade falam o que é justo. (Nm 27:7)"
+  },
+  {
+   "titulo": "Raabe, a mulher de Jericó que acolheu os espiões",
+   "passagem": [
+    "JOS",
+    2,
+    1,
+    14
+   ],
+   "chave": [
+    "JOS",
+    2,
+    11
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     31,
+     31
+    ],
+    [
+     "JAS",
+     2,
+     25,
+     26
+    ]
+   ],
+   "abertura": "Uma moradora de Jericó, cidade que Israel ia enfrentar, abriu a porta para dois espiões. Corria risco de vida. Leia a cena e repare no que Raabe sabia sobre Deus e no que ela decidiu fazer com isso.",
+   "contexto": "Israel estava prestes a atravessar o Jordão. Josué enviou dois homens para observar a terra, incluindo Jericó (v. 1). Eles entraram na casa de uma prostituta chamada Raabe. O texto não explica por que escolheram esse lugar, e os estudiosos discutem as razões. Quando o rei de Jericó soube, mandou exigir de Raabe que entregasse os homens (v. 3). Ela os escondeu sob as hastes de linho no terraço e mentiu ao rei, dizendo que os homens já tinham saído e que podiam ser alcançados (v. 4-7). Era um risco enorme, pois enganava o rei da própria cidade. O texto mostra que ela era de Jericó e prostituta. Mesmo assim, é ela quem fala com mais clareza sobre Deus em toda a cena.",
+   "ensinamento": [
+    "O que move Raabe é o que ela ouviu. Ela conhece a história do Mar Vermelho e das vitórias sobre Seom e Ogue (v. 10). E tira uma conclusão: \"o SENHOR, seu Deus, ele é Deus em cima nos céus e embaixo na terra\" (v. 11). Ela fala do medo da cidade, mas não fica só no medo. O medo que tomava os habitantes de Jericó levou Raabe a escolher um lado. Ela reconhece quem Deus é e age a partir disso.",
+    "Depois vem o pedido: que os espiões a tratem com bondade, assim como ela os tratou, e poupem a família dela (v. 12-13). Os homens respondem: \"A nossa vida pela de vocês\" (v. 14). Raabe não pede um favor vago. Pede um sinal seguro e a vida de seu pai, sua mãe, seus irmãos e suas irmãs. Ela pensa na casa inteira, não só em si mesma. Esse sinal será combinado mais adiante no capítulo, em Josué 2:18, quando o cordão vermelho aparece. Nesta passagem, ele ainda não está em cena.",
+    "O Novo Testamento volta a ela duas vezes. Hebreus diz que \"pela fé Raabe, a prostituta, não pereceu com os desobedientes\" (Hb 11:31), e a cita entre os exemplos de fé por ter recebido os espiões em paz. Tiago a cita como exemplo de fé que se mostra em atos (Tg 2:25). Cristãos de diferentes tradições debatem como fé e obras se relacionam, mas aqui os dois textos apontam para a mesma direção: a fé de Raabe apareceu no que ela fez. E o texto não esconde o que ela era: a prostituta Raabe. Ela é lembrada pelo nome, e o que ela fez por fé é o que fica destacado."
+   ],
+   "palavra_chave": {
+    "termo": "Bondade (hebraico hesed)",
+    "texto": "A palavra que aparece em \"bondade\" (v. 12) e em \"bondade e fidelidade\" (v. 14) costuma ser traduzida do hebraico hesed. Fala de amor leal, de compromisso que se mantém na prática. Raabe pede que a bondade que ela mostrou seja retribuída com a mesma lealdade."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      1,
+      5,
+      5
+     ],
+     "texto": "A genealogia de Jesus diz: \"Salmom gerou a Boaz, de Raabe\". Muitos entendem que se trata da Raabe de Jericó, mas o texto não faz essa identificação. Se for ela, uma mulher de fora de Israel entra na linhagem de Jesus."
+    },
+    {
+     "ref": [
+      "EXO",
+      14,
+      21,
+      22
+     ],
+     "texto": "Este é o episódio do mar que Raabe ouviu contar. A notícia da libertação do Egito chegou a Jericó e pesou na decisão dela."
+    },
+    {
+     "ref": [
+      "DEU",
+      4,
+      39,
+      39
+     ],
+     "texto": "Moisés diz que o SENHOR é Deus em cima no céu e embaixo na terra. Raabe usa palavras muito parecidas em Josué 2:11, ainda que não fosse israelita."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      31,
+      31
+     ],
+     "texto": "Raabe é citada entre os exemplos de fé em Hebreus 11. O versículo a elogia por ter recebido os espiões em paz."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      25,
+      25
+     ],
+     "texto": "Tiago a cita porque recebeu os mensageiros e os enviou por outro caminho. A fé dela se viu no que ela fez."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns leitores antigos e modernos propõem que a palavra hebraica traduzida por ‘prostituta’ poderia significar também ‘hospedeira’. Outros estudiosos veem na palavra o sentido mais direto, e é assim que Hebreus e Tiago a chamam. O tema segue em debate."
+   },
+   "pergunta": "Raabe agiu com base no que ouviu sobre Deus. O que você já ouviu sobre ele que ainda não virou decisão?",
+   "pergunta_grupo": "O que a história de Raabe diz sobre como nossa comunidade recebe quem vem de fora ou carrega um passado difícil?",
+   "pratica": "Pense em uma pessoa que você costuma achar distante de Deus. Hoje, ore por ela pelo nome e, se puder, faça um gesto concreto de acolhida.",
+   "oracao": "Senhor, tu és Deus nos céus e na terra. Obrigado por acolheres quem chega de longe e sem currículo. Dá-me coragem para agir conforme o que creio e abre meu coração para quem tu já abraçaste. Amém.",
+   "frase": "Pela fé Raabe, a prostituta, não pereceu com os desobedientes. (Hb 11:31)"
+  },
+  {
+   "titulo": "Débora debaixo da palmeira",
+   "passagem": [
+    "JDG",
+    4,
+    4,
+    16
+   ],
+   "chave": [
+    "JDG",
+    4,
+    14
+   ],
+   "apoio": [
+    [
+     "JDG",
+     5,
+     7,
+     7
+    ]
+   ],
+   "abertura": "Débora não aparece primeiro num campo de batalha. Aparece sentada debaixo de uma palmeira, ouvindo o povo. Dali sai uma liderança que lembra, anima e vai junto. Repare no que ela diz a quem hesita.",
+   "contexto": "O livro de Juízes conta tempos em que Israel se afastava de Deus e sofria com opressores. O trecho que estudamos não descreve a opressão em si, que vem do início do capítulo, mas mostra o comandante Sísera, do exército de Jabim, com novecentos carros de ferro (v. 13). Débora é profetisa e julga Israel: o povo subia até ela para julgamento, debaixo da palmeira que levava o seu nome, entre Ramá e Betel (v. 4-5). Ela chama Baraque e lhe lembra de uma ordem de Deus que ele já conhecia: reunir dez mil homens no monte Tabor (v. 6).",
+   "ensinamento": [
+    "Débora começa lembrando, não inventando. Ela pergunta a Baraque se o SENHOR não lhe ordenou: \"Vá e marche para o monte Tabor\" (v. 6). Baraque já tinha ouvido o chamado. Faltava coragem para obedecer. Muitas vezes quem lidera não dá uma ordem nova, apenas devolve à pessoa aquilo que ela já sabe e teme fazer.",
+    "Baraque hesita: \"Se você for comigo, eu irei; mas se você não for comigo, eu não irei\" (v. 8). Débora não o humilha. Responde: \"Certamente irei com você\" (v. 9) e de fato sobe com ele (v. 10). Ela avisa que a honra da vitória não será dele, mas segue ao lado dele. Liderar, aqui, é ficar junto no caminho difícil.",
+    "No momento decisivo, ela diz: \"Vá; pois este é o dia em que o SENHOR entregou Sísera em sua mão. O SENHOR não saiu adiante de você?\" (v. 14). Baraque desce do monte com dez mil homens atrás dele. A coragem dele nasce de uma certeza: Deus vai à frente. No cântico, Débora diz que se levantou \"como mãe em Israel\" (Jz 5:7), uma imagem que pode sugerir cuidado e proteção do povo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      15,
+      20,
+      20
+     ],
+     "texto": "Miriã é chamada de profetisa e sai à frente das mulheres com tamborim e danças. Como Débora, ela é uma mulher que aparece com voz de liderança entre o povo de Deus."
+    },
+    {
+     "ref": [
+      "JOS",
+      1,
+      9,
+      9
+     ],
+     "texto": "\"Não tenha medo. Não se apavore, pois o SENHOR, seu Deus, está com você por onde quer que você andar.\" A mesma certeza sustenta o ânimo de Baraque: Deus vai à frente de quem obedece."
+    },
+    {
+     "ref": [
+      "JDG",
+      5,
+      7,
+      7
+     ],
+     "texto": "No cântico, Débora diz que se levantou \"como mãe em Israel\". É a própria voz dela falando do que fez, e a imagem pode sugerir cuidado com o povo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos e tradições cristãs discutem como entender o papel de Débora e o que ele ensina sobre a liderança de mulheres hoje. O que o texto diz com clareza é que ela é apresentada como profetisa e como quem julga o povo (Jz 4:4-5)."
+   },
+   "pergunta": "Quem precisa ouvir de você um 'vá, o Senhor vai à sua frente'? O que está impedindo você de dizer isso?",
+   "pergunta_grupo": "Como podemos encorajar alguém que hesita sem tirar dele a responsabilidade do próprio chamado?",
+   "pratica": "Pense em uma pessoa que está com medo de um passo importante. Hoje, mande uma mensagem ou ligue, lembrando de algo bom que ela já sabe que precisa fazer, e ofereça ir junto.",
+   "oracao": "Senhor, obrigado porque vais à minha frente. Dá-me coragem para obedecer ao que já me mostraste. Faz de mim alguém que encoraja e que caminha ao lado, sem humilhar quem tem medo. Amém.",
+   "frase": "Vá; pois este é o dia em que o SENHOR entregou Sísera em sua mão. (Jz 4:14)"
+  },
+  {
+   "titulo": "Abigail e a palavra na hora certa",
+   "passagem": [
+    "1SA",
+    25,
+    14,
+    35
+   ],
+   "chave": [
+    "1SA",
+    25,
+    33
+   ],
+   "apoio": [],
+   "abertura": "Alguns conflitos crescem em silêncio, até que alguém decide agir. Aqui, Davi e seus homens já estão a caminho, com sede de vingança. Uma mulher ouve o aviso de um servo e escolhe não esperar. Repare no que ela leva, no que ela diz e no que ela deixa de dizer.",
+   "contexto": "Davi vivia no deserto, fugindo do rei Saul. Antes do trecho de hoje, ele havia pedido ajuda a Nabal, um homem rico, e fora recusado (v. 2-11). No v. 14, um servo conta a Abigail, esposa de Nabal, que os mensageiros de Davi foram insultados. Ele lembra que aqueles homens protegeram os pastores e pede que ela pense bem, pois 'o mal já está determinado contra o nosso senhor e contra toda a sua casa' (v. 17). Só depois, no v. 22, aparece o juramento de Davi: ele não deixaria vivo, até o amanhecer, nenhum homem da casa de Nabal. O servo avisa antes de ouvirmos o juramento, mas o perigo já estava no ar. Em poucas linhas, uma ofensa por palavras estava a ponto de virar um massacre.",
+   "ensinamento": [
+    "Abigail não começa com um discurso. Começa com ação: \"Abigail se apressou\" (v. 18). Ela reúne pães, vinho, ovelhas preparadas, grãos, passas e figos, e manda os servos à frente. O texto também diz que ela não contou nada ao marido (v. 19). Em uma situação urgente, ela decide agir sem esperar o ambiente ideal. A sabedoria aqui tem pressa, porque vidas estavam em jogo.",
+    "Depois vem o encontro. Ela desce do jumento, se prostra e pede para falar: \"Sobre mim, meu senhor, caia a culpa!\" (v. 24). Ela chama Nabal de perverso (v. 25), mas não incendeia a conversa. Fala de Deus, que impediu Davi de \"derramar sangue\" (v. 26), e aponta para o futuro: ele não teria \"o remorso de ter derramado sangue sem motivo\" (v. 31). Ela ajuda Davi a enxergar além da raiva do momento.",
+    "A resposta de Davi é o ponto alto: \"Bendito seja o seu bom senso\" (v. 33). Ele reconhece que foi detido a tempo e vê nisso a ação de Deus, que a enviou ao seu encontro (v. 32). Um homem poderoso aceita ser corrigido. Pode-se ler aqui que Abigail, em uma sociedade em que a voz das mulheres pesava pouco, foi ouvida por causa da humildade e do bom senso. A lição não manda ninguém se colocar em risco sem cuidado, mas mostra que uma palavra sensata, dita com humildade e no tempo certo, pode desarmar uma violência."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      15,
+      1,
+      1
+     ],
+     "texto": "\"A resposta branda desvia o furor\" é o princípio que Abigail vive: ela responde à ira de Davi com humildade e dá a ele espaço para recuar."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo pede que não busquemos vingança para nós mesmos. É a mesma ideia de Abigail, que lembra Davi de não se vingar \"com as próprias mãos\" (1Sm 25:26)."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      9,
+      9
+     ],
+     "texto": "Jesus chama de bem-aventurados os pacificadores. Abigail é um retrato desse tipo de pessoa, que age para impedir o derramamento de sangue."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O v. 25 diz que Nabal ‘é exatamente o que o seu nome significa’ e liga o nome à insensatez. Muitos estudiosos relacionam ‘nabal’ em hebraico à ideia de tolo ou insensato, mas a etimologia e a intenção de Abigail ao citar o nome são interpretações, não algo que o texto afirme."
+   },
+   "pergunta": "Que conflito perto de você precisa de uma palavra sensata, dita com humildade e sem demora?",
+   "pergunta_grupo": "O que ajudou Davi a ouvir Abigail? Como podemos falar de modo que o outro consiga ouvir?",
+   "pratica": "Pense em uma tensão que está crescendo. Hoje, antes de reagir, escolha uma frase calma e honesta e diga-a a quem estiver envolvido.",
+   "oracao": "Senhor, dá-me coragem para agir quando a violência se aproxima e humildade para falar sem ferir. Que minhas palavras tragam paz, e não mais fogo. Amém.",
+   "frase": "Bendito seja o seu bom senso. (1Sm 25:33)"
+  },
+  {
+   "titulo": "Hulda e o livro reencontrado",
+   "passagem": [
+    "2KI",
+    22,
+    8,
+    20
+   ],
+   "chave": [
+    "2KI",
+    22,
+    19
+   ],
+   "apoio": [],
+   "abertura": "Às vezes uma palavra de Deus fica guardada num canto, esquecida, até alguém tropeçar nela. Hoje vemos um livro reencontrado, um rei que não consegue ficar indiferente e uma mulher a quem os homens do palácio vão pedir resposta.",
+   "contexto": "Josias era rei de Judá e mandou reformar o templo em Jerusalém. Durante a obra, o sumo sacerdote Hilquias disse: \"Achei o livro da lei na casa do SENHOR\" (v. 8). Muitos estudiosos pensam que esse livro era toda a Lei ou parte dela, talvez algo próximo de Deuteronômio. Isso é debatido. O que o texto mostra é o efeito: o rei ouve a leitura e rasga as vestes (v. 11), um gesto que costuma expressar dor. O v. 19 acrescenta que ele chorou e se humilhou diante de Deus. Ele então manda consultar o SENHOR. Os enviados vão à profetisa Hulda, que morava em Jerusalém (v. 14).",
+   "ensinamento": [
+    "Repare em quem o rei procura. Ele manda consultar o SENHOR, e os enviados vão a Hulda (v. 13-14). O texto não explica a escolha nem comenta o fato de ser mulher. Ela é apresentada com naturalidade, e os homens do palácio vão até ela. Sua resposta começa com \"Assim diz o SENHOR\" (v. 15). Isso sugere que ela fala em nome de Deus, e não por conta própria: ela mesma pede que digam ao rei quem a enviou, o que reforça essa leitura.",
+    "A mensagem de Hulda tem duas partes. A primeira é dura: o povo abandonou a Deus, e o mal viria sobre aquele lugar (v. 16-17). Ela não suaviza o que o livro dizia. A segunda é pessoal e terna, dirigida ao rei: \"porque o seu coração foi sensível, e você se humilhou perante o SENHOR\" (v. 19). Deus diz que o ouviu. Josias ouve uma verdade difícil, mas não é deixado sozinho com ela: recebe a promessa de paz em seus dias (v. 20).",
+    "O que tornou Josias diferente? Ele deixou a palavra tocá-lo. Poderia ter discutido o texto, desqualificado quem leu ou deixado o livro de volta na prateleira. Em vez disso, rasgou as vestes e buscou orientação. Uma palavra que incomoda nem sempre é um ataque. Pode ser um convite para voltar. Cristãos de diferentes tradições leem a Escritura de modos variados, e muitos encontram nela o chamado a um coração que se deixa tocar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      31,
+      11,
+      12
+     ],
+     "texto": "A Lei devia ser lida diante de todo o Israel, para que todos ouvissem, aprendessem e temessem o SENHOR. Isso ajuda a ver por que um livro esquecido era uma perda tão grande."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      17,
+      17
+     ],
+     "texto": "O salmo diz que Deus não despreza um coração quebrantado e contrito. É o tipo de resposta que vemos em Josias diante do livro."
+    },
+    {
+     "ref": [
+      "ISA",
+      66,
+      2,
+      2
+     ],
+     "texto": "Deus olha para quem é humilde, de espírito contrito, e que treme diante da sua palavra. O texto descreve bem a reação do rei."
+    },
+    {
+     "ref": [
+      "EXO",
+      15,
+      20,
+      20
+     ],
+     "texto": "Miriã é chamada de profetisa. Hulda não é um caso isolado: a Bíblia mostra mulheres associadas à profecia."
+    },
+    {
+     "ref": [
+      "JDG",
+      4,
+      4,
+      4
+     ],
+     "texto": "Débora é descrita como profetisa e como alguém que julgava Israel. Assim como Hulda, aparece em um papel de voz e orientação para o povo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O texto apresenta Hulda como profetisa e dá detalhes sobre ela: era mulher de Salum, o guarda das vestes, e morava na segunda parte de Jerusalém (v. 14). Outras mulheres também são chamadas de profetisas na Bíblia, como Miriã (Êx 15:20) e Débora (Jz 4:4)."
+   },
+   "pergunta": "Quando uma palavra da Bíblia te incomoda, qual é a sua primeira reação: defender-se, adiar ou ouvir?",
+   "pergunta_grupo": "Por que às vezes é mais fácil guardar uma palavra difícil na prateleira do que deixá-la mexer com a gente?",
+   "pratica": "Escolha hoje um texto bíblico que você costuma pular porque incomoda. Leia devagar, uma vez, e anote em uma frase o que ele pede de você.",
+   "oracao": "Deus, obrigado por não te calares. Dá-me coragem para ouvir também o que me incomoda. Quebranta o meu coração sem me esmagar. Que eu receba a tua palavra com humildade e volte para ti sem medo. Amém.",
+   "frase": "Porque o seu coração foi sensível, e você se humilhou perante o SENHOR, eu também o ouvi. (2Rs 22:19)"
+  },
+  {
+   "titulo": "Um toque no manto",
+   "passagem": [
+    "LUK",
+    8,
+    43,
+    48
+   ],
+   "chave": [
+    "LUK",
+    8,
+    48
+   ],
+   "apoio": [],
+   "abertura": "No meio de uma multidão que empurra, uma pessoa tenta passar sem ser vista. Ela não quer atenção, só quer ser curada. Mas Jesus para e pergunta quem foi. Leia a cena prestando atenção em quem é procurado.",
+   "contexto": "Jesus está a caminho da casa de Jairo, cuja filha está doente, e a multidão o aperta por todos os lados. Nesse meio aparece uma mulher com um fluxo de sangue havia doze anos. O texto diz que ela gastou todo o seu sustento com médicos e nenhum deles a curou (v. 43). A Lei de Moisés trata esse tipo de fluxo como causa de impureza ritual (Lv 15:25-27). Ela se aproxima por trás e toca a orla do manto. Não pede nada em voz alta. O texto não diz por que ela age assim, mas a cena mostra alguém que age sem chamar atenção.",
+   "ensinamento": [
+    "O texto diz que, ao tocar o manto, \"Imediatamente o seu fluxo de sangue parou\" (v. 44). Se a história terminasse aqui, seria uma cura discreta. Mas Jesus pergunta: \"Quem me tocou?\" (v. 45). Pedro estranha, pois as multidões os apertam e empurram. Jesus responde: \"Alguém me tocou, pois eu percebi que de mim saiu poder\" (v. 46). Há muita gente perto dele, mas ele distingue esse toque.",
+    "A mulher então vem \"tremendo\" e declara o motivo \"na presença de todo o povo\" (v. 47). Por que Jesus a leva a falar? O texto não explica, e leitores costumam sugerir que ele não queria apenas curar o corpo. Ela tinha tentado não ser notada, e agora sua história é dita em voz alta e ouvida por todos. A cura já tinha acontecido. Agora ela é vista e ouvida.",
+    "Jesus a chama de \"Filha\" e diz: \"tenha ânimo. A sua fé a curou. Vá em paz\" (v. 48). Em meio à multidão, ele a trata com um nome de família. Jesus diz que foi a fé dela que a curou, e o texto mostra essa fé no gesto de se aproximar e tocar. Ela não tinha um discurso preparado. Só tinha o gesto, e Jesus a viu."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      15,
+      25,
+      27
+     ],
+     "texto": "A Lei trata o fluxo de sangue prolongado como causa de impureza: \"Ela está imunda\". Isso ajuda a entender o peso da situação da mulher e a atenção que a cena dá ao toque dela."
+    },
+    {
+     "ref": [
+      "MRK",
+      5,
+      25,
+      34
+     ],
+     "texto": "Marcos conta o mesmo episódio com outros detalhes, como o fato de que ela havia sofrido muito nas mãos de vários médicos e piorado. Ler os dois relatos lado a lado mostra a mesma cena por ângulos diferentes."
+    },
+    {
+     "ref": [
+      "MAT",
+      9,
+      20,
+      22
+     ],
+     "texto": "Mateus também registra o toque na orla da roupa e a palavra de Jesus: \"Filha, tenha bom ânimo! A sua fé a curou.\" Aparece de forma mais breve, mas com o mesmo centro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A lei de Moisés tratava o fluxo de sangue fora do tempo como impureza que passava pelo toque (Lv 15:25-27). Por isso o gesto da mulher, tocar o manto de Jesus no meio da multidão, era tão ousado."
+   },
+   "pergunta": "Em que parte da sua vida você tem tentado passar despercebido, e o que muda ao imaginar Jesus parando para procurar você?",
+   "pergunta_grupo": "Como nossa comunidade pode ajudar quem vive escondido a ser visto e ouvido, sem expô-lo contra a vontade?",
+   "pratica": "Hoje, procure alguém que costuma passar despercebido no seu ambiente. Cumprimente pelo nome e pergunte, de verdade, como a pessoa está.",
+   "oracao": "Senhor, tu paraste no meio da multidão para procurar quem te tocou. Olha para o que em mim ainda se esconde. Dá-me coragem para me aproximar de ti, mesmo tremendo, e para ouvir que sou teu filho, tua filha. Amém.",
+   "frase": "Filha, tenha ânimo. A sua fé a curou. Vá em paz. (Lc 8:48)"
+  },
+  {
+   "titulo": "A samaritana que chamou a cidade",
+   "passagem": [
+    "JHN",
+    4,
+    27,
+    42
+   ],
+   "chave": [
+    "JHN",
+    4,
+    39
+   ],
+   "apoio": [],
+   "abertura": "Ela foi ao poço buscar água e voltou sem o cântaro. O texto não diz por quê, mas algo parece ter ganhado prioridade. Esta lição acompanha o que acontece depois da conversa: uma mulher comum, com uma história difícil, vira a voz que leva uma cidade inteira até Jesus.",
+   "contexto": "Os samaritanos e os judeus tinham uma antiga desconfiança entre si, e por isso o encontro de Jesus com uma samaritana já era surpreendente. Quando os discípulos chegam, ficam admirados por ele estar falando com uma mulher (v. 27). Mesmo assim, ninguém pergunta o que ele procura nem por que fala com ela. Antes, na conversa junto ao poço, Jesus tocou na vida pessoal dela e se apresentou como o Cristo. O texto de hoje começa com a reação dela e termina com a cidade inteira reconhecendo Jesus. No meio, há uma conversa com os discípulos sobre comida, semeadura e colheita.",
+   "ensinamento": [
+    "Ela \"deixou o seu cântaro\" (v. 28). O texto não explica o motivo, mas o gesto sugere que algo mais urgente tomou o lugar da sede. Ela volta à cidade e fala com todos. Seu convite é simples: \"Venham ver\" (v. 29). Ela não faz um discurso nem finge ter todas as respostas. Pergunta: \"Será que este é o Cristo?\" É um testemunho humilde, que deixa as pessoas livres para irem conferir por si mesmas.",
+    "Ela também não esconde a própria história. Diz que Jesus lhe falou \"tudo o que eu tenho feito\" (v. 29). Aquilo que poderia ser motivo de vergonha vira ponto de partida para o convite. O texto diz que muitos creram \"por causa do testemunho da mulher\" (v. 39). Enquanto isso, Jesus fala aos discípulos sobre uma comida que eles não conhecem: fazer a vontade de quem o enviou (v. 34). Os campos \"já estão brancos para a colheita\" (v. 35), e a colheita estava chegando pelo caminho da cidade, em pessoas que ela havia chamado.",
+    "Os samaritanos pedem que Jesus fique, e ele fica dois dias (v. 40). Depois, dizem a ela: \"nós mesmos o ouvimos\" (v. 42). Isso não diminui o papel dela. Mostra qual era a função do seu testemunho: levar as pessoas até Jesus, não prendê-las a si mesma. Quem convida não precisa ser o centro da história. Basta apontar o caminho e deixar que cada um encontre Jesus."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      1,
+      46,
+      46
+     ],
+     "texto": "Quando Natanael duvida, Filipe responde: \"Venha e veja.\" É o mesmo convite simples da samaritana. Em João, testemunhar muitas vezes é apenas chamar alguém para ver Jesus de perto."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      14,
+      14
+     ],
+     "texto": "Jesus fala da água que ele dá e que se torna \"uma fonte de água a jorrar para a vida eterna\". A mulher deixa o cântaro e leva a notícia à cidade. O texto não explica o gesto, mas ele chama atenção logo depois dessa promessa."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      18,
+      18
+     ],
+     "texto": "Maria Madalena anunciou aos discípulos que tinha visto o Senhor. Aqui também uma mulher leva a notícia a outros: ela conta o que viu."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      25,
+      26
+     ],
+     "texto": "Antes de voltar à cidade, ela ouve de Jesus: \"Sou eu, aquele que fala com você.\" Uma leitura possível é que a pergunta que ela faz ao povo nasce desse encontro direto com ele, embora o texto não afirme essa ligação."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "A Bíblia não diz o nome da mulher samaritana. Igrejas do Oriente, pela tradição, a chamam de Fotina."
+   },
+   "pergunta": "Que parte da sua história, mesmo a mais difícil, você poderia contar com honestidade para convidar alguém a ver Jesus?",
+   "pergunta_grupo": "O que muda quando o convite é feito como a samaritana fez, com uma pergunta e um venha ver, e não com um discurso pronto?",
+   "pratica": "Pense em uma pessoa a quem você poderia dizer apenas: venha ver. Pode ser um convite para um culto, uma conversa ou uma leitura. Faça esse convite esta semana, sem pressa e sem pressão.",
+   "oracao": "Senhor Jesus, tu conheces a minha história inteira e mesmo assim me acolhes. Dá-me coragem para deixar o cântaro quando for preciso. Que eu convide os outros com simplicidade e honestidade, e deixe que eles te encontrem. Amém.",
+   "frase": "Venham ver um homem que me disse tudo o que eu tenho feito. (Jo 4:29)"
+  },
+  {
+   "titulo": "Contaram, e não acreditaram",
+   "passagem": [
+    "LUK",
+    24,
+    1,
+    12
+   ],
+   "chave": [
+    "LUK",
+    24,
+    6
+   ],
+   "apoio": [
+    [
+     "LUK",
+     8,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Elas saem de madrugada para cuidar de um corpo e voltam com a maior notícia da história. Mas ninguém acredita. Esta lição olha para o que acontece depois que a boa notícia é dita e o silêncio, ou a dúvida, é a resposta.",
+   "contexto": "Lucas 24 começa no primeiro dia da semana, de madrugada. As mulheres levam as especiarias que haviam preparado (v. 1), o que mostra que esperavam encontrar um corpo morto. Lucas já havia dito antes que algumas mulheres acompanhavam Jesus: Maria, chamada Madalena, Joana, Susana e muitas outras, que os serviam com os seus bens (Lc 8:2-3). Não eram figurantes. Eram seguidoras de longa data, que haviam sido curadas e agora estavam ali, no primeiro dia da semana, a caminho do sepulcro. São elas que recebem o anúncio dos dois homens e o levam adiante.",
+   "ensinamento": [
+    "O texto mostra três movimentos: elas encontram a pedra rolada, entram e não encontram o corpo (v. 2-3). Ficam \"muito perplexas\" (v. 4). Os dois homens com roupas resplandecentes perguntam: \"Por que vocês buscam entre os mortos aquele que vive?\" (v. 5). A pergunta não condena. Ela corrige o rumo de quem procurava no lugar errado. E aponta para algo que elas já tinham ouvido: o que Jesus dissera quando ainda estava na Galileia (v. 6-7).",
+    "Então vem um detalhe simples e decisivo: \"Elas se lembraram das palavras dele\" (v. 8). A fé delas começa pela memória. Depois elas \"voltaram do sepulcro e contaram todas essas coisas aos onze e a todos os outros\" (v. 9). Lucas faz questão de dar os nomes: Maria Madalena, Joana e Maria, mãe de Tiago, com outras mulheres (v. 10). Dar nomes é um jeito de apontar testemunhas concretas, e talvez ajudasse os primeiros leitores a reconhecer de quem vinha o relato. Elas não anunciam uma ideia vaga, mas algo que viram e ouviram.",
+    "A reação dos apóstolos é dura: \"Essas palavras lhes pareceram loucura, e eles não acreditaram nelas\" (v. 11). Ainda assim, Pedro se levanta e corre ao sepulcro (v. 12). O testemunho não convenceu todos de imediato, mas pôs alguém em movimento. Anunciar uma boa notícia nem sempre produz aplausos. Muitas vezes produz uma pergunta, uma corrida, uma admiração que amadurece depois. A tarefa de quem anuncia é contar com fidelidade. O resto não está em nossas mãos."
+   ],
+   "palavra_chave": {
+    "termo": "Loucura (grego léros)",
+    "texto": "A palavra traduzida por \"loucura\" (v. 11) é rara no Novo Testamento. Dá a ideia de conversa sem sentido, delírio. É assim que a notícia soou para quem ainda não tinha visto. O texto não esconde a dificuldade de crer na ressurreição."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      9,
+      22,
+      22
+     ],
+     "texto": "Jesus já havia anunciado que o Filho do Homem seria morto e ao terceiro dia ressuscitaria. É um anúncio semelhante ao que os dois homens pedem que elas lembrem (Lc 24:6-7), embora o texto não diga que seja exatamente a mesma ocasião. A ressurreição aparece como o cumprimento de algo anunciado."
+    },
+    {
+     "ref": [
+      "LUK",
+      8,
+      2,
+      3
+     ],
+     "texto": "Maria Madalena, Joana e outras mulheres são apresentadas aqui como mulheres curadas que serviam com os seus bens. Isso ajuda a entender quem eram as que foram ao sepulcro: pessoas ligadas a Jesus havia tempo."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      18,
+      18
+     ],
+     "texto": "João conta um episódio próprio: Maria Madalena anunciou aos discípulos que tinha visto o Senhor. É um relato paralelo, não idêntico ao de Lucas, mas também mostra uma mulher levando aos discípulos a notícia da ressurreição."
+    },
+    {
+     "ref": [
+      "MRK",
+      16,
+      7,
+      7
+     ],
+     "texto": "Em Marcos, o mensageiro manda dizer aos discípulos e a Pedro que Jesus vai à frente deles para a Galileia. Os relatos têm diferenças, mas aqui também as mulheres recebem a tarefa de levar uma mensagem aos discípulos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "Maria Madalena recebeu, na tradição cristã antiga, o título de ‘apóstola dos apóstolos’, por ter levado a notícia da ressurreição aos discípulos. É um título da tradição, não do texto bíblico."
+   },
+   "pergunta": "Que boa notícia você carrega e hesita em contar por medo de que não acreditem?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher testemunhos que, à primeira vista, parecem difíceis de crer?",
+   "pratica": "Escolha uma pessoa e conte a ela, em poucas palavras, algo que Deus fez na sua vida. Não tente convencer. Só conte, como as mulheres fizeram.",
+   "oracao": "Senhor, obrigado por confiares a boa notícia a quem estava de luto. Dá-me memória das tuas palavras e coragem para contá-las, mesmo quando poucos acreditam. Cuida de quem ouve. Amém.",
+   "frase": "Voltaram do sepulcro e contaram todas essas coisas aos onze e a todos os outros. (Lc 24:9)"
+  },
+  {
+   "titulo": "Priscila ensina o caminho",
+   "passagem": [
+    "ACT",
+    18,
+    18,
+    28
+   ],
+   "chave": [
+    "ACT",
+    18,
+    26
+   ],
+   "apoio": [
+    [
+     "ROM",
+     16,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Corrigir alguém é difícil. Ser corrigido, mais ainda. Em Éfeso, uma mulher e seu marido fazem as duas coisas com tanta delicadeza que o corrigido sai mais forte do que chegou. Vamos ver como.",
+   "contexto": "Priscila e Áquila já aparecem no começo de Atos 18, quando se encontram com Paulo em Corinto (At 18:1-3). Na nossa passagem, eles navegam com Paulo e ele os deixa em Éfeso (v. 18-19). Pouco depois chega à cidade um judeu de Alexandria chamado Apolo, descrito como homem de grande eloquência e poderoso nas Escrituras (v. 24). O texto elogia o que ele sabe: fora instruído no caminho do Senhor e falava com fervor de espírito. Mas havia uma lacuna: ele conhecia apenas o batismo de João (v. 25). Muitos estudiosos entendem que Apolo conhecia a mensagem de Jesus, mas ainda não toda a compreensão do que veio depois da ressurreição. O texto não detalha mais do que isso.",
+   "ensinamento": [
+    "Repare no que o texto diz e no que ele não diz. Quando Priscila e Áquila o ouviram falar na sinagoga, eles \"o levaram à parte\" (v. 26). O texto não conta que o tenham interrompido ou exposto diante dos outros, mas é uma leitura provável que a conversa tenha sido reservada, já que o levaram à parte. Também é provável que tenham primeiro escutado, pois o versículo fala de quando o ouviram. Se for assim, a correção aconteceu longe da plateia, o que protege a dignidade de quem está sendo ajudado.",
+    "O texto diz que eles lhe explicaram o caminho de Deus \"com mais precisão\" (v. 26). Não afirma que Apolo estava todo errado. A leitura mais natural é que completaram o que faltava. Também vale notar que o nome de Priscila aparece antes do de Áquila. Alguns estudiosos veem nisso um sinal de que ela tinha destaque no ensino, mas é um ponto debatido, e o texto não explica o motivo. Em Romanos, Paulo os chama de \"cooperadores em Cristo Jesus\" e diz que arriscaram a própria vida por ele (Rm 16:3-4). Quem corrige bem costuma ser alguém que provou ser amigo.",
+    "Agora olhe para Apolo. Um homem eloquente e respeitado poderia ter se ofendido. O texto não registra resistência, e ele parece ter acolhido o ajuste: decide passar para a Acaia, os irmãos o encorajam e, quando chega, ele \"ajudou muito aqueles que haviam crido pela graça\" (v. 27). Se de fato houve humildade para ouvir, ela não o diminuiu: parece ter ampliado o alcance do seu serviço. A lição serve aos dois lados: corrigir com cuidado, em particular e com o desejo de completar. E receber correção como quem ainda tem o que aprender."
+   ],
+   "palavra_chave": {
+    "termo": "Precisão (português “com mais precisão”)",
+    "texto": "No texto em português, o v. 25 diz que Apolo ensinava \"com precisão\" as coisas a respeito de Jesus, e o v. 26 diz que Priscila e Áquila explicaram o caminho \"com mais precisão\". A palavra “mais” sugere um passo adiante: aprofundar, não recomeçar do zero."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      16,
+      3,
+      4
+     ],
+     "texto": "Paulo chama Prisca e Áquila de \"cooperadores em Cristo Jesus\" e diz que arriscaram a própria vida por ele. A correção a Apolo vem de um casal cuja vida seria marcada por serviço e lealdade."
+    },
+    {
+     "ref": [
+      "PRO",
+      9,
+      9,
+      9
+     ],
+     "texto": "O provérbio diz que, ao ser instruído, o sábio se tornará ainda mais sábio. Apolo, eloquente e conhecedor das Escrituras, parece ilustrar essa ideia: instruído, seguiu servindo."
+    },
+    {
+     "ref": [
+      "PRO",
+      27,
+      6,
+      6
+     ],
+     "texto": "O provérbio diz que \"as feridas feitas por um amigo são fiéis\". A correção de Priscila e Áquila pode ser lida como gesto de cuidado, não de desejo de aparecer."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      1,
+      1
+     ],
+     "texto": "Paulo orienta a restaurar quem tropeça \"com espírito de mansidão\". O modo como o casal trata Apolo, à parte, combina com esse princípio."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O nome dela aparece como Priscila em Atos e como Prisca em Romanos, que parece ser a forma mais curta do mesmo nome. Muitos estudiosos notam que ela é citada antes do marido em vários trechos do Novo Testamento, e discutem se isso indica maior destaque dela no ministério. O texto, porém, não explica o motivo."
+   },
+   "pergunta": "Se alguém que você respeita lhe mostrasse uma lacuna no que você sabe, como você reagiria? O que ajudaria você a ouvir?",
+   "pergunta_grupo": "Como podemos corrigir uns aos outros na comunidade sem expor ninguém, e sem deixar de dizer o que precisa ser dito?",
+   "pratica": "Pense em alguém que você precisa ajudar com uma palavra difícil. Escolha um momento a sós, comece reconhecendo o que há de bom e ofereça o que falta como quem completa, não como quem derruba.",
+   "oracao": "Senhor, dá-me coragem para falar a verdade com ternura e humildade para ouvi-la quando vier a mim. Que eu saiba chamar à parte, e não envergonhar. Que eu aprenda sempre, sem medo de crescer. Amém.",
+   "frase": "Priscila e Áquila o levaram à parte e lhe explicaram o caminho de Deus com mais precisão. (At 18:26)"
+  }
+ ],
+ "cover": "encontro",
+ "deuterocanonico": false
+}

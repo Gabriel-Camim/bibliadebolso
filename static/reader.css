@@ -203,3 +203,25 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
   #reading.reading-new {animation:none}
   .explore-link,.explore-indicator {transition:none}
 }
+
+/* Sprint de design (dez/2026): no computador o panorama ocupava quase 300px e empurrava
+   o versículo, que é o motivo da visita, para a metade de baixo da tela. O panorama fica
+   mais baixo e o título menor, para o texto bíblico aparecer inteiro já na primeira tela. */
+@media (min-width:46.01rem) {
+  .reading-heading {min-height:clamp(10.5rem,15vw,13.5rem);padding:clamp(1.5rem,3vw,2.75rem) clamp(1.7rem,4.3vw,4rem)}
+  .reading-heading h1 {font-size:clamp(2.8rem,4.6vw,4.6rem);margin:.55rem 0 .5rem}
+}
+
+/* Sprint 2: cinco ações + "Mais" numa fileira; a segunda fileira abre logo abaixo.
+   No celular a fileira vira uma grade de 3 colunas, sem rolagem lateral escondendo botões. */
+.verse-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+.vact-more {margin-top:.35rem;padding-top:.4rem;border-top:1px dashed var(--line)}
+.vact-more[hidden] {display:none}
+.vact-toggle[aria-expanded="true"] {border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--surface))}
+.vact-toggle[aria-expanded="true"] svg {transform:rotate(45deg)}
+@media (max-width:560px) {
+  .verse-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;mask-image:none;-webkit-mask-image:none}
+  .verse-grid .vt {flex:none;min-height:3.6rem}
+}
+.art-nfc {background:radial-gradient(circle at 30% 20%,#3a3a30,transparent 75%),#1d1d18;color:#e2bd6a}
+.art-nfc::before {content:"";position:absolute;inset:.26rem;border:1px solid #c8b68370;border-radius:inherit}

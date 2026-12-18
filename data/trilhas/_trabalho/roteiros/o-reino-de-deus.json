@@ -1,0 +1,196 @@
+{
+ "slug": "o-reino-de-deus",
+ "title": "Venha o teu Reino",
+ "family": "temas",
+ "category": "jesus",
+ "icon": "sun",
+ "colors": [
+  "#1f3a4d",
+  "#345a73",
+  "#f3e2ae"
+ ],
+ "cover": "campo",
+ "minutes": 12,
+ "description": "O assunto preferido de Jesus: dos salmos que cantam Deus como rei às parábolas da semente e do grão de mostarda, até a promessa de que Deus será tudo em todos.",
+ "need": "Você ouve falar do Reino de Deus e quer entender o que Jesus queria dizer com isso.",
+ "introducao": "Jesus começou a pregar dizendo que o Reino de Deus estava próximo, e passou o resto do caminho explicando o que isso queria dizer com histórias de sementes, tesouros, crianças e banquetes. A ideia não nasceu com ele: os salmos já cantavam o Senhor como rei de todas as gerações, e Daniel anunciou um reino que não seria destruído. Esta trilha segue esse fio do Antigo ao Novo Testamento. O Reino aparece pequeno e escondido, cresce sem que se saiba como, vira pelo avesso quem é grande e quem é pequeno, e aponta para o dia em que Deus será tudo em todos. A pergunta é simples e exigente: quem reina na sua vida?",
+ "levar": [
+  "Entender o Reino de Deus como o reinado de Deus que chega com Jesus, e não só como lugar após a morte.",
+  "Ler as parábolas do Reino prestando atenção ao pequeno, ao escondido e ao inesperado.",
+  "Perceber a tensão entre o Reino que já começou e o que ainda vai se completar."
+ ],
+ "encerramento": "Você viu o Reino em sementes, grãos de mostarda e crianças. Ele começa pequeno e muitas vezes passa despercebido, mas não para de crescer. Ore hoje com calma: venha o teu Reino.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Um reino de todas as gerações",
+   "passagem": [
+    "PSA",
+    145,
+    10,
+    21
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    145,
+    13
+   ],
+   "foco": "O salmo celebra o reinado de Deus e logo diz como ele é: ampara os que caem, levanta os abatidos, dá alimento a seu tempo, está perto de quem o invoca. O Reino é descrito por atos de cuidado, não por pompa. Pergunta: como você imagina um rei, e o que este salmo corrige nessa imagem?"
+  },
+  {
+   "titulo": "Uma pedra que vira montanha",
+   "passagem": [
+    "DAN",
+    2,
+    36,
+    45
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     13,
+     14
+    ]
+   ],
+   "chave": [
+    "DAN",
+    2,
+    44
+   ],
+   "foco": "No sonho do rei, uma estátua de ouro, prata, bronze, ferro e barro representa impérios que passam. Uma pedra cortada sem mãos a derruba e cresce até encher a terra. Leia pelos símbolos, sem datas nem previsões: o ponto é que o Reino de Deus não depende de força humana e não será destruído. Pergunta: que poderes parecem eternos hoje?"
+  },
+  {
+   "titulo": "O Reino está próximo",
+   "passagem": [
+    "MAT",
+    4,
+    12,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    4,
+    17
+   ],
+   "foco": "Jesus começa na Galileia dos gentios, cumprindo Isaías 9, chama pescadores e percorre a região ensinando e curando. O anúncio do Reino vem junto com gestos concretos. Pergunta: o que significa 'arrepender-se' quando o motivo é uma boa notícia que chegou perto?"
+  },
+  {
+   "titulo": "Felizes os que ninguém chama de felizes",
+   "passagem": [
+    "LUK",
+    6,
+    20,
+    26
+   ],
+   "apoio": [
+    [
+     "MAT",
+     5,
+     3,
+     10
+    ]
+   ],
+   "chave": [
+    "LUK",
+    6,
+    20
+   ],
+   "foco": "Jesus olha para os discípulos e chama de felizes os pobres, os famintos, os que choram, os excluídos; logo depois vêm os 'ai de vocês' para ricos e fartos. O Reino inverte a lista de quem parece abençoado. Compare com a versão de Mateus. A lição evita culpa e fala de consolo e alerta. Pergunta: qual destas frases mais incomoda ou consola você hoje?"
+  },
+  {
+   "titulo": "A semente cresce enquanto você dorme",
+   "passagem": [
+    "MRK",
+    4,
+    26,
+    34
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     33,
+     33
+    ]
+   ],
+   "chave": [
+    "MRK",
+    4,
+    27
+   ],
+   "foco": "Duas parábolas curtas: a semente que brota sem que o lavrador saiba como e o grão de mostarda que vira abrigo para as aves. O Reino cresce por uma força que não é nossa e começa quase invisível. Mateus acrescenta o fermento escondido na massa. Pergunta de vida: onde você está desprezando o pequeno ou tentando controlar o que só Deus faz crescer?"
+  },
+  {
+   "titulo": "Justiça, paz e alegria",
+   "passagem": [
+    "ROM",
+    14,
+    13,
+    19
+   ],
+   "apoio": [
+    [
+     "LUK",
+     17,
+     20,
+     21
+    ]
+   ],
+   "chave": [
+    "ROM",
+    14,
+    17
+   ],
+   "foco": "Numa igreja dividida por regras de comida, Paulo lembra que o Reino de Deus não é comida nem bebida, mas justiça, paz e alegria no Espírito Santo. A pergunta passa a ser o que edifica o irmão. Jesus diz que o Reino não vem de modo visível, mas já está entre vocês. Pergunta: que disputa pequena tem roubado a paz da sua comunidade?"
+  },
+  {
+   "titulo": "Receber o Reino como uma criança",
+   "passagem": [
+    "LUK",
+    18,
+    15,
+    30
+   ],
+   "apoio": [
+    [
+     "MRK",
+     10,
+     13,
+     16
+    ]
+   ],
+   "chave": [
+    "LUK",
+    18,
+    17
+   ],
+   "foco": "Os discípulos afastam os bebês; Jesus os chama. Logo depois, um líder rico pergunta o que fazer e sai triste. As duas cenas contrastam quem chega de mãos vazias e quem não consegue largar o que tem. Pergunta: o que impede você de receber em vez de conquistar?"
+  },
+  {
+   "titulo": "Até que Deus seja tudo em todos",
+   "passagem": [
+    "1CO",
+    15,
+    20,
+    28
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     9,
+     10
+    ]
+   ],
+   "chave": [
+    "1CO",
+    15,
+    28
+   ],
+   "foco": "Paulo descreve o fim como o momento em que Cristo entrega o Reino ao Pai, depois de vencer o último inimigo, a morte. A lição mostra o Reino que já começou e ainda espera plenitude, sem especular datas. Pergunta: como a esperança desse fim muda o jeito de viver hoje?"
+  }
+ ]
+}

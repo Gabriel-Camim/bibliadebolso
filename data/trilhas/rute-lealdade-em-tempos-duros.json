@@ -1,0 +1,368 @@
+{
+ "slug": "rute-lealdade-em-tempos-duros",
+ "title": "Rute: aonde você for, eu irei",
+ "family": "livros",
+ "description": "Os quatro capítulos de Rute: uma viúva amarga, uma estrangeira leal, um campo de cevada e um resgatador, numa história em que Deus age por gestos comuns de bondade.",
+ "need": "Você atravessa perdas ou tempos difíceis e quer ver como a fidelidade de gente comum abre caminho para a esperança.",
+ "introducao": "O livro de Rute se passa \"nos dias em que os juízes julgavam\", uma época de violência e confusão em Israel. No meio disso, uma história pequena: fome, mudança para o estrangeiro, três mortes, duas viúvas voltando para Belém sem nada. Não há milagres espetaculares nem voz do céu. Deus quase não fala, mas age pela lealdade de Rute, pela generosidade de Boaz e pelas leis que protegiam o pobre e o estrangeiro. Esta trilha lê o livro capítulo por capítulo e acompanha a virada de Noemi, que chega dizendo \"voltei vazia\" e termina com um neto no colo. A palavra que atravessa tudo é bondade leal: amor que fica quando seria mais fácil ir embora.",
+ "levar": [
+  "Perceber como Deus age na história de Rute por meio de escolhas comuns de lealdade e generosidade.",
+  "Ver na lei de deixar espigas para o pobre e o estrangeiro um retrato do cuidado de Deus com os vulneráveis.",
+  "Ligar Rute, a moabita, à genealogia de Davi e de Jesus, onde estrangeiros têm lugar."
+ ],
+ "category": "relacoes",
+ "icon": "heart",
+ "colors": [
+  "#5a4a24",
+  "#7d6838",
+  "#f7ebc6"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Noemi chegou a Belém pedindo que a chamassem de amarga. Terminou com um menino no colo e vizinhas dizendo que Deus não a deixou sem resgatador. Entre uma cena e outra, só gente comum sendo leal. Que você seja esse tipo de presença para alguém, e reconheça quem tem sido para você.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Parti cheia, voltei vazia",
+   "passagem": [
+    "RUT",
+    1,
+    1,
+    22
+   ],
+   "chave": [
+    "RUT",
+    1,
+    16
+   ],
+   "apoio": [],
+   "abertura": "Nem toda oração chega bem arrumada. Às vezes ela sai como queixa, com a voz quebrada. O primeiro capítulo de Rute nos apresenta uma mulher que diz a Deus, sem rodeios, o quanto está machucada. E mostra quem caminhava ao lado dela.",
+   "contexto": "A história começa \"nos dias em que os juízes julgavam\" (v. 1), um tempo de instabilidade em Israel. Uma fome leva uma família de Belém, cujo nome quer dizer 'casa do pão', a buscar sustento em Moabe. Lá, Noemi perde o marido e depois os dois filhos (v. 3-5). Ela fica viúva, longe de casa, e com duas noras moabitas, Orfa e Rute. Sem marido nem filhos, uma mulher ficava muito vulnerável naquele mundo. Quando ouve que o SENHOR havia visitado o seu povo, dando-lhes pão (v. 6), Noemi decide voltar para Judá.",
+   "ensinamento": [
+    "No caminho, Noemi tenta convencer as noras a voltarem para suas famílias. Ela pensa no futuro das duas e não esconde a dor: \"me amargura muito por causa de vocês que a mão do SENHOR tenha se voltado contra mim\" (v. 13). Orfa beija a sogra e volta. O texto não a condena. Era um pedido razoável e Noemi mesmo o fez. Mas \"Rute apegou-se a ela\" (v. 14).",
+    "A resposta de Rute é um dos juramentos mais conhecidos da Bíblia: \"aonde quer que você for, eu irei; e onde quer que você ficar, eu ficarei. O seu povo será o meu povo, e o seu Deus o meu Deus\" (v. 16). Rute era moabita, uma estrangeira, e não tinha nenhuma obrigação legal de ficar. Mesmo assim ela escolhe a sogra, o povo dela e o Deus dela. É uma lealdade que não depende de a vida estar boa. Noemi, vendo-a decidida, para de insistir (v. 18).",
+    "Em Belém, as mulheres perguntam: \"É esta Noemi?\" (v. 19). Ela responde que prefere ser chamada de Mara, que significa 'amarga', e diz: \"Eu parti cheia, e o SENHOR me trouxe de volta vazia\" (v. 21). Ela fala com franqueza, e o texto não a repreende. A Bíblia deixa espaço para a queixa honesta diante de Deus. Há ainda um detalhe discreto: Noemi diz 'vazia' com Rute ao seu lado, e talvez ainda não perceba. O capítulo termina com elas chegando \"no início da colheita da cevada\" (v. 22). É apenas uma pista, mas uma pista de que o pão pode voltar."
+   ],
+   "palavra_chave": {
+    "termo": "Mara (hebraico mará)",
+    "texto": "Noemi significa algo como 'agradável' ou 'doce', e Mara significa 'amarga'. Ao pedir o novo nome (v. 20), Noemi põe em uma palavra o que sente. É uma forma de dizer a verdade da dor em vez de fingir que está tudo bem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "2SA",
+      15,
+      19,
+      21
+     ],
+     "texto": "Itai, um estrangeiro, jura ficar com Davi: \"no lugar onde o meu senhor, o rei, estiver, seja para morte ou para vida, o seu servo também estará lá\". Como Rute, ele escolhe permanecer quando poderia voltar."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      66,
+      69
+     ],
+     "texto": "Muitos discípulos voltam atrás, e Pedro pergunta: \"para quem iremos nós?\". É a lealdade que fica quando outros se vão, como a de Rute diante da despedida de Orfa."
+    },
+    {
+     "ref": [
+      "DEU",
+      10,
+      17,
+      19
+     ],
+     "texto": "O texto diz que Deus \"ama o estrangeiro\" e manda amá-lo. É uma boa chave para ler Rute, a moabita que chega a Belém."
+    },
+    {
+     "ref": [
+      "PSA",
+      146,
+      7,
+      9
+     ],
+     "texto": "\"O SENHOR protege os estrangeiros. Ele ampara o órfão e a viúva.\" As duas viúvas da estrada, uma delas estrangeira, estão dentro desse cuidado."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      19,
+      24
+     ],
+     "texto": "O autor lembra \"do absinto e da amargura\" e, no mesmo trecho, diz que as misericórdias de Deus \"se renovam a cada manhã\". É queixa honesta que convive com esperança, como o fim do capítulo de Rute."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Belém significa 'casa do pão', e a história começa com fome justamente ali. Muitos estudiosos veem nisso um contraste intencional: a casa do pão sem pão, e depois, no fim do capítulo, a colheita que começa."
+   },
+   "pergunta": "Que queixa você tem guardado por achar que não pode dizê-la a Deus? O que mudaria em dizê-la como Noemi?",
+   "pergunta_grupo": "Quem foi, na sua vida, uma 'Rute' que ficou ao seu lado em um tempo duro? Como podemos ser isso para alguém?",
+   "pratica": "Hoje, escreva em poucas linhas uma queixa sincera a Deus, sem enfeitar. Depois, mande uma mensagem a alguém que esteja passando por uma perda.",
+   "oracao": "Deus, tu conheces a minha amargura antes de eu dizer qualquer palavra. Ajuda-me a falar contigo com verdade, sem fingir. Abre meus olhos para ver quem está ao meu lado no caminho. Faz de mim alguém que fica. Amém.",
+   "frase": "Aonde quer que você for, eu irei; e onde quer que você ficar, eu ficarei. (Rt 1:16)"
+  },
+  {
+   "titulo": "Espigas deixadas de propósito",
+   "passagem": [
+    "RUT",
+    2,
+    1,
+    23
+   ],
+   "chave": [
+    "RUT",
+    2,
+    12
+   ],
+   "apoio": [
+    [
+     "LEV",
+     19,
+     9,
+     10
+    ]
+   ],
+   "abertura": "Rute chega a um campo qualquer, sem terra e sem saber que o dono era parente da família de Noemi. Só quer comida para o dia. O que ela encontra é muito mais do que sobras. Leia reparando em quem enxerga quem, e no que acontece quando alguém deixa cair algo de propósito.",
+   "contexto": "Noemi e Rute voltaram a Belém viúvas e pobres. Rute era moabita, uma estrangeira. A Lei de Moisés mandava deixar nos campos os cantos da colheita e as espigas caídas para o pobre e para o estrangeiro (Lv 19:9-10). Era uma forma de cuidado construída dentro da vida econômica do povo. Por isso Rute pede para apanhar espigas atrás dos ceifeiros (v. 2). Ela não exige nada: pede para entrar num direito que a Lei já previa. O narrador apresenta Boaz logo no início como parente do marido de Noemi, da família de Elimeleque (v. 1). Rute ainda não sabe disso, mas o leitor já sabe, e isso prepara o que vem depois.",
+   "ensinamento": [
+    "O texto diz que Rute chegou à parte do campo de Boaz \"por acaso\" (v. 3). Para quem conta a história, o acaso é só aparente. Deus nem é mencionado nessa cena, mas o leitor percebe uma mão discreta por trás dos passos de uma mulher sem recursos. Muitos leitores veem aí a providência: Deus agindo sem alarde, no meio de escolhas comuns. Isso não promete que todo caminho dê certo. Convida a olhar para trás e reconhecer cuidado onde antes só se via sorte.",
+    "Boaz cumpre a Lei e vai além dela. Ele cumprimenta os ceifeiros com uma bênção (v. 4), pergunta quem é a jovem e a manda ficar perto de suas servas (v. 8). Lembra que ordenou aos jovens que não toquem nela (v. 9). Na hora da refeição, a chama para comer pão, e ela se senta ao lado dos ceifeiros, come, fica satisfeita e ainda sobra (v. 14). Depois ordena: \"Tirem também algumas espigas dos feixes para ela, e deixem-nas cair\" (v. 16). A Lei garantia as sobras. Boaz faz o gesto de modo que ela não seja repreendida nem humilhada. Rute, aliás, se surpreende: é estrangeira e diz que nem é como uma das servas dele (v. 10,13).",
+    "Na bênção de Boaz aparece a imagem central: o Deus de Israel, \"sob cujas asas você veio buscar refúgio\" (v. 12). Boaz reconhece que Rute deixou pai, mãe e terra por lealdade a Noemi (v. 11). Ao mesmo tempo, ele próprio se torna parte da resposta a essa bênção. Noemi percebe isso e diz que o SENHOR \"não retirou a sua bondade dos vivos e dos mortos\" (v. 20). O cuidado de Deus chega aqui por dois caminhos: uma lei justa e uma pessoa disposta a ir além do mínimo."
+   ],
+   "palavra_chave": {
+    "termo": "Resgatador (hebraico go'el)",
+    "texto": "Em Rute 2:20, Noemi chama Boaz de \"um dos nossos resgatadores\". O termo hebraico go'el designa um parente próximo com o dever de proteger a família, como ajudar a recuperar terra ou amparar quem ficou sem apoio. Esse papel ganha peso nos capítulos seguintes."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      24,
+      19,
+      22
+     ],
+     "texto": "O feixe esquecido fica \"para o estrangeiro, para o órfão e para a viúva\". Rute é estrangeira e viúva, então essa lei explica por que ela pode estar no campo, e o texto ainda lembra que o povo foi escravo no Egito."
+    },
+    {
+     "ref": [
+      "PSA",
+      36,
+      5,
+      7
+     ],
+     "texto": "\"Os filhos dos homens se refugiam à sombra das tuas asas.\" É a mesma imagem de refúgio que Boaz usa para Rute, agora como canto de louvor ao amor leal de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      91,
+      1,
+      4
+     ],
+     "texto": "\"Sob as suas asas você encontrará refúgio.\" O salmo mostra que buscar abrigo em Deus, como Rute fez, é algo que ele mesmo oferece."
+    },
+    {
+     "ref": [
+      "PRO",
+      19,
+      17,
+      17
+     ],
+     "texto": "\"Quem se compadece do pobre empresta ao SENHOR; e ele o recompensará.\" O provérbio olha a generosidade de Boaz pelo lado de Deus: o cuidado com quem tem pouco não passa despercebido."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto diz que Rute debulhou o que apanhou e deu \"quase um efa\" de cevada (v. 17). A medida do efa é aproximada: estudiosos costumam estimar algo em torno de vinte a vinte e poucos litros, e alguns propõem valores maiores. Qualquer que seja o cálculo exato, o relato indica uma colheita bem acima do que se espera de um dia de respigar."
+   },
+   "pergunta": "Em que momento da sua vida algo que parecia acaso acabou se mostrando cuidado de Deus?",
+   "pergunta_grupo": "Que espigas nossa comunidade poderia deixar cair de propósito, sem humilhar quem as recebe?",
+   "pratica": "Escolha uma pessoa que passa por aperto. Hoje, deixe cair algo para ela de modo discreto: um favor, uma refeição, um tempo ou um recurso, sem exigir retorno.",
+   "oracao": "Deus de Israel, obrigado porque o teu cuidado chega por leis justas e por pessoas generosas. Quando eu me sentir estrangeiro, ensina-me a buscar refúgio sob as tuas asas. Quando eu tiver sobra, torna-me alguém que deixa espigas caírem. Amém.",
+   "frase": "Buscar refúgio sob as asas do Deus de Israel. (Rt 2:12)"
+  },
+  {
+   "titulo": "Uma capa estendida na eira",
+   "passagem": [
+    "RUT",
+    3,
+    1,
+    18
+   ],
+   "chave": [
+    "RUT",
+    3,
+    11
+   ],
+   "apoio": [],
+   "abertura": "Noemi, que antes se dizia amarga, agora faz planos para o futuro de Rute. A cena que vem a seguir é ousada e delicada ao mesmo tempo. Leia com atenção o que cada pessoa escolhe fazer e como Boaz responde.",
+   "contexto": "Rute é viúva e estrangeira, e vive com a sogra, também viúva. Em Israel, um parente próximo, chamado resgatador, tinha o dever de proteger a família e a herança quando alguém caía na pobreza (Lv 25:25). A lei também previa que o nome de um homem falecido não fosse apagado (Dt 25:5-6). Noemi conhece esse costume e vê em Boaz, parente da família, uma possibilidade de lar seguro (v. 1-2). A eira era o lugar onde se joeirava a cevada, e à noite ali se dormia perto do monte de grãos. Muitos estudiosos leem o gesto de descobrir os pés como um pedido simbólico e muito arriscado, não como algo vulgar.",
+   "ensinamento": [
+    "Noemi muda de tom. Antes ela falava de vazio e amargura; agora pergunta: \"não deverei eu buscar-lhe um lar seguro, para que tudo lhe vá bem?\" (v. 1). Ela não esconde a dor, mas volta a cuidar de alguém. Rute responde com confiança: \"Tudo o que você me disser, eu farei\" (v. 5). A lealdade entre as duas já não é só companhia na estrada. Agora vira planejamento e coragem.",
+    "Na eira, Rute pede: \"Estenda a aba da sua capa sobre a sua serva, pois o senhor é um resgatador\" (v. 9). Ela não pede um favor, apela a uma responsabilidade. Boaz não se aproveita da situação. Ele a abençoa, a chama de filha e diz: \"não tenha medo\" (v. 11). Ele diz que todos na cidade do seu povo sabem que ela é \"uma mulher virtuosa\" (v. 11). Também admite que há um resgatador mais próximo, a quem cabe a primeira decisão (v. 12). Promete agir conforme o dever, \"tão certo como o SENHOR vive\" (v. 13). E protege a reputação dela, pedindo que não se saiba que ela esteve ali (v. 14).",
+    "A cena termina com cevada e espera. Boaz enche o manto de Rute com seis medidas, para que ela não volte \"de mãos vazias\" à sogra (v. 17). Noemi aconselha: \"Espere, minha filha, até saber o que acontecerá\" (v. 18). A bondade aqui tem dois tempos: a iniciativa corajosa e a paciência depois dela. Rute age, Boaz responde com respeito, e agora há um assunto a ser resolvido. Noemi diz que Boaz não descansará até resolvê-lo, e cabe a Rute esperar com confiança."
+   ],
+   "palavra_chave": {
+    "termo": "Aba, asas (hebraico kanaf)",
+    "texto": "A palavra hebraica kanaf pode significar asa ou borda de uma roupa. Em Rute 2:12, Boaz diz que Rute veio buscar refúgio sob as asas do Deus de Israel. Aqui, no v. 9, a mesma palavra aparece na ‘aba da capa’. O pedido de Rute ecoa aquela bênção: ela pede que Boaz seja o meio pelo qual o refúgio prometido se torne concreto."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      25,
+      25,
+      25
+     ],
+     "texto": "Se um irmão empobrece e vende parte das suas posses, o parente mais próximo vem resgatar. É o dever de resgatador que Rute invoca e que Boaz reconhece."
+    },
+    {
+     "ref": [
+      "DEU",
+      25,
+      5,
+      6
+     ],
+     "texto": "A lei fala de proteger a viúva e de não deixar o nome do falecido ser apagado de Israel. Isso ajuda a entender por que a eira não era só um assunto pessoal, mas de família e herança."
+    },
+    {
+     "ref": [
+      "EZK",
+      16,
+      8,
+      8
+     ],
+     "texto": "Deus diz: \"eu estendi a minha capa sobre você e cobri a sua nudez\". O contexto é outro: aqui é Deus falando a Jerusalém, num quadro de casamento e aliança. Ainda assim, a imagem da capa estendida pode ser lida como um eco possível do gesto que Rute pede, sem ser equivalente a ele."
+    },
+    {
+     "ref": [
+      "PRO",
+      31,
+      10,
+      12
+     ],
+     "texto": "\"Quem pode encontrar uma mulher virtuosa?\" Provérbios e Boaz usam uma expressão parecida em português, e ambos falam de uma mulher de valor. Em Rute, essa fama vem da cidade inteira (v. 11), e recai sobre uma estrangeira e viúva."
+    },
+    {
+     "ref": [
+      "PSA",
+      37,
+      5,
+      7
+     ],
+     "texto": "\"Entregue o seu caminho ao SENHOR\" e \"espere pacientemente por ele\". Depois de agir, Rute ouve de Noemi que espere, e o salmo descreve uma postura semelhante de confiança."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como entender o gesto de descobrir os pés e se deitar junto a Boaz. Muitos o veem como um pedido de proteção em linguagem simbólica, e o texto destaca o respeito de Boaz e o cuidado com a reputação de Rute. Outros enfatizam a ousadia da cena e as ambiguidades do texto hebraico."
+   },
+   "pergunta": "Em que situação a sua bondade precisa deixar de esperar e se tornar uma iniciativa corajosa?",
+   "pergunta_grupo": "Como Boaz usa seu poder com respeito? Que atitudes dele podemos imitar em nossa comunidade?",
+   "pratica": "Pense em uma pessoa vulnerável ao seu redor. Escolha hoje um gesto concreto de cuidado, como uma ligação, uma visita ou uma ajuda prática, e faça-o com discrição.",
+   "oracao": "Senhor, ensina-me a unir bondade e coragem. Dá-me iniciativa quando for hora de agir e paciência quando for hora de esperar. Que eu use o que tenho para proteger quem está vulnerável, com respeito e verdade. Amém.",
+   "frase": "Estenda a aba da sua capa sobre a sua serva, pois o senhor é um resgatador. (Rt 3:9)"
+  },
+  {
+   "titulo": "Bendito o Senhor que não deixou sem resgatador",
+   "passagem": [
+    "RUT",
+    4,
+    1,
+    17
+   ],
+   "chave": [
+    "RUT",
+    4,
+    14
+   ],
+   "apoio": [
+    [
+     "MAT",
+     1,
+     1,
+     6
+    ]
+   ],
+   "abertura": "Depois de fome, viuvez e volta de mãos vazias, o livro de Rute termina em um lugar bem comum: a porta da cidade. É ali que a história se decide, entre homens sentados, uma sandália e algumas testemunhas. Repare em quem recua e em quem assume o custo.",
+   "contexto": "A porta da cidade era o lugar onde os líderes tratavam de negócios e resolviam questões legais. Boaz reúne dez homens como testemunhas (v. 2) e fala com o parente mais próximo, o resgatador. Pela tradição de Israel, um parente podia resgatar a terra de uma família em apuros (Lv 25:47-49 trata de um caso parecido, mas não idêntico: o da pessoa que se vendeu por pobreza). Aqui, o campo de Elimeleque está à venda por Noemi. O texto também liga o resgate da terra ao casamento com Rute, para manter o nome do falecido sobre a sua herança (v. 5). A sandália, entregue de um homem ao outro, era o modo de formalizar a transação (v. 7).",
+   "ensinamento": [
+    "O parente mais próximo começa dizendo: \"Eu o resgatarei\" (v. 4). Quando fica claro que o resgate inclui Rute, ele muda de ideia: \"Não posso resgatá-lo para mim, para não prejudicar a minha própria herança\" (v. 6). O texto não o condena: ele apenas faz as contas e protege o que é seu. O texto sequer registra o nome dele. O contraste fica por conta de Boaz, que aceita o custo, compra o campo e assume Rute como esposa, para que o nome do falecido não seja cortado do meio dos seus irmãos (v. 10).",
+    "Depois vem a restauração de Noemi. No começo do livro ela voltou vazia e amarga. Agora as mulheres dizem: \"Bendito seja o SENHOR, que hoje não a deixou sem um resgatador\" (v. 14). Ao que parece, o menino é quem será um restaurador da vida e sustento na velhice (v. 15), embora o texto também possa levar o olhar a Boaz. As mulheres dizem ainda que Rute, que a ama, é melhor do que sete filhos. Noemi pega o menino no colo, e as vizinhas declaram: \"Nasceu um filho a Noemi\" (v. 17). Quem tinha perdido o futuro o recebe de volta, e pelas mãos de uma estrangeira fiel.",
+    "O livro termina apontando para a frente: Obede é \"o pai de Jessé, o pai de Davi\" (v. 17). Mateus retoma esse fio e escreve: \"Boaz gerou a Obede, de Rute\" (Mt 1:5). Rute, uma moabita, aparece na genealogia de Jesus, ao lado de Tamar e Raabe, também mulheres de fora ou de histórias difíceis. Uma vida que parecia pequena e discreta entra em uma história muito maior. Cristãos de diferentes tradições leem nessa linhagem o cuidado de Deus que age por meio de gente comum."
+   ],
+   "palavra_chave": {
+    "termo": "Resgatador (hebraico go'el)",
+    "texto": "A palavra traduzida por \"resgatador\" (v. 14) nomeia o parente próximo que assume a responsabilidade de proteger a família: comprar de volta a terra, ajudar quem empobreceu e manter vivo o nome do falecido. É um papel de cuidado que custa algo a quem o exerce."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      25,
+      47,
+      49
+     ],
+     "texto": "A lei prevê que um irmão, um tio ou um parente próximo resgate quem se vendeu por pobreza. O caso é parecido com o de Boaz, não idêntico: ali se trata de uma pessoa, aqui de terra e de uma viúva. O princípio é o mesmo: o resgatador assume um custo para trazer a família de volta."
+    },
+    {
+     "ref": [
+      "JER",
+      32,
+      6,
+      9
+     ],
+     "texto": "Jeremias compra o campo do primo porque o direito de resgate é dele (v. 7-8). Mostra a mesma lógica de Rute: o parente mais próximo tem o direito e o dever de comprar a terra da família, e paga o preço (v. 9)."
+    },
+    {
+     "ref": [
+      "GEN",
+      38,
+      27,
+      30
+     ],
+     "texto": "A bênção da porta pede que a casa de Boaz seja como a de Perez (Rt 4:12). Gênesis conta o nascimento de Perez, de Tamar, e liga a história de Rute a uma linhagem que já tinha histórias difíceis."
+    },
+    {
+     "ref": [
+      "PSA",
+      113,
+      7,
+      9
+     ],
+     "texto": "\"Ele levanta o pobre do pó\" e dá à mulher estéril um lar com filhos. O salmo descreve em poucas linhas o que acontece com Noemi."
+    },
+    {
+     "ref": [
+      "GAL",
+      4,
+      4,
+      5
+     ],
+     "texto": "Paulo diz que Deus enviou o Filho \"para resgatar os que estavam debaixo da lei\". O vocabulário do resgate, vivido na porta de Belém, ganha aqui um alcance muito maior."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Na primeira parte da genealogia de Mateus (Mt 1:1-6), aparecem Tamar, Raabe, Rute e a mulher de Urias. Muitos estudiosos notam que várias delas têm ligação com outros povos ou histórias delicadas, e veem nisso um destaque ao alcance da história de Jesus. Essa é uma leitura, não uma explicação dada pelo texto."
+   },
+   "pergunta": "Em que situação você tende a fazer as contas do que perde, em vez de perguntar o que poderia assumir para cuidar de alguém?",
+   "pergunta_grupo": "Quem hoje faz o papel de Boaz em nossa comunidade, assumindo o custo de cuidar de quem está sem apoio? Como podemos ajudá-lo?",
+   "pratica": "Pense em uma pessoa próxima que está sozinha ou passando por dificuldade. Escolha um gesto concreto e simples ainda esta semana: uma visita, uma ligação, uma ajuda prática.",
+   "oracao": "Senhor, obrigado por não deixares ninguém sem resgatador. Livra-me de proteger só o que é meu. Dá-me coragem para assumir o custo de cuidar, como Boaz. Lembra-me de que a minha vida pequena cabe na tua história grande. Amém.",
+   "frase": "Bendito seja o SENHOR, que hoje não a deixou sem um resgatador. (Rt 4:14)"
+  }
+ ],
+ "cover": "campo",
+ "deuterocanonico": false
+}

@@ -47,16 +47,16 @@
       </div>
       <div id="draw-error" role="status"></div>
     </article>
+    {# Cinco ações à vista (ouvir, copiar, WhatsApp, compartilhar, guardar) e o resto
+       atrás de "Mais". Sem JavaScript, a segunda fileira aparece aberta. #}
     <nav class="vact" aria-label="Ações do versículo">
       <p class="vact-label">Fazer mais com este versículo</p>
       <div class="verse-grid">
         <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
         <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
         <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
-        <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
+        {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id, _anchor='publicar') }}">{{ icon('users',20) }}<span>Na comunidade</span></a>{% endif %}
         <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
-        <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
-        <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Navegar até o versículo</span></a>
         {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -65,6 +65,16 @@
             {{ icon('heart',20) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span>
           </button>
         </form>
+        {% else %}
+        <a class="vt" href="{{ url_for('accounts.login') }}" title="Entre para guardar favoritos, memorizar e marcar páginas" aria-label="Guardar: entre na sua conta para favoritar">{{ icon('heart',20) }}<span>Guardar</span></a>
+        {% endif %}
+        <button type="button" class="vt vact-toggle" aria-expanded="false" aria-controls="vact-more" data-vact-toggle hidden>{{ icon('plus',20) }}<span>Mais</span></button>
+      </div>
+      <div class="verse-grid vact-more" id="vact-more">
+        <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
+        <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
+        <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Ler no capítulo</span></a>
+        {% if draw_token %}
         {# A fita e o favorito guardam informações distintas. O marcador abre o
            índice da Bíblia e o favorito preserva a data do sorteio na biblioteca. #}
         <button type="button" class="vt" data-memo-current>{{ icon('layers',20) }}<span>Memorizar</span></button>
@@ -78,8 +88,6 @@
           </form>
           <a class="vt" href="{{ bookmark_index_url }}" title="Ver a página marcada no índice da Bíblia"{% if not bookmarked %} hidden{% endif %}>{{ icon('bookmark',20) }}<span>Ver no índice</span></a>
         </div>
-        {% else %}
-        <a class="vt" href="{{ url_for('accounts.login') }}" title="Entre para guardar favoritos, memorizar e marcar páginas">{{ icon('heart',20) }}<span>Entrar para guardar</span></a>
         {% endif %}
       </div>
     </nav>
@@ -105,11 +113,6 @@
       <span><strong>Trilhas de estudo</strong><small>Paz, perdão, coragem: um passo por dia.</small></span>
       <span class="explore-indicator" aria-hidden="true">›</span>
     </a>
-    <a class="explore-link" href="{{ url_for('bible_search.index') }}">
-      <span class="explore-art art-search" aria-hidden="true"><i></i></span>
-      <span><strong>Buscar na Bíblia</strong><small>Encontre passagens por palavra ou referência.</small></span>
-      <span class="explore-indicator" aria-hidden="true">›</span>
-    </a>
     <a class="explore-link" href="{{ url_for('bible.index') }}">
       <span class="explore-art art-bible" aria-hidden="true"><i></i></span>
       <span><strong>Ler a Bíblia</strong><small>Abra o livro e vire as páginas, capítulo a capítulo.</small></span>
@@ -117,7 +120,13 @@
     </a>
     <a class="explore-link" href="/estudo">
       <span class="explore-art art-study" aria-hidden="true"><i></i></span>
-      <span><strong>Estudo guiado</strong><small>Converse com a IA sobre o contexto de cada passagem.</small></span>
+      <span><strong>Estudo com IA</strong><small>Converse com a IA sobre o contexto de cada passagem.</small></span>
+      <span class="explore-indicator" aria-hidden="true">›</span>
+    </a>
+    {# A busca saiu daqui: ela está no topo e no menu. Entrou o produto da loja. #}
+    <a class="explore-link" href="{{ url_for('shop.home') }}">
+      <span class="explore-art art-nfc" aria-hidden="true">{{ icon('nfc',22) }}</span>
+      <span><strong>Bíblia NFC</strong><small>Um chaveiro que abre o versículo do dia ao encostar o celular.</small></span>
       <span class="explore-indicator" aria-hidden="true">›</span>
     </a>
   </aside>

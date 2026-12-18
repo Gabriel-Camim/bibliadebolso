@@ -1,0 +1,955 @@
+{
+ "slug": "parabolas-de-jesus-o-reino",
+ "title": "A semente de mostarda e outras histórias do Reino",
+ "family": "parabolas",
+ "description": "Doze parábolas sobre o Reino de Deus: sementes, fermento, vinho novo, uma figueira, uma torre, dois filhos, dinheiro, uma viúva insistente, um banquete e uma vinha.",
+ "need": "Você quer entender as histórias que Jesus contava e o que elas pedem da vida de hoje.",
+ "introducao": "Jesus raramente definia o Reino de Deus; preferia contar histórias. Falava de sementes, fermento, vinho, figueiras, patrões, filhos, banquetes e dívidas, coisas que qualquer pessoa da Galileia conhecia. As parábolas parecem simples, mas quase sempre têm uma virada que surpreende e obriga quem ouve a se posicionar. Esta trilha lê doze delas devagar, em grupos: o Reino que cresce escondido, a novidade que não cabe no velho, o custo e a urgência do convite, o dinheiro que revela o coração, a oração que insiste e o convite que pode ser recusado. Em cada uma, a pergunta é a mesma: em que personagem eu me encontro?",
+ "levar": [
+  "Ler as parábolas atento à virada que surpreende quem ouve, e não só como ilustrações morais.",
+  "Perceber que o Reino de Deus cresce de modo escondido, paciente e generoso, e pede resposta.",
+  "Deixar que as parábolas façam perguntas sobre dinheiro, graça e convite na própria vida."
+ ],
+ "category": "jesus",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a2f",
+  "#4b6b47",
+  "#eee3bd"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você ouviu doze histórias que Jesus contou à beira do lago, à mesa e na estrada. Nenhuma delas fecha todas as perguntas; elas convidam. Que o Reino continue crescendo em você como fermento na massa, mesmo quando você não vê.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "O semeador e os quatro terrenos",
+   "passagem": [
+    "MAT",
+    13,
+    1,
+    23
+   ],
+   "apoio": [],
+   "abertura": "Jesus senta à beira do lago e conta uma história de agricultor. Parece simples, mas ele a explica aos discípulos como um caminho para entender o Reino. Ao lê-la, repare primeiro em quem semeia, e só depois nos terrenos.",
+   "contexto": "Jesus sai de casa e se senta à beira-mar. A multidão é tão grande que ele entra num barco, e todos ficam em pé na praia (v. 1-2). Ele fala \"muitas coisas por parábolas\" (v. 3): histórias do dia a dia que levam o ouvinte a pensar. Depois, os discípulos perguntam por que ele fala assim (v. 10). Jesus cita Isaías sobre um povo de coração insensível (v. 14-15) e se volta para os discípulos: \"bem-aventurados são os olhos de vocês, porque veem\" (v. 16). Em seguida, ele explica a parábola (v. 18-23), e o texto o apresenta falando com os discípulos.",
+   "ensinamento": [
+    "Comece pelo semeador: \"o semeador saiu a semear\" (v. 3). A semente cai à beira do caminho, em solo rochoso, entre espinhos e também em boa terra (v. 4-8). A história abre com uma generosidade que não calcula. Muitos leitores veem aí o modo como Deus fala: a palavra é lançada em toda parte, sem que o texto fale de seleção prévia.",
+    "Depois vêm os terrenos, e cada um tem um obstáculo diferente. À beira do caminho, alguém ouve a palavra e \"não a entende\", e então \"o maligno vem e arrebata o que foi semeado\" (v. 19). Nos lugares rochosos, a palavra é recebida \"com alegria\", mas a pessoa \"não tem raiz em si mesmo\" e tropeça quando surge \"tribulação ou perseguição por causa da palavra\" (v. 20-21). Entre os espinhos, \"as preocupações desta era e o engano das riquezas\" sufocam a palavra (v. 22). Os obstáculos são, portanto: a falta de entendimento com a ação do maligno, a perseguição que revela a falta de raiz, e as preocupações com o engano das riquezas. Nesta explicação, Jesus descreve o que acontece com a palavra, sem acusar ninguém.",
+    "Na boa terra, quem ouve \"a entende, e certamente dá fruto\" (v. 23). Os números variam: cem, sessenta, trinta. O texto não exige o mesmo rendimento de todos. Como aplicação, e não como algo que a parábola afirme, podemos usá-la como espelho: em vez de perguntar ‘que terreno eu sou?’, perguntar ‘o que impede a palavra de criar raiz em mim hoje?’."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      55,
+      10,
+      11
+     ],
+     "texto": "Isaías compara a palavra de Deus à chuva que faz a terra brotar e dar semente ao semeador. Assim como na parábola, a palavra tem poder de gerar fruto."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "\"Os que semeiam em lágrimas colherão com alegria.\" O salmo lembra que semear pode custar caro, mas termina em colheita."
+    },
+    {
+     "ref": [
+      "JER",
+      4,
+      3,
+      3
+     ],
+     "texto": "Jeremias diz: \"não semeiem entre espinhos\". A imagem dos espinhos que ameaçam a semente já aparecia nos profetas."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      22,
+      22
+     ],
+     "texto": "Tiago pede que sejamos \"praticantes da palavra, e não apenas ouvintes\". Isso conversa com a boa terra, que ouve a palavra e dá fruto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "No v. 18, o próprio Jesus diz: \"Ouçam, então, a parábola do semeador\". Ou seja, o nome tradicional da história aparece no texto, ainda que a explicação que vem depois dê muito espaço aos quatro terrenos."
+   },
+   "pergunta": "Entre a falta de entendimento, a pressão por causa da fé e as preocupações, o que mais impede a palavra de criar raiz em você hoje?",
+   "pergunta_grupo": "Que gestos práticos ajudam uma comunidade a cuidar de quem acabou de ouvir a palavra com alegria?",
+   "pratica": "Escolha um versículo de hoje e leia-o devagar, sem pressa. Escreva em uma linha qual preocupação mais disputa o seu espaço e entregue-a a Deus em oração.",
+   "oracao": "Deus, obrigado por lançar a tua palavra com tanta generosidade. Ajuda-me a entendê-la e a guardá-la quando vier a pressão ou a preocupação. Faz de mim terra boa, que ouve, entende e dá fruto. Amém.",
+   "frase": "Este é o que ouve a palavra e a entende, e certamente dá fruto. (Mt 13:23)",
+   "chave": [
+    "MAT",
+    13,
+    23
+   ]
+  },
+  {
+   "titulo": "Trigo e joio juntos",
+   "passagem": [
+    "MAT",
+    13,
+    24,
+    30
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     36,
+     43
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece a vontade de limpar o campo de uma vez. Ver o que está errado e querer arrancar logo. Jesus conta uma história em que o dono do campo diz: ‘esperem’. Vale perguntar por quê.",
+   "contexto": "Jesus conta esta parábola a multidões, e depois a explica só aos discípulos, em casa (v. 36). Ela fala de um homem que semeou boa semente, de um inimigo que semeou joio no meio do trigo e de servos que querem arrancá-lo. Muitos estudiosos entendem que o joio da história é uma planta parecida com o trigo enquanto está verde, o que explica por que só \"apareceu\" quando a planta produziu grãos (v. 26). Arrancar cedo demais seria fácil de errar. É uma das parábolas do Reino em Mateus 13, que mostram um Reino que cresce de forma discreta e convive com o que o contradiz.",
+   "ensinamento": [
+    "A história começa com um fato incômodo: o dono semeou boa semente, mas \"enquanto os homens dormiam, seu inimigo veio e semeou joio no meio do trigo\" (v. 25). Os servos ficam perplexos e perguntam de onde veio o joio. A resposta é curta: \"Um inimigo fez isso\" (v. 28). O mal no campo não é culpa de um semeador descuidado, e a parábola não promete um campo limpo antes do tempo.",
+    "Os servos têm uma boa intenção e uma proposta direta: \"O senhor quer que vamos e o arranquemos?\" (v. 28). O dono responde: \"Não, para que não aconteça que, ao arrancar o joio, vocês arranquem também o trigo com ele\" (v. 29). A razão da espera é proteger o trigo. As raízes se misturam, e a nossa pressa de separar pode ferir justamente quem queremos preservar. A ordem é: \"Deixem ambos crescerem juntos até a colheita\" (v. 30). A separação existe, mas fica para o tempo da colheita e para quem tem autoridade para fazê-la.",
+    "Na explicação, Jesus diz que o campo é o mundo, a boa semente são os filhos do Reino e os ceifeiros são os anjos (v. 38-39). Ele fala de um julgamento no fim desta era e de uma esperança: \"Então os justos brilharão como o sol no Reino de seu Pai\" (v. 43). Cristãos de diferentes tradições entendem de modos distintos os detalhes do fim dos tempos, mas todos podem ouvir o convite central: viver com paciência, confiando que o Senhor da colheita sabe separar melhor do que nós. Isso não torna o mal pequeno. Tira de nossas mãos a tarefa de decidir quem é trigo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      7,
+      1,
+      2
+     ],
+     "texto": "Jesus diz: \"Não julguem, para que vocês não sejam julgados.\" Combina com a ordem de não arrancar o joio: a pressa de julgar pode atingir quem não devíamos."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo orienta a não vingar a si mesmos, deixando espaço para a ira de Deus. É a mesma confiança de entregar a separação a quem tem autoridade para isso."
+    },
+    {
+     "ref": [
+      "2PE",
+      3,
+      9,
+      9
+     ],
+     "texto": "Pedro diz que o Senhor é paciente e não quer que ninguém pereça, mas que todos cheguem ao arrependimento. Ajuda a entender o motivo da espera até a colheita."
+    },
+    {
+     "ref": [
+      "DAN",
+      12,
+      3,
+      3
+     ],
+     "texto": "Daniel fala dos que são sábios brilhando como o resplendor do firmamento. A imagem lembra o brilho dos justos no Reino do Pai (Mt 13:43)."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos identificam o joio da parábola com uma planta chamada joio-bastardo, parecida com o trigo enquanto cresce. Há discussão sobre a espécie exata, mas a ideia de uma semelhança enganosa é a leitura mais comum."
+   },
+   "pergunta": "Onde você tem pressa de separar bons e maus, e quem poderia ser ferido se você arrancasse agora?",
+   "pergunta_grupo": "Como uma comunidade pode cuidar do que é errado sem arrancar o trigo junto com o joio?",
+   "pratica": "Pense em uma pessoa que você já rotulou como \"joio\". Hoje, ore por ela pelo nome e pratique uma atitude de paciência e respeito com ela.",
+   "oracao": "Senhor da colheita, tu conheces o campo melhor do que eu. Livra-me da pressa de julgar e da vontade de arrancar o que não entendo. Ensina-me a esperar com paciência, cuidando do trigo e confiando em ti. Amém.",
+   "frase": "Deixem ambos crescerem juntos até a colheita. (Mt 13:30)",
+   "chave": [
+    "MAT",
+    13,
+    30
+   ]
+  },
+  {
+   "titulo": "Mostarda e fermento",
+   "passagem": [
+    "MAT",
+    13,
+    31,
+    35
+   ],
+   "chave": [
+    "MAT",
+    13,
+    33
+   ],
+   "apoio": [
+    [
+     "MRK",
+     4,
+     26,
+     29
+    ]
+   ],
+   "abertura": "Às vezes o que mais importa começa quase invisível. Jesus escolheu duas imagens bem comuns, uma semente e um punhado de fermento, para falar do Reino. Leia devagar e repare no tamanho do começo e no tamanho do fim.",
+   "contexto": "Estamos no capítulo das parábolas de Mateus. Jesus fala às multidões e usa cenas do dia a dia: horta, campo, cozinha. O texto chama o grão de mostarda de \"a menor de todas as sementes\" (v. 32). A segunda parábola muda de cenário: sai o campo, entra a casa, e o personagem passa a ser uma mulher fazendo pão. Três medidas de farinha são uma quantidade grande, e o fermento precisa agir em toda ela. Marcos, em outro momento, guarda uma terceira imagem do mesmo tipo: a semente que cresce enquanto o agricultor dorme (Mc 4:26-29).",
+   "ensinamento": [
+    "Na primeira parábola, o contraste é o ponto. Um homem semeia a menor das sementes, e ela vira \"uma árvore, de modo que as aves do céu vêm e se aninham em seus ramos\" (v. 32). O Reino não começa com estrondo. Começa pequeno, talvez pequeno demais para chamar atenção. Mas o fim é abrigo: há lugar para outros. Uma leitura possível, que o texto não afirma de forma explícita, é ver nas aves a abertura do Reino a muita gente. Ela combina com a imagem de uma árvore que acolhe.",
+    "Na segunda, a mulher \"pegou e escondeu\" o fermento \"em três medidas de farinha, até que tudo ficasse levedado\" (v. 33). Aqui o Reino age por dentro e em silêncio. Ninguém vê o fermento trabalhar, mas a massa inteira muda. Ele não precisa de pressa nem de holofote; precisa de tempo e de estar misturado à massa. Em Marcos, a semente brota e cresce \"sem que ele saiba como\" (Mc 4:27). Quem semeia faz a sua parte, e o crescimento tem um ritmo que não depende só dele.",
+    "Isso consola e também desafia. Consola quem faz um trabalho pequeno, como orar por alguém, ensinar uma criança, perdoar em silêncio, e não vê resultado. Desafia quem quer tudo rápido e visível. Os versículos 34 e 35 lembram que Jesus falava por parábolas, e o evangelista as liga a algo dito pelo profeta sobre \"coisas ocultas\". O Reino pede olhos atentos para o que está escondido, e paciência para o que está crescendo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EZK",
+      17,
+      22,
+      24
+     ],
+     "texto": "Ezequiel fala de um broto tenro que Deus tira do cedro e planta num monte alto. Ele se torna um excelente cedro, e pássaros de toda espécie habitam à sombra de seus galhos. A imagem de uma árvore que abriga ecoa na parábola da mostarda."
+    },
+    {
+     "ref": [
+      "DAN",
+      4,
+      10,
+      12
+     ],
+     "texto": "Daniel descreve uma árvore enorme em cujos ramos as aves do céu habitam. É outra cena em que a árvore grande dá abrigo e alimento, o que ajuda a entender a linguagem de Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      2,
+      2
+     ],
+     "texto": "O salmista diz: \"Abrirei a minha boca em uma parábola.\" Mateus parece citar esse salmo no v. 35 ao explicar por que Jesus falava por parábolas."
+    },
+    {
+     "ref": [
+      "MRK",
+      4,
+      26,
+      29
+     ],
+     "texto": "Marcos fala de uma semente que brota e cresce sem que o homem saiba como, até a colheita. Junto com a mostarda e o fermento, as três imagens mostram um crescimento que não depende só de quem planta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o sentido do fermento aqui. Em outros textos bíblicos ele pode simbolizar influência negativa, mas nesta parábola o contexto parece positivo, pois ele faz a massa inteira crescer. Por isso muitos leitores veem a imagem como a força silenciosa do Reino, ainda que o uso do fermento em outros textos torne a leitura debatida."
+   },
+   "pergunta": "Que trabalho seu precisa de paciência em vez de pressa, e o que muda se você confiar no ritmo da semente?",
+   "pergunta_grupo": "Onde vocês já viram algo pequeno crescer e abrigar muita gente, na vida ou na comunidade?",
+   "pratica": "Escolha hoje um gesto pequeno e escondido de bem, sem contar a ninguém: uma oração por alguém, um recado gentil, um favor. Semeie e deixe o resto com Deus.",
+   "oracao": "Deus, ensina-me a valorizar o que é pequeno. Quando eu não vir resultado, lembra-me da semente e do fermento. Tira de mim a pressa e a necessidade de aplauso. Que eu semeie com fidelidade e confie no teu tempo. Amém.",
+   "frase": "O Reino começa pequeno, age escondido e acolhe muitos. (Mt 13:32)"
+  },
+  {
+   "titulo": "Vinho novo, odres novos",
+   "passagem": [
+    "MRK",
+    2,
+    18,
+    22
+   ],
+   "chave": [
+    "MRK",
+    2,
+    22
+   ],
+   "apoio": [],
+   "abertura": "Jejuar é uma prática antiga e respeitada. Por isso a pergunta que fazem a Jesus parece justa: por que os seus discípulos não jejuam? A resposta dele não é uma regra. São três imagens do dia a dia: uma festa de casamento, um remendo e um vinho.",
+   "contexto": "No capítulo 2, Marcos reúne cenas em que Jesus é questionado: o perdão ao paralítico, a mesa com cobradores de impostos e, agora, o jejum. Os discípulos de João e os fariseus estavam jejuando (v. 18). O jejum era uma prática de devoção conhecida entre o povo. Quem pergunta quer entender por que o grupo de Jesus parece diferente. Jesus não despreza o jejum. Ele explica o momento em que estão vivendo. Em um casamento da época, a festa durava dias e os amigos do noivo celebravam com ele. A pergunta, então, não é só sobre comida, mas sobre quem está presente.",
+   "ensinamento": [
+    "A primeira imagem é a do casamento: \"Podem os amigos do noivo jejuar enquanto o noivo está com eles?\" (v. 19). Jesus se coloca como o noivo, e a sua presença é motivo de festa. Isso não encerra o jejum. Ele mesmo diz que virão dias em que o noivo lhes será tirado, e então eles jejuarão (v. 20). Cristãos de diferentes tradições entendem esse versículo de modos próprios, mas todos podem notar que o jejum continua a ter lugar, agora ligado a Jesus.",
+    "As duas imagens seguintes falam de forma e conteúdo. Ninguém costura um remendo de pano novo em uma roupa velha, pois o remendo encolhe e \"o rasgo fica ainda maior\" (v. 21). O pano novo não é ruim, e a roupa velha também não é lixo. O problema é juntar os dois sem cuidado. Aqui, o que Jesus traz não cabe como um enfeite sobre o que já existia.",
+    "Por fim: \"vinho novo deve ser colocado em odres novos\" (v. 22). Odres eram bolsas de couro. Os velhos já estavam esticados e endurecidos, e o vinho novo, ao fermentar, os arrebentava. A lição não manda jogar fora as práticas de fé, mas pede um coração e hábitos flexíveis o bastante para receber o que Deus faz. Às vezes o risco não é perder a tradição, e sim defender uma forma a ponto de perder o vinho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      62,
+      5,
+      5
+     ],
+     "texto": "O profeta compara a alegria de Deus com o seu povo à alegria do noivo com a noiva. Quando Jesus se apresenta como noivo, ele usa uma imagem que os ouvintes já conheciam das Escrituras."
+    },
+    {
+     "ref": [
+      "JHN",
+      3,
+      29,
+      29
+     ],
+     "texto": "João Batista chama Jesus de noivo e a si mesmo de amigo do noivo, que se alegra ao ouvir a sua voz. Ajuda a entender por que a presença de Jesus é tempo de festa."
+    },
+    {
+     "ref": [
+      "JHN",
+      2,
+      1,
+      11
+     ],
+     "texto": "Em um casamento em Caná, Jesus providencia vinho em abundância. A mesma imagem de festa e de vinho aparece cedo no ministério dele."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      16,
+      18
+     ],
+     "texto": "Jesus ensina como jejuar, sem ostentação, diante do Pai. Mostra que ele não rejeita o jejum, apenas o recoloca no seu lugar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Odres eram feitos de pele de animal, em geral de cabra. O couro novo ainda esticava com a fermentação do vinho novo, enquanto o velho já estava rígido e podia rachar. É por isso que a imagem fazia sentido imediato para quem ouvia Jesus."
+   },
+   "pergunta": "Que hábito ou forma antiga você defende mais por costume do que por fé, e pode estar impedindo o novo que Deus faz?",
+   "pergunta_grupo": "Como a nossa comunidade pode manter o que é precioso da tradição sem endurecer diante do que Deus está fazendo de novo?",
+   "pratica": "Escolha uma prática de fé que você faz no automático, como uma oração ou um jejum. Hoje, faça-a com atenção, perguntando a Deus o que ele quer dizer por meio dela.",
+   "oracao": "Senhor Jesus, tu és o noivo que traz alegria. Livra-me de endurecer diante do que fazes. Ensina-me a guardar o que é bom e a abrir espaço para o teu vinho novo. Amém.",
+   "frase": "Vinho novo deve ser colocado em odres novos. (Mc 2:22)"
+  },
+  {
+   "titulo": "Mais um ano para a figueira",
+   "passagem": [
+    "LUK",
+    13,
+    1,
+    9
+   ],
+   "chave": [
+    "LUK",
+    13,
+    8
+   ],
+   "apoio": [],
+   "abertura": "Quando a notícia ruim chega, queremos uma explicação. Quem errou? O que aquela pessoa fez? Jesus recusa esse caminho e, em seguida, conta uma história curta sobre uma árvore, um pedido e um tempo a mais.",
+   "contexto": "Alguns contam a Jesus sobre galileus cujo sangue Pilatos havia misturado com os sacrifícios deles (v. 1). Era uma violência política, ligada ao culto no templo. Jesus acrescenta outro caso, o de dezoito pessoas atingidas pela queda da torre de Siloé (v. 4). Uma ideia comum em muitos meios era que grandes desgraças atingiam quem era mais culpado. Jesus responde com um 'não' firme e volta o olhar para os ouvintes. Só depois vem a parábola da figueira na vinha. Árvores frutíferas em vinhas e campos são imagens frequentes na Bíblia para a vida de um povo diante de Deus.",
+   "ensinamento": [
+    "Jesus pergunta: \"Vocês pensam que esses galileus eram mais pecadores do que todos os outros galileus, por terem sofrido tais coisas?\" (v. 2). E responde: \"Eu lhes digo que não\". Sofrer não prova ser pior do que os outros. Isso desfaz a explicação fácil e protege quem sofre de um peso a mais. Mas Jesus não encerra o assunto. Ele repete duas vezes o chamado: \"a menos que se arrependam, todos vocês perecerão da mesma forma\" (v. 3 e 5). Arrepender-se é mudar de direção. A tragédia dos outros deixa de ser assunto de bastidores e vira um aviso de que a vida é frágil.",
+    "Na parábola, o dono procura fruto e não acha nenhum. Há três anos ele vem procurar, e diz: \"Corte-a!\" (v. 7). A reação é compreensível. Mas o viticultor intervém: \"Senhor, deixe-a por este ano ainda, até que eu cave ao redor dela e coloque adubo\" (v. 8). Ele não nega o problema, não diz que a árvore está bem. Pede tempo e se oferece para trabalhar: cavar, adubar, cuidar. Muitos leitores veem aqui a paciência de Deus e também a intercessão de alguém que se põe entre a árvore e o machado. Cristãos de diferentes tradições reconhecem nesse personagem, de modos variados, o próprio Cristo ou todos que cuidam dos outros diante de Deus.",
+    "A parábola termina sem final: \"Se der fruto, muito bem; mas se não, depois disso, o senhor poderá cortá-la\" (v. 9). Jesus deixa a resposta em aberto, e isso faz parte da mensagem. Urgência e paciência andam juntas. O prazo é real, por isso o hoje importa. Mas o prazo é dado por graça, por isso não precisa ser vivido com medo. Quem recebe mais um ano é chamado a viver esse ano, e não a se torturar pelos anos perdidos."
+   ],
+   "palavra_chave": {
+    "termo": "Arrepender-se (grego metanoéo)",
+    "texto": "O verbo usado nos v. 3 e 5 vem de uma palavra que une ideias de 'depois' e 'pensar', e passou a indicar mudança de mente e de rumo. Não se reduz a sentir remorso: é virar a vida na direção de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      5,
+      1,
+      2
+     ],
+     "texto": "Isaías canta a vinha que o dono cavou, limpou de pedras e plantou, esperando uvas boas. A imagem da vinha cuidada que deve dar fruto ajuda a entender o que o dono procura na figueira."
+    },
+    {
+     "ref": [
+      "2PE",
+      3,
+      9,
+      9
+     ],
+     "texto": "Pedro diz que o Senhor é paciente e não quer que ninguém pereça, mas que todos cheguem ao arrependimento. É o mesmo equilíbrio da parábola: tempo concedido para a mudança."
+    },
+    {
+     "ref": [
+      "EZK",
+      33,
+      11,
+      11
+     ],
+     "texto": "Deus diz que não tem prazer na morte do ímpio, mas que ele se converta e viva. Isso mostra que o 'mais um ano' nasce do desejo de Deus pela vida."
+    },
+    {
+     "ref": [
+      "JHN",
+      9,
+      1,
+      3
+     ],
+     "texto": "Diante de um homem cego de nascença, os discípulos perguntam quem pecou. Jesus recusa a ligação automática entre sofrimento e culpa, como faz em Lucas 13."
+    },
+    {
+     "ref": [
+      "JHN",
+      15,
+      1,
+      2
+     ],
+     "texto": "Jesus fala do Pai como agricultor que cuida da videira e do fruto. Cuidar, podar e esperar fruto é a linguagem da parábola da figueira."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem quem representa o viticultor. Muitos veem Jesus intercedendo, outros enxergam qualquer pessoa que cuida de alguém diante de Deus. Também se discute se a figueira representa Israel, cada ouvinte ou ambos. O texto não resolve, e talvez por isso funcione para tantos leitores."
+   },
+   "pergunta": "Onde na sua vida você precisa de mais um ano, e o que significaria usar esse tempo para mudar de direção?",
+   "pergunta_grupo": "Para quem podemos ser o agricultor que cava e aduba, sem fingir que não há problema e sem desistir da pessoa?",
+   "pratica": "Pense em alguém que parece 'sem fruto' à sua volta. Esta semana, faça um gesto concreto de cuidado: uma mensagem, uma visita, uma oração por essa pessoa.",
+   "oracao": "Deus paciente, obrigado pelos anos extras que me dás sem que eu mereça. Livra-me de explicar o sofrimento dos outros com ideias fáceis. Cava ao redor de mim, aduba o que está seco e ensina-me a mudar de rumo. Faz de mim alguém que cuida. Amém.",
+   "frase": "Senhor, deixe-a por este ano ainda, até que eu cave ao redor dela e coloque adubo. (Lc 13:8)"
+  },
+  {
+   "titulo": "Calcular o custo",
+   "passagem": [
+    "LUK",
+    14,
+    25,
+    33
+   ],
+   "chave": [
+    "LUK",
+    14,
+    28
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     44,
+     46
+    ]
+   ],
+   "abertura": "Quando grandes multidões o acompanham, Jesus se vira e fala do preço. Em vez de atrair mais gente, ele fala com clareza. Parece estranho, mas pode ser lido como um gesto de respeito: quem o segue deve saber o que está escolhendo.",
+   "contexto": "Lucas diz que \"grandes multidões o acompanhavam\" (v. 25). Seguir Jesus podia ser só ir junto com a maré. Por isso ele se vira e fala com clareza. A palavra \"despreza\" no v. 26 soa dura. Muitos estudiosos explicam que se trata de uma linguagem exagerada, usada para dizer que ninguém pode ocupar o primeiro lugar que pertence a Jesus. Não é uma ordem para odiar a família. Duas pequenas histórias, a torre e o rei, ilustram o ponto: antes de começar, vale pensar no custo.",
+   "ensinamento": [
+    "Jesus abre com duas exigências: pôr o vínculo com ele acima até dos laços mais próximos e carregar \"a sua própria cruz\" (v. 27). A cruz é imagem de entrega real, não de enfeite. Cristãos de diferentes tradições leem esses versículos de modos próprios, e cada uma destaca aspectos diferentes. Em comum, o texto mostra que o discipulado não é um acessório da vida.",
+    "Depois vêm as duas imagens. Quem constrói uma torre senta e calcula, para não ficar com um alicerce abandonado e a zombaria dos outros (v. 28-30). O rei com dez mil homens avalia se pode enfrentar vinte mil e, se não puder, pede condições de paz (v. 31-32). As imagens não pedem medo, pedem sinceridade. Jesus propõe olhar com honestidade para o que está em jogo antes de seguir adiante.",
+    "O v. 33 resume: \"qualquer de vocês que não renuncia a tudo o que tem, não pode ser meu discípulo\". Em Mateus, o homem que achou o tesouro vende tudo \"em sua alegria\" (Mt 13:44). O comerciante também vende tudo pela pérola (Mt 13:46). Os dois mostram o outro lado da moeda: o custo é alto, mas quem enxerga o valor do Reino pode vê-lo como troca, não só como perda. Renunciar pesa menos quando se descobre pelo que se renuncia."
+   ],
+   "palavra_chave": {
+    "termo": "Renunciar (grego apotássomai)",
+    "texto": "O verbo do v. 33, traduzido por \"renuncia\", é usado com o sentido de abrir mão, deixar de lado. Uma leitura possível, que é interpretação e não definição da palavra, é que Jesus fala de soltar o que disputa o primeiro lugar do coração."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      16,
+      24,
+      24
+     ],
+     "texto": "Jesus diz que quem deseja segui-lo deve negar a si mesmo, tomar a sua cruz e segui-lo. Repete o convite de Lucas em outro tom."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      7,
+      8
+     ],
+     "texto": "Paulo considera perda o que antes lhe parecia lucro, diante da excelência de conhecer Cristo. É o desprendimento da pérola, vivido por uma pessoa real."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      28,
+      30
+     ],
+     "texto": "Pedro lembra que os discípulos deixaram tudo para seguir Jesus, e Jesus responde falando de ganho com perseguições e, na era vindoura, de vida eterna. O custo não é o fim da história."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos leem \"despreza\" no v. 26 como um semitismo, uma forma de comparar em que ‘amar menos’ se diz ‘odiar’. Nessa leitura, o sentido é de prioridade, não de ódio. Há quem discuta o alcance exato da expressão."
+   },
+   "pergunta": "O que seguir Jesus está custando a você hoje, e o que você descobriu que vale esse custo?",
+   "pergunta_grupo": "Em que a imagem do tesouro muda a forma como entendemos a renúncia que Jesus pede?",
+   "pratica": "Escreva em um papel uma coisa que ocupa o primeiro lugar do seu coração. Ofereça-a a Deus em oração e dê hoje um passo concreto.",
+   "oracao": "Senhor Jesus, tu não escondes o preço do teu caminho. Dá-me olhos para ver o valor do teu Reino e coragem para soltar o que me prende. Que a minha entrega nasça da alegria, não do medo. Amém.",
+   "frase": "Vendeu tudo o que tinha e a comprou. (Mt 13:46)"
+  },
+  {
+   "titulo": "Os dois filhos",
+   "passagem": [
+    "MAT",
+    21,
+    28,
+    32
+   ],
+   "apoio": [],
+   "abertura": "Jesus faz uma pergunta simples e deixa os ouvintes responderem sozinhos. Dois filhos recebem o mesmo pedido do pai. O que cada um diz não é o que cada um faz. Leia e repare onde você se encontra.",
+   "contexto": "Pelo contexto do evangelho, Jesus está em Jerusalém, no templo, e os principais sacerdotes e os anciãos questionam a sua autoridade. Ele responde com uma pergunta sobre João Batista e depois conta esta parábola. A vinha era uma imagem conhecida na Bíblia para o povo de Deus (Is 5:1-7). Cobradores de impostos eram malvistos por muitos, por trabalharem para o governo romano. Por isso a conclusão de Jesus soava dura para quem o ouvia: gente tida como distante de Deus estava entrando no Reino antes de alguns líderes religiosos.",
+   "ensinamento": [
+    "O pai faz o mesmo pedido aos dois: \"Filho, vá trabalhar hoje na minha vinha\" (v. 28). O primeiro responde \"Não quero\", mas depois \"mudou de ideia e foi\" (v. 29). Uma leitura possível é que a recusa dele foi dura, talvez até ofensiva, mas o texto não detalha o tom. O que o texto mostra é o desfecho: ele mudou de ideia e foi. Podemos entender que a primeira resposta não precisa ser a última.",
+    "O segundo filho diz \"Eu vou, senhor\", mas não foi (v. 30). Essa resposta pode soar respeitosa, até devota, mas isso é leitura nossa. O texto só diz que a palavra ficou sem ação. Jesus pergunta: \"Qual dos dois fez a vontade do pai?\" (v. 31). Os ouvintes respondem: o primeiro. A pergunta é simples, e por isso pega todos de surpresa quando Jesus aplica a história a eles.",
+    "A aplicação vem logo depois. Os cobradores de impostos e as prostitutas creram na mensagem de João, e os líderes, mesmo vendo isso, \"não se arrependeram a ponto de crer nele\" (v. 32). O texto contrasta quem se arrependeu e creu com quem não o fez. Podemos entender que o caminho de volta também está aberto a quem hoje só diz as palavras certas: começa quando a palavra vira ação. Essa é uma aplicação, não algo dito no trecho. A lição não serve para apontar o dedo a outros, mas para olhar para si: onde minhas palavras a Deus e minhas ações estão distantes?"
+   ],
+   "palavra_chave": {
+    "termo": "Mudar de ideia (grego metamélomai)",
+    "texto": "A expressão \"mudou de ideia\" (v. 29) traduz um verbo grego que fala de lamentar e rever uma decisão. No v. 32, \"se arrependeram\" usa o mesmo verbo. Pode-se perceber aí uma ponte: o primeiro filho fez, em pequeno, o que Jesus esperava dos líderes. Essa é uma leitura possível, não uma afirmação explícita do texto."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      5,
+      1,
+      2
+     ],
+     "texto": "Isaías canta uma vinha plantada com cuidado por quem a amava. A imagem ajuda a ouvir a parábola: a vinha pertence a quem a cultivou, e o trabalho nela é resposta a ele."
+    },
+    {
+     "ref": [
+      "MAT",
+      7,
+      21,
+      21
+     ],
+     "texto": "Jesus diz que nem todo aquele que lhe diz \"Senhor, Senhor\" entrará no Reino dos Céus, mas aquele que faz a vontade do Pai. É a mesma lição do segundo filho, que disse \"senhor\" e não foi."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      22,
+      22
+     ],
+     "texto": "Tiago pede que sejamos praticantes da palavra, e não apenas ouvintes. A parábola mostra o risco de ouvir, concordar e não fazer."
+    },
+    {
+     "ref": [
+      "EZK",
+      18,
+      21,
+      21
+     ],
+     "texto": "Ezequiel diz que o ímpio que se converte de seus pecados e faz o que é lícito e reto certamente viverá. O primeiro filho ilustra essa possibilidade de mudar de caminho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A vinha era uma imagem conhecida para o povo de Deus. O próprio Isaías explica a sua canção: \"a vinha do SENHOR dos Exércitos é a casa de Israel\" (Is 5:7). Quem conhecia as Escrituras ouvia a palavra \"vinha\" e pensava no povo de Deus e no que Deus esperava dele."
+   },
+   "pergunta": "Em que área da vida você já disse \"sim\" a Deus e ainda não começou a fazer?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem disse \"não\" e agora quer voltar, sem desconfiança e sem exigir discursos?",
+   "pratica": "Escolha hoje uma promessa que você fez a Deus ou a alguém e ainda não cumpriu. Dê um passo concreto e pequeno nela antes de dormir.",
+   "oracao": "Pai, tu me chamas para trabalhar na tua vinha. Perdoa as vezes em que digo sim e não vou, e as vezes em que digo não e me escondo. Dá-me coragem para mudar de ideia e começar hoje. Amém.",
+   "frase": "Qual dos dois fez a vontade do pai? (Mt 21:31)",
+   "chave": [
+    "MAT",
+    21,
+    31
+   ]
+  },
+  {
+   "titulo": "O rico que construiu celeiros",
+   "passagem": [
+    "LUK",
+    12,
+    13,
+    21
+   ],
+   "chave": [
+    "LUK",
+    12,
+    15
+   ],
+   "apoio": [],
+   "abertura": "Alguém na multidão quer que Jesus resolva uma briga de herança. Jesus não entra no mérito da divisão. Em vez disso, conta a história de um homem bem-sucedido que fez planos para muitos anos e não viu o dia seguinte.",
+   "contexto": "Jesus ensinava uma grande multidão quando um homem o interrompeu com um problema familiar (v. 13). Jesus recusa o papel de árbitro: \"quem me constituiu juiz ou árbitro sobre vocês?\" (v. 14). Mas ele vai à raiz da disputa: a avareza (v. 15). A parábola vem logo depois. Note que a terra do homem rico apenas \"produziu com abundância\" (v. 16). O texto não o acusa de ter conseguido a riqueza de forma desonesta. O problema aparece no que ele faz com ela.",
+   "ensinamento": [
+    "Repare em como o homem fala: ele pensa \"consigo mesmo\" (v. 17). Nos versículos 17 a 19, ele fala de si o tempo todo: \"o que farei\", \"os meus celeiros\", \"os meus grãos e os meus bens\", \"direi à minha alma\". Em uma leitura possível, a conversa não inclui vizinho, família nem Deus, embora o texto não diga isso de forma explícita. O problema dele parece bom: colheita demais. Mas a solução que ele imagina gira só em torno dele. Planejar e guardar não são o erro. O erro é o plano ter um único centro.",
+    "Depois vem a interrupção: \"Louco, esta noite a sua alma lhe será exigida. E as coisas que você preparou, para quem serão?\" (v. 20). Ele tinha dito à sua alma que descansasse por muitos anos. Deus fala de uma noite. A pergunta final tira o chão da falsa segurança: o que ele juntou não vai com ele. Jesus não diz que o trabalho é vão. Diz que bens não podem garantir a vida.",
+    "Por isso o v. 15 abre a lição: \"a vida de um homem não consiste na abundância dos bens que ele possui\". O v. 21 fecha com o contraste: juntar tesouros para si mesmo ou ser rico para com Deus. O texto não detalha aqui o que isso significa, mas o contexto próximo, em Lucas 12, fala de confiança no Pai e de generosidade. Ser rico para com Deus parece ser viver de modo que a vida esteja nas mãos dele, e não nos celeiros."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      49,
+      16,
+      17
+     ],
+     "texto": "O salmo diz para não ter medo quando alguém enriquece, pois ao morrer ele \"não levará nada consigo\". É a mesma lição da parábola, dita em forma de poesia."
+    },
+    {
+     "ref": [
+      "ECC",
+      5,
+      15,
+      15
+     ],
+     "texto": "Eclesiastes lembra que a pessoa volta nua como veio e \"não levará nada pelo seu trabalho\". Isso ecoa a pergunta de Deus: para quem serão as coisas que você preparou?"
+    },
+    {
+     "ref": [
+      "PRO",
+      11,
+      28,
+      28
+     ],
+     "texto": "Provérbios diz: \"Quem confia nas suas riquezas cairá\". A parábola mostra esse risco em forma de história."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      19,
+      21
+     ],
+     "texto": "Jesus ensina a acumular tesouros no céu, e não na terra, pois onde estiver o tesouro, aí também estará o coração. É o mesmo tema do v. 21, dito de outro modo."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      17,
+      18
+     ],
+     "texto": "Paulo orienta os ricos a não depositar a esperança nas riquezas incertas, mas no Deus vivo, e a serem \"ricos em boas obras\". Ajuda a imaginar o que é ser rico para com Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Esta parábola aparece só no Evangelho de Lucas. O tema da riqueza também surge em outros textos do mesmo evangelho, como as bem-aventuranças e os ais (Lc 6:20-26) e a história de Lázaro e o rico (Lc 16:19-31). Alguns leitores veem aí um interesse especial de Lucas por esse assunto."
+   },
+   "pergunta": "Em que você tem posto a sua segurança: no que guarda, no que planeja ou em Deus?",
+   "pergunta_grupo": "Como podemos planejar o futuro e trabalhar com seriedade sem deixar que o plano se torne o nosso centro?",
+   "pratica": "Hoje, anote três coisas em que você costuma confiar para se sentir seguro. Escolha uma e ofereça a Deus em oração, ou divida algo com alguém que precisa.",
+   "oracao": "Deus, tu és o dono dos meus dias. Livra-me da pressa de juntar e do medo de perder. Ensina-me a trabalhar com cuidado, a repartir com alegria e a confiar em ti. Faze-me rico para contigo. Amém.",
+   "frase": "A vida de um homem não consiste na abundância dos bens que ele possui. (Lc 12:15)"
+  },
+  {
+   "titulo": "O administrador esperto",
+   "passagem": [
+    "LUK",
+    16,
+    1,
+    13
+   ],
+   "chave": [
+    "LUK",
+    16,
+    10
+   ],
+   "apoio": [
+    [
+     "LUK",
+     16,
+     19,
+     25
+    ]
+   ],
+   "abertura": "Esta é uma das parábolas mais difíceis de Jesus. Um homem desonesto é elogiado, e muita gente fica sem saber o que fazer com isso. Leia com calma e repare no que exatamente é elogiado.",
+   "contexto": "Jesus fala aos discípulos (v. 1). O administrador cuidava dos bens de um homem rico e foi acusado de desperdiçá-los. Ele será demitido e diz que não tem força para cavar e tem vergonha de mendigar (v. 3). Os devedores da história devem cem batos de azeite e cem coros de trigo (v. 6-7). Os estudiosos discutem se o administrador cortou o lucro do patrão, a própria comissão ou juros embutidos, e o texto não esclarece. O que o texto diz com clareza é que o senhor elogiou o administrador porque ele agiu com prudência (v. 8). Logo depois, Jesus conta a história de um rico e de Lázaro, que mostra o outro lado do dinheiro.",
+   "ensinamento": [
+    "O administrador parece não mudar o seu caráter, mas muda o seu olhar. Ele percebe que a administração vai acabar e pensa no futuro. Jesus diz: \"façam amigos para si mesmos por meio das riquezas injustas\" (v. 9). O administrador parece usar o que tem nas mãos para criar vínculos com pessoas. Jesus não aprova a trapaça. Ele usa o contraste: se os \"filhos deste mundo\" planejam tão bem o seu fim, os \"filhos da luz\" podem planejar melhor o que dura (v. 8).",
+    "Depois vem a medida da fidelidade: \"Quem é fiel no pouco também é fiel no muito\" (v. 10). Jesus fala em ser fiel \"naquilo que é dos outros\" (v. 12), e muitos leitores entendem que isso sugere ver o dinheiro como algo confiado a nós, não como posse absoluta. Quem cuida bem do que foi confiado aprende a receber o que é seu. Cristãos de diferentes tradições entendem de modos variados as \"tendas eternas\" do v. 9, mas muitos leitores concordam que o uso do dinheiro tem peso que vai além desta vida.",
+    "A parábola do rico e de Lázaro mostra o que acontece quando ninguém usa o dinheiro assim. O rico vivia \"em luxo todos os dias\" e Lázaro ficava junto ao seu portão (v. 19-20). O rico não é acusado de roubar. Ele simplesmente não viu quem estava ali. O v. 13 resume tudo: \"Vocês não podem servir a Deus e a Mamom.\" Ou o dinheiro serve às pessoas, ou as pessoas passam a servir ao dinheiro."
+   ],
+   "palavra_chave": {
+    "termo": "Mamom (aramaico mamonas)",
+    "texto": "A palavra Mamom, no v. 13, vem do aramaico e quer dizer riqueza ou posses. Jesus a trata quase como um senhor que disputa a lealdade do coração. O problema não está em ter dinheiro, mas em servi-lo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      19,
+      17,
+      17
+     ],
+     "texto": "\"Quem se compadece do pobre empresta ao SENHOR.\" O provérbio diz que o que se dá ao pobre não se perde, e combina com a ideia de usar bens em favor de pessoas."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      24,
+      24
+     ],
+     "texto": "Jesus diz no Sermão do Monte: \"Vocês não podem servir a Deus e a Mamom.\" É a mesma frase do v. 13, o que mostra que Jesus repetiu esse ensino em contextos diferentes."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      19,
+      21
+     ],
+     "texto": "Jesus fala de acumular tesouros no céu e diz que onde estiver o tesouro, aí também estará o coração. Essa é outra forma de pensar no que dura, como pede a parábola."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      17,
+      19
+     ],
+     "texto": "Paulo orienta os ricos a estarem prontos para repartir e dispostos a compartilhar, acumulando um bom fundamento para o tempo que há de vir. O texto lembra o v. 9."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Há muitas leituras desta parábola. Alguns estudiosos entendem que o administrador apenas abriu mão da própria comissão. Outros veem nele um exemplo de astúcia sem aprovação moral. O que o v. 8 diz é que o senhor elogiou o administrador porque ele havia agido com prudência."
+   },
+   "pergunta": "Se você olhasse para o seu dinheiro como algo confiado a você, o que mudaria na forma de usá-lo?",
+   "pergunta_grupo": "Quem é o Lázaro que fica no nosso portão, e o que nos impede de vê-lo?",
+   "pratica": "Escolha uma pessoa concreta que precisa de ajuda e separe hoje um valor, mesmo pequeno, para ela. Anote o que sentiu ao decidir.",
+   "oracao": "Senhor, tudo o que tenho vem de ti. Ensina-me a usar o que está nas minhas mãos em favor das pessoas. Abre meus olhos para quem está no meu portão. Que meu coração te sirva e não ao dinheiro. Amém.",
+   "frase": "Vocês não podem servir a Deus e a Mamom. (Lc 16:13)"
+  },
+  {
+   "titulo": "A viúva que não desistiu",
+   "passagem": [
+    "LUK",
+    18,
+    1,
+    8
+   ],
+   "chave": [
+    "LUK",
+    18,
+    1
+   ],
+   "apoio": [],
+   "abertura": "Cansar de orar é mais comum do que se admite. Quando a resposta demora, a gente começa a achar que ninguém está ouvindo. Jesus conta uma história para esse cansaço, e escolhe como heroína alguém sem poder nenhum.",
+   "contexto": "Lucas diz logo no início para que serve a parábola: mostrar que \"deviam orar sempre e não desanimar\" (v. 1). Os personagens são um juiz que \"não temia a Deus, nem respeitava os homens\" (v. 2) e uma viúva. Na Bíblia, a viúva costuma representar quem está sem proteção e depende da justiça dos outros; a Lei de Moisés protege a viúva (Dt 24:17). Ela não tem dinheiro nem influência. Só tem a própria voz, e a usa com insistência: \"Defende-me do meu adversário!\" (v. 3).",
+   "ensinamento": [
+    "O juiz não cede por bondade. Ele admite que não teme a Deus nem respeita ninguém, e atende a viúva porque ela o incomoda, \"para que ela não me esgote com suas vindas contínuas\" (v. 5). Jesus não diz que Deus é como esse juiz. Ele usa o contraste: se até um juiz assim acaba fazendo justiça, quanto mais Deus. A parábola ensina por diferença, não por semelhança.",
+    "Depois vem a pergunta que muda o foco: \"Acaso Deus não fará justiça aos seus escolhidos, que clamam a ele de dia e de noite, embora seja paciente com eles?\" (v. 7). O clamor de dia e de noite é real e cansa. Jesus não nega a demora, e diz que Deus é paciente. Também afirma que ele fará justiça \"rapidamente\" (v. 8). Cristãos de diferentes tradições entendem essa rapidez de modos diversos, mas todos ouvem aqui um convite a não largar a oração.",
+    "O final é uma pergunta que fica no ar: \"quando o Filho do Homem vier, encontrará fé na terra?\" (v. 8). O risco que Jesus aponta não é Deus deixar de ouvir, é a gente deixar de pedir. Orar sem desanimar é fé em movimento, mesmo quando a resposta não chegou. A viúva também lembra que quem luta por justiça sem poder não está sozinho: o Deus que ouve está do lado dela."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      34,
+      15,
+      15
+     ],
+     "texto": "\"Os olhos do SENHOR estão voltados para os justos. Seus ouvidos escutam o seu clamor.\" O salmo afirma o que a parábola ensina: Deus não é surdo ao grito de quem sofre."
+    },
+    {
+     "ref": [
+      "EXO",
+      22,
+      22,
+      24
+     ],
+     "texto": "A Lei proíbe aproveitar-se de viúvas e órfãos e diz que Deus ouvirá o clamor deles. Mostra por que Jesus escolhe uma viúva como exemplo de quem Deus defende."
+    },
+    {
+     "ref": [
+      "LUK",
+      11,
+      9,
+      10
+     ],
+     "texto": "Jesus diz: continuem pedindo, buscando e batendo. Também ali a oração é persistente, e quem pede recebe resposta."
+    },
+    {
+     "ref": [
+      "1TH",
+      5,
+      16,
+      18
+     ],
+     "texto": "Paulo orienta a orar sem cessar e a dar graças em tudo. Lembra que orar sempre é um modo de viver, não só um pedido urgente."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "O salmista pergunta \"Até quando, SENHOR?\" a Deus. Mostra que reclamar da demora também é uma forma de oração honesta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A pergunta final sobre encontrar fé na terra (v. 8) é lida de modos diferentes. Alguns a ligam à volta de Cristo no fim dos tempos, outros a veem como alerta geral para a perseverança de cada geração. O texto não resolve a questão."
+   },
+   "pergunta": "Que oração você deixou de fazer por cansaço, e o que mudaria se voltasse a ela hoje?",
+   "pergunta_grupo": "Como nossa comunidade pode ficar ao lado de quem clama por justiça e não tem poder para ser ouvido?",
+   "pratica": "Escolha uma oração que você abandonou. Hoje, faça-a de novo em uma frase só, sem explicar muito. Repita amanhã.",
+   "oracao": "Pai, tu ouves quem clama de dia e de noite. Quando o cansaço me calar, lembra-me de que tu não te cansas de mim. Sustenta a minha fé e cuida de quem espera justiça. Amém.",
+   "frase": "Deus não fará justiça aos seus escolhidos, que clamam a ele de dia e de noite? (Lc 18:7)"
+  },
+  {
+   "titulo": "O banquete de casamento",
+   "passagem": [
+    "MAT",
+    22,
+    1,
+    14
+   ],
+   "chave": [
+    "MAT",
+    22,
+    9
+   ],
+   "apoio": [
+    [
+     "LUK",
+     14,
+     21,
+     23
+    ]
+   ],
+   "abertura": "Convite recusado dói. Nesta parábola, um rei prepara a maior festa da vida do filho, e os convidados não querem vir. Mas a mesa não fica vazia. Leia reparando em quem acaba sentado ali e no que o rei espera de quem entra.",
+   "contexto": "Jesus conta esta parábola em Jerusalém, nos dias finais antes da cruz, em meio a conflitos com os líderes do templo. É a terceira de uma sequência que começa em Mt 21:28. Um banquete de casamento era a festa mais alegre da vida de uma comunidade. No texto, o rei envia servos duas vezes: primeiro para chamar os convidados (v. 3), depois com o aviso de que \"tudo está pronto\" (v. 4). Alguns vão embora, um para a fazenda, outro para os negócios (v. 5), e os restantes maltratam e matam os servos (v. 6). O rei reage com severidade: destrói os assassinos e incendia a cidade deles (v. 7). Lucas conta uma parábola parecida (Lc 14:15-24), com pobres, aleijados, cegos e mancos trazidos à mesa. As duas versões têm detalhes próprios, e cada evangelista as usa com seu foco.",
+   "ensinamento": [
+    "A primeira parte mostra uma recusa. Os convidados \"não quiseram vir\" (v. 3). Nada na história diz que a festa era ruim. Para uns, outras coisas pareciam mais urgentes: a fazenda, os negócios (v. 5). Outros reagem com violência (v. 6). Fazenda e negócios não são pecado em si, mas aqui ocupam o lugar do convite. Vale ler esse trecho como um espelho para todos nós, de qualquer tradição, e não como acusação contra um povo. Jesus fala a líderes que o ouviam, e o aviso serve a qualquer pessoa que adia o chamado de Deus.",
+    "A segunda parte é a surpresa: \"convidem para o banquete de casamento todos os que vocês encontrarem\" (v. 9). A sala se enche de gente \"tanto maus quanto bons\" (v. 10). O convite não depende de currículo. Em Lucas, o senhor manda trazer \"os pobres, os aleijados, os cegos e os mancos\", e o servo informa que ainda há lugar (Lc 14:21-22). A graça aqui é larga: a casa de Deus quer ficar cheia.",
+    "A terceira parte intriga: um homem sem trajes de casamento, que \"emudeceu\" quando o rei o chamou de \"Amigo\" (v. 11-12). O rei manda lançá-lo nas trevas exteriores (v. 13), um desfecho sério. Cristãos de diferentes tradições entendem esse traje de modos distintos: uma vida que responde ao convite, a justiça que vem de Deus, ou a seriedade de aceitar a festa de verdade. O ponto comum é que o convite é gratuito, mas aceitá-lo muda quem somos. Entrar não é só estar na sala. A frase final, \"muitos são chamados, mas poucos escolhidos\" (v. 14), convida cada leitor a pensar com seriedade em como responde ao chamado."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      25,
+      6,
+      6
+     ],
+     "texto": "Isaías descreve o SENHOR dos Exércitos preparando um banquete para todos os povos. A festa do rei na parábola ecoa essa promessa de uma mesa aberta."
+    },
+    {
+     "ref": [
+      "REV",
+      19,
+      9,
+      9
+     ],
+     "texto": "O Apocalipse fala dos convidados para a ceia das bodas do Cordeiro. A imagem do casamento aponta para a alegria final entre Deus e seu povo."
+    },
+    {
+     "ref": [
+      "LUK",
+      14,
+      16,
+      17
+     ],
+     "texto": "Lucas começa sua versão com um homem que deu uma grande ceia e convidou muitas pessoas. Comparar as duas ajuda a ver o mesmo convite contado de maneiras diferentes."
+    },
+    {
+     "ref": [
+      "MAT",
+      9,
+      10,
+      13
+     ],
+     "texto": "Jesus come com publicanos e pecadores e diz que não veio chamar os justos, mas os pecadores. Essa cena lembra a mesa aberta da parábola, vivida na prática."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Há várias leituras sobre o traje de casamento. Alguns estudiosos o ligam a uma veste dada pelo anfitrião, outros a uma vida transformada. O texto não explica, e por isso é prudente manter o foco no que a parábola ensina: o convite é de graça, e a resposta importa."
+   },
+   "pergunta": "Que desculpa você tem dado ao convite de Deus, e o que ela guarda de mais urgente do que a festa?",
+   "pergunta_grupo": "Como nossa comunidade pode ser mais parecida com a sala cheia do v. 10, onde cabem pessoas bem diferentes?",
+   "pratica": "Escolha hoje uma ocupação que costuma ocupar o seu primeiro tempo do dia e reserve dez minutos antes dela para ler o v. 9 e agradecer pelo convite.",
+   "oracao": "Senhor, obrigado por me chamar à tua mesa sem exigir currículo. Perdoa as vezes em que deixei outras ocupações tomarem o lugar do teu convite. Ensina-me a responder com alegria e sinceridade. Amém.",
+   "frase": "Convidem para o banquete todos os que vocês encontrarem. (Mt 22:9)"
+  },
+  {
+   "titulo": "A pedra rejeitada",
+   "passagem": [
+    "LUK",
+    20,
+    9,
+    19
+   ],
+   "apoio": [
+    [
+     "ISA",
+     5,
+     1,
+     7
+    ]
+   ],
+   "abertura": "Uma vinha, um dono que está longe e lavradores que começam a agir como se a terra fosse deles. Jesus conta essa história no templo, diante de todos. Leia com calma e repare em quem recebe, em quem espera e em quem acaba perdendo o que lhe foi confiado.",
+   "contexto": "Jesus está em Jerusalém, ensinando no templo, e os líderes já questionavam sua autoridade (Lc 20:1-8). Ele então se volta ao povo e conta a parábola (v. 9). Quem conhecia as Escrituras ouvia ali um eco da canção da vinha em Isaías 5, em que a vinha é ‘a casa de Israel’ (Is 5:7). Note o detalhe: no texto de Isaías, a vinha é que decepciona. Na parábola de Jesus, o problema são os lavradores, os responsáveis por cuidar dela. O alvo são líderes que receberam uma tarefa, e o texto diz que os principais sacerdotes e os escribas perceberam que era contra eles (v. 19). Não é uma história contra um povo inteiro, e Jesus a conta ao povo, que ele não condena.",
+   "ensinamento": [
+    "Repare no que os lavradores recebem: uma vinha já plantada, que eles arrendaram (v. 9). Ela nunca foi deles. O dono só pede a sua parte do fruto (v. 10). Mesmo assim, o primeiro servo é espancado e mandado embora de mãos vazias. O segundo é tratado vergonhosamente (v. 11). O terceiro é ferido e expulso (v. 12). A história mostra uma paciência que se repete: o dono continua enviando, e eles continuam fechando a mão.",
+    "Então o dono diz: \"Enviarei meu filho amado. Pode ser que, ao vê-lo, eles o respeitem\" (v. 13). A resposta dos lavradores revela o coração da trama: \"Este é o herdeiro. Venham, vamos matá-lo, para que a herança seja nossa\" (v. 14). Quem se acostuma a administrar começa a se achar dono. Muitos cristãos leem aqui uma sombra do que aconteceria com o próprio Jesus. Os ouvintes reagem com \"Que isso nunca aconteça!\" (v. 16), talvez ao perceberem o rumo da história. Jesus olha para eles e cita o salmo da pedra que os construtores rejeitaram e que se tornou a pedra angular (v. 17).",
+    "A imagem da pedra é séria: quem cai sobre ela é despedaçado, e ela reduz a pó aquele sobre quem cair (v. 18). Mas a mesma pedra é a base do edifício. Isso não é um recado para os outros, e sim uma pergunta para quem hoje cuida de algo: uma comunidade, uma família, um ministério, um talento. A parábola não pede medo. Pede memória: o que tenho nas mãos foi confiado, e o dono continua esperando fruto, não poder."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      5,
+      7,
+      7
+     ],
+     "texto": "Isaías explica a imagem: a vinha é a casa de Israel, e Deus esperava justiça e retidão. Jesus retoma esse quadro, mas agora destaca a responsabilidade de quem cuida da vinha."
+    },
+    {
+     "ref": [
+      "ISA",
+      5,
+      4,
+      4
+     ],
+     "texto": "\"O que mais se poderia ter feito à minha vinha, que eu não lhe tenha feito?\" Aqui se vê o cuidado do dono, que na parábola se repete nos servos enviados e no filho amado."
+    },
+    {
+     "ref": [
+      "PSA",
+      118,
+      22,
+      22
+     ],
+     "texto": "É o texto que Jesus cita no v. 17: a pedra que os construtores rejeitaram tornou-se a pedra angular. A parábola termina com uma esperança: a rejeição não é a última palavra."
+    },
+    {
+     "ref": [
+      "MAT",
+      21,
+      33,
+      41
+     ],
+     "texto": "Mateus conta a mesma parábola. Lê-la ao lado de Lucas ajuda a ver o que os evangelistas destacam: o dono envia, os lavradores rejeitam, e a vinha passa a quem dá fruto."
+    },
+    {
+     "ref": [
+      "1PE",
+      2,
+      4,
+      7
+     ],
+     "texto": "Pedro retoma a imagem da pedra viva rejeitada pelos homens, mas preciosa para Deus. A igreja primitiva entendeu essa imagem como chave para compreender Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o que Jesus quis dizer ao falar que a vinha seria dada ‘a outros’ (v. 16). Muitos leem como a troca dos líderes responsáveis. Outros, como a abertura da vinha a mais pessoas. Em todo caso, o texto não fala de rejeitar um povo, e a plateia da parábola é o próprio povo."
+   },
+   "pergunta": "O que Deus confiou a você que você trata como se fosse seu?",
+   "pergunta_grupo": "Como uma comunidade pode cuidar do que recebeu sem se tornar dona dele?",
+   "pratica": "Escolha hoje algo que você administra (tempo, casa, dom, cargo) e escreva em uma frase: ‘Isto me foi confiado’. Depois, uma ação para devolver fruto.",
+   "oracao": "Senhor, tudo o que tenho veio de ti. Perdoa as vezes em que agi como dono. Ensina-me a cuidar com humildade, a receber o teu Filho e a dar fruto de justiça. Amém.",
+   "frase": "A pedra que os construtores rejeitaram tornou-se a pedra angular. (Lc 20:17)",
+   "chave": [
+    "LUK",
+    20,
+    17
+   ]
+  }
+ ],
+ "cover": "campo",
+ "deuterocanonico": false
+}

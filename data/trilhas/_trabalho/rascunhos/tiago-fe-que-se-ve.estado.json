@@ -1,0 +1,915 @@
+{
+ "licoes": {
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "De onde vêm as brigas",
+    "passagem": [
+     "JAS",
+     4,
+     1,
+     10
+    ],
+    "apoio": [
+     [
+      "JAS",
+      3,
+      13,
+      18
+     ]
+    ],
+    "abertura": "Quase toda briga parece começar do lado de fora: uma palavra atravessada, um prazo, uma injustiça. Tiago faz uma pergunta incômoda e olha para dentro. Leia com calma e deixe a pergunta chegar primeiro a você, não ao outro.",
+    "contexto": "Tiago escreve a cristãos de origem judaica espalhados fora da Palestina, e o tom é de um pastor que fala com franqueza. No capítulo 3, ele já tinha contrastado dois tipos de sabedoria: a que vem de inveja e ambição egoísta, que gera confusão, e a que vem do alto, pura e pacífica (Tg 3:14-17). O capítulo 4 continua essa conversa e mostra de onde as disputas realmente nascem. Ele usa palavras fortes, como ‘guerras’ e ‘matam’, e muitos estudiosos entendem que há exagero proposital para sacudir o leitor. Chamar os destinatários de ‘adúlteros’ ecoa a linguagem dos profetas, que descreviam o povo infiel como quem trai um casamento com Deus.",
+    "ensinamento": [
+     "Tiago pergunta: \"De onde vêm as guerras e as contendas entre vocês?\" (v. 1). A resposta não aponta para o vizinho, e sim para \"seus prazeres que guerreiam em seus membros\". Há uma guerra dentro de nós antes de haver uma guerra entre nós. Vocês cobiçam, invejam, lutam, e mesmo assim ficam sem. Ele aponta ainda um pedido torto: pedir \"com motivos errados, para gastarem em seus prazeres\" (v. 3). Orar para usar Deus como atalho dos próprios desejos não é o que ele chama de oração.",
+     "Em seguida vem o aviso sobre a \"amizade com o mundo\" (v. 4). Aqui ‘mundo’ não é a criação nem as pessoas, mas o jeito de viver que põe o desejo próprio no centro. Só que a notícia não termina em condenação: \"Mas ele dá mais graça\" (v. 6). Tiago cita que \"Deus resiste aos soberbos, mas dá graça aos humildes\". A graça é maior do que o problema, e ela chega a quem abaixa as mãos fechadas.",
+     "Daí os verbos em sequência: sujeitem-se, resistam, aproximem-se, limpem, purifiquem, humilhem-se (v. 7-10). O convite central é \"Aproximem-se de Deus, e ele se aproximará de vocês\" (v. 8). Isso se liga à sabedoria do alto do capítulo 3: ela é \"pacífica, amável, razoável\" (Tg 3:17), e \"o fruto da justiça é semeado em paz por aqueles que promovem a paz\" (Tg 3:18). A humildade não é encolher-se, é parar de guerrear para ter. É nesse chão que a paz cresce. E o fim é uma promessa, não uma ameaça: \"ele os exaltará\" (v. 10)."
+    ],
+    "palavra_chave": {
+     "termo": "Mente dividida (grego dípsychos)",
+     "texto": "Em \"vocês que têm a mente dividida\" (v. 8), a palavra grega significa literalmente ‘de duas almas’. Tiago a usa também em Tg 1:8. Descreve quem quer Deus e o mundo ao mesmo tempo, com o coração puxado para dois lados."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       3,
+       34,
+       34
+      ],
+      "texto": "É o provérbio por trás da citação de Tiago: Deus \"dá graça aos humildes\". Mostra que o apelo à humildade vem das Escrituras de Israel."
+     },
+     {
+      "ref": [
+       "1PE",
+       5,
+       5,
+       7
+      ],
+      "texto": "Pedro cita a mesma frase, \"Deus resiste aos orgulhosos, mas dá graça aos humildes\", e acrescenta que Deus cuida de nós. A humildade não deixa a pessoa desprotegida."
+     },
+     {
+      "ref": [
+       "ZEC",
+       1,
+       3,
+       3
+      ],
+      "texto": "\"Voltem para mim... e eu voltarei para vocês.\" É a mesma dinâmica de Tg 4:8: o convite para se aproximar vem acompanhado da promessa de que Deus responde."
+     },
+     {
+      "ref": [
+       "LUK",
+       18,
+       13,
+       14
+      ],
+      "texto": "O cobrador de impostos bate no peito e volta para casa justificado, pois \"o que se humilha será exaltado\". É Tg 4:10 em forma de cena."
+     },
+     {
+      "ref": [
+       "GAL",
+       5,
+       15,
+       17
+      ],
+      "texto": "Paulo também liga a briga de fora a uma disputa de dentro: os desejos da carne se opõem ao Espírito, e por isso há quem morda e devore o outro."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O v. 5 é difícil: ‘O Espírito que habita em nós anseia com ciúmes’ não aparece com essas palavras em nenhum outro lugar da Escritura. Estudiosos discutem se Tiago resume um tema bíblico, como o ciúme de Deus por seu povo, e se o ‘Espírito’ é o Espírito de Deus ou o espírito humano. As traduções variam por isso."
+    },
+    "pergunta": "Qual desejo seu anda guerreando por dentro e acaba aparecendo como irritação ou disputa com alguém?",
+    "pergunta_grupo": "Como a humildade pode mudar o modo como o nosso grupo lida com um desacordo?",
+    "pratica": "Pense em um conflito atual. Antes de falar com a pessoa, ore o v. 10 e pergunte a Deus: o que eu quero ter nessa história? Depois, dê um passo de paz.",
+    "oracao": "Deus, mostra-me de onde vêm as minhas brigas. Tira de mim a inveja e o orgulho que querem mandar. Eu me aproximo de ti, porque prometeste te aproximar. Ensina-me a semear paz. Amém.",
+    "frase": "Aproximem-se de Deus, e ele se aproximará de vocês. (Tg 4:8)",
+    "chave": [
+     "JAS",
+     4,
+     8
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"Tiago escreve a cristãos de origem judaica espalhados fora da Palestina\" é apresentado como fato certo, mas esse detalhe não está nas passagens fornecidas; reescreva com ressalva (ex.: \"a tradição entende que escreve a judeus cristãos dispersos\").",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, o trecho \"Tiago cita que 'Deus resiste aos soberbos...'\" é seguido de \"ele os exaltará\" como promessa, mas a frase \"ele dá mais graça\" aparece entre aspas como \"Mas ele dá mais graça\", enquanto o texto diz \"Mas ele dá mais graça.\" Está correto; porém \"o fim é uma promessa\" é só interpretação, sem problema real. Trocar \"pedir torto\" por \"pedir mal\" é só estilo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, \"significa literalmente 'de duas almas'\" é correto como etimologia (dípsychos), mas o texto bíblico fornecido não traz o grego; vale apresentar como nota de léxico, sem peso de citação do texto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em \"muitos estudiosos entendem que há exagero proposital\", considere dizer que o sentido de \"matam\" é debatido, pois é interpretação.",
+     "Na conexão de Zacarias 1:3, notar que o contexto original é um chamado ao arrependimento de Israel, para não parecer uma promessa isolada.",
+     "Na conexão de Gálatas, a ligação é boa; dizer \"morder e devorar\" é de Gl 5:15 e os desejos da carne de Gl 5:17 ajuda a deixar claro."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 3:34",
+      "sustenta": true,
+      "motivo": "O texto diz \"dá graça aos humildes\", a mesma frase que Tiago cita."
+     },
+     {
+      "ref": "1PE 5:5-7",
+      "sustenta": true,
+      "motivo": "Pedro cita \"Deus resiste aos orgulhosos, mas dá graça aos humildes\" e diz que Deus cuida de vocês."
+     },
+     {
+      "ref": "ZEC 1:3",
+      "sustenta": true,
+      "motivo": "\"Voltem para mim... e eu voltarei para vocês\" corresponde à dinâmica de Tg 4:8."
+     },
+     {
+      "ref": "LUK 18:13-14",
+      "sustenta": true,
+      "motivo": "O cobrador de impostos bate no peito, volta justificado e \"o que se humilha será exaltado\", como em Tg 4:10."
+     },
+     {
+      "ref": "GAL 5:15-17",
+      "sustenta": true,
+      "motivo": "Gl 5:15 fala de morder e devorar uns aos outros, e 5:17 do conflito entre os desejos da carne e o Espírito."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"Tiago escreve a cristãos de origem judaica espalhados fora da Palestina\" é apresentado como fato certo, mas esse detalhe não está nas passagens fornecidas; reescreva com ressalva (ex.: \"a tradição entende que escreve a judeus cristãos dispersos\").",
+    "(leve) No ensinamento, o trecho \"Tiago cita que 'Deus resiste aos soberbos...'\" é seguido de \"ele os exaltará\" como promessa, mas a frase \"ele dá mais graça\" aparece entre aspas como \"Mas ele dá mais graça\", enquanto o texto diz \"Mas ele dá mais graça.\" Está correto; porém \"o fim é uma promessa\" é só interpretação, sem problema real. Trocar \"pedir torto\" por \"pedir mal\" é só estilo.",
+    "(leve) Na palavra-chave, \"significa literalmente 'de duas almas'\" é correto como etimologia (dípsychos), mas o texto bíblico fornecido não traz o grego; vale apresentar como nota de léxico, sem peso de citação do texto."
+   ]
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Alegria nas provações e sabedoria pedida",
+    "passagem": [
+     "JAS",
+     1,
+     1,
+     12
+    ],
+    "apoio": [
+     [
+      "PRO",
+      2,
+      6,
+      6
+     ]
+    ],
+    "abertura": "Tiago não começa a carta com conselhos suaves. Logo no segundo versículo, ele pede alegria justamente nas provações. À primeira vista, soa estranho. Vamos ler com calma para entender o que ele quer dizer e o que ele não quer dizer.",
+    "contexto": "Tiago se apresenta como \"servo de Deus e do Senhor Jesus Cristo\" (v. 1) e escreve \"às doze tribos que estão na Dispersão\". Muitos estudiosos entendem que ele fala a cristãos de origem judaica espalhados fora da Palestina, embora haja debate sobre quem exatamente eram os destinatários. Essas pessoas conheciam instabilidade, pressão e diferenças sociais entre ricos e pobres. Por isso a carta toca em temas muito práticos: provações, sabedoria, dinheiro e fé que se vê no jeito de viver. Os versículos 1 a 12 abrem esses temas e funcionam como um pequeno resumo do que vem depois.",
+    "ensinamento": [
+     "Tiago diz: \"Considerem motivo de grande alegria, meus irmãos, quando passarem por diversas provações\" (v. 2). Ele não diz que a provação é boa em si, nem que devemos gostar de sofrer. A alegria vem do que a provação pode produzir: \"a provação da sua fé produz perseverança\" (v. 3). É a alegria de quem enxerga um sentido possível no meio da dor, e não a de quem finge que nada dói. Quando a perseverança completa a sua obra, a pessoa vai sendo formada, \"sem lhes faltar nada\" (v. 4).",
+     "Em seguida vem um convite honesto: \"se algum de vocês precisa de sabedoria, peça-a a Deus, que dá generosamente a todos, sem censurar, e ela lhe será dada\" (v. 5). Ninguém precisa fingir que já sabe o que fazer. Deus não repreende quem admite que está perdido. O pedido deve ser feito \"com fé, sem duvidar de nada\" (v. 6). A imagem é a de uma onda \"impelida e agitada pelo vento\". O problema descrito não é ter perguntas, e sim a \"mente dividida\" (v. 8), que oscila entre confiar em Deus e confiar só em si mesma.",
+     "Por fim, Tiago inverte as medidas do mundo: o irmão de condição humilde \"glorie-se na sua alta posição\" (v. 9), e o rico, \"na sua humilhação\", porque passará \"como a flor da erva\" (v. 10). Não é um ataque a quem tem dinheiro, e sim um lembrete de que nenhuma posição dura para sempre. O v. 12 fecha o bloco: \"Bem-aventurado é aquele que suporta a provação\". A recompensa é \"a coroa da vida\", prometida aos que amam o Senhor. A firmeza que Tiago pede nasce de uma esperança, não de força própria."
+    ],
+    "palavra_chave": {
+     "termo": "Perseverança (grego hypomoné)",
+     "texto": "A palavra traduzida por \"perseverança\" (v. 3) sugere permanecer firme debaixo do peso, e não apenas aguentar de braços cruzados. Seria uma constância ativa, que continua de pé quando as coisas apertam. Em Tiago, ela é o caminho pelo qual a fé testada se torna madura."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "ROM",
+       5,
+       3,
+       5
+      ],
+      "texto": "Paulo também se alegra nos sofrimentos, \"sabendo que o sofrimento produz perseverança\". Ele segue um encadeamento parecido com o de Tiago e chega ao caráter aprovado e à esperança."
+     },
+     {
+      "ref": [
+       "1PE",
+       1,
+       6,
+       7
+      ],
+      "texto": "Pedro fala de alegria mesmo com \"várias provações\" e compara a fé provada ao ouro provado pelo fogo. A imagem ajuda a entender por que Tiago fala em provação da fé."
+     },
+     {
+      "ref": [
+       "1KI",
+       3,
+       9,
+       12
+      ],
+      "texto": "Salomão pede \"um coração com entendimento\", e o pedido agrada ao Senhor, que o concede. É um exemplo de sabedoria dada a quem pede, como Tiago promete no v. 5."
+     },
+     {
+      "ref": [
+       "ISA",
+       40,
+       6,
+       8
+      ],
+      "texto": "\"A erva seca, a flor murcha; mas a palavra do nosso Deus permanece para sempre.\" Isaías oferece a imagem da erva e da flor que Tiago usa para o rico que passa."
+     },
+     {
+      "ref": [
+       "MAT",
+       7,
+       7,
+       11
+      ],
+      "texto": "Jesus diz que \"todo o que pede, recebe\" e que o Pai dá coisas boas aos que pedem. Isso reforça a generosidade de Deus que Tiago afirma no v. 5."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A carta é atribuída a um Tiago. A tradição o identifica com Tiago, líder da igreja de Jerusalém, chamado de irmão do Senhor, mas essa identificação é debatida entre os estudiosos. Ele não se apresenta pelo parentesco com Jesus, mas como ‘servo’."
+    },
+    "pergunta": "Em qual situação difícil de hoje você precisa pedir sabedoria a Deus, sem fingir que já tem todas as respostas?",
+    "pergunta_grupo": "Qual é a diferença entre ter alegria numa provação e fingir que o sofrimento não dói? Como a comunidade pode ajudar nisso?",
+    "pratica": "Escolha uma decisão ou dificuldade desta semana. Leia o v. 5 e peça sabedoria a Deus com palavras simples, uma vez por dia, sem pressa.",
+    "oracao": "Deus generoso, tu conheces as provações que enfrento. Não me peças que finja alegria: ensina-me a ver o que podes formar em mim. Dá-me a sabedoria que me falta e uma confiança que não se divida. Firma meus passos na esperança. Amém.",
+    "frase": "Se algum de vocês precisa de sabedoria, peça-a a Deus, que dá generosamente a todos. (Tg 1:5)",
+    "chave": [
+     "JAS",
+     1,
+     5
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A citação \"glorie-se na sua alta posição\" aparece correta, mas \"mente dividida\" (v. 8) aparece entre aspas como se fosse o termo exato do texto; o texto diz \"mente dividida\", então está certo. Já \"sem lhes faltar nada\" (v. 4) está correto. O ponto a ajustar: a lição afirma que a mente dividida \"oscila entre confiar em Deus e confiar só em si mesma\", o que o texto não diz (fala apenas de duvidar e ser inconstante). Reformule como interpretação ou remova \"confiar só em si mesma\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, \"sugere permanecer firme debaixo do peso\" é etimologia apresentada com certa segurança; o texto bíblico fornecido não sustenta essa nuance. Atenue com \"costuma ser entendida como\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"a provação da sua fé produz perseverança\" no ensinamento está correta, mas em Romanos 5:3 a citação \"sabendo que o sofrimento produz perseverança\" está correta; já a expressão \"várias provações\" em 1Pe 1:6 aparece correta. Nenhum erro aqui, apenas a oração diz \"Não me peças que finja alegria\", mistura tratamento tu/você em relação ao restante da lição.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Padronizar o tratamento na oração (tu/você) conforme o resto do texto.",
+     "Na curiosidade, a aspa simples em ‘servo’ poderia ser aspas duplas para manter o padrão.",
+     "Ao falar do v. 12, notar que a coroa vem \"depois de ser aprovado\", reforçando que a esperança é prometida, não conquistada por força própria."
+    ],
+    "conexoes": [
+     {
+      "ref": "ROM 5:3-5",
+      "sustenta": true,
+      "motivo": "O texto diz que o sofrimento produz perseverança, depois caráter aprovado e esperança, encadeamento parecido com o de Tiago."
+     },
+     {
+      "ref": "1PE 1:6-7",
+      "sustenta": true,
+      "motivo": "Fala de alegria com várias provações e compara a fé provada ao ouro provado pelo fogo."
+     },
+     {
+      "ref": "1KI 3:9-12",
+      "sustenta": true,
+      "motivo": "Salomão pede coração com entendimento, o pedido agrada ao Senhor e é atendido; ilustra sabedoria dada a quem pede."
+     },
+     {
+      "ref": "ISA 40:6-8",
+      "sustenta": true,
+      "motivo": "A citação está fiel ao v. 8 e a imagem da erva e da flor que murcham corresponde à usada por Tiago."
+     },
+     {
+      "ref": "MAT 7:7-11",
+      "sustenta": true,
+      "motivo": "\"Todo o que pede, recebe\" e o Pai que dá coisas boas aos que pedem reforçam a generosidade de Deus."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A citação \"glorie-se na sua alta posição\" aparece correta, mas \"mente dividida\" (v. 8) aparece entre aspas como se fosse o termo exato do texto; o texto diz \"mente dividida\", então está certo. Já \"sem lhes faltar nada\" (v. 4) está correto. O ponto a ajustar: a lição afirma que a mente dividida \"oscila entre confiar em Deus e confiar só em si mesma\", o que o texto não diz (fala apenas de duvidar e ser inconstante). Reformule como interpretação ou remova \"confiar só em si mesma\".",
+    "(leve) Na palavra-chave, \"sugere permanecer firme debaixo do peso\" é etimologia apresentada com certa segurança; o texto bíblico fornecido não sustenta essa nuance. Atenue com \"costuma ser entendida como\".",
+    "(leve) A citação \"a provação da sua fé produz perseverança\" no ensinamento está correta, mas em Romanos 5:3 a citação \"sabendo que o sofrimento produz perseverança\" está correta; já a expressão \"várias provações\" em 1Pe 1:6 aparece correta. Nenhum erro aqui, apenas a oração diz \"Não me peças que finja alegria\", mistura tratamento tu/você em relação ao restante da lição."
+   ]
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Paciência de agricultor e oração que cura",
+    "passagem": [
+     "JAS",
+     5,
+     7,
+     20
+    ],
+    "chave": [
+     "JAS",
+     5,
+     16
+    ],
+    "apoio": [
+     [
+      "1KI",
+      18,
+      41,
+      45
+     ]
+    ],
+    "abertura": "Esperar é difícil. Tiago termina a carta falando de gente que espera: o agricultor, os profetas, Jó, o doente. Ele não oferece pressa nem fórmulas. Oferece paciência, palavra verdadeira e oração.",
+    "contexto": "Tiago escreve a cristãos que sofrem pressões e injustiças. O agricultor da Palestina dependia de duas chuvas: a temporã, no início do plantio, e a serôdia, perto da colheita. Não havia como apressá-las (v. 7). Tiago cita os profetas e Jó como exemplos de perseverança e lembra que o Senhor é cheio de compaixão e misericórdia (v. 10-11). Depois vêm orientações práticas para a vida da comunidade: palavra sem juramentos, oração no sofrimento, cuidado com os doentes e com quem se desviou. Elias, em 1 Reis 18, fecha o quadro com uma oração que persiste até a nuvem aparecer.",
+    "ensinamento": [
+     "Tiago começa com uma imagem simples: \"o agricultor espera pelo precioso fruto da terra, aguardando-o com paciência\" (v. 7). O agricultor trabalha, mas não controla a chuva. Esperar, aqui, não é ficar parado: é continuar fiel enquanto o resultado não vem. Por isso ele pede que os corações sejam fortalecidos e que não haja murmuração uns contra os outros (v. 8-9). A pressão costuma azedar a convivência, e Tiago a cuida de perto. Em seguida, pede que o sim seja sim e o não seja não (v. 12). Quem vive com palavra simples e verdadeira não precisa de juramentos para ser crido.",
+     "A parte central trata da oração. Quem sofre, que ore; quem está alegre, que cante (v. 13). Quem está doente chama os presbíteros, que oram e ungem \"com óleo em nome do Senhor\" (v. 14). Cristãos de diferentes tradições entendem isso de modos distintos. Para católicos e ortodoxos, esse texto está na base da unção dos enfermos, vivida como sacramento. Muitas igrejas evangélicas veem aí uma oração pelos doentes com um gesto de fé, e algumas praticam a unção com óleo como símbolo. Todas concordam no essencial: o doente não fica sozinho, a comunidade ora por ele, e a cura e o perdão vêm do Senhor, não do óleo nem de quem ora (v. 15).",
+     "Tiago liga oração e confissão: \"Confessem os seus pecados uns aos outros e orem uns pelos outros\" (v. 16). A forma dessa confissão também é entendida de modos diferentes pelas tradições. O ponto comum é que ninguém precisa carregar sozinho o que o pesa. Então vem Elias, \"um homem com uma natureza semelhante à nossa\" (v. 17). Em 1 Reis 18, ele manda o servo olhar para o mar sete vezes, e só na sétima aparece uma nuvem do tamanho de uma mão (v. 43-44). A oração de um justo não é de gente especial, mas de gente que insiste. A carta termina com o cuidado de quem se desviou: trazê-lo de volta é um ato de amor (v. 19-20)."
+    ],
+    "palavra_chave": {
+     "termo": "Paciência (grego makrothymía)",
+     "texto": "A palavra que Tiago usa nos v. 7-8 para ‘sejam pacientes’ é da família de makrothymía, que significa literalmente ‘ânimo longo’, ou seja, fôlego comprido. Nos textos do Novo Testamento ela descreve a paciência com pessoas e circunstâncias, sem pressa de revidar ou de desistir."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "DEU",
+       11,
+       13,
+       14
+      ],
+      "texto": "Deus promete dar \"a chuva temporã e a serôdia\" no seu tempo. Tiago usa as mesmas duas chuvas para dizer que quem espera não está abandonado: o tempo pertence a Deus."
+     },
+     {
+      "ref": [
+       "JOB",
+       42,
+       10,
+       12
+      ],
+      "texto": "O Senhor restaura Jó e abençoa o final da vida dele mais do que o início. É o desfecho que Tiago manda lembrar (v. 11): a perseverança de Jó terminou na compaixão de Deus."
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       34,
+       37
+      ],
+      "texto": "Jesus diz: \"Mas que o ‘Sim’ de vocês seja ‘Sim’, e o ‘Não’ seja ‘Não’.\" Tiago retoma essa palavra para a vida da igreja: verdade simples, sem juramentos."
+     },
+     {
+      "ref": [
+       "MRK",
+       6,
+       12,
+       13
+      ],
+      "texto": "Os discípulos \"ungiam com óleo muitos enfermos e os curavam\". Mostra que a unção com óleo já era conhecida no cuidado dos doentes, antes de Tiago orientar a igreja."
+     },
+     {
+      "ref": [
+       "PSA",
+       32,
+       5,
+       5
+      ],
+      "texto": "\"Reconheci o meu pecado a ti. Não escondi a minha iniquidade.\" O salmista confessa e é perdoado. A cena ajuda a entender por que Tiago une confissão, oração e cura."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "As chuvas temporã e serôdia marcavam o ano agrícola na terra de Israel: a primeira, no outono, preparava o plantio; a segunda, na primavera, ajudava o grão a amadurecer. Por isso Tiago e o Deuteronômio as citam juntas."
+    },
+    "pergunta": "Em que área da sua vida você está como o servo de Elias, olhando para o mar e vendo ‘nada’? O que o ajuda a olhar mais uma vez?",
+    "pergunta_grupo": "Como a nossa comunidade pode cuidar de quem está doente ou desviado, sem julgar e sem deixar a pessoa sozinha?",
+    "pratica": "Escolha uma pessoa doente ou aflita e ore por ela hoje, em voz alta ou em silêncio. Se puder, avise-a de que você está orando e pergunte como ajudar.",
+    "oracao": "Senhor, ensina-me a esperar como o agricultor: trabalhando e confiando. Guarda a minha palavra de ser simples e verdadeira. Ouve a minha oração por quem sofre. Dá-me coragem para confessar e humildade para acolher. Amém.",
+    "frase": "A oração insistente de um justo é poderosamente eficaz. (Tg 5:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na curiosidade, marcada como 'consenso', o texto diz que a temporã vem no outono e a serôdia na primavera, o que é dado externo à passagem. Está correto em geral, mas 'Por isso Tiago e o Deuteronômio as citam juntas' é inferência causal; reformule como 'Tiago e Deuteronômio citam as duas chuvas'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, 'Não havia como apressá-las (v. 7)' atribui ao v. 7 algo que ele não diz; o versículo só menciona a espera do agricultor até a chuva temporã e a serôdia. Reformule como inferência da lição, sem citar o versículo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na abertura e no contexto, 'os profetas, Jó, o doente' e 'Tiago cita os profetas e Jó'; está correto. Porém 'Tiago a cuida de perto' no ensinamento é erro de redação (crase/preposição indevida); corrija para 'Tiago cuida disso de perto'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "'Todas concordam no essencial' sobre a unção (v. 15) generaliza as tradições com mais certeza do que o texto sustenta; use 'Em geral concordam' ou 'Muitas concordam'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Jó 42:10-12 diz que 'a perseverança de Jó terminou na compaixão de Deus'; Jó 42 mostra restauração, não menciona compaixão. A compaixão vem de Tg 5:11. Ajuste para 'o desfecho que o Senhor deu'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O texto de Elias em 1 Reis 18 diz 'olhe em direção ao mar' e 'sete vezes', mas 'só na sétima aparece uma nuvem' é correto; porém a lição conclui 'oração de um justo não é de gente especial, mas de gente que insiste', ligação razoável mas um pouco forçada com a insistência do servo (e não de Elias ao orar).",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na pergunta, esclarecer que quem olha para o mar é o servo, enquanto Elias ora no Carmelo, para evitar confusão.",
+     "Mencionar Tg 5:17-18 ao introduzir Elias, mostrando que a oração dele fez a chuva voltar, ligando com o tema das chuvas."
+    ],
+    "conexoes": [
+     {
+      "ref": "DEU 11:13-14",
+      "sustenta": true,
+      "motivo": "O texto fala da chuva temporã e serôdia dada por Deus no seu tempo; a ligação com o tempo pertencer a Deus é razoável."
+     },
+     {
+      "ref": "JOB 42:10-12",
+      "sustenta": true,
+      "motivo": "Mostra o desfecho do Senhor para Jó, com restauração e bênção maior no final; a compaixão vem de Tg 5:11."
+     },
+     {
+      "ref": "MAT 5:34-37",
+      "sustenta": true,
+      "motivo": "Jesus usa o 'Sim' seja 'Sim' e o 'Não' seja 'Não' ao tratar de juramentos, o mesmo de Tg 5:12."
+     },
+     {
+      "ref": "MRK 6:12-13",
+      "sustenta": true,
+      "motivo": "O texto diz que ungiam com óleo muitos enfermos e os curavam."
+     },
+     {
+      "ref": "PSA 32:5",
+      "sustenta": true,
+      "motivo": "O salmista confessa o pecado e é perdoado, o que ilumina a união entre confissão e cura em Tg 5:16."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na curiosidade, marcada como 'consenso', o texto diz que a temporã vem no outono e a serôdia na primavera, o que é dado externo à passagem. Está correto em geral, mas 'Por isso Tiago e o Deuteronômio as citam juntas' é inferência causal; reformule como 'Tiago e Deuteronômio citam as duas chuvas'.",
+    "(leve) No contexto, 'Não havia como apressá-las (v. 7)' atribui ao v. 7 algo que ele não diz; o versículo só menciona a espera do agricultor até a chuva temporã e a serôdia. Reformule como inferência da lição, sem citar o versículo.",
+    "(leve) Na abertura e no contexto, 'os profetas, Jó, o doente' e 'Tiago cita os profetas e Jó'; está correto. Porém 'Tiago a cuida de perto' no ensinamento é erro de redação (crase/preposição indevida); corrija para 'Tiago cuida disso de perto'.",
+    "(leve) 'Todas concordam no essencial' sobre a unção (v. 15) generaliza as tradições com mais certeza do que o texto sustenta; use 'Em geral concordam' ou 'Muitas concordam'.",
+    "(leve) A conexão com Jó 42:10-12 diz que 'a perseverança de Jó terminou na compaixão de Deus'; Jó 42 mostra restauração, não menciona compaixão. A compaixão vem de Tg 5:11. Ajuste para 'o desfecho que o Senhor deu'.",
+    "(leve) O texto de Elias em 1 Reis 18 diz 'olhe em direção ao mar' e 'sete vezes', mas 'só na sétima aparece uma nuvem' é correto; porém a lição conclui 'oração de um justo não é de gente especial, mas de gente que insiste', ligação razoável mas um pouco forçada com a insistência do servo (e não de Elias ao orar)."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "O melhor lugar para o pobre",
+    "passagem": [
+     "JAS",
+     2,
+     1,
+     13
+    ],
+    "chave": [
+     "JAS",
+     2,
+     13
+    ],
+    "apoio": [
+     [
+      "LEV",
+      19,
+      15,
+      18
+     ]
+    ],
+    "abertura": "Imagine a cena: a reunião já começou e duas pessoas chegam. Uma tem anel de ouro e roupas finas. A outra, roupas sujas. Tiago pergunta, sem rodeios, para onde cada uma é levada. A resposta diz muito sobre o que realmente cremos.",
+    "contexto": "Muitos entendem que Tiago escreve a cristãos de origem judaica, e o uso da palavra \"sinagoga\" para o lugar de encontro (v. 2) combina com essa leitura. A cena é simples: o rico recebe \"um bom lugar\", o pobre fica \"em pé\" ou vai sentar \"perto do estrado dos meus pés\" (v. 3). Tiago chama isso de acepção de pessoas, isto é, julgar alguém pela aparência e pela posição. O tema não era novo. A Lei já pedia que não se fosse parcial nem com o pobre nem com o grande (Lv 19:15). Tiago leva esse velho princípio para dentro da vida da comunidade, onde ele costuma ser esquecido sem que ninguém perceba.",
+    "ensinamento": [
+     "Tiago começa ligando fé e atitude: não se professa a fé em Jesus \"com acepção de pessoas\" (v. 1). Depois mostra o que acontece de fato. Quem separa os lugares pela roupa se torna um dos \"juízes com maus pensamentos\" (v. 4). Ninguém pediu esse papel, mas ele é assumido num olhar rápido. O texto não condena quem tem dinheiro. Condena o critério usado para decidir quem merece atenção.",
+     "Em seguida vem uma virada: \"Não escolheu Deus os que são pobres neste mundo para serem ricos na fé e herdeiros do Reino\" (v. 5). A comunidade desonrava o pobre (v. 6), justamente quem Deus valoriza de outro modo. Então Tiago aponta a lei real: \"Amarás o teu próximo como a ti mesmo\" (v. 8). É o mesmo mandamento de Levítico, que aparece pouco depois do aviso contra o favoritismo (Lv 19:15-18). Favoritismo e amor ao próximo não cabem no mesmo banco.",
+     "Os versículos 10 e 11 soam duros: tropeçar em um só ponto é tornar-se transgressor da lei. A ideia não é fazer ninguém desanimar, mas mostrar que o favoritismo não é um deslize pequeno. Por isso o final aponta o caminho: falar e agir como quem será julgado \"pela lei da liberdade\" (v. 12). E vem a frase central: \"A misericórdia triunfa sobre o juízo\" (v. 13). O texto avisa que o juízo é sem misericórdia para quem não usou de misericórdia. Uma leitura possível é que quem já recebeu misericórdia é chamado a oferecê-la, e é isso que a reunião deve mostrar."
+    ],
+    "palavra_chave": {
+     "termo": "Acepção de pessoas (grego prosopolemptéo)",
+     "texto": "A expressão \"acepção de pessoas\" (v. 1) vem de um termo grego ligado à ideia de ‘receber o rosto’, ou seja, tratar alguém pela aparência e não pelo que a pessoa é. Em Deuteronômio, a mesma preocupação aparece no pedido aos juízes: \"Vocês não farão acepção de pessoas no julgamento\" (Dt 1:17). Na mesma frase, o texto fala em não ter \"medo do rosto do homem\", uma imagem próxima, que lembra o peso da aparência e do poder."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "DEU",
+       1,
+       16,
+       17
+      ],
+      "texto": "No relato de Deuteronômio, Moisés fala em primeira pessoa e conta que mandou os juízes ouvirem \"tanto o pequeno quanto o grande\". É o mesmo critério de Tiago: o valor de alguém não depende do seu tamanho social."
+     },
+     {
+      "ref": [
+       "1CO",
+       1,
+       26,
+       29
+      ],
+      "texto": "Paulo lembra que Deus escolheu \"as coisas humildes do mundo\". Combina com Tiago: quem Deus chama muitas vezes não é quem o mundo põe na frente."
+     },
+     {
+      "ref": [
+       "LUK",
+       6,
+       20,
+       21
+      ],
+      "texto": "Jesus diz aos pobres que o Reino de Deus é deles. Tiago ecoa isso quando fala dos pobres como herdeiros do Reino (v. 5)."
+     },
+     {
+      "ref": [
+       "ROM",
+       13,
+       8,
+       10
+      ],
+      "texto": "Paulo resume os mandamentos em \"Você amará o seu próximo como a si mesmo\". É a mesma lei real que Tiago cita, vista como cumprimento de toda a lei."
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       7,
+       7
+      ],
+      "texto": "\"Bem-aventurados os misericordiosos, pois eles alcançarão misericórdia.\" Jesus diz de outro modo o que Tiago conclui sobre o juízo e a misericórdia."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A expressão ‘lei real’ (v. 8) costuma ser entendida como a lei do Rei, o mandamento de amar o próximo que resume os demais. Muitos estudiosos notam que Tiago ecoa de perto os ensinos de Jesus, embora raramente o cite pelo nome."
+    },
+    "pergunta": "Em que situações você decide quem merece atenção só pela aparência, pela roupa, pelo jeito de falar ou pelo que parece ter?",
+    "pergunta_grupo": "Como nossa comunidade pode garantir que quem chega sem recursos, ou sem ser conhecido, receba o mesmo acolhimento que os demais?",
+    "pratica": "Na próxima vez que entrar num lugar de encontro, procure primeiro a pessoa que parece mais sozinha. Cumprimente-a pelo nome ou pergunte o dela.",
+    "oracao": "Senhor, tu não olhas para o anel nem para a roupa. Livra-me dos julgamentos rápidos e dos critérios que me fazem escolher quem merece atenção. Ensina-me a tratar cada pessoa como tu a tratas. Que a misericórdia que recebi também chegue aos outros. Amém.",
+    "frase": "A misericórdia triunfa sobre o juízo. (Tg 2:13)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "Na seção 'ensinamento', a lição diz que o mandamento de Levítico 'aparece pouco depois do aviso contra o favoritismo (Lv 19:15-18)'. O versículo 15 é o aviso e o 18 é o mandamento, mas a frase é ambígua. Conserte para algo como 'quatro versículos depois do aviso contra o favoritismo (Lv 19:15 e 18)'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto afirma que o uso de 'sinagoga' combina com leitores de origem judaica. O versículo usa a palavra, mas a inferência é apresentada como leitura provável ('muitos entendem'). Está ressalvada, então basta manter a cautela.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A palavra-chave diz que o termo grego vem de 'receber o rosto', tratando-o como fato etimológico. O texto fornecido não traz grego nem etimologia. A frase está aceitável, mas a lição indica 'prosopolemptéo' como substantivo ('prosopolempsia' no NT), e o verbo 'prosopolempteo' aparece em Tg 2:9. Corrija para a forma correta ou suavize ('ligado à ideia de ...').",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Deuteronômio 1:16-17 diz que Moisés 'conta que mandou' os juízes. O texto não identifica o falante pelo nome nesses versículos, mas é um relato em primeira pessoa. Aceitável. Já a frase 'o valor de alguém não depende do seu tamanho social' extrapola um pouco; o texto trata de imparcialidade no julgamento. Ajuste para 'o julgamento não deve depender da posição social'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Tg 2:5 a lição cita 'Não escolheu Deus os que são pobres neste mundo...' e diz que Deus 'valoriza de outro modo' o pobre; está dentro do texto. Em 'ensinamento', 'Os versículos 10 e 11 soam duros: tropeçar em um só ponto é tornar-se transgressor da lei' mistura v. 10 (culpado de todos) e v. 11 (transgressor). Deixe claro que a expressão 'transgressor' vem do v. 11.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade com tag 'consenso', a frase 'costuma ser entendida' é boa, mas mencione que 'lei real' também pode ser lida como lei suprema; isso evita passar uma única leitura como fato.",
+     "Em 'ensinamento', o trecho 'quem já recebeu misericórdia é chamado a oferecê-la' é apresentado como leitura possível, o que está bem. Mantenha.",
+     "A abertura é uma cena imaginada; deixe claro que é adaptação do texto, para não parecer relato histórico."
+    ],
+    "conexoes": [
+     {
+      "ref": "DEU 1:16-17",
+      "sustenta": true,
+      "motivo": "O texto proíbe acepção de pessoas no julgamento e manda ouvir 'tanto o pequeno quanto o grande', o que sustenta o paralelo com Tiago."
+     },
+     {
+      "ref": "1CO 1:26-29",
+      "sustenta": true,
+      "motivo": "Paulo diz que Deus escolheu as coisas humildes e desprezadas do mundo, o que combina com Deus escolher os pobres em Tg 2:5."
+     },
+     {
+      "ref": "LUK 6:20-21",
+      "sustenta": true,
+      "motivo": "Jesus diz aos pobres que o Reino de Deus é deles, o que se liga a 'herdeiros do Reino' em Tg 2:5."
+     },
+     {
+      "ref": "ROM 13:8-10",
+      "sustenta": true,
+      "motivo": "Paulo resume os mandamentos em 'Você amará o seu próximo como a si mesmo' e chama o amor de cumprimento da lei."
+     },
+     {
+      "ref": "MAT 5:7",
+      "sustenta": true,
+      "motivo": "Os misericordiosos alcançarão misericórdia, o que espelha Tg 2:13 sobre o juízo sem misericórdia para quem não usou de misericórdia."
+     }
+    ]
+   },
+   "problemas": [
+    "nota 3 do revisor; aplique as sugestões: Na curiosidade com tag 'consenso', a frase 'costuma ser entendida' é boa, mas mencione que 'lei real' também pode ser lida como lei suprema; isso evita passar uma única leitura como fato.; Em 'ensinamento', o trecho 'quem já recebeu misericórdia é chamado a oferecê-la' é apresentado como leitura possível, o que está bem. Mantenha.; A abertura é uma cena imaginada; deixe claro que é adaptação do texto, para não parecer relato histórico.",
+    "(leve) Na seção 'ensinamento', a lição diz que o mandamento de Levítico 'aparece pouco depois do aviso contra o favoritismo (Lv 19:15-18)'. O versículo 15 é o aviso e o 18 é o mandamento, mas a frase é ambígua. Conserte para algo como 'quatro versículos depois do aviso contra o favoritismo (Lv 19:15 e 18)'.",
+    "(leve) O contexto afirma que o uso de 'sinagoga' combina com leitores de origem judaica. O versículo usa a palavra, mas a inferência é apresentada como leitura provável ('muitos entendem'). Está ressalvada, então basta manter a cautela.",
+    "(leve) A palavra-chave diz que o termo grego vem de 'receber o rosto', tratando-o como fato etimológico. O texto fornecido não traz grego nem etimologia. A frase está aceitável, mas a lição indica 'prosopolemptéo' como substantivo ('prosopolempsia' no NT), e o verbo 'prosopolempteo' aparece em Tg 2:9. Corrija para a forma correta ou suavize ('ligado à ideia de ...').",
+    "(leve) A conexão de Deuteronômio 1:16-17 diz que Moisés 'conta que mandou' os juízes. O texto não identifica o falante pelo nome nesses versículos, mas é um relato em primeira pessoa. Aceitável. Já a frase 'o valor de alguém não depende do seu tamanho social' extrapola um pouco; o texto trata de imparcialidade no julgamento. Ajuste para 'o julgamento não deve depender da posição social'.",
+    "(leve) Em Tg 2:5 a lição cita 'Não escolheu Deus os que são pobres neste mundo...' e diz que Deus 'valoriza de outro modo' o pobre; está dentro do texto. Em 'ensinamento', 'Os versículos 10 e 11 soam duros: tropeçar em um só ponto é tornar-se transgressor da lei' mistura v. 10 (culpado de todos) e v. 11 (transgressor). Deixe claro que a expressão 'transgressor' vem do v. 11."
+   ],
+   "revisao_manual": "2026-12-18 (só sugestões de estilo)"
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "A língua, uma faísca na floresta",
+    "passagem": [
+     "JAS",
+     3,
+     1,
+     12
+    ],
+    "chave": [
+     "JAS",
+     3,
+     10
+    ],
+    "apoio": [
+     [
+      "PRO",
+      18,
+      21,
+      21
+     ]
+    ],
+    "abertura": "Quantas palavras você disse hoje? Algumas ajudaram, outras feriram, e muitas você já esqueceu. Tiago pede que a gente pare e olhe para esse pequeno membro do corpo, que decide mais coisas do que imaginamos.",
+    "contexto": "Tiago escreve a cristãos que viviam a fé no dia a dia, e até aqui já falou de fé que se mostra em obras. Agora ele fala da fala. Começa com um aviso aos que ensinam: quem ensina com palavras responde por elas, e por isso receberá \"um julgamento mais severo\" (v. 1). Ele não se põe de fora: \"todos nós tropeçamos em muitas coisas\" (v. 2). Depois usa imagens do cotidiano do mundo antigo: o cavalo, o navio e o fogo. Em todas, algo pequeno conduz algo grande. Quando fala da \"Geena\" (v. 6), usa o nome de um vale perto de Jerusalém, que, segundo estudiosos, passou a ser usado como imagem de juízo.",
+    "ensinamento": [
+     "Os dois primeiros quadros são sobre direção. Um freio pequeno guia um cavalo inteiro, e \"um leme muito pequeno\" guia um navio grande, mesmo com ventos fortes (v. 3-4). A língua é assim: \"um pequeno membro\" que \"se gaba de grandes coisas\" (v. 5). O ponto é o peso que ela tem. Uma frase pode mudar o rumo de uma amizade, de uma família, de uma igreja. Tiago não suaviza: a língua também pode ser fogo, \"um mundo de iniquidade\" entre os nossos membros (v. 6).",
+     "O terceiro quadro é o mais duro: \"um pequeno fogo pode se espalhar por uma grande floresta!\" (v. 5). Quem já viu uma fofoca crescer, ou uma palavra de desprezo grudar numa pessoa por anos, entende. Tiago diz que ninguém consegue domar a língua e a chama de \"mal irrequieto\" (v. 8). Isso não é desculpa para desistir. É um convite a reconhecer que precisamos de ajuda, e a pedir a Deus o que não conseguimos sozinhos. A língua pode ferir, mas também há vida nela, como lembra o provérbio: \"A morte e a vida estão no poder da língua\" (Pv 18:21).",
+     "O centro da lição é a incoerência: \"Com ela abençoamos nosso Deus e Pai, e com ela amaldiçoamos os homens, que são feitos à imagem de Deus\" (v. 9). Louvar a Deus e desprezar quem Deus criou não combina. Tiago usa a fonte, a figueira e a videira para mostrar que uma mesma fonte não dá água doce e amarga (v. 11-12). Jesus acrescenta, em Mateus 12:34, que a boca fala da abundância do coração. Como aplicação a partir dessa fala de Jesus, podemos cuidar do coração e das palavras juntos, com paciência e sem culpa paralisante. Um passo possível é falar menos, ouvir mais e, antes de responder, perguntar se aquela palavra honra a imagem de Deus em quem a ouvirá."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       1,
+       26,
+       27
+      ],
+      "texto": "\"Deus criou o homem à sua própria imagem.\" É a razão que sustenta o argumento de Tiago: amaldiçoar uma pessoa é falar mal de alguém que traz a imagem de Deus."
+     },
+     {
+      "ref": [
+       "MAT",
+       12,
+       34,
+       37
+      ],
+      "texto": "Jesus diz que \"da abundância do coração, a boca fala\". Isso ilumina a pergunta de Tiago sobre a fonte: o que sai da boca revela algo do que está dentro, e por isso cuidar das palavras também é cuidar do coração."
+     },
+     {
+      "ref": [
+       "PSA",
+       141,
+       3,
+       3
+      ],
+      "texto": "\"Coloca uma guarda, SENHOR, à minha boca.\" Se ninguém doma a língua sozinho, esta oração mostra o caminho: pedir a Deus que vigie a porta dos lábios."
+     },
+     {
+      "ref": [
+       "PRO",
+       15,
+       1,
+       4
+      ],
+      "texto": "\"A língua suave é árvore de vida.\" Mostra o outro lado do poder da língua: a palavra branda pode trazer vida e desviar o furor."
+     },
+     {
+      "ref": [
+       "COL",
+       4,
+       6,
+       6
+      ],
+      "texto": "Paulo pede uma fala \"sempre cheia de graça, temperada com sal\". É um retrato prático do falar que Tiago deseja: palavras que sabem como responder a cada pessoa."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "‘Geena’, usada no v. 6, é o nome grego ligado a um vale ao sul de Jerusalém. Alguns estudiosos associam esse vale a imagens de juízo em textos judaicos posteriores, mas há discussão sobre como essa história se desenvolveu. Cristãos de diferentes tradições entendem de modos distintos o que a Geena significa."
+    },
+    "pergunta": "Qual palavra sua, dita ou escrita, pegou fogo e foi mais longe do que você queria? O que você diria hoje?",
+    "pergunta_grupo": "Onde vemos a língua como fogo ou como fonte de vida em nossas conversas, mensagens e na vida da comunidade?",
+    "pratica": "Hoje, antes de responder alguém em uma conversa difícil, respire fundo e faça uma pausa curta. Pergunte: isso é verdadeiro, é necessário, honra quem me ouve? Depois, responda.",
+    "oracao": "Senhor, tu conheces a minha língua e o que ela já fez. Coloca uma guarda na porta dos meus lábios. Cura o meu coração, para que dele saiam palavras de vida. Que eu bendiga a ti e respeite cada pessoa que criaste à tua imagem. Amém.",
+    "frase": "Da mesma boca procedem bênção e maldição. (Tg 3:10)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, o terceiro quadro cita \"um pequeno fogo pode se espalhar por uma grande floresta!\" como v. 5, o que está correto, mas a lição o apresenta como \"terceiro quadro\" depois de já ter usado o v. 5 para a língua; a ordem confunde, embora a referência seja válida.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade diz que a Geena é nome \"grego\" ligado a um vale; a ressalva sobre o debate está presente, mas a afirmação sobre o nome grego e sobre textos judaicos posteriores não pode ser conferida no texto bíblico fornecido.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Colossenses 4:6 afirma que é o falar \"que Tiago deseja\"; Tiago 3 não descreve isso, é uma aproximação interpretativa apresentada como retrato de Tiago.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Reordenar a explicação: tratar o fogo (v. 5-6) em sequência clara, sem chamá-lo de terceiro quadro depois de já citar o v. 5.",
+     "Na conexão de Colossenses 4:6, dizer que Paulo oferece um complemento prático ao tema de Tiago, em vez de dizer que descreve o desejo de Tiago.",
+     "Na curiosidade, deixar claro que a origem do nome e seu uso como imagem de juízo vêm de estudos históricos e não do texto bíblico."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 1:26-27",
+      "sustenta": true,
+      "motivo": "O v. 27 diz que Deus criou o homem à sua imagem, o que sustenta o argumento de Tiago em 3:9."
+     },
+     {
+      "ref": "MAT 12:34-37",
+      "sustenta": true,
+      "motivo": "O v. 34 diz que a boca fala da abundância do coração, e a ligação com o que sai da boca em Tiago 3 é adequada."
+     },
+     {
+      "ref": "PSA 141:3",
+      "sustenta": true,
+      "motivo": "O salmista pede que Deus coloque uma guarda à sua boca e vigie a porta dos seus lábios, o que corresponde à oração descrita."
+     },
+     {
+      "ref": "PRO 15:1-4",
+      "sustenta": true,
+      "motivo": "O v. 4 diz que a língua suave é árvore de vida, e o v. 1 diz que a resposta branda desvia o furor."
+     },
+     {
+      "ref": "COL 4:6",
+      "sustenta": true,
+      "motivo": "O texto pede fala cheia de graça, temperada com sal, para saber responder a cada um, o que combina com o tema, embora seja de Paulo e não de Tiago."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, o terceiro quadro cita \"um pequeno fogo pode se espalhar por uma grande floresta!\" como v. 5, o que está correto, mas a lição o apresenta como \"terceiro quadro\" depois de já ter usado o v. 5 para a língua; a ordem confunde, embora a referência seja válida.",
+    "(leve) A curiosidade diz que a Geena é nome \"grego\" ligado a um vale; a ressalva sobre o debate está presente, mas a afirmação sobre o nome grego e sobre textos judaicos posteriores não pode ser conferida no texto bíblico fornecido.",
+    "(leve) A conexão de Colossenses 4:6 afirma que é o falar \"que Tiago deseja\"; Tiago 3 não descreve isso, é uma aproximação interpretativa apresentada como retrato de Tiago."
+   ]
+  },
+  "2": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Fé sem obras: Tiago e Paulo à mesma mesa",
+    "passagem": [
+     "JAS",
+     2,
+     14,
+     26
+    ],
+    "apoio": [
+     [
+      "ROM",
+      3,
+      28,
+      28
+     ]
+    ],
+    "abertura": "Tiago diz que Abraão foi justificado pelas obras. Paulo diz que somos justificados pela fé, à parte das obras da lei. À primeira vista, parecem discordar. Vale sentar os dois à mesma mesa e ouvir com calma o que cada um quer dizer.",
+    "contexto": "Tiago escreve a cristãos de origem judaica espalhados fora da Palestina, e o tema da carta é uma fé que se vive no dia a dia. Nesta passagem ele fala a quem dizia ter fé, mas deixava o irmão necessitado sem ajuda. Ele usa uma pergunta incômoda: \"Pode essa fé salvá-lo?\" (v. 14). Depois traz dois exemplos do Antigo Testamento: Abraão, o pai do povo, e Raabe, uma mulher estrangeira de Jericó. Os dois agiram a partir do que acreditavam. Já Paulo, em Romanos, discute outra pergunta: se alguém precisa cumprir as obras da lei de Moisés para ser aceito por Deus. Os dois autores respondem a perguntas diferentes.",
+    "ensinamento": [
+     "Tiago começa com uma cena simples: um irmão sem roupa e sem comida, e alguém que diz: \"Vão em paz. Aqueçam-se e alimentem-se\" (v. 16). As palavras são boas, mas não resolvem a fome. Por isso ele conclui: \"a fé, se não tiver obras, é morta em si mesma\" (v. 17). Ele não está desprezando a fé. Está denunciando uma fé que só existe no discurso. Até os demônios sabem que Deus é um só, e tremem (v. 19). Acreditar numa ideia correta não é o mesmo que confiar em Deus.",
+     "Depois vêm Abraão e Raabe. Tiago lembra que Abraão ofereceu Isaque e diz que \"a fé cooperou com as suas obras\" (v. 22). Cita também a Escritura: \"Abraão creu em Deus, e isso lhe foi imputado como justiça\" (v. 23). Raabe recebeu os mensageiros e os enviou por outro caminho (v. 25). Nos dois casos, a confiança em Deus apareceu em um gesto concreto. A imagem final é forte: assim como o corpo sem espírito está morto, a fé sem obras também está (v. 26).",
+     "E Paulo? Ele escreve que \"o homem é justificado pela fé, à parte das obras da lei\" (Rm 3:28). Cristãos de diferentes tradições leem as duas cartas de modos próprios. Para muitos, Paulo fala da raiz, a fé que nos coloca em paz com Deus, e Tiago fala dos frutos, a vida que mostra que essa fé está viva. Outros destacam que as palavras ‘justificado’ e ‘obras’ têm sentidos um pouco diferentes em cada autor. Em quase todas as tradições, o ponto em comum é este: ninguém ganha o amor de Deus por mérito, e esse amor não nos deixa parados."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       15,
+       6,
+       6
+      ],
+      "texto": "\"Ele creu no SENHOR, que lhe creditou isso como justiça.\" É o versículo que Tiago cita (v. 23). Tanto Tiago quanto Paulo voltam a essa mesma frase, cada um com sua pergunta."
+     },
+     {
+      "ref": [
+       "GEN",
+       22,
+       9,
+       12
+      ],
+      "texto": "Abraão estende a mão para pegar a faca e o anjo o detém. Tiago vê nessa cena a fé de Abraão se mostrando em ação, pois ele não negou seu único filho."
+     },
+     {
+      "ref": [
+       "JOS",
+       2,
+       8,
+       11
+      ],
+      "texto": "Raabe confessa que \"o SENHOR, seu Deus, ele é Deus em cima nos céus e embaixo na terra\". A fé dela vem antes e aparece no gesto de proteger os mensageiros."
+     },
+     {
+      "ref": [
+       "1JN",
+       3,
+       17,
+       18
+      ],
+      "texto": "João pergunta como permanece o amor de Deus em quem vê o irmão passando necessidade e fecha o coração. Ele pede amor \"com ações e em verdade\", o mesmo alvo da cena de Tiago."
+     },
+     {
+      "ref": [
+       "EPH",
+       2,
+       8,
+       10
+      ],
+      "texto": "Paulo diz que somos salvos pela graça, \"não de obras\", mas também \"criados em Cristo Jesus para as boas obras\". Na mesma passagem estão a raiz e o fruto."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Muitos estudiosos notam que Tiago e Paulo usam a palavra ‘justificado’ com ênfases diferentes. Para uns, Paulo fala de como alguém é aceito diante de Deus, e Tiago de como essa aceitação se mostra diante das pessoas. Outros veem nos dois textos uma resposta a mal-entendidos distintos. A discussão é antiga e continua aberta."
+    },
+    "pergunta": "Em que área da sua vida você tem dito ‘vão em paz’ quando Deus talvez esteja pedindo um gesto concreto?",
+    "pergunta_grupo": "Como nossa comunidade pode tornar a fé visível para quem está passando necessidade perto de nós?",
+    "pratica": "Pense em uma pessoa próxima que está com alguma necessidade. Hoje, faça uma ação concreta por ela: uma refeição, uma visita, uma ajuda prática.",
+    "oracao": "Deus, obrigado porque a tua graça me alcança antes de qualquer obra minha. Livra-me de uma fé feita só de palavras. Que a confiança em ti me leve a gestos simples de cuidado com quem está perto de mim. Amém.",
+    "frase": "A fé, se não tiver obras, é morta em si mesma. (Tg 2:17)",
+    "chave": [
+     "JAS",
+     2,
+     17
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, afirma-se que Tiago escreve a \"cristãos de origem judaica espalhados fora da Palestina\" e que se dirige a \"quem dizia ter fé\"; nada disso consta em Tg 2:14-26, e o destinatário é apresentado com mais certeza do que o texto dado permite. Corrija para algo como \"Tiago escreve a irmãos na fé, tradicionalmente entendidos como cristãos de origem judaica\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Gn 15:6 diz-se que \"Tanto Tiago quanto Paulo voltam a essa mesma frase\", mas o texto de Romanos apresentado (3:28) não cita Gn 15:6; a afirmação sobre Paulo depende de Rm 4, que não foi fornecido. Cite Rm 4:3 ou reformule para falar só de Tiago.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Raabe, a lição diz que ela confessa a fé \"antes\" do gesto; Js 2:8-11 mostra a confissão, mas o gesto de proteger os mensageiros está fora do trecho citado. Sugestão: incluir Js 2:1-6 ou dizer que o gesto vem de outro trecho.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Mencionar que Tiago 2:23 acrescenta que Abraão foi chamado amigo de Deus, o que enriqueceria o ensinamento.",
+     "Na curiosidade, a marca de debate está bem honesta; pode-se manter como está."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 15:6",
+      "sustenta": true,
+      "motivo": "O versículo é a base da citação de Tiago em 2:23, com ligeira variação de tradução."
+     },
+     {
+      "ref": "GEN 22:9-12",
+      "sustenta": true,
+      "motivo": "Abraão pega a faca e o anjo o detém, dizendo que ele não negou seu único filho; isso sustenta a fé em ação."
+     },
+     {
+      "ref": "JOS 2:8-11",
+      "sustenta": true,
+      "motivo": "Raabe confessa que o SENHOR é Deus em cima nos céus e embaixo na terra, mostrando sua fé."
+     },
+     {
+      "ref": "1JN 3:17-18",
+      "sustenta": true,
+      "motivo": "João fala do irmão em necessidade e pede amor com ações e em verdade, paralelo direto à cena de Tiago."
+     },
+     {
+      "ref": "EPH 2:8-10",
+      "sustenta": true,
+      "motivo": "O texto diz salvos pela graça, não de obras, e criados para as boas obras: raiz e fruto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, afirma-se que Tiago escreve a \"cristãos de origem judaica espalhados fora da Palestina\" e que se dirige a \"quem dizia ter fé\"; nada disso consta em Tg 2:14-26, e o destinatário é apresentado com mais certeza do que o texto dado permite. Corrija para algo como \"Tiago escreve a irmãos na fé, tradicionalmente entendidos como cristãos de origem judaica\".",
+    "(leve) Na conexão de Gn 15:6 diz-se que \"Tanto Tiago quanto Paulo voltam a essa mesma frase\", mas o texto de Romanos apresentado (3:28) não cita Gn 15:6; a afirmação sobre Paulo depende de Rm 4, que não foi fornecido. Cite Rm 4:3 ou reformule para falar só de Tiago.",
+    "(leve) Em Raabe, a lição diz que ela confessa a fé \"antes\" do gesto; Js 2:8-11 mostra a confissão, mas o gesto de proteger os mensageiros está fora do trecho citado. Sugestão: incluir Js 2:1-6 ou dizer que o gesto vem de outro trecho."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

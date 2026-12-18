@@ -1,0 +1,26 @@
+{
+ "tipo": "escrever",
+ "pedidos": 12,
+ "estimativa": 0.402,
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ },
+ "recebido": true,
+ "ids": [
+  "escrever__jonas-o-profeta-que-fugiu__0__0",
+  "escrever__jonas-o-profeta-que-fugiu__1__0",
+  "escrever__jonas-o-profeta-que-fugiu__2__0",
+  "escrever__jonas-o-profeta-que-fugiu__3__0",
+  "escrever__jose-do-poco-ao-palacio__0__0",
+  "escrever__jose-do-poco-ao-palacio__1__0",
+  "escrever__jose-do-poco-ao-palacio__2__0",
+  "escrever__jose-do-poco-ao-palacio__3__0",
+  "escrever__jose-do-poco-ao-palacio__4__0",
+  "escrever__jose-do-poco-ao-palacio__5__0",
+  "escrever__jose-do-poco-ao-palacio__6__0",
+  "escrever__jose-do-poco-ao-palacio__7__0"
+ ],
+ "gasto_real": 0.1402,
+ "falhas": []
+}

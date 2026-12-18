@@ -1,0 +1,168 @@
+{
+ "slug": "jose-do-poco-ao-palacio",
+ "title": "José: a túnica, o poço e o palácio",
+ "family": "historias",
+ "category": "dor",
+ "icon": "path",
+ "colors": [
+  "#3b2f4f",
+  "#5a4a75",
+  "#efdcb4"
+ ],
+ "cover": "mesa",
+ "minutes": 12,
+ "description": "Oito cenas da história de José: inveja em casa, poço, prisão, palácio e uma família que volta a sentar à mesma mesa.",
+ "need": "Você foi traído por gente próxima, ou vive um tempo longo de espera sem explicação.",
+ "introducao": "A história de José ocupa quase um quarto do livro de Gênesis e é contada como um romance: um filho preferido, irmãos com inveja, um poço, a venda como escravo, uma acusação falsa, anos de prisão e, de repente, o palácio. Deus quase não fala em voz alta nesses capítulos, mas o narrador repete que ele estava com José. Esta trilha acompanha a história devagar, do sonho do adolescente às lágrimas do governador, e pergunta como Deus age quando parece calado, e o que é preciso para uma família ferida voltar a se encontrar.",
+ "levar": [
+  "Perceber como Deus age na história de José mesmo quando parece calado.",
+  "Ver que a reconciliação passa pela verdade e pela mudança real dos irmãos, e não por esquecimento.",
+  "Guardar a ideia de que a dor não tem a última palavra, sem chamar de bom o mal que foi feito."
+ ],
+ "encerramento": "Você foi do poço ao palácio e do palácio de volta à família. José não negou o que sofreu e também não deixou que a dor decidisse o fim da história. Que a mesma confiança acompanhe você nos capítulos em que Deus parece calado.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "A túnica e os sonhos",
+   "passagem": [
+    "GEN",
+    37,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    37,
+    3
+   ],
+   "foco": "A preferência de Jacó, a túnica colorida e os sonhos contados sem tato acendem a inveja dos irmãos. A lição olha para uma família real, com favoritismo e ressentimento, sem pôr toda a culpa num só lado. Que ciúme antigo ainda pesa na sua família?"
+  },
+  {
+   "titulo": "Jogado no poço",
+   "passagem": [
+    "GEN",
+    37,
+    18,
+    28
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    37,
+    28
+   ],
+   "foco": "Os irmãos planejam matar José, Rúben tenta salvá-lo, e Judá propõe vendê-lo por vinte moedas de prata. A lição mostra como a violência cresce aos poucos e como cada irmão escolhe o seu papel; vale ligar ao clamor de José que eles depois lembram. Em que momento você ficou calado diante de uma injustiça?"
+  },
+  {
+   "titulo": "O Senhor estava com José",
+   "passagem": [
+    "GEN",
+    39,
+    1,
+    23
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    39,
+    21
+   ],
+   "foco": "Escravo na casa de Potifar, José trabalha bem, recusa o assédio da patroa e acaba preso por uma acusação falsa. O narrador repete que o SENHOR estava com ele, tanto no sucesso quanto na prisão. O que muda quando a presença de Deus não é medida pelo resultado?"
+  },
+  {
+   "titulo": "Esquecido na prisão",
+   "passagem": [
+    "GEN",
+    40,
+    1,
+    23
+   ],
+   "apoio": [
+    [
+     "PSA",
+     105,
+     16,
+     22
+    ]
+   ],
+   "chave": [
+    "GEN",
+    40,
+    8
+   ],
+   "foco": "Na prisão, José escuta os sonhos do copeiro e do padeiro e dá a Deus o crédito pela interpretação. O copeiro é libertado e se esquece dele; a lição toca a experiência de ser esquecido e de continuar servindo enquanto espera. Que espera sem resposta você está vivendo agora?"
+  },
+  {
+   "titulo": "Isso não está em mim",
+   "passagem": [
+    "GEN",
+    41,
+    14,
+    32
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    41,
+    16
+   ],
+   "foco": "Tirado às pressas do calabouço, José diante do faraó diz que a resposta não vem dele, mas de Deus, e explica os anos de fartura e de fome. A lição liga humildade e competência, e mostra Deus agindo por meio do trabalho bem feito. Como você lida com o reconhecimento quando ele enfim chega?"
+  },
+  {
+   "titulo": "Os irmãos diante do governador",
+   "passagem": [
+    "GEN",
+    42,
+    1,
+    24
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    42,
+    21
+   ],
+   "foco": "A fome leva os irmãos ao Egito, e eles se curvam sem reconhecer José, cumprindo o sonho antigo. Pressionados, admitem entre si a culpa pelo irmão vendido, e José se afasta para chorar. O que a consciência deles revela sobre culpa que não foi tratada?"
+  },
+  {
+   "titulo": "Judá se oferece no lugar",
+   "passagem": [
+    "GEN",
+    44,
+    18,
+    34
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    44,
+    33
+   ],
+   "foco": "O mesmo Judá que propôs vender José agora se oferece como escravo para que Benjamim volte ao pai. A lição mostra uma mudança real de coração, que torna possível a reconciliação. Que sinais mostram que alguém realmente mudou?"
+  },
+  {
+   "titulo": "Eu sou José",
+   "passagem": [
+    "GEN",
+    45,
+    1,
+    15
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     9,
+     14
+    ]
+   ],
+   "chave": [
+    "GEN",
+    45,
+    5
+   ],
+   "foco": "José se revela, chora alto e lê a própria história à luz de Deus: foi enviado adiante para preservar vidas, como Estêvão relembra em Atos. A lição distingue perdoar de negar o mal: os irmãos erraram, e Deus ainda assim fez caminho para a vida. Que parte da sua história você ainda não consegue ler com esperança?"
+  }
+ ]
+}

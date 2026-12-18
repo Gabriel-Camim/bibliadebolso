@@ -1,0 +1,30 @@
+{% extends "_community.html" %}
+{% block title %}Amigos · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp">
+  <div class="sp-col">
+    <h1>Amigos</h1>
+    <nav class="sp-subtabs" aria-label="Amigos">
+      <a href="{{ url_for('friends.friends_page', aba='pedidos') }}" {% if tab == 'pedidos' %}aria-current="page"{% endif %}>Pedidos{% if received %} ({{ received|length }}){% endif %}</a>
+      <a href="{{ url_for('friends.friends_page', aba='sugestoes') }}" {% if tab == 'sugestoes' %}aria-current="page"{% endif %}>Sugestões</a>
+      <a href="{{ url_for('friends.friends_page', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Meus amigos</a>
+      <a href="{{ url_for('friends.friends_page', aba='bloqueados') }}" {% if tab == 'bloqueados' %}aria-current="page"{% endif %}>Bloqueados</a>
+    </nav>
+    {% if tab == 'pedidos' %}
+      {% if received %}<h2>Recebidos</h2><ul class="sp-people">{% for x in received %}<li>{% with actions='pedido' %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul>{% endif %}
+      {% if sent %}<h2>Enviados</h2><ul class="sp-people">{% for x in sent %}<li>{% with actions='enviado' %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul>{% endif %}
+    {% elif tab == 'sugestoes' %}
+      <p class="sp-note">Amigos dos seus amigos aparecem primeiro, com o número de amigos em comum. Depois, quem participa das suas comunidades e quem tem perfil aberto na mesma igreja ou cidade.</p>
+      {% if people %}<ul class="sp-people">{% for x in people %}<li>{% include '_person.html' %}</li>{% endfor %}</ul>
+      {% else %}<p class="sp-empty">Ainda sem sugestões. Elas aparecem quando você tem amigos ou participa de comunidades.</p>{% endif %}
+    {% elif tab == 'amigos' %}
+      {% if friends %}<ul class="sp-people">{% for x in friends %}<li>{% with actions='nenhuma' %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul>
+      {% else %}<p class="sp-empty">Você ainda não tem amigos aqui. Veja as sugestões.</p>{% endif %}
+    {% else %}
+      <p class="sp-note">Quem você bloqueia não vê suas publicações nem seu perfil na comunidade, e você não vê as dela. A pessoa não é avisada.</p>
+      {% if blocked %}<ul class="sp-people">{% for x in blocked %}<li>{% with actions='bloqueado' %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul>
+      {% else %}<p class="sp-empty">Ninguém bloqueado.</p>{% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

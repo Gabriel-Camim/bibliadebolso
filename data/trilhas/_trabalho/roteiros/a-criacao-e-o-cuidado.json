@@ -1,0 +1,580 @@
+{
+ "slug": "a-criacao-e-o-cuidado",
+ "title": "O jardim entregue em nossas mãos",
+ "family": "temas",
+ "category": "sabedoria",
+ "icon": "leaf",
+ "colors": [
+  "#24402e",
+  "#3c6347",
+  "#ece2b0"
+ ],
+ "cover": "arvore",
+ "minutes": 11,
+ "description": "Do jardim para cultivar e guardar ao novo céu e nova terra: o que a Bíblia diz sobre o mundo criado, o lugar humano nele e a esperança para toda a criação.",
+ "need": "Você quer ver a natureza com os olhos da fé e saber o que Deus espera do nosso cuidado com ela.",
+ "introducao": "A Bíblia começa com Deus olhando para tudo o que fez e dizendo que era muito bom, e termina com a promessa de novos céus e nova terra. No meio, o ser humano recebe um jardim para cultivar e guardar, Deus pergunta a Jó quem faz chover onde ninguém mora, os salmos convocam montes e animais para o louvor, e Paulo escreve que a criação geme esperando libertação. Esta trilha percorre esses textos para responder com calma a perguntas atuais: o mundo é só recurso? Que tipo de domínio Deus confiou a nós? Há esperança para a terra, e não só para as almas?",
+ "levar": [
+  "Ler 'dominar' e 'subjugar' à luz de 'cultivar e guardar'.",
+  "Ver a criação como algo que Deus ama por si mesma, e não só por causa de nós.",
+  "Encontrar esperança e gestos concretos de cuidado com a casa comum."
+ ],
+ "encerramento": "Você viu a criação ser chamada de muito boa, gemer e esperar. Ela não é cenário descartável: Deus a sustenta e promete renová-la. Escolha um gesto de cuidado com o lugar onde você vive e faça dele uma forma de oração.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Fontes nos vales, ninhos nos cedros",
+   "passagem": [
+    "PSA",
+    104,
+    10,
+    23
+   ],
+   "apoio": [
+    [
+     "GEN",
+     1,
+     31,
+     31
+    ]
+   ],
+   "chave": [
+    "PSA",
+    104,
+    13
+   ],
+   "foco": "O salmo passeia pela criação: fontes que dão de beber aos jumentos selvagens, aves cantando nos ramos, relva para o gado, cabras nas montanhas, leões que buscam de Deus o seu alimento, e o ser humano saindo para o trabalho. Tudo tem lugar, e o ser humano é uma criatura entre outras. Ecoa o 'muito bom' de Gênesis 1. Pergunta: quando foi a última vez que você parou para olhar a criação assim?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "MAT",
+      6,
+      26,
+      26
+     ],
+     "por_que": "Olhem as aves do céu: o Pai as alimenta. Jesus lê a criação com o mesmo olhar do salmo."
+    },
+    {
+     "ref": [
+      "PSA",
+      145,
+      15,
+      16
+     ],
+     "por_que": "Os olhos de todos esperam em ti, e tu lhes dás o alimento: os leões do salmo 104 pedem a quem dá."
+    },
+    {
+     "ref": [
+      "JOB",
+      12,
+      7,
+      10
+     ],
+     "por_que": "Pergunte aos animais e às aves, e eles ensinarão: a criação como mestra, como no passeio do salmo."
+    },
+    {
+     "ref": [
+      "GEN",
+      1,
+      29,
+      30
+     ],
+     "por_que": "Deus dá as plantas como alimento ao ser humano e a todos os animais: a mesa posta para todos."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      27,
+      28
+     ],
+     "por_que": "Os lírios do campo e a erva vestida por Deus: a beleza das coisas pequenas que o salmo também nota."
+    },
+    {
+     "ref": [
+      "PSA",
+      65,
+      9,
+      13
+     ],
+     "por_que": "Deus rega a terra, os campos se cobrem de rebanhos e os vales de trigo: outro salmo da criação cuidada."
+    }
+   ]
+  },
+  {
+   "titulo": "A terra é minha",
+   "passagem": [
+    "LEV",
+    25,
+    18,
+    24
+   ],
+   "apoio": [
+    [
+     "GEN",
+     2,
+     15,
+     15
+    ],
+    [
+     "GEN",
+     1,
+     28,
+     28
+    ]
+   ],
+   "chave": [
+    "LEV",
+    25,
+    23
+   ],
+   "foco": "Deus diz que a terra não pode ser vendida para sempre, porque é dele, e o povo vive nela como estrangeiro e hóspede. A promessa de fartura vem junto com a confiança de descansar a terra. Ligue com Gênesis: o ser humano recebe domínio (Gn 1:28), mas para cultivar e guardar (Gn 2:15), como quem cuida do que é de outro. Pergunta: como você trataria o seu lugar se soubesse que é emprestado?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      24,
+      1,
+      2
+     ],
+     "por_que": "Do SENHOR é a terra e tudo o que nela existe: a mesma razão de Levítico para não vender a terra para sempre."
+    },
+    {
+     "ref": [
+      "EXO",
+      23,
+      10,
+      11
+     ],
+     "por_que": "No sétimo ano a terra descansa e os pobres e os animais comem do que ela der: descanso que cuida de todos."
+    },
+    {
+     "ref": [
+      "1CH",
+      29,
+      14,
+      15
+     ],
+     "por_que": "Tudo vem de ti; somos estrangeiros e peregrinos diante de ti: Davi diz o que Levítico ensina sobre a terra."
+    },
+    {
+     "ref": [
+      "DEU",
+      20,
+      19,
+      19
+     ],
+     "por_que": "Nem na guerra se corta a árvore frutífera: o cuidado com a terra põe limites até no conflito."
+    },
+    {
+     "ref": [
+      "DEU",
+      22,
+      6,
+      7
+     ],
+     "por_que": "Quem encontra um ninho deixa a mãe ir e fica só com os filhotes: cuidado que garante o futuro da criação."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      12,
+      12
+     ],
+     "por_que": "Sou estrangeiro e peregrino contigo, como os meus pais: a condição de hóspede que Levítico 25 descreve."
+    }
+   ]
+  },
+  {
+   "titulo": "Chuva onde ninguém mora",
+   "passagem": [
+    "JOB",
+    38,
+    25,
+    41
+   ],
+   "apoio": [],
+   "chave": [
+    "JOB",
+    38,
+    26
+   ],
+   "foco": "Deus responde a Jó com perguntas sobre chuva, gelo, estrelas, leoas e filhotes de corvo. Ele faz chover no deserto onde não há ninguém: a criação tem valor para Deus mesmo longe dos olhos humanos. A lição pode mostrar como isso coloca o ser humano em seu tamanho. Pergunta: o que este olhar de Deus muda no seu?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JOB",
+      39,
+      1,
+      4
+     ],
+     "por_que": "Deus continua: você sabe quando as cabras montesas dão cria? Ele cuida de nascimentos que ninguém vê."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      24,
+      24
+     ],
+     "por_que": "Observem os corvos: não semeiam nem colhem, e Deus os alimenta. Eco dos filhotes de corvo de Jó."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      45,
+      45
+     ],
+     "por_que": "O Pai faz chover sobre justos e injustos: a chuva de Deus não segue o merecimento humano."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      12,
+      14
+     ],
+     "por_que": "Quem mediu as águas na concha da mão? Perguntas que, como as de Jó, mostram a medida do Criador."
+    },
+    {
+     "ref": [
+      "PSA",
+      8,
+      3,
+      4
+     ],
+     "por_que": "Diante do céu e das estrelas, o que é o ser humano? O mesmo espanto que põe a pessoa em seu tamanho."
+    },
+    {
+     "ref": [
+      "JOB",
+      42,
+      1,
+      6
+     ],
+     "por_que": "Jó responde: eu falei do que não entendia, agora os meus olhos te veem. O fruto das perguntas de Deus."
+    }
+   ]
+  },
+  {
+   "titulo": "Montes, cedros e animais louvam",
+   "passagem": [
+    "PSA",
+    148,
+    1,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    148,
+    5
+   ],
+   "foco": "O salmo chama anjos, sol, monstros marinhos, granizo, montes, árvores, animais, reis e crianças para louvar. A criação inteira é um coral, e o ser humano canta junto, não sozinho. Pergunta: como seria passar um tempo ao ar livre ouvindo esse coral?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      19,
+      1,
+      4
+     ],
+     "por_que": "Os céus contam a glória de Deus sem palavras: a criação louva também em outro salmo."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      12,
+      12
+     ],
+     "por_que": "Montes e colinas cantam e as árvores do campo batem palmas: o coral da criação em Isaías."
+    },
+    {
+     "ref": [
+      "REV",
+      5,
+      13,
+      13
+     ],
+     "por_que": "Toda criatura no céu, na terra e no mar louva o Cordeiro: o salmo 148 cumprido no fim."
+    },
+    {
+     "ref": [
+      "PSA",
+      96,
+      11,
+      13
+     ],
+     "por_que": "Alegrem-se os céus, exulte o campo, cantem as árvores diante do SENHOR: mais vozes para o coral."
+    },
+    {
+     "ref": [
+      "LUK",
+      19,
+      37,
+      40
+     ],
+     "por_que": "Se estes se calarem, as pedras clamarão: até a criação inanimada está pronta para louvar."
+    },
+    {
+     "ref": [
+      "PSA",
+      150,
+      6,
+      6
+     ],
+     "por_que": "Tudo o que tem fôlego louve o SENHOR: o fecho do saltério une todos os viventes."
+    },
+    {
+     "ref": [
+      "ROM",
+      1,
+      20,
+      20
+     ],
+     "por_que": "Os atributos invisíveis de Deus se percebem pelas coisas criadas: a criação fala de quem a fez."
+    }
+   ]
+  },
+  {
+   "titulo": "Nele tudo subsiste",
+   "passagem": [
+    "COL",
+    1,
+    15,
+    20
+   ],
+   "apoio": [
+    [
+     "JHN",
+     1,
+     3,
+     3
+    ]
+   ],
+   "chave": [
+    "COL",
+    1,
+    17
+   ],
+   "foco": "O hino diz que tudo foi criado por Cristo e para ele, que nele tudo se mantém, e que Deus quer reconciliar consigo todas as coisas, na terra e nos céus. A salvação tem horizonte cósmico. Pergunta: o que significa para o cuidado com a terra que Cristo seja o seu princípio e o seu destino?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "HEB",
+      1,
+      1,
+      3
+     ],
+     "por_que": "O Filho, por meio de quem Deus fez o universo, sustenta todas as coisas pela sua palavra."
+    },
+    {
+     "ref": [
+      "PRO",
+      8,
+      27,
+      31
+     ],
+     "por_que": "A Sabedoria estava junto de Deus na criação, alegrando-se com o mundo habitado."
+    },
+    {
+     "ref": [
+      "1CO",
+      8,
+      6,
+      6
+     ],
+     "por_que": "Um só Senhor, Jesus Cristo, por meio de quem são todas as coisas: a mesma fé do hino de Colossenses."
+    },
+    {
+     "ref": [
+      "EPH",
+      1,
+      9,
+      10
+     ],
+     "por_que": "Deus quer reunir em Cristo todas as coisas, as do céu e as da terra: a reconciliação cósmica."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      1,
+      5
+     ],
+     "por_que": "Um novo céu e uma nova terra: eis que faço novas todas as coisas. O destino da criação."
+    },
+    {
+     "ref": [
+      "ACT",
+      17,
+      24,
+      28
+     ],
+     "por_que": "O Deus que fez o mundo dá a todos vida e fôlego; nele vivemos e nos movemos."
+    }
+   ]
+  },
+  {
+   "titulo": "Terra, não tenha medo",
+   "passagem": [
+    "JOL",
+    2,
+    21,
+    27
+   ],
+   "apoio": [
+    [
+     "ROM",
+     8,
+     19,
+     22
+    ]
+   ],
+   "chave": [
+    "JOL",
+    2,
+    21
+   ],
+   "foco": "Depois de uma praga de gafanhotos, Deus fala à própria terra e aos animais do campo: não tenham medo, os pastos vão brotar, as árvores darão fruto, e os anos perdidos serão restituídos. A criação sofre junto com o povo e é consolada junto com ele. Paulo diz que a criação geme como em dores de parto, esperando libertação. Pergunta: você ouve o gemido da criação ao seu redor?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JOL",
+      1,
+      18,
+      20
+     ],
+     "por_que": "No capítulo anterior, o gado geme e os animais do campo clamam a Deus: a terra sofria junto com o povo."
+    },
+    {
+     "ref": [
+      "HOS",
+      4,
+      1,
+      3
+     ],
+     "por_que": "A terra pranteia e os animais desfalecem porque não há fidelidade: o pecado humano fere a criação."
+    },
+    {
+     "ref": [
+      "JER",
+      12,
+      4,
+      4
+     ],
+     "por_que": "Até quando a terra vai prantear? Animais e aves perecem pela maldade dos moradores."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      1,
+      2
+     ],
+     "por_que": "O deserto se alegra e floresce: a mesma consolação da terra que Joel anuncia."
+    },
+    {
+     "ref": [
+      "REV",
+      22,
+      1,
+      2
+     ],
+     "por_que": "O rio da vida e a árvore que dá fruto todo mês e folhas para curar as nações: a terra restaurada."
+    },
+    {
+     "ref": [
+      "PSA",
+      104,
+      29,
+      30
+     ],
+     "por_que": "Envias o teu Espírito e renovas a face da terra: Deus é quem faz a criação reviver."
+    }
+   ]
+  },
+  {
+   "titulo": "Uma aliança com os animais do campo",
+   "passagem": [
+    "HOS",
+    2,
+    18,
+    23
+   ],
+   "apoio": [
+    [
+     "ISA",
+     65,
+     17,
+     25
+    ]
+   ],
+   "chave": [
+    "HOS",
+    2,
+    18
+   ],
+   "foco": "Oseias anuncia um dia em que Deus fará aliança com animais, aves e répteis, quebrará as armas e fará o povo repousar em segurança. Céus, terra, trigo e vinho respondem uns aos outros numa cadeia de bênção. Isaías 65 fala de novos céus e nova terra. Leia como poesia profética, sem calendários. Pergunta: que gesto de hoje antecipa esse mundo reconciliado?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      11,
+      6,
+      9
+     ],
+     "por_que": "O lobo com o cordeiro e a criança junto à serpente: o mundo reconciliado que Oseias também vê."
+    },
+    {
+     "ref": [
+      "GEN",
+      9,
+      9,
+      11
+     ],
+     "por_que": "Deus faz aliança com Noé e com todos os seres vivos: Oseias retoma a aliança que inclui os animais."
+    },
+    {
+     "ref": [
+      "MIC",
+      4,
+      3,
+      4
+     ],
+     "por_que": "Espadas viram arados e cada um senta sob a sua videira sem medo: armas quebradas e segurança."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      9,
+      10
+     ],
+     "por_que": "Deus faz cessar as guerras, quebra o arco e a lança: o mesmo gesto que Oseias anuncia."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      25,
+      27
+     ],
+     "por_que": "Uma aliança de paz: segurança no deserto, chuvas de bênção e árvores que dão fruto."
+    },
+    {
+     "ref": [
+      "ZEC",
+      8,
+      12,
+      12
+     ],
+     "por_que": "A videira dará fruto, a terra dará produto e o céu dará orvalho: a cadeia de bênção de Oseias."
+    }
+   ]
+  }
+ ]
+}

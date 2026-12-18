@@ -1,0 +1,143 @@
+{
+ "slug": "videira-vinha-e-fruto",
+ "title": "Eu sou a videira",
+ "family": "imagens",
+ "category": "jesus",
+ "icon": "leaf",
+ "colors": [
+  "#45213a",
+  "#683556",
+  "#f0dcc0"
+ ],
+ "cover": "colinas",
+ "minutes": 10,
+ "description": "A vinha guardada por Deus, a videira trazida do Egito, os trabalhadores da última hora e Jesus, a videira verdadeira: uma imagem sobre cuidado, frutos e permanência.",
+ "need": "Você quer uma vida que dê fruto de verdade, e não só atividade e cansaço.",
+ "introducao": "Nas colinas de Israel, as vinhas exigiam anos de trabalho antes da primeira colheita: cavar, tirar pedras, plantar, cercar, podar. Não é à toa que a vinha virou imagem do povo de Deus e do cuidado dele. Esta trilha começa com o cântico de Isaías sobre a vinha que o próprio Deus guarda, passa pelo salmo que pede a Deus que visite a videira devastada e por Oseias, que promete um povo florescendo como a videira. Depois vêm a parábola dos trabalhadores contratados em horas diferentes e João 15, onde Jesus, a videira, chama os discípulos de amigos escolhidos para dar fruto. Termina com o fruto do Espírito. A pergunta: que fruto a sua vida tem dado, e de onde vem a seiva?",
+ "levar": [
+  "Conhecer a vinha como imagem bíblica do povo cuidado por Deus.",
+  "Entender o fruto como resultado de permanecer em Cristo, não de esforço isolado.",
+  "Ver a poda e a espera como parte do crescimento."
+ ],
+ "encerramento": "Você andou por vinhas antigas e chegou à videira verdadeira. O fruto não nasce da pressa, e sim de permanecer ligado a quem dá a seiva. Escolha um momento diário, mesmo curto, para apenas permanecer com ele.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Uma vinha que Deus guarda",
+   "passagem": [
+    "ISA",
+    27,
+    2,
+    6
+   ],
+   "apoio": [
+    [
+     "ISA",
+     5,
+     1,
+     7
+    ]
+   ],
+   "chave": [
+    "ISA",
+    27,
+    3
+   ],
+   "foco": "Em Isaías 5, Deus canta com tristeza sobre uma vinha que deu uvas azedas. Aqui o canto é outro: o próprio Senhor se diz guarda da vinha, que rega a cada momento e protege noite e dia, e promete que Israel vai florescer e encher o mundo de fruto. Leia os dois cânticos juntos. Pergunta: você se vê mais como vinha que decepciona ou como vinha que Deus guarda?"
+  },
+  {
+   "titulo": "Visita esta videira",
+   "passagem": [
+    "PSA",
+    80,
+    8,
+    19
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    80,
+    14
+   ],
+   "foco": "O salmista conta a história de Israel como uma videira trazida do Egito que encheu a terra e depois foi devastada por javalis. Ele não acusa os outros: pede que Deus se volte, olhe e visite. O refrão pede que o rosto de Deus resplandeça. Pergunta: que parte da sua vida parece um muro derrubado?"
+  },
+  {
+   "titulo": "Florescerão como a videira",
+   "passagem": [
+    "HOS",
+    14,
+    4,
+    9
+   ],
+   "apoio": [],
+   "chave": [
+    "HOS",
+    14,
+    7
+   ],
+   "foco": "No fim de um livro duro, Deus promete curar a infidelidade do povo e amá-lo de graça. Ele será como orvalho, e Israel florescerá como o lírio e a videira, com raízes como as do Líbano. O fruto vem de Deus: 'de mim procede o seu fruto' (v. 8). Pergunta: o que muda pensar que o seu fruto começa no amor gratuito de Deus?"
+  },
+  {
+   "titulo": "Os trabalhadores da última hora",
+   "passagem": [
+    "MAT",
+    20,
+    1,
+    16
+   ],
+   "apoio": [
+    [
+     "MAT",
+     21,
+     28,
+     31
+    ]
+   ],
+   "chave": [
+    "MAT",
+    20,
+    15
+   ],
+   "foco": "O dono da vinha sai várias vezes para contratar desocupados e, no fim, paga a todos o mesmo. Os primeiros reclamam, e ele pergunta se o olho deles é mau porque ele é bom. A graça escandaliza quem conta horas. A parábola dos dois filhos (Mt 21) mostra a mesma vinha aberta a quem muda de ideia. Pergunta: você se identifica mais com quem chegou cedo ou com quem chegou tarde?"
+  },
+  {
+   "titulo": "Escolhidos para dar fruto",
+   "passagem": [
+    "JHN",
+    15,
+    12,
+    17
+   ],
+   "apoio": [
+    [
+     "JHN",
+     15,
+     4,
+     5
+    ]
+   ],
+   "chave": [
+    "JHN",
+    15,
+    16
+   ],
+   "foco": "Logo depois de dizer que é a videira e os discípulos são os ramos, Jesus explica qual é o fruto: amar uns aos outros como ele amou, a ponto de dar a vida. Ele os chama de amigos e lembra que foi ele quem os escolheu, para que deem fruto que permaneça. Pergunta: o seu fruto tem se parecido com amor ou com produtividade?"
+  },
+  {
+   "titulo": "O fruto do Espírito",
+   "passagem": [
+    "GAL",
+    5,
+    16,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "GAL",
+    5,
+    22
+   ],
+   "foco": "Paulo contrasta as obras da carne com o fruto do Espírito, no singular: amor, alegria, paz, paciência, benignidade, bondade, fé, mansidão e domínio próprio. Fruto cresce; não se fabrica. A lição pode ligar com a videira de João 15. Pergunta: qual destas características você mais deseja ver crescer?"
+  }
+ ]
+}

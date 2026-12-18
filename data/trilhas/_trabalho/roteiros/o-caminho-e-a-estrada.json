@@ -1,0 +1,150 @@
+{
+ "slug": "o-caminho-e-a-estrada",
+ "title": "Fé que se aprende pelo caminho",
+ "family": "imagens",
+ "category": "rumo",
+ "icon": "path",
+ "colors": [
+  "#3e3a2a",
+  "#615a40",
+  "#efe1bc"
+ ],
+ "cover": "encontro",
+ "minutes": 10,
+ "description": "Um servo guiado no caminho, a vereda que brilha como a aurora, a estrada santa no deserto e Jesus caminhando com dois amigos tristes: a fé como jornada.",
+ "need": "Você está numa encruzilhada, ou sente que perdeu o rumo, e quer saber como Deus guia os passos.",
+ "introducao": "Antes de serem chamados de cristãos, os seguidores de Jesus eram conhecidos como 'os do Caminho'. A imagem vem de longe. O servo de Abraão viaja para uma terra distante e descobre que foi guiado no caminho. Provérbios compara a vereda dos justos à luz da aurora, Isaías promete uma voz que diz 'este é o caminho' e uma estrada santa atravessando o deserto. Jesus se aproxima de dois discípulos tristes na estrada de Emaús, e Hebreus fala de um caminho novo e vivo aberto por ele. Esta trilha percorre essas estradas. A pergunta não é só para onde você vai, mas com quem e de que jeito você caminha.",
+ "levar": [
+  "Ver a fé bíblica como caminho percorrido, não só como ideias aceitas.",
+  "Reconhecer as escolhas diárias que formam um caminho de vida.",
+  "Perceber que Jesus caminha junto, mesmo quando não é reconhecido."
+ ],
+ "encerramento": "Você caminhou de Harã a Emaús. Em todas as estradas, Deus foi à frente ou ao lado, mesmo quando ninguém o reconhecia. Dê hoje um passo concreto na direção que você já sabe ser a certa e confie o resto do caminho a ele.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Guiado no caminho",
+   "passagem": [
+    "GEN",
+    24,
+    10,
+    27
+   ],
+   "apoio": [
+    [
+     "GEN",
+     12,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "GEN",
+    24,
+    27
+   ],
+   "foco": "O servo de Abraão viaja para buscar uma esposa para Isaque e, junto ao poço, faz uma oração simples pedindo um sinal. Rebeca aparece e oferece água até aos camelos, gesto de generosidade concreta. O servo adora: o Senhor me guiou no caminho. A viagem dele continua a de Abraão, que saiu sem saber para onde ia. Pergunta: em que trecho recente você percebe que foi guiado?"
+  },
+  {
+   "titulo": "A vereda que brilha como a aurora",
+   "passagem": [
+    "PRO",
+    4,
+    10,
+    19
+   ],
+   "apoio": [
+    [
+     "PSA",
+     1,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "PRO",
+    4,
+    18
+   ],
+   "foco": "Um pai ensina o filho a escolher o caminho da sabedoria e a nem passar perto da vereda dos maus. A imagem central é de luz que cresce: o caminho dos justos é como a aurora, que brilha cada vez mais até ser dia. O caminho dos ímpios é escuro e faz tropeçar. Pergunta: em que direção apontam as suas pequenas escolhas diárias?"
+  },
+  {
+   "titulo": "Este é o caminho, andem nele",
+   "passagem": [
+    "ISA",
+    30,
+    15,
+    21
+   ],
+   "apoio": [
+    [
+     "JER",
+     6,
+     16,
+     16
+    ]
+   ],
+   "chave": [
+    "ISA",
+    30,
+    21
+   ],
+   "foco": "O povo queria fugir em cavalos velozes, mas Deus dizia que a força estava na volta e no descanso. Mesmo assim, ele espera para ter compaixão e promete: quando vocês se desviarem para a direita ou para a esquerda, ouvirão uma voz atrás dizendo 'este é o caminho'. Pergunta: que pressa sua tem abafado essa voz?"
+  },
+  {
+   "titulo": "Uma estrada santa no deserto",
+   "passagem": [
+    "ISA",
+    35,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "ISA",
+    35,
+    8
+   ],
+   "foco": "O deserto floresce, mãos fracas são fortalecidas, cegos veem e coxos saltam, e uma estrada chamada Caminho Santo leva os resgatados de volta a Sião com cânticos. Nem os simples se perdem nela. Pergunta: que trecho deserto do seu caminho precisa ouvir esta promessa?"
+  },
+  {
+   "titulo": "Ele caminhou com eles",
+   "passagem": [
+    "LUK",
+    24,
+    13,
+    27
+   ],
+   "apoio": [
+    [
+     "JHN",
+     14,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "LUK",
+    24,
+    15
+   ],
+   "foco": "Dois discípulos voltam para casa decepcionados: 'nós esperávamos'. Jesus se aproxima e caminha com eles sem ser reconhecido, pergunta, escuta e só depois explica as Escrituras. O foco aqui é a estrada, antes da mesa. Jesus dirá também: eu sou o caminho. Pergunta: que esperança frustrada você está carregando nesta estrada?"
+  },
+  {
+   "titulo": "Um caminho novo e vivo",
+   "passagem": [
+    "HEB",
+    10,
+    19,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "HEB",
+    10,
+    20
+   ],
+   "foco": "Hebreus diz que Jesus abriu um caminho novo e vivo até a presença de Deus, e logo tira as consequências: aproximar-se com confiança, segurar firme a esperança e não abandonar os encontros, incentivando uns aos outros. Ninguém faz esse caminho sozinho. Pergunta: quem caminha com você, e a quem você pode encorajar esta semana?"
+  }
+ ]
+}

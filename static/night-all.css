@@ -275,3 +275,10 @@
 :root[data-theme="night"] .pw-toggle:hover{background:#ffffff14}
 :root[data-theme="night"] .pw-toggle[aria-pressed="true"]{color:#f0cf86}
 
+/* Comunidade: aba ativa e avatares legíveis no escuro */
+:root[data-theme="night"] .sp-tabs a[aria-current="page"]{background:#d8b56a;color:#1b241d;border-color:transparent}
+:root[data-theme="night"] .sp-avatar{background:#2f4a3a;color:#f0dfb4}
+:root[data-theme="night"] .sp-subtabs a[aria-current="page"]{border-bottom-color:#d8b56a}
+/* Capas ilustradas das trilhas: um pouco menos de brilho no escuro, para não ofuscar */
+:root[data-theme="night"] .cv-img{filter:brightness(.86) saturate(.92)}
+

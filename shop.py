@@ -1780,6 +1780,11 @@ def scheduled_tasks():
     if not expected or not secrets.compare_digest(given.encode(), expected.encode()):
         abort(404)
     result = dict(emails=flush_emails(), reminders=remind_abandoned())
+    try:                                    # avisos da comunidade por e-mail, no mesmo agendador
+        import social_mail
+        result["comunidade"] = social_mail.flush()
+    except Exception:                       # a loja não para por causa da comunidade
+        current_app.logger.warning("Falha ao enviar os avisos da comunidade por e-mail.")
     if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]

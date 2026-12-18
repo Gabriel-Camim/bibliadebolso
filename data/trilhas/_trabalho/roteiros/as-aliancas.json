@@ -1,0 +1,675 @@
+{
+ "slug": "as-aliancas",
+ "title": "Do arco-íris à nova aliança",
+ "family": "temas",
+ "category": "rumo",
+ "icon": "emblem",
+ "colors": [
+  "#3a2f52",
+  "#574a78",
+  "#efe0b4"
+ ],
+ "cover": "encontro",
+ "minutes": 12,
+ "description": "De Noé à última ceia: as promessas com que Deus se amarra a pessoas, a um povo e a toda a criação, e o que muda quando a aliança passa a ser escrita no coração.",
+ "need": "Você quer entender o fio que costura a Bíblia, ou precisa saber se Deus cumpre o que promete.",
+ "introducao": "Aliança é uma palavra antiga para um vínculo que não depende só do humor do dia. Na Bíblia, quem toma a iniciativa é quase sempre Deus: ele se compromete com Noé e com todos os seres vivos, com Abraão sob as estrelas, com um povo recém-saído da escravidão, com a casa de Davi. Os profetas falam de uma aliança nova, gravada por dentro, e Jesus a liga ao pão e ao cálice. Esta trilha percorre essas alianças em ordem, com seus sinais (arco-íris, fogo, sangue, mesa) e com a pergunta que atravessa todas: o que significa pertencer a alguém que não desiste?",
+ "levar": [
+  "Reconhecer as grandes alianças da Bíblia e o sinal de cada uma.",
+  "Ver que, em quase todas, Deus se compromete antes de pedir qualquer coisa.",
+  "Entender a promessa de uma aliança escrita no coração e como o Novo Testamento a lê em Jesus."
+ ],
+ "encerramento": "Você passou do arco-íris ao cálice. Em cada aliança Deus se amarrou primeiro, mesmo sabendo que o povo falharia. Guarde um sinal dessas promessas por perto e lembre que você também pertence a essa história.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Um arco na nuvem",
+   "passagem": [
+    "GEN",
+    9,
+    8,
+    17
+   ],
+   "apoio": [
+    [
+     "GEN",
+     8,
+     21,
+     22
+    ],
+    [
+     "ISA",
+     54,
+     9,
+     10
+    ]
+   ],
+   "chave": [
+    "GEN",
+    9,
+    13
+   ],
+   "foco": "Depois do dilúvio, Deus faz aliança não só com Noé, mas com todo ser vivo, e quem se compromete a lembrar é o próprio Deus (v. 15-16). Antes, ele já tinha decidido que plantio e colheita, dia e noite não cessariam (Gn 8:22). Isaías 54 transforma essa promessa em consolo para um povo ferido. Pergunta de vida: o que muda saber que Deus se obriga a lembrar?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      2,
+      23,
+      24
+     ],
+     "por_que": "Deus ouve o gemido dos escravos e se lembra da sua aliança: o Deus que se obriga a lembrar age."
+    },
+    {
+     "ref": [
+      "PSA",
+      105,
+      8,
+      10
+     ],
+     "por_que": "Ele se lembra para sempre da sua aliança, por mil gerações: lembrar é o compromisso de Deus."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      72,
+      73
+     ],
+     "por_que": "Zacarias canta que Deus se lembrou da sua santa aliança: a memória de Deus chega ao Novo Testamento."
+    },
+    {
+     "ref": [
+      "EZK",
+      1,
+      28,
+      28
+     ],
+     "por_que": "A glória do SENHOR aparece como o arco nas nuvens em dia de chuva: o sinal de Noé vira imagem de Deus."
+    },
+    {
+     "ref": [
+      "REV",
+      4,
+      3,
+      3
+     ],
+     "por_que": "Um arco-íris envolve o trono de Deus: a promessa de Gênesis 9 está no centro da visão final."
+    },
+    {
+     "ref": [
+      "HOS",
+      2,
+      18,
+      18
+     ],
+     "por_que": "Oseias anuncia uma aliança com os animais do campo, as aves e os répteis: a aliança com todo ser vivo continua."
+    }
+   ]
+  },
+  {
+   "titulo": "Fogo entre os animais partidos",
+   "passagem": [
+    "GEN",
+    15,
+    7,
+    18
+   ],
+   "apoio": [
+    [
+     "GEN",
+     15,
+     5,
+     6
+    ],
+    [
+     "GAL",
+     3,
+     6,
+     9
+    ]
+   ],
+   "chave": [
+    "GEN",
+    15,
+    18
+   ],
+   "foco": "Abrão pergunta como saberá que a promessa vai se cumprir. Deus responde com um rito antigo de aliança: os animais partidos ao meio, e só uma tocha de fogo, sinal de Deus, passa entre as metades. Deus assume sozinho o risco do compromisso. Logo antes, Abrão creu ao contar as estrelas (v. 6), texto que Paulo retoma. Pergunta: o que significa confiar numa promessa que Deus garante sozinho?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JER",
+      34,
+      18,
+      18
+     ],
+     "por_que": "Deus fala dos que passaram entre as metades do bezerro e quebraram a aliança: o mesmo rito de Gênesis 15."
+    },
+    {
+     "ref": [
+      "HEB",
+      6,
+      13,
+      18
+     ],
+     "por_que": "Não tendo ninguém maior, Deus jurou por si mesmo a Abraão: a promessa garantida só por ele."
+    },
+    {
+     "ref": [
+      "ROM",
+      4,
+      20,
+      21
+     ],
+     "por_que": "Abraão não duvidou, plenamente convencido de que Deus podia cumprir o que prometera."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      1,
+      3
+     ],
+     "por_que": "O chamado e a primeira promessa a Abrão: terra, descendência e bênção, que a aliança de Gênesis 15 sela."
+    },
+    {
+     "ref": [
+      "EXO",
+      13,
+      21,
+      22
+     ],
+     "por_que": "Deus guia o povo numa coluna de fogo à noite: o fogo como sinal da presença, como a tocha entre os animais."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      6,
+      7
+     ],
+     "por_que": "Estêvão relembra a palavra a Abraão sobre a escravidão e a saída do povo: a aliança já apontava para o Êxodo."
+    }
+   ]
+  },
+  {
+   "titulo": "Sangue, livro e uma refeição no monte",
+   "passagem": [
+    "EXO",
+    24,
+    3,
+    11
+   ],
+   "apoio": [
+    [
+     "EXO",
+     19,
+     4,
+     6
+    ],
+    [
+     "HEB",
+     9,
+     18,
+     22
+    ]
+   ],
+   "chave": [
+    "EXO",
+    24,
+    8
+   ],
+   "foco": "No Sinai, a aliança começa pela lembrança do que Deus já fez (Êx 19:4-6) e é selada com leitura em voz alta, um sim do povo, sangue aspergido e, no fim, uma refeição diante de Deus (v. 11). Mostre a força da expressão 'sangue da aliança', que Jesus retomará na ceia. Pergunta: que lugar tem o compromisso dito em voz alta na sua fé?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "MAT",
+      26,
+      27,
+      28
+     ],
+     "por_que": "Jesus chama o cálice de meu sangue da nova aliança: ecoa o sangue da aliança que Moisés aspergiu no Sinai."
+    },
+    {
+     "ref": [
+      "ZEC",
+      9,
+      11,
+      11
+     ],
+     "por_que": "Por causa do sangue da sua aliança, Deus liberta os prisioneiros da cova: a aliança selada com sangue gera esperança."
+    },
+    {
+     "ref": [
+      "DEU",
+      5,
+      2,
+      4
+     ],
+     "por_que": "O SENHOR fez aliança conosco em Horebe e falou face a face no monte: a aliança renovada para a geração seguinte."
+    },
+    {
+     "ref": [
+      "NEH",
+      8,
+      5,
+      6
+     ],
+     "por_que": "Esdras abre o livro diante de todos e o povo responde Amém: leitura em voz alta e resposta, como no Sinai."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      2,
+      2
+     ],
+     "por_que": "Escolhidos para obedecer e ser aspergidos com o sangue de Jesus: Pedro usa a imagem de Êxodo 24."
+    },
+    {
+     "ref": [
+      "DEU",
+      12,
+      7,
+      7
+     ],
+     "por_que": "Comer diante do SENHOR e se alegrar com a família: a refeição diante de Deus segue como parte da aliança."
+    }
+   ]
+  },
+  {
+   "titulo": "Escolham hoje a quem servir",
+   "passagem": [
+    "JOS",
+    24,
+    14,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "JOS",
+    24,
+    15
+   ],
+   "foco": "Já na terra prometida, Josué reúne o povo em Siquém e renova a aliança. Ele não facilita: lembra que Deus é santo e pede que joguem fora os outros deuses. O povo responde três vezes que vai servir ao Senhor, e a aliança é registrada. Pergunta: que 'outros deuses' disputam a sua lealdade e precisam ser deixados?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1KI",
+      18,
+      21,
+      21
+     ],
+     "por_que": "Até quando vocês vão vacilar entre duas opiniões? Elias faz ao povo a pergunta de Josué."
+    },
+    {
+     "ref": [
+      "DEU",
+      30,
+      15,
+      20
+     ],
+     "por_que": "Ponho diante de vocês a vida e a morte; escolham a vida, amando o SENHOR: a mesma escolha posta ao povo."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      24,
+      24
+     ],
+     "por_que": "Ninguém pode servir a dois senhores: Jesus resume a exigência de Josué."
+    },
+    {
+     "ref": [
+      "1TH",
+      1,
+      9,
+      9
+     ],
+     "por_que": "Os tessalonicenses deixaram os ídolos para servir ao Deus vivo: jogar fora os outros deuses, no Novo Testamento."
+    },
+    {
+     "ref": [
+      "2KI",
+      23,
+      3,
+      3
+     ],
+     "por_que": "Josias renova a aliança diante do SENHOR e o povo todo a assume: outra renovação pública."
+    },
+    {
+     "ref": [
+      "NEH",
+      10,
+      28,
+      29
+     ],
+     "por_que": "O povo se compromete com juramento a andar na lei de Deus: a aliança renovada depois do exílio."
+    }
+   ]
+  },
+  {
+   "titulo": "Não quebrarei a minha aliança",
+   "passagem": [
+    "PSA",
+    89,
+    19,
+    37
+   ],
+   "apoio": [
+    [
+     "2SA",
+     7,
+     12,
+     16
+    ]
+   ],
+   "chave": [
+    "PSA",
+    89,
+    34
+   ],
+   "foco": "O salmo canta a promessa a Davi: descendência e trono para sempre. Se os filhos abandonarem a lei, haverá correção, mas não retirada do amor leal (v. 30-33). Deus jura não alterar o que disse. A promessa nasceu em 2 Samuel 7 e alimentou a esperança no Messias filho de Davi. Pergunta: como você lida com uma fidelidade que corrige, mas não abandona?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "LUK",
+      1,
+      30,
+      33
+     ],
+     "por_que": "O anjo diz a Maria que Deus dará ao filho o trono de Davi e o seu reino não terá fim."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      3,
+      3
+     ],
+     "por_que": "Farei com vocês uma aliança eterna, as firmes misericórdias de Davi: Isaías amplia a promessa ao povo."
+    },
+    {
+     "ref": [
+      "JER",
+      33,
+      20,
+      21
+     ],
+     "por_que": "Só se a aliança com o dia e a noite fosse quebrada se quebraria a aliança com Davi."
+    },
+    {
+     "ref": [
+      "PSA",
+      132,
+      11,
+      12
+     ],
+     "por_que": "O SENHOR jurou a Davi um juramento do qual não voltará atrás: outro salmo da mesma promessa."
+    },
+    {
+     "ref": [
+      "2TI",
+      2,
+      13,
+      13
+     ],
+     "por_que": "Se somos infiéis, ele permanece fiel, pois não pode negar a si mesmo: a fidelidade que não abandona."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      5,
+      7
+     ],
+     "por_que": "O Senhor disciplina a quem ama: correção como sinal de filho, não de rejeição."
+    }
+   ]
+  },
+  {
+   "titulo": "Uma lei escrita por dentro",
+   "passagem": [
+    "JER",
+    31,
+    31,
+    37
+   ],
+   "apoio": [
+    [
+     "EZK",
+     36,
+     26,
+     27
+    ],
+    [
+     "HEB",
+     8,
+     8,
+     12
+    ]
+   ],
+   "chave": [
+    "JER",
+    31,
+    33
+   ],
+   "foco": "Em meio ao desastre do exílio, Jeremias anuncia uma aliança nova: a lei no coração, conhecimento de Deus para pequenos e grandes, e perdão que esquece o pecado. Mostre que a promessa continua dirigida a Israel e Judá (v. 36-37) e é ampliada no Novo Testamento. Pergunta: que diferença faz obedecer por dentro e não só por fora?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      30,
+      6,
+      6
+     ],
+     "por_que": "O SENHOR circuncidará o seu coração para que você o ame: Deuteronômio já esperava uma mudança por dentro."
+    },
+    {
+     "ref": [
+      "PSA",
+      40,
+      8,
+      8
+     ],
+     "por_que": "Tenho prazer em fazer a tua vontade; a tua lei está dentro do meu coração."
+    },
+    {
+     "ref": [
+      "ROM",
+      11,
+      26,
+      29
+     ],
+     "por_que": "Os dons e o chamado de Deus são irrevogáveis: Paulo também mantém a promessa dirigida a Israel."
+    },
+    {
+     "ref": [
+      "1JN",
+      2,
+      27,
+      27
+     ],
+     "por_que": "A unção que vocês receberam os ensina, e não precisam que alguém os ensine: eco da promessa de Jeremias."
+    },
+    {
+     "ref": [
+      "MIC",
+      7,
+      18,
+      19
+     ],
+     "por_que": "Deus lança os nossos pecados nas profundezas do mar: o perdão que não guarda lembrança."
+    },
+    {
+     "ref": [
+      "DEU",
+      6,
+      6,
+      6
+     ],
+     "por_que": "Estas palavras estarão no seu coração: o lugar da lei sempre foi o coração."
+    }
+   ]
+  },
+  {
+   "titulo": "O cálice da nova aliança",
+   "passagem": [
+    "LUK",
+    22,
+    14,
+    20
+   ],
+   "apoio": [
+    [
+     "1CO",
+     11,
+     23,
+     26
+    ]
+   ],
+   "chave": [
+    "LUK",
+    22,
+    20
+   ],
+   "foco": "Na Páscoa, Jesus liga o pão e o cálice à sua morte e chama o cálice de nova aliança no seu sangue, ecoando Êxodo 24 e Jeremias 31. As tradições cristãs entendem de modos diferentes a presença de Cristo na ceia (memorial, presença real, sacramento); a lição apresenta essas leituras sem tomar partido. Pergunta: o que significa fazer algo 'em memória' de alguém?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      12,
+      14,
+      14
+     ],
+     "por_que": "A Páscoa será um dia de memorial para sempre: Jesus dá um novo sentido à refeição da lembrança."
+    },
+    {
+     "ref": [
+      "HEB",
+      9,
+      15,
+      15
+     ],
+     "por_que": "Cristo é mediador de uma nova aliança, e a sua morte redime as transgressões da primeira: o sentido do cálice."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      16,
+      17
+     ],
+     "por_que": "O cálice e o pão são comunhão; um só pão, um só corpo: Paulo fala da ceia como participação."
+    },
+    {
+     "ref": [
+      "ISA",
+      53,
+      11,
+      12
+     ],
+     "por_que": "O servo derramou a vida e levou o pecado de muitos: pano de fundo do sangue derramado por vocês."
+    },
+    {
+     "ref": [
+      "DEU",
+      16,
+      3,
+      3
+     ],
+     "por_que": "Comer o pão sem fermento para lembrar todos os dias a saída do Egito: a refeição como memória."
+    },
+    {
+     "ref": [
+      "LUK",
+      24,
+      30,
+      31
+     ],
+     "por_que": "Em Emaús, Jesus parte o pão e os discípulos o reconhecem: a mesa continua lugar de encontro."
+    }
+   ]
+  },
+  {
+   "titulo": "Cartas escritas no coração",
+   "passagem": [
+    "2CO",
+    3,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "2CO",
+     3,
+     17,
+     18
+    ]
+   ],
+   "chave": [
+    "2CO",
+    3,
+    6
+   ],
+   "foco": "Paulo diz que a própria comunidade é a carta de recomendação, escrita não com tinta nem em tábuas de pedra, mas pelo Espírito em corações. Ligue com a promessa de Jeremias e Ezequiel. Pergunta de vida: que história sobre Deus a sua vida comum está contando a quem a lê?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      31,
+      18,
+      18
+     ],
+     "por_que": "As duas tábuas de pedra escritas pelo dedo de Deus: o contraste que Paulo tem em mente."
+    },
+    {
+     "ref": [
+      "EZK",
+      11,
+      19,
+      20
+     ],
+     "por_que": "Tirarei o coração de pedra e darei um coração de carne: a escrita nova de que Paulo fala."
+    },
+    {
+     "ref": [
+      "PRO",
+      3,
+      3,
+      3
+     ],
+     "por_que": "Escreva a bondade e a fidelidade na tábua do seu coração: a imagem já estava na sabedoria de Israel."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      14,
+      16
+     ],
+     "por_que": "Vocês são a luz do mundo; vendo as boas obras, glorifiquem o Pai: a vida comum que os outros leem."
+    },
+    {
+     "ref": [
+      "1TH",
+      1,
+      7,
+      8
+     ],
+     "por_que": "A comunidade se tornou exemplo e a fé dela se espalhou por toda parte: uma carta lida por todos."
+    },
+    {
+     "ref": [
+      "ACT",
+      4,
+      13,
+      13
+     ],
+     "por_que": "Viram a coragem de homens simples e reconheceram que tinham estado com Jesus: a vida que conta uma história."
+    }
+   ]
+  }
+ ]
+}

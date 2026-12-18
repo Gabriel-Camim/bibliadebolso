@@ -1,0 +1,1210 @@
+{
+ "licoes": {
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Um arco na nuvem",
+    "passagem": [
+     "GEN",
+     9,
+     8,
+     17
+    ],
+    "chave": [
+     "GEN",
+     9,
+     13
+    ],
+    "apoio": [
+     [
+      "GEN",
+      8,
+      21,
+      22
+     ],
+     [
+      "ISA",
+      54,
+      9,
+      10
+     ]
+    ],
+    "abertura": "Quase todo mundo já parou para olhar um arco-íris. Poucos se lembram de que, na Bíblia, ele nasce como uma promessa. E o detalhe mais surpreendente é quem precisa ser lembrado: não somos nós, é o próprio Deus.",
+    "contexto": "A cena vem logo depois do dilúvio. Noé e sua família saíram da arca, e Deus acabou de decidir que não amaldiçoaria mais a terra, nem feriria todo ser vivo como fez (Gn 8:21). Agora ele fala em forma de aliança, um compromisso solene. A novidade é o alcance: a aliança é com Noé, com seus filhos e com a descendência, mas também com \"toda criatura vivente\" que saiu da arca (v. 10). Aves, rebanhos e animais entram na promessa. O sinal escolhido é o arco-íris na nuvem, algo que qualquer pessoa pode ver, em qualquer lugar.",
+    "ensinamento": [
+     "Repare no que Deus promete: \"Nunca mais haverá um dilúvio para destruir a terra\" (v. 11). O texto não menciona nenhuma condição para Noé cumprir. Antes, Deus tinha reconhecido que a inclinação do coração humano é má desde a juventude (Gn 8:21), e mesmo assim se compromete. A aliança não parece depender de a humanidade melhorar. Ela nasce da decisão de Deus e vale para \"todas as gerações perpétuas\" (v. 12).",
+     "O centro está nos versículos 15 e 16: \"eu me lembrarei da minha aliança\" e \"Eu olharei para ele, para me lembrar da aliança eterna\". Em geral, um sinal serve para que nós nos lembremos. Aqui, o sinal é para Deus olhar. É uma forma humana de dizer algo grande: Deus se obriga. Quando a nuvem escurece e o medo sobe, o arco aparece como um lembrete de que a palavra dada continua de pé. Junto com ela, Deus garante o ritmo da vida: plantio e colheita, dia e noite não cessarão (Gn 8:22).",
+     "Séculos depois, Isaías pega essa imagem e a leva para um povo ferido. Deus diz: \"assim como jurei que as águas de Noé não cobririam mais a terra, assim jurei que não me irarei mais contra você\" (Is 54:9). E acrescenta que os montes podem se retirar, mas a sua bondade não se retirará (Is 54:10). A promessa feita à terra vira consolo para quem se sente abandonado. Saber que Deus se obriga a lembrar não apaga a dor, mas muda o chão em que pisamos: a nossa esperança repousa na fidelidade dele, e não na força da nossa memória."
+    ],
+    "palavra_chave": {
+     "termo": "Aliança (hebraico berit)",
+     "texto": "A palavra hebraica berit é a que o texto usa para falar de um compromisso solene. Em Gênesis 9, quem assume o compromisso é Deus, e ele o repete com insistência: \"estabeleço\" (v. 9), \"Estabelecerei\" (v. 11), \"eu me lembrarei\" (v. 15). No v. 16, essa aliança é chamada de \"eterna\"."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       2,
+       23,
+       24
+      ],
+      "texto": "Quando o povo geme na escravidão, \"Deus se lembrou da sua aliança com Abraão, com Isaque e com Jacó\". Em Êxodo, a memória de Deus vem junto com a escuta do gemido: o Deus que se lembra da aliança não fica indiferente a quem clama."
+     },
+     {
+      "ref": [
+       "PSA",
+       105,
+       8,
+       10
+      ],
+      "texto": "\"Ele se lembra da sua aliança para sempre.\" O salmista canta como verdade permanente aquilo que Gênesis 9 mostra no arco: o compromisso de Deus com a sua aliança não tem prazo."
+     },
+     {
+      "ref": [
+       "LUK",
+       1,
+       72,
+       73
+      ],
+      "texto": "O cântico fala de Deus \"para se lembrar da sua santa aliança\". Pelo contexto do capítulo, é o louvor de Zacarias no nascimento de João, embora esses versículos não citem o nome dele. A memória de Deus chega ao Novo Testamento ainda viva."
+     },
+     {
+      "ref": [
+       "EZK",
+       1,
+       28,
+       28
+      ],
+      "texto": "Ezequiel compara o resplendor ao redor da glória do SENHOR com \"a aparência do arco-íris que está na nuvem no dia de chuva\". É uma comparação de imagem: o mesmo sinal que aparece em Gênesis 9 serve ao profeta para descrever o brilho que ele viu."
+     },
+     {
+      "ref": [
+       "REV",
+       4,
+       3,
+       3
+      ],
+      "texto": "Na visão de Apocalipse, \"havia um arco-íris ao redor do trono\". O texto não o liga à promessa do dilúvio, mas a imagem lembra o arco de Gênesis 9 e ecoa a ideia de um sinal no lugar do governo de Deus."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A palavra hebraica para o arco-íris, qeshet, é a mesma usada para o arco de guerra. Muitos estudiosos notam que o sinal pode sugerir uma arma pendurada e deixada de lado, mas essa é uma interpretação debatida, e o texto de Gênesis 9 não explica essa imagem."
+    },
+    "pergunta": "Em que situação da sua vida você precisa lembrar que Deus se obriga a lembrar, e não depende da sua memória?",
+    "pergunta_grupo": "O que significa para nós que a aliança alcança também os animais e a terra, e não só as pessoas?",
+    "pratica": "Na próxima vez que vir uma nuvem, uma chuva ou um arco-íris, pare por um minuto. Leia em voz alta Gênesis 9:16 e agradeça a Deus por lembrar.",
+    "oracao": "Senhor, obrigado por prometer e por se lembrar. Quando minha fé vacilar e o céu parecer escuro, firma meu coração na tua palavra. Ensina-me a cuidar da terra e dos seres vivos que tu também abraças. Amém.",
+    "frase": "Eu olharei para ele, para me lembrar da aliança eterna. (Gn 9:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A lição diz que Deus \"acabou de decidir\" e que o texto \"não menciona nenhuma condição\"; isso está correto, mas a citação \"todas as gerações perpétuas\" (v. 12) aparece sem ressalva de que é o v. 12, o que está certo. Já a afirmação de que o louvor é de Zacarias em Lucas 1:72-73 é apresentada com ressalva adequada, sem problema real.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade afirma que qeshet é a mesma palavra do arco de guerra, fato que não consta nos textos fornecidos e não pode ser conferido com eles; a marca 'debate' cobre a interpretação, mas o dado lexical é afirmado sem fonte.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Gn 9:13, o texto diz que o arco-íris é sinal entre Deus e a terra; a lição poderia citar isso na pergunta de grupo sobre os animais e a terra.",
+     "Em Isaías 54:9, a citação omite 'nem a repreenderei'; usar reticências ou completar a frase deixaria o trecho mais fiel.",
+     "Sobre a curiosidade, considere suavizar a afirmação lexical com 'em hebraico, a mesma palavra também designa o arco de guerra em outros textos'."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 2:23-24",
+      "sustenta": true,
+      "motivo": "O texto diz que Deus ouviu o gemido e se lembrou da aliança com Abraão, Isaque e Jacó, como a lição afirma."
+     },
+     {
+      "ref": "PSA 105:8-10",
+      "sustenta": true,
+      "motivo": "O salmo diz que Deus se lembra da sua aliança para sempre, o que sustenta a ideia de compromisso sem prazo."
+     },
+     {
+      "ref": "LUK 1:72-73",
+      "sustenta": true,
+      "motivo": "O texto fala de Deus se lembrar da sua santa aliança; a identificação com Zacarias vem do contexto e a lição ressalva isso."
+     },
+     {
+      "ref": "EZK 1:28",
+      "sustenta": true,
+      "motivo": "Ezequiel compara o resplendor da glória do SENHOR com o arco-íris na nuvem em dia de chuva, como descrito."
+     },
+     {
+      "ref": "REV 4:3",
+      "sustenta": true,
+      "motivo": "O texto menciona um arco-íris ao redor do trono, e a lição admite que não há ligação explícita com o dilúvio."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A lição diz que Deus \"acabou de decidir\" e que o texto \"não menciona nenhuma condição\"; isso está correto, mas a citação \"todas as gerações perpétuas\" (v. 12) aparece sem ressalva de que é o v. 12, o que está certo. Já a afirmação de que o louvor é de Zacarias em Lucas 1:72-73 é apresentada com ressalva adequada, sem problema real.",
+    "(leve) A curiosidade afirma que qeshet é a mesma palavra do arco de guerra, fato que não consta nos textos fornecidos e não pode ser conferido com eles; a marca 'debate' cobre a interpretação, mas o dado lexical é afirmado sem fonte."
+   ]
+  },
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Sangue, livro e uma refeição no monte",
+    "passagem": [
+     "EXO",
+     24,
+     3,
+     11
+    ],
+    "chave": [
+     "EXO",
+     24,
+     8
+    ],
+    "apoio": [
+     [
+      "EXO",
+      19,
+      4,
+      6
+     ],
+     [
+      "HEB",
+      9,
+      18,
+      22
+     ]
+    ],
+    "abertura": "Quando alguém diz \"sim\" diante de testemunhas, algo muda. Em Êxodo 24, o povo diz sim em voz alta, e a cena termina com uma refeição. Vale reparar na ordem: Deus se lembra, o povo responde, o sangue sela, e todos comem.",
+    "contexto": "Antes desta cena, Deus já havia lembrado ao povo o que fez por ele: \"Vocês viram o que eu fiz aos egípcios, e como eu os carreguei sobre asas de águias\" (Êx 19:4). A aliança não começa com uma exigência, começa com uma lembrança. Só depois vem o convite: ser \"um reino de sacerdotes e uma nação santa\" (Êx 19:6). Em Êxodo 24, Moisés conta as palavras de Deus ao povo, escreve tudo e ergue um altar com doze colunas, uma para cada tribo. Era o momento de selar o compromisso diante do monte.",
+    "ensinamento": [
+     "A aliança é selada em etapas. Primeiro, Moisés conta as palavras e o povo responde \"a uma só voz\" (v. 3). Depois ele pega o livro da aliança e o lê aos ouvidos do povo, que responde de novo: \"Faremos tudo o que o SENHOR disse, e seremos obedientes\" (v. 7). O compromisso é dito, ouvido e dito outra vez. Não é um sentimento vago. É uma palavra dada em público, com testemunhas.",
+     "Então vem o gesto mais forte: Moisés \"aspergiu-o sobre o povo e disse: ‘Vejam, este é o sangue da aliança que o SENHOR fez com vocês a respeito de todas estas palavras’\" (v. 8). Metade do sangue foi aspergida sobre o altar e o restante sobre o povo (v. 6, 8). Muitos leitores veem aí os dois lados ligados pelo mesmo sinal. Para o mundo bíblico, o sangue falava de vida, e por isso a aliança era levada a sério. Hebreus lembra que \"nem mesmo a primeira aliança foi inaugurada sem sangue\" (Hb 9:18). Quando Jesus chama o cálice de \"o meu sangue da nova aliança\" (Mt 26:28), sua linguagem ecoa a do Sinai. Cristãos de diferentes tradições entendem de modos distintos o que acontece na ceia, mas muitos ouvem esse eco.",
+     "O final surpreende. Moisés, Arão, Nadabe, Abiú e setenta anciãos sobem, veem o Deus de Israel, e \"comeram e beberam\" (v. 11). O texto diz que Deus não estendeu a mão contra os nobres de Israel. Uma leitura possível é que, em vez de castigo, há mesa: a aliança não termina em medo, termina em comunhão. Nessa leitura, o sim do povo, dito em voz alta, abre caminho para sentar-se diante de Deus em paz."
+    ],
+    "palavra_chave": {
+     "termo": "Aliança (hebraico berit)",
+     "texto": "A palavra hebraica berit nomeia um pacto solene entre duas partes, com compromissos e sinais. Em Êxodo 24, o sinal é o sangue e a palavra é o livro lido em voz alta. Uma explicação comum entre estudiosos liga a expressão ao verbo ‘cortar’ uma aliança, por causa do sacrifício que a acompanhava, mas a razão desse ‘cortar’ é debatida."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       26,
+       27,
+       28
+      ],
+      "texto": "Jesus chama o cálice de \"o meu sangue da nova aliança\". Quem conhecia o Sinai podia ouvir ali o eco das palavras de Moisés e perceber que uma nova aliança estava sendo selada."
+     },
+     {
+      "ref": [
+       "1PE",
+       1,
+       2,
+       2
+      ],
+      "texto": "Pedro fala de \"obedeçam a Jesus Cristo\" e de ser \"aspergidos com o seu sangue\". Lembra as duas ações do Sinai: a obediência prometida e a aspersão do sangue."
+     },
+     {
+      "ref": [
+       "DEU",
+       5,
+       2,
+       4
+      ],
+      "texto": "Moisés lembra à geração seguinte que a aliança foi feita \"conosco, nós mesmos, que estamos todos aqui vivos hoje\". A aliança do Sinai é apresentada como compromisso vivo, que cada geração recebe de novo."
+     },
+     {
+      "ref": [
+       "DEU",
+       12,
+       7,
+       7
+      ],
+      "texto": "\"Ali você comerá perante o SENHOR, o seu Deus, e se alegrará\". A refeição diante de Deus segue como parte da vida da aliança, com alegria e família."
+     },
+     {
+      "ref": [
+       "NEH",
+       8,
+       5,
+       6
+      ],
+      "texto": "Esdras abre o livro à vista de todos e o povo responde: \"Amém, Amém\". É um paralelo parcial com Êxodo 24: o livro é aberto diante do povo e o povo responde. O texto não fala de aliança nem de sangue."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O texto diz que os anciãos \"viram o Deus de Israel\" (v. 10), mas descreve só o que havia debaixo dos pés dele. Estudiosos debatem como entender essa visão: alguns a leem como experiência real e reverente, outros destacam o cuidado do texto em não descrever o próprio Deus."
+    },
+    "pergunta": "Que lugar tem o compromisso dito em voz alta na sua fé?",
+    "pergunta_grupo": "Quando foi que dizer algo em voz alta diante de outras pessoas fortaleceu o seu compromisso com Deus?",
+    "pratica": "Escolha uma promessa a Deus que você tem só no coração. Diga-a hoje em voz alta, devagar, e, se puder, conte a alguém de confiança.",
+    "oracao": "Deus fiel, tu te lembras de mim antes de me pedir qualquer coisa. Ensina-me a responder com sinceridade e a não ter medo de dizer meu sim em voz alta. Senta-me à tua mesa, em paz. Amém.",
+    "frase": "Moisés disse: “Vejam, este é o sangue da aliança.” (Êx 24:8)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na abertura, \"Deus se lembra, o povo responde, o sangue sela, e todos comem\" sugere que Êxodo 24 inclui a lembrança de Deus, mas ela está em Êxodo 19; ajustar para indicar que a lembrança vem antes, em Êx 19.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"Faremos tudo o que o SENHOR disse\" é citado com \"seremos obedientes\" corretamente, mas a citação de v. 8 omite o contexto de que o livro/sangue vem após o v. 7; a ordem é correta, só a explicação \"dois lados ligados pelo mesmo sinal\" é interpretação (já ressalvada com \"Muitos leitores\").",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A afirmação \"Era o momento de selar o compromisso diante do monte\" e \"Deus não estendeu a mão contra os nobres\" como \"em vez de castigo, há mesa\" é leitura interpretativa, mas já marcada como \"leitura possível\"; sem problema grave.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de 1 Pedro 1:2, dizer que Pedro alude ao Sinai como possível eco, pois o texto não menciona Moisés nem o Sinai.",
+     "Na conexão de Deuteronômio 12:7, esclarecer que a refeição ali é no lugar de culto escolhido, não no Sinai, para não parecer continuação direta de Êx 24.",
+     "Em Mateus 26:28, a lição cita \"o meu sangue da nova aliança\" sem o \"pois isto é\"; está aceitável, mas pode-se citar a frase completa."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 26:27-28",
+      "sustenta": true,
+      "motivo": "O texto traz \"o meu sangue da nova aliança\", e a linguagem de sangue da aliança ecoa Êx 24:8."
+     },
+     {
+      "ref": "1PE 1:2",
+      "sustenta": true,
+      "motivo": "O texto fala de obedecer a Jesus Cristo e ser aspergido com seu sangue, reunindo obediência e aspersão como em Êx 24:7-8; a ligação é de eco, não afirmação explícita."
+     },
+     {
+      "ref": "DEU 5:2-4",
+      "sustenta": true,
+      "motivo": "O texto diz que a aliança foi feita com \"nós mesmos, que estamos todos aqui vivos hoje\", apoiando a ideia de compromisso renovado a cada geração."
+     },
+     {
+      "ref": "DEU 12:7",
+      "sustenta": true,
+      "motivo": "O texto fala de comer perante o SENHOR e se alegrar com a família, apoiando a refeição diante de Deus como parte da vida da aliança."
+     },
+     {
+      "ref": "NEH 8:5-6",
+      "sustenta": true,
+      "motivo": "Esdras abre o livro diante do povo e o povo responde \"Amém, Amém\"; a lição reconhece corretamente que é paralelo parcial, sem aliança nem sangue."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na abertura, \"Deus se lembra, o povo responde, o sangue sela, e todos comem\" sugere que Êxodo 24 inclui a lembrança de Deus, mas ela está em Êxodo 19; ajustar para indicar que a lembrança vem antes, em Êx 19.",
+    "(leve) No ensinamento, \"Faremos tudo o que o SENHOR disse\" é citado com \"seremos obedientes\" corretamente, mas a citação de v. 8 omite o contexto de que o livro/sangue vem após o v. 7; a ordem é correta, só a explicação \"dois lados ligados pelo mesmo sinal\" é interpretação (já ressalvada com \"Muitos leitores\").",
+    "(leve) A afirmação \"Era o momento de selar o compromisso diante do monte\" e \"Deus não estendeu a mão contra os nobres\" como \"em vez de castigo, há mesa\" é leitura interpretativa, mas já marcada como \"leitura possível\"; sem problema grave."
+   ]
+  },
+  "6": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "O cálice da nova aliança",
+    "passagem": [
+     "LUK",
+     22,
+     14,
+     20
+    ],
+    "apoio": [
+     [
+      "1CO",
+      11,
+      23,
+      26
+     ]
+    ],
+    "abertura": "Poucas refeições foram tão repetidas quanto esta. Em mesas simples e em grandes catedrais, cristãos partem o pão e passam o cálice. Antes de discutir o que isso significa, vale voltar à sala onde tudo começou e escutar o que Jesus disse.",
+    "contexto": "A cena acontece na refeição da Páscoa, a festa em que o povo de Israel lembrava a saída do Egito. Jesus senta com os doze e diz: \"Desejei ardentemente comer esta Páscoa com vocês antes de sofrer\" (v. 15). Ele fala do sofrimento que se aproxima e aponta para o Reino de Deus (v. 16). Em seguida, dentro de uma refeição de memória, ele dá ao pão e ao cálice um sentido novo. Paulo, em 1 Coríntios, mostra que essa refeição já era repetida nas primeiras comunidades e que ele a havia recebido e entregue adiante (1Co 11:23).",
+    "ensinamento": [
+     "Jesus toma o pão, dá graças, o parte e diz: \"Este é o meu corpo que é dado por vocês\" (v. 19). Os gestos são simples e o verbo é de entrega: ‘dado por vocês’. Ele não explica a teoria, mostra o que está prestes a fazer. O pão partido fala de uma vida que será dada em favor de outros.",
+     "Depois vem o cálice: \"Este cálice é a nova aliança no meu sangue, que é derramado por vocês\" (v. 20). Quem conhecia as Escrituras ouvia ecos. Em Êxodo 24, Moisés selou a aliança com sangue. Em Jeremias 31, Deus prometeu uma aliança nova. Jesus diz que essa promessa passa a se realizar em sua morte. O cálice, então, não é só um gesto de despedida: é o anúncio de um novo começo entre Deus e o seu povo.",
+     "Cristãos de diferentes tradições entendem de modos diferentes o que acontece na ceia. Algumas a veem sobretudo como memorial e proclamação. Outras falam de presença real de Cristo no pão e no cálice. Outras a chamam de sacramento, por meio do qual Deus age de forma especial. Todas partem das mesmas palavras: \"Façam isto em memória de mim\" (v. 19). E Paulo resume o que muitos aceitam em comum: ao comer e beber, \"vocês anunciam a morte do Senhor até que ele venha\" (1Co 11:26). A ceia olha para trás, para a cruz, e para frente, para a volta de Cristo."
+    ],
+    "palavra_chave": {
+     "termo": "Memória (grego anámnesis)",
+     "texto": "A palavra traduzida por \"memória\" (v. 19) vem do grego anámnesis. Ela fala de uma lembrança que não é só pensar no passado, mas fazê-lo voltar a ser vivo e presente para quem lembra. Esse sentido combina com o memorial da Páscoa, em que cada geração se via como parte da saída do Egito. Como as tradições entendem o alcance dessa lembrança varia, e é aí que as leituras se diferenciam."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       12,
+       14,
+       14
+      ],
+      "texto": "A Páscoa foi dada como \"um memorial\" para todas as gerações. Jesus entra nessa refeição da lembrança e lhe dá um novo sentido, ligado à sua própria entrega."
+     },
+     {
+      "ref": [
+       "HEB",
+       9,
+       15,
+       15
+      ],
+      "texto": "Cristo é \"o mediador de uma nova aliança\", e sua morte redime as transgressões da primeira. Isso explica por que o cálice fala de aliança e de sangue."
+     },
+     {
+      "ref": [
+       "ISA",
+       53,
+       11,
+       12
+      ],
+      "texto": "O servo \"derramou a sua alma até a morte\" e \"levou os pecados de muitos\". Muitos leitores ouvem aqui o pano de fundo do sangue \"derramado por vocês\"."
+     },
+     {
+      "ref": [
+       "1CO",
+       10,
+       16,
+       17
+      ],
+      "texto": "Paulo chama o cálice e o pão de comunhão e diz que, por haver \"um só pão\", os muitos são \"um só corpo\". A ceia une quem a compartilha."
+     },
+     {
+      "ref": [
+       "LUK",
+       24,
+       30,
+       31
+      ],
+      "texto": "Em Emaús, Jesus toma o pão, dá graças e o parte, e os olhos dos discípulos se abrem. A mesa continua sendo lugar de encontro."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A ceia recebe nomes diferentes conforme a tradição: Santa Ceia, Eucaristia, Comunhão, Liturgia. Eucaristia vem do grego e quer dizer ‘ação de graças’, o mesmo gesto que Lucas registra quando Jesus \"deu graças\" sobre o pão e o cálice."
+    },
+    "pergunta": "O que significa fazer algo em memória de alguém: apenas recordar, ou deixar que essa lembrança mude o jeito de viver hoje?",
+    "pergunta_grupo": "Que gestos simples, como uma refeição, guardam em nossa família ou comunidade a memória de alguém querido? O que eles têm em comum com a ceia?",
+    "pratica": "Em uma refeição desta semana, pare um instante antes de comer. Agradeça a Deus pelo pão e lembre, em silêncio, de alguém que se entregou por você.",
+    "oracao": "Senhor Jesus, obrigado por sentares à mesa com os teus e por te entregares por nós. Ensina-me a lembrar de ti com o coração, e não só com a cabeça. Que cada pão partilhado me lembre da tua nova aliança. Amém.",
+    "frase": "Este cálice é a nova aliança no meu sangue, que é derramado por vocês. (Lc 22:20)",
+    "chave": [
+     "LUK",
+     22,
+     20
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na curiosidade, afirma-se que Lucas registra Jesus dando graças \"sobre o pão e o cálice\", mas em Lc 22:20 não há \"deu graças\" sobre o cálice da nova aliança; o texto menciona ação de graças sobre o cálice do v. 17 e sobre o pão no v. 19. Corrigir para \"sobre o pão\" (v. 19) ou citar também o v. 17.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O texto de Lucas 22 não diz que a refeição é a Páscoa apenas por tradição; a lição afirma que Paulo mostra que 'a ceia já era repetida nas primeiras comunidades', o que é inferência razoável mas não dita em 1Co 11:23. Suavizar a formulação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição afirma que a citação \"Façam isto em memória de mim\" (v. 19) é base de todas as tradições e que a frase de Paulo é o que 'muitos aceitam em comum'; é generalização leve sem fonte, mas não distorce o texto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, mencionar o v. 19 ao falar de 'deu graças' sobre o pão, ou incluir o v. 17 para o cálice.",
+     "As referências a Êxodo 24 e Jeremias 31 no ensinamento não foram fornecidas no texto real; confirmar que dizem o que a lição afirma (Êx 24:8 sangue da aliança; Jr 31:31 aliança nova).",
+     "A tag 'consenso' da curiosidade é adequada para nomes, mas a etimologia de Eucaristia poderia citar o grego eucharistia."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 12:14",
+      "sustenta": true,
+      "motivo": "O texto chama o dia de memorial por todas as gerações, o que sustenta a ligação com a ceia como refeição de memória."
+     },
+     {
+      "ref": "HEB 9:15",
+      "sustenta": true,
+      "motivo": "Diz que Cristo é mediador de uma nova aliança e que sua morte redime as transgressões da primeira aliança."
+     },
+     {
+      "ref": "ISA 53:11-12",
+      "sustenta": true,
+      "motivo": "O servo derramou a alma até a morte e levou os pecados de muitos; a lição usa ressalva adequada ('muitos leitores')."
+     },
+     {
+      "ref": "1CO 10:16-17",
+      "sustenta": true,
+      "motivo": "Fala de comunhão do sangue e do corpo de Cristo e de um só pão, um só corpo."
+     },
+     {
+      "ref": "LUK 24:30-31",
+      "sustenta": true,
+      "motivo": "Jesus toma o pão, dá graças, parte e os olhos se abrem; a ligação com a mesa como encontro é razoável. O texto não diz 'e o parte' separadamente de 'partindo-o', mas é equivalente."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na curiosidade, afirma-se que Lucas registra Jesus dando graças \"sobre o pão e o cálice\", mas em Lc 22:20 não há \"deu graças\" sobre o cálice da nova aliança; o texto menciona ação de graças sobre o cálice do v. 17 e sobre o pão no v. 19. Corrigir para \"sobre o pão\" (v. 19) ou citar também o v. 17.",
+    "(leve) O texto de Lucas 22 não diz que a refeição é a Páscoa apenas por tradição; a lição afirma que Paulo mostra que 'a ceia já era repetida nas primeiras comunidades', o que é inferência razoável mas não dita em 1Co 11:23. Suavizar a formulação.",
+    "(leve) A lição afirma que a citação \"Façam isto em memória de mim\" (v. 19) é base de todas as tradições e que a frase de Paulo é o que 'muitos aceitam em comum'; é generalização leve sem fonte, mas não distorce o texto."
+   ]
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Uma lei escrita por dentro",
+    "passagem": [
+     "JER",
+     31,
+     31,
+     37
+    ],
+    "chave": [
+     "JER",
+     31,
+     33
+    ],
+    "apoio": [
+     [
+      "EZK",
+      36,
+      26,
+      27
+     ],
+     [
+      "HEB",
+      8,
+      8,
+      12
+     ]
+    ],
+    "abertura": "Jerusalém caiu, o templo foi destruído e o povo foi levado para longe. Foi nesse cenário de desastre que Jeremias anunciou algo novo. Não uma volta ao passado, mas uma aliança que chegaria ao lugar mais fundo da pessoa: o coração.",
+    "contexto": "Jeremias falou a Judá nos anos que antecederam e acompanharam o exílio na Babilônia. O povo tinha quebrado a aliança feita no Sinai, e o profeta já havia denunciado isso muitas vezes. Aqui, porém, o tom muda: o SENHOR promete \"uma nova aliança com a casa de Israel e com a casa de Judá\" (v. 31). Note os destinatários: são os mesmos de antes, as duas casas do povo. A antiga aliança é lembrada como o dia em que Deus os tomou \"pela mão\" para tirá-los do Egito (v. 32). A novidade não é um Deus diferente, mas um modo diferente de a lei chegar às pessoas.",
+    "ensinamento": [
+     "O centro da promessa está no v. 33: \"Porei a minha lei no seu íntimo, e a escreverei no seu coração.\" A lei não é descartada. Ela muda de lugar. Antes, estava gravada em tábuas e lida em voz alta; agora seria escrita por dentro. Obedecer por fora é cumprir o que se vê. Obedecer por dentro é querer o que Deus quer. Ezequiel descreve algo parecido: um \"coração novo\" no lugar do \"coração de pedra\", e o Espírito de Deus levando o povo a andar nos seus estatutos (Ez 36:26-27).",
+     "O v. 34 acrescenta duas marcas. A primeira é o conhecimento de Deus para todos, \"desde o menor até o maior\". Ninguém precisaria ser lembrado de que deve conhecer o SENHOR, porque todos o conheceriam. A segunda é o perdão: \"perdoarei a sua iniquidade, e não me lembrarei mais do seu pecado\". Dizer que Deus não se lembra não sugere que lhe falte memória. Indica que ele não usa mais o pecado contra a pessoa. É um recomeço de verdade.",
+     "Os v. 35-37 funcionam como um selo. Quem sustenta o sol, a lua e as estrelas diz que Israel só deixaria de ser nação se essas ordenanças desaparecessem, e que só rejeitaria sua descendência se os céus pudessem ser medidos. A promessa continua dirigida a Israel e Judá. O Novo Testamento cita esse texto em Hebreus 8:8-12, e cristãos de diferentes tradições entendem de modos distintos como essa aliança alcança a Igreja. Em comum, há a convicção de que Deus é fiel ao que prometeu e de que o coração é o lugar onde ele quer morar."
+    ],
+    "palavra_chave": {
+     "termo": "Aliança (hebraico berit)",
+     "texto": "A palavra hebraica berit nomeia um compromisso solene entre duas partes, como o de Deus com o seu povo. Em Jeremias, ela vem com o adjetivo \"nova\" (v. 31). Não se trata de apagar a relação anterior, e sim de renová-la de modo que o povo consiga viver o que Deus sempre pediu."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "DEU",
+       30,
+       6,
+       6
+      ],
+      "texto": "Moisés já falava de o SENHOR circuncidar o coração, \"para que você ame o SENHOR\". A mudança por dentro não surge do nada em Jeremias: ela amadurece uma esperança antiga."
+     },
+     {
+      "ref": [
+       "PSA",
+       40,
+       8,
+       8
+      ],
+      "texto": "\"A tua lei está no meu coração.\" O salmista mostra como é a vida de quem já tem a lei por dentro: obedecer vira prazer, não peso."
+     },
+     {
+      "ref": [
+       "MIC",
+       7,
+       18,
+       19
+      ],
+      "texto": "Miqueias fala de um Deus que perdoa a iniquidade e lança os pecados nas profundezas do mar. Combina com o \"não me lembrarei mais\" de Jeremias."
+     },
+     {
+      "ref": [
+       "1JN",
+       2,
+       27,
+       27
+      ],
+      "texto": "João diz que a unção recebida permanece nos fiéis e os ensina. Soa como o conhecimento de Deus que não depende de que alguém diga a todo instante: ‘Conheça o SENHOR’."
+     },
+     {
+      "ref": [
+       "ROM",
+       11,
+       26,
+       29
+      ],
+      "texto": "Paulo afirma que \"os dons e o chamado de Deus são irrevogáveis\". Assim como em Jeremias 31:36-37, a promessa a Israel não é cancelada."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A expressão ‘Novo Testamento’ vem dessa promessa. ‘Testamento’ traduz o latim testamentum, usado para verter a palavra grega diatheke, que também significa ‘aliança’. Por isso, em essência, ‘Novo Testamento’ quer dizer ‘nova aliança’."
+    },
+    "pergunta": "Que diferença faz obedecer por dentro e não só por fora? Pense em uma área da sua vida em que você cumpre o que deve, mas sem querer de coração.",
+    "pergunta_grupo": "Como uma comunidade pode ajudar uns aos outros a conhecer a Deus sem transformar isso em cobrança por aparência?",
+    "pratica": "Escolha uma frase da Bíblia que fale de amar a Deus ou ao próximo. Copie à mão e releia ao longo do dia, pedindo que ela deixe de ser só palavra escrita e vire desejo.",
+    "oracao": "Deus fiel, tu prometeste escrever a tua lei no meu coração. Cura o que em mim é duro como pedra. Ensina-me a querer o que tu queres, e não só a cumprir o que se vê. Obrigado por perdoares e recomeçares comigo. Amém.",
+    "frase": "Porei a minha lei no seu íntimo, e a escreverei no seu coração. (Jr 31:33)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A curiosidade traz a etimologia (testamentum traduzindo diatheke) como consenso e afirma que 'Novo Testamento' vem dessa promessa, mas o texto bíblico fornecido não apoia nada disso. A origem do nome é uma explicação histórica não demonstrada aqui; convém suavizar para 'o nome costuma ser associado a essa promessa' ou reformular.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em 'Antes, estava gravada em tábuas e lida em voz alta', a menção às tábuas e à leitura em voz alta não aparece em Jr 31:31-37; é um acréscimo externo ao texto, apresentado como se fosse dele. Dá para indicar que vem de outras passagens (Êxodo) ou ajustar a frase.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Jeremias falou 'nos anos que antecederam e acompanharam o exílio' e abre dizendo que Jerusalém já caiu. Essa cronologia não vem do texto dado, e a abertura sugere que a profecia foi dita depois da queda, o que é apresentado com mais certeza do que o texto permite. Convém suavizar.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "No contexto, mencionar que o v. 32 diz que eles quebraram a aliança 'embora eu fosse um marido para eles', imagem forte do texto.",
+     "Na conexão com Romanos 11, notar que o versículo citado é Rm 11:29 e que Rm 11:27 ecoa a nova aliança, o que reforça a ligação.",
+     "Na conexão com 1 João 2:27, a comparação é razoável; poderia indicar que é uma ressonância, não uma citação de Jeremias."
+    ],
+    "conexoes": [
+     {
+      "ref": "DEU 30:6",
+      "sustenta": true,
+      "motivo": "O texto fala de o SENHOR circuncidar o coração para que se ame a Deus, ideia de transformação interior que prepara Jeremias."
+     },
+     {
+      "ref": "PSA 40:8",
+      "sustenta": true,
+      "motivo": "O texto diz 'a tua lei está no meu coração' e fala de prazer em fazer a vontade de Deus, como a lição afirma."
+     },
+     {
+      "ref": "MIC 7:18-19",
+      "sustenta": true,
+      "motivo": "Miqueias fala de perdoar a iniquidade e lançar os pecados nas profundezas do mar, o que combina com o perdão de Jr 31:34."
+     },
+     {
+      "ref": "1JN 2:27",
+      "sustenta": true,
+      "motivo": "O texto diz que a unção permanece e ensina, e que não precisam que ninguém os ensine, em paralelo com Jr 31:34."
+     },
+     {
+      "ref": "ROM 11:26-29",
+      "sustenta": true,
+      "motivo": "Rm 11:29 diz que os dons e o chamado são irrevogáveis, e o v. 27 menciona a aliança com eles; combina com a promessa a Israel em Jr 31:36-37."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A curiosidade traz a etimologia (testamentum traduzindo diatheke) como consenso e afirma que 'Novo Testamento' vem dessa promessa, mas o texto bíblico fornecido não apoia nada disso. A origem do nome é uma explicação histórica não demonstrada aqui; convém suavizar para 'o nome costuma ser associado a essa promessa' ou reformular.",
+    "(leve) Em 'Antes, estava gravada em tábuas e lida em voz alta', a menção às tábuas e à leitura em voz alta não aparece em Jr 31:31-37; é um acréscimo externo ao texto, apresentado como se fosse dele. Dá para indicar que vem de outras passagens (Êxodo) ou ajustar a frase.",
+    "(leve) A lição diz que Jeremias falou 'nos anos que antecederam e acompanharam o exílio' e abre dizendo que Jerusalém já caiu. Essa cronologia não vem do texto dado, e a abertura sugere que a profecia foi dita depois da queda, o que é apresentado com mais certeza do que o texto permite. Convém suavizar."
+   ]
+  },
+  "7": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Cartas escritas no coração",
+    "passagem": [
+     "2CO",
+     3,
+     1,
+     6
+    ],
+    "apoio": [
+     [
+      "2CO",
+      3,
+      17,
+      18
+     ]
+    ],
+    "abertura": "Quando alguém chega a um lugar novo, às vezes traz uma carta de apresentação. Paulo diz que não precisa de papel nenhum. Para ele, as pessoas de Corinto já são a carta, e todo mundo pode lê-la. Que história a sua vida comum está contando?",
+    "contexto": "Paulo escreve aos cristãos de Corinto, uma cidade grande e movimentada, onde havia quem questionasse a autoridade dele. Alguns chegavam com cartas de recomendação, um costume comum no mundo antigo para apresentar viajantes e mestres (v. 1). Paulo responde com ironia suave: não precisa disso. A própria comunidade, nascida da pregação dele, é a prova. Ao falar de tinta, pedra e corações, ele evoca a aliança do Sinai e as promessas dos profetas sobre uma aliança nova. É nesse pano de fundo que o trecho deve ser lido.",
+    "ensinamento": [
+     "Paulo vira a ideia de cabeça para baixo. Em vez de levar uma carta, ele diz: \"Vocês são a nossa carta, escrita em nossos corações, conhecida e lida por todos os homens\" (v. 2). A carta não fica guardada numa gaveta. Anda pela rua, trabalha, faz compras, cria filhos, convive com vizinhos. Quem lê não abre um pergaminho, observa uma vida. E Paulo ainda esclarece o autor: é uma \"carta de Cristo\", escrita \"não com tinta, mas com o Espírito do Deus vivo\" (v. 3).",
+     "O contraste seguinte é com as \"tábuas de pedra\", que lembram a Lei dada no Sinai. Paulo diz que a nova escrita está em \"tábuas que são corações de carne\" (v. 3). Isso ecoa as promessas de Ezequiel, de um coração de carne no lugar do coração de pedra. A pedra é firme, mas fria e de fora para dentro. O coração de carne é sensível e muda por dentro. Paulo não despreza a Lei de Deus. Ele afirma que, na nova aliança, o Espírito faz o que a letra sozinha não conseguia: dar vida (v. 6).",
+     "Há ainda uma nota de humildade: \"a nossa capacidade vem de Deus\" (v. 5). A carta não se escreve por esforço de ser impressionante. Quem escreve é Deus, e a pessoa é o papel vivo, com falhas e tudo. Mais adiante, Paulo diz que somos \"transformados na mesma imagem, de glória em glória\" (v. 18). Isso é processo, não vitrine. Cristãos de diferentes tradições falam disso de modos próprios, como santificação ou theosis, mas todos concordam que a mudança vem de Deus, aos poucos, e sem culpa por não estar pronto."
+    ],
+    "palavra_chave": {
+     "termo": "Carta (grego epistolé)",
+     "texto": "A palavra grega epistolé é a mesma que usamos para as cartas do Novo Testamento. Aqui Paulo a usa como imagem: a comunidade inteira é uma epistolé, uma mensagem viva que Cristo escreve e que o mundo pode ler."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       31,
+       18,
+       18
+      ],
+      "texto": "As tábuas de pedra \"escritas com o dedo de Deus\" são o contraste que Paulo tem em mente. A Lei foi dada por Deus, e agora o mesmo Deus escreve de outro modo, pelo Espírito."
+     },
+     {
+      "ref": [
+       "EZK",
+       11,
+       19,
+       20
+      ],
+      "texto": "Deus promete tirar \"o coração de pedra\" e dar \"um coração de carne\". É a promessa que Paulo vê se cumprindo em Corinto, com o fim de que o povo ande nos caminhos de Deus."
+     },
+     {
+      "ref": [
+       "PRO",
+       3,
+       3,
+       3
+      ],
+      "texto": "\"Escreva-as na tábua do seu coração.\" A imagem de escrever no coração já existia na sabedoria de Israel, então Paulo retoma algo familiar a seus leitores."
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       14,
+       16
+      ],
+      "texto": "Jesus diz que a luz dos discípulos deve brilhar para que os outros vejam as boas obras e glorifiquem o Pai. É a mesma ideia da carta: a vida comum que os outros leem e que aponta para Deus."
+     },
+     {
+      "ref": [
+       "1TH",
+       1,
+       7,
+       8
+      ],
+      "texto": "Os tessalonicenses se tornaram exemplo, e a fé deles ficou conhecida em todo lugar, \"de modo que não precisamos dizer nada\". É uma carta lida por todos, sem precisar de explicação."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Cartas de recomendação eram comuns no mundo antigo e também na igreja primitiva, para apresentar viajantes a outras comunidades. Paulo usa esse costume conhecido e o transforma numa imagem sobre a vida de uma comunidade."
+    },
+    "pergunta": "Que história sobre Deus a sua vida comum está contando a quem a lê?",
+    "pergunta_grupo": "Em que gestos simples da nossa comunidade alguém de fora poderia ler algo sobre Cristo?",
+    "pratica": "Hoje, escolha um momento comum, como uma conversa, uma fila ou uma refeição, e viva-o como quem sabe que está sendo lido. Sem encenar nada: apenas com mais atenção e gentileza.",
+    "oracao": "Deus vivo, obrigado por escreveres a tua história em corações como o meu. Tira de mim a pressa de me provar e o medo de não ser suficiente. Escreve com o teu Espírito o que eu não consigo escrever sozinho. Que minha vida comum seja carta legível e verdadeira. Amém.",
+    "frase": "Vocês são uma carta de Cristo, escrita com o Espírito do Deus vivo. (2Co 3:3)",
+    "chave": [
+     "2CO",
+     3,
+     6
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A frase \"Paulo não despreza a Lei de Deus. Ele afirma que, na nova aliança, o Espírito faz o que a letra sozinha não conseguia: dar vida (v. 6)\" é interpretação apresentada como o que Paulo afirma; o v. 6 só diz \"a letra mata, mas o Espírito dá vida\". Reformular como leitura comum, por exemplo: \"muitos leitores entendem que...\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"todos concordam que a mudança vem de Deus, aos poucos, e sem culpa por não estar pronto\" generaliza demais e atribui a todas as tradições algo que o texto não afirma (\"sem culpa\"). Suavizar para \"muitos concordam que a mudança vem de Deus\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Ezequiel, \"o fim de que o povo ande nos caminhos de Deus\" parafraseia o v. 20 (\"estatutos\" e \"ordenanças\"); e dizer que Paulo \"vê se cumprindo em Corinto\" é inferência. Trocar por \"ande nos meus estatutos\" e marcar como leitura provável.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, \"onde havia quem questionasse a autoridade dele\" e \"comunidade nascida da pregação dele\" não estão em 3:1–6; são plausíveis pelo livro, mas convém marcar como pano de fundo geral.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Citar o v. 6 (\"a letra mata, mas o Espírito dá vida\") na íntegra seria mais fiel ao texto.",
+     "A frase \"Isso é processo, não vitrine\" é boa; considere ligar explicitamente ao v. 18 (\"de glória em glória\").",
+     "Na conexão de Mateus 5, deixar claro que é um paralelo temático (vida visível que leva a Deus), não a mesma imagem."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 31:18",
+      "sustenta": true,
+      "motivo": "O texto fala de tábuas de pedra escritas com o dedo de Deus, que é o contraste evocado em 2Co 3:3."
+     },
+     {
+      "ref": "EZK 11:19-20",
+      "sustenta": true,
+      "motivo": "Promete tirar o coração de pedra e dar coração de carne, ligação clara com 'corações de carne'; \"cumprindo em Corinto\" é leitura interpretativa."
+     },
+     {
+      "ref": "PRO 3:3",
+      "sustenta": true,
+      "motivo": "\"Escreva-as na tábua do seu coração\" confirma a imagem de escrever no coração na tradição sapiencial de Israel."
+     },
+     {
+      "ref": "MAT 5:14-16",
+      "sustenta": true,
+      "motivo": "A luz que brilha para que vejam as boas obras e glorifiquem o Pai é um paralelo temático legítimo da vida visível que aponta para Deus."
+     },
+     {
+      "ref": "1TH 1:7-8",
+      "sustenta": true,
+      "motivo": "A fé dos tessalonicenses se tornou conhecida em todo lugar, \"de modo que não precisamos dizer nada\", o que combina com a ideia de vida lida por todos."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A frase \"Paulo não despreza a Lei de Deus. Ele afirma que, na nova aliança, o Espírito faz o que a letra sozinha não conseguia: dar vida (v. 6)\" é interpretação apresentada como o que Paulo afirma; o v. 6 só diz \"a letra mata, mas o Espírito dá vida\". Reformular como leitura comum, por exemplo: \"muitos leitores entendem que...\".",
+    "(leve) A frase \"todos concordam que a mudança vem de Deus, aos poucos, e sem culpa por não estar pronto\" generaliza demais e atribui a todas as tradições algo que o texto não afirma (\"sem culpa\"). Suavizar para \"muitos concordam que a mudança vem de Deus\".",
+    "(leve) Na conexão de Ezequiel, \"o fim de que o povo ande nos caminhos de Deus\" parafraseia o v. 20 (\"estatutos\" e \"ordenanças\"); e dizer que Paulo \"vê se cumprindo em Corinto\" é inferência. Trocar por \"ande nos meus estatutos\" e marcar como leitura provável.",
+    "(leve) No contexto, \"onde havia quem questionasse a autoridade dele\" e \"comunidade nascida da pregação dele\" não estão em 3:1–6; são plausíveis pelo livro, mas convém marcar como pano de fundo geral."
+   ]
+  },
+  "3": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Escolham hoje a quem servir",
+    "passagem": [
+     "JOS",
+     24,
+     14,
+     25
+    ],
+    "apoio": [],
+    "abertura": "Josué está velho e sabe que o povo costuma esquecer. Em Siquém, ele não faz um discurso suave. Faz uma pergunta que obriga a decidir. Leia como se a pergunta fosse feita a você, hoje.",
+    "contexto": "O povo já vive na terra prometida. Os anos de deserto e de guerra ficaram para trás, e agora vem o risco do conforto: esquecer quem deu a terra. Josué reúne todos em Siquém, lugar ligado desde cedo à história de Abraão e de Jacó. Ali ele relembra o que Deus fez e pede uma resposta. O texto mostra que, mesmo depois de tantos sinais, havia deuses estrangeiros 'no meio' do povo (v. 23). A aliança não era só uma memória do passado. Precisava ser assumida de novo, de coração, por aquela geração.",
+    "ensinamento": [
+     "Josué começa com um chamado direto: \"temam ao SENHOR, e sirvam-no com sinceridade e em verdade\" (v. 14). Depois vem o convite à escolha: \"escolham hoje a quem vão servir\" (v. 15). Repare que ele deixa claro que a decisão é real. Ninguém é arrastado. Então ele dá o próprio exemplo: \"eu e a minha casa serviremos ao SENHOR\". A fé que ele propõe nasce de uma resposta livre, e não de pressão.",
+     "O povo responde depressa, lembrando o que Deus fez: tirou-os do Egito, da \"casa da escravidão\" (v. 17), e os preservou no caminho. Mas Josué não aceita a resposta de primeira. Diz que eles \"não podem servir ao SENHOR, pois ele é um Deus santo\" (v. 19). Não é uma tentativa de afastar o povo. É um aviso de que a promessa é séria e de que Deus não é um deus entre outros. O povo insiste: \"Não! Nós serviremos ao SENHOR\" (v. 21). Josué os faz testemunhas de si mesmos (v. 22).",
+     "O ponto mais prático vem no v. 23: \"lancem fora os deuses estrangeiros que estão no meio de vocês, e inclinem o seu coração ao SENHOR\". Não basta dizer palavras bonitas, é preciso soltar o que disputa o lugar de Deus. E o coração precisa se inclinar. No fim, o povo responde pela terceira vez: \"Serviremos ao SENHOR, nosso Deus, e ouviremos a sua voz\" (v. 24). A aliança é firmada e registrada (v. 25). A lição não pede perfeição, pede direção: a quem eu entrego a minha vida, de novo, hoje?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "1KI",
+       18,
+       21,
+       21
+      ],
+      "texto": "Elias pergunta ao povo: \"Até quando vocês vacilarão entre os dois lados?\" É a pergunta de Josué em outro tempo: a lealdade dividida não cabe na aliança."
+     },
+     {
+      "ref": [
+       "DEU",
+       30,
+       15,
+       20
+      ],
+      "texto": "Moisés põe diante do povo a vida e a morte e pede que escolham a vida, amando o SENHOR. Josué repete a mesma escolha na terra prometida."
+     },
+     {
+      "ref": [
+       "MAT",
+       6,
+       24,
+       24
+      ],
+      "texto": "Jesus diz: \"Vocês não podem servir a Deus e a Mamom.\" A exigência de Josué reaparece: o coração não se divide entre dois senhores."
+     },
+     {
+      "ref": [
+       "1TH",
+       1,
+       9,
+       9
+      ],
+      "texto": "Paulo lembra que os tessalonicenses se voltaram \"dos ídolos para Deus, para servir a um Deus vivo e verdadeiro\". É o mesmo movimento de largar o que ocupa o lugar de Deus."
+     },
+     {
+      "ref": [
+       "2KI",
+       23,
+       3,
+       3
+      ],
+      "texto": "O rei Josias renova a aliança diante do SENHOR e \"todo o povo concordou com a aliança\". Como em Siquém, a aliança é assumida publicamente mais de uma vez na história de Israel."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Siquém aparece em Gênesis como um dos primeiros lugares onde Abraão levantou um altar na terra de Canaã (Gn 12:6-7). Muitos estudiosos veem nisso um motivo para Josué escolher esse lugar: renovar a aliança onde a promessa começou a ser vivida."
+    },
+    "pergunta": "Que 'outros deuses' disputam a sua lealdade e precisam ser deixados?",
+    "pergunta_grupo": "Por que Josué não aceita a primeira resposta do povo? O que isso diz sobre promessas feitas com pressa?",
+    "pratica": "Escreva em um papel uma coisa que tem ocupado o lugar de Deus na sua rotina. Ao lado, anote um passo pequeno para soltá-la esta semana.",
+    "oracao": "Senhor, tu és o Deus que me tirou da escravidão e me sustentou até aqui. Mostra-me o que disputa o meu coração. Dá-me coragem para soltar e vontade de ouvir a tua voz. Eu escolho servir a ti hoje. Amém.",
+    "frase": "Escolham hoje a quem vão servir; eu e a minha casa serviremos ao SENHOR. (Js 24:15)",
+    "chave": [
+     "JOS",
+     24,
+     15
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na abertura, \"Josué está velho\" não está no texto de Js 24:14-25 (a idade avançada aparece em outros trechos do livro); apresentar isso como fato da passagem estudada é impreciso. Corrija atribuindo a informação a Js 23:1-2 ou retirando.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade diz que Abraão levantou altar em Siquém como um dos primeiros lugares; Gn 12:6-7 confirma o altar, mas a ligação com a escolha de Josué é interpretação. A marca \"consenso\" e o \"muitos estudiosos\" são mais fortes do que o texto permite; troque a marca para \"debate\" ou suavize.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação do v. 15 está cortada: \"eu e a minha casa serviremos ao SENHOR\" no ensino aparece sem indicar o v. 15 novamente, e o povo \"responde depressa\" é uma leitura; sem problema grave, mas convém indicar o versículo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que o povo já tinha deuses estrangeiros \"mesmo depois de tantos sinais\" e que Siquém liga-se a Jacó; o texto de Js 24 não menciona Jacó em Siquém, e a ligação é só implícita. Se quiser manter, indique a fonte (Gn 33:18-20) ou omita.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Dizer que Josué foi quem disse \"Ele não perdoará a desobediência\" (v. 19) ajudaria a explicar melhor o aviso de santidade.",
+     "Na conexão com Mateus 6:24, citar também a frase \"Ninguém pode servir a dois senhores\" reforçaria a ligação."
+    ],
+    "conexoes": [
+     {
+      "ref": "1KI 18:21",
+      "sustenta": true,
+      "motivo": "Elias pergunta \"Até quando vocês vacilarão entre os dois lados?\", o que reflete a lealdade dividida que Josué confronta."
+     },
+     {
+      "ref": "DEU 30:15-20",
+      "sustenta": true,
+      "motivo": "Moisés põe diante do povo vida e morte e pede que escolham a vida, amando o SENHOR; é a mesma escolha de Josué."
+     },
+     {
+      "ref": "MAT 6:24",
+      "sustenta": true,
+      "motivo": "Jesus diz que não se pode servir a Deus e a Mamom; o coração não se divide entre dois senhores."
+     },
+     {
+      "ref": "1TH 1:9",
+      "sustenta": true,
+      "motivo": "Os tessalonicenses se voltaram dos ídolos para Deus para servir a um Deus vivo e verdadeiro, movimento paralelo a lançar fora os deuses estrangeiros."
+     },
+     {
+      "ref": "2KI 23:3",
+      "sustenta": true,
+      "motivo": "Josias faz aliança perante o SENHOR e todo o povo concorda, uma renovação pública da aliança como a de Siquém."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na abertura, \"Josué está velho\" não está no texto de Js 24:14-25 (a idade avançada aparece em outros trechos do livro); apresentar isso como fato da passagem estudada é impreciso. Corrija atribuindo a informação a Js 23:1-2 ou retirando.",
+    "(leve) A curiosidade diz que Abraão levantou altar em Siquém como um dos primeiros lugares; Gn 12:6-7 confirma o altar, mas a ligação com a escolha de Josué é interpretação. A marca \"consenso\" e o \"muitos estudiosos\" são mais fortes do que o texto permite; troque a marca para \"debate\" ou suavize.",
+    "(leve) A citação do v. 15 está cortada: \"eu e a minha casa serviremos ao SENHOR\" no ensino aparece sem indicar o v. 15 novamente, e o povo \"responde depressa\" é uma leitura; sem problema grave, mas convém indicar o versículo.",
+    "(leve) O contexto diz que o povo já tinha deuses estrangeiros \"mesmo depois de tantos sinais\" e que Siquém liga-se a Jacó; o texto de Js 24 não menciona Jacó em Siquém, e a ligação é só implícita. Se quiser manter, indique a fonte (Gn 33:18-20) ou omita."
+   ]
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Não quebrarei a minha aliança",
+    "passagem": [
+     "PSA",
+     89,
+     19,
+     37
+    ],
+    "chave": [
+     "PSA",
+     89,
+     34
+    ],
+    "apoio": [
+     [
+      "2SA",
+      7,
+      12,
+      16
+     ]
+    ],
+    "abertura": "Quase todo mundo já falhou com alguém que amava. E quase todo mundo já se perguntou se o amor ia resistir. Este salmo responde com uma promessa firme: Deus pode corrigir, mas não desiste da sua palavra.",
+    "contexto": "O Salmo 89 recorda a promessa feita a Davi, que nasceu em 2 Samuel 7. Ali Deus diz que levantará um descendente de Davi e estabelecerá o seu reino (2Sm 7:12-13). O salmo retoma essa promessa quase com as mesmas ideias: trono duradouro, relação de pai e filho, correção com a vara e amor leal que permanece (2Sm 7:14-15). Nos versículos 19 a 37, é Deus quem fala, em visão, e o tom é de juramento. Mais adiante, o mesmo salmo passa a lamentar que a realidade parece contradizer a promessa. Por isso estes versículos são lidos como a base da esperança: o que Deus disse continua de pé.",
+    "ensinamento": [
+     "O salmo começa com a escolha de Deus: \"Encontrei Davi, meu servo\" (v. 20). A força de Davi não vem dele, vem da mão e do braço de Deus (v. 21). Há também uma relação de intimidade: ele clamará \"Tu és meu Pai\" (v. 26), e Deus o chama de primogênito (v. 27). A aliança não é um contrato frio. Começa com uma relação de pai e filho.",
+     "Depois vem a parte difícil. Se os filhos de Davi abandonarem a lei, Deus diz: \"punirei o seu pecado com a vara\" (v. 32). A promessa não finge que a desobediência é pequena. Mas logo vem o \"Mas\": \"não retirarei totalmente dele o meu amor leal, nem permitirei que a minha fidelidade falhe\" (v. 33). A correção existe dentro do amor, não no lugar dele. É a diferença entre um pai que disciplina e alguém que vira as costas.",
+     "Os últimos versículos reforçam a segurança: \"Não quebrarei a minha aliança, nem alterarei o que os meus lábios pronunciaram\" (v. 34). Deus jura pela própria santidade (v. 35). O sol e a lua servem de testemunhas (v. 36-37). Por isso a promessa alimentou a esperança num descendente de Davi que reinaria para sempre. Cristãos leem essa esperança cumprida em Jesus, e o Novo Testamento a liga ao trono de Davi (Lc 1:32-33). Para quem se sente falho, a mensagem é consoladora: a fidelidade de Deus não depende da nossa."
+    ],
+    "palavra_chave": {
+     "termo": "Amor leal (hebraico hesed)",
+     "texto": "A expressão \"amor leal\" (v. 24, 28, 33) traduz a palavra hebraica hesed. Ela fala de um amor ligado a um compromisso: bondade que permanece fiel à aliança. Aparece junto com \"fidelidade\" no versículo 24, e as duas ideias andam juntas ao longo do salmo."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       132,
+       11,
+       12
+      ],
+      "texto": "Outro salmo lembra o mesmo juramento: o SENHOR \"não voltará atrás\". A promessa a Davi era cantada em Israel como motivo de confiança."
+     },
+     {
+      "ref": [
+       "JER",
+       33,
+       20,
+       21
+      ],
+      "texto": "Jeremias compara a aliança com Davi à ordem do dia e da noite. Para romper uma, seria preciso romper a outra, o que reforça que Deus não desfaz a sua palavra."
+     },
+     {
+      "ref": [
+       "ISA",
+       55,
+       3,
+       3
+      ],
+      "texto": "Isaías fala de \"uma aliança eterna com vocês, as firmes misericórdias de Davi\". A promessa feita a Davi se abre para todo o povo."
+     },
+     {
+      "ref": [
+       "LUK",
+       1,
+       30,
+       33
+      ],
+      "texto": "O anjo diz a Maria que Deus dará a Jesus \"o trono de Davi, seu pai\" e que o seu Reino não terá fim. É o eco direto da promessa do salmo."
+     },
+     {
+      "ref": [
+       "HEB",
+       12,
+       5,
+       7
+      ],
+      "texto": "\"O Senhor disciplina a quem ama.\" Hebreus mostra a correção como sinal de que somos tratados como filhos, o mesmo equilíbrio do versículo 32-33 do salmo."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O Salmo 89 é chamado de ‘maskil’ de Etã, o ezraíta, no título. Muitos estudiosos notam que ele começa em louvor, cita a promessa a Davi e termina em lamento, como se perguntasse: ‘onde está agora o que Deus jurou?’. Essa tensão faz parte da força do salmo."
+    },
+    "pergunta": "Como você lida com uma fidelidade que corrige, mas não abandona?",
+    "pergunta_grupo": "Em que situações a correção de alguém que nos ama já foi sinal de cuidado, e não de rejeição?",
+    "pratica": "Leia o v. 33 em voz alta hoje. Pense em uma falha sua que ainda pesa e diga a Deus: ‘Não quero me esconder de ti por causa disso’.",
+    "oracao": "Senhor, tu juraste e não voltas atrás. Quando eu falhar, não me deixes fugir de ti. Corrige-me com cuidado e guarda-me no teu amor leal. Ensina-me a confiar na tua fidelidade, mesmo quando a minha vacila. Amém.",
+    "frase": "Não quebrarei a minha aliança, nem alterarei o que os meus lábios pronunciaram. (Sl 89:34)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Em \"ele clamará 'Tu és meu Pai'\" (v. 26) e na citação do v. 32, a lição trunca o texto; o v. 32 real diz \"então punirei o seu pecado com a vara\", e a citação sem \"então\" é aceitável. Porém a frase \"Se os filhos de Davi abandonarem a lei\" resume bem. Já o v. 24 é citado como contendo \"amor leal\" e \"fidelidade\", o que está correto, então não há erro aqui; o ponto real é a conexão com Hebreus 12:5-7 citada como \"O Senhor disciplina a quem ama\" entre aspas, que omite \"e castiga a todo filho a quem recebe\" mas é fiel.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz \"maskil de Etã, o ezraíta, no título\", mas o título do Salmo 89 não está no texto fornecido (v. 19-37), então não pode ser verificado; indique que o título está no v. 1 e não afirme com certeza o que o texto dado não mostra.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, a frase \"O salmo retoma essa promessa quase com as mesmas ideias\" cita 2Sm 7:14-15 corretamente, mas \"Mais adiante ... lamentar\" refere-se a versículos fora da passagem; convém indicar a faixa (v. 38 em diante).",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Isaías 55:3, explique melhor que \"se abre para todo o povo\" é uma leitura comum, pois o versículo diz apenas que a aliança eterna é feita \"com vocês\".",
+     "Na conexão de Salmos 132, mencione que o v. 12 acrescenta a condição de guardar a aliança, paralela ao v. 30-32 do Salmo 89.",
+     "Usar aspas simples consistentes ao citar falas internas, como \"Tu és meu Pai\"."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 132:11-12",
+      "sustenta": true,
+      "motivo": "O v. 11 diz que o SENHOR jurou a Davi e não voltará atrás."
+     },
+     {
+      "ref": "JER 33:20-21",
+      "sustenta": true,
+      "motivo": "Compara a aliança com Davi à aliança com o dia e a noite, que não podem ser quebradas."
+     },
+     {
+      "ref": "ISA 55:3",
+      "sustenta": true,
+      "motivo": "O texto cita a aliança eterna e as firmes misericórdias de Davi, dirigidas a \"vocês\"."
+     },
+     {
+      "ref": "LUK 1:30-33",
+      "sustenta": true,
+      "motivo": "O anjo promete a Jesus o trono de Davi e um Reino sem fim, ecoando a promessa."
+     },
+     {
+      "ref": "HEB 12:5-7",
+      "sustenta": true,
+      "motivo": "Mostra a disciplina como sinal de tratamento como filhos, paralelo ao equilíbrio dos v. 32-33."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Em \"ele clamará 'Tu és meu Pai'\" (v. 26) e na citação do v. 32, a lição trunca o texto; o v. 32 real diz \"então punirei o seu pecado com a vara\", e a citação sem \"então\" é aceitável. Porém a frase \"Se os filhos de Davi abandonarem a lei\" resume bem. Já o v. 24 é citado como contendo \"amor leal\" e \"fidelidade\", o que está correto, então não há erro aqui; o ponto real é a conexão com Hebreus 12:5-7 citada como \"O Senhor disciplina a quem ama\" entre aspas, que omite \"e castiga a todo filho a quem recebe\" mas é fiel.",
+    "(leve) A curiosidade traz \"maskil de Etã, o ezraíta, no título\", mas o título do Salmo 89 não está no texto fornecido (v. 19-37), então não pode ser verificado; indique que o título está no v. 1 e não afirme com certeza o que o texto dado não mostra.",
+    "(leve) No contexto, a frase \"O salmo retoma essa promessa quase com as mesmas ideias\" cita 2Sm 7:14-15 corretamente, mas \"Mais adiante ... lamentar\" refere-se a versículos fora da passagem; convém indicar a faixa (v. 38 em diante)."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Fogo entre os animais partidos",
+    "passagem": [
+     "GEN",
+     15,
+     7,
+     18
+    ],
+    "chave": [
+     "GEN",
+     15,
+     18
+    ],
+    "apoio": [
+     [
+      "GEN",
+      15,
+      5,
+      6
+     ],
+     [
+      "GAL",
+      3,
+      6,
+      9
+     ]
+    ],
+    "abertura": "Você já pediu uma garantia a Deus? Abrão pediu. Em vez de uma bronca, ele recebeu uma cena estranha, com animais partidos, trevas e fogo. Leia devagar e repare em quem passa entre os pedaços e em quem não passa.",
+    "contexto": "Pouco antes, Abrão creu na promessa de uma descendência numerosa como as estrelas (v. 5-6). Agora Deus lembra que o tirou de Ur e promete uma terra. Abrão pergunta: \"como saberei que a herdarei?\" (v. 8). Deus responde com um rito de aliança. Abrão traz os animais, divide novilha, cabra e carneiro ao meio e coloca as metades frente a frente (v. 9-10). Muitos estudiosos veem aqui um costume do mundo antigo para selar compromissos. As aves não são divididas. Quando o sol está se pondo, um sono profundo cai sobre Abrão, e com ele terror e grandes trevas (v. 12).",
+    "ensinamento": [
+     "A pergunta de Abrão é honesta, e Deus não a rejeita. Ele responde com um gesto que Abrão podia entender. Antes do fogo, porém, vem uma palavra dura: a descendência viverá como estrangeira em terra alheia e será afligida por quatrocentos anos (v. 13). Também vem uma palavra de esperança: Deus julgará a nação que os oprimir, e eles sairão com grandes riquezas (v. 14). A promessa não é uma vida sem sombras. É uma promessa que atravessa a noite.",
+     "Então vem o centro da cena: \"um forno fumegante e uma tocha em chamas passaram por entre aqueles pedaços\" (v. 17). Muitos estudiosos interpretam que, em ritos desse tipo, quem passava entre as metades assumia o risco de acabar como os animais se quebrasse a palavra. Essa leitura se apoia em outros textos antigos e em Jeremias 34, e o texto de Gênesis 15 não a explica. Aqui Abrão dorme e não passa. Muitos leitores entendem o fogo como a presença de Deus, e daí concluem que Deus toma sobre si, sozinho, o peso do compromisso. O texto conclui: \"Naquele dia, o SENHOR fez uma aliança com Abrão\" (v. 18).",
+     "Confiar, então, não é garantir o resultado com o nosso desempenho. É descansar numa promessa que não depende de nós para se sustentar. Paulo retoma o que está em Gênesis 15:6 e diz que Abraão \"creu em Deus, e isso lhe foi creditado como justiça\" (Gl 3:6). Isso não torna a nossa resposta pequena. Mostra onde ela se apoia: na fidelidade de quem prometeu. Cristãos de diferentes tradições falam de modos diversos sobre fé e obras, mas todos podem ler aqui um Deus que se compromete primeiro."
+    ],
+    "palavra_chave": {
+     "termo": "Aliança (hebraico berit)",
+     "texto": "Berit é a palavra hebraica para ‘aliança’, um compromisso solene entre duas partes. Em hebraico, falar em ‘cortar’ uma aliança é uma expressão comum, e muitos estudiosos a relacionam a cenas como esta, com animais divididos. Aqui, porém, o próprio texto só diz que o SENHOR fez uma aliança com Abrão (v. 18)."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JER",
+       34,
+       18,
+       18
+      ],
+      "texto": "Deus fala dos que \"cortaram o bezerro em dois e passaram entre as suas partes\". É um paralelo semelhante à cena de Gênesis 15, com animais divididos e uma passagem entre as partes. O versículo não explica o sentido do gesto, mas liga esse ato a uma aliança feita diante de Deus."
+     },
+     {
+      "ref": [
+       "HEB",
+       6,
+       13,
+       18
+      ],
+      "texto": "Hebreus diz que Deus, \"visto que não podia jurar por ninguém maior, jurou por si mesmo\". O tema se aproxima do nosso texto: a promessa a Abraão é garantida pelo próprio Deus. O trecho fala de bênção e multiplicação, não da tocha nem do rito."
+     },
+     {
+      "ref": [
+       "ROM",
+       4,
+       20,
+       21
+      ],
+      "texto": "Paulo descreve Abraão como \"plenamente convicto de que Deus também tinha poder para cumprir o que havia prometido\". A confiança dele repousa no poder de quem prometeu."
+     },
+     {
+      "ref": [
+       "GEN",
+       12,
+       1,
+       3
+      ],
+      "texto": "Aqui está a primeira promessa a Abrão, de grande nação e bênção para as famílias da terra. Gênesis 15 confirma essa palavra com uma aliança."
+     },
+     {
+      "ref": [
+       "ACT",
+       7,
+       6,
+       7
+      ],
+      "texto": "Estêvão lembra a palavra dada a Abraão sobre os quatrocentos anos como estrangeiros em terra alheia e a saída depois do julgamento. Isso mostra como a promessa de Gênesis 15 foi lembrada depois."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Estudiosos discutem o significado exato do ‘forno fumegante e da tocha em chamas’. Muitos o leem como sinal da presença de Deus, e algumas tradições cristãs veem nele um anúncio de Cristo. O texto não explica a imagem, e por isso as leituras variam."
+    },
+    "pergunta": "O que muda em você ao saber que esta promessa depende da fidelidade de Deus, e não do seu desempenho?",
+    "pergunta_grupo": "Como podemos ajudar uns aos outros a confiar em Deus em tempos de noite e de espera, sem fingir que está tudo bem?",
+    "pratica": "Escolha hoje uma promessa de Deus que você tem dificuldade de acreditar. Escreva-a num papel e leia em voz alta, dizendo: ‘Deus, tu garantes isto.’",
+    "oracao": "Senhor, tu conheces as minhas perguntas e não te ofendes com elas. Obrigado por te comprometeres comigo quando eu não consigo me firmar. Ensina-me a descansar na tua palavra, mesmo nas horas escuras. Amém.",
+    "frase": "O SENHOR fez uma aliança com Abrão. (Gn 15:18)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A citação \"como saberei que a herdarei?\" (v. 8) está entre aspas duplas, mas omite \"Senhor DEUS,\" e muda a forma do texto; o trecho corresponde ao original, mas a pontuação da citação fica imprecisa.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em \"Paulo retoma o que está em Gênesis 15:6 e diz que Abraão 'creu em Deus...'\", a lição cita Gl 3:6 como palavras de Paulo, mas o texto de Gn 15:6 diz \"creu no SENHOR\"; vale deixar claro que é uma retomada, não uma citação idêntica.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"Deus toma sobre si, sozinho, o peso do compromisso\" é uma conclusão interpretativa; está marcada como leitura de \"muitos leitores\", mas depois \"O texto conclui\" pode soar como se o texto afirmasse isso. O v. 18 só diz que o SENHOR fez uma aliança.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Trocar \"O texto conclui:\" por \"O texto diz:\" para não confundir a interpretação com a afirmação do versículo.",
+     "Na conexão de Jeremias 34:18, acrescentar que ali o contexto é de juízo sobre quem quebrou a aliança, o que explica por que a passagem entre as partes é lida como compromisso solene.",
+     "Na citação de Hebreus 6:13, indicar que o trecho completo vai até o v. 18 e que o foco é o juramento de Deus, o que sustenta bem a ligação com a garantia dada por Deus."
+    ],
+    "conexoes": [
+     {
+      "ref": "JER 34:18",
+      "sustenta": true,
+      "motivo": "O versículo menciona o bezerro cortado em dois e a passagem entre as partes numa aliança feita diante de Deus, e a lição reconhece que não explica o sentido do gesto."
+     },
+     {
+      "ref": "HEB 6:13-18",
+      "sustenta": true,
+      "motivo": "O texto diz que Deus jurou por si mesmo ao prometer a Abraão, o que apoia a ideia de promessa garantida pelo próprio Deus; a lição admite que não trata da tocha."
+     },
+     {
+      "ref": "ROM 4:20-21",
+      "sustenta": true,
+      "motivo": "O texto diz que Abraão estava plenamente convicto de que Deus tinha poder para cumprir o que prometeu."
+     },
+     {
+      "ref": "GEN 12:1-3",
+      "sustenta": true,
+      "motivo": "O texto traz a primeira promessa de grande nação e bênção a todas as famílias da terra, retomada em Gênesis 15."
+     },
+     {
+      "ref": "ACT 7:6-7",
+      "sustenta": true,
+      "motivo": "Estêvão retoma a palavra sobre a descendência estrangeira em terra alheia por quatrocentos anos e o julgamento da nação, como em Gênesis 15:13-14."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A citação \"como saberei que a herdarei?\" (v. 8) está entre aspas duplas, mas omite \"Senhor DEUS,\" e muda a forma do texto; o trecho corresponde ao original, mas a pontuação da citação fica imprecisa.",
+    "(leve) Em \"Paulo retoma o que está em Gênesis 15:6 e diz que Abraão 'creu em Deus...'\", a lição cita Gl 3:6 como palavras de Paulo, mas o texto de Gn 15:6 diz \"creu no SENHOR\"; vale deixar claro que é uma retomada, não uma citação idêntica.",
+    "(leve) A frase \"Deus toma sobre si, sozinho, o peso do compromisso\" é uma conclusão interpretativa; está marcada como leitura de \"muitos leitores\", mas depois \"O texto conclui\" pode soar como se o texto afirmasse isso. O v. 18 só diz que o SENHOR fez uma aliança."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

@@ -1,0 +1,1015 @@
+{
+ "slug": "romanos-graca-devagar",
+ "title": "Romanos: nenhuma condenação",
+ "family": "livros",
+ "description": "A carta mais densa de Paulo, lida em doze passos: do evangelho que é poder de Deus à comunidade que acolhe as diferenças.",
+ "need": "Você já ouviu falar de graça e justificação e quer entender, sem pressa, o que Paulo realmente diz.",
+ "introducao": "Paulo escreveu aos cristãos de Roma antes de conhecê-los. Era uma comunidade com gente de origem judaica e gente de outras nações, nem sempre em paz. Por isso a carta explica com cuidado o centro do evangelho: todos precisam da graça, e Deus a oferece a todos pela fé em Jesus. Romanos influenciou Agostinho, Lutero, Wesley e muitos outros, e foi lida de formas diferentes pelas tradições cristãs. Aqui vamos devagar: ouvir o argumento passo a passo, ver de onde Paulo tira os exemplos, como Abraão, e chegar à vida concreta que nasce da graça, com o corpo, a mente e a mesa abertos aos outros.",
+ "levar": [
+  "Seguir o argumento de Romanos em ordem, sem pular direto para versículos isolados.",
+  "Entender a graça como iniciativa de Deus que alcança judeus e não judeus do mesmo modo.",
+  "Ver como a graça se traduz em vida: esperança, transformação e acolhimento dos diferentes."
+ ],
+ "category": "paz",
+ "icon": "feather",
+ "colors": [
+  "#4a2a4f",
+  "#6b4272",
+  "#f4e2c8"
+ ],
+ "minutes": 14,
+ "level": "Profundo",
+ "encerramento": "Romanos começa com um evangelho que não envergonha e termina com uma comunidade que se acolhe como Cristo acolheu. Entre um ponto e outro, Paulo explicou devagar que a graça vem antes de qualquer mérito. Que essa notícia mude também o jeito como você recebe quem é diferente de você.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Um evangelho que não envergonha",
+   "passagem": [
+    "ROM",
+    1,
+    1,
+    17
+   ],
+   "chave": [
+    "ROM",
+    1,
+    16
+   ],
+   "apoio": [
+    [
+     "HAB",
+     2,
+     4,
+     4
+    ]
+   ],
+   "abertura": "Paulo escreve a pessoas que ele ainda não conhece. Por isso começa devagar: apresenta-se, conta o que sente e, no meio da conversa, resume a carta inteira em duas frases. Leia como quem recebe uma carta pela primeira vez.",
+   "contexto": "Romanos foi escrita a cristãos de Roma, capital do império, uma cidade de grande poder e prestígio. Paulo ainda não tinha estado lá: ele pede que, de algum modo, consiga finalmente ir até eles (v. 10-13). Ele se apresenta como \"servo de Jesus Cristo\" e diz que o Evangelho já estava prometido \"por meio de seus profetas nas Sagradas Escrituras\" (v. 1-2). Ou seja, a mensagem não é uma novidade solta: é a continuação da história de Israel. O texto fala dos romanos em meio às nações (v. 5-6) e Paulo menciona os gentios no v. 13. Por isso, muitos estudiosos inferem que a igreja de Roma reunia judeus e não judeus. Essa composição mista é uma dedução, não algo dito de forma explícita nesses versículos. A carta vai tratar de como todos se encaixam no mesmo plano de Deus.",
+   "ensinamento": [
+    "Antes de ensinar, Paulo se aproxima. Agradece pela fé deles, que \"é proclamada em todo o mundo\" (v. 8), e diz que se lembra deles nas orações. Depois confessa um desejo: ir até Roma para que \"sejamos mutuamente encorajados pela fé uns dos outros, tanto a de vocês quanto a minha\" (v. 12). O apóstolo não chega como quem só tem a dar. Ele espera também receber. Há também um impedimento: ele planejou ir muitas vezes e foi impedido (v. 13). Nem toda porta fechada é sinal de que o desejo era errado.",
+    "Então vem o centro: \"Pois não me envergonho do Evangelho de Cristo, porque é o poder de Deus para a salvação de todo aquele que crê, primeiro do judeu, e também do grego\" (v. 16). Por que alguém sentiria vergonha? Como contexto histórico geral, a mensagem falava de um Senhor que tinha sido crucificado, uma morte reservada a condenados. Esse pano de fundo não aparece em Rm 1:1-17, mas Paulo o expressa em outra carta: ‘a palavra da cruz é loucura para os que estão perecendo’ (1Co 1:18). Para muitos, isso soava fraco e ridículo. Paulo responde que ali está justamente o poder de Deus. E esse poder é para \"todo aquele que crê\", sem barreira de origem. Judeu e grego entram pela mesma porta.",
+    "O v. 17 anuncia o tema da carta: \"nele se revela a justiça de Deus de fé em fé\". Cristãos de diferentes tradições debatem o sentido exato da expressão. Alguns a entendem como o status de justo que Deus concede a quem confia nele. Outros destacam a fidelidade de Deus às suas promessas, ou o seu agir para endireitar o mundo. Muitos leitores veem essas ideias juntas. Paulo apoia o argumento em Habacuque: \"o justo viverá pela fé\". No profeta, a frase aparece em contraste com a alma ensoberbecida (Hc 2:4). Paulo lê nela um caminho de confiança em Deus. Isso vale para quem está começando e para quem caminha há décadas."
+   ],
+   "palavra_chave": {
+    "termo": "Evangelho (grego euangélion)",
+    "texto": "A palavra significa ‘boa notícia’. No mundo antigo, podia ser usada para anúncios de grande alegria, como uma vitória ou o início de um reinado. Paulo a usa para a notícia de que Jesus é o Filho de Deus e Senhor (v. 3-4). Não é um conselho para melhorar a vida, é um anúncio sobre algo que Deus fez."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "HAB",
+      2,
+      4,
+      4
+     ],
+     "texto": "A frase que Paulo cita: \"o justo viverá pela sua fé\". No profeta, ela aparece em contraste com a alma ensoberbecida. Paulo vê nessa frase um caminho de confiança em Deus."
+    },
+    {
+     "ref": [
+      "GEN",
+      15,
+      6,
+      6
+     ],
+     "texto": "\"Ele creu no SENHOR, que lhe creditou isso como justiça.\" Paulo voltará a este versículo mais adiante em Romanos para mostrar que a fé vem antes da Lei."
+    },
+    {
+     "ref": [
+      "1CO",
+      1,
+      18,
+      18
+     ],
+     "texto": "Paulo diz que a palavra da cruz é loucura para os que estão perecendo, mas para os que estão sendo salvos é o poder de Deus. É o mesmo contraste de Romanos 1:16: o que parece fraco carrega poder."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      11,
+      11
+     ],
+     "texto": "Paulo cita de novo \"O justo viverá pela fé\". Ver a mesma frase em outra carta mostra que ela era importante no argumento dele."
+    },
+    {
+     "ref": [
+      "PSA",
+      98,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que o SENHOR tornou conhecida a sua salvação e revelou abertamente a sua justiça à vista das nações. Isso ajuda a ouvir o ‘revela’ de Paulo como parte de uma esperança antiga de Israel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como ler \"de fé em fé\" (v. 17). Alguns entendem que é a fé que cresce em etapas. Outros, que tudo parte da fidelidade de Deus e chega à fé de quem recebe. Outros ainda, que é só uma ênfase: tudo é fé, do começo ao fim. O texto não explica, e o sentido central permanece claro."
+   },
+   "pergunta": "Em que situação você sente vontade de esconder a sua fé, e o que Paulo diria sobre o poder que está por trás dela?",
+   "pergunta_grupo": "Paulo espera ser encorajado pela fé dos romanos, e não só encorajá-los. Como nosso grupo pode viver essa troca na prática?",
+   "pratica": "Leia o v. 16 em voz alta hoje. Depois, converse com uma pessoa de confiança sobre algo que a fé tem sustentado em você nesta semana.",
+   "oracao": "Deus, obrigado pela boa notícia que não depende da minha força. Quando eu sentir vergonha ou medo, lembra-me de que o poder é teu. Ensina-me a viver pela fé, hoje e nos dias comuns. Amém.",
+   "frase": "Não me envergonho do Evangelho, poder de Deus para todo aquele que crê. (Rm 1:16)"
+  },
+  {
+   "titulo": "A bondade que leva à mudança",
+   "passagem": [
+    "ROM",
+    2,
+    1,
+    11
+   ],
+   "chave": [
+    "ROM",
+    2,
+    4
+   ],
+   "apoio": [],
+   "abertura": "É fácil ler uma lista de erros alheios e concordar com cada linha. Paulo conta com isso. Ele deixa o leitor assentir com a cabeça e, de repente, vira o espelho. A pergunta deixa de ser ‘o que há de errado com o mundo?’ e passa a ser ‘o que Deus quer fazer comigo?’.",
+   "contexto": "No capítulo 1, Paulo descreveu um mundo que se afasta de Deus, e o leitor provavelmente concordou. Agora ele se dirige a quem julga os outros. Muitos estudiosos pensam que ele tem em mente, em primeiro lugar, o moralista religioso, talvez alguém que conhecia bem a Lei. Outros veem um alvo mais amplo: qualquer pessoa que se considera acima do erro alheio. Em Romanos, Paulo está montando um argumento passo a passo: todos precisam da graça, e por isso ninguém pode olhar de cima para os outros. Este trecho mostra o primeiro passo: o julgamento fácil, de quem vê o erro dos outros e não vê o próprio.",
+   "ensinamento": [
+    "Paulo começa de modo direto: \"Portanto, você não tem desculpa\" (v. 1). Ele não diz que julgar é sempre errado, nem que não existe certo e errado. O problema é outro: quem julga, nas palavras dele, \"pratica as mesmas coisas\" (v. 1). O dedo apontado para fora revela uma cegueira para dentro. Paulo também afirma que \"o juízo de Deus é segundo a verdade\" (v. 2). Deus vê tudo como é, sem as desculpas que damos a nós mesmos e sem a severidade que damos aos outros.",
+    "Então vem a pergunta que muda o tom: \"Ou você despreza as riquezas da sua bondade, tolerância e paciência, não sabendo que a bondade de Deus o leva ao arrependimento?\" (v. 4). A paciência de Deus não é indiferença nem sinal de que o erro não importa. É um convite. A bondade abre a porta para a mudança, e não o medo. Isso desarma o hábito de julgar: quem percebe quanta paciência recebeu tem mais dificuldade de negar paciência ao próximo. Paulo também fala com seriedade da dureza do coração (v. 5). O alerta não é para gerar culpa paralisante, e sim para que ninguém confunda a espera de Deus com permissão para ficar como está.",
+    "Os versículos 6 a 11 falam de um juízo que olha para a vida inteira: o fazer o bem com perseverança de um lado, e o egoísmo que se recusa a obedecer à verdade do outro. O mesmo princípio vale nos dois sentidos. Aflição e angústia vêm sobre quem pratica o mal, \"primeiro sobre o judeu e também sobre o grego\" (v. 9). Glória, honra e paz vêm a quem faz o bem, \"primeiro para o judeu, e também para o grego\" (v. 10). Paulo conclui que \"Deus não age com parcialidade\" (v. 11). Ninguém tem posição privilegiada diante dele, nem por origem, nem por religião, nem por reputação. Cristãos de diferentes tradições discutem como esse trecho se relaciona com a justificação pela fé, que Paulo desenvolve nos capítulos seguintes. Mas todos podem concordar com o ponto central aqui: ninguém está em posição de olhar os outros de cima."
+   ],
+   "palavra_chave": {
+    "termo": "Arrependimento (grego metánoia)",
+    "texto": "A palavra traduzida por \"arrependimento\" (v. 4) vem de um termo que significa ‘mudança de mente’. Não é só sentir remorso, mas voltar o pensamento e a vida em outra direção. Na leitura de Paulo, essa mudança é provocada pela bondade de Deus, e não só pela pressão da culpa."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      8
+     ],
+     "texto": "O salmo diz que o SENHOR é \"misericordioso e gracioso, lento para se irar e abundante em amor leal\". É o mesmo Deus paciente de que Paulo fala no v. 4."
+    },
+    {
+     "ref": [
+      "MAT",
+      7,
+      1,
+      2
+     ],
+     "texto": "Jesus ensina: \"Não julguem, para que vocês não sejam julgados.\" É o mesmo alerta de Paulo contra o julgamento fácil dos outros."
+    },
+    {
+     "ref": [
+      "2PE",
+      3,
+      9,
+      9
+     ],
+     "texto": "Pedro diz que o Senhor é paciente e não deseja que ninguém pereça, mas que todos cheguem ao arrependimento. Isso combina com a ideia de que a paciência de Deus é um convite."
+    },
+    {
+     "ref": [
+      "ACT",
+      10,
+      34,
+      35
+     ],
+     "texto": "Pedro percebe que Deus não faz acepção de pessoas e que, em todas as nações, quem o teme e pratica a justiça é aceitável a ele. É o eco do v. 11."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discordam sobre quem Paulo tem em vista no v. 1. Alguns pensam num interlocutor judeu, que conhecia a Lei. Outros veem um moralista de qualquer origem. As duas leituras concordam que o texto desmonta a ideia de que alguém possa julgar sem ser julgado."
+   },
+   "pergunta": "Em que situação recente você julgou alguém por algo que também aparece na sua própria vida?",
+   "pergunta_grupo": "Como a paciência de Deus com a gente pode mudar o modo como tratamos quem erra perto de nós?",
+   "pratica": "Hoje, quando perceber um julgamento sobre alguém, pare e agradeça por uma paciência que você mesmo já recebeu. Depois, ore por essa pessoa pelo nome.",
+   "oracao": "Deus paciente, obrigado pela tua bondade que não me esmaga, mas me chama. Mostra-me o que preciso mudar, sem me deixar paralisado pela culpa. Desarma em mim o hábito de julgar e ensina-me a tratar os outros como tu me tratas. Amém.",
+   "frase": "A bondade de Deus o leva ao arrependimento. (Rm 2:4)"
+  },
+  {
+   "titulo": "Mas agora: justiça como presente",
+   "passagem": [
+    "ROM",
+    3,
+    21,
+    31
+   ],
+   "chave": [
+    "ROM",
+    3,
+    24
+   ],
+   "apoio": [],
+   "abertura": "Depois de dois capítulos mostrando que ninguém se sustenta diante de Deus, Paulo muda o tom com duas palavrinhas: ‘mas agora’. É o ponto em que a carta vira. Leia este trecho como quem recebe uma notícia, não uma cobrança.",
+   "contexto": "Romanos 1 a 3 descrevem um quadro sombrio: gentios e judeus, cada um à sua maneira, falham diante de Deus. Paulo chega então à conclusão de que ninguém escapa por mérito próprio. Nosso trecho responde a esse quadro. Para isso, ele usa três vocabulários que o leitor antigo conhecia bem. O do tribunal: ‘justificados’ e ‘justo’ (v. 24 e 26). O do mercado: ‘redenção’, palavra ligada a resgate e libertação (v. 24). O do templo: ‘sacrifício expiatório’ e ‘sangue’ (v. 25). Paulo não escolhe uma imagem só, porque nenhuma sozinha dá conta do que Deus fez.",
+   "ensinamento": [
+    "A virada vem no v. 21: \"a justiça de Deus foi revelada\". Ela é \"testemunhada pela lei e pelos profetas\", ou seja, não surge do nada: o Antigo Testamento já apontava para ela. O v. 22 diz que ela chega \"mediante a fé em Jesus Cristo para todos e sobre todos os que creem\". E então vem o nivelamento: \"não há distinção, pois todos pecaram e carecem da glória de Deus\" (v. 22-23). Isso vale para o religioso e para o distante. Ninguém começa na frente.",
+    "O v. 24 reúne as imagens: \"sendo justificados gratuitamente por sua graça, por meio da redenção que há em Cristo Jesus\". No tribunal, o réu é declarado justo. No mercado, alguém é resgatado. No templo (v. 25), o sacrifício trata do pecado. O que une as três cenas é a palavra ‘gratuitamente’: o que se recebe não foi comprado por quem recebe. As tradições cristãs leem essa justificação de modos diferentes. Muitos protestantes enfatizam a declaração de justiça diante de Deus. Católicos e ortodoxos costumam destacar também a transformação real da pessoa e a vida de comunhão. Em geral, as tradições concordam no centro: a iniciativa é de Deus, e é graça.",
+    "Daí a pergunta do v. 27: \"Onde está, então, a vanglória? Foi excluída.\" Se tudo é dado, não há do que se orgulhar, nem por ter muito nem por ter pouco. O v. 29-30 acrescenta que há \"um só Deus\", de judeus e gentios. Por fim, Paulo se antecipa a uma objeção: a fé anula a lei? \"De modo nenhum! Pelo contrário, nós estabelecemos a lei\" (v. 31). Para ele, a fé não joga a Escritura fora, mas faz dela o testemunho que ela sempre quis ser."
+   ],
+   "palavra_chave": {
+    "termo": "Redenção (grego apolýtrosis)",
+    "texto": "A palavra \"redenção\" (v. 24) vem do vocabulário de resgate: pagar o preço para libertar alguém, como no caso de um escravo ou de um prisioneiro. Paulo a usa para falar de libertação do peso do pecado. Os estudiosos discutem quanto a imagem do pagamento deve ser levada ao pé da letra, mas a ideia de libertação é clara."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      6,
+      6
+     ],
+     "texto": "\"Ele creu no SENHOR, que lhe creditou isso como justiça.\" Paulo vai usar Abraão no capítulo seguinte para mostrar que a justiça pela fé já estava na Escritura, como o v. 21 indica ao falar do testemunho da lei e dos profetas."
+    },
+    {
+     "ref": [
+      "HAB",
+      2,
+      4,
+      4
+     ],
+     "texto": "O versículo contrapõe a alma ensoberbecida ao justo, que \"viverá pela sua fé\". Um profeta já ligava justiça e fé, e Paulo retoma essa ideia no início da carta (Rm 1:17), com as palavras \"o justo viverá pela fé\"."
+    },
+    {
+     "ref": [
+      "LEV",
+      16,
+      15,
+      15
+     ],
+     "texto": "O ritual do Dia da Expiação incluía o sangue do sacrifício levado para dentro do véu e aspergido sobre o propiciatório. Ajuda a entender o vocabulário de templo do v. 25."
+    },
+    {
+     "ref": [
+      "ISA",
+      53,
+      11,
+      11
+     ],
+     "texto": "O servo justo \"justificará a muitos\" e \"levará as iniquidades deles\". É um dos textos que muitos cristãos relacionam ao que Paulo diz sobre Cristo."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      8,
+      9
+     ],
+     "texto": "\"pela graça vocês foram salvos por meio da fé, e isso não vem de vocês; é dom de Deus\". Reforça o que Romanos diz: a salvação é dom, e por isso ninguém tem motivo para se gloriar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão traduzida por \"sacrifício expiatório\" (v. 25) vem de uma palavra grega que também pode ser lida como ‘propiciação’ ou como ‘tampa da arca’, o lugar do perdão no santuário. Traduções e estudiosos divergem sobre qual sentido Paulo tem em mente, e a diferença aparece nas Bíblias."
+   },
+   "pergunta": "Em que área da vida você ainda tenta merecer o que Deus oferece de graça?",
+   "pergunta_grupo": "Como podemos viver a igualdade do v. 22-23 na comunidade, sem que ninguém se sinta mais perto de Deus que os outros?",
+   "pratica": "Escolha hoje uma situação em que você se sente em dívida com Deus ou com alguém. Leia o v. 24 em voz alta e agradeça pelo que foi dado, não pelo que você conseguiu.",
+   "oracao": "Deus, obrigado porque a tua justiça chegou como presente. Tira de mim a pressa de me provar e o hábito de me comparar. Ensina-me a receber com as mãos abertas e a tratar os outros como quem também foi alcançado pela tua graça. Amém.",
+   "frase": "Somos justificados gratuitamente por sua graça, por meio da redenção que há em Cristo Jesus. (Rm 3:24)"
+  },
+  {
+   "titulo": "Abraão, esperando contra a esperança",
+   "passagem": [
+    "ROM",
+    4,
+    13,
+    25
+   ],
+   "apoio": [
+    [
+     "GEN",
+     15,
+     5,
+     6
+    ]
+   ],
+   "abertura": "Há momentos em que todos os fatos apontam para um não. O corpo cansado, os anos passados, a promessa que parece atrasada demais. Paulo nos leva a Abraão para mostrar o que a fé faz justamente nesses momentos.",
+   "contexto": "Nesta carta, Paulo explica como Deus acolhe as pessoas. Antes deste trecho, ele já disse que Abraão foi declarado justo pela fé. Agora volta a Gênesis 15, onde Deus leva Abrão para fora, pede que conte as estrelas e promete: \"Assim será a sua descendência\" (Gn 15:5). O texto diz que ele creu e que isso lhe foi creditado como justiça (Gn 15:6). Paulo lembra que Abraão tinha cerca de cem anos e que Sara não podia ter filhos (v. 19). Também mostra que a promessa veio antes da lei, por isso não dependia dela. O alvo é uma família grande: todos os que confiam como Abraão confiou.",
+   "ensinamento": [
+    "Paulo diz que a promessa vem \"pela fé, para que seja segundo a graça\" (v. 16). A lógica é simples. Se a herança dependesse de cumprir a lei, a fé seria anulada e a promessa perderia o efeito (v. 14). Fé, aqui, não é uma boa obra que merece recompensa. É estender a mão para receber o que Deus oferece. Por isso a promessa alcança toda a descendência, tanto a que é da lei quanto a que é da fé de Abraão (v. 16).",
+    "O centro do trecho é este: \"Mesmo contra toda esperança, Abraão creu com esperança\" (v. 18). Paulo não finge que Abraão ignorava os fatos. Ele diz que Abraão \"não considerou o seu próprio corpo, já sem vigor\" (v. 19). A leitura mais natural é que ele olhou a realidade, mas não deixou que ela tivesse a última palavra. A fé dele não era otimismo. Era confiança em quem prometeu: Deus, \"que dá vida aos mortos e chama as coisas que não são como se já fossem\" (v. 17). Abraão se fortaleceu \"pela fé, dando glória a Deus\" (v. 20).",
+    "Paulo então aproxima a história de nós: as palavras \"lhe foi creditado\" não foram escritas somente por causa dele (v. 23-24). A mesma confiança agora se dirige àquele que ressuscitou Jesus, nosso Senhor, que \"foi entregue por nossas transgressões, e foi ressuscitado para a nossa justificação\" (v. 25). Cristãos de diferentes tradições explicam de modos próprios como fé e obras se relacionam, mas todas leem aqui um convite à confiança em Deus, não ao orgulho. Quem espera contra a esperança não está sozinho: segue os passos de Abraão."
+   ],
+   "palavra_chave": {
+    "termo": "Creditar (grego logizomai)",
+    "texto": "O verbo traduzido por \"creditado\" (v. 22) vem do vocabulário da contabilidade: contar, registrar na conta. Paulo o usa para dizer que Deus coloca a justiça na conta de quem confia, como um presente recebido, e não como salário ganho."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      5,
+      6
+     ],
+     "texto": "É a cena que Paulo cita: Deus manda Abrão contar as estrelas, ele crê, e isso lhe é creditado como justiça. A promessa e a resposta de confiança aparecem juntas."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      11,
+      12
+     ],
+     "texto": "A carta aos Hebreus também lembra Abraão e Sara, já sem condições naturais de ter filhos, e mostra a fé deles confiando em quem prometeu."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      6,
+      9
+     ],
+     "texto": "Paulo repete o argumento de Gênesis 15:6 e conclui que os que são da fé são abençoados com o crente Abraão. Isso reforça que a promessa alcança todos os que confiam."
+    },
+    {
+     "ref": [
+      "TIT",
+      3,
+      5,
+      5
+     ],
+     "texto": "Tito diz que Deus nos salvou não por obras de justiça que tenhamos feito, mas segundo a sua misericórdia. Isso combina com a ideia de graça de Romanos 4."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em Gênesis, o nome ‘Abrão’ muda para ‘Abraão’, que o texto liga a ‘pai de muitas nações’. Paulo cita essa promessa no v. 17. Ou seja, o nome de Abraão já carregava a esperança de uma família maior do que ele podia ver."
+   },
+   "pergunta": "Que fato da sua vida hoje parece dizer não, e o que significaria olhar para ele sem deixar que ele tenha a última palavra?",
+   "pergunta_grupo": "Como a ideia de que a fé é confiança, e não mérito, muda a forma como acolhemos quem chega à nossa comunidade?",
+   "pratica": "Hoje, olhe para o céu, de dia ou de noite, por um minuto. Lembre da promessa a Abraão e diga em voz baixa: ‘Senhor, confio em ti, mesmo sem ver’.",
+   "oracao": "Deus, tu dás vida onde só vejo fim. Quando os fatos pesam, ensina-me a olhar para ti e não só para o que me falta. Fortalece a minha confiança, como fortaleceste a de Abraão. Que eu receba a tua graça com as mãos abertas. Amém.",
+   "frase": "Mesmo contra toda esperança, Abraão creu com esperança. (Rm 4:18)",
+   "chave": [
+    "ROM",
+    4,
+    18
+   ]
+  },
+  {
+   "titulo": "Paz com Deus enquanto ainda éramos fracos",
+   "passagem": [
+    "ROM",
+    5,
+    1,
+    11
+   ],
+   "chave": [
+    "ROM",
+    5,
+    8
+   ],
+   "apoio": [],
+   "abertura": "Muita gente vive como se Deus estivesse sempre um pouco irritado, esperando que a gente melhore. Paulo começa este trecho com outra notícia: existe paz com Deus, e ela não depende do nosso desempenho. Leia devagar e repare em quem dá o primeiro passo.",
+   "contexto": "Nos capítulos anteriores, Paulo mostrou que judeus e não judeus precisam da mesma graça, e que Abraão foi acolhido pela fé (Rm 4). Agora ele colhe o resultado: quem é justificado pela fé vive em outra situação diante de Deus. A palavra ‘justificados’ vem do vocabulário de tribunal e fala de ser declarado em acerto com Deus. O trecho tem dois movimentos. Nos versículos 1 a 5, Paulo descreve a vida de quem recebeu essa graça, com suas alegrias e suas dores. Nos versículos 6 a 11, ele volta ao fundamento de tudo: a morte de Cristo. Paulo escreve a cristãos de Roma, uma cidade grande, com gente de origens muito diferentes.",
+   "ensinamento": [
+    "O versículo 1 diz: \"temos paz com Deus por meio de nosso Senhor Jesus Cristo\". Paulo fala no presente: temos. A paz não é um prêmio no fim da estrada, é o ponto de partida. Cristãos de diferentes tradições explicam de maneiras variadas como a justificação acontece e como ela se relaciona com as obras. Mas o texto é claro quanto ao centro: o acesso a esta graça vem \"por meio de\" Cristo, e quem a recebe está \"firmes\" nela, nas palavras de Paulo: \"estamos firmes\" (v. 2). Daí nasce uma alegria na esperança da glória de Deus.",
+    "Depois vem uma frase que pode soar estranha: \"também nos alegramos em nossos sofrimentos\" (v. 3). Paulo não diz que a dor é boa, nem que Deus a envia para nos ensinar. Ele diz que, sabendo o que sabe, pode olhar para o sofrimento sem desespero. A corrente é: sofrimento, perseverança, caráter aprovado, esperança (v. 3-4). Cada elo é um processo lento, e nada garante que ele aconteça sozinho. Há quem passe pela dor e saia só mais amargo. Paulo fala de quem a atravessa sustentado por algo maior. E o que sustenta é dito no versículo 5: \"o amor de Deus foi derramado em nossos corações por meio do Espírito Santo que nos foi dado\". A esperança não decepciona porque não repousa em nossa força, mas num amor que já foi dado.",
+    "O ponto mais forte vem nos versículos 6 a 8. Cristo morreu \"enquanto ainda éramos fracos\", \"pelos ímpios\", \"enquanto ainda éramos pecadores\". Paulo reconhece que alguém pode até ousar morrer por uma pessoa boa (v. 7), mas Deus mostra o seu amor de outro modo: antes de qualquer mudança nossa. Ninguém precisou se arrumar primeiro. Os versículos 9 a 11 tiram a conclusão: se fomos reconciliados quando éramos inimigos, muito mais seremos salvos agora que estamos reconciliados. Isso não faz do pecado algo leve; mostra o tamanho do amor que veio ao nosso encontro."
+   ],
+   "palavra_chave": {
+    "termo": "Reconciliação",
+    "texto": "A palavra usada nos versículos 10 e 11 vem do mundo das relações quebradas, em que dois lados voltam a ficar em paz. No texto, quem age para restaurar a relação é Deus, por meio da morte de seu Filho. Quem era chamado de ‘inimigo’ (v. 10) passa a viver em paz. É um convite a receber, não a negociar."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      8,
+      38,
+      39
+     ],
+     "texto": "Paulo afirma que nenhuma coisa criada \"poderá nos separar do amor de Deus\". É a mesma segurança do capítulo 5, agora dita com uma ampla lista de ameaças possíveis."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      4,
+      5
+     ],
+     "texto": "Aqui se fala do grande amor de Deus por nós \"mesmo quando estávamos mortos em nossas transgressões\". Como em Romanos 5, o amor vem antes de qualquer resposta nossa."
+    },
+    {
+     "ref": [
+      "JHN",
+      3,
+      16,
+      16
+     ],
+     "texto": "O evangelho resume o mesmo movimento: Deus amou o mundo e deu o seu Filho. A iniciativa também parte dele."
+    },
+    {
+     "ref": [
+      "1JN",
+      4,
+      10,
+      10
+     ],
+     "texto": "João diz que o amor consiste não em que nós tenhamos amado a Deus, mas em que ele nos amou e enviou o seu Filho. Ele repete, com outras palavras, o versículo 8 de Romanos 5."
+    },
+    {
+     "ref": [
+      "2CO",
+      5,
+      18,
+      19
+     ],
+     "texto": "Paulo escreve que Deus nos reconciliou consigo mesmo por meio de Jesus Cristo. É a mesma ideia de reconciliação, vista como obra de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discordam sobre o motivo de Romanos. Alguns veem na carta uma apresentação cuidadosa do evangelho a uma igreja que Paulo ainda não conhecia pessoalmente. Outros acham que ela também trata de tensões entre cristãos judeus e não judeus em Roma, algo que o próprio conteúdo da carta sugere. Muitos leitores combinam as duas ideias."
+   },
+   "pergunta": "Em que áreas da vida você ainda tenta conquistar a paz com Deus, em vez de recebê-la como presente?",
+   "pergunta_grupo": "Como podemos falar de esperança diante do sofrimento sem minimizar a dor de quem está passando por ela?",
+   "pratica": "Hoje, quando perceber culpa ou cobrança, pare e leia em voz alta o versículo 8. Depois agradeça a Deus por um amor que não esperou você melhorar.",
+   "oracao": "Deus, obrigado por me amar quando eu ainda era fraco. Cansei de tentar merecer a tua paz. Ensina-me a receber o teu amor e a esperar em ti, mesmo nas horas difíceis. Que o teu Espírito me sustente. Amém.",
+   "frase": "Deus demonstra o seu próprio amor: enquanto ainda éramos pecadores, Cristo morreu por nós. (Rm 5:8)"
+  },
+  {
+   "titulo": "Mortos para o pecado, vivos para Deus",
+   "passagem": [
+    "ROM",
+    6,
+    1,
+    14
+   ],
+   "apoio": [],
+   "abertura": "Se Deus perdoa tudo, por que levar o pecado a sério? A pergunta parece ousada, mas Paulo a faz de propósito. Ele responde com uma imagem simples: quem passou pela morte com Cristo recebeu uma vida nova, e ela muda o modo de viver.",
+   "contexto": "Nos capítulos anteriores, Paulo mostrou que todos precisam de Deus e que a graça é um presente, não um salário. No fim do capítulo 5, ele diz que onde o pecado aumentou, a graça aumentou ainda mais. Logo vem a objeção: então vamos pecar mais, para a graça abundar? É essa pergunta que abre o capítulo 6 (v. 1). Paulo escreve aos cristãos de Roma, uma comunidade com judeus e não judeus, e usa o batismo como lembrança de algo que eles já conheciam. Para quem lia a carta, o rito marcava a entrada na vida com Cristo.",
+   "ensinamento": [
+    "A resposta de Paulo é direta: \"De modo nenhum!\" (v. 2). Ele não discute regras. Ele fala de identidade: quem morreu para o pecado não pode continuar vivendo nele como se nada tivesse acontecido. A graça não é licença. Ela é um poder que muda quem a recebe. Por isso o perdão, na carta, nunca aparece sozinho: vem junto com uma vida nova.",
+    "Então vem a imagem do batismo: \"Fomos, portanto, sepultados com ele pelo batismo na morte, para que, assim como Cristo foi ressuscitado dentre os mortos pela glória do Pai, assim também nós vivamos uma vida nova\" (v. 4). Descer à água lembra um sepultamento, e sair dela lembra uma ressurreição. Cristãos de diferentes tradições entendem o rito de modos diversos. Alguns o batizam crianças e outros só adultos que professam a fé. Para uns, o batismo é um sacramento em que Deus age de modo real; para outros, é um sinal público de algo que Deus já fez no coração. Todos reconhecem aqui o mesmo centro: quem pertence a Cristo participa da sua morte e da sua vida.",
+    "O final do trecho passa da explicação ao convite. \"Considerem-se mortos para o pecado, mas vivos para Deus em Cristo Jesus\" (v. 11). Paulo pede que os leitores confiem no que Deus fez e que, a partir daí, apresentem a Deus o próprio corpo, com seus gestos e escolhas, como \"instrumentos de justiça\" (v. 13). A promessa que sustenta isso é: \"o pecado não terá domínio sobre vocês, porque vocês não estão debaixo da lei, mas debaixo da graça\" (v. 14). Não se trata de esforço para merecer, mas de viver a partir de um presente já recebido."
+   ],
+   "palavra_chave": {
+    "termo": "Considerar (grego logízomai)",
+    "texto": "O verbo traduzido por \"considerem-se\" (v. 11) pertence ao vocabulário de contas e cálculos: contar, registrar, reconhecer como verdadeiro. Paulo não pede que a pessoa invente um sentimento. Ele pede que ela reconheça como real aquilo que Deus já afirmou sobre ela em Cristo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GAL",
+      2,
+      20,
+      20
+     ],
+     "texto": "Paulo escreve que foi crucificado com Cristo e que já não é ele quem vive, mas Cristo vive nele. É a mesma ideia de Romanos 6: a vida nova nasce da união com Cristo."
+    },
+    {
+     "ref": [
+      "COL",
+      2,
+      12,
+      12
+     ],
+     "texto": "Paulo fala de ser sepultado com Cristo no batismo e também ressuscitado com ele. Ecoa a imagem de Romanos 6:4 com outras palavras."
+    },
+    {
+     "ref": [
+      "2CO",
+      5,
+      17,
+      17
+     ],
+     "texto": "Quem está em Cristo é nova criação: as coisas antigas passaram e surgiram coisas novas. Ajuda a entender o que Paulo chama de vida nova."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      34,
+      36
+     ],
+     "texto": "Jesus diz que quem pratica o pecado é escravo do pecado, e que o Filho liberta de verdade. Combina com a libertação da escravidão que Paulo descreve no v. 6."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra ‘batizar’ vem do grego e significa mergulhar. Por isso, algumas tradições batizam por imersão, outras por derramamento de água. Cristãos de diferentes tradições discutem qual forma melhor expressa a imagem do sepultamento, mas muitos concordam que o sentido central é a união com Cristo."
+   },
+   "pergunta": "Em que área da vida você ainda age como se a graça fosse só perdão, e não também uma vida nova?",
+   "pergunta_grupo": "Como a sua tradição entende o batismo, e o que essa imagem de morrer e viver com Cristo diz sobre o dia a dia?",
+   "pratica": "Hoje, antes de uma decisão pequena, repita o v. 11 em voz baixa. Depois, ofereça a Deus essa escolha como um instrumento de justiça (v. 13).",
+   "oracao": "Deus, obrigado porque a tua graça não só me perdoa, mas me dá vida nova. Ajuda-me a confiar no que fizeste por mim em Cristo. Que meus passos, minhas mãos e minhas palavras sejam oferecidos a ti. Amém.",
+   "frase": "O pecado não terá domínio sobre vocês, porque vocês estão debaixo da graça. (Rm 6:14)",
+   "chave": [
+    "ROM",
+    6,
+    4
+   ]
+  },
+  {
+   "titulo": "O bem que eu quero e não faço",
+   "passagem": [
+    "ROM",
+    7,
+    14,
+    25
+   ],
+   "chave": [
+    "ROM",
+    7,
+    24
+   ],
+   "apoio": [],
+   "abertura": "Você já prometeu a si mesmo que não faria algo e fez de novo? Paulo coloca essa experiência em palavras com uma honestidade rara. Leia sem pressa e repare que o texto termina em gratidão, não em desespero.",
+   "contexto": "Nos capítulos anteriores, Paulo explicou que a Lei é boa, mas não consegue libertar ninguém do poder do pecado. Aqui ele passa a falar em primeira pessoa, com verbos no presente: ‘eu quero’, ‘eu faço’. Estudiosos discordam sobre quem é esse ‘eu’. Alguns leem Paulo como cristão ainda em luta. Outros veem a humanidade sem Cristo, ou Israel diante da Lei, ou um recurso retórico em que Paulo se coloca no lugar de todos. Cristãos de diferentes tradições, católicos, ortodoxos e evangélicos, entendem o trecho de maneiras distintas. Todos concordam que ele descreve uma luta real e que a resposta vem de Deus.",
+   "ensinamento": [
+    "Paulo começa elogiando a Lei: \"a lei é espiritual\" (v. 14). O problema não está nela. Ele confessa: \"Pois não pratico o que desejo fazer; mas o que odeio, isso eu faço\" (v. 15). Note o que isso revela: ele concorda com o bem. Quem sente esse conflito ainda ouve a voz do que é bom. Ao dizer que faz o que não deseja, ele conclui que \"concordo com a lei que ela é boa\" (v. 16).",
+    "Depois ele descreve o conflito como uma espécie de guerra: \"vejo uma lei diferente em meus membros, guerreando contra a lei da minha mente e levando-me cativo\" (v. 23). Ao dizer \"não sou eu quem faz isso, mas o pecado que habita em mim\" (v. 17), Paulo não foge da responsabilidade. Ele mostra que o pecado é uma força maior do que uma simples escolha isolada. E por isso a luta cansa. Se você já se reconheceu nessas linhas, saiba que não está sozinho: outra pessoa, séculos atrás, escreveu isso com a mesma angústia.",
+    "Então vem o grito: \"Miserável homem que sou! Quem me livrará do corpo desta morte?\" (v. 24). A pergunta pede um libertador, não um plano de autoajuda. A resposta vem logo: \"Dou graças a Deus por meio de Jesus Cristo, nosso Senhor!\" (v. 25). A saída não é tentar com mais força, é receber quem nos livra. O capítulo 8 vai mostrar o que isso significa. Por ora, basta ver que o alívio vem em forma de gratidão."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      4,
+      7,
+      7
+     ],
+     "texto": "Deus avisa Caim de que o pecado está à porta e o deseja, mas que ele deve dominá-lo. A luta com o pecado é antiga e Deus fala com quem está nela."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      10,
+      10
+     ],
+     "texto": "\"Cria em mim um coração puro, ó Deus\" é o pedido de quem não consegue se limpar sozinho. Combina com o clamor de Paulo por libertação."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      17,
+      17
+     ],
+     "texto": "Paulo escreve que a carne deseja o contrário do Espírito, e que os dois se opõem. É a mesma luta interior, agora descrita para quem vive pelo Espírito."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      1,
+      2
+     ],
+     "texto": "Logo depois do grito, Paulo anuncia que não há condenação para os que estão em Cristo Jesus. É a resposta direta à pergunta do v. 24."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Desde os primeiros séculos, leitores se dividem sobre quem fala em Romanos 7:14-25. Alguns pais da Igreja viam a humanidade sem Cristo; Agostinho, mais tarde, passou a ver o cristão em luta. A discussão continua entre católicos, ortodoxos e protestantes."
+   },
+   "pergunta": "Em que ponto da sua vida você faz o que não quer? Que alívio traria entregar essa luta a Cristo em vez de vencê-la sozinho?",
+   "pergunta_grupo": "Como a comunidade pode acolher quem admite lutar com os mesmos erros, sem julgar e sem minimizar?",
+   "pratica": "Escolha uma luta antiga sua. Diga a Deus em voz alta o v. 24 e depois o v. 25, trocando o grito pela gratidão.",
+   "oracao": "Deus, tu conheces o bem que quero e não faço. Não escondo de ti minhas quedas. Livra-me do que me prende e ensina-me a confiar em Jesus Cristo, nosso Senhor, e não só no meu esforço. Amém.",
+   "frase": "Dou graças a Deus por meio de Jesus Cristo, nosso Senhor! (Rm 7:25)"
+  },
+  {
+   "titulo": "Nenhuma condenação: filhos, não escravos",
+   "passagem": [
+    "ROM",
+    8,
+    1,
+    17
+   ],
+   "chave": [
+    "ROM",
+    8,
+    15
+   ],
+   "apoio": [
+    [
+     "GAL",
+     4,
+     4,
+     7
+    ]
+   ],
+   "abertura": "Muita gente se aproxima de Deus como quem entra numa sala de tribunal, esperando a sentença. Romanos 8 começa desfazendo essa imagem. Antes de qualquer ordem, Paulo anuncia uma notícia: a sentença já foi tirada da mesa.",
+   "contexto": "Nos capítulos anteriores, Paulo mostrou que todos, judeus e não judeus, precisam da graça. No capítulo 7, ele descreveu a luta de quem quer fazer o bem e se vê preso ao pecado. O capítulo 8 responde a essa luta. Nele, ‘carne’ não é o corpo em si, mas a vida voltada para si mesma, longe de Deus. ‘Espírito’ é a vida conduzida pelo Espírito de Deus. A palavra ‘portanto’ do v. 1 liga tudo ao que veio antes: porque Cristo agiu, há um novo começo. Os leitores em Roma viviam numa cidade de poder e hierarquia, e provavelmente alguns tinham sido escravos ou conviviam com eles. Falar de filhos e herdeiros tinha peso real.",
+   "ensinamento": [
+    "O texto abre com uma afirmação firme: \"agora já não há condenação para os que estão em Cristo Jesus\" (v. 1). Paulo não diz que o pecado deixou de importar. Diz que Deus fez o que a lei não conseguia fazer, enviando seu Filho, e \"condenou o pecado na carne\" (v. 3). A condenação recaiu sobre o pecado, e quem está em Cristo é libertado. Cristãos de diferentes tradições explicam de formas diversas como isso acontece, mas todos ouvem aqui uma notícia de alívio.",
+    "Depois vem o contraste entre dois modos de viver. A mentalidade da carne \"é morte\", mas a do Espírito \"é vida e paz\" (v. 6). Paulo lembra que o Espírito habita em quem pertence a Cristo (v. 9) e que o mesmo Espírito que ressuscitou Jesus dará vida também aos corpos mortais (v. 11). Isso não é um peso a mais. É uma força que vem de dentro. Por isso Paulo fala em fazer morrer as obras do corpo \"pelo Espírito\" (v. 13): não é um esforço solitário.",
+    "O centro do trecho é a virada do medo para a confiança: \"vocês não receberam um espírito de escravidão que os leve novamente ao medo, mas receberam o Espírito de adoção\" (v. 15). Escravo trabalha para não ser punido. Filho vive na casa. O grito \"Aba! Pai!\" é a fala de quem se sente em casa. O Espírito ainda testemunha com o nosso espírito que somos filhos (v. 16). Ser filho traz herança partilhada com Cristo, e Paulo não esconde que isso inclui sofrer com ele (v. 17). A herança não evita a dor, mas a dor deixa de ser sinal de abandono."
+   ],
+   "palavra_chave": {
+    "termo": "Aba (aramaico)",
+    "texto": "‘Aba’ é uma palavra aramaica para ‘pai’, ligada ao convívio da família. O texto traz ‘Aba! Pai!’, e muitos estudiosos entendem que Paulo une a palavra aramaica à grega para os leitores a compreenderem; o mesmo par aparece em Gálatas (Gl 4:6). Muitos estudiosos entendem que ela indica proximidade e confiança. Vale evitar o exagero de dizer que significa apenas ‘papai’."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GAL",
+      4,
+      4,
+      7
+     ],
+     "texto": "Paulo repete a mesma ideia: Deus enviou o Espírito de seu Filho aos nossos corações, e o Espírito clama \"Aba, Pai!\" (v. 6). E conclui: \"você já não é escravo, mas filho\" (v. 7)."
+    },
+    {
+     "ref": [
+      "MRK",
+      14,
+      36,
+      36
+     ],
+     "texto": "Jesus ora no Getsêmani dizendo \"Aba, Pai\". É a mesma palavra que o Espírito nos leva a dizer: entramos na oração do próprio Filho."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      12,
+      12
+     ],
+     "texto": "João diz que aos que o receberam Jesus deu o direito de se tornarem filhos de Deus. Ser filho é dom recebido, não conquista."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      1,
+      1
+     ],
+     "texto": "João se admira: \"Vejam quão grande amor o Pai nos concedeu, para que fôssemos chamados filhos de Deus!\" O amor vem antes, e a identidade de filho vem dele."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      31,
+      34
+     ],
+     "texto": "Mais adiante no mesmo capítulo, Paulo pergunta quem condenará, e responde apontando para Cristo, que morreu, ressuscitou e intercede por nós. É o desdobramento do v. 1."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Na sociedade romana, a adoção formal podia dar ao adotado direitos de herdeiro do pai. Alguns estudiosos veem aí o pano de fundo da imagem de Paulo, e talvez os leitores de Roma a ouvissem também como promessa de herança, não só de carinho. Mas há debate sobre quanto essa prática pesava para eles e sobre o quanto Paulo a tinha em mente."
+   },
+   "pergunta": "Em que momentos você se aproxima de Deus como escravo que teme a punição, e não como filho que se sabe em casa?",
+   "pergunta_grupo": "Como a nossa comunidade pode ajudar as pessoas a passar do medo de Deus para a confiança de filhos, sem tornar o pecado algo pequeno?",
+   "pratica": "Hoje, antes de qualquer pedido, diga devagar três vezes: ‘Aba, Pai’. Depois fique um minuto em silêncio, apenas lembrando que você é filho ou filha.",
+   "oracao": "Pai, obrigado porque em Cristo não há condenação para mim. Tira de mim o medo de escravo e ensina-me a viver como filho. Que o teu Espírito testemunhe no meu coração quem eu sou diante de ti. Sustenta-me quando eu sofrer, e lembra-me da herança que partilho com Cristo. Amém.",
+   "frase": "Vocês receberam o Espírito de adoção, por meio do qual clamamos: “Aba! Pai!” (Rm 8:15)"
+  },
+  {
+   "titulo": "A criação geme como em dores de parto",
+   "passagem": [
+    "ROM",
+    8,
+    18,
+    25
+   ],
+   "apoio": [],
+   "abertura": "Há dias em que o mundo parece cansado: notícias duras, corpos que adoecem, natureza ferida. Paulo não finge que isso não existe. Ele escuta o gemido e diz que ele não é o fim da história, mas o som de algo que está para nascer.",
+   "contexto": "Romanos 8 fala da vida no Espírito. Pouco antes, Paulo diz que somos filhos e herdeiros de Deus, e que isso inclui sofrer com Cristo (Rm 8:17). Nosso trecho começa daí. Paulo compara o peso do presente com a glória futura e conclui que não há comparação (v. 18). Em seguida, amplia o olhar: não só pessoas esperam, mas a criação inteira. Muitos estudiosos veem aqui um eco de Gênesis 3, quando a terra sofre as consequências da queda humana (Gn 3:17-18). Paulo usa a imagem do parto: dor real, mas com direção, porque aponta para uma vida nova.",
+   "ensinamento": [
+    "Paulo começa com uma conta: \"os sofrimentos deste tempo presente não se comparam com a glória que será revelada em nós\" (v. 18). Ele não diz que o sofrimento é ilusão nem que deva ser negado. Diz que há algo maior no outro prato da balança. Em seguida, a surpresa: \"a criação aguarda ansiosamente a revelação dos filhos de Deus\" (v. 19). Rios, montanhas e animais entram na cena. A esperança cristã não é só a alma saindo do mundo, é o mundo inteiro sendo curado.",
+    "O v. 22 traz a imagem central: \"toda a criação geme e sofre como em dores de parto até agora\". Dor de parto é diferente de dor de fim. Ela é intensa, mas indica que algo está chegando. E nós não assistimos de fora: \"gememos em nosso íntimo, aguardando a adoção, a redenção do nosso corpo\" (v. 23). Cristãos de diferentes tradições entendem de modos distintos como e quando essa redenção se completa, mas todos reconhecem que o gemido presente é parte da espera, não prova de abandono. Gemer, aqui, é uma forma de esperar.",
+    "Por fim, Paulo define a esperança: \"a esperança que se vê não é esperança\" (v. 24). Isso a separa do otimismo. O otimista olha os números e acha que vai dar certo. Quem espera, como Paulo descreve, enxerga o problema por inteiro e ainda assim aguarda, \"com paciência\" (v. 25), porque confia em quem prometeu. Não é um sorriso forçado. É uma confiança que aguenta a noite. E não pede culpa: até o gemido cabe nela."
+   ],
+   "palavra_chave": {
+    "termo": "Gemer (grego stenázō)",
+    "texto": "O verbo traduzido por \"gememos\" (v. 23) é ligado a suspirar ou lamentar em voz baixa. No trecho, ele une a criação e os filhos de Deus numa mesma experiência: um suspiro que não é desistência, mas desejo de que as coisas sejam como deveriam ser."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      3,
+      17,
+      18
+     ],
+     "texto": "\"maldita é a terra por sua causa\" não é uma frase que posso garantir palavra por palavra, então a ligação é de tema: Gênesis 3 mostra a terra afetada pelo pecado humano, e muitos leem Romanos 8:20 como eco desse quadro."
+    },
+    {
+     "ref": [
+      "ISA",
+      65,
+      17,
+      17
+     ],
+     "texto": "Isaías anuncia que Deus criará novos céus e nova terra. É a mesma esperança de Paulo: a criação não é descartada, mas renovada."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      1,
+      1
+     ],
+     "texto": "João vê \"um novo céu e uma nova terra\". O livro do Apocalipse fecha a Bíblia com a criação restaurada, como Romanos 8 antecipa."
+    },
+    {
+     "ref": [
+      "2CO",
+      4,
+      17,
+      17
+     ],
+     "texto": "Paulo também fala ali de uma aflição leve e momentânea diante de um peso eterno de glória. É a mesma lógica de Romanos 8:18: o sofrimento é real, mas não é a palavra final."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      1,
+      1
+     ],
+     "texto": "Hebreus liga fé a coisas que não se veem. Isso ajuda a entender Romanos 8:24-25: esperar é confiar no que ainda não está diante dos olhos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o que Paulo quer dizer com \"criação\" no v. 19: toda a natureza, a humanidade não cristã, ou ambas. A leitura de que inclui o mundo natural é muito comum, mas não é unânime."
+   },
+   "pergunta": "Onde você sente hoje um gemido, seu ou do mundo, e como seria esperar ali sem fingir que está tudo bem?",
+   "pergunta_grupo": "Qual é a diferença entre esperança e otimismo, e como podemos sustentar a esperança de quem está sofrendo ao nosso lado?",
+   "pratica": "Hoje, passe alguns minutos ao ar livre ou perto de uma planta. Agradeça pela criação e peça por uma ferida do mundo que você carrega. Depois, leia o v. 25 em voz baixa.",
+   "oracao": "Deus da criação, tu ouves o gemido da terra e o meu. Não me deixes fingir força nem desistir. Ensina-me a esperar com paciência o que ainda não vejo, confiando que estás fazendo algo novo nascer. Amém.",
+   "frase": "Se esperamos por aquilo que não vemos, com paciência o aguardamos. (Rm 8:25)",
+   "chave": [
+    "ROM",
+    8,
+    18
+   ]
+  },
+  {
+   "titulo": "Quão profunda é a riqueza de Deus",
+   "passagem": [
+    "ROM",
+    11,
+    25,
+    36
+   ],
+   "apoio": [
+    [
+     "ROM",
+     11,
+     17,
+     18
+    ]
+   ],
+   "abertura": "Depois de dez capítulos de argumento cuidadoso, Paulo para de explicar e começa a louvar. Ele fala do próprio povo com dor e esperança. Leia este trecho como quem chega ao topo de uma subida e, em vez de um mapa, encontra um mirante.",
+   "contexto": "Nos capítulos 9 a 11, Paulo trata de uma pergunta que o machucava: o que acontece com Israel, seu povo, se muitos não aceitaram Jesus como Messias? Ele mesmo era israelita e deseja a salvação deles com tristeza sincera (Rm 9:1-3). Antes, usa a imagem de uma oliveira: os gentios são ramos de oliveira brava enxertados, e a raiz os sustenta (Rm 11:17-18). Nosso trecho conclui o argumento. Cristãos de diferentes tradições leem estes capítulos de modos distintos, sobretudo nos debates sobre eleição e predestinação. Aqui, o foco está no que o próprio texto afirma sobre Israel e sobre a misericórdia.",
+   "ensinamento": [
+    "Paulo começa chamando de \"mistério\" algo que ele não quer que os irmãos ignorem: \"um endurecimento parcial aconteceu a Israel, até que entre a plenitude dos gentios\" (v. 25). Repare nas palavras: parcial e até que. Não é uma porta fechada para sempre. E há um aviso aos leitores de origem não judaica: não serem \"sábios aos seus próprios olhos\". Quem foi enxertado não tem motivo para se achar superior, pois a raiz sustenta o ramo, e não o contrário (v. 18). Os estudiosos discutem o que exatamente significa \"todo o Israel será salvo\" (v. 26), e as tradições cristãs o entendem de maneiras diferentes. Mas o tom de Paulo é claro: esperança, e não desprezo.",
+    "Depois vem a frase que sustenta tudo: \"os dons e o chamado de Deus são irrevogáveis\" (v. 29). Paulo reconhece a tensão: quanto ao Evangelho, muitos de seu povo estavam em oposição, mas quanto à eleição, \"são amados por causa dos patriarcas\" (v. 28). O amor de Deus por Israel não depende do desempenho de ninguém. O mesmo vale para os gentios: eles alcançaram misericórdia, e não mérito. O resumo é este: \"Deus confinou a todos na desobediência, para usar de misericórdia para com todos\" (v. 32). O texto não diz que o pecado é bom. Diz que ninguém chega a Deus por outro caminho que não seja a misericórdia.",
+    "Diante disso, Paulo não fecha com uma tese, mas com um louvor: \"Ó profundidade das riquezas da sabedoria e do conhecimento de Deus!\" (v. 33). Ele cita perguntas que ninguém consegue responder: quem conheceu a mente do Senhor? Quem lhe deu algo primeiro, para ser pago de volta? (v. 34-35). A teologia de Paulo termina em adoração, porque Deus é maior que qualquer explicação. \"Pois dele, por ele e para ele são todas as coisas\" (v. 36). Há descanso nisso: não precisamos entender tudo para confiar em quem entende."
+   ],
+   "palavra_chave": {
+    "termo": "Irrevogáveis (grego ametamélēta)",
+    "texto": "A palavra traduzida por \"irrevogáveis\" (v. 29) significa algo de que não há motivo para se arrepender ou voltar atrás. Paulo a usa para dizer que Deus não retira o que deu nem desfaz o que chamou. É uma palavra de fidelidade, não de ameaça."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      59,
+      20,
+      20
+     ],
+     "texto": "\"Um Redentor virá a Sião\" é a base do que Paulo cita no v. 26. Mostra que a esperança para Israel vem das próprias Escrituras de Israel."
+    },
+    {
+     "ref": [
+      "ROM",
+      3,
+      23,
+      24
+     ],
+     "texto": "Paulo já dissera que todos pecaram e são justificados gratuitamente pela graça. O v. 32 volta ao mesmo ponto: todos precisam de misericórdia, judeus e gentios."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      13,
+      14
+     ],
+     "texto": "A pergunta sobre quem conheceu a mente do Senhor ecoa Isaías. Paulo a usa para lembrar que o conselho de Deus não depende de conselheiros humanos."
+    },
+    {
+     "ref": [
+      "JOB",
+      41,
+      11,
+      11
+     ],
+     "texto": "A pergunta de Paulo no v. 35, sobre quem deu primeiro a Deus, lembra o livro de Jó: nada do que temos nos dá direito de cobrar Deus."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      8,
+      9
+     ],
+     "texto": "Efésios diz que a salvação é dom de Deus, e não resultado de obras. Combina com a ideia de que ninguém dá primeiro a Deus para ser retribuído."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"todo o Israel será salvo\" (v. 26) é lida de vários modos: como o povo judeu como um todo no futuro, como o Israel de Deus formado por judeus e gentios, ou como o conjunto dos judeus que creem ao longo da história. Cristãos de diferentes tradições entendem o versículo de formas distintas."
+   },
+   "pergunta": "Onde você se pega sentindo superioridade por ter recebido a graça, em vez de lembrar que é a raiz que sustenta você?",
+   "pergunta_grupo": "Como o louvor de Paulo nos vv. 33-36 pode nos ajudar a conviver com perguntas que não conseguimos resolver?",
+   "pratica": "Leia em voz alta os vv. 33-36 hoje, devagar, como uma oração. Depois entregue a Deus, em uma frase, uma pergunta que você não consegue resolver.",
+   "oracao": "Deus, tua sabedoria é mais funda do que meu entendimento. Obrigado porque teus dons e teu chamado não voltam atrás. Livra-me do orgulho e ensina-me a respeitar o povo de Israel e a amar a todos. Tudo vem de ti. Amém.",
+   "frase": "Pois dele, por ele e para ele são todas as coisas. (Rm 11:36)",
+   "chave": [
+    "ROM",
+    11,
+    33
+   ]
+  },
+  {
+   "titulo": "Um culto que acontece na segunda-feira",
+   "passagem": [
+    "ROM",
+    12,
+    1,
+    21
+   ],
+   "apoio": [],
+   "abertura": "Onze capítulos de Romanos explicam o que Deus fez. Agora vem uma palavrinha pequena e decisiva: \"Portanto\". Ela leva a graça da teoria para a rua, para o trabalho, para a mesa de casa. Leia perguntando: o que muda, na prática, quando a gente recebeu misericórdia?",
+   "contexto": "Até o capítulo 11, Paulo fala de pecado, justificação pela fé, vida no Espírito e do plano de Deus para Israel e as nações. No capítulo 12 ele muda o tom e passa a orientar a vida diária. Note o motivo do pedido: não é medo nem obrigação, mas \"as misericórdias de Deus\" (v. 1). A carta foi escrita a cristãos de Roma, uma comunidade de origens variadas, em uma cidade grande e cheia de pressões. Por isso o texto fala tanto de convivência: dons diferentes, amor sem fingimento, hospitalidade, tensões com quem faz o mal. É uma lista de gestos comuns, vividos entre pessoas reais.",
+   "ensinamento": [
+    "O texto começa pelo corpo: \"que apresentem os seus corpos como sacrifício vivo, santo e agradável a Deus, que é o seu culto espiritual\" (v. 1). Em vez de animais levados ao altar, Paulo fala de uma vida entregue. O culto, então, não se limita à hora da celebração: cabe no trabalho, na casa, no trânsito. Em seguida vem a mente: \"sejam transformados pela renovação da sua mente\" (v. 2). A mudança é de dentro para fora e acontece aos poucos, sem pressa e sem culpa.",
+    "Depois Paulo mostra como isso se parece em comunidade. Cada pessoa é um membro de um só corpo, com função própria (v. 4-5). Por isso ninguém precisa pensar de si \"além do que deve\" (v. 3), nem se achar inútil. Os dons vão de ensinar a contribuir, de liderar a exercer misericórdia, e todos vêm \"segundo a graça\" (v. 6). Em seguida, uma sequência de frases curtas: \"Que o amor seja sem hipocrisia\" (v. 9), \"Alegrem-se com os que se alegram. Chorem com os que choram\" (v. 15). Amar de verdade inclui estar presente na alegria e na dor do outro.",
+    "O ponto mais exigente está no fim: \"Abençoem aqueles que os perseguem\" (v. 14) e \"vençam o mal com o bem\" (v. 21). Paulo não manda fingir que o mal não doeu. Ele pede que não paguemos na mesma moeda e que deixemos a justiça com Deus (v. 19). Isso não é fraqueza: é viver como quem já foi tratado com misericórdia. Você não precisa fazer tudo de uma vez. Talvez uma destas frases seja a sua para esta semana."
+   ],
+   "palavra_chave": {
+    "termo": "Culto espiritual (grego logikḗ latreía)",
+    "texto": "A expressão traduzida por \"culto espiritual\" (v. 1) junta latreía, serviço ou adoração a Deus, e logikḗ, que pode ser entendida como ‘racional’ ou ‘coerente’. Traduções variam entre ‘culto racional’, ‘razoável’ ou ‘espiritual’. A ideia comum é que a verdadeira adoração envolve a vida inteira, não só um momento religioso."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MIC",
+      6,
+      8,
+      8
+     ],
+     "texto": "Miqueias resume o que o Senhor pede: praticar a justiça, amar a misericórdia e andar humildemente com Deus. Como em Romanos 12, a adoração aparece em atitudes do dia a dia."
+    },
+    {
+     "ref": [
+      "1CO",
+      12,
+      12,
+      12
+     ],
+     "texto": "Paulo usa de novo a imagem do corpo com muitos membros, agora falando de Cristo e da igreja. Reforça a ideia de que os dons diferentes se completam."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensina a amar os inimigos e orar por quem persegue. É o mesmo espírito do v. 14, que pede bênção em vez de maldição."
+    },
+    {
+     "ref": [
+      "PRO",
+      25,
+      21,
+      22
+     ],
+     "texto": "Provérbios diz que, se o inimigo tem fome, se deve dar pão, e se tem sede, água. Paulo cita essa sabedoria no v. 20."
+    },
+    {
+     "ref": [
+      "DEU",
+      32,
+      35,
+      35
+     ],
+     "texto": "A frase sobre a vingança que pertence ao Senhor ecoa Deuteronômio. Paulo a usa no v. 19 para pedir que entreguemos a Deus o que não nos cabe resolver."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A imagem de \"brasas vivas sobre a cabeça\" (v. 20) é debatida. Alguns estudiosos a leem como um gesto que desperta vergonha e arrependimento no inimigo. Outros a ligam a antigos costumes ou a ideias de juízo. O contexto, porém, aponta para o bem como resposta, e o v. 21 reforça isso."
+   },
+   "pergunta": "Qual destas frases de Romanos 12 você mais precisa viver nesta semana, e que gesto pequeno poderia ser o primeiro passo?",
+   "pergunta_grupo": "Onde vocês enxergam o 'culto da segunda-feira' acontecendo na vida de vocês, e como a comunidade pode ajudar uns aos outros nisso?",
+   "pratica": "Escolha uma frase deste capítulo e escreva-a num papel. Leve-o consigo e, ao fim do dia, anote onde teve a chance de vivê-la.",
+   "oracao": "Pai, por tua misericórdia, entrego-te o meu corpo, o meu tempo e os meus caminhos. Renova a minha mente, ensina-me a amar sem fingimento e a abençoar quando for difícil. Que a minha segunda-feira também seja culto a ti. Amém.",
+   "frase": "Não se deixem vencer pelo mal, mas vençam o mal com o bem. (Rm 12:21)",
+   "chave": [
+    "ROM",
+    12,
+    2
+   ]
+  },
+  {
+   "titulo": "Aceitem-se como Cristo aceitou vocês",
+   "passagem": [
+    "ROM",
+    15,
+    1,
+    13
+   ],
+   "chave": [
+    "ROM",
+    15,
+    7
+   ],
+   "apoio": [
+    [
+     "ROM",
+     14,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Toda comunidade tem alguém difícil de acolher. Pode ser quem pensa diferente, quem vem de outra história ou quem simplesmente nos cansa. Perto do fim de sua grande carta, Paulo faz um convite prático: acolher como fruto da graça.",
+   "contexto": "Nos capítulos anteriores, Paulo explicou a graça. Agora ele a leva para a vida em comum. Em Roma, havia cristãos que divergiam em questões como comida (Rm 14:1-4). Paulo fala de 'fortes' e 'fracos'. Muitos leitores entendem que os fortes eram os que tinham mais liberdade de consciência e os fracos, os que tinham mais escrúpulos. Também é comum a hipótese de que os grupos correspondiam a cristãos de origem não judaica e de origem judaica, mas o capítulo 14 não os identifica assim. Paulo não manda ninguém trocar de convicção. Pede que ninguém despreze nem julgue o outro. No capítulo 15, ele aponta para Cristo como modelo e fecha com citações das Escrituras de Israel sobre as nações louvando a Deus.",
+   "ensinamento": [
+    "Paulo começa invertendo a lógica comum: \"nós que somos fortes devemos suportar as fraquezas dos fracos, e não agradar a nós mesmos\" (v. 1). Força, aqui, não é vantagem para exibir, é capacidade de carregar. Agradar ao próximo \"para o bem dele, a fim de edificá-lo\" (v. 2) não é bajular. É buscar o que ajuda o outro a crescer. E o modelo é Cristo: \"nem mesmo Cristo agradou a si mesmo\" (v. 3).",
+    "O centro do trecho é este: \"aceitem-se uns aos outros, assim como Cristo também aceitou vocês, para a glória de Deus\" (v. 7). A medida do acolhimento não é a simpatia, nem o acordo em tudo. É o modo como fomos recebidos. Como aplicação, podemos pensar: se Cristo nos aceitou, não temos como exigir do outro uma entrada que nós mesmos não conquistamos. O texto não fala de falhas, mas essa é uma conclusão natural da graça. Paulo já tinha dito algo parecido: \"Deus o aceitou\" (Rm 14:3). Quem Deus recebeu, nós não precisamos rejeitar.",
+    "Depois Paulo mostra que essa união é parte de um plano maior. Cristo se tornou servo dos circuncisos para confirmar as promessas feitas aos pais, e os gentios glorificam a Deus por sua misericórdia (v. 8-9). Ele costura citações dos Salmos, da Lei e de Isaías, com as nações louvando e se alegrando com o povo de Deus (v. 9-12). O acolhimento entre diferentes, então, não é um detalhe de boa educação. É sinal de que a promessa alcança muitos povos. Por isso a bênção final fala de esperança, alegria e paz (v. 13), e não de culpa. Essa esperança vem \"no poder do Espírito Santo\", e não do nosso esforço."
+   ],
+   "palavra_chave": {
+    "termo": "Aceitar (grego proslambánomai)",
+    "texto": "O verbo traduzido por \"aceitem-se\" (v. 7) é, no grego, o mesmo usado em Romanos 14:1, no pedido de aceitar o fraco na fé. A ideia é receber alguém para perto, com cordialidade. Acolher, nesse sentido, é mais do que tolerar de longe."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      69,
+      9,
+      9
+     ],
+     "texto": "Paulo cita este salmo no v. 3. O salmista diz que \"as afrontas daqueles que o afrontam caíram sobre mim\". Paulo lê essas afrontas como as que Cristo suportou, em vez de agradar a si mesmo."
+    },
+    {
+     "ref": [
+      "PSA",
+      18,
+      49,
+      49
+     ],
+     "texto": "É a fonte da primeira citação do v. 9: dar graças e cantar louvores entre as nações. Paulo usa esse versículo para mostrar que os gentios também glorificam a Deus, e lê nele a abertura às nações."
+    },
+    {
+     "ref": [
+      "DEU",
+      32,
+      43,
+      43
+     ],
+     "texto": "Paulo usa este texto no v. 10. O versículo convida as nações a se alegrarem com o povo de Deus, e fala também de vingança e expiação. Paulo destaca a alegria compartilhada entre as nações e o povo de Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      11,
+      10,
+      10
+     ],
+     "texto": "É a profecia da raiz de Jessé citada no v. 12. Isaías diz que as nações buscarão a raiz de Jessé, posta como estandarte para os povos. A ideia de um governante em quem os gentios colocam a esperança é a leitura de Paulo no v. 12."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      14,
+      14
+     ],
+     "texto": "Efésios diz que Cristo \"é a nossa paz\" e \"derrubou a parede intermediária de separação\". Ajuda a entender o acolhimento que Paulo pede em Roma."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em Romanos 15:9-12, Paulo reúne citações da Lei, dos Salmos e dos Profetas. Muitos estudiosos veem aí um fecho cuidadoso da carta: ele mostra que o louvor das nações a Deus tinha raízes nas Escrituras de Israel."
+   },
+   "pergunta": "Quem é difícil de acolher na sua comunidade, e o que muda se você lembrar de como Cristo aceitou você?",
+   "pergunta_grupo": "Quais diferenças de opinião podemos manter sem romper a comunhão, e como podemos cuidar de quem se sente 'fraco' ou deixado de lado?",
+   "pratica": "Pense em uma pessoa que você tem evitado ou julgado. Esta semana, faça um gesto concreto de acolhida: uma mensagem, um convite ou um café.",
+   "oracao": "Deus da esperança, obrigado por me aceitares como sou. Ensina-me a receber os outros do mesmo jeito, sem desprezo e sem julgamento. Enche-me de alegria e paz, e faz-me transbordar de esperança pelo teu Espírito. Amém.",
+   "frase": "Aceitem-se uns aos outros, assim como Cristo também aceitou vocês. (Rm 15:7)"
+  }
+ ],
+ "cover": "arvore",
+ "deuterocanonico": false
+}

@@ -1,0 +1,545 @@
+{
+ "slug": "pao-mana-mesa-e-partilha",
+ "title": "O pão de cada dia: do maná à Ceia",
+ "family": "imagens",
+ "description": "Do maná no deserto ao pão partido à mesa: como a Bíblia usa o pão para falar de confiança diária, de Jesus como alimento e de uma mesa onde ninguém fica com fome.",
+ "need": "Você quer aprender a confiar em Deus para o dia de hoje e a repartir o que tem.",
+ "introducao": "Pão era a base de cada refeição no mundo bíblico, e por isso virou uma das imagens mais fortes da fé. No deserto, o povo recebe o maná a cada manhã e aprende que acumular não adianta. Moisés lembra que não se vive só de pão, Eliseu manda servir vinte pães a cem pessoas e sobra, Jesus diz aos discípulos que deem eles mesmos de comer à multidão e se apresenta como o pão do céu, e Paulo critica uma ceia em que uns se fartam e outros passam fome. Esta trilha percorre esse caminho do maná à mesa. A pergunta: o seu pão de cada dia vem acompanhado de confiança e de partilha?",
+ "levar": [
+  "Ver o maná como escola de confiança diária e de suficiência.",
+  "Entender a fala de Jesus como pão da vida à luz do Antigo Testamento.",
+  "Ligar a mesa cristã à partilha concreta com quem tem pouco."
+ ],
+ "category": "relacoes",
+ "icon": "emblem",
+ "colors": [
+  "#5a3f1f",
+  "#80602f",
+  "#f5e4b8"
+ ],
+ "minutes": 11,
+ "level": "Profundo",
+ "encerramento": "Você seguiu o pão do deserto até a mesa da ceia. Ele chega como dom, é suficiente para hoje e fica melhor quando repartido. Na próxima refeição, agradeça pelo pão e pense em com quem você pode dividi-lo.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Cansados do maná",
+   "passagem": [
+    "NUM",
+    11,
+    4,
+    9
+   ],
+   "chave": [
+    "NUM",
+    11,
+    6
+   ],
+   "apoio": [
+    [
+     "EXO",
+     16,
+     16,
+     18
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece o cansaço do que é sempre igual. A mesma rua, a mesma refeição, a mesma bênção. Neste texto, um povo inteiro perde o apetite diante de um alimento que chegava com o orvalho, e o narrador faz questão de descrevê-lo com cuidado.",
+   "contexto": "Israel está no deserto, a caminho da terra prometida, depois de ter saído da escravidão no Egito. O maná, que aparece pela primeira vez em Êxodo 16, era o alimento que sustentava o povo naquela caminhada. Em Números 11, a reclamação começa com a 'multidão mista' que estava entre eles e teve um forte desejo. Os filhos de Israel também choraram (v. 4). A lista de comidas do Egito é longa e saborosa: peixes, pepinos, melões, alhos-porós, cebolas e alhos (v. 5). Repare no que falta nessa lista: ela não menciona a escravidão. Em Êxodo 16, cada um colhia de acordo com o que podia comer (v. 16). Agora, no v. 6, o povo diz que só resta olhar para o maná.",
+   "ensinamento": [
+    "A queixa diz: \"Quem nos dará carne para comer?\" (v. 4). Logo depois vem a memória seletiva: \"Nós nos lembramos dos peixes que comíamos de graça no Egito\" (v. 5). O texto não nega que a saudade seja real, mas a lembrança parece editada. O Egito aparece como mesa farta, e some o trabalho forçado, que o texto nem cita. O cansaço do cotidiano costuma fazer isso conosco: embeleza o que ficou para trás e apequena o que temos nas mãos.",
+    "A frase central vem no v. 6: \"agora perdemos o nosso apetite. Não há mais nada para olhar, a não ser este maná.\" Repare que o problema é descrito como perda de apetite e de olhar. O maná continua ali, mas o povo já não o vê. Então o narrador muda o tom e descreve o maná com cuidado: \"como semente de coentro\", com aparência \"como a do bdélio\" (v. 7). O povo o moía em moinhos, socava em pilões, fervia em panelas e fazia bolos, e o sabor era \"como o sabor de azeite fresco\" (v. 8). Há variedade e trabalho na cozinha, o que pode sugerir que o alimento era menos monótono do que a queixa dá a entender. E o v. 9 diz: \"Quando o orvalho caía sobre o acampamento à noite, o maná caía sobre ele.\" Podemos ler aí um dom que chegava em silêncio, sem esforço do povo.",
+    "O texto de apoio acrescenta outro detalhe. Em Êxodo 16, \"aquele que colheu muito não teve sobra, e aquele que colheu pouco não teve falta\" (v. 18). Cada um colhia de acordo com o que podia comer. Muitos leitores veem nisso um cuidado que alcançava a todos, e o que o povo chamou de monotonia pode ser lido também como provisão diária. Isso não proíbe o desejo de algo mais, nem diz que cansaço é pecado. Convida a perguntar o que já está caindo com o orvalho na nossa vida e que deixamos de ver por costume."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      4
+     ],
+     "texto": "Deus promete fazer chover pão do céu, e o povo sai para colher a porção de cada dia. Mostra que o maná nasceu como promessa de cuidado, antes de virar motivo de queixa."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      3,
+      3
+     ],
+     "texto": "Moisés diz que Deus fez o povo passar fome e o alimentou com o maná, para ensinar que o homem não vive apenas de pão. O maná também educava o coração."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      24,
+      25
+     ],
+     "texto": "O salmo lembra que Deus fez chover maná e deu o \"alimento do céu\", e que o homem comeu o \"pão dos anjos\". Aqui o dom é celebrado, não só criticado."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      11,
+      11
+     ],
+     "texto": "No Pai-Nosso, pedimos: \"Dá-nos hoje o nosso pão de cada dia.\" O pedido ecoa a porção de cada dia do maná (Êx 16:4) e ensina a olhar para o sustento de hoje."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      31,
+      35
+     ],
+     "texto": "A multidão cita o maná, e Jesus diz que o verdadeiro pão do céu é o que dá vida ao mundo. Ele se apresenta como o pão da vida e liga o dom diário a uma fome mais funda."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em hebraico, ‘maná’ costuma ser ligado à pergunta ‘o que é isto?’ (Êx 16:15). Alguns estudiosos tentam identificar o maná com secreções de insetos em arbustos do deserto, mas não há consenso. O texto o apresenta como dom de Deus, não como receita."
+   },
+   "pergunta": "Que dom diário você deixou de enxergar por costume?",
+   "pergunta_grupo": "Em que situações a lembrança do ‘Egito’ fica mais bonita do que foi de verdade? Como podemos ajudar uns aos outros a ver o que já temos?",
+   "pratica": "Hoje, escolha uma refeição e coma sem pressa e sem tela. Antes da primeira garfada, diga em voz baixa: ‘Obrigado por este pão de hoje.’",
+   "oracao": "Deus, perdoa meu olhar cansado. Muitas vezes só vejo o que me falta e esqueço o que me deste hoje. Abre meus olhos para o pão de cada dia, para as mãos que o preparam e para quem não o tem. Amém.",
+   "frase": "O maná caía com o orvalho, enquanto o povo dormia. (Nm 11:9)"
+  },
+  {
+   "titulo": "Não só de pão",
+   "passagem": [
+    "DEU",
+    8,
+    1,
+    10
+   ],
+   "chave": [
+    "DEU",
+    8,
+    3
+   ],
+   "apoio": [
+    [
+     "MAT",
+     4,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Quando a fome aperta, quase tudo o mais fica em segundo plano. Moisés, no fim da caminhada do povo, faz uma pergunta silenciosa: o que aquela fome ensinou? Leia como quem olha o próprio caminho para trás.",
+   "contexto": "Deuteronômio traz os discursos de Moisés às portas da terra prometida. O povo passou quarenta anos no deserto e agora está prestes a entrar. Moisés pede que eles se lembrem (v. 2). O deserto foi lugar de fome e de cuidado. O maná, alimento que o povo não conhecia (v. 3), foi o pão desses anos. Agora o perigo muda: não é mais a falta, é a fartura, que pode fazer o povo esquecer quem o sustentou. Mais tarde, no Novo Testamento, Jesus também está no deserto, com fome, e recorre a este mesmo capítulo (Mt 4:1-4).",
+   "ensinamento": [
+    "Moisés diz que Deus \"o humilhou, deixou que passasse fome e o alimentou com o maná\" (v. 3). É uma frase que pode incomodar. Mas repare no propósito: o texto fala em ensinar. Ele compara isso a um pai que disciplina o filho (v. 5). O deserto revelou o que havia no coração do povo (v. 2) e mostrou que o alimento vinha de uma mão que eles não controlavam. Ao lado disso, o v. 4 lembra que as roupas não envelheceram e o pé não inchou. Mesmo na falta, houve cuidado.",
+    "O centro do trecho é o v. 3: \"o homem não vive apenas de pão, mas o homem vive de toda palavra que procede da boca do SENHOR\". Isso não despreza o pão. O próprio texto mostra Deus dando o alimento. A questão é de origem e de fundo: o pão sustenta o corpo, mas a vida inteira depende de uma palavra que vem de Deus. Em Mateus, Jesus, com fome depois de quarenta dias, responde ao tentador com essas palavras (Mt 4:4). Ele escolhe confiar na palavra de Deus em vez de transformar pedras em pão por conta própria.",
+    "O texto termina com uma promessa farta: uma terra de água, trigo, cevada, videiras, figueiras, romãzeiras, oliveiras e mel, onde \"nada lhe faltará\" (v. 7-9). E o último verso fecha com gratidão: \"Você comerá e ficará satisfeito, e bendirá o SENHOR\" (v. 10). A lição do deserto não é para ser deixada para trás. Ela vai junto para a mesa farta. Quem aprendeu que vive de toda palavra de Deus consegue comer com gratidão, sem esquecer de onde vem o alimento."
+   ],
+   "palavra_chave": {
+    "termo": "Maná (hebraico man)",
+    "texto": "Em Êxodo 16:15, o povo vê o alimento e pergunta: \"O que é isso?\". Muitos estudiosos ligam o nome a essa pergunta, e Deuteronômio 8:3 lembra que era algo que o povo não conhecia. O nome já carrega a ideia de um dom inesperado."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      4
+     ],
+     "texto": "O SENHOR promete fazer chover pão do céu, e o povo colheria a porção de cada dia. É a origem do maná que Moisés recorda em Deuteronômio 8."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      17,
+      18
+     ],
+     "texto": "Mais adiante no mesmo capítulo, Moisés avisa para o povo não dizer no coração que a riqueza veio da própria força, mas lembrar do SENHOR, que dá o poder de adquiri-la. É o outro lado da lição do deserto."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      11,
+      11
+     ],
+     "texto": "Na oração do Pai Nosso, Jesus ensina a pedir \"o nosso pão de cada dia\". Uma leitura possível é ouvir aí o eco do pão recebido dia a dia no deserto: o pão pedido hoje vem de Deus."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      35,
+      35
+     ],
+     "texto": "Jesus diz: \"Eu sou o pão da vida\". Ele leva a imagem do pão para além do alimento do corpo, para a própria vida que Deus dá."
+    },
+    {
+     "ref": [
+      "PSA",
+      119,
+      103,
+      103
+     ],
+     "texto": "O salmista diz que as promessas de Deus são mais doces que o mel ao paladar. A palavra de Deus aparece como alimento que dá prazer e sustento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A resposta de Jesus ao tentador (Mt 4:4) vem de Deuteronômio 8:3. Ele não inventa uma frase nova: usa um texto que o povo já conhecia, lembrado aqui por Moisés. Isso sugere que o livro era familiar e usado como alimento para a fé."
+   },
+   "pergunta": "Do que mais você tem vivido além do pão?",
+   "pergunta_grupo": "Em que momentos a fartura nos faz esquecer de Deus mais do que a falta? Como lembrar com gratidão?",
+   "pratica": "Antes de uma refeição hoje, pare por um minuto. Agradeça pelo alimento e leia em voz baixa Dt 8:3. Depois, escolha uma palavra de Deus para levar no dia.",
+   "oracao": "Senhor, obrigado pelo pão de hoje e pela tua palavra que me sustenta. Ensina-me a confiar quando falta e a lembrar de ti quando sobra. Que a minha mesa seja lugar de gratidão. Amém.",
+   "frase": "O homem não vive apenas de pão, mas de toda palavra que procede da boca do SENHOR. (Dt 8:3)"
+  },
+  {
+   "titulo": "Vinte pães para cem homens",
+   "passagem": [
+    "2KI",
+    4,
+    38,
+    44
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     14,
+     16
+    ]
+   ],
+   "abertura": "Há fome na terra, uma panela foi estragada por um engano e, de repente, chega um homem com vinte pães de cevada. Parece pouco, e o servo de Eliseu diz isso em voz alta. A cena é pequena, mas aponta para algo grande. Repare no que acontece com o pouco.",
+   "contexto": "Eliseu é um profeta em Israel e está em Gilgal, com um grupo de discípulos que o texto chama de ‘filhos dos profetas’. Há fome na terra (v. 38). Alguém sai ao campo para colher ervas, volta com frutos silvestres que ninguém conhecia e os corta no ensopado. Na hora de comer, o grito é imediato: \"há morte na panela\" (v. 40). Logo depois, outro homem chega com pães das primícias, ou seja, a primeira parte da colheita. Eram pães de cevada, um alimento simples, e a quantidade era pequena diante de cem pessoas. As duas cenas falam da mesma necessidade: comida em tempo de escassez.",
+   "ensinamento": [
+    "A primeira cena é quase doméstica. Houve um erro, ninguém tinha má intenção, e o ensopado ficou perigoso. Eliseu manda trazer farinha, joga na panela, e o texto diz que \"não havia mais nada prejudicial na panela\" (v. 41). O relato não explica como isso aconteceu. Mostra apenas que Deus cuida do que é comum: uma panela, um erro, um punhado de farinha. A fome não é tratada como assunto pequeno demais para o profeta.",
+    "Na segunda cena, o servo faz a pergunta que qualquer um faria: \"O quê? Devo colocar isso diante de cem homens?\" (v. 43). Ele não é um vilão. Ele faz a conta, e a conta não fecha. Eliseu repete a ordem: \"Dê ao povo, para que comam\" (v. 42), e acrescenta a palavra do SENHOR: \"Eles comerão, e ainda sobrará.\" O que importa é a ordem: primeiro repartir, depois ver. O servo obedece, e o v. 44 diz que comeram e sobrou, \"de acordo com a palavra do SENHOR\".",
+    "Seria um erro ler isso como fórmula: ‘entregue o pouco que tem e nunca lhe faltará’. O texto não promete isso. Ele conta um episódio, com uma palavra específica de Deus, para pessoas famintas que dividem o pão. O pão não foi guardado nem usado para enriquecer ninguém: foi repartido. Cristãos de diferentes tradições costumam ler esta cena como um prenúncio da multiplicação dos pães por Jesus, que também envolve pães de cevada (Jo 6:9). A pista principal é a mesma: Deus costuma agir quando o pouco vira partilha."
+   ],
+   "palavra_chave": {
+    "termo": "Primícias (hebraico bikkurim)",
+    "texto": "Os pães do v. 42 são chamados de ‘pães das primícias’. Primícias eram os primeiros frutos da colheita, separados para Deus. Em tempo de fome, esse homem entrega justamente a primeira parte, e não a sobra. O gesto lembra que partilhar começa por reconhecer que o pão, no fundo, é recebido."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      17,
+      14,
+      16
+     ],
+     "texto": "Elias promete à viúva de Sarepta que o pote de farinha e o jarro de azeite não se acabariam, e o versículo 16 diz que isso aconteceu conforme a palavra do SENHOR. Nas duas histórias, o alimento dura por causa de uma palavra de Deus dita por um profeta, e não por técnica."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      9,
+      13
+     ],
+     "texto": "Um menino tem cinco pães de cevada e dois peixes, e André pergunta o que isso é para tanta gente. Jesus manda repartir, todos comem e sobram doze cestos. O eco com Eliseu é claro: pão de cevada, dúvida diante da multidão e sobra no fim."
+    },
+    {
+     "ref": [
+      "EXO",
+      16,
+      14,
+      18
+     ],
+     "texto": "No deserto, o maná era recolhido conforme a necessidade de cada um, e o texto diz que quem juntou muito não teve excesso e quem juntou pouco não teve falta. A partilha em 2 Reis 4 lembra essa lógica: o pão serve para saciar, não para acumular."
+    },
+    {
+     "ref": [
+      "PSA",
+      146,
+      7,
+      7
+     ],
+     "texto": "O salmo diz que o SENHOR dá pão aos famintos. É a base do que Eliseu vive na prática: Deus se importa com a fome concreta das pessoas."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      3,
+      3
+     ],
+     "texto": "Moisés lembra a Israel que Deus o fez passar fome e o sustentou com maná, para ensinar que a vida não depende só de pão, mas da palavra do SENHOR. Em 2 Reis 4, a palavra de Deus e o pão aparecem juntos: o alimento chega junto com a ordem e a promessa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O pão de cevada era considerado alimento mais simples e barato que o de trigo, associado à gente mais pobre. Por isso muitos estudiosos notam que os dois relatos, o de Eliseu e o de João 6, escolhem justamente esse pão. O pouco que Deus usa costuma ser bem modesto."
+   },
+   "pergunta": "O que você acha pouco demais para repartir: tempo, dinheiro, comida, atenção? O que mudaria se você o entregasse sem fazer a conta?",
+   "pergunta_grupo": "Em que situações nossa comunidade se parece com o servo, que vê só a conta e não a necessidade? Como podemos repartir sem transformar isso em fórmula?",
+   "pratica": "Escolha uma coisa pequena que você tem, como uma refeição, uma hora ou um favor, e reparta com alguém esta semana. Faça sem esperar retorno e sem comparar com o que seria ‘suficiente’.",
+   "oracao": "Senhor, tu vês a fome que há ao meu redor e a minha pressa em dizer que o que tenho não basta. Ensina-me a repartir o pouco com confiança, sem transformar a tua generosidade em fórmula. Amém.",
+   "frase": "Dê ao povo, para que comam. (2Rs 4:42)",
+   "chave": [
+    "2KI",
+    4,
+    43
+   ]
+  },
+  {
+   "titulo": "Deem-lhes vocês de comer",
+   "passagem": [
+    "MAT",
+    14,
+    13,
+    21
+   ],
+   "chave": [
+    "MAT",
+    14,
+    16
+   ],
+   "apoio": [
+    [
+     "ACT",
+     2,
+     46,
+     46
+    ],
+    [
+     "2CO",
+     8,
+     13,
+     15
+    ]
+   ],
+   "abertura": "Jesus queria ficar sozinho. Tinha acabado de ouvir uma notícia dolorosa e buscava um lugar deserto. Mas a multidão chegou antes. O que ele faz com o próprio cansaço e com a fome dos outros? A resposta muda o que sobra na mesa.",
+   "contexto": "Pouco antes, Mateus conta a morte de João Batista, morto por ordem de Herodes (Mt 14:1-12). É esse o pano de fundo do versículo 13: Jesus ‘ouviu isso’ e se retirou de barco. A multidão o seguiu a pé, vinda das cidades. O lugar é deserto, e muitos leitores veem nisso uma lembrança do povo de Israel alimentado com o maná no deserto (Êx 16), embora Mateus não faça essa ligação de forma explícita. Os quatro evangelhos contam a multiplicação dos pães, o que mostra o peso que a cena teve para os primeiros cristãos. Mateus conta cerca de cinco mil homens, ‘além de mulheres e crianças’. O total era maior, mas o texto não diz quanto.",
+   "ensinamento": [
+    "O texto começa pela compaixão, não pelo milagre. Jesus estava de luto e queria ficar longe, mas \"viu uma grande multidão. Ele teve compaixão dela e curou os seus doentes\" (v. 14). O cansaço dele não é negado, só não é a palavra final. Antes de qualquer pão aparecer, há um coração que se deixa tocar.",
+    "Os discípulos fazem uma conta razoável: lugar deserto, hora avançada, melhor despedir o povo (v. 15). Jesus responde: \"Deem-lhes vocês algo para comer\" (v. 16). Eles olham o que têm: \"cinco pães e dois peixes\" (v. 17). Parece pouco demais. Então vem o pedido simples: \"Tragam-nos aqui para mim\" (v. 18). Jesus não pede o que falta. Pede o que existe.",
+    "O gesto no versículo 19 é cuidadoso: ele toma, olha para o céu, abençoa, parte e dá aos discípulos, \"e os discípulos deram às multidões\". O pão passa por mãos humanas. Todos comem, ficam satisfeitos, e sobram \"doze cestos cheios\" (v. 20). Cristãos de diferentes tradições veem nessa cena uma imagem da Ceia, da missão da Igreja ou do cuidado com os pobres, e muitos veem tudo isso junto. Em todos os casos, o pouco entregue a Jesus alimenta muitos, e a partilha continua depois, como em Atos, quando os primeiros cristãos partiam o pão em suas casas (At 2:46)."
+   ],
+   "palavra_chave": {
+    "termo": "Compaixão (grego splanchnízomai)",
+    "texto": "O verbo traduzido por \"teve compaixão\" (v. 14) vem de uma palavra para entranhas. Descreve uma compaixão sentida no corpo, que leva a agir. Em outros textos, ele aparece ligado a Jesus e a personagens de parábolas que agem como Deus, como o pai que correu ao encontro do filho (Lc 15:20)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      14,
+      18
+     ],
+     "texto": "No deserto, Deus deu o pão ao povo, e cada um colheu de acordo com o que podia comer. Muitos leitores veem na multiplicação dos pães um eco desse cuidado de Deus com quem tem fome em lugar deserto."
+    },
+    {
+     "ref": [
+      "2KI",
+      4,
+      42,
+      44
+     ],
+     "texto": "Eliseu manda dar de comer a cem homens com poucos pães, e ainda sobra. Muitos leitores veem aqui um eco na cena de Jesus, em que o pouco também alimenta e sobra."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      46,
+      46
+     ],
+     "texto": "Os primeiros cristãos partiam o pão em suas casas, com alegria e singeleza de coração. A mesa partilhada continua depois do milagre."
+    },
+    {
+     "ref": [
+      "2CO",
+      8,
+      13,
+      15
+     ],
+     "texto": "Paulo fala de igualdade: a abundância de uns supre a falta de outros. É uma lógica próxima à dos doze cestos aplicada à vida da igreja."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A multiplicação dos pães aparece nos quatro evangelhos. Isso mostra o quanto essa cena marcou a memória das primeiras comunidades cristãs."
+   },
+   "pergunta": "Que ‘cinco pães’ seus Jesus quer que você coloque nas mãos dele, mesmo achando que são pouco?",
+   "pergunta_grupo": "Que necessidade perto de nós parece grande demais, e o que já temos nas mãos para começar a partilhar?",
+   "pratica": "Hoje, escolha uma coisa pequena que você tem (tempo, comida, um telefonema, uma habilidade) e ofereça a alguém. Antes, diga a Jesus: ‘Isto é o que tenho’.",
+   "oracao": "Jesus, tu viste a multidão e tiveste compaixão. Muitas vezes olho para o que tenho e acho pouco. Hoje eu trago a ti os meus cinco pães. Abençoa, parte e usa como quiseres. Faz de mim alguém que partilha com alegria. Amém.",
+   "frase": "Jesus disse: Deem-lhes vocês algo para comer. (Mt 14:16)"
+  },
+  {
+   "titulo": "O pão que desce do céu",
+   "passagem": [
+    "JHN",
+    6,
+    25,
+    34
+   ],
+   "chave": [
+    "JHN",
+    6,
+    33
+   ],
+   "apoio": [
+    [
+     "JHN",
+     6,
+     35,
+     35
+    ]
+   ],
+   "abertura": "No dia anterior, milhares comeram até ficar satisfeitos. Agora a multidão cruza o mar de barco para encontrar Jesus de novo. Eles parecem ter perguntas honestas, e Jesus responde com algo maior do que pediram.",
+   "contexto": "Esta cena vem logo depois da multiplicação dos pães e da travessia do mar (Jo 6:1-24). A multidão o encontra do outro lado e quer saber quando ele chegou. Jesus ignora a pergunta e vai ao motivo da busca. Os ouvintes parecem não ser vilões. Eles perguntam o que fazer, pedem um sinal e citam a Escritura. Falam a partir de uma lembrança querida: o maná que os antepassados comeram no deserto. Para um judeu daquele tempo, Moisés e o maná eram sinais da fidelidade de Deus. Jesus não despreza essa memória. Ele a leva adiante.",
+   "ensinamento": [
+    "Jesus começa com uma observação franca: \"vocês me buscam, não porque viram sinais, mas porque comeram dos pães e ficaram satisfeitos\" (v. 26). Ele não condena a fome, nem o pão. Mostra que dá para seguir alguém pelo que ele entrega e perder de vista quem ele é. Depois vem o convite: \"Não trabalhem pelo alimento que perece, mas pelo alimento que permanece para a vida eterna\" (v. 27). O pão de ontem acaba hoje. Existe um alimento que não acaba.",
+    "A multidão pergunta: \"O que devemos fazer, para realizarmos as obras de Deus?\" (v. 28). É uma pergunta de quem quer acertar. A resposta desmonta a lista de tarefas: \"A obra de Deus é esta: que vocês creiam naquele que ele enviou\" (v. 29). Eles pedem então um sinal, e lembram do maná (v. 31). Jesus corrige com cuidado: \"não foi Moisés quem lhes deu o pão do céu, mas meu Pai lhes dá o verdadeiro pão do céu\" (v. 32). O foco passa de quem entregou o pão para quem o dá agora, e o pão é descrito no presente: o Pai dá.",
+    "Então vem o pedido: \"Senhor, dá-nos sempre desse pão\" (v. 34). Talvez ainda pensem em pão comum, como a mulher junto ao poço que pediu a água, talvez sem entender (Jo 4:15). Mas o pedido é bonito, e Jesus o recebe com a resposta mais direta: \"Eu sou o pão da vida\" (v. 35). O dom e quem o dá são a mesma pessoa. Não se trata de receber algo dele e seguir adiante. Trata-se de vir a ele. Cristãos de diferentes tradições leem este capítulo de modos próprios, com ênfases diversas sobre a ceia, mas todos ouvem aqui o convite a confiar em Jesus como fonte de vida."
+   ],
+   "palavra_chave": {
+    "termo": "Crer (grego pisteúo)",
+    "texto": "O verbo traduzido por \"creiam\" (v. 29) é muito frequente em João. Ele vai além de aceitar uma ideia: carrega o sentido de confiar e de se apoiar em alguém. Por isso Jesus o chama de ‘obra de Deus’: a resposta que ele pede é confiança nele, não uma lista de feitos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      4
+     ],
+     "texto": "O SENHOR diz a Moisés: \"Eis que farei chover pão do céu para vocês\". É a origem do maná, a memória que a multidão cita no v. 31."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      24,
+      25
+     ],
+     "texto": "O salmo lembra que Deus fez chover maná para o povo comer e lhe deu \"o alimento do céu\". Também fala do \"pão dos anjos\". É provavelmente um eco do texto que a multidão cita no v. 31."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      3,
+      3
+     ],
+     "texto": "Moisés recorda que Deus fez o povo passar fome e o alimentou com maná, para ensinar que o ser humano não vive só de pão. Jesus retoma essa lição ao falar do alimento que permanece."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      1,
+      2
+     ],
+     "texto": "Isaías convida os sedentos a virem e pergunta por que gastar dinheiro com o que não é pão. É um convite próximo ao de Jesus: não trabalhar pelo que não sacia."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A palavra ‘maná’ costuma ser explicada a partir de uma pergunta em hebraico, ‘o que é isto?’, ligada ao relato de Êxodo 16. O próprio nome guarda a surpresa do povo diante de um alimento que não conhecia."
+   },
+   "pergunta": "Você busca Jesus pelo que ele dá ou por quem ele é?",
+   "pergunta_grupo": "Como distinguir a busca por Jesus por causa dos seus dons da busca por ele mesmo, sem culpa e sem fingir que as necessidades não importam?",
+   "pratica": "Hoje, antes de uma refeição, pare por um minuto. Agradeça pelo pão que sustenta o corpo e repita devagar: \"Eu sou o pão da vida\" (Jo 6:35).",
+   "oracao": "Senhor Jesus, tu conheces a minha fome e não a desprezas. Ensina-me a pedir o pão de cada dia sem esquecer o pão que permanece. Que eu venha a ti não só pelo que dás, mas por quem tu és. Amém.",
+   "frase": "Eu sou o pão da vida. Aquele que vem a mim não terá fome. (Jo 6:35)"
+  },
+  {
+   "titulo": "Uma ceia onde uns têm fome",
+   "passagem": [
+    "1CO",
+    11,
+    17,
+    26
+   ],
+   "apoio": [
+    [
+     "1CO",
+     10,
+     16,
+     17
+    ]
+   ],
+   "abertura": "Imagine uma mesa posta para lembrar a morte de Jesus, mas em que alguns comem à vontade e outros olham com fome. Foi isso que Paulo encontrou em Corinto. A correção dele ainda faz perguntas às nossas mesas.",
+   "contexto": "Nos primeiros tempos, os cristãos de Corinto se reuniam em casas, e a ceia do Senhor acontecia dentro de uma refeição comum. Muitos estudiosos entendem que quem tinha mais posses chegava cedo e comia antes, enquanto os mais pobres, que talvez trabalhassem até tarde, chegavam depois e ficavam sem nada. Paulo ouviu falar disso e fala com firmeza. Ele não elogia a reunião, pois ela se tornou ‘para pior’ (v. 17). Havia divisões entre eles (v. 18). Por isso, diz ele, \"não é a ceia do Senhor que vocês comem\" (v. 20). Antes de corrigir, ele relembra o que recebeu e transmitiu sobre a noite em que Jesus foi traído.",
+   "ensinamento": [
+    "O problema não é falta de rito, e sim falta de amor. Paulo descreve a cena com poucas palavras: \"cada um toma a sua própria ceia primeiro. Um fica com fome, e outro fica embriagado\" (v. 21). A pergunta dele é direta: \"Ou desprezam a igreja de Deus e envergonham os que não têm o suficiente?\" (v. 22). Quem passa fome ao lado da mesa farta é envergonhado, e Paulo trata isso como coisa séria.",
+    "Então ele lembra as palavras de Jesus: \"Tomem, comam. Este é o meu corpo, que é partido por vocês\" (v. 24). E, sobre o cálice: \"Este cálice é a nova aliança no meu sangue\" (v. 25). Cristãos de diferentes tradições entendem de modos diversos o que acontece na ceia. Alguns falam de presença real, outros de sinal e memória, e as palavras usadas variam entre católicos, ortodoxos e evangélicos. Todos, porém, ouvem aqui o mesmo chamado: um pão partido por muitos é um pão para ser repartido.",
+    "Paulo diz que, ao comer o pão e beber o cálice, \"vocês anunciam a morte do Senhor até que ele venha\" (v. 26). Anunciar é um ato público. Uma ceia em que uns sobram e outros faltam anuncia outra coisa. Em outra carta, ele escreve: \"há um só pão, nós, que somos muitos, somos um só corpo\" (1Co 10:17). A mesa do Senhor forma um só corpo, e um corpo não deixa um membro com fome."
+   ],
+   "palavra_chave": {
+    "termo": "Comunhão (grego koinonía)",
+    "texto": "Em 1Co 10:16, Paulo chama o cálice e o pão de \"comunhão\" do sangue e do corpo de Cristo. A palavra grega koinonía carrega a ideia de participar junto, ter algo em comum. Não é só um sentimento: é partilhar de fato, o que combina com a cobrança de Paulo em Corinto."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      4
+     ],
+     "texto": "Deus diz que fará chover pão do céu e que o povo o colherá a cada dia. O pão do deserto era dado para todos, sem que uns ficassem sem."
+    },
+    {
+     "ref": [
+      "ISA",
+      58,
+      7,
+      7
+     ],
+     "texto": "Isaías pergunta se o jejum que agrada a Deus não é repartir o pão com o faminto. Culto e cuidado com quem tem fome andam juntos."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      46,
+      46
+     ],
+     "texto": "Os primeiros cristãos partiam o pão em casa e comiam com alegria e simplicidade de coração. É o ideal de mesa que Corinto estava perdendo."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      35,
+      35
+     ],
+     "texto": "Jesus diz: \"Eu sou o pão da vida.\" A ceia aponta para ele, e quem se aproxima dele não deve passar fome à sua mesa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos veem aqui um dos relatos mais antigos da ceia do Senhor, pois a carta de Paulo costuma ser datada antes dos evangelhos escritos. Ele diz que \"recebeu\" e \"entregou\" esse ensino (v. 23), o que mostra que já era uma tradição transmitida."
+   },
+   "pergunta": "Quem fica com fome, de pão ou de atenção, nas mesas das quais você participa?",
+   "pergunta_grupo": "Como a nossa comunidade pode tornar suas refeições e celebrações mais parecidas com um só pão partilhado?",
+   "pratica": "Nesta semana, convide para uma refeição alguém que costuma ficar de fora. Se não puder, reparta o que tem com quem precisa.",
+   "oracao": "Senhor Jesus, tu partiste o pão e te deste por nós. Abre meus olhos para quem tem fome ao meu lado. Faz da minha mesa um lugar de partilha e da tua igreja um só corpo. Amém.",
+   "frase": "Há um só pão, e nós, que somos muitos, somos um só corpo. (1Co 10:17)",
+   "chave": [
+    "1CO",
+    11,
+    24
+   ]
+  }
+ ],
+ "cover": "campo",
+ "deuterocanonico": false
+}

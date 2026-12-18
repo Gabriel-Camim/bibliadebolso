@@ -8,6 +8,7 @@
 
 :root,
 :root[data-theme="day"] {
+  --flame:#c4571a; --flame-soft:color-mix(in srgb,#c4571a 14%,var(--surface));
   color-scheme:light;
   --bg:#f6f1e4; --bg-2:#eee6d0; --surface:#fffdf6; --surface-2:#f7f1df; --surface-3:#ede4cb;
   --ink:#1f2a22; --ink-2:#3a463b; --muted:#5d6455; --line:#ddd5bc; --line-2:#c9bfa1;
@@ -26,6 +27,7 @@
   --paper:var(--bg);
 }
 :root[data-theme="sepia"] {
+  --flame:#a94a14; --flame-soft:color-mix(in srgb,#a94a14 14%,var(--surface));
   color-scheme:light;
   --bg:#e9dcbd; --bg-2:#e0d0a9; --surface:#f5ead0; --surface-2:#efe1bf; --surface-3:#e5d4aa;
   --ink:#33261a; --ink-2:#4e3d2a; --muted:#66563f; --line:#d1bf93; --line-2:#bba878;
@@ -40,6 +42,7 @@
   --theme-color:#e9dcbd;
 }
 :root[data-theme="night"] {
+  --flame:#ffb36b; --flame-soft:color-mix(in srgb,#ffb36b 14%,var(--surface));
   color-scheme:dark;
   --bg:#0c1310; --bg-2:#111b16; --surface:#151f1a; --surface-2:#1a2620; --surface-3:#22312a;
   --ink:#ece4cf; --ink-2:#d2cbb4; --muted:#a4a994; --line:#2b3a32; --line-2:#3a4c42;
@@ -110,8 +113,8 @@ h2 {font-size:1.85rem;line-height:1.2;font-weight:500;letter-spacing:-.025em}
 .mobile-nav summary,.appearance summary {display:flex;gap:.48rem;align-items:center;list-style:none}
 .mobile-nav summary {border:1px solid var(--line-2);border-radius:99px;padding:.45rem .8rem;background:var(--surface);font-size:.86rem;font-weight:600}
 .mobile-nav summary::-webkit-details-marker,.appearance summary::-webkit-details-marker {display:none}
-.mobile-nav nav {position:absolute;right:0;top:calc(100% + 12px);z-index:35;min-width:13rem;background:var(--surface);border:1px solid var(--line);padding:.4rem;box-shadow:var(--shadow-2);border-radius:1rem}
-.mobile-nav nav a {display:block;padding:.65rem .9rem;border-radius:.65rem;text-decoration:none;font-weight:550}
+.mobile-nav > nav {position:absolute;right:0;top:calc(100% + 12px);z-index:35;min-width:13rem;background:var(--surface);border:1px solid var(--line);padding:.4rem;box-shadow:var(--shadow-2);border-radius:1rem}
+.mobile-nav > nav a {display:block;padding:.65rem .9rem;border-radius:.65rem;text-decoration:none;font-weight:550}
 .mobile-nav a:hover {background:var(--surface-3)}
 .mobile-nav a[aria-current] {background:var(--accent);color:var(--accent-ink)}
 
@@ -331,3 +334,108 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 
 /* Texto só para leitores de tela (título da página, legendas). */
 .visually-hidden {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ───────── Topo e menu (sprints de design, dez/2026) ─────────
+   Topo: marca, seis destinos (a partir de 1024px), Buscar, Menu e Conta. Os destinos têm
+   os mesmos nomes no topo, no menu e na barra de abas. O painel do menu agrupa o resto:
+   Ferramentas, Ajustes (tema, sons, tutorial) e Bíblia de Bolso. No celular ele não repete
+   o que já está na barra de abas. */
+@media (min-width:48.01rem) {
+  .nav-account .tutorial-launch {min-width:2.4rem;min-height:2.4rem;padding:0;border-color:var(--line-2);background:var(--surface);color:var(--ink)}
+  .nav-account .tutorial-launch:hover {background:var(--surface-2);border-color:var(--gold)}
+  .nav-account .tutorial-launch .tutorial-word {display:none}
+  .tutorial-question {border-width:1.5px;font-size:.78rem}
+}
+@media (min-width:64rem) {
+  .nav-shell {gap:.75rem}
+  .main-nav {display:flex;gap:.1rem;padding:.22rem;margin-inline:auto}
+  .main-nav a {padding:.42rem .78rem;font-size:.86rem}
+  .mobile-nav {display:block}
+  .nav-account {gap:.38rem}
+  .menu-destinations {display:none!important}
+  .site-menu .menu-destinations + .menu-group {border-top:0}
+}
+@media (min-width:64rem) and (max-width:80rem) {
+  .main-nav a {padding:.42rem .55rem;font-size:.84rem}
+}
+
+.site-menu > .menu-panel {
+  position:absolute;right:0;top:calc(100% + 12px);z-index:35;width:min(20rem,calc(100vw - 1.5rem));
+  display:grid;gap:.15rem;padding:.45rem;max-height:calc(100dvh - 5.5rem);overflow:auto;overscroll-behavior:contain;
+  background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;box-shadow:var(--shadow-2)
+}
+.site-menu .menu-group {display:grid;gap:.05rem;padding:.35rem 0;margin:0}
+.site-menu .menu-group + .menu-group {border-top:1px solid var(--line)}
+.site-menu .menu-title {margin:.15rem .75rem .3rem;font:650 .72rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.site-menu .menu-group a,.site-menu .mobile-tour {display:flex;align-items:center;gap:.65rem;min-height:2.6rem;padding:.5rem .75rem;border-radius:.65rem;font-weight:550;text-decoration:none;color:var(--ink)}
+.site-menu .menu-group a svg,.site-menu .mobile-tour svg {flex:none;color:var(--gold-ink)}
+.site-menu .menu-group a:hover,.site-menu .mobile-tour:hover {background:var(--surface-3)}
+.site-menu .menu-group a[aria-current] {background:var(--accent);color:var(--accent-ink)}
+.site-menu .menu-group a[aria-current] svg {color:inherit}
+.site-menu .menu-destinations a {font:600 1.02rem/1.2 var(--serif);letter-spacing:-.01em}
+.site-menu .menu-about a {min-height:2.3rem;font-size:.9rem;color:var(--muted)}
+.site-menu .menu-about a:hover {color:var(--ink)}
+.theme-choice {display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem;margin:0 .4rem .3rem;padding:.22rem;border:1px solid var(--line);border-radius:.8rem;background:var(--surface-2)}
+.theme-choice[hidden] {display:none}
+.theme-choice button {display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:2.3rem;border:0;border-radius:.6rem;background:transparent;color:var(--muted);font:600 .84rem var(--sans);cursor:pointer}
+.theme-choice button:hover {color:var(--ink)}
+.theme-choice button[aria-checked="true"] {background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1)}
+.site-menu .mobile-logout {border-top:1px solid var(--line);padding-top:.3rem}
+.site-menu .mobile-logout button {border-radius:.65rem;color:var(--muted)}
+
+/* Celular: o painel ocupa a largura da tela e não repete Início, Bíblia, Hoje, Praticar e Estudo (estão na barra de abas).
+   Na conversa de estudo a barra de abas some, então ali o menu mostra todos os destinos. */
+@media (max-width:48rem) {
+  .site-menu > .menu-panel {position:fixed;left:.6rem;right:.6rem;width:auto;top:calc(58px + .5rem);max-height:calc(100dvh - 58px - 6.2rem - env(safe-area-inset-bottom))}
+  body:not(:has(.chat-desk)) .site-menu .menu-destinations a[data-tab] {display:none}
+  .site-menu .menu-destinations {grid-template-columns:1fr 1fr;gap:.3rem;padding-top:.1rem}
+  .site-menu .menu-destinations a {justify-content:center;border:1px solid var(--line);background:var(--surface-2)}
+}
+
+/* Sprint 2: o brilho girando em volta de "Estudar com a IA" foi desligado. Era o único
+   efeito "tecnológico" num site de tom sereno; o botão já se destaca pela cor sólida.
+   A classe continua no HTML (o sorteio a reinicia); para religar, apague esta regra. */
+.ai-attention::before,.ai-attention::after {content:none;animation:none}
+/* Sprint 2: no computador a sacola já está no topo; o botão flutuante só aparece no celular e no tablet. */
+@media (min-width:64rem) {.cart-fab {display:none}}
+
+.staging-bar { position: sticky; top: 0; z-index: 3000; padding: .35rem .8rem; background: #b3261e; color: #fff; text-align: center; font: 600 .78rem/1.3 var(--sans, system-ui); letter-spacing: .02em; }
+.staging-bar a { color: #fff; text-decoration: underline; }
+
+/* ───────── Navegação reorganizada (dez/2026) ─────────
+   Topo do computador: Bíblia, Hoje, Trilhas, Praticar, Comunidade e Estudo com IA. A Loja vira a sacola com nome,
+   ao lado da busca. No celular a barra de abas do site fica visível em todas as telas, inclusive na Comunidade,
+   que ganha uma faixa de seções no topo e o botão Publicar flutuante. */
+.shop-launch {display:none}
+@media (min-width:64rem) {
+  .shop-launch {position:relative;display:inline-flex;align-items:center;gap:.4rem;height:2.4rem;padding:0 .8rem;border:1px solid var(--line-2);border-radius:99px;background:var(--surface);color:var(--ink);text-decoration:none;font:600 .86rem var(--sans)}
+  .shop-launch:hover {border-color:var(--gold)}
+  .shop-launch[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .shop-launch svg {flex:none}
+  .shop-launch .cart-badge {position:absolute;top:-.3rem;right:-.35rem;box-shadow:0 0 0 2px var(--bg,#fff)}
+  /* Fora da loja, a sacola leva à loja e mostra o número de itens. Dentro dela, a sacola vira o atalho do carrinho. */
+  body:not([data-view^="shop."]) .cart-launch,body[data-view^="shop."] .shop-launch {display:none}
+}
+@media (min-width:64rem) and (max-width:75rem) {
+  .shop-launch {padding:0;width:2.4rem;justify-content:center}
+  .shop-launch span:not(.cart-badge) {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* De 1024 a 1200px o topo tem seis destinos: a conta fica só com o ícone (o nome continua para leitores de tela). */
+@media (min-width:64rem) and (max-width:75rem) {
+  .nav-account .entry {padding:0;width:2.4rem;height:2.4rem;justify-content:center}
+  .nav-account .entry span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+.tabbar a {position:relative}
+.tab-badge {position:absolute;top:.1rem;left:calc(50% + .35rem);display:grid;place-items:center;min-width:1.1rem;height:1.1rem;padding:0 .25rem;border-radius:99px;background:#b3402a;color:#fff;font:700 .64rem/1 var(--sans);box-shadow:0 0 0 2px var(--tab-bg,var(--surface))}
+
+/* Comunidade no celular: as seções numa faixa de abas (rola de lado) e Publicar flutuando acima da barra do site. */
+.cm-tabs,.cm-fab {display:none}
+@media (max-width:48rem) {
+  .cm > .cm-tabs {display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--page-pad,1rem)) 1rem;padding:.1rem var(--page-pad,1rem) .2rem;scroll-padding-inline:1rem}
+  .cm > .cm-tabs::-webkit-scrollbar {display:none}
+  .cm-tabs a {position:relative;flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .88rem/1 var(--sans);white-space:nowrap}
+  .cm-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .cm-tabs .cm-badge {margin:0;min-width:1.1rem;height:1.1rem;font-size:.64rem}
+  .cm-fab {position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5rem);z-index:41;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+  body:has(.cm-fab) .cookie-box {bottom:calc(4.6rem + env(safe-area-inset-bottom))}
+}

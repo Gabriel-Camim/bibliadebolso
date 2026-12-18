@@ -137,20 +137,32 @@ function paintTheme() {
     themeToggle.setAttribute("aria-label", "Tema " + name + ". Alternar tema");
     themeToggle.title = "Tema: " + name;
   }
+  for (const option of document.querySelectorAll("[data-theme-set]")) {
+    option.setAttribute("aria-checked", String(option.dataset.themeSet === root.dataset.theme));
+  }
 }
+function chooseTheme(next) {
+  root.dataset.theme = next;
+  storeTheme();
+  paintTheme();
+  if (root.dataset.cookies !== "preferences" && !themeHint) {
+    themeHint = true;
+    showToast("Tema " + themeNames[next] + ". Para lembrar nas próximas visitas, aceite as preferências em Cookies.");
+  }
+}
+// No menu, o tema é uma escolha direta entre três opções (em vez de um botão que gira).
+for (const group of document.querySelectorAll("[data-theme-choice]")) {
+  group.hidden = false;
+  group.addEventListener("click", event => {
+    const option = event.target.closest("[data-theme-set]");
+    if (option && themeOrder.includes(option.dataset.themeSet)) chooseTheme(option.dataset.themeSet);
+  });
+}
+paintTheme();
 if (themeToggle) {
   themeToggle.hidden = false;
   paintTheme();
-  themeToggle.addEventListener("click", () => {
-    const next = themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length];
-    root.dataset.theme = next;
-    storeTheme();
-    paintTheme();
-    if (root.dataset.cookies !== "preferences" && !themeHint) {
-      themeHint = true;
-      showToast("Tema " + themeNames[next] + ". Para lembrar nas próximas visitas, aceite as preferências em Cookies.");
-    }
-  });
+  themeToggle.addEventListener("click", () => chooseTheme(themeOrder[(themeOrder.indexOf(root.dataset.theme) + 1) % themeOrder.length]));
 }
 
 function markFavorite(button, saved) {
@@ -329,6 +341,8 @@ if (draw) {
       if (noteLink) noteLink.href = verse.annotate_url;
       const giftLink = document.querySelector("#gift-link");
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
+      const communityLink = document.querySelector("#community-link");
+      if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
       // deste sorteio para que o perfil exiba a data correta ao salvar.
       document.querySelector("#bible-link").href = verse.bible_url;

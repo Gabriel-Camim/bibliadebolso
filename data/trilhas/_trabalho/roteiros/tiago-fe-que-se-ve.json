@@ -1,0 +1,518 @@
+{
+ "slug": "tiago-fe-que-se-ve",
+ "title": "Tiago: fé com mãos e pés",
+ "family": "livros",
+ "category": "sabedoria",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a2a",
+  "#4a6b41",
+  "#eef0cf"
+ ],
+ "cover": "campo",
+ "minutes": 12,
+ "description": "Seis lições na carta mais prática do Novo Testamento: provações, favoritismo, fé e obras, a língua, a paz e a oração.",
+ "need": "Você quer uma fé que apareça no jeito de falar, de tratar os outros e de usar o que tem.",
+ "introducao": "Tiago parece um livro de sabedoria escrito em forma de carta. Frases curtas, imagens do campo e do mar, conselhos diretos. Tradicionalmente ligada a Tiago, irmão do Senhor e líder da igreja de Jerusalém, ela se dirige às \"doze tribos que estão na Dispersão\" e ecoa muito o Sermão da Montanha. O fio é simples e incômodo: fé que não muda a vida não é fé viva. Tiago fala de pobres e ricos, de palavras que ferem, de brigas que nascem dos desejos e de uma oração que cura. Esta trilha percorre a carta em ordem e pergunta, em cada lição, onde a sua fé pode ser vista nesta semana.",
+ "levar": [
+  "Ler Tiago como sabedoria prática, próxima dos Provérbios e do Sermão da Montanha.",
+  "Entender a relação entre fé e obras e como Tiago e Paulo se complementam.",
+  "Escolher atitudes concretas: ouvir, controlar a língua, honrar o pobre, orar uns pelos outros."
+ ],
+ "encerramento": "Tiago termina falando de oração e de trazer de volta quem se desviou. É um fim coerente para uma carta que mede a fé pelo que ela faz. Que a sua fé, depois destas seis lições, seja daquelas que se veem: na mesa, na língua e na mão estendida.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Alegria nas provações e sabedoria pedida",
+   "passagem": [
+    "JAS",
+    1,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PRO",
+     2,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "JAS",
+    1,
+    5
+   ],
+   "foco": "Tiago começa de um jeito surpreendente: considerem motivo de alegria passar por provações, porque elas produzem perseverança. Quem tem falta de sabedoria pede a Deus, que dá a todos com generosidade. Explore a diferença entre alegria e gostar do sofrimento, o pedido de sabedoria feito sem duvidar e a inversão entre o pobre exaltado e o rico que passa como flor do campo.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ROM",
+      5,
+      3,
+      5
+     ],
+     "por_que": "Paulo também se alegra no sofrimento, que produz perseverança, caráter aprovado e esperança: encadeamento parecido com o de Tiago."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      6,
+      7
+     ],
+     "por_que": "Alegria mesmo entristecidos por provações, que testam a fé como fogo testa o ouro."
+    },
+    {
+     "ref": [
+      "1KI",
+      3,
+      9,
+      12
+     ],
+     "por_que": "Salomão pede um coração sábio e Deus se agrada do pedido e o concede: sabedoria dada a quem pede."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      6,
+      8
+     ],
+     "por_que": "Toda carne é erva e a flor cai, mas a palavra de Deus permanece: a imagem do rico que passa como flor."
+    },
+    {
+     "ref": [
+      "MAT",
+      7,
+      7,
+      11
+     ],
+     "por_que": "Peçam e receberão; o Pai dá boas coisas a quem pede: a generosidade de Deus que Tiago promete."
+    },
+    {
+     "ref": [
+      "JER",
+      17,
+      7,
+      8
+     ],
+     "por_que": "Feliz quem confia no SENHOR, como árvore junto às águas: o contrário da onda agitada pelo vento."
+    }
+   ]
+  },
+  {
+   "titulo": "O melhor lugar para o pobre",
+   "passagem": [
+    "JAS",
+    2,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "LEV",
+     19,
+     15,
+     18
+    ]
+   ],
+   "chave": [
+    "JAS",
+    2,
+    13
+   ],
+   "foco": "Um homem rico com anel de ouro entra na reunião e ganha o melhor lugar; o pobre fica em pé ou no chão. Tiago chama isso de fazer acepção de pessoas e lembra a lei régia: amar o próximo como a si mesmo. A lição pergunta como tratamos as pessoas pelo que elas parecem ter e termina na frase de que a misericórdia triunfa sobre o juízo.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      1,
+      16,
+      17
+     ],
+     "por_que": "Moisés manda os juízes ouvirem o pequeno e o grande sem acepção de pessoas: o mesmo critério de Tiago."
+    },
+    {
+     "ref": [
+      "1CO",
+      1,
+      26,
+      29
+     ],
+     "por_que": "Deus escolheu o fraco e o desprezado do mundo: como em Tiago, Deus escolhe os pobres."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      20,
+      21
+     ],
+     "por_que": "Felizes os pobres, porque deles é o Reino: Tiago diz que os pobres são herdeiros do Reino."
+    },
+    {
+     "ref": [
+      "MAT",
+      25,
+      37,
+      40
+     ],
+     "por_que": "O que fizeram a um destes pequeninos, a mim o fizeram: o lugar dado ao pobre é dado ao próprio Senhor."
+    },
+    {
+     "ref": [
+      "ROM",
+      13,
+      8,
+      10
+     ],
+     "por_que": "Quem ama o próximo cumpre a lei: Paulo resume os mandamentos com a mesma lei régia de Tiago."
+    },
+    {
+     "ref": [
+      "ACT",
+      10,
+      34,
+      35
+     ],
+     "por_que": "Pedro descobre que Deus não faz acepção de pessoas: a base do que Tiago cobra da reunião."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      7,
+      7
+     ],
+     "por_que": "Felizes os misericordiosos, porque receberão misericórdia: a misericórdia que triunfa sobre o juízo."
+    }
+   ]
+  },
+  {
+   "titulo": "Fé sem obras: Tiago e Paulo à mesma mesa",
+   "passagem": [
+    "JAS",
+    2,
+    14,
+    26
+   ],
+   "apoio": [
+    [
+     "ROM",
+     3,
+     28,
+     28
+    ]
+   ],
+   "chave": [
+    "JAS",
+    2,
+    17
+   ],
+   "foco": "De que adianta dizer \"Vão em paz. Aqueçam-se e alimentem-se\" a um irmão sem roupa e sem comida? Fé sem obras é morta. Tiago usa Abraão e Raabe como exemplos. Explore a aparente tensão com Romanos 3 e 4 e como as tradições cristãs leram as duas cartas (para muitos, Paulo fala da raiz e Tiago dos frutos), sem tomar partido.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      6,
+      6
+     ],
+     "por_que": "Abrão creu no SENHOR e isso lhe foi creditado como justiça: o versículo que Tiago cita."
+    },
+    {
+     "ref": [
+      "GEN",
+      22,
+      9,
+      12
+     ],
+     "por_que": "Abraão oferece Isaque e o anjo o detém: a cena que Tiago usa para mostrar a fé em ação."
+    },
+    {
+     "ref": [
+      "JOS",
+      2,
+      8,
+      11
+     ],
+     "por_que": "Raabe, que escondeu os espias, confessa que o SENHOR é Deus nos céus e na terra: fé e gesto andam juntos."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      17,
+      18
+     ],
+     "por_que": "Quem vê o irmão em necessidade e fecha o coração: amar não de palavra, mas de fato."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      6,
+      6
+     ],
+     "por_que": "Em Cristo vale a fé que atua pelo amor: Paulo também liga fé e prática."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      8,
+      10
+     ],
+     "por_que": "Salvos pela graça, não por obras, e criados para as boas obras: a raiz e o fruto na mesma frase de Paulo."
+    }
+   ]
+  },
+  {
+   "titulo": "A língua, uma faísca na floresta",
+   "passagem": [
+    "JAS",
+    3,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PRO",
+     18,
+     21,
+     21
+    ]
+   ],
+   "chave": [
+    "JAS",
+    3,
+    10
+   ],
+   "foco": "Um freio na boca do cavalo, um leme pequeno num navio grande, uma faísca que incendeia uma floresta: assim é a língua. Com ela bendizemos a Deus e amaldiçoamos pessoas feitas à imagem de Deus. A lição explora o poder das palavras, a incoerência que Tiago aponta e práticas concretas para falar menos e melhor.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      141,
+      3,
+      3
+     ],
+     "por_que": "Põe guarda, SENHOR, à minha boca: a oração de quem sabe que sozinho não doma a língua."
+    },
+    {
+     "ref": [
+      "MAT",
+      12,
+      34,
+      37
+     ],
+     "por_que": "A boca fala do que o coração está cheio: Jesus também liga a fonte e o que sai dela."
+    },
+    {
+     "ref": [
+      "GEN",
+      1,
+      26,
+      27
+     ],
+     "por_que": "O ser humano criado à imagem de Deus: a razão de Tiago para não amaldiçoar pessoas."
+    },
+    {
+     "ref": [
+      "PRO",
+      15,
+      1,
+      4
+     ],
+     "por_que": "A resposta branda desvia o furor e a língua suave é árvore de vida: o lado bom do poder da língua."
+    },
+    {
+     "ref": [
+      "COL",
+      4,
+      6,
+      6
+     ],
+     "por_que": "Palavra sempre agradável, temperada com sal: um retrato prático do falar que Tiago deseja."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      1,
+      3
+     ],
+     "por_que": "Vigiarei os meus caminhos para não pecar com a língua, porei freio na boca: a mesma imagem do freio."
+    }
+   ]
+  },
+  {
+   "titulo": "De onde vêm as brigas",
+   "passagem": [
+    "JAS",
+    4,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "JAS",
+     3,
+     13,
+     18
+    ]
+   ],
+   "chave": [
+    "JAS",
+    4,
+    8
+   ],
+   "foco": "Tiago vai à raiz dos conflitos: desejos que guerreiam dentro de nós, pedidos mal feitos, amizade com o mundo. Mas Deus dá ainda mais graça e resiste aos orgulhosos. Aproximem-se de Deus e ele se aproximará de vocês. Explore a ligação com a sabedoria do alto do fim do capítulo 3 e a humildade como caminho para a paz.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PRO",
+      3,
+      34,
+      34
+     ],
+     "por_que": "Deus zomba dos zombadores, mas dá graça aos humildes: o provérbio que Tiago cita."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      5,
+      7
+     ],
+     "por_que": "Humilhem-se sob a mão de Deus e lancem sobre ele a ansiedade: Pedro faz o mesmo apelo de Tiago."
+    },
+    {
+     "ref": [
+      "ZEC",
+      1,
+      3,
+      3
+     ],
+     "por_que": "Voltem para mim e eu voltarei para vocês: a mesma promessa de aproximação."
+    },
+    {
+     "ref": [
+      "LUK",
+      18,
+      13,
+      14
+     ],
+     "por_que": "O cobrador de impostos bate no peito e volta justificado: quem se humilha será exaltado."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      15,
+      17
+     ],
+     "por_que": "Se vocês se mordem e devoram, cuidado; a carne deseja contra o Espírito: guerra de dentro que vira briga de fora."
+    },
+    {
+     "ref": [
+      "1JN",
+      2,
+      15,
+      17
+     ],
+     "por_que": "Não amem o mundo: o desejo da carne e dos olhos passa, quem faz a vontade de Deus permanece."
+    }
+   ]
+  },
+  {
+   "titulo": "Paciência de agricultor e oração que cura",
+   "passagem": [
+    "JAS",
+    5,
+    7,
+    20
+   ],
+   "apoio": [
+    [
+     "1KI",
+     18,
+     41,
+     45
+    ]
+   ],
+   "chave": [
+    "JAS",
+    5,
+    16
+   ],
+   "foco": "Como o agricultor que espera as chuvas, sejam pacientes. Tiago lembra os profetas e Jó, fala de dizer sim e não sem juramentos, de orar no sofrimento, de chamar os presbíteros para ungir o doente com óleo, de confessar os pecados uns aos outros e da oração de Elias. Sobre a unção dos enfermos, apresente as leituras das tradições (para algumas, sacramento) sem tomar partido.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JOB",
+      42,
+      10,
+      12
+     ],
+     "por_que": "O SENHOR restaura Jó e abençoa o fim dele: o desfecho que Tiago manda lembrar."
+    },
+    {
+     "ref": [
+      "MRK",
+      6,
+      12,
+      13
+     ],
+     "por_que": "Os doze ungem com óleo muitos doentes e os curam: a prática que Tiago retoma na igreja."
+    },
+    {
+     "ref": [
+      "PSA",
+      32,
+      3,
+      5
+     ],
+     "por_que": "Enquanto calei, os ossos se consumiam; confessei e fui perdoado: a confissão ligada à cura."
+    },
+    {
+     "ref": [
+      "DEU",
+      11,
+      13,
+      14
+     ],
+     "por_que": "Deus dá a chuva no tempo certo, a primeira e a última: a espera do agricultor de Tiago."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      34,
+      37
+     ],
+     "por_que": "Não jurem; seja o seu sim, sim, e o seu não, não: Tiago repete a palavra de Jesus."
+    },
+    {
+     "ref": [
+      "1KI",
+      17,
+      1,
+      1
+     ],
+     "por_que": "Elias anuncia que não haverá orvalho nem chuva senão pela sua palavra: a oração que Tiago lembra."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      1,
+      2
+     ],
+     "por_que": "Restaurar com mansidão quem caiu: o mesmo cuidado com quem se desviou que fecha a carta."
+    }
+   ]
+  }
+ ]
+}

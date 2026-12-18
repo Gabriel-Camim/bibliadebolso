@@ -1,0 +1,156 @@
+{
+ "slug": "descanso-o-sabado-num-mundo-cansado",
+ "title": "O sétimo dia: licença para parar",
+ "family": "temas",
+ "category": "paz",
+ "icon": "feather",
+ "colors": [
+  "#22414a",
+  "#3a6370",
+  "#e9e6c8"
+ ],
+ "cover": "lago",
+ "minutes": 10,
+ "description": "O sétimo dia como presente: Deus que descansa, o maná que não cai no sábado, a terra que também folga, e Jesus que liberta no dia de descanso.",
+ "need": "Você vive cansado, culpado por parar, e quer descobrir o descanso como dom de Deus.",
+ "introducao": "Num mundo que mede o valor das pessoas pela produtividade, o sábado bíblico soa quase subversivo. Deus descansa no sétimo dia e convida o seu povo a parar também: não como prêmio para quem terminou tudo, mas como sinal de que a vida não depende só do próprio esforço. Esta trilha passa pelo maná que não cai no sábado, pela memória da escravidão no Egito, pelo ano em que até a terra descansa e por Jesus curando no sábado e dizendo que é lícito fazer o bem nesse dia. As tradições cristãs guardam esse dia de formas diferentes, umas no sábado, outras no domingo; o foco aqui é o descanso como presente de Deus.",
+ "levar": [
+  "Ver o descanso como dom e sinal de confiança, não como preguiça.",
+  "Ligar o sábado à liberdade: quem foi escravo aprende a não escravizar.",
+  "Experimentar algum ritmo de pausa semanal possível para a sua realidade."
+ ],
+ "encerramento": "Você aprendeu que Deus descansou e chama você a descansar com ele. O trabalho importa, mas não é o seu dono. Marque na agenda um tempo de pausa nesta semana e proteja esse tempo como quem guarda um presente.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Deus também tomou fôlego",
+   "passagem": [
+    "EXO",
+    31,
+    12,
+    17
+   ],
+   "apoio": [
+    [
+     "GEN",
+     2,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "EXO",
+    31,
+    17
+   ],
+   "foco": "O sábado é sinal entre Deus e Israel porque o próprio Criador descansou e tomou alento no sétimo dia. As penas severas (v. 14-15) mostram o peso que o dia tinha na lei antiga e merecem ser explicadas no contexto, sem aplicá-las hoje. Pergunta: se Deus parou, por que você acha que não pode?"
+  },
+  {
+   "titulo": "Pão para dois dias",
+   "passagem": [
+    "EXO",
+    16,
+    22,
+    30
+   ],
+   "apoio": [],
+   "chave": [
+    "EXO",
+    16,
+    29
+   ],
+   "foco": "No sexto dia o maná vem em dobro e não estraga; no sétimo, não há nada no campo. Alguns saem para colher mesmo assim e voltam de mãos vazias. O sábado ensina a confiar que haverá o suficiente sem trabalhar todos os dias. Pergunta: o que o seu medo de faltar faz com o seu descanso?"
+  },
+  {
+   "titulo": "Lembre-se de que você foi escravo",
+   "passagem": [
+    "DEU",
+    5,
+    6,
+    15
+   ],
+   "apoio": [
+    [
+     "EXO",
+     20,
+     8,
+     11
+    ]
+   ],
+   "chave": [
+    "DEU",
+    5,
+    15
+   ],
+   "foco": "Em Deuteronômio, o motivo do sábado não é só a criação, mas a libertação do Egito, e o descanso vale para filhos, servos, estrangeiros e até animais. Compare com Êxodo 20, que liga o dia ao descanso de Deus. Pergunta: quem depende de você para poder descansar?"
+  },
+  {
+   "titulo": "Quando a terra também folga",
+   "passagem": [
+    "LEV",
+    25,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "LEV",
+    25,
+    4
+   ],
+   "foco": "No sétimo ano a terra descansa, e o que nasce sozinho alimenta donos, servos, estrangeiros e animais. No quinquagésimo ano, o jubileu proclama liberdade e devolução. O descanso tem dimensão social e ecológica. Pergunta: o que neste texto fala ao nosso jeito de usar a terra e as pessoas?"
+  },
+  {
+   "titulo": "É lícito fazer o bem no sábado",
+   "passagem": [
+    "MAT",
+    12,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "MRK",
+     2,
+     27,
+     28
+    ],
+    [
+     "LUK",
+     13,
+     15,
+     16
+    ]
+   ],
+   "chave": [
+    "MAT",
+    12,
+    12
+   ],
+   "foco": "Os discípulos colhem espigas por fome, e Jesus cura um homem de mão ressequida na sinagoga. Nas duas cenas, ele cita a misericórdia acima do sacrifício e diz que fazer o bem cabe no sábado. Evite caricaturar os fariseus: a discussão sobre como guardar o dia era séria entre mestres judeus. Pergunta: o seu descanso tem espaço para cuidar e libertar?"
+  },
+  {
+   "titulo": "Ainda resta um descanso",
+   "passagem": [
+    "HEB",
+    4,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     92,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "HEB",
+    4,
+    9
+   ],
+   "foco": "Hebreus lê o sábado e a entrada na terra como sinais de um descanso maior que continua aberto 'hoje' para o povo de Deus. O descanso final é de Deus, e entramos nele confiando. O Salmo 92, cântico para o sábado, mostra o dia como espaço de gratidão. Pergunta: o que significa 'esforçar-se para entrar no descanso'?"
+  }
+ ]
+}

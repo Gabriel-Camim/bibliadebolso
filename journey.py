@@ -26,7 +26,7 @@ bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
 # Intervalos de revisão, em dias, para cada caixa do baralho (método de Leitner).
 INTERVALS = (1, 2, 4, 8, 16, 32, 64)
-XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10}
+XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10, "aula": 10, "curso_done": 30}
 # Os 66 livros canônicos usados nas perguntas "de que livro é este versículo?".
 CANON = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM "
          "EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH "
@@ -158,6 +158,9 @@ def award(kind, ref="", xp=None, detail=""):
     forget_summary(user["id"])
     if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game"}:
         _maybe_complete_quests(user["id"])
+    if created:
+        import achievements
+        achievements.after_award(kind)
     return created
 
 
@@ -177,24 +180,48 @@ def _maybe_complete_quests(user_id):
         forget_summary(user_id)
 
 
-def _streaks(days):
-    """Sequência atual (ainda viva se a última atividade foi ontem) e a melhor de todas."""
-    parsed = sorted({date.fromisoformat(d) for d in days})
-    best = run = 0
+def streak_detail(days, until=None):
+    """Sequência com dias de descanso.
+
+    A cada 7 dias ativos na sequência atual a pessoa guarda um dia de descanso (no máximo 2).
+    Um intervalo sem atividade que caiba nos descansos guardados não quebra a sequência,
+    mas também não conta como dia ativo. Tudo sai do histórico: nada extra é gravado.
+    """
+    from achievements_content import REST_EVERY, REST_MAX
+    until = until or today()
+    parsed = sorted(d for d in {date.fromisoformat(x) if isinstance(x, str) else x for x in days} if d <= until)
+    run = best = bank = 0
+    rest_days = set()
     previous = None
     for d in parsed:
-        run = run + 1 if previous and (d - previous).days == 1 else 1
+        gap = (d - previous).days - 1 if previous else None
+        if gap is None or gap > bank:
+            run, bank = 1, 0
+        else:
+            bank -= gap
+            rest_days.update(previous + timedelta(i) for i in range(1, gap + 1))
+            run += 1
+        if run % REST_EVERY == 0:
+            bank = min(REST_MAX, bank + 1)
         best = max(best, run)
         previous = d
     current = 0
-    cursor = today()
-    if cursor not in set(parsed):
-        cursor -= timedelta(days=1)
-    have = set(parsed)
-    while cursor in have:
-        current += 1
-        cursor -= timedelta(days=1)
-    return current, best
+    if previous is not None:
+        missing = 0 if previous == until else (until - previous).days - 1
+        if missing <= bank:
+            current = run
+            covering = {previous + timedelta(i) for i in range(1, missing + 1)}
+            rest_days |= covering
+            bank -= missing
+        else:
+            bank = 0
+    return {"current": current, "best": best, "rest_left": bank if current else 0, "rest_days": rest_days}
+
+
+def _streaks(days):
+    """Sequência atual (viva se a última atividade foi ontem, ou se os descansos cobrem o intervalo) e a melhor."""
+    detail = streak_detail(days)
+    return detail["current"], detail["best"]
 
 
 def level_for(xp):
@@ -232,7 +259,8 @@ def summary():
     rows = event_rows.fetchall()
     days = {r[0] for r in rows}
     xp = sum(r[3] for r in rows)
-    current, best = _streaks(days)
+    streak = streak_detail(days)
+    current, best = streak["current"], streak["best"]
     todays = today().isoformat()
     stats = {"days": len(days), "best_streak": best,
              "verses_read": sum(r[1] == "verse_read" for r in rows),
@@ -243,7 +271,8 @@ def summary():
              "moods": len({r[2] for r in rows if r[1] == "mood"})}
     cards = card_rows.fetchone()
     stats["cards"], stats["mastered"] = cards[0], cards[1]
-    g._journey = {"streak": current, "best": best, "xp": xp, "level": level_for(xp), "stats": stats,
+    from achievements import flame_stage
+    g._journey = {"streak": current, "best": best, "rest_left": streak["rest_left"], "flame": flame_stage(current), "xp": xp, "level": level_for(xp), "stats": stats,
                   "done_today": todays in days, "days": days, "events": rows}
     _summary_cache[user["id"]] = (time.monotonic() + 30.0, g._journey, todays)
     return g._journey
@@ -552,6 +581,12 @@ def memo_game_end():
 @bp.get("/jornada")
 @login_required
 def journey_page():
+    import achievements
+    achievements.sync(announce=False)
     data = summary()
-    return render_template("jornada.html", data=data, badges=badges(data["stats"]),
-                           grid=heatmap(data["days"]), today=today())
+    st = achievements.state()
+    strip, detail = achievements.week_strip(data)
+    stats = achievements.compute_stats(data["events"], today(), achievements._extra_counts(get_db(), current_user()["id"]))
+    recent, near = achievements.highlights(achievements.catalog(stats, st["have"]))
+    return render_template("jornada.html", data=data, badges=badges(data["stats"]), st=st, strip=strip,
+                           rest_left=detail["rest_left"], recent=recent, near=near, grid=heatmap(data["days"]), today=today())

@@ -1,0 +1,195 @@
+{
+ "slug": "o-sermao-do-monte-devagar",
+ "title": "Bem-aventurados, sem pressa",
+ "family": "parabolas",
+ "category": "jesus",
+ "icon": "sun",
+ "colors": [
+  "#33443a",
+  "#4f6657",
+  "#ece4c6"
+ ],
+ "cover": "colinas",
+ "minutes": 12,
+ "description": "Oito leituras lentas de Mateus 5 a 7: as bem-aventuranças, o sal e a luz, a reconciliação, a palavra verdadeira, o amor ao inimigo, o tesouro, o juízo e a casa sobre a rocha.",
+ "need": "Você quer conhecer de perto o ensino central de Jesus e deixar que ele mexa na vida prática.",
+ "introducao": "O Sermão do Monte reúne em três capítulos de Mateus o coração do ensino de Jesus. Ele começa chamando de felizes os pobres, os que choram e os perseguidos, e termina com a imagem de duas casas, uma sobre a rocha e outra sobre a areia. No meio, fala de raiva, reconciliação, inimigos, dinheiro, julgamento e oração. Muitos já leram o sermão como ideal impossível; Jesus o apresenta como caminho para quem ouve e pratica. Esta trilha lê o sermão devagar, em oito trechos, deixando de fora o Pai-Nosso e as preocupações com o amanhã, que já aparecem em outras trilhas, e pergunta o que muda quando essas palavras saem do papel.",
+ "levar": [
+  "Ler as bem-aventuranças como notícia de felicidade para quem o mundo não chama de feliz.",
+  "Perceber que Jesus leva a Lei ao coração: raiva, reconciliação, palavra verdadeira, amor ao inimigo.",
+  "Guardar o fim do sermão: ouvir e praticar é construir sobre a rocha."
+ ],
+ "encerramento": "Você subiu o monte e ouviu Jesus devagar, trecho por trecho. O sermão não termina com uma regra, mas com uma casa que resiste à tempestade porque foi construída sobre a prática. Escolha uma frase destes dias e viva-a nesta semana.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Felizes os que choram",
+   "passagem": [
+    "MAT",
+    5,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "LUK",
+     6,
+     20,
+     23
+    ]
+   ],
+   "chave": [
+    "MAT",
+    5,
+    3
+   ],
+   "foco": "Jesus sobe o monte e chama de felizes os pobres em espírito, os que choram, os mansos, os que têm fome de justiça e os perseguidos. Lucas traz uma versão mais curta; a lição apresenta as bem-aventuranças como notícia do Reino para quem sofre, e não como lista de exigências. Qual delas descreve o seu momento?"
+  },
+  {
+   "titulo": "Sal e luz",
+   "passagem": [
+    "MAT",
+    5,
+    13,
+    20
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    5,
+    16
+   ],
+   "foco": "Jesus diz aos discípulos que eles são o sal da terra e a luz do mundo, e que veio cumprir a Lei, não aboli-la. A lição liga identidade e ação: boas obras que fazem os outros glorificar a Deus, e não a nós. Onde a sua luz está escondida debaixo de um cesto?"
+  },
+  {
+   "titulo": "Primeiro, o irmão",
+   "passagem": [
+    "MAT",
+    5,
+    21,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    5,
+    24
+   ],
+   "foco": "Jesus leva o mandamento de não matar até a raiva e as palavras de desprezo, e manda deixar a oferta no altar para se reconciliar primeiro. A lição fala de reconciliação como prioridade, sem ignorar situações de abuso em que a distância é necessária. Com quem você precisa conversar antes de orar?"
+  },
+  {
+   "titulo": "Sim, sim; não, não",
+   "passagem": [
+    "MAT",
+    5,
+    33,
+    37
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     12,
+     12
+    ]
+   ],
+   "chave": [
+    "MAT",
+    5,
+    37
+   ],
+   "foco": "Jesus retoma o ensino sobre juramentos e pede uma palavra tão confiável que dispense jurar. A lição liga verdade e simplicidade no falar, sem condenar quem presta juramento em tribunais por obrigação, tema em que as tradições cristãs divergem; Tiago repete o mesmo conselho. Em que situações a sua palavra precisa de reforço para ser acreditada?"
+  },
+  {
+   "titulo": "Amar os inimigos",
+   "passagem": [
+    "MAT",
+    5,
+    38,
+    48
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     17,
+     21
+    ]
+   ],
+   "chave": [
+    "MAT",
+    5,
+    44
+   ],
+   "foco": "Oferecer a outra face, andar a segunda milha, amar os inimigos e orar pelos que perseguem. A lição apresenta esses gestos como resistência sem violência e imitação do Pai que faz nascer o sol sobre bons e maus, sem aceitar abuso como vontade de Deus; Paulo ecoa o ensino em Romanos. Por quem você pode orar hoje sem desejar o mal?"
+  },
+  {
+   "titulo": "Onde está o seu tesouro",
+   "passagem": [
+    "MAT",
+    6,
+    16,
+    24
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "MAT",
+    6,
+    21
+   ],
+   "foco": "Jejum em segredo, tesouros no céu, o olho como lâmpada e a impossibilidade de servir a dois senhores. A lição liga práticas escondidas e coração livre do dinheiro, sem desprezar as necessidades reais; o começo do capítulo fala de dar esmola sem tocar trombeta. O que o uso do seu dinheiro revela sobre o seu coração?"
+  },
+  {
+   "titulo": "A trave no próprio olho",
+   "passagem": [
+    "MAT",
+    7,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    7,
+    12
+   ],
+   "foco": "Jesus adverte contra julgar o outro sem olhar a trave no próprio olho, convida a pedir, buscar e bater, e resume tudo na regra de ouro. A lição mostra que o mesmo Pai que dá coisas boas ensina a tratar os outros como queremos ser tratados. Em quem você tem visto só o cisco?"
+  },
+  {
+   "titulo": "A casa sobre a rocha",
+   "passagem": [
+    "MAT",
+    7,
+    24,
+    29
+   ],
+   "apoio": [
+    [
+     "MAT",
+     7,
+     13,
+     20
+    ],
+    [
+     "JAS",
+     1,
+     22,
+     25
+    ]
+   ],
+   "chave": [
+    "MAT",
+    7,
+    24
+   ],
+   "foco": "O sermão termina com a porta estreita, os frutos e duas casas que enfrentam a mesma chuva; a diferença está no alicerce: ouvir e praticar. A multidão se espanta com a autoridade de Jesus; Tiago também fala de não ser apenas ouvinte. Que palavra deste sermão você vai praticar nesta semana?"
+  }
+ ]
+}

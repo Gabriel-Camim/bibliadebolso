@@ -1,0 +1,157 @@
+{
+ "slug": "tobias-viagem-familia-e-providencia",
+ "title": "Tobias: um anjo na estrada",
+ "family": "livros",
+ "category": "relacoes",
+ "icon": "path",
+ "colors": [
+  "#5b3b1e",
+  "#80582f",
+  "#f8e4c2"
+ ],
+ "cover": "encontro",
+ "minutes": 12,
+ "description": "Seis lições no livro de Tobias: um pai cego e justo, duas orações no mesmo dia, conselhos para a estrada, um companheiro misterioso, uma oração de casamento e um Deus que estava presente o tempo todo.",
+ "need": "Você atravessa um tempo difícil em família e quer reconhecer a mão de Deus nos caminhos comuns da vida.",
+ "introducao": "Tobias faz parte da Bíblia de católicos e ortodoxos; as igrejas protestantes o colocam entre os apócrifos, e muitas o leem com respeito como literatura antiga. É uma história de família no exílio, em Nínive: Tobit, um homem justo que enterra os mortos e dá esmolas, fica cego e pobre; Sara, numa cidade distante, sofre insultos e perdas. Os dois oram no mesmo dia, e Deus envia o anjo Rafael, disfarçado de parente, para acompanhar o jovem Tobias numa viagem. Há peixe, casamento, cura e muito humor. Esta trilha percorre o livro em ordem e mostra o seu fio: Deus age discretamente, por meio de encontros, conselhos e companhia, e só no fim se vê que ele estava ali desde o começo.",
+ "levar": [
+  "Reconhecer a providência de Deus em caminhos comuns: uma viagem, um conselho, um companheiro.",
+  "Valorizar a oração honesta, a misericórdia com os pobres e o cuidado com a família.",
+  "Ler Tobias sabendo que ele é aceito por católicos e ortodoxos e visto de outra forma pelas igrejas protestantes."
+ ],
+ "encerramento": "Tobit e Sara pediram para morrer no mesmo dia, e a resposta já estava a caminho, vestida de companheiro de viagem. Só no fim eles ouviram: eu estava com vocês. Que você também olhe para trás e reconheça por onde Deus andou ao seu lado, e bendiga o nome dele diante de todos.",
+ "deuterocanonico": true,
+ "licoes": [
+  {
+   "titulo": "Um jantar interrompido",
+   "passagem": [
+    "TOB",
+    2,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     35,
+     36
+    ]
+   ],
+   "chave": [
+    "TOB",
+    2,
+    2
+   ],
+   "foco": "Numa festa de Pentecostes, Tobit manda o filho buscar um pobre para jantar com eles e recebe a notícia de um homem do seu povo morto na praça. Ele deixa a comida, recolhe o corpo, chora e o enterra, mesmo zombado pelos vizinhos, porque isso já tinha lhe custado bens e quase a vida (Tb 1:16-20). Logo depois fica cego, depende do trabalho da esposa e, numa cena muito humana, desconfia dela por causa de um cabrito. Explorar a misericórdia com vivos e mortos, a fragilidade dos justos e a pergunta: quem eu deixaria a mesa para socorrer?"
+  },
+  {
+   "titulo": "Duas orações no mesmo dia",
+   "passagem": [
+    "TOB",
+    3,
+    1,
+    17
+   ],
+   "apoio": [],
+   "chave": [
+    "TOB",
+    3,
+    16
+   ],
+   "foco": "Em Nínive, Tobit, envergonhado e humilhado, pede a Deus a morte; em Ecbátana, Sara, insultada pelas servas depois de perder sete maridos, também deseja morrer, mas pensa no pai e transforma o desespero em oração. As duas orações sobem no mesmo dia e são ouvidas juntas, e Rafael é enviado para curar os dois (v. 16-17). Tratar com muito cuidado o pensamento de morte de Sara, mostrando que falar a verdade da dor a Deus e a alguém próximo é um passo de vida e que buscar ajuda faz parte da fé; pergunta: o que eu tenho coragem de dizer a Deus sobre a minha dor."
+  },
+  {
+   "titulo": "Conselhos de pai para a estrada",
+   "passagem": [
+    "TOB",
+    4,
+    3,
+    21
+   ],
+   "apoio": [
+    [
+     "MAT",
+     7,
+     12,
+     12
+    ]
+   ],
+   "chave": [
+    "TOB",
+    4,
+    15
+   ],
+   "foco": "Pensando que vai morrer, Tobit dá ao filho um verdadeiro testamento: honrar a mãe, lembrar de Deus todos os dias, dar esmolas segundo o que tem, pagar o salário no mesmo dia, pedir conselho a quem é sábio e não fazer a ninguém o que se odeia (v. 15), uma forma negativa da regra de ouro de Jesus. Apresentar as passagens sobre esmola que \"livra da morte\" (v. 10) mostrando que católicos, ortodoxos e protestantes entendem de modos diferentes o lugar das obras de misericórdia na salvação, sem tomar partido, e situar o conselho de casar dentro da própria tribo no contexto de um povo em exílio; pergunta: que conselho eu gostaria de deixar a quem vem depois de mim."
+  },
+  {
+   "titulo": "Um companheiro que conhecia o caminho",
+   "passagem": [
+    "TOB",
+    5,
+    1,
+    22
+   ],
+   "apoio": [
+    [
+     "PSA",
+     91,
+     11,
+     12
+    ]
+   ],
+   "chave": [
+    "TOB",
+    5,
+    21
+   ],
+   "foco": "Tobias precisa viajar até a Média para buscar um dinheiro guardado e procura alguém que conheça o caminho. Encontra Rafael, \"que era um anjo, mas não sabia disso\" (v. 4), apresentado como parente chamado Azarias. A mãe chora a partida do filho e diz que o dinheiro é lixo comparado com ele, e Tobit a consola dizendo, sem saber o quanto está certo, que um bom anjo irá com ele. Explorar a ironia do narrador, a ajuda de Deus que chega disfarçada de gente comum, a sabedoria de Ana sobre o que vale mais, e a pergunta: quem Deus já colocou ao meu lado no caminho sem que eu percebesse."
+  },
+  {
+   "titulo": "Uma oração na noite de núpcias",
+   "passagem": [
+    "TOB",
+    8,
+    4,
+    8
+   ],
+   "apoio": [
+    [
+     "GEN",
+     2,
+     18,
+     18
+    ]
+   ],
+   "chave": [
+    "TOB",
+    8,
+    7
+   ],
+   "foco": "Depois do casamento com Sara, que todos temiam por causa das mortes anteriores, Tobias se levanta e chama a esposa para orar antes de tudo. A oração bendiz a Deus, lembra Adão e Eva e o \"não é bom que o homem esteja só\", e pede misericórdia e uma vida longa juntos, com sinceridade e não só por desejo. Explorar o casamento como aliança vivida diante de Deus, a oração a dois e a ligação com Gênesis 2; pergunta: como a oração pode entrar nas minhas relações mais próximas, no casamento, na família ou na amizade."
+  },
+  {
+   "titulo": "Eu estava com você",
+   "passagem": [
+    "TOB",
+    12,
+    6,
+    22
+   ],
+   "apoio": [
+    [
+     "TOB",
+     11,
+     10,
+     14
+    ]
+   ],
+   "chave": [
+    "TOB",
+    12,
+    13
+   ],
+   "foco": "Depois da volta, da cura dos olhos de Tobit e do reencontro da família (cap. 11), o companheiro de viagem revela quem é: Rafael, enviado por Deus. Ele diz que apresentou as orações de Tobit e de Sara e que estava presente quando Tobit deixou o jantar para enterrar o morto: \"sua boa obra não ficou escondida de mim\". Explorar a providência que só se enxerga olhando para trás, o chamado a bendizer a Deus diante de todos, e mostrar que as tradições cristãs entendem de modos diferentes o papel dos anjos e a intercessão, sem tomar partido; pergunta: olhando para trás, onde eu reconheço que Deus estava comigo."
+  }
+ ]
+}

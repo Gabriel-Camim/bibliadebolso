@@ -1,0 +1,118 @@
+{
+ "slug": "quando-faltam-palavras",
+ "title": "Até quando, Senhor? Salmos para dias difíceis",
+ "family": "necessidades",
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#613e35",
+  "#84594c",
+  "#ffe1b4"
+ ],
+ "cover": "lira",
+ "minutes": 10,
+ "description": "Quatro salmos emprestam palavras para a alegria, a inquietação, a espera e a gratidão.",
+ "need": "Você quer palavras prontas para a alegria, a espera e a gratidão.",
+ "introducao": "Os salmos são o livro de oração da Bíblia, usados há milênios por judeus e cristãos. Eles emprestam palavras para momentos em que não sabemos o que dizer: o espanto diante do céu, a pergunta repetida até quando, a espera nas profundezas e a gratidão que quer lembrar cada benefício. Esta trilha percorre quatro salmos, um por dia, e mostra que é possível orar com palavras emprestadas, que depois vão ganhando a forma da nossa própria vida.",
+ "levar": [
+  "Usar os salmos como palavras emprestadas para orar.",
+  "Encontrar salmos para a alegria, a inquietação, a espera e a gratidão.",
+  "Perceber que a oração pode começar no lamento e chegar à confiança."
+ ],
+ "encerramento": "Você orou com quatro salmos: o céu estrelado, a pergunta até quando, a espera nas profundezas e a gratidão que lembra. Guarde-os por perto. Quando faltarem palavras, eles continuam disponíveis.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Olhar para o céu",
+   "passagem": [
+    "PSA",
+    8,
+    3,
+    9
+   ],
+   "apoio": [
+    [
+     "GEN",
+     1,
+     26,
+     28
+    ]
+   ],
+   "foco": "Num salmo de louvor atribuído a Davi, o olhar passa da lua e das estrelas para o ser humano e a responsabilidade que recebeu. A lição pergunta que espanto e que cuidado acompanham essa mudança de escala, e convida a olhar o céu e agradecer.",
+   "chave": [
+    "PSA",
+    8,
+    4
+   ]
+  },
+  {
+   "titulo": "Repetir uma pergunta",
+   "passagem": [
+    "PSA",
+    13,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "HAB",
+     1,
+     2,
+     3
+    ]
+   ],
+   "foco": "Um lamento curto começa com quatro perguntas dolorosas e termina em confiança. A lição observa em que ponto as perguntas dão lugar ao pedido e que palavras só aparecem no final, e convida a escrever as suas próprias perguntas de até quando.",
+   "chave": [
+    "PSA",
+    13,
+    5
+   ]
+  },
+  {
+   "titulo": "Aprender a esperar",
+   "passagem": [
+    "PSA",
+    130,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     31,
+     31
+    ]
+   ],
+   "foco": "Um dos cânticos de subida começa nas profundezas e termina em esperança, comparando a espera de quem ora à das sentinelas pela manhã. A lição observa quando a experiência pessoal vira convite a todo Israel.",
+   "chave": [
+    "PSA",
+    130,
+    5
+   ]
+  },
+  {
+   "titulo": "Dar nome ao que é bom",
+   "passagem": [
+    "PSA",
+    103,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "LAM",
+     3,
+     22,
+     23
+    ]
+   ],
+   "foco": "Num salmo de gratidão atribuído a Davi, ele fala consigo mesmo e se manda não esquecer nenhum benefício. A lição observa os verbos usados para lembrar e convida a listar e agradecer cinco benefícios concretos.",
+   "chave": [
+    "PSA",
+    103,
+    2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "slug": "maria-mae-de-jesus-nos-textos",
+ "title": "Maria: guardava tudo no coração",
+ "family": "historias",
+ "category": "jesus",
+ "icon": "heart",
+ "colors": [
+  "#24395e",
+  "#3d5784",
+  "#ecdfc0"
+ ],
+ "cover": "casa",
+ "minutes": 12,
+ "description": "Seis passagens em que Maria aparece nos evangelhos, lidas com atenção ao que os textos dizem e às leituras de católicos, ortodoxos e evangélicos.",
+ "need": "Você quer conhecer Maria pelo que os evangelhos contam, com respeito às diferentes tradições.",
+ "introducao": "Maria aparece poucas vezes nos evangelhos, mas em momentos decisivos: o anúncio do anjo, o cântico na casa de Isabel, a busca do filho no templo, o casamento em Caná, uma cena com os irmãos de Jesus e o pé da cruz. Os cristãos leem essas passagens de modos diferentes. Católicos e ortodoxos veem nelas a base de uma devoção mariana rica; evangélicos costumam destacar Maria como modelo de fé e de escuta. Esta trilha fica perto do que os textos dizem, apresenta as leituras das tradições onde elas divergem, sem tomar partido, e pergunta o que a fé de Maria ensina a quem quer seguir Jesus.",
+ "levar": [
+  "Conhecer as passagens em que Maria aparece e o que cada uma de fato diz.",
+  "Entender, com respeito, como católicos, ortodoxos e evangélicos leem essas passagens.",
+  "Aprender com Maria a escutar, guardar no coração e apontar para Jesus."
+ ],
+ "encerramento": "Você acompanhou Maria de Nazaré até a cruz. Os cristãos a honram de formas diferentes, mas todos podem aprender com o seu sim, com o seu cântico e com a sua palavra em Caná: façam o que ele disser.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Eis aqui a serva do Senhor",
+   "passagem": [
+    "LUK",
+    1,
+    26,
+    38
+   ],
+   "apoio": [
+    [
+     "MAT",
+     1,
+     18,
+     25
+    ]
+   ],
+   "chave": [
+    "LUK",
+    1,
+    38
+   ],
+   "foco": "O anjo Gabriel saúda Maria, anuncia o nascimento de Jesus e ela responde com o seu sim. A lição apresenta sem tomar partido as leituras da saudação do anjo, traduzida como cheia de graça ou muito favorecida, e o que católicos, ortodoxos e evangélicos veem nela; Mateus conta a mesma origem do ponto de vista de José. Como você responde quando Deus pede algo que não entende por inteiro?"
+  },
+  {
+   "titulo": "Bem-aventurada a que creu",
+   "passagem": [
+    "LUK",
+    1,
+    39,
+    56
+   ],
+   "apoio": [
+    [
+     "1SA",
+     2,
+     1,
+     8
+    ]
+   ],
+   "chave": [
+    "LUK",
+    1,
+    45
+   ],
+   "foco": "Maria visita Isabel, que a chama de bendita e feliz por ter crido, e Maria canta o Deus que olha para os humildes e derruba os poderosos; o cântico ecoa a oração de Ana. A lição apresenta sem tomar partido como as tradições entendem o chamar Maria de bem-aventurada e mostra uma fé que é também esperança de justiça. Que lugar os pequenos têm na sua oração?"
+  },
+  {
+   "titulo": "Guardava tudo no coração",
+   "passagem": [
+    "LUK",
+    2,
+    41,
+    52
+   ],
+   "apoio": [
+    [
+     "LUK",
+     2,
+     34,
+     35
+    ]
+   ],
+   "chave": [
+    "LUK",
+    2,
+    51
+   ],
+   "foco": "Maria e José perdem Jesus em Jerusalém e o encontram três dias depois no templo; ela não entende a resposta dele, mas guarda tudo no coração. Simeão já tinha falado de uma espada que atravessaria a alma dela; a lição fala de uma fé que convive com perguntas. O que você guarda no coração sem entender ainda?"
+  },
+  {
+   "titulo": "Façam o que ele disser",
+   "passagem": [
+    "JHN",
+    2,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    2,
+    5
+   ],
+   "foco": "Em Caná falta vinho, Maria leva a necessidade a Jesus e diz aos servos que façam o que ele disser. A lição apresenta as leituras sem tomar partido: católicos e ortodoxos veem aqui a intercessão de Maria; evangélicos destacam que ela aponta para Jesus. Que necessidade de outra pessoa você poderia levar a Jesus hoje?"
+  },
+  {
+   "titulo": "Quem é minha mãe?",
+   "passagem": [
+    "MAT",
+    12,
+    46,
+    50
+   ],
+   "apoio": [
+    [
+     "LUK",
+     11,
+     27,
+     28
+    ],
+    [
+     "MRK",
+     6,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "MAT",
+    12,
+    50
+   ],
+   "foco": "A mãe e os irmãos de Jesus querem falar com ele, e ele diz que quem faz a vontade do Pai é seu irmão, irmã e mãe. A lição apresenta sem tomar partido as leituras sobre os irmãos de Jesus: primos ou parentes próximos, filhos de José de um casamento anterior, ou filhos de Maria e José, conforme a tradição. O que significa pertencer à família de Jesus?"
+  },
+  {
+   "titulo": "Junto à cruz",
+   "passagem": [
+    "JHN",
+    19,
+    23,
+    30
+   ],
+   "apoio": [
+    [
+     "ACT",
+     1,
+     12,
+     14
+    ]
+   ],
+   "chave": [
+    "JHN",
+    19,
+    27
+   ],
+   "foco": "Maria está ao pé da cruz, e Jesus a confia ao discípulo amado e o discípulo a ela; depois, em Atos, ela ora com os discípulos antes de Pentecostes. A lição apresenta as leituras sem tomar partido: um cuidado de filho com a mãe e, para muitos católicos e ortodoxos, um sinal de Maria como mãe dos discípulos. Quem Jesus confiou ao seu cuidado?"
+  }
+ ]
+}

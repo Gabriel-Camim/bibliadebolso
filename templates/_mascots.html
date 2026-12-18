@@ -1,0 +1,130 @@
+{% from 'icons.html' import icon %}
+{# Mascotes desenhados à mão em SVG. Mesma grade (96×96), retrato de busto, formas cheias sem contorno,
+   três tons (b = base, l = claro, s = sombra), k = olhos e traços, a = detalhe (bico, ramo, chifre).
+   As cores vêm das variáveis --m-* definidas por mascote em journey.css, então dia, sépia e noite funcionam sozinhos.
+   Uso: mascot('cordeiro', 64)  ou  mascot('leao', 96, lit=True, label='Leão'). #}
+{% macro mascot(slug, size=64, lit=False, label=None, locked=False) -%}
+<svg class="mascot m-{{ slug }}{{ ' is-lit' if lit }}{{ ' is-locked' if locked }}" viewBox="0 0 96 96" width="{{ size }}" height="{{ size }}" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %} focusable="false">
+  <ellipse class="glow" cx="48" cy="52" rx="42" ry="40"/>
+  <ellipse class="s" cx="48" cy="90" rx="26" ry="3.5" opacity=".35"/>
+{%- if slug == 'cordeiro' %}
+  <g class="l"><circle cx="30" cy="40" r="11"/><circle cx="48" cy="30" r="13"/><circle cx="66" cy="40" r="11"/><circle cx="28" cy="60" r="12"/><circle cx="68" cy="60" r="12"/><circle cx="38" cy="76" r="12"/><circle cx="58" cy="76" r="12"/></g>
+  <ellipse class="s" cx="26" cy="50" rx="9" ry="5" transform="rotate(-25 26 50)"/><ellipse class="s" cx="70" cy="50" rx="9" ry="5" transform="rotate(25 70 50)"/>
+  <ellipse class="b" cx="48" cy="57" rx="17" ry="20"/>
+  <ellipse class="l" cx="48" cy="70" rx="10" ry="7" opacity=".7"/>
+  <circle class="k" cx="41" cy="54" r="3.4"/><circle class="k" cx="55" cy="54" r="3.4"/>
+  <circle class="w" cx="42.2" cy="52.8" r="1.1"/><circle class="w" cx="56.2" cy="52.8" r="1.1"/>
+  <path class="k" d="M45 68q3 2.6 6 0" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+{%- elif slug == 'pardal' %}
+  <ellipse class="b" cx="48" cy="58" rx="27" ry="29"/>
+  <ellipse class="l" cx="48" cy="68" rx="17" ry="17"/>
+  <path class="s" d="M22 56q-6 18 10 26q-2-14 4-24z"/><path class="s" d="M74 56q6 18-10 26q2-14-4-24z"/>
+  <path class="s" d="M30 34q18-12 36 0q-18-6-36 0z"/>
+  <circle class="k" cx="39" cy="48" r="3.6"/><circle class="k" cx="57" cy="48" r="3.6"/>
+  <circle class="w" cx="40.3" cy="46.7" r="1.2"/><circle class="w" cx="58.3" cy="46.7" r="1.2"/>
+  <path class="a" d="M43 55h10l-5 7z"/>
+{%- elif slug == 'jumentinho' %}
+  <ellipse class="b" cx="33" cy="22" rx="6" ry="17" transform="rotate(-14 33 22)"/><ellipse class="b" cx="63" cy="22" rx="6" ry="17" transform="rotate(14 63 22)"/>
+  <ellipse class="s" cx="33" cy="23" rx="2.6" ry="11" transform="rotate(-14 33 23)"/><ellipse class="s" cx="63" cy="23" rx="2.6" ry="11" transform="rotate(14 63 23)"/>
+  <ellipse class="b" cx="48" cy="52" rx="22" ry="24"/>
+  <path class="s" d="M42 30q6-6 12 0q-2 6-6 6q-4 0-6-6z"/>
+  <ellipse class="l" cx="48" cy="70" rx="16" ry="12"/>
+  <circle class="k" cx="42" cy="68" r="1.8"/><circle class="k" cx="54" cy="68" r="1.8"/>
+  <circle class="k" cx="39" cy="48" r="3.4"/><circle class="k" cx="57" cy="48" r="3.4"/>
+  <circle class="w" cx="40.2" cy="46.8" r="1.1"/><circle class="w" cx="58.2" cy="46.8" r="1.1"/>
+  <path class="k" d="M43 76q5 3 10 0" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+{%- elif slug == 'formiga' %}
+  <path class="k" d="M40 30q-6-14-14-16M56 30q6-14 14-16" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <circle class="a" cx="26" cy="14" r="3"/><circle class="a" cx="70" cy="14" r="3"/>
+  <path class="s" d="M26 66l-10 10M70 66l10 10M28 76l-8 12M68 76l8 12" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+  <ellipse class="b" cx="48" cy="74" rx="18" ry="13"/>
+  <ellipse class="b" cx="48" cy="42" rx="20" ry="18"/>
+  <ellipse class="l" cx="42" cy="36" rx="7" ry="4" opacity=".55"/>
+  <circle class="w" cx="40" cy="44" r="5"/><circle class="w" cx="56" cy="44" r="5"/>
+  <circle class="k" cx="40.6" cy="44.6" r="3"/><circle class="k" cx="56.6" cy="44.6" r="3"/>
+  <path class="k" d="M44 53q4 2.6 8 0" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+{%- elif slug == 'pomba' %}
+  <ellipse class="b" cx="48" cy="60" rx="26" ry="27"/>
+  <path class="s" d="M24 58q-4 20 16 26q-10-10-6-26z"/>
+  <path class="l" d="M60 54q18 2 16 22q-10-2-16-10z"/>
+  <circle class="b" cx="48" cy="34" r="16"/>
+  <circle class="k" cx="42" cy="32" r="3.2"/><circle class="k" cx="56" cy="32" r="3.2"/>
+  <circle class="w" cx="43.1" cy="30.9" r="1"/><circle class="w" cx="57.1" cy="30.9" r="1"/>
+  <path class="a" d="M44 39h8l-4 6z"/>
+  <path class="br" d="M52 43q12 2 20-6" fill="none" stroke-width="2" stroke-linecap="round"/>
+  <ellipse class="br" cx="62" cy="38" rx="4" ry="2" transform="rotate(-30 62 38)"/><ellipse class="br" cx="70" cy="35" rx="4" ry="2" transform="rotate(-50 70 35)"/><ellipse class="br" cx="66" cy="44" rx="4" ry="2" transform="rotate(10 66 44)"/>
+{%- elif slug == 'corca' %}
+  <ellipse class="b" cx="26" cy="34" rx="12" ry="6" transform="rotate(-30 26 34)"/><ellipse class="b" cx="70" cy="34" rx="12" ry="6" transform="rotate(30 70 34)"/>
+  <ellipse class="l" cx="27" cy="34" rx="7" ry="3" transform="rotate(-30 27 34)"/><ellipse class="l" cx="69" cy="34" rx="7" ry="3" transform="rotate(30 69 34)"/>
+  <path class="b" d="M38 70h20l4 22H34z"/>
+  <ellipse class="b" cx="48" cy="50" rx="19" ry="23"/>
+  <ellipse class="l" cx="48" cy="66" rx="11" ry="9"/>
+  <circle class="l" cx="40" cy="38" r="2"/><circle class="l" cx="56" cy="38" r="2"/><circle class="l" cx="48" cy="33" r="1.8"/>
+  <ellipse class="k" cx="48" cy="64" rx="4" ry="3"/>
+  <circle class="k" cx="40" cy="50" r="3.6"/><circle class="k" cx="56" cy="50" r="3.6"/>
+  <circle class="w" cx="41.3" cy="48.7" r="1.2"/><circle class="w" cx="57.3" cy="48.7" r="1.2"/>
+{%- elif slug == 'camelo' %}
+  <path class="b" d="M14 78q2-30 18-30q8-14 18 0q6-10 14 0q16 0 18 30z"/>
+  <path class="s" d="M14 78h68v6H14z" opacity=".5"/>
+  <path class="b" d="M66 56q4-18 6-26h10v28z"/>
+  <ellipse class="b" cx="80" cy="30" rx="10" ry="8"/>
+  <ellipse class="l" cx="85" cy="33" rx="5" ry="4"/>
+  <ellipse class="b" cx="76" cy="22" rx="2.5" ry="4"/>
+  <circle class="k" cx="79" cy="28" r="2.4"/><circle class="w" cx="79.8" cy="27.2" r=".8"/>
+  <path class="l" d="M32 48q8-10 16 0z" opacity=".6"/>
+  <rect class="s" x="22" y="78" width="6" height="10" rx="2"/><rect class="s" x="66" y="78" width="6" height="10" rx="2"/>
+{%- elif slug == 'boi' %}
+  <path class="a" d="M26 34q-14-4-16-16q8 10 20 8zM70 34q14-4 16-16q-8 10-20 8z"/>
+  <ellipse class="s" cx="24" cy="44" rx="9" ry="5" transform="rotate(-15 24 44)"/><ellipse class="s" cx="72" cy="44" rx="9" ry="5" transform="rotate(15 72 44)"/>
+  <path class="b" d="M28 36q20-12 40 0l-2 30H30z"/>
+  <ellipse class="l" cx="48" cy="70" rx="19" ry="14"/>
+  <ellipse class="k" cx="41" cy="70" rx="2.4" ry="3"/><ellipse class="k" cx="55" cy="70" rx="2.4" ry="3"/>
+  <path class="l" d="M44 34q4 6 8 0z" opacity=".7"/>
+  <circle class="k" cx="39" cy="50" r="3.4"/><circle class="k" cx="57" cy="50" r="3.4"/>
+  <circle class="w" cx="40.2" cy="48.8" r="1.1"/><circle class="w" cx="58.2" cy="48.8" r="1.1"/>
+{%- elif slug == 'aguia' %}
+  <path class="s" d="M48 54q-30-14-42 4q14-4 20 6q-12 2-14 12q16-8 36-6z"/><path class="s" d="M48 54q30-14 42 4q-14-4-20 6q12 2 14 12q-16-8-36-6z"/>
+  <ellipse class="b" cx="48" cy="66" rx="18" ry="22"/>
+  <circle class="l" cx="48" cy="36" r="16"/>
+  <path class="a" d="M44 40h10q0 8-6 10q2-4-4-4z"/>
+  <path class="k" d="M36 31l9 2M60 31l-9 2" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+  <circle class="k" cx="41" cy="36" r="3"/><circle class="k" cx="55" cy="36" r="3"/>
+  <circle class="w" cx="42" cy="35" r="1"/><circle class="w" cx="56" cy="35" r="1"/>
+{%- elif slug == 'leao' %}
+  <g class="s">{% for i in range(12) %}<circle cx="{{ 48 + 28 * cos(i * 0.5236) }}" cy="{{ 50 + 28 * sin(i * 0.5236) }}" r="11"/>{% endfor %}</g>
+  <circle class="b" cx="48" cy="50" r="24"/>
+  <circle class="b" cx="30" cy="30" r="6"/><circle class="b" cx="66" cy="30" r="6"/>
+  <ellipse class="l" cx="48" cy="62" rx="12" ry="9"/>
+  <path class="k" d="M44 56h8l-4 4z"/>
+  <path class="k" d="M48 60v4M48 64q-4 3-7 1M48 64q4 3 7 1" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+  <circle class="k" cx="40" cy="46" r="3.4"/><circle class="k" cx="56" cy="46" r="3.4"/>
+  <circle class="w" cx="41.2" cy="44.8" r="1.1"/><circle class="w" cx="57.2" cy="44.8" r="1.1"/>
+{%- endif %}
+</svg>
+{%- endmacro %}
+
+{# Medalha de conquista: forma = categoria, aro = raridade, ícone = categoria. #}
+{% macro medal(m, size=56, have=True) -%}
+<span class="medal shape-{{ m.shape }} tier-{{ m.tier }}{{ ' is-locked' if not have }}" style="--size:{{ size }}px" aria-hidden="true">
+  <svg class="medal-shape" viewBox="0 0 64 64" width="{{ size }}" height="{{ size }}">
+    {% if m.shape == 'circle' %}<circle class="rim" cx="32" cy="32" r="30"/><circle class="face" cx="32" cy="32" r="25"/>
+    {% elif m.shape == 'square' %}<rect class="rim" x="3" y="3" width="58" height="58" rx="16"/><rect class="face" x="8" y="8" width="48" height="48" rx="12"/>
+    {% elif m.shape == 'shield' %}<path class="rim" d="M32 2l27 9v18c0 17-12 28-27 33C17 57 5 46 5 29V11z"/><path class="face" d="M32 8l21 7v14c0 13-9 22-21 26C20 51 11 42 11 29V15z"/>
+    {% elif m.shape == 'hex' %}<path class="rim" d="M32 2l26 15v30L32 62 6 47V17z"/><path class="face" d="M32 8l21 12v24L32 56 11 44V20z"/>
+    {% elif m.shape == 'diamond' %}<rect class="rim" x="11" y="11" width="42" height="42" rx="9" transform="rotate(45 32 32)"/><rect class="face" x="15" y="15" width="34" height="34" rx="7" transform="rotate(45 32 32)"/>
+    {% else %}<path class="rim" d="M32 2c14 14 28 26 28 38a28 22 0 0 1-56 0C4 28 18 16 32 2z"/><path class="face" d="M32 9c11 11 23 21 23 31a23 18 0 0 1-46 0C9 30 21 20 32 9z"/>{% endif %}
+    {% if m.tier in ('epica', 'lendaria') %}<g class="notch">{% for i in range(8) %}<circle cx="{{ 32 + 29 * cos(i * 0.7854) }}" cy="{{ 32 + 29 * sin(i * 0.7854) }}" r="1.6"/>{% endfor %}</g>{% endif %}
+  </svg>
+  <span class="medal-icon">{{ icon(m.icon, (size * 0.42)|int) }}</span>
+</span>
+{%- endmacro %}
+
+{# Chama do foguinho por estágio. #}
+{% macro flame(stage, size=22) -%}
+<svg class="flame flame-{{ stage }}" viewBox="0 0 24 24" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false">
+  {% if stage == 'apagada' %}<path class="ember" d="M5 20h14M8 17.5c1-2 3-2 4-4 1 2 3 2 4 4" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+  {% else %}<path class="outer" d="M12 2c1 4 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.6-4.8 3-6 0 2 1 3 2 3-.6-3 .4-6.5 1-9z"/>
+  {% if stage not in ('faisca',) %}<path class="inner" d="M12 11c.6 2 3 3 3 5.4a3 3 0 0 1-6 0c0-1.6 1-2.6 1.8-3.2.1 1 .6 1.5 1.2 1.6-.3-1.4 0-2.7 0-3.8z"/>{% endif %}
+  {% if stage in ('lampada', 'sarca') %}<circle class="ring" cx="12" cy="13" r="10.5" fill="none" stroke-width="1.3"/>{% endif %}{% endif %}
+</svg>
+{%- endmacro %}

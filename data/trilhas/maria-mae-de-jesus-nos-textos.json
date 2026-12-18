@@ -1,0 +1,526 @@
+{
+ "slug": "maria-mae-de-jesus-nos-textos",
+ "title": "Maria: guardava tudo no coração",
+ "family": "historias",
+ "description": "Seis passagens em que Maria aparece nos evangelhos, lidas com atenção ao que os textos dizem e às leituras de católicos, ortodoxos e evangélicos.",
+ "need": "Você quer conhecer Maria pelo que os evangelhos contam, com respeito às diferentes tradições.",
+ "introducao": "Maria aparece poucas vezes nos evangelhos, mas em momentos decisivos: o anúncio do anjo, o cântico na casa de Isabel, a busca do filho no templo, o casamento em Caná, uma cena com os irmãos de Jesus e o pé da cruz. Os cristãos leem essas passagens de modos diferentes. Católicos e ortodoxos veem nelas a base de uma devoção mariana rica; evangélicos costumam destacar Maria como modelo de fé e de escuta. Esta trilha fica perto do que os textos dizem, apresenta as leituras das tradições onde elas divergem, sem tomar partido, e pergunta o que a fé de Maria ensina a quem quer seguir Jesus.",
+ "levar": [
+  "Conhecer as passagens em que Maria aparece e o que cada uma de fato diz.",
+  "Entender, com respeito, como católicos, ortodoxos e evangélicos leem essas passagens.",
+  "Aprender com Maria a escutar, guardar no coração e apontar para Jesus."
+ ],
+ "category": "jesus",
+ "icon": "heart",
+ "colors": [
+  "#24395e",
+  "#3d5784",
+  "#ecdfc0"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você acompanhou Maria de Nazaré até a cruz. Os cristãos a honram de formas diferentes, mas todos podem aprender com o seu sim, com o seu cântico e com a sua palavra em Caná: façam o que ele disser.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Eis aqui a serva do Senhor",
+   "passagem": [
+    "LUK",
+    1,
+    26,
+    38
+   ],
+   "chave": [
+    "LUK",
+    1,
+    38
+   ],
+   "apoio": [
+    [
+     "MAT",
+     1,
+     18,
+     25
+    ]
+   ],
+   "abertura": "Uma jovem de uma cidade pequena recebe uma notícia grande demais para caber em seu plano de vida. Ela pergunta, pensa, e então responde. Leia a cena prestando atenção no que Maria não entende e no que ela faz mesmo assim.",
+   "contexto": "Lucas situa o encontro em Nazaré, na Galileia, e apresenta Maria como uma virgem prometida em casamento a José, da casa de Davi (v. 26-27). O noivado já era um compromisso firme, mas a vida em comum ainda não havia começado. O anjo Gabriel já aparecera antes, no anúncio do nascimento de João a Zacarias (Lc 1:19). Agora ele vai a uma jovem sem posição de destaque. Mateus conta a mesma origem do outro lado: José descobre a gravidez e tem de decidir o que fazer (Mt 1:18-25). Os dois relatos se completam, um pelos olhos de Maria, outro pelos de José.",
+   "ensinamento": [
+    "A saudação do anjo é: “Alegre-se, você que é altamente favorecida!” (v. 28). A palavra grega por trás de ‘altamente favorecida’ é traduzida de modos diferentes: ‘cheia de graça’, ‘muito favorecida’, ‘agraciada’. Cristãos de diferentes tradições entendem isso de maneiras próprias. Católicos e ortodoxos costumam ver nela um título que honra Maria de forma singular. Muitos evangélicos leem como o favor gratuito de Deus a uma serva humilde, sem um título especial. Todos podem concordar com o que o texto diz: o favor vem de Deus, e Maria é a destinatária. O próprio anjo explica: “você achou graça diante de Deus” (v. 30).",
+    "Maria fica “muito perturbada” e pensa no que a saudação significa (v. 29). Depois pergunta: “Como será isso, visto que sou virgem?” (v. 34). O texto não a repreende por perguntar. O anjo responde: “O Espírito Santo virá sobre você, e o poder do Altíssimo a cobrirá com a sua sombra” (v. 35). Dá também um sinal: Isabel, a que era chamada estéril, está no sexto mês (v. 36). Em Mateus, José também pensa no que fazer, recebe a palavra de um anjo e ouve: “não tenha medo” (Mt 1:20). Deus não pede fé às cegas: ele fala com quem pergunta.",
+    "A resposta de Maria é curta: “Eis aqui a serva do Senhor; que se cumpra em mim segundo a sua palavra” (v. 38). Ela não diz que entendeu tudo. Diz que confia em quem fala. Ouvira que “nada do que Deus diz é impossível” (v. 37), e responde com disponibilidade. Seu sim parece ser menos uma resignação vazia e mais uma entrega consciente, e essa é uma leitura possível do texto. José faz algo parecido: acorda e faz como o anjo mandou (Mt 1:24). Nos dois casos, a obediência vem antes de a história inteira se tornar clara."
+   ],
+   "palavra_chave": {
+    "termo": "Altamente favorecida (grego kecharitoméne)",
+    "texto": "É a palavra da saudação no v. 28. A explicação usual é que ela se liga ao termo grego para ‘graça’ e indica alguém que recebeu um favor. Por isso as traduções variam: ‘cheia de graça’, ‘agraciada’, ‘muito favorecida’. Cristãos de diferentes tradições valorizam essas escolhas de modos próprios, e o v. 30 ajuda a todas: Maria ‘achou graça diante de Deus’."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      18,
+      14,
+      14
+     ],
+     "texto": "Deus pergunta a Abraão se algo é difícil demais para o Senhor, quando Sara está velha demais para ter filhos. Ecoa o “nada do que Deus diz é impossível” dito a Maria."
+    },
+    {
+     "ref": [
+      "ISA",
+      7,
+      14,
+      14
+     ],
+     "texto": "Mateus cita esta profecia sobre a virgem que dará à luz um filho chamado Emanuel (Mt 1:23). Ela liga o nascimento de Jesus à esperança de Israel."
+    },
+    {
+     "ref": [
+      "2SA",
+      7,
+      12,
+      13
+     ],
+     "texto": "Deus promete a Davi um descendente cujo trono será estabelecido para sempre. É o fundo do anúncio de que Jesus receberá o trono de Davi (Lc 1:32-33)."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      13,
+      13
+     ],
+     "texto": "Zacarias também ouve “Não tenha medo” e recebe a promessa de um filho, João. Maria e Zacarias são visitados pelo mesmo anjo (Lc 1:19), e o anúncio a ela se liga ao anúncio feito a ele."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Nazaré era uma aldeia pequena da Galileia, e o Antigo Testamento não a menciona. Talvez não por acaso, o anúncio mais importante da história chega a um lugar sem fama. No evangelho de João, alguém chega a perguntar se de Nazaré pode vir alguma coisa boa (Jo 1:46)."
+   },
+   "pergunta": "Como você responde quando Deus lhe pede algo que não entende por inteiro?",
+   "pergunta_grupo": "Maria pergunta e depois confia. José pensa e depois age. O que cada atitude nos ensina sobre lidar com dúvidas diante de um chamado?",
+   "pratica": "Escreva em um papel algo que Deus parece pedir e que você ainda não entende. Leia o v. 38 em voz alta e apresente isso a Deus em uma frase simples.",
+   "oracao": "Senhor, tantas vezes não entendo o que pedes. Dá-me coragem para perguntar com sinceridade e confiança para dizer sim. Que a tua palavra se cumpra em mim, no teu tempo e do teu jeito. Amém.",
+   "frase": "Eis aqui a serva do Senhor; que se cumpra em mim segundo a sua palavra. (Lc 1:38)"
+  },
+  {
+   "titulo": "Bem-aventurada a que creu",
+   "passagem": [
+    "LUK",
+    1,
+    39,
+    56
+   ],
+   "apoio": [
+    [
+     "1SA",
+     2,
+     1,
+     8
+    ]
+   ],
+   "abertura": "Maria acabou de receber uma notícia que muda tudo. O que ela faz? Levanta-se e vai depressa visitar uma parente. Nessa casa, duas mulheres se encontram, uma música nasce, e fica claro que a fé de Maria também fala de justiça.",
+   "contexto": "Maria é jovem e acaba de ouvir o anúncio de que seria mãe do Senhor. Ela vai para uma cidade de Judá, na região montanhosa, à casa de Zacarias e Isabel (v. 39-40). Isabel, mais velha, também espera um filho, o futuro João Batista. O encontro tem duas partes. Primeiro, Isabel fala, cheia do Espírito Santo (v. 41-45). Depois, Maria responde com um cântico (v. 46-55). Ele é muitas vezes chamado de Magnificat, nome tirado da primeira palavra da versão em latim. Seu tom lembra a oração de Ana, em 1 Samuel 2, uma mulher que também foi vista por Deus em sua dor.",
+   "ensinamento": [
+    "Isabel diz: \"Bem-aventurada é aquela que creu, pois haverá o cumprimento das coisas que lhe foram ditas da parte do Senhor!\" (v. 45). Ela não elogia a posição de Maria, e sim a sua confiança. Maria não tinha todas as respostas. Ela acreditou na palavra recebida e saiu apressada para o encontro. Fé, aqui, é um passo dado antes de ver o resultado.",
+    "No cântico, Maria diz: \"todas as gerações me chamarão bem-aventurada\" (v. 48). Cristãos de diferentes tradições entendem isso de modos distintos. Católicos e ortodoxos costumam ver nessas palavras a base para honrar Maria de forma especial, em oração e em festas. Muitas igrejas evangélicas a respeitam como exemplo de fé e serva fiel, mas evitam dirigir a ela devoção. Todas podem concordar com o ponto central do texto: Maria aponta para Deus. Ela começa dizendo \"A minha alma engrandece ao Senhor\" (v. 46) e atribui a ele as grandes coisas (v. 49).",
+    "A segunda metade do cântico é bem concreta. Deus \"derrubou os príncipes de seus tronos, e exaltou os humildes\" e \"encheu de bens os famintos\" (v. 52-53). É a mesma melodia de Ana, que cantou que Deus \"levanta o pobre do pó\" (1Sm 2:8). A esperança de Maria não é fuga do mundo. É a confiança de que Deus olha para quem ninguém olha. O próprio Deus \"olhou para a condição humilde de sua serva\" (v. 48). Quem se sente pequeno pode ler esse cântico como um convite e não como uma ameaça."
+   ],
+   "palavra_chave": {
+    "termo": "Bem-aventurada (grego makaría)",
+    "texto": "A palavra traduzida por \"bem-aventurada\" (v. 45 e 48) fala de quem é feliz e abençoado por estar em sintonia com Deus. Não é alegria passageira nem sorte. É a mesma família de palavras que abre as bem-aventuranças de Jesus, no Sermão do Monte (Mt 5:3-11)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1SA",
+      2,
+      8,
+      8
+     ],
+     "texto": "\"Ele levanta o pobre do pó e ergue o necessitado do monte de cinzas.\" Ana canta o Deus que ergue os pequenos, e Maria retoma essa mesma imagem no seu cântico."
+    },
+    {
+     "ref": [
+      "1SA",
+      2,
+      4,
+      4
+     ],
+     "texto": "\"Os arcos dos poderosos são quebrados, mas os que tropeçavam são revestidos de força.\" Ana descreve a inversão que Maria canta ao dizer que os príncipes caem e os humildes são exaltados."
+    },
+    {
+     "ref": [
+      "1SA",
+      2,
+      5,
+      5
+     ],
+     "texto": "Ana diz que os que tinham fome já não têm. Maria canta que Deus \"encheu de bens os famintos\". Nos dois cânticos, Deus age a favor de quem passa necessidade."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      3,
+      3
+     ],
+     "texto": "\"Bem-aventurados os pobres em espírito.\" Jesus, filho de Maria, ensina depois que o Reino pertence aos humildes, em harmonia com o cântico da mãe."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O cântico de Maria é chamado de Magnificat, do latim ‘engrandece’, primeira palavra da versão latina do v. 46. Muitos estudiosos notam que ele reúne ecos de salmos e do cântico de Ana, o que mostra uma Maria que conhecia bem as Escrituras de Israel."
+   },
+   "pergunta": "Que lugar os pequenos têm na sua oração: os pobres, os esquecidos, os que ninguém procura?",
+   "pergunta_grupo": "Como podemos honrar Maria sem tirar o foco daquilo que ela mesma aponta, o Deus que olha para os humildes?",
+   "pratica": "Leia o cântico de Maria (v. 46-55) em voz alta. Depois escolha uma pessoa que costuma passar despercebida e faça algo por ela hoje: uma mensagem, uma visita, uma ajuda.",
+   "oracao": "Senhor, tu olhas para os pequenos e não te esqueces de ninguém. Ensina-me a confiar como Maria confiou, mesmo sem ver tudo. Faz de mim alguém que enxerga quem é invisível. Que a minha oração inclua os que têm fome e os que foram deixados de lado. Amém.",
+   "frase": "A minha alma engrandece ao Senhor. (Lc 1:46)",
+   "chave": [
+    "LUK",
+    1,
+    45
+   ]
+  },
+  {
+   "titulo": "Guardava tudo no coração",
+   "passagem": [
+    "LUK",
+    2,
+    41,
+    52
+   ],
+   "chave": [
+    "LUK",
+    2,
+    51
+   ],
+   "apoio": [
+    [
+     "LUK",
+     2,
+     34,
+     35
+    ]
+   ],
+   "abertura": "Todo pai e toda mãe conhecem o susto de perder um filho de vista. Aqui o susto dura três dias, e a resposta que Maria recebe não explica quase nada. Esta lição fala de uma fé que continua de pé mesmo quando ainda há perguntas sem resposta.",
+   "contexto": "Todos os anos a família ia a Jerusalém para a festa da Páscoa (v. 41). Ao que parece, viajavam em caravana com parentes e conhecidos, e por isso José e Maria caminharam um dia inteiro supondo que Jesus estivesse no grupo (v. 43-44). Jesus tinha doze anos. Voltando a Jerusalém, eles o encontram no templo, entre os mestres, ouvindo e fazendo perguntas. Antes, quando Jesus ainda era um bebê, Simeão tinha dito a Maria que uma espada traspassaria a sua alma (Lc 2:35). Alguns leitores se perguntam se a cena do templo já toca nessa dor, mas o texto não faz essa ligação.",
+   "ensinamento": [
+    "Lucas não escreve uma cena idealizada. Maria diz: \"Filho, por que nos trataste desta maneira?\" (v. 48). Há susto, cansaço e uma pontada de queixa. O texto não esconde esse lado humano. A fé de Maria não é ausência de emoção: ela procura, se angustia e fala o que sente. Muitos leitores acham nisso um alívio, porque mostra que dá para ser fiel e ainda assim ficar aflito.",
+    "A resposta de Jesus é uma pergunta: \"Por que vocês estavam me procurando? Não sabiam que eu devo estar na casa de meu Pai?\" (v. 49). Depois vem uma frase honesta: \"Eles não compreenderam o que ele lhes disse\" (v. 50). Maria e José não entendem, e o texto não finge o contrário. Simeão já tinha falado de uma espada que traspassaria a alma dela (Lc 2:35). Cristãos de diferentes tradições leem essa imagem de modos próprios, e há leituras diferentes sobre o que ela significa. Em todo caso, o texto de Lucas sugere que amar Jesus pode incluir não ter controle sobre o caminho dele.",
+    "O que ela faz com o que não entende? Jesus desceu com eles, foi para Nazaré e era obediente, e \"sua mãe guardava todas essas coisas em seu coração\" (v. 51). Guardar não é resolver nem calar. É manter perto, com cuidado, até que a luz chegue. Enquanto isso, a vida segue: Jesus \"crescia em sabedoria, em estatura e em favor diante de Deus e dos homens\" (v. 52). Há fé que cabe nessa espera, em que se vive o cotidiano com perguntas ainda abertas."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      2,
+      19,
+      19
+     ],
+     "texto": "Depois da visita dos pastores, Lucas já havia dito que Maria guardava essas palavras, meditando nelas em seu coração. O gesto se repete: diante do que não explica, ela retém e reflete."
+    },
+    {
+     "ref": [
+      "1SA",
+      2,
+      26,
+      26
+     ],
+     "texto": "O texto diz que o menino Samuel crescia e conquistava cada vez mais o favor do SENHOR e das pessoas. Uma leitura possível é que Lucas descreve o crescimento de Jesus com um eco dessa frase, ligando-o à história de Israel."
+    },
+    {
+     "ref": [
+      "PRO",
+      3,
+      5,
+      6
+     ],
+     "texto": "O sábio é convidado a confiar no SENHOR de todo o coração e a não se apoiar no próprio entendimento. Maria vive algo próximo disso: segue adiante mesmo sem compreender."
+    },
+    {
+     "ref": [
+      "JHN",
+      2,
+      5,
+      5
+     ],
+     "texto": "Em Caná, Maria diz aos servos: \"Tudo o que ele lhes disser, façam.\" Mostra uma mãe que aprendeu a apontar para o filho em vez de controlar o que ele faz."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      25,
+      25
+     ],
+     "texto": "Junto à cruz de Jesus estava em pé a sua mãe. Muitos leitores veem aqui a espada anunciada por Simeão, e Maria continua presente."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Este é o único episódio da infância de Jesus, depois do nascimento, narrado nos evangelhos canônicos. Nele aparece a referência de Jesus a Deus como ‘meu Pai’ (v. 49)."
+   },
+   "pergunta": "O que você guarda no coração sem entender ainda? Como seria carregar isso com paciência, sem fingir que já entendeu?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem vive com perguntas sem resposta, em vez de exigir explicações rápidas?",
+   "pratica": "Escolha uma pergunta que você ainda não sabe responder. Escreva-a em um papel e leve-o com você hoje. Diga a Deus: ‘Eu guardo isto contigo’. Não precisa resolver nada.",
+   "oracao": "Senhor, tu conheces as perguntas que levo comigo e as que ainda tenho medo de fazer. Dá-me a paz de Maria, que guardava no coração o que não entendia. Ensina-me a esperar, a continuar no cotidiano e a confiar que a luz virá. Amém.",
+   "frase": "Sua mãe guardava todas essas coisas em seu coração. (Lc 2:51)"
+  },
+  {
+   "titulo": "Façam o que ele disser",
+   "passagem": [
+    "JHN",
+    2,
+    1,
+    12
+   ],
+   "chave": [
+    "JHN",
+    2,
+    5
+   ],
+   "apoio": [],
+   "abertura": "Uma festa de casamento, um problema discreto e uma frase dita em voz baixa. Em Caná, o vinho acaba, e alguém percebe. Esta lição mostra o que Maria faz com essa percepção e a quem ela aponta.",
+   "contexto": "O evangelho de João conta o episódio logo no começo do ministério de Jesus. Casamentos no mundo judaico duravam vários dias, e oferecer vinho aos convidados era questão de hospitalidade e de honra para a família. Faltar vinho seria uma vergonha para o noivo. As seis talhas de pedra serviam para os ritos de purificação (v. 6). Duas ou três metretas cada uma é uma quantidade grande, e muitos estudiosos calculam algo entre 400 e 700 litros no total, embora a conta dependa da medida adotada. João chama o que acontece de ‘sinal’, uma ação que aponta para algo maior (v. 11).",
+   "ensinamento": [
+    "Maria não dá ordens nem propõe uma solução. Ela apenas apresenta a necessidade: \"Eles não têm vinho.\" (v. 3). A resposta de Jesus soa estranha aos nossos ouvidos: \"Minha hora ainda não chegou.\" (v. 4). Em João, a ‘hora’ de Jesus costuma apontar para a sua cruz e glória. Mesmo assim, Maria não discute. Ela se volta para os servos e diz: \"Tudo o que ele lhes disser, façam.\" (v. 5).",
+    "Aqui as tradições cristãs costumam enfatizar aspectos diferentes. Cristãos católicos e ortodoxos costumam ver nessa cena a intercessão de Maria: ela percebe a falta, leva o pedido a seu Filho e continua a fazer isso pela Igreja. Muitos cristãos evangélicos destacam que essa é a última fala de Maria registrada no evangelho, um convite a obedecer a Jesus, e que a atenção deve ficar toda nele. Ela ainda aparece depois, junto à cruz (Jo 19:25-27), mas sem outras palavras registradas. As duas leituras concordam num ponto: Maria aponta para Jesus.",
+    "Os servos, por sua vez, obedecem a ordens que parecem sem sentido: encher de água talhas de purificação. Eles as enchem \"até a borda\" (v. 7). Só eles sabem de onde veio o vinho (v. 9). O sinal acontece sem alarde, no meio de uma festa, e serve a pessoas comuns. O texto conclui: \"Jesus fez este primeiro de seus sinais em Caná da Galileia e revelou a sua glória; e os seus discípulos creram nele\" (v. 11). A necessidade foi levada, a palavra foi obedecida, e a alegria foi preservada."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeîon)",
+    "texto": "João usa esta palavra para os milagres de Jesus (v. 11). Para ele, o fato em si importa, mas o que importa mais é aquilo para onde ele aponta: a identidade e a glória de Jesus. Por isso o evangelista conclui que os discípulos \"creram nele\"."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      104,
+      14,
+      15
+     ],
+     "texto": "O salmo louva a Deus que faz crescer a planta e dá \"o vinho que alegra o coração do homem\". Em Caná, o vinho também aparece como dom que alegra, não como luxo dispensável."
+    },
+    {
+     "ref": [
+      "ISA",
+      25,
+      6,
+      6
+     ],
+     "texto": "Isaías anuncia um banquete de vinhos finos preparado por Deus para todos os povos. O vinho bom guardado até o fim em Caná lembra essa promessa de festa."
+    },
+    {
+     "ref": [
+      "GEN",
+      41,
+      55,
+      55
+     ],
+     "texto": "Quando o povo clama ao Faraó por pão, ele diz: \"Vão a José. O que ele lhes disser, façam.\" O eco com as palavras de Maria é claro, pois ambos mandam levar o pedido a quem pode atendê-lo."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      25,
+      27
+     ],
+     "texto": "Maria reaparece em João ao pé da cruz, a ‘hora’ que em Caná ainda não tinha chegado. Nos dois relatos Jesus a chama de ‘Mulher’ (Jo 2:4; 19:26), e a presença dela enquadra o ministério de Jesus no evangelho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Jesus chama a mãe de ‘Mulher’ (v. 4). Hoje o termo soa seco, mas no grego da época não era desrespeitoso. Estudiosos debatem por que João o usa aqui e na cruz, e há leituras diferentes: algumas veem apenas um tratamento cortês, outras um simbolismo ligado à ‘hora’ de Jesus."
+   },
+   "pergunta": "Que necessidade de outra pessoa você poderia levar a Jesus hoje, sem ditar como ele deve responder?",
+   "pergunta_grupo": "Maria leva o problema e depois aponta para Jesus. O que isso nos ensina sobre como orar uns pelos outros?",
+   "pratica": "Escolha uma pessoa com uma necessidade real. Diga a Jesus, em uma frase simples: ‘Eles não têm vinho’, e conte o que falta. Depois fique em silêncio por um minuto.",
+   "oracao": "Senhor Jesus, tu vês o que falta em minha casa, em meus amigos e em mim. Eu te apresento essas necessidades sem pressa e sem ordens. Ensina-me a confiar e a fazer o que disseres. Amém.",
+   "frase": "Tudo o que ele lhes disser, façam. (Jo 2:5)"
+  },
+  {
+   "titulo": "Quem é minha mãe?",
+   "passagem": [
+    "MAT",
+    12,
+    46,
+    50
+   ],
+   "apoio": [
+    [
+     "LUK",
+     11,
+     27,
+     28
+    ],
+    [
+     "MRK",
+     6,
+     1,
+     3
+    ]
+   ],
+   "abertura": "A cena parece dura à primeira vista. A mãe e os irmãos esperam do lado de fora, e Jesus pergunta quem eles são. Leia com calma: ele não está fechando a porta para a família, mas abrindo a casa para mais gente.",
+   "contexto": "Mateus conta essa cena depois de uma série de discussões com alguns fariseus. Jesus ainda falava às multidões quando sua mãe e seus irmãos chegaram e ficaram do lado de fora, procurando falar com ele (v. 46). Alguém avisa, e Jesus responde com uma pergunta (v. 48). Os textos de apoio ajudam a ver o quadro. Em Marcos 6:3, os moradores de Nazaré citam Tiago, José, Judas e Simão, e também irmãs. Cristãos de diferentes tradições entendem de modos distintos quem eram esses ‘irmãos’: parentes próximos, como primos; filhos de José de um casamento anterior; ou filhos de Maria e José. A palavra grega usada pode indicar irmão de sangue ou parente próximo, e a Bíblia sozinha não encerra o debate.",
+   "ensinamento": [
+    "Jesus pergunta: \"Quem é minha mãe? E quem são meus irmãos?\" (v. 48). Não é desprezo. Ele usa a pergunta para ensinar algo maior do que o parentesco. Em seguida estende a mão para os discípulos e diz: \"Eis aqui minha mãe e meus irmãos!\" (v. 49). O gesto é caloroso: ele aponta para pessoas reais, sentadas ali, e as chama de família.",
+    "A medida da nova família aparece no v. 50: \"qualquer que fizer a vontade de meu Pai que está nos céus, esse é meu irmão, irmã e mãe.\" A porta não se abre por sobrenome, por origem ou por mérito herdado. Ela se abre por escuta e obediência ao Pai. Qualquer pessoa pode entrar, e isso inclui quem se sente de fora.",
+    "Lucas conta um momento parecido. Uma mulher da multidão exclama: \"Bem-aventurado o ventre que te gerou\" (Lc 11:27), e Jesus responde que são bem-aventurados \"os que ouvem a palavra de Deus e a guardam\" (Lc 11:28). Ele não nega a alegria de ser mãe dele. Ele mostra que a bênção maior está em ouvir e guardar a palavra. Muitos leitores veem aí o retrato de Maria, que o próprio Lucas mostra guardando as coisas no coração (Lc 2:19). Católicos, ortodoxos e evangélicos costumam ler esse ponto com ênfases diferentes, mas todos podem ouvir o convite: pertencer à família de Jesus é um caminho aberto a todos."
+   ],
+   "palavra_chave": {
+    "termo": "Irmão (grego adelphós)",
+    "texto": "A palavra grega adelphós designa, em primeiro lugar, o irmão de sangue. No Novo Testamento também aparece para companheiros na fé, como em \"esse é meu irmão, irmã e mãe\" (v. 50). Por isso as tradições discordam sobre os ‘irmãos’ de Jesus citados em Marcos 6:3: a palavra sozinha não decide se eram irmãos de sangue, meios-irmãos ou parentes próximos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      8,
+      21,
+      21
+     ],
+     "texto": "Lucas guarda a mesma cena com palavras próprias: mãe e irmãos de Jesus são os que ouvem a palavra de Deus e a praticam. A ligação mostra que o ensino era lembrado em mais de um Evangelho."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      26,
+      27
+     ],
+     "texto": "Da cruz, Jesus confia sua mãe ao discípulo amado, que a leva para a sua casa. A nova família de Jesus ganha rosto, com cuidado concreto entre pessoas."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      12,
+      12
+     ],
+     "texto": "João diz que aos que o receberam foi dado o direito de se tornarem filhos de Deus. Ser da família de Deus vem de receber Jesus."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      29,
+      29
+     ],
+     "texto": "Paulo fala de Jesus como primogênito entre muitos irmãos. A família que Jesus forma na cena de Mateus aparece aqui em escala ampla."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      22,
+      22
+     ],
+     "texto": "Tiago pede que sejamos praticantes da palavra e não apenas ouvintes. Isso ecoa o v. 50, em que fazer a vontade do Pai marca quem pertence à família."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Há três leituras antigas e ainda vivas sobre os ‘irmãos’ de Jesus. Uma os vê como primos ou parentes próximos, comum em tradições católica e ortodoxa. Outra os vê como filhos de José de um casamento anterior, presente em tradições orientais. A terceira os vê como filhos de Maria e José, comum entre muitos evangélicos. O texto bíblico sozinho não encerra a discussão."
+   },
+   "pergunta": "Em que áreas da vida você já ouve a palavra de Deus, mas ainda precisa guardá-la e praticá-la?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem se sente de fora, como Jesus faz ao chamar os discípulos de família?",
+   "pratica": "Escolha uma pessoa da sua comunidade que costuma ficar à margem. Hoje, mande uma mensagem ou convide-a para um café, tratando-a como irmã ou irmão.",
+   "oracao": "Pai, obrigado por me chamares para a tua família. Ensina-me a ouvir a tua palavra e a guardá-la. Que eu acolha os de perto e os de fora como irmãos e irmãs. Amém.",
+   "frase": "Quem fizer a vontade de meu Pai é meu irmão, irmã e mãe. (Mt 12:50)",
+   "chave": [
+    "MAT",
+    12,
+    50
+   ]
+  },
+  {
+   "titulo": "Junto à cruz",
+   "passagem": [
+    "JHN",
+    19,
+    23,
+    30
+   ],
+   "chave": [
+    "JHN",
+    19,
+    27
+   ],
+   "apoio": [
+    [
+     "ACT",
+     1,
+     12,
+     14
+    ]
+   ],
+   "abertura": "Entre soldados, sorteios e vinagre, o texto de João faz uma pausa. Algumas pessoas estão em pé, bem perto. Uma delas é a mãe de Jesus. Leia devagar e repare em quem fica, e no que Jesus diz a ela.",
+   "contexto": "João conta a crucificação com poucos detalhes e escolhe bem o que mostrar. Primeiro, os soldados dividem as vestes de Jesus e tiram a sorte sobre a túnica. João liga isso a uma Escritura que se cumpre (v. 24). Depois, a cena muda para as pessoas ao pé da cruz: a mãe de Jesus, a irmã dela, Maria, mulher de Clopas, e Maria Madalena (v. 25). Perto delas está o discípulo a quem Jesus amava, que a tradição costuma identificar com João, embora o texto não dê o nome. Em Atos, depois da ascensão, os discípulos voltam a Jerusalém e sobem ao cenáculo onde estavam hospedados. Ali Maria aparece de novo, em oração com o grupo (At 1:14).",
+   "ensinamento": [
+    "O primeiro gesto de Jesus é de cuidado. Do alto da cruz, ele vê a mãe e o discípulo e diz: \"Mulher, eis aí o seu filho!\" (v. 26). Depois diz ao discípulo: \"Eis aí a sua mãe!\" (v. 27). Em meio à dor, Jesus não esquece de quem ama. Muitos leitores veem aqui um filho que providencia um lar para a mãe, que talvez já estivesse viúva. O texto confirma o gesto: \"daquela hora em diante, o discípulo a levou para a sua própria casa\" (v. 27).",
+    "Muitos cristãos veem mais do que isso. Para muitos católicos e ortodoxos, o discípulo amado representa todos os que seguem Jesus, e Maria é entregue como mãe de todos eles. Muitos protestantes e evangélicos leem a cena como cuidado familiar e como exemplo de amor concreto, sem ensinar uma maternidade espiritual. O texto não explica a si mesmo, e as tradições o leem de modos diferentes. Todas concordam que Jesus cria ali um laço de cuidado entre duas pessoas.",
+    "Em Atos, a cena volta em tom mais calmo. Os discípulos \"perseveravam unânimes em oração e súplica, juntamente com as mulheres, com Maria, mãe de Jesus, e com os irmãos dele\" (At 1:14). Maria não aparece como líder nem fala nada. Aparece como alguém que ficou: esteve junto à cruz e agora está junto da comunidade que espera. Ela permanece, e a comunidade cristã também se forma assim, com gente que fica e ora junta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      22,
+      18,
+      18
+     ],
+     "texto": "\"Eles dividem as minhas vestes entre si. Eles lançam sortes sobre a minha roupa.\" Este salmo é a Escritura que João tem em mente quando fala das vestes de Jesus. Ele mostra que a cena da cruz já era lida à luz dos Salmos."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      12,
+      12
+     ],
+     "texto": "O mandamento de honrar pai e mãe ajuda a ler o gesto de Jesus. Mesmo na cruz, ele cuida de quem o criou."
+    },
+    {
+     "ref": [
+      "LUK",
+      2,
+      34,
+      35
+     ],
+     "texto": "Simeão diz a Maria que uma espada traspassará a sua alma. Muitos leitores ligam essa frase à dor de Maria ao pé da cruz."
+    },
+    {
+     "ref": [
+      "JHN",
+      2,
+      1,
+      5
+     ],
+     "texto": "Em Caná, Jesus também chama Maria de \"Mulher\". João conta duas cenas com a mãe de Jesus, a de Caná e a da cruz, e muitos estudiosos as leem em conjunto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não diz o nome do discípulo amado. Uma antiga tradição o identifica com João, filho de Zebedeu, mas outros estudiosos propõem nomes diferentes ou veem nele uma figura do discípulo ideal."
+   },
+   "pergunta": "Quem Jesus colocou no seu caminho para você cuidar, ou quem cuida de você?",
+   "pergunta_grupo": "Como a nossa comunidade pode ficar perto de quem sofre, como Maria ficou junto à cruz?",
+   "pratica": "Escolha uma pessoa que está passando por um momento difícil. Hoje, ligue, visite ou escreva uma mensagem simples. Não precisa de muitas palavras: o importante é estar junto.",
+   "oracao": "Senhor Jesus, tu cuidaste dos teus até na cruz. Ensina-me a ficar perto de quem sofre e a receber o cuidado dos outros. Faz da tua Igreja uma casa onde ninguém fique só. Amém.",
+   "frase": "Jesus disse ao discípulo: Eis aí a sua mãe! (Jo 19:27)"
+  }
+ ],
+ "cover": "casa",
+ "deuterocanonico": false
+}

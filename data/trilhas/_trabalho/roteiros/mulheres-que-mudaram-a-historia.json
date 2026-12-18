@@ -1,0 +1,204 @@
+{
+ "slug": "mulheres-que-mudaram-a-historia",
+ "title": "Elas também abriram caminho",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "sun",
+ "colors": [
+  "#5a2e4a",
+  "#7e4869",
+  "#f4dde5"
+ ],
+ "cover": "encontro",
+ "minutes": 12,
+ "description": "Nove mulheres da Bíblia que agiram com coragem, sabedoria e fé em momentos decisivos, das filhas de Zelofeade a Priscila.",
+ "need": "Você quer conhecer mulheres da Bíblia que agiram com coragem em tempos difíceis.",
+ "introducao": "Em sociedades em que as mulheres tinham pouca voz pública, a Bíblia guarda histórias de mulheres que mudaram o rumo dos acontecimentos. Cinco irmãs pedem e conseguem mudar a lei da herança. Uma estrangeira de Jericó arrisca a vida pelos espiões. Débora julga Israel. Abigail impede um massacre com uma palavra na hora certa. Hulda confirma o livro que dá início a uma reforma. Nos evangelhos, uma mulher doente toca o manto de Jesus, uma samaritana leva a cidade até ele e as mulheres são as primeiras a anunciar a ressurreição. Em Atos, Priscila ensina um pregador. Esta trilha pergunta o que a coragem delas ensina hoje.",
+ "levar": [
+  "Conhecer mulheres da Bíblia cuja coragem e sabedoria mudaram o rumo de um povo.",
+  "Perceber que Deus age por meio de pessoas que a sociedade da época deixava à margem.",
+  "Encontrar nelas modelos concretos de fé que age, pede justiça, ensina e testemunha."
+ ],
+ "encerramento": "Você conheceu irmãs que pediram justiça, uma estrangeira, uma juíza, uma profetisa, uma doente anônima, as primeiras testemunhas da ressurreição e uma mestra da igreja nascente. Nenhuma delas esperou permissão para fazer o bem. Que a coragem delas encontre lugar nas suas escolhas.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "As filhas que pediram herança",
+   "passagem": [
+    "NUM",
+    27,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "NUM",
+    27,
+    7
+   ],
+   "foco": "Maalá, Noa, Hogla, Milca e Tirza ficam sem herança porque o pai morreu sem filhos homens; vão juntas diante de Moisés e pedem justiça. Deus diz que elas falam o que é justo, e a lei muda para outras famílias. A lição pergunta que injustiça você poderia levar, com respeito e coragem, a quem pode mudá-la."
+  },
+  {
+   "titulo": "Raabe e o cordão vermelho",
+   "passagem": [
+    "JOS",
+    2,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     31,
+     31
+    ],
+    [
+     "JAS",
+     2,
+     25,
+     26
+    ]
+   ],
+   "chave": [
+    "JOS",
+    2,
+    11
+   ],
+   "foco": "Raabe, estrangeira de Jericó e conhecida como prostituta, esconde os espiões e declara que o Deus de Israel é Deus no céu e na terra. Hebreus e Tiago a lembram como exemplo de fé que age, e Mateus a coloca na genealogia de Jesus. O que a história dela diz sobre quem Deus inclui?"
+  },
+  {
+   "titulo": "Débora debaixo da palmeira",
+   "passagem": [
+    "JDG",
+    4,
+    4,
+    16
+   ],
+   "apoio": [
+    [
+     "JDG",
+     5,
+     7,
+     7
+    ]
+   ],
+   "chave": [
+    "JDG",
+    4,
+    14
+   ],
+   "foco": "Débora é profetisa e juíza de Israel; convoca Baraque e vai com ele à batalha quando ele hesita. A lição mostra uma liderança firme que encoraja outros a cumprir o seu papel; o cântico de Débora a chama de mãe em Israel. Quem precisa ouvir de você um vá, o Senhor vai à sua frente?"
+  },
+  {
+   "titulo": "Abigail e a palavra na hora certa",
+   "passagem": [
+    "1SA",
+    25,
+    14,
+    35
+   ],
+   "apoio": [],
+   "chave": [
+    "1SA",
+    25,
+    33
+   ],
+   "foco": "Nabal insulta Davi, que parte para se vingar; Abigail age rápido, leva provisões e convence Davi a não derramar sangue. Davi agradece o bom senso dela; a lição fala de sabedoria que desarma conflitos e de coragem para interromper uma violência. Que conflito perto de você precisa de uma palavra sensata?"
+  },
+  {
+   "titulo": "Hulda e o livro reencontrado",
+   "passagem": [
+    "2KI",
+    22,
+    8,
+    20
+   ],
+   "apoio": [],
+   "chave": [
+    "2KI",
+    22,
+    19
+   ],
+   "foco": "Durante uma reforma do templo, encontram o livro da Lei; o rei Josias manda consultar a profetisa Hulda, que confirma a palavra de Deus e fala ao coração do rei. A partir daí vem uma grande reforma em Judá. A lição pergunta como você recebe uma palavra que incomoda."
+  },
+  {
+   "titulo": "Um toque no manto",
+   "passagem": [
+    "LUK",
+    8,
+    43,
+    48
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    8,
+    48
+   ],
+   "foco": "Uma mulher que sofria havia doze anos e era considerada impura toca o manto de Jesus no meio da multidão. Jesus para, pergunta quem o tocou, ela conta tudo diante de todos e ouve: filha, tenha ânimo; a lição fala de alguém que deixa de ser invisível. O que significa para você ser procurado e chamado de filha ou filho?"
+  },
+  {
+   "titulo": "A samaritana que chamou a cidade",
+   "passagem": [
+    "JHN",
+    4,
+    27,
+    42
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    4,
+    39
+   ],
+   "foco": "Depois da conversa no poço, a mulher samaritana deixa o cântaro, volta à cidade e convida todos a ver Jesus; muitos creem pelo testemunho dela. A lição mostra uma testemunha improvável que fala da própria história sem esconder nada. Quem você poderia convidar com um simples venha ver?"
+  },
+  {
+   "titulo": "Contaram, e não acreditaram",
+   "passagem": [
+    "LUK",
+    24,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "LUK",
+     8,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "LUK",
+    24,
+    6
+   ],
+   "foco": "Maria Madalena, Joana, Maria, mãe de Tiago, e outras mulheres vão ao túmulo, ouvem que Jesus ressuscitou e correm para contar aos apóstolos, que acham tudo loucura. Elas são as primeiras testemunhas, e Lucas já tinha mostrado que sustentavam o grupo de Jesus. O que significa anunciar uma boa notícia mesmo quando poucos acreditam?"
+  },
+  {
+   "titulo": "Priscila ensina o caminho",
+   "passagem": [
+    "ACT",
+    18,
+    18,
+    28
+   ],
+   "apoio": [
+    [
+     "ROM",
+     16,
+     3,
+     5
+    ]
+   ],
+   "chave": [
+    "ACT",
+    18,
+    26
+   ],
+   "foco": "O casal Priscila e Áquila viaja com Paulo e, em Éfeso, ouve Apolo pregar com entusiasmo mas com lacunas. Eles o chamam à parte e lhe explicam o caminho de Deus com mais precisão; Paulo depois os chama de colaboradores. A lição pergunta como corrigir alguém com cuidado e como receber correção."
+  }
+ ]
+}

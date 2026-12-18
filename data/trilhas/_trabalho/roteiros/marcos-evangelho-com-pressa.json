@@ -1,0 +1,349 @@
+{
+ "slug": "marcos-evangelho-com-pressa",
+ "title": "Marcos: e logo em seguida",
+ "family": "livros",
+ "category": "jesus",
+ "icon": "route",
+ "colors": [
+  "#5c2a2f",
+  "#843f46",
+  "#f6d9cf"
+ ],
+ "cover": "colinas",
+ "minutes": 12,
+ "description": "Dezesseis cenas do evangelho mais curto, da voz no deserto ao túmulo vazio, seguindo um Jesus que não para e discípulos que custam a entender.",
+ "need": "Você quer ler um evangelho inteiro em ordem e perceber quem é Jesus pelo que ele faz, não só pelo que dizem dele.",
+ "introducao": "Marcos começa sem presépio e sem genealogia: em poucos versículos Jesus já está no rio, no deserto e na estrada. A palavra \"logo\" aparece de novo e de novo, e o ritmo é de quem corre para contar uma notícia urgente. Mas a pressa não é superficial. Marcos gosta de cenas encaixadas uma dentro da outra, de discípulos que não entendem, de um Jesus que pede silêncio sobre os milagres. No meio do livro vem a pergunta que organiza tudo: \"e vocês, quem dizem que eu sou?\". A resposta completa só aparece na cruz, na boca de um centurião romano. Esta trilha percorre o livro em ordem e deixa a mesma pergunta para você.",
+ "levar": [
+  "Ler Marcos como um relato com começo, virada e fim, e não como episódios soltos.",
+  "Perceber o jeito de Marcos contar: a pressa, as histórias em sanduíche, o segredo e os discípulos lentos.",
+  "Responder com a própria vida à pergunta que Jesus faz no caminho: quem você diz que ele é?"
+ ],
+ "encerramento": "Marcos termina com mulheres assustadas saindo de um túmulo vazio e um recado: ele vai à frente de vocês para a Galileia. O evangelho mais apressado deixa o final em aberto de propósito. A Galileia é onde tudo começou, e onde o leitor é convidado a recomeçar, agora sabendo quem é aquele que chama.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Uma voz no deserto e nenhum presépio",
+   "passagem": [
+    "MRK",
+    1,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     1,
+     5
+    ],
+    [
+     "MAL",
+     3,
+     1,
+     1
+    ]
+   ],
+   "chave": [
+    "MRK",
+    1,
+    3
+   ],
+   "foco": "Marcos abre com o título do livro inteiro, \"Princípio do evangelho de Jesus Cristo, o Filho de Deus\", e salta direto para João Batista, citando os profetas. Explore como o evangelho começa no deserto, lugar de recomeço para Israel, e o que significa preparar um caminho na própria vida."
+  },
+  {
+   "titulo": "Um dia inteiro em Cafarnaum",
+   "passagem": [
+    "MRK",
+    1,
+    21,
+    39
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    1,
+    35
+   ],
+   "foco": "Um sábado típico do começo do ministério: ensino com autoridade na sinagoga, um homem liberto, a sogra de Pedro curada, a cidade inteira na porta. De madrugada Jesus sai para orar e recusa ficar onde é celebrado. A lição toca o ritmo entre agir e se retirar, e a tentação de ficar onde o sucesso está."
+  },
+  {
+   "titulo": "Tocado antes de ser curado",
+   "passagem": [
+    "MRK",
+    1,
+    40,
+    45
+   ],
+   "apoio": [
+    [
+     "LEV",
+     13,
+     45,
+     46
+    ]
+   ],
+   "chave": [
+    "MRK",
+    1,
+    41
+   ],
+   "foco": "Um leproso, que pela Lei vivia afastado, se ajoelha e suplica: \"Se quiseres, podes purificar-me\". Jesus se compadece e toca nele antes de dizer qualquer palavra. Explore o peso do toque para quem era evitado, o primeiro pedido de silêncio de Jesus e quem hoje vive do lado de fora do toque."
+  },
+  {
+   "titulo": "A família que se senta em volta",
+   "passagem": [
+    "MRK",
+    3,
+    20,
+    35
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    3,
+    35
+   ],
+   "foco": "Primeiro sanduíche de Marcos: os seus próximos saem para detê-lo dizendo que ele está louco, alguns escribas vindos de Jerusalém dizem que ele age pelo poder de Belzebu, e no fim, quando chegam sua mãe e seus irmãos, Jesus olha para quem está sentado ao redor e diz que quem faz a vontade de Deus é seu irmão, irmã e mãe. A lição apresenta o recurso das histórias encaixadas e pergunta onde encontramos família de verdade."
+  },
+  {
+   "titulo": "Sementes em quatro tipos de chão",
+   "passagem": [
+    "MRK",
+    4,
+    1,
+    20
+   ],
+   "apoio": [
+    [
+     "ISA",
+     55,
+     10,
+     11
+    ]
+   ],
+   "chave": [
+    "MRK",
+    4,
+    20
+   ],
+   "foco": "A parábola do semeador e a explicação dada aos doze. O semeador espalha sem economizar, e o fruto final é desproporcional. Explore por que Jesus fala em parábolas, os quatro tipos de solo como quatro maneiras de ouvir, e o que hoje sufoca a palavra em nós."
+  },
+  {
+   "titulo": "Doze anos de espera, duas filhas",
+   "passagem": [
+    "MRK",
+    5,
+    21,
+    43
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    5,
+    34
+   ],
+   "foco": "Outro sanduíche: Jairo pede pela filha de doze anos, e no caminho uma mulher que sangrava havia doze anos toca o manto de Jesus. Jesus para, procura quem o tocou e a chama de \"filha\", enquanto chega a notícia de que a menina morreu. A lição liga as duas histórias e toca a fé que insiste quando a espera parece longa demais."
+  },
+  {
+   "titulo": "A mulher que discutiu com Jesus",
+   "passagem": [
+    "MRK",
+    7,
+    24,
+    37
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    7,
+    37
+   ],
+   "foco": "Em território estrangeiro, uma mulher grega de origem siro-fenícia insiste pela filha e responde a Jesus com a imagem das migalhas debaixo da mesa. Em seguida, na Decápole, um surdo é curado com gestos e a palavra \"Efatá\". Explore como Marcos leva Jesus para fora de Israel e o que a ousadia dessa mãe ensina sobre oração."
+  },
+  {
+   "titulo": "A pergunta no meio do caminho",
+   "passagem": [
+    "MRK",
+    8,
+    27,
+    38
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    8,
+    29
+   ],
+   "foco": "Perto de Cesareia de Filipe, Jesus pergunta quem dizem que ele é, e Pedro responde: \"Tu és o Cristo\". Logo depois Jesus anuncia que vai sofrer, Pedro o repreende e ouve uma correção duríssima. Esta é a virada do livro: a partir daqui o caminho aponta para Jerusalém. A lição pergunta que tipo de Messias nós queremos e o que significa perder a vida para ganhá-la."
+  },
+  {
+   "titulo": "Eu creio, ajuda a minha incredulidade",
+   "passagem": [
+    "MRK",
+    9,
+    14,
+    29
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    9,
+    24
+   ],
+   "foco": "Ao descer do monte, Jesus encontra discípulos que falharam, escribas discutindo e um pai desesperado pelo filho atormentado desde a infância. O pai diz a frase mais honesta do evangelho: \"Eu creio. Ajuda a minha incredulidade!\". Explore a fé misturada com dúvida que Jesus acolhe e o lugar da oração quando nossas forças não bastam."
+  },
+  {
+   "titulo": "Bartimeu joga a capa e segue",
+   "passagem": [
+    "MRK",
+    10,
+    46,
+    52
+   ],
+   "apoio": [
+    [
+     "MRK",
+     8,
+     22,
+     26
+    ]
+   ],
+   "chave": [
+    "MRK",
+    10,
+    52
+   ],
+   "foco": "Na saída de Jericó, um cego que pedia esmola grita por Jesus, e muitos mandam que ele se cale. Jesus para, chama e pergunta: \"O que você quer que eu lhe faça?\". Bartimeu, curado, segue Jesus \"pelo caminho\", que agora leva a Jerusalém. A lição fecha a seção do caminho: depois de discípulos que não enxergam, um cego que vê e segue."
+  },
+  {
+   "titulo": "Uma figueira sem fruto e um templo sem oração",
+   "passagem": [
+    "MRK",
+    11,
+    12,
+    25
+   ],
+   "apoio": [
+    [
+     "ISA",
+     56,
+     6,
+     7
+    ],
+    [
+     "JER",
+     7,
+     8,
+     11
+    ]
+   ],
+   "chave": [
+    "MRK",
+    11,
+    17
+   ],
+   "foco": "Sanduíche em Jerusalém: Jesus amaldiçoa uma figueira cheia de folhas e sem fruto, entra no templo e derruba as mesas dos cambistas, e no dia seguinte a figueira está seca. Explore como uma cena interpreta a outra, a citação de Isaías sobre a casa de oração \"para todas as nações\" e a ligação com fé e perdão no fim do trecho. Cuidado de apresentar o gesto como crítica profética ao sistema do templo, não ao povo judeu."
+  },
+  {
+   "titulo": "O escriba que estava perto do Reino",
+   "passagem": [
+    "MRK",
+    12,
+    28,
+    34
+   ],
+   "apoio": [
+    [
+     "DEU",
+     6,
+     4,
+     5
+    ],
+    [
+     "LEV",
+     19,
+     18,
+     18
+    ]
+   ],
+   "chave": [
+    "MRK",
+    12,
+    30
+   ],
+   "foco": "No meio de debates tensos, um escriba faz uma pergunta sincera sobre o primeiro mandamento. Jesus une o Shemá de Deuteronômio ao amor ao próximo de Levítico, o escriba concorda, e Jesus diz que ele não está longe do Reino. A lição mostra um encontro respeitoso entre Jesus e um mestre da Lei e pergunta o que ainda falta entre saber e entrar."
+  },
+  {
+   "titulo": "Um perfume quebrado em Betânia",
+   "passagem": [
+    "MRK",
+    14,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    14,
+    9
+   ],
+   "foco": "Mais um sanduíche: os chefes dos sacerdotes tramam, uma mulher sem nome quebra um frasco de perfume caríssimo sobre a cabeça de Jesus, e Judas sai para entregá-lo. Alguns reclamam do desperdício; Jesus diz que ela o ungiu para o sepultamento e que o gesto será lembrado no mundo inteiro. Explore o contraste entre a generosidade dela e a traição ao redor."
+  },
+  {
+   "titulo": "Jesus confessa, Pedro nega",
+   "passagem": [
+    "MRK",
+    14,
+    53,
+    72
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    14,
+    72
+   ],
+   "foco": "Marcos encaixa duas cenas simultâneas: dentro, Jesus diante do conselho declara \"Eu sou\"; no pátio, Pedro, perto do fogo, jura que não o conhece. O galo canta e Pedro chora. A lição explora o contraste entre os dois e a honestidade de um evangelho que não esconde a queda do principal discípulo, deixando espaço para quem já falhou."
+  },
+  {
+   "titulo": "Um centurião diante da cruz",
+   "passagem": [
+    "MRK",
+    15,
+    33,
+    41
+   ],
+   "apoio": [
+    [
+     "PSA",
+     22,
+     1,
+     8
+    ]
+   ],
+   "chave": [
+    "MRK",
+    15,
+    39
+   ],
+   "foco": "Trevas ao meio-dia, o grito \"Deus meu, Deus meu, por que me desamparaste?\", o véu do templo rasgado. Quem diz quem Jesus é, no fim, é um oficial romano: \"Verdadeiramente este homem era o Filho de Deus\". Explore a ligação com o Salmo 22, a volta do título do primeiro versículo do livro e as mulheres que olhavam de longe."
+  },
+  {
+   "titulo": "Ele vai à frente de vocês",
+   "passagem": [
+    "MRK",
+    16,
+    1,
+    8
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    16,
+    7
+   ],
+   "foco": "As mulheres chegam com perfumes, encontram a pedra removida e ouvem que Jesus ressuscitou e vai à frente deles para a Galileia, \"e a Pedro\". Elas fogem com medo. Explore o final abrupto de Marcos (os manuscritos mais antigos terminam no v. 8, e os vv. 9-20 foram acrescentados depois, sem que isso divida as tradições sobre a ressurreição) e o convite a voltar à Galileia, onde tudo começou."
+  }
+ ]
+}

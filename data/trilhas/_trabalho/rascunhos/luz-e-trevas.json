@@ -1,0 +1,534 @@
+{
+ "slug": "luz-e-trevas",
+ "title": "Haja luz: da criação à cidade sem noite",
+ "family": "imagens",
+ "description": "A coluna de fogo na noite do deserto, a lâmpada para os pés, a luz que raia sobre uma cidade em ruínas e Jesus, luz do mundo: a Bíblia como caminho do escuro para a claridade.",
+ "need": "Você atravessa um tempo escuro, de dúvida, culpa ou tristeza, e precisa de um pouco de luz.",
+ "introducao": "A primeira palavra de Deus na Bíblia é 'haja luz', e a última visão diz que não haverá mais noite. Entre esses dois pontos, a luz e as trevas aparecem como imagens de presença e ausência, verdade e engano, esperança e medo. Esta trilha começa com Israel guiado por uma coluna de fogo na noite do deserto, passa pelo salmo da palavra como lâmpada, pela profecia que manda uma cidade em ruínas se levantar porque a sua luz chegou, e chega a João, que apresenta Jesus como a luz que as trevas não venceram, e a Paulo, que vê o mesmo 'haja luz' acontecer no coração. Termina com o convite a andar na luz, sem fingir que não há sombra. A pergunta: onde falta luz em você?",
+ "levar": [
+  "Ler a luz bíblica como presença de Deus que guia, revela e cura.",
+  "Ver Jesus como a luz que entra nas trevas sem ser vencida por elas.",
+  "Andar na luz com honestidade, sem esconder o que precisa ser curado."
+ ],
+ "category": "rumo",
+ "icon": "sun",
+ "colors": [
+  "#2a2440",
+  "#463d68",
+  "#f7e3a1"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você caminhou da coluna de fogo até a luz que ilumina a todos. As trevas são reais, mas não têm a última palavra. Acenda uma luz esta noite, em silêncio, e entregue a Deus o que ainda está no escuro.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Uma coluna de fogo na noite",
+   "passagem": [
+    "EXO",
+    13,
+    17,
+    22
+   ],
+   "chave": [
+    "EXO",
+    13,
+    21
+   ],
+   "apoio": [
+    [
+     "GEN",
+     1,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Todo mundo prefere o caminho mais curto. Aqui, Deus escolhe outro: o deserto. E faz uma promessa silenciosa, a de caminhar junto. Repare que a luz não aparece para apagar a noite, mas para acompanhar quem anda nela.",
+   "contexto": "O povo acabara de sair do Egito depois de muito tempo de escravidão. O Faraó deixou o povo ir, mas o caminho pela terra dos filisteus, embora fosse mais perto, tinha guerra pela frente (v. 17). Deus escolhe a volta pelo deserto, perto do Mar Vermelho (v. 18). Os israelitas sobem armados, e Moisés leva os ossos de José, cumprindo um juramento antigo (v. 19; Gn 50:25). É um povo que carrega memória, medo e esperança ao mesmo tempo. Eles partem de Sucote e acampam em Etã, na beira do deserto (v. 20). É ali que a presença de Deus ganha forma visível.",
+   "ensinamento": [
+    "O texto começa com uma decisão que parece estranha: Deus não leva o povo pelo caminho mais perto. A razão dada é cuidadosa: Deus diz ‘para que talvez o povo não mude de ideia ao ver a guerra, e volte para o Egito’. Deus parece levar em conta a fragilidade deles e não os expõe a um teste grande demais. O caminho longo não é castigo nem descuido. Pode ser um modo de cuidar. Isso não explica toda dificuldade da vida, mas mostra que um desvio nem sempre significa abandono.",
+    "Então vem a imagem central: \"O SENHOR ia adiante deles, de dia numa coluna de nuvem para guiá-los no caminho, e de noite numa coluna de fogo para iluminá-los\" (v. 21). Note o que o texto não diz. Não diz que a noite acabou. A noite continua, e o deserto também. O fogo ilumina dentro da escuridão, e o povo pode caminhar \"de dia e de noite\". A luz de Deus aqui não é um interruptor que elimina o escuro, é uma presença que vai à frente.",
+    "O versículo final reforça: a coluna de nuvem de dia e a coluna de fogo de noite \"não se afastaram de diante do povo\" (v. 22). Há um eco do início da Bíblia: em Gênesis, Deus diz \"Haja luz\" e separa a luz das trevas (Gn 1:3-4). Ali a noite recebe nome e lugar (Gn 1:5). Em Êxodo, a luz de Deus acompanha quem atravessa a noite. Ela não nos mostra tudo de uma vez, mas vai à frente, passo a passo. Confiar, nesse sentido, é aceitar enxergar o próximo trecho sem ter o mapa inteiro."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      3,
+      5
+     ],
+     "texto": "Deus diz \"Haja luz\" e separa a luz das trevas, chamando a luz de \"dia\" e as trevas de \"noite\". A noite faz parte da criação ordenada por Deus, e em Êxodo a luz de Deus acompanha o povo dentro dela."
+    },
+    {
+     "ref": [
+      "PSA",
+      119,
+      105,
+      105
+     ],
+     "texto": "\"A tua palavra é lâmpada para os meus pés, e luz para o meu caminho.\" O salmo não fala da coluna de fogo, mas usa uma imagem parecida: luz que ajuda a andar. Uma lâmpada costuma mostrar o passo seguinte, não a estrada inteira."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: \"Eu sou a luz do mundo. Aquele que me segue não andará nas trevas, mas terá a luz da vida.\" Muitos cristãos veem aí uma luz que se segue caminhando, o que lembra a coluna que ia adiante do povo."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "O salmista diz que, mesmo andando pelo vale da sombra da morte, não temerá mal algum, \"pois tu estás comigo\". A escuridão continua, mas ele não caminha sozinho, como o povo no deserto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos tentam explicar a coluna de nuvem e fogo por fenômenos naturais, como vulcões ou o fogo que as caravanas levavam à frente. Outros leem o relato como manifestação direta da presença de Deus. O texto não explica como ela era, e as tradições leem de modos diferentes."
+   },
+   "pergunta": "Você aceita ser guiado passo a passo, sem ver o caminho inteiro?",
+   "pergunta_grupo": "Já houve um desvio na vida de alguém do grupo que, depois, pareceu cuidado? O que ajudou a perceber isso?",
+   "pratica": "Hoje, escolha uma decisão incerta e dê só o próximo passo, pequeno e possível. Antes dele, diga em voz baixa: ‘Senhor, vai à frente’.",
+   "oracao": "Senhor, tu conheces os meus medos e o meu cansaço. Quando o caminho for longo e a noite escura, não me deixes sozinho. Ensina-me a dar o passo que a tua luz mostra, sem exigir o mapa inteiro. Amém.",
+   "frase": "A coluna de fogo de noite não se afastou do povo. (Êx 13:22)"
+  },
+  {
+   "titulo": "Lâmpada para os meus pés",
+   "passagem": [
+    "PSA",
+    119,
+    105,
+    112
+   ],
+   "chave": [
+    "PSA",
+    119,
+    105
+   ],
+   "apoio": [],
+   "abertura": "Quando a noite é escura, uma lanterna não mostra a estrada inteira. Mostra o chão logo à frente. O salmista usa essa imagem para falar da palavra de Deus. Leia pensando em qual passo você precisa dar hoje.",
+   "contexto": "O Salmo 119 é um poema longo, organizado pelas letras do alfabeto hebraico, e todo ele fala da lei, da palavra e dos caminhos de Deus. Este trecho (v. 105-112) corresponde a um bloco de oito versículos, que começa no v. 105 e fecha com o nome de uma letra, Sâmeque, ao final do v. 112. O salmista não escreve de um lugar tranquilo. Ele diz que está muito aflito (v. 107), que a vida está em perigo (v. 109) e que há quem tenha armado um laço contra ele (v. 110). Também faz votos: jurou obedecer (v. 106). A luz que ele descreve, portanto, serve a quem anda em meio à pressão, e não a quem passeia sem preocupações.",
+   "ensinamento": [
+    "O versículo mais conhecido diz: \"A tua palavra é lâmpada para os meus pés, e luz para o meu caminho\" (v. 105). Repare no tamanho da imagem. Uma lâmpada junto aos pés parece iluminar só o espaço de um passo. Podemos ler aqui uma lanterna na mão, e não um holofote que revela o horizonte: mostra o suficiente para continuar andando. Muitos leitores veem nisso um convite à confiança: não precisamos enxergar o fim para dar o próximo passo.",
+    "Logo depois, o salmista não finge que está tudo bem. Ele diz: \"Estou muito aflito. Vivifica-me, SENHOR, segundo a tua palavra\" (v. 107). Ele pede vida a Deus e se apoia na palavra dele. Reconhece também o perigo: \"A minha vida está continuamente em perigo, contudo não me esquecerei da tua lei\" (v. 109). E ainda: \"Os ímpios armaram um laço para mim, contudo não me desviei dos teus preceitos\" (v. 110). Dois \"contudo\" mostram alguém que continua no caminho mesmo com a aflição por perto.",
+    "O trecho termina com uma escolha do coração. Ele toma os testemunhos de Deus como herança e diz que eles são \"a alegria do meu coração\" (v. 111). Depois: \"Inclinei o meu coração para cumprir os teus estatutos para sempre, até o fim\" (v. 112). A obediência aqui não aparece como peso, mas como algo que ele recebeu e ama. Não é perfeição. É direção: inclinar o coração, um passo de cada vez, até o fim."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      6,
+      23,
+      23
+     ],
+     "texto": "Diz que o mandamento é uma lâmpada e a lei é luz. Provérbios usa a mesma imagem do salmo: a palavra de Deus como luz para quem caminha."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "Fala de andar pelo vale da sombra da morte sem temer mal algum, porque Deus está junto. Como no Salmo 119, a confiança em Deus acompanha quem anda em meio ao perigo."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "Diz que \"O SENHOR é a minha luz e a minha salvação\". Aqui a luz é o próprio Deus, o que aprofunda a imagem da palavra como lâmpada."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: \"Eu sou a luz do mundo\". Cristãos leem aqui a luz que o salmista buscava, agora na pessoa de Jesus, que guia quem o segue."
+    },
+    {
+     "ref": [
+      "2PE",
+      1,
+      19,
+      19
+     ],
+     "texto": "Pedro compara a palavra profética a uma candeia que brilha em lugar escuro. É uma imagem próxima à do salmo, retomada pelos primeiros cristãos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Salmo 119 é o capítulo mais longo da Bíblia, com 176 versículos. É um acróstico: cada bloco de oito versículos começa com uma letra do alfabeto hebraico, na ordem. O nome ‘Sâmeque’, ao final do v. 112, aparece no texto como marca desse esquema."
+   },
+   "pergunta": "Qual é o próximo passo que você já consegue ver, mesmo sem enxergar o caminho todo?",
+   "pergunta_grupo": "Em que momentos da vida vocês precisaram andar só com a luz do próximo passo? O que ajudou?",
+   "pratica": "Escolha hoje um único passo pequeno que você já sabe que precisa dar. Leia o v. 105 antes de começar e dê esse passo, sem se preocupar com o resto.",
+   "oracao": "Senhor, estou cansado de querer ver tudo de uma vez. Dá-me luz para o próximo passo. Vivifica-me quando a aflição pesar. Inclina o meu coração para ti, hoje e até o fim. Amém.",
+   "frase": "A tua palavra é lâmpada para os meus pés, e luz para o meu caminho. (Sl 119:105)"
+  },
+  {
+   "titulo": "Levante-se, resplandeça",
+   "passagem": [
+    "ISA",
+    60,
+    1,
+    7
+   ],
+   "chave": [
+    "ISA",
+    60,
+    1
+   ],
+   "apoio": [
+    [
+     "ISA",
+     9,
+     2,
+     2
+    ],
+    [
+     "MAT",
+     5,
+     14,
+     16
+    ]
+   ],
+   "abertura": "Imagine voltar para casa depois de anos longe e encontrar tudo em ruínas. É para um povo assim que Isaías fala. Em vez de cobrar esforço, ele traz uma notícia: a luz já chegou. A pergunta é o que fazer com isso.",
+   "contexto": "Muitos estudiosos entendem que esta parte de Isaías se dirige a um povo que voltou do exílio e encontrou Jerusalém destruída, com promessas ainda por cumprir. O profeta fala a Sião, um nome para Jerusalém. O texto não esconde o cenário: \"as trevas cobrirão a terra, e a escuridão profunda os povos\" (v. 2). Mas, no meio dessa escuridão, algo acontece: o SENHOR \"raiará\" sobre o seu povo. A imagem é a do sol nascendo sobre uma cidade ainda escura. O cenário de fundo é de desânimo, e a palavra de Isaías chega como um amanhecer.",
+   "ensinamento": [
+    "O primeiro verso é uma ordem e uma notícia ao mesmo tempo: \"Levante-se, resplandeça; porque a sua luz chegou, e a glória do SENHOR raiou sobre você!\" (v. 1). Repare na ordem das coisas. Primeiro vem o fato: a luz chegou. Só então vem o convite para se levantar. O povo não precisa fabricar claridade. Quem está caído é chamado a erguer-se porque o dia já nasceu.",
+    "O verso 2 não finge que a noite acabou: as trevas continuam cobrindo a terra. A luz não nega a escuridão, ela contrasta com a escuridão. E a luz tem origem clara: \"a sua glória será vista sobre você\". É a glória do SENHOR que aparece no povo, não a glória do povo. Por isso as nações \"virão à sua luz\" (v. 3). Os filhos virão de longe (v. 4), e os de Sabá chegarão com ouro e incenso, proclamando \"os louvores do SENHOR\" (v. 6). A luz atrai, e o que o texto mostra nesse quadro é o louvor a Deus.",
+    "Os textos de apoio mostram o fio que liga tudo. Isaías já dissera que \"o povo que andava nas trevas viu uma grande luz\" (Is 9:2). Em Mateus, Jesus diz aos discípulos: \"Vocês são a luz do mundo\" (Mt 5:14). Cristãos de diferentes tradições leem em Jesus o cumprimento desse brilho e, ao mesmo tempo, ouvem nele o convite para que seus seguidores reflitam essa luz. O objetivo é que as pessoas vejam as boas obras e glorifiquem o Pai (Mt 5:16). Levantar-se, então, é viver como quem já foi alcançado pela luz, sem esconder e sem se exibir."
+   ],
+   "palavra_chave": {
+    "termo": "Resplandeça (hebraico ’ori)",
+    "texto": "O verbo do v. 1 é um imperativo ligado à palavra hebraica para luz (’or), e costuma ser entendido como \"brilhe\". Mas o próprio verso explica de onde vem a claridade: \"a sua luz chegou, e a glória do SENHOR raiou sobre você\". O convite a brilhar vem depois do anúncio de que a luz já chegou."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      9,
+      2,
+      2
+     ],
+     "texto": "\"O povo que andava nas trevas viu uma grande luz.\" Isaías já tinha dito que a luz brilha sobre quem vive no escuro, e o capítulo 60 retoma essa esperança para Sião."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      14,
+      16
+     ],
+     "texto": "Jesus diz \"Vocês são a luz do mundo\" e pede que a luz brilhe para que vejam as boas obras e glorifiquem o Pai. Como em Isaías, a luz aponta para Deus, não para quem a carrega."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      3,
+      3
+     ],
+     "texto": "\"As nações virão à sua luz.\" A luz de Sião não é só para o próprio povo: ela atrai outros povos, o que mostra o alcance da promessa."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      6,
+      6
+     ],
+     "texto": "Os de Sabá virão com ouro e incenso e \"proclamarão os louvores do SENHOR\". Nesse quadro, a chegada deles termina em louvor a Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem a época exata em que este trecho de Isaías foi composto e a quem ele se dirigia primeiro. Muitos o ligam ao período do retorno do exílio, mas a data e a autoria seguem em debate. Em todo caso, a mensagem de esperança para uma cidade em ruínas é clara no texto."
+   },
+   "pergunta": "Em que área da sua vida você ainda está deitado, esperando a luz, quando o texto diz que ela já chegou?",
+   "pergunta_grupo": "Como podemos ser luz em nossa comunidade sem chamar atenção para nós mesmos, mas para Deus?",
+   "pratica": "Hoje, ao acordar ou ao abrir uma janela, leia Is 60:1 em voz alta. Depois faça uma boa ação discreta por alguém, sem contar a ninguém.",
+   "oracao": "Senhor, a escuridão às vezes parece grande, e eu me sinto caído. Obrigado porque a tua luz chegou antes de eu me mexer. Levanta-me. Que o meu brilho seja reflexo do teu e leve alguém a te louvar. Amém.",
+   "frase": "Levante-se, resplandeça; porque a sua luz chegou. (Is 60:1)"
+  },
+  {
+   "titulo": "A luz que as trevas não venceram",
+   "passagem": [
+    "JHN",
+    1,
+    1,
+    14
+   ],
+   "chave": [
+    "JHN",
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "JHN",
+     8,
+     12,
+     12
+    ]
+   ],
+   "abertura": "Há noites que parecem longas demais. O prólogo de João começa antes de qualquer noite, antes do mundo, e chega até a sua casa. Leia devagar e repare no que a luz faz diante da escuridão: ela brilha, e continua brilhando.",
+   "contexto": "O Evangelho de João abre com palavras que lembram o início do Gênesis: \"No princípio\" (v. 1). Ali, Deus cria falando e a primeira coisa que surge é a luz (Gn 1:3). João diz que o Verbo, a Palavra de Deus, estava com Deus e era Deus, e que por meio dele tudo veio a existir (v. 3). Em seguida entra a figura de João, o testemunho enviado para apontar a luz, sem ser ele mesmo a luz (v. 6-8). O texto é um prólogo: apresenta, em poucas linhas, os temas que o Evangelho vai desenvolver, como vida, luz, trevas, acolhimento e rejeição.",
+   "ensinamento": [
+    "O centro do trecho cabe em duas frases: \"Nele estava a vida, e a vida era a luz dos homens. A luz brilha nas trevas, e as trevas não a venceram\" (v. 4-5). João não finge que as trevas não existem. Elas estão ali. Mas o texto afirma que não prevaleceram. Algumas traduções vertem o verbo por ‘compreenderam’ ou ‘apagaram’, e a palavra grega admite esses sentidos. Em qualquer deles, a ideia é a mesma: a luz segue de pé.",
+    "O prólogo também é honesto sobre a recepção. \"O mundo não o reconheceu\" e \"os seus não o receberam\" (v. 10-11). Ainda assim, \"a todos os que o receberam, ele deu o direito de se tornarem filhos de Deus\" (v. 12). Receber é o gesto simples de abrir a porta. A filiação não vem do esforço humano, e sim de Deus (v. 13). Quem se sente na escuridão não precisa primeiro acender a própria lâmpada.",
+    "Então vem o ponto mais ousado: \"O Verbo se fez carne e viveu entre nós\" (v. 14). A luz não ficou distante, chegou com corpo, rosto e endereço. Mais adiante, Jesus diz: \"Eu sou a luz do mundo. Aquele que me segue não andará nas trevas, mas terá a luz da vida\" (Jo 8:12). A promessa não é a ausência de noites, e sim a companhia de quem a noite não vence."
+   ],
+   "palavra_chave": {
+    "termo": "Verbo (grego lógos)",
+    "texto": "A palavra \"Verbo\" (v. 1) traduz o grego lógos, que significa ‘palavra’, ‘discurso’ e também ‘razão’. Para leitores judeus, lembrava a palavra com que Deus cria e fala. Para leitores gregos, lembrava a razão que ordena o mundo. João usa o termo e o ancora em uma pessoa: o Verbo \"se fez carne\" (v. 14)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      3,
+      3
+     ],
+     "texto": "Deus diz ‘Haja luz’ e houve luz. O prólogo de João volta ao começo da criação e liga a luz primeira ao Verbo, por meio de quem tudo foi feito."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "O salmista chama o SENHOR de sua luz e salvação. É a mesma confiança de quem caminha na escuridão sem medo, porque a luz o acompanha."
+    },
+    {
+     "ref": [
+      "ISA",
+      9,
+      2,
+      2
+     ],
+     "texto": "Isaías fala do povo que andava nas trevas e viu uma grande luz. João mostra essa esperança se cumprindo em Jesus."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      5,
+      5
+     ],
+     "texto": "Deus é luz, e nele não há treva alguma. A carta ecoa o prólogo do Evangelho e mostra que a luz pertence ao próprio ser de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O início de João (\"No princípio\") ecoa de propósito as primeiras palavras do Gênesis. Muitos estudiosos veem aí a intenção de apresentar a vinda de Jesus como um novo começo, comparável à criação."
+   },
+   "pergunta": "Onde você precisa ouvir que as trevas não venceram?",
+   "pergunta_grupo": "O que significa, na prática, receber a luz? Como podemos ser testemunhas dela sem fingir que somos a luz?",
+   "pratica": "À noite, acenda uma vela ou uma luz pequena. Leia João 1:5 em voz alta e entregue a Deus uma situação escura que você enfrenta.",
+   "oracao": "Senhor Jesus, luz do mundo, obrigado por não ficar distante. Tu conheces as minhas trevas e não te assustas. Ajuda-me a receber a tua luz e a caminhar com ela hoje. Amém.",
+   "frase": "A luz brilha nas trevas, e as trevas não a venceram. (Jo 1:5)"
+  },
+  {
+   "titulo": "Das trevas brilhará a luz",
+   "passagem": [
+    "2CO",
+    4,
+    1,
+    6
+   ],
+   "chave": [
+    "2CO",
+    4,
+    6
+   ],
+   "apoio": [
+    [
+     "GEN",
+     1,
+     3,
+     3
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece o cansaço de continuar fazendo o bem sem ver resultado. Talvez Paulo tenha conhecido algo parecido, e mesmo assim escreve: não desanimamos. O segredo que ele revela não está na força dele, mas em uma luz que ele não acendeu.",
+   "contexto": "Paulo escreve aos coríntios numa relação difícil. Na carta, ele precisa se defender de críticas sobre seu jeito de ministrar e sobre sua autoridade. Por isso fala de não andar com astúcia nem adulterar a palavra de Deus (v. 2). Ao dizer que o Evangelho está encoberto para alguns, ele fala de cegueira espiritual, e chama o responsável de \"deus deste mundo\" (v. 4). Cristãos de diferentes tradições entendem essa expressão de modos próximos, mas muitos a ligam ao mal que engana e afasta as pessoas de Deus. O pano de fundo do versículo 6 é a criação: Paulo ouve no Evangelho o eco do primeiro dia, quando Deus falou e a luz apareceu.",
+   "ensinamento": [
+    "O texto começa com uma razão para não desanimar: \"assim como recebemos misericórdia, não desanimamos\" (v. 1). O ministério de Paulo não nasce de mérito dele, nasce de misericórdia recebida. Isso muda o peso da tarefa. Quem recebeu não precisa provar nada, e quem não precisa provar nada pode continuar sem se esgotar na aprovação dos outros.",
+    "Por isso ele recusa os atalhos: nada de astúcia, nada de adulterar a palavra, nada de pregar a si mesmo. \"Pois não pregamos a nós mesmos, mas a Cristo Jesus como Senhor\" (v. 5). Eles se apresentam como servos dos coríntios por causa de Jesus. Quem sabe que a luz é presente, e não conquista, não precisa fazer de si mesmo a atração. O brilho não é deles, e por isso podem servir com liberdade.",
+    "O versículo 6 é o centro: \"foi Deus quem disse: ‘Das trevas brilhará a luz’, e ele brilhou em nossos corações\". A mesma palavra criadora de Gênesis 1:3, \"Haja luz\", agora age por dentro de uma pessoa. A luz aponta para um rosto: \"a glória de Deus na face de Jesus Cristo\". Não é uma ideia vaga, é alguém que se pode conhecer. E, se a luz começou como dom, a esperança não depende de quão escuro está o lugar. Onde há trevas, Deus ainda pode dizer de novo: haja luz."
+   ],
+   "palavra_chave": {
+    "termo": "Glória (grego dóxa)",
+    "texto": "A palavra \"glória\" (v. 4 e 6) traduz o grego dóxa, que fala do peso, do brilho e da honra de Deus tornados visíveis. Paulo diz que essa glória se vê no rosto de Cristo, ou seja, ela tem um rosto e não é apenas uma ideia."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      3,
+      3
+     ],
+     "texto": "\"Disse Deus: “Haja luz”, e houve luz.\" É a palavra criadora que Paulo evoca ao falar do coração: a mesma voz que abriu o primeiro dia abre uma nova criação dentro de quem crê."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      5,
+      5
+     ],
+     "texto": "\"A luz brilha nas trevas, e as trevas não a venceram.\" João também liga luz e trevas a Cristo. Como em Paulo, a luz brilha onde há escuridão, e a escuridão não é a última palavra."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: \"Eu sou a luz do mundo\". Paulo diz algo próximo: a luz do conhecimento da glória de Deus se encontra na face de Jesus Cristo. Nos dois textos, a luz tem a ver com a pessoa de Cristo."
+    },
+    {
+     "ref": [
+      "ISA",
+      9,
+      2,
+      2
+     ],
+     "texto": "\"O povo que andava nas trevas viu uma grande luz.\" Isaías anuncia que a luz chega a quem estava no escuro, movimento parecido com o que Paulo descreve."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é a minha luz e a minha salvação.\" O salmista confessa que a luz é do próprio Deus, não conquista dele, e por isso pode perguntar: \"De quem terei medo?\""
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A frase que Paulo apresenta como dita por Deus (‘Das trevas brilhará a luz’) lembra Gênesis 1:3, mas não repete as palavras dele. Estudiosos discutem se Paulo parafraseia o primeiro dia da criação, se combina vários textos ou se cita de memória. Em todos os casos, a ideia de criação e de nova criação fica clara."
+   },
+   "pergunta": "Em que área da sua vida você precisa de uma nova criação, um novo ‘haja luz’?",
+   "pergunta_grupo": "Como podemos servir sem chamar atenção para nós mesmos, apontando para Cristo, em vez de pregar a nós mesmos?",
+   "pratica": "Hoje, ao acender uma luz de manhã ou de noite, pare um instante. Diga em voz baixa: ‘Senhor, diz de novo haja luz’ sobre a área em que você se sente no escuro.",
+   "oracao": "Deus da criação, tu disseste ‘haja luz’ e a luz veio. Fala de novo onde estou cansado e no escuro. Tira de mim a pressa de me mostrar. Que eu veja a tua glória no rosto de Jesus e sirva com alegria. Amém.",
+   "frase": "A luz brilhou em nossos corações, na face de Jesus Cristo. (2Co 4:6)"
+  },
+  {
+   "titulo": "Andar na luz",
+   "passagem": [
+    "1JN",
+    1,
+    5,
+    10
+   ],
+   "apoio": [
+    [
+     "EPH",
+     5,
+     8,
+     14
+    ]
+   ],
+   "abertura": "Muita gente imagina que viver na luz exige uma vida impecável. João diz outra coisa. Andar na luz é viver sem esconderijos, diante de um Deus que já nos conhece e ainda assim se aproxima.",
+   "contexto": "A primeira carta de João foi escrita a comunidades cristãs que precisavam de firmeza e de consolo. Logo no começo, o autor resume a mensagem que recebeu: Deus é luz. Luz e treva são imagens simples e fortes, usadas em toda a Bíblia para falar de verdade e mentira, vida e morte, presença e ausência de Deus. Nesta passagem, João fala em ‘andar’, ou seja, em um modo de viver no dia a dia. Ele também menciona pessoas que diziam ter comunhão com Deus sem mudar a própria vida, e outras que negavam ter pecado. Em Efésios, Paulo usa a mesma imagem e chama os leitores de filhos da luz.",
+   "ensinamento": [
+    "João começa pelo que Deus é: \"Deus é luz, e nele não há treva alguma\" (v. 5). Não é uma ameaça. É uma boa notícia: não existe um lado escuro escondido em Deus. Daí vem a primeira advertência: dizer que temos comunhão com ele enquanto andamos nas trevas é mentir (v. 6). A fé não é só o que falamos, é também por onde andamos.",
+    "O versículo 7 mostra o outro lado: \"se andarmos na luz, assim como ele está na luz, temos comunhão uns com os outros\". Repare que andar na luz não é ser perfeito. Logo depois João diz que quem afirma não ter pecado engana a si mesmo (v. 8). A luz não serve para nos envergonhar, serve para enxergarmos a verdade. Viver sem esconder é parar de fingir diante de Deus e também diante de irmãos e irmãs. Por isso a luz gera comunhão: é difícil se aproximar de alguém que só mostra a fachada.",
+    "O centro está no versículo 9: \"Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça\". Confessar é dizer a verdade sobre nós. Quem recebe a confissão é um Deus fiel, que cumpre o que prometeu. Cristãos de diferentes tradições vivem a confissão de modos distintos: diante de um sacerdote, diante de Deus em oração, diante de um irmão de confiança. Em todos eles, o movimento é o mesmo: sair do esconderijo e receber perdão. O contrário, dizer \"não pecamos\" (v. 10), fecha a porta justamente para quem pode nos curar."
+   ],
+   "palavra_chave": {
+    "termo": "Confessar (grego homologéo)",
+    "texto": "O verbo traduzido por \"confessarmos\" (v. 9) vem de uma palavra que significa ‘dizer o mesmo’. Confessar, então, é concordar com Deus sobre o que aconteceu, sem desculpas e sem enfeites. É dar à nossa história o mesmo nome que a verdade lhe dá."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é a minha luz e a minha salvação.\" O salmista já chamava Deus de luz, e ligava essa luz à salvação e à ausência de medo."
+    },
+    {
+     "ref": [
+      "PSA",
+      32,
+      5,
+      5
+     ],
+     "texto": "O salmista conta que reconheceu o pecado, não encobriu a culpa e foi perdoado. É a mesma lógica de 1 João 1:9: confessar abre o caminho do perdão."
+    },
+    {
+     "ref": [
+      "PRO",
+      28,
+      13,
+      13
+     ],
+     "texto": "Quem encobre as próprias transgressões não prospera, mas quem as confessa e abandona alcança misericórdia. O livro de Provérbios já ensinava que esconder pesa e confessar liberta."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: \"Eu sou a luz do mundo\". Quem o segue não andará nas trevas. Andar na luz é, no fundo, andar com Jesus."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      16,
+      16
+     ],
+     "texto": "Tiago pede que os cristãos confessem os pecados uns aos outros e orem uns pelos outros. É a dimensão de comunhão que João também destaca."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A imagem de luz e trevas aparece muito nos escritos atribuídos a João, no evangelho e nas cartas. Muitos estudiosos notam que, para ele, as trevas não são só ignorância, mas também um modo de viver que foge da verdade."
+   },
+   "pergunta": "O que você tem escondido que poderia ser trazido à luz com alguém de confiança?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser um lugar onde é seguro dizer a verdade sobre as próprias falhas?",
+   "pratica": "Hoje, reserve cinco minutos. Diga a Deus, sem rodeios, uma coisa que você anda escondendo. Depois pense em uma pessoa de confiança com quem possa conversar.",
+   "oracao": "Deus de luz, tu me conheces por inteiro e não te afastas. Ajuda-me a deixar os esconderijos e a dizer a verdade sobre mim. Dá-me coragem para confessar e fé para receber o teu perdão. Que eu ande na luz, em comunhão com os meus irmãos. Amém.",
+   "frase": "Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar. (1Jo 1:9)",
+   "chave": [
+    "1JN",
+    1,
+    7
+   ]
+  }
+ ],
+ "cover": "lamparina",
+ "deuterocanonico": false
+}

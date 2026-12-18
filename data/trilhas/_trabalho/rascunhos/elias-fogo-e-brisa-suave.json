@@ -1,0 +1,569 @@
+{
+ "slug": "elias-fogo-e-brisa-suave",
+ "title": "Elias: do fogo no Carmelo à brisa na caverna",
+ "family": "historias",
+ "description": "Sete cenas do profeta Elias: o riacho, a viúva, o fogo no Carmelo, o esgotamento no deserto, a voz mansa e o manto que passa adiante.",
+ "need": "Você está cansado depois de uma grande luta, ou sente que ficou sozinho na fé.",
+ "introducao": "Elias aparece de repente, sem genealogia, anunciando uma seca ao rei Acabe. Vive escondido junto a um riacho, é sustentado por uma viúva estrangeira, enfrenta sozinho os profetas de Baal no monte Carmelo e, logo depois da maior vitória, foge com medo e pede para morrer. No monte Horebe, Deus não está no vento, nem no terremoto, nem no fogo, mas numa voz mansa e delicada. Esta trilha acompanha o profeta do fogo ao esgotamento e à passagem do manto, e pergunta como Deus cuida de quem chegou ao limite.",
+ "levar": [
+  "Reconhecer que cansaço e desânimo depois de uma grande luta são humanos, e que Deus os trata com cuidado.",
+  "Aprender a perceber Deus também no silêncio e na voz mansa, e não só no espetacular.",
+  "Lembrar que ninguém carrega a missão sozinho: Deus prepara outros para continuar."
+ ],
+ "category": "paz",
+ "icon": "flame",
+ "colors": [
+  "#5c2a22",
+  "#844033",
+  "#f6dcc4"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você viu Elias no fogo do Carmelo e debaixo do zimbro, com pão e sono. Deus não o repreendeu pelo cansaço; deu comida, perguntou e mostrou que ele não estava só. Que você também saiba descansar e passar o manto adiante.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Corvos junto ao riacho",
+   "passagem": [
+    "1KI",
+    17,
+    1,
+    7
+   ],
+   "chave": [
+    "1KI",
+    17,
+    4
+   ],
+   "apoio": [],
+   "abertura": "Elias aparece de repente, sem família nem história, e anuncia uma seca. Logo depois, Deus o manda se esconder. Esta lição é sobre o pão de cada manhã e sobre o dia em que o riacho secou.",
+   "contexto": "Elias é apresentado como um dos moradores de Gileade e fala diante do rei Acabe (v. 1). Ele anuncia que não haverá \"orvalho nem chuva\" senão segundo a palavra dele (v. 1). Muitos estudiosos leem esse anúncio como um confronto com o culto a Baal, associado à chuva e ao orvalho em Canaã. Essa informação vem de conhecimento histórico externo, não do texto desta passagem. Em seguida, a palavra de Deus manda Elias para longe do palácio, rumo ao leste, para o ribeiro de Querite (v. 3). O profeta que falou em público agora precisa se esconder. O texto diz apenas que o ribeiro está \"diante do Jordão\", e a localização exata é incerta.",
+   "ensinamento": [
+    "Repare na ordem das ações. Elias fala com ousadia diante do rei e depois obedece. O texto diz: \"Então ele foi e fez segundo a palavra do SENHOR\" (v. 5). O texto não registra discurso nem pergunta, e dá para ler nisso uma obediência simples. Ser usado por Deus também pode incluir um tempo escondido, sem plateia, em que a tarefa é ficar onde Deus mandou.",
+    "A provisão é concreta e repetida: \"Os corvos lhe traziam pão e carne pela manhã, e pão e carne à tarde; e ele bebia do ribeiro\" (v. 6). Era comida para um dia de cada vez. O texto não comenta a escolha das aves, mas é possível ler nela um meio inesperado de cuidado. Deus sustenta, e nem sempre pelo canal que esperaríamos. Quem recebe aprende a depender de novo a cada manhã.",
+    "Então vem a frase que quase passa despercebida: \"Depois de algum tempo, o ribeiro secou, porque não havia chuva na terra\" (v. 7). O texto dá a causa: a seca que o próprio Elias anunciou no v. 1. Ele não errou nem foi castigado. Estava onde Deus mandou, e mesmo assim a água acabou, porque a seca atingia toda a terra. O que sustentava ontem pode não sustentar amanhã. A passagem termina aí, e quem lê fica com a pergunta de como confiar quando a provisão muda."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      6,
+      11,
+      11
+     ],
+     "texto": "Na oração que Jesus ensinou, pedimos: \"Dá-nos hoje o nosso pão de cada dia.\" Os corvos de Elias ilustram esse pedido: provisão para o dia, não para o ano."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      26,
+      26
+     ],
+     "texto": "Jesus manda observar as aves do céu: \"O seu Pai celestial as alimenta.\" Em Elias, Deus alimenta o profeta por meio de aves, e a confiança nasce do mesmo cuidado."
+    },
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      4
+     ],
+     "texto": "No deserto, Deus fez chover pão do céu e o povo colhia \"a porção de cada dia\". É o mesmo ritmo de dependência diária que aparece junto ao riacho."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      19,
+      19
+     ],
+     "texto": "Paulo afirma que Deus suprirá cada uma das necessidades. A promessa é de suprimento, e o texto de Elias mostra que a forma e o tempo podem mudar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O hebraico da palavra traduzida por ‘corvos’ tem grafia muito próxima de outras palavras, como ‘árabes’ ou ‘mercadores’, e alguns estudiosos já propuseram outra leitura. A maioria das traduções, porém, mantém ‘corvos’."
+   },
+   "pergunta": "Qual riacho tem sustentado você e já dá sinais de que está secando? Como você pode ouvir a próxima palavra de Deus?",
+   "pergunta_grupo": "Quando uma fonte de provisão acaba, como a comunidade pode ajudar quem está passando por isso sem oferecer respostas prontas?",
+   "pratica": "Hoje, anote três provisões que chegaram por meios inesperados. Depois, em uma frase, entregue a Deus o riacho que está secando.",
+   "oracao": "Senhor, obrigado pelo pão de hoje e pelos meios que não escolhi. Quando meu riacho secar, não me deixe achar que me abandonaste. Ensina-me a esperar tua palavra e a obedecer sem pressa de entender. Amém.",
+   "frase": "Os corvos lhe traziam pão e carne pela manhã, e pão e carne à tarde. (1Rs 17:6)"
+  },
+  {
+   "titulo": "O filho da viúva",
+   "passagem": [
+    "1KI",
+    17,
+    17,
+    24
+   ],
+   "chave": [
+    "1KI",
+    17,
+    24
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     10,
+     16
+    ],
+    [
+     "LUK",
+     4,
+     25,
+     26
+    ]
+   ],
+   "abertura": "A farinha não acabou. O azeite não faltou. Então vem a doença, e o menino deixa de respirar. Quem já viu o cuidado de Deus e depois enfrentou uma perda conhece essa pergunta: onde está Ele agora? Esta cena não foge dela.",
+   "contexto": "Elias foi enviado a Sarepta, na terra de Sidom, fora de Israel. Ali encontrou uma viúva que tinha apenas um punhado de farinha e um pouco de azeite, e que esperava comer o último pão com o filho e morrer (1Rs 17:12). Ela repartiu o que tinha, e o pote e o jarro não se acabaram (1Rs 17:15-16). Depois dessas coisas, o filho dela adoece. A casa que Deus sustentou na fome agora enfrenta algo pior. Séculos depois, Jesus lembrou essa mulher na sinagoga de Nazaré: Elias não foi enviado a nenhuma das viúvas de Israel, mas àquela de Sarepta (Lc 4:25-26).",
+   "ensinamento": [
+    "A primeira reação da mãe é dura: \"O que eu tenho a ver com você, homem de Deus?\" (v. 18). Ela liga a morte do filho à presença do profeta e ao seu próprio pecado. O texto não corrige a mulher nem faz um sermão. Mostra a dor falando alto, como ela vem. A fé da Bíblia comporta esse tipo de acusação, dita no pior momento.",
+    "Elias não responde com explicações. Diz: \"Dê-me o seu filho\" (v. 19). Leva o menino para o quarto onde estava hospedado e ali reclama a Deus, perguntando se Ele também trouxe o mal sobre a viúva, matando o filho dela (v. 20). É uma oração sem enfeite. Ele não finge que está tudo bem, e mesmo assim fala com Deus: \"Ó SENHOR, meu Deus\". Depois se estende sobre o menino três vezes e pede: \"que a alma deste menino volte a entrar nele\" (v. 21). A dor e a confiança andam juntas na mesma oração.",
+    "O texto diz que o SENHOR \"ouviu a voz de Elias\" e o menino reviveu (v. 22). Elias o devolve à mãe: \"Eis que o seu filho vive\" (v. 23). Ela diz que agora sabe que a palavra do SENHOR na boca dele é a verdade (v. 24). Nem toda perda termina assim, e a passagem não promete isso. Ela mostra que Deus ouve quem clama, e que uma estrangeira, pobre e viúva, estava dentro do cuidado dele. Foi por isso que Jesus a lembrou em Nazaré."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      17,
+      10,
+      16
+     ],
+     "texto": "Aqui está o cuidado que a mulher já tinha visto: o pote de farinha não se acabou e o jarro de azeite não faltou. É esse cuidado que a perda do filho parece contradizer."
+    },
+    {
+     "ref": [
+      "LUK",
+      4,
+      25,
+      26
+     ],
+     "texto": "Jesus lembra que, entre muitas viúvas em Israel, Elias foi enviado a uma de Sarepta, na terra de Sidom. A viúva estrangeira não foi esquecida por Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "O salmista pergunta: \"Até quando, SENHOR?\" A Bíblia dá palavras para quem ora com dor e perguntas, como fez Elias."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "O salmo diz que o SENHOR está perto dos que têm o coração quebrantado. Deus não se afasta de quem chega a ele em luto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O episódio acontece em Sarepta, na terra de Sidom, fora de Israel, e a protagonista é uma viúva estrangeira. Jesus cita esse mesmo lugar na sinagoga de Nazaré (Lc 4:25-26), o que ajuda a entender por que a cena é lembrada."
+   },
+   "pergunta": "Que pergunta dura você tem guardado e ainda não ousou levar a Deus em oração?",
+   "pergunta_grupo": "Por que a Bíblia registra a acusação da viúva e a oração ousada de Elias, sem suavizá-las? O que isso ensina sobre como acolher quem sofre?",
+   "pratica": "Hoje, em um lugar reservado, diga a Deus com suas palavras o que dói, sem enfeitar. Comece com \"meu Deus\", como Elias, e termine com um pedido simples.",
+   "oracao": "Senhor, meu Deus, tu viste o que me sustentou e vês o que agora me fere. Não entendo tudo, mas não vou me calar. Ouve a minha voz como ouviste a de Elias. Fica perto de quem chora e devolve vida onde há perda. Amém.",
+   "frase": "O SENHOR ouviu a voz de Elias, e o menino reviveu. (1Rs 17:22)"
+  },
+  {
+   "titulo": "Até quando vacilarão?",
+   "passagem": [
+    "1KI",
+    18,
+    20,
+    39
+   ],
+   "chave": [
+    "1KI",
+    18,
+    21
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     17,
+     18
+    ]
+   ],
+   "abertura": "No Carmelo, a pergunta mais importante não é sobre fogo. É sobre o povo. Elias se aproxima de todos e pergunta até quando eles vão viver divididos. Leia com calma e repare no que o povo responde: nada.",
+   "contexto": "Tiago lembra que Elias orou para que não chovesse, e que não choveu sobre a terra por três anos e seis meses (Tg 5:17). Nesta cena, Acabe envia mensageiros a todos os filhos de Israel e reúne os profetas no monte Carmelo (v. 20). Elias diz que está sozinho como profeta do SENHOR, diante de quatrocentos e cinquenta profetas de Baal (v. 22). Muitos estudiosos explicam que Baal era visto em Canaã como deus ligado à chuva e à fertilidade. Se for assim, o desafio ganha peso especial: a disputa é sobre quem responde. Ainda assim, o foco de Elias está no povo, que ouve a pergunta e não responde.",
+   "ensinamento": [
+    "Elias começa com uma pergunta: \"Até quando vocês vacilarão entre os dois lados?\" (v. 21). Ele propõe uma escolha clara: se o SENHOR é Deus, que o sigam; se é Baal, que sigam Baal. Uma leitura possível é que o problema do povo não seja ter abandonado a fé de uma vez, mas viver em cima do muro, como quem tenta servir a dois senhores. O texto mostra apenas a pergunta, a escolha entre o SENHOR e Baal e a reação: \"O povo não disse uma só palavra.\" O silêncio de quem não quer escolher também pode ser uma resposta. Muitas vezes a divisão não vem de uma grande rebeldia, mas de pequenas decisões adiadas.",
+    "Depois vem o desafio. Os profetas de Baal gritam, se cortam e profetizam, mas \"não houve voz, nem resposta, e ninguém prestou atenção\" (v. 29). Elias zombou deles (v. 27), e o contraste com o que vem a seguir é evidente. Então ele chama o povo para perto (v. 30), conserta o altar do SENHOR que havia sido derrubado e pega doze pedras, de acordo com o número das tribos dos filhos de Jacó (v. 31). O texto não explica a intenção, mas uma leitura possível é que esses gestos queiram recolocar o povo inteiro diante do Deus de Israel. Em seguida ele manda derramar água sobre o holocausto e a lenha, três vezes, até encher a vala (v. 33-35). Sua oração pede que se saiba que o SENHOR é Deus em Israel e que este povo saiba que ele é Deus. Elias reconhece que foi o próprio SENHOR quem fez o coração deles voltar (v. 36-37).",
+    "O fogo do SENHOR cai e consome o holocausto, a lenha, as pedras e o pó, e lambe a água que estava na vala (v. 38). A reação do povo é se prostrar e confessar: \"O SENHOR, ele é Deus!\" (v. 39). O espetáculo serve à decisão, não o contrário. Tiago lembra que Elias era \"um homem com uma natureza semelhante à nossa\" (Tg 5:17). Isso encoraja: quem ora não precisa ser extraordinário. A pergunta do Carmelo continua atual: onde estão as nossas lealdades divididas?"
+   ],
+   "palavra_chave": {
+    "termo": "Vacilar (hebraico pasach)",
+    "texto": "Segundo estudiosos do hebraico, o verbo traduzido por \"vacilarão\" no v. 21 é pasach, palavra que pode indicar ‘mancar’ ou ‘coxear’. Os estudiosos também associam esse verbo ao ‘saltavam’ do v. 26. Essa é uma observação sobre o hebraico: o texto em português não mostra o termo original nem a ligação entre os dois versículos. A imagem sugerida é a de alguém que oscila de um lado para o outro, sem firmar os pés."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JOS",
+      24,
+      15,
+      15
+     ],
+     "texto": "Josué diz ao povo: \"escolham hoje a quem vão servir\". É a mesma exigência de escolha que Elias faz no Carmelo."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      3,
+      3
+     ],
+     "texto": "O texto diz: \"Você não terá outros deuses diante de mim.\" Elias chama o povo de volta a essa lealdade básica da aliança."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      24,
+      24
+     ],
+     "texto": "Jesus diz: \"Ninguém pode servir a dois senhores\". Isso ecoa a pergunta de Elias sobre viver dividido."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      17,
+      18
+     ],
+     "texto": "Tiago usa Elias como exemplo de oração: um homem de natureza semelhante à nossa, que orou, e o céu deu chuva. Tiago faz questão de lembrar que Elias era gente como nós."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos sugerem que Baal era visto como deus da tempestade e da chuva, com o raio como símbolo. Se for assim, o fogo vindo do céu, em meio a uma seca, seria um desafio direto ao que se atribuía a ele. A leitura é comum, mas vem do contexto histórico, não do texto desta passagem."
+   },
+   "pergunta": "Entre que lados você tem vacilado, e o que o impede de dar a Deus uma resposta clara?",
+   "pergunta_grupo": "Que ‘silêncios’ nossos, como o do povo no v. 21, podem ser uma forma de adiar uma decisão?",
+   "pratica": "Escreva em um papel uma área da vida em que você tem vivido dividido. Leia o v. 21 em voz alta e diga a Deus, com suas palavras, um passo concreto de escolha.",
+   "oracao": "Senhor, tu conheces os meus lados divididos. Não quero ficar em silêncio diante da tua pergunta. Atrai o meu coração para ti, como fizeste com o teu povo. Dá-me firmeza para escolher e seguir-te hoje. Amém.",
+   "frase": "Até quando vocês vacilarão entre os dois lados? (1Rs 18:21)"
+  },
+  {
+   "titulo": "Debaixo do zimbro",
+   "passagem": [
+    "1KI",
+    19,
+    1,
+    8
+   ],
+   "apoio": [],
+   "abertura": "Depois de um grande dia de vitória, Elias acaba sozinho no deserto, pedindo para morrer. Isso acontece com gente de fé. A resposta de Deus pode surpreender: antes de qualquer sermão, vêm sono, pão e água.",
+   "contexto": "Elias acabara de enfrentar os profetas de Baal no monte Carmelo. Agora Acabe conta tudo a Jezabel, e ela manda um recado de ameaça: até amanhã a esta hora a vida dele terá o mesmo fim dos profetas mortos (v. 1-2). Elias \"fugiu para salvar a sua vida\" (v. 3). Foi de Jezreel até Berseba, em Judá, bem ao sul, e deixou ali o servo. Depois entrou sozinho no deserto. O homem que parecia inabalável chega ao limite.",
+   "ensinamento": [
+    "O texto é honesto sobre o que Elias sente. Ele se senta debaixo de um zimbro e diz: \"Já basta. Agora, ó SENHOR, tira a minha vida\" (v. 4). Não há bronca aqui. Medo, cansaço e solidão pesam juntos, e Elias leva tudo isso a Deus em oração, mesmo em forma de queixa. Muitos leitores veem nisso um convite: dá para chegar a Deus sem arrumar as palavras.",
+    "A resposta vem em gestos simples. Elias dorme, e um anjo o toca: \"Levante-se e coma!\" (v. 5). À cabeceira há pão assado sobre as brasas e um jarro de água (v. 6). Ele come, bebe e volta a dormir. Deus não discute com o desânimo dele de imediato. Cuida primeiro do corpo cansado. O cuidado vem de novo, com um segundo toque.",
+    "O anjo explica o motivo: \"porque a jornada é longa demais para você\" (v. 7). Não é uma acusação, é um reconhecimento: Deus sabe que o caminho excede as forças de Elias. Com a força daquela comida, ele caminha até Horebe, o Monte de Deus (v. 8). Isso não quer dizer que descanso e comida resolvam tudo. Se o desânimo for profundo ou durar muito, procurar um médico, um psicólogo ou alguém de confiança também é cuidado, e não falta de fé."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      127,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que Deus dá o sono aos que ele ama. Combina com Elias, que recebe sono antes de qualquer tarefa."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      14,
+      14
+     ],
+     "texto": "O salmo diz que Deus sabe de que somos feitos e se lembra de que somos pó. Na jornada longa demais, é esse Deus que toca Elias."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      28
+     ],
+     "texto": "Jesus convida os cansados e sobrecarregados a ir até ele para descansar. É o mesmo cuidado que Elias recebe debaixo do zimbro."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro convida a lançar sobre Deus toda a ansiedade, porque ele tem cuidado de nós. Elias fez isso, mesmo sem palavras bonitas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A planta do v. 4 é traduzida como ‘zimbro’ em muitas Bíblias, mas alguns estudiosos a identificam com uma giesta do deserto, arbusto que dá alguma sombra. O principal da cena não muda: é um abrigo pobre num lugar vazio."
+   },
+   "pergunta": "Do que o seu corpo e a sua alma precisam hoje: sono, comida, companhia, ajuda ou apenas ser ouvido por Deus?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser o toque do anjo e o pão na cabeceira para quem está esgotado?",
+   "pratica": "Faça hoje uma coisa simples por si: beba água, coma algo com calma ou descanse. Se o desânimo for pesado, fale com alguém de confiança ou procure ajuda profissional.",
+   "oracao": "Senhor, estou cansado de caminhar. Tu conheces o tamanho da jornada e sabes o que me falta. Toca-me, alimenta-me e ensina-me a aceitar cuidado sem culpa. Dá-me coragem para pedir ajuda. Amém.",
+   "frase": "Levante-se e coma, porque a jornada é longa demais para você. (1Rs 19:7)",
+   "chave": [
+    "1KI",
+    19,
+    7
+   ]
+  },
+  {
+   "titulo": "Uma voz mansa e delicada",
+   "passagem": [
+    "1KI",
+    19,
+    11,
+    21
+   ],
+   "chave": [
+    "1KI",
+    19,
+    12
+   ],
+   "apoio": [],
+   "abertura": "Quando o barulho é grande, parece que Deus deve estar nele. Elias esperava isso no monte. A cena mostra outra coisa: Deus fala baixo e, depois, devolve o profeta ao caminho. Preste atenção em como Ele responde ao cansaço de Elias.",
+   "contexto": "Elias fugiu da rainha Jezabel e chegou ao monte Horebe, o mesmo lugar que a tradição de Israel liga ao encontro de Moisés com Deus (Êx 3:1). Ele estava exausto e sozinho, e pediu para morrer (1Rs 19:4). Neste monte passam um grande vento, um terremoto e um fogo. Em outro momento, o monte Sinai também fumegava e tremia diante do SENHOR (Êx 19:18). Mas aqui o texto repete três vezes que o SENHOR não estava neles (v. 11-12). Só depois vem a voz mansa e delicada. Alguns estudiosos traduzem a expressão hebraica como ‘um som de silêncio fino’, e o sentido exato é discutido.",
+   "ensinamento": [
+    "O texto não diz que vento, terremoto e fogo sejam ruins. Diz apenas que o SENHOR \"não estava\" neles. Elias conhecia o poder de Deus no fogo do monte Carmelo. Agora ele aprende que Deus não se limita a esse jeito de agir. Quando ouve a voz mansa, Elias \"envolveu o rosto em seu manto\" (v. 13), sai e fica na entrada da caverna. O texto descreve o gesto e não explica o que ele sentia. Muitos leitores veem aí reverência diante de Deus.",
+    "Deus já havia perguntado a Elias o que ele fazia ali (v. 9). Agora pergunta de novo: \"O que você está fazendo aqui, Elias?\" (v. 13). Elias responde com a mesma queixa: foi zeloso, está sozinho, querem matá-lo (v. 14). Deus não discute o sentimento. Ele dá uma tarefa: voltar, ungir Hazael, Jeú e Eliseu (v. 15-16). E corrige a solidão com um fato: \"reservei sete mil em Israel\" (v. 18). Elias não era o único fiel, embora se sentisse assim.",
+    "Eliseu aparece arando com doze juntas de bois (v. 19). Elias lança o manto sobre ele, e Eliseu deixa os bois e corre atrás dele. Ele pede para beijar o pai e a mãe antes de seguir (v. 20). Depois mata a junta de bois, ferve a carne e a dá ao povo (v. 21). O gesto mostra uma mudança de vida bem concreta. Depois, ele \"foi atrás de Elias, e o serviu\". O profeta cansado não é deixado só: Deus lhe dá alguém para caminhar ao lado."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      33,
+      21,
+      22
+     ],
+     "texto": "Deus põe Moisés numa fenda da rocha e o cobre com a mão enquanto a sua glória passa. Moisés e Elias têm, cada um no seu monte, um encontro com Deus que passa diante deles."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      10,
+      10
+     ],
+     "texto": "\"Aquietem-se, e saibam que eu sou Deus\" é o convite do salmo. Combina com a voz mansa: há coisas de Deus que só se percebem quando o barulho baixa."
+    },
+    {
+     "ref": [
+      "ROM",
+      11,
+      2,
+      5
+     ],
+     "texto": "Paulo retoma exatamente esta cena, o lamento de Elias e a resposta dos sete mil, para mostrar que Deus preserva um remanescente fiel."
+    },
+    {
+     "ref": [
+      "LUK",
+      9,
+      61,
+      62
+     ],
+     "texto": "Alguém quer seguir Jesus, mas pede para se despedir dos que estão em casa. O pedido lembra o de Eliseu, mas a resposta é outra: Jesus diz que quem olha para trás não está pronto. Os dois textos juntos mostram que o chamado pede uma decisão séria."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão hebraica de 1 Reis 19:12 é difícil de traduzir. Algumas versões dizem ‘brisa suave’, outras ‘voz mansa e delicada’, outras ‘som de silêncio’. Os estudiosos discutem qual é o sentido mais próximo do original."
+   },
+   "pergunta": "Em que parte da sua vida você espera Deus só no barulho, e onde Ele talvez esteja falando baixo?",
+   "pergunta_grupo": "Quem caminhou ao nosso lado em tempos de cansaço, como Eliseu ao lado de Elias, e como podemos ser esse companheiro para alguém?",
+   "pratica": "Reserve cinco minutos hoje sem celular nem música. Leia o v. 12 uma vez e fique em silêncio. Depois, anote o nome de uma pessoa que caminha com você e agradeça a ela.",
+   "oracao": "Senhor, eu muitas vezes procuro a tua voz no barulho. Ensina-me a ouvir a voz mansa e delicada. Quando eu me sentir só, lembra-me dos que caminham comigo. Dá-me coragem para voltar ao caminho. Amém.",
+   "frase": "Depois do fogo, houve uma voz mansa e delicada. (1Rs 19:12)"
+  },
+  {
+   "titulo": "A vinha de Nabote",
+   "passagem": [
+    "1KI",
+    21,
+    1,
+    19
+   ],
+   "apoio": [],
+   "abertura": "Um rei que tem tudo vê algo que não é seu e não consegue mais comer. A história de Nabote é curta e dura. Ela mostra o que acontece quando o poder decide que um 'não' não vale nada, e mostra quem está olhando.",
+   "contexto": "Acabe reinava em Israel, com capital em Samaria, e tinha um palácio também em Jezreel. Ao lado dele ficava a vinha de Nabote (v. 1). Na Lei de Moisés, a terra de uma família era herança que não devia ser vendida de vez, porque pertencia a Deus (Lv 25:23). Por isso a recusa de Nabote não é teimosia. É fidelidade: \"Que o SENHOR me livre de dar a você a herança dos meus pais!\" (v. 3). Jezabel, a rainha, vinha de fora de Israel e, segundo o relato, agia sem se prender a essa Lei. Elias, o profeta que enfrentou o rei em outras cenas, volta ao palco no final.",
+   "ensinamento": [
+    "Acabe pede de forma educada. Oferece uma vinha melhor ou dinheiro (v. 2). Nabote diz não, e o rei vai para casa \"aborrecido e indignado\", deita-se, vira o rosto e não quer comer (v. 4). Repare no tamanho da cena: um homem com um reino inteiro paralisado por uma horta que não pode ter. A cobiça começa como um desejo comum e cresce até exigir que alguém seja removido do caminho.",
+    "Jezabel resolve o que o marido não teve coragem de dizer em voz alta. Pergunta se ele não governa Israel (v. 7), escreve cartas com o selo do rei e monta um julgamento de aparência religiosa: jejum, testemunhas e acusação de ter amaldiçoado a Deus e ao rei (v. 9-10). Os anciãos e nobres da cidade obedecem (v. 11). Ninguém ali precisou ser um vilão sozinho. Bastou um grupo que preferiu não perguntar. Nabote é apedrejado, e a vinha é tomada (v. 13-16).",
+    "Então \"a palavra do SENHOR veio a Elias\" (v. 17). Deus viu o que a cidade fingiu não ver. Ele envia o profeta ao lugar do crime, onde Acabe vai tomar posse. A mensagem começa com uma pergunta: \"Você matou e também tomou posse?\" (v. 19). Antes da sentença, vem a pergunta que dá nome ao que foi feito. Para o leitor de hoje, a passagem une fé e justiça: Deus não é indiferente ao pequeno esmagado pelo poder, e quem fala em nome dele não pode ficar calado diante disso."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      25,
+      23,
+      23
+     ],
+     "texto": "A terra não deve ser vendida em definitivo, porque pertence a Deus. Isso ajuda a entender por que Nabote chama a vinha de herança dos seus pais."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      17,
+      17
+     ],
+     "texto": "O mandamento proíbe cobiçar a casa do próximo. A história de Acabe mostra aonde a cobiça leva quando é alimentada por quem tem poder."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      16,
+      16
+     ],
+     "texto": "O mandamento contra o falso testemunho foi quebrado de forma direta: dois homens perversos foram colocados para acusar Nabote."
+    },
+    {
+     "ref": [
+      "2SA",
+      12,
+      7,
+      7
+     ],
+     "texto": "Natã diz a Davi: \"Você é esse homem!\" Como Elias, ele confronta um rei que tomou o que não era seu, e a palavra de Deus alcança até quem governa."
+    },
+    {
+     "ref": [
+      "MIC",
+      6,
+      8,
+      8
+     ],
+     "texto": "Miqueias resume o que o SENHOR pede: praticar a justiça, amar a misericórdia e andar com humildade diante de Deus. É o oposto do que se fez em Jezreel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A cena acontece em Jezreel, onde Acabe tinha um segundo palácio além do de Samaria. O texto diz que a vinha ficava ao lado dele (v. 1), o que ajuda a entender por que o rei a queria como horta."
+   },
+   "pergunta": "Que injustiça perto de você ainda não recebeu uma voz, e qual pode ser o primeiro passo para falar?",
+   "pergunta_grupo": "Os anciãos e nobres obedeceram à carta de Jezabel sem questionar. Em que situações hoje é fácil seguir o grupo e calar?",
+   "pratica": "Pense em uma pessoa que sofre uma injustiça perto de você. Esta semana, faça uma ação concreta: ouvir, ajudar ou levar o assunto a quem pode agir.",
+   "oracao": "Senhor, tu vês o pequeno que ninguém defende. Livra-me da cobiça e da pressa de acompanhar a multidão. Dá-me olhos para ver a injustiça e coragem para falar com verdade e mansidão. Amém.",
+   "frase": "Assim diz o SENHOR: “Você matou e também tomou posse?” (1Rs 21:19)",
+   "chave": [
+    "1KI",
+    21,
+    19
+   ]
+  },
+  {
+   "titulo": "O manto passa adiante",
+   "passagem": [
+    "2KI",
+    2,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "MAL",
+     4,
+     5,
+     6
+    ],
+    [
+     "MAT",
+     17,
+     10,
+     13
+    ]
+   ],
+   "abertura": "Toda caminhada longa chega a uma despedida. Aqui, o profeta Elias sabe que está nos últimos passos e o discípulo Eliseu se recusa a soltá-lo. Leia reparando no que fica quando o mestre vai embora.",
+   "contexto": "Elias foi o profeta que enfrentou a idolatria em Israel, e Eliseu foi escolhido para ser seu sucessor. Agora os dois percorrem uma rota de lugares conhecidos: Gilgal, Betel, Jericó e o Jordão (v. 1-6). Os grupos de ‘filhos dos profetas’ que encontram pelo caminho já sabem que o SENHOR levará Elias naquele dia (v. 3,5). Três vezes Elias pede que Eliseu fique, e três vezes ele responde que não o deixará. Ao fim da passagem, Malaquias promete a volta de Elias, e Jesus liga essa promessa a João Batista.",
+   "ensinamento": [
+    "A cena começa com uma teimosia bonita. Elias diz: \"Por favor, fique aqui\", e Eliseu responde: \"eu não o deixarei\" (v. 6). Ele não sabe o que virá, mas sabe a quem quer seguir. Passar adiante o que recebemos costuma começar assim: alguém que caminha ao lado, de perto, por todo o trajeto, inclusive nos dias em que ir embora seria mais fácil.",
+    "No Jordão, Elias fere as águas com o manto e elas se dividem (v. 8). Eliseu pede \"uma porção dobrada do seu espírito\" (v. 9). Elias responde que o pedido é difícil e que depende de Eliseu ver a partida. Então o carro de fogo os separa, e Eliseu clama: \"Meu pai, meu pai\" (v. 12). Ele rasga as próprias roupas, em luto, e depois recolhe o manto que caiu (v. 13). O manto é sinal de continuidade, mas não faz milagre sozinho.",
+    "Por isso a pergunta de Eliseu é o centro: \"Onde está o SENHOR, o Deus de Elias?\" (v. 14). Ele fere as águas, e elas se dividem. O Deus de Elias agora é também o Deus de Eliseu. Em Malaquias, Deus promete enviar Elias antes do grande dia, e ele voltará \"os corações dos pais para os filhos\" (Ml 4:6). Jesus diz que \"Elias já veio\" e os discípulos entendem que falava de João Batista (Mt 17:12-13). A missão de preparar o caminho passa de mão em mão, e o que se passa adiante é a fidelidade a Deus, não a fama de quem a viveu."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      19,
+      19,
+      19
+     ],
+     "texto": "Elias lançou o seu manto sobre Eliseu quando o chamou. O manto que cai em 2 Reis 2 fecha um ciclo que começou ali."
+    },
+    {
+     "ref": [
+      "MAL",
+      4,
+      5,
+      6
+     ],
+     "texto": "Deus promete enviar o profeta Elias antes do grande dia do SENHOR. É a promessa que Jesus retoma ao falar de João Batista."
+    },
+    {
+     "ref": [
+      "MAT",
+      17,
+      12,
+      13
+     ],
+     "texto": "Jesus diz que Elias já veio, e os discípulos entendem que ele falava de João Batista. A missão de Elias continua em outro mensageiro."
+    },
+    {
+     "ref": [
+      "2TI",
+      2,
+      2,
+      2
+     ],
+     "texto": "Paulo pede a Timóteo que entregue a pessoas fiéis o que ouviu dele, para que elas ensinem outros. É o mesmo movimento de Eliseu: receber para passar adiante."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A ‘porção dobrada’ que Eliseu pede (v. 9) é lida por muitos estudiosos como a parte do filho mais velho na herança, o herdeiro principal. Outros leitores entendem como pedido de o dobro do poder de Elias. O texto não esclarece, e por isso o debate continua."
+   },
+   "pergunta": "O que você recebeu de alguém na fé e está passando adiante? Para quem?",
+   "pergunta_grupo": "Quem foi o ‘Elias’ da sua caminhada, e como podemos ser um ‘Elias’ para quem está começando?",
+   "pratica": "Escolha uma pessoa mais nova na fé ou na vida. Hoje, mande uma mensagem ou ligue, contando uma coisa que Deus ensinou a você.",
+   "oracao": "Senhor, Deus de Elias e Deus de Eliseu, obrigado pelos que caminharam comigo. Ensina-me a ficar perto e a não soltar. Mostra a quem posso entregar o que recebi. Que eu passe adiante a fé em ti, não a minha fama. Amém.",
+   "frase": "Onde está o SENHOR, o Deus de Elias? (2Rs 2:14)",
+   "chave": [
+    "2KI",
+    2,
+    9
+   ]
+  }
+ ],
+ "cover": "arvore",
+ "deuterocanonico": false
+}

@@ -1,0 +1,1655 @@
+{
+ "licoes": {
+  "10": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "O jejum que Deus escolhe",
+    "passagem": [
+     "ISA",
+     58,
+     1,
+     12
+    ],
+    "chave": [
+     "ISA",
+     58,
+     6
+    ],
+    "apoio": [
+     [
+      "MAT",
+      25,
+      35,
+      40
+     ]
+    ],
+    "abertura": "O povo jejua com seriedade e reclama: Deus não vê. A resposta é incômoda. Deus olha para o dia do jejum e mostra o que acontece nele: busca do próprio prazer, opressão, contendas. Entre as ordens que ele dá, até o dedo apontado aparece. Leia com calma e pergunte onde a sua fé chega à rua.",
+    "contexto": "Esta parte de Isaías fala a um povo religioso e dedicado. O texto diz que eles buscam a Deus dia a dia e têm prazer em se aproximar dele (v. 2). Não é um povo que abandonou a prática. O problema é o que acontece junto com ela. No dia do jejum, eles buscam o próprio prazer e oprimem os trabalhadores (v. 3). Jejuam, mas o jejum termina em contendas e rixas (v. 4). Por isso a ordem de Deus ao profeta é forte: clamar como uma trombeta e declarar ao povo os seus pecados (v. 1). A crítica não é contra jejuar. É contra um jejum que não toca a vida de quem está ao lado.",
+    "ensinamento": [
+     "A queixa do povo é honesta: ‘Por que jejuamos, e o Senhor não vê?’ (v. 3). Deus responde com perguntas. Um dia de cabeça inclinada, pano de saco e cinzas é o jejum que ele escolheu (v. 5)? A cena externa de humildade não basta quando os trabalhadores são oprimidos no mesmo dia. A resposta não despreza a oração nem o jejum. Ela pergunta o que eles produzem na vida das outras pessoas.",
+     "Então vem a descrição do jejum que Deus quer: \"soltar as correntes da maldade, desatar as correias do jugo, deixar livres os oprimidos\" (v. 6). Depois fica ainda mais concreto: repartir o pão com o faminto, trazer para casa os pobres desabrigados, cobrir o nu e não se esconder \"da sua própria carne\" (v. 7). São gestos de justiça e de proximidade. O último é discreto e difícil: não fugir do parente que precisa de nós. Os versículos seguintes pedem ainda que se tire do meio o apontar do dedo e o falar maldosamente (v. 9).",
+     "A promessa que segue é bonita: a luz romperá como a manhã, a cura surgirá, e Deus dirá: \"Aqui estou\" (v. 8-9). Note a condição: o texto diz \"Se você tirar do seu meio o jugo\" e \"se você derramar a sua alma para o faminto\", então a luz nascerá (v. 9-10). Não é uma fórmula de prosperidade nem uma moeda de troca para obrigar Deus. É o retrato de uma vida em que Deus está presente enquanto o cuidado circula. Quem se doa será \"como um jardim regado\" (v. 11). E o fim vai além da pessoa: quem pratica isso será chamado \"Reparador de Brechas\" (v. 12), alguém que ajuda a reconstruir o que estava em ruínas. Jesus, em Mateus 25, vai nessa mesma direção: o que se faz a um dos pequeninos, se faz a ele (v. 40)."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       25,
+       35,
+       36
+      ],
+      "texto": "Fome, sede, estrangeiro, nudez, doença e prisão: Jesus reúne necessidades muito parecidas com as de Isaías 58 e diz que foi ele quem recebeu o cuidado."
+     },
+     {
+      "ref": [
+       "MAT",
+       25,
+       40,
+       40
+      ],
+      "texto": "\"Visto que o fizeram a um destes meus pequeninos irmãos, vocês o fizeram a mim.\" Aqui o cuidado concreto é ligado ao próprio Jesus, e não a um extra da vida de fé."
+     },
+     {
+      "ref": [
+       "ISA",
+       58,
+       6,
+       7
+      ],
+      "texto": "O coração da lição: soltar o jugo, repartir o pão, vestir o nu. É a definição do jejum que Deus escolhe."
+     },
+     {
+      "ref": [
+       "ISA",
+       58,
+       11,
+       12
+      ],
+      "texto": "O jardim regado e o Reparador de Brechas mostram que o cuidado alimenta quem cuida e reconstrói a comunidade."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Isaías 58 não é uma crítica isolada ao jejum. Outros profetas também denunciaram uma religião separada da justiça, como Amós e Miqueias. Muitos estudiosos veem aí um tema constante nos profetas: o culto verdadeiro anda junto com o trato justo com as pessoas. Como a leitura de cada texto varia, vale comparar com calma."
+    },
+    "pergunta": "Que prática religiosa minha precisa se transformar em um cuidado concreto por alguém perto de mim?",
+    "pergunta_grupo": "Como a nossa comunidade pode tornar visível, na semana, aquilo que celebramos juntos?",
+    "pratica": "Escolha uma prática de fé que você já faz, como orar ou jejuar. Ligue-a a um gesto concreto esta semana: um prato repartido, uma visita, um telefonema a um parente.",
+    "oracao": "Senhor, tu vês o que faço e o que deixo de fazer. Livra-me de uma fé só de aparência. Ensina-me a soltar correntes, repartir o pão e não me esconder de quem precisa de mim. Faz de mim um reparador de brechas. Amém.",
+    "frase": "Repartir o pão com o faminto e não se esconder da própria carne. (Is 58:7)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "No ensinamento 3, os versículos estão trocados: a luz que rompe como a manhã e a cura estão no v. 8, e \"Aqui estou\" está no v. 9. Já \"Se você tirar do seu meio o jugo\" está no v. 9 e \"se você derramar a sua alma para o faminto\" está no v. 10. Corrigir as referências para (v. 8-9) na promessa e (v. 9-10) na condição, ou reordenar a frase para não sugerir que a luz depende só do v. 10.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Mateus 25 mostra Jesus dizendo que \"foi ele quem recebeu o cuidado\", e que Isaías 58 tem \"necessidades muito parecidas\". Mateus lista sede, estrangeiro, doença e prisão, que não aparecem em Isaías 58. A semelhança é parcial (fome, nudez), mas a conexão afirma mais do que o texto sustenta. Reformular para \"algumas necessidades coincidem (fome e nudez)\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A abertura diz que Deus \"mostra o que acontece\" no dia do jejum e fala de \"dedo apontado\" entre as ordens de Deus. Isso está certo (v. 9), mas a abertura apresenta o povo como alguém que reclama que \"Deus não vê\" e depois afirma que a resposta é incômoda, sem problema. Nenhuma correção necessária além de revisar o tom.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto afirma que \"clamar como uma trombeta e declarar ao povo os seus pecados (v. 1)\" é ordem \"ao profeta\". O texto não nomeia o profeta, mas a ordem é dirigida a quem fala. É aceitável, mas convém dizer \"a quem fala\" ou \"ao profeta\" com cuidado.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na curiosidade, a lição cita Amós e Miqueias como tendo denunciado religião separada da justiça. Essas passagens não estão entre as fornecidas, então não foram conferidas. A marca \"debate\" está adequada, mas convém citar capítulos (ex.: Am 5; Mq 6) para o leitor verificar.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Citar a expressão exata do v. 3: \"Por que jejuamos, e o Senhor não vê?\" com aspas coerentes com o texto.",
+     "Esclarecer que o jejum de pano de saco e cinzas (v. 5) é questionado como forma isolada, não condenado em si.",
+     "Adicionar uma referência ao v. 9 (\"Aqui estou\") separadamente da luz do v. 8 para evitar confusão de versículos."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 25:35-36",
+      "sustenta": true,
+      "motivo": "Mateus lista fome, sede, estrangeiro, nudez, doença e prisão, e Jesus diz que o cuidado foi dado a ele; coincide com fome e nudez de Isaías 58, com a ressalva de que as outras necessidades não estão em Isaías."
+     },
+     {
+      "ref": "MAT 25:40",
+      "sustenta": true,
+      "motivo": "O versículo diz que o que se fez a um dos pequeninos irmãos se fez a Jesus, ligando o cuidado concreto a ele."
+     },
+     {
+      "ref": "ISA 58:6-7",
+      "sustenta": true,
+      "motivo": "Os versículos descrevem o jejum escolhido por Deus: soltar correntes, repartir o pão, cobrir o nu."
+     },
+     {
+      "ref": "ISA 58:11-12",
+      "sustenta": true,
+      "motivo": "Os versículos trazem o jardim regado e o título Reparador de Brechas, ligados a quem pratica o cuidado descrito antes."
+     }
+    ]
+   },
+   "problemas": [
+    "nota 3 do revisor; aplique as sugestões: Citar a expressão exata do v. 3: \"Por que jejuamos, e o Senhor não vê?\" com aspas coerentes com o texto.; Esclarecer que o jejum de pano de saco e cinzas (v. 5) é questionado como forma isolada, não condenado em si.; Adicionar uma referência ao v. 9 (\"Aqui estou\") separadamente da luz do v. 8 para evitar confusão de versículos.",
+    "(leve) No ensinamento 3, os versículos estão trocados: a luz que rompe como a manhã e a cura estão no v. 8, e \"Aqui estou\" está no v. 9. Já \"Se você tirar do seu meio o jugo\" está no v. 9 e \"se você derramar a sua alma para o faminto\" está no v. 10. Corrigir as referências para (v. 8-9) na promessa e (v. 9-10) na condição, ou reordenar a frase para não sugerir que a luz depende só do v. 10.",
+    "(leve) A lição diz que Mateus 25 mostra Jesus dizendo que \"foi ele quem recebeu o cuidado\", e que Isaías 58 tem \"necessidades muito parecidas\". Mateus lista sede, estrangeiro, doença e prisão, que não aparecem em Isaías 58. A semelhança é parcial (fome, nudez), mas a conexão afirma mais do que o texto sustenta. Reformular para \"algumas necessidades coincidem (fome e nudez)\".",
+    "(leve) A abertura diz que Deus \"mostra o que acontece\" no dia do jejum e fala de \"dedo apontado\" entre as ordens de Deus. Isso está certo (v. 9), mas a abertura apresenta o povo como alguém que reclama que \"Deus não vê\" e depois afirma que a resposta é incômoda, sem problema. Nenhuma correção necessária além de revisar o tom.",
+    "(leve) O contexto afirma que \"clamar como uma trombeta e declarar ao povo os seus pecados (v. 1)\" é ordem \"ao profeta\". O texto não nomeia o profeta, mas a ordem é dirigida a quem fala. É aceitável, mas convém dizer \"a quem fala\" ou \"ao profeta\" com cuidado.",
+    "(leve) Na curiosidade, a lição cita Amós e Miqueias como tendo denunciado religião separada da justiça. Essas passagens não estão entre as fornecidas, então não foram conferidas. A marca \"debate\" está adequada, mas convém citar capítulos (ex.: Am 5; Mq 6) para o leitor verificar."
+   ],
+   "revisao_manual": "2026-12-18 (só sugestões de estilo)"
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Um broto no tronco cortado",
+    "passagem": [
+     "ISA",
+     11,
+     1,
+     10
+    ],
+    "apoio": [
+     [
+      "ROM",
+      15,
+      12,
+      13
+     ]
+    ],
+    "abertura": "Quem já viu um tronco cortado sabe como ele parece: fim de história. Isaías olha para um tronco assim e enxerga outra coisa. Leia o texto devagar e repare no que aparece onde ninguém esperava.",
+    "contexto": "Antes deste trecho, Isaías descreve o orgulho dos poderosos como uma floresta derrubada (Is 10:33-34). Em contraste, a família de Jessé, pai do rei Davi, aparece como um tronco que parece sem vida. A imagem sugere que a linhagem real, antes gloriosa, estava reduzida a quase nada. Mesmo assim, o profeta anuncia que um broto sairá dali (v. 1). Cristãos de diferentes tradições leem essa promessa em Jesus, descendente de Davi. Judeus também veem aqui a esperança de um rei justo que Deus levantaria. O texto fala de justiça, de paz e de uma terra transformada.",
+    "ensinamento": [
+     "O texto começa pequeno: \"Um broto sairá do tronco de Jessé\" (v. 1). Um broto é frágil, mas é sinal de vida. Deus não começa pelo que é grande e barulhento. Começa pelo que parece acabado. Sobre esse broto repousa o Espírito do SENHOR, descrito com sabedoria, entendimento, conselho, poder, conhecimento e temor (v. 2). Não é um governante que se apoia só na própria força.",
+     "Depois vem a justiça. Esse rei \"não julgará pelo que os seus olhos veem, nem decidirá pelo que os seus ouvidos ouvem\" (v. 3). Ele não se deixa levar por aparências nem por boatos. Em vez disso, \"julgará os pobres com justiça\" (v. 4). Os que costumam ser ignorados passam a ser o centro da decisão. O mesmo versículo diz que ele ferirá a terra com a vara da sua boca e matará o ímpio: a justiça que defende os humildes também enfrenta o mal. A justiça e a fidelidade são o cinto dele (v. 5), ou seja, fazem parte de quem ele é e de como age.",
+     "Por fim, a paz chega à criação inteira: o lobo com o cordeiro, o leão comendo palha, a criança brincando perto da toca da naja (v. 6-8). Muitos leitores entendem essas imagens como poesia sobre uma paz que alcança tudo o que Deus fez. O motivo é dito no v. 9: a terra estará \"cheia do conhecimento do SENHOR, como as águas cobrem o mar\". E a esperança não fica restrita a um povo: as nações buscarão a raiz de Jessé (v. 10). Paulo cita essa promessa em Romanos para dizer que os gentios colocarão nele a sua esperança (Rm 15:12)."
+    ],
+    "palavra_chave": {
+     "termo": "Broto (hebraico khoter)",
+     "texto": "A palavra traduzida por \"broto\" no v. 1 indica um ramo fino e novo, que sai de um tronco ou de uma raiz. É uma palavra rara no Antigo Testamento. A imagem é de vida que reaparece onde parecia haver só um toco."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "ROM",
+       15,
+       12,
+       12
+      ],
+      "texto": "Paulo cita Isaías e diz que \"Surgirá a raiz de Jessé\", e que nele os gentios colocarão a sua esperança. Mostra que a promessa do broto alcança também povos que não eram da família de Jessé."
+     },
+     {
+      "ref": [
+       "ROM",
+       15,
+       13,
+       13
+      ],
+      "texto": "\"Que o Deus da esperança os encha de toda alegria e paz ao crerem.\" A paz do reinado de Isaías 11 é apresentada aqui como algo que Deus dá a quem confia nele, pelo poder do Espírito Santo."
+     },
+     {
+      "ref": [
+       "ISA",
+       11,
+       10,
+       10
+      ],
+      "texto": "O v. 10 repete a imagem da raiz de Jessé e diz que as nações a buscarão. Ele liga a cena do broto à esperança dos povos, o que prepara a citação de Paulo."
+     },
+     {
+      "ref": [
+       "ISA",
+       11,
+       9,
+       9
+      ],
+      "texto": "\"A terra estará cheia do conhecimento do SENHOR, como as águas cobrem o mar.\" Esse versículo dá a razão da paz: onde Deus é conhecido, ninguém faz mal nem destrói."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O texto fala de \"tronco de Jessé\" e não do rei Davi. Alguns estudiosos entendem que a escolha lembra a origem simples da dinastia, que veio de um homem de Belém, e não da glória do palácio. Outros veem aí apenas um modo poético de falar da família real."
+    },
+    "pergunta": "Onde na sua vida existe um tronco cortado, uma área que parece sem futuro, e que broto pequeno você consegue notar ali?",
+    "pergunta_grupo": "O que muda no jeito de lidar com os pobres e com os humildes quando se pensa em julgar \"sem se guiar pelas aparências\" (v. 3-4)?",
+    "pratica": "Escolha hoje uma situação que parece encerrada. Leia o v. 1 em voz alta e escreva uma frase pedindo a Deus que mostre qualquer sinal pequeno de vida ali.",
+    "oracao": "Deus da esperança, tu fazes brotar vida onde só vejo um toco. Dá-me olhos que não julguem pelas aparências e um coração atento aos pobres. Enche-me de alegria e de paz, para que eu transborde de esperança. Amém.",
+    "frase": "Um broto sairá do tronco de Jessé, e um renovo das suas raízes dará fruto. (Is 11:1)",
+    "chave": [
+     "ISA",
+     11,
+     1
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "Na palavra-chave, a afirmação de que o termo hebraico aparece só em Is 11:1 e em mais um lugar, em Provérbios, é dado lexical não verificável no texto fornecido e apresentado com certeza (khoter ocorre em Is 11:1 e Pv 14:3). Corrija: remova a contagem de ocorrências ou atribua-a com cautela.",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "No contexto, \"a família de Jessé... aparece como um tronco que parece sem vida\" e \"linhagem real, antes gloriosa, estava reduzida a quase nada\" é interpretação apresentada como fato; o texto só diz \"tronco de Jessé\". Corrija: apresente como leitura comum (\"muitos leitores entendem\").",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Rm 15:13, a lição diz que a paz do reinado de Isaías 11 é apresentada em Paulo como dom de Deus; o versículo não menciona o reinado de Is 11, e a ligação é inferida. Corrija: diga que Paulo ora para que Deus dê alegria e paz, e que isso ecoa a esperança do trecho.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"Surgirá a raiz de Jessé\" é fragmento verdadeiro de Rm 15:12, mas o texto diz que ele \"se levanta para governar sobre os gentios\"; a lição omite esse governo. Corrija: inclua a ideia de governo sobre os gentios.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Is 11:9, explicitar que o versículo fala do \"meu santo monte\" e que o conhecimento de Deus é o motivo da ausência de mal.",
+     "Considerar citar com mais precisão o v. 4: \"julgará os pobres com justiça\" aparece junto de \"decidirá com equidade a favor dos humildes\".",
+     "A afirmação sobre o v. 4, \"os que costumam ser ignorados passam a ser o centro da decisão\", é interpretação e poderia ser suavizada."
+    ],
+    "conexoes": [
+     {
+      "ref": "ROM 15:12",
+      "sustenta": true,
+      "motivo": "Paulo cita Isaías, e o texto diz que os gentios colocarão nele a sua esperança, o que apoia a ligação."
+     },
+     {
+      "ref": "ROM 15:13",
+      "sustenta": true,
+      "motivo": "O versículo fala do Deus da esperança que dá alegria e paz pelo poder do Espírito Santo; a ligação com Is 11 é temática e razoável."
+     },
+     {
+      "ref": "ISA 11:10",
+      "sustenta": true,
+      "motivo": "O versículo diz que as nações buscarão a raiz de Jessé, e isso prepara a citação de Paulo."
+     },
+     {
+      "ref": "ISA 11:9",
+      "sustenta": true,
+      "motivo": "O versículo diz que não farão mal nem destruirão, pois a terra estará cheia do conhecimento do SENHOR."
+     }
+    ]
+   },
+   "problemas": [
+    "Na palavra-chave, a afirmação de que o termo hebraico aparece só em Is 11:1 e em mais um lugar, em Provérbios, é dado lexical não verificável no texto fornecido e apresentado com certeza (khoter ocorre em Is 11:1 e Pv 14:3). Corrija: remova a contagem de ocorrências ou atribua-a com cautela.",
+    "(leve) No contexto, \"a família de Jessé... aparece como um tronco que parece sem vida\" e \"linhagem real, antes gloriosa, estava reduzida a quase nada\" é interpretação apresentada como fato; o texto só diz \"tronco de Jessé\". Corrija: apresente como leitura comum (\"muitos leitores entendem\").",
+    "(leve) Na conexão de Rm 15:13, a lição diz que a paz do reinado de Isaías 11 é apresentada em Paulo como dom de Deus; o versículo não menciona o reinado de Is 11, e a ligação é inferida. Corrija: diga que Paulo ora para que Deus dê alegria e paz, e que isso ecoa a esperança do trecho.",
+    "(leve) A citação \"Surgirá a raiz de Jessé\" é fragmento verdadeiro de Rm 15:12, mas o texto diz que ele \"se levanta para governar sobre os gentios\"; a lição omite esse governo. Corrija: inclua a ideia de governo sobre os gentios."
+   ],
+   "revisao_manual": "2026-12-18"
+  },
+  "9": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Venham às águas, sem dinheiro",
+    "passagem": [
+     "ISA",
+     55,
+     1,
+     11
+    ],
+    "apoio": [
+     [
+      "JHN",
+      7,
+      37,
+      38
+     ]
+    ],
+    "abertura": "Imagine um vendedor de feira gritando: ‘Quem tem sede, venha! Não precisa de dinheiro!’ É assim que Isaías 55 começa. Deus não faz uma cobrança, faz um convite. E ele pergunta o que quase todos nós já nos perguntamos em silêncio: por que correr atrás do que não sacia?",
+    "contexto": "Estamos na última parte do livro de Isaías, que muitos estudiosos ligam ao tempo do exílio na Babilônia, quando o povo vivia longe de casa e cansado. Depois do sofrimento do servo no capítulo 53 e da promessa de restauração no capítulo 54, o capítulo 55 é o convite aberto a todos. A cena lembra o mercado de uma cidade antiga, com vendedores anunciando água, vinho e leite. Mas aqui o preço é zero. A água era um bem precioso em terras secas, e a sede era uma imagem comum para a necessidade profunda da alma. O texto também lembra a aliança com Davi (v. 3), a promessa de que Deus seria fiel à sua casa. Agora essa fidelidade se abre para um povo mais amplo.",
+    "ensinamento": [
+     "O convite começa com a sede: \"Venham às águas, todos os que têm sede!\" (v. 1). Quem não tem dinheiro é chamado de modo especial. O que Deus oferece não se compra com mérito nem com esforço. Em seguida vem a pergunta que desmonta nossas rotinas: \"Por que vocês gastam dinheiro naquilo que não é pão, e o seu trabalho naquilo que não satisfaz?\" (v. 2). Não é uma bronca. É a voz de alguém que vê o cansaço e quer oferecer algo melhor: ouvir, comer o que é bom, deixar a alma se deliciar.",
+     "Depois vem o chamado a buscar: \"Busquem o SENHOR enquanto ele pode ser achado. Invoquem-no enquanto ele está perto\" (v. 6). O convite pede resposta, e pede uma volta: abandonar o caminho errado e se voltar para Deus, que \"perdoará generosamente\" (v. 7). Logo depois, Deus admite que ele é maior do que nossa conta: \"os meus pensamentos não são os pensamentos de vocês\" (v. 8). Isso não é desculpa para desistir de entender. É um alívio: não somos nós que sustentamos o mundo com nossos cálculos, e a misericórdia dele pode ser maior do que a que imaginamos.",
+     "O trecho termina com a imagem da chuva. Ela desce, rega a terra, faz brotar e dá \"semente ao semeador e pão ao que come\" (v. 10). Assim a palavra de Deus \"não voltará para mim vazia\" (v. 11). A chuva não cai por cair: acaba em pão na mesa. A palavra de Deus também quer chegar à vida concreta. Em João 7:37-38, Jesus ecoa esse convite no último dia da festa: \"Se alguém tem sede, venha a mim e beba!\" Cristãos de diferentes tradições veem nessa cena o cumprimento da oferta de Isaías: a água que Deus dá é uma vida que flui de dentro."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "JHN",
+       7,
+       37,
+       38
+      ],
+      "texto": "Jesus faz em pé, no último dia da festa, o mesmo convite de Isaías: \"Se alguém tem sede, venha a mim e beba!\" A sede continua sendo a porta de entrada, e a água agora corre de dentro de quem crê."
+     },
+     {
+      "ref": [
+       "PSA",
+       63,
+       1,
+       1
+      ],
+      "texto": "O salmista diz que sua alma tem sede de Deus numa terra seca. Dá voz à sede que Isaías 55 reconhece e a que o convite responde."
+     },
+     {
+      "ref": [
+       "JER",
+       2,
+       13,
+       13
+      ],
+      "texto": "Jeremias diz que o povo abandonou a fonte de águas vivas e cavou cisternas rachadas. É o outro lado da pergunta de Isaías sobre gastar com o que não satisfaz."
+     },
+     {
+      "ref": [
+       "JHN",
+       4,
+       13,
+       14
+      ],
+      "texto": "Jesus diz à mulher no poço que quem beber da água que ele dá nunca mais terá sede. A água oferecida por Deus sacia de um modo que a água do poço não consegue."
+     },
+     {
+      "ref": [
+       "REV",
+       22,
+       17,
+       17
+      ],
+      "texto": "A Bíblia termina com o mesmo convite: quem tem sede venha, e quem quiser receba de graça a água da vida. O fim da história repete o gesto aberto de Isaías 55."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A expressão ‘as firmes misericórdias de Davi’ (v. 3) remete à aliança de Deus com Davi. Muitos estudiosos notam que, em Isaías 55, a promessa antes feita à casa real passa a ser oferecida a todo o povo."
+    },
+    "pergunta": "Em que você tem gastado tempo, dinheiro ou energia sem que isso o sacie de verdade?",
+    "pergunta_grupo": "O que torna difícil aceitar algo que é dado de graça, e como podemos ajudar uns aos outros a receber?",
+    "pratica": "Anote duas coisas em que você gasta muito tempo ou dinheiro e que o deixam vazio. Hoje, troque dez minutos de uma delas por ler Isaías 55:1-3 em silêncio.",
+    "oracao": "Senhor, tenho sede e nem sempre sei do quê. Perdoa-me por correr atrás do que não me sacia. Ensina-me a ouvir, a vir a ti e a receber de graça o que só tu podes dar. Que a tua palavra faça brotar vida em mim. Amém.",
+    "frase": "Venham às águas, todos os que têm sede! (Is 55:1)",
+    "chave": [
+     "ISA",
+     55,
+     1
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Em 'Quem não tem dinheiro é chamado de modo especial' (ensinamento 1): o v. 1 chama todos os que têm sede e inclui quem não tem dinheiro, mas não diz 'de modo especial'. Reformular para 'quem não tem dinheiro também é chamado'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, 'A cena lembra o mercado de uma cidade antiga, com vendedores anunciando água, vinho e leite' apresenta como fato um pano de fundo que o texto não afirma. Suavizar com 'pode lembrar'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação 'perdoará generosamente' (v. 7) está correta, mas o sujeito do perdão aparece no trecho sem esclarecer que o v. 7 fala de Deus na terceira pessoa. Detalhe de estilo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz a tag 'consenso', mas a leitura de que a promessa davídica passa a todo o povo é apresentada com 'muitos estudiosos notam', o que é uma interpretação e não consenso. Trocar a tag para algo como 'debate' ou 'leitura comum'.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de João 7:37-38, citar também o v. 38 (\"do seu interior fluirão rios de água viva\"), que sustenta a frase sobre a água correndo de dentro de quem crê.",
+     "Na conexão do Salmo 63:1, mencionar que o salmo é de Davi no deserto de Judá, o que reforça a imagem da terra seca."
+    ],
+    "conexoes": [
+     {
+      "ref": "JHN 7:37-38",
+      "sustenta": true,
+      "motivo": "Jesus clama no último dia da festa 'Se alguém tem sede, venha a mim e beba!' e fala de rios de água viva do interior de quem crê."
+     },
+     {
+      "ref": "PSA 63:1",
+      "sustenta": true,
+      "motivo": "A alma do salmista tem sede de Deus em terra seca e exausta, sem água."
+     },
+     {
+      "ref": "JER 2:13",
+      "sustenta": true,
+      "motivo": "O povo abandonou a fonte de águas vivas e cavou cisternas rachadas que não retêm água, o contraste com gastar no que não satisfaz."
+     },
+     {
+      "ref": "JHN 4:13-14",
+      "sustenta": true,
+      "motivo": "Quem beber da água que Jesus dá nunca mais terá sede, ao contrário da água do poço."
+     },
+     {
+      "ref": "REV 22:17",
+      "sustenta": true,
+      "motivo": "Quem tem sede venha, e quem quiser beba de graça da água da vida, o mesmo convite gratuito."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Em 'Quem não tem dinheiro é chamado de modo especial' (ensinamento 1): o v. 1 chama todos os que têm sede e inclui quem não tem dinheiro, mas não diz 'de modo especial'. Reformular para 'quem não tem dinheiro também é chamado'.",
+    "(leve) No contexto, 'A cena lembra o mercado de uma cidade antiga, com vendedores anunciando água, vinho e leite' apresenta como fato um pano de fundo que o texto não afirma. Suavizar com 'pode lembrar'.",
+    "(leve) A citação 'perdoará generosamente' (v. 7) está correta, mas o sujeito do perdão aparece no trecho sem esclarecer que o v. 7 fala de Deus na terceira pessoa. Detalhe de estilo.",
+    "(leve) A curiosidade traz a tag 'consenso', mas a leitura de que a promessa davídica passa a todo o povo é apresentada com 'muitos estudiosos notam', o que é uma interpretação e não consenso. Trocar a tag para algo como 'debate' ou 'leitura comum'."
+   ]
+  },
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Um sinal chamado Emanuel",
+    "passagem": [
+     "ISA",
+     7,
+     10,
+     16
+    ],
+    "chave": [
+     "ISA",
+     7,
+     14
+    ],
+    "apoio": [
+     [
+      "MAT",
+      1,
+      22,
+      23
+     ]
+    ],
+    "abertura": "Quando o medo aperta, é fácil falar bonito e não confiar. Acaz, rei de Judá, estava cercado de ameaças. Deus lhe ofereceu um sinal, e ele recusou com uma frase religiosa. Mesmo assim, Deus deu o sinal. Vale reparar no nome dele.",
+    "contexto": "Isaías fala a Acaz, rei da casa de Davi, num momento de pânico. O texto não nomeia aqui os ‘dois reis’ (v. 16), mas a ameaça de dois reis contra Judá é uma leitura comum do cenário, que o trecho anterior (Is 7:3-9) ajuda a compor. Nesse trecho anterior, fora da nossa passagem, o profeta já chamava o rei a confiar em Deus. Agora o próprio Senhor oferece um sinal: “peça-o nas profundezas, ou nas alturas em cima” (v. 11). A resposta de Acaz soa piedosa: “Eu não pedirei. Não tentarei o SENHOR.” (v. 12). Mas, ao que o texto indica, a recusa era uma forma de não confiar e de buscar outra saída. Por isso o profeta se dirige a toda a ‘casa de Davi’ (v. 13).",
+    "ensinamento": [
+     "Acaz usa uma frase correta no lugar errado. Não tentar a Deus é bom, mas aqui o próprio Deus tinha mandado pedir. Recusar virou uma forma de desobedecer. Isaías reage com uma pergunta: ‘Não lhes basta provar a paciência dos homens, para que provem também a paciência do meu Deus?’ (v. 13). Mesmo assim, o Senhor não retira a oferta: “o próprio Senhor lhes dará um sinal” (v. 14). A graça não depende de o rei merecer.",
+     "O sinal é um menino: “a virgem conceberá e dará à luz um filho, e chamará o seu nome Emanuel” (v. 14). Cristãos de diferentes tradições, e também leitores judeus, entendem esse versículo de modos diferentes. Muitos estudiosos, e parte dos leitores da tradição judaica, veem um sinal para o tempo de Acaz, um menino que nasceria logo, antes de a terra dos dois reis ser desamparada (v. 16). A palavra hebraica usada pode indicar uma moça jovem, e a antiga tradução grega usou uma palavra que significa virgem. Mateus lê a profecia em Jesus: “Eis que a virgem ficará grávida” (Mt 1:23). Muitos cristãos entendem que, para ele, o sinal alcança seu sentido mais pleno no nascimento de Cristo.",
+     "Em qualquer leitura, o centro é o nome. Emanuel quer dizer, nas palavras de Mateus, “Deus conosco” (Mt 1:23). Deus não promete apenas tirar o perigo. Promete estar junto. O menino é a prova de que a casa de Davi não foi esquecida, mesmo quando seu rei não confia. Esse nome serve a quem hoje também negocia com o medo: a presença de Deus não é um prêmio por ter fé perfeita, é o sinal que ele mesmo oferece."
+    ],
+    "palavra_chave": {
+     "termo": "Emanuel (hebraico ‘immanu ’el)",
+     "texto": "O nome junta ‘conosco’ e ‘Deus’. Mateus o traduz como “Deus conosco” (Mt 1:23). Não é só um título: é uma declaração de que Deus está ao lado do seu povo."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       8,
+       10,
+       10
+      ],
+      "texto": "Isaías fala dos conselhos das nações que dão em nada e termina com a razão: “pois Deus está conosco”. O nome do menino volta como resposta ao medo."
+     },
+     {
+      "ref": [
+       "PSA",
+       46,
+       1,
+       2
+      ],
+      "texto": "O salmo chama Deus de refúgio e fortaleza, socorro bem presente na angústia. Por isso o povo diz “não temeremos”, ainda que a terra mude."
+     },
+     {
+      "ref": [
+       "MAT",
+       28,
+       20,
+       20
+      ],
+      "texto": "Jesus encerra o evangelho dizendo: “Eis que estou com vocês sempre, até o fim dos tempos.” É o eco final do ‘Deus conosco’ que Mateus abriu no capítulo 1."
+     },
+     {
+      "ref": [
+       "PSA",
+       23,
+       4,
+       4
+      ],
+      "texto": "“Não temerei mal algum, pois tu estás comigo.” O motivo para não ter medo, aqui como em Isaías, é a presença."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A palavra hebraica ‘almah’ costuma indicar uma moça jovem em idade de casar, sem destacar por si só a virgindade. A antiga tradução grega do Antigo Testamento a verteu por ‘parthenos’, virgem, e Mateus usa esse sentido. Por isso as tradições leem o versículo de modos distintos."
+    },
+    "pergunta": "Em que medo você precisa lembrar hoje que Deus está conosco?",
+    "pergunta_grupo": "Por que às vezes recusamos ajuda de Deus com palavras que parecem piedosas? Como reconhecer isso em nós?",
+    "pratica": "Escolha um medo que o acompanha esta semana. Diga o nome dele em voz alta e depois repita: ‘Deus conosco’. Faça isso sempre que ele voltar.",
+    "oracao": "Senhor, tantas vezes eu falo de fé e confio em outras saídas. Perdoa minha desconfiança. Obrigado por oferecer um sinal mesmo quando eu recuso. Ensina-me a viver com a certeza de que estás comigo. Amém.",
+    "frase": "O próprio Senhor lhes dará um sinal: Emanuel, Deus conosco. (Is 7:14)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, a lição cita “o próprio Senhor lhes dará um sinal” entre aspas como parte do v. 14, mas no ensinamento 1 ela vem logo após a pergunta do v. 13 e a lição diz que Deus 'não retira a oferta'. O v. 14 é dito por Isaías, não diretamente por Deus; a ideia de que a oferta não foi retirada é aceitável, mas a atribuição fica um pouco solta. Reforçar que é o profeta quem anuncia.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em 'Mas, ao que o texto indica, a recusa era uma forma de não confiar e de buscar outra saída', a busca de 'outra saída' não aparece em Is 7:10-16; é inferência vinda de fora da passagem. Marcar como leitura ou citar a fonte.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A palavra_chave diz que Emanuel 'é uma declaração de que Deus está ao lado do seu povo' e a lição afirma que 'o menino é a prova de que a casa de Davi não foi esquecida'; isso é interpretação, não está dito no texto. Apresentar como leitura.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, 'Deus lhe ofereceu um sinal, e ele recusou' está correto; considere citar Is 7:11-12 para ancorar.",
+     "Na curiosidade, a tag 'debate' está bem usada; manter a ressalva de que tradições leem de modos distintos.",
+     "Na conexão com Mt 28:20, o 'Deus conosco' de Mt 1:23 é ecoado pela promessa de presença; a lição poderia mencionar que é uma ligação feita pelo evangelista na estrutura do livro, como leitura comum."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 8:10",
+      "sustenta": true,
+      "motivo": "O texto termina com 'pois Deus está conosco', o mesmo sentido do nome Emanuel, em resposta aos conselhos das nações."
+     },
+     {
+      "ref": "PSA 46:1-2",
+      "sustenta": true,
+      "motivo": "O salmo diz que Deus é refúgio, fortaleza e socorro bem presente, e por isso 'não temeremos'."
+     },
+     {
+      "ref": "MAT 28:20",
+      "sustenta": true,
+      "motivo": "Jesus diz 'Eis que estou com vocês sempre, até o fim dos tempos', ligação de presença com o 'Deus conosco' de Mt 1:23."
+     },
+     {
+      "ref": "PSA 23:4",
+      "sustenta": true,
+      "motivo": "O texto diz 'não temerei mal algum, pois tu estás comigo', ligando a ausência de medo à presença de Deus."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, a lição cita “o próprio Senhor lhes dará um sinal” entre aspas como parte do v. 14, mas no ensinamento 1 ela vem logo após a pergunta do v. 13 e a lição diz que Deus 'não retira a oferta'. O v. 14 é dito por Isaías, não diretamente por Deus; a ideia de que a oferta não foi retirada é aceitável, mas a atribuição fica um pouco solta. Reforçar que é o profeta quem anuncia.",
+    "(leve) Em 'Mas, ao que o texto indica, a recusa era uma forma de não confiar e de buscar outra saída', a busca de 'outra saída' não aparece em Is 7:10-16; é inferência vinda de fora da passagem. Marcar como leitura ou citar a fonte.",
+    "(leve) A palavra_chave diz que Emanuel 'é uma declaração de que Deus está ao lado do seu povo' e a lição afirma que 'o menino é a prova de que a casa de Davi não foi esquecida'; isso é interpretação, não está dito no texto. Apresentar como leitura."
+   ]
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Não quebrará a cana rachada",
+    "passagem": [
+     "ISA",
+     42,
+     1,
+     9
+    ],
+    "apoio": [
+     [
+      "MAT",
+      12,
+      18,
+      21
+     ]
+    ],
+    "abertura": "Quase todo mundo conhece a sensação de estar por um fio: cansado, rachado por dentro, com pouca chama. Neste texto, Deus apresenta alguém que sabe lidar com isso. Ele traz justiça ao mundo, mas não pisa em quem já está frágil.",
+    "contexto": "Isaías 42 abre uma série de textos que muitos chamam de cânticos do servo. Aqui Deus fala em voz alta e apresenta seu servo diante das nações (v. 1). O povo ao qual o livro se dirige vive sob o peso do juízo e do exílio, e precisa ouvir que Deus ainda tem um plano. A cana rachada e o pavio que fumega são imagens simples: uma haste de planta já danificada e uma lamparina quase apagada. Ninguém dá valor a elas, e é justamente delas que o texto fala. Quem é esse servo? Há leituras diferentes. Algumas veem nele o próprio Israel, chamado a ser luz. Outras veem uma figura futura, escolhida por Deus. Mateus 12 cita este trecho e o aplica a Jesus.",
+    "ensinamento": [
+     "O texto começa com uma apresentação: \"Eis o meu servo, a quem sustento, o meu escolhido, em quem a minha alma se agrada\" (v. 1). Deus põe o seu Espírito sobre ele e lhe dá uma missão: trazer justiça às nações. Seria de esperar um método barulhento. Mas \"Ele não gritará, nem levantará a sua voz\" (v. 2). A justiça deste servo não vem de espetáculo nem de pressão. Vem de outro jeito de agir.",
+     "O centro da cena está no v. 3: \"Ele não quebrará a cana rachada. Ele não apagará o pavio que fumega.\" Pense em quem está assim hoje: alguém esgotado, ferido, com a fé quase sem chama. O servo não descarta essa pessoa nem a quebra para seguir em frente. Ao mesmo tempo, o texto diz que \"Ele não falhará nem desanimará\" (v. 4). Delicadeza e firmeza caminham juntas. A gentileza dele não é fraqueza, e a determinação dele não é dureza.",
+     "Depois a voz de Deus se dirige ao servo: \"farei de você uma aliança para o povo, como uma luz para as nações, para abrir os olhos dos cegos, para tirar os prisioneiros do calabouço\" (v. 6-7). Cristãos de diferentes tradições leem a identidade do servo de modos variados, como Israel ou como uma figura futura. Mateus cita o trecho e o aplica a Jesus (Mt 12:18-21), que cura e acolhe sem alarde. Seja qual for a leitura, a pergunta chega até nós: onde eu sou cana rachada, e como trato quem está assim?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       49,
+       6,
+       6
+      ],
+      "texto": "No segundo cântico do servo, a missão de ser luz para as nações volta e se amplia: o servo leva a salvação até os confins da terra."
+     },
+     {
+      "ref": [
+       "ISA",
+       53,
+       3,
+       3
+      ],
+      "texto": "O servo é descrito como desprezado e rejeitado pelos homens. Quem conhece a dor sabe tratar com cuidado quem está ferido."
+     },
+     {
+      "ref": [
+       "PSA",
+       34,
+       18,
+       18
+      ],
+      "texto": "\"O SENHOR está perto dos que têm o coração quebrantado.\" O salmo diz em outras palavras o que a imagem da cana rachada mostra: Deus se aproxima de quem está fragilizado."
+     },
+     {
+      "ref": [
+       "MAT",
+       12,
+       18,
+       21
+      ],
+      "texto": "Mateus cita Isaías quase por inteiro e o aplica a Jesus, que acabara de se retirar e curar sem fazer alarde. Muitos leitores veem aí o cumprimento do servo manso."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A identidade do servo em Isaías é discutida há séculos. Algumas leituras apontam para Israel como povo, outras para um indivíduo, outras para os dois níveis. Mateus aplica o texto a Jesus, e por isso muitos cristãos o leem como um retrato dele."
+    },
+    "pergunta": "Onde você se sente cana rachada ou pavio quase apagado, e como trata quem está assim ao seu redor?",
+    "pergunta_grupo": "Que diferença faz uma justiça que não grita nem esmaga? Como isso pode mudar a forma como tratamos quem erra ou está cansado?",
+    "pratica": "Pense em uma pessoa que está frágil agora. Hoje, mande uma mensagem curta ou faça uma visita, sem conselhos prontos, só presença.",
+    "oracao": "Senhor, tu não quebras a cana rachada nem apagas o pavio que fumega. Cuida de onde estou frágil e cansado. Ensina-me a tratar os outros com a mesma delicadeza, sem perder a firmeza do bem. Amém.",
+    "frase": "Ele não quebrará a cana rachada. Ele não apagará o pavio que fumega. (Is 42:3)",
+    "chave": [
+     "ISA",
+     42,
+     3
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A conexão com Mateus diz que Mateus cita Isaías \"quase por inteiro\", mas Mt 12:18-21 cita apenas Is 42:1-4 (com variações), não o trecho todo da passagem (v. 1-9). Corrigir para \"cita os primeiros versos (Is 42:1-4)\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"Ele não falhará nem desanimará\" (v. 4) está entre aspas duplas, mas o texto real diz \"Ele não falhará nem desanimará, até que tenha estabelecido a justiça na terra\"; a citação está correta, só truncada. Basta fechar a frase com reticências ou mostrar o complemento.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Is 53:3 conclui que \"quem conhece a dor sabe tratar com cuidado quem está ferido\", o que o versículo não afirma; ele só descreve o servo como desprezado e familiarizado com a enfermidade. Corrigir para apresentar isso como reflexão, não como afirmação do texto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Mateus, trocar \"acabara de se retirar e curar sem fazer alarde\" por uma referência mais direta a Mt 12:15-16, que não está no texto fornecido.",
+     "Na seção de ensinamento, deixar claro que \"Is 42:6-7\" é uma citação com trecho omitido (\"Eu o guardarei\"), usando reticências."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 49:6",
+      "sustenta": true,
+      "motivo": "O texto fala de dar o servo como luz para as nações e de salvação até os confins da terra, ampliando a missão de Is 42:6."
+     },
+     {
+      "ref": "ISA 53:3",
+      "sustenta": true,
+      "motivo": "O servo é desprezado e rejeitado e conhece a enfermidade; a ligação com cuidar de quem sofre é uma inferência razoável, mas não está dita no versículo."
+     },
+     {
+      "ref": "PSA 34:18",
+      "sustenta": true,
+      "motivo": "O SENHOR está perto dos que têm o coração quebrantado e salva os de espírito abatido, paralelo coerente com a cana rachada."
+     },
+     {
+      "ref": "MAT 12:18-21",
+      "sustenta": true,
+      "motivo": "Mateus cita Is 42:1-4 e a lição o aplica a Jesus, o que o contexto de Mateus apoia; a ressalva \"muitos leitores\" está adequada."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A conexão com Mateus diz que Mateus cita Isaías \"quase por inteiro\", mas Mt 12:18-21 cita apenas Is 42:1-4 (com variações), não o trecho todo da passagem (v. 1-9). Corrigir para \"cita os primeiros versos (Is 42:1-4)\".",
+    "(leve) No ensinamento, \"Ele não falhará nem desanimará\" (v. 4) está entre aspas duplas, mas o texto real diz \"Ele não falhará nem desanimará, até que tenha estabelecido a justiça na terra\"; a citação está correta, só truncada. Basta fechar a frase com reticências ou mostrar o complemento.",
+    "(leve) A conexão com Is 53:3 conclui que \"quem conhece a dor sabe tratar com cuidado quem está ferido\", o que o versículo não afirma; ele só descreve o servo como desprezado e familiarizado com a enfermidade. Corrigir para apresentar isso como reflexão, não como afirmação do texto."
+   ]
+  },
+  "8": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Pelas suas feridas fomos curados",
+    "passagem": [
+     "ISA",
+     53,
+     1,
+     12
+    ],
+    "chave": [
+     "ISA",
+     53,
+     5
+    ],
+    "apoio": [
+     [
+      "ACT",
+      8,
+      30,
+      35
+     ]
+    ],
+    "abertura": "Poucos textos do Antigo Testamento foram tão lidos, discutidos e amados quanto este. Ele fala de alguém que ninguém quis olhar e que carregou o que não era dele. Leia devagar e repare em quem fala: é um \"nós\" que descobre, tarde, o que aconteceu.",
+    "contexto": "Segundo uma divisão comum, este é o quarto dos chamados cânticos do servo no livro de Isaías. Costuma-se dizer que ele começa em Is 52:13 e termina no capítulo 53. Quem fala aqui parece ser um grupo, o \"nós\", que olha para o servo e muda de opinião. Antes pensava que ele era castigado por Deus por culpa própria (v. 4). Depois entende que ele sofria por causa dos outros (v. 5). Na tradição judaica, muitos leem o servo como o próprio povo de Israel, sofrido entre as nações, ou como um justo que sofre. Os cristãos o leem como retrato de Jesus, e o Novo Testamento já faz essa leitura. As duas formas de ler merecem respeito e atenção.",
+    "ensinamento": [
+     "O retrato começa pelo avesso do que se espera de um herói: \"Ele não tem beleza nem majestade\" (v. 2). Ele foi \"desprezado e rejeitado pelos homens, um homem de sofrimentos\" (v. 3). Ninguém o admira, e os homens escondem o rosto. O texto não esconde a dor nem a transforma em espetáculo. Mostra alguém que conhece a enfermidade por dentro e fica sozinho nela.",
+     "Depois vem a virada de olhar: \"Certamente ele tomou sobre si as nossas enfermidades e carregou os nossos sofrimentos\" (v. 4). A palavra que se repete é \"nossas\". Ele foi \"traspassado por nossas transgressões\", e \"pelas suas feridas fomos curados\" (v. 5). O servo fica calado \"como um cordeiro\" (v. 7), é contado com os transgressores (v. 12) e, mesmo sem violência alguma (v. 9), leva o peso de muitos. Cada um tinha seguido o seu caminho, e o peso de todos caiu sobre um só (v. 6).",
+     "Em Atos 8, um oficial etíope lê justamente estas linhas e pergunta: \"De quem o profeta está falando? De si mesmo, ou de outra pessoa?\" (v. 34). A pergunta dele é a mesma que se faz até hoje. Filipe, partindo desta Escritura, \"anunciou-lhe Jesus\" (v. 35). Os cristãos seguem esse caminho e veem em Jesus o servo que carrega a culpa dos outros. A leitura judaica, que enxerga o povo ou um justo sofredor, lembra que o texto nasceu de uma dor real e concreta. O texto não suaviza o sofrimento: diz que \"agradou ao SENHOR esmagá-lo\" (v. 10), e cada tradição procura entender essa frase difícil à sua maneira. Mesmo assim, o final aponta para a esperança: \"ele verá a luz e ficará satisfeito\" (v. 11). O sofrimento não tem a última palavra."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ACT",
+       8,
+       32,
+       33
+      ],
+      "texto": "O oficial etíope lê em voz alta quase as mesmas palavras de Isaías sobre o cordeiro mudo. Esse é o ponto de partida da pergunta sobre quem é o servo."
+     },
+     {
+      "ref": [
+       "ISA",
+       42,
+       1,
+       1
+      ],
+      "texto": "\"Eis o meu servo, a quem sustento.\" O primeiro cântico apresenta o servo que Deus escolheu, e o capítulo 53 mostra o preço dessa missão."
+     },
+     {
+      "ref": [
+       "PSA",
+       22,
+       6,
+       6
+      ],
+      "texto": "O salmista diz que é \"desprezado pelo povo\". É outra voz de justo sofredor, que ajuda a ouvir Isaías 53 no meio de uma tradição de oração."
+     },
+     {
+      "ref": [
+       "1PE",
+       2,
+       24,
+       24
+      ],
+      "texto": "Pedro escreve: \"Pelas suas feridas vocês foram curados\". Ele liga a frase de Isaías à cruz de Jesus. É um exemplo antigo da leitura cristã."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Quem é o servo de Isaías 53 é uma pergunta antiga. Muitos leitores judeus veem nele o povo de Israel, e muitos cristãos veem Jesus. O texto do próprio livro de Isaías também chama Israel de servo em outros trechos, e por isso a discussão continua viva."
+    },
+    "pergunta": "O que significa para mim que alguém tenha levado o peso que era meu?",
+    "pergunta_grupo": "Como podemos ler este texto com respeito pelas duas leituras, a judaica e a cristã, sem perder o que ele diz sobre carregar a dor dos outros?",
+    "pratica": "Leia o v. 5 em voz alta hoje. Depois escreva em uma frase um peso que você carrega e entregue-o a Deus em oração.",
+    "oracao": "Deus, obrigado porque o teu servo não escondeu o rosto da nossa dor. Ajuda-me a deixar contigo o peso que não consigo levar. Que eu também cuide de quem está sozinho. Amém.",
+    "frase": "Pelas suas feridas fomos curados. (Is 53:5)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento 2, o trecho \"Cada um tinha seguido o seu caminho, e o peso de todos caiu sobre um só (v. 6)\" está correto, mas a frase \"mesmo sem violência alguma (v. 9)\" é uma paráfrase boa; nenhum erro grave. Em contexto, \"Antes pensava que ele era castigado por Deus por culpa própria (v. 4). Depois entende que ele sofria por causa dos outros (v. 5)\" simplifica o texto, pois o v. 4 já diz que ele tomou sobre si as enfermidades, e o v. 5 aprofunda a ideia.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Atos 8:32-33 diz que o oficial lê \"quase as mesmas palavras\" sobre o cordeiro mudo e que \"esse é o ponto de partida da pergunta\". Na verdade a pergunta vem no v. 34, depois da leitura. A frase é aceitável, mas pode ser mais precisa.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A abertura diz que o texto fala de alguém \"que ninguém quis olhar\". O v. 3 diz que os homens escondem o rosto, então isso é razoável, mas \"ninguém\" é um pouco absoluto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Atos 8:32-33, indicar que a pergunta do eunuco vem logo depois, no v. 34.",
+     "Trocar \"ninguém quis olhar\" por \"de quem os homens escondem o rosto\".",
+     "Na curiosidade, citar um trecho concreto de Isaías que chama Israel de servo (por exemplo Is 41:8 ou 49:3) para apoiar a afirmação."
+    ],
+    "conexoes": [
+     {
+      "ref": "ACT 8:32-33",
+      "sustenta": true,
+      "motivo": "O texto de Atos cita o cordeiro mudo diante do tosquiador, paralelo a Is 53:7."
+     },
+     {
+      "ref": "ISA 42:1",
+      "sustenta": true,
+      "motivo": "Diz \"Eis o meu servo, a quem sustento\", apresentando o servo escolhido por Deus; a ligação com o preço da missão em Is 53 é uma leitura razoável."
+     },
+     {
+      "ref": "PSA 22:6",
+      "sustenta": true,
+      "motivo": "Diz \"desprezado pelo povo\", voz de justo sofredor, paralelo ao desprezo de Is 53:3."
+     },
+     {
+      "ref": "1PE 2:24",
+      "sustenta": true,
+      "motivo": "Pedro diz \"Pelas suas feridas vocês foram curados\" e liga à cruz (\"no madeiro\"), uma leitura cristã de Is 53:5."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento 2, o trecho \"Cada um tinha seguido o seu caminho, e o peso de todos caiu sobre um só (v. 6)\" está correto, mas a frase \"mesmo sem violência alguma (v. 9)\" é uma paráfrase boa; nenhum erro grave. Em contexto, \"Antes pensava que ele era castigado por Deus por culpa própria (v. 4). Depois entende que ele sofria por causa dos outros (v. 5)\" simplifica o texto, pois o v. 4 já diz que ele tomou sobre si as enfermidades, e o v. 5 aprofunda a ideia.",
+    "(leve) A conexão de Atos 8:32-33 diz que o oficial lê \"quase as mesmas palavras\" sobre o cordeiro mudo e que \"esse é o ponto de partida da pergunta\". Na verdade a pergunta vem no v. 34, depois da leitura. A frase é aceitável, mas pode ser mais precisa.",
+    "(leve) A abertura diz que o texto fala de alguém \"que ninguém quis olhar\". O v. 3 diz que os homens escondem o rosto, então isso é razoável, mas \"ninguém\" é um pouco absoluto."
+   ]
+  },
+  "11": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Óleo de alegria em vez de pranto",
+    "passagem": [
+     "ISA",
+     61,
+     1,
+     11
+    ],
+    "chave": [
+     "ISA",
+     61,
+     1
+    ],
+    "apoio": [
+     [
+      "LUK",
+      4,
+      16,
+      21
+     ]
+    ],
+    "abertura": "Isaías 61 traz uma promessa em forma de troca: cinzas por coroa, pranto por óleo de alegria. Quem fala é alguém enviado para os que sofrem. E o que começa como consolo logo se torna tarefa.",
+    "contexto": "Estas palavras vêm da parte final do livro de Isaías, dirigida a um povo que conhecia cidades arrasadas e promessas que pareciam longe. Muitos estudiosos leem o capítulo como voz de um profeta ungido pelo Espírito; outros veem nele a voz do Servo, de que Isaías já falara. O cenário é de luto, cativeiro e ruínas (v. 3-4). A palavra ‘ungido’ lembra o azeite derramado sobre reis e sacerdotes para separá-los a um serviço. Aqui a unção não serve para glória própria, mas para levar boas-novas, curar e libertar (v. 1). Cristãos de diferentes tradições leem o texto como promessa feita a Israel que alcança o seu cumprimento em Jesus.",
+    "ensinamento": [
+     "O texto começa com quatro verbos de cuidado: pregar boas-novas aos humildes, ligar as feridas dos quebrantados de coração, proclamar liberdade aos cativos e consolar todos os que pranteiam (v. 1-2). Ninguém aqui é mandado para os fortes. O consolo vai primeiro para quem está ferido, preso ou de luto. Depois vêm as trocas: \"uma coroa em vez de cinzas, o óleo de alegria em vez de pranto, as vestes de louvor em vez de espírito abatido\" (v. 3). Deus não finge que a dor não existiu. Ele a troca por algo novo.",
+     "Em Nazaré, Jesus lê este texto na sinagoga e diz: \"Hoje, esta Escritura se cumpriu enquanto vocês a ouviam\" (Lc 4:21). Repare no detalhe: Lucas registra que ele proclama \"o ano aceitável do Senhor\" (Lc 4:19) e fecha o livro ali. A leitura não inclui \"o dia da vingança do nosso Deus\", que em Isaías vem logo depois (v. 2). Muitos leitores veem nisso a ênfase de Jesus em sua primeira vinda: graça e cura em primeiro lugar. Como o juízo final entra nessa conta é algo que cristãos de diferentes tradições entendem de modos distintos.",
+     "Aqui o consolo vira missão. Os que foram consolados \"reconstruirão as antigas ruínas\" e \"levantarão os lugares outrora devastados\" (v. 4). Quem recebeu óleo de alegria passa a cuidar de cidades quebradas. Eles são chamados \"árvores de justiça\" (v. 3), plantação do SENHOR, para que ele seja glorificado. No fim, o profeta olha para a terra que produz o seu broto e diz que Deus fará brotar a justiça e o louvor diante de todas as nações (v. 11). O consolo de Deus não termina em quem o recebe: ele se espalha."
+    ],
+    "palavra_chave": {
+     "termo": "Ungir (hebraico mashach)",
+     "texto": "O verbo ‘ungir’ (v. 1) vem da mesma raiz de ‘Messias’, que quer dizer ‘ungido’. No Antigo Testamento, receber óleo sobre a cabeça marcava alguém para uma tarefa, como reis e sacerdotes. Em Isaías 61, a unção está ligada ao serviço aos pobres e feridos. ‘Cristo’ é o equivalente grego de ‘Messias’, e em Lucas 4:18 o verbo ‘ungiu’ (grego echrisen) ecoa essa mesma ideia na leitura de Jesus em Nazaré."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "LUK",
+       4,
+       16,
+       21
+      ],
+      "texto": "Jesus lê o texto de Isaías na sinagoga de Nazaré e diz que ele se cumpriu \"enquanto vocês a ouviam\". É a ligação central entre a promessa e a missão dele."
+     },
+     {
+      "ref": [
+       "ISA",
+       42,
+       1,
+       4
+      ],
+      "texto": "Aqui o Servo recebe o Espírito e traz justiça com mansidão, sem quebrar a cana rachada. Combina com o ungido de Isaías 61, que cuida de quem está ferido."
+     },
+     {
+      "ref": [
+       "ISA",
+       40,
+       1,
+       2
+      ],
+      "texto": "\"Consolem, consolem o meu povo\" abre a segunda parte de Isaías. Isaías 61 retoma o consolo e o torna ação concreta."
+     },
+     {
+      "ref": [
+       "PSA",
+       30,
+       11,
+       11
+      ],
+      "texto": "O salmista diz a Deus: \"Tu transformaste o meu pranto em dança\". É a mesma troca de pranto por alegria que o profeta promete."
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       4,
+       4
+      ],
+      "texto": "\"Bem-aventurados os que choram, pois eles serão consolados.\" Jesus retoma a promessa de consolo aos que pranteiam (Is 61:2)."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A leitura de Jesus em Nazaré (Lc 4:18-19) não reproduz Isaías 61 palavra por palavra. Lucas inclui ‘recuperação da vista aos cegos’, que lembra Isaías 42:7, e omite o ‘dia da vingança’. Estudiosos costumam ver nisso uma citação combinada e a escolha de uma ênfase."
+    },
+    "pergunta": "Que ruína ao meu redor eu posso ajudar a reconstruir, agora que recebi consolo?",
+    "pergunta_grupo": "Onde a nossa comunidade pode levar boas-novas, cura ou libertação a alguém perto de nós?",
+    "pratica": "Escolha uma ruína pequena ao seu alcance: uma amizade quebrada, um vizinho sozinho, uma tarefa abandonada. Dê um passo concreto hoje para reconstruí-la.",
+    "oracao": "Senhor, obrigado por trocares as minhas cinzas por coroa e o meu pranto por alegria. Não me deixes guardar o consolo só para mim. Faze de mim uma árvore plantada por ti, que ajuda a levantar o que está caído. Amém.",
+    "frase": "Ele me enviou para ligar as feridas dos quebrantados de coração. (Is 61:1)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Em \"Isaías já falara\" e na afirmação sobre Lucas, a lição diz que Jesus \"fecha o livro ali\" e que a leitura \"não inclui\" o dia da vingança; o texto confirma a omissão, mas a frase \"que em Isaías vem logo depois (v. 2)\" está correta. O ponto fraco é o enunciado \"quatro verbos de cuidado\": o v. 1-2 traz pregar, ligar, proclamar e consolar, mas \"proclamar\" aparece duas vezes (liberdade e ano do favor), então a contagem é frouxa. Corrigir para \"verbos de cuidado\" sem número ou explicar a contagem.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade diz que Lucas \"inclui recuperação da vista aos cegos, que lembra Isaías 42:7\"; a ligação é plausível, mas apresentada com alguma segurança. Suavizar para \"pode lembrar\" ou indicar que há debate sobre a origem (Is 42:7 ou a versão grega de Is 61:1).",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em palavra_chave, o grego \"echrisen\" é citado em Lc 4:18 sem que o texto em português o mostre; está correto, mas convém indicar que se trata do mesmo verbo de Is 61:1 na tradução grega, algo que a lição afirma só de modo implícito.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão com Mateus 5:4, destacar que Jesus ecoa o tema do consolo aos que choram, sem afirmar citação direta de Is 61:2.",
+     "Na conexão com Isaías 40:1-2, lembrar que \"segunda parte de Isaías\" é uma divisão que muitos estudiosos adotam, não um consenso universal.",
+     "No ensinamento, \"a terra que produz o seu broto\" poderia ser citada entre aspas para ficar mais próxima do v. 11."
+    ],
+    "conexoes": [
+     {
+      "ref": "LUK 4:16-21",
+      "sustenta": true,
+      "motivo": "Jesus lê o texto de Isaías e diz que a Escritura se cumpriu enquanto o ouviam (v. 21)."
+     },
+     {
+      "ref": "ISA 42:1-4",
+      "sustenta": true,
+      "motivo": "O Servo recebe o Espírito, traz justiça e não quebra a cana rachada, combinando com o cuidado do ungido de Is 61."
+     },
+     {
+      "ref": "ISA 40:1-2",
+      "sustenta": true,
+      "motivo": "\"Consolem, consolem o meu povo\" abre o tema do consolo que Is 61 retoma."
+     },
+     {
+      "ref": "PSA 30:11",
+      "sustenta": true,
+      "motivo": "O texto diz \"Tu transformaste o meu pranto em dança\", troca paralela à de Is 61:3."
+     },
+     {
+      "ref": "MAT 5:4",
+      "sustenta": true,
+      "motivo": "\"Os que choram serão consolados\" ecoa a promessa de consolar os que pranteiam em Is 61:2."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Em \"Isaías já falara\" e na afirmação sobre Lucas, a lição diz que Jesus \"fecha o livro ali\" e que a leitura \"não inclui\" o dia da vingança; o texto confirma a omissão, mas a frase \"que em Isaías vem logo depois (v. 2)\" está correta. O ponto fraco é o enunciado \"quatro verbos de cuidado\": o v. 1-2 traz pregar, ligar, proclamar e consolar, mas \"proclamar\" aparece duas vezes (liberdade e ano do favor), então a contagem é frouxa. Corrigir para \"verbos de cuidado\" sem número ou explicar a contagem.",
+    "(leve) A curiosidade diz que Lucas \"inclui recuperação da vista aos cegos, que lembra Isaías 42:7\"; a ligação é plausível, mas apresentada com alguma segurança. Suavizar para \"pode lembrar\" ou indicar que há debate sobre a origem (Is 42:7 ou a versão grega de Is 61:1).",
+    "(leve) Em palavra_chave, o grego \"echrisen\" é citado em Lc 4:18 sem que o texto em português o mostre; está correto, mas convém indicar que se trata do mesmo verbo de Is 61:1 na tradução grega, algo que a lição afirma só de modo implícito."
+   ]
+  },
+  "7": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Gravado nas palmas das mãos",
+    "passagem": [
+     "ISA",
+     49,
+     8,
+     16
+    ],
+    "apoio": [],
+    "abertura": "Há dias em que a oração parece cair no vazio. Sião também passou por isso e disse em voz alta o que sentia. O texto não a repreende. Ele responde com uma das imagens mais ternas da Bíblia.",
+    "contexto": "Estas palavras se dirigem a um povo em exílio, longe de casa, com a cidade de Jerusalém em ruínas. Nos versículos 8 a 12, Deus promete libertação, caminho e provisão. Os presos saem, os que estão nas trevas aparecem, e todos são guiados a fontes de água. O versículo 13 convida o céu e a terra a cantar, porque o SENHOR consolou o seu povo. Então, no versículo 14, a voz de Sião rompe a festa com uma queixa. Ela nomeia a dor sem rodeios, e é isso que torna a resposta de Deus tão tocante.",
+    "ensinamento": [
+     "Primeiro, repare no que Deus promete. Ele anuncia libertação: diz aos presos ‘Saiam!’ e aos que estão nas trevas ‘Apareçam!’ (v. 9). Depois vem o cuidado de quem conduz um rebanho: \"Eles não terão fome nem sede\", pois \"aquele que tem misericórdia deles os guiará\" (v. 10). O caminho de volta é feito pelo próprio Deus. Os montes viram estrada (v. 11), e gente de longe chega de todos os lados (v. 12).",
+     "Em meio a tanta promessa, Sião diz: \"O SENHOR me desamparou, e o Senhor se esqueceu de mim\" (v. 14). Essa queixa tem lugar na Bíblia. O texto não a repreende nem a chama de falta de fé. Sião fala o que sente, e Deus responde a essa dor concreta. A honestidade diante de Deus não é um obstáculo à fé. Muitas vezes é o jeito de ela continuar viva.",
+     "A resposta vem em forma de pergunta: \"Pode uma mulher esquecer-se da criança que amamenta, a ponto de não se compadecer do filho do seu ventre?\" (v. 15). Poucos laços são tão fortes quanto o de uma mãe com o bebê que ela alimenta. Mas o texto admite que até isso pode falhar: \"Sim, estas podem se esquecer, mas eu não me esquecerei de você!\" (v. 15). O amor de Deus é maior que o mais forte amor que conhecemos. E vem a imagem final: \"Eu gravei você nas palmas das minhas mãos\" (v. 16). O que está gravado não se apaga com facilidade e fica à vista o tempo todo. Isso não nega que o sentimento de abandono seja real. Diz que ele não é a última palavra."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       103,
+       13,
+       13
+      ],
+      "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão dos que o temem.\" Se Isaías usa a imagem da mãe, o salmo usa a do pai. As duas dizem que a compaixão de Deus é próxima e familiar."
+     },
+     {
+      "ref": [
+       "PSA",
+       13,
+       1,
+       1
+      ],
+      "texto": "O salmista pergunta: \"Até quando, SENHOR? Você se esquecerá de mim para sempre?\" É a mesma queixa de Sião, dita em oração. Mostra que sentir-se esquecido cabe dentro da conversa com Deus."
+     },
+     {
+      "ref": [
+       "ISA",
+       40,
+       11,
+       11
+      ],
+      "texto": "Deus é descrito como pastor que reúne os cordeiros em seu braço e os carrega no colo. Combina com o v. 10, em que ele guia o povo às fontes de água."
+     },
+     {
+      "ref": [
+       "ISA",
+       66,
+       13,
+       13
+      ],
+      "texto": "Deus diz: \"Como alguém a quem sua mãe consola, assim eu os consolarei.\" É outra passagem de Isaías com imagem materna, que reforça o que o capítulo 49 mostra."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O próprio versículo 16 traz um detalhe fácil de passar batido: depois de dizer que gravou Sião nas palmas das mãos, Deus acrescenta que os muros dela estão \"continuamente\" diante dele. Os muros de Jerusalém estavam em ruínas, e mesmo assim ficam sempre à vista de Deus. A cidade destruída não saiu do pensamento dele."
+    },
+    "pergunta": "Quando você se sentiu esquecido por Deus? O que aconteceria se você dissesse isso a ele com a mesma sinceridade de Sião?",
+    "pergunta_grupo": "Por que é importante que a Bíblia guarde a queixa de Sião? Como nossa comunidade pode dar espaço para quem se sente esquecido?",
+    "pratica": "Hoje, escreva em uma frase curta a queixa que você carrega. Depois leia o v. 16 em voz alta e ore com as duas coisas diante de Deus.",
+    "oracao": "Deus, às vezes me sinto esquecido, e prefiro dizer isso a ti a fingir que está tudo bem. Ouve a minha queixa. Lembra-me de que o teu amor é maior que o dos que mais me amam. Que eu descanse em saber que estou nas palmas das tuas mãos. Amém.",
+    "frase": "Eis que eu gravei você nas palmas das minhas mãos. (Is 49:16)",
+    "chave": [
+     "ISA",
+     49,
+     16
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "O ensinamento diz que \"Os montes viram estrada (v. 11)\" e \"gente de longe chega de todos os lados (v. 12)\"; o v. 12 cita apenas o norte, o oeste e Sinim, não \"todos os lados\". Corrigir para \"de longe, do norte, do oeste e de Sinim\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que no v. 13 o céu e a terra cantam, \"porque o SENHOR consolou o seu povo\", e o ensinamento chama o v. 14 de resposta de Deus à queixa. O v. 14 diz que Sião falou, mas o texto não mostra que a voz de Sião \"rompe a festa\" nem que ela estava \"em oração\"; é leitura interpretativa apresentada como fato. Suavizar com \"parece\" ou \"podemos ler assim\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz a tag \"consenso\" e diz que os muros \"estavam em ruínas\" e que \"a cidade destruída não saiu do pensamento dele\". O versículo só diz que os muros estão continuamente diante de Deus; a ruína dos muros é inferida do contexto. Reformular como leitura provável do contexto, não como dado do versículo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"Poucos laços são tão fortes quanto o de uma mãe com o bebê que ela alimenta\" e \"o amor de Deus é maior que o mais forte amor que conhecemos\" são afirmações gerais plausíveis, mas a segunda vai além do texto, que só diz que Deus não esquecerá. Pode-se ressalvar como aplicação.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "No v. 15, a citação traz \"Sim, estas podem se esquecer\" fielmente; considere mencionar que o v. 8 abre a promessa com \"tempo aceitável\", para ligar ao tema da resposta de Deus.",
+     "Na conexão de Isaías 40:11, notar que o texto fala de pastor que guia mansamente as que têm crias, o que reforça a imagem de cuidado materno e paterno.",
+     "A oração diz \"o teu amor é maior que o dos que mais me amam\"; deixar claro que é aplicação do v. 15."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 103:13",
+      "sustenta": true,
+      "motivo": "O versículo compara a compaixão de Deus à de um pai, o que complementa a imagem materna de Isaías 49:15."
+     },
+     {
+      "ref": "PSA 13:1",
+      "sustenta": true,
+      "motivo": "\"Você se esquecerá de mim para sempre?\" é uma queixa paralela à de Sião no v. 14, feita em forma de oração."
+     },
+     {
+      "ref": "ISA 40:11",
+      "sustenta": true,
+      "motivo": "O pastor que reúne os cordeiros e os carrega no colo combina com o cuidado de quem guia às fontes de água em 49:10."
+     },
+     {
+      "ref": "ISA 66:13",
+      "sustenta": true,
+      "motivo": "Traz a imagem de Deus consolando como uma mãe, em Isaías, e reforça a imagem materna de 49:15."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) O ensinamento diz que \"Os montes viram estrada (v. 11)\" e \"gente de longe chega de todos os lados (v. 12)\"; o v. 12 cita apenas o norte, o oeste e Sinim, não \"todos os lados\". Corrigir para \"de longe, do norte, do oeste e de Sinim\".",
+    "(leve) O contexto diz que no v. 13 o céu e a terra cantam, \"porque o SENHOR consolou o seu povo\", e o ensinamento chama o v. 14 de resposta de Deus à queixa. O v. 14 diz que Sião falou, mas o texto não mostra que a voz de Sião \"rompe a festa\" nem que ela estava \"em oração\"; é leitura interpretativa apresentada como fato. Suavizar com \"parece\" ou \"podemos ler assim\".",
+    "(leve) A curiosidade traz a tag \"consenso\" e diz que os muros \"estavam em ruínas\" e que \"a cidade destruída não saiu do pensamento dele\". O versículo só diz que os muros estão continuamente diante de Deus; a ruína dos muros é inferida do contexto. Reformular como leitura provável do contexto, não como dado do versículo.",
+    "(leve) A frase \"Poucos laços são tão fortes quanto o de uma mãe com o bebê que ela alimenta\" e \"o amor de Deus é maior que o mais forte amor que conhecemos\" são afirmações gerais plausíveis, mas a segunda vai além do texto, que só diz que Deus não esquecerá. Pode-se ressalvar como aplicação."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "A canção da vinha e os ais",
+    "passagem": [
+     "ISA",
+     5,
+     1,
+     12
+    ],
+    "chave": [
+     "ISA",
+     5,
+     7
+    ],
+    "apoio": [
+     [
+      "MRK",
+      12,
+      1,
+      9
+     ]
+    ],
+    "abertura": "Isaías começa como quem vai cantar numa festa. A canção fala de um amigo, de uma vinha e de muito cuidado. Só no meio da melodia fica claro que os ouvintes estão dentro da história. Escute como quem foi convidado a ouvir e descobre que a canção é sobre si.",
+    "contexto": "Isaías fala a Jerusalém e a Judá. A vinha era uma imagem comum de Israel, e o povo conhecia bem o trabalho do vinhateiro. O texto lista tudo o que o amigo fez: cavou, tirou as pedras, plantou a melhor videira, construiu uma torre e abriu um lagar (v. 2). Nada faltou. Mesmo assim, ele esperava uvas boas e veio uvas bravas. Depois a canção vira tribunal: os ouvintes são chamados a julgar entre o dono e a vinha (v. 3). Só então o profeta diz quem é quem (v. 7). Em seguida vêm os ais, que apontam, um a um, comportamentos que o profeta condena (v. 8-12).",
+    "ensinamento": [
+     "A pergunta do dono é dolorosa: \"O que mais se poderia ter feito à minha vinha, que eu não lhe tenha feito?\" (v. 4). Ela mostra um Deus que cuidou, investiu e esperou. A canção não começa com ira, mas com um amor ferido. O juízo que vem depois, com a cerca e o muro tirados (v. 5), é a consequência de um cuidado que foi desprezado.",
+     "O versículo 7 diz o que eram as uvas bravas: o SENHOR \"esperava por justiça, mas eis aqui opressão; por retidão, mas eis aqui um clamor de angústia\". O clamor é o som de quem foi esmagado. Os ais que seguem dão rosto a isso. Há quem junte \"casa a casa\" e \"campo a campo\" até não sobrar espaço para mais ninguém (v. 8). Há festas com harpa, lira e vinho, onde ninguém respeita \"a obra do SENHOR\" (v. 12). O problema não é ter casa ou fazer festa. É acumular até excluir os outros e viver sem olhar para o que Deus faz.",
+     "A parábola de Jesus em Marcos 12:1-9 ecoa essa imagem. Ele conta a história de uma vinha cercada, com torre e lagar, arrendada a lavradores que não entregam o fruto. O trecho diz apenas que Jesus passou a falar \"a eles\" (v. 1). Pelo que o evangelho conta logo antes e logo depois (Mc 11:27 e 12:12), ela é dirigida a líderes do templo, não ao povo judeu como um todo. Seria um erro lê-la como rejeição de um povo. Ela é um alerta a quem recebe responsabilidade e esquece de quem é a vinha. Cristãos de diferentes tradições a leem hoje como pergunta para a própria vida e para a própria igreja: que frutos Deus espera encontrar em mim?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       80,
+       8,
+       9
+      ],
+      "texto": "O salmo lembra que Deus trouxe uma videira do Egito, a plantou e ela encheu a terra. É a mesma imagem de Israel como vinha cuidada por Deus."
+     },
+     {
+      "ref": [
+       "MIC",
+       6,
+       8,
+       8
+      ],
+      "texto": "Miqueias resume o que Deus pede: praticar a justiça, amar a misericórdia e andar humildemente com seu Deus. É o fruto que a canção de Isaías esperava."
+     },
+     {
+      "ref": [
+       "AMO",
+       5,
+       24,
+       24
+      ],
+      "texto": "Amós pede que a justiça corra como os rios. Como Isaías, ele liga a vida com Deus ao modo como tratamos os outros."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       5,
+       5
+      ],
+      "texto": "Jesus diz: \"Eu sou a videira. Vocês são os ramos\". A imagem da vinha ganha aqui um convite a permanecer nele para dar fruto."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Há quem perceba na canção da vinha um jogo de sons e de ideias entre justiça e opressão, retidão e clamor, que tornaria a acusação difícil de esquecer. Como isso depende do hebraico original, as opiniões variam e vale ler com cautela. O que o texto em português já mostra é o contraste forte entre o que Deus esperava e o que encontrou (v. 7)."
+    },
+    "pergunta": "Se Deus viesse colher em minha vida, que frutos de justiça e de cuidado com os outros ele encontraria?",
+    "pergunta_grupo": "Onde, em nossa comunidade ou cidade, ouvimos hoje um clamor que talvez estejamos deixando de escutar?",
+    "pratica": "Escolha uma pessoa ao seu redor que está em aperto. Hoje faça algo concreto por ela: uma visita, uma ajuda, um favor ou uma conversa sem pressa.",
+    "oracao": "Senhor, tu cuidas de mim com amor paciente. Mostra-me onde dou uvas bravas e ensina-me a viver com justiça e atenção a quem sofre. Que eu respeite a tua obra e dê fruto bom. Amém.",
+    "frase": "Ele esperava por justiça, mas eis aqui opressão; por retidão, mas eis aqui um clamor de angústia. (Is 5:7)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A lição cita Mc 12:12 como apoio para dizer que a parábola é dirigida a líderes do templo, mas esse versículo não está entre os textos fornecidos e não pôde ser conferido; Mc 11:27 sustenta apenas a presença dos principais sacerdotes, escribas e anciãos. Corrija citando só Mc 11:27 ou inclua o texto de 12:12.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que a parábola de Jesus fala de uma vinha \"cercada, com torre e lagar\", e Marcos 12:1 diz isso, mas a lição afirma que o trecho diz apenas que Jesus passou a falar \"a eles\". O texto diz \"falar-lhes por parábolas\"; a citação entre aspas não aparece literalmente. Corrija para \"falar-lhes\" ou tire as aspas.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"Os ais que seguem dão rosto a isso\" e a leitura de que a canção \"não começa com ira\" são interpretações apresentadas como fato; vale suavizar com \"parece\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Dizer que o v. 10 mostra a vinha produzindo pouco, como consequência do acúmulo, enriqueceria o estudo.",
+     "Na conexão com Miqueias, dizer que Miqueias 6:8 descreve o tipo de fruto que Deus esperava, em vez de afirmar com certeza."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 80:8-9",
+      "sustenta": true,
+      "motivo": "O salmo diz que Deus trouxe uma videira do Egito, a plantou e ela encheu a terra, o que apoia a imagem de Israel como vinha."
+     },
+     {
+      "ref": "MIC 6:8",
+      "sustenta": true,
+      "motivo": "Miqueias fala de praticar a justiça e amar a misericórdia, o que corresponde ao que Isaías esperava (justiça e retidão)."
+     },
+     {
+      "ref": "AMO 5:24",
+      "sustenta": true,
+      "motivo": "Amós pede que a justiça corra como rios, ligando a vida com Deus à justiça com os outros."
+     },
+     {
+      "ref": "JHN 15:5",
+      "sustenta": true,
+      "motivo": "Jesus se apresenta como a videira e os discípulos como ramos, que permanecem nele para dar fruto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A lição cita Mc 12:12 como apoio para dizer que a parábola é dirigida a líderes do templo, mas esse versículo não está entre os textos fornecidos e não pôde ser conferido; Mc 11:27 sustenta apenas a presença dos principais sacerdotes, escribas e anciãos. Corrija citando só Mc 11:27 ou inclua o texto de 12:12.",
+    "(leve) A lição diz que a parábola de Jesus fala de uma vinha \"cercada, com torre e lagar\", e Marcos 12:1 diz isso, mas a lição afirma que o trecho diz apenas que Jesus passou a falar \"a eles\". O texto diz \"falar-lhes por parábolas\"; a citação entre aspas não aparece literalmente. Corrija para \"falar-lhes\" ou tire as aspas.",
+    "(leve) A frase \"Os ais que seguem dão rosto a isso\" e a leitura de que a canção \"não começa com ira\" são interpretações apresentadas como fato; vale suavizar com \"parece\"."
+   ]
+  },
+  "4": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Consolem o meu povo",
+    "passagem": [
+     "ISA",
+     40,
+     1,
+     11
+    ],
+    "apoio": [
+     [
+      "LUK",
+      3,
+      4,
+      6
+     ]
+    ],
+    "abertura": "Depois de capítulos de juízo, o livro muda de tom. A primeira palavra agora é de ternura. Leia como quem ouve alguém cansado receber, enfim, uma boa notícia.",
+    "contexto": "A partir do capítulo 40, Isaías se dirige a um povo que, segundo muitos estudiosos, vive no exílio na Babilônia, longe de Jerusalém e do templo. Há debate sobre como o livro foi composto, mas o cenário de fundo é de um povo ferido, que se pergunta se Deus ainda o conhece. O texto começa com ordens no plural: ‘consolem’. Alguém é enviado para falar com o povo. Em seguida, vozes se alternam: uma manda preparar o caminho, outra manda clamar, outra manda subir ao monte e anunciar. O ambiente de silêncio se enche de mensageiros, porque Deus está a caminho.",
+    "ensinamento": [
+     "Tudo começa com uma frase de ternura: \"Consolem, consolem o meu povo\" (v. 1). Deus chama o povo de ‘meu’, mesmo depois do castigo. Ele manda falar \"ao coração de Jerusalém\" (v. 2), não só aos ouvidos. A mensagem é concreta: \"a sua guerra está terminada\" e \"a sua iniquidade está perdoada\". O texto acrescenta que ela recebeu \"em dobro por todos os seus pecados\". Essa expressão é de leitura debatida. Muitos a entendem como a conta plenamente quitada, não como castigo dobrado. O consolo aqui não é um sentimento vago. É a notícia de que o tempo duro acabou.",
+     "Depois vem a estrada. \"Preparem o caminho do SENHOR no deserto!\" (v. 3). Vales são levantados, montes baixam, lugares ásperos viram planície (v. 4). O v. 5 diz o que está em jogo: a glória do SENHOR será revelada. Deus vem ao encontro, e o povo é convidado a abrir passagem. Logo a seguir, a voz admite a fragilidade humana: \"Toda a carne é como a erva\" (v. 6). Não há disfarce. Mas a frase não termina na tristeza: \"a palavra do nosso Deus permanece para sempre\" (v. 8). Aquilo que murcha não é a última palavra, porque o que Deus diz fica de pé.",
+     "O retrato final une força e delicadeza. O Senhor \"virá como um poderoso\" (v. 10), mas \"apascentará o seu rebanho como um pastor\" (v. 11). Ele reúne os cordeiros no braço e os carrega no colo. Guia \"mansamente as que têm crias\". O mesmo braço que governa carrega os pequenos. Quem anuncia essa notícia não precisa ter medo, pois o texto manda: \"Levante-a! Não tenha medo!\" (v. 9)."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "LUK",
+       3,
+       4,
+       6
+      ],
+      "texto": "Lucas cita essa voz que clama no deserto. Vales aterrados, montes rebaixados e caminhos retos aparecem de novo. O final tem uma diferença: em Isaías 40:5, \"a glória do SENHOR será revelada\"; em Lucas, \"Toda a carne verá a salvação de Deus\". Lucas lê a glória que se revela como salvação."
+     },
+     {
+      "ref": [
+       "PSA",
+       23,
+       1,
+       4
+      ],
+      "texto": "O salmo também apresenta Deus como pastor que conduz, faz repousar e consola. É a mesma imagem de cuidado que Isaías usa para o rebanho no v. 11."
+     },
+     {
+      "ref": [
+       "1PE",
+       1,
+       24,
+       25
+      ],
+      "texto": "Pedro retoma a imagem da erva que seca e diz que \"a palavra do Senhor permanece para sempre\". Mostra que a primeira comunidade cristã ouviu Isaías 40 como consolo para o seu tempo."
+     },
+     {
+      "ref": [
+       "JHN",
+       10,
+       11,
+       11
+      ],
+      "texto": "Jesus diz: \"Eu sou o bom pastor.\" Muitos cristãos ouvem aqui um eco da promessa de Isaías, de um pastor que cuida do rebanho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Em Lucas 3:4-6, a citação de Isaías 40 vai além do v. 3 e inclui os vales, os montes e o final sobre a carne que vê a salvação de Deus. O evangelista usou um trecho maior do que a famosa frase da voz no deserto."
+    },
+    "pergunta": "Que palavra de consolo você precisa ouvir esta semana, ou pode levar a alguém que está cansado?",
+    "pergunta_grupo": "Quem na nossa comunidade está vivendo uma espécie de exílio e como podemos falar ao coração dessa pessoa?",
+    "pratica": "Escolha uma pessoa que passa por um tempo duro. Mande uma mensagem curta ou faça uma visita, sem conselhos, só com uma palavra de ternura.",
+    "oracao": "Senhor, tu falas ao coração dos cansados. Consola-me onde estou ferido e usa minha voz para consolar alguém. Quando tudo murchar, ensina-me a confiar na tua palavra que permanece. Amém.",
+    "frase": "A erva seca, a flor murcha; mas a palavra do nosso Deus permanece para sempre. (Is 40:8)",
+    "chave": [
+     "ISA",
+     40,
+     1
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na curiosidade, a tag \"consenso\" e a frase \"O evangelista usou um trecho maior\" estão corretas quanto ao texto, mas a afirmação de que Lucas vai além do v. 3 é fato verificável, então não há problema grave; porém a lição diz que Lucas \"lê a glória que se revela como salvação\", interpretação apresentada como fato, sem ressalva.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"Levante-a! Não tenha medo!\" (v. 9) é aplicado a \"quem anuncia essa notícia\", o que é razoável, mas \"Ele reúne os cordeiros no braço e os carrega no colo\" está no futuro no texto (\"reunirá... carregará\"); trocar para o futuro ou dizer que descreve a promessa.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, \"Alguém é enviado para falar com o povo\" e \"vozes se alternam: uma manda preparar o caminho, outra manda clamar, outra manda subir ao monte\" são leituras possíveis, mas o \"ambiente de silêncio\" não está no texto; sugerir retirar ou marcar como imagem do autor.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Lucas 3:4-6 o texto diz \"Todo vale será aterrado\", enquanto Isaías 40:4 diz \"exaltado\"; seria possível notar essa pequena diferença de palavra.",
+     "Na conexão com Pedro, indicar que Pedro cita a passagem e a aplica à palavra do Evangelho pregada (1Pe 1:25), reforçando o ponto.",
+     "Na conexão com João 10:11, pode-se acrescentar que Jesus fala do pastor que dá a vida pelas ovelhas, o que acrescenta algo além de Isaías 40."
+    ],
+    "conexoes": [
+     {
+      "ref": "LUK 3:4-6",
+      "sustenta": true,
+      "motivo": "Lucas cita a voz no deserto, os vales, os montes e os caminhos retos, e termina com \"Toda a carne verá a salvação de Deus\", diferente de Is 40:5 como a lição descreve."
+     },
+     {
+      "ref": "PSA 23:1-4",
+      "sustenta": true,
+      "motivo": "O salmo mostra Deus como pastor que faz repousar, conduz e consola, imagem de cuidado compatível com Is 40:11."
+     },
+     {
+      "ref": "1PE 1:24-25",
+      "sustenta": true,
+      "motivo": "Pedro cita a erva que seca e \"a palavra do Senhor permanece para sempre\" e a aplica ao Evangelho pregado, o que apoia a ligação."
+     },
+     {
+      "ref": "JHN 10:11",
+      "sustenta": true,
+      "motivo": "Jesus diz \"Eu sou o bom pastor\"; a lição liga isso a Isaías com a ressalva \"muitos cristãos ouvem\", o que é honesto e adequado."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na curiosidade, a tag \"consenso\" e a frase \"O evangelista usou um trecho maior\" estão corretas quanto ao texto, mas a afirmação de que Lucas vai além do v. 3 é fato verificável, então não há problema grave; porém a lição diz que Lucas \"lê a glória que se revela como salvação\", interpretação apresentada como fato, sem ressalva.",
+    "(leve) No ensinamento, \"Levante-a! Não tenha medo!\" (v. 9) é aplicado a \"quem anuncia essa notícia\", o que é razoável, mas \"Ele reúne os cordeiros no braço e os carrega no colo\" está no futuro no texto (\"reunirá... carregará\"); trocar para o futuro ou dizer que descreve a promessa.",
+    "(leve) No contexto, \"Alguém é enviado para falar com o povo\" e \"vozes se alternam: uma manda preparar o caminho, outra manda clamar, outra manda subir ao monte\" são leituras possíveis, mas o \"ambiente de silêncio\" não está no texto; sugerir retirar ou marcar como imagem do autor."
+   ]
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Venham, vamos argumentar",
+    "passagem": [
+     "ISA",
+     1,
+     10,
+     20
+    ],
+    "apoio": [
+     [
+      "AMO",
+      5,
+      21,
+      24
+     ]
+    ],
+    "abertura": "Imagine ouvir Deus dizer que está farto das suas orações e das suas festas. Parece um choque. Mas o texto não manda parar de adorar: pede que a adoração volte a andar junto com a vida. E, no meio da bronca, aparece um convite ao diálogo.",
+    "contexto": "Nesta passagem, Deus fala por meio de Isaías a Judá. O texto mostra sacrifícios em grande número, ofertas, incenso, luas novas, sábados e convocações (v. 11-13). Ao mesmo tempo, as mãos do povo estão \"cheias de sangue\" (v. 15), e a lista de ordens que vem depois, com órfão, viúva e oprimido, sugere injustiça com os mais fracos. Por isso o profeta chama os líderes de \"governantes de Sodoma\" e o povo de \"povo de Gomorra\" (v. 10). É uma comparação ousada com cidades que se tornaram símbolo de maldade. Deus pergunta: \"quem exigiu isso das suas mãos?\" (v. 12). E diz que não suporta \"assembleias iníquas\" (v. 13), isto é, encontros religiosos em que a vida contradiz o rito. O profeta Amós, outro porta-voz de Deus, disse algo muito parecido (Am 5:21-24).",
+    "ensinamento": [
+     "A lista de queixas é pesada: \"Estou farto dos holocaustos de carneiros\" (v. 11). Deus diz que a sua alma odeia as festas (v. 14) e que esconderá os olhos quando as mãos forem estendidas em oração (v. 15). A razão vem logo em seguida: \"As suas mãos estão cheias de sangue.\" O problema não é adorar, mas o culto usado como cobertura, como se cerimônia pudesse compensar a violência e a injustiça do dia a dia. Amós diz algo na mesma linha: \"corra a justiça como os rios\" (Am 5:24).",
+     "Depois da crítica vem um caminho bem concreto, em verbos curtos: \"Lavem-se\", \"Cessem de fazer o mal\", \"Aprendam a fazer o bem. Busquem a justiça. Socorram o oprimido. Defendam o órfão. Pleiteiem a causa da viúva\" (v. 16-17). Órfão e viúva eram os mais expostos na sociedade antiga, sem ninguém que falasse por eles. Repare que o texto fala em aprender. Fazer o bem é algo que se treina, passo a passo, e não um sentimento que surge sozinho.",
+     "Então o tom muda: \"Venham agora, e vamos argumentar juntos\" (v. 18). Deus não encerra o assunto com uma sentença. Ele convida a conversar. E promete que pecados como a escarlata se tornarão \"brancos como a neve\". O perdão é real e vem junto com o chamado a mudar de vida. Os versículos 19 e 20 mostram que há dois caminhos, e a escolha importa. Cristãos de diferentes tradições leem esse convite de modos próprios, mas todos o ouvem como um chamado a voltar para Deus sem fingimento."
+    ],
+    "palavra_chave": {
+     "termo": "Justiça (hebraico mishpat)",
+     "texto": "A palavra traduzida por \"justiça\" no v. 17 é mishpat. Na Bíblia ela costuma indicar o direito em ação: decidir e agir de modo que os fracos sejam protegidos. Não é só uma ideia abstrata, é algo que se pratica, como defender o órfão e a viúva, citados logo em seguida."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "AMO",
+       5,
+       21,
+       24
+      ],
+      "texto": "Amós traz uma denúncia parecida: Deus diz que despreza as festas e não aceita os holocaustos, e pede que a justiça corra \"como os rios\". Os dois profetas mostram que o culto sem justiça perde o sentido."
+     },
+     {
+      "ref": [
+       "MIC",
+       6,
+       8,
+       8
+      ],
+      "texto": "Miqueias resume o que o Senhor exige: praticar a justiça, amar a misericórdia e andar humildemente com Deus. É o mesmo coração do v. 17 de Isaías."
+     },
+     {
+      "ref": [
+       "PSA",
+       51,
+       17,
+       17
+      ],
+      "texto": "O salmo diz que os sacrifícios de Deus são um espírito quebrantado, e que Deus não despreza um coração quebrantado e contrito. Depois da crítica de Isaías aos sacrifícios vazios, o salmo mostra o que Deus acolhe: quem reconhece diante dele a sua necessidade."
+     },
+     {
+      "ref": [
+       "MAT",
+       23,
+       23,
+       23
+      ],
+      "texto": "Jesus fala de quem dá o dízimo da hortelã, do endro e do cominho, mas negligencia o que é mais importante na lei: a justiça, a misericórdia e a fé. É a mesma preocupação de Isaías: o rito não pode ocupar o lugar da justiça."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Alguns leitores veem no estilo de Isaías 1 a imagem de um tribunal, em que Deus chama o povo para um debate. É uma possibilidade de leitura, não algo que o texto afirme. Se for isso, o v. 18 usa essa linguagem de forma surpreendente, como convite: ‘vamos argumentar juntos’."
+    },
+    "pergunta": "Em que área da minha vida a fé que professo pode estar desligada do modo como trato os mais fracos?",
+    "pergunta_grupo": "Quem são hoje o órfão e a viúva ao nosso redor, e o que a nossa comunidade pode fazer de concreto por eles?",
+    "pratica": "Escolha uma pessoa vulnerável que você conhece ou conhece de vista. Esta semana, faça uma ação concreta por ela: uma visita, uma ajuda, uma palavra em sua defesa.",
+    "oracao": "Senhor, tu me chamas para conversar, e não só para cumprir ritos. Mostra onde a minha fé está distante da minha vida. Ensina-me a fazer o bem e a defender quem não tem voz. Lava o que está sujo em mim. Amém.",
+    "frase": "Aprendam a fazer o bem. Busquem a justiça. Socorram o oprimido. (Is 1:17)",
+    "chave": [
+     "ISA",
+     1,
+     18
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na palavra-chave, a lição afirma que \"justiça\" no v. 17 é mishpat; isso é plausível, mas o texto fornecido não permite confirmar o termo hebraico nem o sentido descrito, então a afirmação soa mais certa do que a base apresentada. Corrigir suavizando (ex.: 'no hebraico, o termo costuma ser mishpat') ou citando apenas o que o texto mostra.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, a lição diz que Deus 'não suporta assembleias iníquas' e atribui isso ao v. 13; correto, mas 'Deus pergunta: quem exigiu isso das suas mãos' omite que o v. 12 fala de pisar os átrios. Detalhe de estilo apenas.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão com Miqueias, 'É o mesmo coração do v. 17 de Isaías' é uma ligação ampla; Miqueias fala de justiça, misericórdia e humildade, e Isaías 1:17 de justiça e defesa dos fracos. Sustentável, mas convém dizer 'semelhante'.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, a ressalva está boa; poderia indicar que o v. 18 traz o verbo 'argumentar', que remete a linguagem de disputa.",
+     "No terceiro parágrafo, a frase 'todos o ouvem como um chamado a voltar para Deus sem fingimento' generaliza; considere 'muitos o ouvem'.",
+     "Mencionar que os versículos 19-20 trazem tanto promessa quanto advertência pode enriquecer o fecho."
+    ],
+    "conexoes": [
+     {
+      "ref": "AMO 5:21-24",
+      "sustenta": true,
+      "motivo": "Amós 5:21-24 traz Deus desprezando festas, recusando holocaustos e pedindo que a justiça corra como os rios, como a lição descreve."
+     },
+     {
+      "ref": "MIC 6:8",
+      "sustenta": true,
+      "motivo": "O versículo diz que o Senhor exige praticar a justiça, amar a misericórdia e andar humildemente com Deus, o que combina com Isaías 1:17."
+     },
+     {
+      "ref": "PSA 51:17",
+      "sustenta": true,
+      "motivo": "O salmo diz que os sacrifícios de Deus são um espírito quebrantado e que Deus não despreza um coração quebrantado e contrito, como a lição afirma."
+     },
+     {
+      "ref": "MAT 23:23",
+      "sustenta": true,
+      "motivo": "Jesus censura o dízimo de hortelã, endro e cominho com negligência da justiça, misericórdia e fé, o que apoia a ideia de que o rito não substitui a justiça."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na palavra-chave, a lição afirma que \"justiça\" no v. 17 é mishpat; isso é plausível, mas o texto fornecido não permite confirmar o termo hebraico nem o sentido descrito, então a afirmação soa mais certa do que a base apresentada. Corrigir suavizando (ex.: 'no hebraico, o termo costuma ser mishpat') ou citando apenas o que o texto mostra.",
+    "(leve) No contexto, a lição diz que Deus 'não suporta assembleias iníquas' e atribui isso ao v. 13; correto, mas 'Deus pergunta: quem exigiu isso das suas mãos' omite que o v. 12 fala de pisar os átrios. Detalhe de estilo apenas.",
+    "(leve) Na conexão com Miqueias, 'É o mesmo coração do v. 17 de Isaías' é uma ligação ampla; Miqueias fala de justiça, misericórdia e humildade, e Isaías 1:17 de justiça e defesa dos fracos. Sustentável, mas convém dizer 'semelhante'."
+   ]
+  },
+  "6": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Eis que farei uma coisa nova",
+    "passagem": [
+     "ISA",
+     43,
+     14,
+     21
+    ],
+    "apoio": [
+     [
+      "ISA",
+      43,
+      1,
+      2
+     ]
+    ],
+    "abertura": "Quando a vida aperta, é natural olhar para trás e lembrar dos dias em que Deus agiu com força. Isaías fala a um povo que fazia exatamente isso. E ouve algo inesperado: lembrar é bom, mas não basta. Deus tem algo novo em andamento.",
+    "contexto": "O povo de Israel está exilado na Babilônia, longe de casa, sem templo e sem rei. A grande lembrança de salvação que eles carregavam era o Êxodo, quando Deus abriu um caminho no mar. Isaías retoma essa memória nos versículos 16 e 17: o Senhor faz um caminho no mar, e o exército que perseguia ficou apagado como um pavio. Mas o capítulo começa em outro tom. Nos versículos 1 e 2, Deus chama o povo pelo nome e promete estar com ele nas águas e no fogo. Só depois vem a promessa do versículo 19. A novidade não nasce do esquecimento do passado, mas da presença de quem sempre esteve ali.",
+    "ensinamento": [
+     "O texto lembra o mar aberto e então diz: \"Não se lembrem das coisas passadas, e não considerem as coisas antigas\" (v. 18). A frase surpreende, porque o próprio Deus acabou de recordar o Êxodo. Muitos leitores entendem que ele não manda apagar a memória. O aviso é contra viver preso a ela, como se Deus só pudesse agir do mesmo jeito de antes. A lembrança serve para confiar, não para limitar.",
+     "Em seguida vem a promessa: \"Eis que farei uma coisa nova. Ela brota agora. Vocês não a percebem?\" (v. 19). O verbo \"brota\" sugere algo pequeno, que cresce devagar, como uma planta. A pergunta não é uma bronca. É um convite para olhar de novo. O povo olhava para trás e podia não ver o broto à sua frente. Deus promete caminho no deserto e rios no ermo, justamente onde parecia não haver saída nem vida.",
+     "Volte ao começo do capítulo: \"Eu o chamei pelo seu nome. Você é meu\" (v. 1). A coisa nova não é só uma mudança de cenário. É um Deus que conhece cada um pelo nome e caminha junto: \"Quando você passar pelas águas, eu estarei com você\" (v. 2). Ele não promete que as águas e o fogo não existirão. Promete que não estaremos sozinhos neles. E o fim do trecho diz para quê: um povo formado para proclamar o louvor de Deus (v. 21)."
+    ],
+    "palavra_chave": {
+     "termo": "Redentor (hebraico go'el)",
+     "texto": "O \"Redentor\" do v. 14 traduz go'el, palavra usada para o parente próximo que assumia a defesa de um familiar em apuros, resgatando sua terra ou sua liberdade. Dizer que Deus é o go'el de Israel é dizer que ele trata o povo como família, e não como estranho."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       14,
+       21,
+       22
+      ],
+      "texto": "O texto conta que as águas do mar se dividiram e os israelitas passaram em seco. É o caminho no mar a que Isaías se refere no v. 16, a grande memória que o povo carregava."
+     },
+     {
+      "ref": [
+       "ISA",
+       41,
+       18,
+       18
+      ],
+      "texto": "Deus promete abrir rios em montes desnudos e fontes no meio dos vales. É a mesma imagem de água no deserto, repetida por Isaías para dizer que Deus age onde parece não haver vida."
+     },
+     {
+      "ref": [
+       "ISA",
+       65,
+       17,
+       17
+      ],
+      "texto": "Deus diz que criará novos céus e nova terra, e que as coisas passadas não serão lembradas. A promessa de novidade em Isaías 43 ganha aqui uma dimensão ainda maior."
+     },
+     {
+      "ref": [
+       "2CO",
+       5,
+       17,
+       17
+      ],
+      "texto": "Paulo escreve que as coisas antigas passaram e que tudo se fez novo. Cristãos de diferentes tradições leem nesse versículo a continuação do tema de Isaías: Deus faz coisas novas na vida de quem é dele."
+     },
+     {
+      "ref": [
+       "REV",
+       21,
+       5,
+       5
+      ],
+      "texto": "Quem está no trono diz: \"Eis que faço novas todas as coisas.\" O Apocalipse retoma a mesma voz de Isaías e a leva até o fim da história."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Os capítulos 40 a 55 de Isaías são chamados por muitos estudiosos de ‘Livro da Consolação’, porque falam a um povo no exílio. O tema de um ‘novo Êxodo’, em que Deus conduz o povo de volta pelo deserto, aparece várias vezes nesses capítulos."
+    },
+    "pergunta": "Que coisa nova pode estar brotando em mim que eu ainda não percebi, por olhar só para trás?",
+    "pergunta_grupo": "Como podemos lembrar com gratidão o que Deus já fez sem deixar que isso nos impeça de ver o que ele está fazendo agora?",
+    "pratica": "Escreva duas listas curtas: uma com três momentos em que você viu Deus agir no passado, outra com um sinal pequeno, ainda tímido, de algo novo hoje. Leia o v. 19 em voz alta.",
+    "oracao": "Senhor, obrigado por tudo o que já fizeste por mim. Mas não deixes que a lembrança me prenda. Abre os meus olhos para o broto que já nasceu. Tu me chamas pelo nome e caminhas comigo nas águas e no fogo. Que eu confie no caminho que abres. Amém.",
+    "frase": "Eis que farei uma coisa nova. Ela brota agora. (Is 43:19)",
+    "chave": [
+     "ISA",
+     43,
+     19
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a lição diz que o povo está exilado na Babilônia 'sem templo e sem rei' e que o capítulo 43 'começa em outro tom'; isso é aceitável, mas a afirmação de que o v. 14 menciona a queda da Babilônia é omitida e o contexto não a trata. Além disso, a lição diz que 'o próprio Deus acabou de recordar o Êxodo', o que o texto sustenta apenas por alusão (v. 16-17 não nomeiam o Êxodo). Sugere-se suavizar: 'parece recordar'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que o verbo 'brota' sugere 'algo pequeno, que cresce devagar'; é uma inferência da imagem, apresentada como leitura do texto. Convém marcá-la como leitura possível.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de 2 Coríntios 5:17 diz 'Paulo escreve que as coisas antigas passaram'; correto, mas a ligação com Isaías 43 é interpretativa e está bem ressalvada. Já em Apocalipse 21:5, 'retoma a mesma voz de Isaías' é afirmação forte demais; o texto só mostra a mesma fórmula 'eis que' e a novidade.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Apocalipse 21:5, trocar 'retoma a mesma voz de Isaías' por 'ecoa a mesma promessa de novidade de Isaías'.",
+     "No contexto, dizer que Isaías 'parece retomar' a memória do Êxodo nos versículos 16 e 17, já que o texto não nomeia o Êxodo.",
+     "Marcar a leitura de 'brota' como imagem possível: 'a imagem pode sugerir algo pequeno que cresce'."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 14:21-22",
+      "sustenta": true,
+      "motivo": "O texto descreve o mar dividido e Israel passando em terra seca, que é a memória aludida em Is 43:16."
+     },
+     {
+      "ref": "ISA 41:18",
+      "sustenta": true,
+      "motivo": "Deus promete rios nas colinas áridas e fontes nos vales, o deserto como lago: a mesma imagem de água no deserto."
+     },
+     {
+      "ref": "ISA 65:17",
+      "sustenta": true,
+      "motivo": "Fala de novos céus e nova terra e de coisas passadas não lembradas, o que amplia o tema da novidade."
+     },
+     {
+      "ref": "2CO 5:17",
+      "sustenta": true,
+      "motivo": "Diz que as coisas antigas passaram e todas se tornaram novas; a ligação temática está ressalvada como leitura cristã."
+     },
+     {
+      "ref": "REV 21:5",
+      "sustenta": true,
+      "motivo": "Cita 'Eis que faço novas todas as coisas', que ecoa o tema de Is 43:19, ainda que 'a mesma voz' seja um pouco forte."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a lição diz que o povo está exilado na Babilônia 'sem templo e sem rei' e que o capítulo 43 'começa em outro tom'; isso é aceitável, mas a afirmação de que o v. 14 menciona a queda da Babilônia é omitida e o contexto não a trata. Além disso, a lição diz que 'o próprio Deus acabou de recordar o Êxodo', o que o texto sustenta apenas por alusão (v. 16-17 não nomeiam o Êxodo). Sugere-se suavizar: 'parece recordar'.",
+    "(leve) O ensinamento diz que o verbo 'brota' sugere 'algo pequeno, que cresce devagar'; é uma inferência da imagem, apresentada como leitura do texto. Convém marcá-la como leitura possível.",
+    "(leve) A conexão de 2 Coríntios 5:17 diz 'Paulo escreve que as coisas antigas passaram'; correto, mas a ligação com Isaías 43 é interpretativa e está bem ressalvada. Já em Apocalipse 21:5, 'retoma a mesma voz de Isaías' é afirmação forte demais; o texto só mostra a mesma fórmula 'eis que' e a novidade."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

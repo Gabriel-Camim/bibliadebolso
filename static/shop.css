@@ -206,3 +206,11 @@
 .order-help {margin-top:1rem}
 .order-help .help-actions {display:flex;flex-wrap:wrap;gap:.5rem}
 .order-help .help-actions a {word-break:break-all}
+
+/* O campo do seletor de quantidade herdava a borda e o canto arredondado da regra geral de
+   formulários (que tem seletor mais forte), e aparecia como uma caixa solta dentro da caixa. */
+.stepper > input:not([type="checkbox"]):not([type="radio"]) {border:0;border-inline:1px solid var(--line);border-radius:0;background:transparent;padding:.6rem 0;box-shadow:none}
+.stepper.small > input:not([type="checkbox"]):not([type="radio"]) {padding:.4rem 0}
+/* A classe .step também existe na Jornada (cartão com margem e fundo) e vazava para os botões − e +. */
+.stepper .step {display:grid;place-items:center;margin:0;padding:0;border-radius:0;gap:0}
+.stepper:not(.small) {min-height:2.75rem}

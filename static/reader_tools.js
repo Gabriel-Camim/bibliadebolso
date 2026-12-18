@@ -13,6 +13,20 @@
   }).format(today);
   dateline.hidden = false;
 
+  // Ações do versículo: a segunda fileira fica recolhida atrás de "Mais".
+  const moreToggle = document.querySelector("[data-vact-toggle]");
+  const moreRow = document.querySelector("#vact-more");
+  if (moreToggle && moreRow) {
+    const setMore = open => {
+      moreRow.hidden = !open;
+      moreToggle.setAttribute("aria-expanded", String(open));
+      moreToggle.querySelector("span").textContent = open ? "Menos" : "Mais";
+    };
+    moreToggle.hidden = false;
+    setMore(false);
+    moreToggle.addEventListener("click", () => setMore(moreRow.hidden));
+  }
+
   const button = document.querySelector("[data-share-verse]");
   const fallback = document.querySelector("[data-share-fallback]");
   const field = fallback.querySelector("textarea");

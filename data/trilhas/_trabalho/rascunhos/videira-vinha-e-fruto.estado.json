@@ -1,0 +1,830 @@
+{
+ "licoes": {
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Os trabalhadores da última hora",
+    "passagem": [
+     "MAT",
+     20,
+     1,
+     16
+    ],
+    "chave": [
+     "MAT",
+     20,
+     15
+    ],
+    "apoio": [
+     [
+      "MAT",
+      21,
+      28,
+      31
+     ]
+    ],
+    "abertura": "Quase todo mundo sente um aperto no peito ao ler esta parábola. Parece injusto. Quem trabalhou o dia inteiro recebe o mesmo que quem trabalhou uma hora. Antes de decidir quem tem razão, repare em quem sai de casa várias vezes à procura de gente.",
+    "contexto": "Jesus conta esta parábola para explicar como é o Reino dos Céus (v. 1). Ela vem logo depois da conversa em que Pedro pergunta o que os discípulos receberão por terem deixado tudo (Mt 19:27-30), e o fim daquela conversa já fala de últimos e primeiros. A cena é comum no mundo antigo: homens sem trabalho esperavam na praça até alguém contratá-los. O dono da vinha combina um denário por dia com os primeiros (v. 2). Costuma-se entender esse valor como a diária de um trabalhador comum, embora o texto não detalhe isso. Os outros recebem só a promessa de que ‘o que for justo’ será dado (v. 4). A vinha é uma imagem familiar para quem conhecia as Escrituras de Israel, onde ela representa o povo de Deus (Is 5:1-7).",
+    "ensinamento": [
+     "Note quantas vezes o dono sai: de manhã cedo, por volta da terceira hora, da sexta, da nona e da décima primeira (v. 1-6). Uma leitura possível é que ele não sai apenas por falta de mão de obra, já que o trabalho poderia ter sido resolvido logo de manhã. O texto só diz que ele continua saindo e que, à tarde, ainda encontra gente parada e pergunta o motivo. A resposta é simples e sem defesa: \"Porque ninguém nos contratou\" (v. 7). São pessoas que não tinham quem as chamasse. Ele as chama.",
+     "O escândalo vem no pagamento. Começa pelos últimos, e cada um recebe um denário (v. 8-9). Os primeiros esperavam mais, e murmuram: \"você os igualou a nós\" (v. 12). Repare que o dono não lhes tira nada. Ele diz que cumpriu o combinado (v. 13). A dor deles não nasce de uma perda, e sim de uma comparação. A pergunta final desmonta o argumento: \"Ou o seu olho é mau porque eu sou bom?\" (v. 15). O texto põe o problema no olhar de quem olha, não na bondade de quem dá.",
+     "A passagem de apoio mostra a mesma vinha por outro ângulo. O primeiro filho diz ‘Não quero’, mas depois muda de ideia e vai (Mt 21:29). O segundo diz que vai e não vai (v. 30). Jesus conclui que os cobradores de impostos e as prostitutas estavam entrando no Reino antes de alguns de seus ouvintes (v. 31). Juntas, as duas histórias sugerem que a porta continua aberta para quem muda de ideia. Cada leitor pode se ver em qualquer um dos lugares da parábola: quem chegou cedo, quem chegou tarde, quem murmura. Em todos eles, o convite é o mesmo: alegrar-se com a bondade do dono."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       5,
+       1,
+       2
+      ],
+      "texto": "Isaías canta a vinha de alguém que ele ama, cultivada com cuidado: ele a cavou, plantou a melhor videira e esperava uvas boas. A imagem da vinha como povo de Deus ajuda a ouvir o que Jesus diz aqui."
+     },
+     {
+      "ref": [
+       "JON",
+       4,
+       2,
+       2
+      ],
+      "texto": "Jonas diz que fugiu porque sabia que Deus é \"gracioso e misericordioso\" e desiste de trazer a desgraça. No livro, essa desgraça seria sobre Nínive, cidade que Jonas não queria ver poupada. Como os primeiros trabalhadores, ele se incomoda com a bondade de Deus dirigida a outros."
+     },
+     {
+      "ref": [
+       "LUK",
+       15,
+       29,
+       30
+      ],
+      "texto": "O filho mais velho também se ressente da festa feita para quem chegou tarde. Ele conta os seus anos de serviço, como os trabalhadores contam as horas."
+     },
+     {
+      "ref": [
+       "ROM",
+       3,
+       23,
+       24
+      ],
+      "texto": "Paulo escreve que todos pecaram e são justificados gratuitamente por graça. Paulo não comenta a parábola, mas, como aplicação, essa graça combina com um dono que paga o mesmo denário a todos: o que se recebe vem da bondade, não da contagem de horas."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Estudiosos discutem o que representam as horas do dia. Alguns veem etapas da história de Israel; outros, fases da vida de uma pessoa; outros, diferentes grupos de chamados. O texto não explica, e a lição central continua clara em qualquer leitura: a generosidade do dono."
+    },
+    "pergunta": "Você se identifica mais com quem chegou cedo ou com quem chegou tarde? O que isso revela sobre o seu olhar?",
+    "pergunta_grupo": "Em que situações da vida comunitária é fácil contar horas e comparar? Como a parábola nos ajuda a nos alegrar com a bondade dada a outros?",
+    "pratica": "Hoje, ao notar uma comparação com alguém, pare e agradeça por algo bom que essa pessoa recebeu. Faça isso em voz baixa.",
+    "oracao": "Senhor, tu sais a qualquer hora para chamar quem ninguém chamou. Cura o meu olhar quando ele conta horas e compara salários. Ensina-me a me alegrar com a tua bondade, seja ela dada a mim ou a outros. Amém.",
+    "frase": "Ou o seu olho é mau porque eu sou bom? (Mt 20:15)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, a citação \"Porque ninguém nos contratou\" é atribuída ao v. 7, e o texto confere; porém a frase \"você os igualou a nós\" é apresentada como citação dos primeiros ao v. 12 e está correta. O ponto fraco é a afirmação de que o dono \"à tarde, ainda encontra gente parada\": o texto diz décima primeira hora e \"o dia todo desocupados\", o que é aceitável, mas a lição omite que o dono é quem pergunta o motivo, o que está certo. Sem erro grave aqui; ajuste apenas de precisão.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, diz-se que a parábola aparece \"no mesmo capítulo\" em que Pedro pergunta (Mt 19:27-30), mas Pedro pergunta em Mt 19, capítulo anterior, não em Mt 20. Corrigir para \"no capítulo anterior\" ou \"logo depois da conversa em que\".",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "Na conexão de Jonas, a lição diz que Jonas \"fugiu porque sabia que Deus é gracioso\" e que a desgraça \"seria sobre Nínive\"; o v. 2 apoia isso em essência, mas Nínive não é nomeada no versículo citado. A lição indica que vem do livro, então é aceitável.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"O primeiro filho diz 'Não quero'... Juntas, as duas histórias sugerem que a porta continua aberta para quem muda de ideia\" é uma aplicação razoável e está marcada como sugestão; sem problema grave.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Corrigir \"no mesmo capítulo\" para \"no capítulo anterior\" ao situar Mt 19:27-30.",
+     "Considerar mencionar que o v. 16 (\"os últimos serão primeiros\") repete o refrão de Mt 19:30, reforçando a ligação com o contexto.",
+     "Trocar \"à tarde, ainda encontra gente parada\" por \"na décima primeira hora\" para ficar fiel ao texto."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 5:1-2",
+      "sustenta": true,
+      "motivo": "O texto descreve a vinha cavada e plantada com cuidado pelo amado; o v. 7 (no contexto) identifica a vinha com a casa de Israel, apoiando a imagem."
+     },
+     {
+      "ref": "JON 4:2",
+      "sustenta": true,
+      "motivo": "Jonas afirma que Deus é gracioso e misericordioso e desiste de trazer a desgraça, e foge por isso; a ligação com o incômodo diante da bondade a outros é razoável."
+     },
+     {
+      "ref": "LUK 15:29-30",
+      "sustenta": true,
+      "motivo": "O filho mais velho conta os anos de serviço e se ressente da festa para o irmão, paralelo ao murmúrio dos primeiros trabalhadores."
+     },
+     {
+      "ref": "ROM 3:23-24",
+      "sustenta": true,
+      "motivo": "Diz que todos pecaram e são justificados gratuitamente por graça; a lição declara que é aplicação e não comentário de Paulo sobre a parábola."
+     }
+    ]
+   },
+   "problemas": [
+    "No contexto, diz-se que a parábola aparece \"no mesmo capítulo\" em que Pedro pergunta (Mt 19:27-30), mas Pedro pergunta em Mt 19, capítulo anterior, não em Mt 20. Corrigir para \"no capítulo anterior\" ou \"logo depois da conversa em que\".",
+    "(leve) No ensinamento, a citação \"Porque ninguém nos contratou\" é atribuída ao v. 7, e o texto confere; porém a frase \"você os igualou a nós\" é apresentada como citação dos primeiros ao v. 12 e está correta. O ponto fraco é a afirmação de que o dono \"à tarde, ainda encontra gente parada\": o texto diz décima primeira hora e \"o dia todo desocupados\", o que é aceitável, mas a lição omite que o dono é quem pergunta o motivo, o que está certo. Sem erro grave aqui; ajuste apenas de precisão.",
+    "(leve) Na conexão de Jonas, a lição diz que Jonas \"fugiu porque sabia que Deus é gracioso\" e que a desgraça \"seria sobre Nínive\"; o v. 2 apoia isso em essência, mas Nínive não é nomeada no versículo citado. A lição indica que vem do livro, então é aceitável.",
+    "(leve) A frase \"O primeiro filho diz 'Não quero'... Juntas, as duas histórias sugerem que a porta continua aberta para quem muda de ideia\" é uma aplicação razoável e está marcada como sugestão; sem problema grave."
+   ],
+   "revisao_manual": "2026-12-18"
+  },
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Florescerão como a videira",
+    "passagem": [
+     "HOS",
+     14,
+     4,
+     9
+    ],
+    "chave": [
+     "HOS",
+     14,
+     7
+    ],
+    "apoio": [],
+    "abertura": "Oseias é um livro duro, cheio de acusações e de dor. Mas ele não termina no tribunal. Termina num jardim. Leia estes versículos e repare em quem faz o trabalho: quase tudo é promessa de Deus, não tarefa do povo.",
+    "contexto": "Oseias falou ao reino do norte, muitas vezes chamado de Efraim, num tempo de idolatria e de alianças políticas inseguras. O livro compara essa infidelidade a um casamento ferido. Os capítulos anteriores trazem juízo, mas o capítulo 14 começa com um chamado para voltar (v. 1), e os versículos 4 a 9 trazem a resposta de Deus. As imagens vêm da natureza: orvalho, lírio, oliveira, trigo, videira, o Líbano e, no fim, um cipreste verde. Para quem vivia da terra, eram sinais de vida plena.",
+    "ensinamento": [
+     "A promessa começa com Deus agindo: \"Eu curarei a sua rebeldia. Eu os amarei livremente\" (v. 4). A palavra ‘livremente’ sugere um amor que não é pago nem merecido. Antes de pedir qualquer mudança, Deus fala de cura e diz que a sua ira se afastou. O povo que quebrou a aliança é tratado como alguém ferido que precisa de cuidado, não só como réu.",
+     "Depois vêm as imagens. \"Serei como o orvalho para Israel\" (v. 5). Num clima seco, o orvalho é a água que chega sem que ninguém a produza. Sobre ele, Israel \"florescerá como o lírio\", lança raízes, estende ramos e tem fragrância (v. 5-7). Podemos ver nessas imagens um crescimento em todas as direções: raízes que descem, ramos que se estendem e, até para quem vive ao redor, pois \"os homens habitarão à sua sombra\" (v. 7). Eles \"reviverão como o trigo, e florescerão como a videira\" (v. 7). Podemos ver na videira um sinal de vida devolvida.",
+     "O centro está no v. 8: \"Eu sou como um cipreste verde; em mim se encontra o seu fruto.\" O fruto não nasce do esforço do povo sozinho, nem dos ídolos que prometiam fertilidade. Ele vem de Deus. Isso não torna a obediência irrelevante, e o v. 9 lembra que os caminhos do SENHOR são retos. Mas a ordem importa: primeiro o amor e a cura, depois o fruto. Quem se vê como galho, e não como a raiz, pode trabalhar com mais descanso e menos medo."
+    ],
+    "palavra_chave": {
+     "termo": "Livremente (hebraico nedavah)",
+     "texto": "A palavra traduzida por \"livremente\" (v. 4) é ligada, em hebraico, à ideia de oferta voluntária. Nessa leitura, ela fala de algo dado por generosidade, sem obrigação. Muitos leitores entendem, a partir daí, que o amor de Deus aqui não depende de o povo merecê-lo."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JHN",
+       15,
+       1,
+       5
+      ],
+      "texto": "Jesus diz que é a videira verdadeira e que os seus seguidores são os ramos. Sem ele, nada podem fazer. É a mesma ideia de Oseias: o fruto nasce de estar ligado a Deus."
+     },
+     {
+      "ref": [
+       "PSA",
+       1,
+       3,
+       3
+      ],
+      "texto": "A pessoa é como uma árvore plantada junto a correntes de águas, que dá o seu fruto na estação própria. Como em Oseias, a imagem é de vida que vem de uma fonte, e o fruto tem seu tempo."
+     },
+     {
+      "ref": [
+       "GAL",
+       5,
+       22,
+       23
+      ],
+      "texto": "Paulo chama de ‘fruto do Espírito’ o amor, a alegria, a paz e outras marcas de vida. O fruto é visto como dom de Deus, não como mera conquista humana."
+     }
+    ],
+    "curiosidade": {
+     "tag": "tradicao",
+     "texto": "O Líbano é mencionado três vezes nos v. 5-7: ligado às raízes (v. 5), à fragrância (v. 6) e ao aroma do vinho (v. 7). Muitos leitores veem aí uma região conhecida por árvores e perfumes, usada como símbolo de abundância."
+    },
+    "pergunta": "O que muda em você ao pensar que o seu fruto começa no amor gratuito de Deus, e não no seu esforço?",
+    "pergunta_grupo": "Como podemos incentivar uns aos outros a dar bons frutos sem fazer disso uma cobrança pesada?",
+    "pratica": "Hoje, antes de qualquer tarefa, leia o v. 8 em voz baixa. Depois diga a Deus uma coisa que você tenta produzir sozinho e entregue essa coisa a ele.",
+    "oracao": "Senhor, tu és o orvalho que chega sem eu merecer. Cura o que em mim se afasta de ti. Firma minhas raízes no teu amor e, se houver fruto na minha vida, que ele venha de ti. Amém.",
+    "frase": "Em mim se encontra o seu fruto. (Os 14:8)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "A curiosidade diz que o Líbano aparece \"três vezes nos v. 5-7\", ligado \"às raízes (v. 5), à fragrância (v. 6) e ao aroma do vinho (v. 7)\". O texto confirma as três menções, mas a tag \"tradicao\" e o \"Muitos leitores veem\" tratam como tradição um dado que é simples observação do texto. Corrija: separe o fato textual (três menções) da interpretação simbólica e use tag adequada.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento afirma que o povo \"lança raízes, estende ramos\" e que Israel \"florescerá como o lírio\" como crescimento \"em todas as direções\", incluindo \"para quem vive ao redor\". Essa leitura é apresentada como inferência (\"Podemos ver\"), mas \"em todas as direções\" é um acréscimo ao texto. Corrija: suavize ou explique que é leitura da imagem.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, a lição afirma que \"livremente\" em hebraico (nedavah) se liga a oferta voluntária. Isso é correto como dado lexical, mas o texto da lição não deixa claro que \"Muitos leitores entendem\" é interpretação; o ressalva já existe, então basta manter. Ponto menor: o termo hebraico não aparece no texto fornecido, então confira a transliteração.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Salmos 1:3 omite que o versículo termina com \"Tudo o que ele fizer prosperará\". A lição usa só a parte sobre a árvore e o fruto, o que é válido, mas a ligação com \"vida que vem de uma fonte\" é uma leitura da imagem; no Salmo 1 o contexto é o homem que medita na lei. Corrija: reconheça que a comparação é de imagem, não de contexto idêntico.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Oseias 14:8 a lição diz que o fruto não vem \"dos ídolos que prometiam fertilidade\". O texto fala de ídolos (\"o que mais tenho eu a ver com ídolos?\"), mas a ideia de que prometiam fertilidade é pressuposto histórico (Baal) não afirmado no trecho; apresente como contexto provável.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, \"quase tudo é promessa de Deus, não tarefa do povo\" é uma boa observação; poderia citar o v. 9 como a exceção, em que há apelo ao entendimento.",
+     "Na conexão com Gálatas 5:22-23, explicite que Paulo diz \"fruto do Espírito\" e que a ideia de dom é leitura da expressão, não afirmação direta do versículo.",
+     "O contexto cita \"o capítulo 14 começa com um chamado para voltar (v. 1)\", o que é correto; poderia mencionar que os v. 1-3 não estão no texto de estudo, mas o chamado está ali."
+    ],
+    "conexoes": [
+     {
+      "ref": "JHN 15:1-5",
+      "sustenta": true,
+      "motivo": "Jesus diz ser a videira e os discípulos os ramos, e que sem ele nada podem fazer (v. 5); o fruto vem de permanecer nele, o que combina com Oseias 14:8."
+     },
+     {
+      "ref": "PSA 1:3",
+      "sustenta": true,
+      "motivo": "O versículo descreve uma árvore plantada junto a correntes de águas que dá fruto na estação própria, apoiando a imagem de vida vinda de uma fonte e de fruto com tempo."
+     },
+     {
+      "ref": "GAL 5:22-23",
+      "sustenta": true,
+      "motivo": "Paulo chama amor, alegria, paz etc. de \"fruto do Espírito\", o que sustenta a ideia de fruto como obra de Deus, embora o versículo não use a palavra \"dom\"."
+     }
+    ]
+   },
+   "problemas": [
+    "nota 3 do revisor; aplique as sugestões: Na abertura, \"quase tudo é promessa de Deus, não tarefa do povo\" é uma boa observação; poderia citar o v. 9 como a exceção, em que há apelo ao entendimento.; Na conexão com Gálatas 5:22-23, explicite que Paulo diz \"fruto do Espírito\" e que a ideia de dom é leitura da expressão, não afirmação direta do versículo.; O contexto cita \"o capítulo 14 começa com um chamado para voltar (v. 1)\", o que é correto; poderia mencionar que os v. 1-3 não estão no texto de estudo, mas o chamado está ali.",
+    "(leve) A curiosidade diz que o Líbano aparece \"três vezes nos v. 5-7\", ligado \"às raízes (v. 5), à fragrância (v. 6) e ao aroma do vinho (v. 7)\". O texto confirma as três menções, mas a tag \"tradicao\" e o \"Muitos leitores veem\" tratam como tradição um dado que é simples observação do texto. Corrija: separe o fato textual (três menções) da interpretação simbólica e use tag adequada.",
+    "(leve) O ensinamento afirma que o povo \"lança raízes, estende ramos\" e que Israel \"florescerá como o lírio\" como crescimento \"em todas as direções\", incluindo \"para quem vive ao redor\". Essa leitura é apresentada como inferência (\"Podemos ver\"), mas \"em todas as direções\" é um acréscimo ao texto. Corrija: suavize ou explique que é leitura da imagem.",
+    "(leve) Na palavra-chave, a lição afirma que \"livremente\" em hebraico (nedavah) se liga a oferta voluntária. Isso é correto como dado lexical, mas o texto da lição não deixa claro que \"Muitos leitores entendem\" é interpretação; o ressalva já existe, então basta manter. Ponto menor: o termo hebraico não aparece no texto fornecido, então confira a transliteração.",
+    "(leve) A conexão com Salmos 1:3 omite que o versículo termina com \"Tudo o que ele fizer prosperará\". A lição usa só a parte sobre a árvore e o fruto, o que é válido, mas a ligação com \"vida que vem de uma fonte\" é uma leitura da imagem; no Salmo 1 o contexto é o homem que medita na lei. Corrija: reconheça que a comparação é de imagem, não de contexto idêntico.",
+    "(leve) Em Oseias 14:8 a lição diz que o fruto não vem \"dos ídolos que prometiam fertilidade\". O texto fala de ídolos (\"o que mais tenho eu a ver com ídolos?\"), mas a ideia de que prometiam fertilidade é pressuposto histórico (Baal) não afirmado no trecho; apresente como contexto provável."
+   ],
+   "revisao_manual": "2026-12-18 (só sugestões de estilo)"
+  },
+  "4": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Escolhidos para dar fruto",
+    "passagem": [
+     "JHN",
+     15,
+     12,
+     17
+    ],
+    "chave": [
+     "JHN",
+     15,
+     16
+    ],
+    "apoio": [
+     [
+      "JHN",
+      15,
+      4,
+      5
+     ]
+    ],
+    "abertura": "Jesus acabou de dizer que é a videira e que nós somos os ramos. Agora ele explica o que espera deles. Não fala de resultados nem de tarefas cumpridas. Fala de amor, e de um amor com medida bem concreta.",
+    "contexto": "Estas palavras fazem parte do discurso de despedida de Jesus, dito aos discípulos na noite antes de sua morte. Na mesma noite, segundo João, ele já havia lavado os pés deles (Jo 13). Pouco antes deste trecho, falou em permanecer nele como o ramo permanece na videira (v. 4-5). Agora o tema ganha rosto: o fruto é amar uns aos outros \"assim como eu os amei\" (v. 12). O texto não deixa o amor no abstrato. O padrão é o próprio Jesus, que estava prestes a dar a vida. Os discípulos ouvem isso sabendo, ou começando a perceber, que a despedida era séria.",
+    "ensinamento": [
+     "Jesus diz: \"Ninguém tem maior amor do que este: dar a própria vida pelos seus amigos\" (v. 13). A medida do amor não é o sentimento, é a entrega. Dar a vida pode acontecer de uma só vez, mas também em pequenas doações diárias de tempo, atenção e paciência. Note que o mandamento vem repetido no começo e no fim do trecho (v. 12 e 17). Jesus insiste, como quem sabe que esse é o ponto que mais facilmente esquecemos.",
+     "Depois vem uma mudança de tom: Jesus diz que já não chama os discípulos de servos, \"porque o servo não sabe o que o seu senhor faz\", e que os tem chamado de amigos (v. 15). O servo fica de fora do que o senhor faz. O amigo recebe confiança: Jesus diz que deu a conhecer tudo o que ouviu do Pai. A frase do v. 14 pode soar como condição, mas o contexto mostra relação. Ele nos inclui no que o Pai está fazendo. A obediência aqui nasce da amizade, não do medo.",
+     "O v. 16 traz uma notícia que alivia: \"Vocês não me escolheram, mas eu os escolhi\". O fruto não nasce de um ramo que se esforça para merecer lugar na videira. Ele nasce de quem já foi escolhido e permanece. Isso muda a pergunta. Em vez de perguntar quanto estou produzindo, posso perguntar se estou ligado a Jesus e se meu jeito de viver se parece com o amor dele. Fruto que permanece é aquele que continua nas pessoas, em vínculos cuidados, perdão dado e serviço feito sem aplauso."
+    ],
+    "palavra_chave": {
+     "termo": "Amigos (grego philoi)",
+     "texto": "A palavra grega para \"amigos\" no v. 15 é philoi, plural de philos, que significa 'amigo, querido'. No texto, o contraste com \"servos\" mostra que Jesus fala de uma relação de confiança, não de mera tarefa."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JHN",
+       13,
+       34,
+       34
+      ],
+      "texto": "Na mesma noite, Jesus dá o mandamento novo de amar uns aos outros como ele amou. João 15:12 retoma essa ordem e a liga à imagem da videira."
+     },
+     {
+      "ref": [
+       "1JN",
+       3,
+       16,
+       16
+      ],
+      "texto": "João escreve que conhecemos o amor porque Jesus deu a vida por nós, e que devemos dar a vida pelos irmãos. É a aplicação direta do v. 13."
+     },
+     {
+      "ref": [
+       "GAL",
+       5,
+       22,
+       22
+      ],
+      "texto": "Paulo diz que o fruto do Espírito é amor, alegria, paz, entre outros. Ele começa a lista pelo amor, como Jesus faz aqui."
+     },
+     {
+      "ref": [
+       "ROM",
+       5,
+       8,
+       8
+      ],
+      "texto": "Paulo diz que Cristo morreu por nós enquanto ainda éramos pecadores. É o amor que dá a vida, de que fala o v. 13, vivido na cruz."
+     },
+     {
+      "ref": [
+       "EXO",
+       33,
+       11,
+       11
+      ],
+      "texto": "O texto diz que o SENHOR falava com Moisés face a face, como um homem fala com seu amigo. A amizade com Deus tem raízes antigas, e Jesus a estende aos discípulos."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Na Bíblia, Abraão também é chamado de amigo de Deus (Is 41:8; Tg 2:23). Chamar os discípulos de amigos, em João 15, continua essa linguagem de proximidade."
+    },
+    "pergunta": "O seu fruto tem se parecido com amor ou com produtividade? Que sinal concreto você consegue apontar?",
+    "pergunta_grupo": "Como podemos, como grupo, praticar o amor de Jesus de modo que cada um se sinta escolhido e não apenas útil?",
+    "pratica": "Escolha uma pessoa hoje e faça por ela algo que custe um pouco do seu tempo ou conforto, sem esperar retorno. Antes, leia o v. 12 em voz alta.",
+    "oracao": "Senhor Jesus, obrigado por me escolher e me chamar de amigo. Liga-me a ti como o ramo à videira. Ensina-me a amar como tu amaste, sem pressa de mostrar resultado. Que o meu fruto seja amor que permaneça. Amém.",
+    "frase": "Ninguém tem maior amor do que este: dar a própria vida pelos seus amigos. (Jo 15:13)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [
+    "lição 5: curiosidade sem marca válida (consenso, tradicao ou debate)"
+   ],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"Na mesma noite, segundo João, ele já havia lavado os pés deles (Jo 13)\": o texto de Jo 13 não foi fornecido para conferência, mas a afirmação é amplamente aceita e o risco é baixo; vale manter a ressalva \"segundo João\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em \"Gálatas 5:22\", a conexão diz que Paulo começa a lista pelo amor \"como Jesus faz aqui\", mas em Jo 15:12-17 o amor é o tema central, não o primeiro item de uma lista; a comparação é um pouco frouxa.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, o significado de philos como 'amigo, querido' e o contraste com servos são razoáveis, mas o texto fornecido não traz o grego; é informação externa, apresentada com segurança aceitável.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Gálatas 5:22, trocar \"como Jesus faz aqui\" por algo como \"o amor também é o centro do fruto que Jesus pede aqui\".",
+     "No v. 16, mencionar também \"e os designei, para que vão e deem fruto\", para completar a ideia da escolha com propósito.",
+     "A frase \"Jesus insiste, como quem sabe que esse é o ponto que mais facilmente esquecemos\" atribui uma intenção ao texto; suavizar para \"Jesus insiste\"."
+    ],
+    "conexoes": [
+     {
+      "ref": "JHN 13:34",
+      "sustenta": true,
+      "motivo": "Jo 13:34 traz o novo mandamento de amar como Jesus amou, que Jo 15:12 retoma."
+     },
+     {
+      "ref": "1JN 3:16",
+      "sustenta": true,
+      "motivo": "O texto diz que Jesus deu a vida por nós e que devemos dar a vida pelos irmãos, aplicando o v. 13."
+     },
+     {
+      "ref": "GAL 5:22",
+      "sustenta": true,
+      "motivo": "O fruto do Espírito começa por amor, ligando-se ao tema do fruto, embora a comparação com Jesus seja frouxa."
+     },
+     {
+      "ref": "ROM 5:8",
+      "sustenta": true,
+      "motivo": "Cristo morreu por nós enquanto éramos pecadores, exemplo do amor que dá a vida."
+     },
+     {
+      "ref": "EXO 33:11",
+      "sustenta": true,
+      "motivo": "O texto fala de Moisés e Deus face a face como um homem com seu amigo, apoiando a ideia de amizade com Deus."
+     }
+    ]
+   },
+   "problemas": [
+    "lição 5: curiosidade sem marca válida (consenso, tradicao ou debate)",
+    "(leve) No contexto, \"Na mesma noite, segundo João, ele já havia lavado os pés deles (Jo 13)\": o texto de Jo 13 não foi fornecido para conferência, mas a afirmação é amplamente aceita e o risco é baixo; vale manter a ressalva \"segundo João\".",
+    "(leve) Em \"Gálatas 5:22\", a conexão diz que Paulo começa a lista pelo amor \"como Jesus faz aqui\", mas em Jo 15:12-17 o amor é o tema central, não o primeiro item de uma lista; a comparação é um pouco frouxa.",
+    "(leve) Na palavra-chave, o significado de philos como 'amigo, querido' e o contraste com servos são razoáveis, mas o texto fornecido não traz o grego; é informação externa, apresentada com segurança aceitável."
+   ],
+   "revisao_manual": "2026-12-18"
+  },
+  "5": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "O fruto do Espírito",
+    "passagem": [
+     "GAL",
+     5,
+     16,
+     26
+    ],
+    "chave": [
+     "GAL",
+     5,
+     22
+    ],
+    "apoio": [],
+    "abertura": "Ninguém fabrica uma maçã por esforço. A árvore recebe seiva, sol e tempo, e o fruto aparece. Paulo usa essa imagem para falar de uma vida que cresce por dentro, e não de uma lista de tarefas para cumprir.",
+    "contexto": "Paulo escreve aos cristãos da Galácia, que viviam tensões sobre como seguir a Deus e como conviver entre si. Pouco antes, ele fala de liberdade e de amar o próximo (Gl 5:13-14). Também avisa que, ao morderem e devorarem uns aos outros, eles se destruiriam (Gl 5:15). Nosso trecho oferece um caminho: andar pelo Espírito. Paulo coloca lado a lado dois retratos, as obras da carne e o fruto do Espírito. O contraste ajuda a reconhecer o que destrói a comunidade e o que a edifica.",
+    "ensinamento": [
+     "O texto começa com um convite: \"andem pelo Espírito, e vocês não satisfarão os desejos da carne\" (v. 16). Andar é algo que se faz passo a passo, todos os dias. Paulo admite a luta: os desejos da carne e os do Espírito \"são contrários entre si\" (v. 17). Ele não promete uma vida sem conflito interior. Depois lista as obras da carne, que \"são evidentes\" (v. 19). Muitas delas são relacionais, como \"ódio, discórdias, ciúmes, acessos de ira, rivalidades, divisões\" (v. 20), e a lista ainda segue com outros itens. Aquilo que racha as comunidades pesa tanto quanto os pecados privados.",
+     "Em seguida vem o contraste: \"o fruto do Espírito é amor, alegria, paz, paciência, benignidade, bondade, fé, mansidão e domínio próprio\" (v. 22-23). Repare que as obras da carne vêm no plural, e o fruto vem no singular. Muitos leitores entendem que não são nove itens a escolher, mas um único fruto com várias faces, como um cacho. Repare também no verbo: obras se fazem, fruto se dá. Não se trata de apertar os dentes para ser paciente. Trata-se de ficar ligado à fonte da vida e deixar que ela amadureça em nós. Por isso Paulo diz que \"contra tais coisas não há lei\" (v. 23).",
+     "O final aponta para o cotidiano. \"Aqueles que pertencem a Cristo crucificaram a carne com as suas paixões e desejos\" (v. 24). Cristãos de diferentes tradições explicam esse versículo de modos próprios, e muitos leitores entendem que ele fala de uma decisão de seguir Cristo, e não de desprezo pelo corpo. Depois vem uma frase simples: \"Se vivemos pelo Espírito, andemos também pelo Espírito\" (v. 25). A vida que recebemos pede passos concretos. Logo em seguida, o v. 26 dá um exemplo prático: não ser presunçoso, não provocar e não invejar uns aos outros. Esse cuidado não é parte da lista do fruto, mas mostra como o andar pelo Espírito toca o jeito de tratar as pessoas ao lado."
+    ],
+    "palavra_chave": {
+     "termo": "Fruto (grego karpós)",
+     "texto": "A palavra grega karpós é a mesma usada para o fruto de uma árvore ou de uma videira. Em Gálatas 5:22 ela está no singular, e as nove qualidades que vêm depois são entendidas por muitos estudiosos como aspectos de um mesmo fruto. A imagem lembra que ele é resultado de uma vida que cresce, e não de uma produção em série."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JHN",
+       15,
+       5,
+       5
+      ],
+      "texto": "Jesus diz que quem permanece nele, e ele na pessoa, \"dá muito fruto\", pois sem ele não podemos fazer nada. A imagem da videira ajuda a entender o fruto do Espírito: ele nasce de permanecer ligado a Cristo."
+     },
+     {
+      "ref": [
+       "PSA",
+       1,
+       3,
+       3
+      ],
+      "texto": "O salmo descreve a pessoa que é como uma árvore plantada junto a correntes de águas, que dá o seu fruto \"na estação própria\". O fruto vem de estar plantado perto da fonte, e não de pressa."
+     },
+     {
+      "ref": [
+       "GAL",
+       5,
+       13,
+       14
+      ],
+      "texto": "Pouco antes do nosso trecho, Paulo diz que toda a lei se cumpre em amar o próximo como a si mesmo. O amor encabeça a lista do fruto e liga as duas partes do capítulo."
+     },
+     {
+      "ref": [
+       "ROM",
+       8,
+       13,
+       14
+      ],
+      "texto": "Paulo escreve que \"todos os que são guiados pelo Espírito de Deus, esses são filhos de Deus\". É a mesma ideia de ser guiado pelo Espírito que aparece em Gálatas 5:18."
+     },
+     {
+      "ref": [
+       "COL",
+       3,
+       12,
+       14
+      ],
+      "texto": "Paulo pede que os cristãos se revistam de compaixão, bondade, humildade, mansidão e perseverança, e que andem em amor, \"o vínculo da perfeição\". A lista é parecida com a do fruto e mostra o mesmo desenho de vida em outra carta."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A lista das obras da carne não pretende ser completa. Paulo a termina com \"coisas semelhantes a estas\" (v. 21), o que indica que os itens são exemplos, e não um catálogo fechado."
+    },
+    "pergunta": "Qual destas características você mais deseja ver crescer em você, e o que ajudaria você a ficar mais perto da fonte?",
+    "pergunta_grupo": "Quais sinais de fruto vocês já viram crescer na vida da comunidade, e como podem cuidar para que isso continue?",
+    "pratica": "Escolha hoje uma característica do fruto (v. 22-23). Peça a Deus que ela cresça em você e anote uma situação do dia em que ela será testada.",
+    "oracao": "Deus, tu és a fonte da vida. Ensina-me a permanecer em ti e a andar pelo teu Espírito, passo a passo. Que amor, alegria, paz e paciência cresçam em mim, sem pressa e sem fingimento. Amém.",
+    "frase": "Mas o fruto do Espírito é amor, alegria, paz, paciência, benignidade, bondade, fé, mansidão e domínio próprio. (Gl 5:22-23)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na conexão de Salmos 1:3, a lição diz que o fruto \"vem de estar plantado perto da fonte, e não de pressa\". A ideia de \"não de pressa\" é uma inferência: o salmo diz apenas \"na estação própria\". Está no limite, mas é leve.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Romanos 8:13-14 cita só o v. 14, mas a referência cobre 13-14. O v. 13 (fazer morrer as obras do corpo pelo Espírito) combinaria com o tema e poderia ser mencionado, ou a referência reduzida a 8:14.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que \"as obras da carne vêm no plural, e o fruto vem no singular\". O texto traz \"obras\" no plural e \"fruto\" no singular, então está correto, mas a lição trata o singular como argumento interpretativo (um cacho). Está bem ressalvado com \"muitos leitores\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade está marcada como \"consenso\", mas \"o que indica que os itens são exemplos\" é uma leitura do texto. A marca é adequada porque a leitura decorre de \"coisas semelhantes a estas\" (v. 21), então não é problema grave.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Salmos 1:3, trocar \"e não de pressa\" por algo mais próximo do texto, como \"na estação própria, com o tempo\".",
+     "Na conexão de Romanos, citar também o v. 13 ou limitar a referência ao v. 14.",
+     "Na citação \"andem pelo Espírito, e vocês não satisfarão...\" a pontuação está fiel ao texto; nenhuma alteração necessária."
+    ],
+    "conexoes": [
+     {
+      "ref": "JHN 15:5",
+      "sustenta": true,
+      "motivo": "O texto diz que quem permanece em Cristo dá muito fruto e que sem ele nada se pode fazer, o que sustenta a ligação."
+     },
+     {
+      "ref": "PSA 1:3",
+      "sustenta": true,
+      "motivo": "O versículo traz a árvore plantada junto a correntes de águas que dá fruto na estação própria."
+     },
+     {
+      "ref": "GAL 5:13-14",
+      "sustenta": true,
+      "motivo": "O v. 14 diz que toda a lei se cumpre em amar o próximo, e o amor encabeça a lista do fruto no v. 22."
+     },
+     {
+      "ref": "ROM 8:13-14",
+      "sustenta": true,
+      "motivo": "O v. 14 diz que os guiados pelo Espírito de Deus são filhos de Deus, o que paralela Gl 5:18."
+     },
+     {
+      "ref": "COL 3:12-14",
+      "sustenta": true,
+      "motivo": "A lista (compaixão, bondade, humildade, mansidão, perseverança) e o amor como vínculo da perfeição se assemelham ao fruto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na conexão de Salmos 1:3, a lição diz que o fruto \"vem de estar plantado perto da fonte, e não de pressa\". A ideia de \"não de pressa\" é uma inferência: o salmo diz apenas \"na estação própria\". Está no limite, mas é leve.",
+    "(leve) A conexão de Romanos 8:13-14 cita só o v. 14, mas a referência cobre 13-14. O v. 13 (fazer morrer as obras do corpo pelo Espírito) combinaria com o tema e poderia ser mencionado, ou a referência reduzida a 8:14.",
+    "(leve) O ensinamento diz que \"as obras da carne vêm no plural, e o fruto vem no singular\". O texto traz \"obras\" no plural e \"fruto\" no singular, então está correto, mas a lição trata o singular como argumento interpretativo (um cacho). Está bem ressalvado com \"muitos leitores\".",
+    "(leve) A curiosidade está marcada como \"consenso\", mas \"o que indica que os itens são exemplos\" é uma leitura do texto. A marca é adequada porque a leitura decorre de \"coisas semelhantes a estas\" (v. 21), então não é problema grave."
+   ]
+  },
+  "0": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Uma vinha que Deus guarda",
+    "passagem": [
+     "ISA",
+     27,
+     2,
+     6
+    ],
+    "apoio": [
+     [
+      "ISA",
+      5,
+      1,
+      7
+     ]
+    ],
+    "abertura": "Isaías canta duas vezes sobre uma vinha. No primeiro canto, Deus fala com tristeza: esperava uvas boas e recebeu uvas bravas. No segundo, o tom muda. Leia os dois juntos e repare em quem cuida da vinha.",
+    "contexto": "Isaías 5 é uma canção sobre a vinha do SENHOR, que é \"a casa de Israel\" (Is 5:7). Deus cavou, tirou as pedras, plantou a melhor videira e construiu uma torre. Esperava justiça, mas encontrou opressão. A consequência era dura: a cerca seria tirada e a vinha ficaria devastada (Is 5:5-6). Isaías 27 retoma a imagem mais adiante no livro. Agora a vinha é motivo de canto: \"Uma vinha agradável!\" (v. 2). O cenário continua sendo o de um povo que precisa de cuidado, mas a voz de Deus soa diferente. Muitos estudiosos leem o capítulo 27 como uma resposta esperançosa ao capítulo 5.",
+    "ensinamento": [
+     "Comece pela primeira pessoa: \"Eu, o SENHOR, sou o seu guarda\" (v. 3). Em Isaías 5, Deus pede que o povo julgue entre ele e a vinha. Aqui ele mesmo assume o cuidado. \"Eu a regarei a cada momento\" fala de atenção sem pausa. \"Eu a guardarei noite e dia\" fala de proteção sem folga. A vinha não vive de seus próprios esforços, vive de um guarda que não se cansa.",
+     "O versículo 4 pode soar duro, mas começa assim: \"Não há ira em mim\". Os espinheiros e abrolhos são o que ameaça a vinha, e Deus se põe contra eles. Em seguida, o convite do v. 5: que o povo \"se apegue à minha força, para que faça paz comigo\". A saída não é a vinha se esforçar mais, é se agarrar a quem a guarda. A porta da paz fica aberta, e o texto a repete: \"Que ele faça paz comigo.\"",
+     "O desfecho olha para frente: \"Jacó lançará raízes. Israel florescerá e brotará\" (v. 6). O fruto, que decepcionou em Isaías 5, agora enche \"a superfície do mundo\". A imagem não promete sucesso fácil nem vida sem espinhos. Ela mostra que o fruto nasce de uma vinha cuidada e que a história de Deus com seu povo não termina na decepção. Cristãos de diferentes tradições leem esse quadro à luz de Jesus e da Igreja, e todos podem ouvir nele um convite à confiança."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       80,
+       8,
+       9
+      ],
+      "texto": "O salmista lembra que Deus tirou uma videira do Egito, a plantou e a fez crescer. A imagem da vinha é a mesma e mostra que o cuidado de Deus começou cedo."
+     },
+     {
+      "ref": [
+       "PSA",
+       121,
+       3,
+       5
+      ],
+      "texto": "O salmo diz que quem guarda o seu povo não dormita. É o mesmo cuidado de noite e dia que Isaías 27:3 descreve para a vinha."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       1,
+       2
+      ],
+      "texto": "Jesus diz que o Pai é o lavrador e que ele é a videira verdadeira. A imagem da vinha ganha novo rosto e continua falando de cuidado e fruto."
+     },
+     {
+      "ref": [
+       "HOS",
+       14,
+       5,
+       6
+      ],
+      "texto": "Oseias fala de Israel que florescerá e lançará raízes sob o cuidado de Deus. Combina com a promessa de Isaías 27:6."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Estudiosos discutem quão próximos estão os dois cânticos de Isaías. Muitos veem o capítulo 27 como uma resposta intencional ao capítulo 5, com a mesma imagem em sentido de esperança. Outros preferem ler cada passagem em seu próprio contexto."
+    },
+    "pergunta": "Você se vê mais como vinha que decepciona ou como vinha que Deus guarda? O que muda se a segunda imagem for verdadeira?",
+    "pergunta_grupo": "O que significa, na vida de uma comunidade, se apegar à força de Deus em vez de tentar produzir fruto sozinha?",
+    "pratica": "Leia Isaías 27:3 em voz alta, de manhã e à noite. Troque \"a\" por seu nome e deixe o versículo falar de você.",
+    "oracao": "Senhor, tu és o guarda da vinha. Perdoa as vezes em que dei uvas bravas e tentei esconder. Rega-me a cada momento e guarda-me noite e dia. Ensina-me a me apegar à tua força e a fazer paz contigo. Amém.",
+    "frase": "Eu, o SENHOR, sou o seu guarda. Eu a regarei a cada momento. (Is 27:3)",
+    "chave": [
+     "ISA",
+     27,
+     3
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na prática, a instrução \"Troque \\\"a\\\" por seu nome\" é confusa: em Is 27:3 \"a\" aparece em \"Eu a regarei\" e \"eu a guardarei\", e a troca gera frase estranha. Reformule, por exemplo: leia o versículo trocando \"a\" por \"me\" ou pelo seu nome.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"Que ele faça paz comigo\" é citado como repetição do convite, mas o texto diz \"Ou então que ele se apegue à minha força\"; a lição omite o \"Ou então\" e o v. 4 fala em ir à batalha contra espinheiros, o que pede cuidado ao dizer que \"Deus se põe contra eles\". Ressalve que o texto não identifica os espinheiros.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A afirmação de que \"Em Isaías 5, Deus pede que o povo julgue entre ele e a vinha\" está correta (5:3), mas a frase \"Agora ele mesmo assume o cuidado\" é interpretação apresentada como contraste direto; suavize com \"parece\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão com Salmo 80:8-9, o texto diz que a videira foi trazida do Egito e lançou raízes profundas; \"o cuidado de Deus começou cedo\" é leitura aceitável, mas poderia citar o Egito explicitamente.",
+     "Na conexão com Oseias 14:5-6, mencionar que Deus é o orvalho que sustenta o florescer reforçaria a ligação com o cuidado."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 80:8-9",
+      "sustenta": true,
+      "motivo": "O salmo fala de uma videira tirada do Egito, plantada e que lançou raízes, mesma imagem da vinha de Deus."
+     },
+     {
+      "ref": "PSA 121:3-5",
+      "sustenta": true,
+      "motivo": "O guarda de Israel não cochila nem dorme e o SENHOR é o seu guarda, paralelo claro com Is 27:3."
+     },
+     {
+      "ref": "JHN 15:1-2",
+      "sustenta": true,
+      "motivo": "Jesus é a videira verdadeira e o Pai é o agricultor que poda para dar mais fruto: cuidado e fruto."
+     },
+     {
+      "ref": "HOS 14:5-6",
+      "sustenta": true,
+      "motivo": "Israel florescerá e lançará raízes sob a ação de Deus, como orvalho; combina com Is 27:6."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na prática, a instrução \"Troque \\\"a\\\" por seu nome\" é confusa: em Is 27:3 \"a\" aparece em \"Eu a regarei\" e \"eu a guardarei\", e a troca gera frase estranha. Reformule, por exemplo: leia o versículo trocando \"a\" por \"me\" ou pelo seu nome.",
+    "(leve) No ensinamento, \"Que ele faça paz comigo\" é citado como repetição do convite, mas o texto diz \"Ou então que ele se apegue à minha força\"; a lição omite o \"Ou então\" e o v. 4 fala em ir à batalha contra espinheiros, o que pede cuidado ao dizer que \"Deus se põe contra eles\". Ressalve que o texto não identifica os espinheiros.",
+    "(leve) A afirmação de que \"Em Isaías 5, Deus pede que o povo julgue entre ele e a vinha\" está correta (5:3), mas a frase \"Agora ele mesmo assume o cuidado\" é interpretação apresentada como contraste direto; suavize com \"parece\"."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Visita esta videira",
+    "passagem": [
+     "PSA",
+     80,
+     8,
+     19
+    ],
+    "apoio": [],
+    "abertura": "Há dias em que a vida parece uma vinha com os muros no chão. Todo mundo passa e colhe o que quer, e o que era viçoso fica ferido. O Salmo 80 dá voz a essa dor sem enfeitar nada. E mostra o que fazer com ela: levantar o rosto e pedir que Deus olhe.",
+    "contexto": "O Salmo 80 é uma oração coletiva, feita por um povo em sofrimento. Muitos estudiosos o ligam ao reino do norte, Israel, mas o texto não fixa uma data. Nos versículos 8 a 11, o salmista conta a história do povo com a imagem de uma videira: trazida do Egito, plantada depois que as nações foram expulsas, ela cresce até cobrir montanhas e chegar ao mar e ao Rio. Em seguida vem a virada brusca: os muros caem, os passantes colhem, o javali devasta (v. 12-13). A videira era uma imagem familiar para quem vivia da terra. Sem muro, uma vinha ficava exposta a pessoas e animais.",
+    "ensinamento": [
+     "O salmista começa lembrando o que Deus fez: \"Trouxeste uma videira do Egito\" (v. 8). Antes de reclamar, ele recorda. Foi Deus quem preparou o terreno, e a videira \"lançou raízes profundas e encheu a terra\" (v. 9). Lembrar o passado não é nostalgia. É a base do pedido: quem plantou não abandona a plantação.",
+     "Depois vem a pergunta franca: \"Por que derrubaste os seus muros\" (v. 12). O foco do salmista é levar a dor a Deus, mesmo quando não entende. O pedido é simples e tem quatro verbos: \"Volta-te\", \"Olha\", \"vê\" e \"visita\" (v. 14). Ele não pede que Deus explique. Pede que Deus se aproxime.",
+     "O refrão aparece no final: \"Restaura-nos, SENHOR, Deus dos Exércitos. Faze o teu rosto resplandecer, e seremos salvos\" (v. 19). A salvação aqui é ter o rosto de Deus voltado para nós. Antes disso, o povo diz: \"não nos desviaremos de ti\" (v. 18), e o pedido de vida nova caminha junto com a promessa de invocar o nome de Deus. Cristãos de diferentes tradições leem o versículo 17, sobre o ‘filho do homem’, de modos diversos, e muitos o relacionam com Jesus. Em qualquer leitura, o salmo ensina a orar com franqueza e esperança."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       5,
+       1,
+       2
+      ],
+      "texto": "Isaías também conta a história de Israel como uma vinha que o dono cavou, limpou de pedras e plantou com a melhor videira. A imagem do cuidado de Deus com a vinha é a mesma do salmo."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       1,
+       2
+      ],
+      "texto": "Jesus diz: \"Eu sou a videira verdadeira, e meu Pai é o agricultor.\" A imagem da videira ganha um novo centro, e o Pai continua sendo quem cuida da plantação."
+     },
+     {
+      "ref": [
+       "PSA",
+       23,
+       1,
+       3
+      ],
+      "texto": "Outro salmo diz: \"Ele restaura a minha alma.\" O Salmo 80 pede restauração também, mas em tom de clamor coletivo."
+     },
+     {
+      "ref": [
+       "NUM",
+       6,
+       24,
+       26
+      ],
+      "texto": "A bênção sacerdotal fala de o SENHOR fazer resplandecer o seu rosto sobre o povo. O refrão do Salmo 80 ecoa essa bênção."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O Salmo 80 tem um refrão que volta com pequenas mudanças: Restaura-nos, ó Deus, faze o teu rosto resplandecer (v. 3, 7, 19). A cada volta, o nome de Deus fica mais completo, como se a oração ganhasse força."
+    },
+    "pergunta": "Que parte da sua vida parece um muro derrubado? O que você diria a Deus sobre ela, sem enfeitar?",
+    "pergunta_grupo": "Como podemos lembrar, juntos, o que Deus já fez, para ter coragem de pedir que ele visite o que hoje está ferido?",
+    "pratica": "Escolha hoje uma área da sua vida que parece desprotegida. Leia o versículo 14 em voz alta e, com suas palavras, peça que Deus olhe, veja e visite.",
+    "oracao": "Deus dos Exércitos, tu plantaste e cuidaste. Hoje vejo muros caídos em mim e ao meu redor. Volta-te, olha, visita. Faze o teu rosto resplandecer sobre o que está ferido, e restaura o que não sei consertar. Amém.",
+    "frase": "Volta-te, olha dos céus, e vê, e visita esta videira. (Sl 80:14)",
+    "chave": [
+     "PSA",
+     80,
+     14
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [
+    "lição 2: curiosidade sem marca válida (consenso, tradicao ou debate)"
+   ],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, \"Por que derrubaste os seus muros\" (v. 12) está entre aspas, mas o texto continua depois de \"muros\" (\"de modo que todos os que passam...\"). Fecha a citação sem pontuação final, o que fica imperfeito; use reticências ou complete a frase.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que o pedido do v. 14 tem quatro verbos (\"Volta-te\", \"Olha\", \"vê\" e \"visita\"). O texto realmente traz esses quatro verbos, mas as aspas separando \"Olha\" e \"vê\" quebram a citação contínua \"Olha dos céus, e vê, e visita\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"o pedido de vida nova caminha junto com a promessa de invocar o nome de Deus\" ordena de modo um pouco solto o v. 18, que diz \"Assim, não nos desviaremos de ti. Vivifica-nos, e invocaremos o teu nome\"; a promessa vem antes do pedido, e a lição coloca o v. 18 antes do v. 19 sem avisar que inverte a ordem do refrão.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"lançou raízes profundas e encheu a terra\" (v. 9) está correta, mas a lição diz que o refrão aparece \"no final\", sendo que o refrão se repete nos v. 3, 7 e 19. Convém dizer que aparece de novo no final.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão com o Salmo 23, a citação \"Ele restaura a minha alma\" está correta, mas vale notar que o verbo hebraico é parente do verbo do refrão do Salmo 80, sem afirmar isso como certo.",
+     "No v. 17, considerar acrescentar que o texto fala de \"o homem da tua mão direita\" para mostrar por que a leitura é debatida."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 5:1-2",
+      "sustenta": true,
+      "motivo": "O texto diz que o amado cavou, tirou as pedras e plantou com a melhor videira; a imagem de Deus cuidando da vinha de Israel combina com o salmo."
+     },
+     {
+      "ref": "JHN 15:1-2",
+      "sustenta": true,
+      "motivo": "A citação \"Eu sou a videira verdadeira, e meu Pai é o agricultor\" está no texto, e o Pai cuida do ramo, podando e cortando."
+     },
+     {
+      "ref": "PSA 23:1-3",
+      "sustenta": true,
+      "motivo": "O v. 3 diz \"Ele restaura a minha alma\"; a ligação com o pedido de restauração do Salmo 80 é razoável, e a diferença de tom está dita."
+     },
+     {
+      "ref": "NUM 6:24-26",
+      "sustenta": true,
+      "motivo": "O v. 25 diz \"O SENHOR faça resplandecer o seu rosto sobre ti\", e o Salmo 80:19 usa a mesma expressão, então o eco é legítimo."
+     }
+    ]
+   },
+   "problemas": [
+    "lição 2: curiosidade sem marca válida (consenso, tradicao ou debate)",
+    "(leve) No ensinamento, \"Por que derrubaste os seus muros\" (v. 12) está entre aspas, mas o texto continua depois de \"muros\" (\"de modo que todos os que passam...\"). Fecha a citação sem pontuação final, o que fica imperfeito; use reticências ou complete a frase.",
+    "(leve) A lição diz que o pedido do v. 14 tem quatro verbos (\"Volta-te\", \"Olha\", \"vê\" e \"visita\"). O texto realmente traz esses quatro verbos, mas as aspas separando \"Olha\" e \"vê\" quebram a citação contínua \"Olha dos céus, e vê, e visita\".",
+    "(leve) A frase \"o pedido de vida nova caminha junto com a promessa de invocar o nome de Deus\" ordena de modo um pouco solto o v. 18, que diz \"Assim, não nos desviaremos de ti. Vivifica-nos, e invocaremos o teu nome\"; a promessa vem antes do pedido, e a lição coloca o v. 18 antes do v. 19 sem avisar que inverte a ordem do refrão.",
+    "(leve) A citação \"lançou raízes profundas e encheu a terra\" (v. 9) está correta, mas a lição diz que o refrão aparece \"no final\", sendo que o refrão se repete nos v. 3, 7 e 19. Convém dizer que aparece de novo no final."
+   ],
+   "revisao_manual": "2026-12-18"
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

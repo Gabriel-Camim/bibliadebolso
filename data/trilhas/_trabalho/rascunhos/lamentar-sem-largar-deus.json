@@ -1,0 +1,615 @@
+{
+ "slug": "lamentar-sem-largar-deus",
+ "title": "Chorar diante de Deus sem soltar a mão",
+ "family": "temas",
+ "description": "Jó, os salmos mais sombrios, Jeremias e Lamentações: a Bíblia ensina a reclamar com Deus, e não longe dele, até Jesus orando angustiado no Getsêmani.",
+ "need": "Você está com raiva, tristeza ou perguntas sem resposta e não sabe se pode dizer isso a Deus.",
+ "introducao": "Muita gente aprendeu que a fé verdadeira não reclama. A Bíblia discorda. Muitos salmos são lamentos, há um livro inteiro chamado Lamentações, e homens como Jó e Jeremias amaldiçoam o dia em que nasceram sem deixar de falar com Deus. Esta trilha percorre essas orações cruas: Jó que amaldiçoa o dia em que nasceu, o Salmo 88, que termina nas trevas, o povo que grita para Deus acordar, o profeta que se sente enganado, a cidade que pede para voltar. Termina com Habacuque cantando no meio da escassez e com Jesus no Getsêmani, triste até a morte e ainda dizendo Pai. O lamento não é falta de fé: é fé que se recusa a soltar a mão de Deus.",
+ "levar": [
+  "Saber que reclamar com Deus é uma forma bíblica de oração.",
+  "Encontrar palavras para a dor nas orações de Jó, dos salmos e dos profetas.",
+  "Perceber que o lamento pode conviver com esperança, sem pressa de pular para o fim feliz."
+ ],
+ "category": "dor",
+ "icon": "book",
+ "colors": [
+  "#2f3340",
+  "#4a5063",
+  "#e8dcc0"
+ ],
+ "minutes": 11,
+ "level": "Profundo",
+ "encerramento": "Você orou com Jó, Jeremias, os salmistas, Habacuque e o próprio Jesus. Nenhum deles fingiu que estava tudo bem, e nenhum deles largou Deus. Se a dor ainda está aí, diga isso a ele hoje com as suas palavras. Ele aguenta a sua verdade.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Por que se dá luz ao que sofre?",
+   "passagem": [
+    "JOB",
+    3,
+    11,
+    26
+   ],
+   "apoio": [
+    [
+     "JOB",
+     1,
+     20,
+     22
+    ]
+   ],
+   "abertura": "Às vezes a dor é tão grande que a única oração possível é um \"por quê?\". Jó, depois de perder tudo, não fala em tom de sermão. Ele fala como alguém que não aguenta mais. A Bíblia guarda essas palavras sem pedir desculpas por elas.",
+   "contexto": "No começo do livro, Jó perde bens, filhos e saúde. A primeira reação dele é de adoração (Jó 1:20-21). Depois vêm sete dias de silêncio, junto com os amigos que o visitam (Jó 2:13), antes de ele abrir a boca. O capítulo 3 é a primeira fala de Jó depois disso e se parece com um lamento em forma de poesia. Ele não acusa ninguém e não pede nada a Deus. Ele só diz o quanto dói existir assim. Os versículos 11 a 26 mostram o centro desse desabafo: por que nascer, por que viver, por que continuar.",
+   "ensinamento": [
+    "Repare na sequência: Jó adorou (Jó 1:20), disse \"O SENHOR deu, e o SENHOR tomou\" (Jó 1:21), e agora pergunta \"Por que não morri desde o ventre?\" (v. 11). O texto não apresenta isso como contradição vergonhosa. O mesmo homem que bendisse o nome de Deus é o que lamenta. A fé dele não desaparece no capítulo 3; ela aparece como honestidade. Quem lê só a primeira fala pode achar que fé é nunca perguntar. O livro guarda as duas falas lado a lado.",
+    "O lamento de Jó é cru. Ele imagina o descanso de quem já morreu: \"Ali os cansados estão em repouso\" (v. 17). Depois faz a pergunta que dá nome a esta lição: \"Por que se dá luz ao que está em miséria, e vida aos amargurados de alma\" (v. 20). Ele fala de quem cava pela morte \"mais do que por tesouros escondidos\" (v. 21). Essas palavras assustam, e é bom levá-las a sério. Elas mostram um sofrimento profundo, não um plano a seguir. Quem lê isso e se reconhece não precisa se sentir culpado por ter pensamentos assim, mas pode procurar ajuda de gente de confiança e, se for o caso, de profissionais de saúde.",
+    "O trecho termina sem consolo: \"Não tenho paz, não estou quieto, nem tenho descanso; mas vem a aflição\" (v. 26). Ninguém responde ainda. Mesmo assim, Jó fala. Em Jó 1:22 o narrador diz que ele \"não pecou, nem acusou Deus de injustiça\", e o capítulo 3 não desfaz isso. Uma leitura possível é que lamentar, mesmo sem se dirigir a Deus, é uma forma de não se calar e de continuar na conversa. Cristãos de diferentes tradições leem o livro de Jó como um convite a não esconder de Deus o que se sente de verdade."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      19,
+      4,
+      5
+     ],
+     "texto": "Elias, cansado, pede a morte debaixo de um zimbro e diz \"Já basta\". Em seguida, um anjo o toca e diz: \"Levante-se e coma!\". O texto não mostra repreensão, só cuidado. Como em Jó, o desespero é dito em voz alta."
+    },
+    {
+     "ref": [
+      "JOB",
+      10,
+      18,
+      19
+     ],
+     "texto": "Jó volta ao tema: \"Por que, então, me tiraste do ventre?\". O lamento do capítulo 3 não foi um momento isolado, e o livro mostra que a dor retorna."
+    },
+    {
+     "ref": [
+      "PSA",
+      62,
+      8,
+      8
+     ],
+     "texto": "\"Derramem o seu coração diante dele. Deus é um refúgio para nós.\" O salmo convida a trazer a Deus o que está dentro, como Jó pôs para fora a sua dor no capítulo 3."
+    },
+    {
+     "ref": [
+      "HEB",
+      4,
+      15,
+      16
+     ],
+     "texto": "Hebreus diz que não temos um sumo sacerdote incapaz de se compadecer das nossas fraquezas, e convida a chegar \"com confiança\". Quem lamenta pode se aproximar sem fingir que está bem."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos notam que o capítulo 3 muda o tom do livro: a narrativa em prosa dos capítulos 1 e 2 dá lugar à poesia. O lamento de Jó é escrito em versos, como acontece com várias orações de dor nos Salmos."
+   },
+   "pergunta": "Você se permite fazer perguntas a Deus, ou acha que a fé exige que você só diga \"bendito seja\"?",
+   "pergunta_grupo": "O que muda na forma de acolher alguém que sofre quando lembramos que a Bíblia guarda o lamento de Jó sem corrigi-lo logo?",
+   "pratica": "Escreva hoje, em poucas linhas, uma pergunta sincera que você tem feito a Deus. Leia-a em voz alta como oração. Se a dor for muito pesada, conte a alguém de confiança.",
+   "oracao": "Deus, hoje eu não trago discurso bonito. Trago a pergunta que me pesa. Ouve o meu \"por quê?\" sem pressa. Fica comigo no silêncio e sustenta quem está no limite. Amém.",
+   "frase": "Não tenho paz, não estou quieto, nem tenho descanso; mas vem a aflição. (Jó 3:26)",
+   "chave": [
+    "JOB",
+    3,
+    20
+   ]
+  },
+  {
+   "titulo": "Uma oração que termina no escuro",
+   "passagem": [
+    "PSA",
+    88,
+    1,
+    18
+   ],
+   "apoio": [
+    [
+     "PSA",
+     22,
+     1,
+     2
+    ],
+    [
+     "MRK",
+     15,
+     34,
+     34
+    ]
+   ],
+   "abertura": "Quase toda oração de lamento na Bíblia termina com uma virada: um voto de confiança, um louvor, uma luz. Este salmo não faz isso. Ele termina no escuro. E, mesmo assim, está na Bíblia, do começo ao fim dirigido a Deus.",
+   "contexto": "O título do Salmo 88 menciona os filhos de Corá e Hemã, o ezraíta, e o chama de ‘contemplação’ (v. 1). Quem fala sente-se perto do Seol, o lugar dos mortos (v. 3), e vê o seu sofrimento como vindo da mão de Deus: \"A tua ira pesa sobre mim\" (v. 7). Os amigos se afastaram (v. 8). Nos salmos de lamento, o comum é o pedido terminar em esperança. Aqui não termina. Muitos estudiosos veem nisso uma permissão: a fé também cabe em noites sem resolução.",
+   "ensinamento": [
+    "O salmo abre chamando Deus de \"o Deus da minha salvação\" (v. 1). É uma das poucas notas de esperança, e aparece logo no primeiro verso. Depois vêm as imagens pesadas: cova, trevas, ondas, isolamento. O orante não maquia nada. Ele se sente esquecido e diz que foi Deus quem afastou seus amigos (v. 8). Não é um discurso bonito. É sinceridade diante de quem ele ainda chama de Deus.",
+    "No meio da escuridão, há um verso que sustenta tudo: \"Mas a ti, SENHOR, eu tenho clamado. Pela manhã, a minha oração chega diante de ti\" (v. 13). Ele continua orando sem ter resposta. A pergunta \"Por que escondes de mim o teu rosto?\" (v. 14) é feita ao próprio Deus que parece ausente. Reclamar a Deus, aqui, é uma forma de ficar com Ele, não de largá-lo. O salmo termina com \"os meus amigos nas trevas\" (v. 18), sem consolo. Como aplicação, e não como algo que o texto afirme, podemos dizer que a oração não precisa de final feliz para ser aceita.",
+    "Esse grito tem eco em outros lugares. O Salmo 22 começa com \"Meu Deus, meu Deus, por que me desamparou?\" (Sl 22:1), e Marcos conta que Jesus clamou algo parecido na cruz (Mc 15:34). Cristãos de diferentes tradições entendem de modos variados o que esse grito significa, mas muitos veem nele um sinal de que Jesus não ficou longe de quem ora no escuro. Se ele usou palavras de lamento, elas são terreno seguro para nós."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      77,
+      1,
+      4
+     ],
+     "texto": "Outro salmista clama a Deus de noite, com a alma que recusou ser consolada e tão perturbado que não consegue falar. Mostra que o Salmo 88 não é um caso isolado: a Bíblia guarda várias orações feitas na noite."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      1,
+      6
+     ],
+     "texto": "Lamentações descreve alguém que Deus fez andar \"na escuridão, e não na luz\". É uma experiência próxima à do Salmo 88, e também ali ela é levada a Deus em oração."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      11,
+      12
+     ],
+     "texto": "Aqui as trevas aparecem de outro modo: \"mesmo as trevas não se escondem de ti\". No Salmo 88 as trevas são onde o orante se sente sozinho; no Salmo 139 elas não escondem ninguém de Deus. Um complementa o outro, sem apagar a dor de quem ainda está no escuro."
+    },
+    {
+     "ref": [
+      "ISA",
+      50,
+      10,
+      10
+     ],
+     "texto": "Isaías fala de quem \"anda em trevas e não tem luz\" e o convida a confiar no nome do SENHOR. Confiar, aqui, não pressupõe ver a luz primeiro."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      26,
+      26
+     ],
+     "texto": "Paulo diz que não sabemos orar como convém, mas o Espírito intercede por nós com \"gemidos inexprimíveis\". Quando faltam palavras, até o gemido é acolhido."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos apontam o Salmo 88 como um dos lamentos individuais que terminam sem uma virada de esperança explícita. Há discussão sobre quais outros salmos se encaixam nisso, e alguns leitores veem aí um convite: se essa oração cabe na Bíblia, a nossa também cabe."
+   },
+   "pergunta": "Você aceita orar mesmo quando não sente resposta? O que mudaria se o silêncio não fosse motivo para parar?",
+   "pergunta_grupo": "Como a comunidade pode acolher alguém cuja oração ainda está no escuro, sem pressa de oferecer uma virada?",
+   "pratica": "Hoje, escreva uma oração de poucas linhas dizendo a Deus exatamente como você se sente, sem arrumar nada. Termine com o v. 13: ‘Pela manhã, a minha oração chega diante de ti’.",
+   "oracao": "Deus da minha salvação, hoje não tenho muitas palavras nem respostas. Tenho só o que sinto, e trago tudo a ti. Fica comigo no escuro. Ensina-me a continuar clamando, mesmo sem ver a luz. Amém.",
+   "frase": "Mas a ti, SENHOR, eu tenho clamado. Pela manhã, a minha oração chega diante de ti. (Sl 88:13)",
+   "chave": [
+    "PSA",
+    88,
+    13
+   ]
+  },
+  {
+   "titulo": "Desperta! Por que dormes, Senhor?",
+   "passagem": [
+    "PSA",
+    44,
+    17,
+    26
+   ],
+   "chave": [
+    "PSA",
+    44,
+    23
+   ],
+   "apoio": [],
+   "abertura": "Alguns salmos nos ensinam a cantar. Este nos ensina a gritar. O povo diz a Deus que foi fiel, que mesmo assim foi esmagado, e então pede que ele acorde. Se você já sentiu que a dor não fazia sentido, este salmo fala por você.",
+   "contexto": "O Salmo 44 é um lamento do povo, e não de uma só pessoa. O título diz apenas \"Dos filhos de Corá\"; a tradição conhecida os associa ao canto no templo, mas isso não está no texto. O salmo começa lembrando o que Deus fez pelos antepassados (v. 1-3). Depois vem a virada: agora o povo sofre derrota e humilhação. Nos versículos que lemos, o povo apresenta sua defesa. O povo declara que não esqueceu Deus, que não traiu a aliança e que não estendeu as mãos a um deus estranho (v. 17-20). Em outras partes da Bíblia, o sofrimento do povo aparece ligado à infidelidade. Aqui, porém, o povo afirma outra coisa: que a dor chegou mesmo tendo sido fiel. O texto registra essa declaração como a voz de quem ora, e não a confirma nem a contesta.",
+   "ensinamento": [
+    "O povo começa por dizer: \"Tudo isso veio sobre nós, contudo não nos esquecemos de você\" (v. 17). Eles não negam a dor e não fingem uma fé tranquila. Afirmam que o coração não voltou atrás e que os passos não se desviaram (v. 18). Depois dizem que Deus conhece os segredos do coração (v. 21). É uma oração de quem se apresenta com honestidade diante de Deus. O salmo não explica o motivo do sofrimento. Ele apenas o leva a Deus.",
+    "Depois vem o grito: \"Desperte! Por que você dorme, Senhor? Levante-se! Não nos rejeite para sempre\" (v. 23). Dizer que Deus dorme é uma imagem ousada. É assim que o povo expressa a sensação de ausência de Deus. A pergunta seguinte vai no mesmo tom: \"Por que você esconde o seu rosto\" (v. 24). O salmo não termina em silêncio. O povo continua falando com Deus, e isso já é um ato de fé. Quem grita ainda acredita que há alguém para ouvir.",
+    "O final não traz resposta, e sim um pedido: \"Levante-se para nos ajudar. Redima-nos por causa do seu amor leal\" (v. 26). O último apoio do povo não é o próprio mérito, é o amor fiel de Deus. Paulo cita o v. 22 em Romanos 8, ao falar de tribulação e perseguição, e afirma que nada separa os que creem do amor de Cristo. Cristãos de diferentes tradições leem essa citação de modos próprios, e muitos encontram nela uma forma de dar voz à dor sem abandonar a esperança. Lamentar assim não é falta de fé. É uma forma de ficar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      8,
+      35,
+      37
+     ],
+     "texto": "Paulo cita o v. 22 do salmo (\"ovelhas para o matadouro\") e pergunta quem nos separará do amor de Cristo. O lamento do salmo e a certeza de Paulo caminham juntos."
+    },
+    {
+     "ref": [
+      "PSA",
+      44,
+      1,
+      3
+     ],
+     "texto": "O mesmo salmo começa lembrando o que Deus fez pelos antepassados. Essa memória é o que torna o grito do fim tão ousado: o povo sabe quem Deus foi e por isso estranha o que vive."
+    },
+    {
+     "ref": [
+      "MRK",
+      4,
+      37,
+      38
+     ],
+     "texto": "Na tempestade, Jesus dorme na popa e os discípulos o acordam: \"Mestre, não te importas que pereçamos?\" O paralelo é só parcial: no salmo o sono de Deus é imagem, em Marcos Jesus dorme de fato. Os dois textos, porém, trazem o sono e o pedido de que alguém aja."
+    },
+    {
+     "ref": [
+      "ISA",
+      51,
+      9,
+      10
+     ],
+     "texto": "\"Desperte, desperte, vista-se de força, braço do SENHOR!\" Isaías e o salmo usam o mesmo apelo, \"Desperte\", e ambos lembram a obra antiga de Deus. Isaías cita o mar secado e o caminho para os redimidos passarem."
+    },
+    {
+     "ref": [
+      "PSA",
+      74,
+      1,
+      2
+     ],
+     "texto": "\"Por que você nos rejeitou para sempre?\" Outro lamento do povo, que também pede a Deus que se lembre da congregação. Mostra que gritar assim aparece mais de uma vez nos Salmos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Boa parte dos salmos de lamento termina com confiança ou louvor. O Salmo 44 é diferente: acaba em súplica, sem resposta no texto. Alguns leitores veem nisso uma permissão para orar mesmo quando a resposta ainda não chegou, mas essa é uma leitura, não um ponto fechado."
+   },
+   "pergunta": "Você aceita que a Bíblia ensine a gritar com Deus quando o sofrimento não faz sentido?",
+   "pergunta_grupo": "Como a comunidade pode acolher quem está em luto ou em dor, sem pressa de explicar o motivo do sofrimento?",
+   "pratica": "Escolha uma dor que você carrega sem entender. Leia o v. 23 em voz alta e depois diga a Deus, com suas próprias palavras, o que o salmo diria por você.",
+   "oracao": "Senhor, tu conheces o meu coração. Há dores que não entendo e silêncios que me cansam. Eu não me afasto: grito diante de ti. Levanta-te, olha para mim e ajuda-me por causa do teu amor fiel. Amém.",
+   "frase": "Levante-se para nos ajudar. Redima-nos por causa do seu amor leal. (Sl 44:26)"
+  },
+  {
+   "titulo": "Um fogo preso nos ossos",
+   "passagem": [
+    "JER",
+    20,
+    7,
+    18
+   ],
+   "chave": [
+    "JER",
+    20,
+    9
+   ],
+   "apoio": [],
+   "abertura": "Poucas orações da Bíblia são tão cruas quanto esta. Jeremias acusa, quer desistir, louva e amaldiçoa, tudo em poucos versos. Se a sua fé já oscilou assim, você está em boa companhia. Leia sem pressa e deixe o profeta falar com franqueza.",
+   "contexto": "Jeremias anunciava ao povo de Judá que a cidade enfrentaria juízo. Pouco antes deste trecho, o sacerdote Pasur ouviu o profeta, o espancou e o colocou no tronco, na porta superior de Benjamim (Jr 20:1-2). É nesse clima de humilhação que ele fala com Deus. O texto é uma das chamadas ‘confissões de Jeremias’, orações pessoais em que o profeta lamenta o peso da missão. Ele não fala a uma plateia: fala com o próprio Senhor, e sem disfarces.",
+   "ensinamento": [
+    "Jeremias começa com uma acusação ousada: \"SENHOR, tu me persuadiste, e eu fui persuadido\" (v. 7). O profeta se sente vencido por alguém mais forte do que ele. Tornou-se motivo de riso o dia todo, e a palavra do SENHOR lhe rende \"afronta\" e \"zombaria\" (v. 8). A Bíblia não esconde esse tom. Deus ouve a queixa sem expulsar quem se queixa.",
+    "Então vem a tentativa de calar: \"Se eu disser que não farei menção dele\" (v. 9). Mas, diz Jeremias, \"há em meu coração como que um fogo ardente encerrado em meus ossos\". E conclui: \"Estou cansado de contê-lo. Eu não consigo.\" O chamado de Deus aqui não é leve. Também não é só fardo: Jeremias não consegue largar aquilo que o queima por dentro. Entre a dor e o fogo, ele continua falando com Deus. Amigos íntimos esperam a sua queda (v. 10), e ainda assim ele afirma: \"o SENHOR está comigo como um guerreiro poderoso e temível\" (v. 11).",
+    "Os versos finais desconcertam. Depois de \"Cantem ao SENHOR!\" (v. 13), vem \"Maldito seja o dia em que nasci\" (v. 14), e a pergunta: \"Por que saí do ventre para ver trabalho e tristeza\" (v. 18). O texto não explica a passagem de um tom a outro nem a suaviza. Também não diz quanto tempo separa uma coisa da outra. O que ele mostra é que a fé real pode oscilar entre louvor e desespero. A Bíblia guardou essa oração como oração, não como exemplo de linguagem perfeita. Isso nos dá permissão para levar a Deus o que realmente sentimos, em vez de fingir calma."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      1,
+      6,
+      8
+     ],
+     "texto": "No chamado, Deus diz: \"Não tenha medo deles, pois eu estou com você para livrá-lo\". Em Jr 20:11, Jeremias volta a dizer que o Senhor está com ele, mesmo no meio da zombaria."
+    },
+    {
+     "ref": [
+      "JER",
+      15,
+      16,
+      18
+     ],
+     "texto": "Antes, as palavras de Deus foram para Jeremias \"a alegria e o regozijo do meu coração\". Depois ele pergunta se Deus será \"como um ribeiro enganoso\". Mostra que a mesma palavra pode ser doce e pesada na vida de uma pessoa."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      2,
+      3
+     ],
+     "texto": "O salmista também tenta ficar em silêncio, mas \"a minha dor se agravou\" e \"o fogo se acendeu\". Como Jeremias, ele descobre que calar não apaga o que arde por dentro."
+    },
+    {
+     "ref": [
+      "AMO",
+      3,
+      8,
+      8
+     ],
+     "texto": "\"O Senhor DEUS falou. Quem pode deixar de profetizar?\" Amós expressa a mesma urgência que Jeremias sente: quando Deus fala, é difícil guardar a palavra."
+    },
+    {
+     "ref": [
+      "LUK",
+      24,
+      32,
+      32
+     ],
+     "texto": "Os discípulos a caminho de Emaús perguntam: \"Não ardia o nosso coração dentro de nós enquanto ele nos falava pelo caminho\". Aqui o coração que arde é sinal de alegria diante das Escrituras abertas, um contraponto ao fogo pesado de Jeremias."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Jeremias 20:7-18 faz parte das ‘confissões de Jeremias’, um conjunto de orações pessoais do profeta espalhadas pelo livro. Estudiosos costumam notar que elas misturam queixa, confiança e pedido de justiça, algo parecido com muitos salmos de lamento."
+   },
+   "pergunta": "O que você faz quando o chamado de Deus dói: cala, reclama, foge ou conversa com ele sem disfarce?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem ora com queixa e dúvida, sem se apressar em corrigir?",
+   "pratica": "Escreva hoje uma oração de três linhas contando a Deus, sem enfeite, algo que pesa no seu chamado. Depois leia o v. 11 em voz alta.",
+   "oracao": "Senhor, tu conheces o que arde em mim, o cansaço e a vontade de calar. Recebe minha queixa sem que eu precise embelezá-la. Quando eu oscilar entre o louvor e o desespero, não me deixes sozinho. Sê comigo como guerreiro e como amigo. Amém.",
+   "frase": "Há em meu coração como que um fogo ardente encerrado em meus ossos. (Jr 20:9)"
+  },
+  {
+   "titulo": "Faze-nos voltar",
+   "passagem": [
+    "LAM",
+    5,
+    1,
+    22
+   ],
+   "chave": [
+    "LAM",
+    5,
+    21
+   ],
+   "apoio": [],
+   "abertura": "Quase todo o livro de Lamentações fala de uma cidade que chora. No último capítulo, quem fala é o povo inteiro, em primeira pessoa do plural. Não há solução no fim, só uma oração que continua de pé. Leia como quem aprende a rezar junto, mesmo com a voz trêmula.",
+   "contexto": "Lamentações nasce depois da queda de Jerusalém, quando a cidade, o templo e o reino de Judá foram destruídos pelos babilônios. A tradição atribui o livro a Jeremias, mas o texto não traz o nome do autor, e muitos estudiosos preferem deixar a questão em aberto. O capítulo 5 é diferente dos anteriores: não é um poema alfabético, embora tenha 22 versículos, o mesmo número de letras do alfabeto hebraico. Ele funciona como uma oração coletiva. Começa pedindo que Deus se lembre, passa a listar perdas concretas (terra, água, lenha, segurança, honra) e termina voltando-se para Deus com um pedido e uma dúvida.",
+   "ensinamento": [
+    "O povo começa com um verbo simples: \"Lembra-te, SENHOR, do que nos aconteceu\" (v. 1). Em seguida, nada é abstrato. Fala-se de herança entregue a estranhos (v. 2), de órfãos e viúvas (v. 3), de água e lenha que agora custam dinheiro (v. 4), de fome e medo (v. 9-10), de violência contra mulheres (v. 11) e de jovens obrigados a trabalho pesado (v. 13). A oração não suaviza a dor. Ela dá nome a cada humilhação diante de Deus, e isso já é um ato de fé: só se descreve assim a ferida a quem se acredita que possa ouvir.",
+    "Há também confissão: \"Ai de nós, porque pecamos!\" (v. 16). O povo reconhece sua parte, mas não fala só de culpa. Ele lamenta o que perdeu: a música, a dança, a alegria (v. 14-15). O contraste vem no v. 19: \"Tu, SENHOR, permaneces para sempre.\" Tudo ruiu, e Deus continua sendo Deus. É dessa firmeza que nasce a pergunta ousada: \"Por que te esqueces de nós para sempre\" (v. 20). Perguntar assim não é abandonar a fé. É segurar Deus pela palavra, sem fingir que está tudo bem.",
+    "O pedido central é: \"Faze-nos voltar para ti, SENHOR, e voltaremos\" (v. 21). O povo não diz ‘nós voltaremos sozinhos’. Reconhece que até a volta precisa de ajuda. Depois vem o final áspero: \"Mas tu nos rejeitaste totalmente. Estás muito irado contra nós\" (v. 22). Leitores e tradutores discutem o sentido: pode ser uma afirmação amarga ou uma dúvida (‘a não ser que nos tenhas rejeitado...’). O livro termina sem resposta. Em algumas tradições, esse final é lido com cuidado, e há quem repita o pedido do v. 21 depois dele, para que a última palavra seja o pedido de volta. Seja como for, o capítulo ensina que uma comunidade pode rezar com dor, sem pressa de concluir."
+   ],
+   "palavra_chave": {
+    "termo": "Voltar (hebraico shuv)",
+    "texto": "O verbo hebraico shuv, ‘voltar’ ou ‘retornar’, é muito usado na Bíblia para falar de regressar a Deus. No v. 21, o verbo aparece em duas formas: na primeira, ‘faze-nos voltar’, Deus é quem age e faz o povo retornar; na segunda, ‘voltaremos’, é o povo quem responde. A oração une o pedido a Deus e a resposta do povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LAM",
+      3,
+      21,
+      23
+     ],
+     "texto": "No mesmo livro, o poeta diz: \"as suas misericórdias não falham.\" e \"Elas se renovam a cada manhã.\" Lido junto com o capítulo 5, mostra que a esperança e a dor convivem na mesma oração."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      31,
+      33
+     ],
+     "texto": "\"Pois o Senhor não rejeitará para sempre.\" Responde, dentro do próprio livro, à dúvida do v. 22: a rejeição que o povo sente não é a última palavra sobre Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      80,
+      3,
+      3
+     ],
+     "texto": "\"Restaura-nos, ó Deus. Faze o teu rosto resplandecer, e seremos salvos.\" É outra oração coletiva que pede a Deus que tome a iniciativa de restaurar, como em Lamentações 5:21."
+    },
+    {
+     "ref": [
+      "JER",
+      31,
+      18,
+      18
+     ],
+     "texto": "Efraim pede: \"Restaura-me, e serei restaurado, pois você é o SENHOR, meu Deus.\" Aqui também a volta depende de Deus e é pedida a ele."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      12,
+      13
+     ],
+     "texto": "Joel chama o povo a voltar de todo o coração, \"com jejum, com choro e com lamento\", e pede que rasguem o coração e não as vestes. O motivo é que Deus é \"gracioso e misericordioso\". O lamento sincero encontra um Deus que acolhe."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O capítulo 5 tem 22 versículos, o mesmo número de letras do alfabeto hebraico, mas, ao contrário dos capítulos 1 a 4, não segue a ordem das letras. Alguns leitores veem aí um sinal de que a dor já não cabe em formas organizadas. É uma hipótese, e não há acordo sobre ela."
+   },
+   "pergunta": "Que dores coletivas precisam ser lamentadas pela sua comunidade, em voz alta, diante de Deus?",
+   "pergunta_grupo": "O que mudaria em nossos encontros se houvesse espaço para orar a dor do grupo, e não só pedidos individuais?",
+   "pratica": "Escreva três perdas que sua comunidade, família ou bairro viveu. Leia-as em oração, começando com \"Lembra-te, SENHOR\" (v. 1). Termine rezando o v. 21.",
+   "oracao": "Senhor, lembra-te de nós. Olha o que perdemos e o que ainda nos pesa. Ensina-nos a lamentar juntos, sem fingir e sem desistir. Faze-nos voltar para ti, e voltaremos. Renova os nossos dias. Amém.",
+   "frase": "Faze-nos voltar para ti, SENHOR, e voltaremos. (Lm 5:21)"
+  },
+  {
+   "titulo": "Ainda que a figueira não floresça",
+   "passagem": [
+    "HAB",
+    3,
+    13,
+    19
+   ],
+   "chave": [
+    "HAB",
+    3,
+    18
+   ],
+   "apoio": [
+    [
+     "HAB",
+     1,
+     2,
+     4
+    ]
+   ],
+   "abertura": "Habacuque começa o livro cansado de perguntar. No fim, a situação continua difícil, mas a voz dele mudou. Ele não finge que está tudo bem. Ele escolhe onde pôr o peso do corpo quando o chão ainda treme.",
+   "contexto": "O livro abre com um clamor: \"SENHOR, até quando clamarei, e tu não ouvirás?\" (Hc 1:2). O profeta vê violência, contenda e uma justiça pervertida (Hc 1:3-4). No capítulo 3, ele recorda como Deus agiu no passado. Os versos 13 a 15 usam imagens antigas do Deus guerreiro, que sai para salvar o seu povo e pisa o mar. Muitos estudiosos veem aqui ecos da libertação do Egito. Mas a lembrança não traz alívio imediato. Em seguida, Habacuque confessa medo: o corpo treme e ele precisa esperar em silêncio \"pelo dia da angústia\" (v. 16). A invasão ainda vai chegar.",
+   "ensinamento": [
+    "Repare que o profeta não negocia o medo. \"Eu ouvi, e o meu corpo tremeu\" (v. 16). Ele fala de lábios trêmulos e de ossos que parecem apodrecer. A fé de Habacuque não é ausência de abalo. É a fé de quem sente tudo e continua diante de Deus. O lamento do capítulo 1 e o tremor do capítulo 3 pertencem à mesma oração.",
+    "Depois vem a lista de perdas: \"ainda que a figueira não floresça, nem haja fruto nas videiras, o trabalho da oliveira falhe, os campos não produzam alimento, os rebanhos sejam cortados do aprisco, e não haja gado nos currais\" (v. 17). Era o retrato de uma economia inteira em colapso: figos, uvas, azeite, grãos, ovelhas e gado. A frase seguinte não diz que tudo vai melhorar. Diz: \"ainda assim eu me alegrarei no SENHOR\" (v. 18). A alegria aqui não depende do resultado. Ela se apoia em quem Deus é, o \"Deus da minha salvação\".",
+    "O final devolve força, não explicações: \"Ele faz os meus pés como os pés da corça, e me permite andar em lugares altos\" (v. 19). A corça pisa firme em terreno íngreme e perigoso. Não é promessa de caminho fácil, e sim de passos seguros onde o chão é difícil. Quando nada mudou ainda, a pergunta de Habacuque não some, mas deixa de ser a única coisa que ele diz."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      18,
+      33,
+      33
+     ],
+     "texto": "\"Ele faz os meus pés como os das corças, e me firma nas minhas alturas.\" A imagem é quase a mesma de Habacuque. Mostra que a firmeza nos lugares altos é um tema de oração do povo de Deus."
+    },
+    {
+     "ref": [
+      "HAB",
+      2,
+      1,
+      4
+     ],
+     "texto": "Antes do canto final, Habacuque fica no posto de guarda esperando resposta. Ouve que a visão virá: \"Embora demore, espere por ela\". A alegria do capítulo 3 nasce dessa espera."
+    },
+    {
+     "ref": [
+      "PSA",
+      73,
+      25,
+      26
+     ],
+     "texto": "\"A minha carne e o meu coração desfalecem, mas Deus é a força do meu coração e a minha porção para sempre.\" Como em Habacuque, a fraqueza é dita em voz alta e Deus continua sendo a força."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      31,
+      31
+     ],
+     "texto": "\"Aqueles que esperam no SENHOR renovarão as suas forças.\" Esperar, aqui, não é ficar parado sem esperança, e sim receber força para seguir caminhando."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      6,
+      7
+     ],
+     "texto": "Pedro fala de quem exulta mesmo contristado por várias provações. Cristãos veem nesse texto a mesma alegria de Habacuque: ela convive com a tristeza sem negá-la."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O último verso traz uma nota para \"o diretor de música\", com \"instrumentos de corda\". Isso indica que o capítulo 3 era uma oração cantada. O povo levava até o seu lamento e a sua confiança para dentro do louvor."
+   },
+   "pergunta": "Em que você se apoia quando nada mudou ainda? O que ocupa o lugar da figueira na sua vida hoje?",
+   "pergunta_grupo": "Como podemos acompanhar alguém que ainda está no \"até quando?\" sem apressá-lo a chegar ao \"ainda assim\"?",
+   "pratica": "Escreva sua própria lista começando com \"ainda que...\" e nomeie com sinceridade o que falta hoje. Depois termine com: \"ainda assim, eu me apoio em Deus\".",
+   "oracao": "Senhor, tu conheces as minhas figueiras vazias e o meu medo. Não quero fingir que está tudo bem. Ensina-me a dizer \"ainda assim\" com sinceridade. Firma os meus pés no chão difícil e sê tu a minha força. Amém.",
+   "frase": "Ainda assim eu me alegrarei no SENHOR. Eu exultarei no Deus da minha salvação! (Hc 3:18)"
+  },
+  {
+   "titulo": "A minha alma está triste até a morte",
+   "passagem": [
+    "MAT",
+    26,
+    36,
+    46
+   ],
+   "chave": [
+    "MAT",
+    26,
+    38
+   ],
+   "apoio": [
+    [
+     "HEB",
+     5,
+     7,
+     7
+    ]
+   ],
+   "abertura": "Quando a dor aperta, muita gente pensa que orar é só dizer 'seja feita a tua vontade' com calma. No Getsêmani, Jesus mostra outra coisa: dá para pedir, tremer, chorar e ainda chamar Deus de Pai. Veja como ele lamenta sem largar o Pai.",
+   "contexto": "Jesus acabou de celebrar a última ceia com os discípulos. Agora vai a um lugar chamado Getsêmani, e o texto diz que ele leva consigo Pedro e os dois filhos de Zebedeu (v. 36-37). A hora da prisão se aproxima. Mateus usa palavras fortes: Jesus 'começou a entristecer-se e a angustiar-se profundamente'. Não é uma tristeza discreta. O evangelista não esconde nada, e isso já ensina algo: a Bíblia não tem pudor de mostrar Jesus abalado.",
+   "ensinamento": [
+    "Jesus começa dizendo o que sente: \"A minha alma está profundamente triste, até a morte\" (v. 38). Ele não disfarça nem se faz de forte. Em seguida pede algo simples: \"Fiquem aqui e vigiem comigo.\" Ele não pede que os amigos resolvam a situação. Pede presença. Quem sofre muitas vezes precisa só disso: alguém por perto, acordado.",
+    "Depois ele se afasta um pouco e se prostra \"com o rosto em terra\". Sua oração é clara: \"Meu Pai, se for possível, afasta de mim este cálice; contudo, não seja como eu desejo, mas como tu desejas\" (v. 39). Há um pedido real, e há entrega. Uma coisa não anula a outra. Ele ora de novo, e na segunda vez diz: \"seja feita a tua vontade\" (v. 42). Na terceira vez, repete as mesmas palavras (v. 44). Voltar à oração não é falta de fé. Aqui, é o jeito de Jesus ficar com o Pai dentro da dor. Hebreus diz que ele ofereceu \"orações e súplicas, com intenso clamor e lágrimas\" (Hb 5:7).",
+    "Os discípulos, enquanto isso, dormem: \"os olhos deles estavam pesados\" (v. 43). Jesus não os joga fora. Já havia dito a eles: \"O espírito, na verdade, está pronto, mas a carne é fraca\" (v. 41). Ele conhece o limite dos amigos e continua com eles. A cena nos deixa duas lições: podemos lamentar diante de Deus sem medo, e podemos precisar de gente que vigie conosco, sabendo que essa gente também é frágil. Cristãos de diferentes tradições leem esse texto como convite a orar nas noites difíceis, sem fingir que elas não doem."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      14,
+      35,
+      36
+     ],
+     "texto": "Marcos guarda a palavra \"Aba, Pai\" nesta mesma oração. A intimidade com que Jesus chama Deus de Pai continua mesmo quando ele pede que o cálice seja afastado."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      43,
+      44
+     ],
+     "texto": "Lucas conta que um anjo apareceu \"fortalecendo-o\" e que Jesus, em agonia, \"orava mais intensamente\". Uma leitura possível da cena é que a dor não faz Jesus calar: ela o leva a orar com mais intensidade."
+    },
+    {
+     "ref": [
+      "PSA",
+      42,
+      5,
+      6
+     ],
+     "texto": "O salmista exorta a própria alma, que está perturbada: \"Espere em Deus!\" É uma tristeza que busca esperar em Deus, de modo parecido com a de Jesus no jardim."
+    },
+    {
+     "ref": [
+      "JHN",
+      12,
+      27,
+      28
+     ],
+     "texto": "Em João, Jesus também diz: \"Agora a minha alma está angustiada.\" E logo pede: \"Pai, glorifica o teu nome!\" É a mesma luta, contada de outro modo."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      9,
+      10
+     ],
+     "texto": "\"Seja feita a tua vontade\" aparece no Pai Nosso. No Getsêmani, Jesus diz essas palavras na segunda oração, e mostra que podem custar caro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O nome ‘Getsêmani’ costuma ser ligado a um lugar de prensar azeitonas, mas essa origem é apenas provável. Mateus diz que Jesus saiu para o monte das Oliveiras (Mt 26:30), e João menciona que ele atravessou o vale do Cedrom e entrou num jardim (Jo 18:1). Por isso, a tradição une esses relatos ao situar o lugar."
+   },
+   "pergunta": "Quem você pode chamar para vigiar com você na sua noite?",
+   "pergunta_grupo": "Como podemos ficar ao lado de alguém que sofre sem tentar resolver tudo nem apressar a dor dessa pessoa?",
+   "pratica": "Escolha uma pessoa de confiança e conte a ela, em uma frase, o que pesa em você hoje. Peça apenas que ore ou fique por perto. Se alguém precisa de você, ofereça o mesmo.",
+   "oracao": "Pai, tu me conheces por inteiro, até a tristeza que não sei explicar. Ensina-me a dizer o que sinto sem soltar a tua mão. Dá-me amigos que vigiem comigo, e faz de mim alguém que fica acordado ao lado de quem sofre. Amém.",
+   "frase": "A minha alma está profundamente triste, até a morte. Fiquem aqui e vigiem comigo. (Mt 26:38)"
+  }
+ ],
+ "cover": "lira",
+ "deuterocanonico": false
+}

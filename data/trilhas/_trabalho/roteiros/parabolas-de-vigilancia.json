@@ -1,0 +1,113 @@
+{
+ "slug": "parabolas-de-vigilancia",
+ "title": "Lâmpadas acesas à meia-noite",
+ "family": "parabolas",
+ "category": "jesus",
+ "icon": "flame",
+ "colors": [
+  "#2b2a45",
+  "#46446b",
+  "#f0dca8"
+ ],
+ "cover": "lamparina",
+ "minutes": 12,
+ "description": "Cinco parábolas sobre esperar acordado: os dias de Noé, os servos de lâmpada acesa, as dez jovens, os talentos e o porteiro.",
+ "need": "Você quer viver com atenção ao que importa, sem medo do fim nem descuido com o presente.",
+ "introducao": "Perto do fim do seu ministério, Jesus contou várias parábolas sobre esperar: um patrão que viaja, um noivo que demora, servos que recebem tarefas, um porteiro de plantão. Ao longo da história, cristãos de diferentes tradições leram esses textos de modos diversos, e alguns tentaram calcular datas que Jesus disse que ninguém sabe. Esta trilha lê cinco parábolas de vigilância sem previsões e sem medo, como chamado a viver o presente com fidelidade: não se distrair, cuidar da lâmpada, usar bem o que foi confiado e reconhecer o Rei no rosto de quem tem fome, sede ou está preso.",
+ "levar": [
+  "Entender a vigilância como fidelidade no dia a dia, e não como ansiedade com datas.",
+  "Perceber que esperar o Senhor inclui usar bem o que foi confiado.",
+  "Reconhecer Jesus nos pequeninos: quem tem fome, está doente, preso ou sozinho."
+ ],
+ "encerramento": "Você leu cinco parábolas sobre esperar acordado. Nenhuma pede medo nem cálculo de datas; todas pedem fidelidade no que está diante de você. Que a sua lâmpada siga acesa nos gestos simples de cada dia.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Como nos dias de Noé",
+   "passagem": [
+    "MAT",
+    24,
+    36,
+    44
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    24,
+    44
+   ],
+   "foco": "Jesus diz que ninguém sabe o dia nem a hora, compara a sua vinda aos dias de Noé, quando a vida seguia distraída, e a um ladrão que chega sem aviso. A lição apresenta como diferentes tradições cristãs entendem a volta de Cristo, sem datas nem previsões, e foca em viver preparado no cotidiano. O que distrai você do que mais importa?"
+  },
+  {
+   "titulo": "Lâmpadas acesas",
+   "passagem": [
+    "LUK",
+    12,
+    35,
+    48
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    12,
+    35
+   ],
+   "foco": "Servos esperam o patrão voltar de um casamento com as lâmpadas acesas; numa virada surpreendente, o patrão é quem os serve à mesa. Pedro pergunta para quem é a parábola, e Jesus fala do administrador fiel. A lição liga vigilância e cuidado com quem está sob a nossa responsabilidade."
+  },
+  {
+   "titulo": "O azeite que não se empresta",
+   "passagem": [
+    "MAT",
+    25,
+    1,
+    13
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    25,
+    13
+   ],
+   "foco": "Dez jovens esperam o noivo; cinco levam azeite de reserva e cinco não. Quando ele demora, todas dormem, e a diferença aparece na hora da chegada. A lição pergunta o que, na vida de fé, não pode ser emprestado de outra pessoa na última hora."
+  },
+  {
+   "titulo": "Os talentos confiados",
+   "passagem": [
+    "MAT",
+    25,
+    14,
+    30
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     34,
+     40
+    ]
+   ],
+   "chave": [
+    "MAT",
+    25,
+    21
+   ],
+   "foco": "Um senhor confia somas diferentes a três servos; dois as fazem render, e o terceiro enterra a sua por medo. A lição lê a parábola como chamado a usar com coragem o que Deus confiou, sem ligação com promessas de prosperidade, e a liga à cena seguinte, em que o Rei se reconhece nos pequeninos. Que dom seu está enterrado por medo de errar?"
+  },
+  {
+   "titulo": "O porteiro acordado",
+   "passagem": [
+    "MRK",
+    13,
+    32,
+    37
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    13,
+    37
+   ],
+   "foco": "Jesus compara os discípulos a servos que receberam tarefas e a um porteiro que precisa vigiar, porque o dono da casa pode voltar a qualquer hora. A frase final vale para todos: vigiem. A lição fecha a trilha perguntando o que faz você cochilar na fé e que pequeno hábito pode manter você acordado."
+  }
+ ]
+}

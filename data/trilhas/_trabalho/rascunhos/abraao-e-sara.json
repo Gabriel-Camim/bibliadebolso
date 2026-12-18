@@ -1,0 +1,710 @@
+{
+ "slug": "abraao-e-sara",
+ "title": "Abraão e Sara: uma promessa contra o relógio",
+ "family": "historias",
+ "description": "Oito cenas da vida de um casal que saiu sem mapa, errou pelo caminho, riu da promessa, esperou décadas e terminou como estrangeiro numa terra prometida.",
+ "need": "Você está esperando algo que demora, ou recomeçando longe do que conhecia.",
+ "introducao": "A história de Israel começa com um casal idoso, sem filhos, que ouve um chamado para sair de casa. Abraão e Sara não são heróis de bronze: mentem por medo, tentam apressar a promessa por conta própria, riem quando ouvem que terão um filho. Mesmo assim, o Novo Testamento chama Abraão de pai de todos os que creem. Esta trilha acompanha o casal de Harã até a caverna de Macpela, sem esconder os tropeços, e pergunta o que significa confiar em Deus quando a promessa demora décadas, e como se vive como estrangeiro numa terra que ainda não é sua.",
+ "levar": [
+  "Ver a fé de Abraão e Sara como caminho com tropeços, e não como confiança sem falhas.",
+  "Aprender a esperar e a interceder com honestidade, levando a Deus as próprias queixas.",
+  "Ligar a promessa feita a Abraão às famílias da terra que ela queria alcançar."
+ ],
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#4a3b2a",
+  "#6e5940",
+  "#f1e1c0"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você andou com Abraão e Sara de Harã a Macpela. Eles erraram, riram, esperaram e voltaram a confiar, e morreram ainda como estrangeiros. A promessa não dependeu da perfeição deles, e sim da fidelidade de quem prometeu. Leve essa lembrança para a sua própria espera.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Sair sem mapa",
+   "passagem": [
+    "GEN",
+    12,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     8,
+     10
+    ]
+   ],
+   "abertura": "Quase todo mundo já precisou deixar algo conhecido: uma cidade, um emprego, uma fase da vida. Aqui, Deus pede a Abrão que saia sem lhe entregar um mapa. Leia reparando no que Deus promete e no que ele deixa em aberto.",
+   "contexto": "Abrão estava em Harã, com a família do pai. O pedido de Deus tem três camadas, cada uma mais íntima que a anterior: a terra, os parentes e a casa do pai (v. 1). Naquele mundo, a família era a rede de proteção, de sustento e de identidade. Deixar tudo isso era abrir mão da segurança. O destino não é nomeado: é apenas ‘a terra que eu lhe mostrarei’. A idade de Abrão, setenta e cinco anos, aparece de propósito (v. 4). Ele partiu com Sarai, com Ló e com seus bens, e entrou em Canaã, onde, como o texto avisa, ‘os cananeus estavam na terra’ (v. 6).",
+   "ensinamento": [
+    "O chamado vem com uma ordem e com uma promessa. A ordem é: \"Saia da sua terra, dos seus parentes e da casa do seu pai\" (v. 1). A promessa é grande: nação, nome, bênção. Repare que Deus não dá detalhes do caminho. Ele dá a si mesmo como garantia. E o texto diz de modo simples: \"Então Abrão foi, como o SENHOR lhe havia dito\" (v. 4). Não há discurso nem negociação registrados. Há um passo.",
+    "A bênção não termina em Abrão. Deus diz: \"Todas as famílias da terra serão abençoadas por meio de você\" (v. 3). Ele é abençoado para ser bênção. O chamado de uma pessoa já olha para todos os povos. Isso tira o peso de quem pensa que a fé é só um assunto particular. Cristãos de diferentes tradições leem nessa promessa o começo de um plano que alcança o mundo inteiro.",
+    "Hebreus lê essa saída como fé: \"Ele saiu, sem saber para onde ia\" (Hb 11:8). Fé, aqui, não é ter todas as respostas, mas caminhar confiando em quem chama. Abrão não ocupa a terra de imediato. Ele armou sua tenda, e os altares marcam o caminho (v. 7-8). Hebreus acrescenta que ele vivia como estrangeiro, esperando \"a cidade que tem alicerces\" (Hb 11:10). Quem vive de tenda em tenda aprende a firmar a vida em Deus, e não nas paredes."
+   ],
+   "palavra_chave": {
+    "termo": "Bênção (hebraico beraká)",
+    "texto": "A palavra ligada a ‘abençoar’ e ‘bênção’ nesta passagem (v. 2-3) vem da raiz hebraica barak. Ela aparece repetida em poucos versículos, o que mostra o peso do tema. Na Bíblia, bênção costuma significar vida recebida de Deus e compartilhada, não apenas coisas boas para si."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      2,
+      4
+     ],
+     "texto": "Estêvão lembra que o Deus da glória apareceu a Abraão e lhe disse: \"Saia da sua terra e do meio dos seus parentes\". Mostra que o chamado foi tratado como momento fundador da história do povo."
+    },
+    {
+     "ref": [
+      "JOS",
+      24,
+      2,
+      3
+     ],
+     "texto": "Josué conta que os antepassados de Abraão serviram a outros deuses e que Deus o tirou de além do Rio. O chamado nasce da iniciativa de Deus, não do mérito de Abraão."
+    },
+    {
+     "ref": [
+      "ISA",
+      51,
+      1,
+      2
+     ],
+     "texto": "Isaías diz que Abraão era apenas um quando Deus o chamou, o abençoou e o multiplicou. É um consolo para quem se sente pequeno diante de um chamado grande."
+    },
+    {
+     "ref": [
+      "ACT",
+      3,
+      25,
+      26
+     ],
+     "texto": "Pedro cita a promessa de que todas as famílias da terra serão abençoadas e a liga a Jesus, enviado para abençoar. A bênção de Gênesis 12 é lida como caminho até Cristo."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      6,
+      9
+     ],
+     "texto": "Paulo vê na promessa a Abraão um anúncio antecipado de que os povos seriam abençoados pela fé. Quem confia em Deus caminha com o ‘fiel Abraão’."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O texto diz que Abrão partiu de Harã aos setenta e cinco anos (v. 4). Muitos estudiosos notam que o relato destaca a idade para mostrar que o chamado veio numa fase em que muitos já pensariam em ficar onde estão."
+   },
+   "pergunta": "Que segurança você teria mais dificuldade de deixar se Deus pedisse, e o que ela diz sobre onde você firma a vida?",
+   "pergunta_grupo": "Em que situações a nossa comunidade é chamada a ser bênção para pessoas fora dela, como Abrão foi para todas as famílias da terra?",
+   "pratica": "Escreva numa folha uma segurança a que você se agarra. Ao lado, escreva: ‘Entrego a ti, Senhor’. Depois, dê um passo concreto de abertura hoje.",
+   "oracao": "Senhor, tu chamaste Abrão sem lhe mostrar o caminho inteiro. Ensina-me a confiar em ti quando não vejo o destino. Solta minhas mãos das seguranças que seguro com medo. Que a minha vida seja bênção para quem está perto de mim. Amém.",
+   "frase": "Então Abrão foi, como o SENHOR lhe havia dito. (Gn 12:4)",
+   "chave": [
+    "GEN",
+    12,
+    2
+   ]
+  },
+  {
+   "titulo": "O medo no Egito",
+   "passagem": [
+    "GEN",
+    12,
+    10,
+    20
+   ],
+   "chave": [
+    "GEN",
+    12,
+    18
+   ],
+   "apoio": [],
+   "abertura": "Abrão acabou de ouvir o chamado de Deus e de receber uma promessa enorme. Poucos versículos depois, ele está com medo e toma uma decisão ruim. A Bíblia conta isso sem enfeitar. Leia reparando em quem fala a verdade e em quem paga o preço.",
+   "contexto": "Abrão deixou a casa do pai e chegou à terra de Canaã, seguindo a promessa de Deus (Gn 12:1-9). Logo em seguida, o texto diz que houve fome na terra, e ele desce ao Egito para viver ali como estrangeiro, pois a fome era severa (v. 10). O texto não explica por que ele escolheu o Egito. Em geral, quem passa por fome precisa buscar comida em outro lugar, e um estrangeiro longe de casa tende a ficar vulnerável. É nesse cenário de insegurança que Abrão faz um plano para salvar a própria vida (v. 11-13). O faraó é o rei do Egito, e a casa dele aparece na história como o lugar onde Sarai é levada.",
+   "ensinamento": [
+    "O plano nasce do medo: \"Eles me matarão, mas deixarão você viva\" (v. 12). Abrão pede que Sarai diga ser sua irmã, \"para que tudo vá bem comigo por sua causa\" (v. 13). Repare no peso do pedido: o benefício é dele, o risco é dela. O texto não diz que Deus mandou isso, nem aprova o plano. Apenas mostra um homem que acabou de receber uma promessa e, ao que parece, age como se tudo dependesse dele.",
+    "O resultado é grave. Sarai é levada para a casa do faraó, e Abrão é tratado bem por causa dela. Ele passa a ter ovelhas, gado, jumentos, servos, servas, jumentas e camelos (v. 16). Ele lucra com o próprio engano. Mas Sarai não é esquecida: \"O SENHOR afligiu o Faraó e a sua casa com grandes pragas por causa de Sarai\" (v. 17). O texto não mostra Sarai falando nem Abrão orando. Quem age é Deus, protegendo quem estava sem voz.",
+    "A cena final é desconfortável. O faraó, um estrangeiro, repreende o homem da promessa: \"O que é isso que você fez comigo?\" (v. 18). O texto não registra nenhuma resposta de Abrão. Ele é escoltado para fora com a mulher e tudo o que tinha (v. 20). A Bíblia não esconde as falhas dos seus heróis. E mostra que a fidelidade de Deus não depende da perfeição deles. Isso não torna o erro pequeno. Parece mostrar que a promessa se sustenta pela mão de Deus, não pela coragem de Abrão."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      20,
+      2,
+      7
+     ],
+     "texto": "Abraão diz de novo que Sara é sua irmã, agora em Gerar, e de novo Deus intervém, falando ao rei Abimeleque em sonho para que devolva a mulher (v. 3-7). Esse trecho não cita o medo de Abraão; ele é um motivo implícito, que lembra o do Egito. A proteção de Deus a Sara se repete."
+    },
+    {
+     "ref": [
+      "GEN",
+      26,
+      6,
+      11
+     ],
+     "texto": "Isaque, filho de Abraão, diz que Rebeca é sua irmã porque teve medo de que o matassem por causa dela. Abimeleque, rei dos filisteus, o repreende. Parece que o mesmo padrão passa de pai para filho."
+    },
+    {
+     "ref": [
+      "PRO",
+      29,
+      25,
+      25
+     ],
+     "texto": "\"O medo dos homens prova ser uma armadilha, mas quem confia no SENHOR está seguro.\" O provérbio ajuda a nomear o que aconteceu no Egito: o medo levou Abrão a uma situação perigosa para Sarai e para ele."
+    },
+    {
+     "ref": [
+      "PSA",
+      105,
+      12,
+      15
+     ],
+     "texto": "O salmo lembra os patriarcas como poucos e estrangeiros, e diz que Deus \"repreendeu reis por causa deles\". É a mesma história vista pelo lado de Deus: ele cuidou deles, mesmo quando eles falharam."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como avaliar Abrão aqui. Alguns leem o episódio como um erro claro, já que o texto não registra nenhuma ordem de Deus para descer ao Egito nem para mentir. Outros destacam que a narrativa apenas conta os fatos, sem emitir um julgamento direto, e deixa o leitor tirar a conclusão."
+   },
+   "pergunta": "Onde o medo leva você a proteger a si mesmo à custa de outra pessoa?",
+   "pergunta_grupo": "Por que você acha que a Bíblia conta as falhas de Abrão com tanta franqueza? O que isso muda na forma de ler as histórias de fé?",
+   "pratica": "Pense em uma situação recente em que o medo falou mais alto. Se alguém saiu prejudicado, considere pedir perdão ainda esta semana.",
+   "oracao": "Senhor, tu viste o medo de Abrão e cuidaste de Sarai. Vê também os meus medos. Livra-me de me proteger à custa de alguém. Ensina-me a confiar em ti e a dizer a verdade com coragem. Amém.",
+   "frase": "O SENHOR afligiu o Faraó e a sua casa com grandes pragas por causa de Sarai. (Gn 12:17)"
+  },
+  {
+   "titulo": "Nem um fio de sandália",
+   "passagem": [
+    "GEN",
+    14,
+    17,
+    24
+   ],
+   "chave": [
+    "GEN",
+    14,
+    23
+   ],
+   "apoio": [
+    [
+     "HEB",
+     7,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Depois da vitória, vêm dois encontros. Um traz pão, vinho e bênção. O outro traz uma oferta generosa que Abrão prefere recusar. Ele responde de modo diferente a cada um. Repare no que ele aceita e no que ele recusa.",
+   "contexto": "Antes desta cena, Abrão ouviu que seu parente Ló fora levado cativo. Ele reuniu trezentos e dezoito homens treinados, perseguiu os reis invasores e trouxe de volta Ló, as mulheres, o povo e os bens (Gn 14:14-16). Agora ele volta como vencedor. O rei de Sodoma sai ao seu encontro (v. 17). Melquisedeque, rei de Salém e sacerdote do Deus Altíssimo, também aparece (v. 18). Os dois reis oferecem coisas bem diferentes, e Abrão responde a cada um de um jeito.",
+   "ensinamento": [
+    "Melquisedeque chega com pão e vinho e com uma bênção: \"Bendito seja Abrão pelo Deus Altíssimo, Possuidor dos céus e da terra\" (v. 19). Repare que a bênção não exalta a força de Abrão. Ela atribui a vitória a Deus, que \"entregou os seus inimigos em suas mãos\" (v. 20). Abrão responde dando o dízimo de tudo. O texto não descreve o que ele sentia, mas o gesto parece de gratidão: ele reconhece que a vitória veio de Deus e devolve uma parte.",
+    "O rei de Sodoma faz outra proposta: \"Dê-me as pessoas, e tome os bens para você\" (v. 21). Parece justo e até generoso. Abrão diz que levantou a mão ao SENHOR, o Deus Altíssimo, e que não tomará \"um fio, nem uma correia de sandália\", para que o rei não diga: 'Eu enriqueci a Abrão' (v. 22-23). O texto declara só esse motivo. Parece que Abrão não quer que sua riqueza tenha outro autor além de Deus. O gesto sugere também que aceitar o presente poderia criar um laço que ele preferiu evitar, mas isso é uma leitura, não algo que o texto diga.",
+    "Abrão não faz disso uma regra dura para todos. Ele aceita apenas o que os jovens já comeram e deixa que seus aliados Aner, Escol e Manre tomem a parte deles (v. 24). A liberdade dele não parece desprezo pelos bens, e ele não impõe aos outros a sua escolha. Gratidão e liberdade andam juntas: quem sabe de onde vem o que tem pode recusar o que o prenderia. A pergunta que fica serve para qualquer um de nós: de quem aceitamos presentes, e o que eles pedem de volta?"
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      14,
+      13,
+      16
+     ],
+     "texto": "Mostra o que Abrão fez antes do encontro: reuniu seus homens, perseguiu os reis e trouxe de volta Ló, as mulheres e os bens. Ele voltou com tudo isso nas mãos, e mesmo assim recusa a oferta do rei de Sodoma."
+    },
+    {
+     "ref": [
+      "PSA",
+      110,
+      4,
+      4
+     ],
+     "texto": "O salmo fala de um sacerdote \"para sempre, segundo a ordem de Melquisedeque\". Esse versículo mostra que a figura de Melquisedeque continuou viva na Bíblia e ajuda a entender por que Hebreus a retoma."
+    },
+    {
+     "ref": [
+      "2KI",
+      5,
+      15,
+      16
+     ],
+     "texto": "Naamã insiste em dar um presente, e o profeta responde: \"não receberei nada\". Mesmo com a insistência, ele recusa. Como Abrão diante do rei de Sodoma, é alguém que diz não a uma oferta generosa."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      6
+     ],
+     "texto": "\"Sejam livres do amor ao dinheiro, contentando-se com o que vocês têm\". A liberdade de Abrão diante dos bens de Sodoma aparece aqui como convite para todos, apoiada na promessa de que Deus não abandona."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      6,
+      10
+     ],
+     "texto": "\"A piedade com contentamento é grande lucro\". O texto mostra por que recusar certas ofertas pode ser sabedoria: o desejo de enriquecer traz armadilhas, e o contentamento liberta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Hebreus 7:3 diz que Melquisedeque era \"sem pai, sem mãe, sem genealogia, não tendo princípio de dias nem fim de vida, mas feito semelhante ao Filho de Deus\". Cristãos de diferentes tradições entendem isso de modos distintos. Muitos leem que Gênesis simplesmente não registra a origem nem a morte dele, e que por isso ele serve de figura do sacerdócio de Cristo, ligado ao Salmo 110:4. Outros veem nele uma aparição especial de Cristo ou um ser além de um homem comum."
+   },
+   "pergunta": "De quem você aceitaria um presente que depois cobraria a sua lealdade? O que isso diz sobre o que você valoriza?",
+   "pergunta_grupo": "Quando um favor ou uma oferta é bênção e quando vira amarra? Que sinais ajudam a distinguir?",
+   "pratica": "Pense em uma oferta, ajuda ou vantagem que você recebeu ou pode receber. Pergunte com calma: o que isso espera de mim em troca? Depois agradeça a Deus por algo que você já tem.",
+   "oracao": "Deus Altíssimo, tudo o que tenho vem de ti. Ensina-me a agradecer e a repartir com generosidade. Guarda-me de dívidas que prendam o meu coração. Dá-me liberdade diante do dinheiro e contentamento com o que tenho. Amém.",
+   "frase": "Não tomarei um fio, nem uma correia de sandália, nem qualquer coisa que seja sua. (Gn 14:23)"
+  },
+  {
+   "titulo": "Conte as estrelas",
+   "passagem": [
+    "GEN",
+    15,
+    1,
+    6
+   ],
+   "chave": [
+    "GEN",
+    15,
+    6
+   ],
+   "apoio": [
+    [
+     "ROM",
+     4,
+     18,
+     22
+    ]
+   ],
+   "abertura": "Abrão tinha uma promessa, mas o tempo passava e a casa continuava sem criança. Em vez de fingir que estava tudo bem, ele disse a Deus o que doía. Esta lição mostra o que acontece quando a queixa honesta e a confiança caminham juntas.",
+   "contexto": "Antes desta cena, Deus já tinha chamado Abrão e prometido fazer dele uma grande nação (Gn 12:1-2). Os anos passaram e não havia filho. O texto começa com palavras de conforto: \"Não tenha medo, Abrão. Eu sou o seu escudo, a sua grandíssima recompensa\" (v. 1). Abrão responde com uma pergunta franca: o que Deus lhe dará, se ele continua sem filhos e o herdeiro é Eliézer de Damasco? (v. 2). No mundo antigo, a herança de uma casa sem filhos podia passar a alguém de dentro do lar. Abrão diz em voz alta o que muitos sentem em silêncio.",
+   "ensinamento": [
+    "Repare que Abrão não esconde nada. Ele repete a queixa: \"Eis que você não me deu filhos\" (v. 3). O texto não o repreende. Deus responde com uma palavra clara: o herdeiro sairá \"do seu próprio corpo\" (v. 4). A Bíblia mostra uma fé que pode falar com franqueza. Confiar em Deus não começa pelo silêncio forçado, mas por levar a ele o que realmente está no coração.",
+    "Depois da palavra, vem um gesto. O SENHOR \"o levou para fora\" e disse: \"Olhe agora para o céu e conte as estrelas, se é que você pode contá-las\" (v. 5). Abrão estava preso à conta da própria casa, ao herdeiro, aos anos que passaram. Deus o tira da tenda e amplia o horizonte. A promessa não cabe nos cálculos dele. \"Assim será a sua descendência\", diz Deus.",
+    "Então vem o versículo central: \"Ele creu no SENHOR, que lhe creditou isso como justiça\" (v. 6). Paulo volta a esse texto para falar de uma fé que não vacila diante da promessa, \"plenamente convicto de que Deus também tinha poder para cumprir o que havia prometido\" (Rm 4:21). Cristãos de diferentes tradições debatem como fé e obras se relacionam, mas todos podem notar a ordem aqui: primeiro Deus fala e promete, depois Abrão confia. A queixa não impediu a fé. Foi o lugar onde a conversa aconteceu."
+   ],
+   "palavra_chave": {
+    "termo": "Creditar (hebraico chashav)",
+    "texto": "O verbo traduzido por \"creditou\" (v. 6) pertence ao vocabulário de contar, calcular, levar em conta. É como se Deus registrasse a confiança de Abrão na conta da justiça. A imagem é de relacionamento e reconhecimento, não de um pagamento merecido."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      4,
+      1,
+      5
+     ],
+     "texto": "Paulo cita \"Abraão creu em Deus, e isso lhe foi imputado como justiça\" e o usa para falar de fé, em contraste com salário e dívida. Ele lê Gênesis 15:6 como uma confiança recebida, não como um trabalho cobrado."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      21,
+      23
+     ],
+     "texto": "Tiago cita o mesmo versículo e diz que a fé \"cooperou com as suas obras\". Ele mostra que a fé de Abraão era viva e que ele foi chamado amigo de Deus."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      11,
+      12
+     ],
+     "texto": "Hebreus lembra que de um só homem, \"já praticamente morto\", vieram descendentes \"tão numerosos como as estrelas do céu\". A promessa dita sob o céu aberto se cumpriu de modo que Abrão não conseguia calcular."
+    },
+    {
+     "ref": [
+      "PSA",
+      147,
+      4,
+      5
+     ],
+     "texto": "\"Ele conta o número das estrelas. Ele chama a todas pelos seus nomes.\" Quem pediu a Abrão que contasse é quem de fato conta e conhece cada uma."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      26,
+      26
+     ],
+     "texto": "Isaías convida a levantar os olhos e ver quem criou as estrelas, e diz que \"nenhum deles falta\". O céu que Abrão viu fala de um Deus que não perde nada do que criou."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"creditou isso como justiça\" é lida de formas diferentes. Alguns entendem que Deus declara justo quem confia. Outros destacam que a confiança de Abrão já era expressão de uma vida de fidelidade. Muitos leitores veem as duas ênfases como complementares."
+   },
+   "pergunta": "O que você ainda não contou a Deus por achar que não seria aceitável? O que mudaria se contasse hoje?",
+   "pergunta_grupo": "Em nossa comunidade, há espaço para dizer com franqueza ‘não entendo’ ou ‘estou cansado de esperar’, sem que isso seja visto como falta de fé?",
+   "pratica": "Hoje à noite, saia para olhar o céu, mesmo que por poucos minutos. Diga a Deus em voz alta a sua queixa mais sincera e depois fique em silêncio, ouvindo.",
+   "oracao": "Senhor, tu conheces a espera que carrego e as perguntas que não consigo calar. Dou-te a minha queixa sem disfarce. Leva-me para fora de mim mesmo, mostra-me o céu e ensina-me a confiar no que prometes. Amém.",
+   "frase": "Ele creu no SENHOR, que lhe creditou isso como justiça. (Gn 15:6)"
+  },
+  {
+   "titulo": "Negociar com Deus",
+   "passagem": [
+    "GEN",
+    18,
+    20,
+    33
+   ],
+   "apoio": [],
+   "abertura": "Poucas cenas da Bíblia mostram alguém falando com Deus de modo tão direto. Abraão não pede nada para si. Ele pede por cidades que nem conhece bem. Leia reparando no tom: ousado, mas cheio de respeito.",
+   "contexto": "Pouco antes, Abraão e Sara receberam a promessa de um filho. Agora os visitantes seguem para Sodoma, e o SENHOR fala de verificar o ‘clamor’ contra Sodoma e Gomorra (v. 20-21). Os homens se afastam, e Abraão fica em pé diante do SENHOR (v. 22). Há um detalhe pessoal: o sobrinho de Abraão, Ló, mora em Sodoma. Mas o texto não faz Abraão pedir só por ele. A pergunta dele é mais ampla e trata do modo de agir de Deus com uma cidade inteira.",
+   "ensinamento": [
+    "Abraão começa com uma pergunta: \"Você destruirá o justo com o ímpio?\" (v. 23). Ele apela ao caráter de Deus: \"Não deveria o Juiz de toda a terra fazer o que é certo?\" (v. 25). Ele não manda nem exige. Ele confia que Deus é justo e pede que isso se mostre também na misericórdia. Muitos leitores veem aqui um modelo de oração: falar com franqueza, apoiado em quem Deus é.",
+    "Depois vem a insistência. De cinquenta a quarenta e cinco, quarenta, trinta, vinte e, por fim, dez. Entre um pedido e outro, Abraão se reconhece pequeno: \"pó e cinza\" (v. 27). Ele pede licença: \"Ah, que o Senhor não se ire, e eu falarei\" (v. 30). Deus não se irrita nem corta a conversa. A cada pedido, a resposta é a mesma: poupar a cidade por amor aos justos. A ousadia respeitosa é recebida com paciência.",
+    "O texto termina com sobriedade: \"O SENHOR seguiu o seu caminho\" e Abraão voltou para o seu lugar (v. 33). Abraão não sabe o que vai acontecer. Ele parou em dez, e a história não diz por quê. Interceder não é controlar o resultado. É ficar diante de Deus por gente que não é da nossa família e deixar o desfecho nas mãos dele. A oração aqui é amor que se recusa a desistir logo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      32,
+      11,
+      14
+     ],
+     "texto": "Moisés também intercede por um povo em perigo. Ele apela ao que Deus fez e prometeu a Abraão, Isaque e Israel. O texto diz que o SENHOR desistiu do mal que dissera que faria."
+    },
+    {
+     "ref": [
+      "EZK",
+      22,
+      30,
+      30
+     ],
+     "texto": "Deus diz ter buscado alguém que se colocasse \"na brecha\" em favor da terra. A intercessão de Abraão é um exemplo desse tipo de pessoa: alguém que fica entre o juízo e a cidade."
+    },
+    {
+     "ref": [
+      "JER",
+      5,
+      1,
+      1
+     ],
+     "texto": "Deus diz que, se achassem um só homem que praticasse a justiça, ele perdoaria Jerusalém. Isso ecoa a lógica da conversa de Abraão: poucos justos podem pesar em favor de muitos."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      16,
+      18
+     ],
+     "texto": "Tiago diz que a oração insistente de um justo é poderosamente eficaz e lembra que Elias tinha natureza semelhante à nossa. Orar com insistência não é coisa só de gente especial."
+    },
+    {
+     "ref": [
+      "GEN",
+      19,
+      27,
+      29
+     ],
+     "texto": "Na manhã seguinte, Abraão volta ao lugar onde esteve diante do SENHOR e vê a fumaça. O texto diz que Deus se lembrou de Abraão e tirou Ló da destruição, o que mostra que a oração dele não foi esquecida."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns leitores chamam essa cena de ‘negociação’, mas outros preferem dizer que Abraão não barganha: ele explora a misericórdia de Deus. Também se discute por que ele parou em dez. O texto não explica, e cada tradição de leitura tem a sua sugestão."
+   },
+   "pergunta": "Por quem você ainda não teve coragem de interceder com insistência?",
+   "pergunta_grupo": "O que a atitude de Abraão ensina sobre orar por pessoas que não fazem parte do nosso círculo?",
+   "pratica": "Escolha hoje uma pessoa ou lugar difícil de amar. Ore por essa pessoa ou lugar com franqueza e respeito por alguns minutos. Repita nos próximos dias, sem exigir um resultado.",
+   "oracao": "Senhor, tu és o Juiz de toda a terra e és bom. Dá-me coragem para falar contigo por quem está longe de mim. Ensina-me a insistir com humildade, a amar quem é difícil e a deixar o desfecho em tuas mãos. Amém.",
+   "frase": "Não deveria o Juiz de toda a terra fazer o que é certo? (Gn 18:25)",
+   "chave": [
+    "GEN",
+    18,
+    25
+   ]
+  },
+  {
+   "titulo": "Deus me fez rir",
+   "passagem": [
+    "GEN",
+    21,
+    1,
+    7
+   ],
+   "chave": [
+    "GEN",
+    21,
+    6
+   ],
+   "apoio": [
+    [
+     "GEN",
+     21,
+     14,
+     19
+    ],
+    [
+     "LUK",
+     1,
+     36,
+     37
+    ]
+   ],
+   "abertura": "Depois de anos de espera, de dúvida e até de riso guardado no coração, a promessa se cumpre. Um bebê nasce numa tenda de gente idosa. Leia com atenção: o riso desta história muda de sentido, e nem todos estão na festa.",
+   "contexto": "Deus tinha prometido um filho a Abraão e Sara muitos anos antes. Sara já havia passado da idade de ter filhos (Gn 18:11). Quando ouviu o anúncio, ela riu consigo mesma, e Abraão também tinha rido ao ouvir a mesma promessa (Gn 17:17). Agora o texto conta o cumprimento em frases simples e repetidas: Deus fez ‘como tinha dito’. O menino recebe o nome Isaque, nome que muitos estudiosos ligam à ideia de riso. Abraão o circuncida aos oito dias, como Deus havia ordenado (v. 4).",
+   "ensinamento": [
+    "O capítulo abre com uma insistência: \"O SENHOR visitou Sara como tinha dito, e o SENHOR fez a Sara como havia falado\" (v. 1). O narrador quase repete a mesma frase duas vezes, como quem não quer que ninguém perca o ponto. A promessa não dependeu da força de Abraão nem da idade de Sara. Dependeu da palavra de Deus, que chegou no \"tempo determinado\" (v. 2). Para quem espera há muito tempo, isso é um consolo: o atraso não é esquecimento.",
+    "Depois vem a frase de Sara: \"Deus me fez rir. Todos os que ouvirem rirão comigo\" (v. 6). Lembre que o riso dela antes era de dúvida: ela riu consigo mesma, escutando à porta da tenda (Gn 18:10-12). Agora é um riso aberto, que convida os outros. Na primeira cena, Deus a confrontou com um simples \"Não, você riu sim\" (Gn 18:15). Agora, o texto mostra a ela um motivo novo para rir. Ela também reconhece o espanto: \"Quem diria a Abraão que Sara amamentaria filhos?\" (v. 7). A alegria dela é honesta e surpresa, não uma alegria de quem achava tudo previsível.",
+    "Mas a lição não termina na festa. Pouco depois, Abraão manda Hagar e o menino Ismael embora, com pão e um odre de água (v. 14). No deserto a água acaba, e Hagar se afasta para não ver o filho morrer (v. 15-16). Então o texto diz: \"Deus ouviu a voz do menino\" (v. 17). O Deus que cumpriu a promessa a Sara também vê quem ficou à margem da festa. Ele abre os olhos de Hagar para um poço (v. 19). A alegria de uns não apaga o choro de outros, e Deus escuta quem sofre."
+   ],
+   "palavra_chave": {
+    "termo": "Isaque (hebraico Yitschaq)",
+    "texto": "O nome Isaque está ligado ao verbo hebraico para ‘rir’. Muitos leitores veem no nome a memória dos dois risos da história: o de dúvida, de Abraão e de Sara, e o de alegria, de Sara (v. 6). O texto não afirma essa ligação, mas ela ajuda a perceber como o riso muda de sentido."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      18,
+      10,
+      15
+     ],
+     "texto": "Aqui Sara escuta à porta da tenda e ri consigo mesma. Deus pergunta: \"Existe alguma coisa difícil demais para o SENHOR?\" O nascimento de Isaque responde a essa pergunta."
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      15,
+      19
+     ],
+     "texto": "Abraão também riu da promessa, e Deus já indicou o nome do menino: Isaque. O nome dado antes do nascimento mostra que o plano de Deus não foi improvisado."
+    },
+    {
+     "ref": [
+      "GEN",
+      16,
+      8,
+      13
+     ],
+     "texto": "Hagar já havia encontrado Deus no deserto. O nome Ismael é dado porque o SENHOR ouviu a aflição dela, e ela chama Deus de \"um Deus que vê\". Em Gênesis 21, Deus ouve o menino, e não apenas Hagar, o que mostra que mãe e filho não foram esquecidos."
+    },
+    {
+     "ref": [
+      "PSA",
+      113,
+      7,
+      9
+     ],
+     "texto": "O salmo diz que Deus \"estabelece a mulher estéril em seu lar como uma alegre mãe de filhos\". É quase um resumo da alegria de Sara, e também lembra que Deus levanta quem está no pó."
+    },
+    {
+     "ref": [
+      "ISA",
+      54,
+      1,
+      1
+     ],
+     "texto": "Isaías convida a estéril a cantar e gritar de alegria. A história de Sara dá corpo a essa imagem: a mulher sem filhos que, contra toda a expectativa, ri de alegria."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O nome Isaque costuma ser ligado ao verbo hebraico ‘rir’. Muitos leitores veem aí um jogo intencional da narrativa, que reúne os risos de dúvida (Gn 17:17; 18:12) e o riso de alegria de Sara. O texto não explica o nome desse modo, por isso é uma leitura, e não um fato provado."
+   },
+   "pergunta": "Que alegria inesperada você pode contar hoje? E quem ficou à margem dessa alegria, sem ser notado?",
+   "pergunta_grupo": "Como podemos celebrar uma bênção sem esquecer quem está sofrendo perto de nós, como Hagar e Ismael?",
+   "pratica": "Escreva em um papel uma alegria que você não esperava. Depois escreva o nome de uma pessoa que está passando por um deserto e faça por ela algo concreto esta semana: uma ligação, uma visita ou uma ajuda.",
+   "oracao": "Senhor, obrigado por cumprires a tua palavra no teu tempo. Transforma os meus risos de dúvida em alegria. Abre os meus olhos para quem está sozinho no deserto, assim como abriste os olhos de Hagar. Amém.",
+   "frase": "Sara disse: Deus me fez rir. Todos os que ouvirem rirão comigo. (Gn 21:6)"
+  },
+  {
+   "titulo": "Um túmulo na terra prometida",
+   "passagem": [
+    "GEN",
+    23,
+    1,
+    20
+   ],
+   "chave": [
+    "GEN",
+    23,
+    4
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     13,
+     16
+    ]
+   ],
+   "abertura": "Depois de tantas promessas, a primeira propriedade registrada de Abraão na terra é um túmulo. Não é o que esperaríamos. A cena é silenciosa e cheia de luto, e mostra como a fé caminha quando a promessa ainda não chegou.",
+   "contexto": "Sara morre em Hebrom, na terra de Canaã, aos cento e vinte e sete anos. Abraão vem lamentar e chorar por ela (v. 2). Depois se levanta e vai tratar com os heteus, o povo que vivia ali. Ele se apresenta como \"estrangeiro e peregrino\" (v. 4) e pede um lugar de sepultamento. A conversa segue a cortesia do mundo antigo: oferecem de graça, ele insiste em pagar. O preço é de quatrocentos siclos de prata, pesados diante de todos os que entravam pela porta da cidade (v. 16-18). Assim a compra fica registrada em público. É a primeira propriedade registrada de Abraão na terra, segundo o relato de Gênesis.",
+   "ensinamento": [
+    "O texto começa com lágrimas. Abraão não resolve o luto com pressa nem com discurso. Ele chora por Sara (v. 2) e só depois se levanta para agir. A fé da Bíblia convive com a dor. Quem sofre uma perda não precisa fingir firmeza. Abraão cuida da esposa com ternura e com responsabilidade, tratando de um sepultamento digno.",
+    "Depois vem a negociação, cheia de reverências. Os heteus dizem: \"O senhor é um príncipe de Deus entre nós\" (v. 6) e oferecem o melhor túmulo. Efrom chega a dizer que dá o campo (v. 11). Abraão se curva, agradece e insiste em pagar o preço combinado. Uma leitura possível é que ele não quisesse dever nada a ninguém naquela terra e quisesse a posse clara para as gerações seguintes, mas o texto não diz o motivo. O que ele diz é que é estrangeiro, e age como quem sabe disso, sem tomar à força o que Deus prometeu.",
+    "Hebreus fala dos patriarcas como pessoas de fé a caminho: \"morreram na fé, sem ter recebido as promessas, mas tendo-as visto de longe e as abraçado\" (Hb 11:13). Esse texto trata de todos eles, não só do túmulo de Sara, mas combina com o tom de Gênesis 23: Abraão compra um lugar para sepultar sua morta, e a promessa maior continua esperando. O texto não promete que tudo se cumprirá em nosso tempo. Ele diz que Deus \"não se envergonha de ser chamado o Deus deles\" (Hb 11:16). Viver promessas vistas de longe é seguir fiel, plantar o que outros colherão e confiar que o Deus que prometeu também prepara o lugar."
+   ],
+   "palavra_chave": {
+    "termo": "Estrangeiro e peregrino",
+    "texto": "Em português, a expressão do v. 4 junta duas palavras: \"estrangeiro e peregrino\". Juntas, sugerem que Abraão vivia ali como forasteiro, sem ser dono da terra. Hebreus ecoa a mesma ideia ao dizer que eles confessaram ser \"estrangeiros e peregrinos na terra\" (Hb 11:13)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      4,
+      5
+     ],
+     "texto": "Estêvão lembra que Deus não deu a Abraão herança na terra, \"nem mesmo o espaço de um pé\", mas prometeu dá-la a ele e à sua descendência. Isso fala da herança prometida por Deus. A compra da caverna em Gênesis 23 foi uma aquisição legal, feita com prata e diante de testemunhas, e não o cumprimento da promessa. Por isso os dois textos não se contradizem."
+    },
+    {
+     "ref": [
+      "GEN",
+      50,
+      12,
+      13
+     ],
+     "texto": "Gerações depois, Jacó é sepultado na mesma caverna de Macpela que Abraão comprou de Efrom. A compra feita em meio ao luto vira lugar de memória para a família."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      12,
+      12
+     ],
+     "texto": "O salmista ora entre lágrimas e diz que é \"um estrangeiro contigo, um peregrino\", como seus antepassados. A fala de Abraão ecoa na oração de quem se sente de passagem."
+    },
+    {
+     "ref": [
+      "1CH",
+      29,
+      15,
+      15
+     ],
+     "texto": "Davi usa a mesma linguagem: \"somos estrangeiros e peregrinos diante de ti\". Mesmo um rei no seu reino reconhece que \"não há permanência\"."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      20,
+      21
+     ],
+     "texto": "Paulo diz que \"a nossa cidadania está nos céus\", de onde os cristãos aguardam o Salvador. Combina com a pátria melhor que Hebreus menciona, a de quem vive como forasteiro na terra."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A compra da caverna de Macpela é uma das transações mais detalhadas do Gênesis: preço, testemunhas, limites e até as árvores do campo são citados (v. 17). Uma leitura provável é que o relato queira deixar a posse legalmente clara para os descendentes de Abraão, mas o texto não explica o motivo."
+   },
+   "pergunta": "Que promessa de Deus você ainda vê só de longe, e o que significa continuar fiel enquanto espera?",
+   "pergunta_grupo": "Como podemos acompanhar quem está de luto sem apressar a dor e sem perder a esperança?",
+   "pratica": "Escolha uma promessa que ainda espera. Escreva uma frase de confiança e releia Hb 11:16. Depois faça algo pequeno hoje para quem virá depois de você.",
+   "oracao": "Deus de Abraão e Sara, obrigado por chorares comigo nas minhas perdas. Ensina-me a esperar sem desistir e a viver como peregrino que confia. Que eu abrace de longe as tuas promessas e plante com fé o que outros colherão. Amém.",
+   "frase": "Abraão chorou por Sara e sepultou a sua morta na terra da promessa. (Gn 23:2)"
+  },
+  {
+   "titulo": "Isaque e Ismael junto ao pai",
+   "passagem": [
+    "GEN",
+    25,
+    7,
+    11
+   ],
+   "chave": [
+    "GEN",
+    25,
+    8
+   ],
+   "apoio": [],
+   "abertura": "Alguns encontros só acontecem em velórios. A família se espalha, as mágoas esfriam ou endurecem, e de repente todos estão no mesmo lugar. Esta cena curta guarda um desses encontros. Repare em quem aparece ao lado do túmulo.",
+   "contexto": "Esta é a última lição sobre Abraão. O texto fecha a vida dele com um balanço: cento e setenta e cinco anos (v. 7). Ismael e Isaque eram meios-irmãos. Ismael nasceu da serva Hagar, e Isaque, de Sara. A tensão entre as duas mães levou Abraão a despedir Hagar e o filho, uma separação dolorosa (Gn 21:9-14). Agora os dois estão juntos. A caverna de Macpela fica no campo que Abraão comprou dos filhos de Hete, e por isso o texto lembra a compra (v. 9-10). Abraão viveu como estrangeiro na terra, e esse campo era um dos poucos pedaços dela que ele possuía.",
+   "ensinamento": [
+    "O texto descreve a morte de Abraão com palavras serenas: ele \"morreu em boa velhice, um homem idoso e cheio de anos\" (v. 8). O versículo acrescenta que ele ‘foi reunido ao seu povo’, expressão que aparece também na morte de Isaque (Gn 35:29). Cristãos de diferentes tradições entendem de maneiras variadas o que acontece depois da morte, e o texto, por si, mostra uma despedida tranquila. Algo parecido já tinha sido prometido a Abraão (Gn 15:15).",
+    "Depois vem o detalhe que quase passa despercebido: \"Isaque e Ismael, seus filhos, o sepultaram\" (v. 9). A Bíblia não conta o que eles disseram. Não diz se houve perdão, conversa ou só um silêncio respeitoso. Mas os dois estão lado a lado, cumprindo o último dever de filhos. A ordem dos nomes pode sugerir que Isaque é o herdeiro da aliança, mas Ismael não ficou de fora. Uma história de separação não impediu que o pai fosse sepultado pelos dois.",
+    "O último versículo diz: \"Após a morte de Abraão, Deus abençoou Isaque, seu filho\" (v. 11). A promessa não termina com o patriarca. Ela passa adiante, e Deus continua agindo depois que Abraão sai de cena. O texto também não apaga Ismael: Deus já tinha dito que o ouvira e o abençoara (Gn 17:20). A lição é simples e séria: a morte de alguém pode reaproximar quem a vida separou, e o que deixamos pode ser uma casa onde os que ficam ainda conseguem se encontrar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      15,
+      15
+     ],
+     "texto": "Deus tinha dito a Abraão: \"você irá para os seus pais em paz. Você será sepultado em uma boa velhice.\" A cena do túmulo mostra a promessa se cumprindo em essência: Abraão morre em boa velhice e é sepultado."
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      20,
+      21
+     ],
+     "texto": "Deus diz que ouviu o pedido de Abraão por Ismael e o abençoou, mesmo que a aliança siga por Isaque. Isso pode ajudar a entender por que Ismael aparece ao lado do irmão junto ao túmulo."
+    },
+    {
+     "ref": [
+      "GEN",
+      35,
+      27,
+      29
+     ],
+     "texto": "A cena se repete com Isaque: ele morre velho e \"Esaú e Jacó, seus filhos, o sepultaram\". De novo, dois irmãos de histórias difíceis se encontram na despedida do pai."
+    },
+    {
+     "ref": [
+      "GEN",
+      26,
+      2,
+      5
+     ],
+     "texto": "Deus aparece a Isaque e diz que \"confirmarei o juramento que fiz a Abraão, seu pai\". Isso mostra a promessa seguindo adiante depois da morte de Abraão, em linha com a bênção do v. 11."
+    },
+    {
+     "ref": [
+      "PSA",
+      133,
+      1,
+      1
+     ],
+     "texto": "\"Vejam como é bom e como é agradável que os irmãos vivam juntos em união!\" O salmo dá nome ao que a cena sugere: há algo de bom quando irmãos se encontram, ainda que a história entre eles tenha sido difícil."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A fórmula ‘foi reunido ao seu povo’ aparece tanto para Abraão (Gn 25:8) quanto para Isaque (Gn 35:29). Nos dois casos, o sepultamento pelos filhos é contado logo depois."
+   },
+   "pergunta": "Há alguém de quem você se afastou e que talvez só reencontre numa despedida? O que poderia fazer antes disso?",
+   "pergunta_grupo": "Que situações, além da morte, reúnem famílias separadas? Como podemos criar esses encontros sem esperar uma perda?",
+   "pratica": "Pense em uma pessoa da família com quem a relação esfriou. Hoje, mande uma mensagem simples ou faça uma ligação curta, sem cobrar nada.",
+   "oracao": "Deus de Abraão, obrigado por cuidares de cada geração. Cura as separações da minha família e me dá coragem para dar o primeiro passo. Que eu deixe para os que ficam lembranças de paz e de bênção. Amém.",
+   "frase": "Isaque e Ismael, seus filhos, o sepultaram. (Gn 25:9)"
+  }
+ ],
+ "cover": "colinas",
+ "deuterocanonico": false
+}

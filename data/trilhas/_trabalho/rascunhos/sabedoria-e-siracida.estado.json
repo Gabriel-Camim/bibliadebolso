@@ -1,0 +1,810 @@
+{
+ "licoes": {
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Preferi a sabedoria a cetros e tronos",
+    "passagem": [
+     "WIS",
+     7,
+     7,
+     14
+    ],
+    "chave": [
+     "WIS",
+     7,
+     7
+    ],
+    "apoio": [
+     [
+      "1KI",
+      3,
+      9,
+      12
+     ]
+    ],
+    "abertura": "Se você pudesse pedir uma só coisa a Deus, o que seria? O autor do livro da Sabedoria fala na voz do rei Salomão e conta o que escolheu. A resposta dele pode nos surpreender, e também nos fazer olhar para os nossos próprios pedidos.",
+    "contexto": "O livro da Sabedoria faz parte das Bíblias católicas e ortodoxas. Muitas tradições evangélicas o leem como obra de valor histórico e espiritual, mas fora do cânon. Foi escrito em grego, muito depois de Salomão, e o autor fala como se fosse o rei. É um recurso literário: ele quer que o leitor se coloque no lugar do jovem governante que pediu entendimento. O pano de fundo é o relato de 1 Reis 3, em que Salomão pede a Deus 'um coração com entendimento para julgar o seu povo' (1Rs 3:9). Nosso trecho retoma essa cena e a transforma em meditação: o que acontece com quem põe a sabedoria em primeiro lugar?",
+    "ensinamento": [
+     "O trecho começa com dois verbos simples: ‘orei’ e ‘supliquei’ (v. 7). A sabedoria aparece como dom recebido, não como conquista de quem estuda mais ou é mais esperto. Em seguida vem uma lista de coisas boas que ficam em segundo lugar: \"cetros e tronos\", riqueza, pedras preciosas, ouro, prata, e até \"a saúde e a beleza\" (v. 8-10). O autor não despreza essas coisas. Ele apenas as põe na ordem certa. Diante da sabedoria, o ouro é \"apenas um pouco de areia\" (v. 9).",
+     "O v. 11 diz: \"Junto com ela vieram a mim todas as coisas boas, e em suas mãos há riquezas incontáveis\". É fácil ler isso como promessa de que quem ora por sabedoria ficará rico. Não é o que o texto faz. Ele é um testemunho em primeira pessoa, e o próprio autor admite que não sabia que a sabedoria era \"a mãe delas\" (v. 12). Em 1 Reis 3:11-12, Deus se agrada de Salomão porque ele não pediu longa vida, riquezas ou a vida dos inimigos. O que veio depois foi graça, não pagamento. A sabedoria não é uma moeda de troca para conseguir o resto.",
+     "O final do trecho mostra o jeito de a sabedoria circular: \"Aprendi sem malícia e reparto sem inveja\" (v. 13). Quem a recebe não a guarda como posse. Ela é \"um tesouro que não se esgota\", e quem se serve dele obtém \"amizade com Deus\" (v. 14). O texto liga essa amizade aos dons apresentados por meio da disciplina, o que sugere um caminho de aprendizado, e não um golpe de sorte. Pedir sabedoria é pedir para ver a vida do jeito de Deus, e isso muda também o que fazemos com o poder, o dinheiro e o tempo."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "1KI",
+       3,
+       9,
+       9
+      ],
+      "texto": "Salomão pede \"um coração com entendimento\" para julgar o povo. É a cena que o autor da Sabedoria retoma e medita em primeira pessoa."
+     },
+     {
+      "ref": [
+       "PRO",
+       4,
+       7,
+       7
+      ],
+      "texto": "\"A sabedoria é a coisa principal. Adquira a sabedoria.\" Provérbios também põe a sabedoria em primeiro lugar, antes de tudo o que se possa possuir."
+     },
+     {
+      "ref": [
+       "JAS",
+       1,
+       5,
+       5
+      ],
+      "texto": "Tiago diz que quem precisa de sabedoria deve pedi-la a Deus, que dá generosamente a todos, sem censurar. Ecoa o ‘orei’ e o ‘supliquei’ do v. 7."
+     },
+     {
+      "ref": [
+       "MAT",
+       6,
+       33,
+       33
+      ],
+      "texto": "Jesus ensina a buscar primeiro o Reino de Deus e a sua justiça. Também ali a ordem das prioridades vem antes de qualquer outra preocupação."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro da Sabedoria não foi escrito por Salomão. Estudiosos de várias tradições concordam que o autor usou a voz do rei como recurso literário, e que a obra foi composta em grego, em época bem posterior à de Salomão."
+    },
+    "pergunta": "Se você pudesse pedir a Deus uma só coisa, o que pediria? E o que esse pedido diz sobre o que você mais valoriza?",
+    "pergunta_grupo": "Em que situações do dia a dia a sabedoria vale mais do que dinheiro, poder ou saúde, e como podemos reparti-la sem inveja?",
+    "pratica": "Hoje, antes de uma decisão, pare um minuto e peça: ‘Dá-me entendimento’. Depois, ofereça a alguém algo que você aprendeu, sem esperar nada em troca.",
+    "oracao": "Deus, tu conheces os meus pedidos e o medo que muitas vezes os move. Ensina-me a pedir primeiro o entendimento. Que eu receba o que vier como dom, reparta sem inveja e cresça na amizade contigo. Amém.",
+    "frase": "Aprendi sem malícia e reparto sem inveja. Não escondo suas riquezas. (Sb 7:13)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a citação 'um coração com entendimento para julgar o seu povo' (1Rs 3:9) está correta, mas no ensinamento a frase \"um tesouro que não se esgota\" e \"amizade com Deus\" (v. 14) são citadas entre aspas; \"amizade com Deus\" está no texto, porém 'a sabedoria é a mãe delas' aparece como \"a mãe delas\", e isso confere. Já \"apenas um pouco de areia\" confere. O ponto frágil é dizer que o texto liga a amizade aos dons 'por meio da disciplina' como 'caminho de aprendizado': é interpretação plausível, mas apresentada como se o texto dissesse isso; suavizar com 'pode sugerir'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade afirma 'Estudiosos de várias tradições concordam' sobre a autoria e o grego, o que é de fato amplo consenso, mas o 'em época bem posterior' é vago; poderia dizer 'séculos depois', sem inventar data.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que em 1Rs 3:11-12 'Deus se agrada de Salomão porque ele não pediu longa vida, riquezas...'; o agrado está em 3:10 e o 11-12 traz a razão da resposta de Deus. Ajustar a referência para 1Rs 3:10-12.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Citar a frase de 1Rs 3:9 conforme o texto ('um coração com entendimento para julgar o seu povo') com aspas simples consistentes.",
+     "Na frase final, a citação 'Aprendi sem malícia e reparto sem inveja. Não escondo suas riquezas.' está fiel ao v. 13."
+    ],
+    "conexoes": [
+     {
+      "ref": "1KI 3:9",
+      "sustenta": true,
+      "motivo": "Salomão pede um coração com entendimento para julgar o povo, cena que o texto de Sabedoria retoma."
+     },
+     {
+      "ref": "PRO 4:7",
+      "sustenta": true,
+      "motivo": "O texto diz que a sabedoria é a coisa principal e deve ser adquirida, o que apoia a prioridade da sabedoria."
+     },
+     {
+      "ref": "JAS 1:5",
+      "sustenta": true,
+      "motivo": "Quem precisa de sabedoria deve pedi-la a Deus, que dá generosamente, o que ecoa o orar e suplicar do v. 7."
+     },
+     {
+      "ref": "MAT 6:33",
+      "sustenta": true,
+      "motivo": "Buscar primeiro o Reino e sua justiça expressa a ordem de prioridades, coerente com a lição."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a citação 'um coração com entendimento para julgar o seu povo' (1Rs 3:9) está correta, mas no ensinamento a frase \"um tesouro que não se esgota\" e \"amizade com Deus\" (v. 14) são citadas entre aspas; \"amizade com Deus\" está no texto, porém 'a sabedoria é a mãe delas' aparece como \"a mãe delas\", e isso confere. Já \"apenas um pouco de areia\" confere. O ponto frágil é dizer que o texto liga a amizade aos dons 'por meio da disciplina' como 'caminho de aprendizado': é interpretação plausível, mas apresentada como se o texto dissesse isso; suavizar com 'pode sugerir'.",
+    "(leve) A curiosidade afirma 'Estudiosos de várias tradições concordam' sobre a autoria e o grego, o que é de fato amplo consenso, mas o 'em época bem posterior' é vago; poderia dizer 'séculos depois', sem inventar data.",
+    "(leve) O ensinamento diz que em 1Rs 3:11-12 'Deus se agrada de Salomão porque ele não pediu longa vida, riquezas...'; o agrado está em 3:10 e o 11-12 traz a razão da resposta de Deus. Ajustar a referência para 1Rs 3:10-12."
+   ]
+  },
+  "0": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Nas mãos de Deus",
+    "passagem": [
+     "WIS",
+     3,
+     1,
+     9
+    ],
+    "apoio": [
+     [
+      "ROM",
+      8,
+      38,
+      39
+     ]
+    ],
+    "abertura": "Poucas palavras da Bíblia são tão ouvidas à beira de um túmulo quanto estas. Muita gente já as ouviu num funeral, em meio ao choro, e sentiu algum alívio sem saber de onde elas vinham. Vamos olhar com calma o que elas dizem.",
+    "contexto": "O livro da Sabedoria foi escrito em grego, provavelmente por um judeu de língua grega, e está nas Bíblias católicas e ortodoxas. Muitos evangélicos o leem como texto histórico e devocional, sem lhe dar o mesmo peso de Escritura. No capítulo 2, os ímpios planejam zombar do justo e persegui-lo, para ver se Deus o socorre. O capítulo 3 responde a essa cena. Ele não discute com os ímpios: mostra o que Deus faz com quem sofre. A esperança de vida depois da morte cresce nos últimos livros do Antigo Testamento, e aqui ela aparece com muita clareza.",
+    "ensinamento": [
+     "O texto começa com uma afirmação firme: \"As almas dos justos, porém, estão nas mãos de Deus, e nenhum tormento as tocará\" (v. 1). Em seguida mostra dois modos de olhar para a mesma cena. Aos olhos dos insensatos, a partida dos justos parecia uma desgraça e uma ruína (v. 2-3). Mas \"eles estão em paz\" (v. 3). O que parecia derrota era outra coisa. O livro não nega a dor de quem fica. Ele convida a olhar também do ponto de vista de Deus.",
+     "Depois vem a imagem da fornalha: \"Ele os provou como ouro na fornalha\" (v. 6). O fogo não é apresentado como capricho de Deus, e o texto não explica todo sofrimento. Ele diz que, no meio da prova, Deus não se afasta, e que a esperança dos fiéis \"está cheia de imortalidade\" (v. 4). Cristãos de diferentes tradições entendem de modos diversos o que acontece depois da morte, mas todos podem ouvir aqui a mesma convicção: a vida de quem confia em Deus não termina no túmulo.",
+     "O final é de ternura: \"Os fiéis permanecerão com ele em amor, porque graça e misericórdia estão com seus escolhidos\" (v. 9). Paulo diz algo muito próximo em Romanos: nem a morte, nem a vida, nem qualquer outra coisa criada \"poderá nos separar do amor de Deus, que está em Cristo Jesus, nosso Senhor\" (Rm 8:39). Entregar alguém a Deus não é abandonar essa pessoa. É reconhecer que ela está num lugar seguro, e que nós também estamos."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "DEU",
+       33,
+       3,
+       3
+      ],
+      "texto": "Na bênção de Moisés, os santos estão na mão de Deus. A imagem das mãos de Deus como lugar de segurança já era antiga em Israel."
+     },
+     {
+      "ref": [
+       "PSA",
+       31,
+       5,
+       5
+      ],
+      "texto": "\"Nas tuas mãos entrego o meu espírito.\" O salmista faz o que a Sabedoria descreve: entrega a vida inteira a Deus, com confiança."
+     },
+     {
+      "ref": [
+       "LUK",
+       23,
+       46,
+       46
+      ],
+      "texto": "Jesus, na cruz, diz: \"Pai, nas tuas mãos entrego o meu espírito.\" Ele reza com as palavras do salmo, e dá a elas um lugar central na fé cristã."
+     },
+     {
+      "ref": [
+       "ROM",
+       8,
+       38,
+       39
+      ],
+      "texto": "Paulo afirma que nada separa os que são de Cristo do amor de Deus, nem a morte. É a mesma certeza de Sabedoria 3, agora ligada a Jesus."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Este trecho é lido com frequência em funerais, sobretudo em liturgias católicas. Estudiosos observam que a esperança além da morte, aqui expressa com tanta clareza, vai crescendo nos últimos livros do Antigo Testamento, como Daniel e Macabeus."
+    },
+    "pergunta": "Que pessoa querida você confia hoje às mãos de Deus?",
+    "pergunta_grupo": "Como podemos acompanhar alguém que vive uma perda sem apressar a dor nem dar respostas fáceis?",
+    "pratica": "Escolha uma pessoa querida, viva ou já falecida. Leia o v. 1 em voz baixa e diga o nome dela, entregando-a às mãos de Deus. Se puder, avise alguém hoje que você pensa nela.",
+    "oracao": "Senhor, tu conheces quem eu amo e a dor que carrego. Coloco nas tuas mãos as pessoas que não consigo guardar. Dá-me paz onde só vejo perda. Que eu descanse no teu amor, que nada separa. Amém.",
+    "frase": "As almas dos justos estão nas mãos de Deus. (Sb 3:1)",
+    "chave": [
+     "WIS",
+     3,
+     1
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, o v. 4 é citado (\"está cheia de imortalidade\") depois do v. 6 e a frase \"no meio da prova, Deus não se afasta\" é inferência que o texto não afirma; a ordem dos versículos fica confusa. Reordene a citação ou indique que é leitura da lição.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade afirma que Daniel e Macabeus são \"últimos livros do Antigo Testamento\"; Macabeus não está no cânon protestante e o livro da Sabedoria é posterior a Daniel. Troque por \"em livros tardios como Daniel e 2 Macabeus\" e deixe clara a diferença entre cânones.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Lucas 23:46 diz que Jesus reza \"com as palavras do salmo\" e que isso lhe dá \"lugar central na fé cristã\"; o texto de Lucas não cita o salmo nem diz isso. Suavize para \"Jesus usa palavras que lembram o Salmo 31:5\" e retire a afirmação sobre lugar central.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que a esperança de vida depois da morte \"cresce nos últimos livros do Antigo Testamento\" como fato, o que é leitura de estudiosos, e a curiosidade com tag \"consenso\" a repete. Apresente como visão comum entre estudiosos, sem a tag de consenso absoluto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Deuteronômio 33:3, a ideia de segurança é razoável, mas o texto diz também que os santos se assentam aos pés de Deus; considere mencionar isso ou dizer só que os santos estão na mão dele.",
+     "A abertura afirma que as palavras são ouvidas à beira de túmulo \"tão frequentemente\"; considere \"em muitos funerais\" para não exagerar."
+    ],
+    "conexoes": [
+     {
+      "ref": "DEU 33:3",
+      "sustenta": true,
+      "motivo": "O texto diz que todos os seus santos estão na sua mão, o que apoia a imagem das mãos de Deus como segurança."
+     },
+     {
+      "ref": "PSA 31:5",
+      "sustenta": true,
+      "motivo": "O salmista entrega o espírito nas mãos de Deus, o que combina com a confiança de Sb 3:1."
+     },
+     {
+      "ref": "LUK 23:46",
+      "sustenta": true,
+      "motivo": "Jesus diz \"Pai, nas tuas mãos entrego o meu espírito\", coincidindo com o Sl 31:5; a ligação é válida, embora o texto não cite o salmo explicitamente."
+     },
+     {
+      "ref": "ROM 8:38-39",
+      "sustenta": true,
+      "motivo": "Paulo diz que nem a morte nem qualquer coisa criada separa do amor de Deus em Cristo, o que se aproxima de Sb 3:1-3.9."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, o v. 4 é citado (\"está cheia de imortalidade\") depois do v. 6 e a frase \"no meio da prova, Deus não se afasta\" é inferência que o texto não afirma; a ordem dos versículos fica confusa. Reordene a citação ou indique que é leitura da lição.",
+    "(leve) A curiosidade afirma que Daniel e Macabeus são \"últimos livros do Antigo Testamento\"; Macabeus não está no cânon protestante e o livro da Sabedoria é posterior a Daniel. Troque por \"em livros tardios como Daniel e 2 Macabeus\" e deixe clara a diferença entre cânones.",
+    "(leve) A conexão de Lucas 23:46 diz que Jesus reza \"com as palavras do salmo\" e que isso lhe dá \"lugar central na fé cristã\"; o texto de Lucas não cita o salmo nem diz isso. Suavize para \"Jesus usa palavras que lembram o Salmo 31:5\" e retire a afirmação sobre lugar central.",
+    "(leve) O contexto diz que a esperança de vida depois da morte \"cresce nos últimos livros do Antigo Testamento\" como fato, o que é leitura de estudiosos, e a curiosidade com tag \"consenso\" a repete. Apresente como visão comum entre estudiosos, sem a tag de consenso absoluto."
+   ]
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Prepare a alma para a provação",
+    "passagem": [
+     "SIR",
+     2,
+     1,
+     11
+    ],
+    "chave": [
+     "SIR",
+     2,
+     6
+    ],
+    "apoio": [
+     [
+      "1PE",
+      1,
+      6,
+      7
+     ]
+    ],
+    "abertura": "Quase ninguém começa uma caminhada de fé esperando dificuldade. Ben Sirá fala de outro modo. Ele não assusta, mas avisa com carinho, como um pai que prepara o filho antes da estrada. Preparar a alma não é temer o sofrimento. É saber em quem se apoiar quando ele chegar.",
+    "contexto": "O livro de Sirácida (também chamado Eclesiástico) foi escrito em hebraico por Ben Sirá, um mestre de sabedoria em Jerusalém, e depois traduzido para o grego por seu neto. Católicos e ortodoxos o recebem como Escritura; muitos evangélicos o leem como texto sábio e antigo, sem o incluir no cânon. O capítulo 2 abre a primeira grande seção do livro com um conselho de mestre a discípulo: \"Meu filho\" (v. 1). Ben Sirá escreve para jovens que querem viver a fé em meio a pressões do seu tempo. O trecho tem três movimentos: o aviso (v. 1-5), o convite à confiança (v. 6-9) e as perguntas finais, que apontam para a história do povo (v. 10-11).",
+    "ensinamento": [
+     "O texto começa com um aviso direto: \"se você vier servir ao Senhor, prepare sua alma para a provação\" (v. 1). Note o que ele não diz. Não diz que a provação é castigo, nem que quem sofre errou o caminho. Diz que ela faz parte do caminho de quem serve. Em seguida vêm verbos de firmeza: manter o coração firme, perseverar, não se precipitar \"no tempo da calamidade\" (v. 2). Precipitar-se é agir no desespero, tomar a primeira saída que aparece. Ben Sirá pede o contrário: ficar, apegar-se, não se afastar (v. 3).",
+     "A imagem central é a do ouro: \"o ouro é provado no fogo, e os homens aceitáveis, na fornalha da humilhação\" (v. 5). O fogo não cria o ouro, ele revela e purifica o que já existe. Pedro usa uma imagem parecida: a prova da fé é \"mais preciosa do que o ouro que perece\" (1Pe 1:7). Mas é bom ler com cuidado. A imagem não diz que Deus manda o sofrimento para nos testar, nem que toda dor tenha um motivo. Ela diz que, quando a dor vem, pode haver nela um amadurecimento. Cristãos de diferentes tradições entendem de modos variados o lugar do sofrimento na vida de fé, mas todos podem concordar que Deus caminha com quem sofre.",
+     "O trecho termina com perguntas que quase desafiam o leitor: \"Quem confiou no Senhor e ficou envergonhado? Quem permaneceu em seu temor e foi abandonado?\" (v. 10). Ben Sirá manda olhar para trás, para a memória do povo. A confiança dele não nasce de teoria, mas de histórias de gente que foi sustentada. E o motivo vem no versículo 11: \"o Senhor é cheio de compaixão e misericórdia\". Uma leitura possível é que o texto não promete uma vida sem dor. Ele aponta para um Deus que não abandona quem clama a ele. A esperança do trecho é uma presença fiel no meio da aflição, não uma fuga dela."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "1PE",
+       1,
+       6,
+       7
+      ],
+      "texto": "Pedro retoma a imagem do ouro provado pelo fogo e diz que a prova da fé é mais preciosa do que o ouro que perece. Os dois textos veem na prova uma ocasião para a fé amadurecer."
+     },
+     {
+      "ref": [
+       "PSA",
+       34,
+       18,
+       18
+      ],
+      "texto": "O salmo afirma que o SENHOR está perto dos que têm o coração quebrantado. Combina com a pergunta de Ben Sirá sobre quem clamou e foi desprezado: a resposta é um Deus que se aproxima de quem sofre."
+     },
+     {
+      "ref": [
+       "ROM",
+       5,
+       3,
+       4
+      ],
+      "texto": "Paulo diz que o sofrimento produz perseverança, e a perseverança, o caráter aprovado. É o mesmo caminho do texto de Sirácida: firmeza no sofrimento que forma a esperança."
+     },
+     {
+      "ref": [
+       "ISA",
+       40,
+       31,
+       31
+      ],
+      "texto": "Isaías diz que os que esperam no SENHOR renovarão as suas forças. É a mesma esperança paciente que Ben Sirá recomenda nos versículos 6 a 9."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro de Sirácida é conhecido por dois nomes. ‘Sirácida’ vem do nome de seu autor, Ben Sirá. ‘Eclesiástico’ é o nome que a tradição latina deu à obra, e não deve ser confundido com Eclesiastes."
+    },
+    "pergunta": "Que provação você enfrenta hoje e que poderia atravessar com mais paciência e esperança, sem se precipitar?",
+    "pergunta_grupo": "Como podemos acompanhar alguém em sofrimento sem sugerir que a dor dele seja castigo?",
+    "pratica": "Escolha uma dificuldade atual. Leia Sirácida 2:6 devagar e escreva uma frase de confiança sobre ela. Releia a frase quando a ansiedade apertar.",
+    "oracao": "Senhor, tu conheces a provação que carrego. Firma o meu coração quando eu quiser correr sem rumo. Ensina-me a esperar com paciência e a lembrar de quem confiou em ti e foi sustentado. Sê a minha força na aflição. Amém.",
+    "frase": "Confie nele, e ele o ajudará. Endireite seus caminhos e ponha nele sua esperança. (Sir 2:6)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, \"o Senhor é cheio de compaixão e misericórdia\" é apresentada entre aspas como citação do v. 11, mas o texto diz \"Pois o Senhor é cheio de compaixão e misericórdia\"; a citação está correta, e o problema real é outro: a afirmação \"Ben Sirá escreve para jovens que querem viver a fé em meio a pressões do seu tempo\" no contexto é apresentada como fato, sem apoio no texto (só há \"Meu filho\"). Corrija suavizando, por exemplo: \"escreve como mestre a discípulos\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, a frase \"o capítulo 2 abre a primeira grande seção do livro\" e a afirmação de que o livro foi escrito \"em Jerusalém\" e traduzido \"por seu neto\" são ditas com mais certeza do que o texto fornecido permite. Reduza a certeza ou retire a estrutura do livro, mantendo só o que o texto sustenta.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"O fogo não cria o ouro, ele revela e purifica o que já existe\" é interpretação, não está no v. 5; está bem sinalizado depois, mas poderia ser marcado como leitura.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Romanos 5:3-4 afirma que o texto de Sirácida fala de \"firmeza no sofrimento que forma a esperança\", mas Sirácida 2 pede esperar e perseverar, sem descrever esse processo de formação do caráter. Suavize dizendo que há ressonância, não o mesmo caminho.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, o termo \"tradição latina\" está correto, mas poderia explicar que \"Eclesiástico\" significa \"livro da igreja\", dado que não está no texto fornecido e deve ser marcado como tradição.",
+     "Considere citar também o v. 11 \"salva no tempo da aflição\", que reforça a esperança de presença fiel.",
+     "A prática poderia indicar um texto mais curto para memorizar."
+    ],
+    "conexoes": [
+     {
+      "ref": "1PE 1:6-7",
+      "sustenta": true,
+      "motivo": "1Pe 1:7 compara a prova da fé ao ouro provado pelo fogo, como Sir 2:5."
+     },
+     {
+      "ref": "PSA 34:18",
+      "sustenta": true,
+      "motivo": "O salmo diz que o SENHOR está perto dos que têm o coração quebrantado, o que combina com Sir 2:10-11 sobre quem clamou e não foi desprezado."
+     },
+     {
+      "ref": "ROM 5:3-4",
+      "sustenta": true,
+      "motivo": "Paulo liga sofrimento, perseverança, caráter aprovado e esperança; a ligação com a perseverança e a esperança de Sir 2 é razoável, embora Sirácida não descreva a mesma cadeia."
+     },
+     {
+      "ref": "ISA 40:31",
+      "sustenta": true,
+      "motivo": "Quem espera no SENHOR renova as forças, o que se alinha à esperança e confiança pedidas em Sir 2:6-9."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, \"o Senhor é cheio de compaixão e misericórdia\" é apresentada entre aspas como citação do v. 11, mas o texto diz \"Pois o Senhor é cheio de compaixão e misericórdia\"; a citação está correta, e o problema real é outro: a afirmação \"Ben Sirá escreve para jovens que querem viver a fé em meio a pressões do seu tempo\" no contexto é apresentada como fato, sem apoio no texto (só há \"Meu filho\"). Corrija suavizando, por exemplo: \"escreve como mestre a discípulos\".",
+    "(leve) No contexto, a frase \"o capítulo 2 abre a primeira grande seção do livro\" e a afirmação de que o livro foi escrito \"em Jerusalém\" e traduzido \"por seu neto\" são ditas com mais certeza do que o texto fornecido permite. Reduza a certeza ou retire a estrutura do livro, mantendo só o que o texto sustenta.",
+    "(leve) No ensinamento, \"O fogo não cria o ouro, ele revela e purifica o que já existe\" é interpretação, não está no v. 5; está bem sinalizado depois, mas poderia ser marcado como leitura.",
+    "(leve) A conexão com Romanos 5:3-4 afirma que o texto de Sirácida fala de \"firmeza no sofrimento que forma a esperança\", mas Sirácida 2 pede esperar e perseverar, sem descrever esse processo de formação do caráter. Suavize dizendo que há ressonância, não o mesmo caminho."
+   ]
+  },
+  "5": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Perdoe, e quando orar será perdoado",
+    "passagem": [
+     "SIR",
+     28,
+     1,
+     7
+    ],
+    "chave": [
+     "SIR",
+     28,
+     2
+    ],
+    "apoio": [
+     [
+      "MAT",
+      6,
+      12,
+      15
+     ]
+    ],
+    "abertura": "Quase todo mundo carrega uma mágoa guardada em algum canto. Ben Sirá faz uma pergunta simples e incômoda: dá para guardar raiva de alguém e ainda pedir cura a Deus? Leia devagar e deixe a pergunta chegar.",
+    "contexto": "Sirácida é um livro de sabedoria escrito por Ben Sirá, um mestre de Jerusalém. Segundo o prólogo do próprio livro, ele foi escrito em hebraico e traduzido para o grego pelo neto do autor. Católicos e ortodoxos o recebem como parte da Bíblia; muitos evangélicos o leem como texto de valor histórico e espiritual, fora do cânone. O trecho trata da vingança e do perdão em frases curtas, no estilo dos provérbios. Ele não fala de teoria: fala de quem ora, pede perdão e, ao mesmo tempo, alimenta rancor. Séculos depois, Jesus ensina algo muito próximo no Pai-Nosso e comenta o pedido logo em seguida (Mt 6:12-15).",
+    "ensinamento": [
+     "O texto abre com um aviso: \"Quem se vinga encontrará vingança da parte do Senhor\" (v. 1). Em seguida vem o convite: \"Perdoe a ofensa de seu próximo, e então, quando você orar, seus pecados serão perdoados\" (v. 2). Repare que o perdão aparece ligado à oração. Não é só um assunto entre duas pessoas. É algo que mexe com o modo como falamos com Deus.",
+     "Depois vêm as perguntas, que funcionam como espelho: \"Alguém guarda ira contra outra pessoa e ainda espera cura da parte do Senhor?\" (v. 3). E também: \"Ele mesmo, sendo carne, alimenta a ira\" (v. 5). Ben Sirá nos lembra de que somos frágeis e que também precisamos de misericórdia. Para ajudar, ele sugere lembrar do próprio fim, da corrupção e da morte, dos mandamentos e da aliança do Altíssimo (v. 6-7). Quando a vida é vista em sua brevidade, muita mágoa perde o peso que parecia ter.",
+     "Jesus diz algo parecido: \"Perdoa-nos as nossas dívidas, assim como nós também perdoamos aos nossos devedores\" (Mt 6:12). Perdoar, nesse sentido, é soltar o desejo de vingança e entregar a justiça a Deus. Não é fingir que nada aconteceu, nem dizer que o mal foi pequeno. Também não significa voltar a uma situação de abuso ou de risco. Dá para perdoar e, ao mesmo tempo, manter distância, buscar proteção e procurar ajuda. Perdão é um caminho, e muitas vezes leva tempo."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       6,
+       12,
+       12
+      ],
+      "texto": "\"Perdoa-nos as nossas dívidas, assim como nós também perdoamos aos nossos devedores.\" O pedido de perdão a Deus aparece ligado ao perdão que damos, como no conselho de Ben Sirá."
+     },
+     {
+      "ref": [
+       "MAT",
+       6,
+       14,
+       15
+      ],
+      "texto": "Jesus comenta o Pai-Nosso e repete a ideia: perdoar os outros e ser perdoado caminham juntos. É o mesmo ensino do v. 2 de Sirácida."
+     },
+     {
+      "ref": [
+       "LEV",
+       19,
+       18,
+       18
+      ],
+      "texto": "A Lei diz: \"Você não se vingará, nem guardará rancor contra os filhos do seu povo\", e segue mandando amar o próximo como a si mesmo. Ben Sirá desenvolve o mesmo cuidado com o próximo."
+     },
+     {
+      "ref": [
+       "ROM",
+       12,
+       19,
+       19
+      ],
+      "texto": "Paulo pede que não busquemos vingança e manda dar lugar à ira de Deus. Combina com o aviso do v. 1 de Sirácida."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro de Sirácida também é chamado de Eclesiástico, nome usado na tradição latina. Ele não deve ser confundido com Eclesiastes. Católicos e ortodoxos o têm no cânone; a maioria das igrejas evangélicas, não."
+    },
+    "pergunta": "Que mágoa eu tenho alimentado que me impede de orar em paz?",
+    "pergunta_grupo": "Como podemos falar de perdão sem apressar quem sofreu e sem esquecer a necessidade de proteção?",
+    "pratica": "Hoje, escreva em um papel o nome de uma mágoa que você carrega. Ore por ela com calma, entregando a Deus o que você não consegue resolver sozinho. Se houver risco, procure também alguém de confiança.",
+    "oracao": "Senhor, tu conheces a mágoa que carrego. Eu sou frágil e também preciso de misericórdia. Ensina-me a soltar a vingança e a confiar a ti a justiça. Cura o que dói em mim e protege-me. Amém.",
+    "frase": "Perdoe a ofensa de seu próximo, e então, quando você orar, seus pecados serão perdoados. (Sr 28:2)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 5,
+    "problemas": [],
+    "sugestoes": [
+     "Em 'Ele mesmo, sendo carne, alimenta a ira' (v. 5), a lição poderia citar também a pergunta seguinte do texto ('Quem fará expiação por seus pecados?') para reforçar a ideia de que precisamos de misericórdia.",
+     "No contexto, 'Séculos depois' pode ser trocado por 'Cerca de dois séculos depois', ou mantido como está, que é seguro."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 6:12",
+      "sustenta": true,
+      "motivo": "O texto liga o pedido de perdão a Deus ao perdão dado aos devedores, paralelo direto com Sr 28:2."
+     },
+     {
+      "ref": "MAT 6:14-15",
+      "sustenta": true,
+      "motivo": "Jesus diz que perdoar os outros e ser perdoado pelo Pai andam juntos, o mesmo ensino de Sr 28:2."
+     },
+     {
+      "ref": "LEV 19:18",
+      "sustenta": true,
+      "motivo": "O texto proíbe vingança e rancor e manda amar o próximo, tema próximo ao de Sr 28:1-7; a citação confere com o texto."
+     },
+     {
+      "ref": "ROM 12:19",
+      "sustenta": true,
+      "motivo": "Paulo manda não buscar vingança e dar lugar à ira de Deus, o que combina com o aviso de Sr 28:1."
+     }
+    ]
+   },
+   "problemas": []
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Um amigo fiel é um tesouro",
+    "passagem": [
+     "SIR",
+     6,
+     5,
+     17
+    ],
+    "apoio": [
+     [
+      "PRO",
+      17,
+      17,
+      17
+     ]
+    ],
+    "abertura": "Hoje é fácil ter centenas de contatos e poucos amigos de verdade. Ben Sirá, um sábio que escreveu há mais de dois mil anos, já conhecia essa diferença. Leia o trecho pensando em quem esteve ao seu lado nos dias difíceis.",
+    "contexto": "O livro de Sirácida (também chamado Eclesiástico) reúne conselhos de Ben Sirá, um mestre de sabedoria. Ele escreve para jovens que querem viver bem em sociedade. Católicos e ortodoxos o recebem como parte da Bíblia; muitos evangélicos o leem como texto sapiencial de valor, mas fora do cânon. Neste trecho, o tema é a amizade. Ele começa com um otimismo prático: palavras agradáveis fazem crescer as boas relações (v. 5). Logo depois vem a cautela: ter muitos em paz com você é bom, mas conselheiro, só um entre mil (v. 6). O estilo é o dos provérbios: frases curtas, observação da vida real e um convite a olhar com atenção.",
+    "ensinamento": [
+     "Ben Sirá não condena a gentileza. Ele diz que \"palavras agradáveis multiplicam os amigos\" (v. 5). Mas separa dois círculos: os muitos que vivem em paz com você e o único conselheiro entre mil (v. 6). Nem toda pessoa simpática é alguém a quem confiamos o coração. Conhecidos são uma bênção, e não precisam ser tratados com desconfiança. Só não devem ocupar o lugar de quem é amigo de verdade.",
+     "Depois vem o aviso sobre o amigo de conveniência. Ele só o é \"quando lhe convém\" (v. 8). Há o companheiro de mesa que some \"no dia de sua aflição\" (v. 10). Na prosperidade, parece ser você mesmo; na humilhação, \"se esconderá de sua presença\" (v. 12). O remédio proposto é o tempo: \"prove-o primeiro e não se apresse em confiar nele\" (v. 7). Isso não é frieza. É reconhecer que a confiança se constrói aos poucos, nos dias bons e nos ruins. E vale também como espelho: será que sou assim para alguém?",
+     "O contraste aparece com força: \"Um amigo fiel é uma proteção poderosa. Quem o encontra encontra um tesouro\" (v. 14). Seu valor \"não tem preço\" (v. 15), e ele é \"remédio que preserva a vida\" (v. 16). Provérbios diz algo muito próximo: \"O amigo ama em todos os momentos\" (Pr 17:17). O trecho termina ligando a amizade a Deus: quem teme o Senhor orienta bem suas amizades (v. 17). Para Ben Sirá, a fidelidade com as pessoas cresce na fidelidade a Deus. Cristãos de diferentes tradições leem isso como convite a cuidar de poucas e boas amizades, e a ser esse tipo de amigo."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       17,
+       17,
+       17
+      ],
+      "texto": "\"O amigo ama em todos os momentos\". É a mesma convicção de Sirácida: amizade de verdade não depende da estação, e aparece sobretudo na adversidade."
+     },
+     {
+      "ref": [
+       "PRO",
+       18,
+       24,
+       24
+      ],
+      "texto": "O provérbio contrasta quem tem muitos companheiros com o amigo que se apega mais que um irmão. Como em Sirácida, quantidade não é o mesmo que fidelidade."
+     },
+     {
+      "ref": [
+       "ECC",
+       4,
+       9,
+       10
+      ],
+      "texto": "Eclesiastes diz que dois são melhores que um, porque, se um cair, o outro o levanta. É a proteção do amigo fiel em ação."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       13,
+       13
+      ],
+      "texto": "Jesus fala do maior amor: dar a vida pelos amigos. Mostra até onde a fidelidade pode chegar."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       15,
+       15
+      ],
+      "texto": "Jesus chama os discípulos de amigos, e não de servos. A amizade com Deus dá o modelo de uma relação de confiança e verdade."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Sirácida foi escrito originalmente em hebraico e depois traduzido para o grego pelo neto do autor, como diz o prólogo do próprio livro. Por isso ele é conhecido em várias línguas por nomes diferentes, como Eclesiástico e Sirácida."
+    },
+    "pergunta": "Para quem eu tenho sido um amigo fiel, e que amizade preciso cuidar com mais atenção?",
+    "pergunta_grupo": "Como saber a diferença entre muitos contatos e poucos amigos fiéis, sem tratar ninguém com frieza?",
+    "pratica": "Escolha uma pessoa que esteve com você em um dia difícil. Hoje, mande uma mensagem ou ligue para agradecer e perguntar como ela está.",
+    "oracao": "Senhor, obrigado pelos amigos que ficaram quando tudo ficou difícil. Ensina-me a falar com gentileza e a confiar com sabedoria. Faz de mim um amigo fiel, presente na alegria e na aflição. Cuida de quem amo. Amém.",
+    "frase": "Um amigo fiel é uma proteção poderosa. Quem o encontra encontra um tesouro. (Sr 6:14)",
+    "chave": [
+     "SIR",
+     6,
+     14
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na curiosidade, o prólogo do neto tradutor é tratado como fato fora de dúvida, mas a curiosidade omite que o original hebraico só foi parcialmente recuperado e que a afirmação vem do prólogo, que não faz parte do trecho fornecido. Não há como conferir com o texto dado; reformule como \"segundo o prólogo do próprio livro\" e retire a tag \"consenso\" ou atribua claramente ao prólogo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que a amizade com Deus em Jo 15:15 dá o modelo de confiança; o versículo fala de Jesus chamar os discípulos de amigos, e a ligação é aceitável, mas \"amizade com Deus\" é interpretação ampliada.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, a citação \"se esconderá de sua presença\" (v. 12) está correta, mas \"companheiro de mesa que some no dia de sua aflição\" mistura o v. 10 com paráfrase; a aspa \"no dia de sua aflição\" aparece também no v. 8, então a referência ao v. 10 é aceitável.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Pr 18:24, o texto diz que o homem de muitos amigos pode ser arruinado; a conexão poderia citar esse alerta para reforçar o contraste com a quantidade.",
+     "Mencionar que o v. 17 diz que o amigo será como o próprio Senhor, para aprofundar a ligação entre temor a Deus e amizade."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 17:17",
+      "sustenta": true,
+      "motivo": "O texto diz que o amigo ama em todos os momentos, e o irmão nasce para a adversidade, o que combina com Sirácida 6:8-10."
+     },
+     {
+      "ref": "PRO 18:24",
+      "sustenta": true,
+      "motivo": "O versículo contrasta o homem de muitos amigos com o amigo mais chegado que um irmão, o que corresponde à lição."
+     },
+     {
+      "ref": "ECC 4:9-10",
+      "sustenta": true,
+      "motivo": "Diz que dois são melhores que um e que um levanta o companheiro que cai, ideia próxima da proteção do amigo fiel."
+     },
+     {
+      "ref": "JHN 15:13",
+      "sustenta": true,
+      "motivo": "Fala do maior amor como dar a vida pelos amigos, mostrando até onde chega a fidelidade."
+     },
+     {
+      "ref": "JHN 15:15",
+      "sustenta": true,
+      "motivo": "Jesus chama os discípulos de amigos e não de servos, pois lhes deu a conhecer tudo o que ouviu do Pai, o que indica relação de confiança."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na curiosidade, o prólogo do neto tradutor é tratado como fato fora de dúvida, mas a curiosidade omite que o original hebraico só foi parcialmente recuperado e que a afirmação vem do prólogo, que não faz parte do trecho fornecido. Não há como conferir com o texto dado; reformule como \"segundo o prólogo do próprio livro\" e retire a tag \"consenso\" ou atribua claramente ao prólogo.",
+    "(leve) A lição diz que a amizade com Deus em Jo 15:15 dá o modelo de confiança; o versículo fala de Jesus chamar os discípulos de amigos, e a ligação é aceitável, mas \"amizade com Deus\" é interpretação ampliada.",
+    "(leve) No ensinamento, a citação \"se esconderá de sua presença\" (v. 12) está correta, mas \"companheiro de mesa que some no dia de sua aflição\" mistura o v. 10 com paráfrase; a aspa \"no dia de sua aflição\" aparece também no v. 8, então a referência ao v. 10 é aceitável."
+   ]
+  },
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Tu amas todas as coisas que existem",
+    "passagem": [
+     "WIS",
+     11,
+     21,
+     26
+    ],
+    "apoio": [
+     [
+      "1JN",
+      4,
+      16,
+      16
+     ]
+    ],
+    "abertura": "Diante de Deus, o mundo inteiro pesa quase nada. E, mesmo assim, ele não despreza coisa alguma. Este trecho de Sabedoria junta duas ideias que parecem opostas: um poder sem limites e um amor sem exceções. Leia devagar e repare em como as duas caminham juntas.",
+    "contexto": "O livro da Sabedoria foi escrito em grego, provavelmente por um judeu de língua grega, e é reconhecido como Escritura por católicos e ortodoxos. Muitos evangélicos o leem como texto de valor histórico e devocional, e ele consta em Bíblias de várias tradições. No contexto do capítulo, muitos estudiosos entendem que o autor reflete sobre como Deus agiu com os inimigos de seu povo, em vez de se fixar na punição. Esse pano de fundo não aparece nos versículos que lemos aqui, então vale tomá-lo com cautela. O que o trecho mostra é a pergunta sobre a paciência de Deus. A resposta começa no v. 21: o poder de Deus não precisa ser provado pela força. Ele aparece no jeito de tratar as criaturas, que são todas obra dele.",
+    "ensinamento": [
+     "O texto começa com uma imagem de escala. O mundo inteiro diante de Deus é \"como um grão numa balança\" e \"como uma gota de orvalho\" (v. 22). Não é para nos fazer sentir pequenos demais para ser notados. É para mostrar que ninguém compete com Deus, e que ele não precisa esmagar para se afirmar. Quem é seguro do próprio poder pode se dar ao luxo de ser paciente.",
+     "Daí vem a virada: \"Mas tu tens misericórdia de todos, porque podes todas as coisas\" (v. 23). A misericórdia não aparece como fraqueza, e sim como resultado do poder. Deus \"não levas em conta\" os pecados dos homens, diz o texto, \"para que se arrependam\". Ou seja, o tempo que ele dá tem um objetivo: abrir a porta da volta. Paciência divina não é distração nem indiferença, é convite.",
+     "O centro está no v. 24: \"Pois amas todas as coisas que existem e não detestas nenhuma das coisas que fizeste; porque jamais terias formado algo se o odiasse.\" O argumento é simples: ninguém cria o que odeia. Se algo existe, é porque foi querido (v. 25). Isso dá dignidade a toda criatura, inclusive àquelas que consideramos difíceis de amar, e às partes de nós mesmos de que sentimos vergonha. Isso não apaga o mal nem diz que tudo o que fazemos é bom. Diz que a origem de cada ser é o querer de Deus, e que ele poupa porque tudo é dele (v. 26). A carta de João resume o mesmo coração: \"Deus é amor\" (1Jo 4:16)."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       1,
+       31,
+       31
+      ],
+      "texto": "Deus viu tudo o que havia feito, e era muito bom. Essa avaliação da criação combina com a convicção de Sabedoria: o que Deus fez, ele não detesta."
+     },
+     {
+      "ref": [
+       "PSA",
+       145,
+       9,
+       9
+      ],
+      "texto": "O salmo diz que o SENHOR é bom para com todos e que suas ternas misericórdias estão sobre todas as suas obras. É o eco direto do v. 24, em linguagem de louvor."
+     },
+     {
+      "ref": [
+       "ROM",
+       2,
+       4,
+       4
+      ],
+      "texto": "Paulo fala da bondade de Deus que leva ao arrependimento. Isso é o que Sabedoria diz no v. 23: Deus dá tempo para que as pessoas voltem."
+     },
+     {
+      "ref": [
+       "2PE",
+       3,
+       9,
+       9
+      ],
+      "texto": "Pedro afirma que o Senhor é paciente e quer que todos cheguem ao arrependimento. A demora de Deus, de novo, é misericórdia e não descuido."
+     },
+     {
+      "ref": [
+       "JHN",
+       3,
+       16,
+       16
+      ],
+      "texto": "\"Deus amou o mundo\" de tal maneira que deu o seu Filho unigênito. O amor por tudo o que existe, afirmado em Sabedoria, ganha aqui o seu gesto mais concreto."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O livro da Sabedoria foi escrito em grego. Muitos estudiosos o situam nos séculos finais antes de Cristo e pensam em Alexandria como lugar provável, mas data e local seguem em debate. Católicos e ortodoxos o incluem no Antigo Testamento; protestantes costumam colocá-lo entre os livros chamados apócrifos ou deuterocanônicos, quando o incluem."
+    },
+    "pergunta": "Que pessoa, ou que parte de você, é mais difícil de acreditar que Deus ama? O que muda se ela também foi querida por ele?",
+    "pergunta_grupo": "Como a ideia de que Deus não detesta nada do que fez pode mudar o modo como tratamos quem nos incomoda?",
+    "pratica": "Escolha uma pessoa de quem você tem dificuldade e uma parte de você que rejeita. Leia o v. 24 em voz alta, pensando em cada uma, e peça a Deus que lhe mostre como ele as vê.",
+    "oracao": "Senhor, tu podes tudo e mesmo assim és paciente. Obrigado por não detestares nada do que fizeste. Ensina-me a ver com os teus olhos as pessoas que me custam amar e as partes de mim que escondo. Dá-me coragem para voltar a ti. Amém.",
+    "frase": "Amas todas as coisas que existem e não detestas nenhuma das que fizeste. (Sb 11:24)",
+    "chave": [
+     "WIS",
+     11,
+     24
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, a citação entre aspas \"não levas em conta\" não reproduz o texto exato do v. 23 (\"e não levas em conta os pecados dos homens\"); a frase \"Deus 'não levas em conta'\" mistura pessoas gramaticais. Reescreva como: Deus \"não leva em conta\" ou cite o trecho completo \"não levas em conta os pecados dos homens\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, afirma-se que \"muitos estudiosos entendem\" que o capítulo trata de Deus com os inimigos do povo, o que é razoável e já vem ressalvado, mas a frase \"O que o trecho mostra é a pergunta sobre a paciência de Deus\" não aparece como pergunta nos vv. 21-26; prefira \"o trecho mostra a paciência de Deus\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Sb 11:25 afirma \"Se algo existe, é porque foi querido\"; é paráfrase fiel de uma pergunta retórica, mas está apresentada como afirmação direta. Indique que é a pergunta do v. 25.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de João 3:16, o versículo fala do amor de Deus pelo mundo, o que sustenta a ligação, mas evite dizer que é o \"gesto mais concreto\" do amor por \"tudo o que existe\"; diga que é o amor pelo mundo.",
+     "Na conexão de Gênesis 1:31, a ligação com \"não detesta\" é uma inferência; vale sinalizá-la como eco temático."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 1:31",
+      "sustenta": true,
+      "motivo": "Deus vê tudo o que fez como muito bom, o que combina com o argumento de que ele não detesta o que criou."
+     },
+     {
+      "ref": "PSA 145:9",
+      "sustenta": true,
+      "motivo": "O SENHOR é bom para com todos e suas misericórdias estão sobre todas as suas obras, eco claro do v. 24."
+     },
+     {
+      "ref": "ROM 2:4",
+      "sustenta": true,
+      "motivo": "A bondade, tolerância e paciência de Deus levam ao arrependimento, o que corresponde ao v. 23."
+     },
+     {
+      "ref": "2PE 3:9",
+      "sustenta": true,
+      "motivo": "Deus é paciente e deseja que todos cheguem ao arrependimento, o que coincide com o tema do v. 23."
+     },
+     {
+      "ref": "JHN 3:16",
+      "sustenta": true,
+      "motivo": "Deus amou o mundo de tal maneira que deu o Filho; a ligação com o amor de Deus pela criação é legítima."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, a citação entre aspas \"não levas em conta\" não reproduz o texto exato do v. 23 (\"e não levas em conta os pecados dos homens\"); a frase \"Deus 'não levas em conta'\" mistura pessoas gramaticais. Reescreva como: Deus \"não leva em conta\" ou cite o trecho completo \"não levas em conta os pecados dos homens\".",
+    "(leve) No contexto, afirma-se que \"muitos estudiosos entendem\" que o capítulo trata de Deus com os inimigos do povo, o que é razoável e já vem ressalvado, mas a frase \"O que o trecho mostra é a pergunta sobre a paciência de Deus\" não aparece como pergunta nos vv. 21-26; prefira \"o trecho mostra a paciência de Deus\".",
+    "(leve) A lição diz que Sb 11:25 afirma \"Se algo existe, é porque foi querido\"; é paráfrase fiel de uma pergunta retórica, mas está apresentada como afirmação direta. Indique que é a pergunta do v. 25."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

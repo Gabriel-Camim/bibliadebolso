@@ -1,0 +1,187 @@
+{
+ "slug": "jesus-em-marcos",
+ "title": "Quem é este, que até o vento obedece?",
+ "family": "necessidades",
+ "category": "jesus",
+ "icon": "book",
+ "colors": [
+  "#2f3f5a",
+  "#4d6286",
+  "#dfe8f6"
+ ],
+ "cover": "barco",
+ "minutes": 10,
+ "description": "Sete cenas do evangelho mais curto, com contexto e uma prática para cada dia.",
+ "need": "Você quer conhecer Jesus pelos relatos mais diretos, sem pressa e sem pressupostos.",
+ "introducao": "Marcos é o evangelho mais curto e o mais apressado: não tem nascimento nem genealogia, e a palavra imediatamente aparece o tempo todo. Jesus surge adulto no Jordão, chama pescadores, cura, acalma tempestades, alimenta multidões, ensina que grandeza é servir, sofre no Getsêmani e deixa um túmulo vazio. A tradição antiga liga o texto às lembranças de Pedro. Esta trilha percorre sete cenas, do batismo à ressurreição, sem pressupostos e sem pressa, com contexto e uma prática para cada dia, para quem quer conhecer Jesus pelos relatos mais diretos.",
+ "levar": [
+  "Conhecer Jesus pelas cenas mais diretas do evangelho de Marcos.",
+  "Perceber como Jesus responde ao medo, à necessidade e à ambição dos discípulos.",
+  "Deixar o final aberto de Marcos convidar você a continuar a história."
+ ],
+ "encerramento": "Você atravessou Marcos do Jordão ao túmulo vazio. O evangelho termina com mulheres assustadas, quase em suspenso, como quem passa a história adiante. Agora é a sua vez de contar o que viu.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Começo: batismo e chamado",
+   "passagem": [
+    "MRK",
+    1,
+    9,
+    20
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     3,
+     5
+    ]
+   ],
+   "foco": "Marcos começa sem nascimento: Jesus é batizado, passa pelo deserto e chama pescadores que deixam as redes. A lição observa o que Marcos conta e o que deixa de contar sobre eles, e convida a não adiar uma pequena coisa que você vem empurrando.",
+   "chave": [
+    "MRK",
+    1,
+    17
+   ]
+  },
+  {
+   "titulo": "Quatro amigos e um telhado",
+   "passagem": [
+    "MRK",
+    2,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     17,
+     20
+    ]
+   ],
+   "foco": "Numa casa lotada, quatro amigos abrem o telhado para descer um paralítico, e Jesus fala de perdão antes de curar. A lição pergunta o que Jesus vê na cena e por que começa pelo perdão, e lembra quem precisa de amigos que o carreguem.",
+   "chave": [
+    "MRK",
+    2,
+    5
+   ]
+  },
+  {
+   "titulo": "A tempestade",
+   "passagem": [
+    "MRK",
+    4,
+    35,
+    41
+   ],
+   "apoio": [
+    [
+     "PSA",
+     107,
+     28,
+     30
+    ]
+   ],
+   "foco": "Atravessando o lago da Galileia, os discípulos enfrentam uma tempestade enquanto Jesus dorme na popa. A lição observa que Jesus responde primeiro ao vento e depois a eles, e convida a levar a Deus a pergunta honesta da sua tempestade atual.",
+   "chave": [
+    "MRK",
+    4,
+    40
+   ]
+  },
+  {
+   "titulo": "Pães repartidos",
+   "passagem": [
+    "MRK",
+    6,
+    30,
+    44
+   ],
+   "apoio": [
+    [
+     "2KI",
+     4,
+     42,
+     44
+    ]
+   ],
+   "foco": "Uma multidão segue Jesus a um lugar deserto, e os discípulos sugerem mandá-la embora; Jesus diz que eles mesmos deem de comer. A lição olha para o pouco que tinham e o que acontece quando o entregam. O que você tem em mãos para oferecer?",
+   "chave": [
+    "MRK",
+    6,
+    37
+   ]
+  },
+  {
+   "titulo": "Quem é o maior",
+   "passagem": [
+    "MRK",
+    10,
+    35,
+    45
+   ],
+   "apoio": [
+    [
+     "PHP",
+     2,
+     5,
+     8
+    ]
+   ],
+   "foco": "Tiago e João pedem os lugares de honra, e Jesus responde com uma inversão: grandeza é servir, e ele mesmo veio para servir e dar a vida. A lição pergunta que serviço você pode fazer hoje sem ser visto nem agradecido.",
+   "chave": [
+    "MRK",
+    10,
+    45
+   ]
+  },
+  {
+   "titulo": "Getsêmani",
+   "passagem": [
+    "MRK",
+    14,
+    32,
+    42
+   ],
+   "apoio": [
+    [
+     "HEB",
+     5,
+     7,
+     8
+    ]
+   ],
+   "foco": "Na noite da prisão, Jesus ora aflito no Getsêmani enquanto os discípulos dormem, pede que o cálice passe e se entrega à vontade do Pai. A lição mostra como orar com medo sem esconder o medo. Como você terminaria a sua oração de hoje?",
+   "chave": [
+    "MRK",
+    14,
+    36
+   ]
+  },
+  {
+   "titulo": "O túmulo vazio",
+   "passagem": [
+    "MRK",
+    16,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     3,
+     8
+    ]
+   ],
+   "foco": "Mulheres vão ao túmulo e o encontram aberto; em muitos manuscritos antigos Marcos termina no versículo 8, com medo e espanto, e versões posteriores acrescentam um final mais longo. A lição pergunta por que um final assim convida o leitor a continuar a história.",
+   "chave": [
+    "MRK",
+    16,
+    6
+   ]
+  }
+ ]
+}

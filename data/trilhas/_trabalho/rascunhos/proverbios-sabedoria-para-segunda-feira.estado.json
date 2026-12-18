@@ -1,0 +1,1425 @@
+{
+ "licoes": {
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Vá ter com a formiga",
+    "passagem": [
+     "PRO",
+     6,
+     6,
+     11
+    ],
+    "apoio": [
+     [
+      "COL",
+      3,
+      23,
+      24
+     ]
+    ],
+    "abertura": "Poucos textos da Bíblia falam com tanto humor. O sábio manda você olhar para um inseto e aprender com ele. Leia com leveza, mas repare no que a formiga faz sem que ninguém mande.",
+    "contexto": "Provérbios reúne conselhos de sabedoria para a vida diária, muitos deles em forma de pai falando ao filho. Aqui o professor usa uma cena do cotidiano: a formiga. O texto fala de “chefe, feitor, nem governador” (v. 7), ou seja, ninguém vigiando o trabalho dela. Mesmo assim, ela “providencia o seu pão no verão” (v. 8). O alvo do aviso é o “preguiçoso”, alguém que adia o que está ao seu alcance. O texto não trata de quem está doente, exausto ou sem emprego. Fala de quem poderia agir e vai empurrando.",
+    "ensinamento": [
+     "O primeiro convite é para observar: “Considere os caminhos dela, e seja sábio” (v. 6). A sabedoria aqui começa com atenção, não com grandes ideias. A formiga não faz discurso nem planilha. Ela age na estação certa, sem ser empurrada. A dignidade do trabalho aparece nessa iniciativa discreta, que cuida hoje do que vai fazer falta amanhã.",
+     "Depois vem a pergunta do v. 9: “Até quando você vai dormir, preguiçoso?” O problema não é dormir, mas o ‘só mais um pouco’. Note a escada do v. 10: “Um pouco de sono, um pouco de cochilo, um pouco de cruzar as mãos para dormir”. Cada pausa parece inocente. O adiamento se acumula em silêncio, e o v. 11 diz que a pobreza chega “como um assaltante”. Sem aviso e sem hora marcada. Vale lembrar que o provérbio descreve um hábito, não condena quem precisa de descanso, quem está doente ou quem procura trabalho e não encontra. Como observação à parte: a própria Bíblia valoriza o descanso, como se vê na criação (Gn 2:2).",
+     "O conselho de Paulo ecoa e combina com esse provérbio: “trabalhem de todo o coração, como para o Senhor e não para os homens” (Cl 3:23). O contexto ali é outro, o de servos e senhores, mas a ideia se aproxima. A formiga trabalha sem feitor; o cristão trabalha sabendo que Deus enxerga. Isso tira o peso do medo de chefe e o peso da vaidade. Uma tarefa pequena, feita com o coração inteiro, já é uma forma de servir. E o descanso também entra nessa confiança: quem trabalha para o Senhor não precisa provar nada a ninguém."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "COL",
+       3,
+       23,
+       23
+      ],
+      "texto": "“Trabalhem de todo o coração, como para o Senhor.” Paulo dá ao trabalho comum um sentido maior: a formiga age sem chefe, e o cristão age diante de Deus."
+     },
+     {
+      "ref": [
+       "PRO",
+       24,
+       33,
+       34
+      ],
+      "texto": "Quase repete o nosso texto: “um pouco de sono, um pouco de cochilo”, e a pobreza chega como assaltante. O sábio insiste na mesma lição sobre o adiamento."
+     },
+     {
+      "ref": [
+       "PRO",
+       30,
+       25,
+       25
+      ],
+      "texto": "Outro provérbio elogia as formigas: um povo que não é forte, mas mesmo assim providencia a comida no verão. Reforça que a sabedoria está na preparação, não no tamanho."
+     },
+     {
+      "ref": [
+       "ECC",
+       9,
+       10,
+       10
+      ],
+      "texto": "“Tudo o que a sua mão encontrar para fazer, faça-o com todas as suas forças.” Eclesiastes também chama à ação no tempo presente."
+     },
+     {
+      "ref": [
+       "GEN",
+       2,
+       2,
+       2
+      ],
+      "texto": "Deus descansou no sétimo dia. O descanso faz parte do desenho da criação e equilibra a mensagem sobre o trabalho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A formiga que junta alimento na colheita foi tema de observação desde a Antiguidade. Estudiosos discutem até que ponto o autor descreve o comportamento real de espécies que ele conhecia ou usa a imagem de forma popular, como ensino simples."
+    },
+    "pergunta": "Que pequena tarefa você vem adiando e poderia começar hoje, ainda que por dez minutos?",
+    "pergunta_grupo": "Como distinguir preguiça de cansaço, doença ou falta de oportunidade, sem julgar quem está ao nosso lado?",
+    "pratica": "Escolha uma tarefa pequena que você adia há dias. Faça-a hoje, com atenção, e diga em silêncio: ‘é para o Senhor’.",
+    "oracao": "Senhor, ensina-me a olhar com atenção, como a formiga. Livra-me do ‘só mais um pouco’ que me prende. Dá-me coragem para a tarefa pequena de hoje e paz para descansar quando for preciso. Amém.",
+    "frase": "Vá ter com a formiga, considere os caminhos dela, e seja sábio. (Pv 6:6)",
+    "chave": [
+     "PRO",
+     6,
+     6
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A citação de Pv 6:11 'como um assaltante' está correta, mas na abertura a lição diz 'Poucos textos da Bíblia falam com tanto humor', afirmação subjetiva apresentada como fato; convém suavizar (ex.: 'Este texto tem um tom bem-humorado').",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento 3, 'Isso tira o peso do medo de chefe e o peso da vaidade' e 'não precisa provar nada a ninguém' vão além do que Cl 3:23 diz; é aplicação, não o texto, e poderia vir marcada como tal.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que 'ninguém vigia o trabalho dela' e a lição fala de 'estação certa', mas a citação 'providencia o seu pão no verão' está fiel; já a expressão 'ela age na estação certa' é paráfrase aceitável. Nenhuma correção obrigatória.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Cl 3:23, mencionar que o texto fala de servos (contexto de Cl 3:22) para evitar transposição direta.",
+     "Na conexão de Ec 9:10, notar que o versículo continua falando do Seol, dando urgência ao tempo presente, o que reforça o tom de ação.",
+     "Na curiosidade, deixar claro que a discussão é entre estudiosos e que o texto bíblico apenas afirma o comportamento da formiga."
+    ],
+    "conexoes": [
+     {
+      "ref": "COL 3:23",
+      "sustenta": true,
+      "motivo": "O versículo diz 'trabalhem de todo o coração, como para o Senhor', o que apoia a ideia de trabalho feito diante de Deus."
+     },
+     {
+      "ref": "PRO 24:33-34",
+      "sustenta": true,
+      "motivo": "Repete quase literalmente 'um pouco de sono, um pouco de cochilo' e a pobreza chegando como assaltante."
+     },
+     {
+      "ref": "PRO 30:25",
+      "sustenta": true,
+      "motivo": "Diz que as formigas não são um povo forte, mas providenciam a comida no verão."
+     },
+     {
+      "ref": "ECC 9:10",
+      "sustenta": true,
+      "motivo": "Chama a fazer com todas as forças o que a mão encontrar, ou seja, agir no tempo presente."
+     },
+     {
+      "ref": "GEN 2:2",
+      "sustenta": true,
+      "motivo": "Deus descansou no sétimo dia de toda a sua obra, mostrando que o descanso faz parte da criação."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A citação de Pv 6:11 'como um assaltante' está correta, mas na abertura a lição diz 'Poucos textos da Bíblia falam com tanto humor', afirmação subjetiva apresentada como fato; convém suavizar (ex.: 'Este texto tem um tom bem-humorado').",
+    "(leve) No ensinamento 3, 'Isso tira o peso do medo de chefe e o peso da vaidade' e 'não precisa provar nada a ninguém' vão além do que Cl 3:23 diz; é aplicação, não o texto, e poderia vir marcada como tal.",
+    "(leve) O contexto diz que 'ninguém vigia o trabalho dela' e a lição fala de 'estação certa', mas a citação 'providencia o seu pão no verão' está fiel; já a expressão 'ela age na estação certa' é paráfrase aceitável. Nenhuma correção obrigatória."
+   ]
+  },
+  "4": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Dois banquetes, dois convites",
+    "passagem": [
+     "PRO",
+     9,
+     1,
+     18
+    ],
+    "chave": [
+     "PRO",
+     9,
+     10
+    ],
+    "apoio": [],
+    "abertura": "Todo dia alguém nos chama. Um convite chega pela tela, pela rua, pela própria vontade. Provérbios 9 transforma essa experiência em duas cenas: duas mesas postas, duas vozes chamando. Repare que as vozes se parecem. O que muda é o que está servido.",
+    "contexto": "Provérbios 9 fecha a primeira grande parte do livro, os discursos de um pai a um filho (capítulos 1 a 9). Nesses capítulos, a Sabedoria e a mulher insensata aparecem como personagens que disputam a atenção do jovem. Aqui elas surgem lado a lado, como anfitriãs. A Sabedoria edifica a casa, prepara carne e vinho, manda as servas e chama \"dos lugares mais altos da cidade\" (v. 3). Em muitas leituras, as sete colunas indicam uma casa completa e firme. A mulher insensata também se senta num \"assento nos lugares altos da cidade\" (v. 14). Ela chama os que passam, os que seguem direto os seus caminhos. Os dois convites usam a mesma fórmula de chamada (v. 4 e v. 16), mas o que vem depois é bem diferente. Quem ouve de longe pode confundir uma voz com a outra.",
+    "ensinamento": [
+     "A Sabedoria trabalha antes de chamar. Ela edificou, preparou, misturou, enviou. O convite dela é para os \"simples\" e para quem é \"falto de entendimento\" (v. 4). Ou seja, ninguém precisa chegar pronto. O pedido é concreto: \"Abandone os seus caminhos simples, e viva\" (v. 6). Aqui a vida parece ser algo que se recebe à mesa, e não um prêmio no fim de uma prova.",
+     "No meio da cena vem uma pausa que parece fora de lugar: fala-se de zombadores e de sábios (v. 7-9). A ideia é que a resposta ao convite revela quem somos. Quem não aceita correção só ganha ressentimento. Quem a aceita cresce. Depois vem o centro: \"O temor do SENHOR é o princípio da sabedoria\" (v. 10). Esse temor é reverência, é reconhecer que não somos a fonte da própria sabedoria. E o v. 12 lembra que a escolha é pessoal: ela volta para quem a faz.",
+     "A mulher insensata é o espelho invertido. Ela é barulhenta e não sabe nada (v. 13), mas chama com a mesma fórmula de chamada da Sabedoria (v. 16). O que ela oferece tem o sabor da proibição: \"A água roubada é doce\" (v. 17). O texto não nega o prazer imediato. Ele mostra o fim da conversa: os convidados dela \"estão nas profundezas do Seol\" (v. 18). Sem culpa e sem pânico, a pergunta fica: qual mesa tenho aceitado com mais frequência, e o que ela tem me servido?"
+    ],
+    "palavra_chave": {
+     "termo": "Simples (hebraico peti)",
+     "texto": "A palavra traduzida por \"simples\" (v. 4 e v. 16) designa em Provérbios quem ainda não tem rumo firme: inexperiente, aberto a influências. Não é um insulto, e sim uma situação. Por isso os dois convites se dirigem a ele: o simples ainda pode ir para qualquer lado."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       1,
+       7,
+       7
+      ],
+      "texto": "O livro começa com uma ideia parecida com a do v. 10: o temor do SENHOR é o princípio do conhecimento. No capítulo 9, a ideia reaparece, agora ligada à sabedoria."
+     },
+     {
+      "ref": [
+       "PRO",
+       8,
+       1,
+       3
+      ],
+      "texto": "Aqui a Sabedoria também clama em lugares públicos, nas entradas da cidade. O capítulo 9 mostra a casa e a mesa que ela oferece."
+     },
+     {
+      "ref": [
+       "ISA",
+       55,
+       1,
+       3
+      ],
+      "texto": "\"Venham às águas\", diz o convite de Isaías, para comer e beber sem dinheiro. Como em Provérbios, Deus chama para uma mesa onde se encontra vida: \"Ouçam, e a sua alma viverá\"."
+     },
+     {
+      "ref": [
+       "PSA",
+       111,
+       10,
+       10
+      ],
+      "texto": "O salmo repete que o temor do SENHOR é o princípio da sabedoria. A ideia não é só de Provérbios: ela também aparece na oração de Israel."
+     },
+     {
+      "ref": [
+       "MAT",
+       11,
+       28,
+       28
+      ],
+      "texto": "Jesus diz: \"Venham a mim, todos vocês que estão cansados e sobrecarregados, e eu lhes darei descanso.\" Muitos cristãos ouvem nesse convite um eco da Sabedoria que chama à sua mesa."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Os estudiosos discutem o que são as ‘sete colunas’ da casa da Sabedoria. Alguns veem só a ideia de uma casa completa e firme, já que sete é número de plenitude. Outros procuram referência a uma construção real ou a um conjunto de ensinos. O texto não explica, então o sentido exato continua em aberto."
+    },
+    "pergunta": "Que mesa você tem aceitado com mais frequência, e o que ela tem servido à sua vida?",
+    "pergunta_grupo": "Em que situações os dois convites se parecem tanto que é difícil distinguir a voz da Sabedoria da voz da insensata?",
+    "pratica": "Hoje, antes de aceitar um convite pequeno (uma conversa, um clique, um compromisso), pare um instante e pergunte: o que esta mesa vai me servir?",
+    "oracao": "Senhor, tu preparas a mesa e chamas quem ainda não sabe o caminho. Ensina-me a reconhecer a tua voz entre tantas outras. Dá-me um coração aberto à correção e reverente diante de ti. Que eu escolha a vida. Amém.",
+    "frase": "O temor do SENHOR é o princípio da sabedoria. (Pr 9:10)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento 3, a lição diz que a mulher insensata chama com \"a mesma fórmula de chamada da Sabedoria (v. 16)\", e o contexto diz que as vozes se parecem. O texto confirma a fórmula idêntica (v. 4 e 16), então isso está correto; porém, a afirmação de que o v. 6 é \"Abandone os seus caminhos simples, e viva\" como pedido da Sabedoria está certa. O ponto fraco é a frase \"O texto não nega o prazer imediato\": é uma interpretação razoável, mas apresentada como fato sobre o texto. Convém suavizar para \"o texto parece reconhecer\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A palavra-chave afirma que \"os dois convites se dirigem a ele\" (o simples) e define peti como \"inexperiente, aberto a influências\" e \"não é um insulto\": é afirmação lexical dada com certeza; convém ressalvar, por exemplo \"em geral\" ou \"costuma indicar\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento 2, \"Quem não aceita correção só ganha ressentimento. Quem a aceita cresce\" simplifica os v. 7-9 (que falam de insulto, abuso e ódio do zombador), mas sem distorcer o sentido.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Isaías 55, deixar claro que o convite de Isaías é um paralelo temático, não uma citação de Provérbios.",
+     "Na abertura, \"as vozes se parecem\" poderia remeter explicitamente aos v. 4 e 16 para ligar ao texto.",
+     "No ensinamento 2, mencionar o v. 11, em que a Sabedoria promete multiplicar os dias, ajudaria a ligar a pausa dos v. 7-12 ao convite."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 1:7",
+      "sustenta": true,
+      "motivo": "O texto diz que o temor do SENHOR é o princípio do conhecimento, ideia paralela ao v. 10 de Pr 9."
+     },
+     {
+      "ref": "PRO 8:1-3",
+      "sustenta": true,
+      "motivo": "A sabedoria clama junto às portas, à entrada da cidade e nas elevações, o que apoia a ligação com lugares públicos."
+     },
+     {
+      "ref": "ISA 55:1-3",
+      "sustenta": true,
+      "motivo": "O convite para vir às águas, comer e beber sem dinheiro, e \"Ouçam, e a sua alma viverá\", aparecem no texto e se ligam ao convite à mesa."
+     },
+     {
+      "ref": "PSA 111:10",
+      "sustenta": true,
+      "motivo": "O salmo traz literalmente \"O temor do SENHOR é o princípio da sabedoria\"."
+     },
+     {
+      "ref": "MAT 11:28",
+      "sustenta": true,
+      "motivo": "A citação confere com o texto, e a lição a apresenta com ressalva (\"muitos cristãos ouvem\"), sem afirmar identificação como fato."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento 3, a lição diz que a mulher insensata chama com \"a mesma fórmula de chamada da Sabedoria (v. 16)\", e o contexto diz que as vozes se parecem. O texto confirma a fórmula idêntica (v. 4 e 16), então isso está correto; porém, a afirmação de que o v. 6 é \"Abandone os seus caminhos simples, e viva\" como pedido da Sabedoria está certa. O ponto fraco é a frase \"O texto não nega o prazer imediato\": é uma interpretação razoável, mas apresentada como fato sobre o texto. Convém suavizar para \"o texto parece reconhecer\".",
+    "(leve) A palavra-chave afirma que \"os dois convites se dirigem a ele\" (o simples) e define peti como \"inexperiente, aberto a influências\" e \"não é um insulto\": é afirmação lexical dada com certeza; convém ressalvar, por exemplo \"em geral\" ou \"costuma indicar\".",
+    "(leve) No ensinamento 2, \"Quem não aceita correção só ganha ressentimento. Quem a aceita cresce\" simplifica os v. 7-9 (que falam de insulto, abuso e ódio do zombador), mas sem distorcer o sentido."
+   ]
+  },
+  "8": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Nem pobreza nem riqueza",
+    "passagem": [
+     "PRO",
+     30,
+     1,
+     9
+    ],
+    "apoio": [
+     [
+      "1TI",
+      6,
+      6,
+      8
+     ]
+    ],
+    "abertura": "Quase ninguém reza para ter só o suficiente. Agur reza. Ele começa admitindo que sabe pouco e termina com um pedido simples sobre pão e verdade. Vale ler devagar, como quem escuta um amigo sábio e honesto.",
+    "contexto": "Provérbios 30 abre com ‘as palavras de Agur, filho de Jaque’. Não sabemos quem ele foi; o texto não diz mais do que isso. A frase seguinte, ‘o oráculo’, indica que o que vem é apresentado como mensagem séria. Agur começa se declarando ignorante (v. 2-3), o que muitos leitores entendem como humildade diante de Deus, e não como falsa modéstia. Em seguida lança perguntas sobre quem governa céus, vento, águas e terra (v. 4). Elas apontam para o Criador, maior que qualquer sabedoria humana. Depois vem a confiança: a palavra de Deus é pura e ele é escudo para quem se refugia nele (v. 5). Só então surge a oração dos versículos 7 a 9, com dois pedidos: verdade e medida.",
+    "ensinamento": [
+     "Agur parte do limite: ‘Certamente eu sou o mais ignorante dos homens’ (v. 2). Depois pergunta: ‘Quem reuniu o vento em seus punhos?’ (v. 4). Ninguém consegue. A pergunta nos coloca no tamanho certo. Quem entende que não controla o vento tem menos pressa em controlar tudo o mais. Daí nasce a confiança do v. 5: ‘Ele é um escudo para os que nele se refugiam’. Sabedoria, aqui, começa em saber de quem se depende.",
+     "A oração pede duas coisas: ‘Afasta para longe de mim a falsidade e a mentira’ e ‘Não me dês nem a pobreza nem as riquezas’ (v. 8). O primeiro pedido trata do coração, o segundo do bolso. Agur liga os dois. Ele não despreza o dinheiro nem o romantiza. Pede ‘a porção de pão que me é necessária’. Não é um plano de prosperidade, é um pedido de medida. E ele conhece os próprios riscos, tanto o excesso quanto a falta.",
+     "Os dois riscos aparecem no v. 9. Com fartura, ele teme dizer: ‘Quem é o SENHOR?’. Com miséria, teme roubar e ‘profanar o nome do meu Deus’. A abundância pode nos fazer esquecer de Deus, e a necessidade extrema pode empurrar para escolhas que nunca faríamos. Isso não condena quem é pobre nem quem tem bastante. Convida cada um a perguntar como o dinheiro, pouco ou muito, tem mexido com a sua confiança. Paulo diz algo parecido: ‘a piedade com contentamento é grande lucro’ e, ‘tendo alimento e vestuário, estaremos contentes’ (1Tm 6:6, 8). Contentamento não é conformismo, é saber o que basta."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       6,
+       11,
+       11
+      ],
+      "texto": "No Pai-Nosso pedimos: ‘O pão nosso de cada dia dá-nos hoje’. É a mesma atitude de Agur: pedir o necessário para hoje e confiar em Deus quanto ao resto."
+     },
+     {
+      "ref": [
+       "1TI",
+       6,
+       9,
+       10
+      ],
+      "texto": "Paulo continua o assunto avisando sobre o amor ao dinheiro. Como Agur, ele mostra que o perigo está no desejo de ter sempre mais, e não no dinheiro em si."
+     },
+     {
+      "ref": [
+       "DEU",
+       8,
+       11,
+       14
+      ],
+      "texto": "Moisés alerta o povo de que, ao comer e se fartar, o coração pode se orgulhar e esquecer o SENHOR. É o temor de Agur no v. 9."
+     },
+     {
+      "ref": [
+       "EXO",
+       16,
+       4,
+       4
+      ],
+      "texto": "Deus dá o maná dia após dia, para que o povo aprenda a depender dele. É uma imagem antiga do ‘pão necessário’."
+     },
+     {
+      "ref": [
+       "HEB",
+       13,
+       5,
+       5
+      ],
+      "texto": "O texto recomenda viver sem amor ao dinheiro e contente com o que se tem, porque Deus promete não abandonar. O contentamento nasce da presença dele."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Estudiosos discutem o sentido de ‘Itiel’ e ‘Ucal’ no v. 1, e até se são nomes de pessoas ou termos de outro tipo. A identidade de Agur também é incerta. Por isso, o mais seguro é ler o texto pelo que ele diz, sem depender de quem ele foi."
+    },
+    "pergunta": "O que seria para mim ‘o suficiente’, e como o dinheiro, pouco ou muito, tem afetado a minha relação com Deus?",
+    "pergunta_grupo": "Em que situações a fartura nos afasta de Deus, e em que situações a falta pode nos levar a decisões erradas? Como podemos ajudar uns aos outros?",
+    "pratica": "Hoje, antes de comprar algo ou de se preocupar com uma conta, pare por um minuto. Diga: ‘Senhor, o que basta hoje?’ Anote a resposta.",
+    "oracao": "Senhor, afasta de mim a mentira e a vaidade. Não me dês pobreza que me faça desconfiar de ti, nem riqueza que me faça esquecer de ti. Dá-me o pão necessário e um coração contente. Amém.",
+    "frase": "Afasta de mim a falsidade e a mentira; alimenta-me com o pão que me é necessário. (Pv 30:8)",
+    "chave": [
+     "PRO",
+     30,
+     8
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A conexão com Êxodo 16:4 diz que o maná ensina a depender de Deus. O versículo diz que o povo colherá a porção de cada dia, 'para que eu os prove, se andarão na minha lei ou não'. O propósito afirmado ali é provar a obediência, não ensinar dependência. Reformule para dizer que o versículo mostra a porção diária e o teste de obediência.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase 'Ninguém consegue' (reunir o vento) e a leitura de que a pergunta do v. 4 aponta para o Criador são interpretações apresentadas como fatos. Convém suavizar, por exemplo 'a pergunta sugere'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O fecho do v. 4 pergunta pelo nome de Deus e de seu filho. A lição cita as perguntas, mas omite esse trecho, e a omissão pode dar a impressão de que tudo está no tom de simples admiração.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A oração diz 'a mentira e a vaidade'. O texto bíblico diz 'falsidade e mentira'. Isso é uma paráfrase, mas ela está dentro da oração, onde não se espera citação literal. Poderia usar 'falsidade e mentira' para ficar fiel.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de 1Tm 6:9-10, observar que o texto diz 'uma raiz de todos os tipos de males', como a lição já sugere ao falar do amor ao dinheiro.",
+     "Na abertura, 'pão e verdade' resume bem o pedido; poderia citar o v. 8 logo no início.",
+     "Em 1Tm 6:8, a citação está fiel; manter a referência '6:6, 8' como está."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 6:11",
+      "sustenta": true,
+      "motivo": "O pedido do pão de cada dia corresponde ao pedido de Agur pelo pão necessário."
+     },
+     {
+      "ref": "1TI 6:9-10",
+      "sustenta": true,
+      "motivo": "Paulo avisa sobre o desejo de enriquecer e o amor ao dinheiro, em continuidade com 6:6-8, e isso combina com o tema de Agur."
+     },
+     {
+      "ref": "DEU 8:11-14",
+      "sustenta": true,
+      "motivo": "O texto alerta que, depois de comer, ficar satisfeito e multiplicar bens, o coração se exalta e esquece o SENHOR, como em Pv 30:9."
+     },
+     {
+      "ref": "EXO 16:4",
+      "sustenta": true,
+      "motivo": "O maná é a porção de cada dia, o que combina com o pão necessário. O propósito declarado é provar a obediência, e a lição o atribui à dependência, o que é aproximado, mas aceitável."
+     },
+     {
+      "ref": "HEB 13:5",
+      "sustenta": true,
+      "motivo": "O texto pede liberdade do amor ao dinheiro e contentamento com o que se tem, com base na promessa de Deus de não abandonar."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A conexão com Êxodo 16:4 diz que o maná ensina a depender de Deus. O versículo diz que o povo colherá a porção de cada dia, 'para que eu os prove, se andarão na minha lei ou não'. O propósito afirmado ali é provar a obediência, não ensinar dependência. Reformule para dizer que o versículo mostra a porção diária e o teste de obediência.",
+    "(leve) A frase 'Ninguém consegue' (reunir o vento) e a leitura de que a pergunta do v. 4 aponta para o Criador são interpretações apresentadas como fatos. Convém suavizar, por exemplo 'a pergunta sugere'.",
+    "(leve) O fecho do v. 4 pergunta pelo nome de Deus e de seu filho. A lição cita as perguntas, mas omite esse trecho, e a omissão pode dar a impressão de que tudo está no tom de simples admiração.",
+    "(leve) A oração diz 'a mentira e a vaidade'. O texto bíblico diz 'falsidade e mentira'. Isso é uma paráfrase, mas ela está dentro da oração, onde não se espera citação literal. Poderia usar 'falsidade e mentira' para ficar fiel."
+   ]
+  },
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Guarde o coração",
+    "passagem": [
+     "PRO",
+     4,
+     20,
+     27
+    ],
+    "chave": [
+     "PRO",
+     4,
+     23
+    ],
+    "apoio": [
+     [
+      "MRK",
+      7,
+      20,
+      23
+     ]
+    ],
+    "abertura": "Um pai fala com o filho e percorre o corpo inteiro: ouvidos, coração, boca, olhos, pés. Parece uma lista de cuidados. Mas no meio dela há uma ordem que sustenta todas as outras. Leia devagar e repare onde ela aparece.",
+    "contexto": "Provérbios 4 é uma fala de pai para filho, no estilo dos primeiros capítulos do livro. O pai chama o filho a ouvir e a lembrar do que aprendeu. Na Bíblia, ‘coração’ não é só o lugar das emoções. É o centro da pessoa: onde se pensa, se escolhe e se decide. Por isso guardar o coração é cuidar da direção da vida inteira. O texto também usa imagens de caminho, com pés firmes e olhar à frente. Era a linguagem comum da sabedoria em Israel: viver bem é andar bem.",
+    "ensinamento": [
+     "O pai começa pelos ouvidos: \"Meu filho, preste atenção às minhas palavras\" (v. 20). Depois pede que elas não se afastem dos olhos e fiquem \"no íntimo do seu coração\" (v. 21). A sabedoria entra por ouvidos e olhos e precisa descer até o centro. O texto diz que essas palavras são \"vida para os que os encontram, e saúde para todo o seu corpo\" (v. 22). Não é uma promessa mágica, é uma observação: o que guardamos por dentro afeta o modo como vivemos por fora.",
+     "Então vem o centro: \"Guarde o seu coração com toda a diligência, pois dele procedem as fontes da vida\" (v. 23). Guardar é vigiar como quem cuida de uma nascente. Se a água sai turva, o problema costuma estar na origem. Os versículos seguintes mostram o que sai e para onde vai: a boca sem falsidade (v. 24), os olhos voltados para a frente (v. 25), os pés em caminho firme (v. 26-27). O texto sugere que boca, olhos e pés seguem o coração.",
+     "Jesus diz algo parecido em Marcos 7. Ele afirma que o que contamina vem de dentro: \"do interior, do coração dos homens, procedem os maus pensamentos\" (Mc 7:21). Provérbios e Jesus se encontram: o coração é a fonte. Isso não é motivo para culpa, mas para atenção. Podemos perguntar o que tem entrado pelos olhos e ouvidos, e o que tem saído pela boca. Guardar o coração é um cuidado diário, feito de pequenas escolhas, e não uma tarefa de perfeição."
+    ],
+    "palavra_chave": {
+     "termo": "Coração (hebraico lev)",
+     "texto": "Em hebraico, ‘coração’ costuma ser lev ou levav. Na Bíblia ele indica o centro da pessoa: pensamento, vontade e decisão, além das emoções. Por isso guardar o coração (v. 23) é cuidar do que orienta as escolhas, e não apenas dos sentimentos."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "MRK",
+       7,
+       20,
+       23
+      ],
+      "texto": "Jesus diz que os maus pensamentos e o engano vêm do coração (v. 21-22), e que todas essas coisas más \"vêm de dentro\" (v. 23). Ele confirma a ideia de Provérbios: o coração é a fonte do que fazemos e dizemos."
+     },
+     {
+      "ref": [
+       "PSA",
+       119,
+       11,
+       11
+      ],
+      "texto": "O salmista diz que escondeu a palavra de Deus no coração para não pecar contra ele. É o mesmo movimento de Provérbios 4:21: a palavra descendo ao íntimo."
+     },
+     {
+      "ref": [
+       "PSA",
+       51,
+       10,
+       10
+      ],
+      "texto": "\"Cria em mim um coração puro, ó Deus.\" O coração também é algo que pedimos a Deus que cuide e renove, não só algo que guardamos sozinhos."
+     },
+     {
+      "ref": [
+       "LUK",
+       6,
+       45,
+       45
+      ],
+      "texto": "Jesus ensina que \"da abundância do coração fala a sua boca\". Isso liga os versículos 23 e 24: guardar o coração e vigiar a boca andam juntos."
+     },
+     {
+      "ref": [
+       "HEB",
+       12,
+       2,
+       2
+      ],
+      "texto": "\"Olhando para Jesus\" ecoa o pedido de olhar \"direto para a frente\" (Pv 4:25). Olhar para a frente é também escolher para quem se olha."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Provérbios 4 usa o corpo todo como mapa: ouvidos, coração, boca, olhos e pés. Muitos estudiosos notam que o livro costuma tratar a sabedoria como um caminho a percorrer, e as imagens de pés, caminhos e direção aparecem várias vezes."
+    },
+    "pergunta": "O que tem entrado no meu coração pelos olhos e ouvidos, e o que tem saído pela boca?",
+    "pergunta_grupo": "Qual hábito simples ajuda você a cuidar do que entra e do que sai, sem cair no medo ou na culpa?",
+    "pratica": "Hoje, escolha uma coisa que você costuma ver ou ouvir e que enfraquece seu coração. Reduza esse contato por um dia. Depois, leia o v. 23 em voz alta.",
+    "oracao": "Deus, tu conheces o meu coração melhor do que eu. Ensina-me a cuidar do que entra e do que sai. Quando eu me desviar, firma os meus pés e traz-me de volta ao teu caminho. Amém.",
+    "frase": "Guarde o seu coração com toda a diligência, pois dele procedem as fontes da vida. (Pv 4:23)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [
+    "lição 3: citação atribuída a Provérbios 4:23 não está nesse texto: \"vêm de dentro\""
+   ],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, \"vida para os que os encontram\" (v. 22) está entre aspas duplas, mas o texto real diz \"são vida para os que os encontram\"; a citação está truncada, e o trecho funciona, então é só um ajuste de pontuação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Marcos 7, \"vêm de dentro\" aparece entre aspas, mas o texto real diz \"vêm de dentro e contaminam o homem\"; o trecho é fiel, mas o contexto da contaminação (v. 20, 23) não é mencionado.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade tem tag \"consenso\", mas o texto é uma observação geral (\"muitos estudiosos notam\") sem fonte; a tag é mais forte que o conteúdo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Salmos 51:10, a citação \"Cria em mim um coração puro, ó Deus.\" é fiel, mas o ponto de que Deus cuida e renova o coração é uma inferência razoável, não literal.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Trocar a tag da curiosidade para algo como \"observação\" ou citar um exemplo concreto, como Pv 2 e 3, para sustentar a ideia do caminho.",
+     "Na conexão de Marcos 7, mencionar que Jesus fala de contaminação (v. 20, 23), para ligar melhor com a ideia de fonte.",
+     "Em Hebreus 12:2, deixar claro que é um eco temático, pois os textos não tratam do mesmo assunto de forma direta."
+    ],
+    "conexoes": [
+     {
+      "ref": "MRK 7:20-23",
+      "sustenta": true,
+      "motivo": "O texto diz que do coração procedem maus pensamentos e engano, e que essas coisas vêm de dentro; a ligação com a fonte é válida."
+     },
+     {
+      "ref": "PSA 119:11",
+      "sustenta": true,
+      "motivo": "O salmista esconde a palavra no coração para não pecar, o que corresponde a guardar as palavras no íntimo (Pv 4:21)."
+     },
+     {
+      "ref": "PSA 51:10",
+      "sustenta": true,
+      "motivo": "O pedido de um coração puro e renovado mostra o coração como algo que Deus também cuida."
+     },
+     {
+      "ref": "LUK 6:45",
+      "sustenta": true,
+      "motivo": "\"Da abundância do coração fala a sua boca\" liga diretamente o coração à boca, como em Pv 4:23-24."
+     },
+     {
+      "ref": "HEB 12:2",
+      "sustenta": true,
+      "motivo": "\"Olhando para Jesus\" é um eco legítimo do olhar fixo à frente de Pv 4:25, apresentado como eco e não como identidade."
+     }
+    ]
+   },
+   "problemas": [
+    "lição 3: citação atribuída a Provérbios 4:23 não está nesse texto: \"vêm de dentro\"",
+    "(leve) No ensinamento, \"vida para os que os encontram\" (v. 22) está entre aspas duplas, mas o texto real diz \"são vida para os que os encontram\"; a citação está truncada, e o trecho funciona, então é só um ajuste de pontuação.",
+    "(leve) Na conexão de Marcos 7, \"vêm de dentro\" aparece entre aspas, mas o texto real diz \"vêm de dentro e contaminam o homem\"; o trecho é fiel, mas o contexto da contaminação (v. 20, 23) não é mencionado.",
+    "(leve) A curiosidade tem tag \"consenso\", mas o texto é uma observação geral (\"muitos estudiosos notam\") sem fonte; a tag é mais forte que o conteúdo.",
+    "(leve) Na conexão de Salmos 51:10, a citação \"Cria em mim um coração puro, ó Deus.\" é fiel, mas o ponto de que Deus cuida e renova o coração é uma inferência razoável, não literal."
+   ],
+   "revisao_manual": "2026-12-18 (só sugestões de estilo)"
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "A boca do justo é fonte de vida",
+    "passagem": [
+     "PRO",
+     10,
+     11,
+     21
+    ],
+    "apoio": [
+     [
+      "1PE",
+      4,
+      8,
+      8
+     ]
+    ],
+    "abertura": "Uma frase dita em dois segundos pode levar anos para ser esquecida. No trabalho, em casa ou numa mensagem enviada sem pensar, as palavras constroem ou ferem. Estes provérbios curtos pedem que a gente olhe para a própria boca.",
+    "contexto": "Provérbios 10 abre a primeira grande coleção de ditados atribuídos a Salomão. Quase todos os versos são feitos de dois lados que se opõem: o justo e o ímpio, o sábio e o tolo. Não são promessas automáticas, são retratos de como a vida costuma se desenrolar para quem anda de um jeito ou de outro. Neste trecho, a boca é o fio condutor. O texto fala de fonte de vida, de ódio disfarçado, de calúnia, de excesso de palavras e de lábios que alimentam. Em Provérbios, o justo é quem vive em fidelidade a Deus e em cuidado com o próximo.",
+    "ensinamento": [
+     "O trecho começa com uma imagem forte: \"A boca do justo é fonte de vida\" (v. 11). Uma fonte dá água a quem passa, sem cobrar nada. Palavras assim consolam, orientam, corrigem com respeito. Do outro lado, a violência \"cobre a boca dos ímpios\". Isso pode sugerir que a agressividade fica por trás do que dizem. O v. 21 completa a ideia: \"Os lábios do justo alimentam a muitos\". Falar bem, aqui, é uma forma de servir.",
+     "Vários versos mostram como a boca pode esconder ou espalhar o mal. \"Quem esconde o ódio tem lábios mentirosos. Quem espalha calúnia é tolo\" (v. 18). Hoje a calúnia corre em grupos de mensagens e redes, e chega longe em segundos. Ao lado disso, o v. 19 traz um conselho simples: \"Na multidão de palavras não falta transgressão, mas quem refreia os seus lábios age com sabedoria\". Calar nem sempre é covardia. Muitas vezes é cuidado, e dá tempo de pensar antes de ferir.",
+     "No meio do trecho está o v. 12: \"O ódio desperta contendas, mas o amor cobre todas as transgressões\". Cobrir não é fingir que nada aconteceu, nem aprovar o erro. É não expor o outro sem necessidade, não alimentar a briga, escolher a reconciliação. O Novo Testamento retoma essa linha quando Pedro pede amor fervoroso, \"pois o amor cobre uma multidão de pecados\" (1Pe 4:8). Cristãos de diferentes tradições leem esse verso de modos variados, mas todos concordam que ele convida ao perdão generoso entre irmãos. A pergunta que fica é prática: esta conversa precisa de mais palavras ou de mais cuidado?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "JAS",
+       3,
+       5,
+       6
+      ],
+      "texto": "Tiago compara a língua a uma pequena chama que pode incendiar uma floresta. Reforça o que Provérbios diz: palavras curtas podem ter efeitos enormes."
+     },
+     {
+      "ref": [
+       "PSA",
+       141,
+       3,
+       3
+      ],
+      "texto": "O salmista pede a Deus que ponha uma guarda à sua boca e vigie a porta dos seus lábios. É a mesma sabedoria de refrear as palavras, agora feita oração."
+     },
+     {
+      "ref": [
+       "EPH",
+       4,
+       29,
+       29
+      ],
+      "texto": "Paulo pede que nenhuma palavra suja saia da boca, mas só a que seja boa para edificar. Isso combina com a boca do justo como fonte de vida."
+     },
+     {
+      "ref": [
+       "PRO",
+       15,
+       1,
+       1
+      ],
+      "texto": "A resposta branda desvia o furor e a palavra dura traz a ira. O verso mostra o mesmo princípio: o jeito de falar muda o rumo de uma conversa."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Provérbios 10 a 22 forma uma coleção de ditados curtos em dois versos paralelos, geralmente de contraste. Estudiosos veem nesse formato um recurso para facilitar a memorização e a meditação."
+    },
+    "pergunta": "Que conversa desta semana pede menos palavras e mais cuidado da sua parte?",
+    "pergunta_grupo": "Em que situações do trabalho, da família ou das redes é mais difícil refrear os lábios, e o que ajuda?",
+    "pratica": "Antes de responder a uma mensagem difícil hoje, espere um minuto e releia o v. 19. Depois escolha: responder com cuidado ou não responder.",
+    "oracao": "Senhor, guarda a minha boca. Que as minhas palavras sejam água limpa para quem me ouve. Ensina-me a calar quando falar for ferir e a falar quando o silêncio for omissão. Cobre com amor o que precisa de perdão. Amém.",
+    "frase": "A boca do justo é fonte de vida. (Pv 10:11)",
+    "chave": [
+     "PRO",
+     10,
+     19
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento 3, a frase \"todos concordam que ele convida ao perdão generoso entre irmãos\" apresenta como consenso uma leitura que o texto não afirma; o verso 1Pe 4:8 fala só de amor fervoroso que cobre pecados. Corrija trocando por algo como \"muitos leitores entendem que ele convida ao perdão\" ou retirando a afirmação de unanimidade.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz a tag \"consenso\" para a afirmação de que estudiosos veem no formato um recurso de memorização; é uma interpretação comum, mas não um consenso comprovado. Corrija trocando por \"muitos estudiosos\" ou mudando a tag.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, \"coleção atribuída a Salomão\" é correto para 10:1, mas a afirmação \"Quase todos os versos são feitos de dois lados que se opõem\" é generalização; vale suavizar. Os versos 13-21 do trecho em geral têm contraste, mas nem todos (ex.: v. 18).",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na frase \"Isso pode sugerir que a agressividade fica por trás do que dizem\", o texto diz que a violência \"cobre a boca\" dos ímpios, o que também pode significar que a violência os silencia ou os envolve; mencione que há mais de uma leitura.",
+     "Em \"Cobrir não é fingir que nada aconteceu\", deixe claro que é uma interpretação da lição e não uma afirmação do verso.",
+     "A oração poderia dizer \"Que as minhas palavras sejam como fonte de água limpa\", para ligar melhor à imagem do v. 11."
+    ],
+    "conexoes": [
+     {
+      "ref": "JAS 3:5-6",
+      "sustenta": true,
+      "motivo": "Tiago compara a língua a um pequeno fogo que incendeia uma grande floresta, o que apoia a ideia de palavras curtas com efeitos enormes."
+     },
+     {
+      "ref": "PSA 141:3",
+      "sustenta": true,
+      "motivo": "O salmista pede uma guarda à boca e vigilância à porta dos lábios, o que corresponde à lição."
+     },
+     {
+      "ref": "EPH 4:29",
+      "sustenta": true,
+      "motivo": "Paulo pede que nenhuma palavra torpe saia da boca, só a que edifica, o que combina com a boca do justo como fonte de vida."
+     },
+     {
+      "ref": "PRO 15:1",
+      "sustenta": true,
+      "motivo": "O verso diz que a resposta branda desvia o furor e a palavra dura suscita a ira, o que mostra o princípio descrito."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento 3, a frase \"todos concordam que ele convida ao perdão generoso entre irmãos\" apresenta como consenso uma leitura que o texto não afirma; o verso 1Pe 4:8 fala só de amor fervoroso que cobre pecados. Corrija trocando por algo como \"muitos leitores entendem que ele convida ao perdão\" ou retirando a afirmação de unanimidade.",
+    "(leve) A curiosidade traz a tag \"consenso\" para a afirmação de que estudiosos veem no formato um recurso de memorização; é uma interpretação comum, mas não um consenso comprovado. Corrija trocando por \"muitos estudiosos\" ou mudando a tag.",
+    "(leve) No contexto, \"coleção atribuída a Salomão\" é correto para 10:1, mas a afirmação \"Quase todos os versos são feitos de dois lados que se opõem\" é generalização; vale suavizar. Os versos 13-21 do trecho em geral têm contraste, mas nem todos (ex.: v. 18)."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Confie de todo o coração",
+    "passagem": [
+     "PRO",
+     3,
+     1,
+     12
+    ],
+    "apoio": [
+     [
+      "HEB",
+      12,
+      5,
+      6
+     ]
+    ],
+    "abertura": "Segunda-feira chega com decisões pequenas e grandes: um e-mail difícil, uma conta a pagar, uma conversa adiada. Neste trecho de Provérbios, um pai fala ao filho sobre como atravessar tudo isso. Não é uma lista de truques. É um convite a confiar.",
+    "contexto": "Provérbios reúne ensinos de sabedoria do antigo Israel, muitos deles em forma de conselho de pai para filho. Aqui a voz é a de um pai que fala com carinho: \"Meu filho\" (v. 1). A sabedoria hebraica não separa a vida espiritual da vida prática. Cuidar do coração, do trabalho, do dinheiro e da correção faz parte do mesmo caminho. Os provérbios descrevem como a vida costuma funcionar quando se caminha com Deus. Não são contratos automáticos. Por isso o trecho pede atitudes de fundo: guardar o ensino, confiar, honrar, aceitar a correção.",
+    "ensinamento": [
+     "O pai começa pelo coração: \"guarde os meus mandamentos no seu coração\" (v. 1). Depois pede que bondade e verdade sejam amarradas ao pescoço e escritas \"na tábua do seu coração\" (v. 3). Uma imagem é externa, como um enfeite que todos veem. A outra é interna, como algo gravado. A sabedoria precisa dos dois lados: aparecer no jeito de viver e morar por dentro.",
+     "O centro está nos versículos 5 e 6: \"Confie no SENHOR de todo o seu coração, e não se apoie no seu próprio entendimento.\" Isso não é um elogio à ignorância. Pensar, planejar e pedir conselho fazem parte da sabedoria. O problema é fazer do próprio entendimento o único apoio, como quem se encosta numa parede sem saber se ela aguenta. Reconhecer Deus \"em todos os seus caminhos\" (v. 6) quer dizer incluí-lo nas decisões comuns, não só nas religiosas. A promessa é que ele \"endireitará as suas veredas\". Não diz que o caminho será sem curvas, mas que Deus cuida de endireitá-lo.",
+     "Os versículos 9 e 10 pedem honrar o SENHOR com os bens e com as primícias da renda. Primícias são a primeira parte da colheita, entregue antes de qualquer outra coisa. O gesto diz: ‘isto tudo veio de Deus, e ele vem primeiro’. Não é uma barganha para ficar rico. Lido assim, viraria uma troca, e o texto pede confiança. Trata-se de pôr Deus em primeiro lugar também no dinheiro. Por fim, os versículos 11 e 12 falam da disciplina como sinal de amor de um pai. O autor de Hebreus cita esse trecho para animar cristãos em dificuldade (Hb 12:5-6). Corrigir não é o contrário de amar. Aqui se ouve um pai que não desiste do filho."
+    ],
+    "palavra_chave": {
+     "termo": "Confiar (hebraico batach)",
+     "texto": "O verbo traduzido por ‘confie’ (v. 5) fala de confiar com segurança. Uma imagem ajuda a entender, embora não seja o significado da palavra: é como pôr o peso do corpo sobre algo firme. Isso combina com o contraste do versículo: ou o apoio está no SENHOR, ou está no próprio entendimento."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       37,
+       5,
+       5
+      ],
+      "texto": "\"Entregue o seu caminho ao SENHOR; confie também nele, e ele o fará\". O salmo repete a ideia de Provérbios: o caminho é entregue a Deus, e não carregado sozinho."
+     },
+     {
+      "ref": [
+       "JER",
+       17,
+       7,
+       8
+      ],
+      "texto": "Jeremias chama de bendito quem confia no SENHOR e o compara a uma árvore plantada junto às águas. É a imagem de quem se apoia na fonte certa."
+     },
+     {
+      "ref": [
+       "DEU",
+       8,
+       18,
+       18
+      ],
+      "texto": "Moisés lembra ao povo que é Deus quem dá poder para adquirir riqueza. Isso ajuda a entender por que honrar a Deus com os bens é reconhecer de onde eles vêm."
+     },
+     {
+      "ref": [
+       "PRO",
+       11,
+       2,
+       2
+      ],
+      "texto": "Este versículo diz que, quando vem o orgulho, chega também a desonra, mas a sabedoria está com os humildes. Isso se liga a Pv 3:7, que pede para não sermos sábios aos nossos próprios olhos: nos dois textos, a humildade abre o caminho da sabedoria."
+     },
+     {
+      "ref": [
+       "HEB",
+       12,
+       11,
+       11
+      ],
+      "texto": "O autor de Hebreus diz que toda disciplina, no momento, parece motivo de tristeza, mas depois produz o \"fruto pacífico da justiça\". Isso completa o que Provérbios diz sobre a correção do Pai."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "As primícias eram a primeira parte da colheita, oferecida a Deus antes do uso do restante. A Lei de Moisés tratava disso como gesto de gratidão e de reconhecimento de que a terra e a colheita vinham de Deus."
+    },
+    "pergunta": "Em que decisão desta semana eu estou me apoiando só no meu entendimento?",
+    "pergunta_grupo": "Como podemos, juntos, pôr Deus em primeiro lugar nas decisões do dia a dia, inclusive no dinheiro, sem transformar isso em barganha?",
+    "pratica": "Escolha uma decisão desta semana. Antes de agir, leia Pv 3:5-6 em voz alta, diga a Deus o que você pensa fazer e peça direção. Se puder, converse também com alguém de confiança.",
+    "oracao": "Senhor, muitas vezes me apoio só no que entendo. Ensina-me a confiar em ti de todo o coração. Mostra-me os caminhos em que preciso te reconhecer, inclusive no dinheiro. Quando me corrigires, que eu ouça a voz de um Pai que ama. Amém.",
+    "frase": "Confie no SENHOR de todo o seu coração, e não se apoie no seu próprio entendimento. (Pv 3:5)",
+    "chave": [
+     "PRO",
+     3,
+     5
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na palavra-chave, 'hebraico batach' é dado como o verbo de Pv 3:5, mas a lição apresenta isso sem ressalva, e o texto fornecido não permite conferir o termo original; convém indicar que é a transliteração usual do verbo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Pv 3:9-10 o texto fala de celeiros cheios e lagares transbordando, e a lição passa por cima dessa promessa; convém reconhecer o versículo 10 e explicar que é linguagem de provérbio, não garantia de riqueza.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Salmos 37:5, a citação termina em 'ele o fará' com ponto final dentro das aspas e sem dois-pontos; o texto original termina com dois-pontos, o que é um detalhe de pontuação.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Mencionar brevemente o versículo 10 (celeiros cheios) e esclarecer que é imagem de bênção no estilo dos provérbios, não promessa automática.",
+     "Na conexão de Hebreus 12:11, acrescentar que o fruto vem 'para aqueles que foram treinados por ela', ligando melhor à ideia de aprendizado.",
+     "Na conexão de Jeremias 17:7-8, citar a expressão 'não se preocupará no ano da seca' para reforçar o paralelo com confiar sem se apoiar só em si."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 37:5",
+      "sustenta": true,
+      "motivo": "O texto manda entregar o caminho ao SENHOR e confiar nele, o que paraleliza Pv 3:5-6."
+     },
+     {
+      "ref": "JER 17:7-8",
+      "sustenta": true,
+      "motivo": "Chama de bendito quem confia no SENHOR e o compara a uma árvore junto às águas, como a lição descreve."
+     },
+     {
+      "ref": "DEU 8:18",
+      "sustenta": true,
+      "motivo": "Diz que é Deus quem dá poder para adquirir riqueza, o que sustenta reconhecer a origem dos bens ao honrá-lo."
+     },
+     {
+      "ref": "PRO 11:2",
+      "sustenta": true,
+      "motivo": "Liga orgulho à desonra e sabedoria aos humildes, o que combina com Pv 3:7 (não ser sábio aos próprios olhos)."
+     },
+     {
+      "ref": "HEB 12:11",
+      "sustenta": true,
+      "motivo": "Fala da disciplina que entristece no momento e depois produz o fruto pacífico da justiça, completando Pv 3:11-12."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na palavra-chave, 'hebraico batach' é dado como o verbo de Pv 3:5, mas a lição apresenta isso sem ressalva, e o texto fornecido não permite conferir o termo original; convém indicar que é a transliteração usual do verbo.",
+    "(leve) Em Pv 3:9-10 o texto fala de celeiros cheios e lagares transbordando, e a lição passa por cima dessa promessa; convém reconhecer o versículo 10 e explicar que é linguagem de provérbio, não garantia de riqueza.",
+    "(leve) Na conexão de Salmos 37:5, a citação termina em 'ele o fará' com ponto final dentro das aspas e sem dois-pontos; o texto original termina com dois-pontos, o que é um detalhe de pontuação."
+   ]
+  },
+  "6": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "O coração planeja, o Senhor dirige",
+    "passagem": [
+     "PRO",
+     16,
+     1,
+     9
+    ],
+    "chave": [
+     "PRO",
+     16,
+     9
+    ],
+    "apoio": [
+     [
+      "LUK",
+      12,
+      16,
+      21
+     ]
+    ],
+    "abertura": "Segunda-feira de manhã, a agenda está aberta e a lista de tarefas cresce. Provérbios não pede que a gente pare de planejar. Pede algo mais difícil: que a gente não faça isso sozinho, nem de olho só no resultado.",
+    "contexto": "Provérbios 16 está numa coletânea de ditos atribuídos a Salomão, que reúne observações curtas sobre a vida diária: trabalho, dinheiro, palavras, poder. Esses ditos não são promessas automáticas. São sabedoria para viver bem diante de Deus. Neste trecho, o tema volta várias vezes: o que o ser humano pensa e o que Deus faz com isso. Os versículos 1 e 9 parecem formar uma moldura, e no meio aparecem os motivos do coração (v. 2), a entrega dos planos (v. 3), o orgulho (v. 5) e o valor da justiça (v. 8). Vale lembrar que o v. 4 é um verso difícil, e leitores de diferentes tradições o entendem de modos variados.",
+    "ensinamento": [
+     "O v. 1 diz que \"os planos do coração pertencem ao homem\". Planejar é nosso, e o texto não o despreza. O v. 9 repete a ideia: \"O coração do homem planeja o seu caminho, mas o SENHOR dirige os seus passos.\" Há duas partes aqui. Nós pensamos, calculamos, escolhemos. Deus conduz os passos, e o caminho real nem sempre coincide com o desenhado. Isso não é desculpa para a preguiça. É um convite a planejar com as mãos abertas.",
+     "O v. 2 vai ao ponto mais sensível: \"Todos os caminhos do homem são puros aos seus próprios olhos, mas o SENHOR pesa os motivos.\" Quase todo plano parece bom visto de dentro. Por isso o v. 3 pede: \"Consagre ao SENHOR tudo o que você faz, e os seus planos serão bem-sucedidos.\" A segunda parte não é uma fórmula de sucesso garantido. Ela descreve o que acontece quando o plano nasce diante de Deus: ele passa a ser examinado por Deus, e o êxito é entendido a partir daí. Consagrar é pôr o plano diante dele antes de tocá-lo, deixando que examine o porquê. O v. 8 dá um critério prático: \"Melhor é o pouco com justiça, do que grandes rendas com injustiça.\" Um plano pode crescer e, ainda assim, sair caro demais.",
+     "Jesus conta a história de um homem cuja terra rendeu muito. Ele pensa: ‘O que farei?’ e responde sozinho: ‘Derrubarei os meus celeiros, construirei outros maiores’ (Lc 12:17-18). Planejar celeiros não era o erro. O problema é que o plano só tinha ele mesmo: ele fala apenas com a própria alma (v. 19). Deus aparece só no fim, e para avisar que naquela noite a alma dele seria exigida (v. 20). A lição não condena a previdência. Mostra o risco de um futuro seguro em que Deus não tem lugar. Planejar com responsabilidade e confiar não são opostos. O sábio faz os dois ao mesmo tempo."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       3,
+       5,
+       6
+      ],
+      "texto": "O texto pede confiança no SENHOR de todo o coração e que não nos apoiemos no próprio entendimento. É o mesmo equilíbrio de Pv 16: pensar, mas entregar o caminho a Deus."
+     },
+     {
+      "ref": [
+       "PSA",
+       37,
+       5,
+       5
+      ],
+      "texto": "O salmo convida a entregar o caminho ao SENHOR e confiar nele. Soa como o 'consagre ao SENHOR tudo o que você faz' do v. 3."
+     },
+     {
+      "ref": [
+       "PRO",
+       19,
+       21,
+       21
+      ],
+      "texto": "Diz que há muitos planos no coração do homem, mas o propósito do SENHOR prevalecerá. Reforça o v. 9: o resultado final não está todo em nossas mãos."
+     },
+     {
+      "ref": [
+       "JAS",
+       4,
+       13,
+       15
+      ],
+      "texto": "Tiago fala de quem diz que irá a uma cidade e fará negócios, sem contar com a vontade do Senhor. Ele propõe dizer: ‘Se o Senhor quiser’. Planejar, sim, mas reconhecendo quem dirige."
+     },
+     {
+      "ref": [
+       "MAT",
+       6,
+       33,
+       33
+      ],
+      "texto": "Jesus pede que busquemos primeiro o Reino de Deus e a sua justiça. Isso combina com o v. 8, que põe a justiça acima do lucro."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Provérbios é um livro de sabedoria, não de promessas garantidas. Muitos estudiosos notam que seus ditos descrevem o que costuma acontecer na vida, e não leis que valem sempre. Por isso o v. 3 é lido como um convite à confiança, e não como uma fórmula para o sucesso."
+    },
+    "pergunta": "Que plano da minha agenda eu ainda não entreguei a Deus?",
+    "pergunta_grupo": "Como podemos planejar com responsabilidade sem deixar que o plano ocupe o lugar de Deus?",
+    "pratica": "Escolha hoje um compromisso ou projeto da semana. Antes de começar, leia o v. 3 e diga a Deus, em uma frase, o que você espera dele e por quê.",
+    "oracao": "Senhor, tu conheces meus planos e os motivos por trás deles. Pesa o meu coração com paciência. Ensina-me a planejar com cuidado, a agir com justiça e a confiar quando o caminho mudar. Dirige os meus passos. Amém.",
+    "frase": "O coração do homem planeja o seu caminho, mas o SENHOR dirige os seus passos. (Pv 16:9)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "O ensinamento diz que o v. 1 e o v. 9 'parecem formar uma moldura' e cita o v. 5 como 'o orgulho' e o v. 8 como 'valor da justiça': está correto, mas o contexto omite que o v. 1 termina com 'a resposta da língua vem do SENHOR', o que é só um detalhe leve de seleção.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição afirma que o homem rico 'fala apenas com a própria alma (v. 19)' e que 'Deus aparece só no fim': coerente com o texto, mas a citação 'Derrubarei os meus celeiros, construirei outros maiores' está com aspas simples e fusão de trechos, o que é aceitável; apenas conferir que 'avisar' é uma leitura leve, pois Deus fala em tom de sentença ('Louco'), não de aviso.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em vez de 'para avisar', considerar 'para declarar que naquela noite a alma dele seria exigida', mais fiel ao v. 20.",
+     "Na conexão com Salmos 37:5, o texto traz 'e ele o fará', que reforça a ideia de Deus agindo; vale mencionar isso."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 3:5-6",
+      "sustenta": true,
+      "motivo": "O texto pede confiança de todo o coração, não se apoiar no próprio entendimento e reconhecer Deus nos caminhos, o que combina com planejar e entregar o caminho."
+     },
+     {
+      "ref": "PSA 37:5",
+      "sustenta": true,
+      "motivo": "'Entregue o seu caminho ao SENHOR; confie também nele' paralela de fato o 'consagre ao SENHOR tudo o que você faz' de Pv 16:3."
+     },
+     {
+      "ref": "PRO 19:21",
+      "sustenta": true,
+      "motivo": "Fala de muitos planos no coração do homem e do propósito do SENHOR que prevalece, reforçando Pv 16:9."
+     },
+     {
+      "ref": "JAS 4:13-15",
+      "sustenta": true,
+      "motivo": "Descreve quem planeja viagem e lucro sem contar com Deus e propõe dizer 'Se o Senhor quiser', como a lição afirma."
+     },
+     {
+      "ref": "MAT 6:33",
+      "sustenta": true,
+      "motivo": "Busca do Reino e da justiça de Deus em primeiro lugar combina com a prioridade da justiça sobre o lucro em Pv 16:8."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) O ensinamento diz que o v. 1 e o v. 9 'parecem formar uma moldura' e cita o v. 5 como 'o orgulho' e o v. 8 como 'valor da justiça': está correto, mas o contexto omite que o v. 1 termina com 'a resposta da língua vem do SENHOR', o que é só um detalhe leve de seleção.",
+    "(leve) A lição afirma que o homem rico 'fala apenas com a própria alma (v. 19)' e que 'Deus aparece só no fim': coerente com o texto, mas a citação 'Derrubarei os meus celeiros, construirei outros maiores' está com aspas simples e fusão de trechos, o que é aceitável; apenas conferir que 'avisar' é uma leitura leve, pois Deus fala em tom de sentença ('Louco'), não de aviso."
+   ]
+  },
+  "9": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "A mulher que teme ao Senhor",
+    "passagem": [
+     "PRO",
+     31,
+     10,
+     31
+    ],
+    "apoio": [],
+    "abertura": "O livro de Provérbios termina com um retrato de uma mulher que trabalha, negocia, planta e abre as mãos ao pobre. Muita gente lê esse poema e se sente cansada antes de chegar ao fim. Leia-o de outro jeito: como o retrato da Sabedoria, vivida em dias comuns.",
+    "contexto": "Provérbios 31:10-31 é um poema acróstico: no hebraico, cada verso começa com uma letra do alfabeto, de A a Z, por assim dizer. É uma forma de dizer que a sabedoria cobre a vida inteira. O poema pertence às palavras atribuídas ao rei Lemuel, que ele aprendeu de sua mãe (Pv 31:1). Muitos estudiosos notam que o texto descreve uma casa grande, com servas, campos e comércio, e não uma rotina que toda mulher precise copiar. Por isso, muitos leitores o entendem como um retrato de ideal, não como uma lista de tarefas. Ele também ecoa o início do livro, onde a Sabedoria é apresentada como uma mulher que chama as pessoas (Pv 1:20).",
+    "ensinamento": [
+     "O poema abre com uma pergunta: \"Quem pode encontrar uma mulher virtuosa?\" (v. 10). A palavra \"virtuosa\" carrega a ideia de força e capacidade. Depois vêm as ações: ela \"trabalha de boa vontade com as suas mãos\" (v. 13), avalia um campo e o compra (v. 16) e vê que a sua mercadoria é lucrativa (v. 18). Ela decide, planeja e administra. O texto não a mostra como alguém que só serve, mas como alguém que tem iniciativa e é respeitada por isso.",
+     "No meio do poema, o trabalho se encontra com a bondade: \"Ela abre os seus braços para o pobre; sim, ela estende as suas mãos ao necessitado\" (v. 20). Mais adiante: \"Ela abre a sua boca com sabedoria. A instrução da bondade está na sua língua\" (v. 26). Força e ternura andam juntas. Também há uma frase serena: \"Ela sorri diante do futuro\" (v. 25). Esse sorriso não vem de ter tudo sob controle, mas de uma confiança que o poema revela no fim.",
+     "O segredo aparece no v. 30: \"O encanto é enganoso, e a beleza é vã; mas a mulher que teme ao SENHOR, essa será louvada.\" Tudo o que veio antes nasce dessa raiz. Temer ao SENHOR, em Provérbios, é viver diante de Deus com respeito e confiança. Por isso o poema serve de espelho para homens e mulheres: a sabedoria que ele descreve é a mesma que o livro inteiro convida todos a viver. A pergunta não é se você consegue fazer tudo isso, mas que traço desse retrato Deus está formando em você agora."
+    ],
+    "palavra_chave": {
+     "termo": "Virtuosa (hebraico chayil)",
+     "texto": "A palavra traduzida por \"virtuosa\" (v. 10) vem do hebraico chayil, que significa força, capacidade, valor. Ela é usada em outros textos do Antigo Testamento para falar de exércitos e de pessoas de grande competência. Aqui ela descreve alguém de caráter firme, não só de boa aparência."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       1,
+       7,
+       7
+      ],
+      "texto": "\"O temor do SENHOR é o princípio do conhecimento.\" É a mesma raiz do v. 30: o poema final mostra como esse temor aparece no dia a dia."
+     },
+     {
+      "ref": [
+       "PRO",
+       12,
+       4,
+       4
+      ],
+      "texto": "\"A mulher virtuosa é a coroa do seu marido.\" O livro já tinha usado a palavra \"virtuosa\" antes, e o poema final a desenvolve por inteiro."
+     },
+     {
+      "ref": [
+       "RUT",
+       3,
+       11,
+       11
+      ],
+      "texto": "Boaz diz a Rute que todo o povo sabe que ela é uma \"mulher virtuosa\". É um exemplo concreto, em forma de história, da mesma qualidade descrita no poema."
+     },
+     {
+      "ref": [
+       "PRO",
+       14,
+       31,
+       31
+      ],
+      "texto": "Quem tem misericórdia do necessitado honra a Deus. Isso conversa com o v. 20, em que a mulher estende as mãos ao pobre."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O poema é um acróstico: cada verso começa com uma letra do alfabeto hebraico, na ordem. Isso só aparece no original, e as traduções não conseguem reproduzir. É um recurso comum na poesia hebraica, usado também em alguns salmos."
+    },
+    "pergunta": "Que traço desse retrato Deus está formando em você agora: o trabalho, a generosidade, a palavra sábia ou a confiança?",
+    "pergunta_grupo": "Como podemos ler esse poema de modo que ele anime homens e mulheres, em vez de pesar como uma lista de exigências?",
+    "pratica": "Escolha hoje um só verso do poema, como o v. 20 ou o v. 26, e transforme-o em um gesto concreto: ajudar alguém ou dizer uma palavra boa.",
+    "oracao": "Senhor, ensina-me o temor que é o início da sabedoria. Tira de mim a pressa de parecer perfeito. Forma em mim, com paciência, a força, a bondade e a confiança que vêm de ti. Amém.",
+    "frase": "A mulher que teme ao SENHOR, essa será louvada. (Pv 31:30)",
+    "chave": [
+     "PRO",
+     31,
+     30
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, diz-se que o acróstico vai \"de A a Z, por assim dizer\"; o alfabeto hebraico vai de álef a tav (22 letras). A comparação com A a Z é imprecisa e pode confundir. Troque por \"de álef a tav, as 22 letras do alfabeto hebraico\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade está marcada como \"consenso\" e afirma que o acróstico \"só aparece no original\" e que as traduções \"não conseguem reproduzir\". É um exagero, pois algumas traduções tentam reproduzi-lo. Suavize para \"costuma se perder nas traduções\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em \"palavra_chave\", a lição diz que chayil aparece em outros textos \"para falar de exércitos e de pessoas de grande competência\". É correto em linhas gerais, mas está genérico e sem referência. Cite um exemplo ou suavize a frase.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Pv 12:4, a lição diz que \"o livro já tinha usado a palavra virtuosa antes\". O texto em português usa \"virtuosa\", mas a lição não deixa claro que o hebraico é o mesmo (chayil). Ajuste para \"o livro já tinha usado a mesma expressão\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na pergunta, \"o trabalho, a generosidade, a palavra sábia ou a confiança\" ficaria mais claro se cada item remetesse a um versículo (v. 13, 20, 26 e 25).",
+     "Na oração, \"parecer perfeito\" está no masculino. Considere uma forma neutra, como \"a pressa de parecer perfeita ou perfeito\", ou reescreva a frase.",
+     "A frase \"Esse sorriso não vem de ter tudo sob controle\" é uma interpretação. Considere abrandá-la com \"parece vir\"."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 1:7",
+      "sustenta": true,
+      "motivo": "O texto diz que o temor do SENHOR é o princípio do conhecimento, o que apoia a ligação com o temor do v. 30."
+     },
+     {
+      "ref": "PRO 12:4",
+      "sustenta": true,
+      "motivo": "O versículo traz \"mulher virtuosa\" como coroa do marido, o que apoia a ligação com o v. 10."
+     },
+     {
+      "ref": "RUT 3:11",
+      "sustenta": true,
+      "motivo": "Boaz diz que todos sabem que Rute é uma mulher virtuosa, um exemplo concreto da qualidade descrita."
+     },
+     {
+      "ref": "PRO 14:31",
+      "sustenta": true,
+      "motivo": "Quem se compadece do necessitado honra o Criador, o que conversa com o v. 20, em que a mulher estende as mãos ao necessitado."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, diz-se que o acróstico vai \"de A a Z, por assim dizer\"; o alfabeto hebraico vai de álef a tav (22 letras). A comparação com A a Z é imprecisa e pode confundir. Troque por \"de álef a tav, as 22 letras do alfabeto hebraico\".",
+    "(leve) A curiosidade está marcada como \"consenso\" e afirma que o acróstico \"só aparece no original\" e que as traduções \"não conseguem reproduzir\". É um exagero, pois algumas traduções tentam reproduzi-lo. Suavize para \"costuma se perder nas traduções\".",
+    "(leve) Em \"palavra_chave\", a lição diz que chayil aparece em outros textos \"para falar de exércitos e de pessoas de grande competência\". É correto em linhas gerais, mas está genérico e sem referência. Cite um exemplo ou suavize a frase.",
+    "(leve) Na conexão de Pv 12:4, a lição diz que \"o livro já tinha usado a palavra virtuosa antes\". O texto em português usa \"virtuosa\", mas a lição não deixa claro que o hebraico é o mesmo (chayil). Ajuste para \"o livro já tinha usado a mesma expressão\"."
+   ]
+  },
+  "0": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "O princípio de tudo",
+    "passagem": [
+     "PRO",
+     1,
+     1,
+     9
+    ],
+    "chave": [
+     "PRO",
+     1,
+     7
+    ],
+    "apoio": [
+     [
+      "JAS",
+      1,
+      5,
+      5
+     ]
+    ],
+    "abertura": "Segunda-feira chega e as decisões chegam junto: o que dizer, o que calar, a quem ouvir. Provérbios nasceu para essas horas comuns. Antes de dar qualquer conselho, o livro explica para que serve e por onde tudo começa.",
+    "contexto": "O livro abre atribuindo os provérbios a Salomão, filho de Davi, rei de Israel (v. 1). Isso não precisa significar que ele escreveu cada linha: o próprio livro reúne outras coleções mais adiante. Os versículos 2 a 6 funcionam como um prefácio. Falam de sabedoria, instrução, justiça e equidade. Dizem que o livro serve a dois públicos: os simples e o jovem, que ainda estão aprendendo, e o sábio, que quer continuar crescendo (v. 4-5). Em Provérbios, ‘sabedoria’ é menos um assunto de livros e mais a arte de viver bem diante de Deus e das pessoas. O verso 7 é o lema, e os versos 8 e 9 trazem a primeira cena: um pai e uma mãe ensinando.",
+    "ensinamento": [
+     "O prefácio é generoso. Ninguém fica de fora: o simples recebe prudência, o jovem recebe discrição, e o sábio \"ouça e cresça em aprendizado\" (v. 5). Não existe um ponto em que a pessoa já sabe o bastante. Isso ajuda quem está começando a não se sentir pequeno e lembra quem tem experiência de que ainda há o que aprender.",
+     "Então vem o lema: \"O temor do SENHOR é o princípio do conhecimento\" (v. 7). A palavra ‘temor’ pode soar como pavor, mas aqui o sentido é outro. É reverência confiante: reconhecer que Deus é Deus e que eu não sou. Quem vive assim não foge dele, aproxima-se para aprender. ‘Princípio’ também pode ser entendido como ponto de partida e como base. Sem essa postura, o conhecimento fica solto, sem rumo. Por isso o texto diz que os insensatos desprezam a sabedoria e a instrução: não por falta de inteligência, mas por falta de humildade.",
+     "Logo depois, a sabedoria ganha rosto de família: \"Meu filho, ouça a instrução do seu pai, e não abandone o ensino da sua mãe\" (v. 8). O ensino chega por pessoas, na rotina da casa. O texto compara esse ensino a uma coroa e a correntes ao redor do pescoço (v. 9), isto é, a um enfeite que dá honra. E quem não teve esse pai ou essa mãe? Tiago responde que quem precisa de sabedoria pode pedi-la a Deus, que dá \"generosamente a todos, sem censurar\" (Tg 1:5). A sabedoria começa com a reverência e continua com a humildade de pedir e de ouvir."
+    ],
+    "palavra_chave": {
+     "termo": "Temor (hebraico yir’â)",
+     "texto": "A palavra traduzida por \"temor\" (v. 7) pode significar medo, mas no contexto de Provérbios costuma indicar reverência e respeito diante de Deus. É uma atitude de quem leva Deus a sério e por isso confia nele e aceita ser ensinado."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JOB",
+       28,
+       28,
+       28
+      ],
+      "texto": "Jó diz que o temor do Senhor é a sabedoria. A mesma ideia do lema de Provérbios aparece em outro livro de sabedoria, o que mostra que ela é central para toda essa tradição."
+     },
+     {
+      "ref": [
+       "PSA",
+       111,
+       10,
+       10
+      ],
+      "texto": "O salmo afirma que o temor do SENHOR é o princípio da sabedoria. Aqui o lema vira oração e louvor, e não só conselho."
+     },
+     {
+      "ref": [
+       "PRO",
+       3,
+       5,
+       6
+      ],
+      "texto": "Mais adiante, o livro pede que confiemos no SENHOR de todo o coração e não em nosso próprio entendimento. Mostra o que a reverência significa na prática: confiar."
+     },
+     {
+      "ref": [
+       "DEU",
+       6,
+       6,
+       7
+      ],
+      "texto": "A Lei pede que os pais ensinem a palavra de Deus aos filhos em casa e no caminho. É o mesmo cenário de Provérbios 1:8, com pai e mãe como primeiros mestres."
+     },
+     {
+      "ref": [
+       "2TI",
+       1,
+       5,
+       5
+      ],
+      "texto": "Paulo lembra a fé sincera que habitou primeiro na avó e na mãe de Timóteo. É um exemplo concreto de ensino que passa de geração em geração."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Provérbios atribui seu material a Salomão, mas estudiosos discutem quanto dele vem do rei e quanto foi reunido depois por outros sábios. O próprio livro indica outras coleções, e por isso muitos leitores o veem como uma obra reunida ao longo de gerações."
+    },
+    "pergunta": "De quem eu aprendi a viver, e para quem estou passando isso adiante?",
+    "pergunta_grupo": "Que pessoa, dentro ou fora da família, foi para você como o pai ou a mãe de Provérbios 1:8? O que ela ensinou sem dizer uma palavra?",
+    "pratica": "Hoje, antes de uma decisão pequena, pare por um minuto e peça sabedoria a Deus com as palavras de Tg 1:5. Depois, agradeça a alguém que lhe ensinou algo valioso.",
+    "oracao": "Deus, eu quero te conhecer e te levar a sério sem medo de ti. Ensina-me a ouvir, a pedir e a crescer. Agradeço por quem me ensinou a viver. Ajuda-me a passar adiante o que recebi, com humildade e carinho. Amém.",
+    "frase": "O temor do SENHOR é o princípio do conhecimento. (Pv 1:7)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 5,
+    "problemas": [],
+    "sugestoes": [
+     "No ensinamento, a lição diz que o sábio \"ouça e cresça em aprendizado\" (v. 5). A citação fica mais natural se for ajustada para \"ouça e cresça em aprendizado\" dentro de uma frase, por exemplo: o sábio é convidado a ouvir e crescer em aprendizado.",
+     "A conexão com Jó 28:28 poderia mencionar também a segunda metade do versículo (apartar-se do mal é o entendimento), o que enriqueceria a ligação."
+    ],
+    "conexoes": [
+     {
+      "ref": "JOB 28:28",
+      "sustenta": true,
+      "motivo": "O texto diz que o temor do Senhor é a sabedoria, o que corresponde à ideia do lema de Provérbios 1:7."
+     },
+     {
+      "ref": "PSA 111:10",
+      "sustenta": true,
+      "motivo": "O salmo diz que o temor do SENHOR é o princípio da sabedoria e termina com louvor, o que apoia a descrição de lema que vira louvor."
+     },
+     {
+      "ref": "PRO 3:5-6",
+      "sustenta": true,
+      "motivo": "Pede confiar no SENHOR de todo o coração e não se apoiar no próprio entendimento, o que é uma aplicação prática da reverência."
+     },
+     {
+      "ref": "DEU 6:6-7",
+      "sustenta": true,
+      "motivo": "Manda ensinar as palavras aos filhos em casa e no caminho, o que combina com o cenário de pais ensinando em Pv 1:8."
+     },
+     {
+      "ref": "2TI 1:5",
+      "sustenta": true,
+      "motivo": "Fala da fé que habitou primeiro na avó Lóide e na mãe Eunice, um exemplo de transmissão entre gerações."
+     }
+    ]
+   },
+   "problemas": []
+  },
+  "7": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Um amigo em todos os momentos",
+    "passagem": [
+     "PRO",
+     17,
+     9,
+     17
+    ],
+    "apoio": [
+     [
+      "JHN",
+      15,
+      13,
+      15
+     ]
+    ],
+    "abertura": "Quase toda amizade passa por uma ofensa. Uma palavra dita sem pensar, uma promessa esquecida. O que fazemos depois decide se a relação cresce ou se desfaz. Estes provérbios falam desse momento delicado e mostram um caminho.",
+    "contexto": "O livro de Provérbios reúne conselhos curtos para a vida diária. Muitos deles são atribuídos a Salomão, e foram transmitidos em forma de frases fáceis de lembrar. Neste trecho, o tema dominante são as relações: amigos, vizinhos, irmãos e até o tolo que atrapalha todo mundo. Os versículos não formam um argumento contínuo, mas giram em torno de uma pergunta: como convivemos bem? Há alertas duros, como o do tolo que é pior que uma ursa roubada dos seus filhotes (v. 12), e há palavras de ternura, como o fecho sobre o amigo (v. 17). A sabedoria de Provérbios é prática: ela quer moldar o jeito de falar, de reagir e de permanecer ao lado de alguém.",
+    "ensinamento": [
+     "O primeiro versículo traz uma escolha: \"Aquele que cobre uma ofensa promove o amor; mas aquele que repete o assunto separa os melhores amigos\" (v. 9). Cobrir não é fingir que nada aconteceu, nem negar a dor. É decidir não transformar a falha do outro em notícia. Repetir o assunto, seja com a própria pessoa, seja com terceiros, mantém a ferida aberta. Quando a mágoa vira conversa recorrente, até os amigos mais próximos acabam se afastando.",
+     "Depois vem uma imagem forte: \"O começo de uma contenda é como o romper de uma represa, portanto, pare a discussão antes que a briga comece\" (v. 14). Uma pequena fresta na represa parece inofensiva, mas a água ganha força rapidamente. Assim também as discussões: no começo ainda dá para conter, depois não mais. O provérbio convida a agir cedo, com um silêncio, um pedido de desculpas ou uma conversa calma. Isso não significa fugir de temas difíceis, e sim escolher o momento e o tom para tratá-los.",
+     "O fecho dá o retrato do que buscamos: \"O amigo ama em todos os momentos; e um irmão nasce para a hora da adversidade\" (v. 17). Amizade verdadeira não é só companhia nas festas. Ela aparece no tempo difícil. Em João 15, Jesus fala de amizade em outro nível: \"Já não os chamo de servos\" e \"eu os tenho chamado de amigos\" (Jo 15:15). Ele aponta o amor maior: \"dar a própria vida pelos seus amigos\" (Jo 15:13). E acrescenta uma condição: \"Vocês são meus amigos, se fizerem o que eu lhes mando\" (Jo 15:14). Muitos leitores cristãos veem nessa amizade um modelo de como amar, e também um convite: ser amigo de quem passa por adversidade."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       10,
+       12,
+       12
+      ],
+      "texto": "\"O ódio desperta contendas, mas o amor cobre todas as transgressões.\" Este provérbio repete a ideia do v. 9: amor e cobrir ofensas andam juntos."
+     },
+     {
+      "ref": [
+       "PRO",
+       18,
+       24,
+       24
+      ],
+      "texto": "O versículo alerta que o homem de muitos amigos pode ser arruinado, mas há um amigo mais chegado que um irmão. Ecoa o v. 17: a amizade verdadeira se mede pela fidelidade, não pela quantidade."
+     },
+     {
+      "ref": [
+       "PRO",
+       15,
+       1,
+       1
+      ],
+      "texto": "\"A resposta branda desvia o furor, mas a palavra dura suscita a ira.\" Mostra como uma palavra calma ajuda a parar a briga antes que ela cresça, como pede o v. 14."
+     },
+     {
+      "ref": [
+       "1PE",
+       4,
+       8,
+       8
+      ],
+      "texto": "Pedro escreve que o amor cobre uma multidão de pecados. É o mesmo princípio do v. 9, agora dirigido à vida da comunidade cristã."
+     },
+     {
+      "ref": [
+       "JHN",
+       15,
+       13,
+       13
+      ],
+      "texto": "\"Ninguém tem maior amor do que este: dar a própria vida pelos seus amigos.\" Jesus leva a amizade do v. 17 ao seu ponto mais alto."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A segunda parte do v. 17 pode ser lida de dois modos. Alguns leitores entendem que o irmão é o amigo, que se comporta como parente na crise. Outros entendem que o irmão de sangue também precisa mostrar sua fidelidade na hora difícil. O texto permite as duas leituras."
+    },
+    "pergunta": "Que amizade você precisa cuidar agora, e que discussão poderia parar antes que ela comece?",
+    "pergunta_grupo": "Em que situações é mais difícil cobrir uma ofensa sem repetir o assunto? O que nos ajuda a fazer isso?",
+    "pratica": "Hoje, escolha uma pessoa que passa por um tempo difícil. Mande uma mensagem ou faça uma visita curta, sem conselhos, só presença.",
+    "oracao": "Senhor, tu me chamas de amigo. Ensina-me a cobrir ofensas com amor e a parar brigas antes que cresçam. Que eu seja presença fiel na hora difícil de quem está perto de mim. Amém.",
+    "frase": "O amigo ama em todos os momentos. (Pv 17:17)",
+    "chave": [
+     "PRO",
+     17,
+     17
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"o fecho sobre o amigo (v. 17)\" chama o v. 17 de fecho do trecho, mas o trecho estudado vai até o v. 17 e não o encerra como unidade natural; é só o último versículo selecionado. Sugere-se dizer \"o último versículo do trecho\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que \"muitos\" provérbios são atribuídos a Salomão e que o trecho trata de \"vizinhos\", mas nos vv. 9–17 não aparecem vizinhos; o tema citado não está no texto. Retire \"vizinhos\" ou troque por \"amigos, irmãos e o tolo\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição apresenta \"o tolo que é pior que uma ursa roubada dos seus filhotes\", mas o v. 12 diz que é melhor encontrar a ursa do que um tolo; o sentido é equivalente, mas a paráfrase vai além do texto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "No ensinamento sobre o v. 14, a ideia de \"pequena fresta na represa\" é interpretação; vale deixar claro que é uma ilustração.",
+     "Ao citar Jo 15:14, explique que a amizade de Jesus envolve obediência ao seu mandamento de amor, para não parecer condição de merecimento."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 10:12",
+      "sustenta": true,
+      "motivo": "O texto diz que o amor cobre todas as transgressões, o que paralela o v. 9."
+     },
+     {
+      "ref": "PRO 18:24",
+      "sustenta": true,
+      "motivo": "O texto fala de amigo mais chegado que um irmão, ecoando o v. 17 e a fidelidade na amizade."
+     },
+     {
+      "ref": "PRO 15:1",
+      "sustenta": true,
+      "motivo": "A resposta branda desvia o furor, o que se liga a evitar que a briga cresça (v. 14)."
+     },
+     {
+      "ref": "1PE 4:8",
+      "sustenta": true,
+      "motivo": "O amor cobre uma multidão de pecados, o mesmo princípio do v. 9 aplicado à comunidade."
+     },
+     {
+      "ref": "JHN 15:13",
+      "sustenta": true,
+      "motivo": "Dar a vida pelos amigos é o ponto máximo do amor de amigo, ligado ao v. 17."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"o fecho sobre o amigo (v. 17)\" chama o v. 17 de fecho do trecho, mas o trecho estudado vai até o v. 17 e não o encerra como unidade natural; é só o último versículo selecionado. Sugere-se dizer \"o último versículo do trecho\".",
+    "(leve) O contexto diz que \"muitos\" provérbios são atribuídos a Salomão e que o trecho trata de \"vizinhos\", mas nos vv. 9–17 não aparecem vizinhos; o tema citado não está no texto. Retire \"vizinhos\" ou troque por \"amigos, irmãos e o tolo\".",
+    "(leve) A lição apresenta \"o tolo que é pior que uma ursa roubada dos seus filhotes\", mas o v. 12 diz que é melhor encontrar a ursa do que um tolo; o sentido é equivalente, mas a paráfrase vai além do texto."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

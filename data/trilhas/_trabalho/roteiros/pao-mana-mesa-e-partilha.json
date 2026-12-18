@@ -1,0 +1,170 @@
+{
+ "slug": "pao-mana-mesa-e-partilha",
+ "title": "O pão de cada dia: do maná à Ceia",
+ "family": "imagens",
+ "category": "relacoes",
+ "icon": "emblem",
+ "colors": [
+  "#5a3f1f",
+  "#80602f",
+  "#f5e4b8"
+ ],
+ "cover": "campo",
+ "minutes": 11,
+ "description": "Do maná no deserto ao pão partido à mesa: como a Bíblia usa o pão para falar de confiança diária, de Jesus como alimento e de uma mesa onde ninguém fica com fome.",
+ "need": "Você quer aprender a confiar em Deus para o dia de hoje e a repartir o que tem.",
+ "introducao": "Pão era a base de cada refeição no mundo bíblico, e por isso virou uma das imagens mais fortes da fé. No deserto, o povo recebe o maná a cada manhã e aprende que acumular não adianta. Moisés lembra que não se vive só de pão, Eliseu manda servir vinte pães a cem pessoas e sobra, Jesus diz aos discípulos que deem eles mesmos de comer à multidão e se apresenta como o pão do céu, e Paulo critica uma ceia em que uns se fartam e outros passam fome. Esta trilha percorre esse caminho do maná à mesa. A pergunta: o seu pão de cada dia vem acompanhado de confiança e de partilha?",
+ "levar": [
+  "Ver o maná como escola de confiança diária e de suficiência.",
+  "Entender a fala de Jesus como pão da vida à luz do Antigo Testamento.",
+  "Ligar a mesa cristã à partilha concreta com quem tem pouco."
+ ],
+ "encerramento": "Você seguiu o pão do deserto até a mesa da ceia. Ele chega como dom, é suficiente para hoje e fica melhor quando repartido. Na próxima refeição, agradeça pelo pão e pense em com quem você pode dividi-lo.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Cansados do maná",
+   "passagem": [
+    "NUM",
+    11,
+    4,
+    9
+   ],
+   "apoio": [
+    [
+     "EXO",
+     16,
+     16,
+     18
+    ]
+   ],
+   "chave": [
+    "NUM",
+    11,
+    6
+   ],
+   "foco": "O povo chora de saudade dos peixes, pepinos e cebolas do Egito, esquecendo que lá era escravo, e diz que não aguenta mais olhar para o maná. O texto descreve o maná com carinho: como era, como se moía, como caía com o orvalho. Em Êxodo 16, quem colhia muito não tinha sobra e quem colhia pouco não tinha falta. Pergunta: que dom diário você deixou de enxergar por costume?"
+  },
+  {
+   "titulo": "Não só de pão",
+   "passagem": [
+    "DEU",
+    8,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "MAT",
+     4,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "DEU",
+    8,
+    3
+   ],
+   "foco": "Moisés lembra os quarenta anos no deserto: Deus deixou o povo passar fome e o alimentou com o maná para ensinar que se vive de toda palavra que sai da sua boca. Jesus responde ao tentador com esse versículo. O texto termina com fartura e gratidão (v. 10). Pergunta: do que mais você tem vivido além do pão?"
+  },
+  {
+   "titulo": "Vinte pães para cem homens",
+   "passagem": [
+    "2KI",
+    4,
+    38,
+    44
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     14,
+     16
+    ]
+   ],
+   "chave": [
+    "2KI",
+    4,
+    43
+   ],
+   "foco": "Em tempo de fome, Eliseu salva uma panela envenenada com um punhado de farinha. Depois, um homem traz vinte pães de cevada, e o servo acha absurdo servir cem pessoas: comem e ainda sobra. A cena antecipa a multiplicação dos pães. A lição deve evitar ler o texto como fórmula de prosperidade. Pergunta: o que você acha pouco demais para repartir?"
+  },
+  {
+   "titulo": "Deem-lhes vocês de comer",
+   "passagem": [
+    "MAT",
+    14,
+    13,
+    21
+   ],
+   "apoio": [
+    [
+     "ACT",
+     2,
+     46,
+     46
+    ],
+    [
+     "2CO",
+     8,
+     13,
+     15
+    ]
+   ],
+   "chave": [
+    "MAT",
+    14,
+    16
+   ],
+   "foco": "Jesus estava de luto e procurava um lugar deserto, mas tem compaixão da multidão. Os discípulos querem despedir o povo; ele responde: deem-lhes vocês de comer. Os cinco pães e dois peixes passam pelas mãos de Jesus e pelas dos discípulos, e ainda sobram doze cestos. Atos mostra a igreja partindo o pão nas casas. Pergunta: que 'cinco pães' seus Jesus quer que você coloque nas mãos dele?"
+  },
+  {
+   "titulo": "O pão que desce do céu",
+   "passagem": [
+    "JHN",
+    6,
+    25,
+    34
+   ],
+   "apoio": [
+    [
+     "JHN",
+     6,
+     35,
+     35
+    ]
+   ],
+   "chave": [
+    "JHN",
+    6,
+    33
+   ],
+   "foco": "Depois da multiplicação dos pães, a multidão procura Jesus querendo mais. Ele fala de um alimento que permanece e diz que o verdadeiro pão do céu não veio de Moisés, mas do Pai. Eles pedem: dá-nos sempre desse pão, e logo ele dirá: eu sou o pão da vida. Os ouvintes não são vilões: fazem perguntas sinceras. Pergunta: você busca Jesus pelo que ele dá ou por quem ele é?"
+  },
+  {
+   "titulo": "Uma ceia onde uns têm fome",
+   "passagem": [
+    "1CO",
+    11,
+    17,
+    26
+   ],
+   "apoio": [
+    [
+     "1CO",
+     10,
+     16,
+     17
+    ]
+   ],
+   "chave": [
+    "1CO",
+    11,
+    24
+   ],
+   "foco": "Em Corinto, a ceia do Senhor acontecia numa refeição em que os mais ricos comiam antes e os pobres ficavam com fome. Paulo diz que isso já não é ceia do Senhor e relembra as palavras de Jesus. As tradições cristãs entendem a ceia de modos diferentes; a lição apresenta essas leituras sem tomar partido e foca a partilha. Pergunta: quem fica com fome nas nossas mesas?"
+  }
+ ]
+}

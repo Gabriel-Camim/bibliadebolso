@@ -1,0 +1,74 @@
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% set rail = false %}
+{% block title %}Editar perfil · bibliadebolso.com{% endblock %}
+{% block main %}
+{% set card = community_me() %}
+<form method="post" class="pe" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <header class="pe-head"><h1>Editar perfil</h1><a href="{{ url_for('social.profile', handle=me.handle) }}">Ver como os outros veem</a></header>
+
+  <section class="pe-sec" aria-labelledby="pe-fotos">
+    <h2 id="pe-fotos">Foto e capa</h2>
+    <div class="pe-media">
+      <div class="pe-cover">{% if prefs.cover_media %}<img src="{{ url_for('social.media', media_id=prefs.cover_media) }}" alt="Capa atual" data-preview-cover>{% else %}<img alt="" hidden data-preview-cover>{% endif %}
+        <label class="pe-pick pe-pick-cover">{{ icon('camera', 18) }}<span>{{ 'Trocar capa' if prefs.cover_media else 'Adicionar capa' }}</span><input type="file" name="capa" accept="image/*" hidden data-preview="cover"></label></div>
+      <div class="pe-face"><span data-preview-face-wrap>{{ avatar(card.user_id, card.name, card.avatar_version, 'xl') }}</span>
+        <label class="pe-pick pe-pick-face" aria-label="Trocar foto de perfil">{{ icon('camera', 18) }}<input type="file" name="foto" accept="image/*" hidden data-preview="face"></label></div>
+    </div>
+    {% if prefs.cover_media %}<label class="check pe-remove"><input type="checkbox" name="sem_capa" value="1"> Remover a capa</label>{% endif %}
+    <p class="pe-hint">Capa: <b>1920 × 720 px</b> recomendado, JPG, PNG ou WebP de até 15 MB. A foto de perfil é a mesma da sua conta (quadrada, até 4 MB); fotos grandes são reduzidas.</p>
+  </section>
+
+  <section class="pe-sec" aria-labelledby="pe-sobre">
+    <h2 id="pe-sobre">Sobre você</h2>
+    <div class="pe-grid">
+      <label>Nome<input name="name" value="{{ me.name }}" maxlength="60" required autocomplete="name"></label>
+      <label>Seu @<span class="pe-at"><span aria-hidden="true">@</span><input name="handle" value="{{ me.handle }}" maxlength="24" pattern="[a-z0-9_]{3,24}" required autocapitalize="none" spellcheck="false"></span><small>De 3 a 24 letras minúsculas, números ou _. É o endereço do seu perfil.</small></label>
+      <label>Igreja<input name="church" value="{{ me.church or '' }}" maxlength="80" placeholder="Opcional"></label>
+      <label>Cidade<input name="city" value="{{ me.city or '' }}" maxlength="60" placeholder="Opcional" autocomplete="address-level2"></label>
+      <label class="pe-wide">Bio<textarea name="bio" rows="3" maxlength="280" placeholder="Uma frase sobre você, sua fé ou seu ministério">{{ me.bio or '' }}</textarea></label>
+    </div>
+  </section>
+
+  <section class="pe-sec" aria-labelledby="pe-amizades">
+    <h2 id="pe-amizades">Amizades e privacidade</h2>
+    <div class="pe-grid">
+      <label>Quem pode te pedir amizade<select name="who_can_request">{% for k, v in who_options.items() %}<option value="{{ k }}" {{ 'selected' if prefs.who_can_request == k }}>{{ v }}</option>{% endfor %}</select></label>
+      <label>Quem vê sua lista de amigos<select name="friends_list">{% for k, v in list_options.items() %}<option value="{{ k }}" {{ 'selected' if prefs.friends_list == k }}>{{ v }}</option>{% endfor %}</select></label>
+      <label class="check pe-wide"><input type="checkbox" name="allow_followers" {{ 'checked' if prefs.allow_followers }}><span>Permitir seguidores<small>Quem não é seu amigo pode acompanhar suas publicações marcadas como “Todos”.</small></span></label>
+    </div>
+    <p class="pe-hint">Bio, igreja e cidade seguem a visibilidade da sua conta, que hoje está em <b>{{ {'private': 'privado', 'members': 'membros', 'public': 'público'}[me.visibility] if me.visibility in ('private', 'members', 'public') else me.visibility }}</b>. <a href="{{ url_for('panel.profile_edit') }}">Mudar em Conta</a>. Nunca mostramos seu e-mail.</p>
+  </section>
+
+  <section class="pe-sec" aria-labelledby="pe-niver">
+    <h2 id="pe-niver">Aniversário</h2>
+    <fieldset class="pe-radios"><legend class="visually-hidden">Quem vê o dia do seu aniversário</legend>
+      <label class="check"><input type="radio" name="birthday_visibility" value="amigos" {{ 'checked' if prefs.birthday_visibility == 'amigos' }}><span>Amigos veem o dia e o mês<small>Eles recebem um lembrete no dia. O ano nunca aparece.</small></span></label>
+      <label class="check"><input type="radio" name="birthday_visibility" value="ninguem" {{ 'checked' if prefs.birthday_visibility != 'amigos' }}><span>Ninguém</span></label>
+    </fieldset>
+  </section>
+
+  <section class="pe-sec" id="avisos-email" aria-labelledby="pe-email">
+    <h2 id="pe-email">Avisos por e-mail</h2>
+    <p class="pe-hint">Só o que você ainda não viu no sino, sem o texto das publicações nem dos pedidos de oração.</p>
+    <fieldset class="pe-radios"><legend class="visually-hidden">Frequência</legend>
+      {% for k, label in mail_modes.items() %}<label class="check"><input type="radio" name="email_mode" value="{{ k }}" {{ 'checked' if mail.mode == k }}><span>{{ label }}</span></label>{% endfor %}
+    </fieldset>
+    <fieldset class="gf-rules"><legend>Sobre o quê</legend>
+      {% for k, item in mail_topics.items() %}<label class="check"><input type="checkbox" name="email_topics" value="{{ k }}" {{ 'checked' if k in mail.topic_set }}><span>{{ item[0] }}</span></label>{% endfor %}
+    </fieldset>
+  </section>
+
+  <div class="pe-save"><button class="button primary">Salvar perfil</button><a class="button secondary" href="{{ url_for('social.profile', handle=me.handle) }}">Cancelar</a></div>
+</form>
+{% endblock %}
+{% block community_scripts %}<script>
+document.querySelectorAll('[data-preview]').forEach(input => input.addEventListener('change', () => {
+  const file = input.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file);
+  if (input.dataset.preview === 'cover') { const img = document.querySelector('[data-preview-cover]'); img.src = url; img.hidden = false; }
+  else { document.querySelector('[data-preview-face-wrap]').innerHTML = '<img class="av av-xl" alt="" src="' + url + '">'; }
+}));
+</script>{% endblock %}

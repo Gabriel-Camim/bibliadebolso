@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 19
+SCHEMA_VERSION = 27
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -44,7 +44,14 @@ import reading_plans
 import robots_guard
 import scene_time
 import seo
+import community
+import social
+import friends
+import achievements
+import social_mail
+import staging as staging_demo
 import donations
+import events
 import shop
 import study
 import admin_panels
@@ -128,6 +135,9 @@ def initialize_database(backend):
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name='site_schema_versions'"
     ).fetchone()
     if has_versions and db.execute("SELECT 1 FROM site_schema_versions WHERE version=?", (SCHEMA_VERSION,)).fetchone():
+        if staging_demo.active():
+            staging_demo.seed(db)
+            staging_demo.seed_social(db)
         return
     db.executescript("""
         CREATE TABLE IF NOT EXISTS site_schema_versions(version INTEGER PRIMARY KEY);
@@ -145,6 +155,8 @@ def initialize_database(backend):
     affiliates.init_affiliates(db)
     shop.init_shop(db)
     donations.init_donations(db)
+    community.init_community(db)
+    events.init_events(db)
     melhor_envio.init_oauth(db)
     telemetry.init_telemetry(db)
     crm.init_crm(db)
@@ -154,8 +166,15 @@ def initialize_database(backend):
     prayer.init_prayer(db)
     helpme.init_helpme(db)
     notify.init_notify(db)
+    social.init_social(db)          # depois do painel: usa o perfil único user_profiles
+    friends.init_friends(db)
+    achievements.init_achievements(db)   # depois da comunidade: achievement_posts aponta para posts
+    social_mail.init(db)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
+    if staging_demo.active():
+        staging_demo.seed(db)
+        staging_demo.seed_social(db)
 
 
 def create_app(config=None):
@@ -178,6 +197,9 @@ def create_app(config=None):
     backend = backend or ("turso" if on_render else "sqlite")
     if backend not in {"sqlite", "turso"}:
         raise ValueError("DATABASE_BACKEND deve ser sqlite ou turso.")
+    if staging_demo.active() and backend == "turso":
+        # A demonstração da comunidade entra como o dono com um toque: nunca perto de um banco com dados reais.
+        raise RuntimeError("STAGING=1 só funciona com banco SQLite local e descartável.")
     secret = options.get("SECRET_KEY") or os.getenv("SECRET_KEY")
     if backend == "sqlite":
         # Uma pasta gravável não prova que ela sobreviverá ao próximo deploy.
@@ -215,9 +237,13 @@ def create_app(config=None):
     app.before_request(core.protect_forms)
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
+    community.init_app(app)
+    staging_demo.init_app(app)
+    social.init_app(app)
+    friends.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -429,6 +455,9 @@ def create_app(config=None):
         if request.endpoint == "panel.avatar_upload":        # foto de celular grande: volta ao perfil com o motivo
             flash("A foto passa de 4 MB. Escolha uma menor ou tire um print dela.")
             return redirect(url_for("panel.profile_edit"), code=303)
+        if (request.endpoint or "").startswith("social."):   # fotos da comunidade: volta ao formulário dizendo o limite
+            flash("As imagens passam do limite deste envio (15 MB cada, 48 MB no total). Escolha arquivos menores.")
+            return redirect(request.full_path.rstrip("?"), code=303)
         return readable_error(error)
 
     @app.errorhandler(HTTPException)

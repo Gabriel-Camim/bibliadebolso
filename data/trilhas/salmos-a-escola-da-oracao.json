@@ -1,0 +1,1249 @@
+{
+ "slug": "salmos-a-escola-da-oracao",
+ "title": "Salmos: 150 jeitos de falar com Deus",
+ "family": "livros",
+ "description": "Quinze salmos em ordem, da oração da manhã ao último aleluia, passando por lamento, confissão, inveja, saudade, memória, gratidão, raiva e louvor.",
+ "need": "Você quer orar com mais verdade e aprender com os Salmos a levar a Deus todo tipo de sentimento.",
+ "introducao": "Os Salmos foram o livro de orações de Israel e continuaram sendo o de Jesus e da igreja. Neles cabe tudo: alegria, culpa, saudade, inveja, medo da morte, raiva contra quem fez mal, gratidão e assombro diante da criação. Quem ora com eles aprende que não precisa arrumar os sentimentos antes de falar com Deus. Esta trilha percorre quinze salmos na ordem do livro, do Salmo 5 ao 150, e trata cada um como uma lição de uma escola: como começar, como reclamar, como confessar, como esperar, como agradecer. Repare que o livro começa falando de um caminho, no Salmo 1, e termina com tudo o que respira louvando. No meio está a vida inteira.",
+ "levar": [
+  "Usar os Salmos como palavras emprestadas para orar, inclusive quando faltam as próprias.",
+  "Saber que lamento, confissão e até raiva podem ser levados a Deus com honestidade.",
+  "Perceber o movimento do livro, que vai do lamento ao louvor de tudo o que respira."
+ ],
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#3b2f55",
+  "#584a7c",
+  "#efe1c4"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você passou por quinze salmos e por quase todos os sentimentos humanos. A escola não termina aqui: os Salmos são para serem rezados de novo, em outras fases da vida. Escolha um deles para levar nesta semana e volte a ele sempre que as suas palavras acabarem.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "De manhã ouvirás a minha voz",
+   "passagem": [
+    "PSA",
+    5,
+    1,
+    12
+   ],
+   "chave": [
+    "PSA",
+    5,
+    3
+   ],
+   "apoio": [
+    [
+     "PSA",
+     1,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Antes de o dia pedir qualquer coisa de você, o salmista já falou com Deus. Este salmo é uma oração de começo de manhã, simples e honesta. Ele não esconde o medo nem o incômodo com o que está ao redor. Leia como quem aprende a orar.",
+   "contexto": "O Salmo 5 leva o nome de Davi e traz uma indicação musical: era para o mestre de música, com as flautas (v. 1). Isso sugere que era usado com música, talvez no culto. Ele aparece logo no começo do livro, que muitos chamam de escola da oração. O Salmo 1 abre o livro com a imagem de quem medita na lei de dia e de noite; o Salmo 5 mostra alguém que, de manhã, põe essa vida de oração em prática. O cenário é de conflito: há inimigos, mentira e lisonja (v. 9). Mesmo assim, o salmista não começa pelos inimigos. Começa por Deus, a quem chama de ‘meu Rei e meu Deus’.",
+   "ensinamento": [
+    "O salmista fala de um jeito direto: \"Dê ouvidos às minhas palavras, SENHOR\" (v. 1). Ele também pede: \"Considere a minha meditação\". Isso pode indicar que ele quer ser ouvido não só no que diz em voz alta, mas também no que carrega por dentro. Depois vem o centro do salmo: \"SENHOR, de manhã você ouvirá a minha voz. De manhã apresentarei meus pedidos a você, e aguardarei com expectativa\" (v. 3). Orar de manhã é entregar o dia antes de começá-lo. Os pedidos são colocados diante de Deus, e então vem a espera. Esperar com expectativa não é ficar parado: é olhar para a frente, atento, como quem acredita que será ouvido.",
+    "Nos versículos 4 a 6, o salmista lembra quem é Deus: \"O mal não pode habitar com você\" (v. 4). Isso não é um recado de medo, e sim de segurança. Quem sofre com mentira e violência precisa saber que Deus não é cúmplice delas. Em seguida, ele não se apresenta como alguém perfeito. Entra na casa de Deus \"pela abundância do seu amor leal\" (v. 7), não por mérito próprio. Depois pede: \"Guie-me, SENHOR, na sua justiça\" e \"Torne reto o seu caminho diante de mim\" (v. 8). Num ambiente de gente enganadora, o que ele mais quer é não perder o caminho.",
+    "O salmo termina em alegria: \"alegrem-se todos os que se refugiam em você\" (v. 11). O refúgio aparece como lugar de abrigo, e a imagem final é a de um escudo que cerca (v. 12). Aqui o Salmo 1 ajuda a ler: quem medita na lei de dia e de noite é como uma árvore plantada junto a correntes de águas (Sl 1:2-3). A oração da manhã pode ser vista como uma das raízes dessa árvore. Não é uma garantia de que o dia será fácil, mas um jeito de começá-lo sabendo em quem se apoiar."
+   ],
+   "palavra_chave": {
+    "termo": "Aguardar com expectativa (hebraico tsafah)",
+    "texto": "O verbo hebraico por trás de ‘aguardar com expectativa’ no v. 3 pode ter o sentido de vigiar, olhar à distância, como alguém que fica atento para ver algo chegar. Por isso a espera do salmista não parece passiva: ele apresenta o pedido e permanece de olhos abertos para a resposta."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      1,
+      2,
+      3
+     ],
+     "texto": "O Salmo 1 fala de quem medita na lei do SENHOR de dia e de noite e é como uma árvore junto a correntes de águas. O Salmo 5 mostra um momento concreto dessa vida: a conversa com Deus de manhã."
+    },
+    {
+     "ref": [
+      "PSA",
+      63,
+      1,
+      1
+     ],
+     "texto": "\"Ó Deus, tu és o meu Deus. Eu te buscarei intensamente.\" Outro salmo de Davi que expressa um desejo intenso de buscar a Deus, a mesma disposição de quem ora no Salmo 5."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      22,
+      23
+     ],
+     "texto": "Lamentações diz que as misericórdias do SENHOR \"se renovam a cada manhã\". A manhã aparece de novo como o tempo em que o amor de Deus se renova."
+    },
+    {
+     "ref": [
+      "MRK",
+      1,
+      35,
+      35
+     ],
+     "texto": "Marcos conta que Jesus, de madrugada, saiu para um lugar deserto, onde ficou orando. É um exemplo de começar o dia diante de Deus."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      6
+     ],
+     "texto": "Paulo convida a apresentar a Deus os pedidos em oração, com ações de graças. É o mesmo gesto do v. 3: pôr os pedidos diante de Deus em vez de carregá-los sozinho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns leitores veem o Salmo 5 como uma oração matinal, porque o v. 3 repete ‘de manhã’ duas vezes. Outros preferem ler a expressão de modo mais amplo, como sinal de uma oração feita com urgência e confiança."
+   },
+   "pergunta": "O que eu poderia apresentar a Deus amanhã cedo, e o que significaria esperar com expectativa?",
+   "pergunta_grupo": "Como cada um de nós costuma começar o dia, e o que mudaria se começássemos entregando o dia a Deus?",
+   "pratica": "Amanhã, antes de olhar o celular, diga em voz baixa o v. 3. Depois apresente a Deus duas ou três coisas do seu dia e fique um minuto em silêncio, esperando.",
+   "oracao": "Senhor, de manhã eu venho a ti. Escuta as minhas palavras e também o que não sei dizer. Guia o meu caminho, torna reto o que estiver torto diante de mim. Que eu me refugie em ti e comece o dia com alegria. Amém.",
+   "frase": "De manhã apresentarei meus pedidos a você, e aguardarei com expectativa. (Sl 5:3)"
+  },
+  {
+   "titulo": "Os céus falam, a lei alegra",
+   "passagem": [
+    "PSA",
+    19,
+    1,
+    14
+   ],
+   "chave": [
+    "PSA",
+    19,
+    14
+   ],
+   "apoio": [],
+   "abertura": "Existe uma voz que nunca usa palavras comuns, mas que o salmo diz ser ouvida em toda parte. O Salmo 19 começa olhando para cima e termina olhando para dentro. No meio do caminho, ensina a ler dois livros de Deus: o céu e a sua Palavra.",
+   "contexto": "O salmo é atribuído a Davi e dedicado ao mestre de música (v. 1). O título indica que ele foi entregue a quem dirigia a música, e muitos leitores interpretam isso como sinal de uso em momentos de adoração, embora o texto não diga isso. Muitos estudiosos notam três movimentos: a criação (v. 1-6), a lei (v. 7-11) e a oração pessoal (v. 12-14). Alguns debatem se eram dois poemas unidos ou um só desde o início. De todo modo, o resultado é uma peça só, que vai do alto do céu ao fundo do coração. Para o povo de Israel, a \"lei\" não era apenas uma lista de regras. Era ensino, caminho e sinal da aliança com Deus. Por isso o salmo usa vários nomes para ela: lei, aliança, preceitos, mandamento, ordenanças.",
+   "ensinamento": [
+    "O salmo abre com um paradoxo: \"Dia após dia eles jorram palavras, e noite após noite eles revelam conhecimento\" (v. 2). Ao mesmo tempo, o texto diz que não há fala nem linguagem onde a voz deles não seja ouvida (v. 3), e que ela saiu por toda a terra (v. 4). O céu não usa vocabulário, mas ensina. O sol aparece como um noivo saindo do seu aposento (v. 5), cheio de alegria. A criação não é Deus, mas aponta para ele. Quem presta atenção ao céu aprende humildade e espanto.",
+    "Depois a cena muda, sem aviso, para a lei do SENHOR. Uma leitura possível, e que é da lição, não do salmo, é que o céu fala a todos e a Palavra ensina de modo mais próximo e detalhado. A lei é \"perfeita, que restaura a alma\", e a aliança \"dá sabedoria aos simples\" (v. 7). Os preceitos são retos, \"que alegram o coração\", e o mandamento \"ilumina os olhos\" (v. 8). Repare nos verbos: a lei aqui não pesa, ela renova. Por isso é desejável como o ouro e \"mais doces do que o mel\" (v. 10). O sol aquece tudo (v. 6); a Palavra aquece por dentro. Cristãos de diferentes tradições leem as Escrituras de modos próprios, mas todos podem reconhecer nelas uma voz que orienta e consola.",
+    "Quem lê assim acaba se perguntando: \"Quem pode discernir os próprios erros?\" (v. 12). A luz da Palavra revela o que a gente não via. O salmista pede perdão pelos erros ocultos e proteção contra os pecados presunçosos (v. 12-13). Podemos ler esse pedido como um gesto de confiança, e não de culpa: quem ora assim parece saber que precisa de ajuda para se ver. Essa é uma interpretação, pois o texto não descreve o estado de ânimo do salmista. Termina com uma oração simples: que as palavras da boca e a meditação do coração sejam aceitáveis diante de Deus, \"minha rocha e meu redentor\" (v. 14)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      1,
+      20,
+      20
+     ],
+     "texto": "Paulo diz que os atributos invisíveis de Deus são vistos e percebidos por meio das coisas criadas. É o mesmo ponto do salmo: a criação aponta para quem a fez."
+    },
+    {
+     "ref": [
+      "PSA",
+      119,
+      103,
+      103
+     ],
+     "texto": "O Salmo 119 também fala da doçura da palavra de Deus: \"mais do que o mel à minha boca\". Reforça a imagem do v. 10 do nosso salmo."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      23,
+      24
+     ],
+     "texto": "Aqui o salmista pede que Deus o examine e conheça seu coração. Combina com o pedido do Salmo 19 de ser perdoado dos erros que ele mesmo não vê."
+    },
+    {
+     "ref": [
+      "PSA",
+      8,
+      3,
+      4
+     ],
+     "texto": "Ao contemplar os céus, o salmista se pergunta o que é o homem para que Deus pense nele. É o espanto que nasce de olhar para cima, como no início do Salmo 19."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos notam que o salmo muda de estilo entre os v. 6 e 7, e alguns propõem que dois poemas foram unidos. Outros veem uma única composição, com a criação e a lei lado a lado de propósito. O texto não resolve a questão."
+   },
+   "pergunta": "Que \"erro oculto\" você pode pedir a Deus que mostre, com calma e sem medo?",
+   "pergunta_grupo": "Em que momentos o céu ou a natureza nos ajudou a orar, e como a Palavra completa essa experiência?",
+   "pratica": "Hoje, saia por alguns minutos e olhe para o céu em silêncio. Depois leia o v. 14 devagar como oração, antes de falar ou de iniciar uma tarefa.",
+   "oracao": "Senhor, os céus anunciam a tua obra e a tua Palavra renova a minha alma. Mostra-me o que não consigo ver em mim e perdoa. Guarda minhas palavras e meus pensamentos. Tu és minha rocha e meu redentor. Amém.",
+   "frase": "Que as palavras da minha boca e a meditação do meu coração sejam aceitáveis à sua vista. (Sl 19:14)"
+  },
+  {
+   "titulo": "Meu Deus, por que me desamparou?",
+   "passagem": [
+    "PSA",
+    22,
+    1,
+    24
+   ],
+   "apoio": [
+    [
+     "MRK",
+     15,
+     33,
+     34
+    ]
+   ],
+   "abertura": "Algumas orações não começam com gratidão. Começam com uma pergunta que dói. O Salmo 22 abre com palavras que Jesus repetiu na cruz. Antes de pensar em respostas, vale ouvir o que o salmista diz e como ele continua falando com Deus.",
+   "contexto": "O salmo é atribuído a Davi e traz uma indicação musical: deveria ser cantado com a melodia ‘A Corça da Manhã’. Isso sugere que o lamento era cantado, talvez em comunidade, e não escondido. O texto alterna queixa e lembrança. Primeiro vem o silêncio de Deus (v. 1-2), depois a memória dos pais que foram livrados (v. 4-5), depois o contraste: o salmista se sente desprezado (v. 6) e cercado por inimigos descritos como touros, leões e cães (v. 12-16). No fim, a partir do v. 22, o tom muda e o lamento vira louvor. Os evangelhos contam que Jesus pronunciou a primeira frase do salmo na cruz, quando houve trevas da sexta até a nona hora (Mc 15:33-34).",
+   "ensinamento": [
+    "O salmo começa com uma queixa direta: \"Meu Deus, meu Deus, por que me desamparou?\" (v. 1). Repare que o salmista ainda diz ‘meu Deus’, duas vezes. A dor é real, mas a conversa não foi cortada. Ele clama de dia e de noite, e \"não me calo\" (v. 2). Orar assim é uma forma de fé: continuar falando com Deus mesmo quando não se sente a presença dele.",
+    "Depois o salmo faz um vaivém. Ele lembra que os pais confiaram e foram livrados (v. 4-5), mas logo diz: \"eu sou verme, e não homem\" (v. 6). Fala de zombaria, de ossos desconjuntados, de força seca como barro (v. 14-15). E há detalhes que os cristãos leem em Jesus: \"Eles traspassaram minhas mãos e meus pés\" (v. 16) e \"Eles dividem as minhas vestes entre si\" (v. 18). Cristãos de diferentes tradições veem nesses versos uma ligação com a paixão de Jesus. Também veem nela a razão de ele ter orado com as palavras do salmo, assumindo o lamento de quem sofre.",
+    "A virada chega no fim. Do pedido urgente (v. 19-21) o salmista passa ao louvor: \"Declararei o seu nome aos meus irmãos\" (v. 22). E diz algo que sustenta todo o lamento: Deus \"não desprezou nem abominou a aflição do aflito\" e, \"quando ele clamou, ele ouviu\" (v. 24). O texto não explica por que a dor veio. Ele afirma que Deus ouve. O lamento, no fim, não é o oposto da esperança, é o caminho por onde ela passa."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      15,
+      34,
+      34
+     ],
+     "texto": "Jesus clama: \"Deus meu, Deus meu, por que me desamparaste?\" Ao usar a abertura do Salmo 22, ele ora o lamento de Israel, e muitos cristãos veem aí Deus ao lado de quem sofre."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      24,
+      24
+     ],
+     "texto": "João lembra que os soldados lançaram sortes sobre a túnica de Jesus, e liga a cena à Escritura, que diz: \"Lançaram sortes sobre a minha roupa.\" É a leitura cristã do v. 18 do salmo."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "\"Até quando, SENHOR? Você se esquecerá de mim para sempre?\" é outro lamento que fala com Deus sem esconder a dor. Mostra que esse modo de orar é comum nos Salmos."
+    },
+    {
+     "ref": [
+      "HEB",
+      2,
+      12,
+      12
+     ],
+     "texto": "O autor de Hebreus põe na boca de Jesus as palavras do v. 22: \"Declararei o teu nome aos meus irmãos.\" Cristãos leem aí a virada do salmo, do lamento ao louvor, em Cristo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos observam que vários salmos de lamento terminam em confiança ou louvor, como acontece aqui a partir do v. 22. Essa observação vem de estudos sobre o livro dos Salmos, não do texto da passagem. Há quem veja nisso um padrão da oração de Israel, e há quem o veja como resultado da forma como os salmos foram reunidos."
+   },
+   "pergunta": "Que queixa você tem guardado em silêncio e ainda não levou a Deus com honestidade?",
+   "pergunta_grupo": "Por que é importante que a comunidade tenha espaço para lamentar, e não só para celebrar?",
+   "pratica": "Escreva hoje uma oração curta de lamento, no estilo do salmo: uma queixa, uma lembrança de como Deus já agiu e um pedido. Termine com o v. 24.",
+   "oracao": "Deus meu, às vezes eu não sinto você por perto. Ainda assim, falo com você. Recebo minha dor, minhas perguntas e meu cansaço. Lembra-me de que você ouve quem clama. Amém.",
+   "frase": "Ele não desprezou a aflição do aflito; quando ele clamou, ele ouviu. (Sl 22:24)",
+   "chave": [
+    "PSA",
+    22,
+    1
+   ]
+  },
+  {
+   "titulo": "O choro dura uma noite",
+   "passagem": [
+    "PSA",
+    30,
+    1,
+    12
+   ],
+   "chave": [
+    "PSA",
+    30,
+    5
+   ],
+   "apoio": [],
+   "abertura": "Quem já saiu de uma noite muito longa sabe como a manhã parece diferente. Este salmo é a voz de alguém que olha para trás depois de ser tirado do fundo. Ele não esquece a dor para agradecer. Agradece lembrando o caminho inteiro.",
+   "contexto": "O título do salmo o chama de ‘Cântico para a Dedicação do Templo’, de Davi (v. 1). Os estudiosos discutem a que dedicação ele se refere, e o texto não resolve isso. O que está claro é o relato: o salmista clamou, foi curado e foi tirado do Seol, o lugar dos mortos no pensamento hebraico (v. 2-3). Depois ele convida os fiéis a cantar com ele (v. 4). É um salmo de gratidão pessoal que se torna canto da comunidade. Ele conta uma história com começo, meio e fim: segurança, queda, clamor e dança.",
+   "ensinamento": [
+    "O salmo começa pelo fim: \"Eu te exaltarei, SENHOR, pois tu me levantaste\" (v. 1). Só depois volta ao tempo difícil. A gratidão madura funciona assim. Ela olha para o caminho inteiro e não apaga as partes escuras. O salmista lembra a doença, o clamor e o medo da cova (v. 2-3). Agradecer, aqui, é contar a história completa.",
+    "No meio vem uma confissão honesta: \"Eu jamais serei abalado\" (v. 6). Ele diz que pensou isso na prosperidade. Depois reconhece que a montanha firme era favor de Deus, e que, quando Deus escondeu o rosto, ele ficou perturbado (v. 7). Não é uma acusação contra Deus. É o salmista percebendo que confiava na própria estabilidade. A crise o devolveu ao clamor (v. 8-10), e o clamor é uma forma de oração, até a que vem com medo e perguntas.",
+    "O v. 5 é famoso: \"O choro pode durar uma noite, mas a alegria vem pela manhã.\" Ele nasce de uma experiência vivida e olhada de trás. Por isso é um verso para dizer depois, e com cuidado. Dito a quem ainda chora, pode soar como pressa. Há noites longas, e o próprio salmo dá espaço para o pranto e para o silêncio de Deus. A manhã é promessa sobre o amor de Deus, não um prazo para a dor de ninguém. Quando ela chega, o pranto vira dança e o pano de saco dá lugar à alegria (v. 11), para que o coração \"cante louvores\" e \"não se cale\" (v. 12)."
+   ],
+   "palavra_chave": {
+    "termo": "Seol (hebraico sheol)",
+    "texto": "É o nome hebraico para o lugar dos mortos, entendido como sombra e silêncio. Por isso o salmista pergunta se o pó pode louvar a Deus (v. 9). Ser tirado do Seol (v. 3) é voltar da beira da morte para o canto."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "Quem semeia com lágrimas colhe com alegria. É outro salmo que liga choro e canto, como a virada do pranto em dança."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      10
+     ],
+     "texto": "Fala de um Deus lento para se irar e cheio de bondade, o que combina com a ideia de que a ira dura um momento e o favor, a vida inteira."
+    },
+    {
+     "ref": [
+      "ISA",
+      61,
+      3,
+      3
+     ],
+     "texto": "Isaías anuncia um óleo de alegria no lugar de luto. É a mesma imagem de trocar as roupas do pranto pelas da alegria."
+    },
+    {
+     "ref": [
+      "JHN",
+      16,
+      20,
+      20
+     ],
+     "texto": "Jesus diz aos discípulos que a tristeza deles se tornará alegria. A virada do pranto em alegria aparece de novo, agora no centro do Evangelho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O título liga o salmo à ‘Dedicação do Templo’, mas o texto não diz qual dedicação. Estudiosos discutem se foi uma celebração posterior que reaproveitou o canto de Davi. Seja como for, uma experiência pessoal de cura virou oração da comunidade."
+   },
+   "pergunta": "Que noite minha já virou manhã, e já agradeci por ela?",
+   "pergunta_grupo": "Como podemos usar o v. 5 para consolar alguém sem apressar a dor dessa pessoa?",
+   "pratica": "Escolha uma fase difícil que já passou. Escreva em poucas linhas como foi e como Deus esteve nela. Depois agradeça em voz alta, como o v. 12.",
+   "oracao": "Senhor, meu Deus, tu me levantaste quando eu não sabia como. Lembra-me das noites que já viraram manhã. Sê perto de quem ainda chora. Que o meu coração cante e não se cale. Amém.",
+   "frase": "O choro pode durar uma noite, mas a alegria vem pela manhã. (Sl 30:5)"
+  },
+  {
+   "titulo": "Quando me calei, meus ossos definharam",
+   "passagem": [
+    "PSA",
+    32,
+    1,
+    11
+   ],
+   "chave": [
+    "PSA",
+    32,
+    5
+   ],
+   "apoio": [
+    [
+     "1JN",
+     1,
+     8,
+     9
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece o peso de guardar algo por dentro. Um erro não confessado, uma mentira que cresceu, uma culpa que ninguém vê. O Salmo 32 fala disso com franqueza e mostra o que acontece quando o silêncio termina.",
+   "contexto": "O salmo é atribuído a Davi e traz a indicação de ‘salmo contemplativo’, um poema para ensinar e meditar (v. 1). Ele abre com duas bem-aventuranças: uma sobre quem tem a desobediência perdoada e o pecado coberto (v. 1), outra sobre quem não tem a iniquidade imputada e em cujo espírito não há engano (v. 2). Depois volta no tempo e conta a experiência de quem tentou esconder o erro. A palavra ‘Selá’ aparece três vezes (v. 4, 5 e 7) e costuma ser entendida como uma pausa ou marca musical, mas seu sentido exato não é certo. A tradição cristã liga o salmo à história de Davi após seu grave pecado, mas o texto em si não cita o episódio. O que ele oferece é a experiência de qualquer pessoa que já carregou culpa.",
+   "ensinamento": [
+    "O salmista descreve o silêncio como algo que adoece: \"Quando me calei, meus ossos definharam por causa do meu gemer o dia todo\" (v. 3). A culpa guardada não fica só na cabeça. Ele a sente no corpo, no cansaço, na falta de força. \"Minha força se esgotou no calor do verão\" (v. 4). O texto não diz que todo sofrimento físico vem de pecado, mas descreve o peso real de esconder o que precisa ser dito.",
+    "Então vem a virada, em poucas palavras: \"Reconheci o meu pecado a ti. Não escondi a minha iniquidade\" (v. 5). Repare na ordem. Ele decide confessar, e o perdão já aparece em seguida: \"tu perdoaste a iniquidade do meu pecado\". A confissão aqui não é um preço a pagar. É abrir a porta para um Deus que já está perto. Cristãos de diferentes tradições vivem esse gesto de formas diferentes: a sós com Deus na oração, diante de um irmão ou pastor de confiança, ou no sacramento da confissão. O salmo e 1 João 1:9 apontam para o essencial: ser sincero e confiar que Deus é fiel e justo para perdoar.",
+    "Depois o próprio Deus fala: \"Eu o instruirei e o ensinarei no caminho em que você deve andar. Eu o aconselharei com os meus olhos sobre você\" (v. 8). É a imagem de um guia próximo, que orienta com um olhar. Por isso o aviso: \"Não sejam como o cavalo ou como a mula\" (v. 9), animais controlados por ‘freio e cabresto’, senão não se aproximam. Deus não quer conduzir à força. Quer um coração que escute. O salmo termina em alegria (v. 11), e não em culpa."
+   ],
+   "palavra_chave": {
+    "termo": "Bem-aventurado (hebraico ashrê)",
+    "texto": "A palavra que abre o salmo (v. 1) descreve uma pessoa feliz, em boa condição, aprovada. Não é só um sentimento passageiro. O salmo mostra que essa felicidade nasce de ser perdoado, e não de nunca ter falhado."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1JN",
+      1,
+      9,
+      9
+     ],
+     "texto": "\"Se confessarmos os nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.\" O Novo Testamento repete o movimento do salmo: confessar e ser perdoado."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      1,
+      4
+     ],
+     "texto": "Outro salmo atribuído a Davi, em que ele pede misericórdia e reconhece o próprio pecado diante de Deus. Os dois salmos se iluminam."
+    },
+    {
+     "ref": [
+      "PRO",
+      28,
+      13,
+      13
+     ],
+     "texto": "\"Quem esconde os seus pecados não prospera, mas quem os confessa e abandona encontra misericórdia.\" Provérbios resume em uma frase o que o salmo viveu."
+    },
+    {
+     "ref": [
+      "ROM",
+      4,
+      6,
+      8
+     ],
+     "texto": "Paulo cita o início do Salmo 32 para falar do perdão que Deus concede. Mostra que essa bem-aventurança vem da graça."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Paulo cita os versículos 1 e 2 deste salmo em Romanos 4, para falar da pessoa a quem Deus não atribui pecado. É um exemplo de como um poema de Davi foi retomado no Novo Testamento para falar de perdão."
+   },
+   "pergunta": "O que eu tenho guardado em silêncio que está pesando, e a quem posso começar a contar?",
+   "pergunta_grupo": "Como uma comunidade pode ser um lugar onde confessar não dá medo, e sim alívio?",
+   "pratica": "Reserve dez minutos hoje. Leia o v. 5 devagar e diga a Deus, com suas palavras, o que você tem guardado. Se precisar, procure alguém de confiança.",
+   "oracao": "Senhor, tenho carregado coisas em silêncio e estou cansado. Hoje abro o coração diante de ti. Recebe o que eu digo e perdoa. Ensina-me o caminho com o teu olhar, e que eu escute sem precisar de freio. Amém.",
+   "frase": "Reconheci o meu pecado a ti. Não escondi a minha iniquidade. (Sl 32:5)"
+  },
+  {
+   "titulo": "Não se irrite, entregue o caminho",
+   "passagem": [
+    "PSA",
+    37,
+    1,
+    11
+   ],
+   "chave": [
+    "PSA",
+    37,
+    5
+   ],
+   "apoio": [
+    [
+     "MAT",
+     5,
+     5,
+     5
+    ]
+   ],
+   "abertura": "Quase todo mundo já sentiu isso: alguém age mal, se dá bem, e a gente fica remoendo. O Salmo 37 conhece essa irritação. Em vez de mandar a gente engolir o sentimento, ele aponta outro caminho para o coração.",
+   "contexto": "O Salmo 37 é atribuído a Davi e tem um tom de conselho, como o de alguém mais velho falando com quem está aflito. Muitos estudiosos o classificam como salmo de sabedoria. Ele trata de uma pergunta antiga: por que parece dar certo a vida de quem faz o mal? O salmo pode ser lido como um convite a olhar para Deus e a ver o tempo com outros olhos. Repare na expressão que abre o salmo e volta nos v. 7 e 8: \"não se irrite\". A promessa da \"terra\" lembra a herança de Israel, e pode ser lida como uma imagem de vida segura e em paz com Deus, já que o texto fala de \"habite na terra e desfrute de pastagem segura\" (v. 3) e de herdar a terra (v. 9 e 11).",
+   "ensinamento": [
+    "O salmo começa com uma ordem: \"Não se irrite por causa dos malfeitores\" (v. 1). Não diz que o mal não importa. Diz que a irritação não deve mandar em nós. O v. 8 explica o motivo: \"isso só leva à prática do mal\". Quem vive revoltado com a injustiça alheia corre o risco de ser moldado por ela. O salmista também lembra que a prosperidade dos injustos é passageira: eles serão cortados \"como a relva\" (v. 2).",
+    "Em lugar da irritação, vêm verbos de uma vida inteira: confiar, fazer o bem, deleitar-se, entregar, descansar, esperar (v. 3-7). O v. 4 diz: \"Deleite-se também no SENHOR, e ele concederá a você os desejos do seu coração\". Não é um cheque em branco para qualquer vontade. A frase vem depois de confiar e fazer o bem, e liga o deleite em Deus ao que o coração passa a desejar. \"Entregue o seu caminho ao SENHOR\" (v. 5) é soltar o que não podemos controlar, sem fingir que a injustiça não dói. O salmo promete que Deus fará a justiça brilhar \"como a luz\" (v. 6).",
+    "O v. 11 diz: \"Mas os humildes herdarão a terra, e se deleitarão na abundância de paz\". Jesus retoma essa linha nas bem-aventuranças: \"Bem-aventurados os mansos, pois eles herdarão a terra\" (Mt 5:5). Cristãos de diferentes tradições entendem de modos variados o que é essa herança, se já agora, se plenamente no fim. Em todos os casos, o centro é o mesmo: a paz não vem de vencer a disputa, mas de pertencer a Deus e esperar nele."
+   ],
+   "palavra_chave": {
+    "termo": "Entregar (hebraico gol)",
+    "texto": "O verbo traduzido por \"Entregue\" no v. 5 corresponde, em hebraico, a um verbo que significa literalmente ‘rolar’. Muitos leitores veem aí a imagem de rolar o próprio caminho, com seus pesos e preocupações, sobre o SENHOR. É uma leitura comum, não a única. Em qualquer caso, não é largar tudo de qualquer jeito, é pôr nas mãos de alguém em quem se confia."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      3,
+      5,
+      6
+     ],
+     "texto": "\"Confie no SENHOR de todo o seu coração\" é o mesmo convite do Salmo 37: não se apoiar só no próprio entendimento e deixar Deus endireitar as veredas."
+    },
+    {
+     "ref": [
+      "PSA",
+      73,
+      2,
+      3
+     ],
+     "texto": "O salmista confessa que quase tropeçou ao ter inveja dos arrogantes e ver a prosperidade dos ímpios. É a mesma tentação do Salmo 37, vivida de dentro."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro diz: \"Lancem sobre ele todas as suas preocupações, porque ele cuida de vocês\". É um eco do \"entregue o seu caminho\" no Novo Testamento."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo pede que não busquemos vingança, mas deixemos lugar para a ira de Deus. Também aqui o julgamento é entregue às mãos de Deus."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      5,
+      5
+     ],
+     "texto": "Jesus diz que os mansos herdarão a terra, quase com as palavras do v. 11. Ele mostra que o salmo continua vivo no seu ensino."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos reconhecem no Salmo 37 traços de poema acróstico, em que os versos seguem a ordem das letras do alfabeto hebraico. Os detalhes da estrutura e a razão dessa forma são discutidos. Alguns propõem que ajudaria a memorizar, mas isso é uma hipótese, não algo comprovado."
+   },
+   "pergunta": "Que irritação com a injustiça alheia tem roubado a minha paz, e como entregar isso sem fingir que não importa?",
+   "pergunta_grupo": "Em que situações é difícil não se irritar quando vemos o mal prosperar, e o que nos ajuda a esperar em Deus sem ficar parados?",
+   "pratica": "Escolha hoje uma situação injusta que o irrita. Escreva-a em um papel, leia o v. 5 em voz alta e entregue a Deus em oração. Depois, faça um pequeno bem a alguém.",
+   "oracao": "Senhor, tu vês o que me irrita e sabes que isso me pesa. Não quero fingir que não importa. Entrego a ti este caminho. Ensina-me a confiar, a fazer o bem e a me deleitar em ti, até que o meu coração aprenda a descansar. Amém.",
+   "frase": "Entregue o seu caminho ao SENHOR; confie também nele, e ele o fará. (Sl 37:5)"
+  },
+  {
+   "titulo": "Tu coroas o ano com a tua fartura",
+   "passagem": [
+    "PSA",
+    65,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     26,
+     26
+    ]
+   ],
+   "abertura": "Quando foi a última vez que você agradeceu por um prato de comida? O Salmo 65 começa no templo, com perdão e oração, e termina no campo, com chuva, trigo e colinas em festa. Para o salmista, as duas coisas vêm da mesma mão.",
+   "contexto": "O Salmo 65 é um cântico atribuído a Davi, feito para ser cantado em Sião, o monte do templo em Jerusalém. Ele tem três movimentos. Primeiro, o povo vem diante de Deus com votos e confissão (v. 1-4). Depois, Deus aparece como quem responde com poder: forma os montes e acalma o rugido dos mares (v. 5-8). Por fim, o olhar desce para a terra cultivada (v. 9-13). Na vida do povo de Israel, uma colheita boa dependia da chuva no tempo certo. Por isso o salmo trata a fartura da mesa como assunto de oração, não como mero acaso do clima.",
+   "ensinamento": [
+    "O salmo não começa pela comida. Começa com a oração: \"Ó tu que ouves a oração, a ti virão todos os homens\" (v. 2). Logo depois vem uma confissão honesta: \"Os pecados me sobrepujaram, mas tu expiaste as nossas transgressões\" (v. 3). Antes de agradecer pelo pão, o salmista se reconhece alguém que precisa de perdão. Cristãos de diferentes tradições entendem o perdão de maneiras próprias, mas todos podem ouvir aqui o mesmo convite: chegar a Deus sem fingir.",
+    "Depois o Deus que perdoa aparece como o Deus que cuida da terra. \"Tu visitas a terra, e a regas\" (v. 9). \"Tu encharcas os seus sulcos\" (v. 10). Repare nos verbos: visitar, regar, encharcar, amolecer, abençoar. É um Deus de trabalho paciente, que cuida do solo antes de qualquer colheita. O agricultor também trabalha, e o salmo não o ignora. Mas ele lembra que a chuva e o crescimento não são produzidos por ninguém na lavoura. Quem planta recebe mais do que fabrica.",
+    "O final é uma festa. \"Tu coroas o ano com a tua fartura\" (v. 11). As colinas \"se vestem de alegria\", e os vales \"gritam de alegria\" e cantam (v. 12-13). A própria criação louva. Jesus segue esse mesmo olhar quando diz: \"Observem as aves do céu, que não semeiam, não colhem, nem ajuntam em celeiros. O seu Pai celestial as alimenta\" (Mt 6:26). O salmo e Jesus nos ensinam a ver o pão de cada dia como presente. Isso não é convite à preguiça nem ao desperdício. É convite à gratidão e ao cuidado com a terra que Deus rega."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      6,
+      26,
+      26
+     ],
+     "texto": "Jesus manda observar as aves, que o Pai celestial alimenta. É o mesmo olhar do salmo: o alimento vem do cuidado de Deus, e quem confia aprende a agradecer em vez de se afligir."
+    },
+    {
+     "ref": [
+      "PSA",
+      104,
+      14,
+      14
+     ],
+     "texto": "Outro salmo celebra o Deus que faz brotar o pasto para o gado e as plantas para o serviço do homem, a fim de tirar da terra o alimento. Ecoa a ideia do Salmo 65: a terra produz, e a mão de Deus está por trás."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      10,
+      10
+     ],
+     "texto": "A Lei pede que, depois de comer e ficar satisfeito, o povo bendiga o SENHOR pela boa terra. É a raiz da prática de agradecer pela refeição."
+    },
+    {
+     "ref": [
+      "ACT",
+      14,
+      17,
+      17
+     ],
+     "texto": "Paulo diz que Deus dá chuvas e estações frutíferas, enchendo o coração de alimento e alegria. É o Salmo 65 dito a quem ainda não o conhecia."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Salmo 65 costuma ser lido como um cântico de ação de graças ligado ao templo e às colheitas. Muitos estudiosos o associam às festas em que Israel agradecia a Deus pelos frutos da terra."
+   },
+   "pergunta": "O que está na minha mesa hoje que eu recebo sem agradecer?",
+   "pergunta_grupo": "Quem trabalhou para que o alimento chegasse até nós, e como podemos agradecer a Deus e a essas pessoas?",
+   "pratica": "Na próxima refeição, pare por um minuto antes de comer. Pense em um passo do caminho do alimento, da chuva ao prato, e agradeça em voz baixa.",
+   "oracao": "Deus que ouves a oração, perdoa o que pesa em mim e abre meus olhos para o que já recebo. Obrigado pela chuva, pela terra e por quem trabalha no campo. Ensina-me a agradecer, a dividir o pão e a cuidar do que criaste. Amém.",
+   "frase": "Tu coroas o ano com a tua fartura. (Sl 65:11)",
+   "chave": [
+    "PSA",
+    65,
+    11
+   ]
+  },
+  {
+   "titulo": "Até que entrei no santuário",
+   "passagem": [
+    "PSA",
+    73,
+    2,
+    26
+   ],
+   "chave": [
+    "PSA",
+    73,
+    26
+   ],
+   "apoio": [],
+   "abertura": "Quase ninguém admite em voz alta que sente inveja de quem vive mal e se dá bem. Asafe admite, e faz isso em oração. O salmo mostra que Deus aguenta nossa honestidade, e que a perspectiva pode mudar sem que a lista de problemas mude.",
+   "contexto": "O Salmo 73 abre o terceiro livro dos Salmos e é atribuído a Asafe, um dos músicos do culto em Israel. Depois de uma abertura que fala da bondade de Deus, vem a confissão: ‘quase tropecei’ (v. 2). Asafe olha para pessoas arrogantes, saudáveis e tranquilas, que zombam de Deus (v. 11), e compara com a própria vida, de fidelidade e aflição (v. 13-14). Muitos estudiosos leem o salmo como uma crise de fé vivida dentro da comunidade. O ‘santuário’ (v. 17) era o lugar de culto, onde o povo lembrava quem Deus é e para onde a história caminha.",
+   "ensinamento": [
+    "Asafe não esconde nada. Ele diz que teve inveja (v. 3) e que achou que foi \"em vão que purifiquei o meu coração\" (v. 13). Não há aqui um fingimento piedoso. Ele também se protege de um erro: se falasse daquela maneira, teria \"traído a geração dos teus filhos\" (v. 15). Falar com Deus sobre a dúvida é diferente de entregá-la como doutrina aos outros. Quando tentou resolver tudo só pensando, foi \"doloroso demais\" (v. 16).",
+    "A virada vem em uma frase curta: \"até que entrei no santuário de Deus, e compreendi o destino final deles\" (v. 17). O texto não diz que Asafe ouviu uma resposta pronta. Diz que, na presença de Deus, ele passou a ver de outro ângulo. A prosperidade dos arrogantes aparece como chão escorregadio (v. 18) e como \"Como um sonho quando se acorda\" (v. 20). Asafe também se examina com franqueza: \"eu era tão insensato e ignorante\" (v. 22). A inveja tinha estreitado o olhar dele.",
+    "Então vem o que muda de verdade, e não são as circunstâncias: \"Contudo, estou sempre contigo; tu seguras a minha mão direita\" (v. 23). Ele percebe que era segurado o tempo todo, mesmo quando se sentia à beira de cair. O ponto mais alto chega no v. 26: \"A minha carne e o meu coração desfalecem, mas Deus é a força do meu coração e a minha porção para sempre.\" Asafe não promete que ficará forte. Admite que desfalece, e encontra em Deus aquilo que sustenta. Cristãos de diferentes tradições leem o v. 24 de modos variados, com maior ou menor ênfase na esperança além desta vida, mas todos podem reconhecer ali a confiança de que Deus não solta quem é dele."
+   ],
+   "palavra_chave": {
+    "termo": "Porção (hebraico cheleq)",
+    "texto": "A palavra traduzida por \"porção\" (v. 26) fala de uma parte recebida em herança, como a terra dividida entre as tribos de Israel. Para Asafe, o que lhe cabe como herança não é riqueza nem sossego, e sim o próprio Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      37,
+      1,
+      1
+     ],
+     "texto": "O Salmo 37 aconselha a não se irritar por causa dos malfeitores nem ter inveja de quem pratica a injustiça. É o mesmo problema do Salmo 73: a angústia de ver os maus prosperarem."
+    },
+    {
+     "ref": [
+      "JER",
+      12,
+      1,
+      1
+     ],
+     "texto": "Jeremias pergunta a Deus: \"Por que o caminho dos ímpios prospera?\" Mostra que perguntar com franqueza a Deus tem lugar na tradição bíblica."
+    },
+    {
+     "ref": [
+      "PSA",
+      16,
+      5,
+      5
+     ],
+     "texto": "O salmista diz que o SENHOR designou a sua porção e o seu cálice. É a mesma ideia do v. 26 do Salmo 73: Deus como herança suficiente."
+    },
+    {
+     "ref": [
+      "PSA",
+      63,
+      1,
+      1
+     ],
+     "texto": "O salmista diz: \"A minha alma tem sede de ti.\" É outro salmo em que o desejo central da oração é o próprio Deus, como em \"Quem mais tenho eu no céu?\" (Sl 73:25)."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Salmo 73 é o primeiro do terceiro livro do Saltério e é atribuído a Asafe, nome ligado a um grupo de músicos do culto. Muitos estudiosos o consideram um dos salmos de sabedoria mais intensos pela forma como mistura confissão pessoal e reflexão."
+   },
+   "pergunta": "Quando a vida de outras pessoas parece mais fácil, para onde você leva essa comparação: para a conversa com Deus ou para dentro de si?",
+   "pergunta_grupo": "Que lugares, pessoas ou práticas funcionam como ‘santuário’ para nós, onde a perspectiva muda?",
+   "pratica": "Escreva em uma frase honesta a inveja ou o cansaço que você sente hoje. Leia essa frase em oração e depois leia o v. 23 devagar.",
+   "oracao": "Deus, tu sabes onde meus pés quase escorregam. Eu te conto sem enfeite o que sinto quando olho a vida dos outros. Leva-me ao teu santuário, onde enxergo melhor. Segura a minha mão e sê a minha porção. Amém.",
+   "frase": "A minha carne e o meu coração desfalecem, mas Deus é a força do meu coração. (Sl 73:26)"
+  },
+  {
+   "titulo": "Deus se esqueceu de ser misericordioso?",
+   "passagem": [
+    "PSA",
+    77,
+    1,
+    15
+   ],
+   "chave": [
+    "PSA",
+    77,
+    11
+   ],
+   "apoio": [],
+   "abertura": "Há noites em que o sono não vem e as perguntas ficam mais altas que a oração. Asafe conhece essas noites. Ele pergunta sem rodeios se Deus esqueceu de ser bom. E o salmo está na Bíblia.",
+   "contexto": "O Salmo 77 é atribuído a Asafe, nome ligado a músicos e cantores do culto em Israel. O título o dirige ao mestre de música, com Jedutum, outro nome ligado à música do templo. Não sabemos com certeza qual crise o motivou. Alguns leitores pensam numa angústia pessoal; para outros, o ‘nos’ do v. 7 sugere uma dimensão coletiva, ligada ao povo. O trecho estudado tem duas partes bem marcadas. Nos v. 1-9, a queixa: noite, gemido e perguntas. A partir do v. 10, a virada, quando ele decide lembrar. Nesta passagem, a palavra ‘Selá’ aparece três vezes (v. 3, 9 e 15) e costuma ser entendida como uma pausa na leitura ou no canto, embora o sentido exato seja debatido.",
+   "ensinamento": [
+    "O salmo começa com honestidade pura. \"No dia da minha angústia, busquei o Senhor. Minha mão ficou estendida de noite, e não se cansou. Minha alma recusou ser consolada\" (v. 2). Asafe ora, mas não se sente consolado. Lembrar de Deus até o faz gemer (v. 3). Ele não consegue dormir nem falar (v. 4). O texto não condena nada disso. Ele simplesmente registra a dor diante de Deus.",
+    "Depois vêm as perguntas duras: \"O Senhor nos rejeitará para sempre?\" (v. 7). \"O seu amor leal desapareceu para sempre?\" (v. 8). \"Será que Deus se esqueceu de ser misericordioso?\" (v. 9). Podem soar como falta de fé, mas o texto não as condena: elas estão dentro da oração e dirigidas a Deus. O salmo mostra que perguntar não é abandonar. Quem pergunta assim ainda está falando com Deus.",
+    "A virada não traz resposta nova. Traz um gesto: \"Lembrarei dos feitos do SENHOR; pois me lembrarei das suas maravilhas da antiguidade\" (v. 11). Ele medita nas obras de Deus (v. 12) e chega ao braço que \"resgatou o seu povo\" (v. 15), que muitos leitores entendem como uma referência ao Êxodo. Nesse trecho, a situação dele ainda não mudou, mas a noite ganha uma memória para sustentá-la. Lembrar não apaga a dor. Lembrar recorda quem Deus tem sido."
+   ],
+   "palavra_chave": {
+    "termo": "Amor leal (hebraico chesed)",
+    "texto": "A expressão \"amor leal\" (v. 8) traduz a palavra hebraica chesed, que fala de amor fiel, ligado a uma aliança e a uma promessa. Quando Asafe pergunta se ele \"desapareceu\", está perguntando se a fidelidade de Deus à sua palavra acabou. É uma das palavras mais frequentes dos Salmos para falar do caráter de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      14,
+      30,
+      31
+     ],
+     "texto": "O relato do Êxodo mostra o povo salvo no mar e vendo a grande obra do Senhor. É o tipo de feito antigo que Asafe escolhe lembrar."
+    },
+    {
+     "ref": [
+      "EXO",
+      34,
+      6,
+      6
+     ],
+     "texto": "Deus se apresenta como misericordioso e gracioso, tardio em irar-se. As perguntas do v. 9 têm essa autoapresentação como pano de fundo."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "O salmista pergunta: \"Até quando, SENHOR? Você se esquecerá de mim para sempre?\" Outro salmo que dá voz à sensação de abandono, o que mostra que Asafe não está sozinho."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      22,
+      23
+     ],
+     "texto": "Mesmo no meio da ruína, o autor lembra que as bondades do SENHOR não deixam o povo ser consumido e que as suas misericórdias não falham, pois se renovam a cada manhã. Isso ecoa e contrasta com as perguntas do v. 8 e do v. 9."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      2,
+      2
+     ],
+     "texto": "O salmista diz à própria alma: \"não se esqueça de nenhum de seus benefícios\". O convite a lembrar o que Deus fez é o mesmo caminho que Asafe toma no v. 11."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O Salmo 77 não termina no v. 15: ele continua até o v. 20, fora da passagem de hoje. Alguns estudiosos notam que a parte final muda de tom e de estilo, e propõem que o autor ali tenha aproveitado uma poesia mais antiga sobre o Êxodo. Outros leem o salmo como uma composição única. Não há consenso, e a questão segue debatida."
+   },
+   "pergunta": "Que lembrança da ação de Deus, na Bíblia ou na sua vida, você pode trazer à mente numa noite difícil?",
+   "pergunta_grupo": "Como podemos acolher alguém que faz perguntas duras a Deus, sem apressá-lo com respostas prontas?",
+   "pratica": "Antes de dormir, escreva em um papel três coisas que Deus fez, na Bíblia ou na sua vida. Leia-as devagar, em voz baixa, como Asafe fez.",
+   "oracao": "Senhor, minhas perguntas são duras e minha noite é longa. Eu as trago a ti sem fingir. Ajuda-me a lembrar o que já fizeste e a descansar no teu amor fiel, mesmo sem ver a saída. Amém.",
+   "frase": "Lembrarei dos feitos do SENHOR; pois me lembrarei das suas maravilhas da antiguidade. (Sl 77:11)"
+  },
+  {
+   "titulo": "Um dia nos teus átrios",
+   "passagem": [
+    "PSA",
+    84,
+    1,
+    12
+   ],
+   "chave": [
+    "PSA",
+    84,
+    10
+   ],
+   "apoio": [],
+   "abertura": "Existe uma saudade que não sabe bem de onde vem. O autor deste salmo sabe: sente falta da casa de Deus. Ele não esconde esse desejo, nem o suaviza. Faz dele oração. Leia o salmo como quem escreve de longe, com o coração já a caminho.",
+   "contexto": "O título diz que este é um salmo dos filhos de Corá, um grupo de levitas ligado ao serviço no templo e ao canto. Os átrios são os pátios da casa de Deus em Jerusalém, o destino de quem subia em peregrinação para as grandes festas. O salmo fala de gente a caminho, e é por isso que muitos o leem como canto de peregrinos. Ele mistura três coisas: a saudade (v. 1-4), a estrada (v. 5-7) e uma súplica curta, seguida da confiança (v. 8-12). A palavra ‘Selá’ aparece em vários salmos, e seu sentido exato é incerto. Muitos entendem como uma pausa para respirar e pensar.",
+   "ensinamento": [
+    "O salmo abre com uma saudade que toma o corpo inteiro: \"A minha alma anseia, e até desfalece pelos átrios do SENHOR. O meu coração e a minha carne clamam pelo Deus vivo\" (v. 2). Não é um desejo educado. É sede. O autor não finge estar bem e não diz que a oração precisa começar com calma. Ele leva a Deus a própria falta. Isso ensina que a saudade de Deus não é sinal de fé fraca. Pode ser a própria oração. O texto lembra ainda que o pardal achou uma casa e a andorinha um ninho, \"perto dos seus altares\" (v. 3). Há lugar perto de Deus até para aves pequenas, e o orante deseja esse mesmo lugar.",
+    "Depois vem a estrada. \"Bem-aventurados aqueles cuja força está em você, que colocaram os seus corações na peregrinação\" (v. 5). O coração já está no caminho antes dos pés chegarem. Então surge o \"vale do Choro\" (v. 6). Muitos estudiosos o veem como imagem de tempos secos e difíceis, mais do que como um lugar do mapa. O texto não diz que o vale deixa de existir. Diz que, passando por ele, os peregrinos \"o transformam em um lugar de fontes\" (v. 6). Deus não pula o vale com eles. Ele os faz passar, e algo muda no caminho. Por isso eles vão \"de força em força\" (v. 7), e não de cansaço em cansaço.",
+    "O salmo chega então ao seu centro: \"um dia nos seus átrios é melhor do que mil\" (v. 10). O autor prefere ser porteiro na casa de Deus a habitar nas tendas da impiedade. Até a tarefa de guardar a porta, para ele, vale mais do que estar longe. A razão vem logo depois: \"o SENHOR Deus é sol e escudo\" (v. 11). Ele dá luz e proteção. Note também que o v. 7 diz que \"cada um deles aparece diante de Deus em Sião\": a chegada é pessoal, cada peregrino é visto. Como o salmo fala de um povo a caminho, muitos leitores aplicam isso à vida em comunidade, como um convite a caminhar com companhia. O salmo termina simples: \"bem-aventurado é o homem que confia em você\" (v. 12)."
+   ],
+   "palavra_chave": {
+    "termo": "Bem-aventurados (hebraico ashrê)",
+    "texto": "A palavra traduzida por \"bem-aventurados\" (v. 4, 5 e 12) é ashrê. Ela fala de uma felicidade que vem de estar no caminho certo, e não de um sentimento passageiro. Aqui ela aparece três vezes: para quem habita na casa de Deus, para quem tem a força nele e para quem confia nele."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      42,
+      1,
+      2
+     ],
+     "texto": "A corça que \"suspira pelas correntes de água\" é imagem da alma que \"tem sede de Deus, do Deus vivo\". É a mesma sede do Salmo 84. Este também é um salmo dos filhos de Corá, e fala da mesma saudade de se apresentar diante de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      4,
+      4
+     ],
+     "texto": "Davi diz que pede uma só coisa: habitar na casa do SENHOR todos os dias da vida. É o mesmo desejo do Salmo 84, de estar perto de Deus acima de tudo."
+    },
+    {
+     "ref": [
+      "PSA",
+      122,
+      1,
+      1
+     ],
+     "texto": "É um Cântico de Subidas, que fala da alegria de ouvir ‘Vamos à casa do SENHOR!’. Ajuda a ver o clima de festa e de caminhada por trás do Salmo 84."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      31,
+      31
+     ],
+     "texto": "Isaías promete que os que esperam no SENHOR renovarão as suas forças e caminharão sem desfalecer. Combina com o ‘de força em força’ do v. 7: a força vem de Deus ao longo do caminho."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: \"Eu sou a luz do mundo\". Cristãos leem aí um eco do \"sol e escudo\" do v. 11, pois Deus é quem ilumina o caminho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O ‘vale do Choro’ (v. 6) intriga os estudiosos. Alguns pensam em um lugar real no caminho a Jerusalém. Outros o veem como imagem de qualquer vale de dificuldade. O texto não resolve a questão, e as duas leituras ajudam quem ora o salmo."
+   },
+   "pergunta": "O que alimenta a minha vontade de estar perto de Deus, e quem caminha comigo nessa estrada?",
+   "pergunta_grupo": "Que ‘vale do Choro’ já vimos alguém atravessar, e como a presença de outros ajudou essa pessoa a seguir adiante?",
+   "pratica": "Hoje, escreva uma frase curta dizendo a Deus que sente falta dele, sem enfeitar. Depois, mande uma mensagem a alguém que caminha com você na fé.",
+   "oracao": "Senhor, minha alma tem sede de ti, mesmo quando não sei explicar. Fica comigo nos vales secos e faz brotar fontes onde eu só vejo cansaço. Dá-me companheiros de estrada e força para o próximo passo. Amém.",
+   "frase": "Um dia nos teus átrios é melhor do que mil. (Sl 84:10)"
+  },
+  {
+   "titulo": "Ensina-nos a contar os dias",
+   "passagem": [
+    "PSA",
+    90,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "JAS",
+     4,
+     13,
+     15
+    ]
+   ],
+   "abertura": "Todo mundo sabe que a vida passa, mas poucos param para pensar nisso. Este salmo para. Ele olha de frente para a nossa brevidade e, em vez de nos deixar no medo, ensina uma oração simples: contar os dias.",
+   "contexto": "O texto abre com a indicação de que é uma oração de Moisés, \"homem de Deus\" (v. 1). Muitos leitores o ligam aos anos de deserto, quando uma geração inteira viveu em marcha e em perdas, embora os estudiosos discutam a autoria. O salmo abre com Deus como \"morada\" em todas as gerações, uma imagem forte para um povo sem casa fixa. Depois vem o contraste: Deus é de \"eternidade a eternidade\" (v. 2), e nós somos como a relva que brota de manhã e, à tarde, murcha e seca (v. 5-6). Os versículos sobre a ira (v. 7-11) ligam a brevidade da vida à fragilidade e ao pecado. Cristãos de diferentes tradições leem essa parte de modos variados, mas todos reconhecem o peso real da finitude.",
+   "ensinamento": [
+    "O salmo começa pelo lugar onde descansar, não pelo problema: \"Senhor, tu tens sido a nossa morada em todas as gerações\" (v. 1). Só depois de firmar os pés em Deus, o salmista olha para o tempo. Para ele, mil anos são \"como o dia de ontem que passou\" (v. 4). A nossa vida, perto disso, é como a relva que brota de manhã e, à tarde, murcha e seca (v. 5-6). A imagem não quer assustar. Quer situar: Deus é Deus, e nós somos criaturas.",
+    "Então vem o pedido central: \"Ensina-nos a contar os nossos dias, para que alcancemos um coração de sabedoria\" (v. 12). Repare que não se pede mais dias, e sim saber contá-los. Contar é dar valor, escolher o que importa, parar de adiar o essencial. Tiago ecoa isso ao falar de quem planeja um ano de negócios sem saber do amanhã: \"Vocês são um vapor\" (Tg 4:14). A resposta dele não é parar de planejar, e sim planejar com humildade: \"Se o Senhor quiser\" (Tg 4:15).",
+    "O final do salmo é de esperança. Pede-se compaixão (v. 13), amor leal logo de manhã (v. 14) e alegria que compense os dias difíceis (v. 15). E o último desejo é muito concreto: \"Confirma para nós a obra das nossas mãos\" (v. 17). Nosso trabalho comum, pequeno e passageiro, pode ter valor diante de Deus. Contar os dias, então, não é viver com medo do fim. É viver com atenção, confiando que o que fazemos em amor não se perde."
+   ],
+   "palavra_chave": {
+    "termo": "Amor leal (hebraico hesed)",
+    "texto": "A expressão \"amor leal\" (v. 14) traduz o hebraico hesed, palavra que fala de fidelidade e bondade firmes, dentro de uma aliança. Não é um sentimento passageiro. É o amor que permanece. Num salmo sobre a vida breve, pedir para ser saciado desse amor \"de manhã\" é pedir que o dia comece sobre algo que não murcha."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JAS",
+      4,
+      14,
+      14
+     ],
+     "texto": "\"Vocês são um vapor que aparece por um pouco de tempo e depois desaparece.\" Tiago retoma a brevidade do salmo e a aplica aos nossos planos de cada dia."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      15,
+      17
+     ],
+     "texto": "Este salmo também compara os dias do ser humano à relva e à flor do campo, mas lembra que o amor leal do SENHOR é de eternidade a eternidade sobre os que o temem. Responde ao contraste do Salmo 90."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      4,
+      5
+     ],
+     "texto": "O salmista pede ao SENHOR que lhe mostre a medida dos seus dias e diz que eles têm a largura de palmos. É o mesmo desejo de aprender a contar os dias."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      6,
+      8
+     ],
+     "texto": "Isaías usa a mesma imagem da erva que seca e da flor que murcha, e aponta para o que fica: \"a palavra do nosso Deus permanece para sempre\"."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O Salmo 90 é o único salmo atribuído a Moisés no livro dos Salmos. Muitos leitores o associam ao tempo no deserto, mas outros estudiosos acham que a atribuição pode refletir uma tradição posterior. Em qualquer caso, a oração ganha profundidade ao ser lida com esse pano de fundo de caminhada e perdas."
+   },
+   "pergunta": "Se eu contasse os meus dias com sabedoria, o que faria diferente nesta semana?",
+   "pergunta_grupo": "Como podemos planejar o futuro com seriedade e, ao mesmo tempo, dizer com honestidade \"Se o Senhor quiser\"?",
+   "pratica": "Escolha uma coisa que você vem adiando e que realmente importa: uma ligação, um pedido de perdão, um tempo de oração. Marque um horário nesta semana e faça.",
+   "oracao": "Senhor, tu és a nossa morada. Ensina-me a contar os meus dias sem medo e sem pressa vazia. Sacia-me de manhã com o teu amor leal. Dá valor ao que faço com as minhas mãos. Amém.",
+   "frase": "Ensina-nos a contar os nossos dias, para que alcancemos um coração de sabedoria. (Sl 90:12)",
+   "chave": [
+    "PSA",
+    90,
+    12
+   ]
+  },
+  {
+   "titulo": "De onde vem o meu socorro?",
+   "passagem": [
+    "PSA",
+    121,
+    1,
+    8
+   ],
+   "apoio": [],
+   "abertura": "Todo caminho tem seus medos: a subida cansativa, o sol forte, a noite fora de casa. Um peregrino antigo transformou esses medos em oração. Leia o salmo como quem calça as sandálias e sai para a estrada.",
+   "contexto": "O título do salmo o chama de ‘Cântico de Subidas’ (v. 1). Os estudiosos costumam ligar esse grupo de salmos (Sl 120 a 134) às viagens a Jerusalém, que ficava no alto, e por isso se ‘subia’ até lá. Muitos leitores imaginam peregrinos cantando pelo caminho, com os montes à volta. O salmo começa com uma pergunta: \"De onde vem o meu socorro?\" (v. 1). Os montes podem sugerir o esforço da subida ou os perigos da estrada. Eles também podem lembrar os lugares altos de outros cultos, e os estudiosos debatem esse ponto. A resposta vem logo em seguida e muda o rumo da oração.",
+   "ensinamento": [
+    "A resposta é direta: \"O meu socorro vem do SENHOR, que fez o céu e a terra\" (v. 2). Os montes são impressionantes, mas foram feitos. O salmista não olha para eles com desprezo, apenas lembra quem os fez. Quem pede ajuda ao Criador não precisa temer que o mundo seja maior que o seu Deus.",
+    "Depois o salmo repete a ideia de guardar, verso após verso. Aquele que guarda \"não cochilará\" (v. 3), e o guarda de Israel \"não cochilará nem dormirá\" (v. 4). O SENHOR é \"a sua sombra à sua mão direita\" (v. 5), como alguém que caminha ao lado e protege do sol forte. O salmo fala em sol de dia e lua de noite (v. 6), isto é, em todas as horas. Há aqui um consolo simples: enquanto o peregrino dorme na beira da estrada, Alguém continua acordado.",
+    "O salmo não promete uma vida sem ameaças. Ele diz que \"o SENHOR o guardará de todo o mal\" (v. 7), e cristãos de diferentes tradições entendem essa guarda de modos variados: como proteção no caminho, como sustento na dor ou como cuidado que alcança a alma. O que o texto afirma com firmeza é que nada acontece fora do cuidado de Deus. O último verso fecha o dia inteiro: \"a sua saída e a sua entrada\" (v. 8). Ele cobre a partida, a volta e tudo o que há no meio. Por isso o salmo serve tanto para uma viagem quanto para o começo de uma manhã comum."
+   ],
+   "palavra_chave": {
+    "termo": "Guardar (hebraico shamar)",
+    "texto": "O verbo hebraico shamar significa cuidar, vigiar, proteger. Ele aparece várias vezes neste salmo, traduzido por \"guarda\" e \"guardará\" (v. 3-5 e 7-8). A repetição faz o salmo soar como um refrão que o peregrino leva consigo pela estrada."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      91,
+      1,
+      2
+     ],
+     "texto": "O salmo fala de quem habita \"no esconderijo do Altíssimo\" e chama o SENHOR de refúgio e fortaleza. É a mesma confiança do Sl 121, dita com outra imagem."
+    },
+    {
+     "ref": [
+      "PSA",
+      127,
+      1,
+      2
+     ],
+     "texto": "Diz que, se o SENHOR não guardar a cidade, em vão vigia a sentinela. Também é um cântico de subidas e reforça que a verdadeira guarda vem de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" Aqui também o cuidado de Deus acompanha quem anda por caminhos difíceis."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      28,
+      29
+     ],
+     "texto": "Isaías descreve o Criador que não se cansa e dá poder ao fraco. Combina com o Deus que não cochila, citado no salmo."
+    },
+    {
+     "ref": [
+      "DEU",
+      28,
+      6,
+      6
+     ],
+     "texto": "Diz: \"Você será abençoado ao entrar, e será abençoado ao sair\". Esse verso lembra a ideia de saída e entrada do Sl 121:8, como um cuidado que cobre o ir e o voltar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os estudiosos discordam sobre os ‘montes’ do v. 1. Uns os veem como as colinas de Jerusalém, destino do peregrino. Outros os veem como lugares de perigo ou de cultos rivais. O v. 2 mostra que o socorro não vem deles."
+   },
+   "pergunta": "Em que estrada da sua vida você precisa rezar este salmo agora?",
+   "pergunta_grupo": "Que medos de caminho (viagem, mudança, saúde, trabalho) cada um de nós leva consigo, e como o v. 8 pode acompanhá-los?",
+   "pratica": "Ao acordar, leia o v. 8 em voz baixa antes de sair de casa. Coloque no lugar de ‘a sua’ o seu nome e o trajeto do dia.",
+   "oracao": "Senhor, que fizeste o céu e a terra, levanto os olhos a ti. Tu não cochilas nem dormes. Guarda a minha saída e a minha entrada hoje. Sê a minha sombra e ensina-me a confiar no teu cuidado. Amém.",
+   "frase": "O meu socorro vem do SENHOR, que fez o céu e a terra. (Sl 121:2)",
+   "chave": [
+    "PSA",
+    121,
+    2
+   ]
+  },
+  {
+   "titulo": "Os que semeiam com lágrimas",
+   "passagem": [
+    "PSA",
+    126,
+    1,
+    6
+   ],
+   "chave": [
+    "PSA",
+    126,
+    5
+   ],
+   "apoio": [],
+   "abertura": "Há orações que só sabem agradecer. Outras só sabem pedir. O Salmo 126 faz as duas coisas na mesma página. Olha para trás com riso e olha para a frente com lágrimas, e ensina a rezar no meio do caminho.",
+   "contexto": "Este é um dos cânticos de degraus, também chamados cânticos de subida (Sl 120 a 134). Muitos estudiosos os associam às peregrinações a Jerusalém. O primeiro verso lembra um retorno a Sião, que muitos leitores ligam à volta do exílio na Babilônia. O texto, porém, não dá data, e o salmo pode servir a qualquer povo que recorda um livramento. O ponto de virada está no v. 4: depois da festa da memória, vem um pedido. A restauração foi real, mas não terminou. O v. 4 compara essa restauração às ‘torrentes no Neguebe’. Segundo os geógrafos, o Neguebe é uma região seca ao sul de Judá, e por isso a imagem sugere água voltando a uma terra árida. O salmo não explica a comparação, então vale lê-la com essa cautela.",
+   "ensinamento": [
+    "O salmo começa com memória: \"ficamos como os que sonham\" (v. 1). A alegria foi tão grande que parecia irreal. O riso e os cânticos chegaram a ser notados pelas nações, que diziam: \"O SENHOR fez grandes coisas por eles\" (v. 2). E o povo responde com a mesma frase, agora na primeira pessoa: \"O SENHOR fez grandes coisas por nós, e estamos alegres\" (v. 3). Lembrar o que Deus já fez é a primeira forma de oração.",
+    "Depois vem a virada: \"Restaura novamente a nossa sorte, SENHOR, como as torrentes no Neguebe\" (v. 4). Quem já viu a alegria de Deus não finge que está tudo completo. O salmo não esconde a falta. Ele pede de novo, com a confiança de quem já recebeu uma restauração. Cristãos de diferentes tradições costumam ler esse movimento como retrato da vida de fé: gratidão pelo que veio e pedido pelo que falta.",
+    "Os dois últimos versos dão a imagem da semente: \"Os que semeiam em lágrimas colherão com alegria\" (v. 5). O v. 6 diz: \"Aquele que sai chorando, levando a semente para semear, certamente voltará com alegria, trazendo os seus feixes\". Quem sai chorando com a semente ainda não vê a colheita. O salmo não promete que a dor seja pequena nem que o resultado venha na hora. Ele diz que o choro não é o fim da cena. A lágrima e a semente andam juntas: o trabalho feito com dor, na esperança, não se perde."
+   ],
+   "palavra_chave": {
+    "termo": "Cântico de Degraus (hebraico shir hamaalot)",
+    "texto": "É o título que abre os salmos 120 a 134. A palavra maalot quer dizer ‘subidas’ ou ‘degraus’. Muitos estudiosos pensam em peregrinos subindo a Jerusalém para as festas, cantando pelo caminho. Outros pensam nos degraus do templo. O sentido exato ainda é debatido, mas a ideia de caminhada combina bem com um salmo sobre o meio do caminho."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      30,
+      5,
+      5
+     ],
+     "texto": "\"O choro pode durar uma noite, mas a alegria vem pela manhã.\" Outro salmo que não nega a noite, mas diz que ela não tem a última palavra."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      10,
+      10
+     ],
+     "texto": "Isaías fala dos resgatados do SENHOR que voltam a Sião com cânticos, e diz que a tristeza e o gemido fugirão. É a mesma esperança de volta e alegria do salmo."
+    },
+    {
+     "ref": [
+      "JER",
+      31,
+      9,
+      9
+     ],
+     "texto": "Jeremias descreve o povo que volta com choro, mas guiado por Deus. Choro e retorno aparecem juntos, como no v. 6 do salmo."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      9,
+      9
+     ],
+     "texto": "Paulo anima a não desistir de fazer o bem, porque no tempo devido haverá colheita. Ecoa a imagem da semente que espera."
+    },
+    {
+     "ref": [
+      "JHN",
+      16,
+      20,
+      20
+     ],
+     "texto": "Jesus diz aos discípulos que vão chorar, mas que a tristeza deles se transformará em alegria. É a mesma passagem do choro para a alegria, agora dita pelo Mestre."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os estudiosos se dividem sobre o v. 1. Alguns leem o texto como lembrança de um retorno já acontecido, outros como expressão de uma esperança ainda por vir. A tradução recebida pende para o passado, mas o hebraico permite as duas leituras. Em ambas, o salmo vive da mesma tensão entre gratidão e espera."
+   },
+   "pergunta": "Que semente você está plantando hoje com lágrimas, e o que muda em você se lembrar que o choro não é a última cena?",
+   "pergunta_grupo": "Que ‘grandes coisas’ Deus fez por nós como grupo? E o que ainda precisamos pedir, como no v. 4?",
+   "pratica": "Escreva duas linhas: uma com algo que Deus já fez por você e outra com o que você ainda pede. Reze as duas, na ordem do salmo.",
+   "oracao": "Senhor, lembro o que fizeste e agradeço. Ainda há coisas por restaurar, e te peço de novo. Segura as sementes que planto com lágrimas e dá-me paciência até a colheita. Amém.",
+   "frase": "Os que semeiam em lágrimas colherão com alegria. (Sl 126:5)"
+  },
+  {
+   "titulo": "Sonda-me e conhece o meu coração",
+   "passagem": [
+    "PSA",
+    139,
+    1,
+    24
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     19,
+     21
+    ]
+   ],
+   "abertura": "Este salmo começa com ternura e termina com raiva. No meio, há espanto diante de um Deus que conhece tudo. Leia devagar e repare que o salmista não esconde nada: nem o assombro, nem a ira. Ele leva tudo para a presença de Deus.",
+   "contexto": "O Salmo 139 é atribuído a Davi e trata de um tema só: ser conhecido por Deus. Os versículos 1 a 6 falam do conhecimento que Deus tem de nós. Os versículos 7 a 12 falam da presença dele em todo lugar, do céu ao Seol, o lugar dos mortos. Os versículos 13 a 18 voltam ao começo da vida, no ventre. Depois vem uma virada brusca, nos versículos 19 a 22, em que o salmista fala contra os ímpios. Muitos leitores se incomodam com essa parte, e é bom admitir isso. O salmo não tenta suavizar o que a pessoa sente. Ele a coloca diante de Deus, e é aí que a oração muda de rumo.",
+   "ensinamento": [
+    "O salmista começa admitindo que é conhecido por inteiro: \"Tu conheces o meu sentar e o meu levantar\" (v. 2). Deus percebe os pensamentos e conhece a palavra antes que ela chegue à língua (v. 4). Isso poderia soar como vigilância assustadora, mas o tom é de quem se sente cercado e protegido: \"Colocaste a tua mão sobre mim\" (v. 5). Não há lugar para fugir, nem no céu, nem no Seol, nem nas trevas (v. 8-12). E aonde quer que ele vá, é a mão de Deus que o guia e o segura (v. 10). Ser conhecido por completo, aqui, é motivo de descanso.",
+    "A origem dessa intimidade está no ventre: \"Tu me teceste no ventre da minha mãe\" (v. 13). Daí vem o louvor: \"fui feito de modo assombroso e maravilhoso\" (v. 14). Quando lembramos disso, muda o jeito de nos olharmos. Não somos um acidente nem um problema a corrigir. Fomos pensados e acompanhados por Deus desde o começo. Isso não nos torna perfeitos, mas nos dá um chão firme para ser honestos.",
+    "Então vem a explosão: \"Eu os odeio com ódio perfeito\" (v. 22). O salmo não esconde essa raiva, e isso ensina algo. Podemos levar a Deus até o que não é bonito em nós. Mas o salmista não termina ali. Ele pede: \"Sonda-me, ó Deus, e conhece o meu coração\" (v. 23) e \"Vê se há em mim algum caminho mau\" (v. 24). Ele deixa Deus examinar até a própria raiva. Romanos 12 aponta na mesma direção: \"Não busquem vingança para si mesmos\", mas deem lugar à ira de Deus (Rm 12:19). A raiva é entregue a Deus, que julga melhor do que nós, e o coração fica aberto para ser guiado \"pelo caminho eterno\"."
+   ],
+   "palavra_chave": {
+    "termo": "Sondar (hebraico chaqar)",
+    "texto": "O verbo traduzido por \"sondaste\" (v. 1) e \"sonda-me\" (v. 23) traz a ideia de investigar a fundo, como quem escava em busca de algo. No início do salmo, Deus já fez isso. No fim, o salmista pede que ele continue. É a diferença entre ser examinado à força e abrir a porta por vontade própria."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      17,
+      9,
+      10
+     ],
+     "texto": "Jeremias diz que o coração é enganoso e que o SENHOR o sonda. Ajuda a entender por que o salmista pede ajuda para ver o que ele mesmo não enxerga."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      10,
+      10
+     ],
+     "texto": "\"Cria em mim um coração puro, ó Deus.\" Outro salmo em que o orante pede que Deus trabalhe por dentro, e não só por fora."
+    },
+    {
+     "ref": [
+      "AMO",
+      9,
+      2,
+      2
+     ],
+     "texto": "Amós fala de quem cava até o Seol ou sobe aos céus: de lá a mão de Deus alcança. Reforça a ideia do Salmo 139 de que não há esconderijo, aqui como alerta."
+    },
+    {
+     "ref": [
+      "PRO",
+      20,
+      27,
+      27
+     ],
+     "texto": "Provérbios compara o espírito humano a uma lâmpada do SENHOR que examina o íntimo. Mostra que ser examinado por Deus é antigo na sabedoria de Israel."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      21,
+      21
+     ],
+     "texto": "\"Vençam o mal com o bem.\" Paulo mostra o que fazer com a raiva depois de entregá-la a Deus: não ficar preso nela, mas responder com o bem."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os versículos 19 a 22 são tratados de formas diferentes por leitores cristãos. Alguns os veem como oração honesta de quem sofre injustiça, outros como um desabafo que o Novo Testamento corrige. Muitos notam que, mesmo assim, o salmista entrega a questão a Deus em vez de agir por conta própria."
+   },
+   "pergunta": "Como eu me vejo quando lembro que fui feito de modo assombroso e maravilhoso? E o que isso muda no jeito de levar a Deus minha raiva?",
+   "pergunta_grupo": "Por que é importante poder dizer a Deus o que sentimos de pior? O que muda quando pedimos que ele examine o nosso coração?",
+   "pratica": "Hoje, nomeie em voz baixa uma raiva que você carrega. Diga a Deus o que sente, sem enfeitar. Depois, leia o v. 23-24 como pedido seu.",
+   "oracao": "Deus, tu me conheces por inteiro e me formaste com cuidado. Recebe também a minha raiva, sem que eu precise escondê-la. Sonda o meu coração, mostra o que precisa mudar e guia-me pelo caminho eterno. Amém.",
+   "frase": "Sonda-me, ó Deus, e conhece o meu coração. (Sl 139:23)",
+   "chave": [
+    "PSA",
+    139,
+    23
+   ]
+  },
+  {
+   "titulo": "Tudo o que tem fôlego",
+   "passagem": [
+    "PSA",
+    150,
+    1,
+    6
+   ],
+   "chave": [
+    "PSA",
+    150,
+    6
+   ],
+   "apoio": [
+    [
+     "REV",
+     5,
+     13,
+     13
+    ]
+   ],
+   "abertura": "O livro dos Salmos começa com um caminho e termina com uma festa. Depois de 149 salmos com choro, dúvida, pedido e gratidão, o último não pede nada. Ele só convida: louvem. Leia devagar e repare em quem é chamado no fim.",
+   "contexto": "O Salmo 150 é o último de cinco pequenos livros dentro dos Salmos, e funciona como o fecho de todo o conjunto. Muitos estudiosos o veem como a grande doxologia final, isto é, um louvor que encerra a coletânea. A palavra ‘louvem’ aparece muitas vezes em poucas linhas, como um refrão que não deixa espaço para outra coisa. O salmo responde a três perguntas simples: onde louvar (v. 1), por que louvar (v. 2) e como louvar (v. 3-5). O santuário era o lugar do culto em Israel. Os ‘céus’ ampliam a cena para além da terra. A lista traz sopro, cordas, percussão e dança, e o salmo não separa instrumentos sagrados de instrumentos comuns. Todos entram no mesmo convite.",
+   "ensinamento": [
+    "O salmo começa pelo lugar: \"Louvem a Deus em seu santuário! Louvem-no nos seus céus pelos seus atos de poder!\" (v. 1). O louvor sobe da casa de oração e chega ao alto. Em seguida vem a razão: \"seus feitos poderosos\" e \"sua excelente grandeza\" (v. 2). Repare que o motivo está em Deus, não no estado de ânimo de quem canta. Por isso o salmo pode vir depois de tantos lamentos. A dor dos salmos anteriores não é negada nem apagada. Ela é recebida por alguém maior do que ela.",
+    "Depois vem a orquestra: \"trombeta\", \"harpa e lira\", \"tamborim e dança\", \"instrumentos de cordas e flauta\", \"címbalos sonoros\" (v. 3-5). Há sopro, corda, batida e corpo em movimento. A dança entra na lista ao lado dos instrumentos. Louvar, aqui, não é só cantar bonito: é usar o que se tem, com o corpo inteiro, em festa. Cristãos de diferentes tradições louvam de modos muito diferentes, do silêncio de um mosteiro ao palco de um grande culto. O salmo abraça essa variedade sem eleger um único jeito.",
+    "A última linha amplia tudo: \"Tudo o que tem fôlego louve o SENHOR!\" (v. 6). Ninguém fica de fora, porque quem respira já tem motivo e meio para louvar. O Apocalipse retoma esse horizonte: João ouve \"toda criatura que está no céu, na terra, debaixo da terra, no mar\" dizer louvor a Deus e ao Cordeiro (Ap 5:13). O movimento dos Salmos vai do lamento ao louvor não porque a dor desaparece, mas porque a última palavra é de Deus. Isso não obriga ninguém a fingir alegria hoje. Convida a ensaiar, mesmo com voz fraca, o canto que um dia será de todos."
+   ],
+   "palavra_chave": {
+    "termo": "Louvem o SENHOR (hebraico halelu-Yah)",
+    "texto": "A expressão \"Louvem o SENHOR!\" (v. 1 e 6) vem do hebraico halelu-Yah, de onde vem a nossa palavra ‘aleluia’. É um convite no plural: ‘louvem, vocês todos’. O louvor, nessa palavra, nasce como chamado à comunidade, não só como sentimento solitário."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      1,
+      1,
+      2
+     ],
+     "texto": "O livro abre com a pessoa feliz cujo prazer está na lei do SENHOR, e fecha com tudo o que respira louvando. Começo e fim mostram um caminho que sai da escolha individual e chega ao coro de todos."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      1,
+      1
+     ],
+     "texto": "\"Meu Deus, meu Deus, por que me desamparou?\" é um dos lamentos mais fortes dos Salmos. Lido ao lado do Salmo 150, mostra que o livro leva a sério a dor antes de chegar ao louvor."
+    },
+    {
+     "ref": [
+      "PSA",
+      146,
+      1,
+      2
+     ],
+     "texto": "O Salmo 146 também começa com \"Louvem o SENHOR!\" e promete cantar louvores enquanto houver vida. Prepara o fecho do livro e liga a vida inteira ao canto."
+    },
+    {
+     "ref": [
+      "EXO",
+      15,
+      20,
+      21
+     ],
+     "texto": "Miriã pega um tamborim e as mulheres saem atrás dela com tamborins e danças. O louvor com tamborim e dança do Salmo 150 já tinha uma história na festa depois da travessia do mar."
+    },
+    {
+     "ref": [
+      "REV",
+      5,
+      13,
+      13
+     ],
+     "texto": "Toda criatura diz louvor a Deus e ao Cordeiro. É o eco do último verso dos Salmos: o coro que o salmista convoca ganha, no Apocalipse, a dimensão de céu, terra e mar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Salmo 150 não traz nenhum pedido. Muitos estudiosos o entendem como fecho solene de toda a coletânea, e não apenas como mais um salmo isolado. O nome hebraico do livro, Tehilim, significa justamente ‘louvores’, mesmo havendo tantos lamentos dentro dele."
+   },
+   "pergunta": "Qual instrumento, gesto ou lugar da sua vida pode virar louvor hoje?",
+   "pergunta_grupo": "Como a nossa comunidade pode louvar de um jeito que inclua quem está de luto ou cansado, sem exigir alegria forçada?",
+   "pratica": "Escolha hoje um gesto simples: cantarole uma canção, bata palmas, caminhe agradecendo ou leia o Salmo 150 em voz alta. Termine dizendo ‘Louvem o SENHOR’.",
+   "oracao": "Senhor, tu és maior do que as minhas dores e os meus medos. Recebe o meu fôlego como louvor, ainda que a voz saia fraca. Ensina-me a cantar com o que tenho, no lugar onde estou, junto com toda a criação. Amém.",
+   "frase": "Tudo o que tem fôlego louve o SENHOR! (Sl 150:6)"
+  }
+ ],
+ "cover": "lira",
+ "deuterocanonico": false
+}

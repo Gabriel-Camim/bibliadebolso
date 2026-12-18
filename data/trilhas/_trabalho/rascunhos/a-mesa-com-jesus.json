@@ -1,0 +1,277 @@
+{
+ "slug": "a-mesa-com-jesus",
+ "title": "Quem Jesus chamou para jantar",
+ "family": "necessidades",
+ "description": "Três refeições no evangelho de Lucas. Observe quem recebe o convite, quem serve e quem ganha lugar à mesa.",
+ "need": "Você quer ver como Jesus tratava quem estava de fora.",
+ "introducao": "No evangelho de Lucas, Jesus está sempre indo para uma refeição, saindo de uma ou sentado à mesa. Era à mesa que se mostrava quem pertencia a quem, e por isso as escolhas de Jesus escandalizavam: comia com cobradores de impostos, observava a disputa pelos melhores lugares e partia o pão com discípulos desanimados. Esta trilha senta a três dessas mesas, da casa de Levi à casa em Emaús, e pergunta quem recebe convite, quem serve e quem ganha lugar. Ao fim, a mesa deixa de ser só lugar de comida e vira lugar de encontro com Jesus.",
+ "levar": [
+  "Ver nas refeições de Jesus um retrato de quem Deus convida.",
+  "Aprender a ceder lugar e a convidar quem costuma ficar de fora.",
+  "Reconhecer Jesus nos gestos simples de partilhar o pão."
+ ],
+ "category": "jesus",
+ "icon": "emblem",
+ "colors": [
+  "#263f36",
+  "#415c48",
+  "#f4dfab"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você sentou a três mesas com Jesus: com cobradores de impostos, com convidados que disputavam lugar e com dois discípulos cansados. Em todas ele quebrou as regras de quem merece estar ali. Que a sua mesa também tenha lugar para mais alguém.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Um convite inesperado",
+   "passagem": [
+    "LUK",
+    5,
+    27,
+    32
+   ],
+   "apoio": [
+    [
+     "MRK",
+     2,
+     13,
+     17
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece a sensação de ficar de fora de uma mesa. Nesta cena, Jesus faz o contrário: escolhe sentar-se justamente onde ninguém esperava. Leia e repare em quem se aproxima dele e em quem prefere ficar à distância.",
+   "contexto": "Levi era cobrador de impostos, e esse ofício era malvisto. Muitos cobradores trabalhavam para o poder romano e eram acusados de cobrar a mais, por isso a fama deles era ruim entre o povo. Levi estava \"sentado na coletoria\" (v. 27), em seu posto de trabalho. Marcos o chama de ‘filho de Alfeu’ (Mc 2:14). Muitos leitores entendem que Levi é o mesmo Mateus de quem fala o primeiro evangelho (Mt 9:9), mas essa identificação vem da tradição e não é afirmada nestes textos. Em Lucas, a cena acontece no começo do ministério de Jesus, quando ele já ensinava multidões.",
+   "ensinamento": [
+    "O chamado é curto: \"Siga-me!\" (v. 27). Jesus não pede um currículo nem uma mudança prévia. Ele vê um homem que muitos descartavam e o chama pelo nome. A resposta de Levi é igualmente direta: \"Ele deixou tudo, levantou-se e o seguiu\" (v. 28). Deixar a coletoria era deixar o sustento e a segurança. O texto não explica o que ele sentiu, mas mostra o que fez.",
+    "Levi então faz uma festa. \"Levi ofereceu-lhe um grande banquete em sua casa\" (v. 29), e a casa se enche de cobradores de impostos e outras pessoas. Comer junto era sinal de proximidade e aceitação. Por isso alguns fariseus e escribas murmuram: \"Por que vocês comem e bebem com os cobradores de impostos e pecadores?\" (v. 30). A crítica é feita aos discípulos, mas quem responde é Jesus. A pergunta deles revela uma mesa que separa os que são considerados dignos dos que não são.",
+    "A resposta de Jesus usa uma imagem simples: \"Os que têm saúde não precisam de médico, mas sim os doentes\" (v. 31). Um médico que só ficasse entre pessoas saudáveis não serviria para nada. Ele completa: \"Eu não vim para chamar os justos, mas os pecadores, ao arrependimento\" (v. 32). Jesus não diz que o pecado é pequeno, pois fala em arrependimento. Mas coloca a cura no centro da mesa. A pergunta que fica é onde nos sentamos: entre os que se sabem necessitados ou entre os que observam de longe."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EZK",
+      34,
+      16,
+      16
+     ],
+     "texto": "Deus promete procurar a ovelha perdida e curar a doente. Jesus, ao ir ao encontro de quem estava de fora, age como esse pastor que busca e cuida."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      1,
+      2
+     ],
+     "texto": "Mais adiante, Lucas conta que cobradores de impostos e pecadores se aproximavam de Jesus, e que fariseus e escribas murmuravam porque ele os recebia e comia com eles. É a mesma tensão da casa de Levi, agora ligada às parábolas do perdido e achado."
+    },
+    {
+     "ref": [
+      "LUK",
+      19,
+      5,
+      7
+     ],
+     "texto": "Jesus convida a si mesmo para a casa de Zaqueu, outro cobrador de impostos, e de novo há murmúrio contra ele. A mesa aberta aos malvistos é um traço constante do evangelho de Lucas."
+    },
+    {
+     "ref": [
+      "HOS",
+      6,
+      6,
+      6
+     ],
+     "texto": "Deus diz que deseja misericórdia, e não sacrifício. Esse versículo ajuda a entender o tom da resposta de Jesus aos que criticavam a mesa de Levi: o que importa é a misericórdia, mais do que a distância cuidadosa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Lucas diz ‘Levi’, e Mateus fala de um cobrador chamado Mateus nesta mesma cena. Muitos estudiosos e leitores veem aí um só homem com dois nomes, mas há quem o discuta, porque os textos não dizem isso com todas as letras."
+   },
+   "pergunta": "Em que momento você se reconhece mais como o doente que precisa do médico, e em que momento como quem murmura de longe?",
+   "pergunta_grupo": "Quem costuma ficar de fora da nossa mesa, na família, na comunidade ou no trabalho, e como poderíamos chamá-lo para perto?",
+   "pratica": "Escolha uma pessoa que costuma ficar de fora e a convide esta semana para um café, uma refeição ou uma conversa simples, sem pauta escondida.",
+   "oracao": "Senhor Jesus, obrigado por me chamares como chamaste Levi, sem exigir que eu estivesse pronto. Cura o que em mim está doente. Tira de mim o hábito de murmurar de longe e ensina-me a abrir a mesa para quem está de fora. Amém.",
+   "frase": "Os que têm saúde não precisam de médico, mas sim os doentes. (Lc 5:31)",
+   "chave": [
+    "LUK",
+    5,
+    32
+   ]
+  },
+  {
+   "titulo": "Os lugares do banquete",
+   "passagem": [
+    "LUK",
+    14,
+    7,
+    14
+   ],
+   "apoio": [
+    [
+     "PRO",
+     25,
+     6,
+     7
+    ]
+   ],
+   "abertura": "Quase todo mundo já olhou para uma mesa cheia e calculou onde sentar. Jesus também olhou. Ele estava num jantar e percebeu a disputa por lugares. Então falou duas vezes: primeiro a quem foi convidado, depois a quem convidou.",
+   "contexto": "A cena acontece na casa de um líder dos fariseus, num jantar (Lc 14:1). Em refeições assim, o lugar à mesa dizia algo sobre o prestígio de cada um. Jesus nota como os convidados escolhem os melhores lugares e conta uma parábola (v. 7). O conselho lembra o de Provérbios 25:6-7, que já alertava contra reivindicar lugar entre os grandes. Repare que Jesus fala em dois momentos: primeiro aos convidados (v. 8-11) e depois ao anfitrião (v. 12-14). Cada lado da mesa recebe uma palavra diferente, mas a raiz é a mesma: viver sem ficar calculando a própria posição.",
+   "ensinamento": [
+    "Aos convidados, Jesus diz para não se sentar no lugar de honra, pois talvez alguém mais honrado tenha sido convidado (v. 8). A cena é simples e um pouco constrangedora: ceder o lugar e ir para o último, com vergonha (v. 9). Por isso ele aconselha sentar-se no último lugar, para que o anfitrião diga: \"Amigo, venha para um lugar mais alto\" (v. 10). Não é um truque para ser promovido. É um convite a deixar de disputar o que só o anfitrião pode dar.",
+    "O princípio vem no v. 11: \"todo o que a si mesmo se exaltar será humilhado, e quem a si mesmo se humilhar será exaltado\". Provérbios diz algo parecido: \"é melhor que lhe digam: ‘Suba para cá’\" do que ser humilhado diante do príncipe (Pv 25:7). Humildade aqui não é se achar pouco, é parar de brigar por reconhecimento. Quem recebe o lugar como presente não precisa arrancá-lo de ninguém.",
+    "Depois Jesus se volta ao anfitrião. Não chame só amigos, parentes e vizinhos ricos, que poderiam convidá-lo de volta (v. 12). Chame \"os pobres, os aleijados, os mancos e os cegos\" (v. 13). O motivo é que \"eles não têm como lhe retribuir\" (v. 14). Se o convidado aprende a não correr atrás de honra, o anfitrião aprende a não correr atrás de troca. Ler os dois conselhos juntos mostra uma só vida: receber com humildade e dar sem cobrar. A recompensa fica nas mãos de Deus, na ressurreição dos justos (v. 14)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      25,
+      6,
+      7
+     ],
+     "texto": "O provérbio aconselha a não se exaltar diante do rei e prefere ouvir ‘Suba para cá’ a ser humilhado. Jesus retoma essa sabedoria e a aplica à mesa de um banquete."
+    },
+    {
+     "ref": [
+      "PRO",
+      22,
+      9,
+      9
+     ],
+     "texto": "O provérbio fala de quem tem olhar generoso e reparte o pão com o pobre. Combina com o convite de Jesus para abrir a mesa a quem não pode retribuir."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      10,
+      10
+     ],
+     "texto": "Tiago diz: \"Humilhem-se diante do Senhor, e ele os exaltará.\" É o mesmo movimento do v. 11: quem se abaixa não perde, porque é Deus quem levanta."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      3,
+      4
+     ],
+     "texto": "Paulo pede que ninguém aja por ambição egoísta, mas que cada um considere os outros superiores a si mesmo. É o espírito do convidado que aceita o último lugar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos notam que, no mundo antigo, convites para refeições funcionavam como troca de favores e de prestígio. Por isso o conselho de Jesus ao anfitrião, convidar quem não pode retribuir, ia contra uma regra social bem conhecida."
+   },
+   "pergunta": "Em que situações você disputa um lugar, e em que situações só convida quem poderá lhe retribuir?",
+   "pergunta_grupo": "Como a nossa comunidade pode abrir a mesa para quem não tem como retribuir, sem fazer disso um favor que humilha?",
+   "pratica": "Esta semana, convide para uma refeição ou um café alguém que dificilmente poderá retribuir. E, num encontro, escolha de propósito o lugar menos visível.",
+   "oracao": "Senhor, tu viste os lugares que eu disputo. Livra-me da pressa de ser notado. Ensina-me a receber o que me dás como presente e a abrir minha mesa a quem não pode retribuir. Que a minha generosidade seja livre. Amém.",
+   "frase": "Quem a si mesmo se humilhar será exaltado. (Lc 14:11)",
+   "chave": [
+    "LUK",
+    14,
+    11
+   ]
+  },
+  {
+   "titulo": "O pão em Emaús",
+   "passagem": [
+    "LUK",
+    24,
+    28,
+    35
+   ],
+   "chave": [
+    "LUK",
+    24,
+    31
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     19,
+     20
+    ]
+   ],
+   "abertura": "Dois amigos voltam para casa com a esperança quebrada. Caminham ao lado de Jesus e não sabem. Esta cena mostra como o reconhecimento pode chegar devagar, e onde ele aconteceu: numa mesa simples, no fim do dia, num gesto de partir o pão.",
+   "contexto": "É o mesmo dia em que o túmulo foi achado vazio. Dois discípulos deixam Jerusalém desanimados, e Jesus se junta a eles pelo caminho sem ser reconhecido. Antes do nosso trecho, ele os ouviu e lhes explicou as Escrituras. Agora chegam à aldeia. Pelo texto, o dia está acabando, e os dois pedem que ele fique com eles. O trecho também lembra a última ceia (Lc 22:19-20), quando Jesus fez gestos muito parecidos com o pão. Quem lia Lucas podia ouvir ecos desse jantar.",
+   "ensinamento": [
+    "Repare na delicadeza: Jesus \"fez como se fosse para mais longe\" (v. 28). Ele não força a entrada. Os discípulos é que insistem: \"Fique conosco, pois já é quase noite, e o dia está quase no fim.\" (v. 29). A iniciativa parece dividida. Ele se aproxima, e eles abrem a porta. Um pedido simples, feito por gente cansada e triste, já basta para ele ficar.",
+    "Então a mesa muda de dono. O convidado vira quem serve: \"tomou o pão e deu graças. Partindo-o, deu-o a eles\" (v. 30). Em seguida: \"Os olhos deles foram abertos e eles o reconheceram\" (v. 31). O texto liga o reconhecimento a esse gesto, que lembra a última ceia, em que Jesus disse: \"Este é o meu corpo que é dado por vocês.\" (Lc 22:19). Cristãos de diferentes tradições entendem de modos distintos o que a ceia é. Todos podem notar aqui um Jesus que se dá, e não um Jesus que apenas explica.",
+    "O que vem depois é movimento. Eles lembram: \"Não ardia o nosso coração dentro de nós enquanto ele nos falava pelo caminho\" (v. 32). Percebem tarde o que já estava acontecendo. Sem esperar a manhã, voltam a Jerusalém e ouvem a notícia: \"O Senhor ressuscitou de fato, e apareceu a Simão!\" (v. 34). O desânimo deles não foi tratado com um discurso sobre ânimo, mas com companhia, Escrituras e pão. Isso vale para nós: Jesus costuma estar no caminho antes de o reconhecermos."
+   ],
+   "palavra_chave": {
+    "termo": "Partir do pão (grego klásis)",
+    "texto": "No v. 35, a expressão \"no partir do pão\" traduz uma forma da palavra grega klásis, que significa o ato de partir. A mesma expressão reaparece em Atos 2:42. Cristãos de diferentes tradições debatem se ali se trata de uma refeição comum, da ceia ou das duas coisas. Em Emaús, ela marca o momento em que os discípulos relatam como reconheceram Jesus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      9,
+      16,
+      17
+     ],
+     "texto": "Na multiplicação dos pães, Jesus toma o pão, abençoa, parte e entrega aos discípulos para servirem a multidão. Os mesmos gestos reaparecem na mesa de Emaús, e o leitor de Lucas pode notar a semelhança."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      11,
+      11
+     ],
+     "texto": "João conta que Jesus tomou os pães, deu graças e os distribuiu. O dar graças antes de repartir também aparece na mesa de Emaús e mostra um jeito conhecido de Jesus agir."
+    },
+    {
+     "ref": [
+      "LUK",
+      24,
+      25,
+      27
+     ],
+     "texto": "Pelo caminho, Jesus explica o que as Escrituras diziam a respeito de si mesmo. Isso ajuda a entender o coração que ardia: ele lhes abria as Escrituras antes de o pão ser partido."
+    },
+    {
+     "ref": [
+      "1CO",
+      11,
+      23,
+      24
+     ],
+     "texto": "Paulo transmite o que recebeu do Senhor: na noite em que foi traído, Jesus tomou o pão, deu graças e o partiu. É o gesto da última ceia, que ecoa o de Emaús, sem que um tenha origem no outro."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      42,
+      42
+     ],
+     "texto": "A comunidade perseverava na doutrina dos apóstolos, na comunhão, no partir do pão e nas orações. A mesma expressão do v. 35 aparece aqui na vida da comunidade, e tradições diferentes discutem seu sentido exato."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Ninguém sabe ao certo onde ficava a aldeia de Emaús. Há mais de um lugar proposto por estudiosos e pela tradição, e a questão segue em aberto. Isso lembra que o foco de Lucas está no encontro, e não no mapa."
+   },
+   "pergunta": "Em que momentos do seu dia Jesus pode estar ao seu lado sem que você o reconheça?",
+   "pergunta_grupo": "O que ajuda a comunidade a reconhecer Jesus: ouvir a Palavra, partilhar a mesa ou os dois? Por quê?",
+   "pratica": "Hoje, antes de uma refeição, pare por alguns segundos e agradeça devagar. Depois, convide alguém para comer com você, ou ouça com atenção quem estiver à mesa.",
+   "oracao": "Senhor Jesus, tantas vezes caminho ao teu lado sem perceber. Fica comigo quando o dia escurece e o ânimo acaba. Abre meus olhos no pão, na Palavra e nas pessoas. Faz arder meu coração e me manda de volta aos meus. Amém.",
+   "frase": "Fique conosco, pois já é quase noite. (Lc 24:29)"
+  }
+ ],
+ "cover": "mesa",
+ "deuterocanonico": false
+}

@@ -1,0 +1,188 @@
+{
+ "slug": "davi-pastor-rei-pecador-poeta",
+ "title": "Davi: a funda, a harpa e a queda",
+ "family": "historias",
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#2c3e50",
+  "#46607a",
+  "#e9dcb8"
+ ],
+ "cover": "lira",
+ "minutes": 12,
+ "description": "Oito cenas da vida de Davi, do campo de ovelhas ao trono, da queda com Bate-Seba ao choro por Absalão, com os salmos ao lado.",
+ "need": "Você conhece altos e baixos na fé e quer ver como alguém tão falho continuou orando.",
+ "introducao": "Davi é a figura mais retratada do Antigo Testamento. Foi o caçula esquecido no pasto, o jovem que enfrentou Golias, o fugitivo que poupou Saul, o rei que recebeu a promessa de uma casa para sempre. Também foi o homem poderoso que tomou Bate-Seba e mandou matar Urias, e o pai que chorou um filho rebelde. Ao longo de tudo isso, compôs e cantou. Esta trilha lê as cenas principais com alguns salmos ao lado e pergunta como alguém pode ser chamado homem segundo o coração de Deus sem que a Bíblia esconda nenhuma das suas quedas.",
+ "levar": [
+  "Ver que a Bíblia conta a vida de Davi sem esconder abusos de poder nem consequências.",
+  "Aprender com Davi a levar a Deus tudo em forma de oração: medo, luto, culpa e alegria.",
+  "Ligar a promessa feita a Davi à esperança de um rei que o Novo Testamento vê em Jesus."
+ ],
+ "encerramento": "Você acompanhou Davi do pasto ao palácio e do palácio ao choro na porta da cidade. Ele caiu feio e voltou a Deus com a verdade nas mãos. Que os salmos dele continuem emprestando palavras às suas próprias orações.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "O caçula que estava no pasto",
+   "passagem": [
+    "1SA",
+    16,
+    1,
+    13
+   ],
+   "apoio": [],
+   "chave": [
+    "1SA",
+    16,
+    7
+   ],
+   "foco": "Samuel vai à casa de Jessé e quase unge o filho mais alto; Deus diz que olha o coração. O escolhido é o caçula, que nem tinha sido chamado. A lição pergunta por quem você passa sem ver, e como Deus vê você quando outros não veem."
+  },
+  {
+   "titulo": "Em nome do Senhor",
+   "passagem": [
+    "1SA",
+    17,
+    38,
+    50
+   ],
+   "apoio": [],
+   "chave": [
+    "1SA",
+    17,
+    45
+   ],
+   "foco": "Davi recusa a armadura de Saul e enfrenta Golias com o que conhece: funda, pedras e confiança no Deus vivo. A lição evita a leitura de que vencemos todo gigante e mostra que a batalha é do SENHOR. Que armadura emprestada você tenta vestir em vez de ser quem é?"
+  },
+  {
+   "titulo": "Poupar o rei na caverna",
+   "passagem": [
+    "1SA",
+    24,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "PSA",
+     57,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "1SA",
+    24,
+    12
+   ],
+   "foco": "Perseguido por Saul, Davi tem a chance de matá-lo numa caverna e se contém, entregando o julgamento a Deus. O Salmo 57 é ligado pelo título a essa fuga. Onde você é tentado a fazer justiça com as próprias mãos?"
+  },
+  {
+   "titulo": "Como caíram os valentes",
+   "passagem": [
+    "2SA",
+    1,
+    17,
+    27
+   ],
+   "apoio": [],
+   "chave": [
+    "2SA",
+    1,
+    26
+   ],
+   "foco": "Davi chora Saul, que o perseguiu, e Jônatas, o amigo leal, num lamento que manda ensinar ao povo. A lição mostra o poeta que não comemora a queda do inimigo e dá nome ao luto. Como você honra alguém que perdeu, incluindo uma relação complicada?"
+  },
+  {
+   "titulo": "Dançar diante da arca",
+   "passagem": [
+    "2SA",
+    6,
+    12,
+    23
+   ],
+   "apoio": [
+    [
+     "2SA",
+     7,
+     12,
+     16
+    ],
+    [
+     "PSA",
+     24,
+     7,
+     10
+    ]
+   ],
+   "chave": [
+    "2SA",
+    6,
+    14
+   ],
+   "foco": "Davi traz a arca para Jerusalém dançando com todas as forças, e Mical, filha de Saul, o despreza por isso. A lição fala de um rei que se alegra diante de Deus sem medo do ridículo; logo depois, Deus promete a Davi uma casa e um trono firmes, promessa que o Novo Testamento liga a Jesus. O que impede você de se alegrar diante de Deus por inteiro?"
+  },
+  {
+   "titulo": "No tempo em que os reis vão à guerra",
+   "passagem": [
+    "2SA",
+    11,
+    1,
+    15
+   ],
+   "apoio": [],
+   "chave": [
+    "2SA",
+    11,
+    1
+   ],
+   "foco": "Davi fica em Jerusalém, vê Bate-Seba, manda buscá-la e depois arma a morte de Urias. A lição lê a cena como abuso de poder de um rei, sem culpar Bate-Seba, e mostra como um pecado puxa outro para escondê-lo. Onde o poder que você tem pode ferir alguém sem que perceba?"
+  },
+  {
+   "titulo": "Você é esse homem",
+   "passagem": [
+    "2SA",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     32,
+     1,
+     5
+    ]
+   ],
+   "chave": [
+    "2SA",
+    12,
+    13
+   ],
+   "foco": "O profeta Natã conta uma história de um rico que toma a única ovelha de um pobre, e Davi se condena sem perceber. Davi confessa sem desculpas, recebe perdão e também enfrenta consequências; o Salmo 32 fala da alegria de quem não esconde mais a culpa. Quem tem liberdade para lhe dizer a verdade?"
+  },
+  {
+   "titulo": "Meu filho Absalão",
+   "passagem": [
+    "2SA",
+    18,
+    24,
+    33
+   ],
+   "apoio": [
+    [
+     "PSA",
+     3,
+     1,
+     6
+    ]
+   ],
+   "chave": [
+    "2SA",
+    18,
+    33
+   ],
+   "foco": "Absalão se rebelou contra o pai e morreu na batalha; Davi recebe a notícia e chora como pai, não como rei vitorioso. O Salmo 3 traz a oração de Davi na fuga; a lição toca dores de família que nenhuma vitória apaga. Que luto você precisa chorar em vez de administrar?"
+  }
+ ]
+}

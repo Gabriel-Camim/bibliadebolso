@@ -1,0 +1,706 @@
+{
+ "licoes": {
+  "2": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Pedir companhia",
+    "passagem": [
+     "ECC",
+     4,
+     9,
+     12
+    ],
+    "apoio": [
+     [
+      "GAL",
+      6,
+      2,
+      2
+     ]
+    ],
+    "abertura": "Muita gente aprende cedo que pedir ajuda é sinal de fraqueza. O mestre de Eclesiastes olha a vida de perto e conclui o contrário: sozinho, o ser humano fica exposto. Leia com uma pergunta: em qual dessas cenas eu me reconheço?",
+    "contexto": "Eclesiastes é um livro de reflexão, atribuído tradicionalmente a Salomão, embora muitos estudiosos discutam sua autoria. O mestre examina o sentido do trabalho e da vida. Pouco antes, ele descreve alguém que trabalha sem parar, sem filho nem irmão, e nunca se pergunta para quem trabalha (Ec 4:8). Os versículos 9 a 12 respondem a essa solidão com quatro cenas do cotidiano: o trabalho, a queda, o frio da noite e a ameaça de um agressor. Não é um texto sobre grandes teorias. É sobre situações que qualquer pessoa reconhece.",
+    "ensinamento": [
+     "O mestre começa pelo trabalho: \"Melhor é serem dois do que um, porque eles têm uma boa recompensa pelo seu trabalho\" (v. 9). A recompensa aqui não é só o resultado. É também o caminho feito junto. Quem trabalha com alguém divide o peso, corrige erros e tem com quem comemorar.",
+     "Depois vêm duas cenas mais vulneráveis. Na queda: \"um levantará o seu companheiro; mas ai daquele que está sozinho quando cai\" (v. 10). No frio: \"se dois se deitarem juntos, eles se aquecerão; mas como alguém pode se aquecer sozinho?\" (v. 11). O texto não diz que quem está só é culpado. Diz que cair e sentir frio são partes da vida, e que a companhia faz diferença nesses momentos. Pedir ajuda, então, não é fracasso, é realismo.",
+     "A última cena fala de defesa: \"dois resistirão a ele; e um cordão de três dobras não se rompe facilmente\" (v. 12). Muitos leitores veem no terceiro fio a ideia de que uma comunidade é mais forte que uma dupla. Cristãos de diferentes tradições também veem aí um convite a incluir Deus na amizade, mas o texto não diz isso de forma explícita. Paulo ecoa o espírito da passagem quando escreve: \"Carreguem os fardos uns dos outros, e assim cumpram a lei de Cristo\" (Gl 6:2). Carregar o fardo do outro só é possível quando o outro deixa que a gente o veja."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       2,
+       18,
+       18
+      ],
+      "texto": "Logo no começo da Bíblia, Deus diz que não é bom que o homem esteja só. A necessidade de companhia faz parte da criação, não é defeito de ninguém."
+     },
+     {
+      "ref": [
+       "EXO",
+       18,
+       17,
+       18
+      ],
+      "texto": "Jetro diz a Moisés que o trabalho é pesado demais para ele sozinho. É uma cena prática de alguém que precisava aceitar ajuda para continuar."
+     },
+     {
+      "ref": [
+       "PRO",
+       27,
+       17,
+       17
+      ],
+      "texto": "Provérbios diz que o ferro com ferro se afia, e o homem afia o seu companheiro. A companhia também nos ajuda a melhorar."
+     },
+     {
+      "ref": [
+       "GAL",
+       6,
+       2,
+       2
+      ],
+      "texto": "Paulo transforma a sabedoria de Eclesiastes em prática da comunidade cristã: carregar os fardos uns dos outros."
+     },
+     {
+      "ref": [
+       "MAT",
+       18,
+       20,
+       20
+      ],
+      "texto": "Jesus diz que, onde dois ou três se reúnem em seu nome, ele está no meio deles. Para muitos cristãos, isso dá novo sentido ao cordão de três dobras."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Muitos leitores veem no ‘cordão de três dobras’ uma imagem de Deus entre duas pessoas, e isso é comum em cerimônias de casamento. Muitos estudiosos, porém, entendem que o texto fala de forma geral sobre a força da união, sem se referir a Deus ou ao casamento."
+    },
+    "pergunta": "Em qual das quatro cenas (trabalho, queda, frio, ameaça) você se reconhece, e onde ainda insiste em ir sozinho?",
+    "pergunta_grupo": "Como o nosso grupo pode tornar mais fácil para alguém admitir que caiu ou que está com frio?",
+    "pratica": "Escolha uma coisa em que você vem insistindo em ir sozinho. Hoje, peça ajuda a uma pessoa de confiança, com uma frase simples e direta.",
+    "oracao": "Deus, tantas vezes finjo que dou conta de tudo. Ensina-me a pedir ajuda sem vergonha e a oferecê-la sem pressa. Que eu levante quem cair e me deixe levantar quando for a minha vez. Amém.",
+    "frase": "Melhor é serem dois do que um, porque eles têm uma boa recompensa pelo seu trabalho. (Ec 4:9)",
+    "chave": [
+     "ECC",
+     4,
+     9
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na conexão de Gálatas 6:2, a frase \"Paulo transforma a sabedoria de Eclesiastes em prática da comunidade cristã\" afirma uma dependência direta de Paulo em relação a Eclesiastes que o texto de Gl 6:2 não mostra; o versículo só fala em carregar os fardos uns dos outros. Reescrever como paralelo, por exemplo \"Paulo expressa um espírito semelhante\", como o ensinamento já faz.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em \"Provérbios diz que o ferro com ferro se afia\", a paráfrase do texto é aceitável, mas o versículo diz \"afia o rosto do seu amigo\", e a lição deixa de lado a imagem do rosto e do amigo. Pode-se aproximar da formulação do texto.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A afirmação \"A recompensa aqui não é só o resultado. É também o caminho feito junto\" e a lista \"divide o peso, corrige erros e tem com quem comemorar\" são interpretação da lição, não do texto; apresentá-las como \"na leitura mais comum\" ou \"podemos entender\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, \"conclui o contrário\" é forte; talvez \"mostra outro caminho\".",
+     "Evitar repetir a ideia do cordão de três dobras no ensinamento, na curiosidade e na conexão de Mateus 18:20.",
+     "A citação de Ec 4:10 omite \"Pois, se caírem,\" no início, e a de 4:12 omite \"Se alguém prevalecer contra um que está sozinho,\"; as reticências ou o contexto deixam claro, mas pode-se sinalizar o corte."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 2:18",
+      "sustenta": true,
+      "motivo": "O texto diz \"Não é bom que o homem esteja só\", o que apoia a ideia de que a necessidade de companhia faz parte da criação."
+     },
+     {
+      "ref": "EXO 18:17-18",
+      "sustenta": true,
+      "motivo": "Jetro diz que o trabalho é pesado demais e que Moisés não pode realizá-lo sozinho, o que apoia a ligação."
+     },
+     {
+      "ref": "PRO 27:17",
+      "sustenta": true,
+      "motivo": "O ferro afia o ferro e o homem afia o amigo, o que apoia a ideia de que a companhia ajuda a melhorar."
+     },
+     {
+      "ref": "GAL 6:2",
+      "sustenta": true,
+      "motivo": "Paulo manda carregar os fardos uns dos outros, o que se liga ao tema da ajuda mútua, embora a dependência direta de Eclesiastes seja uma afirmação forte."
+     },
+     {
+      "ref": "MAT 18:20",
+      "sustenta": true,
+      "motivo": "Jesus diz que onde dois ou três se reúnem em seu nome ele está no meio deles; a ligação com o cordão de três dobras é apresentada com a ressalva \"para muitos cristãos\", então é aceitável."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na conexão de Gálatas 6:2, a frase \"Paulo transforma a sabedoria de Eclesiastes em prática da comunidade cristã\" afirma uma dependência direta de Paulo em relação a Eclesiastes que o texto de Gl 6:2 não mostra; o versículo só fala em carregar os fardos uns dos outros. Reescrever como paralelo, por exemplo \"Paulo expressa um espírito semelhante\", como o ensinamento já faz.",
+    "(leve) Em \"Provérbios diz que o ferro com ferro se afia\", a paráfrase do texto é aceitável, mas o versículo diz \"afia o rosto do seu amigo\", e a lição deixa de lado a imagem do rosto e do amigo. Pode-se aproximar da formulação do texto.",
+    "(leve) A afirmação \"A recompensa aqui não é só o resultado. É também o caminho feito junto\" e a lista \"divide o peso, corrige erros e tem com quem comemorar\" são interpretação da lição, não do texto; apresentá-las como \"na leitura mais comum\" ou \"podemos entender\"."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Escolher as palavras",
+    "passagem": [
+     "PRO",
+     15,
+     1,
+     4
+    ],
+    "chave": [
+     "PRO",
+     15,
+     1
+    ],
+    "apoio": [
+     [
+      "COL",
+      4,
+      6,
+      6
+     ]
+    ],
+    "abertura": "Quase todo mundo se lembra de uma conversa que esquentou por causa da primeira resposta. Um tom mais seco, uma frase atravessada, e tudo mudou. Provérbios observa esse momento pequeno e mostra o peso que ele tem.",
+    "contexto": "O livro de Provérbios reúne ditos de sabedoria prática de vários autores, muitos atribuídos a Salomão. Não são promessas automáticas, e sim observações sobre como a vida costuma funcionar. O capítulo 15 volta várias vezes ao tema da fala. Os versículos 1 a 4 formam um pequeno bloco, e três deles tratam diretamente do efeito das palavras: a resposta branda ou dura (v. 1), a língua dos sábios e a boca dos tolos (v. 2) e a língua suave ou perversa (v. 4). No meio, o v. 3 lembra que os olhos do SENHOR estão em toda parte. Os provérbios aqui são construídos em contraste, com um 'mas' no meio, para o leitor comparar dois caminhos e escolher.",
+    "ensinamento": [
+     "O primeiro dito é direto: \"A resposta branda desvia o furor, mas a palavra dura suscita a ira.\" (v. 1). Repare que o furor já existe do outro lado. Não é o nosso. O provérbio diz que a resposta que damos pode apagar ou alimentar o fogo. Isso não quer dizer engolir tudo calado, e sim escolher o tom. Uma resposta branda pode ser firme no conteúdo e ainda assim não ferir.",
+     "O versículo 2 mostra que o modo de falar revela quem somos: a língua dos sábios \"adorna o conhecimento\", enquanto a boca dos tolos \"derrama a estultícia\". Uma leitura possível é que o sábio apresenta o que sabe de modo bonito e útil, e o tolo despeja o que tem dentro. O texto apenas contrasta os dois, e a imagem fica para nós pensarmos. O versículo 4 amplia o quadro: \"A língua suave é árvore de vida\". Uma palavra gentil pode dar sombra, fruto e descanso a quem está cansado. Já a perversidade na fala \"quebranta o espírito\", isto é, machuca por dentro.",
+     "No meio dessas frases está uma lembrança: \"Os olhos do SENHOR estão em toda parte, observando os maus e os bons\" (v. 3). Isso não precisa soar como ameaça. Pode ser um convite a falar como quem sabe que não está sozinho, nem na discussão mais tensa. Paulo diz algo parecido aos colossenses: que a fala seja \"cheia de graça, temperada com sal\" (Cl 4:6). A graça suaviza, o sal dá sabor e preserva. Falar bem é um aprendizado de uma vida inteira, feito de escolhas pequenas."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       12,
+       18,
+       18
+      ],
+      "texto": "O texto contrasta quem fala irrefletidamente, com golpes de espada, e a língua dos sábios, que traz cura. Reforça a ideia de que palavras têm efeito real."
+     },
+     {
+      "ref": [
+       "PRO",
+       18,
+       21,
+       21
+      ],
+      "texto": "Diz que a morte e a vida estão no poder da língua. Dá peso à imagem de árvore de vida e de espírito quebrantado em Pv 15."
+     },
+     {
+      "ref": [
+       "TIT",
+       3,
+       2,
+       2
+      ],
+      "texto": "Paulo pede que não se fale mal de ninguém, que não sejam briguentos, mas gentis, demonstrando toda humildade para com todos. É o mesmo ideal da resposta branda."
+     },
+     {
+      "ref": [
+       "JAS",
+       1,
+       19,
+       19
+      ],
+      "texto": "Tiago aconselha ser pronto para ouvir, tardio para falar e tardio para se irar. Ajuda a pôr em prática o que o provérbio descreve."
+     },
+     {
+      "ref": [
+       "EPH",
+       4,
+       29,
+       29
+      ],
+      "texto": "Paulo pede que nenhuma palavra torpe saia da boca, mas apenas a que for boa para a edificação. Combina com a língua suave que dá vida."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Provérbios usa muito o paralelismo, recurso poético hebraico em que a segunda parte da frase se relaciona com a primeira. Em Pv 15:1 e 15:4 a segunda parte contrasta com a primeira, e o ‘mas’ ajuda a gravar a ideia de cabeça."
+    },
+    "pergunta": "Em qual tipo de conversa você costuma responder mais rápido do que gostaria?",
+    "pergunta_grupo": "Que situação ensinou vocês que uma resposta branda mudou o rumo de uma conversa?",
+    "pratica": "Hoje, antes de responder a uma mensagem ou fala tensa, respire fundo uma vez e escolha a primeira frase com calma.",
+    "oracao": "Senhor, tu ouves cada palavra que digo. Ensina-me a responder com mansidão quando o ânimo esquentar. Que minha fala seja árvore de vida para quem estiver perto de mim. Amém.",
+    "frase": "A resposta branda desvia o furor, mas a palavra dura suscita a ira. (Pv 15:1)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 5,
+    "problemas": [],
+    "sugestoes": [
+     "Opcional: em Cl 4:6, o texto traz \"sempre cheia de graça\"; a citação parcial já é fiel, mas incluir \"sempre\" reforçaria a ideia de constância.",
+     "Opcional: a lição diz que o ensino de Paulo em Tito está dirigido a quem lê, mas o texto de Tito 3:2 é uma instrução a ser transmitida a todos; pode-se mencionar que são orientações gerais à comunidade."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 12:18",
+      "sustenta": true,
+      "motivo": "O texto contrasta a fala irrefletida, como golpes de espada, com a língua dos sábios que traz cura, como a lição descreve."
+     },
+     {
+      "ref": "PRO 18:21",
+      "sustenta": true,
+      "motivo": "O texto diz que morte e vida estão no poder da língua, o que dá peso à imagem de árvore de vida e espírito quebrantado."
+     },
+     {
+      "ref": "TIT 3:2",
+      "sustenta": true,
+      "motivo": "O texto pede para não falar mal, não ser briguento, mas gentil e humilde, o que é compatível com o ideal da resposta branda."
+     },
+     {
+      "ref": "JAS 1:19",
+      "sustenta": true,
+      "motivo": "O texto diz pronto para ouvir, tardio para falar e para se irar, o que ajuda a praticar o provérbio."
+     },
+     {
+      "ref": "EPH 4:29",
+      "sustenta": true,
+      "motivo": "O texto pede só palavra boa para edificação, que transmita graça, o que combina com a língua suave que dá vida."
+     }
+    ]
+   },
+   "problemas": []
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Antes de responder",
+    "passagem": [
+     "JAS",
+     1,
+     19,
+     25
+    ],
+    "chave": [
+     "JAS",
+     1,
+     19
+    ],
+    "apoio": [
+     [
+      "PRO",
+      18,
+      13,
+      13
+     ]
+    ],
+    "abertura": "Quase todo mundo já respondeu rápido demais e se arrependeu. Tiago começa com um conselho simples para o dia a dia: ouvir primeiro. Depois ele vai além e pergunta o que fazemos com aquilo que ouvimos.",
+    "contexto": "A carta de Tiago é tradicionalmente entendida como dirigida a cristãos judeus espalhados fora de sua terra, e o texto é prático, quase como um conjunto de conselhos de sabedoria, no estilo dos Provérbios. Os versículos 19 a 25 ligam duas ideias: o controle da fala e da ira, e a prática da palavra. Tiago fala em ‘palavra implantada’ (v. 21), expressão que pode lembrar a imagem de uma semente. E chama a Lei de ‘lei perfeita da liberdade’ (v. 25). Ou seja, obedecer a Deus não é um peso que esmaga, é um caminho que liberta. Cristãos de diferentes tradições leem esse trecho com ênfases próprias, mas muitos leitores concordam que ouvir e viver andam juntos.",
+    "ensinamento": [
+     "O primeiro conselho é este: \"que cada um seja pronto para ouvir, tardio para falar e tardio para se irar\" (v. 19). Repare na ordem. Primeiro vem o ouvido, depois a boca. Tiago dá a razão: \"a ira do homem não produz a justiça de Deus\" (v. 20). Quando reagimos no calor da raiva, até uma boa causa pode ser defendida de modo ruim. O livro de Provérbios diz algo parecido: \"Aquele que responde antes de ouvir, comete tolice e passa vergonha\" (Pv 18:13). Esperar um instante não é fraqueza, é cuidado com a pessoa à nossa frente.",
+     "Depois o foco muda do ouvir para o fazer. Tiago pede que recebamos \"com humildade a palavra implantada\" (v. 21) e acrescenta: \"sejam praticantes da palavra, e não apenas ouvintes, enganando a si mesmos\" (v. 22). Note a palavra ‘enganando’. O risco não é só deixar de agir, é achar que já estamos bem só porque ouvimos. Ouvir muito e fazer pouco cria uma falsa sensação de maturidade.",
+     "Então vem a imagem do espelho. Quem ouve e não pratica \"vê a si mesmo, vai embora, e logo se esquece de como ele era\" (v. 24). O espelho em si não é o problema, ele mostra a verdade. O problema é virar as costas. Já quem \"examina atentamente a lei perfeita da liberdade e nela persevera\" (v. 25) será abençoado no que faz. Perseverar aqui é simples: voltar ao texto, deixar que ele nos mostre e dar um passo concreto. Sem culpa, com constância."
+    ],
+    "palavra_chave": {
+     "termo": "Praticante (grego poiētḗs)",
+     "texto": "A palavra traduzida por \"praticante\" (v. 22) vem de um termo grego ligado a ‘fazer’. Em Tiago, ouvir a palavra pede uma vida que a coloca em ação, e não apenas um acordo da mente."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PRO",
+       18,
+       13,
+       13
+      ],
+      "texto": "\"Aquele que responde antes de ouvir, comete tolice e passa vergonha.\" É um conselho parecido com o de Tiago 1:19, dito em forma de provérbio: ouvir vem antes de responder."
+     },
+     {
+      "ref": [
+       "PRO",
+       15,
+       1,
+       1
+      ],
+      "texto": "\"A resposta branda desvia o furor.\" Mostra por que ser tardio para se irar ajuda a acalmar conflitos, em vez de aumentá-los."
+     },
+     {
+      "ref": [
+       "MAT",
+       7,
+       24,
+       24
+      ],
+      "texto": "Jesus fala de quem ouve as suas palavras e as pratica, como alguém que constrói a casa sobre a rocha. Ecoa o pedido de Tiago de não ser só ouvinte."
+     },
+     {
+      "ref": [
+       "LUK",
+       11,
+       28,
+       28
+      ],
+      "texto": "Jesus diz que são bem-aventurados os que ouvem a palavra de Deus e a guardam. Une, como Tiago, o ouvir e o praticar."
+     },
+     {
+      "ref": [
+       "PSA",
+       119,
+       11,
+       11
+      ],
+      "texto": "O salmista diz: \"Escondi a tua palavra no meu coração\". É uma imagem próxima da ‘palavra implantada’ que Tiago pede que se receba com humildade."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A carta de Tiago é muitas vezes comparada à literatura de sabedoria do Antigo Testamento, como Provérbios, pelo estilo de conselhos curtos e práticos e pelo uso de imagens do dia a dia, como o espelho."
+    },
+    "pergunta": "Em que situação recente você respondeu antes de ouvir até o fim? O que mudaria se esperasse um instante?",
+    "pergunta_grupo": "Qual é a diferença entre conhecer bem a Bíblia e viver o que ela diz? Como o grupo pode ajudar um ao outro a praticar?",
+    "pratica": "Hoje, antes de responder em uma conversa difícil, respire fundo e deixe a outra pessoa terminar. Depois escolha um versículo desta lição e faça uma pequena ação ligada a ele.",
+    "oracao": "Senhor, ensina-me a ouvir antes de falar e a esperar antes de me irar. Que a tua palavra, plantada em mim, não fique só na memória. Dá-me coragem para praticá-la com humildade e constância. Amém.",
+    "frase": "Sejam praticantes da palavra, e não apenas ouvintes. (Tg 1:22)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A lição cita \"vê a si mesmo, vai embora, e logo se esquece de como ele era\" como v. 24, o que está correto, mas diz que o espelho aparece em \"Quem ouve e não pratica\"; a imagem do espelho começa no v. 23. A atribuição da citação ao v. 24 está certa, então este é só um detalhe de precisão: cite \"vv. 23-24\" ao introduzir a imagem.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Salmos 119:11 compara \"escondi a tua palavra no meu coração\" com a \"palavra implantada\" de Tiago; a ligação é razoável por tema, mas a lição diz \"imagem próxima\", o que é um pouco frouxo, pois o salmista fala de guardar a palavra para não pecar, e Tiago, de recebê-la com humildade. Sugere-se explicitar o ponto em comum (a palavra interiorizada).",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que 'obedecer a Deus não é um peso que esmaga, é um caminho que liberta' como conclusão ('Ou seja'), mas o texto de Tiago só diz \"lei perfeita da liberdade\"; a inferência é interpretativa. Suavize para algo como 'isso sugere que'.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Citar Tg 1:23-24 ao introduzir a imagem do espelho.",
+     "Na ligação com Salmos 119:11, indicar que o ponto comum é a palavra guardada dentro de nós.",
+     "Suavizar o 'Ou seja' do contexto, marcando como leitura interpretativa."
+    ],
+    "conexoes": [
+     {
+      "ref": "PRO 18:13",
+      "sustenta": true,
+      "motivo": "O texto diz que quem responde antes de ouvir comete tolice, o que corresponde a ouvir antes de falar em Tg 1:19."
+     },
+     {
+      "ref": "PRO 15:1",
+      "sustenta": true,
+      "motivo": "A resposta branda desvia o furor, e a palavra dura suscita ira, o que se liga a ser tardio para se irar."
+     },
+     {
+      "ref": "MAT 7:24",
+      "sustenta": true,
+      "motivo": "Quem ouve as palavras de Jesus e as pratica é comparado a um sábio que construiu sobre a rocha, o que ecoa ouvir e praticar."
+     },
+     {
+      "ref": "LUK 11:28",
+      "sustenta": true,
+      "motivo": "Bem-aventurados os que ouvem a palavra de Deus e a guardam, unindo ouvir e praticar."
+     },
+     {
+      "ref": "PSA 119:11",
+      "sustenta": true,
+      "motivo": "Guardar a palavra no coração se aproxima de receber a palavra implantada, embora a ligação seja temática e não exata."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A lição cita \"vê a si mesmo, vai embora, e logo se esquece de como ele era\" como v. 24, o que está correto, mas diz que o espelho aparece em \"Quem ouve e não pratica\"; a imagem do espelho começa no v. 23. A atribuição da citação ao v. 24 está certa, então este é só um detalhe de precisão: cite \"vv. 23-24\" ao introduzir a imagem.",
+    "(leve) A conexão com Salmos 119:11 compara \"escondi a tua palavra no meu coração\" com a \"palavra implantada\" de Tiago; a ligação é razoável por tema, mas a lição diz \"imagem próxima\", o que é um pouco frouxo, pois o salmista fala de guardar a palavra para não pecar, e Tiago, de recebê-la com humildade. Sugere-se explicitar o ponto em comum (a palavra interiorizada).",
+    "(leve) O contexto diz que 'obedecer a Deus não é um peso que esmaga, é um caminho que liberta' como conclusão ('Ou seja'), mas o texto de Tiago só diz \"lei perfeita da liberdade\"; a inferência é interpretativa. Suavize para algo como 'isso sugere que'."
+   ]
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Reparar em quem passa",
+    "passagem": [
+     "LUK",
+     10,
+     30,
+     37
+    ],
+    "chave": [
+     "LUK",
+     10,
+     37
+    ],
+    "apoio": [
+     [
+      "LEV",
+      19,
+      33,
+      34
+     ]
+    ],
+    "abertura": "Quase todo mundo conhece a expressão ‘bom samaritano’. Mas Jesus não contou a história para dar um título bonito a alguém. Ele contou para responder a uma pergunta honesta: quem é o meu próximo? Leia reparando nos verbos.",
+    "contexto": "Um intérprete da lei havia perguntado a Jesus o que fazer para herdar a vida eterna, e depois quis saber quem era o seu próximo (Lc 10:25-29). A estrada de Jerusalém a Jericó descia por um trecho deserto, e a cena fala de salteadores (v. 30). O sacerdote e o levita eram ligados ao serviço do templo, e eram os que se esperava ver ajudando. O herói é um samaritano. A escolha de um samaritano provavelmente surpreendia os ouvintes, que não esperariam vê-lo como exemplo de bondade.",
+    "ensinamento": [
+     "Veja o que os dois primeiros fazem: \"Quando o viu, passou pelo outro lado\" (v. 31). Eles viram, e isso é importante. O problema não foi a falta de informação, foi o que fizeram com ela. O texto não explica os motivos deles. Cada leitor pode pensar nas desculpas que conhece bem: pressa, medo, compromisso, a sensação de que outro vai ajudar.",
+     "Com o samaritano, os verbos se multiplicam: viu, \"moveu-se de compaixão\", aproximou-se, atou as feridas, derramou óleo e vinho, colocou o homem sobre o seu animal, levou-o à hospedaria e cuidou dele (v. 33-34). Ele deixou o próprio caminho, usou o que tinha e gastou tempo. Cuidar aqui é um conjunto de gestos concretos, não um sentimento apenas.",
+     "O que ele faz depois também ensina. No dia seguinte, deixa dois denários com o hospedeiro e promete pagar o que faltar (v. 35). Não some depois do primeiro socorro. Pensa na recuperação e divide o cuidado com outra pessoa. No fim, Jesus inverte a pergunta: não ‘quem merece minha ajuda?’, mas ‘de quem me faço próximo?’. A resposta do especialista é \"Aquele que teve misericórdia dele\", e Jesus responde: \"Vai, e faze tu o mesmo\" (v. 37)."
+    ],
+    "palavra_chave": {
+     "termo": "Compaixão (grego splanchnízomai)",
+     "texto": "O verbo traduzido por \"moveu-se de compaixão\" (v. 33) é geralmente ligado a uma palavra para as entranhas, e esse é entendido como seu sentido básico. Descreve uma compaixão profunda, que leva a agir. Nos evangelhos, aparece ligado a Jesus e a personagens de parábolas, como o pai do filho que voltou (Lc 15:20)."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "LEV",
+       19,
+       33,
+       34
+      ],
+      "texto": "A Lei mandava amar como a si mesmo o estrangeiro que vive entre o povo, lembrando que o povo também viveu como estrangeiro no Egito. Ligar isso ao samaritano é uma aplicação: a parábola mostra um cuidado desse tipo vindo de alguém que os ouvintes viam como de fora."
+     },
+     {
+      "ref": [
+       "LEV",
+       19,
+       18,
+       18
+      ],
+      "texto": "\"você amará o seu próximo como a si mesmo\". Esse mandamento está por trás da pergunta do intérprete da lei. Jesus não o muda, amplia o olhar sobre quem é o próximo."
+     },
+     {
+      "ref": [
+       "MIC",
+       6,
+       8,
+       8
+      ],
+      "texto": "Miqueias resume o que Deus pede: praticar a justiça, amar a misericórdia e andar humildemente com Deus. O samaritano faz da misericórdia uma prática."
+     },
+     {
+      "ref": [
+       "MAT",
+       25,
+       35,
+       36
+      ],
+      "texto": "Jesus fala de dar de comer, acolher o estrangeiro, vestir e visitar o doente. Os gestos do samaritano seguem essa mesma linha de cuidado concreto."
+     },
+     {
+      "ref": [
+       "1JN",
+       3,
+       18,
+       18
+      ],
+      "texto": "João pede que o amor não fique só em palavras, mas se mostre \"com ações e em verdade\". O samaritano não diz nada de bonito, simplesmente age."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Costuma-se apontar, como contexto histórico, que a estrada de Jerusalém a Jericó descia bastante, por região árida. Muitos também supõem que fosse um caminho arriscado, o que tornaria a cena realista para quem ouvia. Isso é inferência: o texto só diz que o homem caiu nas mãos de salteadores (v. 30)."
+    },
+    "pergunta": "Em que situação recente você viu alguém precisando de ajuda e passou pelo outro lado? O que pesou?",
+    "pergunta_grupo": "Quais são hoje as pessoas que muitos de nós consideraríamos o ‘samaritano’ da história, e como o grupo pode se aproximar delas?",
+    "pratica": "Hoje, repare em uma pessoa que costuma passar despercebida (um vizinho, um colega, alguém na rua). Faça um gesto concreto de cuidado, mesmo pequeno.",
+    "oracao": "Senhor, abre meus olhos para ver quem está caído no meu caminho. Move meu coração e minhas mãos, sem pressa e sem desculpas. Ensina-me a cuidar até o fim, e não só no primeiro gesto. Amém.",
+    "frase": "Vai, e faze tu o mesmo. (Lc 10:37)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"O sacerdote e o levita eram ligados ao serviço do templo, e eram os que se esperava ver ajudando\" vai além do texto de Lucas 10:30-37, que não diz nada disso; é inferência apresentada como fato.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"você amará o seu próximo como a si mesmo\" em Lv 19:18 omite o 'mas' e está em minúsculas; é um ajuste de citação sem alteração de sentido.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz a tag 'debate', mas o conteúdo é uma inferência sobre o contexto histórico, não um debate; a tag não corresponde ao conteúdo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que o samaritano 'deixou o próprio caminho' e 'gastou tempo', o que o texto não afirma (ele estava de viagem e seguiu depois); é uma leitura extrapolada.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Suavizar a frase sobre o sacerdote e o levita, por exemplo: 'o texto os apresenta como figuras religiosas, de quem muitos esperariam ajuda'.",
+     "Trocar a tag da curiosidade por uma que indique inferência ou contexto, em vez de 'debate'.",
+     "Ajustar 'deixou o próprio caminho' para 'parou no meio da viagem', que está mais próximo do texto.",
+     "No v. 36, Jesus pergunta 'qual destes três foi o próximo'; o texto confirma a inversão da pergunta feita no v. 29, e isso poderia ser citado."
+    ],
+    "conexoes": [
+     {
+      "ref": "LEV 19:33-34",
+      "sustenta": true,
+      "motivo": "O texto manda amar o estrangeiro como a si mesmo, lembrando o Egito; a lição apresenta a ligação com o samaritano como aplicação, com honestidade."
+     },
+     {
+      "ref": "LEV 19:18",
+      "sustenta": true,
+      "motivo": "O mandamento de amar o próximo como a si mesmo está por trás da pergunta do intérprete da lei em Lc 10:27-29."
+     },
+     {
+      "ref": "MIC 6:8",
+      "sustenta": true,
+      "motivo": "O versículo cita praticar a justiça e amar a misericórdia; o samaritano é quem teve misericórdia (Lc 10:37)."
+     },
+     {
+      "ref": "MAT 25:35-36",
+      "sustenta": true,
+      "motivo": "Os gestos de dar de comer, acolher o estrangeiro, vestir e visitar o doente são de cuidado concreto, como os do samaritano."
+     },
+     {
+      "ref": "1JN 3:18",
+      "sustenta": true,
+      "motivo": "O texto pede amor 'com ações e em verdade', não só de palavra, o que combina com o samaritano, que age."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"O sacerdote e o levita eram ligados ao serviço do templo, e eram os que se esperava ver ajudando\" vai além do texto de Lucas 10:30-37, que não diz nada disso; é inferência apresentada como fato.",
+    "(leve) A citação \"você amará o seu próximo como a si mesmo\" em Lv 19:18 omite o 'mas' e está em minúsculas; é um ajuste de citação sem alteração de sentido.",
+    "(leve) A curiosidade traz a tag 'debate', mas o conteúdo é uma inferência sobre o contexto histórico, não um debate; a tag não corresponde ao conteúdo.",
+    "(leve) O ensinamento diz que o samaritano 'deixou o próprio caminho' e 'gastou tempo', o que o texto não afirma (ele estava de viagem e seguiu depois); é uma leitura extrapolada."
+   ]
+  },
+  "4": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Deixar o amanhã chegar",
+    "passagem": [
+     "MAT",
+     6,
+     25,
+     34
+    ],
+    "apoio": [
+     [
+      "PRO",
+      27,
+      1,
+      1
+     ]
+    ],
+    "abertura": "Quase todo mundo conhece a ansiedade que aparece à noite: a conta, a saúde, o trabalho, o que vem depois. Jesus não trata essa preocupação como bobagem. Ele aponta para as aves e as flores e faz um convite simples: olhe com calma.",
+    "contexto": "Estas palavras fazem parte do Sermão do Monte. Muitos ali provavelmente conheciam o aperto, e comida, roupa e o dia seguinte eram preocupações reais, e não abstrações. Por isso o pedido de Jesus não soa como conselho de quem tem tudo resolvido. Ele fala a pessoas que sentem o peso do dia a dia. A passagem vem logo depois do ensino sobre não servir a dois senhores (Mt 6:24), e o fio é este: onde o coração está preso, a vida inteira se enche de aflição. Jesus então oferece imagens do cotidiano: pássaros, lírios, erva do campo.",
+    "ensinamento": [
+     "Jesus começa com uma pergunta: \"Não é a vida mais do que o alimento, e o corpo mais do que as roupas?\" (v. 25). Ele não diz que comer e vestir não importam. Diz que a vida é maior do que essas listas. Depois pede: \"Observem as aves do céu\" (v. 26). Observar é diferente de fugir do problema. É parar e notar que há cuidado já em ação, mesmo onde não há celeiro.",
+     "As flores seguem a mesma lógica. Jesus diz que nem mesmo Salomão, \"em toda a sua glória\", vestiu-se \"como um deles\", como um dos lírios (v. 29). E faz uma pergunta honesta: \"Quem de vocês, por estar ansioso, pode acrescentar um só momento à sua vida?\" (v. 27). A ansiedade promete controle, mas não entrega. Isso não quer dizer que planejar ou trabalhar seja errado: o texto não diz que as aves ficam paradas, só que o Pai as alimenta. O que Jesus tira de cena é a aflição que não resolve nada. Ele também pede para buscar \"primeiro o Reino de Deus e a sua justiça\" (v. 33), isto é, pôr o essencial no centro, e lembra que o Pai sabe do que precisamos (v. 32).",
+     "A última frase é a mais prática: \"Portanto, não andem ansiosos com o dia de amanhã, pois o amanhã terá suas próprias preocupações. Cada dia já tem os seus próprios males\" (v. 34). Jesus não promete dias fáceis. Ele admite que cada dia traz o seu peso. O convite é separar: o que posso fazer hoje, eu faço. O que fica para amanhã, deixo chegar. Provérbios diz algo parecido, de outro ângulo: \"você não sabe o que um dia trará\" (Pv 27:1). Não sabemos o amanhã, e por isso não precisamos carregá-lo antes da hora."
+    ],
+    "palavra_chave": {
+     "termo": "Ansiosos (grego merimnáō)",
+     "texto": "O verbo traduzido por \"andem ansiosos\" (v. 25) significa preocupar-se. Há quem o relacione à ideia de ser dividido por dentro, mas essa origem é discutida. O sentido aqui é a preocupação que corrói, e não o cuidado responsável. O mesmo verbo aparece quando Jesus diz a Marta que ela estava ansiosa com muitas coisas (Lc 10:41)."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "PHP",
+       4,
+       6,
+       7
+      ],
+      "texto": "Paulo escreve: \"Não andem ansiosos por coisa alguma\", e pede que tudo seja levado a Deus em oração. É o mesmo convite de Jesus: trocar a aflição solitária pela conversa com o Pai."
+     },
+     {
+      "ref": [
+       "1PE",
+       5,
+       7,
+       7
+      ],
+      "texto": "Pedro fala em lançar sobre Deus todas as preocupações, \"porque ele cuida de vocês\". O motivo é o mesmo do Sermão: o Pai cuida."
+     },
+     {
+      "ref": [
+       "PSA",
+       55,
+       22,
+       22
+      ],
+      "texto": "O salmista diz: \"Lance o seu fardo sobre o SENHOR e ele o sustentará.\" É a mesma ideia de Mateus 6: o peso é real, mas não precisa ser carregado sozinho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A expressão ‘homens de pouca fé’ (v. 30) é dita por Jesus a discípulos. Muitos leitores a entendem menos como uma bronca e mais como um carinho que chama o discípulo a confiar, já que o contexto é o cuidado de Deus com quem vale mais do que a erva do campo."
+    },
+    "pergunta": "Qual preocupação de hoje você consegue resolver com uma ação, e qual precisa ficar para amanhã?",
+    "pergunta_grupo": "Como podemos ajudar uns aos outros a carregar o que é real, sem alimentar a aflição que não resolve nada?",
+    "pratica": "Pegue um papel e faça duas colunas: ‘posso fazer hoje’ e ‘deixo para amanhã’. Escreva suas preocupações e faça só o que está na primeira coluna.",
+    "oracao": "Pai, tu conheces o que me falta e o que me assusta. Ensina-me a observar o que já cuidas e a fazer a minha parte hoje. O amanhã eu entrego a ti. Amém.",
+    "frase": "Não andem ansiosos com o dia de amanhã. (Mt 6:34)",
+    "chave": [
+     "MAT",
+     6,
+     34
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na curiosidade, a frase \"já que o contexto é o cuidado de Deus com quem vale mais do que a erva do campo\" apresenta a leitura como se o texto a impusesse; a lição também a rotula como \"debate\" sem dizer qual é a outra leitura. Corrigir: nomear a leitura alternativa (repreensão) e deixar claro que a interpretação é de alguns leitores.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, a lição cita Mt 6:29 como \"como um deles\", e a citação de Mt 6:27 aparece depois do v. 29, fora da ordem do texto. Corrigir: reordenar (v. 27 antes do v. 29) ou ajustar a citação para \"como um deles\" sem aspas parciais confusas.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"onde o coração está preso, a vida inteira se enche de aflição\" apresenta como fio do texto algo que Mt 6:24 não afirma; é interpretação. Corrigir: marcar como leitura (\"uma forma de ligar...\").",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A palavra-chave diz que \"andem ansiosos\" no v. 25 traduz o grego merimnáō, mas o texto fornecido não traz o grego; a afirmação sobre Lc 10:41 é compatível, porém o vínculo com Marta é apresentado sem ressalva de que a tradução em português varia. Corrigir: acrescentar que o mesmo verbo grego é usado, sem depender da tradução.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Mencionar também Mt 6:33 na prática, para equilibrar o \"deixar para amanhã\" com a busca do Reino.",
+     "Na abertura, \"Jesus não trata essa preocupação como bobagem\" é interpretação; considerar suavizar."
+    ],
+    "conexoes": [
+     {
+      "ref": "PHP 4:6-7",
+      "sustenta": true,
+      "motivo": "Filipenses 4:6 diz \"Não andem ansiosos por coisa alguma\" e pede que os pedidos sejam apresentados a Deus em oração, como a lição afirma."
+     },
+     {
+      "ref": "1PE 5:7",
+      "sustenta": true,
+      "motivo": "O texto manda lançar sobre Deus as preocupações \"porque ele cuida de vocês\", o que corresponde ao cuidado do Pai em Mt 6:26."
+     },
+     {
+      "ref": "PSA 55:22",
+      "sustenta": true,
+      "motivo": "Diz \"Lance o seu fardo sobre o SENHOR e ele o sustentará\", apoiando a ideia de não carregar o peso sozinho."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na curiosidade, a frase \"já que o contexto é o cuidado de Deus com quem vale mais do que a erva do campo\" apresenta a leitura como se o texto a impusesse; a lição também a rotula como \"debate\" sem dizer qual é a outra leitura. Corrigir: nomear a leitura alternativa (repreensão) e deixar claro que a interpretação é de alguns leitores.",
+    "(leve) No ensinamento, a lição cita Mt 6:29 como \"como um deles\", e a citação de Mt 6:27 aparece depois do v. 29, fora da ordem do texto. Corrigir: reordenar (v. 27 antes do v. 29) ou ajustar a citação para \"como um deles\" sem aspas parciais confusas.",
+    "(leve) A frase \"onde o coração está preso, a vida inteira se enche de aflição\" apresenta como fio do texto algo que Mt 6:24 não afirma; é interpretação. Corrigir: marcar como leitura (\"uma forma de ligar...\").",
+    "(leve) A palavra-chave diz que \"andem ansiosos\" no v. 25 traduz o grego merimnáō, mas o texto fornecido não traz o grego; a afirmação sobre Lc 10:41 é compatível, porém o vínculo com Marta é apresentado sem ressalva de que a tradução em português varia. Corrigir: acrescentar que o mesmo verbo grego é usado, sem depender da tradução."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

@@ -1,0 +1,601 @@
+{
+ "slug": "pedro-caiu-e-levantou",
+ "title": "Pedro: negou três vezes, recomeçou na praia",
+ "family": "historias",
+ "description": "Sete cenas da vida de Simão Pedro: o nome novo, o que afunda, o que confessa, o que nega, o que volta e o que aprende a sentar com os de fora.",
+ "need": "Você falhou com alguém, ou com Deus, e se pergunta se ainda há lugar para você.",
+ "introducao": "Pedro é o discípulo de quem os evangelhos mais contam, e quase sempre aparece com os seus extremos. Larga as redes e segue Jesus; anda sobre as águas e afunda; confessa que Jesus é o Cristo e logo depois é chamado de pedra de tropeço; jura que nunca o abandonará e o nega três vezes na mesma noite. Mesmo assim, Jesus ressuscitado o procura, e o pescador vira testemunha corajosa diante das autoridades e abre a porta da igreja aos estrangeiros. Esta trilha acompanha as quedas e os recomeços de Pedro e pergunta o que Deus faz com quem cai.",
+ "levar": [
+  "Ver na vida de Pedro que cair não encerra a história com Jesus.",
+  "Perceber que Jesus restaura sem humilhar e devolve a missão a quem falhou.",
+  "Aprender com Pedro que até um líder maduro continua aprendendo e sendo corrigido."
+ ],
+ "category": "rumo",
+ "icon": "path",
+ "colors": [
+  "#203f4f",
+  "#38606f",
+  "#e8e0c4"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você viu Pedro afundar, negar, chorar e voltar. Jesus nunca desistiu dele, e o pescador assustado virou pastor de outros. Se você caiu, a história de Pedro é um convite a se levantar e voltar para a margem onde Jesus espera.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Você será chamado Pedro",
+   "passagem": [
+    "JHN",
+    1,
+    35,
+    42
+   ],
+   "chave": [
+    "JHN",
+    1,
+    42
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     8,
+     11
+    ]
+   ],
+   "abertura": "Antes de ser a rocha, Pedro era só Simão, um pescador que alguém levou até Jesus. Nesta primeira lição da trilha, repare em dois olhares: o de André, que leva o irmão, e o de Jesus, que fala com Simão antes de qualquer feito dele.",
+   "contexto": "João Batista aponta Jesus para dois de seus discípulos, e eles o seguem (v. 35-37). Um deles é André (v. 40). Jesus não os recebe com um discurso, mas com uma pergunta: \"O que vocês estão procurando?\" (v. 38). Depois vem o convite: \"Venham e vejam\" (v. 39). Eles passam aquele dia com ele. Depois, André encontra o irmão e lhe fala de Jesus (v. 41). No texto, Simão ainda não fez nada: não falou, não prometeu, não confessou. Lucas conta outro momento do chamado, à beira do lago, em que Simão se ajoelha diante de Jesus e se diz pecador (Lc 5:8). Os dois relatos se completam: em João, as palavras de Jesus a Simão; em Lucas, a reação de Simão diante de Jesus.",
+   "ensinamento": [
+    "André é um bom modelo de testemunha. Ele não faz argumentos longos. Diz o que viu: \"Achamos o Messias!\" (v. 41). E faz o mais importante: \"Ele o levou a Jesus\" (v. 42). O texto não diz que ele tentou consertar Simão antes, nem que o apresentou já pronto. Apenas o leva. Muitas vezes a fé chega a alguém assim, pela mão de uma pessoa comum, de casa.",
+    "Então Jesus olha e fala: \"Você é Simão, filho de Jonas. Você será chamado Cefas\" (v. 42). Jesus começa dizendo quem Simão é, com nome e família, e só depois diz quem ele será. Uma leitura possível da cena é que esse olhar enxerga Simão por inteiro, mas isso é interpretação, o texto só diz que Jesus olhou para ele. Cefas, em aramaico, e Pedro, em grego, querem dizer pedra. O nome novo vem como promessa, antes de qualquer feito de Simão. A conexão com João 21, mais abaixo, mostra como essa história continua.",
+    "Lucas mostra o outro lado. Diante da pesca grande, Simão se prostra e diz: \"Afasta-te de mim, pois sou um homem pecador, Senhor\" (Lc 5:8). Ele sente o peso de estar perto de Jesus. A resposta não é afastamento: \"Não tenha medo. De agora em diante você pescará homens\" (Lc 5:10). Ser chamado por Jesus não depende de estarmos prontos. O chamado alcança uma pessoa assustada, ciente dos próprios limites, e a coloca em movimento. Os pescadores trazem os barcos para a terra, deixam tudo e o seguem (Lc 5:11)."
+   ],
+   "palavra_chave": {
+    "termo": "Cefas e Pedro (aramaico kêfa, grego pétros)",
+    "texto": "Cefas é a forma aramaica e Pedro é a forma grega do mesmo nome, e o próprio texto de João explica isso: \"Cefas\" (que, traduzido, é Pedro) (v. 42). Ambos significam pedra ou rocha. Muitos estudiosos observam que, em grego, esse nome era pouco usado como nome de pessoa antes de Simão, mas isso é uma observação geral, não algo que o texto afirme."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      17,
+      5,
+      5
+     ],
+     "texto": "Deus diz a Abrão: \"Seu nome não será mais Abrão, mas o seu nome será Abraão\". Na Bíblia, um nome novo costuma vir junto de uma missão que Deus dá, como no caso de Simão."
+    },
+    {
+     "ref": [
+      "GEN",
+      32,
+      28,
+      28
+     ],
+     "texto": "Jacó recebe o nome Israel: \"você lutou com Deus e com os homens, e prevaleceu\". É outro exemplo de nome novo dado por Deus, ligado ao que a pessoa viveu e ao que ela será."
+    },
+    {
+     "ref": [
+      "ISA",
+      6,
+      5,
+      7
+     ],
+     "texto": "Isaías diz \"Ai de mim!\" diante da santidade de Deus, e sua iniquidade é tirada e seu pecado perdoado. Como Simão em Lucas, ele se sente indigno, e a resposta divina é perdão, não rejeição."
+    },
+    {
+     "ref": [
+      "MAT",
+      16,
+      16,
+      18
+     ],
+     "texto": "Depois da confissão de Pedro (v. 16), Jesus retoma o nome: \"você é Pedro, e sobre esta pedra edificarei a minha igreja\" (v. 18). Cristãos de diferentes tradições entendem de modos distintos o que significa a \"pedra\" nesse versículo."
+    },
+    {
+     "ref": [
+      "JHN",
+      21,
+      15,
+      17
+     ],
+     "texto": "Jesus chama Pedro de \"Simão, filho de Jonas\", como em João 1:42, e lhe pergunta três vezes se tem carinho por ele. Em cada resposta, entrega-lhe o cuidado dos seus cordeiros e ovelhas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos entendem que Muitos estudiosos entendem que Jesus e seus contemporâneos falavam aramaico no dia a dia, e os evangelhos foram escritos em grego. Por isso João traduz expressões como Rabi, Messias e Cefas para os leitores. É um pequeno sinal de que o texto foi pensado para quem não falava aramaico."
+   },
+   "pergunta": "Quem levou você até Jesus, de um jeito simples e sem muita explicação? O que você sente ao pensar que Jesus chama você pelo nome antes de você fazer qualquer coisa?",
+   "pergunta_grupo": "Como podemos ser como André, que leva alguém até Jesus sem tentar consertar a pessoa antes?",
+   "pratica": "Agradeça hoje, por mensagem ou pessoalmente, a alguém que contribuiu para a sua fé. Depois, ore por uma pessoa que você poderia levar até Jesus com um simples \"venha e veja\".",
+   "oracao": "Senhor Jesus, tu me chamas pelo nome e conheces a minha história. Obrigado por quem me levou até ti. Quando eu me sentir pequeno ou culpado, lembra-me que teu chamado aproxima, não afasta. Dá-me coragem para seguir e para levar alguém a ti. Amém.",
+   "frase": "Jesus olhou para ele e disse: Você será chamado Cefas. (Jo 1:42)"
+  },
+  {
+   "titulo": "Afundando sobre as águas",
+   "passagem": [
+    "MAT",
+    14,
+    22,
+    33
+   ],
+   "chave": [
+    "MAT",
+    14,
+    31
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo conhece Pedro andando sobre as águas. Menos gente repara no que vem depois: ele afunda e grita. Esta cena guarda coragem e medo no mesmo homem, e uma mão que o segura. Leia pensando em onde você estaria nessa história.",
+   "contexto": "Jesus mandou os discípulos entrarem no barco e irem adiante dele, enquanto despedia as multidões. Depois subiu ao monte, à parte, para orar (v. 22-23). Os discípulos seguiram a ordem e, mesmo assim, se viram no meio do mar, \"açoitado pelas ondas, pois o vento era contrário\" (v. 24). Obedecer não os livrou da tempestade. Eles ficaram a noite no mar, com vento contrário, até Jesus chegar na \"quarta vigília da noite\" (v. 25). Era uma forma de dividir a noite em turnos; pela contagem romana, a quarta vigília ia mais ou menos das 3h às 6h da manhã. Ao vê-lo andar sobre o mar, os discípulos pensaram que era um fantasma.",
+   "ensinamento": [
+    "Jesus responde ao grito de medo com três frases curtas: \"Coragem! Sou eu! Não tenham medo\" (v. 27). Pedro então faz um pedido ousado: \"Senhor, se é você, mande-me ir até você sobre as águas\" (v. 28). Repare que ele não sai por conta própria. Pede uma ordem. Jesus diz apenas: \"Venha!\" (v. 29). E Pedro desce do barco e anda. A coragem dele é real, mesmo que depois falhe.",
+    "A virada vem em um verbo: \"quando viu que o vento era forte, teve medo\" (v. 30). O vento já estava ali desde o início. O que mudou foi para onde Pedro olhava. Ele começa a afundar e faz uma das orações mais curtas do Evangelho: \"Senhor, salva-me!\" Não há discurso, não há desculpa. Só um pedido de socorro, e ele basta.",
+    "O detalhe que muda a leitura: \"Imediatamente Jesus estendeu a mão, segurou-o\" (v. 31). A mão vem primeiro. Só depois vem a pergunta sobre a dúvida. Jesus não espera Pedro melhorar para ajudar. E a expressão é \"pouca fé\", não \"nenhuma fé\": havia fé, só que pequena. Ao final, quando eles sobem no barco, o vento cessa e os que estavam ali adoram Jesus (v. 32-33). Cristãos de diferentes tradições leem essa cena como convite à confiança, não como cobrança por um desempenho perfeito."
+   ],
+   "palavra_chave": {
+    "termo": "Pouca fé (grego oligópistos)",
+    "texto": "A palavra grega oligópistos une ‘oligos’, que quer dizer ‘pouco’, e ‘pistis’, que quer dizer ‘fé’. Em Mateus, Jesus a usa mais de uma vez com os discípulos: diante da ansiedade (Mt 6:30), do medo na tempestade (Mt 8:26) e aqui, diante da dúvida (v. 31). Em todas elas, a expressão aparece ligada a preocupação ou medo. Muitos leitores entendem que ela descreve uma fé pequena, não a ausência de fé."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      69,
+      1,
+      3
+     ],
+     "texto": "O salmista pede: \"Salve-me, ó Deus, pois as águas subiram até o meu pescoço!\" É um grito parecido com o de Pedro, de quem sente as águas subirem e não tem onde firmar os pés."
+    },
+    {
+     "ref": [
+      "JOB",
+      9,
+      8,
+      8
+     ],
+     "texto": "Jó diz que Deus sozinho \"pisa sobre as ondas do mar\". Quem conhecia as Escrituras podia ouvir, em Jesus andando sobre o mar, um sinal da presença do próprio Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      41,
+      10,
+      10
+     ],
+     "texto": "\"Não tenha medo, pois eu estou com você.\" A promessa antiga de Deus ecoa no \"Não tenham medo\" que Jesus diz aos discípulos no barco."
+    },
+    {
+     "ref": [
+      "MAT",
+      8,
+      26,
+      26
+     ],
+     "texto": "Em outra travessia, Jesus pergunta aos discípulos por que estão com medo, chama-os de \"homens de pouca fé\" e repreende os ventos e o mar. Medo no barco e palavra de Jesus aparecem juntos nas duas cenas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em Mateus 14:28-31, Pedro é o único que sai do barco e anda sobre as águas. Os outros discípulos ficam a bordo e só aparecem de novo no v. 33, quando adoram Jesus. O texto põe Pedro em primeiro plano nessa cena, com sua coragem e sua falha."
+   },
+   "pergunta": "Onde você tirou os olhos de Jesus e começou a afundar? O que mudou na sua atenção naquele momento?",
+   "pergunta_grupo": "Por que será que Jesus segura Pedro antes de perguntar sobre a dúvida? O que isso diz sobre como podemos tratar quem tropeça?",
+   "pratica": "Hoje, quando o medo aparecer, faça a oração de Pedro em voz baixa: \"Senhor, salva-me!\" Depois nomeie em uma frase o que está olhando: o vento ou Jesus.",
+   "oracao": "Senhor, tantas vezes olho para o vento e esqueço de ti. Quando eu afundar, que eu grite sem vergonha. Obrigado por estenderes a mão antes de eu me explicar. Segura-me e sobe comigo no barco. Amém.",
+   "frase": "Imediatamente Jesus estendeu a mão, segurou-o. (Mt 14:31)"
+  },
+  {
+   "titulo": "Tu és o Cristo",
+   "passagem": [
+    "MAT",
+    16,
+    13,
+    23
+   ],
+   "chave": [
+    "MAT",
+    16,
+    16
+   ],
+   "apoio": [],
+   "abertura": "Em poucos versículos, Pedro vai do melhor ao pior momento. Primeiro acerta em cheio e recebe uma bênção. Logo depois é chamado de pedra de tropeço. Ler essa cena com calma é perceber que a fé verdadeira e o erro podem morar no mesmo coração.",
+   "contexto": "Cesareia de Filipe ficava ao norte da Galileia, longe de Jerusalém. Ali Jesus faz duas perguntas: o que as pessoas dizem sobre ele e o que os discípulos dizem (v. 13-15). As respostas do povo mostram respeito: João Batista, Elias, Jeremias, um dos profetas. Mas Jesus quer mais do que respeito. ‘Cristo’ é a forma grega de ‘Messias’, o Ungido, aquele que o povo esperava. Logo depois da confissão, Jesus anuncia pela primeira vez que vai sofrer, ser morto e ressuscitar (v. 21). É esse anúncio que Pedro não aceita.",
+   "ensinamento": [
+    "Pedro responde: \"Tu és o Cristo, o Filho do Deus vivo.\" (v. 16). Jesus diz que isso não veio de \"carne e sangue\", mas do Pai (v. 17). A confissão é apresentada como revelação, não como mérito de Pedro. Depois vem a frase que as tradições cristãs leem de modos diferentes: \"sobre esta pedra edificarei a minha igreja\" (v. 18). Para católicos, a pedra é Pedro, e o seu serviço passa aos sucessores. Para ortodoxos, a pedra é a fé de Pedro, partilhada pelos bispos. Para muitos evangélicos, é a confissão de fé ou o próprio Cristo. As três leituras partem do texto de que Jesus promete uma igreja que as portas do Hades não vencerão.",
+    "Jesus dá a Pedro as chaves do Reino e fala em ligar e desligar (v. 19). Depois pede silêncio aos discípulos sobre o assunto (v. 20). Em seguida, \"começou a mostrar\" que o caminho passa por Jerusalém, sofrimento e morte (v. 21). Pedro o chama à parte e o repreende: \"Longe de ti, Senhor! Isso nunca te acontecerá.\" (v. 22). Pedro age por afeto, mas quer um Messias sem cruz. Ele queria proteger Jesus e acabou atrapalhando o plano.",
+    "A resposta de Jesus é dura: \"Para trás de mim, Satanás!\" (v. 23). A palavra ‘Satanás’ pode ser entendida aqui como ‘adversário’, aquele que se põe contra o caminho. Jesus não rejeita Pedro como pessoa. Rejeita a ideia de um Messias sem cruz. Pedro foi chamado de pedra e, pouco depois, de pedra de tropeço. A mesma pessoa pode confessar Cristo e resistir à cruz. Esta lição não pede que escondamos a resistência, mas que a levemos a Jesus."
+   ],
+   "palavra_chave": {
+    "termo": "Cristo (grego Christós)",
+    "texto": "‘Cristo’ traduz o hebraico ‘Messias’ e quer dizer ‘ungido’. Em Israel, reis e sacerdotes eram ungidos com óleo para uma missão. Quando Pedro diz \"Tu és o Cristo\" (v. 16), reconhece Jesus como o escolhido de Deus esperado pelo povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      53,
+      3,
+      5
+     ],
+     "texto": "O texto fala de alguém desprezado, um \"homem de sofrimentos\", \"traspassado por nossas transgressões\". Muitos cristãos leem aqui o pano de fundo do Messias sofredor que Pedro não queria aceitar."
+    },
+    {
+     "ref": [
+      "PSA",
+      118,
+      22,
+      22
+     ],
+     "texto": "\"A pedra que os construtores rejeitaram tornou-se a pedra angular.\" A imagem de uma pedra rejeitada e depois exaltada ajuda a pensar em Jesus, que seria rejeitado e ressuscitado."
+    },
+    {
+     "ref": [
+      "ISA",
+      22,
+      22,
+      22
+     ],
+     "texto": "Fala de uma chave posta sobre o ombro de alguém: \"Ele abrirá, e ninguém fechará.\" Ajuda a entender a imagem das chaves em Mt 16:19 como autoridade confiada."
+    },
+    {
+     "ref": [
+      "MAT",
+      4,
+      10,
+      10
+     ],
+     "texto": "Jesus usa a mesma expressão forte, \"Para trás de mim, Satanás!\", ao responder ao tentador. É um paralelo da fala de Mt 16:23, que mostra Jesus recusando com firmeza o que se opõe ao seu caminho."
+    },
+    {
+     "ref": [
+      "MRK",
+      8,
+      34,
+      34
+     ],
+     "texto": "Marcos traz o convite de Jesus: quem quiser segui-lo deve negar-se a si mesmo e tomar a sua cruz. A cruz não é só o caminho de Jesus, é também o dos discípulos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em Mt 16:18, Jesus usa um jogo de palavras: ‘Pedro’ (grego Pétros) e ‘pedra’ (grego pétra) soam parecidos. Estudiosos concordam com o jogo de sons, mas as tradições cristãs discordam sobre o que a ‘pedra’ designa."
+   },
+   "pergunta": "Como você reage quando o caminho de Jesus passa pela cruz: com resistência, com medo ou com confiança?",
+   "pergunta_grupo": "Por que é possível acertar na confissão de fé e errar na compreensão do que ela exige? Como acolher quem está nessa tensão?",
+   "pratica": "Hoje, anote uma situação em que você prefere um caminho sem dor. Leve-a a Deus em oração e peça coragem para pensar \"nas coisas de Deus\".",
+   "oracao": "Senhor Jesus, tu és o Cristo, o Filho do Deus vivo. Perdoa quando quero uma fé sem cruz. Dá-me humildade para ouvir tua correção e coragem para seguir teu caminho. Amém.",
+   "frase": "Tu és o Cristo, o Filho do Deus vivo. (Mt 16:16)"
+  },
+  {
+   "titulo": "O olhar depois do galo",
+   "passagem": [
+    "LUK",
+    22,
+    54,
+    62
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     31,
+     34
+    ]
+   ],
+   "abertura": "Pedro tinha prometido ir com Jesus até a prisão e até a morte. Poucas horas depois, está num pátio, diante de uma fogueira, dizendo que não conhece o homem que amava. Esta lição olha para esse momento e para o que acontece quando o galo canta.",
+   "contexto": "Jesus acaba de ser preso e levado à casa do sumo sacerdote. Pedro o segue \"de longe\" (v. 54), o que já diz muito: ele quer estar perto, mas não perto demais. Na ceia, Jesus tinha avisado que Satanás pediu para peneirar os discípulos como trigo, e que ele havia orado por Simão para que a fé não desfalecesse (Lc 22:31-32). Pedro respondeu que estava pronto para a prisão e para a morte (Lc 22:33). Agora, num pátio com um fogo aceso, a coragem dele é posta à prova por perguntas simples, feitas por pessoas comuns.",
+   "ensinamento": [
+    "A queda acontece em três passos, e nenhum deles é um grande ataque. Uma serva o reconhece à luz do fogo, e Pedro diz: \"Mulher, eu não o conheço\" (v. 57). Pouco depois alguém diz que ele é um deles, e ele responde: \"Homem, eu não sou!\" (v. 58). Cerca de uma hora depois, o argumento é que ele é galileu, e Pedro diz: \"Homem, não sei do que você está falando!\" (v. 60). Cada negação é mais forte que a anterior. A falha não veio de um plano de trair, e sim de um medo que foi crescendo.",
+    "Então o galo canta, \"enquanto ele ainda falava\" (v. 60). E Lucas conta algo que os outros evangelhos não destacam: \"O Senhor voltou-se e olhou para Pedro\" (v. 61). O texto não descreve a expressão do rosto de Jesus. Não diz que era de acusação nem de consolo. Diz apenas que ele olhou. Esse olhar faz Pedro lembrar da palavra que Jesus tinha dito. Pedro não é lembrado de sua culpa por um sermão, mas por ser visto por quem o conhecia por inteiro.",
+    "Pedro sai e chora amargamente (v. 62). O choro mostra que a falha doeu, e dói porque ele amava. Mas a história não termina ali. Antes da queda, Jesus já tinha dito: \"eu orei por você, para que a sua fé não desfaleça. E você, quando tiver voltado, fortaleça os seus irmãos\" (Lc 22:32). Jesus falou em \"quando tiver voltado\", não em \"se\". A falha de Pedro não pegou Jesus de surpresa, e o olhar dele vem de quem já tinha orado e já contava com a volta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      22,
+      61,
+      61
+     ],
+     "texto": "O mesmo versículo que registra o olhar de Jesus diz que Pedro se lembrou da palavra do Senhor. O olhar e a palavra trabalham juntos para despertar Pedro."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão.\" O salmo ajuda a imaginar o olhar de Jesus a partir do coração de Deus, e não do medo de Pedro."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      8,
+      8
+     ],
+     "texto": "Paulo diz que Deus demonstrou amor por nós \"enquanto ainda éramos pecadores\". O amor de Jesus por Pedro não esperou que ele estivesse de pé."
+    },
+    {
+     "ref": [
+      "JHN",
+      21,
+      15,
+      17
+     ],
+     "texto": "Depois da ressurreição, Jesus pergunta a Pedro três vezes se ele o ama. Muitos leitores veem aí uma resposta às três negações, que devolve a Pedro o lugar de pastor."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não diz onde Jesus estava quando se voltou para Pedro, nem se o olhar foi de longe ou de perto. Estudiosos propõem cenários diferentes para a cena, mas Lucas conta só o essencial: o olhar aconteceu e Pedro lembrou."
+   },
+   "pergunta": "Se Jesus olhasse para você no momento da sua pior falha, o que você imagina ver no rosto dele?",
+   "pergunta_grupo": "Por que a falha de Pedro começa \"de longe\" e cresce aos poucos? O que isso nos diz sobre como lidar com pequenas fraquezas?",
+   "pratica": "Pense numa falha que ainda pesa em você. Leia Lc 22:32 devagar e troque \"Simão\" pelo seu nome. Fique um minuto em silêncio, sem se defender.",
+   "oracao": "Senhor Jesus, tu sabes onde eu falhei e onde ainda tenho medo. Não deixes que eu fuja do teu olhar. Lembra-me das tuas palavras e da tua oração por mim. Ajuda-me a voltar e a cuidar de quem também caiu. Amém.",
+   "frase": "O Senhor voltou-se e olhou para Pedro. (Lc 22:61)",
+   "chave": [
+    "LUK",
+    22,
+    61
+   ]
+  },
+  {
+   "titulo": "Café da manhã na praia",
+   "passagem": [
+    "JHN",
+    21,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Depois da cruz e do túmulo vazio, Pedro volta ao que sabe fazer: pescar. A noite é longa e a rede vem vazia. Então alguém na margem faz uma pergunta simples, e o dia muda. Repare no que Jesus prepara antes de falar de qualquer coisa.",
+   "contexto": "Os discípulos estão de volta à Galileia, junto ao mar de Tiberíades, o lago onde muitos deles trabalhavam antes de seguir Jesus. Pedro diz: \"Vou pescar\", e os outros vão com ele (v. 3). Pescar à noite era comum, e a falta de peixes não era rara. Ao amanhecer, um homem na praia pergunta se eles têm algo para comer, e eles não o reconhecem (v. 4-5). Este é o terceiro encontro de Jesus com os discípulos reunidos depois da ressurreição, como o próprio texto diz (v. 14). Paulo, em outra carta, lembra que o Ressuscitado \"apareceu a Cefas\" (1Co 15:5). Cefas é o nome em aramaico de Pedro.",
+   "ensinamento": [
+    "A cena começa com uma noite sem resultado: \"não pescaram nada\" (v. 3). Depois vem uma ordem simples: \"Lancem a rede do lado direito do barco\" (v. 6). Eles obedecem a um desconhecido, e a rede fica tão cheia que já não conseguem puxá-la. O texto não explica por que obedeceram. Mostra apenas que o dia vazio virou abundância quando eles ouviram a voz da margem.",
+    "Então o discípulo amado diz: \"É o Senhor!\" (v. 7). Pedro veste a capa e se lança ao mar, sem esperar o barco. Muitos leitores veem nesse gesto um homem que quer chegar logo, mesmo com a memória das próprias falhas. Na praia, ele não encontra discurso nem cobrança: encontra \"uma fogueira de brasas, com peixe e pão\" (v. 9). Jesus já tinha preparado tudo, e ainda pede: \"Tragam alguns dos peixes que vocês acabaram de pescar\" (v. 10). O que eles trouxeram também entra na mesa.",
+    "O convite é direto: \"Venham tomar o café da manhã!\" (v. 12). Ninguém ousa perguntar quem é, pois sabiam que era o Senhor. Jesus toma o pão e o peixe e dá a eles (v. 13). Um recomeço pode começar assim, com comida partilhada e sem exigência de explicações. Cristãos de diferentes tradições veem nesse gesto ecos de outras refeições de Jesus, mas o texto aqui mostra, antes de tudo, cuidado concreto por gente cansada e com fome."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      5,
+      4,
+      6
+     ],
+     "texto": "Jesus manda lançar as redes depois de uma noite sem pesca, e a rede se enche a ponto de começar a romper. A cena de João lembra esse primeiro chamado de Pedro à beira do lago."
+    },
+    {
+     "ref": [
+      "JHN",
+      18,
+      18,
+      18
+     ],
+     "texto": "Ali havia uma fogueira de brasas, ao redor da qual Pedro se aquecia. Em João 21:9 há de novo uma fogueira de brasas, agora preparada por Jesus. O mesmo tipo de cena volta com outro sentido."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      11,
+      11
+     ],
+     "texto": "Jesus tomou os pães, deu graças e os distribuiu. Em João 21:13 ele de novo toma o pão e dá a eles. O gesto de servir à mesa é uma marca dele."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      5,
+      5
+     ],
+     "texto": "Paulo diz que Cristo \"apareceu a Cefas, e depois aos doze\". O encontro de Pedro com o Ressuscitado é parte da mensagem mais antiga que a igreja recebeu."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto diz que a rede tinha \"cento e cinquenta e três grandes peixes\" (v. 11). Estudiosos discutem por que João registra o número exato. Alguns veem só a memória de uma testemunha, outros propõem um sentido simbólico, e não há consenso."
+   },
+   "pergunta": "Em que \"margem\" da sua vida Jesus pode estar esperando, enquanto você segue cansado no barco?",
+   "pergunta_grupo": "O que muda em nós quando o recomeço vem como uma refeição partilhada, e não como uma cobrança?",
+   "pratica": "Hoje, faça uma refeição com calma e agradeça por ela. Se puder, divida a mesa com alguém que anda cansado ou sozinho.",
+   "oracao": "Senhor Jesus, tu esperas na margem quando eu só vejo a noite vazia. Ensina-me a ouvir tua voz e a lançar a rede de novo. Recebe o que eu trago e me alimenta com o teu cuidado. Amém.",
+   "frase": "Jesus lhes disse: \"Venham tomar o café da manhã!\" (Jo 21:12)",
+   "chave": [
+    "JHN",
+    21,
+    7
+   ]
+  },
+  {
+   "titulo": "Não podemos deixar de falar",
+   "passagem": [
+    "ACT",
+    4,
+    8,
+    20
+   ],
+   "chave": [
+    "ACT",
+    4,
+    20
+   ],
+   "apoio": [],
+   "abertura": "Pedro já tinha negado Jesus diante de uma serva, com medo. Agora está diante das maiores autoridades religiosas de Jerusalém e não recua. O que mudou? O texto dá pistas simples e muito humanas.",
+   "contexto": "Pedro e João tinham sido presos depois de curarem um homem coxo na porta do templo (At 3:1-10). Eles foram levados diante do Sinédrio, o conselho de governantes, anciãos e líderes do templo, que os questionou sobre a cura (At 4:3-7). O texto de hoje começa na resposta de Pedro. A cena lembra a noite da negação, quando Pedro também estava cercado de gente poderosa (Lc 22:54-62). Desta vez, o resultado é bem diferente. Alguns líderes do templo ficaram incomodados, mas o texto mostra também que eles não conseguiam negar o que tinha acontecido (v. 16).",
+   "ensinamento": [
+    "O texto começa dizendo que Pedro estava \"cheio do Espírito Santo\" (v. 8). Jesus havia prometido que os discípulos receberiam poder quando o Espírito descesse sobre eles (At 1:8). O Pedro que negou Jesus diante de uma serva agora fala com clareza: o homem está são \"em nome de Jesus Cristo, o Nazareno\" (v. 10). E afirma: \"Não há salvação em nenhum outro\" (v. 12). Cristãos de diferentes tradições leem essa frase com ênfases próprias, mas todos reconhecem nela o centro da fé: a esperança está em Jesus.",
+    "Os líderes notam algo: Pedro e João eram \"homens iletrados e incultos\" que falavam com ousadia (v. 13). E então vem a explicação: \"E reconheceram que eles haviam estado com Jesus.\" Não foi um curso nem um diploma. Foi convivência. Pedro tinha negado Jesus três vezes, mas depois foi acolhido e recebeu uma nova missão (Jo 21:15-17). Quem passa tempo perto de Jesus acaba carregando algo dele, mesmo sem perceber. Repare também que o homem curado estava ali, em pé, e eles \"não podiam dizer nada contra\" (v. 14). O testemunho mais forte era uma vida mudada.",
+    "Quando os líderes ordenam que não falem em nome de Jesus (v. 18), Pedro e João respondem com uma pergunta que devolve o peso da decisão: é justo diante de Deus ouvir a vocês antes que a Deus? (v. 19). E dizem: \"não podemos deixar de falar das coisas que vimos e ouvimos\" (v. 20). Eles não falam por obrigação nem para vencer uma discussão. Falam porque viram e ouviram. Esta cena não é contra o povo judeu: Pedro e João eram judeus, falando a outros judeus sobre Jesus. É um desacordo dentro da mesma casa, e foram alguns líderes do templo que se opuseram. Testemunhar, aqui, é contar com simplicidade o que se viveu."
+   ],
+   "palavra_chave": {
+    "termo": "Ousadia (grego parrhesía)",
+    "texto": "A palavra traduzida por \"ousadia\" (v. 13) vem do grego parrhesía, que fala de franqueza, de dizer as coisas abertamente, sem se esconder. Em Atos ela aparece de novo quando a comunidade ora pedindo para falar a palavra de Deus \"com toda a ousadia\" (At 4:29)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      118,
+      22,
+      22
+     ],
+     "texto": "O Salmo diz: \"A pedra que os construtores rejeitaram tornou-se a pedra angular.\" Pedro cita esse salmo no v. 11 e o aplica a Jesus. A tradução de Atos usa outras palavras, 'considerada sem valor', mas a ideia é a mesma: rejeitado por alguns, mas feito pedra angular."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      8,
+      8
+     ],
+     "texto": "Jesus promete que os discípulos receberiam poder quando o Espírito Santo descesse sobre eles e que seriam suas testemunhas. A coragem de Pedro diante do Sinédrio mostra essa promessa em ação."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      54,
+      62
+     ],
+     "texto": "Aqui Pedro nega Jesus por medo, diante de uma serva e de outras pessoas. Lido junto com Atos 4, mostra o tamanho da transformação."
+    },
+    {
+     "ref": [
+      "JHN",
+      21,
+      15,
+      17
+     ],
+     "texto": "Jesus pergunta três vezes a Pedro se ele tem carinho por ele e o encarrega de alimentar suas ovelhas. Essa restauração prepara o Pedro corajoso de Atos."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      3,
+      3
+     ],
+     "texto": "O texto diz: \"o que vimos e ouvimos anunciamos a vocês\". É a mesma lógica de Atos 4:20: quem viu e ouviu não guarda só para si."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Sinédrio era o conselho de líderes judeus em Jerusalém, com autoridade em assuntos religiosos e em parte da vida civil. A palavra vem do grego synédrion, que significa ‘assembleia’ ou ‘sentar junto’."
+   },
+   "pergunta": "O que você viu e ouviu de Deus que não consegue calar?",
+   "pergunta_grupo": "Em que momentos a convivência com Jesus, e não o preparo ou o talento, tornou alguém de nossa comunidade mais corajoso?",
+   "pratica": "Hoje, conte a uma pessoa de confiança, em duas ou três frases, algo concreto que Deus fez na sua vida. Sem discurso, só o que você viveu.",
+   "oracao": "Senhor Jesus, tu conheces meus medos e minhas quedas. Obrigado por não me deixares onde caí. Enche-me do teu Espírito e ensina-me a falar com simplicidade do que vi e ouvi contigo. Amém.",
+   "frase": "Não podemos deixar de falar das coisas que vimos e ouvimos. (At 4:20)"
+  },
+  {
+   "titulo": "O que Deus purificou",
+   "passagem": [
+    "ACT",
+    10,
+    9,
+    23
+   ],
+   "chave": [
+    "ACT",
+    10,
+    15
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     34,
+     35
+    ],
+    [
+     "GAL",
+     2,
+     11,
+     14
+    ]
+   ],
+   "abertura": "Pedro sobe ao terraço para orar e sente fome. O que ele vê ali muda a forma como ele enxerga as pessoas. Mas a história não termina em Jope: anos depois, Pedro ainda precisa ser corrigido. Converter-se, aqui, é um caminho que dura a vida toda.",
+   "contexto": "Pedro está em Jope, hospedado na casa de Simão, e ora ao meio-dia no terraço (v. 9). Na Lei de Moisés havia distinção entre animais puros e impuros (Lv 11), e comer com quem não seguia essas regras era um assunto delicado para muitos judeus. Por isso a resposta de Pedro é tão firme: nunca comeu nada comum ou impuro (v. 14). Ao mesmo tempo, em Cesareia, um centurião chamado Cornélio, descrito como homem justo que teme a Deus, havia sido orientado por um anjo a chamar Pedro (v. 22). Duas cenas distantes se encontram na porta de uma casa.",
+   "ensinamento": [
+    "A visão traz um lençol cheio de animais e uma ordem: \"Levante-se, Pedro, mate e coma!\" (v. 13). A resposta dele é sincera e vem de uma vida inteira de fidelidade: \"De modo nenhum, Senhor\" (v. 14). Repare na tensão: Pedro diz \"não\" e \"Senhor\" na mesma frase. Às vezes o que aprendemos com zelo precisa ser reexaminado diante de Deus.",
+    "A voz responde: \"O que Deus purificou, você não deve chamar de impuro\" (v. 15). Isso se repete três vezes, e Pedro fica perplexo, sem entender de imediato (v. 17). Só quando os homens de Cornélio chegam, e o Espírito diz que ele vá com eles sem duvidar, o sentido começa a se abrir (v. 19-20). Mais adiante, o próprio Pedro dirá que Deus não faz acepção de pessoas e que, em todas as nações, quem o teme e pratica a justiça é aceitável a ele (At 10:34-35). A visão falava de comida, mas apontava para pessoas.",
+    "A história não acaba com esse avanço. Em Gálatas, Paulo conta que, em Antioquia, Pedro comia com os gentios, mas se afastou quando chegaram alguns da parte de Tiago, por medo (Gl 2:12). Paulo se opôs a ele face a face (Gl 2:11). Que Pedro tenha precisado de correção depois de tanta experiência mostra que a conversão continua. Isso não é motivo para culpa: é um convite para deixar Deus derrubar, uma a uma, as barreiras que ainda erguemos, sobretudo as que o medo da opinião alheia sustenta."
+   ],
+   "palavra_chave": {
+    "termo": "Purificou (grego katharízō)",
+    "texto": "O verbo em \"o que Deus purificou\" (v. 15) pertence à família de palavras ligada a limpar e tornar puro. No Novo Testamento, ele aparece tanto para a cura de doenças quanto para a pureza ritual. Aqui, quem declara puro é Deus, e não a regra humana nem o costume."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      10,
+      34,
+      35
+     ],
+     "texto": "Pedro conclui que Deus não faz acepção de pessoas e que, em todas as nações, quem o teme e pratica a justiça é aceitável a ele. É o sentido da visão dito em palavras claras."
+    },
+    {
+     "ref": [
+      "GAL",
+      2,
+      11,
+      14
+     ],
+     "texto": "Paulo conta que Pedro recuou da mesa dos gentios por medo de alguns. Mostra que aprender uma verdade não impede de falhar nela depois."
+    },
+    {
+     "ref": [
+      "LEV",
+      11,
+      1,
+      8
+     ],
+     "texto": "O capítulo trata dos animais que podiam ou não ser comidos. Ajuda a entender por que a ordem \"mate e coma\" soava tão estranha a Pedro."
+    },
+    {
+     "ref": [
+      "ACT",
+      10,
+      1,
+      2
+     ],
+     "texto": "Cornélio é apresentado como homem piedoso, que temia a Deus e orava sempre. Deus já trabalhava no coração dele antes de Pedro chegar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A visão fala de alimentos, mas o próprio texto a interpreta como uma lição sobre pessoas: Pedro conclui isso diante da casa de Cornélio. Muitos estudiosos veem aqui um passo decisivo para a abertura da mensagem aos não judeus."
+   },
+   "pergunta": "Que barreira, talvez herdada de costume ou medo, Deus ainda está derrubando em você?",
+   "pergunta_grupo": "Quem costuma ficar à margem da nossa mesa ou da nossa comunidade, e o que Pedro nos ensina a fazer?",
+   "pratica": "Pense em uma pessoa que você evita sem motivo real. Esta semana, ore por ela pelo nome e dê um pequeno passo: um cumprimento, um convite, uma conversa.",
+   "oracao": "Senhor, tu conheces os meus costumes e os meus medos. Mostra as barreiras que levantei sem perceber. Dá-me coragem para não chamar de impuro o que tu purificaste. Corrige-me com paciência e ensina-me a recomeçar. Amém.",
+   "frase": "O que Deus purificou, você não deve chamar de impuro. (At 10:15)"
+  }
+ ],
+ "cover": "barco",
+ "deuterocanonico": false
+}

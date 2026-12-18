@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from '_covers.html' import cover_art %}
 {% block title %}{{ 'Como você está · ' ~ mood[1] if mood else 'Como você está hoje?' }} · bibliadebolso.com{% endblock %}
 {% block description %}{{ mood[3] ~ ' ' ~ mood[4] if mood else 'Escolha como você está agora e receba passagens da Bíblia para esse momento: ansiedade, cansaço, tristeza, gratidão e mais.' }}{% endblock %}
 {% block content %}
@@ -12,6 +13,15 @@
   <p>{{ mood[4] }}</p>
   <div class="step">{{ icon('compass',20) }}<div><strong>Um passo pequeno</strong>{{ mood[5] }}</div></div>
 </section>
+{% set suggested = trails_for_mood(mood[0]) %}
+{% if suggested %}
+<section class="mood-trails" aria-labelledby="mood-trails-title">
+  <h2 id="mood-trails-title">Uma trilha para este momento</h2>
+  <ul>{% for plan in suggested %}<li><a href="{{ url_for('reading_plans.detail', slug=plan.slug) }}" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
+    <span class="mood-trail-cover">{{ cover_art(plan.cover, 'humor-' ~ plan.slug, plan.slug) }}</span>
+    <span><strong>{{ plan.title }}</strong><small>{{ plan.readings|length }} dias · {{ plan.minutes }} min · {{ plan.need }}</small></span></a></li>{% endfor %}</ul>
+</section>
+{% endif %}
 <div class="verse-list">
   {% for v in verses %}
   <article class="card verse-card">

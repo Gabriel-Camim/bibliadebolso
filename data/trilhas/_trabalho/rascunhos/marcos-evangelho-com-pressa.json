@@ -1,0 +1,1293 @@
+{
+ "slug": "marcos-evangelho-com-pressa",
+ "title": "Marcos: e logo em seguida",
+ "family": "livros",
+ "description": "Dezesseis cenas do evangelho mais curto, da voz no deserto ao túmulo vazio, seguindo um Jesus que não para e discípulos que custam a entender.",
+ "need": "Você quer ler um evangelho inteiro em ordem e perceber quem é Jesus pelo que ele faz, não só pelo que dizem dele.",
+ "introducao": "Marcos começa sem presépio e sem genealogia: em poucos versículos Jesus já está no rio, no deserto e na estrada. A palavra \"logo\" aparece de novo e de novo, e o ritmo é de quem corre para contar uma notícia urgente. Mas a pressa não é superficial. Marcos gosta de cenas encaixadas uma dentro da outra, de discípulos que não entendem, de um Jesus que pede silêncio sobre os milagres. No meio do livro vem a pergunta que organiza tudo: \"e vocês, quem dizem que eu sou?\". A resposta completa só aparece na cruz, na boca de um centurião romano. Esta trilha percorre o livro em ordem e deixa a mesma pergunta para você.",
+ "levar": [
+  "Ler Marcos como um relato com começo, virada e fim, e não como episódios soltos.",
+  "Perceber o jeito de Marcos contar: a pressa, as histórias em sanduíche, o segredo e os discípulos lentos.",
+  "Responder com a própria vida à pergunta que Jesus faz no caminho: quem você diz que ele é?"
+ ],
+ "category": "jesus",
+ "icon": "route",
+ "colors": [
+  "#5c2a2f",
+  "#843f46",
+  "#f6d9cf"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Marcos termina com mulheres assustadas saindo de um túmulo vazio e um recado: ele vai à frente de vocês para a Galileia. O evangelho mais apressado deixa o final em aberto de propósito. A Galileia é onde tudo começou, e onde o leitor é convidado a recomeçar, agora sabendo quem é aquele que chama.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Uma voz no deserto e nenhum presépio",
+   "passagem": [
+    "MRK",
+    1,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     1,
+     5
+    ],
+    [
+     "MAL",
+     3,
+     1,
+     1
+    ]
+   ],
+   "abertura": "Mateus e Lucas começam com nascimento, anjos e pastores. Marcos não perde tempo com isso. Em uma frase ele diz quem é Jesus e já leva você ao deserto, onde um homem estranho grita que alguém está chegando.",
+   "contexto": "O primeiro versículo funciona como título do livro: \"Princípio do evangelho de Jesus Cristo, o Filho de Deus\" (v. 1). 'Evangelho' quer dizer boa notícia. Logo em seguida Marcos cita os profetas (v. 2-3). A citação junta palavras de Malaquias 3:1 e de Isaías 40:3. Para o leitor judeu, isso era dizer que a história de Israel estava chegando a um ponto de virada. O cenário é o deserto e o rio Jordão, longe do templo e das cidades. Era o lugar por onde Israel havia passado nos tempos de Moisés e de Josué. João aparece ali e chama o povo a mudar de rumo.",
+   "ensinamento": [
+    "Marcos escolhe começar pelo deserto. Em Isaías 40, a mensagem a um povo cansado era de consolo: \"a sua guerra está terminada\" e \"a sua iniquidade está perdoada\" (Is 40:2). Na leitura de Marcos, o anúncio de João retoma essa esperança. Muitos leitores veem no deserto um lugar de recomeço, onde não há nada a que se agarrar além da promessa de Deus. Não é um lugar de castigo. É um lugar onde se volta a ouvir.",
+    "João não é o centro da cena. Ele é a voz que aponta. Sua roupa de pelos de camelo e sua comida simples (v. 6) lembram os antigos profetas, e o texto diz que \"toda a região da Judeia e todos os habitantes de Jerusalém iam até ele\" (v. 5). Eles vinham confessar os pecados e ser batizados. O arrependimento aqui é virar o rosto e a vida na direção de Deus. Não é uma exigência de perfeição antes de chegar. Note que João mesmo diz que não é digno de desatar a correia das sandálias de quem vem depois dele (v. 7).",
+    "Preparar o caminho, em Isaías, é nivelar vales e montes (Is 40:4). Na vida, isso pode ser pensar em que lugares nossa pressa, nosso orgulho ou nosso medo atrapalham a chegada de Deus. João fecha dizendo que o que vem depois dele batizará \"no Espírito Santo\" (v. 8). A água mostra uma mudança de vida. O que vem a seguir é a presença do próprio Deus. Cristãos de diferentes tradições entendem de modos distintos o batismo e a ação do Espírito, mas todos reconhecem aqui um convite para abrir espaço."
+   ],
+   "palavra_chave": {
+    "termo": "Evangelho (grego euangélion)",
+    "texto": "A palavra que Marcos usa no v. 1 significa 'boa notícia'. No mundo antigo ela era usada para anúncios alegres, como o de uma vitória. Marcos a aplica a Jesus, e por isso abre o livro com ela: o que vem a seguir é uma notícia a ser contada, não apenas uma doutrina a ser explicada."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      3,
+      3
+     ],
+     "texto": "\"Preparem o caminho do SENHOR no deserto!\" É a fonte da voz que Marcos cita no v. 3, e mostra que o deserto já era lugar de esperança para Israel."
+    },
+    {
+     "ref": [
+      "MAL",
+      3,
+      1,
+      1
+     ],
+     "texto": "\"Eis que eu envio o meu mensageiro, e ele preparará o caminho diante de mim!\" Marcos liga João a essa promessa de um mensageiro que vem antes do Senhor."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      1,
+      2
+     ],
+     "texto": "Antes da ordem de preparar o caminho, vem o consolo: a iniquidade está perdoada. Isso mostra que o chamado de João nasce da boa notícia, não do medo."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      5,
+      5
+     ],
+     "texto": "\"A glória do SENHOR será revelada.\" O fim do trecho de Isaías mostra por que vale preparar o caminho: algo grande de Deus está para ser visto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Marcos não traz genealogia nem nascimento de Jesus. Muitos estudiosos notam que ele é o evangelho mais curto e que o texto vai direto à ação, com uma narrativa de ritmo rápido."
+   },
+   "pergunta": "Que \"vale\" ou \"monte\" na sua vida atrapalha hoje a chegada de Deus, e o que poderia ser nivelado?",
+   "pergunta_grupo": "Por que será que Marcos prefere começar pelo deserto e por João, e não por um nascimento?",
+   "pratica": "Reserve cinco minutos em silêncio hoje, sem tela. Diga a Deus uma coisa que você quer deixar para trás e uma que quer receber.",
+   "oracao": "Senhor, em meio ao barulho dos meus dias, ajuda-me a ouvir a voz que aponta para ti. Endireita o que está torto em mim. Prepara o meu coração para te receber, com simplicidade e esperança. Amém.",
+   "frase": "Preparem o caminho do Senhor! Endireitem as suas veredas! (Mc 1:3)",
+   "chave": [
+    "MRK",
+    1,
+    3
+   ]
+  },
+  {
+   "titulo": "Um dia inteiro em Cafarnaum",
+   "passagem": [
+    "MRK",
+    1,
+    21,
+    39
+   ],
+   "chave": [
+    "MRK",
+    1,
+    35
+   ],
+   "apoio": [],
+   "abertura": "Marcos conta um dia comum de Jesus, do sábado de manhã até a madrugada seguinte. Ensino, cura, multidão, silêncio e estrada. Leia reparando no ritmo: quando ele age, quando ele para e para onde ele decide ir.",
+   "contexto": "Cafarnaum era uma cidade junto ao mar da Galileia. Depois da sinagoga, Jesus e os discípulos foram à casa de Simão e André (v. 29). No sábado, os judeus se reuniam na sinagoga para ler e comentar as Escrituras, e um homem respeitado podia ser convidado a ensinar. Os escribas eram os estudiosos da Lei e costumavam apoiar o que diziam na opinião de mestres anteriores. Marcos escreve depressa, com palavras como ‘logo’ e ‘imediatamente’, e aqui reúne várias cenas em um único dia. O ‘espírito imundo’ aparece como uma força que oprime a pessoa e se opõe a Deus. O texto diz que os enfermos foram trazidos \"à tarde, ao pôr do sol\" (v. 32). Provavelmente isso se deve ao fim do sábado, quando carregar doentes seria mais fácil, mas Marcos não explica o motivo.",
+   "ensinamento": [
+    "Tudo começa com o ensino. As pessoas ficam admiradas porque ele ensinava \"como quem tem autoridade, e não como os escribas\" (v. 22). Em seguida, a autoridade da palavra se mostra em ação: o espírito imundo grita, Jesus o repreende, e o homem é libertado (v. 25-26). A multidão pergunta: \"Que é isto? Um novo ensino? Pois com autoridade ele ordena até aos espíritos imundos, e eles lhe obedecem!\" (v. 27). Para eles, o ensino novo e a autoridade sobre os espíritos vêm juntos. A palavra de Jesus faz o que diz.",
+    "Depois vem uma cena pequena, longe da multidão. A sogra de Simão está de cama com febre. Jesus \"tomou-a pela mão e a levantou\" (v. 31). Ela passa a servi-los, sinal de que está de fato restaurada. À tarde, ao pôr do sol, trazem a ele todos os enfermos, e toda a cidade está reunida à porta. Ele cura muitos (v. 32-34). O poder que enfrenta o espírito na sinagoga é o mesmo que segura uma mão doente em casa. Ele atende tanto o homem em público quanto a mulher no quarto.",
+    "Então vem a surpresa. \"De madrugada, quando ainda estava escuro, ele se levantou, saiu e foi para um lugar deserto, onde ficou orando\" (v. 35). Depois de um dia de sucesso, Jesus procura o silêncio. Quando dizem que todos o procuram, ele poderia ficar onde era celebrado. Mas responde: \"Vamos a outros lugares, às localidades vizinhas, para que eu pregue lá também, pois foi para isso que eu vim\" (v. 38). A oração parece ser o lugar onde ele reencontra o rumo. A lição não manda agir menos nem orar mais por culpa. Ela mostra um ritmo: servir, parar, ouvir e seguir, sem deixar que o aplauso decida o caminho."
+   ],
+   "palavra_chave": {
+    "termo": "Autoridade (grego exousía)",
+    "texto": "A palavra traduzida por \"autoridade\" (v. 22, 27) indica o direito e o poder de agir, não apenas de falar. Em Marcos, ela une o que Jesus diz ao que acontece: ele ensina e os espíritos obedecem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      18,
+      15,
+      15
+     ],
+     "texto": "Moisés anuncia que Deus levantaria um profeta semelhante a ele, a quem o povo deveria ouvir. A admiração diante de um ensino com autoridade lembra essa expectativa."
+    },
+    {
+     "ref": [
+      "PSA",
+      63,
+      1,
+      1
+     ],
+     "texto": "\"Eu te buscarei intensamente. A minha alma tem sede de ti.\" O salmista busca a Deus no deserto, e a saída de Jesus para um lugar deserto, para orar, ecoa essa busca por Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      53,
+      4,
+      4
+     ],
+     "texto": "Isaías diz que o servo \"tomou sobre si as nossas enfermidades\". Aqui é um eco amplo: em Cafarnaum, Jesus cura os enfermos que a cidade traz, e cristãos veem nisso o cuidado do servo anunciado."
+    },
+    {
+     "ref": [
+      "LUK",
+      5,
+      16,
+      16
+     ],
+     "texto": "Lucas diz que ele \"se retirava para o deserto e orava\". A saída de Cafarnaum não foi um caso isolado, mas parte de um hábito."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Marcos usa muitas vezes a palavra grega traduzida por ‘logo’ ou ‘imediatamente’. Estudiosos costumam ver nisso um estilo que dá ao evangelho um ritmo rápido, como uma narrativa em movimento."
+   },
+   "pergunta": "Onde o aplauso ou a necessidade dos outros tem decidido o seu caminho mais do que a sua escuta de Deus?",
+   "pergunta_grupo": "Como a nossa comunidade pode equilibrar o servir às pessoas com tempos de silêncio e oração?",
+   "pratica": "Reserve hoje dez minutos de silêncio, sem celular, em um lugar tranquilo. Antes de começar, pergunte a Deus: ‘Para onde devo ir hoje?’ Escute e anote uma coisa.",
+   "oracao": "Senhor Jesus, tu falaste com autoridade e tocaste com ternura. Ensina-me a servir sem me perder e a parar sem fugir. Que a tua voz, e não o aplauso, aponte o meu caminho. Amém.",
+   "frase": "De madrugada, ainda escuro, ele saiu e foi orar num lugar deserto. (Mc 1:35)"
+  },
+  {
+   "titulo": "Tocado antes de ser curado",
+   "passagem": [
+    "MRK",
+    1,
+    40,
+    45
+   ],
+   "apoio": [
+    [
+     "LEV",
+     13,
+     45,
+     46
+    ]
+   ],
+   "abertura": "Antes de qualquer palavra, houve uma mão. Marcos conta a cura de um homem que havia muito tempo não era tocado por ninguém. Repare na ordem dos gestos: primeiro o toque, depois a fala.",
+   "contexto": "Na Lei de Moisés, quem tinha a doença de pele chamada ‘lepra’ vivia afastado. Levítico manda que ele use roupas rasgadas, cubra o lábio superior e clame: \"Impuro! Impuro!\" (Lv 13:45). Também diz que ele \"habitará sozinho\" e que sua habitação será \"fora do acampamento\" (Lv 13:46). Era uma vida de distância, não só de dor. O termo antigo cobria várias doenças de pele, e não é certo que fosse a mesma doença que hoje leva esse nome. Marcos, no início de seu Evangelho, mostra Jesus ensinando e curando. É nesse cenário que o homem se aproxima.",
+   "ensinamento": [
+    "O homem rompe a regra: \"Um leproso aproximou-se dele e, ajoelhando-se, suplicou-lhe\" (v. 40). Quem devia ficar longe chega perto. Seu pedido é humilde e confiante ao mesmo tempo: \"Se quiseres, podes purificar-me.\" Ele não duvida do poder de Jesus. O que ele não sabe é se Jesus quer. Quem foi evitado por muito tempo costuma se perguntar isso.",
+    "A resposta vem em três movimentos: \"Movido de compaixão, ele estendeu a mão, tocou-o e disse-lhe: ‘Eu quero. Sê purificado.’\" (v. 41). O toque vem antes da palavra. Jesus poderia ter curado só falando, mas escolheu alcançar o homem onde ele estava. Pela Lei, tocar alguém assim traria impureza a quem tocava. Aqui, a direção se inverte: a cura passa de Jesus para o homem, e o homem é restaurado. O \"Eu quero\" responde direto à dúvida dele.",
+    "Depois vem algo que surpreende. Jesus o adverte severamente: \"não digas nada a ninguém\" (v. 44), e o manda ao sacerdote, para que a cura seja reconhecida e ele possa voltar à vida em comunidade. Muitos estudiosos veem aqui o primeiro pedido de silêncio de Jesus em Marcos, talvez para evitar que o confundissem apenas com um fazedor de milagres. O homem, porém, divulga tudo, e Jesus passa a ficar \"do lado de fora, em lugares desertos\" (v. 45). Quem estava fora agora está dentro, e Jesus é quem fica fora. Mesmo assim, as pessoas continuam indo até ele."
+   ],
+   "palavra_chave": {
+    "termo": "Compaixão (grego splanchnízomai)",
+    "texto": "O verbo traduzido por \"movido de compaixão\" (v. 41) vem de uma palavra ligada às entranhas. Indica uma compaixão sentida por dentro, que leva a agir. Nos evangelhos, é usado para Jesus e para personagens de parábolas que o refletem, como o pai do filho que voltou (Lc 15:20). Nota: em alguns manuscritos antigos de Marcos 1:41, a leitura é ‘irado’ em vez de ‘movido de compaixão’. Por isso, esse ponto é debatido entre os estudiosos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      13,
+      45,
+      46
+     ],
+     "texto": "Levítico descreve a vida do leproso: roupas rasgadas, o grito \"Impuro!\" e a habitação fora do acampamento. Sem isso, o toque de Jesus perde seu peso."
+    },
+    {
+     "ref": [
+      "2KI",
+      5,
+      14,
+      14
+     ],
+     "texto": "Naamã mergulhou no Jordão e \"ficou limpo\". É outro caso de cura de um homem com lepra no Antigo Testamento, aqui pela obediência e sem toque, o que realça a diferença do gesto de Jesus."
+    },
+    {
+     "ref": [
+      "LUK",
+      5,
+      12,
+      13
+     ],
+     "texto": "Lucas conta a mesma cura: o homem se prostra, pede e Jesus estende a mão, toca e diz \"Eu quero\". Ler os dois relatos juntos confirma o centro da cena: o toque e o querer."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      20,
+      20
+     ],
+     "texto": "O pai da parábola \"correu, lançou-se ao seu pescoço e o beijou\". Também ali o gesto físico de acolhida vem antes de qualquer explicação."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos chamam de ‘segredo messiânico’ os pedidos de silêncio de Jesus em Marcos. Por que ele os faz é discutido: alguns pensam em evitar mal-entendidos sobre sua missão, outros em evitar multidões. Não há consenso sobre uma única razão."
+   },
+   "pergunta": "Quem, perto de você, vive do lado de fora do toque, e que gesto simples de aproximação você poderia ter hoje?",
+   "pergunta_grupo": "O que a nossa comunidade poderia mudar para que quem se sente à margem perceba que há um \"Eu quero\" também para ele?",
+   "pratica": "Pense em uma pessoa que tem sido evitada ou esquecida. Hoje, faça algo concreto e simples: uma visita, uma ligação, um abraço ou um convite para a mesa.",
+   "oracao": "Senhor Jesus, obrigado por não ficares longe de quem foi afastado. Quando eu duvidar do teu querer, lembra-me do teu toque. Torna-me alguém que se aproxima, em vez de evitar. Amém.",
+   "frase": "Movido de compaixão, ele estendeu a mão, tocou-o e disse: Eu quero. (Mc 1:41)",
+   "chave": [
+    "MRK",
+    1,
+    41
+   ]
+  },
+  {
+   "titulo": "A família que se senta em volta",
+   "passagem": [
+    "MRK",
+    3,
+    20,
+    35
+   ],
+   "apoio": [],
+   "abertura": "Marcos conta duas histórias ao mesmo tempo, uma dentro da outra. Os próximos de Jesus saem para detê-lo, e a cena é interrompida por uma discussão com os escribas. Só depois voltamos à família. Repare no que fica bem no meio.",
+   "contexto": "Marcos usa com frequência um recurso de escrita: começa uma cena, interrompe com outra e depois retoma a primeira. Muitos estudiosos chamam isso de sanduíche. Aqui, o pão de cima é a saída dos próximos de Jesus (v. 21) e o pão de baixo é a chegada de sua mãe e de seus irmãos (v. 31). No recheio estão os escribas que desceram de Jerusalém, que o acusam de agir pelo poder de Belzebu (v. 22). As duas cenas falam de pessoas que não entendem quem Jesus é. A multidão é tanta que ele e os discípulos nem conseguem comer (v. 20).",
+   "ensinamento": [
+    "Comece pelas acusações. Os amigos dizem: \"Ele está louco\" (v. 21). Os escribas dizem que ele expulsa demônios pelo príncipe dos demônios (v. 22). Uma acusação nasce de preocupação, a outra de resistência, mas as duas erram sobre ele. Jesus responde com lógica simples: um reino ou uma casa dividida contra si mesma não se sustenta (v. 24-25). Quem liberta pessoas está desfazendo o mal, não o servindo.",
+    "O recheio do sanduíche traz uma frase dura sobre blasfemar contra o Espírito Santo (v. 29). Marcos explica o motivo: eles diziam que Jesus tinha um espírito imundo (v. 30). Cristãos de diferentes tradições entendem esse texto de modos distintos. Muitos o leem como a recusa teimosa de reconhecer a ação de Deus, chamando de mal o que é bem. Por isso, a consciência pesada de quem teme ter cometido esse pecado costuma ser sinal do contrário: quem se preocupa com isso não está de coração fechado.",
+    "Então voltamos à família. Sua mãe e seus irmãos estão do lado de fora e mandam chamá-lo (v. 31). Dentro, há gente sentada ao redor dele. Jesus olha para essas pessoas e diz: \"Eis aqui a minha mãe e os meus irmãos!\" (v. 34). Ele não despreza os laços de sangue. Mas mostra que há uma família mais ampla, formada por quem escuta e faz a vontade de Deus (v. 35). Repare no contraste de lugares: uns estão fora, outros sentados perto. A porta dessa família está aberta para quem quiser entrar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      69,
+      8,
+      9
+     ],
+     "texto": "O salmista diz que se tornou estranho aos seus irmãos por causa do zelo pela casa de Deus. É um eco do que Jesus vive aqui: ser incompreendido justamente pelos mais próximos."
+    },
+    {
+     "ref": [
+      "JHN",
+      7,
+      5,
+      5
+     ],
+     "texto": "João afirma que nem os irmãos de Jesus criam nele. Isso ajuda a entender por que a família aparece preocupada e do lado de fora na cena de Marcos."
+    },
+    {
+     "ref": [
+      "MAT",
+      12,
+      46,
+      50
+     ],
+     "texto": "Mateus conta o mesmo episódio e também termina com Jesus apontando para os discípulos e falando de quem faz a vontade do Pai. Ler os dois textos lado a lado mostra que a ideia central é firme."
+    },
+    {
+     "ref": [
+      "LUK",
+      8,
+      19,
+      21
+     ],
+     "texto": "Lucas conta a cena de novo e resume o ponto em poucas palavras: família de Jesus são os que ouvem a palavra de Deus e a praticam."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Esse jeito de encaixar uma história dentro de outra aparece várias vezes em Marcos. Muitos estudiosos entendem que o recheio funciona como chave de leitura para as duas pontas. Aqui, a falta de entendimento da família e a dos escribas se explicam uma à outra."
+   },
+   "pergunta": "Onde você encontrou uma família de verdade, e o que fez dela um lugar de escuta e de vontade de Deus?",
+   "pergunta_grupo": "Como nossa comunidade pode abrir espaço para quem está \"do lado de fora\" e quer se sentar mais perto?",
+   "pratica": "Escolha uma pessoa que costuma ficar à margem do seu grupo, da sua igreja ou da sua rua. Hoje, convide-a para um café ou uma conversa, sem pressa.",
+   "oracao": "Senhor Jesus, obrigado por me chamares a sentar perto de ti. Ensina-me a ouvir a tua voz e a fazer a vontade do Pai. Abre o meu coração para quem está de fora e cuida das famílias que sofrem. Amém.",
+   "frase": "Quem faz a vontade de Deus, este é meu irmão, minha irmã e minha mãe. (Mc 3:35)",
+   "chave": [
+    "MRK",
+    3,
+    35
+   ]
+  },
+  {
+   "titulo": "Sementes em quatro tipos de chão",
+   "passagem": [
+    "MRK",
+    4,
+    1,
+    20
+   ],
+   "chave": [
+    "MRK",
+    4,
+    20
+   ],
+   "apoio": [
+    [
+     "ISA",
+     55,
+     10,
+     11
+    ]
+   ],
+   "abertura": "Jesus começa com uma ordem simples: \"Ouçam!\" Depois conta a história de um homem que joga sementes por toda parte. A cena é comum, mas a pergunta por trás dela é séria: que tipo de chão sou eu quando escuto?",
+   "contexto": "Marcos 4 reúne o primeiro grande bloco de parábolas do evangelho. Jesus ensina à beira-mar, sentado num barco, com a multidão em terra (v. 1). Os ouvintes provavelmente conheciam bem a cena, pois semear era um trabalho comum no campo. Depois, a sós com os doze e outros que estavam por perto, Jesus responde sobre as parábolas e explica a do semeador (v. 10-20). A frase sobre os de fora e o texto de Isaías citado no v. 12 são difíceis e foram lidos de várias formas ao longo da história. Marcos não esconde essa dificuldade, e nós também não precisamos escondê-la.",
+   "ensinamento": [
+    "O semeador não parece economizar. A semente cai no caminho, nas pedras, entre os espinhos e na boa terra (v. 3-8). Ele não escolhe o terreno antes de lançar. Isso diz algo sobre quem fala a palavra: ela é oferecida com largueza, inclusive onde o resultado parece improvável. E o fim da história é desproporcional: \"Uma produziu trinta, outra sessenta, e outra cem vezes mais\" (v. 8). O texto sugere que a boa colheita pesa mais do que as perdas anteriores.",
+    "Jesus explica os quatro solos como quatro maneiras de ouvir. No caminho, a palavra é tirada logo (v. 15). No terreno rochoso, ela é recebida \"com alegria\", mas sem raiz, e tropeça quando vem a opressão ou a perseguição (v. 16-17). Entre os espinhos, ela é sufocada por \"as preocupações desta era, o engano das riquezas e os desejos por outras coisas\" (v. 19). Hoje os espinhos podem ter outros nomes: agenda lotada, ansiedade, telas, comparação, pressa de ter mais. Note que o texto não fala de pessoas más. Fala de ouvintes que, por motivos diferentes, não dão fruto. Cristãos de diferentes tradições costumam ler os solos menos como rótulos fixos e mais como estados do coração, que podem mudar.",
+    "Por que parábolas? Em Marcos, elas separam quem apenas escuta de quem se aproxima para perguntar. Foram os que ficaram perto de Jesus, com os doze, que lhe perguntaram sobre as parábolas (v. 10). Até eles ouvem uma pergunta de estranheza: \"Vocês não entendem esta parábola?\" (v. 13). Ainda assim, Jesus não os manda embora: ele explica. A parábola convida a ficar por perto e perguntar. O v. 20 mostra o fim do caminho: ouvir, aceitar e dar fruto. Isaías 55 diz que a palavra de Deus não volta vazia (Is 55:11). A promessa não depende da nossa técnica, mas nos chama a cuidar do solo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      55,
+      10,
+      11
+     ],
+     "texto": "A chuva desce e faz a terra brotar, e a palavra de Deus \"não voltará para mim vazia\". Isaías dá a base da confiança: a palavra de Deus realiza o que ele deseja."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "\"Os que semeiam em lágrimas colherão com alegria.\" O salmo conhece o cansaço de quem leva a semente chorando e ainda não vê o resultado."
+    },
+    {
+     "ref": [
+      "JER",
+      4,
+      3,
+      3
+     ],
+     "texto": "Jeremias fala a Judá e a Jerusalém: \"Lavrem a sua terra não cultivada, e não semeiem entre espinhos.\" É um eco de imagem agrícola, com os espinhos como obstáculo à semeadura. Não é a mesma parábola, mas ajuda a ouvir a cena com ouvidos bíblicos."
+    },
+    {
+     "ref": [
+      "MAT",
+      13,
+      18,
+      23
+     ],
+     "texto": "Mateus conta a mesma parábola com algumas diferenças de detalhe. Ler as duas juntas ajuda a ver o que se repete: a palavra, o solo e o fruto."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      22,
+      22
+     ],
+     "texto": "Tiago diz para sermos praticantes da palavra e não apenas ouvintes. Ecoa o v. 20, em que ouvir se completa em dar fruto."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A resposta de Jesus nos v. 11-12 cita Isaías de modo difícil. Estudiosos discutem se a ideia é de propósito (para que não entendam) ou de consequência (o que acontece com quem endurece o coração). A leitura muda o sentido, e as tradições cristãs divergem."
+   },
+   "pergunta": "Qual espinho hoje mais sufoca a palavra em você: preocupação, desejo de ter mais ou pressa? O que poderia ser arrancado?",
+   "pergunta_grupo": "Em que momentos da vida cada um de nós já foi cada um dos quatro solos? O que ajudou o solo a mudar?",
+   "pratica": "Escolha um único versículo hoje e leia-o devagar pela manhã. À noite, anote em uma frase o que ficou. É um jeito de dar raiz à palavra.",
+   "oracao": "Senhor, obrigado por semear sem economizar, inclusive em mim. Arranca os espinhos que sufocam o que ouvi. Dá-me um coração atento, com raiz funda, para que a tua palavra dê fruto na minha vida. Amém.",
+   "frase": "Quem ouve a palavra, a aceita e dá fruto, produz trinta, sessenta e cem vezes mais. (Mc 4:20)"
+  },
+  {
+   "titulo": "Doze anos de espera, duas filhas",
+   "passagem": [
+    "MRK",
+    5,
+    21,
+    43
+   ],
+   "apoio": [],
+   "abertura": "Marcos conta duas histórias como se fossem uma só: uma história dentro da outra. Um pai corre contra o relógio. Uma mulher espera há doze anos. Quando as duas se encontram, o tempo de Jesus parece diferente do nosso.",
+   "contexto": "Jairo era um dos chefes da sinagoga, um homem respeitado na comunidade, e mesmo assim se prostrou aos pés de Jesus (v. 22). A mulher está no extremo oposto. Havia doze anos tinha um fluxo de sangue, tinha gasto tudo com médicos e só piorara (v. 25-26). Pela Lei de Moisés, esse tipo de sangramento deixava a pessoa em estado de impureza ritual (Lv 15:25), o que costumava afastá-la da convivência. Por isso ela se aproxima por trás, no meio da multidão. Marcos costuma encaixar uma cena dentro de outra, e essa moldura faz o leitor sentir a demora enquanto a menina piora.",
+   "ensinamento": [
+    "Jesus vai com Jairo, mas a multidão o aperta e a pressa do pai não vira a pressa de Jesus. A mulher toca as vestes dele, pensando: \"Se eu apenas tocar em suas vestes, ficarei curada\" (v. 28). A hemorragia cessa na hora. Jesus poderia seguir caminho, mas para e pergunta: \"Quem tocou em minhas vestes?\" (v. 30). Os discípulos acham a pergunta absurda, com tanta gente em volta. Jesus quer mais do que a cura do corpo: quer encontrar a pessoa.",
+    "A mulher vem \"temendo e tremendo\" e conta \"toda a verdade\" (v. 33). Jesus a chama de \"Filha\" (v. 34). Depois de doze anos à margem, ela ganha um nome de família diante de todos. Só que a parada custou tempo, e chegam os mensageiros: \"Sua filha está morta\" (v. 35). Dá para imaginar o que passou pelo coração de Jairo. Jesus ouve e diz: \"Não tenha medo, apenas creia\" (v. 36). A fé aqui não é certeza sem dor, é continuar a caminhar ao lado de Jesus quando tudo indica que acabou.",
+    "Na casa, há choro e alvoroço. Jesus diz que a criança dorme, e riem dele (v. 39-40). Ele toma a menina pela mão e diz: \"Talita cumi!\" (v. 41). Ela se levanta e anda, pois tinha doze anos (v. 42). Os dois números se encontram: doze anos de sofrimento de uma mulher, doze anos de vida de uma menina. Jesus manda dar de comer à menina (v. 43), um gesto simples de cuidado. A espera de Jairo não foi ignorada, e a da mulher também não. Jesus toca quem estava à margem e quem parecia ter chegado tarde demais."
+   ],
+   "palavra_chave": {
+    "termo": "Talita cumi (aramaico)",
+    "texto": "São palavras em aramaico, a língua que Jesus falava no dia a dia. Marcos as conserva e traduz logo em seguida: \"Menina, eu lhe digo, levante-se!\" (v. 41). Guardar a frase original sugere que ela ficou gravada na memória de quem estava lá. É uma ordem dita com ternura, a uma criança, de mão dada."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      15,
+      25,
+      27
+     ],
+     "texto": "A Lei trata do fluxo prolongado de sangue como motivo de impureza ritual. Isso ajuda a entender o medo da mulher e o peso de ser chamada de \"filha\" diante de todos."
+    },
+    {
+     "ref": [
+      "1KI",
+      17,
+      17,
+      24
+     ],
+     "texto": "O profeta Elias devolve vivo o filho de uma viúva. É um eco antigo da história de Jairo, mas aqui Jesus age com uma simples palavra e pela mão."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "\"O SENHOR está perto dos que têm o coração quebrantado.\" Foi o que a mulher que tremia e o pai que ouviu a pior notícia encontraram em Jesus."
+    },
+    {
+     "ref": [
+      "JHN",
+      11,
+      25,
+      26
+     ],
+     "texto": "Jesus diz a Marta: \"Eu sou a ressurreição e a vida.\" Em Marcos 5 vemos essa palavra em ação no quarto de uma menina."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Marcos usa a técnica de ‘sanduíche’, que é colocar uma história dentro de outra. Muitos estudiosos veem nisso um recurso do autor para fazer o leitor sentir a demora e relacionar as duas cenas, ligadas também pelos doze anos e pela palavra ‘filha’."
+   },
+   "pergunta": "Em que ponto da sua vida a espera parece longa demais, e o que significaria continuar ao lado de Jesus ali?",
+   "pergunta_grupo": "Como podemos, como comunidade, parar e procurar quem se aproxima de nós por trás, sem dizer o que precisa?",
+   "pratica": "Leia o v. 36 hoje em voz baixa: \"Não tenha medo, apenas creia.\" Diga a Deus uma espera concreta que você carrega e entregue-a em uma frase.",
+   "oracao": "Senhor Jesus, tu paras por quem toca em ti e tomas pela mão quem parece perdido. Cuida das minhas esperas longas. Quando a notícia for ruim, ensina-me a ficar perto de ti e a crer. Amém.",
+   "frase": "Não tenha medo, apenas creia. (Mc 5:36)",
+   "chave": [
+    "MRK",
+    5,
+    34
+   ]
+  },
+  {
+   "titulo": "A mulher que discutiu com Jesus",
+   "passagem": [
+    "MRK",
+    7,
+    24,
+    37
+   ],
+   "chave": [
+    "MRK",
+    7,
+    37
+   ],
+   "apoio": [],
+   "abertura": "Poucas cenas dos evangelhos são tão surpreendentes quanto esta. Uma mãe estrangeira ouve de Jesus uma resposta que soa dura e, em vez de se calar, responde com uma frase simples e ousada. Leia com calma e repare no que ela não deixa de fazer: continuar pedindo.",
+   "contexto": "Até aqui, Marcos mostrou Jesus sobretudo na Galileia. Agora ele vai para a região de Tiro e Sidom (v. 24). Ele entrou em uma casa e não queria que ninguém soubesse, mas não pôde passar despercebido. A mulher é descrita como grega, de origem siro-fenícia (v. 26), ou seja, alguém de fora do povo judeu. Depois da cura da filha, Jesus volta ao mar da Galileia passando pelo meio da região de Decápolis (v. 31). Segundo a geografia histórica, a Decápole era um conjunto de cidades de forte cultura grega, em boa parte a leste do mar da Galileia. Marcos leva o leitor para além das fronteiras mais familiares, e ali acontecem dois sinais.",
+   "ensinamento": [
+    "A mulher se prostra e implora (v. 25-26). A resposta de Jesus soa dura: \"Deixe que os filhos se fartem primeiro, pois não é apropriado pegar o pão dos filhos e jogá-lo aos cães.\" (v. 27). Os estudiosos discutem o tom. Alguns veem uma frase que expressa a ordem da missão, primeiro Israel. Outros veem um desafio para provocar a fé dela. O texto não explica a intenção, e vale respeitar esse silêncio.",
+    "Ela não se ofende nem desiste. Responde: \"Sim, Senhor. Contudo, até mesmo os cães debaixo da mesa comem as migalhas das crianças.\" (v. 28). Ela aceita o lugar que lhe foi dado e, dentro dele, parece encontrar esperança. Não pede um banquete, pede uma migalha. Jesus responde: \"Por causa do que você disse, pode ir. O demônio já saiu da sua filha.\" (v. 29). A cura acontece à distância, e ela vai para casa e encontra a criança deitada na cama (v. 30). Ela partiu com a palavra de Jesus, e só depois o texto conta o que ela encontrou.",
+    "Depois vem o surdo da região de Decápolis. Desta vez, outros o trazem e pedem a Jesus que imponha a mão sobre ele (v. 32). Jesus o leva à parte, longe da multidão, coloca os dedos nos ouvidos dele, toca-lhe a língua, suspira e diz: \"Efatá!\" (v. 33-34). O contato é pessoal e direto, bem diferente da cura à distância. Duas pessoas, dois jeitos de agir, o mesmo cuidado. A mãe nos mostra uma oração que insiste, e o surdo nos lembra que também podemos ser levados a Jesus pela oração de outros. Nos dois casos, o cuidado de Jesus alcança pessoas fora do círculo mais esperado."
+   ],
+   "palavra_chave": {
+    "termo": "Efatá (aramaico)",
+    "texto": "Marcos conserva a palavra no idioma que Jesus falava e a traduz logo em seguida: \"Abra-se!\" (v. 34). É uma ordem curta, dirigida ao homem inteiro, ouvidos e língua. Como interpretação, e não como fato comprovado, alguns leitores pensam que guardar o termo original indica que a cena ficou marcada na memória dos primeiros cristãos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      35,
+      5,
+      6
+     ],
+     "texto": "Isaías anuncia que os ouvidos dos surdos serão desimpedidos e que a língua do mudo cantará. Muitos cristãos leem a cura do surdo como sinal dessa promessa em Jesus."
+    },
+    {
+     "ref": [
+      "MAT",
+      15,
+      21,
+      28
+     ],
+     "texto": "Mateus conta um encontro semelhante com a mulher e termina com Jesus dizendo: \"Mulher, grande é a sua fé!\". Ajuda a ver o que o diálogo revela sobre ela."
+    },
+    {
+     "ref": [
+      "GEN",
+      32,
+      26,
+      26
+     ],
+     "texto": "Jacó diz: \"Não o deixarei ir, a não ser que me abençoe.\" É outra figura de insistência diante de Deus, que não desiste até receber a bênção."
+    },
+    {
+     "ref": [
+      "LUK",
+      18,
+      1,
+      5
+     ],
+     "texto": "Jesus conta a parábola da viúva que voltava sempre a pedir, para mostrar que os discípulos deviam orar sempre e não desanimar."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra ‘cães’ no v. 27 aparece em uma forma diminutiva no grego, algo como ‘cachorrinhos’, o que sugere animais de dentro de casa. Muitos estudiosos a veem como um suavizador do tom, mas há debate sobre o quanto isso muda o sentido da frase."
+   },
+   "pergunta": "Em qual pedido você já se calou por achar que não tinha direito de insistir diante de Deus?",
+   "pergunta_grupo": "O que a resposta da mulher mostra sobre humildade e ousadia ao mesmo tempo?",
+   "pratica": "Escolha hoje um pedido por alguém que você ama. Faça-o em uma frase curta e repita-o três vezes ao longo do dia, sem pressa e sem culpa.",
+   "oracao": "Senhor, eu venho com pouco, mas venho. Ensina-me a pedir com humildade e com ousadia, como aquela mãe. Abre meus ouvidos para a tua voz e solta minha língua para falar contigo. Amém.",
+   "frase": "Sim, Senhor. Contudo, até mesmo os cães debaixo da mesa comem as migalhas das crianças. (Mc 7:28)"
+  },
+  {
+   "titulo": "A pergunta no meio do caminho",
+   "passagem": [
+    "MRK",
+    8,
+    27,
+    38
+   ],
+   "chave": [
+    "MRK",
+    8,
+    29
+   ],
+   "apoio": [],
+   "abertura": "Até aqui, Marcos mostrou o que Jesus faz: cura, ensina, acalma o mar. Agora, no meio da estrada, ele faz uma pergunta que muda o rumo do livro. Não é sobre ele, é sobre você: quem você diz que ele é?",
+   "contexto": "Cesareia de Filipe ficava ao norte da Galileia, longe de Jerusalém. A pergunta acontece \"no caminho\" (v. 27), fora do cenário das multidões. Primeiro vêm as opiniões alheias: João Batista, Elias, um dos profetas (v. 28). Depois vem a pergunta pessoal. Pedro responde: \"Tu és o Cristo\" (v. 29), isto é, o Messias, o ungido esperado por Israel. Marcos conta o episódio como uma virada: a partir daqui, Jesus fala abertamente de sofrimento e o caminho aponta para Jerusalém. Muitos esperavam um Messias vitorioso, e o texto mostra o choque dessa expectativa com o plano de Jesus.",
+   "ensinamento": [
+    "Pedro acerta a resposta, mas Jesus ordena que ninguém conte (v. 30). Muitos estudiosos entendem que o título, sozinho, podia ser mal compreendido, como se prometesse poder e vitória. Então Jesus explica o que o Messias significa: o Filho do Homem \"tinha de sofrer muito, ser rejeitado\" pelos anciãos, pelos principais sacerdotes e pelos escribas, ser morto e ressuscitar depois de três dias (v. 31). Ele fala \"abertamente\" (v. 32). Não há segredo nem meias palavras.",
+    "Pedro o toma à parte e o repreende. Dá para entender: ele queria um Messias que vencesse sem perder nada. A resposta de Jesus é dura: \"Para trás de mim, Satanás! Pois você não pensa nas coisas de Deus, mas nas coisas dos homens\" (v. 33). Note que Jesus se vira e olha para os outros discípulos. A correção é para Pedro, mas serve a todos. O texto não diz que Pedro seja Satanás; diz que aquele pensamento faz o papel de tentação: um caminho sem cruz.",
+    "Em seguida, Jesus chama a multidão junto com os discípulos e abre o convite: \"Se alguém quiser vir após mim, negue-se a si mesmo, tome a sua cruz e siga-me\" (v. 34). Perder a vida por causa dele e do evangelho é, paradoxalmente, salvá-la (v. 35). A pergunta do v. 36 desmonta a lógica do sucesso: \"de que adianta ao homem ganhar o mundo inteiro e perder a sua vida?\" Não é um convite à culpa, nem a procurar sofrimento. É um convite a seguir quem foi na frente, confiando que a vida entregue com ele não se perde."
+   ],
+   "palavra_chave": {
+    "termo": "Cristo (grego Christós)",
+    "texto": "‘Cristo’ é a tradução grega do hebraico ‘Messias’, e significa ‘ungido’. Em Israel, eram ungidos reis, sacerdotes e profetas. Quando Pedro diz \"Tu és o Cristo\" (v. 29), afirma que Jesus é o esperado enviado de Deus. Marcos mostra, a seguir, que esse título ganha seu sentido pleno no caminho da cruz."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      53,
+      3,
+      3
+     ],
+     "texto": "Isaías fala de alguém \"desprezado e rejeitado pelos homens\", um homem de sofrimentos. Cristãos leem aí a figura de um servo que sofre e ligam esse retrato ao que Jesus anuncia sobre o Filho do Homem rejeitado."
+    },
+    {
+     "ref": [
+      "PSA",
+      118,
+      22,
+      22
+     ],
+     "texto": "\"A pedra que os construtores rejeitaram tornou-se a pedra angular.\" O salmo ajuda a ouvir a rejeição e a vitória juntas, como no anúncio de Jesus: rejeitado, morto e ressuscitado."
+    },
+    {
+     "ref": [
+      "DAN",
+      7,
+      13,
+      14
+     ],
+     "texto": "Daniel vê \"alguém como um filho do homem\" que recebe domínio, glória e um reino. Jesus usa esse título e o une ao sofrimento, algo que surpreendia quem esperava só glória."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      5,
+      8
+     ],
+     "texto": "Paulo descreve Cristo que esvaziou a si mesmo, assumiu a forma de servo e foi obediente até a morte. É o mesmo caminho anunciado no v. 31, visto à luz da fé cristã."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      45,
+      45
+     ],
+     "texto": "\"O próprio Filho do Homem não veio para ser servido, mas para servir e dar a sua vida como resgate por muitos.\" Marcos explica mais adiante o sentido do sofrimento que Pedro não aceitava."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos veem este episódio como o centro do Evangelho de Marcos. Antes dele, a pergunta é ‘quem é Jesus?’. Depois dele, a pergunta passa a ser ‘que tipo de Messias ele é e o que significa segui-lo?’."
+   },
+   "pergunta": "Que tipo de Messias você gostaria que Jesus fosse? Em que ponto esse desejo disputa lugar com o Jesus que Marcos mostra?",
+   "pergunta_grupo": "Pedro acertou o título e errou o caminho. Em que situações é possível confessar certo e ainda pensar \"nas coisas dos homens\"?",
+   "pratica": "Hoje, escolha uma pequena renúncia por amor a alguém: um horário, uma opinião, um conforto. Faça em silêncio e ofereça a Deus como um passo de seguir Jesus.",
+   "oracao": "Senhor Jesus, tu me perguntas quem és para mim. Livra-me de querer um Messias sob medida. Dá-me coragem para seguir teu caminho, com cruz e esperança, e confiar que a vida entregue a ti não se perde. Amém.",
+   "frase": "Quem perder a sua vida por minha causa e por causa do evangelho a salvará. (Mc 8:35)"
+  },
+  {
+   "titulo": "Eu creio, ajuda a minha incredulidade",
+   "passagem": [
+    "MRK",
+    9,
+    14,
+    29
+   ],
+   "apoio": [],
+   "abertura": "Muita gente acha que precisa ter uma fé firme e sem rachaduras para se aproximar de Deus. Nesta cena, um pai chega sem nada disso. Ele traz o filho, o medo e uma frase que mistura fé e dúvida. Jesus não o manda embora.",
+   "contexto": "Jesus desce do monte e encontra uma cena de confusão: uma multidão, escribas discutindo com os discípulos e um menino em sofrimento (v. 14-17). Os discípulos tinham tentado ajudar e não conseguiram (v. 18). Os sintomas descritos, como espumar, ranger os dentes e ficar rígido, mostram uma doença que vinha desde a infância (v. 21). Para o pai, não era uma crise nova, era uma vida inteira de medo. O texto fala de um espírito mudo, e cristãos de diferentes tradições entendem de maneiras variadas a relação entre esse tipo de relato e doenças que hoje conhecemos. Em todas as leituras, o centro é o mesmo: um pai desesperado e um filho que precisa de socorro.",
+   "ensinamento": [
+    "O pai começa com uma frase tímida: \"Mas se podes fazer alguma coisa, tem compaixão de nós e ajuda-nos\" (v. 22). Depois de tantos fracassos, ele não ousa afirmar nada. Jesus devolve a palavra \"se\" a ele: \"Se tu podes crer, todas as coisas são possíveis ao que crê\" (v. 23). A pergunta já não é só se Jesus pode, mas se o pai consegue confiar. Não é uma exigência fria. É um convite para abrir a mão.",
+    "Então vem a frase mais honesta da cena: \"Eu creio. Ajuda a minha incredulidade!\" (v. 24). Ele não escolhe entre crer e duvidar. Diz as duas coisas, em lágrimas, e entrega as duas a Jesus. Até o pedido de ajuda para crer já é um ato de fé. Jesus não corrige a frase nem pede outra mais bonita. Ele age: ordena que o espírito saia (v. 25). A fé que Jesus acolhe pode ser pequena, trêmula e misturada.",
+    "No fim, o menino parece morto, mas Jesus \"o tomou pela mão e o levantou; e ele ficou em pé\" (v. 27). Em casa, os discípulos perguntam por que falharam, e Jesus responde: \"Esta espécie só pode sair por meio de oração e jejum\" (v. 29). Alguns manuscritos antigos trazem só ‘oração’, e as tradições costumam ler essa resposta como um chamado a depender de Deus, não de nossa força. Quando as nossas forças não bastam, orar não é o último recurso. É voltar a quem pode."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão.\" O pai da cena pede compaixão em favor do filho, e o salmo mostra que esse é o jeito de Deus tratar quem o procura."
+    },
+    {
+     "ref": [
+      "MRK",
+      1,
+      41,
+      41
+     ],
+     "texto": "Em outra cena de Marcos, Jesus também age movido de compaixão diante de alguém em sofrimento. O mesmo coração aparece aqui, diante de um pai e de um menino."
+    },
+    {
+     "ref": [
+      "LUK",
+      17,
+      5,
+      5
+     ],
+     "texto": "Os apóstolos pedem: \"Aumenta a nossa fé.\" Como o pai de Marcos, eles reconhecem que a fé também é algo que se pede a Jesus."
+    },
+    {
+     "ref": [
+      "MRK",
+      6,
+      7,
+      7
+     ],
+     "texto": "Jesus tinha dado autoridade aos Doze sobre os espíritos imundos. Isso torna a pergunta deles no v. 28 mais pesada e mostra que a autoridade vem dele, não de um poder que carregam consigo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns manuscritos antigos de Marcos 9:29 trazem apenas ‘oração’, e outros acrescentam ‘e jejum’. Por isso certas traduções divergem nesse versículo. Os estudiosos discutem qual leitura é a original."
+   },
+   "pergunta": "Em que ponto da sua vida você diz a Jesus \"eu creio\" e, ao mesmo tempo, precisa pedir ajuda para a sua incredulidade?",
+   "pergunta_grupo": "Por que é tão difícil admitir dúvida em voz alta? Como uma comunidade pode acolher quem diz, como o pai, \"eu creio, ajuda a minha incredulidade\"?",
+   "pratica": "Hoje, diga a Deus com suas palavras a oração do pai: \"Eu creio. Ajuda a minha incredulidade!\" Depois, nomeie uma situação concreta em que você precisa dessa ajuda.",
+   "oracao": "Senhor Jesus, eu creio, mas conheço também as minhas dúvidas. Não escondo nenhuma delas de ti. Ajuda a minha incredulidade. Toma pela mão o que em mim está caído e levanta. Ensina-me a orar quando as minhas forças acabam. Amém.",
+   "frase": "Eu creio. Ajuda a minha incredulidade! (Mc 9:24)",
+   "chave": [
+    "MRK",
+    9,
+    24
+   ]
+  },
+  {
+   "titulo": "Bartimeu joga a capa e segue",
+   "passagem": [
+    "MRK",
+    10,
+    46,
+    52
+   ],
+   "chave": [
+    "MRK",
+    10,
+    52
+   ],
+   "apoio": [
+    [
+     "MRK",
+     8,
+     22,
+     26
+    ]
+   ],
+   "abertura": "Na estrada, Jesus passa cercado de gente. Quem o chama não é um discípulo, mas um mendigo à beira do caminho. Repare no que ele faz quando ouve o convite.",
+   "contexto": "Muitos estudiosos veem em Marcos uma seção organizada em torno do caminho. Ela teria um cego curado em Betsaida (Mc 8:22-26) numa ponta e este cego de Jericó na outra. Entre os dois, Jesus fala da cruz, e os discípulos parecem ter dificuldade de entender. Aqui, Bartimeu, um mendigo cego, ouve que é Jesus quem passa (v. 47). Ele o chama de \"Filho de Davi\", um título ligado ao rei esperado por Israel. Em Marcos, Jesus muitas vezes pede silêncio sobre quem ele é. Aqui, o texto não diz que ele mande o cego calar. Também não diz que ele aprove o título: apenas para, chama o homem e o atende.",
+   "ensinamento": [
+    "Bartimeu não pode ver, mas ouve e age. Grita: \"Jesus, Filho de Davi, tem misericórdia de mim!\" (v. 47). Muitos o repreendem para que fique quieto, mas ele clama ainda mais (v. 48). O texto não diz quem eram esses muitos, mas é possível que estivessem entre os que acompanhavam Jesus. A cena lembra que estar perto de uma multidão não garante um coração atento ao que Jesus faz.",
+    "Então Jesus para e diz: \"Chamem-no\" (v. 49). O texto diz apenas que \"eles chamaram\" o cego: \"Anime-se! Levante-se. Ele está chamando você!\" Possivelmente alguns deles eram os mesmos que antes mandavam calar. Bartimeu joga de lado a capa, dá um salto e vai até Jesus (v. 50). Talvez a capa fosse seu único abrigo. Marcos não explica o gesto, mas ele mostra pressa e confiança. Jesus faz uma pergunta muito parecida com a que fez a Tiago e João pouco antes: \"O que você quer que eu lhe faça?\" (v. 51). Os dois discípulos pediram lugares de honra. O cego pede: \"quero voltar a enxergar.\"",
+    "Jesus responde: \"Vá. A sua fé o curou.\" Imediatamente ele recupera a visão e segue Jesus \"pelo caminho\" (v. 52). Em vez de ir embora, ele acompanha Jesus na estrada. Em Betsaida o cego precisou de um segundo toque para ver com clareza (Mc 8:25). Aqui a cura vem de uma vez. Muitos estudiosos veem nesses dois relatos uma moldura para a lenta compreensão dos discípulos. Ver, no fim das contas, é caminhar com Jesus."
+   ],
+   "palavra_chave": {
+    "termo": "Misericórdia (grego eleéō)",
+    "texto": "O verbo do grito de Bartimeu, \"tem misericórdia de mim\" (v. 47), vem de uma palavra ligada à compaixão e ao socorro a quem está em necessidade. Na tradição cristã, a expressão ‘Kyrie eleison’ (‘Senhor, tem misericórdia’) vem do mesmo grupo de palavras e se tornou oração comum em várias igrejas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      8,
+      22,
+      26
+     ],
+     "texto": "O outro cego do caminho. Em Betsaida a cura vem em duas etapas, e o homem primeiro vê \"homens, mas os vejo como árvores andando\". Muitos estudiosos leem as duas cenas como moldura de uma seção sobre ver com clareza."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      35,
+      40
+     ],
+     "texto": "Tiago e João pedem lugares de honra. Jesus lhes pergunta: \"O que vocês querem que eu lhes faça?\" A mesma pergunta vai a Bartimeu, e o contraste entre os pedidos é forte."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      5,
+      5
+     ],
+     "texto": "\"Então os olhos dos cegos serão abertos.\" Isaías anuncia a abertura dos olhos dos cegos, e a cura de Bartimeu faz lembrar essa esperança."
+    },
+    {
+     "ref": [
+      "PSA",
+      146,
+      8,
+      8
+     ],
+     "texto": "O salmo diz que \"O SENHOR abre os olhos dos cegos\". Bartimeu pede a Jesus o que Israel já cantava como obra de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "‘Bartimeu’ parece conter ‘bar’, que em aramaico quer dizer ‘filho’, e o texto o apresenta como \"o filho de Timeu\" (v. 46). Por isso, muitos leitores entendem o nome como ‘filho de Timeu’, embora Marcos não faça essa explicação de forma explícita. Alguns estudiosos sugerem que ele era conhecido da primeira comunidade cristã, mas o texto não confirma isso."
+   },
+   "pergunta": "Se Jesus lhe perguntasse hoje \"O que você quer que eu lhe faça?\", o que você responderia, sem enfeitar?",
+   "pergunta_grupo": "Quem hoje é mandado calar na nossa comunidade ou na nossa rua? Como podemos ser os que dizem \"Anime-se! Ele está chamando você!\" em vez de repreender?",
+   "pratica": "Hoje, escreva em uma frase simples o que você quer pedir a Jesus. Depois identifique uma \"capa\", algo em que você se apoia, e ofereça isso em oração.",
+   "oracao": "Jesus, Filho de Davi, tem misericórdia de mim. Quando houver vozes mandando eu me calar, ajuda-me a clamar mais alto. Que eu largue o que me prende e te siga pelo caminho. Amém.",
+   "frase": "Ele, jogando de lado a sua capa, deu um salto e foi até Jesus. (Mc 10:50)"
+  },
+  {
+   "titulo": "Uma figueira sem fruto e um templo sem oração",
+   "passagem": [
+    "MRK",
+    11,
+    12,
+    25
+   ],
+   "chave": [
+    "MRK",
+    11,
+    17
+   ],
+   "apoio": [
+    [
+     "ISA",
+     56,
+     6,
+     7
+    ],
+    [
+     "JER",
+     7,
+     8,
+     11
+    ]
+   ],
+   "abertura": "Marcos conta duas cenas como quem fecha um sanduíche: a figueira, o templo, e de novo a figueira. Uma ajuda a entender a outra. Leia as três partes juntas e repare no que Jesus procura e não encontra.",
+   "contexto": "Jesus chega a Jerusalém na última semana de sua vida. Marcos abre a cena com a figueira, passa ao templo e volta à figueira no dia seguinte (v. 12-14, 15-19, 20-21). O texto diz que \"não era tempo de figos\" (v. 13), e muitos leitores acham a cena estranha por isso. Uma leitura comum é que a figueira funciona como gesto simbólico, no estilo dos profetas: folhas sem fruto, aparência sem substância. O templo era o centro da vida religiosa de Israel. Marcos fala de quem vendia e comprava, de cambistas e de vendedores de pombas (v. 15). O que ele diz é que Jesus via ali um espaço que devia ser casa de oração (v. 17). O alvo da crítica é o sistema que funcionava no templo e a liderança que o controlava, não o povo judeu. O próprio Jesus era judeu e a multidão estava \"maravilhada com o seu ensino\" (v. 18).",
+   "ensinamento": [
+    "A figueira tinha folhas, mas Jesus \"não encontrou nada além de folhas\" (v. 13). De longe parecia promissora, de perto não dava o que prometia. Marcos põe essa cena em volta da cena do templo, e o leitor é convidado a ler uma pela outra. O templo também tinha movimento e atividade. Uma leitura possível é que Jesus procura ali o fruto: um lugar onde as pessoas possam de fato se encontrar com Deus. O texto não diz isso com essas palavras, mas a ligação entre as cenas sugere o caminho.",
+    "No templo, Jesus derruba mesas e cadeiras e cita as Escrituras: \"A minha casa será chamada casa de oração para todas as nações\" (v. 17). A frase vem de Isaías, que fala de estrangeiros trazidos ao monte santo de Deus. Repare na palavra: Marcos traz \"nações\" e Isaías traz \"povos\" (Is 56:7). Os dois textos apontam para a mesma ideia, a casa aberta a gente de fora. Depois Jesus acrescenta: \"covil de ladrões\". A expressão lembra Jeremias, em que Deus pergunta se a casa chamada pelo seu nome se tornou um covil de ladrões aos olhos do povo, que fazia injustiça e depois dizia \"Estamos salvos\" (Jr 7:10-11). Isso é crítica profética, dentro da própria tradição de Israel. Os profetas falavam assim com a sua gente por amor à casa de Deus. Os principais sacerdotes e escribas reagem procurando um modo de matá-lo (v. 18), porque a crítica atingia quem cuidava do templo.",
+    "Na manhã seguinte, a figueira está \"seca desde as raízes\" (v. 20). Pedro se espanta, e Jesus responde com um convite: \"Tenham fé em Deus\" (v. 22). Fala então de fé, de oração e de perdão (v. 23-25). A ligação com o templo é clara: se a casa de Deus deve ser casa de oração, o que torna a oração viva é a confiança em Deus e um coração que perdoa. Cristãos de diferentes tradições leem a imagem do monte lançado ao mar de modos variados, mas todos notam que o trecho termina com o perdão: \"perdoem, se tiverem alguma coisa contra alguém\" (v. 25). Oração sem perdão se parece com figueira só de folhas."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      56,
+      6,
+      7
+     ],
+     "texto": "Isaías diz que a casa de Deus \"será chamada casa de oração para todos os povos\" e fala de estrangeiros trazidos ao monte santo. Marcos usa \"nações\" onde Isaías diz \"povos\", mas a ideia é a mesma: a casa de oração é aberta a gente de fora. Por isso a cena do templo importa."
+    },
+    {
+     "ref": [
+      "JER",
+      7,
+      9,
+      11
+     ],
+     "texto": "Deus pergunta se a casa chamada pelo seu nome se tornou \"um covil de ladrões\" aos olhos do povo, que vivia em injustiça e ainda dizia \"Estamos salvos\". Jesus retoma essas palavras e se põe na linha dos profetas."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      14,
+      15
+     ],
+     "texto": "Jesus liga o perdão que recebemos de Deus ao perdão que damos aos outros. É o mesmo ponto de Marcos 11:25, agora no Evangelho de Mateus, e mostra que o perdão é um tema firme no ensino de Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      17,
+      17
+     ],
+     "texto": "O salmista diz que \"os sacrifícios de Deus são um espírito quebrantado\". Isso ajuda a ver que o que Deus procura no culto é o coração, não só a atividade."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Esse tipo de narrativa, em que uma cena é encaixada dentro de outra, aparece várias vezes em Marcos e é chamado de ‘sanduíche’ por estudiosos. A técnica pede que o leitor interprete as duas histórias juntas."
+   },
+   "pergunta": "Em que área da sua vida você tem muitas folhas e pouco fruto, e o que Deus pode estar procurando ali?",
+   "pergunta_grupo": "O que significa uma comunidade ser ‘casa de oração para todas as nações’ hoje? Quem poderia estar sentindo falta de lugar entre nós?",
+   "pratica": "Antes de orar hoje, pergunte a si mesmo se há alguém com quem você guarda mágoa. Entregue isso a Deus e, se puder, dê um passo de reconciliação.",
+   "oracao": "Pai, tu procuras fruto e não só folhas. Ensina-me a orar com confiança e com o coração limpo. Livra-me da aparência vazia. Ajuda-me a perdoar como tu perdoas. Que a tua casa seja lugar de encontro para todos. Amém.",
+   "frase": "Tenham fé em Deus. (Mc 11:22)"
+  },
+  {
+   "titulo": "O escriba que estava perto do Reino",
+   "passagem": [
+    "MRK",
+    12,
+    28,
+    34
+   ],
+   "chave": [
+    "MRK",
+    12,
+    30
+   ],
+   "apoio": [
+    [
+     "DEU",
+     6,
+     4,
+     5
+    ],
+    [
+     "LEV",
+     19,
+     18,
+     18
+    ]
+   ],
+   "abertura": "Depois de várias perguntas armadilhas, surge uma pergunta diferente. Um mestre da Lei quer mesmo saber o que mais importa. A resposta de Jesus é breve, e a reação do escriba mostra como um encontro pode ser respeitoso até no meio da tensão.",
+   "contexto": "Marcos 12 reúne debates tensos no templo, em Jerusalém. Líderes questionam Jesus sobre autoridade, impostos e ressurreição. Aqui entra um escriba, um estudioso da Lei de Moisés. Ele ouviu a discussão e viu que Jesus respondera bem (v. 28). Perguntar qual é o maior mandamento era um debate comum entre mestres, pois a Lei tinha muitas ordens. Jesus não inventa uma resposta nova. Ele cita o Shemá, a oração que o povo de Israel repetia, em Dt 6:4-5, e junta a ela uma frase de Lv 19:18 sobre o próximo. Em Marcos, a citação inclui a palavra ‘entendimento’, que não aparece em Dt 6:5 neste texto: o Evangelho amplia a lista das dimensões do amor.",
+   "ensinamento": [
+    "Jesus começa pelo começo: \"Ouça, Israel, o Senhor nosso Deus, o Senhor é único\" (v. 29). Antes de qualquer ordem vem uma verdade sobre quem Deus é. O amor pedido depois não é uma tarefa solta: é resposta a esse Deus único. E o amor envolve a pessoa inteira: coração, alma, entendimento e forças (v. 30). Nada fica de fora, nem a mente, nem o corpo, nem os afetos.",
+    "Depois vem o segundo mandamento: \"Amarás o teu próximo como a ti mesmo\" (v. 31). Jesus os chama de semelhantes. Um não substitui o outro, e um não vive sem o outro. O escriba entende isso muito bem. Ele repete a resposta com as próprias palavras e diz que amar assim é mais importante do que \"todos os holocaustos e sacrifícios\" (v. 33). Não é um desprezo pelo culto, e sim a lembrança de que o culto aponta para o amor. Algo parecido aparece nos profetas, como em Mq 6:8, que fala de praticar a justiça, amar a misericórdia e andar humildemente com Deus.",
+    "Então Jesus diz: \"Você não está longe do Reino de Deus\" (v. 34). É um elogio, e também um convite. Ele não diz que o escriba já entrou. Entre saber a resposta certa e viver sob o governo de Deus há um passo. Marcos não conta o que o escriba fez depois, e talvez a pergunta fique aberta de propósito para cada leitor. Cristãos de diferentes tradições costumam ler esse passo como confiança em Jesus e seguimento dele. A cena também mostra que Jesus conversa com respeito até com quem pertence a um grupo que muitas vezes o questionava."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      6,
+      4,
+      5
+     ],
+     "texto": "É o Shemá, a fonte da primeira resposta de Jesus: \"O SENHOR é único\" e \"Você amará o SENHOR, seu Deus\". Jesus responde com a oração que o escriba conhecia bem. Repare que Marcos acrescenta ‘entendimento’ à lista."
+    },
+    {
+     "ref": [
+      "LEV",
+      19,
+      18,
+      18
+     ],
+     "texto": "\"Você amará o seu próximo como a si mesmo.\" Jesus busca essa frase em Levítico e a põe ao lado do amor a Deus. No mesmo versículo, o texto fala de não se vingar nem guardar rancor, o que mostra um amor que se vê em atitudes."
+    },
+    {
+     "ref": [
+      "MIC",
+      6,
+      6,
+      8
+     ],
+     "texto": "Miqueias pergunta se Deus quer holocaustos, e a resposta é praticar a justiça, amar a misericórdia e andar humildemente com Deus. Combina com o escriba, que diz que amar vale mais do que sacrifícios."
+    },
+    {
+     "ref": [
+      "ROM",
+      13,
+      8,
+      10
+     ],
+     "texto": "Paulo escreve que quem ama o próximo cumpriu a lei e que o amor é o cumprimento da lei. É um paralelo, um eco da mesma convicção: o amor ao próximo resume os mandamentos. O texto de Paulo não cita esta cena."
+    },
+    {
+     "ref": [
+      "1JN",
+      4,
+      20,
+      21
+     ],
+     "texto": "João liga o amor a Deus e o amor ao irmão: quem não ama o irmão que vê não pode amar a Deus que não vê. A ligação feita no templo reaparece na vida da comunidade cristã."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Shemá recebe esse nome da primeira palavra hebraica de Dt 6:4, traduzida como ‘Ouça’. Nas tradições judaicas, ele é recitado na oração diária até hoje. Quando Jesus o cita, usa uma oração familiar para o escriba e para quem estava ali."
+   },
+   "pergunta": "O que ainda separa, na sua vida, o que você sabe sobre o amor de Deus do que você pratica?",
+   "pergunta_grupo": "Como podemos conversar com quem pensa diferente de nós com o mesmo respeito que Jesus mostrou ao escriba?",
+   "pratica": "Escolha uma pessoa próxima hoje e faça por ela algo concreto e simples. Antes, leia o v. 30 em voz baixa como oração.",
+   "oracao": "Senhor, tu és único e digno de todo o meu amor. Ensina-me a amar-te com o coração, a mente e as forças. Mostra-me quem está perto de mim e precisa de cuidado. Dá-me coragem para dar o passo que falta. Amém.",
+   "frase": "Amar a Deus e ao próximo é mais do que todos os sacrifícios. (Mc 12:33)"
+  },
+  {
+   "titulo": "Um perfume quebrado em Betânia",
+   "passagem": [
+    "MRK",
+    14,
+    1,
+    11
+   ],
+   "chave": [
+    "MRK",
+    14,
+    9
+   ],
+   "apoio": [],
+   "abertura": "Marcos conta duas histórias ao mesmo tempo. De um lado, homens poderosos planejam uma morte. Do outro, uma mulher sem nome gasta o que tem de mais caro. No meio da cena, Jesus diz o que o gesto dela significa.",
+   "contexto": "Estamos a dois dias da Páscoa e da Festa dos Pães Asmos (v. 1). Os principais sacerdotes e os escribas procuram um modo de prendê-lo com astúcia, mas não querem agir durante a festa, por medo de tumulto (v. 2). Marcos usa aqui uma estrutura que gosta de usar: abre uma cena, insere outra no meio e depois retoma a primeira. A unção em Betânia fica entre o plano dos chefes e a decisão de Judas. Jesus está na casa de Simão, o leproso, e uma mulher chega com um frasco de alabastro com nardo puro, muito caro. O texto não diz o nome dela.",
+   "ensinamento": [
+    "Ela quebrou o frasco e derramou o perfume sobre a cabeça de Jesus (v. 3). Não havia como usar só um pouco e guardar o resto. Alguns ficaram indignados e falaram em desperdício, lembrando que aquilo valia mais de trezentos denários e poderia ajudar os pobres (v. 4-5). A objeção parece razoável, e cuidar dos pobres é, de fato, importante. Mas Marcos diz que eles murmuravam contra ela. O problema não era só a conta, era o modo de olhar para o gesto dela.",
+    "Jesus a defende: \"Deixem-na em paz.\" Ele chama o gesto de \"uma boa obra\" (v. 6). E não despreza os pobres: lembra que sempre será possível fazer-lhes o bem (v. 7). Mas aquele era um momento que não voltaria. \"Ela fez o que pôde\" (v. 8). Jesus não pede mais do que ela tinha, e também não aceita que o que ela deu seja chamado de perda. Ele lê o gesto como uma unção antecipada para o sepultamento. Cristãos de diferentes tradições entendem de formas variadas o quanto ela sabia disso, mas Jesus dá ao ato um sentido que ela talvez não tenha expressado em palavras.",
+    "Em seguida, Marcos coloca o contraste lado a lado. Uma pessoa sem nome dá o que tem de mais valioso. Judas, que era um dos doze, vai aos principais sacerdotes para entregá-lo (v. 10). Eles se alegram e prometem dinheiro (v. 11). Quem estava perto de Jesus o trai, e quem estava à margem o honra. Jesus diz que o que ela fez será contado em memória dela onde quer que o evangelho seja pregado (v. 9). O nome ficou de fora, mas o gesto ficou."
+   ],
+   "palavra_chave": {
+    "termo": "Ungir (grego myrízo)",
+    "texto": "No v. 8, Jesus diz que ela \"ungiu\" o seu corpo antecipadamente. O verbo está ligado à ideia de perfumar com óleo aromático. Em muitas culturas antigas, perfumes e óleos eram usados no cuidado com um corpo morto, e é nessa direção que Jesus interpreta o gesto dela: ele fala de sepultamento. Os detalhes dos costumes da época variam, então vale ler isso com cautela."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      15,
+      11,
+      11
+     ],
+     "texto": "O texto diz que nunca deixarão de existir pobres na terra e manda abrir a mão para o irmão, o necessitado e o pobre. Quando Jesus fala que os pobres estarão sempre com eles (v. 7), ele não os desvaloriza: lembra um chamado que continua."
+    },
+    {
+     "ref": [
+      "PSA",
+      41,
+      9,
+      9
+     ],
+     "texto": "O salmista fala de um amigo íntimo, em quem confiava e que comia pão com ele, e que levantou o calcanhar contra ele. A leitura cristã costuma ouvir nisso um eco da traição de Judas, um dos doze."
+    },
+    {
+     "ref": [
+      "JHN",
+      12,
+      1,
+      8
+     ],
+     "texto": "João conta uma cena parecida em Betânia, com perfume de nardo puro e a mesma objeção sobre os trezentos denários. Mas João nomeia a mulher como Maria e atribui a objeção a Judas Iscariotes, o que Marcos deixa sem nome."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      6,
+      13
+     ],
+     "texto": "Mateus conta o mesmo episódio na casa de Simão, o leproso, e repete a promessa de Jesus: o que a mulher fez será contado em memória dela onde quer que o Evangelho seja pregado em todo o mundo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Um denário costuma ser entendido como o pagamento de um dia de trabalho braçal. Por essa estimativa, trezentos denários seriam quase um ano de salário de um trabalhador. O número é aproximado, mas ajuda a imaginar por que o perfume era visto como algo tão caro."
+   },
+   "pergunta": "O que você já deu a Deus ou a alguém por amor e ouviu que foi exagero? Como você reagiu?",
+   "pergunta_grupo": "Como podemos cuidar dos pobres e, ao mesmo tempo, não chamar de desperdício um gesto de amor a Jesus?",
+   "pratica": "Hoje, faça um gesto concreto e silencioso de carinho por alguém, sem esperar reconhecimento. Se puder, deixe o nome de fora.",
+   "oracao": "Senhor Jesus, tu recebeste o gesto de quem nem tinha nome. Livra-me de medir o amor só pela conta. Ensina-me a dar o que posso, com alegria, e a defender quem é criticado por amar. Amém.",
+   "frase": "Ela fez o que pôde. (Mc 14:8)"
+  },
+  {
+   "titulo": "Jesus confessa, Pedro nega",
+   "passagem": [
+    "MRK",
+    14,
+    53,
+    72
+   ],
+   "apoio": [],
+   "abertura": "Marcos conta duas cenas ao mesmo tempo. Dentro da casa, Jesus diz a verdade sobre quem ele é e paga o preço. No pátio, perto do fogo, Pedro diz que não conhece ninguém. Leia as duas lado a lado e repare no que cada um arrisca.",
+   "contexto": "Depois da prisão no Getsêmani, Jesus é levado ao sumo sacerdote, onde se reúnem os principais sacerdotes, os anciãos e os escribas (v. 53). Marcos costuma encaixar uma cena dentro de outra, e aqui o julgamento de Jesus é cortado pela história de Pedro, que o seguiu \"de longe\" (v. 54). O conselho procura testemunhas, mas os testemunhos \"não concordavam entre si\" (v. 56). Então o sumo sacerdote pergunta diretamente quem Jesus é. A resposta decide o julgamento. Enquanto isso, no pátio, uma criada reconhece Pedro. Marcos põe as duas cenas lado a lado para que o leitor sinta o contraste.",
+   "ensinamento": [
+    "Dentro, Jesus fica calado diante das acusações falsas (v. 61). Só fala quando a pergunta é sobre sua identidade: \"Eu sou\" (v. 62). Ele sabe que essa resposta o levará à condenação, e mesmo assim não recua. Os que o julgam rasgam as vestes e o condenam como digno de morte (v. 63-64). Jesus é fiel à verdade sobre si mesmo quando isso custa tudo.",
+    "Fora, Pedro vai afundando em degraus. Primeiro segue de longe, depois se aquece com os guardas (v. 54). A criada o reconhece e ele nega: \"Não o conheço, nem entendo o que você está dizendo\" (v. 68). Na terceira vez, ele começa \"a praguejar e a jurar\" (v. 71). Não foi uma queda de uma vez só: foram pequenas distâncias que cresceram. Marcos não suaviza nada. O principal discípulo aparece falhando, e o evangelho não o poupa.",
+    "O galo canta e Pedro se lembra das palavras de Jesus. \"Ao pensar nisso, ele chorou\" (v. 72). O texto termina aí, sem desculpa e sem castigo. Esse choro mostra que Pedro ainda é alcançado pela voz de Jesus. A honestidade de Marcos deixa espaço para quem já falhou: a história de Pedro não acaba no pátio, e o evangelho não esconde sua queda justamente porque a graça não depende de uma folha limpa."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      14,
+      27,
+      31
+     ],
+     "texto": "Pouco antes, Jesus avisa que os discípulos tropeçariam, e Pedro garante que não negará. A negação mostra que Jesus conhecia Pedro melhor do que ele mesmo."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      61,
+      62
+     ],
+     "texto": "Lucas acrescenta que o Senhor se voltou e olhou para Pedro, que saiu e chorou amargamente. O choro de Marcos ganha aqui um rosto: o olhar de Jesus."
+    },
+    {
+     "ref": [
+      "JHN",
+      21,
+      15,
+      17
+     ],
+     "texto": "Depois da ressurreição, Jesus pergunta três vezes a Pedro se ele o ama. Três negações são respondidas por três chances de dizer sim."
+    },
+    {
+     "ref": [
+      "DAN",
+      7,
+      13,
+      14
+     ],
+     "texto": "A imagem de alguém como filho de homem vindo com as nuvens do céu ecoa na resposta de Jesus ao sumo sacerdote (Mc 14:62)."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "Uma tradição antiga liga o evangelho de Marcos à pregação de Pedro, o que daria um peso especial ao fato de a negação estar contada sem retoques. Estudiosos discutem até que ponto essa ligação pode ser confirmada."
+   },
+   "pergunta": "Em que pontos você tem seguido Jesus ‘de longe’, e o que o ajudaria a se aproximar de novo?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem falhou, sem diminuir a falha e sem esmagar a pessoa?",
+   "pratica": "Hoje, lembre de uma falha sua que ainda pesa. Leia o v. 72 devagar e diga a Deus, em voz baixa, o que aconteceu. Depois peça ajuda para dar um pequeno passo de volta.",
+   "oracao": "Senhor Jesus, tu disseste a verdade quando custava tudo. Eu muitas vezes me calo ou me afasto. Lembra-me das tuas palavras, como lembraste Pedro. Que o meu choro me leve de volta a ti, e não à vergonha. Amém.",
+   "frase": "Pedro se lembrou das palavras que Jesus lhe dissera. Ao pensar nisso, ele chorou. (Mc 14:72)",
+   "chave": [
+    "MRK",
+    14,
+    72
+   ]
+  },
+  {
+   "titulo": "Um centurião diante da cruz",
+   "passagem": [
+    "MRK",
+    15,
+    33,
+    41
+   ],
+   "chave": [
+    "MRK",
+    15,
+    39
+   ],
+   "apoio": [
+    [
+     "PSA",
+     22,
+     1,
+     8
+    ]
+   ],
+   "abertura": "Marcos corre por todo o livro, mas aqui desacelera. O céu escurece, Jesus grita e o templo se rasga. No meio disso, quem fala é um oficial romano. Leia devagar e repare em quem finalmente enxerga.",
+   "contexto": "Jesus já está na cruz desde a manhã. Marcos marca o tempo em horas: costuma-se entender que a sexta hora corresponde ao meio-dia, e a nona, mais ou menos às três da tarde. Trevas cobrem a terra até a nona hora (v. 33). O grito de Jesus vem em uma língua que Marcos traduz para os leitores: \"Deus meu, Deus meu, por que me desamparaste?\" (v. 34). Essas são as palavras iniciais do Salmo 22. Em seguida aparece o centurião, um oficial romano que acompanhava a execução e que provavelmente já tinha visto muitas mortes.",
+   "ensinamento": [
+    "O grito de Jesus é a única frase dele na cruz que Marcos registra, e é uma pergunta dolorosa. O texto não suaviza nada. Alguns presentes entendem mal e dizem: \"Vejam, ele está chamando Elias\" (v. 35). Cristãos de diferentes tradições refletem de modos diversos sobre o que esse desamparo significa, mas todos reconhecem que Jesus entra de verdade na dor humana. Ele não observa o sofrimento de longe. Muitos leitores veem nessa oração, que começa como o Salmo 22, a linguagem de quem sofre e ainda assim se dirige a Deus.",
+    "Depois do segundo grito, Jesus \"entregou o espírito\" e o véu do templo \"rasgou-se em dois, de alto a baixo\" (v. 37-38). Muitos leitores veem aí um sinal de que o acesso a Deus não está mais restrito ao espaço sagrado. Marcos não explica o gesto, apenas o mostra. Alguns entendem que o rasgo de alto a baixo sugere a iniciativa de Deus, e não de mãos humanas.",
+    "Então fala o centurião: \"Verdadeiramente este homem era o Filho de Deus!\" (v. 39). Marcos abriu o livro com o título 'Filho de Deus' (Mc 1:1), e agora ele volta, dito por um estrangeiro, diante de um crucificado. O que o leva a falar é ver como Jesus havia \"clamado e expirado\", não um milagre de poder. Ao longe, mulheres observam: Maria Madalena, Maria e Salomé, que o seguiam e o serviam quando ele estava na Galileia (v. 40-41). Marcos dá a elas o papel de testemunhas que ficaram até o fim."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      22,
+      1,
+      1
+     ],
+     "texto": "\"Meu Deus, meu Deus, por que me desamparou?\" Jesus ora o primeiro verso do salmo. Quem conhecia o texto ouvia na cruz uma oração de Israel, não um grito sem rumo."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      8,
+      8
+     ],
+     "texto": "\"Ele confia no SENHOR. Que ele o livre.\" A zombaria do salmo ecoa na cena: o homem que sofre é desafiado a ser salvo por Deus, e Marcos mostra o mesmo tipo de escárnio ao redor da cruz."
+    },
+    {
+     "ref": [
+      "MRK",
+      1,
+      1,
+      1
+     ],
+     "texto": "O livro começa falando do evangelho de Jesus Cristo, o Filho de Deus. O centurião, no fim, reconhece esse título, fechando um arco que o leitor percorreu desde a primeira linha."
+    },
+    {
+     "ref": [
+      "MRK",
+      15,
+      29,
+      32
+     ],
+     "texto": "Passantes e líderes zombam de Jesus e pedem que ele desça da cruz para que creiam. O contraste com o centurião é de reação: os zombadores exigem um sinal de poder, e o centurião reconhece Jesus depois de ver como ele morreu."
+    },
+    {
+     "ref": [
+      "MAL",
+      4,
+      5,
+      5
+     ],
+     "texto": "Malaquias anuncia que Deus enviaria o profeta Elias antes do grande dia do SENHOR. Isso ajuda a entender por que alguns ouviram o grito de Jesus como um chamado a Elias."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Marcos traz o grito como \"Eloí, Eloí, lamá sabactâni\" e o traduz em seguida. Estudiosos discutem a forma exata das palavras: a versão de Mateus usa \"Eli\", o que ajuda a explicar a confusão com Elias, e há debate sobre a língua e a grafia originais do grito."
+   },
+   "pergunta": "Em que situação você já orou com palavras de dor, sem esconder nada de Deus? O que mudou depois?",
+   "pergunta_grupo": "Por que Marcos coloca o reconhecimento de Jesus na boca de um estrangeiro, e as mulheres como testemunhas? O que isso diz sobre quem Deus escolhe para ver?",
+   "pratica": "Leia o Salmo 22:1-8 em voz alta hoje. Depois, escreva em uma frase uma dor sua e apresente-a a Deus com honestidade, sem enfeites.",
+   "oracao": "Deus, tu ouviste o grito de Jesus na cruz e não te afastaste das nossas dores. Ensina-me a orar com sinceridade quando tudo escurece. Dá-me olhos para ver quem Jesus é, e fidelidade para ficar perto, como aquelas mulheres. Amém.",
+   "frase": "Verdadeiramente este homem era o Filho de Deus! (Mc 15:39)"
+  },
+  {
+   "titulo": "Ele vai à frente de vocês",
+   "passagem": [
+    "MRK",
+    16,
+    1,
+    8
+   ],
+   "chave": [
+    "MRK",
+    16,
+    7
+   ],
+   "apoio": [],
+   "abertura": "O evangelho mais curto termina de um jeito que desconcerta. Ninguém vê Jesus, ninguém celebra, e as mulheres fogem assustadas. Leia devagar e repare no que o jovem de branco manda dizer: Jesus já está a caminho.",
+   "contexto": "Marcos conta que três mulheres, Maria Madalena, Maria, mãe de Tiago, e Salomé, vão ao sepulcro no primeiro dia da semana, passado o sábado. Levam especiarias para ungir o corpo, o que sugere, para muitos leitores, que não esperavam uma ressurreição. A preocupação delas é prática: \"Quem rolará para nós a pedra da entrada do sepulcro?\" (v. 3). Os manuscritos mais antigos de Marcos terminam no v. 8. Os vv. 9-20 aparecem em manuscritos posteriores, e muitos estudiosos entendem que foram acrescentados depois. Cristãos de diferentes tradições têm esse final longo em suas Bíblias, e isso não divide ninguém quanto à fé na ressurreição, anunciada nos quatro evangelhos e em todo o Novo Testamento.",
+   "ensinamento": [
+    "A cena começa com o que as mulheres não conseguem resolver: a pedra. Mas ao olhar para cima, elas veem que \"a pedra havia sido rolada\" (v. 4). O problema que as preocupava já tinha sido resolvido antes de chegarem. Muitas vezes o caminho se abre à medida que andamos, e não antes de sairmos de casa.",
+    "O jovem de branco diz: \"Ele ressuscitou! Ele não está aqui\" (v. 6). Depois dá uma ordem: \"Mas vão, digam aos seus discípulos e a Pedro\" (v. 7). A menção a Pedro chama atenção. Ele havia negado Jesus, e o texto o cita à parte. Muitos leitores veem aí um sinal de que a falha não encerra a história de ninguém, mas isso é uma leitura, não algo que o texto declare. E a promessa é simples: \"Ele vai à frente de vocês para a Galileia.\" Jesus não espera no túmulo, ele caminha adiante.",
+    "Então vem o fim abrupto: elas fugiram, \"pois estavam tomadas de tremor e espanto\", e \"não disseram nada a ninguém\" (v. 8). Marcos termina com medo, não com festa. Muitos estudiosos entendem que o final aberto convida o leitor a decidir o que fará com a notícia. A Galileia é onde Jesus chamou os primeiros discípulos. Voltar para lá é recomeçar o caminho, agora sabendo quem ele é. O texto não esconde o medo das mulheres, e mostra que a boa notícia seguiu adiante mesmo assim."
+   ],
+   "palavra_chave": {
+    "termo": "Ressuscitou (grego ēgérthē)",
+    "texto": "O verbo no v. 6 é traduzido por \"ressuscitou\" e pode ser entendido, literalmente, como ‘foi levantado’. Por estar na voz passiva, muitos leitores entendem que fala de algo que Deus fez por Jesus, embora haja debate sobre o peso dessa forma. Esse verbo é comum no Novo Testamento para falar da ressurreição."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      14,
+      28,
+      28
+     ],
+     "texto": "Jesus havia dito: \"depois que eu for ressuscitado, irei à frente de vocês para a Galileia\". O jovem de branco apenas lembra a promessa. O que parecia fim já estava anunciado."
+    },
+    {
+     "ref": [
+      "MRK",
+      14,
+      72,
+      72
+     ],
+     "texto": "Pedro se lembrou das palavras de Jesus e chorou depois de negá-lo. Muitos leitores ligam esse choro à menção a Pedro em Mc 16:7, como sinal de que o recado também alcança quem falhou. É uma leitura, não algo que o texto afirme."
+    },
+    {
+     "ref": [
+      "MRK",
+      1,
+      16,
+      17
+     ],
+     "texto": "Foi junto ao mar da Galileia que Jesus chamou Simão e André: \"Sigam-me, e eu farei de vocês pescadores de homens.\" Voltar à Galileia é voltar ao lugar desse primeiro chamado."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      9,
+      10
+     ],
+     "texto": "Mateus conta que Jesus mesmo encontra as mulheres e diz: \"Vão e digam aos meus irmãos para que vão à Galileia, e lá eles me verão.\" Os evangelhos se completam em vez de se contradizerem."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      16,
+      16
+     ],
+     "texto": "Em João, Jesus diz: \"Maria.\" Ela se vira e o reconhece. Onde Marcos termina em silêncio, outro evangelho mostra o encontro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Os manuscritos mais antigos de Marcos terminam em 16:8, e os vv. 9-20 aparecem em manuscritos posteriores. Muitas Bíblias indicam isso em nota. Isso não altera a fé na ressurreição, que também é contada com clareza em Mateus, Lucas e João."
+   },
+   "pergunta": "Qual é a sua Galileia, o lugar onde sua caminhada com Deus começou e para onde Jesus o chama a voltar?",
+   "pergunta_grupo": "O medo das mulheres não impediu a notícia de chegar até nós. Como o medo e a fé podem caminhar juntos na vida de uma comunidade?",
+   "pratica": "Pense em uma \"pedra\" que o preocupa hoje. Escreva-a num papel, leve-a em oração e dê um passo concreto na direção dela, confiando que Jesus vai à frente.",
+   "oracao": "Senhor Jesus, tu foste à frente e não ficaste no túmulo. Quando o medo me paralisar, lembra-me de que já estás no caminho. Chama-me de volta ao começo, mesmo que eu tenha falhado. Dá-me coragem para seguir. Amém.",
+   "frase": "Ele vai à frente de vocês para a Galileia. (Mc 16:7)"
+  }
+ ],
+ "cover": "colinas",
+ "deuterocanonico": false
+}

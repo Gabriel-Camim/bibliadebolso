@@ -1,0 +1,357 @@
+{
+ "slug": "quando-faltam-palavras",
+ "title": "Até quando, Senhor? Salmos para dias difíceis",
+ "family": "necessidades",
+ "description": "Quatro salmos emprestam palavras para a alegria, a inquietação, a espera e a gratidão.",
+ "need": "Você quer palavras prontas para a alegria, a espera e a gratidão.",
+ "introducao": "Os salmos são o livro de oração da Bíblia, usados há milênios por judeus e cristãos. Eles emprestam palavras para momentos em que não sabemos o que dizer: o espanto diante do céu, a pergunta repetida até quando, a espera nas profundezas e a gratidão que quer lembrar cada benefício. Esta trilha percorre quatro salmos, um por dia, e mostra que é possível orar com palavras emprestadas, que depois vão ganhando a forma da nossa própria vida.",
+ "levar": [
+  "Usar os salmos como palavras emprestadas para orar.",
+  "Encontrar salmos para a alegria, a inquietação, a espera e a gratidão.",
+  "Perceber que a oração pode começar no lamento e chegar à confiança."
+ ],
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#613e35",
+  "#84594c",
+  "#ffe1b4"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você orou com quatro salmos: o céu estrelado, a pergunta até quando, a espera nas profundezas e a gratidão que lembra. Guarde-os por perto. Quando faltarem palavras, eles continuam disponíveis.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Olhar para o céu",
+   "passagem": [
+    "PSA",
+    8,
+    3,
+    9
+   ],
+   "apoio": [
+    [
+     "GEN",
+     1,
+     26,
+     28
+    ]
+   ],
+   "abertura": "Numa noite limpa, longe das luzes da cidade, o céu parece não ter fim. A gente se sente pequeno, e isso pode doer ou pode acalmar. O salmo 8 começa justamente aí, olhando para cima, e chega a um lugar que talvez você não espere.",
+   "contexto": "O Salmo 8 é um cântico de louvor atribuído a Davi. Segundo uma tradição antiga, ele foi composto por alguém que conhecia o céu aberto, como um pastor que passa noites ao relento. O texto não diz isso, mas combina com a cena. O salmo começa e termina com a mesma exclamação sobre o nome de Deus (v. 9). No meio, o olhar sobe até a lua e as estrelas e depois desce até o ser humano. Para quem lê em dias difíceis, esse movimento importa: o salmo não nega a pequenez, mas a coloca diante de um Deus que cuida. O trecho de Gênesis 1 ajuda a ouvir o eco da criação por trás das palavras do salmista.",
+   "ensinamento": [
+    "O salmista diz: \"Quando contemplo os seus céus, obra dos seus dedos, a lua e as estrelas, que o Senhor estabeleceu\" (v. 3). Repare nas palavras. O céu é obra dos dedos de Deus, como um trabalho feito com delicadeza, não com esforço. E ele contempla, ou seja, para e olha. Nem toda oração precisa de muitas palavras. Às vezes ela começa com os olhos levantados.",
+    "Depois vem a pergunta que muda a escala: \"o que é o homem, para que o Senhor pense nele?\" (v. 4). Diante de tanto espaço, o ser humano parece quase nada. Mas o salmo não termina no espanto. Ele afirma que Deus pensa no homem e cuida dele. O texto diz que o Senhor o fez \"um pouco menor que os anjos\" e o coroou \"de glória e honra\" (v. 5). Cristãos de diferentes tradições leem esse verso de modos variados, mas todos ouvem aqui um valor dado por Deus, e não conquistado por nós.",
+    "Esse valor vem com uma tarefa: governar sobre as obras das mãos de Deus (v. 6-8). Em Gênesis, o domínio sobre os animais aparece junto da imagem de Deus (Gn 1:26-28). Muitos leitores entendem isso como cuidado responsável, e não como poder para explorar. Quem foi lembrado por Deus aprende a lembrar do que lhe foi confiado. E o salmo termina onde começou, em louvor: \"SENHOR, nosso Senhor, como é majestoso o seu nome em toda a terra!\" (v. 9). Em dias pesados, olhar para o céu não resolve tudo, mas devolve a medida certa das coisas."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      26,
+      28
+     ],
+     "texto": "\"Deus criou o homem à sua própria imagem\" (v. 27). É a base do que o salmo canta: o ser humano é lembrado e coroado porque carrega a imagem de Deus, e o domínio sobre aves, peixes e animais vem daí."
+    },
+    {
+     "ref": [
+      "PSA",
+      8,
+      1,
+      2
+     ],
+     "texto": "O início do mesmo salmo prepara o fecho do v. 9. Ler os dois lados juntos ajuda a ver que o louvor emoldura toda a meditação sobre o céu e o ser humano."
+    },
+    {
+     "ref": [
+      "PSA",
+      144,
+      3,
+      4
+     ],
+     "texto": "O salmista repete a pergunta sobre o que é o homem e acrescenta que seus dias são como uma sombra que passa. Mostra que a mesma pergunta pode vir com mais fragilidade, e ainda assim ser dirigida a Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      19,
+      1,
+      1
+     ],
+     "texto": "Os céus contam a glória de Deus. É outro salmo que leva o olhar para o alto e faz do céu uma voz que fala de seu Criador."
+    },
+    {
+     "ref": [
+      "HEB",
+      2,
+      5,
+      9
+     ],
+     "texto": "A carta aos Hebreus cita o Salmo 8 e o aplica a Jesus. Cristãos de diferentes tradições veem aqui o ser humano plenamente coroado em Cristo, que se fez ‘um pouco menor’ por nós."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O salmo começa e termina com a mesma frase de louvor. Estudiosos chamam esse recurso de inclusão: repetir a abertura no fim para ‘fechar’ o poema como uma moldura em volta do tema central."
+   },
+   "pergunta": "Quando você se sente pequeno diante de um problema, o que muda se lembrar que Deus pensa em você e cuida de você?",
+   "pergunta_grupo": "O que significa receber cuidado de Deus e, ao mesmo tempo, ser chamado a cuidar do que ele criou?",
+   "pratica": "Hoje à noite, saia por alguns minutos e olhe para o céu. Sem pedir nada, diga em voz baixa: ‘Obrigado’. Depois leia o v. 9.",
+   "oracao": "Senhor, quando olho o céu, vejo como sou pequeno. Obrigado por pensar em mim e cuidar de mim. Ensina-me a cuidar do que me confiaste. Que o meu coração termine o dia em louvor. Amém.",
+   "frase": "Senhor, nosso Senhor, como é majestoso o seu nome em toda a terra! (Sl 8:9)",
+   "chave": [
+    "PSA",
+    8,
+    4
+   ]
+  },
+  {
+   "titulo": "Repetir uma pergunta",
+   "passagem": [
+    "PSA",
+    13,
+    1,
+    6
+   ],
+   "chave": [
+    "PSA",
+    13,
+    5
+   ],
+   "apoio": [
+    [
+     "HAB",
+     1,
+     2,
+     3
+    ]
+   ],
+   "abertura": "Há dias em que a pergunta não passa: até quando? Ela volta de manhã, volta à noite, volta sem aviso. O Salmo 13 não pede que você pare de perguntar. Ele ensina a perguntar diante de Deus, com todas as letras.",
+   "contexto": "O Salmo 13 é um lamento curto, com apenas seis versículos. O título o atribui a Davi e o dedica ao mestre de música, ou seja, ele foi feito para ser cantado, não só rezado em silêncio. Isso sugere que a dor também podia ser dita em voz alta, talvez em comunidade. O texto não conta qual foi a crise. Fala de tristeza, de um inimigo que triunfa e do medo de morrer. Essa falta de detalhes ajuda muitos leitores a colocar a própria história no lugar. O salmo tem três movimentos: a queixa (v. 1-2), o pedido (v. 3-4) e a confiança (v. 5-6).",
+   "ensinamento": [
+    "O salmo abre com várias perguntas seguidas, cinco ao todo, quase todas começando com \"Até quando\" (v. 1-2). A repetição imita o cansaço de quem já perguntou muitas vezes. Repare nas que vêm depois da primeira: \"Você se esquecerá de mim para sempre?\" e \"Até quando esconderá o seu rosto de mim?\" (v. 1). O salmista não fala de Deus para os outros. Fala com Deus, e é a ele que dirige o peso. Dizer que Deus parece ausente, ali mesmo na oração, já é uma forma de continuar a conversa.",
+    "A virada acontece no v. 3: \"Olhe para mim e responda-me, SENHOR, meu Deus.\" As perguntas dão lugar a pedidos: olhe, responda, ilumine. E surge algo novo: \"meu Deus\" aparece pela primeira vez no v. 3. A dor continua, e o inimigo continua lá (v. 4), mas o salmista deixa de apenas medir o tempo e passa a pedir. Cristãos de diferentes tradições leem esse movimento como convite a levar a dor inteira a Deus, sem maquiagem.",
+    "Depois vem o final: \"Mas eu confio no seu amor leal. Meu coração se alegra na sua salvação\" (v. 5). Aqui aparecem palavras que não estavam antes: confio, amor leal, alegra, cantarei, bom (v. 5-6). O texto não diz que a situação mudou. Diz que o coração se firmou em quem Deus é. O verbo \"tem sido bom\" (v. 6) parece olhar para trás: a confiança se apoia no que já foi vivido. Isso não apaga a tristeza, nem exige que você sinta alegria à força. Mostra que lamento e confiança podem caber na mesma oração."
+   ],
+   "palavra_chave": {
+    "termo": "Amor leal (hebraico hesed)",
+    "texto": "A palavra traduzida por \"amor leal\" (v. 5) é hesed, no hebraico. Em geral ela fala de um amor fiel, ligado à aliança, que permanece mesmo quando a situação é difícil. Aparece várias vezes nos Salmos para falar do jeito de Deus se ligar ao seu povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "HAB",
+      1,
+      2,
+      3
+     ],
+     "texto": "Habacuque também pergunta \"até quando\" e \"por que\" diante da violência e da injustiça. Mostra que fazer essas perguntas a Deus tem lugar na Bíblia, e não é falta de fé."
+    },
+    {
+     "ref": [
+      "PSA",
+      6,
+      3,
+      3
+     ],
+     "texto": "O Salmo 6 também pergunta ‘até quando?’ ao SENHOR, no meio de uma grande angústia da alma. É outro lamento em que a pergunta de duração aparece, o que mostra que esse clamor era comum na oração de Israel."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      1,
+      1
+     ],
+     "texto": "\"Meu Deus, meu Deus, por que me desamparou?\" O salmo mostra a sensação de abandono dita a Deus. Os evangelhos relatam que Jesus usou palavras semelhantes na cruz (Mt 27:46)."
+    },
+    {
+     "ref": [
+      "PSA",
+      42,
+      5,
+      5
+     ],
+     "texto": "O salmista fala consigo mesmo: por que estar desesperado e perturbado? E se volta para a esperança em Deus. É um movimento parecido com o do Salmo 13: da tristeza para a confiança, sem negar a tristeza."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos estimam que boa parte dos Salmos seja de lamentos, embora o número exato mude conforme a classificação usada. Vários observam que muitos seguem um caminho parecido com o do Salmo 13: queixa, pedido e confiança. Isso sugere que lamentar fazia parte normal do culto e da oração de Israel."
+   },
+   "pergunta": "Quais são as suas perguntas de \"até quando\" hoje? Se escrevê-las diante de Deus, como elas soariam?",
+   "pergunta_grupo": "Como a comunidade pode dar espaço para o lamento de quem está sofrendo, sem correr para uma resposta pronta?",
+   "pratica": "Pegue papel e escreva quatro perguntas de \"até quando\" sobre o que você vive. Depois escreva um pedido, como no v. 3. Se puder, termine com uma linha de confiança.",
+   "oracao": "Senhor, meu Deus, eu pergunto de novo: até quando? Recebe o meu cansaço sem que eu precise disfarçar. Olha para mim, responde-me e ilumina os meus olhos. Ensina-me a confiar no teu amor leal, mesmo antes de ver o fim. Amém.",
+   "frase": "Mas eu confio no seu amor leal. Meu coração se alegra na sua salvação. (Sl 13:5)"
+  },
+  {
+   "titulo": "Aprender a esperar",
+   "passagem": [
+    "PSA",
+    130,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     31,
+     31
+    ]
+   ],
+   "abertura": "Há dias em que a oração começa no fundo do poço. Sem enfeite, sem palavras bonitas, só um grito. O Salmo 130 nasce assim e, aos poucos, aprende a esperar. Leia devagar e repare em quando o \"eu\" vira \"nós\".",
+   "contexto": "O Salmo 130 é um dos Cânticos das Subidas (v. 1), um grupo de salmos que, segundo muitos estudiosos, era cantado por peregrinos a caminho de Jerusalém. Isso importa: uma oração tão pessoal também era cantada em coro, na estrada. As \"profundezas\" são uma imagem de aflição extrema, como águas fundas. O salmista não explica exatamente o que o levou até lá. O texto menciona pecado (v. 3), mas não diz que toda dor vem de culpa. Essa abertura permite que muita gente se reconheça na oração.",
+   "ensinamento": [
+    "O salmo começa com um pedido de atenção: \"Das profundezas clamei a ti, SENHOR\" (v. 1). Não há introdução nem preparação. Quem ora está no fundo e fala dali mesmo. Depois vem uma pergunta séria: \"Se tu, SENHOR, mantivesses um registro dos pecados, Senhor, quem poderia subsistir?\" (v. 3). Ninguém ficaria de pé. Mas a resposta vem logo: \"Mas contigo há perdão\" (v. 4). A esperança do salmo não se apoia na força de quem ora, e sim no caráter de Deus.",
+    "Então a oração muda de ritmo: \"Eu aguardo o SENHOR. Minha alma aguarda. Eu espero na sua palavra\" (v. 5). São três expressões seguidas, como quem repete para si mesmo. Depois vem a imagem: a alma anseia pelo Senhor \"mais do que os sentinelas anseiam pela manhã\" (v. 6). O vigia da noite sabe que o amanhecer vai chegar. Só não sabe a hora. Esperar, aqui, não é ficar parado sem sentir nada. É vigiar com os olhos abertos, confiando que a noite tem fim.",
+    "Por fim, a virada: \"Israel, espere no SENHOR\" (v. 7). O que era \"eu\" torna-se convite a todo o povo. Quem foi sustentado na própria espera passa a chamar os outros. O motivo é o \"amor leal\" e a \"abundante redenção\" (v. 7), e o salmo termina dizendo que Deus redimirá Israel (v. 8). Isaías diz algo parecido: quem espera no SENHOR renova as forças (Is 40:31). Esperar não é tempo perdido. É o lugar onde as forças são devolvidas."
+   ],
+   "palavra_chave": {
+    "termo": "Esperar (hebraico qavah)",
+    "texto": "O verbo hebraico por trás de \"aguardo\" e \"espero\" (v. 5) costuma indicar uma espera firme. Alguns estudiosos relacionam a palavra à imagem de uma corda esticada, que sustenta peso, mas essa origem não é consenso. Em todo caso, não é só passar o tempo. É depositar peso em alguém. O mesmo verbo aparece em Isaías 40:31, em \"esperam no SENHOR\"."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      31,
+      31
+     ],
+     "texto": "\"mas aqueles que esperam no SENHOR renovarão as suas forças.\" Isaías mostra o que a espera produz: forças novas, asas como de águias, e a capacidade de correr e caminhar sem se cansar."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      12,
+      12
+     ],
+     "texto": "O salmo fala do perdão de Deus em imagem de distância: ele afastou de nós as nossas transgressões, tão longe quanto o oriente está do ocidente. Isso ecoa o \"contigo há perdão\" do Salmo 130."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      14,
+      14
+     ],
+     "texto": "\"Espere no SENHOR. Seja forte, e anime-se o seu coração.\" O salmista aconselha a esperar com ânimo, o mesmo convite do Salmo 130 a quem está cansado de aguardar."
+    },
+    {
+     "ref": [
+      "PSA",
+      143,
+      2,
+      2
+     ],
+     "texto": "O salmista pede: \"Não entres em juízo com o teu servo\", pois à vista de Deus \"nenhum ser vivo é justo\". Esse versículo reforça a pergunta do Salmo 130:3: ninguém se sustenta pelos próprios méritos diante de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O Salmo 130 é um dos sete chamados ‘salmos penitenciais’, agrupamento que vem da tradição cristã antiga e medieval, não do texto bíblico. Também ficou conhecido pelas primeiras palavras em latim, ‘De profundis’, e é usado em orações por quem sofre e em momentos de luto em várias igrejas."
+   },
+   "pergunta": "Em que área da sua vida você está vigiando a noite e esperando a manhã?",
+   "pergunta_grupo": "Como a nossa comunidade pode ajudar quem está nas profundezas a continuar esperando?",
+   "pratica": "Hoje, ao acordar ou ao anoitecer, leia o v. 5-6 em voz baixa. Depois diga a Deus, com suas palavras, o que você está esperando.",
+   "oracao": "Senhor, do fundo onde estou, eu clamo a ti. Ouve a minha voz. Obrigado porque contigo há perdão e amor leal. Ensina-me a esperar como quem vigia a manhã, sem pressa de desistir. Amém.",
+   "frase": "Minha alma aguarda. Eu espero na sua palavra. (Sl 130:5)",
+   "chave": [
+    "PSA",
+    130,
+    5
+   ]
+  },
+  {
+   "titulo": "Dar nome ao que é bom",
+   "passagem": [
+    "PSA",
+    103,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "LAM",
+     3,
+     22,
+     23
+    ]
+   ],
+   "abertura": "Em dias difíceis, a mente costuma guardar com facilidade o que dói e deixar escapar o que é bom. Neste salmo, alguém decide fazer o contrário. Ele fala consigo mesmo e dá uma ordem simples: lembre.",
+   "contexto": "O Salmo 103 traz no início a indicação ‘De Davi’ (v. 1). Os primeiros versículos não falam a Deus, mas à própria alma. É uma conversa interior, quase um lembrete que a pessoa escreve para si. Depois, o salmo se abre para a bondade de Deus com todo o povo. Mas o começo é pessoal: o salmista olha para a sua própria vida e reconhece o que recebeu. A gratidão aqui não nega a dor. Ela aprende a ver, ao lado da dor, aquilo que Deus fez de bom.",
+   "ensinamento": [
+    "Repare nos verbos do começo. O salmista diz duas vezes: \"Louve ao SENHOR, minha alma\" (v. 1-2). Ele não espera sentir vontade. Dá uma ordem a si mesmo, com \"tudo o que há em mim\". E acrescenta: \"não se esqueça de nenhum de seus benefícios\" (v. 2). O perigo apontado não é a ingratidão dramática, mas o esquecimento comum. Lembrar, nesse texto, é um exercício que se faz de propósito.",
+    "Depois vem a lista, e ela é concreta. Deus \"perdoa todos os seus pecados\", \"cura todas as suas doenças\", \"redime a sua vida da destruição\", \"coroa você com amor leal e ternas misericórdias\" e \"satisfaz o seu desejo com coisas boas\" (v. 3-5). São cinco benefícios, e cada um tem nome: perdão, cura, resgate, cuidado e desejo satisfeito. Cristãos de diferentes tradições entendem a cura e a renovação de maneiras variadas, do corpo, da alma ou de ambos. Em qualquer leitura, o salmo ensina a não deixar a bondade de Deus virar uma palavra vaga.",
+    "O texto de Lamentações combina bem com esse convite. Mesmo em meio ao luto, o autor afirma que as misericórdias de Deus \"se renovam a cada manhã\" (Lm 3:23). Dar nome ao que é bom não apaga a tristeza de hoje. Mas ajuda a lembrar que o dia de hoje não é a história inteira. Quem lista benefícios aprende, aos poucos, a reconhecer a fidelidade que já esteve ali."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão dos que o temem.\" O mesmo salmo compara a compaixão de Deus à de um pai e a dirige a quem o teme, isto é, a quem vive diante dele com reverência."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      5,
+      6
+     ],
+     "texto": "Outro salmo que lembra a bondade recebida: o cálice transborda, e a bondade e a misericórdia seguem a pessoa todos os dias da vida."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      8,
+      8
+     ],
+     "texto": "O salmista convida: \"Provem e vejam que o SENHOR é bom.\" Reconhecer o bem de Deus nasce da experiência, e não só da teoria."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      11,
+      14
+     ],
+     "texto": "Moisés avisa o povo para não se esquecer do SENHOR quando tudo estiver bem. O esquecimento é um risco antigo, e o Salmo 103 responde a ele com memória."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O v. 5 diz que a juventude se renova ‘como a águia’. A mesma ave aparece em Isaías 40:31, com quem espera no SENHOR subindo com asas como águias."
+   },
+   "pergunta": "Que benefício, pequeno ou grande, você tem deixado passar sem agradecer?",
+   "pergunta_grupo": "Como lembrar em grupo do que Deus tem feito, sem negar as dores que cada um carrega?",
+   "pratica": "Escreva cinco benefícios concretos da sua vida, um por linha. Ao lado de cada um, escreva ‘obrigado’ e leia a lista em voz alta, devagar.",
+   "oracao": "Senhor, minha alma anda cansada e esquecida. Ensina-me a lembrar. Abre meus olhos para o perdão, o cuidado e as coisas boas que já vieram de ti. Que eu diga obrigado com nomes e com o coração. Amém.",
+   "frase": "Louve ao SENHOR, minha alma, e não se esqueça de nenhum de seus benefícios. (Sl 103:2)",
+   "chave": [
+    "PSA",
+    103,
+    2
+   ]
+  }
+ ],
+ "cover": "lira",
+ "deuterocanonico": false
+}

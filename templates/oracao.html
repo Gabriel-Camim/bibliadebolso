@@ -64,7 +64,7 @@
   <div class="pz-line" aria-hidden="true"><p></p></div>
 
   <div class="pz-ui">
-    <a class="pz-btn pz-exit" href="/" aria-label="Sair do ambiente de oração">{{ icon('close',18) }}<span>Sair</span></a>
+    <a class="pz-btn pz-exit" href="/" data-leave aria-label="Sair do ambiente de oração">{{ icon('close',18) }}<span>Sair</span></a>
     <div class="pz-tools">
       <button class="pz-btn" type="button" id="pz-music" aria-pressed="false">{{ icon('music',18) }}<span>Música de oração</span></button>
       <button class="pz-btn pz-icon" type="button" data-sound-open data-src="{{ url_for('static', filename='sound.js') }}" aria-haspopup="dialog" aria-label="Volume e sons" title="Volume e sons">{{ icon('settings',18) }}</button>
@@ -75,7 +75,7 @@
       <a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('user',18) }}<span>Grupos de oração</span></a></div>
     <p class="pz-hint" id="pz-hint">Toque nas velas para acendê-las</p>
   </div>
-  <div class="pz-amen" id="pz-amen" hidden><p>Vá em paz.</p><button class="pz-btn" type="button" id="pz-stay">Ficar mais um pouco</button><a class="pz-btn" href="/">Voltar ao site</a></div>
+  <div class="pz-amen" id="pz-amen" hidden><p>Vá em paz.</p><button class="pz-btn" type="button" id="pz-stay">Ficar mais um pouco</button><a class="pz-btn" href="/" data-leave>Voltar ao site</a></div>
 </main>
 <script defer src="{{ url_for('static',filename='oracao.js') }}"></script>
 </body>

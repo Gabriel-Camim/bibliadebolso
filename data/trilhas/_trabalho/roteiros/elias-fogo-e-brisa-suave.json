@@ -1,0 +1,171 @@
+{
+ "slug": "elias-fogo-e-brisa-suave",
+ "title": "Elias: do fogo no Carmelo à brisa na caverna",
+ "family": "historias",
+ "category": "paz",
+ "icon": "flame",
+ "colors": [
+  "#5c2a22",
+  "#844033",
+  "#f6dcc4"
+ ],
+ "cover": "arvore",
+ "minutes": 12,
+ "description": "Sete cenas do profeta Elias: o riacho, a viúva, o fogo no Carmelo, o esgotamento no deserto, a voz mansa e o manto que passa adiante.",
+ "need": "Você está cansado depois de uma grande luta, ou sente que ficou sozinho na fé.",
+ "introducao": "Elias aparece de repente, sem genealogia, anunciando uma seca ao rei Acabe. Vive escondido junto a um riacho, é sustentado por uma viúva estrangeira, enfrenta sozinho os profetas de Baal no monte Carmelo e, logo depois da maior vitória, foge com medo e pede para morrer. No monte Horebe, Deus não está no vento, nem no terremoto, nem no fogo, mas numa voz mansa e delicada. Esta trilha acompanha o profeta do fogo ao esgotamento e à passagem do manto, e pergunta como Deus cuida de quem chegou ao limite.",
+ "levar": [
+  "Reconhecer que cansaço e desânimo depois de uma grande luta são humanos, e que Deus os trata com cuidado.",
+  "Aprender a perceber Deus também no silêncio e na voz mansa, e não só no espetacular.",
+  "Lembrar que ninguém carrega a missão sozinho: Deus prepara outros para continuar."
+ ],
+ "encerramento": "Você viu Elias no fogo do Carmelo e debaixo do zimbro, com pão e sono. Deus não o repreendeu pelo cansaço; deu comida, perguntou e mostrou que ele não estava só. Que você também saiba descansar e passar o manto adiante.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Corvos junto ao riacho",
+   "passagem": [
+    "1KI",
+    17,
+    1,
+    7
+   ],
+   "apoio": [],
+   "chave": [
+    "1KI",
+    17,
+    4
+   ],
+   "foco": "Elias anuncia a seca a Acabe e Deus o manda se esconder junto ao riacho de Querite, onde corvos o alimentam. Depois o riacho seca também; a lição fala de provisão dia a dia e de temporadas que terminam. O que fazer quando o riacho que sustentava você começa a secar?"
+  },
+  {
+   "titulo": "O filho da viúva",
+   "passagem": [
+    "1KI",
+    17,
+    17,
+    24
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     10,
+     16
+    ],
+    [
+     "LUK",
+     4,
+     25,
+     26
+    ]
+   ],
+   "chave": [
+    "1KI",
+    17,
+    24
+   ],
+   "foco": "Em Sarepta, a viúva estrangeira que repartiu com Elias o último punhado de farinha perde o filho e acusa o profeta. Elias leva o menino ao quarto e clama a Deus com dor e ousadia; Jesus lembra essa mulher em Nazaré. Como orar quando a perda parece contradizer o cuidado que você já viu?"
+  },
+  {
+   "titulo": "Até quando vacilarão?",
+   "passagem": [
+    "1KI",
+    18,
+    20,
+    39
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     17,
+     18
+    ]
+   ],
+   "chave": [
+    "1KI",
+    18,
+    21
+   ],
+   "foco": "No Carmelo, Elias desafia o povo a decidir entre o SENHOR e Baal; o fogo cai sobre o altar encharcado. A lição foca na pergunta ao povo mais que no espetáculo: viver dividido entre dois senhores. Entre que lados você tem vacilado?"
+  },
+  {
+   "titulo": "Debaixo do zimbro",
+   "passagem": [
+    "1KI",
+    19,
+    1,
+    8
+   ],
+   "apoio": [],
+   "chave": [
+    "1KI",
+    19,
+    7
+   ],
+   "foco": "Ameaçado por Jezabel, Elias foge, senta debaixo de um zimbro e pede para morrer; Deus responde com sono, pão, água e um toque: o caminho é longo demais para você. A lição trata o esgotamento com cuidado, sem culpa; se o desânimo for grande, vale buscar ajuda. Do que o seu corpo e a sua alma precisam hoje?"
+  },
+  {
+   "titulo": "Uma voz mansa e delicada",
+   "passagem": [
+    "1KI",
+    19,
+    11,
+    21
+   ],
+   "apoio": [],
+   "chave": [
+    "1KI",
+    19,
+    12
+   ],
+   "foco": "No Horebe, Deus não está no vento, no terremoto nem no fogo, mas numa voz mansa e delicada. Depois manda Elias de volta com uma tarefa e lhe dá Eliseu como companheiro. A lição pergunta onde você espera Deus só no barulho e quem pode caminhar ao seu lado."
+  },
+  {
+   "titulo": "A vinha de Nabote",
+   "passagem": [
+    "1KI",
+    21,
+    1,
+    19
+   ],
+   "apoio": [],
+   "chave": [
+    "1KI",
+    21,
+    19
+   ],
+   "foco": "Acabe cobiça a vinha de Nabote, e Jezabel arma um julgamento falso para matá-lo. Elias é enviado para confrontar o rei com uma pergunta direta; a lição liga fé e justiça social: Deus vê o pequeno esmagado pelo poder. Que injustiça perto de você precisa de uma voz?"
+  },
+  {
+   "titulo": "O manto passa adiante",
+   "passagem": [
+    "2KI",
+    2,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "MAL",
+     4,
+     5,
+     6
+    ],
+    [
+     "MAT",
+     17,
+     10,
+     13
+    ]
+   ],
+   "chave": [
+    "2KI",
+    2,
+    9
+   ],
+   "foco": "Elias caminha com Eliseu até o Jordão e é levado num redemoinho; o manto fica para o discípulo. Malaquias promete o retorno de Elias, e Jesus liga essa promessa a João Batista. A lição pergunta: o que você está passando adiante, e para quem?"
+  }
+ ]
+}

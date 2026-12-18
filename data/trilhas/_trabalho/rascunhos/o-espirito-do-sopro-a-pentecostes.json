@@ -1,0 +1,623 @@
+{
+ "slug": "o-espirito-do-sopro-a-pentecostes",
+ "title": "Vento, fogo e sopro: o Espírito",
+ "family": "temas",
+ "description": "O sopro de Deus da criação a Pentecostes: o fôlego que faz viver, o Espírito repartido entre muitos e prometido a todos, soprado por Jesus sobre os discípulos.",
+ "need": "Você quer conhecer melhor o Espírito Santo sem medo e sem exageros.",
+ "introducao": "Em hebraico e em grego, a mesma palavra serve para vento, fôlego e espírito. A Bíblia começa com o sopro de Deus dando vida ao barro e chega a Pentecostes com um vento forte enchendo uma casa. Entre um e outro, o Espírito é repartido entre os anciãos de Israel, promete um coração novo, transforma o deserto em campo fértil e é anunciado para filhos e filhas, velhos e jovens, servos e servas. Esta trilha segue esse sopro com calma. Não é um estudo de dons espetaculares, e sim um caminho para perceber o Espírito como o fôlego de Deus que dá vida, reúne e envia.",
+ "levar": [
+  "Ligar as palavras sopro, vento e Espírito ao longo da Bíblia.",
+  "Ver que o Espírito é prometido a todos, não a poucos escolhidos.",
+  "Reconhecer o Espírito como quem dá vida, reúne pessoas diferentes e envia para fora."
+ ],
+ "category": "oracao",
+ "icon": "flame",
+ "colors": [
+  "#5a2a24",
+  "#80433a",
+  "#f6dfb0"
+ ],
+ "minutes": 11,
+ "level": "Profundo",
+ "encerramento": "Você seguiu o sopro de Deus do barro do jardim à casa cheia de vento em Jerusalém. Cada respiração sua lembra que a vida é dom. Peça hoje, com simplicidade, que o Espírito encha o que está vazio.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Pelo sopro da sua boca",
+   "passagem": [
+    "PSA",
+    33,
+    1,
+    9
+   ],
+   "chave": [
+    "PSA",
+    33,
+    6
+   ],
+   "apoio": [
+    [
+     "GEN",
+     2,
+     7,
+     7
+    ],
+    [
+     "JOB",
+     33,
+     4,
+     4
+    ]
+   ],
+   "abertura": "Você respirou milhares de vezes hoje sem pensar nisso. O salmo 33 convida a parar e olhar para esse gesto simples. O mesmo sopro que sustenta o céu está ligado à vida que entra e sai de você agora.",
+   "contexto": "O Salmo 33 é um hino de louvor. Começa chamando os justos a cantar com lira e harpa (v. 1-3), e depois explica por que cantar: a palavra do Senhor é reta e a terra está cheia da sua bondade (v. 4-5). Em seguida vem a criação. Os versículos 6 e 9 usam a ideia de que Deus fala e as coisas passam a existir. O versículo 7 lembra que até o mar, símbolo de poder e perigo para o mundo antigo, está sob o cuidado de Deus. O salmo não tenta explicar como a criação aconteceu. Ele quer despertar admiração e confiança em quem a fez.",
+   "ensinamento": [
+    "O versículo 6 junta duas imagens: \"Pela palavra do SENHOR os céus foram feitos; e todo o seu exército, pelo sopro da sua boca\". O ‘exército’ dos céus costuma ser lido como as estrelas e os astros. Tudo o que parece imenso e imóvel nasce de um sopro. Em hebraico, a mesma palavra, ruach, pode significar sopro, vento ou espírito. Por isso muitos leitores ouvem aqui uma porta aberta para o tema do Espírito, que a trilha vai seguir.",
+    "Do céu, o foco desce para o ser humano. Em Gênesis, o SENHOR Deus \"formou o homem do pó da terra, e soprou em suas narinas o fôlego de vida\" (Gn 2:7). A imagem é íntima: barro e sopro. Somos frágeis como o pó, mas vivos porque Deus mesmo nos deu o fôlego. Jó diz o mesmo com suas palavras: \"o sopro do Todo-Poderoso me dá vida\" (Jó 33:4). A vida não é uma posse nossa, é um dom recebido.",
+    "Perceber isso muda o modo de viver. Cada respiração deixa de ser só um mecanismo e passa a ser um sinal pequeno de que alguém nos sustenta. Isso não pede culpa nem medo. O salmo termina o trecho dizendo que Deus \"falou, e tudo foi feito\" (v. 9), e isso é um convite à confiança. Se o mundo inteiro se firma pela palavra dele, a nossa vida frágil também está em boas mãos. A reação natural é a do começo do salmo: gratidão e canto."
+   ],
+   "palavra_chave": {
+    "termo": "Sopro, vento, espírito (hebraico ruach)",
+    "texto": "A palavra hebraica ruach pode ser traduzida por ‘sopro’, ‘vento’ ou ‘espírito’, conforme o contexto. Por isso o mesmo termo aparece ligado à respiração, ao vento e à ação de Deus. Em Sl 33:6, a tradução usa ‘sopro’ para a boca de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      3,
+      3
+     ],
+     "texto": "\"Disse Deus: Haja luz\" é o primeiro exemplo da criação pela palavra. O salmo resume essa ideia ao dizer que Deus falou e tudo foi feito."
+    },
+    {
+     "ref": [
+      "GEN",
+      2,
+      7,
+      7
+     ],
+     "texto": "Deus forma o homem do pó e sopra nele o fôlego de vida. Mostra a vida humana como barro mais sopro, recebida diretamente dele."
+    },
+    {
+     "ref": [
+      "JOB",
+      33,
+      4,
+      4
+     ],
+     "texto": "Jó afirma que o Espírito de Deus o fez e que o sopro do Todo-Poderoso lhe dá vida. É uma confissão pessoal do que o salmo canta em grande escala."
+    },
+    {
+     "ref": [
+      "PSA",
+      104,
+      29,
+      30
+     ],
+     "texto": "O salmista diz que, quando Deus tira o fôlego, as criaturas morrem, e que ao enviar o seu Espírito elas são criadas. A vida depende do sopro de Deus a cada momento."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      22,
+      22
+     ],
+     "texto": "Jesus soprou sobre os discípulos e disse: \"Recebam o Espírito Santo\". O gesto ecoa o sopro de Gênesis e prepara o caminho da trilha até Pentecostes."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em hebraico, a palavra ruach pode significar vento, sopro ou espírito. Em grego, pneuma funciona de modo parecido. Por isso, ao ler a Bíblia, a mesma palavra pode pedir tradução diferente em cada texto."
+   },
+   "pergunta": "O que muda quando você percebe a própria respiração como um presente recebido?",
+   "pergunta_grupo": "Em que momentos da vida é mais fácil esquecer que tudo é dom, e o que ajuda a lembrar?",
+   "pratica": "Hoje, três vezes, pare por um minuto. Respire fundo e devagar e diga em voz baixa: ‘Obrigado, Senhor, pelo fôlego de vida’.",
+   "oracao": "Senhor, tu falaste e o mundo existiu. Tu sopraste e eu vivi. Ensina-me a receber cada respiração como presente. Quando eu me sentir frágil como o pó, lembra-me de que o teu sopro me sustenta. Amém.",
+   "frase": "Pela palavra do SENHOR os céus foram feitos; e todo o seu exército, pelo sopro da sua boca. (Sl 33:6)"
+  },
+  {
+   "titulo": "Quem dera todos fossem profetas",
+   "passagem": [
+    "NUM",
+    11,
+    16,
+    29
+   ],
+   "apoio": [],
+   "abertura": "Moisés está esgotado e diz isso a Deus. A resposta não é uma bronca, é ajuda: o Espírito será repartido. Mas a cena mais surpreendente vem depois, quando o Espírito aparece onde ninguém esperava.",
+   "contexto": "O povo reclama da comida e chora de saudade do Egito. Moisés sente o peso de liderar sozinho tanta gente. Deus pede setenta anciãos e promete tirar do Espírito que estava sobre Moisés para colocar sobre eles, ‘para que você não o carregue sozinho’ (v. 17). O texto também mostra dúvidas: Moisés questiona como haverá carne para seiscentos mil homens, e Deus responde com uma pergunta: ‘A mão do SENHOR encurtou?’ (v. 23). A lição fica no meio desse cenário tenso, entre cansaço, queixa e provisão.",
+   "ensinamento": [
+    "Primeiro, Deus não responde ao cansaço de Moisés pedindo que ele se esforce mais. Ele divide o fardo. O Espírito que estava sobre Moisés é colocado sobre os anciãos, e eles passam a carregar o povo com ele. Liderar, cuidar e servir não é tarefa de uma pessoa só. O texto mostra que o Espírito é dado também para que o peso seja compartilhado.",
+    "Depois vem a surpresa. Dois homens, Eldade e Medade, tinham sido alistados, mas ficaram no acampamento. Mesmo assim, ‘o Espírito repousou sobre eles’ (v. 26). Não estavam no lugar previsto, e o Espírito veio do mesmo jeito. Um jovem corre para avisar, e Josué, zeloso, pede: ‘Meu senhor Moisés, proíba-os!’ (v. 28). É fácil entender o impulso. Ele quer proteger a ordem e a autoridade de Moisés. Mas Moisés enxerga o que está em jogo e pergunta se há ciúmes por causa dele.",
+    "A resposta de Moisés é o coração do texto: ‘Quem dera que todo o povo do SENHOR fosse profeta, e que o SENHOR colocasse o seu Espírito sobre eles!’ (v. 29). Moisés não guarda o Espírito como um privilégio. Ele deseja que seja de todos. Cristãos de diferentes tradições leem esse desejo como algo que aponta para frente, para a promessa de um Espírito derramado sobre muita gente. Cada tradição tem seus modos de organizar a vida da igreja, e essa cena nos convida a fazer isso sem fechar a porta para a liberdade de Deus."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      29
+     ],
+     "texto": "Joel anuncia que Deus derramará o seu Espírito sobre toda a carne, incluindo filhos, filhas, servos e servas. É a realização do desejo de Moisés, que o Espírito não fique com poucos."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      17,
+      18
+     ],
+     "texto": "Pedro cita Joel em Pentecostes e mostra o Espírito derramado sobre muitos, de homens e mulheres, jovens e idosos. O sonho de Moisés ganha forma diante de uma multidão."
+    },
+    {
+     "ref": [
+      "EXO",
+      18,
+      17,
+      18
+     ],
+     "texto": "Jetro diz a Moisés que o trabalho é pesado demais para ele sozinho. O cansaço de Moisés em Números 11 já tinha aparecido antes, e a solução, de novo, é dividir a carga."
+    },
+    {
+     "ref": [
+      "1CO",
+      12,
+      4,
+      7
+     ],
+     "texto": "Paulo escreve que há diversidade de dons, mas o mesmo Espírito, e que a manifestação do Espírito é dada a cada um para o bem comum. É a mesma lógica de Números 11: o Espírito serve a todos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto diz que os anciãos ‘profetizaram, mas não o fizeram mais’ (v. 25). Estudiosos discutem o que isso significa: para muitos, foi um sinal único de que Deus os havia capacitado, não uma função permanente. O texto não explica mais do que isso."
+   },
+   "pergunta": "Você trata o Espírito como privilégio de poucos? Onde você tem dificuldade de reconhecer a ação de Deus?",
+   "pergunta_grupo": "Como nossa comunidade pode zelar pela ordem sem, como Josué, tentar proibir o que Deus está fazendo em lugares inesperados?",
+   "pratica": "Pense em alguém da sua igreja ou família cujo serviço você costuma não notar. Hoje, agradeça a essa pessoa de forma concreta e peça a Deus que a sustente.",
+   "oracao": "Senhor, tu conheces o peso que carrego e o peso que deixo de dividir. Ensina-me a pedir ajuda e a aceitar quem serve ao meu lado. Livra-me do ciúme e abre meus olhos para ver o teu Espírito onde eu não esperava. Amém.",
+   "frase": "Quem dera que todo o povo do SENHOR fosse profeta! (Nm 11:29)",
+   "chave": [
+    "NUM",
+    11,
+    29
+   ]
+  },
+  {
+   "titulo": "Um coração novo e um espírito novo",
+   "passagem": [
+    "EZK",
+    36,
+    24,
+    32
+   ],
+   "apoio": [
+    [
+     "PSA",
+     104,
+     29,
+     30
+    ]
+   ],
+   "abertura": "Há coisas que não mudam só com força de vontade. Deus fala a um povo cansado e ferido e promete algo maior do que um novo começo: uma mudança por dentro. Leia devagar e repare em quem faz cada ação.",
+   "contexto": "Ezequiel falava a israelitas no exílio, longe de casa, depois da queda de Jerusalém. Eles se perguntavam se Deus ainda estava com eles. Nos versículos anteriores a esta passagem (Ez 36:20-23), o profeta fala do nome de Deus desonrado entre as nações. Aqui vem a promessa: Deus reunirá o povo, o purificará e o trará de volta à terra. Quase todos os verbos têm Deus como sujeito: tirarei, ajuntarei, aspergirei, darei, porei. A promessa não depende de o povo conseguir se consertar sozinho.",
+   "ensinamento": [
+    "O texto começa com reunião e limpeza: \"Aspergirei água pura sobre vocês, e vocês ficarão limpos\" (v. 25). A impureza e os ídolos parecem ser tratados como algo de que Deus purifica, e não como um preço a ser pago antes da volta. Muitos leitores veem aqui a imagem de um recomeço que vem como dom.",
+    "O centro está no v. 26: \"Também lhes darei um coração novo e porei um espírito novo dentro de vocês. Tirarei da sua carne o coração de pedra e lhes darei um coração de carne.\" Pedra é o que não responde, não se dobra e não sente. Carne é o que reage, aprende e ama. Então vem o v. 27: \"Porei o meu Espírito dentro de vocês e farei com que andem nos meus estatutos.\" O Espírito não só perdoa; capacita para viver com Deus. Cristãos de diferentes tradições leem esta promessa como algo que se cumpre em Cristo e no Espírito, cada uma com seus acentos.",
+    "A promessa alcança também a terra: Deus multiplicará o trigo e o fruto das árvores (v. 29-30). Por isso o Salmo 104 combina bem aqui: \"Tu envias o teu Espírito e eles são criados. Tu renovas a face da terra\" (Sl 104:30). O mesmo Espírito que renova a terra renova pessoas. O v. 31 diz que o povo se lembrará dos seus maus caminhos, e o v. 32 deixa claro que a iniciativa não vem do mérito do povo: \"Não é por causa de vocês que eu faço isso\". Uma leitura possível é que a vergonha, aqui, não seria um castigo sem fim, mas a verdade que vem à tona depois que Deus já agiu primeiro. O texto não detalha essa ordem, então é uma interpretação."
+   ],
+   "palavra_chave": {
+    "termo": "Espírito (hebraico ruach)",
+    "texto": "A palavra ruach pode significar vento, fôlego ou Espírito. Por isso o texto de Ezequiel e o Salmo 104 conversam tão bem: o fôlego que dá vida é o mesmo Espírito que renova. O contexto diz qual sentido está em jogo. No v. 26 aparece \"espírito novo\" no ser humano, e no v. 27, o Espírito de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      31,
+      31,
+      33
+     ],
+     "texto": "Deus promete uma nova aliança e diz: \"Porei a minha lei no seu íntimo, e a escreverei no seu coração\" (v. 33). Como em Ezequiel, a mudança começa por dentro."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      10,
+      10
+     ],
+     "texto": "\"Cria em mim um coração puro, ó Deus. Renova dentro de mim um espírito reto.\" A oração do salmista pede o que Ezequiel ouve como promessa."
+    },
+    {
+     "ref": [
+      "GEN",
+      2,
+      7,
+      7
+     ],
+     "texto": "Deus sopra o fôlego de vida no ser humano. A ligação com o Espírito que cria e renova é a mesma ideia de fundo, o sopro que dá vida."
+    },
+    {
+     "ref": [
+      "JHN",
+      3,
+      5,
+      6
+     ],
+     "texto": "Jesus fala a Nicodemos de nascer da água e do Espírito. Muitos leitores ouvem aqui um eco da água pura e do Espírito prometidos em Ezequiel."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      1,
+      4
+     ],
+     "texto": "Em Pentecostes, os discípulos ficam cheios do Espírito Santo. Cristãos veem nesse dia um passo importante do cumprimento das promessas sobre o Espírito dado por Deus ao seu povo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Na Bíblia, o coração costuma aparecer como o centro da pessoa, e não só como sede do sentimento. Em Jeremias 31:33, por exemplo, a lei é escrita no coração. Muitos estudiosos entendem que trocar o coração, em Ezequiel, é mudar o modo de querer e de decidir, e não apenas de sentir."
+   },
+   "pergunta": "Que parte de você parece de pedra, e o que mudaria se você a entregasse a Deus em vez de tentar amolecê-la sozinho?",
+   "pergunta_grupo": "O v. 32 diz: \"Não é por causa de vocês que eu faço isso\". O que essa frase muda na forma de pedir ajuda a Deus e de acolher quem recomeça?",
+   "pratica": "Escolha hoje uma área em que você se sente endurecido ou sem resposta. Leia o v. 26 em voz baixa e diga a Deus, com suas palavras, que você precisa de um coração de carne ali.",
+   "oracao": "Deus, tu vês as partes de mim que endureceram. Não escondo nada. Lava o que está sujo, amolece o que está duro e põe o teu Espírito em mim. Renova o que está cansado, em mim e ao meu redor. Amém.",
+   "frase": "Tirarei da sua carne o coração de pedra e lhes darei um coração de carne. (Ez 36:26)",
+   "chave": [
+    "EZK",
+    36,
+    27
+   ]
+  },
+  {
+   "titulo": "Até que o Espírito seja derramado",
+   "passagem": [
+    "ISA",
+    32,
+    14,
+    20
+   ],
+   "chave": [
+    "ISA",
+    32,
+    15
+   ],
+   "apoio": [
+    [
+     "ISA",
+     42,
+     1,
+     1
+    ]
+   ],
+   "abertura": "Há desertos que não são de areia. Um bairro esvaziado, uma família que não se fala mais, uma comunidade cansada. Isaías olha para um cenário assim e diz que ele não é a última palavra. Existe um 'até que'.",
+   "contexto": "O v. 14 descreve um quadro duro: palácio abandonado, cidade populosa deserta, colina e torre de vigia transformadas em covis. A torre servia para vigiar, e agora serve de pasto para rebanhos e jumentos selvagens. Os versículos anteriores (Is 32:9-13) já falam de mulheres tranquilas que são chamadas a se preocupar, e de campos e casas que vão ser tomados pelo luto. Mas o v. 15 abre com duas palavras que mudam a direção do texto: \"até que\". O castigo tem prazo, e o que o encerra não é um esforço humano, e sim algo que vem \"do alto\".",
+   "ensinamento": [
+    "O v. 15 diz: \"até que o Espírito seja derramado sobre nós do alto\". A imagem é de algo que desce, não de algo que se conquista. O povo não sobe até Deus para buscar a mudança. O Espírito vem de cima, como água sobre terra seca. Isso não dispensa a nossa parte, mas lembra de onde a vida começa. E o resultado é uma troca de paisagem: \"o deserto se torne um campo frutífero\".",
+    "Depois vem o que o Espírito deixa na terra. \"Então a retidão habitará no deserto; e a justiça permanecerá no campo frutífero\" (v. 16). Note os verbos: habitar e permanecer. A justiça aqui não visita, ela mora. E o v. 17 liga as peças: \"A obra da justiça será a paz\". Paz, neste texto, não é só silêncio ou falta de briga. Vem acompanhada de \"tranquilidade e confiança\", algo que se vê em habitações pacíficas e lugares de descanso (v. 18). O v. 19 mantém uma nota séria: fala de granizo que derruba a floresta e de uma cidade arrasada. O texto põe juízo e paz lado a lado, sem fingir que a dor desaparece.",
+    "Isaías 42:1 ajuda a ler o conjunto: \"Pus o meu Espírito sobre ele. Ele trará justiça às nações.\" O Espírito de Deus e a justiça andam juntos. Cristãos de diferentes tradições costumam ver no servo de Isaías 42 uma figura que aponta para Jesus. Atos 2 liga a Pentecostes uma promessa de Joel 2, e Isaías 32 traz uma promessa semelhante de derramamento do Espírito. O fio é claro: onde Deus age pelo seu Espírito, a justiça e a paz se tornam visíveis. O v. 20 fala de quem semeia junto a todas as águas e deixa livres os pés do boi e do jumento. Como aplicação, podemos pensar que quem espera a obra de Deus não precisa ficar parado: pode semear."
+   ],
+   "palavra_chave": {
+    "termo": "Derramado (hebraico ‘arah)",
+    "texto": "O verbo hebraico do v. 15 indica derramar. A imagem é a de algo que vem do alto e é colocado sobre a terra, não de algo que ela produz sozinha."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      28
+     ],
+     "texto": "Joel anuncia: \"derramarei o meu Espírito sobre toda a carne\". É a mesma imagem de derramamento de Isaías 32, ampliada para todo o povo."
+    },
+    {
+     "ref": [
+      "EZK",
+      36,
+      27,
+      27
+     ],
+     "texto": "Ezequiel promete: \"Porei o meu Espírito dentro de vocês\". O Espírito dado por Deus leva a andar nos estatutos dele."
+    },
+    {
+     "ref": [
+      "ISA",
+      44,
+      3,
+      3
+     ],
+     "texto": "Deus promete derramar água sobre o sedento e o seu Espírito sobre a descendência. Água e Espírito aparecem lado a lado, como no deserto que vira campo."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      17,
+      17
+     ],
+     "texto": "Em Atos 2, Pedro cita a promessa de Joel: \"derramarei do meu Espírito sobre toda a carne\". O Novo Testamento lê o derramamento como algo que chegou."
+    },
+    {
+     "ref": [
+      "ROM",
+      14,
+      17,
+      17
+     ],
+     "texto": "Paulo diz que o Reino é \"justiça, paz e alegria no Espírito Santo\". Há semelhança com Isaías 32: justiça, paz e Espírito aparecem juntos, embora Paulo acrescente a alegria."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"até que\" no v. 15 marca uma virada dentro do poema: do juízo do v. 14 para um quadro de restauração. Muitos leitores veem aí o ponto central do trecho, mas o v. 19 mostra que o juízo continua presente ao lado da paz, e os intérpretes divergem sobre como ligar os dois."
+   },
+   "pergunta": "Que deserto à sua volta precisa desse derramamento: uma relação, um lugar, uma comunidade?",
+   "pergunta_grupo": "Onde vemos, perto de nós, justiça e paz crescendo onde antes havia deserto? O que podemos semear ali?",
+   "pratica": "Escolha um \"deserto\" concreto perto de você. Hoje, ore por ele pelo nome e faça um pequeno gesto de semeadura: uma visita, uma mensagem, um favor.",
+   "oracao": "Deus, olho para os desertos ao meu redor e dentro de mim. Não consigo fazê-los florescer sozinho. Derrama o teu Espírito do alto. Faz morar aqui a justiça e a paz. Ensina-me a semear junto às águas, enquanto espero. Amém.",
+   "frase": "A obra da justiça será a paz, e o efeito da justiça, tranquilidade e confiança para sempre. (Is 32:17)"
+  },
+  {
+   "titulo": "Sobre filhos e filhas, velhos e jovens",
+   "passagem": [
+    "JOL",
+    2,
+    28,
+    32
+   ],
+   "chave": [
+    "JOL",
+    2,
+    28
+   ],
+   "apoio": [
+    [
+     "ACT",
+     2,
+     16,
+     18
+    ]
+   ],
+   "abertura": "Quando pensamos em quem Deus usa, costumamos imaginar pessoas preparadas, maduras, experientes. Joel imagina outra cena: o Espírito derramado sobre todos, de filhos e filhas a velhos e jovens, até servos e servas. Leia e repare em quem entra na lista.",
+   "contexto": "Joel profetiza a um povo que passou por uma grande calamidade, descrita nos capítulos anteriores, e ouve o chamado a voltar para Deus. Depois da promessa de restauração, vem este anúncio: \"derramarei o meu Espírito sobre toda a carne\" (Jl 2:28). Em outros textos da Bíblia, o Espírito aparece muitas vezes sobre pessoas específicas, como profetas, líderes e reis. Aqui, o horizonte se amplia. As imagens dos versículos 30 e 31 são típicas da linguagem profética, que usa sol, lua e fogo para falar de acontecimentos que abalam o mundo. Por isso, elas pedem uma leitura atenta ao sentido, sem tentar montar calendários. Pedro cita essa passagem em Pentecostes e diz: \"isto é o que foi dito pelo profeta Joel\" (At 2:16).",
+   "ensinamento": [
+    "A promessa começa com \"toda a carne\" e logo se desdobra: filhos e filhas, velhos e jovens (Jl 2:28). Cada grupo é nomeado com uma forma de dom: profecia, sonhos, visões. Ninguém é deixado de fora por idade ou sexo. Os mais velhos não são aposentados do plano de Deus, e os jovens não precisam esperar a vez. O texto não faz distinção: todos são alcançados.",
+    "O versículo 29 vai além: \"também sobre os servos e sobre as servas naqueles dias, derramarei o meu Espírito\". Servos e servas são nomeados de forma explícita, e isso chama atenção, porque o texto inclui justamente quem costuma ficar de fora das listas de destaque. Em Atos, Pedro repete a lista e acrescenta uma palavra: \"e eles profetizarão\" (At 2:18). Cristãos de diferentes tradições entendem de modos distintos como esse dom se manifesta hoje, mas todos podem ouvir aqui o mesmo convite: Deus não escolhe pelos critérios que nós usaríamos.",
+    "Os versículos 30 e 31 falam de maravilhas, de sol em trevas e de lua em sangue. É linguagem de profecia, que descreve a seriedade do dia do Senhor sem entregar uma tabela de datas. O foco está no versículo 32: \"todo aquele que invocar o nome do SENHOR será salvo\". A porta é simples e está aberta a quem chamar. O Espírito derramado e o nome invocado caminham juntos: Deus se dá, e a pessoa responde pedindo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "NUM",
+      11,
+      29,
+      29
+     ],
+     "texto": "Moisés diz: \"Quem dera que todo o povo do SENHOR fosse profeta, e que o SENHOR colocasse o seu Espírito sobre eles!\" O desejo dele, de que o Espírito não ficasse restrito a poucos, é o que Joel anuncia como promessa."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      17,
+      18
+     ],
+     "texto": "Pedro retoma a profecia de Joel em Pentecostes. Ele repete filhos, filhas, jovens, velhos, servos e servas, e mostra que a promessa chegou a todos."
+    },
+    {
+     "ref": [
+      "ROM",
+      10,
+      13,
+      13
+     ],
+     "texto": "Paulo cita o versículo 32 de Joel ao dizer que \"Todo aquele que invocar o nome do Senhor será salvo.\" A promessa de Joel continua aberta."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      28,
+      28
+     ],
+     "texto": "Paulo diz que não há judeu nem grego, escravo nem livre, homem nem mulher, porque todos são um em Cristo Jesus. A inclusão que Joel anunciou aparece também nas comunidades cristãs."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Atos 2, Pedro diz que a profecia de Joel se cumpre ‘nos últimos dias’, expressão que não aparece em Joel 2:28, onde está ‘depois disso’. Há quem veja aqui Pedro lendo o texto à luz de Pentecostes, e não apenas copiando. Cristãos de diferentes tradições discutem como entender essa diferença."
+   },
+   "pergunta": "Quem você não imaginaria cheio do Espírito? O que muda se Deus quiser falar justamente por essa pessoa?",
+   "pergunta_grupo": "Em nossa comunidade, quem tem pouca voz: jovens, idosos, mulheres, pessoas simples? Como podemos ouvi-los melhor?",
+   "pratica": "Pense em alguém que você costuma ignorar ou subestimar. Hoje, ouça essa pessoa com atenção e pergunte o que Deus tem feito na vida dela.",
+   "oracao": "Senhor, obrigado por derramar o teu Espírito sobre toda a carne. Tira de mim os critérios estreitos com que avalio os outros. Abre meus ouvidos para quem eu costumo não ouvir. Ensina-me a invocar o teu nome com confiança. Amém.",
+   "frase": "Derramarei o meu Espírito sobre toda a carne. (Jl 2:28)"
+  },
+  {
+   "titulo": "Ele soprou sobre eles",
+   "passagem": [
+    "JHN",
+    20,
+    19,
+    23
+   ],
+   "chave": [
+    "JHN",
+    20,
+    22
+   ],
+   "apoio": [
+    [
+     "JHN",
+     3,
+     8,
+     8
+    ]
+   ],
+   "abertura": "Era noite, e a porta estava trancada. Lá dentro, homens que tinham fugido, negado e se escondido. Foi ali que Jesus chegou. Repare no que ele faz primeiro: não cobra nada, oferece paz.",
+   "contexto": "A cena acontece na noite do mesmo dia da ressurreição, o primeiro dia da semana. Os discípulos estão reunidos com as portas trancadas, 'por medo dos judeus' (v. 19). No Evangelho de João, essa expressão costuma indicar as autoridades que tinham levado Jesus à cruz, e os próprios discípulos eram judeus. O medo era de que o mesmo destino chegasse a eles. Na ceia, Jesus tinha falado do Espírito que viria. Agora, ressuscitado, ele sopra sobre os discípulos. No grego do Novo Testamento, a palavra pneûma pode indicar vento, sopro ou espírito, e algo parecido ocorre com o hebraico ruach no Antigo Testamento. Alguns leitores notam que João conta o dom do Espírito neste mesmo dia, enquanto Lucas, em Atos, o narra em Pentecostes. Cristãos de diferentes tradições entendem a relação entre os dois relatos de maneiras diversas.",
+   "ensinamento": [
+    "Jesus chegou, estando as portas trancadas, \"pôs-se no meio deles e lhes disse: ‘Paz seja com vocês.’\" (v. 19). A primeira palavra dele não é repreensão. Depois ele \"mostrou as suas mãos e o seu lado\" (v. 20). O ressuscitado leva as marcas da cruz, e é por elas que os discípulos o reconhecem. A alegria nasce ao ver o Senhor, e as feridas dele não são escondidas. Isso diz algo a quem tem vergonha das próprias marcas: elas não impedem a presença de Deus.",
+    "Em seguida vem o envio: \"Assim como o Pai me enviou, eu também os envio\" (v. 21). Os mesmos homens que se escondiam são mandados para fora. Então, o gesto central: \"soprou sobre eles e lhes disse: ‘Recebam o Espírito Santo!’\" (v. 22). Muitos estudiosos veem aqui um eco de Gênesis 2:7, quando Deus soprou o fôlego de vida no ser humano. É como uma nova criação: Deus dá fôlego a quem estava sem ar, trancado pelo medo.",
+    "O versículo 23 fala de perdoar e reter pecados. Cristãos de diferentes tradições entendem essa passagem de modos distintos: alguns a ligam ao ministério da confissão e da absolvição, outros à proclamação do perdão de Deus por toda a comunidade. Em comum, fica a ideia de que o Espírito não é dado só para o conforto de quem o recebe. Ele vem junto com uma missão, e o perdão está no centro dela. Jesus disse a Nicodemos que o vento \"sopra onde quer\" (Jo 3:8), e isso lembra a liberdade do Espírito. Não cabe numa sala trancada."
+   ],
+   "palavra_chave": {
+    "termo": "Sopro, vento, espírito (grego pneûma)",
+    "texto": "A palavra grega pneûma pode significar vento, sopro ou espírito, conforme o contexto. Em João 3:8, o texto fala do vento e de quem é nascido do Espírito, e no grego original a mesma palavra serve para os dois sentidos. Em João 20:22, o verbo de soprar (emphysáō) é distinto de pneûma, mas evoca o fôlego de vida e combina com a ideia de Espírito."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      7,
+      7
+     ],
+     "texto": "Deus formou o homem do pó da terra e soprou em suas narinas o fôlego de vida. O sopro de Jesus sobre os discípulos faz lembrar esse gesto: Deus dá vida de novo."
+    },
+    {
+     "ref": [
+      "EZK",
+      37,
+      9,
+      10
+     ],
+     "texto": "Na visão dos ossos secos, o profeta chama o fôlego para soprar sobre os mortos, e eles vivem. A imagem ajuda a ler o sopro de Jesus como vida dada a quem estava sem esperança."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      27,
+      27
+     ],
+     "texto": "Na ceia, Jesus tinha dito: \"Deixo-lhes a paz\". Na noite da ressurreição, ele volta e oferece essa paz a quem estava com medo."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      24,
+      29
+     ],
+     "texto": "Tomé não estava presente e quer ver as marcas de Jesus. Jesus volta e mostra mãos e lado, o que reforça que o ressuscitado é o mesmo que foi crucificado."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      1,
+      4
+     ],
+     "texto": "Em Pentecostes, o Espírito vem com um som como de vento impetuoso e línguas como de fogo, e todos ficam cheios do Espírito Santo. O vento lembra o sopro de Jesus em João 20:22."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos leitores associam o sopro de Jesus em João 20:22 ao relato da criação em Gênesis 2:7, onde Deus sopra o fôlego de vida. Há quem veja uma ligação deliberada do evangelista, e por isso o gesto é lido como uma nova criação. Outros preferem ler o sopro apenas como sinal do Espírito prometido."
+   },
+   "pergunta": "Que portas o medo trancou em você, e o que mudaria se Jesus chegasse e dissesse ‘Paz’?",
+   "pergunta_grupo": "Por que Jesus mostra as feridas antes de enviar os discípulos? O que isso diz sobre como podemos servir com nossas próprias marcas?",
+   "pratica": "Hoje, escolha uma porta trancada pelo medo: uma conversa adiada, um pedido de perdão. Respire fundo três vezes, pedindo o Espírito, e dê um primeiro passo pequeno.",
+   "oracao": "Senhor Jesus, tu chegas onde eu me tranco. Mostra-me as tuas mãos e dá-me a tua paz. Sopra sobre mim o teu Espírito, dá-me fôlego novo e coragem para abrir as portas e ir aonde me envias. Amém.",
+   "frase": "Soprou sobre eles e disse: “Recebam o Espírito Santo!” (Jo 20:22)"
+  },
+  {
+   "titulo": "Vento, fogo e muitas línguas",
+   "passagem": [
+    "ACT",
+    2,
+    1,
+    13
+   ],
+   "chave": [
+    "ACT",
+    2,
+    4
+   ],
+   "apoio": [
+    [
+     "JHN",
+     7,
+     37,
+     39
+    ]
+   ],
+   "abertura": "Imagine uma casa em Jerusalém, cheia de gente reunida, e de repente um som de vento que enche tudo. Não é uma tempestade comum. É o começo da Igreja em público. Repare no que acontece com as línguas: elas não se calam, elas se multiplicam.",
+   "contexto": "Pentecostes era uma festa judaica celebrada cinquenta dias depois da Páscoa, e por isso Jerusalém estava cheia de visitantes. O texto diz que havia ali judeus piedosos \"de todas as nações sob o céu\" (v. 5). Os discípulos estavam \"unânimes no mesmo lugar\" (v. 1). A lista dos versículos 9 a 11 reúne povos de regiões muito diferentes, de partos e medos a visitantes de Roma, de cretenses a árabes. Lucas quer mostrar um mundo inteiro reunido diante de uma casa. Em João 7, durante outra festa, Jesus tinha prometido rios de água viva e explicado que falava do Espírito, que ainda não havia sido dado (Jo 7:39).",
+   "ensinamento": [
+    "O texto usa imagens para algo que chega de fora: \"um som, como de um vento impetuoso\" e \"línguas como de fogo\" (v. 2-3). Repare no \"como\". Lucas não diz que era vento nem que era fogo, diz que lembrava essas coisas. O som enche a casa, e o fogo se divide: uma língua pousa sobre cada pessoa (v. 3). Ninguém parece ficar de fora. O texto diz que todos ficaram cheios do Espírito Santo (v. 4), sem sugerir que alguns tenham recebido mais que outros.",
+    "Depois vem a surpresa. Os discípulos começam a falar \"em outras línguas, conforme o Espírito lhes concedia que falassem\" (v. 4), e a multidão pergunta: \"Como é que os ouvimos, cada um na nossa própria língua materna?\" (v. 8). O Espírito não impõe uma língua única nem apaga as diferenças. Ele se faz entender em cada uma delas. As pessoas ouvem \"as obras maravilhosas de Deus\" (v. 11) no idioma do coração, aquele em que aprenderam a rezar, a brigar e a chamar a mãe. Também há quem não entenda: alguns zombam e falam em vinho novo (v. 13). A mesma cena gera espanto e deboche.",
+    "Cristãos de diferentes tradições entendem de modos distintos o falar em línguas hoje. Alguns veem em Atos 2 um acontecimento único, o nascimento da Igreja, com idiomas reais compreendidos pelos ouvintes. Outros acreditam que o Espírito continua concedendo esse dom nas comunidades. Há ainda quem una as duas leituras. Em todas elas, o ponto central do texto permanece: Deus quer ser compreendido, e o Espírito prometido por Jesus como água viva (Jo 7:38-39) agora é derramado."
+   ],
+   "palavra_chave": {
+    "termo": "Línguas (grego glôssai)",
+    "texto": "A palavra grega glôssa significa tanto a língua do corpo quanto o idioma que se fala. Em Atos 2, Lucas a usa nos dois sentidos: línguas \"como de fogo\" pousam sobre cada um (v. 3), e logo depois eles falam em \"outras línguas\" (v. 4). O fogo vira fala."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      2,
+      2
+     ],
+     "texto": "O Espírito de Deus pairava sobre a superfície das águas. Antes de qualquer coisa ter forma, o Espírito já estava presente. Alguns leitores veem em Atos 2 uma nova ação do mesmo Espírito, agora entre as pessoas, mas isso é uma leitura possível, não algo que os textos afirmam."
+    },
+    {
+     "ref": [
+      "GEN",
+      11,
+      1,
+      9
+     ],
+     "texto": "Em Babel, a língua dos construtores se confundiu e eles se espalharam pela terra. Pentecostes é frequentemente lido como um contraponto: as línguas continuam muitas, mas agora são ouvidas e entendidas."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      29
+     ],
+     "texto": "Deus promete derramar o seu Espírito sobre toda a carne, sobre filhos, filhas, velhos, jovens, servos e servas. Pedro cita essa promessa logo depois da cena (At 2:16-17), para explicar o que a multidão acabara de ver."
+    },
+    {
+     "ref": [
+      "EXO",
+      19,
+      18,
+      18
+     ],
+     "texto": "No Sinai, o monte fumegava porque o SENHOR desceu sobre ele em fogo. O fogo em Pentecostes ecoa essa presença, mas agora pousa sobre pessoas, não sobre uma montanha."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Pentecostes vem do grego para ‘quinquagésimo’, ou seja, o quinquagésimo dia. Era uma festa judaica de colheita e, na tradição judaica posterior, também ligada à entrega da Lei no Sinai. Muitos estudiosos veem nisso um pano de fundo possível para Atos 2."
+   },
+   "pergunta": "Em que língua, sentido ou linguagem Deus já falou com você de um modo que você realmente entendeu?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem fala, reza ou sente de um jeito diferente do nosso, sem exigir que todos fiquem iguais?",
+   "pratica": "Hoje, reze o Pai-Nosso ou outra oração que você conhece na língua da sua infância. Se puder, ouça ou leia um versículo em outro idioma e agradeça por Deus se fazer entender de tantos jeitos.",
+   "oracao": "Espírito de Deus, tu que pairaste sobre as águas no começo e encheste uma casa em Jerusalém, vem também a mim. Ensina-me a ouvir quem fala diferente de mim. Faz de mim alguém que ajuda os outros a entender o teu amor. Amém.",
+   "frase": "Nós os ouvimos falar em nossas línguas as obras maravilhosas de Deus! (At 2:11)"
+  }
+ ],
+ "cover": "aurora",
+ "deuterocanonico": false
+}

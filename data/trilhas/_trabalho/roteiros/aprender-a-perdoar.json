@@ -1,0 +1,164 @@
+{
+ "slug": "aprender-a-perdoar",
+ "title": "Setenta vezes sete",
+ "family": "necessidades",
+ "category": "relacoes",
+ "icon": "path",
+ "colors": [
+  "#5a3b2e",
+  "#7d5946",
+  "#f5e1d3"
+ ],
+ "cover": "encontro",
+ "minutes": 10,
+ "description": "Seis leituras sobre perdão dado e recebido, com um passo prático em cada dia. Perdoar não quer dizer fingir que não doeu nem voltar a conviver com quem machuca.",
+ "need": "Uma mágoa antiga, uma ofensa que ainda dói, um pedido de perdão que você precisa fazer.",
+ "introducao": "Perdoar é uma das coisas mais difíceis que a fé pede, e uma das mais mal-entendidas. Perdoar não é fingir que não doeu, nem esquecer, nem voltar a conviver com quem continua machucando. É soltar o direito à vingança e entregar o caso a Deus, às vezes muitas vezes por dia. Esta trilha passa por seis textos, de José diante dos irmãos às palavras de Jesus na cruz, e olha o perdão pelos dois lados: o que recebemos e o que somos chamados a dar. Em cada dia há um passo prático, pequeno, para começar a sair do lugar.",
+ "levar": [
+  "Entender que perdoar não é negar o mal nem aceitar abuso.",
+  "Lembrar o perdão recebido como fonte para perdoar.",
+  "Dar passos concretos para pedir e oferecer perdão."
+ ],
+ "encerramento": "Você viu José chorar diante dos irmãos, um pai correr, um rei confessar e Jesus pedir perdão pelos que o crucificavam. Perdoar continua sendo um caminho, não um botão. Dê hoje o próximo passo, mesmo pequeno, e deixe o resto nas mãos de Deus.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "José diante dos irmãos",
+   "passagem": [
+    "GEN",
+    50,
+    15,
+    21
+   ],
+   "apoio": [
+    [
+     "GEN",
+     45,
+     4,
+     5
+    ]
+   ],
+   "foco": "Depois da morte de Jacó, os irmãos que venderam José temem a vingança do irmão poderoso. José chora, não nega o mal que fizeram e se recusa a ocupar o lugar de Deus; a lição mostra que perdoar começa por admitir o que doeu. Que palavras dele mostram isso?",
+   "chave": [
+    "GEN",
+    50,
+    20
+   ]
+  },
+  {
+   "titulo": "Dívida grande, dívida pequena",
+   "passagem": [
+    "MAT",
+    18,
+    21,
+    35
+   ],
+   "apoio": [
+    [
+     "COL",
+     3,
+     13,
+     13
+    ]
+   ],
+   "foco": "Pedro pergunta quantas vezes deve perdoar, e Jesus responde com a parábola de um servo perdoado de uma dívida enorme que não perdoa o colega. A lição compara as duas dívidas e pergunta o que o primeiro servo não enxergou sobre si mesmo.",
+   "chave": [
+    "MAT",
+    18,
+    22
+   ]
+  },
+  {
+   "titulo": "O pai que corre",
+   "passagem": [
+    "LUK",
+    15,
+    11,
+    24
+   ],
+   "apoio": [
+    [
+     "PSA",
+     103,
+     8,
+     13
+    ]
+   ],
+   "foco": "Jesus conta a parábola a quem criticava a sua convivência com pecadores: o filho mais novo gasta a herança e volta. A lição olha para os gestos do pai que acontecem antes de o filho terminar de falar e pergunta como você recebe quem volta arrependido.",
+   "chave": [
+    "LUK",
+    15,
+    20
+   ]
+  },
+  {
+   "titulo": "Pedir perdão",
+   "passagem": [
+    "PSA",
+    51,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "2SA",
+     12,
+     13,
+     13
+    ]
+   ],
+   "foco": "A tradição liga este salmo ao momento em que Natã confrontou Davi. É a oração de quem errou de verdade e não explica nem culpa ninguém. A lição observa os pedidos e a sua ordem e convida a reparar um erro sem desculpas e sem mas.",
+   "chave": [
+    "PSA",
+    51,
+    10
+   ]
+  },
+  {
+   "titulo": "Palavras na cruz",
+   "passagem": [
+    "LUK",
+    23,
+    32,
+    34
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     59,
+     60
+    ]
+   ],
+   "foco": "Crucificado entre dois criminosos, Jesus pede ao Pai que perdoe os que o executam; alguns manuscritos antigos não trazem o versículo 34. A lição liga a cena à parábola do pai que corre e pergunta o que Jesus pede, e a favor de quem.",
+   "chave": [
+    "LUK",
+    23,
+    34
+   ]
+  },
+  {
+   "titulo": "Vestir-se de bondade",
+   "passagem": [
+    "COL",
+    3,
+    12,
+    14
+   ],
+   "apoio": [
+    [
+     "EPH",
+     4,
+     31,
+     32
+    ]
+   ],
+   "foco": "Paulo usa a imagem de trocar de roupa: tirar o velho modo de agir e vestir compaixão, bondade, paciência e perdão, como Cristo perdoou. A lição pergunta qual dessas virtudes falta mais hoje e convida a praticá-la numa conversa concreta.",
+   "chave": [
+    "COL",
+    3,
+    13
+   ]
+  }
+ ]
+}

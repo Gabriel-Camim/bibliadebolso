@@ -1,0 +1,684 @@
+{
+ "slug": "eclesiastes-o-sentido-debaixo-do-sol",
+ "title": "Eclesiastes: tudo é fumaça, e mesmo assim",
+ "family": "livros",
+ "description": "Oito paradas com o Pregador: o vapor de tudo, prazer e trabalho, o tempo de cada coisa, inveja, dinheiro, generosidade arriscada e o temor de Deus no fim.",
+ "need": "Você anda cansado da rotina, desconfiado de respostas fáceis e se pergunta se o que faz tem sentido.",
+ "introducao": "Eclesiastes é o livro mais desconcertante da Bíblia. O Pregador olha a vida \"debaixo do sol\" e diz que tudo é vaidade, palavra que no hebraico lembra vapor, fôlego, algo que não se segura. Ele testa o prazer, as obras, a riqueza e a sabedoria, e nada preenche. Vê injustiça, inveja e gente trabalhando sozinha sem saber para quem. Mesmo assim, o livro volta várias vezes a uma descoberta simples: comer, beber, trabalhar e se alegrar é dom de Deus. Esta trilha percorre o livro em ordem e não tenta suavizar as perguntas dele. Ela convida a olhar a vida com honestidade, desistir de controlar tudo e receber cada dia como presente, diante de Deus.",
+ "levar": [
+  "Ler Eclesiastes como um livro honesto sobre os limites da vida, que a Bíblia guarda sem censurar.",
+  "Trocar a busca por controle e ganho pela gratidão pelos dons simples de cada dia.",
+  "Perceber que o temor de Deus dá peso a uma vida que, sem ele, escorre como vapor."
+ ],
+ "category": "sabedoria",
+ "icon": "sun",
+ "colors": [
+  "#47423a",
+  "#665f53",
+  "#f3e6cc"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "O Pregador não te deu fórmulas. Deu perguntas honestas, alguns dons simples para agradecer e uma conclusão: tema a Deus e guarde os seus mandamentos. A vida continua breve como vapor, mas não é vazia quando é vivida diante dele. Que o próximo prato de comida e o próximo dia de trabalho sejam recebidos como presente.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Vapor de vapores",
+   "passagem": [
+    "ECC",
+    1,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ROM",
+     8,
+     20,
+     21
+    ]
+   ],
+   "abertura": "Algumas manhãs parecem cópia da anterior: mesmo trânsito, mesma pia cheia, mesmas tarefas. O livro de Eclesiastes começa dando voz a esse cansaço, sem pressa de consolar. Vale ler com calma e deixar a pergunta incomodar um pouco.",
+   "contexto": "O livro é atribuído a ‘o Pregador’, descrito como filho de Davi e rei em Jerusalém (v. 1). Muitos leitores o associam a Salomão, enquanto outros veem um sábio posterior que fala com a voz de um rei; os estudiosos debatem isso. O texto abre com um refrão: \"Vaidade de vaidades, tudo é vaidade\" (v. 2). Depois vem uma pergunta direta sobre o proveito do trabalho \"debaixo do sol\" (v. 3). Muitos leitores entendem que essa expressão marca a vida vista a partir deste mundo, com o que se pode observar. Em seguida, o Pregador mostra imagens de ciclos: gerações, sol, vento e rios (v. 4-7). Ele parece um sábio, não um desesperado. Observa a vida com honestidade.",
+   "ensinamento": [
+    "O Pregador começa pelo trabalho: \"Que proveito tem o homem de todo o seu trabalho, com o qual se fatiga debaixo do sol?\" (v. 3). Não é uma pergunta contra o trabalho, e sim sobre o que sobra dele no fim. Depois vêm as imagens. Uma geração vai, outra vem, e a terra permanece (v. 4). O sol nasce, se põe e se apressa de volta ao ponto de partida (v. 5). O vento gira \"continuamente em seu curso\" (v. 6). Os rios correm para o mar, \"contudo o mar não se enche\" (v. 7). Tudo se move e parece não chegar a lugar nenhum.",
+    "Então o olhar volta para a gente: \"O olho não se satisfaz de ver, nem o ouvido se enche de ouvir\" (v. 8). Há um cansaço que nenhuma novidade resolve. No v. 9, o texto afirma: \"o que foi é o que será\" e que \"não há nada novo debaixo do sol\". O v. 10 pergunta se algo pode ser chamado de novo, e o v. 11 diz que não há memória das coisas passadas. Isso pode soar duro, mas é uma sacudida honesta. Desmonta a ideia de que mais uma conquista, mais uma tela ou mais uma novidade finalmente vai bastar.",
+    "Aqui entra o apoio de Romanos. Paulo escreve que \"a criação foi sujeita à vaidade, não por sua própria vontade\" (Rm 8:20), mas na esperança de ser liberta \"da escravidão da corrupção para a liberdade da glória dos filhos de Deus\" (Rm 8:21). Cristãos de diferentes tradições leem esses versículos de modos próprios, mas muitos veem ali a mesma realidade que o Pregador descreve, com uma porta de esperança aberta. O cansaço de Eclesiastes é real, e a Bíblia não o esconde. Mas ele não é a última palavra."
+   ],
+   "palavra_chave": {
+    "termo": "Vaidade (hebraico hevel)",
+    "texto": "A palavra hebraica por trás de \"vaidade\" (v. 2) significa literalmente vapor, sopro ou bafo. É algo que se vê, mas não se agarra, e que logo desaparece. Por isso muitos tradutores a vertem por ‘fugaz’, ‘passageiro’ ou ‘sem substância’, em vez de ‘inútil’. Em Eclesiastes, ela aparece como um refrão ao longo do livro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      8,
+      20,
+      21
+     ],
+     "texto": "Paulo diz que a criação foi sujeita à vaidade e que há esperança de que seja liberta. Muitos cristãos leem aí uma resposta ao cansaço dos ciclos sem fim: a criação não está abandonada, ela espera libertação."
+    },
+    {
+     "ref": [
+      "PSA",
+      90,
+      10,
+      10
+     ],
+     "texto": "Neste versículo, o salmista fala de anos que chegam a setenta ou oitenta, cheios de fadiga e tristeza, e de uma vida que passa rapidamente. É um limite parecido com o que o Pregador enxerga."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      5,
+      5
+     ],
+     "texto": "O salmista diz que todo homem não passa de um sopro. A imagem ajuda a entender o sentido de vaidade como algo passageiro."
+    },
+    {
+     "ref": [
+      "GEN",
+      3,
+      19,
+      19
+     ],
+     "texto": "Deus diz ao homem que comerá o pão com o suor do rosto até voltar à terra. É uma raiz possível do cansaço do trabalho que o Pregador descreve no v. 3."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      13,
+      14
+     ],
+     "texto": "Jesus diz que quem bebe da água do poço terá sede novamente, mas quem beber da água que ele der nunca mais terá sede. Muitos cristãos leem aí uma resposta à sede de um olho que não se satisfaz (Ec 1:8)."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O nome ‘Eclesiastes’ vem do grego e se liga à ideia de quem reúne uma assembleia. O título em hebraico, Qohelet, é traduzido de várias formas, como ‘Pregador’, ‘Mestre’ ou ‘Coletor’. Muitos estudiosos entendem que é um título ligado a quem fala diante de um grupo, mas a origem e o sentido exatos são debatidos."
+   },
+   "pergunta": "O que na sua rotina parece girar sem sair do lugar, como o vento e os rios do texto?",
+   "pergunta_grupo": "Em que momentos o cansaço do Pregador soa honesto para vocês, e o que muda quando lemos junto a esperança de Romanos 8?",
+   "pratica": "Escolha uma tarefa repetitiva de hoje, como lavar a louça ou ir ao trabalho. Antes de começar, diga uma frase curta de oração entregando essa tarefa a Deus.",
+   "oracao": "Deus, tu conheces o meu cansaço e as voltas que parecem não levar a lugar nenhum. Ajuda-me a não fugir dessa pergunta nem me perder nela. Ensina-me a ver o que passa como sopro e a esperar em ti. Amém.",
+   "chave": [
+    "ECC",
+    1,
+    2
+   ],
+   "frase": "Uma geração vai, e outra geração vem; mas a terra permanece para sempre. (Ec 1:4)"
+  },
+  {
+   "titulo": "Tudo o que os meus olhos desejaram",
+   "passagem": [
+    "ECC",
+    2,
+    1,
+    11
+   ],
+   "chave": [
+    "ECC",
+    2,
+    11
+   ],
+   "apoio": [
+    [
+     "MRK",
+     8,
+     36,
+     36
+    ]
+   ],
+   "abertura": "E se você pudesse ter tudo o que quisesse? Nesta lição, o Pregador faz exatamente essa experiência. Ele tem os meios, o tempo e a curiosidade. Vale prestar atenção no que ele encontra no fim.",
+   "contexto": "No capítulo 1, o Pregador buscou sentido pela sabedoria. Agora ele muda de método e testa o prazer. Muitos leitores veem aqui um rei, ligado à tradição de Salomão, mas o livro não dá o nome dele. O texto fala de vinho, casas, vinhas, jardins, tanques de água, servos, rebanhos, prata, ouro e músicos (v. 3-8). Ele conta que superou a todos os que viveram antes dele em Jerusalém (v. 9). Repare em um detalhe: ele diz que a sabedoria permaneceu com ele. Não é a história de alguém que se perdeu na bebedeira. É um experimento feito de olhos abertos, e por isso o resultado pesa.",
+   "ensinamento": [
+    "Veja quantas vezes aparece a expressão \"para mim\" nos versículos 4 a 8. Fiz para mim, plantei para mim, juntei para mim. O projeto inteiro gira em torno de um centro só. O Pregador é duro com o riso, que ele chama de \"loucura\" (v. 2), e se pergunta o que a alegria realiza. Mesmo assim, ele não condena as coisas em si: casas, jardins e música aparecem como obras e delícias que ele reuniu. O problema aparece quando esperamos que elas bastem para sustentar uma vida. Ele testa tudo isso e conta o que encontrou.",
+    "O versículo 10 é o coração da cena: \"Tudo o que os meus olhos desejaram, eu não lhes neguei\". Ele teve alegria de verdade no trabalho, e o texto admite isso: essa foi a sua \"porção\". Só que alegria não é o mesmo que sentido. No versículo 11 ele para e olha para trás: \"tudo era vaidade e um correr atrás do vento\". A imagem é boa: quem corre atrás do vento se cansa, e nunca fecha a mão sobre ele. Uma leitura possível é que cada conquista promete saciar e logo pede a próxima. Isso é interpretação nossa, não está dito assim no texto.",
+    "Jesus faz uma pergunta parecida: \"de que adianta ao homem ganhar o mundo inteiro e perder a sua vida?\" (Mc 8:36). O Pregador a vive na prática, e a conclusão é próxima. A questão não é ter ou não ter. É a pergunta sobre o que realmente sustenta a vida. Isso não é culpa, é um convite. Se o desejo nunca se satisfaz com coisas, talvez ele aponte para algo maior do que elas."
+   ],
+   "palavra_chave": {
+    "termo": "Vaidade (hebraico hebel)",
+    "texto": "A palavra traduzida por \"vaidade\" (v. 11) significa, em sentido básico, ‘sopro’ ou ‘vapor’. Ela sugere algo que existe, mas não se pode segurar nem guardar. É uma das palavras mais repetidas em Eclesiastes. Por isso muitos tradutores preferem ideias como ‘fumaça’ ou ‘passageiro’, em vez de ‘inútil’."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      55,
+      2,
+      2
+     ],
+     "texto": "Isaías pergunta por que gastar dinheiro \"naquilo que não é pão\" e o trabalho \"naquilo que não satisfaz\". É a mesma fome do Pregador, que trabalha muito e continua sem se saciar. Aqui, porém, vem o convite a ouvir e comer o que é bom."
+    },
+    {
+     "ref": [
+      "PSA",
+      127,
+      1,
+      1
+     ],
+     "texto": "\"Se o SENHOR não edificar a casa, em vão trabalham os que a edificam.\" O salmo toca a mesma questão das casas e obras de Eclesiastes, mas com Deus no centro."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      15,
+      15
+     ],
+     "texto": "Jesus diz que a vida de um homem não consiste na abundância dos bens que ele possui. É próximo da conclusão do Pregador, dita em uma só frase."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      19,
+      20
+     ],
+     "texto": "Jesus fala de tesouros na terra, onde a traça e a ferrugem destroem, e convida a acumular tesouros no céu. É o outro lado da prata e do ouro que o Pregador juntou."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O livro chama o autor de ‘Pregador’ (em hebraico, Coélet). Muitos o ligam a Salomão, por causa da menção a um rei em Jerusalém. Outros estudiosos veem na figura de rei um recurso literário, e o debate segue aberto."
+   },
+   "pergunta": "O que eu ainda acho que, se conseguir, finalmente vai me bastar?",
+   "pergunta_grupo": "Em que momento uma conquista nossa trouxe alegria, mas não trouxe o sentido que esperávamos?",
+   "pratica": "Escolha hoje algo que você deseja muito. Escreva em uma frase o que espera sentir quando o tiver. Depois ore sobre essa expectativa, com sinceridade.",
+   "oracao": "Deus, tu conheces os desejos dos meus olhos e a fome que não passa. Mostra-me o que realmente me sustenta. Que eu goze os teus dons sem pedir a eles o que só tu podes dar. Amém.",
+   "frase": "De que adianta ao homem ganhar o mundo inteiro e perder a sua vida? (Mc 8:36)"
+  },
+  {
+   "titulo": "Comer, beber e ver o bem no trabalho",
+   "passagem": [
+    "ECC",
+    2,
+    18,
+    26
+   ],
+   "chave": [
+    "ECC",
+    2,
+    24
+   ],
+   "apoio": [],
+   "abertura": "Você já foi dormir com o corpo exausto e a cabeça ainda no trabalho? O Pregador conhece essa noite. Ele não esconde o cansaço nem a raiva, e é justamente aí que encontra uma descoberta simples e inesperada.",
+   "contexto": "Eclesiastes é um livro de reflexão. Um \"Pregador\" olha a vida \"debaixo do sol\", isto é, como ela se vê da perspectiva humana, e testa o que realmente satisfaz. Nos versículos anteriores ele falou de seus projetos, de sua sabedoria e de suas conquistas. Agora ele encara um fato duro: tudo o que construiu ficará para outra pessoa, e ele não controla quem será. A palavra repetida, \"vaidade\", traduz um termo hebraico que lembra sopro ou vapor: algo que passa e não se agarra. Muitos leitores entendem que o livro não despreza o trabalho, mas examina o peso que colocamos sobre ele.",
+   "ensinamento": [
+    "O texto começa com uma confissão forte: \"Odiei todo o trabalho no qual me esforcei debaixo do sol\" (v. 18). O motivo não é preguiça. Ele trabalhou com sabedoria e habilidade, e justamente por isso dói pensar que o fruto irá para um homem que \"não trabalhou por ela\" (v. 21). Depois vem a pergunta que muita gente faz às três da manhã: \"o que o homem obtém de todo o seu trabalho e do esforço do seu coração\" (v. 22). A resposta é honesta: dias de sofrimento e um coração que, \"mesmo à noite\", não descansa (v. 23). A Bíblia deixa espaço para esse cansaço, sem repreender quem o sente.",
+    "Então a virada: \"Não há nada melhor para o homem do que comer e beber, e fazer a sua alma desfrutar do bem no seu trabalho\" (v. 24). O Pregador não abandona o trabalho nem promete que ele resolverá tudo. Ele muda o olhar. O trabalho deixa de ser uma conquista a ser guardada para sempre e passa a ser uma porção a ser recebida. A refeição, o gole de água, a tarefa bem feita são coisas pequenas e reais, e estão ao alcance hoje. Não dependem de quem herdará o que ficou.",
+    "E ele acrescenta: \"isso vem da mão de Deus\" (v. 24). Desfrutar não é um troféu de quem se esforçou mais; o texto o apresenta como algo que vem de Deus. O versículo 26 vai além e diz que Deus dá sabedoria, conhecimento e alegria ao homem que lhe agrada, enquanto ao pecador dá o trabalho de ajuntar e amontoar, e o Pregador conclui que isso também é \"um correr atrás do vento\". Cristãos de diferentes tradições leem esse versículo de modos variados, e ele pede cuidado: não deve ser usado para julgar quem está cansado ou sem alegria. O ponto central é que a alegria não nasce de acumular, e sim de viver diante de Deus. Isso não é desculpa para largar as responsabilidades. É um convite a trabalhar sem fazer da tarefa o juiz do nosso valor."
+   ],
+   "palavra_chave": {
+    "termo": "Vaidade (hebraico hevel)",
+    "texto": "A palavra traduzida por \"vaidade\" (v. 19) significa, no sentido literal, sopro ou vapor. É algo real, mas que não se pode segurar. No livro, ela não quer dizer orgulho, e sim a natureza passageira das coisas debaixo do sol."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      127,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que é inútil levantar de madrugada e ficar acordado até tarde, comendo o pão do trabalho árduo, pois Deus dá sono aos seus amados. Dialoga com o coração que não descansa à noite."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      34,
+      34
+     ],
+     "texto": "Jesus ensina a não andar ansioso com o dia de amanhã. Combina com a ideia de receber o hoje como porção, sem carregar tudo o que ainda falta."
+    },
+    {
+     "ref": [
+      "GEN",
+      3,
+      19,
+      19
+     ],
+     "texto": "O texto liga o pão ao suor do rosto. Ajuda a entender por que o Pregador sente o trabalho como peso."
+    },
+    {
+     "ref": [
+      "ECC",
+      5,
+      18,
+      18
+     ],
+     "texto": "O Pregador repete a descoberta: comer, beber e desfrutar do bem do trabalho durante os dias da vida que Deus dá. Mostra que não é um pensamento passageiro, mas um fio que atravessa o livro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como ler o v. 26, em que Deus dá ao pecador \"o trabalho de ajuntar e amontoar\" para o dar a quem agrada a Deus. Alguns veem uma afirmação de que Deus recompensa os que lhe agradam. Outros notam que o versículo termina com \"vaidade e um correr atrás do vento\" e entendem que o Pregador está apenas registrando o que observa, sem explicar tudo."
+   },
+   "pergunta": "Consigo desfrutar de uma refeição ou de uma tarefa como presente, sem pensar no que ainda falta?",
+   "pergunta_grupo": "Em que momentos o trabalho nos toma o descanso? O que ajuda cada um a receber o dia como dom?",
+   "pratica": "Hoje, faça uma refeição sem celular e sem pensar na lista de tarefas. Antes de comer, agradeça em voz baixa por ela.",
+   "oracao": "Senhor, tu conheces as noites em que meu coração não descansa. Tira de mim o peso de provar quem sou pelo que produzo. Ensina-me a receber o pão e a tarefa de hoje como dons da tua mão. Amém.",
+   "frase": "Não há nada melhor do que desfrutar do bem no próprio trabalho: isso vem da mão de Deus. (Ec 2:24)"
+  },
+  {
+   "titulo": "Um tempo para cada coisa",
+   "passagem": [
+    "ECC",
+    3,
+    1,
+    15
+   ],
+   "chave": [
+    "ECC",
+    3,
+    11
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo já se perguntou: por que isso está acontecendo agora? Eclesiastes não responde com uma fórmula. Ele faz um poema com pares de opostos e deixa a vida inteira passar diante de nós. Leia devagar e procure o par que descreve o seu momento.",
+   "contexto": "O livro é atribuído ao Pregador, que olha a vida ‘debaixo do sol’ e se pergunta que proveito há em tanto esforço. O capítulo 3 abre com um dos poemas mais conhecidos da Bíblia: catorze pares de tempos, de nascer e morrer até guerra e paz (v. 1-8). Logo depois vem a pergunta que muda o tom: \"Que proveito tem aquele que trabalha naquilo em que se esforça?\" (v. 9). O poema não manda escolher um lado de cada par. Ele constata que a vida tem estações, e que nem sempre somos nós que as escolhemos.",
+   "ensinamento": [
+    "O poema começa afirmando: \"Para tudo há uma época, e um tempo para todo propósito debaixo do céu\" (v. 1). Os pares incluem o que doe e o que alegra: chorar e rir, prantear e dançar, calar e falar (v. 4,7). Nenhum é tratado como erro. Aceitar a estação atual não é fingir que ela é boa. É reconhecer que ela existe e que não precisa ser a única. Quem chora agora não está fora do poema, e quem dança também não está para sempre.",
+    "No v. 11 o Pregador diz duas coisas que parecem puxar em sentidos opostos: \"Ele fez tudo belo no seu tempo\" e Deus \"colocou a eternidade no coração deles\". Ao mesmo tempo, o homem \"não pode descobrir a obra que Deus fez desde o princípio até o fim\". Há beleza em cada estação, mas ela não é o quadro completo. Temos um desejo de algo que dure, e nada debaixo do sol o satisfaz por inteiro. Esse desejo não é defeito: é um sinal de que fomos feitos para mais do que o momento presente.",
+    "O que fazer enquanto isso? O Pregador responde de modo simples: alegrar-se, fazer o bem, comer, beber e desfrutar do fruto do trabalho, \"isso é dom de Deus\" (v. 12-13). E lembra que \"tudo o que Deus faz durará para sempre\" (v. 14), para que os homens temam diante dele. Esse temor, na Bíblia, tem a ver com reverência e confiança, não com pânico. Viver o tempo presente com gratidão e deixar a obra inteira nas mãos de quem a vê do começo ao fim."
+   ],
+   "palavra_chave": {
+    "termo": "Eternidade (hebraico olam)",
+    "texto": "A palavra traduzida por \"eternidade\" (v. 11) é olam, que pode indicar tempo muito longo, sem limite visível, ou o que é duradouro. Aqui ela sugere que o coração humano tem uma noção de algo maior que o tempo contado em estações. Os estudiosos discutem o alcance exato do termo neste verso, mas a ideia geral de um anseio além do presente é amplamente aceita."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      90,
+      12,
+      12
+     ],
+     "texto": "\"Ensina-nos a contar os nossos dias\", pede o salmo, a fim de ganharmos um coração sábio. É a mesma sabedoria de Eclesiastes: reconhecer o tempo que temos."
+    },
+    {
+     "ref": [
+      "PSA",
+      30,
+      5,
+      5
+     ],
+     "texto": "O salmista diz que o choro pode durar uma noite, e a alegria vem pela manhã. É uma imagem boa do poema: o pranto tem seu tempo, mas não é a última palavra."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      15,
+      15
+     ],
+     "texto": "Paulo manda alegrar-se com os que se alegram e chorar com os que choram. Aplica o poema à vida em comunidade: nem todos estão na mesma estação."
+    },
+    {
+     "ref": [
+      "GEN",
+      1,
+      31,
+      31
+     ],
+     "texto": "Deus viu tudo o que fez, e era muito bom. Ecoa o \"tudo belo no seu tempo\" de Eclesiastes: a beleza vem da criação de Deus, não do nosso controle."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O poema dos tempos é formado por catorze pares de opostos, o que dá vinte e oito tempos. Muitos estudiosos notam que o conjunto funciona como um resumo da vida inteira, do nascimento à morte, do trabalho ao descanso, da guerra à paz."
+   },
+   "pergunta": "Que tempo estou vivendo agora, e o que ele me pede: paciência, coragem, silêncio, alegria?",
+   "pergunta_grupo": "Qual par do poema mais descreve a fase em que cada um está, e como o grupo pode caminhar junto nela?",
+   "pratica": "Releia os v. 2-8 e marque o par que descreve o seu momento. Hoje, faça uma coisa pequena que combine com essa estação, sem pressa de sair dela.",
+   "oracao": "Senhor, tu fazes tudo belo no seu tempo. Ensina-me a receber a estação em que estou, sem achar que ela é para sempre. Guarda o meu coração, que deseja eternidade, e dá-me alegria no dia de hoje. Amém.",
+   "frase": "Deus fez tudo belo no seu tempo e pôs a eternidade no coração. (Ec 3:11)"
+  },
+  {
+   "titulo": "Um punhado com tranquilidade",
+   "passagem": [
+    "ECC",
+    4,
+    1,
+    8
+   ],
+   "chave": [
+    "ECC",
+    4,
+    6
+   ],
+   "apoio": [],
+   "abertura": "O Pregador olha ao redor e não desvia o olhar. Vê lágrimas sem consolo, pessoas que trabalham para superar o vizinho e alguém que trabalha sem parar, sozinho. No meio disso, uma frase simples sobre ter pouco e viver em paz.",
+   "contexto": "Eclesiastes é um livro de sabedoria que examina a vida \"debaixo do sol\", isto é, a vida como a vemos, sem atalhos. O Pregador observa, testa e anota o que encontra. Neste trecho ele olha para três cenas: a opressão (v. 1-3), a competição (v. 4-6) e a solidão de quem só trabalha (v. 7-8). A palavra traduzida por \"vaidade\" fala de algo passageiro, como vapor. A expressão \"correr atrás do vento\" aparece várias vezes no livro. O tom aqui é de honestidade, não de desespero: o texto nomeia a dor antes de oferecer qualquer saída.",
+   "ensinamento": [
+    "O Pregador começa pela injustiça, e a frase se repete dentro do próprio v. 1: \"eles não tinham consolador\". Não há aqui um discurso que explique a dor ou a embrulhe. Há lágrimas, poder do lado de quem oprime e ninguém por perto para consolar. Ele chega a dizer que os mortos parecem melhor do que os vivos (v. 2-3). Essa frase é dura, e a Bíblia a deixa ficar. Ela mostra que a fé não precisa fingir que o sofrimento é pequeno. Quem lê com o coração pesado encontra aqui alguém que o entende.",
+    "Depois vem uma observação sobre o trabalho: muito do que se faz nasce da inveja do próximo (v. 4). Quando o motivo é ganhar do vizinho, nada basta. Então o texto diz: \"O tolo cruza as mãos e arruína a si mesmo\" (v. 5). Muitos leitores veem aí o contraste com o trabalho sem descanso, mas o versículo diz apenas isso: cruzar as mãos leva à ruína. Em seguida vem o provérbio: \"Melhor é um punhado com tranquilidade, do que dois punhados com fadiga e um correr atrás do vento\" (v. 6). Não parece ser elogio à preguiça nem à ambição sem fim, mas a um trabalho que cabe na medida de uma vida em paz.",
+    "O último retrato é o de um homem sozinho, sem filho nem irmão, cujo trabalho não tem fim (v. 8). Ele mesmo pergunta: \"Para quem, então, eu trabalho e privo a minha alma do prazer?\" (v. 8). A pergunta chega tarde, mas é a pergunta certa. Trabalho sem relações perde o destino. O texto não condena o esforço, aponta para o que ele serve. Um punhado com tranquilidade é, em parte, um punhado que se pode dividir com alguém."
+   ],
+   "palavra_chave": {
+    "termo": "Vaidade (hebraico hevel)",
+    "texto": "A palavra hebraica hevel significa literalmente ‘sopro’ ou ‘vapor’. Ela aparece muitas vezes em Eclesiastes para falar do que é breve e não se pode segurar. Aqui, ela descreve o trabalho movido pela inveja (v. 4) e o trabalho sem fim de quem está só (v. 8). A ideia não é que tudo seja inútil, mas que nada disso pode ser agarrado como se fosse eterno."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ECC",
+      4,
+      9,
+      10
+     ],
+     "texto": "Logo depois deste trecho, o Pregador responde ao homem solitário: é melhor serem dois do que um, porque, se caírem, um levantará o seu companheiro. É a resposta direta à pergunta do v. 8."
+    },
+    {
+     "ref": [
+      "PRO",
+      15,
+      16,
+      16
+     ],
+     "texto": "O provérbio diz que é melhor o pouco com o temor do SENHOR do que um grande tesouro com inquietação. Tem a mesma lógica do punhado com tranquilidade."
+    },
+    {
+     "ref": [
+      "PRO",
+      6,
+      10,
+      11
+     ],
+     "texto": "Fala de um pouco de sono e de cruzar as mãos para dormir, e diz que a pobreza chega como um assaltante. Ajuda a entender o tolo de Eclesiastes 4:5, que cruza as mãos e se arruína."
+    },
+    {
+     "ref": [
+      "PSA",
+      127,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que é inútil levantar de madrugada e ficar acordado até tarde, comendo o pão do trabalho árduo, pois Deus dá sono aos seus amados. Reforça que o trabalho sem descanso não é o melhor caminho: o descanso também é dom."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      28
+     ],
+     "texto": "Jesus convida os cansados e sobrecarregados a virem a ele e promete descanso. Para quem lê Eclesiastes 4, é um convite que responde ao cansaço do correr atrás do vento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como ler o tom de Eclesiastes. Alguns o veem como um livro de ceticismo honesto, que expõe os limites da vida sem Deus. Outros o veem como um guia que, ao mostrar o que é passageiro, ensina a receber com gratidão o que é dado. Tradições cristãs e judaicas leem o livro de ambos os modos."
+   },
+   "pergunta": "O que seria, para você, um punhado com tranquilidade? E que trabalho seu está movido mais pela comparação do que pela necessidade?",
+   "pergunta_grupo": "Onde vemos hoje pessoas oprimidas sem consolador, e o que nossa comunidade pode fazer para ser uma presença de consolo?",
+   "pratica": "Escreva em um papel o que você chama de ‘suficiente’ nesta fase da vida. Depois, escolha uma pessoa e reserve hoje um tempo para ficar com ela, sem pressa.",
+   "oracao": "Deus, tu vês as lágrimas que ninguém consola. Consola quem hoje chora e me faz atento a quem sofre perto de mim. Livra-me da inveja que me faz correr sem rumo. Ensina-me a trabalhar com medida, a descansar e a partilhar. Amém.",
+   "frase": "Melhor é um punhado com tranquilidade. (Ec 4:6)"
+  },
+  {
+   "titulo": "Quem ama o dinheiro nunca se farta",
+   "passagem": [
+    "ECC",
+    5,
+    10,
+    20
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     19,
+     21
+    ]
+   ],
+   "abertura": "Quase todo mundo já pensou: se eu ganhasse um pouco mais, estaria tranquilo. O Pregador olhou de perto para quem ganhou mais e voltou com uma observação simples e incômoda. Vamos ouvir o que ele viu, sem pressa e sem culpa.",
+   "contexto": "Eclesiastes é o livro em que o Pregador examina a vida \"debaixo do sol\", isto é, como ela se vê da perspectiva humana, com seus limites. Aqui ele trata do dinheiro. Ele não condena quem tem bens nem elogia quem não tem. Ele observa o que a riqueza faz com quem a persegue: ela promete descanso e entrega inquietação. A palavra \"vaidade\" (v. 10), tão repetida no livro, lembra algo como um sopro: passa e não se pode segurar. Perto do fim do trecho, o tom muda. O Pregador deixa de apenas apontar o problema e mostra o que considera bom: receber a vida e o trabalho como dom de Deus.",
+   "ensinamento": [
+    "O Pregador começa com uma lei do desejo: \"Aquele que ama a prata não se satisfará com a prata\" (v. 10). O problema não é ter dinheiro, é amá-lo, esperar dele o que ele não pode dar. Quando os bens aumentam, aumentam também os que os consomem (v. 11). E o dono, muitas vezes, só tem o privilégio de olhar. Depois vem uma imagem cotidiana: \"O sono do trabalhador é doce\", coma ele pouco ou muito, mas a abundância do rico \"não lhe permite dormir\" (v. 12). Isso não faz da pobreza uma virtude. Quem passa necessidade também perde o sono. O ponto é que o sossego não é proporcional à conta bancária.",
+    "Os versículos 13 a 17 falam de um \"mal terrível\": riquezas guardadas que se perdem por infortúnio, deixando as mãos vazias. A conclusão é dura e verdadeira: \"nu ele voltará como veio, e não levará nada pelo seu trabalho\" (v. 15). Quem vive só para acumular acaba comendo \"nas trevas\", com frustração e ira (v. 17). Jesus diz algo parecido no Sermão do Monte: não acumulem tesouros onde a traça e a ferrugem destroem e os ladrões roubam (Mt 6:19). E acrescenta: \"onde estiver o seu tesouro, aí também estará o seu coração\" (Mt 6:21). Os dois textos apontam a mesma direção: aquilo a que nos agarramos acaba nos moldando.",
+    "Então o Pregador oferece a sua descoberta: \"que a pessoa coma e beba, e desfrute do bem em todo o seu trabalho\" (v. 18). E vai além: até quem recebeu riquezas e bens pode recebê-los como \"dom de Deus\" (v. 19). Repare que ele não manda largar tudo. Ele convida a desfrutar com gratidão, em vez de acumular com medo. Quem vive assim, diz o v. 20, não fica remoendo os dias da vida, porque Deus o ocupa com a alegria do coração. Riqueza recebida como dom pode ser aberta e partilhada. Riqueza tratada como garantia vira peso."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JOB",
+      1,
+      21,
+      21
+     ],
+     "texto": "Jó diz que saiu nu do ventre da mãe e nu voltará. É a mesma verdade de Eclesiastes 5:15, dita por alguém que perdeu tudo e ainda assim bendisse a Deus."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      7,
+      8
+     ],
+     "texto": "Paulo escreve que nada trouxemos ao mundo e nada podemos levar dele, e que podemos nos contentar com alimento e roupa. Ecoa o v. 15 e leva a lição para a vida prática."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      5
+     ],
+     "texto": "O texto aconselha que a vida seja livre do amor ao dinheiro e que a pessoa se contente com o que tem. Responde diretamente ao v. 10, que mostra o amor ao dinheiro como algo que nunca se satisfaz."
+    },
+    {
+     "ref": [
+      "PRO",
+      30,
+      8,
+      9
+     ],
+     "texto": "O sábio pede a Deus nem pobreza nem riqueza, apenas o alimento necessário. Mostra que tanto a falta quanto o excesso trazem perigos, o que evita idealizar qualquer um dos extremos."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      15,
+      15
+     ],
+     "texto": "Jesus diz que a vida de uma pessoa não consiste na abundância dos seus bens. É o mesmo diagnóstico do Pregador, dito pelo Mestre."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A palavra hebraica traduzida por ‘vaidade’, hevel, significa literalmente ‘vapor’ ou ‘sopro’. Muitos estudiosos entendem que o Pregador usa a imagem para dizer que as coisas são passageiras e escapam das mãos, não que sejam sem valor."
+   },
+   "pergunta": "O dinheiro tem me dado sono ou tirado o sono? O que isso diz sobre onde está o meu coração?",
+   "pergunta_grupo": "Como podemos receber o que temos como dom de Deus, sem desprezar quem tem muito e sem fazer da escassez uma virtude?",
+   "pratica": "Hoje, reserve cinco minutos para agradecer a Deus por uma coisa concreta que você tem: uma refeição, um trabalho, um teto. Depois, pense em um gesto de partilha, ainda que pequeno.",
+   "oracao": "Deus, tu és quem dá o pão, o trabalho e o descanso. Livra o meu coração do medo de nunca ter o bastante. Ensina-me a desfrutar com gratidão, a partilhar com alegria e a dormir em paz, confiando em ti. Amém.",
+   "frase": "Coma e beba, e desfrute do bem em todo o seu trabalho: este é o dom de Deus. (Ec 5:18-19)",
+   "chave": [
+    "ECC",
+    5,
+    10
+   ]
+  },
+  {
+   "titulo": "Lance o seu pão sobre as águas",
+   "passagem": [
+    "ECC",
+    11,
+    1,
+    10
+   ],
+   "chave": [
+    "ECC",
+    11,
+    1
+   ],
+   "apoio": [
+    [
+     "2CO",
+     9,
+     6,
+     7
+    ]
+   ],
+   "abertura": "Ninguém controla o futuro. Nem o clima, nem o mercado, nem o dia de amanhã. O Pregador sabe disso e não responde com medo nem com paralisia. Ele responde com um convite: abra a mão, semeie, reparta e siga em frente, mesmo sem garantias.",
+   "contexto": "Eclesiastes é o livro do Pregador, que olha a vida 'debaixo do sol' e admite o que não sabemos. Nos capítulos anteriores, ele mostrou que o esforço humano nem sempre traz o resultado esperado. Aqui, perto do fim, tira uma conclusão prática. Como não dá para prever o que virá, o caminho não é encolher-se, e sim agir com generosidade e coragem. As imagens vêm do campo e do comércio: pão lançado sobre as águas, sementes jogadas na terra, nuvens e vento. Muitos estudiosos veem no v. 1 uma imagem de investimento arriscado no comércio marítimo, mas outros a leem como simples generosidade. O texto permite as duas leituras. Na segunda metade, o foco passa para a juventude e a alegria, sempre sob o olhar de Deus.",
+   "ensinamento": [
+    "O v. 1 manda lançar o pão sobre as águas, com a promessa de que você o encontrará \"depois de muitos dias\". O v. 2 pede: \"Dê uma porção a sete, sim, até mesmo a oito\". A razão não é ingenuidade, é realismo: \"você não sabe que mal haverá sobre a terra\". Pode-se entender que quem reparte hoje cria laços e reservas de bondade para os dias difíceis, mas isso é uma interpretação, não algo que o versículo afirme. O que o texto diz é que a generosidade é uma forma de sabedoria diante do incerto, não um cálculo para lucrar.",
+    "Depois vem o aviso mais direto: \"Quem observa o vento não semeará; e quem olha para as nuvens não colherá\" (v. 4). Esperar o momento perfeito pode virar desculpa para nunca começar. O v. 5 lembra que não conhecemos \"a obra de Deus, que faz todas as coisas\", e o v. 6 tira a conclusão: \"Pela manhã semeie a sua semente, e à tarde não retenha a sua mão\". O texto dá a razão: você não sabe qual semente prosperará. Como aplicação, podemos dizer que não saber o resultado não é motivo para parar, e pode ser motivo para espalhar mais. Paulo, em outro contexto, fala de semear com fartura e de dar com alegria (2Co 9:6-7). A ligação é de temas parecidos, não uma mesma frase de ideia.",
+    "O trecho termina com a alegria. A luz é doce (v. 7), e quem vive muitos anos deve se alegrar em todos eles (v. 8). Mas o Pregador não separa alegria de responsabilidade: lembra dos dias de trevas (v. 8) e diz que Deus trará a julgamento (v. 9). Isso não é ameaça para estragar a festa. É o que dá peso à alegria: viver bem, sabendo que a vida é breve, que a juventude passa (v. 10) e que nossas escolhas contam. Semear e se alegrar andam juntos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "2CO",
+      9,
+      6,
+      7
+     ],
+     "texto": "Paulo diz que quem semeia com fartura também colherá com fartura e que \"Deus ama quem dá com alegria\". Tem em comum com Eclesiastes a imagem da semeadura e o convite a dar de coração livre, e não por obrigação."
+    },
+    {
+     "ref": [
+      "PRO",
+      11,
+      25,
+      25
+     ],
+     "texto": "Provérbios diz que a alma generosa prospera e que quem rega será também regado. Reforça a ideia de que repartir não esvazia a vida. Não é fórmula de ganho garantido, é um princípio de sabedoria."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "O salmo fala de quem semeia em lágrimas e colhe com alegria. Mostra que semear pode ser difícil e incerto, mas não é em vão."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      9,
+      9
+     ],
+     "texto": "Paulo pede que não nos cansemos de fazer o bem, pois no tempo devido colheremos, se não desistirmos. Responde ao desânimo de quem semeia e ainda não vê resultado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão ‘lançar o pão sobre as águas’ é lida de modos diferentes. Alguns estudiosos a ligam ao comércio por mar, em que se arriscava mercadoria em viagens. Outros veem apenas um gesto de generosidade, que volta de formas inesperadas. O texto não decide, e as duas leituras convergem no convite a agir sem garantias."
+   },
+   "pergunta": "Onde o medo do incerto tem me impedido de semear: em um gesto de generosidade, em um projeto ou em uma reconciliação?",
+   "pergunta_grupo": "Como podemos incentivar uns aos outros a agir com generosidade e coragem, sem esperar condições perfeitas?",
+   "pratica": "Escolha hoje um pequeno gesto que você vinha adiando por medo ou cálculo: uma ajuda, uma mensagem, um primeiro passo. Faça-o sem esperar retorno.",
+   "oracao": "Deus, tu conheces o amanhã que eu não controlo. Livra-me de ficar olhando o vento e as nuvens. Dá-me coragem para semear de manhã e à tarde, mão aberta e coração alegre. Que eu confie em ti, e não nos resultados. Amém.",
+   "frase": "Pela manhã semeie a sua semente, e à tarde não retenha a sua mão. (Ec 11:6)"
+  },
+  {
+   "titulo": "Lembre-se do seu Criador",
+   "passagem": [
+    "ECC",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     58,
+     58
+    ]
+   ],
+   "abertura": "O Pregador termina o livro com um convite, e não com uma teoria. Ele fala da juventude e da velhice com imagens que quase se podem ver e ouvir. Depois diz onde tudo isso desemboca. Leia devagar, no ponto da vida em que você está.",
+   "contexto": "Eclesiastes repete, do começo ao fim, a palavra ‘vaidade’, que fala de algo passageiro como o vento. No capítulo 12, o Pregador faz um último apelo. Os versículos 2 a 6 descrevem o envelhecimento com imagens poéticas. Muitos estudiosos leem os ‘guardas da casa’ como braços e mãos que tremem, os ‘homens fortes’ como pernas que se curvam e as ‘moedoras’ como os dentes que ficam poucos. Outros leitores veem nelas uma casa que se fecha, sem fixar cada detalhe. Por isso convém ler como poesia, não como uma tabela. Nos versículos 9 a 14, uma voz que parece ser a de um editor ou discípulo resume o livro e fecha com a conclusão.",
+   "ensinamento": [
+    "O convite vem primeiro: \"Lembre-se também do seu Criador nos dias da sua juventude\" (v. 1). Lembrar, na Bíblia, não é só recordar um fato. É voltar o coração e a vida para alguém. O Pregador pede isso enquanto há força, antes dos dias em que se dirá: \"Não tenho neles prazer\". Não é uma ameaça. É um aviso carinhoso de quem já viu que o tempo passa depressa.",
+    "Depois vêm as imagens. O sol e a luz se escurecem, as portas da rua se fecham, o desejo falha, e \"a amendoeira florescer\" (v. 5) entra na lista como mais um sinal da idade. O cordão de prata se rompe, a taça de ouro se quebra. Tudo é frágil e belo ao mesmo tempo. No fim, \"o pó volte à terra, como era, e o espírito volte a Deus, que o deu\" (v. 7). A vida não termina num vazio. Ela volta à mão de quem a deu. Isso muda o peso do ‘vaidade de vaidades’ do v. 8: o que passa não é tudo o que existe.",
+    "A conclusão é simples: \"Tema a Deus e guarde os seus mandamentos; pois este é todo o dever do homem\" (v. 13). Temer a Deus não é viver com medo. É reconhecer quem ele é e viver à altura disso. O v. 14 lembra que Deus vê toda obra, até a escondida. Cristãos leem, em 1 Coríntios 15:58, uma resposta ao Pregador: o trabalho no Senhor ‘não é em vão’. O que Eclesiastes chama de fumaça, Paulo vê nas mãos do Senhor, pela esperança da ressurreição. Cristãos de diferentes tradições vivem essa esperança de formas próprias, mas todos ouvem aqui um convite à confiança."
+   ],
+   "palavra_chave": {
+    "termo": "Vaidade (hebraico hevel)",
+    "texto": "A palavra traduzida por \"vaidade\" (v. 8) quer dizer, literalmente, ‘sopro’ ou ‘vapor’. É algo que existe, mas não se pode segurar. Por isso muitos estudiosos preferem entender o livro como um aviso sobre a brevidade da vida, e não como desprezo por ela."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      7,
+      7
+     ],
+     "texto": "Deus formou o homem do pó da terra e soprou nele o fôlego de vida. O v. 7 do capítulo 12 desfaz esse caminho: o pó volta à terra e o espírito volta a quem o deu."
+    },
+    {
+     "ref": [
+      "GEN",
+      3,
+      19,
+      19
+     ],
+     "texto": "\"Porque você é pó, e ao pó você retornará.\" O Pregador ecoa essa sentença antiga ao falar do fim da vida, sem fingir que ela não existe."
+    },
+    {
+     "ref": [
+      "PSA",
+      90,
+      12,
+      12
+     ],
+     "texto": "O salmo pede a Deus: \"Ensina-nos a contar os nossos dias, para que alcancemos um coração de sabedoria.\" É o mesmo espírito do convite do Pregador à juventude."
+    },
+    {
+     "ref": [
+      "PRO",
+      1,
+      7,
+      7
+     ],
+     "texto": "\"O temor do SENHOR é o princípio do conhecimento.\" Aqui o Pregador chama ao temor de Deus no fim do livro, e Provérbios o põe no começo do caminho da sabedoria. As duas pontas se tocam, ainda que cada livro tenha o seu modo de falar."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      58,
+      58
+     ],
+     "texto": "Paulo diz que o trabalho no Senhor não é em vão. Para quem lê Eclesiastes com olhos cristãos, é uma resposta à pergunta de que adianta tanto esforço debaixo do sol."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os estudiosos discutem quem fala nos versículos 9 a 14. Alguns pensam que é um editor ou discípulo falando sobre o Pregador em terceira pessoa. Outros entendem que o próprio autor resume a sua obra. O texto não resolve a questão."
+   },
+   "pergunta": "O que significa, na fase da vida em que estou, lembrar do meu Criador de forma concreta?",
+   "pergunta_grupo": "Como cada idade presente no grupo, da juventude à velhice, pode viver o convite do v. 1 de modo diferente?",
+   "pratica": "Hoje, separe cinco minutos de silêncio. Leia o v. 1 e diga a Deus, com palavras simples, uma coisa que você quer fazer com a força que tem agora.",
+   "oracao": "Criador meu, tu me deste o fôlego e um dia o receberás de volta. Ensina-me a contar os meus dias sem medo. Que eu me lembre de ti na força e na fraqueza, e faça o meu trabalho confiando em ti. Amém.",
+   "frase": "Tema a Deus e guarde os seus mandamentos; pois este é todo o dever do homem. (Ec 12:13)",
+   "chave": [
+    "ECC",
+    12,
+    13
+   ]
+  }
+ ],
+ "cover": "lago",
+ "deuterocanonico": false
+}

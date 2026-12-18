@@ -1,0 +1,187 @@
+{
+ "slug": "paz-para-a-mente",
+ "title": "Aquietem-se: paz para a cabeça que não desliga",
+ "family": "necessidades",
+ "category": "paz",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a52",
+  "#4d6c73",
+  "#dcecee"
+ ],
+ "cover": "lago",
+ "minutes": 10,
+ "description": "Sete passos curtos para aprender a entregar o que não depende de você e a descansar.",
+ "need": "Preocupação demais, sono curto, pensamento que não para.",
+ "introducao": "Há dias em que a cabeça não desliga: preocupações se repetem, o sono encurta e tudo parece urgente. A Bíblia não promete uma vida sem problemas, mas oferece palavras e práticas para quem está assim. Os salmos falam de uma alma aquietada como criança no colo, de um pastor que conduz, de um refúgio quando a terra treme e de um sono em paz. Paulo e Pedro ensinam a transformar preocupação em oração, e Jesus convida os cansados a descansar. Esta trilha propõe sete passos curtos para entregar o que não depende de você. Se a ansiedade estiver pesada demais, procure também ajuda profissional.",
+ "levar": [
+  "Transformar preocupações em oração concreta, com gratidão.",
+  "Distinguir o que depende de você do que pode ser entregue a Deus.",
+  "Adotar pequenas práticas de silêncio e descanso no dia a dia."
+ ],
+ "encerramento": "Você passou sete dias aprendendo a entregar, a orar em vez de remoer e a deitar em paz. A cabeça ainda vai acelerar às vezes, e tudo bem. Volte a estes salmos quando precisar e lembre que Deus cuida de você também enquanto você dorme.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Um coração sem pretensão",
+   "passagem": [
+    "PSA",
+    131,
+    1,
+    3
+   ],
+   "apoio": [
+    [
+     "MAT",
+     18,
+     3,
+     4
+    ]
+   ],
+   "foco": "Um dos cânticos de subida, cantados por peregrinos a caminho de Jerusalém, compara a alma a uma criança desmamada e tranquila no colo da mãe. A lição distingue querer respostas de querer presença e convida a entregar uma preocupação grande demais para hoje.",
+   "chave": [
+    "PSA",
+    131,
+    2
+   ]
+  },
+  {
+   "titulo": "O Pastor que conduz",
+   "passagem": [
+    "PSA",
+    23,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "JHN",
+     10,
+     11,
+     14
+    ]
+   ],
+   "foco": "Salmo atribuído a Davi, que foi pastor: Deus guia, alimenta e protege como um pastor faz com o rebanho. A lição observa os verbos do que o pastor faz e o que o salmista faz em troca, e pergunta o que sustenta você hoje.",
+   "chave": [
+    "PSA",
+    23,
+    1
+   ]
+  },
+  {
+   "titulo": "Aquietem-se",
+   "passagem": [
+    "PSA",
+    46,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     26,
+     3,
+     4
+    ]
+   ],
+   "foco": "Um povo cercado por ameaças canta que Deus é refúgio mesmo que a terra trema, e o salmo termina com um convite a parar. A lição pergunta o que acontece com o medo quando o foco muda de lugar.",
+   "chave": [
+    "PSA",
+    46,
+    10
+   ]
+  },
+  {
+   "titulo": "Orar em vez de remoer",
+   "passagem": [
+    "PHP",
+    4,
+    4,
+    9
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     31,
+     33
+    ]
+   ],
+   "foco": "Preso, Paulo escreve aos filipenses sobre alegria e ensina a apresentar os pedidos a Deus com gratidão. A lição observa a ordem entre pedir, agradecer e pensar, e o que muda quando a gratidão entra no meio do pedido.",
+   "chave": [
+    "PHP",
+    4,
+    6
+   ]
+  },
+  {
+   "titulo": "Largar o peso",
+   "passagem": [
+    "1PE",
+    5,
+    6,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     55,
+     22,
+     22
+    ]
+   ],
+   "foco": "Pedro escreve a cristãos que enfrentavam hostilidade: entregar as ansiedades a Deus, que cuida, vem junto de um convite a ficar atento e firme. A lição lembra que entregar a Deus não exclui pedir ajuda a pessoas de confiança.",
+   "chave": [
+    "1PE",
+    5,
+    7
+   ]
+  },
+  {
+   "titulo": "Descanso para os cansados",
+   "passagem": [
+    "MAT",
+    11,
+    28,
+    30
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     29,
+     31
+    ]
+   ],
+   "foco": "Jesus convida os cansados e sobrecarregados e fala de um jugo, a peça de madeira que unia animais para puxar juntos. A lição observa que ele não promete ausência de peso, mas companhia para carregá-lo. O que você pode adiar ou dividir nesta semana?",
+   "chave": [
+    "MAT",
+    11,
+    28
+   ]
+  },
+  {
+   "titulo": "Dormir em paz",
+   "passagem": [
+    "PSA",
+    4,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "PSA",
+     127,
+     2,
+     2
+    ]
+   ],
+   "foco": "Numa noite difícil, o salmista fala com Deus em meio à pressão e termina deitando-se em paz. A lição observa a mudança entre o começo e o fim do salmo e propõe, antes de dormir, nomear uma dor, uma gratidão e o que fica para amanhã.",
+   "chave": [
+    "PSA",
+    4,
+    8
+   ]
+  }
+ ]
+}

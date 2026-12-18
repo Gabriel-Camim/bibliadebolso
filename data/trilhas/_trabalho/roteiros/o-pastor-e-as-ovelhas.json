@@ -1,0 +1,157 @@
+{
+ "slug": "o-pastor-e-as-ovelhas",
+ "title": "O pastor que conhece cada nome",
+ "family": "imagens",
+ "category": "jesus",
+ "icon": "path",
+ "colors": [
+  "#33402f",
+  "#52634b",
+  "#f1e6c6"
+ ],
+ "cover": "ovelha",
+ "minutes": 10,
+ "description": "De Jacó, pastoreado a vida inteira, até o Supremo Pastor: a imagem do pastor atravessa a Bíblia e chega em Jesus, o pastor que busca a ovelha perdida.",
+ "need": "Você se sente perdido, sem direção ou cuidado, e quer saber como Deus guia o seu povo.",
+ "introducao": "Num povo de pastores, ninguém precisava explicar a imagem: o pastor conhece cada ovelha, vai à frente, procura a que se perdeu, defende o rebanho dos lobos. Por isso a Bíblia usa essa figura para falar de Deus e também de quem lidera. Esta trilha começa com Jacó chamando Deus de seu pastor, passa por Moisés pedindo um líder para o povo, pelo pastor prometido em Belém e por Ezequiel, que denuncia pastores que só se aproveitam do rebanho e anuncia que o próprio Deus vai pastorear. Chega em Jesus, que busca a ovelha desgarrada, e termina com Pedro pedindo aos líderes que pastoreiem sem dominar. A pergunta: de quem é a voz que você segue?",
+ "levar": [
+  "Entender a imagem do pastor no seu contexto bíblico e cultural.",
+  "Ver Deus e Jesus como pastores que conhecem, procuram e dão a vida.",
+  "Avaliar como você lidera e cuida das pessoas que dependem de você."
+ ],
+ "encerramento": "Você ouviu a voz do pastor de Gênesis às cartas de Pedro. Ele conhece você pelo nome, vai à frente e não foge quando o lobo chega. Hoje, pare um momento em silêncio e pergunte que voz tem guiado os seus passos.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "O Deus que me pastoreou",
+   "passagem": [
+    "GEN",
+    48,
+    8,
+    16
+   ],
+   "apoio": [
+    [
+     "PSA",
+     23,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "GEN",
+    48,
+    15
+   ],
+   "foco": "Já velho e quase cego, Jacó abençoa os netos e chama Deus de 'o Deus que tem me pastoreado toda a minha vida até hoje'. É uma das primeiras vezes que a Bíblia usa a imagem do pastor para Deus, na boca de um homem que errou muito e foi conduzido mesmo assim. Ele cruza as mãos e abençoa o mais novo. Pergunta: olhando para trás, onde você percebe que foi pastoreado?"
+  },
+  {
+   "titulo": "Para que não fiquem sem pastor",
+   "passagem": [
+    "NUM",
+    27,
+    12,
+    23
+   ],
+   "apoio": [],
+   "chave": [
+    "NUM",
+    27,
+    17
+   ],
+   "foco": "Moisés sabe que não entrará na terra e, em vez de pedir algo para si, pede um líder que vá à frente do povo, para que ele não fique como ovelhas sem pastor. Deus aponta Josué. Jesus usa a mesma expressão ao ver as multidões. Pergunta: quem vai continuar o cuidado que hoje está nas suas mãos?"
+  },
+  {
+   "titulo": "Um pastor que vem de Belém",
+   "passagem": [
+    "MIC",
+    5,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "MAT",
+     2,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "MIC",
+    5,
+    4
+   ],
+   "foco": "Num tempo de cerco e humilhação, Miqueias anuncia que da pequena Belém sairá um governante que pastoreará na força do Senhor, e ele mesmo será a paz. Mateus cita este texto no nascimento de Jesus. O rei prometido é descrito como pastor, não como conquistador. Pergunta: que tipo de liderança você espera de quem tem poder?"
+  },
+  {
+   "titulo": "Eu mesmo serei o pastor",
+   "passagem": [
+    "EZK",
+    34,
+    1,
+    16
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     11,
+     11
+    ]
+   ],
+   "chave": [
+    "EZK",
+    34,
+    15
+   ],
+   "foco": "Deus denuncia líderes que comem a gordura e não curam as doentes nem buscam as perdidas. Então promete: eu mesmo procurarei, reunirei, darei pastagem e farei repousar. O v. 16 lista o cuidado com a perdida, a ferida e a fraca. Pergunta: que tipo de cuidado você mais precisa receber hoje?"
+  },
+  {
+   "titulo": "Uma ovelha entre cem",
+   "passagem": [
+    "MAT",
+    18,
+    10,
+    14
+   ],
+   "apoio": [
+    [
+     "JHN",
+     10,
+     11,
+     14
+    ]
+   ],
+   "chave": [
+    "MAT",
+    18,
+    14
+   ],
+   "foco": "Em Mateus, a parábola da ovelha perdida é dita aos discípulos e fala dos 'pequeninos' da comunidade: não desprezem nenhum. O pastor deixa as noventa e nove para buscar a que se desgarrou e se alegra ao encontrá-la. Em João, Jesus se diz o bom pastor que conhece as ovelhas e dá a vida por elas. Pergunta: quem está se desgarrando da sua comunidade sem que ninguém perceba?"
+  },
+  {
+   "titulo": "Até o Supremo Pastor aparecer",
+   "passagem": [
+    "1PE",
+    5,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "REV",
+     7,
+     17,
+     17
+    ]
+   ],
+   "chave": [
+    "1PE",
+    5,
+    4
+   ],
+   "foco": "Pedro, que um dia ouviu 'apascenta as minhas ovelhas', pede aos líderes que pastoreiem de boa vontade, sem ganância e sem dominar, sendo exemplo. Todos são chamados à humildade, porque o Supremo Pastor ainda vai se manifestar. O Apocalipse mostra o Cordeiro que pastoreia e leva às fontes de água viva. Pergunta: em que relação você é pastor, e como tem cuidado?"
+  }
+ ]
+}

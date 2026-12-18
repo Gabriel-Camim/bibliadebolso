@@ -1,0 +1,141 @@
+{
+ "slug": "sabedoria-no-cotidiano",
+ "title": "A sabedoria que grita nas ruas",
+ "family": "necessidades",
+ "category": "sabedoria",
+ "icon": "leaf",
+ "colors": [
+  "#575432",
+  "#74764a",
+  "#faebbd"
+ ],
+ "cover": "arvore",
+ "minutes": 10,
+ "description": "Cinco leituras aproximam a sabedoria bíblica de decisões que cabem em um dia comum.",
+ "need": "Decisões pequenas do dia: o que dizer, como reagir, em quem reparar.",
+ "introducao": "A sabedoria bíblica é prática. Não trata só de grandes decisões, mas de como responder a uma provocação, que palavra escolher, quando pedir ajuda, em quem reparar no caminho e o que fazer com as preocupações de amanhã. Tiago, Provérbios, Eclesiastes e Jesus falam dessas coisas com imagens simples: um espelho, uma resposta branda, dois que se levantam, um samaritano que para, aves e flores. Esta trilha percorre cinco leituras que aproximam a sabedoria da Bíblia de decisões que cabem em um dia comum.",
+ "levar": [
+  "Aplicar a sabedoria bíblica a escolhas pequenas do dia a dia.",
+  "Praticar ouvir antes de falar e responder com brandura.",
+  "Reparar em quem precisa de ajuda e aceitar ajuda também."
+ ],
+ "encerramento": "Você passou cinco dias com conselhos práticos: ouvir antes de falar, responder com brandura, aceitar companhia, reparar em quem passa e deixar o amanhã para amanhã. A sabedoria cresce no uso. Escolha uma delas e pratique de novo hoje.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Antes de responder",
+   "passagem": [
+    "JAS",
+    1,
+    19,
+    25
+   ],
+   "apoio": [
+    [
+     "PRO",
+     18,
+     13,
+     13
+    ]
+   ],
+   "foco": "Tiago escreve a cristãos judeus dispersos e começa falando de ouvir e termina falando de fazer, com a imagem de quem se olha no espelho e esquece. A lição convida a esperar antes de responder e a praticar o que ouve.",
+   "chave": [
+    "JAS",
+    1,
+    19
+   ]
+  },
+  {
+   "titulo": "Escolher as palavras",
+   "passagem": [
+    "PRO",
+    15,
+    1,
+    4
+   ],
+   "apoio": [
+    [
+     "COL",
+     4,
+     6,
+     6
+    ]
+   ],
+   "foco": "Provérbios reúne ditos de sabedoria prática de vários autores, muitos atribuídos a Salomão. A lição observa as consequências de cada modo de falar e lembra uma conversa em que a primeira resposta fez diferença.",
+   "chave": [
+    "PRO",
+    15,
+    1
+   ]
+  },
+  {
+   "titulo": "Pedir companhia",
+   "passagem": [
+    "ECC",
+    4,
+    9,
+    12
+   ],
+   "apoio": [
+    [
+     "GAL",
+     6,
+     2,
+     2
+    ]
+   ],
+   "foco": "Um mestre que examina o sentido do trabalho e da vida observa situações concretas em que duas pessoas se ajudam. A lição pergunta qual delas lembra algo que você viveu e convida a pedir ajuda onde você insiste em ir sozinho.",
+   "chave": [
+    "ECC",
+    4,
+    9
+   ]
+  },
+  {
+   "titulo": "Reparar em quem passa",
+   "passagem": [
+    "LUK",
+    10,
+    30,
+    37
+   ],
+   "apoio": [
+    [
+     "LEV",
+     19,
+     33,
+     34
+    ]
+   ],
+   "foco": "Jesus responde à pergunta quem é o meu próximo com a história de um samaritano, num tempo de grande hostilidade entre judeus e samaritanos. A lição observa os verbos de cuidado e o que ele faz depois do primeiro socorro.",
+   "chave": [
+    "LUK",
+    10,
+    37
+   ]
+  },
+  {
+   "titulo": "Deixar o amanhã chegar",
+   "passagem": [
+    "MAT",
+    6,
+    25,
+    34
+   ],
+   "apoio": [
+    [
+     "PRO",
+     27,
+     1,
+     1
+    ]
+   ],
+   "foco": "No Sermão do Monte, Jesus fala a pessoas para quem comida, roupa e o amanhã eram preocupações reais e as convida a olhar aves e flores. A lição liga as imagens à última frase e propõe separar o que pode ser feito hoje do que fica para amanhã.",
+   "chave": [
+    "MAT",
+    6,
+    34
+   ]
+  }
+ ]
+}

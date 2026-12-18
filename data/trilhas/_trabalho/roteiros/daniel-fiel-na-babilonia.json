@@ -1,0 +1,159 @@
+{
+ "slug": "daniel-fiel-na-babilonia",
+ "title": "Daniel: a janela aberta para Jerusalém",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "emblem",
+ "colors": [
+  "#1f3a3d",
+  "#355a5e",
+  "#e6dcb5"
+ ],
+ "cover": "aurora",
+ "minutes": 12,
+ "description": "Sete leituras de Daniel: um jovem exilado que serve a reis estrangeiros sem perder a identidade, ora de janela aberta e recebe força nas visões.",
+ "need": "Você vive ou trabalha num ambiente que não partilha a sua fé e quer ser fiel sem se fechar.",
+ "introducao": "Daniel foi levado jovem para a Babilônia, recebeu outro nome, aprendeu outra língua e serviu na corte de reis que destruíram Jerusalém. O livro mostra como ele e os amigos colaboraram com o império sem se dissolver nele: escolheram com cuidado onde dizer não, oraram juntos, falaram a verdade aos poderosos e mantiveram o hábito de orar três vezes ao dia. A segunda metade do livro traz visões simbólicas que alimentaram a esperança de um povo oprimido. Esta trilha lê os relatos e uma visão, sem datas nem previsões, e pergunta como viver fiel longe de casa.",
+ "levar": [
+  "Aprender com Daniel a servir bem num lugar estranho sem perder a identidade.",
+  "Ver a oração diária como raiz da coragem nos momentos de pressão.",
+  "Ler as visões de Daniel pelos símbolos, como esperança de que os impérios passam e o reino de Deus permanece."
+ ],
+ "encerramento": "Você acompanhou Daniel da mesa do rei à cova dos leões e às visões da noite. Ele não fugiu da Babilônia nem se perdeu nela. Que a sua fidelidade também seja feita de hábitos simples, janelas abertas e confiança no reino que não passa.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Uma decisão à mesa",
+   "passagem": [
+    "DAN",
+    1,
+    3,
+    17
+   ],
+   "apoio": [],
+   "chave": [
+    "DAN",
+    1,
+    8
+   ],
+   "foco": "Levados para a corte, Daniel e os amigos recebem nomes babilônicos e estudam a cultura do império, mas decidem não comer da mesa do rei. Daniel negocia com respeito e propõe um teste. A lição pergunta onde estão os seus limites e como dizer não sem desprezar quem está ao lado."
+  },
+  {
+   "titulo": "O Deus que revela segredos",
+   "passagem": [
+    "DAN",
+    2,
+    17,
+    28
+   ],
+   "apoio": [],
+   "chave": [
+    "DAN",
+    2,
+    22
+   ],
+   "foco": "Ameaçados de morte por causa do sonho do rei, Daniel e os amigos oram juntos, e a resposta vira um cântico de louvor. Diante do rei, Daniel diz que é Deus quem revela, não a sua sabedoria. Com quem você ora quando a crise aperta?"
+  },
+  {
+   "titulo": "O rei que voltou a olhar para o céu",
+   "passagem": [
+    "DAN",
+    4,
+    28,
+    37
+   ],
+   "apoio": [],
+   "chave": [
+    "DAN",
+    4,
+    37
+   ],
+   "foco": "Nabucodonosor se orgulha da Babilônia que construiu, perde o juízo e vive como animal até reconhecer o Altíssimo. A lição fala de orgulho e de humildade recuperada, contada pela boca do próprio rei. O que você considera seu e que na verdade recebeu?"
+  },
+  {
+   "titulo": "A escrita na parede",
+   "passagem": [
+    "DAN",
+    5,
+    17,
+    30
+   ],
+   "apoio": [],
+   "chave": [
+    "DAN",
+    5,
+    27
+   ],
+   "foco": "Belsazar profana os utensílios do templo numa festa, e uma mão escreve na parede. Daniel recusa os presentes e lê a sentença: pesado na balança e achado em falta. A lição pergunta como falar a verdade ao poder sem buscar vantagem."
+  },
+  {
+   "titulo": "Janelas abertas",
+   "passagem": [
+    "DAN",
+    6,
+    10,
+    23
+   ],
+   "apoio": [
+    [
+     "PSA",
+     55,
+     16,
+     17
+    ]
+   ],
+   "chave": [
+    "DAN",
+    6,
+    10
+   ],
+   "foco": "Uma lei proíbe orar a qualquer deus que não o rei, e Daniel continua ajoelhando-se três vezes ao dia, como antes. Lançado aos leões, é preservado; a lição destaca o hábito que já existia antes da crise. Que hábito de fé sustentaria você sob pressão?"
+  },
+  {
+   "titulo": "Por tua misericórdia",
+   "passagem": [
+    "DAN",
+    9,
+    3,
+    19
+   ],
+   "apoio": [
+    [
+     "NEH",
+     1,
+     4,
+     7
+    ]
+   ],
+   "chave": [
+    "DAN",
+    9,
+    18
+   ],
+   "foco": "Já idoso, Daniel lê Jeremias e ora em nome do povo, confessando os pecados na primeira pessoa do plural e pedindo com base na misericórdia de Deus, não em mérito. A lição mostra a oração de quem se coloca junto com o seu povo. Por quem você poderia orar dizendo nós?"
+  },
+  {
+   "titulo": "Muito amado, não tenha medo",
+   "passagem": [
+    "DAN",
+    10,
+    10,
+    19
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     13,
+     14
+    ]
+   ],
+   "chave": [
+    "DAN",
+    10,
+    19
+   ],
+   "foco": "Depois de uma visão que o deixa sem forças, Daniel é tocado e ouve: homem muito amado, não tenha medo, seja forte. As visões do livro, lidas pelos símbolos e sem datas, falam de impérios que passam e de um reino dado a alguém como um filho do homem. A lição pergunta de que toque e de que palavra você precisa para se levantar."
+  }
+ ]
+}

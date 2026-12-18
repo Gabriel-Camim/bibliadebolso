@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% from '_covers.html' import cover_art %}
+{% block title %}{% if book %}Estudos de {{ book_names[book] }}: trilhas e lições{% else %}Estudos por livro da Bíblia{% endif %} · bibliadebolso.com{% endblock %}
+{% block description %}{% if book %}Lições de estudo bíblico sobre {{ book_names[book] }}, com contexto, ensinamento, conexões e uma pergunta para levar ao dia. Abertas, sem cadastro.{% else %}Encontre as lições das trilhas de estudo pelo livro da Bíblia que você quer estudar.{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
+{% block content %}
+<section class="rp-books">
+  <header class="rp-detail-heading">
+    <a class="rp-back" href="{{ url_for('reading_plans.books_index') if book else url_for('reading_plans.index') }}">{{ 'Todos os livros' if book else 'Trilhas de estudo' }}</a>
+    <h1>{% if book %}Estudos de {{ book_names[book] }}{% else %}Estudos por livro{% endif %}</h1>
+    <p>{% if book %}{{ items|length }} lição{{ 'ões' if items|length != 1 else '' }} das trilhas que passam por {{ book_names[book] }}. Cada uma abre o texto, o contexto e uma pergunta para o dia.{% else %}Escolha um livro para ver as lições das trilhas que passam por ele.{% endif %}</p>
+  </header>
+  <ul class="rp-book-list" aria-label="Livros">
+    {% for code, lessons in books.items() %}<li><a href="{{ url_for('reading_plans.book_page', book=code) }}" {% if code == book %}aria-current="page"{% endif %}>{{ book_names[code] }} <b>{{ lessons|length }}</b></a></li>{% endfor %}
+  </ul>
+  {% if items %}
+  <ol class="rp-book-lessons">
+    {% for plan, day, reading in items %}
+    <li><a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=day) }}" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
+      <span class="rp-book-cover">{{ cover_art(plan.cover, 'livro-' ~ plan.slug ~ '-' ~ day, plan.slug) }}</span>
+      <span><small>{{ reading.reference }}</small><strong>{{ reading.title }}</strong><span>{{ plan.title }}, dia {{ day }}{% if plan.deep %} · Estudo profundo{% endif %}</span></span>
+    </a></li>
+    {% endfor %}
+  </ol>
+  {% endif %}
+</section>
+{% endblock %}

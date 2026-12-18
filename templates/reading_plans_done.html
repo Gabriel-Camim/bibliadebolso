@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% block title %}Chegada: {{ plan.title }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
+{% macro br_date(iso) %}{% if iso %}{{ iso[8:10]|int }}/{{ iso[5:7] }}/{{ iso[:4] }}{% endif %}{% endmacro %}
+{% block content %}
+<div class="rp-arrival{{ ' is-gentle' if gentle }}" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
+  <a class="rp-back" href="{{ url_for('reading_plans.index') }}">Trilhas de estudo</a>
+  <header class="rp-arrival-head">
+    <span class="rp-medal" aria-hidden="true">{{ icon(plan.icon, 40) }}</span>
+    <div>
+      <p class="rp-eyebrow">{{ plan.collection }} · {{ plan.readings|length }} dias</p>
+      <h1>Você chegou ao fim de <em>{{ plan.title }}</em></h1>
+      {% if start %}<p class="rp-dates">{% if start == end %}Concluída em {{ br_date(start) }}{% else %}De {{ br_date(start) }} a {{ br_date(end) }}{% endif %}</p>{% endif %}
+    </div>
+  </header>
+
+  {% if closing %}
+  <blockquote class="rp-closing">
+    <p>{{ closing.text }}</p>
+    <cite><a href="{{ url_for('bible.locate', verse_id=closing.id) }}">{{ closing.reference }}</a></cite>
+    <small>{{ closing_line }}</small>
+  </blockquote>
+  {% endif %}
+
+  <section class="rp-reread" aria-labelledby="rp-reread-title">
+    <h2 id="rp-reread-title">Releia seu caminho</h2>
+    <ol>
+      {% for item in plan.readings %}
+      <li>
+        <a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=loop.index) }}"><span class="rp-day-num">{{ loop.index }}</span> {{ item.title }} <small>{{ item.reference }}</small></a>
+        {% if notes.get(item.key) %}<p class="rp-note-text">{{ notes[item.key] }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% if not notes %}<p class="rp-muted">Você não escreveu no caderno desta vez. As anotações aparecem aqui quando existem, e só você as vê.</p>{% endif %}
+  </section>
+
+  <div class="rp-arrival-actions">
+    {% if upcoming %}
+    <a class="rp-next-card" href="{{ url_for('reading_plans.detail', slug=upcoming.slug) }}" style="--cloth:{{ upcoming.colors[0] }};--foil:{{ upcoming.colors[2] }}">
+      <span class="rp-next-spine" aria-hidden="true">{{ icon(upcoming.icon, 22) }}</span>
+      <span><small>Próxima trilha sugerida</small><strong>{{ upcoming.title }}</strong><span>{{ upcoming.readings|length }} dias · {{ upcoming.need }}</span></span>
+    </a>
+    {% else %}
+    <p class="rp-muted">Você concluiu todas as trilhas disponíveis.</p>
+    {% endif %}
+    {% if sharing_on %}
+      {% if shared %}<p class="rp-muted">{{ icon('check', 16) }} Você já compartilhou esta chegada com seus amigos.</p>
+      {% else %}
+      <form method="post" action="{{ url_for('achievements.share') }}" class="rp-share">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="ref" value="t:{{ plan.slug }}">
+        <input type="hidden" name="voltar" value="{{ request.path }}">
+        <label for="rp-share-note">Quer contar para seus amigos? (opcional)</label>
+        <textarea id="rp-share-note" name="body" rows="2" maxlength="500" placeholder="Uma frase sobre o que ficou desta trilha"></textarea>
+        <button class="button secondary">{{ icon('share', 16) }} Compartilhar com amigos</button>
+      </form>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

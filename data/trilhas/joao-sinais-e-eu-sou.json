@@ -1,0 +1,1156 @@
+{
+ "slug": "joao-sinais-e-eu-sou",
+ "title": "João: o pão, a luz e a videira",
+ "family": "livros",
+ "description": "O quarto evangelho pelos seus dois fios: os sete sinais que revelam quem Jesus é e as sete imagens que ele usa para falar de si mesmo.",
+ "need": "Você quer ir além dos episódios e entender o que o Evangelho de João quer mostrar sobre Jesus.",
+ "introducao": "João avisa no fim do livro por que escreveu: Jesus fez muitos outros sinais, mas estes foram escritos para que você creia e, crendo, tenha vida. Em vez de milagres soltos, João escolhe sete sinais, gestos que apontam para além de si mesmos, do vinho em Caná ao túmulo de Lázaro. E costura com eles sete frases em que Jesus diz \"Eu sou\": o pão, a luz, a porta, o pastor, a ressurreição, o caminho, a videira. Quem conhecia as Escrituras ouvia nessas palavras o nome que Deus revelou a Moisés na sarça. Esta trilha percorre o livro em ordem, alternando sinais e imagens, e termina com a pergunta de Tomé.",
+ "levar": [
+  "Ler os milagres de João como sinais que apontam para quem Jesus é.",
+  "Conhecer as sete imagens do \"Eu sou\" e o que cada uma diz sobre a vida com Deus.",
+  "Entender o propósito do livro: crer e ter vida, e não apenas acumular informação."
+ ],
+ "category": "jesus",
+ "icon": "emblem",
+ "colors": [
+  "#2b2d55",
+  "#454982",
+  "#f3e3b3"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Os sinais de João começam numa festa de casamento e terminam diante de um túmulo aberto. Entre eles, Jesus se apresentou como pão, luz, porta, pastor, ressurreição, caminho e videira. João diz que escreveu para que você creia e tenha vida. Que essas sete imagens fiquem com você como sete portas de oração.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Primeiro sinal: vinho numa festa",
+   "passagem": [
+    "JHN",
+    2,
+    1,
+    11
+   ],
+   "chave": [
+    "JHN",
+    2,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     6
+    ]
+   ],
+   "abertura": "O primeiro sinal de Jesus em João não acontece num templo nem diante de uma multidão. Acontece numa festa de casamento, quando o vinho acaba. Leia a cena com atenção a quem percebe a falta e a quem sabe de onde veio o vinho.",
+   "contexto": "Caná da Galileia era uma vila pequena, longe de Jerusalém. Um casamento era uma festa comunitária, e faltar vinho podia causar grande constrangimento à família. João conta que ali havia \"seis talhas de pedra para água, colocadas segundo o costume de purificação dos judeus\" (v. 6). Eram vasos ligados ao costume de purificação. Duas ou três metretas cada uma é uma medida antiga; muitos estudiosos calculam algo entre 80 e 120 litros por talha, mas o cálculo é aproximado. João chama o episódio de \"primeiro de seus sinais\" (v. 11).",
+   "ensinamento": [
+    "Em João, um sinal parece ser mais do que um milagre impressionante: é um gesto que aponta para quem Jesus é. O próprio texto diz que, ao fazer isso, Jesus \"revelou a sua glória; e os seus discípulos creram nele\" (v. 11). Quem entende o sinal não fica só admirado com o vinho: passa a olhar para Jesus. É assim que muitos leitores entendem a palavra 'sinais' no evangelho.",
+    "Maria percebe a falta e diz apenas: \"Eles não têm vinho\" (v. 3). Jesus responde que a sua hora ainda não chegou (v. 4). Mesmo assim, ela diz aos servos: \"Tudo o que ele lhes disser, façam\" (v. 5). Cristãos de diferentes tradições entendem o papel de Maria de maneiras distintas. Há quem veja nessa fala um modelo de intercessão, e há quem a veja como simples orientação para ouvir a Jesus. Todos podem notar que ela aponta para ele e confia sem exigir um resultado.",
+    "Os servos encheram as talhas \"até a borda\" (v. 7), e a água virou vinho. O mestre-sala elogia: \"Você guardou o vinho bom até agora!\" (v. 10). Há muito vinho e de ótima qualidade. Uma leitura possível, que o texto de João não faz por conta própria, é ouvir nisso um eco do banquete de vinhos finos de Isaías (Is 25:6). A alegria da festa não é um detalhe: pode ser lida como um retrato do que Deus quer dar. Repare também que só os servos sabiam de onde vinha o vinho (v. 9). Como aplicação, podemos pensar que quem obedece em silêncio às vezes percebe a obra de Deus antes dos outros."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeion)",
+    "texto": "A palavra traduzida por \"sinais\" (v. 11) é usada por João para os gestos de Jesus. Muitos leitores a entendem como algo que aponta para além de si mesmo, convidando a reconhecer quem Jesus é e a crer nele."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      25,
+      6,
+      6
+     ],
+     "texto": "Isaías anuncia um banquete de \"vinhos finos\" que o SENHOR fará para todos os povos. Não fala de Caná, mas é um eco temático possível: a abundância de vinho em Caná pode ser lida como lembrança dessa promessa de festa generosa."
+    },
+    {
+     "ref": [
+      "JHN",
+      2,
+      23,
+      23
+     ],
+     "texto": "João diz que, em Jerusalém, muitos creram no seu nome ao verem os sinais que ele fazia. Isso mostra que os sinais despertam a fé, tema já presente em Caná."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      30,
+      31
+     ],
+     "texto": "João explica que estes sinais foram escritos \"para que vocês creiam que Jesus é o Cristo\". Isso ajuda a ler o vinho de Caná como convite à fé, não só como curiosidade."
+    },
+    {
+     "ref": [
+      "PSA",
+      104,
+      14,
+      15
+     ],
+     "texto": "O salmista louva a Deus pelo \"vinho que alegra o coração do homem\". A alegria da festa em Caná combina com essa visão da criação como dom."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"No terceiro dia\" (v. 1) é lida de modos diferentes. Alguns leitores a ligam à contagem dos dias anteriores no início de João, outros veem nela um eco simbólico da ressurreição. O texto de João 2:1 não explica, e há diferentes leituras."
+   },
+   "pergunta": "Em que área da sua vida o vinho parece ter acabado, e o que significaria dizer a Jesus apenas: ‘não temos vinho’?",
+   "pergunta_grupo": "O que a atitude dos servos, que obedecem sem entender, ensina sobre confiar em Jesus?",
+   "pratica": "Hoje, diga a Jesus em uma frase simples uma falta que você sente. Depois, faça uma pequena ação concreta que você já sabe que deveria fazer.",
+   "oracao": "Senhor Jesus, tu foste a uma festa e cuidaste de quem passava aperto. Vê a falta que carrego e a que vejo nos outros. Ensina-me a ouvir a tua palavra e a fazer o que me disseres. Amém.",
+   "frase": "Jesus fez este primeiro de seus sinais em Caná da Galileia e revelou a sua glória. (Jo 2:11)"
+  },
+  {
+   "titulo": "Segundo sinal: crer na palavra, de longe",
+   "passagem": [
+    "JHN",
+    4,
+    46,
+    54
+   ],
+   "chave": [
+    "JHN",
+    4,
+    50
+   ],
+   "apoio": [],
+   "abertura": "Um pai com o filho à beira da morte não quer discurso. Quer que alguém vá com ele, depressa. Jesus responde de um jeito inesperado: não vai junto, apenas fala. Repare no que o homem faz com essa palavra.",
+   "contexto": "Jesus volta a Caná da Galileia, onde havia transformado a água em vinho (v. 46). Ali aparece um oficial do rei, alguém ligado à corte, cujo filho estava doente em Cafarnaum. Ao ouvir que Jesus tinha vindo da Judeia para a Galileia, o pai vai até ele e pede que ‘descesse’ e curasse o menino (v. 47). O texto conta esta cura como o segundo sinal que Jesus fez na Galileia (v. 54). Em João, os sinais apontam para quem Jesus é e convidam a confiar nele.",
+   "ensinamento": [
+    "O pedido do pai é urgente: \"Senhor, desça antes que o meu filho morra.\" (v. 49). Ele imagina que Jesus precisa estar ao lado da cama. Antes, Jesus havia dito: \"A menos que vocês vejam sinais e maravilhas, jamais crerão.\" (v. 48). Muitos leitores veem aí um convite a olhar além do espetáculo. O texto não registra discussão nem ofensa da parte do homem. Uma leitura possível é que o desespero dele o leva a insistir no pedido.",
+    "A resposta é curta: \"Pode ir. O seu filho vive.\" (v. 50). Jesus não desce, não toca, não faz cerimônia. E o texto diz: \"O homem creu na palavra que Jesus lhe falou e seguiu o seu caminho.\" Ele não tinha prova nenhuma, só uma frase. Voltou para casa com essa frase como único apoio. É a fé que se põe a caminho antes de ver o resultado.",
+    "A confirmação vem depois. Os servos o encontram com a notícia: \"O seu filho vive!\" (v. 51). Ele pergunta a hora da melhora e descobre que foi a mesma hora em que Jesus falou (v. 52-53). Então ele creu, \"assim como toda a sua casa\". Podemos ver aqui uma fé que começou na palavra e se aprofundou diante do que aconteceu. Podemos ver também que a casa inteira foi alcançada por ela."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeîon)",
+    "texto": "É a palavra que João usa para as obras de Jesus (v. 54). Um sinal não vale só por si mesmo: aponta para algo maior. Para João, a cura do filho aponta para Jesus como aquele que dá vida, e convida o leitor a confiar nele."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      2,
+      1,
+      11
+     ],
+     "texto": "O primeiro sinal, em Caná, é o que o v. 46 lembra: a água transformada em vinho. A cura do filho do oficial é o segundo sinal nessa mesma região, o que mostra uma sequência que João faz questão de marcar (Jo 2:11; 4:54)."
+    },
+    {
+     "ref": [
+      "PSA",
+      107,
+      20,
+      20
+     ],
+     "texto": "O salmo diz que Deus envia a sua palavra, e ela cura. A ideia de uma palavra de Deus que cura, sem que o doente seja tocado, ajuda a ler o que acontece com o filho do oficial."
+    },
+    {
+     "ref": [
+      "MAT",
+      8,
+      5,
+      13
+     ],
+     "texto": "Mateus conta a cura do servo de um centurião em Cafarnaum, também pela palavra de Jesus. Há uma diferença: o centurião diz não ser digno de que Jesus entre em sua casa e pede só uma palavra (v. 8), enquanto o oficial pede que Jesus desça (Jo 4:49). Nos dois casos, a palavra de Jesus basta."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      29,
+      29
+     ],
+     "texto": "Jesus diz a Tomé: \"Bem-aventurados os que não viram e creram.\" A frase lembra o oficial, que creu na palavra de Jesus antes de ver o filho curado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos discutem se esta história e a do servo do centurião (Mt 8:5-13; Lc 7:1-10) são relatos do mesmo episódio ou de acontecimentos parecidos. Há semelhanças, como a cura à distância pela palavra de Jesus. Há também diferenças claras: em João, um oficial do rei pede por um filho; em Mateus e Lucas, um centurião pede por um servo."
+   },
+   "pergunta": "Em que situação você hoje precisa seguir o seu caminho confiando numa palavra, sem ver ainda o resultado?",
+   "pergunta_grupo": "Por que será que João conta que a casa inteira creu? O que a fé de uma pessoa pode provocar ao redor dela?",
+   "pratica": "Escolha uma frase de Jesus que você já leu e guarde-a hoje. Repita-a nos momentos de pressa ou aflição, como quem a leva pelo caminho.",
+   "oracao": "Senhor Jesus, tantas vezes quero ver antes de confiar. Ensina-me a crer na tua palavra e a seguir o meu caminho. Cuida de quem amo e está doente. Que a minha casa conheça a tua vida. Amém.",
+   "frase": "Jesus lhe disse: “Pode ir. O seu filho vive.” (Jo 4:50)"
+  },
+  {
+   "titulo": "Você quer ser curado?",
+   "passagem": [
+    "JHN",
+    5,
+    1,
+    15
+   ],
+   "chave": [
+    "JHN",
+    5,
+    6
+   ],
+   "apoio": [],
+   "abertura": "Trinta e oito anos é muito tempo. Tempo suficiente para a espera virar rotina, e a rotina virar identidade. Jesus chega a um tanque cheio de gente e faz uma pergunta que parece simples demais. Leia com calma e repare no que o homem responde, e no que ele não responde.",
+   "contexto": "João conta que Jesus subiu a Jerusalém para uma festa (v. 1). Perto da porta das ovelhas ficava o tanque de Betesda, com cinco pórticos, onde se reunia uma multidão de enfermos (v. 2-3). Alguns manuscritos antigos não trazem o v. 4, sobre o anjo que agitava a água, e por isso certas edições o põem em nota. De todo modo, a fala do homem no v. 7 sugere a crença do lugar: a água era agitada e quem entrasse primeiro poderia ser curado. É uma corrida em que os mais fracos sempre perdem. Muitos leitores de João contam esta cura como o terceiro sinal do evangelho, depois de Caná e da cura do filho do oficial (Jo 2:11; 4:54). E o texto avisa só no v. 9 que aquele dia era sábado, o que prepara o conflito.",
+   "ensinamento": [
+    "Jesus vê o homem deitado, sabe que faz muito tempo que ele está assim e pergunta: \"Você quer ser curado?\" (v. 6). Parece uma pergunta óbvia, mas ela toca em algo real: quem espera por muito tempo pode se acostumar com a espera. O homem não diz sim. Ele explica por que não consegue: \"não tenho ninguém que me coloque no tanque\" (v. 7). Fala de falta de ajuda, de concorrência, de chegar sempre tarde. O texto não o acusa de preguiça nem de falta de fé. Mostra alguém cansado, cuja esperança ficou presa a um método que nunca funcionou para ele.",
+    "A resposta de Jesus não entra na disputa pela água. Ele diz: \"Levante-se, pegue a sua maca e ande\" (v. 8). Não há tanque, nem ajudante, nem agitação. O v. 9 diz que o homem \"imediatamente\" ficou curado, pegou a maca e andou. A cura vem da palavra de Jesus, e o homem responde a ela com o corpo inteiro. Levantar-se depois de trinta e oito anos é mais do que mover as pernas: é viver uma vida diferente da que ele conhecia. E a maca, que era o símbolo da sua condição, passa a ser carregada por ele.",
+    "Então aparece o conflito. Os judeus dizem que carregar a maca no sábado não é permitido (v. 10). O homem curado repete o que ouviu: \"Aquele que me curou me disse: 'Pegue a sua maca e ande.'\" (v. 11). Ele ainda nem sabe quem é Jesus (v. 13). Depois, Jesus o encontra no templo e o chama a uma vida nova: \"Eis que você está curado. Não peque mais, para que não lhe aconteça coisa pior.\" (v. 14). O texto não afirma que a doença tenha sido castigo por algum pecado específico. O alerta é um convite a não desperdiçar a vida recebida. No v. 15, o homem conta que foi Jesus quem o curou. João não explica o que ele pretendia com isso, e o leitor fica com a pergunta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      35,
+      5,
+      6
+     ],
+     "texto": "Isaías anuncia que \"o coxo saltará como um cervo\" e que águas jorrarão no deserto. A cura do homem de Betesda faz lembrar essa esperança de restauração que o povo de Deus aguardava."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      9,
+      12
+     ],
+     "texto": "Jesus manda o paralítico se levantar, pegar a maca e ir para casa, e ele o faz imediatamente. É um gesto parecido com o de Betesda: a palavra de Jesus levanta quem não conseguia se levantar."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O mandamento do sábado proíbe todo trabalho nesse dia. Conhecê-lo ajuda a entender por que carregar a maca provocou a reação dos judeus no v. 10."
+    },
+    {
+     "ref": [
+      "JHN",
+      5,
+      16,
+      17
+     ],
+     "texto": "O texto seguinte mostra que os judeus perseguiam Jesus porque ele fazia essas coisas no sábado. Jesus responde: \"Meu Pai continua trabalhando, e eu também estou trabalhando.\""
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Escavações em Jerusalém, perto da atual igreja de Santa Ana, revelaram grandes reservatórios antigos. Muitos estudiosos os associam ao tanque de Betesda, mas essa identificação é uma hipótese, e nem todos concordam com ela."
+   },
+   "pergunta": "Em que área da sua vida você se acostumou a esperar, a ponto de quase não imaginar outra possibilidade?",
+   "pergunta_grupo": "O homem respondeu à pergunta de Jesus com uma explicação. Por que é tão comum fazermos o mesmo, e como podemos ajudar alguém a dar o primeiro passo?",
+   "pratica": "Hoje, escreva em uma frase aquilo que você espera há muito tempo. Depois, diga a Deus com sinceridade se você quer mudar, e peça um passo pequeno que possa dar.",
+   "oracao": "Senhor Jesus, tu me vês onde estou e sabes há quanto tempo espero. Cura em mim a descrença que se acostumou com a espera. Dá-me coragem para me levantar quando tu me chamares e para caminhar com a vida que me deste. Amém.",
+   "frase": "Jesus lhe disse: “Levante-se, pegue a sua maca e ande.” (Jo 5:8)"
+  },
+  {
+   "titulo": "Cinco pães e uma multidão",
+   "passagem": [
+    "JHN",
+    6,
+    1,
+    15
+   ],
+   "apoio": [
+    [
+     "2KI",
+     4,
+     42,
+     44
+    ]
+   ],
+   "abertura": "Cinco pães e dois peixes. Era o lanche de um rapaz, e ninguém o teria notado no meio de tanta gente. Nesta cena, porém, ele ocupa o centro. Leia devagar e repare no que acontece quando o pouco que existe chega às mãos de Jesus.",
+   "contexto": "João conta que uma grande multidão seguia Jesus porque via os sinais que ele fazia nos enfermos (v. 2). A Páscoa, a festa dos judeus, estava próxima (v. 4). O leitor pode lembrar que essa festa evoca a libertação do Egito e o povo no deserto, mas o texto aqui só menciona a proximidade da festa. Jesus pergunta a Filipe: \"Onde compraremos pão para que eles comam?\" (v. 5). João avisa que era para testá-lo, pois Jesus já sabia o que faria (v. 6). Filipe faz as contas e conclui que \"Duzentos denários de pão\" não bastariam (v. 7). André aponta os pães de cevada de um rapaz e já desconfia: \"o que é isso para tantos?\" (v. 9).",
+   "ensinamento": [
+    "A cena começa com um problema grande demais. Filipe calcula e desiste. André acha o pouco que existe e o descreve como quase nada. Os dois têm razão, em termos de conta. Jesus manda todos se sentarem, e o texto observa que havia muita relva (v. 10). Uma leitura possível é que ele trata o momento como uma refeição a servir, e não como uma emergência. O v. 6 diz que a pergunta era um teste para Filipe, e que Jesus já sabia o que ia fazer.",
+    "Depois vem o gesto simples: Jesus \"tomou os pães e, depois de dar graças, distribuiu-os\" (v. 11). Ele agradece e reparte, e o pão passa pelas mãos dos discípulos até os que estavam sentados. Todos recebem \"quanto queriam\", e ainda sobram doze cestos (v. 13). Repare na ordem de Jesus: \"Recolham os pedaços que sobraram, para que nada se perca\" (v. 12). A abundância dele não é desperdício. Os pães do rapaz foram multiplicados, e todos ficaram satisfeitos.",
+    "O final é um alerta. As pessoas dizem: \"Este é verdadeiramente o profeta que vem ao mundo\" (v. 14). Elas acertam em parte, mas querem levá-lo à força para fazê-lo rei, e Jesus \"retirou-se novamente para o monte, sozinho\" (v. 15). Ele sacia a fome, mas não aceita ser um rei que apenas resolve problemas de estômago. O sinal aponta para algo maior, e o capítulo segue com o discurso sobre o pão da vida (v. 35). O pão de hoje é um começo, e não o fim da história."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeion)",
+    "texto": "João usa a palavra \"sinal\" (v. 14) para os milagres de Jesus. Um sinal não vale só por si: ele aponta para outra coisa. Aqui, o pão que mata a fome aponta para quem Jesus é. Por isso o sinal pede mais do que admiração: pede que a pessoa siga a direção para onde ele aponta."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      4,
+      15
+     ],
+     "texto": "No deserto, Deus providenciou pão do céu para o povo faminto, o maná. Quem lê João 6 pode lembrar dessa cena, e o discurso que vem depois do milagre retoma a ideia de pão dado por Deus."
+    },
+    {
+     "ref": [
+      "2KI",
+      4,
+      42,
+      44
+     ],
+     "texto": "Eliseu manda dar ao povo vinte pães de cevada, e o servo reclama que é pouco para cem homens. A palavra do SENHOR era: \"Eles comerão, e ainda sobrará\". O padrão é parecido com o de João 6, mas lá a multidão passa de cinco mil homens, contra os cem de Eliseu."
+    },
+    {
+     "ref": [
+      "DEU",
+      18,
+      15,
+      15
+     ],
+     "texto": "Moisés anuncia que Deus levantaria um profeta como ele no meio do povo. Quando a multidão chama Jesus de profeta que vem ao mundo, o título lembra a promessa de Dt 18:15."
+    },
+    {
+     "ref": [
+      "MRK",
+      6,
+      34,
+      34
+     ],
+     "texto": "Na versão de Marcos desta cena, Jesus vê a multidão e tem compaixão, porque eram como ovelhas sem pastor. Essa compaixão ajuda a ler o milagre como cuidado, e não como espetáculo."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      35,
+      35
+     ],
+     "texto": "Pouco depois, Jesus diz: \"Eu sou o pão da vida\". O sinal dos pães prepara o ouvinte para esse primeiro \"Eu sou\" deste capítulo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "João diz que os que se sentaram eram \"cerca de cinco mil\" homens (v. 10). Mateus acrescenta que havia ainda mulheres e crianças (Mt 14:21). Por isso, muitos estudiosos entendem que o total de pessoas era bem maior do que cinco mil."
+   },
+   "pergunta": "O que você tem hoje, pequeno como cinco pães, que ainda não entregou a Jesus por achar que não faria diferença?",
+   "pergunta_grupo": "Como nossa comunidade pode oferecer o pouco que tem e, ao mesmo tempo, evitar a tentação de usar Jesus só para resolver nossos problemas?",
+   "pratica": "Escolha hoje uma coisa pequena que você tem, como tempo, uma refeição ou uma palavra de ânimo, e entregue a alguém. Antes, agradeça a Deus por ela, como Jesus fez.",
+   "oracao": "Senhor Jesus, tantas vezes olho para o que tenho e digo: não é nada. Ensina-me a agradecer e a entregar o pouco em tuas mãos. Que eu não te procure só pelo pão, mas por ti. Amém.",
+   "frase": "Jesus tomou os pães e, depois de dar graças, distribuiu-os. (Jo 6:11)",
+   "chave": [
+    "JHN",
+    6,
+    11
+   ]
+  },
+  {
+   "titulo": "Quinto sinal: Sou eu, não tenham medo",
+   "passagem": [
+    "JHN",
+    6,
+    16,
+    21
+   ],
+   "chave": [
+    "JHN",
+    6,
+    20
+   ],
+   "apoio": [
+    [
+     "PSA",
+     77,
+     16,
+     20
+    ]
+   ],
+   "abertura": "Quase toda vida tem uma travessia no escuro. Você rema com força, o vento contra, e parece que Jesus ainda não chegou. Esta cena é curta, mas guarda uma das frases mais firmes do evangelho: 'Sou eu'.",
+   "contexto": "Logo antes, Jesus havia alimentado uma multidão (Jo 6:1-15). Agora os discípulos entram no barco e seguem para Cafarnaum, do outro lado do mar da Galileia. O texto faz questão de dizer que \"Já estava escuro, e Jesus ainda não tinha vindo até eles\" (v. 17). Um vento forte agita o mar (v. 18). João conta que eles já tinham remado \"cerca de vinte e cinco ou trinta estádios\" (v. 19), o que sugere que já estavam longe da margem. É nesse cenário, de cansaço, noite e água em movimento, que Jesus se aproxima.",
+   "ensinamento": [
+    "A cena começa pela ausência. Os discípulos fazem o que Jesus mandou, atravessam o mar, e mesmo assim enfrentam o vento. João não explica por quê. Ele apenas mostra que estar no caminho certo não garante águas calmas. Quando Jesus aparece, o primeiro efeito é medo: \"viram Jesus andando sobre o mar e se aproximando do barco; e ficaram com medo\" (v. 19). Às vezes a ajuda chega de um jeito que não reconhecemos de imediato.",
+    "Então vêm as palavras centrais: \"Sou eu. Não tenham medo.\" (v. 20). No grego, 'Sou eu' é ‘egō eimi’, a mesma expressão que Jesus usa nos 'Eu sou' deste evangelho, como o pão da vida e a luz do mundo. Em contextos como este, ela pode ser lida simplesmente como 'sou eu, sou eu mesmo'. Ainda assim, alguns estudiosos veem aqui um possível eco do modo como Deus se apresenta no Antigo Testamento, e outros preferem a leitura simples. O Salmo 77 canta um Deus cujo \"caminho foi pelo mar\" e cujas \"pegadas não foram conhecidas\" (Sl 77:19). A cena de João lembra essa imagem: quem caminha sobre as águas é quem, nas Escrituras de Israel, tem domínio sobre elas.",
+    "O final é discreto: \"Então eles de bom grado o receberam no barco\" (v. 21). O texto diz que, imediatamente, o barco chegou à terra para onde iam. Não diz que o vento parou, nem descreve uma bronca. Jesus não tira os discípulos da travessia; entra nela com eles. A promessa não é de mar sem tempestade, mas de uma presença que diz o próprio nome no meio dela. Isso não apaga o medo; dá a ele um lugar para onde olhar."
+   ],
+   "palavra_chave": {
+    "termo": "Sou eu (grego egō eimi)",
+    "texto": "A expressão traduzida por \"Sou eu\" (v. 20) é, em tradução literal, 'eu sou'. No cotidiano grego, podia servir apenas para dizer 'sou eu'. Em João, porém, ela reaparece em frases solenes de Jesus sobre quem ele é, e por isso alguns leitores ouvem aqui um prenúncio delas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      77,
+      19,
+      19
+     ],
+     "texto": "\"O seu caminho foi pelo mar, as suas veredas pelas grandes águas.\" O salmo descreve Deus abrindo passagem pelas águas, e a cena de João mostra Jesus andando sobre elas."
+    },
+    {
+     "ref": [
+      "PSA",
+      77,
+      20,
+      20
+     ],
+     "texto": "\"O Senhor guiou o seu povo como a um rebanho.\" Depois das águas vem o cuidado de pastor, assim como Jesus conduz os discípulos até a terra a que iam."
+    },
+    {
+     "ref": [
+      "JOB",
+      9,
+      8,
+      8
+     ],
+     "texto": "Jó diz que Deus \"pisa sobre as ondas do mar\", uma imagem do poder do Criador sobre as águas. Quem lê João pode lembrar dessa imagem ao ver Jesus andando sobre o mar."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      2,
+      2
+     ],
+     "texto": "\"Quando você passar pelas águas, eu estarei com você.\" A promessa de Isaías é de presença na travessia, que é exatamente o que os discípulos recebem no barco."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      14,
+      14
+     ],
+     "texto": "Deus diz a Moisés: \"EU SOU O QUE SOU\". Alguns estudiosos veem nessa revelação um possível pano de fundo dos 'Eu sou' de Jesus em João."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discordam se o 'Sou eu' de João 6:20 já carrega o nome divino ou se é só uma identificação comum. Muitos concordam que o evangelista deixa a porta aberta para as duas leituras, e que o sentido pleno aparece ao longo do livro."
+   },
+   "pergunta": "Em qual travessia escura da sua vida você tem remado como se Jesus ainda não tivesse chegado?",
+   "pergunta_grupo": "Por que o texto mostra os discípulos com medo justamente quando Jesus se aproxima? O que isso diz sobre como reconhecemos Deus?",
+   "pratica": "Hoje, quando sentir medo ou pressa, pare por um minuto e diga devagar: 'Sou eu. Não tenham medo.' Ouça como palavra de Jesus para você, não como ordem.",
+   "oracao": "Senhor Jesus, tantas vezes remo no escuro sem te reconhecer. Diz o teu nome no meio do meu vento. Entra no meu barco e me ensina a te receber de bom grado. Leva-me até a margem a que me chamas. Amém.",
+   "frase": "Mas ele lhes disse: “Sou eu. Não tenham medo.” (Jo 6:20)"
+  },
+  {
+   "titulo": "Eu sou o pão da vida",
+   "passagem": [
+    "JHN",
+    6,
+    35,
+    51
+   ],
+   "chave": [
+    "JHN",
+    6,
+    35
+   ],
+   "apoio": [
+    [
+     "EXO",
+     16,
+     13,
+     15
+    ]
+   ],
+   "abertura": "Quase todo mundo sabe o que é sentir fome. Jesus fala de uma fome que a mesa não resolve, e diz que ele mesmo é a resposta. É um dos 'Eu sou' do evangelho de João. Vale ler devagar.",
+   "contexto": "Antes desta conversa, no mesmo capítulo, Jesus havia alimentado uma multidão com pães e peixes. Agora as pessoas o procuram, e ele as convida a olhar além do alimento do estômago. A conversa gira em torno do maná, o pão que Deus deu a Israel no deserto (Êx 16:13-15). Para quem ouvia, Moisés e o maná eram o grande sinal da bondade de Deus. Jesus diz que há um pão ainda maior, e que esse pão é ele. O texto conta que os judeus \"murmuravam a respeito dele\" (v. 41), pois conheciam a família de Jesus (v. 42). Aqui, a palavra se refere a pessoas daquela multidão, não a um povo inteiro.",
+   "ensinamento": [
+    "Tudo começa com a frase: \"Eu sou o pão da vida. Aquele que vem a mim não terá fome, e aquele que crê em mim nunca terá sede\" (v. 35). Pão era o alimento do dia a dia, aquilo de que ninguém abre mão. Jesus não se apresenta como um luxo, mas como o que sustenta a vida por dentro. Há fomes que o pão não alcança: de sentido, de perdão, de ser amado. Ele diz que vir a ele e crer nele é o caminho para essa fome ser saciada.",
+    "Depois vem uma promessa de acolhida: \"E quem vem a mim, jamais o expulsarei\" (v. 37). Quem se aproxima não é mandado embora. Jesus liga isso à vontade do Pai: que ele não perca nada do que o Pai lhe deu e que todo aquele que vê o Filho e crê nele tenha a vida eterna (v. 39-40). O v. 44 diz que ninguém vem sem que o Pai o atraia, e o v. 45 acrescenta que quem ouve do Pai e aprende vem a Jesus. Cristãos de diferentes tradições entendem de modos distintos como a iniciativa de Deus e a resposta humana se combinam, mas todos podem ouvir aqui um convite sem ameaça.",
+    "O contraste com o maná é claro: \"Seus pais comeram o maná no deserto e morreram\" (v. 49). O maná era dom de Deus, mas sustentava só por um dia. Jesus fala de um pão que dá vida duradoura (v. 50-51). Então ele diz: \"o pão que eu darei pela vida do mundo é a minha carne\" (v. 51). Cristãos de diferentes tradições entendem essas palavras de formas diferentes, especialmente em relação à Ceia do Senhor. Para alguns, é presença real do corpo de Cristo na eucaristia; para outros, um sinal que lembra e alimenta a fé; outros veem sobretudo a entrega de Jesus na cruz. Em todas as leituras, o pão é dado 'pela vida do mundo'."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      16,
+      13,
+      15
+     ],
+     "texto": "O povo olhou para o maná e perguntou: \"O que é isso?\" Moisés respondeu: \"Este é o pão que o SENHOR lhes deu para comer.\" Jesus retoma essa imagem para dizer que o verdadeiro pão dado por Deus agora tem rosto."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      1,
+      2
+     ],
+     "texto": "Isaías convida quem tem sede a vir e pergunta por que gastar dinheiro com o que não é pão. É o mesmo apelo: há alimento que realmente sacia, e ele é oferecido sem preço."
+    },
+    {
+     "ref": [
+      "PSA",
+      107,
+      9,
+      9
+     ],
+     "texto": "O salmo diz que Deus satisfaz a alma anelante e enche de bens a alma faminta. Jesus apresenta a si mesmo como a resposta a esse louvor antigo."
+    },
+    {
+     "ref": [
+      "MAT",
+      4,
+      4,
+      4
+     ],
+     "texto": "Jesus responde ao tentador que nem só de pão viverá o homem, mas de toda palavra que procede da boca de Deus. Em João 6, ele mostra que essa palavra viva é ele próprio."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "A palavra ‘maná’ costuma ser ligada, pela tradição, à pergunta do povo em Êxodo 16, que muitos entendem como ‘O que é isso?’. Nem todos concordam com essa origem do nome, mas ela guarda a surpresa de quem recebeu um dom que não sabia explicar."
+   },
+   "pergunta": "Que fome em você tem sido tratada com pães que não saciam, e o que mudaria se você fosse a Jesus com ela?",
+   "pergunta_grupo": "Como a promessa ‘quem vem a mim, jamais o expulsarei’ pode moldar a maneira como acolhemos quem chega à nossa comunidade?",
+   "pratica": "Hoje, antes de uma refeição, pare um instante. Agradeça pelo alimento e diga a Jesus qual fome nenhum pão resolve.",
+   "oracao": "Senhor Jesus, tu és o pão da vida. Eu venho como estou, com fome de muitas coisas. Sacia o que só tu podes saciar e ensina-me a confiar que não serei mandado embora. Amém.",
+   "frase": "Quem vem a mim, jamais o expulsarei. (Jo 6:37)"
+  },
+  {
+   "titulo": "Eu sou a luz do mundo",
+   "passagem": [
+    "JHN",
+    8,
+    12,
+    20
+   ],
+   "chave": [
+    "JHN",
+    8,
+    12
+   ],
+   "apoio": [
+    [
+     "PSA",
+     27,
+     1,
+     1
+    ]
+   ],
+   "abertura": "Quase todo mundo já passou por um quarto escuro e procurou o interruptor com as mãos. Neste trecho, Jesus se apresenta como aquilo que as pessoas procuram quando não enxergam o caminho. Leia devagar e repare no que ele promete a quem o segue.",
+   "contexto": "Estamos em Jerusalém, no templo, depois da festa das Tendas (Jo 7). Segundo uma tradição judaica antiga, nessa festa se acendiam grandes candelabros no pátio do templo, e a luz era vista de longe. Não temos como confirmar todos os detalhes, mas o cenário ajuda a ouvir a frase de Jesus. Ele fala \"na tesouraria\" (v. 20), uma área do templo por onde muita gente passava. Alguns fariseus o desafiam: para eles, quem testemunha sobre si mesmo não tem testemunho válido. A conversa gira em torno de quem Jesus é e de quem o enviou.",
+   "ensinamento": [
+    "A frase central é: \"Eu sou a luz do mundo. Aquele que me segue não andará nas trevas, mas terá a luz da vida\" (v. 12). Repare que a luz não é só uma ideia ou uma lâmpada para olhar de longe. Ela é para quem segue, ou seja, para quem anda. A promessa não diz que o caminho será sem sombras ao redor. Diz que quem segue Jesus não anda perdido nas trevas, porque a luz vai com ele.",
+    "Os fariseus reagem com uma objeção legal: \"O seu testemunho não é válido\" (v. 13). Jesus responde que sabe \"de onde vim e para onde vou\" (v. 14), e lembra que a lei exige duas testemunhas: \"o testemunho de duas pessoas é válido\" (v. 17). Ele aponta para o Pai que o enviou como a segunda voz (v. 18). Quando perguntam \"Onde está o seu Pai?\", ele diz que conhecê-lo é conhecer o Pai (v. 19). A luz, aqui, tem rosto: mostra quem Deus é.",
+    "O trecho termina com uma nota de tensão: \"ninguém o prendeu, porque a sua hora ainda não havia chegado\" (v. 20). Mesmo em um ambiente hostil, Jesus continua ensinando. Para quem vive tempos escuros, isso consola de um jeito simples: a luz não depende de um ambiente fácil para brilhar. Seguir a luz não elimina o medo de uma hora para outra, mas muda a direção em que caminhamos. O salmista diz algo parecido: \"O SENHOR é a minha luz e a minha salvação. A quem temerei?\" (Sl 27:1)."
+   ],
+   "palavra_chave": {
+    "termo": "Luz (grego phôs)",
+    "texto": "A palavra grega phôs é a mesma usada em João para falar da luz que brilha nas trevas (Jo 1:5). Na Bíblia, luz costuma indicar presença de Deus, direção e verdade. Em Jo 8:12, a luz está ligada a \"vida\": não só enxergar o caminho, mas viver."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é a minha luz e a minha salvação.\" O salmista já chamava Deus de luz. Jesus usa essa imagem familiar para falar de si mesmo e da presença de Deus com quem confia."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      4,
+      5
+     ],
+     "texto": "João abre o Evangelho dizendo que a vida era a luz dos homens e que a luz brilha nas trevas. O \"Eu sou a luz\" do cap. 8 retoma esse tema desde o começo."
+    },
+    {
+     "ref": [
+      "ISA",
+      9,
+      2,
+      2
+     ],
+     "texto": "Isaías fala do povo que andava em trevas e viu uma grande luz. É uma promessa antiga de que a escuridão não teria a última palavra."
+    },
+    {
+     "ref": [
+      "PSA",
+      119,
+      105,
+      105
+     ],
+     "texto": "\"A tua palavra é lâmpada para os meus pés e luz para o meu caminho.\" A luz aqui também serve para andar, não só para olhar: combina com o 'seguir' de Jesus."
+    },
+    {
+     "ref": [
+      "DEU",
+      19,
+      15,
+      15
+     ],
+     "texto": "A Lei pede o testemunho de duas ou três testemunhas para confirmar um assunto. Jesus se apoia nessa regra ao apontar para o Pai como segunda testemunha."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "A tradição judaica antiga conta que, na festa das Tendas, candelabros eram acesos no pátio do templo e iluminavam Jerusalém à noite. Muitos leitores veem aí o pano de fundo da fala de Jesus, mas o texto de João não descreve o ritual."
+   },
+   "pergunta": "Em que área da sua vida hoje você precisa mais de direção do que de respostas prontas?",
+   "pergunta_grupo": "O que significa, na prática, seguir a luz quando o caminho continua difícil?",
+   "pratica": "Hoje à noite, acenda uma vela ou uma lâmpada pequena e leia o v. 12 em voz baixa. Entregue a Deus uma decisão que está no escuro.",
+   "oracao": "Senhor Jesus, tu és a luz do mundo. Quando eu não enxergar o caminho, ajuda-me a seguir um passo de cada vez. Livra-me do medo que me paralisa. Que a tua luz me guie e alcance também quem está perto de mim. Amém.",
+   "frase": "Quem me segue não andará nas trevas, mas terá a luz da vida. (Jo 8:12)"
+  },
+  {
+   "titulo": "Sexto sinal: um cego no tanque de Siloé",
+   "passagem": [
+    "JHN",
+    9,
+    1,
+    12
+   ],
+   "chave": [
+    "JHN",
+    9,
+    5
+   ],
+   "apoio": [
+    [
+     "JHN",
+     9,
+     24,
+     25
+    ]
+   ],
+   "abertura": "Diante de alguém que sofre, é comum procurar um culpado. Os discípulos fazem isso logo na primeira cena. Jesus responde de outro modo: em vez de apontar uma causa no passado, ele aponta para o que Deus pode fazer agora.",
+   "contexto": "Este é o sexto dos sete sinais de João. Jesus passa e vê um homem cego de nascença (v. 1). Na época, muita gente ligava a doença a algum pecado, e a pergunta dos discípulos mostra essa ideia (v. 2). O capítulo vem logo depois de Jesus dizer que é a luz do mundo, em Jo 8:12, e o sinal dá corpo a essa afirmação. O tanque de Siloé ficava em Jerusalém, e o próprio texto explica que o nome significa “Enviado” (v. 7). Mais adiante, o capítulo mostra uma discussão intensa sobre o que aconteceu e sobre quem Jesus é.",
+   "ensinamento": [
+    "Os discípulos perguntam: “quem pecou: este homem ou seus pais?” (v. 2). A pergunta parece buscar uma explicação, mas põe o sofredor no banco dos réus. Jesus responde: “Nem este homem pecou nem seus pais” (v. 3). Ele não liga a cegueira a uma culpa. E acrescenta que “isso aconteceu para que as obras de Deus se manifestassem nele”. O texto não explica a origem da dor, e cristãos de diferentes tradições entendem essa frase de maneiras variadas. O que ele deixa claro é o foco: diante deles há uma oportunidade para as obras de Deus se manifestarem, e o cego não é tratado como exemplo de culpa.",
+    "Depois vêm as palavras sobre a luz: “Enquanto estou no mundo, sou a luz do mundo” (v. 5). O gesto seguinte é muito simples e muito físico: Jesus cuspiu no chão, fez barro e passou nos olhos do homem (v. 6). Depois o manda ir lavar-se em Siloé. O texto não registra discussão nem pedido de explicações da parte do homem. Ele foi, lavou-se e “voltou vendo” (v. 7). Sua parte foi atender a uma ordem estranha, e a visão veio depois de lavar-se. Cristãos de diferentes tradições leem esses gestos de maneiras variadas, mas todos notam que o toque de Jesus é próximo e concreto.",
+    "Os vizinhos mal o reconhecem: uns dizem que é ele, outros que só se parece. Ele mesmo resolve: “Sou eu” (v. 9). Quando perguntam como foi, ele conta o que aconteceu, sem enfeite: “Um homem chamado Jesus fez barro e passou nos meus olhos” (v. 11). E quando perguntam onde Jesus está, responde: “Eu não sei” (v. 12). Podemos ler nisso um homem que ainda sabe pouco sobre Jesus. Mais tarde, pressionado por quem o chama de pecador, ele diz: “Se ele é pecador, não sei. Uma coisa eu sei: eu era cego e agora vejo” (v. 25). Ele admite o que não sabe e afirma o que viveu. Podemos ler aí um convite: o testemunho não exige teologia completa, basta dizer com honestidade o que mudou."
+   ],
+   "palavra_chave": {
+    "termo": "Siloé (hebraico shiloach)",
+    "texto": "O próprio evangelista explica o nome: significa “Enviado” (v. 7). João costuma chamar Jesus de aquele que foi enviado pelo Pai, e no versículo 4 o próprio Jesus fala de “aquele que me enviou”. Muitos leitores veem aí um jogo deliberado de sentidos, mas o texto não o desenvolve além dessa nota."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "texto": "Jesus diz: “Eu sou a luz do mundo”. O sinal do cego mostra essa luz em ação: quem estava no escuro passa a ver."
+    },
+    {
+     "ref": [
+      "GEN",
+      2,
+      7,
+      7
+     ],
+     "texto": "Deus formou o homem do pó da terra. Alguns leitores ouvem um eco disso no barro que Jesus faz para os olhos do cego, como uma criação que continua."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      1,
+      1
+     ],
+     "texto": "“O SENHOR é a minha luz e a minha salvação.” O salmo já ligava Deus à luz, e Jesus assume essa imagem ao falar de si mesmo."
+    },
+    {
+     "ref": [
+      "ISA",
+      42,
+      6,
+      7
+     ],
+     "texto": "Deus promete uma luz para as nações, “para abrir os olhos dos cegos”. O sinal de João lembra essa esperança de Isaías."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A localização do tanque de Siloé em Jerusalém e a datação de tanques encontrados na região vêm de estudos arqueológicos, e os especialistas discutem esses pontos. Por isso, é prudente dizer que alguns estudiosos associam escavações recentes a um tanque do tempo de Jesus, sem tratar a identificação como certa."
+   },
+   "pergunta": "Em que situação você já procurou um culpado, quando a pessoa precisava de cuidado?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem sofre sem tentar explicar o motivo da sua dor?",
+   "pratica": "Hoje, conte a alguém, em uma ou duas frases simples, algo que mudou na sua vida por causa da fé. Sem discurso, só o que você sabe.",
+   "oracao": "Senhor Jesus, luz do mundo, abre os meus olhos onde eu ainda não enxergo. Livra-me de apontar culpados para a dor de quem está perto. Ensina-me a obedecer mesmo sem entender tudo, e a dizer com simplicidade o que tu fizeste em mim. Amém.",
+   "frase": "Uma coisa eu sei: eu era cego e agora vejo. (Jo 9:25)"
+  },
+  {
+   "titulo": "Eu sou a porta",
+   "passagem": [
+    "JHN",
+    10,
+    1,
+    10
+   ],
+   "chave": [
+    "JHN",
+    10,
+    9
+   ],
+   "apoio": [],
+   "abertura": "Uma porta parece uma imagem simples demais para falar de Deus. Mas é justamente isso que Jesus escolhe. Uma porta deixa entrar e deixa sair, protege e dá acesso. Para ajudar a leitura, você pode imaginar um curral com ovelhas e uma porta única. Essa cena é só um apoio: o texto não descreve a hora nem o clima.",
+   "contexto": "Jesus usa uma cena rural, familiar para quem o ouvia: um aprisco, um porteiro, um pastor e ovelhas. O texto não diz onde Jesus estava falando. Muitos leitores ligam esse trecho ao capítulo anterior, em que alguns fariseus rejeitam o homem curado de sua cegueira (Jo 9), mas essa ligação vem da leitura do conjunto do evangelho, não do trecho em si. Segundo uma reconstrução comum do costume da época, um aprisco era um espaço cercado, às vezes usado por mais de um rebanho e vigiado por um porteiro. A imagem do povo de Deus como rebanho e dos líderes como pastores já era conhecida nas Escrituras (Ez 34). O texto diz que os ouvintes não entenderam a parábola (v. 6), e por isso Jesus volta a falar, agora de modo direto.",
+   "ensinamento": [
+    "A primeira parte mostra dois jeitos de chegar às ovelhas. O ladrão \"sobe por outro caminho\" (v. 1), sem passar pela porta. O pastor entra pela porta, e o porteiro abre para ele (v. 3). O detalhe mais terno é que ele \"chama as suas próprias ovelhas pelo nome\" (v. 3). Não é um rebanho anônimo. Cada ovelha é conhecida. E elas o seguem \"porque conhecem a sua voz\" (v. 4). Essa confiança não nasce de um dia para o outro: vem da convivência.",
+    "Depois Jesus muda a imagem: \"eu sou a porta das ovelhas\" (v. 7), e logo repete: \"Eu sou a porta\" (v. 9). Uma porta é acesso: \"Se alguém entrar por mim, será salvo\". E é também proteção, pois separa o rebanho do que ameaça. Note o movimento do versículo: \"entrará, sairá e achará pastagem\". A vida com Jesus não é um esconderijo trancado. Há entrada, há saída para o dia a dia, e há alimento. Cristãos de diferentes tradições falam de modos distintos sobre como se entra por essa porta, mas o foco do texto está na pessoa de Jesus: \"eu sou a porta\".",
+    "No meio dessas imagens está uma frase dura: \"Todos os que vieram antes de mim são ladrões e salteadores, mas as ovelhas não os ouviram\" (v. 8). Ela não é uma condenação de um povo nem da fé de Israel. Pelo contexto, fala de quem se aproveita do rebanho em vez de cuidar dele, como no tema de Ezequiel 34. O que importa é o contraste do v. 10: \"O ladrão vem somente para roubar, matar e destruir. Eu vim para que tenham vida, e a tenham em abundância\". O ladrão toma; Jesus dá. Abundância aqui não é promessa de riqueza ou de vida sem dor. Pelo contexto, é vida plena, com cuidado, segurança e pastagem, debaixo de um pastor que conhece cada nome."
+   ],
+   "palavra_chave": {
+    "termo": "Porta (grego thýra)",
+    "texto": "Em João 10, a imagem da porta aparece na parábola (v. 1-3) e na declaração \"eu sou a porta das ovelhas\" (v. 7), repetida de forma mais curta: \"Eu sou a porta\" (v. 9). A imagem é simples de propósito: Jesus toma um objeto do cotidiano para dizer que é por ele que se passa para a salvação e para a pastagem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      2
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O salmo fala de pastos verdejantes, a mesma ideia de cuidado e alimento que Jesus liga à porta no v. 9."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      11,
+      12
+     ],
+     "texto": "Deus diz que ele mesmo procurará as suas ovelhas e as buscará. Quem ouvia Jesus conhecia esse tema, e ele o retoma ao se apresentar como o pastor."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      11,
+      11
+     ],
+     "texto": "Isaías descreve Deus como pastor que reúne os cordeiros em seu braço e os carrega em seu colo. Reforça o cuidado próximo que Jesus mostra ao chamar cada ovelha pelo nome."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      6,
+      6
+     ],
+     "texto": "Jesus diz: \"Eu sou o caminho, a verdade e a vida.\" É outra declaração de que o acesso ao Pai passa por ele, como a porta do aprisco."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Quem é o ‘porteiro’ do v. 3? O texto não diz. Alguns leitores pensam em Deus Pai, outros no Espírito Santo, outros em João Batista, e há quem veja apenas um detalhe da cena, sem sentido simbólico. Por isso é prudente não afirmar uma única resposta."
+   },
+   "pergunta": "Que vozes ao seu redor mais pedem e tomam de você, e como você reconhece a voz que chama pelo seu nome?",
+   "pergunta_grupo": "O que significa, na prática da nossa comunidade, ser uma porta que dá acesso e proteção, e não uma barreira?",
+   "pratica": "Reserve cinco minutos hoje em silêncio. Leia o v. 3 devagar e diga a Jesus uma preocupação sua, chamando-a pelo nome, como ele chama você.",
+   "oracao": "Senhor Jesus, tu és a porta e o pastor. Ensina-me a reconhecer a tua voz entre tantas outras. Guarda-me do que rouba a minha paz e conduz-me à pastagem. Que eu viva a vida que vieste dar. Amém.",
+   "frase": "Eu vim para que tenham vida, e a tenham em abundância. (Jo 10:10)"
+  },
+  {
+   "titulo": "Eu sou o bom pastor",
+   "passagem": [
+    "JHN",
+    10,
+    11,
+    18
+   ],
+   "apoio": [
+    [
+     "EZK",
+     34,
+     11,
+     16
+    ],
+    [
+     "PSA",
+     23,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Muita gente já ouviu falar do bom pastor, mas poucos param para notar o que ele faz de diferente. Ele não apenas cuida das ovelhas. Ele entrega a própria vida por elas. Leia com calma e repare em quem fica e em quem foge.",
+   "contexto": "Jesus fala essas palavras em Jerusalém, depois de curar um homem cego de nascença e de discutir com alguns fariseus que o questionavam (Jo 9). A imagem do pastor era familiar para quem ouvia. Nas Escrituras de Israel, Deus é chamado de pastor, e os líderes do povo também eram chamados assim, para o bem ou para o mal. Ezequiel 34 critica pastores que cuidavam de si mesmos e promete que o próprio Deus buscaria suas ovelhas. Ao dizer \"Eu sou o bom pastor\", Jesus usa essa linguagem conhecida e a aplica a si mesmo. Aqui, \"bom\" carrega a ideia de belo, verdadeiro, digno de confiança.",
+   "ensinamento": [
+    "Jesus começa com um contraste. O mercenário \"vê o lobo chegar, abandona as ovelhas e foge\" (v. 12). O texto explica o motivo: ele \"não se importa com as ovelhas\" (v. 13). O problema não é falta de força, é falta de vínculo. Já o bom pastor \"dá a sua vida pelas ovelhas\" (v. 11). Isso lembra Ezequiel 34, onde Deus promete: \"Eu mesmo serei o pastor das minhas ovelhas\" (Ez 34:15). Jesus diz que essa promessa tem rosto e voz.",
+    "O vínculo vai além do cuidado. \"Conheço as minhas ovelhas, e elas me conhecem\" (v. 14), e Jesus compara esse conhecimento ao que existe entre ele e o Pai (v. 15). É uma intimidade, não uma lista de nomes. O Salmo 23 diz algo parecido: no vale da sombra da morte, o salmista não teme, \"pois tu estás comigo\" (Sl 23:4). O pastor não só aponta o caminho, ele vai junto. Depois vem a surpresa: \"Tenho outras ovelhas que não são deste aprisco\" (v. 16). O rebanho é maior do que o curral conhecido. Cristãos de diferentes tradições leem essa frase com ênfases próprias, mas todos notam que o pastor chama também quem está fora, e que o resultado é \"um só rebanho com um só pastor\".",
+    "Por fim, Jesus mostra que sua entrega é livre: \"Ninguém a tira de mim, mas eu a dou por mim mesmo\" (v. 18). Ele fala de autoridade, e não de derrota. Fala também de obediência amorosa, pois recebeu esse mandamento do Pai. A cruz, nessa visão, não é um acidente que pegou o pastor de surpresa. É o gesto de quem escolhe ficar entre as ovelhas e o lobo. Isso não pede que você tenha medo, pede que você confie: quem o guia já pagou o preço de não fugir."
+   ],
+   "palavra_chave": {
+    "termo": "Bom (grego kalós)",
+    "texto": "A palavra grega traduzida por \"bom\" em \"bom pastor\" é kalós. Ela pode indicar algo bom no sentido de belo, genuíno, exemplar. Não fala só de bondade de sentimento, mas de um pastor que é modelo do que um pastor deve ser. O contraste com o mercenário mostra isso: o bom pastor é aquele cujo cuidado é verdadeiro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EZK",
+      34,
+      15,
+      15
+     ],
+     "texto": "\"Eu mesmo serei o pastor das minhas ovelhas, e eu as farei repousar.\" Deus promete cuidar pessoalmente do rebanho. Jesus aplica essa promessa a si mesmo."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      16,
+      16
+     ],
+     "texto": "\"Buscarei a que estava perdida, e trarei de volta a que estava desgarrada.\" O pastor de Ezequiel procura quem se perdeu, o mesmo movimento do pastor que dá a vida."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O salmo coloca no centro a confiança pessoal que as ovelhas de Jesus têm no pastor."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" O pastor que enfrentou a morte por elas acompanha as ovelhas no vale."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "No mundo bíblico, \"pastor\" era um título comum para reis e governantes, não só para quem cuidava de animais. Por isso as críticas de Ezequiel 34 aos pastores de Israel falam dos líderes do povo, e por isso a fala de Jesus soava tão ousada."
+   },
+   "pergunta": "Em que momento você agiu como quem foge diante do lobo, e o que mudaria se lembrasse que o pastor ficou?",
+   "pergunta_grupo": "Quem seriam hoje as \"outras ovelhas\" que não estão no nosso aprisco, e como nossa comunidade pode ouvir a voz do pastor chamando por elas?",
+   "pratica": "Leia o Salmo 23:1-4 devagar hoje, em voz baixa. Depois escolha uma preocupação e diga a Deus: \"Tu estás comigo nisto\".",
+   "oracao": "Senhor Jesus, bom pastor, obrigado por não fugires quando o lobo chegou. Ensina-me a reconhecer a tua voz no meio de tantas outras. Cuida de quem está perdido ou ferido, e cuida de mim também. Faz de nós um só rebanho. Amém.",
+   "frase": "Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas. (Jo 10:11)",
+   "chave": [
+    "JHN",
+    10,
+    11
+   ]
+  },
+  {
+   "titulo": "Sétimo sinal: Lázaro, vem para fora",
+   "passagem": [
+    "JHN",
+    11,
+    38,
+    44
+   ],
+   "chave": [
+    "JHN",
+    11,
+    40
+   ],
+   "apoio": [
+    [
+     "JHN",
+     11,
+     23,
+     27
+    ]
+   ],
+   "abertura": "Chegamos ao sétimo sinal do Evangelho de João. Jesus está diante de um túmulo fechado, de uma irmã aflita e de um cheiro que não deixa dúvida. Repare no que ele pede, no que ele diz e no que ainda resta fazer depois do milagre.",
+   "contexto": "Lázaro, irmão de Marta e Maria, adoeceu e morreu em Betânia. Jesus chegou quando ele já estava no túmulo havia quatro dias. Pouco antes, Marta ouviu dele uma frase que ilumina todo este capítulo: \"Eu sou a ressurreição e a vida\" (Jo 11:25). Ela respondeu com fé, mas ainda pensava na ressurreição como algo distante, \"no último dia\" (v. 24). Agora Jesus leva essa promessa até a porta de uma caverna. O texto mostra que ele está comovido: \"gemendo no íntimo\" (v. 38). Este é o sétimo sinal do Evangelho, um sinal que, na leitura de muitos cristãos, aponta também para a morte e a ressurreição do próprio Jesus.",
+   "ensinamento": [
+    "Jesus começa com uma ordem simples: \"Tirem a pedra\" (v. 39). Marta objeta com realismo, porque já se passaram quatro dias. Jesus não discute com a dor dela. Ele pergunta: \"Não te disse eu que, se creres, verás a glória de Deus?\" (v. 40). Repare que ele pede às pessoas que façam a parte delas. Elas não ressuscitam ninguém, mas podem abrir o caminho. Muitas vezes a pedra que nos separa da vida é algo que precisamos aceitar mover, mesmo com medo do que vamos encontrar.",
+    "Depois vem a oração: \"Pai, graças te dou porque me ouviste\" (v. 41). Jesus agradece antes de ver o resultado. Ele explica que fala em voz alta \"por causa da multidão\" (v. 42), para que creiam. Então \"clamou em alta voz: ‘Lázaro, vem para fora!’\" (v. 43). Ele chama o amigo pelo nome. A palavra de Jesus faz o que diz: \"Aquele que estava morto saiu\" (v. 44). A promessa feita a Marta deixa de ser só uma ideia sobre o futuro e se torna uma presença diante dela.",
+    "O detalhe final é fácil de passar batido. Lázaro sai vivo, mas ainda enfaixado, com as mãos e os pés presos e o rosto coberto. Jesus diz aos presentes: \"Desatem-no e deixem-no ir\" (v. 44). A vida é dada por Jesus, e a comunidade é chamada a ajudar a soltar as amarras. Podemos pensar em hábitos, medos, culpas e rótulos que seguem conosco depois que algo em nós voltou a viver. Desatar não é pressa nem julgamento: é cuidar para que o outro possa andar livre."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeîon)",
+    "texto": "João chama os milagres de Jesus de ‘sinais’. A palavra indica que o fato aponta para algo além dele mesmo. Aqui, o sinal da vida devolvida a Lázaro aponta para a identidade de Jesus, dita a Marta: ele é a ressurreição e a vida (Jo 11:25)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      5,
+      25,
+      25
+     ],
+     "texto": "Jesus já havia dito que vinha a hora em que os mortos ouviriam a voz do Filho de Deus, e que os que a ouvissem viveriam. Em Betânia, essa palavra deixa de ser anúncio e acontece diante de todos."
+    },
+    {
+     "ref": [
+      "LUK",
+      7,
+      14,
+      15
+     ],
+     "texto": "Em Naim, Jesus diz ao jovem morto: \"levante-se!\", e ele se senta e começa a falar. O mesmo Jesus que chama Lázaro pelo nome já havia mostrado autoridade sobre a morte."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      20,
+      20
+     ],
+     "texto": "Paulo diz que Cristo ressuscitou e se tornou as primícias dos que adormeceram. Lázaro volta à vida, mas a ressurreição de Jesus é apresentada como o começo de algo maior para todos."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      6,
+      7
+     ],
+     "texto": "No túmulo de Jesus, Pedro vê os panos de linho deitados e o lenço da cabeça enrolado num lugar à parte. Lázaro sai ainda envolto em faixas e lenço e precisa ser desatado. No túmulo de Jesus, os panos ficam para trás."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem por que João menciona os quatro dias. Alguns leem o detalhe como forma de deixar claro que a morte era real e sem esperança humana. O texto de João não explica a razão, e não há consenso."
+   },
+   "pergunta": "Que pedra você tem receio de mover, mesmo sabendo que Jesus pode agir depois que ela sair do lugar?",
+   "pergunta_grupo": "Como nossa comunidade pode ajudar a desatar alguém que já recebeu vida nova, mas ainda carrega faixas do passado?",
+   "pratica": "Escreva numa folha uma amarra que ainda prende você. Leia Jo 11:43-44 devagar, em voz alta. Depois combine com alguém de confiança uma forma de ajudar a soltá-la.",
+   "oracao": "Senhor Jesus, tu és a ressurreição e a vida. Obrigado por chamares cada um pelo nome. Dá-me coragem para mover as pedras que eu mesmo coloquei. Desata o que ainda me prende e ensina-me a ajudar a desatar o meu próximo. Amém.",
+   "frase": "Jesus clamou em alta voz: \"Lázaro, vem para fora!\" (Jo 11:43)"
+  },
+  {
+   "titulo": "Eu sou o caminho, a verdade e a vida",
+   "passagem": [
+    "JHN",
+    14,
+    1,
+    14
+   ],
+   "chave": [
+    "JHN",
+    14,
+    6
+   ],
+   "apoio": [],
+   "abertura": "Muitas vezes citamos esta frase como um argumento. Mas ela foi dita a amigos aflitos, num momento de despedida. Antes de ser doutrina, foi consolo. Leia como quem escuta alguém dizendo: não tenham medo, eu não vou deixar vocês sem rumo.",
+   "contexto": "No Evangelho de João, este trecho vem logo depois de cenas do capítulo 13: Jesus anuncia que vai partir, fala de uma traição e diz a Pedro que ele o negaria. Esse pano de fundo não está na passagem de hoje, mas ajuda a entender o clima. Os discípulos estão confusos e tristes. É nesse ambiente que Jesus começa o capítulo 14 com uma ordem cheia de ternura: \"Que o coração de vocês não fique perturbado\" (v. 1). Em seguida, Tomé e Filipe fazem perguntas simples e sinceras. As respostas de Jesus, que hoje parecem frases solenes, foram dadas a dois homens que não entendiam e tiveram coragem de dizer isso.",
+   "ensinamento": [
+    "Jesus não começa explicando, começa acalmando: \"Creiam em Deus. Creiam também em mim\" (v. 1). Depois fala de uma casa: \"Na casa de meu Pai há muitas moradas\" (v. 2). A imagem é de família, não de tribunal. Ele diz que vai preparar um lugar e voltar para que \"onde eu estou, vocês também estejam\" (v. 3). A promessa central não é um mapa, é companhia. Cristãos de diferentes tradições entendem esse texto de modos variados, quando falam do momento e da forma como essa promessa se cumpre. Todos ouvem nele a mesma garantia: Jesus quer os seus perto dele.",
+    "Tomé então diz o que muitos pensam: \"não sabemos para onde vais. Como podemos saber o caminho?\" (v. 5). Jesus não repreende a pergunta. Responde com algo maior do que direções: \"Eu sou o caminho, a verdade e a vida\" (v. 6). O caminho não é só uma estrada que leva a Jesus; é o próprio Jesus. Quem está com ele já está no caminho. Dito a pessoas com medo, isso é um alívio: elas não precisam decifrar o trajeto sozinhas. Só depois vem a afirmação de que ninguém vem ao Pai a não ser por ele. Ela é dita a amigos, para firmar a confiança deles, e não para assustar quem está de fora.",
+    "Filipe pede: \"mostra-nos o Pai, e isso nos basta\" (v. 8). É o desejo de todos nós: ver Deus com clareza. A resposta é gentil e firme: \"Quem me vê, vê o Pai\" (v. 9). Em Jesus, o rosto de Deus tem gestos, palavras e obras que os discípulos já conheciam. Daí a promessa de que eles também farão obras, \"porque eu vou para o meu Pai\" (v. 12), e de que poderão pedir em seu nome (v. 13-14). Pedir em nome de Jesus não é uma fórmula mágica. É pedir em sintonia com quem ele é, para que o Pai seja glorificado no Filho."
+   ],
+   "palavra_chave": {
+    "termo": "Caminho (grego hodós)",
+    "texto": "A palavra hodós significa estrada, via, percurso. Em João 14:6 ela aparece na frase \"Eu sou o caminho\". Em Atos, o texto fala de pessoas ‘do Caminho’ (At 9:2), e muitos leitores veem aí uma ligação com a fala de Jesus: seguir Jesus como quem caminha com ele. Essa ligação é uma leitura possível, não algo que o texto afirme."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" Como em João 14, o consolo vem da presença de quem acompanha, não de uma explicação."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      18,
+      18
+     ],
+     "texto": "João diz que ninguém jamais viu a Deus, mas o Filho o revelou. Isso ecoa o que Jesus diz a Filipe: quem o vê, vê o Pai."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      30,
+      30
+     ],
+     "texto": "\"Eu e o Pai somos um.\" Essa afirmação, feita antes, ajuda a entender por que Jesus pode dizer que está no Pai e o Pai nele."
+    },
+    {
+     "ref": [
+      "ACT",
+      9,
+      2,
+      2
+     ],
+     "texto": "Saulo procurava pessoas que fossem ‘do Caminho’. Muitos leitores veem nesse nome um jeito de viver seguindo Jesus, o que combina com João 14:6."
+    },
+    {
+     "ref": [
+      "JHN",
+      16,
+      24,
+      24
+     ],
+     "texto": "Jesus volta ao tema de pedir em seu nome e acrescenta que isso leva a uma alegria completa. O pedido, portanto, nasce da relação, não de uma técnica."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em uma contagem comum, este é o sexto dos sete ditos ‘Eu sou’ com complemento no Evangelho de João. Essa contagem é convencional e não está no texto bíblico: há variações, por exemplo, conforme se incluam ou não os ‘Eu sou’ sem complemento."
+   },
+   "pergunta": "Que pergunta honesta, como a de Tomé, você tem evitado fazer a Jesus por achar que ela mostraria sua fraqueza?",
+   "pergunta_grupo": "Como podemos usar Jo 14:6 de modo que soe como consolo e convite, e não como um argumento para vencer alguém?",
+   "pratica": "Hoje, quando a inquietação aparecer, diga devagar: \"Que o coração de vocês não fique perturbado\". Depois, converse com Jesus sobre aquilo que o perturba, sem arrumar as palavras.",
+   "oracao": "Senhor Jesus, tu conheces o meu medo e as minhas perguntas. Obrigado por não me pedires que eu entenda tudo antes de caminhar. Sê o meu caminho, a minha verdade e a minha vida. Mostra-me o Pai no teu rosto e dá paz ao meu coração. Amém.",
+   "frase": "Eu sou o caminho, a verdade e a vida. (Jo 14:6)"
+  },
+  {
+   "titulo": "Eu sou a videira",
+   "passagem": [
+    "JHN",
+    15,
+    1,
+    11
+   ],
+   "chave": [
+    "JHN",
+    15,
+    5
+   ],
+   "apoio": [
+    [
+     "ISA",
+     5,
+     1,
+     7
+    ]
+   ],
+   "abertura": "Aqui temos mais um dos “Eu sou” de João. Jesus usa uma imagem simples: uma planta, um agricultor e galhos. Não há pressa nem esforço heroico aqui. Há uma ligação que sustenta tudo. Leia perguntando: o que o ramo faz para dar fruto?",
+   "contexto": "Este trecho faz parte do discurso de despedida de Jesus aos discípulos, que João reúne nos capítulos 13 a 17. A videira era imagem conhecida para quem ouvia: nos profetas, a vinha representava Israel, cuidada por Deus. Em Isaías 5, o dono cava, limpa o terreno e planta a melhor videira, mas espera uvas boas e recebe uvas bravas (Is 5:2). Ali o problema era o fruto que não veio. Agora Jesus diz: “Eu sou a videira verdadeira” (v. 1). Muitos leitores entendem que ele assume o lugar que Israel deveria ocupar, e convida os discípulos a viver ligados a ele.",
+   "ensinamento": [
+    "O Pai é o agricultor, e o texto mostra o seu cuidado: “Todo ramo que dá fruto, ele poda, para que dê mais fruto” (v. 2). Podar dói, mas aqui a poda tem um propósito: quem poda quer que a planta dê mais. Ao lado disso, Jesus diz: “Vocês já estão limpos por causa da palavra que lhes tenho falado” (v. 3). A poda começa com uma palavra que já foi dita e já está agindo. Cristãos de diferentes tradições leem de modos variados o que significa o ramo cortado e lançado ao fogo (v. 2 e 6). Muitos leitores concordam que o aviso é sério e que o convite é para ficar.",
+    "O verbo que se repete é ‘permanecer’. “Permaneçam em mim, e eu permanecerei em vocês” (v. 4). O ramo não pode dar fruto por si mesmo: ele depende da videira. Por isso Jesus diz: “sem mim vocês não podem fazer nada” (v. 5). Isso não é para humilhar ninguém, é um alívio. O fruto nasce da ligação com Jesus, e o texto o relaciona também à vida de discípulo: o fruto glorifica o Pai e mostra quem são os discípulos (v. 8), e caminha junto com guardar os mandamentos (v. 10).",
+    "Permanecer não é um sentimento vago. Jesus liga isso ao amor: “Assim como o Pai me amou, eu também amei vocês. Permaneçam no meu amor” (v. 9). Guardar os mandamentos é o caminho de quem já se sabe amado, assim como Jesus guardou os do Pai (v. 10). E o objetivo é a alegria: “para que a minha alegria permaneça em vocês, e para que a alegria de vocês seja completa” (v. 11). A imagem da videira termina, não numa exigência fria, mas numa alegria compartilhada."
+   ],
+   "palavra_chave": {
+    "termo": "Permanecer (grego ménō)",
+    "texto": "O verbo traduzido por “permaneçam” (v. 4) também significa ficar, morar, continuar. João o usa muitas vezes neste trecho. A ideia é de uma presença estável, como a de quem mora em uma casa e não apenas passa por ela."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      5,
+      7,
+      7
+     ],
+     "texto": "“A vinha do SENHOR dos Exércitos é a casa de Israel.” Aqui o profeta diz com todas as letras que a vinha é Israel. Quem ouvia Jesus conhecia essa imagem e entendia o peso de ele se apresentar como a videira verdadeira."
+    },
+    {
+     "ref": [
+      "ISA",
+      5,
+      2,
+      2
+     ],
+     "texto": "O dono da vinha cavou, tirou as pedras, plantou a melhor videira, construiu uma torre e cavou um lagar, e esperava uvas boas. O cuidado do agricultor em João 15 faz eco a esse cuidado, mas agora o fruto vem da ligação com Jesus."
+    },
+    {
+     "ref": [
+      "ISA",
+      5,
+      4,
+      4
+     ],
+     "texto": "“O que mais se poderia ter feito à minha vinha, que eu não lhe tenha feito?” A pergunta mostra um Deus que investiu tudo na sua vinha."
+    },
+    {
+     "ref": [
+      "ISA",
+      5,
+      6,
+      6
+     ],
+     "texto": "A vinha abandonada “não será podada nem capinada”. Em Isaías, a falta de poda é sinal de abandono. Em João, a poda do Pai mostra o contrário: cuidado de quem não desistiu."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem por que Jesus usa a imagem da videira nesse discurso. Alguns lembram que a vinha era símbolo de Israel nos profetas, como em Isaías 5:7. Outros pensam em cenas de refeição com vinho ligadas a esse período nos evangelhos, como em Mt 26:29. O texto de João 15 não diz qual foi o motivo, e as duas leituras podem se complementar."
+   },
+   "pergunta": "O que, na sua rotina, funciona como a seiva que o liga a Jesus, e o que costuma cortar essa ligação?",
+   "pergunta_grupo": "Como podemos entender a poda como cuidado do Pai, e não como castigo, quando passamos por perdas ou mudanças?",
+   "pratica": "Escolha um momento do dia para ficar alguns minutos em silêncio com o v. 5. Repita devagar: “sem mim vocês não podem fazer nada”, e agradeça por não precisar produzir sozinho.",
+   "oracao": "Senhor Jesus, tu és a videira, e eu sou apenas um ramo. Ensina-me a permanecer em ti quando tudo pede pressa. Aceito o cuidado do Pai, mesmo quando poda. Que o teu amor me sustente e a tua alegria me complete. Amém.",
+   "frase": "Eu sou a videira. Vocês são os ramos. (Jo 15:5)"
+  },
+  {
+   "titulo": "Para que vocês creiam",
+   "passagem": [
+    "JHN",
+    20,
+    24,
+    31
+   ],
+   "chave": [
+    "JHN",
+    20,
+    31
+   ],
+   "apoio": [],
+   "abertura": "Chegamos à última lição da trilha. Depois de sete sinais e sete 'Eu sou', João para e diz por que escreveu tudo isso. Antes, porém, ele nos apresenta um homem que não quis crer só por ouvir dizer. Talvez você se reconheça nele.",
+   "contexto": "A cena acontece em dois encontros, o primeiro no domingo da ressurreição, como mostra o contexto do capítulo, e o segundo oito dias depois (v. 26). Os discípulos estão dentro de casa, com as portas trancadas (v. 26). Tomé, um dos doze, também chamado Dídimo, não estava com eles na primeira aparição (v. 24). Dídimo quer dizer 'gêmeo'. Quando os outros contam que viram o Senhor, ele responde que precisa ver as marcas dos cravos e tocar o lado de Jesus (v. 25). Os versículos 30 e 31 funcionam como o fecho do livro: João diz que escolheu alguns sinais, entre muitos, com um objetivo claro.",
+   "ensinamento": [
+    "Tomé não pede nada diferente do que os outros já tinham recebido. Na primeira aparição, Jesus mostrou as mãos e o lado aos discípulos (Jo 20:20). Tomé quer a mesma experiência. Ele também não some: oito dias depois, \"Tomé estava com eles\" (v. 26). A dúvida dele não o afasta do grupo. Ele continua na sala, com a pergunta aberta. A lição acolhe isso: dúvida honesta pode caminhar junto com a comunidade.",
+    "Jesus vem, de portas trancadas, e diz \"Paz seja com vocês\" (v. 26). Depois se volta direto para Tomé e retoma o que ele pediu: \"Coloque o seu dedo aqui, e veja as minhas mãos\" (v. 27). Jesus ouviu a dúvida e responde a ela, sem humilhar. O texto não diz que Tomé tocou nas marcas. Diz que ele confessou: \"Senhor meu e Deus meu!\" (v. 28). É a declaração mais alta do livro, vinda de quem mais hesitou. Ela retoma o começo do evangelho, que chama o Verbo de Deus (Jo 1:1). Em seguida, Jesus abençoa quem crê sem ter visto (v. 29). Isso inclui os leitores de João, e inclui você.",
+    "Então João fala em primeira pessoa de autor. Houve \"muitos outros sinais\" que não couberam no livro (v. 30). Os que ele escolheu foram escritos \"para que vocês creiam que Jesus é o Cristo, o Filho de Deus, e para que, crendo, tenham vida em seu nome\" (v. 31). Olhando a trilha inteira, os sinais e os 'Eu sou' não são um catálogo de provas frias. São convites para confiar e receber vida. O livro termina como Jesus tratou Tomé: com uma porta aberta para quem ainda tem perguntas."
+   ],
+   "palavra_chave": {
+    "termo": "Crer (grego pisteúō)",
+    "texto": "O verbo traduzido por \"creiam\" (v. 31) é o mesmo que João usa ao longo do evangelho. Ele vai além de concordar com uma ideia: tem o sentido de confiar, de apoiar-se em alguém. Por isso o livro liga o crer à vida \"em seu nome\"."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      1,
+      1,
+      1
+     ],
+     "texto": "\"No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.\" A confissão de Tomé, \"Deus meu\", fecha o círculo aberto no primeiro versículo do evangelho."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      20,
+      20
+     ],
+     "texto": "Jesus mostrou aos discípulos as suas mãos e o seu lado, e eles se alegraram ao ver o Senhor. Isso mostra que Tomé pedia o mesmo que os outros já tinham recebido."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      8,
+      8
+     ],
+     "texto": "Pedro escreve a cristãos que amam a Jesus sem tê-lo visto. É a bênção do v. 29 vivida pelas primeiras comunidades."
+    },
+    {
+     "ref": [
+      "MRK",
+      9,
+      24,
+      24
+     ],
+     "texto": "O pai do menino diz: \"Eu creio. Ajuda a minha incredulidade!\" Outra pessoa que leva a Jesus fé e dúvida juntas, e é ouvida."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O apelido 'Tomé incrédulo' vem da tradição, não do texto. Em Jo 20:27, Jesus diz: \"Não seja incrédulo, mas crente\", e a cena termina com a mais alta confissão de fé do evangelho. Muitos leitores veem em Tomé alguém que passa da dúvida para a adoração."
+   },
+   "pergunta": "Que pergunta ou dúvida você ainda carrega? E se Jesus a ouvisse sem pressa, o que você diria a ele?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser um lugar onde alguém com dúvidas honestas continue presente, como Tomé continuou?",
+   "pratica": "Escolha um sinal ou um 'Eu sou' desta trilha que mais tocou você. Releia-o hoje e diga a Jesus, com suas palavras, o que ele significa para você.",
+   "oracao": "Senhor Jesus, tu conheces as minhas perguntas e não te assustas com elas. Segura-me quando eu hesitar. Que eu possa dizer, com Tomé, 'Senhor meu e Deus meu'. E dá-me a vida que prometes a quem confia em ti. Amém.",
+   "frase": "Estes sinais foram escritos para que vocês creiam e, crendo, tenham vida. (Jo 20:31)"
+  }
+ ],
+ "cover": "lamparina",
+ "deuterocanonico": false
+}

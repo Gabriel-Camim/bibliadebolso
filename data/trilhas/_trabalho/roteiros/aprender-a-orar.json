@@ -1,0 +1,500 @@
+{
+ "slug": "aprender-a-orar",
+ "title": "Senhor, ensina-nos a orar",
+ "family": "necessidades",
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#3a3f5a",
+  "#5a6286",
+  "#e3e6f6"
+ ],
+ "cover": "lamparina",
+ "minutes": 10,
+ "description": "Seis leituras e seis práticas para orar com mais verdade e menos fórmula.",
+ "need": "Você não sabe como começar a orar, ou sente que sua oração é sempre igual.",
+ "introducao": "Muita gente quer orar e não sabe por onde começar, ou sente que a própria oração virou uma repetição sem vida. A Bíblia não oferece uma técnica, mas mostra pessoas orando: Ana, que derrama a alma em silêncio; Jesus, que ensina o Pai-Nosso; um amigo que bate à porta à meia-noite; um cobrador de impostos que só consegue pedir misericórdia; um salmista que espera em silêncio. Paulo ainda lembra que o Espírito ora em nós quando faltam palavras. Esta trilha percorre seis cenas de oração e propõe, em cada dia, uma prática simples para orar com mais verdade e menos fórmula.",
+ "levar": [
+  "Orar com mais verdade e menos preocupação com as palavras certas.",
+  "Conhecer formas diferentes de oração: silêncio, pedido, confissão, espera.",
+  "Confiar que o Espírito ajuda quando faltam palavras."
+ ],
+ "encerramento": "Você orou com Ana, com o Pai-Nosso, com o amigo insistente, com o cobrador de impostos, com o salmista e com o Espírito que geme em nós. Não existe oração perfeita, existe oração verdadeira. Continue voltando, mesmo com poucas palavras.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Ana ora em silêncio",
+   "passagem": [
+    "1SA",
+    1,
+    9,
+    20
+   ],
+   "apoio": [
+    [
+     "PSA",
+     62,
+     8,
+     8
+    ]
+   ],
+   "foco": "Sem filhos e humilhada, Ana ora no santuário de Silo movendo só os lábios, e o sacerdote Eli acha que ela está embriagada. A lição mostra uma oração que derrama a alma sem se preocupar com a aparência. Que palavras Ana usa para o próprio estado, e quais você usaria?",
+   "chave": [
+    "1SA",
+    1,
+    15
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1SA",
+      2,
+      1,
+      3
+     ],
+     "por_que": "Depois do silêncio, Ana ora de novo, agora em voz alta: o coração exulta no SENHOR, e não há Rocha como o nosso Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      142,
+      1,
+      3
+     ],
+     "por_que": "Davi na caverna derrama a sua queixa diante de Deus e conta as suas angústias, como Ana derramou a alma."
+    },
+    {
+     "ref": [
+      "LAM",
+      2,
+      19,
+      19
+     ],
+     "por_que": "Lamentações manda derramar o coração como água diante do Senhor, de noite, pelas crianças que desmaiam."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "por_que": "Em tudo, pela oração e súplica, apresentem seus pedidos a Deus, e a paz de Deus guardará o coração."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      6,
+      7
+     ],
+     "por_que": "Lancem sobre ele todas as preocupações, porque ele cuida de vocês: Ana sai do santuário sem o rosto abatido."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      17,
+      18
+     ],
+     "por_que": "Os justos clamam e o SENHOR ouve; ele está perto dos que têm o coração quebrantado."
+    }
+   ]
+  },
+  {
+   "titulo": "O Pai-Nosso",
+   "passagem": [
+    "MAT",
+    6,
+    5,
+    15
+   ],
+   "apoio": [
+    [
+     "LUK",
+     11,
+     1,
+     4
+    ]
+   ],
+   "foco": "No Sermão do Monte, Jesus contrasta orar para ser visto com orar em segredo e ensina o Pai-Nosso. A lição observa que os pedidos pelo nome, pelo Reino e pela vontade de Deus vêm antes dos nossos. O que isso diz sobre o rumo da oração?",
+   "chave": [
+    "MAT",
+    6,
+    9
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ECC",
+      5,
+      1,
+      2
+     ],
+     "por_que": "Deus está nos céus e você na terra, portanto que as suas palavras sejam poucas: o oposto das muitas palavras vazias."
+    },
+    {
+     "ref": [
+      "PRO",
+      30,
+      7,
+      9
+     ],
+     "por_que": "Uma oração antiga pede só a porção de pão necessária, nem pobreza nem riqueza, como o pão de cada dia."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      39,
+      42
+     ],
+     "por_que": "No Getsêmani, Jesus vive o que ensinou: 'Meu Pai, seja feita a tua vontade'."
+    },
+    {
+     "ref": [
+      "JHN",
+      12,
+      27,
+      28
+     ],
+     "por_que": "Com a alma angustiada, Jesus ora 'Pai, glorifica o teu nome', o mesmo pedido que abre o Pai-Nosso."
+    },
+    {
+     "ref": [
+      "MAT",
+      18,
+      21,
+      22
+     ],
+     "por_que": "Pedro pergunta quantas vezes perdoar, e Jesus responde: setenta vezes sete. O perdão pedido se estende ao irmão."
+    },
+    {
+     "ref": [
+      "ISA",
+      63,
+      16,
+      16
+     ],
+     "por_que": "Muito antes do Pai-Nosso, Isaías já ora: 'Você, SENHOR, é o nosso Pai'."
+    }
+   ]
+  },
+  {
+   "titulo": "Pedir com ousadia",
+   "passagem": [
+    "LUK",
+    11,
+    5,
+    13
+   ],
+   "apoio": [
+    [
+     "MAT",
+     7,
+     7,
+     11
+    ]
+   ],
+   "foco": "Jesus conta de um amigo que bate à porta à meia-noite pedindo pão e depois fala de pedir, buscar e bater. A lição liga ousadia na oração à imagem de Deus como pai que dá coisas boas. Que pedido concreto você tem medo de fazer?",
+   "chave": [
+    "LUK",
+    11,
+    9
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "HEB",
+      4,
+      14,
+      16
+     ],
+     "por_que": "Acheguemo-nos com confiança ao trono da graça: Jesus compreende as nossas fraquezas."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      5,
+      6
+     ],
+     "por_que": "Se falta sabedoria, peça a Deus, que dá generosamente a todos, sem censurar."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      2,
+      3
+     ],
+     "por_que": "Tiago diz que muitas vezes não temos porque não pedimos, ou pedimos com motivos errados."
+    },
+    {
+     "ref": [
+      "1JN",
+      5,
+      14,
+      15
+     ],
+     "por_que": "A confiança de quem ora: se pedirmos segundo a vontade de Deus, ele nos ouve."
+    },
+    {
+     "ref": [
+      "ISA",
+      62,
+      6,
+      7
+     ],
+     "por_que": "Sentinelas que não se calam: 'não lhe deem descanso', a mesma insistência do amigo à meia-noite."
+    },
+    {
+     "ref": [
+      "GEN",
+      32,
+      24,
+      29
+     ],
+     "por_que": "Jacó luta até o raiar do dia e diz: 'Não o deixarei ir, a não ser que me abençoe'."
+    }
+   ]
+  },
+  {
+   "titulo": "Dois homens no templo",
+   "passagem": [
+    "LUK",
+    18,
+    9,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     51,
+     1,
+     4
+    ]
+   ],
+   "foco": "Jesus conta a parábola a quem confiava na própria justiça: um fariseu e um cobrador de impostos oram no templo. A lição compara como cada um se coloca diante de Deus, sem ler o texto contra os fariseus em geral. O que muda quando você ora só com a verdade sobre si, sem se comparar?",
+   "chave": [
+    "LUK",
+    18,
+    13
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      51,
+      15,
+      17
+     ],
+     "por_que": "O mesmo salmo de confissão diz que Deus não despreza um coração quebrantado e contrito."
+    },
+    {
+     "ref": [
+      "ISA",
+      57,
+      15,
+      15
+     ],
+     "por_que": "O Alto e Sublime habita também com o contrito e humilde de espírito, como o cobrador que não erguia os olhos."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      8,
+      9
+     ],
+     "por_que": "Se dizemos que não temos pecado, enganamos a nós mesmos; se confessamos, ele é fiel para perdoar."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      6,
+      10
+     ],
+     "por_que": "Deus resiste aos soberbos e dá graça aos humildes; humilhem-se diante do Senhor, e ele os exaltará."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      7,
+      9
+     ],
+     "por_que": "Paulo deixa de contar com a própria justiça, que vem da lei, e busca a justiça que vem de Deus pela fé."
+    },
+    {
+     "ref": [
+      "MIC",
+      6,
+      8,
+      8
+     ],
+     "por_que": "Praticar a justiça, amar a misericórdia e andar humildemente com Deus: o que o SENHOR pede."
+    }
+   ]
+  },
+  {
+   "titulo": "Descansar em Deus",
+   "passagem": [
+    "PSA",
+    62,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "PSA",
+     131,
+     1,
+     3
+    ]
+   ],
+   "foco": "Num salmo de confiança em meio a pressões, o salmista repete que a alma descansa e espera em silêncio somente em Deus. A lição convida a perceber o efeito das repetições e a orar com poucas palavras e muito silêncio. O que acontece em você quando para?",
+   "chave": [
+    "PSA",
+    62,
+    5
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      46,
+      10,
+      11
+     ],
+     "por_que": "'Aquietem-se, e saibam que eu sou Deus': o silêncio diante de Deus como refúgio."
+    },
+    {
+     "ref": [
+      "ISA",
+      30,
+      15,
+      15
+     ],
+     "por_que": "No retorno e no descanso vocês serão salvos; a força estará na quietude e na confiança."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      30
+     ],
+     "por_que": "Jesus chama os cansados e sobrecarregados e promete descanso para as suas almas."
+    },
+    {
+     "ref": [
+      "PSA",
+      37,
+      7,
+      7
+     ],
+     "por_que": "Descanse no SENHOR e espere pacientemente por ele, sem se irritar com quem prospera no mal."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      25,
+      26
+     ],
+     "por_que": "É bom que o homem espere e aguarde em silêncio pela salvação do SENHOR."
+    },
+    {
+     "ref": [
+      "PSA",
+      116,
+      5,
+      7
+     ],
+     "por_que": "'Volte ao seu descanso, minha alma': o salmista fala consigo mesmo, como em Salmos 62."
+    }
+   ]
+  },
+  {
+   "titulo": "Quando faltam as palavras",
+   "passagem": [
+    "ROM",
+    8,
+    26,
+    28
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     1,
+     4
+    ]
+   ],
+   "foco": "Paulo diz que o Espírito ajuda na fraqueza e intercede quando não sabemos pedir como convém. A lição tira o peso de acertar as palavras e pergunta o que sobra para nós fazermos quando o Espírito ora conosco.",
+   "chave": [
+    "ROM",
+    8,
+    26
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      65,
+      24,
+      24
+     ],
+     "por_que": "Antes que clamem, eu responderei; enquanto ainda estiverem falando, eu ouvirei."
+    },
+    {
+     "ref": [
+      "PSA",
+      38,
+      9,
+      9
+     ],
+     "por_que": "Todo o meu desejo está diante de ti, e o meu gemido não está oculto: Deus ouve até o que não vira palavra."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      15,
+      16
+     ],
+     "por_que": "No mesmo capítulo, o Espírito nos faz clamar 'Aba! Pai!' e testemunha que somos filhos de Deus."
+    },
+    {
+     "ref": [
+      "HEB",
+      7,
+      25,
+      25
+     ],
+     "por_que": "Jesus vive para sempre para interceder pelos que se aproximam de Deus por meio dele."
+    },
+    {
+     "ref": [
+      "2CO",
+      12,
+      9,
+      10
+     ],
+     "por_que": "'O meu poder se aperfeiçoa na fraqueza': Paulo aprende a não esconder a própria fraqueza."
+    },
+    {
+     "ref": [
+      "PSA",
+      5,
+      1,
+      3
+     ],
+     "por_que": "O salmista pede que Deus considere a sua meditação e, de manhã, apresenta os pedidos e aguarda."
+    }
+   ]
+  }
+ ]
+}
