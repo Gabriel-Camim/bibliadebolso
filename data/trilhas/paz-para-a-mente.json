@@ -1,0 +1,634 @@
+{
+ "slug": "paz-para-a-mente",
+ "title": "Quando a cabeça não desliga",
+ "family": "necessidades",
+ "description": "Sete passos curtos para aprender a entregar o que não depende de você e a descansar.",
+ "need": "Preocupação demais, sono curto, pensamento que não para.",
+ "introducao": "Há dias em que a cabeça não desliga: preocupações se repetem, o sono encurta e tudo parece urgente. A Bíblia não promete uma vida sem problemas, mas oferece palavras e práticas para quem está assim. Os salmos falam de uma alma aquietada como criança no colo, de um pastor que conduz, de um refúgio quando a terra treme e de um sono em paz. Paulo e Pedro ensinam a transformar preocupação em oração, e Jesus convida os cansados a descansar. Esta trilha propõe sete passos curtos para entregar o que não depende de você. Se a ansiedade estiver pesada demais, procure também ajuda profissional.",
+ "levar": [
+  "Transformar preocupações em oração concreta, com gratidão.",
+  "Distinguir o que depende de você do que pode ser entregue a Deus.",
+  "Adotar pequenas práticas de silêncio e descanso no dia a dia."
+ ],
+ "category": "paz",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a52",
+  "#4d6c73",
+  "#dcecee"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você passou sete dias aprendendo a entregar, a orar em vez de remoer e a deitar em paz. A cabeça ainda vai acelerar às vezes, e tudo bem. Volte a estes salmos quando precisar e lembre que Deus cuida de você também enquanto você dorme.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Um coração sem pretensão",
+   "passagem": [
+    "PSA",
+    131,
+    1,
+    3
+   ],
+   "apoio": [
+    [
+     "MAT",
+     18,
+     3,
+     4
+    ]
+   ],
+   "abertura": "Há noites em que a cabeça repete a mesma pergunta sem parar. O Salmo 131 é curto, tem só três versículos, e fala de alguém que aprendeu a descansar sem ter todas as respostas. Leia devagar, como quem procura um lugar para sentar.",
+   "contexto": "O Salmo 131 pertence ao grupo dos cânticos de peregrinação (também chamados cânticos de subida), cantados por quem caminhava rumo a Jerusalém. O título o atribui a Davi (v. 1). São versos pequenos, fáceis de guardar na memória durante a viagem. O salmista não descreve uma vida sem problemas. Ele descreve uma decisão interior: não se ocupar com \"coisas grandes demais\" (v. 1). A imagem central é a de uma criança desmamada junto à mãe (v. 2). Ela já não chora por alimento, apenas descansa perto de quem ama. O salmo termina com um convite a todo o povo: \"Israel, espere no SENHOR\" (v. 3).",
+   "ensinamento": [
+    "O salmo começa com uma confissão de limites: \"não me ocupo com coisas grandes demais, nem com coisas maravilhosas demais para mim\" (v. 1). Isso não é desprezo pelo pensamento nem convite a não pensar. É reconhecer que algumas questões não cabem nas nossas mãos hoje. Quando a cabeça não desliga, muitas vezes ela está tentando resolver o que só Deus pode carregar. Nomear isso já traz algum alívio.",
+    "Depois vem a imagem do v. 2: \"como uma criança desmamada junto a sua mãe, como uma criança desmamada está a minha alma dentro de mim\". Um bebê de colo busca o leite, quer algo. A criança desmamada já não pede coisa nenhuma, só quer estar ali. Essa pode ser a diferença entre querer respostas e querer presença. O salmista diz que aquietou e tranquilizou a própria alma, e isso soa como um exercício, não como um estado automático. Ele fala com a alma e a conduz ao colo.",
+    "O v. 3 tira o salmo do plano pessoal: \"Israel, espere no SENHOR, desde agora e para sempre\". A paz de um peregrino não é solitária; é aprendida em caminhada, com outros. Jesus também apontou a criança como modelo: quem se humilha \"como esta criança\" é o maior no Reino (Mt 18:4). Hoje, escolha uma preocupação grande demais para este dia e entregue-a a Deus, em voz alta se puder. Ela não some, mas deixa de ser só sua."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      18,
+      3,
+      4
+     ],
+     "texto": "Jesus diz que é preciso tornar-se \"como crianças\" para entrar no Reino. A confiança simples do salmo 131 é esse tipo de humildade, sem pretensão de controlar tudo."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      10,
+      10
+     ],
+     "texto": "\"Aquietem-se e saibam que eu sou Deus.\" Outro salmo que liga o sossego interior ao reconhecimento de quem Deus é."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "texto": "Paulo orienta a não andar ansioso por nada, e a apresentar tudo a Deus em oração. A paz de Deus guardará o coração e a mente, o que dialoga com a alma tranquila do salmo."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      34,
+      34
+     ],
+     "texto": "Jesus pede que não nos preocupemos com o amanhã, pois o amanhã trará as suas próprias preocupações. É o mesmo convite a entregar hoje o que é grande demais."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro escreve para lançar sobre Deus toda a ansiedade, porque ele cuida de nós. É a prática do salmo posta em uma frase."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Salmo 131 é um dos mais curtos do Saltério, com apenas três versículos. Ele faz parte da coleção dos cânticos de peregrinação (Sl 120 a 134), que muitos estudiosos entendem ter sido cantada por peregrinos a caminho de Jerusalém."
+   },
+   "pergunta": "Qual preocupação grande demais você tem tentado resolver sozinho e poderia entregar a Deus hoje?",
+   "pergunta_grupo": "Em que momentos foi mais fácil querer a presença de Deus do que querer respostas? O que ajudou?",
+   "pratica": "Antes de dormir, leia o Salmo 131 em voz baixa. Diga a Deus em uma frase a preocupação que não cabe em hoje e deixe-a com ele.",
+   "oracao": "Senhor, minha cabeça corre e quer entender tudo. Hoje entrego o que é grande demais para mim. Aquieta a minha alma como a de uma criança no colo da mãe. Ensina-me a esperar em ti, agora e sempre. Amém.",
+   "frase": "Aquietei e tranquilizei a minha alma, como uma criança desmamada junto a sua mãe. (Sl 131:2)",
+   "chave": [
+    "PSA",
+    131,
+    2
+   ]
+  },
+  {
+   "titulo": "O Pastor que conduz",
+   "passagem": [
+    "PSA",
+    23,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "JHN",
+     10,
+     11,
+     14
+    ]
+   ],
+   "abertura": "Quando a cabeça não desliga, a lista de preocupações parece não ter fim. Este salmo é curto e foi cantado por muita gente em noites assim. Leia devagar e repare no que o pastor faz e no que a ovelha faz em troca.",
+   "contexto": "O salmo traz no início a indicação ‘Um Salmo de Davi’, e a tradição lembra que Davi foi pastor de ovelhas antes de ser rei (1Sm 16:11). Por isso a imagem soa tão próxima. Segundo costumes pastoris do mundo antigo, o pastor em geral buscava pasto e água e defendia as ovelhas dos animais. A ovelha sozinha é frágil e dependente. O salmista usa essa cena para falar de Deus. Os versículos 1 a 3 falam de Deus na terceira pessoa (‘Ele’). No versículo 4 a fala muda para ‘tu’: o salmista passa a falar diretamente com Deus, como quem se vira para o pastor que está ao lado.",
+   "ensinamento": [
+    "Observe primeiro os verbos do pastor: ele faz repousar, conduz, restaura, guia (v. 2-3). Depois, no v. 5, ele prepara, unge e enche. Quase todos os verbos do salmo são de Deus. A ovelha, na maior parte do tempo, recebe. Para uma mente que não desliga, isso alivia: a pessoa não precisa carregar sozinha a tarefa de guiar a própria vida. Note também que o repouso vem antes da marcha: \"Ele me faz repousar em pastos verdejantes\" (v. 2). Às vezes o cuidado de Deus começa por nos fazer parar.",
+    "E o que faz o salmista? Quase nada, e é isso que chama atenção. Ele confia, anda, não teme. \"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo\" (v. 4). O salmo não promete um caminho sem vales. Ele diz que o vale existe e que o pastor está ali. O motivo de não temer não é a ausência do perigo, e sim a presença de alguém. A vara e o cajado, instrumentos de proteção e de guia, aparecem como consolo, não como ameaça.",
+    "O final amplia o olhar: \"Certamente a bondade e a misericórdia me seguirão todos os dias da minha vida\" (v. 6). Em vez de preocupações correndo atrás da ovelha, são a bondade e a misericórdia que a seguem. Os cristãos leem esse cuidado também à luz de Jesus, que diz: \"Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas\" (Jo 10:11). Ele conhece as ovelhas, e elas o conhecem (Jo 10:14). A pergunta do salmo, então, é bem simples: o que sustenta você hoje, e o que acontece se você se deixar conduzir?"
+   ],
+   "palavra_chave": {
+    "termo": "Pastor (hebraico ro‘eh)",
+    "texto": "A palavra hebraica traduzida por ‘pastor’ vem de um verbo que significa apascentar, cuidar do rebanho. No Antigo Testamento, a imagem do pastor também é usada para falar de Deus e de líderes que deveriam cuidar do povo. Dizer ‘O SENHOR é o meu pastor’ (v. 1) é afirmar uma relação pessoal de cuidado, não apenas poder."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      11,
+      11
+     ],
+     "texto": "\"Ele apascentará o seu rebanho como um pastor\". Isaías mostra o mesmo cuidado de Deus, que reúne os cordeiros em seu braço e os carrega em seu colo, e confirma que a imagem do salmo era conhecida do povo."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      11,
+      16
+     ],
+     "texto": "Deus diz que ele mesmo procurará as suas ovelhas, as apascentará e as fará repousar. O trecho mostra Deus assumindo pessoalmente o cuidado do rebanho, como o pastor do salmo."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      27,
+      28
+     ],
+     "texto": "Jesus diz que as suas ovelhas ouvem a sua voz e que ele as conhece. É a relação de confiança do salmo, agora nos lábios de Jesus."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro escreve: \"Lancem sobre ele todas as suas preocupações, porque ele cuida de vocês\". Aplica às preocupações o que o salmo mostra na imagem do pastor."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "texto": "Paulo fala em não andar ansioso por coisa alguma e apresentar tudo a Deus em oração. Combina com o salmista que, no vale, fala com Deus diretamente."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O salmo muda de ‘Ele’ para ‘tu’ no v. 4. Alguns leitores veem nessa mudança o momento em que a confiança deixa de ser descrição e vira conversa, mas não há acordo sobre o motivo dessa escolha do autor."
+   },
+   "pergunta": "Em que você tem se apoiado para guiar a vida e acalmar a cabeça: no próprio controle ou no cuidado do pastor?",
+   "pergunta_grupo": "Qual verbo do pastor no salmo (repousar, conduzir, restaurar, guiar, preparar, ungir) mais falta na vida de vocês agora, e por quê?",
+   "pratica": "Hoje, antes de dormir, leia o salmo em voz baixa. Escolha uma preocupação e diga: ‘Tu estás comigo’. Depois descanse sem resolvê-la.",
+   "oracao": "Senhor, tu és o meu pastor. Minha cabeça corre e eu não consigo parar. Faze-me repousar, conduz-me e restaura a minha alma. No vale que eu enfrento, lembra-me de que tu estás comigo. Amém.",
+   "frase": "O SENHOR é o meu pastor; nada me faltará. (Sl 23:1)",
+   "chave": [
+    "PSA",
+    23,
+    1
+   ]
+  },
+  {
+   "titulo": "Aquietem-se",
+   "passagem": [
+    "PSA",
+    46,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     26,
+     3,
+     4
+    ]
+   ],
+   "abertura": "Há noites em que a cabeça repete as mesmas preocupações como um disco riscado. O Salmo 46 foi cantado por um povo que tinha motivos reais para temer. Ele não nega o barulho. Ele muda o lugar onde os olhos descansam.",
+   "contexto": "O salmo é atribuído aos filhos de Corá, uma família de músicos ligada ao culto no templo (v. 1). A palavra ‘Selá’ aparece três vezes (v. 3, 7 e 11). Seu significado exato é incerto, e muitos entendem que indica uma pausa ou um momento musical. Seja como for, o texto foi feito para ser cantado em comunidade. As imagens são extremas: montes abalados, mares rugindo, nações em fúria (v. 2-3,6). Muitos estudiosos veem aqui uma linguagem poética para qualquer tipo de caos, da natureza ou da política. Em contraste, a cidade de Deus tem um rio que a alegra (v. 4). Alguns estudiosos observam que Jerusalém não tinha um grande rio e entendem que a imagem fala de uma presença que sustenta, mais do que de geografia. É uma leitura possível, não algo que o salmo afirme.",
+   "ensinamento": [
+    "O salmo começa com uma afirmação simples: \"Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia\" (v. 1). Repare em \"bem presente\". O socorro não está distante, à espera de que a crise termine. Por isso vem o \"Portanto\" do versículo seguinte: \"não temeremos\" (v. 2). O texto não diz que o medo nunca aparece. Diz que ele deixa de mandar, porque há outro chão debaixo dos pés, mesmo quando a terra muda.",
+    "No meio do salmo, o cenário vira. As nações se agitam ao redor, mas \"Deus está no meio dela. Ela não será abalada\" (v. 5). Em seguida o convite: \"Venham, vejam as obras do SENHOR\" (v. 8). O texto é honesto: fala de \"desolações\" que Deus fez na terra, e não esconde que a história tem partes duras. Ao mesmo tempo, o salmo aponta que Deus \"faz cessar as guerras até os confins da terra\" (v. 9). Quem vive ansioso costuma olhar só para os cenários possíveis. O salmo pede outro olhar, voltado para quem sustenta, mesmo diante de coisas difíceis.",
+    "Então vem a voz de Deus: \"Aquietem-se, e saibam que eu sou Deus\" (v. 10). Muitos leitores entendem essas palavras menos como uma bronca por estar com medo e mais como um convite a largar a pressa e o controle. É uma leitura, e o texto deixa espaço para ela: logo em seguida Deus diz que será exaltado entre as nações. Aquietar-se aqui está ligado a saber, a reconhecer quem Deus é. Isaías diz algo parecido: \"Você guardará em perfeita paz aquele cuja mente é firme, porque ele confia em você\" (Is 26:3). A paz não nasce de uma mente vazia, mas de uma mente apoiada em alguém. O refrão final repete o v. 7: \"O SENHOR dos Exércitos está conosco\" (v. 11)."
+   ],
+   "palavra_chave": {
+    "termo": "Aquietem-se (hebraico rafah)",
+    "texto": "O verbo hebraico por trás de \"aquietem-se\" (v. 10) está ligado à ideia de afrouxar, soltar, deixar cair. A partir disso, muitos leitores entendem o convite como largar o que se segura com tensão e deixar que Deus seja Deus. Esse sentido de ‘largar’ é uma interpretação que ajuda a meditar o versículo, não algo que o texto explique."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      14,
+      13,
+      14
+     ],
+     "texto": "Diante do mar e do exército egípcio, Moisés diz: \"O SENHOR lutará por vocês, e vocês ficarão quietos.\" Como no salmo, o povo é chamado a parar de se debater e a confiar."
+    },
+    {
+     "ref": [
+      "ISA",
+      26,
+      3,
+      4
+     ],
+     "texto": "Isaías liga a perfeita paz a uma mente firme que confia, e diz que no SENHOR está a \"Rocha eterna\". É a mesma ideia de refúgio do salmo, dita com outra imagem."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" Aqui também o medo perde força não porque o vale desapareça, mas porque Deus está presente."
+    },
+    {
+     "ref": [
+      "PRO",
+      18,
+      10,
+      10
+     ],
+     "texto": "\"O nome do SENHOR é uma torre forte: os justos correm para ele e estão seguros.\" A imagem de abrigo reforça o v. 1 do salmo: refúgio é um lugar para onde se corre."
+    },
+    {
+     "ref": [
+      "MAT",
+      8,
+      23,
+      26
+     ],
+     "texto": "Na tempestade no lago, Jesus dorme no barco e depois repreende os ventos e o mar, e há grande calmaria. Cristãos leem ali uma autoridade sobre as águas que rugem, como as do salmo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O Salmo 46 inspirou o hino ‘Castelo forte é nosso Deus’, de Martinho Lutero, segundo a tradição. A relação costuma ser lembrada como inspiração, não como paráfrase exata do salmo."
+   },
+   "pergunta": "Qual é o \"barulho\" que mais ocupa sua mente hoje, e o que mudaria se você olhasse primeiro para Deus no meio dele?",
+   "pergunta_grupo": "Quando vocês passaram por tempos de medo, o que ajudou a lembrar que Deus estava presente?",
+   "pratica": "Hoje, quando a mente começar a girar, pare e repita devagar, no ritmo da respiração: \"Aquietem-se, e saibam que eu sou Deus.\" Faça isso por um minuto.",
+   "oracao": "Deus, tu és meu refúgio, e minha cabeça está cheia de ruído. Ajuda-me a soltar o que seguro com tanta força. Quero ver as tuas obras e descansar em ti. Que a tua presença seja mais firme que meus medos. Amém.",
+   "frase": "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia. (Sl 46:1)",
+   "chave": [
+    "PSA",
+    46,
+    10
+   ]
+  },
+  {
+   "titulo": "Orar em vez de remoer",
+   "passagem": [
+    "PHP",
+    4,
+    4,
+    9
+   ],
+   "chave": [
+    "PHP",
+    4,
+    6
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     31,
+     33
+    ]
+   ],
+   "abertura": "Há noites em que a mente repete a mesma preocupação em círculos, sem chegar a lugar nenhum. Paulo conhecia esse cansaço. Nesta passagem ele não manda a ansiedade embora com uma ordem seca: oferece um caminho para ela ir.",
+   "contexto": "Paulo escreve aos cristãos de Filipos, e a carta indica em outras partes que ele está preso (Fp 1:12-14). Ele fala de alegria a partir de uma situação difícil, e isso dá peso a cada palavra da carta. O trecho vem perto do fim e reúne orientações para a vida cristã. O v. 5 diz que \"O Senhor está perto\", e muitos leitores entendem essa frase tanto como proximidade no tempo quanto como presença ao lado de quem ora. Cristãos de diferentes tradições entendem de modos distintos o alcance dessa frase, mas muitos veem nela a base para a confiança. Em seguida vêm três movimentos: pedir (v. 6), receber a paz (v. 7) e pensar com cuidado (v. 8).",
+   "ensinamento": [
+    "O v. 6 começa com \"Não andem ansiosos por coisa alguma\". Em seguida, o texto mostra o que fazer: \"em tudo, pela oração e súplica com ações de graças, apresentem seus pedidos a Deus\". Repare que Paulo não pede que a pessoa finja calma. Ele diz que os pedidos podem ser levados a Deus, e que \"tudo\" cabe ali. Remoer é falar sozinho com o problema. Orar é virar a conversa na direção de Deus.",
+    "A gratidão aparece no meio do pedido, não depois dele. \"Com ações de graças\" não quer dizer que a dor foi resolvida. Quer dizer que, enquanto se pede, se lembra do que já foi dado. Isso muda o ângulo de visão: o problema continua ali, mas deixa de ser a única coisa à vista. Então vem a promessa do v. 7: \"a paz de Deus, que excede todo o entendimento, guardará os seus corações e os seus pensamentos em Cristo Jesus\". A paz não é descrita como explicação nem como solução. É uma guarda, como alguém que vigia a porta da mente.",
+    "Só depois vem o v. 8, sobre o que pensar: o que é verdadeiro, justo, puro, amável, digno de louvor. A ordem importa. Primeiro se entrega o peso, depois se escolhe onde pôr a atenção. O v. 9 completa: pôr em prática o que se aprendeu. Quanto ao pedido do v. 6, Jesus diz algo que ajuda em Mt 6:32: o Pai celestial \"sabe que vocês precisam de todas elas\". Pedir não é informar um Deus distraído. É confiar a Alguém que já conhece a necessidade, e isso alivia a carga sem fazer o pedido parecer pequeno."
+   ],
+   "palavra_chave": {
+    "termo": "Ansiosos (grego merimnáō)",
+    "texto": "A palavra grega costuma ser traduzida por ‘ficar ansioso’ ou ‘preocupar-se’. Alguns dicionários a associam à ideia de uma mente dividida, puxada em várias direções, mas esse é um sentido de dicionário, e o contexto é que define o significado em cada passagem. Em Mt 6:31, no ensino de Jesus sobre não se afligir com comida e roupa, a tradução também fala em não andar ansioso."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      6,
+      31,
+      33
+     ],
+     "texto": "Jesus diz \"não andem ansiosos\" e lembra que o Pai celestial sabe do que precisamos. É o mesmo convite de Paulo: trocar a aflição pela confiança."
+    },
+    {
+     "ref": [
+      "PSA",
+      55,
+      22,
+      22
+     ],
+     "texto": "\"Lance o seu fardo sobre o SENHOR e ele o sustentará.\" O salmo descreve, em outras palavras, o gesto de apresentar a Deus aquilo que pesa."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "\"Lancem sobre ele todas as suas preocupações, porque ele cuida de vocês.\" Pedro dá a razão do pedido: Deus se importa."
+    },
+    {
+     "ref": [
+      "ISA",
+      26,
+      3,
+      3
+     ],
+     "texto": "Isaías fala de paz para quem tem a mente firme, pois confia em Deus, o que ecoa a paz que guarda os pensamentos em Filipenses."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Paulo escreve Filipenses estando preso, como outras partes da carta indicam (Fp 1:12-14). Mesmo assim, as palavras ‘alegria’ e ‘alegrar-se’ aparecem muitas vezes ao longo dela, o que faz muitos leitores chamá-la de carta da alegria."
+   },
+   "pergunta": "O que você tem remoído que ainda não apresentou a Deus em palavras, com pedido e gratidão juntos?",
+   "pergunta_grupo": "Como a gratidão no meio do pedido pode mudar o jeito de a comunidade orar por quem está aflito?",
+   "pratica": "Hoje, quando um pensamento ansioso voltar, pare e faça uma oração curta: diga o pedido e agradeça por uma coisa concreta. Repita quantas vezes for preciso.",
+   "oracao": "Deus, tu sabes o que me ocupa a cabeça. Hoje eu entrego este pedido a ti e agradeço pelo que já recebi. Guarda meu coração e meus pensamentos. Ensina-me a pensar no que é bom e verdadeiro. Amém.",
+   "frase": "Em tudo, pela oração e súplica com ações de graças, apresentem seus pedidos a Deus. (Fp 4:6)"
+  },
+  {
+   "titulo": "Largar o peso",
+   "passagem": [
+    "1PE",
+    5,
+    6,
+    11
+   ],
+   "chave": [
+    "1PE",
+    5,
+    7
+   ],
+   "apoio": [
+    [
+     "PSA",
+     55,
+     22,
+     22
+    ]
+   ],
+   "abertura": "Há noites em que o corpo deita, mas a cabeça continua de pé. Os pensamentos rodam, repetem, antecipam o pior. Pedro escreveu a gente que tinha motivos reais para se preocupar, e ainda assim disse: há onde pôr esse peso.",
+   "contexto": "A primeira carta de Pedro foi escrita a cristãos espalhados por várias regiões, que enfrentavam hostilidade por causa da fé. Não era uma ansiedade imaginária: eram pressões concretas, de vizinhos e da sociedade ao redor. Perto do fim da carta, Pedro reúne conselhos práticos. No trecho de hoje, ele começa pedindo que todos se humilhem debaixo da poderosa mão de Deus (v. 6). Em seguida, vêm o convite a entregar as preocupações a Deus e o alerta para ficar atento. As duas coisas aparecem juntas, e isso importa: confiar não é desligar a atenção, e vigiar não é viver em pânico.",
+   "ensinamento": [
+    "O versículo central é curto: \"Lancem sobre ele todas as suas preocupações, porque ele cuida de vocês\" (v. 7). Repare na ordem. O motivo vem depois do pedido: ele cuida. Pedro não diz ‘preocupem-se menos porque vocês são fortes’. Diz que há alguém que cuida. O verbo ‘lançar’ lembra largar uma carga de uma vez, não carregá-la aos poucos. E a palavra é \"todas\": não só as preocupações que parecem espirituais o bastante, mas as pequenas, as vergonhosas, as que voltam toda madrugada.",
+    "Logo depois, o tom muda: \"Sejam sóbrios e tenham domínio próprio. Sejam vigilantes\" (v. 8). Entregar a Deus não é virar o rosto para a realidade. O texto fala de um adversário que \"anda ao redor como um leão que ruge\", imagem de perigo real para quem sofria hostilidade. Cristãos de diferentes tradições entendem de modos variados como esse adversário age, mas todos reconhecem o apelo: ficar acordado, firme, sem se deixar engolir pelo medo. E Pedro lembra que ninguém está só: \"os seus irmãos que estão no mundo estão passando pelos mesmos sofrimentos\" (v. 9).",
+    "Esse último ponto abre uma porta prática. Se os irmãos passam pelas mesmas dificuldades, então a comunidade faz parte do cuidado de Deus. Entregar o peso a Deus não exclui conversar com um amigo de confiança, um pastor, um padre, um conselheiro ou um profissional de saúde. Muitas vezes é por essas pessoas que o cuidado chega. A promessa final aponta adiante: depois de um pouco de sofrimento, Deus \"os aperfeiçoe, estabeleça, fortaleça e consolide\" (v. 10). Não é negar a dor, é dizer que ela não tem a última palavra."
+   ],
+   "palavra_chave": {
+    "termo": "Preocupação (grego merimna)",
+    "texto": "A palavra traduzida por \"preocupações\" (v. 7) vem de um termo que fala de ansiedade, de uma mente dividida e puxada para vários lados. Quando Jesus fala de não andar ansioso em Mt 6:25-34, o verbo usado é de uma palavra da mesma família. Pedro pede que esse peso inteiro mude de mãos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      55,
+      22,
+      22
+     ],
+     "texto": "\"Lance o seu fardo sobre o SENHOR e ele o sustentará.\" Pedro parece ecoar esse salmo: o mesmo gesto de lançar, e a mesma promessa de que Deus sustenta quem o faz."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "texto": "Paulo pede que não fiquemos ansiosos por coisa alguma, mas que levemos tudo a Deus em oração, e promete uma paz que guarda o coração e a mente. É o mesmo movimento: tirar o peso de dentro e colocá-lo diante de Deus."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      28
+     ],
+     "texto": "Jesus convida: \"Venham a mim, todos vocês que estão cansados e sobrecarregados, e eu lhes darei descanso.\" É um convite semelhante ao de Pedro, dito pelo próprio Senhor."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      2,
+      2
+     ],
+     "texto": "Paulo escreve: \"Carreguem os fardos uns dos outros, e assim cumpram a lei de Cristo.\" Largar o peso em Deus caminha junto com deixar que irmãos nos ajudem a carregá-lo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Pedro usa a imagem do leão que ruge. Muitos leitores veem aí um alerta e não um convite ao medo: quem está sozinho e distraído é mais vulnerável. Por isso o texto une atenção e comunidade, como no v. 9, que lembra os irmãos que passam pelos mesmos sofrimentos."
+   },
+   "pergunta": "Qual preocupação você carrega hoje como se só dependesse de você, e o que mudaria se a lançasse a Deus em palavras?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser um lugar seguro para alguém dizer ‘não estou dando conta’?",
+   "pratica": "Escreva num papel a preocupação que mais volta à sua cabeça. Leia o v. 7 em voz alta e entregue essa preocupação a Deus. Depois, procure uma pessoa de confiança e conte a ela.",
+   "oracao": "Deus, tu cuidas de mim, e eu insisto em carregar tudo sozinho. Hoje largo o peso nas tuas mãos. Dá-me atenção sem pânico e firmeza sem orgulho. Mostra-me quem pode caminhar comigo. Amém.",
+   "frase": "Lancem sobre ele todas as suas preocupações, porque ele cuida de vocês. (1Pe 5:7)"
+  },
+  {
+   "titulo": "Descanso para os cansados",
+   "passagem": [
+    "MAT",
+    11,
+    28,
+    30
+   ],
+   "chave": [
+    "MAT",
+    11,
+    28
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     29,
+     31
+    ]
+   ],
+   "abertura": "Há noites em que o corpo deita, mas a cabeça continua trabalhando. Lista de tarefas, conversas repetidas, medo do que vem. Jesus fala justamente com quem está assim. Repare em como ele começa: com um convite, não com uma cobrança.",
+   "contexto": "Mateus 11 mostra Jesus em meio a reações mistas. João Batista está preso e pergunta se Jesus é mesmo aquele que devia vir. Cidades que viram sinais não mudaram de rumo. Nesse clima de dúvida e cansaço, Jesus agradece ao Pai e então faz este convite. A palavra ‘jugo’ era comum para quem vivia perto de lavouras: uma peça de madeira posta sobre o pescoço de animais para que puxassem juntos. Alguns estudiosos lembram que, em textos judaicos da época, ‘tomar o jugo’ também podia ser uma imagem para aceitar o ensino de alguém e segui-lo.",
+   "ensinamento": [
+    "O convite é amplo: \"todos vocês que estão cansados e sobrecarregados\" (v. 28). Não pede que o cansado primeiro se organize ou melhore. Pede apenas que venha. E a promessa é direta: \"eu lhes darei descanso\". O descanso aqui é presente de Jesus, não prêmio por esforço. Vale notar que o cansaço pode ser do corpo, da consciência ou da mente que não desliga, e o convite não separa essas coisas.",
+    "Depois vem a imagem que surpreende: \"Tomem sobre vocês o meu jugo\" (v. 29). Quem está sobrecarregado ouve ‘jugo’ e pode pensar em mais peso. Mas um jugo costumava ligar animais para que trabalhassem juntos. Muitos leitores interpretam que Jesus se põe ao lado e ensina o ritmo certo, mas essa é uma leitura da imagem, não algo que o texto afirme com essas palavras. O que o texto diz é que o jugo é \"suave\" e o fardo é \"leve\" (v. 30). Ele não promete ausência de peso. A diferença parece estar em quem convida: ele é \"manso e humilde de coração\" (v. 29). Daí é possível inferir que aprender com ele não é uma escola de pressa nem de humilhação, mas isso é uma inferência nossa.",
+    "Isaías ajuda a ouvir o mesmo tom: \"Até os jovens desfalecem e se cansam\" (Is 40:30). Cansar não é falha de caráter, acontece com os mais fortes. A saída não é fingir força. O texto diz que aqueles que esperam no SENHOR \"renovarão as suas forças\" (Is 40:31). Na prática, isso pode ser pequeno: adiar o que não é urgente, dividir o que não precisa ser seu sozinho, e lembrar que você não precisa carregar tudo sozinho."
+   ],
+   "palavra_chave": {
+    "termo": "Jugo (grego zygós)",
+    "texto": "Zygós nomeia a peça de madeira que ligava animais de trabalho. Por extensão, passou a significar também obrigação ou ensino que se aceita seguir. Em Mateus 11:29-30, a imagem pode sugerir trabalho compartilhado, e muitos leitores a entendem assim."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      29,
+      31
+     ],
+     "texto": "Isaías diz que Deus \"dá poder ao fraco\" e que aqueles que esperam no SENHOR renovarão as suas forças. Tem a mesma direção do convite de Jesus: quem está sem vigor recebe força de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      3
+     ],
+     "texto": "O salmo mostra o SENHOR como pastor que faz repousar em pastos verdejantes, conduz junto a águas tranquilas e restaura a alma. O descanso nasce de ser conduzido por Deus, o que combina com o convite de Jesus."
+    },
+    {
+     "ref": [
+      "EXO",
+      33,
+      14,
+      14
+     ],
+     "texto": "Deus diz a Moisés que a sua presença irá com ele e lhe dará descanso. Aqui o descanso também nasce da companhia de Deus no caminho."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "texto": "Paulo convida a apresentar os pedidos a Deus em oração e fala de uma paz que guarda o coração e os pensamentos. É um bom remédio para a cabeça que não desliga."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro diz para lançar sobre Deus todas as preocupações, porque ele cuida de nós. Reforça a ideia de entregar o peso, em vez de carregá-lo sozinho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem se ‘jugo’ aqui lembra mais a Lei interpretada pelos mestres da época, que Jesus contrastaria com o seu ensino, ou simplesmente o ensino de Jesus em si. Em ambos os casos, a imagem fala de uma vida aprendida com ele."
+   },
+   "pergunta": "O que você tem carregado sozinho que poderia ser adiado, dividido ou entregue a Deus nesta semana?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser um lugar onde o peso é dividido, e não carregado só por quem é mais forte?",
+   "pratica": "Escolha uma tarefa para adiar e uma para dividir com alguém. Antes de dormir, diga a Deus: ‘Vim a ti, cansado. Dá-me descanso.’",
+   "oracao": "Jesus, venho a ti com a cabeça cheia e o corpo cansado. Não sei desligar sozinho. Ensina-me a aprender de ti, que és manso e humilde. Ajuda-me a dividir o peso que não precisa ser só meu. Dá descanso à minha alma. Amém.",
+   "frase": "Venham a mim, todos vocês que estão cansados e sobrecarregados, e eu lhes darei descanso. (Mt 11:28)"
+  },
+  {
+   "titulo": "Dormir em paz",
+   "passagem": [
+    "PSA",
+    4,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "PSA",
+     127,
+     2,
+     2
+    ]
+   ],
+   "abertura": "Tem noite em que o corpo deita, mas a cabeça continua de pé. As conversas do dia voltam, as preocupações se alinham. O Salmo 4 nasce de uma noite assim. Repare no que muda entre a primeira e a última linha.",
+   "contexto": "O Salmo 4 é atribuído a Davi e vem com uma nota para o mestre de música, com instrumentos de cordas. Ou seja, era uma oração cantada em comunidade. O texto não diz qual foi a situação exata. Fala de angústia, de uma honra ferida (v. 2) e de pessoas que buscam a falsidade. Muitos leitores o chamam de salmo da noite, porque cita a cama (v. 4) e termina com o sono (v. 8). A palavra ‘Selá’ aparece duas vezes. Seu sentido exato não é certo, mas costuma ser entendida como uma pausa na leitura ou no canto.",
+   "ensinamento": [
+    "O salmo começa em aperto: \"Responde-me quando clamo, ó Deus da minha justiça. Dá-me alívio na minha angústia.\" (v. 1). Ninguém aqui finge calma. O salmista pede, reclama da desonra e descreve a pressão ao redor (v. 2). A oração honesta não precisa começar tranquila. Ela pode começar exatamente onde a pessoa está.",
+    "No meio do salmo vem uma instrução para a hora de deitar: \"Sondem o próprio coração em sua cama, e fiquem em silêncio.\" (v. 4). É um convite a olhar para dentro sem fugir e sem se afundar. Depois vem a confiança: \"Ponham a sua confiança no SENHOR.\" (v. 5). Muitos dizem: \"Quem nos mostrará algum bem?\" (v. 6). O salmista não responde com argumento, mas com um pedido: que a luz do rosto de Deus brilhe sobre eles. O problema ainda está ali, mas o olhar já se voltou para outro lugar.",
+    "Então chega o fim: \"Em paz me deitarei e também dormirei, pois só tu, SENHOR, me fazes viver em segurança.\" (v. 8). Nada no texto diz que os problemas sumiram. O que mudou foi onde o salmista apoia o peso. A paz vem de quem o sustenta, não de ter tudo resolvido. O Salmo 127:2 vai na mesma direção: ficar acordado até tarde, preocupado com o pão, é inútil, pois Deus dá sono aos seus amados. Dormir pode ser, ele mesmo, um ato de confiança."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      127,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que é inútil ficar acordado até tarde, pois Deus dá sono aos seus amados. Combina com o Salmo 4: descansar não é descuido, é confiar."
+    },
+    {
+     "ref": [
+      "PSA",
+      3,
+      5,
+      5
+     ],
+     "texto": "\"Eu me deitei e dormi\": outro salmo de Davi em que o sono vem em meio à ameaça. Mostra que dormir confiante é um fio que atravessa os Salmos."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      6,
+      7
+     ],
+     "texto": "Paulo pede que, em vez de ansiedade, apresentemos tudo a Deus em oração, e promete a paz de Deus que guarda o coração. É o movimento do Salmo 4 em outras palavras."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      7,
+      7
+     ],
+     "texto": "Pedro convida a lançar sobre Deus toda a ansiedade, porque ele cuida de nós. É o que o salmista faz ao entregar a noite."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      34,
+      34
+     ],
+     "texto": "Jesus diz para não se preocupar com o amanhã, pois o amanhã trará as suas próprias preocupações. Ajuda a deixar certas coisas para o dia seguinte."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não conta em que situação o Salmo 4 foi escrito. Alguns estudiosos o ligam à fuga de Davi diante de Absalão, outros o leem como uma oração noturna mais geral. Como o salmo não dá o contexto, os dois caminhos continuam em discussão."
+   },
+   "pergunta": "O que você carrega para a cama que poderia entregar a Deus antes de fechar os olhos?",
+   "pergunta_grupo": "Como a comunidade pode ajudar quem está passando noites difíceis sem oferecer respostas prontas?",
+   "pratica": "Antes de dormir, diga a Deus em voz baixa três coisas: uma dor de hoje, uma gratidão e algo que fica para amanhã. Depois leia o v. 8 e respire devagar.",
+   "oracao": "Senhor, eu cheguei ao fim do dia com a cabeça cheia. Nomeio diante de ti a minha dor e a minha gratidão. O que não posso resolver agora, deixo contigo para amanhã. Faze brilhar o teu rosto sobre mim e dá-me descanso. Amém.",
+   "frase": "Em paz me deitarei e também dormirei. (Sl 4:8)",
+   "chave": [
+    "PSA",
+    4,
+    8
+   ]
+  }
+ ],
+ "cover": "lago",
+ "deuterocanonico": false
+}
