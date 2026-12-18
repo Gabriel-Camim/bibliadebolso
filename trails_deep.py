@@ -103,15 +103,18 @@ def check_lesson(lesson, data=None, n=1):
     """Problemas de uma lição. O gerador usa isto lição a lição; check() junta tudo para a trilha."""
     where = f"lição {n}"
     problems = []
-    main = tuple(lesson["passagem"])
-    refs = [main] + [tuple(r) for r in lesson.get("apoio", [])] + [tuple(c["ref"]) for c in lesson.get("conexoes", [])]
+    # O modelo às vezes devolve null num campo: vale como vazio (e o conferidor reclama do que faltar).
+    lesson = {k: v for k, v in lesson.items() if v is not None}
+    main = tuple(lesson.get("passagem") or ())
+    refs = [main] + [tuple(r) for r in (lesson.get("apoio") or [])] + [tuple(c.get("ref") or ()) for c in (lesson.get("conexoes") or [])]
     for ref in refs:
         if len(ref) != 4 or not passage(*ref):
             problems.append(f"{where}: referência inexistente {' '.join(map(str, ref))}")
             return problems
-    connections = [c["texto"] for c in lesson.get("conexoes", [])]
-    fields = [lesson.get("abertura", ""), lesson.get("contexto", ""), *lesson.get("ensinamento", []),
-              (lesson.get("palavra_chave") or {}).get("texto", ""), lesson.get("curiosidade", {}).get("texto", ""), *connections]
+    connections = [c.get("texto") or "" for c in (lesson.get("conexoes") or [])]
+    fields = [lesson.get("abertura", ""), lesson.get("contexto", ""), *(lesson.get("ensinamento") or []),
+              (lesson.get("palavra_chave") or {}).get("texto", ""), (lesson.get("curiosidade") or {}).get("texto", ""), *connections]
+    fields = [f if isinstance(f, str) else "" for f in fields]
     texts = list(refs)
     for field in fields:
         # ‘(44:12)’ sem o livro = capítulo e versículo do mesmo livro da passagem do dia.
@@ -127,7 +130,7 @@ def check_lesson(lesson, data=None, n=1):
             else:
                 texts.append((book, chapter, first, last))
     haystack = _texts(*texts)
-    own = {c["texto"]: tuple(c["ref"]) for c in lesson.get("conexoes", [])}
+    own = {c.get("texto") or "": tuple(c.get("ref") or ()) for c in (lesson.get("conexoes") or [])}
     # Aspas duplas = texto bíblico, e precisa estar no versículo a que a frase o atribui.
     for field in fields:
         for match in QUOTE.finditer(field):
@@ -147,15 +150,15 @@ def check_lesson(lesson, data=None, n=1):
                     problems.append(f"{where}: citação não encontrada nas passagens usadas: \"{piece.strip()}\"")
     problems += _check_phrase(lesson, main, where)
     for field, limit in LIMITS.items():
-        if len(lesson.get(field, "")) > limit:
+        if len(lesson.get(field) or "") > limit:
             problems.append(f"{where}: {field} passa de {limit} caracteres")
-    if not 3 <= len(lesson.get("conexoes", [])) <= 5:
+    if not 3 <= len((lesson.get("conexoes") or [])) <= 5:
         problems.append(f"{where}: são esperadas de 3 a 5 conexões")
-    if lesson.get("curiosidade", {}).get("tag") not in TAGS:
+    if (lesson.get("curiosidade") or {}).get("tag") not in TAGS:
         problems.append(f"{where}: curiosidade sem marca válida (consenso, tradicao ou debate)")
     if lesson.get("chave") and not passage(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2]):
         problems.append(f"{where}: versículo-chave inexistente {lesson['chave']}")
-    if len(lesson.get("ensinamento", [])) < 2:
+    if len((lesson.get("ensinamento") or [])) < 2:
         problems.append(f"{where}: ensinamento precisa de pelo menos 2 parágrafos")
     if "—" in json.dumps(lesson, ensure_ascii=False):
         problems.append(f"{where}: usa travessão (—); troque por vírgula, dois-pontos ou ponto")
@@ -169,7 +172,7 @@ def _words(text):
 def _check_phrase(lesson, main, where):
     """A frase de compartilhar termina com a referência de onde vem. Se ela reproduz outro versículo (ex.: texto
     de Gn 45:7 sob Gn 45:5), é referência trocada. Citações entre aspas nela seguem a regra das outras."""
-    phrase = lesson.get("frase", "")
+    phrase = lesson.get("frase") or ""
     refs = inline_refs(phrase)
     if not refs:
         return []

@@ -503,22 +503,30 @@ def receive(client, batch_id, limit):
             failed.append(result.custom_id)
             entry.update(situacao="falhou", etapa=kind, erro=str(error))
             continue
-        if kind in ("escrever", "reescrever"):
-            lesson = _fix_from_outline(slug, index, data)
-            entry.update(licao=lesson, rodada=rnd, situacao="criticando",
-                         conferidor=trails_deep.check_lesson(lesson, None, index + 1))
-            next_reviews.append(_review_request(slug, index, lesson, rnd, models["critico"]))
-        else:
-            entry["critica"] = data
-            blocked, problems = _verdict(data, entry.get("conferidor", []))
-            entry["problemas"] = problems
-            if not blocked:
-                entry["situacao"] = "aprovada"
-            elif rnd < MAX_ROUNDS:
-                entry["situacao"] = "reescrevendo"
-                next_rewrites.append(_rewrite_request(slug, index, entry["licao"], problems, rnd + 1, models["escritor"]))
+        try:
+            if kind in ("escrever", "reescrever"):
+                if not isinstance(data.get("ensinamento", []), list):
+                    data["ensinamento"] = [data["ensinamento"]] if data.get("ensinamento") else []
+                lesson = _fix_from_outline(slug, index, data)
+                checker = trails_deep.check_lesson(lesson, None, index + 1)
+                review = _review_request(slug, index, lesson, rnd, models["critico"])
+                # Só grava depois que tudo deu certo: numa reescrita malformada, a versão anterior fica.
+                entry.update(licao=lesson, rodada=rnd, situacao="criticando", conferidor=checker)
+                next_reviews.append(review)
             else:
-                entry["situacao"] = "revisao_humana"
+                entry["critica"] = data
+                blocked, problems = _verdict(data, entry.get("conferidor", []))
+                entry["problemas"] = problems
+                if not blocked:
+                    entry["situacao"] = "aprovada"
+                elif rnd < MAX_ROUNDS:
+                    entry["situacao"] = "reescrevendo"
+                    next_rewrites.append(_rewrite_request(slug, index, entry["licao"], problems, rnd + 1, models["escritor"]))
+                else:
+                    entry["situacao"] = "revisao_humana"
+        except Exception as error:   # uma lição malformada não derruba o lote inteiro
+            failed.append(result.custom_id)
+            entry.update(situacao="falhou", etapa=kind, erro=f"{type(error).__name__}: {error}")
     for slug, state in states.items():
         _save(_state_path(slug), state)
         _save(WORK / "rascunhos" / f"{slug}.json", _assemble(slug, state))

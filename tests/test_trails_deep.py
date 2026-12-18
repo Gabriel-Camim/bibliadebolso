@@ -221,6 +221,18 @@ class GenerationLoopTest(TestCase):
             self.lote._submit(self.client, self.lote.build_write_requests(["teste"]), "escrever", {}, 0.001)
         self.assertEqual(self.batches.sent, [])
 
+    def test_null_fields_are_problems_not_crashes(self):
+        lesson = copy.deepcopy(self.good)
+        lesson.update(curiosidade=None, apoio=None, abertura=None, palavra_chave=None)
+        problems = trails_deep.check_lesson(lesson)
+        self.assertTrue(any("curiosidade" in p for p in problems))
+
+    def test_one_malformed_lesson_does_not_sink_the_batch(self):
+        self.batches.answer = lambda request: {"ensinamento": 5, "conexoes": "x"}
+        self.lote._submit(self.client, self.lote.build_write_requests(["teste"]), "escrever", {}, 20)
+        self.lote.receive(self.client, "lote0", 20)
+        self.assertEqual(self.lote._state("teste")["licoes"]["0"]["situacao"], "falhou")
+
     def test_cap_during_the_cycle_parks_lessons_for_retry(self):
         self.lote._submit(self.client, self.lote.build_write_requests(["teste"]), "escrever", {}, 20)
         self.lote.receive(self.client, "lote0", 0.0001)   # o teto barra a crítica
