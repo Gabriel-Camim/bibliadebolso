@@ -23,8 +23,8 @@
 <section class="ach-recent" aria-labelledby="ach-recent-title">
   <h2 id="ach-recent-title">Quer contar para seus amigos?</h2>
   <ul>{% for m in share_list %}<li>{{ medal(m, 40) }}<span>{{ m.title }}</span>
-    <form method="post" action="{{ url_for('achievements.share') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ m.slug }}"><button class="button secondary small">{{ icon('share',15) }} Na comunidade</button></form>
-    <button type="button" class="button secondary small" data-share-sheet data-prepare="{{ url_for('achievements.public_link', slug=m.slug) }}">Para fora</button></li>{% endfor %}</ul>
+    <span class="ach-recent-actions"><form method="post" action="{{ url_for('achievements.share') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ m.slug }}"><button class="button secondary small">{{ icon('share',15) }} Na comunidade</button></form>
+    <button type="button" class="button secondary small" data-share-sheet data-prepare="{{ url_for('achievements.public_link', slug=m.slug) }}">Para fora</button></span></li>{% endfor %}</ul>
 </section>
 {% endif %}
 
@@ -35,7 +35,7 @@
     {% for i in near %}
     <li><a href="{{ url_for('achievements.detail', slug=i.slug) }}">
       {{ medal(i, 44, False) }}
-      <span><strong>{{ i.title }}</strong><small>{{ i.text }}</small>
+      <span class="ach-near-body"><strong>{{ i.title }}</strong><small>{{ i.text }}</small>
         <span class="bar" aria-hidden="true"><i style="width:{{ i.pct }}%"></i></span>
         <small class="ach-count">{{ i.raw }} de {{ i.need }}</small></span>
     </a></li>

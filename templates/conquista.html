@@ -46,7 +46,7 @@
     <li class="{{ 'have' if r.have }}{{ ' here' if r.slug == item.slug }}">
       <a href="{{ url_for('achievements.detail', slug=r.slug) }}"{% if r.slug == item.slug %} aria-current="page"{% endif %}>
         {{ medal(r, 40, r.have) }}
-        <span><strong>{{ r.title }}</strong><small>{{ r.tier_name }} · {% if r.have %}alcançada em {{ r.day[8:10]|int }}/{{ r.day[5:7] }}/{{ r.day[:4] }}{% else %}{{ r.raw if r.raw < r.need else r.need }} de {{ r.need }}{% endif %}</small></span>
+        <span class="ach-step-body"><strong>{{ r.title }}</strong><small>{{ r.tier_name }} · {% if r.have %}alcançada em {{ r.day[8:10]|int }}/{{ r.day[5:7] }}/{{ r.day[:4] }}{% else %}{{ r.raw if r.raw < r.need else r.need }} de {{ r.need }}{% endif %}</small></span>
       </a>
     </li>
     {% endfor %}
