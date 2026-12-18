@@ -220,3 +220,10 @@ class GenerationLoopTest(TestCase):
         with self.assertRaises(SystemExit):
             self.lote._submit(self.client, self.lote.build_write_requests(["teste"]), "escrever", {}, 0.001)
         self.assertEqual(self.batches.sent, [])
+
+    def test_cap_during_the_cycle_parks_lessons_for_retry(self):
+        self.lote._submit(self.client, self.lote.build_write_requests(["teste"]), "escrever", {}, 20)
+        self.lote.receive(self.client, "lote0", 0.0001)   # o teto barra a crítica
+        entry = self.lote._state("teste")["licoes"]["0"]
+        self.assertEqual((entry["situacao"], entry["etapa"]), ("falhou", "criticar"))
+        self.assertIn("Projeção", self.lote.projection())

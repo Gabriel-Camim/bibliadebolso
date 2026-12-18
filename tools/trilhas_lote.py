@@ -384,13 +384,36 @@ def estimate(requests):
     return total
 
 
+class CapReached(SystemExit):
+    pass
+
+
+def _park(requests, reason):
+    """Pedidos que não saíram (teto): as lições ficam como ‘falhou’ na etapa certa, e `reenviar` as retoma."""
+    for request in requests:
+        kind, slug, index, _ = request["custom_id"].split("__")
+        state = _state(slug)
+        entry = state["licoes"].setdefault(index, {"rodada": 0})
+        entry.update(situacao="falhou", etapa=kind, erro=reason)
+        _save(_state_path(slug), state)
+
+
+def _submit_or_park(client, requests, kind, models, limit):
+    try:
+        return _submit(client, requests, kind, models, limit)
+    except CapReached as stop:
+        _park(requests, "teto de gasto")
+        print(stop.code)
+        return None
+
+
 def _submit(client, requests, kind, models, limit):
     if not requests:
         return None
     cost = estimate(requests)
     if spent() + cost > limit:
-        sys.exit(f"Parado pelo teto: já gasto ~US$ {spent():.2f}, este lote ~US$ {cost:.2f}, teto US$ {limit:.2f}. "
-                 "Nada foi enviado. Aumente --limite se o dono aprovar.")
+        raise CapReached(f"Parado pelo teto: já gasto ~US$ {spent():.2f}, este lote ~US$ {cost:.2f}, teto US$ {limit:.2f}. "
+                         "Nada foi enviado. Com o ok do dono: reenviar --limite <novo teto>.")
     batch = client.messages.batches.create(requests=requests)
     _save(WORK / "lotes" / f"{batch.id}.json", {"tipo": kind, "pedidos": len(requests), "estimativa": round(cost, 4),
                                                 "modelos": models, "recebido": False,
@@ -508,8 +531,8 @@ def receive(client, batch_id, limit):
     print(f"Lote {batch_id}: gasto real US$ {cost:.2f}; total até agora ~US$ {spent():.2f}.")
     if failed:
         print(f"{len(failed)} pedido(s) sem resultado utilizável; `reenviar` manda de novo.")
-    _submit(client, next_reviews, "criticar", models, limit)
-    _submit(client, next_rewrites, "reescrever", models, limit)
+    _submit_or_park(client, next_reviews, "criticar", models, limit)
+    _submit_or_park(client, next_rewrites, "reescrever", models, limit)
 
 
 def cmd_receive(args):
@@ -561,7 +584,7 @@ def cmd_retry(args):
         by_kind.setdefault(request["custom_id"].split("__")[0], []).append(request)
     client = _client()
     for kind, group in by_kind.items():
-        _submit(client, group, kind, models, args.limite)
+        _submit_or_park(client, group, kind, models, args.limite)
 
 
 def cmd_reassess(args):
@@ -580,7 +603,7 @@ def cmd_reassess(args):
     if not requests:
         print("Nada para reavaliar.")
         return
-    _submit(_client(), requests, "criticar", models, args.limite)
+    _submit_or_park(_client(), requests, "criticar", models, args.limite)
     print("Depois: python tools/trilhas_lote.py acompanhar")
 
 
@@ -597,12 +620,25 @@ def cmd_status(args):
         print(f"{slug}: {ok}/{total} aprovadas" + (f"; revisão humana nas lições {human}" if human else ""))
     print("Total: " + (", ".join(f"{v} {k}" for k, v in sorted(totals.items(), key=lambda kv: str(kv[0]))) or "nada ainda"))
     print(f"Gasto até agora: ~US$ {spent():.2f}")
-    done = sum(v for k, v in totals.items() if k in ("aprovada", "revisao_humana"))
-    pending = sum(v for k, v in totals.items() if k not in ("aprovada", "revisao_humana"))
-    if done and not pending:
-        all_lessons = sum(len(_outline(p.stem)["licoes"]) for p in (WORK / "roteiros").glob("*.json"))
-        per = spent() / done
-        print(f"Custo real por lição concluída: US$ {per:.3f}. Projeção para as {all_lessons} lições: ~US$ {per * all_lessons:.2f}")
+    print(projection())
+
+
+def projection():
+    """Custo médio real de cada etapa × fração das lições que precisou de reescrita. Não mistura o piloto antigo
+    nem reavaliações no custo por lição."""
+    averages = {kind: _real_average(kind) for kind in EST}
+    if not averages["escrever"] or not averages["criticar"]:
+        return "Projeção: ainda sem lote de escrita e crítica recebido."
+    entries = [e for p in (WORK / "rascunhos").glob("*.estado.json")
+               for e in _state(p.name[:-len(".estado.json")])["licoes"].values()
+               if e.get("situacao") in ("aprovada", "revisao_humana")]
+    share = sum(1 for e in entries if e.get("rodada", 0) >= 1) / len(entries) if entries else 0.5
+    rewrite = averages["reescrever"] or averages["escrever"] * 1.4
+    per = averages["escrever"] + averages["criticar"] + share * (rewrite + averages["criticar"])
+    all_lessons = sum(len(_outline(p.stem)["licoes"]) for p in (WORK / "roteiros").glob("*.json"))
+    worst = averages["escrever"] + 2 * averages["criticar"] + rewrite
+    return (f"Projeção para as {all_lessons} lições: ~US$ {per * all_lessons:.2f} ({share:.0%} reescritas até agora); "
+            f"no pior caso, todas reescritas: ~US$ {worst * all_lessons:.2f}.")
 
 
 # ───────────── 5. publicar ─────────────
