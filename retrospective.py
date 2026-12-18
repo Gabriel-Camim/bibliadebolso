@@ -72,8 +72,11 @@ def build(user_id, year, events, today=None):
         ("SELECT book, count(*) AS n FROM bible_notes WHERE user_id=? AND created_at>=? AND created_at<? GROUP BY book ORDER BY n DESC, book LIMIT 1",
          (user_id, start, end)),
         ("SELECT count(*), coalesce(sum(minutes),0) FROM prayer_sessions WHERE user_id=? AND created>=? AND created<?", (user_id, start, end)),
-        ("SELECT count(*), coalesce(sum(kind='gratidao'),0), coalesce(sum(answered_at>=? AND answered_at<?),0) FROM prayer_journal WHERE user_id=? AND created>=? AND created<?",
-         (start, end, user_id, start, end)),
+        # Pedido criado em dezembro e respondido em janeiro conta como resposta do ano em que foi respondido.
+        ("SELECT count(*), coalesce(sum(kind='gratidao'),0),"
+         " (SELECT count(*) FROM prayer_journal WHERE user_id=? AND answered_at>=? AND answered_at<?)"
+         " FROM prayer_journal WHERE user_id=? AND created>=? AND created<?",
+         (user_id, start, end, user_id, start, end)),
         ("SELECT count(*), coalesce(sum(box>=5),0) FROM memo_cards WHERE user_id=? AND added_day>=? AND added_day<?", (user_id, first, nxt)),
         ("SELECT count(*) FROM user_achievements WHERE user_id=? AND unlocked_at>=? AND unlocked_at<?", (user_id, first, nxt)),
         ("SELECT count(*) FROM library_favorites WHERE user_id=? AND saved_at>=? AND saved_at<?", (user_id, start, end)),
@@ -141,7 +144,7 @@ def build(user_id, year, events, today=None):
         "cards": cards, "mastered": mastered, "unlocked": unlocked,
     }
     data["has_reading"] = bool(data["verses"] or data["lessons"])
-    data["has_prayer"] = bool(sessions or entries)
+    data["has_prayer"] = bool(sessions or entries or answered)
     data["has_writing"] = bool(notes or trail_notes or cards or favorites)
     data["enough"] = len(days) >= MIN_DAYS
     data["share_text"] = share_text(data)

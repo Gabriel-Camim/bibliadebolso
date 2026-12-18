@@ -71,9 +71,11 @@
   <section class="rt-f rt-forest" aria-labelledby="rt-orar-t">
     {% if r.prayer.minutes %}<p class="rt-big">{{ n(r.prayer.minutes) }}</p>
     <h2 id="rt-orar-t">{{ 'minuto' if r.prayer.minutes == 1 else 'minutos' }} no ambiente de oração</h2>
-    {% else %}<p class="rt-big">{{ n(r.prayer.entries) }}</p>
-    <h2 id="rt-orar-t">{{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração</h2>{% endif %}
-    <p class="rt-say">{% if r.prayer.minutes and r.prayer.entries %}Você escreveu {{ r.prayer.entries }} {{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração. {% endif %}{% if r.prayer.thanks %}{{ r.prayer.thanks }} {{ 'foi' if r.prayer.thanks == 1 else 'foram' }} de gratidão. {% endif %}{% if r.prayer.answered %}{{ r.prayer.answered }} {{ 'pedido foi marcado como respondido' if r.prayer.answered == 1 else 'pedidos foram marcados como respondidos' }}.{% endif %}</p>
+    {% elif r.prayer.entries %}<p class="rt-big">{{ n(r.prayer.entries) }}</p>
+    <h2 id="rt-orar-t">{{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração</h2>
+    {% else %}<p class="rt-big">{{ n(r.prayer.answered) }}</p>
+    <h2 id="rt-orar-t">{{ 'pedido respondido' if r.prayer.answered == 1 else 'pedidos respondidos' }} neste ano</h2>{% endif %}
+    <p class="rt-say">{% if r.prayer.minutes and r.prayer.entries %}Você escreveu {{ r.prayer.entries }} {{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração. {% endif %}{% if r.prayer.thanks %}{{ r.prayer.thanks }} {{ 'foi' if r.prayer.thanks == 1 else 'foram' }} de gratidão. {% endif %}{% if r.prayer.answered and (r.prayer.minutes or r.prayer.entries) %}{{ r.prayer.answered }} {{ 'pedido foi marcado como respondido' if r.prayer.answered == 1 else 'pedidos foram marcados como respondidos' }}.{% endif %}</p>
   </section>
   {% endif %}
 

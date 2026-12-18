@@ -159,6 +159,24 @@ class RetrospectiveTest(Base):
         self.assertEqual(data["months"][0]["days"], 5)
         self.assertEqual(data["card"][0], {"value": "5", "label": "dias com a Palavra"})
 
+    def test_answered_prayer_counts_in_the_year_it_was_answered(self):
+        import journey
+        import retrospective
+        from datetime import datetime
+        year = self.seed()
+        asked = int(datetime(year - 1, 12, 31, 12, tzinfo=retrospective.BRT).timestamp())
+        answered = int(datetime(year, 1, 2, 12, tzinfo=retrospective.BRT).timestamp())
+        with self.app.test_request_context():
+            db = get_db()
+            db.execute("INSERT INTO prayer_journal(user_id,kind,person,body,created,answered_at) VALUES(1,'pedido','','Pela cirurgia',?,?)", (asked, answered))
+            db.commit()
+            rows = db.execute("SELECT day, kind, ref, xp, detail FROM journey_events WHERE user_id=1").fetchall()
+            now = retrospective.build(1, year, rows, journey.today())
+            before = retrospective.build(1, year - 1, rows, journey.today())
+        self.assertEqual((now["prayer"]["entries"], now["prayer"]["answered"], now["has_prayer"]), (0, 1, True))
+        self.assertEqual((before["prayer"]["entries"], before["prayer"]["answered"]), (1, 0))
+        self.assertIn("pedido respondido", self.member.get(f"/retrospectiva/{year}").get_data(as_text=True))
+
     def test_a_year_without_history_invites_instead_of_inventing(self):
         html = self.member.get(f"/retrospectiva/{date.today().year}").get_data(as_text=True)
         self.assertIn("Começar por hoje", html)
