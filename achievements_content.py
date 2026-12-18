@@ -147,11 +147,14 @@ _ladder("trilhas", "courses_done",
 # ── O Caminho e as pedras (memorização)
 _ladder("memoria", "walks",
         ("caminhada-1", "Pé na estrada", "Faça a primeira caminhada do Caminho.", "comum", 1),
-        ("caminhada-7", "Uma semana de estrada", "Faça 7 caminhadas.", "comum", 7),
-        ("caminhada-30", "Sandálias gastas", "Faça 30 caminhadas.", "rara", 30),
-        ("caminhada-100", "Cem caminhadas", "Faça 100 caminhadas.", "epica", 100),
-        ("caminhada-365", "Um ano de estrada", "Faça 365 caminhadas.", "lendaria", 365),
-        ("caminhada-1000", "Peregrino de mil passos", "Faça 1.000 caminhadas.", "lendaria", 1000))
+        ("caminhada-7", "Uma semana de estrada", "Faça 7 caminhadas.", "comum", 7))
+# O Caminho da Galileia tem 13 paradas; depois de Jerusalém a prática continua nas pedras (revisar, polir, jogar).
+# Por isso as metas longas contam dias de prática com as pedras, não caminhadas.
+_ladder("memoria", "stone_days",
+        ("caminhada-30", "Sandálias gastas", "Pratique com as pedras (caminhada, revisão ou jogo) em 30 dias.", "rara", 30),
+        ("caminhada-100", "Cem dias com as pedras", "Pratique com as pedras em 100 dias.", "epica", 100),
+        ("caminhada-365", "Um ano de estrada", "Pratique com as pedras em 365 dias.", "lendaria", 365),
+        ("caminhada-1000", "Peregrino de mil dias", "Pratique com as pedras em 1.000 dias.", "lendaria", 1000))
 _ladder("memoria", "stops",
         ("parada-cana", "Chegou a Caná", "Alcance a terceira parada do Caminho da Galileia.", "comum", 3),
         ("parada-monte", "No monte das bem-aventuranças", "Alcance a sexta parada do Caminho.", "rara", 6),

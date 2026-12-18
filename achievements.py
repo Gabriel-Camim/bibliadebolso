@@ -118,6 +118,7 @@ def compute_stats(rows, until, extra=None):
         "moments": len({r[0] for r in rows if r[1] == "momento_dia"}),
         "plans_done": len({r[2] for r in rows if r[1] == "momento_fim"}),
         "walks": sum(r[1] == "caminho" for r in rows),
+        "stone_days": len({r[0] for r in rows if r[1] in ("caminho", "memo_add", "memo_review", "memo_game")}),
         "games": sum(r[1] == "memo_game" for r in rows),
         "game_modes": len({r[2] for r in rows if r[1] == "memo_game"}),
     }

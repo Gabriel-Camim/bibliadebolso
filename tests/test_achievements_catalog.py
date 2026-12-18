@@ -42,6 +42,13 @@ class CatalogContent(TestCase):
                 ("2026-03-09", "momento_fim", "9", 30, "Luto")]
         self.assertEqual(achievements.compute_stats(rows, date(2026, 3, 10), {})["plans_done"], 2)
 
+    def test_long_walking_goals_count_stone_practice_after_jerusalem(self):
+        rows = [(f"2026-02-{d:02d}", "caminho", f"p{d}", 15, "") for d in range(1, 14)]
+        rows += [(f"2026-03-{d:02d}", "memo_review", "", 5, "") for d in range(1, 21)]
+        stats = achievements.compute_stats(rows, date(2026, 3, 31), {})
+        self.assertEqual((stats["walks"], stats["stone_days"]), (13, 33))
+        self.assertIn("caminhada-30", achievements.evaluate(stats))
+
     def test_levels_and_mascots_go_far(self):
         self.assertEqual(len(LEVELS), 20)
         self.assertLessEqual({m for _f, _t, m in LEVELS}, set(MASCOTS))
