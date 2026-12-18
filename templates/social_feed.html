@@ -4,7 +4,8 @@
 {% block main %}
 <section class="sp">
   <div class="sp-col">
-    <nav class="sp-seg" aria-label="Filtrar publicações"><a href="{{ url_for('social.feed') }}" {% if tab != 'amigos' %}aria-current="page"{% endif %}>Para todos</a><a href="{{ url_for('social.feed', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Amigos e grupos</a></nav>
+    <div class="sp-top"><h1>Comunidade</h1>
+    <nav class="sp-seg" aria-label="Filtrar publicações"><a href="{{ url_for('social.feed') }}" {% if tab != 'amigos' %}aria-current="page"{% endif %}>Para todos</a><a href="{{ url_for('social.feed', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Amigos e grupos</a></nav></div>
     {% if g.user %}{% include '_composer.html' %}
     {% else %}<div class="sp-cta"><p><strong>Entre para participar.</strong> Publique, ore pelos pedidos dos seus amigos e acompanhe sua igreja.</p> <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
     {% if people %}<aside class="sp-suggest cm-narrow-only" aria-labelledby="sp-suggest-h"><div class="sp-suggest-head"><h2 id="sp-suggest-h">Pessoas que talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Ver todas</a></div>

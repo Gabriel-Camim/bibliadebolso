@@ -13,6 +13,8 @@
       const j = await r.json();
       button.setAttribute("aria-pressed", j.liked ? "true" : "false");
       count.textContent = j.count || "";
+      const label = button.querySelector("[data-like-label]");
+      if (label && button.dataset.on) label.textContent = j.liked ? button.dataset.on : button.dataset.off;
     } catch { form.submit(); }
   });
 
@@ -47,6 +49,11 @@
   const input = form.querySelector("[data-photos]"), previews = form.querySelector("[data-previews]"), note = form.querySelector("[data-compose-note]");
   const video = form.querySelector("[data-video]");
   // Em grupo ou página a publicação é aberta (ainda não há grupos privados): o seletor de público some e o aviso diz isso.
+  // O texto de ajuda acompanha o tipo escolhido.
+  const hints = {post: "Uma palavra, um versículo, uma reflexão", oracao: "Pelo que você quer que orem? Conte só o que se sentir à vontade.", testemunho: "O que Deus fez? Conte como foi."};
+  const text = form.querySelector("[data-kind-text]");
+  form.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener("change", () => { if (r.checked && text) text.placeholder = hints[r.value]; }));
+  if (text) text.placeholder = hints.post;
   const where = form.querySelector("[data-where]"), aud = form.querySelector(".sp-audience");
   where?.addEventListener("change", () => {
     if (aud) aud.hidden = !!where.value;

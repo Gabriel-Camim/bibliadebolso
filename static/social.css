@@ -38,7 +38,7 @@
 .av-xs { width: 1.6rem; height: 1.6rem; font-size: .7rem; } .av-sm { width: 2.25rem; height: 2.25rem; font-size: .9rem; }
 .av-lg { width: 4rem; height: 4rem; font-size: 1.5rem; } .av-xl { width: 8.5rem; height: 8.5rem; font-size: 3rem; }
 .av-sq { border-radius: 1.1rem; }
-:root[data-theme="night"] .av-initial { background: #2f4a3d; color: #f4ead0; }
+
 
 /* coluna central */
 .sp { padding: 0 0 3rem; }
@@ -216,7 +216,7 @@
 @media (max-width: 75rem) {
   .cm { --cm-nav: 3.4rem; --cm-rail: 17rem; grid-template-columns: var(--cm-nav) minmax(0, 1fr) var(--cm-rail); }
   .cm-nav a { justify-content: center; padding: .7rem; }
-  .cm-nav a > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cm-nav a > span:not(.av) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cm-nav .cm-badge { position: absolute; top: .15rem; right: .1rem; margin: 0; min-width: 1.1rem; height: 1.1rem; font-size: .65rem; }
 }
 @media (max-width: 60rem) {
@@ -340,3 +340,106 @@
 .gp-answer { display: block; font-size: .85rem; color: var(--ink-2); margin-top: .2rem; } .gp-answer b { font-weight: 620; }
 .gp-ask { display: inline-block; } .gp-ask summary { list-style: none; } .gp-ask summary::-webkit-details-marker { display: none; }
 .gp-ask[open] form { margin-top: .7rem; padding: .9rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--bg); }
+.sp-grouphead > div { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.sp-grouphead > div > .sp-tag, .sp-grouphead > div > h1, .sp-grouphead > div > .sp-bio, .sp-grouphead > div > .sp-counts { flex-basis: 100%; }
+.sp-grouphead > div > .sp-tag { flex-basis: auto; margin-right: 100%; }
+.sp-grouphead .sp-team, .sp-grouphead .sp-more { flex-basis: 100%; margin-left: 0; }
+/* testemunho: faixa verde-floresta, texto em serifa (é uma história, não um recado) */
+.sp-witness { padding-top: 0; border-color: color-mix(in srgb, var(--accent) 30%, var(--line)); }
+.sp-witness .sp-band { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); border-bottom-color: color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.sp-witness .sp-body { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; }
+:root[data-theme="night"] .sp-witness .sp-band { color: var(--gold-ink); background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+
+/* ───────── Direção "Átrio" (v3): a letra separa o sagrado do comum, publicações comuns sem cartão, a vela como gesto ───────── */
+:root, :root[data-theme="day"] { --av-1:#2e4a3a; --av-2:#55623a; --av-3:#8a5a3c; --av-4:#3e5866; --av-5:#6e3f4a; --av-6:#876628; --av-ink: var(--on-forest); --candle: var(--focus); }
+:root[data-theme="sepia"] { --av-1:#4b3924; --av-2:#5c5a2e; --av-3:#7a4a2a; --av-4:#4a5358; --av-5:#6a3a34; --av-6:#855a1c; }
+:root[data-theme="night"] { --av-1:#2f4a3d; --av-2:#434d2c; --av-3:#5a3a28; --av-4:#2c414c; --av-5:#4c2c33; --av-6:#574519; --av-ink:#f4ead0; }
+.av-initial.av-c1 { background: var(--av-1); } .av-initial.av-c2 { background: var(--av-2); } .av-initial.av-c3 { background: var(--av-3); }
+.av-initial.av-c4 { background: var(--av-4); } .av-initial.av-c5 { background: var(--av-5); } .av-initial.av-c6 { background: var(--av-6); }
+.av-initial { color: var(--av-ink); }
+:root[data-theme="night"] .av-initial { color: var(--av-ink); }
+.av-arch { border-radius: 999px 999px .55rem .55rem; }
+.cm-badge { background: var(--danger); color: #fff; }
+:root[data-theme="night"] .cm-badge { color: var(--accent-ink); }
+.age-err { color: var(--danger); }
+
+/* títulos de página em serifa */
+.sp h1, .pe-head h1, .cm-main .ev-head h1, .pf-name h1, .age h1 { font: 400 clamp(2rem, 5vw, 2.7rem)/1.05 var(--serif); letter-spacing: -.02em; }
+.sp-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+
+/* seletor discreto */
+.sp-seg { border: 0; background: none; padding: 0; gap: 1.1rem; }
+.sp-seg a { padding: .3rem 0; border-radius: 0; border-bottom: 2px solid transparent; }
+.sp-seg a[aria-current="page"] { background: none; color: var(--ink); border-bottom-color: var(--gold); }
+
+/* publicação comum: solta na página, régua fina entre elas */
+.sp-col > .sp-card { margin-block: -.5rem; }
+.sp-card:not(.sp-prayer):not(.sp-witness) { border: 0; border-radius: 0; background: none; padding: 1.1rem 0 .3rem; border-bottom: 1px solid var(--line); }
+.av-md { width: 2.5rem; height: 2.5rem; }
+@media (min-width: 34.01rem) {
+  .sp-card > .sp-body, .sp-card > .sp-verse, .sp-card > .sp-photos, .sp-card > .sp-embed, .sp-card > .sp-video-el, .sp-card > .sp-recent, .sp-card > .sp-actions, .sp-card > .sp-prayed { margin-left: calc(2.5rem + .7rem); }
+}
+.sp-actions { border-top: 0; margin-top: .35rem; padding-top: 0; }
+.sp-recent { border-top: 0; padding-top: .2rem; }
+.sp-act { padding-inline: .55rem; } .sp-actions > :first-child .sp-act, .sp-actions > .sp-act:first-child { margin-left: -.55rem; }
+.sp-kindtag { color: var(--gold-ink); font-weight: 600; }
+
+/* versículo como peça principal */
+.sp-verse { border-left: 0; border-radius: 1rem; padding: 1.2rem 1.35rem; background: var(--surface-2); }
+.sp-verse p { font-size: 1.3rem; line-height: 1.42; }
+.sp-verse cite { font-family: var(--sans); font-size: .85rem; }
+:root[data-theme="night"] .sp-verse { background: #18241e; }
+
+/* pedido de oração: superfície própria, texto em serifa, fileira de velas */
+.sp-prayer { padding: 1.15rem 1.25rem .45rem; border-radius: 1.1rem; border: 1px solid color-mix(in srgb, var(--candle) 32%, var(--line)); background: color-mix(in srgb, var(--gold-soft) 26%, var(--surface)); margin-block: .4rem; }
+.sp-prayer .sp-body { font: 400 1.24rem/1.45 var(--serif); }
+:root[data-theme="night"] .sp-prayer { background: #1d2219; border-color: #4a3f22; }
+.sp-band { display: none; }
+.sp-candles { display: inline-flex; align-items: flex-end; gap: 1px; color: var(--candle); }
+.sp-candles small { margin-left: .3rem; font-weight: 650; }
+.sp-prayed { gap: .7rem; }
+.sp-pray { color: var(--ink-2); }
+.sp-pray .flame { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.001); transition: transform .42s cubic-bezier(.2, .8, .2, 1), filter .42s; }
+.sp-pray[aria-pressed="true"] { color: var(--candle); }
+.sp-pray[aria-pressed="true"] .flame { transform: scale(1); filter: drop-shadow(0 0 5px var(--candle)); }
+.sp-pray[aria-pressed="true"] svg { fill: none; }
+.sp-pray[aria-pressed="true"] .flame { fill: currentColor; }
+.sp-candles .flame { transform: none; }
+@media (prefers-reduced-motion: reduce) { .sp-pray .flame { transition: none; } }
+
+/* testemunho: superfície calma, história em serifa */
+.sp-witness { padding: 1.15rem 1.25rem .45rem; border-radius: 1.1rem; background: var(--surface); margin-block: .4rem; }
+
+/* listas sem caixa; coluna da direita mais calma */
+.sp-people, .sp-suggest ul { border: 0; background: none; padding-inline: 0; border-radius: 0; }
+.sp-people > li { border-bottom: 1px solid var(--line); } .sp-people > li + li { border-top: 0; }
+.sp-person { padding-inline: 0; }
+.cm-box header { border-bottom: 0; padding-bottom: .25rem; }
+.cm-box header a { text-decoration: none; }
+.cm-rail .button { box-shadow: none; }
+
+/* 1024: o menu mantém os nomes e a coluna da direita sai */
+@media (max-width: 75rem) {
+  .cm { --cm-nav: 12.5rem; grid-template-columns: var(--cm-nav) minmax(0, 1fr); }
+  .cm-rail { display: none; }
+  .cm-nav a { justify-content: flex-start; padding: .6rem .75rem; }
+  .cm-nav a > span:not(.av) { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
+  .cm-nav .cm-badge { position: static; margin-left: auto; min-width: 1.3rem; height: 1.3rem; font-size: .72rem; }
+  .cm-narrow-only { display: grid; }
+}
+@media (max-width: 60rem) {
+  .cm { --cm-nav: 3.4rem; }
+  .cm-nav a { justify-content: center; padding: .7rem; }
+  .cm-nav a > span:not(.av) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cm-nav .cm-badge { position: absolute; top: .15rem; right: .1rem; margin: 0; min-width: 1.1rem; height: 1.1rem; font-size: .65rem; }
+}
+
+/* barra do celular: Publicar sem círculo, item ativo com traço */
+@media (max-width: 48rem) {
+  .cm-bar .cm-bar-post { width: auto; height: auto; border-radius: .8rem; background: none; color: var(--accent); display: grid; justify-items: center; gap: .12rem; padding: .4rem .1rem; }
+  :root[data-theme="night"] .cm-bar .cm-bar-post { color: var(--gold-ink); }
+  .cm-bar a[aria-current]::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.25rem; height: 2px; translate: -50% 0; background: currentColor; border-radius: 2px; }
+  .cm-main { padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+}
+.pf-name h1 { font-size: clamp(1.8rem, 3.2vw, 2.4rem); line-height: 1.1; }
+.cm-me .av { width: 2.25rem; height: 2.25rem; }

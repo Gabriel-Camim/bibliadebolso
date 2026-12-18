@@ -372,7 +372,7 @@ def publish():
         flash(message)
         return redirect(back, code=303)
     body = _text(request.form.get("body"), 2000)
-    kind = "oracao" if request.form.get("kind") == "oracao" else "post"
+    kind = request.form.get("kind") if request.form.get("kind") in ("oracao", "testemunho") else "post"
     audience = request.form.get("audience") if request.form.get("audience") in friends.AUDIENCES else friends.DEFAULT_AUDIENCE
     verse_id = request.form.get("verse", type=int)
     verse_id = verse_id if verse_id and corpus.verse_by_id(verse_id) else None
@@ -864,7 +864,7 @@ def group(slug):
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
     can_post = _can_post(g, member, details["post_mode"])
     return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
-                           cover=details["cover_media"], icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
+                           cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
                            invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS)
 
