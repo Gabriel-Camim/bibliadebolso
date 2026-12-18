@@ -14,11 +14,11 @@
   <h2>Denúncias abertas</h2>
   <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivo</th><th>Quem</th><th></th></tr></thead><tbody>
     {% for r in reports %}<tr><td>{{ r.created|dia }}</td>
-      <td>{% if r.kind == 'event' %}<a href="{{ url_for('events.detail', event_id=r.target_id) }}">{{ r.event_title or ('evento ' ~ r.target_id) }}</a>{% elif r.kind == 'post' %}<a href="{{ url_for('social.post_page', post_id=r.target_id) }}">Publicação {{ r.target_id }}</a><br><small>{{ r.snippet }}</small>{% elif r.kind == 'comment' %}Comentário {{ r.target_id }}<br><small>{{ r.snippet }}</small>{% else %}Grupo: {{ r.snippet }}{% endif %}</td>
+      <td>{% if r.kind == 'event' %}<a href="{{ url_for('events.detail', event_id=r.target_id) }}">{{ r.event_title or ('evento ' ~ r.target_id) }}</a>{% elif r.kind == 'post' %}<a href="{{ url_for('social.post_page', post_id=r.target_id) }}">Publicação {{ r.target_id }}</a><br><small>{{ r.snippet }}</small>{% elif r.kind == 'comment' %}Comentário {{ r.target_id }}<br><small>{{ r.snippet }}</small>{% elif r.kind == 'mensagem' %}Mensagem privada {{ r.target_id }}<br><small>Só o trecho denunciado aparece abaixo.</small>{% else %}Grupo: {{ r.snippet }}{% endif %}</td>
       <td>{{ reasons.get(r.reason, r.reason) }}{% if r.note %}<br><small>{{ r.note }}</small>{% endif %}</td><td>{{ r.reporter }}</td>
       <td><form method="post" style="display:flex;gap:.4rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         {% if r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
-        {% else %}<input type="hidden" name="target" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_{{ r.kind }}">Ocultar</button>{% endif %}
+        {% else %}<input type="hidden" name="target" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_{{ r.kind }}">{{ 'Remover' if r.kind == 'mensagem' else 'Ocultar' }}</button>{% endif %}
         <input type="hidden" name="id" value="{{ r.id }}"><button class="button secondary" name="action" value="resolve">Resolvida</button></form></td></tr>
     {% else %}<tr><td colspan="5">Nenhuma denúncia aberta.</td></tr>{% endfor %}</tbody></table></div>
   <h2>Últimos eventos</h2>

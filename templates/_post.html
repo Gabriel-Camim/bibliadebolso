@@ -42,6 +42,7 @@
       <div class="sp-menu">
         {% set here = request.full_path.rstrip('?') %}
         <form method="post" action="{{ url_for('social.save_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#p{{ p.id }}"><button class="sp-linkbtn">{{ 'Tirar dos salvos' if p.saved else 'Salvar para depois' }}</button></form>
+        <a class="sp-linkbtn" href="{{ url_for('social.messages', post=p.id) }}">Enviar a um amigo</a>
         {% if p.kind == 'oracao' and g.user.id == p.user_id %}<details class="sp-answer-form"><summary class="sp-linkbtn">{{ 'Editar o testemunho' if p.answered_at else 'Deus respondeu' }}</summary>
           <form method="post" action="{{ url_for('social.answered', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#p{{ p.id }}">
             <label>Conte como foi <small>(opcional)</small><textarea name="answer" maxlength="600" rows="3" placeholder="Quem orou com você recebe um aviso.">{{ p.answer or '' }}</textarea></label>

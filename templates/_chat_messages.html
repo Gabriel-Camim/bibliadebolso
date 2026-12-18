@@ -1,0 +1,20 @@
+{% for m in rows %}<li class="dm-msg{{ ' is-mine' if m.mine }}{{ ' is-gone' if m.deleted }}" id="m{{ m.id }}" data-id="{{ m.id }}">
+  <div class="dm-bubble">
+    {% if m.deleted %}<em>Mensagem apagada</em>
+    {% else %}
+      {% set a = m.attachment %}
+      {% if a and a.kind == 'versiculo' %}<a class="dm-card dm-verse" href="{{ a.url }}"><small>{{ a.reference }}</small><span>{{ a.text }}</span></a>
+      {% elif a and a.kind == 'post' and a.missing %}<span class="dm-card dm-missing">Esta publicação não está mais disponível para você.</span>
+      {% elif a and a.kind == 'post' %}<a class="dm-card" href="{{ a.url }}">{% if a.photo %}<img src="{{ url_for('social.media', media_id=a.photo) }}" alt="" loading="lazy">{% endif %}<small>{{ 'Pedido de oração de ' if a.prayer else 'Publicação de ' }}{{ a.author }}</small><span>{{ a.body }}</span></a>{% endif %}
+      {% if m.body %}<p>{{ m.body }}</p>{% endif %}
+    {% endif %}
+  </div>
+  <span class="dm-time"><time datetime="{{ m.created }}">{{ m.created|ago }}</time>
+  {% if not m.deleted %}<details class="dm-opt"><summary aria-label="Opções da mensagem">⋯</summary>
+    <form method="post" action="{{ url_for('social.thread_action', handle=other.handle) }}" class="sp-menu">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="mensagem" value="{{ m.id }}">
+      {% if m.mine %}<button class="sp-linkbtn" name="acao" value="apagar" data-dm-delete>Apagar para os dois</button>
+      {% else %}<label>Denunciar esta mensagem<select name="reason">{% for k, v in REPORT_REASONS.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+        <button class="button secondary" name="acao" value="denunciar">Enviar denúncia</button>{% endif %}
+    </form></details>{% endif %}</span>
+</li>{% endfor %}

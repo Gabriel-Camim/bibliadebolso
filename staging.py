@@ -86,6 +86,15 @@ def seed_social(db):
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))
         db.execute("INSERT INTO notifications(user_id,kind,actor_id,created) VALUES(1,'pedido',4,?)", (now,))
+        # O dono e a Ana já são amigos e conversam (mensagens diretas): uma conversa com versículo e um pedido enviados.
+        db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(1,2,2,'amigos',?,?)", (now, now))
+        db.execute("INSERT INTO dm_threads(a,b,created,updated) VALUES(1,2,?,?)", (now - 4000, now - 600))
+        for sender, body, kind, ref, ago in ((2, "Oi! Vi que você entrou na comunidade. Seja bem-vindo!", "texto", None, 4000),
+                                             (1, "Obrigado, Ana! Estou conhecendo tudo por aqui.", "texto", None, 3500),
+                                             (2, "Lembrei de você hoje.", "versiculo", 1, 1200),
+                                             (2, "Se puder, ore pela mãe do Beto também.", "post", 2, 600)):
+            db.execute("INSERT INTO dm_messages(thread_id,sender_id,body,kind,ref,created) VALUES(1,?,?,?,?,?)", (sender, body, kind, ref, now - ago))
+        db.execute("INSERT INTO dm_state(thread_id,user_id,last_read) VALUES(1,1,2),(1,2,4)")
         # A Igreja Esperança é uma igreja: endereço, cultos e membros (Ana pastora, Beto membro, Clara aguardando).
         db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
                       join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',

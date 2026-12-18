@@ -24,13 +24,15 @@
     {% for key, label, href, ic in nav_items %}
     <a href="{{ href }}" {% if section == key %}aria-current="page"{% endif %} title="{{ label }}">{{ icon(ic, 20) }}<span>{{ label }}</span>{% if key == 'amigos' and g.user %}{% set n = community_rail_requests() %}{% if n %}<b class="cm-badge" aria-label="{{ n }} pedido{{ 's' if n > 1 }}">{{ n }}</b>{% endif %}{% endif %}</a>
     {% endfor %}
-    {% if g.user %}<a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %} title="Avisos">{{ icon('bell', 20) }}<span>Avisos</span>{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>{% endif %}
+    {% if g.user %}{% set dms = community_messages() %}<a href="{{ url_for('social.messages') }}" {% if section == 'mensagens' %}aria-current="page"{% endif %} title="Mensagens">{{ icon('send', 20) }}<span>Mensagens</span>{% if dms %}<b class="cm-badge" aria-label="{{ dms }} conversa{{ 's' if dms > 1 }} com mensagem nova">{{ dms if dms < 100 else '99+' }}</b>{% endif %}</a>
+    <a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %} title="Avisos">{{ icon('bell', 20) }}<span>Avisos</span>{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>{% endif %}
   </nav>
   <nav class="cm-tabs" aria-label="Seções da comunidade">
     {% for key, label, href, ic in nav_items if key != 'oracao' %}
     <a href="{{ href if key != 'amigos' or g.user else url_for('accounts.login', next=href) }}" {% if section == key %}aria-current="page"{% endif %}>{{ label if key != 'grupos' else 'Grupos' }}{% if key == 'amigos' and g.user %}{% set n = community_rail_requests() %}{% if n %}<b class="cm-badge" aria-label="{{ n }} pedido{{ 's' if n > 1 }}">{{ n }}</b>{% endif %}{% endif %}</a>
     {% endfor %}
-    {% if g.user %}<a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %}>Avisos{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>
+    {% if g.user %}<a href="{{ url_for('social.messages') }}" {% if section == 'mensagens' %}aria-current="page"{% endif %}>Mensagens{% if dms %}<b class="cm-badge" aria-label="{{ dms }} conversa{{ 's' if dms > 1 }} com mensagem nova">{{ dms }}</b>{% endif %}</a>
+    <a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %}>Avisos{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>
     <a href="{{ url_for('social.profile', handle=me.handle) if me.handle else url_for('social.edit_profile') }}" {% if section == 'perfil' and mine is defined and mine %}aria-current="page"{% endif %}>Meu perfil</a>{% endif %}
     <a href="{{ url_for('prayer.room') }}">Sala de oração</a>
   </nav>

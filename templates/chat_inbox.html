@@ -1,0 +1,27 @@
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
+{% block title %}Mensagens · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp dm">
+  <div class="sp-col">
+    <header class="dm-head"><h1>Mensagens</h1>
+      <p class="sp-meta">Conversas só entre amigos. Só vocês dois leem o que foi escrito.</p></header>
+    {% if sending %}<p class="dm-note">Escolha para quem enviar{{ ' a publicação' if sending.post else ' o versículo' }}.</p>{% endif %}
+    {% if chats %}
+    <ul class="dm-list">{% for c in chats %}<li>
+      <a class="dm-row{{ ' is-new' if c.unread }}" href="{{ url_for('social.conversation', handle=c.person.handle, **sending) }}">
+        {{ avatar(c.person.id, c.person.name, c.person.av, 'md') }}
+        <span class="dm-row-text"><strong>{{ c.person.name }}</strong><span>{{ c.last }}</span></span>
+        <span class="dm-row-side"><time>{{ c.when|ago }}</time>{% if c.unread %}<b class="dm-dot" aria-label="mensagem nova"></b>{% elif c.muted %}<small>silenciada</small>{% endif %}</span>
+      </a></li>{% endfor %}</ul>
+    {% endif %}
+    {% if start %}
+    <h2>{{ 'Começar uma conversa' if chats else 'Amigos para conversar' }}</h2>
+    <ul class="dm-start">{% for x in start %}<li><a href="{{ url_for('social.conversation', handle=x.handle, **sending) }}">{{ avatar(x.id, x.name, x.av, 'md') }}<span>{{ x.name.split(' ')[0] }}</span></a></li>{% endfor %}</ul>
+    {% elif not chats %}
+    <div class="sp-cta"><span>Você ainda não tem amigos na comunidade. As conversas começam a partir de uma amizade.</span>
+      <a class="button primary" href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Encontrar amigos</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -344,6 +344,8 @@ if (draw) {
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
       const communityLink = document.querySelector("#community-link");
       if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
+      const friendLink = document.querySelector("#friend-link");
+      if (friendLink) friendLink.href = "/comunidade/mensagens?versiculo=" + verse.verse_id;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
       // deste sorteio para que o perfil exiba a data correta ao salvar.
       document.querySelector("#bible-link").href = verse.bible_url;

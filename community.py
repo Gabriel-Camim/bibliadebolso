@@ -92,6 +92,11 @@ def admin():
                 db.execute("UPDATE events SET hidden=1 WHERE id=?", (request.form.get("event", type=int),))
                 db.execute("UPDATE community_reports SET resolved=1 WHERE kind='event' AND target_id=?", (request.form.get("event", type=int),))
                 flash("Evento ocultado.")
+            elif action == "hide_mensagem":
+                target = request.form.get("target", type=int)
+                db.execute("UPDATE dm_messages SET deleted=1, body='', ref=NULL WHERE id=?", (target,))
+                db.execute("UPDATE community_reports SET resolved=1 WHERE kind='mensagem' AND target_id=?", (target,))
+                flash("Mensagem removida da conversa.")
             elif action in ("hide_post", "hide_comment", "hide_group"):
                 kind, table = {"hide_post": ("post", "posts"), "hide_comment": ("comment", "post_comments"), "hide_group": ("grupo", "groups")}[action]
                 target = request.form.get("target", type=int)
