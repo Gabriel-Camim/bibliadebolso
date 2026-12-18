@@ -9,12 +9,15 @@ Regras
 - Mensagens podem levar junto uma publicação, um versículo ou um pedido de oração ("Enviar a um amigo").
 O navegador pergunta por novidades a cada poucos segundos enquanto a conversa está aberta (sem conexão permanente).
 """
+import json
+import re
 import time
 
 from flask import abort, flash, jsonify, redirect, render_template, request, url_for
 
 import corpus
 import friends
+import share
 import social
 from accounts import current_user, login_required
 from core import get_db
@@ -23,7 +26,7 @@ bp = social.bp
 BODY_MAX = 2000
 PER_DAY = 400
 PAGE = 50
-KINDS = ("texto", "post", "versiculo", "caderno")
+KINDS = ("texto", "post", "versiculo", "caderno", "link")
 
 
 def init(db):
@@ -51,6 +54,8 @@ def init(db):
             PRIMARY KEY(thread_id, user_id)
         );
     """)
+    if "card" not in {r[1] for r in db.execute("PRAGMA table_info(dm_messages)")}:
+        db.execute("ALTER TABLE dm_messages ADD COLUMN card TEXT")   # kind 'link': cartão de algo do site (JSON)
 
 
 def _now():
@@ -117,6 +122,8 @@ def _preview(m, user):
         return mine + "enviou uma publicação" + (f": {m['body'][:60]}" if m["body"] else "")
     if m["kind"] == "caderno":
         return mine + "enviou uma página do caderno" + (f": {m['body'][:60]}" if m["body"] else "")
+    if m["kind"] == "link":
+        return mine + "enviou um link" + (f": {m['body'][:60]}" if m["body"] else "")
     if m["kind"] == "versiculo":
         return mine + "enviou um versículo" + (f": {m['body'][:60]}" if m["body"] else "")
     return mine + m["body"][:90]
@@ -139,6 +146,12 @@ def _messages(db, thread, user, after=0, before=None):
 
 
 def _attachment(db, m, user):
+    if m["kind"] == "link" and m["card"]:
+        try:
+            card = json.loads(m["card"])
+        except ValueError:
+            return None
+        return {"kind": "link", **card} if isinstance(card, dict) and share.internal_path(card.get("url")) else None
     if m["kind"] == "versiculo" and m["ref"]:
         v = corpus.verse_by_id(m["ref"])
         return {"kind": "versiculo", "text": v["text"], "reference": v["reference"], "url": url_for("bible.locate", verse_id=v["id"])} if v else None
@@ -190,7 +203,20 @@ def _sending():
         value = request.args.get(key, type=int)
         if value:
             return {key: value}
-    return {}
+    card = link_card(request.args)
+    if not card:
+        return {}
+    return {"url": card["url"], "titulo": card["title"], "texto": card["text"], "tipo": card["label"], **({"img": card["img"]} if card["img"] else {})}
+
+
+def link_card(form):
+    """Cartão de algo do site vindo do botão Compartilhar ou da citação: só caminho interno, textos curtos, miniatura só do próprio acervo."""
+    url, title, text, label = share.card_fields(form)
+    if not url:
+        return None
+    img = (form.get("img") or "").strip()
+    return {"url": url, "title": title or "Bíblia de Bolso", "text": text, "label": label or "Do site",
+            "img": img if re.fullmatch(r"/m/[A-Za-z0-9_-]{8,40}/mini", img) else ""}
 
 
 @bp.get("/comunidade/mensagens/<handle>")
@@ -220,6 +246,9 @@ def conversation(handle):
     elif pending.get("versiculo"):
         v = corpus.verse_by_id(pending["versiculo"])
         preview = {"kind": "versiculo", "id": v["id"], "text": f"{v['reference']} · {v['text'][:160]}", "ok": True} if v else None
+    elif pending.get("url"):
+        card = link_card(pending)
+        preview = {"kind": "link", "card": card, "text": f"{card['label']} · {card['title']}", "ok": True}
     return render_template("chat_thread.html", other=other, rows=rows, more=more, can=can_write(db, user["id"], other["id"]),
                            muted=bool(state and state["muted"]), preview=preview, section="mensagens", reasons=social.REPORT_REASONS,
                            last_id=rows[-1]["id"] if rows else 0)
@@ -243,7 +272,7 @@ def send(handle):
     if not can_write(db, user["id"], other["id"]):
         return refuse("Vocês não são mais amigos. A conversa ficou só para leitura.", 403)
     body = social._text(request.form.get("body"), BODY_MAX)
-    kind, ref = "texto", None
+    kind, ref, card = "texto", None, None
     if request.form.get("post", type=int):
         kind, ref = "post", request.form.get("post", type=int)
         if not social._posts(db, user, "p.id=?", (ref,))[0]:
@@ -259,6 +288,11 @@ def send(handle):
         kind, ref = "versiculo", request.form.get("versiculo", type=int)
         if corpus.verse_by_id(ref) is None:
             return refuse("Versículo não encontrado.")
+    elif request.form.get("url"):
+        card = link_card(request.form)
+        if card is None:
+            return refuse("Esse link não é do site.")
+        kind = "link"
     if not body and kind == "texto":
         return refuse("Escreva uma mensagem.")
     if db.execute("SELECT count(*) FROM dm_messages WHERE sender_id=? AND created>?", (user["id"], _now() - 86400)).fetchone()[0] >= PER_DAY:
@@ -266,8 +300,8 @@ def send(handle):
     with db:
         thread = thread_with(db, user["id"], other["id"], create=True)
         now = _now()
-        mid = db.execute("INSERT INTO dm_messages(thread_id,sender_id,body,kind,ref,created) VALUES(?,?,?,?,?,?)",
-                         (thread["id"], user["id"], body, kind, ref, now)).lastrowid
+        mid = db.execute("INSERT INTO dm_messages(thread_id,sender_id,body,kind,ref,card,created) VALUES(?,?,?,?,?,?,?)",
+                         (thread["id"], user["id"], body, kind, ref, json.dumps(card, ensure_ascii=False) if card else None, now)).lastrowid
         db.execute("UPDATE dm_threads SET updated=? WHERE id=?", (now, thread["id"]))
         db.execute("UPDATE dm_state SET last_read=? WHERE thread_id=? AND user_id=?", (mid, thread["id"], user["id"]))
     if by_script:

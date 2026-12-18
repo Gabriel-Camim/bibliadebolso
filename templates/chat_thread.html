@@ -25,13 +25,20 @@
   {% if can %}
   <form class="dm-compose" method="post" action="{{ url_for('social.send', handle=other.handle) }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    {% if preview and preview.ok %}<div class="dm-attach"><input type="hidden" name="{{ preview.kind }}" value="{{ preview.id }}">
-      <span><small>{{ {'post': 'Enviando a publicação', 'versiculo': 'Enviando o versículo', 'caderno': 'Enviando a página do caderno (o link de leitura dela será ligado)'}[preview.kind] }}</small>{{ preview.text }}</span>
+    {% if preview and preview.ok %}<div class="dm-attach">{% if preview.kind == 'link' %}{% for k, v in [('url', preview.card.url), ('titulo', preview.card.title), ('texto', preview.card.text), ('tipo', preview.card.label), ('img', preview.card.img)] %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}{% else %}<input type="hidden" name="{{ preview.kind }}" value="{{ preview.id }}">{% endif %}
+      <span><small>{{ {'post': 'Enviando a publicação', 'versiculo': 'Enviando o versículo', 'caderno': 'Enviando a página do caderno (o link de leitura dela será ligado)', 'link': 'Enviando'}[preview.kind] }}</small>{{ preview.text }}</span>
       <a href="{{ url_for('social.conversation', handle=other.handle) }}" aria-label="Tirar anexo">×</a></div>{% endif %}
+    <button type="button" class="dm-cite-open" data-cite-open aria-haspopup="dialog" aria-label="Citar algo do site" title="Citar algo do site">{{ icon('quote', 20) }}</button>
     <label class="visually-hidden" for="dm-body">Mensagem para {{ other.name }}</label>
     <textarea id="dm-body" name="body" rows="1" maxlength="2000" placeholder="{{ 'Escreva algo junto (opcional)' if preview and preview.ok else 'Escreva uma mensagem' }}" {% if not (preview and preview.ok) %}required{% endif %}></textarea>
     <button class="dm-send" aria-label="Enviar">{{ icon('send', 20) }}</button>
   </form>
+  <dialog class="dm-cite" id="dm-cite" aria-labelledby="dm-cite-title" data-search="{{ url_for('social.cite_search') }}">
+    <header><h2 id="dm-cite-title">Citar na conversa</h2><button type="button" class="ss-x" data-cite-close aria-label="Fechar">×</button></header>
+    <label class="dm-cite-q"><span class="visually-hidden">Procurar</span><input type="search" placeholder="Procure um versículo (João 3:16), publicação, trilha, igreja…" autocomplete="off" data-cite-q></label>
+    <div class="dm-cite-types" role="radiogroup" aria-label="Tipo" data-cite-types></div>
+    <ul class="dm-cite-list" data-cite-list aria-live="polite"></ul>
+  </dialog>
   {% else %}
   <p class="dm-closed">Vocês não são amigos agora, então a conversa ficou só para leitura.</p>
   {% endif %}

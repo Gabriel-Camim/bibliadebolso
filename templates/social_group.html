@@ -26,7 +26,7 @@
               <button class="button primary">Enviar pedido</button></form></details>
           {% else %}<form method="post" action="{{ url_for('social.join', slug=grp.slug) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if code %}<input type="hidden" name="convite" value="{{ code }}">{% endif %}<button class="button primary">{{ 'Seguir' if grp.kind == 'pagina' else ('Pedir para entrar' if grp.privacy == 'fechada' and not code else 'Participar') }}</button></form>{% endif %}
         {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para {{ 'seguir' if grp.kind == 'pagina' else 'participar' }}</a>{% endif %}
-        {% if grp.privacy != 'secreta' %}<button type="button" class="button secondary" data-share data-url="{{ url_for('social.group', slug=grp.slug, _external=True) }}">Compartilhar</button>{% endif %}
+        {% if grp.privacy != 'secreta' %}<button type="button" class="button secondary" data-share-sheet data-kind="{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}" data-url="{{ url_for('social.group', slug=grp.slug) }}" data-title="{{ grp.name }}" data-text="{{ (grp.about or '')|truncate(200, True, '…', 0) }}">Compartilhar</button>{% endif %}
         {% if staff %}<a class="button secondary" href="{{ url_for('social.edit_group', slug=grp.slug) }}">Editar</a>{% endif %}
         {% if g.user and grp.owner_id == g.user.id %}
         <details class="sp-team"><summary>Equipe</summary><form method="post" action="{{ url_for('social.team', slug=grp.slug) }}" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -119,6 +119,75 @@
       .then(function (r) { if (r.ok) gone([data.get('mensagem')]); });
   });
 
+  // Citar: procurar no acervo do site e anexar à mensagem como cartão.
+  var cite = document.getElementById('dm-cite');
+  if (form && cite) {
+    var q = cite.querySelector('[data-cite-q]');
+    var types = cite.querySelector('[data-cite-types]');
+    var out = cite.querySelector('[data-cite-list]');
+    var kind = 'tudo', timer2 = null, asked = 0;
+    function node(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+    function attach(item) {
+      var old = form.querySelector('.dm-attach');
+      if (old) old.remove();
+      var box = node('div', 'dm-attach');
+      var fields = item.post ? { post: item.post } : item.verse ? { versiculo: item.verse } : item.caderno ? { caderno: item.caderno }
+        : { url: item.url, titulo: item.title, texto: item.text, tipo: item.label, img: item.img || '' };
+      Object.keys(fields).forEach(function (k) { var i = node('input'); i.type = 'hidden'; i.name = k; i.value = fields[k]; box.appendChild(i); });
+      var label = node('span'); label.appendChild(node('small', null, 'Citando · ' + item.label)); label.appendChild(document.createTextNode(item.title));
+      var x = node('a', null, '×'); x.href = '#'; x.setAttribute('aria-label', 'Tirar a citação');
+      x.addEventListener('click', function (e) { e.preventDefault(); box.remove(); area.required = true; area.placeholder = 'Escreva uma mensagem'; });
+      box.appendChild(label); box.appendChild(x);
+      form.insertBefore(box, form.querySelector('[data-cite-open]'));
+      area.required = false;
+      area.placeholder = 'Escreva algo junto (opcional)';
+      cite.close();
+      area.focus();
+    }
+    function render(items) {
+      out.replaceChildren();
+      if (!items.length) { out.appendChild(node('li', 'dm-cite-empty', q.value ? 'Nada encontrado com essas palavras.' : 'Digite para procurar.')); return; }
+      items.forEach(function (item) {
+        var li = node('li'), b = node('button', 'dm-cite-item');
+        b.type = 'button';
+        if (item.img) { var im = node('img'); im.src = item.img; im.alt = ''; im.loading = 'lazy'; b.appendChild(im); }
+        var t = node('span'); t.appendChild(node('small', null, item.label)); t.appendChild(node('strong', null, item.title));
+        if (item.text) t.appendChild(node('span', null, item.text));
+        b.appendChild(t);
+        b.addEventListener('click', function () { attach(item); });
+        li.appendChild(b); out.appendChild(li);
+      });
+    }
+    function search() {
+      var mine = ++asked;
+      out.setAttribute('aria-busy', 'true');
+      fetch(cite.dataset.search + '?q=' + encodeURIComponent(q.value.trim()) + '&tipo=' + kind, { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (data) {
+          if (mine !== asked) return;
+          out.removeAttribute('aria-busy');
+          if (!types.children.length && data.types) {
+            data.types.forEach(function (pair) {
+              var k = pair[0], c = node('button', 'dm-cite-type', pair[1]); c.type = 'button'; c.setAttribute('role', 'radio');
+              c.setAttribute('aria-checked', String(k === kind)); c.dataset.kind = k;
+              c.addEventListener('click', function () {
+                kind = k;
+                Array.prototype.forEach.call(types.children, function (o) { o.setAttribute('aria-checked', String(o === c)); });
+                search();
+              });
+              types.appendChild(c);
+            });
+          }
+          render(data.items || []);
+        })
+        .catch(function () { out.replaceChildren(node('li', 'dm-cite-empty', 'Não deu para procurar agora.')); });
+    }
+    q.addEventListener('input', function () { clearTimeout(timer2); timer2 = setTimeout(search, 220); });
+    form.querySelector('[data-cite-open]').addEventListener('click', function () { cite.showModal(); q.focus(); search(); });
+    cite.querySelector('[data-cite-close]').addEventListener('click', function () { cite.close(); });
+    cite.addEventListener('click', function (e) { if (e.target === cite) cite.close(); });
+  }
+
   toEnd(false);
   schedule();
 })();

@@ -12,7 +12,7 @@ BUNDLES = {
     # A ordem é a da cascata. O CSS da página entra entre "core" e "night" (night.css precisa vir por último).
     "core.css": ["site.css", "accounts.css", "tutorial.css", "journey.css"],   # tutorial.css = só o botão; admin_panels.css entra só nas telas de admin (admin_page no template)
     "night-all.css": ["night.css", "night-fixes.css"],
-    "core.js": ["site.js", "tutorial.js", "journey.js"],
+    "core.js": ["site.js", "share_sheet.js", "tutorial.js", "journey.js"],
 }
 
 

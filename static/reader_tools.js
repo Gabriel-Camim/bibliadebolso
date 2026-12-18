@@ -50,6 +50,12 @@
     const text = verse + "\n— " + reference;
     const content = text + "\n\n" + url;
     fallback.hidden = true;
+    if (window.shareSheet) {
+      // A folha do site: no meu feed, mandar a um amigo, WhatsApp, copiar e os outros apps.
+      const verseId = document.querySelector("[data-favorite-form]")?.dataset.verseId;
+      window.shareSheet({kind: "Versículo", url: path, title: reference, text: verse, verse: verseId, message: text});
+      return;
+    }
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({title: reference + " · Bíblia de Bolso", text, url});

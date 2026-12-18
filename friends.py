@@ -527,6 +527,9 @@ def me_card():
     user = current_user()
     if not user:
         return None
+    if "_cm_me" not in g and "profile_av" in user:
+        g._cm_me = {"user_id": user["id"], "name": user["profile_name"] or user["name"] or "Você",
+                    "handle": user["profile_handle"], "avatar_version": user["profile_av"] or 0}
     if "_cm_me" not in g:
         r = get_db().execute("""SELECT COALESCE(NULLIF(display_name,''),?) AS name, handle, avatar_version
                                 FROM user_profiles WHERE user_id=?""", (user["name"], user["id"])).fetchone()

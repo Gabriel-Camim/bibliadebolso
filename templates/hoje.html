@@ -30,6 +30,7 @@
         <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
           <button class="button secondary" type="submit">{{ icon('layers',17) }} Memorizar</button></form>{% endif %}
+        <button class="button secondary" type="button" data-share-sheet data-kind="Versículo do dia" data-verse="{{ verse.id }}" data-url="{{ url_for('bible.locate', verse_id=verse.id) }}" data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',17) }} Compartilhar</button>
         <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar com a IA</a>
       </div>
     </section>
