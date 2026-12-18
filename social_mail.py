@@ -17,7 +17,7 @@ from datetime import datetime
 import requests
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, url_for
 
-from core import get_db
+from core import get_db, require_cron_token
 
 bp = Blueprint("social_mail", __name__)
 
@@ -185,9 +185,7 @@ def unsubscribe(token):
 
 @bp.get("/comunidade/tarefas")
 def scheduled():
-    """Para um agendador próprio, com ?token=CRON_TOKEN (o /loja/tarefas também chama flush)."""
-    expected = os.environ.get("CRON_TOKEN", "")
-    if not expected or not secrets.compare_digest(request.args.get("token", "").encode(), expected.encode()):
-        abort(404)
+    """Para um agendador próprio, com o cabeçalho X-Cron-Token (o /loja/tarefas também chama flush)."""
+    require_cron_token()
     from flask import jsonify
     return jsonify(emails=flush())

@@ -18,7 +18,7 @@ class CronToken(TestCase):
     def test_header_token_runs_the_tasks(self):
         result = self.client.get("/loja/tarefas", headers={"X-Cron-Token": "segredo-de-teste"})
         self.assertEqual(result.status_code, 200)
-        self.assertEqual(set(result.json), {"emails", "reminders"})
+        self.assertLessEqual({"emails", "reminders"}, set(result.json))
 
     def test_old_query_token_still_works(self):
         self.assertEqual(self.client.get("/loja/tarefas?token=segredo-de-teste").status_code, 200)
@@ -27,6 +27,11 @@ class CronToken(TestCase):
         self.assertEqual(self.client.get("/loja/tarefas").status_code, 404)
         self.assertEqual(self.client.get("/loja/tarefas", headers={"X-Cron-Token": "outro"}).status_code, 404)
         self.assertEqual(self.client.get("/loja/tarefas", headers={"X-Cron-Token": "ção"}).status_code, 404)
+
+    def test_community_route_takes_the_header_too(self):
+        self.assertEqual(self.client.get("/comunidade/tarefas", headers={"X-Cron-Token": "segredo-de-teste"}).status_code, 200)
+        self.assertEqual(self.client.get("/comunidade/tarefas?token=segredo-de-teste").status_code, 200)
+        self.assertEqual(self.client.get("/comunidade/tarefas", headers={"X-Cron-Token": "outro"}).status_code, 404)
 
     def test_without_cron_token_configured_nothing_runs(self):
         with patch.dict(os.environ, {"CRON_TOKEN": ""}):

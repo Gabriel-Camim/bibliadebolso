@@ -5,6 +5,7 @@ não são misturadas com a transação em andamento de outro usuário.
 """
 import atexit
 import hmac
+import os
 import secrets
 import sqlite3
 import threading
@@ -164,6 +165,15 @@ def csrf_token():
         session["_csrf"] = secrets.token_urlsafe(32)
     return session["_csrf"]
 
+
+
+def require_cron_token():
+    """Libera as rotas do agendador. O token vem no cabeçalho X-Cron-Token, que não entra nos registros
+    de acesso; o ?token= antigo continua aceito para não quebrar um agendador já configurado."""
+    expected = os.environ.get("CRON_TOKEN", "")
+    given = request.headers.get("X-Cron-Token") or request.args.get("token", "")
+    if not expected or not secrets.compare_digest(given.encode(), expected.encode()):
+        abort(404)
 
 # Rotas que recebem arquivo maior que o teto geral (MAX_CONTENT_LENGTH, 1 MB). A folga cobre o
 # envelope do formulário (campos, cabeçalhos das partes) além do próprio arquivo.
