@@ -44,7 +44,16 @@ def _env(key):
 def configured():
     if _env("HOMOLOGACAO") == "1":      # a homologação nunca fala com o WhatsApp de verdade
         return False
-    return bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID") and re.fullmatch(r"\d{10,15}", _env("WHATSAPP_TO")))
+    return bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID") and recipients())
+
+
+def recipients():
+    """Números que recebem os avisos. WHATSAPP_TO aceita um número ou vários, separados por vírgula.
+    Um número mal escrito invalida a lista inteira: é melhor o painel acusar do que um administrador ficar sem aviso."""
+    numbers = [n.strip() for n in _env("WHATSAPP_TO").split(",") if n.strip()]
+    if not numbers or not all(re.fullmatch(r"\d{10,15}", n) for n in numbers):
+        return []
+    return list(dict.fromkeys(numbers))
 
 
 def queue(db, kind, text):
@@ -56,8 +65,15 @@ def queue(db, kind, text):
 
 
 def _post(text):
+    """(ok, erro) para todos os administradores. Conta como enviado se chegou a pelo menos um; o erro lista quem falhou."""
+    results = [(number, *_post_one(text, number)) for number in recipients()]
+    failed = [f"…{number[-4:]}: {error}" for number, ok, error in results if not ok]
+    return any(ok for _number, ok, _error in results), "; ".join(failed)[:200]
+
+
+def _post_one(text, to):
     """(ok, erro). O erro nunca contém o token."""
-    body = {"messaging_product": "whatsapp", "to": _env("WHATSAPP_TO")}
+    body = {"messaging_product": "whatsapp", "to": to}
     template = _env("WHATSAPP_TEMPLATE")
     if template:
         body.update(type="template", template={"name": template, "language": {"code": _env("WHATSAPP_LANG") or "pt_BR"},

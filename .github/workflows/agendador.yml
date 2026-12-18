@@ -1,0 +1,50 @@
+# Agendador do site: chama /loja/tarefas de hora em hora (e-mails pendentes, carrinhos esquecidos, avisos da
+# comunidade, lembretes de eventos e de oração, fila do WhatsApp) e, uma vez por dia, pede o relatório.
+#
+# Para ligar:
+#   1. Na Render (serviço bibliadebolso), crie a variável CRON_TOKEN com um valor longo e aleatório.
+#   2. No GitHub, em Settings > Secrets and variables > Actions, crie o segredo CRON_TOKEN com o mesmo valor.
+#   3. (Opcional) Crie a variável SITE_URL se o endereço não for https://bibliadebolso.com.
+# Sem o segredo, a rotina termina sem chamar nada. O GitHub só agenda o que está na branch principal.
+name: Agendador
+
+on:
+  schedule:
+    - cron: "7 * * * *"        # toda hora, no minuto 7 (o GitHub pode atrasar alguns minutos)
+  workflow_dispatch:
+    inputs:
+      relatorio:
+        description: "Enviar também o relatório diário"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: agendador
+  cancel-in-progress: false
+
+jobs:
+  tarefas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar as tarefas do site
+        env:
+          CRON_TOKEN: ${{ secrets.CRON_TOKEN }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://bibliadebolso.com' }}
+          PEDIU_RELATORIO: ${{ inputs.relatorio }}
+        run: |
+          if [ -z "$CRON_TOKEN" ]; then
+            echo "Segredo CRON_TOKEN não definido: nada foi chamado."
+            exit 0
+          fi
+          caminho="/loja/tarefas"
+          # 11h UTC = 8h em Brasília: a chamada dessa hora leva o relatório do dia.
+          if [ "$PEDIU_RELATORIO" = "true" ] || [ "$(date -u +%H)" = "11" ]; then
+            caminho="/loja/tarefas?relatorio=1"
+          fi
+          # A hospedagem gratuita dorme: a primeira chamada pode demorar, por isso as tentativas.
+          curl --fail --silent --show-error --max-time 90 --retry 3 --retry-delay 20 --retry-all-errors \
+               -H "X-Cron-Token: $CRON_TOKEN" "${SITE_URL%/}$caminho"
+          echo

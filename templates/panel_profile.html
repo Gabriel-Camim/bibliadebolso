@@ -3,6 +3,12 @@
 {% block panel %}
 <header class="pn-head"><h1>Perfil</h1><p>É assim que você aparece para outras pessoas, quando escolher mostrar seu perfil.</p></header>
 
+<a class="pn-card pn-ach" href="{{ url_for('achievements.page') }}">
+  <span class="pn-ach-ic" aria-hidden="true">{{ icon('trophy', 26) }}</span>
+  <span><strong>Suas conquistas</strong><small>Medalhas, nível, título e mascote da sua jornada.</small></span>
+  <span class="pn-ach-go" aria-hidden="true">Ver</span>
+</a>
+
 <article class="pn-card">
   <h2>Foto</h2>
   <div class="pn-photo">
