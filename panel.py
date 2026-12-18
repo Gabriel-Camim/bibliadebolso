@@ -32,7 +32,7 @@ RESERVED = {"admin", "ademir", "conta", "entrar", "sair", "u", "perfil", "api", 
             "afiliados", "assinatura", "checkout", "webhooks", "privacidade", "termos", "ajuda", "bibliadebolso", "moderador", "oficial"}
 HANDLE_RE = re.compile(r"[a-z0-9_]{3,24}")
 CATEGORIES = (("conta", "Minha conta"), ("cobranca", "Cobrança e planos"), ("ia", "Guia de estudos (IA)"),
-              ("loja", "Loja e pedidos"), ("privacidade", "Privacidade e dados"), ("bug", "Algo não funciona"), ("outro", "Outro assunto"))
+              ("loja", "Loja e pedidos"), ("privacidade", "Privacidade e dados"), ("bug", "Algo não funciona"), ("conteudo", "Erro no conteúdo de estudo"), ("outro", "Outro assunto"))
 AVATAR_SIDE = 384
 AVATAR_MAX_UPLOAD = 4 * 1024 * 1024
 AVATAR_MAX_RAW = 200 * 1024            # sem Pillow não dá para reduzir, então o limite é menor

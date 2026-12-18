@@ -1,9 +1,15 @@
 {% extends "base.html" %}
 {% from 'icons.html' import icon %}
 {% from '_mascots.html' import mascot as draw_mascot %}
-{% block title %}{{ plan.title }} · Dia {{ day }} · bibliadebolso.com{% endblock %}
-{% block description %}{{ plan.description }}{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
+{% block title %}{{ reading.title }} ({{ reading.reference }}) · {{ plan.title }}, dia {{ day }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ ((reading.extra.abertura if reading.extra else reading.context) if request.view_args.get('day') else plan.description)|truncate(155, True, '…') }}{% endblock %}
+{% block og_description %}{{ ((reading.extra.abertura if reading.extra else reading.context) if request.view_args.get('day') else plan.description)|truncate(155, True, '…') }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "LearningResource", "name": reading.title ~ " (" ~ reading.reference ~ ")",
+  "description": (reading.extra.abertura if reading.extra else reading.context), "inLanguage": "pt-BR", "isAccessibleForFree": true,
+  "learningResourceType": "Estudo bíblico", "timeRequired": "PT" ~ plan.minutes ~ "M", "educationalLevel": plan.level,
+  "isPartOf": {"@type": "Course", "name": plan.title, "description": plan.description,
+               "provider": {"@type": "Organization", "name": "Bíblia de Bolso"}}}|tojson }}</script>{% endblock %}
 {% block content %}
 <div class="rp-detail" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}">
   <header class="rp-detail-heading">
@@ -43,19 +49,79 @@
       <div class="rp-running-head"><span>{{ icon(plan.icon, 17) }} {{ plan.collection }}</span><span>Dia {{ day }} de {{ plan.readings|length }}</span></div>
       <h2 id="rp-current-title">{{ reading.title }}</h2>
       <a class="rp-reference" href="{{ url_for('bible.chapter', book_code=reading.book, chapter=reading.chapter, versiculo=reading.first) }}">{{ icon('book', 17) }} {{ reading.reference }}</a>
+      {% set deep = reading.extra %}
+      {% if deep and day == 1 and plan.deep.introducao %}
+      <section class="rp-intro" aria-label="Sobre esta trilha">
+        <p>{{ plan.deep.introducao }}</p>
+        {% if plan.deep.levar %}<h3>O que você leva desta trilha</h3><ul>{% for item in plan.deep.levar %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
+      </section>
+      {% endif %}
+      {% if deep %}<p class="rp-opening">{{ deep.abertura }}</p>{% endif %}
       <div class="rp-context"><h3>Contexto</h3><p>{{ reading.context }}</p></div>
       <div class="rp-scripture" aria-label="Texto de {{ reading.reference }}">
         {% for verse in verses %}<p><sup>{{ verse.verse }}</sup> {{ verse.text }}</p>{% endfor %}
       </div>
+      {% if support %}<p class="rp-support">Leia também: {% for item in support %}<a href="{{ url_for('bible.chapter', book_code=item.book, chapter=item.chapter, versiculo=item.first) }}">{{ item.label }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+      {% if deep %}
+      <section class="rp-teaching" aria-labelledby="rp-teaching-title">
+        <h3 id="rp-teaching-title">{{ icon('book', 17) }} O que a passagem ensina</h3>
+        {% for paragraph in deep.ensinamento %}<p>{{ paragraph }}</p>{% endfor %}
+      </section>
+      {% if deep.palavra_chave %}
+      <aside class="rp-word" aria-label="Palavra-chave">
+        <span class="rp-word-term">{{ deep.palavra_chave.termo }}</span>
+        {% if deep.palavra_chave.original %}<span class="rp-word-orig">{{ deep.palavra_chave.original }}</span>{% endif %}
+        <p>{{ deep.palavra_chave.texto }}</p>
+      </aside>
+      {% endif %}
+      {% if links %}
+      <section class="rp-links" aria-labelledby="rp-links-title">
+        <h3 id="rp-links-title">{{ icon('link', 16) }} Conexões na Bíblia</h3>
+        {% for link in links %}
+        <details>
+          <summary><strong>{{ link.label }}</strong><span>{{ link.text }}</span></summary>
+          <blockquote>{% for verse in link.verses %}<sup>{{ verse.verse }}</sup> {{ verse.text }} {% endfor %}</blockquote>
+          <a href="{{ url_for('bible.chapter', book_code=link.book, chapter=link.chapter, versiculo=link.first) }}">Abrir na Bíblia</a>
+        </details>
+        {% endfor %}
+      </section>
+      {% endif %}
+      {% if deep.curiosidade %}
+      <aside class="rp-curious" aria-label="Curiosidade">
+        <h3>{{ icon('spark', 16) }} Curiosidade <span class="rp-tag rp-tag-{{ deep.curiosidade.tag }}">{{ tags[deep.curiosidade.tag] }}</span></h3>
+        <p>{{ deep.curiosidade.texto }}</p>
+      </aside>
+      {% endif %}
+      {% endif %}
       <section class="rp-reflection" aria-labelledby="rp-reflection-title">
         <h3 id="rp-reflection-title">{{ icon('feather', 18) }} Para refletir</h3>
         <p>{{ reading.question }}</p>
+        {% if deep and deep.pergunta_grupo %}<p class="rp-group"><strong>Para conversar em grupo:</strong> {{ deep.pergunta_grupo }}</p>{% endif %}
         {% if verses %}<a href="{{ url_for('study.start', verse_id=verses[0].id) }}">Estudar o primeiro versículo com IA {{ icon('spark', 15) }}</a>{% endif %}
+        {% if key_verse %}
+        <div class="rp-key">
+          <p><small>Versículo-chave</small>“{{ key_verse.text }}” <cite>{{ key_verse.reference }}</cite></p>
+          {% if g.user %}<form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ key_verse.id }}">
+            <input type="hidden" name="next" value="{{ url_for('reading_plans.detail', slug=plan.slug, day=day) }}">
+            <button class="button secondary small" type="submit">{{ icon('layers', 15) }} Guardar no baralho de memorização</button></form>{% endif %}
+        </div>
+        {% endif %}
       </section>
       <section class="rp-practice" aria-labelledby="rp-practice-title">
         <h3 id="rp-practice-title">{{ icon('target', 16) }} Prática de hoje</h3>
         <p>{{ reading.practice }}</p>
       </section>
+      {% if deep %}
+      {% if deep.oracao %}<section class="rp-prayer" aria-label="Oração"><h3>{{ icon('heart', 16) }} Oração</h3><p>{{ deep.oracao }}</p></section>{% endif %}
+      {% if deep.frase %}<p class="rp-takeaway">{{ deep.frase }}</p>{% endif %}
+      {% if day == plan.readings|length and plan.deep.encerramento %}<section class="rp-intro rp-closing" aria-label="Fechamento da trilha"><h3>Fechando a trilha</h3><p>{{ plan.deep.encerramento }}</p></section>{% endif %}
+      <details class="rp-honest">
+        <summary>Como este conteúdo foi feito</summary>
+        <p>Texto bíblico da Bíblia Portuguesa Mundial. Reflexões, conexões e curiosidades foram escritas com ajuda de IA e revisadas: toda referência é conferida automaticamente contra a Bíblia do site, e cada curiosidade diz se é consenso, tradição ou tema em debate. Não substitui o estudo com sua igreja.{% if plan.deep.revisao and plan.deep.revisao.data %} Última revisão em {{ plan.deep.revisao.data[8:10] }}/{{ plan.deep.revisao.data[5:7] }}/{{ plan.deep.revisao.data[:4] }}.{% endif %}</p>
+        <a href="{{ url_for('panel.support', categoria='conteudo', assunto='Trilha ' ~ plan.title ~ ', dia ' ~ day) }}">Avisar um erro nesta lição</a>
+      </details>
+      {% endif %}
       {% if g.user %}
       <section class="rp-notebook" id="caderno" aria-labelledby="rp-notebook-title">
         <h3 id="rp-notebook-title">{{ icon('feather', 16) }} Caderno da trilha</h3>

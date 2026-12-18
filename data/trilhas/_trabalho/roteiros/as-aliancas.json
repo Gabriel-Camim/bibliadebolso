@@ -1,0 +1,227 @@
+{
+ "slug": "as-aliancas",
+ "title": "As alianças",
+ "family": "temas",
+ "category": "rumo",
+ "icon": "emblem",
+ "colors": [
+  "#3a2f52",
+  "#574a78",
+  "#efe0b4"
+ ],
+ "cover": "encontro",
+ "minutes": 12,
+ "description": "De Noé à última ceia: as promessas com que Deus se amarra a pessoas, a um povo e a toda a criação, e o que muda quando a aliança passa a ser escrita no coração.",
+ "need": "Você quer entender o fio que costura a Bíblia, ou precisa saber se Deus cumpre o que promete.",
+ "introducao": "Aliança é uma palavra antiga para um vínculo que não depende só do humor do dia. Na Bíblia, quem toma a iniciativa é quase sempre Deus: ele se compromete com Noé e com todos os seres vivos, com Abraão sob as estrelas, com um povo recém-saído da escravidão, com a casa de Davi. Os profetas falam de uma aliança nova, gravada por dentro, e Jesus a liga ao pão e ao cálice. Esta trilha percorre essas alianças em ordem, com seus sinais (arco-íris, fogo, sangue, mesa) e com a pergunta que atravessa todas: o que significa pertencer a alguém que não desiste?",
+ "levar": [
+  "Reconhecer as grandes alianças da Bíblia e o sinal de cada uma.",
+  "Ver que, em quase todas, Deus se compromete antes de pedir qualquer coisa.",
+  "Entender a promessa de uma aliança escrita no coração e como o Novo Testamento a lê em Jesus."
+ ],
+ "encerramento": "Você passou do arco-íris ao cálice. Em cada aliança Deus se amarrou primeiro, mesmo sabendo que o povo falharia. Guarde um sinal dessas promessas por perto e lembre que você também pertence a essa história.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Um arco na nuvem",
+   "passagem": [
+    "GEN",
+    9,
+    8,
+    17
+   ],
+   "apoio": [
+    [
+     "GEN",
+     8,
+     21,
+     22
+    ],
+    [
+     "ISA",
+     54,
+     9,
+     10
+    ]
+   ],
+   "chave": [
+    "GEN",
+    9,
+    13
+   ],
+   "foco": "Depois do dilúvio, Deus faz aliança não só com Noé, mas com todo ser vivo, e quem se compromete a lembrar é o próprio Deus (v. 15-16). Antes, ele já tinha decidido que plantio e colheita, dia e noite não cessariam (Gn 8:22). Isaías 54 transforma essa promessa em consolo para um povo ferido. Pergunta de vida: o que muda saber que Deus se obriga a lembrar?"
+  },
+  {
+   "titulo": "Fogo entre os animais partidos",
+   "passagem": [
+    "GEN",
+    15,
+    7,
+    18
+   ],
+   "apoio": [
+    [
+     "GEN",
+     15,
+     5,
+     6
+    ],
+    [
+     "GAL",
+     3,
+     6,
+     9
+    ]
+   ],
+   "chave": [
+    "GEN",
+    15,
+    18
+   ],
+   "foco": "Abrão pergunta como saberá que a promessa vai se cumprir. Deus responde com um rito antigo de aliança: os animais partidos ao meio, e só uma tocha de fogo, sinal de Deus, passa entre as metades. Deus assume sozinho o risco do compromisso. Logo antes, Abrão creu ao contar as estrelas (v. 6), texto que Paulo retoma. Pergunta: o que significa confiar numa promessa que Deus garante sozinho?"
+  },
+  {
+   "titulo": "Sangue, livro e uma refeição no monte",
+   "passagem": [
+    "EXO",
+    24,
+    3,
+    11
+   ],
+   "apoio": [
+    [
+     "EXO",
+     19,
+     4,
+     6
+    ],
+    [
+     "HEB",
+     9,
+     18,
+     22
+    ]
+   ],
+   "chave": [
+    "EXO",
+    24,
+    8
+   ],
+   "foco": "No Sinai, a aliança começa pela lembrança do que Deus já fez (Êx 19:4-6) e é selada com leitura em voz alta, um sim do povo, sangue aspergido e, no fim, uma refeição diante de Deus (v. 11). Mostre a força da expressão 'sangue da aliança', que Jesus retomará na ceia. Pergunta: que lugar tem o compromisso dito em voz alta na sua fé?"
+  },
+  {
+   "titulo": "Escolham hoje a quem servir",
+   "passagem": [
+    "JOS",
+    24,
+    14,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "JOS",
+    24,
+    15
+   ],
+   "foco": "Já na terra prometida, Josué reúne o povo em Siquém e renova a aliança. Ele não facilita: lembra que Deus é santo e pede que joguem fora os outros deuses. O povo responde três vezes que vai servir ao Senhor, e a aliança é registrada. Pergunta: que 'outros deuses' disputam a sua lealdade e precisam ser deixados?"
+  },
+  {
+   "titulo": "Não quebrarei a minha aliança",
+   "passagem": [
+    "PSA",
+    89,
+    19,
+    37
+   ],
+   "apoio": [
+    [
+     "2SA",
+     7,
+     12,
+     16
+    ]
+   ],
+   "chave": [
+    "PSA",
+    89,
+    34
+   ],
+   "foco": "O salmo canta a promessa a Davi: descendência e trono para sempre. Se os filhos abandonarem a lei, haverá correção, mas não retirada do amor leal (v. 30-33). Deus jura não alterar o que disse. A promessa nasceu em 2 Samuel 7 e alimentou a esperança no Messias filho de Davi. Pergunta: como você lida com uma fidelidade que corrige, mas não abandona?"
+  },
+  {
+   "titulo": "Uma lei escrita por dentro",
+   "passagem": [
+    "JER",
+    31,
+    31,
+    37
+   ],
+   "apoio": [
+    [
+     "EZK",
+     36,
+     26,
+     27
+    ],
+    [
+     "HEB",
+     8,
+     8,
+     12
+    ]
+   ],
+   "chave": [
+    "JER",
+    31,
+    33
+   ],
+   "foco": "Em meio ao desastre do exílio, Jeremias anuncia uma aliança nova: a lei no coração, conhecimento de Deus para pequenos e grandes, e perdão que esquece o pecado. Mostre que a promessa continua dirigida a Israel e Judá (v. 36-37) e é ampliada no Novo Testamento. Pergunta: que diferença faz obedecer por dentro e não só por fora?"
+  },
+  {
+   "titulo": "O cálice da nova aliança",
+   "passagem": [
+    "LUK",
+    22,
+    14,
+    20
+   ],
+   "apoio": [
+    [
+     "1CO",
+     11,
+     23,
+     26
+    ]
+   ],
+   "chave": [
+    "LUK",
+    22,
+    20
+   ],
+   "foco": "Na Páscoa, Jesus liga o pão e o cálice à sua morte e chama o cálice de nova aliança no seu sangue, ecoando Êxodo 24 e Jeremias 31. As tradições cristãs entendem de modos diferentes a presença de Cristo na ceia (memorial, presença real, sacramento); a lição apresenta essas leituras sem tomar partido. Pergunta: o que significa fazer algo 'em memória' de alguém?"
+  },
+  {
+   "titulo": "Cartas escritas no coração",
+   "passagem": [
+    "2CO",
+    3,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "2CO",
+     3,
+     17,
+     18
+    ]
+   ],
+   "chave": [
+    "2CO",
+    3,
+    6
+   ],
+   "foco": "Paulo diz que a própria comunidade é a carta de recomendação, escrita não com tinta nem em tábuas de pedra, mas pelo Espírito em corações. Ligue com a promessa de Jeremias e Ezequiel. Pergunta de vida: que história sobre Deus a sua vida comum está contando a quem a lê?"
+  }
+ ]
+}

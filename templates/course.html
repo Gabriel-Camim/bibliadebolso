@@ -1,0 +1,34 @@
+{% extends "_community.html" %}
+{% block title %}{{ c.title }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp">
+  <div class="sp-col cr-page">
+    {% if c.cover_media %}<div class="gp-cover"><img src="{{ url_for('social.media', media_id=c.cover_media) }}" alt="" width="1200" height="450"></div>{% endif %}
+    <header class="cr-head">
+      <p class="cr-crumb"><a href="{{ url_for('social.group', slug=c.group_slug) }}">{{ c.group_name }}</a> · <a href="{{ url_for('social.courses', slug=c.group_slug) }}">Cursos</a></p>
+      <h1>{{ c.title }}</h1>
+      <p class="cr-facts">{{ levels[c.level] }} · {{ lessons|length }} aula{{ 's' if lessons|length != 1 }} · cerca de {{ minutes }} min{% if c.audience %} · {{ c.audience }}{% endif %}{% if students %} · {{ students }} inscrito{{ 's' if students != 1 }}{% endif %}</p>
+      {% if c.summary %}<p class="sp-bio">{{ c.summary }}</p>{% endif %}
+      {% if lessons %}
+      <p class="cr-progress"><span class="cr-bar" role="img" aria-label="{{ done|length }} de {{ lessons|length }} aulas concluídas"><i style="width: {{ (100 * (done|length) / lessons|length)|round|int }}%"></i></span><small>{{ done|length }} de {{ lessons|length }}</small></p>
+      <p class="cr-row">
+        {% if not g.user %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para fazer o curso</a>
+        {% elif finished %}<span class="cr-done">Você concluiu este curso.</span>
+        {% elif enrolled and upcoming %}<a class="button primary" href="{{ url_for('social.lesson', course_id=c.id, lesson_id=upcoming.id) }}">{{ 'Continuar' if done else 'Começar' }}: aula {{ lessons.index(upcoming) + 1 }}</a>
+        {% else %}<form method="post" action="{{ url_for('social.enroll', course_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary">Fazer o curso</button></form>{% endif %}
+        {% if c.staff %}<a class="button secondary" href="{{ url_for('social.edit_course', course_id=c.id) }}">Editar curso</a>{% endif %}
+      </p>{% endif %}
+    </header>
+    {% if finished and g.user %}
+    <form method="post" action="{{ url_for('social.share_course', course_id=c.id) }}" class="cr-share">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h2>Contar no feed?</h2>
+      <label class="visually-hidden" for="cr-share-body">Texto</label><textarea id="cr-share-body" name="body" rows="2" maxlength="600">Concluí o curso {{ c.title }}, de {{ c.group_name }}.</textarea>
+      <p class="cr-row"><select name="audience" aria-label="Quem vê"><option value="amigos">Amigos</option><option value="publico">Público</option><option value="fof">Amigos de amigos</option></select><button class="button primary">Publicar</button></p>
+    </form>{% endif %}
+    <ol class="cr-syllabus">
+      {% for x in lessons %}<li class="{{ 'is-done' if x.id in done }}"><a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=x.id) }}"><span class="cr-n" aria-hidden="true">{{ '✓' if x.id in done else loop.index }}</span><span><b>{{ x.title }}</b><small>{{ x.passage }}{{ ' · ' if x.passage }}{{ x.minutes }} min{{ ' · concluída' if x.id in done }}</small></span></a></li>
+      {% else %}<li class="sp-empty">Ainda sem aulas.</li>{% endfor %}
+    </ol>
+  </div></section>
+{% endblock %}

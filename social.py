@@ -19,13 +19,21 @@ from core import get_db
 import panel
 import friends
 import group_setup
+import social_mail
 
 bp = Blueprint("social", __name__)
 
 PAGE = 15
 MAX_PHOTOS = 6
-MAX_PHOTO_BYTES = 12 * 1024 * 1024
+MAX_PHOTO_BYTES = 15 * 1024 * 1024
+MAX_PIXELS = 50_000_000          # 50 megapixels: fotos de celular de 48 Mpx passam; decodificar mais que isso custa memória demais
+# Capa e ícone de comunidades e páginas (também mostrados no formulário)
+COVER_HINT = {"max_mb": 15, "rec": "1920 × 720", "min": "960 × 360", "ratio": "8:3"}
+ICON_HINT = {"max_mb": 15, "rec": "800 × 800", "min": "200 × 200", "ratio": "1:1"}
 UPLOAD_LIMIT = 48 * 1024 * 1024
+# Rotas que recebem fotos. Fora delas vale o teto de 1 MiB do site; sem esta lista o servidor recusava a capa
+# de uma comunidade com 1 MB e, atrás do proxy, o navegador ficava reenviando o formulário (o "loop" ao criar página).
+UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group"}
 POSTS_PER_DAY, COMMENTS_PER_DAY, GROUPS_PER_DAY = 30, 80, 3
 HANDLE_RE = re.compile(r"^[a-z0-9_]{3,24}$")
 PRIVACY = {"publica": "Pública: qualquer pessoa vê as publicações",
@@ -91,7 +99,33 @@ def init_social(db):
             created INTEGER NOT NULL, PRIMARY KEY(group_id, user_id)
         );
     """)
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS post_pins (
+            post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE, scope TEXT NOT NULL CHECK(scope IN ('grupo','perfil','feed')),
+            by_user INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL, PRIMARY KEY(post_id, scope)
+        );
+        CREATE TABLE IF NOT EXISTS post_saves (
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, post_id INTEGER NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
+            created INTEGER NOT NULL, PRIMARY KEY(user_id, post_id)
+        );
+    """)
     group_setup.init(db)
+    import courses
+    courses.init(db)
+
+
+MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
+PERIODS = {"tudo": ("Qualquer data", 0), "hoje": ("Hoje", 86400), "semana": ("Esta semana", 7 * 86400),
+           "mes": ("Este mês", 30 * 86400), "ano": ("Este ano", 365 * 86400)}
+ORDERS = {"recentes": "Mais recentes", "relevantes": "Mais relevantes"}
+
+
+def _listing():
+    """Ordem e período escolhidos na barra de filtros (?ordem=relevantes&periodo=semana). Relevantes usa página numerada."""
+    order = request.args.get("ordem") if request.args.get("ordem") in ORDERS else "recentes"
+    period = request.args.get("periodo") if request.args.get("periodo") in PERIODS else ("semana" if order == "relevantes" else "tudo")
+    page = max(1, min(request.args.get("pg", 1, type=int) or 1, 50))
+    return {"order": order, "period": period, "page": page, "orders": ORDERS, "periods": PERIODS}
 
 
 def _now():
@@ -139,12 +173,18 @@ def _throttle(table, user_id, column, limit, window=86400):
 
 
 # ───────── fotos
-def _process_image(raw):
-    """Valida, corrige a orientação, remove EXIF e devolve (grande, miniatura, largura, altura) em WebP; ou None."""
+def _process_image(raw, edge=1600):
+    """Valida, corrige a orientação, remove EXIF e devolve (grande, miniatura, largura, altura) em WebP; ou None.
+    Imagens acima de MAX_PIXELS levantam ValueError (lê só o cabeçalho antes de decodificar)."""
     from PIL import Image, ImageOps
+    Image.MAX_IMAGE_PIXELS = MAX_PIXELS * 2
     try:
         image = Image.open(io.BytesIO(raw))
+        if image.width * image.height > MAX_PIXELS:
+            raise ValueError(f"Essa imagem tem {image.width} × {image.height} pixels. O máximo é 50 megapixels.")
         image.load()
+    except ValueError:
+        raise
     except Exception:
         return None
     if image.format not in ("JPEG", "PNG", "WEBP", "GIF", "MPO"):
@@ -159,20 +199,20 @@ def _process_image(raw):
         out = io.BytesIO()
         copy.save(out, "WEBP", quality=quality, method=4)
         return out.getvalue(), copy.size
-    big, size = encode(image, 1600, 82)
+    big, size = encode(image, edge, 82)
     small, _ = encode(image, 480, 74)
     return big, small, size[0], size[1]
 
 
-def save_photos(db, user_id, files):
+def save_photos(db, user_id, files, edge=1600):
     ids = []
     for f in files[:MAX_PHOTOS]:
         raw = f.read(MAX_PHOTO_BYTES + 1)
         if not raw:
             continue
         if len(raw) > MAX_PHOTO_BYTES:
-            raise ValueError("Uma das fotos é grande demais (máximo 12 MB).")
-        done = _process_image(raw)
+            raise ValueError("Uma das fotos passa de 15 MB. Escolha uma menor.")
+        done = _process_image(raw, edge)
         if done is None:
             raise ValueError("Envie fotos em JPG, PNG, WebP ou GIF.")
         big, small, w, h = done
@@ -242,25 +282,80 @@ def video_embed(ref):
 
 
 # ───────── leitura de publicações
-def _posts(db, user, where="", params=(), before=None, limit=PAGE):
+def _posts(db, user, where="", params=(), before=None, limit=PAGE, listing=None, pinned_scope=None):
+    """Publicações visíveis para `user`. `listing` (de _listing) escolhe ordem e período: em 'recentes' a página seguinte
+    vem por ?antes=<id>; em 'relevantes' (curtidas/orações + 2× comentários, desempate pelo mais novo) por ?pg=N.
+    Devolve (posts, próxima) onde próxima é o id para ?antes= ou o número da próxima página."""
     sql = """SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS user_name, pr.handle AS handle, pr.avatar_version AS av, g.name AS group_name, g.slug AS group_slug, g.kind AS group_kind,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id) AS likes,
              (SELECT count(*) FROM post_comments c WHERE c.post_id=p.id AND c.hidden=0) AS comments,
-             (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id AND l.user_id=?) AS liked
+             (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id AND l.user_id=?) AS liked,
+             (SELECT count(*) FROM post_saves s WHERE s.post_id=p.id AND s.user_id=?) AS saved
              FROM posts p JOIN users u ON u.id=p.user_id LEFT JOIN user_profiles pr ON pr.user_id=p.user_id LEFT JOIN groups g ON g.id=p.group_id
              WHERE p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0) AND """ + friends.VISIBLE_SQL
-    args = [user["id"] if user else 0, *friends.visible_args(user)]
+    viewer = user["id"] if user else 0
+    args = [viewer, viewer, *friends.visible_args(user)]
     if where:
         sql += " AND (" + where + ")"
         args += list(params)
-    if before:
+    listing = listing or {"order": "recentes", "period": "tudo", "page": 1}
+    window = PERIODS.get(listing["period"], PERIODS["tudo"])[1]
+    if window:
+        sql += " AND p.created>?"
+        args.append(_now() - window)
+    if pinned_scope:
+        sql += " AND p.id IN (SELECT post_id FROM post_pins WHERE scope=?)"
+        args.append(pinned_scope)
+    top = listing["order"] == "relevantes"
+    if before and not top:
         sql += " AND p.id<?"
         args.append(before)
-    sql += " ORDER BY p.id DESC LIMIT ?"
-    args.append(limit + 1)
+    if top:
+        sql += " ORDER BY (likes + 2 * comments) DESC, p.id DESC LIMIT ? OFFSET ?"
+        args += [limit + 1, (listing["page"] - 1) * limit]
+    else:
+        sql += " ORDER BY p.id DESC LIMIT ?"
+        args.append(limit + 1)
     rows = [dict(r) for r in db.execute(sql, args).fetchall()]
     more = len(rows) > limit
-    return _decorate(db, rows[:limit]), (rows[limit - 1]["id"] if more else None)
+    shown = _mark_pins(db, user, _decorate(db, rows[:limit]))
+    if not more:
+        return shown, None
+    return shown, (listing["page"] + 1 if top else rows[limit - 1]["id"])
+
+
+def _mark_pins(db, user, rows):
+    """pins: lugares onde o post está fixado; pin_here: onde quem vê pode fixar (para o menu ⋯)."""
+    if not rows:
+        return rows
+    ids = [r["id"] for r in rows]
+    pins = {}
+    for r in db.execute(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids):
+        pins.setdefault(r["post_id"], set()).add(r["scope"])
+    staff_of = set()
+    if user:
+        staff_of = {r["group_id"] for r in db.execute("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],))}
+    owner = bool(user and _is_owner(user))
+    for r in rows:
+        r["pins"] = pins.get(r["id"], set())
+        here = None
+        if user:
+            if r["group_id"]:
+                here = "grupo" if r["group_id"] in staff_of else None
+            elif r["user_id"] == user["id"] and not r["as_page"]:
+                here = "perfil"
+        r["pin_here"] = here
+        r["pin_feed"] = owner and not r["group_id"] or (owner and r.get("group_kind") == "pagina")
+    return rows
+
+
+def _pinned(db, user, scope, where, params):
+    """Fixados de um lugar (grupo, perfil ou feed geral), do mais recente fixado para o mais antigo."""
+    rows, _ = _posts(db, user, where + " AND p.id IN (SELECT post_id FROM post_pins WHERE scope=?)", (*params, scope), limit=MAX_PINS)
+    order = {r["post_id"]: r["created"] for r in db.execute("SELECT post_id, created FROM post_pins WHERE scope=?", (scope,))}
+    for r in rows:
+        r["pinned"] = True
+    return sorted(rows, key=lambda r: -order.get(r["id"], 0))
 
 
 def _decorate(db, rows):
@@ -292,6 +387,7 @@ def _decorate(db, rows):
         r["embed"] = video_embed(r["video"]) if r["video"] else None
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
+        r["course"] = courses.course_card(db, r["course_id"]) if r.get("course_id") else None
     import achievements
     achievements.decorate_posts(db, rows)
     return rows
@@ -314,7 +410,7 @@ def _can_post(group, member, mode="todos"):
 
 
 def _member(db, group_id, user):
-    return db.execute("SELECT role FROM group_members WHERE group_id=? AND user_id=?", (group_id, user["id"])).fetchone() if user else None
+    return db.execute("SELECT role, created FROM group_members WHERE group_id=? AND user_id=?", (group_id, user["id"])).fetchone() if user else None
 
 
 def _is_moderator(db, post, user):
@@ -337,20 +433,29 @@ def feed():
     gate()
     db = get_db()
     user = current_user()
-    tab = "amigos" if request.args.get("aba") in ("amigos", "seguindo") and user else "todos"
+    asked = request.args.get("aba")
+    tab = ("amigos" if asked in ("amigos", "seguindo") else "salvos" if asked == "salvos" else "todos") if user else "todos"
     before = request.args.get("antes", type=int)
+    listing = _listing()
     where, params = "", ()
     if tab == "amigos":
         where = """p.user_id=? OR p.user_id IN (SELECT f FROM friend_edges WHERE u=?) OR p.user_id IN (SELECT target_id FROM follows WHERE follower_id=?)
                    OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id=?)"""
         params = (user["id"],) * 4
-    posts, more = _posts(db, user, where, params, before)
+    elif tab == "salvos":
+        where, params = "p.id IN (SELECT post_id FROM post_saves WHERE user_id=?)", (user["id"],)
+    pinned = []
+    if tab == "todos" and not before and listing["order"] == "recentes" and listing["period"] == "tudo" and listing["page"] == 1:
+        pinned = _pinned(db, user, "feed", "1=1", ())
+    if pinned:
+        where, params = "p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='feed')", ()
+    posts, more = _posts(db, user, where, params, before, listing=listing)
     verse = None
     if request.args.get("versiculo", type=int):
         verse = corpus.verse_by_id(request.args.get("versiculo", type=int))
     ctx = _compose_context(db, user) if user else {"groups": []}
     people = friends.suggestions(db, user["id"], limit=3) if user else []
-    return render_template("social_feed.html", posts=posts, more=more, tab=tab, verse=verse, reasons=REPORT_REASONS, section="feed",
+    return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, reasons=REPORT_REASONS, section="feed",
                            video_embed=video_embed, people=people, **ctx)
 
 
@@ -374,7 +479,7 @@ def publish():
         flash(message)
         return redirect(back, code=303)
     body = _text(request.form.get("body"), 2000)
-    kind = "oracao" if request.form.get("kind") == "oracao" else "post"
+    kind = request.form.get("kind") if request.form.get("kind") in ("oracao", "testemunho") else "post"
     audience = request.form.get("audience") if request.form.get("audience") in friends.AUDIENCES else friends.DEFAULT_AUDIENCE
     verse_id = request.form.get("verse", type=int)
     verse_id = verse_id if verse_id and corpus.verse_by_id(verse_id) else None
@@ -433,7 +538,7 @@ def post_page(post_id):
 
 def _visible_post(db, post_id, user):
     """A publicação, se existir e se esta pessoa puder vê-la (público, bloqueio); senão 404."""
-    row = db.execute("SELECT p.id, p.user_id, p.kind FROM posts p LEFT JOIN groups g ON g.id=p.group_id WHERE p.id=? AND p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0) AND "
+    row = db.execute("SELECT p.id, p.user_id, p.kind, p.group_id, p.as_page FROM posts p LEFT JOIN groups g ON g.id=p.group_id WHERE p.id=? AND p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0) AND "
                      + friends.VISIBLE_SQL, (post_id, *friends.visible_args(user))).fetchone()
     if row is None:
         abort(404)
@@ -472,6 +577,75 @@ def like(post_id):
         achievements.after_social()
     n = db.execute("SELECT count(*) AS n FROM post_likes WHERE post_id=?", (post_id,)).fetchone()["n"]
     return _json_or_back({"liked": not have, "count": n}, request.form.get("voltar") or url_for("social.post_page", post_id=post_id))
+
+
+def _local_back(fallback):
+    """'voltar' do formulário, só se for um caminho deste site."""
+    back = request.form.get("voltar") or ""
+    return back if back.startswith("/") and not back.startswith(("//", "/\\")) else fallback
+
+
+@bp.post("/comunidade/p/<int:post_id>/salvar")
+@login_required
+def save_post(post_id):
+    """Guardar para ler depois: só quem salvou vê, na aba Salvos."""
+    gate()
+    db = get_db()
+    user = current_user()
+    _visible_post(db, post_id, user)
+    have = db.execute("SELECT 1 FROM post_saves WHERE user_id=? AND post_id=?", (user["id"], post_id)).fetchone()
+    with db:
+        if have:
+            db.execute("DELETE FROM post_saves WHERE user_id=? AND post_id=?", (user["id"], post_id))
+        else:
+            db.execute("INSERT OR IGNORE INTO post_saves(user_id,post_id,created) VALUES(?,?,?)", (user["id"], post_id, _now()))
+    return _json_or_back({"saved": not have}, _local_back(url_for("social.post_page", post_id=post_id)))
+
+
+def pin_scope(db, post, user):
+    """Onde esta pessoa pode fixar a publicação: no grupo (equipe), no próprio perfil (autor, fora de grupos)
+    ou no feed geral (dono do site, com ?onde=feed). None se não pode."""
+    if not user:
+        return None
+    if request.form.get("onde") == "feed" and _is_owner(user):
+        return "feed"
+    if post["group_id"]:
+        member = _member(db, post["group_id"], user)
+        return "grupo" if _staff(member) else None
+    return "perfil" if post["user_id"] == user["id"] and not post["as_page"] else None
+
+
+@bp.post("/comunidade/p/<int:post_id>/fixar")
+@login_required
+def pin_post(post_id):
+    gate()
+    db = get_db()
+    user = current_user()
+    post = _visible_post(db, post_id, user)
+    scope = pin_scope(db, post, user)
+    if scope is None:
+        abort(403)
+    back = _local_back(url_for("social.post_page", post_id=post_id))
+    have = db.execute("SELECT 1 FROM post_pins WHERE post_id=? AND scope=?", (post_id, scope)).fetchone()
+    if have:
+        with db:
+            db.execute("DELETE FROM post_pins WHERE post_id=? AND scope=?", (post_id, scope))
+        flash("Publicação desafixada.")
+        return redirect(back, code=303)
+    # limite por lugar: o grupo do post, o perfil do autor ou o feed geral
+    if scope == "grupo":
+        count = db.execute("SELECT count(*) FROM post_pins pp JOIN posts p ON p.id=pp.post_id WHERE pp.scope='grupo' AND p.group_id=?", (post["group_id"],)).fetchone()[0]
+    elif scope == "perfil":
+        count = db.execute("SELECT count(*) FROM post_pins pp JOIN posts p ON p.id=pp.post_id WHERE pp.scope='perfil' AND p.user_id=?", (post["user_id"],)).fetchone()[0]
+    else:
+        count = db.execute("SELECT count(*) FROM post_pins WHERE scope='feed'").fetchone()[0]
+    if count >= MAX_PINS:
+        flash(f"Já há {MAX_PINS} publicações fixadas aqui. Desafixe uma antes.")
+        return redirect(back, code=303)
+    with db:
+        db.execute("INSERT INTO post_pins(post_id,scope,by_user,created) VALUES(?,?,?,?)", (post_id, scope, user["id"], _now()))
+    flash({"grupo": "Fixada no topo do grupo.", "perfil": "Fixada no topo do seu perfil.", "feed": "Fixada no topo do feed para todos."}[scope])
+    return redirect(back, code=303)
 
 
 @bp.post("/comunidade/p/<int:post_id>/comentar")
@@ -587,16 +761,20 @@ def profile(handle):
         b = rules["birthdate"]
         birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
     since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
-    posts, more, people, photos = [], None, [], []
+    posts, more, people, photos, pinned = [], None, [], [], []
     if tab == "publicacoes":
-        posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0", (person["user_id"],), request.args.get("antes", type=int))
+        before = request.args.get("antes", type=int)
+        if not before:
+            pinned = _pinned(db, user, "perfil", "p.user_id=? AND p.group_id IS NULL", (person["user_id"],))
+        extra = " AND p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='perfil')" if pinned else ""
+        posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0" + extra, (person["user_id"],), before)
     elif tab == "amigos" and social["list_ok"]:
         mine = {r["f"] for r in db.execute("SELECT f FROM friend_edges WHERE u=?", (user["id"],))} if user else set()
         people = [dict(r, reason="Amigo em comum" if r["id"] in mine else "") for r in friends.friends_of(db, person["user_id"])]
     elif tab == "fotos":
         shown, _ = _posts(db, user, "p.user_id=? AND p.as_page=0 AND EXISTS (SELECT 1 FROM post_media pm WHERE pm.post_id=p.id)", (person["user_id"],), limit=60)
         photos = [dict(f, post_id=p["id"]) for p in shown for f in p["photos"]]
-    return render_template("social_profile.html", person=person, posts=posts, more=more, counts=counts, following=following, groups=groups,
+    return render_template("social_profile.html", person=person, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
                            social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
                            open_profile=open_profile, journey=journey_box)
@@ -642,6 +820,8 @@ def edit_profile():
                            (handle, name, _text(request.form.get("bio"), 280), _text(request.form.get("city"), 60),
                             _text(request.form.get("church"), 80), _now(), user["id"]))
             friends.save_prefs(db, user["id"], request.form)
+            if request.form.get("email_mode"):
+                social_mail.save_prefs(db, user["id"], request.form)
             if request.form.get("birthday_visibility") in friends.BIRTHDAY_VISIBILITY:
                 friends.set_pref(db, user["id"], "birthday_visibility", request.form["birthday_visibility"])
             try:
@@ -660,7 +840,8 @@ def edit_profile():
             flash("Perfil salvo.")
             return redirect(url_for("social.profile", handle=handle), code=303)
     return render_template("social_profile_edit.html", me=mine, section="perfil", prefs=friends.prefs(db, user["id"]),
-                           who_options=friends.WHO_CAN_REQUEST, list_options=friends.LIST_VISIBILITY)
+                           who_options=friends.WHO_CAN_REQUEST, list_options=friends.LIST_VISIBILITY,
+                           mail=social_mail.prefs(db, user["id"]), mail_modes=social_mail.MODES, mail_topics=social_mail.TOPICS)
 
 
 # ───────── comunidades e páginas
@@ -693,22 +874,24 @@ def _group_form_values(kind, base=None, details=None):
 
 
 def _save_group_media(db, user_id, details):
-    """Capa e ícone opcionais; 'sem_capa' e 'sem_icone' apagam."""
-    for field, column in (("capa", "cover_media"), ("icone", "icon_media")):
+    """Capa e ícone opcionais; 'sem_capa' e 'sem_icone' apagam. A capa guarda até 2400 px de largura para telas grandes."""
+    for field, column, edge in (("capa", "cover_media", 2400), ("icone", "icon_media", 1024)):
         upload = request.files.get(field)
         if upload and upload.filename:
-            ids = save_photos(db, user_id, [upload])
+            ids = save_photos(db, user_id, [upload], edge)
             if ids:
                 details[column] = ids[0]
         elif request.form.get("sem_" + field):
             details[column] = None
 
 
-def _render_group_form(v, d, editing=None):
+def _render_group_form(v, d, editing=None, error_field="", **extra):
     return render_template("social_group_form.html", v=v, d=d, editing=editing, section="grupos", privacy_options=PRIVACY,
-                           templates=group_setup.TEMPLATES, rules=group_setup.RULES, categories=group_setup.PAGE_CATEGORIES,
-                           actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES, weekdays=group_setup.WEEKDAYS,
-                           max_questions=group_setup.MAX_QUESTIONS)
+                           templates=group_setup.TEMPLATES, rules=group_setup.RULES, rule_groups=group_setup.RULE_GROUPS,
+                           categories=group_setup.PAGE_CATEGORIES, actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES,
+                           weekdays=group_setup.WEEKDAYS, max_questions=group_setup.MAX_QUESTIONS, max_custom=group_setup.MAX_CUSTOM_RULES,
+                           audiences=group_setup.AUDIENCES, meet_modes=group_setup.MEET_MODES, cover_hint=COVER_HINT, icon_hint=ICON_HINT,
+                           max_photo_bytes=MAX_PHOTO_BYTES, error_field=error_field, **extra)
 
 
 @bp.route("/comunidade/grupos/novo", methods=["GET", "POST"])
@@ -727,7 +910,7 @@ def new_group():
         try:
             d = group_setup.from_form(request.form, kind, d)
             if len(v["name"]) < 3 or len(slug) < 3:
-                raise ValueError("Dê um nome com pelo menos 3 letras.")
+                raise group_setup.FormError("Dê um nome com pelo menos 3 letras.", "name")
             if _throttle("groups", user["id"], "owner_id", GROUPS_PER_DAY):
                 raise ValueError("Você já criou grupos demais hoje. Tente amanhã.")
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
@@ -740,7 +923,7 @@ def new_group():
                 group_setup.save(db, cursor.lastrowid, d)
         except ValueError as problem:
             flash(str(problem))
-            return _render_group_form(v, d)
+            return _render_group_form(v, d, error_field=getattr(problem, "field", "") or "capa"), 400
         profile_for(db, user)
         flash("Pronto! Agora convide pessoas pelo link de convite." if kind == "comunidade" else "Página criada. Publique a primeira novidade.")
         return redirect(url_for("social.group", slug=slug), code=303)
@@ -761,6 +944,10 @@ def edit_group(slug):
     owner = g["owner_id"] == user["id"]
     v = {"kind": g["kind"], "name": g["name"], "about": g["about"], "privacy": g["privacy"]}
     d = group_setup.load(db, g["id"])
+    members = []
+    if owner:
+        members = [dict(r) for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_members WHERE group_id=? AND user_id!=?) LIMIT 200""",
+                                              (g["id"], user["id"]))]
     if request.method == "POST":
         v.update(name=_text(request.form.get("name"), 60) or g["name"], about=_text(request.form.get("about"), 1200))
         try:
@@ -771,17 +958,10 @@ def edit_group(slug):
                 group_setup.save(db, g["id"], d)
         except ValueError as problem:
             flash(str(problem))
-            return _render_group_form(v, d, editing=g)
+            return _render_group_form(v, d, editing=g, error_field=getattr(problem, "field", "") or "capa", owner=owner, members=members), 400
         flash("Alterações salvas.")
         return redirect(url_for("social.group", slug=slug), code=303)
-    members = []
-    if owner:
-        members = [dict(r) for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_members WHERE group_id=? AND user_id!=?) LIMIT 200""",
-                                              (g["id"], user["id"]))]
-    return render_template("social_group_form.html", v=v, d=d, editing=g, owner=owner, members=members, section="grupos", privacy_options=PRIVACY,
-                           templates=group_setup.TEMPLATES, rules=group_setup.RULES, categories=group_setup.PAGE_CATEGORIES,
-                           actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES, weekdays=group_setup.WEEKDAYS,
-                           max_questions=group_setup.MAX_QUESTIONS)
+    return _render_group_form(v, d, editing=g, owner=owner, members=members)
 
 
 @bp.post("/comunidade/g/<slug>/transferir")
@@ -864,7 +1044,19 @@ def group(slug):
     g = _group(db, slug, code)
     member = _member(db, g["id"], user)
     can_read = g["privacy"] == "publica" or member is not None or bool(user and _is_owner(user))
-    posts, more = _posts(db, user, "p.group_id=?", (g["id"],), request.args.get("antes", type=int)) if can_read else ([], None)
+    tab = "fixados" if request.args.get("aba") == "fixados" else "publicacoes"
+    listing = _listing()
+    before = request.args.get("antes", type=int)
+    posts, more, pinned = [], None, []
+    if can_read:
+        pinned = _pinned(db, user, "grupo", "p.group_id=?", (g["id"],))
+        if tab == "fixados":
+            posts = pinned
+        else:
+            first = not before and listing["order"] == "recentes" and listing["period"] == "tudo" and listing["page"] == 1
+            extra = " AND p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='grupo')" if first and pinned else ""
+            posts, more = _posts(db, user, "p.group_id=?" + extra, (g["id"],), before, listing=listing)
+            pinned = pinned if first else []
     members = db.execute("SELECT count(*) AS n FROM group_members WHERE group_id=?", (g["id"],)).fetchone()["n"]
     team = db.execute("""SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, m.role FROM group_members m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id
                          WHERE m.group_id=? AND m.role IN ('dono','mod') ORDER BY m.role DESC LIMIT 8""", (g["id"],)).fetchall()
@@ -885,9 +1077,12 @@ def group(slug):
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
     can_post = _can_post(g, member, details["post_mode"])
     return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
-                           cover=details["cover_media"], icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
+                           tab=tab, listing=listing, pinned=pinned,
+                           courses_on=g["kind"] == "pagina" and (_staff(member) or courses.has_courses(db, g["id"])),
+                           cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
-                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS)
+                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS,
+                           welcome_new=bool(member and member["created"] > _now() - 7 * 86400))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -1032,6 +1227,9 @@ def init_app(app):
     app.jinja_env.filters["ago"] = _ago
     app.jinja_env.globals["site_owner"] = lambda: _is_owner(current_user())
     def raise_limit():
-        if request.endpoint in ("social.publish", "social.edit_profile"):
+        if request.endpoint in UPLOAD_ENDPOINTS:
             request.max_content_length = UPLOAD_LIMIT
     app.before_request_funcs.setdefault(None, []).insert(0, raise_limit)
+
+
+import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)

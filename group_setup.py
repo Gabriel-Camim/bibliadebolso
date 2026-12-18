@@ -31,15 +31,42 @@ TEMPLATES = {
               "privacy": "publica", "rules": ["respeito"], "post_mode": "todos"},
 }
 
-RULES = {
-    "respeito": "Trate todos com respeito e amor, mesmo quando discordar.",
-    "oracao_fica": "Pedidos de oração ficam no grupo: não compartilhe fora sem permissão.",
-    "sem_propaganda": "Sem propaganda, vendas ou correntes.",
-    "no_tema": "Mantenha as conversas no tema do grupo.",
-    "linguagem": "Sem palavrões ou conteúdo impróprio.",
-    "sem_conselho": "Ore e acolha; evite dar diagnóstico ou conselho médico ou jurídico.",
-    "presenca": "Avise se não puder ir ao encontro.",
+# Regras prontas, em grupos para o formulário. A chave fica guardada; o texto pode ser melhorado depois sem migrar nada.
+RULE_GROUPS = {
+    "Convivência": {
+        "respeito": "Trate todos com respeito e amor, mesmo quando discordar.",
+        "linguagem": "Sem palavrões ou conteúdo impróprio.",
+        "sem_briga_doutrina": "Discordâncias de doutrina com mansidão; sem ataques a igrejas ou denominações.",
+        "sem_politica": "Sem campanha político-partidária.",
+        "acolher": "Receba bem quem chega: apresente-se e cumprimente os novos.",
+    },
+    "Oração e cuidado": {
+        "oracao_fica": "Pedidos de oração ficam no grupo: não compartilhe fora sem permissão.",
+        "sem_conselho": "Ore e acolha; evite dar diagnóstico ou conselho médico ou jurídico.",
+        "crise": "Se alguém estiver em risco, avise a equipe e indique ajuda profissional (CVV 188).",
+        "responder": "Quando um pedido for respondido, conte ao grupo.",
+    },
+    "Conteúdo": {
+        "no_tema": "Mantenha as conversas no tema do grupo.",
+        "sem_propaganda": "Sem propaganda, vendas ou correntes.",
+        "citar": "Ao citar a Bíblia, informe livro, capítulo e versículo.",
+        "verdade": "Confira antes de compartilhar: sem boatos ou notícias falsas.",
+        "autoria": "Dê crédito a autores, pregadores e músicos ao compartilhar conteúdo deles.",
+    },
+    "Privacidade e segurança": {
+        "fotos": "Não publique fotos de outras pessoas sem a permissão delas.",
+        "criancas": "Não exponha crianças: sem nome completo, escola ou rotina.",
+        "dados": "Não compartilhe telefone, endereço ou dados de outras pessoas.",
+        "mensagens": "Sem mensagens privadas insistentes ou investidas indesejadas.",
+        "denunciar": "Viu algo errado? Denuncie a publicação em vez de discutir.",
+    },
+    "Encontros": {
+        "presenca": "Avise se não puder ir ao encontro.",
+        "pontualidade": "Chegue no horário combinado.",
+        "endereco": "O endereço do encontro é só para membros; não repasse.",
+    },
 }
+RULES = {k: v for group in RULE_GROUPS.values() for k, v in group.items()}
 
 PAGE_CATEGORIES = {
     "ministerio": "Ministério", "obra_social": "Obra social ou ONG", "musica": "Banda ou artista",
@@ -50,11 +77,33 @@ PAGE_CATEGORIES = {
 ACTIONS = {"": "Nenhum", "contato": "Fale conosco", "eventos": "Ver eventos", "inscrever": "Inscreva-se", "ouvir": "Ouça agora", "site": "Visite o site"}
 POST_MODES = {"todos": "Todos os membros publicam", "aprovacao": "Membros publicam, a equipe aprova antes de aparecer", "equipe": "Só a equipe publica"}
 WEEKDAYS = ("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo")
-MAX_RULES, MAX_QUESTIONS = 8, 3
+MAX_RULES, MAX_CUSTOM_RULES, MAX_QUESTIONS, MAX_TAGS = 16, 5, 3, 5
+
+AUDIENCES = {"": "Todas as idades (16+)", "jovens": "Jovens", "adultos": "Adultos", "casais": "Casais", "mulheres": "Mulheres",
+             "homens": "Homens", "familias": "Famílias", "lideres": "Líderes e obreiros", "melhor_idade": "Melhor idade"}
+MEET_MODES = {"": "Presencial", "online": "On-line", "hibrido": "Presencial e on-line"}
+
+
+class FormError(ValueError):
+    """Erro de preenchimento ligado a um campo: o formulário em passos abre no passo do campo."""
+    def __init__(self, message, field=""):
+        super().__init__(message)
+        self.field = field
 
 DEFAULTS = {"template": "outro", "category": "", "rules": [], "custom_rules": [], "questions": [], "post_mode": "todos",
             "meet_day": None, "meet_time": "", "meet_place": "", "meet_private": 1, "cover_media": None, "icon_media": None,
-            "site": "", "instagram": "", "contact": "", "area": "", "action": "", "action_url": ""}
+            "site": "", "instagram": "", "contact": "", "area": "", "action": "", "action_url": "",
+            "audience": "", "city": "", "tags": [], "welcome": "", "study": "", "tradition": "", "meet_mode": "", "meet_link": "",
+            "tagline": "", "founded": None, "email": "", "whatsapp": "", "youtube": "", "spotify": "", "address": "", "hours": ""}
+
+# Colunas acrescentadas depois (versão 26 do banco): ALTER TABLE, porque group_details já existe no site.
+EXTRA_COLUMNS = {"audience": "TEXT NOT NULL DEFAULT ''", "city": "TEXT NOT NULL DEFAULT ''", "tags": "TEXT NOT NULL DEFAULT '[]'",
+                 "welcome": "TEXT NOT NULL DEFAULT ''", "study": "TEXT NOT NULL DEFAULT ''", "tradition": "TEXT NOT NULL DEFAULT ''",
+                 "meet_mode": "TEXT NOT NULL DEFAULT ''", "meet_link": "TEXT NOT NULL DEFAULT ''",
+                 "tagline": "TEXT NOT NULL DEFAULT ''", "founded": "INTEGER", "email": "TEXT NOT NULL DEFAULT ''",
+                 "whatsapp": "TEXT NOT NULL DEFAULT ''", "youtube": "TEXT NOT NULL DEFAULT ''", "spotify": "TEXT NOT NULL DEFAULT ''",
+                 "address": "TEXT NOT NULL DEFAULT ''", "hours": "TEXT NOT NULL DEFAULT ''"}
+LIST_COLUMNS = ("rules", "custom_rules", "questions", "tags")
 
 
 def init(db):
@@ -70,6 +119,10 @@ def init(db):
             action TEXT NOT NULL DEFAULT '', action_url TEXT NOT NULL DEFAULT ''
         );
     """)
+    cols = {r["name"] for r in db.execute("PRAGMA table_info(group_details)")}
+    for name, ddl in EXTRA_COLUMNS.items():
+        if name not in cols:
+            db.execute(f"ALTER TABLE group_details ADD COLUMN {name} {ddl}")
     have = {r["name"] for r in db.execute("PRAGMA table_info(group_requests)")}
     if have and "answers" not in have:
         db.execute("ALTER TABLE group_requests ADD COLUMN answers TEXT NOT NULL DEFAULT '[]'")
@@ -80,7 +133,7 @@ def load(db, group_id):
     data = dict(DEFAULTS)
     if row:
         data.update(dict(row))
-        for key in ("rules", "custom_rules", "questions"):
+        for key in LIST_COLUMNS:
             try:
                 data[key] = [x for x in json.loads(row[key] or "[]") if isinstance(x, str)]
             except ValueError:
@@ -88,6 +141,9 @@ def load(db, group_id):
     data["rule_texts"] = [RULES[k] for k in data["rules"] if k in RULES] + data["custom_rules"]
     data["meeting"] = (f"{WEEKDAYS[data['meet_day']]}{', ' + data['meet_time'] if data['meet_time'] else ''}"
                        if isinstance(data["meet_day"], int) and 0 <= data["meet_day"] < 7 else "")
+    if data["meeting"] and data.get("meet_mode"):
+        data["meeting"] += " · " + MEET_MODES[data["meet_mode"]].lower() if data["meet_mode"] in MEET_MODES else ""
+    data["audience_label"] = AUDIENCES.get(data.get("audience") or "", "") if data.get("audience") else ""
     return data
 
 
@@ -96,15 +152,20 @@ def _clean(value, limit):
     return re.sub(r"\s{2,}", " ", value)[:limit]
 
 
-def _url(value):
-    """Só links https (ou sem esquema, que viram https). Nada de javascript:, data: e afins."""
+def _url(value, field="", hosts=None):
+    """Só links https (ou sem esquema, que viram https). Nada de javascript:, data: e afins.
+    `hosts` restringe o domínio (por exemplo youtube.com para o canal)."""
     value = _clean(value, 200)
     if not value:
         return ""
     if not re.match(r"^https?://", value, re.I):
         value = "https://" + value.lstrip("/")
-    if not re.match(r"^https?://[a-z0-9.-]+\.[a-z]{2,}(/[^\s<>\"']*)?$", value, re.I):
-        raise ValueError("Confira o link: use um endereço como https://exemplo.com.br.")
+    match = re.match(r"^https?://([a-z0-9.-]+\.[a-z]{2,})(:\d+)?(/[^\s<>\"']*)?$", value, re.I)
+    if not match:
+        raise FormError("Confira o link: use um endereço como https://exemplo.com.br.", field)
+    host = match.group(1).lower()
+    if hosts and not any(host == h or host.endswith("." + h) for h in hosts):
+        raise FormError(f"Esse link precisa ser do {hosts[0]}.", field)
     return value
 
 
@@ -115,7 +176,7 @@ def from_form(form, kind, current=None):
     data["template"] = template if kind == "comunidade" else "outro"
     data["category"] = form.get("category") if kind == "pagina" and form.get("category") in PAGE_CATEGORIES else ("outra" if kind == "pagina" else "")
     data["rules"] = [k for k in form.getlist("rules") if k in RULES][:MAX_RULES]
-    data["custom_rules"] = [r for r in (_clean(x, 140) for x in form.getlist("custom_rule")) if r][:MAX_RULES - len(data["rules"])]
+    data["custom_rules"] = [r for r in (_clean(x, 140) for x in form.getlist("custom_rule")) if r][:MAX_CUSTOM_RULES]
     data["questions"] = [q for q in (_clean(x, 140) for x in form.getlist("question")) if q][:MAX_QUESTIONS]
     data["post_mode"] = form.get("post_mode") if form.get("post_mode") in POST_MODES else "todos"
     if kind == "pagina":
@@ -126,22 +187,52 @@ def from_form(form, kind, current=None):
     data["meet_time"] = time_ if re.match(r"^([01]\d|2[0-3]):[0-5]\d$", time_) else ""
     data["meet_place"] = _clean(form.get("meet_place"), 120)
     data["meet_private"] = 0 if form.get("meet_public") else 1
-    data["site"] = _url(form.get("site"))
+    data["meet_mode"] = form.get("meet_mode") if form.get("meet_mode") in MEET_MODES else ""
+    data["meet_link"] = _url(form.get("meet_link"), "meet_link") if data["meet_mode"] in ("online", "hibrido") else ""
+    data["audience"] = form.get("audience") if form.get("audience") in AUDIENCES else ""
+    data["city"] = _clean(form.get("city"), 60)
+    data["welcome"] = _clean(form.get("welcome"), 400)
+    data["study"] = _clean(form.get("study"), 80)
+    data["tradition"] = _clean(form.get("tradition"), 60)
+    tags = []
+    for raw in re.split(r"[,#]", form.get("tags") or ""):
+        tag = _clean(raw, 24).lower()
+        if tag and tag not in tags:
+            tags.append(tag)
+    data["tags"] = tags[:MAX_TAGS]
+    data["tagline"] = _clean(form.get("tagline"), 140)
+    year = (form.get("founded") or "").strip()
+    if year and not (year.isdigit() and 1500 <= int(year) <= 2100):
+        raise FormError("Informe o ano de fundação com 4 dígitos, por exemplo 1998.", "founded")
+    data["founded"] = int(year) if year else None
+    email = _clean(form.get("email"), 120)
+    if email and not re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", email, re.I):
+        raise FormError("Confira o e-mail de contato.", "email")
+    data["email"] = email
+    phone = re.sub(r"\D", "", form.get("whatsapp") or "")
+    if phone and not 10 <= len(phone) <= 13:
+        raise FormError("O WhatsApp precisa ter DDD e número, por exemplo (47) 99999-0000.", "whatsapp")
+    data["whatsapp"] = phone
+    data["youtube"] = _url(form.get("youtube"), "youtube", ("youtube.com", "youtu.be"))
+    data["spotify"] = _url(form.get("spotify"), "spotify", ("spotify.com",))
+    data["address"] = _clean(form.get("address"), 160)
+    data["hours"] = _clean(form.get("hours"), 120)
+    data["site"] = _url(form.get("site"), "site")
     insta = _clean(form.get("instagram"), 40).lstrip("@")
     if insta and not re.match(r"^[A-Za-z0-9._]{1,30}$", insta):
-        raise ValueError("O Instagram deve ser só o @, por exemplo igrejaesperanca.")
+        raise FormError("O Instagram deve ser só o @, por exemplo igrejaesperanca.", "instagram")
     data["instagram"] = insta
     data["contact"] = _clean(form.get("contact"), 120)
     data["area"] = _clean(form.get("area"), 120)
     data["action"] = form.get("action") if kind == "pagina" and form.get("action") in ACTIONS else ""
-    data["action_url"] = _url(form.get("action_url")) if data["action"] in ("inscrever", "ouvir", "site") else ""
+    data["action_url"] = _url(form.get("action_url"), "action_url") if data["action"] in ("inscrever", "ouvir", "site") else ""
     if data["action"] in ("inscrever", "ouvir") and not data["action_url"]:
-        raise ValueError("Informe o link do botão de ação.")
+        raise FormError("Informe o link do botão de ação.", "action_url")
     return data
 
 
 def save(db, group_id, data):
     cols = ("template", "category", "rules", "custom_rules", "questions", "post_mode", "meet_day", "meet_time", "meet_place",
-            "meet_private", "cover_media", "icon_media", "site", "instagram", "contact", "area", "action", "action_url")
-    values = [json.dumps(data[c], ensure_ascii=False) if c in ("rules", "custom_rules", "questions") else data.get(c) for c in cols]
+            "meet_private", "cover_media", "icon_media", "site", "instagram", "contact", "area", "action", "action_url", *EXTRA_COLUMNS)
+    values = [json.dumps(data.get(c) or [], ensure_ascii=False) if c in LIST_COLUMNS else data.get(c, DEFAULTS.get(c)) for c in cols]
     db.execute(f"INSERT OR REPLACE INTO group_details(group_id,{','.join(cols)}) VALUES(?,{','.join('?' * len(cols))})", (group_id, *values))

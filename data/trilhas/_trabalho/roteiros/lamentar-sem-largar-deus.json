@@ -1,0 +1,172 @@
+{
+ "slug": "lamentar-sem-largar-deus",
+ "title": "Lamentar sem largar Deus",
+ "family": "temas",
+ "category": "dor",
+ "icon": "book",
+ "colors": [
+  "#2f3340",
+  "#4a5063",
+  "#e8dcc0"
+ ],
+ "cover": "lira",
+ "minutes": 11,
+ "description": "Jó, os salmos mais sombrios, Jeremias e Lamentações: a Bíblia ensina a reclamar com Deus, e não longe dele, até Jesus orando angustiado no Getsêmani.",
+ "need": "Você está com raiva, tristeza ou perguntas sem resposta e não sabe se pode dizer isso a Deus.",
+ "introducao": "Muita gente aprendeu que a fé verdadeira não reclama. A Bíblia discorda. Muitos salmos são lamentos, há um livro inteiro chamado Lamentações, e homens como Jó e Jeremias amaldiçoam o dia em que nasceram sem deixar de falar com Deus. Esta trilha percorre essas orações cruas: Jó que amaldiçoa o dia em que nasceu, o Salmo 88, que termina nas trevas, o povo que grita para Deus acordar, o profeta que se sente enganado, a cidade que pede para voltar. Termina com Habacuque cantando no meio da escassez e com Jesus no Getsêmani, triste até a morte e ainda dizendo Pai. O lamento não é falta de fé: é fé que se recusa a soltar a mão de Deus.",
+ "levar": [
+  "Saber que reclamar com Deus é uma forma bíblica de oração.",
+  "Encontrar palavras para a dor nas orações de Jó, dos salmos e dos profetas.",
+  "Perceber que o lamento pode conviver com esperança, sem pressa de pular para o fim feliz."
+ ],
+ "encerramento": "Você orou com Jó, Jeremias, os salmistas, Habacuque e o próprio Jesus. Nenhum deles fingiu que estava tudo bem, e nenhum deles largou Deus. Se a dor ainda está aí, diga isso a ele hoje com as suas palavras. Ele aguenta a sua verdade.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Por que se dá luz ao que sofre?",
+   "passagem": [
+    "JOB",
+    3,
+    11,
+    26
+   ],
+   "apoio": [
+    [
+     "JOB",
+     1,
+     20,
+     22
+    ]
+   ],
+   "chave": [
+    "JOB",
+    3,
+    20
+   ],
+   "foco": "Depois de perder tudo, Jó passa sete dias em silêncio e então amaldiçoa o dia em que nasceu e pergunta por que se dá vida a quem está em amargura. O mesmo homem que disse 'o Senhor deu, o Senhor tomou' agora pergunta por quê, e a Bíblia guarda as duas falas. A lição não deve tratar a angústia como pecado. Pergunta: você se permite fazer perguntas a Deus?"
+  },
+  {
+   "titulo": "Uma oração que termina no escuro",
+   "passagem": [
+    "PSA",
+    88,
+    1,
+    18
+   ],
+   "apoio": [
+    [
+     "PSA",
+     22,
+     1,
+     2
+    ],
+    [
+     "MRK",
+     15,
+     34,
+     34
+    ]
+   ],
+   "chave": [
+    "PSA",
+    88,
+    13
+   ],
+   "foco": "É o salmo mais sombrio do saltério: não há virada nem final feliz, e a última palavra é trevas. Mesmo assim, ele é inteiro dirigido a Deus, de manhã e todos os dias (v. 13). O simples fato de estar na Bíblia diz que essa oração é aceita. Jesus, na cruz, ora o começo do Salmo 22, outro grito de abandono. Pergunta: você aceita orar mesmo quando não sente resposta?"
+  },
+  {
+   "titulo": "Desperta! Por que dormes, Senhor?",
+   "passagem": [
+    "PSA",
+    44,
+    17,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    44,
+    23
+   ],
+   "foco": "Um salmo comunitário: o povo diz que não esqueceu Deus nem quebrou a aliança, e mesmo assim foi esmagado. Então grita que Deus acorde. É uma oração ousada, que não tenta explicar o sofrimento como castigo. Paulo cita o v. 22 em Romanos 8. Pergunta: você aceita que a Bíblia ensine a gritar com Deus quando o sofrimento não faz sentido?"
+  },
+  {
+   "titulo": "Um fogo preso nos ossos",
+   "passagem": [
+    "JER",
+    20,
+    7,
+    18
+   ],
+   "apoio": [],
+   "chave": [
+    "JER",
+    20,
+    9
+   ],
+   "foco": "Jeremias acusa Deus de tê-lo seduzido, sofre zombaria e decide calar, mas a palavra arde como fogo nos ossos. Em poucos versos ele vai do louvor (v. 13) à maldição do dia do nascimento (v. 14). A lição deve mostrar que a fé real oscila. Pergunta: o que você faz quando o chamado de Deus dói?"
+  },
+  {
+   "titulo": "Faze-nos voltar",
+   "passagem": [
+    "LAM",
+    5,
+    1,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "LAM",
+    5,
+    21
+   ],
+   "foco": "Depois da destruição de Jerusalém, o povo lista as humilhações e termina com um pedido e uma dúvida: faze-nos voltar, a não ser que nos tenhas rejeitado. O livro acaba sem resolver. Explore como oração comunitária também pode ser lamento. Pergunta: que dores coletivas precisam ser lamentadas pela sua comunidade?"
+  },
+  {
+   "titulo": "Ainda que a figueira não floresça",
+   "passagem": [
+    "HAB",
+    3,
+    13,
+    19
+   ],
+   "apoio": [
+    [
+     "HAB",
+     1,
+     2,
+     4
+    ]
+   ],
+   "chave": [
+    "HAB",
+    3,
+    18
+   ],
+   "foco": "Habacuque começou perguntando 'até quando?' diante da violência. No fim, sem ver mudança nas figueiras, nas vinhas e nos currais, decide se alegrar em Deus, que lhe dá pés firmes nos lugares altos. Os versos de batalha usam imagens antigas do Deus guerreiro. Pergunta: em que você se apoia quando nada mudou ainda?"
+  },
+  {
+   "titulo": "A minha alma está triste até a morte",
+   "passagem": [
+    "MAT",
+    26,
+    36,
+    46
+   ],
+   "apoio": [
+    [
+     "HEB",
+     5,
+     7,
+     7
+    ]
+   ],
+   "chave": [
+    "MAT",
+    26,
+    38
+   ],
+   "foco": "No Getsêmani, Jesus se angustia, pede companhia aos amigos, cai com o rosto em terra e pede ao Pai que afaste o cálice, três vezes, sem deixar de dizer 'seja feita a tua vontade'. Os discípulos dormem. Hebreus lembra que ele orou com clamor e lágrimas. O próprio Jesus lamentou sem largar o Pai. Pergunta: quem você pode chamar para vigiar com você na sua noite?"
+  }
+ ]
+}

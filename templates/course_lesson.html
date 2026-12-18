@@ -1,0 +1,23 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from 'icons.html' import icon %}
+{% block title %}{{ item.title }} · {{ c.title }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<article class="cr-lesson">
+  <p class="cr-crumb"><a href="{{ url_for('social.course', course_id=c.id) }}">{{ c.title }}</a> · aula {{ at + 1 }} de {{ lessons|length }}</p>
+  <h1>{{ item.title }}</h1>
+  <p class="cr-facts">{{ item.minutes }} min{% if item.id in done %} · concluída{% endif %}</p>
+  {% if verses %}<blockquote class="cr-passage"><p>{% for v in verses %}<sup>{{ v.start_verse }}</sup>{{ v.text }} {% endfor %}</p><cite><a href="{{ passage_link }}">{{ item.passage }}</a></cite></blockquote>{% endif %}
+  {% if embed %}{% if embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ embed[1] }}"></video>
+  {% else %}<div class="sp-embed" data-embed="{{ embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}{% endif %}
+  {% if item.body %}<div class="cr-body">{% for para in item.body.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
+  {% if g.user %}
+  <form method="post" action="{{ url_for('social.finish_lesson', course_id=c.id, lesson_id=item.id) }}" class="cr-finish">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if item.question %}<label><span class="cr-q">{{ item.question }}</span><textarea name="nota" rows="3" maxlength="2000" placeholder="Escreva para você. Só você vê.">{{ note }}</textarea></label>{% endif %}
+    <p class="cr-row"><button class="button primary">{{ ('Salvar resposta' if item.question else 'Concluída') if item.id in done else ('Concluir e seguir' if next else 'Concluir o curso') }}</button></p>
+  </form>
+  {% else %}<p class="sp-cta"><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entre para marcar seu progresso</a></p>{% endif %}
+  <nav class="cr-nav" aria-label="Aulas">{% if prev %}<a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=prev.id) }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}{% if next %}<a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=next.id) }}">{{ next.title }} →</a>{% endif %}</nav>
+</article>
+{% endblock %}

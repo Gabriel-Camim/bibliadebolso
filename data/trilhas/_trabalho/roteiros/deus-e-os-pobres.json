@@ -1,0 +1,166 @@
+{
+ "slug": "deus-e-os-pobres",
+ "title": "Deus e os pobres",
+ "family": "temas",
+ "category": "relacoes",
+ "icon": "heart",
+ "colors": [
+  "#3d4a2a",
+  "#5a6b3f",
+  "#efe3bb"
+ ],
+ "cover": "casa",
+ "minutes": 12,
+ "description": "Da lei que deixava espigas no campo às duas moedas da viúva no templo: como a Bíblia liga a fé em Deus ao cuidado concreto com quem tem pouco.",
+ "need": "Você quer entender o que a fé tem a ver com dinheiro, justiça e com quem passa necessidade.",
+ "introducao": "Poucos temas aparecem tanto na Bíblia quanto o cuidado com os pobres, e poucos são lidos com tanta pressa. Esta trilha vai devagar. Começa com leis muito práticas, como deixar a beira do campo sem colher e perdoar dívidas a cada sete anos. Passa pelos profetas, que recusam culto bonito sem justiça, e chega a Jesus, que repara numa viúva pobre que ninguém via, e a Paulo, que lembra que Cristo se fez pobre por nós. O objetivo não é gerar culpa, e sim abrir os olhos: Deus se coloca do lado de quem tem pouco e chama o seu povo a fazer o mesmo.",
+ "levar": [
+  "Conhecer leis e profecias bíblicas que protegem os pobres de forma concreta.",
+  "Ver como Jesus coloca os pobres no centro do seu anúncio.",
+  "Encontrar gestos simples e possíveis de partilha e justiça no dia a dia."
+ ],
+ "encerramento": "Você atravessou campos, tribunais, palácios e o pátio do templo. Em todos eles Deus estava olhando para quem costuma ser esquecido. Escolha um gesto concreto e pequeno para esta semana e faça sem alarde.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Deixar a beira do campo",
+   "passagem": [
+    "LEV",
+    19,
+    9,
+    18
+   ],
+   "apoio": [
+    [
+     "RUT",
+     2,
+     2,
+     3
+    ]
+   ],
+   "chave": [
+    "LEV",
+    19,
+    10
+   ],
+   "foco": "A lei manda não colher até o último canto nem recolher as uvas caídas: o que sobra é do pobre e do estrangeiro. Logo depois vêm salário pago no dia, juízo imparcial e o mandamento de amar o próximo (v. 18). Rute vai justamente respigar num campo assim. Pergunta: que 'beira do campo' você pode deixar para outros?"
+  },
+  {
+   "titulo": "Abrir a mão para o irmão",
+   "passagem": [
+    "DEU",
+    15,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "DEU",
+    15,
+    11
+   ],
+   "foco": "A cada sete anos as dívidas eram perdoadas. O texto prevê até a tentação de negar empréstimo quando o ano do perdão está perto (v. 9) e pede generosidade sem coração triste. O ideal de 'não haver pobres' (v. 4) convive com o realismo do v. 11. Pergunta: onde a sua mão anda fechada?"
+  },
+  {
+   "titulo": "Ele dá pão aos famintos",
+   "passagem": [
+    "PSA",
+    146,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    146,
+    7
+   ],
+   "foco": "O salmo pede que não se ponha a confiança em príncipes e descreve como Deus age: faz justiça aos oprimidos, dá pão aos famintos, liberta presos, abre olhos de cegos, protege estrangeiros, órfãos e viúvas. A lista mostra de que lado Deus se coloca. Pergunta: em qual destes gestos de Deus você pode ser as mãos dele esta semana?"
+  },
+  {
+   "titulo": "Que a justiça corra como um rio",
+   "passagem": [
+    "AMO",
+    5,
+    11,
+    24
+   ],
+   "apoio": [],
+   "chave": [
+    "AMO",
+    5,
+    24
+   ],
+   "foco": "Amós denuncia quem cobra impostos de trigo do pobre, compra juízes e depois enche o templo de cânticos. Deus diz que não suporta festas sem justiça. A imagem final é de água que não para de correr. Pergunta: que distância existe entre o seu louvor e as suas decisões de cada dia?"
+  },
+  {
+   "titulo": "Isso é me conhecer",
+   "passagem": [
+    "JER",
+    22,
+    13,
+    17
+   ],
+   "apoio": [
+    [
+     "ISA",
+     58,
+     6,
+     7
+    ]
+   ],
+   "chave": [
+    "JER",
+    22,
+    16
+   ],
+   "foco": "Jeremias acusa um rei que constrói palácio com trabalho não pago e o compara ao pai, que defendeu a causa do pobre e do necessitado. Então Deus pergunta: não é isso que significa me conhecer? Conhecer a Deus inclui justiça concreta. Isaías 58 diz que o jejum que Deus quer é repartir o pão. Pergunta: há alguém trabalhando para você sem receber o que é justo?"
+  },
+  {
+   "titulo": "Duas pequenas moedas",
+   "passagem": [
+    "MRK",
+    12,
+    38,
+    44
+   ],
+   "apoio": [
+    [
+     "LUK",
+     4,
+     18,
+     19
+    ]
+   ],
+   "chave": [
+    "MRK",
+    12,
+    44
+   ],
+   "foco": "Jesus alerta contra escribas que gostam de honra e 'devoram as casas das viúvas', e logo depois observa uma viúva pobre que dá duas moedinhas, tudo o que tinha. Ele vê o que ninguém nota. A lição pode apresentar as duas leituras da cena: elogio à entrega dela e denúncia de um sistema que a deixa sem nada. Evite generalizar contra os escribas. Pergunta: quem Jesus veria hoje que ninguém vê?"
+  },
+  {
+   "titulo": "Ele se fez pobre",
+   "passagem": [
+    "2CO",
+    8,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     34,
+     40
+    ]
+   ],
+   "chave": [
+    "2CO",
+    8,
+    9
+   ],
+   "foco": "Paulo conta que as igrejas pobres da Macedônia pediram para participar da coleta para os necessitados de Jerusalém, dando além das próprias forças. O motivo final é Jesus, que sendo rico se fez pobre. Mateus 25 mostra Jesus identificado com quem tem fome e sede. A lição evita culpa: generosidade nasce da graça. Pergunta: que gesto de partilha nasce da graça que você recebeu?"
+  }
+ ]
+}

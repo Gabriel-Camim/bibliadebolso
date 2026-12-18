@@ -17,7 +17,7 @@
 .ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .ev-list li a { display: grid; gap: .2rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); text-decoration: none; color: inherit; }
 .ev-list li a:hover, .ev-list li a:focus-visible { border-color: var(--gold, #b58b3d); }
-.ev-when { font-size: .8rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; color: var(--gold-ink, #8a6a22); }
+.ev-when { font-size: .8rem; font-weight: 650; color: var(--gold-ink, #8a6a22); }
 .ev-meta { display: inline-flex; align-items: center; gap: .3rem; font-size: .88rem; color: var(--muted, #5d6455); flex-wrap: wrap; }
 .ev-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: 1rem; color: var(--muted, #5d6455); }
 .pin { width: 1.8rem; height: 1.8rem; padding: 0; border: 0; background: none; cursor: pointer; --pin: var(--forest, #28402f); }

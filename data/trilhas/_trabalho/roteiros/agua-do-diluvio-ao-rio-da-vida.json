@@ -1,0 +1,192 @@
+{
+ "slug": "agua-do-diluvio-ao-rio-da-vida",
+ "title": "Água, do dilúvio ao rio da vida",
+ "family": "imagens",
+ "category": "paz",
+ "icon": "route",
+ "colors": [
+  "#193b52",
+  "#2f5d7c",
+  "#efe4c4"
+ ],
+ "cover": "barco",
+ "minutes": 11,
+ "description": "Águas que destroem e águas que salvam: o dilúvio, a água amarga que vira doce, a rocha que jorra, o rio do templo, o poço da samaritana e os rios de água viva.",
+ "need": "Você está com sede, por dentro ou por fora, e quer ver como a Bíblia fala da água que dá vida.",
+ "introducao": "A água aparece em quase todas as páginas da Bíblia, e quase nunca é só cenário. Pode ser caos que ameaça, como no dilúvio, ou sinal de salvação, como no batismo. Pode ser amarga ou faltar, como no deserto, ou virar dom que jorra de uma rocha. Os profetas imaginam um rio saindo do templo e curando o mar morto, Jesus oferece água viva a uma mulher junto ao poço e grita numa festa que quem tem sede venha a ele. A Bíblia termina com um rio claro como cristal passando pela cidade de Deus. Esta trilha segue essa imagem do começo ao fim. A pergunta que atravessa as lições: de que água você tem sede, e onde a tem buscado?",
+ "levar": [
+  "Reconhecer a água como imagem bíblica de ameaça, travessia, dom e vida nova.",
+  "Ligar textos do Antigo e do Novo Testamento por meio dessa imagem.",
+  "Dar nome à própria sede e levá-la a Deus."
+ ],
+ "encerramento": "Você viajou da arca aos rios de água viva. As águas que assustavam no começo terminam como convite: quem tem sede, venha e beba. Hoje, ao beber um copo de água, agradeça e lembre quem promete matar a sua sede.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "A pomba e o ramo de oliveira",
+   "passagem": [
+    "GEN",
+    8,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    8,
+    1
+   ],
+   "foco": "O dilúvio começa a recuar quando 'Deus se lembrou de Noé' e de todos os animais. Noé espera, solta o corvo, depois a pomba, até ela voltar com uma folha de oliveira. A lição pode explorar a espera dentro da arca e o sinal pequeno de que a vida voltou. Pergunta: que sinal pequeno de esperança você tem recebido?"
+  },
+  {
+   "titulo": "Águas amargas em Mara",
+   "passagem": [
+    "EXO",
+    15,
+    22,
+    27
+   ],
+   "apoio": [
+    [
+     "EXO",
+     14,
+     21,
+     22
+    ],
+    [
+     "ISA",
+     43,
+     16,
+     19
+    ]
+   ],
+   "chave": [
+    "EXO",
+    15,
+    25
+   ],
+   "foco": "Três dias depois de atravessar o mar a pé enxuto, o povo encontra água amarga e murmura. Deus mostra a Moisés uma árvore que adoça a água, se apresenta como o Senhor que cura, e logo adiante há doze fontes em Elim. A mesma água que salvou no mar agora falta e amarga. Pergunta: o que fica amargo em você pouco depois de uma grande vitória?"
+  },
+  {
+   "titulo": "Água da rocha no deserto",
+   "passagem": [
+    "EXO",
+    17,
+    1,
+    7
+   ],
+   "apoio": [
+    [
+     "1CO",
+     10,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "EXO",
+    17,
+    6
+   ],
+   "foco": "Com sede, o povo briga com Moisés e pergunta se o Senhor está ou não no meio deles. Deus manda ferir a rocha, e dela sai água. O lugar recebe nomes de prova e contenda. Paulo vê em Cristo a rocha que acompanhava o povo. Pergunta: quando a sede aperta, o que você pergunta a respeito de Deus?"
+  },
+  {
+   "titulo": "Um rio que sai do templo",
+   "passagem": [
+    "EZK",
+    47,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PSA",
+     46,
+     4,
+     4
+    ]
+   ],
+   "chave": [
+    "EZK",
+    47,
+    9
+   ],
+   "foco": "Ezequiel vê um fio de água saindo do templo que vai crescendo até virar rio impossível de atravessar. Por onde passa, há vida: até o mar salgado fica cheio de peixes, e as árvores dão fruto todo mês. A imagem fala de vida que nasce da presença de Deus. Pergunta: até onde você deixou essa água chegar em você, aos tornozelos ou ao pescoço?"
+  },
+  {
+   "titulo": "Água viva junto ao poço",
+   "passagem": [
+    "JHN",
+    4,
+    7,
+    15
+   ],
+   "apoio": [
+    [
+     "ISA",
+     55,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "JHN",
+    4,
+    14
+   ],
+   "foco": "Ao meio-dia, Jesus pede água a uma mulher samaritana, cruzando barreiras de povo, religião e gênero. Ela fala do poço de Jacó; ele fala de uma água que vira fonte por dentro. Isaías já convidava todos os sedentos a vir às águas sem dinheiro. Pergunta: com o que você tenta matar uma sede que volta sempre?"
+  },
+  {
+   "titulo": "Salvos através da água",
+   "passagem": [
+    "1PE",
+    3,
+    18,
+    22
+   ],
+   "apoio": [
+    [
+     "ACT",
+     8,
+     36,
+     38
+    ],
+    [
+     "ROM",
+     6,
+     3,
+     4
+    ]
+   ],
+   "chave": [
+    "1PE",
+    3,
+    21
+   ],
+   "foco": "Pedro liga a arca de Noé ao batismo: poucas pessoas foram salvas através da água, e o batismo é descrito como o compromisso de uma boa consciência para com Deus, pela ressurreição de Jesus. O texto tem passagens difíceis (v. 19-20) que podem ser apresentadas com as leituras principais. As tradições cristãs entendem o batismo de modos diferentes (de crianças ou de adultos, imersão ou aspersão, sacramento ou ordenança); a lição apresenta essas leituras sem tomar partido."
+  },
+  {
+   "titulo": "Rios de água viva",
+   "passagem": [
+    "JHN",
+    7,
+    37,
+    44
+   ],
+   "apoio": [
+    [
+     "REV",
+     22,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "JHN",
+    7,
+    38
+   ],
+   "foco": "No último dia da Festa das Tendas, quando se celebrava a água, Jesus se levanta e grita: quem tem sede venha a mim e beba, e rios de água viva fluirão do seu interior. João explica que ele falava do Espírito. A multidão se divide. O Apocalipse termina com o rio da água da vida saindo do trono de Deus. Pergunta: que sede sua precisa ouvir esse convite hoje?"
+  }
+ ]
+}

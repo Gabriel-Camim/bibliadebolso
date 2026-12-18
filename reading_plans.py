@@ -12,7 +12,8 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 import corpus
 from accounts import login_required
 from core import get_db, write_one
-from trails_content import CATEGORIES, CLOSING, NEXT, TRAILS
+import trails_deep
+from trails_content import CATEGORIES, CLOSING, COVERS, FAMILIES, NEXT, TRAILS
 
 
 bp = Blueprint("reading_plans", __name__, url_prefix="/trilhas")
@@ -33,6 +34,7 @@ class Reading:
     context: str
     question: str
     practice: str
+    extra: dict = None      # lição profunda: abertura, ensinamento, conexões, curiosidade, oração… (trails_deep)
 
     @property
     def key(self):
@@ -57,16 +59,46 @@ class Plan:
     need: str
     description: str
     readings: tuple
+    family: str = "necessidades"
+    deep: dict = None       # dados da trilha profunda (introdução, o que levar, encerramento, revisão)
 
     @property
     def collection(self):
         return CATEGORY_NAMES[self.category]
 
+    @property
+    def cover(self):
+        return (self.deep or {}).get("cover") or COVERS.get(self.slug, "colinas")
 
+    @property
+    def family_name(self):
+        return FAMILY_NAMES.get(self.family, "")
+
+
+FAMILY_NAMES = {slug: name for slug, name, _ in FAMILIES}
 PLANS = {
     row[0]: Plan(*row[:9], tuple(Reading(*day) for day in row[9]))
     for row in TRAILS
 }
+
+
+def _deep_plan(data):
+    readings = []
+    for lesson in data["lessons"]:
+        book, chapter, first, last = lesson["passagem"]
+        readings.append(Reading(lesson["titulo"], book, chapter, first, last, lesson["contexto"], lesson["pergunta"],
+                                lesson["pratica"], lesson))
+    plan = Plan(data["slug"], data["title"], data["category"], data["icon"], tuple(data["colors"]), data["minutes"],
+                data["level"], data["need"], data["description"], tuple(readings), data["family"], data)
+    if data.get("next"):
+        NEXT.setdefault(data["slug"], data["next"])
+    if data.get("closing"):
+        CLOSING.setdefault(data["slug"], tuple(data["closing"]))
+    return plan
+
+
+for _data in trails_deep.load_all():
+    PLANS[_data["slug"]] = _deep_plan(_data)
 
 
 def init_reading_plans(db):
@@ -116,9 +148,11 @@ def index():
     if theme not in CATEGORY_NAMES:
         theme = None
     shelf = request.args.get("estante") if g.user and request.args.get("estante") in SHELVES else None
+    family = request.args.get("familia") if request.args.get("familia") in FAMILY_NAMES else None
     total_days = {plan.slug: len(plan.readings) for plan in PLANS.values()}
-    shown = [plan for plan in PLANS.values() if theme in (None, plan.category)
+    shown = [plan for plan in PLANS.values() if theme in (None, plan.category) and family in (None, plan.family)
              and _on_shelf(shelf, counts[plan.slug], total_days[plan.slug])]
+    shown.sort(key=lambda p: p.deep is None)        # as trilhas profundas primeiro
     shelf_counts = {key: sum(_on_shelf(key, counts[s], total_days[s]) for s in PLANS) for key in SHELVES}
     # Retomar: a trilha começada e não terminada com mais dias lidos.
     started = [plan for plan in PLANS.values() if 0 < counts[plan.slug] < len(plan.readings)]
@@ -127,7 +161,8 @@ def index():
     finished = sum(counts[plan.slug] == len(plan.readings) for plan in PLANS.values())
     return render_template("reading_plans.html", plans=shown, counts=counts, categories=CATEGORIES, theme=theme,
                            resume=resume, resume_day=resume_day, finished=finished, total=len(PLANS),
-                           shelf=shelf, shelves=SHELVES, shelf_counts=shelf_counts, completed=completed)
+                           shelf=shelf, shelves=SHELVES, shelf_counts=shelf_counts, completed=completed,
+                           family=family, families=[f for f in FAMILIES if any(p.family == f[0] for p in PLANS.values())])
 
 
 SHELVES = {"andamento": "Em andamento", "comecar": "Para começar", "concluidas": "Concluídas"}
@@ -156,6 +191,31 @@ def _notes(slug):
         "SELECT reading_key, body FROM trail_notes WHERE user_id=? AND plan_slug=? AND body<>''", (g.user["id"], slug))}
 
 
+def _by_book():
+    """Livro → lições (trilha, dia, leitura) cuja passagem principal está nele, na ordem da Bíblia."""
+    books = {}
+    for plan in PLANS.values():
+        for day, reading in enumerate(plan.readings, 1):
+            books.setdefault(reading.book, []).append((plan, day, reading))
+    for items in books.values():
+        items.sort(key=lambda x: (x[2].chapter, x[2].first))
+    return {code: books[code] for code in corpus.BOOKS if code in books}
+
+
+@bp.get("/livros")
+def books_index():
+    books = _by_book()
+    return render_template("reading_plans_books.html", books=books, book_names=corpus.BOOKS, book=None, items=None)
+
+
+@bp.get("/livro/<book>")
+def book_page(book):
+    books = _by_book()
+    if book not in books:
+        abort(404)
+    return render_template("reading_plans_books.html", books=books, book_names=corpus.BOOKS, book=book, items=books[book])
+
+
 @bp.get("/<slug>")
 @bp.get("/<slug>/dia/<int:day>")
 def detail(slug, day=None):
@@ -179,6 +239,15 @@ def detail(slug, day=None):
     count = sum(item.key in completed for item in plan.readings)
     related = [other for other in PLANS.values() if other.category == plan.category and other.slug != slug][:2]
     notes = _notes(slug)
+    support, links = [], []
+    if reading.extra:
+        for book, chapter, first, last in reading.extra.get("apoio", []):
+            support.append({"label": trails_deep.ref_label(book, chapter, first, last), "book": book, "chapter": chapter, "first": first})
+        for item in reading.extra.get("conexoes", []):
+            book, chapter, first, last = item["ref"]
+            rows = trails_deep.passage(book, chapter, first, last)
+            links.append({"label": trails_deep.ref_label(book, chapter, first, last), "text": item["texto"],
+                          "verses": rows, "book": book, "chapter": chapter, "first": first})
     finished = set()
     mascot = None
     if g.user:
@@ -188,9 +257,11 @@ def detail(slug, day=None):
         st = achievements.state()
         mascot = st["equipped"]["mascot"]
     following = plan.readings[day] if day < len(plan.readings) else None
-    return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
+    key_verse = _key_verse(reading)
+    return render_template("reading_plans_detail.html", key_verse=key_verse, plan=plan, day=day, reading=reading,
                            verses=verses, completed=completed, count=count, related=related, notes=notes,
                            note=notes.get(reading.key, ""), following=following, mascot=mascot,
+                           support=support, links=links, tags=trails_deep.TAGS,
                            just_marked=request.args.get("feito") == "1",
                            upcoming=next_trail(slug, finished) if count == len(plan.readings) else None)
 
@@ -292,3 +363,59 @@ def old_address(rest):
     """308 preserva o método, então um formulário antigo ainda chega ao destino."""
     target = "/trilhas" + (("/" + rest) if rest else "")
     return redirect(target, code=308)
+
+
+# ───────────────────── Ligações com o resto do site ─────────────────────
+
+def _key_verse(reading):
+    """Versículo-chave da lição (para o baralho de memorização): o marcado no conteúdo ou o primeiro da passagem."""
+    import journey
+    import verse_quality
+    if (reading.extra or {}).get("chave"):
+        return journey.verse_by_reference(*reading.extra["chave"])
+    # Sem marcação: o primeiro versículo da passagem que faz sentido sozinho (não "Ele lhes disse:").
+    for number in range(reading.first, reading.last + 1):
+        verse = journey.verse_by_reference(reading.book, reading.chapter, number)
+        if verse and verse_quality.presentable(verse["text"]):
+            return verse_quality.present(verse)
+    return None
+
+
+_VERSE_INDEX = {}
+
+
+def trail_for_verse(book, chapter, verse):
+    """(trilha, dia) em que um versículo é a leitura do dia. Trilhas profundas têm preferência."""
+    if not _VERSE_INDEX:
+        for plan in sorted(PLANS.values(), key=lambda p: p.deep is None, reverse=True):
+            for day, reading in enumerate(plan.readings, 1):
+                for v in range(reading.first, reading.last + 1):
+                    _VERSE_INDEX[(reading.book, reading.chapter, v)] = (plan, day)
+        # Depois, passagens de apoio e conexões das trilhas profundas (sem tomar o lugar de uma leitura principal).
+        for plan in PLANS.values():
+            for day, reading in enumerate(plan.readings, 1):
+                extra = reading.extra or {}
+                for b, c, first, last in [*extra.get("apoio", []), *[x["ref"] for x in extra.get("conexoes", [])]]:
+                    for v in range(first, last + 1):
+                        _VERSE_INDEX.setdefault((b, c, v), (plan, day))
+    return _VERSE_INDEX.get((book, chapter, verse))
+
+
+# Humor do dia → trilhas que conversam com ele (a primeira é a sugestão principal).
+MOOD_TRAILS = {
+    "ansioso": ("paz-para-a-mente", "aprender-a-orar"), "cansado": ("paz-para-a-mente", "quando-faltam-palavras"),
+    "com-medo": ("coragem-para-seguir", "paz-para-a-mente"), "sem-rumo": ("proposito-e-chamado", "sabedoria-no-cotidiano"),
+    "grato": ("quando-faltam-palavras", "a-mesa-com-jesus"), "alegre": ("amar-de-verdade", "jesus-em-marcos"),
+    "sozinho": ("perdidos-e-achados", "a-mesa-com-jesus"), "de-luto": ("quando-a-dor-chega", "quando-faltam-palavras"),
+    "com-raiva": ("aprender-a-perdoar", "amar-de-verdade"), "culpado": ("perdidos-e-achados", "aprender-a-perdoar"),
+    "sem-forcas": ("coragem-para-seguir", "quando-a-dor-chega"), "com-duvida": ("jesus-em-marcos", "sabedoria-no-cotidiano"),
+}
+
+
+def trails_for_mood(slug):
+    return [PLANS[s] for s in MOOD_TRAILS.get(slug, ()) if s in PLANS]
+
+
+@bp.record_once
+def _globals(state):
+    state.app.jinja_env.globals.update(trail_for_verse=trail_for_verse, trails_for_mood=trails_for_mood)

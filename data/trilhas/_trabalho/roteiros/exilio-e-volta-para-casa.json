@@ -1,0 +1,179 @@
+{
+ "slug": "exilio-e-volta-para-casa",
+ "title": "Exílio e volta para casa",
+ "family": "temas",
+ "category": "dor",
+ "icon": "route",
+ "colors": [
+  "#4a3a2c",
+  "#6b5641",
+  "#f0dcb8"
+ ],
+ "cover": "colinas",
+ "minutes": 12,
+ "description": "Do jardim perdido à Babilônia e de volta: como o povo de Deus atravessou o exílio, chorou, esperou e reconstruiu, e como os cristãos aprenderam a viver como estrangeiros.",
+ "need": "Você se sente longe de casa, por mudança, perda ou fé, e quer saber se Deus está nesse lugar.",
+ "introducao": "Boa parte da Bíblia foi escrita ou reunida por gente que tinha perdido a terra, o templo e o rei. O exílio na Babilônia não é só um capítulo da história de Israel: é uma chave para ler o livro todo, que já começa com um casal saindo de um jardim. Esta trilha passa pela queda de Jerusalém, pelos poemas que choram a cidade vazia, pelas visões de ossos que voltam a viver, pelo choro de Raquel que recebe promessa e pela volta difícil, misturada de choro e festa. Termina na carta de Pedro a cristãos dispersos. A pergunta que atravessa tudo: como se vive com fé quando não se está em casa?",
+ "levar": [
+  "Conhecer os grandes momentos do exílio e da volta na história de Israel.",
+  "Dar nome à experiência de estar deslocado e encontrar nela palavras bíblicas.",
+  "Ver como o Novo Testamento usa o exílio para falar da vida cristã como peregrinação com esperança."
+ ],
+ "encerramento": "Você atravessou o caminho do jardim até a dispersão. O exílio não teve a última palavra: Deus ouviu o choro, soprou vida em ossos secos e trouxe de volta. Onde quer que você esteja, essa casa prometida já começou.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "A porta do jardim se fecha",
+   "passagem": [
+    "GEN",
+    3,
+    17,
+    24
+   ],
+   "apoio": [
+    [
+     "ISA",
+     51,
+     3,
+     3
+    ]
+   ],
+   "chave": [
+    "GEN",
+    3,
+    23
+   ],
+   "foco": "A Bíblia começa com uma saída: o casal deixa o Éden para cultivar uma terra difícil. Antes de expulsá-los, Deus os veste (v. 21), sinal de cuidado no meio da perda. Explore como o tema de estar fora de casa nasce aqui e como Isaías promete transformar o deserto em jardim."
+  },
+  {
+   "titulo": "O dia em que Jerusalém caiu",
+   "passagem": [
+    "2KI",
+    25,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "2KI",
+    25,
+    11
+   ],
+   "foco": "Cerco, fome, fuga, cegueira do rei, templo queimado: o relato é seco e duro. Note que os mais pobres ficam para cuidar das vinhas (v. 12). A narrativa só registra; as próximas lições darão voz ao que ela cala. Pergunta: como a fé lida com perdas que não têm conserto rápido?"
+  },
+  {
+   "titulo": "Como jaz solitária a cidade",
+   "passagem": [
+    "LAM",
+    1,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     137,
+     1,
+     6
+    ]
+   ],
+   "chave": [
+    "LAM",
+    1,
+    2
+   ],
+   "foco": "Jerusalém é descrita como uma viúva que chora de noite sem ninguém para consolar. O poema mistura confissão de culpa e dor sem disfarce, e termina com a cidade pedindo que Deus olhe (v. 11). O Salmo 137 mostra os exilados pendurando as harpas junto aos rios da Babilônia. Pergunta: você se permite chorar uma perda antes de tentar explicá-la?"
+  },
+  {
+   "titulo": "Ossos secos e um sopro",
+   "passagem": [
+    "EZK",
+    37,
+    1,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "EZK",
+    37,
+    14
+   ],
+   "foco": "O povo diz: 'nossa esperança pereceu'. Ezequiel vê um vale de ossos que se juntam e só vivem quando o sopro, o mesmo termo para vento e Espírito, entra neles. Mostre a ligação com a criação do ser humano em Gênesis 2. Pergunta: que parte de você parece um osso seco hoje?"
+  },
+  {
+   "titulo": "Raquel chora pelos filhos",
+   "passagem": [
+    "JER",
+    31,
+    15,
+    20
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "JER",
+    31,
+    17
+   ],
+   "foco": "Em Ramá, Raquel, mãe das tribos, chora pelos filhos levados e recusa consolo. Deus não manda calar a dor: promete que o trabalho dela será recompensado e que os filhos voltarão. Depois fala de Efraim como filho querido de quem não consegue se esquecer. Pergunta: que esperança cabe ao lado da sua saudade?"
+  },
+  {
+   "titulo": "Choro e grito de alegria",
+   "passagem": [
+    "EZR",
+    3,
+    8,
+    13
+   ],
+   "apoio": [
+    [
+     "NEH",
+     8,
+     9,
+     10
+    ]
+   ],
+   "chave": [
+    "EZR",
+    3,
+    11
+   ],
+   "foco": "Os que voltaram lançam os alicerces do templo. Os jovens gritam de alegria; os idosos que viram o primeiro templo choram, e não dá para distinguir um som do outro (v. 13). A volta para casa é real e incompleta ao mesmo tempo. Pergunta: você consegue celebrar um recomeço que não é igual ao que foi perdido?"
+  },
+  {
+   "titulo": "Estrangeiros com esperança viva",
+   "passagem": [
+    "1PE",
+    1,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     13,
+     16
+    ],
+    [
+     "PHP",
+     3,
+     20,
+     21
+    ]
+   ],
+   "chave": [
+    "1PE",
+    1,
+    3
+   ],
+   "foco": "Pedro escreve a cristãos 'que vivem como estrangeiros na Dispersão', usando o vocabulário do exílio. A esperança deles não depende do lugar onde moram, mas da ressurreição de Jesus. Pergunta: como viver bem onde você está sem fazer desse lugar a sua casa definitiva?"
+  }
+ ]
+}

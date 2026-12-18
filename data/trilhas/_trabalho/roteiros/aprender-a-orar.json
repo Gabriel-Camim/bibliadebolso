@@ -1,0 +1,164 @@
+{
+ "slug": "aprender-a-orar",
+ "title": "Aprender a orar",
+ "family": "necessidades",
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#3a3f5a",
+  "#5a6286",
+  "#e3e6f6"
+ ],
+ "cover": "lamparina",
+ "minutes": 10,
+ "description": "Seis leituras e seis práticas para orar com mais verdade e menos fórmula.",
+ "need": "Você não sabe como começar a orar, ou sente que sua oração é sempre igual.",
+ "introducao": "Muita gente quer orar e não sabe por onde começar, ou sente que a própria oração virou uma repetição sem vida. A Bíblia não oferece uma técnica, mas mostra pessoas orando: Ana, que derrama a alma em silêncio; Jesus, que ensina o Pai-Nosso; um amigo que bate à porta à meia-noite; um cobrador de impostos que só consegue pedir misericórdia; um salmista que espera em silêncio. Paulo ainda lembra que o Espírito ora em nós quando faltam palavras. Esta trilha percorre seis cenas de oração e propõe, em cada dia, uma prática simples para orar com mais verdade e menos fórmula.",
+ "levar": [
+  "Orar com mais verdade e menos preocupação com as palavras certas.",
+  "Conhecer formas diferentes de oração: silêncio, pedido, confissão, espera.",
+  "Confiar que o Espírito ajuda quando faltam palavras."
+ ],
+ "encerramento": "Você orou com Ana, com o Pai-Nosso, com o amigo insistente, com o cobrador de impostos, com o salmista e com o Espírito que geme em nós. Não existe oração perfeita, existe oração verdadeira. Continue voltando, mesmo com poucas palavras.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Ana ora em silêncio",
+   "passagem": [
+    "1SA",
+    1,
+    9,
+    20
+   ],
+   "apoio": [
+    [
+     "PSA",
+     62,
+     8,
+     8
+    ]
+   ],
+   "foco": "Sem filhos e humilhada, Ana ora no santuário de Silo movendo só os lábios, e o sacerdote Eli acha que ela está embriagada. A lição mostra uma oração que derrama a alma sem se preocupar com a aparência. Que palavras Ana usa para o próprio estado, e quais você usaria?",
+   "chave": [
+    "1SA",
+    1,
+    15
+   ]
+  },
+  {
+   "titulo": "O Pai-Nosso",
+   "passagem": [
+    "MAT",
+    6,
+    5,
+    15
+   ],
+   "apoio": [
+    [
+     "LUK",
+     11,
+     1,
+     4
+    ]
+   ],
+   "foco": "No Sermão do Monte, Jesus contrasta orar para ser visto com orar em segredo e ensina o Pai-Nosso. A lição observa que os pedidos pelo nome, pelo Reino e pela vontade de Deus vêm antes dos nossos. O que isso diz sobre o rumo da oração?",
+   "chave": [
+    "MAT",
+    6,
+    9
+   ]
+  },
+  {
+   "titulo": "Pedir com ousadia",
+   "passagem": [
+    "LUK",
+    11,
+    5,
+    13
+   ],
+   "apoio": [
+    [
+     "MAT",
+     7,
+     7,
+     11
+    ]
+   ],
+   "foco": "Jesus conta de um amigo que bate à porta à meia-noite pedindo pão e depois fala de pedir, buscar e bater. A lição liga ousadia na oração à imagem de Deus como pai que dá coisas boas. Que pedido concreto você tem medo de fazer?",
+   "chave": [
+    "LUK",
+    11,
+    9
+   ]
+  },
+  {
+   "titulo": "Dois homens no templo",
+   "passagem": [
+    "LUK",
+    18,
+    9,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     51,
+     1,
+     4
+    ]
+   ],
+   "foco": "Jesus conta a parábola a quem confiava na própria justiça: um fariseu e um cobrador de impostos oram no templo. A lição compara como cada um se coloca diante de Deus, sem ler o texto contra os fariseus em geral. O que muda quando você ora só com a verdade sobre si, sem se comparar?",
+   "chave": [
+    "LUK",
+    18,
+    13
+   ]
+  },
+  {
+   "titulo": "Descansar em Deus",
+   "passagem": [
+    "PSA",
+    62,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "PSA",
+     131,
+     1,
+     3
+    ]
+   ],
+   "foco": "Num salmo de confiança em meio a pressões, o salmista repete que a alma descansa e espera em silêncio somente em Deus. A lição convida a perceber o efeito das repetições e a orar com poucas palavras e muito silêncio. O que acontece em você quando para?",
+   "chave": [
+    "PSA",
+    62,
+    5
+   ]
+  },
+  {
+   "titulo": "Quando faltam as palavras",
+   "passagem": [
+    "ROM",
+    8,
+    26,
+    28
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     1,
+     4
+    ]
+   ],
+   "foco": "Paulo diz que o Espírito ajuda na fraqueza e intercede quando não sabemos pedir como convém. A lição tira o peso de acertar as palavras e pergunta o que sobra para nós fazermos quando o Espírito ora conosco.",
+   "chave": [
+    "ROM",
+    8,
+    26
+   ]
+  }
+ ]
+}

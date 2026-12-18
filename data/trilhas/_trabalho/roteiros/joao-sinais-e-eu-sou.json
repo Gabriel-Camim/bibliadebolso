@@ -1,0 +1,319 @@
+{
+ "slug": "joao-sinais-e-eu-sou",
+ "title": "João: sete sinais e sete “Eu sou”",
+ "family": "livros",
+ "category": "jesus",
+ "icon": "emblem",
+ "colors": [
+  "#2b2d55",
+  "#454982",
+  "#f3e3b3"
+ ],
+ "cover": "lamparina",
+ "minutes": 12,
+ "description": "O quarto evangelho pelos seus dois fios: os sete sinais que revelam quem Jesus é e as sete imagens que ele usa para falar de si mesmo.",
+ "need": "Você quer ir além dos episódios e entender o que o Evangelho de João quer mostrar sobre Jesus.",
+ "introducao": "João avisa no fim do livro por que escreveu: Jesus fez muitos outros sinais, mas estes foram escritos para que você creia e, crendo, tenha vida. Em vez de milagres soltos, João escolhe sete sinais, gestos que apontam para além de si mesmos, do vinho em Caná ao túmulo de Lázaro. E costura com eles sete frases em que Jesus diz \"Eu sou\": o pão, a luz, a porta, o pastor, a ressurreição, o caminho, a videira. Quem conhecia as Escrituras ouvia nessas palavras o nome que Deus revelou a Moisés na sarça. Esta trilha percorre o livro em ordem, alternando sinais e imagens, e termina com a pergunta de Tomé.",
+ "levar": [
+  "Ler os milagres de João como sinais que apontam para quem Jesus é.",
+  "Conhecer as sete imagens do \"Eu sou\" e o que cada uma diz sobre a vida com Deus.",
+  "Entender o propósito do livro: crer e ter vida, e não apenas acumular informação."
+ ],
+ "encerramento": "Os sinais de João começam numa festa de casamento e terminam diante de um túmulo aberto. Entre eles, Jesus se apresentou como pão, luz, porta, pastor, ressurreição, caminho e videira. João diz que escreveu para que você creia e tenha vida. Que essas sete imagens fiquem com você como sete portas de oração.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Primeiro sinal: vinho numa festa",
+   "passagem": [
+    "JHN",
+    2,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "JHN",
+    2,
+    11
+   ],
+   "foco": "Num casamento em Caná, o vinho acaba e Jesus transforma em vinho a água de seis talhas de pedra usadas para a purificação. João chama o gesto de \"primeiro de seus sinais\" e diz que ali Jesus revelou a sua glória. Explore o que um sinal significa em João, a abundância do vinho como imagem de alegria e a fala da mãe de Jesus aos servos, apresentada sem tomar partido nas leituras das tradições sobre Maria."
+  },
+  {
+   "titulo": "Segundo sinal: crer na palavra, de longe",
+   "passagem": [
+    "JHN",
+    4,
+    46,
+    54
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    4,
+    50
+   ],
+   "foco": "Um oficial do rei pede que Jesus desça a Cafarnaum antes que o filho morra. Jesus apenas diz \"Pode ir. O seu filho vive\", e o homem crê na palavra e vai embora. No caminho descobre que a febre passou na mesma hora. A lição explora a fé que confia sem ver e a força da palavra de Jesus à distância."
+  },
+  {
+   "titulo": "Terceiro sinal: você quer ser curado?",
+   "passagem": [
+    "JHN",
+    5,
+    1,
+    15
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    5,
+    6
+   ],
+   "foco": "No tanque de Betesda, um homem doente há trinta e oito anos espera alguém que o coloque na água. Jesus pergunta se ele quer ser curado e manda: levante-se, pegue a sua maca e ande. A cura acontece num sábado e gera conflito. Explore a pergunta de Jesus a quem se acostumou com a espera e o que significa levantar depois de tanto tempo."
+  },
+  {
+   "titulo": "Quarto sinal: cinco pães e uma multidão",
+   "passagem": [
+    "JHN",
+    6,
+    1,
+    15
+   ],
+   "apoio": [
+    [
+     "2KI",
+     4,
+     42,
+     44
+    ]
+   ],
+   "chave": [
+    "JHN",
+    6,
+    11
+   ],
+   "foco": "Perto da Páscoa, uma multidão segue Jesus, e um menino oferece cinco pães de cevada e dois peixes. Jesus dá graças, reparte, todos comem e sobram doze cestos. Depois querem fazê-lo rei à força, e ele se retira. A lição liga o sinal ao maná do deserto, prepara o discurso do pão e pergunta o que fazemos com o pouco que temos."
+  },
+  {
+   "titulo": "Quinto sinal: Sou eu, não tenham medo",
+   "passagem": [
+    "JHN",
+    6,
+    16,
+    21
+   ],
+   "apoio": [
+    [
+     "PSA",
+     77,
+     16,
+     20
+    ]
+   ],
+   "chave": [
+    "JHN",
+    6,
+    20
+   ],
+   "foco": "À noite, no mar agitado, os discípulos remam sem Jesus. Ele vem andando sobre as águas e diz: \"Sou eu. Não tenham medo\". No grego, \"Sou eu\" é a mesma expressão dos \"Eu sou\" que virão. Explore o Deus que caminha sobre as águas no Antigo Testamento e a presença de Jesus nas travessias escuras."
+  },
+  {
+   "titulo": "Eu sou o pão da vida",
+   "passagem": [
+    "JHN",
+    6,
+    35,
+    51
+   ],
+   "apoio": [
+    [
+     "EXO",
+     16,
+     13,
+     15
+    ]
+   ],
+   "chave": [
+    "JHN",
+    6,
+    35
+   ],
+   "foco": "No dia seguinte à multiplicação, Jesus diz que é o pão que desceu do céu, maior que o maná, e quem vem a ele não terá fome. Explore o primeiro \"Eu sou\", a fome que pão nenhum resolve e a promessa de não rejeitar quem vem. O v. 51, que fala do pão como a carne de Jesus dada pela vida do mundo, e o trecho seguinte são lidos por muitas tradições em relação à Ceia do Senhor, de formas diferentes; apresente essas leituras sem tomar partido."
+  },
+  {
+   "titulo": "Eu sou a luz do mundo",
+   "passagem": [
+    "JHN",
+    8,
+    12,
+    20
+   ],
+   "apoio": [
+    [
+     "PSA",
+     27,
+     1,
+     1
+    ]
+   ],
+   "chave": [
+    "JHN",
+    8,
+    12
+   ],
+   "foco": "No templo, ainda no contexto da festa das Tendas (Jo 7), em que, segundo a tradição judaica antiga, grandes candelabros eram acesos, Jesus diz: quem me segue não andará nas trevas. Os fariseus questionam o seu testemunho, e ele fala do Pai que o enviou. A lição explora a luz como imagem bíblica de presença e direção, e o que significa caminhar com luz em tempos escuros."
+  },
+  {
+   "titulo": "Sexto sinal: um cego no tanque de Siloé",
+   "passagem": [
+    "JHN",
+    9,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "JHN",
+     9,
+     24,
+     25
+    ]
+   ],
+   "chave": [
+    "JHN",
+    9,
+    5
+   ],
+   "foco": "Os discípulos perguntam quem pecou para o homem nascer cego, e Jesus recusa a pergunta: é para que as obras de Deus se manifestem. Ele faz barro, passa o barro nos olhos do homem e o manda lavar-se em Siloé. Explore a ligação com \"Eu sou a luz do mundo\", a recusa de culpar o sofredor e o testemunho simples de quem diz \"eu era cego e agora vejo\"."
+  },
+  {
+   "titulo": "Eu sou a porta",
+   "passagem": [
+    "JHN",
+    10,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    10,
+    9
+   ],
+   "foco": "Jesus fala do curral de ovelhas, do pastor que entra pela porta e chama cada ovelha pelo nome, e diz que ele mesmo é a porta. Quem entra por ele encontra pastagem, e ele veio para que tenham vida em abundância. Explore a imagem da porta como acesso e proteção, a voz conhecida do pastor e o contraste com o ladrão que vem roubar."
+  },
+  {
+   "titulo": "Eu sou o bom pastor",
+   "passagem": [
+    "JHN",
+    10,
+    11,
+    18
+   ],
+   "apoio": [
+    [
+     "EZK",
+     34,
+     11,
+     16
+    ],
+    [
+     "PSA",
+     23,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "JHN",
+    10,
+    11
+   ],
+   "foco": "O bom pastor dá a vida pelas ovelhas, ao contrário do mercenário que foge diante do lobo. Ele conhece as suas ovelhas e tem outras que não são deste curral. A lição liga a imagem a Ezequiel 34 e ao Salmo 23, e explora a entrega voluntária de Jesus (\"ninguém a tira de mim\") e o rebanho que inclui os de fora."
+  },
+  {
+   "titulo": "Sétimo sinal: Lázaro, vem para fora",
+   "passagem": [
+    "JHN",
+    11,
+    38,
+    44
+   ],
+   "apoio": [
+    [
+     "JHN",
+     11,
+     23,
+     27
+    ]
+   ],
+   "chave": [
+    "JHN",
+    11,
+    40
+   ],
+   "foco": "Diante do túmulo, Jesus manda tirar a pedra, ora ao Pai em voz alta e chama: \"Lázaro, vem para fora!\". O morto sai, ainda enfaixado, e Jesus manda desamarrá-lo. Explore este último e maior sinal à luz do \"Eu sou a ressurreição e a vida\" dito a Marta pouco antes (texto de apoio), e o que precisa ser desamarrado em nós."
+  },
+  {
+   "titulo": "Eu sou o caminho, a verdade e a vida",
+   "passagem": [
+    "JHN",
+    14,
+    1,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    14,
+    6
+   ],
+   "foco": "Na última ceia, com os discípulos perturbados pela despedida, Jesus fala das muitas moradas na casa do Pai. Tomé diz que não sabe o caminho, e Filipe pede para ver o Pai. Explore o \"Eu sou\" dito como consolo antes de ser afirmação de doutrina, e a promessa de que quem viu Jesus viu o Pai."
+  },
+  {
+   "titulo": "Eu sou a videira",
+   "passagem": [
+    "JHN",
+    15,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     5,
+     1,
+     7
+    ]
+   ],
+   "chave": [
+    "JHN",
+    15,
+    5
+   ],
+   "foco": "A última imagem: Jesus é a videira, o Pai é o agricultor, os discípulos são os ramos. Permanecer nele é a condição para dar fruto, e sem ele nada podemos fazer. Explore a videira como imagem de Israel nos profetas, a poda como cuidado e não castigo, e a alegria completa que Jesus promete a quem permanece no seu amor."
+  },
+  {
+   "titulo": "Para que vocês creiam",
+   "passagem": [
+    "JHN",
+    20,
+    24,
+    31
+   ],
+   "apoio": [],
+   "chave": [
+    "JHN",
+    20,
+    31
+   ],
+   "foco": "Tomé não estava quando Jesus apareceu e exige ver as marcas. Oito dias depois, Jesus o convida a tocar, e Tomé faz a confissão mais alta do livro: \"Senhor meu e Deus meu!\". João fecha explicando por que escolheu esses sinais. A lição costura a trilha inteira, acolhe a dúvida honesta e lembra a bênção sobre quem crê sem ter visto."
+  }
+ ]
+}

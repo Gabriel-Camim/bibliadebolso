@@ -1,0 +1,185 @@
+{
+ "slug": "o-estrangeiro-a-mesa",
+ "title": "O estrangeiro à mesa",
+ "family": "temas",
+ "category": "relacoes",
+ "icon": "compass",
+ "colors": [
+  "#4d3222",
+  "#714b34",
+  "#f2dcb5"
+ ],
+ "cover": "mesa",
+ "minutes": 11,
+ "description": "Um general sírio no Jordão, magos do Oriente em Belém, Pedro entrando na casa de Cornélio: a Bíblia inteira aprende a abrir a mesa para quem vem de fora.",
+ "need": "Você quer aprender a acolher quem é diferente, ou já se sentiu o estrangeiro da sala.",
+ "introducao": "A Bíblia foi escrita por um povo que conheceu o deslocamento por dentro: Abraão saiu da sua terra, Israel foi estrangeiro no Egito, e a lei repete que isso não pode ser esquecido. Por isso o estrangeiro aparece o tempo todo, muitas vezes à mesa. Nesta trilha você vai ver a lei que manda amar o estrangeiro, um general sírio curado no Jordão, a promessa de uma casa de oração para todos os povos, magos do Oriente diante do menino, uma mulher cananeia que fala de migalhas, Pedro descobrindo que Deus não faz acepção de pessoas, e Paulo dizendo que já não há estrangeiros na família de Deus. A pergunta: quem cabe à sua mesa?",
+ "levar": [
+  "Ver a hospitalidade como prática central da fé bíblica.",
+  "Lembrar que o povo de Deus aprendeu a acolher porque também foi estrangeiro.",
+  "Perceber como Jesus e a igreja primitiva alargaram a mesa para todos os povos."
+ ],
+ "encerramento": "Você esteve com Naamã, os magos, a mulher cananeia e Cornélio. Em cada cena, quem chegou de fora trouxe bênção. Pense em alguém que está à margem da sua roda e dê o primeiro passo para abrir espaço.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Vocês foram estrangeiros",
+   "passagem": [
+    "LEV",
+    19,
+    33,
+    37
+   ],
+   "apoio": [
+    [
+     "DEU",
+     10,
+     17,
+     19
+    ],
+    [
+     "GEN",
+     18,
+     1,
+     8
+    ]
+   ],
+   "chave": [
+    "LEV",
+    19,
+    34
+   ],
+   "foco": "A lei pede que o estrangeiro seja tratado como o natural da terra e amado como a si mesmo, e dá o motivo: vocês também foram estrangeiros no Egito. Logo depois vêm pesos e medidas justos, pois a acolhida também passa pelo comércio honesto. Abraão correndo para servir três viajantes desconhecidos (Gn 18) mostra essa hospitalidade em ação. Pergunta: que memória sua pode ajudar você a acolher?"
+  },
+  {
+   "titulo": "Um general estrangeiro no Jordão",
+   "passagem": [
+    "2KI",
+    5,
+    1,
+    15
+   ],
+   "apoio": [
+    [
+     "LUK",
+     4,
+     27,
+     27
+    ]
+   ],
+   "chave": [
+    "2KI",
+    5,
+    15
+   ],
+   "foco": "Naamã, comandante sírio, inimigo de Israel, chega doente por indicação de uma menina israelita escravizada. Ele se ofende com a simplicidade da ordem de Eliseu, mas mergulha no Jordão, é curado e confessa o Deus de Israel. Jesus cita Naamã em Nazaré. Pergunta: que ajuda você recusaria por vir de alguém pequeno ou de fora?"
+  },
+  {
+   "titulo": "Casa de oração para todos os povos",
+   "passagem": [
+    "ISA",
+    56,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     9
+    ]
+   ],
+   "chave": [
+    "ISA",
+    56,
+    7
+   ],
+   "foco": "O profeta responde ao medo de estrangeiros e eunucos que achavam que seriam excluídos: Deus lhes dará lugar e nome na sua casa. Isaías 25 imagina um banquete para todos os povos no monte de Deus. Jesus cita o v. 7 ao purificar o templo. Pergunta: quem se sente excluído das nossas comunidades?"
+  },
+  {
+   "titulo": "Visitantes do Oriente",
+   "passagem": [
+    "MAT",
+    2,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "RUT",
+     2,
+     10,
+     10
+    ]
+   ],
+   "chave": [
+    "MAT",
+    2,
+    11
+   ],
+   "foco": "Os primeiros a adorar o menino em Mateus são magos estrangeiros, guiados por uma estrela, enquanto o rei Herodes se perturba. Eles chegam de longe, ajoelham e oferecem presentes. Rute, a moabita acolhida em Belém, perguntava por que tinha achado favor sendo estrangeira. A lição evita culpar 'Jerusalém' de modo genérico: quem trama é Herodes. Pergunta: o que os de fora enxergam que nós às vezes não vemos?"
+  },
+  {
+   "titulo": "As migalhas que caem da mesa",
+   "passagem": [
+    "MAT",
+    15,
+    21,
+    28
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    15,
+    27
+   ],
+   "foco": "Uma mulher cananeia insiste por sua filha, e a resposta de Jesus parece fria. Ela responde com uma imagem de mesa: até os cachorrinhos comem as migalhas. Jesus elogia a sua grande fé. A lição pode apresentar as leituras diferentes da dureza inicial de Jesus (teste, ensino aos discípulos, ampliação da missão) sem resolver à força."
+  },
+  {
+   "titulo": "Deus não faz acepção de pessoas",
+   "passagem": [
+    "ACT",
+    10,
+    24,
+    33
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     34,
+     35
+    ],
+    [
+     "GAL",
+     2,
+     11,
+     14
+    ]
+   ],
+   "chave": [
+    "ACT",
+    10,
+    28
+   ],
+   "foco": "Pedro entra na casa de um oficial romano, algo que a sua formação considerava impróprio, e diz: Deus me mostrou que não devo chamar ninguém de impuro. Cornélio, por sua vez, reuniu parentes e amigos para ouvir. Em seguida Pedro dirá que Deus não faz acepção de pessoas, e Gálatas mostra como era difícil manter essa mesa aberta. Pergunta: que fronteira invisível você ainda não cruzou para sentar com alguém?"
+  },
+  {
+   "titulo": "Já não são estrangeiros",
+   "passagem": [
+    "EPH",
+    2,
+    11,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "EPH",
+    2,
+    19
+   ],
+   "foco": "Paulo lembra aos não judeus que antes estavam longe, sem esperança, e agora foram aproximados: Cristo derrubou o muro de inimizade e fez dos dois um só povo. A lição deve deixar claro que Israel continua sendo a raiz dessa família, e não um adversário. Pergunta: como seria a sua comunidade se ninguém nela fosse visitante?"
+  }
+ ]
+}

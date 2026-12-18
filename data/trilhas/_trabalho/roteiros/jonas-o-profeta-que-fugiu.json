@@ -1,0 +1,118 @@
+{
+ "slug": "jonas-o-profeta-que-fugiu",
+ "title": "Jonas: o profeta que fugiu",
+ "family": "livros",
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#1f3d55",
+  "#345b7a",
+  "#f2e6cf"
+ ],
+ "cover": "barco",
+ "minutes": 12,
+ "description": "Os quatro capítulos de Jonas: a fuga pelo mar, a oração no fundo do abismo, uma cidade inteira que se arrepende e um profeta irritado com a misericórdia de Deus.",
+ "need": "Você já fugiu do que Deus pedia ou se incomodou quando ele foi bom com quem você achava que não merecia.",
+ "introducao": "Jonas é um livro curto que termina com uma pergunta sem resposta. Um profeta recebe a ordem de ir a Nínive, capital de um império temido e violento, e corre na direção contrária. No caminho, marinheiros pagãos oram com mais sinceridade do que ele, um peixe o engole, uma cidade inteira se arrepende e Deus volta atrás do castigo. E Jonas fica furioso. A história é menos sobre o peixe e mais sobre o coração do profeta: ele conhece a misericórdia de Deus e não a quer para os inimigos. Esta trilha lê um capítulo por dia e deixa a pergunta final de Deus ecoar até nós: será que eu também não deveria me importar?",
+ "levar": [
+  "Ler Jonas como uma história sobre a largura da misericórdia de Deus, e não só sobre um grande peixe.",
+  "Reconhecer as próprias fugas e a raiva de quem quer graça para si e justiça para os outros.",
+  "Ligar Jonas ao sinal que Jesus menciona e à parábola do irmão mais velho."
+ ],
+ "encerramento": "O livro termina com Deus perguntando e Jonas em silêncio. A resposta ficou para cada leitor. Você viu um Deus que vai atrás de quem foge e que se importa até com o gado de uma cidade inimiga. Que a pergunta dele encontre em você uma resposta diferente da de Jonas.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Descendo para longe de Deus",
+   "passagem": [
+    "JON",
+    1,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     7,
+     10
+    ]
+   ],
+   "chave": [
+    "JON",
+    1,
+    3
+   ],
+   "foco": "Deus manda Jonas a Nínive e ele foge para Társis, no sentido oposto, descendo a Jope, ao porão do navio e ao sono. Na tempestade, os marinheiros pagãos oram, tentam salvar o profeta e terminam temendo ao SENHOR, enquanto Jonas confessa crer no Deus que fez o mar de onde tenta escapar (v. 9). Explorar o verbo descer como imagem da fuga, o Salmo 139 sobre a impossibilidade de fugir da presença de Deus, e perguntar de que pedido de Deus eu ando fugindo."
+  },
+  {
+   "titulo": "Uma oração do fundo do mar",
+   "passagem": [
+    "JON",
+    2,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "MAT",
+     12,
+     38,
+     41
+    ]
+   ],
+   "chave": [
+    "JON",
+    2,
+    2
+   ],
+   "foco": "No ventre do peixe, Jonas ora com imagens dos Salmos: águas que cercam, algas na cabeça, descida até os fundamentos das montanhas, e mesmo assim afirma que Deus fez a vida dele subir da cova. A oração termina com \"a salvação pertence ao SENHOR\" (v. 9), uma frase que o próprio Jonas vai ter dificuldade de aplicar a Nínive. Ligar com o \"sinal de Jonas\" em Mateus 12, que Jesus relaciona à sua morte e ressurreição, e perguntar onde a oração me encontrou quando eu estava no fundo."
+  },
+  {
+   "titulo": "Uma cidade inteira de pano de saco",
+   "passagem": [
+    "JON",
+    3,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "JER",
+     18,
+     7,
+     8
+    ]
+   ],
+   "chave": [
+    "JON",
+    3,
+    10
+   ],
+   "foco": "A palavra vem a Jonas \"pela segunda vez\", e ele prega uma mensagem curtíssima. Do povo ao rei, Nínive jejua e se volta do mau caminho e da violência, sem garantia de nada (\"quem sabe se Deus não voltará atrás?\", v. 9), e Deus desiste do mal anunciado. Explorar a segunda chance dada ao profeta e à cidade, a ideia bíblica de que o anúncio de juízo é um chamado à conversão (Jr 18:7-8), e perguntar quem eu já dei por perdido."
+  },
+  {
+   "titulo": "Uma planta, um verme e uma pergunta",
+   "passagem": [
+    "JON",
+    4,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "LUK",
+     15,
+     28,
+     32
+    ]
+   ],
+   "chave": [
+    "JON",
+    4,
+    11
+   ],
+   "foco": "Jonas fica irado justamente porque Deus é \"gracioso e misericordioso\" (v. 2), as palavras de Êxodo 34 que ele conhecia bem, e pede para morrer. Deus responde com perguntas e com uma lição de sombra: uma planta que cresce, um verme que a seca e o contraste entre o cuidado de Jonas por ela e o cuidado de Deus por uma cidade inteira, inclusive os animais. Ligar com o irmão mais velho de Lucas 15, que também fica do lado de fora da festa, e deixar aberta a pergunta final do livro."
+  }
+ ]
+}

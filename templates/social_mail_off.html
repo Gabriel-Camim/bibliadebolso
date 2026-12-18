@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}E-mails da comunidade · bibliadebolso.com{% endblock %}
+{% block content %}
+<section class="sp-mailoff">
+  <h1>E-mails da comunidade</h1>
+  {% if off %}<p>Você não recebe mais e-mails da comunidade. Os avisos continuam no sino, dentro do site.</p>
+  <p><a class="button secondary" href="{{ url_for('social.edit_profile', _anchor='avisos-email') }}">Voltar a receber</a></p>
+  {% else %}<p>Quer parar de receber os avisos da comunidade por e-mail?</p>
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary">Parar de receber</button></form>
+  <p class="pe-hint">Também dá para escolher só um resumo por semana em Comunidade, Editar perfil.</p>{% endif %}
+</section>
+{% endblock %}

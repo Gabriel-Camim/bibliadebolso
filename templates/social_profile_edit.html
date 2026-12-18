@@ -18,7 +18,7 @@
         <label class="pe-pick pe-pick-face" aria-label="Trocar foto de perfil">{{ icon('camera', 18) }}<input type="file" name="foto" accept="image/*" hidden data-preview="face"></label></div>
     </div>
     {% if prefs.cover_media %}<label class="check pe-remove"><input type="checkbox" name="sem_capa" value="1"> Remover a capa</label>{% endif %}
-    <p class="pe-hint">A foto de perfil é a mesma da sua conta. JPG, PNG ou WebP; fotos grandes são reduzidas.</p>
+    <p class="pe-hint">Capa: <b>1920 × 720 px</b> recomendado, JPG, PNG ou WebP de até 15 MB. A foto de perfil é a mesma da sua conta (quadrada, até 4 MB); fotos grandes são reduzidas.</p>
   </section>
 
   <section class="pe-sec" aria-labelledby="pe-sobre">
@@ -47,6 +47,17 @@
     <fieldset class="pe-radios"><legend class="visually-hidden">Quem vê o dia do seu aniversário</legend>
       <label class="check"><input type="radio" name="birthday_visibility" value="amigos" {{ 'checked' if prefs.birthday_visibility == 'amigos' }}><span>Amigos veem o dia e o mês<small>Eles recebem um lembrete no dia. O ano nunca aparece.</small></span></label>
       <label class="check"><input type="radio" name="birthday_visibility" value="ninguem" {{ 'checked' if prefs.birthday_visibility != 'amigos' }}><span>Ninguém</span></label>
+    </fieldset>
+  </section>
+
+  <section class="pe-sec" id="avisos-email" aria-labelledby="pe-email">
+    <h2 id="pe-email">Avisos por e-mail</h2>
+    <p class="pe-hint">Só o que você ainda não viu no sino, sem o texto das publicações nem dos pedidos de oração.</p>
+    <fieldset class="pe-radios"><legend class="visually-hidden">Frequência</legend>
+      {% for k, label in mail_modes.items() %}<label class="check"><input type="radio" name="email_mode" value="{{ k }}" {{ 'checked' if mail.mode == k }}><span>{{ label }}</span></label>{% endfor %}
+    </fieldset>
+    <fieldset class="gf-rules"><legend>Sobre o quê</legend>
+      {% for k, item in mail_topics.items() %}<label class="check"><input type="checkbox" name="email_topics" value="{{ k }}" {{ 'checked' if k in mail.topic_set }}><span>{{ item[0] }}</span></label>{% endfor %}
     </fieldset>
   </section>
 

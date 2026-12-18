@@ -53,6 +53,10 @@ ACHIEVEMENTS = (
     ("tres-trilhas", "Três caminhos", "Conclua 3 trilhas.", "trilhas", "rara", "trails_done", 3),
     ("sete-temas", "Todos os temas", "Conclua uma trilha de cada um dos 7 temas.", "trilhas", "epica", "trail_themes", 7),
     ("mapa-completo", "Mapa completo", "Conclua todas as trilhas.", "trilhas", "lendaria", "trails_all", 1),
+    ("primeira-aula", "Primeira aula", "Conclua uma aula de um curso de uma página.", "trilhas", "comum", "course_lessons", 1),
+    ("curso-concluido", "Curso concluído", "Chegue ao fim de um curso de uma página.", "trilhas", "rara", "courses_done", 1),
+    ("tres-cursos", "Aluno dedicado", "Conclua 3 cursos.", "trilhas", "epica", "courses_done", 3),
+    ("dez-cursos", "Discípulo de longa estrada", "Conclua 10 cursos.", "trilhas", "lendaria", "courses_done", 10),
     ("caderno-aberto", "Caderno aberto", "Escreva a primeira anotação no caderno de uma trilha.", "trilhas", "comum", "notes", 1),
     ("caderno-cheio", "Caderno cheio", "Escreva 20 anotações no caderno das trilhas.", "trilhas", "rara", "notes", 20),
     # Memória

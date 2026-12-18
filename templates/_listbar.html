@@ -1,0 +1,13 @@
+{# Barra de ordem e período, e o botão de página seguinte. `keep` são os parâmetros da página (aba, slug...). #}
+{% macro listbar(listing, keep={}) %}
+<form class="sp-listbar" method="get" aria-label="Ordenar e filtrar">
+  {% for k, val in keep.items() if val %}<input type="hidden" name="{{ k }}" value="{{ val }}">{% endfor %}
+  <label><span class="visually-hidden">Ordem</span><select name="ordem" data-autosubmit>{% for k, label in listing.orders.items() %}<option value="{{ k }}" {{ 'selected' if listing.order == k }}>{{ label }}</option>{% endfor %}</select></label>
+  <label><span class="visually-hidden">Período</span><select name="periodo" data-autosubmit>{% for k, item in listing.periods.items() %}<option value="{{ k }}" {{ 'selected' if listing.period == k }}>{{ item[0] }}</option>{% endfor %}</select></label>
+  <noscript><button class="button secondary small">Aplicar</button></noscript>
+</form>
+{% endmacro %}
+
+{% macro pager(endpoint, more, listing, label='Ver mais', keep={}) %}
+{% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for(endpoint, **dict(keep, ordem=(listing.order if listing.order != 'recentes' else None), periodo=(listing.period if listing.period != ('semana' if listing.order == 'relevantes' else 'tudo') else None), **({'pg': more} if listing.order == 'relevantes' else {'antes': more}))) }}">{{ label }}</a></p>{% endif %}
+{% endmacro %}

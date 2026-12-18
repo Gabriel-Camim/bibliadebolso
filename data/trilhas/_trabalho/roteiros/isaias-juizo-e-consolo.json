@@ -1,0 +1,295 @@
+{
+ "slug": "isaias-juizo-e-consolo",
+ "title": "Isaías: juízo e consolo",
+ "family": "livros",
+ "category": "paz",
+ "icon": "flame",
+ "colors": [
+  "#5a2433",
+  "#7d3a4c",
+  "#f6dcc6"
+ ],
+ "cover": "aurora",
+ "minutes": 12,
+ "description": "Doze trechos de Isaías, da denúncia da religião sem justiça ao ungido que traz boas-novas: a vinha decepcionante, Emanuel, o consolo no exílio e o servo ferido.",
+ "need": "Você quer entender como Deus fala com franqueza sobre o mal e, ao mesmo tempo, oferece consolo e futuro.",
+ "introducao": "Isaías é um dos livros mais citados no Novo Testamento e um dos mais longos da Bíblia. Ele atravessa séculos da história de Israel: a ameaça da Assíria, o exílio na Babilônia e a volta para uma Jerusalém em ruínas. Muitos estudiosos veem no livro mais de uma fase ou autor, enquanto outras leituras o atribuem inteiro ao profeta; em todo caso, ele foi recebido como uma só obra. O fio que costura tudo é a tensão entre juízo e consolo: Deus denuncia culto vazio, opressão e orgulho, mas não desiste do seu povo. Esta trilha percorre doze trechos em ordem e mostra como, do meio da ruína, nascem promessas de um menino, de um servo ferido e de um ungido que traz boas-novas aos pobres.",
+ "levar": [
+  "Ver que juízo e consolo andam juntos em Isaías: Deus leva o mal a sério porque ama o seu povo.",
+  "Ligar a fé à justiça concreta com os pobres, os oprimidos e o próximo.",
+  "Reconhecer as promessas de Isaías que os evangelhos leem em Jesus, respeitando a leitura judaica do livro."
+ ],
+ "encerramento": "Você começou com um Deus cansado de rituais vazios e terminou com boas-novas para os pobres e óleo de alegria para quem chora. No caminho, ouviu \"consolem o meu povo\" e viu o servo que carregou as nossas dores. Isaías não esconde o mal, mas não deixa que ele tenha a última palavra. Que a esperança dele te leve a reparar alguma brecha ao seu redor.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Venham, vamos argumentar",
+   "passagem": [
+    "ISA",
+    1,
+    10,
+    20
+   ],
+   "apoio": [
+    [
+     "AMO",
+     5,
+     21,
+     24
+    ]
+   ],
+   "chave": [
+    "ISA",
+    1,
+    18
+   ],
+   "foco": "Deus se diz farto de sacrifícios, festas e orações de quem tem as mãos cheias de sangue, e pede algo concreto: aprender a fazer o bem, buscar a justiça, defender o órfão e a viúva. Logo depois vem um convite surpreendente ao diálogo e ao perdão, com pecados vermelhos que podem ficar brancos como a neve. Mostrar que a crítica não é contra o culto em si, mas contra o culto separado da vida, como em Amós 5, e perguntar onde a minha fé pode estar desligada de como trato os mais fracos."
+  },
+  {
+   "titulo": "A canção da vinha e os ais",
+   "passagem": [
+    "ISA",
+    5,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "MRK",
+     12,
+     1,
+     9
+    ]
+   ],
+   "chave": [
+    "ISA",
+    5,
+    7
+   ],
+   "foco": "Isaías canta uma canção de amor sobre um amigo que cuidou de uma vinha com tudo e só colheu uvas bravas, e então revela que a vinha é o povo: Deus esperava justiça e veio opressão, esperava retidão e veio clamor (v. 7). Os primeiros ais mostram o que são as uvas bravas: juntar casa a casa e campo a campo até não sobrar lugar para os outros, e festas sem atenção à obra de Deus. Ligar com a parábola de Marcos 12, dirigida a líderes do templo, sem ler nela uma rejeição do povo judeu, e perguntar que frutos Deus esperava encontrar em mim."
+  },
+  {
+   "titulo": "Um sinal chamado Emanuel",
+   "passagem": [
+    "ISA",
+    7,
+    10,
+    16
+   ],
+   "apoio": [
+    [
+     "MAT",
+     1,
+     22,
+     23
+    ]
+   ],
+   "chave": [
+    "ISA",
+    7,
+    14
+   ],
+   "foco": "Diante da ameaça de dois reis vizinhos, o rei Acaz recusa pedir um sinal com falsa piedade, e Isaías anuncia que o próprio Senhor dará um: uma jovem, ou virgem, conceberá e chamará o filho de Emanuel, Deus conosco. Apresentar com equilíbrio as leituras: muitos estudiosos e a tradição judaica entendem um sinal para o tempo de Acaz, a palavra hebraica pode significar moça jovem, a tradução grega antiga usou virgem, e Mateus 1 lê a profecia em Jesus. Pergunta: em que medo eu preciso lembrar que Deus está conosco."
+  },
+  {
+   "titulo": "Um broto no tronco cortado",
+   "passagem": [
+    "ISA",
+    11,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "ROM",
+     15,
+     12,
+     13
+    ]
+   ],
+   "chave": [
+    "ISA",
+    11,
+    1
+   ],
+   "foco": "Da família de Jessé, que parecia um tronco cortado, sai um broto sobre quem repousa o Espírito do SENHOR. Ele julga os pobres com justiça, não pelas aparências, e o seu reinado traz uma paz que alcança até os animais: o lobo com o cordeiro e a criança perto da toca da serpente. Explorar a esperança que nasce do que parecia morto e a paz que inclui a criação, com Romanos 15 sobre a esperança das nações, e perguntar onde Deus pode fazer brotar algo de um tronco cortado em mim."
+  },
+  {
+   "titulo": "Consolem o meu povo",
+   "passagem": [
+    "ISA",
+    40,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "LUK",
+     3,
+     4,
+     6
+    ]
+   ],
+   "chave": [
+    "ISA",
+    40,
+    1
+   ],
+   "foco": "Começa aqui a parte do livro dirigida aos exilados, com uma palavra terna: falar ao coração de Jerusalém, anunciar que o tempo duro terminou e preparar um caminho para Deus no deserto. A erva seca, mas a palavra de Deus permanece, e ele vem como pastor que carrega os cordeiros no colo. Ligar com João Batista em Lucas 3 e perguntar que palavra de consolo eu preciso ouvir, ou anunciar a alguém, nesta semana."
+  },
+  {
+   "titulo": "Não quebrará a cana rachada",
+   "passagem": [
+    "ISA",
+    42,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "MAT",
+     12,
+     18,
+     21
+    ]
+   ],
+   "chave": [
+    "ISA",
+    42,
+    3
+   ],
+   "foco": "No primeiro cântico do servo, Deus apresenta alguém sobre quem pôs o seu Espírito, que trará justiça às nações sem gritar, sem quebrar a cana rachada nem apagar o pavio que ainda fumega. Ele será aliança para o povo e luz para as nações, abrindo olhos de cegos e tirando presos das trevas. Mostrar que a identidade do servo é lida de modos diferentes, como Israel ou uma figura futura, e que Mateus 12 aplica o texto a Jesus; pergunta: onde eu sou cana rachada, e como trato quem está assim."
+  },
+  {
+   "titulo": "Eis que farei uma coisa nova",
+   "passagem": [
+    "ISA",
+    43,
+    14,
+    21
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "ISA",
+    43,
+    19
+   ],
+   "foco": "Ao povo exilado, que vivia de lembranças do Êxodo, Deus lembra que abriu caminho no mar e então diz algo surpreendente: não fiquem presos às coisas passadas, porque farei uma coisa nova, um caminho no deserto e rios no ermo. Ligar com o começo do capítulo, em que Deus chama o povo pelo nome e promete estar junto nas águas e no fogo, e perguntar que coisa nova pode estar brotando em mim que eu ainda não percebi, por olhar só para trás."
+  },
+  {
+   "titulo": "Gravado nas palmas das mãos",
+   "passagem": [
+    "ISA",
+    49,
+    8,
+    16
+   ],
+   "apoio": [],
+   "chave": [
+    "ISA",
+    49,
+    16
+   ],
+   "foco": "Deus anuncia libertação aos presos e caminho de volta, mas Sião responde com a queixa de quem se sente esquecida. A resposta é uma das imagens mais ternas da Bíblia: pode uma mãe esquecer o filho que amamenta? Mesmo que ela esqueça, Deus não esquece, e traz o povo gravado nas palmas das mãos. Explorar as imagens maternas de Deus e a honestidade da queixa de Sião, sem culpa, e perguntar quando eu me senti esquecido por Deus."
+  },
+  {
+   "titulo": "Pelas suas feridas fomos curados",
+   "passagem": [
+    "ISA",
+    53,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "ACT",
+     8,
+     30,
+     35
+    ]
+   ],
+   "chave": [
+    "ISA",
+    53,
+    5
+   ],
+   "foco": "O quarto cântico do servo descreve alguém desprezado, sem beleza, que carrega as dores e as culpas de outros, fica calado como cordeiro e é contado com os transgressores, e depois verá a luz. Mostrar que a tradição judaica costuma ler o servo como o povo de Israel ou um justo sofredor, e que os cristãos, desde Filipe em Atos 8, o leem como retrato de Jesus, sem desprezar a outra leitura. Pergunta: o que significa para mim que alguém tenha levado o peso que era meu."
+  },
+  {
+   "titulo": "Venham às águas, sem dinheiro",
+   "passagem": [
+    "ISA",
+    55,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "JHN",
+     7,
+     37,
+     38
+    ]
+   ],
+   "chave": [
+    "ISA",
+    55,
+    1
+   ],
+   "foco": "Um convite de feira às avessas: quem tem sede venha às águas, quem não tem dinheiro compre e coma. Por que gastar com o que não satisfaz? Depois, o chamado a buscar o SENHOR enquanto está perto, a lembrança de que os caminhos dele são mais altos, e a promessa de que a palavra dele não volta vazia, como a chuva que rega a terra. Ligar com Jesus em João 7 e perguntar em que tenho gastado tempo e dinheiro que não me sacia."
+  },
+  {
+   "titulo": "O jejum que Deus escolhe",
+   "passagem": [
+    "ISA",
+    58,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     35,
+     40
+    ]
+   ],
+   "chave": [
+    "ISA",
+    58,
+    6
+   ],
+   "foco": "O povo jejua e reclama que Deus não vê, e Deus responde mostrando o jejum cheio de brigas e exploração. O jejum que ele quer é soltar correntes, repartir o pão, acolher o sem-teto, vestir o nu e não se esconder do próprio parente. Então a luz rompe como a manhã e quem pratica isso é chamado reparador de brechas. Ligar com Mateus 25 e perguntar que prática religiosa minha precisa se transformar em cuidado concreto."
+  },
+  {
+   "titulo": "Óleo de alegria em vez de pranto",
+   "passagem": [
+    "ISA",
+    61,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "LUK",
+     4,
+     16,
+     21
+    ]
+   ],
+   "chave": [
+    "ISA",
+    61,
+    1
+   ],
+   "foco": "Alguém ungido pelo Espírito anuncia boas-novas aos humildes, cura para os quebrantados, libertação para os cativos e consolo para quem chora: coroa em vez de cinzas, óleo de alegria em vez de pranto, e ruínas antigas reconstruídas. Ligar com Jesus na sinagoga de Nazaré, que lê este texto e diz \"hoje esta Escritura se cumpriu\", e notar que ele para antes do \"dia da vingança\" (v. 2). Fechar a trilha mostrando que o consolo de Isaías vira missão; pergunta: que ruína ao meu redor eu posso ajudar a reconstruir."
+  }
+ ]
+}

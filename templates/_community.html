@@ -36,7 +36,7 @@
   <div class="cm-main">{% block main %}{% endblock %}</div>
   {% if rail is not defined or rail %}{% set side = community_rail() %}
   <aside class="cm-rail" aria-label="Para você"{% if not (side.requests or side.birthdays or side.events or side.people) %} hidden{% endif %}>
-    {% if side.requests %}<section class="cm-box"><header><h2>Pedidos de amizade</h2><a href="{{ url_for('friends.friends_page', aba='pedidos') }}">Ver todos</a></header>
+    {% if side.requests and section != 'amigos' %}<section class="cm-box"><header><h2>Pedidos de amizade</h2><a href="{{ url_for('friends.friends_page', aba='pedidos') }}">Ver todos</a></header>
       <ul>{% for x in side.requests %}<li>{% with actions='pedido', compact=True %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul></section>{% endif %}
     {% if side.birthdays %}<section class="cm-box"><header><h2>Aniversários</h2></header>
       <ul class="cm-list">{% for x in side.birthdays %}<li>{{ avatar(x.id, x.name, x.av, 'sm') }}<span><a href="{{ url_for('social.profile', handle=x.handle) }}">{{ x.name }}</a> faz aniversário {{ x.when if x.when in ('hoje', 'amanhã') else 'em ' ~ x.when }}</span></li>{% endfor %}</ul></section>{% endif %}

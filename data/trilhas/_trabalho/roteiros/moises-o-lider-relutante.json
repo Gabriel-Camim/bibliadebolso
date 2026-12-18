@@ -1,0 +1,214 @@
+{
+ "slug": "moises-o-lider-relutante",
+ "title": "Moisés, o líder relutante",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#5a3424",
+  "#7d4c37",
+  "#f3dcc2"
+ ],
+ "cover": "lago",
+ "minutes": 12,
+ "description": "Oito cenas de Moisés: salvo das águas, fugitivo, cheio de desculpas, sobrecarregado, criticado, intercessor, até ver a terra de longe.",
+ "need": "Você recebeu uma responsabilidade maior do que se sente capaz de carregar.",
+ "introducao": "Moisés é lembrado como o grande libertador e legislador de Israel, mas os textos mostram um homem que tentou fazer justiça com as próprias mãos, fugiu, passou quarenta anos cuidando de ovelhas e, quando chamado, pediu que Deus mandasse outra pessoa. Ao longo do caminho ele se queixa, se cansa, aprende a dividir o peso e intercede pelo povo que reclama dele. Esta trilha segue essa liderança relutante do rio Nilo ao monte Nebo e pergunta o que sustenta alguém que não se sente à altura da tarefa.",
+ "levar": [
+  "Ver na relutância de Moisés um começo honesto, e não um defeito que desqualifica.",
+  "Aprender com Jetro que liderar bem inclui dividir o peso.",
+  "Guardar o pedido de Moisés: mais do que sucesso, a presença de Deus no caminho."
+ ],
+ "encerramento": "Você caminhou com Moisés do cesto no rio ao alto do monte Nebo. Ele não entrou na terra, mas viveu perto de Deus como poucos. Que a tarefa que pesa sobre você seja levada com a mesma companhia e com gente ao seu lado.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Um cesto no rio",
+   "passagem": [
+    "EXO",
+    2,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "EXO",
+    2,
+    10
+   ],
+   "foco": "Um decreto de morte, e três mulheres que o desobedecem: a mãe, a irmã e a filha do faraó. A lição mostra que a libertação de Israel começa com pequenos gestos de coragem e compaixão. Que gesto pequeno, ao seu alcance, pode proteger uma vida?"
+  },
+  {
+   "titulo": "Justiça com as próprias mãos",
+   "passagem": [
+    "EXO",
+    2,
+    11,
+    15
+   ],
+   "apoio": [
+    [
+     "EXO",
+     2,
+     23,
+     25
+    ],
+    [
+     "ACT",
+     7,
+     23,
+     29
+    ]
+   ],
+   "chave": [
+    "EXO",
+    2,
+    14
+   ],
+   "foco": "Moisés vê a opressão do seu povo, mata um egípcio e, no dia seguinte, ouve de um hebreu: quem o fez príncipe e juiz sobre nós? Com medo, foge para Midiã; Estêvão relembra essa cena em Atos. O que fazer com uma indignação justa que saiu do jeito errado?"
+  },
+  {
+   "titulo": "Manda outra pessoa",
+   "passagem": [
+    "EXO",
+    4,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "JER",
+     1,
+     6,
+     8
+    ]
+   ],
+   "chave": [
+    "EXO",
+    4,
+    12
+   ],
+   "foco": "Depois da sarça, Moisés continua a resistir com perguntas e desculpas, até pedir que Deus mande outra pessoa. Deus responde a cada objeção e lhe dá Arão como companheiro, como depois dirá a Jeremias, que se achava jovem demais. Qual é a sua desculpa mais frequente diante de uma tarefa que Deus coloca à sua frente?"
+  },
+  {
+   "titulo": "Quando piorou antes de melhorar",
+   "passagem": [
+    "EXO",
+    5,
+    15,
+    23
+   ],
+   "apoio": [
+    [
+     "EXO",
+     6,
+     6,
+     7
+    ],
+    [
+     "EXO",
+     14,
+     13,
+     14
+    ]
+   ],
+   "chave": [
+    "EXO",
+    5,
+    22
+   ],
+   "foco": "O primeiro encontro com o faraó dá errado: o trabalho dos escravos aumenta e os oficiais culpam Moisés; ele leva a Deus uma pergunta sem rodeios: por que me enviaste? A promessa do capítulo seguinte e o mar que depois se abre mostram que essa não era a última palavra. Como orar quando a obediência parece ter piorado tudo?"
+  },
+  {
+   "titulo": "Pesado demais para você",
+   "passagem": [
+    "EXO",
+    18,
+    13,
+    24
+   ],
+   "apoio": [
+    [
+     "EXO",
+     17,
+     11,
+     12
+    ]
+   ],
+   "chave": [
+    "EXO",
+    18,
+    18
+   ],
+   "foco": "Moisés passa o dia inteiro julgando as causas do povo, e o sogro Jetro, um sacerdote estrangeiro, diz com franqueza que ele vai se esgotar. Moisés escuta e divide a tarefa; vale ligar a Arão e Hur segurando os braços dele na batalha. O que você carrega sozinho que poderia dividir?"
+  },
+  {
+   "titulo": "Mostra-me a tua glória",
+   "passagem": [
+    "EXO",
+    33,
+    12,
+    23
+   ],
+   "apoio": [
+    [
+     "EXO",
+     32,
+     11,
+     14
+    ]
+   ],
+   "chave": [
+    "EXO",
+    33,
+    14
+   ],
+   "foco": "Depois do bezerro de ouro, Moisés não quer seguir sem a presença de Deus e pede para ver a sua glória. Deus promete ir com ele e se revela pela bondade, protegendo-o na fenda da rocha. A lição pergunta: o que você deseja mais, chegar ao destino ou ter Deus no caminho?"
+  },
+  {
+   "titulo": "Criticado pelos próprios irmãos",
+   "passagem": [
+    "NUM",
+    12,
+    1,
+    13
+   ],
+   "apoio": [],
+   "chave": [
+    "NUM",
+    12,
+    3
+   ],
+   "foco": "Miriã e Arão criticam Moisés por causa da esposa cuxita e questionam a sua autoridade; o texto o chama de muito humilde, e Deus o defende. Quando Miriã fica doente, Moisés clama pela cura dela. A lição pergunta como responder a críticas de gente próxima sem amargura."
+  },
+  {
+   "titulo": "Ver a terra de longe",
+   "passagem": [
+    "DEU",
+    34,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "NUM",
+     20,
+     10,
+     12
+    ],
+    [
+     "MAT",
+     17,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "DEU",
+    34,
+    10
+   ],
+   "foco": "Moisés morre no monte Nebo depois de ver a terra prometida sem entrar nela; o texto o honra como aquele que conheceu o SENHOR face a face. A lição toca projetos que não veremos concluídos, e lembra que nos evangelhos Moisés reaparece com Jesus na transfiguração. Que parte da sua obra outros vão terminar?"
+  }
+ ]
+}

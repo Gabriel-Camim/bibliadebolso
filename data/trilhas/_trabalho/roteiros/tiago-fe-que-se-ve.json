@@ -1,0 +1,164 @@
+{
+ "slug": "tiago-fe-que-se-ve",
+ "title": "Tiago: fé que se vê",
+ "family": "livros",
+ "category": "sabedoria",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a2a",
+  "#4a6b41",
+  "#eef0cf"
+ ],
+ "cover": "campo",
+ "minutes": 12,
+ "description": "Seis lições na carta mais prática do Novo Testamento: provações, favoritismo, fé e obras, a língua, a paz e a oração.",
+ "need": "Você quer uma fé que apareça no jeito de falar, de tratar os outros e de usar o que tem.",
+ "introducao": "Tiago parece um livro de sabedoria escrito em forma de carta. Frases curtas, imagens do campo e do mar, conselhos diretos. Tradicionalmente ligada a Tiago, irmão do Senhor e líder da igreja de Jerusalém, ela se dirige às \"doze tribos que estão na Dispersão\" e ecoa muito o Sermão da Montanha. O fio é simples e incômodo: fé que não muda a vida não é fé viva. Tiago fala de pobres e ricos, de palavras que ferem, de brigas que nascem dos desejos e de uma oração que cura. Esta trilha percorre a carta em ordem e pergunta, em cada lição, onde a sua fé pode ser vista nesta semana.",
+ "levar": [
+  "Ler Tiago como sabedoria prática, próxima dos Provérbios e do Sermão da Montanha.",
+  "Entender a relação entre fé e obras e como Tiago e Paulo se complementam.",
+  "Escolher atitudes concretas: ouvir, controlar a língua, honrar o pobre, orar uns pelos outros."
+ ],
+ "encerramento": "Tiago termina falando de oração e de trazer de volta quem se desviou. É um fim coerente para uma carta que mede a fé pelo que ela faz. Que a sua fé, depois destas seis lições, seja daquelas que se veem: na mesa, na língua e na mão estendida.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Alegria nas provações e sabedoria pedida",
+   "passagem": [
+    "JAS",
+    1,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PRO",
+     2,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "JAS",
+    1,
+    5
+   ],
+   "foco": "Tiago começa de um jeito surpreendente: considerem motivo de alegria passar por provações, porque elas produzem perseverança. Quem tem falta de sabedoria pede a Deus, que dá a todos com generosidade. Explore a diferença entre alegria e gostar do sofrimento, o pedido de sabedoria feito sem duvidar e a inversão entre o pobre exaltado e o rico que passa como flor do campo."
+  },
+  {
+   "titulo": "O melhor lugar para o pobre",
+   "passagem": [
+    "JAS",
+    2,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "LEV",
+     19,
+     15,
+     18
+    ]
+   ],
+   "chave": [
+    "JAS",
+    2,
+    13
+   ],
+   "foco": "Um homem rico com anel de ouro entra na reunião e ganha o melhor lugar; o pobre fica em pé ou no chão. Tiago chama isso de fazer acepção de pessoas e lembra a lei régia: amar o próximo como a si mesmo. A lição pergunta como tratamos as pessoas pelo que elas parecem ter e termina na frase de que a misericórdia triunfa sobre o juízo."
+  },
+  {
+   "titulo": "Fé sem obras: Tiago e Paulo à mesma mesa",
+   "passagem": [
+    "JAS",
+    2,
+    14,
+    26
+   ],
+   "apoio": [
+    [
+     "ROM",
+     3,
+     28,
+     28
+    ]
+   ],
+   "chave": [
+    "JAS",
+    2,
+    17
+   ],
+   "foco": "De que adianta dizer \"Vão em paz. Aqueçam-se e alimentem-se\" a um irmão sem roupa e sem comida? Fé sem obras é morta. Tiago usa Abraão e Raabe como exemplos. Explore a aparente tensão com Romanos 3 e 4 e como as tradições cristãs leram as duas cartas (para muitos, Paulo fala da raiz e Tiago dos frutos), sem tomar partido."
+  },
+  {
+   "titulo": "A língua, uma faísca na floresta",
+   "passagem": [
+    "JAS",
+    3,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PRO",
+     18,
+     21,
+     21
+    ]
+   ],
+   "chave": [
+    "JAS",
+    3,
+    10
+   ],
+   "foco": "Um freio na boca do cavalo, um leme pequeno num navio grande, uma faísca que incendeia uma floresta: assim é a língua. Com ela bendizemos a Deus e amaldiçoamos pessoas feitas à imagem de Deus. A lição explora o poder das palavras, a incoerência que Tiago aponta e práticas concretas para falar menos e melhor."
+  },
+  {
+   "titulo": "De onde vêm as brigas",
+   "passagem": [
+    "JAS",
+    4,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "JAS",
+     3,
+     13,
+     18
+    ]
+   ],
+   "chave": [
+    "JAS",
+    4,
+    8
+   ],
+   "foco": "Tiago vai à raiz dos conflitos: desejos que guerreiam dentro de nós, pedidos mal feitos, amizade com o mundo. Mas Deus dá ainda mais graça e resiste aos orgulhosos. Aproximem-se de Deus e ele se aproximará de vocês. Explore a ligação com a sabedoria do alto do fim do capítulo 3 e a humildade como caminho para a paz."
+  },
+  {
+   "titulo": "Paciência de agricultor e oração que cura",
+   "passagem": [
+    "JAS",
+    5,
+    7,
+    20
+   ],
+   "apoio": [
+    [
+     "1KI",
+     18,
+     41,
+     45
+    ]
+   ],
+   "chave": [
+    "JAS",
+    5,
+    16
+   ],
+   "foco": "Como o agricultor que espera as chuvas, sejam pacientes. Tiago lembra os profetas e Jó, fala de dizer sim e não sem juramentos, de orar no sofrimento, de chamar os presbíteros para ungir o doente com óleo, de confessar os pecados uns aos outros e da oração de Elias. Sobre a unção dos enfermos, apresente as leituras das tradições (para algumas, sacramento) sem tomar partido."
+  }
+ ]
+}

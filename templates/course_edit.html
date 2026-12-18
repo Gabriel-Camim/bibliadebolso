@@ -1,0 +1,65 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Editar {{ c.title }} · bibliadebolso.com{% endblock %}
+{% macro lesson_fields(x, prefix) %}
+  <div class="pe-grid">
+    <label class="pe-wide">Título da aula<input name="title" value="{{ x.title }}" maxlength="90" required placeholder="Ex.: O semeador"></label>
+    <label>Passagem<input name="passage" value="{{ x.passage }}" maxlength="60" placeholder="Ex.: Mateus 13:1-23"><small>O texto aparece dentro da aula.</small></label>
+    <label>Duração <small>(minutos)</small><input name="minutes" type="number" min="1" max="180" value="{{ x.minutes or 10 }}"></label>
+    <label class="pe-wide">Texto da aula<textarea name="body" rows="7" maxlength="8000" placeholder="Explique a passagem, conte o contexto, traga uma aplicação.">{{ x.body }}</textarea></label>
+    <label>Vídeo <small>(opcional)</small><input name="video" value="{{ x.video_url or '' }}" inputmode="url" placeholder="Link do YouTube ou Vimeo"></label>
+    <label>Pergunta para reflexão<input name="question" value="{{ x.question }}" maxlength="300" placeholder="Ex.: Que tipo de solo tem sido o seu coração?"><small>A resposta fica só com quem faz o curso.</small></label>
+  </div>
+{% endmacro %}
+{% block main %}
+<div class="pe cr-edit">
+  <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.courses', slug=c.group_slug) }}">Cursos de {{ c.group_name }}</a></p><h1>{{ c.title }}</h1></div>
+    <span class="sp-tag">{{ {'rascunho': 'Rascunho', 'publicado': 'Publicado', 'arquivado': 'Arquivado'}[c.status] }}</span></header>
+
+  <section class="pe-sec" id="aulas" aria-labelledby="cr-aulas">
+    <h2 id="cr-aulas">Aulas <small>({{ lessons|length }} de até {{ max_lessons }})</small></h2>
+    {% if lessons %}<ol class="cr-lessons">{% for x in lessons %}
+      <li><details {{ 'open' if action == 'salvar_aula' and form.get('aula')|int == x.id }}>
+        <summary><span class="cr-n">{{ loop.index }}</span><b>{{ x.title }}</b><small>{{ x.passage }}{{ ' · ' if x.passage }}{{ x.minutes }} min</small></summary>
+        <form method="post" class="cr-lessonform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="aula" value="{{ x.id }}"><input type="hidden" name="ancora" value="aulas">
+          {{ lesson_fields(x, x.id) }}
+          <p class="cr-row"><button class="button primary" name="acao" value="salvar_aula">Salvar aula</button>
+            <button class="button secondary" name="acao" value="subir" formnovalidate {{ 'disabled' if loop.first }}>Subir</button>
+            <button class="button secondary" name="acao" value="descer" formnovalidate {{ 'disabled' if loop.last }}>Descer</button>
+            <button class="sp-linkbtn" name="acao" value="apagar_aula" formnovalidate onclick="return confirm('Apagar esta aula? O progresso de quem já fez também sai.')">Apagar</button></p>
+        </form></details></li>{% endfor %}</ol>
+    {% else %}<p class="pe-hint">Nenhuma aula ainda. Uma boa aula cabe em 10 minutos: uma passagem, uma explicação curta e uma pergunta.</p>{% endif %}
+    {% if lessons|length < max_lessons %}
+    <details class="cr-new" {{ 'open' if not lessons or action == 'nova_aula' }}><summary class="button secondary">Acrescentar aula</summary>
+      <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ancora" value="aulas">
+        {{ lesson_fields(form if action == 'nova_aula' else {}, 'nova') }}
+        <p class="cr-row"><button class="button primary" name="acao" value="nova_aula">Acrescentar</button></p></form></details>{% endif %}
+  </section>
+
+  <section class="pe-sec" id="publicar" aria-labelledby="cr-pub">
+    <h2 id="cr-pub">{{ 'Publicação' if c.status != 'rascunho' else 'Publicar' }}</h2>
+    {% if c.status != 'publicado' %}
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if not c.published %}<label class="check"><input type="checkbox" name="anunciar" value="1" checked><span>Anunciar na página<small>Aparece no feed de quem segue {{ c.group_name }}.</small></span></label>
+      <label>Texto do anúncio<textarea name="anuncio" rows="2" maxlength="600">Curso novo: {{ c.title }}. {{ c.summary[:200] }}</textarea></label>{% endif %}
+      <p><button class="button primary" name="acao" value="publicar" {{ 'disabled' if not lessons }}>Publicar curso</button></p></form>
+    {% else %}
+    <p class="pe-hint">Publicado. <a href="{{ url_for('social.course', course_id=c.id) }}">Ver como os alunos veem</a>.</p>
+    <form method="post" class="cr-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary" name="acao" value="rascunho">Voltar para rascunho</button><button class="button secondary" name="acao" value="arquivar">Arquivar</button></form>
+    {% endif %}
+  </section>
+
+  <section class="pe-sec" id="dados" aria-labelledby="cr-dados">
+    <h2 id="cr-dados">Dados do curso</h2>
+    <form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ancora" value="dados">
+      <div class="pe-grid">
+        <label class="pe-wide">Título<input name="title" value="{{ c.title }}" maxlength="90" required minlength="3"></label>
+        <label class="pe-wide">Sobre o curso<textarea name="summary" rows="4" maxlength="800">{{ c.summary }}</textarea></label>
+        <label>Para quem<input name="audience" value="{{ c.audience }}" maxlength="120"></label>
+        <label>Nível<select name="level">{% for k, label in levels.items() %}<option value="{{ k }}" {{ 'selected' if c.level == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label class="pe-wide">{{ 'Trocar capa' if c.cover_media else 'Capa' }} <small>({{ cover_hint.rec }} px, até {{ cover_hint.max_mb }} MB)</small><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      </div>
+      <p><button class="button secondary" name="acao" value="dados">Salvar dados</button></p></form>
+  </section>
+</div>
+{% endblock %}

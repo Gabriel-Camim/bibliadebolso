@@ -1,0 +1,322 @@
+{
+ "slug": "salmos-a-escola-da-oracao",
+ "title": "Salmos: a escola da oração",
+ "family": "livros",
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#3b2f55",
+  "#584a7c",
+  "#efe1c4"
+ ],
+ "cover": "lira",
+ "minutes": 12,
+ "description": "Quinze salmos em ordem, da oração da manhã ao último aleluia, passando por lamento, confissão, inveja, saudade, memória, gratidão, raiva e louvor.",
+ "need": "Você quer orar com mais verdade e aprender com os Salmos a levar a Deus todo tipo de sentimento.",
+ "introducao": "Os Salmos foram o livro de orações de Israel e continuaram sendo o de Jesus e da igreja. Neles cabe tudo: alegria, culpa, saudade, inveja, medo da morte, raiva contra quem fez mal, gratidão e assombro diante da criação. Quem ora com eles aprende que não precisa arrumar os sentimentos antes de falar com Deus. Esta trilha percorre quinze salmos na ordem do livro, do Salmo 5 ao 150, e trata cada um como uma lição de uma escola: como começar, como reclamar, como confessar, como esperar, como agradecer. Repare que o livro começa falando de um caminho, no Salmo 1, e termina com tudo o que respira louvando. No meio está a vida inteira.",
+ "levar": [
+  "Usar os Salmos como palavras emprestadas para orar, inclusive quando faltam as próprias.",
+  "Saber que lamento, confissão e até raiva podem ser levados a Deus com honestidade.",
+  "Perceber o movimento do livro, que vai do lamento ao louvor de tudo o que respira."
+ ],
+ "encerramento": "Você passou por quinze salmos e por quase todos os sentimentos humanos. A escola não termina aqui: os Salmos são para serem rezados de novo, em outras fases da vida. Escolha um deles para levar nesta semana e volte a ele sempre que as suas palavras acabarem.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "De manhã ouvirás a minha voz",
+   "passagem": [
+    "PSA",
+    5,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PSA",
+     1,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "PSA",
+    5,
+    3
+   ],
+   "foco": "Uma oração de começo de dia: o salmista pede que Deus escute, apresenta seus pedidos de manhã e fica esperando com expectativa. Ele sabe que o mal não habita com Deus, pede para ser guiado num caminho reto no meio de gente enganadora e termina com alegria para quem se refugia em Deus. Ligar com o Salmo 1, porta de entrada do livro, que fala de quem medita na lei de dia e de noite, e explorar o hábito de entregar o dia antes de começá-lo; pergunta: o que eu poderia apresentar a Deus amanhã cedo, e o que significa esperar com expectativa."
+  },
+  {
+   "titulo": "Os céus falam, a lei alegra",
+   "passagem": [
+    "PSA",
+    19,
+    1,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    19,
+    14
+   ],
+   "foco": "O salmo começa com a criação que fala sem palavras, com o sol correndo como um noivo, e passa para a lei do SENHOR, que restaura a alma e é mais doce que o mel. Termina com um pedido humilde de perdão dos erros ocultos e com uma oração que muitos repetem antes de falar ou pregar (v. 14). Explorar os dois livros de Deus, a criação e a Palavra, e a pergunta: o que aprendo quando presto atenção ao céu e ao texto, e o que peço quando reconheço erros que nem vejo."
+  },
+  {
+   "titulo": "Meu Deus, por que me desamparou?",
+   "passagem": [
+    "PSA",
+    22,
+    1,
+    24
+   ],
+   "apoio": [
+    [
+     "MRK",
+     15,
+     33,
+     34
+    ]
+   ],
+   "chave": [
+    "PSA",
+    22,
+    1
+   ],
+   "foco": "Um dos lamentos mais fortes do livro começa com a pergunta que Jesus gritou na cruz e alterna queixa e lembrança: os pais confiaram e foram livrados, mas eu sou zombado, cercado e derramado como água. A virada vem no fim (v. 21-24), quando o salmista afirma que Deus não desprezou a aflição do aflito. Mostrar que cristãos leem em Jesus muitos detalhes do salmo, como as vestes repartidas, e que orar o lamento é fé que continua falando com Deus mesmo sem sentir a presença dele."
+  },
+  {
+   "titulo": "O choro dura uma noite",
+   "passagem": [
+    "PSA",
+    30,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    30,
+    5
+   ],
+   "foco": "Este é um salmo de gratidão de quem foi tirado do fundo: Deus curou, fez subir do Seol, transformou o pranto em dança. No meio, uma confissão curiosa: na prosperidade o salmista pensou que nunca seria abalado (v. 6). Explorar como a gratidão relembra o caminho inteiro, inclusive o tempo em que Deus pareceu esconder o rosto, e cuidar para não usar o v. 5 como pressa sobre a dor de ninguém; pergunta: que noite minha já virou manhã, e já agradeci por ela?"
+  },
+  {
+   "titulo": "Quando me calei, meus ossos definharam",
+   "passagem": [
+    "PSA",
+    32,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "1JN",
+     1,
+     8,
+     9
+    ]
+   ],
+   "chave": [
+    "PSA",
+    32,
+    5
+   ],
+   "foco": "O salmo descreve o peso de esconder o pecado, sentido no corpo, e o alívio da confissão: reconheci, não escondi, e tu perdoaste. Depois Deus mesmo promete instruir e aconselhar, com os olhos sobre a pessoa, sem precisar de freio como cavalo ou mula. Mostrar que as tradições vivem a confissão de formas diferentes, a sós com Deus, com um irmão ou no sacramento, sem tomar partido, e ligar com 1 João 1:9; pergunta: o que eu tenho guardado em silêncio que está pesando."
+  },
+  {
+   "titulo": "Não se irrite, entregue o caminho",
+   "passagem": [
+    "PSA",
+    37,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "MAT",
+     5,
+     5,
+     5
+    ]
+   ],
+   "chave": [
+    "PSA",
+    37,
+    5
+   ],
+   "foco": "Diante de quem prospera fazendo o mal, o salmista repete \"não se irrite\" e propõe outra coisa: confiar, fazer o bem, deleitar-se no SENHOR, entregar o caminho e esperar. Explicar que o v. 4 não promete que Deus realizará qualquer vontade, mas fala de desejos formados por quem se deleita nele, e ligar com Jesus, que retoma o v. 11 nas bem-aventuranças. Pergunta: que irritação com a injustiça alheia tem roubado a minha paz, e como entregar isso sem fingir que não importa."
+  },
+  {
+   "titulo": "Tu coroas o ano com a tua fartura",
+   "passagem": [
+    "PSA",
+    65,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     26,
+     26
+    ]
+   ],
+   "chave": [
+    "PSA",
+    65,
+    11
+   ],
+   "foco": "O salmo começa com perdão e com o Deus que ouve a oração, esperança dos confins da terra, e termina numa festa de colheita: chuva nos sulcos, trigo nos vales, colinas vestidas de alegria e pastos que gritam e cantam. Explorar a gratidão pela comida e pelo trabalho do campo, o cuidado com a criação que Deus rega e visita, e a ligação com as aves do céu de Mateus 6; pergunta: o que está na minha mesa hoje que eu recebo sem agradecer?"
+  },
+  {
+   "titulo": "Até que entrei no santuário",
+   "passagem": [
+    "PSA",
+    73,
+    2,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    73,
+    26
+   ],
+   "foco": "Asafe confessa que quase escorregou por inveja dos arrogantes que prosperam e por achar que ser íntegro tinha sido em vão. A mudança vem quando ele entra no santuário de Deus e vê a história por outro ângulo, e o salmo termina num dos versos mais bonitos da Bíblia: a carne e o coração desfalecem, mas Deus é a porção para sempre. Explorar a honestidade de orar a inveja e a pergunta: onde eu busco perspectiva quando a vida dos outros parece mais fácil."
+  },
+  {
+   "titulo": "Deus se esqueceu de ser misericordioso?",
+   "passagem": [
+    "PSA",
+    77,
+    1,
+    15
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    77,
+    11
+   ],
+   "foco": "Asafe não consegue dormir nem ser consolado e faz perguntas duras: o Senhor nos rejeitará para sempre? O seu amor leal desapareceu? A virada não vem de uma resposta nova, mas da memória: lembrar os feitos antigos de Deus, meditar nas suas obras e no braço que resgatou o povo. Mostrar que o salmo dá permissão para perguntas que parecem falta de fé, sem culpa, e que a lembrança dos feitos de Deus, como o Êxodo citado no fim do salmo, sustenta quem ainda não vê saída; pergunta: que lembrança da ação de Deus posso trazer à mente numa noite difícil."
+  },
+  {
+   "titulo": "Um dia nos teus átrios",
+   "passagem": [
+    "PSA",
+    84,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    84,
+    10
+   ],
+   "foco": "Um salmo de peregrinos com saudade da casa de Deus: até o pardal e a andorinha acharam ninho perto do altar. Quem tem o coração na peregrinação atravessa o vale do Choro e o transforma em lugar de fontes, indo de força em força. Explorar a saudade de Deus como parte da oração, a imagem do vale do Choro para tempos secos, e a pergunta: o que alimenta a minha vontade de estar perto de Deus, e com quem eu caminho?"
+  },
+  {
+   "titulo": "Ensina-nos a contar os dias",
+   "passagem": [
+    "PSA",
+    90,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "JAS",
+     4,
+     13,
+     15
+    ]
+   ],
+   "chave": [
+    "PSA",
+    90,
+    12
+   ],
+   "foco": "Atribuído a Moisés, o salmo contrapõe a eternidade de Deus, morada em todas as gerações, à brevidade humana, que floresce de manhã e murcha à tarde. Em vez de desespero, vem um pedido: contar os dias para ganhar um coração sábio, ser saciado de amor leal de manhã e ver confirmada a obra das mãos. Ligar com Tiago 4 sobre planos e a pergunta: se eu contasse os meus dias com sabedoria, o que faria diferente nesta semana?"
+  },
+  {
+   "titulo": "De onde vem o meu socorro?",
+   "passagem": [
+    "PSA",
+    121,
+    1,
+    8
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    121,
+    2
+   ],
+   "foco": "Um cântico de subida, rezado por peregrinos a caminho de Jerusalém: o salmista olha os montes e pergunta de onde vem o socorro, e responde que vem do Criador. A ideia de guardar se repete verso após verso: Deus não cochila, é sombra, guarda a saída e a entrada. Explorar o salmo como oração de viagem e de começo de dia, sem prometer que nada de ruim vai acontecer, mas que nada acontece fora do cuidado de Deus; pergunta: em que estrada eu preciso rezar este salmo agora."
+  },
+  {
+   "titulo": "Os que semeiam com lágrimas",
+   "passagem": [
+    "PSA",
+    126,
+    1,
+    6
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    126,
+    5
+   ],
+   "foco": "Um cântico de subida que olha para trás e para a frente: quando Deus trouxe o povo de volta a Sião, eles pareciam sonhar, com a boca cheia de riso. Mas a restauração ainda não está completa, e o salmo pede de novo, como torrentes que voltam ao deserto do Neguebe, e promete que quem semeia chorando volta com alegria trazendo feixes. Explorar a oração no meio do caminho, entre o que Deus já fez e o que ainda falta, e perguntar que semente eu estou plantando com lágrimas."
+  },
+  {
+   "titulo": "Sonda-me e conhece o meu coração",
+   "passagem": [
+    "PSA",
+    139,
+    1,
+    24
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     19,
+     21
+    ]
+   ],
+   "chave": [
+    "PSA",
+    139,
+    23
+   ],
+   "foco": "O salmista reconhece que Deus conhece o sentar e o levantar, cada palavra antes de ser dita, e que não há lugar, nem céu nem Seol nem trevas, onde se possa fugir da sua presença; Deus o teceu no ventre. De repente, ele explode contra os ímpios e diz que os odeia (v. 19-22), e logo depois pede: sonda-me e vê se há em mim algum caminho mau. Explorar como levar a Deus até a raiva, deixando que ele examine o próprio coração, com Romanos 12 sobre deixar a vingança com Deus; pergunta: como eu me vejo quando lembro que fui feito de modo assombroso e maravilhoso."
+  },
+  {
+   "titulo": "Tudo o que tem fôlego",
+   "passagem": [
+    "PSA",
+    150,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "REV",
+     5,
+     13,
+     13
+    ]
+   ],
+   "chave": [
+    "PSA",
+    150,
+    6
+   ],
+   "foco": "O livro termina sem pedidos, só com louvor: no santuário e nos céus, com trombeta, harpa, tamborim, dança e címbalos, e por fim tudo o que tem fôlego. Mostrar que o movimento dos Salmos vai do lamento ao louvor, não porque a dor some, mas porque a última palavra é de Deus, e ligar com o Apocalipse, em que toda criatura louva. Pergunta: qual instrumento, gesto ou lugar da minha vida pode virar louvor hoje?"
+  }
+ ]
+}

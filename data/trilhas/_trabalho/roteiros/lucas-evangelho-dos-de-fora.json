@@ -1,0 +1,292 @@
+{
+ "slug": "lucas-evangelho-dos-de-fora",
+ "title": "Lucas: o evangelho dos de fora",
+ "family": "livros",
+ "category": "jesus",
+ "icon": "heart",
+ "colors": [
+  "#1f4a4a",
+  "#336b69",
+  "#f3e6c4"
+ ],
+ "cover": "encontro",
+ "minutes": 12,
+ "description": "Catorze cenas de Lucas em que pastores, viúvas, mulheres, estrangeiros, doentes e condenados entram na história pela porta da frente.",
+ "need": "Você já se sentiu do lado de fora, ou quer aprender a olhar para quem está lá como Jesus olhava.",
+ "introducao": "Lucas escreveu com cuidado de historiador, como ele mesmo diz no prólogo, mas o que mais marca o seu evangelho é quem ganha lugar na narrativa. A notícia do nascimento chega primeiro a pastores no campo. Uma mulher anônima chora aos pés de Jesus num jantar. Uma viúva de Naim, uma mulher encurvada, dez leprosos e um homem crucificado ao lado de Jesus recebem atenção que ninguém mais dava. Lucas também é o evangelho das mulheres que seguem, da oração e do Espírito Santo. Esta trilha percorre o livro em ordem, do cântico de Maria à última bênção de Jesus, e pergunta quem ainda está do lado de fora da nossa mesa.",
+ "levar": [
+  "Reconhecer o fio de Lucas: Deus que levanta os humildes e se aproxima de quem está à margem.",
+  "Ver nas cenas de Lucas mulheres, estrangeiros e pobres como protagonistas, não como figurantes.",
+  "Trocar a pergunta \"quem merece entrar?\" por \"quem ainda não foi chamado?\"."
+ ],
+ "encerramento": "Lucas termina com Jesus abençoando os discípulos e mandando a mensagem a todas as nações, começando por Jerusalém. Os de fora, ao longo do livro, viraram de dentro. Agora a porta está aberta para o mundo, e a pergunta passa para quem leu: quem você vai convidar para entrar?",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Uma canção sobre tronos derrubados",
+   "passagem": [
+    "LUK",
+    1,
+    46,
+    55
+   ],
+   "apoio": [
+    [
+     "1SA",
+     2,
+     1,
+     8
+    ]
+   ],
+   "chave": [
+    "LUK",
+    1,
+    52
+   ],
+   "foco": "O cântico de Maria anuncia o programa do evangelho: Deus olha para a humildade da serva, derruba os poderosos dos tronos e exalta os humildes, enche de bens os famintos. Explore os ecos do cântico de Ana em 1 Samuel e como essa inversão volta em todo o livro. Sobre Maria, apresente o cântico sem entrar nas diferenças entre as tradições."
+  },
+  {
+   "titulo": "A notícia chega primeiro ao campo",
+   "passagem": [
+    "LUK",
+    2,
+    8,
+    20
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    2,
+    10
+   ],
+   "foco": "O anúncio do nascimento do Salvador vai para pastores que passavam a noite com o rebanho, gente simples e pouco considerada. Eles correm, encontram o menino na manjedoura e voltam louvando. A lição explora por que Lucas escolhe essas testemunhas e o que significa uma \"boa notícia de grande alegria, que será para todo o povo\"."
+  },
+  {
+   "titulo": "Simeão, Ana e uma luz para as nações",
+   "passagem": [
+    "LUK",
+    2,
+    25,
+    38
+   ],
+   "apoio": [
+    [
+     "ISA",
+     49,
+     6,
+     6
+    ]
+   ],
+   "chave": [
+    "LUK",
+    2,
+    32
+   ],
+   "foco": "No templo, dois idosos que esperavam há muito tempo reconhecem o menino: Simeão, que o toma nos braços e o chama de \"luz para revelação às nações\", e Ana, profetisa viúva, que fala dele a todos. Explore o lugar dos idosos e da espera paciente em Lucas, e o anúncio, desde o começo, de que a salvação alcança também os de fora de Israel."
+  },
+  {
+   "titulo": "O discurso de Nazaré",
+   "passagem": [
+    "LUK",
+    4,
+    16,
+    30
+   ],
+   "apoio": [
+    [
+     "ISA",
+     61,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "LUK",
+    4,
+    18
+   ],
+   "foco": "Na sinagoga da sua cidade, Jesus lê Isaías: boas-novas aos pobres, libertação aos cativos, vista aos cegos. A admiração vira fúria quando ele lembra que Elias e Eliseu foram enviados a uma viúva de Sarepta e a um sírio. A lição apresenta este trecho como o programa de Lucas e pergunta por que a graça aos de fora incomoda os de dentro."
+  },
+  {
+   "titulo": "Afaste-se de mim, sou pecador",
+   "passagem": [
+    "LUK",
+    5,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    5,
+    10
+   ],
+   "foco": "Depois de uma noite sem pescar nada, Simão lança as redes por causa da palavra de Jesus e quase afunda de tantos peixes. Em vez de comemorar, ele cai de joelhos e se reconhece pecador. Jesus responde \"Não tenha medo\" e o chama para pescar gente. Explore o chamado que vem justamente quando alguém se sente indigno."
+  },
+  {
+   "titulo": "Uma viúva, um caixão e a compaixão",
+   "passagem": [
+    "LUK",
+    7,
+    11,
+    17
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     17,
+     24
+    ]
+   ],
+   "chave": [
+    "LUK",
+    7,
+    13
+   ],
+   "foco": "Na porta da cidade de Naim, Jesus encontra o enterro do filho único de uma viúva, que ficava sem amparo. Ninguém pede nada: Jesus se compadece, diz \"Não chore\", toca no caixão e devolve o rapaz à mãe. Explore o eco de Elias com a viúva de Sarepta e a compaixão que toma a iniciativa."
+  },
+  {
+   "titulo": "Lágrimas nos pés, num jantar de fariseu",
+   "passagem": [
+    "LUK",
+    7,
+    36,
+    50
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    7,
+    47
+   ],
+   "foco": "Um fariseu chamado Simão convida Jesus para jantar, e uma mulher conhecida na cidade como pecadora entra, chora sobre os pés dele e os enxuga com os cabelos. Jesus conta a parábola dos dois devedores e mostra que quem foi muito perdoado ama muito. A lição trata Simão com justiça, como anfitrião que não enxergou, e pergunta como olhamos para quem chega com uma reputação."
+  },
+  {
+   "titulo": "Maria aos pés, Marta na cozinha",
+   "passagem": [
+    "LUK",
+    10,
+    38,
+    42
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    10,
+    42
+   ],
+   "foco": "Marta recebe Jesus e se desdobra no serviço; Maria se senta aos pés dele para ouvir, lugar de discípulo, que naquele tempo raramente era dado a uma mulher. Jesus responde à queixa de Marta com carinho. Explore o lugar das mulheres como discípulas em Lucas e a diferença entre servir com amor e se perder na ansiedade, sem colocar uma irmã contra a outra."
+  },
+  {
+   "titulo": "Filha de Abraão, endireitada",
+   "passagem": [
+    "LUK",
+    13,
+    10,
+    17
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    13,
+    16
+   ],
+   "foco": "Numa sinagoga, Jesus vê uma mulher encurvada havia dezoito anos, chama-a, impõe as mãos e ela se endireita. O chefe da sinagoga reclama da cura em dia de sábado, e Jesus a chama de \"filha de Abraão\". A lição explora o olhar que nota quem anda curvado e o sábado como dia de libertação, sem caricaturar o chefe da sinagoga."
+  },
+  {
+   "titulo": "Um banquete com lugares sobrando",
+   "passagem": [
+    "LUK",
+    14,
+    15,
+    24
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     8
+    ]
+   ],
+   "chave": [
+    "LUK",
+    14,
+    21
+   ],
+   "foco": "Na parábola do grande banquete, os convidados dão desculpas, e o dono da casa manda trazer pobres, aleijados, cegos e coxos das praças, e depois os que estão nas estradas. Explore a imagem do Reino como mesa farta, as desculpas que ainda usamos e quem hoje está nas estradas esperando um convite."
+  },
+  {
+   "titulo": "O rico, Lázaro e o portão",
+   "passagem": [
+    "LUK",
+    16,
+    19,
+    31
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    16,
+    25
+   ],
+   "foco": "Um rico banqueteia todos os dias, e no seu portão jaz um pobre coberto de feridas, o único personagem das parábolas de Jesus que tem nome. Depois da morte, a situação se inverte e há um abismo entre os dois. A lição lê a parábola como alerta sobre a indiferença diante de quem está à nossa porta, sem transformá-la num mapa detalhado da vida após a morte."
+  },
+  {
+   "titulo": "Dez curados, um voltou",
+   "passagem": [
+    "LUK",
+    17,
+    11,
+    19
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    17,
+    16
+   ],
+   "foco": "Na fronteira entre Samaria e Galileia, dez leprosos gritam de longe, e Jesus os manda se apresentar aos sacerdotes. No caminho são purificados, mas só um volta para agradecer, e ele é samaritano. Explore a gratidão como forma de fé, o estrangeiro que dá o exemplo e a diferença entre ser purificado e ouvir \"A sua fé o curou\"."
+  },
+  {
+   "titulo": "Hoje, no paraíso",
+   "passagem": [
+    "LUK",
+    23,
+    39,
+    49
+   ],
+   "apoio": [
+    [
+     "PSA",
+     31,
+     1,
+     5
+    ]
+   ],
+   "chave": [
+    "LUK",
+    23,
+    43
+   ],
+   "foco": "Na cruz, um dos condenados zomba, o outro pede: \"Senhor, lembra-te de mim quando entrares no teu Reino\". Jesus promete o paraíso \"hoje\". Depois, Jesus entrega o espírito ao Pai, o centurião glorifica a Deus e as mulheres observam de longe. A lição mostra que até o último momento Lucas coloca um de fora sendo acolhido, e explora a palavra \"hoje\" no evangelho."
+  },
+  {
+   "titulo": "A todas as nações, começando por Jerusalém",
+   "passagem": [
+    "LUK",
+    24,
+    36,
+    53
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    24,
+    47
+   ],
+   "foco": "O Ressuscitado aparece aos discípulos assustados, mostra as mãos e os pés, come peixe diante deles e abre o entendimento para as Escrituras. Manda anunciar arrependimento e perdão a todas as nações e os abençoa antes de ser levado ao céu. Explore como o fim de Lucas abre a porta para Atos e para os de fora do mundo inteiro."
+  }
+ ]
+}

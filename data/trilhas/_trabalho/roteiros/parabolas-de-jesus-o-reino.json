@@ -1,0 +1,260 @@
+{
+ "slug": "parabolas-de-jesus-o-reino",
+ "title": "Parábolas de Jesus: o Reino em histórias",
+ "family": "parabolas",
+ "category": "jesus",
+ "icon": "leaf",
+ "colors": [
+  "#2f4a2f",
+  "#4b6b47",
+  "#eee3bd"
+ ],
+ "cover": "campo",
+ "minutes": 12,
+ "description": "Doze parábolas sobre o Reino de Deus: sementes, fermento, vinho novo, uma figueira, uma torre, dois filhos, dinheiro, uma viúva insistente, um banquete e uma vinha.",
+ "need": "Você quer entender as histórias que Jesus contava e o que elas pedem da vida de hoje.",
+ "introducao": "Jesus raramente definia o Reino de Deus; preferia contar histórias. Falava de sementes, fermento, vinho, figueiras, patrões, filhos, banquetes e dívidas, coisas que qualquer pessoa da Galileia conhecia. As parábolas parecem simples, mas quase sempre têm uma virada que surpreende e obriga quem ouve a se posicionar. Esta trilha lê doze delas devagar, em grupos: o Reino que cresce escondido, a novidade que não cabe no velho, o custo e a urgência do convite, o dinheiro que revela o coração, a oração que insiste e o convite que pode ser recusado. Em cada uma, a pergunta é a mesma: em que personagem eu me encontro?",
+ "levar": [
+  "Ler as parábolas atento à virada que surpreende quem ouve, e não só como ilustrações morais.",
+  "Perceber que o Reino de Deus cresce de modo escondido, paciente e generoso, e pede resposta.",
+  "Deixar que as parábolas façam perguntas sobre dinheiro, graça e convite na própria vida."
+ ],
+ "encerramento": "Você ouviu doze histórias que Jesus contou à beira do lago, à mesa e na estrada. Nenhuma delas fecha todas as perguntas; elas convidam. Que o Reino continue crescendo em você como fermento na massa, mesmo quando você não vê.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "O semeador e os quatro terrenos",
+   "passagem": [
+    "MAT",
+    13,
+    1,
+    23
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    13,
+    23
+   ],
+   "foco": "Um semeador espalha a semente com generosidade, e ela cai em quatro tipos de terreno; depois Jesus explica a parábola aos discípulos. A lição destaca a generosidade de quem semeia e pergunta que obstáculos impedem a palavra de crescer em você hoje: pressa, superficialidade ou preocupações."
+  },
+  {
+   "titulo": "Trigo e joio juntos",
+   "passagem": [
+    "MAT",
+    13,
+    24,
+    30
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     36,
+     43
+    ]
+   ],
+   "chave": [
+    "MAT",
+    13,
+    30
+   ],
+   "foco": "Um inimigo semeia joio no meio do trigo, e o dono do campo manda esperar até a colheita para separar. Jesus depois explica a parábola aos discípulos; a lição fala de paciência com um mundo misturado e do risco de arrancar o trigo junto. Onde você tem pressa de separar bons e maus?"
+  },
+  {
+   "titulo": "Mostarda e fermento",
+   "passagem": [
+    "MAT",
+    13,
+    31,
+    35
+   ],
+   "apoio": [
+    [
+     "MRK",
+     4,
+     26,
+     29
+    ]
+   ],
+   "chave": [
+    "MAT",
+    13,
+    33
+   ],
+   "foco": "Um grão minúsculo vira abrigo para as aves, e um pouco de fermento escondido por uma mulher leveda toda a massa. Marcos acrescenta a semente que cresce enquanto o agricultor dorme; a lição fala de um Reino que começa pequeno e age escondido. Que trabalho seu precisa de paciência em vez de pressa?"
+  },
+  {
+   "titulo": "Vinho novo, odres novos",
+   "passagem": [
+    "MRK",
+    2,
+    18,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "MRK",
+    2,
+    22
+   ],
+   "foco": "Perguntam a Jesus por que os seus discípulos não jejuam, e ele responde com imagens de casamento, remendo e vinho novo. A lição mostra que a novidade de Jesus não cabe em formas antigas, sem desprezar as práticas de fé. Que hábito velho precisa dar lugar ao que Deus está fazendo de novo?"
+  },
+  {
+   "titulo": "Mais um ano para a figueira",
+   "passagem": [
+    "LUK",
+    13,
+    1,
+    9
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    13,
+    8
+   ],
+   "foco": "Diante de tragédias recentes, Jesus recusa a ideia de que as vítimas eram mais culpadas e chama todos à conversão; depois conta de uma figueira sem fruto que ganha mais um ano de cuidado. A lição liga urgência e paciência de Deus. Onde você precisa de mais um ano, e para quem você pode ser o agricultor que cava e aduba?"
+  },
+  {
+   "titulo": "Calcular o custo",
+   "passagem": [
+    "LUK",
+    14,
+    25,
+    33
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     44,
+     46
+    ]
+   ],
+   "chave": [
+    "LUK",
+    14,
+    28
+   ],
+   "foco": "Seguido por multidões, Jesus fala do custo de ser discípulo com duas imagens: quem constrói uma torre e o rei que vai à guerra. Em Mateus, o tesouro escondido e a pérola mostram o mesmo desprendimento com alegria. A lição trata o exagero da linguagem com cuidado e pergunta: o que seguir Jesus está custando a você?"
+  },
+  {
+   "titulo": "Os dois filhos",
+   "passagem": [
+    "MAT",
+    21,
+    28,
+    32
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    21,
+    31
+   ],
+   "foco": "Um filho diz que não vai trabalhar na vinha e depois vai; o outro diz que vai e não vai. Jesus fala aos líderes do templo e diz que cobradores de impostos e prostitutas os precedem no Reino. A lição pergunta qual é a distância entre o que você diz a Deus e o que faz."
+  },
+  {
+   "titulo": "O rico que construiu celeiros",
+   "passagem": [
+    "LUK",
+    12,
+    13,
+    21
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    12,
+    15
+   ],
+   "foco": "Alguém pede que Jesus resolva uma herança, e ele responde com a história de um homem que planeja celeiros maiores e morre naquela noite. A lição fala de cobiça e de ser rico para com Deus, sem desprezar o trabalho nem o planejamento. Em que você tem posto a sua segurança?"
+  },
+  {
+   "titulo": "O administrador esperto",
+   "passagem": [
+    "LUK",
+    16,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "LUK",
+     16,
+     19,
+     25
+    ]
+   ],
+   "chave": [
+    "LUK",
+    16,
+    10
+   ],
+   "foco": "Um administrador prestes a ser demitido reduz as dívidas dos devedores do patrão para garantir amigos. É uma parábola difícil: Jesus elogia a esperteza, não a desonestidade, e conclui que ninguém serve a dois senhores; logo depois conta do rico que ignorou Lázaro no portão. Como você usa o dinheiro em favor das pessoas?"
+  },
+  {
+   "titulo": "A viúva que não desistiu",
+   "passagem": [
+    "LUK",
+    18,
+    1,
+    8
+   ],
+   "apoio": [],
+   "chave": [
+    "LUK",
+    18,
+    1
+   ],
+   "foco": "Uma viúva insiste com um juiz injusto até conseguir justiça; Jesus contrasta o juiz com Deus, que ouve os seus. A lição fala de orar sem desanimar e de quem luta por justiça sem ter poder. Que oração você deixou de fazer por cansaço?"
+  },
+  {
+   "titulo": "O banquete de casamento",
+   "passagem": [
+    "MAT",
+    22,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "LUK",
+     14,
+     21,
+     23
+    ]
+   ],
+   "chave": [
+    "MAT",
+    22,
+    9
+   ],
+   "foco": "Um rei prepara o casamento do filho, os convidados recusam e os servos saem às encruzilhadas chamando bons e maus; no fim aparece um convidado sem traje de festa. A lição lê o convite aberto e a resposta que ele pede, sem ler a parábola contra os judeus; Lucas conta uma versão com pobres e aleijados à mesa. Que desculpa você tem dado ao convite de Deus?"
+  },
+  {
+   "titulo": "A pedra rejeitada",
+   "passagem": [
+    "LUK",
+    20,
+    9,
+    19
+   ],
+   "apoio": [
+    [
+     "ISA",
+     5,
+     1,
+     7
+    ]
+   ],
+   "chave": [
+    "LUK",
+    20,
+    17
+   ],
+   "foco": "Lavradores arrendam uma vinha, maltratam os enviados do dono e matam o filho dele; Jesus conta a parábola no templo, e os líderes percebem que fala deles. A lição não a lê como rejeição do povo judeu, mas como alerta a quem recebe uma responsabilidade e quer ser dono dela, ligando-a à canção da vinha de Isaías. O que Deus confiou a você que você trata como se fosse seu?"
+  }
+ ]
+}
