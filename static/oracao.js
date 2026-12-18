@@ -44,7 +44,28 @@
   function wake() { delete room.dataset.idle; clearTimeout(idleTimer); idleTimer = setTimeout(() => { room.dataset.idle = ""; }, 4500); }
   ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(type => addEventListener(type, wake, {passive: true}));
   wake();
-  addEventListener("keydown", event => { if (event.key === "Escape" && !document.fullscreenElement && !$(".snd")) location.assign("/"); });
+
+  /* ───── Sair: volta para onde a pessoa estava ───── */
+  // Quem veio de outra página do site volta para ela. Quem chegou de fora, por link direto ou numa aba nova, vai para o início.
+  function leave() {
+    let from = null;
+    try { from = document.referrer ? new URL(document.referrer) : null; } catch (e) { from = null; }
+    const inside = !!from && from.origin === location.origin && from.pathname !== location.pathname;
+    const target = inside ? from.href : "/";
+    // O tamanho do histórico conta também as páginas "para frente", então não prova que existe uma anterior.
+    // Onde o navegador sabe dizer (navigation.canGoBack), confia nele; senão tenta voltar e, se a página não sair, vai para o destino.
+    const nav = window.navigation;
+    if (!inside || (nav && nav.canGoBack === false)) { location.assign(target); return; }
+    const fallback = setTimeout(() => location.assign(target), 400);
+    addEventListener("pagehide", () => clearTimeout(fallback), {once: true});
+    history.back();
+  }
+  document.querySelectorAll("[data-leave]").forEach(link => link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    leave();
+  }));
+  addEventListener("keydown", event => { if (event.key === "Escape" && !document.fullscreenElement && !$(".snd")) leave(); });
 
   /* ───── Tela cheia ───── */
   const full = $("#pz-full");
