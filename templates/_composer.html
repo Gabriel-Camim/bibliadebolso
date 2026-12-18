@@ -3,7 +3,7 @@
 {% from '_face.html' import avatar %}
 {% set me = community_me() %}
 <details class="sp-composer" id="publicar" {{ 'open' if verse }}>
-<summary>{{ avatar(me.user_id, me.name, me.avatar_version, 'md') }}<span class="sp-composer-prompt">{{ 'Escreva algo para a página…' if group else 'No que você está pensando, ' ~ me.name.split(' ')[0] ~ '?' }}</span><span class="sp-composer-icons" aria-hidden="true">{{ icon('image',20) }}{{ icon('heart',20) }}</span></summary>
+<summary>{{ avatar(me.user_id, me.name, me.avatar_version, 'md') }}<span class="sp-composer-prompt">{{ ('Escreva algo para a página…' if group.kind == 'pagina' else 'Escreva algo para o grupo…') if group else 'No que você está pensando, ' ~ me.name.split(' ')[0] ~ '?' }}</span><span class="sp-composer-icons" aria-hidden="true">{{ icon('image',20) }}{{ icon('heart',20) }}</span></summary>
 <form class="sp-compose" method="post" action="{{ url_for('social.publish') }}" enctype="multipart/form-data" data-compose>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="voltar" value="{{ back or request.full_path.rstrip('?') }}">
@@ -18,10 +18,10 @@
     <button type="button" class="sp-btn" data-toggle-video>{{ icon('play',18) }}<span>Vídeo</span></button>
     {% if not group %}<label class="sp-where sp-audience"><span class="visually-hidden">Quem pode ver</span><select name="audience" data-audience>{% for key, label in AUDIENCES.items() %}<option value="{{ key }}" {{ 'selected' if key == 'amigos' }}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
     {% if group %}<input type="hidden" name="group" value="{{ group.slug }}">
-    {% elif groups %}<label class="sp-where"><span class="visually-hidden">Onde publicar</span><select name="group"><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' else '' }}</option>{% endfor %}</select></label>{% endif %}
+    {% elif groups %}<label class="sp-where"><span class="visually-hidden">Onde publicar</span><select name="group" data-where><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' else '' }}</option>{% endfor %}</select></label>{% endif %}
     <button class="button primary sp-send" type="submit">Publicar</button>
   </div>
   <input class="sp-video" name="video" type="url" placeholder="Cole o link do vídeo (YouTube, Vimeo ou arquivo .mp4)" hidden data-video>
-  <p class="sp-note" data-compose-note role="status"></p>
+  <p class="sp-note" data-compose-note role="status">{% if group %}Publicações em grupos e páginas ficam visíveis para todos por enquanto.{% endif %}</p>
 </form>
 </details>

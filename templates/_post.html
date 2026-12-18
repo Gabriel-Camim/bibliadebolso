@@ -14,7 +14,7 @@
   </header>
   {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
   {% if p.verse %}<blockquote class="sp-verse"><p>{{ p.verse.text }}</p><cite><a href="{{ url_for('bible.locate', verse_id=p.verse.id) }}">{{ p.verse.reference }}</a></cite></blockquote>{% endif %}
-  {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media', media_id=f.id) ~ '/mini' if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
+  {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media_mini', media_id=f.id) if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
   {% if p.embed %}
     {% if p.embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ p.embed[1] }}"></video>
     {% else %}<div class="sp-embed" data-embed="{{ p.embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}

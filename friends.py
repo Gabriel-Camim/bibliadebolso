@@ -447,7 +447,7 @@ def age_page():
     return render_template("social_age.html", blocked=False, error=error, next_url=target, min_age=MIN_AGE)
 
 
-_AGE_FREE = {"friends.age_page", "social.media", "social.photo"}
+_AGE_FREE = {"friends.age_page", "social.media", "social.media_mini", "social.photo"}
 
 
 @bp.before_app_request          # roda depois de accounts.load_account (o blueprint de contas é registrado antes)
@@ -468,7 +468,13 @@ def _age_gate():
     birth = prefs(get_db(), user["id"])["birthdate"]
     if not birth:
         if request.method == "POST":
-            abort(403)
+            if request.headers.get("X-Requested-With") == "fetch" or request.accept_mimetypes.best == "application/json":
+                abort(403)
+            # formulário comum (confirmar presença, criar evento): leva à pergunta de idade e volta para a página de onde veio
+            from urllib.parse import urlsplit
+            ref = urlsplit(request.referrer or "")
+            back = (ref.path + ("?" + ref.query if ref.query else "")) if ref.netloc in ("", request.host) and ref.path.startswith("/") else ""
+            return redirect(url_for("friends.age_page", next=back or url_for("social.feed")), code=303)
         return redirect(url_for("friends.age_page", next=request.full_path.rstrip("?")))
     if age(birth) < MIN_AGE:
         return render_template("social_age.html", blocked=True, min_age=MIN_AGE), 403
