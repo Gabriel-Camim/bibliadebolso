@@ -45,7 +45,7 @@
     {% else %}
     <p class="rp-muted">Você concluiu todas as trilhas disponíveis.</p>
     {% endif %}
-    {% if community_on %}
+    {% if sharing_on %}
       {% if shared %}<p class="rp-muted">{{ icon('check', 16) }} Você já compartilhou esta chegada com seus amigos.</p>
       {% else %}
       <form method="post" action="{{ url_for('achievements.share') }}" class="rp-share">

@@ -14,7 +14,7 @@
 
 {% set share_list = [] %}
 {% for m in recent %}{% if m.tier in shareable and ('c:' ~ m.slug) not in shared %}{% set _ = share_list.append(m) %}{% endif %}{% endfor %}
-{% if community_on and share_list %}
+{% if sharing_on and share_list %}
 <section class="ach-recent" aria-labelledby="ach-recent-title">
   <h2 id="ach-recent-title">Quer contar para seus amigos?</h2>
   <ul>{% for m in share_list %}<li>{{ medal(m, 40) }}<span>{{ m.title }}</span>

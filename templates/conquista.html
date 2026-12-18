@@ -15,7 +15,7 @@
         <button class="button secondary">{{ icon('bookmark',16) }} {{ 'Tirar do perfil' if item.slug in st.prefs.pinned else 'Fixar no perfil' }}</button></form>
     </div>
     {% if item.slug not in st.prefs.pinned and st.prefs.pinned|length >= max_pinned %}<p class="jr-rest">Você já fixou {{ max_pinned }}. Para fixar esta, retire uma das outras.</p>{% endif %}
-    {% if community_on and item.tier in shareable %}
+    {% if sharing_on and item.tier in shareable %}
       {% if ('c:' ~ item.slug) in shared %}<p class="jr-rest">{{ icon('check',15) }} Você já compartilhou esta conquista.</p>
       {% else %}
       <form class="ach-share" method="post" action="{{ url_for('achievements.share') }}">

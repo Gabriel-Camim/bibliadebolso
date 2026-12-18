@@ -324,3 +324,4 @@
 .sp-invite summary { cursor: pointer; font-weight: 650; }
 .sp-invite > * + * { margin-top: .6rem; }
 .sp-invite-row { display: flex; gap: .5rem; margin: 0; } .sp-invite-row input { flex: 1; min-width: 0; }
+.pf-tabs {display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}

@@ -50,6 +50,7 @@ def seed(db):
 def seed_social(db):
     """Algumas publicações, uma comunidade e uma página para a homologação não nascer vazia."""
     _seed_birthdates(db)
+    _seed_journey(db)
     if db.execute("SELECT 1 FROM posts LIMIT 1").fetchone():
         return
     now = int(time.time())
@@ -74,6 +75,56 @@ def seed_social(db):
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))
         db.execute("INSERT INTO notifications(user_id,kind,actor_id,created) VALUES(1,'pedido',4,?)", (now,))
+    _seed_marco(db)
+
+
+def _seed_journey(db):
+    """Ana tem uma jornada de exemplo: 40 dias de histórico, uma trilha concluída com caderno, outra em andamento
+    e um marco compartilhado. Serve para ver trilhas, conquistas, mascotes e o perfil sem precisar de semanas de uso."""
+    if db.execute("SELECT 1 FROM journey_events WHERE user_id=2 LIMIT 1").fetchone():
+        return
+    from datetime import timedelta
+    import journey
+    from reading_plans import PLANS
+    today = journey.today()
+    done_plan, open_plan = PLANS["paz-para-a-mente"], PLANS["jesus-em-marcos"]
+    events, plan_rows, notes = [], [], []
+    skip = {13, 14, 15, 16, 17, 18, 19, 20, 3}          # uma pausa longa (recomeço) e um dia coberto pelo descanso
+    for back in range(40, -1, -1):
+        if back in skip or back == 0:
+            continue
+        day = (today - timedelta(back)).isoformat()
+        events += [(2, day, "verse_read", str(back), 10, ""), (2, day, "quiz", "", 20, "🟩🟩🟩🟩🟥")]
+        if back % 4 == 0:
+            events.append((2, day, "mood", ("ansioso", "grato", "cansado", "alegre", "com-medo", "sem-rumo")[back // 4 % 6], 5, ""))
+    for i, reading in enumerate(done_plan.readings):
+        day = (today - timedelta(32 - i)).isoformat()
+        events.append((2, day, "plan_day", f"{done_plan.slug}:{reading.key}", 15, ""))
+        plan_rows.append((2, done_plan.slug, reading.key))
+        if i in (0, 2, 3):
+            notes.append((2, done_plan.slug, reading.key, ("Quero presença mais do que respostas.", "Entreguei a preocupação com o trabalho.",
+                                                            "Agradecer no meio do pedido mudou o tom da oração.")[(0, 2, 3).index(i)], day))
+    events.append((2, (today - timedelta(32 - len(done_plan.readings) + 1)).isoformat(), "trail_done", done_plan.slug, 30, ""))
+    for i, reading in enumerate(open_plan.readings[:3]):
+        day = (today - timedelta(3 - i if i else 4)).isoformat()
+        events.append((2, day, "plan_day", f"{open_plan.slug}:{reading.key}", 15, ""))
+        plan_rows.append((2, open_plan.slug, reading.key))
+    with db:
+        db.executemany("INSERT OR IGNORE INTO journey_events(user_id,day,kind,ref,xp,detail) VALUES(?,?,?,?,?,?)", events)
+        db.executemany("INSERT OR IGNORE INTO reading_plan_days(user_id,plan_slug,reading_key) VALUES(?,?,?)", plan_rows)
+        db.executemany("INSERT OR IGNORE INTO trail_notes(user_id,plan_slug,reading_key,body,updated) VALUES(?,?,?,?,?)", notes)
+        db.execute("INSERT OR IGNORE INTO journey_prefs(user_id, visibility) VALUES(2,'todos')")
+
+
+def _seed_marco(db):
+    """Um marco no feed: Ana compartilhou a chegada da trilha."""
+    if db.execute("SELECT 1 FROM achievement_posts LIMIT 1").fetchone():
+        return
+    now = int(time.time())
+    with db:
+        cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,created,audience) VALUES(2,NULL,0,'marco',?,NULL,?,'publico')",
+                            ("Sete dias aprendendo a entregar o que não depende de mim.", now - 900))
+        db.execute("INSERT INTO achievement_posts(post_id,user_id,ref,created) VALUES(?,2,'t:paz-para-a-mente',?)", (cursor.lastrowid, now - 900))
 
 
 def _seed_birthdates(db):

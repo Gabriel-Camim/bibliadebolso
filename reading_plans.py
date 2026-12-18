@@ -243,7 +243,7 @@ def finished_page(slug):
     import achievements as ach
     return render_template("reading_plans_done.html", plan=plan, notes=_notes(slug), start=days[0] if days else None,
                            end=days[-1] if days else None, closing=closing_verse, closing_line=line, shared=shared,
-                           upcoming=next_trail(slug, finished_rows), community_on=ach._community_ready(),
+                           upcoming=next_trail(slug, finished_rows), sharing_on=ach._community_ready(),
                            gentle=plan.category == "dor")
 
 

@@ -493,7 +493,7 @@ def page():
     recent = sorted((dict(medal(s), day=v["day"]) for s, v in st["have"].items() if s in ACHIEVEMENT_BY_SLUG and v["source"] == "ao_vivo"),
                     key=lambda m: m["day"], reverse=True)[:3]
     return render_template("conquistas.html", st=st, groups=groups, recent=recent, today=today,
-                           shared=shared_refs(db, current_user()["id"]), community_on=_community_ready(),
+                           shared=shared_refs(db, current_user()["id"]), sharing_on=_community_ready(),
                            shareable=SHAREABLE_TIERS, levels=LEVELS, mascots=MASCOTS)
 
 
@@ -507,7 +507,7 @@ def detail(slug):
     st = state()
     stats = compute_stats(st["journey"]["events"], journey.today(), _extra_counts(db, current_user()["id"]))
     item = next(i for grp in catalog(stats, st["have"]) for i in grp["items"] if i["slug"] == slug)
-    return render_template("conquista.html", st=st, item=item, community_on=_community_ready(),
+    return render_template("conquista.html", st=st, item=item, sharing_on=_community_ready(),
                            shared=shared_refs(db, current_user()["id"]), shareable=SHAREABLE_TIERS, max_pinned=MAX_PINNED)
 
 
