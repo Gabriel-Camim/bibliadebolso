@@ -42,7 +42,7 @@
 
 /* coluna central */
 .sp { padding: 0 0 3rem; }
-.sp-col { display: grid; gap: 1rem; }
+.sp-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 .sp h1 { font: 700 clamp(1.5rem, 4vw, 1.9rem)/1.15 var(--sans); letter-spacing: -.02em; margin: 0; }
 .sp h2 { font: 680 1.02rem/1.3 var(--sans); margin: .4rem 0 0; }
 .sp-seg { display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); justify-self: start; }
@@ -78,7 +78,7 @@
 .sp-name:hover { text-decoration: underline; }
 .sp-meta { font-size: .82rem; color: var(--muted); } .sp-meta a { color: inherit; text-decoration: none; } .sp-meta a:hover { text-decoration: underline; }
 .sp-body { margin: .75rem 0 .3rem; white-space: pre-line; line-height: 1.6; font-size: 1rem; overflow-wrap: anywhere; }
-.sp-actions { display: flex; align-items: center; gap: .15rem; margin-top: .6rem; padding-top: .3rem; border-top: 1px solid var(--line); }
+.sp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; margin-top: .6rem; padding-top: .3rem; border-top: 1px solid var(--line); }
 .sp-actions form { margin: 0; }
 .sp-act { display: inline-flex; gap: .4rem; align-items: center; padding: .55rem .7rem; border: 0; background: none; border-radius: .6rem; cursor: pointer; font: 600 .88rem/1 var(--sans); color: var(--ink-2); text-decoration: none; }
 .sp-act:hover, .sp-act:focus-visible { background: var(--surface-2); color: var(--ink); }
@@ -290,7 +290,7 @@
 .sp-audience select { max-width: 10rem; }
 .sp-profile { display: flex; gap: 1rem; align-items: flex-start; padding: 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
 .sp-profile > div { display: grid; gap: .45rem; justify-items: start; min-width: 0; } .sp-profile h1 { margin: 0; }
-@media (max-width: 34rem) { .sp-profile { flex-direction: column; } }
+@media (max-width: 34rem) { .sp-profile { flex-direction: column; } .sp-profile > div { align-self: stretch; } }
 .cm-main .ev { max-width: none; padding: 0 0 3rem; }
 .cm-rail[hidden] { display: none; }
 .cm a:has(> .av), .cm .sp-head a, .cm .sp-card .sp-meta a, .cm-nav a { text-decoration: none; }
@@ -739,3 +739,12 @@
 .dm-link strong { font-weight: 600; }
 .sp-shared::before { background: var(--accent, var(--gold)); }
 .dm-compose textarea:focus-visible { border-color: transparent; box-shadow: none; }
+
+/* Próximos eventos na página do grupo ou igreja */
+.grp-agenda { display: grid; gap: .5rem; margin: 0 0 1rem; }
+.grp-agenda header { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; }
+.grp-agenda h2 { margin: 0; font-size: 1.05rem; }
+.grp-events { display: grid; gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.grp-events a { display: grid; gap: .1rem; padding: .55rem .7rem; border: 1px solid var(--line, #ddd5bc); border-radius: .7rem; color: var(--ink, #1f2a22); text-decoration: none; }
+.grp-events a:hover { border-color: var(--gold, #b07a2a); }
+.grp-events small { color: var(--muted, #5d6455); }

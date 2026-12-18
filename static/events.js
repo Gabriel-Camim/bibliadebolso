@@ -8,6 +8,9 @@
     try { await navigator.clipboard.writeText(data.url); share.textContent = "Link copiado"; } catch { prompt("Copie o link:", data.url); }
   });
   document.querySelectorAll("[data-mode]").forEach(r => r.addEventListener("change", sync));
+  // Evento que se repete: o número de datas só aparece com uma frequência escolhida.
+  const repeat = document.querySelector("[data-ev-repeat]"), count = document.querySelector("[data-ev-repeat-count]");
+  if (repeat && count) repeat.addEventListener("change", () => { count.hidden = !repeat.value; });
   function sync() {
     const online = (document.querySelector("[data-mode]:checked") || {}).value === "online";
     document.querySelectorAll("[data-presencial]").forEach(el => { el.hidden = online; });
@@ -100,7 +103,7 @@
       a.href = p.url;
       const w = document.createElement("span"); w.className = "ev-when"; w.textContent = p.when;
       const t = document.createElement("strong"); t.textContent = p.title;
-      const m = document.createElement("span"); m.className = "ev-meta"; m.textContent = (p.online ? "Online" : p.place) + (p.going ? ` · ${p.going} confirmado${p.going === 1 ? "" : "s"}` : "");
+      const m = document.createElement("span"); m.className = "ev-meta"; m.textContent = (p.online ? "Online" : p.place) + (p.by ? ` · por ${p.by}` : "") + (p.going ? ` · ${p.going} confirmado${p.going === 1 ? "" : "s"}` : "");
       a.append(w, t, m); li.append(a); li.dataset.id = p.id; list.append(li);
     }
   }
@@ -140,6 +143,8 @@
   const later = () => { clearTimeout(timer); timer = setTimeout(() => load(false), 350); };
   map.on("load", () => { load(true).then(() => { first = false; map.on("moveend", later); }); });
   filters.addEventListener("change", () => load(false));
+  const words = filters.querySelector("input[name=q]");
+  words && words.addEventListener("input", later);
   filters.addEventListener("submit", e => e.preventDefault());
   const go = async () => { const hit = await search(searchInput); if (hit) map.flyTo({center: [hit.lng, hit.lat], zoom: 12}); };
   goBtn && goBtn.addEventListener("click", go);

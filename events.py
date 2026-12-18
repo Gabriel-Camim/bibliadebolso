@@ -49,9 +49,15 @@ def init_events(db):
         );
     """)
     have = {r["name"] for r in db.execute("PRAGMA table_info(events)")}
-    for column, ddl in (("online", "INTEGER NOT NULL DEFAULT 0"), ("live_ref", "TEXT NOT NULL DEFAULT ''"), ("live_on", "INTEGER NOT NULL DEFAULT 0")):
+    for column, ddl in (("online", "INTEGER NOT NULL DEFAULT 0"), ("live_ref", "TEXT NOT NULL DEFAULT ''"), ("live_on", "INTEGER NOT NULL DEFAULT 0"),
+                        ("group_id", "INTEGER REFERENCES groups(id) ON DELETE SET NULL"),   # organizado em nome de uma igreja ou grupo
+                        ("series_id", "INTEGER")):                                           # datas de um evento que se repete
         if column not in have:
             db.execute(f"ALTER TABLE events ADD COLUMN {column} {ddl}")
+    if "reminded" not in {r["name"] for r in db.execute("PRAGMA table_info(event_rsvps)")}:
+        db.execute("ALTER TABLE event_rsvps ADD COLUMN reminded INTEGER NOT NULL DEFAULT 0")
+    db.execute("CREATE INDEX IF NOT EXISTS events_series ON events(series_id, starts_at)")
+    db.execute("CREATE INDEX IF NOT EXISTS events_group ON events(group_id, starts_at)")
 
 
 def _now():
@@ -97,12 +103,108 @@ def _public_point(event, see):
 def _pin(event, see, going_count):
     lat, lng = _public_point(event, see)
     return {"id": event["id"], "title": event["title"], "cat": event["category"], "lat": lat, "lng": lng, "online": bool(event["online"]),
-            "when": quando(event["starts_at"]), "place": event["place"], "going": going_count,
+            "when": quando(event["starts_at"]), "place": event["place"], "going": going_count, "by": event["group_name"] or "",
             "url": url_for("events.detail", event_id=event["id"])}
 
 
-_SELECT = """SELECT e.*, u.name AS organizer, (SELECT count(*) FROM event_rsvps r WHERE r.event_id=e.id AND r.status='vou') AS going
-             FROM events e JOIN users u ON u.id=e.user_id"""
+_SELECT = """SELECT e.*, u.name AS organizer, gr.name AS group_name, gr.slug AS group_slug, gr.kind AS group_kind,
+             (SELECT count(*) FROM event_rsvps r WHERE r.event_id=e.id AND r.status='vou') AS going,
+             (SELECT count(*) FROM event_rsvps r WHERE r.event_id=e.id AND r.status='espera') AS waiting
+             FROM events e JOIN users u ON u.id=e.user_id LEFT JOIN groups gr ON gr.id=e.group_id AND gr.hidden=0"""
+REPEATS = {"": "Não se repete", "semanal": "Toda semana", "quinzenal": "A cada 15 dias", "mensal": "Todo mês"}
+MAX_REPEAT = 12
+
+
+def staff_groups(db, user):
+    """Igrejas, páginas e grupos em que a pessoa é da equipe: pode organizar eventos em nome deles."""
+    if not user:
+        return []
+    return db.execute("""SELECT g.id, g.slug, g.name, g.kind FROM groups g JOIN group_members m ON m.group_id=g.id
+                         WHERE m.user_id=? AND m.role IN ('dono','mod') AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
+
+
+def can_manage(db, event, user, site_owner=True):
+    """Quem criou, a equipe da igreja/grupo que organiza e (salvo na transmissão) o dono do site."""
+    if not user:
+        return False
+    if user["id"] == event["user_id"] or (site_owner and _is_owner(user)):
+        return True
+    return bool(event["group_id"] and db.execute("SELECT 1 FROM group_members WHERE group_id=? AND user_id=? AND role IN ('dono','mod')",
+                                                 (event["group_id"], user["id"])).fetchone())
+
+
+def _shift(start, repeat, n):
+    """n-ésima data de uma série (horário de Brasília). Mensal: mesmo dia do mês; se o mês não tem o dia, o último dia."""
+    if repeat == "semanal":
+        return start + timedelta(days=7 * n)
+    if repeat == "quinzenal":
+        return start + timedelta(days=14 * n)
+    month = start.month - 1 + n
+    year, month = start.year + month // 12, month % 12 + 1
+    import calendar
+    return start.replace(year=year, month=month, day=min(start.day, calendar.monthrange(year, month)[1]))
+
+
+def _promote(db, event_id):
+    """Abriu vaga: quem está há mais tempo na lista de espera passa a confirmado e recebe aviso. Chamar dentro de transação."""
+    event = db.execute("SELECT capacity, (SELECT count(*) FROM event_rsvps WHERE event_id=? AND status='vou') AS going FROM events WHERE id=?",
+                       (event_id, event_id)).fetchone()
+    if not event:
+        return []
+    free = (event["capacity"] - event["going"]) if event["capacity"] else 10 ** 6
+    moved = []
+    for r in db.execute("SELECT user_id FROM event_rsvps WHERE event_id=? AND status='espera' ORDER BY created, rowid LIMIT ?",
+                        (event_id, max(0, min(free, 500)))).fetchall():
+        db.execute("UPDATE event_rsvps SET status='vou', reminded=0 WHERE event_id=? AND user_id=?", (event_id, r["user_id"]))
+        _notify(db, r["user_id"], "evento_vaga", event_id)
+        moved.append(r["user_id"])
+    return moved
+
+
+def _notify(db, user_id, kind, event_id):
+    import friends
+    friends.notify(db, user_id, kind, None, event_id)
+
+
+def flush_reminders(now=None, send=None):
+    """Lembrete um dia antes para quem confirmou: aviso no sino e, se a pessoa aceita e-mails da comunidade, um e-mail.
+    Roda na rotina agendada (/loja/tarefas e /comunidade/tarefas)."""
+    import social_mail
+    db = get_db()
+    now = now or _now()
+    send = send or social_mail._send
+    base = (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/")
+    rows = db.execute("""SELECT r.event_id, r.user_id, e.title, e.starts_at, e.place, e.online, u.email, u.name FROM event_rsvps r
+                         JOIN events e ON e.id=r.event_id JOIN users u ON u.id=r.user_id AND u.disabled=0
+                         WHERE r.status='vou' AND r.reminded=0 AND e.cancelled=0 AND e.hidden=0 AND e.starts_at BETWEEN ? AND ?
+                         LIMIT 500""", (now, now + 26 * 3600)).fetchall()
+    sent = 0
+    for r in rows:
+        with db:
+            db.execute("UPDATE event_rsvps SET reminded=1 WHERE event_id=? AND user_id=?", (r["event_id"], r["user_id"]))
+            _notify(db, r["user_id"], "evento_lembrete", r["event_id"])
+        p = social_mail.prefs(db, r["user_id"])
+        if not r["email"] or p["mode"] == "nunca" or "eventos" not in p["topic_set"]:
+            continue
+        with db:
+            social_mail._ensure(db, r["user_id"])
+        token = social_mail.prefs(db, r["user_id"])["token"]
+        first = (r["name"] or "").split(" ")[0] or "Olá"
+        where = "Online" if r["online"] else r["place"]
+        text = (f"{first}, lembrete do evento que você confirmou:\n\n{r['title']}\n{quando(r['starts_at'])} · {where}\n\n"
+                f"Ver detalhes: {base}{url_for('events.detail', event_id=r['event_id'])}\n\n—\n"
+                f"Não quer mais lembretes por e-mail? {base}/comunidade/perfil#avisos-email\n"
+                f"Parar de receber e-mails da comunidade: {base}/comunidade/email/sair/{token}")
+        sent += 1 if send(r["email"], f"Lembrete: {r['title']}"[:120], text, f"{base}/comunidade/email/sair/{token}") else 0
+    return {"lembretes": len(rows), "emails": sent}
+
+
+def group_events(group_id, limit=4):
+    """Próximos eventos organizados por uma igreja ou grupo (para a página dele)."""
+    if not group_id:
+        return []
+    return get_db().execute(_SELECT + " WHERE e.group_id=? AND e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?) >= ? ORDER BY e.starts_at LIMIT ?",
+                            (group_id, DEFAULT_LEN, _now(), limit)).fetchall()
 
 
 def _window(name):
@@ -132,6 +234,21 @@ def _upcoming(db, args):
             params += [w, e]
     except (KeyError, ValueError):
         pass
+    text = " ".join((args.get("q") or "").split())[:60]
+    if text:
+        sql += " AND (e.title LIKE ? OR e.description LIKE ? OR e.place LIKE ? OR gr.name LIKE ?)"
+        params += [f"%{text}%"] * 4
+    org = args.get("org", "")
+    if org == "igreja":
+        sql += " AND e.group_id IN (SELECT group_id FROM church_profiles)"
+    elif org == "grupo":
+        sql += " AND e.group_id IS NOT NULL AND e.group_id NOT IN (SELECT group_id FROM church_profiles)"
+    elif org == "pessoa":
+        sql += " AND e.group_id IS NULL"
+    user = current_user()
+    if args.get("meus") and user:
+        sql += " AND e.id IN (SELECT event_id FROM event_rsvps WHERE user_id=? AND status IN ('vou','espera','talvez'))"
+        params.append(user["id"])
     mode = args.get("modo", "")
     if mode == "online":
         sql += " AND e.online=1"
@@ -155,7 +272,8 @@ def index():
     db = get_db()
     rows = _upcoming(db, request.args)
     return render_template("events.html", mode=request.args.get("modo", ""), events=rows, categories=CATEGORIES, quando=quando, cat=request.args.get("cat", ""),
-                           when=request.args.get("quando", ""), map=_map_attrs())
+                           when=request.args.get("quando", ""), map=_map_attrs(), q=request.args.get("q", ""), org=request.args.get("org", ""),
+                           meus=bool(request.args.get("meus")))
 
 
 @bp.get("/eventos/dados")
@@ -172,11 +290,11 @@ def data():
 
 def _form_values(form):
     return {k: form.get(k, "") for k in ("title", "description", "category", "date", "time", "end_time", "place", "address", "lat", "lng",
-                                         "capacity", "privacy", "mode", "live_url")}
+                                         "capacity", "privacy", "mode", "live_url", "group", "repeat", "repeat_count")}
 
 
-def _validate(form, editing=False):
-    """Devolve (campos, erro). Datas e horas são de Brasília."""
+def _validate(form, editing=False, groups=()):
+    """Devolve (campos, erro). Datas e horas são de Brasília. `groups`: onde a pessoa pode organizar em nome."""
     title = _clean(form.get("title"), 90)
     if len(title) < 4:
         return None, "Dê um título ao evento (pelo menos 4 letras)."
@@ -224,7 +342,20 @@ def _validate(form, editing=False):
         if not form["capacity"].strip().isdigit() or not (1 <= int(form["capacity"]) <= 100000):
             return None, "O limite de vagas deve ser um número entre 1 e 100000."
         capacity = int(form["capacity"])
-    return {"title": title, "description": _clean(form.get("description"), 2000), "category": category, "starts_at": start_ts,
+    group_id = None
+    if form.get("group"):
+        match = [g for g in groups if g["slug"] == form["group"]]
+        if not match:
+            return None, "Você só pode organizar em nome de uma igreja ou grupo em que está na equipe."
+        group_id = match[0]["id"]
+    repeat = form.get("repeat") if form.get("repeat") in REPEATS else ""
+    count = 1
+    if repeat and not editing:
+        count = int(form["repeat_count"]) if (form.get("repeat_count") or "").isdigit() else 0
+        if not 2 <= count <= MAX_REPEAT:
+            return None, f"Escolha de 2 a {MAX_REPEAT} datas para o evento que se repete."
+    return {"group_id": group_id, "repeat": repeat, "count": count,
+            "title": title, "description": _clean(form.get("description"), 2000), "category": category, "starts_at": start_ts,
             "ends_at": end_ts, "place": place, "address": "" if online else _clean(form.get("address"), 160), "lat": round(lat, 6), "lng": round(lng, 6),
             "exact": 0 if (form.get("privacy") == "confirmados" and not online) else 1, "capacity": capacity, "online": int(online), "live_ref": live_ref}, None
 
@@ -245,7 +376,8 @@ def _live_url(ref):
 def _blank():
     tomorrow = datetime.now(BRT) + timedelta(days=1)
     return {"title": "", "description": "", "category": "culto", "date": tomorrow.strftime("%Y-%m-%d"), "time": "19:00", "end_time": "",
-            "place": "", "address": "", "lat": "", "lng": "", "capacity": "", "privacy": "todos", "mode": "presencial", "live_url": ""}
+            "place": "", "address": "", "lat": "", "lng": "", "capacity": "", "privacy": "todos", "mode": "presencial", "live_url": "",
+            "group": request.args.get("grupo", ""), "repeat": "", "repeat_count": "4"}
 
 
 @bp.route("/eventos/novo", methods=["GET", "POST"])
@@ -259,24 +391,37 @@ def create():
     values = _blank()
     if request.method == "POST":
         values = _form_values(request.form)
-        recent = db.execute("SELECT count(*) AS n FROM events WHERE user_id=? AND created>?", (user["id"], _now() - 86400)).fetchone()["n"]
-        fields, error = _validate(request.form)
+        # uma série conta como um evento só no limite do dia
+        recent = db.execute("SELECT count(DISTINCT coalesce(series_id, id)) AS n FROM events WHERE user_id=? AND created>?",
+                            (user["id"], _now() - 86400)).fetchone()["n"]
+        fields, error = _validate(request.form, groups=staff_groups(db, user))
         if recent >= MAX_PER_DAY:
             error = f"Você já criou {MAX_PER_DAY} eventos hoje. Tente de novo amanhã."
         if error:
             flash(error)
         else:
+            first_id = None
+            start = datetime.fromtimestamp(fields["starts_at"], BRT)
+            length = (fields["ends_at"] - fields["starts_at"]) if fields["ends_at"] else None
             with db:
-                cursor = db.execute("""INSERT INTO events(user_id,title,description,category,starts_at,ends_at,place,address,lat,lng,exact,capacity,created,online,live_ref)
-                                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                                    (user["id"], fields["title"], fields["description"], fields["category"], fields["starts_at"], fields["ends_at"],
-                                     fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"], _now(),
-                                     fields["online"], fields["live_ref"]))
-                db.execute("INSERT OR IGNORE INTO event_rsvps(event_id,user_id,status,created) VALUES(?,?,?,?)",
-                           (cursor.lastrowid, user["id"], "vou", _now()))
-            flash("Evento criado. Compartilhe o link com quem você quer convidar.")
-            return redirect(url_for("events.detail", event_id=cursor.lastrowid), code=303)
-    return render_template("event_form.html", v=values, categories=CATEGORIES, editing=None, map=_map_attrs())
+                for n in range(fields["count"]):
+                    begins = int(_shift(start, fields["repeat"], n).timestamp()) if n else fields["starts_at"]
+                    cursor = db.execute("""INSERT INTO events(user_id,title,description,category,starts_at,ends_at,place,address,lat,lng,exact,capacity,created,
+                                           online,live_ref,group_id,series_id) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                                        (user["id"], fields["title"], fields["description"], fields["category"], begins,
+                                         begins + length if length else None, fields["place"], fields["address"], fields["lat"], fields["lng"],
+                                         fields["exact"], fields["capacity"], _now(), fields["online"], fields["live_ref"], fields["group_id"], first_id))
+                    if first_id is None:
+                        first_id = cursor.lastrowid
+                        if fields["count"] > 1:
+                            db.execute("UPDATE events SET series_id=? WHERE id=?", (first_id, first_id))
+                    db.execute("INSERT OR IGNORE INTO event_rsvps(event_id,user_id,status,created) VALUES(?,?,?,?)",
+                               (cursor.lastrowid, user["id"], "vou", _now()))
+            flash(f"Evento criado com {fields['count']} datas. Cada data tem a própria lista de presença." if fields["count"] > 1
+                  else "Evento criado. Compartilhe o link com quem você quer convidar.")
+            return redirect(url_for("events.detail", event_id=first_id), code=303)
+    return render_template("event_form.html", v=values, categories=CATEGORIES, editing=None, map=_map_attrs(),
+                           groups=staff_groups(db, user), repeats=REPEATS, max_repeat=MAX_REPEAT)
 
 
 def _load(db, event_id):
@@ -294,28 +439,44 @@ def edit(event_id):
     db = get_db()
     user = current_user()
     event = _load(db, event_id)
-    if not (user["id"] == event["user_id"] or _is_owner(user)):
+    if not can_manage(db, event, user):
         abort(403)
+    groups = list(staff_groups(db, user))
+    if event["group_id"] and not any(g["id"] == event["group_id"] for g in groups) and event["group_slug"]:
+        groups.append({"id": event["group_id"], "slug": event["group_slug"], "name": event["group_name"], "kind": event["group_kind"]})
     start = datetime.fromtimestamp(event["starts_at"], BRT)
     values = {"title": event["title"], "description": event["description"], "category": event["category"], "date": start.strftime("%Y-%m-%d"),
               "time": start.strftime("%H:%M"), "end_time": datetime.fromtimestamp(event["ends_at"], BRT).strftime("%H:%M") if event["ends_at"] else "",
               "place": event["place"], "address": event["address"], "lat": str(event["lat"]), "lng": str(event["lng"]),
               "capacity": str(event["capacity"] or ""), "privacy": "todos" if event["exact"] else "confirmados",
-              "mode": "online" if event["online"] else "presencial", "live_url": _live_url(event["live_ref"])}
+              "mode": "online" if event["online"] else "presencial", "live_url": _live_url(event["live_ref"]),
+              "group": event["group_slug"] or "", "repeat": "", "repeat_count": ""}
     if request.method == "POST":
         values = _form_values(request.form)
-        fields, error = _validate(request.form, editing=True)
+        fields, error = _validate(request.form, editing=True, groups=groups)
         if error:
             flash(error)
         else:
+            following = request.form.get("serie") == "proximas" and event["series_id"]
             with db:
-                db.execute("""UPDATE events SET title=?,description=?,category=?,starts_at=?,ends_at=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?,online=?,live_ref=?
+                db.execute("""UPDATE events SET title=?,description=?,category=?,starts_at=?,ends_at=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?,online=?,live_ref=?,group_id=?
                               WHERE id=?""", (fields["title"], fields["description"], fields["category"], fields["starts_at"], fields["ends_at"],
                                               fields["place"], fields["address"], fields["lat"], fields["lng"], fields["exact"], fields["capacity"],
-                                              fields["online"], fields["live_ref"], event_id))
-            flash("Evento atualizado.")
+                                              fields["online"], fields["live_ref"], fields["group_id"], event_id))
+                _promote(db, event_id)                     # mais vagas: a lista de espera anda
+                if following:                              # as próximas datas da série recebem tudo, menos a data
+                    later = [r["id"] for r in db.execute("SELECT id FROM events WHERE series_id=? AND starts_at>? AND id!=?",
+                                                          (event["series_id"], event["starts_at"], event_id))]
+                    for other in later:
+                        db.execute("""UPDATE events SET title=?,description=?,category=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?,online=?,live_ref=?,group_id=?
+                                      WHERE id=?""", (fields["title"], fields["description"], fields["category"], fields["place"], fields["address"],
+                                                      fields["lat"], fields["lng"], fields["exact"], fields["capacity"], fields["online"], fields["live_ref"],
+                                                      fields["group_id"], other))
+                        _promote(db, other)
+            flash("Evento e próximas datas atualizados." if following else "Evento atualizado.")
             return redirect(url_for("events.detail", event_id=event_id), code=303)
-    return render_template("event_form.html", v=values, categories=CATEGORIES, editing=event, map=_map_attrs())
+    return render_template("event_form.html", v=values, categories=CATEGORIES, editing=event, map=_map_attrs(), groups=groups,
+                           repeats=REPEATS, max_repeat=MAX_REPEAT)
 
 
 @bp.get("/eventos/<int:event_id>")
@@ -331,14 +492,24 @@ def detail(event_id):
                           WHERE r.event_id=? AND r.status='vou' ORDER BY r.created LIMIT 12""", (event_id,)).fetchall()
     maybe = db.execute("SELECT count(*) AS n FROM event_rsvps WHERE event_id=? AND status='talvez'", (event_id,)).fetchone()["n"]
     full = bool(event["capacity"]) and event["going"] >= event["capacity"] and not (mine and mine["status"] == "vou")
-    is_owner = bool(user and (user["id"] == event["user_id"] or _is_owner(user)))
+    position = None
+    if mine and mine["status"] == "espera":
+        position = db.execute("""SELECT count(*) AS n FROM event_rsvps WHERE event_id=? AND status='espera'
+                                 AND (created < (SELECT created FROM event_rsvps WHERE event_id=? AND user_id=?)
+                                      OR (created = (SELECT created FROM event_rsvps WHERE event_id=? AND user_id=?) AND rowid <=
+                                          (SELECT rowid FROM event_rsvps WHERE event_id=? AND user_id=?)))""",
+                              (event_id, event_id, user["id"], event_id, user["id"], event_id, user["id"])).fetchone()["n"]
+    series = db.execute("SELECT id, starts_at, cancelled FROM events WHERE series_id=? AND hidden=0 AND starts_at>=? ORDER BY starts_at LIMIT 13",
+                        (event["series_id"], _now() - DEFAULT_LEN)).fetchall() if event["series_id"] else []
+    is_owner = can_manage(db, event, user)
+    can_live = can_manage(db, event, user, site_owner=False)
     organizer = bool(user and user["id"] == event["user_id"])
     from social import video_embed
     embed = video_embed(event["live_ref"]) if event["live_ref"] else None
     import gallery
     photos = gallery.preview(db, "evento", event_id, limit=3)
     return render_template("event_detail.html", e=event, quando=quando, photo_albums=photos, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
-                           going=going, maybe=maybe, full=full, is_owner=is_owner, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),
+                           going=going, maybe=maybe, full=full, is_owner=is_owner, can_live=can_live, position=position, series=series, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),
                            watch=see or organizer, finished=_end(event) < _now(), reasons=REPORT_REASONS,
                            map=_map_attrs(), first_name=lambda n: (n or "").split(" ")[0])
 
@@ -355,16 +526,26 @@ def rsvp(event_id):
         flash("Este evento não está mais aberto para confirmações.")
     elif status == "nao":
         with db:
+            current = db.execute("SELECT status FROM event_rsvps WHERE event_id=? AND user_id=?", (event_id, user["id"])).fetchone()
             db.execute("DELETE FROM event_rsvps WHERE event_id=? AND user_id=?", (event_id, user["id"]))
-        flash("Presença removida.")
+            if current and current["status"] == "vou":
+                _promote(db, event_id)
+        flash("Você saiu da lista de espera." if current and current["status"] == "espera" else "Presença removida.")
     elif status in ("vou", "talvez"):
         current = db.execute("SELECT status FROM event_rsvps WHERE event_id=? AND user_id=?", (event_id, user["id"])).fetchone()
-        if status == "vou" and event["capacity"] and event["going"] >= event["capacity"] and not (current and current["status"] == "vou"):
-            flash("As vagas deste evento acabaram.")
+        if status == "vou" and current and current["status"] == "espera":
+            flash("Você já está na lista de espera. Se abrir uma vaga, a presença é confirmada e você recebe um aviso.")
+        elif status == "vou" and event["capacity"] and event["going"] >= event["capacity"] and not (current and current["status"] == "vou"):
+            with db:   # vagas esgotadas: entra na lista de espera, por ordem de chegada
+                db.execute("INSERT INTO event_rsvps(event_id,user_id,status,created) VALUES(?,?,'espera',?) "
+                           "ON CONFLICT(event_id,user_id) DO UPDATE SET status='espera', created=excluded.created", (event_id, user["id"], _now()))
+            flash("As vagas acabaram. Você entrou na lista de espera e recebe um aviso se abrir uma vaga.")
         else:
             with db:
                 db.execute("INSERT INTO event_rsvps(event_id,user_id,status,created) VALUES(?,?,?,?) ON CONFLICT(event_id,user_id) DO UPDATE SET status=excluded.status",
                            (event_id, user["id"], status, _now()))
+                if current and current["status"] == "vou" and status == "talvez":
+                    _promote(db, event_id)
             flash("Presença confirmada." if status == "vou" else "Marcado como “talvez”.")
     return redirect(url_for("events.detail", event_id=event_id), code=303)
 
@@ -377,7 +558,7 @@ def live(event_id):
     db = get_db()
     user = current_user()
     event = _load(db, event_id)
-    if user["id"] != event["user_id"]:
+    if not can_manage(db, event, user, site_owner=False):
         abort(403)
     action = request.form.get("acao")
     try:
@@ -412,11 +593,19 @@ def cancel(event_id):
     db = get_db()
     user = current_user()
     event = _load(db, event_id)
-    if not (user["id"] == event["user_id"] or _is_owner(user)):
+    if not can_manage(db, event, user):
         abort(403)
+    ids = [event_id]
+    if request.form.get("serie") == "proximas" and event["series_id"]:
+        ids += [r["id"] for r in db.execute("SELECT id FROM events WHERE series_id=? AND starts_at>? AND cancelled=0",
+                                            (event["series_id"], event["starts_at"]))]
     with db:
-        db.execute("UPDATE events SET cancelled=1, live_on=0 WHERE id=?", (event_id,))
-    flash("Evento cancelado. Ele sai do mapa.")
+        for one in ids:
+            db.execute("UPDATE events SET cancelled=1, live_on=0 WHERE id=?", (one,))
+            for r in db.execute("SELECT user_id FROM event_rsvps WHERE event_id=? AND status IN ('vou','espera','talvez') AND user_id!=?",
+                                (one, user["id"])).fetchall():
+                _notify(db, r["user_id"], "evento_cancelado", one)
+    flash("Evento e próximas datas cancelados." if len(ids) > 1 else "Evento cancelado. Ele sai do mapa.")
     return redirect(url_for("events.detail", event_id=event_id), code=303)
 
 
@@ -473,3 +662,7 @@ def geocode():
         _geo_cache.clear()
     _geo_cache[key] = (time.time(), found)
     return jsonify(results=found)
+
+
+bp.add_app_template_global(group_events, "group_events")
+bp.add_app_template_global(quando, "quando_evento")

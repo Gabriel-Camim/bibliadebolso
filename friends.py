@@ -402,7 +402,9 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo", "grupo_dono": "passou para você a responsabilidade pelo grupo",
              "curso_concluido": "concluiu o seu curso",
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
-             "igreja_cargo": "registrou o seu cargo na igreja"}
+             "igreja_cargo": "registrou o seu cargo na igreja",
+             "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
+             "evento_cancelado": "foi cancelado pela organização."}
 
 
 @bp.get("/comunidade/avisos")
@@ -411,8 +413,10 @@ def notifications_page():
     gate()
     db = get_db()
     me = current_user()
-    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name FROM notifications n
+    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
+                         ev.title AS event_title FROM notifications n
                          LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
+                         LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

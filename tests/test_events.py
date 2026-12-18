@@ -91,8 +91,8 @@ class EventsTest(unittest.TestCase):
         # a organizadora já ocupa a única vaga
         self.beto.post(f"/eventos/{event_id}/presenca", data={"csrf_token": "tok", "status": "vou"})
         with self.app.app_context():
-            n = get_db().execute("SELECT count(*) AS n FROM event_rsvps WHERE event_id=? AND user_id=3", (event_id,)).fetchone()["n"]
-        self.assertEqual(n, 0)
+            row = get_db().execute("SELECT status FROM event_rsvps WHERE event_id=? AND user_id=3", (event_id,)).fetchone()
+        self.assertEqual(row["status"], "espera")                  # lotado: entra na lista de espera
         self.beto.post(f"/eventos/{event_id}/presenca", data={"csrf_token": "tok", "status": "talvez"})
         # denúncia vira item na fila do admin e o dono oculta
         self.beto.post(f"/eventos/{event_id}/denunciar", data={"csrf_token": "tok", "reason": "spam"})

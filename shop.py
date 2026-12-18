@@ -1780,6 +1780,11 @@ def scheduled_tasks():
         result["comunidade"] = social_mail.flush()
     except Exception:                       # a loja não para por causa da comunidade
         current_app.logger.warning("Falha ao enviar os avisos da comunidade por e-mail.")
+    try:                                    # lembrete um dia antes dos eventos confirmados
+        import events
+        result["eventos"] = events.flush_reminders()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar os lembretes de eventos.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()
