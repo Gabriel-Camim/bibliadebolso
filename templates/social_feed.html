@@ -8,9 +8,11 @@
   <div class="sp-col">
     {% if g.user %}{% include '_composer.html' %}
     {% else %}<div class="sp-cta"><strong>Faça parte da comunidade.</strong> Entre para publicar, orar uns pelos outros e seguir igrejas e grupos. <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
+    {% if people %}<aside class="sp-suggest" aria-labelledby="sp-suggest-h"><div class="sp-suggest-head"><h2 id="sp-suggest-h">Pessoas que talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Ver todas</a></div>
+      <ul>{% for x in people %}<li>{% include '_person.html' %}</li>{% endfor %}</ul></aside>{% endif %}
     {% for p in posts %}{{ card(p, reasons) }}
-    {% else %}<p class="sp-empty">{{ 'Você ainda não segue ninguém. Visite perfis e grupos e toque em Seguir ou Participar.' if tab == 'seguindo' else 'Ainda não há publicações. Seja o primeiro a compartilhar.' }}</p>{% endfor %}
-    {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.feed', aba=(tab if tab == 'seguindo' else None), antes=more) }}">Ver publicações mais antigas</a></p>{% endif %}
+    {% else %}<p class="sp-empty">{{ 'Ainda não há publicações dos seus amigos e grupos. Veja sugestões em Pessoas ou participe de um grupo.' if tab == 'amigos' else 'Ainda não há publicações. Seja o primeiro a compartilhar.' }}</p>{% endfor %}
+    {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.feed', aba=(tab if tab == 'amigos' else None), antes=more) }}">Ver publicações mais antigas</a></p>{% endif %}
   </div>
 </section>
 {% endblock %}

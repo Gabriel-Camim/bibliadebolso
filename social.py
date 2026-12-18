@@ -17,6 +17,7 @@ from accounts import _is_owner, current_user, login_required
 from community import REPORT_REASONS, gate, report
 from core import get_db
 import panel
+import friends
 
 bp = Blueprint("social", __name__)
 
@@ -70,6 +71,9 @@ def init_social(db):
         );
         CREATE INDEX IF NOT EXISTS post_comments_post ON post_comments(post_id, id);
     """)
+    have = {r["name"] for r in db.execute("PRAGMA table_info(posts)")}
+    if "audience" not in have:     # publicações antigas continuam públicas; as novas nascem para amigos
+        db.execute("ALTER TABLE posts ADD COLUMN audience TEXT NOT NULL DEFAULT 'publico'")
 
 
 def _now():
@@ -191,8 +195,8 @@ def _posts(db, user, where="", params=(), before=None, limit=PAGE):
              (SELECT count(*) FROM post_comments c WHERE c.post_id=p.id AND c.hidden=0) AS comments,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id AND l.user_id=?) AS liked
              FROM posts p JOIN users u ON u.id=p.user_id LEFT JOIN user_profiles pr ON pr.user_id=p.user_id LEFT JOIN groups g ON g.id=p.group_id
-             WHERE p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0)"""
-    args = [user["id"] if user else 0]
+             WHERE p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0) AND """ + friends.VISIBLE_SQL
+    args = [user["id"] if user else 0, *friends.visible_args(user)]
     if where:
         sql += " AND (" + where + ")"
         args += list(params)
@@ -267,20 +271,21 @@ def feed():
     gate()
     db = get_db()
     user = current_user()
-    tab = "seguindo" if request.args.get("aba") == "seguindo" and user else "recentes"
+    tab = "amigos" if request.args.get("aba") in ("amigos", "seguindo") and user else "todos"
     before = request.args.get("antes", type=int)
     where, params = "", ()
-    if tab == "seguindo":
-        where = """p.user_id=? OR p.user_id IN (SELECT target_id FROM follows WHERE follower_id=?)
+    if tab == "amigos":
+        where = """p.user_id=? OR p.user_id IN (SELECT f FROM friend_edges WHERE u=?) OR p.user_id IN (SELECT target_id FROM follows WHERE follower_id=?)
                    OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id=?)"""
-        params = (user["id"],) * 3
+        params = (user["id"],) * 4
     posts, more = _posts(db, user, where, params, before)
     verse = None
     if request.args.get("versiculo", type=int):
         verse = corpus.verse_by_id(request.args.get("versiculo", type=int))
     ctx = _compose_context(db, user) if user else {"groups": []}
+    people = friends.suggestions(db, user["id"], limit=3) if user else []
     return render_template("social_feed.html", posts=posts, more=more, tab=tab, verse=verse, reasons=REPORT_REASONS, section="feed",
-                           video_embed=video_embed, **ctx)
+                           video_embed=video_embed, people=people, **ctx)
 
 
 @bp.post("/comunidade/publicar")
@@ -296,6 +301,7 @@ def publish():
         back = url_for("social.feed")
     body = _text(request.form.get("body"), 2000)
     kind = "oracao" if request.form.get("kind") == "oracao" else "post"
+    audience = request.form.get("audience") if request.form.get("audience") in friends.AUDIENCES else friends.DEFAULT_AUDIENCE
     verse_id = request.form.get("verse", type=int)
     verse_id = verse_id if verse_id and corpus.verse_by_id(verse_id) else None
     video = ""
@@ -323,8 +329,9 @@ def publish():
         with db:
             media_ids = save_photos(db, user["id"], files)
             as_page = 1 if group and group["kind"] == "pagina" else 0
-            cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created) VALUES(?,?,?,?,?,?,?,?)",
-                                (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now()))
+            audience = "publico" if group else audience        # no grupo vale a privacidade do grupo
+            cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience) VALUES(?,?,?,?,?,?,?,?,?)",
+                                (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now(), audience))
             for pos, media_id in enumerate(media_ids):
                 db.execute("INSERT INTO post_media(post_id,media_id,pos) VALUES(?,?,?)", (cursor.lastrowid, media_id, pos))
     except ValueError as error:
@@ -349,6 +356,15 @@ def post_page(post_id):
                            can_moderate=_is_moderator(db, posts[0], user))
 
 
+def _visible_post(db, post_id, user):
+    """A publicação, se existir e se esta pessoa puder vê-la (público, bloqueio); senão 404."""
+    row = db.execute("SELECT p.id, p.user_id, p.kind FROM posts p LEFT JOIN groups g ON g.id=p.group_id WHERE p.id=? AND p.hidden=0 AND (p.group_id IS NULL OR g.hidden=0) AND "
+                     + friends.VISIBLE_SQL, (post_id, *friends.visible_args(user))).fetchone()
+    if row is None:
+        abort(404)
+    return row
+
+
 def _json_or_back(payload, fallback):
     if request.headers.get("Accept", "").startswith("application/json") or request.is_json:
         return jsonify(payload)
@@ -361,14 +377,15 @@ def like(post_id):
     gate()
     db = get_db()
     user = current_user()
-    if db.execute("SELECT 1 FROM posts WHERE id=? AND hidden=0", (post_id,)).fetchone() is None:
-        abort(404)
+    post = _visible_post(db, post_id, user)
     have = db.execute("SELECT 1 FROM post_likes WHERE post_id=? AND user_id=?", (post_id, user["id"])).fetchone()
     with db:
         if have:
             db.execute("DELETE FROM post_likes WHERE post_id=? AND user_id=?", (post_id, user["id"]))
         else:
             db.execute("INSERT OR IGNORE INTO post_likes(post_id,user_id,created) VALUES(?,?,?)", (post_id, user["id"], _now()))
+            if not db.execute("SELECT 1 FROM notifications WHERE user_id=? AND actor_id=? AND ref=? AND kind IN ('amem','orei')", (post["user_id"], user["id"], post_id)).fetchone():
+                friends.notify(db, post["user_id"], "orei" if post["kind"] == "oracao" else "amem", user["id"], post_id)
     n = db.execute("SELECT count(*) AS n FROM post_likes WHERE post_id=?", (post_id,)).fetchone()["n"]
     return _json_or_back({"liked": not have, "count": n}, request.form.get("voltar") or url_for("social.post_page", post_id=post_id))
 
@@ -379,8 +396,9 @@ def comment(post_id):
     gate()
     db = get_db()
     user = current_user()
-    if user["disabled"] or db.execute("SELECT 1 FROM posts WHERE id=? AND hidden=0", (post_id,)).fetchone() is None:
+    if user["disabled"]:
         abort(404)
+    post = _visible_post(db, post_id, user)
     body = _text(request.form.get("body"), 500)
     if not body:
         flash("Escreva o comentário.")
@@ -389,6 +407,7 @@ def comment(post_id):
     else:
         with db:
             db.execute("INSERT INTO post_comments(post_id,user_id,body,created) VALUES(?,?,?,?)", (post_id, user["id"], body, _now()))
+            friends.notify(db, post["user_id"], "comentario", user["id"], post_id)
         profile_for(db, user)
     return redirect(url_for("social.post_page", post_id=post_id) + "#comentarios", code=303)
 
@@ -456,6 +475,8 @@ def profile(handle):
     db = get_db()
     user = current_user()
     person = dict(_profile_by_handle(db, handle))
+    if user and friends.blocked_between(db, user["id"], person["user_id"]):
+        abort(404)
     if not panel._can_view(person, user):          # o perfil da conta é privado: na comunidade aparecem só o nome e as publicações
         person["bio"] = person["city"] = ""
     posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0", (person["user_id"],), request.args.get("antes", type=int))
@@ -464,8 +485,13 @@ def profile(handle):
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
     groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name LIMIT 12""",
                         (person["user_id"],)).fetchall()
+    relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
+    rules = friends.prefs(db, person["user_id"])
+    social = {"relation": relation, "mutual": friends.mutual_count(db, user["id"], person["user_id"]) if user and relation != "eu" else 0,
+              "friends": db.execute("SELECT count(*) FROM friend_edges WHERE u=?", (person["user_id"],)).fetchone()[0],
+              "list_ok": friends.can_see_list(db, person["user_id"], user), "followers_on": bool(rules["allow_followers"])}
     return render_template("social_profile.html", person=person, posts=posts, more=more, counts=counts, following=following, groups=groups,
-                           mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed)
+                           mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed, social=social)
 
 
 @bp.post("/comunidade/u/<handle>/seguir")
@@ -478,6 +504,8 @@ def follow(handle):
     if person["user_id"] == user["id"]:
         abort(400)
     have = db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone()
+    if not have and (not friends.prefs(db, person["user_id"])["allow_followers"] or friends.blocked_between(db, user["id"], person["user_id"])):
+        abort(403)
     with db:
         if have:
             db.execute("DELETE FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"]))
@@ -504,9 +532,11 @@ def edit_profile():
             with db:
                 db.execute("UPDATE user_profiles SET handle=?, display_name=?, bio=?, city=?, updated_at=? WHERE user_id=?",
                            (handle, name, _text(request.form.get("bio"), 280), _text(request.form.get("city"), 60), _now(), user["id"]))
+            friends.save_prefs(db, user["id"], request.form)
             flash("Perfil salvo.")
             return redirect(url_for("social.profile", handle=handle), code=303)
-    return render_template("social_profile_edit.html", me=mine, section="perfil")
+    return render_template("social_profile_edit.html", me=mine, section="perfil", prefs=friends.prefs(db, user["id"]),
+                           who_options=friends.WHO_CAN_REQUEST, list_options=friends.LIST_VISIBILITY)
 
 
 # ───────── comunidades e páginas

@@ -1,7 +1,10 @@
+{% set unread = community_unread() if g.user else 0 %}
 <nav class="sp-tabs" aria-label="Comunidade">
-  <a href="{{ url_for('social.feed') }}" {% if section == 'feed' and tab != 'seguindo' %}aria-current="page"{% endif %}>Início</a>
-  {% if g.user %}<a href="{{ url_for('social.feed', aba='seguindo') }}" {% if section == 'feed' and tab == 'seguindo' %}aria-current="page"{% endif %}>Seguindo</a>{% endif %}
+  <a href="{{ url_for('social.feed') }}" {% if section == 'feed' and tab != 'amigos' %}aria-current="page"{% endif %}>Para todos</a>
+  {% if g.user %}<a href="{{ url_for('social.feed', aba='amigos') }}" {% if section == 'feed' and tab == 'amigos' %}aria-current="page"{% endif %}>Amigos</a>{% endif %}
+  {% if g.user %}<a href="{{ url_for('friends.friends_page') }}" {% if section == 'amigos' %}aria-current="page"{% endif %}>Pessoas</a>{% endif %}
   <a href="{{ url_for('social.groups') }}" {% if section == 'grupos' %}aria-current="page"{% endif %}>Grupos e páginas</a>
   <a href="{{ url_for('events.index') }}" {% if section == 'eventos' %}aria-current="page"{% endif %}>Eventos</a>
-  {% if g.user %}<a href="{{ url_for('social.edit_profile') }}" {% if section == 'perfil' %}aria-current="page"{% endif %}>Meu perfil</a>{% endif %}
+  {% if g.user %}<a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %}>Avisos{% if unread %} <span class="sp-count" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</span>{% endif %}</a>
+  <a href="{{ url_for('social.edit_profile') }}" {% if section == 'perfil' %}aria-current="page"{% endif %}>Meu perfil</a>{% endif %}
 </nav>

@@ -7,7 +7,7 @@
     <div class="sp-who">
       {% if p.as_page %}<a class="sp-name" href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.author }}</a>
       {% else %}<a class="sp-name" href="{{ url_for('social.profile', handle=p.handle) if p.handle else '#' }}">{{ p.user_name }}</a>{% endif %}
-      <span class="sp-meta">{% if p.handle and not p.as_page %}@{{ p.handle }} · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
+      <span class="sp-meta">{% if p.handle and not p.as_page %}@{{ p.handle }} · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if not p.group_id and p.audience and p.audience != 'publico' %} · <span class="sp-aud" title="Quem pode ver">{{ icon('lock',12) }} {{ AUDIENCES[p.audience] }}</span>{% endif %}{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
     </div>
     {% if p.kind == 'oracao' %}<span class="sp-badge">{{ icon('heart',13) }} Pedido de oração</span>{% endif %}
   </header>

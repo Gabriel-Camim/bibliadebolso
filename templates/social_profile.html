@@ -10,10 +10,20 @@
       <span class="sp-avatar lg" aria-hidden="true">{{ person.name[0]|upper }}</span>
       <div><h1>{{ person.name }}</h1><p class="sp-meta">@{{ person.handle }}{% if person.city %} · {{ icon('pin',13) if false }}{{ person.city }}{% endif %}</p>
         {% if person.bio %}<p class="sp-bio">{{ person.bio }}</p>{% endif %}
-        <p class="sp-counts"><strong>{{ counts.posts }}</strong> publicações · <strong>{{ counts.followers }}</strong> seguidores · <strong>{{ counts.following }}</strong> seguindo</p>
+        <p class="sp-counts"><strong>{{ counts.posts }}</strong> publicações · {% if social.list_ok %}<a href="{{ url_for('friends.friend_list', handle=person.handle) }}"><strong>{{ social.friends }}</strong> amigo{{ 's' if social.friends != 1 }}</a>{% else %}<strong>{{ social.friends }}</strong> amigo{{ 's' if social.friends != 1 }}{% endif %}{% if social.followers_on or counts.followers %} · <strong>{{ counts.followers }}</strong> seguidor{{ 'es' if counts.followers != 1 }}{% endif %}{% if social.mutual %} · {{ social.mutual }} em comum com você{% endif %}</p>
         {% if mine %}<a class="button secondary" href="{{ url_for('social.edit_profile') }}">Editar perfil</a>
-        {% elif g.user %}<form method="post" action="{{ url_for('social.follow', handle=person.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button {{ 'secondary' if following else 'primary' }}">{{ 'Seguindo ✓' if following else 'Seguir' }}</button></form>
-        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para seguir</a>{% endif %}
+        {% elif g.user %}<div class="sp-relation">
+          <form method="post" action="{{ url_for('friends.friendship', handle=person.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if social.relation == 'nenhum' %}<button class="button primary" name="acao" value="pedir">Adicionar amigo</button>
+            {% elif social.relation == 'enviado' %}<button class="button secondary" name="acao" value="cancelar">Pedido enviado · cancelar</button>
+            {% elif social.relation == 'recebido' %}<button class="button primary" name="acao" value="aceitar">Aceitar amizade</button> <button class="button secondary" name="acao" value="recusar">Recusar</button>
+            {% elif social.relation == 'amigos' %}<details class="sp-more"><summary class="button secondary">Amigos ✓</summary><div class="sp-menu"><button class="sp-linkbtn" name="acao" value="desfazer">Desfazer amizade</button></div></details>{% endif %}
+          </form>
+          {% if social.followers_on or following %}<form method="post" action="{{ url_for('social.follow', handle=person.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo ✓' if following else 'Seguir' }}</button></form>{% endif %}
+          <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
+            <form method="post" action="{{ url_for('friends.block', handle=person.handle) }}" onsubmit="return confirm('Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form></div></details>
+        </div>
+        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para adicionar</a>{% endif %}
         {% if groups %}<p class="sp-groups">{% for x in groups %}<a class="sp-tag" href="{{ url_for('social.group', slug=x.slug) }}">{{ x.name }}</a>{% endfor %}</p>{% endif %}
       </div>
     </header>

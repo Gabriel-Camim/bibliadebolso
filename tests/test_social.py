@@ -41,7 +41,7 @@ class SocialTest(unittest.TestCase):
         return c.post(url, data={"csrf_token": "tok", **data})
 
     def test_post_like_comment_follow_flow(self):
-        r = self.post(self.ana, "/comunidade/publicar", body="Deus é fiel!", verse="1")
+        r = self.post(self.ana, "/comunidade/publicar", body="Deus é fiel!", verse="1", audience="publico")
         self.assertEqual(r.status_code, 303)
         page = self.guest.get("/comunidade").get_data(as_text=True)
         self.assertIn("Deus é fiel!", page)
@@ -54,10 +54,12 @@ class SocialTest(unittest.TestCase):
         self.assertIn("Amém, irmã!", self.guest.get("/comunidade/p/1").get_data(as_text=True))
         with self.app.app_context():
             handle = get_db().execute("SELECT handle FROM user_profiles WHERE user_id=2").fetchone()["handle"]
+        self.assertEqual(self.post(self.beto, f"/comunidade/u/{handle}/seguir").status_code, 403)     # seguir só com permissão
+        self.post(self.ana, "/comunidade/perfil", handle=handle, name="Ana Silva", allow_followers="1")
         self.post(self.beto, f"/comunidade/u/{handle}/seguir")
         self.assertIn("Deus é fiel!", self.beto.get("/comunidade?aba=seguindo").get_data(as_text=True))
         self.assertNotIn("Deus é fiel!", self.owner.get("/comunidade?aba=seguindo").get_data(as_text=True))
-        self.assertIn("1 seguidores", self.guest.get(f"/comunidade/u/{handle}").get_data(as_text=True).replace("<strong>1</strong> ", "1 "))
+        self.assertIn("1 seguidor", self.guest.get(f"/comunidade/u/{handle}").get_data(as_text=True).replace("<strong>1</strong> ", "1 "))
 
     def test_photos_are_reencoded_and_video_links_validated(self):
         r = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "Retiro!", "fotos": [(png(), "a.png"), (png((10, 90, 30), (3000, 2000)), "b.png")]},
@@ -76,7 +78,7 @@ class SocialTest(unittest.TestCase):
         bad = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "x", "fotos": [(io.BytesIO(b"nao sou imagem"), "a.png")]}, content_type="multipart/form-data")
         self.assertEqual(bad.status_code, 303)
         self.assertIn("JPG, PNG", self.ana.get("/comunidade").get_data(as_text=True))
-        self.post(self.ana, "/comunidade/publicar", body="Culto de hoje", video="https://youtu.be/dQw4w9WgXcQ")
+        self.post(self.ana, "/comunidade/publicar", body="Culto de hoje", video="https://youtu.be/dQw4w9WgXcQ", audience="publico")
         self.assertIn("youtube-nocookie.com/embed/dQw4w9WgXcQ", self.guest.get("/comunidade").get_data(as_text=True))
         self.post(self.ana, "/comunidade/publicar", body="x", video="https://exemplo.com/pagina")
         self.assertIn("Use um link do YouTube", self.ana.get("/comunidade").get_data(as_text=True))
@@ -134,7 +136,7 @@ if __name__ == "__main__":
     unittest.main()
 
     def test_uses_account_profile_and_respects_privacy(self):
-        self.post(self.ana, "/comunidade/publicar", body="Bom dia, irmãos")
+        self.post(self.ana, "/comunidade/publicar", body="Bom dia, irmãos", audience="publico")
         with self.app.app_context():
             db = get_db()
             row = db.execute("SELECT handle, display_name, visibility FROM user_profiles WHERE user_id=2").fetchone()

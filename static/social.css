@@ -68,3 +68,32 @@
 @media (max-width: 34rem) { .sp-send { margin-left: 0; width: 100%; } .sp-profile { flex-direction: column; } }
 @media (max-width: 34rem) { .sp-act[data-share] span { display: none; } .sp-act { padding: .5rem .5rem; } }
 .sp-tabs + .ev, .sp-tabs + article.ev { padding-top: .4rem; }
+
+/* Amizades, pessoas e avisos */
+.sp-count { display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; padding: 0 .3rem; margin-left: .15rem; border-radius: 999px; background: #b3261e; color: #fff; font-size: .72rem; font-weight: 700; }
+.sp-subtabs { display: flex; gap: .2rem; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.sp-subtabs a { padding: .5rem .8rem; text-decoration: none; color: var(--muted, #5d6455); font-weight: 600; font-size: .92rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sp-subtabs a[aria-current="page"] { color: inherit; border-bottom-color: var(--forest, #28402f); }
+.sp-people { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.sp-person { display: flex; align-items: center; gap: .7rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.sp-person .sp-who { flex: 1; }
+.sp-person-act { display: flex; align-items: center; gap: .35rem; flex-wrap: wrap; justify-content: flex-end; }
+.sp-person-act form { display: inline-flex; gap: .35rem; }
+.sp-person-act .button { padding: .4rem .8rem; font-size: .85rem; }
+.sp-x { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted, #5d6455); font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.sp-x:hover, .sp-x:focus-visible { color: inherit; border-color: var(--gold, #b58b3d); }
+.sp-suggest { padding: .9rem 1rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); display: grid; gap: .6rem; }
+.sp-suggest-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.sp-suggest-head h2 { margin: 0; font-size: 1rem; } .sp-suggest-head a { font-size: .88rem; font-weight: 600; }
+.sp-suggest ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.sp-suggest .sp-person { border: 0; padding: .3rem 0; background: none; }
+.sp-notes li.is-new .sp-person { border-color: var(--gold, #b58b3d); }
+.sp-aud { display: inline-flex; align-items: center; gap: .2rem; }
+.sp-relation { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.sp-relation form { display: inline-flex; gap: .4rem; }
+.sp-prefs { display: grid; gap: .7rem; border: 1px solid var(--line); border-radius: 1rem; padding: .8rem 1rem; }
+.sp-prefs legend { font-weight: 700; padding: 0 .3rem; }
+.sp-audience select { max-width: 10rem; }
+@media (max-width: 30rem) { .sp-person { flex-wrap: wrap; } .sp-person-act { width: 100%; justify-content: flex-start; padding-left: 3.2rem; } }
+.sp-relation .sp-more { margin-left: 0; } .sp-relation .sp-more summary.button { font-size: .95rem; padding: .55rem 1rem; }
+.sp-relation .sp-menu { left: 0; right: auto; }

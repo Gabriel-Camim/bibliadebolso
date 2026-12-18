@@ -35,7 +35,7 @@ Abra `/homologacao` e entre como o dono, a Ana, o Beto ou a Clara. Usa um banco 
 
 ## Próximos sprints
 
-1. Feed: seguir, "Para você" cronológico, testemunhos, reações Amém e Orei, pedidos de oração no feed.
+1. Amizades e feed (feito): pedido e aceite, público de cada publicação, amigos de amigos com sugestões, bloqueio, avisos. Falta: regra para menores (o cadastro ainda não pede data de nascimento).
 2. Grupos e páginas dentro do feed, com migração dos grupos de oração atuais.
 3. Trilha em grupo: conversa do dia, progresso coletivo, marcos no feed.
 4. Eventos: aba com mapa e lista, evento de grupo, lembrete, agenda (.ics).

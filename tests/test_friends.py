@@ -1,0 +1,155 @@
+import pathlib
+import tempfile
+import unittest
+
+from app import create_app
+from community import _flag
+from core import get_db
+
+
+class FriendsTest(unittest.TestCase):
+    """Amizades: pedido e aceite, público das publicações, amigos de amigos, bloqueio e avisos."""
+
+    def setUp(self):
+        self.dir = pathlib.Path(tempfile.mkdtemp())
+        self.app = create_app({"TESTING": True, "SECRET_KEY": "x" * 40, "DATABASE": self.dir / "t.sqlite3", "APP_DATA_DIR": str(self.dir), "OWNER_GOOGLE_SUB": "dono"})
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                for i, sub in enumerate(("dono", "ana", "beto", "clara", "davi"), start=1):
+                    db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)", (sub, f"{sub}@example.invalid", sub.title() + " Silva", f"+551198765432{i}"))
+                    db.execute("INSERT INTO user_profiles(user_id,handle,display_name) VALUES(?,?,?)", (i, sub, sub.title() + " Silva"))
+                db.execute("INSERT INTO community_settings(key,value) VALUES('enabled','1')")
+        _flag[0] = 0.0
+        self.c = {name: self.client(i) for i, name in enumerate(("dono", "ana", "beto", "clara", "davi"), start=1)}
+        self.guest = self.client(None)
+
+    def client(self, uid):
+        c = self.app.test_client()
+        with c.session_transaction() as s:
+            s["_csrf"] = "tok"
+            if uid:
+                s["user_id"] = uid
+        return c
+
+    def post(self, who, url, **data):
+        return self.c[who].post(url, data={"csrf_token": "tok", **data})
+
+    def befriend(self, x, y):
+        self.post(x, f"/comunidade/u/{y}/amizade", acao="pedir")
+        self.post(y, f"/comunidade/u/{x}/amizade", acao="aceitar")
+
+    def page(self, who, url):
+        client = self.guest if who is None else self.c[who]
+        return client.get(url).get_data(as_text=True)
+
+    def test_request_accept_and_notifications(self):
+        self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
+        self.assertIn("Aceitar amizade", self.page("beto", "/comunidade/u/ana"))
+        self.assertIn("quer ser seu amigo", self.page("beto", "/comunidade/avisos"))
+        self.post("beto", "/comunidade/u/ana/amizade", acao="aceitar")
+        self.assertIn("Amigos ✓", self.page("ana", "/comunidade/u/beto"))
+        self.assertIn("aceitou seu pedido", self.page("ana", "/comunidade/avisos"))
+        self.post("ana", "/comunidade/u/beto/amizade", acao="desfazer")
+        self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/beto"))
+
+    def test_both_requesting_becomes_friendship(self):
+        self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
+        self.post("beto", "/comunidade/u/ana/amizade", acao="pedir")
+        self.assertIn("Amigos ✓", self.page("ana", "/comunidade/u/beto"))
+
+    def test_audiences(self):
+        self.befriend("ana", "beto")
+        self.befriend("beto", "clara")
+        for audience in ("publico", "amigos", "fof", "eu"):
+            self.post("ana", "/comunidade/publicar", body=f"texto-{audience}", audience=audience)
+        seen = {who: self.page(who, "/comunidade") for who in (None, "beto", "clara", "davi", "ana")}
+        expected = {None: {"publico"}, "davi": {"publico"}, "clara": {"publico", "fof"}, "beto": {"publico", "amigos", "fof"},
+                    "ana": {"publico", "amigos", "fof", "eu"}}
+        for who, allowed in expected.items():
+            for audience in ("publico", "amigos", "fof", "eu"):
+                (self.assertIn if audience in allowed else self.assertNotIn)(f"texto-{audience}", seen[who], (who, audience))
+        with self.app.app_context():
+            only_me = get_db().execute("SELECT id FROM posts WHERE body='texto-eu'").fetchone()["id"]
+        self.assertEqual(self.c["beto"].get(f"/comunidade/p/{only_me}").status_code, 404)
+        self.assertEqual(self.post("beto", f"/comunidade/p/{only_me}/amem").status_code, 404)
+        self.assertEqual(self.post("beto", f"/comunidade/p/{only_me}/comentar", body="oi").status_code, 404)
+
+    def test_default_audience_is_friends(self):
+        self.post("ana", "/comunidade/publicar", body="sem escolher")
+        self.assertNotIn("sem escolher", self.page(None, "/comunidade"))
+        self.assertIn("sem escolher", self.page("ana", "/comunidade"))
+
+    def test_friends_of_friends_suggestions(self):
+        self.befriend("ana", "beto")
+        self.befriend("beto", "clara")
+        self.befriend("ana", "davi")
+        self.befriend("davi", "clara")
+        page = self.page("ana", "/comunidade/amigos?aba=sugestoes")
+        self.assertIn("Clara Silva", page)
+        self.assertIn("2 amigos em comum", page)
+        self.assertNotIn("Beto Silva", page)          # já é amigo
+        with self.app.app_context():
+            clara = 4
+        self.post("ana", f"/comunidade/sugestoes/{clara}/dispensar")
+        self.assertNotIn("Clara Silva", self.page("ana", "/comunidade/amigos?aba=sugestoes"))
+
+    def test_only_friends_of_friends_can_request(self):
+        self.befriend("beto", "clara")
+        self.post("clara", "/comunidade/perfil", handle="clara", name="Clara Silva", who_can_request="fof", friends_list="amigos")
+        self.post("ana", "/comunidade/u/clara/amizade", acao="pedir")
+        self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/clara"))
+        self.befriend("ana", "beto")
+        self.post("ana", "/comunidade/u/clara/amizade", acao="pedir")
+        self.assertIn("Pedido enviado", self.page("ana", "/comunidade/u/clara"))
+
+    def test_block_hides_both_ways_and_ends_friendship(self):
+        self.befriend("ana", "beto")
+        self.post("beto", "/comunidade/publicar", body="post do beto", audience="publico")
+        self.post("ana", "/comunidade/u/beto/bloquear")
+        self.assertNotIn("post do beto", self.page("ana", "/comunidade"))
+        self.assertEqual(self.c["beto"].get("/comunidade/u/ana").status_code, 404)
+        self.assertEqual(self.c["ana"].get("/comunidade/u/beto").status_code, 404)
+        self.post("beto", "/comunidade/u/ana/amizade", acao="pedir")
+        with self.app.app_context():
+            self.assertIsNone(get_db().execute("SELECT 1 FROM friendships").fetchone())
+        self.assertIn("Beto Silva", self.page("ana", "/comunidade/amigos?aba=bloqueados"))
+        self.post("ana", "/comunidade/u/beto/bloquear")
+        self.assertIn("post do beto", self.page("ana", "/comunidade"))
+
+    def test_friend_list_visibility(self):
+        self.befriend("ana", "beto")
+        self.assertEqual(self.c["clara"].get("/comunidade/u/ana/amigos").status_code, 404)   # padrão: só amigos
+        self.assertIn("Ana Silva", self.page("beto", "/comunidade/u/beto/amigos"))
+        self.assertIn("Beto Silva", self.page("beto", "/comunidade/u/ana/amigos"))
+
+    def test_request_limits(self):
+        import friends
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                for i in range(friends.REQUESTS_PER_DAY):
+                    db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)", (f"x{i}", f"x{i}@example.invalid", "X", f"+5511900000{i:03d}"))
+                    uid = db.execute("SELECT last_insert_rowid()").fetchone()[0]
+                    db.execute("INSERT INTO friendships(a,b,requested_by,created) VALUES(?,?,?,strftime('%s','now'))", (2, uid, 2))
+        self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
+        self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/beto"))
+
+    def test_follow_needs_permission(self):
+        self.assertEqual(self.post("ana", "/comunidade/u/beto/seguir").status_code, 403)
+        self.post("beto", "/comunidade/perfil", handle="beto", name="Beto Silva", allow_followers="1")
+        self.assertEqual(self.post("ana", "/comunidade/u/beto/seguir").status_code, 303)
+
+    def test_comment_and_amen_notify_author(self):
+        self.post("ana", "/comunidade/publicar", body="peço oração", kind="oracao", audience="publico")
+        self.post("beto", "/comunidade/p/1/amem")
+        self.post("beto", "/comunidade/p/1/amem")
+        self.post("beto", "/comunidade/p/1/amem")
+        self.post("clara", "/comunidade/p/1/comentar", body="orando")
+        page = self.page("ana", "/comunidade/avisos")
+        self.assertEqual(page.count("orou pelo seu pedido"), 1)
+        self.assertIn("comentou sua publicação", page)
+
+
+if __name__ == "__main__":
+    unittest.main()

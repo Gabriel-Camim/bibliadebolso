@@ -9,6 +9,11 @@
       <label>Seu @ (como as pessoas te encontram)<input name="handle" value="{{ me.handle }}" maxlength="24" pattern="[a-z0-9_]{3,24}" required></label>
       <label>Cidade (opcional)<input name="city" value="{{ me.city }}" maxlength="60"></label>
       <label>Sobre você<textarea name="bio" rows="3" maxlength="280">{{ me.bio }}</textarea></label>
+      <fieldset class="sp-prefs"><legend>Amizades</legend>
+        <label>Quem pode me pedir amizade<select name="who_can_request">{% for k, v in who_options.items() %}<option value="{{ k }}" {{ 'selected' if prefs.who_can_request == k }}>{{ v }}</option>{% endfor %}</select></label>
+        <label>Quem vê minha lista de amigos<select name="friends_list">{% for k, v in list_options.items() %}<option value="{{ k }}" {{ 'selected' if prefs.friends_list == k }}>{{ v }}</option>{% endfor %}</select></label>
+        <label class="check"><input type="checkbox" name="allow_followers" {{ 'checked' if prefs.allow_followers }}> Permitir seguidores (quem não é amigo vê suas publicações públicas no feed dele)</label>
+      </fieldset>
       <button class="button primary">Salvar</button> <a class="button secondary" href="{{ url_for('social.profile', handle=me.handle) }}">Ver meu perfil</a>
     </form>
     <p class="sp-note">Este é o mesmo perfil da sua conta. Suas publicações na comunidade aparecem com este nome e @; cidade e bio seguem a visibilidade escolhida em <a href="{{ url_for('panel.profile_edit') }}">Conta → Perfil</a>. Não mostramos seu e-mail nem telefone.</p>
