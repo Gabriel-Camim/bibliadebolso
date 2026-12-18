@@ -15,6 +15,12 @@
 
   let dialog;
   const close = () => dialog?.open && dialog.close();
+  // Conta o compartilhamento para fora nas conquistas (só para quem entrou). Nunca atrapalha o compartilhar.
+  const counted = (canal, path) => {
+    if (!logged) return;
+    try { fetch("/jornada/compartilhei", {method: "POST", keepalive: true, credentials: "same-origin",
+      headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()}, body: JSON.stringify({canal, url: path})}).catch(() => {}); } catch {}
+  };
 
   const absolute = path => { try { return new URL(path || location.pathname, origin).href; } catch { return origin; } };
   const internal = path => { try { const u = new URL(path || location.pathname, location.origin); return u.origin === location.origin || u.origin === origin ? u.pathname + u.search + u.hash : null; } catch { return null; } };
@@ -94,17 +100,17 @@
 
     const copy = el("button", {type: "button", className: "ss-ext"}, el("span", {className: "ss-ico ss-ico-link", ariaHidden: "true"}), el("span", {textContent: "Copiar link"}));
     copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(item.copyText ? outsideFull : link); copy.lastChild.textContent = "Copiado"; setTimeout(close, 700); }
+      try { await navigator.clipboard.writeText(item.copyText ? outsideFull : link); copy.lastChild.textContent = "Copiado"; counted("link", item.path); setTimeout(close, 700); }
       catch { prompt("Copie:", outsideFull); }
     });
     const external = el("section", {className: "ss-group"}, el("h2", {textContent: "Fora daqui"}),
       el("div", {className: "ss-exts"},
-        el("a", {className: "ss-ext", href: "https://wa.me/?text=" + encodeURIComponent(outsideFull), target: "_blank", rel: "noopener", onclick: () => setTimeout(close, 300)},
+        el("a", {className: "ss-ext", href: "https://wa.me/?text=" + encodeURIComponent(outsideFull), target: "_blank", rel: "noopener", onclick: () => { counted("whatsapp", item.path); setTimeout(close, 300); }},
           el("span", {className: "ss-ico ss-ico-wa", ariaHidden: "true"}), el("span", {textContent: "WhatsApp"})),
         copy,
         typeof navigator.share === "function" ? (() => {
           const more = el("button", {type: "button", className: "ss-ext"}, el("span", {className: "ss-ico ss-ico-more", ariaHidden: "true"}), el("span", {textContent: "Outros apps"}));
-          more.addEventListener("click", async () => { try { await navigator.share({title: item.title, text: outside, url: link}); close(); } catch {} });
+          more.addEventListener("click", async () => { try { await navigator.share({title: item.title, text: outside, url: link}); counted("apps", item.path); close(); } catch {} });
           return more;
         })() : null));
 

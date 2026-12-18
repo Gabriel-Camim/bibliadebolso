@@ -3,13 +3,18 @@
 {% block title %}Conquistas · bibliadebolso.com{% endblock %}
 {% block content %}
 {% set lv = st.level %}{% set eq = st.equipped %}
-<header class="ach-head">
-  {{ mascot(eq.mascot, 88, label=eq.mascot_name) }}
-  <div>
-    <p class="jr-eyebrow">Nível {{ lv.number }} · {{ eq.title }}</p>
+<header class="ach-hero">
+  <a class="ach-hero-mascot" href="{{ url_for('achievements.showcase') }}" aria-label="Escolher título e mascote">{{ mascot(eq.mascot, 96, lit=True, label=eq.mascot_name) }}</a>
+  <div class="ach-hero-main">
     <h1>Conquistas</h1>
-    <p>{{ st.count }} de {{ st.total }} alcançadas · {{ lv.points }} pontos{% if lv.next_at %} · faltam {{ lv.next_at - lv.points }} para {{ lv.next_title }}{% endif %}</p>
+    <p class="ach-level"><b>Nível {{ lv.number }}</b> · {{ eq.title }}</p>
+    <div class="ach-level-bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="{{ lv.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ lv.progress }}%"></i></div>
+    <p class="ach-level-note">{{ lv.points }} pontos{% if lv.next_at %} · faltam {{ lv.next_at - lv.points }} para <b>{{ lv.next_title }}</b> e o mascote {{ mascots[lv.next_mascot][0] }}{% else %} · você chegou ao último nível{% endif %}</p>
   </div>
+  <dl class="ach-stats">
+    <div><dt>Alcançadas</dt><dd>{{ st.count }}<small> de {{ st.total }}</small></dd></div>
+    {% for t in tiers %}<div class="t-{{ t.slug }}"><dt>{{ t.plural }}</dt><dd>{{ t.have }}<small> de {{ t.total }}</small></dd></div>{% endfor %}
+  </dl>
 </header>
 
 {% set share_list = [] %}
@@ -18,35 +23,73 @@
 <section class="ach-recent" aria-labelledby="ach-recent-title">
   <h2 id="ach-recent-title">Quer contar para seus amigos?</h2>
   <ul>{% for m in share_list %}<li>{{ medal(m, 40) }}<span>{{ m.title }}</span>
-    <form method="post" action="{{ url_for('achievements.share') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ m.slug }}"><button class="button secondary small">{{ icon('share',15) }} Compartilhar</button></form></li>{% endfor %}</ul>
+    <span class="ach-recent-actions"><form method="post" action="{{ url_for('achievements.share') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ m.slug }}"><button class="button secondary small">{{ icon('share',15) }} Na comunidade</button></form>
+    <button type="button" class="button secondary small" data-share-sheet data-prepare="{{ url_for('achievements.public_link', slug=m.slug) }}">Para fora</button></span></li>{% endfor %}</ul>
 </section>
 {% endif %}
 
-{% for grp in groups %}
-<section class="ach-group" aria-labelledby="g-{{ grp.slug }}">
-  <h2 id="g-{{ grp.slug }}">{{ icon(grp.icon, 20) }} {{ grp.name }} <small>{{ grp.have }} de {{ grp['items']|length }}</small></h2>
-  <ul class="ach-grid">
-    {% for i in grp['items'] %}
-    <li><a class="ach-tile{{ ' have' if i.have }}" href="{{ url_for('achievements.detail', slug=i.slug) }}" aria-label="{{ i.title }}, {{ i.tier_name }}{% if i.have %}, alcançada{% else %}, {{ i.value }} de {{ i.need }}{% endif %}">
-      {{ medal(i, 60, i.have) }}
-      <span class="ach-tier">{{ i.tier_name }}</span>
-      <strong>{{ i.title }}</strong>
-      {% if i.have %}<small>Alcançada em {{ i.day[8:10]|int }}/{{ i.day[5:7] }}/{{ i.day[:4] }}</small>
-      {% else %}<small>{{ i.value }} de {{ i.need }}</small><span class="bar"><i style="width:{{ i.pct }}%"></i></span>{% endif %}
+{% if near %}
+<section class="ach-near" aria-labelledby="ach-near-title">
+  <h2 id="ach-near-title">Quase lá</h2>
+  <ul>
+    {% for i in near %}
+    <li><a href="{{ url_for('achievements.detail', slug=i.slug) }}">
+      {{ medal(i, 44, False) }}
+      <span class="ach-near-body"><strong>{{ i.title }}</strong><small>{{ i.text }}</small>
+        <span class="bar" aria-hidden="true"><i style="width:{{ i.pct }}%"></i></span>
+        <small class="ach-count">{{ i.raw }} de {{ i.need }}</small></span>
     </a></li>
     {% endfor %}
   </ul>
 </section>
-{% endfor %}
+{% endif %}
 
-<section class="ach-group" aria-labelledby="lv-title">
-  <h2 id="lv-title">{{ icon('star', 20) }} Níveis, títulos e mascotes</h2>
-  <p class="jr-rest" style="margin:0 0 .8rem">Cada conquista vale pontos pela raridade: comum 10, rara 25, épica 60, lendária 150. Cada nível libera um título e um mascote. <a href="{{ url_for('achievements.showcase') }}">Escolher o que mostrar</a></p>
+<nav class="ach-nav" aria-label="Categorias de conquistas">
+  <div class="ach-views" role="group" aria-label="Mostrar">
+    {% for slug, name in views.items() %}<a href="{{ url_for('achievements.page', ver=slug) if slug != 'todas' else url_for('achievements.page') }}"{% if view == slug %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
+  </div>
+  <ul class="ach-cats">
+    {% for grp in groups %}<li><a href="#c-{{ grp.slug }}">{{ icon(grp.icon, 16) }} {{ grp.name }} <small>{{ grp.have }}/{{ grp['items']|length }}</small></a></li>{% endfor %}
+  </ul>
+</nav>
+
+{% set shown = namespace(n=0) %}
+{% for grp in groups %}
+{% set ladders = grp.ladders|selectattr('done') |list if view == 'alcancadas' else (grp.ladders|rejectattr('complete')|list if view == 'faltam' else grp.ladders) %}
+{% if ladders %}{% set shown.n = shown.n + 1 %}
+<section class="ach-group" id="c-{{ grp.slug }}" aria-labelledby="g-{{ grp.slug }}">
+  <header>
+    <h2 id="g-{{ grp.slug }}">{{ icon(grp.icon, 20) }} {{ grp.name }}</h2>
+    <p>{{ grp.about }} <span>{{ grp.have }} de {{ grp['items']|length }} · {{ grp.points }} de {{ grp.total_points }} pontos</span></p>
+  </header>
+  <ul class="ach-ladders">
+    {% for ld in ladders %}{% set i = ld.best if view == 'alcancadas' and ld.best else ld.current %}
+    <li><a class="ach-ladder{{ ' have' if i.have }}{{ ' complete' if ld.complete }}" href="{{ url_for('achievements.detail', slug=i.slug) }}"
+           aria-label="{{ i.title }}, {{ i.tier_name }}{% if i.have %}, alcançada{% else %}, {{ i.raw }} de {{ i.need }}{% endif %}{% if ld.rungs|length > 1 %}, degrau {{ ld.done if ld.complete or i.have else ld.done + 1 }} de {{ ld.rungs|length }}{% endif %}">
+      {{ medal(i, 56, i.have) }}
+      <span class="ach-ladder-body">
+        <strong>{{ i.title }}</strong>
+        <small>{{ i.text }}</small>
+        {% if i.have %}<small class="ach-count">Alcançada em {{ i.day[8:10]|int }}/{{ i.day[5:7] }}/{{ i.day[:4] }}</small>
+        {% else %}<span class="bar" aria-hidden="true"><i style="width:{{ i.pct }}%"></i></span><small class="ach-count">{{ i.raw }} de {{ i.need }}</small>{% endif %}
+      </span>
+      {% if ld.rungs|length > 1 %}<span class="ach-pips" aria-hidden="true">{% for r in ld.rungs %}<i class="{{ 'on' if r.have }}{{ ' tier-' ~ r.tier }}"></i>{% endfor %}</span>{% endif %}
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endfor %}
+{% if not shown.n %}<p class="ach-empty">{% if view == 'alcancadas' %}Nenhuma conquista ainda. A primeira sai com a primeira atividade: leia o versículo de hoje.{% else %}Você completou todas as escadas. Que caminhada!{% endif %}</p>{% endif %}
+
+<details class="ach-group ach-levels" id="niveis">
+  <summary><h2>{{ icon('star', 20) }} Níveis, títulos e mascotes <small>{{ lv.number }} de {{ levels|length }}</small></h2></summary>
+  <p class="jr-rest">Cada conquista vale pontos pela raridade: comum 10, rara 25, épica 60, lendária 150. Cada nível libera um título e um mascote. <a href="{{ url_for('achievements.showcase') }}">Escolher o que mostrar</a></p>
   <ol class="lv-road">
     {% for floor, title, m in levels %}
     {% set on = lv.number > loop.index0 %}
     <li class="{{ 'on' if on }}{{ ' now' if lv.number == loop.index }}">{{ mascot(m, 52, locked=not on, label=mascots[m][0] if on else 'Bloqueado') }}<b>{{ title }}</b><small>Nível {{ loop.index }} · {{ floor }} pts</small><small>{{ mascots[m][0] }} · {{ mascots[m][1] }}</small></li>
     {% endfor %}
   </ol>
-</section>
+</details>
 {% endblock %}

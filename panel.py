@@ -282,6 +282,7 @@ EXPORTS = (   # (nome, SQL com um parâmetro user_id). Nunca inclui senhas, toke
     ("planos_de_leitura", "SELECT plan_slug,reading_key FROM reading_plan_days WHERE user_id=?"),
     ("jornada", "SELECT day,kind,ref,xp FROM journey_events WHERE user_id=?"),
     ("conquistas", "SELECT slug,unlocked_at,source FROM user_achievements WHERE user_id=?"),
+    ("compartilhamentos_fora", "SELECT day,channel,path FROM share_log WHERE user_id=?"),
     ("vitrine_da_jornada", "SELECT title_level,mascot,pinned,visibility FROM journey_prefs WHERE user_id=?"),
     ("caderno_das_trilhas", "SELECT plan_slug,reading_key,body,updated FROM trail_notes WHERE user_id=?"),
     ("aceites", "SELECT version,accepted_at FROM study_consents WHERE user_id=?"),
