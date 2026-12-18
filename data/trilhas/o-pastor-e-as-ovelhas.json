@@ -1,0 +1,523 @@
+{
+ "slug": "o-pastor-e-as-ovelhas",
+ "title": "O pastor e as ovelhas",
+ "family": "imagens",
+ "description": "De Jacó, pastoreado a vida inteira, até o Supremo Pastor: a imagem do pastor atravessa a Bíblia e chega em Jesus, o pastor que busca a ovelha perdida.",
+ "need": "Você se sente perdido, sem direção ou cuidado, e quer saber como Deus guia o seu povo.",
+ "introducao": "Num povo de pastores, ninguém precisava explicar a imagem: o pastor conhece cada ovelha, vai à frente, procura a que se perdeu, defende o rebanho dos lobos. Por isso a Bíblia usa essa figura para falar de Deus e também de quem lidera. Esta trilha começa com Jacó chamando Deus de seu pastor, passa por Moisés pedindo um líder para o povo, pelo pastor prometido em Belém e por Ezequiel, que denuncia pastores que só se aproveitam do rebanho e anuncia que o próprio Deus vai pastorear. Chega em Jesus, que busca a ovelha desgarrada, e termina com Pedro pedindo aos líderes que pastoreiem sem dominar. A pergunta: de quem é a voz que você segue?",
+ "levar": [
+  "Entender a imagem do pastor no seu contexto bíblico e cultural.",
+  "Ver Deus e Jesus como pastores que conhecem, procuram e dão a vida.",
+  "Avaliar como você lidera e cuida das pessoas que dependem de você."
+ ],
+ "category": "jesus",
+ "icon": "path",
+ "colors": [
+  "#33402f",
+  "#52634b",
+  "#f1e6c6"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você ouviu a voz do pastor de Gênesis às cartas de Pedro. Ele conhece você pelo nome, vai à frente e não foge quando o lobo chega. Hoje, pare um momento em silêncio e pergunte que voz tem guiado os seus passos.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "O Deus que me pastoreou",
+   "passagem": [
+    "GEN",
+    48,
+    8,
+    16
+   ],
+   "apoio": [
+    [
+     "PSA",
+     23,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Perto do fim da vida, Jacó quase não enxerga. Mesmo assim, olha para trás e vê com clareza quem o acompanhou o tempo todo. Leia a bênção dele como a de alguém que reconhece, com gratidão, que foi conduzido.",
+   "contexto": "Jacó, também chamado Israel, está no Egito, já idoso. José leva a ele os dois filhos, Manassés e Efraim, para receber a bênção (v. 9). Jacó tem a vista fraca por causa da idade (v. 10). Pelo restante do livro de Gênesis, sabemos que a vida dele foi marcada por fugas, enganos e perdas. Aqui ele diz: \"Eu não pensava que veria o seu rosto, e eis que Deus me permitiu ver também a sua descendência\" (v. 11). Manassés era o primogênito, mas Jacó cruza as mãos e coloca a direita sobre Efraim, o mais novo (v. 14). A bênção que ele pronuncia é uma oração em forma de lembrança: fala do Deus de seus pais e do Deus que o sustentou.",
+   "ensinamento": [
+    "Repare em como Jacó descreve Deus. Ele não começa com as próprias conquistas. Começa com o \"Deus diante de quem andaram os meus pais, Abraão e Isaque\" (v. 15). Sua fé vem de uma herança, de gente que andou antes dele. Depois fala de si: Deus \"tem me sustentado durante toda a minha vida até o dia de hoje\" (v. 15). É uma imagem de cuidado constante, próxima à de um pastor com o seu rebanho, e é por isso que o Salmo 23 combina tão bem com esta cena.",
+    "Quem diz isso não teve uma vida limpa nem fácil. Pelo que Gênesis conta nos capítulos anteriores, Jacó errou, fugiu, sofreu e chorou. E, mesmo assim, no fim, consegue dizer que foi guiado. Isso não apaga os erros dele. Mostra que o cuidado de Deus não dependeu de uma trajetória perfeita. Ele fala do anjo \"que me redimiu de todo o mal\" (v. 16). Olhar para trás, aqui, não é negar as dores, é reconhecer uma presença que esteve junto delas.",
+    "A cena das mãos cruzadas completa o quadro. O texto diz que Jacó age \"guiando as suas mãos intencionalmente\" (v. 14). A bênção não segue o que parecia esperado. O pastor conduz por caminhos que nem sempre entendemos na hora. O Salmo 23 usa a imagem do pastor: \"O SENHOR é o meu pastor; nada me faltará\" (Sl 23:1). O salmo canta algo parecido com o que Jacó expressa: condução, repouso e uma alma restaurada (Sl 23:2-3)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      3
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O salmo põe em verso algo próximo do que Jacó diz no fim da vida: Deus conduz, dá repouso e restaura."
+    },
+    {
+     "ref": [
+      "GEN",
+      28,
+      15,
+      15
+     ],
+     "texto": "Em Betel, Deus disse a Jacó: \"eu estou com você e o guardarei por onde quer que você vá\". A bênção de Gênesis 48 pode ser lida como um olhar para trás, para uma promessa já vivida."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      11,
+      11
+     ],
+     "texto": "Isaías mostra Deus como pastor que reúne os cordeiros em seu braço, os carrega no colo e guia mansamente as que têm crias."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus diz: \"Eu sou o bom pastor.\" Cristãos veem nesse versículo a imagem do cuidado de Deus ganhando rosto no Evangelho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Gênesis 48, Jacó cruza as mãos e dá a Efraim, o mais novo, a bênção que se esperava para o primogênito. Muitos leitores veem aí um tema recorrente na Bíblia, o de Deus agir fora da ordem esperada de nascimento, mas isso é uma leitura de conjunto e não algo afirmado neste trecho."
+   },
+   "pergunta": "Olhando para trás, onde você percebe que foi cuidado, mesmo sem notar na hora?",
+   "pergunta_grupo": "Que momentos difíceis da nossa história só fizeram sentido depois, quando olhamos para trás?",
+   "pratica": "Escreva três momentos em que você foi sustentado, mesmo sem perceber. Depois leia o v. 15 em voz alta, agradecendo por cada um.",
+   "oracao": "Deus que me sustenta, obrigado por me levar até aqui, inclusive pelos caminhos que não entendi. Abre meus olhos, como os de Jacó, para ver o teu cuidado no passado. Ensina-me a confiar nele hoje. Amém.",
+   "frase": "O Deus que tem me sustentado durante toda a minha vida até o dia de hoje. (Gn 48:15)",
+   "chave": [
+    "GEN",
+    48,
+    15
+   ]
+  },
+  {
+   "titulo": "Para que não fiquem sem pastor",
+   "passagem": [
+    "NUM",
+    27,
+    12,
+    23
+   ],
+   "chave": [
+    "NUM",
+    27,
+    17
+   ],
+   "apoio": [],
+   "abertura": "Moisés ouve que não entrará na terra prometida. Seria natural pedir uma exceção ou um consolo. Ele pede outra coisa: alguém que cuide do povo depois dele. Repare no que ele teme perder.",
+   "contexto": "Moisés liderou Israel por décadas no deserto. Agora Deus manda que ele suba o monte de Abarim, veja a terra de longe e saiba que \"será reunido ao seu povo\", como Arão (v. 13). O motivo lembrado é o episódio de Meribá, quando ele se rebelou contra a palavra de Deus e não o honrou como santo diante do povo (v. 14). A cena é de despedida. Ainda assim, o texto não se detém na perda de Moisés. Ele se volta para o futuro da congregação: quando Moisés fala ao SENHOR, o pedido é por alguém que cuide do povo (v. 15-16).",
+   "ensinamento": [
+    "O pedido de Moisés é curto e cheio de imagens: alguém que \"possa sair adiante deles\" e \"possa entrar adiante deles\", que conduza para fora e traga para dentro (v. 17). É a vida diária de um povo em marcha: sair, voltar, avançar, descansar. Um pastor vai à frente, não apenas manda de longe. E o motivo vem em seguida: \"para que a congregação do SENHOR não seja como ovelhas que não têm pastor\" (v. 17).",
+    "Deus responde apontando Josué, \"um homem em quem está o Espírito\" (v. 18). Moisés deve impor a mão sobre ele, apresentá-lo ao sacerdote Eleazar e diante de todo o povo (v. 19). A transição é pública e ordenada. Josué não assume por conta própria, e Moisés não segura o cargo até o fim. Note também que Moisés \"fez como o SENHOR lhe ordenou\" (v. 22). Ele entrega, com as próprias mãos, aquilo que ele mesmo não levará adiante.",
+    "A imagem das ovelhas sem pastor volta nos evangelhos, quando Jesus vê as multidões aflitas e dispersas (Mt 9:36). Muitos leitores percebem aí um eco deste pedido de Moisés. O cuidado de Deus com o povo não depende de uma só pessoa, mas passa de mão em mão. Cada um de nós cuida de alguém: filhos, pais idosos, uma turma, uma comunidade. A pergunta do texto é gentil e séria: quem seguirá cuidando quando eu não puder?"
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      9,
+      36,
+      36
+     ],
+     "texto": "Ao ver as multidões, Jesus teve compaixão delas, porque estavam aflitas e dispersas, \"como ovelhas sem pastor\". A mesma imagem de Números 27:17 reaparece, agora diante de Jesus."
+    },
+    {
+     "ref": [
+      "DEU",
+      34,
+      9,
+      9
+     ],
+     "texto": "Diz que Josué estava cheio do espírito de sabedoria, porque Moisés tinha imposto as mãos sobre ele. Mostra o pedido de Números 27 já cumprido."
+    },
+    {
+     "ref": [
+      "JOS",
+      1,
+      5,
+      5
+     ],
+     "texto": "Deus promete a Josué: \"Assim como estive com Moisés, também estarei com você.\" O cuidado de Deus continua, mesmo com a mudança de líder."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O salmo mostra quem é, no fundo, o verdadeiro pastor do povo, mesmo quando líderes humanos se sucedem."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus diz: \"Eu sou o bom pastor.\" Para os cristãos, nele a imagem do pastor encontra o seu pleno significado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Josué e Jesus vêm do mesmo nome hebraico, Yehoshua (ou Yeshua, na forma mais curta). Em grego, os dois nomes ficam como Iesous. Por isso, em Hebreus 4:8, o nome de Josué aparece em grego com a mesma forma que o de Jesus."
+   },
+   "pergunta": "Quem vai continuar o cuidado que hoje está nas suas mãos, e o que você poderia começar a preparar?",
+   "pergunta_grupo": "Como a nossa comunidade prepara novas pessoas para cuidar, sem depender só de quem já faz isso há muito tempo?",
+   "pratica": "Pense em uma tarefa de cuidado que só você faz. Hoje, convide alguém para acompanhar você nela e explique como ela funciona.",
+   "oracao": "Senhor, pastor do teu povo, obrigado por quem cuidou de mim. Mostra-me o que devo entregar e a quem. Dá-me a humildade de Moisés para preparar outros e abrir caminho. Cuida das ovelhas que amo. Amém.",
+   "frase": "Que a congregação do SENHOR não seja como ovelhas que não têm pastor. (Nm 27:17)"
+  },
+  {
+   "titulo": "Um pastor que vem de Belém",
+   "passagem": [
+    "MIC",
+    5,
+    1,
+    5
+   ],
+   "chave": [
+    "MIC",
+    5,
+    4
+   ],
+   "apoio": [
+    [
+     "MAT",
+     2,
+     6,
+     6
+    ]
+   ],
+   "abertura": "Quando tudo está cercado, olhamos para os grandes: os fortes, os famosos, os que mandam. Miqueias olha para o lado oposto. Ele aponta para uma cidade pequena e diz que dali virá alguém. Repare em como esse rei é descrito.",
+   "contexto": "Miqueias fala a um povo sob ameaça. O v. 1 mostra uma cidade sitiada e um juiz de Israel ferido no rosto, uma imagem de humilhação. Logo depois, o v. 5 menciona a Assíria invadindo a terra, a grande potência da época de Miqueias. Mas o profeta vira o olhar para Belém Efrata, descrita como \"pequena entre os clãs de Judá\" (v. 2). Era a terra de Davi, o pastor que se tornou rei (1Sm 16:1-13). Séculos depois, Mateus lembra esta promessa quando os magos perguntam onde está o rei que nasceu, e os principais sacerdotes e escribas apontam Belém (Mt 2:1-6).",
+   "ensinamento": [
+    "O v. 2 começa com um contraste: \"embora seja pequena\", mas \"de você sairá para mim aquele que governará Israel\". Deus não procura o rei onde os impérios procurariam. A escolha de um lugar pequeno é coerente com um tema que atravessa a Bíblia: Deus age muitas vezes por meio do que parece insignificante. O texto também diz que as origens desse governante \"vêm desde os tempos antigos\". Ele é alguém esperado há muito tempo.",
+    "O v. 4 traz a imagem central: \"Ele se levantará e pastoreará na força do SENHOR\". Em vez de dizer que o rei conquistará, o texto diz que ele pastoreará. Um pastor cuida, guia, protege e fica com o rebanho. A força dele não é própria, vem do SENHOR. E o resultado é que \"eles viverão\". A grandeza chega aos confins da terra, mas por meio do cuidado, não do medo.",
+    "O v. 5 diz: \"Ele será nossa paz\". Repare no contexto: essa paz é prometida diante da invasão da Assíria, quando o povo se vê ameaçado. Não é só um estado de calma, é alguém que está com o povo na hora do perigo. Mateus retoma o texto ao contar o nascimento de Jesus, com as palavras: \"de você sairá um governador que pastoreará o meu povo, Israel\" (Mt 2:6). Cristãos de diferentes tradições leem Jesus como o cumprimento desta esperança. Para todos, a pergunta fica: se o rei prometido é pastor, que tipo de poder Deus aprova?"
+   ],
+   "palavra_chave": {
+    "termo": "Pastorear (hebraico ra'ah)",
+    "texto": "O verbo traduzido por \"pastoreará\" (v. 4) vem de uma palavra hebraica que significa apascentar, conduzir o rebanho ao pasto. Ela também pode ter o sentido de governar. Em muitas culturas do Antigo Oriente Próximo, \"pastor\" era também um título para reis. Aqui o sentido de cuidado fica em primeiro plano."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O salmo mostra o que significa ter um pastor: provisão e cuidado, o mesmo espírito do rei que Miqueias anuncia."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      23,
+      23
+     ],
+     "texto": "Deus promete levantar um único pastor sobre o seu povo, o seu servo Davi, que o apascentará. Ezequiel e Miqueias esperam o mesmo tipo de rei: um pastor da linhagem de Davi."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus diz: \"Eu sou o bom pastor.\" O bom pastor dá a vida pelas ovelhas, o que mostra como o Novo Testamento lê a imagem do pastor-rei."
+    },
+    {
+     "ref": [
+      "ISA",
+      9,
+      6,
+      6
+     ],
+     "texto": "Isaías anuncia um filho cujo nome inclui \"Príncipe da Paz\". Assim como em Miqueias, o governante prometido está ligado à paz."
+    },
+    {
+     "ref": [
+      "LUK",
+      2,
+      4,
+      7
+     ],
+     "texto": "Lucas conta que José e Maria foram a Belém, a cidade de Davi, onde Jesus nasceu e foi deitado numa manjedoura. O rei esperado chega do modo mais simples."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Belém aparece na Bíblia como a cidade de Davi, que antes de ser rei cuidava das ovelhas da família. Por isso a promessa de Miqueias, que une Belém e pastoreio, pode lembrar o começo da dinastia davídica."
+   },
+   "pergunta": "Que tipo de liderança você espera de quem tem poder, e que tipo de líder você procura ser?",
+   "pergunta_grupo": "Onde vemos hoje o contraste entre um poder que domina e um poder que cuida? O que isso muda na forma de liderar em casa, na igreja e no trabalho?",
+   "pratica": "Pense em alguém que depende de você, em casa, no trabalho ou na comunidade. Hoje, faça por essa pessoa um gesto concreto de cuidado, sem esperar nada em troca.",
+   "oracao": "Senhor, tu escolheste uma cidade pequena para o teu pastor. Ensina-me a esperar de ti a paz que o mundo não dá. Livra-me de confundir força com domínio. Que eu cuide de quem tu me confiaste, como o teu pastor cuida de mim. Amém.",
+   "frase": "Ele se levantará e pastoreará na força do SENHOR. (Mq 5:4)"
+  },
+  {
+   "titulo": "Eu mesmo serei o pastor",
+   "passagem": [
+    "EZK",
+    34,
+    1,
+    16
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     11,
+     11
+    ]
+   ],
+   "abertura": "Quase todo mundo já se sentiu perdido, cansado ou machucado e esperou que alguém notasse. Neste capítulo, Deus fala com franqueza sobre quem deveria cuidar e não cuidou. E faz uma promessa pessoal: ele mesmo vem.",
+   "contexto": "Ezequiel era um profeta que falava ao povo de Israel durante o exílio na Babilônia. A cidade e o templo haviam sido abalados, e o povo estava espalhado. Na Bíblia, ‘pastores’ era uma imagem comum para reis e líderes, que deveriam proteger e sustentar o povo. Aqui, Deus manda Ezequiel profetizar contra os pastores que apascentavam a si mesmos (v. 2). A acusação é concreta: comem a gordura, vestem-se com a lã e matam os animais gordos (v. 3). O resultado é um rebanho disperso, sem ninguém que o procurasse (v. 6). A imagem é dura, mas o capítulo não termina na denúncia.",
+   "ensinamento": [
+    "A lista do v. 4 é uma espécie de retrato do cuidado que faltou: fortalecer as fracas, curar as doentes, enfaixar as feridas, trazer de volta as desgarradas, buscar as perdidas. Cada item é um gesto simples e próximo. Em vez disso, os líderes dominaram \"com força e com rigor\". O texto mostra que o problema não era falta de poder, mas poder usado para si. Deus chama as ovelhas de ‘minhas ovelhas’ (v. 6): elas têm dono, e ele se importa.",
+    "Depois da denúncia vem a virada: \"Eis que eu mesmo, sim, eu, procurarei as minhas ovelhas e as buscarei\" (v. 11). Deus não delega a busca. Ele fala de dias de \"nuvens e de escuridão\" (v. 12) e promete tirar o rebanho de onde foi espalhado, trazê-lo de volta e dar boas pastagens (v. 13-14). O verbo mais repetido é ‘eu’: eu buscarei, eu livrarei, eu apascentarei. O cuidado de Deus é ativo e tem iniciativa.",
+    "O v. 15 resume tudo: \"Eu mesmo serei o pastor das minhas ovelhas, e eu as farei repousar\". Repousar é o oposto de ser espalhada e perseguida. O v. 16 repete a lista do v. 4, agora como promessa: buscar a perdida, trazer a desgarrada, enfaixar a ferida, fortalecer a doente. Aquilo que faltou será feito. Isaías 40:11 mostra a mesma ternura: o pastor reúne os cordeiros em seu braço e guia mansamente as que têm crias. Cristãos de diferentes tradições leem essa promessa como cumprida em Jesus, o bom pastor, e todos podem ouvi-la como um convite a deixar-se cuidar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      2
+     ],
+     "texto": "\"O SENHOR é o meu pastor\" e ele faz o salmista repousar em pastos verdes. É a mesma imagem de Ezequiel 34:15, vista de dentro, pela voz de uma ovelha."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus diz: \"Eu sou o bom pastor\". Muitos cristãos veem aqui o cumprimento da promessa de que o próprio Deus seria o pastor do seu povo."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      4,
+      6
+     ],
+     "texto": "O pastor deixa as noventa e nove para buscar a ovelha perdida. Ecoa o \"buscarei a que estava perdida\" de Ezequiel 34:16."
+    },
+    {
+     "ref": [
+      "JER",
+      23,
+      1,
+      2
+     ],
+     "texto": "Jeremias também denuncia pastores que dispersam e não cuidam do rebanho de Deus. Mostra que a queixa de Ezequiel faz parte de um tema recorrente nos profetas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Chamar reis e líderes de ‘pastores’ era comum no antigo Oriente Próximo, não só em Israel. Por isso o povo entendia de imediato que o capítulo falava de quem governava."
+   },
+   "pergunta": "Que tipo de cuidado você mais precisa receber hoje: ser buscado, curado, fortalecido ou simplesmente descansar?",
+   "pergunta_grupo": "Como nossa comunidade pode praticar os gestos do v. 4 e do v. 16 com quem está fraco, ferido ou afastado?",
+   "pratica": "Escolha um dos verbos do v. 16 (buscar, trazer, enfaixar, fortalecer). Hoje, peça a Deus esse cuidado para você e faça um gesto equivalente por alguém.",
+   "oracao": "Senhor, tu disseste que tu mesmo virias buscar. Procura-me onde me perdi, enfaixa o que está ferido em mim e fortalece o que está cansado. Ensina-me a cuidar dos outros como tu cuidas de mim. Amém.",
+   "frase": "Eu mesmo serei o pastor das minhas ovelhas. (Ez 34:15)",
+   "chave": [
+    "EZK",
+    34,
+    15
+   ]
+  },
+  {
+   "titulo": "Uma ovelha entre cem",
+   "passagem": [
+    "MAT",
+    18,
+    10,
+    14
+   ],
+   "chave": [
+    "MAT",
+    18,
+    14
+   ],
+   "apoio": [
+    [
+     "JHN",
+     10,
+     11,
+     14
+    ]
+   ],
+   "abertura": "Numa comunidade, quase sempre alguém vai ficando para trás sem fazer barulho. Ninguém brigou, ninguém saiu batendo a porta. Só deixou de aparecer. Jesus conta uma história curta sobre isso, e ela começa com uma conta simples: cem, menos uma.",
+   "contexto": "Mateus 18 é um discurso de Jesus aos discípulos sobre a vida em comunidade. Antes desta parábola, ele fala de quem é o maior no reino e põe uma criança no meio deles. Os ‘pequeninos’ são, portanto, os mais frágeis e menos notados do grupo. A parábola da ovelha vem logo depois do aviso para não desprezá-los (v. 10) e é seguida por orientações sobre como tratar um irmão que errou. Em João 10, Jesus usa a mesma imagem de outro ângulo: não fala do que o pastor faz pela ovelha perdida, mas de quem ele é. Pastor era uma figura familiar para quem ouvia, e o Antigo Testamento já chamava Deus de pastor do seu povo.",
+   "ensinamento": [
+    "Jesus começa com um aviso: \"Cuidado para não desprezarem um destes pequeninos\" (v. 10). Desprezar quase nunca parece maldade. Muitas vezes é só deixar passar, achar que o outro se vira, que não faz falta. O texto diz que esses pequeninos têm valor diante de Deus. Cristãos de diferentes tradições entendem de modos variados a menção aos anjos, mas todos concordam no ponto central: quem parece pouco importante é visto pelo Pai.",
+    "Depois vem a pergunta que muda o olhar: \"Se um homem tem cem ovelhas, e uma delas se desgarra, ele não deixa as noventa e nove, vai aos montes e procura aquela que se desgarrou?\" (v. 12). A lógica não é a de quem protege a média. O pastor não faz as contas de quem sobrou, ele vai atrás de quem falta. E quando a encontra, \"ele se alegra\" (v. 13). A busca termina em alegria, não em bronca. A parábola não manda ninguém culpar a ovelha: manda procurá-la.",
+    "O trecho de João mostra por que o pastor age assim. \"Eu sou o bom pastor. O bom pastor dá a sua vida pelas ovelhas\" (Jo 10:11). O mercenário foge quando o lobo chega, porque \"não se importa com as ovelhas\" (Jo 10:13). O bom pastor, ao contrário, diz: \"Conheço as minhas ovelhas, e elas me conhecem\" (Jo 10:14). Conhecer é saber quem está faltando. E Mateus fecha com o desejo do Pai: que \"um destes pequeninos\" não pereça (v. 14). A comunidade é chamada a ter esse mesmo olhar, sem se achar dona do rebanho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      4
+     ],
+     "texto": "\"O SENHOR é o meu pastor\" é a imagem mais conhecida do pastor que guia, protege e fica junto. A parábola de Jesus parte dessa mesma tradição."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      11,
+      16
+     ],
+     "texto": "Ezequiel mostra Deus dizendo que vai procurar as suas ovelhas e buscar a que se perdeu. Jesus age como o pastor prometido nessa passagem."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      11,
+      11
+     ],
+     "texto": "Isaías descreve Deus como pastor que cuida do rebanho e leva os cordeirinhos no colo. Combina com o cuidado pelos pequeninos em Mateus."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      4,
+      7
+     ],
+     "texto": "Lucas traz a mesma parábola com outro foco: a alegria de encontrar a ovelha perdida. Lida junto com Mateus, mostra tanto o cuidado quanto a festa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O v. 11 (‘o Filho do Homem veio para salvar o que estava perdido’) não aparece em alguns manuscritos antigos, e por isso algumas edições o põem entre colchetes ou em nota. A ideia, porém, é próxima da de Lucas 19:10. Estudiosos discutem se o versículo fazia parte do texto original de Mateus."
+   },
+   "pergunta": "Quem na sua comunidade, família ou grupo de amigos está se afastando devagar, sem que ninguém tenha percebido?",
+   "pergunta_grupo": "Como podemos perceber quem está faltando e procurá-lo sem constranger e sem cobrar?",
+   "pratica": "Pense em uma pessoa que não aparece há tempos. Hoje, mande uma mensagem ou ligue, sem cobrar nada. Diga só que sentiu falta.",
+   "oracao": "Senhor, bom pastor, obrigado por me conhecer pelo nome e por me buscar quando me desgarro. Abre meus olhos para quem anda sumindo ao meu lado. Dá-me coragem para ir atrás, com paciência e alegria. Amém.",
+   "frase": "Não é a vontade do Pai que um destes pequeninos pereça. (Mt 18:14)"
+  },
+  {
+   "titulo": "Até o Supremo Pastor aparecer",
+   "passagem": [
+    "1PE",
+    5,
+    1,
+    5
+   ],
+   "chave": [
+    "1PE",
+    5,
+    4
+   ],
+   "apoio": [
+    [
+     "REV",
+     7,
+     17,
+     17
+    ]
+   ],
+   "abertura": "Pedro foi um pescador que ouviu de Jesus a ordem de cuidar das ovelhas. Agora, ele passa o recado adiante. Ele não fala de cima, fala ao lado: como alguém que também precisa ser pastoreado.",
+   "contexto": "A carta é dirigida a comunidades cristãs que enfrentavam sofrimento e pressão. Perto do fim, Pedro se volta para os presbíteros, os responsáveis pelo cuidado das igrejas. Note como ele se apresenta: \"como presbítero juntamente com vocês\" (v. 1). Ele não se coloca acima deles. Diz ser testemunha dos sofrimentos de Cristo e participante da glória que será revelada. Em João 21:16, Jesus havia dito a Pedro: \"Pastoreie as minhas ovelhas\". Aqui, o discípulo que foi restaurado ensina a mesma tarefa com a mesma ternura. A imagem do pastor já era conhecida do povo de Israel, que chamava Deus de seu pastor (Sl 23:1).",
+   "ensinamento": [
+    "Pedro pede três mudanças de coração, cada uma com um contraste. Pastorear \"não por obrigação, mas voluntariamente\", \"não por ganho desonesto, mas de boa vontade\" e sem agir como dominadores, mas sendo \"exemplos para o rebanho\" (v. 2-3). O cuidado que Deus pede não nasce do peso do dever nem do interesse próprio. Nasce de querer bem. E o rebanho é descrito como \"de Deus\": as ovelhas não pertencem a quem cuida delas.",
+    "O versículo 3 toca num risco real de qualquer posição de cuidado: usar a autoridade para controlar. Pedro propõe outro caminho, o do exemplo. Pastor, nesse sentido, é quem vai à frente mostrando como se anda, não quem empurra por trás. Isso vale para presbíteros e líderes de igreja, e também para pais, professores, mentores e quem cuida de alguém de perto. Depois ele amplia o chamado: \"todos vocês revistam-se de humildade\" (v. 5). Ninguém está dispensado, porque \"Deus resiste aos orgulhosos, mas dá graça aos humildes\".",
+    "O motivo de fundo aparece no versículo 4: o \"Supremo Pastor\" ainda será revelado. Quem cuida das ovelhas não é o dono delas nem o pastor final. Isso alivia a pressão: não precisamos carregar tudo sozinhos, e também não precisamos nos exibir. O Apocalipse completa a imagem: o Cordeiro \"os pastoreará e os guiará às fontes de águas vivas\", e Deus enxugará toda lágrima (Ap 7:17). O pastor final cuida, guia e consola. Como reflexão, podemos ver o cuidado humano como um pequeno reflexo desse cuidado maior, mas isso é uma leitura nossa, não uma afirmação direta do texto."
+   ],
+   "palavra_chave": {
+    "termo": "Pastorear (grego poimaíno)",
+    "texto": "O verbo traduzido por \"pastoreiem\" (v. 2) está ligado à palavra grega para pastor, poimén. Ele cobre mais do que conduzir: inclui alimentar, proteger e cuidar. A mesma ideia de pastoreio aparece em Apocalipse 7:17, onde o Cordeiro \"pastoreará\" o seu povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      4
+     ],
+     "texto": "\"O SENHOR é o meu pastor\": o salmo mostra o modelo do cuidado que Pedro pede aos líderes, com guia, descanso e presença nos vales escuros."
+    },
+    {
+     "ref": [
+      "JHN",
+      21,
+      15,
+      17
+     ],
+     "texto": "Jesus pede três vezes a Pedro que cuide de suas ovelhas. É a origem da exortação que Pedro agora repete aos presbíteros."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus se apresenta como o bom pastor que dá a vida pelas ovelhas. É o padrão para quem pastoreia sem dominar."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      11,
+      16
+     ],
+     "texto": "Deus promete procurar as ovelhas e cuidar delas pessoalmente. Mostra que o rebanho é dele, como Pedro afirma no v. 2."
+    },
+    {
+     "ref": [
+      "PRO",
+      3,
+      34,
+      34
+     ],
+     "texto": "Pedro ecoa a segunda metade deste versículo: \"dá graça aos humildes\". A forma \"resiste aos orgulhosos\" não aparece aqui, mas Provérbios mostra que a graça para os humildes já era sabedoria presente nas Escrituras de Israel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "No v. 2, Pedro usa o verbo de supervisão (em grego, episkopeo) ao falar aos presbíteros. Cristãos de diferentes tradições entendem de modos distintos como esse texto se relaciona com os ministérios da igreja hoje, e esse é um tema em que as tradições discordam."
+   },
+   "pergunta": "Em que relação você é pastor, e como tem cuidado?",
+   "pergunta_grupo": "Qual é a diferença, na prática, entre conduzir pelo exemplo e conduzir pelo controle?",
+   "pratica": "Escolha uma pessoa que está sob seu cuidado, em casa, no trabalho ou na igreja. Hoje, pergunte como ela está e ouça sem corrigir.",
+   "oracao": "Senhor, tu és o Supremo Pastor e eu sou ovelha. Ensina-me a cuidar de quem confiaste a mim, sem controlar e sem buscar vantagem. Reveste-me de humildade e guia-me às tuas águas vivas. Amém.",
+   "frase": "Pastoreiem o rebanho de Deus que está entre vocês. (1Pe 5:2)"
+  }
+ ],
+ "cover": "ovelha",
+ "deuterocanonico": false
+}

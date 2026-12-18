@@ -1,0 +1,95 @@
+{
+ "slug": "a-mesa-com-jesus",
+ "title": "À mesa com Jesus",
+ "family": "necessidades",
+ "category": "jesus",
+ "icon": "emblem",
+ "colors": [
+  "#263f36",
+  "#415c48",
+  "#f4dfab"
+ ],
+ "cover": "mesa",
+ "minutes": 10,
+ "description": "Três refeições no evangelho de Lucas. Observe quem recebe o convite, quem serve e quem ganha lugar à mesa.",
+ "need": "Você quer ver como Jesus tratava quem estava de fora.",
+ "introducao": "No evangelho de Lucas, Jesus está sempre indo para uma refeição, saindo de uma ou sentado à mesa. Era à mesa que se mostrava quem pertencia a quem, e por isso as escolhas de Jesus escandalizavam: comia com cobradores de impostos, observava a disputa pelos melhores lugares e partia o pão com discípulos desanimados. Esta trilha senta a três dessas mesas, da casa de Levi à casa em Emaús, e pergunta quem recebe convite, quem serve e quem ganha lugar. Ao fim, a mesa deixa de ser só lugar de comida e vira lugar de encontro com Jesus.",
+ "levar": [
+  "Ver nas refeições de Jesus um retrato de quem Deus convida.",
+  "Aprender a ceder lugar e a convidar quem costuma ficar de fora.",
+  "Reconhecer Jesus nos gestos simples de partilhar o pão."
+ ],
+ "encerramento": "Você sentou a três mesas com Jesus: com cobradores de impostos, com convidados que disputavam lugar e com dois discípulos cansados. Em todas ele quebrou as regras de quem merece estar ali. Que a sua mesa também tenha lugar para mais alguém.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Um convite inesperado",
+   "passagem": [
+    "LUK",
+    5,
+    27,
+    32
+   ],
+   "apoio": [
+    [
+     "MRK",
+     2,
+     13,
+     17
+    ]
+   ],
+   "foco": "Jesus chama Levi, um cobrador de impostos malvisto, e vai à festa dele com outros como ele; diante das críticas, diz que veio para os doentes. A lição pergunta quem se aproxima de Jesus nessa mesa e quem prefere ficar à distância, e convida a chamar para perto quem costuma ficar de fora.",
+   "chave": [
+    "LUK",
+    5,
+    32
+   ]
+  },
+  {
+   "titulo": "Os lugares do banquete",
+   "passagem": [
+    "LUK",
+    14,
+    7,
+    14
+   ],
+   "apoio": [
+    [
+     "PRO",
+     25,
+     6,
+     7
+    ]
+   ],
+   "foco": "Num jantar na casa de um líder dos fariseus, Jesus observa a disputa pelos melhores lugares e fala primeiro a quem é convidado e depois a quem convida. A lição liga humildade e generosidade sem segundas intenções. O que muda quando você lê o conselho de cada lado da mesa?",
+   "chave": [
+    "LUK",
+    14,
+    11
+   ]
+  },
+  {
+   "titulo": "O pão em Emaús",
+   "passagem": [
+    "LUK",
+    24,
+    28,
+    35
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     19,
+     20
+    ]
+   ],
+   "foco": "Dois discípulos caminham desanimados para Emaús e só reconhecem Jesus quando ele parte o pão. A lição observa quem toma a iniciativa à mesa e liga o gesto à multiplicação dos pães e à última ceia. Onde você tem deixado de reconhecer Jesus no caminho?",
+   "chave": [
+    "LUK",
+    24,
+    31
+   ]
+  }
+ ]
+}

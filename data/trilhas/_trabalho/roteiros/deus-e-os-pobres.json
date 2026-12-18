@@ -1,0 +1,540 @@
+{
+ "slug": "deus-e-os-pobres",
+ "title": "Deus e os pobres",
+ "family": "temas",
+ "category": "relacoes",
+ "icon": "heart",
+ "colors": [
+  "#3d4a2a",
+  "#5a6b3f",
+  "#efe3bb"
+ ],
+ "cover": "casa",
+ "minutes": 12,
+ "description": "Da lei que deixava espigas no campo às duas moedas da viúva no templo: como a Bíblia liga a fé em Deus ao cuidado concreto com quem tem pouco.",
+ "need": "Você quer entender o que a fé tem a ver com dinheiro, justiça e com quem passa necessidade.",
+ "introducao": "Poucos temas aparecem tanto na Bíblia quanto o cuidado com os pobres, e poucos são lidos com tanta pressa. Esta trilha vai devagar. Começa com leis muito práticas, como deixar a beira do campo sem colher e perdoar dívidas a cada sete anos. Passa pelos profetas, que recusam culto bonito sem justiça, e chega a Jesus, que repara numa viúva pobre que ninguém via, e a Paulo, que lembra que Cristo se fez pobre por nós. O objetivo não é gerar culpa, e sim abrir os olhos: Deus se coloca do lado de quem tem pouco e chama o seu povo a fazer o mesmo.",
+ "levar": [
+  "Conhecer leis e profecias bíblicas que protegem os pobres de forma concreta.",
+  "Ver como Jesus coloca os pobres no centro do seu anúncio.",
+  "Encontrar gestos simples e possíveis de partilha e justiça no dia a dia."
+ ],
+ "encerramento": "Você atravessou campos, tribunais, palácios e o pátio do templo. Em todos eles Deus estava olhando para quem costuma ser esquecido. Escolha um gesto concreto e pequeno para esta semana e faça sem alarde.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Deixar a beira do campo",
+   "passagem": [
+    "LEV",
+    19,
+    9,
+    18
+   ],
+   "apoio": [
+    [
+     "RUT",
+     2,
+     2,
+     3
+    ]
+   ],
+   "chave": [
+    "LEV",
+    19,
+    10
+   ],
+   "foco": "A lei manda não colher até o último canto nem recolher as uvas caídas: o que sobra é do pobre e do estrangeiro. Logo depois vêm salário pago no dia, juízo imparcial e o mandamento de amar o próximo (v. 18). Rute vai justamente respigar num campo assim. Pergunta: que 'beira do campo' você pode deixar para outros?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      24,
+      19,
+      22
+     ],
+     "por_que": "O feixe esquecido, a oliveira e a vinha ficam para o estrangeiro, o órfão e a viúva; o motivo é lembrar a escravidão no Egito."
+    },
+    {
+     "ref": [
+      "RUT",
+      2,
+      15,
+      17
+     ],
+     "por_que": "Boaz vai além da lei: manda deixar Rute apanhar entre os feixes e até deixar cair espigas para ela."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      4,
+      4
+     ],
+     "por_que": "O salário retido dos ceifeiros clama e chega aos ouvidos do Senhor: o mesmo cuidado com quem trabalha."
+    },
+    {
+     "ref": [
+      "ROM",
+      13,
+      8,
+      10
+     ],
+     "por_que": "Paulo cita 'amarás o teu próximo como a ti mesmo' e diz que o amor é o cumprimento da lei."
+    },
+    {
+     "ref": [
+      "ZEC",
+      7,
+      9,
+      10
+     ],
+     "por_que": "Zacarias resume: justiça verdadeira, compaixão, e não oprimir a viúva, o órfão, o estrangeiro e o pobre."
+    }
+   ]
+  },
+  {
+   "titulo": "Abrir a mão para o irmão",
+   "passagem": [
+    "DEU",
+    15,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "DEU",
+    15,
+    11
+   ],
+   "foco": "A cada sete anos as dívidas eram perdoadas. O texto prevê até a tentação de negar empréstimo quando o ano do perdão está perto (v. 9) e pede generosidade sem coração triste. O ideal de 'não haver pobres' (v. 4) convive com o realismo do v. 11. Pergunta: onde a sua mão anda fechada?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ACT",
+      4,
+      32,
+      35
+     ],
+     "por_que": "Na igreja de Jerusalém 'não havia entre eles nenhum necessitado', eco do ideal de Deuteronômio 15:4."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      10,
+      11
+     ],
+     "por_que": "Jesus diz 'os pobres vocês sempre têm consigo', palavras próximas do realismo de Deuteronômio 15:11."
+    },
+    {
+     "ref": [
+      "LEV",
+      25,
+      35,
+      38
+     ],
+     "por_que": "Se o irmão empobrecer, ampare-o e não cobre juros: o motivo é o Deus que tirou o povo do Egito."
+    },
+    {
+     "ref": [
+      "2CO",
+      9,
+      6,
+      7
+     ],
+     "por_que": "Cada um dê como decidiu no coração, não com relutância: Deus ama quem dá com alegria."
+    },
+    {
+     "ref": [
+      "PRO",
+      19,
+      17,
+      17
+     ],
+     "por_que": "Quem se compadece do pobre empresta ao SENHOR."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      34,
+      36
+     ],
+     "por_que": "Jesus pede emprestar sem esperar nada em troca, porque o Pai é bondoso até com os ingratos."
+    }
+   ]
+  },
+  {
+   "titulo": "Ele dá pão aos famintos",
+   "passagem": [
+    "PSA",
+    146,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "PSA",
+    146,
+    7
+   ],
+   "foco": "O salmo pede que não se ponha a confiança em príncipes e descreve como Deus age: faz justiça aos oprimidos, dá pão aos famintos, liberta presos, abre olhos de cegos, protege estrangeiros, órfãos e viúvas. A lista mostra de que lado Deus se coloca. Pergunta: em qual destes gestos de Deus você pode ser as mãos dele esta semana?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      118,
+      8,
+      9
+     ],
+     "por_que": "É melhor buscar refúgio no SENHOR do que confiar em príncipes: o mesmo alerta do início do salmo."
+    },
+    {
+     "ref": [
+      "JER",
+      17,
+      5,
+      8
+     ],
+     "por_que": "Maldito quem confia no homem, bendito quem confia no SENHOR: árvore junto às águas que não deixa de dar fruto."
+    },
+    {
+     "ref": [
+      "DEU",
+      10,
+      17,
+      19
+     ],
+     "por_que": "Deus faz justiça ao órfão e à viúva e ama o estrangeiro, dando-lhe alimento e roupas; por isso amem o estrangeiro."
+    },
+    {
+     "ref": [
+      "PSA",
+      68,
+      5,
+      6
+     ],
+     "por_que": "Pai dos órfãos, defensor das viúvas, Deus põe o solitário em família e liberta os prisioneiros."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      4,
+      5
+     ],
+     "por_que": "Jesus aponta o que se vê: cegos enxergam, coxos andam, e aos pobres é anunciada a boa notícia."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      52,
+      53
+     ],
+     "por_que": "No cântico de Maria, Deus exalta os humildes e enche de bens os famintos."
+    }
+   ]
+  },
+  {
+   "titulo": "Que a justiça corra como um rio",
+   "passagem": [
+    "AMO",
+    5,
+    11,
+    24
+   ],
+   "apoio": [],
+   "chave": [
+    "AMO",
+    5,
+    24
+   ],
+   "foco": "Amós denuncia quem cobra impostos de trigo do pobre, compra juízes e depois enche o templo de cânticos. Deus diz que não suporta festas sem justiça. A imagem final é de água que não para de correr. Pergunta: que distância existe entre o seu louvor e as suas decisões de cada dia?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      1,
+      13,
+      17
+     ],
+     "por_que": "Isaías também ouve Deus recusar festas e orações e pedir: busquem a justiça, defendam o órfão e a viúva."
+    },
+    {
+     "ref": [
+      "MIC",
+      6,
+      6,
+      8
+     ],
+     "por_que": "Holocaustos e rios de azeite não bastam: Deus pede justiça, misericórdia e humildade."
+    },
+    {
+     "ref": [
+      "HOS",
+      6,
+      6,
+      6
+     ],
+     "por_que": "'Desejo misericórdia, e não sacrifício', o conhecimento de Deus mais do que holocaustos."
+    },
+    {
+     "ref": [
+      "AMO",
+      8,
+      4,
+      6
+     ],
+     "por_que": "Amós volta a denunciar quem engana com balanças e compra o pobre por um par de sandálias."
+    },
+    {
+     "ref": [
+      "PRO",
+      21,
+      3,
+      3
+     ],
+     "por_que": "Praticar a justiça e o juízo é mais aceitável ao SENHOR do que sacrifício."
+    }
+   ]
+  },
+  {
+   "titulo": "Isso é me conhecer",
+   "passagem": [
+    "JER",
+    22,
+    13,
+    17
+   ],
+   "apoio": [
+    [
+     "ISA",
+     58,
+     6,
+     7
+    ]
+   ],
+   "chave": [
+    "JER",
+    22,
+    16
+   ],
+   "foco": "Jeremias acusa um rei que constrói palácio com trabalho não pago e o compara ao pai, que defendeu a causa do pobre e do necessitado. Então Deus pergunta: não é isso que significa me conhecer? Conhecer a Deus inclui justiça concreta. Isaías 58 diz que o jejum que Deus quer é repartir o pão. Pergunta: há alguém trabalhando para você sem receber o que é justo?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JER",
+      9,
+      23,
+      24
+     ],
+     "por_que": "No mesmo livro, conhecer a Deus é saber que ele exerce bondade, justiça e retidão na terra."
+    },
+    {
+     "ref": [
+      "HAB",
+      2,
+      9,
+      12
+     ],
+     "por_que": "Ai de quem constrói a casa com lucro perverso: a pedra clama da parede, como no palácio de Jeoaquim."
+    },
+    {
+     "ref": [
+      "DEU",
+      24,
+      14,
+      15
+     ],
+     "por_que": "A lei manda pagar o trabalhador pobre no mesmo dia, para que ele não clame ao SENHOR."
+    },
+    {
+     "ref": [
+      "PRO",
+      29,
+      14,
+      14
+     ],
+     "por_que": "O rei que julga os pobres com justiça tem o trono estabelecido."
+    },
+    {
+     "ref": [
+      "2KI",
+      22,
+      1,
+      2
+     ],
+     "por_que": "Josias, o pai elogiado por Jeremias, fez o que era reto aos olhos do SENHOR."
+    },
+    {
+     "ref": [
+      "1JN",
+      4,
+      20,
+      21
+     ],
+     "por_que": "Quem diz amar a Deus e odeia o irmão é mentiroso: amar a Deus inclui o irmão que se vê."
+    }
+   ]
+  },
+  {
+   "titulo": "Duas pequenas moedas",
+   "passagem": [
+    "MRK",
+    12,
+    38,
+    44
+   ],
+   "apoio": [
+    [
+     "LUK",
+     4,
+     18,
+     19
+    ]
+   ],
+   "chave": [
+    "MRK",
+    12,
+    44
+   ],
+   "foco": "Jesus alerta contra escribas que gostam de honra e 'devoram as casas das viúvas', e logo depois observa uma viúva pobre que dá duas moedinhas, tudo o que tinha. Ele vê o que ninguém nota. A lição pode apresentar as duas leituras da cena: elogio à entrega dela e denúncia de um sistema que a deixa sem nada. Evite generalizar contra os escribas. Pergunta: quem Jesus veria hoje que ninguém vê?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "LUK",
+      21,
+      1,
+      4
+     ],
+     "por_que": "Lucas conta a mesma cena: os ricos dão da abundância; ela, da sua pobreza, dá tudo o que tinha."
+    },
+    {
+     "ref": [
+      "1KI",
+      17,
+      12,
+      16
+     ],
+     "por_que": "Outra viúva pobre, em Sarepta, dá o último punhado de farinha, e a farinha não se acaba."
+    },
+    {
+     "ref": [
+      "EXO",
+      22,
+      22,
+      24
+     ],
+     "por_que": "A lei proíbe aproveitar-se da viúva e do órfão: se clamarem, Deus ouvirá."
+    },
+    {
+     "ref": [
+      "ISA",
+      10,
+      1,
+      2
+     ],
+     "por_que": "Ai dos que fazem leis injustas e fazem das viúvas o seu despojo: a denúncia do sistema."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      27,
+      27
+     ],
+     "por_que": "Religião pura é visitar os órfãos e as viúvas nas suas aflições."
+    },
+    {
+     "ref": [
+      "1SA",
+      16,
+      7,
+      7
+     ],
+     "por_que": "O homem olha a aparência, o SENHOR olha o coração: Jesus vê o que a multidão não nota."
+    }
+   ]
+  },
+  {
+   "titulo": "Ele se fez pobre",
+   "passagem": [
+    "2CO",
+    8,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     34,
+     40
+    ]
+   ],
+   "chave": [
+    "2CO",
+    8,
+    9
+   ],
+   "foco": "Paulo conta que as igrejas pobres da Macedônia pediram para participar da coleta para os necessitados de Jerusalém, dando além das próprias forças. O motivo final é Jesus, que sendo rico se fez pobre. Mateus 25 mostra Jesus identificado com quem tem fome e sede. A lição evita culpa: generosidade nasce da graça. Pergunta: que gesto de partilha nasce da graça que você recebeu?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ROM",
+      15,
+      25,
+      27
+     ],
+     "por_que": "Paulo fala da mesma coleta: a Macedônia e a Acaia quiseram contribuir para os pobres de Jerusalém."
+    },
+    {
+     "ref": [
+      "ACT",
+      11,
+      27,
+      30
+     ],
+     "por_que": "Na fome, os discípulos de Antioquia enviam socorro aos irmãos da Judeia, cada um conforme as posses."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      5,
+      8
+     ],
+     "por_que": "Cristo esvaziou a si mesmo e assumiu a forma de servo: outro jeito de dizer que se fez pobre."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      16,
+      18
+     ],
+     "por_que": "Quem tem bens e fecha o coração ao irmão necessitado? Amar com ações, não só de palavra."
+    },
+    {
+     "ref": [
+      "ACT",
+      20,
+      35,
+      35
+     ],
+     "por_que": "Paulo lembra as palavras de Jesus: mais bem-aventurado é dar do que receber."
+    },
+    {
+     "ref": [
+      "2CO",
+      9,
+      13,
+      15
+     ],
+     "por_que": "A partilha faz os outros glorificarem a Deus, e Paulo termina: graças a Deus por seu dom indescritível."
+    }
+   ]
+  }
+ ]
+}

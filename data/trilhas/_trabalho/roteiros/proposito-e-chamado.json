@@ -1,0 +1,164 @@
+{
+ "slug": "proposito-e-chamado",
+ "title": "Propósito e chamado",
+ "family": "necessidades",
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#3d4a2b",
+  "#5f7141",
+  "#e9efd2"
+ ],
+ "cover": "campo",
+ "minutes": 10,
+ "description": "Seis chamados bíblicos que ajudam a pensar propósito sem fórmulas prontas.",
+ "need": "Sentir que falta direção, trabalho sem sentido, dúvida sobre o que fazer da vida.",
+ "introducao": "Muita gente se pergunta o que deve fazer da vida, ou sente que o trabalho perdeu o sentido. A Bíblia não entrega um plano detalhado para cada pessoa, mas mostra como Deus chama: Moisés diante da sarça, cheio de desculpas; exilados que precisam viver bem numa cidade que não escolheram; Isaías, que só ouve o chamado depois de ser perdoado; Miqueias, que resume o que Deus pede em três atitudes; Paulo, que fala de boas obras preparadas; e Pedro, reenviado depois de falhar. Esta trilha percorre seis chamados e ajuda a pensar propósito sem fórmulas prontas.",
+ "levar": [
+  "Pensar propósito sem fórmulas prontas, a partir de chamados bíblicos.",
+  "Perceber que o chamado pode ser vivido onde você está agora.",
+  "Lembrar que falhas não cancelam o chamado de Deus."
+ ],
+ "encerramento": "Você viu Moisés com desculpas, exilados plantando hortas, Isaías purificado, Miqueias resumindo o essencial, Paulo falando de boas obras e Pedro reenviado. Propósito raramente chega pronto. Ele aparece nos passos fiéis de hoje.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "A sarça ardente",
+   "passagem": [
+    "EXO",
+    3,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "JDG",
+     6,
+     14,
+     16
+    ]
+   ],
+   "foco": "Moisés, pastor em Midiã, vê uma sarça que arde sem se consumir e é chamado a libertar Israel; ele dá desculpas e recebe a promessa de presença. A lição pergunta que desculpas você usa para não começar algo importante, e qual delas é a mais frágil.",
+   "chave": [
+    "EXO",
+    3,
+    12
+   ]
+  },
+  {
+   "titulo": "Viver no exílio",
+   "passagem": [
+    "JER",
+    29,
+    4,
+    14
+   ],
+   "apoio": [
+    [
+     "1PE",
+     2,
+     11,
+     12
+    ]
+   ],
+   "foco": "Jeremias escreve aos exilados na Babilônia: construam casas, plantem, busquem o bem da cidade; a promessa vem junto de uma longa espera. A lição pergunta o que significa ter propósito num tempo e num lugar que você não escolheu.",
+   "chave": [
+    "JER",
+    29,
+    7
+   ]
+  },
+  {
+   "titulo": "Eis-me aqui",
+   "passagem": [
+    "ISA",
+    6,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     8,
+     10
+    ]
+   ],
+   "foco": "Isaías vê o Senhor no templo, sente-se indigno e é purificado; só então ouve a pergunta sobre quem será enviado. A lição destaca que o chamado vem depois do perdão e pergunta por que essa ordem importa.",
+   "chave": [
+    "ISA",
+    6,
+    8
+   ]
+  },
+  {
+   "titulo": "O que Deus pede",
+   "passagem": [
+    "MIC",
+    6,
+    6,
+    8
+   ],
+   "apoio": [
+    [
+     "AMO",
+     5,
+     21,
+     24
+    ]
+   ],
+   "foco": "Miqueias critica um culto que oferece sacrifícios enormes e esquece a justiça, e responde de forma curta e prática. A lição observa as três coisas pedidas e pergunta qual delas você tem praticado menos.",
+   "chave": [
+    "MIC",
+    6,
+    8
+   ]
+  },
+  {
+   "titulo": "Feitos para boas obras",
+   "passagem": [
+    "EPH",
+    2,
+    8,
+    10
+   ],
+   "apoio": [
+    [
+     "JAS",
+     2,
+     14,
+     17
+    ]
+   ],
+   "foco": "Paulo diz que a salvação é dom, não mérito, e que a vida salva ganha boas obras que Deus preparou. A lição pergunta como as obras ficam fora como mérito e dentro como propósito, e convida a uma boa obra anônima.",
+   "chave": [
+    "EPH",
+    2,
+    10
+   ]
+  },
+  {
+   "titulo": "Cuida das minhas ovelhas",
+   "passagem": [
+    "JHN",
+    21,
+    15,
+    19
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     31,
+     32
+    ]
+   ],
+   "foco": "Depois da ressurreição, Jesus pergunta três vezes a Pedro se ele o ama e o reenvia a cuidar de outros; Pedro o tinha negado três vezes. A lição mostra que falhas não cancelam o chamado. Quem está sob o seu cuidado hoje?",
+   "chave": [
+    "JHN",
+    21,
+    17
+   ]
+  }
+ ]
+}

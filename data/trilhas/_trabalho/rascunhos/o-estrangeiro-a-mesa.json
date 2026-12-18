@@ -1,0 +1,601 @@
+{
+ "slug": "o-estrangeiro-a-mesa",
+ "title": "O estrangeiro à mesa",
+ "family": "temas",
+ "description": "Um general sírio no Jordão, magos do Oriente em Belém, Pedro entrando na casa de Cornélio: a Bíblia inteira aprende a abrir a mesa para quem vem de fora.",
+ "need": "Você quer aprender a acolher quem é diferente, ou já se sentiu o estrangeiro da sala.",
+ "introducao": "A Bíblia foi escrita por um povo que conheceu o deslocamento por dentro: Abraão saiu da sua terra, Israel foi estrangeiro no Egito, e a lei repete que isso não pode ser esquecido. Por isso o estrangeiro aparece o tempo todo, muitas vezes à mesa. Nesta trilha você vai ver a lei que manda amar o estrangeiro, um general sírio curado no Jordão, a promessa de uma casa de oração para todos os povos, magos do Oriente diante do menino, uma mulher cananeia que fala de migalhas, Pedro descobrindo que Deus não faz acepção de pessoas, e Paulo dizendo que já não há estrangeiros na família de Deus. A pergunta: quem cabe à sua mesa?",
+ "levar": [
+  "Ver a hospitalidade como prática central da fé bíblica.",
+  "Lembrar que o povo de Deus aprendeu a acolher porque também foi estrangeiro.",
+  "Perceber como Jesus e a igreja primitiva alargaram a mesa para todos os povos."
+ ],
+ "category": "relacoes",
+ "icon": "compass",
+ "colors": [
+  "#4d3222",
+  "#714b34",
+  "#f2dcb5"
+ ],
+ "minutes": 11,
+ "level": "Profundo",
+ "encerramento": "Você esteve com Naamã, os magos, a mulher cananeia e Cornélio. Em cada cena, quem chegou de fora trouxe bênção. Pense em alguém que está à margem da sua roda e dê o primeiro passo para abrir espaço.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Vocês foram estrangeiros",
+   "passagem": [
+    "LEV",
+    19,
+    33,
+    37
+   ],
+   "chave": [
+    "LEV",
+    19,
+    34
+   ],
+   "apoio": [
+    [
+     "DEU",
+     10,
+     17,
+     19
+    ],
+    [
+     "GEN",
+     18,
+     1,
+     8
+    ]
+   ],
+   "abertura": "Quase todo mundo já foi o novato em algum lugar: a cidade nova, a escola nova, o trabalho novo. Essa lembrança incômoda é o ponto de partida da lei de hoje. Deus pede que ela vire cuidado com quem chega.",
+   "contexto": "Levítico 19 reúne ordens para a vida do povo de Israel, da família ao campo e ao comércio. O capítulo repete muitas vezes a frase ‘Eu sou o SENHOR’, como assinatura de quem manda e de quem cuida. Os versículos 33 a 37 falam do estrangeiro que vive como peregrino no meio do povo, alguém sem terra própria e sem a rede de proteção da família. Logo depois, a lei trata de medidas e pesos. A ligação parece estranha, mas talvez faça sentido: quem está de fora pode ser quem mais sofre quando a balança é falsa. Essa é uma leitura possível, o texto não explica a ligação. Deuteronômio 10 repete o mesmo motivo, e Gênesis 18 mostra Abraão acolhendo visitantes na prática.",
+   "ensinamento": [
+    "A ordem começa pelo mínimo: \"vocês não lhe farão mal\" (v. 33). Mas a lei não para na ausência de dano. O versículo 34 pede mais: o estrangeiro \"será para vocês como o natural da terra\", e \"você o amará como a si mesmo\". É a mesma medida usada para o próximo em Levítico 19:18. O estrangeiro não fica numa categoria à parte, de tolerância a distância. Ele entra no círculo do próximo.",
+    "O motivo vem em seguida: \"pois vocês viveram como estrangeiros na terra do Egito\" (v. 34). Deus não apela a uma regra abstrata, mas à memória do povo. Eles sabiam o que era depender da boa vontade alheia. Deuteronômio diz o mesmo: Deus \"ama o estrangeiro, dando-lhe alimento e roupas\", e por isso \"amem o estrangeiro\" (Dt 10:18-19). O amor humano aqui imita o de Deus. A lembrança da própria fragilidade vira a base da generosidade, e não motivo de vergonha.",
+    "Depois vêm as balanças: \"Vocês terão balanças justas, pesos justos\" (v. 36). A acolhida não é só sentimento ou festa, passa também pelo comércio honesto. Uma reflexão possível: é no comércio que o mais forte pode enganar o mais fraco sem que ninguém perceba. Abraão mostra o lado caloroso da mesma moeda: ele \"correu da porta da tenda ao encontro deles\" e ofereceu água para lavarem os pés, pão e um bezerro a três homens que chegavam (Gn 18:2-8). O texto diz que o SENHOR lhe apareceu (v. 1), e por isso muitos leitores veem nessa cena algo mais que uma visita comum. Hospitalidade é pressa em servir e honestidade em tratar."
+   ],
+   "palavra_chave": {
+    "termo": "Estrangeiro (hebraico ger)",
+    "texto": "A palavra ger designa quem mora entre um povo que não é o seu, sem os direitos de quem nasceu ali. Na Lei, ele aparece muitas vezes junto do órfão e da viúva, as pessoas sem proteção natural (Dt 10:18). Por isso o cuidado com ele é tratado como questão de justiça."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      19,
+      18,
+      18
+     ],
+     "texto": "O texto diz que você \"amará o seu próximo como a si mesmo\". A mesma medida do amor ao próximo é aplicada ao estrangeiro no v. 34, o que mostra que ele conta como próximo."
+    },
+    {
+     "ref": [
+      "EXO",
+      22,
+      21,
+      21
+     ],
+     "texto": "A Lei já ordenava não fazer injustiça a um estrangeiro nem o oprimir, com o mesmo motivo: o povo também foi estrangeiro no Egito."
+    },
+    {
+     "ref": [
+      "DEU",
+      10,
+      18,
+      19
+     ],
+     "texto": "Deus ama o estrangeiro e lhe dá alimento e roupas. O povo é chamado a amar do mesmo modo, lembrando o Egito."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      2,
+      2
+     ],
+     "texto": "O autor de Hebreus pede que não se esqueçam de mostrar hospitalidade aos estranhos, pois alguns hospedaram anjos sem o saber. Isso lembra, por exemplo, a cena de Abraão em Gênesis 18, numa leitura possível, embora o texto de Hebreus não cite Abraão."
+    },
+    {
+     "ref": [
+      "MAT",
+      25,
+      35,
+      35
+     ],
+     "texto": "Jesus diz: \"Fui estrangeiro, e vocês me acolheram.\" No conjunto do trecho, ele fala de cuidar de pessoas necessitadas, e o estrangeiro está entre elas. Por isso a acolhida ganha peso ainda maior."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O efa e o him, citados no v. 36, eram medidas antigas de volume: o efa para secos, como grãos, e o him para líquidos. Os valores exatos em litros são debatidos pelos estudiosos, mas a ideia é clara: medidas de comércio precisavam ser honestas."
+   },
+   "pergunta": "Que memória sua de ter sido o novato, o de fora, pode ajudar você a acolher alguém hoje?",
+   "pergunta_grupo": "Quem hoje, em nossa comunidade ou bairro, ocupa o lugar do estrangeiro, e o que significaria tratá-lo como o natural da terra?",
+   "pratica": "Lembre uma ocasião em que você foi o de fora e quem o acolheu. Hoje, faça por alguém o mesmo: um cumprimento, um convite ou uma ajuda concreta.",
+   "oracao": "Senhor, tu me lembras de que também já fui de fora. Guarda em mim essa memória sem amargura. Dá-me olhos abertos, mãos prontas e balanças justas. Que eu acolha como tu acolhes. Amém.",
+   "frase": "Amem o estrangeiro, pois vocês foram estrangeiros na terra do Egito. (Dt 10:19)"
+  },
+  {
+   "titulo": "Um general estrangeiro no Jordão",
+   "passagem": [
+    "2KI",
+    5,
+    1,
+    15
+   ],
+   "chave": [
+    "2KI",
+    5,
+    15
+   ],
+   "apoio": [
+    [
+     "LUK",
+     4,
+     27,
+     27
+    ]
+   ],
+   "abertura": "Ele tinha poder, ouro e um exército. Só não tinha saúde. A cura de Naamã começa com a palavra de uma menina que ninguém ouvia e termina em águas que ele quase desprezou. Leia reparando em quem ajuda e em quem resiste.",
+   "contexto": "Naamã era comandante do exército da Síria, país que vivia em conflito com Israel. O texto diz que ele era um grande homem e um valente guerreiro, mas era leproso (v. 1). O termo traduzido por lepra podia designar várias doenças da pele, e quem as tinha costumava viver sob estigma. Uma menina israelita, levada cativa pelos sírios, servia à mulher de Naamã (v. 2). É dela a primeira palavra de esperança: havia um profeta em Samaria que podia curá-lo (v. 3). O rei da Síria envia uma carta ao rei de Israel, com prata, ouro e roupas (v. 5-6). O rei de Israel se desespera, e Eliseu intervém.",
+   "ensinamento": [
+    "A história é cheia de gente pequena. A menina cativa tinha todos os motivos para guardar rancor, mas disse: “Quem dera o meu senhor estivesse com o profeta que está em Samaria!” (v. 3). Ela não é famosa, não tem poder, nem nome no texto. Mesmo assim, é por causa dela que tudo se move. Deus aqui começa a agir por uma voz que um general poderia facilmente ignorar.",
+    "Depois vem o tropeço de Naamã. Ele chega com cavalos e carros, e Eliseu nem sai à porta: manda um mensageiro com uma ordem simples (v. 9-10). Naamã ficou indignado e foi embora (v. 11). Ele esperava um ritual à altura de sua importância, e ainda comparou os rios de Damasco com as águas de Israel (v. 12). O orgulho dele não era maldade, era expectativa: queria ser curado do seu jeito. Outra vez, são os servos que falam com bom senso: se o profeta pedisse algo grande, você faria. Por que não o simples (v. 13)?",
+    "Então ele desceu e mergulhou sete vezes no Jordão, e sua carne foi restaurada “como a carne de uma criança pequena” (v. 14). A cura vem na obediência, não no prestígio. Naamã volta e confessa: “eu sei que não há Deus em toda a terra, a não ser em Israel” (v. 15). Séculos depois, Jesus lembra esse episódio em Nazaré: entre tantos leprosos em Israel, só Naamã, o sírio, foi purificado (Lc 4:27). A graça de Deus alcança além das fronteiras que esperamos, e muitas vezes chega por mãos que não esperamos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      4,
+      27,
+      27
+     ],
+     "texto": "Jesus cita Naamã, o sírio, como o único purificado entre muitos leprosos em Israel. Ele usa o caso para mostrar que a ação de Deus não se prende a fronteiras."
+    },
+    {
+     "ref": [
+      "LEV",
+      13,
+      45,
+      46
+     ],
+     "texto": "A Lei descreve o isolamento de quem tinha doença de pele grave. Isso ajuda a ver o peso de Naamã, poderoso por fora e separado por dentro."
+    },
+    {
+     "ref": [
+      "JHN",
+      9,
+      7,
+      7
+     ],
+     "texto": "Um cego é enviado a lavar-se no tanque de Siloé e volta enxergando. Como Naamã, ele obedece a uma ordem simples e é curado."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      5,
+      5
+     ],
+     "texto": "Entre os sinais de Jesus aparece que os leprosos são purificados. Aquilo que Eliseu fez a Naamã encontra eco no ministério de Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não diz de que doença exatamente Naamã sofria. A palavra traduzida por lepra era usada para várias afecções da pele, e muitos estudiosos entendem que não corresponde necessariamente à hanseníase de hoje."
+   },
+   "pergunta": "Que ajuda você recusaria por vir de alguém pequeno ou de fora?",
+   "pergunta_grupo": "Quem são as pessoas pequenas ou de fora que Deus já usou para nos ajudar, e como podemos escutá-las melhor?",
+   "pratica": "Hoje, escute com atenção uma pessoa que você costuma ignorar ou subestimar. Anote uma coisa que ela disse e que pode ser útil.",
+   "oracao": "Deus, tu falas por vozes que eu não espero. Quebra o meu orgulho e ensina-me a obedecer ao que é simples. Dá-me ouvidos para a menina, para o servo, para o estrangeiro. Que eu receba o teu cuidado com humildade. Amém.",
+   "frase": "Ele mergulhou sete vezes no Jordão, e ficou limpo. (2Rs 5:14)"
+  },
+  {
+   "titulo": "Casa de oração para todos os povos",
+   "passagem": [
+    "ISA",
+    56,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     9
+    ]
+   ],
+   "abertura": "Quase toda comunidade tem alguém que chega e pensa: ‘aqui não é o meu lugar’. Isaías conhecia esse medo. Ele fala a pessoas que temiam ficar de fora e lhes diz, em nome de Deus, que a porta está aberta.",
+   "contexto": "O texto vem de um tempo em que o povo de Israel voltava do exílio e reorganizava a vida em torno do templo e da Lei. Nesse cenário, perguntas sobre quem pertence ao povo ganhavam peso. Estrangeiros que se uniam ao Senhor e eunucos podiam temer a exclusão. Textos da Lei restringiam a participação de alguns deles na assembleia (Dt 23:1-8). Muitos estudiosos leem Isaías 56 como uma resposta pastoral a essa insegurança. O profeta fala em nome de Deus e acolhe os dois grupos. O sábado e a aliança aparecem como sinais de fidelidade, acessíveis a quem quer se apegar ao Senhor.",
+   "ensinamento": [
+    "O profeta começa com justiça: \"Mantenham a justiça e façam o que é reto\" (v. 1). Só depois fala de quem se sentia de fora. Os v. 3 trazem duas frases que parecem sussurros de medo: \"Com certeza o SENHOR me separará do seu povo\" e \"Eis que sou uma árvore seca\". Deus não ignora esses pensamentos. Ele os coloca no texto e responde a cada um.",
+    "A resposta aos eunucos é uma promessa de futuro. Quem não podia deixar filhos recebe \"um memorial e um nome melhor do que o de filhos e de filhas\" (v. 5). Para o estrangeiro, a promessa é de lugar: \"eu os trarei ao meu santo monte, e os alegrarei na minha casa de oração\" (v. 7). Repare no verbo alegrar. A casa de Deus não apenas tolera quem chega, ela se alegra com quem chega. E os sacrifícios deles \"serão aceitos\" (v. 7).",
+    "O v. 7 termina com uma frase ampla: \"a minha casa será chamada casa de oração para todos os povos\". O v. 8 vai além: Deus ajunta os dispersos de Israel e promete ajuntar ainda outros. A visão de Isaías 25 combina com isso: um banquete \"para todos os povos\" no monte do Senhor (25:6), com lágrimas enxugadas de todos os rostos (25:8). Jesus cita esse v. 7 ao purificar o templo (Mc 11:17). Cristãos de diferentes tradições veem nessa cena um chamado para que a casa de Deus seja lugar de acolhida, e não de barreiras."
+   ],
+   "palavra_chave": {
+    "termo": "Nome (hebraico shem)",
+    "texto": "Em hebraico, shem pode significar o nome de alguém e também sua memória, sua reputação, o que fica depois dele. Por isso a promessa de \"um nome eterno que não será eliminado\" (v. 5) toca tão fundo quem temia desaparecer sem deixar rastro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      11,
+      15,
+      17
+     ],
+     "texto": "Jesus purifica o templo e cita Isaías: \"A minha casa será chamada casa de oração para todos os povos\". Ele lembra que o espaço de oração não pode virar obstáculo para os povos."
+    },
+    {
+     "ref": [
+      "ISA",
+      25,
+      6,
+      8
+     ],
+     "texto": "O banquete \"para todos os povos\" e as lágrimas enxugadas de todos os rostos mostram a mesma visão de Isaías 56: a mesa de Deus é grande."
+    },
+    {
+     "ref": [
+      "ACT",
+      8,
+      26,
+      39
+     ],
+     "texto": "Filipe encontra um eunuco etíope que lia o profeta Isaías, e o batiza. A cena lembra a promessa feita aos eunucos em Isaías 56."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      19,
+      19
+     ],
+     "texto": "Paulo diz aos não judeus que eles já não são \"estrangeiros\" nem forasteiros, mas concidadãos dos santos e membros da família de Deus. É o eco do convite de Isaías."
+    },
+    {
+     "ref": [
+      "REV",
+      7,
+      9,
+      9
+     ],
+     "texto": "João vê uma multidão de todas as nações, tribos, povos e línguas diante do trono. A casa de oração para todos os povos aparece aqui em sua plenitude."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como Isaías 56 se relaciona com as leis de Deuteronômio 23 sobre quem podia entrar na assembleia. Alguns veem uma correção, outros uma ampliação da Lei, outros uma resposta a situações diferentes. O texto, de qualquer modo, deixa claro o foco: a acolhida de quem se apega ao Senhor."
+   },
+   "pergunta": "Quem hoje pode estar pensando ‘aqui não é o meu lugar’ na sua comunidade, e o que você poderia fazer para que ouvisse ‘você é bem-vindo’?",
+   "pergunta_grupo": "Que ‘muros’ visíveis ou invisíveis a nossa comunidade ainda precisa derrubar para ser casa de oração para todos os povos?",
+   "pratica": "Pense em uma pessoa que costuma ficar à margem na sua igreja, no trabalho ou na vizinhança. Nesta semana, cumprimente-a pelo nome e convide-a para uma conversa ou refeição.",
+   "oracao": "Senhor, tu conheces os medos de quem se sente de fora. Obrigado por prometer lugar e nome na tua casa. Torna a minha comunidade um espaço de acolhida e abre meus olhos para quem está à margem. Amém.",
+   "frase": "A minha casa será chamada casa de oração para todos os povos. (Is 56:7)",
+   "chave": [
+    "ISA",
+    56,
+    7
+   ]
+  },
+  {
+   "titulo": "Visitantes do Oriente",
+   "passagem": [
+    "MAT",
+    2,
+    1,
+    12
+   ],
+   "chave": [
+    "MAT",
+    2,
+    11
+   ],
+   "apoio": [
+    [
+     "RUT",
+     2,
+     10,
+     10
+    ]
+   ],
+   "abertura": "Na história do nascimento de Jesus em Mateus, os primeiros a adorar o menino não são do povo dele. São estrangeiros que viajaram de longe, guiados pela estrela que viram. Leia a cena e repare em quem se ajoelha e em quem se perturba.",
+   "contexto": "Mateus conta que Jesus nasceu em Belém da Judeia, nos dias do rei Herodes (v. 1). Os magos vêm do oriente, e o texto não diz quantos eram, de qual país, nem usa o título de reis. Muitos estudiosos os veem como sábios que observavam os astros, e a tradição lhes deu nomes e o número três, mas isso não está no texto. Eles chegam a Jerusalém perguntando pelo ‘Rei dos judeus’. Herodes, o rei, é quem se perturba, e é ele quem trama o que vem depois. Mateus apresenta os principais sacerdotes e escribas, consultados por Herodes, como pessoas que sabiam onde procurar na Escritura (v. 4-6). Uma leitura cuidadosa do v. 3 nota que o texto diz apenas que Herodes ficou perturbado e que toda Jerusalém ficou com ele. Muitos leitores entendem isso como inquietação diante de um rei inseguro, sem apontar culpa de ninguém em particular.",
+   "ensinamento": [
+    "Os magos dizem: \"Pois vimos a sua estrela no oriente e viemos adorá-lo\" (v. 2). Eles vinham de fora, e o texto não os coloca entre o povo de Israel, mas mostra que se puseram a caminho. Percorrer uma longa distância por causa da estrela que viram diz muito sobre a busca deles. Já em Jerusalém, o texto diz que Herodes \"ficou perturbado, e toda Jerusalém com ele\" (v. 3). Aqui convém cuidado: quem trama é Herodes. Ele chama os magos em segredo e diz querer adorar o menino (v. 7-8). O texto não explica por que a cidade ficou perturbada. Uma leitura possível é o receio diante de um rei inseguro.",
+    "Os principais sacerdotes e escribas sabem responder: \"Em Belém da Judeia\" (v. 5). Eles têm a informação certa, mas o texto não os mostra indo até lá. Os magos, que vieram de longe, é que chegam à casa. Isso não ensina que saber é ruim. Ensina que saber sem se mover pode ficar parado, enquanto uma busca sincera, mesmo com pouco mapa, acaba encontrando.",
+    "A cena final é simples: \"prostrando-se, o adoraram\" e ofereceram \"ouro, incenso e mirra\" (v. 11). Depois, avisados em sonho, voltaram \"por outro caminho\" (v. 12). Muitos leitores ao longo dos séculos viram simbolismo nos três presentes, mas o texto apenas os nomeia. Em Rute, uma moabita se prostra e pergunta por que achou favor \"visto que sou estrangeira\" (Rt 2:10). Em Belém, de novo, quem vem de fora é recebido. A pergunta dela encontra eco aqui: a graça alcança quem ninguém esperava."
+   ],
+   "palavra_chave": {
+    "termo": "Magos (grego mágoi)",
+    "texto": "A palavra grega mágoi designava estudiosos e intérpretes de sinais, ligados ao oriente. O texto não informa o número deles nem sua terra exata. Por isso é mais seguro dizer apenas que eram sábios estrangeiros que observavam os astros."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MIC",
+      5,
+      2,
+      2
+     ],
+     "texto": "O profeta Miqueias fala de Belém Efrata como lugar de onde sairá aquele que governará Israel. É a promessa que os sacerdotes e escribas citam ao responderem a Herodes."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      3,
+      3
+     ],
+     "texto": "\"As nações virão à sua luz, e os reis ao resplendor do seu amanhecer.\" Isaías imagina povos de fora vindo à luz de Deus, como os magos vêm guiados pela estrela."
+    },
+    {
+     "ref": [
+      "RUT",
+      1,
+      16,
+      16
+     ],
+     "texto": "Rute diz à sogra: \"O seu povo será o meu povo, e o seu Deus o meu Deus.\" Uma estrangeira se une ao povo de Deus, numa história que termina em Belém."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      19,
+      19
+     ],
+     "texto": "Paulo diz que os que estavam longe \"não são mais estrangeiros e forasteiros\", mas \"concidadãos dos santos e membros da família de Deus\". Muitos leitores veem na visita dos magos um sinal desse acolhimento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitas tradições falam em ‘três reis magos’, com nomes e até regiões de origem. O texto de Mateus não traz número, nomes nem o título de reis. O número três costuma ser ligado aos três presentes, e há quem discuta a origem exata dos magos, entre Pérsia, Babilônia ou Arábia."
+   },
+   "pergunta": "O que os de fora enxergam que nós às vezes não vemos?",
+   "pergunta_grupo": "Quem hoje faz o papel dos magos entre nós: alguém de fora que chega com perguntas? Como podemos acolher essa busca?",
+   "pratica": "Hoje, procure ouvir com atenção uma pessoa de fora do seu círculo habitual, de outra origem ou tradição. Pergunte o que ela percebe e escute sem corrigir.",
+   "oracao": "Senhor, obrigado porque ninguém está longe demais para ser chamado. Abre meus olhos para o que os de fora enxergam e eu não vejo. Que eu me mova, e não apenas saiba. Faz de mim um lugar de acolhida. Amém.",
+   "frase": "Viram o menino com Maria, sua mãe, e, prostrando-se, o adoraram. (Mt 2:11)"
+  },
+  {
+   "titulo": "As migalhas que caem da mesa",
+   "passagem": [
+    "MAT",
+    15,
+    21,
+    28
+   ],
+   "apoio": [],
+   "abertura": "Poucas cenas dos evangelhos incomodam tanto quanto esta. Uma mãe pede ajuda para a filha doente e Jesus, a princípio, parece fechar a porta. Leia devagar e repare no que ela faz diante do silêncio.",
+   "contexto": "Jesus se retira para a região de Tiro e Sidom, cidades fora do território de Israel (v. 21). Ali encontra uma mulher cananeia, nome que lembrava os antigos povos da terra de Canaã. Ela o chama de \"Filho de Davi\", um título ligado à esperança de Israel (v. 22). Ou seja, uma estrangeira usa a linguagem da promessa feita ao povo de Deus. O pano de fundo é uma mãe desesperada, sem poder algum, que grita atrás de um grupo de homens. Os discípulos pedem que Jesus a mande embora (v. 23). A resposta dele soa dura, e os leitores a entendem de maneiras diferentes.",
+   "ensinamento": [
+    "Primeiro vem o silêncio: \"ele não lhe respondeu palavra alguma\" (v. 23). Depois, a frase sobre as ovelhas perdidas de Israel (v. 24) e a imagem do pão e dos cães (v. 26). O texto não explica o que Jesus pretende. Por isso há leituras diferentes. Alguns leem a cena como um teste, que faz a fé da mulher aparecer. Outros veem um ensino para os discípulos, que precisavam enxergar a própria dureza ao pedir que ela fosse embora. Outros ainda veem um passo na ampliação da missão, que começa por Israel e alcança as nações. Cada leitura tem seu peso, e nenhuma precisa ser imposta às outras.",
+    "O que o texto mostra com clareza é a mulher. Ela não vai embora, ela se aproxima, o adora e diz: \"Senhor, ajude-me\" (v. 25). Quando ouve a imagem do pão e dos cães, não discute nem se ofende. Aceita o lugar que lhe foi dado e o transforma em esperança: \"até os cães comem as migalhas que caem da mesa dos seus donos\" (v. 27). Ela não pede o lugar dos filhos. Pede só o que sobra, e acredita que o que sobra da mesa de Jesus já basta.",
+    "A resposta final muda o tom: \"Mulher, grande é a sua fé!\" (v. 28). Jesus elogia a fé de uma estrangeira, e a filha é curada desde aquela hora. A fé aqui não é certeza tranquila. É insistência humilde, que continua pedindo mesmo quando não entende. A lição não promete que toda oração será atendida do modo que queremos. Mostra que ninguém está longe demais da mesa de Deus, e que o clamor de uma mãe é ouvido."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão.\" A mulher pede misericórdia por sua filha, e o salmo mostra o coração de Deus diante de quem sofre."
+    },
+    {
+     "ref": [
+      "ISA",
+      56,
+      6,
+      7
+     ],
+     "texto": "Isaías fala de estrangeiros que se unem ao SENHOR e de uma casa de oração para todos os povos. A cena em Tiro e Sidom aponta nessa direção."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      8,
+      8
+     ],
+     "texto": "Paulo diz que Deus demonstrou amor \"enquanto ainda éramos pecadores\". O amor de Deus alcança quem está fora, antes de qualquer mérito."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o tom da palavra traduzida por ‘cães’ no v. 26. Alguns a leem como um diminutivo, no sentido de cachorrinhos de casa, o que suavizaria a frase. Outros veem aí um termo duro, usado muitas vezes como insulto. O texto não resolve a questão."
+   },
+   "pergunta": "Em que situação você já quase desistiu de pedir? O que a insistência da mulher diz a você?",
+   "pergunta_grupo": "Como cada leitura da dureza inicial de Jesus (teste, ensino aos discípulos, ampliação da missão) ajuda a entender esta história? Qual faz mais sentido para o grupo, e por quê?",
+   "pratica": "Hoje, leve a Deus em oração o nome de alguém que sofre. Repita o pedido da mulher com as suas palavras: \"Senhor, ajude-me\".",
+   "oracao": "Senhor, tu ouves quem grita, mesmo quando o silêncio parece longo. Ensina-me a insistir com humildade e a confiar na tua misericórdia. Cuida de quem amo e de quem sofre longe de mim. Amém.",
+   "frase": "Senhor, ajude-me. (Mt 15:25)",
+   "chave": [
+    "MAT",
+    15,
+    27
+   ]
+  },
+  {
+   "titulo": "Deus não faz acepção de pessoas",
+   "passagem": [
+    "ACT",
+    10,
+    24,
+    33
+   ],
+   "chave": [
+    "ACT",
+    10,
+    28
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     34,
+     35
+    ],
+    [
+     "GAL",
+     2,
+     11,
+     14
+    ]
+   ],
+   "abertura": "Algumas das fronteiras mais difíceis de cruzar não têm muro nem placa. Estão nos costumes, nos medos e no que 'sempre se fez'. Nesta cena, um apóstolo atravessa uma delas e descobre que alguém já o esperava do outro lado.",
+   "contexto": "Cornélio era um oficial romano em Cesareia, um não judeu que orava e ajudava os necessitados. Uma visão o levou a chamar Pedro, que estava em Jope. Pedro, por sua vez, tinha tido uma visão que o preparou para esse encontro. Para um judeu fiel daquele tempo, entrar na casa de um gentio e comer com ele era problema sério. Pedro reconhece isso com franqueza (v. 28). Cornélio, do seu lado, não chega sozinho: reúne parentes e amigos íntimos (v. 24). A cena mostra dois homens que precisaram dar um passo cada um.",
+   "ensinamento": [
+    "O primeiro gesto surpreende. Cornélio se prostra diante de Pedro e o adora, e Pedro o levanta: \"Levante-se! Eu mesmo também sou homem.\" (v. 26). Antes de qualquer ensino, Pedro recusa o lugar de superior. A mesa aberta começa com alguém que desce do pedestal, e não com quem se acha acima do outro.",
+    "Depois vem a confissão: \"Deus me mostrou que eu não deveria chamar nenhum homem de profano ou impuro\" (v. 28). Pedro não diz que sempre pensou assim. Diz que Deus lhe mostrou. Ele veio \"sem fazer objeção\" (v. 29) e perguntou por que o chamaram. Cornélio conta sua história e termina com uma frase bonita: \"estamos todos aqui presentes diante de Deus para ouvir\" (v. 33). Uma casa cheia de gente que quer escutar é um bom lugar para Deus falar. Logo em seguida, Pedro diz: \"Deus não faz acepção de pessoas\" (At 10:34).",
+    "Mas manter essa mesa aberta não foi simples. Em Gálatas, Paulo conta que Pedro, em Antioquia, comia com os gentios e depois recuou e se separou quando chegaram outros, \"temendo aqueles que eram da circuncisão\" (Gl 2:12). O mesmo Pedro que atravessou a fronteira acabou recuando diante dela. Isso consola e adverte: ter entendido uma vez não dispensa de escolher de novo, e o medo da opinião alheia pode fechar a porta que Deus abriu."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      10,
+      34,
+      35
+     ],
+     "texto": "Pedro tira a conclusão do encontro: Deus não faz acepção de pessoas, e em todas as nações quem o teme e pratica a justiça lhe é aceitável. É a frase que explica a cena inteira."
+    },
+    {
+     "ref": [
+      "GAL",
+      2,
+      11,
+      14
+     ],
+     "texto": "Paulo mostra que viver essa verdade era difícil até para Pedro. Ele se separou da mesa por medo, e Paulo o confrontou em nome da verdade do Evangelho."
+    },
+    {
+     "ref": [
+      "ROM",
+      2,
+      11,
+      11
+     ],
+     "texto": "Paulo escreve: \"Pois Deus não age com parcialidade.\" A mesma ideia que Pedro descobre em Cesareia aparece na carta aos Romanos como princípio válido para judeus e gentios."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      14,
+      14
+     ],
+     "texto": "Paulo diz que Cristo \"fez de ambos um só e derrubou a parede intermediária de separação\". O que Pedro experimenta em Cesareia é essa parede sendo vencida na prática."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Cornélio é descrito como um oficial romano, e muitos estudiosos o chamam de ‘temente a Deus’: alguém não judeu que admirava a fé de Israel e orava ao Deus de Israel, sem ter se tornado judeu. Por isso muitos leitores veem a sua história como um marco na abertura da fé aos gentios."
+   },
+   "pergunta": "Que fronteira invisível você ainda não cruzou para sentar com alguém?",
+   "pergunta_grupo": "Quais costumes ou medos, em nossa comunidade, podem fazer alguém se sentir de fora da mesa?",
+   "pratica": "Escolha uma pessoa de outro meio, cultura ou igreja e convide-a para um café ou uma refeição esta semana. Chegue para ouvir, como Pedro fez.",
+   "oracao": "Deus, tu não escolhes por aparência nem por origem. Mostra-me as fronteiras que ergui sem perceber. Dá-me coragem para cruzá-las e humildade para ouvir quem está do outro lado. Que a minha mesa seja larga como o teu amor. Amém.",
+   "frase": "Deus não faz acepção de pessoas. (At 10:34)"
+  },
+  {
+   "titulo": "Já não são estrangeiros",
+   "passagem": [
+    "EPH",
+    2,
+    11,
+    22
+   ],
+   "abertura": "Quase todo mundo já foi o novo em algum lugar: a nova escola, o novo trabalho, a nova igreja. Paulo escreve a pessoas que sabiam bem o que é ficar do lado de fora. E diz que isso mudou, sem apagar a história de quem já estava dentro da casa.",
+   "contexto": "Paulo escreve a cristãos de origem não judaica, os gentios. Na época, muitos judeus chamavam os gentios de ‘incircuncisão’, e o texto lembra esse rótulo (v. 11). Ele descreve a distância de antes: eles estavam ‘alienados da comunidade de Israel’ e ‘alheios às alianças da promessa’ (v. 12). Note o ponto de partida: o povo de Israel é o lugar onde estão as alianças e as promessas. Os gentios não formam um grupo à parte, são aproximados de algo que já existia. A ‘parede intermediária de separação’ (v. 14) lembra, para muitos estudiosos, a barreira do templo de Jerusalém que separava o pátio dos gentios. Outros a leem como imagem das divisões entre os povos em geral.",
+   "ensinamento": [
+    "Paulo começa pela memória: ‘lembrem-se’ (v. 11). Ele descreve a situação anterior com palavras duras: ‘sem esperança e sem Deus no mundo’ (v. 12). Depois vem a virada: \"Mas agora, em Cristo Jesus, vocês, que outrora estavam longe, foram aproximados pelo sangue de Cristo\" (v. 13). A mudança não vem de um esforço dos gentios. Vem de uma aproximação feita por Cristo.",
+    "O centro está no v. 14: \"Pois ele é a nossa paz; ele fez de ambos um só e derrubou a parede intermediária de separação\". Paulo não diz que Israel foi trocado ou descartado. Diz que dois grupos separados passam a ter o mesmo acesso: \"por meio dele, ambos temos acesso ao Pai em um só Espírito\" (v. 18). O ‘nós’ inclui judeus e gentios. Cristãos de diferentes tradições entendem de modo diverso o que significa ‘abolir a lei dos mandamentos’ (v. 15), mas o alvo do texto é claro: acabar com a inimizade e criar um só corpo reconciliado (v. 15-16).",
+    "Por fim, a imagem da casa: \"vocês não são mais estrangeiros e forasteiros, mas são concidadãos dos santos e membros da família de Deus\" (v. 19). Os gentios entram como concidadãos, ou seja, numa cidadania que já tinha história. O edifício é construído sobre apóstolos e profetas, com Cristo como pedra angular (v. 20), e todos crescem juntos como habitação de Deus (v. 21-22). Israel continua sendo a raiz, e a família ganha mais lugares à mesa. Ninguém ali é visitante."
+   ],
+   "palavra_chave": {
+    "termo": "Concidadãos (grego sympolítai)",
+    "texto": "A palavra traduzida por \"concidadãos\" (v. 19) junta a ideia de ‘com’ e de ‘cidadão’. Quer dizer pessoas que partilham a mesma cidadania. Paulo escolhe um termo de pertencimento pleno, oposto a ‘estrangeiros e forasteiros’."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      57,
+      19,
+      19
+     ],
+     "texto": "\"Paz, paz, ao que está longe e ao que está perto\". Paulo ecoa essa promessa no v. 17, ao falar de paz aos que estavam longe e aos que estavam perto."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "A promessa a Abraão diz que nele seriam abençoadas todas as famílias da terra. A inclusão dos gentios não é um plano novo, vem da promessa que nasceu em Israel."
+    },
+    {
+     "ref": [
+      "ISA",
+      56,
+      6,
+      7
+     ],
+     "texto": "Isaías fala de estrangeiros que se unem ao SENHOR e cuja casa será chamada ‘casa de oração para todos os povos’. A mesa ampla já aparecia nos profetas."
+    },
+    {
+     "ref": [
+      "ROM",
+      11,
+      17,
+      18
+     ],
+     "texto": "Paulo descreve os gentios como ramo de oliveira brava enxertado, e avisa que não é o ramo que sustenta a raiz, mas a raiz que sustenta o ramo. Isso mostra que Israel continua sendo a raiz."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      28,
+      28
+     ],
+     "texto": "Paulo diz que ‘todos vocês são um em Cristo Jesus’ ao falar de judeu e grego. A mesma unidade de Efésios aparece aqui em outra carta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos ligam a ‘parede intermediária’ (v. 14) à barreira de pedra que separava os gentios do interior do templo de Jerusalém. Outros veem apenas uma imagem geral de separação entre povos. O texto de Paulo não nomeia o templo, então a ligação é uma sugestão, não uma certeza."
+   },
+   "pergunta": "Como seria a sua comunidade se ninguém nela fosse visitante?",
+   "pergunta_grupo": "Quem costuma ficar do lado de fora na nossa comunidade, e que ‘parede’ pequena podemos derrubar esta semana?",
+   "pratica": "Neste domingo ou na próxima reunião, procure alguém que esteja sozinho ou seja novo. Cumprimente pelo nome, sente ao lado e ouça a história dessa pessoa.",
+   "oracao": "Deus, tu aproximaste quem estava longe. Lembra-me de quando eu era o de fora e abre meus olhos para quem ainda está na porta. Derruba em mim as paredes que não vejo. Faz da minha comunidade uma casa onde ninguém seja visitante. Amém.",
+   "frase": "Vocês não são mais estrangeiros e forasteiros, mas membros da família de Deus. (Ef 2:19)",
+   "apoio": [],
+   "chave": [
+    "EPH",
+    2,
+    19
+   ]
+  }
+ ],
+ "cover": "mesa",
+ "deuterocanonico": false
+}

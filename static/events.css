@@ -1,0 +1,65 @@
+/* Eventos e mapa */
+.ev { max-width: 74rem; margin: 0 auto; padding: clamp(.8rem, 3vw, 2rem) clamp(.8rem, 3vw, 1.4rem) 3rem; }
+.ev-head { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; justify-content: space-between; margin-bottom: 1rem; }
+.ev-head h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.05; margin: .3rem 0 .5rem; letter-spacing: -.03em; }
+.ev .lead { margin: 0; max-width: 60ch; line-height: 1.55; }
+.ev-tools { display: grid; gap: .6rem; margin-bottom: .5rem; }
+.ev-search { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ev-search input { flex: 1 1 14rem; min-width: 0; }
+.ev-chips { display: flex; gap: .5rem; flex-wrap: wrap; }
+.ev-chips select { max-width: 100%; }
+.ev-note { min-height: 1.3em; margin: .2rem 0 .5rem; color: var(--muted, #5d6455); font-size: .9rem; }
+.ev-layout { display: grid; gap: 1rem; }
+.ev-map { position: relative; width: 100%; height: 56vh; min-height: 21rem; border: 1px solid var(--line); border-radius: 1.1rem; overflow: hidden; background: var(--surface-2, #efe9d6); }
+.ev-map.ev-map-pick { height: 24rem; }
+.ev-map.ev-map-view { height: 15rem; min-height: 15rem; margin-top: .6rem; }
+@media (min-width: 62rem) { .ev-layout { grid-template-columns: minmax(0, 1.6fr) minmax(18rem, 1fr); align-items: start; } .ev-layout .ev-map { height: 68vh; position: sticky; top: 5rem; } .ev-list { max-height: 68vh; overflow: auto; } }
+.ev-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.ev-list li a { display: grid; gap: .2rem; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); text-decoration: none; color: inherit; }
+.ev-list li a:hover, .ev-list li a:focus-visible { border-color: var(--gold, #b58b3d); }
+.ev-when { font-size: .8rem; font-weight: 650; color: var(--gold-ink, #8a6a22); }
+.ev-meta { display: inline-flex; align-items: center; gap: .3rem; font-size: .88rem; color: var(--muted, #5d6455); flex-wrap: wrap; }
+.ev-empty { padding: 1rem; border: 1px dashed var(--line); border-radius: 1rem; color: var(--muted, #5d6455); }
+.pin { width: 1.8rem; height: 1.8rem; padding: 0; border: 0; background: none; cursor: pointer; --pin: var(--forest, #28402f); }
+.pin::before { content: ""; display: block; width: 100%; height: 100%; border: 2px solid #fff; border-radius: 50% 50% 50% 0; transform: rotate(-45deg) scale(.82); background: var(--pin); box-shadow: 0 2px 6px #0005; }
+.pin:focus-visible::before { outline: 3px solid var(--gold, #b58b3d); outline-offset: 2px; }
+.pin[data-cat="estudo"] { --pin: #3a5f8a; } .pin[data-cat="oracao"] { --pin: #7a4f8c; } .pin[data-cat="jovens"] { --pin: #c4622d; }
+.pin[data-cat="familia"] { --pin: #b0457a; } .pin[data-cat="voluntariado"] { --pin: #2f7d6b; } .pin[data-cat="musica"] { --pin: #a8842a; }
+.pop { display: grid; gap: .25rem; max-width: 14rem; font-size: .9rem; color: #1d2a20; }
+.pop a { font-weight: 650; }
+.ev-grid { display: grid; gap: 1.2rem; }
+@media (min-width: 56rem) { .ev-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } .ev-actions { grid-column: 1 / -1; } }
+.ev-fields, .ev-pick { display: grid; gap: .8rem; align-content: start; }
+.ev-fields label, .ev-privacy { display: grid; gap: .3rem; font-weight: 600; font-size: .92rem; }
+.ev-fields input, .ev-fields select, .ev-fields textarea { font-weight: 400; }
+.ev-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.ev-privacy { border: 1px solid var(--line); border-radius: 1rem; padding: .8rem 1rem; margin: 0; }
+.ev-privacy .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400; }
+.ev-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.ev-hint, .ev-fine { font-size: .85rem; color: var(--muted, #5d6455); margin: .3rem 0 0; }
+.ev-fine { margin-top: 1.2rem; max-width: 62ch; }
+.ev-detail-grid { display: grid; gap: 1.2rem; margin-top: 1rem; }
+@media (min-width: 56rem) { .ev-detail-grid { grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 1fr); align-items: start; } }
+.ev-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--surface); margin-bottom: 1rem; }
+.ev-card h2 { font: 650 1.05rem/1.3 var(--sans, inherit); margin: 0 0 .6rem; }
+.ev-desc p { line-height: 1.65; max-width: 62ch; }
+.ev-rsvp { display: flex; gap: .5rem; flex-wrap: wrap; margin: .6rem 0; }
+.ev-going, .ev-links { font-size: .9rem; color: var(--muted, #5d6455); }
+.ev-back a { font-size: .9rem; }
+.ev-report { font-size: .9rem; } .ev-report form { display: grid; gap: .5rem; margin-top: .6rem; }
+.ev-when { text-transform: none; letter-spacing: .02em; }
+@media (max-width: 36rem) {
+  .ev-head { margin-bottom: .6rem; } .ev .lead { font-size: .95rem; }
+  .ev-search { flex-wrap: nowrap; } .ev-search button span { display: none; } .ev-search button { padding-inline: .8rem; }
+  .ev-chips select { flex: 1 1 0; min-width: 0; }
+  .ev-map { height: 50vh; min-height: 18rem; }
+  .ev-row { grid-template-columns: 1fr 1fr; } .ev-row label:last-child { grid-column: 1 / -1; }
+}
+
+.ev-live { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: #b3261e; color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+.ev-live-box { margin: 1rem 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); display: grid; gap: .7rem; }
+.ev-live-box .sp-embed { position: relative; aspect-ratio: 16/9; border-radius: .9rem; overflow: hidden; background: #1c2a20; }
+.ev-live-box .sp-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ev-live-box .sp-play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .3rem; width: 100%; border: 0; background: none; color: #fff; cursor: pointer; font-weight: 650; }
+.ev-live-tag { margin: 0; } .ev-live-form { display: grid; gap: .6rem; padding-top: .6rem; border-top: 1px solid var(--line); } .ev-live-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
+.ev-mode { margin: 0; }

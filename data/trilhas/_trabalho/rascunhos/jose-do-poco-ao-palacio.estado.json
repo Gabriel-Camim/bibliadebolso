@@ -1,0 +1,950 @@
+{
+ "licoes": {
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Jogado na cisterna",
+    "passagem": [
+     "GEN",
+     37,
+     18,
+     28
+    ],
+    "chave": [
+     "GEN",
+     37,
+     28
+    ],
+    "apoio": [],
+    "abertura": "A violência raramente começa com um grande golpe. Nesta cena, ela cresce passo a passo: um olhar de longe, uma palavra, um plano. Repare em como cada irmão age e no que o texto registra, e também no que ele deixa sem comentário.",
+    "contexto": "José era filho favorito de Jacó. Nos versículos anteriores (Gn 37:1-17), o texto fala dos sonhos de José e da relação tensa com os irmãos; esse é o pano de fundo da cena. Aqui, José chega até os irmãos que estão com o rebanho. Eles o veem de longe e conspiram para matá-lo (v. 18). Quando ele chega, tiram dele a túnica de muitas cores (v. 23). Uma cisterna era um buraco cavado para guardar água. Nessa, não havia água (v. 24). O texto fala de uma caravana de ismaelitas vinda de Gileade, com camelos carregando especiarias, bálsamo e mirra (v. 25), e de mercadores midianitas que passavam por ali (v. 28). No fim da cena, José é levado ao Egito (v. 28).",
+    "ensinamento": [
+     "O texto mostra a escalada. Primeiro vem o desprezo: \"Eis que lá vem o sonhador\" (v. 19). Depois vem o plano: matar, jogar em uma das cisternas e inventar uma mentira sobre um animal feroz (v. 20). Rúben intervém: \"Não tiremos a sua vida\" (v. 21). No v. 22 ele sugere jogá-lo numa cisterna sem pôr as mãos nele, e o texto explica o motivo: livrá-lo e devolvê-lo ao pai. Depois, os irmãos despojam José da túnica (v. 23) e o jogam numa cisterna vazia (v. 24). O texto não diz que essa seja a cisterna que Rúben indicou. Uma leitura nossa, não afirmação do texto: o apelido \"o sonhador\" parece mostrar um irmão visto mais como ameaça do que como irmão, e a violência costuma crescer quando alguém deixa de ser visto como pessoa.",
+     "Cada irmão age de um modo. Rúben tenta salvar José, e o v. 22 diz o que ele pretendia: devolvê-lo ao pai. Depois Judá pergunta que proveito haverá em matar o irmão e ocultar o sangue (v. 26). Ele propõe vendê-lo aos ismaelitas e pede que a mão dos irmãos não esteja sobre José, pois ele é irmão e carne deles (v. 27). O texto não explica as intenções de Judá. Podemos notar que ele fala do laço de família, e que a proposta dele termina com José entregue a estrangeiros. O texto registra apenas que os irmãos o ouviram (v. 27) e não registra objeção.",
+     "A sequência da cena pede atenção. Primeiro José é jogado na cisterna (v. 24). Depois, os irmãos se sentam para comer pão, levantam os olhos e veem a caravana (v. 25). Só então vêm a proposta de Judá e a venda por vinte peças de prata (v. 26-28). O v. 28 deixa o sujeito de alguns verbos pouco claro: não fica evidente se foram os irmãos ou os mercadores midianitas que tiraram José da cisterna. O que impressiona é que a refeição acontece com José ainda na cisterna. A injustiça convive com a rotina. O texto não comenta isso, e os capítulos seguintes mostrarão aonde a cena leva. Por ora, a pergunta fica com o leitor: onde eu estaria nessa história?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       4,
+       8,
+       10
+      ],
+      "texto": "Caim se levanta contra o irmão Abel e o mata, e o SENHOR diz que a voz do sangue do irmão clama desde a terra. É um paralelo limitado: nas duas histórias há irmão contra irmão, e o sangue aparece em cena. Em Gênesis 37, Rúben diz \"Não derramem sangue\" (v. 22)."
+     },
+     {
+      "ref": [
+       "GEN",
+       42,
+       21,
+       22
+      ],
+      "texto": "Anos depois, os irmãos dizem que são culpados, pois viram a angústia de José quando ele implorou e eles não quiseram ouvir. Rúben lembra que disse \"Não pequem contra o menino\" e acrescenta que o sangue de José é exigido. Essas palavras de Rúben não aparecem em Gênesis 37, que só registra \"Não tiremos a sua vida\". Só nesse relato posterior o texto mostra os irmãos reconhecendo a culpa."
+     },
+     {
+      "ref": [
+       "GEN",
+       50,
+       20,
+       20
+      ],
+      "texto": "José dirá aos irmãos que eles planejaram o mal contra ele, mas Deus o planejou para o bem, para conservar muitas pessoas vivas. Isso ilumina a cena sem apagar o mal que ela contém."
+     },
+     {
+      "ref": [
+       "PRO",
+       1,
+       10,
+       11
+      ],
+      "texto": "Provérbios alerta contra pecadores que dizem \"Venha conosco\" para derramar sangue. É um paralelo temático: mostra como um grupo pode arrastar quem está nele para o mal."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O texto fala em ismaelitas e em midianitas na cena que leva José ao Egito (v. 25-28), e o próprio v. 28 apresenta os dois grupos na mesma cena. Há debate acadêmico sobre o motivo: alguns estudiosos propõem que o relato combina tradições antigas diferentes, e outros entendem que são nomes usados para o mesmo grupo de comerciantes. O texto não resolve a questão."
+    },
+    "pergunta": "Em que momento você ficou calado diante de uma injustiça? O que teria custado falar?",
+    "pergunta_grupo": "Rúben e Judá propõem saídas que não entregam José à morte, mas ainda o deixam em perigo. Quando um meio-termo ajuda, e quando ele só adia a coragem?",
+    "pratica": "Pense em uma situação atual em que alguém está sendo tratado com desprezo, no trabalho, na família ou na igreja. Escolha um gesto pequeno e concreto de apoio a essa pessoa ainda esta semana.",
+    "oracao": "Deus, tu vês os poços onde as pessoas são jogadas. Abre meus olhos para quem sofre perto de mim. Dá-me coragem quando eu preferir ficar calado. Perdoa as vezes em que me sentei para comer enquanto outro sofria. Amém.",
+    "frase": "Venderam José aos ismaelitas por vinte peças de prata. (Gn 37:28)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "No ensinamento, o v. 22 é descrito como sugestão de jogá-lo \"numa cisterna\" e depois se diz que o texto não afirma ser a cisterna indicada por Rúben; mas o v. 22 diz \"nesta cisterna\", e o v. 24 diz \"a cisterna\", o que sugere ligação. Reformular sem afirmar que o texto deixa isso em aberto com tanta certeza.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Gênesis 4, a lição põe entre aspas \"Não derramem sangue\" como fala de Rúben no v. 22, o que está correto, mas a conexão afirma que o \"sangue aparece em cena\" em Gn 4:8-10 e liga o texto ao v. 22 sem explicar o paralelo. Explicar o paralelo com mais precisão.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, a lição diz que \"tiram dele a túnica ... Quando ele chega (v. 23)\" e depois afirma que o v. 28 apresenta o sujeito pouco claro. A afirmação \"os irmãos o ouviram (v. 27) e não registra objeção\" é aceitável, mas a lição diz que Judá \"pede que a mão deles não esteja sobre José\", sendo que o texto diz \"não deixemos que a nossa mão esteja sobre ele\", ou seja, Judá fala da mão dos irmãos (\"nossa\"), não dos ismaelitas. Isso é um erro de leitura do texto.",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "A curiosidade diz que o debate acadêmico sobre ismaelitas e midianitas envolve \"tradições antigas diferentes\" versus nomes para o mesmo grupo. Isso é um debate real, e está marcado como debate, mas o texto afirma que \"o próprio v. 28 apresenta os dois grupos na mesma cena\", o que é correto. Sem problema grave, apenas sugerir citar que há outras explicações.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que os irmãos \"se sentam para comer pão\" e que \"a refeição acontece com José ainda na cisterna\". O texto sustenta isso, mas a lição conclui \"A injustiça convive com a rotina\" com tom interpretativo não marcado como leitura nossa. Marcar como leitura.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Corrigir a leitura do v. 27: Judá diz \"não deixemos que a nossa mão esteja sobre ele\", isto é, a mão dos próprios irmãos.",
+     "Marcar como leitura nossa a frase sobre a injustiça conviver com a rotina.",
+     "Explicar melhor o paralelo com Gênesis 4 (irmão contra irmão e sangue)."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 4:8-10",
+      "sustenta": true,
+      "motivo": "Há irmão contra irmão e o sangue do irmão é mencionado; a lição o apresenta como paralelo limitado."
+     },
+     {
+      "ref": "GEN 42:21-22",
+      "sustenta": true,
+      "motivo": "Os irmãos reconhecem a culpa e Rúben lembra o que disse e fala do sangue; a lição nota corretamente a diferença com Gn 37."
+     },
+     {
+      "ref": "GEN 50:20",
+      "sustenta": true,
+      "motivo": "José diz que eles planejaram o mal, mas Deus o planejou para o bem, para conservar muitas pessoas vivas."
+     },
+     {
+      "ref": "PRO 1:10-11",
+      "sustenta": true,
+      "motivo": "Pecadores dizem \"Venha conosco\" para derramar sangue; o paralelo temático é honesto."
+     }
+    ]
+   },
+   "problemas": [
+    "No contexto, a lição diz que \"tiram dele a túnica ... Quando ele chega (v. 23)\" e depois afirma que o v. 28 apresenta o sujeito pouco claro. A afirmação \"os irmãos o ouviram (v. 27) e não registra objeção\" é aceitável, mas a lição diz que Judá \"pede que a mão deles não esteja sobre José\", sendo que o texto diz \"não deixemos que a nossa mão esteja sobre ele\", ou seja, Judá fala da mão dos irmãos (\"nossa\"), não dos ismaelitas. Isso é um erro de leitura do texto.",
+    "(leve) No ensinamento, o v. 22 é descrito como sugestão de jogá-lo \"numa cisterna\" e depois se diz que o texto não afirma ser a cisterna indicada por Rúben; mas o v. 22 diz \"nesta cisterna\", e o v. 24 diz \"a cisterna\", o que sugere ligação. Reformular sem afirmar que o texto deixa isso em aberto com tanta certeza.",
+    "(leve) Na conexão de Gênesis 4, a lição põe entre aspas \"Não derramem sangue\" como fala de Rúben no v. 22, o que está correto, mas a conexão afirma que o \"sangue aparece em cena\" em Gn 4:8-10 e liga o texto ao v. 22 sem explicar o paralelo. Explicar o paralelo com mais precisão.",
+    "(leve) A curiosidade diz que o debate acadêmico sobre ismaelitas e midianitas envolve \"tradições antigas diferentes\" versus nomes para o mesmo grupo. Isso é um debate real, e está marcado como debate, mas o texto afirma que \"o próprio v. 28 apresenta os dois grupos na mesma cena\", o que é correto. Sem problema grave, apenas sugerir citar que há outras explicações.",
+    "(leve) O ensinamento diz que os irmãos \"se sentam para comer pão\" e que \"a refeição acontece com José ainda na cisterna\". O texto sustenta isso, mas a lição conclui \"A injustiça convive com a rotina\" com tom interpretativo não marcado como leitura nossa. Marcar como leitura."
+   ],
+   "etapa": "reescrever",
+   "revisao_manual": "2026-12-18"
+  },
+  "7": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Eu sou José",
+    "passagem": [
+     "GEN",
+     45,
+     1,
+     15
+    ],
+    "apoio": [
+     [
+      "ACT",
+      7,
+      9,
+      14
+     ]
+    ],
+    "abertura": "Depois de anos de silêncio e de disfarce, José não aguenta mais. Manda todos saírem e diz três palavras que mudam a sala inteira. Esta lição olha para um choro alto, um perdão que não finge e uma história relida à luz de Deus.",
+    "contexto": "José foi vendido pelos irmãos e levado ao Egito. Ali chegou a governador sob Faraó. Uma fome atingiu a região, e a família passou a depender do trigo do Egito. Em Atos 7:9-14, Estêvão recorda esse episódio ao contar a história de Israel: os patriarcas agiram por inveja, mas Deus estava com José. Nos capítulos anteriores de Gênesis, que não estão nesta passagem, os irmãos já haviam estado diante de José sem reconhecê-lo. Aqui, ele finalmente se dá a conhecer.",
+    "ensinamento": [
+     "A cena começa com um homem que \"não conseguiu mais se conter\" (v. 1). Ele esvazia a sala e fica só com os irmãos. Ele chorou \"em alta voz\" (v. 2), e o texto diz que os egípcios ouviram, e a casa de Faraó também ouviu. Podemos ler nisso que os anos de poder não apagaram a dor, mas essa é uma leitura da lição, não um dado do texto. Em seguida vêm as palavras: \"Eu sou José!\" (v. 3). A primeira pergunta é sobre o pai: \"Meu pai ainda vive?\" Os irmãos não conseguiam responder, pois estavam \"aterrorizados\". O texto não diz o motivo do medo. É possível que temessem vingança, mas isso é só uma hipótese.",
+     "José não diz que nada aconteceu. Diz com clareza: \"a quem vocês venderam para o Egito\" (v. 4). Só depois ele relê a história: \"foi para preservar vidas que Deus me enviou adiante de vocês\" (v. 5). E ainda: \"Assim, não foram vocês que me enviaram para cá, mas Deus\" (v. 8). Aqui vai uma leitura da lição, não uma afirmação do versículo: José nomeia o que os irmãos fizeram e não o chama de bom. Estêvão, em Atos 7:9, diz que os patriarcas agiram \"movidos de inveja\". Nessa leitura, Deus pode abrir caminho para a vida mesmo através de um erro, sem transformar o erro em acerto. Perdoar não seria negar o que houve.",
+     "Podemos ler nos gestos de José um sinal de perdão, embora o texto não use essa palavra aqui. Ele pede que se aproximem (v. 4), promete sustento em Gósen (v. 10-11), abraça Benjamim e beija todos os irmãos, chorando sobre eles (v. 14-15). E o último verbo da cena é bonito: \"Depois disso, seus irmãos conversaram com ele\" (v. 15). O medo cede e a conversa recomeça. Ler a própria história com esperança não acontece num instante. Muitas vezes vem aos poucos, e pode pedir ajuda de outras pessoas."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       50,
+       20,
+       20
+      ],
+      "texto": "José diz aos irmãos: \"Quanto a vocês, vocês planejaram o mal contra mim, mas Deus o planejou para o bem\". É a mesma leitura da cena de Gênesis 45, com o mal e o bem ditos sem confusão."
+     },
+     {
+      "ref": [
+       "GEN",
+       37,
+       28,
+       28
+      ],
+      "texto": "Este é o relato da venda de José. O texto diz que mercadores midianitas passavam por ali, que \"puxaram e tiraram José da cisterna\" e que José foi vendido aos ismaelitas por vinte peças de prata. Ele ajuda a medir o peso das palavras de José: ‘a quem vocês venderam’."
+     },
+     {
+      "ref": [
+       "GEN",
+       33,
+       4,
+       4
+      ],
+      "texto": "Esaú \"correu ao seu encontro, abraçou-o, lançou-se ao seu pescoço, beijou-o, e eles choraram\". É outro reencontro entre familiares com abraço e lágrimas. As situações são diferentes, então vale só notar o eco dos gestos, sem forçar o paralelo."
+     },
+     {
+      "ref": [
+       "ROM",
+       8,
+       28,
+       28
+      ],
+      "texto": "Paulo escreve que todas as coisas cooperam para o bem daqueles que amam a Deus. O versículo fala de um propósito maior de Deus, sem dizer que tudo o que acontece é bom."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Em Gênesis 45:2, o texto só registra que os egípcios ouviram o choro de José, e que a casa de Faraó também ouviu. Não diz como reagiram nem por que o som chegou até eles. Qualquer explicação a mais é leitura de quem lê, não informação do texto."
+    },
+    "pergunta": "Que parte da sua história você ainda não consegue ler com esperança?",
+    "pergunta_grupo": "Como podemos reconhecer que algo foi errado e, ainda assim, abrir caminho para a reconciliação?",
+    "pratica": "Escolha um episódio difícil da sua vida. Escreva duas frases: uma que diga com honestidade o que doeu e outra que peça a Deus ajuda para enxergar vida nele.",
+    "oracao": "Deus, tu vês o que eu ainda não consigo ver. Ajuda-me a chamar o mal pelo nome, sem fingir que não doeu. Dá-me coragem para chorar, e, no teu tempo, olhos para ver vida onde só vejo perda. Amém.",
+    "frase": "Deus me enviou adiante de vocês para lhes preservar um remanescente na terra. (Gn 45:7)",
+    "chave": [
+     "GEN",
+     45,
+     5
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A curiosidade usa a tag \"debate\", mas não apresenta nenhum debate; só afirma que o texto não diz como os egípcios reagiram. A marca não combina com o conteúdo. Troque por uma tag adequada, como observação do texto.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"A primeira pergunta é sobre o pai\" e a lista de gestos ficam corretas, mas \"Ele pede que se aproximem (v. 4)\" resume bem; já a afirmação de que \"o último verbo da cena é bonito\" é opinião de estilo e pode ser suavizada.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Gênesis 37:28 diz que José foi vendido aos ismaelitas, e a lição usa isso para o peso de \"a quem vocês venderam\". O texto de 37:28 não deixa claro quem puxou José da cisterna nem quem o vendeu, e a lição não esclarece essa ambiguidade. Convém acrescentar uma ressalva.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Considere acrescentar que Gênesis 45:5 e 45:7 repetem a ideia de Deus enviando José, reforçando a frase-chave.",
+     "Na conexão com Romanos 8:28, vale lembrar que o contexto é de Paulo falando a cristãos, e não de José, para evitar uma ligação apressada."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 50:20",
+      "sustenta": true,
+      "motivo": "O texto distingue o mal planejado pelos irmãos do bem planejado por Deus, o que confirma a leitura da lição sobre Gênesis 45."
+     },
+     {
+      "ref": "GEN 37:28",
+      "sustenta": true,
+      "motivo": "O versículo narra a venda de José por vinte peças de prata, e a lição o cita corretamente para dar peso à frase \"a quem vocês venderam\"."
+     },
+     {
+      "ref": "GEN 33:4",
+      "sustenta": true,
+      "motivo": "O versículo traz abraço, beijo e choro entre Esaú e Jacó, e a lição ressalva que as situações são diferentes, sem forçar o paralelo."
+     },
+     {
+      "ref": "ROM 8:28",
+      "sustenta": true,
+      "motivo": "O versículo fala de todas as coisas cooperando para o bem dos que amam a Deus, e a lição diz com cuidado que isso não torna tudo bom."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A curiosidade usa a tag \"debate\", mas não apresenta nenhum debate; só afirma que o texto não diz como os egípcios reagiram. A marca não combina com o conteúdo. Troque por uma tag adequada, como observação do texto.",
+    "(leve) A frase \"A primeira pergunta é sobre o pai\" e a lista de gestos ficam corretas, mas \"Ele pede que se aproximem (v. 4)\" resume bem; já a afirmação de que \"o último verbo da cena é bonito\" é opinião de estilo e pode ser suavizada.",
+    "(leve) A conexão com Gênesis 37:28 diz que José foi vendido aos ismaelitas, e a lição usa isso para o peso de \"a quem vocês venderam\". O texto de 37:28 não deixa claro quem puxou José da cisterna nem quem o vendeu, e a lição não esclarece essa ambiguidade. Convém acrescentar uma ressalva."
+   ]
+  },
+  "6": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Judá se oferece no lugar",
+    "passagem": [
+     "GEN",
+     44,
+     18,
+     34
+    ],
+    "chave": [
+     "GEN",
+     44,
+     33
+    ],
+    "apoio": [],
+    "abertura": "Anos atrás, Judá propôs vender um irmão, em vez de matá-lo. Agora, diante do governante do Egito, ele faz algo bem diferente: oferece a si mesmo. A cena pergunta: como saber que alguém mudou de verdade?",
+    "contexto": "José, já governador do Egito, é o homem diante de quem Judá fala. Os irmãos haviam dito que, se a taça fosse achada com um deles, ele morreria e os demais seriam escravos (Gn 44:9). O mordomo respondeu que quem a tivesse seria escravo (Gn 44:10). A taça foi achada no saco de Benjamim, o irmão mais novo (Gn 44:12). Nesta cena, Judá trata José como um governante egípcio: chama-o de ‘meu senhor’ (v. 18) e diz que ele é como o próprio Faraó. Muitos anos antes, foi Judá quem propôs vender José aos ismaelitas (Gn 37:26-27). Agora ele se aproxima e fala. O texto de hoje traz um longo discurso, que vai do v. 18 ao v. 34.",
+    "ensinamento": [
+     "Judá começa com respeito. Neste discurso, ele não menciona a taça: uma leitura possível é que ele não tenta se defender. Conta os fatos e põe no centro alguém que não está na sala: o pai. A palavra ‘pai’ volta muitas vezes ao longo do discurso. Judá lembra que o pai ama o rapaz (v. 20). Depois relata as palavras de Jacó: se algum mal acontecer a Benjamim, os cabelos brancos dele descerão com tristeza ao Seol (v. 29). Antes, os irmãos haviam levado a Jacó a túnica de José no sangue (Gn 37:31-33). Como leitura possível, Judá não quer que o pai viva essa dor outra vez, mas o texto não diz isso.",
+     "Depois vem o gesto decisivo: \"deixe o seu servo ficar no lugar do rapaz como escravo do meu senhor; e deixe o rapaz subir com os seus irmãos\" (v. 33). Judá havia se tornado fiador do rapaz diante do pai (v. 32). Agora oferece a própria liberdade em troca da dele. Ele não oferece desculpas nem promessas vagas. Aceita pagar o preço para que outro seja livre. A mudança aparece quando a situação se repete e a escolha é outra.",
+     "O texto não diz que Judá sentiu isto ou aquilo. Mostra o que ele fez. Por isso a cena ajuda a reconhecer mudança real: ela se vê na atitude diante do mesmo teste, no cuidado com quem sofre e na disposição de assumir custo. Logo depois, José se revela aos irmãos (Gn 45:1). Como reflexão, podemos pensar que o gesto de Judá abre espaço para esse encontro, embora o texto não o diga assim. Mudar não apaga o passado, mas pode abrir um futuro."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       37,
+       26,
+       27
+      ],
+      "texto": "Judá propôs vender José aos ismaelitas em vez de matá-lo. Comparar essa cena com a de hoje mostra o tamanho da virada: de vender um irmão a se oferecer no lugar de outro."
+     },
+     {
+      "ref": [
+       "GEN",
+       43,
+       8,
+       9
+      ],
+      "texto": "Judá pede que o pai envie o rapaz com ele e diz: \"Eu serei o fiador dele.\" A promessa feita ali é a que ele lembra e cumpre em Gn 44."
+     },
+     {
+      "ref": [
+       "GEN",
+       45,
+       1,
+       5
+      ],
+      "texto": "Logo depois do discurso de Judá, José não consegue mais se conter e se dá a conhecer aos irmãos. Ele diz que foi para preservar vidas que Deus o enviou adiante deles (v. 5). A cena de Gn 44 e a revelação de Gn 45 estão lado a lado."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Muitos leitores veem em Judá a figura central da virada da família. Estudiosos discutem o quanto um papel de liderança já está sendo mostrado nesta cena, em que ele fala por todos os irmãos e se oferece no lugar de Benjamim."
+    },
+    "pergunta": "Em que situação parecida com uma do seu passado você hoje age de outro modo, e o que mudou por dentro?",
+    "pergunta_grupo": "Que sinais ajudam uma comunidade a reconhecer que alguém mudou de verdade, sem exigir perfeição nem desconfiar para sempre?",
+    "pratica": "Pense em uma pessoa a quem você falhou. Hoje, faça um gesto concreto de cuidado por ela, como uma mensagem, uma ajuda ou um pedido de perdão sem desculpas.",
+    "oracao": "Deus, tu conheces o que fiz e o que deixei de fazer. Muda o meu coração de verdade, não só as minhas palavras. Dá-me coragem para assumir o custo do amor e abrir caminho à reconciliação. Amém.",
+    "frase": "Deixe o seu servo ficar no lugar do rapaz. (Gn 44:33)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a lição diz que os irmãos afirmaram que, se a taça fosse achada, \"ele morreria\" e os demais seriam escravos (Gn 44:9) e que o mordomo respondeu que quem a tivesse seria escravo (44:10). Está correto, mas a lição não distingue quem fala. Em 44:10 é o mordomo, e a lição já o identifica, então a lacuna é apenas de clareza.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Judá \"não menciona a taça\" no discurso. É verdade no texto de 44:18-34, mas a afirmação 'A palavra \"pai\" volta muitas vezes' está correta; já a frase \"Judá começa com respeito\" é só interpretação leve. Sem erro grave; sugere-se suavizar 'Judá fala... não tenta se defender' como leitura.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Judá \"Agora oferece a própria liberdade em troca da dele\" e que \"Aceita pagar o preço\". Coerente com o v. 33, mas a frase \"A mudança aparece quando a situação se repete\" apresenta como fato algo que o texto não afirma, pois o texto não diz que a situação é um teste deliberado.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Deixar claro, na frase sobre 44:9-10, quem fala em cada versículo (os irmãos em 44:9, o mordomo em 44:10).",
+     "Marcar como leitura a ideia de que a cena é um 'teste' repetido de Judá, já que o texto não a declara.",
+     "Na abertura, 'Anos atrás' pode ser mantido, mas o contexto já diz 'Muitos anos antes'; unificar a expressão."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 37:26-27",
+      "sustenta": true,
+      "motivo": "Judá propõe vender o irmão aos ismaelitas em vez de matá-lo, o que sustenta o contraste com Gn 44:33."
+     },
+     {
+      "ref": "GEN 43:8-9",
+      "sustenta": true,
+      "motivo": "Judá diz 'Eu serei o fiador dele' e promete levar a culpa para sempre; em 44:32 ele retoma essa promessa."
+     },
+     {
+      "ref": "GEN 45:1-5",
+      "sustenta": true,
+      "motivo": "José não consegue se conter e se dá a conhecer; no v. 5 diz que Deus o enviou adiante para preservar vidas. A ligação como cena seguinte é apoiada pelo texto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a lição diz que os irmãos afirmaram que, se a taça fosse achada, \"ele morreria\" e os demais seriam escravos (Gn 44:9) e que o mordomo respondeu que quem a tivesse seria escravo (44:10). Está correto, mas a lição não distingue quem fala. Em 44:10 é o mordomo, e a lição já o identifica, então a lacuna é apenas de clareza.",
+    "(leve) A lição diz que Judá \"não menciona a taça\" no discurso. É verdade no texto de 44:18-34, mas a afirmação 'A palavra \"pai\" volta muitas vezes' está correta; já a frase \"Judá começa com respeito\" é só interpretação leve. Sem erro grave; sugere-se suavizar 'Judá fala... não tenta se defender' como leitura.",
+    "(leve) A lição diz que Judá \"Agora oferece a própria liberdade em troca da dele\" e que \"Aceita pagar o preço\". Coerente com o v. 33, mas a frase \"A mudança aparece quando a situação se repete\" apresenta como fato algo que o texto não afirma, pois o texto não diz que a situação é um teste deliberado."
+   ],
+   "etapa": "reescrever"
+  },
+  "2": {
+   "rodada": 2,
+   "licao": {
+    "titulo": "O Senhor estava com José",
+    "passagem": [
+     "GEN",
+     39,
+     1,
+     23
+    ],
+    "apoio": [],
+    "abertura": "José perde a família, a liberdade e depois a reputação. Mesmo assim, o narrador volta a uma frase simples: o SENHOR estava com ele. Ela aparece de forma repetida no capítulo (v. 2, 3, 21, 23). Leia atento a ela e pergunte o que muda quando a presença de Deus não depende do resultado.",
+    "contexto": "No capítulo anterior, os irmãos de José o venderam, e ele foi levado ao Egito (Gn 37). Agora ele é escravo na casa de Potifar, oficial do Faraó e capitão da guarda (v. 1). O capítulo tem duas metades. Na primeira, José sobe: vira administrador de tudo. Na segunda, ele desce: é acusado falsamente e vai para a prisão. O narrador não muda de tom. Nos dois cenários, a ideia de que o SENHOR estava com ele reaparece (v. 2, 3, 21, 23). Note também que a mulher de Potifar chama José de ‘hebreu’, primeiro diante dos homens da casa (v. 14) e depois diante do marido (v. 17). Alguns leitores ouvem nisso um tom de desprezo, como quem trata José como alguém de fora. O texto não diz isso, então vale tratar como possibilidade, não como certeza.",
+    "ensinamento": [
+     "O capítulo começa com sucesso: \"O SENHOR estava com José, e ele foi um homem próspero\" (v. 2). Até o senhor dele percebe que o SENHOR estava com ele (v. 3). Aqui a prosperidade é parte da história de José e não uma promessa para quem lê. A Bíblia não ensina que quem tem Deus por perto sempre prospera. José continua escravo, longe de casa. Podemos entender que a bênção acontece no meio da perda, sem apagá-la.",
+     "Depois vem a prova. Diante do assédio, José recusa e cita duas razões: a confiança que o senhor depositou nele e o fato de que seria pecar contra Deus (v. 8-9). Embora ela falasse com ele dia após dia, ele continua recusando (v. 10) e, no fim, foge deixando a veste (v. 12). A integridade não o protege: ele é acusado falsamente e lançado na prisão (v. 20). O texto não explica por que o justo sofre. Apenas mostra que fazer o certo e pagar caro podem acontecer juntos.",
+     "Então a frase volta, agora na prisão: \"Mas o SENHOR estava com José, e lhe demonstrou bondade\" (v. 21). Ele continua preso, mas Deus está ali e age: José recebe favor do carcereiro e passa a ser responsável pelos prisioneiros (v. 22). Isso muda a pergunta: em vez de ‘o que Deus me deu?’, podemos perguntar ‘com quem estou?’. Esta é uma reflexão da lição, não uma afirmação do texto. Isso não torna a injustiça aceitável. Faz dela um lugar onde Deus também está."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       50,
+       20,
+       20
+      ],
+      "texto": "Anos depois, José dirá aos irmãos que eles planejaram o mal, mas Deus o planejou para o bem. Dá para reler o capítulo 39 sabendo que a prisão não foi o fim da história."
+     },
+     {
+      "ref": [
+       "PSA",
+       23,
+       4,
+       4
+      ],
+      "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" O salmo afirma a presença de Deus dentro do vale, o que combina com a presença de Deus junto a José na prisão."
+     },
+     {
+      "ref": [
+       "ISA",
+       43,
+       2,
+       2
+      ],
+      "texto": "Esta promessa foi dita a Israel: \"Quando você passar pelas águas, eu estarei com você\". Não é um paralelo direto com José, e sim uma aplicação livre: o texto garante companhia na travessia, e podemos ouvir nisso um eco da prisão de José."
+     },
+     {
+      "ref": [
+       "ACT",
+       7,
+       9,
+       10
+      ],
+      "texto": "Estêvão resume a história de José dizendo que Deus estava com ele e o livrou de todas as suas aflições. É a leitura do Novo Testamento para este mesmo episódio."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Nas traduções da Bíblia, é prática comum escrever ‘SENHOR’ em maiúsculas para indicar o nome de Deus revelado a Israel, escrito com quatro letras hebraicas. É por essa prática das traduções que o leitor reconhece, em Gênesis 39, as frases sobre Deus estar com José."
+    },
+    "pergunta": "Em que situação difícil de hoje você tem medido a presença de Deus pelo resultado, e não pela companhia dele?",
+    "pergunta_grupo": "Por que o narrador diz que Deus estava com José também na prisão? O que isso muda na forma de enxergarmos nossas dificuldades?",
+    "pratica": "Escolha uma situação difícil que você vive agora. Escreva numa frase: ‘O Senhor está comigo aqui’. Releia-a pela manhã e à noite durante esta semana.",
+    "oracao": "Senhor, tantas vezes eu só te percebo quando as coisas dão certo. Ensina-me a ver que estás comigo também nos lugares que eu não escolhi. Dá-me coragem para fazer o que é certo e confiança para esperar em ti. Amém.",
+    "frase": "Mas o SENHOR estava com José, e lhe demonstrou bondade. (Gn 39:21)",
+    "chave": [
+     "GEN",
+     39,
+     21
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [],
+    "sugestoes": [
+     "Na curiosidade, a marca 'consenso' é adequada, mas vale citar que o nome em hebraico (YHWH) é o que a convenção de maiúsculas representa, para ficar mais claro.",
+     "No ensinamento, a frase 'ele continua recusando (v. 10)' poderia usar o verbo do texto ('ele não a ouvia') para ficar mais fiel.",
+     "A abertura diz que a frase aparece nos v. 2, 3, 21 e 23. Está correto, e o v. 5 também fala da bênção, mas isso é opcional.",
+     "Na conexão de Isaías 43:2, a ressalva de aplicação livre está bem feita; considere manter o tom cuidadoso."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 50:20",
+      "sustenta": true,
+      "motivo": "O texto diz que os irmãos planejaram o mal e Deus o planejou para o bem, o que sustenta a releitura do capítulo 39."
+     },
+     {
+      "ref": "PSA 23:4",
+      "sustenta": true,
+      "motivo": "A citação é idêntica ao texto e o salmo afirma a presença de Deus dentro do vale, o que combina com a prisão."
+     },
+     {
+      "ref": "ISA 43:2",
+      "sustenta": true,
+      "motivo": "A citação é fiel e a lição admite que é aplicação livre, sem forçar paralelo direto."
+     },
+     {
+      "ref": "ACT 7:9-10",
+      "sustenta": true,
+      "motivo": "Estêvão diz que Deus estava com José e o livrou de todas as suas aflições, o que confere com a lição."
+     }
+    ]
+   },
+   "problemas": []
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Isso não está em mim",
+    "passagem": [
+     "GEN",
+     41,
+     14,
+     32
+    ],
+    "chave": [
+     "GEN",
+     41,
+     16
+    ],
+    "apoio": [],
+    "abertura": "Depois de anos esquecido numa prisão, José recebe a chance que esperava. O faraó o chama, e tudo depende do que ele dirá nos primeiros segundos. A resposta dele é curta e surpreende: o crédito não é dele.",
+    "contexto": "José estava preso no Egito, longe de casa, depois de ser vendido pelos irmãos e acusado injustamente. Antes deste trecho, o copeiro do faraó se lembrou dele (41:9-13). Agora o faraó manda chamá-lo, e José é trazido \"apressadamente\" do calabouço (v. 14). Ele se barbeou, trocou de roupa e se apresentou. Alguns leitores veem nisso um gesto de respeito diante do rei, mas o texto não explica o motivo. O faraó conta seu sonho e diz que contou aos magos, mas \"não houve quem pudesse me explicar\" (v. 24). Se os sonhos de um rei tinham peso especial naquela corte, o texto não diz; ele mostra apenas um faraó sem resposta.",
+    "ensinamento": [
+     "Veja a primeira frase de José diante do homem mais poderoso da terra. O faraó elogia: \"quando você ouve um sonho, você pode interpretá-lo\" (v. 15). José poderia aceitar o elogio. Em vez disso, responde: \"Isso não está em mim. Deus dará ao Faraó uma resposta de paz\" (v. 16). Depois de anos de injustiça, ele não usa o primeiro momento de reconhecimento para se promover. Ele aponta para além de si mesmo.",
+     "Mas humildade não é falta de clareza. Depois que o faraó descreve as vacas e as espigas (v. 17-24), José responde de forma direta: \"O sonho do Faraó é um só\" (v. 25). Em seguida explica: as sete vacas boas \"são sete anos\", e as sete espigas boas também (v. 26). As vacas magras e feias, e também as espigas vazias e ressequidas pelo vento leste, são sete anos de fome (v. 27). Ele fala com objetividade e atribui tudo a Deus: \"Deus mostrou ao Faraó o que ele está para fazer\" (v. 28). Clareza e humildade aparecem juntas na mesma fala.",
+     "A mensagem também é dura: virão sete anos de grande fartura e depois sete de fome, tão grave que a fartura \"não será lembrada na terra\" (v. 31). José não suaviza o que vem. Ele diz que a coisa \"é estabelecida por Deus\" (v. 32). Como reflexão, e não como algo que o texto afirma: saber com antecedência talvez nos convide a pensar em como nos preparar. O texto, nesse trecho, concentra a atenção no que Deus está para fazer."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       40,
+       8,
+       8
+      ],
+      "texto": "Na prisão, José diz aos companheiros que tiveram sonhos: \"As interpretações não pertencem a Deus?\" Há um paralelo com a resposta diante do faraó: nos dois momentos ele leva a interpretação para Deus."
+     },
+     {
+      "ref": [
+       "DAN",
+       2,
+       28,
+       28
+      ],
+      "texto": "Daniel diz que há um Deus no céu que revela mistérios e que fez saber ao rei Nabucodonosor o que acontecerá. Como na cena de José, a revelação de um sonho a um rei é atribuída a Deus."
+     },
+     {
+      "ref": [
+       "1PE",
+       5,
+       6,
+       6
+      ],
+      "texto": "Pedro convida: \"Humilhem-se, portanto, debaixo da poderosa mão de Deus, para que ele os exalte no tempo devido.\" José passa do calabouço ao palácio sem tentar se exaltar sozinho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O texto diz apenas que José se barbeou e trocou de roupa (v. 14). Alguns estudiosos relacionam o detalhe a costumes egípcios de aparência, mas é uma observação comum, não unânime, e o texto não explica o motivo do gesto."
+    },
+    "pergunta": "Como você lida com o reconhecimento quando ele enfim chega? Você o recebe para si ou consegue apontar para além de você?",
+    "pergunta_grupo": "Em que situações é difícil unir humildade e competência? O que José nos ensina sobre fazer as duas coisas juntas?",
+    "pratica": "Hoje, quando alguém elogiar algo que você fez, agradeça com simplicidade e cite quem ou o que ajudou. Depois, faça uma breve oração de gratidão a Deus.",
+    "oracao": "Deus, tu és a fonte de tudo o que sei e consigo fazer. Ajuda-me a trabalhar com cuidado e a receber elogios sem me inflar. Que eu aponte para ti e sirva as pessoas com o que me deste. Amém.",
+    "frase": "Isso não está em mim. Deus dará ao Faraó uma resposta de paz. (Gn 41:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a lição diz que o faraó \"contou aos magos\" e cita \"não houve quem pudesse me explicar\" (v. 24), mas o texto traz \"não houve quem pudesse me explicar\" dentro de \"Eu contei isso aos magos, mas não houve quem pudesse me explicar\"; a citação está correta, porém dizer que o faraó diz isso \"no v. 24\" ao contar o sonho é aceitável. Sem erro real, apenas observação de estilo: a abertura diz que José esperava a chance e estava \"esquecido por anos\", o que o trecho não afirma; suavizar.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"é estabelecida por Deus\" (v. 32) está recortada de \"a coisa é estabelecida por Deus\"; funciona, mas convém pôr a citação completa ou ajustar a pontuação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em 1 Pedro 5:6, a frase \"sem tentar se exaltar sozinho\" é uma inferência sobre José; o texto de Pedro fala de humildade e exaltação por Deus, e a ligação é aplicação, não ligação direta com Gênesis 41.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, evitar afirmar que José \"esperava\" a chance, pois o texto não registra isso.",
+     "Na conexão com 1 Pedro 5:6, apresentar como aplicação (princípio semelhante), não como descrição do que José pensava.",
+     "Na conexão com Daniel 2:28, mencionar que Daniel diz que Deus revela \"nos últimos dias\", para mostrar a diferença de escopo."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 40:8",
+      "sustenta": true,
+      "motivo": "José diz que as interpretações pertencem a Deus, o que de fato paralela a resposta de 41:16."
+     },
+     {
+      "ref": "DAN 2:28",
+      "sustenta": true,
+      "motivo": "Daniel atribui a Deus a revelação do sonho ao rei, paralelo legítimo com José diante do faraó."
+     },
+     {
+      "ref": "1PE 5:6",
+      "sustenta": true,
+      "motivo": "O texto fala de humildade diante de Deus e exaltação no tempo devido, o que se aplica ao percurso de José como princípio, não como relato direto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a lição diz que o faraó \"contou aos magos\" e cita \"não houve quem pudesse me explicar\" (v. 24), mas o texto traz \"não houve quem pudesse me explicar\" dentro de \"Eu contei isso aos magos, mas não houve quem pudesse me explicar\"; a citação está correta, porém dizer que o faraó diz isso \"no v. 24\" ao contar o sonho é aceitável. Sem erro real, apenas observação de estilo: a abertura diz que José esperava a chance e estava \"esquecido por anos\", o que o trecho não afirma; suavizar.",
+    "(leve) A citação \"é estabelecida por Deus\" (v. 32) está recortada de \"a coisa é estabelecida por Deus\"; funciona, mas convém pôr a citação completa ou ajustar a pontuação.",
+    "(leve) Em 1 Pedro 5:6, a frase \"sem tentar se exaltar sozinho\" é uma inferência sobre José; o texto de Pedro fala de humildade e exaltação por Deus, e a ligação é aplicação, não ligação direta com Gênesis 41."
+   ]
+  },
+  "0": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "A túnica e os sonhos",
+    "passagem": [
+     "GEN",
+     37,
+     1,
+     11
+    ],
+    "apoio": [],
+    "abertura": "Toda família tem suas histórias de ciúme, muitas vezes caladas por anos. A história de José começa assim, dentro de casa, com um pai, uma túnica e doze filhos. Leia sem pressa e repare que ninguém aqui é totalmente inocente.",
+    "contexto": "Jacó, também chamado Israel, vive em Canaã, a terra das peregrinações de seu pai (v. 1). O texto apresenta o que vem a seguir como a história das gerações de Jacó (v. 2). José tem dezessete anos e cuida do rebanho com seus irmãos. Ele era um jovem com os filhos de Bila e Zilpa, mulheres de seu pai (v. 2). A família parece grande e complicada. Em Gênesis, outras cenas já mostram amor repartido de modo desigual, como em Gn 25:28 e Gn 29:30. Uma leitura possível é que isso ajuda a entender o clima da casa, mas o texto não faz essa ligação por conta própria.",
+    "ensinamento": [
+     "O texto diz com clareza: \"Ora, Israel amava mais a José do que a todos os seus filhos\" (v. 3). O motivo dado é que José era \"o filho da sua velhice\". A túnica era um sinal visível dessa preferência. O v. 4 conta que \"Seus irmãos viram que o pai o amava mais do que a todos os seus irmãos, e o odiaram, e não conseguiam falar pacificamente com ele\". O favoritismo raramente fica escondido. Ele pode criar feridas que duram muito tempo.",
+     "José também não é retratado como um santo sem falhas. Ele trazia ao pai \"um mau relatório\" sobre os irmãos (v. 2). Após o primeiro sonho (vv. 5-8), eles o odiaram ainda mais. Os irmãos respondem com perguntas duras: \"Você reinará de fato sobre nós?\" (v. 8). Depois vem o segundo sonho, em que o sol, a lua e onze estrelas se curvam diante dele (v. 9). Desta vez, ele o conta ao pai e aos irmãos, e o pai o repreende (v. 10). O texto não diz que José agiu por orgulho ou por ingenuidade, e leitores discordam sobre isso. O que ele mostra é que contar algo sem cuidado pode atiçar um fogo que já estava aceso.",
+     "O final do trecho é delicado: \"Seus irmãos tiveram inveja dele, mas seu pai guardou este assunto em mente\" (v. 11). A inveja aparece de um lado, e a reflexão silenciosa do pai, do outro. Ninguém resolve nada ainda. Como aplicação, podemos dizer que ciúmes de família pedem conversa, cuidado e verdade, antes que cresçam. O texto não explica o que Jacó pensava nem o que viria depois, e podemos deixar essa pergunta em aberto."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       25,
+       28,
+       28
+      ],
+      "texto": "O texto diz que Isaque amava Esaú e Rebeca amava Jacó. Cada pai tinha seu preferido. Como leitura possível, Jacó teria conhecido o favoritismo dentro da própria família, mas o versículo mostra apenas as preferências."
+     },
+     {
+      "ref": [
+       "GEN",
+       29,
+       30,
+       30
+      ],
+      "texto": "Jacó amou mais a Raquel do que a Lia. O texto mostra uma preferência dentro da casa de Jacó, o que ajuda a perceber como o amor desigual aparece mais de uma vez nesta família."
+     },
+     {
+      "ref": [
+       "GEN",
+       50,
+       20,
+       20
+      ],
+      "texto": "Mais adiante, José diz aos irmãos que eles planejaram o mal, mas Deus o planejou para o bem, para conservar muitas pessoas vivas. É uma ponte para a história que se segue, sem apagar a dor desta cena."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A expressão traduzida por ‘túnica de muitas cores’ é de significado discutido em hebraico. Alguns estudiosos preferem ‘túnica longa’, ‘com mangas’ ou ‘enfeitada’. Em todos os casos, ela marcava José como alguém especial aos olhos do pai."
+    },
+    "pergunta": "Que ciúme antigo ainda pesa na sua família, e o que ajudaria a falar dele com mais cuidado?",
+    "pergunta_grupo": "Como pais, líderes e amigos podem mostrar carinho sem criar favoritos? E como contar uma conquista sem ferir quem está por perto?",
+    "pratica": "Pense em uma pessoa da família com quem a conversa é difícil. Hoje, faça uma coisa pequena: uma mensagem sincera ou uma oração por ela, sem cobrar nada.",
+    "oracao": "Deus, tu vês as feridas escondidas das nossas famílias. Cura em mim o ciúme e a mágoa. Ensina-me a falar com cuidado e a ouvir com paciência. Que eu seja instrumento de paz em casa. Amém.",
+    "frase": "Seus irmãos tiveram inveja dele, mas seu pai guardou este assunto em mente. (Gn 37:11)",
+    "chave": [
+     "GEN",
+     37,
+     3
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, \"Desta vez, ele o conta ao pai e aos irmãos\" sugere contraste com o primeiro sonho, mas o v. 5 diz que ele também contou o primeiro aos irmãos; o contraste real é que agora o pai também ouve (v. 10). Corrigir para \"Desta vez, ele o conta também ao pai\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão de Gn 25:28 diz \"Cada pai tinha seu preferido\", mas o texto fala de Isaque e Rebeca (pai e mãe); corrigir para \"cada genitor\" ou \"pai e mãe tinham cada um seu preferido\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"A família parece grande e complicada\" e a leitura de que o v. 2 \"apresenta o que vem a seguir\" são interpretações leves, mas aceitáveis; a frase \"Ele era um jovem com os filhos de Bila e Zilpa\" repete a tradução sem explicar que é a companhia dos filhos das concubinas, o que pode confundir.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Explicar em uma frase que José trabalhava junto dos filhos de Bila e Zilpa, para esclarecer a construção estranha do v. 2.",
+     "Mencionar que o texto diz \"túnica de muitas cores\" no v. 3 ao citar a túnica, para ligar a curiosidade ao texto."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 25:28",
+      "sustenta": true,
+      "motivo": "O versículo mostra Isaque amando Esaú e Rebeca amando Jacó, ou seja, preferências na família; a lição já ressalva que é leitura possível."
+     },
+     {
+      "ref": "GEN 29:30",
+      "sustenta": true,
+      "motivo": "Jacó amou mais Raquel do que Lia, o que mostra amor desigual na casa de Jacó."
+     },
+     {
+      "ref": "GEN 50:20",
+      "sustenta": true,
+      "motivo": "José diz que os irmãos planejaram o mal e Deus o planejou para o bem, para conservar muitas pessoas vivas, como a lição descreve."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, \"Desta vez, ele o conta ao pai e aos irmãos\" sugere contraste com o primeiro sonho, mas o v. 5 diz que ele também contou o primeiro aos irmãos; o contraste real é que agora o pai também ouve (v. 10). Corrigir para \"Desta vez, ele o conta também ao pai\".",
+    "(leve) A conexão de Gn 25:28 diz \"Cada pai tinha seu preferido\", mas o texto fala de Isaque e Rebeca (pai e mãe); corrigir para \"cada genitor\" ou \"pai e mãe tinham cada um seu preferido\".",
+    "(leve) A frase \"A família parece grande e complicada\" e a leitura de que o v. 2 \"apresenta o que vem a seguir\" são interpretações leves, mas aceitáveis; a frase \"Ele era um jovem com os filhos de Bila e Zilpa\" repete a tradução sem explicar que é a companhia dos filhos das concubinas, o que pode confundir."
+   ]
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Esquecido na prisão",
+    "passagem": [
+     "GEN",
+     40,
+     1,
+     23
+    ],
+    "chave": [
+     "GEN",
+     40,
+     8
+    ],
+    "apoio": [
+     [
+      "PSA",
+      105,
+      16,
+      22
+     ]
+    ],
+    "abertura": "Alguém promete se lembrar de você e some. A vida segue para todos, menos para quem ficou esperando. José conhece bem esse silêncio. Hoje a história o encontra na prisão, servindo outros enquanto ninguém pergunta por ele.",
+    "contexto": "José foi vendido pelos irmãos, levado ao Egito e acusado injustamente na casa de Potifar. Agora está preso. O texto conta que o chefe dos copeiros e o chefe dos padeiros ofenderam o rei do Egito, e que Faraó se irou contra os dois (v. 1-2). Eles foram colocados sob custódia na mesma prisão onde José estava (v. 3). O capitão da guarda os designou a José, e ele cuidou deles (v. 4). Ficaram ali por muitos dias. Numa só noite, cada um teve o seu próprio sonho (v. 5). Pela manhã, José os viu tristes (v. 6). Quando ele perguntou o motivo, eles explicaram que tinham tido um sonho e que não havia ninguém para interpretá-lo (v. 8).",
+    "ensinamento": [
+     "Repare no que José faz na prisão. Ele olha para os dois homens e vê que estão tristes (v. 6). Poderia estar preocupado só com a própria sorte, mas percebe a dor de quem está ao lado. Ele pergunta: \"Por que vocês parecem tão tristes hoje?\" (v. 7). Esperar não o fechou em si mesmo. Servir enquanto se espera é uma forma de continuar vivo por dentro.",
+     "Quando os dois contam que tiveram um sonho e que não há quem possa interpretá-lo, José responde: \"As interpretações não pertencem a Deus?\" (v. 8). Ele não se apresenta como o gênio da prisão. Dá o crédito a Deus antes de ouvir o sonho. Depois diz ao copeiro uma notícia boa e ao padeiro uma notícia dura, sem enfeitar. E faz um pedido humano e simples ao copeiro: \"Mas lembre-se de mim quando tudo estiver bem com você\" (v. 14). José não finge que não precisa de ninguém.",
+     "Então vem a frase que dói: \"Contudo, o chefe dos copeiros não se lembrou de José, mas esqueceu-se dele\" (v. 23). Na minha leitura, a repetição faz o peso da cena ficar com o leitor. Não há explicação nem consolo no final do capítulo. Pode-se ler o Salmo 105 como um olhar para essa mesma época de trás para frente, dizendo que José ficou preso \"até o tempo em que a sua palavra se cumpriu\" (Sl 105:19). Dentro da prisão, José não via isso. Nós também, muitas vezes, só entendemos a espera olhando para trás. Isso não explica toda dor, mas pode lembrar que silêncio não é o mesmo que abandono."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       39,
+       21,
+       21
+      ],
+      "texto": "Na prisão, \"o SENHOR estava com José\" e lhe demonstrou bondade. O versículo vem antes do episódio do copeiro e não fala do esquecimento. Como aplicação, pode ajudar quem espera a lembrar que a presença de Deus não depende de ser lembrado pelas pessoas."
+     },
+     {
+      "ref": [
+       "GEN",
+       41,
+       14,
+       14
+      ],
+      "texto": "Faraó mandou chamar José, e o trouxeram apressadamente do calabouço. A cena mostra a saída da prisão, que o capítulo 40 deixa sem resposta."
+     },
+     {
+      "ref": [
+       "PSA",
+       105,
+       19,
+       19
+      ],
+      "texto": "O salmo diz que José ficou preso \"até o tempo em que a sua palavra se cumpriu\". Pode-se ler aí um sentido para a espera que José não via na cela."
+     },
+     {
+      "ref": [
+       "PSA",
+       105,
+       20,
+       21
+      ],
+      "texto": "O rei mandou soltá-lo e o constituiu senhor da sua casa. O salmo registra o que veio depois da prisão."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O narrador registra o pedido de José ao copeiro e a explicação de que ele foi roubado da terra dos hebreus e não fez nada para ser posto no calabouço (v. 14-15), sem comentar o gesto. Os leitores divergem sobre isso. Alguns veem um pedido humano e legítimo. Outros o leem como um sinal de que José buscava uma saída por meios humanos. O texto não resolve a questão."
+    },
+    "pergunta": "Que espera sem resposta você está vivendo agora, e a quem você pode servir enquanto ela dura?",
+    "pergunta_grupo": "Como nossa comunidade pode lembrar de quem foi esquecido, doente, preso ou esperando há muito tempo?",
+    "pratica": "Pense em alguém que talvez se sinta esquecido. Hoje, envie uma mensagem ou faça uma ligação simples, só para dizer que você lembrou dessa pessoa.",
+    "oracao": "Deus, tu conheces as esperas que ninguém vê. Quando eu me sentir esquecido, lembra-me de que não estou sozinho. Ensina-me a olhar quem está ao meu lado e a servir enquanto espero. Amém.",
+    "frase": "O chefe dos copeiros não se lembrou de José, mas esqueceu-se dele. (Gn 40:23)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 5,
+    "problemas": [],
+    "sugestoes": [
+     "No contexto, o v. 5 diz que cada um sonhou conforme a interpretação do seu sonho; o resumo \"cada um teve o seu próprio sonho\" é fiel, então nada a corrigir, mas pode-se citar o v. 7 junto do v. 6 para clareza."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 39:21",
+      "sustenta": true,
+      "motivo": "O texto diz que o SENHOR estava com José e lhe demonstrou bondade, na prisão; a lição só aplica isso sem afirmar que fale do esquecimento."
+     },
+     {
+      "ref": "GEN 41:14",
+      "sustenta": true,
+      "motivo": "Faraó mandou chamar José e o trouxeram apressadamente do calabouço, mostrando a saída que o cap. 40 deixa em aberto."
+     },
+     {
+      "ref": "PSA 105:19",
+      "sustenta": true,
+      "motivo": "O salmo diz que José esteve preso até o tempo em que a sua palavra se cumpriu; a lição apresenta a leitura como possível, com ressalva adequada."
+     },
+     {
+      "ref": "PSA 105:20-21",
+      "sustenta": true,
+      "motivo": "O rei mandou soltá-lo e o constituiu senhor da sua casa, o que veio depois da prisão."
+     }
+    ]
+   },
+   "problemas": [],
+   "etapa": "reescrever"
+  },
+  "5": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Os irmãos diante do governador",
+    "passagem": [
+     "GEN",
+     42,
+     1,
+     24
+    ],
+    "chave": [
+     "GEN",
+     42,
+     21
+    ],
+    "apoio": [],
+    "abertura": "A fome bate à porta de uma família que tentou esquecer um erro grave. Os irmãos descem ao Egito atrás de comida e encontram bem mais do que esperavam. Repare no que acontece dentro deles quando a pressão aperta.",
+    "contexto": "Jacó vê que há cereal no Egito e manda dez filhos comprá-lo (v. 1-3). Ele guarda Benjamim em casa, por medo de que lhe aconteça algum mal (v. 4). Benjamim é o irmão mais novo, e o texto o chama de \"irmão de José\" nesse mesmo versículo. Mais adiante, diante do governador, os irmãos dizem que \"o mais novo está hoje com nosso pai\" (v. 13). José agora é o governador que vende cereal ao povo (v. 6). Os irmãos chegam e se prostram diante dele com o rosto em terra. Eles não sabem, mas esse gesto lembra os sonhos de José na juventude, em que os irmãos se curvavam diante dele (Gn 37:5-10). José, por sua vez, os reconhece de imediato.",
+    "ensinamento": [
+     "O texto diz que José reconheceu os irmãos e que eles não o reconheceram (v. 7-8). Ele agiu como um estranho e falou com aspereza. Ao vê-los, \"José lembrou-se dos sonhos que teve a respeito deles\" (v. 9). Daí em diante ele acusa, prende e exige que tragam Benjamim. O texto não explica cada motivo dele. Muitos leitores entendem que ele testa se os irmãos mudaram, e a cena seguinte sugere isso.",
+     "O ponto central vem quando eles conversam entre si, achando que ninguém os entende: \"Certamente somos culpados em relação ao nosso irmão, pois vimos a angústia da sua alma, quando ele nos implorou, e nós não quisemos ouvir\" (v. 21). Ninguém os acusou disso. José falou em espionagem, não em uma cisterna. Mas a angústia presente despertou uma culpa antiga. Eles lembram até das súplicas de José. Uma interpretação possível é que essa memória nunca tinha sido apagada, mas o texto não afirma isso. Rúben também relembra o que disse e foi ignorado, e fala em sangue exigido (v. 22).",
+     "Repare que a culpa deles ainda não virou mudança. Ela aparece como medo e como explicação para o sofrimento: \"Por isso esta angústia veio sobre nós\" (v. 21). O texto liga a angústia à culpa. Uma leitura possível, que é interpretação e não afirmação do texto, é que eles enxergam o sofrimento quase como castigo, e que culpa não tratada fica guardada, pronta para voltar quando a vida aperta. É um primeiro passo, e não o último. O texto ainda não mostra perdão, nem reparação. Depois, José \"se afastou deles e chorou\" (v. 24). O texto não diz o motivo do choro, e não afirma que ele chorou por ter ouvido aquela conversa, embora a sequência permita pensar nisso. A cena deixa uma pergunta aberta: o que esses homens farão com o que acabaram de admitir?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       37,
+       5,
+       10
+      ],
+      "texto": "Aqui estão os sonhos de José, em que os irmãos se curvam diante dele. Em Gn 42:6 eles se prostram diante do governador, e o texto de Gn 42:9 diz que José se lembrou dos sonhos."
+     },
+     {
+      "ref": [
+       "GEN",
+       37,
+       23,
+       28
+      ],
+      "texto": "Esta é a cena que a consciência dos irmãos revive em Gn 42:21. Aqui vemos o fato: José é jogado na cisterna e vendido aos ismaelitas. As súplicas e a angústia de José não aparecem em Gn 37; só em Gn 42:21 os irmãos as recordam, acrescentando esse detalhe."
+     },
+     {
+      "ref": [
+       "PRO",
+       28,
+       13,
+       13
+      ],
+      "texto": "O provérbio contrasta quem esconde os pecados com quem os confessa e abandona e encontra misericórdia. Os irmãos admitem a culpa entre si, mas ainda falta o passo seguinte: abandonar o erro e assumi-lo diante de quem foi ferido."
+     },
+     {
+      "ref": [
+       "PSA",
+       32,
+       3,
+       5
+      ],
+      "texto": "Por contraste: o salmista confessa o pecado a Deus e é perdoado, enquanto os irmãos só admitem a culpa entre si, sem alívio nem perdão no texto. O salmo mostra o passo que a cena ainda não deu."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O versículo 23 diz que os irmãos não sabiam que José os entendia, pois havia um intérprete entre eles. O texto não diz que José falava sempre por meio dele: no v. 7 ele pergunta e eles respondem diretamente. Alguns leitores imaginam que o intérprete servia para manter a aparência de estrangeiro, mas o texto não explica como ele atuava em cada conversa."
+    },
+    "pergunta": "Que lembrança antiga você evita encarar, mas que volta quando a vida aperta?",
+    "pergunta_grupo": "Por que a culpa dos irmãos só aparece quando eles passam por dificuldade? O que isso diz sobre como lidamos com erros do passado?",
+    "pratica": "Reserve cinco minutos hoje para lembrar, com calma, de uma situação mal resolvida. Diante de Deus, nomeie o que houve. Depois pense em um passo concreto, como um pedido de perdão ou uma conversa.",
+    "oracao": "Deus, tu conheces o que eu escondo até de mim. Dá-me coragem para olhar o que ainda dói e não fugir. Traz luz sem me esmagar e ensina-me a dar passos de verdade. Amém.",
+    "frase": "Certamente somos culpados em relação ao nosso irmão. (Gn 42:21)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a frase 'o texto o chama de \"irmão de José\" nesse mesmo versículo' põe entre aspas duplas uma expressão que não aparece literalmente no v. 4 (lá está 'Benjamim, irmão de José'); o trecho 'o mais novo está hoje com nosso pai' é do v. 13 e está citado com pequena adaptação. Corrija removendo as aspas ou citando exatamente.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto afirma que José 'os reconhece de imediato' e antecipa o v. 13 antes do v. 6, deixando a ordem confusa; o 'de imediato' é inferência, pois o texto só diz que ele os viu e reconheceu (v. 7). Reordene e suavize.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No v. 9 a lição diz que 'daí em diante ele acusa, prende e exige', o que está correto, mas a conexão com Pv 28:13 diz que os irmãos precisam 'assumi-lo diante de quem foi ferido', o que é aplicação e não está no provérbio; vale marcar como leitura.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Citar exatamente 'Benjamim, irmão de José' ou parafrasear sem aspas.",
+     "Marcar como aplicação a ideia de confessar diante de quem foi ferido, já que Pv 28:13 fala de confessar e abandonar o pecado em geral.",
+     "Reorganizar o contexto em ordem de versículos (v. 6, v. 13) para facilitar a leitura."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 37:5-10",
+      "sustenta": true,
+      "motivo": "Os sonhos mostram irmãos se curvando diante de José, e Gn 42:6 e 42:9 retomam isso com a prostração e a lembrança dos sonhos."
+     },
+     {
+      "ref": "GEN 37:23-28",
+      "sustenta": true,
+      "motivo": "Narra a cisterna e a venda; a lição observa corretamente que as súplicas de José só aparecem em Gn 42:21."
+     },
+     {
+      "ref": "PRO 28:13",
+      "sustenta": true,
+      "motivo": "O provérbio contrasta esconder pecados com confessar e abandonar, o que ilumina a cena, ainda sem confissão a quem foi ferido."
+     },
+     {
+      "ref": "PSA 32:3-5",
+      "sustenta": true,
+      "motivo": "O salmista confessa a Deus e é perdoado, o que contrasta com os irmãos, que só admitem a culpa entre si, sem perdão no texto."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a frase 'o texto o chama de \"irmão de José\" nesse mesmo versículo' põe entre aspas duplas uma expressão que não aparece literalmente no v. 4 (lá está 'Benjamim, irmão de José'); o trecho 'o mais novo está hoje com nosso pai' é do v. 13 e está citado com pequena adaptação. Corrija removendo as aspas ou citando exatamente.",
+    "(leve) O contexto afirma que José 'os reconhece de imediato' e antecipa o v. 13 antes do v. 6, deixando a ordem confusa; o 'de imediato' é inferência, pois o texto só diz que ele os viu e reconheceu (v. 7). Reordene e suavize.",
+    "(leve) No v. 9 a lição diz que 'daí em diante ele acusa, prende e exige', o que está correto, mas a conexão com Pv 28:13 diz que os irmãos precisam 'assumi-lo diante de quem foi ferido', o que é aplicação e não está no provérbio; vale marcar como leitura."
+   ],
+   "etapa": "reescrever"
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

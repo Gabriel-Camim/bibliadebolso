@@ -1,0 +1,873 @@
+{
+ "slug": "apocalipse-esperanca-em-imagens",
+ "title": "Apocalipse: esperança em imagens",
+ "family": "livros",
+ "description": "Dez lições no último livro da Bíblia, lido pelos seus símbolos: candelabros, trono, Cordeiro, multidão, dragão, Babilônia e cidade-jardim.",
+ "need": "Você tem medo do Apocalipse ou nunca o entendeu, e quer lê-lo como um livro de esperança.",
+ "introducao": "O Apocalipse foi escrito para igrejas pequenas e pressionadas da Ásia Menor, no fim do primeiro século. João estava exilado em Patmos e escreve em linguagem de visões, cheia de símbolos tirados dos profetas: números, cores, animais, cidades. Esses símbolos eram uma forma de falar do poder de impérios que exigem adoração e de um Deus que ainda está no trono. As tradições cristãs leem o livro de maneiras diferentes, e aqui não vamos montar calendários nem fazer previsões. Vamos ler as imagens: o que cada uma dizia aos primeiros leitores e que esperança oferece a quem sofre hoje. O centro de tudo é um Cordeiro que foi morto e está de pé.",
+ "levar": [
+  "Ler o Apocalipse como livro de símbolos e de esperança, não como quebra-cabeça de datas.",
+  "Reconhecer nas imagens os ecos de Gênesis, Êxodo, Isaías, Ezequiel e Daniel.",
+  "Encontrar no Cordeiro e na cidade-jardim uma esperança que sustenta a fidelidade no presente."
+ ],
+ "category": "dor",
+ "icon": "book",
+ "colors": [
+  "#173a52",
+  "#2b5876",
+  "#f6e3b0"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "A Bíblia começa num jardim e termina numa cidade-jardim, com o rio da vida e a árvore cujas folhas curam as nações. Entre um e outro, o Apocalipse mostrou um Cordeiro de pé e um Deus que enxuga as lágrimas. O livro termina com um convite: quem tem sede, venha. Que você leve essas imagens como luz para hoje.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Não tenha medo: alguém anda entre os candelabros",
+   "passagem": [
+    "REV",
+    1,
+    9,
+    20
+   ],
+   "chave": [
+    "REV",
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     9,
+     14
+    ]
+   ],
+   "abertura": "Imagine um homem exilado numa ilha, longe das igrejas que ama. De repente, ele se vira e vê uma cena que o derruba no chão. Mas a última palavra da visão não é de terror. É um gesto de mão sobre ele e três palavras: não tenha medo.",
+   "contexto": "João escreve de Patmos, uma pequena ilha no mar Egeu, \"por causa da Palavra de Deus e do testemunho de Jesus Cristo\" (v. 9). Ele se apresenta como \"irmão e companheiro de vocês na tribulação\", ou seja, alguém que sofre junto com as igrejas. A voz o manda escrever às sete igrejas da Ásia Menor (v. 11). Apocalipse é um livro cheio de imagens, e o próprio texto avisa que elas pedem interpretação: o v. 20 chama de ‘mistério’ o sentido das estrelas e dos candelabros. Por isso vale ler com calma, sem pressa de decifrar tudo, e deixar as imagens falarem.",
+   "ensinamento": [
+    "A primeira surpresa é o lugar da cena. João vê \"alguém semelhante a um filho do homem\" \"no meio dos candelabros\" (v. 13). O próprio texto explica: \"Os sete candelabros são sete igrejas\" (v. 20). Então a visão diz, em imagem, que Cristo não está longe das comunidades. Ele está no meio delas, mesmo quando são pequenas, pressionadas ou cansadas. As sete estrelas em sua mão direita são, segundo o v. 20, \"os anjos das sete igrejas\". Há debate sobre quem exatamente são esses anjos, mas a imagem central é clara: as igrejas estão sob o cuidado dele.",
+    "A segunda parte é o retrato. Cabelos brancos como lã, olhos como chama de fogo, pés como bronze refinado, voz como muitas águas, rosto como o sol (v. 14-16). Essas imagens lembram a visão de Daniel, em que o Ancião de Dias tem roupa \"branca como a neve\" e cabelo \"como pura lã\" (Dn 7:9), e em que \"alguém como um filho do homem\" recebe \"domínio, e glória, e um reino\" (Dn 7:14). Em João, traços que Daniel via em cenas diferentes aparecem juntos naquele que fala. Cristãos de diferentes tradições leem isso como um modo de dizer que Jesus compartilha a glória de Deus. A espada que sai da boca (v. 16) costuma ser entendida como a força da palavra dele, que julga e diz a verdade.",
+    "Por fim, a reação e a resposta. João diz: \"caí a seus pés como morto\" (v. 17). Diante de tanta glória, o medo é natural. Mas ele \"colocou sua mão direita sobre mim, dizendo: ‘Não tenha medo’\". A mesma mão que segura as estrelas toca João. E o motivo vem em seguida: \"Estive morto, mas eis que estou vivo para todo o sempre\", e \"Eu tenho as chaves da Morte e do Hades\" (v. 18). Quem passou pela morte e voltou não teme o que assusta as igrejas. Isso não apaga a tribulação de João, mas a coloca sob a autoridade de alguém que a atravessou antes."
+   ],
+   "palavra_chave": {
+    "termo": "Hades (grego Hádēs)",
+    "texto": "Em grego, Hades nomeia o reino dos mortos, o lugar para onde se vai ao morrer. No v. 18, Jesus diz ter \"as chaves da Morte e do Hades\". Chave é imagem de autoridade: quem a tem abre e fecha. A frase afirma que a morte não tem a última palavra, porque ele mesmo passou por ela e vive."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DAN",
+      7,
+      13,
+      14
+     ],
+     "texto": "\"Alguém como um filho do homem\" recebe domínio, glória e um reino eterno. João usa expressão semelhante para descrever quem anda entre as igrejas, ligando o Jesus presente ao rei de Daniel."
+    },
+    {
+     "ref": [
+      "DAN",
+      7,
+      9,
+      9
+     ],
+     "texto": "O Ancião de Dias tem roupa \"branca como a neve\" e cabelo \"como pura lã\". Os cabelos brancos de Apocalipse 1:14 ecoam essa imagem e sugerem a glória divina."
+    },
+    {
+     "ref": [
+      "ISA",
+      44,
+      6,
+      6
+     ],
+     "texto": "O SENHOR se apresenta dizendo: \"Eu sou o primeiro, e eu sou o último\". Em Apocalipse 1:17, Jesus usa palavras parecidas sobre si mesmo, e leitores de muitas tradições veem aí uma afirmação da sua dignidade divina."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      20,
+      20
+     ],
+     "texto": "Jesus diz: \"Eis que estou com vocês sempre, até o fim dos tempos.\" A promessa de presença constante combina com a imagem de quem anda no meio dos candelabros."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A palavra ‘apocalipse’ vem do grego e significa ‘revelação’, ou seja, tirar o véu. O livro não nasceu para esconder, mas para mostrar algo às igrejas. Estudiosos de várias tradições concordam que suas imagens têm raízes fortes nos profetas, como Daniel e Ezequiel."
+   },
+   "pergunta": "Em que parte da sua vida você precisa ouvir hoje: ‘Não tenha medo, eu estou aqui no meio’?",
+   "pergunta_grupo": "O que muda na forma de ver a nossa comunidade quando lembramos que Cristo está no meio dela, e não longe?",
+   "pratica": "Leia o v. 17-18 em voz baixa. Pense numa situação que lhe causa medo e diga a Deus o nome dela, imaginando a mão direita de Jesus sobre você.",
+   "oracao": "Senhor Jesus, tu andas no meio dos teus e seguras o que é teu na mão. Quando o medo me derrubar, põe a tua mão sobre mim. Lembra-me de que viveste, morreste e vives para sempre. Amém.",
+   "frase": "Não tenha medo. Eu sou o primeiro e o último, e o Vivente. (Ap 1:17-18)"
+  },
+  {
+   "titulo": "Nem frio nem quente: alguém bate à porta",
+   "passagem": [
+    "REV",
+    3,
+    14,
+    22
+   ],
+   "chave": [
+    "REV",
+    3,
+    20
+   ],
+   "apoio": [],
+   "abertura": "Uma igreja que se achava rica recebe uma carta que diz o contrário. Mas a carta não termina em condenação. Termina com alguém parado do lado de fora, batendo, esperando que a porta se abra.",
+   "contexto": "Laodiceia era uma cidade próspera da Ásia Menor. Fontes antigas a associam a bancos, à produção de tecidos e a um colírio conhecido. Cada um desses detalhes ecoa na carta: ouro, vestes brancas e colírio (v. 18). Muitos estudiosos também lembram que a cidade dependia de água trazida de longe, que chegava morna. Essa explicação é bastante aceita, mas o texto não a menciona. A igreja dizia: \"Sou rico, adquiri riquezas e não preciso de nada\" (v. 17). Cristo se apresenta como \"o Amém, a Testemunha Fiel e Verdadeira\" (v. 14), alguém cuja palavra se pode confiar, mesmo quando ela incomoda.",
+   "ensinamento": [
+    "O problema não é a fraqueza, é a autossuficiência. Cristo diz: \"Conheço as suas obras, sei que você não é frio nem quente\" (v. 15). A imagem da água morna sugere algo sem utilidade clara: nem refresca como a água fria, nem cura ou aquece como a quente. Pior do que a pobreza é não perceber a pobreza. A igreja se via rica, mas Cristo a vê como \"o infeliz, miserável, pobre, cego e nu\" (v. 17). O diagnóstico dói, mas só quem enxerga o problema pode buscar ajuda.",
+    "A correção vem com um convite. Cristo aconselha que a igreja compre dele ouro refinado, vestes brancas e colírio (v. 18). A cidade tinha seus próprios bancos, tecidos e remédios, e o texto aponta para outra fonte. Depois vem a frase que muda o tom: \"Repreendo e disciplino a todos quantos amo\" (v. 19). A repreensão aqui nasce do amor, não da rejeição. E o pedido é simples: seja diligente e arrependa-se.",
+    "Então a cena final: \"Eis que estou à porta e bato\" (v. 20). Cristo não arromba, não exige. Bate e espera que alguém ouça a voz e abra. A promessa é de comunhão: ceia, mesa, conversa, \"ele comigo\". Muitos leitores veem aqui um convite a cada pessoa e também à comunidade inteira. Cristãos de diferentes tradições entendem de modos variados como essa ceia se relaciona com a vida da igreja, mas todos podem ouvir o essencial: a porta se abre por dentro, e do outro lado há alguém que quer sentar à mesa."
+   ],
+   "palavra_chave": {
+    "termo": "Morno (grego chliarós)",
+    "texto": "A palavra traduzida por \"morno\" (v. 16) é rara: aparece só aqui no Novo Testamento. O sentido é simples: nem quente nem frio. O contraste com \"frio ou quente\" (v. 15) mostra que a indiferença confortável é o que preocupa nessa carta."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "SNG",
+      5,
+      2,
+      2
+     ],
+     "texto": "\"É a voz do meu amado que bate\". O livro de Cantares também imagina o amado batendo à porta, e muitos leitores ouvem nessa cena um eco do convite de Cristo."
+    },
+    {
+     "ref": [
+      "PRO",
+      3,
+      11,
+      12
+     ],
+     "texto": "O texto diz que o SENHOR corrige a quem ama, como um pai ao filho de quem se agrada. É a base do v. 19: a disciplina vem de quem quer bem."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      35,
+      37
+     ],
+     "texto": "Jesus fala de servos que esperam o senhor e, quando ele chega e bate, abrem logo. O senhor, então, os faz reclinar à mesa e os serve. A imagem da porta e da mesa reaparece."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      23,
+      23
+     ],
+     "texto": "Jesus diz que, a quem o ama, ele e o Pai virão e farão morada. Combina com a promessa de entrar na casa e cear junto (v. 20)."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      1,
+      2
+     ],
+     "texto": "Isaías convida quem não tem dinheiro a vir, comprar e comer \"sem dinheiro e sem preço\". Isso ilumina o conselho de comprar de Cristo (v. 18): o que ele oferece não se paga com riquezas próprias."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos comentaristas ligam a água morna aos aquedutos de Laodiceia e às fontes quentes e frias das cidades vizinhas. Outros acham que a imagem fala só de utilidade e de indiferença, sem referência local. O texto não explica, então as duas leituras seguem em discussão."
+   },
+   "pergunta": "Em que área da sua vida você diz ‘não preciso de nada’ e talvez não perceba a própria necessidade?",
+   "pergunta_grupo": "Como a nossa comunidade pode ouvir uma correção feita por amor sem se defender nem desanimar?",
+   "pratica": "Hoje, reserve cinco minutos em silêncio. Leia o v. 20 e imagine a porta de uma área da sua vida que você mantém fechada. Diga a Cristo: ‘Entra’.",
+   "oracao": "Senhor, tu me conheces melhor do que eu mesmo. Tira de mim a ilusão de que não preciso de nada. Dá-me olhos para ver, e coragem para abrir a porta. Entra, senta comigo à mesa, e esquenta o que ficou morno em mim. Amém.",
+   "frase": "Eis que estou à porta e bato. (Ap 3:20)"
+  },
+  {
+   "titulo": "Um trono no centro de tudo",
+   "passagem": [
+    "REV",
+    4,
+    1,
+    11
+   ],
+   "chave": [
+    "REV",
+    4,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     6,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Muitas vezes olhamos para o mundo e perguntamos quem está no comando. O Apocalipse não responde com uma teoria. Abre uma porta no céu e mostra uma cena: no centro de tudo, há um trono, e há alguém sentado nele.",
+   "contexto": "Muitos estudiosos entendem que o livro foi escrito para comunidades cristãs que viviam sob a pressão do poder imperial, e que João, o autor, sofria por causa da fé. Antes de qualquer crise ser descrita, o capítulo 4 leva o leitor ao centro do governo do universo. A visão é cheia de imagens simbólicas: pedras preciosas, relâmpagos, um mar de vidro, seres cheios de olhos. Muitos estudiosos notam que ela reúne ecos de Isaías 6 e de Ezequiel 1, onde profetas também viram Deus entronizado. Não é um mapa do céu para ser medido. É uma linguagem que quer despertar adoração e confiança.",
+   "ensinamento": [
+    "A cena começa com um convite: \"Suba para cá, e eu lhe mostrarei as coisas que devem acontecer depois destas\" (v. 1). Antes de ver o que vem, João é levado a ver quem governa. Em seguida o texto diz: \"havia um trono no céu, e alguém sentado no trono\" (v. 2). A palavra que importa é essa: sentado. O trono não está vazio e ninguém precisa discutir o assento. Quem está ali é descrito apenas por brilhos de pedras e por um arco-íris ao redor, sem rosto nem forma humana definida.",
+    "Os quatro seres viventes dizem: \"Santo, santo, santo é o Senhor Deus, o Todo-Poderoso, que era, que é e que há de vir!\" (v. 8). Esse cântico lembra o que Isaías ouviu dos serafins: \"Santo, santo, santo é o SENHOR dos Exércitos!\" (Is 6:3). Isaías viu o Senhor \"no ano em que o rei Uzias morreu\" (Is 6:1). O texto só registra o ano; uma leitura possível é que se trate de um tempo de trono humano vacante e de insegurança, e que João tenha vivido algo parecido em seu próprio tempo. Seja como for, a mensagem é clara: reis passam, e o trono do céu permanece. Os anciãos lançam as coroas diante dele (v. 10): até os poderes que parecem grandes reconhecem de onde vem a autoridade.",
+    "O hino final dá o motivo da adoração: \"tu criaste todas as coisas, e por tua vontade elas vieram a existir\" (v. 11). O texto fala de criar e de existir. Uma inferência possível é que quem criou também sustenta, mas isso o versículo não diz. Para quem sofre sob poderes humanos, a cena não apaga a dor nem explica cada injustiça. Mas muda o chão em que se pisa: o mundo não pertence, no fim, a quem o domina hoje. Cristãos de diferentes tradições leem as imagens do livro de modos variados, mas muitos leitores concordam nisto: o Apocalipse quer consolar, não assustar."
+   ],
+   "palavra_chave": {
+    "termo": "Trono (grego thrónos)",
+    "texto": "A palavra aparece muitas vezes neste capítulo e no livro inteiro, e indica o lugar de quem reina e julga. Em Apocalipse 4, ela é repetida para que o leitor guarde uma ideia: o centro da realidade é o governo de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      6,
+      1,
+      3
+     ],
+     "texto": "Isaías vê o Senhor num trono alto e exaltado, com serafins de seis asas que clamam \"Santo, santo, santo\". A cena de João ecoa esse cântico, embora tenha detalhes próprios, como os anciãos e o mar de vidro."
+    },
+    {
+     "ref": [
+      "GEN",
+      9,
+      13,
+      13
+     ],
+     "texto": "\"Coloco o meu arco-íris na nuvem, e ele será um sinal de uma aliança entre mim e a terra.\" O arco-íris foi sinal da aliança de Deus com a terra. Ao redor do trono, ele lembra que quem governa é fiel à sua promessa."
+    },
+    {
+     "ref": [
+      "PSA",
+      47,
+      8,
+      8
+     ],
+     "texto": "\"Deus reina sobre as nações. Deus está assentado em seu santo trono.\" O salmo afirma, em uma linha, o que a visão de João mostra em imagens."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      19,
+      19
+     ],
+     "texto": "O salmista diz que o SENHOR estabeleceu o seu trono nos céus e que o seu reino domina sobre tudo. É a mesma confiança que sustenta a cena do Apocalipse."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem quem são os vinte e quatro anciãos. Alguns os veem como representantes do povo de Deus de todos os tempos, outros como seres celestiais que cercam o trono. O texto não explica, e as duas leituras concordam que eles adoram e devolvem suas coroas."
+   },
+   "pergunta": "Quando o mundo parece sem rumo, o que muda em você ao lembrar que o trono não está vazio?",
+   "pergunta_grupo": "Que poderes humanos hoje parecem grandes demais, e como a cena do trono ajuda a olhar para eles com mais calma e mais esperança?",
+   "pratica": "Hoje, em um momento de pausa, leia Ap 4:8 em voz baixa e deixe o \"Santo, santo, santo\" ser a sua única oração por um minuto.",
+   "oracao": "Senhor, tu estás assentado no trono, e isso me basta nos dias em que tudo parece incerto. Ensina-me a lançar aos teus pés as coroas que carrego: meus medos, minhas vitórias e meus planos. Que eu descanse em ti. Amém.",
+   "frase": "Digno és tu, Senhor e Deus nosso, o Santo, de receber a glória. (Ap 4:11)"
+  },
+  {
+   "titulo": "O Leão que é um Cordeiro",
+   "passagem": [
+    "REV",
+    5,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     7,
+     7
+    ]
+   ],
+   "abertura": "João chora diante de um livro que ninguém consegue abrir. Quando alguém anuncia um Leão, ele se vira para olhar e vê outra coisa. Repare no que João ouve, no que ele vê e no que isso muda na ideia de poder.",
+   "contexto": "Apocalipse usa imagens para falar de esperança a cristãos que viviam sob pressão. O livro na mão de Deus está \"escrito por dentro e por fora, selado com sete selos\" (v. 1). Muitos estudiosos o entendem como o plano de Deus para a história, e outros o ligam a um documento de autoridade. O texto não explica em detalhes o conteúdo. O que importa é a pergunta do anjo: \"Quem é digno de abrir o livro?\" (v. 2). A resposta vem em duas imagens que parecem opostas: um Leão e um Cordeiro.",
+   "ensinamento": [
+    "O choro de João é honesto. Ele chora \"porque ninguém foi achado digno\" (v. 4). Não é um choro de medo, é o de quem vê que a história ficaria sem solução. A Bíblia não esconde esse luto. Então um ancião diz: \"Não chore\", e dá o motivo: o Leão da tribo de Judá, a Raiz de Davi, \"venceu\" (v. 5). São títulos de realeza, que lembram a força e a promessa feita a Davi.",
+    "Quando João olha, não vê um leão. Vê \"um Cordeiro em pé, como se tivesse sido morto\" (v. 6). Ele ouviu um título e viu outra imagem, e o texto não separa as duas: o Leão é o Cordeiro. A vitória chega pelo amor que se entrega, e não pela força que esmaga. Cristãos de diferentes tradições leem o Cordeiro como Jesus, cuja morte é o centro do livro. Ele está \"em pé\", marcado pela morte e vivo. Os sete chifres e os sete olhos sugerem plenitude de poder e de visão.",
+    "O novo cântico diz por que ele é digno: \"com o teu sangue nos compraste para Deus de toda tribo, língua, povo e nação\" (v. 9). O povo resgatado não tem uma só origem. E o poder que recebem é de serviço: \"reis e sacerdotes\" (v. 10). O louvor cresce em círculos, de anjos incontáveis (v. 11) a toda criatura (v. 13). Até o fim, o Cordeiro está junto de Deus no louvor. Para quem sofre, a mensagem é de consolo: quem governa a história conhece a dor por dentro."
+   ],
+   "palavra_chave": {
+    "termo": "Cordeiro (grego arníon)",
+    "texto": "Nesta passagem, \"Cordeiro\" traduz arníon, um termo para cordeiro, pequeno e frágil. Apocalipse o usa muitas vezes para Cristo. É uma escolha forte: o livro põe a figura mais vulnerável no centro do poder do céu."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      53,
+      7,
+      7
+     ],
+     "texto": "\"Como um cordeiro que é levado ao matadouro\". Isaías descreve um servo que sofre em silêncio, e muitos cristãos ouvem aqui o eco do Cordeiro \"como se tivesse sido morto\"."
+    },
+    {
+     "ref": [
+      "GEN",
+      49,
+      9,
+      10
+     ],
+     "texto": "Jacó chama Judá de leão e fala do cetro que não se afastará dele. É a raiz da imagem do \"Leão da tribo de Judá\" que o ancião anuncia."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      29,
+      29
+     ],
+     "texto": "João Batista diz: \"Eis o Cordeiro de Deus, que tira o pecado do mundo.\" O Cordeiro já aparece no Evangelho, e Apocalipse o mostra agora no trono."
+    },
+    {
+     "ref": [
+      "ISA",
+      11,
+      1,
+      1
+     ],
+     "texto": "Isaías fala de um ramo que sai do tronco de Jessé, pai de Davi. Isso ajuda a entender por que Cristo é chamado de \"Raiz de Davi\"."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      9,
+      11
+     ],
+     "texto": "Paulo conta que quem se humilhou até a morte foi exaltado por Deus, e toda língua o confessa. A mesma lógica move a cena do Apocalipse: a honra vem depois da entrega."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O número \"sete\" aparece muito em Apocalipse: sete selos, sete chifres, sete olhos. Muitos estudiosos o leem como símbolo de plenitude, e não como contagem literal."
+   },
+   "pergunta": "Que parte da sua vida você ainda espera resolver com força, quando Deus parece agir pelo amor que se entrega?",
+   "pergunta_grupo": "Por que João ouve falar de um Leão e vê um Cordeiro? O que isso muda na nossa ideia de vitória?",
+   "pratica": "Hoje, diante de uma situação difícil, pare antes de reagir com força. Pergunte: como o Cordeiro agiria aqui? Escolha um gesto pequeno de serviço ou de paciência.",
+   "oracao": "Deus, tu viste o meu choro quando nada parecia ter solução. Obrigado porque o Leão é o Cordeiro e porque a tua vitória vem pelo amor. Ensina-me a confiar nele e a servir como ele serviu. Amém.",
+   "frase": "Digno é o Cordeiro que foi morto. (Ap 5:12)",
+   "chave": [
+    "REV",
+    5,
+    6
+   ]
+  },
+  {
+   "titulo": "Uma multidão que ninguém podia contar",
+   "passagem": [
+    "REV",
+    7,
+    9,
+    17
+   ],
+   "chave": [
+    "REV",
+    7,
+    17
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     8,
+     8
+    ],
+    [
+     "PSA",
+     23,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Quando o sofrimento parece grande demais, é fácil sentir que somos poucos e esquecidos. João recebe uma visão que corrige essa impressão: o povo de Deus é tão numeroso que não cabe em nenhuma conta. Leia e repare em quem está ali, e em quem enxuga as lágrimas.",
+   "contexto": "Antes deste trecho, João ouve o número dos selados: 144 mil, doze mil de cada tribo de Israel (Ap 7:4-8). Muitos estudiosos leem esse número como simbólico, uma imagem de um povo completo e protegido. Agora ele diz: \"olhei, e eis uma grande multidão que ninguém podia contar\" (v. 9). Ouvir o número e depois ver a multidão é como duas faces da mesma promessa. O livro foi escrito para cristãos que enfrentavam pressão e perseguição, e a cena lhes mostra o destino final: diante do trono, em paz. Cristãos de diferentes tradições entendem de modos variados os detalhes das visões do Apocalipse, mas todos reconhecem aqui uma mensagem de consolo.",
+   "ensinamento": [
+    "A primeira coisa que chama a atenção é a diversidade. A multidão vem \"de todas as nações, tribos, povos e línguas\" (v. 9). Ninguém precisa deixar sua origem para ser parte desse povo. As vestes brancas e os ramos de palmeiras sugerem celebração e vitória. E o grito deles é de gratidão, não de mérito próprio: \"A salvação pertence ao nosso Deus, que está sentado no trono, e ao Cordeiro!\" (v. 10).",
+    "Um dos anciãos pergunta quem são eles, e João responde com humildade: \"tu o sabes\" (v. 14). A resposta é que vieram \"do grande sofrimento\". Eles não são pessoas que escaparam da dor, mas que passaram por ela. A imagem de vestes lavadas e branqueadas \"no sangue do Cordeiro\" é paradoxal: sangue normalmente mancha. Aqui ele purifica. Muitos leem nisso a entrega de Jesus como o que torna o povo de Deus limpo, sem que ninguém precise se limpar sozinho.",
+    "O final é de uma ternura rara. Os que passaram fome e sede \"nunca mais terão fome, nem sede\" (v. 16). O Cordeiro, que está no meio do trono, \"os pastoreará e os guiará às fontes de águas vivas\" (v. 17). Quem lê o Salmo 23 reconhece a voz: o pastor que conduz a águas tranquilas. E a última frase é um gesto pessoal: \"Deus enxugará toda lágrima dos seus olhos\". Não é um Deus distante que decreta o fim da dor. É alguém que chega perto e toca o rosto."
+   ],
+   "palavra_chave": {
+    "termo": "Pastorear (grego poimaíno)",
+    "texto": "O verbo traduzido por \"pastoreará\" (v. 17) vem da palavra grega para cuidar de um rebanho. Ele une guiar, alimentar e proteger. É a mesma imagem do Salmo 23, agora aplicada ao Cordeiro. O Cordeiro que foi entregue aparece como o pastor que cuida."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      25,
+      8,
+      8
+     ],
+     "texto": "\"O Senhor DEUS enxugará as lágrimas de todos os rostos.\" Isaías já anunciava um gesto que ecoa na visão de João: Deus mesmo cuida da dor do seu povo."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      3
+     ],
+     "texto": "\"O SENHOR é o meu pastor; nada me faltará.\" O Salmo fala de pastos e águas tranquilas, e o Apocalipse mostra o Cordeiro guiando às fontes de águas vivas."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "Deus disse a Abraão: \"Todas as famílias da terra serão abençoadas por meio de você.\" A multidão de todas as nações em Apocalipse 7 lembra essa bênção alcançando povos de toda parte."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      4,
+      4
+     ],
+     "texto": "\"Ele enxugará dos seus olhos toda lágrima.\" A promessa volta no fim do livro, mostrando que o consolo de Apocalipse 7 aponta para o destino de toda a história."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus diz: \"Eu sou o bom pastor.\" O Cordeiro que pastoreia em Apocalipse 7 é o mesmo Jesus que dá a vida pelas ovelhas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em João 12:13, a multidão pega ramos de palmeiras para receber Jesus em Jerusalém. Em Apocalipse 7:9, a multidão diante do trono também segura ramos de palmeiras. Muitos estudiosos veem nos dois casos um sinal de festa e vitória, mas há debate sobre quanto uma cena quer ecoar a outra."
+   },
+   "pergunta": "Em que momento de dor você precisa lembrar que Deus não só vê, mas enxuga lágrimas?",
+   "pergunta_grupo": "O que significa, para a nossa comunidade, fazer parte de um povo de todas as nações e línguas?",
+   "pratica": "Hoje, ore pelo nome de uma pessoa que está sofrendo. Leia o v. 17 em voz baixa e peça que Deus enxugue as lágrimas dela.",
+   "oracao": "Deus do trono e Cordeiro pastor, obrigado por me incluíres num povo que ninguém consegue contar. Cuida de quem chora hoje. Guia-me às águas vivas e ensina-me a acolher quem é diferente de mim. Amém.",
+   "frase": "O Cordeiro os pastoreará e Deus enxugará toda lágrima dos seus olhos. (Ap 7:17)"
+  },
+  {
+   "titulo": "Uma mulher, um menino e um dragão",
+   "passagem": [
+    "REV",
+    12,
+    1,
+    12
+   ],
+   "chave": [
+    "REV",
+    12,
+    11
+   ],
+   "apoio": [
+    [
+     "GEN",
+     3,
+     15,
+     15
+    ]
+   ],
+   "abertura": "Apocalipse 12 abre como uma cena de cinema: um sinal no céu, uma mulher radiante, um dragão à espera. Não é um mapa do futuro para decifrar com régua. É uma imagem feita para o coração, que diz quem vence no fim.",
+   "contexto": "O livro foi escrito a comunidades cristãs que viviam sob pressão e podiam pagar caro pela fé. João conta o que viu em imagens, e a palavra \"sinal\" (v. 1, v. 3) avisa que são símbolos, não fotografias. A mulher aparece vestida do sol, com a lua debaixo dos pés e \"uma coroa de doze estrelas\". O dragão é vermelho, com sete cabeças, dez chifres e sete coroas. O próprio texto o identifica: \"a antiga serpente, que se chama diabo e Satanás\" (v. 9). A cena mostra o que ele quer: devorar o filho assim que nascer (v. 4).",
+   "ensinamento": [
+    "Quem é a mulher? Cristãos de diferentes tradições entendem a imagem de formas diversas. Alguns veem o povo de Israel, de onde vem o Messias. Outros veem a Igreja, que sofre e é sustentada no deserto (v. 6). Na tradição católica e em parte da ortodoxa, muitos também veem Maria, mãe do filho. Há quem una mais de um desses sentidos. O texto não escolhe por nós, e podemos receber o que cada leitura ilumina: a dor do parto, a fidelidade de um povo, o cuidado de Deus.",
+    "O eco de Gênesis 3 é forte. Ali Deus fala à serpente de uma inimizade entre ela e a mulher, e entre as duas descendências: \"Ele ferirá a sua cabeça, e você ferirá o calcanhar dele\" (Gn 3:15). Em Apocalipse 12, a serpente volta, a mulher volta, o filho volta. A história que começou com um engano no jardim chega a um desfecho: o dragão perde o lugar no céu (v. 8) e o filho é \"arrebatado para Deus e para o seu trono\" (v. 5). O mal parece enorme, mas a cena mostra que ele não tem a última palavra.",
+    "O centro da lição está no v. 11: \"Eles o venceram pelo sangue do Cordeiro, e pela palavra do testemunho deles.\" A vitória não vem de armas, mas do Cordeiro e do testemunho de gente que, segundo o texto, \"não amaram a sua própria vida, mesmo diante da morte\". O acusador é lançado fora (v. 10), e o texto não promete uma vida sem luta: o diabo ainda age, \"cheio de grande fúria\" (v. 12). Mas ele sabe que lhe resta pouco tempo. É uma esperança para quem está cansado, não um convite ao medo."
+   ],
+   "palavra_chave": {
+    "termo": "Sinal (grego sēmeion)",
+    "texto": "A palavra traduzida por \"sinal\" (v. 1 e v. 3) indica algo que aponta para além de si mesmo. Não é a coisa em si, mas o que ela quer mostrar. É um bom aviso de leitura: a mulher e o dragão são imagens que revelam uma realidade maior, não retratos literais."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      3,
+      15,
+      15
+     ],
+     "texto": "Deus anuncia inimizade entre a serpente e a mulher, e entre as descendências deles. Apocalipse 12 retoma esse quadro com a serpente, a mulher e o filho, mostrando que a promessa antiga não foi esquecida."
+    },
+    {
+     "ref": [
+      "GEN",
+      37,
+      9,
+      9
+     ],
+     "texto": "José sonha com o sol, a lua e onze estrelas que se curvam diante dele. Lá as estrelas são onze, os irmãos de José. Muitos leitores ouvem nessa imagem de astros ligados a uma família um eco por trás da mulher de Apocalipse 12, com sol, lua e doze estrelas, mas é uma leitura, não uma citação."
+    },
+    {
+     "ref": [
+      "PSA",
+      2,
+      9,
+      9
+     ],
+     "texto": "O salmo fala de quebrar as nações com uma \"vara de ferro\". Apocalipse 12:5 retoma a imagem de governo com ferro ao dizer que o filho governará todas as nações com cetro de ferro, ligando-o ao Rei prometido."
+    },
+    {
+     "ref": [
+      "ISA",
+      66,
+      7,
+      7
+     ],
+     "texto": "Isaías fala de uma mulher que deu à luz antes de sentir as dores. Em Apocalipse 12:2 a mulher grita de dor em trabalho de parto. Isaías descreve um parto sem dores; João, um parto com dor. As duas imagens falam de um povo que nasce, por caminhos diferentes."
+    },
+    {
+     "ref": [
+      "JHN",
+      12,
+      31,
+      31
+     ],
+     "texto": "Jesus diz que agora o príncipe deste mundo será expulso. É a mesma esperança de Apocalipse 12:9-10: o poder que acusa e engana perde a sua posição."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A identidade da mulher é debatida entre leitores cristãos. Há leituras que a veem como Israel, outras como a Igreja, outras como Maria, e alguns estudiosos acham que João quis deixar as camadas abertas. O texto não dá uma resposta única."
+   },
+   "pergunta": "Em que situação você sente que há um dragão à porta, e o que muda quando lembra que o filho foi arrebatado para Deus e para o seu trono?",
+   "pergunta_grupo": "Como a ideia de vencer 'pelo sangue do Cordeiro' e pelo testemunho pode mudar o que entendemos por vitória?",
+   "pratica": "Leia o v. 11 em voz alta hoje. Depois escreva uma frase simples contando como Deus tem sido fiel a você, para guardar como seu pequeno testemunho.",
+   "oracao": "Deus fiel, tu vês o que me assusta e conheces o meu cansaço. Lembra-me de que o Cordeiro já venceu. Dá-me coragem para dar testemunho de ti com simplicidade e sem medo. Amém.",
+   "frase": "Eles o venceram pelo sangue do Cordeiro, e pela palavra do testemunho deles. (Ap 12:11)"
+  },
+  {
+   "titulo": "A besta que pede adoração",
+   "passagem": [
+    "REV",
+    13,
+    1,
+    10
+   ],
+   "chave": [
+    "REV",
+    13,
+    10
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     1,
+     8
+    ]
+   ],
+   "abertura": "Imagens assustadoras costumam dizer algo bem simples. Aqui, uma fera sobe do mar e o mundo inteiro se curva diante dela. Leia como quem decifra um quadro, não como quem monta um calendário. A pergunta central é: a quem pertence a nossa adoração?",
+   "contexto": "Muitos estudiosos entendem que Apocalipse foi escrito a comunidades cristãs que viviam sob a pressão de um império poderoso, e que usa símbolos para falar de poder, medo e fidelidade. Em uma leitura comum, o mar lembra o caos e o que ameaça, e em Daniel 7 as feras também sobem do mar (Dn 7:2-3). A besta de dez chifres e sete cabeças evoca essas feras, que representavam reinos que dominam (Dn 7:2-8). João menciona traços de leopardo, urso e leão, que em Daniel aparecem em animais separados (Dn 7:4-6), como se uma só figura reunisse toda a violência dos poderes anteriores. Não há aqui um nome a decifrar. Há um retrato de todo poder que quer ocupar o lugar de Deus.",
+   "ensinamento": [
+    "Repare de onde vem a autoridade da besta: \"O dragão deu-lhe o seu poder, o seu trono e grande autoridade\" (v. 2). Ela não tem poder próprio. Tudo o que a besta tem é emprestado, e a repetição de \"foi-lhe dada\" nos versículos 5 e 7 reforça a ideia. Ela fala grandes coisas, mas dentro de limites, como o tempo de \"quarenta e dois meses\" (v. 5). Muitos leitores entendem esse número como um tempo curto e marcado, não como um prazo para calcular.",
+    "O mundo reage com espanto: \"Quem é semelhante à besta? Quem pode fazer guerra contra ela?\" (v. 4). Há um eco irônico. Na Bíblia, perguntas como ‘quem é como tu, SENHOR, entre os deuses?’ são feitas sobre Deus (Êx 15:11). Aqui a pergunta é desviada para uma criatura. O poder que impressiona pede o que só pertence a Deus: adoração. Esse é o núcleo do símbolo. Todo sistema, líder ou ideia que exige lealdade total entra na mesma lógica, em qualquer época.",
+    "No meio da cena sombria, o texto muda de tom: \"Se alguém tem ouvidos, ouça\" (v. 9). E conclui: \"Aqui está a perseverança e a fé dos santos\" (v. 10). O versículo 8 diz que adorarão a besta todos aqueles cujo nome não está escrito \"no livro da vida do Cordeiro que foi morto\". Por contraste, o texto sugere que os que pertencem ao Cordeiro não se curvam. A resposta ao poder que assusta é a fidelidade paciente, ancorada no Cordeiro que foi morto. Cristãos de diferentes tradições leem os detalhes dessa visão de modos variados, mas muitos leitores veem nela um chamado à perseverança."
+   ],
+   "palavra_chave": {
+    "termo": "Perseverança (grego hypomoné)",
+    "texto": "A palavra traduzida por \"perseverança\" (v. 10) costuma ser explicada, pela etimologia, como ‘permanecer debaixo’ de um peso, sem fugir dele. É uma explicação comum, mas o sentido de uma palavra vem sobretudo do uso. Em todo caso, a ideia não é só aguentar de dentes cerrados. É uma firmeza ativa, que continua fiel quando a pressão aumenta."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DAN",
+      7,
+      3,
+      3
+     ],
+     "texto": "\"Quatro grandes animais subiram do mar, diferentes uns dos outros.\" João retoma a imagem de feras que sobem do mar para falar de poderes que dominam."
+    },
+    {
+     "ref": [
+      "DAN",
+      7,
+      8,
+      8
+     ],
+     "texto": "O chifre pequeno tem \"uma boca que falava com arrogância\". Como a besta de Apocalipse, é um poder que fala grande e se coloca acima do que deveria."
+    },
+    {
+     "ref": [
+      "EXO",
+      15,
+      11,
+      11
+     ],
+     "texto": "\"Quem é como tu, SENHOR, entre os deuses?\" Se esta é a pergunta feita sobre Deus, o grito do mundo \"Quem é semelhante à besta?\" aparece como uma imitação enganosa."
+    },
+    {
+     "ref": [
+      "MAT",
+      4,
+      10,
+      10
+     ],
+     "texto": "Jesus responde ao tentador: \"Adore ao Senhor, o seu Deus, e sirva somente a ele.\" É a resposta de quem não cede à adoração desviada."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Ao longo da história, leitores identificaram a besta com muitos poderes diferentes. Estudiosos divergem sobre quais figuras João tinha em mente, e muitos preferem ler o símbolo como algo que se repete em épocas distintas, não como uma só pessoa."
+   },
+   "pergunta": "Que poder ou ideia hoje pede de você uma lealdade que só pertence a Deus?",
+   "pergunta_grupo": "O que ajuda uma comunidade a permanecer fiel quando o poder parece impossível de questionar?",
+   "pratica": "Escolha uma coisa que costuma ocupar o primeiro lugar no seu coração. Hoje, ofereça-a a Deus em uma frase de oração e lembre: o poder verdadeiro é dele.",
+   "oracao": "Senhor, o mundo se encanta com o que parece forte. Livra-me de me curvar diante do que não é teu. Dá-me ouvidos para ouvir e firmeza para permanecer. Que o meu nome esteja guardado no teu livro, e o meu coração, em ti. Amém.",
+   "frase": "Aqui está a perseverança e a fé dos santos. (Ap 13:10)"
+  },
+  {
+   "titulo": "Saiam dela, povo meu",
+   "passagem": [
+    "REV",
+    18,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "JER",
+     51,
+     6,
+     8
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece a sensação de ser puxado por algo que brilha, promete muito e cobra caro. Apocalipse dá a essa força um nome antigo: Babilônia. Aqui, um anjo anuncia que ela caiu, e uma voz chama o povo de Deus para fora.",
+   "contexto": "Apocalipse fala por imagens, e Babilônia é uma delas. Nos profetas, como Jeremias, a cidade histórica de Babilônia era símbolo de poder que embriaga as nações e acaba julgado (Jr 51:7). João retoma essa figura para falar de todo sistema que seduz e oprime. O texto não dá nome de país nem data, e vale ler com essa cautela. Cristãos de diferentes tradições entendem de modos variados a quem a imagem se aplica, mas quase todos concordam no ponto central: Deus não deixa o mal ter a última palavra. A cena tem três elementos: o anjo que anuncia a queda (v. 1-3), a voz que chama o povo (v. 4-5) e o julgamento (v. 6-8).",
+   "ensinamento": [
+    "O anjo vem com \"grande autoridade\", e a terra é iluminada com a sua glória (v. 1). Em contraste, Babilônia é descrita como ruína, \"habitação de demônios\" (v. 2). O brilho que ela mostrava era emprestado. A acusação é clara: as nações \"beberam do vinho\" dela, os reis se envolveram com ela e os mercadores enriqueceram \"à custa da sua excessiva luxúria\" (v. 3). Não é só dinheiro: é um modo de viver em que o lucro e o prazer sem limite valem mais que as pessoas.",
+    "No centro está um chamado: \"Saiam dela, povo meu, para que não sejam cúmplices dos seus pecados\" (v. 4). Repare que Deus diz \"povo meu\". Ele fala a pessoas que estavam lá dentro, talvez sem perceber. Jeremias usava um chamado parecido: \"Fujam do meio da Babilônia!\" (Jr 51:6). Sair não quer dizer fugir do mundo, deixar o trabalho ou o convívio com os outros. Quer dizer recusar a lógica dela: a cumplicidade, a ganância, a indiferença com quem sofre. Dá para estar na cidade sem pertencer ao seu espírito.",
+    "A queda também revela o que Babilônia diz a si mesma: \"Estou entronizada como rainha, não sou viúva e de modo algum verei o pranto\" (v. 7). É a ilusão de que nada a abalará. O texto termina lembrando que \"poderoso é o Senhor Deus que a julga\" (v. 8). Isso é esperança para quem se sente esmagado por sistemas grandes demais. E é também um convite sem culpa paralisante: o primeiro passo é enxergar onde fomos seduzidos e dar um passo para fora, com a ajuda de Deus e da comunidade."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      51,
+      6,
+      6
+     ],
+     "texto": "\"Fujam do meio da Babilônia! Cada um salve a sua própria vida!\" O chamado de Apocalipse 18:4 retoma esse apelo profético: sair antes que o julgamento alcance quem ficou."
+    },
+    {
+     "ref": [
+      "JER",
+      51,
+      7,
+      7
+     ],
+     "texto": "Jeremias fala de Babilônia como um cálice que \"embriagou toda a terra\". É a imagem por trás do \"vinho\" que as nações bebem em Apocalipse 18:3."
+    },
+    {
+     "ref": [
+      "ISA",
+      21,
+      9,
+      9
+     ],
+     "texto": "\"Caiu, caiu a Babilônia!\" Isaías anuncia a queda com a mesma repetição que o anjo usa em Apocalipse 18:2."
+    },
+    {
+     "ref": [
+      "JHN",
+      17,
+      15,
+      16
+     ],
+     "texto": "Jesus ora para que os discípulos não sejam tirados do mundo, mas guardados do mal, pois não são do mundo. Mostra como sair de Babilônia sem abandonar o mundo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos notam que ‘Babilônia’ em Apocalipse funciona como símbolo, pois a cidade histórica já era figura do poder que oprime nos profetas. Por isso o livro usa o nome como imagem, sem apontar um lugar ou uma data."
+   },
+   "pergunta": "Em que áreas da sua vida você sente o encanto de Babilônia, e que passo concreto seria 'sair dela' sem sair do mundo?",
+   "pergunta_grupo": "Como uma comunidade pode viver no meio da cidade, trabalhando e convivendo, sem entrar na lógica do luxo e da exploração?",
+   "pratica": "Escolha hoje um hábito de consumo ou de conversa que o deixa cúmplice de algo que oprime ou ilude. Mude esse hábito por uma semana e observe o que sente.",
+   "oracao": "Senhor, tu me chamas de povo teu. Abre meus olhos para ver o que me seduz e me prende. Dá-me coragem para sair sem desprezar ninguém e para permanecer no mundo como luz. Amém.",
+   "frase": "Saiam dela, povo meu, para que não sejam cúmplices dos seus pecados. (Ap 18:4)",
+   "chave": [
+    "REV",
+    18,
+    4
+   ]
+  },
+  {
+   "titulo": "Uma cidade sem templo e de portas abertas",
+   "passagem": [
+    "REV",
+    21,
+    9,
+    27
+   ],
+   "chave": [
+    "REV",
+    21,
+    23
+   ],
+   "apoio": [
+    [
+     "ISA",
+     60,
+     1,
+     3
+    ],
+    [
+     "ISA",
+     60,
+     19,
+     20
+    ]
+   ],
+   "abertura": "Depois de tantas imagens de luta e de queda, João recebe um convite: ‘venha ver a noiva’. O que ele vê não é uma moça, é uma cidade. E essa cidade tem muralha, mas as portas não se fecham de dia. Vamos olhar com calma o que isso quer dizer.",
+   "contexto": "Apocalipse usa imagens para falar de esperança, e aqui as imagens se multiplicam. Um dos sete anjos das taças convida João a ver a noiva, a esposa do Cordeiro (v. 9). Ele é levado a uma grande e alta montanha e vê a cidade santa, Jerusalém, que descia do céu, da parte de Deus (v. 10). Os nomes das doze tribos de Israel estão nas portas, e os nomes dos doze apóstolos nos fundamentos (v. 12-14). Assim, o povo de Deus de antes e de depois de Cristo aparece reunido numa só cidade. As medidas são simbólicas: a cidade mede doze mil e doze estádios, a muralha tem cento e quarenta e quatro côvados, e comprimento, largura e altura são iguais (v. 16-17). Muitos estudiosos leem o doze e seus múltiplos como sinal de plenitude do povo de Deus.",
+   "ensinamento": [
+    "A cidade brilha com jaspe, ouro puro, pérolas e doze pedras preciosas (v. 18-21). Não precisamos tratar isso como planta de obra. Alguns leitores veem nas doze pedras um eco do peitoral do sumo sacerdote em Israel, e entendem que todo o povo agora vive onde antes só o sacerdote entrava. É uma leitura possível, que o texto de Apocalipse não afirma. Muitos estudiosos também ligam o formato de cubo ao Santo dos Santos, o lugar mais sagrado do templo, que tinha vinte côvados de comprimento, largura e altura (1Rs 6:20). Nessa leitura, a cidade inteira é a presença de Deus em tamanho de mundo.",
+    "Por isso a surpresa: \"Nela não vi templo, pois o Senhor Deus, o Todo-Poderoso, e o Cordeiro são o seu templo\" (v. 22). Não existe mais um lugar separado para encontrar Deus, porque a distância acabou. O mesmo vale para a luz: \"a própria glória de Deus a iluminou, e a sua lâmpada é o Cordeiro\" (v. 23). Isaías já tinha anunciado que o SENHOR seria a luz eterna do seu povo (Is 60:19). Aqui a promessa chega ao fim, e o Cordeiro, aquele que foi imolado, é a lâmpada.",
+    "Há ainda as portas. \"As suas portas de modo algum se fecharão de dia (pois ali não haverá noite)\" (v. 25). Em geral, portas fechadas à noite protegiam uma cidade antiga. Aqui não há noite, e o texto não fala de ameaça. E \"trarão para ela a glória e a honra das nações\" (v. 26). O texto sugere que as nações não desaparecem: trazem o que têm de melhor. O texto também diz que nada profano entrará, só quem tem o nome no livro da vida do Cordeiro (v. 27). A cidade é aberta, e a entrada é pela graça do Cordeiro. Cristãos de diferentes tradições entendem de modos diversos como essa imagem se cumprirá, mas todos ouvem nela o mesmo convite: Deus quer morar com os seus."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      60,
+      3,
+      3
+     ],
+     "texto": "\"As nações virão à sua luz, e os reis ao resplendor do seu amanhecer.\" É a imagem de Isaías que João retoma: povos e reis chegando à luz de Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      19,
+      19
+     ],
+     "texto": "\"O SENHOR será a sua luz eterna.\" Onde Isaías prometia, Apocalipse mostra a cidade sem necessidade de sol nem lua, iluminada pela glória de Deus."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      20,
+      20
+     ],
+     "texto": "\"Os dias do seu luto chegarão ao fim.\" A cidade sem noite é, nessa leitura, o lugar onde o luto termina."
+    },
+    {
+     "ref": [
+      "ISA",
+      60,
+      1,
+      1
+     ],
+     "texto": "\"Levante-se, resplandeça; porque a sua luz chegou.\" O chamado do profeta a um povo no escuro prepara a cidade que brilha com a glória de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os estudiosos discutem como ler as medidas da cidade. Muitos as veem como símbolos: o doze lembra as tribos e os apóstolos, e o cubo lembra o Santo dos Santos. Outros as tomam com mais peso literal. A leitura simbólica é a mais comum."
+   },
+   "pergunta": "O que muda em você ao imaginar um lugar onde não há distância entre você e Deus, e as portas não se fecham?",
+   "pergunta_grupo": "O texto diz que trazem para a cidade \"a glória e a honra das nações\". O que isso sugere sobre o modo de acolher pessoas diferentes em nossa comunidade?",
+   "pratica": "Hoje, antes de dormir, apague a luz e leia o v. 23 em voz baixa. Agradeça por uma luz que não depende de você para brilhar.",
+   "oracao": "Deus Todo-Poderoso, obrigado porque no fim não há templo que nos separe de ti. Sê tu a minha luz quando eu estiver cansado. Ensina-me a manter abertas as portas do meu coração e da minha comunidade. Amém.",
+   "frase": "Os reis da terra trazem para ela a glória e a honra das nações. (Ap 21:24)"
+  },
+  {
+   "titulo": "O rio, a árvore e as folhas que curam",
+   "passagem": [
+    "REV",
+    22,
+    1,
+    5
+   ],
+   "chave": [
+    "REV",
+    22,
+    2
+   ],
+   "apoio": [
+    [
+     "EZK",
+     47,
+     1,
+     12
+    ],
+    [
+     "REV",
+     22,
+     16,
+     21
+    ]
+   ],
+   "abertura": "O último capítulo da Bíblia não termina com um tribunal nem com uma batalha. Termina com um rio, uma árvore e gente que finalmente vê o rosto de Deus. Leia devagar e repare no que volta a existir.",
+   "contexto": "Apocalipse foi escrito para igrejas que enfrentavam pressão e medo. Depois de visões de luta e juízo, João descreve uma cidade onde Deus habita com o seu povo. O capítulo 22 retoma imagens do começo da Bíblia: o rio e a árvore da vida do Éden (Gn 2:9-10). Também ecoa a visão de Ezequiel, em que águas saem do templo e dão vida por onde passam (Ez 47:1-12). Aqui, porém, a fonte é \"o trono de Deus e do Cordeiro\" (v. 1). Não há mais um templo separado: Deus mesmo está no meio da cidade.",
+   "ensinamento": [
+    "O rio é \"claro como cristal\" e vem do trono (v. 1). A vida não nasce na cidade nem nos esforços humanos: ela flui de Deus e do Cordeiro. Em Ezequiel, o rio começa pequeno, chega aos tornozelos, depois aos joelhos, até ser fundo demais para atravessar a pé (Ez 47:3-5). A graça de Deus não tem medida que a gente possa controlar. Onde o rio chega, \"tudo viverá\" (Ez 47:9).",
+    "A árvore da vida aparece dos dois lados do rio, e \"as folhas da árvore servem para a cura das nações\" (v. 2). Repare em duas coisas. A árvore que, no Éden, ficou fora do alcance, agora está aberta. E a cura é para as nações, não só para um grupo. Em seguida vem a frase que desfaz o início da dor humana: \"Não haverá mais maldição alguma\" (v. 3). Cristãos de diferentes tradições imaginam de modos variados como será essa cura, mas todos ouvem aqui a promessa de que o mal não terá a última palavra.",
+    "O ponto mais alto da cena é simples: \"Eles verão o seu rosto\" (v. 4). Tudo o que a Bíblia conta desde o Éden caminha para esse encontro. Por isso o livro termina com um convite, não com uma ameaça: \"O Espírito e a noiva dizem: ‘Vem!’\" e quem tem sede pode beber \"de graça da água da vida\" (v. 17). O convite é aberto, e a resposta de quem lê é a oração final: \"Sim, vem, Senhor Jesus!\" (v. 20)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      9,
+      10
+     ],
+     "texto": "No Éden havia a árvore da vida e um rio que saía do jardim. Apocalipse devolve essas duas imagens, agora no centro da cidade."
+    },
+    {
+     "ref": [
+      "EZK",
+      47,
+      12,
+      12
+     ],
+     "texto": "Ezequiel fala de árvores à beira do rio cuja folha não murchará e \"para cura\", porque as águas saem do santuário. João vê o mesmo, com Deus e o Cordeiro como fonte."
+    },
+    {
+     "ref": [
+      "JHN",
+      7,
+      37,
+      37
+     ],
+     "texto": "Jesus diz: \"Se alguém tem sede, venha a mim e beba.\" O convite final do Apocalipse para quem tem sede soa como o eco dessa voz."
+    },
+    {
+     "ref": [
+      "ISA",
+      55,
+      1,
+      1
+     ],
+     "texto": "Isaías chama quem tem sede a vir às águas, mesmo sem dinheiro. A água da vida de graça em Apocalipse 22:17 continua esse convite antigo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A Bíblia começa com uma árvore da vida em um jardim (Gênesis) e termina com a árvore da vida em uma cidade (Apocalipse). Muitos estudiosos veem nisso uma moldura: a história inteira vai do jardim à cidade, e a vida que parecia perdida é oferecida de novo."
+   },
+   "pergunta": "Onde você sente sede hoje, e o que mudaria se você aceitasse o convite de beber de graça?",
+   "pergunta_grupo": "Se as folhas da árvore são para a cura das nações, o que isso pede de nós como comunidade em relação a quem é diferente de nós?",
+   "pratica": "Hoje, ao beber um copo de água, pare por um minuto. Leia Ap 22:17 em voz baixa e entregue a Deus uma sede sua, sem pressa e sem discurso.",
+   "oracao": "Senhor Jesus, obrigado pelo rio que vem do teu trono. Cura em mim o que ainda dói e cura as nações que sofrem. Dá-me coragem para aceitar de graça o que não posso comprar. Vem, Senhor Jesus. Amém.",
+   "frase": "As folhas da árvore servem para a cura das nações. (Ap 22:2)"
+  }
+ ],
+ "cover": "aurora",
+ "deuterocanonico": false
+}

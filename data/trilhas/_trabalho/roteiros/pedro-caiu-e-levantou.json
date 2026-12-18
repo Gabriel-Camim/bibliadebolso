@@ -1,0 +1,172 @@
+{
+ "slug": "pedro-caiu-e-levantou",
+ "title": "Pedro: caiu e levantou",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "path",
+ "colors": [
+  "#203f4f",
+  "#38606f",
+  "#e8e0c4"
+ ],
+ "cover": "barco",
+ "minutes": 12,
+ "description": "Sete cenas da vida de Simão Pedro: o nome novo, o que afunda, o que confessa, o que nega, o que volta e o que aprende a sentar com os de fora.",
+ "need": "Você falhou com alguém, ou com Deus, e se pergunta se ainda há lugar para você.",
+ "introducao": "Pedro é o discípulo de quem os evangelhos mais contam, e quase sempre aparece com os seus extremos. Larga as redes e segue Jesus; anda sobre as águas e afunda; confessa que Jesus é o Cristo e logo depois é chamado de pedra de tropeço; jura que nunca o abandonará e o nega três vezes na mesma noite. Mesmo assim, Jesus ressuscitado o procura, e o pescador vira testemunha corajosa diante das autoridades e abre a porta da igreja aos estrangeiros. Esta trilha acompanha as quedas e os recomeços de Pedro e pergunta o que Deus faz com quem cai.",
+ "levar": [
+  "Ver na vida de Pedro que cair não encerra a história com Jesus.",
+  "Perceber que Jesus restaura sem humilhar e devolve a missão a quem falhou.",
+  "Aprender com Pedro que até um líder maduro continua aprendendo e sendo corrigido."
+ ],
+ "encerramento": "Você viu Pedro afundar, negar, chorar e voltar. Jesus nunca desistiu dele, e o pescador assustado virou pastor de outros. Se você caiu, a história de Pedro é um convite a se levantar e voltar para a margem onde Jesus espera.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Você será chamado Pedro",
+   "passagem": [
+    "JHN",
+    1,
+    35,
+    42
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     8,
+     11
+    ]
+   ],
+   "chave": [
+    "JHN",
+    1,
+    42
+   ],
+   "foco": "André encontra Jesus e leva o irmão Simão até ele; Jesus olha para Simão e lhe dá um nome novo, Cefas, Pedro. Lucas conta outro momento do chamado, em que Simão se ajoelha e se diz pecador. A lição pergunta o que significa ser visto por Jesus antes de ter feito qualquer coisa, e quem levou você até ele."
+  },
+  {
+   "titulo": "Afundando sobre as águas",
+   "passagem": [
+    "MAT",
+    14,
+    22,
+    33
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    14,
+    31
+   ],
+   "foco": "No meio da tempestade, Pedro pede para ir até Jesus sobre as águas, começa a andar e afunda quando olha o vento. Jesus estende a mão logo, antes da pergunta; a lição fala de coragem e de medo convivendo, e de uma mão que segura. Onde você tirou os olhos de Jesus e começou a afundar?"
+  },
+  {
+   "titulo": "Tu és o Cristo",
+   "passagem": [
+    "MAT",
+    16,
+    13,
+    23
+   ],
+   "apoio": [],
+   "chave": [
+    "MAT",
+    16,
+    16
+   ],
+   "foco": "Pedro confessa que Jesus é o Cristo, recebe uma bênção e, minutos depois, é repreendido por querer afastar Jesus da cruz. A lição apresenta sem tomar partido as leituras de sobre esta pedra: para católicos, Pedro e os seus sucessores; para ortodoxos, a fé de Pedro partilhada pelos bispos; para muitos evangélicos, a confissão de fé ou o próprio Cristo. Como você reage quando o caminho de Jesus passa pela cruz?"
+  },
+  {
+   "titulo": "O olhar depois do galo",
+   "passagem": [
+    "LUK",
+    22,
+    54,
+    62
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     31,
+     34
+    ]
+   ],
+   "chave": [
+    "LUK",
+    22,
+    61
+   ],
+   "foco": "No pátio do sumo sacerdote, Pedro nega três vezes conhecer Jesus. O galo canta, o Senhor se vira e olha para Pedro, e ele sai e chora amargamente. Jesus já tinha orado para que a fé dele não falhasse; a lição pergunta como é ser olhado por Jesus no momento da sua maior falha."
+  },
+  {
+   "titulo": "Café da manhã na praia",
+   "passagem": [
+    "JHN",
+    21,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     3,
+     5
+    ]
+   ],
+   "chave": [
+    "JHN",
+    21,
+    7
+   ],
+   "foco": "De volta ao barco, os discípulos não pescam nada até um desconhecido na margem mandar lançar a rede; Pedro reconhece o Senhor, se joga na água e encontra na praia fogo, peixe e pão. Paulo lembra que o Ressuscitado apareceu a Cefas, e a lição mostra um recomeço que começa com uma refeição. Em que margem Jesus espera por você?"
+  },
+  {
+   "titulo": "Não podemos deixar de falar",
+   "passagem": [
+    "ACT",
+    4,
+    8,
+    20
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    4,
+    20
+   ],
+   "foco": "O mesmo Pedro que negou diante de uma criada agora fala com coragem diante das autoridades do templo, que se espantam com homens sem instrução que tinham estado com Jesus. A lição liga a mudança ao Espírito e à convivência com Jesus, sem ler o texto contra os judeus. O que você viu e ouviu que não consegue calar?"
+  },
+  {
+   "titulo": "O que Deus purificou",
+   "passagem": [
+    "ACT",
+    10,
+    9,
+    23
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     34,
+     35
+    ],
+    [
+     "GAL",
+     2,
+     11,
+     14
+    ]
+   ],
+   "chave": [
+    "ACT",
+    10,
+    15
+   ],
+   "foco": "Em Jope, Pedro tem uma visão de animais considerados impuros e ouve que não deve chamar de impuro o que Deus purificou; logo chegam os enviados do centurião Cornélio. Mais tarde, em Antioquia, Paulo ainda precisa corrigi-lo por se afastar da mesa dos não judeus; a lição mostra que a conversão continua a vida toda. Que barreira Deus ainda está derrubando em você?"
+  }
+ ]
+}

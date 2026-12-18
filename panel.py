@@ -32,7 +32,7 @@ RESERVED = {"admin", "ademir", "conta", "entrar", "sair", "u", "perfil", "api", 
             "afiliados", "assinatura", "checkout", "webhooks", "privacidade", "termos", "ajuda", "bibliadebolso", "moderador", "oficial"}
 HANDLE_RE = re.compile(r"[a-z0-9_]{3,24}")
 CATEGORIES = (("conta", "Minha conta"), ("cobranca", "Cobrança e planos"), ("ia", "Guia de estudos (IA)"),
-              ("loja", "Loja e pedidos"), ("privacidade", "Privacidade e dados"), ("bug", "Algo não funciona"), ("outro", "Outro assunto"))
+              ("loja", "Loja e pedidos"), ("privacidade", "Privacidade e dados"), ("bug", "Algo não funciona"), ("conteudo", "Erro no conteúdo de estudo"), ("outro", "Outro assunto"))
 AVATAR_SIDE = 384
 AVATAR_MAX_UPLOAD = 4 * 1024 * 1024
 AVATAR_MAX_RAW = 200 * 1024            # sem Pillow não dá para reduzir, então o limite é menor
@@ -276,6 +276,9 @@ EXPORTS = (   # (nome, SQL com um parâmetro user_id). Nunca inclui senhas, toke
     ("memorizacao", "SELECT verse_id,box,due_day,reviews,added_day FROM memo_cards WHERE user_id=?"),
     ("planos_de_leitura", "SELECT plan_slug,reading_key FROM reading_plan_days WHERE user_id=?"),
     ("jornada", "SELECT day,kind,ref,xp FROM journey_events WHERE user_id=?"),
+    ("conquistas", "SELECT slug,unlocked_at,source FROM user_achievements WHERE user_id=?"),
+    ("vitrine_da_jornada", "SELECT title_level,mascot,pinned,visibility FROM journey_prefs WHERE user_id=?"),
+    ("caderno_das_trilhas", "SELECT plan_slug,reading_key,body,updated FROM trail_notes WHERE user_id=?"),
     ("aceites", "SELECT version,accepted_at FROM study_consents WHERE user_id=?"),
     ("estudos_conversas", "SELECT id,reference,updated_at FROM study_chats WHERE user_id=?"),
     ("estudos_mensagens", "SELECT t.chat_id,t.question,t.answer FROM study_turns t JOIN study_chats c ON c.id=t.chat_id WHERE c.user_id=? ORDER BY t.id"),

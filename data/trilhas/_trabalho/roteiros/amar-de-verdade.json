@@ -1,0 +1,500 @@
+{
+ "slug": "amar-de-verdade",
+ "title": "Amar de verdade",
+ "family": "necessidades",
+ "category": "relacoes",
+ "icon": "heart",
+ "colors": [
+  "#5b3a46",
+  "#82596a",
+  "#f6dfe8"
+ ],
+ "cover": "casa",
+ "minutes": 10,
+ "description": "Seis leituras que mostram o amor como lealdade, serviço e palavras, e não só como sentimento.",
+ "need": "Família, amizade, casamento, comunidade: como amar quando é difícil.",
+ "introducao": "Amar é fácil quando o outro corresponde. Fica difícil na família que cansa, no casamento que esfriou, na amizade que machucou, na comunidade cheia de opiniões. A Bíblia fala muito de amor, mas raramente como sentimento solto: fala de lealdade que fica, de paciência que suporta, de serviço que se abaixa, de palavras que constroem e de fardos que se carregam juntos. Esta trilha passa por seis textos, de Rute a João, e pergunta como amar quando é difícil, sabendo que todo amor humano nasce de um amor que veio antes.",
+ "levar": [
+  "Entender o amor bíblico como lealdade e ação, e não só como sentimento.",
+  "Encontrar gestos concretos de amor em casa, no trabalho e na comunidade.",
+  "Lembrar que amamos porque fomos amados primeiro."
+ ],
+ "encerramento": "Você viu o amor como lealdade de Rute, paciência em Corinto, toalha na cintura de Jesus, palavras que edificam e fardos carregados juntos. Nenhum desses amores dependia de sentimento perfeito. Escolha uma pessoa difícil e ame-a com um gesto concreto nesta semana.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Aonde fores, irei",
+   "passagem": [
+    "RUT",
+    1,
+    8,
+    18
+   ],
+   "apoio": [
+    [
+     "PRO",
+     17,
+     17,
+     17
+    ]
+   ],
+   "foco": "Viúva e estrangeira, Rute poderia voltar para a sua terra sem ser julgada, mas escolhe ficar com a sogra Noemi e segui-la até Belém. A lição mostra o amor como lealdade que permanece quando seria mais fácil partir. A quem você pode demonstrar lealdade num momento difícil?",
+   "chave": [
+    "RUT",
+    1,
+    16
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1SA",
+      18,
+      1,
+      4
+     ],
+     "por_que": "Jônatas ama Davi como à própria alma e lhe entrega manto e armas: amizade que faz aliança."
+    },
+    {
+     "ref": [
+      "2SA",
+      15,
+      19,
+      21
+     ],
+     "por_que": "Davi libera Itai de segui-lo, e ele jura ficar na vida ou na morte: o mesmo tipo de juramento de Rute."
+    },
+    {
+     "ref": [
+      "JHN",
+      15,
+      12,
+      13
+     ],
+     "por_que": "Ninguém tem amor maior do que dar a vida pelos amigos: a lealdade levada até o fim."
+    },
+    {
+     "ref": [
+      "SNG",
+      8,
+      6,
+      7
+     ],
+     "por_que": "O amor é forte como a morte e muitas águas não o apagam: a força do amor que fica."
+    },
+    {
+     "ref": [
+      "PRO",
+      27,
+      10,
+      10
+     ],
+     "por_que": "Não abandone o seu amigo nem o amigo do seu pai: lealdade que atravessa gerações, como a de Rute com a sogra."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      66,
+      69
+     ],
+     "por_que": "Quando muitos vão embora, Pedro diz: para quem iremos? Ficar quando seria mais fácil partir."
+    }
+   ]
+  },
+  {
+   "titulo": "O amor paciente",
+   "passagem": [
+    "1CO",
+    13,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     9,
+     10
+    ]
+   ],
+   "foco": "O texto lido em casamentos foi escrito para uma igreja dividida por rivalidades em Corinto. A lição propõe ler os versículos 4 a 7 com o próprio nome no lugar de amor e mostra que o amor é feito de atitudes. Em qual delas você mais precisa crescer?",
+   "chave": [
+    "1CO",
+    13,
+    4
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1CO",
+      1,
+      10,
+      12
+     ],
+     "por_que": "Há divisões entre vocês, cada um diz sou de Paulo, sou de Apolo: a igreja briguenta que recebe o hino do amor."
+    },
+    {
+     "ref": [
+      "1CO",
+      8,
+      1,
+      1
+     ],
+     "por_que": "O conhecimento incha, mas o amor edifica: um tema que Paulo já vinha tratando com os coríntios."
+    },
+    {
+     "ref": [
+      "COL",
+      3,
+      12,
+      14
+     ],
+     "por_que": "Revistam-se de compaixão, paciência e perdão, e acima de tudo do amor: o amor como roupa que se veste."
+    },
+    {
+     "ref": [
+      "PRO",
+      10,
+      12,
+      12
+     ],
+     "por_que": "O ódio provoca contendas, mas o amor cobre todas as transgressões: o amor que tudo suporta."
+    },
+    {
+     "ref": [
+      "EXO",
+      34,
+      6,
+      6
+     ],
+     "por_que": "O SENHOR é misericordioso, tardio em irar-se e abundante em bondade: a paciência do amor começa em Deus."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      22,
+      23
+     ],
+     "por_que": "O fruto do Espírito é amor, alegria, paz, paciência, bondade: atitudes como as de 1 Coríntios 13."
+    }
+   ]
+  },
+  {
+   "titulo": "Lavar os pés",
+   "passagem": [
+    "JHN",
+    13,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "PHP",
+     2,
+     5,
+     8
+    ]
+   ],
+   "foco": "Na última ceia, Jesus assume a tarefa de um servo e lava os pés dos discípulos, e Pedro reluta. A lição fala de servir sem esperar reconhecimento e também de aprender a deixar-se servir. O que lhe custa mais: servir ou ser servido?",
+   "chave": [
+    "JHN",
+    13,
+    14
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "LUK",
+      22,
+      24,
+      27
+     ],
+     "por_que": "Na mesma ceia, os discípulos discutem quem é o maior, e Jesus diz: estou entre vocês como quem serve."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      42,
+      45
+     ],
+     "por_que": "O Filho do Homem não veio para ser servido, mas para servir: o sentido do lava-pés em uma frase."
+    },
+    {
+     "ref": [
+      "1SA",
+      25,
+      41,
+      41
+     ],
+     "por_que": "Abigail se oferece para lavar os pés dos servos de Davi: o gesto humilde já conhecido em Israel."
+    },
+    {
+     "ref": [
+      "LUK",
+      7,
+      44,
+      46
+     ],
+     "por_que": "Jesus deixa uma mulher lavar os seus pés com lágrimas: ele também aceitou ser servido."
+    },
+    {
+     "ref": [
+      "GEN",
+      18,
+      4,
+      5
+     ],
+     "por_que": "Abraão oferece água para lavar os pés dos visitantes: lavar os pés como acolhida."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      13,
+      14
+     ],
+     "por_que": "Sirvam uns aos outros pelo amor: a liberdade cristã vira serviço, como Jesus pediu."
+    }
+   ]
+  },
+  {
+   "titulo": "Palavras e raiva",
+   "passagem": [
+    "EPH",
+    4,
+    25,
+    32
+   ],
+   "apoio": [
+    [
+     "JAS",
+     3,
+     5,
+     10
+    ]
+   ],
+   "foco": "Paulo orienta a vida da comunidade: falar a verdade, não deixar a raiva durar e usar palavras que fazem bem a quem ouve. A lição mostra que o texto aceita a raiva, mas lhe põe limites. Antes de falar hoje, pergunte: isto ajuda quem vai ouvir?",
+   "chave": [
+    "EPH",
+    4,
+    29
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JAS",
+      1,
+      19,
+      20
+     ],
+     "por_que": "Pronto para ouvir, tardio para falar e tardio para se irar: a mesma ordem para as palavras e a raiva."
+    },
+    {
+     "ref": [
+      "ZEC",
+      8,
+      16,
+      17
+     ],
+     "por_que": "Zacarias já mandava falar a verdade cada um com o seu próximo: as mesmas palavras do conselho de Paulo."
+    },
+    {
+     "ref": [
+      "PRO",
+      12,
+      18,
+      18
+     ],
+     "por_que": "Quem fala sem pensar fere como golpes de espada, mas a língua dos sábios traz cura: palavras que fazem bem."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      23,
+      24
+     ],
+     "por_que": "Deixe a oferta e vá primeiro se reconciliar: não deixar a raiva durar."
+    },
+    {
+     "ref": [
+      "COL",
+      3,
+      8,
+      10
+     ],
+     "por_que": "Livrem-se da ira, da maledicência e da mentira: a roupa velha que Paulo manda tirar."
+    },
+    {
+     "ref": [
+      "PRO",
+      29,
+      11,
+      11
+     ],
+     "por_que": "O tolo dá vazão à sua ira, mas o sábio a contém: raiva com limites."
+    }
+   ]
+  },
+  {
+   "titulo": "Amar porque fomos amados",
+   "passagem": [
+    "1JN",
+    4,
+    7,
+    12
+   ],
+   "apoio": [
+    [
+     "1JN",
+     4,
+     19,
+     21
+    ]
+   ],
+   "foco": "João escreve a uma comunidade dividida e liga o amor entre irmãos ao amor de Deus revelado em Jesus. A lição destaca a ordem: não amamos para ser amados, amamos porque já fomos amados. O que muda nos seus relacionamentos quando você parte daí?",
+   "chave": [
+    "1JN",
+    4,
+    11
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JHN",
+      3,
+      16,
+      16
+     ],
+     "por_que": "Deus amou o mundo de tal maneira que deu o Filho: o amor revelado que João põe na origem de tudo."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      8,
+      8
+     ],
+     "por_que": "Cristo morreu por nós quando ainda éramos pecadores: o amor de Deus vem antes."
+    },
+    {
+     "ref": [
+      "DEU",
+      7,
+      7,
+      8
+     ],
+     "por_que": "Deus não escolheu Israel por ser numeroso, mas porque o amou: amados antes de merecer."
+    },
+    {
+     "ref": [
+      "JER",
+      31,
+      3,
+      3
+     ],
+     "por_que": "Com amor eterno eu amei você: o amor que nos precede e nos atrai."
+    },
+    {
+     "ref": [
+      "JHN",
+      13,
+      34,
+      35
+     ],
+     "por_que": "Amem-se uns aos outros como eu os amei: o amor recebido é a medida do amor dado."
+    },
+    {
+     "ref": [
+      "HOS",
+      11,
+      1,
+      4
+     ],
+     "por_que": "Deus ensinou Efraim a andar e o atraiu com laços de amor: um Deus que ama primeiro, como pai."
+    }
+   ]
+  },
+  {
+   "titulo": "Carregar o fardo do outro",
+   "passagem": [
+    "GAL",
+    6,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "ECC",
+     4,
+     9,
+     10
+    ]
+   ],
+   "foco": "Paulo ensina a corrigir quem errou com mansidão e sem superioridade, e fala de fardos que se carregam juntos e da responsabilidade de cada um. A lição pergunta como as duas ideias convivem e convida a perguntar a alguém o que está pesando, escutando sem querer resolver.",
+   "chave": [
+    "GAL",
+    6,
+    2
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "EXO",
+      17,
+      11,
+      12
+     ],
+     "por_que": "Arão e Hur seguram os braços cansados de Moisés: carregar juntos o peso do outro."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      3,
+      5
+     ],
+     "por_que": "Quatro amigos carregam o paralítico e abrem o telhado: fardo levado a muitas mãos."
+    },
+    {
+     "ref": [
+      "ROM",
+      15,
+      1,
+      2
+     ],
+     "por_que": "Os fortes devem suportar as fraquezas dos fracos e agradar ao próximo para edificá-lo."
+    },
+    {
+     "ref": [
+      "JOB",
+      2,
+      11,
+      13
+     ],
+     "por_que": "Os amigos de Jó sentam com ele sete dias sem dizer nada, ao ver a sua dor: escutar sem querer resolver."
+    },
+    {
+     "ref": [
+      "PSA",
+      55,
+      22,
+      22
+     ],
+     "por_que": "Lance o seu fardo sobre o SENHOR e ele o susterá: há pesos que só Deus carrega."
+    },
+    {
+     "ref": [
+      "MAT",
+      18,
+      15,
+      15
+     ],
+     "por_que": "Se o irmão pecar, vá falar com ele a sós: correção feita com discrição."
+    }
+   ]
+  }
+ ]
+}

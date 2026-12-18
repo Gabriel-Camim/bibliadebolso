@@ -1,0 +1,165 @@
+{
+ "slug": "paulo-de-perseguidor-a-apostolo",
+ "title": "Paulo: de perseguidor a apóstolo",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#3e3a2a",
+  "#5f593f",
+  "#efe5c2"
+ ],
+ "cover": "subida",
+ "minutes": 12,
+ "description": "Sete cenas da vida de Paulo: o perseguidor, a luz no caminho, o irmão que o acolheu, a fraqueza, a despedida, a tempestade e a corrida terminada.",
+ "need": "Você carrega um passado do qual se envergonha, ou duvida de que alguém possa mudar de verdade.",
+ "introducao": "Antes de escrever boa parte do Novo Testamento, Paulo, ainda chamado Saulo, aprovou a morte de Estêvão e perseguiu os seguidores de Jesus. Um encontro no caminho de Damasco virou a sua vida do avesso, mas a mudança não aconteceu sozinha: precisou de Ananias, que o chamou de irmão, e de Barnabé, que o acolheu quando todos desconfiavam. Depois vieram as viagens, as despedidas, as prisões, um naufrágio e uma fraqueza que ele aprendeu a carregar. Esta trilha acompanha Paulo, muitas vezes pelas suas próprias palavras, do perseguidor ao apóstolo que termina a corrida, e pergunta o que a graça faz com um passado pesado.",
+ "levar": [
+  "Ver na história de Paulo que a graça alcança até quem perseguia a igreja.",
+  "Perceber o papel decisivo de pessoas como Ananias e Barnabé na mudança de alguém.",
+  "Aprender com Paulo que a força de Deus se mostra também na fraqueza."
+ ],
+ "encerramento": "Você acompanhou Saulo do apedrejamento de Estêvão à última carta, escrita na prisão. Ele nunca esqueceu de onde veio, e por isso falava tanto de graça. Que você também seja alguém que acolhe, como Ananias e Barnabé, e que termine a sua corrida com fé.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Eu persegui este Caminho",
+   "passagem": [
+    "ACT",
+    22,
+    3,
+    16
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     58,
+     60
+    ],
+    [
+     "ACT",
+     9,
+     15,
+     17
+    ]
+   ],
+   "chave": [
+    "ACT",
+    22,
+    10
+   ],
+   "foco": "Preso em Jerusalém, Paulo conta a própria história: formado na Lei, perseguiu os seguidores de Jesus até a morte, caiu diante de uma luz no caminho de Damasco e foi chamado de irmão por Ananias. Estêvão morreu perdoando, sob os olhos de Saulo. A lição pergunta: o que você diria a Jesus se ouvisse a pergunta por que você me persegue?"
+  },
+  {
+   "titulo": "Aquele que antes nos perseguia",
+   "passagem": [
+    "GAL",
+    1,
+    11,
+    24
+   ],
+   "apoio": [
+    [
+     "1TI",
+     1,
+     12,
+     16
+    ]
+   ],
+   "chave": [
+    "GAL",
+    1,
+    23
+   ],
+   "foco": "Paulo escreve aos gálatas sobre o seu passado de perseguidor, a revelação de Jesus e os anos discretos antes de ser conhecido pelas igrejas, que glorificavam a Deus por causa dele. Ele também se chama o principal dos pecadores alcançado por misericórdia. A lição pergunta como o seu passado pode virar motivo de louvor, e não de vergonha."
+  },
+  {
+   "titulo": "Barnabé abre a porta",
+   "passagem": [
+    "ACT",
+    9,
+    26,
+    31
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    9,
+    27
+   ],
+   "foco": "Em Jerusalém, os discípulos têm medo de Saulo e não acreditam na mudança dele. Barnabé o acolhe e o apresenta aos apóstolos, contando o que aconteceu; a lição fala do valor de quem aposta em alguém que outros evitam. Quem precisa de um Barnabé perto de você?"
+  },
+  {
+   "titulo": "Na fraqueza",
+   "passagem": [
+    "2CO",
+    12,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "2CO",
+    12,
+    9
+   ],
+   "foco": "Paulo fala com relutância de experiências extraordinárias e depois de um espinho na carne que pediu três vezes para ser tirado. A resposta foi: a minha graça é suficiente; a lição respeita que ninguém sabe ao certo qual era o espinho e não promete cura nem sucesso. Que fraqueza sua Deus pode usar sem tirá-la?"
+  },
+  {
+   "titulo": "Despedida em Mileto",
+   "passagem": [
+    "ACT",
+    20,
+    17,
+    35
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    20,
+    24
+   ],
+   "foco": "A caminho de Jerusalém, Paulo reúne os presbíteros de Éfeso, lembra as lágrimas e o trabalho com as próprias mãos e diz que não considera a vida preciosa, desde que termine a corrida. Termina lembrando que há mais felicidade em dar do que em receber. A lição pergunta o que você quer deixar em quem caminhou com você."
+  },
+  {
+   "titulo": "Tenham bom ânimo",
+   "passagem": [
+    "ACT",
+    27,
+    13,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    27,
+    25
+   ],
+   "foco": "Preso a caminho de Roma, Paulo está num navio atingido por uma tempestade que dura dias, e todos perdem a esperança. Ele se levanta, conta a promessa que recebeu e encoraja todos a bordo; a lição mostra a fé que serve aos outros no meio do medo coletivo. Quem precisa ouvir de você uma palavra de ânimo na tempestade?"
+  },
+  {
+   "titulo": "Terminei a corrida",
+   "passagem": [
+    "2TI",
+    4,
+    6,
+    18
+   ],
+   "apoio": [
+    [
+     "PHP",
+     3,
+     12,
+     14
+    ]
+   ],
+   "chave": [
+    "2TI",
+    4,
+    7
+   ],
+   "foco": "Preso e perto do fim, Paulo olha para trás: combateu o bom combate, terminou a corrida, guardou a fé. Também conta que muitos o abandonaram, pede a capa e os livros e diz que o Senhor ficou ao seu lado, como em Filipenses dizia prosseguir para o alvo. Como você quer olhar para trás no fim da sua corrida?"
+  }
+ ]
+}

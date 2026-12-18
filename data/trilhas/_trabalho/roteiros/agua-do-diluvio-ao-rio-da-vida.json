@@ -1,0 +1,638 @@
+{
+ "slug": "agua-do-diluvio-ao-rio-da-vida",
+ "title": "Água, do dilúvio ao rio da vida",
+ "family": "imagens",
+ "category": "paz",
+ "icon": "route",
+ "colors": [
+  "#193b52",
+  "#2f5d7c",
+  "#efe4c4"
+ ],
+ "cover": "barco",
+ "minutes": 11,
+ "description": "Águas que destroem e águas que salvam: o dilúvio, a água amarga que vira doce, a rocha que jorra, o rio do templo, o poço da samaritana e os rios de água viva.",
+ "need": "Você está com sede, por dentro ou por fora, e quer ver como a Bíblia fala da água que dá vida.",
+ "introducao": "A água aparece em quase todas as páginas da Bíblia, e quase nunca é só cenário. Pode ser caos que ameaça, como no dilúvio, ou sinal de salvação, como no batismo. Pode ser amarga ou faltar, como no deserto, ou virar dom que jorra de uma rocha. Os profetas imaginam um rio saindo do templo e curando o mar morto, Jesus oferece água viva a uma mulher junto ao poço e grita numa festa que quem tem sede venha a ele. A Bíblia termina com um rio claro como cristal passando pela cidade de Deus. Esta trilha segue essa imagem do começo ao fim. A pergunta que atravessa as lições: de que água você tem sede, e onde a tem buscado?",
+ "levar": [
+  "Reconhecer a água como imagem bíblica de ameaça, travessia, dom e vida nova.",
+  "Ligar textos do Antigo e do Novo Testamento por meio dessa imagem.",
+  "Dar nome à própria sede e levá-la a Deus."
+ ],
+ "encerramento": "Você viajou da arca aos rios de água viva. As águas que assustavam no começo terminam como convite: quem tem sede, venha e beba. Hoje, ao beber um copo de água, agradeça e lembre quem promete matar a sua sede.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "A pomba e o ramo de oliveira",
+   "passagem": [
+    "GEN",
+    8,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    8,
+    1
+   ],
+   "foco": "O dilúvio começa a recuar quando 'Deus se lembrou de Noé' e de todos os animais. Noé espera, solta o corvo, depois a pomba, até ela voltar com uma folha de oliveira. A lição pode explorar a espera dentro da arca e o sinal pequeno de que a vida voltou. Pergunta: que sinal pequeno de esperança você tem recebido?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      9,
+      12,
+      16
+     ],
+     "por_que": "O arco nas nuvens: Deus se compromete a lembrar da aliança, como se lembrou de Noé."
+    },
+    {
+     "ref": [
+      "GEN",
+      7,
+      11,
+      12
+     ],
+     "por_que": "As fontes do abismo e as janelas do céu se abrem: o dilúvio que agora começa a recuar."
+    },
+    {
+     "ref": [
+      "1SA",
+      1,
+      19,
+      20
+     ],
+     "por_que": "O Senhor se lembrou de Ana: o mesmo verbo que muda a história de Noé muda a dela."
+    },
+    {
+     "ref": [
+      "PSA",
+      130,
+      5,
+      6
+     ],
+     "por_que": "Esperar pelo Senhor mais que os guardas pela manhã: a espera paciente de Noé na arca."
+    },
+    {
+     "ref": [
+      "ISA",
+      54,
+      9,
+      10
+     ],
+     "por_que": "Deus compara sua fidelidade ao juramento feito nos dias de Noé: o amor não se afastará."
+    },
+    {
+     "ref": [
+      "MAT",
+      3,
+      16,
+      17
+     ],
+     "por_que": "O Espírito desce como pomba sobre Jesus saindo da água: outra pomba, outro recomeço."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      7,
+      7
+     ],
+     "por_que": "Noé agiu pela fé, avisado de coisas que ainda não se viam, e construiu a arca."
+    }
+   ]
+  },
+  {
+   "titulo": "Águas amargas em Mara",
+   "passagem": [
+    "EXO",
+    15,
+    22,
+    27
+   ],
+   "apoio": [
+    [
+     "EXO",
+     14,
+     21,
+     22
+    ],
+    [
+     "ISA",
+     43,
+     16,
+     19
+    ]
+   ],
+   "chave": [
+    "EXO",
+    15,
+    25
+   ],
+   "foco": "Três dias depois de atravessar o mar a pé enxuto, o povo encontra água amarga e murmura. Deus mostra a Moisés uma árvore que adoça a água, se apresenta como o Senhor que cura, e logo adiante há doze fontes em Elim. A mesma água que salvou no mar agora falta e amarga. Pergunta: o que fica amargo em você pouco depois de uma grande vitória?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "2KI",
+      2,
+      19,
+      22
+     ],
+     "por_que": "Eliseu sara as águas ruins de Jericó: outra água que Deus torna boa por um sinal simples."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      1,
+      4
+     ],
+     "por_que": "O Senhor que perdoa e sara as doenças: eco do nome que Deus revela em Mara."
+    },
+    {
+     "ref": [
+      "NUM",
+      33,
+      8,
+      9
+     ],
+     "por_que": "O roteiro do deserto registra Mara e logo Elim, com doze fontes e setenta palmeiras."
+    },
+    {
+     "ref": [
+      "PSA",
+      106,
+      12,
+      15
+     ],
+     "por_que": "Creram e cantaram, mas logo se esqueceram das obras de Deus: amargura depois da vitória."
+    },
+    {
+     "ref": [
+      "DEU",
+      8,
+      2,
+      4
+     ],
+     "por_que": "Deus conduziu o povo no deserto para prová-lo e ensiná-lo a depender da sua palavra."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      2,
+      4
+     ],
+     "por_que": "A prova da fé produz perseverança: Mara também foi um lugar onde Deus provou o povo."
+    }
+   ]
+  },
+  {
+   "titulo": "Água da rocha no deserto",
+   "passagem": [
+    "EXO",
+    17,
+    1,
+    7
+   ],
+   "apoio": [
+    [
+     "1CO",
+     10,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "EXO",
+    17,
+    6
+   ],
+   "foco": "Com sede, o povo briga com Moisés e pergunta se o Senhor está ou não no meio deles. Deus manda ferir a rocha, e dela sai água. O lugar recebe nomes de prova e contenda. Paulo vê em Cristo a rocha que acompanhava o povo. Pergunta: quando a sede aperta, o que você pergunta a respeito de Deus?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "NUM",
+      20,
+      8,
+      11
+     ],
+     "por_que": "Em Meribá, de novo sem água, Moisés fere a rocha duas vezes e a água sai em abundância."
+    },
+    {
+     "ref": [
+      "PSA",
+      95,
+      7,
+      9
+     ],
+     "por_que": "O salmo lembra Meribá e Massá: não endureçam o coração como no dia da prova no deserto."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      15,
+      16
+     ],
+     "por_que": "Deus fendeu rochas no deserto e deu de beber como de grandes abismos."
+    },
+    {
+     "ref": [
+      "ISA",
+      48,
+      20,
+      21
+     ],
+     "por_que": "Na volta do exílio, Isaías lembra: não tiveram sede, Deus fez correr água da rocha."
+    },
+    {
+     "ref": [
+      "PSA",
+      114,
+      7,
+      8
+     ],
+     "por_que": "A terra treme diante do Deus que transforma a rocha em lago e a pedra em fonte."
+    },
+    {
+     "ref": [
+      "PSA",
+      42,
+      1,
+      3
+     ],
+     "por_que": "A sede de Deus e a pergunta dos outros, onde está o seu Deus?, como em Massá."
+    },
+    {
+     "ref": [
+      "DEU",
+      6,
+      16,
+      16
+     ],
+     "por_que": "Não tentem o Senhor como em Massá: o nome do lugar vira lição para as gerações."
+    }
+   ]
+  },
+  {
+   "titulo": "Um rio que sai do templo",
+   "passagem": [
+    "EZK",
+    47,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "PSA",
+     46,
+     4,
+     4
+    ]
+   ],
+   "chave": [
+    "EZK",
+    47,
+    9
+   ],
+   "foco": "Ezequiel vê um fio de água saindo do templo que vai crescendo até virar rio impossível de atravessar. Por onde passa, há vida: até o mar salgado fica cheio de peixes, e as árvores dão fruto todo mês. A imagem fala de vida que nasce da presença de Deus. Pergunta: até onde você deixou essa água chegar em você, aos tornozelos ou ao pescoço?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      10,
+      10
+     ],
+     "por_que": "No Éden um rio sai para regar o jardim: Ezequiel vê o rio da vida voltar a correr."
+    },
+    {
+     "ref": [
+      "ZEC",
+      14,
+      8,
+      8
+     ],
+     "por_que": "Águas vivas sairão de Jerusalém, metade para cada mar, no verão e no inverno."
+    },
+    {
+     "ref": [
+      "JOL",
+      3,
+      18,
+      18
+     ],
+     "por_que": "Uma fonte sairá da casa do Senhor e regará o vale: a mesma imagem do templo que jorra."
+    },
+    {
+     "ref": [
+      "PSA",
+      1,
+      1,
+      3
+     ],
+     "por_que": "Árvore plantada junto a ribeiros, que dá fruto no tempo certo e cuja folha não murcha."
+    },
+    {
+     "ref": [
+      "JER",
+      17,
+      7,
+      8
+     ],
+     "por_que": "Quem confia no Senhor é árvore junto às águas, que não teme a seca e não deixa de dar fruto."
+    },
+    {
+     "ref": [
+      "PSA",
+      36,
+      7,
+      9
+     ],
+     "por_que": "Deus dá de beber do rio das suas delícias, porque nele está a fonte da vida."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      6,
+      7
+     ],
+     "por_que": "Águas brotam no deserto e a terra seca vira fontes: vida onde antes não havia."
+    }
+   ]
+  },
+  {
+   "titulo": "Água viva junto ao poço",
+   "passagem": [
+    "JHN",
+    4,
+    7,
+    15
+   ],
+   "apoio": [
+    [
+     "ISA",
+     55,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "JHN",
+    4,
+    14
+   ],
+   "foco": "Ao meio-dia, Jesus pede água a uma mulher samaritana, cruzando barreiras de povo, religião e gênero. Ela fala do poço de Jacó; ele fala de uma água que vira fonte por dentro. Isaías já convidava todos os sedentos a vir às águas sem dinheiro. Pergunta: com o que você tenta matar uma sede que volta sempre?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JER",
+      2,
+      13,
+      13
+     ],
+     "por_que": "O povo deixou a fonte de águas vivas e cavou cisternas rachadas que não retêm água."
+    },
+    {
+     "ref": [
+      "PSA",
+      63,
+      1,
+      1
+     ],
+     "por_que": "A alma tem sede de Deus numa terra seca e cansada, sem água."
+    },
+    {
+     "ref": [
+      "ISA",
+      12,
+      3,
+      3
+     ],
+     "por_que": "Com alegria vocês tirarão água das fontes da salvação."
+    },
+    {
+     "ref": [
+      "ISA",
+      58,
+      11,
+      11
+     ],
+     "por_que": "O Senhor sacia a alma em lugares secos: você será jardim regado, manancial cujas águas não falham."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      28,
+      30
+     ],
+     "por_que": "A mulher deixa o cântaro e corre à cidade: a sede que muda de direção."
+    },
+    {
+     "ref": [
+      "JHN",
+      6,
+      35,
+      35
+     ],
+     "por_que": "Quem crê em Jesus nunca terá sede: a mesma promessa, agora com a imagem do pão."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      6,
+      6
+     ],
+     "por_que": "A quem tem sede, Deus dará de graça da fonte da água da vida."
+    }
+   ]
+  },
+  {
+   "titulo": "Salvos através da água",
+   "passagem": [
+    "1PE",
+    3,
+    18,
+    22
+   ],
+   "apoio": [
+    [
+     "ACT",
+     8,
+     36,
+     38
+    ],
+    [
+     "ROM",
+     6,
+     3,
+     4
+    ]
+   ],
+   "chave": [
+    "1PE",
+    3,
+    21
+   ],
+   "foco": "Pedro liga a arca de Noé ao batismo: poucas pessoas foram salvas através da água, e o batismo é descrito como o compromisso de uma boa consciência para com Deus, pela ressurreição de Jesus. O texto tem passagens difíceis (v. 19-20) que podem ser apresentadas com as leituras principais. As tradições cristãs entendem o batismo de modos diferentes (de crianças ou de adultos, imersão ou aspersão, sacramento ou ordenança); a lição apresenta essas leituras sem tomar partido.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      7,
+      13,
+      16
+     ],
+     "por_que": "Noé, a mulher, os três filhos e as noras entram na arca, e o próprio Senhor fecha a porta."
+    },
+    {
+     "ref": [
+      "2PE",
+      2,
+      5,
+      5
+     ],
+     "por_que": "Deus preservou Noé, pregador da justiça, com outras sete pessoas, quando veio o dilúvio."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      18,
+      20
+     ],
+     "por_que": "Jesus ressuscitado envia os discípulos a batizar em nome do Pai, do Filho e do Espírito."
+    },
+    {
+     "ref": [
+      "COL",
+      2,
+      12,
+      12
+     ],
+     "por_que": "Sepultados com Cristo no batismo e ressuscitados com ele pela fé no poder de Deus."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      26,
+      27
+     ],
+     "por_que": "Os batizados em Cristo se revestiram de Cristo: o batismo como nova identidade."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      4,
+      6
+     ],
+     "por_que": "Um só corpo, um só Senhor, uma só fé, um só batismo: o que une as tradições."
+    },
+    {
+     "ref": [
+      "HEB",
+      10,
+      22,
+      22
+     ],
+     "por_que": "Aproximar-se de Deus com o coração purificado da má consciência e o corpo lavado com água."
+    }
+   ]
+  },
+  {
+   "titulo": "Rios de água viva",
+   "passagem": [
+    "JHN",
+    7,
+    37,
+    44
+   ],
+   "apoio": [
+    [
+     "REV",
+     22,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "JHN",
+    7,
+    38
+   ],
+   "foco": "No último dia da Festa das Tendas, quando se celebrava a água, Jesus se levanta e grita: quem tem sede venha a mim e beba, e rios de água viva fluirão do seu interior. João explica que ele falava do Espírito. A multidão se divide. O Apocalipse termina com o rio da água da vida saindo do trono de Deus. Pergunta: que sede sua precisa ouvir esse convite hoje?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      44,
+      3,
+      4
+     ],
+     "por_que": "Deus promete derramar água sobre o sedento e o seu Espírito sobre os descendentes."
+    },
+    {
+     "ref": [
+      "EZK",
+      36,
+      25,
+      27
+     ],
+     "por_que": "Água pura e um espírito novo dentro de vocês: água e Espírito já unidos nos profetas."
+    },
+    {
+     "ref": [
+      "LEV",
+      23,
+      39,
+      43
+     ],
+     "por_que": "A festa de sete dias em abrigos lembrava o povo no deserto: o pano de fundo da cena em João 7."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      28,
+      29
+     ],
+     "por_que": "Derramarei o meu Espírito sobre toda a carne: a promessa que João liga às palavras de Jesus."
+    },
+    {
+     "ref": [
+      "JHN",
+      19,
+      34,
+      34
+     ],
+     "por_que": "Do lado aberto de Jesus na cruz saem sangue e água."
+    },
+    {
+     "ref": [
+      "1CO",
+      12,
+      13,
+      13
+     ],
+     "por_que": "Todos foram batizados num só Espírito e a todos foi dado beber de um só Espírito."
+    },
+    {
+     "ref": [
+      "REV",
+      22,
+      17,
+      17
+     ],
+     "por_que": "O Espírito e a noiva dizem venha: quem tem sede venha e beba de graça."
+    }
+   ]
+  }
+ ]
+}

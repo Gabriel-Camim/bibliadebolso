@@ -1,0 +1,1212 @@
+{
+ "slug": "genesis-comecos",
+ "title": "Gênesis: começos",
+ "family": "livros",
+ "description": "Quatorze cenas de Gênesis, da luz do primeiro dia às últimas palavras de José: criação, queda, aliança e uma família cheia de falhas que Deus não larga.",
+ "need": "Você quer entender de onde a história bíblica parte e por que ela fala das suas próprias origens e recomeços.",
+ "introducao": "Gênesis quer dizer origem. O livro não responde a todas as perguntas que fazemos hoje sobre o começo do mundo, mas responde a outras, mais antigas: quem somos, por que tudo parece bom e quebrado ao mesmo tempo, e se Deus desiste de gente difícil. Esta trilha percorre o livro em ordem, da criação a José, passando por Caim, Noé, Babel, Abraão, Sara, Agar e Jacó. Em quase todas as cenas alguém foge, se esconde, ri ou engana, e em quase todas Deus toma a iniciativa: pergunta, promete, vê, provê e muda nomes. O fio é este: o Deus que começou o mundo também recomeça pessoas.",
+ "levar": [
+  "Ler os primeiros capítulos como um retrato de Deus e do ser humano, e não só como um debate sobre ciência.",
+  "Reconhecer o padrão de Gênesis: as pessoas falham e Deus continua a história com promessa e aliança.",
+  "Ligar Abraão, Jacó e José a temas que atravessam a Bíblia: bênção para todos os povos, fé e providência."
+ ],
+ "category": "rumo",
+ "icon": "leaf",
+ "colors": [
+  "#2e4a3a",
+  "#4a6b55",
+  "#efe3bf"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Gênesis começa com um irmão que mata o outro e termina com irmãos reconciliados e uma promessa: Deus certamente os visitará. No meio, ninguém é herói perfeito, e Deus continua chamando, vendo e prometendo. Que a sua história também seja lida assim: não pela falha que pesa, mas pelo Deus que ainda não terminou de escrever.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Luz antes do sol",
+   "passagem": [
+    "GEN",
+    1,
+    1,
+    19
+   ],
+   "chave": [
+    "GEN",
+    1,
+    3
+   ],
+   "apoio": [
+    [
+     "JHN",
+     1,
+     1,
+     5
+    ]
+   ],
+   "abertura": "Antes de qualquer coisa ter forma, o texto mostra um cenário difícil: vazio, escuro, sem ordem. Então Deus fala. A Bíblia começa assim, com uma palavra que organiza o caos. Leia devagar e repare no que Deus faz com cada coisa que cria.",
+   "contexto": "Ao que tudo indica, Gênesis 1 foi escrito num mundo em que muitos povos adoravam o sol, a lua e as estrelas como deuses. Aqui, os astros aparecem só no quarto dia, e com um nome simples: \"luminares\" (v. 14). Eles servem de sinais para marcar estações, dias e anos, e para iluminar a terra (v. 14-15). Muitos estudiosos veem nisso um texto que tira os astros do trono e os coloca a serviço da vida. O capítulo também tem um ritmo: Deus fala, separa, nomeia e vê que é bom. Cristãos de diferentes tradições leem esses dias de modos variados, mas todos reconhecem o convite central: o mundo vem de Deus e é bom.",
+   "ensinamento": [
+    "O começo é descrito com três palavras: \"sem forma e vazia\", com \"trevas\" sobre o abismo (v. 2). Ainda assim, o texto não mostra Deus ausente: \"o Espírito de Deus pairava sobre a superfície das águas\". O caos não é o fim da história. Deus já está ali, perto, antes de a primeira palavra ser dita.",
+    "Então vem a fala: \"Haja luz\", e houve luz (v. 3). A luz chega no primeiro dia, e o sol só no quarto (v. 16). Isso lembra que a luz vem de Deus, não dos astros. Depois, Deus separa e nomeia: dia e noite, céu, terra e mares (v. 5, 8, 10). Dar nome é dar lugar. Aos poucos, o que era sem forma ganha ordem, e em vários passos Deus vê que é bom (v. 4, 10, 12, 18).",
+    "João volta a esse começo e diz que todas as coisas foram feitas por meio do Verbo e que nele estava a vida, \"a luz dos homens\" (Jo 1:3-4). E acrescenta: \"A luz brilha nas trevas, e as trevas não a venceram\" (Jo 1:5). Cristãos leem aí o mesmo Deus que fala no início e continua falando. Se há uma parte da sua vida sem forma e vazia, o texto não pede que você a arrume sozinho antes. Ele mostra Deus chegando ao escuro com uma palavra."
+   ],
+   "palavra_chave": {
+    "termo": "Sem forma e vazia (hebraico tohu wavohu)",
+    "texto": "A expressão traduzida por \"sem forma e vazia\" (v. 2) é, em hebraico, tohu wavohu. Ela descreve algo ainda não organizado nem habitado. Uma leitura comum entre estudiosos vê os dias seguintes como resposta a isso: os primeiros dias dariam forma ao que faltava, e os seguintes o preencheriam com habitantes e luminares. A passagem lida chega só até o quarto dia, mas já mostra o movimento da desordem para a ordem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      33,
+      6,
+      6
+     ],
+     "texto": "O salmo diz que os céus foram feitos \"pela palavra do SENHOR\". Resume o que Gênesis 1 mostra: a criação nasce da fala de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      136,
+      7,
+      9
+     ],
+     "texto": "O salmo louva Deus por ter feito os grandes luminares, o sol para governar de dia e a lua e as estrelas para governarem de noite. Aqui os astros são motivo de gratidão a Deus, não de adoração."
+    },
+    {
+     "ref": [
+      "ISA",
+      45,
+      7,
+      7
+     ],
+     "texto": "Isaías mostra Deus dizendo: \"Eu formo a luz e crio as trevas.\" Reforça que tanto a luz quanto a escuridão estão sob o cuidado de Deus."
+    },
+    {
+     "ref": [
+      "2CO",
+      4,
+      6,
+      6
+     ],
+     "texto": "Paulo liga o \"Das trevas brilhará a luz\" à luz que brilha em nossos corações, para dar o conhecimento da glória de Deus na face de Jesus Cristo. A criação da luz ganha um sentido pessoal."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      1,
+      5
+     ],
+     "texto": "João retoma o \"No princípio\" e apresenta o Verbo como vida e luz que as trevas não venceram. É a ponte entre a criação e a fé cristã em Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Gênesis 1, o quarto dia fala em ‘luminar maior’ e ‘luminar menor’, sem usar as palavras ‘sol’ e ‘lua’ (v. 16). Alguns estudiosos entendem que a escolha faz parte de uma crítica ao culto aos astros: eles seriam criaturas a serviço. Outros não veem essa intenção no texto. Note que outros textos bíblicos, como o Salmo 136, usam ‘sol’ e ‘lua’ sem problema."
+   },
+   "pergunta": "Que parte da sua vida está \"sem forma e vazia\" e espera ouvir \"haja luz\"?",
+   "pergunta_grupo": "O que muda no nosso olhar quando lemos que Deus viu que era bom antes de qualquer coisa estar completa?",
+   "pratica": "Hoje, ao acender uma luz ou abrir a janela, pare por um instante. Diga a Deus, em uma frase, a parte da sua vida que ainda está no escuro.",
+   "oracao": "Deus da palavra e da luz, tu estavas presente quando tudo era vazio e escuro. Fala também sobre o que em mim está sem forma. Ordena o que me confunde, separa o que me pesa e traz a tua luz. Amém.",
+   "frase": "Disse Deus: “Haja luz”, e houve luz. (Gn 1:3)"
+  },
+  {
+   "titulo": "À imagem de Deus, homem e mulher",
+   "passagem": [
+    "GEN",
+    1,
+    20,
+    31
+   ],
+   "chave": [
+    "GEN",
+    1,
+    27
+   ],
+   "apoio": [
+    [
+     "JAS",
+     3,
+     9,
+     10
+    ]
+   ],
+   "abertura": "No sexto dia, a criação chega ao seu ponto mais alto. Deus fala no plural e diz que vai fazer alguém à sua imagem. Quem é esse alguém? Leia devagar e repare em quantas vezes a palavra 'imagem' aparece.",
+   "contexto": "Gênesis 1 conta a criação em dias, com um ritmo repetido: Deus fala, as coisas surgem, Deus vê que é bom. Nos dias cinco e seis, o texto chega aos seres vivos: aves, criaturas do mar, gado e animais da terra, cada um \"segundo a sua espécie\" (v. 24). As aves, as criaturas marinhas e os animais da terra são chamados de bons (v. 21 e 25). Só o ser humano recebe uma fala diferente: \"Façamos o homem à nossa imagem, conforme a nossa semelhança\" (v. 26). Cristãos de diferentes tradições entendem o plural 'façamos' de modos variados: como um conselho divino, como majestade ou como sinal da Trindade. Na antiguidade, reis colocavam estátuas suas nas terras que governavam, para indicar a quem aquela terra pertencia. Muitos estudiosos veem nessa ideia um pano de fundo para a 'imagem de Deus'. Aqui, porém, a imagem não é de um rei só: é de todo ser humano.",
+   "ensinamento": [
+    "O v. 27 é quase um poema: \"Deus criou o homem à sua própria imagem. À imagem de Deus ele o criou; macho e fêmea ele os criou.\" A palavra 'imagem' se repete, como quem não quer que passemos por ela depressa. Homem e mulher aparecem juntos, ambos na mesma frase, ambos portando a mesma imagem. Nenhum é apresentado como cópia menor do outro. O texto não explica em que consiste essa imagem. Por isso, as tradições destacam aspectos diferentes: a capacidade de se relacionar, de escolher, de criar, de responder a Deus. Muitas concordam no essencial: o valor de uma pessoa vem de quem a fez, não do que ela produz.",
+    "Em seguida vem a bênção e a tarefa: \"Sejam férteis, multipliquem-se, encham a terra e subjuguem-na. Tenham domínio sobre os peixes do mar\" (v. 28). Palavras como 'domínio' e 'subjuguem' soam duras hoje. Mas leia no contexto: quem recebe o domínio é a imagem do Criador, e o Criador acabou de ver como boas as aves, as criaturas marinhas e os animais da terra. Quem representa alguém age como ele agiria. Então o domínio parece mais um cuidado confiado do que uma licença para explorar. Os v. 29-30 reforçam isso: Deus mesmo providencia o alimento para as pessoas e para os animais. A terra é generosa porque foi dada, não tomada.",
+    "O dia fecha com um refrão que cresce: \"Deus viu tudo o que havia feito, e eis que era muito bom\" (v. 31). Várias vezes antes o texto dissera 'bom'; agora, com o ser humano dentro do quadro, o conjunto é 'muito bom'. Tiago não cita o ‘muito bom’, mas parte da mesma ideia de imagem para uma consequência prática. Ele diz que \"com ela abençoamos nosso Deus e Pai, e com ela amaldiçoamos os homens, que são feitos à imagem de Deus\" (Tg 3:9). O 'ela' é a língua, mencionada nos versículos anteriores da carta. A pessoa que eu xingo, desprezo ou humilho carrega a mesma imagem de Deus. Ligar isso ao ‘muito bom’ de Gênesis é uma leitura nossa. Por isso Tiago conclui: \"essas coisas não devem ser assim\" (Tg 3:10)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      5,
+      1,
+      2
+     ],
+     "texto": "O texto retoma a criação: Deus fez o homem \"à semelhança de Deus\" e \"os criou homem e mulher\". A imagem de Deus não fica só no primeiro capítulo, ela acompanha a história humana."
+    },
+    {
+     "ref": [
+      "GEN",
+      9,
+      6,
+      6
+     ],
+     "texto": "Depois do dilúvio, a vida humana é protegida justamente porque Deus fez o homem \"à sua própria imagem\". A imagem funda o valor de cada pessoa."
+    },
+    {
+     "ref": [
+      "PSA",
+      8,
+      3,
+      6
+     ],
+     "texto": "O salmista se espanta com a pequenez humana diante do céu e, mesmo assim, diz que Deus o coroou \"de glória e honra\" e o faz governar sobre as obras de suas mãos. Domínio aparece como dom que provoca gratidão."
+    },
+    {
+     "ref": [
+      "COL",
+      3,
+      9,
+      10
+     ],
+     "texto": "Paulo fala do novo homem, \"renovado em conhecimento, segundo a imagem do seu Criador\". A imagem ferida pode ser restaurada."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O que exatamente significa 'imagem de Deus' é discutido há séculos. Alguns veem nela a razão e a liberdade, outros a capacidade de relação, outros a função de representar Deus no mundo. O texto não escolhe: afirma a imagem e deixa o mistério aberto."
+   },
+   "pergunta": "Que pessoa específica é mais difícil para você enxergar como portadora da imagem de Deus, e o que muda se você a vê assim?",
+   "pergunta_grupo": "Se o domínio de Gênesis 1 é cuidado de quem representa o Criador, que gestos concretos de cuidado com a terra e com as pessoas nossa comunidade pode assumir?",
+   "pratica": "Hoje, antes de falar de alguém ou a alguém com dureza, pare um segundo e lembre: ‘imagem de Deus’. Depois escolha uma palavra de bênção para dizer a quem você encontrar.",
+   "oracao": "Deus Criador, tu nos fizeste à tua imagem, homem e mulher, e viste que era muito bom. Ensina-me a ver essa imagem em cada pessoa. Guarda minha boca da maldição e abre-a para a bênção. Que eu cuide da terra como quem a recebeu de ti. Amém.",
+   "frase": "Deus criou o homem à sua própria imagem. (Gn 1:27)"
+  },
+  {
+   "titulo": "Pó da terra e fôlego de Deus",
+   "passagem": [
+    "GEN",
+    2,
+    4,
+    25
+   ],
+   "apoio": [
+    [
+     "PSA",
+     103,
+     13,
+     16
+    ]
+   ],
+   "abertura": "O primeiro capítulo da Bíblia mostra Deus falando e o universo surgindo. Aqui a câmera chega bem perto: Deus se abaixa, toca o barro e sopra. Leia como quem observa um artesão trabalhando com as mãos.",
+   "contexto": "Gênesis 2 não repete Gênesis 1 com outras palavras. Muitos estudiosos o leem como um segundo relato, com outro enfoque: em vez do cosmos inteiro, o centro é o ser humano e o seu lugar no mundo. Deus aparece com o nome \"SENHOR Deus\" e age de modo muito próximo: forma, planta, toma, coloca. O cenário é um mundo ainda sem chuva e sem cultivo (v. 5). O Éden é descrito com rios e lugares que o texto nomeia, como Assíria e Eufrates (v. 14). Cristãos de diferentes tradições entendem de modos variados como ler esse relato, como imagem, como história ou como os dois. Todos reconhecem nele uma verdade sobre quem somos diante de Deus.",
+   "ensinamento": [
+    "O texto diz: \"O SENHOR Deus formou o homem do pó da terra, e soprou em suas narinas o fôlego de vida; e o homem se tornou uma alma vivente\" (v. 7). Há duas coisas juntas aqui. O ser humano vem do solo, do mesmo material de tudo o que é frágil. E vive porque Deus soprou. O fôlego não é uma conquista nossa, é um presente recebido a cada respiração. O Salmo 103 conversa com essa cena: \"Ele se lembra de que somos pó\" (Sl 103:14). Deus não se surpreende com a nossa fragilidade, ele conhece o barro de que fomos feitos.",
+    "Depois do sopro, vem uma tarefa. Deus planta um jardim e coloca ali o homem \"para cultivá-lo e guardá-lo\" (v. 15). O trabalho aparece antes de qualquer queda, como parte do plano e como confiança de Deus. Cultivar é fazer a terra dar fruto. Guardar é cuidar para que nada se perca. Também há um limite claro: tudo é oferecido com generosidade, e uma só árvore fica fora do alcance (v. 16-17). Liberdade e limite andam juntos desde o começo.",
+    "Então Deus diz, pela primeira vez na Bíblia, que algo não é bom: \"Não é bom que o homem esteja só\" (v. 18). Em um jardim cheio de beleza, falta companhia. Os animais são trazidos, ganham nomes, mas \"para o homem não foi encontrada uma auxiliadora comparável a ele\" (v. 20). A mulher é apresentada como alguém à altura, com quem o homem reconhece a si mesmo: \"osso dos meus ossos e carne da minha carne\" (v. 23). O relato termina com os dois sem vergonha (v. 25). Somos pó, somos sopro, somos chamados a trabalhar e a viver juntos. Nada disso é castigo, tudo é desenho de Deus."
+   ],
+   "palavra_chave": {
+    "termo": "Alma vivente (hebraico nefesh chayah)",
+    "texto": "A expressão traduzida por \"alma vivente\" (v. 7) une nefesh, palavra que costuma indicar o ser vivo, a pessoa com sua vida, e chayah, 'viva'. Não fala de uma alma separada do corpo, mas do ser humano inteiro, vivo pelo sopro de Deus. No versículo 19, a expressão \"criatura vivente\" é usada para os animais, o que mostra que a ideia de vida é compartilhada com eles."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      14,
+      14
+     ],
+     "texto": "\"Ele se lembra de que somos pó.\" O salmo retoma o barro de Gênesis 2 e o transforma em consolo: Deus sabe de que somos feitos e cuida de nós com compaixão."
+    },
+    {
+     "ref": [
+      "GEN",
+      1,
+      27,
+      27
+     ],
+     "texto": "Gênesis 1 diz que Deus criou o homem à sua própria imagem, macho e fêmea. Os dois relatos se completam: o primeiro mostra a dignidade, o segundo mostra a proximidade."
+    },
+    {
+     "ref": [
+      "GEN",
+      3,
+      19,
+      19
+     ],
+     "texto": "Depois da queda, o texto retoma o pó: \"você é pó, e ao pó você retornará\". A fragilidade que já estava no começo agora ganha o peso da morte."
+    },
+    {
+     "ref": [
+      "MAT",
+      19,
+      4,
+      6
+     ],
+     "texto": "Jesus recorda a criação de macho e fêmea e cita a união em uma só carne. O ensino dele volta ao desenho original, não a regras avulsas."
+    },
+    {
+     "ref": [
+      "JHN",
+      20,
+      22,
+      22
+     ],
+     "texto": "Jesus sopra sobre os discípulos e diz que recebam o Espírito Santo. Muitos leitores ouvem nesse gesto um eco do sopro que deu vida ao primeiro homem."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em hebraico, muitos estudiosos veem um jogo de sons entre ‘adam’ (homem) e ‘adamah’ (solo), como se o nome lembrasse de onde o ser humano veio. Como traduzir isso é tema de debate: alguns propõem algo como ‘terráqueo’ ou ‘o do chão’, mas não há uma solução única."
+   },
+   "pergunta": "Onde você mais esquece que é pó frágil, e onde esquece que respira o fôlego de Deus?",
+   "pergunta_grupo": "Como o nosso trabalho e as nossas amizades podem ser vividos como cultivar e guardar, e não só como obrigação?",
+   "pratica": "Hoje, ao respirar fundo três vezes, agradeça a Deus pelo fôlego. Depois escolha uma pessoa e faça por ela um gesto simples de companhia: uma mensagem, uma visita, uma conversa.",
+   "oracao": "Senhor, tu me formaste do pó e me deste o teu fôlego. Lembra-me de que sou frágil sem me deixar com medo. Ensina-me a cuidar do que me confiaste e a não viver só. Que o meu trabalho e as minhas amizades sejam gratidão a ti. Amém.",
+   "frase": "O SENHOR Deus formou o homem do pó da terra, e soprou em suas narinas o fôlego de vida. (Gn 2:7)",
+   "chave": [
+    "GEN",
+    2,
+    7
+   ]
+  },
+  {
+   "titulo": "Onde você está?",
+   "passagem": [
+    "GEN",
+    3,
+    1,
+    13
+   ],
+   "chave": [
+    "GEN",
+    3,
+    9
+   ],
+   "apoio": [
+    [
+     "MAT",
+     4,
+     1,
+     11
+    ]
+   ],
+   "abertura": "A primeira conversa registrada sobre dúvida na Bíblia não começa com um ataque a Deus. Começa com uma pergunta aparentemente inocente. Leia devagar e repare no que a serpente muda, e no que Deus pergunta depois.",
+   "contexto": "Gênesis 3 vem logo depois da criação do homem e da mulher, colocados num jardim cheio de árvores boas. Deus tinha permitido comer de todas, menos de uma, a que está \"no meio do jardim\" (v. 3). A serpente é descrita como \"mais astuta\" que os animais do campo (v. 1). O texto não explica tudo sobre ela. Muitos leitores cristãos a associam ao tentador, e o Novo Testamento também fala de um inimigo que engana, mas aqui a cena é contada de modo simples e humano. O que está em jogo é a confiança: quem fala a verdade sobre o que é bom?",
+   "ensinamento": [
+    "A serpente não nega Deus de frente. Ela pergunta: \"Deus realmente disse: ‘Vocês não comerão de nenhuma árvore do jardim’?\" (v. 1). Repare no truque: Deus tinha dado quase tudo, e a pergunta fala só da proibição. Ao responder, a mulher diz que Deus mandou não comer \"nem tocarão nele\" (v. 3). Em Gênesis 2:16-17 não está registrada a ordem de não tocar, e alguns leitores notam essa diferença. O texto não diz por que ela aparece, então vale só observar. Depois a serpente vai além e contradiz Deus: \"Certamente vocês não morrerão\" (v. 4). Ela planta a suspeita de que Deus guarda para si algo bom: \"vocês serão como Deus\" (v. 5).",
+    "A mulher olha para a árvore e vê que era \"boa para se comer\", \"agradável aos olhos\" e \"desejável para dar entendimento\" (v. 6). Ela come, e o marido, que estava com ela, também. Os olhos se abrem, mas não para o que foi prometido: eles percebem que estão nus e costuram folhas (v. 7). Então vêm a vergonha, o esconderijo e a troca de culpas. O homem aponta para a mulher e, de passagem, para Deus: \"A mulher que me deste\" (v. 12). A mulher aponta para a serpente (v. 13). Ninguém diz simplesmente: errei.",
+    "No meio disso, a primeira fala de Deus depois da queda é uma pergunta: \"Onde você está?\" (v. 9). Na leitura da cena que fazemos aqui, Deus não pergunta por falta de informação: ele vai ao encontro de quem se esconde e abre espaço para uma resposta sincera. Cristãos de diferentes tradições entendem de modos diferentes como essa queda afeta toda a humanidade: alguns falam de um pecado herdado, outros de uma fragilidade e uma inclinação ao erro que todos compartilhamos. Quase todos concordam que a história descreve algo que reconhecemos em nós. Em Mateus 4, Jesus enfrenta uma suspeita semelhante, centrada em sua identidade e na confiança no Pai: \"Se você é o Filho de Deus\" (v. 3). Ele responde com a palavra de Deus: \"Está escrito\" (v. 4). Onde a serpente torceu a palavra, Jesus a segura inteira."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      4,
+      1,
+      11
+     ],
+     "texto": "Jesus é tentado no deserto e responde com \"Está escrito\" (v. 4, 7, 10). A suspeita é semelhante, pois toca a identidade de Filho e a confiança no Pai, e ele se apoia na palavra de Deus em vez de torcê-la."
+    },
+    {
+     "ref": [
+      "GEN",
+      2,
+      16,
+      17
+     ],
+     "texto": "Aqui está o que Deus de fato disse: o homem podia comer \"livremente de toda árvore do jardim\", menos de uma. Comparar com a pergunta da serpente mostra como ela diminui a generosidade e destaca só a proibição."
+    },
+    {
+     "ref": [
+      "GEN",
+      3,
+      21,
+      21
+     ],
+     "texto": "Depois da queda, o SENHOR Deus fez vestimentas de peles de animais para Adão e para sua mulher, e os vestiu. Quem foi chamado com uma pergunta também é cuidado, mesmo no meio das consequências."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      12,
+      12
+     ],
+     "texto": "Paulo diz que o pecado entrou no mundo por meio de um só homem. É o texto de onde as tradições cristãs partem para discutir como a queda alcança a humanidade, cada uma com sua ênfase."
+    },
+    {
+     "ref": [
+      "LUK",
+      19,
+      10,
+      10
+     ],
+     "texto": "Jesus diz que o Filho do Homem veio buscar e salvar o que estava perdido. Como leitura, é um movimento parecido com o do jardim: Deus chama quem se escondeu."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto fala de ‘o fruto’ da árvore, mas não diz qual fruta era. A maçã aparece na arte e na tradição popular ocidental, mas não está em Gênesis. Os estudiosos discutem como ler a cena, e o relato não nomeia a fruta."
+   },
+   "pergunta": "Em que áreas da vida você costuma se esconder de Deus, e o que mudaria se ouvisse a pergunta ‘onde você está?’ como um convite?",
+   "pergunta_grupo": "Como a serpente muda o que Deus disse, e como podemos reconhecer esse tipo de torção hoje, sem acusar uns aos outros?",
+   "pratica": "Hoje, em um momento de silêncio, responda com sinceridade à pergunta de Deus: ‘Onde eu estou?’ Diga a ele em uma frase, sem se justificar e sem culpar ninguém.",
+   "oracao": "Senhor, tu me chamas mesmo quando me escondo. Ensina-me a confiar que a tua palavra é boa e que não escondes nada de bom de mim. Dá-me coragem de responder sem culpar ninguém. Amém.",
+   "frase": "O SENHOR Deus chamou o homem e lhe disse: “Onde você está?” (Gn 3:9)"
+  },
+  {
+   "titulo": "Sou eu o guardador do meu irmão?",
+   "passagem": [
+    "GEN",
+    4,
+    1,
+    16
+   ],
+   "apoio": [
+    [
+     "1JN",
+     3,
+     11,
+     15
+    ]
+   ],
+   "abertura": "Fora do jardim, a primeira ruptura não é entre o ser humano e Deus. É dentro de uma família. Dois irmãos levam uma oferta, um deles sai ferido, e o que acontece depois ainda nos fala de perto. Leia reparando nas perguntas que Deus faz.",
+   "contexto": "Depois da saída do Éden, nascem os dois primeiros filhos de Eva. Abel é pastor de ovelhas e Caim é lavrador (v. 2). Cada um traz uma oferta ao SENHOR, e o texto diz que Deus se agradou de Abel e de sua oferta, mas não de Caim e da dele (v. 4-5). O relato não explica o motivo. Alguns leitores pensam na atitude de coração, outros na qualidade da oferta, e o texto deixa o ponto em aberto. O que ele deixa claro é a reação: Caim fica irado e o seu semblante cai. É a partir dessa ira que a história avança.",
+   "ensinamento": [
+    "Antes do crime, Deus conversa com Caim. Ele pergunta: \"Por que você está irado?\" (v. 6). Não é uma acusação, é um convite a olhar para dentro. Depois vem o aviso: \"o pecado espreita à porta. O desejo dele é contra você, mas você deve dominá-lo\" (v. 7). O pecado aparece como algo que ronda, quase como um animal à porta. Mas o texto diz que Caim pode dominá-lo. Ele não é empurrado para o mal sem saída.",
+    "Caim não escuta. Chama o irmão para o campo e o mata (v. 8). Então Deus pergunta de novo: \"Onde está Abel, seu irmão?\" A resposta é fria: \"Eu não sei. Sou eu o guardador do meu irmão?\" (v. 9). Deus sabia onde Abel estava. A pergunta dá a Caim uma chance de confessar. Em vez disso ele mente e devolve a pergunta com indiferença, como quem diz que isso não é problema dele. Deus responde: \"A voz do sangue do seu irmão clama a mim desde a terra\" (v. 10). Quem não tem voz é ouvido por Deus.",
+    "A sentença é dura: Caim será fugitivo e errante (v. 12). Ele diz que o castigo é maior do que pode suportar e teme ser morto (v. 13-14). Mesmo aqui Deus age com cuidado. Põe um sinal em Caim, \"para que ninguém que o encontrasse o ferisse\" (v. 15). O sinal não apaga o que Caim fez, e ele sai da presença do SENHOR (v. 16). Mas mostra que Deus se importa com a vida até daquele que tirou uma vida. A pergunta de Caim volta para nós: diante de quem dizemos 'não sei, não é problema meu'?"
+   ],
+   "palavra_chave": {
+    "termo": "Guardador (hebraico shomer)",
+    "texto": "A palavra traduzida por \"guardador\" (v. 9) vem do verbo hebraico shamar, que quer dizer guardar, cuidar, vigiar. É o mesmo verbo usado para a tarefa dada ao homem no jardim, de cultivar e guardar (Gn 2:15). Caim pergunta se é o guardador do irmão, e a história sugere que a resposta esperada é sim."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      15,
+      15
+     ],
+     "texto": "O texto diz que o SENHOR colocou o homem no jardim para o cultivar e o guardar. O verbo 'guardar' é o mesmo da pergunta de Caim, e liga o cuidado com a terra ao cuidado com o irmão."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      12,
+      12
+     ],
+     "texto": "João lembra Caim como quem assassinou o irmão, e pergunta por quê. Mostra que a história do campo é usada no Novo Testamento como aviso para a vida em comunidade."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      15,
+      15
+     ],
+     "texto": "\"Todo aquele que odeia o seu irmão é assassino.\" João leva a história de Caim para o coração: o crime começa na ira e no ódio guardados dentro."
+    },
+    {
+     "ref": [
+      "GEN",
+      9,
+      5,
+      6
+     ],
+     "texto": "Depois do dilúvio, Deus diz que pedirá contas da vida humana. Retoma a ideia de que a vida do outro importa a Deus, como no clamor do sangue de Abel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não diz por que Deus aceitou a oferta de Abel e não a de Caim. Alguns leitores apontam a atitude do coração, outros a qualidade da oferta, e há quem veja na história apenas o ponto de partida do ciúme. Por isso a passagem fica aberta a mais de uma leitura."
+   },
+   "pergunta": "Diante de quem você já disse, por palavras ou por silêncio, 'não sei, não é problema meu'?",
+   "pergunta_grupo": "Como a nossa comunidade pode ouvir quem não tem voz e cuidar de quem está ferido ou sozinho?",
+   "pratica": "Pense em uma pessoa da sua família ou do seu trabalho de quem você se afastou. Hoje, mande uma mensagem ou faça uma visita simples, sem cobrar nada.",
+   "oracao": "Senhor, tu fazes perguntas para me chamar de volta. Quando a ira rondar o meu coração, ajuda-me a dominá-la. Ensina-me a cuidar do meu irmão e da minha irmã, e a não me esconder atrás do 'não sei'. Amém.",
+   "frase": "Sou eu o guardador do meu irmão? (Gn 4:9)",
+   "chave": [
+    "GEN",
+    4,
+    9
+   ]
+  },
+  {
+   "titulo": "Enquanto a terra durar",
+   "passagem": [
+    "GEN",
+    8,
+    15,
+    22
+   ],
+   "chave": [
+    "GEN",
+    8,
+    22
+   ],
+   "apoio": [
+    [
+     "GEN",
+     9,
+     12,
+     16
+    ]
+   ],
+   "abertura": "Depois de meses dentro de uma arca, o que se faz no primeiro dia em terra firme? Noé não constrói casa nem planta. Ele levanta um altar. E Deus responde com uma promessa que olha para o futuro de toda a criação.",
+   "contexto": "Estamos no fim da história do dilúvio. Deus fala a Noé e manda sair da arca com a família e com todos os seres vivos, para que se reproduzam e se multipliquem sobre a terra (v. 16-17). O texto lembra que saíram \"segundo as suas famílias\" (v. 19), como se a vida recomeçasse em ordem. Noé então constrói um altar e oferece holocaustos de animais puros (v. 20). Holocausto é uma oferta queimada por inteiro, em sinal de entrega. A cena seguinte entra no coração de Deus: \"O SENHOR disse em seu coração\" (v. 21). O texto nos deixa ouvir o que Deus decide por dentro, antes de falar a Noé.",
+   "ensinamento": [
+    "O primeiro gesto de Noé é voltar-se para Deus. Antes de cuidar do próprio futuro, ele constrói um altar. O texto não registra nenhum discurso dele, só a ação: construiu, tomou, ofereceu (v. 20). Ele também não explica o que sentia. Muitos leitores veem aí um modelo simples, talvez de gratidão: depois de um tempo de medo e de espera, recomeçar com um gesto que reconhece de onde veio o livramento.",
+    "A resposta de Deus surpreende. Ele diz que nunca mais amaldiçoará a terra por causa do homem, \"porque a inclinação do coração do homem é má desde a sua juventude\" (v. 21). A razão da promessa não é uma humanidade melhorada. Deus enxerga a fragilidade com realismo e, mesmo assim, se compromete. A promessa não nasce do mérito de Noé, nasce da paciência de Deus. Isso não faz o mal parecer pequeno; mostra que a fidelidade de Deus não depende de nós.",
+    "Então vem o compromisso: \"Enquanto a terra durar, plantio e colheita, frio e calor, verão e inverno, dia e noite não cessarão\" (v. 22). No capítulo 9, Deus acrescenta um sinal: o arco-íris na nuvem, lembrança da aliança com \"toda criatura vivente\" (Gn 9:12). Quando a vida parece instável, o ritmo das estações pode ser um lembrete discreto. A noite termina, o dia volta, a semente espera a colheita. Não é garantia de que não haverá tempestades, mas é um convite a confiar em quem sustenta o mundo."
+   ],
+   "palavra_chave": {
+    "termo": "Aroma agradável (hebraico reach nichoach)",
+    "texto": "A expressão do v. 21, \"aroma agradável\", é uma linguagem de sacrifício e, em geral, indica uma oferta que Deus acolhe com agrado. O sentido é de aceitação, não de um Deus que precisa de comida. Aqui, ela marca o momento em que Deus recebe o gesto de Noé e responde com a promessa."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      1,
+      28,
+      28
+     ],
+     "texto": "A bênção de serem férteis e multiplicarem-se, dada no começo da criação, é retomada em 8:17. A vida recomeça com o mesmo propósito original."
+    },
+    {
+     "ref": [
+      "GEN",
+      9,
+      13,
+      13
+     ],
+     "texto": "\"Coloco o meu arco-íris na nuvem, e ele será um sinal de uma aliança entre mim e a terra.\" O sinal visível confirma a promessa feita depois do altar."
+    },
+    {
+     "ref": [
+      "PSA",
+      104,
+      19,
+      20
+     ],
+     "texto": "O salmista diz que Deus designou a lua para as estações e que é ele quem traz as trevas e faz-se noite. É o mesmo ritmo de dia e noite prometido em Gn 8:22, visto como obra de Deus."
+    },
+    {
+     "ref": [
+      "LAM",
+      3,
+      22,
+      23
+     ],
+     "texto": "As misericórdias de Deus \"se renovam a cada manhã\" e a sua fidelidade é grande. Cada novo dia lembra a fidelidade que sustenta o mundo."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      45,
+      45
+     ],
+     "texto": "Jesus diz que o Pai faz o sol nascer sobre maus e bons e envia chuva sobre justos e injustos. A bondade do ritmo da criação alcança a todos, como na promessa a Noé."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra hebraica para ‘arco’ no capítulo 9 também é usada para o arco de guerra. Alguns estudiosos veem aí uma imagem de paz, como se a arma fosse posta de lado, mas o texto não detalha isso e a leitura é debatida. O que ele diz com clareza é que o arco-íris é sinal da aliança e que Deus se lembrará dela (Gn 9:15-16)."
+   },
+   "pergunta": "Em que parte da sua vida o ritmo simples de dia e noite pode lembrar que Deus continua fiel?",
+   "pergunta_grupo": "Por que a promessa de Deus vem mesmo sabendo que o coração humano continua inclinado ao mal? O que isso muda na forma como vemos uns aos outros?",
+   "pratica": "Hoje, ao ver o nascer ou o pôr do sol, pare um minuto. Agradeça em voz baixa por mais um dia e leia o v. 22 devagar.",
+   "oracao": "Senhor, obrigado por ficares fiel mesmo conhecendo o meu coração. Quando tudo parecer instável, lembra-me do dia que volta e da semente que espera a colheita. Que eu responda com gratidão, como Noé. Amém.",
+   "frase": "Enquanto a terra durar, dia e noite não cessarão. (Gn 8:22)"
+  },
+  {
+   "titulo": "Uma torre para fazer um nome",
+   "passagem": [
+    "GEN",
+    11,
+    1,
+    9
+   ],
+   "chave": [
+    "GEN",
+    11,
+    4
+   ],
+   "apoio": [
+    [
+     "GEN",
+     12,
+     1,
+     3
+    ],
+    [
+     "ACT",
+     2,
+     1,
+     11
+    ]
+   ],
+   "abertura": "Quase todo mundo já quis garantir o próprio futuro com as próprias mãos. Ter nome, ter segurança, não depender de ninguém. Em Babel, um povo inteiro tenta isso ao mesmo tempo. Leia a cena e repare em quem fala de \"nós\" e em quem precisa descer para ver.",
+   "contexto": "A história de Babel fecha os primeiros capítulos de Gênesis, antes de Deus chamar Abrão. A cena se passa na \"terra de Sinar\" (v. 2), uma planície onde se faz tijolo queimado em vez de usar pedra, com piche como argamassa (v. 3). Muitos estudiosos veem aqui um retrato das grandes cidades da Mesopotâmia, com suas torres de degraus, mas o texto não nomeia nenhuma delas. O que ele destaca é o desejo do grupo: uma cidade, uma torre e um nome, \"para que não sejamos espalhados\" (v. 4). Há medo por trás da ambição. Logo depois, o capítulo 12 mostra outro caminho, em que Deus fala com um só homem.",
+   "ensinamento": [
+    "Repare nos verbos do povo: \"Venham, vamos fazer tijolos\" (v. 3), \"vamos construir\" e \"vamos fazer um nome para nós\" (v. 4). Tudo gira em torno de \"nós\". Eles querem uma torre cujo topo chegue ao céu e um nome feito por eles mesmos. O texto sugere um nome que ninguém lhes dá: eles o fabricam. O motivo é dito com clareza: não serem espalhados. É segurança e fama juntas, e o texto sugere que são buscadas sem contar com Deus. O texto não condena tijolo, cidade ou trabalho em conjunto. O problema parece estar em buscar proteção e identidade fora de Deus.",
+    "Então vem uma das ironias mais suaves da Bíblia: \"O SENHOR desceu para ver a cidade e a torre\" (v. 5). Muitos leitores veem aqui um toque de humor: a torre que devia chegar ao céu parece pequena aos olhos de Deus, que precisa descer para vê-la. Ele confunde a língua deles e os espalha (v. 7-8), justamente o que temiam. O nome que sobra é \"Babel\" (v. 9), que no texto se liga à ideia de confusão. O nome que eles quiseram fazer virou o nome de um fracasso. Cristãos de diferentes tradições leem esse episódio de modos variados, mas quase todos notam o contraste com o que vem a seguir.",
+    "Em Gênesis 12, Deus diz a Abrão que vai engrandecer o seu nome (v. 2). Abrão não constrói nada para chegar até Deus: Deus fala, e Abrão sai. O nome deixa de ser conquista e vira presente. A bênção também muda de direção: não é para guardar, pois \"Todas as famílias da terra serão abençoadas por meio de você\" (v. 3). Em Pentecostes, as línguas não são apagadas. Cada um ouve \"na sua própria língua\" (At 2:6) as obras maravilhosas de Deus. A unidade não vem de uma língua só, mas de Deus alcançando cada pessoa onde ela está."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      12,
+      2,
+      2
+     ],
+     "texto": "Deus diz a Abrão: \"engrandecerei o seu nome\". Em Babel o povo quer fazer um nome para si. Aqui Deus promete dar o nome a Abrão. É o contraste central da lição."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "\"Todas as famílias da terra serão abençoadas por meio de você.\" Babel termina com povos espalhados e divididos. A promessa a Abrão abre um caminho de bênção para todos eles."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      6,
+      6
+     ],
+     "texto": "A multidão ficou perplexa, \"porque cada um os ouvia falar na sua própria língua\". Em Pentecostes as línguas continuam diferentes, e mesmo assim todos são alcançados."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      11,
+      11
+     ],
+     "texto": "\"Nós os ouvimos falar em nossas línguas as obras maravilhosas de Deus!\" Em Babel o povo falava do próprio nome. Em Pentecostes, as línguas anunciam o que Deus fez."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos associam a torre de Babel aos zigurates, torres de degraus da antiga Mesopotâmia, mas o texto não identifica nenhuma construção específica. Também se discute se o pecado central é o orgulho, o medo de ser espalhado ou a desobediência a ocupar a terra. O texto sugere um pouco de cada um."
+   },
+   "pergunta": "Em que parte da sua vida você tenta garantir sozinho segurança ou reconhecimento, em vez de recebê-los de Deus?",
+   "pergunta_grupo": "Como nossa comunidade pode acolher pessoas de línguas e culturas diferentes sem exigir que todas se tornem iguais?",
+   "pratica": "Hoje, antes de uma decisão ou de uma conquista, pare um minuto e diga a Deus: ‘Este nome é teu para dar, não meu para fazer.’ Depois, abençoe alguém em voz alta.",
+   "oracao": "Senhor, tantas vezes construo torres para me sentir seguro e importante. Perdoa o meu medo de ser espalhado. Ensina-me a receber de ti o que não consigo fazer sozinho. Faz de mim bênção para outros, na língua deles. Amém.",
+   "frase": "Venham, vamos fazer um nome para nós. (Gn 11:4)"
+  },
+  {
+   "titulo": "Abrão deixa o sobrinho escolher",
+   "passagem": [
+    "GEN",
+    13,
+    5,
+    18
+   ],
+   "chave": [
+    "GEN",
+    13,
+    8
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     8,
+     10
+    ]
+   ],
+   "abertura": "Quase toda briga de família tem a ver com espaço, dinheiro ou quem fica com a melhor parte. Nesta cena, pela idade e pela posição, Abrão poderia ter escolhido primeiro. Repare no que ele faz e no que Deus diz depois.",
+   "contexto": "Abrão já tinha saído da sua terra por causa de uma promessa (Gn 12). Agora ele vive em tendas na terra de Canaã, e o texto lembra que os cananeus e os ferezeus também moravam ali (v. 7). Os bens de Abrão e de Ló cresceram tanto que a terra não os sustentava juntos (v. 6), e os pastores começaram a brigar. Ló é sobrinho de Abrão e o acompanha desde a partida. O texto não fala de um direito de primeira escolha, mas, pela idade e pela posição de chefe da família, é natural supor que Abrão poderia ter escolhido primeiro. A planície do Jordão, que Ló vê, era bem regada, e o narrador já avisa que os homens de Sodoma eram extremamente perversos (v. 13).",
+   "ensinamento": [
+    "Abrão não começa pela razão, começa pela relação: \"que não haja contenda entre mim e você\" (v. 8). Ele dá o motivo simples: \"somos parentes\". Depois deixa Ló decidir: \"Não está toda a terra diante de você?\" (v. 9). Para uma família de pastores, a terra boa era a sobrevivência. Ainda assim, ele põe a paz antes da vantagem.",
+    "Ló \"levantou os olhos\" e viu a planície, \"como o jardim do SENHOR\" (v. 10). Ele escolhe pelo que os olhos mostram, e a escolha parece sensata. O texto, porém, deixa um sinal: Ló \"armou sua tenda até Sodoma\" (v. 12), perto de uma cidade perversa. Não é preciso julgar Ló com dureza. A cena apenas mostra que o que parece melhor à vista nem sempre é o melhor para a vida.",
+    "Só depois que Ló se separa, Deus fala. Agora é Abrão quem recebe a ordem de levantar os olhos: \"toda a terra que você vê, eu a darei a você\" (v. 15). A promessa não é pagamento pelo gesto de Abrão, como se a generosidade dele tivesse comprado algo. É graça: Deus já havia prometido a terra antes (Gn 12), e agora a reafirma por iniciativa própria. Por isso a cena não é uma fórmula para ganhar mais ao ceder. Abrão responde com um gesto simples: muda a tenda e edifica um altar ao SENHOR (v. 18)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "HEB",
+      11,
+      9,
+      9
+     ],
+     "texto": "\"Pela fé ele viveu como estrangeiro na terra da promessa.\" Abrão vive em tendas, sem posse firme da terra. É possível ver aí uma pista de por que ele conseguiu soltar a melhor parte: vivia como alguém a caminho."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      10,
+      10
+     ],
+     "texto": "Abrão \"esperava a cidade que tem alicerces\", cujo construtor é Deus. Quem espera isso talvez sinta menos necessidade de vencer a disputa por um pedaço de pasto."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      8,
+      8
+     ],
+     "texto": "Abrão saiu \"sem saber para onde ia\". A mesma confiança que o fez partir pode ser lida na forma como ele deixa o sobrinho escolher."
+    },
+    {
+     "ref": [
+      "PSA",
+      133,
+      1,
+      1
+     ],
+     "texto": "O salmo celebra como é bom que irmãos vivam juntos em união. É o que Abrão protege ao evitar a contenda entre parentes."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O versículo 10 compara a planície do Jordão ao \"jardim do SENHOR\" e à \"terra do Egito\". Muitos leitores veem nessas imagens o narrador mostrando que a planície era linda aos olhos, antes de revelar o seu destino. Alguns ainda ouvem no \"jardim do SENHOR\" um eco do Éden, mas o texto não diz isso."
+   },
+   "pergunta": "Em que disputa, em casa, no trabalho ou na igreja, você poderia abrir mão de algo em favor da paz?",
+   "pergunta_grupo": "O que faz alguém conseguir ceder sem sentir que perdeu? O que a promessa de Deus muda nisso?",
+   "pratica": "Pense numa discussão que está em aberto. Hoje, escolha uma coisa pequena a que você pode renunciar e diga a essa pessoa algo como: 'Prefiro a paz entre nós.'",
+   "oracao": "Senhor, tantas vezes eu quero a melhor parte e o último lugar me assusta. Ensina-me a confiar que tu cuidas de mim. Dá-me um coração livre para ceder, e olhos para ver o que me prometes. Amém.",
+   "frase": "Não haja contenda entre mim e você, pois somos parentes. (Gn 13:8)"
+  },
+  {
+   "titulo": "Abraão também riu",
+   "passagem": [
+    "GEN",
+    17,
+    15,
+    22
+   ],
+   "chave": [
+    "GEN",
+    17,
+    19
+   ],
+   "apoio": [
+    [
+     "GEN",
+     18,
+     13,
+     14
+    ]
+   ],
+   "abertura": "Há promessas tão grandes que a primeira reação é rir. Não de deboche, mas de quem já não sabe onde guardar tanta esperança. Abraão fez isso de rosto em terra, diante do próprio Deus. Veja o que Deus faz com esse riso.",
+   "contexto": "Em Gênesis 17, Deus renova a aliança com Abraão e muda o nome dele, de Abrão para Abraão. Agora muda também o de sua esposa: Sarai passa a ser Sara. Os dois já são idosos, e Sara não teve filhos durante todos esses anos. Abraão já tinha um filho, Ismael, nascido da serva Hagar (Gn 16). O pedido que ele faz por Ismael sugere que talvez o visse como a solução possível. Talvez a promessa de um filho com Sara soasse a ele como algo que o tempo já tinha fechado.",
+   "ensinamento": [
+    "Deus fala com clareza: \"Eu a abençoarei, e além disso darei a você um filho por meio dela\" (v. 16). A promessa inclui Sara pelo nome. Ela não é apenas o caminho para o filho de Abraão: é abençoada e será \"mãe de nações\". Então vem a reação de Abraão: ele se prostra, ri e diz em seu coração: \"Nascerá um filho a um homem de cem anos de idade?\" (v. 17). Repare na cena. O riso e a reverência acontecem juntos. Ele não sai da presença de Deus para duvidar; duvida estando lá.",
+    "Depois Abraão pede o que lhe parece mais razoável: \"Quem dera que Ismael vivesse diante de ti!\" (v. 18). Pode ser o pedido de quem cansou de esperar e quer que o plano menor baste. Deus diz \"Não\" ao que Abraão sugere, mas insiste: \"Sara, sua esposa, lhe dará um filho. Você o chamará pelo nome de Isaque\" (v. 19). Deus também não ignora Ismael: \"Quanto a Ismael, eu o ouvi\" (v. 20). A promessa se mantém, e quem estava no pedido de Abraão também é lembrado.",
+    "O capítulo 18 mostra que Sara também ri, e Deus pergunta: \"Existe alguma coisa difícil demais para o SENHOR?\" (Gn 18:14). A pergunta devolve o olhar para quem promete, e não para a idade de quem escuta. Muitas vezes deixamos de esperar de Deus por cansaço, não por descrença. Passamos a pedir só o que parece possível. Esta passagem sugere que Deus ainda prefere a conversa honesta, com riso e tudo, a um silêncio educado."
+   ],
+   "palavra_chave": {
+    "termo": "Isaque (hebraico Yitzchak)",
+    "texto": "Pela etimologia do hebraico, o nome Isaque está ligado ao verbo ‘rir’ e costuma ser entendido como ‘ele ri’. Essa explicação não é dita no trecho: o texto só mostra o riso de Abraão (v. 17) e, logo depois, a escolha do nome (v. 19). Quem conhece o hebraico percebe a ligação entre as duas coisas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      18,
+      13,
+      14
+     ],
+     "texto": "Deus pergunta por que Sara riu e se existe algo difícil demais para ele. A pergunta responde ao riso de Sara e ecoa o riso de Abraão no capítulo 17."
+    },
+    {
+     "ref": [
+      "GEN",
+      16,
+      11,
+      11
+     ],
+     "texto": "O anjo anuncia a Hagar que ela dará à luz um filho e que o nome dele será Ismael, porque o SENHOR ouviu a sua aflição. Isso ajuda a entender por que Deus diz em 17:20 que ouviu Ismael."
+    },
+    {
+     "ref": [
+      "GEN",
+      21,
+      1,
+      3
+     ],
+     "texto": "O SENHOR cumpre o que disse a Sara, e Abraão dá o nome de Isaque ao filho. A promessa que fez Abraão rir chega a se realizar."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      37,
+      37
+     ],
+     "texto": "O anjo diz a Maria que nada do que Deus diz é impossível. É o mesmo convite a confiar quando a promessa parece maior que as condições."
+    },
+    {
+     "ref": [
+      "ROM",
+      4,
+      19,
+      21
+     ],
+     "texto": "Paulo lembra que Abraão, diante da promessa, não vacilou por incredulidade, mas se fortaleceu pela fé, plenamente convicto de que Deus tinha poder para cumprir o que prometeu. Paulo olha para a fé de Abraão, sem mencionar o riso de Gn 17:17. Os dois textos juntos mostram que fé e perplexidade podem andar lado a lado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Gênesis, o riso aparece em torno do nascimento de Isaque: o de Abraão em 17:17 e o de Sara, que Deus menciona em 18:13. Muitos leitores veem no nome Isaque uma lembrança dessas cenas, mas o texto não diz isso de forma explícita."
+   },
+   "pergunta": "O que você deixou de esperar de Deus por cansaço, e que ‘Ismael’ você vem pedindo no lugar?",
+   "pergunta_grupo": "Por que será que Deus não repreende Abraão pelo riso? O que isso nos diz sobre como podemos falar com ele sobre nossas dúvidas?",
+   "pratica": "Escolha uma esperança que você parou de pedir. Hoje, diga a Deus em voz alta, com sinceridade, até o riso ou o cansaço que sente. Depois, peça de novo, em uma frase.",
+   "oracao": "Deus, tu conheces o riso e o cansaço que trago por dentro. Não quero esconder de ti o que já deixei de esperar. Ouve o que peço, corrige o que pedi pequeno demais e ensina-me a confiar no teu tempo. Amém.",
+   "frase": "Existe alguma coisa difícil demais para o SENHOR? (Gn 18:14)"
+  },
+  {
+   "titulo": "Deus ouviu a voz do menino",
+   "passagem": [
+    "GEN",
+    21,
+    8,
+    21
+   ],
+   "apoio": [
+    [
+     "GEN",
+     16,
+     13,
+     13
+    ]
+   ],
+   "abertura": "Esta é uma das cenas mais duras de Gênesis. Uma mãe, um filho e um deserto sem água. Ninguém no texto parece estar olhando para eles, e mesmo assim alguém ouve. Leia devagar e repare em quem escuta.",
+   "contexto": "Isaque, o filho prometido, acaba de ser desmamado, e Abraão faz um banquete (v. 8). Sara vê Ismael, filho de Hagar, a serva egípcia, \"zombando\" (v. 9) e exige que os dois sejam expulsos (v. 10). O texto não pede que o leitor aprove a exigência, e a expulsão deixa uma mãe e um menino sem proteção. Abraão fica aflito por causa do filho (v. 11). Deus lhe diz que a descendência virá por Isaque, mas que também fará uma nação de Ismael (v. 12-13). Hagar já havia encontrado Deus no deserto anos antes, quando fugiu de Sara (Gn 16). Agora volta ao deserto, desta vez expulsa.",
+   "ensinamento": [
+    "Abraão levanta de madrugada e entrega a Hagar pão e um odre de água (v. 14). É pouco para quem vai andar \"errante pelo deserto de Berseba\". Quando a água acaba, ela coloca o menino debaixo de um arbusto (v. 15). O texto não suaviza nada: a expulsão tem custo real, e quem paga é quem tem menos poder. A Bíblia conta isso sem enfeitar.",
+    "Hagar se afasta \"a cerca de um tiro de arco\" e diz: \"Não me deixe ver a morte do menino\" (v. 16). Ela levanta a voz e chora. Então vem a frase central: \"Deus ouviu a voz do menino\" (v. 17). O texto não registra palavra alguma do menino, só o choro. Deus escuta o que ninguém traduziu em discurso. E o anjo pergunta: \"O que a aflige, Hagar? Não tenha medo.\" Primeiro a pergunta e o consolo, depois a ordem de se levantar.",
+    "Deus não cria um rio do nada: \"abriu os olhos dela, e ela viu um poço de água\" (v. 19). O socorro estava ali, mas a dor a impedia de enxergar. Ela enche o odre e dá de beber ao menino. O versículo 20 diz que \"Deus estava com o menino, e ele cresceu\". Hagar, que um dia chamou Deus de \"um Deus que vê\" (Gn 16:13), descobre que ele também ouve. Isso não justifica a expulsão. Mostra que, onde os outros falharam, Deus não deixou de olhar."
+   ],
+   "palavra_chave": {
+    "termo": "Ismael (hebraico Yishmaʼel)",
+    "texto": "O nome Ismael costuma ser entendido como ‘Deus ouve’. Em Gênesis 16, o anjo já havia dado esse nome ao menino antes de nascer. Em Gênesis 21:17, o texto diz que Deus ouviu a voz do menino, e o nome ganha eco na cena."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      16,
+      13,
+      13
+     ],
+     "texto": "Hagar chama Deus de \"um Deus que vê\". Anos depois, no deserto, é esse mesmo Deus que abre os olhos dela para o poço."
+    },
+    {
+     "ref": [
+      "EXO",
+      2,
+      24,
+      25
+     ],
+     "texto": "Deus ouve o gemido dos israelitas escravizados no Egito e se lembra da aliança. Como com Hagar, o clamor de quem não tem poder chega até ele."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      17,
+      17
+     ],
+     "texto": "O salmo diz que os justos clamam e o SENHOR os escuta. A cena de Hagar mostra essa escuta acontecendo no deserto, sem templo e sem rito."
+    },
+    {
+     "ref": [
+      "PSA",
+      10,
+      17,
+      17
+     ],
+     "texto": "O salmista afirma que o SENHOR ouve o desejo dos humildes. Hagar, serva expulsa, é uma figura concreta desse tipo de pessoa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O nome Ismael costuma ser explicado como ‘Deus ouve’. Por isso a frase ‘Deus ouviu a voz do menino’ soa como um jogo com o próprio nome dele. Muçulmanos também reverenciam Ismael e Hagar, e a história é lembrada em outras tradições religiosas."
+   },
+   "pergunta": "Quem, ao seu redor, ninguém parece ouvir, mas Deus escuta? Como você poderia ser os ouvidos que faltam?",
+   "pergunta_grupo": "Como a nossa comunidade pode perceber quem foi deixado de lado e chora em silêncio, sem ser notado?",
+   "pratica": "Pense em uma pessoa que raramente é ouvida no seu convívio. Hoje, ofereça cinco minutos de atenção sem pressa e sem conselhos.",
+   "oracao": "Deus que vê e que ouve, obrigado porque nenhum choro passa despercebido por ti. Abre meus olhos para os poços que não consigo enxergar. Faz de mim alguém que escuta quem ninguém escuta. Amém.",
+   "frase": "Deus ouviu a voz do menino onde ele está. (Gn 21:17)",
+   "chave": [
+    "GEN",
+    21,
+    17
+   ]
+  },
+  {
+   "titulo": "Deus proverá o cordeiro",
+   "passagem": [
+    "GEN",
+    22,
+    1,
+    19
+   ],
+   "chave": [
+    "GEN",
+    22,
+    8
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     17,
+     19
+    ]
+   ],
+   "abertura": "Este é um dos textos mais difíceis da Bíblia. Não vale correr para a lição bonita antes de sentir o peso da cena. Leia devagar, repare no silêncio de Abraão e na pergunta de Isaque, e deixe o texto incomodar um pouco.",
+   "contexto": "A cena vem depois de longa espera: Isaque, o filho da promessa, finalmente nasceu. O texto avisa logo no início que Deus \"provou\" Abraão (v. 1). Ou seja, o leitor sabe desde o começo que é uma prova, algo que Abraão não sabe. A história termina de modo surpreendente: Deus detém a faca, e a vida do menino é preservada. A tradição judaica chama a cena de ‘amarração de Isaque’ (em hebraico, Akedá), por causa do v. 9. O lugar é a terra de Moriá, e a ordem é dada em tom pesado: \"seu único filho, Isaque, a quem você ama\" (v. 2).",
+   "ensinamento": [
+    "Repare no que Abraão faz: levanta de madrugada, corta a lenha, caminha três dias (v. 3-4). O texto quase não conta o que ele sente, e isso deixa o leitor inquieto. Há um sinal curioso no v. 5: ele diz aos moços que \"Nós adoraremos e voltaremos para vocês\". Hebreus entende essa frase como fé de que Deus seria capaz de ressuscitar Isaque (Hb 11:19). Seja como for, não é uma fé tranquila. É uma fé que caminha no escuro.",
+    "O centro da história é um diálogo curto. Isaque pergunta: \"onde está o cordeiro para o holocausto?\" (v. 7). Abraão responde: \"Deus proverá para si o cordeiro para o holocausto, meu filho\" (v. 8). Duas vezes o texto diz que \"os dois foram juntos\" (v. 6 e 8). Então vem o anjo do SENHOR, que chama \"Abraão, Abraão!\" (v. 11), e a faca para (v. 12). Um carneiro aparece preso em um arbusto, e Abraão o oferece \"em lugar de seu filho\" (v. 13). O lugar ganha um nome: \"O SENHOR Proverá\" (v. 14). Depois, o anjo chama uma segunda vez e Deus renova a promessa: todas as nações serão abençoadas (v. 15-18). O desfecho mostra um Deus que não quer a morte da criança.",
+    "Cristãos de diferentes tradições veem nessa cena ecos do Filho entregue: o filho amado, a lenha carregada, o monte, o cordeiro provido por Deus. Outros leitores preferem ficar com o sentido original da história, sem ligar tudo ao Novo Testamento. Em ambos os casos, a pergunta fica aberta para nós: o que seguro com tanta força que tenho dificuldade de confiar a Deus? E onde já vi Deus prover, às vezes só depois de dar o passo? A história não promete que será fácil. Promete que Deus vê, chama pelo nome e provê."
+   ],
+   "palavra_chave": {
+    "termo": "Proverá (hebraico, raiz ra'ah)",
+    "texto": "O verbo hebraico traduzido por \"proverá\" (v. 8 e 14) tem a mesma raiz de ‘ver’. Por isso o nome do lugar, \"O SENHOR Proverá\", pode ser entendido como ‘o SENHOR vê’. A provisão de Deus nasce de um Deus que vê a necessidade. É um jogo de palavras que o português perde com facilidade."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      12,
+      1,
+      3
+     ],
+     "texto": "Deus promete a Abraão uma grande nação e bênção para todas as famílias da terra. A promessa que o anjo renova no monte (22:18) vem desde aqui, e é ela que está em jogo na prova."
+    },
+    {
+     "ref": [
+      "GEN",
+      21,
+      1,
+      3
+     ],
+     "texto": "Isaque nasce depois de longa espera, como cumprimento da promessa. Isso mostra o peso do que Abraão é chamado a entregar no capítulo 22."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      17,
+      19
+     ],
+     "texto": "O autor de Hebreus lê o episódio como fé de Abraão, que concluiu que Deus é poderoso para ressuscitar até mesmo dentre os mortos. É uma chave de leitura que o Novo Testamento oferece."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      29,
+      29
+     ],
+     "texto": "João Batista diz: \"Eis o Cordeiro de Deus, que tira o pecado do mundo!\" Muitos cristãos ouvem aqui um eco da pergunta de Isaque sobre o cordeiro e da resposta de Abraão."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      32,
+      32
+     ],
+     "texto": "Paulo diz que Deus \"não poupou seu próprio Filho, mas o entregou por todos nós\". Muitos cristãos leem aqui um eco de Gênesis 22, em que Abraão não negou o filho (v. 12), e veem o Pai entregando o Filho por nós."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "A tradição judaica chama este episódio de Akedá, ‘amarração’, por causa do v. 9. Ela ocupa lugar importante na liturgia e na reflexão de Rosh Hashaná, e o chifre de carneiro (shofar) é lembrado nessa celebração. Já a tradição que identifica Moriá com o monte do templo em Jerusalém é antiga, mas o texto de Gênesis não a afirma."
+   },
+   "pergunta": "O que eu seguro com tanta força que tenho dificuldade de confiar a Deus? E onde já vi Deus prover?",
+   "pergunta_grupo": "Por que é importante ler este texto com honestidade, sem esconder o que ele tem de duro? O que o desfecho, em que Deus detém a faca, nos ensina sobre quem Deus é?",
+   "pratica": "Escolha uma coisa que você segura com muita força. Hoje, diga a Deus em voz alta o nome dela. Depois, anote uma situação em que você viu Deus prover.",
+   "oracao": "Deus, tu vês o que eu seguro com medo. Dá-me coragem para abrir as mãos, sem fingir que é fácil. Lembra-me das vezes em que proveste. Que eu caminhe confiando que me vês e me chamas pelo nome. Amém.",
+   "frase": "Abraão chamou o nome daquele lugar de “O SENHOR Proverá”. (Gn 22:14)"
+  },
+  {
+   "titulo": "Deus estava aqui e eu não sabia",
+   "passagem": [
+    "GEN",
+    28,
+    10,
+    22
+   ],
+   "chave": [
+    "GEN",
+    28,
+    16
+   ],
+   "apoio": [
+    [
+     "JHN",
+     1,
+     47,
+     51
+    ]
+   ],
+   "abertura": "Jacó está em fuga, sozinho, com uma pedra por travesseiro. Não há altar, não há oração, não há plano. É justamente ali, num lugar qualquer, que Deus aparece. Talvez haja algum lugar assim na sua semana também.",
+   "contexto": "Jacó parte de Berseba em direção a Harã (v. 10). Pelos capítulos anteriores de Gênesis, sabemos que ele acabara de enganar o pai e o irmão para receber a bênção (Gn 27) e que em Harã vivia a família de sua mãe (Gn 24). Esses dois fatos não estão nesta passagem, mas ajudam a entender a cena. Ele vai sem casa e sem proteção. A noite o alcança em \"um certo lugar\" (v. 11), sem nome e sem importância. Ele pega uma pedra, coloca-a debaixo da cabeça e dorme. Nada nesse cenário sugere um encontro com Deus.",
+   "ensinamento": [
+    "O sonho mostra \"uma escada apoiada na terra, e seu topo chegava ao céu\" (v. 12), com anjos subindo e descendo. Céu e terra estão ligados, e a ligação começa no chão onde Jacó dorme. Então o SENHOR fala. Não repreende o fugitivo nem cobra explicações. Repete a promessa feita a Abraão e a Isaque: terra, descendência e bênção para todas as famílias da terra (v. 13-14). A graça chega antes de qualquer mudança em Jacó.",
+    "O centro está no v. 15: \"Eis que eu estou com você e o guardarei por onde quer que você vá, e o trarei de volta a esta terra.\" Deus promete presença e proteção a alguém que acabou de errar. Jacó acorda e diz: \"Certamente o SENHOR está neste lugar, e eu não sabia\" (v. 16). Deus já estava ali antes de Jacó perceber. O medo que ele sente (v. 17) é o espanto de quem descobre que o lugar comum era casa de Deus.",
+    "Depois vem o voto: \"Se Deus estiver comigo e me guardar neste caminho em que ando\" (v. 20). A conclusão vem no v. 22: \"então esta pedra, que ergui como coluna, será a casa de Deus.\" Jacó ainda coloca condições, como se a promessa que acabou de ouvir dependesse delas. É um retrato honesto de uma fé em começo. O texto não mostra Deus corrigindo o voto naquela noite. Esta é uma leitura da lição: Cristãos de diferentes tradições veem nisso um sinal de que Deus trabalha com a fé que temos, ainda imperfeita. Os episódios seguintes da vida de Jacó podem ser lidos com essa pergunta em mente."
+   ],
+   "palavra_chave": {
+    "termo": "Betel (hebraico Bet-El)",
+    "texto": "O nome significa \"casa de Deus\". O próprio texto explica que a cidade se chamava Luz no princípio (v. 19). Jacó troca o nome de um lugar comum por um nome que lembra o encontro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      1,
+      51,
+      51
+     ],
+     "texto": "Jesus diz a Natanael que ele verá \"os anjos de Deus subindo e descendo sobre o Filho do Homem\". A imagem da escada de Jacó reaparece, agora ligada a Jesus como o ponto de encontro entre céu e terra."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      47,
+      47
+     ],
+     "texto": "Jesus chama Natanael de alguém \"em quem não há engano\". Quem conhece a história de Jacó, marcada por engano, percebe o contraste, que prepara a alusão a Betel no v. 51."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      7,
+      8
+     ],
+     "texto": "O salmista pergunta para onde fugir da presença de Deus e conclui que ela alcança o céu e o Seol. É o que Jacó descobre em plena fuga."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      20,
+      20
+     ],
+     "texto": "Jesus promete: \"Eis que estou com vocês sempre, até o fim dos tempos.\" É uma promessa de presença parecida com a de Gênesis 28:15, agora dita aos discípulos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Jacó promete o dízimo como parte de um voto (v. 22). Estudiosos discutem se o gesto mostra gratidão sincera, barganha ou as duas coisas misturadas."
+   },
+   "pergunta": "Que lugar comum da sua semana pode ser uma Betel, onde Deus já está e você ainda não percebeu?",
+   "pergunta_grupo": "Em que momentos nossa fé ainda soa como o voto de Jacó, cheia de \"se\"? O que o texto mostra sobre a promessa de Deus nesse momento?",
+   "pratica": "Escolha um lugar comum da sua rotina: o ponto de ônibus, a pia, a mesa de trabalho. Pare ali um minuto e diga: \"Certamente o SENHOR está neste lugar.\"",
+   "oracao": "Senhor, tantas vezes estou em fuga e não percebo que o Senhor está perto. Abre meus olhos para os lugares comuns onde tu já estás. Obrigado por prometeres presença, mesmo a quem chega de mãos vazias. Amém.",
+   "frase": "Certamente o SENHOR está neste lugar, e eu não sabia. (Gn 28:16)"
+  },
+  {
+   "titulo": "Abençoado e mancando",
+   "passagem": [
+    "GEN",
+    32,
+    22,
+    32
+   ],
+   "apoio": [
+    [
+     "HOS",
+     12,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Na véspera de reencontrar o irmão que um dia ameaçou matá-lo, Jacó fica sozinho no escuro. Ninguém o ajuda, ninguém o defende. O que acontece ali é uma das cenas mais estranhas da Bíblia, e uma das mais humanas.",
+   "contexto": "Jacó voltava para a terra de onde fugira anos antes, depois de enganar Esaú e tomar a bênção do pai. Pelo relato anterior, em Gn 32:7-21, ele soubera que Esaú vinha ao seu encontro, e o medo era grande. Nessa noite, ele se levanta e faz atravessar o vau do Jaboque as esposas, as servas, os onze filhos e tudo o que tinha (v. 22-23). Fica para trás, sozinho. O nome Jacó soa em hebraico como ‘calcanhar’, e o texto de Oseias lembra que ele já agarrava o irmão pelo calcanhar no ventre (Os 12:3).",
+   "ensinamento": [
+    "\"Jacó ficou sozinho, e lutou com um homem ali até o raiar do dia\" (v. 24). O texto não explica quem é o homem nem por que a luta começa. Isso incomoda, e talvez seja de propósito: há noites em que a gente luta sem entender com quem. Quando o homem toca a articulação da coxa, o corpo de Jacó cede, mas ele não solta. Pede apenas uma coisa: \"Não o deixarei ir, a não ser que me abençoe\" (v. 26). Não é uma luta de quem quer vencer, é de quem se agarra por precisar.",
+    "Então vem a pergunta: \"Qual é o seu nome?\" (v. 27). Para receber a bênção, Jacó precisa dizer em voz alta quem ele é: Jacó, aquele que agarra, que engana. Sem disfarce. Só depois recebe o nome novo: \"Israel\", porque \"você lutou com Deus e com os homens, e prevaleceu\" (v. 28). Oseias lê essa cena como oração: \"ele chorou e lhe suplicou\" (Os 12:4). A luta noturna foi choro e súplica. Cristãos de diferentes tradições entendem de modos variados quem é o homem misterioso. Oseias fala de uma luta com Deus e com o anjo, e o próprio Jacó diz, no v. 30, ter visto a Deus face a face.",
+    "O fim da cena é discreto. \"O sol nasceu sobre ele quando passava por Peniel, e ele mancava por causa da sua coxa\" (v. 31). Jacó recebe a bênção e a ferida no mesmo encontro. Ele não volta como entrou. Jacó esperava Esaú com medo, mas quem se aproxima agora é um homem que já não conta só com a própria esperteza. A bênção, aqui, não apaga a marca. Muda o jeito de andar, e isso não precisa ser lido como castigo: pode ser um sinal de que ele esteve diante de Deus."
+   ],
+   "palavra_chave": {
+    "termo": "Israel (hebraico Yisra'el)",
+    "texto": "O próprio texto explica o nome: \"você lutou com Deus\" (v. 28). Muitos estudiosos ligam o nome ao verbo que significa ‘lutar’ ou ‘esforçar-se’, com Deus como parte do nome. O sentido exato é discutido, mas a explicação do versículo já mostra o essencial: o povo carregará o nome de alguém que lutou com Deus e não foi abandonado."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      25,
+      26,
+      26
+     ],
+     "texto": "Jacó nasceu com a mão agarrada ao calcanhar de Esaú, e daí vem seu nome. Em Peniel, quem pergunta o nome dele o faz dizer de novo quem ele sempre foi."
+    },
+    {
+     "ref": [
+      "GEN",
+      28,
+      12,
+      15
+     ],
+     "texto": "Em Betel, fugindo de casa, Jacó ouviu a promessa: \"Eu estou com você e o guardarei por onde quer que você vá, e o trarei de volta a esta terra.\" Em Peniel, na volta, ele ainda precisa se agarrar a Deus, mas a promessa de Betel já o acompanhava."
+    },
+    {
+     "ref": [
+      "GEN",
+      33,
+      4,
+      4
+     ],
+     "texto": "Na manhã seguinte, Esaú corre ao encontro de Jacó, abraça-o e o beija, e eles choram. O medo de Jacó encontra uma acolhida que ele não esperava."
+    },
+    {
+     "ref": [
+      "HOS",
+      12,
+      3,
+      4
+     ],
+     "texto": "Oseias retoma a cena e acrescenta que Jacó \"chorou e lhe suplicou\". Isso mostra que a luta foi lida como oração honesta e de dependência."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O v. 32 diz que, por causa dessa noite, os filhos de Israel não comem o tendão do quadril, ‘até o dia de hoje’. O texto liga o costume a este episódio. A cena, assim, ficou guardada na mesa, não só na memória."
+   },
+   "pergunta": "Que nome seu você teria vergonha de dizer a Deus, e o que muda quando você o diz?",
+   "pergunta_grupo": "Como acolher quem está numa luta longa com Deus, sem apressar respostas nem esconder as feridas?",
+   "pratica": "Hoje, reserve alguns minutos a sós. Diga a Deus, sem enfeite, o que o assusta e o nome que você carrega. Depois peça a bênção, como Jacó.",
+   "oracao": "Deus, eu venho sem disfarce. Tu sabes o meu nome e o meu medo. Não quero te soltar sem a tua bênção. Se a marca desta luta ficar em mim, que ela me lembre de que estive diante de ti. Amém.",
+   "frase": "Não o deixarei ir, a não ser que me abençoe. (Gn 32:26)",
+   "chave": [
+    "GEN",
+    32,
+    28
+   ]
+  },
+  {
+   "titulo": "Deus certamente os visitará",
+   "passagem": [
+    "GEN",
+    50,
+    15,
+    26
+   ],
+   "apoio": [
+    [
+     "GEN",
+     45,
+     4,
+     8
+    ]
+   ],
+   "abertura": "Jacó morreu, e o medo voltou à mesa dos irmãos. Durante anos eles viveram sob a bondade de José, mas nunca tiveram certeza dela. Esta é a última cena de Gênesis: um perdão posto à prova e uma esperança que aponta para o futuro.",
+   "contexto": "Os irmãos haviam vendido José para o Egito, e ele se tornou governador. Já tinha se revelado a eles e os sustentado durante a fome (Gn 45:4-8). Mesmo assim, com o pai morto, eles pensam: ‘e se José só esperava a morte de Jacó?’ (v. 15). Mandam uma mensagem em nome do pai e depois se prostram diante dele (v. 16-18). Gênesis termina no Egito, longe da terra prometida, com um caixão e uma promessa. É o fim de uma família e a ponte para o livro seguinte, o Êxodo.",
+   "ensinamento": [
+    "José chora quando ouve o recado (v. 17). O texto não explica o choro, mas é fácil imaginar a dor de ver que, depois de tantos anos, os irmãos ainda duvidavam dele. Ele responde: \"Não tenham medo, pois estou eu no lugar de Deus?\" (v. 19). Ele não toma para si o direito de julgar. Quem foi ferido pode entregar a justiça a Deus sem fingir que nada aconteceu.",
+    "Depois vem o centro da cena: \"vocês planejaram o mal contra mim, mas Deus o planejou para o bem, para conservar muitas pessoas vivas\" (v. 20). Repare que José não chama o mal de bem. O que os irmãos fizeram continua sendo mal, e a responsabilidade deles não some. A frase diz que Deus foi capaz de trabalhar dentro dessa história e tirar dela vida. Cristãos de diferentes tradições refletem de modos diversos sobre como Deus age em meio ao mal humano, mas o texto convida a confiar sem justificar a maldade.",
+    "O perdão de José vem com atitudes: \"Eu sustentarei vocês e as suas crianças.\" E o texto completa: \"Ele os consolou e lhes falou com bondade\" (v. 21). Perdão aqui é sustento e palavra amável, não só ausência de vingança. Por fim, José velho olha para frente: \"Deus certamente visitará vocês\" (v. 24). Ele pede que levem seus ossos (v. 25). Gênesis, que abre com um irmão matando o outro, fecha com irmãos reconciliados e uma esperança que ainda caminha."
+   ],
+   "palavra_chave": {
+    "termo": "Visitar (hebraico pakad)",
+    "texto": "O verbo traduzido por \"visitará\" (v. 24-25) pode significar ‘voltar o olhar para alguém’ e agir a seu favor. Na Bíblia, quando Deus ‘visita’, ele vem socorrer, e não só fazer uma visita de cortesia. É o verbo que José deixa como herança aos seus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      4,
+      8,
+      8
+     ],
+     "texto": "Caim se levantou contra seu irmão Abel e o matou. É o primeiro episódio de irmãos em Gênesis, e a cena final com José mostra o oposto: irmãos que se temem, mas encontram perdão."
+    },
+    {
+     "ref": [
+      "GEN",
+      45,
+      5,
+      5
+     ],
+     "texto": "José já havia dito aos irmãos para não se entristecerem, pois Deus o enviou à frente para preservar vidas. Em Gn 50 ele repete a mesma convicção, agora diante do medo deles."
+    },
+    {
+     "ref": [
+      "GEN",
+      15,
+      13,
+      14
+     ],
+     "texto": "Deus avisou Abraão de que seus descendentes seriam estrangeiros em terra alheia e depois sairiam dela. A fé de José no futuro retoma essa promessa antiga."
+    },
+    {
+     "ref": [
+      "EXO",
+      13,
+      19,
+      19
+     ],
+     "texto": "Moisés levou consigo os ossos de José, porque ele havia feito os israelitas jurar. A promessa do fim de Gênesis é cumprida no Êxodo."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      21
+     ],
+     "texto": "Paulo pede que não se pague mal com mal e que se vença o mal com o bem. O gesto de José diante dos irmãos é um retrato dessa ideia."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Gênesis termina com José em um caixão no Egito, e não na terra prometida. Muitos estudiosos veem nisso uma deixa intencional: o livro acaba com uma promessa ainda por cumprir, o que prepara a leitura do Êxodo."
+   },
+   "pergunta": "Existe alguém a quem você deveria dar mais que a ausência de vingança: sustento e palavras bondosas?",
+   "pergunta_grupo": "Como podemos confiar que Deus age na história sem dizer que o mal foi ‘bom’?",
+   "pratica": "Pense em uma mágoa antiga. Hoje, escreva uma frase de bondade e envie, ou faça um gesto concreto de cuidado, sem esperar resposta.",
+   "oracao": "Deus de José, tu vês o que foi feito contra mim e o que fiz contra outros. Cura o que dói, tira o meu medo e ensina-me a perdoar com atitudes. Que eu confie na tua visita. Amém.",
+   "frase": "Vocês planejaram o mal, mas Deus o planejou para o bem. (Gn 50:20)",
+   "chave": [
+    "GEN",
+    50,
+    20
+   ]
+  }
+ ],
+ "cover": "arvore",
+ "deuterocanonico": false
+}

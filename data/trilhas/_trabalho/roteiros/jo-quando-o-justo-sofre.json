@@ -1,0 +1,806 @@
+{
+ "slug": "jo-quando-o-justo-sofre",
+ "title": "Jó: quando o justo sofre",
+ "family": "livros",
+ "category": "dor",
+ "icon": "search",
+ "colors": [
+  "#33393f",
+  "#4f5862",
+  "#ece3d3"
+ ],
+ "cover": "colinas",
+ "minutes": 12,
+ "description": "Dez paradas no livro de Jó: a perda, o silêncio dos amigos, as respostas fáceis, a queixa honesta, a esperança teimosa e a voz de Deus no redemoinho.",
+ "need": "Você está sofrendo sem entender por quê, ou acompanha alguém que sofre e não sabe o que dizer.",
+ "introducao": "Jó é o livro da Bíblia que leva a sério a pergunta que todo mundo faz um dia: por que gente boa sofre? Ele não responde com uma fórmula. Começa com um homem íntegro que perde bens, filhos e saúde, segue com amigos que chegam para consolar e acabam acusando, e dá espaço a um longo grito de dor dirigido a Deus. Quando Deus finalmente fala, não explica o sofrimento, mas se mostra. Esta trilha percorre o livro em ordem, do prólogo ao desfecho, e presta atenção a duas coisas: o jeito honesto como Jó ora e o jeito errado como se pode falar de Deus diante da dor alheia. No fim, Deus diz que Jó falou dele com retidão, e os amigos não.",
+ "levar": [
+  "Saber que a Bíblia dá lugar ao lamento e à pergunta honesta, sem chamá-los de falta de fé.",
+  "Desconfiar da ideia de que todo sofrimento é castigo, e aprender a consolar sem explicar demais.",
+  "Encontrar em Deus mais uma presença do que uma explicação, como Jó no redemoinho."
+ ],
+ "encerramento": "Jó nunca soube da conversa no começo do livro. Ele recebeu outra coisa: Deus falou com ele, e ele passou de ouvir falar a ver. Se você está no meio da dor, que este livro te dê permissão para perguntar. E se está ao lado de quem sofre, que te ensine primeiro a sentar junto.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "É de graça que Jó teme a Deus?",
+   "passagem": [
+    "JOB",
+    1,
+    1,
+    12
+   ],
+   "apoio": [],
+   "chave": [
+    "JOB",
+    1,
+    9
+   ],
+   "foco": "O livro abre como uma história antiga: um homem íntegro em Uz, com família e bens, e uma cena no céu em que o acusador, chamado aqui de Satanás, levanta a suspeita de que a fé de Jó é interesseira. Explicar que o termo hebraico significa \"o acusador\" e que o prólogo prepara a pergunta do livro, não um retrato de Deus apostando com vidas; tradições e estudiosos leem essa cena de modos diferentes. Pergunta de vida: eu amaria a Deus se ele não me desse nada em troca?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ZEC",
+      3,
+      1,
+      2
+     ],
+     "por_que": "Outra cena celeste: Satanás de pé como adversário do sumo sacerdote, e o Senhor que o repreende."
+    },
+    {
+     "ref": [
+      "JOB",
+      2,
+      3,
+      3
+     ],
+     "por_que": "Deus repete que Jó é íntegro e retém a integridade, embora tenha sido atacado sem motivo."
+    },
+    {
+     "ref": [
+      "MAL",
+      3,
+      14,
+      15
+     ],
+     "por_que": "Alguns dizem que é inútil servir a Deus, que não traz proveito: a suspeita do acusador."
+    },
+    {
+     "ref": [
+      "HAB",
+      3,
+      17,
+      18
+     ],
+     "por_que": "Ainda que falte figo, uva e gado, eu me alegrarei no Senhor: fé sem nada em troca."
+    },
+    {
+     "ref": [
+      "EZK",
+      14,
+      14,
+      14
+     ],
+     "por_que": "Ezequiel cita Noé, Daniel e Jó como exemplos de justos."
+    },
+    {
+     "ref": [
+      "REV",
+      12,
+      10,
+      10
+     ],
+     "por_que": "O acusador dos irmãos, que os acusa dia e noite diante de Deus, é lançado fora."
+    }
+   ]
+  },
+  {
+   "titulo": "O Senhor deu, o Senhor tomou",
+   "passagem": [
+    "JOB",
+    1,
+    13,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "JOB",
+    1,
+    21
+   ],
+   "foco": "Num só dia chegam quatro mensageiros, cada um interrompendo o outro, com notícias de roubo, fogo, ataque e a morte de todos os filhos. Jó rasga o manto, raspa a cabeça, cai por terra e adora, e diz a frase famosa sobre ter saído nu e voltar nu. Explorar que adorar não significou fingir que não doía, já que os gestos de luto vêm antes das palavras, e evitar usar o v. 21 como frase pronta para quem acabou de perder alguém.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ECC",
+      5,
+      15,
+      15
+     ],
+     "por_que": "Como saiu do ventre da mãe, nu voltará, sem levar nada do seu trabalho."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      7,
+      7
+     ],
+     "por_que": "Nada trouxemos para o mundo, e nada podemos levar dele."
+    },
+    {
+     "ref": [
+      "GEN",
+      37,
+      34,
+      35
+     ],
+     "por_que": "Jacó rasga as roupas, veste pano de saco e recusa ser consolado pela perda do filho."
+    },
+    {
+     "ref": [
+      "2SA",
+      1,
+      11,
+      12
+     ],
+     "por_que": "Davi e seus homens rasgam as roupas, choram e jejuam: gestos de luto antes das palavras."
+    },
+    {
+     "ref": [
+      "JHN",
+      11,
+      33,
+      35
+     ],
+     "por_que": "Diante do túmulo de Lázaro, Jesus se comove e chora."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "por_que": "O Senhor está perto dos que têm o coração quebrantado."
+    }
+   ]
+  },
+  {
+   "titulo": "Sete dias em silêncio",
+   "passagem": [
+    "JOB",
+    2,
+    7,
+    13
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     15,
+     15
+    ]
+   ],
+   "chave": [
+    "JOB",
+    2,
+    13
+   ],
+   "foco": "Ferido da cabeça aos pés, Jó se senta nas cinzas raspando as feridas, ouve a mulher dizer \"amaldiçoe a Deus e morra\" e responde que é preciso receber de Deus também o mal. Então chegam três amigos, choram, rasgam as vestes e se sentam com ele sete dias e sete noites sem dizer nada, porque a dor era grande demais. Tratar a mulher de Jó com compaixão, já que ela também perdeu os filhos, e destacar o silêncio dos amigos como a melhor parte do que fizeram; ligar com \"chorem com os que choram\".",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ECC",
+      3,
+      7,
+      7
+     ],
+     "por_que": "Há tempo de rasgar e tempo de costurar, tempo de calar e tempo de falar."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      19,
+      19
+     ],
+     "por_que": "Pronto para ouvir, tardio para falar: o que os amigos fizeram bem nos sete dias."
+    },
+    {
+     "ref": [
+      "EZK",
+      3,
+      15,
+      15
+     ],
+     "por_que": "Ezequiel fica sete dias sentado, atônito, no meio dos exilados."
+    },
+    {
+     "ref": [
+      "GEN",
+      50,
+      10,
+      10
+     ],
+     "por_que": "José e os seus fazem luto de sete dias por Jacó: os sete dias como tempo de luto."
+    },
+    {
+     "ref": [
+      "JOB",
+      16,
+      2,
+      5
+     ],
+     "por_que": "Depois, Jó chama os amigos de consoladores que só trazem sofrimento: poderia falar como eles."
+    },
+    {
+     "ref": [
+      "2CO",
+      1,
+      3,
+      4
+     ],
+     "por_que": "O Deus de toda consolação nos consola para que possamos consolar os que sofrem."
+    }
+   ]
+  },
+  {
+   "titulo": "Quem jamais pereceu sendo inocente?",
+   "passagem": [
+    "JOB",
+    4,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "JHN",
+     9,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "JOB",
+    4,
+    7
+   ],
+   "foco": "Depois que Jó amaldiçoa o dia em que nasceu (cap. 3), Elifaz começa com delicadeza, lembrando que Jó já consolou muitos, mas logo apresenta a teoria que os três amigos vão repetir: quem semeia mal colhe mal, então o sofrimento de Jó deve ter uma causa nele. Explorar por que essa ideia é atraente, já que dá controle e explicação, e por que o livro inteiro a contesta; ligar com João 9, em que Jesus recusa a pergunta \"quem pecou?\". Pergunta: que frases eu já disse a alguém em sofrimento que soavam mais como sentença do que como consolo?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "LUK",
+      13,
+      1,
+      5
+     ],
+     "por_que": "Os mortos de Siloé eram mais culpados que os outros? Jesus responde que não."
+    },
+    {
+     "ref": [
+      "PRO",
+      22,
+      8,
+      8
+     ],
+     "por_que": "Quem semeia injustiça colhe calamidade: o provérbio verdadeiro que Elifaz aplica mal."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      7,
+      7
+     ],
+     "por_que": "O que o homem semear, isso colherá: princípio certo, mas não explica toda dor."
+    },
+    {
+     "ref": [
+      "JOB",
+      6,
+      14,
+      15
+     ],
+     "por_que": "Jó responde: ao aflito se deve bondade do amigo, mas os irmãos falharam como um riacho."
+    },
+    {
+     "ref": [
+      "ECC",
+      7,
+      15,
+      15
+     ],
+     "por_que": "O Pregador viu o justo perecer na sua justiça e o ímpio prolongar a vida na maldade."
+    },
+    {
+     "ref": [
+      "JOB",
+      21,
+      7,
+      9
+     ],
+     "por_que": "Jó contesta a teoria: os ímpios vivem, envelhecem e têm casas em paz."
+    }
+   ]
+  },
+  {
+   "titulo": "Não ficarei calado",
+   "passagem": [
+    "JOB",
+    7,
+    11,
+    21
+   ],
+   "apoio": [
+    [
+     "PSA",
+     8,
+     4,
+     4
+    ]
+   ],
+   "chave": [
+    "JOB",
+    7,
+    11
+   ],
+   "foco": "Jó decide não engolir a dor: vai falar na angústia e se queixar na amargura, agora dirigindo-se a Deus. Ele descreve noites sem descanso e pesadelos e chega a parodiar o Salmo 8: \"o que é o homem\", não para se maravilhar com o cuidado de Deus, mas para pedir que Deus desvie o olhar e o deixe em paz. Mostrar que a Bíblia guarda essa oração amarga sem corrigi-la e que continuar falando com Deus, mesmo para reclamar, é uma forma de não largá-lo; tratar com cuidado quem lê em sofrimento intenso e lembrar que buscar ajuda de pessoas próximas e de profissionais faz parte do cuidado.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      6,
+      6,
+      7
+     ],
+     "por_que": "Cansado de gemer, a cama alagada de lágrimas a noite toda."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      12,
+      13
+     ],
+     "por_que": "Ouve o meu clamor e poupa-me, para que eu recupere as forças antes de partir: prece parecida com a de Jó."
+    },
+    {
+     "ref": [
+      "PSA",
+      144,
+      3,
+      4
+     ],
+     "por_que": "O que é o homem? É como um sopro, os seus dias como sombra que passa."
+    },
+    {
+     "ref": [
+      "JOB",
+      10,
+      1,
+      2
+     ],
+     "por_que": "Jó insiste: darei vazão à minha queixa e falarei na amargura da minha alma."
+    },
+    {
+     "ref": [
+      "1KI",
+      19,
+      4,
+      5
+     ],
+     "por_que": "Elias, esgotado sob a árvore, pede a morte; Deus responde com sono e comida."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "por_que": "Até quando, Senhor? Outra oração que reclama, mas continua dirigida a Deus."
+    }
+   ]
+  },
+  {
+   "titulo": "Eu sei que o meu Redentor vive",
+   "passagem": [
+    "JOB",
+    19,
+    13,
+    27
+   ],
+   "apoio": [],
+   "chave": [
+    "JOB",
+    19,
+    25
+   ],
+   "foco": "Jó descreve o abandono total: irmãos, amigos, servos e até crianças se afastaram dele, e ele pede piedade aos amigos que o perseguem com palavras. No meio desse fundo de poço, faz uma das afirmações mais ousadas do livro: o seu Redentor vive e ele verá a Deus. Explicar que o Redentor lembra o parente resgatador de Rute, que as traduções e tradições leem de modos diferentes os v. 25-27, inclusive como esperança de ressurreição, e perguntar onde encontro esperança quando todos parecem ter ido embora.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "RUT",
+      4,
+      14,
+      14
+     ],
+     "por_que": "As mulheres louvam a Deus por não deixar Noemi sem resgatador: o parente que redime."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      10,
+      10
+     ],
+     "por_que": "Ainda que pai e mãe me abandonem, o Senhor me acolherá."
+    },
+    {
+     "ref": [
+      "PSA",
+      31,
+      11,
+      12
+     ],
+     "por_que": "Virei motivo de desprezo para os vizinhos, esquecido como um morto: o abandono de Jó."
+    },
+    {
+     "ref": [
+      "ISA",
+      41,
+      14,
+      14
+     ],
+     "por_que": "Não tema, verme de Jacó: o teu Redentor é o Santo de Israel."
+    },
+    {
+     "ref": [
+      "PSA",
+      17,
+      15,
+      15
+     ],
+     "por_que": "Eu verei a tua face na justiça e ficarei satisfeito ao despertar."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      2,
+      2
+     ],
+     "por_que": "Quando ele se manifestar, seremos semelhantes a ele, porque o veremos como ele é."
+    },
+    {
+     "ref": [
+      "2TI",
+      4,
+      16,
+      17
+     ],
+     "por_que": "Ninguém ficou ao meu lado, todos me abandonaram, mas o Senhor esteve comigo."
+    }
+   ]
+  },
+  {
+   "titulo": "Onde se acha a sabedoria?",
+   "passagem": [
+    "JOB",
+    28,
+    12,
+    28
+   ],
+   "apoio": [
+    [
+     "PRO",
+     3,
+     13,
+     15
+    ]
+   ],
+   "chave": [
+    "JOB",
+    28,
+    28
+   ],
+   "foco": "No meio dos debates, um poema muda o tom: o capítulo começa com mineradores que acham prata, ouro e pedras escondidas (v. 1-11), mas ninguém encontra a sabedoria em lugar nenhum, nem no abismo nem no mar, nem a compra com ouro. Só Deus conhece o caminho dela, e ao ser humano diz que o temor do Senhor é a sabedoria. Explorar o poema como uma pausa que prepara a fala de Deus e a pergunta: onde eu procuro respostas que só podem vir com humildade diante de Deus?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "JOB",
+      28,
+      1,
+      4
+     ],
+     "por_que": "O começo do poema: mineradores abrem galerias e acham prata e ouro escondidos."
+    },
+    {
+     "ref": [
+      "PSA",
+      111,
+      10,
+      10
+     ],
+     "por_que": "O temor do Senhor é o princípio da sabedoria: a conclusão do poema em outro lugar."
+    },
+    {
+     "ref": [
+      "PRO",
+      8,
+      10,
+      11
+     ],
+     "por_que": "A sabedoria vale mais que prata, ouro e pedras preciosas."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      5,
+      5
+     ],
+     "por_que": "Se a alguém falta sabedoria, peça a Deus, que dá a todos com generosidade."
+    },
+    {
+     "ref": [
+      "COL",
+      2,
+      2,
+      3
+     ],
+     "por_que": "Em Cristo estão escondidos todos os tesouros da sabedoria e do conhecimento."
+    },
+    {
+     "ref": [
+      "ROM",
+      11,
+      33,
+      34
+     ],
+     "por_que": "Quão profunda é a sabedoria de Deus! Quem conheceu a mente do Senhor?"
+    },
+    {
+     "ref": [
+      "DEU",
+      29,
+      29,
+      29
+     ],
+     "por_que": "As coisas encobertas pertencem ao Senhor; as reveladas são nossas."
+    }
+   ]
+  },
+  {
+   "titulo": "Onde você estava?",
+   "passagem": [
+    "JOB",
+    38,
+    1,
+    18
+   ],
+   "apoio": [
+    [
+     "PSA",
+     104,
+     5,
+     9
+    ]
+   ],
+   "chave": [
+    "JOB",
+    38,
+    4
+   ],
+   "foco": "Deus finalmente responde, do meio do redemoinho, e não explica o sofrimento de Jó: faz perguntas sobre os fundamentos da terra, o mar contido por portas, a manhã que obedece. Mostrar que a resposta não humilha Jó por ter perguntado, mas amplia a visão dele para um mundo que Deus sustenta com cuidado e alegria (v. 7). Pergunta de vida: o que muda quando a minha dor é colocada dentro de um quadro maior, sem que ninguém diga que ela não importa?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      12,
+      12
+     ],
+     "por_que": "Quem mediu as águas na palma da mão e pesou os montes? Perguntas como as do redemoinho."
+    },
+    {
+     "ref": [
+      "PRO",
+      8,
+      27,
+      29
+     ],
+     "por_que": "Quando Deus firmou os céus e pôs limite ao mar, a sabedoria estava ali."
+    },
+    {
+     "ref": [
+      "JER",
+      5,
+      22,
+      22
+     ],
+     "por_que": "Deus pôs a areia como limite do mar, e as ondas não passam dela."
+    },
+    {
+     "ref": [
+      "PSA",
+      33,
+      6,
+      9
+     ],
+     "por_que": "Pela palavra do Senhor os céus foram feitos; ele junta as águas do mar."
+    },
+    {
+     "ref": [
+      "JOB",
+      40,
+      3,
+      5
+     ],
+     "por_que": "Diante de Deus, Jó põe a mão sobre a boca: falei uma vez, não falarei mais."
+    },
+    {
+     "ref": [
+      "MRK",
+      4,
+      39,
+      41
+     ],
+     "por_que": "Jesus repreende o vento e o mar, e os discípulos perguntam: quem é este?"
+    }
+   ]
+  },
+  {
+   "titulo": "Agora os meus olhos te veem",
+   "passagem": [
+    "JOB",
+    42,
+    1,
+    6
+   ],
+   "apoio": [],
+   "chave": [
+    "JOB",
+    42,
+    5
+   ],
+   "foco": "Jó responde reconhecendo que falou de coisas maravilhosas demais para ele, e resume a mudança: antes ouvia falar de Deus, agora os seus olhos o veem. Explicar que o v. 6 é traduzido de maneiras diferentes e pode indicar mais mudança de lugar diante de Deus do que desprezo por si mesmo, sem tomar partido de uma tradução. Pergunta: que experiência de dor já me levou de um Deus de ouvir dizer para um Deus encontrado?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      6,
+      5,
+      5
+     ],
+     "por_que": "Ai de mim, pois os meus olhos viram o Rei: outro encontro que muda o lugar da pessoa."
+    },
+    {
+     "ref": [
+      "PSA",
+      131,
+      1,
+      2
+     ],
+     "por_que": "Não ando atrás de coisas grandes e maravilhosas demais para mim; acalmei a minha alma."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      42,
+      42
+     ],
+     "por_que": "Já não cremos pelo que você disse, nós mesmos ouvimos: do ouvir dizer ao encontro."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      6,
+      6
+     ],
+     "por_que": "Este conhecimento está além de mim, tão elevado que não consigo alcançá-lo."
+    },
+    {
+     "ref": [
+      "1CO",
+      13,
+      12,
+      12
+     ],
+     "por_que": "Agora vemos como em espelho; depois veremos face a face."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      8,
+      8
+     ],
+     "por_que": "Provem e vejam que o Senhor é bom: conhecer a Deus pela experiência."
+    }
+   ]
+  },
+  {
+   "titulo": "Vocês não falaram de mim com retidão",
+   "passagem": [
+    "JOB",
+    42,
+    7,
+    17
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     10,
+     11
+    ]
+   ],
+   "chave": [
+    "JOB",
+    42,
+    7
+   ],
+   "foco": "A surpresa final: Deus repreende os amigos, que defenderam Deus com fórmulas, e diz que Jó, que reclamou com honestidade, falou com retidão. Jó ora pelos amigos, a família finalmente vem comer com ele e consolá-lo, e a vida dele é restaurada. Deixar claro que o final não é uma fórmula de recompensa, já que os filhos perdidos não são substituídos como coisas e o próprio livro desmonta a ideia de que fé garante prosperidade; destacar as filhas com nome e herança (v. 14-15) e a menção de Tiago à compaixão do Senhor.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "NUM",
+      27,
+      6,
+      7
+     ],
+     "por_que": "Deus manda dar herança às filhas de Zelofeade: como as filhas de Jó recebem herança."
+    },
+    {
+     "ref": [
+      "JOB",
+      13,
+      7,
+      8
+     ],
+     "por_que": "Jó já perguntava aos amigos se iam falar com injustiça em defesa de Deus."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "por_que": "Amem os inimigos e orem pelos que os perseguem: Jó ora pelos amigos que o feriram."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      1,
+      3
+     ],
+     "por_que": "Quando o Senhor trouxe de volta os de Sião, a boca se encheu de riso: alegria que vem depois da perda."
+    },
+    {
+     "ref": [
+      "GEN",
+      20,
+      17,
+      17
+     ],
+     "por_que": "Abraão ora por Abimeleque e Deus cura a casa dele: intercessão por quem estava em conflito com ele."
+    },
+    {
+     "ref": [
+      "ECC",
+      7,
+      8,
+      8
+     ],
+     "por_que": "Melhor é o fim de uma coisa do que o seu começo; melhor o paciente que o orgulhoso."
+    }
+   ]
+  }
+ ]
+}

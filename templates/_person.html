@@ -1,0 +1,20 @@
+{# Linha de uma pessoa. Variáveis: x (id, name, handle, av, reason opcional); actions: 'sugestao' (padrão) | 'pedido' | 'enviado' | 'bloqueado' | 'nenhuma'; compact #}
+{% from '_face.html' import avatar %}
+{% set act = actions|default('sugestao') %}
+<div class="sp-person{{ ' is-compact' if compact }}">
+  {% if x.handle %}<a href="{{ url_for('social.profile', handle=x.handle) }}" tabindex="-1" aria-hidden="true">{{ avatar(x.id, x.name, x.av, 'sm' if compact else 'md') }}</a>{% else %}{{ avatar(x.id, x.name, x.av, 'sm' if compact else 'md') }}{% endif %}
+  <div class="sp-who">{% if x.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=x.handle) }}">{{ x.name }}</a>{% else %}<span class="sp-name">{{ x.name }}</span>{% endif %}
+    <span class="sp-meta">{% if x.reason %}{{ x.reason }}{% elif x.mutual %}{{ x.mutual }} amigo{{ 's' if x.mutual > 1 }} em comum{% elif x.handle %}@{{ x.handle }}{% endif %}</span></div>
+  {% if x.handle and act != 'nenhuma' %}<div class="sp-person-act">
+    {% if act == 'pedido' %}
+      <form method="post" action="{{ url_for('friends.friendship', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="button primary" name="acao" value="aceitar">Aceitar</button><button class="button secondary" name="acao" value="recusar">Recusar</button></form>
+    {% elif act == 'enviado' %}
+      <form method="post" action="{{ url_for('friends.friendship', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="button secondary" name="acao" value="cancelar">Cancelar pedido</button></form>
+    {% elif act == 'bloqueado' %}
+      <form method="post" action="{{ url_for('friends.block', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">Desbloquear</button></form>
+    {% else %}
+      <form method="post" action="{{ url_for('friends.friendship', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="button primary" name="acao" value="pedir">Adicionar</button></form>
+      <form method="post" action="{{ url_for('friends.dismiss', user_id=x.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="sp-x" aria-label="Dispensar sugestão de {{ x.name }}" title="Dispensar">×</button></form>
+    {% endif %}
+  </div>{% endif %}
+</div>

@@ -1,0 +1,18 @@
+{
+ "tipo": "criticar",
+ "pedidos": 4,
+ "estimativa": 0.0464,
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ },
+ "recebido": true,
+ "ids": [
+  "criticar__jose-do-poco-ao-palacio__5__1",
+  "criticar__jose-do-poco-ao-palacio__3__1",
+  "criticar__jose-do-poco-ao-palacio__1__1",
+  "criticar__jose-do-poco-ao-palacio__6__1"
+ ],
+ "gasto_real": 0.0371,
+ "falhas": []
+}

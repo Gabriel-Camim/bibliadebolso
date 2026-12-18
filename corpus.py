@@ -21,6 +21,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 
+SOURCE_LEFTOVERS = re.compile(r"\s*(Aqui está a tradução.*|```(usfm)?)\s*$", re.S)
 CORPUS_PATH = Path(__file__).resolve().parent / "data" / "biblia.sqlite3"
 SOURCE_URL = "https://ebible.org/Scriptures/porbrbsl_vpl.zip"
 
@@ -210,7 +211,9 @@ def import_corpus(archive, target=CORPUS_PATH):
                 if not (1 <= chapter < 1000 and 1 <= start <= end < 1000):
                     raise ValueError(f"Coordenada fora da faixa em {code} {chapter}:{label}")
                 verse_id = BOOK_INDEX[code]*1_000_000 + (chapter-1)*1000 + start
-                text = "".join(element.itertext()).strip()
+                # A edição de origem traz, em 10 versículos, sobras do processo de tradução ("```usfm",
+                # "Aqui está a tradução..."). Elas saem aqui para não voltarem numa reconstrução.
+                text = SOURCE_LEFTOVERS.sub("", "".join(element.itertext()).strip())
                 db.execute("INSERT INTO verses VALUES(?,?,?,?,?,?,?)", (verse_id,code,chapter,label,start,end,text))
                 if text:
                     readable += 1

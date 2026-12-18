@@ -1,0 +1,267 @@
+{
+ "slug": "apocalipse-esperanca-em-imagens",
+ "title": "Apocalipse: esperança em imagens",
+ "family": "livros",
+ "category": "dor",
+ "icon": "book",
+ "colors": [
+  "#173a52",
+  "#2b5876",
+  "#f6e3b0"
+ ],
+ "cover": "aurora",
+ "minutes": 12,
+ "description": "Dez lições no último livro da Bíblia, lido pelos seus símbolos: candelabros, trono, Cordeiro, multidão, dragão, Babilônia e cidade-jardim.",
+ "need": "Você tem medo do Apocalipse ou nunca o entendeu, e quer lê-lo como um livro de esperança.",
+ "introducao": "O Apocalipse foi escrito para igrejas pequenas e pressionadas da Ásia Menor, no fim do primeiro século. João estava exilado em Patmos e escreve em linguagem de visões, cheia de símbolos tirados dos profetas: números, cores, animais, cidades. Esses símbolos eram uma forma de falar do poder de impérios que exigem adoração e de um Deus que ainda está no trono. As tradições cristãs leem o livro de maneiras diferentes, e aqui não vamos montar calendários nem fazer previsões. Vamos ler as imagens: o que cada uma dizia aos primeiros leitores e que esperança oferece a quem sofre hoje. O centro de tudo é um Cordeiro que foi morto e está de pé.",
+ "levar": [
+  "Ler o Apocalipse como livro de símbolos e de esperança, não como quebra-cabeça de datas.",
+  "Reconhecer nas imagens os ecos de Gênesis, Êxodo, Isaías, Ezequiel e Daniel.",
+  "Encontrar no Cordeiro e na cidade-jardim uma esperança que sustenta a fidelidade no presente."
+ ],
+ "encerramento": "A Bíblia começa num jardim e termina numa cidade-jardim, com o rio da vida e a árvore cujas folhas curam as nações. Entre um e outro, o Apocalipse mostrou um Cordeiro de pé e um Deus que enxuga as lágrimas. O livro termina com um convite: quem tem sede, venha. Que você leve essas imagens como luz para hoje.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Não tenha medo: alguém anda entre os candelabros",
+   "passagem": [
+    "REV",
+    1,
+    9,
+    20
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     9,
+     14
+    ]
+   ],
+   "chave": [
+    "REV",
+    1,
+    17
+   ],
+   "foco": "Exilado em Patmos, João vê alguém semelhante a um filho de homem andando entre sete candelabros de ouro, com olhos como chama de fogo e uma espada saindo da boca. João cai como morto, e ele põe a mão direita sobre ele: \"Não tenha medo\". Explore os símbolos (o próprio texto explica candelabros e estrelas), os ecos de Daniel 7 e a presença de Cristo no meio das igrejas."
+  },
+  {
+   "titulo": "Nem frio nem quente: alguém bate à porta",
+   "passagem": [
+    "REV",
+    3,
+    14,
+    22
+   ],
+   "apoio": [],
+   "chave": [
+    "REV",
+    3,
+    20
+   ],
+   "foco": "A carta a Laodiceia, cidade rica, conhecida por bancos, tecidos e um colírio famoso, segundo fontes antigas. A igreja se acha rica e não percebe que está pobre, cega e nua. Mesmo assim, Cristo diz: estou à porta e bato. Explore a imagem da água morna, a correção feita por amor e o convite para cear juntos."
+  },
+  {
+   "titulo": "Um trono no centro de tudo",
+   "passagem": [
+    "REV",
+    4,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     6,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "REV",
+    4,
+    11
+   ],
+   "foco": "Uma porta aberta no céu e, no centro, um trono cercado por um arco-íris, vinte e quatro anciãos e quatro seres viventes que cantam \"Santo, santo, santo\". Antes de qualquer crise, o livro mostra quem governa. Explore os ecos de Isaías 6 e Ezequiel 1 e o que significa, para quem sofre sob poderes humanos, saber que o trono não está vazio."
+  },
+  {
+   "titulo": "O Leão que é um Cordeiro",
+   "passagem": [
+    "REV",
+    5,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     7,
+     7
+    ]
+   ],
+   "chave": [
+    "REV",
+    5,
+    6
+   ],
+   "foco": "Ninguém é digno de abrir o livro selado, e João chora. Anunciam o Leão da tribo de Judá, e quando João olha vê um Cordeiro de pé, como tendo sido morto. É a imagem central do Apocalipse: a vitória de Deus vem pelo amor que se entrega. Explore o novo cântico, o povo resgatado de toda tribo, língua e nação, e o poder redefinido pela cruz."
+  },
+  {
+   "titulo": "Uma multidão que ninguém podia contar",
+   "passagem": [
+    "REV",
+    7,
+    9,
+    17
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     8,
+     8
+    ],
+    [
+     "PSA",
+     23,
+     1,
+     3
+    ]
+   ],
+   "chave": [
+    "REV",
+    7,
+    17
+   ],
+   "foco": "Depois do número simbólico dos selados, João vê uma multidão incontável de todas as nações, com vestes brancas e palmas nas mãos. Vieram do grande sofrimento, e o Cordeiro os pastoreará e os guiará às fontes de águas vivas, e Deus enxugará toda lágrima. Explore a diversidade do povo de Deus e a promessa de consolo, ligando o texto ao Salmo 23 e a Isaías."
+  },
+  {
+   "titulo": "Uma mulher, um menino e um dragão",
+   "passagem": [
+    "REV",
+    12,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "GEN",
+     3,
+     15,
+     15
+    ]
+   ],
+   "chave": [
+    "REV",
+    12,
+    11
+   ],
+   "foco": "Um grande sinal no céu: uma mulher vestida de sol, um filho que é arrebatado para Deus e um dragão que quer devorá-lo e é lançado do céu. Explore as leituras da mulher nas tradições (Israel, a Igreja, Maria, ou várias ao mesmo tempo) sem tomar partido, o eco de Gênesis 3 e a vitória \"pelo sangue do Cordeiro, e pela palavra do testemunho deles\"."
+  },
+  {
+   "titulo": "A besta que pede adoração",
+   "passagem": [
+    "REV",
+    13,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     1,
+     8
+    ]
+   ],
+   "chave": [
+    "REV",
+    13,
+    10
+   ],
+   "foco": "Uma besta sobe do mar, mistura de leopardo, urso e leão, recebe poder do dragão e exige adoração, e o mundo pergunta: \"Quem é semelhante à besta?\". Leia pelos símbolos: as feras de Daniel 7 representavam impérios, e aqui a besta é imagem de todo poder que se coloca no lugar de Deus. Sem identificar pessoas nem fazer previsões, explore o chamado à perseverança e à fé dos santos."
+  },
+  {
+   "titulo": "Saiam dela, povo meu",
+   "passagem": [
+    "REV",
+    18,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "JER",
+     51,
+     6,
+     8
+    ]
+   ],
+   "chave": [
+    "REV",
+    18,
+    4
+   ],
+   "foco": "Um anjo anuncia: caiu Babilônia, a grande. A cidade símbolo de luxo, comércio sem limites e violência é julgada, e uma voz chama: \"Saiam dela, povo meu\". Explore Babilônia como imagem tirada dos profetas para todo sistema que seduz e oprime, sem identificar países ou datas, e pergunte de que modo somos chamados a sair dela sem sair do mundo."
+  },
+  {
+   "titulo": "Uma cidade sem templo e de portas abertas",
+   "passagem": [
+    "REV",
+    21,
+    9,
+    27
+   ],
+   "apoio": [
+    [
+     "ISA",
+     60,
+     1,
+     3
+    ],
+    [
+     "ISA",
+     60,
+     19,
+     20
+    ]
+   ],
+   "chave": [
+    "REV",
+    21,
+    23
+   ],
+   "foco": "A noiva do Cordeiro é uma cidade que desce do céu, com muros de pedras preciosas e doze portas com os nomes das tribos de Israel e alicerces com os nomes dos apóstolos. Não há templo, porque Deus e o Cordeiro são o templo, nem sol, porque a glória de Deus a ilumina, e as portas nunca se fecham. Explore as medidas como símbolos de perfeição e a imagem das nações trazendo sua glória."
+  },
+  {
+   "titulo": "O rio, a árvore e as folhas que curam",
+   "passagem": [
+    "REV",
+    22,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "EZK",
+     47,
+     1,
+     12
+    ],
+    [
+     "REV",
+     22,
+     16,
+     21
+    ]
+   ],
+   "chave": [
+    "REV",
+    22,
+    2
+   ],
+   "foco": "O livro termina como a Bíblia começou: um rio e a árvore da vida, agora no meio da cidade, com folhas para a cura das nações. Não haverá mais maldição, e os servos de Deus verão o seu rosto. Explore o eco do Éden e do rio de Ezequiel 47, e o convite final do livro: o Espírito e a noiva dizem \"Vem!\"."
+  }
+ ]
+}

@@ -1,0 +1,297 @@
+{
+ "slug": "atos-igreja-na-estrada",
+ "title": "Atos: a igreja na estrada",
+ "family": "livros",
+ "category": "rumo",
+ "icon": "flame",
+ "colors": [
+  "#6a3518",
+  "#924d27",
+  "#fbe2c0"
+ ],
+ "cover": "barco",
+ "minutes": 12,
+ "description": "Catorze cenas de Atos, de Jerusalém a Roma: uma comunidade pequena que o Espírito empurra para a estrada, cruzando fronteiras de língua, povo e costume.",
+ "need": "Você quer entender como a igreja começou e o que aquela comunidade em movimento tem a dizer à sua fé hoje.",
+ "introducao": "Atos é a segunda parte da obra de Lucas. O evangelho terminava em Jerusalém; Atos começa ali e termina em Roma, com Paulo pregando \"sem impedimento\". No caminho, o livro segue a promessa do primeiro capítulo: testemunhas em Jerusalém, na Judeia, em Samaria e até os confins da terra. Quem empurra a história é o Espírito Santo, e quase sempre para fora da zona de conforto: um eunuco etíope, um centurião romano, um carcereiro grego, filósofos em Atenas. A igreja erra, discute, se reúne para decidir e volta para a estrada. Esta trilha acompanha esse movimento e pergunta para onde o Espírito está empurrando você.",
+ "levar": [
+  "Ver Atos como um movimento em círculos que se abrem, de Jerusalém aos confins da terra.",
+  "Reconhecer o Espírito Santo como protagonista que conduz a igreja para além das fronteiras.",
+  "Encontrar nas primeiras comunidades um modelo de oração, partilha, coragem e diálogo."
+ ],
+ "encerramento": "Atos não tem um final arrumado. Paulo está preso em Roma, numa casa alugada, recebendo quem chega e falando do Reino com toda a ousadia. A história fica aberta porque continua: a estrada que começou em Jerusalém passa agora pela sua rua. Que você caminhe com a mesma liberdade.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Até os confins da terra",
+   "passagem": [
+    "ACT",
+    1,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    1,
+    8
+   ],
+   "foco": "Lucas retoma o evangelho, e o Ressuscitado promete o Espírito Santo e define o mapa do livro: Jerusalém, Judeia, Samaria e os confins da terra. Os discípulos perguntam sobre o reino de Israel e recebem uma missão em vez de uma data. Explore a ascensão, os dois homens de branco e a pergunta sobre ficar olhando para o céu."
+  },
+  {
+   "titulo": "Vento, fogo e muitas línguas",
+   "passagem": [
+    "ACT",
+    2,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "GEN",
+     11,
+     1,
+     9
+    ]
+   ],
+   "chave": [
+    "ACT",
+    2,
+    4
+   ],
+   "foco": "No dia de Pentecostes, um som como de vento, línguas como de fogo, e judeus de muitas nações ouvindo as maravilhas de Deus na própria língua. Explore o contraste com Babel, em que as línguas dividiam, e o Espírito que une sem apagar as diferenças. As tradições entendem de formas diferentes o falar em línguas hoje; apresente as leituras sem tomar partido."
+  },
+  {
+   "titulo": "Uma comunidade em volta da mesa",
+   "passagem": [
+    "ACT",
+    2,
+    37,
+    47
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    2,
+    42
+   ],
+   "foco": "Depois do discurso de Pedro, os ouvintes perguntam \"o que faremos?\". Vem o chamado ao arrependimento e ao batismo, e nasce uma comunidade que persevera no ensino, na comunhão, no partir do pão e nas orações, e reparte os bens. Explore as quatro marcas do v. 42 e, sobre batismo e partir do pão, as leituras das tradições sem tomar partido."
+  },
+  {
+   "titulo": "Não tenho prata nem ouro",
+   "passagem": [
+    "ACT",
+    3,
+    1,
+    10
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    3,
+    6
+   ],
+   "foco": "Na porta Formosa do templo, um homem coxo de nascença pede esmola. Pedro e João olham para ele, dizem que não têm dinheiro, mas dão o que têm: em nome de Jesus, levante-se e ande. Ele entra no templo saltando e louvando. A lição explora olhar nos olhos de quem pede e o que a igreja tem para dar quando não tem recursos."
+  },
+  {
+   "titulo": "Uma oração por coragem, não por proteção",
+   "passagem": [
+    "ACT",
+    4,
+    23,
+    37
+   ],
+   "apoio": [
+    [
+     "PSA",
+     2,
+     1,
+     2
+    ]
+   ],
+   "chave": [
+    "ACT",
+    4,
+    31
+   ],
+   "foco": "Pedro e João são ameaçados e soltos. A comunidade não pede que as ameaças parem, mas ousadia para continuar falando, citando o Salmo 2. O lugar treme, e em seguida o texto descreve uma comunidade de um só coração, em que ninguém passava necessidade, com Barnabé vendendo um campo. Explore a ligação entre oração, coragem e partilha."
+  },
+  {
+   "titulo": "As viúvas esquecidas",
+   "passagem": [
+    "ACT",
+    6,
+    1,
+    7
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    6,
+    3
+   ],
+   "foco": "Primeiro conflito interno: viúvas dos judeus de língua grega estavam sendo esquecidas na distribuição diária. Os apóstolos não ignoram a queixa, e a comunidade escolhe sete homens cheios do Espírito, todos de nomes gregos, para servir. A lição mostra uma igreja que resolve injustiças ouvindo quem reclama e dando responsabilidade a quem estava à margem."
+  },
+  {
+   "titulo": "Estêvão vê o céu aberto",
+   "passagem": [
+    "ACT",
+    7,
+    54,
+    60
+   ],
+   "apoio": [
+    [
+     "LUK",
+     23,
+     34,
+     34
+    ],
+    [
+     "LUK",
+     23,
+     46,
+     46
+    ]
+   ],
+   "chave": [
+    "ACT",
+    7,
+    60
+   ],
+   "foco": "Depois de um longo discurso, Estêvão é levado para fora da cidade e apedrejado. Ele vê Jesus de pé à direita de Deus, entrega o espírito e ora pelos que o matam, como Jesus fez na cruz. Um jovem chamado Saulo guarda as roupas. Explore a morte do primeiro mártir, o perdão em meio à violência e a semente de uma conversão que ninguém imaginava."
+  },
+  {
+   "titulo": "Uma carruagem na estrada do deserto",
+   "passagem": [
+    "ACT",
+    8,
+    26,
+    40
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     7,
+     8
+    ],
+    [
+     "ISA",
+     56,
+     3,
+     5
+    ]
+   ],
+   "chave": [
+    "ACT",
+    8,
+    35
+   ],
+   "foco": "Um anjo manda Filipe para uma estrada deserta, onde um eunuco etíope, alto funcionário de uma rainha, volta de Jerusalém lendo Isaías. Filipe pergunta \"Você entende o que está lendo?\" e anuncia Jesus a partir daquele texto. Explore o estrangeiro que, pela Lei, tinha acesso limitado ao culto e agora pergunta o que impede o seu batismo, e o versículo 37, que falta nos manuscritos mais antigos."
+  },
+  {
+   "titulo": "Irmão Saulo",
+   "passagem": [
+    "ACT",
+    9,
+    1,
+    19
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    9,
+    17
+   ],
+   "foco": "A caminho de Damasco para prender cristãos, Saulo é derrubado por uma luz e ouve: \"por que você me persegue?\". Cego, é levado à cidade, e Ananias, com medo, recebe a ordem de ir até ele. A primeira palavra de Ananias é \"Irmão\". A lição explora a conversão do perseguidor, a coragem de Ananias e quem hoje precisaria ouvir de nós \"irmão\"."
+  },
+  {
+   "titulo": "Deus não faz acepção de pessoas",
+   "passagem": [
+    "ACT",
+    10,
+    34,
+    48
+   ],
+   "apoio": [
+    [
+     "ACT",
+     10,
+     9,
+     16
+    ]
+   ],
+   "chave": [
+    "ACT",
+    10,
+    34
+   ],
+   "foco": "Depois de uma visão que o desconcerta, Pedro entra na casa do centurião Cornélio, um romano, e reconhece que Deus aceita gente de toda nação. Enquanto ele ainda fala, o Espírito Santo desce sobre os ouvintes, e os que vieram com Pedro ficam espantados. Explore como o próprio Pedro precisou mudar e que fronteiras o Espírito ainda nos pede para atravessar."
+  },
+  {
+   "titulo": "Uma reunião para não impor fardos",
+   "passagem": [
+    "ACT",
+    15,
+    6,
+    21
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    15,
+    11
+   ],
+   "foco": "Em Jerusalém, apóstolos e anciãos discutem se os cristãos não judeus devem ser circuncidados. Pedro lembra que todos são salvos pela graça, Paulo e Barnabé contam o que Deus fez entre os gentios, e Tiago propõe não criar dificuldades para quem se volta a Deus. A lição apresenta a igreja resolvendo um conflito sério com escuta, testemunho e Escritura."
+  },
+  {
+   "titulo": "Um terremoto e um carcereiro",
+   "passagem": [
+    "ACT",
+    16,
+    22,
+    34
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    16,
+    31
+   ],
+   "foco": "Em Filipos, Paulo e Silas são açoitados e presos. À meia-noite, oram e cantam hinos, e um terremoto abre as portas. O carcereiro vai se matar, e Paulo o impede: estamos todos aqui. Naquela noite, a casa inteira se alegra por ter crido. Explore o louvor na prisão e o cuidado com quem era, até ali, o carcereiro. Esta cena é o começo da igreja que vai receber a carta aos Filipenses."
+  },
+  {
+   "titulo": "Um altar ao deus desconhecido",
+   "passagem": [
+    "ACT",
+    17,
+    22,
+    34
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    17,
+    27
+   ],
+   "foco": "No Areópago de Atenas, Paulo parte de um altar ao deus desconhecido e de poetas gregos para falar do Deus que não está longe de cada um de nós. Alguns zombam, outros querem ouvir de novo, alguns creem. A lição explora como dialogar com respeito com quem pensa diferente, começando pelo que o outro já busca."
+  },
+  {
+   "titulo": "Em Roma, sem impedimento",
+   "passagem": [
+    "ACT",
+    28,
+    16,
+    31
+   ],
+   "apoio": [],
+   "chave": [
+    "ACT",
+    28,
+    31
+   ],
+   "foco": "Paulo chega preso a Roma e mora numa casa alugada, vigiado por um soldado. Recebe líderes judeus, alguns são convencidos e outros não, e por dois anos acolhe todos os que o procuram, falando do Reino com ousadia e \"sem impedimento\". Explore o final aberto de Atos e a liberdade da mensagem mesmo quando o mensageiro está preso, tratando com respeito os judeus de Roma que discordam."
+  }
+ ]
+}

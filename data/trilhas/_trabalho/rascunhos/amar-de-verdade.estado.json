@@ -1,0 +1,886 @@
+{
+ "licoes": {
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Aonde fores, irei",
+    "passagem": [
+     "RUT",
+     1,
+     8,
+     18
+    ],
+    "chave": [
+     "RUT",
+     1,
+     16
+    ],
+    "apoio": [
+     [
+      "PRO",
+      17,
+      17,
+      17
+     ]
+    ],
+    "abertura": "Há momentos em que ir embora seria compreensível, e até aconselhável. Rute tinha boas razões para voltar para casa. Mesmo assim, escolheu ficar. Leia a cena prestando atenção no que ela abre mão e no que ela recebe em troca.",
+    "contexto": "Noemi e a família tinham deixado Belém por causa da fome e foram viver em Moabe. Lá, Noemi perdeu o marido e os dois filhos. Suas noras, Orfa e Rute, eram moabitas e também ficaram viúvas. Agora Noemi decide voltar a Belém. No mundo antigo, uma viúva sem filhos dependia muito da família e da terra, e uma estrangeira viúva tinha ainda menos proteção. Por isso Noemi insiste que as duas voltem para a casa de suas mães e recomecem a vida lá (v. 8-9). Não é rejeição: é um cuidado doído de quem acha que não tem mais nada a oferecer.",
+    "ensinamento": [
+     "Noemi fala com franqueza. Ela não promete futuro: diz que não tem mais filhos para casar com as noras e que a situação a amargura (v. 11-13). As duas choram. Orfa beija a sogra e volta para o seu povo e para o seu deus (v. 14-15), e o texto não a condena. Era um caminho razoável. A lição não pede que desprezemos quem escolhe partir, mas nos faz enxergar o peso da escolha de quem fica.",
+     "Então vem a frase central: \"aonde quer que você for, eu irei; e onde quer que você ficar, eu ficarei. O seu povo será o meu povo, e o seu Deus o meu Deus.\" (v. 16). Rute não promete apenas companhia. Ela troca de terra, de povo e de fé. E vai até o fim: \"Onde você morrer, eu morrerei, e ali serei sepultada\" (v. 17). Ela escolhe a lealdade sem garantia de que será bem recebida ou de que terá alguma segurança.",
+     "Repare no final: \"Quando Noemi viu que ela estava decidida a ir com ela, parou de insistir\" (v. 18). Lealdade não é barulho nem discurso grande; é uma decisão firme que se mostra nos passos seguintes. Provérbios diz que \"O amigo ama em todos os momentos; e um irmão nasce para a hora da adversidade\" (Pv 17:17). Rute vive isso. O amor dela não depende de a situação melhorar. Ele aparece justamente quando partir seria mais fácil."
+    ],
+    "palavra_chave": {
+     "termo": "Apegou-se (hebraico davaq)",
+     "texto": "O verbo traduzido por \"apegou-se\" (v. 14) transmite a ideia de ficar junto, colado a alguém. Muitos estudiosos notam que o hebraico usa esse mesmo verbo para o homem que se une à sua mulher em Gênesis 2:24, o que sugere uma ligação firme e escolhida, não só um sentimento passageiro."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "2SA",
+       15,
+       19,
+       21
+      ],
+      "texto": "Davi libera Itai, \"estrangeiro e também exilado\", de segui-lo, e ele responde que estará com o rei \"seja para morte ou para vida\". Como Rute, Itai jura ficar, mesmo podendo voltar: quem poderia partir escolhe permanecer."
+     },
+     {
+      "ref": [
+       "PRO",
+       27,
+       10,
+       10
+      ],
+      "texto": "\"Não abandone o seu amigo nem o amigo do seu pai.\" O provérbio pede uma lealdade que não larga o outro, e o versículo menciona o \"dia do seu infortúnio\", o tipo de hora difícil em que Rute fica com Noemi."
+     },
+     {
+      "ref": [
+       "JHN",
+       6,
+       66,
+       69
+      ],
+      "texto": "Quando muitos voltam atrás, Jesus pergunta aos doze se também querem ir embora, e Pedro responde: \"para quem iremos nós?\". Ficar quando seria mais fácil partir é a mesma escolha de Rute."
+     },
+     {
+      "ref": [
+       "1SA",
+       18,
+       1,
+       4
+      ],
+      "texto": "Jônatas ama Davi \"como à sua própria alma\" e faz aliança com ele. É outro retrato bíblico de uma amizade que se compromete de verdade, como o vínculo escolhido por Rute."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Rute era moabita, de um povo vizinho de Israel e muitas vezes em tensão com ele. Mesmo assim, o livro a apresenta como exemplo de lealdade, e ela aparece na genealogia de Jesus em Mateus (Mt 1:5)."
+    },
+    "pergunta": "A quem você pode demonstrar lealdade num momento difícil, mesmo sem ter garantia de retorno?",
+    "pergunta_grupo": "Que diferença existe entre estar presente por obrigação e estar presente por escolha, como Rute?",
+    "pratica": "Pense em alguém que atravessa uma fase dura. Hoje, mande uma mensagem ou faça uma visita simples, sem conselhos, só para dizer: ‘estou aqui’.",
+    "oracao": "Senhor, tu és fiel e não nos abandonas. Ensina-me a permanecer ao lado de quem está sofrendo, sem pressa de ir embora. Dá-me um amor que fica, que escuta e que serve, mesmo quando é difícil. Amém.",
+    "frase": "Aonde quer que você for, eu irei; e onde quer que você ficar, eu ficarei. (Rt 1:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na palavra-chave, o hebraico davaq em Rute 1:14 e em Gênesis 2:24 é afirmado com base em \"muitos estudiosos\", mas o texto fornecido não permite confirmar o termo hebraico; a afirmação é apresentada com mais certeza do que o texto real mostra. Convém suavizar e deixar claro que se trata de observação sobre o original.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Provérbios 27:10, o versículo também diz \"Não vá à casa do seu irmão no dia do seu infortúnio\" e fala de um vizinho próximo; a lição destaca só a primeira parte, o que é aceitável, mas a ligação com Rute é um pouco livre. Convém dizer que é uma ressonância de tema.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na abertura, \"Rute tinha boas razões para voltar para casa\" e na seção de contexto a afirmação de que uma viúva estrangeira tinha \"ainda menos proteção\" são inferências não ditas no texto; convém marcar como contexto provável do mundo antigo.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, \"Orfa volta para o seu povo e para o seu deus (v. 14-15)\" e \"o texto não a condena\" estão corretos, mas \"Era um caminho razoável\" é interpretação; convém marcar como leitura.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão com Itai, mencionar que Davi o chama de estrangeiro e exilado e lhe oferece a saída, o que reforça o paralelo.",
+     "Na conexão de João 6, lembrar que a resposta de Pedro envolve a confiança em Jesus, diferente da lealdade humana de Rute, para evitar equiparar demais as cenas.",
+     "Na curiosidade, explicar de forma breve que Mateus 1:5 cita Rute entre os ancestrais de Jesus, sem acrescentar detalhes não contidos no versículo."
+    ],
+    "conexoes": [
+     {
+      "ref": "2SA 15:19-21",
+      "sustenta": true,
+      "motivo": "Davi diz a Itai que ele é estrangeiro e exilado e que pode voltar; Itai jura ficar \"seja para morte ou para vida\", paralelo claro com Rute."
+     },
+     {
+      "ref": "PRO 27:10",
+      "sustenta": true,
+      "motivo": "O versículo manda não abandonar o amigo e cita o \"dia do seu infortúnio\", tema coerente com a permanência de Rute, ainda que a ligação seja temática."
+     },
+     {
+      "ref": "JHN 6:66-69",
+      "sustenta": true,
+      "motivo": "Muitos voltam atrás, Jesus pergunta se os doze também querem ir embora e Pedro responde \"para quem iremos nós?\"; permanecer quando partir seria possível é a ligação feita."
+     },
+     {
+      "ref": "1SA 18:1-4",
+      "sustenta": true,
+      "motivo": "Jônatas ama Davi como à sua própria alma e faz aliança com ele, retrato de vínculo escolhido e comprometido."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na palavra-chave, o hebraico davaq em Rute 1:14 e em Gênesis 2:24 é afirmado com base em \"muitos estudiosos\", mas o texto fornecido não permite confirmar o termo hebraico; a afirmação é apresentada com mais certeza do que o texto real mostra. Convém suavizar e deixar claro que se trata de observação sobre o original.",
+    "(leve) Na conexão de Provérbios 27:10, o versículo também diz \"Não vá à casa do seu irmão no dia do seu infortúnio\" e fala de um vizinho próximo; a lição destaca só a primeira parte, o que é aceitável, mas a ligação com Rute é um pouco livre. Convém dizer que é uma ressonância de tema.",
+    "(leve) Na abertura, \"Rute tinha boas razões para voltar para casa\" e na seção de contexto a afirmação de que uma viúva estrangeira tinha \"ainda menos proteção\" são inferências não ditas no texto; convém marcar como contexto provável do mundo antigo.",
+    "(leve) No ensinamento, \"Orfa volta para o seu povo e para o seu deus (v. 14-15)\" e \"o texto não a condena\" estão corretos, mas \"Era um caminho razoável\" é interpretação; convém marcar como leitura."
+   ]
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Carregar o fardo do outro",
+    "passagem": [
+     "GAL",
+     6,
+     1,
+     10
+    ],
+    "apoio": [
+     [
+      "ECC",
+      4,
+      9,
+      10
+     ]
+    ],
+    "abertura": "Paulo escreve duas frases que parecem se contradizer. Uma manda carregar os fardos uns dos outros. Outra diz que cada um levará o seu próprio fardo. A lição está em entender como as duas cabem na mesma vida, e em perceber que amar passa por chegar perto de quem está pesado.",
+    "contexto": "Paulo termina a carta aos gálatas com conselhos práticos para a vida em comunidade. Antes, ele falou muito sobre liberdade em Cristo e sobre o fruto do Espírito (Gl 5:22-23). Agora mostra como essa liberdade aparece no trato com quem tropeçou. A palavra ‘espirituais’ no v. 1 se refere a quem vive guiado pelo Espírito, não a uma elite. O cuidado vale para toda a comunidade. Em seguida vêm a humildade, a responsabilidade pessoal, a generosidade com quem ensina e a perseverança no bem. O trecho é curto, mas toca a vida concreta de qualquer grupo de pessoas que caminham juntas.",
+    "ensinamento": [
+     "Paulo começa pela falha do outro: \"restaurar essa pessoa com espírito de mansidão\" (v. 1). O verbo sugere consertar, recolocar no lugar, e não julgar ou expor. Logo vem um aviso: \"Cada um cuide de si mesmo, para que também não seja tentado.\" Quem corrige sabe que também pode cair. A mansidão nasce dessa consciência, e não de uma posição de superioridade. O v. 3 reforça: quem pensa ser alguma coisa, quando não é nada, engana a si mesmo.",
+     "Então vem o par que parece estranho. \"Carreguem os fardos uns dos outros, e assim cumpram a lei de Cristo\" (v. 2). Quatro versículos depois: \"cada um levará o seu próprio fardo\" (v. 5). Muitos estudiosos notam que são pesos de tipos diferentes. O primeiro é a carga que esmaga, como luto, doença, culpa, cansaço, e ninguém deve levar sozinho. O segundo é a responsabilidade de cada um diante de Deus: a própria obra, as próprias escolhas (v. 4). Ajudar não é tomar o lugar do outro. É ficar ao lado dele enquanto ele segue a sua parte do caminho.",
+     "Na prática, isso muda o modo de se aproximar. Carregar junto não é resolver, dar sermão nem assumir a vida de ninguém. Muitas vezes é perguntar o que está pesando e escutar de verdade. Paulo acrescenta um incentivo: \"Não nos cansemos de fazer o bem, pois no tempo devido colheremos, se não desistirmos\" (v. 9). Amar cansa, e o texto sabe disso. Por isso o bem é feito \"a todos\", com atenção especial à família da fé (v. 10). Quem leva peso junto aprende também a deixar que outros levem o seu."
+    ],
+    "palavra_chave": {
+     "termo": "Fardo (grego báros)",
+     "texto": "A palavra do v. 2 (báros) fala de um peso, de algo que oprime. No v. 5 aparece outra palavra, phortíon, usada para uma carga que se leva, como a bagagem de um soldado ou a carga de um barco. Muitos estudiosos veem nessa diferença a chave para entender os dois versículos: um peso esmagador que se divide, e uma responsabilidade pessoal que cada um assume."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       17,
+       11,
+       12
+      ],
+      "texto": "As mãos de Moisés \"ficaram pesadas\", e Arão e Hur seguraram as suas mãos, um de cada lado. Eles não lutaram a batalha por ele, apenas o sustentaram até o fim do dia."
+     },
+     {
+      "ref": [
+       "MRK",
+       2,
+       3,
+       5
+      ],
+      "texto": "Quatro pessoas levaram o paralítico a Jesus e removeram o telhado para chegar até ele. Um fardo que parecia pesado demais para um só foi levado a muitas mãos."
+     },
+     {
+      "ref": [
+       "ROM",
+       15,
+       1,
+       2
+      ],
+      "texto": "Paulo diz que os fortes devem \"suportar as fraquezas dos fracos, e não agradar a nós mesmos\". É a mesma ideia de Gálatas: força serve para sustentar o outro."
+     },
+     {
+      "ref": [
+       "JOB",
+       2,
+       11,
+       13
+      ],
+      "texto": "Os amigos de Jó sentaram com ele sete dias e sete noites, e ninguém disse uma palavra, pois viam que o sofrimento era muito grande. Às vezes carregar o fardo é só estar presente e calar."
+     },
+     {
+      "ref": [
+       "PSA",
+       55,
+       22,
+       22
+      ],
+      "texto": "\"Lance o seu fardo sobre o SENHOR e ele o sustentará.\" Há pesos que nenhuma pessoa consegue carregar por completo. Nesses casos, quem acompanha aponta para Deus, que sustenta."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Os estudiosos discutem como harmonizar os vv. 2 e 5. Muitos distinguem entre cargas excessivas, que se dividem, e responsabilidades pessoais, que cada um assume. Outros veem no v. 5 uma referência ao dia em que cada um prestará contas a Deus. As duas leituras concordam num ponto: ajudar não elimina a responsabilidade do outro."
+    },
+    "pergunta": "Que peso você tem levado sozinho, e quem poderia ajudar a carregá-lo com você?",
+    "pergunta_grupo": "Como podemos ajudar alguém sem tomar o lugar dele nem querer resolver tudo?",
+    "pratica": "Escolha uma pessoa e pergunte: ‘O que está pesando para você ultimamente?’ Escute sem dar conselho, sem corrigir e sem comparar. Se ela pedir, ajude depois.",
+    "oracao": "Senhor, ensina-me a olhar com mansidão para quem tropeçou, lembrando que também posso cair. Dá-me coragem para perguntar e paciência para escutar. Segura o meu cansaço quando eu quiser desistir de fazer o bem. Amém.",
+    "frase": "Carreguem os fardos uns dos outros, e assim cumpram a lei de Cristo. (Gl 6:2)",
+    "chave": [
+     "GAL",
+     6,
+     2
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A lição diz que o verbo de 'restaurar' (v. 1) 'sugere consertar, recolocar no lugar', um detalhe de grego que não aparece no texto em português e é apresentado sem ressalva; convém indicar que é o sentido do termo original ou suavizar.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, a distinção báros/phortíon e as imagens (bagagem de soldado, carga de barco) são dados lexicais que o texto fornecido não confirma; a ressalva 'muitos estudiosos' cobre só a interpretação, não o uso das palavras. Indique que é uma distinção comum, mas não rígida.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que o v. 4 trata do 'fardo' pessoal ('a própria obra, as próprias escolhas'), e que o v. 5 fala de responsabilidade 'diante de Deus'; o v. 5 não menciona Deus. Reformule como interpretação, não como afirmação do texto.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Marcos 2, deixar claro que o texto destaca a fé dos quatro, e não só o ato de carregar; a ligação com o fardo é uma aplicação.",
+     "Na conexão de Êxodo 17, mencionar a pedra colocada debaixo de Moisés tornaria o resumo mais fiel ao texto.",
+     "Em Salmos 55:22, a aplicação 'quem acompanha aponta para Deus' é uma extensão da lição; sinalize como aplicação."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 17:11-12",
+      "sustenta": true,
+      "motivo": "Mãos pesadas de Moisés, Arão e Hur as seguram até o pôr do sol; a batalha não é lutada por eles, apenas sustentam. A ligação é natural."
+     },
+     {
+      "ref": "MRK 2:3-5",
+      "sustenta": true,
+      "motivo": "Quatro pessoas trazem o paralítico e removem o telhado; o texto apoia a ideia de levar juntos, e Jesus vê a fé deles."
+     },
+     {
+      "ref": "ROM 15:1-2",
+      "sustenta": true,
+      "motivo": "O texto diz que os fortes devem suportar as fraquezas dos fracos e não agradar a si mesmos, e a citação é fiel."
+     },
+     {
+      "ref": "JOB 2:11-13",
+      "sustenta": true,
+      "motivo": "Os amigos sentaram sete dias e sete noites sem dizer palavra, pois viam o sofrimento grande; a lição aplica como presença silenciosa."
+     },
+     {
+      "ref": "PSA 55:22",
+      "sustenta": true,
+      "motivo": "A citação é fiel e fala de lançar o fardo sobre o SENHOR, que sustenta; a ligação com o tema de fardos é direta."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A lição diz que o verbo de 'restaurar' (v. 1) 'sugere consertar, recolocar no lugar', um detalhe de grego que não aparece no texto em português e é apresentado sem ressalva; convém indicar que é o sentido do termo original ou suavizar.",
+    "(leve) Na palavra-chave, a distinção báros/phortíon e as imagens (bagagem de soldado, carga de barco) são dados lexicais que o texto fornecido não confirma; a ressalva 'muitos estudiosos' cobre só a interpretação, não o uso das palavras. Indique que é uma distinção comum, mas não rígida.",
+    "(leve) O ensinamento diz que o v. 4 trata do 'fardo' pessoal ('a própria obra, as próprias escolhas'), e que o v. 5 fala de responsabilidade 'diante de Deus'; o v. 5 não menciona Deus. Reformule como interpretação, não como afirmação do texto."
+   ]
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Amar porque fomos amados",
+    "passagem": [
+     "1JN",
+     4,
+     7,
+     12
+    ],
+    "chave": [
+     "1JN",
+     4,
+     11
+    ],
+    "apoio": [
+     [
+      "1JN",
+      4,
+      19,
+      21
+     ]
+    ],
+    "abertura": "Muita gente aprende a amar como quem paga uma conta: dou para receber, cuido para ser cuidado. João propõe outra ordem. Antes de qualquer esforço nosso, existe um amor que já chegou. Leia o texto e repare onde ele começa.",
+    "contexto": "João escreve a uma comunidade cristã abalada por divisões. Alguns tinham saído do grupo e havia desconfiança entre os que ficaram. Nesse clima, ele volta ao essencial: amar uns aos outros não é um enfeite da fé, é sinal de que se conhece a Deus (v. 7-8). O termo ‘propiciação’ (v. 10) fala de Cristo como o meio pelo qual os pecados são tratados e a relação com Deus é restaurada. Cristãos de diferentes tradições explicam essa palavra com ênfases próprias, mas todos concordam que ela nasce do amor de Deus, não do nosso mérito.",
+    "ensinamento": [
+     "João começa com um convite carinhoso: \"Amados, amemo-nos uns aos outros, pois o amor procede de Deus\" (v. 7). Antes de mandar amar, ele chama os leitores de amados. A ordem importa. O amor que pedimos uns aos outros não é uma conquista humana, tem uma fonte. E quando diz que \"Deus é amor\" (v. 8), João não reduz Deus a um sentimento. Diz que o amor revela quem Deus é.",
+     "O centro está no v. 10: \"Nisto consiste o amor, não em que nós tenhamos amado a Deus, mas em que ele nos amou\". O amor começa em Deus, não em nós. Por isso ninguém precisa amar para ser aceito. Quem parte da necessidade de ser amado costuma cobrar dos outros, ficar ferido, fazer contas. Quem parte do amor recebido pode dar sem deixar de ser inteiro. O v. 19 resume: \"Nós o amamos, porque ele nos amou primeiro\".",
+     "Daí vem a conclusão prática: \"se Deus nos amou desta maneira, nós também devemos amar uns aos outros\" (v. 11). João é direto no v. 20: dizer que ama a Deus e odiar o irmão não combina. O irmão está à vista, e é nele que o amor ganha rosto. Isso não pede perfeição nem sentimentos fáceis. Pede um passo de cada vez, a partir do que já recebemos. Como diz o v. 12, é quando amamos uns aos outros que o amor de Deus \"tem sido aperfeiçoado em nós\"."
+    ],
+    "palavra_chave": {
+     "termo": "Amor (grego agápe)",
+     "texto": "Agápe é a palavra que João usa para o amor em 1 João 4. No Novo Testamento ela costuma designar um amor que se dá, que busca o bem do outro sem depender de retorno. Em \"Deus é amor\" (v. 8), ela diz que esse amor generoso é o que Deus é, e não apenas algo que ele faz."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JHN",
+       3,
+       16,
+       16
+      ],
+      "texto": "\"Deus amou o mundo de tal maneira que deu o seu Filho unigênito.\" É o mesmo amor de 1 João 4:9, posto na origem de tudo: Deus dá primeiro."
+     },
+     {
+      "ref": [
+       "ROM",
+       5,
+       8,
+       8
+      ],
+      "texto": "Paulo diz que Cristo morreu por nós \"enquanto ainda éramos pecadores\". Mostra que o amor de Deus vem antes de qualquer mérito, como João afirma no v. 10."
+     },
+     {
+      "ref": [
+       "DEU",
+       7,
+       7,
+       8
+      ],
+      "texto": "Deus não escolheu Israel por ser numeroso: \"porque o SENHOR o ama\". Já no Antigo Testamento, o povo é amado antes de ter algo a oferecer."
+     },
+     {
+      "ref": [
+       "JER",
+       31,
+       3,
+       3
+      ],
+      "texto": "\"Eu amei você com um amor eterno. Portanto, eu a atraí com bondade.\" O amor de Deus precede e atrai, o que ajuda a ler o \"primeiro\" do v. 19."
+     },
+     {
+      "ref": [
+       "JHN",
+       13,
+       34,
+       35
+      ],
+      "texto": "Jesus diz: \"Assim como eu os amei, que vocês também se amem\". O amor recebido é a medida do amor que damos, exatamente a lógica de 1 João 4:11."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "A primeira carta de João não traz o nome do autor nem uma saudação inicial, o que a distingue das cartas de Paulo. A tradição cristã a atribui ao apóstolo João, e muitos estudiosos notam semelhanças de vocabulário e de temas com o Evangelho de João, como amor, luz e permanecer."
+    },
+    "pergunta": "Em qual relacionamento você tem amado para receber algo em troca? O que mudaria se partisse do amor já recebido?",
+    "pergunta_grupo": "Como a nossa comunidade pode tornar visível o amor que recebemos de Deus, especialmente com quem é difícil de amar?",
+    "pratica": "Hoje, antes de falar com alguém que lhe pesa, leia o v. 19 em silêncio. Depois, faça um gesto de cuidado sem esperar resposta.",
+    "oracao": "Pai, obrigado por me amar primeiro, antes de eu merecer ou entender. Livra-me da pressa de cobrar amor dos outros. Ensina-me a dar o que recebi de ti, com paciência e sem contas. Amém.",
+    "frase": "Nós o amamos, porque ele nos amou primeiro. (1Jo 4:19)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"todos concordam que ela nasce do amor de Deus, não do nosso mérito\" apresenta como consenso universal algo que a lição não demonstra; além disso, a afirmação de que alguns \"tinham saído do grupo\" e de que havia \"desconfiança\" vai além do trecho 4:7-12 (a saída aparece em 2:19). Corrigir suavizando para \"em geral\" e indicando a base (1Jo 2:19).",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação de Deuteronômio 7:7-8 (\"porque o SENHOR o ama\") está correta, mas \"Deus não escolheu Israel por ser numeroso\" omite que o texto também menciona o juramento aos antepassados; não é erro, apenas simplificação. Considerar mencionar o juramento.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Jo 13:34 a citação \"Assim como eu os amei, que vocês também se amem\" está truncada (o texto traz \"uns aos outros\"); ajustar a pontuação ou completar a citação.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, a marca \"consenso\" está adequada porque a lição já separa a tradição (atribuição ao apóstolo João) da observação de semelhanças; considerar a marca \"tradição\" para a autoria.",
+     "Em \"é nele que o amor ganha rosto\" e \"o amor de Deus tem sido aperfeiçoado em nós\", a interpretação do v. 12 poderia ser mais cautelosa, pois o texto diz que o amor de Deus é aperfeiçoado em nós quando amamos."
+    ],
+    "conexoes": [
+     {
+      "ref": "JHN 3:16",
+      "sustenta": true,
+      "motivo": "O texto diz que Deus amou o mundo e deu o Filho unigênito, paralelo direto a 1Jo 4:9."
+     },
+     {
+      "ref": "ROM 5:8",
+      "sustenta": true,
+      "motivo": "Cristo morreu por nós enquanto ainda éramos pecadores: o amor precede o mérito, como em 1Jo 4:10."
+     },
+     {
+      "ref": "DEU 7:7-8",
+      "sustenta": true,
+      "motivo": "O texto afirma que Deus não escolheu Israel por ser numeroso, mas porque o ama."
+     },
+     {
+      "ref": "JER 31:3",
+      "sustenta": true,
+      "motivo": "Deus amou com amor eterno e por isso atraiu com bondade, o que ilumina a prioridade do amor de Deus no v. 19."
+     },
+     {
+      "ref": "JHN 13:34-35",
+      "sustenta": true,
+      "motivo": "Jesus faz do amor que os discípulos receberam a medida do amor entre eles, lógica paralela a 1Jo 4:11."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"todos concordam que ela nasce do amor de Deus, não do nosso mérito\" apresenta como consenso universal algo que a lição não demonstra; além disso, a afirmação de que alguns \"tinham saído do grupo\" e de que havia \"desconfiança\" vai além do trecho 4:7-12 (a saída aparece em 2:19). Corrigir suavizando para \"em geral\" e indicando a base (1Jo 2:19).",
+    "(leve) A citação de Deuteronômio 7:7-8 (\"porque o SENHOR o ama\") está correta, mas \"Deus não escolheu Israel por ser numeroso\" omite que o texto também menciona o juramento aos antepassados; não é erro, apenas simplificação. Considerar mencionar o juramento.",
+    "(leve) Em Jo 13:34 a citação \"Assim como eu os amei, que vocês também se amem\" está truncada (o texto traz \"uns aos outros\"); ajustar a pontuação ou completar a citação."
+   ]
+  },
+  "2": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Lavar os pés",
+    "passagem": [
+     "JHN",
+     13,
+     1,
+     17
+    ],
+    "chave": [
+     "JHN",
+     13,
+     14
+    ],
+    "apoio": [
+     [
+      "PHP",
+      2,
+      5,
+      8
+     ]
+    ],
+    "abertura": "Na noite mais tensa da vida de Jesus, ele não faz um discurso. Pega uma toalha e uma bacia. Os discípulos esperavam um mestre à mesa e encontram alguém de joelhos. Leia a cena e repare em quem se levanta, e em quem resiste.",
+    "contexto": "A cena acontece antes da festa da Páscoa, durante a última ceia (v. 1-2). Nas casas daquele tempo, as pessoas andavam por estradas de terra com sandálias, e lavar os pés de quem chegava era um gesto de acolhida. Em geral, essa tarefa cabia a um servo. João destaca que Jesus sabia que o Pai tinha dado todas as coisas em suas mãos (v. 3). Mesmo assim, ele tira as vestes exteriores e enrola uma toalha na cintura (v. 4). O texto lembra ainda que Judas já tinha a intenção de traí-lo (v. 2). Jesus lava os pés de todos, sabendo disso.",
+    "ensinamento": [
+     "O primeiro movimento é de Jesus: \"levantou-se da ceia e tirou as suas vestes exteriores\" (v. 4). João liga o gesto ao amor: ele \"os amou até o fim\" (v. 1). Quem tem todo o poder nas mãos escolhe a toalha. Servir, aqui, não é sinal de fraqueza nem de falta de identidade. Jesus age assim justamente porque sabe quem é e para onde vai (v. 3).",
+     "Depois vem a resistência de Pedro: \"Você nunca lavará os meus pés!\" (v. 8). Muita gente se identifica com ele. Talvez ele achasse a cena inadequada, ou não suportasse ver o Mestre naquela posição. Jesus responde: \"Se eu não o lavar, você não tem parte comigo\" (v. 8). Receber o serviço de Jesus faz parte da relação com ele. Para muitos de nós, deixar-se servir expõe a necessidade e tira o controle. Às vezes custa mais do que servir.",
+     "Por fim, Jesus explica: \"Eu lhes dei um exemplo, para que vocês também façam como eu lhes fiz\" (v. 15). O gesto vira missão: lavar os pés \"uns dos outros\" (v. 14). Isso envolve dar e receber, sem placar e sem plateia. Cristãos de diferentes tradições entendem de maneiras distintas se o lava-pés deve ser um rito na igreja, mas todas ouvem o chamado ao serviço concreto. Jesus fecha com uma promessa simples: são bem-aventurados os que praticam o que sabem (v. 17)."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "LUK",
+       22,
+       24,
+       27
+      ],
+      "texto": "Na mesma ceia, os discípulos discutem quem é o maior. Jesus responde: \"eu estou entre vocês como aquele que serve\". O lava-pés mostra essa frase em ação."
+     },
+     {
+      "ref": [
+       "MRK",
+       10,
+       42,
+       45
+      ],
+      "texto": "\"O próprio Filho do Homem não veio para ser servido, mas para servir.\" É o sentido do lava-pés dito em uma frase, e mostra que o gesto resume a missão de Jesus."
+     },
+     {
+      "ref": [
+       "1SA",
+       25,
+       41,
+       41
+      ],
+      "texto": "Abigail se oferece \"para servir e lavar os pés dos servos\" de Davi. Lavar pés já era um gesto humilde conhecido em Israel, e Jesus o assume diante dos seus."
+     },
+     {
+      "ref": [
+       "LUK",
+       7,
+       44,
+       46
+      ],
+      "texto": "Uma mulher molhou os pés de Jesus com lágrimas e os enxugou com os cabelos. Jesus também aceitou ser servido, o que ajuda a pensar em quem recebe, e não só em quem dá."
+     },
+     {
+      "ref": [
+       "GAL",
+       5,
+       13,
+       14
+      ],
+      "texto": "Paulo pede: \"por meio do amor, sejam servos uns dos outros\". A liberdade que Cristo dá se expressa em serviço mútuo, como no lava-pés."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "Lavar os pés de visitantes era costume de hospitalidade no mundo antigo, e o Antigo Testamento já o menciona, como na visita a Abraão (Gn 18:4). O que surpreende em João 13 não é o gesto, mas quem o faz."
+    },
+    "pergunta": "O que lhe custa mais: servir ou ser servido? Que pedido de ajuda você tem adiado por orgulho ou vergonha?",
+    "pergunta_grupo": "Em que situações é mais difícil aceitar ajuda do que oferecê-la, e como a nossa comunidade pode tornar isso mais fácil?",
+    "pratica": "Hoje, faça um serviço discreto que ninguém vá notar. E aceite com um simples \"obrigado\" uma ajuda oferecida, sem recusar nem retribuir na hora.",
+    "oracao": "Senhor Jesus, tu te abaixaste com a toalha na mão. Ensina-me a servir sem esperar aplauso. Ensina-me também a receber, sem fugir da minha necessidade. Lava o que em mim precisa de cuidado e faz de mim alguém que ama como tu amaste. Amém.",
+    "frase": "Eu lhes dei um exemplo, para que vocês também façam como eu lhes fiz. (Jo 13:15)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na abertura e no contexto, \"antes da festa da Páscoa\" e \"última ceia\" são aceitáveis, mas o contexto diz que lavar os pés era tarefa que \"em geral cabia a um servo\" e que andavam \"com sandálias\"; o texto de João não afirma isso, e é apresentado como fato sem ressalva. Corrigir: suavizar para \"costumava caber\" ou atribuir ao contexto cultural geral.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Em Lucas 7:44-46 a mulher molha os pés de Jesus com lágrimas; a conexão diz que \"Jesus também aceitou ser servido\", o que é uma inferência razoável, mas o texto citado é uma comparação com Simão, não um comentário sobre receber serviço. Corrigir: dizer que Jesus acolhe o gesto dela e o contrasta com a falta de hospitalidade de Simão.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensino, a explicação sobre Pedro (\"achasse a cena inadequada, ou não suportasse ver o Mestre naquela posição\") é especulação, mas vem com \"talvez\", então está ressalvada. Sem necessidade de correção grave.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de 1 Samuel 25:41, a ideia de que lavar pés era \"gesto humilde conhecido em Israel\" está sustentada, mas vale notar que Abigail fala de se oferecer para servir os servos, o que reforça o paralelo.",
+     "A curiosidade traz a tag \"consenso\" e o costume de hospitalidade está bem apoiado em Gn 18:4; considerar citar também Lc 7:44 para reforçar.",
+     "Considerar usar Filipenses 2:5-8 (apoio) em alguma parte do ensino, já que ele aparece na lição mas não é explorado no texto."
+    ],
+    "conexoes": [
+     {
+      "ref": "LUK 22:24-27",
+      "sustenta": true,
+      "motivo": "O texto traz a discussão sobre quem é o maior e a frase \"eu estou entre vocês como aquele que serve\", citada corretamente."
+     },
+     {
+      "ref": "MRK 10:42-45",
+      "sustenta": true,
+      "motivo": "O v. 45 diz exatamente que o Filho do Homem veio para servir; a citação está fiel."
+     },
+     {
+      "ref": "1SA 25:41",
+      "sustenta": true,
+      "motivo": "Abigail diz estar pronta \"para servir e lavar os pés dos servos\" de Davi; a citação confere."
+     },
+     {
+      "ref": "LUK 7:44-46",
+      "sustenta": true,
+      "motivo": "A mulher molha os pés de Jesus com lágrimas e os enxuga com os cabelos; a ideia de Jesus receber serviço é inferência razoável."
+     },
+     {
+      "ref": "GAL 5:13-14",
+      "sustenta": true,
+      "motivo": "O v. 13 diz \"por meio do amor, sejam servos uns dos outros\" e fala da liberdade; a ligação com o lava-pés é adequada."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na abertura e no contexto, \"antes da festa da Páscoa\" e \"última ceia\" são aceitáveis, mas o contexto diz que lavar os pés era tarefa que \"em geral cabia a um servo\" e que andavam \"com sandálias\"; o texto de João não afirma isso, e é apresentado como fato sem ressalva. Corrigir: suavizar para \"costumava caber\" ou atribuir ao contexto cultural geral.",
+    "(leve) Em Lucas 7:44-46 a mulher molha os pés de Jesus com lágrimas; a conexão diz que \"Jesus também aceitou ser servido\", o que é uma inferência razoável, mas o texto citado é uma comparação com Simão, não um comentário sobre receber serviço. Corrigir: dizer que Jesus acolhe o gesto dela e o contrasta com a falta de hospitalidade de Simão.",
+    "(leve) No ensino, a explicação sobre Pedro (\"achasse a cena inadequada, ou não suportasse ver o Mestre naquela posição\") é especulação, mas vem com \"talvez\", então está ressalvada. Sem necessidade de correção grave."
+   ]
+  },
+  "3": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Palavras e raiva",
+    "passagem": [
+     "EPH",
+     4,
+     25,
+     32
+    ],
+    "apoio": [
+     [
+      "JAS",
+      3,
+      5,
+      10
+     ]
+    ],
+    "abertura": "Quase todo mundo já falou algo no calor do momento e se arrependeu depois. Paulo não pede que a gente finja que não sente raiva. Ele mostra como as palavras e a raiva podem servir ao bem de quem está por perto.",
+    "contexto": "Efésios 4 faz parte da parte prática da carta. Paulo já falou de unidade e agora fala do dia a dia da comunidade: como conversar, como trabalhar, como lidar com o conflito. A lista é concreta: mentira, raiva, furto, palavras torpes, amargura. Ele parte de um motivo simples: \"somos membros uns dos outros\" (v. 25). Se somos um só corpo, ferir o outro com a língua é ferir a si mesmo. Tiago, em outro texto, mostra o mesmo cuidado: a língua é pequena, mas pode acender um grande incêndio (Tg 3:5).",
+    "ensinamento": [
+     "Paulo começa pela verdade: \"abandonando a mentira, fale cada um a verdade com o seu próximo\" (v. 25). O motivo não é ter razão, e sim pertencer: somos membros uns dos outros. Uma comunidade onde ninguém confia no que o outro diz não consegue amar de verdade. Falar a verdade aqui não é jogar fatos na cara de alguém. É não enganar.",
+     "Depois vem a raiva: \"Irem-se, e não pequem.\" Não deixem o sol se pôr sobre a sua ira (v. 26). O texto não proíbe sentir raiva. Ele reconhece que ela existe e lhe põe limites: que ela não nos leve a pecar e que não fique guardada por dias. Paulo avisa que a raiva guardada dá lugar ao mal (v. 27). Mais adiante ele pede que amargura, fúria, gritaria e calúnia sejam afastadas (v. 31). Há uma diferença entre sentir raiva e deixar que ela governe a boca.",
+     "O critério para as palavras é muito prático: \"apenas a que for boa para a edificação, conforme a necessidade, para que transmita graça aos que ouvem\" (v. 29). A pergunta não é só ‘isto é verdade?’, mas ‘isto ajuda quem vai ouvir?’. E o fundamento é o perdão recebido: \"perdoando-se mutuamente, assim como Deus também os perdoou em Cristo\" (v. 32). Tiago lembra que a mesma boca pode abençoar e ferir (Tg 3:9-10). Por isso o cuidado com as palavras é um treino diário, não um esforço de uma vez só."
+    ],
+    "palavra_chave": {
+     "termo": "Edificação (grego oikodomḗ)",
+     "texto": "A palavra traduzida por \"edificação\" (v. 29) vem do vocabulário de construir uma casa. Paulo a usa em outras cartas para falar de fortalecer a comunidade. Falar para edificar é tratar as palavras como tijolos: elas podem levantar alguém ou derrubar."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "JAS",
+       1,
+       19,
+       20
+      ],
+      "texto": "\"Pronto para ouvir, tardio para falar e tardio para se irar.\" Tiago dá a mesma ordem de Paulo: primeiro escutar, depois falar, e deixar a ira por último, pois ela não produz a justiça de Deus."
+     },
+     {
+      "ref": [
+       "ZEC",
+       8,
+       16,
+       17
+      ],
+      "texto": "\"Falem a verdade cada um com o seu próximo.\" Paulo retoma um mandato antigo do povo de Deus. Falar a verdade não é novidade cristã, é parte de viver em comunidade desde sempre."
+     },
+     {
+      "ref": [
+       "PRO",
+       12,
+       18,
+       18
+      ],
+      "texto": "O provérbio contrasta quem fala sem pensar, como golpes de espada, com a língua dos sábios, que traz cura. É a mesma pergunta de Paulo: minha palavra fere ou cura?"
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       23,
+       24
+      ],
+      "texto": "Jesus pede que a pessoa deixe a oferta no altar e vá primeiro se reconciliar com o irmão. Reconciliar vem antes, e isso combina com não deixar o sol se pôr sobre a ira."
+     },
+     {
+      "ref": [
+       "PRO",
+       29,
+       11,
+       11
+      ],
+      "texto": "O sábio \"se mantém sob controle\", enquanto o tolo dá vazão a toda a sua ira. O provérbio não nega a raiva, mas diz que ela precisa de limites."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A frase \"Irem-se, e não pequem\" (v. 26) lembra o Salmo 4:4, e muitos estudiosos veem ali uma citação. Leitores discutem se Paulo a toma como ordem ou como permissão. De qualquer forma, o foco do texto está no limite: a raiva não deve levar ao pecado nem durar."
+    },
+    "pergunta": "Que raiva você tem guardado há dias, e o que seria um primeiro passo para não deixá-la crescer?",
+    "pergunta_grupo": "Como a comunidade pode criar um ambiente em que dá para falar a verdade e discordar sem ferir?",
+    "pratica": "Antes de falar numa conversa difícil hoje, pare e pergunte: isto ajuda quem vai ouvir? Se não, espere um pouco ou diga de outro modo.",
+    "oracao": "Deus, tu conheces a minha raiva e as minhas palavras duras. Ensina-me a falar a verdade com cuidado e a não guardar mágoa. Que a minha boca construa e traga graça a quem me ouve. Amém.",
+    "frase": "Que saia da boca apenas a palavra boa para edificar, que transmita graça. (Ef 4:29)",
+    "chave": [
+     "EPH",
+     4,
+     29
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na conexão de Tiago 1:19-20, a lição diz que Tiago dá \"a mesma ordem de Paulo: primeiro escutar, depois falar\". Efésios 4:25-32 não traz essa ordem (ouvir, falar, irar); trata de verdade, limite da ira e palavras edificantes. Reformular para dizer que Tiago e Paulo compartilham a preocupação com a ira, sem afirmar a mesma ordem.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A palavra-chave afirma que Paulo usa oikodomḗ \"em outras cartas para falar de fortalecer a comunidade\". Isso é verdadeiro, mas não está nos textos fornecidos, e a imagem de \"tijolos\" é construção da lição. Indicar que é uma ilustração e, se possível, citar uma referência (por exemplo, 1Co 14:26).",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que a lista inclui \"mentira, raiva, furto, palavras torpes, amargura\", mas o texto não contém uma \"lista\" com essa ordem; é só uma síntese. Aceitável, mas poderia dizer \"os temas incluem\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que o texto \"não proíbe sentir raiva\" e que a raiva \"não fique guardada por dias\". O texto fala de não deixar o sol se pôr sobre a ira, ou seja, no mesmo dia. Corrigir \"por dias\" para \"de um dia para o outro\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, mencionar que a Bíblia Portuguesa Mundial traz no Salmo 4:4 \"Tremam de temor\" (e não \"irem-se\"), o que ajuda a explicar por que o debate sobre a citação existe.",
+     "Em Provérbios 29:11 a lição coloca \"se mantém sob controle\" entre aspas; está fiel ao texto, mas a frase seguinte poderia ressalvar que o provérbio não fala diretamente de limites à raiva, e sim de controle."
+    ],
+    "conexoes": [
+     {
+      "ref": "JAS 1:19-20",
+      "sustenta": true,
+      "motivo": "O texto diz pronto para ouvir, tardio para falar e para se irar, e que a ira não produz a justiça de Deus. O elo com Paulo é na ira e nas palavras, mas \"mesma ordem de Paulo\" é exagero leve."
+     },
+     {
+      "ref": "ZEC 8:16-17",
+      "sustenta": true,
+      "motivo": "Zacarias 8:16 traz \"falem a verdade cada um com o seu próximo\", e Paulo em Ef 4:25 retoma essa ordem em termos muito próximos."
+     },
+     {
+      "ref": "PRO 12:18",
+      "sustenta": true,
+      "motivo": "Contrasta a fala irrefletida, como golpes de espada, com a língua dos sábios que traz cura; liga bem com a pergunta sobre palavras que ferem ou curam."
+     },
+     {
+      "ref": "MAT 5:23-24",
+      "sustenta": true,
+      "motivo": "Jesus manda reconciliar-se primeiro com o irmão antes de ofertar, o que combina com a urgência de não deixar o sol se pôr sobre a ira."
+     },
+     {
+      "ref": "PRO 29:11",
+      "sustenta": true,
+      "motivo": "O tolo dá vazão a toda a sua ira e o sábio se mantém sob controle; a ligação com a ira que precisa de limites é razoável."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na conexão de Tiago 1:19-20, a lição diz que Tiago dá \"a mesma ordem de Paulo: primeiro escutar, depois falar\". Efésios 4:25-32 não traz essa ordem (ouvir, falar, irar); trata de verdade, limite da ira e palavras edificantes. Reformular para dizer que Tiago e Paulo compartilham a preocupação com a ira, sem afirmar a mesma ordem.",
+    "(leve) A palavra-chave afirma que Paulo usa oikodomḗ \"em outras cartas para falar de fortalecer a comunidade\". Isso é verdadeiro, mas não está nos textos fornecidos, e a imagem de \"tijolos\" é construção da lição. Indicar que é uma ilustração e, se possível, citar uma referência (por exemplo, 1Co 14:26).",
+    "(leve) O contexto diz que a lista inclui \"mentira, raiva, furto, palavras torpes, amargura\", mas o texto não contém uma \"lista\" com essa ordem; é só uma síntese. Aceitável, mas poderia dizer \"os temas incluem\".",
+    "(leve) O ensinamento diz que o texto \"não proíbe sentir raiva\" e que a raiva \"não fique guardada por dias\". O texto fala de não deixar o sol se pôr sobre a ira, ou seja, no mesmo dia. Corrigir \"por dias\" para \"de um dia para o outro\"."
+   ]
+  },
+  "1": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "O amor paciente",
+    "passagem": [
+     "1CO",
+     13,
+     1,
+     13
+    ],
+    "apoio": [
+     [
+      "ROM",
+      12,
+      9,
+      10
+     ]
+    ],
+    "abertura": "Você provavelmente já ouviu este texto em um casamento. Mas ele não nasceu para casais no altar. Foi escrito para uma igreja cheia de rivalidades. Leia os versículos 4 a 7 com o seu nome no lugar de ‘amor’ e repare onde a leitura tropeça.",
+    "contexto": "Paulo escreve aos cristãos de Corinto, uma comunidade dividida. Em 1 Coríntios 1:10-12, ele ouve falar de contendas: um dizia ‘Eu sigo Paulo’, outro ‘Eu sigo Apolo’. Havia também disputa sobre dons e conhecimento. No capítulo 13, Paulo mostra que dons espetaculares, como línguas, profecia, fé e até sacrifícios, sem amor, não valem nada (v. 1-3). Depois descreve o amor com uma lista de atitudes (v. 4-7). Não é um sentimento vago. É um jeito de tratar as pessoas, em especial quem convive conosco e nos irrita.",
+    "ensinamento": [
+     "Paulo começa com o que parece impressionante: línguas, profecia, conhecimento, fé, generosidade. Mesmo assim, diz: \"não tiver amor, eu nada sou\" (v. 2). Para uma igreja que disputava prestígio espiritual, a frase é dura. O que importa não é o quanto se faz de visível, mas a qualidade do amor que move a vida.",
+     "Depois vem a lista: \"O amor é paciente e é bondoso\" (v. 4). Quase tudo o que segue é dito pelo que o amor não faz: não inveja, não se vangloria, não busca os próprios interesses, não se irrita, não leva em conta o mal (v. 4-5). Paulo descreve o amor em ações do dia a dia. Por isso o exercício de pôr o próprio nome no lugar de ‘amor’ ajuda tanto: ele mostra, sem culpa e com honestidade, em qual atitude temos mais a crescer. Cresce-se por passos, não de uma vez.",
+     "O trecho termina olhando para frente. Hoje vemos \"em um espelho, de forma obscura\" (v. 12), e conhecemos só em parte. Profecias e conhecimento passam, mas \"o maior destes é o amor\" (v. 13). Romanos 12:9-10 reforça isso com palavras simples: amor sem hipocrisia, afeto fraterno, honra mútua. Amar de verdade é treino diário, feito de paciência, bondade e verdade, e não de discursos."
+    ],
+    "palavra_chave": {
+     "termo": "Paciente (grego makrothymeō)",
+     "texto": "A palavra traduzida por \"paciente\" (v. 4) une a ideia de ‘longo’ e de ‘ânimo’. Dá a imagem de alguém que demora a se irritar, de fôlego longo diante de pessoas difíceis. É a mesma ideia da descrição de Deus como \"tardio em irar-se\" (Êx 34:6)."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "1CO",
+       1,
+       10,
+       12
+      ],
+      "texto": "Paulo já tinha denunciado as divisões e contendas em Corinto: ‘Eu sigo Paulo’, ‘Eu sigo Apolo’. O hino do amor responde diretamente a essa igreja briguenta."
+     },
+     {
+      "ref": [
+       "1CO",
+       8,
+       1,
+       1
+      ],
+      "texto": "\"O conhecimento ensoberbece, mas o amor edifica.\" Paulo já vinha tratando esse tema com os coríntios, e no capítulo 13 ele o retoma ao dizer que conhecimento sem amor não basta."
+     },
+     {
+      "ref": [
+       "COL",
+       3,
+       12,
+       14
+      ],
+      "texto": "Paulo fala de bondade, mansidão, perseverança e perdão, e diz que, acima de tudo, devemos andar \"em amor, que é o vínculo da perfeição\". O amor aparece como algo que se veste e que une os outros gestos."
+     },
+     {
+      "ref": [
+       "PRO",
+       10,
+       12,
+       12
+      ],
+      "texto": "\"O ódio desperta contendas, mas o amor cobre todas as transgressões.\" É uma versão curta do ‘tudo suporta’ de Paulo: o amor não alimenta a briga."
+     },
+     {
+      "ref": [
+       "EXO",
+       34,
+       6,
+       6
+      ],
+      "texto": "Deus é descrito como \"tardio em irar-se e abundante em bondade\". A paciência e a bondade do amor, citadas por Paulo, começam no próprio caráter de Deus."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O capítulo 13 fica no meio de uma discussão sobre os dons espirituais (capítulos 12 a 14). Muitos estudiosos notam que ele não é um parêntese poético solto, mas parte do argumento: os dons só servem à comunidade quando movidos pelo amor."
+    },
+    "pergunta": "Ao pôr seu nome no lugar de ‘amor’ nos versículos 4 a 7, em qual atitude você mais precisa crescer?",
+    "pergunta_grupo": "Que diferença faz ler 1 Coríntios 13 como texto para uma igreja dividida, e não só como texto para casamentos?",
+    "pratica": "Escolha hoje uma única atitude da lista de 1 Coríntios 13:4-7. Anote como ela poderia aparecer em uma conversa difícil e tente praticá-la uma vez.",
+    "oracao": "Deus paciente, tu és tardio em irar-te e abundante em bondade. Mostra-me, sem me envergonhar, onde meu amor ainda é curto. Ensina-me a ouvir, a esperar e a servir. Que eu aprenda a amar com atitudes, a cada dia. Amém.",
+    "frase": "O amor é paciente e é bondoso. (1Co 13:4)",
+    "chave": [
+     "1CO",
+     13,
+     4
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na palavra-chave, \"makrothymeō\" é apresentado como se a etimologia (‘longo’ + ‘ânimo’) e a ligação com Êx 34:6 fossem certas; o texto em português não mostra isso e a ligação com o hebraico é inferência. Suavize com ‘literalmente’ e ‘o hebraico de Êx 34:6 expressa ideia semelhante’.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, a citação \"não tiver amor, eu nada sou\" (v. 2) é um recorte; o texto diz \"mas não tiver amor, eu nada sou\". Ajuste para citar com \"mas\" ou sem aspas.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Provérbios 10:12, dizer que é versão curta do ‘tudo suporta’ é aproximação um pouco frouxa; ‘cobre todas as transgressões’ se liga mais a ‘não leva em conta o mal’.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Êxodo 34:6, incluir ‘e verdade’ na citação, pois o versículo diz ‘abundante em bondade e verdade’ e isso reforça a ligação com 1Co 13:6.",
+     "Dizer no ensinamento que o amor é descrito ‘quase todo’ pelo que não faz é correto, mas pode citar ‘tudo sofre, tudo crê, tudo espera, tudo suporta’ (v. 7) como parte positiva."
+    ],
+    "conexoes": [
+     {
+      "ref": "1CO 1:10-12",
+      "sustenta": true,
+      "motivo": "O texto mostra divisões, contendas e os lemas ‘Eu sigo Paulo’ e ‘Eu sigo Apolo’, o que sustenta o contexto de igreja dividida."
+     },
+     {
+      "ref": "1CO 8:1",
+      "sustenta": true,
+      "motivo": "O versículo diz ‘O conhecimento ensoberbece, mas o amor edifica’, e o tema conhecimento versus amor aparece também em 13:2 e 13:8."
+     },
+     {
+      "ref": "COL 3:12-14",
+      "sustenta": true,
+      "motivo": "Cita bondade, mansidão, perseverança, perdão e ‘andem em amor, que é o vínculo da perfeição’, como a lição descreve."
+     },
+     {
+      "ref": "PRO 10:12",
+      "sustenta": true,
+      "motivo": "O versículo diz que o ódio desperta contendas e o amor cobre as transgressões; a ligação com o amor que não alimenta a briga e não leva em conta o mal é razoável."
+     },
+     {
+      "ref": "EXO 34:6",
+      "sustenta": true,
+      "motivo": "Descreve Deus como ‘tardio em irar-se e abundante em bondade’, o que fundamenta a paciência e a bondade como traços do caráter de Deus."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na palavra-chave, \"makrothymeō\" é apresentado como se a etimologia (‘longo’ + ‘ânimo’) e a ligação com Êx 34:6 fossem certas; o texto em português não mostra isso e a ligação com o hebraico é inferência. Suavize com ‘literalmente’ e ‘o hebraico de Êx 34:6 expressa ideia semelhante’.",
+    "(leve) No ensinamento, a citação \"não tiver amor, eu nada sou\" (v. 2) é um recorte; o texto diz \"mas não tiver amor, eu nada sou\". Ajuste para citar com \"mas\" ou sem aspas.",
+    "(leve) Na conexão de Provérbios 10:12, dizer que é versão curta do ‘tudo suporta’ é aproximação um pouco frouxa; ‘cobre todas as transgressões’ se liga mais a ‘não leva em conta o mal’."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

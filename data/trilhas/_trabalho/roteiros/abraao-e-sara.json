@@ -1,0 +1,616 @@
+{
+ "slug": "abraao-e-sara",
+ "title": "Abraão e Sara",
+ "family": "historias",
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#4a3b2a",
+  "#6e5940",
+  "#f1e1c0"
+ ],
+ "cover": "colinas",
+ "minutes": 12,
+ "description": "Oito cenas da vida de um casal que saiu sem mapa, errou pelo caminho, riu da promessa, esperou décadas e terminou como estrangeiro numa terra prometida.",
+ "need": "Você está esperando algo que demora, ou recomeçando longe do que conhecia.",
+ "introducao": "A história de Israel começa com um casal idoso, sem filhos, que ouve um chamado para sair de casa. Abraão e Sara não são heróis de bronze: mentem por medo, tentam apressar a promessa por conta própria, riem quando ouvem que terão um filho. Mesmo assim, o Novo Testamento chama Abraão de pai de todos os que creem. Esta trilha acompanha o casal de Harã até a caverna de Macpela, sem esconder os tropeços, e pergunta o que significa confiar em Deus quando a promessa demora décadas, e como se vive como estrangeiro numa terra que ainda não é sua.",
+ "levar": [
+  "Ver a fé de Abraão e Sara como caminho com tropeços, e não como confiança sem falhas.",
+  "Aprender a esperar e a interceder com honestidade, levando a Deus as próprias queixas.",
+  "Ligar a promessa feita a Abraão às famílias da terra que ela queria alcançar."
+ ],
+ "encerramento": "Você andou com Abraão e Sara de Harã a Macpela. Eles erraram, riram, esperaram e voltaram a confiar, e morreram ainda como estrangeiros. A promessa não dependeu da perfeição deles, e sim da fidelidade de quem prometeu. Leve essa lembrança para a sua própria espera.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Sair sem mapa",
+   "passagem": [
+    "GEN",
+    12,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     8,
+     10
+    ]
+   ],
+   "chave": [
+    "GEN",
+    12,
+    2
+   ],
+   "foco": "Deus chama Abrão a deixar terra, parentes e casa do pai, e liga a bênção dele a todas as famílias da terra. Explore como Hebreus lê essa saída como fé que caminha sem ver o destino. Que segurança você teria dificuldade de deixar?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      2,
+      4
+     ],
+     "por_que": "Estêvão relembra o chamado: Deus apareceu a Abraão na Mesopotâmia e disse que saísse para uma terra que lhe mostraria."
+    },
+    {
+     "ref": [
+      "JOS",
+      24,
+      2,
+      3
+     ],
+     "por_que": "Antes do chamado, a família de Terá servia a outros deuses; foi Deus quem tirou Abraão de além do Rio e o conduziu."
+    },
+    {
+     "ref": [
+      "ISA",
+      51,
+      1,
+      2
+     ],
+     "por_que": "Isaías manda olhar para Abraão e Sara: ele era um só quando Deus o chamou, abençoou e multiplicou."
+    },
+    {
+     "ref": [
+      "ACT",
+      3,
+      25,
+      26
+     ],
+     "por_que": "Pedro cita a promessa a Abraão, todas as famílias da terra abençoadas, e diz que Deus enviou Jesus para abençoar."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      6,
+      9
+     ],
+     "por_que": "Paulo diz que a promessa 'em você todas as nações serão abençoadas' já anunciava o evangelho aos gentios."
+    }
+   ]
+  },
+  {
+   "titulo": "O medo no Egito",
+   "passagem": [
+    "GEN",
+    12,
+    10,
+    20
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    12,
+    18
+   ],
+   "foco": "Logo depois do chamado, Abrão mente sobre Sarai por medo e a expõe ao risco; é o faraó quem o repreende. A lição mostra que a Bíblia não esconde as falhas dos seus heróis e que Deus protege Sarai mesmo assim. Onde o medo leva você a proteger a si mesmo à custa de outra pessoa?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      20,
+      2,
+      7
+     ],
+     "por_que": "Abraão repete a mesma mentira em Gerar, e de novo Deus intervém para proteger Sara, desta vez falando ao rei em sonho."
+    },
+    {
+     "ref": [
+      "GEN",
+      26,
+      6,
+      11
+     ],
+     "por_que": "Isaque, filho de Abraão, mente sobre Rebeca pelo mesmo medo, e outro rei estrangeiro o repreende."
+    },
+    {
+     "ref": [
+      "PRO",
+      29,
+      25,
+      25
+     ],
+     "por_que": "Provérbios dá nome ao que aconteceu no Egito: o medo dos homens é armadilha, e quem confia no SENHOR está seguro."
+    },
+    {
+     "ref": [
+      "PSA",
+      105,
+      12,
+      15
+     ],
+     "por_que": "O salmo lembra os patriarcas estrangeiros e poucos, e diz que Deus repreendeu reis por causa deles."
+    },
+    {
+     "ref": [
+      "GEN",
+      16,
+      1,
+      6
+     ],
+     "por_que": "Outra falha do casal: Sarai e Abrão tentam conseguir o filho por meio de Agar, e a serva acaba maltratada e foge."
+    }
+   ]
+  },
+  {
+   "titulo": "Nem um fio de sandália",
+   "passagem": [
+    "GEN",
+    14,
+    17,
+    24
+   ],
+   "apoio": [
+    [
+     "HEB",
+     7,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "GEN",
+    14,
+    23
+   ],
+   "foco": "Depois de resgatar Ló, Abrão recebe pão, vinho e bênção de Melquisedeque e recusa os bens oferecidos pelo rei de Sodoma. A lição liga gratidão e liberdade diante do dinheiro, e Hebreus retoma a figura de Melquisedeque. De quem você aceitaria um presente que depois cobraria a sua lealdade?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      14,
+      13,
+      16
+     ],
+     "por_que": "O que vem antes do encontro: Abrão reúne seus homens, persegue os reis e traz de volta Ló, as mulheres e os bens."
+    },
+    {
+     "ref": [
+      "PSA",
+      110,
+      4,
+      4
+     ],
+     "por_que": "O salmo fala de um sacerdote para sempre segundo a ordem de Melquisedeque, a figura que Hebreus retoma."
+    },
+    {
+     "ref": [
+      "2KI",
+      5,
+      15,
+      16
+     ],
+     "por_que": "Como Abrão diante do rei de Sodoma, Eliseu recusa o presente de Naamã: 'não receberei nada'."
+    },
+    {
+     "ref": [
+      "DAN",
+      5,
+      17,
+      17
+     ],
+     "por_que": "Daniel diz ao rei que fique com os presentes, e mesmo assim faz o que lhe foi pedido: serviço sem preço."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      6
+     ],
+     "por_que": "Livres do amor ao dinheiro e contentes com o que têm, porque Deus prometeu não abandonar."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      6,
+      10
+     ],
+     "por_que": "Piedade com contentamento é grande lucro; o amor ao dinheiro é raiz de muitos males."
+    }
+   ]
+  },
+  {
+   "titulo": "Conte as estrelas",
+   "passagem": [
+    "GEN",
+    15,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "ROM",
+     4,
+     18,
+     22
+    ]
+   ],
+   "chave": [
+    "GEN",
+    15,
+    6
+   ],
+   "foco": "Abrão leva a Deus a sua queixa honesta: continua sem filho. Deus o leva para fora, mostra as estrelas, e Abrão crê; Paulo usa esse versículo para falar de fé que é creditada como justiça. Que diferença faz poder reclamar com Deus antes de confiar?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ROM",
+      4,
+      1,
+      5
+     ],
+     "por_que": "Paulo cita 'Abraão creu em Deus, e isso lhe foi imputado como justiça' para falar de fé, e não de obras."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      21,
+      23
+     ],
+     "por_que": "Tiago cita o mesmo versículo e mostra a fé de Abraão cooperando com as obras; ele foi chamado amigo de Deus."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      11,
+      12
+     ],
+     "por_que": "De um só homem, já quase morto, vieram descendentes tão numerosos como as estrelas do céu."
+    },
+    {
+     "ref": [
+      "PSA",
+      147,
+      4,
+      5
+     ],
+     "por_que": "O Deus que mostrou as estrelas a Abrão é o que conta o número delas e chama cada uma pelo nome."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      26,
+      26
+     ],
+     "por_que": "Levantem os olhos e vejam quem criou as estrelas: ele chama a todas pelo nome e nenhuma falta."
+    }
+   ]
+  },
+  {
+   "titulo": "Negociar com Deus",
+   "passagem": [
+    "GEN",
+    18,
+    20,
+    33
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    18,
+    25
+   ],
+   "foco": "Abraão intercede por Sodoma e insiste, de cinquenta a dez justos, apelando à justiça do próprio Deus. A lição mostra uma oração ousada e respeitosa, que pede misericórdia por gente que não é da família. Por quem você ainda não teve coragem de interceder com insistência?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      19,
+      27,
+      29
+     ],
+     "por_que": "No dia seguinte Abraão vê a fumaça; o texto diz que Deus se lembrou de Abraão e tirou Ló da destruição."
+    },
+    {
+     "ref": [
+      "JER",
+      5,
+      1,
+      1
+     ],
+     "por_que": "Deus manda procurar em Jerusalém um só homem que pratique a justiça: então perdoaria a cidade."
+    },
+    {
+     "ref": [
+      "EZK",
+      22,
+      30,
+      30
+     ],
+     "por_que": "Deus buscou alguém que se colocasse na brecha em favor da terra, e não encontrou ninguém."
+    },
+    {
+     "ref": [
+      "EXO",
+      32,
+      11,
+      14
+     ],
+     "por_que": "Moisés intercede como Abraão, apelando a Deus pelo seu nome e pela promessa feita a Abraão, Isaque e Israel."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      16,
+      18
+     ],
+     "por_que": "A oração insistente de um justo é eficaz: Tiago lembra Elias, homem de natureza igual à nossa."
+    },
+    {
+     "ref": [
+      "2PE",
+      2,
+      6,
+      9
+     ],
+     "por_que": "Pedro lembra Sodoma e Gomorra e o justo Ló livrado: o Senhor sabe livrar os piedosos da provação."
+    }
+   ]
+  },
+  {
+   "titulo": "Deus me fez rir",
+   "passagem": [
+    "GEN",
+    21,
+    1,
+    7
+   ],
+   "apoio": [
+    [
+     "GEN",
+     21,
+     14,
+     19
+    ],
+    [
+     "LUK",
+     1,
+     36,
+     37
+    ]
+   ],
+   "chave": [
+    "GEN",
+    21,
+    6
+   ],
+   "foco": "Isaque nasce como Deus tinha dito, e o nome dele lembra o riso; o riso de incredulidade de Sara vira alegria partilhada. A lição não esquece Hagar e o menino Ismael, que logo depois são mandados embora e também são ouvidos por Deus no deserto. Que alegria inesperada você pode contar, e quem ficou à margem da sua festa?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      18,
+      10,
+      15
+     ],
+     "por_que": "Sara ri escondida atrás da tenda, e Deus pergunta: existe alguma coisa difícil demais para o SENHOR?"
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      15,
+      19
+     ],
+     "por_que": "Antes de Sara, Abraão também ri da promessa, e Deus já dá o nome do menino: Isaque."
+    },
+    {
+     "ref": [
+      "GEN",
+      16,
+      8,
+      13
+     ],
+     "por_que": "Agar já tinha encontrado Deus no deserto: o SENHOR ouviu a sua aflição, e ela o chama de Deus que vê."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      1,
+      3
+     ],
+     "por_que": "Quando Deus restaurou Sião, a boca do povo se encheu de riso: o SENHOR fez grandes coisas por nós."
+    },
+    {
+     "ref": [
+      "PSA",
+      113,
+      7,
+      9
+     ],
+     "por_que": "Deus levanta o pobre do pó e estabelece a mulher estéril em seu lar como alegre mãe de filhos."
+    },
+    {
+     "ref": [
+      "ISA",
+      54,
+      1,
+      1
+     ],
+     "por_que": "'Cante, ó estéril': Isaías usa a imagem da mulher sem filhos que irrompe em alegria."
+    }
+   ]
+  },
+  {
+   "titulo": "Um túmulo na terra prometida",
+   "passagem": [
+    "GEN",
+    23,
+    1,
+    20
+   ],
+   "apoio": [
+    [
+     "HEB",
+     11,
+     13,
+     16
+    ]
+   ],
+   "chave": [
+    "GEN",
+    23,
+    4
+   ],
+   "foco": "Sara morre, Abraão chora por ela e negocia com os heteus um lugar para sepultá-la, apresentando-se como estrangeiro e peregrino. O primeiro pedaço da terra prometida que ele possui é um túmulo; Hebreus diz que eles morreram sem receber as promessas, vendo-as de longe. Como você vive promessas que talvez só veja de longe?",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      4,
+      5
+     ],
+     "por_que": "Deus não deu a Abraão herança na terra, nem o espaço de um pé, mas prometeu: o túmulo de Sara é o primeiro pedaço."
+    },
+    {
+     "ref": [
+      "GEN",
+      50,
+      12,
+      13
+     ],
+     "por_que": "Gerações depois, Jacó é sepultado na mesma caverna de Macpela que Abraão comprou de Efrom, o hitita."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      12,
+      12
+     ],
+     "por_que": "O salmista ora entre lágrimas e diz: sou estrangeiro e peregrino contigo, como meus antepassados."
+    },
+    {
+     "ref": [
+      "1CH",
+      29,
+      15,
+      15
+     ],
+     "por_que": "Davi repete a fala de Abraão: somos estrangeiros e peregrinos diante de ti, e nossos dias são como sombra."
+    },
+    {
+     "ref": [
+      "1PE",
+      2,
+      11,
+      11
+     ],
+     "por_que": "Pedro chama os cristãos de estrangeiros e peregrinos, como Abraão se apresentou aos heteus."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      20,
+      21
+     ],
+     "por_que": "Paulo diz que a cidadania dos que creem está nos céus, de onde aguardam o Salvador."
+    }
+   ]
+  },
+  {
+   "titulo": "Isaque e Ismael junto ao pai",
+   "passagem": [
+    "GEN",
+    25,
+    7,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "GEN",
+    25,
+    8
+   ],
+   "foco": "Abraão morre em boa velhice, e os dois filhos, Isaque e Ismael, separados por uma história dolorosa, o sepultam juntos ao lado de Sara. Depois, Deus abençoa Isaque. A lição pergunta o que a morte de alguém pode reaproximar e como você quer ser lembrado pelos que ficam.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      15,
+      15
+     ],
+     "por_que": "Deus tinha prometido: você irá para os seus pais em paz e será sepultado em boa velhice. A promessa se cumpre."
+    },
+    {
+     "ref": [
+      "GEN",
+      35,
+      27,
+      29
+     ],
+     "por_que": "A cena se repete: Isaque morre velho e cheio de dias, e os dois filhos rivais, Esaú e Jacó, o sepultam juntos."
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      20,
+      21
+     ],
+     "por_que": "Deus diz que ouviu Abraão quanto a Ismael e o abençoou, embora a aliança siga por Isaque."
+    },
+    {
+     "ref": [
+      "GEN",
+      26,
+      2,
+      5
+     ],
+     "por_que": "Depois da morte de Abraão, Deus aparece a Isaque e confirma o juramento feito ao pai."
+    },
+    {
+     "ref": [
+      "PSA",
+      133,
+      1,
+      1
+     ],
+     "por_que": "Como é bom e agradável que os irmãos vivam juntos em união: Isaque e Ismael se encontram junto ao túmulo."
+    },
+    {
+     "ref": [
+      "LUK",
+      20,
+      37,
+      38
+     ],
+     "por_que": "Jesus lembra que Deus se chama Deus de Abraão, Isaque e Jacó, e não é Deus de mortos, mas de vivos."
+    }
+   ]
+  }
+ ]
+}

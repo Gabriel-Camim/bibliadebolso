@@ -1,0 +1,26 @@
+{
+ "tipo": "criticar",
+ "pedidos": 12,
+ "estimativa": 0.1481,
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ },
+ "recebido": true,
+ "ids": [
+  "criticar__jose-do-poco-ao-palacio__4__2",
+  "criticar__jose-do-poco-ao-palacio__2__2",
+  "criticar__jonas-o-profeta-que-fugiu__2__2",
+  "criticar__jose-do-poco-ao-palacio__6__2",
+  "criticar__jose-do-poco-ao-palacio__1__2",
+  "criticar__jonas-o-profeta-que-fugiu__0__2",
+  "criticar__jonas-o-profeta-que-fugiu__3__2",
+  "criticar__jose-do-poco-ao-palacio__3__2",
+  "criticar__jose-do-poco-ao-palacio__5__2",
+  "criticar__jonas-o-profeta-que-fugiu__1__2",
+  "criticar__jose-do-poco-ao-palacio__0__2",
+  "criticar__jose-do-poco-ao-palacio__7__2"
+ ],
+ "gasto_real": 0.1107,
+ "falhas": []
+}

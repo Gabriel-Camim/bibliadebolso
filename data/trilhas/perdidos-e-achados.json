@@ -1,0 +1,158 @@
+{
+  "slug": "perdidos-e-achados",
+  "title": "Perdidos e achados",
+  "family": "parabolas",
+  "category": "jesus",
+  "icon": "search",
+  "cover": "ovelha",
+  "colors": ["#3d3a5c", "#5b5784", "#efe2b8"],
+  "minutes": 12,
+  "level": "Profundo",
+  "need": "Você já se sentiu longe, esquecido ou de fora, ou já torceu o nariz para quem voltou.",
+  "description": "Cinco lições sobre Lucas 15 e o encontro com Zaqueu: um Deus que procura, que acende a candeia, que corre e que se convida para jantar.",
+  "introducao": "Lucas 15 começa com uma reclamação. Cobradores de impostos e pecadores se aproximavam de Jesus para ouvi-lo, e os fariseus e escribas murmuravam: \"Este homem recebe pecadores e come com eles.\" Jesus não responde com um argumento. Responde com três histórias seguidas, todas com a mesma forma: algo se perde, alguém procura, e no fim há festa. Esta trilha lê as três devagar e termina em Jericó, onde a mesma lógica sai da parábola e entra na casa de um homem real. A pergunta que atravessa as cinco lições não é só \"eu estou perdido?\", mas também \"como eu reajo quando alguém é encontrado?\".",
+  "levar": [
+    "Ver as parábolas de Lucas 15 como resposta a uma pergunta concreta, e não como histórias soltas.",
+    "Reconhecer em você tanto o filho que foi embora quanto o que ficou em casa.",
+    "Ligar essas histórias a imagens que atravessam a Bíblia: o pastor que busca, o pai que corre, a mesa aberta."
+  ],
+  "encerramento": "Você caminhou de uma ovelha a um cobrador de impostos em cima de uma árvore. Em todas as cenas quem toma a iniciativa é quem procura. Que essa lógica mude também o jeito como você olha para quem ainda está longe.",
+  "closing": ["LUK", 19, 10, "A trilha termina onde Jesus resume a própria missão: buscar e salvar o que estava perdido."],
+  "next": "aprender-a-perdoar",
+  "lessons": [
+    {
+      "titulo": "A ovelha que não voltou sozinha",
+      "passagem": ["LUK", 15, 1, 7],
+      "chave": ["LUK", 15, 7],
+      "apoio": [["MAT", 18, 12, 14]],
+      "abertura": "Pense na última vez que você perdeu algo importante: as chaves, um documento, uma pessoa de vista numa multidão. Tudo o mais para. Jesus começa as três parábolas de Lucas 15 com esse sentimento, mas troca o ponto de vista: quem está aflito não é a ovelha, é o pastor.",
+      "contexto": "O capítulo abre com uma cena de mesa. Cobradores de impostos, vistos como colaboradores de Roma e muitas vezes desonestos, e pessoas conhecidas como pecadoras se aproximavam para ouvir Jesus. Fariseus e escribas, que levavam a sério a pureza da mesa, murmuravam porque ele comia com eles (v. 1-2). A parábola é a resposta. Mateus conta uma versão parecida (Mt 18:12-14), mas lá o assunto é o cuidado com os \"pequeninos\" da comunidade; em Lucas, é a alegria de Deus quando alguém volta.",
+      "ensinamento": [
+        "A pergunta de Jesus é retórica: \"Qual de vocês... não deixaria as noventa e nove?\" (v. 4). Na prática, muitos pastores não deixariam. Arriscar o rebanho por uma ovelha parece má administração. É justamente aí que a parábola surpreende: ela descreve um amor que não faz conta de custo e benefício. A ovelha não é procurada porque vale mais, mas porque é dele.",
+        "Repare nos verbos. O pastor vai atrás \"até encontrá-la\", coloca nos ombros, chega em casa e chama os vizinhos (v. 4-6). A ovelha não faz nada além de ser encontrada. Ela não volta sozinha, não conhece o caminho, não é carregada de volta como castigo, mas com alegria. Esse é o centro: o arrependimento, no v. 7, aparece depois de ser encontrado, como resposta a um amor que chegou primeiro.",
+        "A frase final tem uma ponta de ironia: mais alegria por um pecador que se arrepende do que por \"noventa e nove justos que não precisam de arrependimento\" (v. 7). Jesus fala para quem murmurava. Quem se acha entre os noventa e nove corre o risco de não entender a festa. A parábola convida a duas coisas: deixar-se carregar quando estamos longe, e alegrar-se, em vez de reclamar, quando outro é carregado de volta."
+      ],
+      "palavra_chave": null,
+      "conexoes": [
+        {"ref": ["EZK", 34, 11, 16], "texto": "Séculos antes, Deus critica os líderes que não cuidavam do rebanho e promete: \"Buscarei a que estava perdida\". Jesus age como o pastor que Ezequiel anunciou."},
+        {"ref": ["PSA", 119, 176, 176], "texto": "O salmo mais longo termina com um pedido: \"Andei desviado como uma ovelha perdida. Busca o teu servo\". A oração de quem se reconhece perdido já pede para ser procurado."},
+        {"ref": ["ISA", 53, 6, 6], "texto": "\"Todos nós, como ovelhas, nos desviamos.\" Isaías desfaz a separação entre os noventa e nove e o um: todos já estiveram longe."},
+        {"ref": ["JHN", 10, 11, 11], "texto": "Em João, a imagem vai além: o bom pastor não só procura, ele \"dá a sua vida pelas ovelhas\"."},
+        {"ref": ["1PE", 2, 25, 25], "texto": "Pedro escreve a cristãos que antes \"andavam desgarrados como ovelhas\" e agora retornaram ao Pastor. A parábola virou biografia."}
+      ],
+      "curiosidade": {"tag": "consenso", "texto": "A figura de um pastor carregando uma ovelha nos ombros está entre as imagens cristãs mais antigas que conhecemos. Ela aparece pintada e esculpida nas catacumbas de Roma e em sarcófagos dos primeiros séculos, antes mesmo de a cruz se tornar o símbolo mais comum."},
+      "pergunta": "Em que momento da sua vida você foi a ovelha carregada, e em que momento você esteve entre os que murmuravam?",
+      "pergunta_grupo": "Por que é mais fácil se identificar com a ovelha ou com os noventa e nove do que com o pastor?",
+      "pratica": "Pense em alguém que se afastou da sua família, da igreja ou de você. Mande hoje uma mensagem simples, sem cobrança, só para dizer que lembrou dela.",
+      "oracao": "Senhor, bom pastor, obrigado por vir atrás de mim quando eu nem sabia o caminho de volta. Tira de mim a murmuração e me dá a tua alegria quando alguém é encontrado. Amém.",
+      "frase": "A ovelha não voltou sozinha: foi carregada nos ombros, com alegria. (Lc 15:5)"
+    },
+    {
+      "titulo": "A moeda e a casa varrida",
+      "passagem": ["LUK", 15, 8, 10],
+      "chave": ["LUK", 15, 10],
+      "apoio": [],
+      "abertura": "A segunda parábola é a mais curta das três e a que menos aparece em sermões. Troca o campo pela casa e o pastor por uma mulher com uma vassoura e uma candeia. É uma cena doméstica, quase banal, e por isso tão próxima.",
+      "contexto": "Lucas costuma colocar lado a lado um homem e uma mulher em histórias parecidas: Zacarias e Maria, Simeão e Ana, o homem da semente de mostarda e a mulher do fermento (Lc 13:18-21). Aqui o pastor da primeira parábola ganha uma companheira. A mulher tem dez dracmas e perde uma. A casa simples da Galileia tinha pouca luz e chão de terra batida ou pedra; uma moeda pequena podia sumir numa fresta.",
+      "ensinamento": [
+        "A mulher faz três coisas: acende uma candeia, varre a casa e procura \"diligentemente até encontrá-la\" (v. 8). A busca é trabalhosa e metódica. Deus é retratado por Jesus numa imagem feminina, cuidadosa, de quem conhece cada canto da própria casa. A Bíblia já falava assim: \"Pode uma mulher esquecer-se da criança que amamenta?... eu não me esquecerei de você\" (Is 49:15).",
+        "Uma moeda não se arrepende, não pede ajuda, não sabe que está perdida. Isso desloca o foco do esforço de quem se perdeu para a iniciativa de quem procura. A moeda continua tendo valor mesmo no escuro, embaixo do pó. Perder-se não apaga o valor de ninguém diante de Deus.",
+        "De novo a história termina em festa com amigas e vizinhas (v. 9) e numa frase sobre a alegria \"na presença dos anjos de Deus\" (v. 10). Repare que a alegria é contagiosa: quem acha não guarda a notícia para si. A fé cristã, nessas parábolas, é menos sobre manter tudo em ordem e mais sobre celebrar o que foi recuperado."
+      ],
+      "palavra_chave": null,
+      "conexoes": [
+        {"ref": ["ISA", 49, 15, 15], "texto": "Deus se compara a uma mãe que não esquece o filho. A mulher que procura a moeda é mais uma imagem feminina do cuidado de Deus."},
+        {"ref": ["GEN", 3, 9, 9], "texto": "A primeira pergunta de Deus depois da queda é \"Onde você está?\". Desde o começo da Bíblia, é Deus quem procura."},
+        {"ref": ["PRO", 2, 4, 4], "texto": "Provérbios usa a mesma imagem ao contrário: buscar a sabedoria \"como à prata\". Na parábola, é Deus quem procura a prata perdida."},
+        {"ref": ["ZEP", 3, 17, 17], "texto": "\"Ele se alegrará por você com cânticos.\" Sofonias já imaginava um Deus que celebra o seu povo, como a mulher que chama as vizinhas."}
+      ],
+      "curiosidade": {"tag": "debate", "texto": "Uma dracma valia mais ou menos o mesmo que um denário, a diária de um trabalhador. Alguns intérpretes sugerem que as dez moedas seriam o dote ou um enfeite de casamento da mulher, o que tornaria a perda ainda mais dolorosa. Não há como confirmar: o texto não diz isso."},
+      "pergunta": "Que \"candeia\" Deus já acendeu na sua vida para te encontrar: uma pessoa, uma crise, uma palavra?",
+      "pergunta_grupo": "O que muda na nossa imagem de Deus quando Jesus o compara a uma mulher varrendo a casa?",
+      "pratica": "Reserve cinco minutos para \"varrer a casa\": escreva o que anda tirando a sua paz e entregue cada item numa frase curta de oração.",
+      "oracao": "Deus que procura com cuidado, acende a tua luz nos cantos escuros de mim. Obrigado porque eu não perco o valor aos teus olhos. Ensina-me a celebrar com quem foi encontrado. Amém.",
+      "frase": "Perdida no escuro, a moeda continuava valendo. Deus acende a candeia. (Lc 15:8)"
+    },
+    {
+      "titulo": "O filho que foi embora",
+      "passagem": ["LUK", 15, 11, 24],
+      "chave": ["LUK", 15, 20],
+      "apoio": [],
+      "abertura": "É talvez a história mais conhecida que Jesus contou. Tão conhecida que corre o risco de não surpreender mais. Leia como se fosse a primeira vez e repare em quem corre.",
+      "contexto": "A terceira parábola sobe o tom: de cem ovelhas para dez moedas, e agora para dois filhos. Pedir a herança com o pai vivo era um gesto duro; muitos estudiosos o leem como uma ruptura com a família (v. 12). O filho vai para um \"país distante\", gasta tudo e acaba cuidando de porcos, animal impuro pela Lei de Moisés (Lv 11:7). Para quem ouvia Jesus, não havia lugar mais baixo para um jovem judeu.",
+      "ensinamento": [
+        "A virada começa com uma expressão curiosa: \"quando caiu em si\" (v. 17). O texto não diz que ele se converteu de repente; diz que ele voltou a enxergar a própria situação. Ele ensaia um discurso, pede para ser tratado como empregado. A motivação parece misturada, com muita fome e algum arrependimento. A parábola não exige motivos puros para começar o caminho de volta.",
+        "Então o centro da história: \"estando ele ainda longe, seu pai o viu e, movido de compaixão, correu, lançou-se ao seu pescoço e o beijou\" (v. 20). O pai viu de longe, o que sugere alguém que olhava a estrada. E correu, o que, segundo muitos estudiosos do mundo antigo, não combinava com a dignidade de um homem mais velho e respeitado. O filho nem termina o discurso: o pai interrompe com roupa, anel, sandálias e festa (v. 22-23). Roupa, anel e sandálias devolvem ao filho o lugar de filho, não de empregado.",
+        "O refrão fecha a cena: \"estava morto e voltou à vida. Ele estava perdido e foi achado\" (v. 24). Perdido e achado é a linha que costura as três parábolas. A volta para Deus não é um tribunal em que se negocia a pena, é uma casa onde alguém já estava esperando. Isso não torna o pecado pequeno; torna o amor do Pai maior."
+      ],
+      "palavra_chave": {"termo": "Compaixão (grego splanchnízomai)", "texto": "O verbo traduzido por \"movido de compaixão\" (v. 20) vem de uma palavra para entranhas. É uma compaixão que se sente no corpo, como um aperto por dentro. Nos evangelhos ele aparece quase sempre ligado a Jesus ou a personagens das parábolas que agem como Deus, como o samaritano que cuidou do ferido (Lc 10:33)."},
+      "conexoes": [
+        {"ref": ["GEN", 33, 4, 4], "texto": "Esaú \"correu ao seu encontro... lançou-se ao seu pescoço, beijou-o\". Quem conhecia Gênesis ouvia nesse gesto do pai o eco de um irmão traído que, em vez de vingança, abraça."},
+        {"ref": ["HOS", 11, 1, 4], "texto": "Oseias descreve Deus como pai que ensinou o filho a andar e se inclinou para alimentá-lo, mesmo quando o filho se afastava."},
+        {"ref": ["JER", 31, 20, 20], "texto": "\"O meu coração anseia por ele. Certamente terei misericórdia dele.\" Jeremias mostra Deus como pai de um filho rebelde, como o pai da parábola."},
+        {"ref": ["PSA", 103, 13, 13], "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão.\" O salmo põe em uma linha o que a parábola encena."},
+        {"ref": ["ROM", 5, 8, 8], "texto": "Paulo diz que Deus demonstrou amor \"enquanto ainda éramos pecadores\". Como o pai, Deus não espera o discurso perfeito para correr."}
+      ],
+      "curiosidade": {"tag": "consenso", "texto": "O título ‘filho pródigo’ não está no texto: foi dado pela tradição, e ‘pródigo’ quer dizer ‘quem gasta sem medida’. Muitos leitores sugerem que o pródigo de verdade, generoso sem medida, é o pai."},
+      "pergunta": "Que discurso você ainda ensaia diante de Deus, como se precisasse negociar a volta?",
+      "pergunta_grupo": "O que a parábola diz sobre o modo de receber de volta quem se afastou da nossa comunidade?",
+      "pratica": "Leia o v. 20 devagar três vezes hoje. Na última, troque \"seu pai\" por \"Deus\" e \"o\" pelo seu nome.",
+      "oracao": "Pai, obrigado por me ver ainda de longe e correr. Silencia os discursos com que tento merecer o teu abraço. Que eu receba a roupa, o anel e a festa como filho. Amém.",
+      "frase": "Estando ele ainda longe, o pai o viu e correu. (Lc 15:20)"
+    },
+    {
+      "titulo": "O filho que ficou do lado de fora",
+      "passagem": ["LUK", 15, 25, 32],
+      "chave": ["LUK", 15, 32],
+      "apoio": [],
+      "abertura": "A história poderia acabar no v. 24, com festa. Mas Jesus continua, porque quem o ouvia murmurando no v. 2 ainda não tinha se reconhecido. Agora é a vez do irmão mais velho.",
+      "contexto": "O filho mais velho volta do campo, onde trabalhava, ouve música e dança e pergunta a um servo o que acontece (v. 25-26). Ele fica irado e não quer entrar. O pai, que já tinha saído para correr atrás do mais novo, sai de novo, agora para implorar ao mais velho (v. 28). Nas duas cenas, o pai vai até o filho.",
+      "ensinamento": [
+        "O discurso do mais velho revela como ele via a relação: \"Há tantos anos eu sirvo você e nunca desobedeci a uma ordem sua\" (v. 29). Ele estava em casa, mas pensava como empregado, exatamente o que o mais novo queria ser ao voltar. Os dois filhos, cada um a seu modo, não entenderam que eram filhos.",
+        "Repare como ele se refere ao irmão: \"este seu filho\" (v. 30), e não \"meu irmão\". O pai corrige com delicadeza: \"este seu irmão\" (v. 32). O ressentimento apaga o parentesco. É possível servir a Deus por anos e ainda assim não suportar a graça que ele dá aos outros. É a mesma reação de Jonas quando Nínive foi perdoada.",
+        "A resposta do pai é das mais ternas da Bíblia: \"Filho, você está sempre comigo, e tudo o que é meu é seu\" (v. 31). E a parábola termina aberta. Não sabemos se o mais velho entrou na festa. Jesus deixa a porta aberta para quem o ouvia murmurar, e para nós. A pergunta final é dirigida a quem se acha justo: você vai entrar?"
+      ],
+      "palavra_chave": null,
+      "conexoes": [
+        {"ref": ["JON", 4, 1, 2], "texto": "Jonas fica irado justamente porque Deus é \"gracioso e misericordioso\". Como o irmão mais velho, ele conhece a bondade de Deus, mas não a quer para os outros."},
+        {"ref": ["MAT", 20, 15, 15], "texto": "Na parábola dos trabalhadores da vinha, o dono pergunta: \"o seu olho é mau porque eu sou bom?\". A mesma dificuldade com a generosidade alheia."},
+        {"ref": ["LUK", 18, 11, 13], "texto": "O fariseu ora agradecendo por não ser \"como este cobrador de impostos\". O irmão mais velho fala parecido: \"este seu filho\"."},
+        {"ref": ["GAL", 4, 7, 7], "texto": "\"Você já não é escravo, mas filho; e, se é filho, então é herdeiro.\" Paulo responde ao irmão que servia como empregado: tudo o que é do Pai já é seu."}
+      ],
+      "curiosidade": {"tag": "consenso", "texto": "As três parábolas de Lucas 15 terminam em festa, mas só a terceira termina com uma pergunta sem resposta. É um recurso que Jesus usa outras vezes: a história para no ponto em que o ouvinte precisa decidir o final."},
+      "pergunta": "Diante de quem você costuma dizer \"este seu filho\" em vez de \"meu irmão\"?",
+      "pergunta_grupo": "Como uma comunidade cristã pode ter mais \"irmãos mais velhos\" do que imagina?",
+      "pratica": "Pense em alguém que recebeu algo que você achou injusto. Ore hoje por essa pessoa, pedindo para ela a mesma bondade que você quer para si.",
+      "oracao": "Pai, tu sais da festa para me chamar. Cura em mim o ressentimento de quem conta os anos de serviço. Que eu entre e me alegre com meu irmão. Amém.",
+      "frase": "Filho, você está sempre comigo, e tudo o que é meu é seu. (Lc 15:31)"
+    },
+    {
+      "titulo": "Zaqueu: achado em cima da árvore",
+      "passagem": ["LUK", 19, 1, 10],
+      "chave": ["LUK", 19, 10],
+      "apoio": [],
+      "abertura": "Depois de três parábolas, Lucas mostra a mesma lógica acontecendo com um homem de nome, endereço e reputação. Zaqueu não é personagem de história: é o chefe dos cobradores de impostos de Jericó.",
+      "contexto": "Jericó era uma cidade rica, na rota entre a Galileia e Jerusalém. Jesus estava a caminho de Jerusalém, onde seria crucificado. Zaqueu era \"chefe dos cobradores de impostos e era rico\" (v. 2), alguém que enriquecia cobrando para Roma e era malvisto pelo próprio povo. Pouco antes, Jesus tinha dito que é difícil um rico entrar no Reino, mas que o impossível para os homens é possível para Deus (Lc 18:27).",
+      "ensinamento": [
+        "Zaqueu tenta ver Jesus e não consegue, por ser baixo e por causa da multidão (v. 3). Corre adiante e sobe numa árvore, um gesto pouco digno para um homem rico. A curiosidade dele é o pouco que ele traz. Mas, quando Jesus chega, é Jesus quem olha para cima, chama pelo nome e se convida: \"hoje devo ficar em sua casa\" (v. 5). A iniciativa decisiva é de Jesus.",
+        "A multidão faz o mesmo que os fariseus de Lucas 15: \"todos murmuraram\" (v. 7). Ninguém se alegra. Zaqueu, por outro lado, muda por dentro antes de qualquer sermão: dá metade dos bens aos pobres e promete devolver quatro vezes o que tiver tirado (v. 8). A Lei pedia devolver o valor e acrescentar um quinto (Nm 5:7); o \"quatro vezes\" lembra a regra mais pesada, a do roubo de ovelhas (Êx 22:1). A graça recebida gera justiça concreta, inclusive no bolso.",
+        "Jesus resume: \"Hoje, a salvação chegou a esta casa\" e \"o Filho do Homem veio buscar e salvar o que estava perdido\" (v. 9-10). A ovelha, a moeda e o filho ganham um rosto. Zaqueu também é \"filho de Abraão\": ninguém está tão longe que deixe de ser da família. E a pergunta que fica para nós é a mesma da trilha inteira: estamos na árvore, na casa ou na multidão que murmura?"
+      ],
+      "palavra_chave": {"termo": "Hoje (grego sémeron)", "texto": "\"Hoje\" é uma palavra marcante em Lucas. Aparece no anúncio aos pastores (Lc 2:11), na sinagoga de Nazaré (Lc 4:21), aqui na casa de Zaqueu e na cruz, quando Jesus fala ao homem crucificado ao seu lado (Lc 23:43). Para Lucas, a salvação não fica só para um futuro distante: ela chega no presente."},
+      "conexoes": [
+        {"ref": ["LUK", 5, 31, 32], "texto": "Em outra refeição com cobradores de impostos, Jesus explica: \"Os que têm saúde não precisam de médico, mas sim os doentes\"."},
+        {"ref": ["LUK", 3, 12, 13], "texto": "Quando cobradores de impostos perguntaram a João Batista o que fazer, ele respondeu: \"Não cobrem nada além daquilo que lhes foi estipulado\". Zaqueu vai além disso."},
+        {"ref": ["EXO", 22, 1, 1], "texto": "A Lei mandava devolver \"quatro ovelhas por uma ovelha\" roubada. Zaqueu aplica a si mesmo a medida mais pesada."},
+        {"ref": ["LUK", 18, 27, 27], "texto": "Pouco antes, Jesus disse que o impossível para os homens é possível para Deus. Um rico que dá metade do que tem é esse impossível acontecendo."},
+        {"ref": ["EZK", 34, 16, 16], "texto": "\"Buscarei a que estava perdida.\" O v. 10 ecoa a promessa de Ezequiel: Jesus faz o que Deus disse que faria como pastor."}
+      ],
+      "curiosidade": {"tag": "tradicao", "texto": "O sicômoro de Lucas 19 é uma espécie de figueira de galhos baixos e abertos, fácil de subir, diferente do plátano que em alguns países também é chamado de sicômoro. Em Jericó, os guias mostram até hoje uma árvore antiga apresentada como ‘a árvore de Zaqueu’. É uma tradição local, sem como confirmar."},
+      "pergunta": "Que \"árvore\" você já subiu, mesmo sem saber bem por quê, só para ver Jesus de perto?",
+      "pergunta_grupo": "Que gesto concreto, como o de Zaqueu, mostraria hoje que a nossa comunidade foi alcançada pela graça?",
+      "pratica": "Escolha uma pequena restituição: devolva algo emprestado, acerte uma dívida pequena ou peça desculpas por uma injustiça. Faça antes do fim da semana.",
+      "oracao": "Jesus, que olhas para cima e chamas pelo nome, entra hoje na minha casa. Que o teu amor me torne generoso e justo, e que eu me alegre quando visitas a casa dos outros. Amém.",
+      "frase": "O Filho do Homem veio buscar e salvar o que estava perdido. (Lc 19:10)"
+    }
+  ],
+  "revisao": {"feito_por": "Escrito com apoio de IA e conferido verso a verso na Bíblia Portuguesa Mundial do site.", "data": "2026-12-18", "versao": 1}
+}

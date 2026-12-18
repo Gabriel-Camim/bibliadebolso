@@ -38,8 +38,14 @@ def sitemap():
         except Exception:   # um endereço ainda inexistente não deve derrubar o mapa
             continue
     paths.extend(INFORMATION_PAGES)
+    from reading_plans import _by_book
+    paths.append(url_for("reading_plans.books_index"))
     for slug, plan in PLANS.items():
         paths.append(url_for("reading_plans.detail", slug=slug))
+        # Cada lição tem endereço permanente e fica aberta sem cadastro.
+        paths.extend(url_for("reading_plans.detail", slug=slug, day=day) for day in range(1, len(plan.readings) + 1))
+    for book in _by_book():
+        paths.append(url_for("reading_plans.book_page", book=book))
     from journey_content import MOODS
     for mood in MOODS:
         paths.append(url_for("journey.mood", slug=mood[0]))

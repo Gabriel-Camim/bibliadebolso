@@ -1,0 +1,515 @@
+{
+ "slug": "quando-a-dor-chega",
+ "title": "Quando a dor chega",
+ "family": "necessidades",
+ "description": "Seis leituras que não fogem da dor e ajudam a manter uma esperança honesta. Se a dor estiver grande demais, procure ajuda: no Brasil, o CVV atende pelo 188, 24 horas.",
+ "need": "Luto, perda, doença, um tempo em que nada faz sentido.",
+ "introducao": "A dor chega de muitas formas: luto, doença, perda, um tempo em que nada faz sentido. A Bíblia não foge dela. Tem salmos de quem conversa com a própria alma desanimada, um livro inteiro de lamentos, um Jesus que chora diante do túmulo de um amigo e cartas escritas por quem passou por grande aperto. Esta trilha percorre seis leituras que não oferecem respostas fáceis, mas ajudam a manter uma esperança honesta, que não nega a dor. Se ela estiver grande demais, procure ajuda: no Brasil, o CVV atende pelo 188, 24 horas, e conversar com um profissional também é um cuidado.",
+ "levar": [
+  "Dar nome à dor diante de Deus, sem precisar parecer forte.",
+  "Encontrar na Bíblia companhia para o luto e a perda.",
+  "Manter uma esperança honesta, que não nega o sofrimento."
+ ],
+ "category": "dor",
+ "icon": "heart",
+ "colors": [
+  "#4a3b57",
+  "#6b587c",
+  "#eadff5"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você leu salmos de desânimo, lamentos, o choro de Jesus e promessas de consolo. A dor não some em seis dias, e ninguém espera isso de você. Que estas palavras fiquem por perto, e que você não caminhe sozinho: procure pessoas e ajuda quando precisar.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Sede de Deus",
+   "passagem": [
+    "PSA",
+    42,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     43,
+     3,
+     5
+    ]
+   ],
+   "abertura": "Há dias em que a alma pesa e não sabemos explicar. O salmista não finge que está tudo bem. Ele faz algo ousado: pergunta à própria alma por que ela está assim. Observe as perguntas que ele faz e como cada uma termina.",
+   "contexto": "Este salmo é atribuído aos filhos de Corá, um grupo ligado ao serviço no templo (v. 1). O cantor está longe do lugar de culto: ele se lembra da \"terra do Jordão\", das alturas do Hermom e do monte Mizar (v. 6). Isso sugere um lugar distante de Jerusalém, mas os estudiosos não sabem dizer exatamente onde ele estava nem por quê. Ao redor, há quem pergunte: \"Onde está o seu Deus?\" (v. 3). O Salmo 43 não traz título próprio e repete o mesmo refrão (Sl 43:5). Por isso muitos o leem como continuação deste canto, e alguns manuscritos os trazem juntos.",
+   "ensinamento": [
+    "O salmo abre com uma imagem simples: \"Assim como a corça suspira pelas correntes de água, assim a minha alma suspira por ti, ó Deus\" (v. 1). Não é um desejo educado, é sede. Logo vem a dor concreta: \"As minhas lágrimas têm sido o meu alimento de dia e de noite\" (v. 3). Ele não esconde o choro. E lembra de tempos melhores, quando ia com a multidão à casa de Deus (v. 4). A saudade dói mais porque o passado foi bom.",
+    "Então ele muda de interlocutor e fala consigo: \"Por que você está desesperada, ó minha alma?\" (v. 5). A pergunta não é uma bronca. É um jeito de olhar para dentro sem fugir. E ela termina com um convite: \"Espere em Deus!\" Repare que a esperança vem depois da pergunta, não no lugar dela. O refrão volta no v. 11 e de novo em Sl 43:5. A alma continua abatida, mas ele insiste. Há também outra fala, dirigida a Deus: \"Por que te esqueceste de mim?\" (v. 9). Ele ousa dizer a Deus como realmente se sente.",
+    "O salmo não resolve tudo no final. Ele termina com a esperança, depois da pergunta: \"eu ainda o louvarei\" (v. 11). Esse \"ainda\" sustenta o texto. Ele admite que as ondas \"passaram sobre\" ele (v. 7), mas também fala de uma canção que o acompanha de noite, \"uma oração ao Deus da minha vida\" (v. 8). Você não precisa sentir a alegria para orar. Pode começar dizendo a Deus, com franqueza, onde está."
+   ],
+   "palavra_chave": {
+    "termo": "Alma (hebraico nefesh)",
+    "texto": "A palavra traduzida por \"alma\" (v. 1, 2, 5) é nefesh. Ela fala da pessoa inteira, com seus desejos e necessidades, e não só de uma parte espiritual. Por isso a alma \"tem sede\" e \"suspira\": é o ser todo que busca a Deus. Quando o salmista conversa com a nefesh, ele fala consigo mesmo por inteiro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      63,
+      1,
+      1
+     ],
+     "texto": "\"A minha alma tem sede de ti.\" Outro salmo que usa a imagem da sede para falar do desejo de Deus em uma terra seca, o que mostra que esse sentimento é comum na oração de Israel."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      1,
+      1
+     ],
+     "texto": "\"Meu Deus, meu Deus, por que me desamparou?\" Como em Sl 42:9, a pergunta dolorosa dirigida a Deus faz parte da oração bíblica, não é falta de fé."
+    },
+    {
+     "ref": [
+      "JHN",
+      7,
+      37,
+      37
+     ],
+     "texto": "Jesus se levanta e diz: \"Se alguém tem sede, venha a mim e beba!\" Muitos cristãos leem aqui uma resposta à sede que o salmista expressa."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      6,
+      6
+     ],
+     "texto": "Jesus chama de bem-aventurados os que têm fome e sede de justiça, pois \"serão saciados\". A sede por Deus e pelo que é justo é vista como algo que será satisfeito, não como sinal de fracasso."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os Salmos 42 e 43 formam provavelmente um só poema: o Salmo 43 não tem título e repete o mesmo refrão, o que leva muitos estudiosos a lê-los como uma única composição. O refrão aparece em Sl 42:5, 42:11 e 43:5, mas nem todos concordam que sejam um só salmo."
+   },
+   "pergunta": "Se você perguntasse à sua alma por que ela está abatida, o que ela responderia sem rodeios?",
+   "pergunta_grupo": "Como podemos acolher alguém que diz, como o salmista, que Deus parece distante, sem apressar uma resposta?",
+   "pratica": "Hoje, escreva em duas ou três frases como você realmente está. Depois leia o refrão do v. 5 em voz alta, com calma, e entregue essas frases a Deus.",
+   "oracao": "Deus vivo, minha alma está cansada e tem sede. Não vou fingir diante de ti. Ouve o que sinto, mesmo sem palavras bonitas. Ensina-me a esperar em ti e a lembrar que ainda te louvarei. Amém.",
+   "frase": "Espere em Deus! Pois eu ainda o louvarei. (Sl 42:5)",
+   "chave": [
+    "PSA",
+    42,
+    5
+   ]
+  },
+  {
+   "titulo": "Esperança no escuro",
+   "passagem": [
+    "LAM",
+    3,
+    19,
+    26
+   ],
+   "chave": [
+    "LAM",
+    3,
+    22
+   ],
+   "apoio": [
+    [
+     "PSA",
+     30,
+     4,
+     5
+    ]
+   ],
+   "abertura": "Há dores que não passam depressa. Lamentações não pede que a gente finja que está bem. O poeta fala da amargura sem enfeite e, no meio dela, percebe algo pequeno que ainda está de pé. Leia atento à virada.",
+   "contexto": "Lamentações é um conjunto de poemas sobre a queda de Jerusalém, destruída pelos babilônios em 586 a.C. A tradição atribui o livro ao profeta Jeremias, mas o texto não traz o nome do autor. A cidade estava em ruínas, o templo queimado, muita gente morta ou levada para o exílio. O capítulo 3 é o ponto mais pessoal do livro: uma voz fala de sofrimento em primeira pessoa, e pode representar o poeta ou o povo inteiro. Os versículos anteriores são sombrios. Aqui, o clima começa a mudar sem negar a dor.",
+   "ensinamento": [
+    "O trecho começa com um pedido: \"Lembre-se da minha aflição e da minha miséria\" (v. 19). Quem fala não esconde nada. Ele fala do \"absinto e da amargura\", imagens de gosto ruim, de algo que se engole à força. Depois admite que a alma \"está abatida dentro de mim\" (v. 20). A fé bíblica deixa espaço para dizer a verdade sobre a dor, sem pressa de resolvê-la.",
+    "Então vem a virada: \"Eu trago isso à memória; por isso tenho esperança\" (v. 21). Repare que o poeta não esquece a dor para ter esperança. Ele lembra de outra coisa junto com ela: \"É por causa das bondades do SENHOR que não somos consumidos, porque as suas misericórdias não falham\" (v. 22). Em meio a escombros, podemos ler aqui o reconhecimento de que ainda há um povo, ainda há fôlego, pois o texto diz apenas que não somos consumidos. Isso é pouco aos olhos de quem sofre, mas não é nada.",
+    "O poema segue: \"Elas se renovam a cada manhã. Grande é a sua fidelidade\" (v. 23). A manhã volta, mesmo depois da noite mais longa. Daí nasce uma espera tranquila: \"O SENHOR é a minha porção\" (v. 24), e \"é bom que o homem espere e aguarde em silêncio\" (v. 26). Esperar em silêncio não é obrigação de sorrir. É descansar o peso em Alguém. Isso não apaga o luto; dá a ele um chão onde pisar."
+   ],
+   "palavra_chave": {
+    "termo": "Misericórdias (hebraico rachamim)",
+    "texto": "A palavra traduzida por \"misericórdias\" (v. 22) tem relação com a raiz hebraica de ‘ventre’ ou ‘útero’, o lugar de onde brota o cuidado. Mas o sentido vem do uso, não só da origem: no texto, ela caminha junto com \"bondades\" (hesed, amor fiel), no mesmo versículo. Juntas, sugerem um amor terno e leal, como o de quem cuida de quem é frágil. A imagem combina com um povo ferido que precisa de colo, não de cobrança."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      30,
+      5,
+      5
+     ],
+     "texto": "\"O choro pode durar uma noite, mas a alegria vem pela manhã.\" O salmo usa a mesma imagem da noite e da manhã para dizer que o sofrimento tem limite."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      8
+     ],
+     "texto": "O salmo descreve o SENHOR como misericordioso e gracioso, o mesmo caráter em que o poeta de Lamentações se apoia no meio da ruína."
+    },
+    {
+     "ref": [
+      "JER",
+      29,
+      11,
+      11
+     ],
+     "texto": "Deus fala de \"pensamentos de paz, e não de mal\", para dar \"esperança e um futuro\". É uma palavra dita a gente que também vivia no escuro."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      31,
+      31
+     ],
+     "texto": "Isaías diz que \"aqueles que esperam no SENHOR renovarão as suas forças\". Nos dois textos, a espera se apoia no SENHOR."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      25,
+      25
+     ],
+     "texto": "Paulo fala de aguardar \"com paciência\" aquilo que ainda não vemos. Como em Lamentações, a esperança convive com a espera."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os poemas de Lamentações 1 a 4 seguem a ordem do alfabeto hebraico, de 22 letras. No capítulo 3, são 66 versículos em 22 grupos de três, e cada versículo de um grupo começa com a mesma letra. Muitos estudiosos entendem que essa forma organizava a dor do início ao fim, ‘de A a Z’, mas essa é uma interpretação, e há quem veja outras razões para o recurso."
+   },
+   "pergunta": "Em meio ao que dói hoje, o que ainda está de pé na sua vida, mesmo que seja pequeno?",
+   "pergunta_grupo": "Como podemos acompanhar alguém que sofre sem apressar a esperança e sem calar o lamento?",
+   "pratica": "Antes de dormir, escreva em um papel uma coisa pequena que ainda está de pé hoje. Leia o v. 23 em voz baixa e agradeça por ela.",
+   "oracao": "Senhor, tu conheces o meu cansaço e o gosto amargo deste tempo. Não me peças que finja. Abre os meus olhos para ver o que ainda está de pé e ensina-me a esperar em silêncio. Que eu receba a manhã como dom teu. Amém.",
+   "frase": "As suas misericórdias se renovam a cada manhã. (Lm 3:22-23)"
+  },
+  {
+   "titulo": "Jesus chora",
+   "passagem": [
+    "JHN",
+    11,
+    17,
+    35
+   ],
+   "chave": [
+    "JHN",
+    11,
+    35
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     3,
+     4
+    ]
+   ],
+   "abertura": "Duas irmãs dizem a Jesus quase a mesma frase, cheia de dor e talvez de reclamação. Ele não responde do mesmo jeito às duas. Veja como ele acolhe cada uma e o que acontece quando chega ao túmulo do amigo.",
+   "contexto": "Lázaro, irmão de Marta e Maria, morreu em Betânia. Quando Jesus chega, ele já está no túmulo havia quatro dias (v. 17). Betânia ficava perto de Jerusalém, e muitos judeus tinham ido consolar as irmãs (v. 18-19). O luto era vivido em comunidade, com visitas e choro em conjunto. Marta sai ao encontro de Jesus, e Maria fica sentada em casa (v. 20). Duas pessoas que se amam podem viver a mesma perda de modos bem diferentes. O texto não julga nenhuma das duas.",
+   "ensinamento": [
+    "Marta fala primeiro: \"Senhor, se estivesses aqui, meu irmão não teria morrido\" (v. 21). Ela diz a dor sem enfeite, e logo acrescenta uma esperança: \"mesmo agora eu sei que tudo o que pedires a Deus, Deus te dará\" (v. 22). Jesus responde com conversa. Ele a leva a pensar, a lembrar da ressurreição e a ouvir: \"Eu sou a ressurreição e a vida\" (v. 25). Marta responde com uma confissão: \"Eu creio que tu és o Cristo, o Filho de Deus\" (v. 27). Jesus acolhe a Marta que pergunta e pensa.",
+    "Maria chega depois, chorando, e diz a mesma frase: \"Senhor, se estivesses aqui, meu irmão não teria morrido\" (v. 32). Desta vez o texto não registra nenhum discurso de Jesus. Ele a vê chorando, vê os outros chorando, \"gemeu no espírito e ficou profundamente perturbado\" (v. 33). Pergunta onde o colocaram e recebe o convite: \"vem e vê\" (v. 34). Uma leitura possível é que, para Marta, ele ofereceu sobretudo palavras, e para Maria, sobretudo presença. Jesus também age e pergunta aqui, então é uma leitura, não uma regra. De todo modo, Deus conhece o jeito de cada pessoa sofrer.",
+    "Então vem uma das frases mais curtas do Evangelho: \"Jesus chorou\" (v. 35). Quem já conhece a história pode sentir que o desfecho está perto, mas Jesus não pula a dor. Chorou com quem chorava. Isaías falou de alguém \"de sofrimentos e familiarizado com a enfermidade\" (Is 53:3). Cristãos de diferentes tradições veem em Jesus o cumprimento dessa imagem. Aqui o vemos de perto: Deus não assiste ao nosso luto de longe, ele entra nele. Isso não explica toda dor, mas diz que ninguém chora sozinho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      56,
+      8,
+      8
+     ],
+     "texto": "O salmista diz a Deus: \"Recolhes as minhas lágrimas em teu odre.\" A ideia de um Deus que guarda o nosso choro ganha rosto quando Jesus chora diante do túmulo."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      15,
+      15
+     ],
+     "texto": "Paulo pede: \"Chorem com os que choram.\" Jesus vive aqui o que Paulo pede: chora junto de quem está de luto."
+    },
+    {
+     "ref": [
+      "HEB",
+      4,
+      15,
+      15
+     ],
+     "texto": "Hebreus diz que não temos um sumo sacerdote \"incapaz de se compadecer das nossas fraquezas\". A cena de Betânia mostra essa compaixão em ação."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      4,
+      4
+     ],
+     "texto": "Apocalipse promete que Deus \"enxugará dos seus olhos toda lágrima\" e que não haverá mais pranto. O choro de Jesus aponta para essa esperança."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "\"Jesus chorou\" (v. 35) costuma ser lembrado como um dos versículos mais curtos da Bíblia, e em várias traduções em português ele tem só duas palavras. A divisão em versículos veio séculos depois de o texto ser escrito, mas a frase curta ficou famosa por dizer tanto com tão pouco."
+   },
+   "pergunta": "Você se parece mais com Marta, que fala e pergunta, ou com Maria, que chora em silêncio? Como Deus pode encontrar você aí?",
+   "pergunta_grupo": "O que aprendemos com o jeito de Jesus acolher cada irmã sobre como acompanhar alguém que sofre?",
+   "pratica": "Pense em alguém que está de luto. Em vez de procurar a frase certa, ofereça presença: uma visita, uma mensagem curta ou um café em silêncio.",
+   "oracao": "Senhor Jesus, obrigado por não ficares longe da nossa dor. Tu choraste com quem chorava. Acolhe as minhas perguntas e o meu silêncio. Ensina-me a estar perto de quem sofre. Amém.",
+   "frase": "Jesus chorou. (Jo 11:35)"
+  },
+  {
+   "titulo": "Nada nos separa",
+   "passagem": [
+    "ROM",
+    8,
+    35,
+    39
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     7,
+     12
+    ]
+   ],
+   "abertura": "Quando a dor chega, a pergunta mais íntima costuma ser: Deus ainda está comigo? Paulo responde com uma lista de sofrimentos reais e com uma convicção firme. Leia devagar e, ao lado de cada medo do texto, ponha um dos seus.",
+   "contexto": "Este trecho fecha o capítulo 8 da carta aos Romanos, em que Paulo fala de esperança, do Espírito que nos faz filhos de Deus e de uma criação que espera ser libertada. Os leitores dele eram cristãos de Roma, uma cidade grande e poderosa, onde seguir Jesus podia custar caro. Por isso a lista do versículo 35 não é teoria: tribulação, angústia, perseguição, fome, nudez, perigo, espada. Em outra carta, Paulo conta que passou por vários desses sofrimentos (2Co 11:23-27). Aqui ele ainda cita um salmo sobre o povo de Deus sofrendo (v. 36), mostrando que a dor dos fiéis não é novidade nas Escrituras.",
+   "ensinamento": [
+    "Paulo começa com uma pergunta, não com uma frase pronta: \"Quem nos separará do amor de Cristo?\" (v. 35). Em seguida ele nomeia o que machuca, sem disfarçar. Não diz que essas coisas são pequenas nem que a fé as faz desaparecer. O versículo 36 até admite que somos \"considerados como ovelhas para o matadouro\", palavras que ele toma emprestadas de um salmo. A fé que o texto descreve não nega a dor. Ela a coloca diante do amor de Deus.",
+    "A resposta vem no versículo 37: \"em todas estas coisas somos mais que vencedores, por meio daquele que nos amou\". Repare no \"em todas estas coisas\". Paulo não promete ficar de fora do sofrimento, e sim não ficar sozinho dentro dele. A vitória aqui não nasce da nossa força, mas \"daquele que nos amou\". Quem está cansado pode respirar: o peso não depende só de nós.",
+    "Depois vem a lista mais ampla: morte, vida, anjos, principados, coisas presentes, coisas futuras, poderes, altura, profundidade (v. 38-39). É como se Paulo varresse o universo inteiro, de cima a baixo, do hoje ao amanhã. Ele termina com \"qualquer outra coisa criada\". Se algo foi criado, não é maior que o amor de Deus. Você pode escrever a sua lista de medos e ler o texto de novo com ela na mão."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      139,
+      7,
+      12
+     ],
+     "texto": "O salmista pergunta para onde poderia fugir da presença de Deus e conclui que nem o Seol nem as trevas o escondem. É a mesma certeza de Paulo: não existe lugar onde o amor de Deus não alcance."
+    },
+    {
+     "ref": [
+      "PSA",
+      44,
+      22,
+      22
+     ],
+     "texto": "É o salmo que Paulo cita no versículo 36: \"Sim, por sua causa somos mortos o dia todo. Somos considerados como ovelhas para o matadouro.\" Saber a origem mostra que o sofrimento do povo fiel já era levado a Deus em oração."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      2,
+      2
+     ],
+     "texto": "Deus promete: \"Quando você passar pelas águas, eu estarei com você\". A promessa não é de evitar as águas, e sim de atravessá-las acompanhado, como em Romanos 8."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "\"Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum, pois tu estás comigo.\" O motivo de não temer é a presença, o mesmo fundamento de Paulo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "No versículo 36, Paulo cita o Salmo 44. Muitos leitores entendem que ele relê o sofrimento dos cristãos à luz de um lamento antigo de Israel, mas o texto não detalha o que ele tinha em mente. Seja como for, a Bíblia dá espaço à queixa sincera diante de Deus."
+   },
+   "pergunta": "Se você escrevesse a sua própria lista de medos ao lado da de Paulo, o que estaria nela?",
+   "pergunta_grupo": "Como podemos acompanhar alguém que está sofrendo sem dar respostas rápidas, mas lembrando do amor de Deus?",
+   "pratica": "Escreva numa folha três medos seus. Leia os versículos 38 e 39 em voz alta, trocando a lista de Paulo pela sua. Guarde a folha na Bíblia.",
+   "oracao": "Deus, tu conheces os medos que não consigo dizer em voz alta. Hoje eu os entrego a ti. Quando eu me sentir longe, lembra-me de que nada criado me separa do teu amor em Cristo. Amém.",
+   "frase": "Nada do que foi criado poderá nos separar do amor de Deus. (Rm 8:39)",
+   "chave": [
+    "ROM",
+    8,
+    38
+   ]
+  },
+  {
+   "titulo": "Consolo que se repassa",
+   "passagem": [
+    "2CO",
+    1,
+    3,
+    7
+   ],
+   "chave": [
+    "2CO",
+    1,
+    4
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     1,
+     2
+    ]
+   ],
+   "abertura": "Quando a dor chega, muita gente ouve frases prontas que não ajudam. Paulo escreve de outro lugar: o de quem foi consolado no meio do aperto. Leia com uma pergunta em mente: para onde vai o consolo que você recebe?",
+   "contexto": "Paulo abre a segunda carta aos coríntios com um louvor, antes de qualquer assunto difícil. Logo depois, ele fala de aflições que sofreu na província da Ásia, tão pesadas que ele diz ter perdido a esperança de viver (2Co 1:8). Ao longo da carta, ele fala com franqueza da relação com a igreja de Corinto, mas aqui começa de outro jeito. Ele nomeia Deus pelo que ele é: Pai das misericórdias e Deus de toda consolação (v. 3). Antes de falar do que fez pelos outros, Paulo fala do que recebeu.",
+   "ensinamento": [
+    "O centro do trecho está no v. 4: Deus \"nos consola em toda a nossa aflição, para que possamos consolar os que passam por qualquer aflição com o mesmo consolo que recebemos de Deus\". Repare na ordem. Primeiro vem o consolo recebido, depois o consolo oferecido. Paulo não diz que o sofrimento é bom em si. Ele diz que o consolo de Deus não precisa terminar em quem o recebeu. Ele pode passar adiante.",
+    "O texto também é honesto sobre a dor. Paulo fala dos \"sofrimentos de Cristo\" que abundam nele (v. 5), e diz que, por meio de Cristo, abunda também a consolação. São dois movimentos que andam juntos, e não uma dor que some. No v. 6, o consolo é o que, nas palavras do texto, \"dá perseverança para suportar\" os mesmos sofrimentos. Consolar, aqui, não é dar explicações nem pressa. É ajudar alguém a aguentar mais um dia.",
+    "Isso muda o jeito de olhar a própria história. Quem já passou por luto, doença, desemprego ou solidão carrega algo que um livro não ensina: sabe o que ajudou e o que feriu. Uma palavra honesta de quem já esteve ali costuma chegar onde conselhos não chegam. Isso não exige ter superado tudo. Paulo mesmo escreve no meio da prova. O v. 7 fecha com esperança firme: quem participa do sofrimento participa também da consolação."
+   ],
+   "palavra_chave": {
+    "termo": "Consolação (grego paráklesis)",
+    "texto": "A palavra vem de um verbo que significa ‘chamar para perto’, ‘ficar ao lado’. Ela pode ser traduzida por consolo, encorajamento ou exortação, conforme o contexto. Nestes versículos, o sentido de consolo e de ânimo aparece repetidas vezes. A mesma família de palavras dá origem ao título ‘Paráclito’, usado para o Espírito Santo no evangelho de João."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      1,
+      2
+     ],
+     "texto": "\"Consolem, consolem o meu povo\", diz Deus. O consolo começa em Deus e é entregue a pessoas, que devem falar ao coração de quem sofre."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      4
+     ],
+     "texto": "O salmista diz que, mesmo no vale da sombra da morte, não teme mal algum, porque Deus está com ele, e que a vara e o cajado ‘o consolam’. É o consolo de quem sente a presença ao lado, na mesma linha do que Paulo descreve."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      15,
+      15
+     ],
+     "texto": "Paulo pede: \"Chorem com os que choram.\" O consolo passa também pela presença e pela empatia de quem está perto."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      2,
+      2
+     ],
+     "texto": "\"Carreguem os fardos uns dos outros\": o consolo recebido se torna cuidado concreto dentro da comunidade."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O trecho começa com uma bênção, em que Paulo louva a Deus antes de falar do problema. Alguns estudiosos observam que essa abertura lembra as orações de louvor da tradição judaica, que muitas vezes começam com ‘Bendito seja’. A comparação é uma interpretação, e não algo que o texto afirme."
+   },
+   "pergunta": "Para onde vai o consolo que você já recebeu? Quem hoje precisa de uma palavra honesta de alguém que passou pelo mesmo?",
+   "pergunta_grupo": "Que gesto ou palavra de alguém ajudou você num tempo difícil? O que podemos aprender com isso para cuidar de quem sofre perto de nós?",
+   "pratica": "Pense em alguém que atravessa algo parecido com o que você já viveu. Envie uma mensagem curta e sincera, sem conselhos prontos: ‘Estou pensando em você. Se quiser conversar, estou aqui’.",
+   "oracao": "Pai das misericórdias, obrigado pelo consolo que me deste quando precisei. Não deixes que ele termine em mim. Mostra-me quem precisa de uma palavra sincera, de uma visita ou de silêncio ao lado. Que eu consiga ouvir sem pressa. Amém.",
+   "frase": "Deus nos consola para que possamos consolar outros. (2Co 1:4)"
+  },
+  {
+   "titulo": "Enxugar as lágrimas",
+   "passagem": [
+    "REV",
+    21,
+    1,
+    5
+   ],
+   "chave": [
+    "REV",
+    21,
+    4
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     8,
+     8
+    ]
+   ],
+   "abertura": "Quem sofre costuma ouvir explicações demais e consolo de menos. O Apocalipse não explica toda dor. Ele mostra um quadro: Deus perto, com a mão no rosto de quem chora. Leia devagar, sem pressa de decifrar datas.",
+   "contexto": "O Apocalipse foi escrito em linguagem de visões e símbolos, para comunidades cristãs que viviam pressões e perdas. Não é um calendário do futuro, e cristãos de diferentes tradições o leem de maneiras distintas. Aqui João vê um novo céu e uma nova terra. O ‘mar’, que em imagens bíblicas costuma lembrar caos e ameaça, já não existe (v. 1). A cidade santa desce do céu como uma noiva adornada (v. 2). Note a direção: não é o ser humano que sobe até Deus, é a morada de Deus que desce até as pessoas. Essa cena retoma esperanças antigas do povo de Deus, como a de Isaías 25.",
+   "ensinamento": [
+    "O centro da visão não é um lugar, é uma presença: \"a morada de Deus está com as pessoas; e ele habitará com eles\" (v. 3). Antes de falar do fim da dor, o texto fala de companhia. Deus não promete só tirar o sofrimento de cena. Ele promete morar junto. Para quem sofre hoje, isso muda a pergunta: além de ‘quando isso acaba?’, cabe perguntar ‘quem está comigo?’.",
+    "Depois vem o gesto mais terno: \"Ele enxugará dos seus olhos toda lágrima\" (v. 4). Quem enxuga lágrimas está perto o bastante para tocar o rosto. A lista que segue é honesta e nomeia o que dói: morte, pranto, lamento, dor. O texto não finge que essas coisas não existem agora. Diz que \"as primeiras coisas já passaram\". Isaías já anunciava algo parecido: \"O Senhor DEUS enxugará as lágrimas de todos os rostos\" (Is 25:8). A promessa é antiga e atravessa a Bíblia.",
+    "Por fim, uma palavra de quem está no trono: \"Eis que faço novas todas as coisas\" (v. 5). Note que é ‘novas’, não ‘outras’: Deus renova, não descarta. E há uma ordem: \"Escreva\", pois estas palavras são \"fiéis e verdadeiras\". A esperança é posta no papel para quem precisa dela agora. Isso não apaga o luto de hoje nem pede que alguém sorria à força. Oferece um chão: a dor não tem a última palavra, e Deus não está longe dela."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      25,
+      8,
+      8
+     ],
+     "texto": "Isaías diz que o Senhor DEUS \"enxugará as lágrimas de todos os rostos\". É a mesma imagem do Apocalipse, e mostra que a promessa de consolo vem de muito antes da visão de João."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "O salmo diz que o SENHOR está perto dos que têm o coração quebrantado. Mostra que a proximidade de Deus com quem sofre já é tema bem antes do Apocalipse."
+    },
+    {
+     "ref": [
+      "PSA",
+      56,
+      8,
+      8
+     ],
+     "texto": "O salmista fala das suas lágrimas diante de Deus, como se Deus as guardasse. Combina com o Deus que, no Apocalipse, as enxuga com cuidado."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      14,
+      14
+     ],
+     "texto": "João afirma que a Palavra se fez carne e habitou entre nós. É o mesmo movimento de Deus que vem morar com as pessoas, que o Apocalipse leva à plenitude."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O Apocalipse usa muitas imagens simbólicas, e o ‘mar’ que deixa de existir (v. 1) costuma ser lido por estudiosos como símbolo do caos e do mal, não como uma previsão geográfica. Por isso a visão é lida como esperança, não como mapa do futuro."
+   },
+   "pergunta": "Em que parte da sua dor hoje você precisa menos de uma explicação e mais da presença de Deus?",
+   "pergunta_grupo": "Como nossa comunidade pode ser, na prática, um jeito de Deus ‘estar com’ quem chora, sem pressa e sem respostas prontas?",
+   "pratica": "Hoje, leia o v. 4 em voz baixa e diga a Deus, com suas palavras, uma lágrima que você ainda não contou. Se puder, ofereça companhia a alguém que sofre, sem dar conselhos.",
+   "oracao": "Deus que habita com o teu povo, venho com meu cansaço e minhas lágrimas. Não preciso fingir força. Fica perto de mim e de quem amo. Ensina-me a esperar o dia em que enxugarás todo rosto, e a ser consolo para outros hoje. Amém.",
+   "frase": "Ele enxugará dos seus olhos toda lágrima. (Ap 21:4)"
+  }
+ ],
+ "cover": "aurora",
+ "deuterocanonico": false
+}

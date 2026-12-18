@@ -1,0 +1,506 @@
+{
+ "slug": "filipenses-alegria-na-prisao",
+ "title": "Filipenses: alegria na prisão",
+ "family": "livros",
+ "category": "paz",
+ "icon": "sun",
+ "colors": [
+  "#5a4a1c",
+  "#7f6a2c",
+  "#fbefc6"
+ ],
+ "cover": "lira",
+ "minutes": 12,
+ "description": "Seis lições na carta mais calorosa de Paulo, escrita da prisão a uma igreja amiga, em que a alegria aparece de novo e de novo.",
+ "need": "Você quer descobrir uma alegria que não depende de tudo dar certo.",
+ "introducao": "Paulo estava preso quando escreveu aos filipenses, sem saber se sairia vivo. Mesmo assim, a carta é cheia de alegria: a palavra e os verbos ligados a ela aparecem muitas vezes em quatro capítulos curtos. Filipos foi a primeira igreja que Paulo fundou na Europa, começando com uma vendedora de púrpura e um carcereiro, e era uma comunidade que o sustentava com carinho. A carta agradece, encoraja, alerta e canta um dos hinos mais antigos sobre Jesus, que se esvaziou e se fez servo. Esta trilha percorre a carta em ordem e procura uma alegria que não ignora a dor, mas se apoia em outra coisa.",
+ "levar": [
+  "Entender a alegria cristã como algo enraizado em Cristo e nas pessoas, não nas circunstâncias.",
+  "Conhecer o hino de Filipenses 2 e o caminho de humildade que ele propõe.",
+  "Aprender com Paulo a contentar-se tanto na falta quanto na fartura."
+ ],
+ "encerramento": "Paulo termina a carta ainda preso, agradecendo um presente e mandando saudações da casa de César. Nada mudou lá fora, e mesmo assim ele diz que aprendeu a estar contente. Que a alegria desta carta acompanhe você nos dias em que as portas continuam fechadas.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Gratidão por amigos de verdade",
+   "passagem": [
+    "PHP",
+    1,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ACT",
+     16,
+     11,
+     15
+    ]
+   ],
+   "chave": [
+    "PHP",
+    1,
+    6
+   ],
+   "foco": "Paulo abre com gratidão: ele se lembra dos filipenses com alegria, pela parceria no evangelho desde o primeiro dia, e confia que Deus vai completar a obra que começou. Ora para que o amor deles cresça em conhecimento e discernimento. Explore a amizade na fé e a confiança de que Deus não abandona o que começou em nós.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      138,
+      8,
+      8
+     ],
+     "por_que": "O Senhor cumprirá o seu propósito para comigo; o salmista pede que ele não abandone a obra das suas mãos."
+    },
+    {
+     "ref": [
+      "2CO",
+      8,
+      1,
+      5
+     ],
+     "por_que": "As igrejas da Macedônia, em meio à pobreza, deram com alegria além das suas forças."
+    },
+    {
+     "ref": [
+      "1TH",
+      1,
+      2,
+      3
+     ],
+     "por_que": "Paulo agradece sempre e lembra a obra da fé e o trabalho do amor: o mesmo tom de Filipenses."
+    },
+    {
+     "ref": [
+      "PRO",
+      17,
+      17,
+      17
+     ],
+     "por_que": "O amigo ama em todo tempo: a amizade que atravessa a prisão de Paulo."
+    },
+    {
+     "ref": [
+      "COL",
+      1,
+      9,
+      10
+     ],
+     "por_que": "Outra oração de Paulo: que sejam cheios do conhecimento da vontade de Deus e deem fruto."
+    },
+    {
+     "ref": [
+      "ACT",
+      16,
+      32,
+      34
+     ],
+     "por_que": "O carcereiro de Filipos e sua casa creem e se alegram: um dos primeiros dias dessa igreja."
+    }
+   ]
+  },
+  {
+   "titulo": "Correntes que fizeram o evangelho avançar",
+   "passagem": [
+    "PHP",
+    1,
+    12,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "PHP",
+    1,
+    21
+   ],
+   "foco": "A prisão, em vez de parar a mensagem, fez o evangelho avançar até a guarda do palácio. Alguns pregam por rivalidade, e Paulo se alegra mesmo assim. Ele pondera entre viver e morrer: \"para mim o viver é Cristo, e o morrer é lucro\". A lição explora como encontrar sentido quando os planos são interrompidos, sem negar o peso da situação.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ACT",
+      16,
+      25,
+      26
+     ],
+     "por_que": "Em Filipos, Paulo e Silas oravam e cantavam na prisão à meia-noite."
+    },
+    {
+     "ref": [
+      "ACT",
+      28,
+      30,
+      31
+     ],
+     "por_que": "Preso em Roma, Paulo recebe quem vem e anuncia o Reino sem impedimento."
+    },
+    {
+     "ref": [
+      "2TI",
+      2,
+      8,
+      9
+     ],
+     "por_que": "Paulo sofre até as correntes, mas a palavra de Deus não está acorrentada."
+    },
+    {
+     "ref": [
+      "GEN",
+      50,
+      20,
+      20
+     ],
+     "por_que": "José: vocês planejaram o mal, mas Deus o transformou em bem."
+    },
+    {
+     "ref": [
+      "2CO",
+      4,
+      8,
+      10
+     ],
+     "por_que": "Pressionados mas não esmagados, perplexos mas não desesperados: o peso e a esperança juntos."
+    },
+    {
+     "ref": [
+      "GAL",
+      2,
+      20,
+      20
+     ],
+     "por_que": "Já não sou eu quem vive, Cristo vive em mim: o sentido de para mim o viver é Cristo."
+    },
+    {
+     "ref": [
+      "2CO",
+      5,
+      6,
+      8
+     ],
+     "por_que": "Paulo prefere deixar o corpo e habitar com o Senhor: o mesmo dilema de Filipenses 1."
+    }
+   ]
+  },
+  {
+   "titulo": "O hino do Cristo que desceu",
+   "passagem": [
+    "PHP",
+    2,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     45,
+     22,
+     23
+    ]
+   ],
+   "chave": [
+    "PHP",
+    2,
+    5
+   ],
+   "foco": "Paulo pede unidade e humildade e cita o que muitos estudiosos consideram um hino antigo: Cristo, sendo em forma de Deus, se esvaziou, tomou forma de servo, foi obediente até a cruz, e por isso Deus o exaltou. Explore o hino como modelo de comunidade, o eco de Isaías sobre todo joelho que se dobra e o que significa ter o mesmo sentimento de Cristo.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      52,
+      13,
+      13
+     ],
+     "por_que": "O servo de Deus será exaltado e elevado: o hino segue o caminho do servo de Isaías."
+    },
+    {
+     "ref": [
+      "JHN",
+      13,
+      3,
+      5
+     ],
+     "por_que": "Sabendo que viera de Deus, Jesus tira o manto e lava os pés: a forma de servo em gesto."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      43,
+      45
+     ],
+     "por_que": "Quem quiser ser grande seja servo: o Filho do Homem veio para servir e dar a vida."
+    },
+    {
+     "ref": [
+      "2CO",
+      8,
+      9,
+      9
+     ],
+     "por_que": "Sendo rico, se fez pobre por vocês: outra forma de dizer que Cristo se esvaziou."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      2,
+      2
+     ],
+     "por_que": "Jesus suportou a cruz e está assentado à direita do trono: humilhação e exaltação."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      16,
+      16
+     ],
+     "por_que": "Tenham o mesmo modo de pensar uns com os outros e associem-se aos humildes: o pedido de Filipenses 2."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      14,
+      14
+     ],
+     "por_que": "O Verbo se fez carne e habitou entre nós: Deus que desce até a nossa condição."
+    }
+   ]
+  },
+  {
+   "titulo": "Luzes num mundo torto, e dois amigos",
+   "passagem": [
+    "PHP",
+    2,
+    12,
+    30
+   ],
+   "apoio": [],
+   "chave": [
+    "PHP",
+    2,
+    13
+   ],
+   "foco": "Desenvolver a salvação com temor, sabendo que é Deus quem opera o querer e o realizar. Brilhar como luzes no mundo, sem murmurações. Depois Paulo fala de Timóteo, que cuida sinceramente dos outros, e de Epafrodito, que quase morreu servindo. A lição liga a teologia do hino a pessoas reais e pergunta quem é Timóteo ou Epafrodito na sua vida.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "MAT",
+      5,
+      14,
+      16
+     ],
+     "por_que": "Vocês são a luz do mundo: brilhar para que vejam as boas obras e glorifiquem o Pai."
+    },
+    {
+     "ref": [
+      "DAN",
+      12,
+      3,
+      3
+     ],
+     "por_que": "Os sábios brilharão como o firmamento e como as estrelas: a mesma imagem de luzeiros."
+    },
+    {
+     "ref": [
+      "DEU",
+      32,
+      4,
+      5
+     ],
+     "por_que": "Moisés fala de uma geração perversa e tortuosa diante do Deus fiel: Paulo retoma a expressão."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      10,
+      10
+     ],
+     "por_que": "Não murmurem, como alguns murmuraram no deserto."
+    },
+    {
+     "ref": [
+      "ACT",
+      16,
+      1,
+      3
+     ],
+     "por_que": "Paulo conhece Timóteo em Listra, bem recomendado pelos irmãos, e o leva consigo."
+    },
+    {
+     "ref": [
+      "1CO",
+      4,
+      17,
+      17
+     ],
+     "por_que": "Paulo envia Timóteo, seu filho amado e fiel, para lembrar a igreja dos seus caminhos."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      20,
+      21
+     ],
+     "por_que": "Que Deus os aperfeiçoe e realize em vocês o que lhe agrada: é Deus quem opera."
+    }
+   ]
+  },
+  {
+   "titulo": "Esquecendo o que fica para trás",
+   "passagem": [
+    "PHP",
+    3,
+    4,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "PHP",
+    3,
+    14
+   ],
+   "foco": "Paulo lista as credenciais de que poderia se orgulhar e diz que considera tudo perda diante de conhecer Cristo. Ele não se acha perfeito: esquece o que ficou para trás e prossegue para o alvo. Explore a troca de uma identidade baseada em currículo por uma baseada em Cristo, apresentando com respeito a herança judaica de Paulo, e a imagem do corredor que ainda não chegou.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ACT",
+      22,
+      3,
+      3
+     ],
+     "por_que": "Paulo se apresenta: judeu, educado aos pés de Gamaliel, zeloso de Deus."
+    },
+    {
+     "ref": [
+      "GAL",
+      1,
+      13,
+      14
+     ],
+     "por_que": "Paulo lembra que avançava no judaísmo mais que muitos e perseguia a igreja."
+    },
+    {
+     "ref": [
+      "MAT",
+      13,
+      44,
+      46
+     ],
+     "por_que": "O tesouro e a pérola: por alegria, vende-se tudo. Paulo considera tudo perda por Cristo."
+    },
+    {
+     "ref": [
+      "1CO",
+      9,
+      24,
+      26
+     ],
+     "por_que": "Correr para ganhar o prêmio, não sem rumo: a mesma imagem do corredor."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      18,
+      19
+     ],
+     "por_que": "Não se lembrem das coisas passadas: Deus faz algo novo."
+    },
+    {
+     "ref": [
+      "JER",
+      9,
+      23,
+      24
+     ],
+     "por_que": "Não se glorie o sábio nem o forte; quem se gloria, glorie-se em conhecer o Senhor."
+    }
+   ]
+  },
+  {
+   "titulo": "Aprendi a estar contente",
+   "passagem": [
+    "PHP",
+    4,
+    10,
+    23
+   ],
+   "apoio": [
+    [
+     "PHP",
+     4,
+     4,
+     7
+    ]
+   ],
+   "chave": [
+    "PHP",
+    4,
+    13
+   ],
+   "foco": "Paulo agradece a oferta dos filipenses e diz que aprendeu a viver na falta e na fartura, porque tudo pode naquele que o fortalece. Leia o v. 13 no seu contexto: é sobre contentamento em qualquer situação, não promessa de sucesso. Explore a generosidade da igreja, a promessa de que Deus supre as necessidades e as saudações da casa de César.",
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "1TI",
+      6,
+      6,
+      8
+     ],
+     "por_que": "A piedade com contentamento é grande lucro; tendo comida e roupa, estejamos contentes."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      5
+     ],
+     "por_que": "Contentem-se com o que têm, porque Deus disse: não o deixarei, não o abandonarei."
+    },
+    {
+     "ref": [
+      "2CO",
+      12,
+      9,
+      10
+     ],
+     "por_que": "O poder de Deus se aperfeiçoa na fraqueza: quando sou fraco, então sou forte."
+    },
+    {
+     "ref": [
+      "PRO",
+      30,
+      8,
+      9
+     ],
+     "por_que": "Não me dês nem pobreza nem riqueza: o perigo da falta e o da fartura."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      31,
+      33
+     ],
+     "por_que": "O Pai sabe do que vocês precisam: busquem primeiro o Reino."
+    },
+    {
+     "ref": [
+      "EPH",
+      5,
+      2,
+      2
+     ],
+     "por_que": "Cristo se entregou como oferta de aroma suave: a mesma linguagem do presente dos filipenses."
+    }
+   ]
+  }
+ ]
+}

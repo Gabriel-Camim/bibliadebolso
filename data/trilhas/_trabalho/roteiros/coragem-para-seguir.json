@@ -1,0 +1,491 @@
+{
+ "slug": "coragem-para-seguir",
+ "title": "Coragem para seguir",
+ "family": "necessidades",
+ "category": "rumo",
+ "icon": "flame",
+ "colors": [
+  "#4f3a22",
+  "#765a37",
+  "#f4e4c4"
+ ],
+ "cover": "subida",
+ "minutes": 10,
+ "description": "Seis histórias de pessoas que seguiram com medo, e não sem medo.",
+ "need": "Um passo que você adia, uma decisão difícil, medo de errar ou de se expor.",
+ "introducao": "Coragem, na Bíblia, quase nunca é ausência de medo. Josué assume o lugar de Moisés com o povo inteiro olhando. Ester precisa entrar sem ser chamada diante de um rei que podia matá-la. Três jovens no exílio enfrentam uma fornalha. Abraão sai sem saber para onde. Em todos esses casos, o medo está presente, e o que sustenta o passo seguinte é a lembrança de que Deus está junto. Esta trilha lê seis textos sobre seguir com medo, e não sem medo, e propõe a cada dia um pequeno movimento em direção ao passo que você vem adiando.",
+ "levar": [
+  "Entender a coragem como seguir com medo, apoiado na presença de Deus.",
+  "Dar pequenos passos concretos em direção ao que vem sendo adiado.",
+  "Encontrar nas histórias bíblicas companhia para decisões difíceis."
+ ],
+ "encerramento": "Você caminhou com Josué, Ester, os exilados, o salmista, três jovens na fornalha e Abraão na estrada. Nenhum deles deixou de sentir medo. Eles seguiram porque não estavam sozinhos. Dê o próximo passo, mesmo pequeno, com essa mesma companhia.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Seja forte e corajoso",
+   "passagem": [
+    "JOS",
+    1,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "DEU",
+     31,
+     7,
+     8
+    ]
+   ],
+   "foco": "Moisés morreu e Josué assume o povo na fronteira de Canaã; Deus repete a ordem de ser forte e corajoso e liga a coragem à presença e à Lei. A lição conta quantas vezes a promessa aparece e pergunta como ela sustenta o primeiro passo adiado.",
+   "chave": [
+    "JOS",
+    1,
+    9
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DEU",
+      31,
+      23,
+      23
+     ],
+     "por_que": "Antes de morrer, Moisés comissiona Josué com as mesmas palavras: seja forte e corajoso, eu estarei com você."
+    },
+    {
+     "ref": [
+      "JOS",
+      1,
+      16,
+      18
+     ],
+     "por_que": "O povo responde a Josué e termina repetindo a ordem de Deus: 'Tão somente seja forte e corajoso'."
+    },
+    {
+     "ref": [
+      "1CH",
+      28,
+      20,
+      20
+     ],
+     "por_que": "Davi passa a Salomão a mesma coragem: não tenha medo, o SENHOR está com você e não o abandonará."
+    },
+    {
+     "ref": [
+      "PSA",
+      1,
+      1,
+      3
+     ],
+     "por_que": "Meditar na lei de dia e de noite, como Deus pede a Josué, faz a pessoa ser como árvore junto às águas."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      18,
+      20
+     ],
+     "por_que": "Jesus envia os discípulos e repete a promessa de presença: 'estou com vocês sempre'."
+    },
+    {
+     "ref": [
+      "PSA",
+      31,
+      24,
+      24
+     ],
+     "por_que": "'Sejam fortes, e que o coração se encha de coragem, todos vocês que esperam no SENHOR'."
+    }
+   ]
+  },
+  {
+   "titulo": "Para um tempo como este",
+   "passagem": [
+    "EST",
+    4,
+    10,
+    17
+   ],
+   "apoio": [
+    [
+     "EST",
+     5,
+     1,
+     3
+    ]
+   ],
+   "foco": "Ester, rainha na Pérsia, é pressionada por Mardoqueu a interceder pelo seu povo, sabendo que entrar sem ser chamada podia custar a vida. A lição observa a passagem da hesitação à decisão, com jejum e apoio do povo. Há algo que só você pode dizer ou fazer agora?",
+   "chave": [
+    "EST",
+    4,
+    14
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "NEH",
+      2,
+      1,
+      5
+     ],
+     "por_que": "Neemias também fica com muito medo diante do rei persa; ora ao Deus dos céus e faz o pedido pelo seu povo."
+    },
+    {
+     "ref": [
+      "EST",
+      8,
+      3,
+      6
+     ],
+     "por_que": "Ester volta ao rei com lágrimas: 'como poderei suportar ver a destruição dos meus parentes?'"
+    },
+    {
+     "ref": [
+      "EZR",
+      8,
+      21,
+      23
+     ],
+     "por_que": "Esdras proclama um jejum antes de uma viagem perigosa, e o povo suplica junto: Deus atende."
+    },
+    {
+     "ref": [
+      "PRO",
+      31,
+      8,
+      9
+     ],
+     "por_que": "'Abra a sua boca em favor do mudo': falar por quem não tem voz, como Ester diante do rei."
+    },
+    {
+     "ref": [
+      "PRO",
+      24,
+      11,
+      12
+     ],
+     "por_que": "Resgate os que estão sendo levados para a morte; não adianta dizer 'não sabíamos'."
+    }
+   ]
+  },
+  {
+   "titulo": "Não temas",
+   "passagem": [
+    "ISA",
+    41,
+    8,
+    13
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     1,
+     2
+    ]
+   ],
+   "foco": "Em tempo de ameaça, Deus fala a Israel e repete que está com o povo, que o fortalece e sustenta. A lição observa que as razões para não temer não são sentimentos, mas a presença e a ação de Deus. Qual é o medo que mais trava você?",
+   "chave": [
+    "ISA",
+    41,
+    10
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "ISA",
+      41,
+      14,
+      14
+     ],
+     "por_que": "Logo depois, Deus chama o povo de 'verme de Jacó' e repete: não tenha medo, eu o ajudarei."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      1,
+      3
+     ],
+     "por_que": "Deus é refúgio e socorro bem presente; por isso não temeremos, ainda que a terra mude."
+    },
+    {
+     "ref": [
+      "2KI",
+      6,
+      15,
+      17
+     ],
+     "por_que": "Cercado, o servo de Eliseu pergunta o que fazer; Deus abre os olhos dele e ele vê quem está com eles."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      27,
+      27
+     ],
+     "por_que": "Jesus deixa a sua paz e diz: que o coração de vocês não fique perturbado nem tenha medo."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      32,
+      32
+     ],
+     "por_que": "'Não tenham medo, pequeno rebanho': a razão é o agrado do Pai em dar o Reino."
+    },
+    {
+     "ref": [
+      "ROM",
+      8,
+      31,
+      32
+     ],
+     "por_que": "Se Deus é por nós, quem será contra nós? Paulo dá uma razão, não um sentimento."
+    }
+   ]
+  },
+  {
+   "titulo": "O Senhor é a minha luz",
+   "passagem": [
+    "PSA",
+    27,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "PSA",
+     56,
+     3,
+     4
+    ]
+   ],
+   "foco": "O salmista enfrenta adversários e pede para ficar perto de Deus; cenas de ameaça e de segurança convivem no mesmo canto. A lição convida a repetir o primeiro versículo quando o medo vier e pergunta como as duas coisas cabem juntas.",
+   "chave": [
+    "PSA",
+    27,
+    1
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "PSA",
+      27,
+      13,
+      14
+     ],
+     "por_que": "O mesmo salmo termina esperando: verei a bondade do SENHOR; seja forte, espere no SENHOR."
+    },
+    {
+     "ref": [
+      "MIC",
+      7,
+      7,
+      8
+     ],
+     "por_que": "'Quando estiver nas trevas, o SENHOR será minha luz': a mesma confiança no meio da queda."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      4,
+      6
+     ],
+     "por_que": "No vale da sombra da morte e diante dos inimigos, o salmista deseja habitar na casa do SENHOR."
+    },
+    {
+     "ref": [
+      "PSA",
+      84,
+      1,
+      4
+     ],
+     "por_que": "O desejo de morar perto de Deus: bem-aventurados os que habitam na sua casa."
+    },
+    {
+     "ref": [
+      "JHN",
+      8,
+      12,
+      12
+     ],
+     "por_que": "Jesus diz 'Eu sou a luz do mundo'; quem o segue não anda nas trevas."
+    },
+    {
+     "ref": [
+      "PSA",
+      91,
+      1,
+      4
+     ],
+     "por_que": "Quem habita no esconderijo do Altíssimo diz: ele é o meu refúgio e a minha fortaleza."
+    }
+   ]
+  },
+  {
+   "titulo": "A fornalha",
+   "passagem": [
+    "DAN",
+    3,
+    13,
+    25
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     2,
+     2
+    ]
+   ],
+   "foco": "Três jovens judeus no exílio se recusam a adorar a estátua do rei, dizem que Deus pode livrá-los, mas acrescentam: mesmo que não. No relato, um quarto personagem aparece com eles na fornalha. A lição pergunta que valor você não negocia.",
+   "chave": [
+    "DAN",
+    3,
+    18
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "DAN",
+      3,
+      26,
+      28
+     ],
+     "por_que": "Eles saem sem cheiro de fogo, e o rei reconhece que confiaram em Deus e entregaram os corpos para não adorar outro."
+    },
+    {
+     "ref": [
+      "DAN",
+      6,
+      10,
+      10
+     ],
+     "por_que": "Daniel, depois do decreto, continua orando três vezes ao dia de janelas abertas, como costumava."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      3,
+      5
+     ],
+     "por_que": "O mandamento que os três guardaram: não ter outros deuses nem se prostrar diante de imagens."
+    },
+    {
+     "ref": [
+      "ACT",
+      5,
+      27,
+      29
+     ],
+     "por_que": "Diante do conselho, Pedro e os apóstolos dizem: devemos obedecer a Deus antes que aos homens."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      32,
+      34
+     ],
+     "por_que": "Hebreus lembra os que, pela fé, apagaram o poder do fogo e fecharam bocas de leões."
+    },
+    {
+     "ref": [
+      "HAB",
+      3,
+      17,
+      18
+     ],
+     "por_que": "'Ainda que a figueira não floresça... ainda assim eu me alegrarei': a fé do 'mesmo que não'."
+    }
+   ]
+  },
+  {
+   "titulo": "Fé que caminha",
+   "passagem": [
+    "HEB",
+    11,
+    8,
+    12
+   ],
+   "apoio": [
+    [
+     "GEN",
+     12,
+     1,
+     4
+    ]
+   ],
+   "foco": "A carta aos Hebreus lista pessoas que agiram pela fé, e Abraão sai sem saber para onde ia. A lição pensa a relação entre fé e planejamento e pergunta que decisão hoje exige confiar sem ver o resultado.",
+   "chave": [
+    "HEB",
+    11,
+    8
+   ],
+   "conexoes_candidatas": [
+    {
+     "ref": [
+      "HEB",
+      11,
+      1,
+      3
+     ],
+     "por_que": "O começo do capítulo define a fé: certeza do que se espera, prova das coisas que não se veem."
+    },
+    {
+     "ref": [
+      "PRO",
+      16,
+      9,
+      9
+     ],
+     "por_que": "O coração planeja o caminho, mas o SENHOR dirige os passos: planejar e confiar juntos."
+    },
+    {
+     "ref": [
+      "PRO",
+      3,
+      5,
+      6
+     ],
+     "por_que": "Confie no SENHOR de todo o coração, não se apoie só no próprio entendimento, e ele endireitará as veredas."
+    },
+    {
+     "ref": [
+      "JAS",
+      4,
+      13,
+      15
+     ],
+     "por_que": "Tiago não proíbe planos, mas ensina a dizer: 'se o Senhor quiser, faremos isto ou aquilo'."
+    },
+    {
+     "ref": [
+      "2CO",
+      5,
+      7,
+      7
+     ],
+     "por_que": "'Andamos por fé, não por vista': Paulo resume o jeito de Abraão caminhar."
+    },
+    {
+     "ref": [
+      "PSA",
+      37,
+      5,
+      6
+     ],
+     "por_que": "Entregue o seu caminho ao SENHOR, confie nele, e ele o fará."
+    }
+   ]
+  }
+ ]
+}
