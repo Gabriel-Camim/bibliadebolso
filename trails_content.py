@@ -311,3 +311,33 @@ TRAILS = (
        "Por que Jesus convida quem escuta a observar aves e flores? Como a última frase conversa com as imagens anteriores?",
        "Anote uma preocupação e, ao lado, uma ação possível hoje. O resto fica para amanhã."))),
 )
+
+# Próxima trilha sugerida ao terminar cada uma (escolha editorial; se já foi concluída, o site sugere outra em aberto).
+NEXT = {
+    "paz-para-a-mente": "aprender-a-orar",
+    "quando-a-dor-chega": "quando-faltam-palavras",
+    "aprender-a-perdoar": "amar-de-verdade",
+    "amar-de-verdade": "a-mesa-com-jesus",
+    "coragem-para-seguir": "proposito-e-chamado",
+    "proposito-e-chamado": "sabedoria-no-cotidiano",
+    "jesus-em-marcos": "a-mesa-com-jesus",
+    "a-mesa-com-jesus": "aprender-a-perdoar",
+    "aprender-a-orar": "quando-faltam-palavras",
+    "quando-faltam-palavras": "paz-para-a-mente",
+    "sabedoria-no-cotidiano": "coragem-para-seguir",
+}
+
+# Versículo de chegada de cada trilha: (livro, capítulo, versículo, frase curta de fechamento).
+CLOSING = {
+    "paz-para-a-mente": ("ISA", 26, 3, "A paz não depende de tudo estar resolvido. Ela acompanha quem confia."),
+    "quando-a-dor-chega": ("PSA", 34, 18, "A dor não some no fim de uma trilha, mas você não caminhou sozinho."),
+    "aprender-a-perdoar": ("COL", 3, 13, "Perdoar é um caminho que se repete. Você já deu os primeiros passos."),
+    "amar-de-verdade": ("1JN", 4, 19, "O amor que você aprendeu a praticar começou antes, em quem amou primeiro."),
+    "coragem-para-seguir": ("JOS", 1, 9, "Coragem não é ausência de medo. É seguir sabendo quem vai junto."),
+    "proposito-e-chamado": ("EPH", 2, 10, "O propósito aparece no próximo passo fiel, não num mapa completo."),
+    "jesus-em-marcos": ("MRK", 10, 45, "Você caminhou com Jesus pelas páginas de Marcos. Ele veio para servir."),
+    "a-mesa-com-jesus": ("LUK", 24, 30, "Jesus se revela à mesa, no pão partido e na companhia."),
+    "aprender-a-orar": ("1TH", 5, 17, "A oração continua depois da trilha, em frases curtas ao longo do dia."),
+    "quando-faltam-palavras": ("ROM", 8, 26, "Quando as palavras faltam, o Espírito ora junto."),
+    "sabedoria-no-cotidiano": ("JAS", 1, 5, "Sabedoria se pede todo dia, e quem pede recebe."),
+}

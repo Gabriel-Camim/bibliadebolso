@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 22
+SCHEMA_VERSION = 23
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -47,6 +47,7 @@ import seo
 import community
 import social
 import friends
+import achievements
 import staging as staging_demo
 import donations
 import events
@@ -166,6 +167,7 @@ def initialize_database(backend):
     notify.init_notify(db)
     social.init_social(db)          # depois do painel: usa o perfil único user_profiles
     friends.init_friends(db)
+    achievements.init_achievements(db)   # depois da comunidade: achievement_posts aponta para posts
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
     if staging_demo.active():
@@ -239,7 +241,7 @@ def create_app(config=None):
     friends.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)

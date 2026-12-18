@@ -12,7 +12,7 @@ from flask import Blueprint, abort, flash, g, redirect, render_template, request
 import corpus
 from accounts import login_required
 from core import get_db, write_one
-from trails_content import CATEGORIES, TRAILS
+from trails_content import CATEGORIES, CLOSING, NEXT, TRAILS
 
 
 bp = Blueprint("reading_plans", __name__, url_prefix="/trilhas")
@@ -78,6 +78,14 @@ def init_reading_plans(db):
             reading_key TEXT NOT NULL,
             PRIMARY KEY (user_id, plan_slug, reading_key)
         );
+        CREATE TABLE IF NOT EXISTS trail_notes (
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            plan_slug TEXT NOT NULL,
+            reading_key TEXT NOT NULL,
+            body TEXT NOT NULL DEFAULT '',
+            updated TEXT NOT NULL,
+            PRIMARY KEY (user_id, plan_slug, reading_key)
+        );
     """)
 
 
@@ -107,14 +115,45 @@ def index():
     theme = request.args.get("tema")
     if theme not in CATEGORY_NAMES:
         theme = None
-    shown = [plan for plan in PLANS.values() if theme in (None, plan.category)]
+    shelf = request.args.get("estante") if g.user and request.args.get("estante") in SHELVES else None
+    total_days = {plan.slug: len(plan.readings) for plan in PLANS.values()}
+    shown = [plan for plan in PLANS.values() if theme in (None, plan.category)
+             and _on_shelf(shelf, counts[plan.slug], total_days[plan.slug])]
+    shelf_counts = {key: sum(_on_shelf(key, counts[s], total_days[s]) for s in PLANS) for key in SHELVES}
     # Retomar: a trilha começada e não terminada com mais dias lidos.
     started = [plan for plan in PLANS.values() if 0 < counts[plan.slug] < len(plan.readings)]
     resume = max(started, key=lambda plan: counts[plan.slug], default=None)
     resume_day = _next_day(resume, completed[resume.slug]) if resume else None
     finished = sum(counts[plan.slug] == len(plan.readings) for plan in PLANS.values())
     return render_template("reading_plans.html", plans=shown, counts=counts, categories=CATEGORIES, theme=theme,
-                           resume=resume, resume_day=resume_day, finished=finished, total=len(PLANS))
+                           resume=resume, resume_day=resume_day, finished=finished, total=len(PLANS),
+                           shelf=shelf, shelves=SHELVES, shelf_counts=shelf_counts, completed=completed)
+
+
+SHELVES = {"andamento": "Em andamento", "comecar": "Para começar", "concluidas": "Concluídas"}
+
+
+def _on_shelf(shelf, count, total):
+    if shelf is None:
+        return True
+    return {"andamento": 0 < count < total, "comecar": count == 0, "concluidas": count == total}[shelf]
+
+
+def next_trail(slug, finished=()):
+    """A sugestão editorial, se ainda não foi concluída; senão a primeira trilha em aberto de outro tema."""
+    suggestion = PLANS.get(NEXT.get(slug))
+    if suggestion and suggestion.slug not in finished:
+        return suggestion
+    here = PLANS[slug].category
+    return next((p for p in PLANS.values() if p.slug not in finished and p.slug != slug and p.category != here),
+                next((p for p in PLANS.values() if p.slug not in finished and p.slug != slug), None))
+
+
+def _notes(slug):
+    if not g.user:
+        return {}
+    return {r[0]: r[1] for r in get_db().execute(
+        "SELECT reading_key, body FROM trail_notes WHERE user_id=? AND plan_slug=? AND body<>''", (g.user["id"], slug))}
 
 
 @bp.get("/<slug>")
@@ -139,8 +178,73 @@ def detail(slug, day=None):
         """, (reading.book, reading.chapter, reading.last, reading.first)).fetchall()
     count = sum(item.key in completed for item in plan.readings)
     related = [other for other in PLANS.values() if other.category == plan.category and other.slug != slug][:2]
+    notes = _notes(slug)
+    finished = set()
+    mascot = None
+    if g.user:
+        finished = {r[0] for r in get_db().execute(
+            "SELECT ref FROM journey_events WHERE user_id=? AND kind='trail_done'", (g.user["id"],))}
+        import achievements
+        st = achievements.state()
+        mascot = st["equipped"]["mascot"]
+    following = plan.readings[day] if day < len(plan.readings) else None
     return render_template("reading_plans_detail.html", plan=plan, day=day, reading=reading,
-                           verses=verses, completed=completed, count=count, related=related)
+                           verses=verses, completed=completed, count=count, related=related, notes=notes,
+                           note=notes.get(reading.key, ""), following=following, mascot=mascot,
+                           just_marked=request.args.get("feito") == "1",
+                           upcoming=next_trail(slug, finished) if count == len(plan.readings) else None)
+
+
+@bp.post("/<slug>/dia/<int:day>/caderno")
+@login_required
+def save_note(slug, day):
+    """Caderno da trilha: só a pessoa vê. Texto vazio apaga a anotação."""
+    plan = PLANS.get(slug)
+    if plan is None or not 1 <= day <= len(plan.readings):
+        abort(404)
+    if g.user["disabled"]:
+        abort(403)
+    body = (request.form.get("body") or "").strip()[:1000]
+    key = plan.readings[day - 1].key
+    import journey
+    if body:
+        write_one("""INSERT INTO trail_notes(user_id, plan_slug, reading_key, body, updated) VALUES(?,?,?,?,?)
+                     ON CONFLICT(user_id, plan_slug, reading_key) DO UPDATE SET body=excluded.body, updated=excluded.updated""",
+                  (g.user["id"], slug, key, body, journey.today().isoformat()))
+        import achievements
+        achievements.sync()
+        flash("Anotação guardada no seu caderno.", "toast")
+    else:
+        write_one("DELETE FROM trail_notes WHERE user_id=? AND plan_slug=? AND reading_key=?", (g.user["id"], slug, key))
+        flash("Anotação apagada.", "toast")
+    return redirect(url_for("reading_plans.detail", slug=slug, day=day, _anchor="caderno"), code=303)
+
+
+@bp.get("/<slug>/concluida")
+@login_required
+def finished_page(slug):
+    """A chegada: datas reais, o caderno relido, o versículo de fechamento e a próxima trilha."""
+    plan = PLANS.get(slug)
+    if plan is None:
+        abort(404)
+    done = _completed()[slug]
+    if not all(r.key in done for r in plan.readings):
+        return redirect(url_for("reading_plans.detail", slug=slug))
+    db = get_db()
+    days = [r[0] for r in db.execute(
+        "SELECT day FROM journey_events WHERE user_id=? AND kind='plan_day' AND ref LIKE ? ORDER BY day",
+        (g.user["id"], slug + ":%"))]
+    finished_rows = {r[0] for r in db.execute("SELECT ref FROM journey_events WHERE user_id=? AND kind='trail_done'", (g.user["id"],))}
+    import achievements
+    import journey
+    book, chapter, verse_n, line = CLOSING.get(slug, (None, None, None, ""))
+    closing_verse = journey.verse_by_reference(book, chapter, verse_n) if book else None
+    shared = ("t:" + slug) in achievements.shared_refs(db, g.user["id"])
+    import achievements as ach
+    return render_template("reading_plans_done.html", plan=plan, notes=_notes(slug), start=days[0] if days else None,
+                           end=days[-1] if days else None, closing=closing_verse, closing_line=line, shared=shared,
+                           upcoming=next_trail(slug, finished_rows), community_on=ach._community_ready(),
+                           gentle=plan.category == "dor")
 
 
 @bp.post("/<slug>/dia/<int:day>/progresso")
@@ -169,9 +273,10 @@ def progress(slug, day):
         if all(reading.key in done for reading in plan.readings):
             if not already:
                 journey.award("trail_done", slug)
-            flash(f"Trilha concluída: {plan.title}. Parabéns!", "toast")
+                return redirect(url_for("reading_plans.finished_page", slug=slug), code=303)
+            flash(f"Trilha concluída: {plan.title}.", "toast")
         else:
-            flash(f"Dia {day} marcado como lido.", "toast")
+            return redirect(url_for("reading_plans.detail", slug=slug, day=day, feito=1, _anchor="progresso"), code=303)
     elif state == "unread":
         write_one("DELETE FROM reading_plan_days WHERE user_id=? AND plan_slug=? AND reading_key=?", key)
         flash(f"Marca de leitura do dia {day} removida.", "toast")

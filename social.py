@@ -270,6 +270,8 @@ def _decorate(db, rows):
         r["embed"] = video_embed(r["video"]) if r["video"] else None
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
+    import achievements
+    achievements.decorate_posts(db, rows)
     return rows
 
 
@@ -379,6 +381,8 @@ def publish():
         flash(str(error))
         return redirect(back, code=303)
     profile_for(db, user)
+    import achievements
+    achievements.after_social()
     flash("Publicado.")
     return redirect(back, code=303)
 
@@ -427,6 +431,9 @@ def like(post_id):
             db.execute("INSERT OR IGNORE INTO post_likes(post_id,user_id,created) VALUES(?,?,?)", (post_id, user["id"], _now()))
             if not db.execute("SELECT 1 FROM notifications WHERE user_id=? AND actor_id=? AND ref=? AND kind IN ('amem','orei')", (post["user_id"], user["id"], post_id)).fetchone():
                 friends.notify(db, post["user_id"], "orei" if post["kind"] == "oracao" else "amem", user["id"], post_id)
+    if not have and post["user_id"] != user["id"]:
+        import achievements
+        achievements.after_social()
     n = db.execute("SELECT count(*) AS n FROM post_likes WHERE post_id=?", (post_id,)).fetchone()["n"]
     return _json_or_back({"liked": not have, "count": n}, request.form.get("voltar") or url_for("social.post_page", post_id=post_id))
 

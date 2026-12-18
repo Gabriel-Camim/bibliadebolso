@@ -289,6 +289,8 @@ def friendship(handle):
             db.execute("UPDATE friendships SET status='amigos', accepted=? WHERE a=? AND b=?", (_now(), a, b))
             db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (me["id"], other))
             notify(db, other, "aceite", me["id"])
+        import achievements
+        achievements.after_social()          # quem pediu ganha a conquista na próxima ação; quem aceitou, agora
         flash("Agora vocês são amigos.")
     elif action in ("cancelar", "recusar", "desfazer") and now_state in {"cancelar": ("enviado",), "recusar": ("recebido",), "desfazer": ("amigos",)}[action]:
         with db:
