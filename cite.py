@@ -141,15 +141,18 @@ def _site_pages(q):
     return [_item("paginas", "Página do site", title, about, url_for(endpoint)) for _, title, endpoint, about in sorted(hits, key=lambda h: h[0])][:PER_TYPE]
 
 
-@social.bp.get("/comunidade/mensagens/citar.json")
-@login_required
-def cite_search():
-    social.gate()
-    db = get_db()
-    user = current_user()
-    q = " ".join((request.args.get("q") or "").split())[:80]
-    kind = request.args.get("tipo") if request.args.get("tipo") in TYPES else "tudo"
-    want = (lambda k: kind in ("tudo", k))
+COMMUNITY_TYPES = {"publicacoes", "comunidades", "igrejas", "fotos", "videos", "eventos"}
+
+
+def types_for(community):
+    return [[k, v] for k, v in TYPES.items() if community or k not in COMMUNITY_TYPES]
+
+
+def find(db, user, q, kind, community=True):
+    """Itens do acervo para citar. Sem acesso à comunidade (idade, comunidade desligada), só o que é da pessoa ou do site."""
+    q = " ".join((q or "").split())[:80]
+    kind = kind if kind in TYPES and (community or kind not in COMMUNITY_TYPES) else "tudo"
+    want = (lambda k: kind in ("tudo", k) and (community or k not in COMMUNITY_TYPES))
     items = []
     if want("versiculos"):
         items += _verses(q)
@@ -171,4 +174,22 @@ def cite_search():
         items += _events(db, q)
     if want("paginas"):
         items += _site_pages(q)
-    return jsonify(items=items, types=[[k, v] for k, v in TYPES.items()])
+    return items
+
+
+def community_open():
+    """A pessoa pode ver a comunidade agora? (mesma porta das rotas da comunidade, sem interromper a página)."""
+    from community import visible
+    user = current_user()
+    if not user or not visible():
+        return False
+    birth = friends.prefs(get_db(), user["id"])["birthdate"]
+    return bool(birth) and friends.age(birth) >= friends.MIN_AGE
+
+
+@social.bp.get("/comunidade/mensagens/citar.json")
+@login_required
+def cite_search():
+    social.gate()
+    items = find(get_db(), current_user(), request.args.get("q"), request.args.get("tipo"))
+    return jsonify(items=items, types=types_for(True))

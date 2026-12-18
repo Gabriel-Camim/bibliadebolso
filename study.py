@@ -722,6 +722,16 @@ def shared(token):
     return response
 
 
+@bp.get("/estudo/citar.json")
+@login_required
+def cite_search():
+    """Citar na pergunta: o mesmo acervo do chat. O que é da comunidade só aparece para quem pode entrar nela."""
+    import cite
+    community = cite.community_open()
+    items = cite.find(get_db(), g.user, request.args.get("q"), request.args.get("tipo"), community)
+    return jsonify(items=items, types=cite.types_for(community))
+
+
 @bp.post("/estudo/<int:chat_id>/excluir")
 @login_required
 def delete_chat(chat_id):
