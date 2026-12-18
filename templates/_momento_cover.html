@@ -1,0 +1,28 @@
+{# Desenho da capa do plano. Só decoração: o sol (ou a lua) é um círculo em CSS e a paisagem estica com a largura. as cores vêm do CSS (.mo-cover--<clima>), então seguem dia, sépia e noite. #}
+{% macro scene(kind) -%}
+<span class="mo-sun" aria-hidden="true"></span>
+<svg class="mo-scene" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {% if kind == 'noite' %}
+  <path class="mo-s-far" d="M0 120 L70 92 L130 112 L210 80 L290 108 L350 90 L400 104 V160 H0z"/>
+  <path class="mo-s-near" d="M0 140 C90 122 170 150 250 132 S360 126 400 138 V160 H0z"/>
+  {% elif kind == 'mar' %}
+  <path class="mo-s-far" d="M0 104 C40 98 80 110 120 104 S200 98 240 104 S320 110 360 104 S390 100 400 102 V160 H0z"/>
+  <path class="mo-s-near" d="M0 128 C50 118 90 136 140 128 S230 118 280 128 S360 138 400 126 V160 H0z"/>
+  {% elif kind == 'campo' %}
+  <path class="mo-s-far" d="M0 112 C80 80 150 96 220 98 S340 78 400 92 V160 H0z"/>
+  <path class="mo-s-near" d="M0 136 C70 118 150 124 230 134 S350 122 400 128 V160 H0z"/>
+  <path class="mo-s-line" d="M300 128 v-22 M300 112 l-8 -6 M300 116 l8 -7 M320 130 v-16 M320 120 l-6 -5"/>
+  {% elif kind == 'deserto' %}
+  <path class="mo-s-far" d="M0 118 C60 96 120 100 170 112 S260 92 320 104 S380 110 400 106 V160 H0z"/>
+  <path class="mo-s-near" d="M0 142 C80 124 160 128 220 140 S340 128 400 136 V160 H0z"/>
+  <path class="mo-s-line" d="M70 150 l14 -6 l14 6 l14 -6 l14 6"/>
+  {% elif kind == 'jardim' %}
+  <path class="mo-s-far" d="M0 116 C60 104 140 112 200 106 S320 98 400 110 V160 H0z"/>
+  <path class="mo-s-near" d="M0 140 C80 130 180 138 260 132 S360 134 400 138 V160 H0z"/>
+  <path class="mo-s-line" d="M80 138 v-26 M110 140 v-18 M60 140 v-14 M80 120 l-7 -5 M110 128 l6 -5"/>
+  {% else %}
+  <path class="mo-s-far" d="M0 112 C70 96 130 104 200 112 S330 96 400 106 V160 H0z"/>
+  <path class="mo-s-near" d="M0 138 C90 126 170 142 250 132 S350 128 400 134 V160 H0z"/>
+  {% endif %}
+</svg>
+{%- endmacro %}

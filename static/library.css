@@ -23,13 +23,13 @@
 .library-options {
   border: 1px solid var(--line);
   border-radius: .75rem;
-  background: #f2eadc;
+  background: var(--surface-2);
   padding: 1rem 1.25rem;
 }
 .library-options summary { font-weight: 600; }
 .library-entries { padding: 0; margin: .65rem 0 1.25rem; list-style: none; }
 .library-card {
-  background: #fffcf5;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: .85rem;
   padding: clamp(1rem, 3vw, 1.6rem);
@@ -47,3 +47,102 @@
 .library-saved { display: inline-flex; align-items: center; gap: .3rem; color: var(--muted); }
 .library-empty { margin: 2rem 0; }
 .library-pages { justify-content: center; }
+
+/* ───────── Aba Tudo: uma estante por tipo de conteúdo ───────── */
+.library-lede { margin: -.6rem 0 1.2rem; color: var(--muted); max-width: 38rem; }
+.library-index ul {
+  display: flex; flex-wrap: wrap; gap: .4rem .5rem;
+  margin: 0 0 1.6rem; padding: 0; list-style: none;
+}
+.library-index a {
+  display: inline-flex; align-items: baseline; gap: .4rem;
+  padding: .4rem .75rem; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); color: var(--ink-2); text-decoration: none; font-size: .9rem;
+}
+.library-index a:hover { border-color: var(--line-2); color: var(--ink); }
+.library-index b { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.shelf {
+  scroll-margin-top: 5.5rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: .9rem;
+  padding: clamp(1rem, 3vw, 1.4rem) clamp(1rem, 3vw, 1.6rem) .4rem;
+  margin-bottom: 1rem;
+}
+.shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; flex-wrap: wrap; }
+.library .shelf-head h2 { margin: 0; font-size: 1.45rem; }
+.shelf-count {
+  margin-left: .25rem; font: 600 .95rem/1 var(--sans); color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.shelf-more { font-size: .92rem; font-weight: 600; color: var(--gold-ink); text-decoration: none; white-space: nowrap; }
+.shelf-more:hover { text-decoration: underline; text-underline-offset: .2em; }
+.shelf-summary { margin: .3rem 0 0; color: var(--muted); font-size: .92rem; }
+.shelf-items { list-style: none; margin: .7rem 0 0; padding: 0; }
+.shelf-item { padding: .8rem 0; border-top: 1px solid var(--line); }
+.shelf-item > * { margin: 0; }
+.shelf-item > * + * { margin-top: .3rem; }
+.shelf-title { font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.shelf-title a { color: var(--ink); text-decoration: none; }
+.shelf-title a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.shelf-quote {
+  font: 1.05rem/1.5 var(--serif); color: var(--ink-2);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.shelf-text {
+  color: var(--ink-2); font-size: .95rem; line-height: 1.45;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.shelf-meta { color: var(--muted); font-size: .86rem; }
+.shelf-meta a { color: var(--accent); }
+/* Marcações: a cor escolhida no leitor vira um filete à esquerda do trecho. */
+.shelf-item[data-tone] .shelf-quote { border-left: 3px solid var(--tone, var(--line-2)); padding-left: .7rem; }
+.shelf-item[data-tone="gold"] { --tone: #d9a93e; }
+.shelf-item[data-tone="sage"] { --tone: #8aa66f; }
+.shelf-item[data-tone="rose"] { --tone: #cf8a90; }
+.shelf-item[data-tone="blue"] { --tone: #7fa4bb; }
+.shelf-bar {
+  display: block; height: 4px; max-width: 16rem; border-radius: 4px;
+  background: var(--surface-3); overflow: hidden;
+}
+.shelf-bar > span { display: block; height: 100%; background: var(--gold); border-radius: inherit; }
+
+.library-invites, .library-start { margin-top: 1.8rem; }
+.library .library-invites h2 { font-size: 1.2rem; margin-bottom: .5rem; }
+.library-invites ul, .library-start ul { list-style: none; margin: 0; padding: 0; }
+.library-invites li, .library-start li {
+  display: grid; gap: .1rem; padding: .65rem 0; border-top: 1px solid var(--line);
+}
+.library-invites a, .library-start a { font-weight: 600; color: var(--accent); }
+.library-invites span, .library-start span { color: var(--muted); font-size: .92rem; }
+.library-start {
+  background: var(--surface); border: 1px solid var(--line); border-radius: .9rem;
+  padding: clamp(1.1rem, 4vw, 1.8rem);
+}
+.library-start > p { color: var(--ink-2); max-width: 36rem; }
+
+@media (min-width: 720px) {
+  .library-invites li, .library-start li { grid-template-columns: minmax(14rem, auto) 1fr; gap: 1rem; align-items: baseline; }
+}
+
+/* Noite: o papel claro das estantes antigas ganha a superfície do tema. */
+html[data-theme="night"] .shelf-item[data-tone="gold"] { --tone: #c99a3c; }
+html[data-theme="night"] .shelf-item[data-tone="sage"] { --tone: #7f9a66; }
+html[data-theme="night"] .shelf-item[data-tone="rose"] { --tone: #b87a80; }
+html[data-theme="night"] .shelf-item[data-tone="blue"] { --tone: #6d93aa; }
+html[data-theme="night"] .shelf-title a { color: var(--ink); }
+
+/* Telas largas: duas colunas de estantes, cada uma inteira na sua coluna. */
+.library-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.library-tabs a { white-space: nowrap; }
+@media (min-width: 1000px) {
+  .library-all { width: min(100% - 3rem, 72rem); }
+  .shelves { columns: 2; column-gap: 1rem; }
+  .shelf { break-inside: avoid; display: inline-block; width: 100%; }
+}
+
+/* Celular: índice em uma linha que rola e só os dois itens mais recentes de cada estante. */
+@media (max-width: 599px) {
+  .library-index ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1rem; padding-inline: 1rem; }
+  .library-index li { flex: none; }
+  .shelf-item:nth-child(n+3) { display: none; }
+}

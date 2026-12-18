@@ -1,31 +1,82 @@
 {% extends "base.html" %}
+{% from "_momento_cover.html" import scene %}
 {% block title %}O que estou passando · bibliadebolso.com{% endblock %}
-{% block description %}Conte em uma frase o que você está passando e receba um plano de 3 dias com passagens, oração e um passo pequeno.{% endblock %}
+{% block description %}Conte em uma frase o que você está passando e receba um plano com passagens, oração, uma pergunta para escrever e um passo pequeno.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='momento.css') }}">{% endblock %}
+{% macro pills(name, options, chosen, legend) -%}
+<fieldset class="mo-pills"><legend>{{ legend }}</legend>
+  <div>{% for value, label in options %}<label><input type="radio" name="{{ name }}" value="{{ value }}"{% if value == chosen %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+</fieldset>
+{%- endmacro %}
 {% block content %}
 <div class="mo-wrap">
   <div class="page-head"><div><span class="tag">{{ icon('compass',14) }} Para o seu momento</span><h1>O que você está passando?</h1>
-    <p>Escreva em uma frase. Você recebe um plano de 3 dias com passagens, uma oração, uma pergunta para pensar e um passo pequeno.</p></div></div>
+    <p>Escreva em uma frase. Você recebe um plano com passagens, uma oração, uma pergunta para escrever e um passo pequeno para cada dia.</p></div></div>
   <form method="post" class="card mo-form" action="{{ url_for('helpme.create') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <label>Em uma frase
       <textarea name="sentence" rows="3" maxlength="{{ sentence_max }}" required placeholder="Ex.: Estou ansioso com uma entrevista de emprego."></textarea></label>
+
     {% if ai_ok %}
-    <label class="check"><input type="checkbox" name="ai" value="1"{% if ai_left %} checked{% else %} disabled{% endif %}> Personalizar com IA <small>({{ ai_left }} de {{ ai_per_day }} hoje; a frase é enviada à OpenAI e não é guardada)</small></label>
+    <section class="mo-custom" aria-labelledby="mo-custom-h">
+      <div class="mo-custom-head">
+        <label class="mo-switch"><input type="checkbox" name="ai" value="1" data-mo-ai{% if allowance.left %} checked{% else %} disabled{% endif %}>
+          <span><strong id="mo-custom-h">Montar sob medida com IA</strong>
+          <small>{% if allowance.unlimited %}Conta do proprietário: sem limite.
+            {% elif allowance.credits_out %}O saldo de créditos do plano {{ allowance.plan }} acabou neste período.
+            {% else %}{{ allowance.left }} de {{ allowance.limit }} no plano {{ allowance.plan }} até {{ allowance.end|dia }}.{% endif %}</small></span></label>
+      </div>
+      <div class="mo-options" data-mo-options>
+        {{ pills('dias', days, 5, 'Quantos dias') }}
+        {{ pills('tempo', minutes, 10, 'Tempo por dia') }}
+        {{ pills('foco', focuses, 'consolo', 'O que você mais precisa agora') }}
+        {{ pills('para', fors, 'mim', 'Para quem') }}
+        {{ pills('jeito', depths, 'simples', 'Jeito do texto') }}
+      </div>
+      <p class="muted mo-fine">Só a frase e essas escolhas vão para a OpenAI, sem seu nome; a frase não fica guardada. Cada plano sob medida usa um pouco do saldo de créditos.</p>
+    </section>
+    {% elif user and allowance is none %}
+    <aside class="mo-upsell">
+      <p><strong>Quer um plano feito a partir da sua frase?</strong> Nos planos pagos, a IA monta de 3 a 7 dias com o foco, o tempo e o jeito que você escolher, e você ainda tem os planos prontos abaixo.</p>
+      <a class="button secondary small" href="{{ url_for('billing.offer') }}">Ver planos</a>
+    </aside>
+    {% elif not user %}
+    <aside class="mo-upsell">
+      <p><strong>Com conta, o plano fica guardado</strong>: você marca os dias, escreve as respostas no caderno e guarda o versículo de memória. Nos planos pagos, a IA monta um plano sob medida.</p>
+      <a class="button secondary small" href="{{ url_for('accounts.login', next=url_for('helpme.home')) }}">Entrar</a>
+    </aside>
     {% endif %}
+
     <button class="button primary" type="submit">Montar meu plano</button>
     <p class="muted mo-note">Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Se você estiver sofrendo muito, o CVV atende 24 horas pelo <strong>188</strong>, de graça.</p>
   </form>
+
+  {% if mine %}
+  <section class="mo-mine" aria-labelledby="mo-mine-h"><h2 id="mo-mine-h">Seus planos</h2>
+    <div class="mo-mine-list">
+    {% for m in mine %}<a class="card mo-item" href="{{ url_for('helpme.show', plan_id=m.id) }}">
+      <span class="mo-item-cover mo-cover--{{ m.cover }}">{{ scene(m.cover) }}</span>
+      <span class="mo-item-body"><strong>{{ m.title }}</strong>
+        <span class="muted">{{ m.created_at | quando }} · {% if m.finished %}concluído{% else %}{{ m.done }} de {{ m.total }} dias{% endif %}{% if m.ai %} · sob medida{% endif %}</span>
+        <span class="mo-bar" aria-hidden="true"><i style="width:{{ (100 * m.done / m.total)|round|int }}%"></i></span></span>
+    </a>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   <section class="mo-themes" aria-labelledby="mo-themes-h">
-    <h2 id="mo-themes-h">Ou escolha um tema</h2>
+    <h2 id="mo-themes-h">Ou escolha um tema pronto</h2>
     <div class="mo-chips">
       {% for t in themes %}<a class="chip" href="{{ url_for('helpme.home', tema=t[0]) }}">{{ t[1] }}</a>{% endfor %}
     </div>
   </section>
-  {% if mine %}
-  <section class="mo-mine"><h2>Seus planos</h2>
-    {% for m in mine %}<a class="card mo-item" href="{{ url_for('helpme.show', plan_id=m.id) }}"><strong>{{ m.title }}</strong><span class="muted">{{ m.created_at | quando }} · {{ m.done }} de 3 dias</span></a>{% endfor %}
-  </section>
-  {% endif %}
 </div>
+<script>
+(() => {
+  const box = document.querySelector("[data-mo-ai]"), options = document.querySelector("[data-mo-options]");
+  if (!box || !options) return;
+  const paint = () => { options.hidden = !box.checked; };
+  box.addEventListener("change", paint); paint();
+})();
+</script>
 {% endblock %}

@@ -12,7 +12,7 @@ import social
 from accounts import current_user, login_required
 from core import get_db
 
-TYPES = {"tudo": "Tudo", "publicacoes": "Publicações", "versiculos": "Versículos", "caderno": "Meu caderno",
+TYPES = {"tudo": "Tudo", "publicacoes": "Publicações", "versiculos": "Versículos", "caderno": "Meu caderno", "planos": "Meus planos",
          "comunidades": "Comunidades", "igrejas": "Igrejas", "trilhas": "Trilhas", "fotos": "Fotos", "videos": "Vídeos",
          "eventos": "Eventos", "paginas": "Páginas do site"}
 PER_TYPE = 6
@@ -81,6 +81,23 @@ def _notebook(db, user, q):
     rows = db.execute("SELECT id, title FROM notebook_pages WHERE user_id=? AND title LIKE ? ORDER BY updated DESC LIMIT ?",
                       (user["id"], f"%{q}%", PER_TYPE)).fetchall()
     return [_item("caderno", "Página do meu caderno", r["title"] or "Página sem título", "", url_for("caderno.page", page_id=r["id"]), caderno=r["id"]) for r in rows]
+
+
+def _plans(db, user, q):
+    """Planos do "O que estou passando" com link de leitura ligado (quem recebe vê o plano, nunca as respostas)."""
+    import json
+    rows = db.execute("SELECT id, plan, share_token FROM help_plans WHERE user_id=? AND share_token IS NOT NULL ORDER BY created_at DESC LIMIT 30",
+                      (user["id"],)).fetchall()
+    out = []
+    for r in rows:
+        plan = json.loads(r["plan"])
+        if q and _fold(q) not in _fold(plan.get("title", "")):
+            continue
+        out.append(_item("planos", "Plano para o momento", plan.get("title", "Plano"), plan.get("subtitle") or f"{len(plan.get('days', []))} dias de leitura e oração",
+                         url_for("helpme.shared", token=r["share_token"])))
+        if len(out) >= PER_TYPE:
+            break
+    return out
 
 
 def _groups(db, user, q, churches):
@@ -160,6 +177,8 @@ def find(db, user, q, kind, community=True):
         items += _posts(db, user, q, video=False)
     if want("caderno"):
         items += _notebook(db, user, q)
+    if want("planos"):
+        items += _plans(db, user, q)
     if want("comunidades"):
         items += _groups(db, user, q, churches=False)
     if want("igrejas"):

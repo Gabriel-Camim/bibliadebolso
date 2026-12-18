@@ -26,7 +26,7 @@ bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
 # Intervalos de revisão, em dias, para cada caixa do baralho (método de Leitner).
 INTERVALS = (1, 2, 4, 8, 16, 32, 64)
-XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10, "aula": 10, "curso_done": 30}
+XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10, "aula": 10, "curso_done": 30, "caminho": 15}
 # Os 66 livros canônicos usados nas perguntas "de que livro é este versículo?".
 CANON = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM "
          "EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH "
@@ -156,7 +156,7 @@ def award(kind, ref="", xp=None, detail=""):
     created = bool(getattr(cursor, "rowcount", 1))
     g.pop("_journey", None)
     forget_summary(user["id"])
-    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game"}:
+    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game", "caminho"}:
         _maybe_complete_quests(user["id"])
     if created:
         import achievements
@@ -168,7 +168,7 @@ def _quest_state(user_id, day):
     kinds = {row[0] for row in get_db().execute(
         "SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user_id, day.isoformat()))}
     return {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
-            "memo": bool(kinds & {"memo_add", "memo_review", "memo_game"}), "bonus": "quests" in kinds}
+            "memo": bool(kinds & {"memo_add", "memo_review", "memo_game", "caminho"}), "bonus": "quests" in kinds}
 
 
 def _maybe_complete_quests(user_id):
@@ -332,6 +332,79 @@ def next_due_text(user_id):
 
 # ───────────────────────── Páginas ─────────────────────────
 
+WEEKDAYS = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
+WEEKDAY_NAMES = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
+MISSION_KINDS = {"read": {"verse_read"}, "quiz": {"quiz"}, "memo": {"memo_add", "memo_review", "memo_game", "caminho"}}
+
+
+def _missions(kinds):
+    return {key: bool(kinds & wanted) for key, wanted in MISSION_KINDS.items()}
+
+
+def week_strip(events, days_active, until=None):
+    """Os últimos 7 dias (terminando hoje), só com o que está em journey_events. Nada gravado."""
+    until = until or today()
+    by_day = {}
+    for row in events:
+        by_day.setdefault(row[0], set()).add(row[1])
+    rest = {d.isoformat() for d in streak_detail(days_active, until)["rest_days"]}
+    strip = []
+    for back in range(6, -1, -1):
+        day = until - timedelta(days=back)
+        key = day.isoformat()
+        kinds = by_day.get(key, set())
+        missions = sum(_missions(kinds).values())
+        state = ("full" if missions == 3 else "part" if missions else "active" if kinds
+                 else "rest" if key in rest else "none")
+        strip.append({"date": day, "label": WEEKDAYS[day.weekday()], "name": WEEKDAY_NAMES[day.weekday()],
+                      "missions": missions, "state": state, "today": back == 0})
+    return strip
+
+
+def _trail_in_progress(marks, events):
+    """A trilha começada e não terminada que a pessoa mexeu por último (ou a com mais dias lidos)."""
+    import reading_plans
+    done = {}
+    for slug, key in marks:
+        done.setdefault(slug, set()).add(key)
+    last_touch, today_slugs = {}, set()
+    for day, kind, ref, *_ in events:
+        if kind == "plan_day" and ":" in ref:
+            slug = ref.split(":", 1)[0]
+            last_touch[slug] = max(last_touch.get(slug, ""), day)
+            if day == today().isoformat():
+                today_slugs.add(slug)
+    started = []
+    for slug, keys in done.items():
+        plan = reading_plans.PLANS.get(slug)
+        if plan is None:
+            continue
+        count = sum(r.key in keys for r in plan.readings)
+        if 0 < count < len(plan.readings):
+            started.append((last_touch.get(slug, ""), count, plan, keys))
+    if not started:
+        return None
+    _, count, plan, keys = max(started, key=lambda item: (item[0], item[1]))
+    day = reading_plans._next_day(plan, keys)
+    return {"plan": plan, "count": count, "total": len(plan.readings), "day": day,
+            "reading": plan.readings[day - 1], "read_today": plan.slug in today_slugs,
+            "percent": round(100 * count / len(plan.readings))}
+
+
+def _since_yesterday(user, yesterday_kinds, note_rows, prayer_rows):
+    """O que reconecta com ontem: o versículo, a página do caderno e os pedidos do grupo."""
+    from prayer import _first_name
+    verse = daily_verse(today() - timedelta(days=1))
+    items = {"verse": verse, "verse_read": "verse_read" in yesterday_kinds, "note": None, "prayers": []}
+    if user:
+        note = note_rows.fetchone()
+        if note:
+            items["note"] = {"id": note[0], "title": note[1]}
+        items["prayers"] = [{"name": _first_name(r[1]), "group": r[2], "code": r[3],
+                             "body": r[0] if len(r[0]) <= 90 else r[0][:88].rstrip() + "…"} for r in prayer_rows.fetchall()]
+    return items
+
+
 @bp.get("/hoje")
 def hoje():
     verse = daily_verse()
@@ -339,17 +412,37 @@ def hoje():
     state = {"read": False, "quiz": False, "memo": False, "bonus": False}
     due = 0
     total_cards = 0
+    week = trail = None
+    note_rows = prayer_rows = None
+    yesterday_kinds = set()
     if user:
-        kinds_rows, card_rows = query_many(get_db(), [
-            ("SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user["id"], today().isoformat())),
-            ("SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"]))])
-        kinds = {row[0] for row in kinds_rows}
-        state = {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
-                 "memo": bool(kinds & {"memo_add", "memo_review", "memo_game"}), "bonus": "quests" in kinds}
+        # Tudo o que o painel precisa em UMA ida ao banco; os eventos vêm do resumo, que o cabeçalho já carrega.
+        now = int(time.time())
+        card_rows, mark_rows, note_rows, prayer_rows = query_many(get_db(), [
+            ("SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"])),
+            ("SELECT plan_slug, reading_key FROM reading_plan_days WHERE user_id=?", (user["id"],)),
+            ("SELECT id, title FROM notebook_pages WHERE user_id=? AND updated>=? ORDER BY updated DESC LIMIT 1",
+             (user["id"], now - 3 * 86400)),
+            ("""SELECT r.body, u.name, pg.name, pg.code FROM prayer_requests r
+                JOIN prayer_members m ON m.group_id=r.group_id AND m.user_id=?
+                JOIN prayer_groups pg ON pg.id=r.group_id JOIN users u ON u.id=r.user_id
+                WHERE r.answered_at IS NULL AND r.user_id<>? AND r.created_at>=?
+                  AND NOT EXISTS(SELECT 1 FROM prayer_prayed p WHERE p.request_id=r.id AND p.user_id=?)
+                ORDER BY r.created_at DESC LIMIT 2""", (user["id"], user["id"], now - 7 * 86400, user["id"]))])
+        journal = summary()
+        events = journal["events"]
+        todays, yesterdays = today().isoformat(), (today() - timedelta(days=1)).isoformat()
+        kinds = {row[1] for row in events if row[0] == todays}
+        yesterday_kinds = {row[1] for row in events if row[0] == yesterdays}
+        state = {**_missions(kinds), "bonus": "quests" in kinds}
         due, total_cards = card_rows.fetchone()
+        week = {"days": week_strip(events, journal["days"]), "streak": journal["streak"], "best": journal["best"],
+                "rest_left": journal["rest_left"], "xp": journal["xp"], "ever": bool(events)}
+        trail = _trail_in_progress(mark_rows.fetchall(), events)
     done = sum(state[k] for k in ("read", "quiz", "memo"))
     return render_template("hoje.html", verse=verse, prayer=daily_prayer(), state=state, done=done,
-                           due=due, total_cards=total_cards, moods=MOODS, today=today())
+                           due=due, total_cards=total_cards, moods=MOODS, today=today(), week=week, trail=trail,
+                           since=_since_yesterday(user, yesterday_kinds, note_rows, prayer_rows))
 
 
 @bp.post("/hoje/li")
@@ -362,16 +455,15 @@ def mark_read():
 
 @bp.get("/praticar")
 def practice():
-    user = current_user()
-    due, quiz_done = 0, False
-    if user:
-        # Cartões vencidos e missão do quiz numa só viagem ao banco.
-        due_rows, kind_rows = query_many(get_db(), [
-            ("SELECT coalesce(sum(due_day<=?),0) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"])),
-            ("SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user["id"], today().isoformat()))])
-        due = due_rows.fetchone()[0]
-        quiz_done = "quiz" in {row[0] for row in kind_rows}
-    return render_template("praticar.html", due=due, quiz_done=quiz_done, moods=MOODS)
+    import praticar
+    return render_template("praticar.html", **praticar.context(current_user()))
+
+
+@bp.get("/praticar/caminhada")
+def practice_walk():
+    """A caminhada abre em tela cheia sobre o Praticar; este endereço existe para o histórico e para recarregar."""
+    import praticar
+    return render_template("praticar.html", autostart=True, **praticar.context(current_user()))
 
 
 @bp.get("/humor")
@@ -481,19 +573,32 @@ def memo_rate():
         verse_id = int(payload.get("verse_id"))
     except (TypeError, ValueError):
         abort(400)
-    user = current_user()
-    row = get_db().execute("SELECT box FROM memo_cards WHERE user_id=? AND verse_id=?",
-                           (user["id"], verse_id)).fetchone()
-    if row is None:
+    result = rate_card(current_user()["id"], verse_id, grade)
+    if result is None:
         abort(404)
-    box = {"again": 0, "hard": max(row[0] - 1, 0), "good": min(row[0] + 1, len(INTERVALS) - 1),
-           "easy": min(row[0] + 2, len(INTERVALS) - 1)}[grade]
-    due = today() + timedelta(days=INTERVALS[box] if grade != "again" else 1)
+    box, due, xp = result
+    return jsonify(ok=True, box=box, next=due.isoformat(), xp=xp)
+
+
+def next_box(box, grade):
+    """Caixa e próxima revisão depois de uma nota (método de Leitner). Usado também pelo Caminho (visitante)."""
+    box = {"again": 0, "hard": max(box - 1, 0), "good": min(box + 1, len(INTERVALS) - 1),
+           "easy": min(box + 2, len(INTERVALS) - 1)}[grade]
+    return box, today() + timedelta(days=INTERVALS[box] if grade != "again" else 1)
+
+
+def rate_card(user_id, verse_id, grade):
+    """Aplica a nota ao cartão. Devolve (caixa, próxima revisão, pontos) ou None se o cartão não existe."""
+    row = get_db().execute("SELECT box FROM memo_cards WHERE user_id=? AND verse_id=?",
+                           (user_id, verse_id)).fetchone()
+    if row is None:
+        return None
+    box, due = next_box(row[0], grade)
     write_one("UPDATE memo_cards SET box=?, due_day=?, reviews=reviews+1 WHERE user_id=? AND verse_id=?",
-              (box, due.isoformat(), user["id"], verse_id))
-    forget_summary(user["id"])
+              (box, due.isoformat(), user_id, verse_id))
+    forget_summary(user_id)
     first = award("memo_review", verse_id)
-    return jsonify(ok=True, box=box, next=due.isoformat(), xp=XP["memo_review"] if first else 0)
+    return box, due, XP["memo_review"] if first else 0
 
 
 @bp.post("/memorizar/remover")
