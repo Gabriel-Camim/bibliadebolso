@@ -51,8 +51,14 @@
     let from = null;
     try { from = document.referrer ? new URL(document.referrer) : null; } catch (e) { from = null; }
     const inside = !!from && from.origin === location.origin && from.pathname !== location.pathname;
-    if (inside && history.length > 1) history.back();
-    else location.assign(inside ? from.href : "/");
+    const target = inside ? from.href : "/";
+    // O tamanho do histórico conta também as páginas "para frente", então não prova que existe uma anterior.
+    // Onde o navegador sabe dizer (navigation.canGoBack), confia nele; senão tenta voltar e, se a página não sair, vai para o destino.
+    const nav = window.navigation;
+    if (!inside || (nav && nav.canGoBack === false)) { location.assign(target); return; }
+    const fallback = setTimeout(() => location.assign(target), 400);
+    addEventListener("pagehide", () => clearTimeout(fallback), {once: true});
+    history.back();
   }
   document.querySelectorAll("[data-leave]").forEach(link => link.addEventListener("click", event => {
     if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

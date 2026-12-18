@@ -193,7 +193,10 @@ class PrayerTest(TestCase):
                                         capture_output=True, text=True, check=True, timeout=30).stdout)
         self.assertEqual(out["vindoDaBiblia"], "back")
         self.assertEqual(out["escVindoDaBiblia"], "back")
-        self.assertEqual(out["abaNovaVindoDoSite"], "assign https://biblia.test/hoje")
+        self.assertEqual(out["abaNovaVindoDoSite"], "back, assign https://biblia.test/hoje")   # voltar não saiu da página
+        self.assertEqual(out["soPaginaParaFrente"], "assign https://biblia.test/hoje")
+        self.assertEqual(out["soPaginaParaFrenteSemNavigation"], "back, assign https://biblia.test/hoje")
+        self.assertEqual(out["voltaComNavigation"], "back")
         self.assertEqual(out["semOrigem"], "assign /")
         self.assertEqual(out["escSemOrigem"], "assign /")
         self.assertEqual(out["deOutroSite"], "assign /")
