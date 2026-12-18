@@ -2,6 +2,7 @@
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
 {% from '_post.html' import card %}
+{% from '_mascots.html' import mascot, medal, flame %}
 {% block title %}{{ person.name }} (@{{ person.handle }}) · bibliadebolso.com{% endblock %}
 {% block main %}
 {% set h = person.handle %}
@@ -16,6 +17,11 @@
         <p class="pf-counts">{% if social.list_ok %}<a href="{{ url_for('social.profile', handle=h, aba='amigos') }}"><b>{{ social.friends }}</b> amigo{{ 's' if social.friends != 1 }}</a>{% else %}<span><b>{{ social.friends }}</b> amigo{{ 's' if social.friends != 1 }}</span>{% endif %}
           {% if social.mutual %}<span>{{ social.mutual }} em comum</span>{% endif %}
           {% if social.followers_on or counts.followers %}<span><b>{{ counts.followers }}</b> seguidor{{ 'es' if counts.followers != 1 }}</span>{% endif %}</p>
+        {% if journey %}<div class="pf-journey">
+          <a class="pf-j-id" href="{{ url_for('social.profile', handle=h, aba='conquistas') }}">{{ mascot(journey.equipped.mascot, 44, label=journey.equipped.mascot_name) }}<span><b>{{ journey.equipped.title }}</b><small>Nível {{ journey.level.number }}</small></span></a>
+          {% if journey.streak %}<span class="pf-j-flame" title="{{ journey.flame.name }}: {{ journey.streak }} dias seguidos">{{ flame(journey.flame.slug, 18) }}{{ journey.streak }}</span>{% endif %}
+          {% if journey.pinned %}<span class="pf-j-medals">{% for m in journey.pinned %}<span title="{{ m.title }}">{{ medal(m, 34) }}<span class="visually-hidden">{{ m.title }}</span></span>{% endfor %}</span>{% endif %}
+        </div>{% endif %}
       </div>
       <div class="pf-act">
         {% if mine %}<a class="button secondary" href="{{ url_for('social.edit_profile') }}">{{ icon('edit', 16) if false }}Editar perfil</a>
@@ -33,7 +39,7 @@
       </div>
     </div>
     <nav class="pf-tabs" aria-label="Seções do perfil">
-      {% for key, label in [('publicacoes', 'Publicações'), ('sobre', 'Sobre'), ('amigos', 'Amigos'), ('fotos', 'Fotos')] %}
+      {% for key, label in [('publicacoes', 'Publicações'), ('sobre', 'Sobre'), ('amigos', 'Amigos'), ('fotos', 'Fotos')] + ([('conquistas', 'Conquistas')] if journey else []) %}
       <a href="{{ url_for('social.profile', handle=h, aba=(None if key == 'publicacoes' else key)) }}" {% if tab == key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
     </nav>
   </header>
@@ -66,6 +72,13 @@
     {% if not social.list_ok %}<p class="sp-empty">{{ person.name.split(' ')[0] }} preferiu não mostrar a lista de amigos.</p>
     {% elif people %}<ul class="pf-grid">{% for x in people %}<li><a href="{{ url_for('social.profile', handle=x.handle) }}">{{ avatar(x.id, x.name, x.av, 'lg') }}<b>{{ x.name }}</b>{% if x.reason %}<small>{{ x.reason }}</small>{% endif %}</a></li>{% endfor %}</ul>
     {% else %}<p class="sp-empty">Nenhum amigo ainda.</p>{% endif %}
+
+  {% elif tab == 'conquistas' %}
+    {% if journey %}<section class="pf-ach">
+      <div class="pf-ach-head">{{ mascot(journey.equipped.mascot, 72, label=journey.equipped.mascot_name) }}<div><b>{{ journey.equipped.title }}</b><p>Nível {{ journey.level.number }} · {{ journey.count }} de {{ journey.total }} conquistas · melhor sequência de {{ journey.best }} dia{{ 's' if journey.best != 1 }}</p>{% if mine %}<a href="{{ url_for('achievements.showcase') }}">Escolher título, mascote e quem vê</a>{% endif %}</div></div>
+      {% if journey.all %}<ul class="ach-grid">{% for m in journey.all %}<li><div class="ach-tile have">{{ medal(m, 52) }}<span class="ach-tier">{{ m.tier_name }}</span><strong>{{ m.title }}</strong><small>{{ m.day[8:10]|int }}/{{ m.day[5:7] }}/{{ m.day[:4] }}</small></div></li>{% endfor %}</ul>
+      {% else %}<p class="sp-empty">Nenhuma conquista ainda.</p>{% endif %}
+    </section>{% else %}<p class="sp-empty">{{ person.name.split(' ')[0] }} não mostra a jornada para você.</p>{% endif %}
 
   {% else %}
     {% if photos %}<ul class="pf-photos">{% for f in photos %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media_mini', media_id=f.id) }}" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>

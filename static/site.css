@@ -8,6 +8,7 @@
 
 :root,
 :root[data-theme="day"] {
+  --flame:#c4571a; --flame-soft:color-mix(in srgb,#c4571a 14%,var(--surface));
   color-scheme:light;
   --bg:#f6f1e4; --bg-2:#eee6d0; --surface:#fffdf6; --surface-2:#f7f1df; --surface-3:#ede4cb;
   --ink:#1f2a22; --ink-2:#3a463b; --muted:#5d6455; --line:#ddd5bc; --line-2:#c9bfa1;
@@ -26,6 +27,7 @@
   --paper:var(--bg);
 }
 :root[data-theme="sepia"] {
+  --flame:#a94a14; --flame-soft:color-mix(in srgb,#a94a14 14%,var(--surface));
   color-scheme:light;
   --bg:#e9dcbd; --bg-2:#e0d0a9; --surface:#f5ead0; --surface-2:#efe1bf; --surface-3:#e5d4aa;
   --ink:#33261a; --ink-2:#4e3d2a; --muted:#66563f; --line:#d1bf93; --line-2:#bba878;
@@ -40,6 +42,7 @@
   --theme-color:#e9dcbd;
 }
 :root[data-theme="night"] {
+  --flame:#ffb36b; --flame-soft:color-mix(in srgb,#ffb36b 14%,var(--surface));
   color-scheme:dark;
   --bg:#0c1310; --bg-2:#111b16; --surface:#151f1a; --surface-2:#1a2620; --surface-3:#22312a;
   --ink:#ece4cf; --ink-2:#d2cbb4; --muted:#a4a994; --line:#2b3a32; --line-2:#3a4c42;

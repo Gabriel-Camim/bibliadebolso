@@ -535,7 +535,9 @@ def profile(handle):
     open_profile = panel._can_view(person, user) or bool(user and friends.is_friend(db, user["id"], person["user_id"]))
     if not open_profile:          # perfil da conta fechado para quem não é amigo: aparecem só o nome, a foto (se permitida) e as publicações
         person["bio"] = person["city"] = person["church"] = person["favorite_verse"] = ""
-    tab = request.args.get("aba") if request.args.get("aba") in ("sobre", "amigos", "fotos") else "publicacoes"
+    tab = request.args.get("aba") if request.args.get("aba") in ("sobre", "amigos", "fotos", "conquistas") else "publicacoes"
+    import achievements
+    journey_box = achievements.public_showcase(db, person["user_id"], user) if open_profile or (user and user["id"] == person["user_id"]) else None
     counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
                            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
@@ -563,7 +565,7 @@ def profile(handle):
     return render_template("social_profile.html", person=person, posts=posts, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
                            social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
-                           open_profile=open_profile)
+                           open_profile=open_profile, journey=journey_box)
 
 
 @bp.post("/comunidade/u/<handle>/seguir")

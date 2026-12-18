@@ -586,5 +586,7 @@ def journey_page():
     data = summary()
     st = achievements.state()
     strip, detail = achievements.week_strip(data)
+    stats = achievements.compute_stats(data["events"], today(), achievements._extra_counts(get_db(), current_user()["id"]))
+    recent, near = achievements.highlights(achievements.catalog(stats, st["have"]))
     return render_template("jornada.html", data=data, badges=badges(data["stats"]), st=st, strip=strip,
-                           rest_left=detail["rest_left"], grid=heatmap(data["days"]), today=today())
+                           rest_left=detail["rest_left"], recent=recent, near=near, grid=heatmap(data["days"]), today=today())

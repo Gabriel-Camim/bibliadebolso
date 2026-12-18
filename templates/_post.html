@@ -1,5 +1,6 @@
 {% from 'icons.html' import icon %}
 {% from '_face.html' import avatar %}
+{% from '_mascots.html' import mascot, medal %}
 {% macro card(p, reasons, full=False) %}
 {% set mine_or_owner = g.user and (p.user_id == g.user.id or site_owner()) %}
 <article class="sp-card{{ ' sp-prayer' if p.kind == 'oracao' }}" id="p{{ p.id }}">
@@ -13,6 +14,11 @@
     </div>
   </header>
   {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
+  {% if p.kind == 'marco' and p.marco %}{% set mk = p.marco %}
+  <a class="sp-marco sp-marco-{{ mk.kind }}" href="{{ mk.link }}"{% if mk.plan %} style="--cloth:{{ mk.plan.colors[0] }};--foil:{{ mk.plan.colors[2] }}"{% endif %}>
+    <span class="sp-marco-art">{% if mk.medal %}{{ medal(mk.medal, 60) }}{% elif mk.plan %}<span class="sp-marco-book">{{ icon(mk.plan.icon, 26) }}</span>{% else %}{{ mascot(mk.mascot, 60, lit=True) }}{% endif %}</span>
+    <span class="sp-marco-text"><small>{{ {'conquista': 'Conquista', 'trilha': 'Trilha concluída', 'nivel': 'Novo nível'}[mk.kind] }}</small><strong>{{ mk.line }}</strong>{% if mk.medal %}<span>{{ mk.medal.text }}</span>{% elif mk.plan %}<span>{{ mk.plan.readings|length }} dias · {{ mk.plan.collection }}</span>{% else %}<span>Mascote liberado: {{ mk.mascot_name }}</span>{% endif %}</span>
+  </a>{% endif %}
   {% if p.verse %}<blockquote class="sp-verse"><p>{{ p.verse.text }}</p><cite><a href="{{ url_for('bible.locate', verse_id=p.verse.id) }}">{{ p.verse.reference }}</a></cite></blockquote>{% endif %}
   {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media_mini', media_id=f.id) if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
   {% if p.embed %}

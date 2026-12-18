@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from '_mascots.html' import mascot, flame %}
+{% block title %}Título e mascote · bibliadebolso.com{% endblock %}
+{% block content %}
+{% set lv = st.level %}{% set eq = st.equipped %}
+<p><a class="rp-back" href="{{ url_for('journey.journey_page') }}">← Minha jornada</a></p>
+<div class="vt-layout">
+  <aside class="vt-preview" aria-label="Como aparece no seu perfil">
+    {{ mascot(eq.mascot, 110, lit=True, label=eq.mascot_name) }}
+    <strong data-preview-title>{{ eq.title }}</strong>
+    <span class="jr-rest" style="margin:0">{{ flame(st.flame.slug, 18) }} {{ st.journey.streak }} dia{{ 's' if st.journey.streak != 1 }} · nível {{ lv.number }}</span>
+  </aside>
+  <form class="vt-form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset><legend>Título</legend>
+      <div class="vt-titles">{% for floor, title, m in levels %}{% set on = lv.number > loop.index0 %}
+        <label class="{{ 'is-locked' if not on }}"><input type="radio" name="titulo" value="{{ loop.index }}" {% if not on %}disabled{% endif %} {% if eq.title_level == loop.index %}checked{% endif %} data-title="{{ title }}"> {{ title }} <small>{{ 'Nível ' ~ loop.index if on else 'Libera com ' ~ floor ~ ' pontos' }}</small></label>{% endfor %}</div>
+    </fieldset>
+    <fieldset><legend>Mascote</legend>
+      <div class="vt-mascots">{% for floor, title, m in levels %}{% set on = lv.number > loop.index0 %}
+        <label class="{{ 'is-locked' if not on }}"><input type="radio" name="mascote" value="{{ m }}" {% if not on %}disabled{% endif %} {% if eq.mascot == m %}checked{% endif %}>{{ mascot(m, 64, locked=not on) }}{{ mascots[m][0] if on else 'Bloqueado' }}<small>{{ mascots[m][1] if on else 'Nível ' ~ loop.index }}</small></label>{% endfor %}</div>
+    </fieldset>
+    <fieldset><legend>Quem vê minha jornada no perfil</legend>
+      <div class="vt-titles">{% for key, label in visibility.items() %}<label><input type="radio" name="visibilidade" value="{{ key }}" {% if st.prefs.visibility == key %}checked{% endif %}> {{ label }}</label>{% endfor %}</div>
+      <p class="jr-rest">Mostra título, mascote, chama e até 3 conquistas fixadas. O caderno das trilhas nunca aparece.</p>
+    </fieldset>
+    <button class="button">Salvar</button>
+  </form>
+</div>
+{% endblock %}

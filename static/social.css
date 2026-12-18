@@ -300,3 +300,21 @@
 .cm-main .ev-head h1 { font: 720 clamp(1.5rem, 4vw, 1.9rem)/1.15 var(--sans); letter-spacing: -.02em; }
 .sp-audience[hidden] { display: none; }
 @media (max-width: 48rem) { .pe-save { bottom: calc(4.4rem + env(safe-area-inset-bottom)); } }
+
+/* Jornada no perfil e marcos no feed (rodada das conquistas) */
+.pf-journey {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin-top:.55rem}
+.pf-j-id {display:inline-flex;align-items:center;gap:.5rem;color:inherit;text-decoration:none}
+.pf-j-id b {display:block;font:500 1.05rem/1.15 var(--serif);color:var(--gold-ink)}
+.pf-j-id small {display:block;color:var(--muted);font-size:.78rem}
+.pf-j-flame {display:inline-flex;align-items:center;gap:.25rem;height:2rem;padding:0 .6rem;border-radius:99px;background:var(--flame-soft);color:var(--flame);font:700 .85rem var(--sans)}
+.pf-j-medals {display:inline-flex;gap:.3rem}
+.pf-ach-head {display:flex;gap:1rem;align-items:center;margin-bottom:1rem}
+.pf-ach-head b {font:500 1.4rem/1.2 var(--serif);color:var(--gold-ink)}
+.pf-ach-head p {margin:.2rem 0;color:var(--muted)}
+.sp-marco {display:flex;gap:1rem;align-items:center;margin:.2rem 0 .8rem;padding:.9rem 1rem;border-radius:.9rem;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sp-marco:hover {border-color:var(--gold)}
+.sp-marco-trilha {border-left:5px solid var(--cloth)}
+.sp-marco-text small {display:block;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--gold-ink)}
+.sp-marco-text strong {display:block;font:500 1.2rem/1.25 var(--serif)}
+.sp-marco-text span {display:block;color:var(--muted);font-size:.88rem;margin-top:.1rem}
+.sp-marco-book {display:grid;place-items:center;width:3.4rem;height:4.3rem;border-radius:.2rem .45rem .35rem .2rem;background:var(--cloth);color:var(--foil)}

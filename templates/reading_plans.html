@@ -10,24 +10,37 @@
     <p>Escolha o que você está vivendo e siga um caminho curto, um passo por dia: a passagem, o contexto, uma pergunta e uma prática para levar ao dia.</p>
   </header>
   {% if resume %}
-  <div class="rp-resume">
-    <div><small>Continue de onde parou</small><strong>{{ resume.title }}</strong>
-      <small>Dia {{ resume_day }} de {{ resume.readings|length }} · {{ resume.readings[resume_day-1].title }}</small></div>
-    <a class="button" href="{{ url_for('reading_plans.detail', slug=resume.slug, day=resume_day) }}">Continuar {{ icon('book', 16) }}</a>
+  {% set rdone = completed[resume.slug] %}
+  <div class="rp-resume" style="--cloth:{{ resume.colors[0] }};--light-cloth:{{ resume.colors[1] }};--foil:{{ resume.colors[2] }}">
+    <span class="rp-resume-cover" aria-hidden="true">{{ icon(resume.icon, 30) }}</span>
+    <div class="rp-resume-text"><small>Continue de onde parou</small><strong>{{ resume.title }}</strong>
+      <small>Dia {{ resume_day }} de {{ resume.readings|length }} · {{ resume.readings[resume_day-1].title }}</small>
+      <ol class="rp-dots" aria-label="{{ counts[resume.slug] }} de {{ resume.readings|length }} dias feitos">{% for item in resume.readings %}<li class="{{ 'on' if item.key in rdone }}{{ ' now' if loop.index == resume_day }}"></li>{% endfor %}</ol></div>
+    <a class="button" href="{{ url_for('reading_plans.detail', slug=resume.slug, day=resume_day) }}">Continuar o dia {{ resume_day }}</a>
   </div>
   {% elif g.user and finished %}
-  <div class="rp-resume"><div><strong>{{ finished }} de {{ total }} trilhas concluídas</strong><small>Escolha a próxima abaixo.</small></div></div>
+  <div class="rp-resume"><div class="rp-resume-text"><strong>{{ finished }} de {{ total }} trilhas concluídas</strong><small>Escolha a próxima abaixo.</small></div></div>
+  {% endif %}
+  <div class="rp-filters">
+  {% if g.user %}
+  <ul class="rp-themes rp-shelves" aria-label="Minha estante">
+    <li><a href="{{ url_for('reading_plans.index', tema=theme) }}" {% if not shelf %}aria-current="true"{% endif %}>Todas</a></li>
+    {% for key, name in shelves.items() %}<li><a href="{{ url_for('reading_plans.index', estante=key, tema=theme) }}" {% if shelf == key %}aria-current="true"{% endif %}>{{ name }} <b>{{ shelf_counts[key] }}</b></a></li>{% endfor %}
+  </ul>
   {% endif %}
   <ul class="rp-themes" aria-label="Filtrar por tema">
-    <li><a href="{{ url_for('reading_plans.index') }}" {% if not theme %}aria-current="true"{% endif %}>Todas</a></li>
-    {% for key, name in categories %}<li><a href="{{ url_for('reading_plans.index', tema=key) }}" {% if theme == key %}aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}
+    <li><a href="{{ url_for('reading_plans.index', estante=shelf) }}" {% if not theme %}aria-current="true"{% endif %}>Todos os temas</a></li>
+    {% for key, name in categories %}<li><a href="{{ url_for('reading_plans.index', tema=key, estante=shelf) }}" {% if theme == key %}aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}
   </ul>
+  </div>
+  {% if not plans %}<p class="rp-empty">{% if shelf == 'andamento' %}Nenhuma trilha em andamento. Escolha uma em Para começar.{% elif shelf == 'concluidas' %}Você ainda não concluiu uma trilha. A primeira chegada rende a conquista Trilha concluída.{% else %}Nenhuma trilha aqui com esse filtro.{% endif %}</p>{% endif %}
   <ul class="rp-shelf">
     {% for plan in plans %}
     {% set count = counts[plan.slug] %}
     <li>
       <a class="rp-publication" style="--cloth:{{ plan.colors[0] }};--light-cloth:{{ plan.colors[1] }};--foil:{{ plan.colors[2] }}" href="{{ url_for('reading_plans.detail', slug=plan.slug) }}" aria-labelledby="title-{{ plan.slug }}" aria-describedby="desc-{{ plan.slug }} stats-{{ plan.slug }}">
         <div class="rp-jacket">
+          {% if count == plan.readings|length %}<span class="rp-stamp-badge" title="Trilha concluída">{{ icon('check', 15) }}</span>{% endif %}
           <div class="rp-jacket-content">
             <span class="rp-collection">{{ plan.collection }}</span>
             <span class="rp-seal" aria-hidden="true">{{ icon(plan.icon, 37) }}</span>
@@ -37,6 +50,7 @@
         <div class="rp-caption">
           {# Um texto só no cartão: para quem é a trilha. A descrição completa fica na página dela. #}
           <p class="rp-need" id="desc-{{ plan.slug }}">{{ plan.need }}</p>
+          {% if g.user %}<ol class="rp-segments" aria-hidden="true">{% for item in plan.readings %}<li class="{{ 'on' if item.key in completed[plan.slug] }}"></li>{% endfor %}</ol>{% endif %}
           <div class="rp-card-meta" id="stats-{{ plan.slug }}">
             <span>{{ plan.readings|length }} dias · {{ plan.minutes }} min</span>
             {% if count == plan.readings|length %}<span>{{ icon('check', 16) }} Trilha concluída</span>

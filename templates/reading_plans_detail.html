@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from 'icons.html' import icon %}
+{% from '_mascots.html' import mascot as draw_mascot %}
 {% block title %}{{ plan.title }} · Dia {{ day }} · bibliadebolso.com{% endblock %}
 {% block description %}{{ plan.description }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
@@ -12,24 +13,30 @@
     <p class="rp-need">{{ plan.minutes }} min por dia · {{ plan.level }} · {{ plan.need }}</p>
   </header>
   <div class="rp-desk">
-    <aside class="rp-contents" aria-label="Dias e progresso da trilha">
+    <aside class="rp-contents" aria-label="Mapa da trilha e progresso">
       <div class="rp-contents-head">
-        <h2>Dias da trilha</h2>
+        <h2>Mapa da trilha</h2>
         {% if g.user %}
           <p>{{ 'Trilha concluída' if count == plan.readings|length else 'Seu progresso' }} · {{ count }} de {{ plan.readings|length }}</p>
           <progress value="{{ count }}" max="{{ plan.readings|length }}" aria-label="Dias lidos"></progress>
         {% endif %}
       </div>
-      <nav aria-label="Escolher um dia de leitura"><ol>
+      <nav aria-label="Escolher um dia da trilha"><ol class="rp-path">
         {% for item in plan.readings %}
-        <li>
+        {% set done = item.key in completed %}
+        <li class="rp-station{{ ' is-done' if done }}{{ ' is-current' if loop.index == day }}">
           <a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=loop.index) }}" {% if loop.index == day %}aria-current="page"{% endif %}>
-            <span class="rp-day-num">{{ loop.index }}</span>
-            <span class="rp-day-name">{{ item.title }}</span>
-            {% if item.key in completed %}<span class="rp-tick" aria-label="Lido" role="img">{{ icon('check', 16) }}</span>{% endif %}
+            <span class="rp-day-num">{% if done %}{{ icon('check', 15) }}<span class="visually-hidden">{{ loop.index }}</span>{% else %}{{ loop.index }}{% endif %}</span>
+            <span class="rp-day-name">{% if loop.first %}<small>Partida</small>{% elif loop.last %}<small>Chegada</small>{% endif %}{{ item.title }}{% if done %}<span class="visually-hidden"> (lido)</span>{% endif %}{% if notes.get(item.key) %} <span class="rp-has-note" title="Tem anotação no caderno">{{ icon('feather', 13) }}</span>{% endif %}</span>
+            {% if loop.index == day and mascot %}<span class="rp-walker">{{ draw_mascot(mascot, 34) }}</span>{% endif %}
           </a>
         </li>
         {% endfor %}
+        <li class="rp-station rp-goal{{ ' is-done' if count == plan.readings|length }}">
+          {% if g.user and count == plan.readings|length %}<a href="{{ url_for('reading_plans.finished_page', slug=plan.slug) }}">{% else %}<span class="rp-goal-inner">{% endif %}
+            <span class="rp-day-num">{{ icon('trophy', 15) }}</span><span class="rp-day-name">{{ 'Ver a chegada' if g.user and count == plan.readings|length else 'Chegada: carimbo da trilha' }}</span>
+          {% if g.user and count == plan.readings|length %}</a>{% else %}</span>{% endif %}
+        </li>
       </ol></nav>
     </aside>
     <article class="rp-paper" aria-labelledby="rp-current-title">
@@ -49,7 +56,26 @@
         <h3 id="rp-practice-title">{{ icon('target', 16) }} Prática de hoje</h3>
         <p>{{ reading.practice }}</p>
       </section>
+      {% if g.user %}
+      <section class="rp-notebook" id="caderno" aria-labelledby="rp-notebook-title">
+        <h3 id="rp-notebook-title">{{ icon('feather', 16) }} Caderno da trilha</h3>
+        <form method="post" action="{{ url_for('reading_plans.save_note', slug=plan.slug, day=day) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="rp-note">Escreva sua resposta para a pergunta de hoje. Só você vê.</label>
+          <textarea id="rp-note" name="body" rows="4" maxlength="1000" placeholder="O que esta passagem falou com você?">{{ note }}</textarea>
+          <button type="submit" class="button secondary">{{ 'Atualizar anotação' if note else 'Guardar no caderno' }}</button>
+        </form>
+      </section>
+      {% endif %}
       <div class="rp-mark" id="progresso">
+        {% if just_marked and reading.key in completed %}
+          <div class="rp-done-note" role="status">
+            <span class="rp-done-flame">{{ icon('flame', 20) }}</span>
+            <div><strong>Dia {{ day }} feito.</strong> {% set left = plan.readings|length - count %}{% if left %}Falta{{ 'm' if left > 1 }} {{ left }} dia{{ 's' if left > 1 }} para a chegada.{% endif %}
+              {% if following %}<br><a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=day+1) }}">Amanhã: {{ following.title }} · {{ following.reference }}</a>{% endif %}
+              {% if not note %}<br><a href="#caderno">Guardar uma resposta no caderno</a>{% endif %}</div>
+          </div>
+        {% endif %}
         {% if g.user and (reading.key in completed or not g.user.disabled) %}
           <form method="post" action="{{ url_for('reading_plans.progress', slug=plan.slug, day=day) }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -57,8 +83,8 @@
               <p class="rp-complete">{{ icon('check', 18) }} Dia {{ day }} lido</p>
               <button type="submit" class="rp-action-text" name="state" value="unread">Desmarcar leitura</button>
             {% else %}
-              <p>Ao marcar, você autoriza guardar este dia no seu perfil. Pode desmarcá-lo quando quiser.</p>
-              <button type="submit" class="button" name="state" value="read">{{ icon('check', 17) }} Marcar dia como lido</button>
+              <button type="submit" class="button" name="state" value="read">{{ icon('check', 17) }} Concluir o dia {{ day }}</button>
+              <p class="rp-consent">Ao concluir, este dia fica guardado no seu perfil. Pode desmarcar quando quiser.</p>
             {% endif %}
           </form>
         {% elif not g.user %}
@@ -66,6 +92,8 @@
         {% endif %}
         {% if day < plan.readings|length %}
           <a class="rp-next" rel="next" href="{{ url_for('reading_plans.detail', slug=plan.slug, day=day+1) }}">Próximo dia</a>
+        {% elif g.user and count == plan.readings|length %}
+          <a class="rp-next" href="{{ url_for('reading_plans.finished_page', slug=plan.slug) }}">Ver a chegada da trilha</a>
         {% else %}
           <a class="rp-next" href="{{ url_for('reading_plans.index') }}">Explorar outras trilhas</a>
         {% endif %}
@@ -73,8 +101,11 @@
     </article>
   </div>
   {% if count == plan.readings|length and g.user %}
-  <div class="rp-finish"><strong>Você concluiu esta trilha.</strong> Ganhou a insígnia de trilha concluída e 30 pontos.
-    {% if related %}Próxima sugestão: <a href="{{ url_for('reading_plans.detail', slug=related[0].slug) }}">{{ related[0].title }}</a>.{% else %}<a href="{{ url_for('reading_plans.index') }}">Escolha outra trilha</a>.{% endif %}</div>
+  <div class="rp-finish">
+    <span class="rp-stamp" aria-hidden="true">{{ icon(plan.icon, 26) }}</span>
+    <div><strong>Você concluiu esta trilha.</strong> <a href="{{ url_for('reading_plans.finished_page', slug=plan.slug) }}">Reler seu caminho</a>
+    {% if upcoming %} · Próxima sugestão: <a href="{{ url_for('reading_plans.detail', slug=upcoming.slug) }}">{{ upcoming.title }}</a>{% endif %}</div>
+  </div>
   {% endif %}
   {% if related %}
   <section class="rp-more" aria-label="Trilhas do mesmo tema"><h2>Mais em {{ plan.collection }}</h2>

@@ -281,6 +281,14 @@ def catalog(stats, have):
     return groups
 
 
+def highlights(groups, limit=4):
+    """As alcançadas mais recentes e as mais perto de sair, para a página da jornada."""
+    items = [i for grp in groups for i in grp["items"]]
+    recent = sorted((i for i in items if i["have"]), key=lambda i: i["day"], reverse=True)[:limit]
+    near = sorted((i for i in items if not i["have"]), key=lambda i: -i["pct"])[:limit]
+    return recent, near
+
+
 def equipped(level, my_prefs):
     """Título e mascote mostrados: a escolha da pessoa, se ainda liberada; senão os do nível atual."""
     title_level = my_prefs["title_level"]
