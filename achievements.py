@@ -13,7 +13,7 @@ Como funciona:
 import time
 from datetime import date, timedelta
 
-from flask import Blueprint, abort, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, g, jsonify, redirect, render_template, request, url_for
 
 from accounts import current_user, login_required
 from achievements_content import (ACHIEVEMENT_BY_SLUG, ACHIEVEMENTS, CATEGORIES, CATEGORY_BY_SLUG, FLAME_STAGES, LEVELS,
@@ -52,7 +52,22 @@ DDL = """
         created INTEGER NOT NULL
     );
     CREATE INDEX IF NOT EXISTS achievement_posts_user ON achievement_posts(user_id, created);
+    CREATE TABLE IF NOT EXISTS share_log (
+        user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        day TEXT NOT NULL,
+        channel TEXT NOT NULL,
+        path TEXT NOT NULL,
+        created INTEGER NOT NULL,
+        PRIMARY KEY (user_id, day, channel, path)
+    );
 """
+# Versão do catálogo. Quando o catálogo cresce, quem já usava o site recebe as conquistas novas com a data real
+# (ou a de hoje, quando não há data), sem uma enxurrada de avisos.
+CATALOG_VERSION = 2
+# Compartilhar para fora (WhatsApp, link, outros apps) só se sabe pelo navegador. Conta uma vez por item, canal e dia,
+# até um limite diário, para ninguém inflar a conta clicando sem parar.
+OUTSIDE_CHANNELS = {"whatsapp": "WhatsApp", "link": "Copiar link", "apps": "Outros apps"}
+OUTSIDE_PER_DAY = 10
 STUDY_KINDS = None  # todas as ações contam para "dias ativos", como antes
 
 
@@ -100,10 +115,79 @@ def compute_stats(rows, until, extra=None):
         "comebacks": comebacks,
         "course_lessons": sum(r[1] == "aula" for r in rows),
         "courses_done": len({r[2] for r in rows if r[1] == "curso_done"}),
+        "moments": len({r[0] for r in rows if r[1] == "momento_dia"}),
+        "walks": sum(r[1] == "caminho" for r in rows),
+        "games": sum(r[1] == "memo_game" for r in rows),
+        "game_modes": len({r[2] for r in rows if r[1] == "memo_game"}),
     }
-    for key in ("cards", "mastered", "notes", "posts", "friends", "amens_given", "prayers_given"):
+    families = {}
+    for slug in done_trails:
+        families.setdefault(PLANS[slug].family, set()).add(slug)
+    stats["trail_families"] = len(families)
+    for family, members in _family_members().items():
+        stats[f"fam_all_{family}"] = int(families.get(family, set()) >= members)
+    stats.update(calendar_stats(days))
+    for key in EXTRA_KEYS:
         stats[key] = int(extra.get(key, 0) or 0)
     return stats
+
+
+def _family_members():
+    from reading_plans import PLANS
+    out = {}
+    for slug, plan in PLANS.items():
+        out.setdefault(plan.family, set()).add(slug)
+    return out
+
+
+def easter(year):
+    """Domingo de Páscoa (calendário gregoriano, algoritmo de Meeus/Jones/Butcher)."""
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = divmod(b, 4)
+    f = (b + 8) // 25
+    g_ = (b - f + 1) // 3
+    h = (19 * a + b - d - g_ + 15) % 30
+    i, k = divmod(c, 4)
+    l_ = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l_) // 451
+    month, day = divmod(h + l_ - 7 * m + 114, 31)
+    return date(year, month, day + 1)
+
+
+CALENDAR_KEYS = ("full_weeks", "sundays", "christmas", "easter", "holy_week", "pentecost", "new_year", "advent",
+                 "full_months", "active_years", "span_days")
+
+
+def calendar_stats(days):
+    """Datas do ano cristão, semanas e meses completos, anos de caminhada. Só a partir dos dias com atividade."""
+    if not days:
+        return dict.fromkeys(CALENDAR_KEYS, 0)
+    years = sorted({d.year for d in days})
+    weeks, months = {}, {}
+    for d in days:
+        week = d.isocalendar()[:2]
+        weeks[week] = weeks.get(week, 0) + 1
+        months.setdefault(d.year, set()).add(d.month)
+    holy = advent = 0
+    for y in years:
+        e = easter(y)
+        holy += all(e - timedelta(i) in days for i in range(8))
+        christmas_eve = date(y, 12, 24)
+        fourth = christmas_eve - timedelta((christmas_eve.weekday() + 1) % 7)   # último domingo antes do Natal
+        advent += all(fourth - timedelta(7 * i) in days for i in range(4))
+    return {
+        "full_weeks": sum(n == 7 for n in weeks.values()),
+        "sundays": sum(d.weekday() == 6 for d in days),
+        "christmas": sum(date(y, 12, 25) in days for y in years),
+        "easter": sum(easter(y) in days for y in years),
+        "holy_week": holy,
+        "pentecost": sum(easter(y) + timedelta(49) in days for y in years),
+        "new_year": sum(date(y, 1, 1) in days for y in years),
+        "advent": advent,
+        "full_months": sum(len(m) == 12 for m in months.values()),
+        "active_years": len(years),
+        "span_days": (max(days) - min(days)).days,
+    }
 
 
 def evaluate(stats):
@@ -131,29 +215,89 @@ def flame_stage(streak):
 
 # ───────────────────────── Leitura do banco ─────────────────────────
 
+# Contagens fora dos eventos. Cada uma é independente: se a tabela de um módulo não existir (homologação parcial,
+# testes antigos), só aquela conta fica em zero. Comunidade conta só o que a pessoa oferece, nunca o que recebe.
+def _day_sql(col):
+    return f"date({col},'unixepoch','-3 hours')"     # dia civil de Brasília, como journey.today()
+
+
+EXTRA_QUERIES = {
+    "cards,mastered": ("SELECT count(*), coalesce(sum(box>=5),0) FROM memo_cards WHERE user_id=?", 1),
+    "notes": ("SELECT count(*) FROM trail_notes WHERE user_id=? AND body<>''", 1),
+    "posts": ("SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND kind<>'marco'", 1),
+    "friends": ("SELECT count(*) FROM friend_edges WHERE u=?", 1),
+    "amens_given,prayers_given": ("""SELECT coalesce(sum(p.kind<>'oracao'),0), coalesce(sum(p.kind='oracao'),0) FROM post_likes l
+                                     JOIN posts p ON p.id=l.post_id WHERE l.user_id=? AND p.user_id<>?""", 2),
+    "favorites": ("SELECT count(*) FROM library_favorites WHERE user_id=?", 1),
+    "draws,explored": ("""SELECT coalesce(sum(kind='draw'),0), count(DISTINCT CASE WHEN kind='browse' THEN verse_id END)
+                          FROM library_history WHERE user_id=?""", 1),
+    "stops": ("SELECT coalesce(max(stop_index),-1)+1 FROM path_progress WHERE user_id=?", 1),
+    "prayer_entries,gratitude,answered": ("""SELECT count(*), coalesce(sum(kind='gratidao'),0),
+                                             coalesce(sum(kind='pedido' AND answered_at IS NOT NULL),0)
+                                             FROM prayer_journal WHERE user_id=?""", 1),
+    "prayer_minutes": ("SELECT coalesce(sum(minutes),0) FROM prayer_sessions WHERE user_id=?", 1),
+    "verse_notes,noted_books": ("SELECT count(*), count(DISTINCT book) FROM bible_notes WHERE user_id=?", 1),
+    "nb_pages,nb_shared": ("""SELECT count(*), coalesce(sum(share_token IS NOT NULL AND share_token<>''),0)
+                              FROM notebook_pages WHERE user_id=?""", 1),
+    "nb_blocks": ("SELECT count(*) FROM notebook_blocks b JOIN notebook_pages p ON p.id=b.page_id WHERE p.user_id=?", 1),
+    "photos": ("SELECT count(*) FROM post_media m JOIN posts p ON p.id=m.post_id WHERE p.user_id=? AND p.hidden=0", 1),
+    "comments": ("""SELECT count(*) FROM post_comments c JOIN posts p ON p.id=c.post_id
+                    WHERE c.user_id=? AND c.hidden=0 AND p.user_id<>?""", 2),
+    "following": ("SELECT count(*) FROM follows WHERE follower_id=?", 1),
+    "feed_shares": ("""SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND kind<>'marco'
+                       AND (share_url IS NOT NULL OR verse_id IS NOT NULL)""", 1),
+    "dm_cards,dm_people": ("SELECT coalesce(sum(kind<>'texto'),0), count(DISTINCT thread_id) FROM dm_messages WHERE sender_id=?", 1),
+    "outside_shares,outside_channels": ("SELECT count(*), count(DISTINCT channel) FROM share_log WHERE user_id=?", 1),
+    "share_days": (f"""SELECT count(*) FROM (
+                         SELECT {_day_sql('created')} FROM posts WHERE user_id=? AND hidden=0
+                                AND (share_url IS NOT NULL OR verse_id IS NOT NULL OR kind='marco')
+                         UNION SELECT {_day_sql('created')} FROM dm_messages WHERE sender_id=? AND kind<>'texto'
+                         UNION SELECT day FROM share_log WHERE user_id=?)""", 3),
+    "marcos": ("SELECT count(*) FROM achievement_posts WHERE user_id=?", 1),
+    "groups_joined": ("""SELECT count(*) FROM group_members m JOIN groups g ON g.id=m.group_id
+                         WHERE m.user_id=? AND g.kind='comunidade' AND g.hidden=0
+                         AND NOT EXISTS (SELECT 1 FROM church_profiles c WHERE c.group_id=g.id)""", 1),
+    "groups_led": ("""SELECT count(*) FROM groups g WHERE g.owner_id=? AND g.hidden=0
+                      AND NOT EXISTS (SELECT 1 FROM church_profiles c WHERE c.group_id=g.id)""", 1),
+    "group_posts": ("SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND group_id IS NOT NULL", 1),
+    "prayer_groups": ("SELECT count(*) FROM prayer_members WHERE user_id=?", 1),
+    "prayer_groups_owned": ("SELECT count(*) FROM prayer_groups WHERE owner_id=?", 1),
+    "prayer_requests": ("SELECT count(*) FROM prayer_requests WHERE user_id=?", 1),
+    "rsvps,events_attended,events_online": ("""SELECT count(*), coalesce(sum(e.starts_at < CAST(strftime('%s','now') AS INTEGER)),0),
+                                               coalesce(sum(e.online=1),0)
+                                               FROM event_rsvps r JOIN events e ON e.id=r.event_id
+                                               WHERE r.user_id=? AND r.status='vou' AND e.cancelled=0 AND e.hidden=0 AND e.user_id<>?""", 2),
+    "events_created": ("SELECT count(*) FROM events WHERE user_id=? AND hidden=0 AND cancelled=0", 1),
+    "event_guests": ("""SELECT count(*) FROM event_rsvps r JOIN events e ON e.id=r.event_id
+                        WHERE e.user_id=? AND r.user_id<>? AND r.status='vou' AND e.hidden=0 AND e.cancelled=0""", 2),
+    "church_member,church_days,church_role": ("""SELECT count(*),
+                                                 coalesce(max((CAST(strftime('%s','now') AS INTEGER) - coalesce(approved_at, requested_at)) / 86400),0),
+                                                 coalesce(sum(role IN ('lider','pastor')),0)
+                                                 FROM church_members WHERE user_id=? AND status='ativo'""", 1),
+    "church_created,church_verified": ("SELECT count(*), coalesce(sum(status='verificada'),0) FROM church_profiles WHERE created_by=?", 1),
+    "church_people": ("SELECT count(*) FROM church_members WHERE approved_by=? AND user_id<>? AND status='ativo'", 2),
+}
+EXTRA_KEYS = tuple(k for keys in EXTRA_QUERIES for k in keys.split(",")) + ("share_channels",)
+
+
 def _extra_counts(db, user_id):
-    """Contagens fora dos eventos numa só viagem. Comunidade: só o que a pessoa oferece."""
-    statements = [
-        ("SELECT count(*), coalesce(sum(box>=5),0) FROM memo_cards WHERE user_id=?", (user_id,)),
-        ("SELECT count(*) FROM trail_notes WHERE user_id=? AND body<>''", (user_id,)),
-        ("SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND kind<>'marco'", (user_id,)),
-        ("SELECT count(*) FROM friend_edges WHERE u=?", (user_id,)),
-        ("""SELECT coalesce(sum(p.kind<>'oracao'),0), coalesce(sum(p.kind='oracao'),0) FROM post_likes l JOIN posts p ON p.id=l.post_id
-            WHERE l.user_id=? AND p.user_id<>?""", (user_id, user_id)),
-    ]
+    """Todas as contagens numa só viagem ao banco remoto; se alguma tabela faltar, uma a uma."""
+    statements = [(sql, (user_id,) * n) for sql, n in EXTRA_QUERIES.values()]
     try:
-        cards, notes, posts, friends_n, likes = query_many(db, statements)
-    except Exception:           # bancos sem as tabelas da comunidade (testes antigos, homologação parcial)
-        cards = db.execute(statements[0][0], statements[0][1])
-        notes = db.execute(statements[1][0], statements[1][1])
-        posts = friends_n = likes = None
-    c = cards.fetchone()
-    result = {"cards": c[0], "mastered": c[1], "notes": notes.fetchone()[0]}
-    if posts is not None:
-        result["posts"] = posts.fetchone()[0]
-        result["friends"] = friends_n.fetchone()[0]
-        amens, prayers = likes.fetchone()
-        result.update(amens_given=amens, prayers_given=prayers)
+        rows = [c.fetchone() for c in query_many(db, statements)]
+    except Exception:
+        rows = []
+        for sql, params in statements:
+            try:
+                rows.append(db.execute(sql, params).fetchone())
+            except Exception:
+                rows.append(None)
+    result = {}
+    for keys, row in zip(EXTRA_QUERIES, rows):
+        for i, key in enumerate(keys.split(",")):
+            result[key] = int((row[i] if row is not None else 0) or 0)
+    # Caminhos de compartilhar já usados: feed, mensagem e os de fora (WhatsApp, link, outros apps).
+    result["share_channels"] = int(result["feed_shares"] > 0) + int(result["dm_cards"] > 0) + result["outside_channels"]
     return result
 
 
@@ -191,6 +335,12 @@ def _backfill_dates(rows, extra, slugs, today):
     return found
 
 
+def _undated(slugs, rows, today):
+    """As conquistas que os eventos sozinhos não explicam (dependem de cartões, caderno, comunidade...)."""
+    from_events = evaluate(compute_stats(rows, today, {}))
+    return {s for s in slugs if s not in from_events}
+
+
 def sync(announce=True):
     """Grava as conquistas novas da pessoa logada. Devolve a lista de slugs novos (vazia quase sempre)."""
     import journey
@@ -206,23 +356,27 @@ def sync(announce=True):
     reached = evaluate(stats)
     new = reached - set(have)
     my_prefs = prefs(db, user["id"])
+    mark_version = ("INSERT INTO journey_prefs(user_id, backfilled) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET backfilled=excluded.backfilled",
+                    (user["id"], CATALOG_VERSION))
     if not new:
-        if not my_prefs["backfilled"]:
-            run_batch(db, [("INSERT INTO journey_prefs(user_id, backfilled) VALUES(?,1) ON CONFLICT(user_id) DO UPDATE SET backfilled=1",
-                            (user["id"],))])
+        if my_prefs["backfilled"] < CATALOG_VERSION:
+            run_batch(db, [mark_version])
         return []
     before = level_for_points(points_of(have))
-    if not my_prefs["backfilled"]:
-        # Primeira vez com o novo sistema: datas reais, sem aviso. O que foi alcançado hoje ainda merece aviso.
+    if my_prefs["backfilled"] < CATALOG_VERSION:
+        # Primeira vez com este catálogo: datas reais, sem aviso. Na primeira visita de todas, o que foi alcançado hoje
+        # ainda merece aviso; quando é só o catálogo que cresceu, tudo entra em silêncio, menos o que tem data de hoje
+        # nos eventos (a ação que a pessoa acabou de fazer).
+        upgrading = my_prefs["backfilled"] >= 1
         dates = _backfill_dates(data["events"], extra, new, today)
+        event_dated = set(dates) - _undated(new, data["events"], today)
+        fresh = [s for s, day in dates.items() if day == today.isoformat() and (not upgrading or s in event_dated)]
         statements = [("INSERT OR IGNORE INTO user_achievements(user_id, slug, unlocked_at, source) VALUES(?,?,?,?)",
-                       (user["id"], slug, day, "ao_vivo" if day == today.isoformat() else "retroativo"))
+                       (user["id"], slug, day, "ao_vivo" if slug in fresh else "retroativo"))
                       for slug, day in dates.items()]
-        statements.append(("INSERT INTO journey_prefs(user_id, backfilled) VALUES(?,1) ON CONFLICT(user_id) DO UPDATE SET backfilled=1",
-                           (user["id"],)))
+        statements.append(mark_version)
         run_batch(db, statements)
-        fresh = [s for s, day in dates.items() if day == today.isoformat()]
-        before = level_for_points(points_of(set(have) | {s for s, d in dates.items() if d != today.isoformat()}))
+        before = level_for_points(points_of(set(have) | (set(dates) - set(fresh))))
     else:
         run_batch(db, [("INSERT OR IGNORE INTO user_achievements(user_id, slug, unlocked_at, source) VALUES(?,?,?,'ao_vivo')",
                         (user["id"], slug, today.isoformat())) for slug in new])
@@ -280,29 +434,53 @@ def after_social():
 # ───────────────────────── Montagem para as telas ─────────────────────────
 
 def catalog(stats, have):
-    """Lista por categoria, com progresso real e a data de cada conquista alcançada."""
+    """Lista por categoria, com progresso real e a data de cada conquista alcançada.
+    Dentro de cada categoria as conquistas formam escadas (a mesma estatística com metas crescentes)."""
     groups = []
-    for slug, name, icon, shape in CATEGORIES:
-        items = []
+    for slug, name, icon, shape, about in CATEGORIES:
+        items, series = [], {}
         for a_slug, title, text, category, tier, key, need in ACHIEVEMENTS:
             if category != slug:
                 continue
             value = min(stats.get(key, 0), need)
             got = have.get(a_slug)
-            items.append({"slug": a_slug, "title": title, "text": text, "tier": tier, "tier_name": TIERS[tier][0],
-                          "points": TIERS[tier][1], "icon": icon, "shape": shape, "have": bool(got),
-                          "day": got["day"] if got else None, "value": value, "need": need,
-                          "pct": 100 if got else round(100 * value / need)})
-        groups.append({"slug": slug, "name": name, "icon": icon, "items": items,
-                       "have": sum(i["have"] for i in items)})
+            item = {"slug": a_slug, "title": title, "text": text, "tier": tier, "tier_name": TIERS[tier][0],
+                    "points": TIERS[tier][1], "icon": icon, "shape": shape, "have": bool(got), "category": name,
+                    "day": got["day"] if got else None, "value": value, "raw": stats.get(key, 0), "need": need,
+                    "key": key, "pct": 100 if got else min(99, round(100 * value / need))}
+            items.append(item)
+            series.setdefault(key, []).append(item)
+        ladders = []
+        for rungs in series.values():
+            rungs.sort(key=lambda i: i["need"])
+            done = sum(i["have"] for i in rungs)
+            current = next((i for i in rungs if not i["have"]), rungs[-1])
+            ladders.append({"key": rungs[0]["key"], "rungs": rungs, "done": done, "current": current,
+                            "complete": done == len(rungs),
+                            "best": next((i for i in reversed(rungs) if i["have"]), None)})
+        groups.append({"slug": slug, "name": name, "icon": icon, "about": about, "items": items, "ladders": ladders,
+                       "have": sum(i["have"] for i in items),
+                       "points": sum(i["points"] for i in items if i["have"]),
+                       "total_points": sum(i["points"] for i in items)})
     return groups
 
 
+def ladder_of(groups, slug):
+    """A escada inteira de uma conquista (para a página de detalhe)."""
+    for grp in groups:
+        for ladder in grp["ladders"]:
+            if any(i["slug"] == slug for i in ladder["rungs"]):
+                return grp, ladder
+    return None, None
+
+
 def highlights(groups, limit=4):
-    """As alcançadas mais recentes e as mais perto de sair, para a página da jornada."""
+    """As alcançadas mais recentes e as mais perto de sair, para a página da jornada.
+    "Perto" é por escada (só o próximo degrau de cada uma), para não repetir a mesma meta."""
     items = [i for grp in groups for i in grp["items"]]
     recent = sorted((i for i in items if i["have"]), key=lambda i: i["day"], reverse=True)[:limit]
-    near = sorted((i for i in items if not i["have"]), key=lambda i: -i["pct"])[:limit]
+    nexts = [ladder["current"] for grp in groups for ladder in grp["ladders"] if not ladder["complete"]]
+    near = sorted(nexts, key=lambda i: (-i["pct"], i["need"]))[:limit]
     return recent, near
 
 
@@ -322,7 +500,7 @@ def medal(slug):
     if a is None:
         return None
     _s, title, text, category, tier, _k, _n = a
-    _c, cname, icon, shape = CATEGORY_BY_SLUG[category]
+    _c, cname, icon, shape, _about = CATEGORY_BY_SLUG[category]
     return {"slug": slug, "title": title, "text": text, "tier": tier, "tier_name": TIERS[tier][0], "icon": icon,
             "shape": shape, "category": cname}
 
@@ -506,12 +684,21 @@ def page():
     st = state()
     stats = compute_stats(st["journey"]["events"], journey.today(), _extra_counts(db, current_user()["id"]))
     groups = catalog(stats, st["have"])
+    view = request.args.get("ver") if request.args.get("ver") in VIEWS else "todas"
     today = journey.today().isoformat()
     recent = sorted((dict(medal(s), day=v["day"]) for s, v in st["have"].items() if s in ACHIEVEMENT_BY_SLUG and v["source"] == "ao_vivo"),
                     key=lambda m: m["day"], reverse=True)[:3]
-    return render_template("conquistas.html", st=st, groups=groups, recent=recent, today=today,
-                           shared=shared_refs(db, current_user()["id"]), sharing_on=_community_ready(),
-                           shareable=SHAREABLE_TIERS, levels=LEVELS, mascots=MASCOTS)
+    _recent, near = highlights(groups, limit=4)
+    plural = {"comum": "Comuns", "rara": "Raras", "epica": "Épicas", "lendaria": "Lendárias"}
+    tiers = [{"slug": t, "name": TIERS[t][0], "plural": plural[t], "points": TIERS[t][1],
+              "have": sum(1 for s in st["have"] if s in ACHIEVEMENT_BY_SLUG and ACHIEVEMENT_BY_SLUG[s][4] == t),
+              "total": sum(1 for a in ACHIEVEMENTS if a[4] == t)} for t in TIERS]
+    return render_template("conquistas.html", st=st, groups=groups, recent=recent, near=near, tiers=tiers, view=view,
+                           views=VIEWS, today=today, shared=shared_refs(db, current_user()["id"]),
+                           sharing_on=_community_ready(), shareable=SHAREABLE_TIERS, levels=LEVELS, mascots=MASCOTS)
+
+
+VIEWS = {"todas": "Todas", "alcancadas": "Alcançadas", "faltam": "Faltam"}
 
 
 @bp.get("/jornada/conquistas/<slug>")
@@ -523,9 +710,79 @@ def detail(slug):
     db = get_db()
     st = state()
     stats = compute_stats(st["journey"]["events"], journey.today(), _extra_counts(db, current_user()["id"]))
-    item = next(i for grp in catalog(stats, st["have"]) for i in grp["items"] if i["slug"] == slug)
-    return render_template("conquista.html", st=st, item=item, sharing_on=_community_ready(),
+    groups = catalog(stats, st["have"])
+    group, ladder = ladder_of(groups, slug)
+    item = next(i for i in ladder["rungs"] if i["slug"] == slug)
+    return render_template("conquista.html", st=st, item=item, group=group, ladder=ladder, sharing_on=_community_ready(),
                            shared=shared_refs(db, current_user()["id"]), shareable=SHAREABLE_TIERS, max_pinned=MAX_PINNED)
+
+
+# ───────────────────────── Compartilhar para fora ─────────────────────────
+
+def _card_signer():
+    from itsdangerous import URLSafeSerializer
+    return URLSafeSerializer(current_app.secret_key, salt="conquista.cartao.v1")
+
+
+@bp.post("/jornada/conquistas/<slug>/link")
+@login_required
+def public_link(slug):
+    """Prepara o link público de UMA conquista alcançada (a folha de Compartilhar chama isto antes de abrir).
+    O link mostra só esta medalha, o nome de exibição e a data, mesmo que a jornada da pessoa seja privada."""
+    db = get_db()
+    user = current_user()
+    got = unlocked(db, user["id"]).get(slug)
+    if slug not in ACHIEVEMENT_BY_SLUG or not got:
+        abort(404)
+    token = _card_signer().dumps([user["id"], slug])
+    m = medal(slug)
+    return jsonify(url=url_for("achievements.public_card", token=token), title=f"Conquista: {m['title']}",
+                   text=m["text"], kind="Conquista",
+                   message=f"Desbloqueei a conquista \u201c{m['title']}\u201d na Bíblia de Bolso. {m['text']}")
+
+
+@bp.get("/conquista/<token>")
+def public_card(token):
+    from itsdangerous import BadData
+    try:
+        user_id, slug = _card_signer().loads(token)
+    except (BadData, ValueError, TypeError):
+        abort(404)
+    db = get_db()
+    got = unlocked(db, user_id).get(slug)
+    row = db.execute("""SELECT u.name, u.disabled, p.display_name FROM users u LEFT JOIN user_profiles p ON p.user_id=u.id
+                        WHERE u.id=?""", (user_id,)).fetchone()
+    if not got or row is None or row["disabled"] or slug not in ACHIEVEMENT_BY_SLUG:
+        abort(404)
+    name = (row["display_name"] or row["name"] or "Alguém").split()[0]
+    viewer = current_user()
+    return render_template("conquista_publica.html", m=medal(slug), day=got["day"], name=name,
+                           mine=bool(viewer and viewer["id"] == user_id))
+
+
+@bp.post("/jornada/compartilhei")
+def shared_outside():
+    """A folha de Compartilhar avisa quando algo saiu pelo WhatsApp, por link ou por outro app."""
+    import journey
+    user = current_user()
+    if user is None or user["disabled"]:
+        return ("", 204)
+    payload = request.get_json(silent=True) or request.form
+    channel = payload.get("canal")
+    path = (payload.get("url") or "")[:300]
+    if channel not in OUTSIDE_CHANNELS or not path.startswith("/") or path.startswith("//"):
+        return jsonify(ok=False), 400
+    db = get_db()
+    today = journey.today().isoformat()
+    if db.execute("SELECT count(*) FROM share_log WHERE user_id=? AND day=?", (user["id"], today)).fetchone()[0] < OUTSIDE_PER_DAY:
+        run_batch(db, [("INSERT OR IGNORE INTO share_log(user_id, day, channel, path, created) VALUES(?,?,?,?,?)",
+                        (user["id"], today, channel, path, int(time.time())))])
+        try:
+            sync()
+        except Exception:  # pragma: no cover - contar um compartilhamento nunca pode dar erro na tela
+            import logging
+            logging.getLogger(__name__).exception("falha ao checar conquistas de compartilhamento")
+    return jsonify(ok=True)
 
 
 @bp.post("/jornada/conquistas/<slug>/fixar")

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from '_mascots.html' import medal %}
+{% block title %}{{ name }} desbloqueou: {{ m.title }} · Bíblia de Bolso{% endblock %}
+{% block description %}{{ m.text }}{% endblock %}
+{% block og_description %}{{ m.text }}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<article class="ach-detail ach-public">
+  <div class="ach-medal-lg">{{ medal(m, 128) }}</div>
+  <p class="ach-tier">{{ m.tier_name }} · {{ m.category }}</p>
+  <h1>{{ m.title }}</h1>
+  <p>{{ name }} desbloqueou esta conquista em {{ day[8:10]|int }}/{{ day[5:7] }}/{{ day[:4] }}.</p>
+  <p class="jr-rest">{{ m.text }}</p>
+  <div class="ach-actions">
+    {% if mine %}<a class="button" href="{{ url_for('achievements.detail', slug=m.slug) }}">Ver nas minhas conquistas</a>
+    {% else %}<a class="button" href="{{ url_for('achievements.page') }}">Começar a minha caminhada</a>
+    <a class="button secondary" href="/">Ler o versículo de hoje</a>{% endif %}
+  </div>
+</article>
+{% endblock %}

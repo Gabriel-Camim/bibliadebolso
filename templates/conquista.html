@@ -2,35 +2,55 @@
 {% from '_mascots.html' import medal %}
 {% block title %}{{ item.title }} · Conquistas · bibliadebolso.com{% endblock %}
 {% block content %}
-<p><a class="rp-back" href="{{ url_for('achievements.page') }}">← Todas as conquistas</a></p>
+<p><a class="rp-back" href="{{ url_for('achievements.page') }}#c-{{ group.slug }}">← {{ group.name }}</a></p>
 <article class="ach-detail">
   <div class="ach-medal-lg">{{ medal(item, 128, item.have) }}</div>
-  <span class="ach-tier">{{ item.tier_name }} · {{ item.points }} pontos</span>
+  <p class="ach-tier">{{ item.tier_name }} · {{ item.points }} pontos · {{ group.name }}</p>
   <h1>{{ item.title }}</h1>
   <p>{{ item.text }}</p>
   {% if item.have %}
     <p><strong>Alcançada em {{ item.day[8:10]|int }}/{{ item.day[5:7] }}/{{ item.day[:4] }}.</strong></p>
     <div class="ach-actions">
+      <button type="button" class="button" data-share-sheet data-prepare="{{ url_for('achievements.public_link', slug=item.slug) }}">{{ icon('share',16) }} Compartilhar</button>
       <form method="post" action="{{ url_for('achievements.pin', slug=item.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button class="button secondary">{{ icon('bookmark',16) }} {{ 'Tirar do perfil' if item.slug in st.prefs.pinned else 'Fixar no perfil' }}</button></form>
     </div>
     {% if item.slug not in st.prefs.pinned and st.prefs.pinned|length >= max_pinned %}<p class="jr-rest">Você já fixou {{ max_pinned }}. Para fixar esta, retire uma das outras.</p>{% endif %}
     {% if sharing_on and item.tier in shareable %}
-      {% if ('c:' ~ item.slug) in shared %}<p class="jr-rest">{{ icon('check',15) }} Você já compartilhou esta conquista.</p>
+      {% if ('c:' ~ item.slug) in shared %}<p class="jr-rest">{{ icon('check',15) }} Você já contou esta conquista como marco na comunidade.</p>
       {% else %}
-      <form class="ach-share" method="post" action="{{ url_for('achievements.share') }}">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ item.slug }}"><input type="hidden" name="voltar" value="{{ request.path }}">
-        <label for="ach-note">Compartilhar na comunidade (opcional)</label>
-        <textarea id="ach-note" name="body" rows="2" maxlength="500" placeholder="Quer escrever algo junto?"></textarea>
-        <label for="ach-aud">Quem vê</label>
-        <select id="ach-aud" name="audience"><option value="amigos" selected>Amigos</option><option value="publico">Todos</option></select>
-        <button class="button">{{ icon('share',16) }} Compartilhar</button>
-      </form>
+      <details class="ach-share-more">
+        <summary>Contar como marco na comunidade</summary>
+        <form class="ach-share" method="post" action="{{ url_for('achievements.share') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="ref" value="c:{{ item.slug }}"><input type="hidden" name="voltar" value="{{ request.path }}">
+          <label for="ach-note">Quer escrever algo junto? (opcional)</label>
+          <textarea id="ach-note" name="body" rows="2" maxlength="500"></textarea>
+          <label for="ach-aud">Quem vê</label>
+          <select id="ach-aud" name="audience"><option value="amigos" selected>Amigos</option><option value="publico">Todos</option></select>
+          <button class="button secondary">Publicar o marco</button>
+        </form>
+      </details>
       {% endif %}
-    {% elif item.tier == 'comum' %}<p class="jr-rest">Conquistas comuns ficam no seu perfil, mas não viram publicação.</p>{% endif %}
+    {% elif item.tier == 'comum' %}<p class="jr-rest">Conquistas comuns ficam no seu perfil e podem ir para fora pelo botão Compartilhar, mas não viram marco na comunidade.</p>{% endif %}
   {% else %}
     <div class="bar" role="progressbar" aria-label="Progresso" aria-valuenow="{{ item.pct }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ item.pct }}%"></i></div>
-    <p>{{ item.value }} de {{ item.need }}</p>
+    <p>{{ item.raw }} de {{ item.need }}</p>
   {% endif %}
 </article>
+
+{% if ladder.rungs|length > 1 %}
+<section class="ach-steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">A escada inteira <small>{{ ladder.done }} de {{ ladder.rungs|length }}</small></h2>
+  <ol>
+    {% for r in ladder.rungs %}
+    <li class="{{ 'have' if r.have }}{{ ' here' if r.slug == item.slug }}">
+      <a href="{{ url_for('achievements.detail', slug=r.slug) }}"{% if r.slug == item.slug %} aria-current="page"{% endif %}>
+        {{ medal(r, 40, r.have) }}
+        <span><strong>{{ r.title }}</strong><small>{{ r.tier_name }} · {% if r.have %}alcançada em {{ r.day[8:10]|int }}/{{ r.day[5:7] }}/{{ r.day[:4] }}{% else %}{{ r.raw if r.raw < r.need else r.need }} de {{ r.need }}{% endif %}</small></span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
 {% endblock %}
