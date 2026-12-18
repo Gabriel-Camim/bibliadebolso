@@ -318,3 +318,9 @@
 .sp-marco-text strong {display:block;font:500 1.2rem/1.25 var(--serif)}
 .sp-marco-text span {display:block;color:var(--muted);font-size:.88rem;margin-top:.1rem}
 .sp-marco-book {display:grid;place-items:center;width:3.4rem;height:4.3rem;border-radius:.2rem .45rem .35rem .2rem;background:var(--cloth);color:var(--foil)}
+.sp-kind[hidden] { display: none; }
+.sp-manage { display: grid; gap: .7rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.sp-manage h2 { margin: 0; }
+.sp-invite summary { cursor: pointer; font-weight: 650; }
+.sp-invite > * + * { margin-top: .6rem; }
+.sp-invite-row { display: flex; gap: .5rem; margin: 0; } .sp-invite-row input { flex: 1; min-width: 0; }

@@ -27,6 +27,9 @@ MAX_PHOTO_BYTES = 12 * 1024 * 1024
 UPLOAD_LIMIT = 48 * 1024 * 1024
 POSTS_PER_DAY, COMMENTS_PER_DAY, GROUPS_PER_DAY = 30, 80, 3
 HANDLE_RE = re.compile(r"^[a-z0-9_]{3,24}$")
+PRIVACY = {"publica": "Pública: qualquer pessoa vê as publicações",
+           "fechada": "Fechada: todos veem que o grupo existe, só membros leem; você aprova quem entra",
+           "secreta": "Secreta: só quem recebe o convite encontra o grupo"}
 
 
 def init_social(db):
@@ -74,6 +77,19 @@ def init_social(db):
     have = {r["name"] for r in db.execute("PRAGMA table_info(posts)")}
     if "audience" not in have:     # publicações antigas continuam públicas; as novas nascem para amigos
         db.execute("ALTER TABLE posts ADD COLUMN audience TEXT NOT NULL DEFAULT 'publico'")
+    # Privacidade dos grupos: publica (todos leem), fechada (todos veem que existe, só membros leem; entrada com aprovação),
+    # secreta (só quem tem o convite sabe que existe). Páginas são sempre públicas.
+    have = {r["name"] for r in db.execute("PRAGMA table_info(groups)")}
+    if "privacy" not in have:
+        db.execute("ALTER TABLE groups ADD COLUMN privacy TEXT NOT NULL DEFAULT 'publica'")
+    if "invite_code" not in have:
+        db.execute("ALTER TABLE groups ADD COLUMN invite_code TEXT NOT NULL DEFAULT ''")
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS group_requests (
+            group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            created INTEGER NOT NULL, PRIMARY KEY(group_id, user_id)
+        );
+    """)
 
 
 def _now():
@@ -541,8 +557,9 @@ def profile(handle):
     counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
                            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
-    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name LIMIT 12""",
-                        (person["user_id"],)).fetchall()
+    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0
+                           AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
+                           ORDER BY g.name LIMIT 12""", (person["user_id"], user["id"] if user else 0)).fetchall()
     relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
     rules = friends.prefs(db, person["user_id"])
     social = {"relation": relation, "mutual": friends.mutual_count(db, user["id"], person["user_id"]) if user and relation != "eu" else 0,
@@ -636,8 +653,9 @@ def groups():
     db = get_db()
     user = current_user()
     kind = request.args.get("tipo") if request.args.get("tipo") in ("comunidade", "pagina") else ""
-    sql = """SELECT g.*, (SELECT count(*) FROM group_members m WHERE m.group_id=g.id) AS members FROM groups g WHERE g.hidden=0"""
-    args = []
+    sql = """SELECT g.*, (SELECT count(*) FROM group_members m WHERE m.group_id=g.id) AS members FROM groups g WHERE g.hidden=0
+             AND (g.privacy!='secreta' OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id=g.id AND m.user_id=?))"""
+    args = [user["id"] if user else 0]
     if kind:
         sql += " AND g.kind=?"
         args.append(kind)
@@ -655,9 +673,12 @@ def new_group():
     gate()
     db = get_db()
     user = current_user()
-    values = {"kind": request.args.get("tipo", "comunidade"), "name": "", "about": ""}
+    values = {"kind": request.args.get("tipo", "comunidade"), "name": "", "about": "", "privacy": "publica"}
     if request.method == "POST":
-        values = {"kind": "pagina" if request.form.get("kind") == "pagina" else "comunidade", "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 600)}
+        values = {"kind": "pagina" if request.form.get("kind") == "pagina" else "comunidade", "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 600),
+                  "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY else "publica"}
+        if values["kind"] == "pagina":
+            values["privacy"] = "publica"
         slug = _slug(values["name"])
         if len(values["name"]) < 3 or len(slug) < 3:
             flash("Dê um nome com pelo menos 3 letras.")
@@ -667,20 +688,28 @@ def new_group():
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
                 slug = f"{slug}-{secrets.randbelow(9000) + 1000}"
             with db:
-                cursor = db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created) VALUES(?,?,?,?,?,?)", (values["kind"], slug, values["name"], values["about"], user["id"], _now()))
+                cursor = db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created,privacy,invite_code) VALUES(?,?,?,?,?,?,?,?)",
+                                    (values["kind"], slug, values["name"], values["about"], user["id"], _now(), values["privacy"], secrets.token_urlsafe(9)))
                 db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,?,?)", (cursor.lastrowid, user["id"], "dono", _now()))
             profile_for(db, user)
             flash("Pronto! Convide pessoas compartilhando o link.")
             return redirect(url_for("social.group", slug=slug), code=303)
-    return render_template("social_group_new.html", v=values, section="grupos")
+    return render_template("social_group_new.html", v=values, section="grupos", privacy_options=PRIVACY)
 
 
-def _group(db, slug):
+def _group(db, slug, code=None):
     row = db.execute("SELECT * FROM groups WHERE slug=?", (slug,)).fetchone()
     user = current_user()
     if row is None or (row["hidden"] and not (user and _is_owner(user))):
         abort(404)
+    if (row["privacy"] == "secreta" and not (user and _is_owner(user)) and not _member(db, row["id"], user)
+            and not (code and secrets.compare_digest(code, row["invite_code"] or "-"))):
+        abort(404)                         # grupo secreto: para quem não é membro nem tem o convite, ele não existe
     return row
+
+
+def _staff(member):
+    return bool(member and member["role"] in ("dono", "mod"))
 
 
 @bp.get("/comunidade/g/<slug>")
@@ -688,26 +717,107 @@ def group(slug):
     gate()
     db = get_db()
     user = current_user()
-    g = _group(db, slug)
+    code = request.args.get("convite") or None
+    g = _group(db, slug, code)
     member = _member(db, g["id"], user)
-    posts, more = _posts(db, user, "p.group_id=?", (g["id"],), request.args.get("antes", type=int))
+    can_read = g["privacy"] == "publica" or member is not None or bool(user and _is_owner(user))
+    posts, more = _posts(db, user, "p.group_id=?", (g["id"],), request.args.get("antes", type=int)) if can_read else ([], None)
     members = db.execute("SELECT count(*) AS n FROM group_members WHERE group_id=?", (g["id"],)).fetchone()["n"]
     team = db.execute("""SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, m.role FROM group_members m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id
                          WHERE m.group_id=? AND m.role IN ('dono','mod') ORDER BY m.role DESC LIMIT 8""", (g["id"],)).fetchall()
+    requested = bool(user and not member and db.execute("SELECT 1 FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user["id"])).fetchone())
+    pending = []
+    if _staff(member):
+        pending = [dict(r) for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_requests WHERE group_id=?) LIMIT 50""", (g["id"],))]
+    invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
     return render_template("social_group.html", grp=g, group=g if _can_post(g, member) else None, member=member, can_post=_can_post(g, member), posts=posts, more=more, members=members, team=team,
-                           reasons=REPORT_REASONS, section="grupos", video_embed=video_embed)
+                           reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
+                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
 @login_required
 def join(slug):
+    """Pública: entra na hora. Fechada: vira pedido para a equipe aprovar (ou entra direto com o convite). Secreta: só com o convite."""
+    gate()
+    db = get_db()
+    user = current_user()
+    code = request.form.get("convite") or None
+    g = _group(db, slug, code)
+    if friends.blocked_between(db, user["id"], g["owner_id"]):
+        abort(404)
+    invited = bool(code and g["invite_code"] and secrets.compare_digest(code, g["invite_code"]))
+    if _member(db, g["id"], user):
+        return redirect(url_for("social.group", slug=slug), code=303)
+    with db:
+        if g["privacy"] == "publica" or invited:
+            db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user["id"], _now()))
+            db.execute("DELETE FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
+        elif g["privacy"] == "fechada":
+            if db.execute("INSERT OR IGNORE INTO group_requests(group_id,user_id,created) VALUES(?,?,?)", (g["id"], user["id"], _now())).rowcount:
+                for r in db.execute("SELECT user_id FROM group_members WHERE group_id=? AND role IN ('dono','mod')", (g["id"],)).fetchall():
+                    friends.notify(db, r["user_id"], "grupo_pedido", user["id"], g["id"])
+            flash("Pedido enviado. A equipe do grupo vai responder.")
+        else:
+            abort(404)
+    profile_for(db, user)
+    return redirect(url_for("social.group", slug=slug), code=303)
+
+
+@bp.post("/comunidade/g/<slug>/pedidos/<int:user_id>")
+@login_required
+def answer_request(slug, user_id):
+    """A equipe aprova ou recusa um pedido para entrar num grupo fechado."""
     gate()
     db = get_db()
     user = current_user()
     g = _group(db, slug)
+    if not _staff(_member(db, g["id"], user)):
+        abort(403)
+    if not db.execute("SELECT 1 FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user_id)).fetchone():
+        abort(404)
     with db:
-        db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user["id"], _now()))
-    profile_for(db, user)
+        db.execute("DELETE FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user_id))
+        if request.form.get("acao") == "aprovar":
+            db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user_id, _now()))
+            friends.notify(db, user_id, "grupo_aceito", user["id"], g["id"])
+    return redirect(url_for("social.group", slug=slug), code=303)
+
+
+@bp.post("/comunidade/g/<slug>/privacidade")
+@login_required
+def group_privacy(slug):
+    """Só o dono muda a privacidade de uma comunidade. Abrir um grupo expõe o que já foi publicado: a tela avisa antes."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    choice = request.form.get("privacy")
+    if g["owner_id"] != user["id"] or g["kind"] == "pagina" or choice not in PRIVACY:
+        abort(403)
+    with db:
+        db.execute("UPDATE groups SET privacy=?, invite_code=CASE WHEN invite_code='' THEN ? ELSE invite_code END WHERE id=?", (choice, secrets.token_urlsafe(9), g["id"]))
+        if choice == "publica":
+            for r in db.execute("SELECT user_id FROM group_requests WHERE group_id=?", (g["id"],)).fetchall():
+                db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], r["user_id"], _now()))
+            db.execute("DELETE FROM group_requests WHERE group_id=?", (g["id"],))
+    flash("Privacidade do grupo atualizada.")
+    return redirect(url_for("social.group", slug=slug), code=303)
+
+
+@bp.post("/comunidade/g/<slug>/convite")
+@login_required
+def new_invite(slug):
+    """Troca o link de convite (o antigo para de funcionar)."""
+    gate()
+    db = get_db()
+    user = current_user()
+    g = _group(db, slug)
+    if not _staff(_member(db, g["id"], user)):
+        abort(403)
+    with db:
+        db.execute("UPDATE groups SET invite_code=? WHERE id=?", (secrets.token_urlsafe(9), g["id"]))
+    flash("Link de convite trocado. O anterior não funciona mais.")
     return redirect(url_for("social.group", slug=slug), code=303)
 
 
