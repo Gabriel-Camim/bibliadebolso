@@ -1,4 +1,5 @@
-/* Tutorial em tela cheia ("A jornada"). Seis etapas com demonstrações em que a pessoa mexe de verdade e uma despedida.
+/* Tutorial em tela cheia ("A jornada"). Oito etapas com demonstrações em que a pessoa mexe de verdade e uma despedida.
+   O número de etapas sai da lista CHAPTERS (LAST = a despedida); o céu tem 7 fases e acompanha o avanço.
    Nada aqui altera dados do leitor: tudo acontece na miniatura. Só registramos que o tutorial foi apresentado. */
 (() => {
   "use strict";
@@ -34,7 +35,14 @@
     <path d="M31 50v26M22 58h18" stroke="#f4e3b0" stroke-width="3.2" stroke-linecap="round"/><path d="M14 86h34" stroke="#e9c46a" stroke-width="1.6"/></svg>`;
 
   // ───────── Conteúdo ─────────
-  const STOPS = ["Chaveiro", "Versículo", "Bíblia", "Memória", "Estudo", "Jornada", "Pronto"];
+  const STOPS = ["Chaveiro", "Versículo", "Bíblia", "Trilhas", "Praticar", "Estudo", "Oração", "Jornada", "Pronto"];
+  const COMMUNITY = dialog.dataset.community === "1";
+  // Trilhas de verdade do site (título, primeira lição e passagem), com a capa ilustrada de cada uma.
+  const TRAILS = [
+    ["paz-para-a-mente", "Ansiedade", "Aquietem-se: paz para a cabeça que não desliga", "Um coração sem pretensão", "Salmos 131:1–3"],
+    ["aprender-a-perdoar", "Perdão", "Setenta vezes sete", "José diante dos irmãos", "Gênesis 50:15–21"],
+    ["coragem-para-seguir", "Coragem", "Para um momento como este", "Seja forte e corajoso", "Josué 1:1–9"]
+  ];
   const SAMPLE = [
     ["João 1:5", "A luz brilha nas trevas, e as trevas não a venceram."], ["Salmos 23:1", "O Senhor é o meu pastor; nada me faltará."],
     ["Filipenses 4:13", "Tudo posso naquele que me fortalece."], ["Provérbios 3:5", "Confie no Senhor de todo o seu coração."],
@@ -260,7 +268,29 @@
         return task("Abra a capa, selecione um trecho e escolha uma cor");
       }
     },
-    { pose:"reading", kicker:"Memória", title:"Guarde e nunca esqueça", copy:"Marque a página para voltar depois e transforme o versículo num cartão de memorização. Ele volta no dia certo, cada vez mais espaçado.",
+    { pose:"teaching", kicker:"Trilhas", title:"Um caminho para o que você vive", copy:"As trilhas são estudos curtos, um passo por dia, organizados por necessidade, por tema e por livro da Bíblia. Escolha como você chega hoje e conclua a primeira lição.",
+      says:"Diga como você chega e eu mostro por onde começar.", target:".main-nav a[href^='/trilhas']", spot:"As trilhas de estudo ficam aqui.",
+      mount(demo, c) {
+        demo.innerHTML = `<div class="d-chips" role="group" aria-label="Como você chega hoje">${TRAILS.map((t, i) => `<button type="button" class="d-chip${i ? "" : " on"}" data-t="${i}">${t[1]}</button>`).join("")}</div>
+          <div class="d-trail"><img alt="" width="750" height="500"><div><small>Trilha · lição 1</small><strong></strong><span></span></div></div>
+          <div class="d-quests">${[["Ler a passagem", "book"], ["Responder à pergunta do dia", "chat"], ["Levar uma prática para hoje", "check"]].map(([l, icon], i) => `<button type="button" class="d-q" data-i="${i}"><span class="ic">${ic(icon, 16)}</span><span><b>${l}</b><small>Toque para fazer</small></span></button>`).join("")}</div>`;
+        const cover = demo.querySelector(".d-trail img"), name = demo.querySelector(".d-trail strong"), lesson = demo.querySelector(".d-trail span");
+        const show = n => { const t = TRAILS[n]; cover.src = (ART.covers || {})[t[0]] || ART.hills; name.textContent = t[2]; lesson.textContent = t[3] + " · " + t[4]; };
+        show(0);
+        demo.querySelectorAll(".d-chip").forEach(chip => chip.addEventListener("click", () => { demo.querySelectorAll(".d-chip").forEach(x => x.classList.toggle("on", x === chip)); show(Number(chip.dataset.t)); }));
+        let count = 0;
+        demo.querySelectorAll(".d-q").forEach(q => q.addEventListener("click", () => {
+          if (q.classList.contains("ok")) return;
+          q.classList.add("ok"); q.querySelector("small").textContent = "Feito"; count++;
+          const [x, y] = centerOf(q); burst(x, y, 12, .55);
+          c.progress(count, 3);
+          if (count === 3) { say("Lição concluída. Amanhã a próxima espera por você."); c.done(); }
+        }));
+        return task("Faça os 3 passos da lição (<span data-count>0</span>/3)");
+      },
+      note:"No site, suas respostas ficam guardadas no caderno e cada lição concluída conta na sua jornada."
+    },
+    { pose:"reading", kicker:"Praticar", title:"Guarde e nunca esqueça", copy:"Em Praticar você caminha pela Galileia com um desafio por dia, faz o quiz e memoriza. Transforme um versículo em cartão: ele volta no dia certo, cada vez mais espaçado.",
       says:"Repetir na hora certa faz o versículo ficar.", target:".main-nav a[href*='praticar']", spot:"Memorize e pratique aqui.",
       mount(demo, c) {
         demo.innerHTML = `<div class="d-mem"><div class="d-mark-row"><div class="d-page">Provérbios 3:5<span class="d-ribbon"></span></div><button type="button" class="d-mark" aria-pressed="false">${ic("bookmark", 15)}Marcar página</button></div>
@@ -325,15 +355,39 @@
       },
       note:"Demonstração: no site, a IA responde com base nas passagens da Bíblia e pode errar. Confira sempre as referências."
     },
-    { pose:"welcome", kicker:"Jornada", title:"Um hábito que cresce", copy:"Cada dia tem três missões pequenas. Cumpra todas para ganhar um bônus e manter a sequência acesa. Toque nas missões para cumprir.",
+    { pose:"listening", kicker:"Oração", title:"Um lugar para orar", copy:COMMUNITY ? "O ambiente de oração tem vela, silêncio com tempo e um diário para pedidos e gratidão. Na comunidade, amigos, grupos e igrejas oram uns pelos outros. Acenda a vela e diga amém ao pedido." : "O ambiente de oração tem vela, silêncio com tempo e um diário para guardar pedidos e gratidão. Acenda a vela e guarde um pedido.",
+      says:"Sem pressa. Aqui o silêncio também é oração.", target:COMMUNITY ? ".main-nav a[href^='/comunidade']" : "", spot:"Amigos, grupos, igrejas e pedidos de oração ficam aqui.",
+      mount(demo, c) {
+        demo.innerHTML = `<div class="d-pray"><button type="button" class="d-candle" aria-pressed="false"><span class="d-wick" aria-hidden="true"><i></i></span><span class="d-wax" aria-hidden="true"></span><b>Acender a vela</b></button>
+          <div class="d-ask">${COMMUNITY ? `<small>Beto pediu oração</small><p>Pela cirurgia da minha mãe na quinta-feira.</p><button type="button" class="d-amen" aria-pressed="false">${ic("heart", 15)}<span>Amém</span> · <b>2</b></button>`
+            : `<small>Diário de oração</small><p>Pela cirurgia da minha mãe na quinta-feira.</p><button type="button" class="d-amen" aria-pressed="false">${ic("bookmark", 15)}<span>Guardar no diário</span></button>`}</div></div>`;
+        const candle = demo.querySelector(".d-candle"), amen = demo.querySelector(".d-amen");
+        let lit = false, said = false;
+        const check = () => { c.progress(Number(lit) + Number(said), 2); if (lit && said) { say(COMMUNITY ? "Ele vai saber que alguém orou." : "Quando Deus responder, você marca aqui."); c.done(); } };
+        candle.addEventListener("click", () => {
+          if (lit) return;
+          lit = true; candle.setAttribute("aria-pressed", "true"); candle.querySelector("b").textContent = "Vela acesa";
+          const [x, y] = centerOf(candle.querySelector(".d-wick")); burst(x, y, 14, .5); check();
+        });
+        amen.addEventListener("click", () => {
+          if (said) return;
+          said = true; amen.setAttribute("aria-pressed", "true");
+          if (COMMUNITY) { amen.querySelector("b").textContent = "3"; toast("Beto recebe um aviso de que você orou"); }
+          else { amen.querySelector("span").textContent = "Guardado"; toast("Pedido guardado no diário"); }
+          check();
+        });
+        return task("Acenda a vela e " + (COMMUNITY ? "diga amém" : "guarde o pedido") + " (<span data-count>0</span>/2)");
+      }
+    },
+    { pose:"welcome", kicker:"Jornada", title:"Um hábito que cresce", copy:"Cada dia tem três missões pequenas. Elas mantêm a sequência acesa, somam pontos e abrem conquistas, níveis e mascotes. No fim do ano, tudo vira a sua retrospectiva. Toque nas missões para cumprir.",
       says:"Um pouco por dia vale mais do que muito de vez em quando.", target:".streak-chip, .main-nav a[href*='hoje']", spot:"Sua sequência de dias aparece aqui.",
       mount(demo, c) {
         const QUESTS = [["Ler o versículo do dia", "book", 10], ["Fazer o quiz", "target", 15], ["Memorizar um cartão", "spark", 10]];
         demo.innerHTML = `<div class="d-jour"><div class="d-streak"><div class="d-flame">${ic("flame", 34)}</div><div><strong data-days>6</strong><span>dias seguidos</span></div>
-          <div class="d-xp"><span data-xp>0</span> luz hoje<div class="d-bar"><i></i></div></div></div>
+          <div class="d-xp"><span data-xp>0</span> pontos hoje<div class="d-bar"><i></i></div></div></div>
           <div class="d-quests">${QUESTS.map(([l, icon, xp], i) => `<button type="button" class="d-q" data-i="${i}"><span class="ic">${ic(icon, 16)}</span><span><b>${l}</b><small>Toque para cumprir</small></span><em>+${xp}</em></button>`).join("")}</div>
-          <div class="d-bonus">${ic("trophy", 18)}Missões do dia completas! +20 de bônus e sequência de 7 dias</div>
-          <div class="d-trails"><div>${ic("path", 14)}Salmos em 7 dias<span class="d-bar"><i style="--w:43%"></i></span>3/7</div></div></div>`;
+          <div class="d-bonus">${ic("trophy", 18)}Missões completas! +20 de bônus, 7 dias seguidos e uma conquista nova</div>
+          <div class="d-trails"><div>${ic("trophy", 14)}Conquistas, níveis e um mascote que cresce com você</div></div></div>`;
         let xp = 0, count = 0;
         const bar = demo.querySelector(".d-xp .d-bar i"), xpEl = demo.querySelector("[data-xp]"), flame = demo.querySelector(".d-flame");
         demo.querySelectorAll(".d-q").forEach(q => q.addEventListener("click", () => {
@@ -353,13 +407,13 @@
         return task("Cumpra as 3 missões (<span data-count>0</span>/3)");
       }
     },
-    { pose:"welcome", kicker:"Pronto", title:"Agora é com você", copy:"Você já conhece o caminho. Leia seu versículo, abra a Bíblia, memorize, estude e volte amanhã. A leitura é sempre gratuita; a IA tem uma cota grátis todo mês, e há planos para quem quiser mais.",
+    { pose:"welcome", kicker:"Pronto", title:"Agora é com você", copy:"Você já conhece o caminho. Leia seu versículo, siga uma trilha, pratique, ore e volte amanhã. A leitura é sempre gratuita; a IA tem uma cota grátis todo mês, e há planos para quem quiser mais. Em qualquer tela, a lupa (ou Ctrl+K) leva direto a um livro, trilha ou página.",
       says:"Boa leitura! Estarei aqui quando precisar.", target:"", spot:"",
       mount(demo, c) {
-        const lit = [0, 1, 2, 3, 4, 5].filter(n => done.has(n)).length;
-        demo.innerHTML = `<div class="d-end"><div class="d-badge">${ic("star", 44)}<span>${lit} de 6 luzes</span></div>
-          <ul class="d-recap">${STOPS.slice(0, 6).map((s, i) => `<li class="${done.has(i) ? "yes" : ""}"><i>${done.has(i) ? "●" : "○"}</i>${s}</li>`).join("")}</ul>
-          <div class="d-ctas"><a class="d-cta main" href="/" data-go>${ic("book", 16)}Ler meu versículo</a><a class="d-cta" href="/biblia" data-go>${ic("compass", 15)}Explorar a Bíblia</a><a class="d-cta" href="/estudo" data-go>${ic("spark", 15)}Estudar com a IA</a><a class="d-cta" href="/assinatura" data-go>${ic("star", 15)}Ver os planos</a><a class="d-cta" href="/loja" data-go>${ic("heart", 15)}Conhecer o chaveiro</a></div>
+        const lit = STOPS.slice(0, LAST).filter((_, n) => done.has(n)).length;
+        demo.innerHTML = `<div class="d-end"><div class="d-badge">${ic("star", 44)}<span>${lit} de ${LAST} luzes</span></div>
+          <ul class="d-recap">${STOPS.slice(0, LAST).map((s, i) => `<li class="${done.has(i) ? "yes" : ""}"><i>${done.has(i) ? "●" : "○"}</i>${s}</li>`).join("")}</ul>
+          <div class="d-ctas"><a class="d-cta main" href="/" data-go>${ic("book", 16)}Ler meu versículo</a><a class="d-cta" href="/hoje" data-go>${ic("flame", 15)}Missões de hoje</a><a class="d-cta" href="/trilhas" data-go>${ic("path", 15)}Escolher uma trilha</a><a class="d-cta" href="/estudo" data-go>${ic("spark", 15)}Estudar com a IA</a><a class="d-cta" href="/oracao" data-go>${ic("heart", 15)}Orar agora</a><a class="d-cta" href="/loja" data-go>${ic("nfc", 15)}Conhecer o chaveiro</a></div>
           <button type="button" class="d-again">Rever do início</button></div>`;
         demo.querySelector(".d-again").addEventListener("click", () => present(0));
         demo.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", e => { if (a.getAttribute("href") === location.pathname) { e.preventDefault(); finish(); } }));
@@ -370,6 +424,9 @@
     }
   ];
 
+  const LAST = CHAPTERS.length - 1;                       // a despedida; as etapas com luz são 0..LAST-1
+  const phase = position => Math.round(position * 6 / LAST);      // 7 fases de céu (amanhecer à noite estrelada)
+
   // ───────── Montagem do palco ─────────
   function build() {
     dialog.innerHTML = `<div class="tz" data-ch="0" style="--i:0">
@@ -378,14 +435,14 @@
       <div class="tz-hills" aria-hidden="true"><div class="far"></div><img class="photo" src="${ART.hills}" alt=""><div class="near"></div></div>
       <div class="tz-tint" aria-hidden="true"></div><canvas class="tz-dust" aria-hidden="true"></canvas>
       <header class="tz-top"><span class="tz-brand">${ic("emblem", 22)}<span>Primeiros passos</span></span>
-        <div class="tz-lamps" role="img" aria-label="Luzes acesas"><span>Luz</span><ol>${"<li></li>".repeat(6)}</ol></div>
+        <div class="tz-lamps" role="img" aria-label="Luzes acesas"><span>Luz</span><ol>${"<li></li>".repeat(LAST)}</ol></div>
         <button type="button" class="tz-close" data-end>${ic("close", 14)}<span>Sair</span></button></header>
       <div class="tz-main"><section class="tz-scene" aria-hidden="true"><div class="tz-aura"></div><img class="tz-guide" alt="" src="${ART.welcome}"><p class="tz-bubble"></p></section>
         <section class="tz-card" aria-live="polite" aria-labelledby="tz-title"><p class="tz-kicker"></p><h2 id="tz-title" tabindex="-1"></h2><p class="tz-copy"></p><div class="tz-demo"></div><p class="d-caption tz-note" hidden></p></section></div>
       <nav class="tz-trail" aria-label="Etapas do tutorial"><div class="tz-track"><ol>${STOPS.map((s, i) => `<li><button type="button" class="tz-stop" data-stop="${i}" aria-label="Etapa ${i + 1}: ${s}"><span>${s}</span></button></li>`).join("")}</ol><img class="tz-lamb" alt="" src="${ART.lamb1}"></div></nav>
       <footer class="tz-bar"><button type="button" class="tz-back" data-back aria-label="Etapa anterior">←</button><button type="button" class="tz-find" data-find hidden>${ic("compass", 16)}<span>Mostrar no site</span></button>
         <span class="tz-keys">← → navegar · Esc sair</span><button type="button" class="tz-next" data-next><span>Continuar</span><span aria-hidden="true">→</span></button></footer>
-      <div class="tz-splash"><div class="tz-splash-in">${ic("emblem", 54)}<h1>Sua Bíblia de bolso, em movimento</h1><p>Uma volta de dois minutos pelo que o site faz. Aqui você toca, arrasta e experimenta de verdade.</p>
+      <div class="tz-splash"><div class="tz-splash-in">${ic("emblem", 54)}<h1>Sua Bíblia de bolso, em movimento</h1><p>Uma volta de três minutos pelo que o site faz. Aqui você toca, arrasta e experimenta de verdade.</p>
         <button type="button" class="tz-start" data-start><span>Começar a jornada</span><span aria-hidden="true">→</span></button><button type="button" class="tz-skip" data-end>Agora não</button></div></div>
       <canvas class="tz-confetti" aria-hidden="true"></canvas><div class="tz-toast" role="status" aria-live="polite"></div></div>`;
     root = dialog.querySelector(".tz");
@@ -408,15 +465,15 @@
   function makeCtx(chapter) {
     return {
       done() {
-        if (done.has(chapter) && chapter < 6) return;
+        if (done.has(chapter) && chapter < LAST) return;
         done.add(chapter); lightUp();
         if (chapter !== index) return;
         const line = root.querySelector(".tz-task"); if (line) { line.classList.add("ok"); line.classList.remove("pulse"); }
         demoBox.classList.add("done");
-        snd(chapter < 6 ? "chime" : "level");
+        snd(chapter < LAST ? "chime" : "level");
         root.querySelector("[data-next]").classList.add("ready");
         lamb.classList.remove("hop"); void lamb.offsetWidth; lamb.classList.add("hop");
-        toast(chapter < 6 ? "Luz acesa! Você concluiu esta etapa." : "Jornada completa!");
+        toast(chapter < LAST ? "Luz acesa! Você concluiu esta etapa." : "Jornada completa!");
       },
       progress(now, total) { if (chapter !== index) return; const n = root.querySelector("[data-count]"); if (n) n.textContent = Math.min(now, total); },
       burst, say, toast
@@ -431,8 +488,8 @@
       cleanup.forEach(fn => { try { fn(); } catch (e) { /* já removido */ } }); cleanup = [];
       index = position;
       const chapter = CHAPTERS[index];
-      root.dataset.ch = String(index); root.style.setProperty("--i", String(index));
-      root.querySelectorAll(".tz-sky i").forEach((el, i) => el.classList.toggle("on", i === index));
+      root.dataset.ch = String(phase(index)); root.style.setProperty("--i", String(index));
+      root.querySelectorAll(".tz-sky i").forEach((el, i) => el.classList.toggle("on", i === phase(index)));
       card.querySelector(".tz-kicker").innerHTML = `<b>${index + 1}</b>${chapter.kicker}`;
       const title = card.querySelector("h2"); title.textContent = chapter.title;
       card.querySelector(".tz-copy").textContent = chapter.copy;
@@ -443,7 +500,7 @@
       demoBox.querySelectorAll(".d-sw").forEach(el => { el.dataset.sfx = "mark"; });
       demoBox.querySelectorAll(".d-fc").forEach(el => { el.dataset.sfx = "flip"; });
       if (!first && direction) snd("page");
-      if (done.has(index) && index < 6) { const t = root.querySelector(".tz-task"); if (t) { t.classList.add("ok"); t.classList.remove("pulse"); } }
+      if (done.has(index) && index < LAST) { const t = root.querySelector(".tz-task"); if (t) { t.classList.add("ok"); t.classList.remove("pulse"); } }
       // guia
       const guide = root.querySelector(".tz-guide");
       if (guide.getAttribute("src") !== ART[chapter.pose]) { guide.src = ART[chapter.pose]; guide.classList.remove("swap"); void guide.offsetWidth; guide.classList.add("swap"); }
