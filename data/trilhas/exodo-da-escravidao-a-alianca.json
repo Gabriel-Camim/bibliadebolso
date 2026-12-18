@@ -1,0 +1,1073 @@
+{
+ "slug": "exodo-da-escravidao-a-alianca",
+ "title": "Êxodo: da escravidão à aliança",
+ "family": "livros",
+ "description": "Doze passos do Egito ao Sinai: o clamor ouvido, o nome revelado, a Páscoa, o mar, o maná, os mandamentos, o bezerro de ouro e a glória que enche a tenda.",
+ "need": "Você se sente preso a algo que não escolheu e quer ver como Deus conduz um povo da escravidão à liberdade.",
+ "introducao": "Êxodo quer dizer saída. O livro começa com um povo esmagado por trabalho forçado e termina com Deus morando no meio desse povo. Entre um ponto e outro há parteiras corajosas, um líder relutante, uma noite de Páscoa, um mar aberto, pão que cai do céu e uma aliança no monte. Há também murmuração, medo e um bezerro de ouro, porque sair do Egito foi mais rápido do que tirar o Egito do coração. Esta trilha percorre o livro em ordem e acompanha uma pergunta: que tipo de Deus liberta, e que tipo de povo ele está formando? A resposta aparece no próprio nome que ele revela a Moisés.",
+ "levar": [
+  "Ver a libertação do Egito como o centro da fé de Israel, lembrado em toda a Bíblia.",
+  "Entender os mandamentos como palavras de um Deus que já libertou, e não como preço para ser libertado.",
+  "Reconhecer no deserto o lugar em que Deus forma confiança, um dia de pão por vez."
+ ],
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#5e2f26",
+  "#83483b",
+  "#f5dcc8"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Do clamor no Egito à nuvem sobre a tenda, você viu um Deus que ouve, desce, liberta e continua indo junto mesmo com um povo de dura cerviz. A liberdade que ele dá vem com um caminho e com a sua presença. Que você ande nele lembrando de onde ele já te tirou.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Parteiras que temeram a Deus",
+   "passagem": [
+    "EXO",
+    1,
+    8,
+    22
+   ],
+   "apoio": [],
+   "abertura": "O faraó tinha exército, feitores e um império inteiro. Duas parteiras tinham apenas as próprias mãos. Mesmo assim, a história guardou o nome delas e deixou o rei sem nome. Leia com atenção quem realmente conduz esta cena.",
+   "contexto": "O livro de Êxodo abre com um povo numeroso vivendo no Egito, e com um novo rei que \"não conhecia a José\" (v. 8). José tinha salvado o Egito da fome, mas essa memória se perdeu. O rei transforma o medo em política: teme que os hebreus se juntem a inimigos em uma guerra (v. 10). Primeiro vêm os feitores e as cidades-armazéns de Pitom e Ramsés (v. 11). Depois, o trabalho forçado e cruel (v. 13-14). Como o povo continua a crescer, o rei muda de método e fala com as parteiras hebreias. Estudiosos debatem se Sifrá e Puá eram hebreias ou egípcias que serviam às hebreias. O texto não resolve isso. Ele mostra o essencial: duas mulheres sem poder diante de uma ordem de matar.",
+   "ensinamento": [
+    "O medo do faraó vai crescendo. Ele começa com uma \"sabedoria\" calculada (v. 10), passa pelo trabalho que torna a vida amarga (v. 14) e chega à ordem de matar os meninos (v. 16). Cada passo parece pequeno para quem o dá, mas o conjunto é terrível. Note também que o texto diz que os egípcios \"começaram a ter pavor\" dos hebreus (v. 12). Quem tem todo o poder se sente ameaçado por um povo que apenas cresce. O medo, quando manda, pede cada vez mais crueldade.",
+    "Contra isso o texto coloca duas mulheres: \"as parteiras temeram a Deus, e não fizeram o que o rei do Egito lhes ordenou, mas deixaram os meninos vivos\" (v. 17). Elas não organizam revolta nem fazem discurso. Simplesmente não cumprem a ordem e continuam fazendo seu trabalho de ajudar a vida a nascer. Quando o faraó as chama, dão uma explicação sobre as mulheres hebreias (v. 19). Muitos leitores veem aí uma resposta astuta, e o texto não as condena nem faz longa discussão sobre isso. O que ele sublinha é o motivo: temer a Deus, ou seja, reconhecer que há uma autoridade acima do rei e que a vida que ele manda destruir pertence a Deus.",
+    "O texto também lembra que a resistência não termina ali. O faraó amplia a ordem a todo o seu povo: todo menino deve ser lançado no rio (v. 22). Mas o leitor já sabe que a história não é conduzida por ele. \"Deus tratou bem as parteiras, e o povo se multiplicou\" (v. 20). O texto diz que Deus lhes \"constituiu famílias\" (v. 21), um cuidado concreto com quem cuidou da vida dos outros. Isso não promete que obedecer a Deus sempre trará proteção ou vantagem. Mostra que Deus vê quem age em silêncio, e que as grandes libertações costumam começar com gente comum que se recusa a colaborar com o mal."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      15,
+      13,
+      14
+     ],
+     "texto": "Deus já tinha dito a Abrão que sua descendência seria estrangeira, serviria e seria afligida, e depois sairia. A opressão do Egito não pegou Deus de surpresa, e a promessa de saída continua de pé."
+    },
+    {
+     "ref": [
+      "PSA",
+      105,
+      24,
+      25
+     ],
+     "texto": "O salmo resume o começo do Êxodo: Deus multiplicou o povo, e o coração dos egípcios mudou para odiá-lo. Mostra como o crescimento do povo virou motivo de medo e conspiração."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      17,
+      19
+     ],
+     "texto": "Estêvão relembra o rei que não conhecia José e que forçou os hebreus a abandonar os recém-nascidos. É a mesma história contada de novo, e confirma que a ordem de morte era real."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      23,
+      23
+     ],
+     "texto": "Os pais de Moisés esconderam o menino e \"não tiveram medo do mandamento do rei\". Como as parteiras, escolheram a vida em vez de obedecer a uma ordem injusta."
+    },
+    {
+     "ref": [
+      "EXO",
+      2,
+      1,
+      4
+     ],
+     "texto": "Logo depois, outra mulher desafia a ordem: a mãe esconde o menino e a irmã o vigia de longe. O libertador de Israel nasce cercado por mulheres que se recusaram a colaborar com a morte."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os nomes Sifrá e Puá são preservados no texto, enquanto o faraó aparece só por seu título. Estudiosos discutem se elas eram hebreias ou egípcias a serviço das hebreias, porque a expressão do v. 15 pode ser lida das duas formas. O texto deixa a pergunta em aberto."
+   },
+   "pergunta": "Em que lugar do seu dia a dia o temor de Deus pode pedir que você diga não a uma ordem ou a um costume injusto?",
+   "pergunta_grupo": "Por que será que o texto guarda o nome de duas mulheres sem poder e deixa o faraó sem nome? O que isso diz sobre quem faz a história?",
+   "pratica": "Pense em uma situação em que você tem pouco poder, mas pode proteger alguém. Escolha uma atitude pequena e concreta para hoje: não repassar uma mentira, defender alguém ausente ou recusar uma injustiça.",
+   "oracao": "Deus da vida, obrigado pelas pessoas que, sem fazer barulho, protegeram os frágeis. Dá-me coragem para dizer não ao que fere os outros, mesmo quando eu tiver pouco poder. Que o meu temor seja a ti, e não aos homens. Amém.",
+   "frase": "As parteiras temeram a Deus e deixaram os meninos vivos. (Êx 1:17)",
+   "chave": [
+    "EXO",
+    1,
+    17
+   ]
+  },
+  {
+   "titulo": "Estrangeiro em Midiã, e um Deus que ouve",
+   "passagem": [
+    "EXO",
+    2,
+    15,
+    25
+   ],
+   "chave": [
+    "EXO",
+    2,
+    24
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     23,
+     29
+    ]
+   ],
+   "abertura": "Às vezes a vida muda de endereço de uma hora para outra. Moisés perde casa, nome e futuro e acaba sentado junto a um poço, sem plano. Enquanto ele recomeça longe, algo acontece em outro lugar, e é isso que esta lição quer mostrar.",
+   "contexto": "Moisés tinha crescido no Egito, mas ao defender um hebreu matou um egípcio e foi questionado por um dos próprios irmãos (Êx 2:11-14). Agora o faraó quer matá-lo, e ele foge para Midiã (v. 15). Estêvão resume a história em Atos: Moisés tinha quarenta anos quando sentiu o desejo de visitar seus irmãos (At 7:23). Depois que ouviu a acusação, ele fugiu e \"tornou-se estrangeiro na terra de Midiã\" (At 7:29). Estêvão acrescenta que Moisés supunha que seus irmãos entenderiam que Deus lhes daria livramento por meio dele (At 7:25). O texto de Êxodo não detalha quanto tempo ele ficou em Midiã, só fala em \"muitos dias\" (v. 23). Podemos ler Midiã como um lugar à margem, longe do palácio e longe do povo, mas essa é uma leitura, não algo que o texto afirme.",
+   "ensinamento": [
+    "Junto ao poço, Moisés faz de novo o que fizera no Egito: age quando vê injustiça. Os pastores expulsam as filhas do sacerdote, e ele se levanta, ajuda e dá de beber ao rebanho (v. 17). As moças o descrevem apenas como \"Um egípcio\" (v. 19). Ele é visto como estrangeiro, e é como estrangeiro que é acolhido. Reuel manda chamá-lo para comer pão, Moisés aceita morar ali e recebe Zípora como esposa (v. 20-21). A hospitalidade de Midiã parece ser o primeiro chão firme que ele encontra depois da fuga.",
+    "O nome do filho conta o que ele sente: Gérson, pois disse: \"Tenho vivido como estrangeiro em terra estrangeira\" (v. 22). Há saudade nessa frase, e talvez cansaço. Moisés parece ter recomeçado, mas o nome do menino sugere que ele não se sente em casa. Estêvão resume esses anos dizendo que Moisés \"gerou dois filhos\" (At 7:29). Parecem anos pequenos, de família e rotina. O texto não explica o que Deus fazia com isso, e convém não inventar. Podemos apenas imaginar, como possibilidade, que esses anos tenham sido também um tempo de aprendizado, mas o texto lido não afirma isso.",
+    "Enquanto isso, o povo suspira, clama, e \"o seu clamor subiu a Deus\" (v. 23). Os verbos seguintes vêm em sequência: Deus ouviu, se lembrou, viu e compreendeu (v. 24-25). Nenhum deles é uma ação visível, e mesmo assim o texto os coloca como o centro da cena. Deus não ficou ausente durante o silêncio: ele estava atento. Quando parece que o tempo de Deus passou, esta passagem não promete um prazo, mas mostra que esperar não é ser esquecido."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      2,
+      11,
+      14
+     ],
+     "texto": "Mostra o que levou à fuga: Moisés matou um egípcio e, no dia seguinte, um hebreu lhe perguntou quem o havia constituído príncipe e juiz. Moisés teve medo, e é daí que se entende por que ele acaba em Midiã. Em Atos 7:25, Estêvão diz que ele supunha que Deus daria livramento por meio dele."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      7,
+      9
+     ],
+     "texto": "Deus diz: \"tenho visto a aflição do meu povo\" e \"tenho ouvido o seu clamor\". É a resposta direta ao que o capítulo 2 termina dizendo: Deus ouviu e viu."
+    },
+    {
+     "ref": [
+      "EXO",
+      23,
+      9,
+      9
+     ],
+     "texto": "A lei lembra que o povo \"conhece o coração de um estrangeiro\", porque foi estrangeiro no Egito. A experiência de Moisés em Midiã, que se diz estrangeiro, ecoa nessa memória."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      6,
+      6
+     ],
+     "texto": "\"Este pobre clamou, e o SENHOR o ouviu.\" O salmo diz em uma linha o que Êxodo 2:23-24 conta em cena: o clamor chega a Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto liga o nome Gérson à frase de Moisés: \"Tenho vivido como estrangeiro em terra estrangeira\" (v. 22). Muitos leitores veem nele um jogo de sons com a palavra hebraica para quem vive como estrangeiro, mas aqui nos limitamos ao que o próprio versículo diz: o nome do filho guarda a lembrança de como Moisés se sentia."
+   },
+   "pergunta": "Em que área da sua vida você sente que o tempo de Deus passou, e o que muda se ele ouviu, lembrou, viu e compreendeu?",
+   "pergunta_grupo": "Como podemos acolher estrangeiros e recém-chegados, como Reuel acolheu Moisés?",
+   "pratica": "Hoje, escreva em uma frase uma situação em que você espera há muito tempo. Leia Êxodo 2:24-25 em voz alta e coloque o seu pedido ao lado do texto.",
+   "oracao": "Deus, tu ouves quem clama. Quando eu me sentir estrangeiro e esquecido, lembra-me de que tu me vês e me compreendes. Dá-me paciência para os anos escondidos e coragem para agir quando for a hora. Amém.",
+   "frase": "Deus ouviu o gemido deles, e Deus se lembrou da sua aliança. (Êx 2:24)"
+  },
+  {
+   "titulo": "Eu sou o que sou",
+   "passagem": [
+    "EXO",
+    3,
+    13,
+    22
+   ],
+   "chave": [
+    "EXO",
+    3,
+    14
+   ],
+   "apoio": [
+    [
+     "JHN",
+     8,
+     58,
+     58
+    ]
+   ],
+   "abertura": "Moisés está diante de uma sarça que arde sem se consumir e faz a pergunta que qualquer um faria: quem é você? Não é só curiosidade. É medo de chegar ao povo de mãos vazias. A resposta de Deus é curta e misteriosa, e vem com uma promessa dentro.",
+   "contexto": "Moisés já ouviu Deus dizer que viu a aflição do povo no Egito e que o enviará ao faraó. Agora ele hesita. Os israelitas estão escravizados, e ele imagina que vão perguntar: ‘Qual é o nome dele?’ (v. 13). Entre os povos do mundo antigo, o nome de um deus dizia algo sobre quem ele era e o que podia fazer. Deus responde com “EU SOU O QUE SOU” (v. 14) e logo o liga à história da família: o Deus de Abraão, de Isaque e de Jacó (v. 15). Não é um deus novo. É o Deus das promessas antigas, que agora age.",
+   "ensinamento": [
+    "A frase “EU SOU O QUE SOU” (v. 14) é difícil de traduzir, e os estudiosos discutem as melhores formas: ‘Eu sou’, ‘Eu serei’, ‘Eu sou quem sou’. Muitos entendem que o sentido não é uma definição filosófica de Deus, mas uma garantia de presença. É como se Deus dissesse: ‘Estarei aí, e você verá quem eu sou pelo que eu fizer’. Isso combina com o contexto, em que Moisés teme ir sozinho.",
+    "No v. 15, Deus diz: “O SENHOR, o Deus de seus pais”. Em muitas Bíblias em português, SENHOR em letras maiúsculas traduz quatro letras hebraicas (YHWH), ligadas ao verbo ‘ser’. Por reverência, a tradição judaica não pronuncia esse nome e lê ‘Adonai’, que significa ‘Senhor’. Por isso a Bíblia usa SENHOR. Deus acrescenta: “Este é o meu nome para sempre” (v. 15). O nome não pertence só a Moisés, vale para todas as gerações.",
+    "Depois vem o plano. Deus diz que visitou o povo e viu o que lhe fizeram (v. 16), que o tirará da aflição (v. 17) e que agirá com mão poderosa, porque o rei não cederia facilmente (v. 19-20). O nome não elimina o medo de Moisés, mas lhe dá chão. Cristãos de diferentes tradições ouvem em João 8:58 um eco desse nome: Jesus diz “antes que Abraão existisse, EU SOU”. Muitos entendem que ele se coloca ligado ao Deus da sarça. Para Moisés e para nós, a resposta ao medo não é um argumento, é uma presença fiel."
+   ],
+   "palavra_chave": {
+    "termo": "YHWH (hebraico)",
+    "texto": "O nome escrito SENHOR em maiúsculas traduz as quatro letras hebraicas YHWH, que muitos relacionam ao verbo ‘ser’ (hayah). A tradição judaica, por reverência, não o pronuncia e lê ‘Adonai’. A pronúncia original exata não é conhecida com certeza."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      135,
+      13,
+      13
+     ],
+     "texto": "“O teu nome, SENHOR, dura para sempre.” O salmo ecoa o v. 15 e mostra que o nome dado na sarça continuou sendo louvado por todas as gerações."
+    },
+    {
+     "ref": [
+      "MAL",
+      3,
+      6,
+      6
+     ],
+     "texto": "“Pois eu, o SENHOR, não mudo.” A fidelidade do nome é a razão pela qual os filhos de Jacó não são consumidos: quem Deus é sustenta o povo."
+    },
+    {
+     "ref": [
+      "MAT",
+      22,
+      31,
+      32
+     ],
+     "texto": "Jesus cita “Eu sou o Deus de Abraão, o Deus de Isaque e o Deus de Jacó” e conclui que Deus é Deus de vivos. A ligação do nome com os patriarcas ganha aqui um sentido de vida."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      10,
+      11
+     ],
+     "texto": "“Eu, eu mesmo, sou o SENHOR. Além de mim, não há salvador.” Isaías retoma o nome e o liga à salvação, como na libertação do Egito."
+    },
+    {
+     "ref": [
+      "EXO",
+      12,
+      35,
+      36
+     ],
+     "texto": "O que Deus anunciou na sarça se cumpre: os egípcios dão prata, ouro e roupas, e o povo sai. A palavra do SENHOR se mostra confiável."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão hebraica de Êxodo 3:14 pode ser traduzida como ‘Eu sou’, ‘Eu serei’ ou ‘Eu sou quem sou’. Estudiosos discutem se a ênfase está no ser de Deus ou na sua presença ativa com o povo. Muitos leitores veem as duas ideias juntas."
+   },
+   "pergunta": "Diante do que lhe dá medo, o que muda em você saber que o nome de Deus fala de presença e não só de poder?",
+   "pergunta_grupo": "Como o nome “EU SOU” responde ao medo de Moisés, e como pode responder aos medos de nossa comunidade hoje?",
+   "pratica": "Hoje, quando sentir medo ou insegurança, diga em voz baixa: ‘Tu és o Deus que está comigo’. Repita a frase três vezes e ouça o silêncio depois.",
+   "oracao": "Deus de Abraão, de Isaque e de Jacó, obrigado por não ser distante. Tu viste a aflição do teu povo e vens ao meu encontro. Quando o medo me disser que estou sozinho, lembra-me do teu nome. Que eu confie na tua presença fiel. Amém.",
+   "frase": "Este é o meu nome para sempre. (Ex 3:15)"
+  },
+  {
+   "titulo": "Promessas que o povo não conseguiu ouvir",
+   "passagem": [
+    "EXO",
+    6,
+    1,
+    9
+   ],
+   "apoio": [],
+   "abertura": "Há dias em que uma boa notícia chega e simplesmente não entra. Não é falta de fé nem de educação. É cansaço demais. Esta passagem mostra Deus falando com carinho a pessoas que não tinham forças para ouvir, e o que ele faz diante disso.",
+   "contexto": "Moisés já tinha ido ao faraó, e o resultado foi pior do que o esperado: mais trabalho para o povo e mais acusações contra Moisés. Ele chegou a voltar a Deus e perguntar por que o tinha enviado (Êx 5:22-23). Nossa passagem é a resposta. Deus não discute com a queixa. Ele recomeça pelo próprio nome: \"Eu sou o SENHOR\" (v. 2). Lembra a aliança feita com Abraão, Isaque e Jacó (v. 3-4) e diz que ouviu o gemido do povo (v. 5). Em seguida, entrega a Moisés uma mensagem para os israelitas, cheia de verbos de ação.",
+   "ensinamento": [
+    "Repare na sequência: \"os tirarei\", \"os livrarei\", \"os resgatarei\" (v. 6). Depois: \"Eu os tomarei para mim como povo. Eu serei o seu Deus\" (v. 7). Quase todos os verbos têm Deus como sujeito. Ele não pede nada ao povo antes de prometer. Primeiro vem o que Deus fará, depois o que o povo vai conhecer: \"vocês saberão que eu sou o SENHOR, o seu Deus\" (v. 7). A promessa termina na terra e na herança (v. 8), e o refrão \"Eu sou o SENHOR\" abre e fecha a mensagem.",
+    "Então chega o versículo mais humano da cena: \"eles não deram ouvidos a Moisés, por causa da angústia de espírito e da cruel escravidão\" (v. 9). O texto não chama o povo de teimoso nem de incrédulo. Dá o motivo: angústia e trabalho duro. Quem vive sem fôlego muitas vezes não consegue receber nem uma notícia boa. Isso não é pecado a ser confessado, é uma limitação a ser reconhecida com honestidade. A Bíblia a descreve sem condenar.",
+    "O que Deus faz depois? A narrativa não registra nenhuma retirada da promessa. A mensagem foi dita, o povo não conseguiu ouvir, e o plano continua. Isso consola: a promessa não depende da nossa capacidade de escutá-la hoje. Pode ser que, em dias de exaustão, o melhor que fazemos seja apenas ficar de pé. A fidelidade de Deus não espera que estejamos descansados para valer."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      5,
+      20,
+      23
+     ],
+     "texto": "Logo antes, o povo culpa Moisés e Moisés reclama a Deus: \"Por que me enviaste?\" Mostra que a promessa de Êxodo 6 chega no meio de dor e queixa, não depois de tudo resolvido."
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      7,
+      8
+     ],
+     "texto": "A Abraão, Deus já tinha prometido ser o seu Deus e dar a terra de Canaã numa aliança perpétua. Em Êxodo 6, Deus apenas retoma o que jurou antes. A promessa tem uma história longa."
+    },
+    {
+     "ref": [
+      "PRO",
+      13,
+      12,
+      12
+     ],
+     "texto": "\"A esperança adiada adoece o coração.\" O provérbio ajuda a entender o povo: depois de tanto tempo esperando e de um primeiro fracasso, o coração estava cansado demais para receber mais uma promessa."
+    },
+    {
+     "ref": [
+      "DEU",
+      7,
+      7,
+      8
+     ],
+     "texto": "Deuteronômio explica por que Deus tirou o povo da casa da escravidão: \"porque o SENHOR o ama\" e guarda o juramento feito aos antepassados. A libertação nasce do amor e da fidelidade de Deus, não de mérito do povo."
+    },
+    {
+     "ref": [
+      "JER",
+      31,
+      33,
+      33
+     ],
+     "texto": "\"Serei o seu Deus, e eles serão o meu povo.\" A fórmula de Êxodo 6:7 volta em Jeremias, mostrando que a promessa de pertencer a Deus atravessa toda a história de Israel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Na passagem, o nome \"SENHOR\" traduz o nome divino de quatro letras do hebraico, o mesmo revelado a Moisés na sarça. Em muitas Bíblias, ele aparece em letras maiúsculas para se distinguir de outras palavras traduzidas como ‘senhor’. A frase \"Eu sou o SENHOR\" se repete nesta mensagem para firmar quem está prometendo."
+   },
+   "pergunta": "O que a exaustão anda me impedindo de ouvir de Deus, ou de quem me quer bem?",
+   "pergunta_grupo": "Como podemos acompanhar alguém que está cansado demais para receber uma boa notícia, sem cobrar nem apressar?",
+   "pratica": "Leia hoje os verbos do v. 6 e 7, devagar, em voz baixa. Se não conseguir se concentrar, tudo bem. Escolha um só verbo, como \"livrarei\", e fique com ele alguns minutos.",
+   "oracao": "Deus, estou cansado e nem sempre consigo ouvir. Obrigado porque a tua promessa não depende da minha força. Fala de novo, com paciência, e me ajuda a descansar em ti até que eu consiga escutar. Amém.",
+   "frase": "Eu os tomarei para mim como povo. Eu serei o seu Deus. (Êx 6:7)",
+   "chave": [
+    "EXO",
+    6,
+    7
+   ]
+  },
+  {
+   "titulo": "Sangue na porta, pão sem fermento",
+   "passagem": [
+    "EXO",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     5,
+     7,
+     8
+    ]
+   ],
+   "abertura": "É a última noite no Egito. Ninguém sabe ainda como será a saída, mas cada família recebe instruções bem simples: separar um cordeiro, marcar a porta, comer de pé e de sandálias. Leia a cena como quem está dentro de uma dessas casas, esperando.",
+   "contexto": "Depois de nove pragas, Deus anuncia a última. Antes dela, ele dá a Moisés e a Arão ordens para a noite da saída. O mês passa a ser o primeiro do ano (v. 2), como se a história do povo começasse de novo. Cada casa separa um cordeiro no décimo dia e o guarda até o décimo quarto (v. 3-6). Famílias pequenas dividem o animal com o vizinho (v. 4). Todo o povo, ao entardecer, mata os cordeiros. Esse povo escravizado ganha um calendário, um ritual e uma identidade antes mesmo de sair. A ordem não fala só da noite presente: já aponta para o futuro, quando a festa será lembrada de geração em geração.",
+   "ensinamento": [
+    "Os detalhes parecem simples, mas dizem muito. O cordeiro deve ser \"sem defeito\" (v. 5) e ficar quatro dias na casa antes do abate. Cada família sabe de onde vem o que vai comer. O sangue é passado \"nas duas umbreiras e na verga da porta\" (v. 7). A marca fica do lado de fora, visível, e o texto diz que é um sinal: \"Quando eu vir o sangue, passarei por cima de vocês\" (v. 13). A proteção não vem da força da família, e sim da palavra de Deus que eles obedecem.",
+    "A refeição também conta uma história. O pão é sem fermento, as ervas são amargas e o povo come \"com o cinto na cintura, as sandálias nos pés e o cajado na mão\" (v. 11). Não é um jantar tranquilo, é uma refeição de quem está de partida. Ao mesmo tempo, Deus diz que vai julgar \"todos os deuses do Egito\" (v. 12). A libertação é de pessoas, mas também é uma resposta aos poderes que as prendiam. Ninguém sai por mérito: sai porque Deus age.",
+    "O versículo 14 muda o foco: \"Este dia será um memorial para vocês.\" A noite não é só para ser vivida, é para ser lembrada. As famílias judaicas celebram a Páscoa até hoje, contando a história à mesa. Os cristãos leem em Jesus essa mesma Páscoa: Paulo escreve que \"Cristo, nossa Páscoa, foi sacrificado em nosso lugar\" (1Co 5:7) e convida a celebrar com \"pães sem fermento da sinceridade e da verdade\" (1Co 5:8). Cristãos de diferentes tradições entendem de modos diversos a ligação entre a Páscoa e a ceia do Senhor, seja como memorial, seja como presença real ou sacramento. Todos, porém, reconhecem que a mesa do Egito e a mesa de Jesus falam de um Deus que liberta e se faz lembrar."
+   ],
+   "palavra_chave": {
+    "termo": "Memorial (hebraico zikkaron)",
+    "texto": "A palavra traduzida por \"memorial\" (v. 14) vem da raiz de lembrar. No mundo bíblico, lembrar não é só recordar com a mente: é tornar presente, com gestos e palavras, o que Deus fez. Por isso a festa pede comida, roupa de viagem e histórias contadas aos filhos."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      12,
+      24,
+      27
+     ],
+     "texto": "Quando os filhos perguntarem \"O que significa este culto para vocês?\", a família conta a história da Páscoa. A memória não fica no templo: passa pela conversa dentro de casa."
+    },
+    {
+     "ref": [
+      "DEU",
+      16,
+      1,
+      3
+     ],
+     "texto": "O pão sem fermento é chamado de \"pão da aflição\", porque o povo saiu \"às pressas\". O texto quer que a saída seja lembrada \"todos os dias da sua vida\", não só uma vez por ano."
+    },
+    {
+     "ref": [
+      "LUK",
+      22,
+      15,
+      20
+     ],
+     "texto": "Jesus diz que desejou ardentemente comer esta Páscoa com os discípulos e fala do pão e do cálice da nova aliança. É daí que vem a ligação entre a Páscoa e a ceia, entendida de modos diferentes pelas tradições cristãs."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      29,
+      29
+     ],
+     "texto": "João Batista aponta para Jesus e diz: \"Eis o Cordeiro de Deus, que tira o pecado do mundo!\" Os primeiros leitores cristãos ouviam nessa frase o eco do cordeiro da Páscoa."
+    },
+    {
+     "ref": [
+      "1PE",
+      1,
+      18,
+      19
+     ],
+     "texto": "Pedro fala de redenção \"com o precioso sangue, como de um cordeiro sem defeito ou mancha\", o sangue de Cristo. A linguagem lembra o cordeiro \"sem defeito\" de Êxodo 12:5."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A palavra ‘Páscoa’ vem do hebraico pessach, ligado à ideia de ‘passar por cima’. Muitos estudiosos veem essa relação com o verbo usado no v. 13, e a festa judaica da Páscoa se mantém até hoje, com refeição e leitura da história do Êxodo."
+   },
+   "pergunta": "Que memórias da ação de Deus a minha casa celebra, e como posso contá-las de modo que os de casa as entendam?",
+   "pergunta_grupo": "Que gestos, comidas ou histórias ajudam a nossa comunidade a lembrar o que Deus já fez, sem que vire só rotina?",
+   "pratica": "Escolha uma lembrança de quando Deus cuidou da sua família. Conte-a hoje, à mesa ou por mensagem, a alguém mais novo ou mais velho que você.",
+   "oracao": "Deus que liberta, obrigado por agir quando eu não tinha forças. Ensina a minha casa a lembrar o que fizeste e a contar essa história com alegria. Que eu viva pronto para caminhar contigo, com sinceridade e verdade. Amém.",
+   "frase": "Este dia será um memorial para vocês. (Êx 12:14)",
+   "chave": [
+    "EXO",
+    12,
+    13
+   ]
+  },
+  {
+   "titulo": "Fiquem firmes e vejam",
+   "passagem": [
+    "EXO",
+    14,
+    5,
+    14
+   ],
+   "chave": [
+    "EXO",
+    14,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     77,
+     16,
+     20
+    ]
+   ],
+   "abertura": "O povo acabou de sair. Ainda sente o cheiro da liberdade. Então olha para trás e vê poeira, cavalos e carros. Quase todos já passamos por um momento assim: a saída parecia certa, e de repente o caminho se fecha. O que fazer quando não há para onde ir?",
+   "contexto": "Depois da última praga, o faraó deixou Israel partir. Mas o texto diz que \"o coração de Faraó e de seus servos mudou\" e que eles lamentaram perder os serviços de Israel (v. 5). Ele reuniu seiscentos carros escolhidos e todos os carros do Egito (v. 7). Os israelitas estavam acampados junto ao mar, perto de Pi-Hairote (v. 9). De um lado, a água. Do outro, cavalos, carros e o exército de Faraó que se aproximavam. Para um povo acampado diante do mar, não havia saída humana à vista.",
+   "ensinamento": [
+    "O texto é honesto sobre o medo: \"ficaram com muito medo\" (v. 10). Eles clamaram ao SENHOR, e isso é bom. Mas logo o clamor vira acusação a Moisés: \"Foi por não haver túmulos no Egito que você nos tirou para morrermos no deserto?\" (v. 11). Depois vem a frase mais dura: \"teria sido melhor para nós servirmos aos egípcios\" (v. 12). O medo tem esse poder. Ele faz a escravidão parecer segurança, porque o que já conhecemos, mesmo pesado, assusta menos do que o que ainda não vemos.",
+    "Moisés não nega o perigo nem repreende o medo com sermão. Ele dá ordens curtas: \"Não tenham medo. Fiquem firmes e vejam a salvação do SENHOR\" (v. 13). Fazer o quê, então? Ficar firmes. Isso não é passividade preguiçosa. É recusar a fuga de volta e esperar que Deus mostre o caminho antes de ele aparecer. A promessa vem em seguida: \"O SENHOR lutará por vocês, e vocês ficarão quietos\" (v. 14). Cristãos de diferentes tradições leem esse versículo de modos próprios, mas todos reconhecem nele um convite a confiar quando as forças acabam.",
+    "O Salmo 77 recorda essa mesma travessia em forma de poesia. Lá se lê: \"O seu caminho foi pelo mar, as suas veredas pelas grandes águas. As suas pegadas não foram conhecidas\" (v. 19). Uma leitura possível é que, diante da água, o povo não via pegada nenhuma para seguir, e que o caminho de Deus só se mostra de modo claro quando o olhamos em retrospecto. O salmo não diz isso, mas a imagem convida a pensar assim. Ele conclui: \"O Senhor guiou o seu povo como a um rebanho\" (v. 20). Muitas vezes só reconhecemos o caminho de Deus quando já o atravessamos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      14,
+      29,
+      31
+     ],
+     "texto": "O final da cena responde ao medo do começo: o povo caminhou \"em terra seca pelo meio do mar\", viu a obra do SENHOR e creu. O que parecia beco sem saída virou caminho."
+    },
+    {
+     "ref": [
+      "2CH",
+      20,
+      15,
+      17
+     ],
+     "texto": "Josafá ouve um chamado parecido diante de outro exército: \"Posicionem-se, fiquem parados, e vejam a salvação do SENHOR\". A confiança de Êxodo 14 volta como um jeito de enfrentar o medo."
+    },
+    {
+     "ref": [
+      "ISA",
+      43,
+      16,
+      19
+     ],
+     "texto": "Isaías lembra Deus como \"O SENHOR, que faz um caminho no mar\" e promete fazer \"uma coisa nova\", até um caminho no deserto. A memória do mar anima a esperança."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      29,
+      29
+     ],
+     "texto": "Hebreus lê a travessia como ato de fé: \"Pela fé eles passaram pelo Mar Vermelho como em terra seca\". Mostra que confiar foi o que sustentou o passo na água."
+    },
+    {
+     "ref": [
+      "NUM",
+      14,
+      2,
+      4
+     ],
+     "texto": "No deserto, a vontade de voltar ao Egito reaparece: \"Vamos escolher um líder e voltar para o Egito\". Mostra que o medo que faz a escravidão parecer segura é uma tentação recorrente, não um episódio isolado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O hebraico do texto fala em um mar com nome que a tradição portuguesa costuma traduzir por ‘Mar Vermelho’, mas os estudiosos debatem onde exatamente foi a travessia. Há propostas diferentes para o local, e o texto de Êxodo 14 não permite fechar a questão."
+   },
+   "pergunta": "Diante de qual mar você está agora, e que ‘Egito’ tenta parecer mais seguro do que o caminho que Deus ainda não mostrou?",
+   "pergunta_grupo": "Quando alguém do grupo está com medo, o que ajuda mais: palavras como as de Moisés ou companhia silenciosa? Por quê?",
+   "pratica": "Escreva em um papel o ‘mar’ que você enfrenta hoje. Leia Êxodo 14:13-14 em voz alta ao lado dele e fique um minuto em silêncio, sem tentar resolver nada.",
+   "oracao": "Senhor, estou diante de um mar que não consigo atravessar. Reconheço o meu medo e a vontade de voltar ao que conheço. Ensina-me a ficar firme e a esperar o teu caminho. Lembra-me de que tu lutas por mim. Amém.",
+   "frase": "O SENHOR lutará por vocês, e vocês ficarão quietos. (Êx 14:14)"
+  },
+  {
+   "titulo": "O cântico do outro lado do mar",
+   "passagem": [
+    "EXO",
+    15,
+    1,
+    13
+   ],
+   "apoio": [],
+   "abertura": "O povo ainda tem os pés molhados. Atrás, o mar que se fechou. Na frente, o deserto. Antes de qualquer pergunta sobre o futuro, eles fazem algo simples: cantam. Leia este cântico como quem acaba de ser livre.",
+   "contexto": "O cântico vem logo depois da travessia do mar (Êx 14). Israel, escravizado no Egito, vê o exército do Faraó ser vencido nas águas. Muitos estudiosos consideram este poema um dos textos mais antigos da Bíblia. Ele usa imagens de guerra comuns no mundo antigo: carros, espadas, despojos, a mão direita do rei. Era assim que povos daquela época falavam de um rei vitorioso. Aqui, o rei é o SENHOR, e o povo oprimido é quem recebe a vitória. Essas imagens pedem leitura cuidadosa: o foco do canto é o livramento, e o texto não convida ninguém a festejar a morte de outras pessoas.",
+   "ensinamento": [
+    "O cântico começa pelo próprio Deus, não pelo povo: \"Cantarei ao SENHOR, porque ele triunfou gloriosamente\" (v. 1). Logo depois vem a frase central: \"O SENHOR é a minha força e o meu cântico. Ele se tornou a minha salvação\" (v. 2). Repare que Deus não é apenas quem dá a força. Ele mesmo é a força e o próprio motivo de cantar. Quem foi salvo não canta a sua coragem, canta quem o salvou.",
+    "Os versículos 3 a 10 usam linguagem dura: carros afundados, inimigo que despedaça, ira que consome como palha. O v. 9 dá voz ao inimigo, que planejava perseguir, alcançar e destruir. O texto mostra o tamanho da ameaça que o povo escapou. Cristãos de diferentes tradições leem essas imagens com cuidado. Muitos as entendem como o modo antigo de dizer que a opressão não tem a última palavra. Ler assim protege de transformar o cântico em desculpa para violência. O centro é a pergunta do v. 11: \"Quem é como tu, SENHOR, entre os deuses?\"",
+    "Então o tom muda. Depois das imagens de guerra, vem o v. 13: \"Tu, em teu amor leal, guiaste o povo que redimiste. Tu os conduziste na tua força à tua santa habitação.\" O livramento não termina na margem do mar. Deus guia, conduz, leva a um lugar. O amor leal é a razão de tudo isso: Deus não salvou e foi embora. O povo ainda terá fome, sede e medo no deserto, mas já canta sabendo quem o conduz."
+   ],
+   "palavra_chave": {
+    "termo": "Amor leal (hebraico hésed)",
+    "texto": "A palavra traduzida por \"amor leal\" (v. 13) é hésed. Ela descreve um amor firme, que cumpre o que prometeu e permanece na relação. Aparece muitas vezes no Antigo Testamento para falar da fidelidade de Deus ao seu povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      15,
+      20,
+      21
+     ],
+     "texto": "Miriã pega o tamborim, as mulheres saem com danças e ela repete o refrão: \"Cantem ao SENHOR, porque ele triunfou gloriosamente.\" O canto de Moisés vira canto de todo o povo."
+    },
+    {
+     "ref": [
+      "PSA",
+      118,
+      14,
+      15
+     ],
+     "texto": "O salmista diz: \"O SENHOR é a minha força e o meu cântico. Ele se tornou a minha salvação.\" Ele retoma as palavras do mar para falar da sua própria vida, e mostra que o cântico pode ser cantado de novo por quem vem depois."
+    },
+    {
+     "ref": [
+      "ISA",
+      12,
+      1,
+      2
+     ],
+     "texto": "Isaías também usa a frase: \"o SENHOR, o SENHOR, é a minha força e o meu cântico\". Ele a coloca na boca de quem confia e não tem medo, em outro momento da história do povo."
+    },
+    {
+     "ref": [
+      "MIC",
+      7,
+      18,
+      19
+     ],
+     "texto": "Miqueias pergunta \"Quem é Deus como tu?\", como o cântico. E diz que Deus lançará os pecados \"nas profundezas do mar\". A imagem do mar agora fala de perdão."
+    },
+    {
+     "ref": [
+      "REV",
+      15,
+      2,
+      4
+     ],
+     "texto": "Em Apocalipse, os que venceram cantam \"o cântico de Moisés, o servo de Deus\". O canto do mar continua sendo cantado e aponta para um livramento maior."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos consideram o cântico de Êxodo 15 um dos poemas mais antigos da Bíblia, pelo estilo e pelo vocabulário. O texto que temos hoje foi transmitido e guardado pelo povo por muitos séculos."
+   },
+   "pergunta": "Que livramento da sua vida ainda não virou cântico? O que falta para você começar a agradecer por ele?",
+   "pergunta_grupo": "Como podemos ler as imagens de guerra do cântico sem perder o foco no livramento e sem festejar a dor de ninguém?",
+   "pratica": "Escolha um livramento da sua vida, grande ou pequeno. Escreva duas frases de gratidão a Deus, começando com \"O SENHOR é a minha força\", e leia em voz alta.",
+   "oracao": "Senhor, tu és a minha força e o meu cântico. Lembra-me dos livramentos que esqueci de agradecer. Guia-me com o teu amor leal, como guiaste o teu povo. Ensina-me a cantar antes de saber todo o caminho. Amém.",
+   "frase": "O SENHOR é a minha força e o meu cântico. Ele se tornou a minha salvação. (Êx 15:2)",
+   "chave": [
+    "EXO",
+    15,
+    2
+   ]
+  },
+  {
+   "titulo": "Pão para hoje",
+   "passagem": [
+    "EXO",
+    16,
+    1,
+    18
+   ],
+   "chave": [
+    "EXO",
+    16,
+    4
+   ],
+   "apoio": [
+    [
+     "2CO",
+     8,
+     13,
+     15
+    ],
+    [
+     "JHN",
+     6,
+     31,
+     35
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece a vontade de ter a despensa cheia e o futuro garantido. No deserto, Deus ensinou o povo a viver de outro jeito: um dia de cada vez, com a mão aberta. Leia a cena e repare no que o povo sente, no que Deus faz e no que sobra, ou não sobra, no fim.",
+   "contexto": "O povo chegou ao deserto de Sim no décimo quinto dia do segundo mês depois da saída do Egito, cerca de um mês e meio de caminhada (v. 1). A liberdade era recente, mas o deserto era duro e a comida acabava. Então toda a congregação murmurou contra Moisés e Arão. A saudade falou alto: lembraram das \"panelas de carne\" e de comer pão \"até nos fartarmos\" (v. 3). Pela leitura do contexto maior do Êxodo, onde o povo vivia como escravo no Egito, essa memória parece mais doce do que foi. A passagem em si não fala disso. Moisés responde que a queixa, no fundo, é contra o SENHOR (v. 8). É nesse cenário de fome e medo que Deus promete pão do céu.",
+   "ensinamento": [
+    "Chama atenção que Deus não responde à murmuração com bronca, mas com comida. Ele diz ter ouvido (v. 12) e promete carne à tarde e pão pela manhã. Ao mesmo tempo, o pão vem como uma prova: o povo sairá e colherá \"a porção de cada dia\" (v. 4), para ver se andará na lei de Deus. A pergunta de fundo é de confiança. Será que dá para acreditar que amanhã também haverá pão?",
+    "Quando a substância aparece no chão, ninguém sabe o que é. Eles perguntam: \"O que é isso?\" (v. 15). Muita gente entende que dessa pergunta vem o nome maná, mas o texto de Êxodo 16:31 só diz que o povo o chamou assim. O mais bonito é a medida. Cada um colhe o que pode comer, e no fim \"aquele que colheu muito não teve sobra, e aquele que colheu pouco não teve falta\" (v. 18). O pão do deserto não premia o mais rápido nem castiga o mais lento. Ele alcança todos.",
+    "Paulo retoma essa frase ao falar de partilha entre igrejas: a abundância de uns supre a falta de outros, \"a fim de que haja igualdade\" (2Co 8:14-15). Ou seja, viver com o pão de hoje não é só um exercício de fé pessoal, mas também de generosidade. E João leva a cena adiante: depois de lembrarem do maná, as pessoas ouvem Jesus dizer \"Eu sou o pão da vida\" (Jo 6:35). Cristãos de diferentes tradições entendem de modos distintos o alcance dessa frase, mas muitos leitores ouvem nela o convite para confiar no alimento que Deus dá, dia após dia."
+   ],
+   "palavra_chave": {
+    "termo": "Maná (explicação tradicional: man hu, \"o que é isso?\")",
+    "texto": "A explicação tradicional liga a palavra à pergunta do povo diante do pão desconhecido (v. 15). Essa origem do nome é discutida entre estudiosos, e o texto só registra que Israel o chamou de maná (v. 31). Seja qual for a etimologia, o nome guarda a surpresa de quem recebe algo que não sabe explicar e aprende a aceitar como dom."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      8,
+      2,
+      3
+     ],
+     "texto": "Moisés explica que Deus alimentou o povo com o maná \"para lhe ensinar que o homem não vive apenas de pão\". O pão de cada dia aponta para algo maior: viver da palavra de Deus."
+    },
+    {
+     "ref": [
+      "NUM",
+      11,
+      4,
+      6
+     ],
+     "texto": "A saudade do Egito volta, agora com peixes, pepinos e cebolas, e o povo reclama de \"este maná\". Mostra como é fácil se acostumar com o dom e esquecer o que ele significa."
+    },
+    {
+     "ref": [
+      "PSA",
+      78,
+      23,
+      25
+     ],
+     "texto": "O salmo diz que Deus \"lhes deu o alimento do céu\" e que o homem comeu \"o pão dos anjos\". O que o povo achou estranho, o salmista lembra como presente."
+    },
+    {
+     "ref": [
+      "NEH",
+      9,
+      20,
+      21
+     ],
+     "texto": "Neemias recorda que por quarenta anos Deus os sustentou no deserto e \"nada lhes faltou\". Olhando para trás, a oração vê o cuidado que o povo, no momento, nem sempre enxergou."
+    },
+    {
+     "ref": [
+      "JOS",
+      5,
+      11,
+      12
+     ],
+     "texto": "O maná cessou quando o povo comeu do produto da terra. O pão diário durou o tempo necessário para o caminho, até a chegada."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto diz que Israel chamou o alimento de maná e compara o sabor a biscoitos com mel (Êx 16:31). Estudiosos discutem se existe alguma relação com secreções de insetos em tamargueiras do Sinai, mas o relato bíblico o apresenta como dom de Deus, e a explicação natural não esgota o sentido da narrativa."
+   },
+   "pergunta": "O que significa, para você, viver com o pão de hoje? Onde a ansiedade com o amanhã aperta mais?",
+   "pergunta_grupo": "Como a nossa comunidade pode praticar a partilha de que fala Paulo, para que ninguém passe falta?",
+   "pratica": "Hoje, ao fazer a primeira refeição, agradeça por ela sem pensar na próxima. Depois, separe algo pequeno para partilhar com alguém que precise.",
+   "oracao": "Senhor, tantas vezes eu murmuro e lembro do Egito com saudade falsa. Ensina-me a receber o pão de hoje com gratidão e a abrir a mão para quem tem falta. Que eu confie em ti para o amanhã. Amém.",
+   "frase": "Aquele que colheu muito não teve sobra, e aquele que colheu pouco não teve falta. (Êx 16:18)"
+  },
+  {
+   "titulo": "Braços cansados, mãos amparadas",
+   "passagem": [
+    "EXO",
+    17,
+    8,
+    13
+   ],
+   "apoio": [
+    [
+     "GAL",
+     6,
+     2,
+     2
+    ]
+   ],
+   "abertura": "Todo mundo conhece a sensação de um braço que pesa. Nesta cena, quem está cansado é o próprio líder do povo. A história não termina com ele aguentando sozinho, e é isso que a torna tão humana.",
+   "contexto": "Israel acabou de sair do Egito e está em Refidim, no deserto. Ali Amaleque ataca o povo (v. 8). Segundo Deuteronômio, o ataque atingiu a retaguarda, onde estavam os que andavam fracos e exaustos (Dt 25:17-18). Moisés pede a Josué que escolha homens para lutar, e ele mesmo sobe ao topo da colina com a vara de Deus na mão (v. 9). Arão e Hur sobem com ele (v. 10). A lição não trata de glorificar a guerra. O foco está no que acontece na colina: um líder que chega ao limite e uma pequena comunidade que o ampara.",
+   "ensinamento": [
+    "O texto diz que, quando Moisés levantava a mão, Israel prevalecia, e quando a abaixava, Amaleque prevalecia (v. 11). O texto não explica o mecanismo. Muitos leitores veem no gesto um sinal de dependência de Deus, já que a vara era 'a vara de Deus'. O que o texto deixa claro é que o resultado no vale estava ligado ao que acontecia no alto. Ninguém ali tinha uma tarefa pequena: um lutava, outro sustentava.",
+    "Então vem o detalhe mais honesto da cena: \"as mãos de Moisés ficaram pesadas\" (v. 12). O grande líder se cansa. Ninguém o repreende por isso. Alguém pega uma pedra e a coloca debaixo dele, e ele se assenta. Depois, Arão e Hur seguram as suas mãos, \"um de um lado, e o outro do outro lado\". Eles não tomam o lugar de Moisés nem fazem o que ele faz. Fazem algo mais simples e tão necessário quanto: ficam ao lado e seguram. O texto diz que, assim, suas mãos ficaram firmes até o pôr do sol.",
+    "Essa imagem conversa com Paulo: \"Carreguem os fardos uns dos outros, e assim cumpram a lei de Cristo\" (Gl 6:2). Carregar o fardo do outro começa por perceber o cansaço dele, às vezes antes de ele pedir. Mas a cena também ensina o outro lado: Moisés aceitou a pedra e aceitou as mãos que o seguraram. Há quem consiga ajudar todo mundo e não consiga ser ajudado. Aqui, receber apoio faz parte do caminho, sem culpa e sem vergonha."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      18,
+      17,
+      18
+     ],
+     "texto": "Pouco depois, Jetro diz a Moisés que a tarefa é pesada demais e que ele não é capaz de realizá-la sozinho. A lição de Refidim se repete: liderar sem ajuda desgasta a pessoa e o povo."
+    },
+    {
+     "ref": [
+      "DEU",
+      25,
+      17,
+      18
+     ],
+     "texto": "Moisés recorda que Amaleque atacou os que estavam fracos atrás, quando o povo estava exausto e cansado. O cansaço é o pano de fundo da batalha, e por isso o amparo na colina ganha ainda mais peso."
+    },
+    {
+     "ref": [
+      "ISA",
+      35,
+      3,
+      3
+     ],
+     "texto": "\"Fortaleçam as mãos fracas, e firmem os joelhos vacilantes.\" É quase uma descrição do que Arão e Hur fizeram: fortalecer mãos que já não aguentavam."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      12,
+      13
+     ],
+     "texto": "\"Ergam as mãos caídas\", diz Hebreus à comunidade. A imagem da colina vira um chamado para que cada grupo de fé cuide de quem está cansado e deixe o caminho mais seguro para quem manca."
+    },
+    {
+     "ref": [
+      "ECC",
+      4,
+      9,
+      10
+     ],
+     "texto": "\"Se caírem, um levantará o seu companheiro; mas ai daquele que está sozinho quando cai.\" Moisés não caiu porque tinha companhia ao lado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o que significava o gesto de Moisés com as mãos erguidas. Alguns o leem como oração e intercessão, outros como um sinal de que a vitória vinha de Deus. O texto não explica, e leituras diferentes convivem."
+   },
+   "pergunta": "Quem precisa que eu segure os seus braços hoje, e de quem eu preciso aceitar ajuda sem me sentir fraco?",
+   "pergunta_grupo": "Como nossa comunidade pode perceber quem está com os braços pesados antes de essa pessoa precisar pedir ajuda?",
+   "pratica": "Escolha uma pessoa cansada e ofereça um gesto concreto hoje: uma mensagem, uma refeição, uma hora de escuta. E aceite uma ajuda que você vinha recusando.",
+   "oracao": "Deus, tu conheces o peso dos meus braços. Ensina-me a ver quem está cansado e a ficar ao seu lado. Dá-me também humildade para aceitar a pedra e as mãos que me sustentam. Amém.",
+   "frase": "As mãos de Moisés ficaram pesadas, mas Arão e Hur as seguraram. (Êx 17:12)",
+   "chave": [
+    "EXO",
+    17,
+    12
+   ]
+  },
+  {
+   "titulo": "Dez palavras para gente livre",
+   "passagem": [
+    "EXO",
+    20,
+    1,
+    17
+   ],
+   "chave": [
+    "EXO",
+    20,
+    2
+   ],
+   "apoio": [
+    [
+     "EXO",
+     19,
+     4,
+     6
+    ],
+    [
+     "MAT",
+     22,
+     36,
+     40
+    ]
+   ],
+   "abertura": "Muita gente lê os dez mandamentos como uma lista de proibições. Mas repare como eles começam: não com uma ordem, e sim com uma lembrança. Antes de pedir qualquer coisa, Deus recorda o que já fez por um povo que era escravo.",
+   "contexto": "Pouco tempo depois de sair do Egito, o povo chega ao monte Sinai. Antes de falar a lei, Deus lembra o que fez: 'Vocês viram o que eu fiz aos egípcios, e como eu os carreguei sobre asas de águias, e os trouxe para mim mesmo' (Êx 19:4). Só então vêm as dez palavras. Elas abrem com a apresentação de quem fala: \"Eu sou o SENHOR, o seu Deus, que o tirou da terra do Egito, da casa da escravidão\" (v. 2). Quem ouve é gente que acabou de ser libertada e agora precisa aprender a viver livre. As tradições judaicas e cristãs dividem e numeram essas palavras de maneiras diferentes. Em algumas, o v. 2 conta como a primeira palavra; em outras, os v. 3-6 aparecem juntos ou separados, e o v. 17 é dividido ou não. O texto é o mesmo.",
+   "ensinamento": [
+    "A primeira parte trata de Deus: ele ocupa o centro, sem rivais (v. 3), sem imagens que o prendam a algo manejável (v. 4) e sem uso leviano do seu nome (v. 7). Quem acabou de sair de um lugar onde o faraó mandava em tudo recebe agora um aviso simples: nada mais vai ocupar o lugar de Deus. Isso protege a liberdade, porque quem serve a muitos senhores logo volta a ser escravo.",
+    "Depois vem o descanso: \"Lembre-se do dia de sábado, para santificá-lo\" (v. 8). Ninguém fica de fora: filhos, servos, animais e o estrangeiro (v. 10). Para um povo que vivia sob trabalho sem pausa, o sábado é um sinal de que a vida não se resume a produzir. Em seguida, a lei olha para as relações: honrar pai e mãe (v. 12), não matar (v. 13), não cometer adultério (v. 14), não furtar (v. 15), não dar falso testemunho (v. 16). Cada palavra guarda algo precioso: a família, a vida, o casamento, os bens e a verdade dita sobre o outro.",
+    "A última palavra vai ao desejo: não cobiçar a casa, a mulher nem coisa alguma que pertença ao próximo (v. 17). Ela chega ao coração, de onde nascem os outros atos. Quando perguntaram a Jesus qual era o maior mandamento, ele resumiu: amar a Deus de todo o coração e amar o próximo como a si mesmo, e disse que desses dois \"dependem toda a lei e os profetas\" (Mt 22:40). As dez palavras já desenhavam esses dois amores: as primeiras olham para Deus, as outras para o próximo. Não são grades de uma prisão. São cercas que protegem um jardim."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "texto": "Em Deuteronômio, o sábado se apoia na memória: \"Você se lembrará de que foi escravo na terra do Egito\". O descanso vale também para o servo e a serva, para que descansem \"assim como você\"."
+    },
+    {
+     "ref": [
+      "DEU",
+      6,
+      20,
+      23
+     ],
+     "texto": "Quando o filho perguntar o sentido das leis, a resposta não começa com regras, mas com a história: \"Nós éramos escravos do Faraó no Egito\". A lei nasce da libertação."
+    },
+    {
+     "ref": [
+      "PSA",
+      19,
+      7,
+      11
+     ],
+     "texto": "O salmista diz que a lei do SENHOR \"restaura a alma\" e que seus preceitos \"alegram o coração\". Ele a vê como presente que dá vida, não como peso."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      13,
+      14
+     ],
+     "texto": "Paulo diz que fomos chamados para a liberdade e que ela se vive servindo uns aos outros pelo amor. Isso ecoa o resumo de Jesus sobre o próximo."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      15,
+      15
+     ],
+     "texto": "\"Se vocês me amam, guardem os meus mandamentos.\" Jesus liga obediência a amor, como no Sinai, onde o mandamento vem depois do resgate."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A numeração das dez palavras varia entre as tradições. Algumas contam o v. 2 como a primeira palavra, outras o juntam ao v. 3. Também há diferenças sobre juntar ou separar os v. 3-6 e sobre dividir a cobiça do v. 17 em duas palavras. O texto é o mesmo, muda só a contagem."
+   },
+   "pergunta": "Qual dessas dez palavras mais liberta você hoje, e de que prisão ela protege?",
+   "pergunta_grupo": "Como o fato de os mandamentos começarem com um resgate muda a forma de ler cada um deles?",
+   "pratica": "Escolha uma das dez palavras e escreva, em uma frase, o que ela protege na sua vida. Leve essa frase em oração ao longo do dia.",
+   "oracao": "Senhor, tu me tiraste de casas de escravidão que eu nem percebia. Ensina-me a ver tuas palavras como cerca que protege, não como peso. Que eu te dê o primeiro lugar, descanse em ti e trate meu próximo com amor e verdade. Amém.",
+   "frase": "Eu sou o SENHOR, o seu Deus, que o tirou da terra do Egito. (Êx 20:2)"
+  },
+  {
+   "titulo": "Um bezerro de ouro e um intercessor",
+   "passagem": [
+    "EXO",
+    32,
+    1,
+    14
+   ],
+   "chave": [
+    "EXO",
+    32,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     106,
+     19,
+     23
+    ]
+   ],
+   "abertura": "Esperar é difícil, ainda mais quando o silêncio dura. Neste capítulo, o povo não aguenta a demora de Moisés e decide fabricar algo que possa ver. A história mostra o que a pressa faz com a fé, e também quem fica de pé quando tudo desaba.",
+   "contexto": "Israel está aos pés do monte Sinai. Pouco antes, o povo ouviu a voz de Deus e prometeu obedecer à aliança. Moisés subiu para receber as instruções de Deus e demorou. O povo se reuniu ao redor de Arão, irmão de Moisés, e pediu \"deuses que vão adiante de nós\" (v. 1). Arão recolheu os brincos de ouro, moldou um bezerro e anunciou: \"Amanhã haverá uma festa ao SENHOR\" (v. 5). Repare na mistura: a imagem é nova, mas o nome de Deus continua na boca. Deus diz a Moisés que o povo \"se corrompeu\" (v. 7).",
+   "ensinamento": [
+    "O pedido começa com medo: \"não sabemos o que aconteceu com ele\" (v. 1). O povo não nega o Egito nem o Libertador, mas quer um deus que se possa ver e conduzir. O bezerro nasce do ouro que eles mesmos trouxeram, e o resultado é um deus à medida de quem o fez. Arão não impede, e o texto não esconde a sua parte. A pressa fabrica um deus controlável, e ainda o veste com palavras de fé.",
+    "Então Deus diz a Moisés: \"deixe-me em paz\" (v. 10), e propõe começar de novo com ele. Moisés não aceita a oferta. Ele suplica e argumenta: o povo é de Deus, foi tirado do Egito \"com grande poder e com mão forte\" (v. 11), e Deus jurou a Abraão, Isaque e Israel (v. 13). Moisés não nega o pecado. Ele apela ao caráter e às promessas do próprio Deus. Muitos leitores veem aí um convite: a oração pode ser franca e ousada, sem deixar de ser reverente.",
+    "O trecho termina assim: \"o SENHOR desistiu do mal que disse que faria\" (v. 14). Cristãos de diferentes tradições entendem de modos diversos como Deus se relaciona com a oração, mas o texto afirma que a intercessão importa. O Salmo 106 resume a cena: Deus disse que os destruiria, não fosse Moisés, o seu escolhido, ter ficado diante dele na brecha, para desviar a sua ira (Sl 106:23). Há alguém que se põe entre o povo e o desastre. Isso não faz o pecado pequeno. Mostra que a misericórdia de Deus abre espaço para quem se coloca na brecha."
+   ],
+   "palavra_chave": {
+    "termo": "Brecha (hebraico perets)",
+    "texto": "A palavra usada no Salmo 106:23 fala de uma abertura numa muralha. A imagem é a de uma brecha aberta, e Moisés se coloca nela, diante de Deus, para desviar a ira que ameaçava o povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      32,
+      30,
+      32
+     ],
+     "texto": "No dia seguinte, Moisés volta a interceder: \"perdoa o pecado deles\". Ele não se contenta com uma oração só e chega a pedir ser riscado do livro de Deus, caso o povo não seja perdoado."
+    },
+    {
+     "ref": [
+      "1KI",
+      12,
+      28,
+      30
+     ],
+     "texto": "Jeroboão fez dois bezerros de ouro e disse quase as mesmas palavras de Arão: \"Eis aqui os seus deuses, ó Israel\". O erro do Sinai reaparece e mostra como a tentação de um deus conveniente se repete."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      39,
+      41
+     ],
+     "texto": "Estêvão diz que os antepassados rejeitaram Moisés e, em seus corações, voltaram para o Egito. O ídolo não era só uma peça de ouro: era um retorno do coração ao que Deus havia deixado para trás."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      6,
+      7
+     ],
+     "texto": "Paulo usa essa festa como aviso aos cristãos de Corinto e cita: \"O povo sentou-se para comer e beber, e levantou-se para se divertir.\" A história serve de espelho, não só de acusação ao passado."
+    },
+    {
+     "ref": [
+      "1JN",
+      2,
+      1,
+      2
+     ],
+     "texto": "João diz que, se alguém pecar, temos \"um Conselheiro junto ao Pai, Jesus Cristo, o justo\". Muitos cristãos veem em Moisés uma sombra dessa intercessão, que se cumpre plenamente em Cristo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem se o bezerro era visto como outro deus ou como um pedestal para o SENHOR, já que Arão fala de uma festa ao SENHOR. O texto não resolve a questão, mas deixa claro que, para Deus, a imagem já era um desvio do caminho."
+   },
+   "pergunta": "Que bezerros a pressa já me fez fabricar, e o que eu busquei neles que só Deus pode dar?",
+   "pergunta_grupo": "Como podemos esperar em Deus quando ele parece demorar, sem criar deuses mais fáceis de controlar?",
+   "pratica": "Hoje, quando sentir pressa ou ansiedade, pare um minuto e pergunte: o que estou tentando controlar? Depois, ore pelo nome de alguém que precisa de intercessão.",
+   "oracao": "Senhor, tu não demoras por descuido. Perdoa os bezerros que fabrico quando a espera me cansa. Ensina-me a confiar sem ver e a me colocar na brecha por quem amo. Que eu descanse na tua fidelidade. Amém.",
+   "frase": "Moisés suplicou ao SENHOR, seu Deus, e o SENHOR desistiu do mal que disse que faria. (Êx 32:11,14)"
+  },
+  {
+   "titulo": "A nuvem sobre a tenda",
+   "passagem": [
+    "EXO",
+    40,
+    34,
+    38
+   ],
+   "chave": [
+    "EXO",
+    40,
+    34
+   ],
+   "apoio": [
+    [
+     "EXO",
+     34,
+     5,
+     7
+    ],
+    [
+     "JHN",
+     1,
+     14,
+     14
+    ]
+   ],
+   "abertura": "O livro de Êxodo começa com um povo curvado sob o trabalho do faraó e termina com algo que ninguém esperava: Deus montando a sua morada no meio do acampamento. Esta última lição olha para o fim da jornada e pergunta o que ele diz sobre o começo.",
+   "contexto": "Êxodo 40 fecha o livro. A tenda foi feita conforme as instruções dadas a Moisés, e agora é montada. Antes disso, o povo havia fabricado o bezerro de ouro, e Moisés tinha insistido que não queria subir dali sem a presença de Deus (Êx 33:15). Em seguida, Deus renovou a aliança e proclamou o próprio nome: \"Deus misericordioso e gracioso, tardio em irar-se e abundante em bondade e verdade\" (Êx 34:6). A tenda não é prêmio por bom comportamento. É a resposta de Deus a um povo que acabara de falhar e que ele decidiu não abandonar.",
+   "ensinamento": [
+    "Veja o arco do livro. No início, Israel servia ao faraó. No fim, o texto diz que \"a glória do SENHOR encheu o tabernáculo\" (v. 34). O povo saiu de um lugar onde servia a um rei humano e chegou a um lugar onde Deus mora com ele. A libertação não era só sair do Egito. Era ter Deus por perto. A nuvem que cobre a tenda mostra que o destino do êxodo é a presença.",
+    "Há um detalhe que faz pensar: \"Moisés não conseguia entrar na Tenda do Encontro\" (v. 35). A glória é tão real que o próprio Moisés, que tantas vezes falara com Deus, fica do lado de fora. Isso lembra que Deus se aproxima sem deixar de ser Deus. Em Êxodo 34, o mesmo Deus que se declara misericordioso também diz que não trata o culpado como inocente (Êx 34:7). Misericórdia e seriedade andam juntas. Quem mora no meio do povo é santo e é bondoso.",
+    "O final traz algo bem prático: \"Quando a nuvem se levantava de sobre o tabernáculo, os filhos de Israel seguiam adiante\" (v. 36). Se a nuvem não se levantava, eles não viajavam (v. 37). De dia havia nuvem, de noite havia fogo, \"em todas as suas jornadas\" (v. 38). Deus não entregou um mapa, ofereceu companhia. Cristãos de diferentes tradições leem em João 1:14 um novo passo dessa história: \"O Verbo se fez carne e viveu entre nós\". O verbo grego traduzido por \"viveu\" tem o sentido de armar tenda, e muitos leitores ouvem aí um eco do tabernáculo. A glória que o povo viu na nuvem, os discípulos viram em Jesus, \"cheio de graça e de verdade\"."
+   ],
+   "palavra_chave": {
+    "termo": "Habitar, morar (hebraico shakan)",
+    "texto": "A raiz hebraica shakan significa residir, habitar. Dela vem a palavra mishkan, traduzida por tabernáculo, que muitos estudiosos entendem como ‘morada’. A palavra sugere que Deus escolheu morar entre o povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      33,
+      14,
+      16
+     ],
+     "texto": "Depois do bezerro, Moisés diz que não quer subir dali se a presença de Deus não for com eles. A nuvem sobre a tenda no capítulo 40 pode ser lida como resposta a esse pedido."
+    },
+    {
+     "ref": [
+      "1KI",
+      8,
+      10,
+      11
+     ],
+     "texto": "Quando o templo é dedicado, a nuvem enche a casa e os sacerdotes não conseguem ficar em pé. A cena lembra a de Êxodo 40: de novo a glória do SENHOR enche a casa."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      10
+     ],
+     "texto": "O salmo retoma palavras do nome proclamado no Sinai, misericordioso e gracioso, e acrescenta que Deus não nos tratou de acordo com os nossos pecados. É a misericórdia de Êxodo 34 sendo cantada."
+    },
+    {
+     "ref": [
+      "JON",
+      4,
+      2,
+      2
+     ],
+     "texto": "Jonas, um profeta, cita o caráter de Deus: gracioso, misericordioso, lento para a ira e rico em amor leal. Mostra que essas palavras sobre quem Deus é continuaram sendo lembradas depois do Sinai."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      3,
+      3
+     ],
+     "texto": "No fim da Bíblia, a morada de Deus está com as pessoas, e ele habitará com elas. Muitos cristãos leem aqui a plenitude do que a tenda anunciava: Deus morando com o seu povo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O livro de Êxodo termina com a tenda e a nuvem, e não com a chegada à terra prometida. Alguns estudiosos leem isso como sinal de que a presença de Deus é o ponto alto da narrativa, antes mesmo do território. Outros destacam que a história continua nos livros seguintes."
+   },
+   "pergunta": "Em que momentos da minha caminhada eu paro para perceber a presença de Deus, em vez de só seguir meu próprio mapa?",
+   "pergunta_grupo": "Quando a nuvem parava, o povo esperava. O que significa esperar e seguir juntos, na vida de uma comunidade?",
+   "pratica": "Antes de uma decisão ou jornada desta semana, pare dois minutos. Leia Êxodo 40:36-37 e peça a Deus clareza para saber quando andar e quando esperar.",
+   "oracao": "Senhor, obrigado por não me deixar sozinho no caminho. Tu és misericordioso e gracioso, e escolheste morar entre o teu povo. Ensina-me a reconhecer a tua presença e a seguir no teu tempo. Amém.",
+   "frase": "A nuvem do SENHOR estava sobre o tabernáculo de dia, e havia fogo na nuvem de noite. (Êx 40:38)"
+  }
+ ],
+ "cover": "subida",
+ "deuterocanonico": false
+}

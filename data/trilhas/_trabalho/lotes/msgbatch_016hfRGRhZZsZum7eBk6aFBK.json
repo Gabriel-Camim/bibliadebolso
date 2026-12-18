@@ -1,0 +1,18 @@
+{
+ "tipo": "reescrever",
+ "pedidos": 4,
+ "estimativa": 0.0769,
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ },
+ "recebido": true,
+ "ids": [
+  "reescrever__jose-do-poco-ao-palacio__1__1",
+  "reescrever__jose-do-poco-ao-palacio__6__1",
+  "reescrever__jose-do-poco-ao-palacio__3__1",
+  "reescrever__jose-do-poco-ao-palacio__5__1"
+ ],
+ "gasto_real": 0.0669,
+ "falhas": []
+}

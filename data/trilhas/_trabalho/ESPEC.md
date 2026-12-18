@@ -60,3 +60,20 @@ Depois de escrever, rode `python tools/trilhas_lote.py validar` na pasta do proj
 problema nos seus arquivos. Para conferir o texto de uma passagem:
 `python -c "import trails_deep as t; print([r['text'] for r in t.passage('GEN',1,1,5)])"`.
 Confira de fato que cada passagem diz o que o foco afirma.
+
+## Conexões candidatas (opcional, recomendado)
+
+Quando a lição tem este banco, o modelo que escreve só pode escolher conexões dele, com o texto real em mãos. Sem
+ele, o modelo propõe as conexões e o crítico confere cada uma contra o texto real. Formato:
+
+```json
+"conexoes_candidatas": [
+  {"ref": ["PSA", 23, 1, 4], "por_que": "O pastor que conduz: a mesma imagem que Jesus retoma."},
+  ...
+]
+```
+
+- De 5 a 7 por lição, cada uma com 1 a 6 versículos de um só capítulo, fora da passagem principal e do apoio.
+- Leia o texto de cada uma no banco local e escreva em "por_que" (até 140 caracteres) a ligação que o texto
+  REALMENTE sustenta. Nada de ligação que dependa de outra tradução ou de tradição externa.
+- Misture Antigo e Novo Testamento quando fizer sentido. Evite repetir a mesma conexão em lições da mesma trilha.

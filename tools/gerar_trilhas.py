@@ -23,11 +23,11 @@ MODELS = {
     "haiku": ("claude-haiku-5-5", 0.05, 0.25),
 }
 # Escolha do dono (18/12/2026): modo econômico.
-WRITER, REVIEWER = "sonnet", "haiku"
+WRITER, REVIEWER = "sonnet", "sonnet"
 # Tokens por lição (a lição piloto tem cerca de 1.150 tokens; a saída inclui folga): instruções + passagens + notas do site na entrada; JSON da lição na saída.
-DRAFT_IN, DRAFT_OUT = 9000, 1800
-REVIEW_IN, REVIEW_OUT = 7000, 900
-REWRITE_SHARE, MARGIN = 0.30, 1.15
+DRAFT_IN, DRAFT_OUT = 8000, 1500
+REVIEW_IN, REVIEW_OUT = 8000, 1200
+REWRITE_SHARE, MARGIN = 0.40, 1.15   # parte das lições que volta para reescrita e nova crítica
 BRL = 5.7256
 
 
@@ -36,7 +36,7 @@ def estimate(lessons, writer=WRITER, reviewer=REVIEWER):
     _, r_in, r_out = MODELS[reviewer]
     draft = (DRAFT_IN * w_in + DRAFT_OUT * w_out) / 1e6
     review = (REVIEW_IN * r_in + REVIEW_OUT * r_out) / 1e6
-    per_lesson = (draft * (1 + REWRITE_SHARE) + review) * MARGIN
+    per_lesson = ((draft + review) * (1 + REWRITE_SHARE)) * MARGIN
     return per_lesson * lessons
 
 

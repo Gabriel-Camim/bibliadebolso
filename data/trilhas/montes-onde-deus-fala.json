@@ -1,0 +1,612 @@
+{
+ "slug": "montes-onde-deus-fala",
+ "title": "Montes onde Deus fala",
+ "family": "imagens",
+ "description": "Sinai em fogo, o rosto de Moisés brilhando, Elias no alto do Carmelo, o monte da casa do Senhor e o monte da transfiguração: subidas onde Deus fala e manda descer para a vida.",
+ "need": "Você quer ouvir Deus de novo e procura um lugar, ou um jeito, de subir ao encontro dele.",
+ "introducao": "Na Bíblia, muitos encontros decisivos com Deus acontecem em montes. O Sinai treme em fogo e fumaça, e Moisés desce de lá com o rosto brilhando. No alto do Carmelo, Elias ora sete vezes até ver uma nuvem do tamanho de uma mão; pouco depois, no Horebe, aprende que Deus fala numa brisa suave. Miqueias imagina os povos subindo ao monte do Senhor para aprender a paz, Jesus sobe a um monte para chamar os doze e é transfigurado diante de três deles, e uma samaritana ouve que a adoração verdadeira não depende de monte nenhum. Esta trilha sobe esses montes um por um. A pergunta: onde e como você tem escutado Deus?",
+ "levar": [
+  "Conhecer montes importantes da Bíblia e o que Deus revela em cada um.",
+  "Perceber que Deus fala tanto no extraordinário quanto no pequeno e no silêncio.",
+  "Entender que a subida sempre leva de volta para a vida comum e para os outros."
+ ],
+ "category": "oracao",
+ "icon": "compass",
+ "colors": [
+  "#2c3a45",
+  "#475c6b",
+  "#ecdfc0"
+ ],
+ "minutes": 11,
+ "level": "Profundo",
+ "encerramento": "Você subiu do Sinai ao monte da transfiguração e ouviu que Deus procura adoradores em espírito e em verdade, em qualquer lugar. Reserve um tempo de silêncio nesta semana, num lugar alto ou não, e volte dele para servir.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "O monte que fumegava",
+   "passagem": [
+    "EXO",
+    19,
+    16,
+    25
+   ],
+   "apoio": [
+    [
+     "HEB",
+     12,
+     18,
+     24
+    ]
+   ],
+   "abertura": "Muita gente imagina Deus de dois jeitos: ou um amigo próximo demais, ou um juiz distante demais. No Sinai, o povo descobre que Deus é muito maior do que as imagens que temos dele. Leia a cena com calma e repare em quem fica embaixo e em quem sobe.",
+   "contexto": "Israel saiu do Egito e chegou ao pé do Sinai. Antes deste trecho, Deus já havia proposto uma aliança ao povo, e o povo foi preparado para o encontro. Agora chega o terceiro dia. O texto reúne sinais que as pessoas da época entendiam como presença divina: trovões, relâmpagos, nuvem espessa, fumaça e uma trombeta muito forte (v. 16-18). Não é uma cena para entreter. O próprio texto diz que todo o povo tremeu. Há também limites claros ao redor do monte (v. 23), e o povo permanece embaixo, enquanto Moisés é chamado a subir.",
+   "ensinamento": [
+    "A cena começa com sinais que fazem o povo tremer: \"todo o povo que estava no acampamento tremeu\" (v. 16). Depois, \"Todo o monte Sinai fumegava, porque o SENHOR desceu sobre ele em fogo\" (v. 18). Repare no verbo: o Senhor desce. Não é o povo que escala até Deus; é Deus que vem ao encontro. Ao mesmo tempo, ele não vem de forma comum. A santidade de Deus não é um detalhe: é aquilo que o torna diferente de tudo o que existe.",
+    "Por isso há limites. Deus manda advertir o povo para que não rompa a fronteira para olhar (v. 21), e até os sacerdotes devem se santificar (v. 22). O ponto não parece ser crueldade, e sim seriedade: aproximar-se de Deus não é algo casual. Ao mesmo tempo, Moisés é chamado, sobe, fala, e Deus lhe responde com uma voz (v. 19-20). A cena mostra a necessidade de alguém que fique entre o povo e Deus. Moisés desce e fala com o povo (v. 25), levando a palavra de um lado a outro.",
+    "A carta aos Hebreus retoma essa imagem para contrastar. Ela lembra o monte que ardia em fogo, a trombeta e o terror de Moisés (Hb 12:18-21). Depois diz: \"Mas vocês chegaram ao monte Sião e à cidade do Deus vivo\" (Hb 12:22). Os cristãos, de diferentes tradições, leem aí um convite: o mesmo Deus santo agora é alcançado por meio de Jesus, \"o mediador de uma nova aliança\" (Hb 12:24). A reverência não desaparece, mas o medo que afasta dá lugar a uma festa à qual somos chamados."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      3,
+      5,
+      5
+     ],
+     "texto": "Diante da sarça, Deus diz a Moisés para tirar as sandálias, porque o lugar é terra santa. O mesmo senso de reverência marca o Sinai."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      22,
+      22
+     ],
+     "texto": "\"Mas vocês chegaram ao monte Sião e à cidade do Deus vivo.\" O autor põe lado a lado dois montes: o que assusta e o que acolhe."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      24,
+      24
+     ],
+     "texto": "Jesus é chamado de \"mediador de uma nova aliança\". Se no Sinai Moisés fazia a ponte, aqui a ponte é Jesus."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      21,
+      21
+     ],
+     "texto": "O texto diz que Moisés disse: \"Estou aterrorizado e tremendo.\" Até o mediador sentiu o peso daquela presença."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A localização exata do monte Sinai é discutida. Há várias propostas de estudiosos e tradições, e não existe consenso sobre qual montanha seria. O texto bíblico se concentra mais no que aconteceu ali do que no endereço."
+   },
+   "pergunta": "Você perdeu o senso de reverência diante de Deus, ou tem medo demais de se aproximar?",
+   "pergunta_grupo": "Como podemos viver, juntos, reverência e confiança ao nos aproximarmos de Deus?",
+   "pratica": "Antes de orar hoje, pare por um minuto em silêncio. Depois leia Hb 12:22-24 devagar e agradeça por poder se aproximar.",
+   "oracao": "Senhor, tu és santo e muito maior do que consigo imaginar. Ensina-me a reverência que não foge de ti e a confiança que não te trata como pequeno. Obrigado por Jesus, que me leva até ti. Amém.",
+   "frase": "O SENHOR desceu sobre o monte Sinai, no topo do monte. (Êx 19:20)",
+   "chave": [
+    "EXO",
+    19,
+    20
+   ]
+  },
+  {
+   "titulo": "O rosto que brilhava",
+   "passagem": [
+    "EXO",
+    34,
+    29,
+    35
+   ],
+   "chave": [
+    "EXO",
+    34,
+    29
+   ],
+   "apoio": [
+    [
+     "EXO",
+     34,
+     6,
+     7
+    ],
+    [
+     "2CO",
+     3,
+     18,
+     18
+    ]
+   ],
+   "abertura": "Moisés desce do monte com as tábuas nas mãos e não percebe o que aconteceu com o próprio rosto. Quem percebe é o povo. Há algo de belo nisso: o tempo com Deus deixa marcas que nem sempre vemos em nós mesmos.",
+   "contexto": "Esta cena vem depois de um momento difícil. O povo tinha feito o bezerro de ouro, Moisés quebrara as primeiras tábuas, e Deus concordou em renovar a aliança. Moisés sobe de novo ao Sinai. Ali, o SENHOR passa diante dele e proclama o próprio nome (Êx 34:6-7). Só depois vem a descida. O rosto brilhante, portanto, não é um troféu. É o sinal visível de um encontro em que Deus se deu a conhecer como misericordioso, depois de uma grande falha do povo. O leitor de hoje pode se perguntar o que o véu significa. O texto apenas descreve o gesto, e vamos olhar para ele com calma.",
+   "ensinamento": [
+    "O primeiro detalhe é este: \"Moisés não sabia que a pele do seu rosto resplandecia por ter falado com ele\" (v. 29). O brilho vem de ter estado na presença de Deus, e Moisés nem repara. Isso sugere que a marca de uma vida com Deus não nasce de esforço para parecer espiritual. Ela é efeito de ter estado perto. Quem convive com alguém muda de jeito, de fala e de olhar, quase sem notar.",
+    "O segundo detalhe é o medo. Arão e o povo \"tiveram medo de se aproximar dele\" (v. 30). Moisés os chama, e eles voltam. Ele fala com eles, sem véu, e transmite os mandamentos recebidos (v. 31-32). Só quando termina de falar, coloca o véu sobre o rosto (v. 33). Quando entra diante do SENHOR, tira o véu, até sair. Ao sair, fala aos israelitas o que lhe foi ordenado (v. 34). Depois, o povo vê o brilho no rosto dele, e Moisés põe o véu de novo, até voltar a falar com Deus (v. 35). O ritmo é simples: tempo a sós com Deus, depois palavra ao povo. Cristãos de diferentes tradições leem o véu de modos variados, e o texto de Êxodo não explica o motivo com todas as letras. O que ele mostra é que o encontro com Deus vinha antes do serviço ao povo.",
+    "Paulo retoma essa imagem em 2 Coríntios 3. Ele escreve que \"todos nós, com o rosto descoberto, contemplando a glória do Senhor como em um espelho, somos transformados na mesma imagem, de glória em glória\" (2Co 3:18). Há uma diferença importante: ali não é só um líder que sobe ao monte. É \"todos nós\", e o rosto está descoberto. A transformação é gradual, \"de glória em glória\", e vem \"do Senhor, o Espírito\". Não é uma obra que fazemos sozinhos. E o que contemplamos, na subida de Moisés, é um Deus que se apresenta como misericordioso e gracioso. Como aplicação, podemos pensar que quem passa tempo com esse Deus tende a se parecer com ele. Essa é uma leitura para a vida, não algo que Êxodo 34 afirme em si."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      17,
+      1,
+      2
+     ],
+     "texto": "Jesus leva três discípulos a um alto monte e é transformado diante deles: \"Seu rosto brilhou como o sol\". É outra cena de rosto iluminado em um monte, que ajuda a ler o brilho de Moisés à luz de Cristo."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      5,
+      5
+     ],
+     "texto": "O salmo diz: \"Olharam para ele, e ficaram radiantes\". Resume a ideia da lição: quem volta o olhar para Deus recebe luz no próprio rosto."
+    },
+    {
+     "ref": [
+      "NUM",
+      6,
+      24,
+      26
+     ],
+     "texto": "A bênção sacerdotal pede que o SENHOR \"faça resplandecer o seu rosto\" sobre o povo. Mostra que a luz do rosto de Deus era uma imagem familiar de favor e paz em Israel."
+    },
+    {
+     "ref": [
+      "EXO",
+      33,
+      11,
+      11
+     ],
+     "texto": "\"O SENHOR falava com Moisés face a face, como um homem fala com seu amigo.\" Esse versículo mostra a intimidade que está por trás do rosto brilhante."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos apontam que a palavra hebraica usada em Êxodo 34 para o brilho do rosto tem a mesma raiz de uma palavra associada a ‘chifre’. Segundo essa explicação, isso teria influenciado traduções antigas e obras de arte que mostram Moisés com chifres. Os estudiosos discutem como entender o termo, e muitas traduções modernas falam em brilho ou raios de luz."
+   },
+   "pergunta": "O que o tempo com Deus tem deixado visível em você, mesmo que você mesmo ainda não tenha percebido?",
+   "pergunta_grupo": "Quem de nós já notou em outra pessoa o efeito de uma vida de oração, sem que ela percebesse? O que vocês viram?",
+   "pratica": "Separe dez minutos hoje, sem pressa. Leia Êxodo 34:6 devagar e fique em silêncio com uma palavra do versículo, como ‘misericordioso’. Depois, siga o dia sem anunciar nada a ninguém.",
+   "oracao": "Senhor, tu te apresentas como misericordioso e gracioso. Leva-me a passar tempo contigo, sem pressa e sem máscara. Transforma-me aos poucos, de glória em glória, e que quem estiver perto de mim sinta a tua bondade. Amém.",
+   "frase": "Moisés não sabia que a pele do seu rosto resplandecia. (Êx 34:29)"
+  },
+  {
+   "titulo": "Uma nuvem do tamanho de uma mão",
+   "passagem": [
+    "1KI",
+    18,
+    41,
+    46
+   ],
+   "chave": [
+    "1KI",
+    18,
+    44
+   ],
+   "apoio": [
+    [
+     "1KI",
+     19,
+     11,
+     13
+    ],
+    [
+     "JAS",
+     5,
+     17,
+     18
+    ]
+   ],
+   "abertura": "Às vezes a resposta não chega com trovão. Chega pequena, quase fácil de perder. Esta cena mostra um homem que continua pedindo, e um servo que continua olhando, até aparecer algo do tamanho de uma mão.",
+   "contexto": "Na época do rei Acabe, a terra vivia uma longa seca. No monte Carmelo, Elias havia desafiado os profetas de Baal, e o fogo do SENHOR caiu (1Rs 18:38). Agora a pergunta é sobre a chuva. Elias diz a Acabe que há \"o som de uma abundante chuva\" (v. 41), embora o texto não mencione nuvem alguma até o fim da cena. Depois sobe ao topo do Carmelo, se curva até a terra e coloca o rosto entre os joelhos (v. 42). O texto só descreve o gesto; muitos leitores o entendem como postura de oração, e essa é uma interpretação possível. O texto não faz cena grandiosa: só um homem curvado e um servo indo e voltando.",
+   "ensinamento": [
+    "Antes desta cena, em 1Rs 18:1, o SENHOR havia dito a Elias que enviaria chuva sobre a terra. Esse pano de fundo ajuda a ler o que vem agora: Elias manda o servo olhar o mar, e a resposta é curta: \"Não há nada.\" O texto não esconde essa decepção. Ele manda o servo ir de novo, \"sete vezes\" (v. 43). O número não é uma fórmula para forçar Deus. Uma leitura possível é que a espera de Elias não dependia de o primeiro olhar trazer boas notícias. Orar e olhar, nesse sentido, caminham juntos.",
+    "Na sétima vez, o servo diz: \"uma pequena nuvem, do tamanho da mão de um homem, está subindo do mar\" (v. 44). É muito pouco. O texto não diz o que Elias pensa, mas ele manda avisar Acabe logo em seguida. Uma leitura possível é que ele reconhece ali o começo de uma resposta. Depois o céu escurece, vem vento e uma grande chuva (v. 45). O texto também diz que \"A mão do SENHOR estava sobre Elias\" (v. 46), e ele corre à frente de Acabe até a entrada de Jezreel. Como aplicação, podemos pensar que, quando a resposta começa, a vida pede movimento, mesmo que o versículo não afirme isso.",
+    "Depois, no relato, Elias está no Horebe e vive outra cena. Passam o vento forte, o terremoto e o fogo, e \"o SENHOR não estava no vento\" (1Rs 19:11). Em seguida vem \"uma voz mansa e delicada\" (v. 12). Deus não depende do espetáculo. Tanto a nuvem pequena quanto a voz mansa pedem atenção. Tiago diz que Elias era \"um homem com uma natureza semelhante à nossa\" (Tg 5:17). Então a persistência dele não é só para super-heróis. É um convite para gente comum, sem garantia de que a resposta virá do jeito que esperamos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      19,
+      11,
+      12
+     ],
+     "texto": "No Horebe, o SENHOR não estava no vento, no terremoto nem no fogo, mas houve \"uma voz mansa e delicada\". Assim como a nuvem pequena, a presença de Deus pode vir sem barulho."
+    },
+    {
+     "ref": [
+      "JAS",
+      5,
+      17,
+      18
+     ],
+     "texto": "Tiago lembra que Elias tinha natureza semelhante à nossa, que orou, e que o céu deu chuva. Leitores em geral relacionam essa chuva ao episódio do Carmelo, embora Tiago não cite o lugar. Ele usa Elias como exemplo para pessoas comuns."
+    },
+    {
+     "ref": [
+      "1KI",
+      18,
+      38,
+      38
+     ],
+     "texto": "O fogo do SENHOR caiu e consumiu o holocausto, a lenha, as pedras e o pó. É o acontecimento imediatamente anterior à nossa cena, e mostra o contraste: ali o sinal foi enorme, aqui é uma nuvem pequena."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Há quem veja nas sete idas do servo uma indicação de plenitude, já que sete aparece muitas vezes na Bíblia com esse sentido. Outros leitores entendem apenas que foi o número de vezes que aconteceu. O texto não explica, então vale ler com cautela."
+   },
+   "pergunta": "Em que área da sua vida você tem parado de olhar o mar depois de ouvir \"não há nada\"?",
+   "pergunta_grupo": "Que sinais pequenos de resposta já apareceram em nossa vida ou em nossa comunidade e quase passaram despercebidos?",
+   "pratica": "Escolha um pedido que você deixou de lado. Ore por ele hoje, depois fique em silêncio por um minuto. Repita nos próximos dias, olhando de novo, sem pressa.",
+   "oracao": "Senhor, tu vês o que eu ainda não vejo. Quando eu ouvir \"não há nada\", me ensina a olhar mais uma vez. Dá-me ouvidos para a tua voz mansa e olhos para a nuvem pequena. Amém.",
+   "frase": "Na sétima vez, ele disse: “Eis que uma pequena nuvem, do tamanho da mão de um homem, está subindo do mar.” (1Rs 18:44)"
+  },
+  {
+   "titulo": "Vamos subir ao monte do Senhor",
+   "passagem": [
+    "MIC",
+    4,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "ISA",
+     2,
+     3,
+     4
+    ],
+    [
+     "PSA",
+     121,
+     1,
+     2
+    ]
+   ],
+   "abertura": "Quase toda notícia fala de conflito. Miqueias vê outra coisa: povos de longe que se animam uns aos outros a subir juntos a um monte, não para guerrear, mas para aprender. Leia como quem escuta uma promessa antiga que ainda convida.",
+   "contexto": "Miqueias falava ao povo de Judá em tempos de ameaça e injustiça. Os capítulos anteriores trazem juízo e denúncia, e o capítulo 4 abre com esperança. É uma visão profética: o texto diz \"nos últimos dias\" (v. 1), sem marcar data. O \"monte do templo do SENHOR\" é o monte de Sião, em Jerusalém. A imagem de um monte \"exaltado acima das colinas\" não fala de altura no mapa, mas de importância: é para lá que os povos se voltam. Isaías 2:2-4 traz uma visão muito parecida, e estudiosos discutem como explicar essa semelhança.",
+   "ensinamento": [
+    "O movimento da visão é de subida e de escuta. \"Venham! Vamos subir ao monte do SENHOR\" (v. 2). Ninguém é arrastado: as nações se convidam umas às outras. E o motivo não é ganhar uma batalha, mas ser ensinado: \"ele nos ensinará os seus caminhos, e nós andaremos nas suas veredas\". Primeiro vem aprender, depois andar. A paz da visão nasce de um povo disposto a ser ensinado.",
+    "Em seguida, o texto diz que Deus \"julgará entre muitos povos\" e decidirá questões entre nações fortes e distantes (v. 3). Uma leitura possível é que, onde há quem julgue com justiça, diminui a necessidade de fazer justiça com as próprias armas. Daí a imagem central: \"Eles transformarão suas espadas em relhas de arado, e suas lanças em foices\". O metal que servia para ferir passa a servir para semear e colher. Nada é jogado fora: o que era instrumento de medo vira instrumento de pão.",
+    "O quadro termina em uma cena simples: \"cada um se assentará debaixo de sua videira e de sua figueira. Ninguém os amedrontará\" (v. 4). A paz aqui é cotidiana: sombra, fruto, descanso, sem medo. O versículo 5 mostra que essa esperança tem uma escolha: \"nós andaremos em nome do SENHOR, nosso Deus\". Por isso o salmo de apoio combina bem: o peregrino levanta os olhos para os montes e confessa que o socorro vem do SENHOR (Sl 121:1-2). Quem sobe, sobe com os olhos em Deus, e não na própria espada."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      2,
+      3,
+      4
+     ],
+     "texto": "Isaías traz palavras muito próximas: o convite para subir ao monte, a lei que sai de Sião e as espadas forjadas em relhas de arado. A semelhança mostra uma esperança que aparece nos dois profetas."
+    },
+    {
+     "ref": [
+      "PSA",
+      121,
+      1,
+      2
+     ],
+     "texto": "\"O meu socorro vem do SENHOR, que fez o céu e a terra.\" O peregrino levanta os olhos para os montes, mas confia em quem fez o céu e a terra. É a atitude de quem sobe ao monte do Senhor."
+    },
+    {
+     "ref": [
+      "JOL",
+      3,
+      10,
+      10
+     ],
+     "texto": "Joel diz: \"Forjem as suas relhas de arado em espadas\", em um contexto de guerra. Lido ao lado de Miqueias, o contraste ajuda a ver que o ferro pode servir à violência ou ao sustento. É uma comparação de leitura, não prova de que um texto responda ao outro."
+    },
+    {
+     "ref": [
+      "1KI",
+      4,
+      25,
+      25
+     ],
+     "texto": "Sobre os dias de Salomão, o texto diz que Judá e Israel viviam em segurança, cada um debaixo da sua videira e da sua figueira. A imagem da videira e da figueira aparece também aqui, ligada à segurança de um povo."
+    },
+    {
+     "ref": [
+      "ZEC",
+      3,
+      10,
+      10
+     ],
+     "texto": "Zacarias fala de cada um convidar o próximo para debaixo da videira e da figueira. A imagem traz a paz para a vizinhança e para o convite."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Isaías 2:2-4 e Miqueias 4:1-3 trazem um oráculo muito parecido. Estudiosos discutem quem o escreveu primeiro, ou se ambos usaram uma fonte comum. O texto não resolve a questão, e a mensagem de esperança permanece a mesma."
+   },
+   "pergunta": "Que espada sua, uma palavra dura, um ressentimento ou uma defesa, precisa virar arado?",
+   "pergunta_grupo": "Onde vemos hoje pessoas aprendendo juntas em vez de se enfrentar? Como nossa comunidade pode ser um lugar assim?",
+   "pratica": "Escolha hoje uma \"espada\" pequena, como uma resposta ríspida ou uma mágoa guardada. Troque-a por um gesto de plantio: uma palavra gentil ou um pedido de desculpas.",
+   "oracao": "Senhor, levanto os olhos para ti. Ensina-me os teus caminhos e faz-me andar neles. Desarma o que há de duro em mim e transforma em semeadura o que usei para ferir. Dá paz à minha casa e ao meu mundo. Amém.",
+   "frase": "Eles transformarão suas espadas em relhas de arado, e suas lanças em foices. (Mq 4:3)",
+   "chave": [
+    "MIC",
+    4,
+    2
+   ]
+  },
+  {
+   "titulo": "Subiu ao monte e chamou os que quis",
+   "passagem": [
+    "MRK",
+    3,
+    13,
+    19
+   ],
+   "apoio": [
+    [
+     "MAT",
+     28,
+     16,
+     20
+    ]
+   ],
+   "abertura": "Antes de qualquer missão, há um chamado. Marcos mostra Jesus subindo a um monte e chamando os que ele quis. Repare na ordem: primeiro estar com ele, depois ser enviado. Essa ordem muda a forma de servir.",
+   "contexto": "Até aqui, Marcos mostrou Jesus ensinando, curando e atraindo multidões. Agora ele sobe ao monte e forma um grupo próximo. Muitos estudiosos veem no número doze uma alusão às doze tribos de Israel, sinal de um povo renovado. A lista é bem variada: pescadores como Simão e André, o Mateus que Mt 9:9 apresenta como cobrador de impostos (uma identificação comum entre leitores), e Simão, o Zelote, nome que costuma ser ligado a um movimento de resistência política. Gente que dificilmente se sentaria à mesma mesa. Na lista está também Judas Iscariotes, que o traiu. Marcos não esconde isso.",
+   "ensinamento": [
+    "O texto diz que Jesus \"chamou os que quis, e eles foram até ele\" (v. 13). A iniciativa é dele. Os doze não se candidataram nem foram escolhidos por currículo. O convite vem primeiro, e a resposta é ir até ele. Isso tira um peso: o lugar na missão não é um prêmio por mérito.",
+    "Depois vem o propósito, em duas partes: \"para que estivessem com ele, e para que pudesse enviá-los a pregar\" (v. 14). Estar com ele vem antes. O envio nasce da convivência, não a substitui. Quem corre na frente de Jesus pode estar muito ocupado e ainda assim longe dele. Os doze receberam autoridade para curar e expulsar demônios (v. 15), mas a base era a companhia diária do mestre.",
+    "No fim de Mateus, a cena se repete em outro monte, na Galileia. Os discípulos se prostram, \"mas alguns duvidaram\" (Mt 28:17). Mesmo assim Jesus se aproxima e os envia: \"Vão e façam discípulos de todas as nações\" (Mt 28:19). E termina com a promessa: \"Eis que estou com vocês sempre, até o fim dos tempos\" (Mt 28:20). O envio começa e termina com a presença dele. Quem é enviado continua sendo alguém que está com Jesus."
+   ],
+   "palavra_chave": {
+    "termo": "Apóstolo (grego apóstolos)",
+    "texto": "A palavra vem do verbo grego para ‘enviar’ e quer dizer ‘enviado’. Em Marcos 3:14 aparece a ideia por trás dela: Jesus nomeia os doze para que ele pudesse enviá-los. O título carrega a ideia de que alguém só é enviado por alguém que o chamou."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      24,
+      1,
+      2
+     ],
+     "texto": "Deus chama Moisés, Arão e outros a subir ao SENHOR, mas manda que adorem à distância: só Moisés se aproxima. Em Marcos o contraste é forte: Jesus chama os doze para perto, para estarem com ele."
+    },
+    {
+     "ref": [
+      "JHN",
+      15,
+      16,
+      16
+     ],
+     "texto": "Jesus diz: \"Vocês não me escolheram, mas eu os escolhi\". É a mesma ideia de Marcos: o chamado começa com ele, não com quem o recebe."
+    },
+    {
+     "ref": [
+      "JHN",
+      15,
+      4,
+      4
+     ],
+     "texto": "\"Permaneçam em mim, e eu permanecerei em vocês.\" Permanecer em Jesus lembra a ideia de Marcos de estar com ele, e mostra que o fruto vem da união com Jesus."
+    },
+    {
+     "ref": [
+      "MAT",
+      9,
+      9,
+      9
+     ],
+     "texto": "Jesus vê Mateus sentado na coletoria de impostos e diz: \"Siga-me.\" Ele se levanta e o segue. Mostra o tipo de gente que Jesus chamava, e muitos leitores ligam esse Mateus ao da lista de Marcos."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Boanerges, apelido que Jesus deu a Tiago e João, é uma forma grega de uma expressão semítica. Marcos mesmo a traduz como ‘Filhos do Trovão’. Muitos estudiosos entendem o apelido como sinal de temperamento intenso, e mais adiante os dois aparecem pedindo fogo do céu sobre uma aldeia (Lc 9:54)."
+   },
+   "pergunta": "O seu serviço nasce de estar com Jesus ou corre na frente dele?",
+   "pergunta_grupo": "A lista dos doze reúne pessoas muito diferentes. O que isso diz sobre quem pode ser chamado em nossa comunidade?",
+   "pratica": "Antes de começar suas tarefas hoje, reserve cinco minutos só para estar com Jesus. Leia Marcos 3:14 e fique em silêncio, sem pedir nada.",
+   "oracao": "Senhor Jesus, tu me chamaste por querer, não por mérito. Ensina-me a estar contigo antes de correr para fazer. Quando eu duvidar, aproxima-te de mim como te aproximaste dos discípulos que duvidaram. Envia-me com a tua presença. Amém.",
+   "frase": "Ele nomeou doze, para que estivessem com ele. (Mc 3:14)",
+   "chave": [
+    "MRK",
+    3,
+    14
+   ]
+  },
+  {
+   "titulo": "Transfigurado diante deles",
+   "passagem": [
+    "MAT",
+    17,
+    1,
+    9
+   ],
+   "chave": [
+    "MAT",
+    17,
+    5
+   ],
+   "apoio": [
+    [
+     "2PE",
+     1,
+     16,
+     18
+    ]
+   ],
+   "abertura": "Há momentos em que Deus parece se aproximar tanto que a gente quer parar o tempo. Pedro viveu isso no alto de um monte. Leia a cena e repare no que a voz pede, e no que acontece depois que ela se cala.",
+   "contexto": "Mateus conta que a cena acontece \"Seis dias depois\" (v. 1), logo após Jesus anunciar aos discípulos que iria sofrer e morrer. Foi uma conversa difícil para eles. Jesus leva só três deles, Pedro, Tiago e João, a um \"alto monte\". A tradição cristã costuma associar esse monte ao Tabor, mas o texto não dá o nome. Os montes aparecem muitas vezes na Bíblia como lugares de encontro com Deus. Aqui surgem Moisés, que recebeu a Lei no Sinai (Êx 34:29), e Elias, que ouviu a voz de Deus no monte (1Rs 19:11-12). Os dois lembram episódios de montes anteriores, e agora conversam com Jesus. Mateus não faz essa ligação de forma explícita; ela é uma leitura de quem conhece essas histórias.",
+   "ensinamento": [
+    "O texto diz que Jesus \"foi transformado diante deles\" e que seu rosto \"brilhou como o sol\" (v. 2). Os discípulos veem, por um momento, algo que normalmente fica escondido. Moisés e Elias aparecem conversando com ele (v. 3). Muitos leitores veem aí a Lei e os Profetas reunidos em torno de Jesus. Mateus não explica o sentido, apenas mostra os três juntos.",
+    "Pedro reage como a maioria de nós reagiria: \"é bom estarmos aqui\" (v. 4). Ele propõe três tendas. A intenção parece boa, mas ele ainda está falando quando a nuvem os cobre, e a voz diz: \"Este é o meu Filho amado, em quem me agrado. Ouçam-no\" (v. 5). Repare que a voz não aprova nem rejeita a ideia das tendas. Ela redireciona a atenção para Jesus. Depois, quando os discípulos caem com medo, Jesus se aproxima, toca neles e diz: \"Levantem-se e não tenham medo\" (v. 7).",
+    "O final é simples: \"não viram ninguém, a não ser o próprio Jesus\" (v. 8). A glória some, e Jesus continua ali, ao lado deles. Então eles descem (v. 9). A experiência forte não foi feita para ser guardada em tendas, mas para acompanhar os discípulos no caminho que levava à cruz e à ressurreição. Mais tarde, Pedro escreve que ele e os outros ouviram essa voz vinda do céu no monte santo (2Pe 1:17-18). Podemos entender que essa lembrança o acompanhou pela vida, mas isso é uma interpretação: o texto apenas diz que ele ouviu a voz."
+   ],
+   "palavra_chave": {
+    "termo": "Transformado (grego metamorphóo)",
+    "texto": "O verbo traduzido por \"foi transformado\" (v. 2) é metamorphóo, de onde vem a nossa palavra ‘metamorfose’. Ele fala de transformação. O mesmo verbo aparece em Paulo, quando ele fala de sermos transformados pela renovação da mente (Rm 12:2). Ali a transformação é interior."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      34,
+      29,
+      29
+     ],
+     "texto": "Quando Moisés desceu do monte Sinai, \"a pele do seu rosto resplandecia\" por ter falado com Deus. Em Mateus, o rosto de Jesus brilha, e Moisés está ao lado dele."
+    },
+    {
+     "ref": [
+      "1KI",
+      19,
+      11,
+      12
+     ],
+     "texto": "Elias foi chamado a se apresentar no monte perante o SENHOR e ouviu \"uma voz mansa e delicada\" depois do vento, do terremoto e do fogo. Ele reaparece agora ao lado de Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      2,
+      7,
+      7
+     ],
+     "texto": "O salmo traz a declaração de Deus: \"Você é meu filho\". A voz da nuvem diz algo parecido, \"Este é o meu Filho amado\". É uma semelhança de ideia, não uma citação: Mateus não cita o salmo aqui."
+    },
+    {
+     "ref": [
+      "DEU",
+      18,
+      15,
+      15
+     ],
+     "texto": "Moisés diz que Deus levantaria um profeta semelhante a ele e que o povo devia ouvi-lo: \"A ele você ouvirá\". O \"Ouçam-no\" da nuvem lembra esse mandamento."
+    },
+    {
+     "ref": [
+      "2PE",
+      1,
+      16,
+      16
+     ],
+     "texto": "Pedro afirma que ele e os outros foram \"testemunhas oculares da sua majestade\". Ele conta a transfiguração como algo que viu, e não como uma fábula."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Mateus chama o lugar apenas de ‘alto monte’. Desde os primeiros séculos, muitos cristãos o identificam com o Tabor, mas outros preferem o Hermom. Os estudiosos não chegaram a um acordo, e o texto não depende dessa resposta."
+   },
+   "pergunta": "Depois de uma experiência forte de Deus, você costuma querer ficar nela ou descer para a vida comum?",
+   "pergunta_grupo": "O que significa, na prática, ouvir Jesus depois de um momento forte de fé, quando voltamos para a rotina?",
+   "pratica": "Reserve cinco minutos hoje para ler de novo o v. 5 em silêncio. Depois, escolha uma atitude pequena de hoje em que você possa colocar em prática o que Jesus ensinou.",
+   "oracao": "Senhor Jesus, obrigado pelos momentos em que sinto a tua presença de perto. Livra-me de querer guardá-los só para mim. Ensina-me a ouvir a tua voz e a descer contigo para o dia a dia. Quando eu tiver medo, toca em mim e levanta-me. Amém.",
+   "frase": "Este é o meu Filho amado, em quem me agrado. Ouçam-no. (Mt 17:5)"
+  },
+  {
+   "titulo": "Nem neste monte nem em Jerusalém",
+   "passagem": [
+    "JHN",
+    4,
+    19,
+    26
+   ],
+   "apoio": [],
+   "abertura": "Qual é o lugar certo para encontrar Deus? A mulher junto ao poço faz essa pergunta com toda a seriedade, porque ela carrega uma divisão antiga entre dois povos. A resposta de Jesus não escolhe um lado como esperado. Ela abre uma porta maior.",
+   "contexto": "Jesus conversa com uma mulher samaritana junto ao poço de Sicar. Judeus e samaritanos tinham uma longa história de desconfiança, e um dos pontos mais sensíveis era o lugar de adoração. Os samaritanos veneravam o monte Gerizim, que a tradição deles associa aos patriarcas. Os judeus adoravam em Jerusalém, onde ficava o templo. Quando ela diz \"Nossos pais adoraram neste monte\" (v. 20), fala de uma herança de fé que lhe é querida. Antes, ela havia percebido que Jesus era alguém fora do comum e o chamou de profeta (v. 19). Agora leva a ele a pergunta que dividia os dois povos.",
+   "ensinamento": [
+    "Jesus não zomba da pergunta nem trata a tradição dela como bobagem. Ele diz que \"a salvação vem dos judeus\" (v. 22), reconhecendo o caminho pelo qual Deus se revelou a Israel. Ao mesmo tempo, diz que a hora vem, e \"já chegou\" (v. 23), em que o centro da adoração deixa de ser um endereço. Cristãos de diferentes tradições valorizam templos, igrejas e lugares sagrados, e a fala de Jesus não os apaga. Ela lembra o que está no coração de todos eles.",
+    "O coração é este: \"Deus é espírito, e é necessário que os que o adoram o adorem em espírito e em verdade\" (v. 24). Deus não está preso a um monte, a uma construção ou a um grupo. Adorar em espírito e em verdade pode ser entendido como adorar com a vida inteira, de modo sincero e aberto à obra de Deus. Muitos leitores veem aí também uma ligação com a pessoa de Jesus, que o evangelho chama de verdade (Jo 14:6). Não é a pergunta sobre o lugar que é errada, é pensar que ela decide tudo.",
+    "Note também quem toma a iniciativa: \"é a esses que o Pai procura como seus adoradores\" (v. 23). A adoração começa com um Deus que procura, e não com alguém que precisa cumprir uma condição para ser aceito. E a cena termina com uma revelação rara. Quando ela fala do Messias que viria, Jesus responde: \"Sou eu, aquele que fala com você\" (v. 26). O encontro com Deus que ela procurava num monte estava diante dela, junto a um poço, numa conversa comum."
+   ],
+   "palavra_chave": {
+    "termo": "Adorar (grego proskynéō)",
+    "texto": "O verbo traduzido por \"adorar\" neste trecho vem de uma palavra que sugere curvar-se, prostrar-se diante de alguém. Ele aparece muitas vezes nesta conversa (v. 20-24). Jesus mantém o sentido de reverência, mas tira o foco do lugar e o coloca em como a pessoa se aproxima de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      11,
+      29,
+      29
+     ],
+     "texto": "Moisés manda que a bênção seja proclamada sobre o monte Gerizim. Isso ajuda a entender por que esse monte era tão querido para os samaritanos."
+    },
+    {
+     "ref": [
+      "1KI",
+      8,
+      27,
+      27
+     ],
+     "texto": "Ao dedicar o templo, Salomão pergunta se Deus realmente habitaria na terra, pois nem os céus o podem conter. Até o templo reconhecia que Deus é maior que qualquer lugar."
+    },
+    {
+     "ref": [
+      "ISA",
+      66,
+      1,
+      2
+     ],
+     "texto": "Isaías mostra Deus como aquele cujo trono é o céu e que olha para o humilde e contrito de espírito. A atenção de Deus se volta para o coração."
+    },
+    {
+     "ref": [
+      "PSA",
+      145,
+      18,
+      18
+     ],
+     "texto": "O salmo diz que o Senhor está perto de todos os que o invocam em verdade. A palavra \"verdade\" aqui prepara o ouvido para o que Jesus diz ao poço."
+    },
+    {
+     "ref": [
+      "JHN",
+      14,
+      6,
+      6
+     ],
+     "texto": "Jesus diz que é o caminho, a verdade e a vida. Muitos leitores relacionam isso ao \"em verdade\" de João 4:24."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Samaritanos e judeus compartilhavam a fé em um só Deus e a veneração aos primeiros livros da Lei, mas discordavam sobre onde adorar. Os samaritanos existem ainda hoje, como uma comunidade pequena, e mantêm o monte Gerizim como lugar sagrado."
+   },
+   "pergunta": "Onde, no meio da sua rotina, você tem adorado de verdade?",
+   "pergunta_grupo": "Que lugares ou hábitos nos ajudam a adorar, e como evitar que eles se tornem o centro no lugar de Deus?",
+   "pratica": "Escolha um momento comum do seu dia, como o trajeto ou a louça, e transforme-o em dois minutos de adoração em silêncio, só agradecendo.",
+   "oracao": "Pai, tu nos procuras antes que te procuremos. Livra-me de achar que só te encontro em certo lugar. Ensina-me a te adorar em espírito e em verdade, na rua, em casa e no trabalho. Amém.",
+   "frase": "Deus é espírito, e é necessário que os que o adoram o adorem em espírito e em verdade. (Jo 4:24)",
+   "chave": [
+    "JHN",
+    4,
+    24
+   ]
+  }
+ ],
+ "cover": "subida",
+ "deuterocanonico": false
+}

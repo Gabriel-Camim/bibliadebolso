@@ -1,0 +1,550 @@
+{
+ "slug": "descanso-o-sabado-num-mundo-cansado",
+ "title": "Descanso: o sábado num mundo cansado",
+ "family": "temas",
+ "description": "O sétimo dia como presente: Deus que descansa, o maná que não cai no sábado, a terra que também folga, e Jesus que liberta no dia de descanso.",
+ "need": "Você vive cansado, culpado por parar, e quer descobrir o descanso como dom de Deus.",
+ "introducao": "Num mundo que mede o valor das pessoas pela produtividade, o sábado bíblico soa quase subversivo. Deus descansa no sétimo dia e convida o seu povo a parar também: não como prêmio para quem terminou tudo, mas como sinal de que a vida não depende só do próprio esforço. Esta trilha passa pelo maná que não cai no sábado, pela memória da escravidão no Egito, pelo ano em que até a terra descansa e por Jesus curando no sábado e dizendo que é lícito fazer o bem nesse dia. As tradições cristãs guardam esse dia de formas diferentes, umas no sábado, outras no domingo; o foco aqui é o descanso como presente de Deus.",
+ "levar": [
+  "Ver o descanso como dom e sinal de confiança, não como preguiça.",
+  "Ligar o sábado à liberdade: quem foi escravo aprende a não escravizar.",
+  "Experimentar algum ritmo de pausa semanal possível para a sua realidade."
+ ],
+ "category": "paz",
+ "icon": "feather",
+ "colors": [
+  "#22414a",
+  "#3a6370",
+  "#e9e6c8"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você aprendeu que Deus descansou e chama você a descansar com ele. O trabalho importa, mas não é o seu dono. Marque na agenda um tempo de pausa nesta semana e proteja esse tempo como quem guarda um presente.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Deus também tomou fôlego",
+   "passagem": [
+    "EXO",
+    31,
+    12,
+    17
+   ],
+   "chave": [
+    "EXO",
+    31,
+    17
+   ],
+   "apoio": [
+    [
+     "GEN",
+     2,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Cansaço virou quase motivo de orgulho. Quem para parece ficar para trás. Antes de qualquer regra sobre o sábado, este texto mostra algo que surpreende: o próprio Deus parou, e o texto diz que ele se revigorou.",
+   "contexto": "Estas palavras fecham as instruções para a construção do tabernáculo no Sinai. Logo depois de tanto trabalho descrito, Deus lembra que há um dia em que o trabalho para. O sábado é chamado de \"sinal\" entre Deus e Israel (v. 13), e o texto o liga à aliança que Deus fez com o povo (v. 16). As penas dos v. 14-15 são duras e pertencem à lei dada a Israel, uma nação com leis civis e religiosas juntas. Elas mostram o peso que o dia tinha: desprezá-lo era romper a aliança. Cristãos de diferentes tradições entendem de modos distintos como o sábado se aplica hoje, mas a maioria das tradições não aplica essas penas.",
+   "ensinamento": [
+    "O texto começa pelo propósito: o sábado é um sinal \"para que saibam que eu sou o SENHOR que os santifica\" (v. 13). O descanso não é prêmio por produzir o bastante. É uma lembrança de que Israel pertence a Deus e foi separado por ele. Quem para no sétimo dia confessa, com o corpo, que a vida não depende só do próprio esforço.",
+    "As penas dos v. 14-15 pedem cuidado. Elas aparecem numa lei antiga, dada a um povo que, segundo a tradição do próprio texto bíblico, havia sido escravo no Egito. Deuteronômio liga o sábado a essa lembrança (Dt 5:15). O dia ajudava a marcar a diferença entre ser povo livre de Deus e viver apenas para o trabalho. Por isso a ruptura era tratada como grave. Lidas no contexto, essas penas mostram o valor do dia naquela aliança. Não são um modelo para aplicar hoje.",
+    "O fundamento vem no v. 17: \"em seis dias o SENHOR fez os céus e a terra, e no sétimo dia ele descansou e se revigorou\". Entende-se que Deus não se cansa como nós. Ainda assim, o texto o apresenta tomando fôlego, e isso dá dignidade ao descanso humano. Em Gênesis, Deus abençoa e santifica o sétimo dia (Gn 2:3). Parar deixa de ser preguiça e passa a ser imitar o Criador. Se Deus parou, talvez o nosso ‘não posso parar’ mereça ser olhado com honestidade."
+   ],
+   "palavra_chave": {
+    "termo": "Revigorou-se (hebraico nafásh)",
+    "texto": "O verbo traduzido por \"se revigorou\" (v. 17) é nafásh. Ele é aparentado ao substantivo nefesh, palavra que pode significar fôlego, vida ou alma. É um parentesco de raiz, não um sentido fixo em cada uso. Ainda assim, a imagem de recuperar o fôlego combina com o texto e mostra o descanso como respiro que renova, não como simples ausência de tarefas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      2,
+      3
+     ],
+     "texto": "\"Deus abençoou o sétimo dia e o santificou.\" É a origem do que Êxodo 31 lembra: o sétimo dia foi separado desde a criação."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O quarto mandamento liga o sábado ao descanso de Deus na criação. Êxodo 31 repete esse fundamento no meio da aliança."
+    },
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "texto": "Deuteronômio liga o sábado também à libertação do Egito, lembrando que Israel foi escravo. O descanso é sinal de liberdade."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      27,
+      28
+     ],
+     "texto": "Jesus diz que \"o sábado foi feito para o homem, e não o homem para o sábado\". Isso ajuda a ler o dia como dom, não como peso."
+    },
+    {
+     "ref": [
+      "HEB",
+      4,
+      9,
+      10
+     ],
+     "texto": "Hebreus fala de um descanso sabático que resta para o povo de Deus. Cristãos de diferentes tradições entendem de modos variados como esse descanso se relaciona com o sábado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra ‘sábado’ vem do hebraico shabbat, que muitos ligam ao verbo que significa cessar ou parar. Essa ligação é bastante citada, mas a origem exata do termo é discutida. De todo modo, a ideia de interromper o trabalho combina com o que o texto diz sobre o dia."
+   },
+   "pergunta": "Se Deus parou, por que você acha que não pode?",
+   "pergunta_grupo": "Que tipo de pausa nos ajuda a lembrar que pertencemos a Deus, e não apenas ao que produzimos?",
+   "pratica": "Escolha hoje uma pausa de pelo menos vinte minutos, sem tela e sem tarefa. Respire devagar e agradeça a Deus por você não precisar sustentar o mundo.",
+   "oracao": "Senhor, tu fizeste o céu e a terra e também descansaste. Ensina-me a parar sem culpa. Tira de mim a ideia de que meu valor está no que produzo. Que eu respire, confie e lembre que sou teu. Amém.",
+   "frase": "No sétimo dia ele descansou e se revigorou. (Êx 31:17)"
+  },
+  {
+   "titulo": "Pão para dois dias",
+   "passagem": [
+    "EXO",
+    16,
+    22,
+    30
+   ],
+   "chave": [
+    "EXO",
+    16,
+    29
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo conhece o medo de que não vá dar: dinheiro, tempo, forças. Esse medo empurra a gente a trabalhar sem parar. No deserto, o povo de Israel aprendeu uma lição simples e difícil: no sexto dia, o pão vem em dobro.",
+   "contexto": "O povo acabara de sair do Egito, onde vivia como escravo. No deserto, Deus passou a dar o maná, um alimento que aparecia a cada manhã e que deveria ser colhido só para o dia. Quem guardava sobras de um dia para o outro via o pão estragar (Êx 16:19-20). Agora a regra muda: no sexto dia haveria o dobro, para que o sétimo fosse de descanso. O sábado aparece aqui como prática, antes de a Lei ser dada no Sinai, na ordem em que Êxodo conta a história. É possível imaginar que, para gente que passou a vida sob ordens de trabalho sem pausa, descansar fosse aprender uma liberdade nova.",
+   "ensinamento": [
+    "O texto começa com um detalhe tranquilo: no sexto dia, “eles colheram o dobro de pão” (v. 22). Os líderes da congregação vêm contar a Moisés. Ele explica que o dia seguinte é “um sábado santo ao SENHOR” (v. 23). O que sobrasse podia ser guardado. E aqui está o sinal: o pão guardado “não cheirou mal, e não havia vermes nele” (v. 24). Isso contrasta com o que aconteceu antes, quando as sobras estragaram (v. 20). O descanso não era um risco; vinha preparado.",
+    "Depois vem a cena que muitos de nós reconhecemos: “No sétimo dia, algumas pessoas saíram para colher, e não encontraram nada” (v. 27). Moisés já tinha avisado que no sétimo dia não haveria nenhum (v. 26). Por que foram mesmo assim? O texto não diz. Podemos imaginar medo ou hábito, mas isso é só imaginação nossa. O que o texto mostra é que voltaram de mãos vazias. A pergunta de Deus soa como um lamento: “Até quando vocês se recusarão a guardar os meus mandamentos e as minhas leis?” (v. 28).",
+    "O centro está no v. 29: “porque o SENHOR lhes deu o sábado, portanto ele lhes dá no sexto dia o pão para dois dias”. O sábado é apresentado como presente, e o pão extra é o sinal de que o presente é real. O versículo segue com uma instrução simples: “Fique cada um no seu lugar”. Descansar, aqui, é ficar onde se está e confiar que o suficiente virá sem a nossa vigilância de todos os dias. O texto fecha com simplicidade: “o povo descansou no sétimo dia” (v. 30). Isso não é promessa de abundância nem de riqueza. É um convite a acreditar que Deus sustenta quem para."
+   ],
+   "palavra_chave": {
+    "termo": "Sábado (hebraico shabbat)",
+    "texto": "A palavra shabbat costuma ser ligada ao verbo hebraico que significa ‘cessar’ ou ‘parar’. No v. 23, ela aparece junto com a ideia de “descanso solene”. Antes de ser um dia de regras, o sábado é uma pausa: deixar de fazer aquilo que parece não poder ser interrompido."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O quarto mandamento manda guardar o sábado e liga o descanso ao sétimo dia da criação. O que o povo viveu com o maná aparece agora como mandamento."
+    },
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "texto": "Nesta versão do mandamento, o sábado é ligado à lembrança da escravidão no Egito: “Você se lembrará de que foi escravo”. Descansar é lembrar que o povo não pertence mais a um senhor que nunca deixava parar."
+    },
+    {
+     "ref": [
+      "PSA",
+      127,
+      2,
+      2
+     ],
+     "texto": "O salmo diz que é inútil madrugar e comer o pão do trabalho árduo, “pois ele dá sono aos seus amados”. Ecoa a mesma ideia do maná: o descanso pode ser um dom, não uma perda."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      31,
+      34
+     ],
+     "texto": "Jesus ensina a não andar ansioso com o que comer e a buscar primeiro o Reino de Deus e a sua justiça, porque o Pai sabe o que precisamos (v. 32-33). É um convite à confiança parecido com o do maná dobrado no sexto dia."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      27,
+      27
+     ],
+     "texto": "Jesus diz que “o sábado foi feito para o homem, e não o homem para o sábado”. Isso combina com o que Êxodo mostra: o sábado é dado como presente para quem o recebe."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A palavra ‘maná’ costuma ser explicada a partir da pergunta do povo ao ver o alimento, algo como ‘o que é isto?’ (Êx 16:15). O texto bíblico apresenta o maná como pão que o SENHOR deu ao povo para comer."
+   },
+   "pergunta": "O que o seu medo de faltar faz com o seu descanso?",
+   "pergunta_grupo": "Em que áreas da vida é mais difícil confiar que haverá o suficiente se pararmos? O que nos ajuda a descansar de verdade?",
+   "pratica": "Escolha uma tarefa que você costuma adiantar por medo de faltar tempo ou dinheiro. Neste fim de semana, deixe-a para depois e use esse tempo para descansar, agradecendo pelo que já tem.",
+   "oracao": "Senhor, tu sabes o medo que me faz correr sem parar. Ensina-me a confiar que o pão de amanhã também é teu. Dá-me coragem para parar e receber o descanso como presente, e não como perda. Amém.",
+   "frase": "O SENHOR lhes deu o sábado, portanto ele lhes dá no sexto dia o pão para dois dias. (Êx 16:29)",
+   "pergunta_grupo_nota": null
+  },
+  {
+   "titulo": "Lembre-se de que você foi escravo",
+   "passagem": [
+    "DEU",
+    5,
+    6,
+    15
+   ],
+   "chave": [
+    "DEU",
+    5,
+    15
+   ],
+   "apoio": [
+    [
+     "EXO",
+     20,
+     8,
+     11
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece o sábado como o dia do descanso. Em Deuteronômio, Moisés dá um motivo que surpreende: não fala primeiro da criação, mas de um passado de escravidão. Descansar, aqui, é um modo de lembrar quem libertou o povo.",
+   "contexto": "Deuteronômio reúne os discursos de Moisés a Israel, às portas da terra prometida. Ele repete os Dez Mandamentos para uma nova geração. Muitos leitores entendem que ela conhecia o Egito mais por relatos do que por experiência própria, mas o texto não afirma isso. A lista começa lembrando que o SENHOR os tirou \"da casa da escravidão\" (v. 6). Só depois vêm os mandamentos. No quarto deles, o sábado, o texto é parecido com o de Êxodo 20:8-11, mas a justificativa muda. Em Êxodo, o dia se liga ao descanso de Deus depois de fazer os céus e a terra. Em Deuteronômio, liga-se à memória do Egito. Muitos estudiosos veem aí dois ângulos complementares, e não uma contradição.",
+   "ensinamento": [
+    "Compare o início do mandamento. Em Êxodo, a palavra é \"Lembre-se do dia de sábado\" (Êx 20:8). Em Deuteronômio, é \"Guarde o dia de sábado\" (v. 12). Pode-se ler o primeiro como um convite a olhar para trás, para o que Deus fez, e o segundo como um pedido de cuidado prático, um dia protegido. Em Êxodo, o motivo apresentado é que o SENHOR fez os céus e a terra em seis dias e \"descansou no sétimo dia\" (Êx 20:11). Em Deuteronômio, o motivo vem no fim: \"Você se lembrará de que foi escravo na terra do Egito\" (v. 15).",
+    "Repare também em quem está na lista. Não é só \"você\". O texto cita o filho, a filha, o servo, a serva, o boi, o jumento, os demais animais e \"o estrangeiro que está dentro das suas portas\" (v. 14). Êxodo 20:10 traz uma lista semelhante, mas diz apenas \"os seus animais\", sem nomear boi e jumento. Deuteronômio também acrescenta a razão: \"para que o seu servo e a sua serva descansem assim como você\" (v. 14). O descanso não é privilégio de quem manda. Quem tem poder sobre o trabalho dos outros é chamado a abrir espaço para eles.",
+    "Há aqui uma pergunta incômoda e boa: quem depende de você para poder descansar? Quem já foi escravo conhece o peso de nunca parar. Por isso Israel é chamado a não repetir o Egito dentro de casa. O sábado vira um sinal de liberdade que se estende a todos. Isso vale para patrões, famílias, igrejas e para cada um de nós. Cristãos de diferentes tradições entendem de modos diversos como guardar o sábado ou o domingo hoje. Mas o convite à memória e à compaixão é comum a todos."
+   ],
+   "palavra_chave": {
+    "termo": "Sábado (hebraico shabbat)",
+    "texto": "A palavra shabbat vem de um verbo que significa parar, cessar. Não é, em primeiro lugar, ‘ficar à toa’, mas interromper o trabalho. No texto, o dia é \"um sábado para o SENHOR\" (v. 14): um tempo que pertence a Deus e que ninguém precisa conquistar com produção."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "A versão de Êxodo liga o sábado ao descanso de Deus depois da criação: \"o SENHOR abençoou o dia de sábado e o santificou\". Lida junto com Deuteronômio, mostra que o dia fala de criação e de libertação ao mesmo tempo."
+    },
+    {
+     "ref": [
+      "EXO",
+      23,
+      12,
+      12
+     ],
+     "texto": "A lei manda descansar no sétimo dia \"para que o seu boi e o seu jumento possam ter descanso, e o filho da sua serva e o estrangeiro possam recobrar as forças\". Reforça que o descanso protege quem trabalha para os outros."
+    },
+    {
+     "ref": [
+      "LEV",
+      19,
+      34,
+      34
+     ],
+     "texto": "O estrangeiro deve ser tratado como o natural da terra, \"pois vocês viveram como estrangeiros na terra do Egito\". Aqui também a memória da opressão molda o modo de tratar o outro."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      27,
+      27
+     ],
+     "texto": "Jesus diz: \"O sábado foi feito para o homem, e não o homem para o sábado.\" A frase combina com Deuteronômio: o dia existe para dar vida e alívio, não para pesar."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      28
+     ],
+     "texto": "Jesus convida: \"todos vocês que estão cansados e sobrecarregados, e eu lhes darei descanso.\" Muitos cristãos veem nesse convite a plenitude do descanso que o sábado apontava."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Os Dez Mandamentos aparecem em duas versões na Bíblia, em Êxodo 20 e em Deuteronômio 5. No mandamento do sábado, uma diferença visível está na justificativa: criação em Êxodo, libertação do Egito em Deuteronômio."
+   },
+   "pergunta": "Quem depende de você para poder descansar? E de que modo você pode abrir espaço para esse descanso?",
+   "pergunta_grupo": "Que grupos hoje não conseguem parar de trabalhar, e o que nossa comunidade pode fazer para ajudá-los?",
+   "pratica": "Escolha uma pessoa que trabalha para você ou com você: família, colega, quem ajuda em casa. Faça algo concreto nesta semana para aliviar a carga dela por algumas horas.",
+   "oracao": "Senhor, tu me tiraste de toda casa de escravidão. Ajuda-me a lembrar disso quando eu cobrar demais de mim e dos outros. Ensina-me a descansar sem culpa e a abrir espaço de descanso para quem está perto de mim. Amém.",
+   "frase": "Você se lembrará de que foi escravo na terra do Egito. (Dt 5:15)"
+  },
+  {
+   "titulo": "Quando a terra também folga",
+   "passagem": [
+    "LEV",
+    25,
+    1,
+    12
+   ],
+   "chave": [
+    "LEV",
+    25,
+    4
+   ],
+   "apoio": [],
+   "abertura": "Costumamos pensar no descanso como algo só nosso: o fim de semana, as férias, a cama. Levítico amplia o quadro. Aqui, quem descansa é a própria terra, e o que ela dá nesse ano chega à mesa de muita gente, até dos animais. Leia perguntando: quem mais entra na mesa quando paramos?",
+   "contexto": "O texto vem logo depois de o SENHOR falar a Moisés no monte Sinai (v. 1). A promessa é para quando o povo entrar na terra que Deus dá (v. 2). A lógica do sábado, já conhecida no ritmo semanal, aparece agora em escala maior: seis anos de semeadura e colheita, e um sétimo de pausa (v. 3-4). Depois vem o ciclo de sete vezes sete anos, com a trombeta no Dia da Expiação anunciando o quinquagésimo ano, o jubileu (v. 8-10). Nada disso é abstrato. Era uma sociedade de agricultores, em que terra, colheita e família andavam juntas.",
+   "ensinamento": [
+    "O primeiro movimento é simples e ousado: a terra \"guardará um sábado para o SENHOR\" (v. 2). A terra não é tratada como máquina que rende sem parar. O campo não é semeado nem a vinha é podada no sétimo ano (v. 4). A pausa é chamada de \"sábado para o SENHOR\", o que lembra que a terra não pertence, em última instância, a quem a trabalha. Quem cultiva é administrador de algo que tem dono maior.",
+    "O segundo movimento é social. O que nasce por si mesmo não é colhido como de costume (v. 5), e o sábado da terra serve de alimento \"para você; para você mesmo, para o seu servo, para a sua serva, para o seu trabalhador contratado e para o estrangeiro\" (v. 6). O gado e os animais também entram (v. 7). O dono, os dependentes, os forasteiros e os bichos comem do mesmo campo. O descanso não é privilégio de quem pode parar: é um modo de repartir o que a terra dá quando ninguém a força.",
+    "O terceiro movimento é o jubileu. A trombeta soa, a liberdade é proclamada \"por toda a terra a todos os seus habitantes\", e cada um \"retornará à sua própria propriedade\" e \"à sua família\" (v. 10). É um recomeço previsto na lei. Muitos leem nele um freio para que o acúmulo e a perda não se tornem permanentes, ainda que o versículo não declare esse propósito. Cristãos de diferentes tradições leem esse texto de maneiras variadas, e discutem como aplicá-lo hoje. Mas quase todos reconhecem a pergunta que ele deixa: nosso jeito de usar a terra e as pessoas conhece pausa, partilha e recomeço?"
+   ],
+   "palavra_chave": {
+    "termo": "Jubileu (hebraico yovel)",
+    "texto": "A palavra \"jubileu\" aparece no v. 10, e o texto não explica a origem do nome. Muitos estudiosos ligam yovel ao chifre de carneiro, usado como instrumento de som, e por isso associam o nome ao toque anunciado no v. 9, que fala apenas em \"trombeta\". Seja qual for a origem, o ano é marcado por um chamado público: ninguém pode alegar que não ouviu."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      23,
+      10,
+      11
+     ],
+     "texto": "A lei de Êxodo também manda deixar a terra descansar no sétimo ano, para que os pobres do povo comam e os animais do campo comam o que eles deixarem. O cuidado social e o cuidado com os animais aparecem juntos, como em Levítico."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O mandamento do sábado semanal inclui filhos, servos, estrangeiro e até animais. Levítico 25 estende essa mesma ideia ao calendário dos anos: o descanso alcança todos, não só o dono."
+    },
+    {
+     "ref": [
+      "DEU",
+      15,
+      1,
+      2
+     ],
+     "texto": "Deuteronômio fala de um tempo, ao fim de cada sete anos, em que o credor perdoa o que emprestou. Ajuda a ver que o ritmo sabático tem uma face econômica, ligada a quem fica preso a dívidas."
+    },
+    {
+     "ref": [
+      "ISA",
+      61,
+      1,
+      2
+     ],
+     "texto": "Isaías fala de proclamar liberdade aos cativos e o ano do favor do SENHOR. Muitos estudiosos ouvem nessas palavras o eco do jubileu."
+    },
+    {
+     "ref": [
+      "LUK",
+      4,
+      18,
+      19
+     ],
+     "texto": "Jesus fala de proclamar libertação aos cativos e o ano aceitável do Senhor. Muitos leitores veem aí o espírito do jubileu aplicado à sua missão."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem se o jubileu foi praticado de fato em Israel, ou se funcionou mais como um ideal proposto pela lei. O texto bíblico descreve a ordem, mas há pouca informação sobre sua aplicação regular, e por isso o tema segue em debate."
+   },
+   "pergunta": "O que neste texto fala ao nosso jeito de usar a terra e as pessoas? Onde falta pausa, partilha ou recomeço?",
+   "pergunta_grupo": "Quem, hoje, ocupa o lugar do servo, do trabalhador contratado e do estrangeiro do v. 6, e como nossa comunidade pode abrir espaço à mesa para essas pessoas?",
+   "pratica": "Escolha uma área em que você ou sua casa só extrai: tempo, dinheiro, comida, energia. Defina uma pausa concreta e uma partilha pequena, como dividir o que sobra com alguém.",
+   "oracao": "Senhor, a terra é tua, e nós somos hóspedes e administradores. Ensina-me a parar sem culpa e a repartir sem medo. Que o meu descanso alcance também o trabalhador, o estrangeiro e os animais. Dá-me ouvidos para a trombeta da liberdade. Amém.",
+   "frase": "Vocês santificarão o quinquagésimo ano e proclamarão liberdade por toda a terra. (Lv 25:10)"
+  },
+  {
+   "titulo": "É lícito fazer o bem no sábado",
+   "passagem": [
+    "MAT",
+    12,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "MRK",
+     2,
+     27,
+     28
+    ],
+    [
+     "LUK",
+     13,
+     15,
+     16
+    ]
+   ],
+   "abertura": "Descansar parece simples, mas muita gente descansa com culpa ou nem consegue parar. Em Mateus 12, duas cenas de sábado mostram para que o descanso existe. Leia com calma e repare no que o dia tem a ver com fome, mãos e gente de verdade.",
+   "contexto": "Guardar o sábado era um dos sinais mais queridos do povo de Deus (Êx 20:8-11). Por isso os mestres judeus discutiam com seriedade o que cabia ou não naquele dia. Os fariseus que questionam Jesus levavam a Lei a sério, e a pergunta deles não era trivial. Na primeira cena, os discípulos têm fome e colhem espigas (v. 1-2). Na segunda, na sinagoga, há um homem com a mão ressequida (v. 10). Jesus não rejeita o sábado. Ele responde com as próprias Escrituras e mostra qual é o propósito do dia.",
+   "ensinamento": [
+    "Diante da acusação, Jesus recorre a duas histórias que seus ouvintes conheciam. Davi, com fome, comeu os pães da proposição (v. 3-4). E os sacerdotes trabalham no templo aos sábados e ficam \"isentos de culpa\" (v. 5). A mensagem é que a Lei sempre teve exceções ligadas à necessidade e ao serviço a Deus. Depois ele diz algo ousado: \"está aqui quem é maior do que o templo\" (v. 6). Os cristãos entendem aqui uma afirmação sobre a autoridade do próprio Jesus.",
+    "Em seguida, Jesus cita o profeta: \"Misericórdia quero, e não sacrifício\" (v. 7). A frase vem de Oseias 6:6. Ela não diminui a prática religiosa. Ela lembra que a prática serve ao amor, e não o contrário. Quando Jesus diz que \"o Filho do Homem é Senhor do sábado\" (v. 8), ele não abole o descanso. Ele se coloca como quem sabe para que o dia foi dado. Marcos acrescenta: \"O sábado foi feito para o homem, e não o homem para o sábado\" (Mc 2:27).",
+    "Na sinagoga, a pergunta \"É lícito curar no sábado?\" vem \"para que pudessem acusá-lo\" (v. 10). Jesus responde com a ovelha no buraco e conclui: \"é lícito fazer o bem no sábado\" (v. 12). Lucas traz uma cena parecida, com uma mulher que estava presa havia dezoito anos e que merecia ser liberta no sábado (Lc 13:16). O descanso bíblico não é só parar de trabalhar. É um dia em que se cuida, se alimenta e se liberta. O homem estende a mão, e ela é restaurada (v. 13)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "HOS",
+      6,
+      6,
+      6
+     ],
+     "texto": "É o texto que Jesus cita no v. 7. Oseias coloca o amor leal acima dos sacrifícios, e isso ajuda a ler o sábado como um dia para a misericórdia."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O mandamento do sábado manda descansar e lembra que o descanso alcança toda a casa e até o estrangeiro. Mostra que o dia sempre teve um sentido de cuidado com todos."
+    },
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "texto": "Nesta versão do mandamento, o sábado é ligado à libertação do Egito. Isso combina com a cura e a libertação que Jesus realiza no dia."
+    },
+    {
+     "ref": [
+      "1SA",
+      21,
+      1,
+      6
+     ],
+     "texto": "É a história de Davi e do pão sagrado a que Jesus se refere no v. 3-4. Mostra que a necessidade humana pesava na leitura da Lei."
+    },
+    {
+     "ref": [
+      "MRK",
+      2,
+      27,
+      28
+     ],
+     "texto": "Marcos resume a lição: o sábado foi feito para o ser humano. É a chave para ler as duas cenas de Mateus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A tradição judaica reconhece que salvar uma vida passa na frente das regras do sábado. Isso mostra que a pergunta de Jesus entrava num debate real entre mestres, e que a discussão era sobre os limites do que se podia fazer, e não sobre desprezar o dia."
+   },
+   "pergunta": "O seu descanso tem espaço para cuidar e libertar, ou é só um intervalo para você recuperar o fôlego?",
+   "pergunta_grupo": "Como a nossa comunidade pode tornar o dia de descanso uma ocasião de cuidado com quem está cansado, sozinho ou preso a alguma coisa?",
+   "pratica": "Neste fim de semana, reserve um tempo de descanso e inclua nele um gesto de bem: visitar alguém, levar uma refeição ou fazer uma ligação a quem está sozinho.",
+   "oracao": "Senhor do sábado, ensina-me a descansar sem culpa e sem egoísmo. Que o meu descanso seja lugar de misericórdia. Mostra-me quem precisa de uma mão estendida e dá-me coragem para fazer o bem. Amém.",
+   "frase": "É lícito fazer o bem no sábado. (Mt 12:12)",
+   "chave": [
+    "MAT",
+    12,
+    12
+   ]
+  },
+  {
+   "titulo": "Ainda resta um descanso",
+   "passagem": [
+    "HEB",
+    4,
+    1,
+    11
+   ],
+   "chave": [
+    "HEB",
+    4,
+    9
+   ],
+   "apoio": [
+    [
+     "PSA",
+     92,
+     1,
+     4
+    ]
+   ],
+   "abertura": "Vivemos cansados, e muitas vezes até o descanso vira tarefa. Hebreus faz uma afirmação simples e ousada: existe um descanso que ainda está aberto, e o convite é para hoje. Vamos ver o que isso quer dizer e o que significa entrar nele.",
+   "contexto": "Hebreus foi escrito para cristãos tentados a desanimar, e muitos entendem que os primeiros leitores eram de origem judaica. O autor cita palavras que o Salmo 95 também traz, e que lembram o povo de Israel no deserto. Aquela geração ouviu a promessa, mas não entrou no descanso por causa da desobediência (v. 6). Para o autor, a palavra ouvida sem fé não traz proveito (v. 2). Ele reúne três imagens: o descanso de Deus no sétimo dia (v. 4), a entrada na terra com Josué (v. 8) e o 'Hoje' dito por meio de Davi (v. 7). Todas apontam para algo maior. O Salmo 92, por sua vez, é um cântico para o dia de sábado e mostra como Israel vivia esse dia: com gratidão e música.",
+   "ensinamento": [
+    "O texto começa com um aviso, mas não com ameaça: \"enquanto permanece a promessa de entrar no seu descanso\" (v. 1). A promessa continua de pé. O perigo não é Deus fechar a porta, mas alguém ficar aquém dela. O autor diz que a palavra não trouxe proveito aos que ouviram porque \"não foi unida à fé\" (v. 2). Ouvir não basta. É preciso confiar.",
+    "Depois vem o argumento central. Se Josué tivesse dado descanso, Deus não teria falado \"a respeito de outro dia\" (v. 8). Por isso, \"Resta, portanto, um descanso sabático para o povo de Deus\" (v. 9). Quem entra nesse descanso \"descansou das suas obras, assim como Deus descansou das suas\" (v. 10). Cristãos de diferentes tradições entendem de modos distintos como esse descanso se relaciona com o sábado semanal, mas todos podem ouvir aqui o convite a parar de provar o próprio valor.",
+    "Então surge a frase que parece contradizer tudo: \"Esforcemo-nos, portanto, para entrar naquele descanso\" (v. 11). Como se esforçar para descansar? O texto dá a direção: o esforço é para que \"ninguém caia seguindo o mesmo exemplo de desobediência\". Isso significa ouvir hoje a voz de Deus, não endurecer o coração e confiar, diferente da geração do deserto. O Salmo 92 mostra a outra face: o sábado como espaço para \"dar graças\" e anunciar a bondade de Deus \"pela manhã\" e a fidelidade \"todas as noites\" (Sl 92:1-2). Descansar é também lembrar que podemos nos alegrar com os feitos de Deus (Sl 92:4)."
+   ],
+   "palavra_chave": {
+    "termo": "Descanso sabático (grego sabbatismós)",
+    "texto": "Em Hebreus 4:9, a palavra traduzida por 'descanso sabático' é sabbatismós. Ela é rara no Novo Testamento e liga o descanso prometido ao sábado. Muitos estudiosos notam que o autor a usa para falar de um repouso que vai além de um dia da semana."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      2,
+      2,
+      3
+     ],
+     "texto": "O texto diz que Deus descansou no sétimo dia de toda a sua obra. É a base do que Hebreus cita no v. 4: o descanso começa em Deus, não em nós."
+    },
+    {
+     "ref": [
+      "PSA",
+      95,
+      7,
+      8
+     ],
+     "texto": "\"Hoje, oh, se vocês ouvissem a sua voz! Não endureçam o seu coração.\" São as palavras do salmo que Hebreus retoma no v. 7. Mostram que o convite continuava aberto muito depois do deserto."
+    },
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "O mandamento do sábado liga o descanso do povo ao descanso de Deus depois de criar: o SENHOR \"descansou no sétimo dia\". Hebreus pega esse fio e o estende para um descanso ainda por vir."
+    },
+    {
+     "ref": [
+      "MAT",
+      11,
+      28,
+      28
+     ],
+     "texto": "Jesus diz: \"Venham a mim, todos vocês que estão cansados e sobrecarregados, e eu lhes darei descanso.\" O descanso prometido tem um rosto e um convite pessoal."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em hebraico, 'Josué' e, em grego, 'Jesus' (Iesous) são formas do mesmo nome. Alguns leitores veem nisso um jogo de sentido em Hb 4:8, que reforçaria a ideia de um descanso maior. Essa leitura é uma interpretação: o texto fala apenas que Josué não deu o descanso definitivo."
+   },
+   "pergunta": "Em que área da vida você tenta provar seu valor pelo esforço e poderia, hoje, confiar e descansar em Deus?",
+   "pergunta_grupo": "Como nossa comunidade pode transformar o dia de descanso em tempo de gratidão, e não só de pausa ou de mais tarefas?",
+   "pratica": "Reserve hoje dez minutos sem tela e sem tarefa. Leia o Salmo 92:1-4 devagar e diga em voz alta três coisas pelas quais é grato a Deus.",
+   "oracao": "Senhor, estou cansado de provar que mereço. Ensina-me a ouvir a tua voz hoje, sem endurecer o coração. Que eu confie no teu descanso e aprenda a te agradecer de manhã e à noite. Amém.",
+   "frase": "Resta, portanto, um descanso sabático para o povo de Deus. (Hb 4:9)"
+  }
+ ],
+ "cover": "lago",
+ "deuterocanonico": false
+}

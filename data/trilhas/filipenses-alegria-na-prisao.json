@@ -1,0 +1,539 @@
+{
+ "slug": "filipenses-alegria-na-prisao",
+ "title": "Filipenses: alegria na prisão",
+ "family": "livros",
+ "description": "Seis lições na carta mais calorosa de Paulo, escrita da prisão a uma igreja amiga, em que a alegria aparece de novo e de novo.",
+ "need": "Você quer descobrir uma alegria que não depende de tudo dar certo.",
+ "introducao": "Paulo estava preso quando escreveu aos filipenses, sem saber se sairia vivo. Mesmo assim, a carta é cheia de alegria: a palavra e os verbos ligados a ela aparecem muitas vezes em quatro capítulos curtos. Filipos foi a primeira igreja que Paulo fundou na Europa, começando com uma vendedora de púrpura e um carcereiro, e era uma comunidade que o sustentava com carinho. A carta agradece, encoraja, alerta e canta um dos hinos mais antigos sobre Jesus, que se esvaziou e se fez servo. Esta trilha percorre a carta em ordem e procura uma alegria que não ignora a dor, mas se apoia em outra coisa.",
+ "levar": [
+  "Entender a alegria cristã como algo enraizado em Cristo e nas pessoas, não nas circunstâncias.",
+  "Conhecer o hino de Filipenses 2 e o caminho de humildade que ele propõe.",
+  "Aprender com Paulo a contentar-se tanto na falta quanto na fartura."
+ ],
+ "category": "paz",
+ "icon": "sun",
+ "colors": [
+  "#5a4a1c",
+  "#7f6a2c",
+  "#fbefc6"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Paulo termina a carta ainda preso, agradecendo um presente e mandando saudações da casa de César. Nada mudou lá fora, e mesmo assim ele diz que aprendeu a estar contente. Que a alegria desta carta acompanhe você nos dias em que as portas continuam fechadas.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "Gratidão por amigos de verdade",
+   "passagem": [
+    "PHP",
+    1,
+    1,
+    11
+   ],
+   "chave": [
+    "PHP",
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "ACT",
+     16,
+     11,
+     15
+    ]
+   ],
+   "abertura": "Quando alguém está preso, o que ocupa a cabeça? Paulo escreve de uma prisão e começa falando de gratidão. Não fala de si, nem de queixas. Fala de amigos. Veja como a memória de pessoas queridas pode se tornar oração.",
+   "contexto": "Filipos era a cidade principal daquele distrito da Macedônia e uma colônia romana (At 16:12). Ali, junto ao rio, Paulo e seus companheiros falaram às mulheres reunidas e conheceram Lídia, vendedora de púrpura, que ouviu com atenção, foi batizada com a sua casa e depois pediu que os missionários ficassem em sua casa (At 16:13-15). A carta foi escrita tempos depois, quando Paulo estava preso (Fp 1:7). Muitos estudiosos pensam em Roma, mas o local é debatido. Paulo e Timóteo se apresentam como ‘servos’ de Cristo e escrevem a todos os santos em Filipos, com os supervisores e servos da igreja (v. 1).",
+   "ensinamento": [
+    "Paulo diz: \"Dou graças ao meu Deus toda vez que me lembro de vocês\" (v. 3). A lembrança dos filipenses não lhe pesa, lhe dá alegria. Ele apresenta seus pedidos \"com alegria\" (v. 4) por causa da \"participação de vocês na promoção do Evangelho desde o primeiro dia até agora\" (v. 5). Era uma parceria duradoura. Ele diz que os tem no coração e sente saudade deles \"com a terna compaixão de Cristo Jesus\" (v. 7-8). A amizade na fé não é só simpatia: é participar junto da mesma graça e da mesma missão, inclusive quando Paulo está na prisão.",
+    "Daí vem a confiança: \"aquele que começou uma boa obra em vocês a completará até o dia de Jesus Cristo\" (v. 6). Repare no sujeito da frase. Quem começa e quem completa é Deus. Isso não livra ninguém de crescer nem de se esforçar, mas tira o peso de achar que tudo depende de nós. Se você se sente inacabado, a carta lembra que ainda há obra em andamento, e o autor dela é fiel.",
+    "Por fim, Paulo conta o que pede em oração: \"que o amor de vocês transborde cada vez mais em conhecimento e em todo o discernimento\" (v. 9). Ele não quer amor sem pensamento, nem conhecimento sem amor. O objetivo é que possam \"discernir o que é excelente\" (v. 10) e sejam \"cheios dos frutos de justiça\", como diz o v. 11, para a glória e o louvor de Deus. Uma amizade madura também ora assim: pede ao outro não só conforto, mas crescimento."
+   ],
+   "palavra_chave": {
+    "termo": "Participação (grego koinonía)",
+    "texto": "A palavra traduzida por \"participação\" (v. 5) vem de koinonía, que fala de comunhão, de ter algo em comum e de tomar parte junto. Na carta, ela descreve o envolvimento dos filipenses com o trabalho de Paulo: eles não eram espectadores, eram sócios na missão."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      138,
+      8,
+      8
+     ],
+     "texto": "\"O SENHOR cumprirá o seu propósito para comigo.\" O salmista fala da própria vida e pede que Deus não abandone as obras das suas mãos. É uma aproximação, não um paralelo exato, mas expressa o mesmo tipo de confiança de Paulo em Fp 1:6: Deus leva adiante o que começou."
+    },
+    {
+     "ref": [
+      "1TH",
+      1,
+      2,
+      3
+     ],
+     "texto": "Paulo também agradece aos tessalonicenses, lembrando-se \"sem cessar\" da obra de fé e do trabalho de amor. Mostra que a gratidão em oração era um hábito dele com as comunidades."
+    },
+    {
+     "ref": [
+      "PRO",
+      17,
+      17,
+      17
+     ],
+     "texto": "\"O amigo ama em todos os momentos.\" O provérbio fala de amizade em geral. Ele ajuda a entender o laço que Paulo descreve: mesmo na prisão, os filipenses participavam com ele da graça (Fp 1:7), uma parceria que não dependia de estarem no mesmo lugar."
+    },
+    {
+     "ref": [
+      "COL",
+      1,
+      9,
+      10
+     ],
+     "texto": "Em Colossenses, Paulo ora para que sejam cheios do conhecimento da vontade de Deus e deem fruto. É o mesmo desejo de Fp 1:9-11: crescer em conhecimento e dar fruto."
+    },
+    {
+     "ref": [
+      "ACT",
+      16,
+      32,
+      34
+     ],
+     "texto": "O carcereiro de Filipos e sua casa creem, são batizados e se alegram muito. É outro momento do início da igreja naquela cidade, e combina com a alegria que aparece na carta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "Filipenses costuma ser chamada de ‘carta da alegria’. É um rótulo tradicional, não um título do texto. A alegria aparece já neste trecho, quando Paulo apresenta seus pedidos \"com alegria\" (Fp 1:4), e vem de alguém que escreve da prisão."
+   },
+   "pergunta": "Quem, na sua vida de fé, faz você agradecer só de lembrar? Você já disse isso a essa pessoa?",
+   "pergunta_grupo": "O que significa ‘participar do evangelho’ junto com outros, além de frequentar encontros? Que exemplos práticos vocês conhecem?",
+   "pratica": "Escolha uma pessoa que ajudou sua fé. Hoje, envie a ela uma mensagem dizendo pelo que você agradece e que está orando por ela.",
+   "oracao": "Deus, obrigado pelas pessoas que caminham comigo na fé. Abençoa cada uma delas. Quando eu me sentir inacabado, lembra-me de que és tu quem começou e quem completa a obra. Faz meu amor crescer com discernimento. Amém.",
+   "frase": "Aquele que começou uma boa obra em vocês a completará. (Fp 1:6)"
+  },
+  {
+   "titulo": "Correntes que fizeram o evangelho avançar",
+   "passagem": [
+    "PHP",
+    1,
+    12,
+    26
+   ],
+   "chave": [
+    "PHP",
+    1,
+    21
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo já teve um plano interrompido: uma doença, uma demissão, uma porta fechada. Paulo escreve de uma prisão e, em vez de lamentar o que perdeu, conta o que viu acontecer. Vale ler com calma, sem pressa de achar que tudo se resolve fácil.",
+   "contexto": "Paulo escreve à igreja de Filipos, cidade que ele conhecia bem e onde também esteve preso (At 16). Agora está novamente detido, e muitos estudiosos pensam em Roma, embora alguns sugiram outro lugar. A carta mostra que os amigos estavam preocupados com ele. Por isso ele começa explicando o que a prisão produziu: a notícia chegou à ‘guarda do palácio’ (v. 13), isto é, a soldados que vigiavam o preso de perto. Ao mesmo tempo, a situação era delicada. Alguns pregadores aproveitavam a ausência de Paulo para se promover. Ele não esconde isso e também não nega que sua vida estava em risco (v. 20-23).",
+   "ensinamento": [
+    "Paulo começa com uma virada de olhar: \"as coisas que me aconteceram contribuíram, na verdade, para o progresso do Evangelho\" (v. 12). Ele não diz que a prisão foi boa em si. Diz que, dentro dela, algo se abriu. Os guardas e outros souberam que ele estava preso \"por causa de Cristo\" (v. 13), e os irmãos ganharam coragem para falar \"com muito mais coragem e sem temor\" (v. 14). Onde ele via limite, a mensagem encontrou caminho.",
+    "Depois vem uma cena difícil: alguns pregam \"por inveja e rivalidade\" (v. 15), até para aumentar a aflição dele. Paulo reconhece a dor, mas escolhe o que importa: \"Cristo é proclamado. Nisso eu me alegro\" (v. 18). Não é fingir que tudo está bem. É não deixar que a mágoa seja a última palavra. A alegria dele não depende de ser reconhecido, e sim de ver Cristo anunciado.",
+    "No centro está a frase: \"para mim o viver é Cristo, e o morrer é lucro\" (v. 21). Paulo se diz \"dividido entre as duas coisas\" (v. 23): partir para estar com Cristo, que é \"incomparavelmente melhor\", ou ficar por causa dos irmãos (v. 24). Ele não vive de forma heroica e distante: pesa desejos reais. O que o sustenta é saber que sua vida, em qualquer desfecho, pertence a Cristo e serve aos outros. Quando os planos são interrompidos, o sentido pode estar menos no que conseguimos fazer e mais em a quem pertencemos."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      16,
+      25,
+      26
+     ],
+     "texto": "Em Filipos, Paulo e Silas \"oravam e cantavam hinos a Deus\" na prisão, e os prisioneiros os escutavam. A igreja que recebe esta carta nasceu de uma história em que a prisão virou lugar de testemunho."
+    },
+    {
+     "ref": [
+      "ACT",
+      28,
+      30,
+      31
+     ],
+     "texto": "Mesmo sob custódia, Paulo recebia a todos e pregava \"com toda a ousadia, sem impedimento\". É o mesmo quadro de Filipenses: preso, mas ainda anunciando."
+    },
+    {
+     "ref": [
+      "2TI",
+      2,
+      8,
+      9
+     ],
+     "texto": "Paulo sofre até ser acorrentado, \"mas a palavra de Deus não está acorrentada\". É quase um resumo do que ele diz em Filipenses 1:12-14."
+    },
+    {
+     "ref": [
+      "2CO",
+      4,
+      8,
+      10
+     ],
+     "texto": "\"Pressionados de todos os lados, mas não esmagados.\" O texto mostra o peso e a esperança juntos, sem negar a dor, como Paulo faz na prisão."
+    },
+    {
+     "ref": [
+      "2CO",
+      5,
+      6,
+      8
+     ],
+     "texto": "Paulo diz preferir \"estar ausentes do corpo e em casa com o Senhor\". É o mesmo desejo de partir e estar com Cristo que aparece em Filipenses 1:23."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Não há acordo sobre onde Paulo estava preso ao escrever Filipenses. Muitos estudiosos pensam em Roma, mas alguns propõem Éfeso ou Cesareia. A mensagem de alegria na prisão vale em qualquer um desses cenários."
+   },
+   "pergunta": "Que interrupção recente nos seus planos pode estar abrindo um caminho que você ainda não percebeu?",
+   "pergunta_grupo": "Como podemos nos alegrar com o bem que outros fazem, mesmo quando suas motivações nos incomodam?",
+   "pratica": "Escreva em um papel uma situação que travou seus planos. Ao lado, anote uma pessoa que pode ter sido alcançada ou ajudada por ela, mesmo que pequena. Ore por essa pessoa.",
+   "oracao": "Senhor, tu conheces os planos que se quebraram e o peso que carrego. Ensina-me a ver onde estás agindo, sem negar a dor. Que minha vida, aqui ou em qualquer lugar, seja de Cristo. Amém.",
+   "frase": "Para mim o viver é Cristo, e o morrer é lucro. (Fp 1:21)"
+  },
+  {
+   "titulo": "O hino do Cristo que desceu",
+   "passagem": [
+    "PHP",
+    2,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ISA",
+     45,
+     22,
+     23
+    ]
+   ],
+   "abertura": "Paulo escreve da prisão e, em vez de falar de si, pede algo aos amigos de Filipos: que vivam unidos. Para mostrar como, ele cita um texto que muitos estudiosos acreditam ser um hino cantado pelas primeiras comunidades. É um retrato de Cristo descendo, para depois ser exaltado.",
+   "contexto": "Filipos era uma cidade romana, orgulhosa de seu status e atenta a posições e honras. A igreja ali era amada por Paulo, mas havia sinais de tensão e de disputa por lugar (v. 3). Por isso o apelo à unidade vem logo no começo do capítulo. Os versículos 6 a 11 formam uma passagem de ritmo elevado, e muitos estudiosos a veem como um hino antigo, embora isso seja debatido. Seja como for, Paulo o usa com um objetivo prático: mostrar o caminho de Cristo como modelo para a vida em comunidade.",
+   "ensinamento": [
+    "Paulo começa com pedidos simples e exigentes: nada de \"rivalidade\" nem de \"vaidade\", mas \"humildade\", considerando os outros superiores a si mesmo (v. 3). E acrescenta: olhar \"também\" para os interesses dos outros (v. 4). Não se trata de se anular, e sim de ampliar o olhar. Uma comunidade começa a mudar quando cada pessoa pergunta pelo que o outro precisa.",
+    "Depois vem o modelo: \"Tenham em vocês o mesmo modo de pensar que houve em Cristo Jesus\" (v. 5). Cristo, existindo na forma de Deus, \"não considerou a igualdade com Deus algo a que se apegar\" (v. 6). Ele \"esvaziou a si mesmo, assumindo a forma de servo\" (v. 7). Cristãos de diferentes tradições debatem como explicar cada palavra desse trecho, mas todos reconhecem o movimento: de cima para baixo, por escolha e por amor. O ponto mais baixo é a cruz: \"obediente até a morte, e morte de cruz\" (v. 8). Ter o sentimento de Cristo é aprender esse jeito de usar a própria posição a favor dos outros.",
+    "O hino não termina na cruz. \"Por isso Deus também o exaltou soberanamente\" (v. 9), e todo joelho se dobra e toda língua confessa que Jesus Cristo é o Senhor (v. 10-11). Essa linguagem ecoa Isaías 45:23, onde Deus diz que diante dele todo joelho se dobrará. Paulo aplica a Jesus o que Isaías diz de Deus, e tudo \"para a glória de Deus Pai\". A mensagem é de esperança: o caminho do serviço não é perda, pois Deus honra quem se doa. Não é um método para subir de posição; é o retrato de quem Cristo é, e o convite para parecer com ele."
+   ],
+   "palavra_chave": {
+    "termo": "Esvaziou (grego kenóo)",
+    "texto": "O verbo traduzido por \"esvaziou a si mesmo\" (v. 7) vem do grego kenóo, que significa esvaziar. Daí vem a palavra ‘quenose’, usada na teologia. Cristãos de diferentes tradições discutem o que exatamente foi esvaziado, mas concordam que o texto fala de abrir mão de privilégios por amor, e não de deixar de ser quem era."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JHN",
+      13,
+      3,
+      5
+     ],
+     "texto": "Sabendo que viera de Deus e ia para Deus, Jesus tira as vestes e lava os pés dos discípulos. É a forma de servo do hino em um gesto que dá para ver."
+    },
+    {
+     "ref": [
+      "MRK",
+      10,
+      43,
+      45
+     ],
+     "texto": "\"O próprio Filho do Homem não veio para ser servido, mas para servir e dar a sua vida.\" Jesus ensina com palavras o que o hino mostra em sua história."
+    },
+    {
+     "ref": [
+      "2CO",
+      8,
+      9,
+      9
+     ],
+     "texto": "Paulo diz que Cristo, \"sendo rico, por amor a vocês se fez pobre\". É outro modo de falar do esvaziamento, e de novo ligado ao amor por nós."
+    },
+    {
+     "ref": [
+      "ISA",
+      52,
+      13,
+      13
+     ],
+     "texto": "\"Ele será exaltado e levantado, e será muito elevado.\" O servo de Isaías segue o mesmo caminho do hino: serviço primeiro, exaltação depois."
+    },
+    {
+     "ref": [
+      "HEB",
+      12,
+      2,
+      2
+     ],
+     "texto": "Jesus \"suportou a cruz, desprezando a vergonha, e assentou-se à direita do trono de Deus\". Humilhação e exaltação aparecem juntas, como em Filipenses."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos pensam que os versículos 6 a 11 são um hino anterior à carta, que Paulo teria citado ou adaptado. Outros acham que o próprio Paulo o compôs. Não há como provar, e o sentido da passagem não depende dessa resposta."
+   },
+   "pergunta": "Em que situação concreta você poderia, esta semana, olhar também para o interesse do outro antes do seu?",
+   "pergunta_grupo": "Que atitudes concretas ajudam nossa comunidade a viver o modo de pensar de Cristo, sem rivalidade nem vaidade?",
+   "pratica": "Escolha uma pessoa do seu convívio e faça por ela um serviço discreto hoje, sem esperar que alguém note. Depois, leia o v. 5 em voz baixa.",
+   "oracao": "Senhor Jesus, tu desceste por amor e foste até a cruz. Cura em mim a vontade de ser maior que os outros. Dá-me um coração que olhe para quem está ao meu lado. Ensina-me a servir com alegria. Amém.",
+   "frase": "Tenham em vocês o mesmo modo de pensar que houve em Cristo Jesus. (Fp 2:5)",
+   "chave": [
+    "PHP",
+    2,
+    5
+   ]
+  },
+  {
+   "titulo": "Luzes num mundo torto, e dois amigos",
+   "passagem": [
+    "PHP",
+    2,
+    12,
+    30
+   ],
+   "chave": [
+    "PHP",
+    2,
+    13
+   ],
+   "apoio": [],
+   "abertura": "Logo depois do hino mais alto da carta, Paulo desce ao chão. Fala de trabalho, de murmuração, de viagens e de um amigo doente. A teologia de Cristo que se esvaziou ganha rostos: Timóteo e Epafrodito. Quem são as pessoas que mostram esse caminho perto de você?",
+   "contexto": "Os filipenses enviaram ajuda a Paulo por meio de Epafrodito, e agora ele o manda de volta com notícias. Depois do hino sobre Cristo (v. 5-11), Paulo mostra como essa mente se vive em comunidade. A expressão \"geração corrompida e perversa\" (v. 15) ecoa a linguagem de Moisés sobre o povo no deserto (Dt 32:5). Paulo aplica a imagem ao mundo ao redor da igreja, que vive ali como um pequeno grupo. Depois ele passa a planos práticos: enviar Timóteo em breve e devolver Epafrodito. Esses planos mostram o cuidado de Paulo com a comunidade, que ele quer animar e de quem quer notícias (v. 19).",
+   "ensinamento": [
+    "\"Desenvolvam a sua própria salvação com temor e tremor\" (v. 12). Cristãos de diferentes tradições debatem como entender essa frase, mas o versículo seguinte dá o eixo: \"é Deus quem opera em vocês tanto o querer quanto o realizar\" (v. 13). Não se trata de ganhar a salvação com esforço, nem de ficar parado. É viver com seriedade e reverência aquilo que Deus já está fazendo. O esforço e a graça andam juntos: o querer e o realizar vêm dele.",
+    "Paulo pede: \"Façam todas as coisas sem murmurações e discussões\" (v. 14). O objetivo é que apareçam \"como luzes no mundo, sustentando a palavra da vida\" (v. 15-16). Luz não faz força para brilhar: ela aparece onde há escuro. Uma comunidade que serve sem reclamar e vive em paz chama atenção num mundo torto. Não é uma exigência de perfeição, é um convite a deixar Deus brilhar na vida comum.",
+    "Então vêm os dois amigos. Sobre Timóteo, Paulo diz que não tem mais ninguém que \"cuide sinceramente de vocês\" (v. 20), e que ele serviu com Paulo na promoção do Evangelho, assim como um filho serve ao pai (v. 22). Já Epafrodito \"chegou perto da morte\" por causa da obra de Cristo (v. 30). Paulo pede que a igreja o receba com alegria e honre pessoas como ele (v. 29). O hino de Cristo servo não fica no ar: aparece em quem cuida, em quem se cansa, em quem arrisca. Paulo também fala com franqueza da doença de Epafrodito e de sua própria angústia, a ponto de temer \"uma tristeza após outra\" (v. 27). A vida cristã não precisa fingir que é sempre fácil."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      5,
+      14,
+      16
+     ],
+     "texto": "Jesus diz: \"Vocês são a luz do mundo.\" Fp 2:15 usa imagem parecida para a igreja: a luz existe para que vejam as boas obras e glorifiquem o Pai."
+    },
+    {
+     "ref": [
+      "DEU",
+      32,
+      4,
+      5
+     ],
+     "texto": "Moisés fala de uma \"geração perversa e tortuosa\" diante de um Deus fiel. Paulo ecoa a linguagem de Dt 32:5 ao descrever o mundo em que a igreja deve brilhar."
+    },
+    {
+     "ref": [
+      "1CO",
+      10,
+      10,
+      10
+     ],
+     "texto": "\"Não murmurem, como alguns deles também murmuraram.\" Paulo também alertou os coríntios contra a murmuração, o que mostra que ela é um velho perigo do povo de Deus. É um paralelo temático com o pedido de Fp 2:14."
+    },
+    {
+     "ref": [
+      "1CO",
+      4,
+      17,
+      17
+     ],
+     "texto": "Paulo chama Timóteo de \"filho amado e fiel no Senhor\". Isso combina com o que ele diz em Filipenses: Timóteo é alguém de confiança, que serve como um filho."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      20,
+      21
+     ],
+     "texto": "Hebreus pede que Deus os aperfeiçoe, \"operando em vocês o que é agradável diante dele\". É a mesma ideia de Filipenses 2:13: a obra vem de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A palavra ‘apóstolo’ no v. 25 aparece para Epafrodito. Muitos estudiosos entendem que ela quer dizer ‘enviado’ da igreja de Filipos, não um apóstolo como Paulo, mas o sentido é debatido. O texto diz que ele atendia às necessidades de Paulo em nome dos filipenses."
+   },
+   "pergunta": "Quem é Timóteo ou Epafrodito na sua vida, e como você pode honrar essa pessoa esta semana?",
+   "pergunta_grupo": "Onde a murmuração aparece em nossa comunidade, e o que ajudaria a nos tornarmos luzes mais claras?",
+   "pratica": "Escolha uma pessoa que serve sem aparecer. Mande hoje uma mensagem ou ligue para agradecer. Durante o dia, tente passar horas sem murmurar.",
+   "oracao": "Senhor, tu operas em mim o querer e o realizar. Tira de mim a murmuração e faze de mim uma luz simples. Obrigado pelas pessoas que me servem e me ensinam o teu caminho. Ajuda-me a honrá-las. Amém.",
+   "frase": "É Deus quem opera em vocês tanto o querer quanto o realizar. (Fp 2:13)"
+  },
+  {
+   "titulo": "Esquecendo o que fica para trás",
+   "passagem": [
+    "PHP",
+    3,
+    4,
+    14
+   ],
+   "chave": [
+    "PHP",
+    3,
+    14
+   ],
+   "apoio": [],
+   "abertura": "Se alguém pedisse o seu currículo espiritual, o que você poria na lista? Paulo tinha uma lista impressionante e, mesmo assim, a deixou de lado. Não por vergonha dela, mas por ter encontrado algo maior.",
+   "contexto": "Paulo escreve aos filipenses da prisão. Nos versículos anteriores a este trecho, ele fala de quem confia em credenciais humanas, e aqui mostra que poderia competir nesse terreno: diz que poderia ter ainda mais razões para confiar na carne (v. 4). Sua lista vem da herança judaica, que ele não despreza: foi circuncidado ao oitavo dia, é da tribo de Benjamim, \"hebreu de hebreus\" (v. 5). Era fariseu, comprometido com a Lei, e zeloso a ponto de perseguir a igreja (v. 6). Em Atos 22:3 ele também se apresenta como judeu instruído aos pés de Gamaliel. O ponto não é que essa herança seja ruim. É que, diante de Cristo, nenhuma credencial serve de base para a identidade.",
+   "ensinamento": [
+    "Paulo usa uma linguagem de contabilidade: o que era \"lucro\" passou a ser \"perda por causa de Cristo\" (v. 7). Ele não diz que sua origem era vergonhosa. Diz que o valor de conhecer Cristo é tão maior que o resto parece pequeno. Ele chega a chamar tudo de \"refugo\" (v. 8), uma palavra forte, usada para comparar. Em vez de uma justiça \"que procede da lei\", ele quer a que vem \"mediante a fé em Cristo\" (v. 9). A identidade deixa de ser um currículo a defender e passa a ser um dom recebido.",
+    "Mesmo assim, Paulo não se apresenta como alguém que chegou. Ele diz: \"Não que eu já tenha obtido tudo isso ou já tenha sido aperfeiçoado\" (v. 12). Conhecer Cristo é uma relação que continua, com o poder da ressurreição e também a comunhão nos sofrimentos (v. 10). Repare na ordem: ele prossegue porque Cristo \"tomou posse\" dele primeiro. A corrida nasce de ter sido alcançado, não de tentar ser aceito.",
+    "Daí a imagem do corredor: \"esquecendo-me das coisas que ficaram para trás e avançando para as que estão adiante, prossigo para o alvo\" (v. 13-14). Esquecer aqui não é apagar a memória. É não deixar que o passado, seja de orgulho, seja de culpa, decida quem somos. Quem corre de olhos no alvo não fica contando os próprios troféus nem as próprias quedas. Cristãos de diferentes tradições entendem o \"prêmio\" de maneiras próprias, mas todos podem ouvir aqui um convite: continue andando, com humildade e esperança."
+   ],
+   "palavra_chave": {
+    "termo": "Prossigo (grego diōkō)",
+    "texto": "O verbo traduzido por \"prossigo\" (v. 12 e 14) significa perseguir ou correr atrás de algo. O mesmo verbo aparece no v. 6, quando Paulo se descreve como \"perseguidor da igreja\". Paulo, que antes perseguia com zelo mal dirigido, agora persegue o alvo que é Cristo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GAL",
+      1,
+      13,
+      14
+     ],
+     "texto": "Paulo lembra que perseguia a igreja e que progredia na religião dos judeus \"mais do que muitos\" de sua idade. É o mesmo currículo de Filipenses 3, contado de outro ângulo, e mostra que a troca de identidade foi real e custosa."
+    },
+    {
+     "ref": [
+      "ACT",
+      22,
+      3,
+      3
+     ],
+     "texto": "Paulo se apresenta como judeu criado em Jerusalém e instruído aos pés de Gamaliel. Isso mostra que ele fala da própria herança com conhecimento, sem desprezo."
+    },
+    {
+     "ref": [
+      "MAT",
+      13,
+      44,
+      46
+     ],
+     "texto": "No tesouro e na pérola, alguém vende tudo \"em sua alegria\". A cena combina com o que Paulo descreve: o que deixou foi a resposta de quem achou algo de valor maior."
+    },
+    {
+     "ref": [
+      "1CO",
+      9,
+      24,
+      26
+     ],
+     "texto": "Aqui Paulo usa a mesma imagem do corredor: \"Eu, portanto, corro assim, não sem rumo.\" A corrida de Filipenses também tem direção e alvo."
+    },
+    {
+     "ref": [
+      "JER",
+      9,
+      23,
+      24
+     ],
+     "texto": "Jeremias diz que quem quiser se gloriar não o faça na sabedoria, na força ou nas riquezas, mas em ter entendimento e conhecer o SENHOR. Isso ecoa em Paulo, que deixa de confiar nas próprias credenciais para valorizar o conhecimento de Cristo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Nos vv. 7-8, Paulo repete as palavras \"lucro\" e \"perda\", e o vocabulário lembra o de contas e negócios. Leitores discutem até onde vai essa imagem, mas o próprio texto mostra Paulo refazendo o que considera valioso à luz de Cristo."
+   },
+   "pergunta": "Que ‘credencial’ você ainda usa, em silêncio, para sentir que vale algo diante de Deus ou dos outros?",
+   "pergunta_grupo": "Como podemos ajudar uns aos outros a deixar o passado, de orgulho ou de culpa, sem fingir que ele não existiu?",
+   "pratica": "Escreva numa folha duas coisas do seu passado: uma de que você se orgulha e uma de que se envergonha. Leia o v. 13 em voz alta e entregue as duas a Deus em oração.",
+   "oracao": "Senhor, tantas vezes confio no que fiz ou no que sou. Ensina-me a valorizar mais conhecer a ti. Liberta-me do peso do passado e do orgulho das conquistas. Dá-me passos firmes rumo ao alvo, sabendo que tu me alcançaste primeiro. Amém.",
+   "frase": "Prossigo para o alvo, esquecendo as coisas que ficaram para trás. (Fp 3:13-14)"
+  },
+  {
+   "titulo": "Aprendi a estar contente",
+   "passagem": [
+    "PHP",
+    4,
+    10,
+    23
+   ],
+   "chave": [
+    "PHP",
+    4,
+    13
+   ],
+   "apoio": [
+    [
+     "PHP",
+     4,
+     4,
+     7
+    ]
+   ],
+   "abertura": "Muita gente conhece o v. 13 de cor e o usa como lema para vencer desafios. Mas leia a frase com o que vem antes dela. Paulo está falando de ter pouco e de ter muito, e de como encontrou paz nos dois lugares.",
+   "contexto": "Esta é a parte final da carta aos filipenses. Ao longo da carta, Paulo fala de suas prisões (Fp 1), e aqui agradece a ajuda que recebeu por meio de Epafrodito (v. 18). Deixa claro que sua alegria não depende do presente: \"aprendi a estar contente em qualquer situação em que me encontre\" (v. 11). Ele lembra que essa igreja o ajudou desde o início do Evangelho, até em Tessalônica, \"uma e outra vez\" (v. 15-16). A carta termina com saudações de \"todos os santos\", \"especialmente aqueles que são da casa de César\" (v. 22). O texto não detalha quem eram essas pessoas nem quantas eram.",
+   "ensinamento": [
+    "Paulo fala de um aprendizado: \"aprendi\" aparece duas vezes (v. 11-12). O contentamento não veio pronto. Ele conheceu \"condições humildes\" e \"abundância\", fartura e fome. Chama isso de \"segredo\". Não é negar a dor nem fingir que a falta não pesa. É descobrir que a vida não se apoia só nas circunstâncias.",
+    "Então vem o v. 13: \"Posso todas as coisas por meio de Cristo que me fortalece.\" No contexto, o \"todas as coisas\" são essas duas situações: passar necessidade e viver bem sem perder o rumo. Não é promessa de sucesso nem de que tudo dará certo. É a força para continuar fiel e em paz, seja na escassez, seja à mesa farta. Paulo também não despreza a ajuda: \"vocês fizeram bem em compartilhar da minha aflição\" (v. 14). Ser contente não dispensa a generosidade dos outros.",
+    "A generosidade dos filipenses, para Paulo, é \"um aroma suave, um sacrifício aceitável e muito agradável a Deus\" (v. 18). Ele busca \"o fruto que se multiplica em favor de vocês\" (v. 17), não a oferta em si. E então a promessa: \"O meu Deus suprirá cada uma das necessidades de vocês\" (v. 19). Note que fala de necessidades, não de desejos. Paulo diz isso aos filipenses, que o ajudaram, mas não apresenta a promessa como pagamento por uma oferta. Ela nasce das riquezas de Deus em Cristo Jesus. A carta fecha com saudações e com graça (v. 21-23)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1TI",
+      6,
+      6,
+      8
+     ],
+     "texto": "\"A piedade com contentamento é grande lucro.\" Aqui também o contentamento aparece ligado ao básico: com alimento e vestuário, é possível estar contente."
+    },
+    {
+     "ref": [
+      "HEB",
+      13,
+      5,
+      5
+     ],
+     "texto": "O contentamento aqui se apoia numa promessa: Deus não deixa nem abandona. É a raiz do segredo que Paulo aprendeu."
+    },
+    {
+     "ref": [
+      "2CO",
+      12,
+      9,
+      10
+     ],
+     "texto": "Paulo descobre que o poder de Cristo repousa sobre ele na fraqueza. Isso ilumina o v. 13: a força vem de Cristo, não de circunstâncias favoráveis."
+    },
+    {
+     "ref": [
+      "PRO",
+      30,
+      8,
+      9
+     ],
+     "texto": "O autor pede a Deus nem pobreza nem riqueza, pois ambas têm riscos. Paulo, que conheceu falta e fartura, mostra como viver nos dois lados."
+    },
+    {
+     "ref": [
+      "EPH",
+      5,
+      2,
+      2
+     ],
+     "texto": "Cristo se entregou como oferta de aroma suave. A mesma imagem aparece para o presente dos filipenses, ligando a generosidade deles ao amor de Cristo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A expressão \"casa de César\" (v. 22) não se refere necessariamente à família do imperador. Alguns estudiosos entendem que pode incluir escravos, libertos e funcionários a serviço do imperador, mas o texto não esclarece. É uma interpretação, e há quem leia de outro modo."
+   },
+   "pergunta": "Em qual situação você precisa aprender o \"segredo\" de Paulo: a falta, a fartura ou a espera?",
+   "pergunta_grupo": "Como nossa comunidade pode ser generosa como os filipenses, sem transformar a ajuda em cobrança ou em vergonha?",
+   "pratica": "Escreva duas listas: o que lhe falta hoje e o que você já tem. Leia o v. 13 em voz alta sobre as duas. Depois ajude alguém, com algo concreto, esta semana.",
+   "oracao": "Deus, ensina-me o segredo de que Paulo falou. Quando me falta, sustenta-me. Quando tenho de sobra, guarda-me do orgulho. Torna-me generoso com quem precisa. Em Cristo, que me fortalece, confio. Amém.",
+   "frase": "Posso todas as coisas por meio de Cristo que me fortalece. (Fp 4:13)"
+  }
+ ],
+ "cover": "lira",
+ "deuterocanonico": false
+}

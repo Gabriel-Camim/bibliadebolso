@@ -1,0 +1,433 @@
+{
+ "slug": "parabolas-de-vigilancia",
+ "title": "Parábolas de vigilância",
+ "family": "parabolas",
+ "description": "Cinco parábolas sobre esperar acordado: os dias de Noé, os servos de lâmpada acesa, as dez jovens, os talentos e o porteiro.",
+ "need": "Você quer viver com atenção ao que importa, sem medo do fim nem descuido com o presente.",
+ "introducao": "Perto do fim do seu ministério, Jesus contou várias parábolas sobre esperar: um patrão que viaja, um noivo que demora, servos que recebem tarefas, um porteiro de plantão. Ao longo da história, cristãos de diferentes tradições leram esses textos de modos diversos, e alguns tentaram calcular datas que Jesus disse que ninguém sabe. Esta trilha lê cinco parábolas de vigilância sem previsões e sem medo, como chamado a viver o presente com fidelidade: não se distrair, cuidar da lâmpada, usar bem o que foi confiado e reconhecer o Rei no rosto de quem tem fome, sede ou está preso.",
+ "levar": [
+  "Entender a vigilância como fidelidade no dia a dia, e não como ansiedade com datas.",
+  "Perceber que esperar o Senhor inclui usar bem o que foi confiado.",
+  "Reconhecer Jesus nos pequeninos: quem tem fome, está doente, preso ou sozinho."
+ ],
+ "category": "jesus",
+ "icon": "flame",
+ "colors": [
+  "#2b2a45",
+  "#46446b",
+  "#f0dca8"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você leu cinco parábolas sobre esperar acordado. Nenhuma pede medo nem cálculo de datas; todas pedem fidelidade no que está diante de você. Que a sua lâmpada siga acesa nos gestos simples de cada dia.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Como nos dias de Noé",
+   "passagem": [
+    "MAT",
+    24,
+    36,
+    44
+   ],
+   "chave": [
+    "MAT",
+    24,
+    44
+   ],
+   "apoio": [],
+   "abertura": "Poucos temas despertam tanta curiosidade quanto a volta de Cristo. Jesus, porém, não oferece calendário. Oferece um convite: viver acordado, com o coração atento, mesmo nas tarefas mais comuns do dia.",
+   "contexto": "Estas palavras fazem parte do chamado Discurso do Monte das Oliveiras, em que Jesus fala aos discípulos sobre o futuro. Nesse trecho, o foco parece deixar de ser o quando e passar a ser o como viver. Jesus afirma que o dia e a hora são conhecidos somente pelo Pai (v. 36). Para explicar, ele recorre a duas imagens: os dias de Noé e um ladrão que chega de surpresa. Cristãos de diferentes tradições entendem de modos variados como e quando se dará a volta de Cristo, mas todos podem ouvir o mesmo chamado à vigilância.",
+   "ensinamento": [
+    "Jesus começa tirando o peso da adivinhação: \"ninguém sabe\" (v. 36). Ele diz que nem mesmo os anjos do céu sabem, apenas o Pai. Por isso, qualquer previsão de data fica fora do que o próprio Jesus ensinou. Isso não deve gerar medo, e sim humildade. O futuro está nas mãos do Pai, e a nós cabe a fidelidade de hoje.",
+    "Depois vem a comparação com Noé. O que chama a atenção é que as pessoas daquele tempo faziam coisas boas e normais: comer, beber, casar (v. 38). O problema não era a rotina em si, e sim que \"não perceberam\" (v. 39). A distração pode acontecer em uma vida cheia de coisas legítimas. Os versículos 40 e 41 mostram duas pessoas no mesmo campo e no mesmo moinho, com o mesmo trabalho, mas em situações diferentes. Cristãos de diferentes tradições entendem de maneiras distintas o que significa ser levado ou deixado, e vale respeitar essa diversidade. O ponto central é que a vigilância é pessoal e acontece dentro do cotidiano.",
+    "A imagem do ladrão reforça a surpresa: o dono da casa teria vigiado se soubesse em qual vigília da noite o ladrão viria (v. 43). O texto diz isso no condicional: a questão é que ninguém sabe a hora, e por isso o convite é estar sempre pronto. Jesus conclui: \"estejam também preparados\" (v. 44). Preparar-se não é viver em pânico nem abandonar o trabalho. É cultivar uma vida em que, a qualquer hora, não haveria nada a esconder: relações em paz, amor concreto, oração simples e confiança em quem vem."
+   ],
+   "palavra_chave": {
+    "termo": "Vigiar (grego grēgoréō)",
+    "texto": "O verbo traduzido por \"Vigiem\" (v. 42) vem de uma palavra grega que significa estar desperto, de olhos abertos, como alguém que não se entrega ao sono. Aqui ele é um chamado direto a quem espera o Senhor, num convite à atenção que se vive no dia a dia."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      7,
+      7,
+      7
+     ],
+     "texto": "Conta que Noé entrou na arca com a família por causa das águas do dilúvio. É o episódio ao qual Jesus se refere quando fala dos dias de Noé (Mt 24:38)."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      35,
+      40
+     ],
+     "texto": "Lucas traz ensino parecido: servos de prontidão, com as lâmpadas acesas, e a imagem do ladrão. Mostra que a vigilância era um tema marcante nas palavras de Jesus."
+    },
+    {
+     "ref": [
+      "1TH",
+      5,
+      1,
+      6
+     ],
+     "texto": "Paulo diz que o dia do Senhor virá como um ladrão na noite e pede que não durmamos, mas vigiemos e sejamos sóbrios. A primeira geração cristã levou a sério o ensino de Jesus."
+    },
+    {
+     "ref": [
+      "MAT",
+      25,
+      1,
+      13
+     ],
+     "texto": "A parábola das dez virgens termina com a mesma ideia: \"Vigiem, portanto, pois vocês não sabem o dia nem a hora\". Mostra o preparo como algo prático, que se vive."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      6,
+      8
+     ],
+     "texto": "Os discípulos perguntam sobre tempos, e Jesus responde que não cabe a eles saber, mas receber poder para serem testemunhas. O foco sai da data e vai para a missão."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Em Mateus, Jesus fala de ‘vigília’ da noite (v. 43), e Lucas menciona a ‘segunda’ e a ‘terceira vigília’ (Lc 12:38). Os próprios textos dividem a noite em vigílias, e a volta do senhor pode acontecer em qualquer uma delas."
+   },
+   "pergunta": "O que distrai você do que mais importa, mesmo em coisas boas e normais do dia a dia?",
+   "pergunta_grupo": "Como podemos nos ajudar a viver atentos e em paz, sem cair nem na distração nem no medo?",
+   "pratica": "Escolha hoje uma rotina comum, como a refeição ou o trajeto de volta para casa. Use esse momento para um minuto de silêncio e atenção a Deus.",
+   "oracao": "Senhor, tu conheces o dia e a hora, e eu não. Livra-me da pressa de saber o que não me cabe e da distração com o que passa. Desperta meu coração para amar e servir hoje. Que eu viva preparado, em paz, confiando em ti. Amém.",
+   "frase": "Vigiem, portanto, pois vocês não sabem a que hora o seu Senhor virá. (Mt 24:42)"
+  },
+  {
+   "titulo": "Lâmpadas acesas",
+   "passagem": [
+    "LUK",
+    12,
+    35,
+    48
+   ],
+   "apoio": [],
+   "abertura": "Esperar cansa, sobretudo quando não sabemos a hora da chegada. Jesus conta uma história sobre servos que ficam acordados em casa, de lâmpada acesa, à espera do patrão. O final da cena é inesperado: quem chega é quem serve.",
+   "contexto": "Jesus fala a seus discípulos, no meio de um longo ensino sobre confiar em Deus e não se prender aos bens. Na cena, os servos aguardam o senhor que volta de uma festa de casamento. Essas festas podiam durar vários dias, e a hora da volta era incerta, por isso o texto fala em ‘segunda ou terceira vigília’ da noite (v. 38). Estar ‘vestido e pronto’ (v. 35) lembra quem prende a roupa na cintura para poder trabalhar ou se pôr a caminho. Depois, Pedro pergunta se a parábola vale só para os discípulos ou para todos (v. 41). Jesus responde com outra imagem: a do mordomo, o administrador da casa.",
+   "ensinamento": [
+    "A primeira parte pede uma espera ativa. \"Estejam vestidos e prontos, com as suas lâmpadas acesas\" (v. 35). Não é um convite ao medo nem a ficar olhando o relógio. É viver de modo que a chegada do senhor não nos encontre desprevenidos. O ladrão da parábola seguinte mostra o contrário: quem não sabe a hora precisa estar sempre preparado (v. 39-40). Cristãos de diferentes tradições entendem de modos distintos como e quando o Filho do Homem virá, mas todos podem ouvir o mesmo chamado: viver despertos hoje.",
+    "A virada está no v. 37: o senhor \"se vestirá para servi-los, os fará reclinar à mesa e virá servi-los\". Um patrão que serve os próprios empregados não era o esperado. Quem vigia não encontra um chefe exigente com uma lista de cobranças, e sim alguém que honra a fidelidade com generosidade. A vigilância, aqui, termina em mesa posta. É coerente com o que Jesus diz de si mesmo em outro lugar: veio para servir.",
+    "A pergunta de Pedro leva ao mordomo. Ele recebeu uma tarefa concreta: \"dar a todos a porção de alimento no tempo certo\" (v. 42). Vigiar, para ele, é cuidar das pessoas que dependem dele. O mau exemplo é quem pensa \"Meu senhor demora a vir\" e passa a maltratar os outros e a viver para si (v. 45). O texto fecha com um princípio sério: \"A quem muito é dado, muito lhe será exigido\" (v. 48). Não é um chamado à culpa, mas à responsabilidade. Quanto mais recebemos, em conhecimento, posição ou recursos, mais somos chamados a cuidar de quem está sob nossa mão."
+   ],
+   "palavra_chave": {
+    "termo": "Mordomo (grego oikonómos)",
+    "texto": "A palavra traduzida por \"mordomo\" (v. 42) vem de duas ideias gregas: casa e administrar. Era o servo encarregado de gerir a casa e distribuir o sustento aos demais, sem ser o dono. Por isso a imagem combina bem com quem cuida do que não é seu."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      25,
+      1,
+      13
+     ],
+     "texto": "A parábola das dez virgens também fala de esperar um noivo que demora, com lâmpadas e a necessidade de estar preparado. É a mesma lição de vigilância contada de outro jeito."
+    },
+    {
+     "ref": [
+      "MRK",
+      13,
+      33,
+      37
+     ],
+     "texto": "Jesus diz \"vigiem\" e compara a situação a um homem que viaja e deixa servos com tarefas, sem avisar a hora da volta. Reforça que vigiar e cumprir a tarefa andam juntos."
+    },
+    {
+     "ref": [
+      "1TH",
+      5,
+      1,
+      6
+     ],
+     "texto": "Paulo usa a imagem do ladrão que vem de noite, a mesma do v. 39, e conclui que devemos estar despertos e sóbrios. Mostra como a igreja primitiva ouviu esse ensino."
+    },
+    {
+     "ref": [
+      "JHN",
+      13,
+      3,
+      5
+     ],
+     "texto": "Jesus se levanta da ceia, põe uma toalha e lava os pés dos discípulos. É a cena real do Senhor que serve, como o patrão da parábola."
+    },
+    {
+     "ref": [
+      "1PE",
+      4,
+      10,
+      10
+     ],
+     "texto": "Pedro, o mesmo que perguntou \"para nós, ou para todos?\", escreve que cada um deve usar o dom recebido para servir aos outros, como bons administradores."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A cena da refeição inverte os papéis de uma casa antiga: quem normalmente servia à mesa era o servo, e aqui é o senhor que o faz. Estudiosos costumam ver nisso a parte mais surpreendente da parábola, e não um detalhe decorativo."
+   },
+   "pergunta": "Quem está hoje sob o seu cuidado e precisa receber de você a ‘porção no tempo certo’?",
+   "pergunta_grupo": "Como podemos viver atentos e preparados sem cair no medo nem no descuido de achar que ‘o senhor demora’?",
+   "pratica": "Escolha hoje uma pessoa que depende de você, em casa, no trabalho ou na igreja. Faça por ela, com atenção, uma coisa concreta que vinha adiando.",
+   "oracao": "Senhor, ensina-me a esperar com a lâmpada acesa, sem medo e sem pressa. Que eu cuide com fidelidade de quem confiaste a mim. Lembra-me de que quem vem é quem serve. Amém.",
+   "frase": "A quem muito é dado, muito lhe será exigido. (Lc 12:48)",
+   "chave": [
+    "LUK",
+    12,
+    35
+   ]
+  },
+  {
+   "titulo": "O azeite que não se empresta",
+   "passagem": [
+    "MAT",
+    25,
+    1,
+    13
+   ],
+   "chave": [
+    "MAT",
+    25,
+    13
+   ],
+   "apoio": [],
+   "abertura": "Todas esperavam o mesmo noivo. Todas tinham lâmpada. Todas cochilaram. A história não separa as dez por sono ou por pressa, mas por algo que só aparece quando já é tarde. Leia e repare no que faltou a algumas.",
+   "contexto": "Jesus conta esta parábola dentro do seu ensino sobre a vinda do Filho do Homem, e ela abre com \"Então o Reino dos Céus será semelhante a dez virgens\" (v. 1). A cena lembra costumes de casamento da época, que estudiosos reconstroem de várias formas: o noivo é esperado, e há lâmpadas na espera. O atraso do noivo é parte da história (v. 5). Em seguida, no mesmo capítulo, Jesus continua falando sobre estar pronto: primeiro com a parábola dos talentos e depois com o ensino sobre o juízo final (Mt 25).",
+   "ensinamento": [
+    "Repare no que as dez têm em comum. Todas pegaram suas lâmpadas e saíram ao encontro do noivo (v. 1). Todas cochilaram e dormiram (v. 5). Ninguém é repreendido pelo sono. A diferença está em outro ponto: as insensatas \"não levaram óleo consigo\", enquanto as prudentes \"levaram óleo em suas vasilhas\" (v. 3-4). Uma lâmpada sem óleo tem aparência de preparo, mas não dura a noite.",
+    "À meia-noite ouve-se um grito (v. 6). Só então se vê quem estava preparado. As insensatas pedem: \"Deem-nos um pouco do seu óleo\" (v. 8), e as prudentes respondem que talvez não haja o suficiente para todas (v. 9). A parábola aponta algo simples: certas coisas não se transferem em cima da hora. A confiança em Deus, o hábito de orar, uma vida moldada aos poucos, nada disso se compra na última hora nem se pega emprestado de quem está ao lado. Cristãos de diferentes tradições entendem o óleo de maneiras variadas: fé, boas obras, o Espírito, a vida de oração. Em todas elas, o ponto é a prontidão pessoal e diária.",
+    "O final é sério: a porta foi fechada, e o noivo diz \"não as conheço\" (v. 12). Jesus conclui com um chamado: \"Vigiem, portanto\" (v. 13). Vigiar aqui não é viver sem dormir, pois todas dormiram. É viver com o essencial já guardado, sem adiar para depois. A parábola convida à preparação tranquila e constante, não ao medo."
+   ],
+   "palavra_chave": {
+    "termo": "Prudentes (grego phrónimoi)",
+    "texto": "A palavra traduzida por \"prudentes\" (v. 2) vem de um termo grego ligado a pensar com juízo, olhar adiante. Não fala de esperteza, mas de quem enxerga o que a espera pode exigir. Como ideia, lembra a sabedoria prática de quem se prepara, como o homem sábio que constrói sua casa sobre a rocha (Mt 7:24)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MAT",
+      7,
+      24,
+      24
+     ],
+     "texto": "Jesus compara quem ouve e pratica suas palavras a um homem sábio que construiu sobre a rocha. A ideia é parecida: sabedoria prática é se preparar antes que a tempestade ou a noite longa cheguem."
+    },
+    {
+     "ref": [
+      "MAT",
+      24,
+      42,
+      44
+     ],
+     "texto": "Jesus pede que vigiem porque não sabem a que hora o Senhor virá, e que estejam preparados. É um apelo muito próximo ao que fecha a parábola das dez virgens."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      35,
+      36
+     ],
+     "texto": "Jesus fala de estar vestido e pronto, com as lâmpadas acesas, como quem espera o senhor voltar da festa de casamento. A imagem das lâmpadas prontas reaparece."
+    },
+    {
+     "ref": [
+      "PSA",
+      119,
+      105,
+      105
+     ],
+     "texto": "\"A tua palavra é lâmpada para os meus pés, e luz para o meu caminho.\" O salmo ajuda a pensar na lâmpada como vida guiada por Deus, algo que se cultiva dia após dia."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Ao longo da história, leitores discutem o que o óleo representa. Alguns pensam em boas obras, outros na fé, no Espírito Santo ou na vida de oração. O texto não explica, e talvez o silêncio seja intencional: o foco está em estar preparado."
+   },
+   "pergunta": "O que na sua vida de fé você tem deixado para ‘comprar depois’, como se desse para pegar emprestado na última hora?",
+   "pergunta_grupo": "Como podemos nos ajudar a manter o ‘óleo’ em dia, sabendo que ninguém pode viver a fé pelo outro?",
+   "pratica": "Escolha uma pequena prática de fé para hoje, como cinco minutos de oração ou a leitura de um salmo, e repita por uma semana. Óleo se guarda aos poucos.",
+   "oracao": "Senhor, tu conheces minhas noites longas e meu cansaço. Ensina-me a guardar o essencial no dia a dia, sem pressa nem medo. Que minha lâmpada esteja acesa quando tu vieres. Amém.",
+   "frase": "Vigiem, portanto, pois vocês não sabem o dia nem a hora. (Mt 25:13)"
+  },
+  {
+   "titulo": "Os talentos confiados",
+   "passagem": [
+    "MAT",
+    25,
+    14,
+    30
+   ],
+   "apoio": [
+    [
+     "MAT",
+     25,
+     34,
+     40
+    ]
+   ],
+   "abertura": "Quase todo mundo já sentiu medo de errar e preferiu não tentar. Jesus conta uma história sobre isso. Nela, três servos recebem algo precioso e cada um decide o que fazer com o que lhe foi confiado. Leia com calma e repare no motivo que levou um deles a esconder o que recebeu.",
+   "contexto": "Esta parábola está no discurso de Jesus sobre a vigilância, no capítulo 25 de Mateus, junto com a história das dez virgens. Um talento era uma grande quantia de dinheiro, muito mais do que um trabalhador ganhava em um dia. O senhor viaja e entrega seus bens aos servos, \"a cada um de acordo com a sua própria capacidade\" (v. 15). Não há comparação nem competição: cada um recebe uma medida pensada para ele. Depois de \"muito tempo\" (v. 19), o senhor volta e acerta as contas. A cena seguinte, sobre o Rei e os pequeninos, mostra o que significa na prática viver à espera dele.",
+   "ensinamento": [
+    "Os dois primeiros servos agem \"imediatamente\" (v. 16) e depois trazem o resultado. O elogio é o mesmo para os dois: \"Muito bem, servo bom e fiel\" (v. 21 e 23). Quem recebeu dois não ouve menos que quem recebeu cinco. O senhor não mede pelo tamanho do resultado, mas pela fidelidade. A recompensa também não é riqueza: é \"a alegria do seu senhor\", ou seja, participar da vida e do trabalho dele. Por isso a parábola não fala de prosperidade, e sim de confiança.",
+    "O terceiro servo cava um buraco e esconde o talento. A explicação dele é honesta: \"Tive medo\" (v. 25). Ele via o senhor como alguém severo e, por isso, preferiu não arriscar. O senhor responde a partir da própria imagem que o servo fez dele (v. 26-27). Quem imagina um Deus que só espera o erro tende a se paralisar. A parábola não condena quem erra tentando, e sim quem deixa o medo decidir tudo. O servo devolve o dinheiro intacto, mas sem ter feito nada com ele. Os v. 28-30 são duros, e cristãos de diferentes tradições os leem com atenção ao peso que Jesus dá à omissão.",
+    "A cena seguinte mostra o que significa fazer render o que Deus confia. O Rei diz: \"tive fome, e vocês me deram de comer\" (v. 35). Os justos nem percebem que serviam a ele (v. 37-39). O Rei responde: \"visto que o fizeram a um destes meus pequeninos irmãos, vocês o fizeram a mim\" (v. 40). Assim, o talento enterrado costuma ser algo que alguém poderia receber: tempo, escuta, uma habilidade, uma visita. Não é preciso um dom grandioso. Basta tirar da terra o que já foi dado e colocá-lo a serviço de alguém."
+   ],
+   "palavra_chave": {
+    "termo": "Talento (grego tálanton)",
+    "texto": "Na época de Jesus, ‘talento’ era uma medida de peso usada para valores altos em prata ou ouro. Por isso a palavra, em muitas línguas, passou a significar também habilidade ou dom. Esse uso mais tardio vem justamente desta parábola, mas no texto a palavra indica dinheiro."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PRO",
+      3,
+      27,
+      27
+     ],
+     "texto": "O provérbio convida a não negar o bem a quem o merece quando está ao nosso alcance fazê-lo. É o oposto de enterrar o que se recebeu."
+    },
+    {
+     "ref": [
+      "ISA",
+      58,
+      7,
+      7
+     ],
+     "texto": "Isaías fala de repartir o pão com quem tem fome e de acolher em casa os pobres sem abrigo. É o mesmo tipo de serviço que o Rei reconhece em Mateus 25:35."
+    },
+    {
+     "ref": [
+      "1PE",
+      4,
+      10,
+      10
+     ],
+     "texto": "Pedro diz que cada um deve usar o dom que recebeu para servir os outros, como bons administradores. É quase um resumo da parábola em uma frase."
+    },
+    {
+     "ref": [
+      "LUK",
+      16,
+      10,
+      10
+     ],
+     "texto": "Jesus diz que quem é fiel no pouco também é fiel no muito. Isso ecoa o elogio feito aos dois primeiros servos (Mt 25:21)."
+    },
+    {
+     "ref": [
+      "PRO",
+      19,
+      17,
+      17
+     ],
+     "texto": "Quem trata com bondade o pobre empresta ao SENHOR. O provérbio prepara a ideia de que o cuidado com os pequeninos chega até Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O sentido atual de ‘talento’ como habilidade vem desta parábola. Em português e em outras línguas europeias, a palavra passou de uma medida de peso ou dinheiro para designar dons pessoais. No texto original, porém, trata-se de uma quantia de dinheiro."
+   },
+   "pergunta": "Que dom seu está enterrado por medo de errar?",
+   "pergunta_grupo": "Que imagem de Deus pode nos levar a esconder o que recebemos, em vez de usá-lo com coragem a serviço dos outros?",
+   "pratica": "Escolha hoje uma habilidade ou um pouco de tempo que você guarda por receio. Use-o em favor de uma pessoa concreta, de forma simples e sem esperar resultado.",
+   "oracao": "Senhor, tu me confiaste mais do que eu costumo reconhecer. Livra-me do medo que me faz esconder o que recebi. Ensina-me a usar com coragem e humildade o que me deste, para servir quem precisa. Amém.",
+   "frase": "Você foi fiel no pouco; eu o encarregarei de muitas coisas. (Mt 25:21)",
+   "chave": [
+    "MAT",
+    25,
+    21
+   ]
+  },
+  {
+   "titulo": "O porteiro acordado",
+   "passagem": [
+    "MRK",
+    13,
+    32,
+    37
+   ],
+   "chave": [
+    "MRK",
+    13,
+    37
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo já lutou contra o sono em alguma espera. Jesus usa essa imagem simples para falar de fé: uma casa, uma tarefa e alguém que precisa ficar de olhos abertos. Leia sem pressa e repare em quem recebe a ordem de vigiar.",
+   "contexto": "Estamos no fim do discurso de Jesus sobre o futuro, pouco antes da sua paixão. Os discípulos tinham perguntado quando as coisas aconteceriam. Jesus não dá data. Diz que ninguém sabe, \"nem mesmo os anjos no céu, nem o Filho, mas somente o Pai\" (v. 32). Em vez de um calendário, ele entrega um modo de viver. Cristãos de diferentes tradições entendem de maneiras diversas os acontecimentos do fim, mas todos ouvem aqui o mesmo chamado à atenção. A parábola é curta: um homem viaja, deixa os servos com autoridade e tarefas, e pede ao porteiro que vigie (v. 34).",
+   "ensinamento": [
+    "Repare que o dono da casa não deixa os servos sem nada. Ele dá \"autoridade aos seus servos, e a cada um a sua tarefa\" (v. 34). Esperar, na parábola, não é ficar parado olhando o horizonte. Cada um tem algo a fazer enquanto o senhor está fora. A vigilância combina com o trabalho de cada dia, feito com consciência de que ele importa.",
+    "Depois vem o porteiro, que recebe uma ordem especial: vigiar. Jesus lista quatro momentos da noite: \"à tarde, ou à meia-noite, ou ao cantar do galo, ou pela manhã\" (v. 35). A lista cobre a noite inteira, das horas fáceis às difíceis. O perigo apontado é ser encontrado \"dormindo\" (v. 36). Uma leitura possível é que esse sono lembra o cochilo comum de quem se acostuma, deixa a rotina esfriar e esquece que alguém virá. Também é possível ler o tom de Jesus como cuidado, mais para despertar do que para assustar, embora o texto não diga isso de forma explícita.",
+    "O final amplia tudo: \"O que lhes digo, digo a todos: Vigiem!\" (v. 37). Não é uma tarefa só para líderes ou pessoas especialmente devotas. Vale para quem está começando e para quem caminha há décadas. Vigiar, aqui, parece ser viver atento a Deus: orar, cuidar do que foi confiado a você e manter o coração desperto. Não pede perfeição, pede presença."
+   ],
+   "palavra_chave": {
+    "termo": "Vigiar (grego grēgoreō)",
+    "texto": "O verbo traduzido por \"Vigiem\" (v. 35 e 37) significa estar acordado, de olhos abertos. No Novo Testamento ele passa do sentido de não dormir para o de estar espiritualmente alerta. Aparece também quando Jesus pede aos discípulos que fiquem e vigiem no Getsêmani (Mc 14:34)."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "MRK",
+      14,
+      37,
+      38
+     ],
+     "texto": "No Getsêmani, Jesus encontra os discípulos dormindo e pede que vigiem e orem. Esse episódio retoma o mesmo apelo de Marcos 13 e mostra que o cansaço alcança até os mais próximos."
+    },
+    {
+     "ref": [
+      "MAT",
+      25,
+      1,
+      13
+     ],
+     "texto": "Na parábola das dez virgens, o noivo demora e todas cochilam e dormem enquanto esperam. Termina com o mesmo apelo: \"Vigiem, portanto, pois vocês não sabem o dia nem a hora\"."
+    },
+    {
+     "ref": [
+      "LUK",
+      12,
+      35,
+      37
+     ],
+     "texto": "Lucas fala de servos com as lâmpadas acesas, esperando o senhor voltar. Mostra que o senhor, ao chegar, serve quem encontrou vigiando."
+    },
+    {
+     "ref": [
+      "1TH",
+      5,
+      6,
+      6
+     ],
+     "texto": "Paulo escreve: \"não durmamos, como fazem os demais, mas vigiemos e sejamos sóbrios\". O apelo à vigilância também aparece nas cartas às primeiras comunidades."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os quatro momentos do v. 35 (tarde, meia-noite, canto do galo e manhã) lembram a divisão da noite em vigílias, e alguns estudiosos as relacionam com o costume romano. Outros notam que a lista de Marcos não coincide exatamente com a contagem das vigílias, e por isso a identificação é debatida."
+   },
+   "pergunta": "O que faz você cochilar na fé e que pequeno hábito poderia mantê-lo acordado?",
+   "pergunta_grupo": "Como a nossa comunidade pode ajudar uns aos outros a se manterem atentos, sem cobrança e sem culpa?",
+   "pratica": "Escolha um hábito pequeno para esta semana: dois minutos de oração ao acordar ou um versículo antes de dormir. Anote e cumpra por sete dias.",
+   "oracao": "Senhor, tu me confiaste tarefas pequenas e grandes. Quando o cansaço e a rotina me fizerem cochilar, desperta-me com suavidade. Dá-me um coração atento e mãos ocupadas no bem, até o dia em que voltares. Amém.",
+   "frase": "O que lhes digo, digo a todos: Vigiem! (Mc 13:37)"
+  }
+ ],
+ "cover": "lamparina",
+ "deuterocanonico": false
+}

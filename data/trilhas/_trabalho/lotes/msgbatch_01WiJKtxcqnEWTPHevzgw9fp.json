@@ -1,0 +1,26 @@
+{
+ "tipo": "reescrever",
+ "pedidos": 12,
+ "estimativa": 0.438,
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ },
+ "recebido": true,
+ "ids": [
+  "reescrever__jose-do-poco-ao-palacio__5__1",
+  "reescrever__jose-do-poco-ao-palacio__4__1",
+  "reescrever__jose-do-poco-ao-palacio__6__1",
+  "reescrever__jose-do-poco-ao-palacio__2__1",
+  "reescrever__jonas-o-profeta-que-fugiu__3__1",
+  "reescrever__jose-do-poco-ao-palacio__3__1",
+  "reescrever__jonas-o-profeta-que-fugiu__2__1",
+  "reescrever__jonas-o-profeta-que-fugiu__1__1",
+  "reescrever__jose-do-poco-ao-palacio__0__1",
+  "reescrever__jose-do-poco-ao-palacio__7__1",
+  "reescrever__jonas-o-profeta-que-fugiu__0__1",
+  "reescrever__jose-do-poco-ao-palacio__1__1"
+ ],
+ "gasto_real": 0.1893,
+ "falhas": []
+}

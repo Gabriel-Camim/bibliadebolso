@@ -1,0 +1,641 @@
+{
+ "slug": "davi-pastor-rei-pecador-poeta",
+ "title": "Davi: pastor, rei, pecador, poeta",
+ "family": "historias",
+ "description": "Oito cenas da vida de Davi, do campo de ovelhas ao trono, da queda com Bate-Seba ao choro por Absalão, com os salmos ao lado.",
+ "need": "Você conhece altos e baixos na fé e quer ver como alguém tão falho continuou orando.",
+ "introducao": "Davi é a figura mais retratada do Antigo Testamento. Foi o caçula esquecido no pasto, o jovem que enfrentou Golias, o fugitivo que poupou Saul, o rei que recebeu a promessa de uma casa para sempre. Também foi o homem poderoso que tomou Bate-Seba e mandou matar Urias, e o pai que chorou um filho rebelde. Ao longo de tudo isso, compôs e cantou. Esta trilha lê as cenas principais com alguns salmos ao lado e pergunta como alguém pode ser chamado homem segundo o coração de Deus sem que a Bíblia esconda nenhuma das suas quedas.",
+ "levar": [
+  "Ver que a Bíblia conta a vida de Davi sem esconder abusos de poder nem consequências.",
+  "Aprender com Davi a levar a Deus tudo em forma de oração: medo, luto, culpa e alegria.",
+  "Ligar a promessa feita a Davi à esperança de um rei que o Novo Testamento vê em Jesus."
+ ],
+ "category": "oracao",
+ "icon": "feather",
+ "colors": [
+  "#2c3e50",
+  "#46607a",
+  "#e9dcb8"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você acompanhou Davi do pasto ao palácio e do palácio ao choro na porta da cidade. Ele caiu feio e voltou a Deus com a verdade nas mãos. Que os salmos dele continuem emprestando palavras às suas próprias orações.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": "2026-12-18",
+  "versao": 1,
+  "revisor": "Claude, revisão das lições marcadas"
+ },
+ "lessons": [
+  {
+   "titulo": "O caçula que estava no pasto",
+   "passagem": [
+    "1SA",
+    16,
+    1,
+    13
+   ],
+   "chave": [
+    "1SA",
+    16,
+    7
+   ],
+   "apoio": [],
+   "abertura": "Todo mundo já foi esquecido em algum lugar: na fila de uma escolha, numa foto, numa lista. Esta história começa assim, com um rapaz que ficou fora da primeira apresentação dos irmãos. E termina com Deus dizendo: é este.",
+   "contexto": "Saul, o primeiro rei de Israel, foi rejeitado por Deus, e Samuel ainda lamentava por ele (v. 1). Ir ungir outro rei era perigoso: Samuel teme que Saul o mate (v. 2). Por isso Deus lhe dá uma razão que ele pode apresentar: oferecer um sacrifício em Belém. Os líderes da cidade saem tremendo e perguntam se ele vem em paz (v. 4). Samuel pede que se purifiquem e purifica Jessé e seus filhos, convidando-os para o sacrifício (v. 5). Ungir alguém com óleo era o gesto que separava uma pessoa para uma missão, como a de rei. Samuel olha para Eliabe, o primeiro filho, e acha que é ele.",
+   "ensinamento": [
+    "Samuel faz o que qualquer um faria: olha para Eliabe e conclui: \"Certamente o ungido do SENHOR está diante dele\" (v. 6). Então o SENHOR responde: \"Não olhe para a sua aparência, nem para a sua grande altura\" (v. 7). Até um profeta experiente pode se enganar pela primeira impressão. Deus não diz que a aparência é pecado. Diz que ela não é o critério dele.",
+    "Sete filhos passam diante de Samuel, e nenhum é o escolhido (v. 10). Então vem a pergunta: \"Estes são todos os seus filhos?\" (v. 11). Jessé responde que ainda falta o mais novo, que está apascentando as ovelhas. Repare: o pai não o apresentou quando passou os outros filhos. O texto não explica por quê, e não devemos inventar um motivo. O fato é que o menos lembrado estava no pasto, fazendo um trabalho comum, longe dos olhares.",
+    "Quando Davi chega, o SENHOR diz: \"Levante-se e unja-o, pois é este\" (v. 12). Samuel o unge \"no meio de seus irmãos\", e o Espírito do SENHOR vem poderosamente sobre Davi (v. 13). A passagem não promete que o caminho será fácil. Ela diz algo mais simples e firme: Deus enxerga quem os outros não enxergam. Isso vale para quem foi esquecido e também nos convida a olhar de novo para quem passamos sem ver."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      78,
+      70,
+      72
+     ],
+     "texto": "O salmo lembra que Deus escolheu Davi e o tirou dos apriscos das ovelhas para ser pastor de Jacó, seu povo. A escolha no pasto virou missão de cuidar de gente."
+    },
+    {
+     "ref": [
+      "2SA",
+      7,
+      8,
+      8
+     ],
+     "texto": "Deus recorda a Davi que o tirou do aprisco das ovelhas para ser príncipe sobre o seu povo. A origem humilde não foi apagada, foi lembrada como parte da escolha."
+    },
+    {
+     "ref": [
+      "1CO",
+      1,
+      27,
+      27
+     ],
+     "texto": "Paulo escreve que Deus escolheu as coisas loucas do mundo para envergonhar os sábios. É o mesmo estilo de escolha que vemos em Belém."
+    },
+    {
+     "ref": [
+      "MIC",
+      5,
+      2,
+      2
+     ],
+     "texto": "Miqueias fala de Belém, pequena entre os clãs de Judá, como lugar de onde sairá alguém que governará Israel. Muitos cristãos veem aqui a ligação com Davi e, depois, com Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Observe o texto: o nome de Davi só aparece no v. 13. Antes disso, ele é chamado apenas de ‘o mais novo’ (v. 11), e a cena o apresenta sem nome até ser ungido."
+   },
+   "pergunta": "Por quem você costuma passar sem ver de verdade, e o que mudaria se você olhasse de novo?",
+   "pergunta_grupo": "Em nossa comunidade, quem pode estar ‘no pasto’, sem ser chamado? Como podemos ir buscá-lo?",
+   "pratica": "Escolha hoje uma pessoa que costuma passar despercebida (no trabalho, na igreja, na família). Cumprimente-a pelo nome e pergunte como ela está, ouvindo até o fim.",
+   "oracao": "Senhor, tu olhas o coração, e eu tantas vezes olho só a aparência. Corrige o meu olhar. Quando eu me sentir esquecido, lembra-me de que tu me vês. Mostra-me quem eu preciso enxergar hoje. Amém.",
+   "frase": "O homem olha para a aparência exterior, mas o SENHOR olha para o coração. (1Sm 16:7)"
+  },
+  {
+   "titulo": "Em nome do Senhor",
+   "passagem": [
+    "1SA",
+    17,
+    38,
+    50
+   ],
+   "chave": [
+    "1SA",
+    17,
+    45
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo conhece a cena: um menino, uma funda e um gigante. Mas antes da pedra voar, acontece algo menos famoso e talvez mais importante. Davi tira o equipamento que lhe deram. Vale reparar no que ele escolhe levar.",
+   "contexto": "Israel e os filisteus estavam frente a frente, e um guerreiro filisteu desafiava o exército de Israel. Davi, jovem pastor, se apresenta a Saul e conta como cuidava das ovelhas e enfrentou um leão e um urso (v. 34-36, pouco antes da nossa passagem). Saul tenta ajudar do jeito que conhece: veste Davi com a sua própria túnica militar, um capacete de bronze e uma couraça (v. 38). Era o equipamento de um rei, feito para outro corpo e outra vida. Davi, porém, tinha aprendido a cuidar de ovelhas no campo, e é com essa experiência que ele chega ao vale.",
+   "ensinamento": [
+    "Davi prende a espada sobre a túnica e tenta andar, mas não consegue. Ele diz: \"Não consigo andar com isto, pois não estou acostumado\" (v. 39). E tira tudo, inclusive a espada. O texto não trata o equipamento como ruim. Ele só não serve para Davi. Então ele pega o cajado, escolhe cinco pedras lisas no riacho e leva a funda na mão (v. 40). São as ferramentas de pastor. Ser quem somos não é teimosia nem orgulho: é começar pelo que conhecemos e pelo que Deus já colocou em nossas mãos.",
+    "O filisteu olha Davi com desprezo e o amaldiçoa pelos seus deuses (v. 42-43). Davi responde: \"Você vem contra mim com espada, lança e dardo; mas eu vou contra você em nome do SENHOR dos Exércitos\" (v. 45). A força dele não está na funda, e o texto deixa isso claro. Davi diz que todos saberão \"que o SENHOR não salva com espada e com lança; pois a batalha é do SENHOR\" (v. 47). A funda é o instrumento, mas a confiança está em Deus.",
+    "A pedra atinge o alvo e o filisteu cai (v. 49). O narrador faz questão de dizer que Davi venceu \"embora não houvesse espada na mão de Davi\" (v. 50). Davi chegou a prender uma espada sobre a túnica (v. 39), mas a deixou de lado com o resto. Esta história não promete que venceremos todo gigante da vida, nem que a fé garante resultados em toda luta. Ela mostra algo mais firme: Deus age em favor do seu povo, e podemos enfrentar o medo sendo quem somos, sem fingir ser outra pessoa, confiando no Deus vivo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1SA",
+      17,
+      34,
+      36
+     ],
+     "texto": "Pouco antes da nossa passagem, Davi conta que enfrentou um leão e um urso para proteger as ovelhas. A vida de pastor ajuda a entender por que ele não precisa da armadura de Saul."
+    },
+    {
+     "ref": [
+      "PSA",
+      20,
+      7,
+      7
+     ],
+     "texto": "O salmo diz: \"Alguns confiam em carros, e outros em cavalos, mas nós confiamos no nome do SENHOR, o nosso Deus.\" Diz em forma de oração o que Davi proclama no vale: a segurança vem do nome do Senhor, não do armamento."
+    },
+    {
+     "ref": [
+      "2CH",
+      20,
+      15,
+      15
+     ],
+     "texto": "O profeta diz ao povo que \"a batalha não é de vocês, mas de Deus\". Aparece de novo a ideia de que o combate pertence ao Senhor, e isso tira o peso de achar que tudo depende de nós."
+    },
+    {
+     "ref": [
+      "2CO",
+      12,
+      9,
+      9
+     ],
+     "texto": "Paulo ouve de Deus que a sua graça é suficiente e que o poder se aperfeiçoa na fraqueza. É uma lógica parecida com a do jovem pastor sem armadura: Deus não precisa de aparência de força."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A funda não era brinquedo de criança. Muitos estudiosos lembram que, em exércitos do mundo antigo, havia soldados que lutavam com funda, e por isso alguns veem Davi não como alguém desarmado, mas como alguém que usa a arma que conhece. O texto bíblico, porém, não detalha isso: o que ele destaca é a confiança de Davi no SENHOR."
+   },
+   "pergunta": "Que armadura emprestada você tenta vestir em vez de ser quem é?",
+   "pergunta_grupo": "Que \"pedras lisas\" e ferramentas Deus já colocou na sua mão, e como usá-las a serviço dos outros?",
+   "pratica": "Escreva três coisas que você sabe fazer bem e que Deus pode usar. Hoje, ofereça uma delas em oração e depois a use para ajudar alguém.",
+   "oracao": "Senhor, tu conheces o que me pesa e o que me assusta. Tira de mim as armaduras que não são minhas e a vontade de parecer outra pessoa. Ensina-me a confiar em ti e a usar com simplicidade o que já me deste. A batalha é tua. Amém.",
+   "frase": "A batalha é do SENHOR. (1Sm 17:47)"
+  },
+  {
+   "titulo": "Poupar o rei na caverna",
+   "passagem": [
+    "1SA",
+    24,
+    1,
+    17
+   ],
+   "chave": [
+    "1SA",
+    24,
+    12
+   ],
+   "apoio": [
+    [
+     "PSA",
+     57,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Imagine ter nas mãos a chance de acabar com quem tenta destruir a sua vida. Ninguém veria, e até os amigos o aplaudiriam. Davi vive essa cena numa caverna escura. Repare no que ele faz e no que ele recusa fazer.",
+   "contexto": "Davi foge de Saul, o primeiro rei de Israel, que o persegue com três mil homens escolhidos (v. 2). O cenário é o deserto de En-Gedi, uma região de rochedos e cavernas. Saul entra numa caverna \"para aliviar o ventre\" (v. 3), sem saber que Davi e seus homens estão no fundo dela. Os homens de Davi leem a situação como uma oportunidade dada por Deus. Neste relato, Saul é chamado de ‘ungido do SENHOR’ (v. 6): ‘ungido’ é quem foi separado por Deus, com óleo, para um cargo. O título do Salmo 57 liga esse poema a uma fuga de Saul numa caverna. Muitos leitores o associam a este episódio, embora o título não diga qual das cavernas foi.",
+   "ensinamento": [
+    "Os homens de Davi falam com uma lógica que soa religiosa: \"Eis o dia do qual o SENHOR lhe falou\" (v. 4). A oportunidade parece um sinal. Davi, porém, só corta \"a ponta do manto de Saul\" (v. 4), e logo depois a consciência o acusa (v. 5). Mesmo um gesto pequeno e escondido pesa nele. Nem toda porta aberta é um chamado para atravessá-la.",
+    "Davi explica sua recusa: \"Que o SENHOR me livre de fazer tal coisa ao meu senhor, o ungido do SENHOR\" (v. 6). Ele não esconde que Saul anda à caça da sua vida (v. 11) e não finge que está tudo bem. Fala com o rei sem rodeios e entrega a causa a Deus: \"Que o SENHOR julgue entre mim e o senhor\" (v. 12). Entregar o julgamento a Deus não é calar nem ser ingênuo. É recusar o papel de juiz e carrasco ao mesmo tempo, e continuar pedindo justiça a quem pode dá-la.",
+    "O resultado é inesperado. Saul pergunta: \"É esta a sua voz, meu filho Davi?\" e chora (v. 16). Depois admite: \"Você é mais justo do que eu\" (v. 17). Nem sempre a bondade converte quem nos fere. Em 1 Samuel 26, Davi precisa poupar Saul outra vez, o que sugere que esse momento de choro não encerrou a perseguição. Mas aqui a contenção de Davi desarma, por um momento, o homem que o caçava. O Salmo 57 mostra de onde pode vir essa força: um refúgio em Deus, de quem se esconde numa caverna, mas confia nele (Sl 57:1)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo pede aos cristãos que não busquem vingança, mas deem lugar à ira de Deus. É o mesmo princípio que Davi pratica na caverna."
+    },
+    {
+     "ref": [
+      "PRO",
+      20,
+      22,
+      22
+     ],
+     "texto": "O provérbio aconselha a não dizer ‘eu retribuirei o mal’ e a esperar no SENHOR. Davi vive esse conselho, sem pagar o mal com o mal."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus ensina a amar os inimigos e a orar por quem nos persegue. A atitude de Davi com Saul aponta nessa direção."
+    },
+    {
+     "ref": [
+      "1SA",
+      26,
+      9,
+      9
+     ],
+     "texto": "Em outra ocasião, Davi poupa Saul de novo, e outra vez por ele ser o ungido do SENHOR. Mostra que a contenção não foi um impulso de um dia, mas um jeito de viver, e que a perseguição continuou depois do choro de Saul."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos Salmos têm um título que os liga a um momento da vida de Davi, como o Salmo 57. Esses títulos fazem parte do texto hebraico, mas estudiosos debatem se vieram do próprio autor ou de quem organizou os salmos depois."
+   },
+   "pergunta": "Onde você é tentado a fazer justiça com as próprias mãos, e o que mudaria se entregasse isso a Deus?",
+   "pergunta_grupo": "Como distinguir entre buscar justiça e agir por vingança? O que Davi nos mostra sobre isso?",
+   "pratica": "Pense em alguém que lhe fez mal. Hoje, em vez de ensaiar uma resposta dura, ore o Salmo 57:1 pedindo refúgio e entregue a situação a Deus.",
+   "oracao": "Deus, tu conheces quem me magoou e o quanto isso dói. Guarda a minha mão e a minha língua de tomar o que é teu. Sê o meu refúgio até o desastre passar. Ensina-me a confiar na tua justiça. Amém.",
+   "frase": "Que o SENHOR julgue entre mim e o senhor. (1Sm 24:12)"
+  },
+  {
+   "titulo": "Como caíram os valentes",
+   "passagem": [
+    "2SA",
+    1,
+    17,
+    27
+   ],
+   "chave": [
+    "2SA",
+    1,
+    26
+   ],
+   "apoio": [],
+   "abertura": "Davi recebe a notícia de que Saul morreu. Saul, o rei que, pelo que o livro de Samuel conta, havia ameaçado a vida dele. A reação de Davi não é um suspiro de alívio nem um canto de vitória. É um poema de luto. Veja o que ele escolhe dizer, e o que escolhe calar.",
+   "contexto": "Pelo contexto do capítulo, Saul e Jônatas morreram em batalha contra os filisteus. O poema cita o monte Gilboa (v. 21) e as cidades filisteias de Gate e Asquelom (v. 20). Davi recebe a notícia no início de 2 Samuel 1. O texto diz que ele \"lamentou com esta lamentação\" (v. 17) e mandou que ensinassem o cântico aos filhos de Judá (v. 18). O cântico está escrito no livro de Jasar, uma obra antiga que conhecemos apenas por citações. Davi poderia ter feito um discurso de vitória. Em vez disso, compõe uma canção para o povo guardar de memória. O luto, aqui, vira um ato público e compartilhado.",
+   "ensinamento": [
+    "O primeiro gesto de Davi é pedir silêncio sobre a dor de Israel: \"Não contem isso em Gate. Não publiquem nas ruas de Asquelom\" (v. 20). Os versos explicam o motivo: para que as filhas dos filisteus não se alegrem. Davi não quer que os inimigos de Israel festejem. Para ele, a queda do rei e de seu filho é uma perda do povo. O poema não transforma a morte de Saul em motivo de orgulho.",
+    "Depois vem o que Davi escolhe lembrar: \"Saul e Jônatas eram amáveis e agradáveis em suas vidas\" (v. 23), \"mais velozes que as águias\" e \"mais fortes que os leões\". Uma leitura possível é que ele não finge que tudo foi simples e escolhe nomear o que havia de bom. O texto não declara os sentimentos dele, mas o poema mostra o que ele decidiu dizer. Honrar alguém com quem a relação foi difícil pode começar assim: dizer a verdade sobre o que foi digno, sem mentir sobre o resto.",
+    "O lamento chega ao tom pessoal com Jônatas: \"Estou angustiado por você, meu irmão Jônatas. Você foi muito agradável para mim\" (v. 26). O poema fica mais íntimo, e Davi fala diretamente com o amigo, cujo amor lhe parecia maravilhoso. O refrão \"Como caíram os valentes\" volta nos v. 19, 25 e 27, como um sino que toca de novo. O luto não se resolve em uma frase. Ele pede repetição, palavras e lugar para ser dito."
+   ],
+   "palavra_chave": {
+    "termo": "Lamentação (hebraico qinah)",
+    "texto": "A palavra hebraica qinah costuma ser entendida como canto fúnebre, um poema feito para chorar os mortos. Em português, o v. 17 diz que Davi \"lamentou com esta lamentação\", o que já mostra um canto com forma própria. Isso sugere que o luto, na Bíblia, também pode ser expresso como poesia: tem forma, ritmo e destino."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1SA",
+      18,
+      1,
+      1
+     ],
+     "texto": "Diz que a alma de Jônatas se uniu à de Davi e que ele passou a amá-lo como à sua própria alma. O lamento do v. 26 nasce dessa amizade."
+    },
+    {
+     "ref": [
+      "1SA",
+      24,
+      6,
+      6
+     ],
+     "texto": "Davi chama Saul de \"o ungido do SENHOR\" e recusa estender a mão contra ele. Esse respeito pelo ungido ajuda a entender o tom honrado do lamento."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      15,
+      15
+     ],
+     "texto": "Paulo escreve: \"Chorem com os que choram\". Davi faz isso em forma de poesia e convida o povo a chorar junto."
+    },
+    {
+     "ref": [
+      "PRO",
+      24,
+      17,
+      17
+     ],
+     "texto": "\"Não se alegre quando o seu inimigo cair.\" O lamento de Davi combina com esse princípio: ele não celebra a queda de Saul e pede que os filisteus também não festejem."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O livro de Jasar, citado no v. 18, é uma obra antiga que não conhecemos por inteiro. Entre as menções conhecidas estão esta e Josué 10:13, que também pergunta: \"Isso não está escrito no livro de Jasar?\" Por isso não dá para dizer o que mais ele continha."
+   },
+   "pergunta": "Quem você precisa honrar, mesmo que a relação tenha sido difícil? O que havia de verdadeiro e bom nessa pessoa?",
+   "pergunta_grupo": "Por que é importante dar palavras e forma pública ao luto, como Davi faz ao mandar ensinar o cântico?",
+   "pratica": "Escreva três ou quatro linhas sobre alguém que você perdeu. Inclua algo bom e verdadeiro que você reconhece nessa pessoa, mesmo se a relação foi complicada.",
+   "oracao": "Deus, tu conheces as perdas que carrego e as relações que não consegui resolver. Ensina-me a chorar com honestidade e a lembrar o que foi bom. Dá-me um coração que não festeja a queda de ninguém. Amém.",
+   "frase": "Como caíram os valentes, e pereceram as armas de guerra! (2Sm 1:27)"
+  },
+  {
+   "titulo": "Dançar diante da arca",
+   "passagem": [
+    "2SA",
+    6,
+    12,
+    23
+   ],
+   "apoio": [
+    [
+     "2SA",
+     7,
+     12,
+     16
+    ],
+    [
+     "PSA",
+     24,
+     7,
+     10
+    ]
+   ],
+   "abertura": "Quase todo mundo conhece a vergonha de parecer ridículo. Neste texto, um rei dança diante de todo o povo e não se importa com o que vão dizer. Repare em quem o vê, e de que janela.",
+   "contexto": "A arca era o símbolo da presença de Deus entre Israel. Davi a leva para Jerusalém, chamada aqui de ‘cidade de Davi’, depois de ela ficar na casa de Obede-Edom, que Deus abençoou por causa da arca (v. 12). A cena é uma festa pública: sacrifícios, trombetas, gritos de alegria (v. 13-15). Davi está vestido com um éfode de linho, provavelmente uma veste mais simples do que a de um rei (v. 14). Mical, filha de Saul, olha pela janela e vê a cena (v. 16). Saul foi o rei anterior, de quem Deus tirou o reino. A tensão entre as duas casas, a de Saul e a de Davi, aparece na conversa que vem depois.",
+   "ensinamento": [
+    "O texto diz que Davi dançava \"com todas as suas forças\" (v. 14). Não é uma alegria contida, medida para agradar quem olha. Ele sacrifica, salta e abençoa o povo. Depois reparte pão, bolo de tâmaras e bolo de passas com homens e mulheres (v. 19). A alegria dele diante de Deus vira generosidade com todos.",
+    "Mical olha pela janela e \"ela o desprezou em seu coração\" (v. 16). Ela vê a cena de fora, sem participar. Quando ele volta para casa, ela o confronta com ironia (v. 20). A resposta de Davi vai ao centro: foi \"diante do SENHOR\" que ele celebrou, e foi o Senhor quem o escolheu (v. 21). Ele diz que será ainda mais humilhado aos próprios olhos, mas que será honrado pelas servas de quem Mical falou (v. 22). Muitos leitores veem aí alguém para quem a plateia que importa é Deus. O texto termina com uma nota dura: Mical não teve filhos (v. 23). O texto não explica a causa, e leitores discordam sobre o sentido dessa frase.",
+    "No capítulo seguinte, Deus promete a Davi uma descendência e um trono que será \"estabelecido para sempre\" (2Sm 7:16). O texto anterior mostra que Davi pensava em construir uma casa para Deus (2Sm 7:2), e Deus responde prometendo uma casa a Davi. Cristãos de diferentes tradições leem essa promessa como apontando para Jesus, descendente de Davi. A alegria de Davi, então, não é só emoção: ela acontece diante de um Deus que se aproxima e se compromete."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      24,
+      7,
+      10
+     ],
+     "texto": "O salmo fala de portas que se levantam para o \"Rei da glória\". Muitos leitores o associam a cenas como a entrada da arca em Jerusalém, mas o texto não afirma isso. Em todo caso, ele celebra a chegada do Senhor como um acontecimento para se festejar."
+    },
+    {
+     "ref": [
+      "2SA",
+      7,
+      12,
+      16
+     ],
+     "texto": "Deus promete estabelecer o trono de Davi \"para sempre\" (v. 13 e 16). É a base da esperança num rei descendente dele. O contexto imediato, em 7:1-2, mostra Davi pensando em uma casa para Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      150,
+      4,
+      4
+     ],
+     "texto": "O salmo manda louvar a Deus \"com tamborim e dança\". Mostra que a dança de Davi combina com o convite do salmo a louvar com o corpo."
+    },
+    {
+     "ref": [
+      "1SA",
+      16,
+      7,
+      7
+     ],
+     "texto": "O Senhor diz que \"não vejo como o homem vê\": o homem olha a aparência, mas Deus olha o coração. Isso ajuda a entender por que Davi não se preocupa com a janela de Mical."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      32,
+      33
+     ],
+     "texto": "O anjo diz a Maria que o Senhor Deus lhe dará \"o trono de Davi, seu pai\". O Novo Testamento liga a promessa feita a Davi a Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto diz que Mical não teve filhos, mas não diz por quê. Alguns leitores veem um castigo de Deus. Outros veem uma consequência da separação entre os dois. Como a Bíblia não explica, é mais honesto deixar a pergunta em aberto."
+   },
+   "pergunta": "O que impede você de se alegrar diante de Deus por inteiro: o medo do olhar dos outros ou algo mais?",
+   "pergunta_grupo": "Como nossa comunidade pode acolher formas diferentes de alegria e louvor sem desprezar quem se expressa de outro jeito?",
+   "pratica": "Hoje, reserve cinco minutos a sós. Ponha uma música de louvor e responda a Deus com o corpo: levante as mãos, cante alto ou dance, sem se preocupar com ninguém.",
+   "oracao": "Senhor, tu és o Rei da glória e te aproximas de mim. Livra-me do medo de parecer ridículo diante dos outros. Que minha alegria em ti seja inteira e generosa com quem está perto. Amém.",
+   "frase": "Davi dançava diante do SENHOR com todas as suas forças. (2Sm 6:14)",
+   "chave": [
+    "2SA",
+    6,
+    14
+   ]
+  },
+  {
+   "titulo": "No tempo em que os reis vão à guerra",
+   "passagem": [
+    "2SA",
+    11,
+    1,
+    15
+   ],
+   "chave": [
+    "2SA",
+    11,
+    1
+   ],
+   "apoio": [],
+   "abertura": "Esta é uma das cenas mais duras da vida de Davi. Não há monstro na história, só um homem com poder demais e limites de menos. Leia devagar e repare quantas vezes Davi envia alguém: o poder aparece nos verbos.",
+   "contexto": "Davi é o rei amado, o pastor que virou herói. Mas o texto abre com um contraste: era o tempo em que os reis saem à guerra, e Davi enviou Joabe, \"Mas Davi ficou em Jerusalém\" (v. 1). Enquanto o exército sitia Rabá, o rei está em casa. Bate-Seba aparece primeiro como filha de Eliã e esposa de Urias, um soldado que está na guerra (v. 3). Na cena do banho e da convocação, ela não diz nada; sua única fala no trecho é curta: \"Estou grávida\" (v. 5). Quem tem o poder de agir, na cena, é o rei.",
+   "ensinamento": [
+    "O pecado começa com um olhar e vira ação: Davi viu, \"mandou perguntar\" e \"enviou mensageiros\" (v. 3-4). Alguém lhe diz quem ela é: esposa de Urias. A informação está ali, e ele segue assim mesmo. O texto diz que Davi a mandou trazer e que ela veio. O texto não descreve o que Bate-Seba sentiu nem se pôde recusar. Por isso, muitos leitores entendem a cena como abuso de poder de um rei sobre uma mulher, e não como sedução. Essa é uma leitura, mas o texto dá apoio a ela: quase todos os verbos de iniciativa são de Davi, e o narrador não acusa Bate-Seba de nada.",
+    "Depois vem a tentativa de esconder. Davi chama Urias de volta e o manda para casa (v. 8). O texto não diz por quê, mas, depois do v. 5, muitos leitores veem aí uma tentativa de fazer a gravidez parecer filha do marido. Urias recusa: a arca, Israel e Judá estão em tendas, e ele não vai comer, beber e se deitar com a esposa (v. 11). O soldado mostra mais lealdade do que o rei. Davi então o embriaga (v. 13), mas Urias ainda não desce para casa. Cada plano que falha pede um plano pior.",
+    "O ponto mais sombrio chega pela manhã: Davi escreve uma carta e a envia \"pelas mãos de Urias\" (v. 14). O próprio homem leva a própria sentença. A ordem é colocá-lo na linha de frente e depois recuar, \"para que ele seja ferido e morra\" (v. 15). Um pecado puxou outro, e cada um foi maior que o anterior. O texto não termina aqui, e a tradição bíblica não deixa isso sem resposta. Mas a lição de hoje é um alerta: esconder um erro quase sempre custa mais caro do que confessá-lo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      13,
+      15
+     ],
+     "texto": "Os Dez Mandamentos proíbem matar e cometer adultério. Nestes versículos Davi deita-se com a esposa de outro homem (v. 4) e depois ordena a morte de Urias (v. 15). A morte ainda é só planejada no trecho, mas a ordem já foi dada."
+    },
+    {
+     "ref": [
+      "DEU",
+      17,
+      18,
+      20
+     ],
+     "texto": "A Lei pede que o rei leia a Torá todos os dias, para que seu coração não se exalte sobre os irmãos. Ao lado desse ideal, a cena de 2 Samuel 11 mostra um rei que usa o poder de enviar e mandar para si mesmo. A comparação é uma leitura, não algo dito no texto de Samuel."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      1,
+      4
+     ],
+     "texto": "O título do salmo o liga a Davi, depois de ele ter se deitado com Bate-Seba. Ele mostra o caminho de volta: reconhecer a falta (\"O meu pecado está sempre diante de mim\") e pedir misericórdia."
+    },
+    {
+     "ref": [
+      "PRO",
+      28,
+      13,
+      13
+     ],
+     "texto": "O provérbio diz que quem esconde os seus pecados não prospera, mas quem os confessa e abandona encontra misericórdia. É o oposto do que Davi faz nesta cena, em que cada plano para esconder cria outro."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Urias é chamado de ‘o heteu’. Muitos estudiosos entendem que isso indica origem estrangeira, mas é uma inferência. A explicação comum para o nome ‘Urias’ é ‘Javé é minha luz’, o que sugeriria que ele adorava o Deus de Israel; essa etimologia não aparece no texto. Muitos leitores notam o contraste entre a fidelidade desse soldado e a infidelidade do rei."
+   },
+   "pergunta": "Onde o poder que você tem, em casa, no trabalho ou na igreja, pode ferir alguém sem que você perceba?",
+   "pergunta_grupo": "Por que é tão tentador esconder um erro em vez de confessá-lo? O que ajuda uma comunidade a ser um lugar seguro para dizer a verdade?",
+   "pratica": "Hoje, pense em uma pessoa que depende de uma decisão sua. Pergunte a ela, com sinceridade, como está sendo ouvida, e escute sem se defender.",
+   "oracao": "Deus, tu vês o que eu faço e o que escondo. Livra-me de usar meu poder para me servir. Dá-me coragem de dizer a verdade cedo, antes que um erro puxe outro. Que eu proteja quem é frágil. Amém.",
+   "frase": "Davi escreveu uma carta a Joabe e a enviou pelas mãos de Urias. (2Sm 11:14)"
+  },
+  {
+   "titulo": "Você é esse homem",
+   "passagem": [
+    "2SA",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "PSA",
+     32,
+     1,
+     5
+    ]
+   ],
+   "abertura": "É fácil enxergar a injustiça nos outros e demorar a vê-la em nós. Natã sabia disso. Em vez de acusar o rei de frente, contou uma história simples sobre uma ovelhinha. Repare no que acontece quando a verdade chega por um caminho que o coração não esperava.",
+   "contexto": "Antes deste capítulo, Davi tomou Bate-Seba, esposa de Urias, e mandou Urias para a morte na guerra (2Sm 11). Passou-se um tempo sem que ninguém o confrontasse. Então o SENHOR envia Natã, um profeta, que fala com o rei. Natã não começa com acusações. Conta uma parábola de dois homens: um rico, com muitos rebanhos, e um pobre, que só tinha uma pequena cordeira, criada como filha. Um pastor como Davi entendia bem esse tipo de afeto. A reação dele vem rápida e firme (v. 5-6).",
+   "ensinamento": [
+    "Davi se indigna: \"o homem que fez isso merece morrer!\" (v. 5). Ele julga com paixão e com justiça, mas ainda sem perceber que está julgando a si mesmo. Natã responde com quatro palavras: \"Você é esse homem!\" (v. 7). Em seguida, o profeta lembra o que Deus já havia dado a Davi: o trono, a livração das mãos de Saul, a casa de Israel e de Judá. O pecado não nasceu da falta. Nasceu de alguém que tinha muito e quis mais. Natã também nomeia o que Davi fez a Urias (v. 9), sem suavizar.",
+    "Depois vêm as consequências anunciadas: a espada na casa de Davi e o mal que surgiria de dentro da própria família (v. 10-12). O que foi feito em segredo seria exposto. Então a cena muda de ritmo. Davi diz apenas: \"Pequei contra o SENHOR.\" (v. 13). Sem desculpas, sem culpar a pressão do cargo ou a pessoa ao lado. E a resposta de Natã é imediata: \"O SENHOR também perdoou o seu pecado. Você não morrerá.\" (v. 13). O perdão é real e não demora.",
+    "Mesmo assim, o v. 14 mostra que perdão não apaga todas as consequências. A criança morreria, e o texto liga isso ao fato de o ato ter dado motivo para os inimigos do SENHOR blasfemarem. É uma passagem dura, e cristãos de diferentes tradições a leem com cuidado e com perguntas. O que ela deixa claro é que Deus perdoa de verdade e que as marcas do erro podem continuar. O Salmo 32 parece falar de quem viveu algo assim: enquanto Davi se calou, seus ossos definharam (v. 3). Quando reconheceu o pecado, veio o alívio (v. 5)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      32,
+      5,
+      5
+     ],
+     "texto": "\"Reconheci o meu pecado a ti. Não escondi a minha iniquidade.\" É o outro lado da cena com Natã: a confissão de Davi vista de dentro, com a paz que ela trouxe."
+    },
+    {
+     "ref": [
+      "PSA",
+      32,
+      3,
+      4
+     ],
+     "texto": "\"Quando me calei, meus ossos definharam.\" O salmo descreve o peso de esconder a culpa, algo que ajuda a entender o tempo em que Davi ficou em silêncio."
+    },
+    {
+     "ref": [
+      "PRO",
+      28,
+      13,
+      13
+     ],
+     "texto": "Quem esconde as transgressões não prospera, mas quem as confessa e abandona alcança misericórdia. O provérbio resume o caminho que Davi percorre diante de Natã."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      9,
+      9
+     ],
+     "texto": "João afirma que, se confessamos os nossos pecados, Deus é fiel e justo para nos perdoar. A confissão de Davi aponta para essa mesma promessa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "Muitos leitores associam o Salmo 32 a este episódio, e algumas tradições o contam entre os chamados salmos penitenciais. O texto do salmo, porém, não cita Natã nem Bate-Seba, então essa ligação vem da leitura da tradição, não de uma afirmação do próprio salmo."
+   },
+   "pergunta": "Quem tem liberdade para lhe dizer uma verdade difícil, e como você costuma reagir quando ela vem?",
+   "pergunta_grupo": "Por que é mais fácil enxergar o erro nos outros do que em nós? O que ajuda uma comunidade a corrigir alguém com verdade e cuidado?",
+   "pratica": "Pense em uma pessoa de confiança que pode lhe falar com franqueza. Hoje, peça a ela uma opinião sincera sobre algo em que você tem dificuldade, e ouça sem se defender.",
+   "oracao": "Senhor, tira de mim a pressa de me defender. Dá-me ouvidos para a verdade e coragem para dizer: pequei. Cura o que está escondido em mim e ensina-me a viver na alegria de quem foi perdoado. Amém.",
+   "frase": "Davi disse: Pequei contra o SENHOR. E o perdão veio ao seu encontro. (2Sm 12:13)",
+   "chave": [
+    "2SA",
+    12,
+    13
+   ]
+  },
+  {
+   "titulo": "Meu filho Absalão",
+   "passagem": [
+    "2SA",
+    18,
+    24,
+    33
+   ],
+   "apoio": [
+    [
+     "PSA",
+     3,
+     1,
+     6
+    ]
+   ],
+   "abertura": "A batalha foi vencida. O trono está salvo. Mas o homem que espera notícias à porta da cidade não pergunta pelo reino. Ele pergunta por um filho. Esta cena mostra que há dores que nenhuma vitória apaga.",
+   "contexto": "Absalão, filho de Davi, se levantou contra o pai e tomou para si o apoio de muita gente em Israel. Davi fugiu de Jerusalém, e o Salmo 3 traz a oração dessa fuga, segundo o título do salmo. Agora os exércitos se enfrentaram, e Davi espera o resultado sentado entre as duas portas da cidade (v. 24). A sentinela vê corredores chegando. Davi lê cada sinal com esperança: se o homem corre sozinho, \"há boas notícias em sua boca\" (v. 25). Os mensageiros chegam um a um, e os dois falam em vitória. Davi, porém, quer saber outra coisa.",
+   "ensinamento": [
+    "O primeiro mensageiro, Aimaás, diz: \"Tudo está bem.\" E louva a Deus pela vitória (v. 28). Davi não pergunta pelo exército nem pelos inimigos. Pergunta: \"O jovem Absalão está bem?\" (v. 29). Aimaás desvia, diz que viu um tumulto e que não sabe o que era. Dá para notar que Davi ouve a vitória como notícia de outra pessoa. A pergunta dele é a de um pai.",
+    "O segundo mensageiro, o cuxita, traz a mesma notícia de vitória, e Davi repete a mesma pergunta (v. 32). A resposta vem em forma de desejo: que os inimigos do rei fiquem \"como aquele jovem\". Davi entende. Então \"o rei ficou muito comovido, e subiu ao quarto por cima da porta da cidade, e chorou\" (v. 33). Ele não discursa nem comemora. Sobe sozinho e chora.",
+    "O grito de Davi repete o nome: \"Meu filho Absalão! Meu filho, meu filho Absalão!\" (v. 33). É o jeito de quem não consegue largar a palavra. Ele diz ainda: \"Quem me dera ter morrido em seu lugar.\" O Salmo 3 mostra que Davi sabia clamar a Deus na fuga e confiar que o SENHOR o sustentava (Sl 3:3-5). Aqui, a confiança convive com um luto que não se resolve com argumentos. A fé não pede que a gente administre a dor depressa. Ela deixa o pai chorar, e Deus ouve."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      3,
+      3,
+      3
+     ],
+     "texto": "\"Mas tu, SENHOR, és um escudo ao meu redor, minha glória, e aquele que levanta a minha cabeça.\" Na fuga, Davi se apoia em Deus como escudo. É a mesma voz que, na porta da cidade, se quebra em choro."
+    },
+    {
+     "ref": [
+      "PSA",
+      3,
+      5,
+      5
+     ],
+     "texto": "\"Eu me deitei e dormi. Acordei, pois o SENHOR me sustenta.\" O salmo mostra a confiança de Davi no meio da crise familiar. Ela não depende de ele estar bem por dentro."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      15,
+      15
+     ],
+     "texto": "Paulo escreve: \"Chorem com os que choram\". A cena de Davi lembra que o choro tem lugar na vida de fé, e que a comunidade pode acompanhá-lo em vez de apressá-lo."
+    },
+    {
+     "ref": [
+      "JHN",
+      11,
+      35,
+      35
+     ],
+     "texto": "\"Jesus chorou.\" O versículo mostra que o choro diante da morte não é falta de fé. O próprio Jesus chora diante do túmulo de um amigo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O título do Salmo 3 liga o poema à fuga de Davi diante de Absalão. Muitos estudiosos veem nesses títulos uma antiga tradição de leitura dos salmos, e por isso o salmo costuma ser lido junto com esta história."
+   },
+   "pergunta": "Que luto você precisa chorar em vez de administrar?",
+   "pergunta_grupo": "Por que é tão difícil deixar alguém chorar sem tentar consertar a dor? Como a nossa comunidade pode acompanhar quem sofre por alguém da família?",
+   "pratica": "Reserve dez minutos hoje, sozinho, para nomear diante de Deus uma dor de família que você tem empurrado. Se quiser, leia em voz alta o Salmo 3:3-5 e depois fique em silêncio.",
+   "oracao": "Senhor, tu conheces as dores da minha casa. Eu muitas vezes as organizo em vez de chorá-las. Ensina-me a entregar a ti o que não consigo resolver. Sê escudo para mim e levanta a minha cabeça. Amém.",
+   "frase": "Meu filho Absalão! Meu filho, meu filho Absalão! (2Sm 18:33)",
+   "chave": [
+    "2SA",
+    18,
+    33
+   ]
+  }
+ ],
+ "cover": "lira",
+ "deuterocanonico": false
+}

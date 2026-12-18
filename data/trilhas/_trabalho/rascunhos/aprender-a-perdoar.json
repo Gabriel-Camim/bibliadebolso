@@ -1,0 +1,535 @@
+{
+ "slug": "aprender-a-perdoar",
+ "title": "Aprender a perdoar",
+ "family": "necessidades",
+ "description": "Seis leituras sobre perdão dado e recebido, com um passo prático em cada dia. Perdoar não quer dizer fingir que não doeu nem voltar a conviver com quem machuca.",
+ "need": "Uma mágoa antiga, uma ofensa que ainda dói, um pedido de perdão que você precisa fazer.",
+ "introducao": "Perdoar é uma das coisas mais difíceis que a fé pede, e uma das mais mal-entendidas. Perdoar não é fingir que não doeu, nem esquecer, nem voltar a conviver com quem continua machucando. É soltar o direito à vingança e entregar o caso a Deus, às vezes muitas vezes por dia. Esta trilha passa por seis textos, de José diante dos irmãos às palavras de Jesus na cruz, e olha o perdão pelos dois lados: o que recebemos e o que somos chamados a dar. Em cada dia há um passo prático, pequeno, para começar a sair do lugar.",
+ "levar": [
+  "Entender que perdoar não é negar o mal nem aceitar abuso.",
+  "Lembrar o perdão recebido como fonte para perdoar.",
+  "Dar passos concretos para pedir e oferecer perdão."
+ ],
+ "category": "relacoes",
+ "icon": "path",
+ "colors": [
+  "#5a3b2e",
+  "#7d5946",
+  "#f5e1d3"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você viu José chorar diante dos irmãos, um pai correr, um rei confessar e Jesus pedir perdão pelos que o crucificavam. Perdoar continua sendo um caminho, não um botão. Dê hoje o próximo passo, mesmo pequeno, e deixe o resto nas mãos de Deus.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "José diante dos irmãos",
+   "passagem": [
+    "GEN",
+    50,
+    15,
+    21
+   ],
+   "chave": [
+    "GEN",
+    50,
+    20
+   ],
+   "apoio": [
+    [
+     "GEN",
+     45,
+     4,
+     5
+    ]
+   ],
+   "abertura": "Perdoar costuma parecer um gesto rápido e limpo. Esta cena mostra algo mais humano. Um homem poderoso ouve um pedido de perdão, chora, diz com clareza o que foi feito e ainda assim escolhe não se vingar. Repare nas palavras dele.",
+   "contexto": "Jacó, o pai, acabou de morrer. Os irmãos de José o venderam anos antes, e José acabou no Egito, onde chegou a uma posição de grande poder. Agora eles temem que José se vingue, já que o pai morreu: \"Pode ser que José nos odeie\" (v. 15). Por isso mandam um recado em nome de Jacó e depois se prostram diante dele (v. 16-18). Em Gênesis 45:4-5, quando se revelou a eles, José havia dito que Deus o enviara adiante para preservar vidas. Agora, anos depois, o medo dos irmãos reaparece, e José responde de novo.",
+   "ensinamento": [
+    "Primeiro, um detalhe fácil de passar: \"José chorou quando lhe falaram\" (v. 17). O texto não diz que ele ficou irritado nem que se fez de forte. Ele chorou. O texto não explica o motivo, mas talvez o pedido dos irmãos tenha tocado numa ferida que ainda existia. Perdoar não começa fingindo que não doeu. Começa permitindo que a dor apareça.",
+    "Depois vêm as palavras que não amenizam nada: \"vocês planejaram o mal contra mim, mas Deus o planejou para o bem\" (v. 20). José chama o ato dos irmãos de mal. Ele não diz que foi um mal-entendido nem que não foi nada. Só depois de nomear o que aconteceu, ele fala do que Deus fez a partir disso. Isso não justifica o que os irmãos fizeram. Mostra que o mal não teve a última palavra. Antes, ele já tinha dito: \"Não tenham medo, pois estou eu no lugar de Deus?\" (v. 19). Com essa pergunta, José parece recusar o papel de juiz e carrasco. Talvez ele não precise carregar o peso de acertar as contas.",
+    "O perdão dele também vira cuidado concreto: \"Eu sustentarei vocês e as suas crianças\" (v. 21). E o texto conclui que ele \"os consolou e lhes falou com bondade\". O perdão aqui tem choro, verdade, limite de quem não se põe no lugar de Deus e bondade nas palavras e nas ações. Para quem está começando esse caminho, o primeiro passo é admitir o que doeu, sem pressa e sem culpa."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "GEN",
+      45,
+      4,
+      5
+     ],
+     "texto": "Anos antes, José se apresentou como \"seu irmão, a quem vocês venderam para o Egito\" e disse que Deus o enviara para preservar vidas. Ele já nomeava o que tinha acontecido e via a mão de Deus nisso. Em Gênesis 50 a mesma leitura reaparece, agora diante do medo dos irmãos."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      19
+     ],
+     "texto": "Paulo escreve: \"Não busquem vingança para si mesmos\", e deixa a justiça nas mãos de Deus. É uma atitude parecida com a de José ao perguntar se está no lugar de Deus."
+    },
+    {
+     "ref": [
+      "MAT",
+      18,
+      21,
+      22
+     ],
+     "texto": "Pedro pergunta quantas vezes deve perdoar o irmão que pecar contra ele. Jesus responde com \"setenta vezes sete\", o que mostra que o perdão não é medido em contas. Ao lado disso, a cena de José mostra um perdão que escolhe não retribuir o mal, mesmo quando o medo e a dor voltam."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      32,
+      32
+     ],
+     "texto": "Paulo pede bondade e perdão como Deus perdoou em Cristo. José fala \"com bondade\" aos irmãos, e é assim que o perdão ganha forma."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto não diz se Jacó realmente deixou aquele recado ou se os irmãos o inventaram por medo. Alguns leitores acham que foi uma invenção, outros que foi um pedido real. O texto não resolve a dúvida, e o foco fica na resposta de José."
+   },
+   "pergunta": "Qual dor você ainda não admitiu com todas as letras, e que talvez precise ser dita antes de qualquer perdão?",
+   "pergunta_grupo": "Como podemos acolher alguém que pede perdão sem negar o mal que foi feito e sem tomar o lugar de juiz?",
+   "pratica": "Escreva em duas frases o que doeu, sem suavizar. Depois leia Gn 50:19-20 devagar e ofereça essa dor a Deus em oração.",
+   "oracao": "Deus, tu conheces o que me feriu, mesmo o que tenho vergonha de dizer. Ajuda-me a chorar, a nomear a dor com verdade e a não ocupar o teu lugar. Ensina-me a falar com bondade e a caminhar para o perdão. Amém.",
+   "frase": "Não tenham medo, pois estou eu no lugar de Deus? (Gn 50:19)"
+  },
+  {
+   "titulo": "Dívida grande, dívida pequena",
+   "passagem": [
+    "MAT",
+    18,
+    21,
+    35
+   ],
+   "chave": [
+    "MAT",
+    18,
+    22
+   ],
+   "apoio": [
+    [
+     "COL",
+     3,
+     13,
+     13
+    ]
+   ],
+   "abertura": "Perdoar uma vez já custa. Perdoar de novo custa mais ainda. Pedro faz a pergunta que muita gente faz em silêncio: até onde vai isso? Jesus responde com uma história sobre duas dívidas e sobre o que acontece quando esquecemos o que já recebemos.",
+   "contexto": "Pedro propõe sete vezes, número que soava generoso, talvez o limite de quem quer ser bom (v. 21). Jesus responde com \"setenta vezes sete\" (v. 22), expressão que sugere que o perdão não se leva na conta. Depois conta uma parábola sobre um rei que acerta as contas com seus servos. Dez mil talentos era uma quantia enorme, muito acima do que uma pessoa comum poderia juntar na vida. Cem denários era dinheiro real, mas pequeno em comparação: em geral se entende que equivalia a cerca de cem dias de trabalho de um diarista. A distância entre os dois valores é o coração da história.",
+   "ensinamento": [
+    "O primeiro servo deve uma quantia impossível de pagar. Mesmo assim, pede: \"tenha paciência comigo, e eu lhe pagarei tudo!\" (v. 26). A promessa não é realista, e o rei sabe disso. A resposta dele vai além do pedido: \"teve compaixão dele, soltou-o e perdoou-lhe a dívida\" (v. 27). O servo pediu prazo e recebeu perdão. Ele recebeu muito mais do que soube pedir.",
+    "Logo depois, o mesmo homem encontra um colega que lhe devia cem denários. Ele o agarra pelo pescoço e exige pagamento (v. 28). O colega diz quase as mesmas palavras que ele tinha dito ao rei: \"Tenha paciência comigo, e eu lhe pagarei!\" (v. 29). Só que desta vez o pedido era razoável, e mesmo assim foi negado (v. 30). O que o primeiro servo não enxergou foi o tamanho da própria dívida. Quem esquece o quanto foi perdoado passa a cobrar dos outros com dureza.",
+    "Os outros servos ficam tristes e contam tudo ao senhor (v. 31). O rei chama o servo e pergunta: \"Você não devia também ter tido misericórdia do seu companheiro de serviço, assim como eu tive misericórdia de você?\" (v. 33). A pergunta não nega que o colega devia. Ela mostra que quem vive de misericórdia é chamado a oferecê-la. O v. 35 é sério, e cristãos de diferentes tradições o leem com ênfases variadas. Em todas, a mensagem é que o perdão recebido não deve parar em nós. Perdoar de coração não significa fingir que não doeu, e sim soltar a cobrança."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      12,
+      12
+     ],
+     "texto": "O salmo diz que Deus afastou de nós as nossas transgressões, tão longe quanto o oriente está do ocidente. É a imagem de uma dívida enorme tirada de cima de quem a devia."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      32,
+      32
+     ],
+     "texto": "Paulo pede que sejamos bondosos e compassivos, perdoando-nos mutuamente, assim como Deus nos perdoou em Cristo. É a mesma lógica da parábola: o perdão recebido ensina o perdão dado."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      12,
+      12
+     ],
+     "texto": "No Pai-Nosso pedimos: \"Perdoa-nos as nossas dívidas, assim como nós também perdoamos aos nossos devedores.\" A parábola mostra essa linha do Pai-Nosso em forma de história."
+    },
+    {
+     "ref": [
+      "LUK",
+      17,
+      3,
+      4
+     ],
+     "texto": "Jesus fala de perdoar o irmão que peca e se arrepende, mesmo que volte sete vezes no dia. Reforça que o perdão não vive de contagem."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Um talento era uma medida de peso usada para metais, e dez mil talentos soa como uma quantia enorme, muito além do que se juntava na vida. Muitos estudiosos entendem que Jesus exagera de propósito, para mostrar que a dívida do primeiro servo era impagável."
+   },
+   "pergunta": "Que dívida sua com Deus você costuma esquecer quando alguém lhe deve algo?",
+   "pergunta_grupo": "O que ajuda uma pessoa a perdoar sem fingir que a ofensa não doeu?",
+   "pratica": "Pense em alguém que lhe deve um pedido de desculpas. Antes de dormir, reze por essa pessoa e peça a Deus ajuda para soltar a cobrança, ainda que aos poucos.",
+   "oracao": "Pai, tu me perdoaste uma dívida que eu nunca poderia pagar. Quando eu me prender ao que os outros me devem, lembra-me da tua misericórdia. Ensina-me a perdoar de coração, com paciência e sem contar vezes. Amém.",
+   "frase": "Assim como Cristo perdoou vocês, façam vocês também. (Cl 3:13)"
+  },
+  {
+   "titulo": "O pai que corre",
+   "passagem": [
+    "LUK",
+    15,
+    11,
+    24
+   ],
+   "chave": [
+    "LUK",
+    15,
+    20
+   ],
+   "apoio": [
+    [
+     "PSA",
+     103,
+     8,
+     13
+    ]
+   ],
+   "abertura": "Perdoar é difícil quando a pessoa ainda nem pediu perdão. Nesta parábola, o pai se move antes de o filho dizer uma palavra. Leia e repare no que ele faz primeiro, e no que ele deixa para depois.",
+   "contexto": "Jesus conta esta história a quem criticava a sua convivência com pecadores. É a terceira parábola de uma sequência sobre algo perdido e reencontrado. O filho mais novo pede a sua parte dos bens, viaja para um país distante e desperdiça tudo (v. 12-13). Vem a fome, e ele acaba apascentando porcos (v. 15). O texto não comenta o que isso significava, mas muitos estudiosos lembram que o porco era um animal impuro na Lei de Moisés (Lv 11:7). Por isso, cuidar deles costuma ser lido como sinal de que o filho chegou bem baixo. É nesse fundo que a história vira: ele decide voltar e já ensaia o que dirá ao pai (v. 18-19). O que acontece na estrada surpreende quem ouve.",
+   "ensinamento": [
+    "A virada começa com uma expressão simples: \"quando caiu em si\" (v. 17). O filho percebe onde está e lembra que na casa do pai há pão com fartura. Seu plano é pedir para ser tratado como empregado. A motivação parece misturada: fome e algum arrependimento. A parábola não exige um coração perfeito para começar a volta.",
+    "O centro da cena vem depois: \"estando ele ainda longe, seu pai o viu e, movido de compaixão, correu, lançou-se ao seu pescoço e o beijou\" (v. 20). O pai o viu de longe, o que sugere alguém que olhava a estrada. Ele corre, abraça e beija antes de qualquer explicação. O filho ainda diz seu discurso (v. 21), mas o pai já agiu. A ordem importa: primeiro o acolhimento, depois as palavras.",
+    "Em seguida o pai pede a melhor veste, um anel e sandálias, e manda preparar a festa (v. 22-23). Esses gestos devolvem ao filho o lugar de filho, não de empregado. O salmo ajuda a ler a cena: Deus \"não acusará para sempre\" (Sl 103:9) e tem compaixão como um pai (Sl 103:13). Perdoar, aqui, não finge que nada aconteceu. A dor foi real, o pecado foi real. Mas o pai escolhe não manter o filho à distância. Então a pergunta nos alcança: como recebemos quem volta?"
+   ],
+   "palavra_chave": {
+    "termo": "Compaixão (grego splanchnízomai)",
+    "texto": "A expressão \"movido de compaixão\" (v. 20) traduz um verbo grego que, segundo os dicionários, vem de uma palavra para as entranhas, a parte mais funda do corpo. Por isso é lido como uma compaixão sentida por dentro, que leva a agir. Aqui ela vem antes de qualquer palavra do filho: o pai vê, sente e corre."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "\"Como um pai tem compaixão de seus filhos, assim o SENHOR tem compaixão dos que o temem.\" O salmo diz em uma linha o que a parábola mostra em cena."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      12,
+      12
+     ],
+     "texto": "\"Tão longe quanto o oriente está do ocidente, assim ele afastou de nós as nossas transgressões.\" Na parábola, o pai não deixa o erro do filho ocupar o lugar da festa: manda trazer veste, anel e sandálias (v. 22). O salmo dá nome a essa atitude: Deus afasta de nós as transgressões."
+    },
+    {
+     "ref": [
+      "GEN",
+      33,
+      4,
+      4
+     ],
+     "texto": "Esaú correu ao encontro de Jacó, abraçou-o, lançou-se ao seu pescoço e o beijou. O leitor pode lembrar essa cena ao ver o pai de Lucas 15:20, que faz gestos parecidos. É um paralelo possível, não algo que o texto afirme."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      8,
+      8
+     ],
+     "texto": "Paulo escreve que Cristo morreu por nós quando ainda éramos pecadores. Como o pai que corre, Deus age antes de qualquer discurso nosso."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O título ‘filho pródigo’ não está no texto de Lucas: veio da tradição de leitura e de tradução da parábola. ‘Pródigo’ quer dizer ‘quem gasta sem medida’. Alguns leitores sugerem que o pai também é generoso sem medida, mas isso é uma leitura, não uma afirmação do texto."
+   },
+   "pergunta": "Quando alguém volta arrependido, você espera o discurso completo ou consegue dar o primeiro passo, como o pai?",
+   "pergunta_grupo": "O que muda na maneira de acolher quem nos feriu se o acolhimento vem antes das palavras de arrependimento?",
+   "pratica": "Pense em uma pessoa de quem você se afastou. Leia o v. 20 e escolha um gesto pequeno de aproximação: uma mensagem, uma oração por ela ou um primeiro passo.",
+   "oracao": "Pai, obrigado por me ver de longe e vir ao meu encontro. Ensina-me a dar o primeiro passo com quem me feriu. Cura em mim o que precisa de cura e faz de mim alguém que acolhe. Amém.",
+   "frase": "Estando ele ainda longe, seu pai o viu e correu. (Lc 15:20)"
+  },
+  {
+   "titulo": "Pedir perdão",
+   "passagem": [
+    "PSA",
+    51,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "2SA",
+     12,
+     13,
+     13
+    ]
+   ],
+   "abertura": "Pedir perdão é difícil porque tira de nós as defesas. Sem desculpa, sem culpar ninguém, sem o 'mas'. O Salmo 51 é uma oração assim: de quem errou de verdade e diz isso por inteiro. Vale reparar no que ele pede e em que ordem.",
+   "contexto": "O título do salmo liga a oração ao momento em que o profeta Natã veio a Davi, depois de ele ter se deitado com Bate-Seba. Segundo o relato de 2 Samuel 12, Davi reconhece diante de Natã: \"Pequei contra o SENHOR.\" (2Sm 12:13). O salmo é lido, na tradição, como o que Davi teria rezado depois. Estudiosos discutem se foi ele mesmo quem o compôs, mas o texto ficou como modelo para quem precisa voltar a Deus depois de um erro grave. Ele foi pensado para o canto e a oração do povo, por isso serve também a nós.",
+   "ensinamento": [
+    "O primeiro pedido vem antes de qualquer explicação: \"Tem misericórdia de mim, ó Deus\" (v. 1). Davi não começa com o que o levou àquilo, nem com o que os outros fizeram. Ele se apoia no \"amor leal\" de Deus, não no próprio mérito. Depois vêm três verbos de limpeza: apagar, lavar, purificar (v. 1-2). Pedir perdão começa por reconhecer que não conseguimos limpar sozinhos o que fizemos.",
+    "Em seguida, vem a confissão sem rodeios: \"Pois eu conheço as minhas transgressões. O meu pecado está sempre diante de mim.\" (v. 3). Não há 'mas' nem atenuante. No v. 4, ele diz: \"Contra ti, e só contra ti, eu pequei\". Isso não apaga o dano feito a outras pessoas. Mostra que, no fundo, todo erro grave também fere a relação com Deus, e que Davi aceita que Deus tenha razão ao julgar. Ele não negocia a pena nem se defende.",
+    "Só depois o salmo pede coisas novas: \"Cria em mim um coração puro, ó Deus. Renova dentro de mim um espírito reto.\" (v. 10). Ele não pede apenas que o passado seja esquecido, pede mudança por dentro. E pede para não ser lançado fora da presença de Deus (v. 11) e para recuperar a alegria (v. 12). A ordem ajuda: primeiro a verdade sobre o que foi feito, depois o perdão, depois a renovação. Para nós, pedir perdão a alguém pode seguir um caminho parecido: dizer o que fizemos, sem desculpas, e então buscar reparar e mudar."
+   ],
+   "palavra_chave": {
+    "termo": "Amor leal (hebraico hesed)",
+    "texto": "A expressão \"amor leal\" (v. 1) traduz a palavra hebraica hesed. Ela fala de uma fidelidade firme, que se mantém no compromisso mesmo quando o outro falha. Davi não apela à sua conduta, e sim a esse caráter de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "2SA",
+      12,
+      13,
+      13
+     ],
+     "texto": "Davi diz a Natã: \"Pequei contra o SENHOR.\" É a mesma confissão curta e direta do salmo, sem desculpa, e a resposta de Natã mostra que Deus perdoou."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      12,
+      12
+     ],
+     "texto": "O salmista diz que Deus afasta de nós as nossas transgressões, o que responde ao pedido de apagar e limpar feito no Salmo 51."
+    },
+    {
+     "ref": [
+      "PSA",
+      32,
+      5,
+      5
+     ],
+     "texto": "Aqui alguém também reconhece o pecado e não encobre a iniquidade, e então é perdoado. Confessar traz alívio, não só peso."
+    },
+    {
+     "ref": [
+      "1JN",
+      1,
+      9,
+      9
+     ],
+     "texto": "João diz que, se confessamos os nossos pecados, Deus é fiel e justo para nos perdoar. Reforça a ideia de que o caminho passa pela confissão honesta."
+    },
+    {
+     "ref": [
+      "EZK",
+      36,
+      26,
+      26
+     ],
+     "texto": "Deus promete dar um coração novo e um espírito novo. Faz eco ao pedido de Davi por um coração puro no v. 10."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O título do salmo liga a oração ao episódio com Natã e Bate-Seba. Essa indicação faz parte da tradição que acompanha o texto, e muitos leitores a aceitam, mas estudiosos debatem como os títulos dos salmos foram incluídos."
+   },
+   "pergunta": "Existe algo que você tem explicado ou justificado por tempo demais, quando poderia apenas reconhecer?",
+   "pergunta_grupo": "O que muda quando um pedido de perdão vem sem 'mas'? Como podemos acolher quem pede assim?",
+   "pratica": "Pense em alguém a quem você deve um pedido de perdão. Escreva duas frases sem 'mas' e sem culpar ninguém: o que você fez e que sente muito. Depois, se for possível, diga a essa pessoa.",
+   "oracao": "Deus de amor leal, tenho misericórdia a pedir. Mostra-me o que preciso reconhecer, sem desculpas. Lava o que não consigo limpar sozinho. Dá-me coragem para reparar o que feri e um coração renovado para recomeçar. Amém.",
+   "frase": "Cria em mim um coração puro, ó Deus. (Sl 51:10)",
+   "chave": [
+    "PSA",
+    51,
+    10
+   ]
+  },
+  {
+   "titulo": "Palavras na cruz",
+   "passagem": [
+    "LUK",
+    23,
+    32,
+    34
+   ],
+   "chave": [
+    "LUK",
+    23,
+    34
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     59,
+     60
+    ]
+   ],
+   "abertura": "Perdoar é difícil quando a dor é grande e ninguém pediu desculpas. Nesta cena, Jesus está na cruz, em plena agonia, e a primeira coisa que ele diz não é uma queixa. É um pedido ao Pai. Repare em quem ele inclui nessa oração.",
+   "contexto": "Lucas conta que dois criminosos eram levados com Jesus para serem mortos (v. 32). A execução acontece no lugar chamado ‘A Caveira’, com um criminoso de cada lado (v. 33). Crucificar era um castigo público e cruel, feito para humilhar. É nesse cenário que Jesus fala. Há uma nota importante: alguns manuscritos antigos não trazem o versículo 34. Estudiosos discutem se as palavras foram acrescentadas depois ou omitidas por algum copista. Muitas Bíblias mantêm o versículo, e ele combina com o restante do Evangelho de Lucas, que insiste no perdão e na misericórdia.",
+   "ensinamento": [
+    "Jesus começa com uma palavra: \"Pai\". Mesmo na cruz, ele fala com Deus como quem fala com alguém próximo. Depois vem o pedido: \"Pai, perdoa-lhes, pois eles não sabem o que estão fazendo\" (v. 34). Ele não finge que o mal não aconteceu. Está sendo crucificado, e isso é real. Mas ele entrega os agressores a Deus em vez de pedir o troco.",
+    "Quem são os \"lhes\"? O texto não restringe. No cenário estão aqueles que o crucificavam (v. 33) e, logo em seguida, os que repartem as vestes dele (v. 34). Cristãos de diferentes tradições entendem a abrangência desse pedido de maneiras variadas, mas todos notam o essencial: ele ora a favor de quem lhe faz mal. E aponta uma razão: eles não sabem o que fazem. Isso não apaga a culpa, mas pede misericórdia para quem age sem enxergar.",
+    "Perdoar, nessa cena, não é sentir que tudo está bem. É decidir não se prender ao desejo de vingança e entregar a justiça a Deus. Paulo aponta o mesmo caminho quando pede que deixemos lugar à ira de Deus (Rm 12:19). Depois, a história de Estêvão mostra que esse gesto pode ser imitado: ele ora por quem o apedreja, pedindo ao Senhor: \"não lhes imputes este pecado\" (At 7:60)."
+   ],
+   "palavra_chave": {
+    "termo": "Perdoar (grego aphiēmi)",
+    "texto": "O verbo grego por trás de \"perdoa-lhes\" (v. 34) costuma ser ligado à ideia de ‘deixar ir’ ou ‘liberar’, e também aparece com o sentido de perdoar. Seu uso varia conforme o contexto, por isso vale ler o sentido pela cena: aqui, Jesus pede a Deus que não mantenha contra eles o que fazem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      7,
+      59,
+      60
+     ],
+     "texto": "Estêvão ora: \"Senhor, não lhes imputes este pecado!\". Na hora da própria morte, ele ecoa o pedido de Jesus por quem o fere."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      27,
+      28
+     ],
+     "texto": "Jesus ensinou a amar os inimigos e a orar por aqueles que os maltratam. Na cruz, ele vive o que tinha ensinado."
+    },
+    {
+     "ref": [
+      "ROM",
+      12,
+      19,
+      21
+     ],
+     "texto": "Paulo orienta a não buscar vingança e a vencer o mal com o bem. É o caminho que Jesus mostra no v. 34."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      32,
+      32
+     ],
+     "texto": "Paulo pede que sejamos bondosos e compassivos, perdoando-nos mutuamente, assim como Deus nos perdoou em Cristo. O perdão que recebemos é o modelo do que damos."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      18,
+      18
+     ],
+     "texto": "O salmo diz: \"Eles dividem as minhas vestes entre si. Eles lançam sortes sobre a minha roupa.\" Lucas registra cena parecida logo depois da oração de Jesus (v. 34), e muitos leitores ouvem aí um eco do salmo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns manuscritos antigos de Lucas não trazem a oração do v. 34. Estudiosos seguem divididos sobre a origem desse trecho. Por isso algumas Bíblias o colocam entre colchetes ou com nota de rodapé."
+   },
+   "pergunta": "Quem, na sua vida, você ainda não conseguiu soltar? Que primeiro passo pequeno seria possível hoje?",
+   "pergunta_grupo": "O que muda quando perdoar é visto como entregar a justiça a Deus, e não como fingir que nada aconteceu?",
+   "pratica": "Hoje, diga a Deus o nome de alguém que o feriu. Repita devagar: ‘Pai, perdoa-lhe’. Não precisa sentir nada; basta começar.",
+   "oracao": "Pai, tu viste o que me fizeram e conheces a minha dor. Ensina-me a soltar o que me prende, como Jesus soltou na cruz. Cuida de quem me feriu e cuida de mim. Dá-me um coração que aprenda a perdoar. Amém.",
+   "frase": "Pai, perdoa-lhes, pois eles não sabem o que estão fazendo. (Lc 23:34)"
+  },
+  {
+   "titulo": "Vestir-se de bondade",
+   "passagem": [
+    "COL",
+    3,
+    12,
+    14
+   ],
+   "apoio": [
+    [
+     "EPH",
+     4,
+     31,
+     32
+    ]
+   ],
+   "abertura": "Perdoar não costuma acontecer num único momento de coragem. Muitas vezes é um hábito que se aprende aos poucos. Paulo usa uma imagem simples: trocar de roupa. Hoje, pense em qual peça está faltando no seu guarda-roupa.",
+   "contexto": "Paulo escreve aos cristãos de Colossos, uma cidade da Ásia Menor, lembrando que a vida deles mudou por causa de Cristo. Pouco antes, ele fala em despir o velho modo de viver (Cl 3:9-10). Agora vem a parte de vestir algo novo. Note a ordem: primeiro Paulo lembra quem eles são, ‘eleitos de Deus, santos e amados’. Só depois pede atitudes. O comportamento nasce da identidade recebida, não de um esforço para merecer amor. E o conselho é dirigido a uma comunidade, não a pessoas isoladas: é um convívio que precisa de paciência.",
+   "ensinamento": [
+    "O verbo do v. 12 é \"Revistam-se\". Roupa se escolhe e se coloca todos os dias. Podemos entender que Paulo não trata o perdão como um sentimento que simplesmente aparece, mas como uma escolha que se faz de propósito. Compaixão, bondade, humildade, mansidão e perseverança formam o conjunto. Não é preciso sentir tudo isso para começar. Muitas vezes o gesto pode vir antes, e o sentimento chegar depois.",
+    "Depois vem o ponto mais difícil: \"suportando uns aos outros e perdoando uns aos outros, se alguém tiver queixa contra outro\" (v. 13). Paulo é realista. Ele supõe que haverá queixas, e não finge que ninguém erra. Perdoar não é dizer que não doeu. É decidir não viver da dívida do outro. O modelo é claro: \"assim como Cristo perdoou vocês, façam vocês também\". Quem foi perdoado é chamado a perdoar. Em Efésios, o mesmo pedido aparece junto de uma lista do que deve ser deixado de lado: amargura, fúria, ira, gritaria e calúnia (Ef 4:31).",
+    "Por fim, Paulo fecha o conjunto: \"Acima de todas essas coisas, andem em amor, que é o vínculo da perfeição\" (v. 14). Como ilustração, pense num cinto que prende as peças de roupa e não deixa que se soltem: o texto diz apenas ‘vínculo’, mas a imagem ajuda. Sem amor, a bondade pode virar boa educação e a paciência pode virar aguentar calado. Perdoar não significa voltar a confiar de imediato, nem aceitar de novo o que fere. Significa entregar a Deus a cobrança e abrir espaço para que algo novo comece, no ritmo que a situação permitir."
+   ],
+   "palavra_chave": {
+    "termo": "Perdoar (grego charizomai)",
+    "texto": "O verbo usado em \"perdoando uns aos outros\" (v. 13) é da mesma família de charis, ‘graça’. O contexto, em que o perdão segue o exemplo de Cristo, mostra o perdão como um gesto generoso, e não como um acerto de contas."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EPH",
+      4,
+      31,
+      32
+     ],
+     "texto": "Efésios repete a ideia: afastar a amargura e a ira e ser bondoso e compassivo, perdoando-se mutuamente, assim como Deus perdoou em Cristo. O mesmo modelo aparece em outra carta de Paulo."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      14,
+      15
+     ],
+     "texto": "Jesus declara uma condição: se perdoarmos as ofensas dos outros, o Pai celestial também nos perdoará; se não perdoarmos, o Pai também não perdoará as nossas. É uma palavra séria, que mostra o peso que Jesus dá ao perdão entre as pessoas."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      36,
+      36
+     ],
+     "texto": "Jesus pede que sejamos misericordiosos, assim como o Pai também é misericordioso. A compaixão de Colossenses tem raiz no jeito de Deus agir."
+    },
+    {
+     "ref": [
+      "ROM",
+      13,
+      10,
+      10
+     ],
+     "texto": "Paulo diz que o amor é o cumprimento da lei. Combina com Colossenses, em que o amor é o vínculo da perfeição."
+    },
+    {
+     "ref": [
+      "GAL",
+      3,
+      27,
+      27
+     ],
+     "texto": "Paulo fala de quem foi batizado em Cristo como alguém que se revestiu de Cristo. A imagem da roupa aparece de novo, ligada à nova identidade."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos ligam a linguagem de despir e vestir ao costume de trocar de roupa no batismo. Outros veem apenas uma imagem de mudança de vida. O texto de Colossenses não afirma essa ligação, então ela fica como uma leitura possível."
+   },
+   "pergunta": "Das virtudes do v. 12, qual falta mais em você hoje: compaixão, bondade, humildade, mansidão ou perseverança?",
+   "pergunta_grupo": "Como a comunidade pode ajudar quem está tentando perdoar sem pressioná-lo nem fingir que a dor não existe?",
+   "pratica": "Escolha uma virtude do v. 12 e uma conversa concreta desta semana. Decida de antemão como vai praticá-la, por exemplo ouvindo sem interromper.",
+   "oracao": "Pai, obrigado por me amares antes que eu pudesse merecer. Ajuda-me a tirar a amargura e a vestir a bondade, a paciência e o perdão. Dá-me coragem para uma conversa difícil e um coração disposto a recomeçar. Amém.",
+   "frase": "Assim como Cristo perdoou vocês, façam vocês também. (Cl 3:13)",
+   "chave": [
+    "COL",
+    3,
+    13
+   ]
+  }
+ ],
+ "cover": "encontro",
+ "deuterocanonico": false
+}
