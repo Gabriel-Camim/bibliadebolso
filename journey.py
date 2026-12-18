@@ -26,7 +26,7 @@ bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
 # Intervalos de revisão, em dias, para cada caixa do baralho (método de Leitner).
 INTERVALS = (1, 2, 4, 8, 16, 32, 64)
-XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10, "aula": 10, "curso_done": 30}
+XP = {"verse_read": 10, "plan_day": 15, "mood": 5, "memo_add": 5, "memo_review": 5, "quests": 15, "nfc": 5, "trail_done": 30, "memo_game": 5, "oracao_grupo": 2, "momento_dia": 10, "aula": 10, "curso_done": 30, "caminho": 15}
 # Os 66 livros canônicos usados nas perguntas "de que livro é este versículo?".
 CANON = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM "
          "EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH "
@@ -156,7 +156,7 @@ def award(kind, ref="", xp=None, detail=""):
     created = bool(getattr(cursor, "rowcount", 1))
     g.pop("_journey", None)
     forget_summary(user["id"])
-    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game"}:
+    if created and kind in {"verse_read", "quiz", "memo_add", "memo_review", "memo_game", "caminho"}:
         _maybe_complete_quests(user["id"])
     if created:
         import achievements
@@ -168,7 +168,7 @@ def _quest_state(user_id, day):
     kinds = {row[0] for row in get_db().execute(
         "SELECT DISTINCT kind FROM journey_events WHERE user_id=? AND day=?", (user_id, day.isoformat()))}
     return {"read": "verse_read" in kinds, "quiz": "quiz" in kinds,
-            "memo": bool(kinds & {"memo_add", "memo_review", "memo_game"}), "bonus": "quests" in kinds}
+            "memo": bool(kinds & {"memo_add", "memo_review", "memo_game", "caminho"}), "bonus": "quests" in kinds}
 
 
 def _maybe_complete_quests(user_id):
@@ -334,7 +334,7 @@ def next_due_text(user_id):
 
 WEEKDAYS = ("seg", "ter", "qua", "qui", "sex", "sáb", "dom")
 WEEKDAY_NAMES = ("segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo")
-MISSION_KINDS = {"read": {"verse_read"}, "quiz": {"quiz"}, "memo": {"memo_add", "memo_review", "memo_game"}}
+MISSION_KINDS = {"read": {"verse_read"}, "quiz": {"quiz"}, "memo": {"memo_add", "memo_review", "memo_game", "caminho"}}
 
 
 def _missions(kinds):
@@ -456,8 +456,14 @@ def mark_read():
 @bp.get("/praticar")
 def practice():
     import praticar
-    return render_template("praticar.html", moods=MOODS, rate_url=url_for("journey.memo_rate"),
-                           **praticar.context(current_user()))
+    return render_template("praticar.html", **praticar.context(current_user()))
+
+
+@bp.get("/praticar/caminhada")
+def practice_walk():
+    """A caminhada abre em tela cheia sobre o Praticar; este endereço existe para o histórico e para recarregar."""
+    import praticar
+    return render_template("praticar.html", autostart=True, **praticar.context(current_user()))
 
 
 @bp.get("/humor")
@@ -567,19 +573,32 @@ def memo_rate():
         verse_id = int(payload.get("verse_id"))
     except (TypeError, ValueError):
         abort(400)
-    user = current_user()
-    row = get_db().execute("SELECT box FROM memo_cards WHERE user_id=? AND verse_id=?",
-                           (user["id"], verse_id)).fetchone()
-    if row is None:
+    result = rate_card(current_user()["id"], verse_id, grade)
+    if result is None:
         abort(404)
-    box = {"again": 0, "hard": max(row[0] - 1, 0), "good": min(row[0] + 1, len(INTERVALS) - 1),
-           "easy": min(row[0] + 2, len(INTERVALS) - 1)}[grade]
-    due = today() + timedelta(days=INTERVALS[box] if grade != "again" else 1)
+    box, due, xp = result
+    return jsonify(ok=True, box=box, next=due.isoformat(), xp=xp)
+
+
+def next_box(box, grade):
+    """Caixa e próxima revisão depois de uma nota (método de Leitner). Usado também pelo Caminho (visitante)."""
+    box = {"again": 0, "hard": max(box - 1, 0), "good": min(box + 1, len(INTERVALS) - 1),
+           "easy": min(box + 2, len(INTERVALS) - 1)}[grade]
+    return box, today() + timedelta(days=INTERVALS[box] if grade != "again" else 1)
+
+
+def rate_card(user_id, verse_id, grade):
+    """Aplica a nota ao cartão. Devolve (caixa, próxima revisão, pontos) ou None se o cartão não existe."""
+    row = get_db().execute("SELECT box FROM memo_cards WHERE user_id=? AND verse_id=?",
+                           (user_id, verse_id)).fetchone()
+    if row is None:
+        return None
+    box, due = next_box(row[0], grade)
     write_one("UPDATE memo_cards SET box=?, due_day=?, reviews=reviews+1 WHERE user_id=? AND verse_id=?",
-              (box, due.isoformat(), user["id"], verse_id))
-    forget_summary(user["id"])
+              (box, due.isoformat(), user_id, verse_id))
+    forget_summary(user_id)
     first = award("memo_review", verse_id)
-    return jsonify(ok=True, box=box, next=due.isoformat(), xp=XP["memo_review"] if first else 0)
+    return box, due, XP["memo_review"] if first else 0
 
 
 @bp.post("/memorizar/remover")

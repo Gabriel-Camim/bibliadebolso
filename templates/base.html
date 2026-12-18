@@ -6,7 +6,7 @@
    amigos, grupos, eventos e grupos de oração são da Comunidade). data-tab marca o que já está na barra de abas
    do celular, para o painel do menu não repetir. A Loja fica fora do topo do computador (lá ela é a sacola). #}
 {% set hoje_on = request.endpoint in ('journey.hoje','journey.journey_page') or request.blueprint == 'achievements' %}
-{% set praticar_on = request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.memo_game','journey.moods','journey.mood') %}
+{% set praticar_on = request.endpoint in ('journey.practice','journey.practice_walk','journey.quiz','journey.memorize','journey.deck','journey.memo_game','journey.moods','journey.mood') %}
 {% set comunidade_on = request.blueprint in ('social','friends','events') or request.endpoint in ('prayer.groups','prayer.group','prayer.group_join') %}
 {% set estudo_on = request.blueprint == 'study' or request.path == '/assinatura' %}
 {% macro nav_items(with_shop=True) %}

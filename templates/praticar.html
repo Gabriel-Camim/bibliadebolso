@@ -1,189 +1,95 @@
 {% extends "base.html" %}
-{% block title %}Praticar · bibliadebolso.com{% endblock %}
-{% block description %}Quiz do dia, memorização de versículos, jogos, trilhas de estudo e grupos de oração para treinar a Palavra em poucos minutos.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='praticar.css') }}">{% endblock %}
-{% macro quiz_box() -%}
-  <div class="pr-quiz" id="quiz-root" data-url="{{ url_for('journey.quiz_answer') }}">
-    <script type="application/json" id="quiz-data">{{ quiz_questions|tojson }}</script>
-    <div class="progress-dots" id="quiz-dots"></div>
-    <div id="quiz-stage" aria-live="polite">
-      <p class="muted">Carregando as perguntas…</p>
-      <noscript><a class="button" href="{{ url_for('journey.quiz') }}">Abrir o quiz</a></noscript>
-    </div>
-  </div>
-{%- endmacro %}
-{% macro tool(href, glyph, title, text, status=None) -%}
-  <li><a class="pr-tool" href="{{ href }}"><span class="pr-glyph">{{ icon(glyph, 18) }}</span>
-    <span class="pr-tool-body"><strong>{{ title }}</strong><span>{{ text }}</span></span>
-    {% if status %}<span class="pr-status">{{ status }}</span>{% endif %}</a></li>
+{% from '_mascots.html' import mascot %}
+{% block title %}Praticar · O Caminho da Galileia · bibliadebolso.com{% endblock %}
+{% block description %}Atravesse a Galileia de Nazaré a Jerusalém, um versículo por dia: complete, monte e guarde de cor a palavra dita em cada parada. Três minutos, sem precisar de conta.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='praticar.css') }}">
+<link rel="preload" as="image" href="{{ url_for('static', filename='colinas-galileia.webp') }}" fetchpriority="high">
+{% endblock %}
+{% macro side(href, glyph, title, text) -%}
+  <a class="cw-side-link" href="{{ href }}">{{ icon(glyph, 22) }}<span><b>{{ title }}</b><small>{{ text }}</small></span></a>
 {%- endmacro %}
 {% block content %}
-<div class="pr" data-focus="{{ 'visitante' if guest else focus }}">
-  <header class="pr-head">
-    <div>
-      <h1>Praticar</h1>
-      <p>{% if guest %}Teste o que você sabe com o quiz de hoje, sem precisar de conta.{% else %}Seu treino de hoje e o que você já guardou na memória.{% endif %}</p>
+<div class="cw" id="cw" data-guest="{{ '1' if guest else '0' }}"{% if autostart %} data-autostart="1"{% endif %}
+     data-static="{{ url_for('static', filename='') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
+  <script type="application/json" id="cw-data">{{ {"stops": stops, "state": state, "pals": pals, "route": route_name, "today": today}|tojson }}</script>
+
+  <header class="cw-hero">
+    <div class="cw-paint" aria-hidden="true"></div>
+    <div class="cw-hero-in">
+      <img class="cw-sheep" id="cw-sheep" src="{{ url_for('static', filename='personagens/ovelha-passo-1.webp') }}" alt="" width="344" height="300">
+      <h1 id="cw-title">{{ hero.title }}</h1>
+      <p class="cw-lead" id="cw-lead">{{ hero.lead }}</p>
+      <button class="cw-go" id="cw-go" type="button" data-action="{{ hero.action }}"><span id="cw-go-label">{{ hero.go }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <span class="cw-go-note" id="cw-note">{{ hero.note }}</span>
+      <noscript><p class="cw-lead">A caminhada precisa de JavaScript. Enquanto isso, o <a href="{{ url_for('journey.quiz') }}">quiz do dia</a> e a <a href="{{ url_for('journey.memorize') }}">memorização</a> funcionam.</p></noscript>
     </div>
-    {% if not guest %}
-    <div class="pr-week">
-      <p><strong>{{ week.count }} de 7 dias</strong> com treino nos últimos 7 dias</p>
-      <ol aria-label="Últimos 7 dias">
-        {% for d in week.days %}<li class="{{ 'on' if d.on }}{{ ' is-today' if d.today }}" title="{{ d.name }}{{ ': treinou' if d.on else ': sem treino' }}"><span aria-hidden="true">{{ d.letter }}</span><span class="visually-hidden">{{ d.name }}, {{ 'treinou' if d.on else 'sem treino' }}</span></li>{% endfor %}
-      </ol>
-    </div>
-    {% endif %}
   </header>
 
-  <div class="pr-main">
-    <section class="pr-focus" aria-labelledby="pr-focus-title">
-      {% if guest or focus == 'quiz' %}
-        <h2 id="pr-focus-title">Quiz do dia</h2>
-        <p class="pr-lead">Cinco perguntas, as mesmas para todo mundo hoje. Leva uns dois minutos.</p>
-        {{ quiz_box() }}
-        {% if guest %}<p class="pr-note">Sem conta, o quiz funciona, mas o resultado e os pontos não ficam guardados.</p>
-        {% elif due_total %}<p class="pr-note">Depois: {{ due_total }} {{ 'versículo espera' if due_total == 1 else 'versículos esperam' }} revisão. <a href="{{ url_for('journey.memorize') }}">Revisar agora</a></p>{% endif %}
-
-      {% elif focus == 'revisar' %}
-        <h2 id="pr-focus-title">Revisão rápida</h2>
-        <p class="pr-lead">{{ due_total }} {{ 'versículo espera' if due_total == 1 else 'versículos esperam' }} revisão. Tente lembrar pelas primeiras letras, confira e diga como foi.</p>
-        <div class="pr-review" id="pr-review" data-due="{{ due_total }}" data-rate-url="{{ rate_url }}">
-          <script type="application/json" id="pr-review-data">{{ due_cards|tojson }}</script>
-          <div id="pr-review-stage" aria-live="polite">
-            <p class="pr-ref">{{ due_cards[0].reference }}</p>
-            <p class="pr-verse">{{ due_cards[0].text }}</p>
-          </div>
-        </div>
-        <p class="pr-note">Prefere completar lacunas? <a href="{{ url_for('journey.memorize') }}">Abrir Memorizar</a></p>
-
-      {% elif focus == 'comecar' %}
-        <h2 id="pr-focus-title">Comece seu baralho</h2>
-        <p class="pr-lead">Você fez o quiz de hoje. Guarde um versículo para memorizar: o site agenda as revisões no tempo certo.</p>
-        <ul class="pr-starters">
-          {% for v in starters %}
-          <li><p class="pr-ref">{{ v.reference }}</p><p class="pr-verse">{{ v.text }}</p>
-            <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
-              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ v.id }}"><input type="hidden" name="next" value="{{ url_for('journey.practice') }}">
-              <button class="button secondary small" type="submit">{{ icon('plus',16) }} Guardar para memorizar</button></form></li>
-          {% endfor %}
-        </ul>
-
-      {% else %}
-        <h2 id="pr-focus-title">Treino de hoje feito</h2>
-        <p class="pr-lead">Quiz respondido e nenhum versículo vencido.{% if next_due %} A próxima revisão é {{ next_due }}.{% endif %}</p>
-        <div class="pr-next">
-          {% if trail %}
-          <a class="pr-next-link" href="{{ url_for('reading_plans.detail', slug=trail.slug, day=trail.day) }}">
-            <span class="pr-glyph">{{ icon('path', 18) }}</span>
-            <span><strong>Continuar {{ trail.title }}</strong><span>Dia {{ trail.day }} de {{ trail.total }}</span></span></a>
-          {% endif %}
-          {% if not played_today %}
-          <a class="pr-next-link" href="{{ url_for('journey.memo_game') }}">
-            <span class="pr-glyph">{{ icon('layers', 18) }}</span>
-            <span><strong>Jogar uma rodada</strong><span>Com os versículos do seu baralho</span></span></a>
-          {% endif %}
-          <a class="pr-next-link" href="{{ url_for('journey.moods') }}">
-            <span class="pr-glyph">{{ icon('heart', 18) }}</span>
-            <span><strong>Como estou hoje</strong><span>Passagens para o que você sente</span></span></a>
-        </div>
-      {% endif %}
-    </section>
-
-    {% if guest %}
-    <aside class="pr-side" aria-labelledby="pr-account-title">
-      <h2 id="pr-account-title">Com uma conta, o site guarda</h2>
-      <ul class="pr-keeps">
-        <li>{{ icon('flame', 18) }} Sua sequência de dias e seus pontos</li>
-        <li>{{ icon('layers', 18) }} Um baralho de versículos, com revisões agendadas</li>
-        <li>{{ icon('target', 18) }} O resultado dos seus quizzes e jogos</li>
-      </ul>
-      <div class="btn-row">
-        <a class="button" href="{{ url_for('accounts.signup', next=url_for('journey.practice')) }}">Criar conta</a>
-        <a class="button secondary" href="{{ url_for('accounts.login', next=url_for('journey.practice')) }}">Entrar</a>
+  <div class="cw-layout">
+    <aside class="cw-aside" aria-labelledby="cw-today-title">
+      <div class="cw-today" id="cw-today">
+        <h2 id="cw-today-title">Caminhada de hoje</h2>
       </div>
     </aside>
-    {% else %}
-    <aside class="pr-side" aria-label="Seu progresso">
-      <section class="pr-block">
-        <h2>Quiz</h2>
-        {% if quiz.today %}
-          <p class="pr-score"><span class="pr-grid" aria-hidden="true">{{ quiz.today.grid }}</span> <strong>{{ quiz.today.score }}/5</strong> hoje</p>
-        {% else %}<p class="pr-muted">Ainda não respondido hoje.</p>{% endif %}
-        {% if quiz.previous %}
-        <ul class="pr-rows">
-          {% for q in quiz.previous %}<li><span>{{ q.day }}</span><span class="pr-grid" aria-hidden="true">{{ q.grid }}</span><span>{{ q.score }}/5</span></li>{% endfor %}
-        </ul>
-        {% endif %}
-        {% if quiz.total %}<p class="pr-muted">{{ quiz.total }} {{ 'quiz feito' if quiz.total == 1 else 'quizzes feitos' }}{% if quiz.perfect %}, {{ quiz.perfect }} com 5/5{% endif %}.</p>{% endif %}
+
+    <div class="cw-mapcol">
+      <section class="cw-map" aria-labelledby="cw-map-title">
+        <div class="cw-map-head"><h2 id="cw-map-title">{{ route_name }}</h2><span id="cw-map-count">{{ (state.reached + 1) if state else 0 }} de {{ stop_count }} paradas</span></div>
+        <div class="cw-meter" aria-hidden="true"><i id="cw-meter"></i></div>
+        <div class="cw-board" id="cw-board">
+          <ol class="cw-fallback">
+            {% for s in stops %}<li><b>{{ s.name }}</b> · {{ s.scene }}</li>{% endfor %}
+          </ol>
+        </div>
       </section>
 
-      <section class="pr-block">
-        <h2>Baralho</h2>
-        {% if deck.total %}
-          <p><strong>{{ deck.total }}</strong> {{ 'versículo' if deck.total == 1 else 'versículos' }} em memorização{% if due_total %} · <strong>{{ due_total }}</strong> para revisar{% endif %}</p>
-          <div class="pr-bar" role="img" aria-label="{% for s in deck.stages %}{{ s.label }}: {{ s.count }}{{ '; ' if not loop.last }}{% endfor %}">
-            {% for s in deck.stages if s.count %}<i class="is-{{ s.slug }}" style="width:{{ s.share }}%"></i>{% endfor %}
-          </div>
-          <ul class="pr-legend">
-            {% for s in deck.stages %}<li class="is-{{ s.slug }}"><i aria-hidden="true"></i>{{ s.label }} <strong>{{ s.count }}</strong></li>{% endfor %}
-          </ul>
-          <p class="pr-muted">{% if next_due %}Próxima revisão {{ next_due }}. {% endif %}<a href="{{ url_for('journey.deck') }}">Ver baralho</a></p>
-        {% else %}
-          <p class="pr-muted">Nenhum versículo guardado ainda.</p>
-        {% endif %}
+      <section class="cw-block" aria-labelledby="cw-stones-title">
+        <h2 id="cw-stones-title">Pedras de memória</h2>
+        <p class="cw-sub">Cada parada deixa uma pedra com o versículo de lá. Quando ela junta poeira, o versículo volta na sua próxima caminhada, no dia certo para não esquecer.</p>
+        <div id="cw-stones"><p class="cw-empty">Nenhuma pedra ainda. A primeira fica em Nazaré, depois da sua primeira caminhada.</p></div>
       </section>
 
-      <section class="pr-block">
-        <h2>Jogos</h2>
-        {% if games %}
-        <ul class="pr-rows">
-          {% for game in games %}<li><span>{{ game.day }}</span><span>{{ game.name }}</span><span>{{ game.score }} {{ 'ponto' if game.score == '1' else 'pontos' }}</span></li>{% endfor %}
-        </ul>
-        <p class="pr-muted">Ficam registradas as partidas que chegam ao mínimo do modo.</p>
-        {% else %}
-        <p class="pr-muted">Nenhuma partida registrada ainda. <a href="{{ url_for('journey.memo_game') }}">Jogar</a></p>
-        {% endif %}
+      <section class="cw-block" aria-labelledby="cw-pals-title">
+        <h2 id="cw-pals-title">Companheiros de viagem</h2>
+        <p class="cw-sub">Os bichos do site aparecem nas paradas onde a Bíblia fala deles e seguem com você. Cada um traz uma ajuda para a caminhada.</p>
+        <div class="cw-pals" id="cw-pals">
+          {% for slug, p in pals.items() %}
+          <div class="cw-pal" data-pal="{{ slug }}">{{ mascot(slug, 64, locked=True) }}<div><b>{{ p.name }}</b><small>{{ p.help }}</small></div></div>
+          {% endfor %}
+        </div>
       </section>
-    </aside>
-    {% endif %}
+
+      <section class="cw-block" aria-labelledby="cw-side-title">
+        <h2 id="cw-side-title">À beira do caminho</h2>
+        <p class="cw-sub">Para quando você quer parar um pouco, sem andar no mapa.</p>
+        <nav class="cw-side" aria-label="Outras práticas">
+          {{ side(url_for('journey.moods'), 'heart', 'Parar na fonte', 'Como estou hoje: diga como você está e receba passagens para isso.') }}
+          {{ side('/momento', 'compass', 'O que estou passando', 'Uma situação difícil, passagens e uma oração curta.') }}
+          {{ side(url_for('journey.memo_game'), 'flame', 'Fogueira: jogos livres', 'Relâmpago, monte o versículo e revele em partes.') }}
+          {{ side(url_for('journey.quiz'), 'check', 'Quiz do dia', 'Cinco perguntas, as mesmas para todo mundo hoje.') }}
+          {{ side(url_for('journey.memorize'), 'layers', 'Revisar o baralho', 'Todos os versículos que você guardou, no dia certo de cada um.') }}
+          {{ side(url_for('reading_plans.index'), 'book', 'Trilhas de estudo', 'Um tema por vários dias, com pergunta e prática.') }}
+          {{ side('/estudar/' ~ study_verse, 'chat', 'Conversar sobre a parada', 'Estudo guiado com IA a partir de ' ~ study_ref ~ '.') }}
+          {{ side(url_for('prayer.groups'), 'users', 'Caminhar em grupo', 'Grupos de oração com quem está no mesmo caminho.') }}
+        </nav>
+      </section>
+    </div>
   </div>
 
-  <section class="pr-tools" aria-labelledby="pr-tools-title">
-    <h2 id="pr-tools-title" class="visually-hidden">Todas as ferramentas</h2>
-    <div class="pr-group">
-      <h3>Guardar na memória</h3>
-      <ul>
-        {{ tool(url_for('journey.memorize'), 'layers', 'Memorizar', 'Lacunas e revisões no tempo certo',
-                (due_total ~ ' para revisar') if (not guest and due_total) else None) }}
-        {{ tool(url_for('journey.memo_game'), 'star', 'Jogos de memorização', 'Relâmpago, monte o versículo e revele em partes',
-                'Jogou hoje' if (not guest and played_today) else None) }}
-        {% if not guest and deck.total %}{{ tool(url_for('journey.deck'), 'bookmark', 'Meu baralho', 'Os versículos que você está guardando', deck.total ~ '') }}{% endif %}
-      </ul>
+  <div class="cw-session" id="cw-session" role="dialog" aria-modal="true" aria-label="Caminhada" hidden>
+    <div class="cw-s-top">
+      <button class="cw-icon" id="cw-close" type="button" aria-label="Sair da caminhada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="cw-trail" id="cw-trail" aria-hidden="true"></div>
+      <button class="cw-icon" id="cw-sound" type="button" aria-pressed="false" aria-label="Som desligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6"/><path class="x" d="M17 9l4 6M21 9l-4 6"/></svg></button>
     </div>
-    <div class="pr-group">
-      <h3>Testar e aprofundar</h3>
-      <ul>
-        {{ tool(url_for('journey.quiz'), 'target', 'Quiz do dia', 'Cinco perguntas novas por dia',
-                'Feito hoje' if (not guest and quiz.today) else None) }}
-        {% if not guest and trail %}
-          {{ tool(url_for('reading_plans.detail', slug=trail.slug, day=trail.day), 'path', 'Trilhas de estudo', 'Continuar ' ~ trail.title, 'Dia ' ~ trail.day ~ ' de ' ~ trail.total) }}
-        {% else %}
-          {{ tool(url_for('reading_plans.index'), 'path', 'Trilhas de estudo', 'Caminhos por tema, com uma prática por dia') }}
-        {% endif %}
-        {{ tool(url_for('study.index'), 'spark', 'Estudo guiado', 'Converse com a IA sobre qualquer passagem') }}
-      </ul>
-    </div>
-    <div class="pr-group pr-heart">
-      <h3>Cuidar do coração</h3>
-      <ul>
-        {{ tool(url_for('helpme.home'), 'compass', 'O que estou passando', 'Um plano de 3 dias a partir de uma frase') }}
-        {{ tool(url_for('prayer.groups'), 'users', 'Grupos de oração', 'Pedidos só para quem você convida') }}
-      </ul>
-      <p class="pr-moods-title"><a href="{{ url_for('journey.moods') }}">Como estou hoje</a>: escolha um sentimento</p>
-      <ul class="pr-moods">
-        {% for m in moods %}<li><a href="{{ url_for('journey.mood', slug=m[0]) }}"><span aria-hidden="true">{{ m[2] }}</span> {{ m[1] }}</a></li>{% endfor %}
-      </ul>
-    </div>
-  </section>
+    <p class="visually-hidden" id="cw-progress" aria-live="polite"></p>
+    <div class="cw-stage" id="cw-stage"></div>
+    <div class="cw-feedback" id="cw-fb"><div class="cw-fb-in"><div class="cw-fb-msg" id="cw-fb-msg" role="status"></div><button class="cw-btn cw-primary" id="cw-fb-next" type="button">Continuar</button></div></div>
+    <div class="cw-toast" id="cw-toast" role="status"></div>
+  </div>
+
+  {% for slug in pals %}<template id="cw-m-{{ slug }}">{{ mascot(slug, 64, lit=True) }}</template>{% endfor %}
 </div>
 {% endblock %}
 {% block scripts %}<script defer src="{{ url_for('static', filename='praticar.js') }}"></script>{% endblock %}
