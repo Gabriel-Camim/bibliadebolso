@@ -508,7 +508,8 @@ def cmd_receive(args):
 def cmd_follow(args):
     client = _client()
     while True:
-        pending = [path.stem for path, record in _lot_records() if not record.get("recebido")]
+        # Registros do piloto antigo não têm "recebido" e já foram baixados.
+        pending = [path.stem for path, record in _lot_records() if record.get("recebido") is False]
         if not pending:
             print("Nenhum lote pendente.")
             return cmd_status(args)
