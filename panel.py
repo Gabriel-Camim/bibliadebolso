@@ -251,6 +251,10 @@ def public_profile(handle):
     since = db.execute("SELECT created_at FROM users WHERE id=? AND disabled=0", (profile["user_id"],)).fetchone()
     if since is None:
         abort(404)
+    # Com a comunidade ligada existe um perfil só: o da comunidade (publicações, amigos, conquistas).
+    from community import visible as community_visible
+    if community_visible():
+        return redirect(url_for("social.profile", handle=profile["handle"]))
     name = profile["display_name"] or "Leitor"
     streak = db.execute("SELECT count(DISTINCT day) FROM journey_events WHERE user_id=?", (profile["user_id"],)).fetchone()[0]
     return render_template("panel_public.html", p=profile, name=name, since=str(since["created_at"])[:4], days_active=streak,

@@ -6,7 +6,7 @@
 <section class="sp">
   
   <div class="sp-col">
-    <p class="sp-back"><a href="{{ url_for('social.feed') }}">← Comunidade</a></p>
+    <p class="sp-back">{% if p.group_slug %}<a href="{{ url_for('social.group', slug=p.group_slug) }}">← {{ p.group_name }}</a>{% else %}<a href="{{ url_for('social.feed') }}">← Comunidade</a>{% endif %}</p>
     {{ card(p, reasons, full=True) }}
     <section id="comentarios" class="sp-comments" aria-label="Comentários">
       <h2>Comentários</h2>

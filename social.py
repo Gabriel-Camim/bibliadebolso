@@ -530,7 +530,9 @@ def post_page(post_id):
         abort(404)
     comments = db.execute("""SELECT c.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av FROM post_comments c JOIN users u ON u.id=c.user_id LEFT JOIN user_profiles pr ON pr.user_id=c.user_id
                              WHERE c.post_id=? AND c.hidden=0 ORDER BY c.id LIMIT 200""", (post_id,)).fetchall()
-    return render_template("social_post.html", p=posts[0], comments=comments, reasons=REPORT_REASONS, section="feed",
+    # Publicação de grupo: a seção marcada e o "voltar" levam ao grupo, não ao início da comunidade.
+    return render_template("social_post.html", p=posts[0], comments=comments, reasons=REPORT_REASONS,
+                           section="grupos" if posts[0]["group_slug"] else "feed",
                            can_moderate=_is_moderator(db, posts[0], user))
 
 
@@ -541,6 +543,12 @@ def _visible_post(db, post_id, user):
     if row is None:
         abort(404)
     return row
+
+
+def _safe_back(fallback):
+    """Caminho de volta enviado pelo formulário, só se for deste site (evita mandar a pessoa para outro endereço)."""
+    back = request.form.get("voltar") or ""
+    return back if back.startswith("/") and not back.startswith(("//", "/\\")) and "\\" not in back else fallback
 
 
 def _json_or_back(payload, fallback):
@@ -675,7 +683,11 @@ def delete_post(post_id):
     with db:
         db.execute("DELETE FROM posts WHERE id=?", (post_id,))
     flash("Publicação apagada.")
-    return redirect(request.form.get("voltar") or url_for("social.feed"), code=303)
+    # Quem apaga de dentro da própria página da publicação não pode voltar para ela (não existe mais).
+    back = _safe_back(url_for("social.feed"))
+    if back.split("#")[0].split("?")[0] == url_for("social.post_page", post_id=post_id):
+        back = url_for("social.feed")
+    return redirect(back, code=303)
 
 
 @bp.post("/comunidade/c/<int:comment_id>/apagar")
@@ -707,7 +719,7 @@ def flag(kind, target_id):
         abort(404)
     flash("Denúncia recebida. Obrigado por cuidar da comunidade." if report(kind, target_id, request.form.get("reason"), request.form.get("note"))
           else "Você já denunciou isto. Vamos analisar.")
-    return redirect(request.form.get("voltar") or url_for("social.feed"), code=303)
+    return redirect(_safe_back(url_for("social.feed")), code=303)
 
 
 # ───────── perfis
