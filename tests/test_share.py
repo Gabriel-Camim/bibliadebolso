@@ -84,6 +84,17 @@ class ShareTest(unittest.TestCase):
         self.post("ana", f"/estudo/{cid}/compartilhar", acao="desligar")
         self.assertEqual(self.c["beto"].get(data["url"]).status_code, 404)
 
+    def test_cite_in_study_question(self):
+        found = self.c["ana"].get("/estudo/citar.json?q=Gênesis 1:1").get_json()
+        self.assertEqual(found["items"][0]["verse"], 1)
+        kinds = {k for k, _ in found["types"]}
+        self.assertIn("trilhas", kinds)
+        self.assertIn("publicacoes", kinds)                                   # ana tem 16+: vê a comunidade também
+        self.db("UPDATE social_prefs SET birthdate=NULL WHERE user_id=2")
+        kinds = {k for k, _ in self.c["ana"].get("/estudo/citar.json").get_json()["types"]}
+        self.assertNotIn("publicacoes", kinds)                                # sem idade informada: só o que é dela e do site
+        self.assertEqual(self.guest.get("/estudo/citar.json?q=x").status_code, 302)
+
 
 if __name__ == "__main__":
     unittest.main()

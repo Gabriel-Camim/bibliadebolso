@@ -95,10 +95,17 @@
         <div class="compose-box">
           <label class="visually-concealed" for="question">Sua mensagem para o guia de estudos</label>
           <button class="chat-mic" type="button" data-dictate hidden aria-pressed="false" aria-label="Falar em vez de digitar" title="Falar em vez de digitar">{{ glyph('mic',20) }}</button>
+          <button class="chat-mic chat-cite" type="button" data-cite-open aria-haspopup="dialog" aria-label="Citar algo do site" title="Citar algo do site">{{ glyph('quote',19) }}</button>
           <textarea id="question" name="question" rows="1" maxlength="3000" required placeholder="Pergunte sobre a passagem…">{{ draft }}</textarea>
           <button class="chat-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">{{ glyph('send',20) }}</button>
         </div>
       </form>
+      <dialog class="dm-cite" id="study-cite" aria-labelledby="study-cite-title" data-search="{{ url_for('study.cite_search') }}">
+        <header><h2 id="study-cite-title">Citar na pergunta</h2><button type="button" class="ss-x" data-cite-close aria-label="Fechar">×</button></header>
+        <label class="dm-cite-q"><span class="visually-concealed">Procurar</span><input type="search" placeholder="Procure um versículo (João 3:16), trilha, página do caderno…" autocomplete="off" data-cite-q></label>
+        <div class="dm-cite-types" role="radiogroup" aria-label="Tipo" data-cite-types></div>
+        <ul class="dm-cite-list" data-cite-list aria-live="polite"></ul>
+      </dialog>
       {% elif g.user.disabled %}<p class="expired-chat">O envio de perguntas está suspenso. Você pode reler as conversas salvas.</p>{% endif %}
       <p class="guide-disclosure"><span id="study-status" role="status"></span><a href="/sobre">A IA pode errar. Confira as passagens.</a></p>
     </div>
@@ -155,4 +162,4 @@
 </dialog>
 {% endif %}
 {% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='study.js') }}"></script><script defer src="{{ url_for('static', filename='study_voice.js') }}"></script><script defer src="{{ url_for('static', filename='realtime.js') }}"></script>{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='study.js') }}"></script><script defer src="{{ url_for('static', filename='study_voice.js') }}"></script><script defer src="{{ url_for('static', filename='realtime.js') }}"></script><script defer src="{{ url_for('static', filename='study_cite.js') }}"></script>{% endblock %}

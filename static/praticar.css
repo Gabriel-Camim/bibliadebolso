@@ -1,10 +1,10 @@
-/* Aba Praticar: O Caminho da Galileia. Carregado só em /praticar. Usa as variáveis de tema do site.css
+/* Aba Praticar: O Caminho (rotas em sequência). Carregado só em /praticar. Usa as variáveis de tema do site.css
    e acrescenta as cores do caminho (estrada, pedras, acerto e erro) para dia, sépia e noite. */
 :root,:root[data-theme="day"] {
   --cw-road:#e6d3a8;--cw-road-edge:#cdb27a;--cw-trod:#a8742a;
   --cw-stone:#cfc4ad;--cw-stone-2:#b3a68b;--cw-stone-ink:#4a4130;--cw-dust:#f3ead3;
   --cw-ok-soft:#dcebd9;--cw-bad:#8a3a1c;--cw-bad-soft:#f3dfd3;
-  --cw-paint:none;--cw-cloud:1;
+  --cw-paint:brightness(1);--cw-cloud:1;
 }
 :root[data-theme="sepia"] {
   --cw-road:#dcc48f;--cw-road-edge:#bf9f62;--cw-trod:#8f5d1a;
@@ -19,16 +19,33 @@
   --cw-paint:brightness(.42) saturate(.7) hue-rotate(-12deg) contrast(1.05);--cw-cloud:.0;
 }
 body[data-view^="journey.practice"] {overflow-x:clip}
+
+/* Tom da pintura por rota (campo "mood"). A única arte é colinas-galileia.webp: cada rota muda a luz dela com
+   filtro e um véu de cor por cima. O filtro do tema (sépia, noite) vem depois e vale sobre o da rota. */
+[data-mood] {--cw-mood:brightness(1);--cw-tint:none}
+[data-mood="green"] {--cw-mood:saturate(1.25) hue-rotate(-6deg) brightness(1.02);--cw-tint:linear-gradient(180deg,rgba(214,236,190,.28),transparent 60%)}
+[data-mood="dawn"] {--cw-mood:sepia(.22) saturate(1.12) hue-rotate(-16deg) brightness(1.06);
+  --cw-tint:linear-gradient(180deg,rgba(250,172,160,.42),rgba(255,214,168,.22) 42%,transparent 72%)}
+[data-mood="dusk"] {--cw-mood:sepia(.32) saturate(1.18) hue-rotate(-24deg) brightness(.9) contrast(1.06);
+  --cw-tint:linear-gradient(180deg,rgba(104,58,112,.42),rgba(226,122,74,.28) 46%,transparent 78%)}
+[data-mood="desert"] {--cw-mood:sepia(.62) saturate(1.35) hue-rotate(-10deg) brightness(1.05) contrast(1.04);
+  --cw-tint:linear-gradient(180deg,rgba(255,226,170,.3),rgba(212,150,82,.22) 60%,transparent)}
+[data-mood="night"] {--cw-mood:brightness(.58) saturate(.55) hue-rotate(18deg) contrast(1.08);
+  --cw-tint:linear-gradient(180deg,rgba(18,28,72,.62),rgba(38,48,104,.34) 50%,transparent 82%)}
+[data-mood="sea"] {--cw-mood:hue-rotate(32deg) saturate(.9) brightness(1.03);
+  --cw-tint:linear-gradient(180deg,rgba(140,186,222,.36),rgba(96,156,176,.18) 50%,transparent)}
+:root[data-theme="night"] [data-mood="night"] {--cw-mood:brightness(.85) saturate(.8) hue-rotate(10deg)}
 .cw h1,.cw h2,.cw h3 {font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
 .cw {--cw-pad:clamp(1.6rem,7vw,6rem)}
 
 /* ───── abertura: a pintura, a ovelha, uma frase e um botão ───── */
 .cw-hero {position:relative;min-height:min(640px,86svh);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
   margin-inline:calc(50% - 50vw);margin-top:calc(-1 * clamp(1.4rem,3.4vw,3.4rem))}
-.cw-paint {position:absolute;inset:0;z-index:-2;background:url(colinas-galileia.webp) 62% 30%/cover no-repeat;filter:var(--cw-paint);transform:scale(1.04);animation:cw-drift 40s ease-in-out infinite alternate}
+.cw-paint {position:absolute;inset:0;z-index:-2;background:url(colinas-galileia.webp) 62% 30%/cover no-repeat;filter:var(--cw-mood,brightness(1)) var(--cw-paint);transform:scale(1.04);animation:cw-drift 40s ease-in-out infinite alternate;transition:filter 1.2s ease}
+.cw-paint::after {content:"";position:absolute;inset:0;background:var(--cw-tint,none);transition:opacity 1.2s}
 @keyframes cw-drift {to {transform:scale(1.09) translateX(-1.5%)}}
 .cw-hero::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,var(--bg) 84%)}
-:root[data-theme="night"] .cw-hero::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;
+:root[data-theme="night"] .cw-hero::before,.cw[data-mood="night"] .cw-hero::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;
   background-image:radial-gradient(1.4px 1.4px at 12% 14%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff8e0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 44% 19%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 63% 6%,#fff8e0 50%,transparent 51%),radial-gradient(1.6px 1.6px at 78% 16%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 90% 10%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 52% 27%,#fff8e0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 30%,#fff8e0 50%,transparent 51%),radial-gradient(42px 42px at 84% 12%,#f4ecd2 40%,color-mix(in srgb,#f4ecd2 18%,transparent) 55%,transparent 72%)}
 .cw-hero-in {position:relative;width:min(1240px,calc(100% - var(--cw-pad)));margin:0 auto;padding:0 0 2rem}
 .cw-place {margin:0 0 .5rem;font:650 .9rem var(--sans);color:var(--gold-ink)}
@@ -278,7 +295,8 @@ button.cw-stop:hover .mark {transform:scale(1.06)}
 
 /* chegada */
 .cw-arrive {text-align:center}
-.cw-arrive .vista {position:relative;height:220px;margin:-1.1rem -1.25rem 1rem;overflow:hidden;background:url(colinas-galileia-800.webp) 50% 60%/cover;filter:var(--cw-paint)}
+.cw-arrive .vista,.cw-opening .vista {position:relative;height:220px;margin:-1.1rem -1.25rem 1rem;overflow:hidden;background:var(--cw-tint,none),url(colinas-galileia-800.webp) 50% 60%/cover;filter:var(--cw-mood,brightness(1)) var(--cw-paint)}
+.cw-opening .vista::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,var(--bg))}
 .cw-arrive .vista::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--bg))}
 .cw-arrive .vista img {position:absolute;width:62%;top:8%;transition:transform 1.6s cubic-bezier(.4,0,.2,1);opacity:.95}
 :root[data-theme="night"] .cw-arrive .vista img {opacity:.18;filter:brightness(1.4) saturate(0)}
@@ -329,3 +347,47 @@ button.cw-stop:hover .mark {transform:scale(1.06)}
   .cw *,.cw *::before,.cw *::after,.cw-leaf {animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 #cw-session [tabindex="-1"]:focus {outline:none}
+
+/* ───── o caminho inteiro: faixa das rotas ───── */
+.cw-routes {margin-bottom:1.6rem}
+.cw-routes-head {display:flex;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;flex-wrap:wrap;margin-bottom:.7rem}
+.cw-routes-head h2 {font-size:1.35rem;margin:0}
+.cw-routes-head span {font:650 .95rem var(--sans);color:var(--gold-ink)}
+.cw-rlist {display:flex;gap:.6rem;margin:0 calc(-1 * var(--cw-edge,0px));padding:.2rem .1rem .8rem;list-style:none;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-x:contain}
+.cw-rlist li {position:relative;flex:none;width:min(15.5rem,72vw);scroll-snap-align:start;display:flex;gap:.7rem;align-items:flex-start;padding:.8rem .9rem .9rem;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+.cw-rlist .num {flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 .85rem var(--sans);background:var(--surface-2);color:var(--muted);border:1px solid var(--line-2)}
+.cw-rlist .txt {min-width:0;display:grid;gap:.1rem}
+.cw-rlist b {font-family:var(--serif);font-weight:500;font-size:1.04rem;line-height:1.2}
+.cw-rlist small {color:var(--muted);font-size:.84rem;line-height:1.3}
+.cw-rlist em {font-style:normal;font-size:.8rem;font-weight:650;color:var(--muted);margin-top:.2rem}
+.cw-rlist .done {background:color-mix(in srgb,var(--gold-soft) 38%,var(--surface))}
+.cw-rlist .done .num {background:var(--gold);border-color:var(--gold);color:var(--surface)}
+.cw-rlist .done em {color:var(--gold-ink)}
+.cw-rlist .now {border:1.5px solid var(--accent);box-shadow:var(--shadow-1)}
+.cw-rlist .now .num {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cw-rlist .now em {color:var(--accent)}
+:root[data-theme="night"] .cw-rlist .now em {color:var(--gold-ink)}
+.cw-rlist .later {opacity:.82}
+.cw-rlist .bar {position:absolute;left:.9rem;right:.9rem;bottom:.45rem;height:4px;border-radius:4px;background:var(--surface-3);overflow:hidden}
+.cw-rlist .bar i {display:block;height:100%;background:var(--accent);border-radius:4px}
+.cw-map-head small {display:block;color:var(--muted);font-size:.88rem;margin-top:.15rem}
+
+/* abertura de uma rota nova */
+.cw-opening {text-align:center}
+.cw-opening h2 {font-size:clamp(2rem,8vw,2.7rem);margin:.2rem 0 .2rem}
+.cw-span {margin:0 0 1rem;font:650 1rem var(--sans);color:var(--gold-ink)}
+.cw-tagline {font-family:var(--serif);font-size:1.25rem;line-height:1.4;margin:0 auto 1rem;max-width:30ch;color:var(--ink)}
+.cw-route-intro {margin:0 auto;max-width:46ch;color:var(--ink-2);font-size:1rem;line-height:1.55;text-align:left}
+
+/* fim de uma rota */
+.cw-finale {margin:1.2rem auto 0;max-width:440px;padding:1.1rem 1.2rem;border-radius:20px;text-align:left;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--gold-soft) 70%,var(--surface)),var(--surface));border:1.5px solid var(--gold)}
+.cw-finale > b {display:block;font-family:var(--serif);font-weight:500;font-size:1.4rem;line-height:1.2;margin-bottom:.35rem}
+.cw-finale p {margin:0 0 .6rem;font-size:.95rem;color:var(--ink-2)}
+.cw-finale .next {margin:0;padding-top:.6rem;border-top:1px solid color-mix(in srgb,var(--gold) 40%,transparent);color:var(--ink)}
+.cw-meet p span {display:block;color:var(--ink-2);margin:.1rem 0 .25rem}
+.cw-meet p small {display:block;color:var(--muted);font-size:.88rem}
+@media (prefers-reduced-motion:reduce) {
+  .cw-drop {animation-delay:0s!important}
+  .cw-paint {animation:none!important}
+}

@@ -12,7 +12,7 @@ import social
 from accounts import current_user, login_required
 from core import get_db
 
-TYPES = {"tudo": "Tudo", "publicacoes": "Publicações", "versiculos": "Versículos", "caderno": "Meu caderno",
+TYPES = {"tudo": "Tudo", "publicacoes": "Publicações", "versiculos": "Versículos", "caderno": "Meu caderno", "planos": "Meus planos",
          "comunidades": "Comunidades", "igrejas": "Igrejas", "trilhas": "Trilhas", "fotos": "Fotos", "videos": "Vídeos",
          "eventos": "Eventos", "paginas": "Páginas do site"}
 PER_TYPE = 6
@@ -83,6 +83,23 @@ def _notebook(db, user, q):
     return [_item("caderno", "Página do meu caderno", r["title"] or "Página sem título", "", url_for("caderno.page", page_id=r["id"]), caderno=r["id"]) for r in rows]
 
 
+def _plans(db, user, q):
+    """Planos do "O que estou passando" com link de leitura ligado (quem recebe vê o plano, nunca as respostas)."""
+    import json
+    rows = db.execute("SELECT id, plan, share_token FROM help_plans WHERE user_id=? AND share_token IS NOT NULL ORDER BY created_at DESC LIMIT 30",
+                      (user["id"],)).fetchall()
+    out = []
+    for r in rows:
+        plan = json.loads(r["plan"])
+        if q and _fold(q) not in _fold(plan.get("title", "")):
+            continue
+        out.append(_item("planos", "Plano para o momento", plan.get("title", "Plano"), plan.get("subtitle") or f"{len(plan.get('days', []))} dias de leitura e oração",
+                         url_for("helpme.shared", token=r["share_token"])))
+        if len(out) >= PER_TYPE:
+            break
+    return out
+
+
 def _groups(db, user, q, churches):
     sql = """SELECT g.id, g.slug, g.name, g.about, g.kind FROM groups g WHERE g.hidden=0
              AND (g.privacy!='secreta' OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id=g.id AND m.user_id=?))
@@ -141,15 +158,18 @@ def _site_pages(q):
     return [_item("paginas", "Página do site", title, about, url_for(endpoint)) for _, title, endpoint, about in sorted(hits, key=lambda h: h[0])][:PER_TYPE]
 
 
-@social.bp.get("/comunidade/mensagens/citar.json")
-@login_required
-def cite_search():
-    social.gate()
-    db = get_db()
-    user = current_user()
-    q = " ".join((request.args.get("q") or "").split())[:80]
-    kind = request.args.get("tipo") if request.args.get("tipo") in TYPES else "tudo"
-    want = (lambda k: kind in ("tudo", k))
+COMMUNITY_TYPES = {"publicacoes", "comunidades", "igrejas", "fotos", "videos", "eventos"}
+
+
+def types_for(community):
+    return [[k, v] for k, v in TYPES.items() if community or k not in COMMUNITY_TYPES]
+
+
+def find(db, user, q, kind, community=True):
+    """Itens do acervo para citar. Sem acesso à comunidade (idade, comunidade desligada), só o que é da pessoa ou do site."""
+    q = " ".join((q or "").split())[:80]
+    kind = kind if kind in TYPES and (community or kind not in COMMUNITY_TYPES) else "tudo"
+    want = (lambda k: kind in ("tudo", k) and (community or k not in COMMUNITY_TYPES))
     items = []
     if want("versiculos"):
         items += _verses(q)
@@ -157,6 +177,8 @@ def cite_search():
         items += _posts(db, user, q, video=False)
     if want("caderno"):
         items += _notebook(db, user, q)
+    if want("planos"):
+        items += _plans(db, user, q)
     if want("comunidades"):
         items += _groups(db, user, q, churches=False)
     if want("igrejas"):
@@ -171,4 +193,22 @@ def cite_search():
         items += _events(db, q)
     if want("paginas"):
         items += _site_pages(q)
-    return jsonify(items=items, types=[[k, v] for k, v in TYPES.items()])
+    return items
+
+
+def community_open():
+    """A pessoa pode ver a comunidade agora? (mesma porta das rotas da comunidade, sem interromper a página)."""
+    from community import visible
+    user = current_user()
+    if not user or not visible():
+        return False
+    birth = friends.prefs(get_db(), user["id"])["birthdate"]
+    return bool(birth) and friends.age(birth) >= friends.MIN_AGE
+
+
+@social.bp.get("/comunidade/mensagens/citar.json")
+@login_required
+def cite_search():
+    social.gate()
+    items = find(get_db(), current_user(), request.args.get("q"), request.args.get("tipo"))
+    return jsonify(items=items, types=types_for(True))

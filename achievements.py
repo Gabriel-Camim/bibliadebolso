@@ -233,7 +233,7 @@ EXTRA_QUERIES = {
     "favorites": ("SELECT count(*) FROM library_favorites WHERE user_id=?", 1),
     "draws,explored": ("""SELECT coalesce(sum(kind='draw'),0), count(DISTINCT CASE WHEN kind='browse' THEN verse_id END)
                           FROM library_history WHERE user_id=?""", 1),
-    "stops": ("SELECT coalesce(max(stop_index),-1)+1 FROM path_progress WHERE user_id=?", 1),
+    "stops": ("SELECT coalesce(max(stop_index),-1)+1 FROM path_progress WHERE user_id=? AND route='galileia'", 1),
     "prayer_entries,gratitude,answered": ("""SELECT count(*), coalesce(sum(kind='gratidao'),0),
                                              coalesce(sum(kind='pedido' AND answered_at IS NOT NULL),0)
                                              FROM prayer_journal WHERE user_id=?""", 1),

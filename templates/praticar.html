@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from '_mascots.html' import mascot %}
-{% block title %}Praticar · O Caminho da Galileia · bibliadebolso.com{% endblock %}
-{% block description %}Atravesse a Galileia de Nazaré a Jerusalém, um versículo por dia: complete, monte e guarde de cor a palavra dita em cada parada. Três minutos, sem precisar de conta.{% endblock %}
+{% block title %}Praticar · O Caminho · bibliadebolso.com{% endblock %}
+{% block description %}Caminhe pela Bíblia um versículo por dia, da Galileia aos profetas: complete, monte e guarde de cor a palavra de cada parada. {{ total }} paradas, três minutos, sem conta.{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='praticar.css') }}">
 <link rel="preload" as="image" href="{{ url_for('static', filename='colinas-galileia.webp') }}" fetchpriority="high">
@@ -9,10 +9,17 @@
 {% macro side(href, glyph, title, text) -%}
   <a class="cw-side-link" href="{{ href }}">{{ icon(glyph, 22) }}<span><b>{{ title }}</b><small>{{ text }}</small></span></a>
 {%- endmacro %}
+{% macro route_item(r) -%}
+  {%- set n = r.end - r.start + 1 %}{% set got = [0, [n, reached - r.start + 1]|min]|max %}
+  {%- set st = 'done' if got >= n else ('now' if r.start <= reached + 1 <= r.end else 'later') %}
+  <li class="{{ st }}"{% if st == 'now' %} aria-current="step"{% endif %}><span class="num" aria-hidden="true">{{ '✓' if st == 'done' else r.number }}</span>
+    <span class="txt"><b>{{ r.name }}</b><small>{{ r.span[:1]|upper }}{{ r.span[1:] }}</small><em>{{ 'Feita' if st == 'done' else (got ~ ' de ' ~ n if st == 'now' else n ~ ' paradas') }}</em></span>
+    {% if st == 'now' %}<i class="bar" aria-hidden="true"><i style="width:{{ (got / n * 100)|round(1) }}%"></i></i>{% endif %}</li>
+{%- endmacro %}
 {% block content %}
-<div class="cw" id="cw" data-guest="{{ '1' if guest else '0' }}"{% if autostart %} data-autostart="1"{% endif %}
+<div class="cw" id="cw" data-mood="{{ route.mood }}" data-guest="{{ '1' if guest else '0' }}"{% if autostart %} data-autostart="1"{% endif %}
      data-static="{{ url_for('static', filename='') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
-  <script type="application/json" id="cw-data">{{ {"stops": stops, "state": state, "pals": pals, "route": route_name, "today": today}|tojson }}</script>
+  <script type="application/json" id="cw-data">{{ {"stops": stops, "routes": routes, "state": state, "pals": pals, "icons": icons, "today": today}|tojson }}</script>
 
   <header class="cw-hero">
     <div class="cw-paint" aria-hidden="true"></div>
@@ -34,12 +41,17 @@
     </aside>
 
     <div class="cw-mapcol">
+      <section class="cw-routes" aria-labelledby="cw-routes-title">
+        <div class="cw-routes-head"><h2 id="cw-routes-title">O caminho inteiro</h2><span id="cw-total">{{ ('Parada ' ~ (reached + 1) ~ ' de ' ~ total) if reached >= 0 else (total ~ ' paradas no caminho') }}</span></div>
+        <ol class="cw-rlist" id="cw-rlist">{% for r in routes %}{{ route_item(r) }}{% endfor %}</ol>
+      </section>
+
       <section class="cw-map" aria-labelledby="cw-map-title">
-        <div class="cw-map-head"><h2 id="cw-map-title">{{ route_name }}</h2><span id="cw-map-count">{{ (state.reached + 1) if state else 0 }} de {{ stop_count }} paradas</span></div>
+        <div class="cw-map-head"><div><h2 id="cw-map-title">{{ route.name }}</h2><small id="cw-map-span">Rota {{ route.number }} de {{ routes|length }} · {{ routes[route.number - 1].span[:1]|upper }}{{ routes[route.number - 1].span[1:] }}</small></div><span id="cw-map-count">{{ [0, reached - route.start + 1]|max }} de {{ stop_count }} paradas</span></div>
         <div class="cw-meter" aria-hidden="true"><i id="cw-meter"></i></div>
         <div class="cw-board" id="cw-board">
           <ol class="cw-fallback">
-            {% for s in stops %}<li><b>{{ s.name }}</b> · {{ s.scene }}</li>{% endfor %}
+            {% for s in route_stops %}<li><b>{{ s.name }}</b> · {{ s.scene }}</li>{% endfor %}
           </ol>
         </div>
       </section>
@@ -52,10 +64,10 @@
 
       <section class="cw-block" aria-labelledby="cw-pals-title">
         <h2 id="cw-pals-title">Companheiros de viagem</h2>
-        <p class="cw-sub">Os bichos do site aparecem nas paradas onde a Bíblia fala deles e seguem com você. Cada um traz uma ajuda para a caminhada.</p>
+        <p class="cw-sub">Os bichos do site aparecem nas paradas onde a Bíblia fala deles e seguem com você. Quase todos trazem uma ajuda pequena para a caminhada{% if company_note %}; {{ company_note }}{% endif %}.</p>
         <div class="cw-pals" id="cw-pals">
           {% for slug, p in pals.items() %}
-          <div class="cw-pal" data-pal="{{ slug }}">{{ mascot(slug, 64, locked=True) }}<div><b>{{ p.name }}</b><small>{{ p.help }}</small></div></div>
+          <div class="cw-pal" data-pal="{{ slug }}">{{ mascot(slug, 64, locked=True) }}<div><b>{{ p.name }}</b><small>{{ p.help or 'Só companhia: anda junto, sem mudar nada na caminhada.' }}</small></div></div>
           {% endfor %}
         </div>
       </section>

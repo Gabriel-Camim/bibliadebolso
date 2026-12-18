@@ -1,30 +1,120 @@
 {% extends "base.html" %}
+{% from "_momento_cover.html" import scene %}
 {% block title %}{{ plan.title }} · bibliadebolso.com{% endblock %}
 {% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='momento.css') }}">{% endblock %}
+{% set total = plan.days|length %}
+{% set here = request.path %}
 {% block content %}
-<div class="mo-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('compass',14) }} Plano de 3 dias</span><h1>{{ plan.title }}</h1>
-    {% if plan.intro %}<p>{{ plan.intro }}</p>{% endif %}</div>
-    <a class="button secondary" href="{{ url_for('helpme.home') }}">Outro plano</a></div>
+<div class="mo-wrap mo-plan">
+  <header class="mo-cover mo-cover--{{ plan.cover }}">
+    {{ scene(plan.cover) }}
+    <div class="mo-cover-text">
+      <p class="mo-meta">{% if plan.source == 'ai' %}Feito para {{ 'orar por alguém' if plan.who == 'alguem' else 'você' }} · {% endif %}{{ total }} dias{% if plan.minutes %} · cerca de {{ plan.minutes }} min por dia{% endif %}</p>
+      <h1>{{ plan.title }}</h1>
+      {% if plan.subtitle %}<p class="mo-sub">{{ plan.subtitle }}</p>{% endif %}
+      {% if saved %}
+      <div class="mo-progress"><span class="mo-bar" role="img" aria-label="{{ progress.count }} de {{ total }} dias feitos"><i style="width:{{ progress.pct }}%"></i></span>
+        <span>{% if progress.finished %}Plano concluído{% else %}{{ progress.count }} de {{ total }} dias{% endif %}</span></div>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if plan.intro %}<p class="mo-intro">{{ plan.intro }}</p>{% endif %}
+
+  {% if plan.anchor %}
+  <section class="card mo-anchor" aria-labelledby="mo-anchor-h">
+    <h2 id="mo-anchor-h">Versículo para levar com você</h2>
+    <blockquote><p>{{ plan.anchor.text }}</p><footer><a href="{{ url_for('bible.locate', verse_id=plan.anchor.id) }}">{{ plan.anchor.reference }}</a></footer></blockquote>
+    {% if plan.anchor.why %}<p class="muted">{{ plan.anchor.why }}</p>{% endif %}
+    <div class="btn-row">
+      {% if saved %}
+        {% if plan.anchor.id in memorized %}<a class="button secondary small" href="{{ url_for('journey.memorize') }}">{{ icon('layers',16) }} Já está nas suas pedras</a>
+        {% else %}<form method="post" action="{{ url_for('journey.memo_add') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ plan.anchor.id }}"><input type="hidden" name="next" value="{{ here }}">
+          <button class="button secondary small" type="submit">{{ icon('layers',16) }} Guardar de memória</button></form>{% endif %}
+      {% endif %}
+      <button class="button secondary small" type="button" data-share-sheet data-kind="Versículo" data-verse="{{ plan.anchor.id }}" data-url="{{ url_for('bible.locate', verse_id=plan.anchor.id) }}" data-title="{{ plan.anchor.reference }}" data-text="{{ plan.anchor.text }}" data-message="{{ plan.anchor.text }}&#10;— {{ plan.anchor.reference }}">{{ icon('share',16) }} Compartilhar</button>
+    </div>
+  </section>
+  {% endif %}
+
+  <nav class="mo-steps" aria-label="Dias do plano"><ol>
+    {% for day in plan.days %}{% set n = loop.index %}
+    <li><a href="#dia{{ n }}" class="{{ 'is-done' if progress.flags[n - 1] }}{{ ' is-next' if saved and progress.next == n }}"><span>{{ n }}</span><small>{{ day.focus or ('Dia ' ~ n) }}</small></a></li>
+    {% endfor %}
+  </ol></nav>
+
   {% for day in plan.days %}
   {% set n = loop.index %}
-  <article class="card mo-day{{ ' is-done' if done and (done // (2 ** (n - 1))) % 2 == 1 }}" id="dia{{ n }}">
-    <header><span class="mo-n">Dia {{ n }}</span><h2>{{ day.title }}</h2></header>
-    {% for p in day.passages %}
-    <blockquote class="mo-verse"><p>{{ p.text }}</p><footer><a href="{{ url_for('bible.locate', verse_id=p.id) }}">{{ p.reference }}</a></footer></blockquote>
-    {% endfor %}
-    <p class="mo-reflection">{{ day.reflection }}</p>
-    <div class="mo-prayer"><strong>Oração</strong><p>{{ day.prayer }}</p></div>
-    <p><strong>Para pensar:</strong> {{ day.question }}</p>
-    {% if day.step %}<p><strong>Um passo pequeno:</strong> {{ day.step }}</p>{% endif %}
-    {% if saved %}
-    <form method="post" action="{{ url_for('helpme.mark_day', plan_id=plan_id, day=n) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-      {% if done and (done // (2 ** (n - 1))) % 2 == 1 %}<span class="mo-badge">Dia feito</span>{% else %}<button class="button secondary small" type="submit">Marcar dia {{ n }} como feito</button>{% endif %}</form>
-    {% endif %}
-  </article>
+  {% set is_done = progress.flags[n - 1] %}
+  <details class="card mo-day{{ ' is-done' if is_done }}" id="dia{{ n }}"{% if (saved and progress.next == n) or (not saved and n == 1) or public %} open{% endif %}>
+    <summary><span class="mo-n">Dia {{ n }}{% if day.focus %} · {{ day.focus }}{% endif %}</span><span class="mo-day-title">{{ day.title }}</span>
+      {% if is_done %}<span class="mo-badge">{{ icon('check',14) }} Feito</span>{% endif %}</summary>
+    <div class="mo-day-body">
+      {% for p in day.passages %}
+      <blockquote class="mo-verse"><p>{{ p.text }}</p><footer><a href="{{ url_for('bible.locate', verse_id=p.id) }}">{{ p.reference }}</a>
+        <button type="button" class="mo-mini" data-share-sheet data-kind="Versículo" data-verse="{{ p.id }}" data-url="{{ url_for('bible.locate', verse_id=p.id) }}" data-title="{{ p.reference }}" data-text="{{ p.text }}" data-message="{{ p.text }}&#10;— {{ p.reference }}" aria-label="Compartilhar {{ p.reference }}">{{ icon('share',15) }}</button></footer></blockquote>
+      {% endfor %}
+      {% if day.context %}<p class="mo-context"><strong>Contexto.</strong> {{ day.context }}</p>{% endif %}
+      <p class="mo-reflection">{{ day.reflection }}</p>
+      <div class="mo-prayer"><strong>Oração</strong><p>{{ day.prayer }}</p></div>
+      {% if saved %}
+      <form method="post" class="mo-answer" action="{{ url_for('helpme.save_answer', plan_id=plan_id, day=n) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label for="resp{{ n }}"><strong>Para escrever:</strong> {{ day.question }}</label>
+        <textarea id="resp{{ n }}" name="answer" rows="3" maxlength="{{ answer_max }}" placeholder="Escreva com suas palavras. Só você vê.">{{ answers.get(n|string, '') }}</textarea>
+        <button class="button secondary small" type="submit">Guardar resposta</button>
+      </form>
+      {% else %}
+      <p><strong>Para pensar:</strong> {{ day.question }}</p>
+      {% endif %}
+      {% if day.step %}<p class="mo-step"><strong>Um passo pequeno:</strong> {{ day.step }}</p>{% endif %}
+      {% if saved %}
+      <form method="post" action="{{ url_for('helpme.mark_day', plan_id=plan_id, day=n) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if is_done %}<span class="mo-badge">Dia feito</span>{% else %}<button class="button primary small" type="submit">Marcar dia {{ n }} como feito</button>{% endif %}</form>
+      {% endif %}
+    </div>
+  </details>
   {% endfor %}
-  <p class="muted mo-note">{% if plan.source == 'ai' %}Plano personalizado por inteligência artificial; os versículos vêm da Bíblia do site, mas confira o contexto de cada passagem. {% endif %}Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Em sofrimento intenso, ligue 188 (CVV, 24 horas, gratuito).</p>
-  {% if not saved %}<p class="mo-note">Quer guardar este plano e marcar os dias? <a href="{{ url_for('accounts.login', next=url_for('helpme.home')) }}">Entre na sua conta</a>.</p>{% endif %}
-  {% if saved %}<form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" class="mo-note" onsubmit="return confirm('Apagar este plano?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar este plano</button></form>{% endif %}
+
+  {% if saved and progress.finished %}
+  <section class="card mo-end" id="fim" aria-labelledby="mo-end-h">
+    <h2 id="mo-end-h">Você chegou ao fim</h2>
+    {% if plan.closing %}<p>{{ plan.closing }}</p>{% else %}<p>Foram {{ total }} dias de leitura e oração. Volte a este plano quando precisar.</p>{% endif %}
+    <div class="btn-row"><button class="button primary" type="button" data-share-sheet data-prepare="{{ url_for('helpme.share_link', plan_id=plan_id) }}" data-kind="Plano concluído" data-title="{{ plan.title }}">{{ icon('share',16) }} Compartilhar que terminei</button>
+      <a class="button secondary" href="{{ url_for('helpme.home') }}">Fazer outro plano</a></div>
+  </section>
+  {% elif public and plan.closing %}
+  <section class="card mo-end"><h2>No fim do caminho</h2><p>{{ plan.closing }}</p></section>
+  {% endif %}
+
+  {% if plan.trail_info %}
+  <a class="card mo-next" href="{{ url_for('reading_plans.detail', slug=plan.trail_info.slug) }}">
+    <span class="muted">Para continuar depois</span><strong>{{ plan.trail_info.title }}</strong>
+    <span class="muted">Trilha de {{ plan.trail_info.days }} dias · {{ plan.trail_info.minutes }} min por dia</span></a>
+  {% endif %}
+
+  {% if saved %}
+  <section class="mo-tools" aria-label="Mais opções">
+    <form method="post" action="{{ url_for('helpme.to_notebook', plan_id=plan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button secondary small" type="submit">{{ icon('feather',16) }} {{ 'Abrir no caderno' if notebook_page else 'Levar para o caderno' }}</button></form>
+    {% if not progress.finished %}<button class="button secondary small" type="button" data-share-sheet data-prepare="{{ url_for('helpme.share_link', plan_id=plan_id) }}" data-kind="Plano de {{ total }} dias" data-title="{{ plan.title }}">{{ icon('share',16) }} Compartilhar o plano</button>{% endif %}
+    <form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" onsubmit="return confirm('Apagar este plano?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar</button></form>
+  </section>
+  {% if shared_on %}
+  <form method="post" class="mo-fine" action="{{ url_for('helpme.share_off', plan_id=plan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="muted">O link de leitura está ligado: quem tem o endereço vê o plano, sem as suas respostas.</span>
+    <button class="button secondary small" type="submit">Desligar link</button></form>
+  {% else %}
+  <p class="muted mo-fine">Ao compartilhar, quem recebe o link vê o plano sem as suas respostas.</p>
+  {% endif %}
+  {% endif %}
+
+  <p class="muted mo-note">{% if plan.source == 'ai' %}Plano montado por inteligência artificial; os versículos vêm da Bíblia do site, mas confira o contexto de cada passagem. {% endif %}Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Em sofrimento intenso, ligue 188 (CVV, 24 horas, gratuito).</p>
+  {% if public %}
+  <aside class="card mo-upsell"><p><strong>Está passando por algo?</strong> Conte em uma frase e receba um plano de leitura e oração para o seu momento.</p>
+    <a class="button primary small" href="{{ url_for('helpme.home') }}">Montar o meu</a></aside>
+  {% elif not saved %}
+  <p class="mo-note"><a href="{{ url_for('helpme.home') }}">Outro plano</a>{% if not g.user %} · Quer guardar este plano, marcar os dias e escrever as respostas? <a href="{{ url_for('accounts.login', next=url_for('helpme.home')) }}">Entre na sua conta</a>.{% endif %}</p>
+  {% endif %}
 </div>
 {% endblock %}
