@@ -14,7 +14,10 @@ from core import get_db
 
 TYPES = {"tudo": "Tudo", "publicacoes": "Publicações", "versiculos": "Versículos", "caderno": "Meu caderno", "planos": "Meus planos",
          "comunidades": "Comunidades", "igrejas": "Igrejas", "trilhas": "Trilhas", "fotos": "Fotos", "videos": "Vídeos",
-         "eventos": "Eventos", "paginas": "Páginas do site"}
+         "eventos": "Eventos", "paginas": "Páginas do site", "mensagens": "Mensagens recebidas"}
+# No estudo com IA a citação vira contexto da resposta: só textos (Bíblia, caderno, trilhas, publicações e mensagens).
+STUDY_TYPES = ("tudo", "versiculos", "caderno", "trilhas", "publicacoes", "mensagens")
+CHAT_TYPES = tuple(k for k in TYPES if k != "mensagens")
 PER_TYPE = 6
 
 # Páginas fixas do site que dá para citar (rótulo, endpoint, descrição curta).
@@ -121,7 +124,7 @@ def _trails(q):
     for plan in PLANS.values():
         if not fq or fq in _fold(plan.title) or fq in _fold(getattr(plan, "need", "") or ""):
             out.append(_item("trilhas", "Trilha de leitura", plan.title, f"{len(plan.readings)} dias · {plan.minutes} min",
-                             url_for("reading_plans.detail", slug=plan.slug)))
+                             url_for("reading_plans.detail", slug=plan.slug), trilha=plan.slug))
         if len(out) >= PER_TYPE:
             break
     return out
@@ -151,6 +154,15 @@ def _events(db, q):
                   url_for("events.detail", event_id=r["id"])) for r in rows]
 
 
+def _messages(db, user, q):
+    """Mensagens do direct que a pessoa recebeu (para citar no estudo)."""
+    rows = db.execute("""SELECT m.id, m.body, m.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS sender FROM dm_messages m
+                         JOIN dm_threads t ON t.id=m.thread_id JOIN users u ON u.id=m.sender_id LEFT JOIN user_profiles pr ON pr.user_id=m.sender_id
+                         WHERE (t.a=? OR t.b=?) AND m.sender_id!=? AND m.deleted=0 AND m.body!='' AND m.body LIKE ?
+                         ORDER BY m.id DESC LIMIT ?""", (user["id"], user["id"], user["id"], f"%{q}%", PER_TYPE)).fetchall()
+    return [_item("mensagens", "Mensagem de " + (r["sender"] or "alguém").split(" ")[0], r["body"][:90], r["body"][90:300], "", mensagem=r["id"]) for r in rows]
+
+
 def _site_pages(q):
     fq = _fold(q)
     hits = [(fq not in _fold(title), title, endpoint, about) for title, endpoint, about in SITE_PAGES
@@ -161,15 +173,16 @@ def _site_pages(q):
 COMMUNITY_TYPES = {"publicacoes", "comunidades", "igrejas", "fotos", "videos", "eventos"}
 
 
-def types_for(community):
-    return [[k, v] for k, v in TYPES.items() if community or k not in COMMUNITY_TYPES]
+def types_for(community, allowed=CHAT_TYPES):
+    return [[k, TYPES[k]] for k in allowed if community or k not in COMMUNITY_TYPES | {"mensagens"}]
 
 
-def find(db, user, q, kind, community=True):
+def find(db, user, q, kind, community=True, allowed=CHAT_TYPES):
     """Itens do acervo para citar. Sem acesso à comunidade (idade, comunidade desligada), só o que é da pessoa ou do site."""
     q = " ".join((q or "").split())[:80]
-    kind = kind if kind in TYPES and (community or kind not in COMMUNITY_TYPES) else "tudo"
-    want = (lambda k: kind in ("tudo", k) and (community or k not in COMMUNITY_TYPES))
+    blocked = set() if community else COMMUNITY_TYPES | {"mensagens"}
+    kind = kind if kind in allowed and kind not in blocked else "tudo"
+    want = (lambda k: k in allowed and k not in blocked and kind in ("tudo", k))
     items = []
     if want("versiculos"):
         items += _verses(q)
@@ -177,8 +190,6 @@ def find(db, user, q, kind, community=True):
         items += _posts(db, user, q, video=False)
     if want("caderno"):
         items += _notebook(db, user, q)
-    if want("planos"):
-        items += _plans(db, user, q)
     if want("comunidades"):
         items += _groups(db, user, q, churches=False)
     if want("igrejas"):
@@ -193,7 +204,56 @@ def find(db, user, q, kind, community=True):
         items += _events(db, q)
     if want("paginas"):
         items += _site_pages(q)
+    if want("mensagens"):
+        items += _messages(db, user, q)
     return items
+
+
+CITE_MAX = 5
+TEXT_MAX = 4000
+
+
+def resolve(db, user, value, community):
+    """Uma citação escolhida no estudo ("tipo:id") vira texto com a origem no site, conferida aqui no servidor:
+    ninguém consegue citar o que não pode ver nem disfarçar a origem de um texto."""
+    kind, _, ref = (value or "").partition(":")
+    if kind == "versiculo" and ref.isdigit():
+        v = corpus.verse_by_id(int(ref))
+        if v and v.get("text"):
+            return {"kind": "versiculo", "id": v["id"], "origin": "Bíblia (BPM)", "reference": v["reference"], "text": v["text"]}
+    if kind == "caderno" and ref.isdigit():
+        import notebook
+        import notebook_html
+        page = db.execute("SELECT * FROM notebook_pages WHERE id=? AND user_id=?", (int(ref), user["id"])).fetchone()
+        if page:
+            return {"kind": "caderno", "origin": "Caderno pessoal da própria pessoa (anotação dela, não é texto bíblico)",
+                    "reference": f"Página do caderno: {page['title'] or 'sem título'}",
+                    "text": notebook_html.plain(notebook.content_of(db, page), TEXT_MAX)}
+    if kind == "trilha" and ref:
+        from reading_plans import PLANS
+        plan = PLANS.get(ref)
+        if plan:
+            days = "\n".join(f"Dia {n}: {r.title} ({r.context[:220]})" for n, r in enumerate(plan.readings, start=1))
+            return {"kind": "trilha", "origin": "Trilha de leitura do site Bíblia de Bolso (material de estudo, não é texto bíblico)",
+                    "reference": f"Trilha “{plan.title}”", "text": (plan.description + "\n" + days)[:TEXT_MAX]}
+    if kind == "post" and ref.isdigit() and community:
+        rows, _ = social._posts(db, user, "p.id=?", (int(ref),))
+        if rows:
+            p = rows[0]
+            body = p["body"] + (f"\n[versículo anexado: {p['verse']['reference']}] {p['verse']['text']}" if p["verse"] else "")
+            return {"kind": "post", "origin": f"Publicação de {p['author'].split(' ')[0]} na comunidade do site (palavras de uma pessoa, não é texto bíblico)",
+                    "reference": f"Publicação de {p['author'].split(' ')[0]}", "text": body[:TEXT_MAX]}
+    if kind == "mensagem" and ref.isdigit() and community:
+        m = db.execute("""SELECT m.body, m.sender_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS sender FROM dm_messages m
+                          JOIN dm_threads t ON t.id=m.thread_id JOIN users u ON u.id=m.sender_id LEFT JOIN user_profiles pr ON pr.user_id=m.sender_id
+                          WHERE m.id=? AND (t.a=? OR t.b=?) AND m.deleted=0""", (int(ref), user["id"], user["id"])).fetchone()
+        if m and m["body"]:
+            who = (m["sender"] or "alguém").split(" ")[0]
+            mine = m["sender_id"] == user["id"]
+            return {"kind": "mensagem", "origin": "Mensagem que a própria pessoa enviou no direct" if mine else
+                    f"Mensagem que a pessoa recebeu de {who} no direct do site (palavras de outra pessoa, não é texto bíblico)",
+                    "reference": "Mensagem enviada" if mine else f"Mensagem de {who}", "text": m["body"][:TEXT_MAX]}
+    return None
 
 
 def community_open():

@@ -44,7 +44,7 @@
 <details class="chat-sources">
   <summary>{{ glyph('passage',14) }} Passagens consultadas <span aria-hidden="true">⌄</span></summary>
   <ul>{% for source in items %}<li>
-    {% if source.id %}<a href="{{ url_for('bible.locate', verse_id=source.id) }}">{{ source.reference }}</a>{% else %}<strong>{{ source.reference }}</strong>{% endif %}
+    {% if source.id %}<a href="{{ url_for('bible.locate', verse_id=source.id) }}">{{ source.reference }}</a>{% elif source.url %}<a href="{{ source.url }}">{{ source.reference }}</a>{% else %}<strong>{{ source.reference }}</strong>{% endif %}
     <p>{{ source.text }}</p>
   </li>{% endfor %}</ul>
 </details>

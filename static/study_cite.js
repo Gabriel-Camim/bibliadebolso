@@ -1,29 +1,40 @@
-/* Citar na pergunta do estudo com IA: procura no acervo do site (o mesmo do chat) e escreve a citação no campo,
-   para o guia ler junto com a pergunta. */
+/* Citar na pergunta do estudo com IA: procura versículos, o caderno, trilhas, publicações e mensagens recebidas,
+   e anexa à pergunta para o guia ler o texto inteiro sabendo de onde ele veio. */
 (() => {
   const dialog = document.getElementById("study-cite");
   const open = document.querySelector("#study-form [data-cite-open]");
   const area = document.getElementById("question");
   if (!dialog || !open || !area) return;
   const q = dialog.querySelector("[data-cite-q]"), types = dialog.querySelector("[data-cite-types]"), out = dialog.querySelector("[data-cite-list]");
-  let kind = "tudo", asked = 0, timer = null, spot = null;
-  // Onde a pessoa estava escrevendo: a citação entra ali; sem isso, vai para o fim do texto.
-  area.addEventListener("blur", () => { spot = [area.selectionStart, area.selectionEnd]; });
+  let kind = "tudo", asked = 0, timer = null;
   const node = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 
+  // Cada citação vira uma etiqueta acima do campo e um campo escondido cite=tipo:id. O servidor confere e manda o texto
+  // inteiro para a IA com a origem (Bíblia, caderno, trilha, publicação ou mensagem do direct).
+  const form = document.getElementById("study-form");
+  const box = form.querySelector(".compose-box");
+  let chips = form.querySelector(".study-cites");
+  if (!chips) { chips = node("div", "study-cites"); chips.setAttribute("aria-label", "Citações desta pergunta"); box.before(chips); }
+  const keyOf = item => item.verse ? "versiculo:" + item.verse : item.caderno ? "caderno:" + item.caderno : item.trilha ? "trilha:" + item.trilha
+    : item.post ? "post:" + item.post : item.mensagem ? "mensagem:" + item.mensagem : null;
   function insert(item) {
-    const body = item.text ? `: “${item.text.trim()}”` : "";
-    const block = `[${item.label}] ${item.title}${body}`;
-    const [at, end] = spot || [area.value.length, area.value.length];
-    const before = area.value.slice(0, at), after = area.value.slice(end);
-    const lead = before && !before.endsWith("\n") ? "\n\n" : "";
-    area.value = (before + lead + block + "\n\n" + after.replace(/^\n+/, "")).slice(0, area.maxLength > 0 ? area.maxLength : 3000);
-    const caret = (before + lead + block + "\n\n").length;
+    const key = keyOf(item);
     dialog.close();
+    if (!key || chips.querySelector(`input[value="${CSS.escape(key)}"]`)) { area.focus(); return; }
+    if (chips.children.length >= 5) { window.dispatchEvent(new CustomEvent("site:toast", { detail: { message: "Até 5 citações por pergunta." } })); return; }
+    const chip = node("span", "study-cite-chip");
+    const input = node("input"); input.type = "hidden"; input.name = "cite"; input.value = key;
+    const x = node("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", "Tirar a citação " + item.title);
+    x.addEventListener("click", () => { chip.remove(); area.focus(); });
+    chip.append(input, node("small", null, item.label), node("span", null, item.title), x);
+    chips.append(chip);
+    if (!area.value.trim() || area.value === area.defaultValue) {
+      area.value = "O que este trecho ensina e como ele se relaciona com a Bíblia?";
+      area.dispatchEvent(new Event("input", { bubbles: true }));
+    }
     area.focus();
-    area.setSelectionRange(caret, caret);
-    area.dispatchEvent(new Event("input", { bubbles: true }));
   }
+  form.addEventListener("submit", () => { if (area.value.trim() || area.readOnly) setTimeout(() => chips.replaceChildren(), 0); });
   function render(items) {
     out.replaceChildren();
     if (!items.length) { out.append(node("li", "dm-cite-empty", q.value ? "Nada encontrado com essas palavras." : "Digite para procurar.")); return; }

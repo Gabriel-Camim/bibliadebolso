@@ -353,3 +353,37 @@ class StudyFlow(TestCase):
         self.assertEqual(self.client.get("/estudo").location, "/estudo/1")
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT count(*) FROM study_turns").fetchone()[0], 1)
+
+
+class StudyCitations(TestCase):
+    """Citar na pergunta: o servidor confere cada citação e manda o texto à IA com a origem no site; trilhas entram pela busca."""
+    setUp, login, send = StudyFlow.setUp, StudyFlow.login, StudyFlow.send
+
+    def test_cited_text_reaches_the_ai_with_its_origin(self):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                page = db.execute("INSERT INTO notebook_pages(user_id,title,about,created,updated,content,revision) "
+                                  "VALUES(1,'Meu estudo','',0,0,'<p>Deus descansou no sétimo dia e eu preciso descansar.</p>',1) RETURNING id").fetchone()[0]
+                other = db.execute("INSERT INTO notebook_pages(user_id,title,about,created,updated,content,revision) "
+                                   "VALUES(2,'Segredo','',0,0,'<p>texto de outra pessoa</p>',1) RETURNING id").fetchone()[0]
+        self.send(consent="on", question="Como descansar quando a cabeça não desliga?",
+                  cite=[f"caderno:{page}", f"caderno:{other}", "versiculo:2", "trilha:paz-para-a-mente", "mensagem:999"])
+        args = self.api.call_args
+        passages, extra = args.args[1], args.args[6]
+        self.assertIn(2, [p["id"] for p in passages])                              # versículo citado entra como Bíblia
+        self.assertIn("Deus descansou no sétimo dia", extra)
+        self.assertIn("Caderno pessoal da própria pessoa", extra)
+        self.assertNotIn("texto de outra pessoa", extra)                           # caderno alheio não se cita
+        self.assertIn("Trilha de leitura do site", extra)
+        self.assertIn("Material das trilhas de leitura do site", extra)            # busca vetorial nas trilhas
+        with self.app.app_context():
+            sources = json.loads(get_db().execute("SELECT sources FROM study_turns").fetchone()[0])
+        self.assertIn("Página do caderno: Meu estudo", [s["reference"] for s in sources])
+        self.assertTrue(any(s.get("url", "").startswith("/trilhas/") for s in sources))
+
+    def test_study_cite_types_are_only_texts(self):
+        kinds = {k for k, _ in self.client.get("/estudo/citar.json").get_json()["types"]}
+        for gone in ("comunidades", "igrejas", "fotos", "videos", "eventos", "paginas"):
+            self.assertNotIn(gone, kinds)
+        self.assertTrue({"versiculos", "caderno", "trilhas"} <= kinds)

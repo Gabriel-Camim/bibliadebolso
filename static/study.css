@@ -271,3 +271,14 @@
 .chat-cite:hover { background:#e4e6d4; }
 :root[data-theme="night"] .chat-cite { color:#d9cfa8; }
 .compose-box textarea:focus-visible { border-color:transparent; box-shadow:none; }
+/* Citações anexadas à pergunta */
+.study-cites { display:flex; flex-wrap:wrap; gap:.35rem; margin:0 0 .45rem; }
+.study-cites:empty { display:none; }
+.study-cite-chip { display:inline-flex; align-items:center; gap:.35rem; max-width:100%; padding:.25rem .3rem .25rem .7rem; border:1px solid #cdc7b0; border-radius:99px; background:#f6f2e2; color:#38392e; font-size:.84rem; }
+.study-cite-chip small { color:#7a5a1c; font-weight:700; font-size:.72rem; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; }
+.study-cite-chip span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.study-cite-chip button { width:1.6rem; height:1.6rem; border:0; border-radius:50%; background:none; color:#6b6c5a; font-size:1.05rem; cursor:pointer; flex:none; }
+.study-cite-chip button:hover { background:#e9e4cf; }
+:root[data-theme="night"] .study-cite-chip { background:#262316; border-color:#4a4430; color:#e8e2c8; }
+:root[data-theme="night"] .study-cite-chip small { color:#d9b85f; }
+:root[data-theme="sepia"] .study-cite-chip { background:#efe1bf; }
