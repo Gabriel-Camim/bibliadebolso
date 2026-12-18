@@ -141,3 +141,11 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Retrospectiva** (`retrospective.py`, `/retrospectiva`, `/retrospectiva/<ano>`): o ano da pessoa só com o que ela registrou (dias ativos por mês, melhor sequência, leituras, trilhas, quiz, oração, anotações, humor). Quadro sem dado não aparece; com menos de 3 dias a página convida a começar. Imagem de compartilhar desenhada no navegador. Convite em Hoje e na Jornada de 1º/dez a 31/jan.
 - **Busca rápida** (`static/atalhos.js`, `/atalhos.json`): Ctrl+K, ⌘K ou "/" em qualquer página; vai a destinos do site, trilhas, referências ("jo 3 16", "salmo 23") e palavras na Bíblia. Carrega só no primeiro uso; sem JS o botão segue levando a `/buscar`.
 - **Celular**: aviso de cookies compacto; `/oracao/diario` e as abas da comunidade não vazam mais para o lado.
+
+## Caminho de Belém (Advento)
+
+- `natal.py`, `templates/natal.html`, `templates/natal_janela.html`, `static/natal.css`, `static/natal.js`. Endereços: `/natal` e `/natal/<dia>` (1 a 25), públicos.
+- Em dezembro a janela N abre no dia N (horário de Brasília) e as anteriores continuam abertas; de 26 a 31 ainda dá para acender o que faltou. Fora de dezembro as 25 leituras ficam abertas para ler, sem acender.
+- Acender grava um evento da jornada (`kind="natal"`, `ref="ANO-DIA"`). A janela do dia vale 10 pontos; as atrasadas valem 2. Sem conta, fica no `localStorage` do aparelho.
+- O texto do versículo vem da Bíblia do site. Para mudar título, reflexão ou gesto, edite a lista `WINDOWS` em `natal.py`.
+- O convite (`templates/_natal_invite.html`) aparece em Hoje e na página inicial só em dezembro. Para testar outra data, os testes trocam `journey.today`.

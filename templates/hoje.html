@@ -17,6 +17,7 @@
     {%- if week.streak %} {{ week.streak }} dia{{ '' if week.streak==1 else 's' }} seguido{{ '' if week.streak==1 else 's' }} · {{ week.xp }} pts
     {%- elif week.xp %} Sua jornada · {{ week.xp }} pts{% else %} Sua jornada{% endif %}</a>{% endif %}
 </div>
+{% include '_natal_invite.html' %}
 {% include '_retro_invite.html' %}
 
 <div class="grid-2 hoje-grid">

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% block title %}{% if item %}{{ item.title }} · Janela {{ day }} do Caminho de Belém{% else %}Janela {{ day }} · Caminho de Belém{% endif %} · bibliadebolso.com{% endblock %}
+{% block description %}{% if item %}{{ item.reference }}: {{ item.reflection }}{% else %}Esta janela do Caminho de Belém abre em {{ day }} de dezembro.{% endif %}{% endblock %}
+{% block og_description %}{% if item %}“{{ item.text|truncate(150) }}” {{ item.reference }}{% else %}25 janelas até o Natal. Uma promessa da Bíblia por dia.{% endif %}{% endblock %}
+{% block head %}{% if not is_open %}<meta name="robots" content="noindex">{% endif %}<link rel="stylesheet" href="{{ url_for('static', filename='natal.css') }}">{% endblock %}
+{% block content %}
+<article class="nt nt-door" data-natal data-natal-door="{{ day }}" data-year="{{ cal.year }}" {% if cal.season %}data-season{% endif %} {% if g.user %}data-server{% endif %}>
+  <section class="nt-scene nt-scene-door{{ ' is-lit' if is_lit }}" style="--lit:{{ 25 if is_lit else 8 }}">
+    <div class="nt-stars" aria-hidden="true"></div>
+    <header class="nt-head">
+      <p class="nt-back"><a href="{{ url_for('natal.page') }}#j{{ day }}"><span aria-hidden="true">←</span> Caminho de Belém</a></p>
+      <p class="nt-kicker">Janela {{ day }}{% if cal.season %} · {{ day }} de dezembro{% endif %}</p>
+      {% if item %}
+      <h1>{{ item.title }}</h1>
+      <blockquote class="nt-verse"><p>{{ item.text }}</p><footer><cite>{{ item.reference }}</cite></footer></blockquote>
+      {% else %}
+      <h1>Esta janela ainda está fechada</h1>
+      <p class="nt-lead">Ela abre em {{ day }} de dezembro. Até lá, há outras esperando por você.</p>
+      <a class="nt-cta" href="{{ url_for('natal.page') }}">Voltar ao caminho <span aria-hidden="true">→</span></a>
+      {% endif %}
+    </header>
+  </section>
+
+  {% if item %}
+  <div class="nt-body">
+    <p class="nt-reflection">{{ item.reflection }}</p>
+    <aside class="nt-gesture" aria-labelledby="nt-gesto"><h2 id="nt-gesto">Gesto de hoje</h2><p>{{ item.gesture }}</p></aside>
+
+    {% if cal.season %}
+    <div class="nt-light" data-natal-light-box>
+      {% if is_lit %}
+      <p class="nt-lit-note">{{ icon('check', 18) }} Janela acesa</p>
+      {% elif g.user %}
+      <form method="post" action="{{ url_for('natal.door', day=day) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button nt-light-btn">{{ icon('star', 18) }} Acender esta janela</button></form>
+      {% else %}
+      <button class="button nt-light-btn" type="button" data-natal-light="{{ day }}" data-next="{{ url_for('natal.page', acesa=day) }}#j{{ day }}">{{ icon('star', 18) }} Acender esta janela</button>
+      <p class="nt-lit-note" data-natal-lit hidden>{{ icon('check', 18) }} Janela acesa neste aparelho</p>
+      <p class="nt-small">Fica guardada neste aparelho. <a href="{{ url_for('accounts.signup', next=url_for('natal.door', day=day)) }}">Crie uma conta gratuita</a> para ela entrar na sua jornada.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="nt-actions">
+      <a class="button secondary" href="{{ read_url }}">{{ icon('book', 17) }} Ler {{ item.passage }}</a>
+      <button class="button secondary" type="button" data-share-sheet data-kind="Caminho de Belém" data-url="{{ url_for('natal.door', day=day) }}" data-title="{{ item.title }} · Caminho de Belém" data-text="{{ share }}" data-message="{{ share }}. Abra a sua:" data-verse="{{ item.verse_id }}">{{ icon('share', 17) }} Compartilhar</button>
+      <a class="button secondary" href="{{ url_for('gifts.create', v=item.verse_id) }}">{{ icon('gift', 17) }} Presentear este versículo</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <nav class="nt-nav" aria-label="Outras janelas">
+    {% if day > 1 %}<a href="{{ url_for('natal.door', day=day - 1) }}"><span aria-hidden="true">←</span> Janela {{ day - 1 }}</a>{% else %}<span></span>{% endif %}
+    <a href="{{ url_for('natal.page') }}#j{{ day }}">Todas as janelas</a>
+    {% if day < 25 and day < cal.open_until %}<a href="{{ url_for('natal.door', day=day + 1) }}">Janela {{ day + 1 }} <span aria-hidden="true">→</span></a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='natal.js') }}"></script>{% endblock %}

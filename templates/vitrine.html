@@ -4,6 +4,7 @@
 {% block content %}
 {% set lv = st.level %}{% set eq = st.equipped %}
 <p><a class="rp-back" href="{{ url_for('journey.journey_page') }}">← Minha jornada</a></p>
+<h1 class="visually-hidden">Título e mascote</h1>
 <div class="vt-layout">
   <aside class="vt-preview" aria-label="Como aparece no seu perfil">
     {{ mascot(eq.mascot, 110, lit=True, label=eq.mascot_name) }}

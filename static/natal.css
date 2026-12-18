@@ -1,0 +1,104 @@
+/* Caminho de Belém. A cena (céu, estrela, janelas) tem paleta própria de noite e não muda com o tema;
+   o que fica abaixo dela usa as cores do tema. A estrela cresce com --lit (0 a 25 janelas acesas). */
+.nt {--nt-gold:#f6d488;--nt-cream:#fbf3dc;--nt-dim:#b9bfdc;max-width:72rem;margin:0 auto}
+.nt-scene {position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:1.6rem;padding:2.2rem 1.25rem 5.2rem;border-radius:1.6rem;color:var(--nt-cream);
+  background:radial-gradient(120% 70% at 78% 0,rgba(246,212,136,calc(.05 + var(--lit,0)*.008)),transparent 60%),linear-gradient(180deg,#070d24 0,#101a40 46%,#27224a 82%,#4a2f45 100%);box-shadow:var(--shadow-2)}
+.nt-stars {position:absolute;inset:0;z-index:-1;opacity:.9;
+  background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 27% 42%,#dfe6ff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 41% 12%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 58% 31%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 69% 55%,#dfe6ff 50%,transparent 51%),radial-gradient(1px 1px at 83% 38%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 93% 16%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 62%,#dfe6ff 50%,transparent 51%),radial-gradient(1px 1px at 35% 70%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 51% 84%,#dfe6ff 50%,transparent 51%),radial-gradient(1px 1px at 76% 78%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 19% 88%,#fff 50%,transparent 51%)}
+.nt-star {display:block;width:5.5rem;height:5.5rem;margin:-1rem 0 .2rem -1.1rem;transform-origin:35% 50%;transform:scale(calc(.62 + var(--lit,0)*.022));opacity:calc(.7 + var(--lit,0)*.012);filter:drop-shadow(0 0 calc(6px + var(--lit,0)*1.2px) rgba(246,212,136,.75));transition:transform 1.2s cubic-bezier(.2,.8,.2,1),opacity 1.2s}
+.nt-town {position:absolute;z-index:-1;left:0;right:0;bottom:-1px;width:100%;height:4.2rem;fill:#060a1c}
+.nt-head {max-width:34rem}
+.nt-kicker {margin:0 0 .5rem;font:650 .76rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--nt-gold)}
+.nt-head h1 {margin:0;font:500 clamp(2.3rem,7vw,3.7rem)/1.02 var(--serif);letter-spacing:-.02em;color:var(--nt-cream);text-wrap:balance}
+.nt-head h1 em {font-style:italic;color:var(--nt-gold)}
+.nt-lead {margin:.8rem 0 0;max-width:30rem;font:400 1.08rem/1.5 var(--sans);color:#dfe2f2}
+.nt-progress {margin:1.1rem 0 0;font:500 .95rem var(--sans);color:var(--nt-dim)}
+.nt-progress strong {font:500 1.5rem/1 var(--serif);color:var(--nt-gold);margin-right:.15rem}
+.nt-left,.nt-done {margin:.8rem 0 0;font:500 .9rem/1.45 var(--sans);color:var(--nt-dim)}
+.nt-done {font:italic 500 1.25rem var(--serif);color:var(--nt-gold)}
+.nt-cta {display:inline-flex;align-items:center;gap:.5rem;min-height:48px;margin-top:1rem;padding:0 1.35rem;border-radius:99px;background:var(--nt-gold);color:#1b1433;font:700 .98rem var(--sans);text-decoration:none;box-shadow:0 10px 30px -12px rgba(246,212,136,.7);transition:transform .2s,background .2s}
+.nt-cta:hover {background:#ffe3a3;transform:translateY(-2px)}
+.nt-cta:active {transform:translateY(0) scale(.98)}
+.nt a:focus-visible,.nt button:focus-visible {outline:2px solid var(--nt-gold);outline-offset:3px}
+
+/* As 25 janelas: arcos de uma casa de Belém. Fechada, aberta, de hoje e acesa. */
+.nt-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem;margin:0;padding:0;list-style:none}
+.nt-grid li {scroll-margin-top:6rem}
+.nt-w {position:relative;display:grid;align-content:center;justify-items:center;gap:.2rem;aspect-ratio:4/5;padding:.4rem .3rem;border-radius:999px 999px .7rem .7rem;border:1px solid rgba(203,211,255,.22);background:rgba(13,20,52,.6);color:var(--nt-cream);text-decoration:none;text-align:center;transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s,background .4s,box-shadow .4s}
+.nt-n {font:500 clamp(1.25rem,4.6vw,1.9rem)/1 var(--serif)}
+.nt-t {display:none;font:500 .7rem/1.25 var(--sans);color:var(--nt-dim);text-wrap:balance}
+a.nt-w:hover {transform:translateY(-3px);border-color:var(--nt-gold)}
+a.nt-w:active {transform:scale(.97)}
+.nt-w.locked {color:#7f88b3;border-style:dashed;background:rgba(9,14,38,.45)}
+.nt-w.locked .nt-t {color:#7f88b3}
+.nt-w.locked .nt-t svg {vertical-align:-2px}
+.nt-w.today {border-color:var(--nt-gold);box-shadow:0 0 0 3px rgba(246,212,136,.22),0 0 26px -4px rgba(246,212,136,.55)}
+.nt-w.today:not(.lit)::after {content:"hoje";position:absolute;left:50%;bottom:.4rem;translate:-50%;padding:.08rem .45rem;border-radius:99px;background:var(--nt-gold);color:#1b1433;font:700 .6rem var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.nt-w.lit {border-color:#ffe6ad;background:radial-gradient(90% 70% at 50% 62%,#fff3c9 0,#f6c768 46%,#c9862f 100%);color:#3a2408;box-shadow:0 0 30px -6px rgba(246,200,104,.85),inset 0 -10px 18px -10px rgba(120,60,10,.5)}
+.nt-w.lit .nt-t {color:#5a3a10}
+.nt-w.just {animation:nt-light 1.3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nt-light {0% {filter:brightness(.35);transform:scale(.92)} 55% {filter:brightness(1.5);transform:scale(1.06)} 100% {filter:none;transform:none}}
+.nt-scene.just .nt-star {animation:nt-pulse 1.6s ease-out}
+@keyframes nt-pulse {0% {filter:drop-shadow(0 0 60px #fff3c9)} 100% {filter:drop-shadow(0 0 calc(6px + var(--lit,0)*1.2px) rgba(246,212,136,.75))}}
+
+/* Abaixo da cena: cores do tema. */
+.nt-how,.nt-with {margin:1.4rem 0 0;padding:1.4rem 1.25rem;border-radius:1.2rem;border:1px solid var(--line);background:var(--surface)}
+.nt-how h2,.nt-with h2 {margin:0 0 .7rem;font:500 1.45rem/1.15 var(--serif);color:var(--ink)}
+.nt-how ol {display:grid;gap:.9rem;margin:0;padding:0;list-style:none;counter-reset:nt}
+.nt-how li {position:relative;padding-left:2.6rem;color:var(--ink-2);line-height:1.5;counter-increment:nt}
+.nt-how li::before {content:counter(nt);position:absolute;left:0;top:-.1rem;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--gold-soft);color:var(--ink);font:500 1.05rem var(--serif)}
+.nt-how strong {color:var(--ink)}
+.nt-with {display:grid;gap:1rem;background:var(--surface-2)}
+.nt-with p {margin:0;max-width:34rem;color:var(--ink-2);line-height:1.5}
+.nt-with-actions,.nt-actions {display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* Página de uma janela. */
+.nt-door {max-width:46rem}
+.nt-scene-door {padding-bottom:2.4rem}
+.nt-scene-door .nt-head {max-width:none}
+.nt-back {margin:0 0 1.4rem}
+.nt-back a {color:var(--nt-dim);font:600 .88rem var(--sans);text-decoration:none}
+.nt-back a:hover {color:var(--nt-cream)}
+.nt-door .nt-head h1 {font-size:clamp(1.9rem,6vw,2.7rem)}
+.nt-verse {margin:1.5rem 0 0;padding:0 0 0 1.1rem;border-left:2px solid var(--nt-gold)}
+.nt-verse p {margin:0;font:400 clamp(1.25rem,3.6vw,1.55rem)/1.45 var(--serif);color:#fffaf0;text-wrap:pretty}
+.nt-verse footer {margin-top:.7rem}
+.nt-verse cite {font:650 .82rem var(--sans);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--nt-gold)}
+.nt-scene-door::after {content:"";position:absolute;z-index:-1;top:-3rem;right:-3rem;width:13rem;height:13rem;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.95) 0,rgba(246,200,104,.4) 28%,transparent 68%);opacity:.4;transition:opacity 1s}
+.nt-scene-door.is-lit::after {opacity:1}
+.nt-body {display:grid;gap:1.2rem;padding:1.6rem .25rem 0}
+.nt-reflection {margin:0;font:400 1.14rem/1.6 var(--serif);color:var(--ink)}
+.nt-gesture {padding:1rem 1.15rem;border-radius:1rem;border:1px solid var(--line);background:var(--surface-2)}
+.nt-gesture h2 {margin:0 0 .3rem;font:650 .76rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-ink)}
+.nt-gesture p {margin:0;color:var(--ink);line-height:1.5}
+.nt-light {display:grid;gap:.5rem;justify-items:start}
+.nt-light-btn {min-height:50px;padding-inline:1.5rem;font-size:1rem}
+.nt-lit-note {display:inline-flex;align-items:center;gap:.45rem;margin:0;padding:.55rem 1rem;border-radius:99px;background:color-mix(in srgb,var(--ok) 12%,var(--surface));color:var(--ok);font:650 .92rem var(--sans)}
+.nt-small {margin:0;color:var(--muted);font-size:.88rem;line-height:1.45}
+.nt-nav {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.8rem;margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--line);font:600 .9rem var(--sans)}
+.nt-nav a {color:var(--ink-2);text-decoration:none;padding:.5rem 0}
+.nt-nav a:hover {color:var(--ink);text-decoration:underline}
+.nt-nav > :last-child {justify-self:end;text-align:right}
+
+@media (min-width:40rem) {
+  .nt-scene {padding:2.8rem 2.2rem 6rem}
+  .nt-scene-door {padding-bottom:3rem}
+  .nt-grid {gap:.8rem}
+  .nt-t {display:block}
+  .nt-w {padding:.7rem .5rem .6rem}
+  .nt-w.today:not(.lit)::after {bottom:auto;top:-.55rem}
+  .nt-how ol {grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+  .nt-with {grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:1.6rem 1.8rem}
+  .nt-how {padding:1.6rem 1.8rem}
+  .nt-with-actions {flex-direction:column;align-items:stretch}
+}
+@media (min-width:64rem) {
+  .nt-scene:not(.nt-scene-door) {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:2.6rem;padding:3.2rem 3rem 6.4rem}
+  .nt-star {width:7rem;height:7rem}
+  .nt-w {aspect-ratio:1/1.08}
+}
+@media (prefers-reduced-motion:reduce) {
+  .nt-w,.nt-star,.nt-cta {transition:none}
+  .nt-w.just,.nt-scene.just .nt-star {animation:none}
+}
+@media print {.nt-scene {background:none;color:#000;box-shadow:none} .nt-stars,.nt-star,.nt-town {display:none}}
