@@ -214,6 +214,11 @@
 @keyframes paper-turn {from {transform:rotateY(0deg)} to {transform:rotateY(var(--turn-angle))}}
 .turning-sheet .page-facsimile::after {content:"";position:absolute;inset:0;background:#2b1d0a;opacity:0;pointer-events:none;animation:paper-shade .62s ease-in-out both}
 @keyframes paper-shade {50% {opacity:.15}}
+/* Como a capa, a virada de folha não pode ser encurtada pela regra global
+   de menos movimento do site.css: sem ela a página troca de repente. */
+@media (prefers-reduced-motion:reduce) {
+  .turning-sheet,.turning-sheet .page-facsimile::after {animation-duration:.62s!important}
+}
 @media(min-width:761px) and (max-height:850px) {
   .main-shell:has(.scripture) {margin-top:1.05rem}
   .scripture-toolbar {margin-bottom:.8rem}
