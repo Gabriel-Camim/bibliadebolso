@@ -44,7 +44,22 @@
   function wake() { delete room.dataset.idle; clearTimeout(idleTimer); idleTimer = setTimeout(() => { room.dataset.idle = ""; }, 4500); }
   ["pointermove", "pointerdown", "keydown", "touchstart"].forEach(type => addEventListener(type, wake, {passive: true}));
   wake();
-  addEventListener("keydown", event => { if (event.key === "Escape" && !document.fullscreenElement && !$(".snd")) location.assign("/"); });
+
+  /* ───── Sair: volta para onde a pessoa estava ───── */
+  // Quem veio de outra página do site volta para ela. Quem chegou de fora, por link direto ou numa aba nova, vai para o início.
+  function leave() {
+    let from = null;
+    try { from = document.referrer ? new URL(document.referrer) : null; } catch (e) { from = null; }
+    const inside = !!from && from.origin === location.origin && from.pathname !== location.pathname;
+    if (inside && history.length > 1) history.back();
+    else location.assign(inside ? from.href : "/");
+  }
+  document.querySelectorAll("[data-leave]").forEach(link => link.addEventListener("click", event => {
+    if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    leave();
+  }));
+  addEventListener("keydown", event => { if (event.key === "Escape" && !document.fullscreenElement && !$(".snd")) leave(); });
 
   /* ───── Tela cheia ───── */
   const full = $("#pz-full");

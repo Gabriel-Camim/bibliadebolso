@@ -1,4 +1,7 @@
 """Sala de oração (presença anônima) e grupos privados de pedidos."""
+import json
+import shutil
+import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -178,3 +181,21 @@ class PrayerTest(TestCase):
                 db.execute("DELETE FROM users WHERE id=2")
         self.assertEqual(self.count("prayer_requests"), 0)
         self.assertEqual(self.count("prayer_members"), 1)
+
+    def test_exit_returns_to_previous_page_and_falls_back_to_home(self):
+        page = self.visitor.get("/oracao").get_data(as_text=True)
+        self.assertEqual(page.count("data-leave"), 2)                 # "Sair" e "Voltar ao site"
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node não instalado")
+        root = Path(__file__).resolve().parent
+        out = json.loads(subprocess.run([node, str(root / "js" / "sair_da_oracao.js"), str(root.parent / "static" / "oracao.js")],
+                                        capture_output=True, text=True, check=True, timeout=30).stdout)
+        self.assertEqual(out["vindoDaBiblia"], "back")
+        self.assertEqual(out["escVindoDaBiblia"], "back")
+        self.assertEqual(out["abaNovaVindoDoSite"], "assign https://biblia.test/hoje")
+        self.assertEqual(out["semOrigem"], "assign /")
+        self.assertEqual(out["escSemOrigem"], "assign /")
+        self.assertEqual(out["deOutroSite"], "assign /")
+        self.assertEqual(out["recarregouAPropriaPagina"], "assign /")
+        self.assertEqual(out["ctrlCliqueAbreNovaAba"], "link normal")
