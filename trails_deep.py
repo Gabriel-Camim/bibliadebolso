@@ -145,6 +145,7 @@ def check_lesson(lesson, data=None, n=1):
                         problems.append(f"{where}: citação atribuída a {ref_label(*target)} não está nesse texto: \"{piece.strip()}\"")
                 elif quoted not in haystack and not _cites_this_verse_only(quoted, data or {"lessons": [lesson]}):
                     problems.append(f"{where}: citação não encontrada nas passagens usadas: \"{piece.strip()}\"")
+    problems += _check_phrase(lesson, main, where)
     for field, limit in LIMITS.items():
         if len(lesson.get(field, "")) > limit:
             problems.append(f"{where}: {field} passa de {limit} caracteres")
@@ -158,6 +159,36 @@ def check_lesson(lesson, data=None, n=1):
         problems.append(f"{where}: ensinamento precisa de pelo menos 2 parágrafos")
     if "—" in json.dumps(lesson, ensure_ascii=False):
         problems.append(f"{where}: usa travessão (—); troque por vírgula, dois-pontos ou ponto")
+    return problems
+
+
+def _words(text):
+    return {w for w in _normalize(text).split() if len(w) > 3}
+
+
+def _check_phrase(lesson, main, where):
+    """A frase de compartilhar termina com a referência de onde vem. Se ela reproduz outro versículo (ex.: texto
+    de Gn 45:7 sob Gn 45:5), é referência trocada. Citações entre aspas nela seguem a regra das outras."""
+    phrase = lesson.get("frase", "")
+    refs = inline_refs(phrase)
+    if not refs:
+        return []
+    cited = refs[-1][:4]
+    words = _words(phrase[:refs[-1][4]])
+    if len(words) < 4 or not passage(*cited):
+        return []
+    rows = list(passage(*main)) + list(passage(cited[0], cited[1], max(1, cited[2] - 5), cited[3] + 5))
+    cited_ids = {r[0] for r in passage(*cited)}
+    best = max(rows, key=lambda r: len(words & _words(r[2])))
+    overlap = len(words & _words(best[2])) / len(words)
+    own = max(len(words & _words(r[2])) for r in passage(*cited)) / len(words)
+    if best[0] not in cited_ids and overlap >= 0.5 and overlap > own + 0.2:
+        return [f"{where}: a frase reproduz {ref_label(cited[0], cited[1], best[1], best[1])}, não {ref_label(*cited)}"]
+    problems = []
+    for match in QUOTE.finditer(phrase):
+        quoted = _normalize(match[1] or match[2])
+        if len(quoted) >= 12 and quoted not in _texts(cited):
+            problems.append(f"{where}: citação da frase não está em {ref_label(*cited)}")
     return problems
 
 

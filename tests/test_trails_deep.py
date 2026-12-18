@@ -49,6 +49,9 @@ class DeepContentTest(TestCase):
         broken["lessons"][0]["ensinamento"][0] += ' O pastor "a coloca sobre os ombros, alegrando-se" (15:4).'
         self.assertTrue(any("atribuída" in p for p in trails_deep.check(broken)))
         broken = copy.deepcopy(data)
+        broken["lessons"][0]["frase"] = "Haverá mais alegria no céu por um pecador que se arrepende (Lc 15:5)"
+        self.assertTrue(any("frase reproduz" in p for p in trails_deep.check(broken)))
+        broken = copy.deepcopy(data)
         broken["lessons"][0]["frase"] = "Deus procura — sempre (Lc 15:4)"
         self.assertTrue(any("travessão" in p for p in trails_deep.check(broken)))
 

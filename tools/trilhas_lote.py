@@ -70,7 +70,8 @@ Regras de conteúdo:
 
 Tamanhos: titulo até 70 caracteres; abertura 200 a 450; contexto 400 a 900; ensinamento com 3 parágrafos;
 3 a 5 conexoes, cada uma explicando por que a ligação importa; pergunta até 240; pratica até 260;
-oracao até 340; frase até 150 e terminando com a referência entre parênteses.
+oracao até 340; frase até 150 e terminando com a referência entre parênteses. Se a frase repete palavras de um
+versículo, a referência no fim é exatamente desse versículo (confira o número; versículos vizinhos se parecem).
 
 Responda SOMENTE com o JSON da lição, sem texto antes ou depois."""
 
