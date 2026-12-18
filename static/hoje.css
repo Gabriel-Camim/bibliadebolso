@@ -1,0 +1,87 @@
+/* Aba Hoje: painel pessoal do dia. Carregado só em hoje.html. */
+
+/* Botão da jornada no topo */
+.hoje-journey {white-space:nowrap}
+
+/* Oração: atalho discreto para o ambiente de oração */
+.prayer .hoje-room {display:inline-block;margin-top:.7rem;font-size:.9rem}
+.prayer .button + .hoje-room {margin-left:.8rem}
+
+/* Últimos 7 dias, dentro do card de missões */
+.hoje-week {margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.hoje-week-head {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem .8rem;margin-bottom:.75rem}
+.hoje-week-head h3 {margin:0;font:650 .95rem/1.3 var(--sans)}
+.hoje-week-head p {margin:0;color:var(--muted);font-size:.86rem}
+.hoje-week ol {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.hoje-week li {display:flex;flex-direction:column;align-items:center;gap:.4rem;min-width:0}
+.hoje-day-label {font:600 .72rem/1 var(--sans);color:var(--muted);letter-spacing:.01em}
+.is-today .hoje-day-label {color:var(--ink);font-weight:750}
+.hoje-day-dot {display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  border:2px solid var(--line-2);color:transparent;box-sizing:border-box}
+.is-today .hoje-day-dot {outline:2px solid var(--gold);outline-offset:2px}
+/* Parcial: anel preenchido na proporção das missões feitas (1/3 ou 2/3). */
+.is-part .hoje-day-dot {border:0;background:
+  radial-gradient(closest-side,var(--surface) 62%,transparent 64%),
+  conic-gradient(var(--gold) calc(var(--p) * 1%),var(--surface-3) 0)}
+.is-full .hoje-day-dot {border-color:var(--gold);background:var(--gold);color:var(--surface)}
+.is-full .hoje-day-dot svg {stroke-width:3}
+/* Fez algo no dia (trilha, humor, oração), mas nenhuma das três missões. */
+.is-active .hoje-day-dot {border-color:var(--gold);background:radial-gradient(circle,var(--gold) 0 22%,transparent 24%)}
+.is-rest .hoje-day-dot {border-style:dashed;border-color:var(--gold)}
+
+/* Trilha em andamento */
+.hoje-trail {display:flex;flex-direction:column;gap:.45rem;color:var(--ink);text-decoration:none;transition:border-color .18s,transform .15s}
+.hoje-trail:hover {border-color:var(--gold);transform:translateY(-1px)}
+.hoje-trail .tag {align-self:flex-start}
+.hoje-trail h2 {margin:.2rem 0 .1rem;font-size:1.35rem}
+.hoje-trail p {margin:0;font-size:.93rem}
+.hoje-trail .hoje-trail-meta {color:var(--muted);font-size:.84rem}
+.hoje-trail .button {align-self:flex-start;margin-top:.45rem}
+.hoje-trail .link-quiet {margin-top:.3rem;font-size:.9rem}
+.hoje-bar {height:.4rem;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.hoje-bar span {display:block;height:100%;border-radius:inherit;background:var(--gold)}
+
+/* Link compacto quando não há trilha em andamento */
+.hoje-link {display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:center;padding:1rem 1.1rem;color:var(--ink);text-decoration:none;transition:border-color .18s}
+.hoje-link:hover {border-color:var(--gold)}
+.hoje-link .glyph {display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.8rem;background:var(--forest);color:var(--on-forest)}
+.hoje-link strong {display:block;font:650 1rem/1.3 var(--sans)}
+.hoje-link small {display:block;color:var(--muted);font-size:.86rem;line-height:1.4}
+
+/* Desde ontem */
+.hoje-since h2 {margin:0 0 .6rem;font-size:1.25rem}
+.hoje-since ul {list-style:none;margin:0;padding:0;display:grid}
+.hoje-since li + li {border-top:1px solid var(--line)}
+.hoje-since a {display:grid;grid-template-columns:auto 1fr;gap:.75rem;align-items:start;padding:.75rem .1rem;color:var(--ink);text-decoration:none}
+.hoje-since a:hover strong, .hoje-since a:hover em {text-decoration:underline;text-decoration-color:var(--line-2)}
+.hoje-since .glyph {display:grid;place-items:center;width:2rem;height:2rem;margin-top:.1rem;border-radius:50%;background:var(--gold-soft);color:var(--gold-ink)}
+.hoje-since small {display:block;color:var(--muted);font-size:.8rem;line-height:1.35}
+.hoje-since strong {display:block;font:650 .96rem/1.35 var(--sans)}
+.hoje-since em {display:block;margin-top:.1rem;font:italic .95rem/1.45 var(--serif);color:var(--ink-2,var(--ink))}
+
+/* Loja: uma linha discreta */
+.hoje-shop {display:flex;align-items:center;gap:.55rem;padding:.2rem .3rem;color:var(--muted);font-size:.86rem;text-decoration:none}
+.hoje-shop svg {flex:none;color:var(--gold-ink)}
+.hoje-shop:hover span {text-decoration:underline}
+
+@media (prefers-reduced-motion:reduce) {
+  .hoje-trail, .hoje-trail:hover {transition:none;transform:none}
+}
+
+/* Tema noite: o dourado sobre o fundo escuro precisa de contraste no dia completo. */
+html[data-theme="night"] .is-full .hoje-day-dot {color:#1b1712}
+html[data-theme="night"] .hoje-since .glyph, html[data-theme="night"] .hoje-link .glyph {background:rgba(214,178,106,.16);color:var(--gold)}
+
+/* Celular: uma coluna só. O painel pessoal sobe para logo depois do versículo, em vez de ficar no fim da página. */
+@media (max-width:60rem) {
+  .hoje-grid > .stack {display:contents}
+  .hoje-grid > * > * {order:9}
+  .hoje-grid .daily {order:1}
+  .hoje-grid .hoje-quests {order:2}
+  .hoje-grid .hoje-trail, .hoje-grid .hoje-link {order:3}
+  .hoje-grid .aic {order:4}
+  .hoje-grid .prayer {order:5}
+  .hoje-grid .hoje-since {order:6}
+  .hoje-grid .hoje-mood {order:7}
+  .hoje-grid .hoje-shop {order:8}
+}
