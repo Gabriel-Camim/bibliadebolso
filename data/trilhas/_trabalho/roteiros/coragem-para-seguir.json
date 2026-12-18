@@ -1,0 +1,164 @@
+{
+ "slug": "coragem-para-seguir",
+ "title": "Coragem para seguir",
+ "family": "necessidades",
+ "category": "rumo",
+ "icon": "flame",
+ "colors": [
+  "#4f3a22",
+  "#765a37",
+  "#f4e4c4"
+ ],
+ "cover": "subida",
+ "minutes": 10,
+ "description": "Seis histórias de pessoas que seguiram com medo, e não sem medo.",
+ "need": "Um passo que você adia, uma decisão difícil, medo de errar ou de se expor.",
+ "introducao": "Coragem, na Bíblia, quase nunca é ausência de medo. Josué assume o lugar de Moisés com o povo inteiro olhando. Ester precisa entrar sem ser chamada diante de um rei que podia matá-la. Três jovens no exílio enfrentam uma fornalha. Abraão sai sem saber para onde. Em todos esses casos, o medo está presente, e o que sustenta o passo seguinte é a lembrança de que Deus está junto. Esta trilha lê seis textos sobre seguir com medo, e não sem medo, e propõe a cada dia um pequeno movimento em direção ao passo que você vem adiando.",
+ "levar": [
+  "Entender a coragem como seguir com medo, apoiado na presença de Deus.",
+  "Dar pequenos passos concretos em direção ao que vem sendo adiado.",
+  "Encontrar nas histórias bíblicas companhia para decisões difíceis."
+ ],
+ "encerramento": "Você caminhou com Josué, Ester, os exilados, o salmista, três jovens na fornalha e Abraão na estrada. Nenhum deles deixou de sentir medo. Eles seguiram porque não estavam sozinhos. Dê o próximo passo, mesmo pequeno, com essa mesma companhia.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Seja forte e corajoso",
+   "passagem": [
+    "JOS",
+    1,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "DEU",
+     31,
+     7,
+     8
+    ]
+   ],
+   "foco": "Moisés morreu e Josué assume o povo na fronteira de Canaã; Deus repete a ordem de ser forte e corajoso e liga a coragem à presença e à Lei. A lição conta quantas vezes a promessa aparece e pergunta como ela sustenta o primeiro passo adiado.",
+   "chave": [
+    "JOS",
+    1,
+    9
+   ]
+  },
+  {
+   "titulo": "Para um tempo como este",
+   "passagem": [
+    "EST",
+    4,
+    10,
+    17
+   ],
+   "apoio": [
+    [
+     "EST",
+     5,
+     1,
+     3
+    ]
+   ],
+   "foco": "Ester, rainha na Pérsia, é pressionada por Mardoqueu a interceder pelo seu povo, sabendo que entrar sem ser chamada podia custar a vida. A lição observa a passagem da hesitação à decisão, com jejum e apoio do povo. Há algo que só você pode dizer ou fazer agora?",
+   "chave": [
+    "EST",
+    4,
+    14
+   ]
+  },
+  {
+   "titulo": "Não temas",
+   "passagem": [
+    "ISA",
+    41,
+    8,
+    13
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     1,
+     2
+    ]
+   ],
+   "foco": "Em tempo de ameaça, Deus fala a Israel e repete que está com o povo, que o fortalece e sustenta. A lição observa que as razões para não temer não são sentimentos, mas a presença e a ação de Deus. Qual é o medo que mais trava você?",
+   "chave": [
+    "ISA",
+    41,
+    10
+   ]
+  },
+  {
+   "titulo": "O Senhor é a minha luz",
+   "passagem": [
+    "PSA",
+    27,
+    1,
+    6
+   ],
+   "apoio": [
+    [
+     "PSA",
+     56,
+     3,
+     4
+    ]
+   ],
+   "foco": "O salmista enfrenta adversários e pede para ficar perto de Deus; cenas de ameaça e de segurança convivem no mesmo canto. A lição convida a repetir o primeiro versículo quando o medo vier e pergunta como as duas coisas cabem juntas.",
+   "chave": [
+    "PSA",
+    27,
+    1
+   ]
+  },
+  {
+   "titulo": "A fornalha",
+   "passagem": [
+    "DAN",
+    3,
+    13,
+    25
+   ],
+   "apoio": [
+    [
+     "ISA",
+     43,
+     2,
+     2
+    ]
+   ],
+   "foco": "Três jovens judeus no exílio se recusam a adorar a estátua do rei, dizem que Deus pode livrá-los, mas acrescentam: mesmo que não. No relato, um quarto personagem aparece com eles na fornalha. A lição pergunta que valor você não negocia.",
+   "chave": [
+    "DAN",
+    3,
+    18
+   ]
+  },
+  {
+   "titulo": "Fé que caminha",
+   "passagem": [
+    "HEB",
+    11,
+    8,
+    12
+   ],
+   "apoio": [
+    [
+     "GEN",
+     12,
+     1,
+     4
+    ]
+   ],
+   "foco": "A carta aos Hebreus lista pessoas que agiram pela fé, e Abraão sai sem saber para onde ia. A lição pensa a relação entre fé e planejamento e pergunta que decisão hoje exige confiar sem ver o resultado.",
+   "chave": [
+    "HEB",
+    11,
+    8
+   ]
+  }
+ ]
+}

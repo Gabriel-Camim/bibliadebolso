@@ -1,0 +1,253 @@
+{
+ "slug": "romanos-graca-devagar",
+ "title": "Romanos: a graça explicada devagar",
+ "family": "livros",
+ "category": "paz",
+ "icon": "feather",
+ "colors": [
+  "#4a2a4f",
+  "#6b4272",
+  "#f4e2c8"
+ ],
+ "cover": "arvore",
+ "minutes": 14,
+ "description": "A carta mais densa de Paulo, lida em doze passos: do evangelho que é poder de Deus à comunidade que acolhe as diferenças.",
+ "need": "Você já ouviu falar de graça e justificação e quer entender, sem pressa, o que Paulo realmente diz.",
+ "introducao": "Paulo escreveu aos cristãos de Roma antes de conhecê-los. Era uma comunidade com gente de origem judaica e gente de outras nações, nem sempre em paz. Por isso a carta explica com cuidado o centro do evangelho: todos precisam da graça, e Deus a oferece a todos pela fé em Jesus. Romanos influenciou Agostinho, Lutero, Wesley e muitos outros, e foi lida de formas diferentes pelas tradições cristãs. Aqui vamos devagar: ouvir o argumento passo a passo, ver de onde Paulo tira os exemplos, como Abraão, e chegar à vida concreta que nasce da graça, com o corpo, a mente e a mesa abertos aos outros.",
+ "levar": [
+  "Seguir o argumento de Romanos em ordem, sem pular direto para versículos isolados.",
+  "Entender a graça como iniciativa de Deus que alcança judeus e não judeus do mesmo modo.",
+  "Ver como a graça se traduz em vida: esperança, transformação e acolhimento dos diferentes."
+ ],
+ "encerramento": "Romanos começa com um evangelho que não envergonha e termina com uma comunidade que se acolhe como Cristo acolheu. Entre um ponto e outro, Paulo explicou devagar que a graça vem antes de qualquer mérito. Que essa notícia mude também o jeito como você recebe quem é diferente de você.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Um evangelho que não envergonha",
+   "passagem": [
+    "ROM",
+    1,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "HAB",
+     2,
+     4,
+     4
+    ]
+   ],
+   "chave": [
+    "ROM",
+    1,
+    16
+   ],
+   "foco": "Paulo se apresenta, fala do desejo de visitar Roma e resume a carta inteira: o evangelho é poder de Deus para a salvação de todo o que crê, do judeu e também do grego, e nele se revela a justiça de Deus. Explore a citação de Habacuque, o sentido de \"justiça de Deus\" e por que alguém sentiria vergonha da mensagem."
+  },
+  {
+   "titulo": "A bondade que leva à mudança",
+   "passagem": [
+    "ROM",
+    2,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    2,
+    4
+   ],
+   "foco": "Depois de descrever o mal no mundo, Paulo vira o espelho para quem julga os outros: você faz o mesmo. Deus não faz acepção de pessoas, e a sua bondade quer levar ao arrependimento. A lição trata o pecado com seriedade e sem culpa paralisante, e pergunta como a bondade de Deus nos desarma do hábito de julgar."
+  },
+  {
+   "titulo": "Mas agora: justiça como presente",
+   "passagem": [
+    "ROM",
+    3,
+    21,
+    31
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    3,
+    24
+   ],
+   "foco": "O \"mas agora\" do v. 21 é a virada da carta: todos pecaram e são justificados gratuitamente pela graça, por meio da redenção em Cristo Jesus. Não há lugar para orgulho, porque Deus é Deus de judeus e de gentios. Explore o vocabulário de tribunal, de mercado e de templo que Paulo usa, e como as tradições cristãs leram essa justificação de formas diferentes."
+  },
+  {
+   "titulo": "Abraão, esperando contra a esperança",
+   "passagem": [
+    "ROM",
+    4,
+    13,
+    25
+   ],
+   "apoio": [
+    [
+     "GEN",
+     15,
+     5,
+     6
+    ]
+   ],
+   "chave": [
+    "ROM",
+    4,
+    18
+   ],
+   "foco": "Paulo volta a Gênesis: Abraão creu na promessa quando ele e Sara já não tinham idade para filhos, e isso lhe foi creditado como justiça. A promessa vem pela fé para que seja graça e alcance toda a descendência. A lição explora a fé de Abraão como confiança, não como mérito, e a esperança que insiste quando os fatos dizem não."
+  },
+  {
+   "titulo": "Paz com Deus enquanto ainda éramos fracos",
+   "passagem": [
+    "ROM",
+    5,
+    1,
+    11
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    5,
+    8
+   ],
+   "foco": "Justificados pela fé, temos paz com Deus. Paulo fala da esperança que não decepciona, do amor derramado pelo Espírito e de um Cristo que morreu por nós quando ainda éramos fracos e pecadores. Explore a corrente sofrimento, perseverança, caráter e esperança, sem romantizar a dor, e o amor que vem antes de qualquer mudança nossa."
+  },
+  {
+   "titulo": "Mortos para o pecado, vivos para Deus",
+   "passagem": [
+    "ROM",
+    6,
+    1,
+    14
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    6,
+    4
+   ],
+   "foco": "Se a graça é tão grande, podemos continuar pecando? Paulo responde com a imagem do batismo: sepultados com Cristo, para andar em vida nova. A lição explora a graça que transforma e não só perdoa. Sobre o batismo, apresente como as tradições entendem o rito (de crianças ou de adultos, sacramento ou sinal) sem tomar partido."
+  },
+  {
+   "titulo": "O bem que eu quero e não faço",
+   "passagem": [
+    "ROM",
+    7,
+    14,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    7,
+    24
+   ],
+   "foco": "Paulo descreve uma luta interior: quero fazer o bem e não consigo; faço o mal que não quero. O grito \"Miserável homem que sou!\" termina em gratidão a Deus por Jesus Cristo. Explore as leituras sobre quem fala aqui (o próprio Paulo como cristão, a humanidade sem Cristo ou Israel diante da Lei) e o alívio de saber que essa luta não é só sua."
+  },
+  {
+   "titulo": "Nenhuma condenação, filhos e não escravos",
+   "passagem": [
+    "ROM",
+    8,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "GAL",
+     4,
+     4,
+     7
+    ]
+   ],
+   "chave": [
+    "ROM",
+    8,
+    15
+   ],
+   "foco": "\"Agora já não há condenação para os que estão em Cristo Jesus\". Paulo contrasta a carne e o Espírito e diz que quem é guiado pelo Espírito é filho de Deus e pode clamar \"Aba! Pai!\". A lição explora a passagem do medo para a confiança de filho e a herança partilhada com Cristo, inclusive no sofrimento."
+  },
+  {
+   "titulo": "A criação geme como em dores de parto",
+   "passagem": [
+    "ROM",
+    8,
+    18,
+    25
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    8,
+    18
+   ],
+   "foco": "Os sofrimentos do presente não se comparam à glória que será revelada. A criação inteira geme, à espera de libertação, e nós também gememos, esperando com paciência. Explore a esperança que inclui o mundo criado, o gemido como imagem de algo que está nascendo e a diferença entre esperança e otimismo."
+  },
+  {
+   "titulo": "Quão profunda é a riqueza de Deus",
+   "passagem": [
+    "ROM",
+    11,
+    25,
+    36
+   ],
+   "apoio": [
+    [
+     "ROM",
+     11,
+     17,
+     18
+    ]
+   ],
+   "chave": [
+    "ROM",
+    11,
+    33
+   ],
+   "foco": "Nos capítulos 9 a 11 Paulo trata, com dor e amor, do seu próprio povo, Israel. Aqui ele conclui que os dons e o chamado de Deus são irrevogáveis e que Deus quer ter misericórdia de todos, e termina num louvor ao mistério. Apresente com respeito o lugar de Israel, sem linguagem contra judeus, e mencione que estes capítulos são lidos de modos diferentes nos debates sobre eleição e predestinação."
+  },
+  {
+   "titulo": "Um culto que acontece na segunda-feira",
+   "passagem": [
+    "ROM",
+    12,
+    1,
+    21
+   ],
+   "apoio": [],
+   "chave": [
+    "ROM",
+    12,
+    2
+   ],
+   "foco": "\"Portanto\": a doutrina vira vida. Oferecer o corpo como sacrifício vivo, deixar a mente ser renovada, servir com os dons, amar sem fingimento, abençoar quem persegue, vencer o mal com o bem. A lição mostra como a graça dos capítulos anteriores muda o dia a dia e pergunta qual destas frases você precisa viver nesta semana."
+  },
+  {
+   "titulo": "Aceitem-se como Cristo aceitou vocês",
+   "passagem": [
+    "ROM",
+    15,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "ROM",
+     14,
+     1,
+     4
+    ]
+   ],
+   "chave": [
+    "ROM",
+    15,
+    7
+   ],
+   "foco": "Os fortes devem suportar as fraquezas dos fracos, como Cristo, que não agradou a si mesmo. Paulo cita Salmos, Deuteronômio e Isaías para mostrar que as nações também louvariam a Deus, e termina com uma bênção de esperança, alegria e paz. Explore o acolhimento entre diferentes como fruto final da graça e a pergunta sobre quem é difícil acolher na sua comunidade."
+  }
+ ]
+}

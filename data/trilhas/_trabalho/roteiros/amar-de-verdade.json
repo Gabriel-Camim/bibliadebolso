@@ -1,0 +1,164 @@
+{
+ "slug": "amar-de-verdade",
+ "title": "Amar de verdade",
+ "family": "necessidades",
+ "category": "relacoes",
+ "icon": "heart",
+ "colors": [
+  "#5b3a46",
+  "#82596a",
+  "#f6dfe8"
+ ],
+ "cover": "casa",
+ "minutes": 10,
+ "description": "Seis leituras que mostram o amor como lealdade, serviço e palavras, e não só como sentimento.",
+ "need": "Família, amizade, casamento, comunidade: como amar quando é difícil.",
+ "introducao": "Amar é fácil quando o outro corresponde. Fica difícil na família que cansa, no casamento que esfriou, na amizade que machucou, na comunidade cheia de opiniões. A Bíblia fala muito de amor, mas raramente como sentimento solto: fala de lealdade que fica, de paciência que suporta, de serviço que se abaixa, de palavras que constroem e de fardos que se carregam juntos. Esta trilha passa por seis textos, de Rute a João, e pergunta como amar quando é difícil, sabendo que todo amor humano nasce de um amor que veio antes.",
+ "levar": [
+  "Entender o amor bíblico como lealdade e ação, e não só como sentimento.",
+  "Encontrar gestos concretos de amor em casa, no trabalho e na comunidade.",
+  "Lembrar que amamos porque fomos amados primeiro."
+ ],
+ "encerramento": "Você viu o amor como lealdade de Rute, paciência em Corinto, toalha na cintura de Jesus, palavras que edificam e fardos carregados juntos. Nenhum desses amores dependia de sentimento perfeito. Escolha uma pessoa difícil e ame-a com um gesto concreto nesta semana.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Aonde fores, irei",
+   "passagem": [
+    "RUT",
+    1,
+    8,
+    18
+   ],
+   "apoio": [
+    [
+     "PRO",
+     17,
+     17,
+     17
+    ]
+   ],
+   "foco": "Viúva e estrangeira, Rute poderia voltar para a sua terra sem ser julgada, mas escolhe ficar com a sogra Noemi e segui-la até Belém. A lição mostra o amor como lealdade que permanece quando seria mais fácil partir. A quem você pode demonstrar lealdade num momento difícil?",
+   "chave": [
+    "RUT",
+    1,
+    16
+   ]
+  },
+  {
+   "titulo": "O amor paciente",
+   "passagem": [
+    "1CO",
+    13,
+    1,
+    13
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     9,
+     10
+    ]
+   ],
+   "foco": "O texto lido em casamentos foi escrito para uma igreja dividida por rivalidades em Corinto. A lição propõe ler os versículos 4 a 7 com o próprio nome no lugar de amor e mostra que o amor é feito de atitudes. Em qual delas você mais precisa crescer?",
+   "chave": [
+    "1CO",
+    13,
+    4
+   ]
+  },
+  {
+   "titulo": "Lavar os pés",
+   "passagem": [
+    "JHN",
+    13,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "PHP",
+     2,
+     5,
+     8
+    ]
+   ],
+   "foco": "Na última ceia, Jesus assume a tarefa de um servo e lava os pés dos discípulos, e Pedro reluta. A lição fala de servir sem esperar reconhecimento e também de aprender a deixar-se servir. O que lhe custa mais: servir ou ser servido?",
+   "chave": [
+    "JHN",
+    13,
+    14
+   ]
+  },
+  {
+   "titulo": "Palavras e raiva",
+   "passagem": [
+    "EPH",
+    4,
+    25,
+    32
+   ],
+   "apoio": [
+    [
+     "JAS",
+     3,
+     5,
+     10
+    ]
+   ],
+   "foco": "Paulo orienta a vida da comunidade: falar a verdade, não deixar a raiva durar e usar palavras que fazem bem a quem ouve. A lição mostra que o texto aceita a raiva, mas lhe põe limites. Antes de falar hoje, pergunte: isto ajuda quem vai ouvir?",
+   "chave": [
+    "EPH",
+    4,
+    29
+   ]
+  },
+  {
+   "titulo": "Amar porque fomos amados",
+   "passagem": [
+    "1JN",
+    4,
+    7,
+    12
+   ],
+   "apoio": [
+    [
+     "1JN",
+     4,
+     19,
+     21
+    ]
+   ],
+   "foco": "João escreve a uma comunidade dividida e liga o amor entre irmãos ao amor de Deus revelado em Jesus. A lição destaca a ordem: não amamos para ser amados, amamos porque já fomos amados. O que muda nos seus relacionamentos quando você parte daí?",
+   "chave": [
+    "1JN",
+    4,
+    11
+   ]
+  },
+  {
+   "titulo": "Carregar o fardo do outro",
+   "passagem": [
+    "GAL",
+    6,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "ECC",
+     4,
+     9,
+     10
+    ]
+   ],
+   "foco": "Paulo ensina a corrigir quem errou com mansidão e sem superioridade, e fala de fardos que se carregam juntos e da responsabilidade de cada um. A lição pergunta como as duas ideias convivem e convida a perguntar a alguém o que está pesando, escutando sem querer resolver.",
+   "chave": [
+    "GAL",
+    6,
+    2
+   ]
+  }
+ ]
+}

@@ -12,6 +12,8 @@ Fluxo, uma etapa por comando (cada etapa grava em data/trilhas/_trabalho/, nada 
         Em seguida manda o lote de crítica (Haiku 5.5), que lê o texto real de cada conexão.
   4. receber <id-do-lote-de-critica>
         Grava _trabalho/rascunhos/<slug>.critica.json com nota de 1 a 5 e problemas por lição.
+  validar
+        Confere todos os roteiros sem custo (referências, campos, capa). Rode antes de enviar.
   5. publicar <slug>
         Só copia para data/trilhas/ se o conferidor não achar nada. A revisão humana vem antes disso.
 
@@ -75,7 +77,10 @@ def _client():
     return anthropic.Anthropic()
 
 
-def _text_of(book, chapter, first, last):
+def _text_of(*ref):
+    if len(ref) != 4 or not isinstance(ref[0], str) or not all(isinstance(x, int) for x in ref[1:]):
+        raise ValueError(f"referência fora do formato [LIVRO, capítulo, primeiro, último]: {list(ref)}")
+    book, chapter, first, last = ref
     rows = trails_deep.passage(book, chapter, first, last)
     if not rows:
         raise ValueError(f"referência inexistente: {book} {chapter}:{first}-{last}")
@@ -106,7 +111,8 @@ def _system():
 
 def _save(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    text = data if isinstance(data, str) else json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+    path.write_text(text, encoding="utf-8")
 
 
 # ───────────── 1. roteiro ─────────────
@@ -124,14 +130,63 @@ def cmd_outline(args):
     message = _client().messages.create(model=WRITER_MODEL, max_tokens=16000, system=_system(),
                                         output_config={"effort": "medium"},
                                         messages=[{"role": "user", "content": prompt}])
-    outline = _json_from(_message_text(message))
-    for lesson in outline["licoes"]:
-        for ref in [lesson["passagem"], *lesson.get("apoio", [])]:
-            _text_of(*ref)          # recusa referência inexistente antes de gastar com a redação
-    outline.update(slug=args.slug, title=args.titulo, family=args.familia)
     path = WORK / "roteiros" / f"{args.slug}.json"
+    _save(path.with_suffix(".bruto.txt"), _message_text(message))   # a chamada paga nunca se perde
+    outline = _json_from(_message_text(message))
+    outline.update(slug=args.slug, title=args.titulo, family=args.familia)
     _save(path, outline)
-    print(f"Roteiro em {path}. Revise as passagens antes de `enviar {args.slug}`.")
+    problems = check_outline(outline)
+    print(f"Roteiro em {path}.")
+    if problems:
+        print("Corrija antes de enviar (validar mostra de novo):\n - " + "\n - ".join(problems))
+    else:
+        print(f"Conferido. Revise as passagens antes de `enviar {args.slug}`.")
+
+
+def check_outline(outline):
+    """Conferência sem custo de um roteiro: campos, cores, cena da capa e toda referência existindo na Bíblia do site."""
+    from trails_content import CATEGORIES, COVERS
+    problems = []
+    for key in ("slug", "title", "family", "category", "icon", "colors", "description", "need", "introducao", "levar", "licoes"):
+        if not outline.get(key):
+            problems.append(f"campo ausente: {key}")
+    if outline.get("family") not in {f[0] for f in FAMILIES}:
+        problems.append("família inválida")
+    if outline.get("category") not in {c[0] for c in CATEGORIES}:
+        problems.append("categoria inválida")
+    if outline.get("cover") not in set(COVERS.values()) | {"colinas"}:
+        problems.append(f"cena de capa inválida: {outline.get('cover')}")
+    if len(outline.get("colors", [])) != 3:
+        problems.append("colors precisa de 3 cores")
+    for n, lesson in enumerate(outline.get("licoes", []), 1):
+        for ref in [lesson.get("passagem"), *lesson.get("apoio", [])]:
+            try:
+                _text_of(*ref)
+            except (TypeError, ValueError) as error:
+                problems.append(f"lição {n}: {error}")
+        if lesson.get("chave"):
+            try:
+                _text_of(lesson["chave"][0], lesson["chave"][1], lesson["chave"][2], lesson["chave"][2])
+            except (TypeError, ValueError) as error:
+                problems.append(f"lição {n}: chave {error}")
+        if not lesson.get("titulo") or not lesson.get("foco"):
+            problems.append(f"lição {n}: falta título ou foco")
+    return problems
+
+
+def cmd_validate(args):
+    files = sorted((WORK / "roteiros").glob("*.json"))
+    total, bad = 0, 0
+    for path in files:
+        outline = json.loads(path.read_text(encoding="utf-8"))
+        problems = check_outline(outline)
+        total += len(outline.get("licoes", []))
+        print(f"{path.stem}: {len(outline.get('licoes', []))} lições, " + ("ok" if not problems else f"{len(problems)} problema(s)"))
+        for item in problems:
+            print("   -", item)
+        bad += bool(problems)
+    print(f"{len(files)} roteiros, {total} lições, {bad} com problema")
+    return 1 if bad else 0
 
 
 # ───────────── 2. enviar (redação) ─────────────
@@ -143,7 +198,7 @@ def _lesson_request(outline, index, lesson):
               f"passagem = {json.dumps(lesson['passagem'])}; apoio = {json.dumps(lesson.get('apoio', []))}\n\n"
               "Texto das passagens:\n\n" + "\n\n".join(parts) +
               f"\n\nEscreva a lição com exatamente estas chaves: {', '.join(LESSON_KEYS)}.")
-    return {"custom_id": f"escrever:{outline['slug']}:{index}",
+    return {"custom_id": f"escrever__{outline['slug']}__{index}",
             "params": {"model": WRITER_MODEL, "max_tokens": 16000, "system": _system(),
                        "output_config": {"effort": "medium"},
                        "messages": [{"role": "user", "content": prompt}]}}
@@ -174,6 +229,14 @@ def _assemble(slug, lessons):
                  level="Profundo", encerramento=outline.get("encerramento", ""), next=None, closing=None,
                  revisao={"feito_por": f"Escrito com {WRITER_MODEL}, criticado por {REVIEWER_MODEL}.", "data": None, "versao": 1},
                  lessons=[lessons[i] for i in sorted(lessons)])
+    draft["cover"] = outline.get("cover", "colinas")
+    draft["deuterocanonico"] = bool(outline.get("deuterocanonico"))
+    # Passagens e versículo-chave vêm do roteiro aprovado, nunca da redação (o progresso depende delas).
+    for i, lesson in zip(sorted(lessons), draft["lessons"]):
+        planned = outline["licoes"][i]
+        lesson["passagem"], lesson["apoio"] = planned["passagem"], planned.get("apoio", [])
+        if planned.get("chave"):
+            lesson["chave"] = planned["chave"]
     return draft
 
 
@@ -186,7 +249,7 @@ def _review_request(slug, index, lesson):
         except ValueError as error:
             texts.append(f"[{error}]")
     content = "Lição:\n" + json.dumps(lesson, ensure_ascii=False) + "\n\nTexto real das passagens:\n\n" + "\n\n".join(texts)
-    return {"custom_id": f"criticar:{slug}:{index}",
+    return {"custom_id": f"criticar__{slug}__{index}",
             "params": {"model": REVIEWER_MODEL, "max_tokens": 4000, "system": REVIEW,
                        "output_config": {"effort": "low"}, "messages": [{"role": "user", "content": content}]}}
 
@@ -198,7 +261,7 @@ def cmd_receive(args):
         sys.exit(f"Lote ainda em {batch.processing_status}. Tente mais tarde.")
     by_slug, failed = {}, []
     for result in client.messages.batches.results(args.batch_id):
-        kind, slug, index = result.custom_id.split(":")
+        kind, slug, index = result.custom_id.split("__")
         if result.result.type != "succeeded":
             failed.append(result.custom_id)
             continue
@@ -259,11 +322,12 @@ def main(argv=None):
     receive = sub.add_parser("receber")
     receive.add_argument("batch_id")
     receive.add_argument("--sem-critica", action="store_true")
+    sub.add_parser("validar")
     publish = sub.add_parser("publicar")
     publish.add_argument("slug")
     publish.add_argument("--revisado-por")
     args = parser.parse_args(argv)
-    {"roteiro": cmd_outline, "enviar": cmd_send, "receber": cmd_receive, "publicar": cmd_publish}[args.cmd](args)
+    {"roteiro": cmd_outline, "enviar": cmd_send, "receber": cmd_receive, "publicar": cmd_publish, "validar": cmd_validate}[args.cmd](args)
 
 
 if __name__ == "__main__":

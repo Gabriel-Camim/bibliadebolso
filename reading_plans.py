@@ -370,8 +370,15 @@ def old_address(rest):
 def _key_verse(reading):
     """Versículo-chave da lição (para o baralho de memorização): o marcado no conteúdo ou o primeiro da passagem."""
     import journey
-    book, chapter, verse = (reading.extra or {}).get("chave") or (reading.book, reading.chapter, reading.first)
-    return journey.verse_by_reference(book, chapter, verse)
+    import verse_quality
+    if (reading.extra or {}).get("chave"):
+        return journey.verse_by_reference(*reading.extra["chave"])
+    # Sem marcação: o primeiro versículo da passagem que faz sentido sozinho (não "Ele lhes disse:").
+    for number in range(reading.first, reading.last + 1):
+        verse = journey.verse_by_reference(reading.book, reading.chapter, number)
+        if verse and verse_quality.presentable(verse["text"]):
+            return verse_quality.present(verse)
+    return None
 
 
 _VERSE_INDEX = {}

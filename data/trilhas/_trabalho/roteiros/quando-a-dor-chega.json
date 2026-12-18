@@ -1,0 +1,164 @@
+{
+ "slug": "quando-a-dor-chega",
+ "title": "Quando a dor chega",
+ "family": "necessidades",
+ "category": "dor",
+ "icon": "heart",
+ "colors": [
+  "#4a3b57",
+  "#6b587c",
+  "#eadff5"
+ ],
+ "cover": "aurora",
+ "minutes": 10,
+ "description": "Seis leituras que não fogem da dor e ajudam a manter uma esperança honesta. Se a dor estiver grande demais, procure ajuda: no Brasil, o CVV atende pelo 188, 24 horas.",
+ "need": "Luto, perda, doença, um tempo em que nada faz sentido.",
+ "introducao": "A dor chega de muitas formas: luto, doença, perda, um tempo em que nada faz sentido. A Bíblia não foge dela. Tem salmos de quem conversa com a própria alma desanimada, um livro inteiro de lamentos, um Jesus que chora diante do túmulo de um amigo e cartas escritas por quem passou por grande aperto. Esta trilha percorre seis leituras que não oferecem respostas fáceis, mas ajudam a manter uma esperança honesta, que não nega a dor. Se ela estiver grande demais, procure ajuda: no Brasil, o CVV atende pelo 188, 24 horas, e conversar com um profissional também é um cuidado.",
+ "levar": [
+  "Dar nome à dor diante de Deus, sem precisar parecer forte.",
+  "Encontrar na Bíblia companhia para o luto e a perda.",
+  "Manter uma esperança honesta, que não nega o sofrimento."
+ ],
+ "encerramento": "Você leu salmos de desânimo, lamentos, o choro de Jesus e promessas de consolo. A dor não some em seis dias, e ninguém espera isso de você. Que estas palavras fiquem por perto, e que você não caminhe sozinho: procure pessoas e ajuda quando precisar.",
+ "mantem_progresso": true,
+ "licoes": [
+  {
+   "titulo": "Sede de Deus",
+   "passagem": [
+    "PSA",
+    42,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "PSA",
+     43,
+     3,
+     5
+    ]
+   ],
+   "foco": "Longe do lugar de culto, o salmista conversa com a própria alma desanimada e repete a pergunta por que está abatida. A lição observa as perguntas que ele faz a si mesmo e como termina cada uma, e convida a dizer a Deus como você realmente está.",
+   "chave": [
+    "PSA",
+    42,
+    5
+   ]
+  },
+  {
+   "titulo": "Esperança no escuro",
+   "passagem": [
+    "LAM",
+    3,
+    19,
+    26
+   ],
+   "apoio": [
+    [
+     "PSA",
+     30,
+     4,
+     5
+    ]
+   ],
+   "foco": "Lamentações chora a destruição de Jerusalém; no meio do luto, o poeta se agarra à lembrança das misericórdias que se renovam. A lição observa a palavra que marca a virada e pergunta o que ainda está de pé na sua vida, mesmo pequeno.",
+   "chave": [
+    "LAM",
+    3,
+    22
+   ]
+  },
+  {
+   "titulo": "Jesus chora",
+   "passagem": [
+    "JHN",
+    11,
+    17,
+    35
+   ],
+   "apoio": [
+    [
+     "ISA",
+     53,
+     3,
+     4
+    ]
+   ],
+   "foco": "Lázaro morreu, e Marta e Maria recebem Jesus com dor e quase a mesma frase. Jesus se comove e chora. A lição compara como cada irmã é recebida e o que o choro dele revela sobre Deus diante do nosso luto.",
+   "chave": [
+    "JHN",
+    11,
+    35
+   ]
+  },
+  {
+   "titulo": "Nada nos separa",
+   "passagem": [
+    "ROM",
+    8,
+    35,
+    39
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     7,
+     12
+    ]
+   ],
+   "foco": "Paulo conclui um longo argumento sobre esperança com uma lista de sofrimentos reais e afirma que nada separa do amor de Deus em Cristo. A lição convida a reler o texto com a sua própria lista de medos.",
+   "chave": [
+    "ROM",
+    8,
+    38
+   ]
+  },
+  {
+   "titulo": "Consolo que se repassa",
+   "passagem": [
+    "2CO",
+    1,
+    3,
+    7
+   ],
+   "apoio": [
+    [
+     "ISA",
+     40,
+     1,
+     2
+    ]
+   ],
+   "foco": "Em tempo de grande aperto, Paulo fala de um consolo recebido de Deus que capacita a consolar outros. A lição pergunta para onde vai o consolo recebido e quem precisa de uma palavra honesta de alguém que já passou pelo mesmo.",
+   "chave": [
+    "2CO",
+    1,
+    4
+   ]
+  },
+  {
+   "titulo": "Enxugar as lágrimas",
+   "passagem": [
+    "REV",
+    21,
+    1,
+    5
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     8,
+     8
+    ]
+   ],
+   "foco": "A visão final do Apocalipse, em linguagem simbólica, fala de novo céu e nova terra e de Deus morando com o seu povo. A lição lê a promessa sem datas nem previsões: mais que o fim da dor, a presença de Deus. Que diferença isso faz para quem sofre hoje?",
+   "chave": [
+    "REV",
+    21,
+    4
+   ]
+  }
+ ]
+}

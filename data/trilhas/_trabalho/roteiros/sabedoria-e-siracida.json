@@ -1,0 +1,164 @@
+{
+ "slug": "sabedoria-e-siracida",
+ "title": "Sabedoria e Sirácida",
+ "family": "livros",
+ "category": "sabedoria",
+ "icon": "emblem",
+ "colors": [
+  "#26324f",
+  "#3e4d73",
+  "#f2e2b0"
+ ],
+ "cover": "lamparina",
+ "minutes": 12,
+ "description": "Seis lições em dois livros sapienciais: a esperança dos justos, a sabedoria preferida ao ouro, o Deus que ama tudo o que fez, a perseverança na provação, a amizade fiel e o perdão.",
+ "need": "Você busca sabedoria para atravessar provações, cuidar das amizades e confiar no amor de Deus por tudo o que existe.",
+ "introducao": "Sabedoria e Sirácida, também chamado Eclesiástico, estão entre os últimos livros do Antigo Testamento a serem escritos e fazem parte da Bíblia de católicos e ortodoxos; as igrejas protestantes os colocam entre os apócrifos, e muitos leitores os apreciam como literatura de sabedoria. Sabedoria foi escrito em grego, num ambiente em que judeus viviam entre a cultura grega, e fala de esperança além da morte e de um Deus que ama tudo o que criou. Sirácida reúne os conselhos de um mestre de Jerusalém, Jesus Ben Sirá, sobre fé, amizade, perdão e vida diária. Esta trilha passa por três trechos de cada livro, em ordem, e mostra como a sabedoria bíblica une confiança em Deus e prudência prática.",
+ "levar": [
+  "Conhecer dois livros de sabedoria que católicos e ortodoxos leem como Escritura e outros cristãos apreciam como literatura antiga.",
+  "Encontrar esperança na provação e na morte a partir da confiança de que os justos estão nas mãos de Deus.",
+  "Levar para a vida prática conselhos sobre amizade fiel, perseverança e perdão."
+ ],
+ "encerramento": "Você leu sobre almas nas mãos de Deus, sobre uma sabedoria mais preciosa que o ouro e sobre um Deus que não detesta nada do que fez. Depois ouviu um mestre falar de provação, amizade e perdão. Que essa sabedoria se torne prática: um amigo cuidado, uma ofensa perdoada, uma confiança renovada.",
+ "deuterocanonico": true,
+ "licoes": [
+  {
+   "titulo": "Nas mãos de Deus",
+   "passagem": [
+    "WIS",
+    3,
+    1,
+    9
+   ],
+   "apoio": [
+    [
+     "ROM",
+     8,
+     38,
+     39
+    ]
+   ],
+   "chave": [
+    "WIS",
+    3,
+    1
+   ],
+   "foco": "Depois de mostrar os ímpios que zombam do justo e o perseguem (cap. 2), o livro responde: as almas dos justos estão nas mãos de Deus, e o que parecia derrota era paz. A provação é comparada ao ouro na fornalha, e os fiéis permanecem com Deus em amor. Mostrar que este texto é muito usado em funerais e expressa uma esperança além da morte que cresce nos últimos livros do Antigo Testamento, e ligar com Romanos 8, nada nos separa do amor de Deus; pergunta: que pessoa querida eu confio hoje às mãos de Deus."
+  },
+  {
+   "titulo": "Preferi a sabedoria a cetros e tronos",
+   "passagem": [
+    "WIS",
+    7,
+    7,
+    14
+   ],
+   "apoio": [
+    [
+     "1KI",
+     3,
+     9,
+     12
+    ]
+   ],
+   "chave": [
+    "WIS",
+    7,
+    7
+   ],
+   "foco": "O autor fala na voz de Salomão: orou, e o entendimento lhe foi dado. Ele preferiu a sabedoria a tronos, riquezas, saúde e beleza, e descobriu que com ela vieram todas as coisas boas. Ligar com o pedido de Salomão em 1 Reis 3, sem transformar o texto em promessa de riqueza para quem ora, e destacar que a sabedoria é repartida sem inveja e gera amizade com Deus (v. 13-14); pergunta: o que eu pediria a Deus se pudesse pedir uma só coisa."
+  },
+  {
+   "titulo": "Tu amas todas as coisas que existem",
+   "passagem": [
+    "WIS",
+    11,
+    21,
+    26
+   ],
+   "apoio": [
+    [
+     "1JN",
+     4,
+     16,
+     16
+    ]
+   ],
+   "chave": [
+    "WIS",
+    11,
+    24
+   ],
+   "foco": "Diante de Deus, o mundo inteiro é como um grão na balança ou uma gota de orvalho, e mesmo assim ele tem misericórdia de todos, dá tempo para o arrependimento e não detesta nada do que fez, porque não teria criado aquilo que odiasse. Explorar como o poder de Deus se mostra em paciência e misericórdia, a dignidade de toda criatura e a ligação com \"Deus é amor\" em 1 João 4; pergunta: que pessoa ou parte de mim eu acho difícil acreditar que Deus ama."
+  },
+  {
+   "titulo": "Prepare a alma para a provação",
+   "passagem": [
+    "SIR",
+    2,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "1PE",
+     1,
+     6,
+     7
+    ]
+   ],
+   "chave": [
+    "SIR",
+    2,
+    6
+   ],
+   "foco": "Ben Sirá avisa o discípulo sem rodeios: quem decide servir ao Senhor deve se preparar para a provação, manter o coração firme e não se precipitar na hora da calamidade. A imagem do ouro provado no fogo volta aqui, como em 1 Pedro 1, e o trecho termina com perguntas: quem confiou no Senhor e foi envergonhado? Mostrar que a fé não garante ausência de sofrimento, sem ler a provação como castigo, e perguntar que provação atual eu poderia atravessar com mais paciência e esperança."
+  },
+  {
+   "titulo": "Um amigo fiel é um tesouro",
+   "passagem": [
+    "SIR",
+    6,
+    5,
+    17
+   ],
+   "apoio": [
+    [
+     "PRO",
+     17,
+     17,
+     17
+    ]
+   ],
+   "chave": [
+    "SIR",
+    6,
+    14
+   ],
+   "foco": "Palavras gentis multiplicam amigos, mas Ben Sirá aconselha prudência: há amigos de conveniência, de mesa, que somem na aflição ou viram inimigos. Em contraste, o amigo fiel é proteção, tesouro sem preço e remédio que preserva a vida. Explorar a diferença entre muitos contatos e poucos amigos fiéis, a sabedoria de provar a amizade com o tempo e a ligação com Provérbios 17:17; pergunta: para quem eu tenho sido um amigo fiel, e que amizade preciso cuidar."
+  },
+  {
+   "titulo": "Perdoe, e quando orar será perdoado",
+   "passagem": [
+    "SIR",
+    28,
+    1,
+    7
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     12,
+     15
+    ]
+   ],
+   "chave": [
+    "SIR",
+    28,
+    2
+   ],
+   "foco": "Ben Sirá pergunta como alguém pode guardar raiva do próximo e ainda esperar cura e perdão de Deus, e recomenda lembrar do fim da vida e da aliança do Altíssimo para abandonar a inimizade. O ensino antecipa o que Jesus diz no Pai-Nosso e logo depois (Mt 6:12-15). Mostrar que perdoar não é fingir que nada aconteceu nem permanecer em situação de abuso, e perguntar que mágoa eu tenho alimentado que me impede de orar em paz."
+  }
+ ]
+}

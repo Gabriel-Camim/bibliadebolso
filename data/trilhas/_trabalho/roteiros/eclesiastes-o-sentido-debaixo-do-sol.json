@@ -1,0 +1,189 @@
+{
+ "slug": "eclesiastes-o-sentido-debaixo-do-sol",
+ "title": "Eclesiastes: o sentido debaixo do sol",
+ "family": "livros",
+ "category": "sabedoria",
+ "icon": "sun",
+ "colors": [
+  "#47423a",
+  "#665f53",
+  "#f3e6cc"
+ ],
+ "cover": "lago",
+ "minutes": 12,
+ "description": "Oito paradas com o Pregador: o vapor de tudo, prazer e trabalho, o tempo de cada coisa, inveja, dinheiro, generosidade arriscada e o temor de Deus no fim.",
+ "need": "Você anda cansado da rotina, desconfiado de respostas fáceis e se pergunta se o que faz tem sentido.",
+ "introducao": "Eclesiastes é o livro mais desconcertante da Bíblia. O Pregador olha a vida \"debaixo do sol\" e diz que tudo é vaidade, palavra que no hebraico lembra vapor, fôlego, algo que não se segura. Ele testa o prazer, as obras, a riqueza e a sabedoria, e nada preenche. Vê injustiça, inveja e gente trabalhando sozinha sem saber para quem. Mesmo assim, o livro volta várias vezes a uma descoberta simples: comer, beber, trabalhar e se alegrar é dom de Deus. Esta trilha percorre o livro em ordem e não tenta suavizar as perguntas dele. Ela convida a olhar a vida com honestidade, desistir de controlar tudo e receber cada dia como presente, diante de Deus.",
+ "levar": [
+  "Ler Eclesiastes como um livro honesto sobre os limites da vida, que a Bíblia guarda sem censurar.",
+  "Trocar a busca por controle e ganho pela gratidão pelos dons simples de cada dia.",
+  "Perceber que o temor de Deus dá peso a uma vida que, sem ele, escorre como vapor."
+ ],
+ "encerramento": "O Pregador não te deu fórmulas. Deu perguntas honestas, alguns dons simples para agradecer e uma conclusão: tema a Deus e guarde os seus mandamentos. A vida continua breve como vapor, mas não é vazia quando é vivida diante dele. Que o próximo prato de comida e o próximo dia de trabalho sejam recebidos como presente.",
+ "deuterocanonico": false,
+ "licoes": [
+  {
+   "titulo": "Vapor de vapores",
+   "passagem": [
+    "ECC",
+    1,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "ROM",
+     8,
+     20,
+     21
+    ]
+   ],
+   "chave": [
+    "ECC",
+    1,
+    2
+   ],
+   "foco": "O livro abre com o refrão \"vaidade de vaidades\" e com imagens de repetição: gerações que passam, sol que nasce e se põe, vento que gira, rios que correm para um mar que não enche. Explicar que a palavra hebraica traduzida por vaidade lembra vapor ou sopro, algo passageiro e difícil de segurar, e que \"debaixo do sol\" indica a vida olhada só a partir deste mundo. Ligar com Romanos 8, onde a criação sujeita à vaidade espera libertação, e perguntar o que na minha rotina parece girar sem sair do lugar."
+  },
+  {
+   "titulo": "Tudo o que os meus olhos desejaram",
+   "passagem": [
+    "ECC",
+    2,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "MRK",
+     8,
+     36,
+     36
+    ]
+   ],
+   "chave": [
+    "ECC",
+    2,
+    11
+   ],
+   "foco": "O Pregador faz um experimento: prova o riso, o vinho, grandes obras, jardins, servos, ouro, música, e não nega aos olhos nada do que desejam. No fim, olha tudo e conclui que era vaidade e correr atrás do vento. Explorar a fome que o consumo e a conquista não satisfazem, e a pergunta de Jesus sobre ganhar o mundo e perder a vida; pergunta: o que eu ainda acho que, se conseguir, finalmente vai me bastar."
+  },
+  {
+   "titulo": "Comer, beber e ver o bem no trabalho",
+   "passagem": [
+    "ECC",
+    2,
+    18,
+    26
+   ],
+   "apoio": [],
+   "chave": [
+    "ECC",
+    2,
+    24
+   ],
+   "foco": "O Pregador chega a odiar o próprio trabalho, porque terá de deixá-lo a alguém que talvez seja tolo, e descreve noites em que o coração não descansa. Então vem a primeira das suas descobertas: não há nada melhor do que comer, beber e desfrutar do bem no trabalho, e isso vem da mão de Deus. Explorar a ansiedade de quem trabalha muito sem descanso e a virada da conquista para o dom; pergunta: consigo desfrutar de uma refeição ou de uma tarefa como presente, sem pensar no que ainda falta?"
+  },
+  {
+   "titulo": "Um tempo para cada coisa",
+   "passagem": [
+    "ECC",
+    3,
+    1,
+    15
+   ],
+   "apoio": [],
+   "chave": [
+    "ECC",
+    3,
+    11
+   ],
+   "foco": "O poema dos tempos coloca em pares quase tudo o que vivemos: nascer e morrer, chorar e rir, calar e falar, abraçar e se afastar. Depois o Pregador diz que Deus fez tudo belo no seu tempo e pôs a eternidade no coração humano, sem que possamos entender toda a obra dele. Explorar como aceitar a estação atual sem achar que ela é a definitiva, e o desejo de eternidade que nada debaixo do sol satisfaz; pergunta: que tempo estou vivendo agora, e o que ele me pede."
+  },
+  {
+   "titulo": "Um punhado com tranquilidade",
+   "passagem": [
+    "ECC",
+    4,
+    1,
+    8
+   ],
+   "apoio": [],
+   "chave": [
+    "ECC",
+    4,
+    6
+   ],
+   "foco": "O Pregador vê lágrimas de oprimidos sem consolador, trabalho movido pela inveja do vizinho e um homem sozinho que trabalha sem fim e não pergunta para quem. No meio, um provérbio que corrige os dois extremos: o tolo que cruza os braços e quem corre atrás de dois punhados com fadiga. Explorar a dor da injustiça, a competição que esgota e a solidão do trabalho sem relações; pergunta: o que seria para mim um punhado com tranquilidade."
+  },
+  {
+   "titulo": "Quem ama o dinheiro nunca se farta",
+   "passagem": [
+    "ECC",
+    5,
+    10,
+    20
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     19,
+     21
+    ]
+   ],
+   "chave": [
+    "ECC",
+    5,
+    10
+   ],
+   "foco": "O Pregador observa que quem ama o dinheiro nunca se satisfaz, que mais bens trazem mais gente para consumi-los, que o trabalhador dorme melhor que o rico e que todos saem do mundo como entraram, sem levar nada. E repete a descoberta: comer, beber e se alegrar no trabalho é dom de Deus, inclusive para quem recebeu bens. Ligar com Mateus 6 sobre tesouros e coração, sem desprezar quem tem nem idealizar a pobreza; pergunta: o dinheiro tem me dado sono ou tirado o sono?"
+  },
+  {
+   "titulo": "Lance o seu pão sobre as águas",
+   "passagem": [
+    "ECC",
+    11,
+    1,
+    10
+   ],
+   "apoio": [
+    [
+     "2CO",
+     9,
+     6,
+     7
+    ]
+   ],
+   "chave": [
+    "ECC",
+    11,
+    1
+   ],
+   "foco": "Diante de um futuro que ninguém controla, o Pregador não recomenda paralisia: lançar o pão sobre as águas, repartir com sete e até oito, semear de manhã e à tarde, porque não sabemos o que vai prosperar. Quem fica olhando o vento nunca semeia. Depois convida o jovem a se alegrar, lembrando que tudo passa e que Deus julga (v. 9). Explorar a generosidade e a coragem de agir sem garantias, com 2 Coríntios 9, e perguntar onde o medo do incerto tem me impedido de semear."
+  },
+  {
+   "titulo": "Lembre-se do seu Criador",
+   "passagem": [
+    "ECC",
+    12,
+    1,
+    14
+   ],
+   "apoio": [
+    [
+     "1CO",
+     15,
+     58,
+     58
+    ]
+   ],
+   "chave": [
+    "ECC",
+    12,
+    13
+   ],
+   "foco": "O último capítulo descreve a velhice com imagens poéticas: guardas da casa que tremem, moinho que silencia, amendoeira que floresce, cordão de prata que se rompe, até o pó voltar à terra e o espírito a Deus. Por isso, lembrar do Criador enquanto há força, e a conclusão do livro: temer a Deus e guardar os seus mandamentos. Ligar com 1 Coríntios 15:58, que diz que o trabalho no Senhor não é em vão, uma resposta cristã à pergunta do Pregador; pergunta: o que significa lembrar do Criador na fase da vida em que estou."
+  }
+ ]
+}
