@@ -12,6 +12,7 @@
     function waitForImprint(imprint) {
       // A Render pode entregar a página a uma aba em segundo plano. Começamos
       // a contar o tempo para ler o título quando ele entra no campo de visão.
+      // No celular o título pode ficar abaixo da dobra; basta a capa aparecer.
       return new Promise(resolve => {
         let inView = !("IntersectionObserver" in window);
         const observer = inView ? null : new IntersectionObserver(([entry]) => {
@@ -19,7 +20,7 @@
           check();
         });
         function check() {
-          if (hinge.isConnected && !smallScreen.matches && (document.hidden || !inView)) return;
+          if (hinge.isConnected && (document.hidden || !inView)) return;
           observer?.disconnect();
           document.removeEventListener("visibilitychange", check);
           document.removeEventListener("bible:opened", check);
@@ -35,12 +36,13 @@
     }
     async function waitForCover() {
       const cover = hinge.querySelector(".book-intro");
-      if (!smallScreen.matches) {
-        await waitForImprint(cover.querySelector(".cover-imprint"));
-        // Dois quadros dão ao navegador uma pintura da capa ainda fechada.
-        if (hinge.isConnected && !smallScreen.matches)
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      }
+      // Também no celular a capa espera a aba visível e a primeira pintura.
+      // Antes, a rotação começava junto com o carregamento e, num aparelho
+      // mais lento, terminava antes de a página aparecer.
+      await waitForImprint(smallScreen.matches ? cover : cover.querySelector(".cover-imprint"));
+      // Dois quadros dão ao navegador uma pintura da capa ainda fechada.
+      if (hinge.isConnected)
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       hinge.setAttribute("data-cover-visible", "");
       // No desktop a primeira folha gira junto com a capa. No celular gira
       // só o couro. Se a tela mudar durante a abertura, o CSS pode cancelar
