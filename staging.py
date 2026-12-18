@@ -79,8 +79,14 @@ def seed_social(db):
         db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
                       join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',
                       'Rua do Príncipe, 500',-26.3044,-48.8456,'aprovacao','membros',2,?)""", (now,))
-        for day, hour, kind, label in ((6, "09:00", "escola", "Escola bíblica"), (6, "18:00", "culto", "Culto da família"), (2, "20:00", "oracao", ""), (4, "20:00", "jovens", "")):
-            db.execute("INSERT INTO church_services(group_id,weekday,time,kind,label) VALUES(2,?,?,?,?)", (day, hour, kind, label))
+        services = ((6, "09:00", "escola", "Escola bíblica", "Classes por idade. Neste trimestre: o livro de Atos.", "Prof. Marcos", "", None, "", "Salas do anexo", "", "aberto"),
+                    (6, "18:00", "culto", "Culto da família", "Louvor, palavra e ceia no primeiro domingo do mês. Há sala para as crianças.", "Pra. Ana Souza", "", None, "familias", "", "https://youtube.com/@igrejaesperanca", "aberto"),
+                    (2, "20:00", "oracao", "", "Uma hora de oração pelos pedidos da igreja e da cidade.", "", "Ministério de intercessão", None, "", "", "", "aberto"),
+                    (4, "20:00", "jovens", "", "Louvor, estudo e lanche no fim.", "Beto Lima", "Jovens", 1, "jovens", "", "", "aberto"),
+                    (0, "20:00", "lideres", "", "Planejamento do mês e oração pelos líderes de célula.", "Pra. Ana Souza", "", None, "lideres", "Sala pastoral", "", "membros"))
+        for row in services:
+            db.execute("""INSERT INTO church_services(group_id,weekday,time,kind,label,description,leader,ministry,ministry_group,audience,place,stream_url,access)
+                          VALUES(2,?,?,?,?,?,?,?,?,?,?,?,?)""", row)
         for uid, status, role, title in ((2, "ativo", "pastor", "Pastora"), (3, "ativo", "membro", ""), (4, "pendente", "membro", "")):
             db.execute("""INSERT OR IGNORE INTO church_members(group_id,user_id,status,role,role_title,is_primary,visibility,consent_version,consent_at,requested_at,approved_at)
                           VALUES(2,?,?,?,?,1,'igreja',1,?,?,?)""", (uid, status, role, title, now, now, now if status == "ativo" else None))

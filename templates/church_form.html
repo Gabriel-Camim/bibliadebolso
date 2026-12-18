@@ -3,15 +3,7 @@
 {% from 'icons.html' import icon %}
 {% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
 {% block title %}Cadastrar igreja · bibliadebolso.com{% endblock %}
-{% macro svc_row(s) %}
-<div class="ch-svc" data-svc>
-  <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}" {{ 'selected' if s.weekday == loop.index0 }}>{{ w }}</option>{% endfor %}</select></label>
-  <label>Horário<input type="time" name="svc_time" value="{{ s.time }}"></label>
-  <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}" {{ 'selected' if s.kind == k }}>{{ label }}</option>{% endfor %}</select></label>
-  <label>Nome <small>(opcional)</small><input name="svc_label" maxlength="60" value="{{ s.label }}" placeholder="Ex.: Culto da família"></label>
-  <button type="button" class="sp-linkbtn" data-svc-del aria-label="Tirar este horário">Tirar</button>
-</div>
-{% endmacro %}
+{% from '_church_svc.html' import svc_row %}
 {% block main %}
 <form method="post" class="pe gf ch-form" enctype="multipart/form-data" data-wizard data-similar="{{ url_for('social.church_similar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -53,8 +45,8 @@
   <section class="pe-sec" data-step="Cultos" aria-labelledby="ch-cultos">
     <h2 id="ch-cultos">Cultos e reuniões da semana</h2>
     <p class="pe-hint">Viram a agenda da página, com o próximo culto em destaque. Até {{ max_services }} horários.</p>
-    <div data-svc-list>{% for s in svcs %}{{ svc_row(s) }}{% endfor %}</div>
-    <template data-svc-template>{{ svc_row({'weekday': none, 'time': '', 'kind': 'culto', 'label': ''}) }}</template>
+    <div data-svc-list>{% for s in svcs %}{{ svc_row(s, weekdays, kinds, audiences, access, ministries) }}{% endfor %}</div>
+    <template data-svc-template>{{ svc_row({'weekday': none, 'kind': 'culto'}, weekdays, kinds, audiences, access, ministries) }}</template>
     <button type="button" class="button secondary small" data-svc-add>Acrescentar horário</button>
   </section>
 

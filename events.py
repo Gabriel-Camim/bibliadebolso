@@ -335,7 +335,9 @@ def detail(event_id):
     organizer = bool(user and user["id"] == event["user_id"])
     from social import video_embed
     embed = video_embed(event["live_ref"]) if event["live_ref"] else None
-    return render_template("event_detail.html", e=event, quando=quando, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
+    import gallery
+    photos = gallery.preview(db, "evento", event_id, limit=3)
+    return render_template("event_detail.html", e=event, quando=quando, photo_albums=photos, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
                            going=going, maybe=maybe, full=full, is_owner=is_owner, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),
                            watch=see or organizer, finished=_end(event) < _now(), reasons=REPORT_REASONS,
                            map=_map_attrs(), first_name=lambda n: (n or "").split(" ")[0])

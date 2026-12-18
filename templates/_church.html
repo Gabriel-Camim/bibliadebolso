@@ -7,8 +7,8 @@
   <div class="ch-grid">
     <div class="ch-card ch-when">
       <h3>Cultos</h3>
-      {% if church.next %}<p class="ch-next"><span>{{ church.next.when }}</span> <b>{{ church.next.time }}</b> · {{ church.next.item.label or church.next.item.kind_label }}</p>{% endif %}
-      {% if church.services %}<ul class="ch-week">{% for s in church.services %}<li><span>{{ s.day }}</span><b>{{ s.time }}</b><small>{{ s.label or s.kind_label }}</small></li>{% endfor %}</ul>
+      {% if church.next %}<p class="ch-next"><span>{{ church.next.when }}</span> <b>{{ church.next.time }}</b> · <a href="{{ url_for('social.church_service', slug=grp.slug, sid=church.next.item.id) }}">{{ church.next.item.name }}</a></p>{% endif %}
+      {% if church.services %}<ul class="ch-week">{% for s in church.services %}<li><span>{{ s.day }}</span><b>{{ s.time }}</b><a href="{{ url_for('social.church_service', slug=grp.slug, sid=s.id) }}">{{ s.name }}{% if s.access == 'membros' %} <em class="ch-tag">membros</em>{% endif %}{% if s.leader or s.audience_label %}<small>{{ s.audience_label }}{{ ' · ' if s.leader and s.audience_label }}{{ s.leader }}</small>{% endif %}</a></li>{% endfor %}</ul>
       {% else %}<p class="pe-hint">A igreja ainda não informou os horários.</p>{% endif %}
     </div>
     <div class="ch-card ch-where">

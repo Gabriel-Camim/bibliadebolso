@@ -1,6 +1,7 @@
 {% extends "_community.html" %}
 {% set rail = false %}
 {% from 'icons.html' import icon %}
+{% from '_church_svc.html' import svc_row %}
 {% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
 {% block title %}Cultos e endereço · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block main %}
@@ -9,18 +10,9 @@
   <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p><h1>Cultos, endereço e células</h1></div>
     <a href="{{ url_for('social.edit_group', slug=grp.slug) }}">Nome, imagens e contato</a></header>
   <section class="pe-sec"><h2>Cultos e reuniões</h2>
-    <div data-svc-list>{% for s in svcs %}<div class="ch-svc" data-svc>
-      <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}" {{ 'selected' if s.weekday == loop.index0 }}>{{ w }}</option>{% endfor %}</select></label>
-      <label>Horário<input type="time" name="svc_time" value="{{ s.time }}"></label>
-      <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}" {{ 'selected' if s.kind == k }}>{{ label }}</option>{% endfor %}</select></label>
-      <label>Nome<input name="svc_label" maxlength="60" value="{{ s.label }}"></label>
-      <button type="button" class="sp-linkbtn" data-svc-del>Tirar</button></div>{% endfor %}</div>
-    <template data-svc-template><div class="ch-svc" data-svc>
-      <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}">{{ w }}</option>{% endfor %}</select></label>
-      <label>Horário<input type="time" name="svc_time"></label>
-      <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label>
-      <label>Nome<input name="svc_label" maxlength="60"></label>
-      <button type="button" class="sp-linkbtn" data-svc-del>Tirar</button></div></template>
+    <p class="pe-hint">Cada horário pode ser uma reunião diferente. Abra “Detalhes desta reunião” para dizer quem conduz, para quem é, o link da transmissão e se é só para membros.</p>
+    <div data-svc-list>{% for s in svcs %}{{ svc_row(s, weekdays, kinds, audiences, access, ministries) }}{% endfor %}</div>
+    <template data-svc-template>{{ svc_row({'weekday': none, 'kind': 'culto'}, weekdays, kinds, audiences, access, ministries) }}</template>
     <button type="button" class="button secondary small" data-svc-add>Acrescentar horário</button>
   </section>
   <section class="pe-sec"><h2>Endereço</h2>
@@ -39,6 +31,7 @@
     </div>
   </section>
   <section class="pe-sec"><h2>Membros</h2>
+    <fieldset class="pe-radios"><legend>Quem publica na página</legend>{% for k, label in post_modes.items() %}<label class="check"><input type="radio" name="post_mode" value="{{ k }}" {{ 'checked' if post_mode == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
     <fieldset class="pe-radios"><legend>Pedidos para ser membro</legend>{% for k, label in policies.items() %}<label class="check"><input type="radio" name="join_policy" value="{{ k }}" {{ 'checked' if c.join_policy == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
     <fieldset class="pe-radios"><legend>Lista de membros</legend>{% for k, label in lists.items() %}<label class="check"><input type="radio" name="members_list" value="{{ k }}" {{ 'checked' if c.members_list == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
   </section>

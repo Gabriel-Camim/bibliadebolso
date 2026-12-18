@@ -83,6 +83,8 @@
     </section>{% else %}<p class="sp-empty">{{ person.name.split(' ')[0] }} não mostra a jornada para você.</p>{% endif %}
 
   {% else %}
+    {% if albums %}<ul class="gl-albums pf-albums">{% for a in albums %}<li><a href="{{ url_for('social.album', album_id=a.id) }}"><img src="{{ url_for('social.media_mini', media_id=a.cover) }}" alt="" loading="lazy"><b>{{ a.title }}</b><small>{{ a.n }} foto{{ 's' if a.n != 1 }}</small></a></li>{% endfor %}</ul>{% endif %}
+    {% if mine or albums %}<p class="pf-gallery-link"><a href="{{ url_for('social.gallery', scope='perfil', ref=person.handle) }}">{{ 'Criar um álbum' if mine and not albums else 'Ver galeria e álbuns' }}</a></p>{% endif %}
     {% if photos %}<ul class="pf-photos">{% for f in photos %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media_mini', media_id=f.id) }}" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>
     {% else %}<p class="sp-empty">Nenhuma foto publicada{{ ' que você possa ver' if not mine }}.</p>{% endif %}
   {% endif %}

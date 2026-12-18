@@ -1,0 +1,34 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from 'icons.html' import icon %}
+{% block title %}{{ a.title }} · Fotos · {{ where.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col gl">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ where.back }}">{{ where.name }}</a> · <a href="{{ url_for('social.gallery', scope=where.scope, ref=where.ref) }}">Fotos</a></p>
+    <h1>{{ a.title }}</h1>{% if a.about %}<p class="lead">{{ a.about }}</p>{% endif %}
+    <p class="gl-meta">{{ photos|length }} foto{{ 's' if photos|length != 1 }}</p></div></header>
+
+  {% if where.add %}
+  <form method="post" action="{{ url_for('social.album_add', album_id=a.id) }}" enctype="multipart/form-data" class="gl-add">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="gl-pick">{{ icon('image', 18) }}<span data-gl-label>{{ 'Acrescentar fotos' if photos else 'Escolher fotos' }}</span><input class="visually-hidden" type="file" name="fotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple required data-gl-files></label>
+    <small>Até {{ limits.per_send }} por envio, {{ limits.mb }} MB cada.</small>
+    <button class="button primary" data-gl-send hidden>Enviar</button>
+  </form>{% endif %}
+
+  {% if photos %}<ul class="pf-photos gl-grid">{% for p in photos %}<li><a href="{{ url_for('social.album_photo', album_id=a.id, media_id=p.media_id) }}"><img src="{{ url_for('social.media_mini', media_id=p.media_id) }}" alt="{{ p.caption or 'Foto ' ~ loop.index ~ ' do álbum' }}" loading="lazy"></a></li>{% endfor %}</ul>
+  {% else %}<p class="sp-empty">Álbum vazio.{% if where.add %} Escolha as fotos acima.{% endif %}</p>{% endif %}
+
+  {% if where.moderate %}<details class="gl-manage"><summary>Editar álbum</summary>
+    <form method="post" action="{{ url_for('social.album_edit', album_id=a.id) }}" class="gl-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome<input name="title" maxlength="80" value="{{ a.title }}" required></label>
+      <label>Sobre<textarea name="about" maxlength="300" rows="2">{{ a.about }}</textarea></label>
+      <p class="cr-row"><button class="button secondary">Salvar</button></p></form>
+    <form method="post" action="{{ url_for('social.album_edit', album_id=a.id) }}" onsubmit="return confirm('Apagar o álbum e as {{ photos|length }} fotos dele?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="sp-linkbtn" name="acao" value="apagar">Apagar álbum</button></form>
+  </details>{% endif %}
+</div></section>
+<script>(() => { const f = document.querySelector('[data-gl-files]'); if (!f) return; const b = document.querySelector('[data-gl-send]');
+  const l = document.querySelector('[data-gl-label]');
+  f.addEventListener('change', () => { const n = f.files.length; b.hidden = !n; b.textContent = n > 1 ? `Enviar ${n} fotos` : 'Enviar foto'; if (n) l.textContent = n > 1 ? `${n} fotos escolhidas` : '1 foto escolhida'; }); })();</script>
+{% endblock %}

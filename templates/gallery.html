@@ -1,0 +1,29 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Fotos · {{ where.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col gl">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ where.back }}">{{ where.name }}</a></p><h1>Fotos</h1>
+    <p class="lead">{% if where.scope == 'evento' %}Quem foi ao evento pode acrescentar as fotos que tirou.{% elif where.scope == 'perfil' %}Álbuns e fotos das publicações.{% elif where.add and not where.create %}Você pode acrescentar fotos aos álbuns. A equipe cria os álbuns.{% else %}Álbuns e fotos das publicações.{% endif %}</p></div></header>
+
+  {% if where.create %}
+  <details class="gl-new" {{ 'open' if not albums }}><summary class="button primary">Novo álbum</summary>
+    <form method="post" action="{{ url_for('social.new_album', scope=where.scope, ref=where.ref) }}" enctype="multipart/form-data" class="gl-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Nome do álbum<input name="title" maxlength="80" required placeholder="{{ 'Ex.: Batismo de dezembro' if where.kind != 'perfil' else 'Ex.: Viagem missionária' }}"></label>
+      <label>Sobre <small>(opcional)</small><textarea name="about" maxlength="300" rows="2"></textarea></label>
+      <label>Fotos <small>(até {{ limits.per_send }} por envio, {{ limits.mb }} MB cada; dá para acrescentar mais depois)</small><input type="file" name="fotos" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+      <p class="cr-row"><button class="button primary">Criar álbum</button></p>
+    </form></details>{% endif %}
+
+  {% if albums %}<h2 class="gl-h">Álbuns</h2>
+  <ul class="gl-albums">{% for a in albums %}<li><a href="{{ url_for('social.album', album_id=a.id) }}">
+    {% if a.cover %}<img src="{{ url_for('social.media_mini', media_id=a.cover) }}" alt="" loading="lazy">{% else %}<span class="gl-empty" aria-hidden="true"></span>{% endif %}
+    <b>{{ a.title }}</b><small>{{ a.n }} foto{{ 's' if a.n != 1 }}</small></a></li>{% endfor %}</ul>
+  {% elif not where.create %}<p class="sp-empty">Ainda não há álbuns aqui.</p>{% endif %}
+
+  {% if where.scope != 'evento' %}<h2 class="gl-h">Das publicações</h2>
+  {% if posts %}<ul class="pf-photos gl-grid">{% for f in posts %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media_mini', media_id=f.id) }}" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>
+  {% else %}<p class="sp-empty">Nenhuma foto publicada ainda.</p>{% endif %}{% endif %}
+</div></section>
+{% endblock %}

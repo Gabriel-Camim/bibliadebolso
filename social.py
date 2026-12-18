@@ -33,7 +33,7 @@ ICON_HINT = {"max_mb": 15, "rec": "800 × 800", "min": "200 × 200", "ratio": "1
 UPLOAD_LIMIT = 48 * 1024 * 1024
 # Rotas que recebem fotos. Fora delas vale o teto de 1 MiB do site; sem esta lista o servidor recusava a capa
 # de uma comunidade com 1 MB e, atrás do proxy, o navegador ficava reenviando o formulário (o "loop" ao criar página).
-UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group"}
+UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group", "social.new_album", "social.album_add"}
 POSTS_PER_DAY, COMMENTS_PER_DAY, GROUPS_PER_DAY = 30, 80, 3
 HANDLE_RE = re.compile(r"^[a-z0-9_]{3,24}$")
 PRIVACY = {"publica": "Pública: qualquer pessoa vê as publicações",
@@ -114,6 +114,8 @@ def init_social(db):
     courses.init(db)
     import churches
     churches.init(db)
+    import gallery
+    gallery.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -402,13 +404,25 @@ def _my_groups(db, user):
                          WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
 
 
-def _can_post(group, member, mode="todos"):
-    """Página: só a equipe. Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
+def _can_post(group, member, mode="todos", church_member=False):
+    """Página: só a equipe, exceto na página de igreja, onde os membros confirmados também publicam (se a igreja não
+    escolheu 'só a equipe'). Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
     if group is None:
         return True
-    if group["kind"] == "pagina" or mode == "equipe":
-        return bool(member and member["role"] in ("dono", "mod"))
+    staff = bool(member and member["role"] in ("dono", "mod"))
+    if mode == "equipe":
+        return staff
+    if group["kind"] == "pagina":
+        return staff or church_member
     return member is not None
+
+
+def _church_member(db, group, user):
+    """Membro confirmado (status ativo) da igreja desta página."""
+    if not user or group is None or group["kind"] != "pagina":
+        return False
+    return bool(db.execute("SELECT 1 FROM church_members WHERE group_id=? AND user_id=? AND status='ativo'",
+                           (group["id"], user["id"])).fetchone())
 
 
 def _member(db, group_id, user):
@@ -496,7 +510,7 @@ def publish():
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
         mode = group_setup.load(db, group["id"])["post_mode"] if group else "todos"
-        if group is None or not _can_post(group, _member(db, group["id"], user), mode):
+        if group is None or not _can_post(group, _member(db, group["id"], user), mode, _church_member(db, group, user)):
             return refuse("Você não pode publicar nesse lugar.")
     files = [f for f in request.files.getlist("fotos") if f and f.filename]
     if not (body or video or verse_id or files):
@@ -506,7 +520,8 @@ def publish():
     try:
         with db:
             media_ids = save_photos(db, user["id"], files)
-            as_page = 1 if group and group["kind"] == "pagina" else 0
+            # na página, só a equipe fala em nome dela; o membro da igreja publica com o próprio nome
+            as_page = 1 if group and group["kind"] == "pagina" and _staff(_member(db, group["id"], user)) else 0
             audience = "publico" if group else audience        # no grupo vale a privacidade do grupo
             waiting = bool(group and mode == "aprovacao" and not _staff(_member(db, group["id"], user)))
             cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience,hidden) VALUES(?,?,?,?,?,?,?,?,?,?)",
@@ -763,7 +778,7 @@ def profile(handle):
         b = rules["birthdate"]
         birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
     since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
-    posts, more, people, photos, pinned = [], None, [], [], []
+    posts, more, people, photos, pinned, albums = [], None, [], [], [], []
     if tab == "publicacoes":
         before = request.args.get("antes", type=int)
         if not before:
@@ -776,10 +791,13 @@ def profile(handle):
     elif tab == "fotos":
         shown, _ = _posts(db, user, "p.user_id=? AND p.as_page=0 AND EXISTS (SELECT 1 FROM post_media pm WHERE pm.post_id=p.id)", (person["user_id"],), limit=60)
         photos = [dict(f, post_id=p["id"]) for p in shown for f in p["photos"]]
+        if open_profile or (user and user["id"] == person["user_id"]):
+            import gallery
+            albums = gallery.preview(db, "perfil", person["user_id"])
     church_list = churches.churches_of(db, person["user_id"], user)
     return render_template("social_profile.html", person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
-                           social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
+                           social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos, albums=albums,
                            open_profile=open_profile, journey=journey_box)
 
 
@@ -1079,7 +1097,7 @@ def group(slug):
         waiting = db.execute("""SELECT p.id, p.body, p.kind, p.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
                                 LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=2 ORDER BY p.id LIMIT 30""", (g["id"],)).fetchall()
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
-    can_post = _can_post(g, member, details["post_mode"])
+    can_post = _can_post(g, member, details["post_mode"], _church_member(db, g, user))
     return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
                            tab=tab, listing=listing, pinned=pinned,
                            courses_on=g["kind"] == "pagina" and (_staff(member) or courses.has_courses(db, g["id"])),
@@ -1239,3 +1257,4 @@ def init_app(app):
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
+import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)

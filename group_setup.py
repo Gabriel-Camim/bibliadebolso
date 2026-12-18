@@ -181,9 +181,11 @@ def from_form(form, kind, current=None):
     data["rules"] = [k for k in form.getlist("rules") if k in RULES][:MAX_RULES]
     data["custom_rules"] = [r for r in (_clean(x, 140) for x in form.getlist("custom_rule")) if r][:MAX_CUSTOM_RULES]
     data["questions"] = [q for q in (_clean(x, 140) for x in form.getlist("question")) if q][:MAX_QUESTIONS]
+    previous = data.get("post_mode") or "todos"
     data["post_mode"] = form.get("post_mode") if form.get("post_mode") in POST_MODES else "todos"
     if kind == "pagina":
-        data["post_mode"] = "equipe"
+        # página comum: só a equipe. Igreja: quem publica se escolhe em "Cultos, endereço e células" e não muda aqui.
+        data["post_mode"] = previous if data.get("category") == "igreja" else "equipe"
     day = form.get("meet_day", "")
     data["meet_day"] = int(day) if day.isdigit() and int(day) < 7 else None
     time_ = _clean(form.get("meet_time"), 5)

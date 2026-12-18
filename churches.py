@@ -39,7 +39,8 @@ DENOMINATIONS = ("Assembleia de Deus", "Batista", "Presbiteriana", "Metodista", 
                  "Adventista", "Quadrangular", "Universal", "Deus é Amor", "Congregação Cristã", "Renascer", "Sara Nossa Terra",
                  "Bola de Neve", "Comunidade da Graça", "Católica", "Ortodoxa", "Interdenominacional", "Independente")
 SERVICE_KINDS = {"culto": "Culto", "escola": "Escola bíblica", "oracao": "Reunião de oração", "jovens": "Jovens",
-                 "celula": "Células", "santa_ceia": "Santa ceia", "missa": "Missa", "outro": "Outro"}
+                 "celula": "Células", "santa_ceia": "Santa ceia", "missa": "Missa", "ensaio": "Ensaio", "lideres": "Reunião de líderes",
+                 "outro": "Outro"}
 VISIBILITY = {"igreja": "Só membros desta igreja", "amigos": "Meus amigos e membros desta igreja", "publico": "Qualquer pessoa",
               "eu": "Só eu e a equipe da igreja"}
 ROLES = {"membro": "Membro", "lider": "Líder", "pastor": "Pastor ou pastora"}
@@ -64,7 +65,10 @@ def init(db):
         CREATE INDEX IF NOT EXISTS church_place ON church_profiles(uf, city_key);
         CREATE TABLE IF NOT EXISTS church_services (
             id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
-            weekday INTEGER NOT NULL CHECK(weekday BETWEEN 0 AND 6), time TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'culto', label TEXT NOT NULL DEFAULT ''
+            weekday INTEGER NOT NULL CHECK(weekday BETWEEN 0 AND 6), time TEXT NOT NULL, kind TEXT NOT NULL DEFAULT 'culto', label TEXT NOT NULL DEFAULT '',
+            description TEXT NOT NULL DEFAULT '', leader TEXT NOT NULL DEFAULT '', ministry TEXT NOT NULL DEFAULT '',
+            ministry_group INTEGER REFERENCES groups(id) ON DELETE SET NULL, audience TEXT NOT NULL DEFAULT '',
+            place TEXT NOT NULL DEFAULT '', stream_url TEXT NOT NULL DEFAULT '', access TEXT NOT NULL DEFAULT 'aberto'
         );
         CREATE INDEX IF NOT EXISTS church_services_group ON church_services(group_id, weekday, time);
         CREATE TABLE IF NOT EXISTS church_members (
@@ -85,10 +89,24 @@ def init(db):
             created INTEGER NOT NULL, PRIMARY KEY(church_id, group_id)
         );
     """)
+    have = {r[1] for r in db.execute("PRAGMA table_info(church_services)")}
+    for column, ddl in SERVICE_COLUMNS.items():
+        if column not in have:
+            db.execute(f"ALTER TABLE church_services ADD COLUMN {column} {ddl}")
 
 
 def _now():
     return int(time.time())
+
+
+# Cada horário da agenda pode ser uma reunião diferente (culto, ensaio, reunião de líderes), com os próprios detalhes.
+SERVICE_COLUMNS = {"description": "TEXT NOT NULL DEFAULT ''", "leader": "TEXT NOT NULL DEFAULT ''", "ministry": "TEXT NOT NULL DEFAULT ''",
+                   "ministry_group": "INTEGER REFERENCES groups(id) ON DELETE SET NULL", "audience": "TEXT NOT NULL DEFAULT ''",
+                   "place": "TEXT NOT NULL DEFAULT ''", "stream_url": "TEXT NOT NULL DEFAULT ''", "access": "TEXT NOT NULL DEFAULT 'aberto'"}
+CHURCH_POST_MODES = {"todos": "Membros confirmados publicam direto", "aprovacao": "Membros publicam, a equipe aprova antes",
+                     "equipe": "Só a equipe publica"}
+SERVICE_ACCESS = {"aberto": "Aberto a todos", "membros": "Só para membros da igreja"}
+_SVC_FIELDS = ("weekday", "time", "kind", "label", "description", "leader", "ministry", "ministry_group", "audience", "place", "stream_url", "access")
 
 
 # ───────── chaves para achar duplicatas
@@ -124,9 +142,40 @@ def profile(db, group_id):
     return dict(row) if row else None
 
 
-def services(db, group_id):
-    return [dict(r, kind_label=SERVICE_KINDS.get(r["kind"], "Culto"), day=WEEKDAYS[r["weekday"]])
-            for r in db.execute("SELECT * FROM church_services WHERE group_id=? ORDER BY weekday, time", (group_id,))]
+def services(db, group_id, insiders=True):
+    """A agenda semanal. insiders=False esconde as reuniões só para membros (quem vê de fora não sabe que existem)."""
+    out = []
+    for r in db.execute("""SELECT s.*, g.slug AS ministry_slug, g.name AS ministry_name FROM church_services s
+                           LEFT JOIN groups g ON g.id=s.ministry_group AND g.hidden=0
+                           WHERE s.group_id=? ORDER BY s.weekday, s.time""", (group_id,)):
+        if r["access"] == "membros" and not insiders:
+            continue
+        name = r["label"] or SERVICE_KINDS.get(r["kind"], "Culto")
+        out.append(dict(r, kind_label=SERVICE_KINDS.get(r["kind"], "Culto"), day=WEEKDAYS[r["weekday"]], name=name,
+                        audience_label=group_setup.AUDIENCES.get(r["audience"], "") if r["audience"] else "",
+                        has_details=any(r[k] for k in ("description", "leader", "ministry", "ministry_group", "audience", "place", "stream_url"))))
+    return out
+
+
+def linked_groups(db, church_id):
+    """Células e ministérios ligados à igreja (para escolher o ministério responsável por uma reunião)."""
+    return [dict(r) for r in db.execute("""SELECT g.id, g.name, g.slug FROM church_links l JOIN groups g ON g.id=l.group_id AND g.hidden=0
+                                           WHERE l.church_id=? ORDER BY g.name""", (church_id,))]
+
+
+def save_services(db, group_id, items):
+    """Grava a agenda mantendo o id de cada horário (o endereço da página de cada reunião não muda ao editar)."""
+    kept = set()
+    for item in items:
+        values = [item.get(k) for k in _SVC_FIELDS]
+        sid = item.get("id")
+        if sid and db.execute("SELECT 1 FROM church_services WHERE id=? AND group_id=?", (sid, group_id)).fetchone():
+            db.execute(f"UPDATE church_services SET {', '.join(k + '=?' for k in _SVC_FIELDS)} WHERE id=?", (*values, sid))
+        else:
+            sid = db.execute(f"INSERT INTO church_services(group_id,{','.join(_SVC_FIELDS)}) VALUES(?{',?' * len(_SVC_FIELDS)})",
+                             (group_id, *values)).lastrowid
+        kept.add(sid)
+    db.execute(f"DELETE FROM church_services WHERE group_id=? AND id NOT IN ({','.join('?' * len(kept)) or 'NULL'})", (group_id, *kept))
 
 
 def next_service(items, now=None):
@@ -202,7 +251,8 @@ def page_context(db, g, user, code=None):
                                                ORDER BY cm.role='pastor' DESC, cm.approved_at LIMIT 8""", (g["id"], *visible_args(user)))]
     links = [dict(r) for r in db.execute("""SELECT g.slug, g.name, g.privacy, d.template FROM church_links l JOIN groups g ON g.id=l.group_id AND g.hidden=0
                                             LEFT JOIN group_details d ON d.group_id=g.id WHERE l.church_id=? AND g.privacy!='secreta' ORDER BY g.name""", (g["id"],))]
-    items = services(db, g["id"])
+    insider = staff or bool(mine and mine["status"] == "ativo")
+    items = services(db, g["id"], insiders=insider)
     mine_count = db.execute("SELECT count(*) FROM church_members WHERE user_id=?", (user["id"],)).fetchone()[0] if user else 0
     import events
     return {"c": c, "mine": mine, "staff": staff, "count": count, "show_count": staff or (mine and mine["status"] == "ativo") or count >= MIN_PUBLIC_COUNT,
@@ -256,16 +306,39 @@ def church_similar():
 
 
 # ───────── criar e editar
-def _services_from_form(form):
+def _services_from_form(form, allowed_groups=()):
+    """Uma linha por horário; todos os campos vêm em listas paralelas (cada linha do formulário tem todos os campos)."""
+    def col(name):
+        return form.getlist("svc_" + name)
+    rows = col("day")
+    n = len(rows)
+    def at(name, i):
+        values = col(name)
+        return values[i] if i < len(values) else ""
     out = []
-    for day, hour, kind, label in zip(form.getlist("svc_day"), form.getlist("svc_time"), form.getlist("svc_kind"), form.getlist("svc_label")):
+    for i in range(n):
+        day, hour = at("day", i), at("time", i)
         if not day.strip() and not hour.strip():
             continue
         if not (day.isdigit() and int(day) < 7):
             raise group_setup.FormError("Escolha o dia de cada culto.", "svc_day")
         if not re.match(r"^([01]\d|2[0-3]):[0-5]\d$", hour or ""):
             raise group_setup.FormError("Informe o horário de cada culto, por exemplo 19:30.", "svc_time")
-        out.append({"weekday": int(day), "time": hour, "kind": kind if kind in SERVICE_KINDS else "culto", "label": social._text(label, 60)})
+        stream = at("stream_url", i).strip()
+        if stream:
+            stream = stream if stream.startswith(("http://", "https://")) else "https://" + stream
+            if not re.match(r"^https?://[\w.-]+\.[a-z]{2,}(/\S*)?$", stream, re.I):
+                raise group_setup.FormError("O link da transmissão não parece um endereço. Ex.: youtube.com/@suaigreja", "svc_stream_url")
+        ministry_group = at("ministry_group", i)
+        ministry_group = int(ministry_group) if ministry_group.isdigit() and int(ministry_group) in set(allowed_groups) else None
+        sid = at("id", i)
+        out.append({"id": int(sid) if sid.isdigit() else None, "weekday": int(day), "time": hour,
+                    "kind": at("kind", i) if at("kind", i) in SERVICE_KINDS else "culto", "label": social._text(at("label", i), 60),
+                    "description": social._text(at("description", i), 400), "leader": social._text(at("leader", i), 60),
+                    "ministry": social._text(at("ministry", i), 60), "ministry_group": ministry_group,
+                    "audience": at("audience", i) if at("audience", i) in group_setup.AUDIENCES else "",
+                    "place": social._text(at("place", i), 80), "stream_url": stream[:200],
+                    "access": at("access", i) if at("access", i) in SERVICE_ACCESS else "aberto"})
     return out[:MAX_SERVICES]
 
 
@@ -291,7 +364,8 @@ def _render_form(v, d, c, svcs, editing=None, similar_rows=(), error_field="", s
                            ufs=UFS, denominations=DENOMINATIONS, kinds=SERVICE_KINDS, weekdays=WEEKDAYS, policies=JOIN_POLICIES,
                            lists=MEMBERS_LIST, map=events._map_attrs(), cover_hint=social.COVER_HINT, icon_hint=social.ICON_HINT,
                            max_photo_bytes=social.MAX_PHOTO_BYTES, max_services=MAX_SERVICES, section="igrejas",
-                           rule_groups=group_setup.RULE_GROUPS, max_custom=group_setup.MAX_CUSTOM_RULES), status
+                           rule_groups=group_setup.RULE_GROUPS, max_custom=group_setup.MAX_CUSTOM_RULES,
+                           audiences=group_setup.AUDIENCES, access=SERVICE_ACCESS, ministries=[]), status
 
 
 EMPTY = {"denomination": "", "district": "", "city": "", "uf": "", "address": "", "lat": None, "lng": None, "accessibility": "",
@@ -342,13 +416,13 @@ def new_church():
                 gid = cur.lastrowid
                 db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,'dono',?)", (gid, user["id"], now))
                 d["category"] = "igreja"
+                d["post_mode"] = "todos"          # membros confirmados publicam direto (a igreja muda isso depois)
                 group_setup.save(db, gid, d)
                 db.execute("""INSERT INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,accessibility,
                               join_policy,members_list,created_by,created) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                            (gid, name_key, c["denomination"], c["district"], district_key, c["city"], city_key, c["uf"], c["address"], c["lat"], c["lng"],
                             c["accessibility"], c["join_policy"], c["members_list"], user["id"], now))
-                for s in svcs:
-                    db.execute("INSERT INTO church_services(group_id,weekday,time,kind,label) VALUES(?,?,?,?,?)", (gid, s["weekday"], s["time"], s["kind"], s["label"]))
+                save_services(db, gid, [dict(x, id=None) for x in svcs])
         except ValueError as problem:
             flash(str(problem))
             return _render_form(v, d, c, svcs, error_field=getattr(problem, "field", "") or "capa", status=400)
@@ -373,18 +447,21 @@ def edit_church(slug):
     mine = [dict(r) for r in db.execute("""SELECT g.id, g.name, g.slug FROM group_members m JOIN groups g ON g.id=m.group_id AND g.hidden=0
                                            WHERE m.user_id=? AND m.role IN ('dono','mod') AND g.kind='comunidade' ORDER BY g.name""", (user["id"],))]
     linked = {r["group_id"] for r in db.execute("SELECT group_id FROM church_links WHERE church_id=?", (g["id"],))}
+    links_for_form = linked_groups(db, g["id"])
     if request.method == "POST":
         try:
             new = _profile_from_form(request.form, c)
-            new_svcs = _services_from_form(request.form)
+            new_svcs = _services_from_form(request.form, [x["id"] for x in links_for_form])
             with db:
                 db.execute("""UPDATE church_profiles SET denomination=?, district=?, district_key=?, address=?, lat=?, lng=?, accessibility=?,
                               join_policy=?, members_list=? WHERE group_id=?""",
                            (new["denomination"], new["district"], key(new["district"], False), new["address"], new["lat"], new["lng"],
                             new["accessibility"], new["join_policy"], new["members_list"], g["id"]))
-                db.execute("DELETE FROM church_services WHERE group_id=?", (g["id"],))
-                for s in new_svcs:
-                    db.execute("INSERT INTO church_services(group_id,weekday,time,kind,label) VALUES(?,?,?,?,?)", (g["id"], s["weekday"], s["time"], s["kind"], s["label"]))
+                save_services(db, g["id"], new_svcs)
+                if request.form.get("post_mode") in group_setup.POST_MODES:
+                    details = group_setup.load(db, g["id"])
+                    details["post_mode"] = request.form["post_mode"]
+                    group_setup.save(db, g["id"], details)
                 chosen = {int(x) for x in request.form.getlist("ligar") if x.isdigit()} & {x["id"] for x in mine}
                 for gid in {x["id"] for x in mine}:
                     if gid in chosen:
@@ -399,7 +476,8 @@ def edit_church(slug):
     import events
     return render_template("church_edit.html", grp=g, c=c, svcs=svcs, mine=mine, linked=linked, kinds=SERVICE_KINDS, weekdays=WEEKDAYS,
                            policies=JOIN_POLICIES, lists=MEMBERS_LIST, denominations=DENOMINATIONS, map=events._map_attrs(),
-                           max_services=MAX_SERVICES, section="igrejas")
+                           max_services=MAX_SERVICES, section="igrejas", audiences=group_setup.AUDIENCES, access=SERVICE_ACCESS,
+                           ministries=links_for_form, post_modes=CHURCH_POST_MODES, post_mode=group_setup.load(db, g["id"])["post_mode"])
 
 
 # ───────── vínculo de membro
@@ -565,7 +643,7 @@ def church_invite(slug):
     link = invite_url(g)
     whatsapp = f"Nossa igreja está na Bíblia de Bolso. Entre por aqui para acompanhar avisos, cultos e pedidos de oração: {link}"
     return render_template("church_invite.html", grp=g, c=c, link=link, whatsapp=whatsapp, qr=_qr_svg(link), section="igrejas",
-                           next=next_service(services(db, g["id"])))
+                           next=next_service(services(db, g["id"], insiders=False)))
 
 
 def _qr_svg(text):
@@ -617,3 +695,63 @@ def suggestions_for_text(db, user_id):
         args.append(city)
     sql += " LIMIT 5"
     return [dict(r) for r in db.execute(sql, args) if r["id"] not in have][:3]
+
+
+# ───────── cada reunião da agenda tem a própria página (e um .ics para o calendário do celular)
+def _service_or_404(db, g, sid, user):
+    mine = membership(db, g["id"], user)
+    insider = _staff(db, g, user) or bool(mine and mine["status"] == "ativo")
+    item = next((x for x in services(db, g["id"], insiders=insider) if x["id"] == sid), None)
+    if item is None:
+        abort(404)
+    return item, insider
+
+
+def _next_date(item, now=None):
+    from datetime import datetime, timedelta
+    from events import BRT
+    now = now or datetime.now(BRT)
+    hour, minute = map(int, item["time"].split(":"))
+    for ahead in range(0, 8):
+        day = (now + timedelta(days=ahead)).replace(hour=hour, minute=minute, second=0, microsecond=0)
+        if day.weekday() == item["weekday"] and day > now:
+            return day
+    return None
+
+
+@bp.get("/comunidade/g/<slug>/igreja/culto/<int:sid>")
+def church_service(slug, sid):
+    social.gate()
+    db = get_db()
+    user = current_user()
+    g, c = _church(db, slug)
+    item, insider = _service_or_404(db, g, sid, user)
+    when = _next_date(item)
+    return render_template("church_service.html", grp=g, c=c, s=item, when=when, insider=insider, section="igrejas",
+                           others=[x for x in services(db, g["id"], insiders=insider) if x["id"] != sid][:6],
+                           months=("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"))
+
+
+@bp.get("/comunidade/g/<slug>/igreja/culto/<int:sid>.ics")
+def church_service_ics(slug, sid):
+    """Evento semanal recorrente para importar no calendário (RRULE semanal no fuso de Brasília)."""
+    social.gate()
+    db = get_db()
+    g, c = _church(db, slug)
+    item, _ = _service_or_404(db, g, sid, current_user())
+    when = _next_date(item)
+    if when is None:
+        abort(404)
+    def esc(text):
+        return (text or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+    days = ("MO", "TU", "WE", "TH", "FR", "SA", "SU")
+    place = item["place"] or ", ".join(x for x in (c["address"], c["district"], f"{c['city']} ({c['uf']})") if x)
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Biblia de Bolso//Igrejas//PT", "BEGIN:VEVENT",
+             f"UID:culto-{item['id']}@bibliadebolso.com", f"DTSTAMP:{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}",
+             f"DTSTART;TZID=America/Sao_Paulo:{when.strftime('%Y%m%dT%H%M00')}", "DURATION:PT2H",
+             f"RRULE:FREQ=WEEKLY;BYDAY={days[item['weekday']]}",
+             f"SUMMARY:{esc(item['name'] + ' · ' + g['name'])}", f"LOCATION:{esc(place)}",
+             f"DESCRIPTION:{esc(item['description'])}", f"URL:{url_for('social.church_service', slug=slug, sid=sid, _external=True)}",
+             "END:VEVENT", "END:VCALENDAR"]
+    return Response("\r\n".join(lines) + "\r\n", mimetype="text/calendar",
+                    headers={"Content-Disposition": f'attachment; filename="{slug}-{sid}.ics"'})

@@ -1,0 +1,26 @@
+{# Uma linha da agenda da igreja. Todos os campos vão em toda linha (listas paralelas no servidor). #}
+{% macro svc_row(s, weekdays, kinds, audiences, access, ministries) %}
+<div class="ch-svc" data-svc>
+  <input type="hidden" name="svc_id" value="{{ s.id or '' }}">
+  <div class="ch-svc-main">
+    <label>Dia<select name="svc_day"><option value="">—</option>{% for w in weekdays %}<option value="{{ loop.index0 }}" {{ 'selected' if s.weekday == loop.index0 }}>{{ w }}</option>{% endfor %}</select></label>
+    <label>Horário<input type="time" name="svc_time" value="{{ s.time or '' }}"></label>
+    <label>Tipo<select name="svc_kind">{% for k, label in kinds.items() %}<option value="{{ k }}" {{ 'selected' if s.kind == k }}>{{ label }}</option>{% endfor %}</select></label>
+    <label>Nome<input name="svc_label" maxlength="60" value="{{ s.label or '' }}" placeholder="Ex.: Culto da família"></label>
+    <button type="button" class="sp-linkbtn" data-svc-del aria-label="Tirar este horário">Tirar</button>
+  </div>
+  <details class="ch-svc-more"><summary>Detalhes desta reunião {% if s.has_details %}<small>preenchidos</small>{% else %}<small>opcional</small>{% endif %}</summary>
+    <div class="pe-grid">
+      <label class="pe-wide">Sobre a reunião<textarea name="svc_description" maxlength="400" rows="2" placeholder="Ex.: Louvor, palavra e ceia no 1º domingo do mês.">{{ s.description or '' }}</textarea></label>
+      <label>Quem conduz<input name="svc_leader" maxlength="60" value="{{ s.leader or '' }}" placeholder="Ex.: Pr. João ou equipe de louvor"></label>
+      <label>Ministério responsável<input name="svc_ministry" maxlength="60" value="{{ s.ministry or '' }}" placeholder="Ex.: Ministério de jovens"></label>
+      {% if ministries %}<label>Comunidade do ministério<select name="svc_ministry_group"><option value="">Nenhuma</option>{% for m in ministries %}<option value="{{ m.id }}" {{ 'selected' if s.ministry_group == m.id }}>{{ m.name }}</option>{% endfor %}</select></label>
+      {% else %}<input type="hidden" name="svc_ministry_group" value="">{% endif %}
+      <label>Para quem<select name="svc_audience">{% for k, label in audiences.items() %}<option value="{{ k }}" {{ 'selected' if (s.audience or '') == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Local <small>(se não for o templo)</small><input name="svc_place" maxlength="80" value="{{ s.place or '' }}" placeholder="Ex.: Salão do anexo"></label>
+      <label>Transmissão <small>(link)</small><input name="svc_stream_url" maxlength="200" value="{{ s.stream_url or '' }}" placeholder="youtube.com/@suaigreja" inputmode="url"></label>
+      <label>Quem pode ver<select name="svc_access">{% for k, label in access.items() %}<option value="{{ k }}" {{ 'selected' if (s.access or 'aberto') == k }}>{{ label }}</option>{% endfor %}</select></label>
+    </div>
+  </details>
+</div>
+{% endmacro %}
