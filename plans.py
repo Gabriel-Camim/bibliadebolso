@@ -28,6 +28,9 @@ bp = Blueprint("plans", __name__)
 
 BASE = "essencial"
 BASE_CREDITS = 1200
+# Planos personalizados pela IA ("O que estou passando") por período de cobrança, por nível. Cada um é uma chamada à OpenAI.
+BASE_PLAN_AI = 4
+TIER_PLAN_AI = {"plus": 10, "pro": 30}
 DEFAULT_PRICE_CENTS = 2999
 TIER_SEEDS = (
     ("plus", "Plus", "Mais chat de voz e leitura em voz para quem estuda todos os dias.", 5999, 2600, 10),
@@ -53,11 +56,19 @@ def init_plans(db):
             revision INTEGER NOT NULL DEFAULT 1,
             PRIMARY KEY(code, livemode));
     """)
+    for table in ("billing_plan_meta", "billing_tiers"):
+        if "plan_ai" not in {r["name"] for r in db.execute(f"PRAGMA table_info({table})")}:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN plan_ai INTEGER NOT NULL DEFAULT 0 CHECK(plan_ai>=0)")
+            if table == "billing_plan_meta":
+                db.execute("UPDATE billing_plan_meta SET plan_ai=?", (BASE_PLAN_AI,))
+            else:
+                for code, amount in TIER_PLAN_AI.items():
+                    db.execute("UPDATE billing_tiers SET plan_ai=? WHERE code=?", (amount, code))
     for mode in (0, 1):
-        db.execute("INSERT OR IGNORE INTO billing_plan_meta(livemode,name,credits) VALUES(?,?,?)", (mode, "Essencial", BASE_CREDITS))
+        db.execute("INSERT OR IGNORE INTO billing_plan_meta(livemode,name,credits,plan_ai) VALUES(?,?,?,?)", (mode, "Essencial", BASE_CREDITS, BASE_PLAN_AI))
         for code, name, description, price, credits, sort in TIER_SEEDS:
-            db.execute("""INSERT OR IGNORE INTO billing_tiers(code,livemode,name,description,price_cents,credits,sort)
-                          VALUES(?,?,?,?,?,?,?)""", (code, mode, name, description, price, credits, sort))
+            db.execute("""INSERT OR IGNORE INTO billing_tiers(code,livemode,name,description,price_cents,credits,sort,plan_ai)
+                          VALUES(?,?,?,?,?,?,?,?)""", (code, mode, name, description, price, credits, sort, TIER_PLAN_AI.get(code, 0)))
     # A oferta base nasce em rascunho sem preço; o padrão proposto é R$ 29,99 (ainda não publicado).
     for table in ("billing_offer", "billing_offer_live"):
         db.execute(f"UPDATE {table} SET price_cents=? WHERE id=1 AND price_cents=0 AND published=0 AND revision=1", (DEFAULT_PRICE_CENTS,))
@@ -67,7 +78,7 @@ def init_plans(db):
 
 def _tier(row):
     return dict(code=row["code"], name=row["name"], title=row["name"], description=row["description"], note="",
-                price_cents=row["price_cents"], credits=row["credits"], published=bool(row["published"]),
+                price_cents=row["price_cents"], credits=row["credits"], plan_ai=row["plan_ai"], published=bool(row["published"]),
                 revision=row["revision"], sort=row["sort"], base=False)
 
 
@@ -87,11 +98,12 @@ def catalog_batch(db, extra=()):
     # As três leituras vão numa só viagem ao banco.
     offer_rows, meta_rows, tier_rows, *extra_cursors = core.query_many(db, [
         (f"SELECT * FROM {billing._offer_table()} WHERE id=1", ()),
-        ("SELECT name,credits FROM billing_plan_meta WHERE livemode=?", (mode,)),
+        ("SELECT name,credits,plan_ai FROM billing_plan_meta WHERE livemode=?", (mode,)),
         ("SELECT * FROM billing_tiers WHERE livemode=? ORDER BY sort,price_cents", (mode,)), *extra])
     offer, meta = offer_rows.fetchone(), meta_rows.fetchone()
     base = dict(code=BASE, name=meta["name"] if meta else "Essencial", title=offer["title"], description=offer["description"],
                 note=offer["note"], price_cents=offer["price_cents"], credits=meta["credits"] if meta else BASE_CREDITS,
+                plan_ai=meta["plan_ai"] if meta else BASE_PLAN_AI,
                 published=bool(offer["published"]), revision=offer["revision"], sort=0, base=True)
     rows = [base] + [_tier(r) for r in tier_rows]
     return offer, rows, extra_cursors
@@ -318,27 +330,29 @@ def admin_plans_save():
                 telemetry.save_setting(db, key, value)
         elif section == "base":
             credits = int(form.get("credits", ""))
+            plan_ai = int(form.get("plan_ai", "0") or 0)
             name = form.get("name", "").strip()
-            if not (1 <= len(name) <= 40 and 0 <= credits <= 1_000_000):
-                raise ValueError("Informe um nome de até 40 letras e os créditos do período.")
+            if not (1 <= len(name) <= 40 and 0 <= credits <= 1_000_000 and 0 <= plan_ai <= 1000):
+                raise ValueError("Informe um nome de até 40 letras, os créditos e os planos personalizados do período.")
             with db:
-                db.execute("UPDATE billing_plan_meta SET name=?, credits=? WHERE livemode=?", (name, credits, mode))
+                db.execute("UPDATE billing_plan_meta SET name=?, credits=?, plan_ai=? WHERE livemode=?", (name, credits, plan_ai, mode))
         elif section == "tier":
             code = form.get("code", "")
             name = form.get("name", "").strip()
             description = form.get("description", "").strip()
             credits = int(form.get("credits", ""))
+            plan_ai = int(form.get("plan_ai", "0") or 0)
             cents = _cents(form.get("price"))
             publish = form.get("published") == "on"
             sort = int(form.get("sort", "100"))
-            if not (1 <= len(name) <= 40 and len(description) <= 200 and 0 <= credits <= 1_000_000 and 0 <= sort <= 1000):
+            if not (1 <= len(name) <= 40 and len(description) <= 200 and 0 <= credits <= 1_000_000 and 0 <= sort <= 1000 and 0 <= plan_ai <= 1000):
                 raise ValueError("Confira nome, descrição, créditos e ordem.")
             if publish and cents < 50:
                 raise ValueError("Para publicar, o valor mensal precisa ser de pelo menos R$ 0,50.")
             with db:
-                updated = db.execute("""UPDATE billing_tiers SET name=?,description=?,price_cents=?,credits=?,sort=?,published=?,revision=revision+1
+                updated = db.execute("""UPDATE billing_tiers SET name=?,description=?,price_cents=?,credits=?,plan_ai=?,sort=?,published=?,revision=revision+1
                                         WHERE code=? AND livemode=? AND revision=?""",
-                                     (name, description, cents, credits, sort, int(publish), code, mode, form.get("revision", type=int)))
+                                     (name, description, cents, credits, plan_ai, sort, int(publish), code, mode, form.get("revision", type=int)))
             if not updated.rowcount:
                 raise ValueError("O plano foi alterado em outra aba. Confira antes de salvar.")
         elif section == "new":
