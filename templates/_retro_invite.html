@@ -1,0 +1,6 @@
+{# Convite da retrospectiva (1º de dezembro a 31 de janeiro, para quem tem pelo menos 3 dias de história no ano). #}
+{% set inv = retro_invite() %}
+{% if inv %}<a class="retro-invite" href="{{ inv.url }}">
+  <span class="retro-invite-year" aria-hidden="true">{{ inv.year }}</span>
+  <span><strong>Sua retrospectiva de {{ inv.year }} está pronta</strong><small>{{ inv.days }} dias com a Palavra, e o que mais você viveu aqui neste ano.</small></span>
+  <span class="retro-invite-go" aria-hidden="true">Ver</span></a>{% endif %}

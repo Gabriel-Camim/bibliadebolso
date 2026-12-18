@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Seu {{ r.year }} na Bíblia · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ url_for('static', filename='retrospectiva.css') }}">{% endblock %}
+{% macro n(value) %}<span data-count>{{ value }}</span>{% endmacro %}
+{% block content %}
+{% set me = (g.user.name or '').split(' ')[0] %}
+<article class="rt" data-year="{{ r.year }}">
+  <header class="rt-cover">
+    <div class="rt-cover-art" aria-hidden="true"><img src="{{ url_for('static', filename='personagens/jesus-acolhe.webp') }}" alt="" width="300" height="300" decoding="async"></div>
+    <div class="rt-cover-text">
+      <h1>Seu <em>{{ r.year }}</em> na Bíblia</h1>
+      {% if r.enough %}
+      <p>{{ me }}, este é o caminho que você fez{% if r.first_day %} desde {{ r.first_day.day }} de {{ r.months[r.first_day.month - 1].name }}{% endif %}{{ ' até hoje' if r.ongoing }}. Cada número veio do que você mesmo registrou aqui.</p>
+      <a class="button rt-start" href="#rt-dias">Ver meu ano</a>
+      {% else %}
+      <p>{{ me }}, {{ 'ainda há pouco registrado em ' ~ r.year if r.days else 'você ainda não registrou nada em ' ~ r.year }}. Três dias de leitura já bastam para a sua retrospectiva começar a ganhar forma.</p>
+      <a class="button rt-start" href="{{ url_for('journey.hoje') }}">Começar por hoje</a>
+      {% endif %}
+    </div>
+    {% if years|length > 1 %}<nav class="rt-years" aria-label="Outros anos">{% for y in years %}<a href="{{ url_for('retro.page', year=y) }}" {% if y == r.year %}aria-current="page"{% endif %}>{{ y }}</a>{% endfor %}</nav>{% endif %}
+  </header>
+
+  {% if r.enough %}
+  <section class="rt-f" id="rt-dias" aria-labelledby="rt-dias-t">
+    <p class="rt-big">{{ n(r.days) }}</p>
+    <h2 id="rt-dias-t">{{ 'dia' if r.days == 1 else 'dias' }} com a Palavra</h2>
+    <p class="rt-say">{% if r.ongoing %}Até aqui, {{ r.share_of_year }}% dos dias de {{ r.year }}.{% else %}{{ r.share_of_year }}% dos dias de {{ r.year }}.{% endif %}
+      {% if r.best_month %} Seu mês mais firme foi {{ r.best_month.name }}, com {{ r.best_month.days }} {{ 'dia' if r.best_month.days == 1 else 'dias' }}.{% endif %}
+      {% if r.best_weekday %} O dia da semana em que você mais apareceu: {{ r.best_weekday }}.{% endif %}</p>
+    <ol class="rt-months" aria-label="Dias ativos em cada mês de {{ r.year }}">
+      {% for m in r.months %}<li class="{{ 'is-top' if m.top }}{{ ' is-empty' if not m.days }}" title="{{ m.name|capitalize }}: {{ m.days }} {{ 'dia' if m.days == 1 else 'dias' }}" tabindex="0">
+        <span class="rt-bar" style="--h:{{ m.height }}%">{% if m.top %}<b>{{ m.days }}</b>{% endif %}</span>
+        <span class="rt-m" aria-hidden="true">{{ m.short }}</span><span class="visually-hidden">{{ m.name }}: {{ m.days }} {{ 'dia' if m.days == 1 else 'dias' }}</span></li>{% endfor %}
+    </ol>
+  </section>
+
+  {% if r.best_streak > 1 %}
+  <section class="rt-f rt-forest" aria-labelledby="rt-seq-t">
+    <p class="rt-big">{{ n(r.best_streak) }}</p>
+    <h2 id="rt-seq-t">dias seguidos na sua melhor sequência</h2>
+    <p class="rt-say">Constância não é nunca falhar. É voltar no dia seguinte, e você voltou.</p>
+  </section>
+  {% endif %}
+
+  {% if r.has_reading %}
+  <section class="rt-f" aria-labelledby="rt-ler-t">
+    <h2 id="rt-ler-t" class="rt-lead">O que você leu</h2>
+    <dl class="rt-pair">
+      {% if r.verses %}<div><dt>{{ n(r.verses) }}</dt><dd>{{ 'versículo do dia lido' if r.verses == 1 else 'versículos do dia lidos' }}</dd></div>{% endif %}
+      {% if r.lessons %}<div><dt>{{ n(r.lessons) }}</dt><dd>{{ 'lição de trilha concluída' if r.lessons == 1 else 'lições de trilha concluídas' }}</dd></div>{% endif %}
+    </dl>
+    {% if r.trails %}
+    <ul class="rt-trails">
+      {% for t in r.trails %}<li><a href="{{ url_for('reading_plans.detail', slug=t.slug) }}">
+        {% if t.cover %}<img src="{{ url_for('static', filename='capas/' ~ t.slug ~ '.webp') }}" alt="" width="750" height="500" loading="lazy" decoding="async">{% else %}<span class="rt-nocover" aria-hidden="true">{{ icon('book', 26) }}</span>{% endif %}
+        <span><strong>{{ t.title }}</strong><small>{{ t.lessons }} de {{ t.total }} {{ 'lição' if t.total == 1 else 'lições' }}{% if t.title in r.finished %} · concluída{% endif %}</small></span></a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if r.quiz_rate is not none %}
+  <section class="rt-f rt-paper" aria-labelledby="rt-quiz-t">
+    <p class="rt-big">{{ n(r.quiz_rate) }}<small>%</small></p>
+    <h2 id="rt-quiz-t">de acerto no quiz do dia</h2>
+    <p class="rt-say">Foram {{ r.quiz_hits }} respostas certas em {{ r.quiz_asked }} perguntas, em {{ r.quizzes }} {{ 'quiz' if r.quizzes == 1 else 'quizzes' }}{% if r.perfect %}, com {{ r.perfect }} {{ 'gabarito' if r.perfect == 1 else 'gabaritos' }}{% endif %}.</p>
+  </section>
+  {% endif %}
+
+  {% if r.has_prayer %}
+  <section class="rt-f rt-forest" aria-labelledby="rt-orar-t">
+    {% if r.prayer.minutes %}<p class="rt-big">{{ n(r.prayer.minutes) }}</p>
+    <h2 id="rt-orar-t">{{ 'minuto' if r.prayer.minutes == 1 else 'minutos' }} no ambiente de oração</h2>
+    {% else %}<p class="rt-big">{{ n(r.prayer.entries) }}</p>
+    <h2 id="rt-orar-t">{{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração</h2>{% endif %}
+    <p class="rt-say">{% if r.prayer.minutes and r.prayer.entries %}Você escreveu {{ r.prayer.entries }} {{ 'registro' if r.prayer.entries == 1 else 'registros' }} no diário de oração. {% endif %}{% if r.prayer.thanks %}{{ r.prayer.thanks }} {{ 'foi' if r.prayer.thanks == 1 else 'foram' }} de gratidão. {% endif %}{% if r.prayer.answered %}{{ r.prayer.answered }} {{ 'pedido foi marcado como respondido' if r.prayer.answered == 1 else 'pedidos foram marcados como respondidos' }}.{% endif %}</p>
+  </section>
+  {% endif %}
+
+  {% if r.has_writing %}
+  <section class="rt-f" aria-labelledby="rt-guardar-t">
+    <h2 id="rt-guardar-t" class="rt-lead">O que você guardou</h2>
+    <dl class="rt-pair">
+      {% if r.notes %}<div><dt>{{ n(r.notes) }}</dt><dd>{{ 'anotação na Bíblia' if r.notes == 1 else 'anotações na Bíblia' }}{% if r.top_book %}, a maioria em {{ r.top_book.name }}{% endif %}</dd></div>{% endif %}
+      {% if r.trail_notes %}<div><dt>{{ n(r.trail_notes) }}</dt><dd>{{ 'resposta escrita nas trilhas' if r.trail_notes == 1 else 'respostas escritas nas trilhas' }}</dd></div>{% endif %}
+      {% if r.cards %}<div><dt>{{ n(r.cards) }}</dt><dd>{{ 'versículo para memorizar' if r.cards == 1 else 'versículos para memorizar' }}{% if r.mastered %}, {{ r.mastered }} já {{ 'dominado' if r.mastered == 1 else 'dominados' }}{% endif %}</dd></div>{% endif %}
+      {% if r.favorites %}<div><dt>{{ n(r.favorites) }}</dt><dd>{{ 'versículo favorito' if r.favorites == 1 else 'versículos favoritos' }}</dd></div>{% endif %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if r.mood %}
+  <section class="rt-f rt-paper" aria-labelledby="rt-humor-t">
+    <p class="rt-emoji" aria-hidden="true">{{ r.mood.emoji }}</p>
+    <h2 id="rt-humor-t">{{ r.mood.name }} foi como você mais chegou</h2>
+    <p class="rt-say">{{ r.mood.times }} de {{ r.mood.total }} {{ 'vez' if r.mood.total == 1 else 'vezes' }} em que você contou como estava. E em todas elas havia uma passagem esperando.</p>
+  </section>
+  {% endif %}
+
+  <section class="rt-f rt-end" aria-labelledby="rt-fim-t">
+    <div class="rt-card" id="rt-card" data-year="{{ r.year }}" data-lines='{{ r.card|tojson }}'>
+      <p class="rt-card-brand">{{ icon('emblem', 22) }} bibliadebolso.com</p>
+      <h2 id="rt-fim-t">Meu {{ r.year }} na Bíblia</h2>
+      <ul>{% for line in r.card %}<li><strong>{{ line.value }}</strong><span>{{ line.label }}</span></li>{% endfor %}</ul>
+      {% if r.unlocked or r.xp %}<p class="rt-card-foot">{% if r.unlocked %}{{ r.unlocked }} {{ 'conquista' if r.unlocked == 1 else 'conquistas' }}{% endif %}{% if r.unlocked and r.xp %} · {% endif %}{% if r.xp %}{{ r.xp }} pontos{% endif %}</p>{% endif %}
+    </div>
+    <div class="rt-actions">
+      <button class="button" type="button" data-rt-image hidden>{{ icon('image', 17) }} Salvar imagem</button>
+      <button class="button secondary" type="button" data-share-sheet data-kind="Retrospectiva {{ r.year }}" data-url="/" data-title="Meu {{ r.year }} na Bíblia" data-text="{{ r.share_text }}" data-message="{{ r.share_text }}">{{ icon('share', 17) }} Compartilhar</button>
+      <a class="button secondary" href="{{ url_for('journey.hoje') }}">Continuar hoje</a>
+    </div>
+    <p class="rt-fine">Só você vê esta página. O que sai daqui é apenas o que você decidir compartilhar.</p>
+  </section>
+  {% endif %}
+</article>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='retrospectiva.js') }}"></script>{% endblock %}

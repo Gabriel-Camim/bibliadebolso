@@ -34,9 +34,9 @@
           </form>
           {% if social.followers_on or following %}<form method="post" action="{{ url_for('social.follow', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo' if following else 'Seguir' }}</button></form>{% endif %}
           <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
-            <form method="post" action="{{ url_for('friends.block', handle=h) }}" onsubmit="return confirm('Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
+            <form method="post" action="{{ url_for('friends.block', handle=h) }}" data-confirm="Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
             <form method="post" action="{{ url_for('social.mute', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Deixar de silenciar' if is_muted else 'Silenciar no feed' }}</button></form>
-            <a class="sp-linkbtn" href="#denunciar" onclick="document.getElementById('denunciar').open=true">Denunciar perfil</a></div></details>
+            <a class="sp-linkbtn" href="#denunciar" data-open-details="denunciar">Denunciar perfil</a></div></details>
         {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para adicionar</a>{% endif %}
       </div>
     </div>

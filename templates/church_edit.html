@@ -44,7 +44,7 @@
 </form>
 {% endblock %}
 {% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>
-<script>(() => { const f = document.querySelector('.ch-form'), list = f.querySelector('[data-svc-list]'), tpl = f.querySelector('[data-svc-template]'), add = f.querySelector('[data-svc-add]');
+<script nonce="{{ csp_nonce() }}">(() => { const f = document.querySelector('.ch-form'), list = f.querySelector('[data-svc-list]'), tpl = f.querySelector('[data-svc-template]'), add = f.querySelector('[data-svc-add]');
   const sync = () => { add.hidden = list.children.length >= {{ max_services }}; };
   add.addEventListener('click', () => { list.append(tpl.content.cloneNode(true)); sync(); });
   list.addEventListener('click', e => { if (e.target.matches('[data-svc-del]')) { e.target.closest('[data-svc]').remove(); sync(); } }); sync(); })();</script>{% endblock %}

@@ -8,7 +8,7 @@
   <section class="card gift-ready">
     <blockquote class="gift-verse"><p>{{ verse.text }}</p><footer>{{ verse.reference }}</footer></blockquote>
     {% if card.message %}<p class="gift-message">{{ card.message }}</p>{% endif %}
-    <label>Link do cartão<input id="gift-link" value="{{ link }}" readonly onfocus="this.select()"></label>
+    <label>Link do cartão<input id="gift-link" value="{{ link }}" readonly data-select-all></label>
     <div class="btn-row">
       <a class="button primary" href="{{ whatsapp }}" target="_blank" rel="noopener">{{ icon('send',18) }} Mandar por WhatsApp</a>
       <button class="button secondary" type="button" data-copy="#gift-link">Copiar link</button>
@@ -27,7 +27,7 @@
   </section>
   <p class="center"><a href="{{ url_for('gifts.create') }}">Criar outro cartão</a></p>
 </div>
-<script>
+<script nonce="{{ csp_nonce() }}">
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   const input = document.querySelector(b.dataset.copy); input.select();
   try { await navigator.clipboard.writeText(input.value); b.textContent = "Link copiado"; } catch { document.execCommand && document.execCommand("copy"); }

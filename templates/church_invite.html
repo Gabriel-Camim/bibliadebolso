@@ -11,7 +11,7 @@
   <div class="ch-card ch-poster" id="cartaz"><h3 class="ch-noprint">2. Mostre no telão ou imprima para o mural</h3>
     <div class="ch-qrbox">{% if qr %}<div class="ch-qr">{{ qr|safe }}</div>{% endif %}
       <div><p class="ch-poster-kicker">Aponte a câmera do celular</p><p class="ch-poster-name">{{ grp.name }}</p><p>Avisos, cultos e pedidos de oração da igreja, na Bíblia de Bolso.</p>{% if next %}<p class="ch-poster-next">Próximo culto: {{ next.when|lower }}, {{ next.time }}</p>{% endif %}</div></div>
-    <p class="cr-row ch-noprint"><button type="button" class="button secondary" onclick="window.print()">Imprimir cartaz</button><a class="button secondary" href="{{ url_for('social.church_qr', slug=grp.slug) }}">Baixar QR (SVG)</a></p></div>
+    <p class="cr-row ch-noprint"><button type="button" class="button secondary" data-print>Imprimir cartaz</button><a class="button secondary" href="{{ url_for('social.church_qr', slug=grp.slug) }}">Baixar QR (SVG)</a></p></div>
   <p class="pe-hint ch-noprint">Se o link vazar para fora da igreja, troque-o na página do grupo: o antigo para de funcionar.</p>
 </div></section>
 {% endblock %}

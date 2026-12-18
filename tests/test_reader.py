@@ -133,7 +133,9 @@ class ReaderFlow(TestCase):
         client = app.test_client()
         page = client.get("/")
         static = Path(app.static_folder)
-        stamp = hashlib.sha256((static / "core.css").read_bytes()).hexdigest()[:12]
+        # A impressão é a do CSS como ele é servido: com o endereço completo das fontes e imagens que cita.
+        self.assertTrue((static / "core.css").is_file())
+        stamp = hashlib.sha256(client.get("/static/core.css").get_data()).hexdigest()[:12]
         # Cada arquivo leva a impressão do próprio conteúdo, não a da publicação: o que não mudou continua no cache.
         self.assertIn(f"core.css?v={stamp}", page.get_data(as_text=True))
         self.assertNotIn("core.css?v=aa1234567890", page.get_data(as_text=True))

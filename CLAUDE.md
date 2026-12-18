@@ -15,3 +15,8 @@ Os dois plugins ficam em `.claude/settings.json`; o Claude Code pede para instal
 - `static/core.css` e `static/night-all.css` são pacotes gerados. Edite `site.css`, `accounts.css`, `tutorial.css`, `journey.css`, `night.css` e `night-fixes.css`, depois rode `python assets_build.py` (o app também regrava ao iniciar).
 - Confira as mudanças visuais em 390px (celular), 1024px, 1280px e 1440px, nos temas dia, sépia e noite.
 - Testes: `python -m pytest tests -q`.
+
+## Regras de segurança dos templates
+
+- O site envia uma política de conteúdo (CSP). Não escreva `onclick=`, `onsubmit=` nem outro `on...=` em HTML: use os atributos `data-confirm`, `data-print`, `data-scroll-to`, `data-open-details`, `data-select-all` (tratados em `static/site.js`).
+- Todo `<script>` embutido precisa de `nonce="{{ csp_nonce() }}"`. Scripts novos de preferência em arquivo próprio em `static/`.
