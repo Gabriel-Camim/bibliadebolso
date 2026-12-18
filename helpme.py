@@ -426,6 +426,7 @@ def _result(plan, user, store=False, row=None, public=False):
                            progress=_progress(plan, done), answers=answers, themes=content.THEMES,
                            saved=row is not None and not public, public=public, memorized=memorized,
                            notebook_page=row["notebook_page"] if row is not None and not public else None,
+                           shared_on=bool(row is not None and not public and row["share_token"]),
                            answer_max=ANSWER_MAX)
 
 
@@ -444,10 +445,12 @@ def mark_day(plan_id, day):
     plan = json.loads(row["plan"])
     if not 1 <= day <= len(plan["days"]):
         abort(404)
-    done = row["done"] | (1 << (day - 1))
+    # O OR é feito no banco: dois dias marcados ao mesmo tempo não apagam um ao outro. O fim é lido do estado já gravado.
+    write_one("UPDATE help_plans SET done = done | ? WHERE id=? AND user_id=?", (1 << (day - 1), plan_id, user["id"]))
+    done = get_db().execute("SELECT done FROM help_plans WHERE id=? AND user_id=?", (plan_id, user["id"])).fetchone()["done"]
     finished = _progress(plan, done)["finished"]
-    write_one("UPDATE help_plans SET done=?, finished_at=CASE WHEN ? AND finished_at IS NULL THEN ? ELSE finished_at END WHERE id=? AND user_id=?",
-              (done, int(finished), int(time.time()), plan_id, user["id"]))
+    if finished:
+        write_one("UPDATE help_plans SET finished_at=? WHERE id=? AND user_id=? AND finished_at IS NULL", (int(time.time()), plan_id, user["id"]))
     try:
         from journey import award
         award("momento_dia", f"{plan_id}:{day}")

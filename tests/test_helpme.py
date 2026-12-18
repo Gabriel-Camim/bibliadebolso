@@ -257,8 +257,10 @@ class HelpmeTest(TestCase):
         self.assertNotIn("Marcar dia", public)
         self.assertIn("Montar o meu", public)
         self.assertEqual(self.user.post(f"{url}/link", data={"csrf_token": "tok"}).get_json()["url"], card["url"])
+        self.assertIn("Desligar link", self.user.get(url).get_data(as_text=True))
         self.user.post(f"{url}/link/desligar", data={"csrf_token": "tok"})
         self.assertEqual(self.visitor.get(card["url"]).status_code, 404)
+        self.assertNotIn("Desligar link", self.user.get(url).get_data(as_text=True))
 
     def test_ai_script_injection_in_the_plan_is_escaped(self):
         evil = json.loads(json.dumps(self.GOOD))

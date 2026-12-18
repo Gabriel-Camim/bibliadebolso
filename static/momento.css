@@ -137,6 +137,7 @@
 .mo-next .muted {font-size:.88rem}
 .mo-tools {display:flex;flex-wrap:wrap;gap:.5rem}
 .mo-tools form {display:contents}
+form.mo-fine {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 
 /* Página de apoio (risco) */
 .mo-care {display:grid;gap:1rem}

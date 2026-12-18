@@ -100,7 +100,13 @@
     {% if not progress.finished %}<button class="button secondary small" type="button" data-share-sheet data-prepare="{{ url_for('helpme.share_link', plan_id=plan_id) }}" data-kind="Plano de {{ total }} dias" data-title="{{ plan.title }}">{{ icon('share',16) }} Compartilhar o plano</button>{% endif %}
     <form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" onsubmit="return confirm('Apagar este plano?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar</button></form>
   </section>
+  {% if shared_on %}
+  <form method="post" class="mo-fine" action="{{ url_for('helpme.share_off', plan_id=plan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="muted">O link de leitura está ligado: quem tem o endereço vê o plano, sem as suas respostas.</span>
+    <button class="button secondary small" type="submit">Desligar link</button></form>
+  {% else %}
   <p class="muted mo-fine">Ao compartilhar, quem recebe o link vê o plano sem as suas respostas.</p>
+  {% endif %}
   {% endif %}
 
   <p class="muted mo-note">{% if plan.source == 'ai' %}Plano montado por inteligência artificial; os versículos vêm da Bíblia do site, mas confira o contexto de cada passagem. {% endif %}Este plano é um apoio para ler e orar. Não substitui pastor, terapeuta nem médico. Em sofrimento intenso, ligue 188 (CVV, 24 horas, gratuito).</p>
