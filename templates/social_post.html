@@ -1,16 +1,16 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
 {% from '_post.html' import card %}
 {% block title %}Publicação de {{ p.author }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
+{% block main %}
 <section class="sp">
-  {% include '_community_tabs.html' %}
+  
   <div class="sp-col">
     <p class="sp-back"><a href="{{ url_for('social.feed') }}">← Comunidade</a></p>
     {{ card(p, reasons, full=True) }}
     <section id="comentarios" class="sp-comments" aria-label="Comentários">
       <h2>Comentários</h2>
-      {% for c in comments %}<div class="sp-comment"><span class="sp-avatar sm" aria-hidden="true">{{ c.name[0]|upper }}</span><div><a class="sp-name" href="{{ url_for('social.profile', handle=c.handle) if c.handle else '#' }}">{{ c.name }}</a> <span class="sp-meta">{{ c.created|ago }}</span>
+      {% for c in comments %}<div class="sp-comment">{{ avatar(c.user_id, c.name, c.av, 'sm') }}<div><a class="sp-name" href="{{ url_for('social.profile', handle=c.handle) if c.handle else '#' }}">{{ c.name }}</a> <span class="sp-meta">{{ c.created|ago }}</span>
         <p>{{ c.body }}</p></div>
         {% if g.user and (g.user.id == c.user_id or g.user.id == p.user_id or can_moderate) %}<form method="post" action="{{ url_for('social.delete_comment', comment_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" aria-label="Apagar comentário">Apagar</button></form>{% endif %}</div>
       {% else %}<p class="sp-empty">Seja o primeiro a comentar.</p>{% endfor %}
@@ -21,4 +21,3 @@
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='social.js') }}"></script>{% endblock %}

@@ -25,6 +25,7 @@ class SocialTest(unittest.TestCase):
             with db:
                 for i, sub in enumerate(("dono", "ana", "beto"), start=1):
                     db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)", (sub, f"{sub}@example.invalid", sub.title() + " Silva", f"+551198765432{i}"))
+                    db.execute("INSERT INTO social_prefs(user_id,birthdate) VALUES(?,'1990-01-01')", (i,))
                 db.execute("INSERT INTO community_settings(key,value) VALUES('enabled','1')")
         _flag[0] = 0.0
         self.owner, self.ana, self.beto, self.guest = (self.client(i) for i in (1, 2, 3, None))
@@ -59,7 +60,7 @@ class SocialTest(unittest.TestCase):
         self.post(self.beto, f"/comunidade/u/{handle}/seguir")
         self.assertIn("Deus é fiel!", self.beto.get("/comunidade?aba=seguindo").get_data(as_text=True))
         self.assertNotIn("Deus é fiel!", self.owner.get("/comunidade?aba=seguindo").get_data(as_text=True))
-        self.assertIn("1 seguidor", self.guest.get(f"/comunidade/u/{handle}").get_data(as_text=True).replace("<strong>1</strong> ", "1 "))
+        self.assertIn("1 seguidor", self.guest.get(f"/comunidade/u/{handle}").get_data(as_text=True).replace("<b>1</b> ", "1 "))
 
     def test_photos_are_reencoded_and_video_links_validated(self):
         r = self.ana.post("/comunidade/publicar", data={"csrf_token": "tok", "body": "Retiro!", "fotos": [(png(), "a.png"), (png((10, 90, 30), (3000, 2000)), "b.png")]},

@@ -1,12 +1,11 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
 {% from '_post.html' import card %}
 {% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
-<section class="sp">{% include '_community_tabs.html' %}
+{% block main %}
+<section class="sp">
   <div class="sp-col">
     <header class="sp-profile sp-grouphead">
-      <span class="sp-avatar lg sq" aria-hidden="true">{{ grp.name[0]|upper }}</span>
+      <span class="av av-lg av-initial av-sq" aria-hidden="true">{{ grp.name[0]|upper }}</span>
       <div><span class="sp-tag">{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}</span><h1>{{ grp.name }}</h1>
         {% if grp.about %}<p class="sp-bio">{{ grp.about }}</p>{% endif %}
         <p class="sp-counts"><strong>{{ members }}</strong> {{ 'seguidor' if grp.kind == 'pagina' else 'membro' }}{{ '' if members == 1 else ('es' if grp.kind == 'pagina' else 's') }}{% if team %} · equipe: {% for t in team %}<a href="{{ url_for('social.profile', handle=t.handle) if t.handle else '#' }}">{{ t.name.split(' ')[0] }}</a>{{ ', ' if not loop.last }}{% endfor %}{% endif %}</p>
@@ -27,4 +26,3 @@
     {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.group', slug=grp.slug, antes=more) }}">Ver mais antigas</a></p>{% endif %}
   </div></section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='social.js') }}"></script>{% endblock %}

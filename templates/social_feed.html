@@ -1,19 +1,17 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
 {% from '_post.html' import card %}
 {% block title %}Comunidade · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
+{% block main %}
 <section class="sp">
-  {% include '_community_tabs.html' %}
   <div class="sp-col">
+    <nav class="sp-seg" aria-label="Filtrar publicações"><a href="{{ url_for('social.feed') }}" {% if tab != 'amigos' %}aria-current="page"{% endif %}>Para todos</a><a href="{{ url_for('social.feed', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Amigos e grupos</a></nav>
     {% if g.user %}{% include '_composer.html' %}
-    {% else %}<div class="sp-cta"><strong>Faça parte da comunidade.</strong> Entre para publicar, orar uns pelos outros e seguir igrejas e grupos. <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
-    {% if people %}<aside class="sp-suggest" aria-labelledby="sp-suggest-h"><div class="sp-suggest-head"><h2 id="sp-suggest-h">Pessoas que talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Ver todas</a></div>
+    {% else %}<div class="sp-cta"><p><strong>Entre para participar.</strong> Publique, ore pelos pedidos dos seus amigos e acompanhe sua igreja.</p> <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
+    {% if people %}<aside class="sp-suggest cm-narrow-only" aria-labelledby="sp-suggest-h"><div class="sp-suggest-head"><h2 id="sp-suggest-h">Pessoas que talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Ver todas</a></div>
       <ul>{% for x in people %}<li>{% include '_person.html' %}</li>{% endfor %}</ul></aside>{% endif %}
     {% for p in posts %}{{ card(p, reasons) }}
-    {% else %}<p class="sp-empty">{{ 'Ainda não há publicações dos seus amigos e grupos. Veja sugestões em Pessoas ou participe de um grupo.' if tab == 'amigos' else 'Ainda não há publicações. Seja o primeiro a compartilhar.' }}</p>{% endfor %}
+    {% else %}<p class="sp-empty">{{ 'Ainda não há publicações dos seus amigos e grupos. Adicione amigos ou entre num grupo para ver as publicações deles aqui.' if tab == 'amigos' else 'Ainda não há publicações. Seja o primeiro a compartilhar.' }}</p>{% endfor %}
     {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.feed', aba=(tab if tab == 'amigos' else None), antes=more) }}">Ver publicações mais antigas</a></p>{% endif %}
   </div>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='social.js') }}"></script>{% endblock %}

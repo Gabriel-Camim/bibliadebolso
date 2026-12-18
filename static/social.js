@@ -33,6 +33,15 @@
     }
   });
 
+  // "Publicar" na barra do celular leva a #publicar: abre o formulário e põe o cursor no texto.
+  const openComposer = () => {
+    const box = document.getElementById("publicar");
+    if (location.hash !== "#publicar" || !box) return;
+    box.open = true; box.querySelector("textarea")?.focus();
+  };
+  openComposer(); window.addEventListener("hashchange", openComposer);
+  document.getElementById("publicar")?.addEventListener("toggle", e => { if (e.target.open) e.target.querySelector("textarea")?.focus(); });
+
   const form = document.querySelector("[data-compose]");
   if (!form) return;
   const input = form.querySelector("[data-photos]"), previews = form.querySelector("[data-previews]"), note = form.querySelector("[data-compose-note]");

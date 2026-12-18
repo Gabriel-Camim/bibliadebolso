@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% from '_face.html' import avatar %}
+{# Moldura da comunidade: menu à esquerda, conteúdo no meio, coluna de contexto à direita (computador);
+   no celular, uma coluna e a barra da comunidade no rodapé. Filhos preenchem o bloco main.
+   rail=false tira a coluna da direita (mapa de eventos, formulários longos). #}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% block community_head %}{% endblock %}{% endblock %}
+{% block content %}
+{% set unread = community_unread() if g.user else 0 %}
+{% set nav_items = [
+  ('feed', 'Início', url_for('social.feed'), 'home'),
+  ('amigos', 'Amigos', url_for('friends.friends_page'), 'users'),
+  ('grupos', 'Grupos e páginas', url_for('social.groups'), 'chat'),
+  ('eventos', 'Eventos', url_for('events.index'), 'calendar'),
+  ('oracao', 'Sala de oração', url_for('prayer.room'), 'heart'),
+  ('trilhas', 'Trilhas', url_for('reading_plans.index'), 'route'),
+] %}
+<div class="cm{{ ' cm-norail' if rail is defined and not rail }}">
+  <nav class="cm-nav" aria-label="Comunidade">
+    {% if g.user %}{% set me = community_me() %}
+    <a class="cm-me" href="{{ url_for('social.profile', handle=me.handle) if me.handle else url_for('social.edit_profile') }}" {% if section == 'perfil' and mine is defined and mine %}aria-current="page"{% endif %}>{{ avatar(me.user_id, me.name, me.avatar_version, 'sm') }}<span>{{ me.name }}</span></a>{% endif %}
+    {% for key, label, href, ic in nav_items %}
+    <a href="{{ href }}" {% if section == key %}aria-current="page"{% endif %} title="{{ label }}">{{ icon(ic, 20) }}<span>{{ label }}</span>{% if key == 'amigos' and g.user %}{% set n = community_rail_requests() %}{% if n %}<b class="cm-badge" aria-label="{{ n }} pedido{{ 's' if n > 1 }}">{{ n }}</b>{% endif %}{% endif %}</a>
+    {% endfor %}
+    {% if g.user %}<a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %} title="Avisos">{{ icon('bell', 20) }}<span>Avisos</span>{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>{% endif %}
+  </nav>
+  <div class="cm-main">{% block main %}{% endblock %}</div>
+  {% if rail is not defined or rail %}{% set side = community_rail() %}
+  <aside class="cm-rail" aria-label="Para você"{% if not (side.requests or side.birthdays or side.events or side.people) %} hidden{% endif %}>
+    {% if side.requests %}<section class="cm-box"><header><h2>Pedidos de amizade</h2><a href="{{ url_for('friends.friends_page', aba='pedidos') }}">Ver todos</a></header>
+      <ul>{% for x in side.requests %}<li>{% with actions='pedido', compact=True %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul></section>{% endif %}
+    {% if side.birthdays %}<section class="cm-box"><header><h2>Aniversários</h2></header>
+      <ul class="cm-list">{% for x in side.birthdays %}<li>{{ avatar(x.id, x.name, x.av, 'sm') }}<span><a href="{{ url_for('social.profile', handle=x.handle) }}">{{ x.name }}</a> faz aniversário {{ x.when if x.when in ('hoje', 'amanhã') else 'em ' ~ x.when }}</span></li>{% endfor %}</ul></section>{% endif %}
+    {% if side.events %}<section class="cm-box"><header><h2>Próximos eventos</h2><a href="{{ url_for('events.index') }}">Mapa</a></header>
+      <ul class="cm-events">{% for e in side.events %}<li><a href="{{ url_for('events.detail', event_id=e.id) }}"><span class="cm-date"><b>{{ e.starts_at|cm_day }}</b>{{ e.starts_at|cm_month }}</span><span><strong>{{ e.title }}</strong><small>{{ 'Online' if e.online else e.place }}</small></span></a></li>{% endfor %}</ul></section>{% endif %}
+    {% if side.people %}<section class="cm-box"><header><h2>Talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Mais</a></header>
+      <ul>{% for x in side.people %}<li>{% with compact=True %}{% include '_person.html' %}{% endwith %}</li>{% endfor %}</ul></section>{% endif %}
+  </aside>{% endif %}
+</div>
+{% endblock %}
+{% block tabbar %}
+{% set unread = community_unread() if g.user else 0 %}
+<nav class="cm-bar" aria-label="Comunidade">
+  <a href="{{ url_for('social.feed') }}" {% if section == 'feed' %}aria-current="page"{% endif %}>{{ icon('home', 22) }}<span>Início</span></a>
+  <a href="{{ url_for('friends.friends_page') if g.user else url_for('social.groups') }}" {% if section == 'amigos' %}aria-current="page"{% endif %}>{{ icon('users', 22) }}<span>Amigos</span>{% if g.user %}{% set n = community_rail_requests() %}{% if n %}<b class="cm-badge">{{ n }}</b>{% endif %}{% endif %}</a>
+  <a class="cm-bar-post" href="{{ url_for('social.feed', _anchor='publicar') }}" aria-label="Publicar">{{ icon('plus', 24) }}</a>
+  <a href="{{ url_for('events.index') }}" {% if section == 'eventos' %}aria-current="page"{% endif %}>{{ icon('calendar', 22) }}<span>Eventos</span></a>
+  <a href="{{ url_for('friends.notifications_page') if g.user else url_for('accounts.login') }}" {% if section == 'avisos' %}aria-current="page"{% endif %}>{{ icon('bell', 22) }}<span>Avisos</span>{% if unread %}<b class="cm-badge">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>
+</nav>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='social.js') }}"></script>{% block community_scripts %}{% endblock %}{% endblock %}

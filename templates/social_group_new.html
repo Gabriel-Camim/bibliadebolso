@@ -1,8 +1,7 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
 {% block title %}Criar {{ 'página' if v.kind == 'pagina' else 'comunidade' }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
-<section class="sp">{% include '_community_tabs.html' %}
+{% block main %}
+<section class="sp">
   <div class="sp-col"><h1>Criar {{ 'página' if v.kind == 'pagina' else 'comunidade' }}</h1>
     <form method="post" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <fieldset class="sp-kind"><legend>Tipo</legend>

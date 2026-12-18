@@ -1,0 +1,5 @@
+{# Rosto na comunidade: foto da conta (rota social.photo) quando existe, senão a inicial. size: xs | sm | md | lg | xl #}
+{% macro avatar(user_id, name, av=0, size='md') -%}
+{%- if av %}<img class="av av-{{ size }}" src="{{ url_for('social.photo', user_id=user_id, v=av) }}" alt="" loading="lazy" width="80" height="80">
+{%- else %}<span class="av av-{{ size }} av-initial" aria-hidden="true">{{ (name or '?')[0]|upper }}</span>{% endif -%}
+{%- endmacro %}

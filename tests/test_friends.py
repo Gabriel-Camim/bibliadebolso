@@ -19,6 +19,7 @@ class FriendsTest(unittest.TestCase):
                 for i, sub in enumerate(("dono", "ana", "beto", "clara", "davi"), start=1):
                     db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)", (sub, f"{sub}@example.invalid", sub.title() + " Silva", f"+551198765432{i}"))
                     db.execute("INSERT INTO user_profiles(user_id,handle,display_name) VALUES(?,?,?)", (i, sub, sub.title() + " Silva"))
+                    db.execute("INSERT INTO social_prefs(user_id,birthdate) VALUES(?,'1990-01-01')", (i,))
                 db.execute("INSERT INTO community_settings(key,value) VALUES('enabled','1')")
         _flag[0] = 0.0
         self.c = {name: self.client(i) for i, name in enumerate(("dono", "ana", "beto", "clara", "davi"), start=1)}
@@ -45,10 +46,10 @@ class FriendsTest(unittest.TestCase):
 
     def test_request_accept_and_notifications(self):
         self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
-        self.assertIn("Aceitar amizade", self.page("beto", "/comunidade/u/ana"))
+        self.assertIn("Aceitar pedido", self.page("beto", "/comunidade/u/ana"))
         self.assertIn("quer ser seu amigo", self.page("beto", "/comunidade/avisos"))
         self.post("beto", "/comunidade/u/ana/amizade", acao="aceitar")
-        self.assertIn("Amigos ✓", self.page("ana", "/comunidade/u/beto"))
+        self.assertIn('class="button secondary">Amigos</summary>', self.page("ana", "/comunidade/u/beto"))
         self.assertIn("aceitou seu pedido", self.page("ana", "/comunidade/avisos"))
         self.post("ana", "/comunidade/u/beto/amizade", acao="desfazer")
         self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/beto"))
@@ -56,7 +57,7 @@ class FriendsTest(unittest.TestCase):
     def test_both_requesting_becomes_friendship(self):
         self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
         self.post("beto", "/comunidade/u/ana/amizade", acao="pedir")
-        self.assertIn("Amigos ✓", self.page("ana", "/comunidade/u/beto"))
+        self.assertIn('class="button secondary">Amigos</summary>', self.page("ana", "/comunidade/u/beto"))
 
     def test_audiences(self):
         self.befriend("ana", "beto")
@@ -101,7 +102,7 @@ class FriendsTest(unittest.TestCase):
         self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/clara"))
         self.befriend("ana", "beto")
         self.post("ana", "/comunidade/u/clara/amizade", acao="pedir")
-        self.assertIn("Pedido enviado", self.page("ana", "/comunidade/u/clara"))
+        self.assertIn("Cancelar pedido", self.page("ana", "/comunidade/u/clara"))
 
     def test_block_hides_both_ways_and_ends_friendship(self):
         self.befriend("ana", "beto")
@@ -149,6 +150,77 @@ class FriendsTest(unittest.TestCase):
         page = self.page("ana", "/comunidade/avisos")
         self.assertEqual(page.count("orou pelo seu pedido"), 1)
         self.assertIn("comentou sua publicação", page)
+
+    # ───────── Sprint 2: idade, fotos, perfil em abas, coluna lateral
+    def set_birth(self, uid, value):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE social_prefs SET birthdate=? WHERE user_id=?", (value, uid))
+
+    def test_age_gate_asks_birthdate_and_blocks_under_16(self):
+        from datetime import date
+        self.set_birth(2, None)
+        first = self.c["ana"].get("/comunidade")
+        self.assertEqual(first.status_code, 302)
+        self.assertIn("/comunidade/idade", first.headers["Location"])
+        self.assertEqual(self.post("ana", "/comunidade/publicar", body="oi", audience="publico").status_code, 403)
+        self.assertEqual(self.c["ana"].get("/eventos").status_code, 200)              # ver eventos continua livre
+        self.assertIn("Confira a data", self.post("ana", "/comunidade/idade", birthdate="2999-01-01").get_data(as_text=True))
+        young = date.today().replace(year=date.today().year - 15, day=1).isoformat()
+        self.post("ana", "/comunidade/idade", birthdate=young, next="/comunidade")
+        blocked = self.c["ana"].get("/comunidade")
+        self.assertEqual(blocked.status_code, 403)
+        self.assertIn("16 anos ou mais", blocked.get_data(as_text=True))
+        self.assertEqual(self.post("ana", "/comunidade/idade", birthdate="1990-01-01").status_code, 403)   # não dá para trocar a data
+        self.assertEqual(self.guest.get("/comunidade").status_code, 200)              # visitante sem conta vê o que é público
+
+    def test_age_page_refuses_outside_redirects(self):
+        self.set_birth(2, None)
+        r = self.post("ana", "/comunidade/idade", birthdate="1990-01-01", next="//mal.example")
+        self.assertEqual(r.status_code, 303)
+        self.assertNotIn("mal.example", self.c["ana"].get(r.headers["Location"]).headers.get("Location", ""))
+
+    def test_profile_photo_follows_account_visibility(self):
+        import base64
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO user_avatars(user_id,mime,data_b64,updated_at) VALUES(2,'image/png',?,1)", (base64.b64encode(b"png").decode(),))
+                db.execute("UPDATE user_profiles SET avatar_version=1, visibility='private' WHERE user_id=2")
+        self.assertEqual(self.c["beto"].get("/comunidade/foto/2").status_code, 404)    # privado: só amigos
+        self.befriend("ana", "beto")
+        self.assertEqual(self.c["beto"].get("/comunidade/foto/2").status_code, 200)
+        self.assertEqual(self.guest.get("/comunidade/foto/2").status_code, 404)
+        self.post("ana", "/comunidade/u/clara/bloquear")
+        self.assertEqual(self.c["clara"].get("/comunidade/foto/2").status_code, 404)
+        self.assertIn("/comunidade/foto/2?v=1", self.page("beto", "/comunidade/u/ana"))
+
+    def test_profile_tabs_and_birthday_only_for_friends(self):
+        self.set_birth(2, "1995-07-09")
+        self.post("ana", "/comunidade/perfil", handle="ana", name="Ana Silva", church="Igreja Esperança", birthday_visibility="amigos")
+        self.befriend("ana", "beto")
+        about = self.page("beto", "/comunidade/u/ana?aba=sobre")
+        self.assertIn("Igreja Esperança", about)
+        self.assertIn("9 de julho", about)
+        self.assertNotIn("1995", about)
+        self.assertNotIn("9 de julho", self.page("clara", "/comunidade/u/ana?aba=sobre"))
+        self.assertNotIn("Igreja Esperança", self.page("clara", "/comunidade/u/ana?aba=sobre"))   # perfil da conta é privado
+        self.assertIn("Beto Silva", self.page("beto", "/comunidade/u/ana?aba=amigos"))
+        self.post("ana", "/comunidade/perfil", handle="ana", name="Ana Silva", birthday_visibility="ninguem")
+        self.assertNotIn("9 de julho", self.page("beto", "/comunidade/u/ana?aba=sobre"))
+
+    def test_rail_shows_requests_and_friend_birthdays(self):
+        from datetime import date, timedelta
+        soon = date.today() + timedelta(days=1)
+        self.set_birth(3, soon.replace(year=1990).isoformat() if (soon.month, soon.day) != (2, 29) else "1990-03-01")
+        self.befriend("ana", "beto")
+        self.post("clara", "/comunidade/u/ana/amizade", acao="pedir")
+        page = self.page("ana", "/comunidade")
+        self.assertIn("Pedidos de amizade", page)
+        self.assertIn("Clara Silva", page)
+        if (soon.month, soon.day) != (2, 29):
+            self.assertIn("faz aniversário amanhã", page)
 
 
 if __name__ == "__main__":

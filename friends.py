@@ -55,6 +55,10 @@ def init_friends(db):
         );
         CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, id DESC);
     """)
+    have = {r["name"] for r in db.execute("PRAGMA table_info(social_prefs)")}
+    for column, ddl in (("birthdate", "TEXT"), ("birthday_visibility", "TEXT NOT NULL DEFAULT 'amigos'"), ("cover_media", "TEXT")):
+        if column not in have:
+            db.execute(f"ALTER TABLE social_prefs ADD COLUMN {column} {ddl}")
 
 
 def _now():
@@ -110,7 +114,39 @@ def mutual_count(db, x, y):
 
 def prefs(db, user_id):
     row = db.execute("SELECT * FROM social_prefs WHERE user_id=?", (user_id,)).fetchone()
-    return dict(row) if row else {"user_id": user_id, "who_can_request": "todos", "friends_list": "amigos", "allow_followers": 0}
+    return dict(row) if row else {"user_id": user_id, "who_can_request": "todos", "friends_list": "amigos", "allow_followers": 0,
+                                  "birthdate": None, "birthday_visibility": "amigos", "cover_media": None}
+
+
+def set_pref(db, user_id, column, value):
+    assert column in {"birthdate", "birthday_visibility", "cover_media"}
+    with db:
+        db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (user_id,))
+        db.execute(f"UPDATE social_prefs SET {column}=? WHERE user_id=?", (value, user_id))
+
+
+# ───────── idade (ECA Digital): a comunidade é para quem tem 16 anos ou mais
+MIN_AGE = 16
+BIRTHDAY_VISIBILITY = {"amigos": "Amigos veem dia e mês", "ninguem": "Ninguém vê"}
+
+
+def age(birthdate, today=None):
+    from datetime import date
+    born = date.fromisoformat(birthdate)
+    today = today or date.today()
+    return today.year - born.year - ((today.month, today.day) < (born.month, born.day))
+
+
+def parse_birthdate(text):
+    """'AAAA-MM-DD' de um campo de data. Devolve a data ISO ou levanta ValueError com a mensagem para a pessoa."""
+    from datetime import date
+    try:
+        born = date.fromisoformat((text or "").strip())
+    except ValueError:
+        raise ValueError("Informe sua data de nascimento.")
+    if born > date.today() or born.year < 1900:
+        raise ValueError("Confira a data de nascimento.")
+    return born.isoformat()
 
 
 def save_prefs(db, user_id, form):
@@ -135,7 +171,7 @@ def unread(db, user):
     return db.execute("SELECT count(*) FROM notifications WHERE user_id=? AND read_at IS NULL", (user["id"],)).fetchone()[0]
 
 
-_PERSON = """SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.city, pr.church, pr.visibility
+_PERSON = """SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.city, pr.church, pr.visibility, pr.avatar_version AS av
              FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.disabled=0"""
 
 
@@ -206,7 +242,7 @@ def _target(db, handle):
 
 def _back(fallback):
     back = request.form.get("voltar") or ""
-    return back if back.startswith("/") and not back.startswith("//") else fallback
+    return back if back.startswith("/") and not back.startswith(("//", "/\\")) else fallback
 
 
 @bp.post("/comunidade/u/<handle>/amizade")
@@ -346,7 +382,7 @@ def notifications_page():
     gate()
     db = get_db()
     me = current_user()
-    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle FROM notifications n
+    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av FROM notifications n
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
@@ -355,6 +391,129 @@ def notifications_page():
     return render_template("social_notifications.html", items=items, section="avisos")
 
 
+def birthdays(db, me, days=7):
+    """Amigos que fazem aniversário nos próximos dias (só quem mostra o dia aos amigos)."""
+    from datetime import date, timedelta
+    today = date.today()
+    rows = db.execute(f"""{_PERSON} AND u.id IN (SELECT f FROM friend_edges WHERE u=?)""", (me,)).fetchall()
+    out = []
+    for r in rows:
+        p = prefs(db, r["id"])
+        if not p["birthdate"] or p["birthday_visibility"] != "amigos":
+            continue
+        born = date.fromisoformat(p["birthdate"])
+        for ahead in range(days):
+            day = today + timedelta(days=ahead)
+            if (day.month, day.day) == (born.month, born.day):
+                out.append({**dict(r), "when": "hoje" if ahead == 0 else ("amanhã" if ahead == 1 else day.strftime("%d/%m"))})
+                break
+    return out
+
+
+def rail(db, user):
+    """Coluna lateral da comunidade: pedidos, aniversários, próximos eventos e sugestões."""
+    data = {"requests": [], "birthdays": [], "events": [], "people": []}
+    if user:
+        data["requests"] = [dict(r) for r in db.execute(f"""{_PERSON} AND u.id IN (SELECT requested_by FROM friendships WHERE (a=? OR b=?)
+                                                        AND status='pendente' AND requested_by!=?) LIMIT 3""", (user["id"],) * 3)]
+        data["birthdays"] = birthdays(db, user["id"])
+        data["people"] = suggestions(db, user["id"], limit=3)
+    data["events"] = db.execute("""SELECT id, title, starts_at, place, online FROM events WHERE hidden=0 AND cancelled=0 AND starts_at>?
+                                   ORDER BY starts_at LIMIT 3""", (_now(),)).fetchall()
+    return data
+
+
+@bp.route("/comunidade/idade", methods=["GET", "POST"])
+@login_required
+def age_page():
+    gate()
+    db = get_db()
+    me = current_user()
+    p = prefs(db, me["id"])
+    target = request.values.get("next") or url_for("social.feed")
+    if not target.startswith("/") or target.startswith(("//", "/\\")):
+        target = url_for("social.feed")
+    if p["birthdate"]:
+        if age(p["birthdate"]) < MIN_AGE:
+            return render_template("social_age.html", blocked=True, min_age=MIN_AGE), 403
+        return redirect(target)
+    error = None
+    if request.method == "POST":
+        try:
+            set_pref(db, me["id"], "birthdate", parse_birthdate(request.form.get("birthdate")))
+            return redirect(url_for("friends.age_page", next=target), code=303)
+        except ValueError as problem:
+            error = str(problem)
+    return render_template("social_age.html", blocked=False, error=error, next_url=target, min_age=MIN_AGE)
+
+
+_AGE_FREE = {"friends.age_page", "social.media", "social.photo"}
+
+
+@bp.before_app_request          # roda depois de accounts.load_account (o blueprint de contas é registrado antes)
+def _age_gate():
+    """Quem tem conta só participa depois de informar a data de nascimento, e só com 16 anos ou mais.
+    Visitantes sem conta continuam vendo o que é público. Eventos: ver é livre; criar e confirmar presença passa pela regra."""
+    bp_name = request.blueprint
+    if bp_name not in ("social", "friends", "events") or request.endpoint in _AGE_FREE:
+        return None
+    if bp_name == "events" and request.method != "POST":
+        return None
+    user = current_user()
+    if not user:
+        return None
+    from community import visible
+    if not visible():
+        return None
+    birth = prefs(get_db(), user["id"])["birthdate"]
+    if not birth:
+        if request.method == "POST":
+            abort(403)
+        return redirect(url_for("friends.age_page", next=request.full_path.rstrip("?")))
+    if age(birth) < MIN_AGE:
+        return render_template("social_age.html", blocked=True, min_age=MIN_AGE), 403
+    return None
+
+
+MONTHS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+
+
+def _local(ts):
+    from datetime import datetime
+    from events import BRT
+    return datetime.fromtimestamp(int(ts), BRT)
+
+
+def me_card():
+    """Nome, @ e foto de quem está logado, para o menu da comunidade (uma consulta por página)."""
+    from flask import g
+    user = current_user()
+    if not user:
+        return None
+    if "_cm_me" not in g:
+        r = get_db().execute("""SELECT COALESCE(NULLIF(display_name,''),?) AS name, handle, avatar_version
+                                FROM user_profiles WHERE user_id=?""", (user["name"], user["id"])).fetchone()
+        g._cm_me = {"user_id": user["id"], "name": (r["name"] if r else user["name"]) or "Você",
+                    "handle": r["handle"] if r else None, "avatar_version": (r["avatar_version"] if r else 0) or 0}
+    return g._cm_me
+
+
+def pending_count():
+    from flask import g
+    user = current_user()
+    if not user:
+        return 0
+    if "_cm_pending" not in g:
+        g._cm_pending = get_db().execute("""SELECT COUNT(*) FROM friendships WHERE (a=? OR b=?) AND status='pendente'
+                                            AND requested_by!=?""", (user["id"],) * 3).fetchone()[0]
+    return g._cm_pending
+
+
 def init_app(app):
+    app.jinja_env.globals["community_me"] = me_card
+    app.jinja_env.globals["community_rail_requests"] = pending_count
+    app.jinja_env.filters["cm_day"] = lambda ts: _local(ts).day
+    app.jinja_env.filters["cm_month"] = lambda ts: MONTHS[_local(ts).month - 1]
     app.jinja_env.globals["community_unread"] = lambda: unread(get_db(), current_user())
+    app.jinja_env.globals["community_rail"] = lambda: rail(get_db(), current_user())
     app.jinja_env.globals["AUDIENCES"] = AUDIENCES

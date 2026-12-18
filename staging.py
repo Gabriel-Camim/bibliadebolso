@@ -49,6 +49,7 @@ def seed(db):
 
 def seed_social(db):
     """Algumas publicações, uma comunidade e uma página para a homologação não nascer vazia."""
+    _seed_birthdates(db)
     if db.execute("SELECT 1 FROM posts LIMIT 1").fetchone():
         return
     now = int(time.time())
@@ -73,6 +74,19 @@ def seed_social(db):
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))
         db.execute("INSERT INTO notifications(user_id,kind,actor_id,created) VALUES(1,'pedido',4,?)", (now,))
+
+
+def _seed_birthdates(db):
+    """Ana, Beto e Clara já têm data de nascimento (o aniversário da Ana cai daqui a dois dias, para aparecer na coluna).
+    O dono fica sem, para a demonstração mostrar a pergunta de idade na primeira entrada."""
+    from datetime import date, timedelta
+    soon = date.today() + timedelta(days=2)
+    ana = soon.replace(year=1995) if (soon.month, soon.day) != (2, 29) else date(1995, 3, 1)
+    with db:
+        for uid, born in ((2, ana.isoformat()), (3, "1990-06-14"), (4, "1998-09-03")):
+            db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (uid,))
+            db.execute("UPDATE social_prefs SET birthdate=? WHERE user_id=? AND birthdate IS NULL", (born, uid))
+        db.execute("UPDATE user_profiles SET church='Igreja Esperança' WHERE user_id IN (2,3) AND (church IS NULL OR church='')")
 
 
 @bp.get("/homologacao")

@@ -1,8 +1,10 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% set rail = false %}
 {% block title %}{{ 'Editar evento' if editing else 'Criar evento' }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
-{% block content %}
-{% set section = 'eventos' %}{% include '_community_tabs.html' %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% set section = 'eventos' %}{% block main %}
+
 <section class="ev ev-form">
   <header class="ev-head"><div><p class="eyebrow">{{ icon('calendar',16) }} EVENTO</p><h1>{{ 'Editar evento' if editing else 'Criar evento' }}</h1>
     <p class="lead">Preencha os dados e toque no mapa para marcar onde será. Horários de Brasília.</p></div></header>
@@ -43,4 +45,4 @@
   <p class="ev-fine">Ao publicar, você confirma que o evento é real e que pode divulgar o local. Eventos podem ser denunciados e ocultados se descumprirem as regras da comunidade.</p>
 </section>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}

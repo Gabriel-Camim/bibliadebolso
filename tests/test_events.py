@@ -18,6 +18,7 @@ class EventsTest(unittest.TestCase):
             with db:
                 for i, sub in enumerate(("dono", "ana", "beto"), start=1):
                     db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)", (sub, f"{sub}@example.invalid", sub.title() + " Silva", f"+551198765432{i}"))
+                    db.execute("INSERT INTO social_prefs(user_id,birthdate) VALUES(?,'1990-01-01')", (i,))
         _flag[0] = 0.0
         self.owner, self.ana, self.beto = (self.client(i) for i in (1, 2, 3))
         self.guest = self.client(None)

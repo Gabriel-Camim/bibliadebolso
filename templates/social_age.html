@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Comunidade indisponível' if blocked else 'Sua data de nascimento' }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="age">
+  {% if blocked %}
+  <h1>A comunidade é para quem tem {{ min_age }} anos ou mais</h1>
+  <p>Por enquanto, publicações, amizades e mensagens ficam só para maiores de {{ min_age }}. A Bíblia, as trilhas e a sala de oração continuam abertos para você na sua conta.</p>
+  <p><a class="button primary" href="{{ url_for('reading_plans.index') }}">Ir para as trilhas</a></p>
+  <p class="age-note">Informou a data errada? Escreva para o suporte pela página da sua conta.</p>
+  {% else %}
+  <h1>Antes de entrar na comunidade</h1>
+  <p>Informe sua data de nascimento. A comunidade é para quem tem {{ min_age }} anos ou mais, e a data nos ajuda a cumprir a lei de proteção de crianças e adolescentes on-line.</p>
+  <form method="post" class="age-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label for="age-date">Data de nascimento</label>
+    <input id="age-date" type="date" name="birthdate" required autocomplete="bday" {% if error %}aria-invalid="true" aria-describedby="age-err"{% endif %}>
+    {% if error %}<p class="age-err" id="age-err" role="alert">{{ error }}</p>{% endif %}
+    <button class="button primary">Continuar</button>
+  </form>
+  <p class="age-note">Só seus amigos podem ver o dia e o mês do aniversário, e você pode esconder isso no perfil. O ano não aparece para ninguém. Não é possível trocar a data depois.</p>
+  {% endif %}
+</section>
+{% endblock %}

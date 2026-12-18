@@ -176,6 +176,37 @@ def media(media_id):
     return Response(bytes(body), mimetype=row["mime"], headers={"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"})
 
 
+@bp.get("/comunidade/foto/<int:user_id>")
+def photo(user_id):
+    """Foto de perfil na comunidade: segue a visibilidade do perfil da conta (público, membros ou privado),
+    e amigos sempre veem o rosto um do outro. Bloqueio esconde. A foto é a mesma da conta (/conta/perfil)."""
+    gate()
+    import base64
+    from flask import Response
+    db = get_db()
+    viewer = current_user()
+    row = db.execute("""SELECT a.mime, a.data_b64, pr.visibility, pr.user_id FROM user_avatars a JOIN user_profiles pr ON pr.user_id=a.user_id
+                        JOIN users u ON u.id=a.user_id AND u.disabled=0 WHERE a.user_id=? AND pr.handle IS NOT NULL""", (user_id,)).fetchone()
+    if row is None or (viewer and friends.blocked_between(db, viewer["id"], user_id)):
+        abort(404)
+    if not panel._can_view(row, viewer) and not (viewer and friends.is_friend(db, viewer["id"], user_id)):
+        abort(404)
+    return Response(base64.b64decode(row["data_b64"]), mimetype=row["mime"],
+                    headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox"})
+
+
+def save_avatar(db, user_id, upload):
+    """Troca a foto da conta a partir da comunidade (mesma regra de /conta/foto)."""
+    import base64
+    mime, data = panel._process_image(upload.read(panel.AVATAR_MAX_UPLOAD + 1))
+    panel.profile_of(db, user_id)
+    with db:
+        db.execute("""INSERT INTO user_avatars(user_id,mime,data_b64,updated_at) VALUES(?,?,?,?)
+                      ON CONFLICT(user_id) DO UPDATE SET mime=excluded.mime,data_b64=excluded.data_b64,updated_at=excluded.updated_at""",
+                   (user_id, mime, base64.b64encode(data).decode(), _now()))
+        db.execute("UPDATE user_profiles SET avatar_version=avatar_version+1, updated_at=? WHERE user_id=?", (_now(), user_id))
+
+
 # ───────── vídeo por link
 def video_embed(ref):
     """('youtube'|'vimeo'|'file', url) ou None, a partir da referência guardada."""
@@ -190,7 +221,7 @@ def video_embed(ref):
 
 # ───────── leitura de publicações
 def _posts(db, user, where="", params=(), before=None, limit=PAGE):
-    sql = """SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS user_name, pr.handle AS handle, g.name AS group_name, g.slug AS group_slug, g.kind AS group_kind,
+    sql = """SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS user_name, pr.handle AS handle, pr.avatar_version AS av, g.name AS group_name, g.slug AS group_slug, g.kind AS group_kind,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id) AS likes,
              (SELECT count(*) FROM post_comments c WHERE c.post_id=p.id AND c.hidden=0) AS comments,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id AND l.user_id=?) AS liked
@@ -223,7 +254,17 @@ def _decorate(db, rows):
                             WHERE c.hidden=0 AND c.id IN (SELECT id FROM post_comments c2 WHERE c2.post_id=c.post_id AND c2.hidden=0 ORDER BY id DESC LIMIT 2)
                             AND c.post_id IN ({marks}) ORDER BY c.id""", ids):
         recent.setdefault(r["post_id"], []).append(dict(r))
+    prayed = {}
+    prayer_ids = [r["id"] for r in rows if r["kind"] == "oracao"]
+    if prayer_ids:
+        pm = ",".join("?" * len(prayer_ids))
+        for r in db.execute(f"""SELECT l.post_id, l.user_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.avatar_version AS av, pr.handle
+                                FROM post_likes l JOIN users u ON u.id=l.user_id LEFT JOIN user_profiles pr ON pr.user_id=l.user_id
+                                WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids):
+            if len(prayed.setdefault(r["post_id"], [])) < 6:
+                prayed[r["post_id"]].append(dict(r))
     for r in rows:
+        r["prayed"] = prayed.get(r["id"], [])
         r["photos"] = photos.get(r["id"], [])
         r["recent"] = recent.get(r["id"], [])
         r["embed"] = video_embed(r["video"]) if r["video"] else None
@@ -350,7 +391,7 @@ def post_page(post_id):
     posts, _ = _posts(db, user, "p.id=?", (post_id,))
     if not posts:
         abort(404)
-    comments = db.execute("""SELECT c.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle FROM post_comments c JOIN users u ON u.id=c.user_id LEFT JOIN user_profiles pr ON pr.user_id=c.user_id
+    comments = db.execute("""SELECT c.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av FROM post_comments c JOIN users u ON u.id=c.user_id LEFT JOIN user_profiles pr ON pr.user_id=c.user_id
                              WHERE c.post_id=? AND c.hidden=0 ORDER BY c.id LIMIT 200""", (post_id,)).fetchall()
     return render_template("social_post.html", p=posts[0], comments=comments, reasons=REPORT_REASONS, section="feed",
                            can_moderate=_is_moderator(db, posts[0], user))
@@ -462,7 +503,7 @@ def flag(kind, target_id):
 
 # ───────── perfis
 def _profile_by_handle(db, handle):
-    row = db.execute("""SELECT pr.user_id, pr.handle, pr.bio, pr.city, pr.visibility, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, u.disabled
+    row = db.execute("""SELECT pr.user_id, pr.handle, pr.bio, pr.city, pr.church, pr.favorite_verse, pr.avatar_version AS av, pr.visibility, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, u.disabled
                         FROM user_profiles pr JOIN users u ON u.id=pr.user_id WHERE pr.handle=?""", (handle,)).fetchone()
     if row is None or row["disabled"]:
         abort(404)
@@ -477,9 +518,10 @@ def profile(handle):
     person = dict(_profile_by_handle(db, handle))
     if user and friends.blocked_between(db, user["id"], person["user_id"]):
         abort(404)
-    if not panel._can_view(person, user):          # o perfil da conta é privado: na comunidade aparecem só o nome e as publicações
-        person["bio"] = person["city"] = ""
-    posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0", (person["user_id"],), request.args.get("antes", type=int))
+    open_profile = panel._can_view(person, user) or bool(user and friends.is_friend(db, user["id"], person["user_id"]))
+    if not open_profile:          # perfil da conta fechado para quem não é amigo: aparecem só o nome, a foto (se permitida) e as publicações
+        person["bio"] = person["city"] = person["church"] = person["favorite_verse"] = ""
+    tab = request.args.get("aba") if request.args.get("aba") in ("sobre", "amigos", "fotos") else "publicacoes"
     counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
                            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
@@ -490,8 +532,24 @@ def profile(handle):
     social = {"relation": relation, "mutual": friends.mutual_count(db, user["id"], person["user_id"]) if user and relation != "eu" else 0,
               "friends": db.execute("SELECT count(*) FROM friend_edges WHERE u=?", (person["user_id"],)).fetchone()[0],
               "list_ok": friends.can_see_list(db, person["user_id"], user), "followers_on": bool(rules["allow_followers"])}
+    birthday = None
+    if rules["birthdate"] and rules["birthday_visibility"] == "amigos" and (relation in ("amigos", "eu")):
+        b = rules["birthdate"]
+        birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
+    since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
+    posts, more, people, photos = [], None, [], []
+    if tab == "publicacoes":
+        posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0", (person["user_id"],), request.args.get("antes", type=int))
+    elif tab == "amigos" and social["list_ok"]:
+        mine = {r["f"] for r in db.execute("SELECT f FROM friend_edges WHERE u=?", (user["id"],))} if user else set()
+        people = [dict(r, reason="Amigo em comum" if r["id"] in mine else "") for r in friends.friends_of(db, person["user_id"])]
+    elif tab == "fotos":
+        shown, _ = _posts(db, user, "p.user_id=? AND p.as_page=0 AND EXISTS (SELECT 1 FROM post_media pm WHERE pm.post_id=p.id)", (person["user_id"],), limit=60)
+        photos = [dict(f, post_id=p["id"]) for p in shown for f in p["photos"]]
     return render_template("social_profile.html", person=person, posts=posts, more=more, counts=counts, following=following, groups=groups,
-                           mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed, social=social)
+                           mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
+                           social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
+                           open_profile=open_profile)
 
 
 @bp.post("/comunidade/u/<handle>/seguir")
@@ -530,9 +588,25 @@ def edit_profile():
             flash("Esse @ já está em uso.")
         else:
             with db:
-                db.execute("UPDATE user_profiles SET handle=?, display_name=?, bio=?, city=?, updated_at=? WHERE user_id=?",
-                           (handle, name, _text(request.form.get("bio"), 280), _text(request.form.get("city"), 60), _now(), user["id"]))
+                db.execute("UPDATE user_profiles SET handle=?, display_name=?, bio=?, city=?, church=?, updated_at=? WHERE user_id=?",
+                           (handle, name, _text(request.form.get("bio"), 280), _text(request.form.get("city"), 60),
+                            _text(request.form.get("church"), 80), _now(), user["id"]))
             friends.save_prefs(db, user["id"], request.form)
+            if request.form.get("birthday_visibility") in friends.BIRTHDAY_VISIBILITY:
+                friends.set_pref(db, user["id"], "birthday_visibility", request.form["birthday_visibility"])
+            try:
+                if request.files.get("foto") and request.files["foto"].filename:
+                    save_avatar(db, user["id"], request.files["foto"])
+                if request.files.get("capa") and request.files["capa"].filename:
+                    with db:
+                        cover = save_photos(db, user["id"], [request.files["capa"]])
+                    if cover:
+                        friends.set_pref(db, user["id"], "cover_media", cover[0])
+                elif request.form.get("sem_capa"):
+                    friends.set_pref(db, user["id"], "cover_media", None)
+            except ValueError as problem:
+                flash(str(problem))
+                return redirect(url_for("social.edit_profile"), code=303)
             flash("Perfil salvo.")
             return redirect(url_for("social.profile", handle=handle), code=303)
     return render_template("social_profile_edit.html", me=mine, section="perfil", prefs=friends.prefs(db, user["id"]),
@@ -674,6 +748,6 @@ def init_app(app):
     app.jinja_env.filters["ago"] = _ago
     app.jinja_env.globals["site_owner"] = lambda: _is_owner(current_user())
     def raise_limit():
-        if request.endpoint == "social.publish":
+        if request.endpoint in ("social.publish", "social.edit_profile"):
             request.max_content_length = UPLOAD_LIMIT
     app.before_request_funcs.setdefault(None, []).insert(0, raise_limit)

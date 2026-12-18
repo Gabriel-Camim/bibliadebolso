@@ -1,11 +1,10 @@
-{% extends "base.html" %}
-{% block title %}Pessoas · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
-<section class="sp">{% include '_community_tabs.html' %}
+{% extends "_community.html" %}
+{% block title %}Amigos · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp">
   <div class="sp-col">
-    <h1>Pessoas</h1>
-    <nav class="sp-subtabs" aria-label="Pessoas">
+    <h1>Amigos</h1>
+    <nav class="sp-subtabs" aria-label="Amigos">
       <a href="{{ url_for('friends.friends_page', aba='pedidos') }}" {% if tab == 'pedidos' %}aria-current="page"{% endif %}>Pedidos{% if received %} ({{ received|length }}){% endif %}</a>
       <a href="{{ url_for('friends.friends_page', aba='sugestoes') }}" {% if tab == 'sugestoes' %}aria-current="page"{% endif %}>Sugestões</a>
       <a href="{{ url_for('friends.friends_page', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Meus amigos</a>

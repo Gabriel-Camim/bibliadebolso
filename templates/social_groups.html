@@ -1,8 +1,7 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
 {% block title %}Grupos e páginas · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
-<section class="sp">{% include '_community_tabs.html' %}
+{% block main %}
+<section class="sp">
   <div class="sp-col">
     <header class="sp-pagehead"><div><h1>Grupos e páginas</h1><p class="lead"><strong>Comunidades</strong> são grupos em que todos os membros publicam (célula, jovens, estudo). <strong>Páginas</strong> são de igrejas e ministérios: só a equipe publica e as pessoas seguem.</p></div>
       {% if g.user %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_group', tipo='comunidade') }}">Criar comunidade</a> <a class="button secondary" href="{{ url_for('social.new_group', tipo='pagina') }}">Criar página</a></div>{% endif %}</header>

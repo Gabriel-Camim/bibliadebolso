@@ -158,6 +158,7 @@
     </form>
   </aside>
   {# No celular, as cinco áreas principais ficam ao alcance do polegar. #}
+{% block tabbar %}
   <nav class="tabbar" aria-label="Áreas do site">
     <a href="/" {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>{{ icon('sun',22) }}<span>Início</span></a>
     <a href="{{ url_for('bible.index') }}" {% if request.blueprint=='bible' %}aria-current="page"{% endif %}>{{ icon('book',22) }}<span>Bíblia</span></a>
@@ -165,6 +166,7 @@
     <a href="{{ url_for('journey.practice') }}" {% if request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.moods','journey.mood') %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>
     <a href="/estudo" {% if request.blueprint=='study' or request.path=='/assinatura' %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo IA</span></a>
   </nav>
+  {% endblock %}
   {# A sacola fica no cabeçalho. O botão flutuante só aparece dentro da loja, onde ajuda a fechar a compra. #}
   {% if request.path.startswith('/loja') and not request.path.startswith(('/loja/carrinho', '/loja/finalizar')) %}
   <a class="cart-fab" href="{{ url_for('shop.cart') }}" aria-label="Carrinho{% if cart_count %}, {{ cart_count }} {{ 'item' if cart_count == 1 else 'itens' }}{% endif %}">{{ icon('bag',22) }}<span class="cart-fab-label">Carrinho</span>{% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}</a>

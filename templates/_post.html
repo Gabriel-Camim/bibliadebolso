@@ -1,15 +1,16 @@
 {% from 'icons.html' import icon %}
+{% from '_face.html' import avatar %}
 {% macro card(p, reasons, full=False) %}
 {% set mine_or_owner = g.user and (p.user_id == g.user.id or site_owner()) %}
-<article class="sp-card {{ 'sp-prayer' if p.kind == 'oracao' }}" id="p{{ p.id }}">
+<article class="sp-card{{ ' sp-prayer' if p.kind == 'oracao' }}" id="p{{ p.id }}">
+  {% if p.kind == 'oracao' %}<p class="sp-band">{{ icon('heart',14) }} Pedido de oração</p>{% endif %}
   <header class="sp-head">
-    <span class="sp-avatar" aria-hidden="true">{{ (p.author or '?')[0]|upper }}</span>
+    {% if p.as_page %}{{ avatar(0, p.author, 0, 'md') }}{% elif p.handle %}<a href="{{ url_for('social.profile', handle=p.handle) }}" tabindex="-1" aria-hidden="true">{{ avatar(p.user_id, p.user_name, p.av, 'md') }}</a>{% else %}{{ avatar(p.user_id, p.user_name, p.av, 'md') }}{% endif %}
     <div class="sp-who">
       {% if p.as_page %}<a class="sp-name" href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.author }}</a>
       {% else %}<a class="sp-name" href="{{ url_for('social.profile', handle=p.handle) if p.handle else '#' }}">{{ p.user_name }}</a>{% endif %}
-      <span class="sp-meta">{% if p.handle and not p.as_page %}@{{ p.handle }} · {% endif %}<a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if not p.group_id and p.audience and p.audience != 'publico' %} · <span class="sp-aud" title="Quem pode ver">{{ icon('lock',12) }} {{ AUDIENCES[p.audience] }}</span>{% endif %}{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
+      <span class="sp-meta"><a href="{{ url_for('social.post_page', post_id=p.id) }}">{{ p.created|ago }}</a>{% if not p.group_id and p.audience and p.audience != 'publico' %} · <span class="sp-aud" title="Quem pode ver">{{ icon('lock',12) }} {{ AUDIENCES[p.audience] }}</span>{% endif %}{% if p.group_name and not p.as_page %} · em <a href="{{ url_for('social.group', slug=p.group_slug) }}">{{ p.group_name }}</a>{% endif %}</span>
     </div>
-    {% if p.kind == 'oracao' %}<span class="sp-badge">{{ icon('heart',13) }} Pedido de oração</span>{% endif %}
   </header>
   {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
   {% if p.verse %}<blockquote class="sp-verse"><p>{{ p.verse.text }}</p><cite><a href="{{ url_for('bible.locate', verse_id=p.verse.id) }}">{{ p.verse.reference }}</a></cite></blockquote>{% endif %}
@@ -18,6 +19,8 @@
     {% if p.embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ p.embed[1] }}"></video>
     {% else %}<div class="sp-embed" data-embed="{{ p.embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}
   {% endif %}
+  {% if p.kind == 'oracao' and p.prayed %}<p class="sp-prayed"><span class="sp-face">{% for x in p.prayed[:4] %}{{ avatar(x.user_id, x.name, x.av, 'xs') }}{% endfor %}</span>
+    <span>{% set first = p.prayed[0].name.split(' ')[0] %}{% if p.likes == 1 %}{{ first }} orou por isso{% elif p.likes == 2 %}{{ first }} e {{ p.prayed[1].name.split(' ')[0] }} oraram por isso{% else %}{{ first }} e mais {{ p.likes - 1 }} pessoas oraram por isso{% endif %}</span></p>{% endif %}
   <div class="sp-actions">
     {% if g.user %}
     <form method="post" action="{{ url_for('social.like', post_id=p.id) }}" data-like><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}#p{{ p.id }}">

@@ -1,8 +1,7 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
 {% block title %}Amigos de {{ person.name }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
-{% block content %}
-<section class="sp">{% include '_community_tabs.html' %}
+{% block main %}
+<section class="sp">
   <div class="sp-col">
     <p class="sp-back"><a href="{{ url_for('social.profile', handle=person.handle) }}">← {{ person.name }}</a></p>
     <h1>Amigos de {{ person.name.split(' ')[0] }}</h1>

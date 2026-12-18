@@ -1,8 +1,10 @@
-{% extends "base.html" %}
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% set rail = false %}
 {% block title %}{{ e.title }} · Eventos · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
-{% block content %}
-{% set section = 'eventos' %}{% include '_community_tabs.html' %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% set section = 'eventos' %}{% block main %}
+
 <article class="ev ev-detail">
   <p class="ev-back"><a href="{{ url_for('events.index') }}">← Todos os eventos</a></p>
   {% if e.cancelled %}<p class="notice">Este evento foi cancelado pelo organizador.</p>{% elif e.hidden %}<p class="notice">Este evento está oculto para o público.</p>{% elif finished %}<p class="notice">Este evento já aconteceu.</p>{% endif %}
@@ -71,4 +73,4 @@
   </div>
 </article>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}
