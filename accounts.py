@@ -11,7 +11,7 @@ import unicodedata
 import re
 import secrets
 from functools import wraps
-from urllib.parse import unquote
+from urllib.parse import unquote, urlsplit
 
 from authlib.common.errors import AuthlibBaseError
 from authlib.integrations.flask_client import OAuth
@@ -144,6 +144,17 @@ def _safe_destination(value):
     return value
 
 
+def _referrer_path():
+    """Página deste site de onde veio o pedido (caminho + consulta), ou "" se veio de fora ou de uma tela de entrada."""
+    ref = urlsplit(request.referrer or "")
+    if ref.netloc not in ("", request.host) or not ref.path.startswith("/"):
+        return ""
+    if ref.path in ("/entrar", "/cadastro"):
+        return ""
+    path = ref.path + ("?" + ref.query if ref.query else "")
+    return path if _safe_destination(path) == path else ""
+
+
 def current_user():
     """Retorna a linha do cadastro, carregada uma vez por requisição."""
     return getattr(g, "user", None)
@@ -258,8 +269,9 @@ def login_required(view):
         user = current_user()
         if user is None:
             # Após o login fazemos GET. Um formulário POST anterior não deve
-            # ser reenviado automaticamente, especialmente no checkout.
-            next_url = request.full_path.rstrip("?") if request.method == "GET" else "/conta"
+            # ser reenviado automaticamente, especialmente no checkout. Quem tentou
+            # uma ação (Amém, comentar, salvar) volta para a página onde estava.
+            next_url = request.full_path.rstrip("?") if request.method == "GET" else _referrer_path() or "/conta"
             return redirect(url_for("accounts.login", next=next_url))
         if user["disabled"] and request.endpoint not in {
             "accounts.profile", "accounts.phone", "accounts.delete_account", "billing.portal", "password_auth.change_password",

@@ -174,6 +174,26 @@ def unread(db, user):
     return db.execute("SELECT count(*) FROM notifications WHERE user_id=? AND read_at IS NULL", (user["id"],)).fetchone()[0]
 
 
+_unread_cache = {}          # user_id -> (instante, contagem)
+UNREAD_TTL = 45
+
+
+def unread_cached(user):
+    """Número de avisos para a barra de abas, que aparece em todas as páginas do site. Fica 45 s na memória
+    para não custar uma ida ao banco a cada página; abrir os avisos zera na hora."""
+    if not user:
+        return 0
+    now = time.time()
+    hit = _unread_cache.get(user["id"])
+    if hit and now - hit[0] < UNREAD_TTL:
+        return hit[1]
+    count = unread(get_db(), user)
+    if len(_unread_cache) > 5000:
+        _unread_cache.clear()
+    _unread_cache[user["id"]] = (now, count)
+    return count
+
+
 _PERSON = """SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.city, pr.church, pr.visibility, pr.avatar_version AS av
              FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.disabled=0"""
 
@@ -395,6 +415,7 @@ def notifications_page():
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
     with db:
         db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
+    _unread_cache.pop(me["id"], None)
     return render_template("social_notifications.html", items=items, section="avisos")
 
 
@@ -528,5 +549,6 @@ def init_app(app):
     app.jinja_env.filters["cm_day"] = lambda ts: _local(ts).day
     app.jinja_env.filters["cm_month"] = lambda ts: MONTHS[_local(ts).month - 1]
     app.jinja_env.globals["community_unread"] = lambda: unread(get_db(), current_user())
+    app.jinja_env.globals["site_unread"] = lambda: unread_cached(current_user())
     app.jinja_env.globals["community_rail"] = lambda: rail(get_db(), current_user())
     app.jinja_env.globals["AUDIENCES"] = AUDIENCES
