@@ -134,6 +134,28 @@ class LibraryOverview(TestCase):
         self.assertNotIn("Texto removido", html)
         self.assertIn('<span class="shelf-count">1</span>', html)
 
+    def test_course_shelf_counts_completions_and_hides_unreachable_courses(self):
+        now = int(time())
+        self.sql([
+            ("INSERT INTO groups(id,kind,slug,name,owner_id,created) VALUES(1,'pagina','igreja','Igreja',2,?)", (now,)),
+            ("INSERT INTO courses(id,group_id,title,status,created,updated) VALUES(1,1,'Curso aberto','publicado',?,?)", (now, now)),
+            ("INSERT INTO courses(id,group_id,title,status,created,updated) VALUES(2,1,'Curso arquivado','arquivado',?,?)", (now, now)),
+            ("INSERT INTO course_lessons(id,course_id,pos,title) VALUES(1,1,1,'Aula 1')", ()),
+            ("INSERT INTO course_lessons(id,course_id,pos,title) VALUES(2,1,2,'Aula 2')", ()),
+            ("INSERT INTO course_enrollments(user_id,course_id,created) VALUES(1,1,?)", (now,)),
+            ("INSERT INTO course_enrollments(user_id,course_id,created) VALUES(1,2,?)", (now,)),
+            # done guarda o horário da conclusão, não um booleano
+            ("INSERT INTO course_progress(user_id,lesson_id,course_id,done) VALUES(1,1,1,?)", (now,)),
+            ("INSERT OR REPLACE INTO community_settings(key,value) VALUES('enabled','1')", ()),
+        ])
+        import community
+        community._flag[0] = 0
+        self.addCleanup(community._flag.__setitem__, 0, 0)
+        html = self.page(self.first)
+        self.assertIn("Curso aberto", html)
+        self.assertIn("1 de 2", html)
+        self.assertNotIn("Curso arquivado", html)
+
     def test_old_links_and_other_tabs_keep_working(self):
         self.post(self.first, "/biblioteca/favoritos/versiculo/18022001")
         favorites = self.page(self.first, "/biblioteca?aba=favoritos")

@@ -384,12 +384,12 @@ def overview(db, user):
                                    LEFT JOIN user_profiles pr ON pr.user_id=p.user_id
                                    WHERE s.user_id=? AND {visible} ORDER BY s.created DESC, p.id DESC LIMIT ?""",
                                (uid, *args, limit))
-        course_ok = ("c.status<>'rascunho' AND EXISTS(SELECT 1 FROM groups gc WHERE gc.id=c.group_id AND gc.hidden=0)")
+        course_ok = ("c.status='publicado' AND EXISTS(SELECT 1 FROM groups gc WHERE gc.id=c.group_id AND gc.hidden=0)")
         statements["course_n"] = (f"""SELECT count(*), max(e.created) FROM course_enrollments e JOIN courses c ON c.id=e.course_id
                                       WHERE e.user_id=? AND {course_ok}""", (uid,))
         statements["course"] = (f"""SELECT c.id, c.title, e.created, e.finished,
                                            (SELECT count(*) FROM course_lessons l WHERE l.course_id=c.id) AS lessons,
-                                           (SELECT count(*) FROM course_progress cp WHERE cp.user_id=e.user_id AND cp.course_id=c.id AND cp.done=1) AS done
+                                           (SELECT count(*) FROM course_progress cp WHERE cp.user_id=e.user_id AND cp.course_id=c.id) AS done
                                     FROM course_enrollments e JOIN courses c ON c.id=e.course_id
                                     WHERE e.user_id=? AND {course_ok} ORDER BY e.created DESC LIMIT ?""", (uid, limit))
     keys = list(statements)
