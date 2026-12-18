@@ -273,6 +273,64 @@ class FriendsTest(unittest.TestCase):
         self.post("ana", "/comunidade/g/estudo-quarta/privacidade", privacy="publica")
         self.assertIn("Participando", self.page("beto", "/comunidade/g/estudo-quarta"))     # pedidos pendentes entram
 
+    # ───────── Sprint 3: criação de comunidades e páginas
+    def form(self, who, url, pairs):
+        from werkzeug.datastructures import MultiDict
+        return self.c[who].post(url, data=MultiDict([("csrf_token", "tok"), *pairs]))
+
+    def test_community_wizard_saves_rules_questions_and_private_meeting(self):
+        r = self.form("ana", "/comunidade/grupos/novo", [("kind", "comunidade"), ("template", "celula"), ("name", "Celula Norte"), ("about", "Toda quinta"),
+                     ("privacy", "fechada"), ("rules", "respeito"), ("rules", "oracao_fica"), ("custom_rule", "Chegue no horário"),
+                     ("question", "Qual sua igreja?"), ("post_mode", "aprovacao"), ("meet_day", "3"), ("meet_time", "20:00"), ("meet_place", "Rua das Flores 120")])
+        self.assertEqual(r.status_code, 303)
+        owner_view = self.page("ana", "/comunidade/g/celula-norte")
+        self.assertIn("Chegue no horário", owner_view)
+        self.assertIn("Quinta, 20:00 · Rua das Flores 120", owner_view)
+        outsider = self.page("beto", "/comunidade/g/celula-norte")
+        self.assertNotIn("Rua das Flores", outsider)
+        self.assertIn("local visível para membros", outsider)
+        self.assertIn("Qual sua igreja?", outsider)
+        self.form("beto", "/comunidade/g/celula-norte/entrar", [("resposta", "Igreja Esperança")])
+        self.assertIn("Igreja Esperança", self.page("ana", "/comunidade/g/celula-norte"))
+        self.post("ana", "/comunidade/g/celula-norte/pedidos/3", acao="aprovar")
+        self.post("beto", "/comunidade/publicar", body="texto para aprovar", group="celula-norte")
+        self.assertNotIn("texto para aprovar", self.page("beto", "/comunidade/g/celula-norte"))
+        self.assertIn("Aguardando aprovação", self.page("ana", "/comunidade/g/celula-norte"))
+        with self.app.app_context():
+            post_id = get_db().execute("SELECT id FROM posts WHERE body='texto para aprovar'").fetchone()[0]
+        self.assertEqual(self.post("beto", f"/comunidade/g/celula-norte/aprovar/{post_id}", acao="publicar").status_code, 403)
+        self.post("ana", f"/comunidade/g/celula-norte/aprovar/{post_id}", acao="publicar")
+        self.assertIn("texto para aprovar", self.page("beto", "/comunidade/g/celula-norte"))
+
+    def test_page_links_are_validated_and_only_staff_posts(self):
+        bad = self.form("ana", "/comunidade/grupos/novo", [("kind", "pagina"), ("category", "musica"), ("name", "Banda Luz"), ("action", "ouvir"), ("action_url", "javascript:alert(1)")])
+        self.assertEqual(bad.status_code, 200)
+        self.assertIn("Confira o link", bad.get_data(as_text=True))
+        self.form("ana", "/comunidade/grupos/novo", [("kind", "pagina"), ("category", "musica"), ("name", "Banda Luz"), ("action", "ouvir"),
+                  ("action_url", "open.spotify.com/artist/x"), ("instagram", "@bandaluz")])
+        page = self.page("beto", "/comunidade/g/banda-luz")
+        self.assertIn("https://open.spotify.com/artist/x", page)
+        self.assertIn("@bandaluz", page)
+        self.post("beto", "/comunidade/g/banda-luz/entrar")
+        self.post("beto", "/comunidade/publicar", body="posso?", group="banda-luz")
+        self.assertNotIn("posso?", self.page("beto", "/comunidade/g/banda-luz"))
+
+    def test_edit_transfer_and_close(self):
+        self.post("ana", "/comunidade/grupos/novo", kind="comunidade", name="Louvor Sede", privacy="publica")
+        self.post("beto", "/comunidade/g/louvor-sede/entrar")
+        self.assertEqual(self.c["beto"].get("/comunidade/g/louvor-sede/editar").status_code, 403)
+        self.post("ana", "/comunidade/g/louvor-sede/equipe", handle="beto", acao="promover")
+        self.assertEqual(self.c["beto"].get("/comunidade/g/louvor-sede/editar").status_code, 200)
+        self.post("beto", "/comunidade/g/louvor-sede/editar", name="Louvor da Sede", about="Ensaios")
+        self.assertIn("Louvor da Sede", self.page(None, "/comunidade/g/louvor-sede"))
+        self.assertEqual(self.post("beto", "/comunidade/g/louvor-sede/transferir", user_id="2").status_code, 403)
+        self.post("ana", "/comunidade/g/louvor-sede/transferir", user_id="3")
+        self.assertIn("passou para você", self.page("beto", "/comunidade/avisos"))
+        self.assertEqual(self.post("ana", "/comunidade/g/louvor-sede/encerrar", confirmar="louvor-sede").status_code, 403)
+        self.assertEqual(self.post("beto", "/comunidade/g/louvor-sede/encerrar", confirmar="errado").status_code, 403)
+        self.post("beto", "/comunidade/g/louvor-sede/encerrar", confirmar="louvor-sede")
+        self.assertEqual(self.c["clara"].get("/comunidade/g/louvor-sede").status_code, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
