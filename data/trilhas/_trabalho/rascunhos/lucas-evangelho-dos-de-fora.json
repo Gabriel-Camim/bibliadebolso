@@ -1,0 +1,1146 @@
+{
+ "slug": "lucas-evangelho-dos-de-fora",
+ "title": "Lucas: o evangelho dos de fora",
+ "family": "livros",
+ "description": "Catorze cenas de Lucas em que pastores, viúvas, mulheres, estrangeiros, doentes e condenados entram na história pela porta da frente.",
+ "need": "Você já se sentiu do lado de fora, ou quer aprender a olhar para quem está lá como Jesus olhava.",
+ "introducao": "Lucas escreveu com cuidado de historiador, como ele mesmo diz no prólogo, mas o que mais marca o seu evangelho é quem ganha lugar na narrativa. A notícia do nascimento chega primeiro a pastores no campo. Uma mulher anônima chora aos pés de Jesus num jantar. Uma viúva de Naim, uma mulher encurvada, dez leprosos e um homem crucificado ao lado de Jesus recebem atenção que ninguém mais dava. Lucas também é o evangelho das mulheres que seguem, da oração e do Espírito Santo. Esta trilha percorre o livro em ordem, do cântico de Maria à última bênção de Jesus, e pergunta quem ainda está do lado de fora da nossa mesa.",
+ "levar": [
+  "Reconhecer o fio de Lucas: Deus que levanta os humildes e se aproxima de quem está à margem.",
+  "Ver nas cenas de Lucas mulheres, estrangeiros e pobres como protagonistas, não como figurantes.",
+  "Trocar a pergunta \"quem merece entrar?\" por \"quem ainda não foi chamado?\"."
+ ],
+ "category": "jesus",
+ "icon": "heart",
+ "colors": [
+  "#1f4a4a",
+  "#336b69",
+  "#f3e6c4"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Lucas termina com Jesus abençoando os discípulos e mandando a mensagem a todas as nações, começando por Jerusalém. Os de fora, ao longo do livro, viraram de dentro. Agora a porta está aberta para o mundo, e a pergunta passa para quem leu: quem você vai convidar para entrar?",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Uma canção sobre tronos derrubados",
+   "passagem": [
+    "LUK",
+    1,
+    46,
+    55
+   ],
+   "chave": [
+    "LUK",
+    1,
+    52
+   ],
+   "apoio": [
+    [
+     "1SA",
+     2,
+     1,
+     8
+    ]
+   ],
+   "abertura": "Antes de Jesus nascer, o evangelho de Lucas começa com uma canção. Quem canta é uma jovem do interior, sem poder algum. Ela fala de tronos que caem e de famintos que comem. Ouça o que ela espera de Deus.",
+   "contexto": "Maria acaba de ser saudada por Isabel, sua parente, que a chama de mãe do seu Senhor. Em resposta, Maria canta. O texto é muitas vezes chamado de Magnificat, nome tirado da primeira palavra da versão latina. Ele soa como os salmos e lembra muito a oração de Ana em 1 Samuel 2, uma mulher que também recebeu um filho quando não esperava. Maria fala no passado (‘ele derrubou’, ‘ele encheu’), como quem já vê acontecer o que Deus prometeu. Lucas, que escreve com atenção aos pobres, aos estrangeiros e a quem fica à margem, coloca essa canção na porta de entrada do livro.",
+   "ensinamento": [
+    "A canção começa pelo que Deus fez com ela: \"ele olhou para a condição humilde de sua serva\" (v. 48). Maria não se apresenta como alguém importante. O motivo da alegria não é o mérito dela, e sim o olhar de Deus. Ela diz que \"o Poderoso fez grandes coisas por mim\" (v. 49) e logo acrescenta: \"Santo é o seu nome\". O louvor aponta para Deus, não para quem canta.",
+    "Depois a canção se abre para o mundo inteiro. \"Ele derrubou os príncipes de seus tronos, e exaltou os humildes\" (v. 52). \"Ele encheu de bens os famintos. Ele despediu os ricos de mãos vazias\" (v. 53). Isso ecoa a oração de Ana: \"Os que eram fartos trabalham em troca de pão, mas os que tinham fome já não têm\" (1Sm 2:5). Ana também diz que Deus \"levanta o pobre do pó\" (1Sm 2:8). Maria canta com palavras que o povo já conhecia, e mostra que a história dela continua a história de Israel.",
+    "Essa inversão não fica só na canção. Ela volta ao longo do livro: o nascimento anunciado a pastores, os pobres chamados à festa, o cobrador de impostos que sai perdoado, o homem pobre à porta do rico. Lucas convida o leitor a ver Jesus como a resposta a esse canto. Ao mesmo tempo, a canção termina com a fidelidade de Deus: ele se lembra da misericórdia, \"como ele falou aos nossos pais, a Abraão e à sua descendência para sempre\" (v. 54-55). A virada dos tronos nasce da promessa, não do acaso."
+   ],
+   "palavra_chave": {
+    "termo": "Engrandece (grego megalýnei)",
+    "texto": "O verbo do v. 46 vem de uma palavra ligada a ‘grande’. Maria não faz Deus maior do que ele é. Ela o reconhece como grande e deixa que isso ocupe o centro da sua vida, em vez de si mesma."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1SA",
+      2,
+      5,
+      5
+     ],
+     "texto": "Ana diz que os fartos trabalham por pão e que a estéril deu à luz. É o modelo direto da inversão que Maria canta nos v. 52-53."
+    },
+    {
+     "ref": [
+      "1SA",
+      2,
+      8,
+      8
+     ],
+     "texto": "Deus levanta o pobre do pó e o faz sentar-se com príncipes. Maria retoma essa imagem ao dizer que os humildes são exaltados."
+    },
+    {
+     "ref": [
+      "GEN",
+      17,
+      7,
+      7
+     ],
+     "texto": "Deus promete a Abraão uma aliança com sua descendência para sempre. É a promessa que Maria lembra no v. 55."
+    },
+    {
+     "ref": [
+      "PSA",
+      113,
+      7,
+      8
+     ],
+     "texto": "O salmo diz que Deus levanta do pó o pobre e o faz sentar com príncipes. É outro eco da mesma esperança que Maria canta."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      20,
+      21
+     ],
+     "texto": "Jesus diz aos pobres e aos que têm fome que o reino é deles e que serão saciados. O ensino de Jesus ecoa a canção da mãe."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O cântico de Maria é muito parecido com salmos e com a oração de Ana. Muitos estudiosos notam que ele é feito de ecos das Escrituras de Israel, o que mostra como Maria e seu povo oravam com a Bíblia na boca."
+   },
+   "pergunta": "Em que área da sua vida você tem tentado se sustentar sozinho, em vez de receber o olhar de Deus?",
+   "pergunta_grupo": "Que sinais de ‘tronos derrubados’ e ‘famintos saciados’ vemos hoje, e como nossa comunidade pode participar deles?",
+   "pratica": "Leia o cântico em voz alta hoje. Depois escolha um verso e transforme-o em agradecimento por algo concreto que Deus fez por você.",
+   "oracao": "Senhor, tu olhas para os pequenos e te lembras das tuas promessas. Ensina-me a cantar como Maria, com alegria simples. Livra-me da soberba e abre minhas mãos para os que têm fome. Amém.",
+   "frase": "Ele derrubou os príncipes de seus tronos, e exaltou os humildes. (Lc 1:52)"
+  },
+  {
+   "titulo": "A notícia chega primeiro ao campo",
+   "passagem": [
+    "LUK",
+    2,
+    8,
+    20
+   ],
+   "chave": [
+    "LUK",
+    2,
+    10
+   ],
+   "apoio": [],
+   "abertura": "Se você fosse anunciar a maior notícia da história, a quem contaria primeiro? Lucas conta que o céu se abriu sobre um campo, de madrugada, diante de homens cansados cuidando de ovelhas. Leia a cena e repare em quem recebe o recado.",
+   "contexto": "Lucas já contou o nascimento de João e a visita do anjo a Maria. Agora o foco sai de reis e decretos e desce a Belém. Os pastores \"permaneciam no campo e vigiavam o seu rebanho durante a noite\" (v. 8). Era um trabalho duro, feito ao ar livre, e muitos estudiosos lembram que pastores costumavam ser pouco considerados na sociedade da época. A cidade de Davi, citada no v. 11, é Belém, e Davi mesmo havia sido pastor antes de ser rei (1Sm 16:11-13). Lucas escreve para leitores de vários povos e gosta de mostrar Jesus chegando perto de quem estava à margem.",
+   "ensinamento": [
+    "A reação inicial dos pastores é medo: \"ficaram aterrorizados\" (v. 9). A primeira palavra do anjo é a resposta: \"Não tenham medo\" (v. 10). Ele não os repreende nem exige preparo. Traz uma \"boa notícia de grande alegria, que será para todo o povo\". Aquela noite comum, de trabalho e vigília, vira lugar de encontro com Deus.",
+    "O sinal dado não é um palácio, mas \"um bebê envolto em faixas de pano, deitado em uma manjedoura\" (v. 12). O Salvador, Cristo, o Senhor, é reconhecido num lugar humilde. Os pastores não discutem: dizem \"Vamos agora a Belém\" (v. 15) e vão \"apressadamente\" (v. 16). Confiaram no que ouviram e foram ver. A fé aqui é um passo concreto, de quem sai do campo para a cidade.",
+    "Depois do encontro, os pastores falam. Contaram \"a todos o que lhes havia sido dito\" (v. 17), e todos ficaram admirados. Maria, ao contrário, \"guardava todas essas palavras, meditando nelas em seu coração\" (v. 19). Há lugar para anunciar e para silenciar. Os pastores voltam ao mesmo trabalho, mas \"glorificando e louvando a Deus\" (v. 20). A rotina é a mesma, o olhar mudou."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "1SA",
+      16,
+      11,
+      13
+     ],
+     "texto": "Davi estava cuidando das ovelhas quando foi escolhido e ungido. Deus já tinha olhado para um pastor antes, e a notícia em Belém repete esse jeito de agir."
+    },
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é o meu pastor\": a Bíblia usa a imagem do pastor para falar do cuidado de Deus. Que o anúncio chegue a pastores de verdade dá a essa imagem um sentido ainda mais próximo."
+    },
+    {
+     "ref": [
+      "ISA",
+      9,
+      6,
+      6
+     ],
+     "texto": "Isaías anuncia que um menino nos nasceu e um filho nos foi dado. Cristãos veem no bebê de Belém o cumprimento dessa esperança."
+    },
+    {
+     "ref": [
+      "MIC",
+      5,
+      2,
+      2
+     ],
+     "texto": "Miqueias menciona Belém como lugar de onde viria o governante de Israel. Lucas mostra que o menino da manjedoura nasce justamente ali."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitas pessoas associam o nascimento de Jesus ao inverno, mas o texto não informa o mês nem o dia. Estudiosos discutem a data, e a tradição de celebrar em 25 de dezembro veio mais tarde. Lucas se interessa menos pelo calendário e mais por quem recebeu a notícia."
+   },
+   "pergunta": "Em qual parte da sua rotina comum, como a dos pastores, você poderia ouvir hoje um \"não tenha medo\"?",
+   "pergunta_grupo": "Por que Lucas teria escolhido pastores como primeiras testemunhas? O que isso diz sobre quem somos chamados a procurar e escutar?",
+   "pratica": "Hoje, conte a uma pessoa uma boa notícia concreta que você recebeu de Deus, como os pastores fizeram. Depois, reserve um minuto de silêncio, como Maria, para guardá-la no coração.",
+   "oracao": "Deus de toda gente, obrigado por levares a boa notícia a quem estava no campo, de noite, trabalhando. Tira o meu medo. Que eu vá sem demora, conte o que recebi e volte à minha rotina louvando. Amém.",
+   "frase": "Trago uma boa notícia de grande alegria, que será para todo o povo. (Lc 2:10)"
+  },
+  {
+   "titulo": "Simeão, Ana e uma luz para as nações",
+   "passagem": [
+    "LUK",
+    2,
+    25,
+    38
+   ],
+   "chave": [
+    "LUK",
+    2,
+    32
+   ],
+   "apoio": [
+    [
+     "ISA",
+     49,
+     6,
+     6
+    ]
+   ],
+   "abertura": "Dois idosos esperaram anos no templo, e um dia viram o que esperavam: um bebê no colo de pais simples. Lucas coloca a primeira revelação pública de Jesus na boca de gente que ninguém contratou para anunciar nada. Repare em quem enxerga.",
+   "contexto": "Jesus tem poucas semanas de vida. Seus pais o levam ao templo em Jerusalém para cumprir o que a lei prescrevia (v. 27). Ali estão Simeão, descrito como justo e devoto, que esperava a consolação de Israel (v. 25), e Ana, uma profetisa de idade muito avançada, viúva, que não se afastava do templo (v. 36-37). Nenhum dos dois é sacerdote ou autoridade, e Lucas não lhes dá cargo. Dá-lhes algo mais raro: atenção e fidelidade ao longo do tempo. Mais uma vez em Lucas, a promessa chega a pessoas simples, como Zacarias e Isabel, Maria e os pastores.",
+   "ensinamento": [
+    "Simeão recebeu uma promessa: não morreria antes de ver o Cristo do Senhor (v. 26). O texto não diz quanto tempo ele esperou, e também não diz a idade dele. Podemos apenas inferir, pela palavra de despedida do v. 29, que ele esperava aquele momento com muita expectativa. Quando o menino chega, ele o toma nos braços e bendiz a Deus (v. 28). Esperar, aqui, não é ficar parado. É continuar indo ao templo, movido pelo Espírito (v. 27), até o dia em que a promessa tem rosto. Ana, que o texto descreve como de idade muito avançada, também está ali. Lucas dá lugar central a quem espera com fidelidade: eles reconhecem a história acontecendo.",
+    "O cântico de Simeão olha para fora. Ele chama o menino de “luz para revelação às nações, e a glória do teu povo Israel” (v. 32). A salvação foi preparada “diante de todos os povos” (v. 31). Isaías traz uma palavra parecida, dirigida ao servo de Deus: “Eu também o darei como luz para as nações” (Is 49:6). Os cristãos leem essa palavra à luz de Jesus, e o cântico de Simeão parece fazer essa ligação. Desde o berço de Jesus, o evangelho de Lucas aponta para além das fronteiras de Israel. Os de fora não entram depois, como improviso. Simeão também não esconde o custo: o menino será sinal contra o qual se falará, e uma espada traspassará a alma de Maria (v. 34-35).",
+    "Ana completa a cena. Ela chega “naquela mesma hora”, dá graças ao Senhor e fala do menino “a todos os que esperavam a redenção em Jerusalém” (v. 38). Viúva e de idade muito avançada, adora com jejuns e súplicas, de noite e de dia (v. 37). Ela não guarda a notícia: anuncia. Os dois juntos mostram que a esperança paciente não é passividade. Quem espera com fidelidade tem olhos para reconhecer Deus quando ele aparece de um jeito pequeno e inesperado."
+   ],
+   "palavra_chave": {
+    "termo": "Consolação (grego paráklesis)",
+    "texto": "Simeão esperava a “consolação de Israel” (v. 25). A palavra grega paráklesis tem a ideia de conforto, encorajamento, alguém chamado para ficar ao lado. O v. 25 usa a expressão como um nome para a esperança de que Deus viria socorrer o seu povo. O tema do consolo ao povo de Deus é semelhante ao de Isaías 40:1, que também fala de consolar o povo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      49,
+      6,
+      6
+     ],
+     "texto": "Deus diz ao servo que é pouco restaurar as tribos de Jacó, pois ele será também luz para as nações. O cântico de Simeão retoma essa ideia ao chamar Jesus de luz para revelação às nações."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      1,
+      1
+     ],
+     "texto": "“Consolem, consolem o meu povo”, diz o seu Deus. É a abertura do consolo prometido a Israel e dá o pano de fundo da esperança que Simeão carregava ao esperar a consolação de Israel."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "A promessa a Abraão já dizia que todas as famílias da terra seriam abençoadas por meio dele. A luz para as nações mostra que essa promessa mais ampla chega ao menino."
+    },
+    {
+     "ref": [
+      "ACT",
+      13,
+      47,
+      47
+     ],
+     "texto": "Paulo e Barnabé citam a palavra sobre a luz para os gentios ao anunciar o evangelho. Lucas retoma, em Atos, o que Simeão disse no templo."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      6,
+      6
+     ],
+     "texto": "Zacarias e Isabel também são descritos como justos diante de Deus. Lucas mostra repetidas vezes que a história da salvação começa entre gente fiel e discreta."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O cântico de Simeão (v. 29-32) é conhecido em latim como ‘Nunc dimittis’, pelas primeiras palavras da tradução latina. Ele é cantado há séculos em orações da noite em várias tradições cristãs, como uma despedida em paz ao fim do dia."
+   },
+   "pergunta": "Em que área da sua vida você está esperando há muito tempo, e como pode continuar fiel sem perder o olhar atento?",
+   "pergunta_grupo": "Quem são os idosos da nossa comunidade, e o que poderíamos aprender com a espera e a oração deles?",
+   "pratica": "Visite ou ligue hoje para uma pessoa idosa. Pergunte o que ela aprendeu esperando em Deus e ouça sem pressa.",
+   "oracao": "Deus fiel, obrigado pelos que esperaram e oraram antes de mim. Dá-me paciência sem acomodação e olhos para te reconhecer quando vieres de modo simples. Que a luz que chegou a todos os povos também alcance quem está longe de mim. Amém.",
+   "frase": "Meus olhos já viram a tua salvação. (Lc 2:30)"
+  },
+  {
+   "titulo": "O discurso de Nazaré",
+   "passagem": [
+    "LUK",
+    4,
+    16,
+    30
+   ],
+   "chave": [
+    "LUK",
+    4,
+    18
+   ],
+   "apoio": [
+    [
+     "ISA",
+     61,
+     1,
+     2
+    ]
+   ],
+   "abertura": "Jesus volta para casa. Entra na sinagoga onde cresceu, pega o rolo e lê. Em poucos minutos, a admiração dos vizinhos se transforma em fúria. O que ele disse para provocar tanto? Leia prestando atenção em quem está dentro e em quem está fora.",
+   "contexto": "Em Lucas, este é o primeiro grande momento público de Jesus em Nazaré, a cidade onde ele foi criado (v. 16). Ele entra na sinagoga no sábado, como era seu costume, e se levanta para ler (v. 16-17). O texto vem de Isaías, que anuncia boas-novas, libertação aos cativos e vista aos cegos (Is 61:1-2). Repare que a leitura termina em \"o ano aceitável do Senhor\" (v. 19). Em Isaías, a frase seguinte fala do \"dia da vingança do nosso Deus\" (Is 61:2), mas Lucas não registra essa parte na leitura de Jesus. Muitos leitores veem nisso uma escolha deliberada, com o foco na graça. Também há quem leia a cena como um programa para todo o evangelho de Lucas. São leituras possíveis, não algo que o texto afirme.",
+   "ensinamento": [
+    "Jesus fecha o livro, devolve-o ao assistente, senta-se e diz: \"Hoje, esta Escritura se cumpriu enquanto vocês a ouviam\" (v. 21). A promessa antiga deixa de ser esperança distante e se torna presença. Os pobres, os cativos, os cegos e os oprimidos são o centro do anúncio. No começo, todos se maravilham com as \"palavras cheias de graça\" (v. 22). Mas já aparece uma pergunta: \"Não é este o filho de José?\" É difícil aceitar que Deus fale por alguém tão conhecido.",
+    "Então Jesus antecipa o que eles pensam: que ele faça ali o que fez em Cafarnaum (v. 23). Eles queriam benefícios para os de casa. Jesus responde com duas histórias que todos conheciam. Havia muitas viúvas em Israel, mas Elias foi enviado a uma viúva em Sarepta, na terra de Sidom (v. 25-26). Havia muitos leprosos, mas só Naamã, o sírio, foi purificado (v. 27). Os dois eram estrangeiros. A graça de Deus não é propriedade de ninguém, e chega a quem ninguém esperava.",
+    "A reação é rápida: \"Todos na sinagoga ficaram cheios de ira\" (v. 28). Gente que acabara de elogiá-lo agora quer jogá-lo do penhasco (v. 29). A graça aos de fora incomoda quando nos acostumamos a ser os de dentro. Ainda assim, \"ele, passando pelo meio deles, seguiu o seu caminho\" (v. 30). A rejeição não o detém. A pergunta que fica é se estamos dispostos a nos alegrar quando a porta se abre para quem está de fora."
+   ],
+   "palavra_chave": {
+    "termo": "Libertação (grego áphesis)",
+    "texto": "A palavra traduzida por \"libertação\" (v. 18) significa soltar, deixar ir, e também pode ter o sentido de perdão. Por isso, a palavra pode lembrar tanto ser solto de uma prisão quanto ser perdoado de uma dívida. Cristãos costumam ouvir aqui uma boa-nova que alcança as duas situações."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      61,
+      1,
+      2
+     ],
+     "texto": "É o texto que Jesus lê na sinagoga: boas-novas aos humildes, liberdade aos cativos e o ano do favor do SENHOR. Ver a fonte mostra que Jesus se apresenta como aquele em quem essa promessa se cumpre."
+    },
+    {
+     "ref": [
+      "1KI",
+      17,
+      8,
+      9
+     ],
+     "texto": "Deus manda Elias a Sarepta, que pertence a Sidom, onde uma viúva o sustentaria. É a história que Jesus cita para mostrar que Deus já enviava seu profeta a uma estrangeira."
+    },
+    {
+     "ref": [
+      "2KI",
+      5,
+      14,
+      14
+     ],
+     "texto": "Naamã mergulha sete vezes no Jordão, conforme a palavra do homem de Deus, e fica limpo. É o segundo exemplo de Jesus: um de fora é purificado."
+    },
+    {
+     "ref": [
+      "ACT",
+      10,
+      34,
+      35
+     ],
+     "texto": "Pedro percebe que Deus não faz acepção de pessoas e que em todas as nações quem o teme é aceitável a ele. Ecoa o que Jesus aponta em Nazaré: a graça não tem dono."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Lucas descreve três gestos de Jesus na sinagoga: ele se levanta para ler (v. 16), fecha o livro e o devolve ao assistente, e então se senta (v. 20). O texto diz que os olhos de todos estavam fixos nele. Lucas não explica o motivo de cada gesto, e por isso é melhor ficar com o que a cena mostra."
+   },
+   "pergunta": "Em que situação você se parece mais com os vizinhos de Nazaré: se alegra com a graça, ou se incomoda quando ela chega a quem você não esperava?",
+   "pergunta_grupo": "Quem hoje seria o ‘de fora’ da nossa comunidade? O que mudaria se o recebêssemos como o programa de Jesus pede?",
+   "pratica": "Releia o v. 18 e escolha uma palavra: pobres, cativos, cegos ou oprimidos. Hoje, faça um gesto concreto de cuidado por alguém que se encaixa nela.",
+   "oracao": "Senhor Jesus, tu vieste trazer boas-novas aos pobres e libertação aos cativos. Abre meus olhos para ver quem está de fora. Tira de mim o orgulho de achar que a tua graça me pertence. Que eu me alegre quando ela chega a todos. Amém.",
+   "frase": "Hoje, esta Escritura se cumpriu enquanto vocês a ouviam. (Lc 4:21)"
+  },
+  {
+   "titulo": "Afaste-se de mim, sou pecador",
+   "passagem": [
+    "LUK",
+    5,
+    1,
+    11
+   ],
+   "chave": [
+    "LUK",
+    5,
+    10
+   ],
+   "apoio": [],
+   "abertura": "Depois de uma noite inteira sem pegar nada, Simão obedece a um pedido que parecia sem sentido. A rede enche, o barco quase afunda. E, em vez de festa, vem um joelho no chão. Repare no que Jesus responde a esse medo.",
+   "contexto": "O lago de Genesaré é outro nome do mar da Galileia, onde muita gente vivia da pesca. Os pescadores já tinham descido dos barcos e lavavam as redes (v. 2), talvez porque o trabalho da noite tivesse terminado. Jesus, apertado pela multidão, entra no barco de Simão e pede que o afaste um pouco da terra. Dali ensina o povo (v. 3). Simão estava no barco e ouviu o ensino de Jesus. O texto mostra um profissional cansado, que conhece o lago, sendo convidado a tentar de novo.",
+   "ensinamento": [
+    "O pedido de Jesus soa estranho: \"Vá para águas mais profundas e lancem as redes para pescar\" (v. 4). Simão conhecia o ofício e sabia do cansaço. Sua resposta é honesta: \"trabalhamos a noite toda e não pegamos nada; mas, porque o senhor está dizendo, lançarei a rede\" (v. 5). Ele não finge confiança nem esconde a frustração. Diz o que viveu e obedece mesmo assim. A fé aqui não é sentir-se animado, é lançar a rede apesar do cansaço.",
+    "Então vem a surpresa: a rede começa a se romper e os barcos começam a afundar (v. 6-7). O que se espera é gratidão, mas Simão faz outra coisa: \"prostrou-se aos joelhos de Jesus, dizendo: ‘Afasta-te de mim, pois sou um homem pecador, Senhor’\" (v. 8). O espanto o toma, e também os que estavam com ele (v. 9). Note que o texto não lista nenhum pecado específico. Podemos entender que, diante da abundância, Simão sente que não está à altura de estar perto de Jesus.",
+    "Jesus responde: \"Não tenha medo. De agora em diante você pescará homens\" (v. 10). O texto não mostra Jesus discutindo o que Simão disse nem se afastando; podemos ler nisso que a distância pedida não é a que ele quer. O chamado chega a quem se sentiu indigno. A tarefa nova não nasce de um currículo limpo, e sim da presença de Jesus. A resposta de Simão, Tiago e João é simples: \"deixaram tudo e o seguiram\" (v. 11). Isso não diminui a seriedade do pecado, mas mostra que o medo não é a última palavra."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      6,
+      5,
+      8
+     ],
+     "texto": "Isaías, diante da santidade de Deus, diz que está perdido por ser um homem de lábios impuros. Então o serafim lhe diz que sua iniquidade foi tirada e o pecado perdoado (v. 7), e em seguida vem o envio (v. 8). Como Simão, ele sente o peso da própria indignidade e depois recebe uma missão."
+    },
+    {
+     "ref": [
+      "LUK",
+      18,
+      13,
+      14
+     ],
+     "texto": "O cobrador de impostos não ousa levantar os olhos e pede misericórdia. Jesus diz que ele desceu para casa justificado. Reconhecer-se pecador, em vez de afastar Deus, abre a porta para ele."
+    },
+    {
+     "ref": [
+      "MAT",
+      4,
+      18,
+      20
+     ],
+     "texto": "Mateus conta o chamado de Simão e André com a mesma imagem de pescar gente e a mesma resposta: eles deixaram as redes e o seguiram."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      4,
+      4
+     ],
+     "texto": "O salmista diz que buscou o SENHOR, que ele lhe respondeu e o livrou de todos os temores. O salmo liga a busca por Deus ao fim do medo, como no \"Não tenha medo\" de Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto chama Tiago e João de ‘companheiros’ de Simão (v. 10), e Simão chama por ‘companheiros’ os do outro barco (v. 7). Alguns leitores veem aí uma sociedade de pesca, mas o texto só diz que eram companheiros, sem detalhar como trabalhavam juntos."
+   },
+   "pergunta": "Em que área da vida você está cansado de tentar sem resultado, e o que significaria lançar a rede mais uma vez porque Jesus pediu?",
+   "pergunta_grupo": "Por que o chamado de Jesus chega a Simão justo quando ele se reconhece pecador? O que isso muda no modo como vemos quem se sente indigno?",
+   "pratica": "Hoje, diga a Deus em voz baixa uma coisa em que você se sente indigno. Depois leia o v. 10 devagar e ouça o \"Não tenha medo\" dirigido a você.",
+   "oracao": "Senhor Jesus, tantas vezes me sinto cansado e pequeno diante de ti. Ajuda-me a lançar a rede quando pedes, mesmo sem entender. E, quando eu me vir como sou, não me deixes fugir: ouve-me dizer o teu \"Não tenha medo\". Amém.",
+   "frase": "Jesus disse a Simão: “Não tenha medo.” (Lc 5:10)"
+  },
+  {
+   "titulo": "Uma viúva, um caixão e a compaixão",
+   "passagem": [
+    "LUK",
+    7,
+    11,
+    17
+   ],
+   "chave": [
+    "LUK",
+    7,
+    13
+   ],
+   "apoio": [
+    [
+     "1KI",
+     17,
+     17,
+     24
+    ]
+   ],
+   "abertura": "Duas multidões se encontram na porta de uma cidade. Uma vem seguindo Jesus. A outra leva um morto para fora. No meio delas está uma mãe que não pediu nada a ninguém.",
+   "contexto": "Naim é a cidade onde acontece este episódio, e só o Evangelho de Lucas o conta. Ele vem logo depois da cura do servo de um centurião, em Cafarnaum (Lc 7:1-10). Agora Jesus encontra uma viúva, e o texto diz que o morto era o filho unigênito dela (v. 12). Em muitas sociedades antigas, as mulheres dependiam do marido e dos filhos para viver, e perder o único filho podia significar perder o sustento. O texto diz que o morto estava sendo levado para fora da cidade quando Jesus chegou perto da porta, e que muitas pessoas da cidade estavam com ela (v. 12). Lucas mostra o cuidado de Jesus com alguém em situação muito frágil.",
+   "ensinamento": [
+    "Repare no que o texto não diz: em nenhum momento a viúva pede algo a Jesus. Mesmo assim, \"quando o Senhor a viu, teve compaixão dela e lhe disse: ‘Não chore.’\" (v. 13). Ele vê, e a compaixão vem antes de qualquer palavra dela. Antes do milagre, Jesus olha para a dor de uma pessoa concreta e a reconhece.",
+    "Depois vêm os gestos. Jesus se aproxima e toca no caixão, e os que o carregavam param (v. 14). Alguns leitores lembram que a Lei de Moisés tratava o contato com um cadáver como causa de impureza (Nm 19:11). O texto de Lucas não comenta isso, mas o gesto mostra um Jesus que chega perto da morte. Ele diz: \"Jovem, eu lhe digo, levante-se!\" (v. 14). O rapaz se senta e começa a falar, e então Jesus \"o entregou à sua mãe\" (v. 15). O milagre termina em um reencontro.",
+    "A reação é de temor e louvor: \"Um grande profeta se levantou entre nós!\" e \"Deus visitou o seu povo!\" (v. 16). O texto registra as duas frases, e a notícia se espalha pela Judeia e pela região vizinha (v. 17). A expressão \"o entregou à sua mãe\" aparece também na história de Elias com a viúva de Sarepta (1Rs 17:23). Muitos leitores veem aí uma ligação entre as cenas, mas o texto de Lucas não diz que a multidão pensou em Elias. O que ele mostra com clareza é que, nesta cena, Deus se aproxima de quem sofre."
+   ],
+   "palavra_chave": {
+    "termo": "Teve compaixão (grego splanchnízomai)",
+    "texto": "O verbo vem de uma palavra para entranhas, a parte do corpo onde se sentia a emoção profunda. Em Lucas, ele aparece aqui, na parábola do samaritano que cuida do ferido (Lc 10:33) e na do pai que corre ao encontro do filho (Lc 15:20). É uma compaixão que sai de dentro e se transforma em ação."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "1KI",
+      17,
+      23,
+      23
+     ],
+     "texto": "Elias \"o entregou à sua mãe\" ao devolver o menino vivo. A mesma expressão aparece em Lc 7:15, e muitos leitores veem nela uma ligação entre as duas histórias."
+    },
+    {
+     "ref": [
+      "1KI",
+      17,
+      21,
+      21
+     ],
+     "texto": "Elias se estendeu sobre o menino três vezes e clamou ao SENHOR. Lido junto com Lc 7:14, onde Jesus diz apenas ‘levante-se’, ajuda a notar como as duas cenas são narradas de modos diferentes."
+    },
+    {
+     "ref": [
+      "LUK",
+      10,
+      33,
+      33
+     ],
+     "texto": "O samaritano, ao ver o ferido, \"moveu-se de compaixão\". É o mesmo verbo do v. 13, e mostra que a compaixão em Lucas começa no olhar e leva a agir."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      20,
+      20
+     ],
+     "texto": "O pai viu o filho ainda longe e, \"movido de compaixão, correu\". Aqui também a compaixão leva a pessoa a se mover ao ver o sofrimento de alguém."
+    },
+    {
+     "ref": [
+      "PSA",
+      68,
+      5,
+      5
+     ],
+     "texto": "O salmo chama Deus de \"defensor das viúvas\". A cena de Naim mostra Jesus atento a uma viúva em sua dor."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Este episódio só aparece no Evangelho de Lucas. A expressão \"o entregou à sua mãe\" aparece em Lc 7:15 e em 1Rs 17:23. Alguns estudiosos veem aí uma ligação intencional de Lucas com a história de Elias; outros acham a semelhança coincidência ou não conseguem afirmar a intenção."
+   },
+   "pergunta": "Quem ao seu redor está sofrendo em silêncio, sem pedir nada, e poderia ser visto por você?",
+   "pergunta_grupo": "O que muda no modo de cuidar de alguém quando nos movemos pela dor que vemos, em vez de esperar um pedido?",
+   "pratica": "Hoje, repare em uma pessoa que está passando por uma perda ou dificuldade. Sem esperar que ela peça, faça uma ligação, mande uma mensagem ou ofereça ajuda concreta.",
+   "oracao": "Senhor Jesus, obrigado porque tu vês a minha dor antes de eu falar. Abre os meus olhos para enxergar quem sofre em silêncio. Dá-me um coração que se move e mãos que ajudam. Amém.",
+   "frase": "Quando o Senhor a viu, teve compaixão dela e lhe disse: Não chore. (Lc 7:13)"
+  },
+  {
+   "titulo": "Lágrimas nos pés, num jantar de fariseu",
+   "passagem": [
+    "LUK",
+    7,
+    36,
+    50
+   ],
+   "chave": [
+    "LUK",
+    7,
+    47
+   ],
+   "apoio": [],
+   "abertura": "Um jantar comum, uma casa respeitável, uma mesa posta. De repente entra alguém que ninguém convidou. Leia a cena com atenção e repare em quem vê quem, e em quem apenas julga.",
+   "contexto": "Quem convida Jesus é um fariseu chamado Simão. Convidar um mestre para a refeição era um gesto de respeito, e nem todos os fariseus eram hostis a Jesus. Simão é um anfitrião que abre a casa. O texto diz que Jesus estava reclinado à mesa (v. 37). Em geral, nesse tipo de refeição os convidados ficavam reclinados com os pés voltados para fora, e isso ajuda a entender como uma pessoa de fora conseguia chegar aos pés de Jesus (v. 38). A mulher é descrita como alguém ‘da cidade’ e ‘pecadora’ (v. 37). O texto não diz qual era o pecado dela, e por isso é melhor não especular. Sabemos só que sua reputação chegava antes dela.",
+   "ensinamento": [
+    "A mulher não diz uma palavra em toda a cena. Ela chora, molha os pés dele com as lágrimas, enxuga com os cabelos, beija e unge com perfume (v. 38). Simão observa e conclui em silêncio: \"Este homem, se fosse profeta, saberia quem e que tipo de mulher é esta que o toca, pois é uma pecadora.\" (v. 39). Repare que ele vê a mulher como um rótulo. Ele ainda não percebeu que é Jesus quem está lendo o coração dele.",
+    "Jesus responde com uma pergunta e uma parábola curta. Dois devedores, um com quinhentos denários e outro com cinquenta, e o credor perdoa os dois (v. 41-42). Simão responde bem: \"Suponho que seja aquele a quem mais perdoou.\" (v. 43). Então Jesus vira o olhar para a mulher e pergunta: \"Você vê esta mulher?\" (v. 44). Ele não acusa Simão de maldade. Lista, com delicadeza, o que faltou na hospitalidade: água para os pés, um beijo, óleo na cabeça (v. 44-46). A mulher fez o que o anfitrião deixou de fazer. A parábola mostra que os dois deviam, só que um sabia disso.",
+    "O centro está no v. 47: \"os pecados dela, que são muitos, estão perdoados, pois ela muito amou.\" Cristãos de diferentes tradições discutem como ler esse ‘pois’, se o amor é causa ou sinal do perdão. O texto não deixa claro em que momento o perdão foi concedido, e a parábola e o v. 50, \"A sua fé a salvou\", podem ser lidos de mais de um modo. O que fica evidente é a ligação entre perdão e amor. Para quem lê hoje, o convite vale para os dois lados da mesa: reconhecer a própria dívida e olhar para quem chega com uma reputação como Jesus olhou, vendo uma pessoa inteira."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      12,
+      12
+     ],
+     "texto": "\"Tão longe quanto o oriente está do ocidente, assim ele afastou de nós as nossas transgressões.\" O salmo descreve o perdão de Deus como algo que realmente tira o peso, como o que a mulher ouve de Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      17,
+      17
+     ],
+     "texto": "O salmista fala de um coração quebrantado e contrito que Deus não despreza. As lágrimas da mulher mostram essa mesma humildade diante de Deus."
+    },
+    {
+     "ref": [
+      "LUK",
+      18,
+      13,
+      14
+     ],
+     "texto": "Na parábola do fariseu e do publicano, o homem que reconhece sua falta volta para casa justificado. É a mesma lógica da mesa de Simão: quem se vê como devedor recebe."
+    },
+    {
+     "ref": [
+      "1SA",
+      16,
+      7,
+      7
+     ],
+     "texto": "O texto diz que Deus não vê como o homem vê: o homem olha para a aparência exterior, mas o SENHOR olha para o coração. Simão olhou a reputação da mulher, e Jesus olhou o coração dela e o dele."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns leitores identificam essa mulher com Maria Madalena ou com Maria de Betânia, mas o texto de Lucas não dá o nome dela. Cristãos de diferentes tradições leem a questão de modos diferentes, e o mais seguro é manter o relato como ele está: uma mulher sem nome."
+   },
+   "pergunta": "Quando alguém chega com uma reputação difícil, o que você vê primeiro: o rótulo ou a pessoa?",
+   "pergunta_grupo": "Em que situações é mais fácil agir como Simão, que abre a porta mas não enxerga? O que ajudaria a enxergar melhor?",
+   "pratica": "Pense em uma pessoa que você já rotulou. Hoje, ore por ela pelo nome, sem pedir que mude, apenas que Deus a veja e a abrace.",
+   "oracao": "Senhor, obrigado por ver quem eu sou de verdade e mesmo assim me receber. Livra-me de olhar para os outros só pela fama que carregam. Ensina-me a reconhecer o que me foi perdoado e a amar com gratidão. Amém.",
+   "frase": "Os pecados dela, que são muitos, estão perdoados, pois ela muito amou. (Lc 7:47)"
+  },
+  {
+   "titulo": "Maria aos pés, Marta na cozinha",
+   "passagem": [
+    "LUK",
+    10,
+    38,
+    42
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo conhece uma Marta. Talvez você seja uma. É a pessoa que faz a casa funcionar, que lembra de tudo e que se cansa em silêncio. Esta cena curta não a condena. Ela a convida a olhar para o que está acontecendo por dentro.",
+   "contexto": "Jesus está a caminho de Jerusalém e é recebido na casa de Marta (v. 38). Lucas conta que Maria \"se assentou aos pés de Jesus e ouvia a sua palavra\" (v. 39). Sentar-se aos pés de um mestre era o lugar de quem aprende como discípulo. Muitos estudiosos observam que esse lugar raramente era dado a uma mulher naquele meio. Lucas, porém, mostra mulheres ao redor de Jesus em vários momentos, como as que o acompanhavam e o serviam (Lc 8:1-3). Aqui, uma mulher é acolhida como aprendiz, sem pedir licença a ninguém.",
+   "ensinamento": [
+    "Marta não é vilã. Ela recebeu Jesus em casa, e hospitalidade era um gesto valioso. O problema aparece em outra palavra: o texto diz que ela estava \"distraída com muito serviço\" (v. 40). O serviço em si é bom. O que pesa é a distração, que a afasta de quem ela veio servir. Então vem a queixa: \"Senhor, não se importa que minha irmã me deixe servir sozinha?\" Há cansaço nessa frase, e talvez um pouco de solidão.",
+    "A resposta de Jesus começa com carinho: \"Marta, Marta\" (v. 41). Repetir o nome é um jeito de chamar com ternura, não de repreender com dureza. Ele nomeia o que vê: \"ansiosa e perturbada com muitas coisas\". Depois aponta o centro: \"uma só coisa é necessária\" (v. 42). Jesus não manda Marta parar de servir. Ele a liberta de servir com o coração dividido e apertado. Também não pede que Maria volte para a cozinha. Ele defende o direito dela de aprender.",
+    "Isso nos poupa de pôr uma irmã contra a outra. Ouvir e servir não competem; na vida cristã, uma coisa alimenta a outra. Primeiro se recebe a palavra, depois o serviço nasce dela, mais leve. Maria \"escolheu a boa parte, a qual não lhe será tirada\". Quando o serviço vira peso, vale voltar aos pés de Jesus, não por culpa, mas porque lá está o descanso que sustenta o trabalho."
+   ],
+   "palavra_chave": {
+    "termo": "Ansiosa (grego merimnáō)",
+    "texto": "O verbo traduzido por \"ansiosa\" (v. 41) tem o sentido de ser puxado em várias direções, de ter a mente dividida por preocupações. Ele aparece também quando Jesus fala de não andar ansioso pela vida (Lc 12:22). Não é o cuidado que Jesus critica, mas a mente despedaçada por ele."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      8,
+      1,
+      3
+     ],
+     "texto": "Lucas lembra que mulheres acompanhavam Jesus e o serviam com seus bens. Isso mostra que Maria não é exceção isolada: Lucas apresenta mulheres como seguidoras de Jesus."
+    },
+    {
+     "ref": [
+      "ACT",
+      22,
+      3,
+      3
+     ],
+     "texto": "Paulo diz que foi educado \"aos pés de Gamaliel\". A expressão designa o lugar do discípulo, o mesmo em que Maria se senta diante de Jesus."
+    },
+    {
+     "ref": [
+      "PSA",
+      46,
+      10,
+      10
+     ],
+     "texto": "\"Aquietem-se e saibam que eu sou Deus.\" O salmo convida a parar e reconhecer quem Deus é, o que combina com a escolha de Maria de ouvir antes de agir."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      33,
+      33
+     ],
+     "texto": "Jesus ensina a buscar primeiro o Reino de Deus. É a mesma ideia de \"uma só coisa é necessária\": pôr no centro o que realmente importa."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Alguns estudiosos veem nessa cena a imagem de um equilíbrio entre ouvir e servir, e outros destacam sobretudo a abertura de Jesus ao discipulado das mulheres. Há ainda quem note que alguns manuscritos antigos trazem uma forma um pouco diferente do v. 42. Por isso, leitores de diferentes tradições enfatizam aspectos distintos do mesmo texto."
+   },
+   "pergunta": "Em que parte da sua rotina o serviço virou peso e deixou você distraído de quem você serve?",
+   "pergunta_grupo": "Como a nossa comunidade pode valorizar quem serve nos bastidores e, ao mesmo tempo, abrir espaço para todos aprenderem?",
+   "pratica": "Antes da sua próxima tarefa cheia hoje, pare por dois minutos. Leia o v. 42 em voz baixa e entregue a Deus uma preocupação.",
+   "oracao": "Senhor, tu conheces o meu cansaço e o meu nome. Quando eu me perder em muitas coisas, chama-me de volta aos teus pés. Ensina-me a servir com amor e a descansar na tua palavra. Amém.",
+   "frase": "Maria escolheu a boa parte, a qual não lhe será tirada. (Lc 10:42)",
+   "chave": [
+    "LUK",
+    10,
+    42
+   ]
+  },
+  {
+   "titulo": "Filha de Abraão, endireitada",
+   "passagem": [
+    "LUK",
+    13,
+    10,
+    17
+   ],
+   "chave": [
+    "LUK",
+    13,
+    16
+   ],
+   "apoio": [],
+   "abertura": "Dezoito anos olhando para o chão. Numa sinagoga cheia, uma mulher que a maioria talvez já nem notasse é a primeira que Jesus vê. Leia a cena prestando atenção em quem toma a iniciativa.",
+   "contexto": "Jesus está ensinando numa sinagoga em dia de sábado, o dia de descanso da Lei, em que o povo se reunia para ouvir as Escrituras (v. 10). A mulher tem \"um espírito de enfermidade havia dezoito anos\" e \"de forma alguma conseguia se endireitar\" (v. 11). Ela não pede nada. O chefe da sinagoga provavelmente tinha a seu cargo a ordem do culto, e é provável que sua preocupação com o sábado fosse séria: o descanso era mandamento de Deus (Êx 20:8-10). O texto só diz que ele ficou indignado, o resto é leitura possível. A tensão da cena não é entre um santo e um vilão, mas entre dois modos de entender para que serve o sábado.",
+   "ensinamento": [
+    "Repare na sequência do v. 12: \"Quando Jesus a viu, chamou-a\". Ninguém o chamou. Ela não gritou nem pediu. Jesus vê, chama e fala: \"Mulher, você está livre da sua enfermidade.\" Depois impõe as mãos, e ela \"imediatamente\" se endireita e glorifica a Deus (v. 13). A primeira coisa que ela faz de pé é louvar. Lucas mostra um Deus que repara em quem anda curvado, mesmo quando essa pessoa já se acostumou a não ser vista.",
+    "O chefe da sinagoga fica indignado e fala à multidão, não diretamente a Jesus (v. 14). Uma leitura possível é que o argumento dele soe coerente com o que aprendeu: há seis dias para trabalhar, então que venham curar-se nesses dias. Talvez ele quisesse proteger algo que considera sagrado, mas o texto não diz isso. Jesus responde com um exemplo do cotidiano: cada um solta do estábulo o boi ou o jumento no sábado e o leva para beber água (v. 15). Se um animal pode ser solto, quanto mais uma pessoa. Jesus chama de \"Hipócritas!\" os que raciocinam assim, e a pergunta fica aberta para qualquer leitor religioso: onde a nossa defesa de algo bom passou a pesar sobre quem sofre?",
+    "O centro está no v. 16: \"uma filha de Abraão\". Jesus devolve a ela um nome e um lugar no povo de Deus. E diz que ela estava presa, num \"cativeiro\", e que o sábado é exatamente o dia certo para ser liberta. O dia de descanso deixa de ser só uma pausa do trabalho e passa a ser sinal de libertação. O final mostra dois efeitos: os adversários ficam frustrados, e a multidão se alegra (v. 17). A mesma cura dividiu quem a assistiu."
+   ],
+   "palavra_chave": {
+    "termo": "Libertar (grego lýo)",
+    "texto": "Em grego, o verbo lýo significa soltar, desatar, e as formas ligadas a ele aparecem em cenas de libertação. Na tradução, a ideia ressoa em dois momentos: o boi e o jumento que são soltos do estábulo (v. 15) e a mulher que deveria ser \"liberta\" do cativeiro (v. 16). Jesus aproxima os dois cuidados para mostrar que, se soltar um animal no sábado é aceito, libertar uma pessoa é ainda mais justo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      20,
+      8,
+      11
+     ],
+     "texto": "É o mandamento do sábado que o chefe da sinagoga provavelmente queria proteger. Ler o texto original ajuda a ver que a preocupação dele não era frívola."
+    },
+    {
+     "ref": [
+      "DEU",
+      5,
+      12,
+      15
+     ],
+     "texto": "Nesta versão do mandamento, o sábado é ligado à lembrança de que Israel foi escravo no Egito e o SENHOR o tirou de lá. Isso ajuda a entender por que Jesus vê o sábado como dia de libertação."
+    },
+    {
+     "ref": [
+      "LUK",
+      4,
+      16,
+      21
+     ],
+     "texto": "Na sinagoga de Nazaré, também num sábado, Jesus lê sobre proclamar libertação aos cativos. A cura da mulher encurvada é essa promessa acontecendo diante de uma pessoa."
+    },
+    {
+     "ref": [
+      "LUK",
+      19,
+      1,
+      10
+     ],
+     "texto": "Jesus diz que Zaqueu, chefe dos cobradores de impostos e visto como pecador pelos que murmuraram, \"também é filho de Abraão\". Assim como a mulher é chamada de filha de Abraão, o título é dado a alguém malvisto."
+    },
+    {
+     "ref": [
+      "PSA",
+      146,
+      7,
+      8
+     ],
+     "texto": "O salmo diz que o SENHOR liberta os prisioneiros e levanta os que estão prostrados. A cena de Lucas mostra Jesus fazendo o que o salmo diz de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Lucas fala de um \"espírito de enfermidade\" e, depois, de uma prisão causada por Satanás. Cristãos de diferentes tradições entendem de modos distintos a relação entre doença e forças espirituais. O próprio texto não diz que a mulher fez algo de errado, e a fala de Jesus a apresenta como alguém a ser libertada, não culpada."
+   },
+   "pergunta": "Quem ao seu redor anda curvado há muito tempo, sem que ninguém repare? O que mudaria se você o visse primeiro?",
+   "pergunta_grupo": "Como podemos proteger o que é sagrado para nós sem deixar de ver as pessoas que sofrem diante dele?",
+   "pratica": "Hoje, escolha uma pessoa que costuma passar despercebida e a chame pelo nome, com atenção de verdade. Pergunte como ela está e ouça até o fim.",
+   "oracao": "Senhor, tu viste quem ninguém via e chamaste quem não pediu. Endireita em mim o que está curvado há tanto tempo. Dá-me olhos atentos para quem sofre perto de mim, e um coração que descanse em ti e liberte. Amém.",
+   "frase": "Jesus a viu, chamou-a e disse: você está livre. (Lc 13:12)"
+  },
+  {
+   "titulo": "Um banquete com lugares sobrando",
+   "passagem": [
+    "LUK",
+    14,
+    15,
+    24
+   ],
+   "chave": [
+    "LUK",
+    14,
+    21
+   ],
+   "apoio": [
+    [
+     "ISA",
+     25,
+     6,
+     8
+    ]
+   ],
+   "abertura": "Alguém à mesa diz que feliz é quem participar do banquete no Reino de Deus. Jesus responde com uma história sobre convites recusados e mesas que se enchem de gente inesperada. A pergunta silenciosa é: e se o convite for para nós?",
+   "contexto": "Jesus está à mesa na casa de um dos líderes dos fariseus, e a refeição já trouxe palavras sobre lugares de honra e sobre quem convidar (Lc 14:7-14). Então um convidado comenta, com ar piedoso, sobre o banquete no Reino de Deus (v. 15). Jesus conta uma parábola que mexe com essa confiança. Para o povo daquele tempo, um banquete era sinal de alegria e de amizade. O Antigo Testamento já usava essa imagem para falar do futuro de Deus com o seu povo (Is 25:6). Aqui, porém, o convite exige uma resposta.",
+   "ensinamento": [
+    "O dono da casa envia o servo na hora da ceia com um aviso simples: \"Venham, pois tudo já está pronto\" (v. 17). Não falta nada, só a presença. Então vêm as desculpas: um campo, cinco juntas de bois, um casamento (v. 18-20). Nenhuma é maldade. São bens, trabalho e família, coisas boas. O problema é que ficaram maiores do que o convite. Repare que dois deles falam de algo já comprado: ir ver o campo, experimentar os bois. Parece que isso poderia esperar, e o convite não.",
+    "A reação do dono é de ira, mas a ira não encerra a festa. Ele manda trazer \"os pobres, os aleijados, os cegos e os mancos\" (v. 21), gente que dificilmente retribuiria o convite (cf. Lc 14:12-14). O servo volta e diz: \"ainda há lugar\" (v. 22). Então o senhor o manda mais longe, \"pelos caminhos e cercas\" (v. 23), ou seja, para além das ruas e becos da cidade. Uma leitura provável é que o convite vai alcançar quem está ainda mais distante. A mesa de Deus é maior do que a lista de convidados que imaginamos. Na parábola, quem estava longe passa a ter cadeira.",
+    "O fim é sério: nenhum daqueles convidados provará da ceia (v. 24). A parábola não fala de um Deus que se vinga, e sim de uma porta que se perde ao ser tratada como pouca coisa. O v. 24 na Bíblia Portuguesa Mundial termina com \"muitos são chamados, mas poucos são escolhidos\". Cristãos de diferentes tradições entendem essa frase de modos distintos, mas todos podem concordar com o ponto principal: o convite é real, generoso e urgente. Hoje também podemos nos ocupar demais com o que é bom e perder a mesa. E podemos esquecer que há gente nas estradas esperando alguém que diga: venha, tem lugar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      25,
+      6,
+      6
+     ],
+     "texto": "\"Neste monte, o SENHOR dos Exércitos fará para todos os povos um banquete.\" O profeta já falava de uma mesa farta e aberta a todos os povos, como a da parábola."
+    },
+    {
+     "ref": [
+      "ISA",
+      25,
+      8,
+      8
+     ],
+     "texto": "O texto promete que Deus \"enxugará as lágrimas de todos os rostos\". A festa do Reino é também consolo para quem sofreu."
+    },
+    {
+     "ref": [
+      "LUK",
+      14,
+      12,
+      14
+     ],
+     "texto": "Pouco antes, Jesus orienta quem faz um banquete a convidar pobres, aleijados, mancos e cegos, que não têm como retribuir. Na parábola, o próprio dono da casa faz isso."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      2,
+      2
+     ],
+     "texto": "Os fariseus e os escribas murmuravam que Jesus recebia pecadores e comia com eles. A mesa aberta da parábola aparece na prática da vida de Jesus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O verbo \"obrigue-os a entrar\" (v. 23) foi lido de modos diferentes ao longo da história. Uma leitura o entende como insistência calorosa de quem convida, que não aceita um não fácil. Outra, usada em épocas passadas, o aplicou como coação de pessoas. O contexto da parábola trata de um convite para uma festa, e por isso muitos pedem cuidado para não usar o texto como justificativa para forçar a consciência de ninguém."
+   },
+   "pergunta": "Qual coisa boa, como trabalho, planos ou família, tem ocupado o lugar do convite de Deus na sua rotina?",
+   "pergunta_grupo": "Quem hoje está \"nas estradas\" perto da nossa comunidade, e que convite concreto podemos fazer a essa pessoa?",
+   "pratica": "Escolha uma pessoa que costuma ficar de fora de convites e convide-a para uma refeição ou um café nesta semana. Sem segundas intenções, só para dizer: tem lugar.",
+   "oracao": "Senhor, obrigado por preparar uma mesa e me chamar para ela. Perdoa as desculpas com que adio a tua voz. Abre meus olhos para quem está nas estradas e faz de mim um convite vivo. Amém.",
+   "frase": "Venham, pois tudo já está pronto. (Lc 14:17)"
+  },
+  {
+   "titulo": "O rico, Lázaro e o portão",
+   "passagem": [
+    "LUK",
+    16,
+    19,
+    31
+   ],
+   "chave": [
+    "LUK",
+    16,
+    25
+   ],
+   "apoio": [],
+   "abertura": "Nas parábolas dos Evangelhos, é raro um personagem receber nome. Aqui, quem tem nome não é o rico, é o mendigo. A história não fala de um vilão cruel, mas de alguém que tinha à sua porta um homem deitado e parecia não vê-lo.",
+   "contexto": "Lucas 16 reúne ensinos de Jesus sobre dinheiro. Pouco antes, ele disse que não se pode servir a Deus e ao dinheiro, e alguns fariseus, que amavam o dinheiro, zombaram dele (v. 13-14). A parábola responde a esse clima. O rico veste púrpura e linho fino, sinais de grande riqueza, e vive em luxo todos os dias (v. 19). Lázaro é colocado junto ao portão, cheio de feridas. Seu nome é geralmente entendido como uma forma de Eleazar, cujo sentido costuma ser apontado como ‘Deus ajuda’. Os cães que lambem suas feridas reforçam o abandono (v. 21). Jesus fala do ‘seio de Abraão’, uma imagem que muitos estudiosos acreditam ser familiar aos ouvintes da época, embora isso não seja certo. A história é um alerta, não um mapa detalhado do além.",
+   "ensinamento": [
+    "Repare no que o rico não faz. O texto não diz que ele maltratou Lázaro, nem que o expulsou. O pecado descrito é a indiferença: Lázaro estava ali, \"junto ao seu portão\" (v. 20), e nada mudou na rotina do banquete. É provável que o rico passasse por Lázaro com frequência, e bastaria abrir a porta. O texto não diz isso com todas as letras, mas a cena sugere que o perigo da riqueza é acostumar os olhos até não ver mais ninguém.",
+    "Depois da morte, a situação se inverte. Lázaro é \"levado pelos anjos para o seio de Abraão\" (v. 22), e o rico está em tormento. Abraão fala de um \"grande abismo\" (v. 26). Pode-se ler aí um eco do que já havia em vida: o portão era a distância entre os dois. Essa é uma leitura possível, pois o texto fala do abismo depois da morte. Cristãos de diferentes tradições entendem de modos distintos o que a história diz sobre a vida após a morte. Em comum, quase todos ouvem nela um chamado sério a agir agora, enquanto há tempo.",
+    "No fim, o rico pede um sinal extraordinário para seus irmãos. Abraão responde: \"Eles têm Moisés e os profetas. Que os ouçam\" (v. 29). A Lei e os profetas já falavam de cuidar do pobre. Faltava ouvir. A última frase é dura: \"Se eles não ouvem a Moisés e aos profetas, tampouco serão persuadidos, ainda que alguém ressuscite dentre os mortos\" (v. 31). Um coração fechado não se abre só com um milagre. Ele se abre ao dar atenção à pessoa que está à porta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "DEU",
+      15,
+      11,
+      11
+     ],
+     "texto": "A Lei de Moisés manda abrir a mão ao irmão, ao necessitado e ao pobre na terra. É parte do que \"Moisés e os profetas\" já diziam e que os irmãos do rico deveriam ouvir."
+    },
+    {
+     "ref": [
+      "ISA",
+      58,
+      7,
+      7
+     ],
+     "texto": "Isaías fala de repartir o pão com o faminto e de trazer para casa os pobres desabrigados. É a prática que o rico deixou de lado diante do seu portão."
+    },
+    {
+     "ref": [
+      "PRO",
+      14,
+      31,
+      31
+     ],
+     "texto": "Quem oprime o pobre insulta o seu Criador, e quem se compadece do necessitado o honra. O provérbio mostra que tratar o pobre é tratar com Deus."
+    },
+    {
+     "ref": [
+      "LUK",
+      6,
+      20,
+      21
+     ],
+     "texto": "Jesus declara bem-aventurados os pobres e os que têm fome. A sorte de Lázaro na parábola ecoa essa promessa do próprio Evangelho de Lucas."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      17,
+      17
+     ],
+     "texto": "João pergunta como o amor de Deus permanece em quem vê o irmão em necessidade e fecha o coração. É a pergunta da parábola dita de outro modo."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Lázaro costuma ser apontado como o único personagem a receber nome nas parábolas dos Evangelhos. Alguns estudiosos discutem se a narrativa é parábola ou relato, mas a observação sobre o nome é muito citada. O rico não tem nome no texto. O nome ‘Dives’, usado em tradições antigas, vem do latim para ‘rico’ e não aparece em Lucas."
+   },
+   "pergunta": "Quem está hoje ‘junto ao seu portão’, e você já se acostumou a passar sem ver?",
+   "pergunta_grupo": "O que nossa comunidade pode fazer para não se acostumar com a necessidade que está ao nosso redor?",
+   "pratica": "Hoje, preste atenção em uma pessoa que você costuma ignorar no caminho. Cumprimente, pergunte o nome ou ofereça uma ajuda concreta.",
+   "oracao": "Senhor, abre meus olhos para quem está à minha porta. Livra-me da indiferença que se acostuma com a dor dos outros. Ensina-me a ouvir a tua palavra e a agir hoje, com as mãos abertas. Amém.",
+   "frase": "Eles têm Moisés e os profetas. Que os ouçam. (Lc 16:29)"
+  },
+  {
+   "titulo": "Dez curados, um voltou",
+   "passagem": [
+    "LUK",
+    17,
+    11,
+    19
+   ],
+   "chave": [
+    "LUK",
+    17,
+    16
+   ],
+   "apoio": [],
+   "abertura": "Dez homens gritam de longe, todos recebem a mesma ordem e todos são purificados. Só um muda de direção. A cena é curta, mas pergunta algo que atravessa a vida inteira: o que fazemos depois de receber?",
+   "contexto": "Jesus está a caminho de Jerusalém, passando pelas fronteiras de Samaria e da Galileia (v. 11). É uma região de limite, onde judeus e samaritanos se encontravam. Os dez homens têm lepra, termo que na Bíblia abrange várias doenças de pele. A Lei de Moisés mandava que quem tinha essa condição vivesse afastado dos outros (Lv 13:45-46). Por isso eles \"pararam de longe\" (v. 12). A doença os separava da família, da comunidade e do culto. Na miséria, judeus e um samaritano ficaram juntos, e as antigas divisões perderam peso.",
+   "ensinamento": [
+    "Os dez fazem a oração mais simples possível: \"Jesus, Mestre, tem misericórdia de nós!\" (v. 13). Não pedem uma cura específica. O texto não diz que Jesus os toque; ele diz apenas: \"Vão e mostrem-se aos sacerdotes\" (v. 14). Era o procedimento previsto para quem já estava curado (Lv 14:2-3), mas eles ainda estavam doentes. Obedecem antes de ver qualquer mudança, e \"enquanto iam, foram purificados\". A fé aqui aparece como passos dados no escuro.",
+    "Então vem a virada: \"Um deles, vendo que estava curado, voltou, glorificando a Deus em alta voz\" (v. 15). Ele se prostra aos pés de Jesus e agradece, \"e ele era samaritano\" (v. 16). Lucas faz questão de lembrar quem ele é: um de fora, de um povo malvisto por muitos judeus. Jesus pergunta: \"Não foram purificados os dez? Mas onde estão os nove?\" (v. 17). E completa chamando o homem de \"estrangeiro\" (v. 18). A pergunta não precisa ser lida como acusação cruel. Os nove cumpriam a ordem recebida e talvez corressem para a família e para a vida que lhes foi devolvida. Mesmo assim, Jesus nota o que faltou: voltar para dar glória a Deus.",
+    "A última frase merece cuidado. Jesus diz ao samaritano: \"A sua fé o curou\" (v. 19). Em algumas traduções, o verbo aparece como ‘salvou’. O texto não detalha o que aconteceu com os nove. Alguns leitores entendem que o que voltou recebeu algo a mais, o encontro com quem dá o presente, mas essa é uma leitura possível, não algo que o texto afirme. O que ele mostra com clareza é que a gratidão aparece aqui ligada à fé: reconhecer de onde veio o bem e voltar para a fonte."
+   ],
+   "palavra_chave": {
+    "termo": "Misericórdia (grego eleéo)",
+    "texto": "O pedido \"tem misericórdia de nós\" (v. 13) vem do verbo grego eleéo, ligado à compaixão diante de quem sofre. É o pedido de quem não tem mais a quem recorrer. Os leprosos não apresentam méritos, apenas a necessidade."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LEV",
+      13,
+      45,
+      46
+     ],
+     "texto": "A Lei mandava o leproso viver sozinho, fora do acampamento. Isso explica por que os dez ficam de longe e gritam: a doença os isolava de todos."
+    },
+    {
+     "ref": [
+      "LEV",
+      14,
+      2,
+      3
+     ],
+     "texto": "O sacerdote examinava quem tinha sido curado e confirmava a purificação. Jesus manda os dez irem ao sacerdote, e eles obedecem antes de ver o resultado."
+    },
+    {
+     "ref": [
+      "2KI",
+      5,
+      14,
+      14
+     ],
+     "texto": "Naamã mergulhou sete vezes no Jordão, conforme a palavra do homem de Deus, e \"ele ficou limpo\". Como o samaritano, ele era de fora de Israel, e a cura chegou a ele por obedecer a uma palavra que parecia simples."
+    },
+    {
+     "ref": [
+      "LUK",
+      4,
+      27,
+      27
+     ],
+     "texto": "Em Nazaré, Jesus lembrou que havia muitos leprosos em Israel no tempo de Eliseu, mas só Naamã, o sírio, foi purificado. Há um eco com a cena dos dez: em ambas, um estrangeiro aparece como quem recebe a cura."
+    },
+    {
+     "ref": [
+      "PSA",
+      107,
+      1,
+      1
+     ],
+     "texto": "\"Deem graças ao SENHOR, porque ele é bom.\" É um eco temático: o salmo convida a agradecer, atitude que lembra a do samaritano que voltou."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os samaritanos eram vistos com desconfiança por muitos judeus da época, em parte por diferenças religiosas, como o lugar do culto. Esta cena aparece só no Evangelho de Lucas. Muitos leitores veem nela, como em outros trechos de Lucas, um modo de mostrar que o exemplo de fé pode vir de quem ninguém esperava, mas isso é uma leitura comum, não uma afirmação do texto."
+   },
+   "pergunta": "Qual bem recebido você já tratou como algo natural? O que mudaria se voltasse hoje para agradecer?",
+   "pergunta_grupo": "Por que será que Lucas destaca que o único a voltar era samaritano? Quem são os ‘de fora’ que nos ensinam hoje?",
+   "pratica": "Escolha três bens que você recebeu esta semana, grandes ou pequenos. Agradeça a Deus por cada um em voz alta. Depois, agradeça pessoalmente a alguém que o ajudou.",
+   "oracao": "Senhor Jesus, tem misericórdia de mim como tiveste dos dez. Obrigado pelo que já recebi e que tantas vezes não notei. Dá-me um coração que volta, se prostra e agradece. Que a minha fé seja também gratidão. Amém.",
+   "frase": "Um deles, vendo que estava curado, voltou, glorificando a Deus em alta voz. (Lc 17:15)"
+  },
+  {
+   "titulo": "Hoje, no paraíso",
+   "passagem": [
+    "LUK",
+    23,
+    39,
+    49
+   ],
+   "chave": [
+    "LUK",
+    23,
+    43
+   ],
+   "apoio": [
+    [
+     "PSA",
+     31,
+     1,
+     5
+    ]
+   ],
+   "abertura": "Na hora mais escura do evangelho, ainda sobra espaço para uma conversa. Dois condenados, um de cada lado de Jesus, dizem coisas opostas. Um deles ouve uma promessa que ninguém mais ouviu naquele dia.",
+   "contexto": "Lucas é o evangelho que mais mostra Jesus perto de gente que ficava de fora: pastores, samaritanos, cobradores de impostos, mulheres. Aqui, a cena final reúne dois criminosos, um centurião romano e mulheres que olham de longe. Jesus foi crucificado entre dois condenados, e o texto os chama de criminosos. A multidão e os líderes já tinham zombado dele, e o primeiro condenado repete a zombaria (v. 39). O segundo o repreende e diz, no v. 41, que ‘este homem não fez nada de errado’. Lucas conta que as trevas vieram por volta da hora sexta e duraram até a hora nona, que pela contagem judaica corresponde a cerca de três da tarde (v. 44). O véu do templo era a cortina que marcava o espaço mais sagrado, e Lucas diz que ele se rasgou ao meio (v. 45).",
+   "ensinamento": [
+    "O primeiro condenado pede salvação, mas do jeito errado: \"salva a ti mesmo e a nós!\" (v. 39). Para ele, ser Cristo é escapar da dor. O segundo vê outra coisa. Ele reconhece a própria culpa: \"recebemos a devida recompensa por nossos atos\" (v. 41). E reconhece a inocência de Jesus, dizendo que ele não fez nada de errado. Não há currículo, não há promessa de melhorar. Há só verdade sobre si mesmo e confiança em Jesus.",
+    "O pedido é simples: \"Senhor, lembra-te de mim quando entrares no teu Reino\" (v. 42). A resposta vai além do que ele pediu: \"hoje estarás comigo no Paraíso\" (v. 43). Ele pediu uma lembrança futura e recebeu companhia imediata. Em Lucas, \"hoje\" é uma palavra de chegada da salvação: ‘hoje’ nasceu o Salvador (Lc 2:11), ‘hoje’ se cumpriu a Escritura (Lc 4:21), ‘hoje’ a salvação chegou à casa de Zaqueu (Lc 19:9). Aqui está mais um desses \"hoje\", dito a um homem que não tinha mais tempo para nada. Cristãos de diferentes tradições discutem como entender o estado dos mortos até a ressurreição, mas o texto afirma o ‘comigo’: Jesus promete presença.",
+    "Depois vêm as trevas, o véu rasgado e a última oração de Jesus: \"Pai, nas tuas mãos entrego o meu espírito!\" (v. 46). Ele usa as palavras do Salmo 31:5, uma oração de quem se refugia em Deus. O centurião, um estrangeiro, glorifica a Deus e declara Jesus justo (v. 47). A multidão volta para casa batendo no peito, sinal de dor e arrependimento. E as mulheres ficam, mesmo de longe (v. 49). Até o fim, quem estava de fora é quem enxerga."
+   ],
+   "palavra_chave": {
+    "termo": "Paraíso (grego paradeisos)",
+    "texto": "A palavra \"Paraíso\" (v. 43) vem de um termo antigo para ‘jardim’ ou ‘parque’. Muitos leitores a ligam à imagem do jardim do Éden. Aqui ela evoca um lugar de vida e de comunhão com Deus, e o centro da frase é a companhia: ‘comigo’."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      31,
+      5,
+      5
+     ],
+     "texto": "\"Nas tuas mãos entrego o meu espírito.\" Jesus faz dessa oração do salmo a sua última palavra, acrescentando o chamado \"Pai\" (Lc 23:46)."
+    },
+    {
+     "ref": [
+      "LUK",
+      19,
+      9,
+      10
+     ],
+     "texto": "Jesus diz a Zaqueu: \"Hoje, a salvação chegou a esta casa\". Em seguida diz que o Filho do Homem veio buscar e salvar o que estava perdido. Na cruz, o mesmo \"hoje\" da salvação chega a um condenado."
+    },
+    {
+     "ref": [
+      "LUK",
+      4,
+      18,
+      21
+     ],
+     "texto": "Na sinagoga de Nazaré, Jesus fala de proclamar libertação aos cativos e diz: \"Hoje, esta Escritura se cumpriu enquanto vocês a ouviam.\" Esse \"hoje\" da salvação, anunciado em Nazaré, chega agora a um condenado."
+    },
+    {
+     "ref": [
+      "LUK",
+      2,
+      10,
+      11
+     ],
+     "texto": "O anjo anuncia aos pastores uma boa notícia \"para todo o povo\": \"hoje\" lhes nasceu um Salvador. É um dos \"hoje\" de Lucas, e a promessa feita ao condenado mostra que essa notícia alcança também ele."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Como entender \"hoje\" e \"Paraíso\" é um tema que as tradições cristãs leem de modos diferentes. Alguns veem aí a presença imediata com Cristo após a morte; outros, uma promessa que será plenamente vivida na ressurreição. O texto não detalha, mas muitos leitores destacam o essencial: o homem não fica sozinho."
+   },
+   "pergunta": "O que muda em você quando percebe que o pedido mais simples, ‘lembra-te de mim’, já basta diante de Jesus?",
+   "pergunta_grupo": "Por que Lucas faz questão de terminar a vida de Jesus com pessoas de fora, como o condenado e o centurião, vendo e confiando?",
+   "pratica": "Hoje, repita devagar o pedido do v. 42 como sua oração. Depois fique um minuto em silêncio, ouvindo a resposta: \"hoje estarás comigo\".",
+   "oracao": "Senhor Jesus, lembra-te de mim. Não tenho currículo, só a verdade sobre mim e a confiança em ti. Obrigado porque a tua resposta não é ‘um dia’, mas ‘hoje’. Nas tuas mãos entrego o meu espírito e o meu dia. Amém.",
+   "frase": "Hoje estarás comigo no Paraíso. (Lc 23:43)"
+  },
+  {
+   "titulo": "A todas as nações, começando por Jerusalém",
+   "passagem": [
+    "LUK",
+    24,
+    36,
+    53
+   ],
+   "chave": [
+    "LUK",
+    24,
+    47
+   ],
+   "apoio": [],
+   "abertura": "Os discípulos estavam reunidos, ainda tentando entender os relatos da manhã. De repente, Jesus está no meio deles. A reação é de susto, e o medo se mistura com alegria e espanto. O último capítulo de Lucas mostra um Ressuscitado que se aproxima de gente assustada e a envia ao mundo inteiro.",
+   "contexto": "Estamos no domingo da ressurreição. Antes desta cena, duas pessoas voltaram de Emaús contando que Jesus caminhara com elas e que o reconheceram ao partir o pão (Lc 24:13-35). Os discípulos ainda conversavam sobre isso quando Jesus apareceu. Lucas termina o evangelho em Jerusalém, onde tudo começou, no templo (Lc 1:8-9). O mesmo autor continua a história em Atos, e a cena da ascensão aparece de novo ali (At 1:1-11). Por isso este final funciona como uma porta: fecha um livro e abre outro.",
+   "ensinamento": [
+    "Jesus começa com “Paz seja com vocês” (v. 36). Eles, porém, ficam “aterrorizados e cheios de medo”, achando que viram um espírito (v. 37). Jesus não os repreende com dureza. Pergunta por que estão perturbados e oferece provas bem concretas: as mãos, os pés, o toque (v. 39). O texto diz que eles ainda não acreditavam “por causa da alegria” e se maravilhavam (v. 41). Depois Jesus pede algo para comer, e come peixe diante deles (v. 41-43). A ressurreição, no relato de Lucas, não é uma ideia nem uma impressão. É o Jesus que eles conheciam, com corpo, e que aceita partilhar uma refeição simples.",
+    "Em seguida, Jesus “lhes abriu o entendimento, para que pudessem compreender as Escrituras” (v. 45). Ele mostra que a Lei, os Profetas e os Salmos apontam para o Cristo que sofre e ressuscita (v. 44-46). Os discípulos não chegam a essa compreensão sozinhos. Ela é dada. Cristãos de diferentes tradições leem a Bíblia de maneiras próprias, mas quase todos reconhecem aqui a ideia de que o texto se torna mais claro quando se olha para ele a partir de Jesus.",
+    "Então vem a missão: “o arrependimento e a remissão de pecados fossem pregados em seu nome a todas as nações, começando por Jerusalém” (v. 47). Lucas destaca com frequência os de fora, e aqui termina com a porta aberta para todos os povos. Jerusalém é a cidade onde Jesus foi crucificado, e é possível ler no ponto de partida um sinal de que o anúncio começa justamente onde a dor aconteceu. Antes de sair, os discípulos devem esperar até serem “revestidos do poder do alto” (v. 49). Jesus os abençoa, é elevado ao céu, e eles voltam “com grande alegria” (v. 52). Os que estavam com medo saem adorando."
+   ],
+   "palavra_chave": {
+    "termo": "Remissão (grego áphesis)",
+    "texto": "A palavra traduzida por “remissão” (v. 47) vem de um termo que significa soltar, deixar ir, libertar. Era usada para o perdão de uma dívida e para a libertação de um prisioneiro. Essa é uma leitura possível do sentido da palavra aqui: o perdão anunciado a todas as nações seria como uma libertação."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      1,
+      8,
+      8
+     ],
+     "texto": "Jesus diz que os discípulos receberiam poder e seriam suas testemunhas em Jerusalém, na Judeia, em Samaria e até os confins da terra. É o desenvolvimento direto do “começando por Jerusalém” de Lucas."
+    },
+    {
+     "ref": [
+      "ACT",
+      1,
+      9,
+      11
+     ],
+     "texto": "Atos retoma a despedida de Jesus e conta a elevação ao céu. É o mesmo autor, com a mesma cena vista como início de uma nova etapa."
+    },
+    {
+     "ref": [
+      "ACT",
+      2,
+      1,
+      4
+     ],
+     "texto": "Aqui se cumpre a espera em Jerusalém: o Espírito vem sobre os discípulos reunidos, e o que Jesus anunciou em Lucas 24:49 começa a se realizar."
+    },
+    {
+     "ref": [
+      "GEN",
+      12,
+      3,
+      3
+     ],
+     "texto": "A promessa a Abraão diz que todas as famílias da terra seriam abençoadas por meio dele. A ordem de anunciar a todas as nações mostra essa bênção se abrindo aos povos."
+    },
+    {
+     "ref": [
+      "ISA",
+      49,
+      6,
+      6
+     ],
+     "texto": "O servo de Deus é dado como luz para as nações, para que a salvação chegue até os confins da terra. Lucas faz ecoar essa visão no final do seu evangelho."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Lucas e Atos são, para a grande maioria dos estudiosos, duas partes de uma mesma obra do mesmo autor. Por isso o fim do evangelho e o começo de Atos contam a ascensão com ênfases diferentes: aqui, a bênção e a alegria; ali, a missão e a promessa do Espírito."
+   },
+   "pergunta": "Onde o medo ainda faz você ver um ‘espírito’ em vez de ver o próprio Jesus se aproximando de você?",
+   "pergunta_grupo": "Se a missão começa por Jerusalém, o lugar mais difícil, qual seria o nosso ponto de partida hoje, e quem são os ‘de fora’ ao nosso redor?",
+   "pratica": "Hoje, partilhe uma refeição simples com alguém, sem pressa e sem celular. Antes de comer, agradeça a Deus pela presença do Ressuscitado na mesa comum.",
+   "oracao": "Senhor Jesus, tu vens ao meio de nós mesmo quando temos medo. Mostra as tuas mãos e acalma as nossas dúvidas. Abre o nosso entendimento para te ver nas Escrituras. Envia-nos com alegria a todos os povos. Amém.",
+   "frase": "Vocês são testemunhas dessas coisas. (Lc 24:48)"
+  }
+ ],
+ "cover": "encontro",
+ "deuterocanonico": false
+}

@@ -1,0 +1,529 @@
+{
+ "slug": "proposito-e-chamado",
+ "title": "Propósito e chamado",
+ "family": "necessidades",
+ "description": "Seis chamados bíblicos que ajudam a pensar propósito sem fórmulas prontas.",
+ "need": "Sentir que falta direção, trabalho sem sentido, dúvida sobre o que fazer da vida.",
+ "introducao": "Muita gente se pergunta o que deve fazer da vida, ou sente que o trabalho perdeu o sentido. A Bíblia não entrega um plano detalhado para cada pessoa, mas mostra como Deus chama: Moisés diante da sarça, cheio de desculpas; exilados que precisam viver bem numa cidade que não escolheram; Isaías, que só ouve o chamado depois de ser perdoado; Miqueias, que resume o que Deus pede em três atitudes; Paulo, que fala de boas obras preparadas; e Pedro, reenviado depois de falhar. Esta trilha percorre seis chamados e ajuda a pensar propósito sem fórmulas prontas.",
+ "levar": [
+  "Pensar propósito sem fórmulas prontas, a partir de chamados bíblicos.",
+  "Perceber que o chamado pode ser vivido onde você está agora.",
+  "Lembrar que falhas não cancelam o chamado de Deus."
+ ],
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#3d4a2b",
+  "#5f7141",
+  "#e9efd2"
+ ],
+ "minutes": 10,
+ "level": "Profundo",
+ "encerramento": "Você viu Moisés com desculpas, exilados plantando hortas, Isaías purificado, Miqueias resumindo o essencial, Paulo falando de boas obras e Pedro reenviado. Propósito raramente chega pronto. Ele aparece nos passos fiéis de hoje.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "A sarça ardente",
+   "passagem": [
+    "EXO",
+    3,
+    1,
+    12
+   ],
+   "apoio": [
+    [
+     "JDG",
+     6,
+     14,
+     16
+    ]
+   ],
+   "abertura": "Moisés era um pastor comum, num dia comum, cuidando de ovelhas que nem eram dele. Então viu algo que o fez parar. Esta lição acompanha o que aconteceu quando ele se aproximou, e as desculpas que surgiram quando o chamado veio.",
+   "contexto": "Moisés apascentava o rebanho de Jetro, seu sogro, sacerdote de Midiã (v. 1). Ele conduz o rebanho para o interior do deserto e chega a Horebe, o ‘monte de Deus’. Ali vê uma sarça que arde sem se consumir (v. 2). O texto diz que o anjo do SENHOR aparece na chama, e logo depois é o próprio Deus quem fala. Informação de fora desta passagem, que o livro de Êxodo traz em outros capítulos: Moisés tinha crescido no Egito e estava em Midiã depois de fugir de lá, longe do povo que sofria. Para os primeiros leitores, a cena mostrava um Deus que se aproxima de alguém no meio do trabalho comum.",
+   "ensinamento": [
+    "Tudo começa com um olhar: \"Irei agora e verei esta grande visão\" (v. 3). Moisés se desvia do caminho por curiosidade. O texto diz que o SENHOR viu que ele se aproximava, e Deus o chamou do meio da sarça: \"Moisés! Moisés!\" (v. 4). Chamar duas vezes pelo nome pode sugerir uma relação próxima, embora o texto não diga mais que isso. Ao mesmo tempo, há reverência: ele deve tirar as sandálias, pois o lugar é \"terra santa\" (v. 5). Moisés esconde o rosto (v. 6). O chamado nasce de um encontro, e o encontro pede respeito.",
+    "Depois vem o coração da cena. Deus diz: \"Certamente tenho visto a aflição do meu povo que está no Egito, e tenho ouvido o seu clamor\" (v. 7). Antes de pedir qualquer coisa a Moisés, Deus mostra que já viu, já ouviu e já conhece as dores. Só então vem o envio: \"Venha agora, portanto, e eu o enviarei a Faraó\" (v. 10). O chamado não começa na capacidade de Moisés. Começa na compaixão de Deus.",
+    "A resposta de Moisés é a que muitos de nós daríamos: \"Quem sou eu\" (v. 11). Deus não discute o tamanho dele. Responde com outra coisa: \"Certamente eu estarei com você\" (v. 12). A pergunta de Moisés olha para si mesmo, e a resposta de Deus olha para a presença. Gideão faz algo parecido em Juízes: diz que é o menor da casa do pai, e ouve a mesma promessa (Jz 6:15-16). A desculpa mais frágil costuma ser a que mede o chamado só pela nossa força. Isso não apaga o medo, mas muda de onde ele recebe a resposta."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JDG",
+      6,
+      15,
+      16
+     ],
+     "texto": "Gideão diz que sua família é a mais pobre e que ele é o menor na casa do pai. O SENHOR responde: \"Certamente eu estarei com você\", as mesmas palavras dadas a Moisés."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      14,
+      14
+     ],
+     "texto": "Logo depois da passagem, Moisés pergunta o nome de Deus e ouve: \"EU SOU O QUE SOU\". A promessa de presença ganha um nome que sustenta o envio."
+    },
+    {
+     "ref": [
+      "JOS",
+      1,
+      9,
+      9
+     ],
+     "texto": "Deus manda Josué ser forte e corajoso e diz que o SENHOR está com ele \"por onde quer que você andar\". A presença de Deus também é o fundamento de um chamado que assusta."
+    },
+    {
+     "ref": [
+      "MAT",
+      28,
+      20,
+      20
+     ],
+     "texto": "Jesus envia os discípulos e promete: \"Eis que estou com vocês sempre, até o fim dos tempos\". O envio acompanhado de presença continua no Novo Testamento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Êxodo 3, o texto diz que a sarça ardia e não era consumida (v. 2). O texto não explica como isso acontece. Muitos leitores veem aí um sinal da presença de Deus que não destrói quem se aproxima, mas é uma interpretação, e o texto deixa o sentido em aberto."
+   },
+   "pergunta": "Que desculpa você usa para não começar algo importante? E se a promessa \"eu estarei com você\" fosse verdadeira, qual delas ficaria mais frágil?",
+   "pergunta_grupo": "Por que Deus responde à pergunta \"quem sou eu\" falando de presença e não de qualidades? O que isso muda na forma como vemos nossos chamados?",
+   "pratica": "Escreva em um papel a desculpa mais forte que você tem para adiar algo importante. Ao lado, copie Êx 3:12: \"Certamente eu estarei com você\". Dê hoje um primeiro passo pequeno.",
+   "oracao": "Senhor, tu vês, ouves e conheces as dores do teu povo. Quando eu disser \"quem sou eu?\", lembra-me de que a tua presença basta. Dá-me coragem para o primeiro passo e reverência para caminhar contigo. Amém.",
+   "frase": "Certamente eu estarei com você. (Êx 3:12)",
+   "chave": [
+    "EXO",
+    3,
+    12
+   ]
+  },
+  {
+   "titulo": "Viver no exílio",
+   "passagem": [
+    "JER",
+    29,
+    4,
+    14
+   ],
+   "chave": [
+    "JER",
+    29,
+    7
+   ],
+   "apoio": [
+    [
+     "1PE",
+     2,
+     11,
+     12
+    ]
+   ],
+   "abertura": "Nem todo lugar onde vivemos foi escolhido por nós. Um emprego, uma cidade, uma fase difícil. Jeremias escreve a pessoas que estavam exatamente assim e diz a elas como viver ali, sem pressa e sem fingir.",
+   "contexto": "Jeremias escreve uma carta aos que foram levados de Jerusalém para a Babilônia. Eram exilados, longe do templo e da terra que conheciam. O texto alerta contra falsos profetas e adivinhos que enganavam o povo em nome de Deus (v. 8-9). A palavra de Deus é outra: o exílio duraria setenta anos (v. 10), e a vida precisava continuar nele. Por isso vêm verbos simples do dia a dia: construir, plantar, casar, ter filhos (v. 5-6). A carta não pede que ninguém goste do exílio. Pede que as pessoas vivam nele, com Deus.",
+   "ensinamento": [
+    "A primeira ordem surpreende: \"Construam casas e habitem nelas. Plantem hortas e comam do seu fruto.\" (v. 5). Deus não manda esperar de braços cruzados, nem tratar o presente como sala de espera. Casa, horta, família e trabalho são lugares onde o chamado acontece. Propósito, aqui, tem cheiro de terra e de cozinha, e não depende de estar no lugar que sonhamos.",
+    "Depois vem algo ainda mais difícil: \"Busquem a paz da cidade para onde os fiz levar cativos, e orem ao SENHOR por ela; pois na paz dela vocês terão paz.\" (v. 7). Os exilados são chamados a orar e a trabalhar pelo bem de uma cidade que não era a sua. O chamado não se reduz a sobreviver. Inclui abençoar quem está em volta. Em 1 Pedro, os cristãos são tratados \"como a estrangeiros e peregrinos\" e convidados a manter \"uma boa conduta entre as nações\" (1Pe 2:11-12). A imagem do exílio passou a ajudar muitos leitores a pensar a vida de fé em qualquer lugar.",
+    "A promessa vem junto de uma espera: \"Quando se completarem setenta anos para a Babilônia, eu os visitarei\" (v. 10). Só depois aparece o verso mais conhecido, sobre \"pensamentos de paz, e não de mal, para dar a vocês esperança e um futuro\" (v. 11). Ele foi dito a um povo que não veria o fim do exílio tão cedo. A esperança, nesse texto, não é atalho. É a certeza de que Deus ouve, se deixa encontrar (v. 12-13) e não esquece quem está longe de casa."
+   ],
+   "palavra_chave": {
+    "termo": "Paz (hebraico shalom)",
+    "texto": "A palavra traduzida por \"paz\" nos v. 7 e 11 é shalom. Ela vai além de ausência de guerra: fala de bem-estar, inteireza e vida em ordem. Buscar o shalom da cidade é desejar que ela floresça, e não só que fique tranquila."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      137,
+      1,
+      4
+     ],
+     "texto": "O salmo dá voz à dor dos exilados: sentados junto aos rios da Babilônia, sem conseguir cantar. A carta de Jeremias responde a essa dor sem negá-la."
+    },
+    {
+     "ref": [
+      "DAN",
+      9,
+      2,
+      2
+     ],
+     "texto": "Daniel, vivendo na Babilônia, percebe nos livros o número de anos que Jeremias anunciou. Mostra como a carta foi lida e guardada pelos exilados."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus pede que seus seguidores orem \"pelos que os maltratam e os perseguem\". Como Jeremias, ele chama o povo de Deus a desejar o bem até de quem não é seu."
+    },
+    {
+     "ref": [
+      "HEB",
+      11,
+      13,
+      13
+     ],
+     "texto": "Os heróis da fé confessaram que \"eram estrangeiros e peregrinos na terra\". A vida de quem não está plenamente em casa é um fio que atravessa a Bíblia."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os ‘setenta anos’ do v. 10 são entendidos de modos diferentes. Alguns estudiosos os leem como um número aproximado, outros como um período contado a partir de certos eventos históricos. Em ambos os casos, a mensagem central é a mesma: a espera é longa, mas tem fim."
+   },
+   "pergunta": "Em que lugar ou fase que você não escolheu Deus pode estar pedindo que você construa, plante e abençoe?",
+   "pergunta_grupo": "O que muda quando entendemos o propósito como algo vivido no dia a dia, e não só em grandes missões?",
+   "pratica": "Escolha uma ação concreta pelo bem do lugar onde você está: orar pelo seu bairro, ajudar um vizinho ou cuidar de uma tarefa com mais atenção.",
+   "oracao": "Senhor, tu me conheces onde estou, mesmo neste lugar que não escolhi. Ensina-me a plantar, a construir e a desejar o bem à minha cidade. Dá-me paciência na espera e esperança no futuro que guardas. Amém.",
+   "frase": "Busquem a paz da cidade para onde os fiz levar cativos, e orem ao SENHOR por ela. (Jr 29:7)"
+  },
+  {
+   "titulo": "Eis-me aqui",
+   "passagem": [
+    "ISA",
+    6,
+    1,
+    8
+   ],
+   "apoio": [
+    [
+     "LUK",
+     5,
+     8,
+     10
+    ]
+   ],
+   "abertura": "Muita gente pensa que precisa estar pronta para ser chamada por Deus. Isaías mostra outra ordem. Primeiro ele se vê diante da santidade de Deus, depois é purificado, e só então ouve a pergunta: quem irá?",
+   "contexto": "A visão acontece \"no ano em que o rei Uzias morreu\" (v. 1). Uzias reinou por muitos anos em Judá, e sua morte deixou o povo inseguro. Nesse momento, Isaías vê outro Rei, assentado em um trono alto. Os serafins cobrem o rosto e os pés diante dele e proclamam a santidade do Senhor três vezes (v. 3). A casa se enche de fumaça e as soleiras tremem (v. 4). A cena é de temor e de reverência. Não é uma conversa casual: o profeta está diante de Deus em toda a sua grandeza.",
+   "ensinamento": [
+    "A primeira reação de Isaías não é oferecer serviço. É dizer: \"Ai de mim! Pois estou perdido, porque sou um homem de lábios impuros\" (v. 5). Ao ver a santidade de Deus, ele enxerga a si mesmo e ao seu povo com mais clareza. Note que ele não se compara com os vizinhos para sair bem na foto. Ele apenas reconhece a verdade. Essa honestidade é o ponto de partida.",
+    "Então Deus age antes que Isaías peça. Um serafim traz uma brasa do altar, toca a boca do profeta e diz: \"a sua iniquidade foi tirada, e o seu pecado perdoado\" (v. 7). Isaías não se limpou sozinho, nem prometeu melhorar. Recebeu o perdão como dom. Cristãos de diferentes tradições falam de modos distintos sobre como o perdão chega a nós, mas o texto deixa claro de onde ele vem: do altar, da iniciativa de Deus.",
+    "Só depois vem a pergunta: \"A quem enviarei, e quem irá por nós?\" (v. 8). Isaías responde: \"Eis-me aqui. Envie-me!\" A ordem importa. Quem é enviado sem ter sido perdoado carrega o peso de provar seu valor. Quem é enviado depois de perdoado vai com leveza, sabendo que a missão não é para pagar uma dívida. O chamado é um convite de quem já acolheu, não uma cobrança de quem ainda desconfia."
+   ],
+   "palavra_chave": {
+    "termo": "Santo (hebraico qadosh)",
+    "texto": "A palavra traduzida por \"Santo\" (v. 3) carrega a ideia de separado, diferente de tudo o mais. Repetida três vezes, como faz o texto, dá a ênfase máxima na linguagem hebraica. Diz que Deus é de outra ordem, e não apenas mais bondoso do que nós."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      5,
+      8,
+      10
+     ],
+     "texto": "Pedro, diante de Jesus, diz: \"sou um homem pecador\". A resposta de Jesus não é uma lista de exigências: \"Não tenha medo\". Em seguida vem o chamado para pescar homens. A mesma ordem de Isaías: reconhecimento, acolhida, missão."
+    },
+    {
+     "ref": [
+      "EXO",
+      3,
+      11,
+      12
+     ],
+     "texto": "Moisés também se sente pequeno diante do chamado e pergunta: \"Quem sou eu?\". Deus responde prometendo estar com ele. O chamado não depende da força de quem é chamado."
+    },
+    {
+     "ref": [
+      "PSA",
+      51,
+      7,
+      10
+     ],
+     "texto": "O salmista pede para ser purificado e para receber um coração limpo. É a mesma experiência de Isaías: só Deus pode limpar o que precisamos ver limpo."
+    },
+    {
+     "ref": [
+      "JER",
+      1,
+      6,
+      9
+     ],
+     "texto": "Jeremias diz que não sabe falar, e o Senhor toca a sua boca e coloca nela as suas palavras. Como em Isaías, o toque na boca prepara quem vai falar em nome de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem se esta visão é o chamado inicial de Isaías, já que aparece no capítulo 6 e não no começo do livro. Alguns a leem como o chamado original; outros, como uma renovação de missão para um tempo mais difícil."
+   },
+   "pergunta": "Que parte de você ainda acha que precisa ser consertada antes de dizer \"eis-me aqui\" a Deus?",
+   "pergunta_grupo": "Por que a ordem entre perdão e chamado muda o jeito de servir na comunidade?",
+   "pratica": "Hoje, antes de qualquer tarefa, reserve um minuto em silêncio. Diga a Deus com sinceridade onde você se sente falho. Depois leia o v. 7 devagar e receba essas palavras como ditas a você.",
+   "oracao": "Senhor, diante de ti vejo quem eu sou, e não escondo. Obrigado por tirar o que me pesa e por perdoar. Se me chamas, quero ouvir sem medo de não estar à altura. Eis-me aqui. Amém.",
+   "frase": "Eis-me aqui. Envie-me! (Is 6:8)",
+   "chave": [
+    "ISA",
+    6,
+    8
+   ]
+  },
+  {
+   "titulo": "O que Deus pede",
+   "passagem": [
+    "MIC",
+    6,
+    6,
+    8
+   ],
+   "apoio": [
+    [
+     "AMO",
+     5,
+     21,
+     24
+    ]
+   ],
+   "abertura": "Quando queremos reparar uma falha, a primeira ideia costuma ser dar algo grande: tempo, dinheiro, esforço, um gesto que todos vejam. Miqueias imagina alguém assim e mostra, em poucas palavras, o que Deus realmente pede.",
+   "contexto": "Nos versículos 1 a 5, o capítulo 6 de Miqueias abre como uma cena de tribunal: o Senhor tem uma causa contra o seu povo e entra em contenda com Israel. Ele lembra o que fez, como tirar o povo do Egito e enviar Moisés, Arão e Miriã. Nos versículos 6 e 7, alguém responde com perguntas aflitas, cada uma maior que a anterior: bezerros, milhares de carneiros, rios de azeite e até o primogênito. Pode-se ler essa escalada como a tentativa de compensar com quantidade. O versículo 8 responde com serenidade e sem lista de preços. Este é o pano de fundo geral do trecho, conforme o próprio capítulo.",
+   "ensinamento": [
+    "As perguntas dos versículos 6 e 7 têm um ritmo de escalada. Começa com “holocaustos, com bezerros de um ano”, passa a “milhares de carneiros” e chega ao “primogênito”. Pode-se ler aí a ideia de que a culpa só se resolve com um pagamento cada vez mais alto. Muita gente reconhece esse impulso: se eu fizer mais, talvez Deus se agrade. Pode-se ler a resposta de Miqueias como um convite a rever essa ideia, sem ridicularizar a pergunta.",
+    "A resposta vem em tom de lembrete: “Ele mostrou a você, ó homem, o que é bom” (v. 8). Não é um segredo a ser descoberto. Depois vêm as três coisas: “praticar a justiça, amar a misericórdia e andar humildemente com seu Deus”. A primeira é prática e pública: como tratamos os outros, sobretudo os mais fracos. A segunda toca o coração: não só ser misericordioso quando convém, mas amar a misericórdia. A terceira envolve a vida inteira: andar é algo diário, passo a passo, e humildemente reconhece que Deus é Deus e nós não.",
+    "Amós, outro profeta, diz algo parecido: Deus rejeita festas e cânticos quando falta justiça, e pede: “corra a justiça como os rios” (Am 5:24). Isso não significa que o culto seja inútil. Significa que o culto separado da vida perde o sentido. Uma boa pergunta para esta lição é: das três coisas, qual eu tenho praticado menos? Talvez seja a justiça no trabalho, a misericórdia com quem nos incomoda, ou a humildade de admitir que precisamos de Deus. Não é para sentir culpa, e sim para escolher um próximo passo."
+   ],
+   "palavra_chave": {
+    "termo": "Misericórdia (hebraico hesed)",
+    "texto": "A palavra traduzida por “misericórdia” no v. 8 costuma ser entendida como hesed, termo hebraico que frequentemente indica um amor leal, que se mantém num relacionamento mesmo quando é difícil. Por isso o texto fala em amar a misericórdia: não é só um ato isolado, é uma atitude que se cultiva."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "AMO",
+      5,
+      24,
+      24
+     ],
+     "texto": "“Corra a justiça como os rios, e a retidão como uma corrente impetuosa.” Amós usa a imagem de água abundante para dizer que a justiça deve ser constante, não ocasional."
+    },
+    {
+     "ref": [
+      "HOS",
+      6,
+      6,
+      6
+     ],
+     "texto": "Oseias traz uma ideia parecida: “eu desejo misericórdia, e não sacrifício”. São profetas de períodos próximos, segundo a tradição, e ambos apontam para o que o culto deve produzir."
+    },
+    {
+     "ref": [
+      "ISA",
+      1,
+      17,
+      17
+     ],
+     "texto": "Isaías dá exemplos concretos de buscar a justiça: socorrer o oprimido, defender o órfão e pleitear a causa da viúva. Mostra como a justiça de Miqueias 6:8 pode ganhar forma na prática."
+    },
+    {
+     "ref": [
+      "MAT",
+      23,
+      23,
+      23
+     ],
+     "texto": "Jesus fala da justiça, da misericórdia e da fé como preceitos mais importantes da lei. Ele retoma o mesmo eixo que Miqueias apontou."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      13,
+      13
+     ],
+     "texto": "Tiago diz que “a misericórdia triunfa sobre o juízo”. Ele mostra que amar a misericórdia tem peso na vida de fé."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Há leitores que veem Miqueias 6:1-8 como um ‘processo judicial’ poético: o Senhor chama os montes e as colinas para ouvir a sua acusação (v. 1-2). Nessa leitura, o versículo 8 seria o ponto em que a dúvida de quem pergunta recebe resposta. É uma interpretação, não algo que o texto afirme."
+   },
+   "pergunta": "Das três coisas pedidas, praticar a justiça, amar a misericórdia e andar humildemente, qual você tem praticado menos?",
+   "pergunta_grupo": "Como nossa comunidade pode manter juntos o culto e a justiça no dia a dia, sem separar um do outro?",
+   "pratica": "Escolha hoje uma das três coisas do v. 8 e um gesto pequeno para praticá-la: uma ligação, uma correção de rumo, uma ajuda concreta.",
+   "oracao": "Senhor, eu muitas vezes tento compensar com esforço o que só o teu amor resolve. Lembra-me do que é bom. Ensina-me a agir com justiça, amar a misericórdia e caminhar contigo com humildade. Amém.",
+   "frase": "Praticar a justiça, amar a misericórdia e andar humildemente com seu Deus. (Mq 6:8)",
+   "chave": [
+    "MIC",
+    6,
+    8
+   ]
+  },
+  {
+   "titulo": "Feitos para boas obras",
+   "passagem": [
+    "EPH",
+    2,
+    8,
+    10
+   ],
+   "chave": [
+    "EPH",
+    2,
+    10
+   ],
+   "apoio": [
+    [
+     "JAS",
+     2,
+     14,
+     17
+    ]
+   ],
+   "abertura": "Muita gente carrega a ideia de que precisa merecer o amor de Deus. Outros acham que, se tudo é dom, nada do que fazemos importa. Paulo fecha as duas portas com três versículos. Leia devagar e repare onde as obras ficam.",
+   "contexto": "Paulo escreve a cristãos de Éfeso. Antes desta passagem, ele lembra que todos estavam mortos em transgressões e pecados e que Deus agiu primeiro (Ef 2:1-5). Os versículos 8 a 10 resumem a virada: a salvação vem de Deus, não de um esforço humano. Tiago, no texto de apoio, fala a cristãos que tinham uma fé só de palavras. Os dois escrevem a pessoas diferentes, com perigos diferentes, e muitos estudiosos os leem como complementares, não rivais.",
+   "ensinamento": [
+    "Primeiro, Paulo diz de onde vem a salvação: \"pela graça vocês foram salvos por meio da fé, e isso não vem de vocês; é dom de Deus\" (v. 8). Dom não se compra nem se negocia. A fé aqui não é uma obra que fazemos, é a mão aberta que recebe. E o v. 9 explica o motivo: \"não de obras, para que ninguém se glorie\". Se a salvação fosse salário, haveria motivo para vaidade ou, ao contrário, para desespero de quem acha que nunca faz o bastante.",
+    "Depois vem a segunda metade, que muitas vezes é esquecida: \"Pois somos obra dele, criados em Cristo Jesus para as boas obras\" (v. 10). As obras saem da porta da frente como mérito e voltam pela porta dos fundos como propósito. Não são o preço da salvação, são o seu fruto. E Deus as preparou de antemão, para que andássemos nelas: há caminhos de bem já abertos. Isso tira o peso de inventar um grande chamado e devolve o olhar para o próximo gesto possível.",
+    "Tiago ajuda a ouvir o mesmo equilíbrio. Ele pergunta se uma fé sem obras pode salvar e dá o exemplo de quem diz \"Vão em paz\" a um irmão com fome, sem lhe dar o que o corpo precisa (Tg 2:16). Para ele, a fé sem obras é \"morta em si mesma\" (Tg 2:17). Cristãos de diferentes tradições explicam de formas distintas como fé e obras se relacionam na salvação, mas todos concordam em algo: a fé viva se nota no cuidado concreto."
+   ],
+   "palavra_chave": {
+    "termo": "Obra (grego poíema)",
+    "texto": "A expressão \"somos obra dele\" (v. 10) usa a palavra grega poíema, ligada ao verbo ‘fazer’. Dela vem a nossa palavra ‘poema’. Ela sugere algo feito com arte e cuidado. Antes de sermos quem faz obras, somos obra de Deus."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      3,
+      28,
+      28
+     ],
+     "texto": "Paulo afirma que o homem é justificado pela fé, \"à parte das obras da lei\". Reforça o v. 9: o que nos coloca diante de Deus não é desempenho."
+    },
+    {
+     "ref": [
+      "TIT",
+      3,
+      5,
+      5
+     ],
+     "texto": "Paulo diz que Deus nos salvou não por obras de justiça que tivéssemos feito, mas segundo a sua misericórdia. É a mesma lógica de Efésios 2: Deus toma a iniciativa."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      16,
+      16
+     ],
+     "texto": "Jesus diz que as pessoas verão as boas obras dos seus seguidores e glorificarão o Pai. As obras apontam para Deus, não para quem as faz."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      3,
+      4
+     ],
+     "texto": "Jesus ensina a fazer obras de misericórdia em secreto, sem que a mão esquerda saiba o que faz a direita. O Pai, que vê em secreto, recompensa. É um jeito de viver as boas obras sem buscar aplauso."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      6,
+      6
+     ],
+     "texto": "Paulo fala da fé que atua pelo amor. Mostra que, para ele, fé e obras de amor não se separam."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Efésios e Tiago são muitas vezes postos lado a lado como se discordassem, mas Paulo e Tiago respondem a problemas diferentes. Paulo combate a ideia de merecer a salvação; Tiago combate a fé que não muda a vida. Muitos estudiosos veem os dois como complementares."
+   },
+   "pergunta": "Em que áreas você ainda tenta merecer o amor de Deus, e como seria agir por gratidão nelas?",
+   "pergunta_grupo": "Que boas obras simples, que ninguém aplaude, nossa comunidade poderia fazer nesta semana?",
+   "pratica": "Faça hoje uma boa ação anônima: pague um café, deixe um bilhete gentil ou ajude alguém sem contar a ninguém. Depois agradeça a Deus pelo caminho preparado.",
+   "oracao": "Pai, obrigado pelo dom que não mereci. Tira de mim a pressa de provar valor e o medo de nunca bastar. Mostra-me o próximo bem que já preparaste, e que eu ande nele com alegria e em silêncio. Amém.",
+   "frase": "Somos obra dele, criados em Cristo Jesus para as boas obras. (Ef 2:10)"
+  },
+  {
+   "titulo": "Cuida das minhas ovelhas",
+   "passagem": [
+    "JHN",
+    21,
+    15,
+    19
+   ],
+   "chave": [
+    "JHN",
+    21,
+    17
+   ],
+   "apoio": [
+    [
+     "LUK",
+     22,
+     31,
+     32
+    ]
+   ],
+   "abertura": "Pedro negou conhecer Jesus três vezes. Agora o Ressuscitado o encontra à beira do lago, com o café da manhã já pronto. Repare no que ele pergunta e no que ele não pergunta.",
+   "contexto": "Esta cena acontece depois da ressurreição, junto ao mar da Galileia, onde alguns discípulos tinham pescado a noite toda. Jesus os esperava na margem e preparou a refeição. Só depois de comer ele se volta para Pedro. Na noite da prisão, Pedro havia negado Jesus três vezes. Agora Jesus faz três perguntas. Muitos leitores veem aqui um gesto de restauração: cada negação encontra uma oportunidade de resposta. Jesus também chama Pedro de ‘Simão, filho de Jonas’, como quem recomeça a conversa desde o início.",
+   "ensinamento": [
+    "A pergunta não é sobre desempenho: \"Simão, filho de Jonas, você me ama mais do que estes?\" (v. 15). Jesus não pede explicações sobre a noite da negação. Não cobra, não humilha. Ele vai ao centro: o amor. E Pedro responde com honestidade, sem prometer mais do que pode. Em outra ocasião, segundo Mateus, ele havia declarado que jamais tropeçaria, mesmo que todos os outros tropeçassem (Mt 26:33). Agora, apenas diz que tem carinho por Jesus e que Jesus sabe disso.",
+    "Depois de cada resposta vem uma tarefa: \"Alimente os meus cordeiros\" (v. 15), \"Pastoreie as minhas ovelhas\" (v. 16), \"Alimente as minhas ovelhas\" (v. 17). Repare que as ovelhas continuam sendo de Jesus: ‘as minhas’. Pedro não é dono do rebanho, é cuidador. Na terceira vez, Jesus pergunta: \"você tem carinho por mim?\" (v. 17), e o texto diz que Pedro \"entristeceu-se\". Doeu, porque lembrava a negação. Mesmo assim, ele não foge da conversa. Às vezes a cura passa por tocar no lugar onde dói, com alguém que nos ama.",
+    "Isso se liga ao que Jesus tinha dito antes da queda: \"eu orei por você, para que a sua fé não desfaleça. E você, quando tiver voltado, fortaleça os seus irmãos\" (Lc 22:32). Jesus já contava com a volta de Pedro. A falha não pegou Jesus de surpresa e não cancelou o chamado. O convite final é simples: \"Siga-me\" (v. 19). Servir começa com seguir. E a pergunta que sobra para nós é prática: quem está hoje sob o nosso cuidado?"
+   ],
+   "palavra_chave": {
+    "termo": "Amar e ter carinho (grego agapáo e phileo)",
+    "texto": "A tradução usada aqui distingue ‘amar’ de ‘ter carinho’. Nas duas primeiras perguntas, Jesus usa o verbo agapáo (‘amar’), e Pedro responde com phileo (‘ter carinho’), que fala de afeto de amigo. Na terceira, Jesus usa phileo. Há quem veja nisso um sentido especial. Outros estudiosos acham que João alterna os verbos por estilo, sem grande diferença. Por isso, vale ler a cena com cuidado, sem apoiar tudo nessa variação."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      23,
+      1,
+      1
+     ],
+     "texto": "\"O SENHOR é o meu pastor\": o salmo mostra que o próprio SENHOR é o pastor. Quem pastoreia, como Pedro, também precisa se reconhecer cuidado."
+    },
+    {
+     "ref": [
+      "EZK",
+      34,
+      11,
+      12
+     ],
+     "texto": "Deus diz que ele mesmo procurará as suas ovelhas e as buscará. Pode-se ver aqui um pano de fundo para a cena: as ovelhas que Jesus confia a Pedro continuam sendo as ovelhas do próprio Pastor."
+    },
+    {
+     "ref": [
+      "JHN",
+      10,
+      11,
+      11
+     ],
+     "texto": "Jesus se apresenta como o bom pastor, que dá a vida pelas ovelhas. O pastoreio de Pedro pode ser lido à luz desse exemplo."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      2,
+      3
+     ],
+     "texto": "Pedro exorta a pastorear o rebanho de Deus, sem agir como dominador, mas como exemplo. Pode-se ler aqui um eco do que ele viveu à beira do lago, embora o texto não faça essa ligação."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos leitores veem as três perguntas como um paralelo com as três negações. O texto, porém, não faz essa ligação de forma explícita. Por isso, é uma leitura comum e sensível, mas não uma afirmação do próprio texto."
+   },
+   "pergunta": "Onde você sente que uma falha antiga ainda lhe diz que não pode ser útil a Deus?",
+   "pergunta_grupo": "Como podemos acolher alguém que falhou, sem esconder a falha e sem humilhar a pessoa?",
+   "pratica": "Pense em uma pessoa que depende de você de algum modo: família, amigo, colega, alguém da comunidade. Hoje, faça um gesto concreto de cuidado por ela.",
+   "oracao": "Senhor, tu sabes todas as coisas, inclusive as minhas falhas. Obrigado por não me cobrares perfeição, mas amor. Cura o que ainda dói em mim e mostra quem posso cuidar hoje. Ajuda-me a te seguir. Amém.",
+   "frase": "Jesus perguntou a Pedro se tinha carinho por ele e disse: Alimente as minhas ovelhas. (Jo 21:17)"
+  }
+ ],
+ "cover": "campo",
+ "deuterocanonico": false
+}

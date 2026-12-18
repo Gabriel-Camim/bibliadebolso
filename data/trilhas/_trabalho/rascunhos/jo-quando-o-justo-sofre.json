@@ -1,0 +1,875 @@
+{
+ "slug": "jo-quando-o-justo-sofre",
+ "title": "Jó: quando o justo sofre",
+ "family": "livros",
+ "description": "Dez paradas no livro de Jó: a perda, o silêncio dos amigos, as respostas fáceis, a queixa honesta, a esperança teimosa e a voz de Deus no redemoinho.",
+ "need": "Você está sofrendo sem entender por quê, ou acompanha alguém que sofre e não sabe o que dizer.",
+ "introducao": "Jó é o livro da Bíblia que leva a sério a pergunta que todo mundo faz um dia: por que gente boa sofre? Ele não responde com uma fórmula. Começa com um homem íntegro que perde bens, filhos e saúde, segue com amigos que chegam para consolar e acabam acusando, e dá espaço a um longo grito de dor dirigido a Deus. Quando Deus finalmente fala, não explica o sofrimento, mas se mostra. Esta trilha percorre o livro em ordem, do prólogo ao desfecho, e presta atenção a duas coisas: o jeito honesto como Jó ora e o jeito errado como se pode falar de Deus diante da dor alheia. No fim, Deus diz que Jó falou dele com retidão, e os amigos não.",
+ "levar": [
+  "Saber que a Bíblia dá lugar ao lamento e à pergunta honesta, sem chamá-los de falta de fé.",
+  "Desconfiar da ideia de que todo sofrimento é castigo, e aprender a consolar sem explicar demais.",
+  "Encontrar em Deus mais uma presença do que uma explicação, como Jó no redemoinho."
+ ],
+ "category": "dor",
+ "icon": "search",
+ "colors": [
+  "#33393f",
+  "#4f5862",
+  "#ece3d3"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Jó nunca soube da conversa no começo do livro. Ele recebeu outra coisa: Deus falou com ele, e ele passou de ouvir falar a ver. Se você está no meio da dor, que este livro te dê permissão para perguntar. E se está ao lado de quem sofre, que te ensine primeiro a sentar junto.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "É de graça que Jó teme a Deus?",
+   "passagem": [
+    "JOB",
+    1,
+    1,
+    12
+   ],
+   "apoio": [],
+   "abertura": "O livro de Jó começa como uma história antiga: um homem bom, uma família grande, muitos bens. Depois a cena muda para o céu, e surge uma pergunta que atravessa o livro inteiro: por que alguém serve a Deus? Leia com essa pergunta no coração.",
+   "contexto": "Jó vive na terra de Uz, fora do povo de Israel, e o texto o apresenta como alguém \"íntegro e reto\" (v. 1). Os números são grandes e redondos: sete filhos, três filhas, milhares de animais (v. 2-3). Isso dá ao relato o tom de uma narrativa exemplar. Jó até oferece sacrifícios por seus filhos, por precaução (v. 5). Depois vem a cena celeste (v. 6-12). Estudiosos e tradições leem esse prólogo de modos diferentes: uns o tomam como relato histórico, outros como um quadro literário que prepara o debate do livro. Em ambos os casos, o foco é a pergunta sobre a fé de Jó.",
+   "ensinamento": [
+    "Na cena do céu, aparece \"Satanás\" (v. 6). Em hebraico, a palavra significa \"o acusador\", e aqui ela vem com artigo, como um papel, quase um cargo. Ele não é retratado como rival de Deus em pé de igualdade. Ele chega entre os filhos de Deus, responde quando o SENHOR pergunta e só age dentro do limite que recebe (v. 12). Cristãos de diferentes tradições entendem essa figura de modos variados, mas o texto a mostra como alguém que levanta uma suspeita.",
+    "A suspeita está numa pergunta: \"Por acaso é de graça que Jó teme a Deus?\" (v. 9). O acusador diz que Jó serve a Deus por causa da cerca de proteção e das bênçãos (v. 10). Se tudo for tirado, ele \"renunciará a você na sua face\" (v. 11). A pergunta não é só sobre Jó. Ela toca em toda fé: existe amor a Deus que não dependa de ganhar algo? O prólogo não é um retrato de Deus brincando com vidas. Ele prepara o problema que os capítulos seguintes vão discutir com dor e honestidade.",
+    "Repare também no que Deus diz de Jó antes de qualquer teste: \"não há ninguém como ele na terra\" (v. 8). A confiança nasce da relação, não de um jogo. O livro não responde logo por que o justo sofre. Ele começa fazendo uma pergunta que nos acompanha: o que sobra da nossa fé quando o benefício some? Essa pergunta pode doer, mas é feita com respeito, e o livro a leva a sério."
+   ],
+   "palavra_chave": {
+    "termo": "Satanás (hebraico ha-satan)",
+    "texto": "A palavra vem de um termo hebraico que significa \"acusador\" ou \"adversário\". No prólogo de Jó ela aparece com artigo (\"o acusador\"), o que sugere uma função na cena. Com o tempo, a palavra passou a ser usada como nome próprio, e por isso o sentido original ajuda a ler esta passagem."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ZEC",
+      3,
+      1,
+      2
+     ],
+     "texto": "Outra cena celeste em que Satanás está de pé como adversário, desta vez de Josué, o sumo sacerdote. O SENHOR o repreende. Como em Jó, o acusador aparece, mas quem tem a palavra final é Deus."
+    },
+    {
+     "ref": [
+      "JOB",
+      2,
+      3,
+      3
+     ],
+     "texto": "Deus repete que Jó \"ainda mantém a sua integridade\", mesmo depois da primeira perda. O texto diz que o ataque foi \"sem motivo\", o que reforça que o sofrimento de Jó não é castigo por algo que ele fez."
+    },
+    {
+     "ref": [
+      "MAL",
+      3,
+      14,
+      15
+     ],
+     "texto": "Aqui alguns dizem: \"É inútil servir a Deus\". É a mesma suspeita do acusador em outra forma: servir a Deus só valeria a pena se trouxesse proveito."
+    },
+    {
+     "ref": [
+      "HAB",
+      3,
+      17,
+      18
+     ],
+     "texto": "Habacuque imagina campos vazios e currais sem gado e, \"ainda assim\", diz que se alegrará no SENHOR. É o oposto da hipótese do acusador: uma fé que permanece quando as bênçãos faltam."
+    },
+    {
+     "ref": [
+      "REV",
+      12,
+      10,
+      10
+     ],
+     "texto": "O Apocalipse fala do \"acusador de nossos irmãos\", que acusa diante de Deus de dia e de noite, e que é lançado fora. Ajuda a ver que a figura do acusador tem um fim na história bíblica."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discordam sobre como ler o prólogo. Alguns o veem como um relato de fatos, outros como um quadro literário que apresenta o problema do livro. Muitos também notam que a cena celeste não aparece mais nos diálogos: Jó e seus amigos nunca sabem o que se passou no céu."
+   },
+   "pergunta": "Eu amaria a Deus se ele não me desse nada em troca? O que sobraria da minha fé?",
+   "pergunta_grupo": "Por que é difícil separar amar a Deus de esperar algo dele? Como a comunidade pode acolher quem perdeu muito sem dar respostas prontas?",
+   "pratica": "Hoje, em silêncio, agradeça a Deus por quem ele é, sem pedir nada. Se vier a vontade de pedir, anote o pedido e volte ao agradecimento.",
+   "oracao": "Deus, eu quero te amar por quem tu és, não só pelo que me dás. Tu conheces a mistura de motivos no meu coração. Cuida da minha fé quando as bênçãos faltarem e fica comigo quando eu não entender. Amém.",
+   "frase": "Por acaso é de graça que Jó teme a Deus? (Jó 1:9)",
+   "chave": [
+    "JOB",
+    1,
+    9
+   ]
+  },
+  {
+   "titulo": "O Senhor deu, o Senhor tomou",
+   "passagem": [
+    "JOB",
+    1,
+    13,
+    22
+   ],
+   "chave": [
+    "JOB",
+    1,
+    21
+   ],
+   "apoio": [],
+   "abertura": "Quatro mensageiros chegam, um atrás do outro, sem deixar Jó respirar. Em poucos minutos, tudo o que ele tinha se foi, inclusive os filhos. Antes de ouvir qualquer palavra dele, repare no que ele faz com o corpo.",
+   "contexto": "No capítulo 1, Jó é apresentado como um homem íntegro, rico e pai de dez filhos. Aqui, num só dia, o mundo dele desaba, em quatro golpes seguidos. Primeiro, os sabeus levam os bois e as jumentas e matam os servos (v. 14-15). Depois, o \"fogo de Deus\" cai do céu e queima as ovelhas e os servos (v. 16). Em seguida, os caldeus, em três bandos, levam os camelos e matam outros servos (v. 17). Por fim, um grande vento do deserto derruba a casa onde os filhos comiam juntos, e eles morrem (v. 18-19). Cada mensageiro termina com a mesma frase: \"só eu escapei para lhe contar\". O leitor sabe, pelo diálogo anterior no céu, que há uma prova em andamento. Jó não tem essa informação e sofre sem explicação.",
+   "ensinamento": [
+    "Repare na ordem do v. 20: Jó \"se levantou, rasgou o seu manto, rapou a sua cabeça, caiu por terra e adorou\". Primeiro vêm os gestos, depois a adoração. O texto não explica o que esses gestos significam, mas os leitores costumam vê-los como sinais de luto, e isso combina com a cena. Ele não esconde a dor nem a encurta. Adorar, aqui, não é fingir que está tudo bem. É cair por terra, no chão da dor, e ainda assim voltar o rosto para Deus.",
+    "Só então vêm as palavras: \"Nu saí do ventre de minha mãe, e nu retornarei para lá. O SENHOR deu, e o SENHOR tomou. Bendito seja o nome do SENHOR\" (v. 21). Jó reconhece que a vida e tudo o que ele tinha foram recebidos, não conquistados. Isso não é uma explicação para o sofrimento, e ele não diz que entendeu o porquê. É uma confissão feita no meio da dor, não depois dela. O narrador conclui: \"Em tudo isso, Jó não pecou, nem acusou Deus de injustiça\" (v. 22). Os capítulos seguintes mostrarão que Jó ainda terá muito a dizer.",
+    "Por isso, vale um cuidado. O v. 21 foi a resposta de Jó à sua própria perda, num momento de escolha pessoal. Usado como frase pronta para consolar quem acabou de perder alguém, ele pode soar como um pedido para que a pessoa pare de sofrer. Quem está de luto não precisa de um versículo que feche o assunto. Muitas vezes precisa de presença, silêncio e tempo."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ECC",
+      5,
+      15,
+      15
+     ],
+     "texto": "\"Assim como ele saiu do ventre de sua mãe, nu ele voltará como veio.\" O Eclesiastes repete a imagem de Jó: ninguém leva nada consigo, e isso muda o modo de olhar para o que se perde."
+    },
+    {
+     "ref": [
+      "1TI",
+      6,
+      7,
+      7
+     ],
+     "texto": "Paulo diz que \"nada trouxemos para o mundo\". É o mesmo chão de Jó, agora num conselho sobre não prender o coração aos bens."
+    },
+    {
+     "ref": [
+      "2SA",
+      1,
+      11,
+      12
+     ],
+     "texto": "Davi e seus homens rasgam as roupas, lamentam, choram e jejuam por Saul e Jônatas. Rasgar as roupas diante de uma perda aparece também fora do livro de Jó."
+    },
+    {
+     "ref": [
+      "GEN",
+      37,
+      34,
+      35
+     ],
+     "texto": "Jacó rasga as roupas e lamenta o filho por muitos dias, e recusa ser consolado. A Bíblia mostra o luto sem pressa, e sem pedir que ele acabe logo."
+    },
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "\"O SENHOR está perto dos que têm o coração quebrantado.\" É uma promessa de presença para quem está no chão da dor, como Jó."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O livro de Jó pertence à literatura de sabedoria do Antigo Testamento. Muitos estudiosos o leem como uma obra que enfrenta a pergunta sobre o sofrimento do justo, em vez de oferecer uma resposta rápida."
+   },
+   "pergunta": "Quando você sofre, o seu corpo e as suas lágrimas têm espaço diante de Deus, ou você corre para as palavras certas?",
+   "pergunta_grupo": "Que frases de consolo já ajudaram vocês num luto, e quais pesaram mais do que ajudaram?",
+   "pratica": "Se alguém próximo está de luto, procure essa pessoa nesta semana. Fique ao lado dela, ouça e evite oferecer explicações ou versículos prontos.",
+   "oracao": "Deus, tu vês o que perdi e o que tenho medo de perder. Eu não preciso fingir diante de ti. Recebe minhas lágrimas e meu silêncio como uma forma de oração. Fica perto de quem sofre hoje. Amém.",
+   "frase": "Jó caiu por terra e adorou. (Jó 1:20)"
+  },
+  {
+   "titulo": "Sete dias em silêncio",
+   "passagem": [
+    "JOB",
+    2,
+    7,
+    13
+   ],
+   "apoio": [
+    [
+     "ROM",
+     12,
+     15,
+     15
+    ]
+   ],
+   "abertura": "Existe uma dor que nenhuma frase alcança. Jó chegou a esse ponto, e a cena que o texto desenha é simples: um homem nas cinzas e três amigos ao lado dele. Repare no que eles fazem de melhor, e em quando isso começa a mudar.",
+   "contexto": "O livro de Jó trata do sofrimento de um homem que o próprio texto apresenta como íntegro. Nos capítulos anteriores ele já perdeu bens e filhos. Agora o corpo também é atingido: feridas dolorosas \"desde a sola do seu pé até a sua cabeça\" (v. 7). Ele se senta entre as cinzas e usa um caco de cerâmica para se raspar (v. 8). As cinzas eram sinal de luto e de humilhação. Os três amigos vêm de lugares diferentes e combinam de ir juntos para se compadecer e consolar (v. 11). O chão, o pó e o rasgar das vestes eram os gestos de luto daquele mundo.",
+   "ensinamento": [
+    "A mulher de Jó diz: \"Amaldiçoe a Deus, e morra\" (v. 9). Soa duro, e Jó a repreende. Mas vale lembrar que ela também perdeu os filhos e agora vê o marido se desfazendo diante dela. O texto não conta o que ela sentia, então não é preciso transformá-la em vilã. Pode ser a voz de alguém exausto de tanta dor, que já não suporta ver o outro sofrer. A resposta de Jó, \"Receberemos o bem da mão de Deus, e não receberemos o mal?\" (v. 10), não é uma fórmula fácil. É a fala de quem se recusa a abandonar Deus, mesmo sem entender. O narrador diz que ele não pecou com os lábios.",
+    "Então chegam os amigos. Eles levantam os olhos de longe e não o reconhecem (v. 12). A dor mudou tanto o rosto de Jó que o choro vem antes de qualquer palavra. Eles rasgam o manto, lançam pó sobre a cabeça e se sentam com ele no chão. E o texto diz: \"ninguém lhe disse uma palavra, pois viam que o seu sofrimento era muito grande\" (v. 13). Sete dias e sete noites de presença sem discurso. Essa é a melhor parte do que fizeram. Não explicaram, não corrigiram, não defenderam Deus. Ficaram.",
+    "Paulo resume esse gesto em poucas palavras: \"Chorem com os que choram\" (Rm 12:15). Chorar com alguém é aceitar não resolver a dor dele. Nos próximos capítulos os amigos vão falar, e é aí que as coisas se complicam. Mas essa primeira semana fica como um modelo: às vezes, amar é sentar no chão ao lado de quem sofre e deixar o silêncio fazer o seu trabalho."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ECC",
+      3,
+      7,
+      7
+     ],
+     "texto": "O texto diz que há \"tempo de rasgar\" e \"tempo de calar, e tempo de falar\". Os sete dias de Jó mostram um tempo de calar: antes de qualquer conselho, a dor pede presença."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      19,
+      19
+     ],
+     "texto": "Tiago pede que cada um seja \"pronto para ouvir, tardio para falar\". Na primeira semana, os amigos de Jó vivem exatamente isso."
+    },
+    {
+     "ref": [
+      "EZK",
+      3,
+      15,
+      15
+     ],
+     "texto": "Ezequiel conta que se sentou \"atônito entre eles por sete dias\". Também ali, o gesto de ficar junto, sem muitas palavras, é uma forma de tomar parte na dor de outros."
+    },
+    {
+     "ref": [
+      "JOB",
+      16,
+      2,
+      5
+     ],
+     "texto": "Mais adiante Jó chama os amigos de \"consoladores miseráveis\". O contraste importa: o silêncio inicial acolhia, e as palavras que vieram depois feriram."
+    },
+    {
+     "ref": [
+      "2CO",
+      1,
+      3,
+      4
+     ],
+     "texto": "Paulo diz que Deus nos consola \"para que possamos consolar os que passam por qualquer aflição\". Consolar, então, não nasce de respostas prontas, mas do consolo que se recebeu."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Muitos estudiosos notam que os sete dias de silêncio contrastam com os longos discursos que vêm depois no livro. O silêncio é a parte em que os amigos mais acertam; quando começam a explicar o sofrimento de Jó, o próprio livro os critica."
+   },
+   "pergunta": "Quando alguém sofre perto de você, o que costuma vir primeiro: uma explicação ou a presença? Por quê?",
+   "pergunta_grupo": "Qual foi uma ocasião em que a presença silenciosa de alguém lhe fez bem? O que essa pessoa fez, ou deixou de fazer?",
+   "pratica": "Pense em alguém que está sofrendo. Esta semana, visite ou ligue sem levar conselhos. Escute, fique um tempo junto e, se for natural, chore com a pessoa.",
+   "oracao": "Deus, tu conheces as dores que não cabem em palavras. Ensina-me a ficar ao lado de quem sofre, sem pressa de explicar. Consola os que estão nas cinzas hoje, e faz de mim presença que acolhe. Amém.",
+   "frase": "Ninguém lhe disse uma palavra, pois viam que o seu sofrimento era muito grande. (Jó 2:13)",
+   "chave": [
+    "JOB",
+    2,
+    13
+   ]
+  },
+  {
+   "titulo": "Quem jamais pereceu sendo inocente?",
+   "passagem": [
+    "JOB",
+    4,
+    1,
+    11
+   ],
+   "apoio": [
+    [
+     "JHN",
+     9,
+     1,
+     3
+    ]
+   ],
+   "abertura": "Depois do grito de Jó no capítulo 3, alguém precisa falar. Elifaz fala, e começa bem. Mas a conversa logo muda de rumo: de consolo para explicação. Leia prestando atenção em quando o amigo deixa de acompanhar a dor e passa a julgá-la.",
+   "contexto": "Jó perdeu bens, filhos e saúde, e no capítulo 3 amaldiçoou o dia em que nasceu. Três amigos tinham chegado para ficar ao lado dele. Elifaz, o temanita, é o primeiro a falar. O livro de Jó é, em grande parte, uma série de discursos em forma de poesia. Nele, Jó e os amigos discutem o porquê do sofrimento. Elifaz começa com cortesia e até elogia Jó (v. 3-4). Mas o ponto central do discurso é outro: uma teoria sobre como Deus age no mundo. Para entender a lição, vale lembrar o que o leitor sabe desde os primeiros capítulos e Elifaz não sabe: Jó é descrito como alguém íntegro, e o seu sofrimento não nasceu de uma falta que ele tenha cometido.",
+   "ensinamento": [
+    "Elifaz começa lembrando o que Jó fez pelos outros: \"você instruiu a muitos, você fortaleceu as mãos fracas\" (v. 3). Há ternura ali. Mas o elogio vira cobrança: \"agora que isso chega a você, você desfalece\" (v. 5). Quem era forte para consolar agora é tratado como alguém que não pratica o que ensinava. A dor de Jó passa a ser vista como falha de fé. Em seguida vem a pergunta que carrega a teoria: \"quem jamais pereceu sendo inocente? Ou onde os retos foram destruídos?\" (v. 7).",
+    "A ideia é: quem semeia mal colhe mal. Elifaz diz que viu isso: \"aqueles que lavram a iniquidade e semeiam a aflição, colhem o mesmo\" (v. 8). As imagens dos leões quebrados e dispersos (v. 10-11) reforçam o quadro de que os violentos caem. Esse raciocínio atrai porque dá controle. Se o sofrimento tem causa, basta evitar a causa para ficar seguro. E dá explicação: quem sofre deve ter feito algo. É uma ideia confortável para quem está de fora. Só que o argumento tem um buraco: ele parte de ‘os maus sofrem’ e conclui que ‘quem sofre é mau’. O livro inteiro contesta esse salto, e o próprio Jó vai responder que a vida nem sempre funciona assim.",
+    "Séculos depois, os discípulos de Jesus fazem a mesma pergunta diante de um cego de nascença: \"quem pecou: este homem ou seus pais?\" (Jo 9:2). Jesus recusa os dois lados: \"Nem este homem pecou nem seus pais\" (Jo 9:3). Ele não oferece outra causa para fechar a conta. Muda a pergunta: em vez de procurar culpados, olha para o que Deus pode fazer ali. Isso não dá resposta a todo sofrimento, mas tira do sofredor o peso de uma sentença que ninguém tinha o direito de dar."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "LUK",
+      13,
+      1,
+      5
+     ],
+     "texto": "Jesus pergunta se os galileus mortos e as vítimas da torre de Siloé eram \"mais pecadores\" ou \"mais culpados\" que os outros, e responde \"não\". É a mesma recusa da lógica de Elifaz: a tragédia não prova que a vítima foi pior."
+    },
+    {
+     "ref": [
+      "PRO",
+      22,
+      8,
+      8
+     ],
+     "texto": "\"Quem semeia a injustiça colhe a desgraça.\" O provérbio expressa uma verdade geral, e Elifaz a usa. O erro dele está em aplicá-la como regra para explicar o caso de Jó."
+    },
+    {
+     "ref": [
+      "GAL",
+      6,
+      7,
+      7
+     ],
+     "texto": "\"Tudo o que o homem semear, isso também colherá.\" O princípio é verdadeiro, mas é um aviso sobre as escolhas de cada um. Não é um método para diagnosticar o sofrimento do outro."
+    },
+    {
+     "ref": [
+      "JOB",
+      6,
+      14,
+      15
+     ],
+     "texto": "Jó responde dizendo que ao aflito o amigo deveria mostrar bondade, e que seus irmãos agiram \"como um riacho\" que desaparece. Ele sentiu a explicação de Elifaz como abandono, não como apoio."
+    },
+    {
+     "ref": [
+      "JOB",
+      21,
+      7,
+      9
+     ],
+     "texto": "Jó contesta a teoria perguntando por que os ímpios \"continuam vivos, envelhecem\" e têm casas \"seguras e livres do medo\". A experiência mostra que a conta de Elifaz nem sempre fecha."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "No fim do livro, Deus diz que os amigos de Jó não falaram corretamente a respeito dele. Por isso, muitos leitores entendem que os discursos de Elifaz e dos outros não devem ser lidos como ensino direto do livro, mas como a posição que o livro discute e corrige."
+   },
+   "pergunta": "Que frases eu já disse a alguém em sofrimento que soavam mais como sentença do que como consolo?",
+   "pergunta_grupo": "Por que é tão tentador explicar o sofrimento do outro? O que podemos fazer em vez de explicar?",
+   "pratica": "Pense em alguém que está sofrendo agora. Em vez de procurar uma explicação, ofereça hoje presença: uma visita, uma mensagem curta, um tempo de escuta sem conselhos.",
+   "oracao": "Deus, guarda minha boca de sentenças apressadas. Quando alguém sofrer perto de mim, ensina-me a ficar, ouvir e cuidar. E quando eu mesmo sofrer, lembra-me de que a dor não é prova de que me abandonaste. Amém.",
+   "frase": "Quem jamais pereceu sendo inocente? (Jó 4:7)",
+   "chave": [
+    "JOB",
+    4,
+    7
+   ]
+  },
+  {
+   "titulo": "Não ficarei calado",
+   "passagem": [
+    "JOB",
+    7,
+    11,
+    21
+   ],
+   "apoio": [
+    [
+     "PSA",
+     8,
+     4,
+     4
+    ]
+   ],
+   "abertura": "Muita gente aprende que, diante de Deus, só se pode falar bonito. Jó faz outra coisa. Ele abre a boca e diz o que sente, sem enfeite. Se você está num tempo pesado, leia com calma e vá no seu ritmo.",
+   "contexto": "Jó perdeu bens, filhos e saúde. Seus amigos vieram consolá-lo, mas até aqui o diálogo tem sido de discursos e explicações. Neste trecho, Jó deixa de falar sobre Deus com os amigos e passa a falar diretamente com Deus. O tom é cru: noites sem descanso, sonhos que assustam, cansaço da própria vida. Em Jó 7:17, ele toma uma pergunta que o Salmo 8:4 faz com admiração, \"o que é o homem\", e a vira do avesso. No salmo, o espanto é com o cuidado de Deus. Em Jó, o peso é de quem se sente vigiado demais e pede um respiro.",
+   "ensinamento": [
+    "Jó começa assim: \"Portanto, não ficarei calado. Falarei na angústia do meu espírito. Me queixarei na amargura da minha alma.\" (v. 11). Ele não promete falar com serenidade. Promete falar com verdade. Depois descreve a noite: a cama que deveria consolar, e os sonhos e visões que o assustam (v. 13-14). Quem já passou por noites assim reconhece a cena. O texto não faz de conta que a dor é pequena.",
+    "No v. 17, vem a paródia do Salmo 8. O salmista olha o céu e se admira de Deus lembrar do ser humano. Jó sente esse olhar como peso: \"Até quando você não desviará de mim o olhar, nem me deixará em paz\" (v. 19). Ele chega a dizer: \"Eu detesto a minha vida\" (v. 16). É uma oração amarga, e a Bíblia a guarda sem corrigi-la. Isso não quer dizer que cada frase de Jó seja a resposta final sobre Deus. Quer dizer que a dor falada diante de Deus tem lugar nas Escrituras.",
+    "Repare para quem Jó fala. Ele pergunta: \"Por que você não perdoa a minha desobediência?\" (v. 21). Mesmo reclamando, ele diz \"você\". A queixa ainda é endereçada. Continuar falando com Deus, até para reclamar, é uma forma de não largá-lo. E falar com Deus não substitui outros cuidados: se a dor está muito grande, ou se pensamentos de morte aparecem, procure agora alguém de confiança, um líder da sua comunidade, um médico ou um psicólogo. No Brasil, o CVV atende pelo telefone 188, a qualquer hora. Pedir ajuda também faz parte do cuidado."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      144,
+      3,
+      4
+     ],
+     "texto": "Este salmo faz a mesma pergunta, \"o que é o homem\", e lembra que o homem \"é como um sopro\". Jó diz algo próximo: \"os meus dias são apenas um sopro\" (7:16). A mesma pergunta pode ser feita com espanto ou com cansaço."
+    },
+    {
+     "ref": [
+      "PSA",
+      6,
+      6,
+      7
+     ],
+     "texto": "O salmista diz: \"Todas as noites inundo a minha cama\". É a mesma noite sem alívio de Jó, agora em forma de oração. Mostra que chorar diante de Deus tem lugar na Bíblia."
+    },
+    {
+     "ref": [
+      "PSA",
+      13,
+      1,
+      2
+     ],
+     "texto": "\"Até quando, SENHOR?\" é uma queixa que continua dirigida a Deus. Como Jó, o salmista reclama sem deixar de falar com ele."
+    },
+    {
+     "ref": [
+      "PSA",
+      39,
+      12,
+      13
+     ],
+     "texto": "\"Oh, poupa-me, para que eu recupere as forças\". É um pedido de descanso parecido com o de Jó, feito em forma de súplica ao próprio Deus."
+    },
+    {
+     "ref": [
+      "1KI",
+      19,
+      4,
+      5
+     ],
+     "texto": "Elias, esgotado, pede a morte. A resposta que vem é um toque e uma ordem simples: \"Levante-se e coma!\". Mostra que o cuidado de Deus pode chegar por meios bem concretos, como descanso e alimento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos debatem o tom das palavras de Jó neste trecho. Muitos leem o v. 17 como paródia consciente do Salmo 8, mas outros veem apenas um eco da mesma linguagem. Em ambas as leituras, a pergunta ‘o que é o homem’ ganha um sentido bem diferente do salmo."
+   },
+   "pergunta": "O que você tem guardado em silêncio que poderia dizer a Deus, com suas próprias palavras e sem enfeite?",
+   "pergunta_grupo": "Como nossa comunidade pode ouvir alguém que reclama de Deus sem corrigi-lo depressa nem se afastar?",
+   "pratica": "Escreva uma oração de três linhas sem filtrar nada, começando com ‘Deus, hoje eu sinto...’. Depois, conte a uma pessoa de confiança como você está. Se a dor for muito grande, procure ajuda profissional.",
+   "oracao": "Deus, hoje não tenho palavras bonitas. Tenho cansaço, medo e perguntas. Escuta-me assim mesmo. Que eu não me feche no silêncio. Mostra-me alguém que possa me ouvir e cuidar de mim. Amém.",
+   "frase": "Não ficarei calado. Falarei na angústia do meu espírito. (Jó 7:11)",
+   "chave": [
+    "JOB",
+    7,
+    11
+   ]
+  },
+  {
+   "titulo": "Eu sei que o meu Redentor vive",
+   "passagem": [
+    "JOB",
+    19,
+    13,
+    27
+   ],
+   "chave": [
+    "JOB",
+    19,
+    25
+   ],
+   "apoio": [],
+   "abertura": "Quase tudo foi tirado de Jó: filhos, bens, saúde e agora a companhia. Neste capítulo, ele está sozinho no fundo do poço. É justamente ali que sai dos seus lábios uma das frases mais ousadas da Bíblia. Leia devagar e repare no contraste.",
+   "contexto": "Jó está sentado entre as cinzas, doente, e três amigos tentam explicar o seu sofrimento. Eles insistem que ele deve ter pecado. Nos capítulos anteriores, Jó já reclamou da dor e da suspeita. Aqui ele descreve o abandono em círculos que vão se fechando: irmãos, parentes, amigos íntimos, servos, a esposa e até crianças pequenas (v. 13-19). Na cultura antiga, a família e a casa eram proteção e identidade. Perder tudo isso era perder o lugar no mundo. Em seguida, Jó pede piedade aos amigos (v. 21) e deseja que suas palavras sejam gravadas na rocha para sempre (v. 23-24). É desse desejo de ser ouvido e justificado que nasce a afirmação do v. 25.",
+   "ensinamento": [
+    "Os versículos 13 a 20 não têm pressa em consolar. Jó chama as coisas pelo nome: \"Chamo o meu servo, e ele não me responde\" (v. 16). Ele não finge força. A Bíblia deixa esse lamento aparecer inteiro, sem corrigi-lo logo. Isso diz algo sobre a fé: ela cabe na boca de quem está ferido, e pode falar de solidão sem vergonha. Note também que ele atribui a dor a Deus: \"a mão de Deus me tocou\" (v. 21). Jó ainda se dirige a Deus, mesmo quando não o compreende.",
+    "Então vem a virada: \"Mas quanto a mim, eu sei que o meu Redentor vive. E no fim, ele se levantará sobre a terra\" (v. 25). A palavra hebraica por trás de 'Redentor' (go'el) remete ao parente resgatador, que defendia a família, comprava de volta uma terra perdida ou protegia um parente em apuros. Rute é o exemplo mais conhecido, e as mulheres de Belém louvam a Deus por não deixar Noemi sem um resgatador (Rt 4:14). Jó, sem parentes que o defendam, apela para alguém que o defenda de fora: Deus mesmo, como seu parente e advogado.",
+    "Os versículos 26 e 27 são difíceis, e as traduções divergem. A expressão \"em minha carne\" também pode ser lida como 'sem a minha carne' ou 'fora da minha carne'. Por isso, leitores entendem de modos diferentes. Alguns veem aqui a esperança de ser declarado inocente ainda em vida. Muitos cristãos, de diferentes tradições, leem como esperança de ressurreição: ver a Deus depois que a pele for destruída. As duas leituras concordam num ponto: Jó espera um encontro, e quer ver a Deus, \"não como um estranho\" (v. 27). Ele que se sentia estranho a todos espera ser reconhecido por Deus."
+   ],
+   "palavra_chave": {
+    "termo": "Redentor (hebraico go'el)",
+    "texto": "O termo go'el designa o parente próximo que assumia a defesa e o resgate de alguém da família. Na Lei, ele podia recomprar uma propriedade vendida por necessidade ou socorrer um parente em apuros. O mesmo termo aparece em Rute e é usado por Isaías para falar de Deus (Is 41:14). Em Jó, ele ganha um tom pessoal: é o meu Redentor."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "RUT",
+      4,
+      14,
+      14
+     ],
+     "texto": "As mulheres louvam a Deus porque Noemi não ficou \"sem um resgatador\". É a mesma ideia do parente que defende. Jó, abandonado pela família, espera esse papel de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      31,
+      11,
+      12
+     ],
+     "texto": "O salmista diz que virou motivo de desprezo e que aqueles que o viam na rua fugiam dele. É uma dor muito parecida com a de Jó, o que mostra que o abandono é uma experiência que a Bíblia reconhece."
+    },
+    {
+     "ref": [
+      "ISA",
+      41,
+      14,
+      14
+     ],
+     "texto": "Deus diz a Israel: \"O seu Redentor é o Santo de Israel.\" Isaías usa a mesma palavra de Jó para o Redentor e a aplica a Deus, que ajuda quem se sente pequeno como um verme."
+    },
+    {
+     "ref": [
+      "PSA",
+      27,
+      10,
+      10
+     ],
+     "texto": "\"Quando meu pai e minha mãe me abandonarem, então o SENHOR me acolherá.\" O salmo responde ao vazio descrito por Jó: quando a família falha, Deus continua."
+    },
+    {
+     "ref": [
+      "1JN",
+      3,
+      2,
+      2
+     ],
+     "texto": "João diz que \"o veremos como ele é\". É a esperança de ver Deus que Jó expressa com seus olhos, e muitos cristãos leem as duas passagens juntas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os v. 25-27 estão entre os trechos mais discutidos do livro. Há quem leia como esperança de ser inocentado ainda em vida e quem leia como esperança de ressurreição. Muitos cristãos ligam o texto à ressurreição, e a música e a liturgia o usam assim. Entre os estudiosos, porém, a interpretação continua em debate."
+   },
+   "pergunta": "Onde você encontra esperança quando todos parecem ter ido embora?",
+   "pergunta_grupo": "Como podemos ser presença para quem está sozinho no sofrimento, sem tentar explicar a dor dessa pessoa?",
+   "pratica": "Pense em alguém que talvez se sinta abandonado hoje. Mande uma mensagem curta ou faça uma visita, sem conselhos nem explicações. Só diga que está por perto.",
+   "oracao": "Deus, quando me sinto sozinho, lembra-me de que tu não te afastas. Ensina-me a dizer a verdade da minha dor sem perder a esperança. Que eu confie no Redentor que vive e me faça presença para quem está só. Amém.",
+   "frase": "Eu sei que o meu Redentor vive. (Jó 19:25)"
+  },
+  {
+   "titulo": "Onde se acha a sabedoria?",
+   "passagem": [
+    "JOB",
+    28,
+    12,
+    28
+   ],
+   "apoio": [
+    [
+     "PRO",
+     3,
+     13,
+     15
+    ]
+   ],
+   "abertura": "Depois de tantos debates, o livro de Jó faz uma pausa. Entra um poema calmo, quase uma respiração. Ele faz uma pergunta que serve para qualquer pessoa: onde se encontra a sabedoria de verdade?",
+   "contexto": "Até aqui, Jó e seus amigos discutiram por que o justo sofre, cada um com sua explicação. O capítulo 28 começa de outro modo: descreve mineradores que cavam longe de onde as pessoas vivem e acham prata, ouro, ferro e cobre (v. 1-4). O ser humano é capaz de ir fundo na terra. Mas o poema vira a página e pergunta se a mesma habilidade alcança a sabedoria. A resposta é não. Muitos estudiosos veem aqui uma pausa que prepara o ouvinte para a fala de Deus, que virá mais adiante no livro.",
+   "ensinamento": [
+    "O poema repete a pergunta duas vezes: \"Onde se achará a sabedoria? Onde está o lugar do entendimento?\" (v. 12) e \"De onde, então, vem a sabedoria?\" (v. 20). Em seguida, vai descartando lugares. \"O abismo diz: ‘Não está em mim.’ O mar diz: ‘Não está comigo.’\" (v. 14). Nem o dinheiro resolve: \"Não pode ser comprada com ouro\" (v. 15). A lista de pedras preciosas (v. 16-19) mostra que nenhum tesouro se compara a ela. O que o ser humano sabe extrair da terra não basta aqui.",
+    "Então a virada: \"Deus entende o seu caminho, e ele conhece o seu lugar\" (v. 23). Ele olha até os confins da terra, estabelece a força do vento e mede as águas (v. 24-25). Quando decretou a chuva e o caminho do relâmpago, \"então ele a viu, e a declarou\" (v. 26-27). A sabedoria não é uma coisa que a gente conquista por esforço. Ela pertence a Deus, e quem a quer precisa se aproximar dele.",
+    "O poema termina com uma frase simples, dita ao ser humano: \"o temor do Senhor, isso é a sabedoria. Apartar-se do mal é o entendimento\" (v. 28). Temor, aqui, não é pavor. É reconhecer quem Deus é e quem somos nós. Para Jó, que quer respostas, isso é um convite à humildade. Não promete explicar o sofrimento. Indica o lugar certo para olhar: diante de Deus, com confiança e sem pressa de entender tudo."
+   ],
+   "palavra_chave": {
+    "termo": "Temor (hebraico yirah)",
+    "texto": "A palavra traduzida por \"temor\" (v. 28) pode indicar medo, mas na sabedoria bíblica costuma significar reverência: levar Deus a sério e viver à luz disso. É o ponto de partida de quem quer aprender, não um peso de culpa."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JOB",
+      28,
+      1,
+      4
+     ],
+     "texto": "O começo do poema mostra o ser humano abrindo poços e achando prata e ouro escondidos. O contraste prepara a pergunta: se ele chega tão fundo na terra, por que não alcança a sabedoria da mesma forma?"
+    },
+    {
+     "ref": [
+      "PSA",
+      111,
+      10,
+      10
+     ],
+     "texto": "\"O temor do SENHOR é o princípio da sabedoria.\" O salmo repete a conclusão de Jó 28:28 em outras palavras e mostra que o temor é o começo do caminho, não o fim."
+    },
+    {
+     "ref": [
+      "PRO",
+      8,
+      10,
+      11
+     ],
+     "texto": "\"A sabedoria é melhor do que os rubis.\" Provérbios diz o mesmo que o poema de Jó: nenhum bem que se possa desejar se compara a ela."
+    },
+    {
+     "ref": [
+      "JAS",
+      1,
+      5,
+      5
+     ],
+     "texto": "Tiago diz que quem precisa de sabedoria deve pedi-la a Deus, que \"dá generosamente a todos, sem censurar\". Se a sabedoria não se compra, ela pode ser pedida."
+    },
+    {
+     "ref": [
+      "DEU",
+      29,
+      29,
+      29
+     ],
+     "texto": "\"As coisas encobertas pertencem ao SENHOR, o nosso Deus; mas as coisas reveladas pertencem a nós.\" Ajuda a viver com o que não entendemos sem abandonar o que já foi dado."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem quem fala no capítulo 28. Alguns o leem como a voz de Jó, outros como um poema do autor do livro colocado entre os discursos. De qualquer modo, quase todos concordam que ele funciona como uma pausa antes de Jó voltar a falar e de Deus responder."
+   },
+   "pergunta": "Onde você tem procurado respostas que só podem vir com humildade diante de Deus?",
+   "pergunta_grupo": "Que diferença há entre acumular conhecimento e ter sabedoria? O que o poema sugere sobre isso?",
+   "pratica": "Escolha hoje uma pergunta que você não consegue resolver. Em vez de insistir, leia Jó 28:28 devagar e entregue essa pergunta a Deus em uma frase.",
+   "oracao": "Deus, tu conheces o caminho da sabedoria e eu não. Livra-me da pressa de entender tudo. Ensina-me a te reconhecer, a me afastar do mal e a esperar em ti com humildade. Amém.",
+   "frase": "O temor do Senhor, isso é a sabedoria. (Jó 28:28)",
+   "chave": [
+    "JOB",
+    28,
+    28
+   ]
+  },
+  {
+   "titulo": "Onde você estava?",
+   "passagem": [
+    "JOB",
+    38,
+    1,
+    18
+   ],
+   "chave": [
+    "JOB",
+    38,
+    4
+   ],
+   "apoio": [
+    [
+     "PSA",
+     104,
+     5,
+     9
+    ]
+   ],
+   "abertura": "Depois de muitos capítulos de perguntas, de amigos que explicam demais e de um homem que quer ser ouvido, Deus fala. Ele não dá a explicação que Jó pedia. Leia com atenção o que ele faz no lugar: pergunta, e mostra um mundo inteiro.",
+   "contexto": "Jó perdeu bens, filhos e saúde. Ele pediu repetidas vezes que Deus aparecesse e respondesse. Seus amigos tentaram explicar o sofrimento como castigo, e no fim do livro o próprio Deus os repreende (Jó 42:7). Agora Deus responde \"do meio do redemoinho\" (v. 1), uma imagem de poder, mas também de presença: ele veio. Os versículos que seguem usam a linguagem de um construtor que mede, assenta pedras e põe portas no mar. O discurso continua por vários capítulos, e a lição de hoje é só o começo.",
+   "ensinamento": [
+    "A primeira fala de Deus tem um tom firme: \"Quem é este que obscurece o conselho com palavras sem conhecimento?\" (v. 2). Mas repare no que o texto não diz. Nestes versículos, Deus não acusa Jó de pecado nem fala de castigo. Ele o chama para ficar de pé: \"Prepare-se como homem\" (v. 3). Jó queria um encontro, e recebe um encontro, ainda que de um jeito que ele talvez não esperasse. Uma leitura possível é ver nas perguntas de Deus uma conversa, mais do que uma sentença, embora a repreensão do v. 2 também esteja ali.",
+    "Depois vêm as perguntas: \"Onde você estava quando lancei os fundamentos da terra?\" (v. 4). A terra aparece como uma obra com medidas, linha e pedra angular (v. 5-6). E no centro está um detalhe belo: \"as estrelas da manhã cantavam juntas, e todos os filhos de Deus davam gritos de alegria\" (v. 7). A criação nasce entre cantos. O mar também ganha cuidado: tem portas, trancas e um limite (v. 8-11), e Deus o veste com nuvens e o envolve em densa escuridão (v. 9). O Salmo 104:9 diz algo parecido, sobre um limite que as águas não podem ultrapassar. O mundo que Jó vê desabar é sustentado por alguém atento.",
+    "Então o que muda para quem sofre? Deus não diz que a dor de Jó é pequena. Ele amplia o quadro: há uma ordem, uma manhã que obedece (v. 12) e profundezas que Jó nunca percorreu (v. 16-17). Cristãos de diferentes tradições leem esse discurso de modos variados. Uma leitura possível é que ele responde menos ao ‘porquê’ e mais ao ‘com quem’. Jó não ganha uma explicação, ganha a certeza de que o mundo não está solto. A dor continua real, mas deixa de ser o único horizonte."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      40,
+      12,
+      12
+     ],
+     "texto": "\"Quem mediu as águas na concha da sua mão\" faz perguntas parecidas com as do redemoinho. Isaías usa a imensidão da criação para consolar, não para esmagar."
+    },
+    {
+     "ref": [
+      "PRO",
+      8,
+      27,
+      29
+     ],
+     "texto": "Aqui se diz que Deus \"deu ao mar o seu limite\" e marcou os fundamentos da terra. É a mesma cena de Jó 38, vista como obra feita com sabedoria."
+    },
+    {
+     "ref": [
+      "JER",
+      5,
+      22,
+      22
+     ],
+     "texto": "Deus diz que \"coloquei a areia como limite do mar\", e as ondas, ainda que rujam, não podem ultrapassá-lo. Combina com o mar contido por portas e trancas."
+    },
+    {
+     "ref": [
+      "PSA",
+      33,
+      6,
+      9
+     ],
+     "texto": "\"Ele ajunta as águas do mar como num monte; ele guarda as profundezas em depósitos.\" O salmo celebra o mesmo Deus que guarda o mar com cuidado."
+    },
+    {
+     "ref": [
+      "MRK",
+      4,
+      39,
+      41
+     ],
+     "texto": "Jesus diz ao mar: \"Paz! Aquiete-se!\" e os discípulos perguntam quem ele é. Para quem lê Jó, a pergunta ecoa: quem tem autoridade sobre o mar?"
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "No v. 7, ‘estrelas da manhã’ aparece em paralelo com ‘filhos de Deus’. Alguns leitores veem aí seres celestes, como anjos, que celebram a criação. Outros veem as próprias estrelas personificadas, numa imagem poética. O texto não resolve a questão, e a imagem de louvor fica clara nos dois casos."
+   },
+   "pergunta": "O que muda em você ao imaginar a sua dor dentro de um mundo que Deus sustenta com cuidado, sem que ela seja chamada de pequena?",
+   "pergunta_grupo": "Como podemos ajudar alguém que sofre a ampliar o olhar sem dizer que a dor dele não importa?",
+   "pratica": "Hoje, olhe para o amanhecer ou para o céu por um minuto. Leia o v. 7 em voz baixa e diga a Deus uma dor sua, sem pedir explicação.",
+   "oracao": "Senhor, tu falaste a Jó no meio do redemoinho, e eu também quero ouvir. Não me deixes sozinho com perguntas que não consigo resolver. Amplia o meu olhar sem apagar a minha dor. Ensina-me a confiar no mundo que tu sustentas. Amém.",
+   "frase": "Onde você estava quando lancei os fundamentos da terra? (Jó 38:4)"
+  },
+  {
+   "titulo": "Agora os meus olhos te veem",
+   "passagem": [
+    "JOB",
+    42,
+    1,
+    6
+   ],
+   "apoio": [],
+   "abertura": "Depois de capítulos de discursos, perguntas e silêncio, Jó fala de novo. A resposta dele é curta. Não tem defesa, não tem explicação do sofrimento. Tem uma frase sobre ouvir e ver que muita gente guarda por anos.",
+   "contexto": "O livro de Jó trata de um homem que sofre perdas enormes e discute com os amigos o motivo da dor. No fim, o SENHOR fala e faz perguntas a Jó, e Jó não tem como respondê-las. Agora, no capítulo 42, ele finalmente responde. Ele reconhece o poder de Deus (v. 2) e retoma duas falas que Deus tinha feito: a pergunta sobre quem encobre o conselho sem conhecimento (v. 3) e o convite para ouvir (v. 4). Jó repete essas palavras e responde a elas. É o momento em que a conversa muda de lugar.",
+   "ensinamento": [
+    "Jó começa pelo que sabe sobre Deus: ele \"pode fazer todas as coisas\" e nenhum dos seus planos \"pode ser frustrado\" (v. 2). Depois admite o próprio limite: falou \"do que eu não entendia, coisas maravilhosas demais para mim\" (v. 3). Não é um elogio forçado nem uma desistência. É alguém que percebe que o assunto era maior do que a sua capacidade de explicar. Perceber isso pode ser um alívio, não só uma derrota.",
+    "O centro está no v. 5: \"Eu tinha ouvido falar do Senhor apenas por ouvir dizer, mas agora os meus olhos o veem.\" Jó já era um homem de fé antes da dor. Mas antes ele conhecia Deus pelo que lhe ensinaram e pelo que vivia de bom. Agora houve encontro. Note que o texto não diz que a dor foi explicada. Diz que Jó viu Deus. A mudança está na relação, mais do que nas respostas.",
+    "O v. 6 pede cuidado, porque é traduzido de maneiras diferentes. Nesta tradução, lemos \"me abomino, e me arrependo no pó e na cinza\". Algumas traduções e estudiosos entendem a frase como desprezo por si mesmo. Outros entendem que Jó abandona suas queixas e muda de posição diante de Deus, como quem se recompõe e se consola, sentado no pó. Os dois caminhos são defendidos por leitores sérios, e não é preciso decidir aqui. Em ambos, o que se vê é alguém que se coloca no seu devido lugar diante de Deus, sem fugir dele."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      6,
+      5,
+      5
+     ],
+     "texto": "Isaías diz que seus olhos \"viram o Rei, o SENHOR dos Exércitos\" e reage reconhecendo quem ele é. Como Jó, ele vive um encontro que muda o seu lugar diante de Deus."
+    },
+    {
+     "ref": [
+      "PSA",
+      131,
+      1,
+      2
+     ],
+     "texto": "O salmista diz que não se ocupa com \"coisas maravilhosas demais para mim\", a mesma expressão de Jó no v. 3. Ali, esse limite traz calma, como uma criança no colo da mãe."
+    },
+    {
+     "ref": [
+      "PSA",
+      139,
+      6,
+      6
+     ],
+     "texto": "\"Este conhecimento está além de mim.\" O salmo também reconhece que Deus é grande demais para ser alcançado pela mente, e isso leva a pessoa à adoração."
+    },
+    {
+     "ref": [
+      "JHN",
+      4,
+      42,
+      42
+     ],
+     "texto": "Os samaritanos dizem que não creem mais só pelo que a mulher falou, pois \"nós mesmos o ouvimos\". É a mesma passagem do ouvir dizer ao encontro pessoal."
+    },
+    {
+     "ref": [
+      "1CO",
+      13,
+      12,
+      12
+     ],
+     "texto": "Paulo lembra que agora vemos \"em um espelho, de forma obscura\", e que um dia será face a face. O ver de Jó é real, mas a plenitude ainda é esperança."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O verbo traduzido por ‘me abomino’ no v. 6 não tem objeto claro no hebraico. Por isso, há quem leia ‘desprezo o que disse’ ou ‘me retiro’, e há quem leia ‘desprezo a mim mesmo’. A dúvida é antiga e continua entre os estudiosos."
+   },
+   "pergunta": "Que experiência de dor já me levou de um Deus de ouvir dizer para um Deus encontrado?",
+   "pergunta_grupo": "Como podemos acompanhar quem sofre sem querer explicar a dor, deixando espaço para que essa pessoa encontre Deus?",
+   "pratica": "Leia o v. 5 em voz alta hoje. Depois, escreva em duas linhas o que você ouviu dizer sobre Deus e o que você viveu com ele.",
+   "oracao": "Senhor, reconheço que muitas vezes falei de ti sem entender. Obrigado por não me deixares só com o ouvir dizer. Na dor e na dúvida, aproxima-te de mim, e que eu te encontre. Amém.",
+   "frase": "Eu tinha ouvido falar do Senhor apenas por ouvir dizer, mas agora os meus olhos o veem. (Jó 42:5)",
+   "chave": [
+    "JOB",
+    42,
+    5
+   ]
+  },
+  {
+   "titulo": "Vocês não falaram de mim com retidão",
+   "passagem": [
+    "JOB",
+    42,
+    7,
+    17
+   ],
+   "chave": [
+    "JOB",
+    42,
+    7
+   ],
+   "apoio": [
+    [
+     "JAS",
+     5,
+     10,
+     11
+    ]
+   ],
+   "abertura": "Depois de tantos discursos, quem tem a última palavra é Deus. E ele diz algo que ninguém esperava: os amigos que o defenderam erraram, e Jó, que reclamou, acertou. O final do livro pede para ser lido com cuidado.",
+   "contexto": "Nos capítulos anteriores, Elifaz, Bildade e Zofar insistiram que Jó sofria por causa de algum pecado. Jó recusou essa explicação e levou suas queixas a Deus. Depois que o SENHOR fala no meio da tempestade, o livro volta à prosa e mostra o desfecho. Aqui o SENHOR se dirige primeiro aos amigos e pede um holocausto, uma oferta queimada por inteiro. Sacrifício e oração de um intercessor aparecem juntos, como em outras cenas antigas da Bíblia. Tiago, séculos depois, cita Jó como exemplo de perseverança e fala do desfecho que o Senhor lhe deu (Tg 5:11).",
+   "ensinamento": [
+    "A surpresa vem logo: \"Minha ira se acendeu contra você e contra os seus dois amigos; pois vocês não falaram de mim o que é reto, como fez o meu servo Jó\" (v. 7). Os amigos tinham defendido Deus com fórmulas prontas: quem sofre, pecou. Jó já os havia alertado: \"Vocês falarão injustamente por Deus\" (Jó 13:7). Deus não aprova a teologia que protege a explicação e abandona o sofredor. Jó não é apresentado como perfeito: no fim do livro, ele diz que se arrepende \"no pó e na cinza\" (Jó 42:6), embora leitores debatam o que exatamente esse arrependimento significa. Mesmo assim, o v. 7 afirma que ele falou de Deus o que é reto. Uma leitura possível é que Deus prefere a queixa sincera à defesa arrumada.",
+    "Então Deus pede aos amigos que procurem justamente Jó: \"o meu servo Jó orará por vocês\" (v. 8). Quem foi acusado se torna intercessor de quem o acusou. Só depois, quando ele orou pelos amigos, vem a restauração (v. 10). Parentes e conhecidos aparecem, comem pão com ele e o consolam (v. 11). Uma leitura possível é que a comunidade faz aqui o que os amigos não souberam fazer no começo: sentar-se junto e confortar. O texto, porém, não diz que ficaram em silêncio. O SENHOR dá a Jó o dobro de tudo o que ele tinha antes (v. 10), e o v. 12 lista os rebanhos. Nascem também sete filhos e três filhas (v. 13).",
+    "Mas o final não é uma fórmula de recompensa. O prólogo do livro conta que os primeiros filhos de Jó morreram (Jó 1:18-19), e o final não diz que eles voltam. O texto não diz que os novos filhos substituem os que morreram. O livro inteiro desafia a ideia de que fé garante prosperidade: Jó sofreu sem ter feito o mal que os amigos imaginavam. Repare nas filhas, que recebem nome: Jemima, Quézia e Quéren-Hapuque (v. 14). O texto menciona a beleza delas e diz que o pai lhes deu uma herança entre os irmãos (v. 15). Muitos leitores veem nisso um sinal de cuidado com elas, ainda que o texto não explique o motivo. Tiago resume o sentido: o Senhor \"é cheio de compaixão e misericórdia\" (Tg 5:11). O que sustenta Jó não é uma regra, é o caráter de Deus."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "JOB",
+      13,
+      7,
+      8
+     ],
+     "texto": "Jó já havia perguntado aos amigos se falariam com injustiça em defesa de Deus. No final, o SENHOR diz que eles não falaram o que é reto, o que combina com aquele alerta."
+    },
+    {
+     "ref": [
+      "GEN",
+      20,
+      17,
+      17
+     ],
+     "texto": "Abraão ora a Deus e Deus cura Abimeleque e sua casa. Pelo contexto de Gênesis 20, Abimeleque havia tomado Sara por engano. Como em Jó, a oração de um servo de Deus traz cura a outros."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      44,
+      44
+     ],
+     "texto": "Jesus pede: \"orem pelos que os maltratam e os perseguem\". Jó, ao orar pelos amigos que o feriram com palavras, antecipa esse caminho."
+    },
+    {
+     "ref": [
+      "NUM",
+      27,
+      6,
+      7
+     ],
+     "texto": "Deus manda dar herança às filhas de Zelofeade, que \"falam o que é justo\". O ponto em comum é só um, mas raro na época: filhas recebendo herança. Jó a dá às filhas junto com os irmãos (Jó 42:15)."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      1,
+      3
+     ],
+     "texto": "O salmo fala de uma boca cheia de riso depois de um tempo difícil: \"estamos alegres\". Ele ajuda a ler a restauração de Jó como alegria que vem depois da dor, sem apagá-la."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Os nomes das filhas de Jó costumam ser ligados a palavras do hebraico: Jemima a ‘pomba’ ou ‘dia’, Quézia a uma planta aromática (‘cássia’) e Quéren-Hapuque a ‘chifre de tinta’ (cosmético para os olhos). Estudiosos discutem esses significados e o que sugerem."
+   },
+   "pergunta": "Em que momento você preferiu defender uma explicação pronta a ficar ao lado de quem sofre?",
+   "pergunta_grupo": "O que muda na nossa forma de consolar alguém quando lembramos que Deus preferiu a honestidade de Jó às fórmulas dos amigos?",
+   "pratica": "Pense em alguém que está sofrendo. Hoje, em vez de explicar o motivo da dor, ofereça presença: uma visita, uma mensagem ou uma refeição junto.",
+   "oracao": "Deus, livra-me das respostas fáceis que ferem. Ensina-me a falar contigo com sinceridade e a ficar ao lado de quem sofre. Quando eu não entender, lembra-me de que és cheio de compaixão e misericórdia. Amém.",
+   "frase": "O Senhor é cheio de compaixão e misericórdia. (Tg 5:11)"
+  }
+ ],
+ "cover": "colinas",
+ "deuterocanonico": false
+}

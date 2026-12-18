@@ -1,0 +1,832 @@
+{
+ "licoes": {
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Conselhos de pai para a estrada",
+    "passagem": [
+     "TOB",
+     4,
+     3,
+     21
+    ],
+    "chave": [
+     "TOB",
+     4,
+     15
+    ],
+    "apoio": [
+     [
+      "MAT",
+      7,
+      12,
+      12
+     ]
+    ],
+    "abertura": "Quando acha que vai morrer, Tobit não fala de dinheiro primeiro. Chama o filho e entrega o que considera mais importante: um jeito de viver. São conselhos simples, para levar na estrada. Leia como quem recebe uma carta de um pai.",
+    "contexto": "O livro de Tobias se passa entre judeus deportados para a Assíria, longe da terra e do templo. Tobit, cego e pobre, imagina que seus dias estão contados e prepara o filho Tobias para uma viagem. O livro faz parte do cânon católico e ortodoxo; muitos protestantes o leem como obra edificante, mas fora das Escrituras canônicas. Os conselhos do capítulo 4 lembram a literatura de sabedoria, em que um pai instrui o filho (como em Provérbios). Perto do fim, ele fala de dez talentos de prata deixados em depósito na Média (v. 20), o que explica a viagem que virá. Mas o discurso não termina no dinheiro: o v. 21 diz que a verdadeira riqueza está em temer a Deus, afastar-se do pecado e fazer o que lhe agrada.",
+    "ensinamento": [
+     "O testamento de Tobit começa em casa. Sobre a mãe, ele diz: \"Honre-a todos os dias da sua vida\" (v. 3). Depois vem Deus: \"lembre-se do Senhor, nosso Deus, todos os dias da sua vida\" (v. 5). Repare na repetição de ‘todos os dias’. A fé aqui não é evento de festa, é rotina. Há também justiça no trabalho: \"pague-o imediatamente\" (v. 14), sobre o salário de quem trabalha para você. E há prudência, como pedir conselho a quem é sábio (v. 18).",
+     "A esmola ocupa boa parte do texto. Tobit pede generosidade medida pela realidade de cada um: \"Se tiver pouco, não tenha medo de dar esmolas de acordo com esse pouco\" (v. 8). Ele também diz que \"dar esmolas livra da morte\" (v. 10). Cristãos de diferentes tradições entendem isso de modos distintos. Católicos e ortodoxos costumam ver nas obras de misericórdia um caminho real de cooperação com a graça de Deus. Muitos protestantes, que enfatizam a salvação pela graça mediante a fé, leem a frase como fruto de uma fé viva, ou como sabedoria própria desse livro. Todos podem concordar numa coisa: o texto não deixa o pobre de lado.",
+     "No v. 12, o pai aconselha casar dentro da própria tribo. Para um povo exilado, cercado de outras culturas, isso era uma forma de preservar a fé e a identidade. Tobit lembra os antepassados Noé, Abraão, Isaque e Jacó e diz que \"somos descendentes dos profetas\". É um conselho ligado àquele contexto, e cada tradição o aplica de seu jeito hoje. Já o v. 15 tem alcance mais amplo: \"Não faça a ninguém aquilo que você mesmo odeia\". É a regra de ouro em forma negativa. Jesus a diz em forma positiva: \"tudo o que vocês desejam que os homens lhes façam, façam também a eles\" (Mt 7:12). Não basta evitar o mal; é preciso fazer o bem."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "EXO",
+       20,
+       12,
+       12
+      ],
+      "texto": "O mandamento \"Honre o seu pai e a sua mãe\" está por trás do primeiro conselho de Tobit. Aqui, o pai o aplica ao cuidado diário com a mãe."
+     },
+     {
+      "ref": [
+       "PRO",
+       19,
+       17,
+       17
+      ],
+      "texto": "\"Quem se compadece do pobre empresta ao SENHOR\", diz o provérbio. É a mesma lógica de Tobit: a esmola é ligada a Deus e não perde o valor."
+     },
+     {
+      "ref": [
+       "LEV",
+       19,
+       13,
+       13
+      ],
+      "texto": "A Lei manda que o salário do trabalhador contratado não fique com você a noite toda até a manhã seguinte. Tobit retoma isso ao dizer para pagar imediatamente."
+     },
+     {
+      "ref": [
+       "PRO",
+       11,
+       14,
+       14
+      ],
+      "texto": "O provérbio diz que \"na multidão de conselheiros há segurança\". Combina com o pedido de Tobit para ouvir o sábio e não desprezar conselho útil."
+     },
+     {
+      "ref": [
+       "MAT",
+       7,
+       12,
+       12
+      ],
+      "texto": "Jesus diz o mesmo da regra de ouro, mas na forma positiva, e afirma que ela é \"a lei e os profetas\"."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A regra de ouro aparece em formas parecidas em outras tradições antigas, e estudiosos discutem como e quando cada uma surgiu. Em Tobias ela vem na forma negativa (‘não faça’), e em Jesus, na positiva (‘façam’)."
+    },
+    "pergunta": "Que conselho eu gostaria de deixar a quem vem depois de mim?",
+    "pergunta_grupo": "Qual conselho de Tobit parece mais difícil de viver hoje, e qual parece mais urgente?",
+    "pratica": "Escreva em um papel três conselhos que você gostaria de deixar a alguém mais novo. Entregue ou guarde um deles esta semana.",
+    "oracao": "Senhor, obrigado por quem me ensinou o caminho. Ajuda-me a lembrar de ti todos os dias, a tratar bem quem trabalha comigo e a dar com generosidade o que tenho. Que minha vida seja um bom conselho para quem vier depois. Amém.",
+    "frase": "Não faça a ninguém aquilo que você mesmo odeia. (Tb 4:15)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento 1, a citação \"pague-o imediatamente\" (v. 14) está correta, mas \"Honre-a todos os dias da sua vida\" (v. 3) e \"lembre-se do Senhor, nosso Deus, todos os dias da sua vida\" (v. 5) usam o texto com pequenas adaptações de maiúscula; sem erro de sentido. Já a citação \"dar esmolas livra da morte\" (v. 10) está fiel. Nenhum problema grave aqui.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que o v. 21 afirma que a verdadeira riqueza está em temer a Deus; o texto diz \"Você possui grande riqueza se temer a Deus\", o que é uma paráfrase aceitável, mas \"verdadeira\" é acréscimo leve. Sugere-se dizer \"grande riqueza\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"Perto do fim, ele fala de dez talentos de prata... o que explica a viagem que virá\" é uma inferência que o trecho lido não afirma (o v. 20 só menciona o depósito); convém suavizar com \"prepara a viagem\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão com Mateus 7:12, indicar que Jesus diz \"esta é a lei e os profetas\" e que a regra de ouro resume a Lei, mantendo a citação exata.",
+     "Na conexão com Provérbios 11:14, mencionar que a tradução diz \"sábia direção\" e \"multidão de conselheiros\", o que combina com o v. 18 de Tobias, que fala de pedir conselho a todo sábio.",
+     "Na conexão de Levítico 19:13, dizer que Tobit \"ecoa\" a Lei, pois o texto de Tobias não cita Levítico expressamente."
+    ],
+    "conexoes": [
+     {
+      "ref": "EXO 20:12",
+      "sustenta": true,
+      "motivo": "O mandamento de honrar pai e mãe corresponde ao conselho de Tobit de honrar a mãe todos os dias (Tb 4:3)."
+     },
+     {
+      "ref": "PRO 19:17",
+      "sustenta": true,
+      "motivo": "Quem se compadece do pobre empresta ao SENHOR, ideia paralela a Tb 4:7-11 sobre esmola diante de Deus."
+     },
+     {
+      "ref": "LEV 19:13",
+      "sustenta": true,
+      "motivo": "O salário do trabalhador não deve ficar retido até a manhã seguinte, paralelo a Tb 4:14 (pagar imediatamente)."
+     },
+     {
+      "ref": "PRO 11:14",
+      "sustenta": true,
+      "motivo": "Na multidão de conselheiros há segurança, o que combina com Tb 4:18 sobre pedir conselho aos sábios."
+     },
+     {
+      "ref": "MAT 7:12",
+      "sustenta": true,
+      "motivo": "Jesus formula a regra de ouro de modo positivo e a chama de lei e profetas, em paralelo com Tb 4:15."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento 1, a citação \"pague-o imediatamente\" (v. 14) está correta, mas \"Honre-a todos os dias da sua vida\" (v. 3) e \"lembre-se do Senhor, nosso Deus, todos os dias da sua vida\" (v. 5) usam o texto com pequenas adaptações de maiúscula; sem erro de sentido. Já a citação \"dar esmolas livra da morte\" (v. 10) está fiel. Nenhum problema grave aqui.",
+    "(leve) O contexto diz que o v. 21 afirma que a verdadeira riqueza está em temer a Deus; o texto diz \"Você possui grande riqueza se temer a Deus\", o que é uma paráfrase aceitável, mas \"verdadeira\" é acréscimo leve. Sugere-se dizer \"grande riqueza\".",
+    "(leve) A frase \"Perto do fim, ele fala de dez talentos de prata... o que explica a viagem que virá\" é uma inferência que o trecho lido não afirma (o v. 20 só menciona o depósito); convém suavizar com \"prepara a viagem\"."
+   ]
+  },
+  "3": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Um companheiro que conhecia o caminho",
+    "passagem": [
+     "TOB",
+     5,
+     1,
+     22
+    ],
+    "apoio": [
+     [
+      "PSA",
+      91,
+      11,
+      12
+     ]
+    ],
+    "abertura": "Tobias precisa de alguém que conheça a estrada. Sai à procura e encontra um homem simpático, disposto a ir junto. O narrador, porém, não guarda o segredo: esse homem é um anjo. Só que ninguém na cena sabe disso. Leia reparando no que o leitor sabe e os personagens não.",
+    "contexto": "O livro de Tobias é um dos textos que católicos e ortodoxos recebem em suas Bíblias; muitas igrejas evangélicas não o incluem no cânon, mas ele é lido por muitos como leitura de edificação. A história se passa entre judeus exilados em Nínive. Tobit, já cego e pobre, lembra de um dinheiro deixado em Rages, na Média, e manda o filho buscá-lo. O jovem não conhece o lugar nem o homem que guarda a quantia (v. 2). Por isso Tobit manda procurar um companheiro de viagem e promete pagar salário (v. 3). A cena seguinte é uma negociação simples, com perguntas sobre tribo, família e confiança.",
+    "ensinamento": [
+     "O narrador faz uma pausa curiosa: Tobias encontrou Rafael, \"que era um anjo,\" e logo diz que Tobias \"não sabia disso\" (v. 4-5). É uma ironia gentil. Quem lê sabe mais do que quem vive a cena. O anjo responde como um viajante comum: \"Conheço bem o caminho\" (v. 6). Ele se apresenta como Azarias, um parente, e aceita ser contratado (v. 12-14). A ajuda de Deus chega com nome de família, com combinado de salário e com sandálias de estrada. Nada nela parece milagre à primeira vista.",
+     "Ana, a mãe, ocupa o centro emocional do capítulo. Ela chora e pergunta por que o filho foi mandado embora, e diz que ele é \"o apoio das nossas mãos\" (v. 17). Depois vem a frase de quem sabe o que importa: \"Que o dinheiro seja como lixo em comparação com nosso filho\" e \"O que o Senhor nos deu para vivermos é suficiente para nós\" (v. 18-19). Não é um discurso contra o trabalho nem contra o cuidado com o futuro. É a lembrança de que há coisas que nenhuma quantia compra. Sua preocupação é de mãe, e o texto a trata com respeito.",
+     "Tobit a consola sem saber o quanto acerta: \"um bom anjo irá com ele\" (v. 21). Ele já havia desejado isso na despedida: \"Que o anjo dele acompanhe vocês\" (v. 16). A fé dele fala mais do que ele imagina. Então Ana para de chorar (v. 22). A passagem não promete uma vida sem estradas difíceis. Mostra uma família que entrega o filho a Deus e, sem perceber, já tem companhia ao lado. A pergunta que fica é gentil: quem esteve ao seu lado, e você só percebeu depois?"
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       91,
+       11,
+       12
+      ],
+      "texto": "\"Pois ele dará ordens aos seus anjos a seu respeito, para guardá-lo em todos os seus caminhos.\" O salmo diz em forma de oração o que a história de Tobias mostra em forma de narrativa: Deus cuida de quem está a caminho."
+     },
+     {
+      "ref": [
+       "GEN",
+       24,
+       7,
+       7
+      ],
+      "texto": "Abraão diz ao seu servo que Deus enviará o seu anjo adiante dele. Como em Tobias, alguém parte numa viagem em busca de algo importante para a família, confiando em um anjo que vai à frente."
+     },
+     {
+      "ref": [
+       "EXO",
+       23,
+       20,
+       20
+      ],
+      "texto": "Deus promete enviar um anjo adiante do povo, para guardá-lo no caminho. É a mesma imagem que Tobit usa ao despedir o filho."
+     },
+     {
+      "ref": [
+       "HEB",
+       13,
+       2,
+       2
+      ],
+      "texto": "O texto convida a não esquecer a hospitalidade, pois alguns, por meio dela, hospedaram anjos sem saber. É quase um resumo da ironia do narrador em Tobias 5:4-5."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro de Tobias faz parte das Bíblias católicas e ortodoxas, mas não está nas Bíblias evangélicas tradicionais. Por isso, cristãos de diferentes tradições o leem de modos diferentes: alguns como Escritura, outros como um relato antigo de fé e piedade."
+    },
+    "pergunta": "Quem Deus já colocou ao seu lado no caminho, sem que você percebesse na hora?",
+    "pergunta_grupo": "Como podemos reconhecer a ajuda de Deus quando ela chega por pessoas comuns, e como podemos ser essa ajuda para alguém?",
+    "pratica": "Hoje, escreva o nome de uma pessoa que o acompanhou em um momento difícil. Agradeça a ela por mensagem, ligação ou pessoalmente.",
+    "oracao": "Senhor, obrigado pelas pessoas que andaram comigo sem que eu soubesse quem as enviava. Abre os meus olhos para reconhecer a tua ajuda nos rostos simples. Ensina-me a valorizar o que vale mais que dinheiro. Que eu também seja companhia segura no caminho de alguém. Amém.",
+    "frase": "Pois um bom anjo irá com ele. (Tb 5:21)",
+    "chave": [
+     "TOB",
+     5,
+     21
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A lição diz que Tobias 'não sabia disso' e que 'ninguém na cena sabe disso', mas no v. 16 Tobit deseja 'Que o anjo dele acompanhe vocês' e no v. 21 diz 'um bom anjo irá com ele'; o texto não afirma que ninguém sabe, e a abertura exagera. Ajuste para 'Tobias não sabia que Rafael era um anjo'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação 'Conheço bem o caminho' (v. 6) está fiel, mas 'Que o dinheiro seja como lixo em comparação com nosso filho' funde pontuação do v. 18 ('Não seja ganancioso...') e omite a frase anterior; aceitável, só vale indicar o contexto da crítica de Ana a Tobit.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Tobit 'já havia desejado isso na despedida' como se o desejo do v. 16 viesse antes do v. 21 e a 'fé dele fala mais do que ele imagina' é interpretação apresentada como fato; suavizar com 'talvez'.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, troque 'ninguém na cena sabe disso' por 'Tobias não sabe disso', pois o texto só afirma isso de Tobias.",
+     "Na conexão com Gênesis 24:7, note que quem fala é Abraão ao servo e que o servo parte para buscar esposa para Isaac; a lição já resume bem, mas pode explicitar.",
+     "A curiosidade marcada como 'consenso' é de fato fato verificável sobre os cânones; está adequada."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 91:11-12",
+      "sustenta": true,
+      "motivo": "O salmo fala de anjos que guardam em todos os caminhos, o que combina com a ideia de cuidado no caminho."
+     },
+     {
+      "ref": "GEN 24:7",
+      "sustenta": true,
+      "motivo": "Abraão diz que Deus enviará o seu anjo adiante do servo na viagem para buscar esposa para o filho; o paralelo é legítimo."
+     },
+     {
+      "ref": "EXO 23:20",
+      "sustenta": true,
+      "motivo": "Deus envia um anjo adiante para guardar no caminho; a ligação com o desejo de Tobit é razoável."
+     },
+     {
+      "ref": "HEB 13:2",
+      "sustenta": true,
+      "motivo": "Hospedar anjos sem o saber ecoa Tobias 5:4-5, em que Tobias não sabia que Rafael era anjo."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A lição diz que Tobias 'não sabia disso' e que 'ninguém na cena sabe disso', mas no v. 16 Tobit deseja 'Que o anjo dele acompanhe vocês' e no v. 21 diz 'um bom anjo irá com ele'; o texto não afirma que ninguém sabe, e a abertura exagera. Ajuste para 'Tobias não sabia que Rafael era um anjo'.",
+    "(leve) A citação 'Conheço bem o caminho' (v. 6) está fiel, mas 'Que o dinheiro seja como lixo em comparação com nosso filho' funde pontuação do v. 18 ('Não seja ganancioso...') e omite a frase anterior; aceitável, só vale indicar o contexto da crítica de Ana a Tobit.",
+    "(leve) A lição diz que Tobit 'já havia desejado isso na despedida' como se o desejo do v. 16 viesse antes do v. 21 e a 'fé dele fala mais do que ele imagina' é interpretação apresentada como fato; suavizar com 'talvez'."
+   ]
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Um jantar interrompido",
+    "passagem": [
+     "TOB",
+     2,
+     1,
+     14
+    ],
+    "chave": [
+     "TOB",
+     2,
+     2
+    ],
+    "apoio": [
+     [
+      "MAT",
+      25,
+      35,
+      36
+     ]
+    ],
+    "abertura": "Mesa posta, família reunida, festa em casa. Tobit tinha tudo para descansar. Mas ele pensa primeiro em quem não tinha mesa. E quando a notícia de uma morte chega, o jantar espera. Vale perguntar o que nos faz levantar da cadeira.",
+    "contexto": "Tobit é um judeu deportado para Nínive que vive fiel à Lei. A cena se passa na festa de Pentecostes, a festa das sete semanas (v. 1). Ele acaba de reencontrar a esposa Ana e o filho Tobias. Enterrar os mortos era visto como um ato de respeito e de piedade, e o livro mostra Tobit comprometido com isso. Ele dorme fora, junto ao muro, porque estava impuro (v. 9). Muitos leitores ligam essa impureza ao contato com o corpo, algo que o texto sugere, mas não afirma em palavras. O livro de Tobias faz parte da Bíblia católica e ortodoxa. Já muitas tradições protestantes não o incluem entre os livros do cânon, embora haja leitores de várias igrejas que o apreciam como leitura edificante.",
+    "ensinamento": [
+     "Tobit manda o filho chamar um pobre para comer: \"Vá e traga qualquer pobre que encontrar entre os nossos parentes e que se lembre do Senhor\" (v. 2). Em vez disso, o filho volta com a notícia de um homem morto na praça (v. 3). Tobit age sem demora: \"Antes de provar qualquer coisa, levantei-me depressa\" (v. 4). A comida esfria. O gesto é simples e concreto: pegar o corpo, levá-lo a um quarto, esperar o pôr do sol e cavar a sepultura (v. 4-7). Depois de comer o pão com tristeza, ele chora (v. 5-7). A misericórdia aqui alcança quem já não pode agradecer. Os vizinhos zombam dele (v. 8). Fazer o bem nem sempre é aplaudido.",
+     "Depois vem o que ninguém esperava. O justo fica cego. O texto conta de modo direto: os médicos não ajudaram (v. 10). Não há explicação fácil nem promessa de que o bem sempre traz conforto. A Bíblia não esconde que gente fiel também sofre. Tobit passa a depender de outros: de Aquiacharo, que cuidou dele, e do trabalho de Ana, que tece e recebe salário (v. 10-12). Quem ajudava agora precisa ser ajudado.",
+     "A cena do cabrito é muito humana. Tobit ouve o animal berrar e suspeita de roubo (v. 13). Ana diz que foi presente, e ele não acredita (v. 14). Ela responde: \"Onde estão agora as suas esmolas e as suas boas obras?\" A frase fere, e talvez nasça de cansaço e de mágoa, embora o texto não diga. O mesmo homem que socorre mortos envergonha a esposa, que trabalhava para a casa. O texto não esconde essa falha. A fé não dispensa a humildade de ouvir quem vive conosco, e a misericórdia que oferecemos à praça também precisa chegar à cozinha."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       25,
+       35,
+       36
+      ],
+      "texto": "Jesus diz: \"Tive fome, e vocês me deram de comer\". A lista de Jesus não inclui os mortos, mas o espírito é o mesmo do gesto de Tobit: misericórdia que se faz com as mãos."
+     },
+     {
+      "ref": [
+       "GEN",
+       23,
+       19,
+       19
+      ],
+      "texto": "Abraão sepulta Sara na caverna do campo de Macpela. É um exemplo antigo de cuidado com o corpo de quem se ama, como o que Tobit tem com um desconhecido."
+     },
+     {
+      "ref": [
+       "AMO",
+       8,
+       10,
+       10
+      ],
+      "texto": "Em Amós, Deus diz: \"Transformarei as suas festas em luto\". Tobit se lembra dessa profecia, em palavras um pouco diferentes, ao comer com tristeza em plena festa (v. 6)."
+     },
+     {
+      "ref": [
+       "JOB",
+       2,
+       7,
+       10
+      ],
+      "texto": "Jó, homem justo, também sofre no corpo e ouve palavras duras da própria esposa. Tobit vive algo parecido: a fidelidade não protege do sofrimento nem da incompreensão."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O livro de Tobias aparece nas Bíblias católicas e ortodoxas, mas não nas protestantes tradicionais. Muitos estudiosos o datam de alguns séculos antes de Cristo, mas o lugar e a data exata de composição seguem em discussão."
+    },
+    "pergunta": "Quem você deixaria a mesa para socorrer hoje, e o que costuma impedir você de se levantar?",
+    "pergunta_grupo": "Tobit foi zombado por fazer o bem e depois errou com a esposa. O que isso diz sobre os limites e a humildade de quem tenta ser justo?",
+    "pratica": "Escolha uma pessoa concreta que precisa de ajuda esta semana e faça um gesto simples por ela: uma visita, uma refeição ou um telefonema. Depois peça perdão a alguém de casa por uma palavra dura.",
+    "oracao": "Senhor, ensina-me a largar a mesa quando alguém precisa de mim. Dá-me coragem diante da zombaria e humildade diante de quem vive comigo. Quando eu fraquejar, sustenta-me. Amém.",
+    "frase": "Antes de provar qualquer coisa, levantei-me depressa. (Tb 2:4)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "O ensinamento diz que Tobit chora \"depois de comer o pão com tristeza\" (v. 5-7) e que \"a comida esfria\"; o texto diz que ele comeu o pão com tristeza e chorou, mas não menciona comida esfriando nem coloca o choro depois da refeição de modo explícito. Corrigir: retirar \"a comida esfria\" ou marcá-lo como imagem da lição.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Tobit \"esperar o pôr do sol\" e dar o gesto de pegar o corpo e levá-lo a um quarto; isso está correto, mas afirma que ele \"deixa a comida\" para socorrer um \"necessitado\" na conexão de Mateus, quando o homem já estava morto e ele não o socorre como alguém com fome, estrangeiro ou doente; a ligação com Mt 25:35-36 é forçada, pois Tobit enterra um morto e Mateus fala de fome, sede, nudez, doença e prisão. Corrigir: dizer que o ponto em comum é apenas a misericórdia concreta, sem tratar o morto como o necessitado de Mt 25 (ou trocar a conexão).",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "A conexão com Gênesis 23:19 diz que sepultar com cuidado é \"prática antiga do povo de Deus\" e que \"Tobit continua esse costume\"; o versículo só relata que Abraão sepultou Sara e não fala de costume nem de Tobit. A ligação é apresentada com mais certeza do que o texto dá. Corrigir: dizer que o texto mostra apenas um exemplo de sepultamento de um familiar, sem afirmar costume ou continuidade.",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "A conexão com Jó 2:7-10 diz que Jó também ouve palavras duras da esposa e que Tobit vive algo parecido; em Jó a esposa manda amaldiçoar a Deus, o que é muito diferente da reprovação de Ana sobre as esmolas. A comparação é parcialmente forçada. Corrigir: restringir ao paralelo de justo que sofre e é questionado pela esposa, destacando a diferença de gravidade.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Tobit age \"sem demora\" e que a misericórdia alcança quem \"já não pode agradecer\": isso é interpretação, não está no texto; é aceitável como reflexão, mas a frase \"Tobit se lembra dessa profecia\" em Amós está correta (v. 6). Nada a corrigir além de marcar como leitura.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que ele \"acaba de reencontrar\" Ana e Tobias e que o jantar é uma festa em família; o texto diz que foram restituídos, o que apoia isso. Já a afirmação de que Tobit é \"fiel à Lei\" e de que enterrar os mortos \"era visto como ato de respeito e piedade\" é geral e plausível, mas sem apoio direto na passagem; suavizar com \"o livro apresenta\".",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Deixar claro que a frase de Ana é uma pergunta dura, e que o texto não explica o motivo dela.",
+     "Na abertura, \"tinha tudo para descansar\" é interpretação; manter, mas sem tratá-la como dado do texto."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 25:35-36",
+      "sustenta": false,
+      "motivo": "Mateus fala de fome, sede, nudez, doença e prisão; Tobit sepulta um morto, então a ligação como \"socorrer um necessitado\" é forçada, só serve como eco amplo de misericórdia."
+     },
+     {
+      "ref": "GEN 23:19",
+      "sustenta": false,
+      "motivo": "O versículo apenas narra Abraão sepultando Sara; não diz que seja costume do povo de Deus nem fala de Tobit."
+     },
+     {
+      "ref": "AMO 8:10",
+      "sustenta": true,
+      "motivo": "Tb 2:6 cita Amós e Am 8:10 diz \"Transformarei as suas festas em luto\"; a lição já indica que as palavras são um pouco diferentes."
+     },
+     {
+      "ref": "JOB 2:7-10",
+      "sustenta": true,
+      "motivo": "Jó, justo, sofre no corpo e sua mulher o repreende; o paralelo com Tobit cego e repreendido por Ana funciona, desde que se note a diferença de tom."
+     }
+    ]
+   },
+   "problemas": [
+    "A lição diz que Tobit \"esperar o pôr do sol\" e dar o gesto de pegar o corpo e levá-lo a um quarto; isso está correto, mas afirma que ele \"deixa a comida\" para socorrer um \"necessitado\" na conexão de Mateus, quando o homem já estava morto e ele não o socorre como alguém com fome, estrangeiro ou doente; a ligação com Mt 25:35-36 é forçada, pois Tobit enterra um morto e Mateus fala de fome, sede, nudez, doença e prisão. Corrigir: dizer que o ponto em comum é apenas a misericórdia concreta, sem tratar o morto como o necessitado de Mt 25 (ou trocar a conexão).",
+    "A conexão com Gênesis 23:19 diz que sepultar com cuidado é \"prática antiga do povo de Deus\" e que \"Tobit continua esse costume\"; o versículo só relata que Abraão sepultou Sara e não fala de costume nem de Tobit. A ligação é apresentada com mais certeza do que o texto dá. Corrigir: dizer que o texto mostra apenas um exemplo de sepultamento de um familiar, sem afirmar costume ou continuidade.",
+    "conexão MAT 25:35-36 não sustentada pelo texto: Mateus fala de fome, sede, nudez, doença e prisão; Tobit sepulta um morto, então a ligação como \"socorrer um necessitado\" é forçada, só serve como eco amplo de misericórdia.",
+    "conexão GEN 23:19 não sustentada pelo texto: O versículo apenas narra Abraão sepultando Sara; não diz que seja costume do povo de Deus nem fala de Tobit.",
+    "(leve) O ensinamento diz que Tobit chora \"depois de comer o pão com tristeza\" (v. 5-7) e que \"a comida esfria\"; o texto diz que ele comeu o pão com tristeza e chorou, mas não menciona comida esfriando nem coloca o choro depois da refeição de modo explícito. Corrigir: retirar \"a comida esfria\" ou marcá-lo como imagem da lição.",
+    "(leve) A conexão com Jó 2:7-10 diz que Jó também ouve palavras duras da esposa e que Tobit vive algo parecido; em Jó a esposa manda amaldiçoar a Deus, o que é muito diferente da reprovação de Ana sobre as esmolas. A comparação é parcialmente forçada. Corrigir: restringir ao paralelo de justo que sofre e é questionado pela esposa, destacando a diferença de gravidade.",
+    "(leve) A lição diz que Tobit age \"sem demora\" e que a misericórdia alcança quem \"já não pode agradecer\": isso é interpretação, não está no texto; é aceitável como reflexão, mas a frase \"Tobit se lembra dessa profecia\" em Amós está correta (v. 6). Nada a corrigir além de marcar como leitura.",
+    "(leve) O contexto diz que ele \"acaba de reencontrar\" Ana e Tobias e que o jantar é uma festa em família; o texto diz que foram restituídos, o que apoia isso. Já a afirmação de que Tobit é \"fiel à Lei\" e de que enterrar os mortos \"era visto como ato de respeito e piedade\" é geral e plausível, mas sem apoio direto na passagem; suavizar com \"o livro apresenta\"."
+   ],
+   "revisao_manual": "2026-12-18"
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Uma oração na noite de núpcias",
+    "passagem": [
+     "TOB",
+     8,
+     4,
+     8
+    ],
+    "apoio": [
+     [
+      "GEN",
+      2,
+      18,
+      18
+     ]
+    ],
+    "abertura": "Depois do casamento, a porta se fecha e os dois ficam a sós. O que se espera dessa cena é outra coisa. Tobias faz algo que surpreende: antes de qualquer outra palavra, chama a esposa para orar. Vale reparar no que ele diz e em quem responde.",
+    "contexto": "O livro de Tobias conta a viagem de um jovem acompanhado pelo anjo Rafael. Ele chega à casa de Sara, uma jovem que já tinha sido prometida em casamento antes, e todos os pretendentes anteriores tinham morrido na noite de núpcias. Por isso o clima ao redor desse casamento era de medo. A narrativa não esconde essa sombra. Neste ponto da história, o casal ficou a sós e Tobias não se apoia na própria coragem. Ele se levanta e propõe: \"Vamos orar para que o Senhor tenha misericórdia de nós\" (v. 4). O livro de Tobias é aceito como Escritura por católicos e ortodoxos, e muitos evangélicos o leem como texto histórico e devocional, sem lhe dar o mesmo estatuto.",
+    "ensinamento": [
+     "Repare na ordem das coisas. A primeira ação do casal é orar, e não se defender do medo. Tobias chama Sara de \"irmã\" e a convida a fazer isso com ele (v. 4). A oração não é um ato que ele faz sozinho em nome dos dois. É algo que os dois fazem juntos, e no fim ela responde: \"Amém\" (v. 8). Esse pequeno amém mostra que a oração é compartilhada, e o casamento começa com duas vozes voltadas para Deus.",
+     "A oração começa bendizendo, não pedindo. Tobias louva o Deus dos antepassados e depois volta à origem: \"Tu fizeste Adão e lhe deste Eva, sua esposa, como auxiliadora e apoio\" (v. 6). Ele cita as palavras de Gênesis, \"Não é bom que o homem esteja só\" (Gn 2:18). Para Tobias, o casal não inventa o casamento. Ele entra numa história que Deus já começou, e a união é recebida como dom, não como conquista.",
+     "Só depois vem o pedido: \"não tomo esta minha irmã por desejo impuro, mas com sinceridade\" (v. 7). Ele pede misericórdia e que possa envelhecer ao lado dela. Não é um pedido de vida fácil nem de garantias. É o desejo de permanecer. Cristãos de diferentes tradições entendem o casamento de modos distintos, como sacramento ou como aliança diante de Deus, mas todos podem ver aqui a mesma intuição: um amor que quer durar pede ser sustentado por algo maior que o sentimento do momento."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "GEN",
+       2,
+       18,
+       18
+      ],
+      "texto": "\"Não é bom que o homem esteja só.\" Tobias cita essa frase na oração. Para ele, ter alguém ao lado faz parte do desígnio de Deus desde a criação."
+     },
+     {
+      "ref": [
+       "GEN",
+       2,
+       24,
+       24
+      ],
+      "texto": "O texto diz que o homem se une à sua mulher e os dois se tornam uma só carne. Mostra o horizonte de unidade em que a oração de Tobias se encaixa."
+     },
+     {
+      "ref": [
+       "PRO",
+       18,
+       22,
+       22
+      ],
+      "texto": "Provérbios diz que quem acha uma esposa acha uma coisa boa e alcança o favor do SENHOR. Combina com a ideia de receber o cônjuge como dom."
+     },
+     {
+      "ref": [
+       "MAT",
+       18,
+       19,
+       20
+      ],
+      "texto": "Jesus fala de dois que concordam em pedir algo e promete estar no meio de quem se reúne em seu nome. É o que acontece neste quarto, com dois que oram juntos."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro de Tobias faz parte dos livros chamados deuterocanônicos. Católicos e ortodoxos o incluem no Antigo Testamento, e muitas tradições protestantes o colocam entre os livros de leitura edificante, sem o tratar como Escritura."
+    },
+    "pergunta": "Como a oração pode entrar nas minhas relações mais próximas, no casamento, na família ou na amizade?",
+    "pergunta_grupo": "Em que momentos da vida a dois ou em família é mais difícil orar juntos, e o que ajudaria a começar?",
+    "pratica": "Escolha uma pessoa próxima e convide-a para uma oração curta, de um minuto. Comece bendizendo a Deus por ela e termine com um \"amém\" dito juntos.",
+    "oracao": "Senhor, tu és bendito. Obrigado pelas pessoas que puseste ao meu lado. Ensina-me a orar com elas, e não só por elas. Dá-nos misericórdia, sinceridade e vontade de permanecer. Amém.",
+    "frase": "Ordena que eu encontre misericórdia e envelheça ao lado dela. (Tb 8:7)",
+    "chave": [
+     "TOB",
+     8,
+     7
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, Tobias é descrito como quem propõe \"Vamos orar para que o Senhor tenha misericórdia de nós\" (v. 4), mas o texto dá \"Irmã, levante-se. Vamos orar...\"; a citação está aceitável, porém o ensinamento diz que Tobias \"chama a esposa para orar\" antes de qualquer outra palavra, e ele primeiro diz \"Irmã, levante-se\", detalhe sem gravidade.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Mateus 18:19-20 aplica ao quarto de Tobias uma promessa de Jesus (\"em meu nome\"), o que é anacrônico e a ligação é um pouco forçada, embora a ideia de dois que oram juntos seja plausível como ressonância; convém apresentá-la como eco, não como o que \"acontece neste quarto\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que Tobias \"cita as palavras de Gênesis\"; no texto ele atribui a frase a Deus (\"Tu disseste\"), e a citação em Tobias 8:6 traz ainda \"Façamos para ele uma auxiliadora\", diferente de Gn 2:18; vale dizer que ecoa Gênesis.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz que a oração \"começa bendizendo, não pedindo\" e que \"só depois vem o pedido\", mas o pedido de misericórdia já aparece no convite do v. 4; a ordem é mais bem descrita como bênção seguida da petição de Tobias.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, a marca \"consenso\" cabe, pois a descrição dos cânones é factual; pode-se acrescentar que a posição protestante varia.",
+     "Mencionar que Sara respondeu \"com ele\" reforça o ponto sobre oração compartilhada.",
+     "Na abertura, \"o que se espera dessa cena é outra coisa\" poderia ser mais concreto."
+    ],
+    "conexoes": [
+     {
+      "ref": "GEN 2:18",
+      "sustenta": true,
+      "motivo": "O texto traz \"Não é bom que o homem esteja só\", e Tobias 8:6 ecoa essa frase ao falar da auxiliadora."
+     },
+     {
+      "ref": "GEN 2:24",
+      "sustenta": true,
+      "motivo": "Fala de o homem se unir à mulher e serem uma só carne, o que combina com o horizonte de unidade do casamento na oração."
+     },
+     {
+      "ref": "PRO 18:22",
+      "sustenta": true,
+      "motivo": "Diz que quem encontra uma esposa encontra algo muito bom e alcança o favor do SENHOR, combinando com a ideia de receber o cônjuge como dom."
+     },
+     {
+      "ref": "MAT 18:19-20",
+      "sustenta": true,
+      "motivo": "Fala de dois que concordam em pedir e da presença de Jesus onde se reúnem em seu nome; serve como eco da oração a dois, com a ressalva de ser uma aplicação."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, Tobias é descrito como quem propõe \"Vamos orar para que o Senhor tenha misericórdia de nós\" (v. 4), mas o texto dá \"Irmã, levante-se. Vamos orar...\"; a citação está aceitável, porém o ensinamento diz que Tobias \"chama a esposa para orar\" antes de qualquer outra palavra, e ele primeiro diz \"Irmã, levante-se\", detalhe sem gravidade.",
+    "(leve) A conexão com Mateus 18:19-20 aplica ao quarto de Tobias uma promessa de Jesus (\"em meu nome\"), o que é anacrônico e a ligação é um pouco forçada, embora a ideia de dois que oram juntos seja plausível como ressonância; convém apresentá-la como eco, não como o que \"acontece neste quarto\".",
+    "(leve) A lição diz que Tobias \"cita as palavras de Gênesis\"; no texto ele atribui a frase a Deus (\"Tu disseste\"), e a citação em Tobias 8:6 traz ainda \"Façamos para ele uma auxiliadora\", diferente de Gn 2:18; vale dizer que ecoa Gênesis.",
+    "(leve) O ensinamento diz que a oração \"começa bendizendo, não pedindo\" e que \"só depois vem o pedido\", mas o pedido de misericórdia já aparece no convite do v. 4; a ordem é mais bem descrita como bênção seguida da petição de Tobias."
+   ]
+  },
+  "5": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Eu estava com você",
+    "passagem": [
+     "TOB",
+     12,
+     6,
+     22
+    ],
+    "chave": [
+     "TOB",
+     12,
+     13
+    ],
+    "apoio": [
+     [
+      "TOB",
+      11,
+      10,
+      14
+     ]
+    ],
+    "abertura": "Quando a viagem termina, o companheiro que andou ao lado de Tobias e de seu pai revela quem é. Só agora a família entende quem esteve com eles o tempo todo. Leia como quem olha um caminho já percorrido e percebe passos que não notou antes.",
+    "contexto": "O livro de Tobias conta a história de uma família judia deportada, marcada pela perda, pela doença e pela oração. Tobit perdeu a visão, Sara sofria uma grande aflição, e os dois oraram sem saber um do outro. Tobias viajou com um guia que parecia um homem comum. Depois da volta, da cura dos olhos de Tobit e do reencontro (cap. 11), vem a revelação: o guia é Rafael, enviado por Deus. O livro faz parte da Bíblia de católicos e ortodoxos; muitos evangélicos o leem como um texto antigo de valor devocional, sem o mesmo peso de autoridade. A cena de hoje é o desfecho.",
+    "ensinamento": [
+     "Rafael começa pedindo gratidão pública: \"Bendigam a Deus, deem-lhe graças, engrandeçam-no e agradeçam-lhe diante de todos os que vivem pelas coisas que ele fez por vocês\" (v. 6). Ele separa dois tipos de silêncio: \"É bom guardar o segredo de um rei, mas revelar gloriosamente as obras de Deus\" (v. 7). Nem tudo precisa ser contado, mas o bem que Deus fez não é para ficar guardado. Contar é também uma forma de gratidão. Ele une oração, jejum, esmolas e justiça (v. 8), como um jeito de viver inteiro diante de Deus.",
+     "Depois vem o centro: \"Quando você sepultava os mortos, eu também estava com você\" (v. 12). E ainda: \"sua boa obra não ficou escondida de mim. Eu estava com você\" (v. 13). Tobit viveu aqueles dias com risco e luto, e só agora fica sabendo quem estava ao lado dele. A presença ficou clara olhando para trás. A providência, aqui, não é ausência de dor: a cegueira e a aflição de Sara foram reais. Mas a oração deles foi apresentada diante de Deus (v. 12), e até o gesto de deixar o jantar para sepultar um morto não passou despercebido (v. 13).",
+     "Rafael diz que é \"um dos sete santos anjos que apresentam as orações dos santos\" (v. 15). Cristãos de diferentes tradições entendem isso de modos diferentes. Católicos e ortodoxos costumam ver nos anjos auxiliares de Deus e valorizam a intercessão. Muitos evangélicos preferem olhar para Deus como quem ouve diretamente e ficam mais cautelosos com pedir algo aos anjos. Todos podem concordar com o que o próprio anjo diz: \"não vim por iniciativa própria, mas pela vontade do Deus de vocês\" (v. 18). A atenção termina em Deus. Por isso o medo dá lugar à paz (v. 17), e a família é chamada a escrever tudo \"num livro\" (v. 20) e a proclamar as obras de Deus (v. 22)."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       34,
+       7,
+       7
+      ],
+      "texto": "\"O anjo do SENHOR acampa ao redor dos que o temem, e os livra.\" O salmo expressa a mesma confiança do livro: o cuidado de Deus pode chegar por meio de enviados."
+     },
+     {
+      "ref": [
+       "PSA",
+       139,
+       1,
+       3
+      ],
+      "texto": "O salmista diz que Deus conhece seu sentar e seu levantar, seu caminho e seu deitar. É a ideia de Rafael: nada do caminho passou despercebido."
+     },
+     {
+      "ref": [
+       "GEN",
+       50,
+       20,
+       20
+      ],
+      "texto": "José diz que o mal planejado contra ele Deus planejou para o bem. Como em Tobias, a providência é reconhecida olhando para trás."
+     },
+     {
+      "ref": [
+       "HEB",
+       13,
+       2,
+       2
+      ],
+      "texto": "A carta aos Hebreus lembra que alguns, sem saber, hospedaram anjos. É o que acontece com Tobit e Tobias, que andaram com um companheiro sem saber quem era."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O nome Rafael costuma ser explicado como ‘Deus cura’ em hebraico, e essa leitura combina com a missão dele no livro: ser enviado para curar Tobit e Sara (v. 14). Mas é uma explicação do nome, não algo que o texto afirme. O livro de Tobias é aceito como Escritura por católicos e ortodoxos, mas não faz parte do cânon da maioria das igrejas evangélicas."
+    },
+    "pergunta": "Olhando para trás, onde eu reconheço que Deus estava comigo, mesmo sem perceber na hora?",
+    "pergunta_grupo": "Que obra de Deus na nossa vida ou na nossa comunidade vale a pena contar em voz alta, e como podemos fazer isso com humildade?",
+    "pratica": "Pegue uma folha e escreva três momentos difíceis do passado em que, hoje, você percebe algum cuidado de Deus. Agradeça por cada um e conte um deles a alguém.",
+    "oracao": "Deus, obrigado por estar comigo quando eu não percebia. Ensina-me a ver o teu cuidado nos dias comuns e a contar o que fizeste. Quando eu tiver medo, dá-me a tua paz. Que a minha gratidão aponte sempre para ti. Amém.",
+    "frase": "Sua boa obra não ficou escondida de mim. Eu estava com você. (Tb 12:13)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A conexão com Hebreus 13:2 é apresentada como 'o que acontece com Tobit e Tobias', mas Hebreus fala de hospitalidade a estranhos; Tobit e Tobias contrataram um guia, e Hebreus não fala disso. Reformule como um paralelo: companhia de um anjo sem saber, sem equiparar as situações.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No v. 12 é Rafael quem apresenta a oração (o memorial) diante do Santo; a lição diz que a oração 'foi apresentada diante de Deus', o que omite o papel de Rafael, mas depois ele aparece no v. 15. Vale deixar claro que é Rafael quem a apresenta.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O texto diz que o anjo 'apareceu' e que o que viam era 'uma visão' (v. 19), não um 'homem comum'. A lição diz que o guia 'parecia um homem comum'; vale citar o v. 19 ou ajustar a frase.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em 'Rafael diz que é um dos sete santos anjos', considere acrescentar a frase seguinte do v. 15, 'entram diante da glória do Santo'.",
+     "A frase 'Tobit viveu aqueles dias com risco e luto' é interpretação; considere indicar que vem do contexto do livro (cap. 1–2), não do cap. 12.",
+     "O tema da 'presença vista só olhando para trás' é uma leitura da lição; o texto de Tobias 12 não o afirma com essas palavras."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 34:7",
+      "sustenta": true,
+      "motivo": "O texto diz que o anjo do SENHOR acampa ao redor dos que o temem e os livra, o que apoia a ideia de cuidado por meio de enviados."
+     },
+     {
+      "ref": "PSA 139:1-3",
+      "sustenta": true,
+      "motivo": "O salmista diz que Deus conhece seu sentar, seu levantar e seus caminhos; a ligação com o 'nada passou despercebido' é razoável."
+     },
+     {
+      "ref": "GEN 50:20",
+      "sustenta": true,
+      "motivo": "José reconhece em retrospectiva que Deus planejou para o bem o que foi planejado para o mal; o paralelo com a providência vista olhando para trás é válido."
+     },
+     {
+      "ref": "HEB 13:2",
+      "sustenta": true,
+      "motivo": "O texto fala de hospedar anjos sem o saber, o que vale como paralelo, embora a lição o apresente como idêntico ao que ocorre em Tobias."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A conexão com Hebreus 13:2 é apresentada como 'o que acontece com Tobit e Tobias', mas Hebreus fala de hospitalidade a estranhos; Tobit e Tobias contrataram um guia, e Hebreus não fala disso. Reformule como um paralelo: companhia de um anjo sem saber, sem equiparar as situações.",
+    "(leve) No v. 12 é Rafael quem apresenta a oração (o memorial) diante do Santo; a lição diz que a oração 'foi apresentada diante de Deus', o que omite o papel de Rafael, mas depois ele aparece no v. 15. Vale deixar claro que é Rafael quem a apresenta.",
+    "(leve) O texto diz que o anjo 'apareceu' e que o que viam era 'uma visão' (v. 19), não um 'homem comum'. A lição diz que o guia 'parecia um homem comum'; vale citar o v. 19 ou ajustar a frase."
+   ]
+  },
+  "1": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Duas orações no mesmo dia",
+    "passagem": [
+     "TOB",
+     3,
+     1,
+     17
+    ],
+    "chave": [
+     "TOB",
+     3,
+     16
+    ],
+    "apoio": [],
+    "abertura": "Duas pessoas, em cidades diferentes, chegam ao fim das forças no mesmo dia. Nenhuma sabe da outra. Ambas falam com Deus sobre a dor e dizem coisas difíceis. O texto mostra que nada disso ficou sem resposta.",
+    "contexto": "Tobit é um judeu exilado em Nínive, homem fiel que sofre insultos e perdas. Sara vive em Ecbátana, na Média, também longe da terra de seus antepassados. Ela havia sido dada em casamento a sete homens, e todos morreram (v. 8). O livro explica isso pela ação de Asmodeu, um espírito maligno. As servas, em vez de consolá-la, a acusam e a humilham (v. 8-9). O capítulo coloca lado a lado dois sofrimentos sem ligação aparente. O leitor logo percebe que Deus os une. Tobias é um livro presente em Bíblias católicas e ortodoxas, e muitas Bíblias evangélicas o deixam entre os apócrifos.",
+    "ensinamento": [
+     "Tobit ora com aflição. Reconhece que Deus é justo, pede que não se lembre de seus pecados e então diz: \"Para mim é melhor morrer do que viver\" (v. 6). É uma oração crua. Ele não finge estar bem. E termina com um pedido de proximidade: \"Não desvies de mim o teu rosto.\" Mesmo no cansaço, ele ainda fala com Deus, e não se afasta dele.",
+     "Sara chega a pensar em se enforcar (v. 10). Aqui é preciso cuidado. O texto não elogia esse pensamento: mostra uma dor tão grande que ela já não vê saída. O que a segura é o amor pelo pai: \"Sou a única filha de meu pai\" (v. 10). Então ela vai à janela e ora. Diz a Deus o que sente: pede para ser libertada dos insultos e pergunta: \"Por que devo continuar vivendo?\" (v. 15). Mas também pede que \"alguém se lembre de mim\" e tenha compaixão dela (v. 15). Falar a verdade da dor a Deus foi um passo de vida. Se você já pensou em tirar a própria vida, procure hoje alguém de confiança, um familiar, um amigo, um pastor ou padre, um profissional de saúde. No Brasil, o CVV atende de graça pelo telefone 188, a qualquer hora. Buscar ajuda faz parte da fé.",
+     "Então o narrador abre a cortina: \"A oração dos dois foi ouvida diante da glória do grande Deus\" (v. 16). Duas vozes, uma resposta. Rafael é enviado \"para curar a ambos\" (v. 17). Na mesma hora, Tobit volta para dentro de casa e Sara desce do aposento superior (v. 17). Nenhum dos dois sabia, mas o socorro já estava a caminho. A lição não promete que a dor some logo. Mostra que ela é ouvida, e que Deus age por caminhos que ainda não vemos."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       13,
+       1,
+       2
+      ],
+      "texto": "O salmista pergunta a Deus até quando se esquecerá dele e até quando terá tristeza no coração. É a mesma franqueza de Tobit e Sara: levar a dor a Deus sem disfarce."
+     },
+     {
+      "ref": [
+       "PSA",
+       34,
+       17,
+       18
+      ],
+      "texto": "O salmo diz que, quando os justos clamam, o Senhor os ouve e os livra de todas as suas angústias, e que está perto dos que têm o coração quebrantado. Resume o que o v. 16 mostra na cena."
+     },
+     {
+      "ref": [
+       "1KI",
+       19,
+       4,
+       5
+      ],
+      "texto": "Elias, esgotado, pede a morte debaixo de um zimbro. Deus não o repreende: manda um anjo que o faz comer e descansar. Também ali a resposta começa com cuidado concreto."
+     },
+     {
+      "ref": [
+       "JOB",
+       3,
+       1,
+       3
+      ],
+      "texto": "Jó abre a boca e amaldiçoa o dia em que nasceu. A Bíblia guarda, sem censura, palavras de quem sofre muito, e isso mostra que Deus suporta a verdade da nossa dor."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O nome Rafael, que aparece no v. 17, é geralmente entendido como ‘Deus cura’ em hebraico. Combina com a missão que o texto lhe dá: curar os dois."
+    },
+    "pergunta": "O que eu tenho coragem de dizer a Deus sobre a minha dor, e a quem mais posso contá-la?",
+    "pergunta_grupo": "Como nossa comunidade pode ser mais parecida com quem escuta e menos parecida com as servas que humilharam Sara?",
+    "pratica": "Hoje, diga a Deus em voz baixa, com palavras simples, a coisa mais pesada que você carrega. Depois conte a uma pessoa de confiança. Se pensar em se machucar, ligue para o CVV, 188.",
+    "oracao": "Senhor, tu ouves quem clama da janela e quem chora em silêncio. Recebo diante de ti o que pesa em mim. Dá-me coragem de falar e de pedir ajuda. Envia quem me cuide e me lembre de que a vida ainda tem lugar para mim. Amém.",
+    "frase": "A oração dos dois foi ouvida diante da glória do grande Deus. (Tb 3:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento 2, a lição atribui ao v. 15 a pergunta \"Por que devo continuar vivendo?\" e o pedido de que \"alguém se lembre de mim\". O v. 15 contém ambos, mas a citação \"alguém se lembre de mim\" não aparece literalmente no texto, que diz \"ordena que alguém se lembre de mim\". Convém ajustar a citação ou tirar as aspas.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No contexto, a lição diz que Sara está longe da terra de seus antepassados. O texto só diz \"terra do meu cativeiro\" (v. 15). A afirmação é razoável, mas vai um pouco além do texto. Convém dizer que ela vive no cativeiro.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na curiosidade, o significado de Rafael como \"Deus cura\" está marcado como \"consenso\" e dito como \"geralmente entendido\". É de fato o sentido comum do nome, mas o texto de Tobias não o explica. Convém indicar que o sentido vem do hebraico, não do texto.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que o livro \"explica isso pela ação de Asmodeu\". O v. 8 diz que Asmodeu matou os maridos. Está correto, mas ao dizer \"O leitor logo percebe que Deus os une\" a lição adianta a leitura. Convém suavizar.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição chama o livro de \"Tobias\" no contexto e de \"Tobit\" como personagem, e a frase final usa \"Tb\". Convém padronizar o nome do livro.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Deixar claro, no ensinamento 1, que \"Para mim é melhor morrer do que viver\" está no v. 6 junto de um pedido de libertação da aflição, e que o texto não o elogia.",
+     "Na conexão com Jó 3, acrescentar que Jó fala em amaldiçoar o dia do nascimento, e não em pedir a morte a Deus, para não igualar os casos."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 13:1-2",
+      "sustenta": true,
+      "motivo": "O salmista pergunta \"Até quando\" com franqueza diante de Deus, o que se compara bem ao desabafo de Tobit e Sara."
+     },
+     {
+      "ref": "PSA 34:17-18",
+      "sustenta": true,
+      "motivo": "O texto diz que o Senhor ouve os justos e está perto dos de coração quebrantado, o que resume o v. 16."
+     },
+     {
+      "ref": "1KI 19:4-5",
+      "sustenta": true,
+      "motivo": "Elias pede a morte e um anjo o desperta e manda comer. O texto não diz que Deus não o repreende, mas não há repreensão nos versículos citados."
+     },
+     {
+      "ref": "JOB 3:1-3",
+      "sustenta": true,
+      "motivo": "Jó amaldiçoa o dia do seu nascimento. A Bíblia guarda essas palavras. A conclusão sobre Deus suportar a dor vai além dos versículos, mas a ligação é razoável."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento 2, a lição atribui ao v. 15 a pergunta \"Por que devo continuar vivendo?\" e o pedido de que \"alguém se lembre de mim\". O v. 15 contém ambos, mas a citação \"alguém se lembre de mim\" não aparece literalmente no texto, que diz \"ordena que alguém se lembre de mim\". Convém ajustar a citação ou tirar as aspas.",
+    "(leve) No contexto, a lição diz que Sara está longe da terra de seus antepassados. O texto só diz \"terra do meu cativeiro\" (v. 15). A afirmação é razoável, mas vai um pouco além do texto. Convém dizer que ela vive no cativeiro.",
+    "(leve) Na curiosidade, o significado de Rafael como \"Deus cura\" está marcado como \"consenso\" e dito como \"geralmente entendido\". É de fato o sentido comum do nome, mas o texto de Tobias não o explica. Convém indicar que o sentido vem do hebraico, não do texto.",
+    "(leve) A lição diz que o livro \"explica isso pela ação de Asmodeu\". O v. 8 diz que Asmodeu matou os maridos. Está correto, mas ao dizer \"O leitor logo percebe que Deus os une\" a lição adianta a leitura. Convém suavizar.",
+    "(leve) A lição chama o livro de \"Tobias\" no contexto e de \"Tobit\" como personagem, e a frase final usa \"Tb\". Convém padronizar o nome do livro."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

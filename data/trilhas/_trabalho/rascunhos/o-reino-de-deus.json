@@ -1,0 +1,696 @@
+{
+ "slug": "o-reino-de-deus",
+ "title": "O Reino de Deus",
+ "family": "temas",
+ "description": "O assunto preferido de Jesus: dos salmos que cantam Deus como rei às parábolas da semente e do grão de mostarda, até a promessa de que Deus será tudo em todos.",
+ "need": "Você ouve falar do Reino de Deus e quer entender o que Jesus queria dizer com isso.",
+ "introducao": "Jesus começou a pregar dizendo que o Reino de Deus estava próximo, e passou o resto do caminho explicando o que isso queria dizer com histórias de sementes, tesouros, crianças e banquetes. A ideia não nasceu com ele: os salmos já cantavam o Senhor como rei de todas as gerações, e Daniel anunciou um reino que não seria destruído. Esta trilha segue esse fio do Antigo ao Novo Testamento. O Reino aparece pequeno e escondido, cresce sem que se saiba como, vira pelo avesso quem é grande e quem é pequeno, e aponta para o dia em que Deus será tudo em todos. A pergunta é simples e exigente: quem reina na sua vida?",
+ "levar": [
+  "Entender o Reino de Deus como o reinado de Deus que chega com Jesus, e não só como lugar após a morte.",
+  "Ler as parábolas do Reino prestando atenção ao pequeno, ao escondido e ao inesperado.",
+  "Perceber a tensão entre o Reino que já começou e o que ainda vai se completar."
+ ],
+ "category": "jesus",
+ "icon": "sun",
+ "colors": [
+  "#1f3a4d",
+  "#345a73",
+  "#f3e2ae"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você viu o Reino em sementes, grãos de mostarda e crianças. Ele começa pequeno e muitas vezes passa despercebido, mas não para de crescer. Ore hoje com calma: venha o teu Reino.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Um reino de todas as gerações",
+   "passagem": [
+    "PSA",
+    145,
+    10,
+    21
+   ],
+   "chave": [
+    "PSA",
+    145,
+    13
+   ],
+   "apoio": [],
+   "abertura": "Quando ouvimos a palavra ‘reino’, pensamos em coroas, palácios e exércitos. O Salmo 145 fala de um reino de outro tipo. Repare no que o rei faz: ele segura quem cai, levanta quem está curvado e dá comida a cada um.",
+   "contexto": "O título do Salmo 145 o atribui a Davi, um rei de verdade, que conhecia o peso de um trono. Essa atribuição vem do título, que fica fora do trecho que estudamos aqui. O salmo é um poema acróstico: quase cada verso começa com uma letra do alfabeto hebraico, em ordem. É como louvar de A a Z, para não deixar nada de fora. Nos versos 10 a 21, o salmista passa a falar do reino de Deus e logo mostra como esse reino é. Os versos 11 a 13 falam de glória, poder e eternidade. Já os versos 14 a 20 trazem quedas, fome, desejo e clamor. O poder de Deus aparece junto com o cuidado.",
+   "ensinamento": [
+    "O salmo começa com louvor amplo: as obras de Deus e os seus santos falam da glória do reino (v. 10-11). Esse reino não tem prazo: \"O teu reino é um reino eterno. O teu domínio dura por todas as gerações\" (v. 13). Quem lê isso hoje faz parte de uma longa fila de gerações que contaram a mesma história. A fé não nasce do zero em cada pessoa. Ela é passada de mão em mão.",
+    "Logo depois, o salmo diz como esse rei age. \"O SENHOR ampara todos os que caem, e levanta todos os que estão abatidos\" (v. 14). Não são os fortes que aparecem aqui, mas os que tropeçam e os que estão curvados. Em seguida vem a mesa: \"Tu lhes dás o seu alimento no tempo certo\" (v. 15). E a mão aberta: \"Tu abres a tua mão, e satisfazes o desejo de todos os seres vivos\" (v. 16). O Reino é descrito por atos de cuidado, e não por pompa. Nos versos 14 a 16, a palavra ‘todos’ se repete, como se o cuidado do rei alcançasse cada um que cai, espera ou vive.",
+    "O salmo também fala de proximidade: \"O SENHOR está perto de todos os que o invocam, de todos os que o invocam em verdade\" (v. 18). Invocar ‘em verdade’ sugere falar com Deus sem máscara, do jeito que se está. Os versos 19 e 20 falam de ouvir o clamor e de salvar, e também de um fim para os ímpios. Cristãos de diferentes tradições entendem de modos distintos como isso se cumpre. O que o salmo deixa claro é que esse rei é justo, fiel e próximo. Por isso o poema termina em louvor (v. 21)."
+   ],
+   "palavra_chave": {
+    "termo": "Reino (hebraico malkút)",
+    "texto": "A palavra malkút, traduzida por \"reino\" nos versos 11 a 13, indica o governo e a autoridade de um rei, mais do que um território. Por isso o salmo pode falar de um reino que \"dura por todas as gerações\" (v. 13): é o reinado de Deus, e não um lugar no mapa."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      103,
+      19,
+      19
+     ],
+     "texto": "Este salmo diz que o SENHOR estabeleceu o seu trono nos céus e que o seu reino domina sobre tudo. É a mesma convicção do Salmo 145: o reinado de Deus alcança tudo."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      13,
+      13
+     ],
+     "texto": "O salmo compara a compaixão de Deus à de um pai por seus filhos. É a mesma ideia do Salmo 145: o rei que cuida de perto."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      33,
+      33
+     ],
+     "texto": "Jesus pede que busquemos primeiro o Reino de Deus e a sua justiça. O Salmo 145 ajuda a entender o que estamos buscando: um reino de cuidado, justiça e proximidade."
+    },
+    {
+     "ref": [
+      "LUK",
+      11,
+      2,
+      3
+     ],
+     "texto": "No Pai-Nosso, pedimos que venha o Reino e, logo em seguida, o pão de cada dia. Reino e alimento aparecem juntos, como no salmo (v. 15-16)."
+    },
+    {
+     "ref": [
+      "DAN",
+      4,
+      3,
+      3
+     ],
+     "texto": "Daniel fala de um reino eterno e de um domínio que dura de geração em geração, ecoando o v. 13 do Salmo 145."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "No Salmo 145, o acróstico hebraico parece não ter o verso que começaria com a letra nun. Algumas versões antigas, como a Septuaginta, trazem um verso a mais para completá-lo. Estudiosos discutem como isso aconteceu, e a leitura sobre esse verso não é unânime."
+   },
+   "pergunta": "Como você imagina um rei, e o que este salmo corrige nessa imagem?",
+   "pergunta_grupo": "Quais atos de cuidado do v. 14 a 16 vocês já viram acontecer em nossa comunidade, e como podemos fazer parte deles?",
+   "pratica": "Escolha um verbo do v. 14: amparar ou levantar. Hoje, faça um gesto pequeno de cuidado por alguém que esteja caído ou abatido, como uma mensagem, uma visita ou uma ajuda concreta.",
+   "oracao": "Senhor, rei de todas as gerações, obrigado porque o teu reino se mostra em cuidado. Ampara-me quando eu cair e levanta-me quando eu estiver abatido. Ensina-me a invocar-te em verdade e a cuidar de quem está perto de mim. Amém.",
+   "frase": "O SENHOR ampara todos os que caem, e levanta todos os que estão abatidos. (Sl 145:14)"
+  },
+  {
+   "titulo": "Uma pedra que vira montanha",
+   "passagem": [
+    "DAN",
+    2,
+    36,
+    45
+   ],
+   "chave": [
+    "DAN",
+    2,
+    44
+   ],
+   "apoio": [
+    [
+     "DAN",
+     7,
+     13,
+     14
+    ]
+   ],
+   "abertura": "Impérios parecem eternos para quem vive dentro deles. Daniel conta um sonho em que uma estátua enorme, brilhante e imponente cai por causa de uma pedra pequena. Leia pelos símbolos e repare no que permanece em pé no final.",
+   "contexto": "Daniel é um judeu levado ao exílio na Babilônia. Pelo contexto do capítulo, o rei teve um sonho perturbador e seus sábios não souberam dizê-lo nem explicá-lo; Daniel afirma que só Deus revela mistérios. Nesta passagem ele interpreta o sonho: uma estátua com cabeça de ouro, e depois prata, bronze, ferro e pés de ferro misturado com barro. O texto identifica a cabeça de ouro com o rei (v. 37-38). Depois dele viriam outro reino inferior, um terceiro de bronze e um quarto forte como o ferro (v. 39-40). Os estudiosos discutem a quais impérios cada parte se refere, e esta lição não entra nesse debate. O foco aqui é o sentido dos símbolos: metais fortes de fora, e uma base que não se une por dentro.",
+   "ensinamento": [
+    "Repare primeiro no que o texto elogia e no que ele limita. Daniel diz ao rei que o Deus do céu lhe deu \"o reino, o poder, a força e a glória\" (v. 37). O poder é real, mas é recebido. Ele não nasce do rei. A estátua brilha, e a lista de metais vai descendo: ouro, prata, bronze, ferro. O quarto reino é forte como o ferro, que \"quebra em pedaços e subjuga todas as coisas\" (v. 40), mas o valor dos materiais vai diminuindo.",
+    "Depois vem a fragilidade escondida. Nos pés, o ferro está misturado com barro, e o texto diz que \"não se apegarão um ao outro, assim como o ferro não se mistura com o barro\" (v. 43). Um poder que parece enorme pode estar apoiado em algo que não se une. Então aparece a pedra: ela \"foi cortada da montanha sem auxílio de mãos\" (v. 45) e quebra em pedaços o ferro, o bronze, o barro, a prata e o ouro. O versículo lista todos os materiais, e nenhum deles escapa.",
+    "O contraste final está no v. 44: Deus \"estabelecerá um reino que jamais será destruído\", e a sua soberania não será \"deixada para outro povo\". Os reinos humanos mudam de mãos; este não muda. Daniel 7:13-14 retoma a ideia com outra imagem: alguém \"como um filho do homem\" recebe domínio, glória e um reino que \"não será destruído\". Cristãos de diferentes tradições leem essa figura em relação a Jesus, e muitos veem aí o pano de fundo do ensino dele sobre o Reino. O convite é de confiança, não de medo: o que depende de força humana passa, e o que vem de Deus permanece."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      145,
+      13,
+      13
+     ],
+     "texto": "\"O teu reino é um reino eterno.\" O salmo canta com outras palavras o que o sonho mostra em símbolos: o reino de Deus não tem prazo de validade."
+    },
+    {
+     "ref": [
+      "DAN",
+      4,
+      34,
+      34
+     ],
+     "texto": "Nabucodonosor reconhece que o domínio de Deus é eterno e que o seu reino é \"de geração em geração\". É o mesmo rei do sonho, aprendendo que seu poder foi recebido."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      33,
+      33
+     ],
+     "texto": "O anjo diz a Maria que o filho dela reinará para sempre e que \"não haverá fim\" para o seu Reino. Muitos cristãos ouvem aí o eco das promessas de Daniel."
+    },
+    {
+     "ref": [
+      "REV",
+      11,
+      15,
+      15
+     ],
+     "texto": "Vozes no céu anunciam que o reino do mundo tornou-se o Reino do Senhor e do seu Cristo, e que ele reinará \"para todo o sempre\". É a visão de um reino que permanece."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Desde os primeiros séculos, leitores discutem a que impérios se referem a prata, o bronze, o ferro e o barro. As propostas variam bastante entre judeus e cristãos, e o próprio texto só nomeia a cabeça de ouro. Por isso esta lição lê os símbolos e não tenta fechar datas."
+   },
+   "pergunta": "Que poderes parecem eternos hoje, e o que mudaria em você se os visse como a estátua do sonho?",
+   "pergunta_grupo": "O que significa dizer que o Reino de Deus não depende de força humana? Como isso muda o modo de agirmos como comunidade?",
+   "pratica": "Anote hoje um poder que o preocupa ou impressiona: uma instituição, uma crise, uma pessoa. Leia Dn 2:44 em voz alta e entregue esse nome a Deus em oração.",
+   "oracao": "Deus do céu, tu dás e tomas reinos, e só o teu permanece. Livra-me de temer o que passa e de confiar no que não se sustenta. Ensina-me a viver como cidadão do teu Reino, com paz e coragem. Amém.",
+   "frase": "O Deus do céu estabelecerá um reino que jamais será destruído. (Dn 2:44)"
+  },
+  {
+   "titulo": "O Reino está próximo",
+   "passagem": [
+    "MAT",
+    4,
+    12,
+    25
+   ],
+   "apoio": [],
+   "abertura": "Quando algo muito bom está chegando, a gente se prepara. Arruma a casa, muda o plano, abre espaço. Jesus começa o seu trabalho com um anúncio assim: uma boa notícia chegou perto. Veja onde ele escolhe começar e quem ele chama primeiro.",
+   "contexto": "João Batista tinha sido preso, e Jesus se retira para a Galileia (v. 12). Ele deixa Nazaré e vai morar em Cafarnaum, junto ao mar, numa região ligada às antigas tribos de Zebulom e Naftali (v. 13). Mateus vê nisso o cumprimento de Isaías: a ‘Galileia dos gentios’ era uma região de fronteira, misturada com outros povos e longe de Jerusalém (v. 15). Em vez de começar pelo centro religioso, Jesus começa pela margem. Ali ele chama pescadores, gente de trabalho comum, e percorre as sinagogas ensinando e curando.",
+   "ensinamento": [
+    "O primeiro anúncio de Jesus é curto: \"Arrependam-se! Pois o Reino dos Céus está próximo.\" (v. 17). Repare na ordem. O motivo vem junto com o chamado: o Reino está perto. Arrepender-se, aqui, não é primeiro sentir culpa, e sim mudar de direção porque algo novo chegou. A palavra que o texto usa carrega a ideia de mudar a mente e o rumo. É como virar o rosto para a luz que acaba de raiar: \"o povo que estava sentado nas trevas viu uma grande luz\" (v. 16).",
+    "Os primeiros chamados são simples. Jesus vê Simão e André lançando a rede e diz: \"Sigam-me, e eu farei de vocês pescadores de homens.\" (v. 19). Depois chama Tiago e João, que consertavam redes com o pai. Eles \"imediatamente\" deixaram redes e barco (v. 20, 22). O texto não explica tudo o que passou na cabeça deles. Mostra apenas que seguir Jesus começa com um passo concreto, dentro do trabalho e da família de cada um. Jesus não espera que eles estejam prontos: ele os chama e promete fazer deles algo novo.",
+    "O Reino não vem só em palavras. Jesus ensina, prega o Evangelho do Reino e cura \"todas as doenças e enfermidades entre o povo\" (v. 23). A notícia se espalha, e trazem a ele os doentes, os aflitos, os endemoninhados, os epilépticos e os paralíticos; ele os cura (v. 24). Anúncio e cuidado andam juntos. Por isso o arrependimento do v. 17 não é um peso a mais sobre quem já sofre. É a resposta a um Deus que se aproxima e toca na dor das pessoas. As multidões o seguem de muitos lugares (v. 25)."
+   ],
+   "palavra_chave": {
+    "termo": "Arrependam-se (grego metanoeo)",
+    "texto": "O verbo traduzido por \"arrependam-se\" (v. 17) vem de uma palavra que une ‘depois’ ou ‘mudança’ a ‘mente’. A ideia central é mudar de modo de pensar e, com isso, de direção. Não se limita a sentir remorso: envolve voltar-se para uma nova realidade."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      9,
+      1,
+      2
+     ],
+     "texto": "É a profecia que Mateus cita no v. 15-16. Ela fala de um povo nas trevas que vê uma grande luz, e Mateus a liga à chegada de Jesus na Galileia."
+    },
+    {
+     "ref": [
+      "MRK",
+      1,
+      14,
+      15
+     ],
+     "texto": "Marcos conta o mesmo início de pregação e acrescenta: \"Creiam no evangelho\". O arrependimento vem unido à fé na boa notícia."
+    },
+    {
+     "ref": [
+      "MAT",
+      3,
+      1,
+      2
+     ],
+     "texto": "João Batista já havia pregado quase com as mesmas palavras. Jesus retoma o anúncio de onde João foi interrompido."
+    },
+    {
+     "ref": [
+      "JHN",
+      1,
+      43,
+      46
+     ],
+     "texto": "O chamado de Filipe e Natanael mostra a mesma lógica: seguir Jesus começa com um convite simples, mesmo vindo de uma região que muitos desprezavam."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Mateus escreve ‘Reino dos Céus’, enquanto Marcos e Lucas costumam escrever ‘Reino de Deus’. Muitos estudiosos entendem que Mateus, escrevendo para leitores judeus, evita pronunciar o nome de Deus por reverência, e que as duas expressões falam da mesma realidade."
+   },
+   "pergunta": "O que significa arrepender-se quando o motivo não é a ameaça, mas uma boa notícia que chegou perto de você?",
+   "pergunta_grupo": "Que gestos concretos de cuidado acompanham o nosso anúncio do Reino, como acompanhavam o de Jesus?",
+   "pratica": "Hoje, identifique uma direção da sua vida que você sente que precisa mudar. Em vez de se cobrar, diga a Deus: ‘O teu Reino está perto, ajuda-me a dar o primeiro passo.’",
+   "oracao": "Senhor Jesus, obrigado porque a tua luz raiou onde havia sombra. Quando me chamares, dá-me coragem para dar o primeiro passo. Ensina-me a mudar de rumo por causa da tua bondade, e não por medo. Que eu cuide de quem sofre, como tu cuidaste. Amém.",
+   "frase": "O povo que estava sentado nas trevas viu uma grande luz. (Mt 4:16)",
+   "chave": [
+    "MAT",
+    4,
+    17
+   ]
+  },
+  {
+   "titulo": "Felizes os que ninguém chama de felizes",
+   "passagem": [
+    "LUK",
+    6,
+    20,
+    26
+   ],
+   "chave": [
+    "LUK",
+    6,
+    20
+   ],
+   "apoio": [
+    [
+     "MAT",
+     5,
+     3,
+     10
+    ]
+   ],
+   "abertura": "Quem costuma ser chamado de feliz? Quem tem conta cheia, mesa farta e boa fama. Jesus olha para os discípulos e faz uma lista diferente. Leia devagar e repare em quem ele escolhe chamar de feliz.",
+   "contexto": "Lucas coloca estas palavras logo depois da escolha dos Doze, quando Jesus está diante de uma multidão (Lc 6:17-19). Ele levantou os olhos para os seus discípulos (v. 20) e fala a quem o segue de perto. A palavra traduzida por 'bem-aventurados' fala de uma felicidade que vem de Deus, não de sorte. Em Lucas, as bem-aventuranças vêm acompanhadas de quatro 'ai', num contraste direto. Mateus traz uma versão mais longa, com oito bem-aventuranças e sem os 'ai', e fala de 'pobres em espírito' (Mt 5:3). Cada evangelista ouviu e transmitiu o ensino de Jesus com seu próprio acento.",
+   "ensinamento": [
+    "As quatro primeiras frases são dirigidas a quem hoje vive uma falta: os pobres, os famintos, os que choram, os odiados. Jesus não diz que a dor é boa. Ele diz que ela não é a palavra final: \"o Reino de Deus é de vocês\" (v. 20), \"serão fartos\" (v. 21), \"vocês rirão\" (v. 21). O verbo no presente, 'é de vocês', merece atenção. O Reino já pertence a quem não tem nada a oferecer. Para quem está cansado, isso é consolo, não cobrança.",
+    "Depois vêm os 'ai'. \"Ai de vocês que são ricos! Pois vocês já receberam a sua consolação\" (v. 24). Não soa como ódio, soa como alerta de quem avisa de um perigo. Quem já está plenamente satisfeito pode deixar de procurar a Deus e de enxergar quem está ao lado. O texto não condena a pessoa por ter pão ou por rir. Ele pergunta onde está a nossa segurança. E fecha com um aviso sobre ser elogiado por todos: \"Ai, quando homens falarem bem de vocês, pois os pais deles fizeram a mesma coisa aos falsos profetas\" (v. 26). Jesus compara o aplauso unânime ao que se dava aos falsos profetas. Vale perguntar a quem estamos tentando agradar.",
+    "Mateus mostra outra face do mesmo ensino. Ali os pobres são 'em espírito', e aparecem os mansos, os misericordiosos e os pacificadores (Mt 5:3-9). Cristãos de diferentes tradições entendem de modos variados a relação entre as duas versões: alguns veem em Mateus a dimensão interior da pobreza, outros veem os dois textos como complementares. Em ambos, o Reino vira de cabeça para baixo a lista de quem parece abençoado, e convida todos, pobres ou ricos, a esperar em Deus."
+   ],
+   "palavra_chave": {
+    "termo": "Bem-aventurados (grego makários)",
+    "texto": "A palavra grega makários, traduzida por 'bem-aventurados', descreve alguém em situação de felicidade e bênção. Não fala de um sentimento passageiro, e sim de uma condição que vem de Deus. Por isso a tradução 'felizes' é boa, desde que não seja confundida com estar sempre sorrindo."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      61,
+      1,
+      2
+     ],
+     "texto": "O profeta anuncia boas-novas aos humildes e fala em consolar \"todos os que pranteiam\". Jesus lê um texto parecido na sinagoga de Nazaré (Lc 4:18), e as bem-aventuranças mostram esse anúncio chegando a quem sofre."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "\"Os que semeiam em lágrimas colherão com alegria.\" O salmo já falava de choro que se transforma em alegria, como na promessa de Lucas: \"vocês rirão\"."
+    },
+    {
+     "ref": [
+      "LUK",
+      1,
+      52,
+      53
+     ],
+     "texto": "No cântico de Maria, Deus \"encheu de bens os famintos\" e \"despediu os ricos de mãos vazias\". As bem-aventuranças e os 'ai' continuam esse mesmo tema do Evangelho de Lucas."
+    },
+    {
+     "ref": [
+      "JAS",
+      2,
+      5,
+      5
+     ],
+     "texto": "Tiago pergunta se Deus não escolheu os pobres deste mundo para serem ricos na fé e herdeiros do Reino. A carta ecoa o ensino de Jesus."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      11,
+      12
+     ],
+     "texto": "Mateus também fala de quem é insultado e perseguido por causa de Jesus e o chama a se alegrar. É o paralelo mais próximo de Lucas 6:22-23."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "Lucas 6:20-26 é muitas vezes chamado de 'Sermão da Planície', porque Lucas diz que Jesus desceu e parou num lugar plano (Lc 6:17). Mateus coloca ensinos parecidos no 'Sermão do Monte'. Muitos estudiosos veem dois relatos de um ensino de Jesus, com acentos próprios."
+   },
+   "pergunta": "Qual destas frases mais incomoda ou consola você hoje, e por quê?",
+   "pergunta_grupo": "Como a nossa comunidade pode ser um lugar onde os que choram e passam necessidade se sintam chamados de felizes por Deus?",
+   "pratica": "Escolha uma das frases de Lucas 6:20-26 e leia hoje três vezes. Depois, procure fazer um gesto concreto por alguém que passa necessidade: uma mensagem, uma visita ou uma ajuda.",
+   "oracao": "Senhor Jesus, tu olhas para quem ninguém olha. Consola quem chora e sustenta quem tem fome. Livra-me da falsa segurança de estar satisfeito sozinho. Ensina-me a esperar em ti e a abrir a mão. Amém.",
+   "frase": "Bem-aventurados são vocês, os pobres, pois o Reino de Deus é de vocês. (Lc 6:20)"
+  },
+  {
+   "titulo": "A semente cresce enquanto você dorme",
+   "passagem": [
+    "MRK",
+    4,
+    26,
+    34
+   ],
+   "chave": [
+    "MRK",
+    4,
+    27
+   ],
+   "apoio": [
+    [
+     "MAT",
+     13,
+     33,
+     33
+    ]
+   ],
+   "abertura": "Quase tudo na vida moderna promete resultado rápido e mensurável. Jesus fala do Reino de Deus com sementes, terra e fermento: coisas pequenas, lentas e escondidas. Leia essas parábolas com calma e repare em quem faz o trabalho que ninguém vê.",
+   "contexto": "Marcos reúne aqui duas parábolas curtas, ditas aos que ouviam Jesus ensinar por imagens do dia a dia. Plantar e esperar a colheita era, muito provavelmente, uma experiência familiar para quem vivia perto do campo. A primeira parábola aparece em Marcos, nos textos que temos diante de nós. A segunda é a do grão de mostarda. O texto diz que Jesus anunciava a palavra com muitas parábolas semelhantes, ‘conforme podiam ouvir’ (v. 33), e que explicava tudo em particular aos discípulos (v. 34). Mateus traz, em outro lugar, uma imagem parecida: o fermento escondido na massa (Mt 13:33). As imagens têm pontos em comum: falam do Reino de Deus por meio de algo comum, e o crescimento vai além do que se vê. Cada uma tem seu acento: a primeira destaca o crescimento sem a intervenção do homem; a segunda, o contraste entre o começo pequeno e o resultado grande.",
+   "ensinamento": [
+    "Na primeira parábola, o homem lança a semente, dorme e se levanta, \"de noite e de dia\", e a semente brota e cresce \"sem que ele saiba como\" (v. 27). Ele tem uma parte: semear e, mais tarde, colher. Mas o crescimento no meio do caminho não depende dele. O texto diz que \"a terra por si mesma produz fruto\" (v. 28), em etapas: o broto, a espiga, o grão cheio. Isso não é convite à preguiça. É um alívio: você não carrega sozinho o peso de fazer o Reino crescer.",
+    "A segunda parábola trata do tamanho. O grão de mostarda é \"a menor de todas as sementes que há na terra\" (v. 31), mas depois de semeado \"cresce e se torna maior do que todas as hortaliças\", e as aves do céu podem se aninhar à sua sombra (v. 32). O contraste é de propósito. O que parece insignificante hoje pode virar abrigo para muitos. Cristãos de diferentes tradições leem essa imagem como o crescimento da comunidade de fé ao longo da história, e também como o que Deus faz em cada vida: começos pequenos, frutos que ninguém previu.",
+    "Mateus traz o fermento: uma mulher o \"escondeu em três medidas de farinha, até que tudo ficasse levedado\" (Mt 13:33). Aqui o crescimento é invisível e vem de dentro. Lidas juntas, as imagens ajudam a evitar dois erros: desprezar o pequeno e querer controlar o que só Deus faz crescer. A nossa tarefa é fiel e simples: semear, esperar com confiança, colher quando chegar a hora (v. 29)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      55,
+      10,
+      11
+     ],
+     "texto": "Isaías compara a palavra de Deus à chuva e à neve que regam a terra e a fazem brotar. Assim como a semente da parábola, a palavra cumpre o que Deus quer, mesmo quando não vemos como."
+    },
+    {
+     "ref": [
+      "1CO",
+      3,
+      6,
+      7
+     ],
+     "texto": "Paulo diz: \"Eu plantei. Apolo regou. Mas Deus deu o crescimento.\" É a mesma lição da semente: nós trabalhamos, e só Deus dá o crescimento."
+    },
+    {
+     "ref": [
+      "PSA",
+      126,
+      5,
+      6
+     ],
+     "texto": "Quem semeia chorando colherá com alegria. O salmo reconhece que a espera entre a semeadura e a colheita pode ser dura, mas termina com feixes e alegria."
+    },
+    {
+     "ref": [
+      "ZEC",
+      4,
+      10,
+      10
+     ],
+     "texto": "Zacarias pergunta quem despreza o dia das pequenas coisas, no contexto da reconstrução do templo com Zorobabel. O tema é semelhante ao da mostarda: não menosprezar começos modestos."
+    },
+    {
+     "ref": [
+      "EZK",
+      17,
+      22,
+      23
+     ],
+     "texto": "Ezequiel descreve um broto tenro que se torna um excelente cedro, onde pássaros de toda espécie habitam à sombra. É um paralelo de imagem com a mostarda de Jesus, que também termina com aves à sombra, ainda que Marcos não cite Ezequiel."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem o que as ‘aves do céu’ nos ramos representam. Alguns veem a imagem de povos de muitas nações acolhidos no Reino, talvez por causa de textos como o de Ezequiel. Outros veem apenas a ideia de abrigo e abundância. O texto de Marcos não explica, e as duas leituras são possíveis."
+   },
+   "pergunta": "Onde você está desprezando o pequeno, ou tentando controlar o que só Deus faz crescer?",
+   "pergunta_grupo": "Que começos pequenos já vimos crescer entre nós, e como podemos cuidar deles sem querer apressá-los?",
+   "pratica": "Escolha uma coisa pequena que você vem adiando por achar que não vai importar: uma visita, uma oração, um gesto de bondade. Faça hoje, e entregue o resultado a Deus.",
+   "oracao": "Deus, obrigado por não me deixar sozinho com o peso de fazer tudo crescer. Ensina-me a semear com fidelidade e a esperar sem pressa. Livra-me de desprezar o pequeno e de querer controlar o que é teu. Amém.",
+   "frase": "A terra por si mesma produz fruto: primeiro o broto, depois a espiga. (Mc 4:28)"
+  },
+  {
+   "titulo": "Justiça, paz e alegria",
+   "passagem": [
+    "ROM",
+    14,
+    13,
+    19
+   ],
+   "apoio": [
+    [
+     "LUK",
+     17,
+     20,
+     21
+    ]
+   ],
+   "abertura": "Muitas comunidades já se dividiram por assuntos que, vistos de longe, parecem pequenos: o que se come, o que se bebe, como se faz. Paulo conhece bem essa cena. Ele não ignora a discussão, mas muda a pergunta que está sobre a mesa.",
+   "contexto": "Na igreja de Roma, cristãos de origens diferentes conviviam com opiniões diferentes sobre comida. Alguns se sentiam livres para comer de tudo; outros tinham escrúpulos e evitavam certos alimentos. Cada grupo tendia a olhar o outro com desprezo ou com julgamento. No capítulo 14, Paulo trata do assunto com cuidado. Ele afirma que, em si mesma, nenhuma comida é impura (v. 14), mas pede que quem se sente livre pense no irmão que se sente preso. Jesus, em Lucas 17, responde a uma pergunta de alguns fariseus sobre quando o Reino viria. Ele desloca o olhar de sinais espetaculares para algo já presente.",
+   "ensinamento": [
+    "Paulo começa pedindo que paremos de julgar: \"não julguemos mais uns aos outros\" (v. 13). Em vez de julgar, ele propõe uma decisão: não colocar \"pedra de tropeço\" no caminho do irmão. Ter razão em um argumento não basta. Paulo reconhece que a comida em si não é o problema (v. 14), mas diz que, se o irmão se entristece por causa dela, \"você já não age com amor\" (v. 15). E acrescenta um pedido forte: \"Não destrua com a sua comida aquele por quem Cristo morreu.\" Se Cristo morreu por aquela pessoa, o prato na mesa não vale mais que ela. A liberdade cristã não some, mas passa a ser medida pelo amor.",
+    "O centro do trecho é o v. 17: \"o Reino de Deus não é comida nem bebida, mas justiça, paz e alegria no Espírito Santo\". Paulo não diz que a comida é má. Diz que ela não é o que define o Reino. Quando uma comunidade gasta suas forças em regras sobre o que é secundário, pode perder justiça, paz e alegria, que são o que Deus realmente quer ver crescendo. Cristãos de diferentes tradições têm práticas distintas sobre jejum, festas e alimentos, e este texto convida a tratar essas diferenças com respeito.",
+    "Por isso a pergunta muda: \"busquemos o que promove a paz e a edificação mútua\" (v. 19). Em vez de perguntar quem está certo, perguntamos o que constrói o outro. Lucas 17 conversa com isso. Jesus diz que o Reino não vem com aparência visível e que está \"dentro de vocês\" (v. 21). Há quem entenda a expressão como \"entre vocês\", e os estudiosos discutem as duas possibilidades. Nos dois casos, o Reino já se mostra em gestos concretos: uma mesa onde o fraco é acolhido, um conflito que termina em paz."
+   ],
+   "palavra_chave": {
+    "termo": "Edificação (grego oikodomḗ)",
+    "texto": "A palavra traduzida por \"edificação\" (v. 19) vem do vocabulário de construir uma casa. Paulo a usa para falar de fortalecer a vida do outro e da comunidade, como quem levanta uma parede com cuidado. A pergunta deixa de ser quem vence a discussão e passa a ser o que ajuda a casa a ficar de pé."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ROM",
+      15,
+      7,
+      7
+     ],
+     "texto": "Pouco depois, Paulo pede: \"aceitem-se uns aos outros, assim como Cristo também aceitou vocês\". É o mesmo princípio de Romanos 14, agora dito de forma direta."
+    },
+    {
+     "ref": [
+      "1CO",
+      8,
+      13,
+      13
+     ],
+     "texto": "Paulo diz que, se a comida faz seu irmão tropeçar, nunca mais comerá carne, para não fazê-lo tropeçar. É um exemplo pessoal da mesma lógica: abrir mão por amor."
+    },
+    {
+     "ref": [
+      "GAL",
+      5,
+      22,
+      23
+     ],
+     "texto": "Paulo lista o fruto do Espírito, e nele aparecem amor, alegria e paz. Isso combina com o Reino descrito em Romanos 14:17 como paz e alegria no Espírito Santo."
+    },
+    {
+     "ref": [
+      "MAT",
+      5,
+      9,
+      9
+     ],
+     "texto": "Jesus diz: \"Bem-aventurados os pacificadores\". Buscar o que promove a paz (Rm 14:19) é parte desse chamado."
+    },
+    {
+     "ref": [
+      "EPH",
+      4,
+      3,
+      3
+     ],
+     "texto": "Paulo pede que os cristãos se empenhem em preservar a unidade do Espírito no vínculo da paz. Mostra que a paz comunitária pede trabalho, não só boa vontade."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Em Lucas 17:21, a expressão grega pode ser entendida como \"dentro de vocês\" ou como \"entre vocês\". Estudiosos discutem qual é a melhor leitura. Como Jesus fala a alguns fariseus, a leitura ‘entre vocês’ lembra que o Reino se manifestava na presença do próprio Jesus."
+   },
+   "pergunta": "Que disputa pequena tem roubado a paz da sua comunidade?",
+   "pergunta_grupo": "Em que situações já escolhemos ter razão em vez de edificar alguém? O que mudaria se perguntássemos primeiro o que constrói o outro?",
+   "pratica": "Pense em uma divergência recente com alguém da sua igreja ou família. Hoje, faça um gesto concreto de paz: uma mensagem, um convite ou um pedido de desculpas.",
+   "oracao": "Senhor, tira de mim a pressa de julgar. Ensina-me a ver o irmão por quem Cristo morreu. Que a minha comunidade seja lugar de justiça, paz e alegria no teu Espírito. Amém.",
+   "frase": "O Reino de Deus é justiça, paz e alegria no Espírito Santo. (Rm 14:17)",
+   "chave": [
+    "ROM",
+    14,
+    17
+   ]
+  },
+  {
+   "titulo": "Receber o Reino como uma criança",
+   "passagem": [
+    "LUK",
+    18,
+    15,
+    30
+   ],
+   "apoio": [
+    [
+     "MRK",
+     10,
+     13,
+     16
+    ]
+   ],
+   "abertura": "Duas cenas seguidas, dois movimentos opostos. Bebês chegam sem nada nas mãos e são abraçados. Um homem bem-sucedido chega cheio de méritos e vai embora triste. Leia perguntando: quem está recebendo, e quem está tentando conquistar?",
+   "contexto": "Lucas coloca lado a lado duas cenas. Na primeira, pais trazem bebês para que Jesus os toque, e os discípulos os repreendem (v. 15). Em muitas sociedades antigas, crianças pequenas eram vistas como pouco importantes e sem como retribuir nada, o que ajuda a entender a reação dos discípulos. Na segunda, um líder pergunta o que deve fazer para herdar a vida eterna (v. 18). O texto diz que ele guardava os mandamentos desde a juventude e que era muito rico (v. 21, 23). Marcos conta a primeira cena com um detalhe a mais: Jesus se indignou com os discípulos, tomou as crianças nos braços e as abençoou (Mc 10:14-16). Lucas põe os dois episódios em sequência, e muitos leitores os veem como um só ensino.",
+   "ensinamento": [
+    "Jesus chama os bebês e diz: \"o Reino de Deus pertence aos que são semelhantes a elas\" (v. 16). Depois vem a frase central: \"quem não receber o Reino de Deus como uma criancinha de modo algum entrará nele\" (v. 17). Repare no verbo: receber. A criança não negocia, não apresenta currículo. Ela estende as mãos. O texto não pede que sejamos ingênuos, mas que aceitemos como presente aquilo que não podemos produzir.",
+    "O líder faz a pergunta de quem quer conquistar: \"o que farei para herdar a vida eterna?\" (v. 18). Jesus o leva aos mandamentos, e ele responde que os guarda desde a juventude (v. 21). Então Jesus toca no ponto sensível: \"Ainda lhe falta uma coisa. Venda tudo o que você tem e distribua aos pobres\" (v. 22). O texto diz que o homem \"ficou muito triste, pois era muito rico\" (v. 23). Não há desprezo na cena. Há um convite, \"venha e siga-me\", e uma mão que não consegue se abrir porque está ocupada segurando.",
+    "Os que ouvem se espantam: \"Então, quem pode ser salvo?\" (v. 26). A resposta de Jesus devolve o foco: \"As coisas que são impossíveis para os homens são possíveis para Deus\" (v. 27). Entrar no Reino não é feito de esforço humano bem-sucedido, nem de riqueza, nem de pobreza como mérito. É dom. Pedro lembra que os discípulos deixaram tudo, e Jesus promete que quem deixa algo por causa do Reino não ficará sem recompensa (v. 28-30). Cristãos de diferentes tradições entendem de modos variados como esse dom e a resposta humana se combinam, mas muitos reconhecem que o convite começa em Deus."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      131,
+      2,
+      2
+     ],
+     "texto": "O salmista diz que aquietou e tranquilizou a sua alma, como uma criança desmamada junto à mãe. É uma imagem de confiança tranquila, sem tentar alcançar o que está acima de si."
+    },
+    {
+     "ref": [
+      "MAT",
+      18,
+      1,
+      3
+     ],
+     "texto": "Os discípulos discutiam sobre quem seria o maior, e Jesus diz que, se não se converterem e se tornarem como crianças, não entrarão no Reino dos Céus. É o mesmo ensino da cena de Lucas."
+    },
+    {
+     "ref": [
+      "EPH",
+      2,
+      8,
+      9
+     ],
+     "texto": "Paulo escreve que fomos salvos pela graça, por meio da fé, e que isso é dom de Deus, não de obras. Diz com outras palavras o que a criança vive: receber sem ter merecido."
+    },
+    {
+     "ref": [
+      "MAT",
+      6,
+      24,
+      24
+     ],
+     "texto": "Jesus afirma que ninguém pode servir a dois senhores e que não se pode servir a Deus e a Mamom. Ajuda a entender por que o líder rico teve tanta dificuldade de soltar o que tinha."
+    },
+    {
+     "ref": [
+      "GEN",
+      18,
+      14,
+      14
+     ],
+     "texto": "A pergunta \"Existe alguma coisa difícil demais para o SENHOR?\" ecoa a resposta de Jesus no v. 27: o que parece impossível para nós não está fora do alcance de Deus."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A imagem do camelo e da agulha (v. 25) é um exagero proposital para dizer que é humanamente impossível. Algumas explicações populares falam de um portão estreito em Jerusalém chamado ‘Agulha’, mas estudiosos em geral duvidam dessa ideia e consideram que ela não tem apoio nos textos antigos."
+   },
+   "pergunta": "O que impede você de receber em vez de conquistar? O que seus punhos ainda seguram com força?",
+   "pergunta_grupo": "Em nossa comunidade, quem hoje seria como os bebês trazidos a Jesus, e como podemos evitar que alguém seja afastado?",
+   "pratica": "Hoje, ao acordar, abra as duas mãos por alguns segundos e diga: ‘Senhor, eu recebo este dia de ti’. Depois, escolha algo pequeno para dar a alguém, sem esperar nada.",
+   "oracao": "Senhor Jesus, tu chamas os pequenos e não os impedes. Abre as minhas mãos fechadas pelo medo e pela pressa de merecer. Ensina-me a receber o teu Reino como presente e a te seguir com liberdade. Amém.",
+   "frase": "Quem não receber o Reino de Deus como uma criancinha de modo algum entrará nele. (Lc 18:17)",
+   "chave": [
+    "LUK",
+    18,
+    17
+   ]
+  },
+  {
+   "titulo": "Até que Deus seja tudo em todos",
+   "passagem": [
+    "1CO",
+    15,
+    20,
+    28
+   ],
+   "chave": [
+    "1CO",
+    15,
+    28
+   ],
+   "apoio": [
+    [
+     "MAT",
+     6,
+     9,
+     10
+    ]
+   ],
+   "abertura": "Quase todo mundo já pediu, ao menos uma vez, que as coisas finalmente se acertem. Paulo escreve sobre esse acerto final. Não para alimentar curiosidade sobre datas, mas para dar chão a quem vive entre o já e o ainda não.",
+   "contexto": "Em Corinto, alguns cristãos duvidavam da ressurreição dos mortos. Por isso Paulo dedica o capítulo 15 inteiro a ela. Antes deste trecho, ele lembra que Cristo morreu, foi sepultado e ressuscitou, e que muitos o viram. Agora ele mostra o que isso significa para o futuro. Se Cristo ressuscitou, a morte não tem a última palavra. O trecho usa imagens de reino e de vitória, comuns no mundo antigo, e as combina com a figura de Adão, o primeiro homem, como símbolo de toda a humanidade.",
+   "ensinamento": [
+    "Paulo começa com um fato: \"Mas agora Cristo ressuscitou dentre os mortos. Ele se tornou as primícias dos que adormeceram\" (v. 20). Primícias eram os primeiros frutos da colheita, que anunciavam que o resto viria. A ressurreição de Cristo não é um caso isolado, é o começo de algo maior. Paulo contrapõe dois nomes: \"em Adão todos morrem, assim também em Cristo todos serão vivificados\" (v. 22). Cristãos de diferentes tradições debatem como entender o alcance desse \"todos\", mas todos concordam que a esperança nasce de Cristo, e não de nós.",
+    "Depois vem a ordem das coisas: \"Cristo as primícias, depois os que são de Cristo, na sua vinda\" (v. 23). O Reino já começou, pois Cristo reina agora. Mas ele \"deve reinar até que tenha colocado todos os seus inimigos debaixo dos seus pés\" (v. 25). Isso explica por que ainda vemos dor, injustiça e luto. O Reino chegou como semente e ainda espera a colheita. Paulo não dá datas nem mapa. Ele dá um rumo: \"O último inimigo que será abolido é a morte\" (v. 26). A morte é chamada de inimigo, e não de amiga natural. Isso permite chorar nossos mortos sem fingir que está tudo bem, e ao mesmo tempo esperar.",
+    "O ponto final é surpreendente. O Filho entrega o Reino ao Pai, \"para que Deus seja tudo em todos\" (v. 28). O alvo não é poder, e sim comunhão plena: nada mais separa a criação de Deus. Isso muda o presente. Quem espera esse fim ora, como Jesus ensinou, \"Venha o teu Reino. Seja feita a tua vontade, assim na terra como no céu\" (Mt 6:10), e começa a viver assim agora, em pequenos sinais de cuidado, verdade e paz. A esperança não nos tira do mundo. Ela nos põe de pé nele."
+   ],
+   "palavra_chave": {
+    "termo": "Primícias (grego aparchḗ)",
+    "texto": "A palavra indicava os primeiros frutos ou o primeiro produto da colheita, oferecidos a Deus. Em \"as primícias dos que adormeceram\" (v. 20), ela diz que a ressurreição de Cristo é o início e a garantia de uma colheita maior, a ressurreição dos que são dele."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      110,
+      1,
+      1
+     ],
+     "texto": "O salmo fala de colocar os inimigos como estrado dos pés do rei. Paulo ecoa essa imagem ao dizer que Cristo reina até colocar todos os seus inimigos debaixo dos seus pés (v. 25)."
+    },
+    {
+     "ref": [
+      "ROM",
+      5,
+      12,
+      12
+     ],
+     "texto": "Paulo diz que por um homem o pecado entrou no mundo, e com ele a morte. É o mesmo contraste entre Adão e Cristo que sustenta o nosso trecho."
+    },
+    {
+     "ref": [
+      "REV",
+      21,
+      4,
+      4
+     ],
+     "texto": "O texto promete que a morte não existirá mais, nem luto, nem choro, nem dor. É a mesma esperança de 1 Coríntios 15:26, em linguagem de visão."
+    },
+    {
+     "ref": [
+      "PHP",
+      2,
+      10,
+      11
+     ],
+     "texto": "Todo joelho se dobrará diante de Jesus, para a glória de Deus Pai. Como em Coríntios, o domínio de Cristo termina em glória ao Pai."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "A frase de que o Filho \"se sujeitará\" ao Pai (v. 28) é discutida há séculos. Cristãos de diferentes tradições a entendem de modos distintos: como a entrega amorosa do Reino concluído, sem diminuir a divindade do Filho, ou com ênfase em seu papel como Messias. Quase todos concordam que o foco é o Pai ser glorificado."
+   },
+   "pergunta": "Como a esperança de que a morte será abolida e Deus será tudo em todos muda o jeito de você viver hoje?",
+   "pergunta_grupo": "Que sinais pequenos do Reino já vemos entre nós, mesmo com tantas coisas ainda por se cumprir?",
+   "pratica": "Hoje, ore o trecho \"Venha o teu Reino\" (Mt 6:10) devagar. Depois escolha um gesto concreto de cuidado, perdão ou verdade e faça-o como sinal desse Reino.",
+   "oracao": "Pai, obrigado porque Cristo ressuscitou e a morte não tem a última palavra. Nos dias de luto e cansaço, firma a minha esperança. Ensina-me a viver como quem espera o teu Reino, com mãos abertas e coração sereno. Amém.",
+   "frase": "Para que Deus seja tudo em todos. (1Co 15:28)"
+  }
+ ],
+ "cover": "campo",
+ "deuterocanonico": false
+}

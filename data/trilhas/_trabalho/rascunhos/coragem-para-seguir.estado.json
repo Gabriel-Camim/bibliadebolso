@@ -1,0 +1,896 @@
+{
+ "licoes": {
+  "2": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Não temas",
+    "passagem": [
+     "ISA",
+     41,
+     8,
+     13
+    ],
+    "chave": [
+     "ISA",
+     41,
+     10
+    ],
+    "apoio": [
+     [
+      "ISA",
+      43,
+      1,
+      2
+     ]
+    ],
+    "abertura": "Todo mundo tem um medo que aperta o peito e rouba o sono. Em Isaías, Deus fala a Israel e não manda ninguém ‘ser forte’ por conta própria. Ele dá razões. Repare quais são.",
+    "contexto": "Muitos leitores entendem que esta parte de Isaías fala a um povo pequeno, cercado por impérios poderosos, que se sente fraco e esquecido. O texto de 41:8-13 não descreve essa situação com detalhes, mas o tom de consolo sugere um povo com medo. Deus responde chamando Israel por títulos de proximidade: \"meu servo\", \"Jacó, a quem escolhi\" e \"descendência de Abraão, meu amigo\" (v. 8). No v. 9 ele acrescenta: \"Eu o escolhi e não o rejeitei.\" Antes de qualquer ordem, vem uma lembrança de quem o povo é para Deus. Só depois aparece o convite para deixar o medo de lado. O capítulo 43 retoma o mesmo tom, falando de águas e fogo, imagens de perigo.",
+    "ensinamento": [
+     "O versículo central é: \"Não tenha medo, pois eu estou com você. Não se apavore, pois eu sou o seu Deus\" (v. 10). Repare no \"pois\". A ordem de não temer vem acompanhada de um motivo. O motivo não é ‘pense positivo’ nem ‘o perigo é pequeno’. É a presença de Deus e o fato de ele ser o Deus deste povo. O medo pode continuar, mas deixa de ser a última palavra.",
+     "Em seguida, Deus faz três promessas: \"Eu o fortalecerei. Sim, eu o ajudarei. Sim, eu o sustentarei com a destra da minha justiça\" (v. 10). São verbos de quem age, não de quem apenas observa. Os versículos 11 e 12 dizem que os que lutam contra o povo serão como nada. Cristãos de diferentes tradições leem essas palavras de modos variados, mas todos podem notar que o texto promete a presença e a ajuda de Deus diante das ameaças.",
+     "O versículo 13 traz a imagem mais íntima: \"Pois eu, o SENHOR, o seu Deus, segurarei a sua mão direita, dizendo a você: ‘Não tenha medo. Eu o ajudarei.’\" É como um adulto que segura a mão de uma criança na travessia. Em Isaías 43:2, a promessa é parecida: \"Quando você passar pelas águas, eu estarei com você\". O texto fala de passar pelas águas, não de evitá-las. E acrescenta que, no fogo, \"não se queimará, e a chama não o abrasará\". Águas e fogo são perigos reais, e a promessa é de presença e proteção dentro deles."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       41,
+       14,
+       14
+      ],
+      "texto": "Logo em seguida, Deus chama o povo de \"verme de Jacó\" e repete: \"Eu o ajudarei\". Ele não espera um povo forte para se aproximar. Fala com quem se sente pequeno."
+     },
+     {
+      "ref": [
+       "PSA",
+       46,
+       1,
+       3
+      ],
+      "texto": "\"Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.\" O salmo dá a mesma razão para não temer: a presença de Deus, mesmo quando a terra parece tremer."
+     },
+     {
+      "ref": [
+       "2KI",
+       6,
+       15,
+       17
+      ],
+      "texto": "Diante de um exército que cercava a cidade, Eliseu diz: \"Não tenha medo, pois os que estão conosco são mais do que os que estão com eles.\" O medo olha para o que está em volta, e Deus abre os olhos para ver quem está presente."
+     },
+     {
+      "ref": [
+       "LUK",
+       12,
+       32,
+       32
+      ],
+      "texto": "Jesus diz: \"Não tenham medo, pequeno rebanho\". A razão também não é um sentimento: foi do agrado do Pai dar o Reino."
+     },
+     {
+      "ref": [
+       "ROM",
+       8,
+       31,
+       32
+      ],
+      "texto": "\"Se Deus é por nós, quem será contra nós?\" Paulo também dá um motivo, e não um conselho de coragem: Deus não poupou seu próprio Filho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Estudiosos discordam sobre quando e para quem exatamente essa parte de Isaías foi dirigida. Muitos a leem como consolo a um povo em tempo de crise, mas as datas e as circunstâncias são discutidas. O que o texto deixa claro é o motivo dado para não temer: a presença de Deus."
+    },
+    "pergunta": "Qual é o medo que mais trava você? Que razão, vinda da presença de Deus, você pode colocar ao lado dele?",
+    "pergunta_grupo": "Quando alguém do grupo está com medo, como podemos oferecer presença e ajuda concreta, e não só palavras de ânimo?",
+    "pratica": "Escreva em um papel o seu maior medo atual. Ao lado, copie Is 41:10. Leia os dois juntos, em voz alta, uma vez de manhã e uma à noite.",
+    "oracao": "Senhor, tu conheces o medo que me prende. Não finjo que ele não existe. Lembra-me de que estás comigo, que me fortaleces e me seguras pela mão. Dá-me coragem para dar o próximo passo, sem estar sozinho. Amém.",
+    "frase": "Não tenha medo, pois eu estou com você. (Is 41:10)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"Jacó, a quem escolhi\" e \"descendência de Abraão, meu amigo\" são citados com aspas duplas como se fossem uma só linha, mas o v. 8 diz \"Jacó, a quem escolhi, descendência de Abraão, meu amigo\"; a citação em si é fiel, apenas fragmentada. Cuidado menor: a lição diz que no cap. 43 há \"mesmo tom\", o que é razoável.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Nas conexões, a lição diz que Salmos 46:1-3 dá \"a mesma razão para não temer\"; o v. 2 mostra \"não temeremos\", mas a citação entre aspas cobre só o v. 1. Ajuste a referência para deixar claro o uso do v. 2.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na abertura, \"Deus fala a Israel e não manda ninguém 'ser forte'\" é afirmação forte; o texto diz \"Eu o fortalecerei\", o que apoia a ideia, mas a frase pode ser suavizada.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em 2 Reis 6:16, a lição poderia mencionar que o servo, não o exército em si, é quem teme, para acompanhar melhor o texto.",
+     "No ensinamento 2, a frase sobre os versículos 11 e 12 poderia citar as palavras do texto (\"serão como nada\") para ficar mais concreta.",
+     "Em Lucas 12:32, observe que o texto traz \"Não tenham medo\" (plural), como a lição cita corretamente."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 41:14",
+      "sustenta": true,
+      "motivo": "O v. 14 traz \"verme de Jacó\" e \"Eu o ajudarei\", e a leitura de que Deus fala com quem se sente pequeno é compatível."
+     },
+     {
+      "ref": "PSA 46:1-3",
+      "sustenta": true,
+      "motivo": "O v. 1 fala de Deus como refúgio e socorro presente, e o v. 2-3 descrevem a terra e os montes abalados sem temor."
+     },
+     {
+      "ref": "2KI 6:15-17",
+      "sustenta": true,
+      "motivo": "O texto traz o exército cercando, o \"Não tenha medo\" de Eliseu e a abertura dos olhos do jovem para ver a presença de Deus."
+     },
+     {
+      "ref": "LUK 12:32",
+      "sustenta": true,
+      "motivo": "O texto diz \"Não tenham medo, pequeno rebanho\" com o motivo de ter agradado ao Pai dar o Reino."
+     },
+     {
+      "ref": "ROM 8:31-32",
+      "sustenta": true,
+      "motivo": "O texto traz \"Se Deus é por nós, quem será contra nós?\" e fundamenta no Filho entregue, um motivo e não um conselho."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"Jacó, a quem escolhi\" e \"descendência de Abraão, meu amigo\" são citados com aspas duplas como se fossem uma só linha, mas o v. 8 diz \"Jacó, a quem escolhi, descendência de Abraão, meu amigo\"; a citação em si é fiel, apenas fragmentada. Cuidado menor: a lição diz que no cap. 43 há \"mesmo tom\", o que é razoável.",
+    "(leve) Nas conexões, a lição diz que Salmos 46:1-3 dá \"a mesma razão para não temer\"; o v. 2 mostra \"não temeremos\", mas a citação entre aspas cobre só o v. 1. Ajuste a referência para deixar claro o uso do v. 2.",
+    "(leve) Na abertura, \"Deus fala a Israel e não manda ninguém 'ser forte'\" é afirmação forte; o texto diz \"Eu o fortalecerei\", o que apoia a ideia, mas a frase pode ser suavizada."
+   ]
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "O Senhor é a minha luz",
+    "passagem": [
+     "PSA",
+     27,
+     1,
+     6
+    ],
+    "apoio": [
+     [
+      "PSA",
+      56,
+      3,
+      4
+     ]
+    ],
+    "abertura": "O medo costuma chegar sem pedir licença. Pode vir de uma notícia, de uma pessoa ou de uma noite mal dormida. O salmo 27 não nega esse medo. Ele coloca, lado a lado, a ameaça e o abrigo, e começa com uma pergunta que vale a pena repetir em voz baixa.",
+    "contexto": "O salmo traz o título 'De Davi'. Ele fala de inimigos, de exército e de guerra (v. 2-3), mas também de casa, tenda e tabernáculo (v. 4-6). Alguns leitores percebem uma mudança de tom ao longo do salmo: nesta parte, a confiança é firme, e mais adiante a oração ganha um tom de pedido. Se for assim, confiança e medo podem existir na mesma oração. Luz, fortaleza e rocha eram imagens fortes para quem vivia sob risco: luz para enxergar o caminho, fortaleza e rocha para se proteger.",
+    "ensinamento": [
+     "O salmo abre com duas perguntas: \"A quem temerei?\" e \"De quem terei medo?\" (v. 1). Elas não dizem que não há perigo. Dizem que o perigo não tem a última palavra. O motivo vem antes das perguntas: \"O SENHOR é a minha luz e a minha salvação\". A luz mostra o caminho. Como reflexão, podemos pensar que a salvação também nos lembra que não precisamos caminhar sozinhos, mas isso é uma leitura nossa, não algo que o v. 1 afirme. Já o v. 2 conta que os malfeitores vieram contra o salmista, mas foram eles, os inimigos, que \"tropeçaram e caíram\". Uma leitura possível é que o salmista fala com a segurança de quem já viu Deus agir, mas o texto apenas relata a queda deles.",
+     "Depois vem o \"ainda que\": \"Ainda que um exército acampe contra mim, meu coração não temerá\" (v. 3). O salmista imagina o pior e diz que, mesmo assim, estará confiante. Em seguida, ele revela o que mais deseja: \"Uma coisa pedi ao SENHOR, e a buscarei: que eu possa habitar na casa do SENHOR todos os dias da minha vida\" (v. 4). No meio da ameaça, o desejo central não é ver os inimigos sumirem, e sim ficar perto de Deus, contemplar a sua beleza e consultá-lo no seu templo.",
+     "Por isso as duas cenas cabem juntas. O perigo é real, mas há um lugar de segurança: \"no dia da angústia, ele me guardará secretamente em seu pavilhão\" e \"me erguerá sobre uma rocha\" (v. 5). Ser guardado não é deixar de ter problemas, é ter onde se abrigar enquanto eles existem. O salmo termina em canto: \"Cantarei, sim, cantarei louvores ao SENHOR\" (v. 6). O Salmo 56 completa a ideia com honestidade: \"Quando eu tiver medo, colocarei a minha confiança em ti\" (Sl 56:3). Sentir medo não é falta de fé. É o momento em que a confiança é posta em prática."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MIC",
+       7,
+       7,
+       8
+      ],
+      "texto": "\"Quando eu estiver nas trevas, o SENHOR será minha luz.\" Miqueias expressa a mesma confiança do salmo: a luz de Deus está presente justamente quando a escuridão chega."
+     },
+     {
+      "ref": [
+       "PSA",
+       23,
+       4,
+       6
+      ],
+      "texto": "Aqui também há inimigos e há uma mesa preparada diante deles. O salmista termina afirmando que habitará \"na casa do SENHOR para sempre\", como o desejo expresso no Salmo 27. Medo e abrigo aparecem juntos."
+     },
+     {
+      "ref": [
+       "PSA",
+       84,
+       1,
+       4
+      ],
+      "texto": "\"Bem-aventurados os que habitam na sua casa.\" O desejo do Salmo 27:4 de ficar perto de Deus é cantado aqui com ternura, até com a imagem do pardal que encontrou casa."
+     },
+     {
+      "ref": [
+       "JHN",
+       8,
+       12,
+       12
+      ],
+      "texto": "Jesus diz: \"Eu sou a luz do mundo. Aquele que me segue não andará nas trevas\". Cristãos leem nesta frase uma resposta à busca de luz que o salmista expressa."
+     },
+     {
+      "ref": [
+       "PSA",
+       27,
+       13,
+       14
+      ],
+      "texto": "O mesmo salmo termina com \"Espere no SENHOR. Seja forte, e anime-se o seu coração.\" A coragem aqui é espera confiante, não ausência de medo."
+     }
+    ],
+    "curiosidade": {
+     "tag": "tradicao",
+     "texto": "Na tradição judaica, o Salmo 27 é recitado no mês que antecede o Yom Kipur. Muitos leitores cristãos também o usam em momentos de medo. Isso mostra como o texto serve a quem precisa de coragem em épocas diferentes."
+    },
+    "pergunta": "Que medo seu hoje precisa ser colocado ao lado da frase 'O SENHOR é a minha luz'?",
+    "pergunta_grupo": "Como o grupo pode ser, na prática, um lugar de abrigo para quem está com medo?",
+    "pratica": "Escolha um horário do dia e repita o v. 1 em voz baixa sempre que o medo aparecer. Se quiser, escreva a frase em um papel e deixe onde possa vê-la.",
+    "oracao": "Senhor, tu és a minha luz. Quando o medo chegar, lembra-me de que não estou só. Guarda-me no teu abrigo e ensina-me a desejar, acima de tudo, estar perto de ti. Dá-me coragem para o próximo passo. Amém.",
+    "frase": "O SENHOR é a minha luz e a minha salvação. A quem temerei? (Sl 27:1)",
+    "chave": [
+     "PSA",
+     27,
+     1
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A curiosidade afirma que o Salmo 27 é recitado no mês que antecede o Yom Kipur, o que não está no texto bíblico. É costume judaico real (Elul até Hoshana Rabá), mas está dito sem ressalva; a marca 'tradicao' ajuda, porém a frase deveria indicar que é prática de parte da tradição judaica, não de todos.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que 'mais adiante a oração ganha um tom de pedido'. Está bem ressalvado com 'alguns leitores', mas não indica onde (v. 7 em diante), o que deixa a afirmação vaga.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No v. 5 a lição cita \"me erguerá sobre uma rocha\" e \"no dia da angústia, ele me guardará secretamente em seu pavilhão\". As aspas juntam trechos do mesmo versículo e funcionam, mas a primeira citação omite o 'Pois' inicial.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, escrever 'Em parte da tradição judaica, o Salmo 27 é recitado nas semanas que antecedem o Yom Kipur'.",
+     "Na conexão com o Salmo 23, indicar que o 'para sempre' do v. 6 ecoa o desejo do Salmo 27:4 de habitar na casa do SENHOR.",
+     "Indicar no contexto que o tom de pedido aparece a partir do v. 7."
+    ],
+    "conexoes": [
+     {
+      "ref": "MIC 7:7-8",
+      "sustenta": true,
+      "motivo": "O v. 8 diz 'Quando eu estiver nas trevas, o SENHOR será minha luz', o que sustenta a ligação com a luz na escuridão."
+     },
+     {
+      "ref": "PSA 23:4-6",
+      "sustenta": true,
+      "motivo": "O v. 5 traz a mesa diante dos inimigos e o v. 6 diz 'habitarei na casa do SENHOR para sempre', que ecoa o Sl 27:4."
+     },
+     {
+      "ref": "PSA 84:1-4",
+      "sustenta": true,
+      "motivo": "O v. 4 diz 'Bem-aventurados os que habitam na sua casa' e o v. 3 traz o pardal que encontrou casa, o que combina com o desejo de estar perto de Deus."
+     },
+     {
+      "ref": "JHN 8:12",
+      "sustenta": true,
+      "motivo": "A citação de Jesus como luz do mundo está no texto, e a lição apresenta a ligação como leitura cristã, sem afirmar mais do que isso."
+     },
+     {
+      "ref": "PSA 27:13-14",
+      "sustenta": true,
+      "motivo": "O v. 14 diz 'Espere no SENHOR. Seja forte, e anime-se o seu coração', e o v. 13 mostra confiança, o que sustenta a ideia de coragem como espera confiante."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A curiosidade afirma que o Salmo 27 é recitado no mês que antecede o Yom Kipur, o que não está no texto bíblico. É costume judaico real (Elul até Hoshana Rabá), mas está dito sem ressalva; a marca 'tradicao' ajuda, porém a frase deveria indicar que é prática de parte da tradição judaica, não de todos.",
+    "(leve) O contexto diz que 'mais adiante a oração ganha um tom de pedido'. Está bem ressalvado com 'alguns leitores', mas não indica onde (v. 7 em diante), o que deixa a afirmação vaga.",
+    "(leve) No v. 5 a lição cita \"me erguerá sobre uma rocha\" e \"no dia da angústia, ele me guardará secretamente em seu pavilhão\". As aspas juntam trechos do mesmo versículo e funcionam, mas a primeira citação omite o 'Pois' inicial."
+   ]
+  },
+  "1": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Para um tempo como este",
+    "passagem": [
+     "EST",
+     4,
+     10,
+     17
+    ],
+    "chave": [
+     "EST",
+     4,
+     14
+    ],
+    "apoio": [
+     [
+      "EST",
+      5,
+      1,
+      3
+     ]
+    ],
+    "abertura": "Há momentos em que o silêncio parece mais seguro do que a palavra. Ester conhecia bem esse sentimento. Nesta lição, vamos acompanhar o caminho que ela fez entre o medo e a decisão, e perceber que ela buscou apoio antes de agir.",
+    "contexto": "Ester é uma jovem judia que se tornou rainha na Pérsia, mas ninguém na corte sabe de que povo ela é. Pelo contexto do livro, um decreto foi emitido para destruir os judeus, e Mardoqueu, parente que a criou, pede que ela fale com o rei. Ester responde que entrar no pátio interno sem ser chamado tinha uma única lei: a morte, a menos que o rei estendesse o cetro de ouro (v. 11). E ela diz que não era chamada havia trinta dias. Ou seja, a posição dela não lhe dava acesso garantido ao rei. O pedido de Mardoqueu custava caro.",
+    "ensinamento": [
+     "Ester começa com uma objeção honesta: \"existe uma única lei: que seja morto\" (v. 11). Ela não finge coragem nem esconde o risco. O texto não a condena por isso. A hesitação dela é realista, e a história mostra que a coragem muitas vezes começa quando alguém olha o perigo de frente e ainda assim continua a conversa.",
+     "A resposta de Mardoqueu é firme e sem rodeios. Ele a lembra de que estar \"na casa do rei\" não a livraria (v. 13). Diz também que, se ela ficar calada, \"alívio e livramento virão para os judeus de outro lugar\" (v. 14). Ele sugere que o povo não depende só dela, mas que ela pode perder a chance de participar. Depois vem a pergunta: \"E quem sabe se não foi para um momento como este que você chegou ao reino?\" (v. 14). Ele não afirma, pergunta. O texto deixa Ester pensar a própria história à luz do que está em jogo.",
+     "A virada acontece quando Ester pede apoio. Ela diz: \"jejuem por mim\" (v. 16), e avisa que ela e as suas servas também jejuarão. Depois diz: \"se eu perecer, pereci\" (v. 16). Pode-se ver nessas palavras uma entrega diante do risco. O texto mostra que ela busca apoio antes de agir. No terceiro dia, ela está no pátio, e o rei estende o cetro de ouro (Et 5:2). Cristãos de diferentes tradições leem essa cena de maneiras próprias, mas todos podem notar o essencial: ela não enfrenta o perigo isolada."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "NEH",
+       2,
+       1,
+       5
+      ],
+      "texto": "Neemias também fica com \"muito medo\" diante do rei persa. Diante do mesmo medo, ele ora ao Deus dos céus (v. 4) e só então faz o pedido pelo seu povo (v. 5). Ester, por sua vez, pede jejum e depois fala ao rei."
+     },
+     {
+      "ref": [
+       "EZR",
+       8,
+       21,
+       23
+      ],
+      "texto": "Esdras proclama um jejum junto ao rio Aava para buscar de Deus um caminho seguro numa viagem, e o texto diz que \"ele atendeu ao nosso pedido\". É outro exemplo de um povo que jejua unido ao enfrentar um perigo, embora ali a situação seja uma viagem, não um decreto de morte."
+     },
+     {
+      "ref": [
+       "PRO",
+       31,
+       8,
+       9
+      ],
+      "texto": "\"Abra a sua boca em favor do mudo.\" O provérbio pede que se fale por quem não tem voz, e a decisão de Ester ecoa esse chamado."
+     },
+     {
+      "ref": [
+       "PRO",
+       24,
+       11,
+       12
+      ],
+      "texto": "O texto diz para resgatar os que estão sendo levados para a morte e avisa que dizer \"não sabíamos\" não resolve. Mardoqueu lembra Ester de algo parecido: ela sabe, e isso a envolve."
+     },
+     {
+      "ref": [
+       "EST",
+       8,
+       3,
+       6
+      ],
+      "texto": "Mais adiante, Ester volta a falar ao rei, prostra-se, implora com lágrimas e pergunta como poderia suportar ver a destruição dos seus parentes. Ela volta a arriscar-se e a interceder pelo seu povo."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O livro de Ester não menciona o nome de Deus em nenhum versículo, e isso é um fato do texto. Já o motivo é discutido: alguns leitores veem aí uma forma de mostrar a presença divina de modo discreto, nos fatos e nas escolhas das pessoas, enquanto outros sugerem explicações diferentes."
+    },
+    "pergunta": "Há algo que só você pode dizer ou fazer agora? O que o impede de dar o primeiro passo?",
+    "pergunta_grupo": "Quem esteve ao lado de vocês em um momento difícil, como o povo jejuando por Ester? Como podemos fazer o mesmo por alguém hoje?",
+    "pratica": "Escolha uma pessoa de confiança e conte a ela o que você precisa dizer ou fazer. Peça que ore por você nos próximos três dias.",
+    "oracao": "Deus, tu conheces o meu medo e o que está em jogo. Dá-me sabedoria para entender o tempo em que vivo. Põe ao meu lado pessoas que orem comigo. Que eu dê o passo que me cabe, confiando em ti. Amém.",
+    "frase": "Se eu perecer, pereci. (Et 4:16)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 3,
+    "problemas": [
+     {
+      "texto": "No contexto, a lição diz que Mardoqueu pede que Ester fale com o rei e que há um decreto para destruir os judeus, mas nada disso está em 4:10-17, e \"ninguém na corte sabe de que povo ela é\" também não aparece nessas passagens. A lição ressalva \"pelo contexto do livro\", mas a ideia de que o pedido de Mardoqueu era falar ao rei precisa ficar clara como contexto do capítulo 4 anterior; corrija indicando a origem (Et 4:1-9) ou reduza a afirmação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Provérbios 31:8-9, a lição diz que o provérbio resume o que Ester decide fazer, \"falar por quem não tem acesso ao rei\". O texto fala de abrir a boca pelo mudo e pelos desamparados e de julgar com justiça, sem nenhuma referência a acesso ao rei; a ligação é forçada. Reformule como uma ressonância de tema (falar por quem não tem voz) sem dizer que o provérbio resume a decisão de Ester.",
+      "gravidade": "grave"
+     },
+     {
+      "texto": "Na conexão de Neemias 2, a lição afirma que \"Diante do mesmo medo, ele ora ao Deus dos céus (v. 4) e só então faz o pedido pelo seu povo (v. 5)\". O texto confirma a sequência, mas a frase \"o mesmo medo\" é imprecisa, pois o medo de Neemias vem de ser questionado pelo rei sobre sua tristeza, e não de um decreto de morte. Suavize a comparação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento 2, a lição diz que Mardoqueu sugere que Ester \"pode perder a chance de participar\". Isso é interpretação não dita pelo texto, que afirma que ela e a casa do pai perecerão. A lição omite essa ameaça explícita e suaviza a fala de Mardoqueu; inclua \"mas você e a casa de seu pai perecerão\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento 3, a lição diz \"O texto mostra que ela busca apoio antes de agir\". É uma leitura plausível, mas Ester também ordena o jejum e decide agir; a ênfase em \"pedir apoio\" é interpretação. Além disso, a frase sobre \"cristãos de diferentes tradições\" é desnecessária. Indique que é uma leitura.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na conexão de Provérbios 24:11-12, vale deixar claro que é aplicação por semelhança de tema, não referência direta a Ester.",
+     "Na conexão de Esdras, a ressalva sobre a viagem está boa; mantenha.",
+     "A conexão de Ester 8:3-6 sustenta bem a ideia de que Ester volta a se arriscar e interceder, e está correta."
+    ],
+    "conexoes": [
+     {
+      "ref": "NEH 2:1-5",
+      "sustenta": true,
+      "motivo": "Neemias fica com muito medo (v. 2), ora ao Deus dos céus (v. 4) e depois faz o pedido (v. 5); a comparação funciona, com a ressalva de que o medo é de outra natureza."
+     },
+     {
+      "ref": "EZR 8:21-23",
+      "sustenta": true,
+      "motivo": "O texto fala de jejum proclamado para buscar caminho seguro e diz que Deus atendeu ao pedido; a lição ressalva corretamente a diferença de situação."
+     },
+     {
+      "ref": "PRO 31:8-9",
+      "sustenta": false,
+      "motivo": "O texto fala de abrir a boca pelo mudo e pelos desamparados, não de acesso ao rei; dizer que resume o que Ester decide é forçado."
+     },
+     {
+      "ref": "PRO 24:11-12",
+      "sustenta": true,
+      "motivo": "O texto manda resgatar os levados à morte e rejeita o \"não sabíamos\"; a ligação com Ester, que sabe e está envolvida, é razoável como aplicação."
+     },
+     {
+      "ref": "EST 8:3-6",
+      "sustenta": true,
+      "motivo": "Ester volta a falar ao rei, prostra-se, implora com lágrimas e fala da destruição dos seus parentes, como a lição descreve."
+     }
+    ]
+   },
+   "problemas": [
+    "Na conexão de Provérbios 31:8-9, a lição diz que o provérbio resume o que Ester decide fazer, \"falar por quem não tem acesso ao rei\". O texto fala de abrir a boca pelo mudo e pelos desamparados e de julgar com justiça, sem nenhuma referência a acesso ao rei; a ligação é forçada. Reformule como uma ressonância de tema (falar por quem não tem voz) sem dizer que o provérbio resume a decisão de Ester.",
+    "conexão PRO 31:8-9 não sustentada pelo texto: O texto fala de abrir a boca pelo mudo e pelos desamparados, não de acesso ao rei; dizer que resume o que Ester decide é forçado.",
+    "(leve) No contexto, a lição diz que Mardoqueu pede que Ester fale com o rei e que há um decreto para destruir os judeus, mas nada disso está em 4:10-17, e \"ninguém na corte sabe de que povo ela é\" também não aparece nessas passagens. A lição ressalva \"pelo contexto do livro\", mas a ideia de que o pedido de Mardoqueu era falar ao rei precisa ficar clara como contexto do capítulo 4 anterior; corrija indicando a origem (Et 4:1-9) ou reduza a afirmação.",
+    "(leve) Na conexão de Neemias 2, a lição afirma que \"Diante do mesmo medo, ele ora ao Deus dos céus (v. 4) e só então faz o pedido pelo seu povo (v. 5)\". O texto confirma a sequência, mas a frase \"o mesmo medo\" é imprecisa, pois o medo de Neemias vem de ser questionado pelo rei sobre sua tristeza, e não de um decreto de morte. Suavize a comparação.",
+    "(leve) No ensinamento 2, a lição diz que Mardoqueu sugere que Ester \"pode perder a chance de participar\". Isso é interpretação não dita pelo texto, que afirma que ela e a casa do pai perecerão. A lição omite essa ameaça explícita e suaviza a fala de Mardoqueu; inclua \"mas você e a casa de seu pai perecerão\".",
+    "(leve) No ensinamento 3, a lição diz \"O texto mostra que ela busca apoio antes de agir\". É uma leitura plausível, mas Ester também ordena o jejum e decide agir; a ênfase em \"pedir apoio\" é interpretação. Além disso, a frase sobre \"cristãos de diferentes tradições\" é desnecessária. Indique que é uma leitura."
+   ],
+   "revisao_manual": "2026-12-18"
+  },
+  "5": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Fé que caminha",
+    "passagem": [
+     "HEB",
+     11,
+     8,
+     12
+    ],
+    "chave": [
+     "HEB",
+     11,
+     8
+    ],
+    "apoio": [
+     [
+      "GEN",
+      12,
+      1,
+      4
+     ]
+    ],
+    "abertura": "Quase todo mundo gosta de ter um plano antes de dar o primeiro passo. Hebreus nos apresenta um homem que saiu de casa sem o mapa completo. A lição não pede que você jogue fora a agenda. Pede que você repare no que Abraão tinha na mão: uma palavra de Deus.",
+    "contexto": "Hebreus 11 é conhecido como o capítulo dos exemplos de fé. O autor lembra pessoas do passado para encorajar leitores que estavam cansados e tentados a desistir. Abraão aparece com destaque. Em Gênesis, Deus lhe diz: \"Saia da sua terra, dos seus parentes e da casa do seu pai, e vá para a terra que eu lhe mostrarei\" (Gn 12:1). Repare que o destino é anunciado, mas não detalhado. Abraão tinha setenta e cinco anos quando partiu de Harã (Gn 12:4). Hebreus lê essa história como um caminho de confiança, marcado por tendas, por espera e pela busca de uma cidade que tem alicerces (Hb 11:9-10).",
+    "ensinamento": [
+     "O texto diz que Abraão \"obedeceu e saiu para o lugar que haveria de receber como herança. Ele saiu, sem saber para onde ia\" (v. 8). Ele sabia quem o chamava, mas não sabia o endereço. A fé, aqui, não é ausência de informação por descuido. É confiar na pessoa que fala quando o caminho ainda não está claro. Em Gênesis, o texto diz simplesmente que \"Abrão foi, como o SENHOR lhe havia dito\" (Gn 12:4).",
+     "Depois da saída vem a espera. Abraão viveu \"como estrangeiro na terra da promessa\", habitando em tendas (v. 9). Tenda é moradia de quem ainda está a caminho. Ele \"esperava a cidade que tem alicerces, cujo arquiteto e construtor é Deus\" (v. 10). Há um contraste bonito: Abraão vive em tenda, mas olha para algo firme. Sara também aparece: ela \"considerou fiel aquele que havia prometido\" (v. 11). A confiança dela se apoia na fidelidade de Deus, não nas circunstâncias.",
+     "E o planejamento? O texto não condena planos. Ele mostra de onde um plano pode partir: da escuta de Deus, e não só da nossa previsão. Fazemos o que está ao nosso alcance, com sabedoria, e deixamos o resultado nas mãos de quem conhece o final. Fé e planejamento não são inimigos. Fé é o que sustenta o plano quando ele muda, atrasa ou se mostra pequeno diante do que Deus faz. O v. 12 lembra que, de um só homem, \"já praticamente morto\", vieram descendentes incontáveis. O resultado superou o que Abraão podia calcular."
+    ],
+    "palavra_chave": {
+     "termo": "Fé (grego pístis)",
+     "texto": "A palavra grega pístis pode ser traduzida por fé, confiança ou fidelidade. No contexto de Hebreus 11, ela aponta para uma confiança que se mostra em ações, como sair, viver em tendas e esperar. Por isso o capítulo repete \"pela fé\" várias vezes ao falar dos personagens."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "HEB",
+       11,
+       1,
+       3
+      ],
+      "texto": "O início do capítulo define a fé como \"a certeza daquilo que esperamos, a prova das coisas que não se veem\" (v. 1). Abraão é o retrato dessa definição: caminha em direção ao que ainda não vê."
+     },
+     {
+      "ref": [
+       "2CO",
+       5,
+       7,
+       7
+      ],
+      "texto": "\"pois andamos por fé, não por vista.\" Paulo resume em uma frase o jeito de Abraão caminhar, guiado pela palavra de Deus e não pelo cenário completo."
+     },
+     {
+      "ref": [
+       "PRO",
+       16,
+       9,
+       9
+      ],
+      "texto": "\"O coração do homem planeja o seu caminho, mas o SENHOR dirige os seus passos.\" O versículo mostra que planejar e confiar caminham juntos: fazemos planos e Deus conduz os passos."
+     },
+     {
+      "ref": [
+       "PRO",
+       3,
+       5,
+       6
+      ],
+      "texto": "\"Confie no SENHOR de todo o seu coração, e não se apoie no seu próprio entendimento.\" É o convite para dar o passo mesmo quando o entendimento não alcança o fim da estrada."
+     },
+     {
+      "ref": [
+       "JAS",
+       4,
+       13,
+       15
+      ],
+      "texto": "Tiago não proíbe planos, mas ensina a dizer: \"Se o Senhor quiser, viveremos e faremos isto ou aquilo.\" É uma maneira prática de planejar com humildade."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O livro de Hebreus não traz o nome do autor no texto. Estudiosos de diferentes tradições debatem há séculos quem o escreveu, e a pergunta continua sem resposta definitiva."
+    },
+    "pergunta": "Que decisão hoje pede de você confiança sem a garantia de ver o resultado, e qual é o próximo passo possível?",
+    "pergunta_grupo": "Como podemos planejar com responsabilidade e, ao mesmo tempo, manter o coração aberto para onde Deus conduz?",
+    "pratica": "Escreva uma decisão que você está adiando por medo do resultado. Anote o que já sabe e o que não sabe. Depois, ore e dê um pequeno passo ainda hoje.",
+    "oracao": "Senhor, tu chamaste Abraão e ele foi, sem ver o fim do caminho. Ensina-me a planejar com cuidado e a confiar com ousadia. Quando eu morar em tendas, lembra-me da cidade que tu construis. Dá-me coragem para o próximo passo. Amém.",
+    "frase": "Pela fé Abraão obedeceu e saiu, sem saber para onde ia. (Hb 11:8)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A curiosidade está marcada como \"consenso\", mas o conteúdo trata de um debate sem resposta definitiva (autoria de Hebreus); a marca não corresponde ao texto. Troque a tag para \"debate\" ou equivalente.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na seção de contexto, a frase \"O autor lembra pessoas do passado para encorajar leitores que estavam cansados e tentados a desistir\" afirma o motivo da carta com mais certeza do que o texto de Hb 11:8-12 permite. Suavize com \"provavelmente\" ou \"muitos leitores entendem\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, \"o capítulo repete 'pela fé' várias vezes\" é correto, mas o trecho estudado só traz o termo nos vv. 8, 9 e 11; a ligação com \"fidelidade\" como tradução de pístis não é demonstrada no texto. Considere ressalvar.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na oração, \"tu construis\" tem grafia irregular; prefira \"constróis\" ou \"tu constróis\", ou use \"o Senhor constrói\" para manter o registro coerente com o restante.",
+     "Em Pv 3:5-6, considere citar também o v. 6 (\"Reconheça-o em todos os seus caminhos\"), que reforça a ideia de conduzir os planos a Deus.",
+     "A lição poderia mencionar que Abraão não foi sozinho (Ló foi com ele, Gn 12:4) apenas se isso servir ao tema; é opcional."
+    ],
+    "conexoes": [
+     {
+      "ref": "HEB 11:1-3",
+      "sustenta": true,
+      "motivo": "O v. 1 define a fé como certeza do que se espera e prova das coisas que não se veem, e a citação confere; a ligação com Abraão caminhando sem ver o destino é coerente."
+     },
+     {
+      "ref": "2CO 5:7",
+      "sustenta": true,
+      "motivo": "O texto diz \"andamos por fé, não por vista\", o que combina com Abraão guiado pela palavra de Deus sem ver o cenário completo."
+     },
+     {
+      "ref": "PRO 16:9",
+      "sustenta": true,
+      "motivo": "O versículo diz que o coração planeja o caminho e o SENHOR dirige os passos, o que sustenta a ideia de planejar e confiar juntos."
+     },
+     {
+      "ref": "PRO 3:5-6",
+      "sustenta": true,
+      "motivo": "O texto convida a confiar no SENHOR e a não se apoiar no próprio entendimento, o que se liga ao passo dado sem entender o fim do caminho."
+     },
+     {
+      "ref": "JAS 4:13-15",
+      "sustenta": true,
+      "motivo": "Tiago repreende planos feitos sem considerar a vontade de Deus e ensina a dizer \"Se o Senhor quiser\"; a leitura de planejar com humildade é razoável, e a citação confere."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A curiosidade está marcada como \"consenso\", mas o conteúdo trata de um debate sem resposta definitiva (autoria de Hebreus); a marca não corresponde ao texto. Troque a tag para \"debate\" ou equivalente.",
+    "(leve) Na seção de contexto, a frase \"O autor lembra pessoas do passado para encorajar leitores que estavam cansados e tentados a desistir\" afirma o motivo da carta com mais certeza do que o texto de Hb 11:8-12 permite. Suavize com \"provavelmente\" ou \"muitos leitores entendem\".",
+    "(leve) Na palavra-chave, \"o capítulo repete 'pela fé' várias vezes\" é correto, mas o trecho estudado só traz o termo nos vv. 8, 9 e 11; a ligação com \"fidelidade\" como tradução de pístis não é demonstrada no texto. Considere ressalvar."
+   ]
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Seja forte e corajoso",
+    "passagem": [
+     "JOS",
+     1,
+     1,
+     9
+    ],
+    "chave": [
+     "JOS",
+     1,
+     9
+    ],
+    "apoio": [
+     [
+      "DEU",
+      31,
+      7,
+      8
+     ]
+    ],
+    "abertura": "Todo mundo conhece o momento em que o líder, o guia ou a pessoa de confiança já não está mais ali, e o primeiro passo fica por nossa conta. Josué viveu isso na beira de um rio. Leia reparando no que Deus diz primeiro, antes de pedir coragem.",
+    "contexto": "Israel está na fronteira de Canaã, no lado leste do Jordão. Moisés, que os liderou por décadas, morreu. Josué era seu auxiliar e agora assume o povo (v. 1-2). Antes de morrer, Moisés já tinha dito a Josué palavras muito parecidas (Dt 31:7-8). A terra prometida está à frente, mas o rio ainda separa o povo dela. Deus fala com Josué e descreve a extensão da terra (v. 3-4). Depois vem a promessa de presença (v. 5) e a ordem de ser forte e corajoso, que aparece no v. 6, no v. 7 e no v. 9.",
+    "ensinamento": [
+     "Deus começa pela realidade: \"Moisés, meu servo, está morto\" (v. 2). Ele não finge que a perda não aconteceu. Em seguida vem a ordem: \"levante-se, atravesse este Jordão\". O passo que Josué talvez quisesse adiar é justamente o que Deus pede agora. A coragem não começa em um sentimento, começa em ouvir o que Deus diz.",
+     "Antes da primeira ordem de coragem, vem a promessa: \"Assim como estive com Moisés, também estarei com você. Não o deixarei, nem o abandonarei\" (v. 5). Só depois: \"Seja forte e corajoso\" (v. 6). Note a ordem. A ordem de coragem aparece três vezes na passagem (v. 6, 7 e 9), e no v. 9 Deus pergunta: \"Eu não lhe ordenei?\". Na minha leitura, a repetição soa como alguém que sabe como é difícil e insiste com paciência, mas o texto não diz isso com essas palavras. O fecho dá o motivo: \"o SENHOR, seu Deus, está com você por onde quer que você andar\" (v. 9).",
+     "No meio, Deus liga a coragem à Lei: Josué deve agir de acordo com ela e meditar nela \"dia e noite\" (v. 7-8). Coragem aqui não é impulso nem bravata. É uma firmeza que cresce ao voltar sempre à palavra de Deus. Isso também alivia: quem hesita não precisa fabricar força. Pode ficar perto do que Deus já disse e dar o próximo passo, mesmo pequeno."
+    ],
+    "palavra_chave": {
+     "termo": "Forte (hebraico chazaq)",
+     "texto": "O verbo traduzido por \"seja forte\" (v. 6) costuma ser associado ao hebraico chazaq, que tem a ideia de firmar-se, de ser firme. Nesse sentido, a ordem parece falar menos de ausência de medo e mais de se apoiar em algo sólido, como a presença prometida por Deus."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "DEU",
+       31,
+       23,
+       23
+      ],
+      "texto": "Moisés comissiona Josué com as mesmas palavras: \"Seja forte e corajoso\" e \"Eu estarei com você\". A ordem de Josué 1 não nasce do nada: já vinha sendo preparada antes da morte de Moisés."
+     },
+     {
+      "ref": [
+       "JOS",
+       1,
+       16,
+       18
+      ],
+      "texto": "O povo responde a Josué e termina com \"Tão somente seja forte e corajoso\". A coragem pedida a ele agora é sustentada também pela comunidade que caminha junto."
+     },
+     {
+      "ref": [
+       "1CH",
+       28,
+       20,
+       20
+      ],
+      "texto": "Davi diz a Salomão: \"Seja forte e corajoso\" e \"Não tenha medo, nem desanime\", pois o SENHOR está com ele. A mesma promessa passa de geração em geração."
+     },
+     {
+      "ref": [
+       "PSA",
+       31,
+       24,
+       24
+      ],
+      "texto": "\"Sejam fortes, e que o coração de vocês se encha de coragem, todos vocês que esperam no SENHOR.\" O salmo estende a todos os que esperam em Deus o chamado à coragem feito a Josué."
+     },
+     {
+      "ref": [
+       "MAT",
+       28,
+       18,
+       20
+      ],
+      "texto": "Jesus envia os discípulos e promete: \"Eis que estou com vocês sempre, até o fim dos tempos.\" A promessa de presença que sustentou Josué continua no envio dos discípulos."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A ordem de ser forte e corajoso aparece três vezes no trecho estudado (v. 6, 7 e 9). O v. 18 do mesmo capítulo fica fora desses nove versículos e a repete na voz do povo. Alguns leitores veem nessa repetição um refrão que marca o início do livro de Josué, mas essa leitura é uma interpretação, não algo afirmado pelo texto."
+    },
+    "pergunta": "Qual é o primeiro passo que você tem adiado, e o que muda ao lembrar que Deus vai com você?",
+    "pergunta_grupo": "Como podemos ajudar uns aos outros a dar o passo que cada um tem adiado, como o povo fez com Josué?",
+    "pratica": "Escolha um passo pequeno que você tem adiado e dê hoje. Antes de começar, leia em voz alta Josué 1:9.",
+    "oracao": "Senhor, tu conheces o passo que eu adio e o medo que me segura. Lembra-me de que não vou sozinho. Firma o meu coração na tua palavra e dá-me coragem para o próximo passo. Amém.",
+    "frase": "Não tenha medo. Não se apavore, pois o SENHOR, seu Deus, está com você. (Js 1:9)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Contexto: \"Israel está na fronteira de Canaã, no lado leste do Jordão\" e \"o rio ainda separa o povo dela\" não constam em Js 1:1-9; o texto só diz \"atravesse este Jordão\". Reformular como dedução do texto (v. 2) ou indicar que é contexto de outras passagens.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Conexão de Dt 31:23: a lição diz que Moisés usa \"as mesmas palavras\" e cita \"Eu estarei com você\"; o texto confere, mas \"Seja forte e corajoso\" vem ligado a outras palavras. É um detalhe de precisão, sem distorcer o sentido.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Ensinamento 2: \"Antes da primeira ordem de coragem, vem a promessa\" (v. 5) está correto, mas \"Não tenha medo, nem desanime\" e outras citações devem ser conferidas; \"está com você por onde quer que você andar\" no v. 9 confere. Sem erro, apenas o v. 7 diz \"muito corajoso\", não igual à ordem do v. 6.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, mencionar que o v. 7 diz \"forte e muito corajoso\", e o v. 9 repete a ordem, o que dá precisão à contagem de três vezes.",
+     "Na palavra-chave, a ressalva \"costuma ser associado\" é adequada; pode-se acrescentar que a tradução usada não mostra o hebraico no texto.",
+     "Na conexão de Mateus 28, deixar claro que é uma ligação temática de presença, não uma citação de Js 1."
+    ],
+    "conexoes": [
+     {
+      "ref": "DEU 31:23",
+      "sustenta": true,
+      "motivo": "O texto traz \"Seja forte e corajoso\" e \"Eu estarei com você\", dito por Deus a Josué ao comissioná-lo."
+     },
+     {
+      "ref": "JOS 1:16-18",
+      "sustenta": true,
+      "motivo": "O povo responde a Josué e termina com \"Tão somente seja forte e corajoso\" (v. 18), o que apoia a ideia de apoio da comunidade."
+     },
+     {
+      "ref": "1CH 28:20",
+      "sustenta": true,
+      "motivo": "Davi diz a Salomão \"Seja forte e corajoso\", \"Não tenha medo, nem desanime\" e afirma que o SENHOR está com ele."
+     },
+     {
+      "ref": "PSA 31:24",
+      "sustenta": true,
+      "motivo": "O texto cita \"Sejam fortes... coragem... todos vocês que esperam no SENHOR\", estendendo o chamado a todos."
+     },
+     {
+      "ref": "MAT 28:18-20",
+      "sustenta": true,
+      "motivo": "Jesus promete \"Eis que estou com vocês sempre, até o fim dos tempos\" ao enviar os discípulos, ecoando a promessa de presença."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Contexto: \"Israel está na fronteira de Canaã, no lado leste do Jordão\" e \"o rio ainda separa o povo dela\" não constam em Js 1:1-9; o texto só diz \"atravesse este Jordão\". Reformular como dedução do texto (v. 2) ou indicar que é contexto de outras passagens.",
+    "(leve) Conexão de Dt 31:23: a lição diz que Moisés usa \"as mesmas palavras\" e cita \"Eu estarei com você\"; o texto confere, mas \"Seja forte e corajoso\" vem ligado a outras palavras. É um detalhe de precisão, sem distorcer o sentido.",
+    "(leve) Ensinamento 2: \"Antes da primeira ordem de coragem, vem a promessa\" (v. 5) está correto, mas \"Não tenha medo, nem desanime\" e outras citações devem ser conferidas; \"está com você por onde quer que você andar\" no v. 9 confere. Sem erro, apenas o v. 7 diz \"muito corajoso\", não igual à ordem do v. 6."
+   ]
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "A fornalha",
+    "passagem": [
+     "DAN",
+     3,
+     13,
+     25
+    ],
+    "apoio": [
+     [
+      "ISA",
+      43,
+      2,
+      2
+     ]
+    ],
+    "abertura": "Há momentos em que a pressão é clara: ceda ou pague o preço. Três jovens no exílio enfrentaram um desses momentos diante de um rei. Leia a cena e repare em duas palavras pequenas que mudam tudo: ‘mas, se não’.",
+    "contexto": "Nabucodonosor, rei da Babilônia, tinha erguido uma estátua de ouro e ordenado que todos se prostrassem ao som da música. Sadraque, Mesaque e Abede-Nego eram jovens judeus levados ao exílio que serviam na administração do reino. Quando alguns os acusaram, o rei os chamou, furioso. Ele deu uma segunda chance, com uma ameaça e um desafio: \"E quem é o deus que os livrará das minhas mãos?\" (v. 15). A pergunta não era só política. O rei se colocava no lugar de Deus.",
+    "ensinamento": [
+     "A resposta dos três começa com calma: \"não temos necessidade de lhe responder sobre este assunto\" (v. 16). Eles não tentam ganhar uma discussão. Dizem em seguida que o seu Deus \"é capaz de nos livrar da fornalha de fogo ardente\" (v. 17). Há confiança, mas não há contrato. Eles não afirmam que Deus é obrigado a agir como eles querem.",
+     "Então vem a frase central: \"Mas, se não, fique sabendo, ó rei, que não serviremos aos seus deuses nem adoraremos a estátua de ouro que você ergueu\" (v. 18). A decisão deles não depende do resultado. Eles creem que Deus pode livrar, e já decidiram ser fiéis mesmo que ele não livre. Essa é a diferença entre fé e barganha. A fé confia em Deus; a barganha usa Deus para conseguir o que quer.",
+     "O rei manda aquecer a fornalha sete vezes mais, e a violência é real: os soldados que levam os três morrem (v. 22). Mas então o rei se levanta atônito: \"Eu vejo quatro homens soltos, andando no meio do fogo, e eles estão ilesos\" (v. 25). O texto não explica quem é o quarto. O rei o descreve como alguém ‘semelhante a um filho dos deuses’, e cristãos de diferentes tradições o entendem de modos diversos: um anjo, como o próprio rei diz depois (v. 28), ou uma manifestação de Deus. O que o relato destaca é que eles não estavam sozinhos. Deus não garantiu que não haveria fogo, mas esteve com eles dentro dele."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "DAN",
+       3,
+       26,
+       28
+      ],
+      "texto": "O rei reconhece que Deus enviou o seu anjo e livrou os que confiaram nele. Também diz que eles ‘entregaram os seus corpos’ para não adorar outro deus, o que mostra que a decisão deles já valia antes do resultado."
+     },
+     {
+      "ref": [
+       "EXO",
+       20,
+       3,
+       5
+      ],
+      "texto": "O mandamento diz que não se deve se prostrar diante de imagens nem servi-las. É a raiz da recusa dos três: o valor que eles não negociaram já estava na Lei."
+     },
+     {
+      "ref": [
+       "ACT",
+       5,
+       27,
+       29
+      ],
+      "texto": "Diante do conselho, Pedro e os apóstolos dizem: \"Devemos obedecer a Deus antes que aos homens.\" É a mesma lealdade da fornalha, em outra época e diante de outra autoridade."
+     },
+     {
+      "ref": [
+       "HAB",
+       3,
+       17,
+       18
+      ],
+      "texto": "O profeta diz que, mesmo sem figos, frutos ou rebanho, ainda assim se alegrará no SENHOR. É o ‘mas, se não’ em forma de canto."
+     },
+     {
+      "ref": [
+       "HEB",
+       11,
+       32,
+       34
+      ],
+      "texto": "Hebreus lembra que, pela fé, alguns apagaram o poder do fogo. A lista mostra que a fé de Daniel 3 não é caso isolado, e que a Escritura a reconhece como exemplo."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A identidade do quarto homem é discutida há séculos. Alguns leitores veem um anjo, pois o rei fala depois de ‘seu anjo’ (v. 28). Outros veem uma presença divina, e há quem a relacione com Cristo. O texto não decide, e por isso a leitura exige humildade."
+    },
+    "pergunta": "Que valor você não negociaria, mesmo que isso lhe custasse caro e Deus não o livrasse?",
+    "pergunta_grupo": "Qual é a diferença entre confiar que Deus pode agir e exigir que ele aja do nosso jeito? Como isso aparece na vida da comunidade?",
+    "pratica": "Escreva em uma frase um valor que você não quer negociar. Depois leia Isaías 43:2 e anote o que a promessa de presença significa para você hoje.",
+    "oracao": "Deus, tu és capaz de me livrar, e confio em ti. Mas, se não livrares, quero continuar fiel. Dá-me clareza para saber o que não posso negociar e coragem para dizer isso com calma. Sê comigo no fogo. Amém.",
+    "frase": "O nosso Deus, a quem servimos, é capaz de nos livrar. (Dn 3:17)",
+    "chave": [
+     "DAN",
+     3,
+     18
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "O contexto diz que os três 'serviam na administração do reino' e que o rei 'deu uma segunda chance'; a administração está em Dn 3:12 (fora do trecho), e o 'servir' da lição não aparece em 13-25. A afirmação é plausível, mas o trecho citado não a sustenta; convém indicar a fonte ou suavizar.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que o rei descreve o quarto como 'semelhante a um filho dos deuses' entre aspas simples, mas na seção de ensinamento afirma que 'eles creem que Deus pode livrar' sem notar que o v. 17 diz 'ele nos livrará'; isso enfraquece a leitura 'não há contrato'. A afirmação 'eles não afirmam que Deus é obrigado' é interpretação, mas o v. 17 declara que Deus os livrará, então convém reconhecer essa afirmação de confiança.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição cita 'é capaz de nos livrar' como se fosse a fala inteira, omitindo que o v. 17 acrescenta 'e ele nos livrará da sua mão, ó rei'; a ênfase em 'confiança sem contrato' fica um pouco simplificada.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Reconhecer no ensinamento que o v. 17 também diz 'ele nos livrará', e que o 'mas, se não' do v. 18 mostra que a fidelidade não depende disso.",
+     "Indicar que a informação sobre a administração do reino vem de Dn 3:12.",
+     "Na frase da lição, considerar usar a citação completa do v. 17 ou marcar o recorte."
+    ],
+    "conexoes": [
+     {
+      "ref": "DAN 3:26-28",
+      "sustenta": true,
+      "motivo": "O v. 28 diz que Deus enviou o seu anjo, livrou os que confiaram nele e que entregaram os seus corpos para não servir outro deus."
+     },
+     {
+      "ref": "EXO 20:3-5",
+      "sustenta": true,
+      "motivo": "O texto proíbe imagens e diz 'não se prostrará diante deles, nem os servirá', o que fundamenta a recusa dos três."
+     },
+     {
+      "ref": "ACT 5:27-29",
+      "sustenta": true,
+      "motivo": "O v. 29 traz exatamente 'Devemos obedecer a Deus antes que aos homens', diante do conselho."
+     },
+     {
+      "ref": "HAB 3:17-18",
+      "sustenta": true,
+      "motivo": "Mesmo sem figos, frutos ou rebanho, o profeta se alegra no SENHOR; é uma fé que não depende do resultado."
+     },
+     {
+      "ref": "HEB 11:32-34",
+      "sustenta": true,
+      "motivo": "O v. 34 diz que pela fé 'apagaram o poder do fogo', ligando-se à fé de Daniel 3, embora o texto não cite os três nominalmente."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) O contexto diz que os três 'serviam na administração do reino' e que o rei 'deu uma segunda chance'; a administração está em Dn 3:12 (fora do trecho), e o 'servir' da lição não aparece em 13-25. A afirmação é plausível, mas o trecho citado não a sustenta; convém indicar a fonte ou suavizar.",
+    "(leve) A lição diz que o rei descreve o quarto como 'semelhante a um filho dos deuses' entre aspas simples, mas na seção de ensinamento afirma que 'eles creem que Deus pode livrar' sem notar que o v. 17 diz 'ele nos livrará'; isso enfraquece a leitura 'não há contrato'. A afirmação 'eles não afirmam que Deus é obrigado' é interpretação, mas o v. 17 declara que Deus os livrará, então convém reconhecer essa afirmação de confiança.",
+    "(leve) A lição cita 'é capaz de nos livrar' como se fosse a fala inteira, omitindo que o v. 17 acrescenta 'e ele nos livrará da sua mão, ó rei'; a ênfase em 'confiança sem contrato' fica um pouco simplificada."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

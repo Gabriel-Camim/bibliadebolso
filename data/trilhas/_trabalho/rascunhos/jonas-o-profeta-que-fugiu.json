@@ -1,0 +1,366 @@
+{
+ "slug": "jonas-o-profeta-que-fugiu",
+ "title": "Jonas: o profeta que fugiu",
+ "family": "livros",
+ "description": "Os quatro capítulos de Jonas: a fuga pelo mar, a oração no fundo do abismo, uma cidade inteira que se arrepende e um profeta irritado com a misericórdia de Deus.",
+ "need": "Você já fugiu do que Deus pedia ou se incomodou quando ele foi bom com quem você achava que não merecia.",
+ "introducao": "Jonas é um livro curto que termina com uma pergunta sem resposta. Um profeta recebe a ordem de ir a Nínive, capital de um império temido e violento, e corre na direção contrária. No caminho, marinheiros pagãos oram com mais sinceridade do que ele, um peixe o engole, uma cidade inteira se arrepende e Deus volta atrás do castigo. E Jonas fica furioso. A história é menos sobre o peixe e mais sobre o coração do profeta: ele conhece a misericórdia de Deus e não a quer para os inimigos. Esta trilha lê um capítulo por dia e deixa a pergunta final de Deus ecoar até nós: será que eu também não deveria me importar?",
+ "levar": [
+  "Ler Jonas como uma história sobre a largura da misericórdia de Deus, e não só sobre um grande peixe.",
+  "Reconhecer as próprias fugas e a raiva de quem quer graça para si e justiça para os outros.",
+  "Ligar Jonas ao sinal que Jesus menciona e à parábola do irmão mais velho."
+ ],
+ "category": "rumo",
+ "icon": "compass",
+ "colors": [
+  "#1f3d55",
+  "#345b7a",
+  "#f2e6cf"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "O livro termina com Deus perguntando e Jonas em silêncio. A resposta ficou para cada leitor. Você viu um Deus que vai atrás de quem foge e que se importa até com o gado de uma cidade inimiga. Que a pergunta dele encontre em você uma resposta diferente da de Jonas.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Descendo para longe de Deus",
+   "passagem": [
+    "JON",
+    1,
+    1,
+    17
+   ],
+   "apoio": [
+    [
+     "PSA",
+     139,
+     7,
+     10
+    ]
+   ],
+   "abertura": "Deus pede algo a Jonas, e Jonas vai na direção contrária. Quase todo mundo conhece essa vontade de sair de cena quando o pedido é difícil. Leia o capítulo reparando para onde Jonas vai: ele só desce.",
+   "contexto": "O livro de Jonas começa de forma direta: a palavra do SENHOR vem ao profeta, e ele recebe uma ordem clara (v. 1-2). Nínive é chamada de grande cidade, e o texto diz que a sua maldade subiu diante de Deus. Muitos estudiosos associam Nínive ao império da Assíria, mas o texto de Jonas 1 não identifica esse império. Também não situa Társis no mapa. O que o texto mostra é que Jonas não responde à ordem com palavras. Ele se levanta e parte, e o versículo 3 repete duas vezes que o plano é fugir da presença do SENHOR.",
+   "ensinamento": [
+    "Repare no verbo que se repete no versículo 3: \"Ele desceu a Jope\", e depois, já no porto, Jonas \"desceu para dentro dele\", isto é, para dentro do navio. No versículo 5, ele \"havia descido às partes mais profundas do navio\". Uma leitura comum, que vem de comentaristas e não do narrador, vê nisso uma fuga que vai sempre para baixo: do porto para o navio, do navio para o fundo do navio, onde ele se deita e dorme. O texto não explica o que Jonas sentia. Como aplicação pessoal, e não como afirmação do texto: fugir de Deus raramente parece uma grande decisão. Muitas vezes é uma sequência de pequenos passos para baixo.",
+    "A tempestade vem, e os marinheiros reagem: cada um \"clamou ao seu deus\" (v. 5). O texto não diz o que eles conheciam sobre o Deus de Israel. Eles jogam a carga ao mar, e o capitão acorda Jonas pedindo que ele clame ao seu Deus (v. 6). O texto não registra nenhuma oração de Jonas nessa cena. Quando os marinheiros perguntam quem ele é, ele responde: \"temo ao SENHOR, o Deus dos céus, que fez o mar e a terra seca\" (v. 9). Alguns leitores veem aqui uma ironia: ele diz temer o Deus que fez o mar, e tentou fugir justamente pelo mar. Isso é leitura, não afirmação do texto. Os marinheiros ainda tentam salvá-lo, remando com força para a terra (v. 13). Depois disso, o texto diz que eles \"clamaram ao SENHOR\" (v. 14), e ao final \"temeram grandemente ao SENHOR\", ofereceram um sacrifício e fizeram votos (v. 16). Uma leitura possível é que homens que pareciam distantes terminam adorando. O texto apenas relata o que eles fazem.",
+    "O Salmo 139 pode ajudar a ler essa cena: \"Para onde eu poderia ir, fugindo do teu Espírito?\" (Sl 139:7). O salmista fala de subir aos céus, de fazer a cama no Seol e de habitar nas extremidades do mar, e diz que ali Deus está. Ele conclui: \"a tua mão me guiará\" (Sl 139:10). Ligar o salmo à história de Jonas é uma leitura possível, não algo que o texto de Jonas afirme. Nessa leitura, a mão que Jonas queria evitar seria a mesma que o segura. O versículo 17 diz apenas que o SENHOR \"preparou um grande peixe para engolir Jonas\", e que Jonas esteve no ventre do peixe três dias e três noites. Muitos leitores veem aí um sinal de que Deus não desiste de quem foge, mas o texto não explica o propósito do peixe."
+   ],
+   "palavra_chave": {
+    "termo": "Descer (hebraico yarad)",
+    "texto": "Segundo o hebraico, o verbo yarad significa ‘descer’. Essa informação vem do idioma original, e não do texto em português desta lição. Na tradução em português, aparece ‘desceu’ para Jope e para dentro do navio (v. 3), e ‘havia descido’ para as partes mais profundas do navio (v. 5). Muitos leitores veem nessa repetição uma imagem da direção da fuga de Jonas. Essa leitura nasce da repetição, e não de uma explicação dada pelo narrador."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      139,
+      7,
+      10
+     ],
+     "texto": "O salmo pergunta para onde se poderia fugir da presença de Deus e fala de céus, Seol e extremidades do mar, dizendo que ali Deus está e sua mão guia e segura. Muitos leitores o aproximam da fuga de Jonas, embora o livro de Jonas não cite o salmo."
+    },
+    {
+     "ref": [
+      "PSA",
+      107,
+      23,
+      30
+     ],
+     "texto": "O salmo descreve homens no mar que clamam ao SENHOR em sua angústia, e ele transforma a tempestade em calmaria. Lembra o que os marinheiros vivem em Jonas 1: clamam ao SENHOR e o mar cessa a sua fúria."
+    },
+    {
+     "ref": [
+      "MAT",
+      12,
+      39,
+      41
+     ],
+     "texto": "Jesus fala do sinal do profeta Jonas, compara os três dias e três noites no ventre do grande peixe ao tempo do Filho do Homem no coração da terra, e diz que os homens de Nínive se arrependeram ao ouvir a pregação de Jonas."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O texto de Jonas não diz onde ficava Társis. Muitos estudiosos pensam em uma região distante no extremo oeste do Mediterrâneo, mas há discussão sobre o local exato. O ponto do relato é que Jonas vai para longe da presença do SENHOR."
+   },
+   "pergunta": "De que pedido de Deus você anda fugindo, e quais pequenos passos para baixo já deu para se afastar dele?",
+   "pergunta_grupo": "O que os marinheiros fazem na tempestade? O que o texto registra, e o que não registra, sobre Jonas nessa mesma cena?",
+   "pratica": "Escreva em um papel uma coisa que você sente que Deus pede e que você vem adiando. Leia o Salmo 139:7-10 em voz alta e entregue essa coisa em oração.",
+   "oracao": "Senhor, tu conheces os caminhos por onde tento escapar. Eu não consigo me esconder de ti, e agradeço por isso. Dá-me coragem para parar de descer e ouvir de novo a tua palavra. Segura-me com a tua mão. Amém.",
+   "frase": "Para onde eu poderia ir, fugindo do teu Espírito? (Sl 139:7)",
+   "chave": [
+    "JON",
+    1,
+    3
+   ]
+  },
+  {
+   "titulo": "Uma oração do fundo do mar",
+   "passagem": [
+    "JON",
+    2,
+    1,
+    10
+   ],
+   "chave": [
+    "JON",
+    2,
+    2
+   ],
+   "apoio": [
+    [
+     "MAT",
+     12,
+     38,
+     41
+    ]
+   ],
+   "abertura": "Jonas fugiu para longe de Deus e acabou no lugar mais fundo da história. É ali, sem plateia e sem saída, que ele ora. Leia com calma e repare em duas coisas: onde ele está e o que ele diz sobre quem o ouviu.",
+   "contexto": "Na lição anterior, Jonas recebeu a missão de ir a Nínive e tomou um navio na direção oposta. Depois da tempestade, foi lançado ao mar e um grande peixe o engoliu. O capítulo 2 é quase todo uma oração em forma de poema. Muitas imagens lembram os Salmos, que eram a linguagem de oração do povo de Israel. Um detalhe curioso: Jonas fala da sua aflição no passado, como quem já foi respondido (v. 2). A gratidão, porém, aparece no fim como promessa para o futuro: ele diz que sacrificará com ‘voz de ação de graças’ (v. 9). Já o ‘ventre do Seol’ (v. 2) é uma imagem poética do lugar dos mortos; é uma leitura comum, não algo que o texto explique.",
+   "ensinamento": [
+    "A oração começa descrevendo o fundo. A correnteza o cerca, as ondas e as vagas passam sobre ele (v. 3), as águas o cercam até a alma e as algas se enrolam na sua cabeça (v. 5). Ele diz: \"Eu desci até os fundamentos das montanhas\" (v. 6). Jonas não suaviza nada. Ele também reconhece que foi Deus quem o lançou nas profundezas (v. 3). Orar, aqui, é dizer a verdade sobre o lugar onde se está, sem enfeite e sem fingir que está tudo bem.",
+    "Jonas diz: \"Fui banido da tua presença; contudo, olharei de novo para o teu santo templo\" (v. 4). No v. 6, depois de falar que a terra o trancou, ele afirma: \"contudo, tu fizeste a minha vida subir da cova, SENHOR meu Deus\". Então lembra: \"Quando a minha alma desfaleceu dentro de mim, eu me lembrei do SENHOR\" (v. 7). O texto mostra um olhar que se volta para Deus em meio à aflição. E o v. 7 diz que a oração chegou ao templo de Deus. Uma leitura possível é que Deus ouve mesmo quando nada ao redor parece ter mudado.",
+    "A oração termina com uma frase enorme: \"A salvação pertence ao SENHOR\" (v. 9). Talvez Jonas a diga com alívio, já que foi ele o salvo, mas o texto não declara o que ele sentia. O restante do livro vai mostrar que ele terá dificuldade de aceitar que essa mesma salvação pode alcançar Nínive. É um convite honesto: será que a graça que me alcançou no fundo também cabe para quem eu não gostaria de ver alcançado? Só então o SENHOR fala ao peixe, e Jonas é devolvido à terra seca (v. 10)."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      130,
+      1,
+      2
+     ],
+     "texto": "\"Das profundezas clamei a ti, SENHOR.\" É o começo desse salmo. Como Jonas, o salmista ora do fundo e pede que o SENHOR ouça a sua voz."
+    },
+    {
+     "ref": [
+      "PSA",
+      69,
+      1,
+      2
+     ],
+     "texto": "O salmista fala de águas que sobem até o pescoço e de afundar em lama sem onde firmar os pés. É uma linguagem muito próxima das imagens da oração de Jonas."
+    },
+    {
+     "ref": [
+      "PSA",
+      3,
+      8,
+      8
+     ],
+     "texto": "\"A salvação pertence ao SENHOR\" aparece também aqui. Jonas usa uma frase que o povo de Deus já conhecia em oração."
+    },
+    {
+     "ref": [
+      "MAT",
+      12,
+      40,
+      40
+     ],
+     "texto": "Jesus compara o tempo de Jonas no ventre do grande peixe ao tempo do Filho do Homem \"no coração da terra\", por três dias e três noites. O versículo faz só essa comparação. A leitura de que ela aponta para a morte e a ressurreição de Jesus vem da interpretação cristã."
+    },
+    {
+     "ref": [
+      "MAT",
+      12,
+      41,
+      41
+     ],
+     "texto": "Jesus diz que os ninivitas se arrependeram ao ouvir a pregação de Jonas e acrescenta que ali estava quem é maior do que Jonas. O profeta do fundo do mar é, assim, comparado a alguém maior."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Estudiosos discutem como ler o episódio do peixe. Alguns o veem como relato de um fato, outros como narrativa simbólica ou parábola. Em todos os casos, a oração de Jonas ensina com a mesma força: Deus alcança quem clama do fundo."
+   },
+   "pergunta": "Onde a oração te encontrou quando você estava no fundo? O que você disse a Deus sem enfeite?",
+   "pergunta_grupo": "A salvação pertence ao SENHOR. Que pessoas ou grupos nos custa imaginar alcançados por essa graça?",
+   "pratica": "Escreva em poucas linhas uma oração honesta, descrevendo o lugar onde você está hoje. Termine com: ‘A salvação pertence ao SENHOR.’",
+   "oracao": "Senhor, tu ouves quando o fundo parece não ter fim. Eu te digo o que sinto, sem enfeite. Lembra-me de que a salvação é tua. Faz meu coração caber os que eu teria dificuldade de acolher. Amém.",
+   "frase": "A minha oração chegou a ti, no teu santo templo. (Jn 2:7)"
+  },
+  {
+   "titulo": "Uma cidade inteira de pano de saco",
+   "passagem": [
+    "JON",
+    3,
+    1,
+    10
+   ],
+   "chave": [
+    "JON",
+    3,
+    10
+   ],
+   "apoio": [
+    [
+     "JER",
+     18,
+     7,
+     8
+    ]
+   ],
+   "abertura": "Jonas fugiu, foi parar no fundo do mar e voltou à praia. Agora a mesma ordem chega de novo. Antes de olhar para Nínive, repare em quem recebe a segunda chance: é o profeta que tinha desistido.",
+   "contexto": "Nínive era uma cidade grande e poderosa, e o texto diz que levava três dias de caminhada (v. 3). Muitos estudiosos a associam à Assíria, império lembrado pela violência contra os povos vizinhos. A palavra de Deus vem a Jonas \"pela segunda vez\" (v. 1), com quase o mesmo pedido do começo do livro. Desta vez, ele obedece. O texto resume a mensagem que ele prega apenas como um aviso de destruição em quarenta dias (v. 4).",
+   "ensinamento": [
+    "O capítulo abre com graça: \"A palavra do SENHOR veio a Jonas pela segunda vez, dizendo:\" (v. 1). Deus não troca de profeta nem joga fora quem falhou. A ordem é a mesma, e agora Jonas se levantou e foi a Nínive (v. 3). A segunda chance não apaga a fuga, mas abre um novo caminho para quem a recebe.",
+    "Depois vem a surpresa: \"O povo de Nínive creu em Deus\" (v. 5). A notícia chega ao rei, que tira o manto, se cobre de pano de saco e senta sobre cinzas (v. 6). O decreto inclui até os animais e fala em clamar a Deus e mudar de vida: \"Sim, que cada um se desvie do seu mau caminho e da violência que há em suas mãos\" (v. 8). O arrependimento aqui tem endereço concreto. Repare também na humildade do rei: \"Quem sabe se Deus não voltará atrás e se arrependerá\" (v. 9). Ele espera, sem presumir o perdão.",
+    "O final é sóbrio: \"Deus viu as obras deles, que se desviaram do seu mau caminho\" (v. 10). Deus se arrependeu do mal anunciado e não o fez. Uma leitura possível liga isso ao que Jeremias diz: se uma nação se converter da maldade, Deus se arrependerá do mal que pensava fazer (Jr 18:7-8). Nessa leitura, o anúncio de juízo em Nínive funciona como um chamado à volta, e não como sentença fechada. Cristãos de diferentes tradições refletem de modos variados sobre o que significa Deus se arrepender, mas muitos reconhecem aqui um Deus que responde à conversão."
+   ],
+   "palavra_chave": {
+    "termo": "Arrepender-se, voltar atrás (hebraico nacham)",
+    "texto": "Segundo os dicionários de hebraico, o verbo por trás de \"se arrependeu\" (v. 10) é nacham, que pode indicar mudar de postura ou se compadecer. Por isso, o sentido exato varia conforme o contexto. Aqui, o texto mostra Deus desistindo do mal anunciado depois que as pessoas se desviaram do mau caminho."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "JER",
+      18,
+      7,
+      8
+     ],
+     "texto": "Deus diz que, se a nação contra a qual falou se converter da maldade, ele se arrependerá do mal que pensava fazer. Esse texto ajuda a ler o que aconteceu em Nínive: o aviso de juízo deixa a porta aberta para a volta."
+    },
+    {
+     "ref": [
+      "JON",
+      1,
+      1,
+      3
+     ],
+     "texto": "No começo do livro, Jonas recebe quase a mesma ordem de ir a Nínive e foge. Ler os dois trechos juntos mostra o tamanho da segunda chance."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      12,
+      13
+     ],
+     "texto": "Joel fala ao povo de Judá, não a Nínive, e o convida a voltar para Deus de todo o coração, pois ele é gracioso e misericordioso. Não é a mesma cena, mas descreve o caráter de Deus que a história de Nínive também mostra."
+    },
+    {
+     "ref": [
+      "EZK",
+      18,
+      23,
+      23
+     ],
+     "texto": "Deus pergunta se tem prazer na morte do ímpio e não prefere que ele se converta do seu caminho e viva. Nínive mostra essa preferência de Deus em ação."
+    },
+    {
+     "ref": [
+      "LUK",
+      11,
+      32,
+      32
+     ],
+     "texto": "Jesus lembra que os homens de Nínive se arrependeram com a pregação de Jonas. Ele usa a cidade como exemplo de quem ouve e responde."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O livro não registra o nome do rei de Nínive, e estudiosos discutem qual governante assírio, se algum, estaria em vista. Muitos leem o livro como narrativa com forte intenção de ensino, e a falta do nome reforça o foco no que Deus faz, não na política da época."
+   },
+   "pergunta": "Quem você já deu por perdido, e o que esta cena mudaria no jeito de olhar para essa pessoa?",
+   "pergunta_grupo": "Por que um anúncio de juízo pode ser, ao mesmo tempo, um chamado à conversão? Onde vemos isso hoje?",
+   "pratica": "Escolha uma pessoa de quem você desistiu e ore por ela esta semana, em voz baixa, uma vez por dia. Se for possível, dê um passo concreto de aproximação.",
+   "oracao": "Senhor, obrigado pelas segundas chances que me deste. Quando eu quiser dar alguém por perdido, lembra-me de Nínive. Ensina-me a me desviar do que fere os outros e a esperar na tua misericórdia. Amém.",
+   "frase": "Deus viu as obras deles, que se desviaram do seu mau caminho. (Jn 3:10)"
+  },
+  {
+   "titulo": "Uma planta, um verme e uma pergunta",
+   "passagem": [
+    "JON",
+    4,
+    1,
+    11
+   ],
+   "chave": [
+    "JON",
+    4,
+    11
+   ],
+   "apoio": [
+    [
+     "LUK",
+     15,
+     28,
+     32
+    ]
+   ],
+   "abertura": "Nínive se arrependeu, Deus poupou a cidade, e o livro de Jonas poderia terminar em festa. Mas o profeta se zanga. O último capítulo mostra um homem que conhece Deus muito bem e, ainda assim, não gosta do que Deus faz. E termina com uma pergunta, sem resposta.",
+   "contexto": "Nos capítulos anteriores, Jonas fugiu, foi lançado ao mar e sobreviveu dentro de um grande peixe. Depois pregou em Nínive, e a cidade mudou de caminho. Fora do texto desta passagem, a tradição histórica lembra Nínive como capital assíria, e isso ajuda a entender o ressentimento de um profeta israelita. No capítulo 4, ele sai da cidade e se senta no lado leste, esperando para ver o que acontece (v. 5). O texto traz três vezes o verbo ‘preparar’, sempre com Deus como autor: a trepadeira (v. 6), o verme (v. 7) e o vento leste (v. 8). Uma leitura possível é que tudo está nas mãos de Deus, até o que incomoda Jonas.",
+   "ensinamento": [
+    "A ira de Jonas aparece logo no início: o texto diz que Deus não trazer a desgraça \"desagradou profundamente a Jonas, e ele ficou irado\" (v. 1). Uma leitura a partir do v. 2 é que ele se irou justamente porque conhecia a bondade de Deus. Na oração, ele diz que sabia que o Senhor é \"um Deus gracioso e misericordioso, lento para a ira e rico em amor leal\" (v. 2). Essas palavras lembram a descrição de Êxodo 34:6, embora com formulação própria. Jonas as recita como queixa, não como louvor. Ele chega a pedir a morte (v. 3). Deus responde com uma pergunta: \"É certo você ficar irado?\" (v. 4).",
+    "Então vem a lição da sombra. Deus faz crescer uma trepadeira, e Jonas fica \"extremamente alegre\" (v. 6). No dia seguinte, um verme a faz secar, e o sol e o vento deixam Jonas à beira do desmaio. Ele diz que tem razão para sua ira, \"até a morte\" (v. 9). Deus então aponta o contraste: Jonas se importou com uma planta que não plantou nem fez crescer. E Deus não deveria se importar com uma cidade inteira, com mais de cento e vinte mil pessoas e também muitos animais? (v. 10-11). O cuidado de Deus é maior do que a nossa lista de quem merece.",
+    "O livro termina com a pergunta de Deus no ar. Não sabemos o que Jonas respondeu. Muitos leitores entendem que o texto deixa a resposta para quem lê: a pergunta passa de Jonas para nós. Lucas 15 tem um final parecido. O irmão mais velho \"ficou irado e não queria entrar\" (Lc 15:28), e o pai sai e implora que ele entre. O pai ainda responde à queixa dele (v. 31-32), e a parábola termina sem dizer se ele entrou. Uma leitura possível é que, nos dois casos, quem ficou de fora da alegria recebe uma pergunta ou um convite, e a resposta fica em aberto."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "EXO",
+      34,
+      6,
+      6
+     ],
+     "texto": "O SENHOR se proclama a Moisés como Deus \"misericordioso e gracioso, tardio em irar-se\". A oração de Jonas lembra essa descrição, mas como motivo de queixa. As palavras não são idênticas, mas o retrato de Deus é parecido."
+    },
+    {
+     "ref": [
+      "JOL",
+      2,
+      13,
+      13
+     ],
+     "texto": "Joel diz que o SENHOR \"é gracioso e misericordioso, lento para se irar e abundante em benignidade, e se arrepende de enviar a calamidade\". Essa descrição aparece também em outros textos, como Êxodo 34:6 e Joel 2:13, e ajuda a ver que Jonas citava algo familiar sobre Deus."
+    },
+    {
+     "ref": [
+      "JON",
+      3,
+      10,
+      10
+     ],
+     "texto": "Deus viu as obras dos ninivitas e se arrependeu do mal que disse que faria. É esse gesto que desagrada a Jonas no começo do capítulo 4."
+    },
+    {
+     "ref": [
+      "LUK",
+      15,
+      28,
+      32
+     ],
+     "texto": "O irmão mais velho também fica irado e não quer entrar na festa. O pai sai, implora que ele entre e responde à sua queixa. Em Jonas, Deus responde à queixa com perguntas. Nos dois relatos, quem ficou irado recebe um convite a repensar."
+    },
+    {
+     "ref": [
+      "PSA",
+      145,
+      9,
+      9
+     ],
+     "texto": "O salmo diz que \"O SENHOR é bom para com todos\" e que suas ternas misericórdias estão sobre todas as suas obras. Combina com o cuidado de Deus por Nínive e por seus animais."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "O livro termina sem contar a resposta de Jonas. Alguns estudiosos veem nisso uma escolha deliberada do autor, que deixaria a pergunta aberta para o leitor. Outros pensam em um final apenas breve. O texto não resolve a questão."
+   },
+   "pergunta": "Por quem você tem mais dificuldade de desejar a misericórdia de Deus, e o que essa dificuldade diz sobre o seu coração?",
+   "pergunta_grupo": "Em que situações nos sentimos do lado de fora da festa de Deus, como Jonas e o irmão mais velho? O que a pergunta de Deus e o convite do pai ensinam?",
+   "pratica": "Escolha hoje uma pessoa ou um grupo de quem você costuma se ressentir. Em vez de pedir justiça, ore uma vez por essa pessoa, pedindo para ver nela o que Deus vê.",
+   "oracao": "Senhor, tu és gracioso e misericordioso, e às vezes isso me incomoda. Trata a minha ira com paciência, como trataste Jonas. Abre o meu coração para me importar com o que te importa. Amém.",
+   "frase": "Não deveria eu me importar com Nínive, aquela grande cidade? (Jn 4:11)"
+  }
+ ],
+ "cover": "barco",
+ "deuterocanonico": false
+}

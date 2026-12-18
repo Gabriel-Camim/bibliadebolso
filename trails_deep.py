@@ -42,6 +42,20 @@ def _named_ref():
     return _NAMED[0] if _NAMED else ({}, None)
 
 
+def chapter_mentions(text):
+    """Capítulos citados sem versículo (‘Mateus 25’, ‘Sl 77’): servem de contexto para um ‘(v. N)’ depois."""
+    names, pattern = _named_ref()
+    keys = list(ABBR) + list(names)
+    if not keys:
+        return []
+    alternation = "|".join(sorted(map(re.escape, keys), key=len, reverse=True))
+    found = []
+    for m in re.finditer(r"(?<![\wÀ-ú])(" + alternation + r") (\d+)(?![\d:])", text):
+        code = ABBR.get(m[1]) or names.get(m[1])
+        found.append((code, int(m[2])))
+    return found
+
+
 def inline_refs(text):
     """Toda referência citada no meio de um texto: (código, capítulo, primeiro, último, início, fim)."""
     found = [(ABBR[m[1]], int(m[2]), int(m[3]), int(m[4] or m[3]), m.start(), m.end()) for m in INLINE_REF.finditer(text)]
@@ -81,21 +95,23 @@ def _texts(*refs):
     return _normalize(" ".join(out))
 
 
-def _attributed(field, quote_end, main):
-    """Referência que vem logo depois de uma citação, ‘"..." (Sl 69:9)’ ou ‘"..." (v. 20)’."""
+def _attributed(field, quote_end, contexts):
+    """Versículos possíveis para a referência logo depois de uma citação: ‘"..." (Sl 69:9)’ dá um só;
+    ‘(v. 20)’ e ‘(44:12)’ não dizem o livro, então valem o capítulo da passagem do dia, o da conexão e os
+    citados no mesmo texto. Sem referência logo depois, None."""
     tail = field[quote_end:quote_end + 40]
     note = VERSE_NOTE.match(tail)
     if note:
         first = int(note[1])
-        return (main[0], main[1], first, int(note[2] or first))
+        return [(book, chapter, first, int(note[2] or first)) for book, chapter in contexts]
     bare = BARE_REF.match(tail.lstrip())
     if bare:
         first = int(bare[2])
-        return (main[0], int(bare[1]), first, int(bare[3] or first))
+        return [(book, int(bare[1]), first, int(bare[3] or first)) for book in dict.fromkeys(b for b, _ in contexts)]
     if tail.lstrip().startswith("("):
         refs = inline_refs(tail[:tail.find(")") + 1] if ")" in tail else tail)
         if refs:
-            return refs[0][:4]
+            return [refs[0][:4]]
     return None
 
 
@@ -133,19 +149,24 @@ def check_lesson(lesson, data=None, n=1):
     own = {c.get("texto") or "": tuple(c.get("ref") or ()) for c in (lesson.get("conexoes") or [])}
     # Aspas duplas = texto bíblico, e precisa estar no versículo a que a frase o atribui.
     for field in fields:
+        contexts = ([main[:2]] + ([own[field][:2]] if own.get(field) else []) + [r[:2] for r in inline_refs(field)]
+                    + chapter_mentions(field))
+        contexts = list(dict.fromkeys(contexts))
         for match in QUOTE.finditer(field):
             text = match[1] or match[2]
-            target = _attributed(field, match.end(), main)
-            if target is None and field in own:
+            targets = _attributed(field, match.end(), contexts)
+            if targets is None and own.get(field):
                 # Numa conexão, a citação sem referência é do próprio versículo ligado (ou da passagem do dia).
-                target = own[field]
+                targets = [own[field]] + [r[:4] for r in inline_refs(field)]
+            targets = [t for t in (targets or []) if passage(*t)] or (None if targets is None else targets)
             for piece in re.split(r"\.\.\.|…", text):
                 quoted = _normalize(piece)
                 if len(quoted) < 12:
                     continue
-                if target is not None and passage(*target):
-                    if quoted not in _texts(target) and not (field in own and quoted in _texts(main)):
-                        problems.append(f"{where}: citação atribuída a {ref_label(*target)} não está nesse texto: \"{piece.strip()}\"")
+                if targets:
+                    ok = any(quoted in _texts(t) for t in targets if passage(*t))
+                    if not ok and not (own.get(field) and quoted in _texts(main)):
+                        problems.append(f"{where}: citação atribuída a {ref_label(*targets[0])} não está nesse texto: \"{piece.strip()}\"")
                 elif quoted not in haystack and not _cites_this_verse_only(quoted, data or {"lessons": [lesson]}):
                     problems.append(f"{where}: citação não encontrada nas passagens usadas: \"{piece.strip()}\"")
     problems += _check_phrase(lesson, main, where)

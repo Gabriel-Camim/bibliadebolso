@@ -1,0 +1,1009 @@
+{
+ "licoes": {
+  "2": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Chuva onde ninguém mora",
+    "passagem": [
+     "JOB",
+     38,
+     25,
+     41
+    ],
+    "apoio": [],
+    "abertura": "Quando Deus finalmente responde a Jó, não explica o sofrimento. Ele faz perguntas sobre chuva, gelo, estrelas, leoas e corvos. Leia devagar e repare em um detalhe: boa parte do que Deus cuida nunca foi visto por ninguém.",
+    "contexto": "Jó perdeu filhos, bens e saúde, e passou capítulos discutindo com os amigos e pedindo uma resposta a Deus. Nos capítulos 38 a 41, Deus responde do meio da tempestade, e a resposta vem em forma de perguntas. Nesta parte, o foco sai do ser humano e passa para o mundo: o clima (v. 25-30), os astros (v. 31-33), as nuvens (v. 34-38) e os animais (v. 39-41). Não é um discurso para humilhar. É um convite para olhar o tamanho do mundo que Deus sustenta e para perceber que Jó é uma parte dele, não o centro de tudo.",
+    "ensinamento": [
+     "O versículo central é o 26: Deus faz chover \"sobre uma terra onde não há ninguém, sobre o deserto, no qual não há homem algum\". Para uma mente prática, isso parece desperdício. Chuva serve para lavoura, poço e cisterna. Mas o texto diz que ela cai para \"saciar a terra devastada e desolada, e fazer brotar a tenra relva\" (v. 27). A relva nova no deserto não tem plateia. Ela vale para Deus mesmo sem ser vista, medida ou aproveitada por alguém.",
+     "As perguntas seguintes mostram o tamanho do ser humano. Jó pode \"atar o aglomerado das Plêiades\" (v. 31)? Pode levantar a voz até as nuvens e mandar nelas (v. 34)? Pode \"caçar a presa para a leoa\" (v. 39)? A resposta é não, e não é um não cruel. Há um mundo inteiro funcionando sem a nossa supervisão. Isso tira de nós um peso que nunca foi nosso: o de sustentar o universo. Também nos põe no lugar certo: somos parte de uma criação grande, cuidada por Deus.",
+     "O fim do trecho é terno: \"Quem provê para o corvo a sua presa, quando os seus filhotes clamam a Deus, e andam errantes por falta de comida?\" (v. 41). Até o clamor de filhotes de corvo chega a Deus. Se o cuidado dele alcança o deserto vazio e o ninho faminto, Jó pode ao menos desconfiar de que também não está esquecido. O texto não resolve a dor de Jó, mas muda o olhar: o mundo não é um lugar abandonado, e a nossa dor acontece dentro de um cuidado maior do que conseguimos ver."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "JOB",
+       39,
+       1,
+       4
+      ],
+      "texto": "Deus segue perguntando sobre cabras montesas e corças, que dão cria no campo aberto, longe de qualquer olhar. É o mesmo cuidado de Deus com nascimentos que ninguém acompanha, como a chuva no deserto."
+     },
+     {
+      "ref": [
+       "LUK",
+       12,
+       24,
+       24
+      ],
+      "texto": "Jesus diz: \"Considerem os corvos\" e lembra que Deus os alimenta. Ecoa os filhotes de corvo de Jó 38:41 e mostra que o cuidado com as aves continua no ensino de Jesus, agora para consolar quem se preocupa."
+     },
+     {
+      "ref": [
+       "MAT",
+       5,
+       45,
+       45
+      ],
+      "texto": "O Pai \"envia chuva sobre justos e injustos\". Como a chuva sobre o deserto de Jó, ela cai sem depender do merecimento de ninguém, o que mostra uma generosidade maior que a nossa medida."
+     },
+     {
+      "ref": [
+       "ISA",
+       40,
+       12,
+       14
+      ],
+      "texto": "Isaías pergunta: \"Quem mediu as águas na concha da sua mão?\" São perguntas como as de Jó, que mostram o Criador como alguém que ninguém precisou aconselhar, e põem o ser humano em seu tamanho."
+     },
+     {
+      "ref": [
+       "PSA",
+       8,
+       3,
+       4
+      ],
+      "texto": "O salmista olha as estrelas e se espanta: \"o que é o homem, para que o Senhor pense nele?\" É o mesmo espanto de Jó 38, mas aqui ele termina em gratidão por ser lembrado."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "As Plêiades e Órion (v. 31) são grupos de estrelas que os povos antigos conheciam bem e usavam para marcar as estações do ano. Citá-los era falar de algo familiar e ao mesmo tempo fora do alcance humano."
+    },
+    "pergunta": "O que este olhar de Deus, que cuida até do que ninguém vê, muda no seu próprio olhar sobre o mundo e sobre você?",
+    "pergunta_grupo": "Onde vocês já perceberam cuidado de Deus em algo que ninguém notou, e como isso muda o jeito de tratar a criação?",
+    "pratica": "Hoje, pare por um minuto diante de algo da criação que costuma passar despercebido: uma planta, o céu, um pássaro. Apenas observe e agradeça.",
+    "oracao": "Deus da criação, obrigado por cuidares do que ninguém vê: do deserto, dos filhotes, da relva que nasce sozinha. Tira de mim a pressa de controlar tudo. Ensina-me a descansar no teu cuidado e a cuidar do que me confiaste. Amém.",
+    "frase": "Deus faz chover onde não há ninguém, e a terra desolada é saciada. (Jó 38:26-27)",
+    "chave": [
+     "JOB",
+     38,
+     26
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Curiosidade marcada como \"consenso\" afirma que os povos antigos usavam as Plêiades e Órion para marcar as estações, algo que o texto de Jó não diz e que é apresentado com mais certeza do que o texto sustenta. Corrija suavizando (\"muitos povos antigos observavam essas estrelas...\") ou mude a tag para algo que indique tradição ou interpretação.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A conexão com Jó 39:1-4 diz que as cabras montesas e corças dão cria \"longe de qualquer olhar\"; o texto pergunta se Jó observa ou sabe o tempo do parto, mas não afirma que ninguém acompanha. Reformule para \"fora do conhecimento e do controle de Jó\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A lição diz que o cuidado de Deus com o clamor dos corvos e com o deserto mostra que Jó \"não está esquecido\". O texto de Jó não faz essa aplicação; é uma inferência da lição, apresentada com cautela (\"pode ao menos desconfiar\"). Sinalize como aplicação.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na seção de ensinamento, diga que o texto não afirma que Jó entendeu isso, para marcar a leitura como aplicação.",
+     "Em Isaías 40:12-14, acrescente que o contexto é a consolação de Israel, não só o paralelo de perguntas."
+    ],
+    "conexoes": [
+     {
+      "ref": "JOB 39:1-4",
+      "sustenta": true,
+      "motivo": "Deus pergunta sobre partos de cabras montesas e corças no campo aberto, fora do saber de Jó; paralelo válido, com a ressalva de que o texto não diz que ninguém as vê."
+     },
+     {
+      "ref": "LUK 12:24",
+      "sustenta": true,
+      "motivo": "Jesus manda considerar os corvos e diz que Deus os alimenta, ecoando Jó 38:41."
+     },
+     {
+      "ref": "MAT 5:45",
+      "sustenta": true,
+      "motivo": "O Pai envia chuva sobre justos e injustos, o que apoia a ideia de chuva sem relação com merecimento."
+     },
+     {
+      "ref": "ISA 40:12-14",
+      "sustenta": true,
+      "motivo": "As perguntas retóricas sobre medir águas e quem aconselhou o Senhor lembram as perguntas de Jó e mostram o Criador incomparável."
+     },
+     {
+      "ref": "PSA 8:3-4",
+      "sustenta": true,
+      "motivo": "O salmista contempla os céus e as estrelas e pergunta o que é o homem para que Deus pense nele; o contraste de tom é legítimo."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Curiosidade marcada como \"consenso\" afirma que os povos antigos usavam as Plêiades e Órion para marcar as estações, algo que o texto de Jó não diz e que é apresentado com mais certeza do que o texto sustenta. Corrija suavizando (\"muitos povos antigos observavam essas estrelas...\") ou mude a tag para algo que indique tradição ou interpretação.",
+    "(leve) A conexão com Jó 39:1-4 diz que as cabras montesas e corças dão cria \"longe de qualquer olhar\"; o texto pergunta se Jó observa ou sabe o tempo do parto, mas não afirma que ninguém acompanha. Reformule para \"fora do conhecimento e do controle de Jó\".",
+    "(leve) A lição diz que o cuidado de Deus com o clamor dos corvos e com o deserto mostra que Jó \"não está esquecido\". O texto de Jó não faz essa aplicação; é uma inferência da lição, apresentada com cautela (\"pode ao menos desconfiar\"). Sinalize como aplicação."
+   ]
+  },
+  "0": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Fontes nos vales, ninhos nos cedros",
+    "passagem": [
+     "PSA",
+     104,
+     10,
+     23
+    ],
+    "apoio": [
+     [
+      "GEN",
+      1,
+      31,
+      31
+     ]
+    ],
+    "abertura": "Este salmo não explica a criação: ele passeia por ela. Há água descendo pelos montes, aves cantando, cabras nas rochas, leõezinhos rugindo na noite. Leia devagar, como quem caminha, e repare onde o ser humano aparece neste trecho do quadro.",
+    "contexto": "O Salmo 104 é um hino de louvor ao Criador. Ele não traz título nem autor no texto, e muitos leitores o aproximam do relato de Gênesis 1, por seguir uma ordem parecida: luz, águas, terra, seres vivos. Neste trecho, o salmista já passou pelos céus e pelas águas e agora olha para o chão da vida: fontes, pastos, árvores, montanhas. O foco está nos cuidados de Deus com cada criatura, do jumento selvagem ao lavrador. Como conhecimento de contexto, os cedros do Líbano eram árvores famosas e imponentes no mundo antigo, e o salmo diz que são de Deus e que foi ele quem os plantou (v. 16).",
+    "ensinamento": [
+     "O salmo começa pela água: \"Ele envia fontes para os vales\" (v. 10). A água corre entre os montes e dá de beber a todos os animais do campo, inclusive aos jumentos selvagens, e as aves cantam entre os ramos (v. 11-12). Uma leitura possível, do autor desta lição: a fonte não tem dono, ela é dada. E o jumento selvagem, que ninguém domestica, também é lembrado pelo salmista.",
+     "Depois vêm os lugares de cada um. A relva é para o gado, as árvores para as aves, e \"as altas montanhas são para as cabras selvagens\" (v. 18). Até os leõezinhos, que rugem atrás da presa na noite, \"buscam de Deus o seu alimento\" (v. 21). Quando o sol nasce, eles se retiram furtivamente para os covis, e então \"o homem sai para a sua obra\" (v. 23). Neste trecho, o ser humano aparece quase no fim, com trabalho, pão, vinho e azeite (v. 14-15), mas dentro do mesmo quadro. Ele é uma criatura entre as outras, sustentada pela mesma mão.",
+     "Esse olhar ecoa Gênesis: \"Deus viu tudo o que havia feito, e eis que era muito bom\" (Gn 1:31). O salmista parece fazer o mesmo: vê e se alegra. Isso não nega que a natureza tenha seus perigos, como a noite em que os animais rondam. Mas o salmo ensina uma atenção que vira gratidão. Quem para para olhar descobre que vive em uma casa cuidada, e não em um cenário vazio."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "MAT",
+       6,
+       26,
+       26
+      ],
+      "texto": "Jesus diz: \"Observem as aves do céu\" e lembra que o Pai celestial as alimenta. Ele olha para a criação com o mesmo olhar do salmo: a atenção às aves leva ao cuidado de Deus."
+     },
+     {
+      "ref": [
+       "PSA",
+       145,
+       15,
+       16
+      ],
+      "texto": "\"Os olhos de todos esperam em ti. Tu lhes dás o seu alimento no tempo certo.\" É o que o Salmo 104 mostra em cena: até os leõezinhos buscam de Deus o seu alimento."
+     },
+     {
+      "ref": [
+       "JOB",
+       12,
+       7,
+       10
+      ],
+      "texto": "Jó convida a perguntar aos animais e às aves, e diz que na mão de Deus está \"a vida de todo ser vivente\". A criação aparece como mestra, como no passeio do salmo."
+     },
+     {
+      "ref": [
+       "GEN",
+       1,
+       29,
+       30
+      ],
+      "texto": "Deus dá ao ser humano toda erva com semente e as árvores de fruto, e aos animais e às aves, toda erva verde como alimento. O salmo também fala de sustento: relva para o gado e plantas, vinho, azeite e pão para o homem (v. 14-15). O pão e o vinho vêm do trabalho humano e não aparecem em Gênesis 1."
+     },
+     {
+      "ref": [
+       "PSA",
+       65,
+       9,
+       13
+      ],
+      "texto": "Outro salmo em que Deus rega a terra, e as colinas e os vales se vestem de alegria. Mostra que o louvor à criação cuidada é um tema recorrente na oração de Israel."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Muitos estudiosos notam semelhanças entre o Salmo 104 e o relato de Gênesis 1, pela ordem em que as obras da criação aparecem. Há quem veja no salmo uma releitura poética do relato, e há quem prefira falar apenas de temas em comum. Os estudiosos não chegam a um acordo sobre isso."
+    },
+    "pergunta": "Quando foi a última vez que você parou para olhar a criação assim, sem pressa e sem tirar proveito dela?",
+    "pergunta_grupo": "O que muda no nosso jeito de viver quando nos vemos como criaturas entre outras, e não como donos de tudo?",
+    "pratica": "Hoje, ache cinco minutos para olhar uma árvore, um quintal ou o céu. Nomeie em voz baixa três coisas que você vê e agradeça por cada uma.",
+    "oracao": "Senhor, tu envias fontes aos vales e dás lugar a cada criatura. Ensina-me a parar e a olhar. Que eu me alegre com o que fizeste, cuide do que me deste e confie em ti como as aves e os leões confiam. Amém.",
+    "frase": "As aves do céu aninham-se junto às fontes e cantam entre os ramos. (Sl 104:12)",
+    "chave": [
+     "PSA",
+     104,
+     13
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "A frase \"As aves do céu aninham-se junto às fontes e cantam entre os ramos\" muda o texto: o versículo diz \"junto a elas\" e \"Elas cantam\". Ajustar para refletir o texto ou marcar como paráfrase.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Salmos 65:9-13, \"Os vales também se vestem de trigo\" é o que o texto diz, mas a lição escreve \"os vales se vestem de alegria\". Quem se veste de alegria são as colinas (v. 12); corrigir para \"as colinas se vestem de alegria e os vales de trigo\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que o salmo \"foca nos cuidados de Deus com cada criatura, do jumento selvagem ao lavrador\", mas o texto não menciona lavrador; fala de \"o homem\" que cultiva plantas e sai para a sua obra. Trocar por \"ao ser humano que trabalha\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"o homem sai para a sua obra\" altera o texto, que diz \"O homem sai para a sua obra\" no começo da frase, e a lição a usa com \"então\" no meio. Aceitável, mas a citação mantém o sentido.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na abertura, \"leõezinhos rugindo na noite\" está de acordo com o texto; considerar mencionar que o salmo não diz que eles cantam, só rugem.",
+     "A frase \"cuide do que me deste\" na oração é uma aplicação, não vem do texto; pode ficar, pois é oração."
+    ],
+    "conexoes": [
+     {
+      "ref": "MAT 6:26",
+      "sustenta": true,
+      "motivo": "Jesus manda observar as aves e diz que o Pai celestial as alimenta, o que combina com o olhar do salmo."
+     },
+     {
+      "ref": "PSA 145:15-16",
+      "sustenta": true,
+      "motivo": "Os olhos de todos esperam em Deus, que dá o alimento no tempo certo; combina com os leõezinhos que buscam de Deus o alimento."
+     },
+     {
+      "ref": "JOB 12:7-10",
+      "sustenta": true,
+      "motivo": "Jó manda perguntar aos animais e às aves e diz que na mão de Deus está a vida de todo ser vivente."
+     },
+     {
+      "ref": "GEN 1:29-30",
+      "sustenta": true,
+      "motivo": "Deus dá ervas e frutos como alimento ao ser humano e aos animais, e o salmo trata do mesmo sustento; a lição indica corretamente a diferença sobre pão e vinho."
+     },
+     {
+      "ref": "PSA 65:9-13",
+      "sustenta": true,
+      "motivo": "Deus rega a terra e colinas e vales se alegram; o tema de louvor pela criação cuidada aparece, com pequeno deslize na menção aos vales."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) A frase \"As aves do céu aninham-se junto às fontes e cantam entre os ramos\" muda o texto: o versículo diz \"junto a elas\" e \"Elas cantam\". Ajustar para refletir o texto ou marcar como paráfrase.",
+    "(leve) Na conexão de Salmos 65:9-13, \"Os vales também se vestem de trigo\" é o que o texto diz, mas a lição escreve \"os vales se vestem de alegria\". Quem se veste de alegria são as colinas (v. 12); corrigir para \"as colinas se vestem de alegria e os vales de trigo\".",
+    "(leve) O contexto diz que o salmo \"foca nos cuidados de Deus com cada criatura, do jumento selvagem ao lavrador\", mas o texto não menciona lavrador; fala de \"o homem\" que cultiva plantas e sai para a sua obra. Trocar por \"ao ser humano que trabalha\".",
+    "(leve) A citação \"o homem sai para a sua obra\" altera o texto, que diz \"O homem sai para a sua obra\" no começo da frase, e a lição a usa com \"então\" no meio. Aceitável, mas a citação mantém o sentido."
+   ]
+  },
+  "1": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "A terra é minha",
+    "passagem": [
+     "LEV",
+     25,
+     18,
+     24
+    ],
+    "chave": [
+     "LEV",
+     25,
+     23
+    ],
+    "apoio": [
+     [
+      "GEN",
+      2,
+      15,
+      15
+     ],
+     [
+      "GEN",
+      1,
+      28,
+      28
+     ]
+    ],
+    "abertura": "Quase tudo o que usamos tem dono: a casa, o terreno, o carro. Mas e se o chão onde você pisa fosse emprestado? Levítico 25 diz que, para o povo de Israel, era exatamente assim. Veja o que muda quando a gente se enxerga como hóspede.",
+    "contexto": "Levítico 25 trata do ano sabático, em que a terra descansava a cada sete anos, e do jubileu, em que as terras voltavam às famílias de origem. Nessa lógica, ninguém era dono absoluto de um pedaço de chão. Os versículos 18 a 24 respondem a uma preocupação bem humana: se a terra descansar, o que vamos comer? Deus promete segurança e fartura a quem andar nos seus caminhos. Depois dá a razão de fundo: a terra pertence a ele, e o povo vive nela como estrangeiro e forasteiro. Por isso a terra não podia ser vendida para sempre, e o direito de resgate precisava ser garantido.",
+    "ensinamento": [
+     "O texto começa com uma promessa e uma pergunta. A promessa: \"A terra dará o seu fruto, e vocês comerão até se fartarem\" (v. 19). A pergunta, que o próprio texto imagina na boca do povo: \"O que comeremos no sétimo ano?\" (v. 20). É uma dúvida honesta. Descansar a terra parece risco. Deus responde sem repreender: ele ordenará a sua bênção no sexto ano, e a terra produzirá para três anos (v. 21). Confiar, aqui, tem forma concreta: parar de produzir por um tempo e acreditar que a provisão virá.",
+     "Depois vem o centro: \"A terra não será vendida perpetuamente, pois a terra é minha; porque vocês são estrangeiros e vivem como forasteiros comigo\" (v. 23). Ninguém no povo era dono último do chão. Eram hóspedes na casa de Deus. Isso desfaz dois medos ao mesmo tempo: o de perder tudo, porque a terra tinha de voltar à família por meio do resgate (v. 24), e a ilusão de que a terra é só nossa para fazer o que quisermos.",
+     "Gênesis diz algo parecido. Deus abençoa o ser humano e lhe dá domínio sobre os seres vivos (Gn 1:28). Mas, no jardim, a tarefa é descrita assim: o homem foi colocado ali \"para cultivá-lo e guardá-lo\" (Gn 2:15). Domínio, nessa leitura, é o cuidado de quem administra o que é de outro. Cristãos de diferentes tradições discutem como aplicar isso hoje, mas quase todos concordam no ponto central: o chão que pisamos não é só nosso."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       24,
+       1,
+       2
+      ],
+      "texto": "\"Do SENHOR é a terra e a sua plenitude.\" O salmo dá a mesma razão de Levítico: se a terra é de Deus, ninguém a possui para sempre."
+     },
+     {
+      "ref": [
+       "EXO",
+       23,
+       10,
+       11
+      ],
+      "texto": "No sétimo ano a terra repousa, e os pobres comem do que ela der. O descanso da terra também cuida das pessoas e dos animais."
+     },
+     {
+      "ref": [
+       "1CH",
+       29,
+       14,
+       15
+      ],
+      "texto": "Davi diz: \"todas as coisas vêm de ti\" e \"somos estrangeiros e peregrinos diante de ti\". É a mesma postura de hóspede que Levítico pede ao povo."
+     },
+     {
+      "ref": [
+       "PSA",
+       39,
+       12,
+       12
+      ],
+      "texto": "O salmista se diz \"um estrangeiro contigo, um peregrino\". Ser hóspede aqui não é solidão: é viver ao lado de Deus."
+     },
+     {
+      "ref": [
+       "DEU",
+       20,
+       19,
+       19
+      ],
+      "texto": "Mesmo em guerra, as árvores frutíferas não deviam ser cortadas. O cuidado com a terra pesa até nas horas de conflito."
+     }
+    ],
+    "curiosidade": {
+     "tag": "consenso",
+     "texto": "O ano do jubileu, ligado a este capítulo, tem o nome ligado ao ‘yovel’, palavra hebraica que costuma ser relacionada ao chifre de carneiro tocado para anunciá-lo. Estudiosos debatem se e como o jubileu foi praticado em Israel, mas o princípio, de que a terra volta a quem a recebeu, é claro no texto."
+    },
+    "pergunta": "Como você trataria o seu lugar se soubesse que é emprestado?",
+    "pergunta_grupo": "Onde a nossa comunidade pode praticar o cuidado de quem é hóspede: com o espaço, com os recursos e com quem vem depois?",
+    "pratica": "Escolha hoje um espaço que você usa (uma mesa, um quintal, uma rua) e deixe-o melhor do que encontrou. Ao fazer isso, lembre: ‘isto é emprestado’.",
+    "oracao": "Senhor, a terra é tua, e eu sou hóspede. Livra-me da pressa de tomar tudo para mim. Ensina-me a confiar na tua provisão, a descansar sem medo e a cuidar do que me confiaste. Amém.",
+    "frase": "A terra não será vendida perpetuamente, pois a terra é minha. (Lv 25:23)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Na conexão de Êxodo 23:10-11, a lição diz que o descanso da terra cuida das 'pessoas e dos animais'; o texto fala dos pobres do povo e dos animais do campo, não de pessoas em geral. Corrigir para 'os pobres e os animais do campo'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade usa a marca 'consenso', mas afirma que o jubileu 'costuma ser relacionado' ao chifre de carneiro e que estudiosos debatem sua prática, o que é ressalva de debate. Além disso, a origem do nome 'yovel' não está no texto indicado (Lv 25:18-24). Trocar a marca por uma de tradição ou debate e citar Lv 25:8-10, onde o jubileu é tratado.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "No ensinamento, 'quase todos concordam no ponto central' é uma generalização sem respaldo. Suavizar para 'muitos leitores veem aí o ponto central'.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O ensinamento diz 'Deus responde sem repreender'; o texto não comenta o tom, apenas mostra a resposta. Reformular como 'Deus responde com uma promessa'.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Em Gn 1:28 o verbo é 'subjuguem-na'; mencionar isso deixaria mais honesta a leitura de 'domínio' como cuidado.",
+     "Na conexão de Salmos 39:12, 'viver ao lado de Deus' é interpretação; indicar que é uma leitura possível ('contigo').",
+     "A frase 'A terra dará o seu fruto' está citada no v. 19 sem as demais partes, mas não há alteração de sentido."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 24:1-2",
+      "sustenta": true,
+      "motivo": "O v. 1 diz que a terra é do SENHOR, o que fundamenta a mesma razão de Lv 25:23."
+     },
+     {
+      "ref": "EXO 23:10-11",
+      "sustenta": true,
+      "motivo": "O texto fala do descanso da terra no sétimo ano para que os pobres comam e os animais se alimentem do que sobrar."
+     },
+     {
+      "ref": "1CH 29:14-15",
+      "sustenta": true,
+      "motivo": "Davi diz que todas as coisas vêm de Deus e que são estrangeiros e peregrinos diante dele."
+     },
+     {
+      "ref": "PSA 39:12",
+      "sustenta": true,
+      "motivo": "O salmista se diz estrangeiro e peregrino 'contigo', o que apoia a ideia de hóspede junto a Deus."
+     },
+     {
+      "ref": "DEU 20:19",
+      "sustenta": true,
+      "motivo": "Proíbe cortar árvores frutíferas durante o cerco de uma cidade, mostrando cuidado com a terra em tempo de guerra."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Na conexão de Êxodo 23:10-11, a lição diz que o descanso da terra cuida das 'pessoas e dos animais'; o texto fala dos pobres do povo e dos animais do campo, não de pessoas em geral. Corrigir para 'os pobres e os animais do campo'.",
+    "(leve) A curiosidade usa a marca 'consenso', mas afirma que o jubileu 'costuma ser relacionado' ao chifre de carneiro e que estudiosos debatem sua prática, o que é ressalva de debate. Além disso, a origem do nome 'yovel' não está no texto indicado (Lv 25:18-24). Trocar a marca por uma de tradição ou debate e citar Lv 25:8-10, onde o jubileu é tratado.",
+    "(leve) No ensinamento, 'quase todos concordam no ponto central' é uma generalização sem respaldo. Suavizar para 'muitos leitores veem aí o ponto central'.",
+    "(leve) O ensinamento diz 'Deus responde sem repreender'; o texto não comenta o tom, apenas mostra a resposta. Reformular como 'Deus responde com uma promessa'."
+   ]
+  },
+  "4": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Nele tudo subsiste",
+    "passagem": [
+     "COL",
+     1,
+     15,
+     20
+    ],
+    "apoio": [
+     [
+      "JHN",
+      1,
+      3,
+      3
+     ]
+    ],
+    "abertura": "Quando pensamos em salvação, quase sempre pensamos em nós. Este hino de Colossenses abre a janela bem mais larga. Fala de céus e terra, do visível e do invisível, e de um Cristo que está no começo e no fim de tudo o que existe. Leia devagar e repare no tamanho da palavra 'todas'.",
+    "contexto": "Paulo escreve à igreja de Colossos, uma cidade pequena da Ásia Menor, onde circulavam ideias que punham Cristo como mais um entre vários poderes espirituais. Por isso o hino insiste em que ele está acima de tronos, domínios, principados e poderes (v. 16). Muitos estudiosos acham que os versículos 15 a 20 formam um hino cristão antigo, que Paulo cita ou adapta. Ele tem duas partes: Cristo e a criação (v. 15-17), Cristo e a nova criação, a reconciliação (v. 18-20). A mesma pessoa está nas duas pontas. Quem sustenta o mundo é quem o reconcilia.",
+    "ensinamento": [
+     "O hino começa dizendo que Cristo é \"a imagem do Deus invisível\" (v. 15). Deus não se deixa ver, mas se dá a conhecer no Filho. Em seguida vem a frase que sustenta tudo: \"Todas as coisas foram criadas por meio dele e para ele\" (v. 16). João diz algo parecido: \"Sem ele, nada do que existe veio a existir\" (Jo 1:3). Cristo é origem e também destino. A criação não é um cenário descartável, tem um dono e uma direção. Cristãos de diferentes tradições leem a expressão \"primogênito de toda a criação\" com ênfases diversas, mas todas concordam que ela afirma a primazia de Cristo sobre tudo o que foi feito.",
+     "Depois vem uma afirmação que costuma passar despercebida: \"nele todas as coisas subsistem\" (v. 17). O mundo não foi lançado e deixado sozinho. Em cada manhã, em cada estação, em cada folha, há uma presença que mantém as coisas no ser. Isso muda o olhar sobre a natureza. Ela não é só recurso para usar, é obra de Alguém e continua sustentada por ele. O cuidado com a terra deixa de ser moda ou obrigação externa e passa a ser uma forma de respeito por aquilo que Cristo cria e mantém.",
+     "O hino termina na cruz: Deus quis \"reconciliar consigo mesmo todas as coisas, sejam as que estão na terra ou as que estão nos céus, tendo feito a paz pelo sangue da sua cruz\" (v. 20). A salvação tem horizonte cósmico: não é só a alma que volta para casa, é a criação inteira que é alcançada pela paz de Deus. Isso não nos dá licença para a pressa ou o desespero, e também não nos dispensa de agir. Quem pertence a Cristo, o princípio e o destino de tudo, pode cuidar da terra com esperança, como quem já trabalha na direção do que Deus prometeu."
+    ],
+    "palavra_chave": {
+     "termo": "Reconciliar (grego apokatallássō)",
+     "texto": "O verbo traduzido por \"reconciliar\" (v. 20) fala de trazer de volta à paz o que estava separado. Ele aparece em poucos textos do Novo Testamento, sobretudo em Colossenses e Efésios. Aqui chama atenção o alcance: o objeto não são só as pessoas, mas \"todas as coisas\"."
+    },
+    "conexoes": [
+     {
+      "ref": [
+       "HEB",
+       1,
+       1,
+       3
+      ],
+      "texto": "O Filho é aquele por meio de quem Deus \"fez o universo\" e que sustenta \"todas as coisas pela palavra do seu poder\". É o mesmo que Colossenses diz ao afirmar que nele tudo subsiste."
+     },
+     {
+      "ref": [
+       "1CO",
+       8,
+       6,
+       6
+      ],
+      "texto": "Paulo fala de \"um só Senhor, Jesus Cristo, por meio de quem são todas as coisas\". É a mesma confiança do hino: a criação passa por Cristo."
+     },
+     {
+      "ref": [
+       "EPH",
+       1,
+       9,
+       10
+      ],
+      "texto": "Deus quer \"reunir em Cristo todas as coisas, as que estão nos céus e as que estão na terra\". Efésios ecoa o horizonte amplo da reconciliação de Colossenses 1:20."
+     },
+     {
+      "ref": [
+       "ACT",
+       17,
+       24,
+       28
+      ],
+      "texto": "O Deus que fez o mundo \"dá a todos a vida, a respiração e todas as coisas\". Mostra que a criação depende de Deus a cada instante, não só no começo."
+     },
+     {
+      "ref": [
+       "REV",
+       21,
+       1,
+       5
+      ],
+      "texto": "\"Eis que faço novas todas as coisas.\" O Apocalipse mostra o destino que o hino anuncia: a criação renovada, onde Deus habita com as pessoas."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "Muitos estudiosos pensam que os versículos 15 a 20 são um hino que já circulava entre os cristãos antes da carta. Outros acreditam que Paulo mesmo o compôs para a ocasião. O texto não resolve a questão, e as duas hipóteses concordam em que o hino diz algo central sobre Cristo."
+    },
+    "pergunta": "O que muda no seu jeito de cuidar da terra se Cristo é o princípio e o destino de tudo o que existe?",
+    "pergunta_grupo": "Que gesto concreto de cuidado com a criação, pequeno e possível, nossa comunidade poderia assumir nas próximas semanas?",
+    "pratica": "Escolha uma planta, um rio, um bicho ou um pedaço de céu perto de você. Observe por um minuto e diga: 'Tudo isto subsiste nele'. Depois faça um gesto de cuidado.",
+    "oracao": "Senhor Jesus, tu és o princípio e o destino de tudo o que existe. Obrigado por sustentar o mundo e por reconciliar todas as coisas na tua cruz. Ensina-me a olhar a terra como obra tua e a cuidar dela com esperança. Amém.",
+    "frase": "Ele é antes de todas as coisas, e nele todas as coisas subsistem. (Cl 1:17)",
+    "chave": [
+     "COL",
+     1,
+     17
+    ]
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No ensinamento, \"Deus quis 'reconciliar consigo mesmo...'\" (v. 20): a frase dentro das aspas começa em \"reconciliar\" e é fiel, mas o sujeito \"Deus quis\" vem do v. 19 e não do v. 20; vale indicar \"v. 19-20\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na palavra-chave, a afirmação de que o verbo aparece \"em poucos textos do Novo Testamento, sobretudo em Colossenses e Efésios\" não pode ser conferida no texto fornecido; convém simplificar ou omitir para não afirmar com mais certeza do que se sabe (ocorre também em 2 Coríntios, por exemplo).",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "Na conexão de Hebreus 1:1-3, \"fez o universo\" e \"sustenta todas as coisas pela palavra do seu poder\" estão corretos, mas o texto diz \"sustentando\"; ajuste menor de citação.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Dizer \"v. 19-20\" ao citar o desejo de Deus de reconciliar todas as coisas.",
+     "Suavizar ou retirar a informação sobre a frequência do verbo apokatallássō no Novo Testamento."
+    ],
+    "conexoes": [
+     {
+      "ref": "HEB 1:1-3",
+      "sustenta": true,
+      "motivo": "O Filho é o meio pelo qual Deus fez o universo e sustenta todas as coisas pela palavra do seu poder, o que ecoa Cl 1:16-17."
+     },
+     {
+      "ref": "1CO 8:6",
+      "sustenta": true,
+      "motivo": "O texto diz \"um só Senhor, Jesus Cristo, por meio de quem são todas as coisas\", o que apoia a ligação com Cl 1:16."
+     },
+     {
+      "ref": "EPH 1:9-10",
+      "sustenta": true,
+      "motivo": "Reunir em Cristo todas as coisas, nos céus e na terra, paralela o alcance cósmico de Cl 1:20."
+     },
+     {
+      "ref": "ACT 17:24-28",
+      "sustenta": true,
+      "motivo": "Deus dá a todos a vida, a respiração e todas as coisas, e \"nele vivemos, nos movemos e existimos\", o que apoia a dependência contínua da criação."
+     },
+     {
+      "ref": "REV 21:1-5",
+      "sustenta": true,
+      "motivo": "\"Faço novas todas as coisas\" e Deus habitando com as pessoas mostram a criação renovada, compatível com o horizonte de Cl 1:20."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No ensinamento, \"Deus quis 'reconciliar consigo mesmo...'\" (v. 20): a frase dentro das aspas começa em \"reconciliar\" e é fiel, mas o sujeito \"Deus quis\" vem do v. 19 e não do v. 20; vale indicar \"v. 19-20\".",
+    "(leve) Na palavra-chave, a afirmação de que o verbo aparece \"em poucos textos do Novo Testamento, sobretudo em Colossenses e Efésios\" não pode ser conferida no texto fornecido; convém simplificar ou omitir para não afirmar com mais certeza do que se sabe (ocorre também em 2 Coríntios, por exemplo).",
+    "(leve) Na conexão de Hebreus 1:1-3, \"fez o universo\" e \"sustenta todas as coisas pela palavra do seu poder\" estão corretos, mas o texto diz \"sustentando\"; ajuste menor de citação."
+   ]
+  },
+  "6": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Uma aliança com os animais do campo",
+    "passagem": [
+     "HOS",
+     2,
+     18,
+     23
+    ],
+    "chave": [
+     "HOS",
+     2,
+     18
+    ],
+    "apoio": [
+     [
+      "ISA",
+      65,
+      17,
+      25
+     ]
+    ],
+    "abertura": "Quase sempre lemos a paz como assunto entre pessoas. Aqui, Deus fala de paz que alcança animais, aves, terra, trigo e vinho. É poesia profética, feita para ser sentida, não para virar calendário. Leia devagar e repare em quem entra na aliança.",
+    "contexto": "Oseias falou ao reino do norte, Israel, num tempo de violência e de infidelidade. No livro, o povo aparece como uma esposa que se afastou do marido, e Deus como aquele que não desiste dela. O trecho que lemos fala de uma relação refeita, e o efeito alcança a criação inteira. Pelo contexto do livro, os nomes dos filhos do profeta, entre eles Jezreel, carregam mensagens de juízo, e aqui o v. 23 fala de misericórdia para quem não a tinha obtido e de ‘povo meu’ para quem não era. Esses detalhes vêm do livro como um todo, não do trecho em si.",
+    "ensinamento": [
+     "O v. 18 diz que Deus fará \"uma aliança com os animais do campo, com as aves do céu, e com os seres que rastejam pela terra\". Os animais deixam de ser cenário e entram no texto como parte da aliança. Na sequência vem o gesto: \"Quebrarei o arco, a espada e a guerra\". O fim da violência e o repouso em segurança andam juntos. A promessa não é só de paz entre pessoas, mas de uma terra onde ninguém precisa temer.",
+     "No v. 19, Deus diz: \"Eu a desposarei para sempre\", e acrescenta que será \"em retidão, em justiça, em benignidade e em compaixão\". É a linguagem de um noivado, com tudo o que esse compromisso exige. O v. 20 completa: \"Eu a desposarei em fidelidade; e você conhecerá o SENHOR\". Depois surge uma cadeia: Deus responde aos céus, os céus à terra, a terra ao trigo, ao vinho novo e ao óleo, e estes a Jezreel (v. 21-22). No v. 23 aparece a imagem da semente: \"Eu a semearei para mim na terra\". Tudo se responde, como numa conversa em que ninguém fica sem ser ouvido.",
+     "Isaías 65 desenha uma cena parecida: \"novos céus e nova terra\" (Is 65:17), casas habitadas por quem as construiu, vinhas comidas por quem as plantou (Is 65:21-22), e \"o lobo e o cordeiro pastarão juntos\" (Is 65:25). Cristãos de diferentes tradições entendem de modos distintos como e quando essas imagens se cumprem. Todos podem concordar no essencial: o desejo de Deus é um mundo reconciliado, onde o trabalho não é em vão e ninguém vive com medo. Quem lê assim é convidado a viver, desde já, em direção a essa paz."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "ISA",
+       11,
+       6,
+       9
+      ],
+      "texto": "\"O lobo viverá com o cordeiro\" e \"o leão comerá palha como o boi\". É uma imagem semelhante de paz na criação, não idêntica à de Oseias, e termina com a terra cheia do conhecimento do SENHOR."
+     },
+     {
+      "ref": [
+       "PSA",
+       46,
+       9,
+       10
+      ],
+      "texto": "O salmo diz que Deus \"quebra o arco e despedaça a lança\". Há um paralelo com Oseias 2:18, onde Deus também quebra o arco e a espada, e nos dois textos o fim da guerra vem de Deus."
+     },
+     {
+      "ref": [
+       "MIC",
+       4,
+       3,
+       4
+      ],
+      "texto": "Espadas viram relhas de arado, e cada um se assenta debaixo de sua videira, sem que ninguém o amedronte. Aqui as armas dão lugar ao trabalho e ao descanso, como em Oseias."
+     },
+     {
+      "ref": [
+       "EZK",
+       34,
+       25,
+       27
+      ],
+      "texto": "Deus promete \"uma aliança de paz\", segurança no deserto, chuva no tempo certo e terra que dá fruto. A paz com os animais e a bênção da terra aparecem juntas, como no nosso trecho."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O nome Jezreel costuma ser traduzido como ‘Deus semeia’ ou ‘Deus semeará’. Nesse sentido, a imagem da semente no v. 23, \"Eu a semearei para mim na terra\", ressoa com o nome. Muitos leitores veem aí um nome que, no livro, carrega juízo e aqui se abre para a esperança."
+    },
+    "pergunta": "Que gesto seu, pequeno e de hoje, já antecipa esse mundo reconciliado, com pessoas, animais ou a terra?",
+    "pergunta_grupo": "Onde vemos hoje sinais de reconciliação entre pessoas e criação, e como nossa comunidade pode participar deles?",
+    "pratica": "Escolha um cuidado concreto esta semana: plantar algo, poupar água, alimentar uma ave ou desarmar uma discussão. Faça-o como sinal da promessa.",
+    "oracao": "Deus fiel, tu prometes um mundo em que as armas se quebram e a terra responde com fartura. Ensina-me a escutar o clamor das pessoas e da criação. Que meus gestos de hoje apontem para a tua paz. Amém.",
+    "frase": "Farei com que repousem em segurança. (Os 2:18)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "Em Isaías 11:6-9 o texto diz \"O lobo viverá com o cordeiro\" e \"O leão comerá palha como o boi\"; a citação está correta, mas a lição omite que a segunda frase está no v. 7. Trata-se só de precisão de referência, mas vale ajustar.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade traz o significado de Jezreel ('Deus semeia') e a ligação com o v. 23, mas o v. 22 menciona Jezreel e o v. 23 só traz a semeadura; a ressalva 'costuma ser traduzido' está adequada, porém a marca 'debate' convém a um tema mais disputado do que este.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto afirma que os nomes dos filhos do profeta, 'entre eles Jezreel', carregam mensagens de juízo, e que o v. 23 fala de 'povo meu'; isso não está no trecho lido (como a própria lição admite), então a lição não deve apresentá-lo como se estivesse no texto dado.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Indicar o v. 7 ao citar \"o leão comerá palha como o boi\" na conexão de Isaías 11.",
+     "Na conexão de Ezequiel 34, notar que ali Deus faz desaparecer os animais ferozes, enquanto Oseias fala de aliança com os animais; assim a semelhança fica mais precisa.",
+     "Na citação do v. 18, o texto diz 'farei por eles uma aliança'; considerar citar a frase completa."
+    ],
+    "conexoes": [
+     {
+      "ref": "ISA 11:6-9",
+      "sustenta": true,
+      "motivo": "O texto traz lobo com cordeiro, leão comendo palha como o boi e a terra cheia do conhecimento do SENHOR, como a lição descreve."
+     },
+     {
+      "ref": "PSA 46:9-10",
+      "sustenta": true,
+      "motivo": "O v. 9 diz que Deus faz cessar as guerras e quebra o arco, paralelo real com Os 2:18."
+     },
+     {
+      "ref": "MIC 4:3-4",
+      "sustenta": true,
+      "motivo": "Espadas viram relhas de arado e cada um se assenta debaixo de sua videira, sem que ninguém o amedronte."
+     },
+     {
+      "ref": "EZK 34:25-27",
+      "sustenta": true,
+      "motivo": "Há aliança de paz, segurança no deserto, chuva no tempo e terra que dá fruto; a ligação com a paz envolvendo animais e terra é razoável, embora ali os animais ferozes sejam removidos."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) Em Isaías 11:6-9 o texto diz \"O lobo viverá com o cordeiro\" e \"O leão comerá palha como o boi\"; a citação está correta, mas a lição omite que a segunda frase está no v. 7. Trata-se só de precisão de referência, mas vale ajustar.",
+    "(leve) A curiosidade traz o significado de Jezreel ('Deus semeia') e a ligação com o v. 23, mas o v. 22 menciona Jezreel e o v. 23 só traz a semeadura; a ressalva 'costuma ser traduzido' está adequada, porém a marca 'debate' convém a um tema mais disputado do que este.",
+    "(leve) O contexto afirma que os nomes dos filhos do profeta, 'entre eles Jezreel', carregam mensagens de juízo, e que o v. 23 fala de 'povo meu'; isso não está no trecho lido (como a própria lição admite), então a lição não deve apresentá-lo como se estivesse no texto dado."
+   ]
+  },
+  "5": {
+   "rodada": 0,
+   "licao": {
+    "titulo": "Terra, não tenha medo",
+    "passagem": [
+     "JOL",
+     2,
+     21,
+     27
+    ],
+    "chave": [
+     "JOL",
+     2,
+     21
+    ],
+    "apoio": [
+     [
+      "ROM",
+      8,
+      19,
+      22
+     ]
+    ],
+    "abertura": "Quase sempre lemos os profetas como palavras dirigidas a pessoas. Aqui, Deus fala com a terra e com os bichos do campo. Isso muda a pergunta: quem mais sofre quando as coisas se quebram, e quem mais precisa de consolo?",
+    "contexto": "Joel escreve depois de uma devastação por gafanhotos, descrita no capítulo 1. Lavouras destruídas, pastos secos, rebanhos famintos. O texto mostra que o desastre atingiu todos: o povo, o gado, as ovelhas e os animais do campo, que ‘suspiram’ por Deus (Jl 1:20). Agora, no capítulo 2, vem a virada. Depois do chamado ao arrependimento, a palavra de Deus se volta para a terra e para os animais, e só depois para os filhos de Sião. Muitos estudiosos notam como a criação é tratada aqui como alguém que sente medo, alegria e consolo.",
+    "ensinamento": [
+     "A primeira ordem é curta: \"Terra, não tenha medo\" (v. 21). Deus não fala só sobre a terra, fala com ela. O mesmo vale para os animais: \"Não tenham medo, animais do campo\" (v. 22). O motivo vem logo em seguida: os pastos estão brotando e a árvore dá o seu fruto. O consolo não é uma ideia vaga. É capim verde, figueira e videira que voltam a dar força.",
+     "Depois o texto se volta ao povo: a chuva vem \"na justa medida\", as eiras se enchem de trigo e os lagares transbordam (v. 23-24). Então vem uma promessa que alcança a dor mais difícil, a do tempo perdido: \"Eu lhes restituirei os anos que o gafanhoto migratório comeu\" (v. 25). Deus não finge que os anos de fome não existiram. Ele promete cuidar do que foi perdido. E o resultado é fartura, louvor e o fim da vergonha (v. 26).",
+     "Paulo, em Romanos, olha para o mesmo quadro em escala maior: \"toda a criação geme e sofre como em dores de parto até agora\" (Rm 8:22). Dores de parto apontam para algo que está por nascer. Cristãos de diferentes tradições entendem de modos variados como e quando isso se cumprirá, mas todos podem concordar numa coisa: o gemido da criação não é a última palavra. Ouvir esse gemido, em rios secos, bichos sem abrigo e terra ferida, é um modo de ficar perto do coração de Deus, que diz à terra: não tenha medo."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "JOL",
+       1,
+       18,
+       20
+      ],
+      "texto": "No capítulo anterior, \"os animais do campo suspiram por ti\". A promessa de Joel 2 responde a esse clamor: quem gemeu agora é consolado."
+     },
+     {
+      "ref": [
+       "HOS",
+       4,
+       1,
+       3
+      ],
+      "texto": "Oseias diz que \"a terra pranteará\" e que os animais do campo definham quando falta verdade e bondade. Mostra como a vida humana e a criação estão ligadas."
+     },
+     {
+      "ref": [
+       "ISA",
+       35,
+       1,
+       2
+      ],
+      "texto": "\"O deserto e a terra seca se alegrarão.\" Isaías anuncia a mesma consolação da terra que Joel descreve, com flores onde havia secura."
+     },
+     {
+      "ref": [
+       "PSA",
+       104,
+       30,
+       30
+      ],
+      "texto": "\"Tu renovas a face da terra.\" O salmo diz que a renovação da terra vem de Deus, como o verde que volta aos pastos em Joel."
+     },
+     {
+      "ref": [
+       "REV",
+       22,
+       1,
+       2
+      ],
+      "texto": "A árvore da vida dá fruto todo mês e suas folhas servem \"para a cura das nações\". A Bíblia termina com a criação restaurada, não abandonada."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "A expressão ‘os anos que o gafanhoto comeu’ é muito usada em pregações sobre tempo perdido. Estudiosos discutem se Joel trata de uma praga real, de um exército invasor descrito como gafanhotos, ou das duas coisas. O texto fala de ‘o meu grande exército’, o que ajuda a manter as duas leituras abertas."
+    },
+    "pergunta": "Você ouve o gemido da criação ao seu redor? O que, perto de você, parece pedir cuidado?",
+    "pergunta_grupo": "Que gesto concreto, pequeno e possível, nossa comunidade pode fazer para cuidar de um pedaço de terra, água ou animais da nossa região?",
+    "pratica": "Saia hoje por cinco minutos, sem pressa. Observe uma planta, um bicho ou um pedaço de céu. Leia Jl 2:21 em voz baixa e agradeça por algo que está vivo ali.",
+    "oracao": "Deus da criação, tu falas com a terra e consolas os animais do campo. Abre meus ouvidos ao gemido do mundo que me cerca. Ensina-me a cuidar com ternura do que criaste e a esperar a tua restauração. Amém.",
+    "frase": "Terra, não tenha medo. Alegre-se e regozije-se, pois o SENHOR fez grandes coisas. (Jl 2:21)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, a lição diz que a devastação foi \"por gafanhotos, descrita no capítulo 1\", mas Jl 1:19-20 fala de fogo que devorou os pastos. Corrigir para algo como \"gafanhotos e seca/fogo (imagens do cap. 1)\" ou deixar a causa menos definida.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "O contexto diz que a palavra de Deus se volta \"só depois para os filhos de Sião\", mas o texto de Jl 2:23 já inclui os filhos de Sião logo em seguida, sem sinalizar um \"só depois\" muito marcado; vale suavizar a frase para \"em seguida\".",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A citação \"na justa medida\" aparece corretamente no v. 23, mas a frase \"a chuva vem\" omite que o texto menciona a chuva temporã e a serôdia; pode-se mencionar ambas para maior fidelidade.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A curiosidade afirma que \"o meu grande exército\" ajuda a manter as duas leituras abertas, mas o texto apenas chama os gafanhotos de exército de Deus; o argumento é interpretativo e deveria ser apresentado como tal (\"alguns veem nisso...\").",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Ao citar o v. 26, mencionar que o v. 27 repete a promessa de que o povo não será envergonhado, reforçando a ênfase.",
+     "Em Rm 8, considerar citar também o v. 21 (a criação será liberta), que reforça a esperança da lição."
+    ],
+    "conexoes": [
+     {
+      "ref": "JOL 1:18-20",
+      "sustenta": true,
+      "motivo": "Os animais gemem e suspiram por Deus; Jl 2:21-22 responde com consolo, a ligação é natural."
+     },
+     {
+      "ref": "HOS 4:1-3",
+      "sustenta": true,
+      "motivo": "A terra pranteia e os animais do campo definham por causa da falta de verdade e bondade, ligando vida humana e criação."
+     },
+     {
+      "ref": "ISA 35:1-2",
+      "sustenta": true,
+      "motivo": "O deserto e a terra seca se alegram e florescem, paralelo claro com a alegria da terra em Joel."
+     },
+     {
+      "ref": "PSA 104:30",
+      "sustenta": true,
+      "motivo": "O salmo diz que Deus renova a face da terra, apoiando a ideia de que a renovação vem dele."
+     },
+     {
+      "ref": "REV 22:1-2",
+      "sustenta": true,
+      "motivo": "A árvore da vida dá fruto cada mês e suas folhas servem para a cura das nações; a leitura de criação restaurada é razoável, embora seja uma inferência."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, a lição diz que a devastação foi \"por gafanhotos, descrita no capítulo 1\", mas Jl 1:19-20 fala de fogo que devorou os pastos. Corrigir para algo como \"gafanhotos e seca/fogo (imagens do cap. 1)\" ou deixar a causa menos definida.",
+    "(leve) O contexto diz que a palavra de Deus se volta \"só depois para os filhos de Sião\", mas o texto de Jl 2:23 já inclui os filhos de Sião logo em seguida, sem sinalizar um \"só depois\" muito marcado; vale suavizar a frase para \"em seguida\".",
+    "(leve) A citação \"na justa medida\" aparece corretamente no v. 23, mas a frase \"a chuva vem\" omite que o texto menciona a chuva temporã e a serôdia; pode-se mencionar ambas para maior fidelidade.",
+    "(leve) A curiosidade afirma que \"o meu grande exército\" ajuda a manter as duas leituras abertas, mas o texto apenas chama os gafanhotos de exército de Deus; o argumento é interpretativo e deveria ser apresentado como tal (\"alguns veem nisso...\")."
+   ]
+  },
+  "3": {
+   "rodada": 1,
+   "licao": {
+    "titulo": "Montes, cedros e animais louvam",
+    "passagem": [
+     "PSA",
+     148,
+     1,
+     14
+    ],
+    "chave": [
+     "PSA",
+     148,
+     5
+    ],
+    "apoio": [],
+    "abertura": "Imagine um coral em que cantam o sol, a neve, os cedros, as aves e também as crianças. O Salmo 148 convida a criação inteira a louvar. Você é chamado a cantar junto, e não sozinho.",
+    "contexto": "O Salmo 148 está entre os cinco últimos salmos do livro, que começam e terminam com aleluia, o chamado ‘Louvem o SENHOR!’. Ele tem duas partes. Primeiro, o louvor vem \"desde os céus\" (v. 1-6): anjos, sol, lua e estrelas. Depois, vem \"desde a terra\" (v. 7-12): criaturas marinhas, clima, montes, árvores, animais e gente de todo tipo. O motivo do louvor é dado no v. 5: Deus \"ordenou, e foram criados\". No v. 13 ele é retomado de outra forma: \"só o seu nome é exaltado\". A lista vai do alto ao baixo, do grande ao pequeno, como quem chama todos pelo nome. No fim, o salmo se volta para o povo de Deus (v. 14).",
+    "ensinamento": [
+     "O salmo começa pelo alto: \"Louvem-no, sol e lua! Louvem-no, todas as estrelas brilhantes!\" (v. 3). Sol, lua e estrelas aparecem aqui como criaturas convidadas a louvar, ao lado de todas as outras. O texto diz que Deus ordenou e elas foram criadas (v. 5). Nada na criação é divino em si. Tudo existe porque Deus ordenou, e por isso tudo pode louvar.",
+     "Depois o olhar desce à terra. Entram as \"grandes criaturas marinhas\", os \"relâmpagos e granizo\", os \"montes e todas as colinas\", as \"árvores frutíferas e todos os cedros\" (v. 7-9). Até os \"ventos tempestuosos\" são lembrados, e deles se diz que \"cumprem a sua palavra\" (v. 8). Os animais vêm em seguida: selvagens, domésticos, pequenos e aves (v. 10). O texto mostra um mundo que não é só cenário: cada criatura tem seu lugar no louvor.",
+     "Só então chegam as pessoas: reis, povos, príncipes, juízes, \"rapazes como moças, velhos e crianças\" (v. 11-12). Os poderosos aparecem na mesma lista dos montes e dos animais, e isso os coloca no lugar certo. O motivo final é este: \"só o seu nome é exaltado\" (v. 13). O ser humano canta junto com a criação, e não sozinho, nem acima dela. Parar para ouvir esse coral é um modo simples de aprender a participar dele."
+    ],
+    "palavra_chave": null,
+    "conexoes": [
+     {
+      "ref": [
+       "PSA",
+       19,
+       1,
+       4
+      ],
+      "texto": "\"Os céus declaram a glória de Deus.\" O salmo diz que dia após dia os céus \"jorram palavras\" e que a voz deles \"saiu por toda a terra\". É o mesmo coral do Salmo 148, ouvido de outro ângulo."
+     },
+     {
+      "ref": [
+       "ISA",
+       55,
+       12,
+       12
+      ],
+      "texto": "\"Os montes e as colinas romperão em cânticos diante de vocês; e todas as árvores do campo baterão palmas.\" Isaías também imagina montes e árvores participando da alegria do povo, como os montes e as árvores do salmo."
+     },
+     {
+      "ref": [
+       "PSA",
+       96,
+       11,
+       13
+      ],
+      "texto": "\"Exulte o campo e tudo o que nele há! Então todas as árvores do bosque cantarão de alegria.\" Outro salmo acrescenta vozes ao coral e mostra que a alegria da criação tem a ver com Deus que vem."
+     },
+     {
+      "ref": [
+       "PSA",
+       150,
+       6,
+       6
+      ],
+      "texto": "\"Tudo o que tem fôlego louve o SENHOR!\" O último verso do saltério reúne todos os viventes em um só louvor, como o Salmo 148 já fazia."
+     },
+     {
+      "ref": [
+       "REV",
+       5,
+       13,
+       13
+      ],
+      "texto": "João ouve \"toda criatura que está no céu, na terra, debaixo da terra, no mar\" louvando. É uma visão do mesmo coral, agora diante do trono e do Cordeiro."
+     }
+    ],
+    "curiosidade": {
+     "tag": "debate",
+     "texto": "O salmo é um dos cinco que fecham o livro dos Salmos (146 a 150), todos ligados ao chamado ‘Louvem o SENHOR!’. ‘Aleluia’ vem do hebraico e quer dizer ‘louvem ao SENHOR’. Alguns leitores veem nesse final uma explosão de louvor depois de tantos salmos de lamento e de súplica, mas essa é uma leitura possível, não unânime."
+    },
+    "pergunta": "Como seria passar um tempo ao ar livre ouvindo esse coral? O que você notaria primeiro?",
+    "pergunta_grupo": "Qual parte da criação lembrada no salmo costuma passar despercebida no seu dia a dia, e o que ela ensina sobre louvar?",
+    "pratica": "Saia por dez minutos, sem celular. Escolha três sons ou seres ao redor e, para cada um, diga em voz baixa: ‘Louve o SENHOR’. Depois leia o v. 13.",
+    "oracao": "Senhor, tu ordenaste e tudo foi criado. Abre meus ouvidos para o coral dos montes, das árvores, das aves e do vento. Que eu cante junto, sem pressa e sem me achar acima de ninguém. Amém.",
+    "frase": "Louvem o nome do SENHOR, pois só o seu nome é exaltado. (Sl 148:13)"
+   },
+   "situacao": "aprovada",
+   "conferidor": [],
+   "critica": {
+    "nota": 4,
+    "problemas": [
+     {
+      "texto": "No contexto, \"Ele tem duas partes... desde os céus (v. 1-6)... desde a terra (v. 7-12)\": a expressão \"desde os céus\" está no v. 1 e \"desde a terra\" no v. 7, e a lição as põe entre aspas como se fossem a divisão do texto; a frase \"desde a terra\" está correta, mas a divisão até o v. 12 deixa o v. 13 ligado ao v. 14 sem dizer isso. Ressalva simples: indicar que o v. 13 conclui as duas partes.",
+      "gravidade": "leve"
+     },
+     {
+      "texto": "A frase \"Salmo 148 está entre os cinco últimos salmos... que começam e terminam com aleluia\" é imprecisa: o texto dado só mostra isso nos salmos 148 e 150; a afirmação sobre os cinco salmos não é verificável nas passagens fornecidas, embora seja amplamente aceita. Convém suavizar.",
+      "gravidade": "leve"
+     }
+    ],
+    "sugestoes": [
+     "Na curiosidade, a tag 'debate' combina com a ressalva final, mas a primeira parte (146 a 150) é fato de estrutura e poderia ficar separada do debate.",
+     "No ensinamento, \"Nada na criação é divino em si\" é uma inferência teológica; pode-se dizer 'o salmo mostra sol e lua como criaturas, não como deuses'."
+    ],
+    "conexoes": [
+     {
+      "ref": "PSA 19:1-4",
+      "sustenta": true,
+      "motivo": "Os céus declaram a glória de Deus e a voz deles sai por toda a terra, como a lição descreve; a ligação com o coral é razoável."
+     },
+     {
+      "ref": "ISA 55:12",
+      "sustenta": true,
+      "motivo": "O texto diz que montes e colinas romperão em cânticos e as árvores baterão palmas, citado corretamente."
+     },
+     {
+      "ref": "PSA 96:11-13",
+      "sustenta": true,
+      "motivo": "Campo e árvores cantam de alegria diante do SENHOR, que vem julgar a terra; a ligação com Deus que vem está no v. 13."
+     },
+     {
+      "ref": "PSA 150:6",
+      "sustenta": true,
+      "motivo": "\"Tudo o que tem fôlego louve o SENHOR!\" é a citação exata, e 150:6 é o último verso do saltério."
+     },
+     {
+      "ref": "REV 5:13",
+      "sustenta": true,
+      "motivo": "Toda criatura no céu, na terra, debaixo da terra e no mar louva Àquele que está no trono e ao Cordeiro, como a lição diz."
+     }
+    ]
+   },
+   "problemas": [
+    "(leve) No contexto, \"Ele tem duas partes... desde os céus (v. 1-6)... desde a terra (v. 7-12)\": a expressão \"desde os céus\" está no v. 1 e \"desde a terra\" no v. 7, e a lição as põe entre aspas como se fossem a divisão do texto; a frase \"desde a terra\" está correta, mas a divisão até o v. 12 deixa o v. 13 ligado ao v. 14 sem dizer isso. Ressalva simples: indicar que o v. 13 conclui as duas partes.",
+    "(leve) A frase \"Salmo 148 está entre os cinco últimos salmos... que começam e terminam com aleluia\" é imprecisa: o texto dado só mostra isso nos salmos 148 e 150; a afirmação sobre os cinco salmos não é verificável nas passagens fornecidas, embora seja amplamente aceita. Convém suavizar."
+   ]
+  }
+ },
+ "modelos": {
+  "escritor": "claude-sonnet-5-5",
+  "critico": "claude-sonnet-5-5"
+ }
+}

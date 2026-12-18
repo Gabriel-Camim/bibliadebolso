@@ -1,0 +1,575 @@
+{
+ "slug": "paulo-de-perseguidor-a-apostolo",
+ "title": "Paulo: de perseguidor a apóstolo",
+ "family": "historias",
+ "description": "Sete cenas da vida de Paulo: o perseguidor, a luz no caminho, o irmão que o acolheu, a fraqueza, a despedida, a tempestade e a corrida terminada.",
+ "need": "Você carrega um passado do qual se envergonha, ou duvida de que alguém possa mudar de verdade.",
+ "introducao": "Antes de escrever boa parte do Novo Testamento, Paulo, ainda chamado Saulo, aprovou a morte de Estêvão e perseguiu os seguidores de Jesus. Um encontro no caminho de Damasco virou a sua vida do avesso, mas a mudança não aconteceu sozinha: precisou de Ananias, que o chamou de irmão, e de Barnabé, que o acolheu quando todos desconfiavam. Depois vieram as viagens, as despedidas, as prisões, um naufrágio e uma fraqueza que ele aprendeu a carregar. Esta trilha acompanha Paulo, muitas vezes pelas suas próprias palavras, do perseguidor ao apóstolo que termina a corrida, e pergunta o que a graça faz com um passado pesado.",
+ "levar": [
+  "Ver na história de Paulo que a graça alcança até quem perseguia a igreja.",
+  "Perceber o papel decisivo de pessoas como Ananias e Barnabé na mudança de alguém.",
+  "Aprender com Paulo que a força de Deus se mostra também na fraqueza."
+ ],
+ "category": "rumo",
+ "icon": "route",
+ "colors": [
+  "#3e3a2a",
+  "#5f593f",
+  "#efe5c2"
+ ],
+ "minutes": 12,
+ "level": "Profundo",
+ "encerramento": "Você acompanhou Saulo do apedrejamento de Estêvão à última carta, escrita na prisão. Ele nunca esqueceu de onde veio, e por isso falava tanto de graça. Que você também seja alguém que acolhe, como Ananias e Barnabé, e que termine a sua corrida com fé.",
+ "next": null,
+ "closing": null,
+ "revisao": {
+  "feito_por": "Escrito com claude-sonnet-5-5, criticado e corrigido com claude-sonnet-5-5.",
+  "data": null,
+  "versao": 1
+ },
+ "lessons": [
+  {
+   "titulo": "Eu persegui este Caminho",
+   "passagem": [
+    "ACT",
+    22,
+    3,
+    16
+   ],
+   "chave": [
+    "ACT",
+    22,
+    10
+   ],
+   "apoio": [
+    [
+     "ACT",
+     7,
+     58,
+     60
+    ],
+    [
+     "ACT",
+     9,
+     15,
+     17
+    ]
+   ],
+   "abertura": "Paulo está preso em Jerusalém, diante de uma multidão que o quer morto. Em vez de se defender com argumentos, ele conta a própria história, incluindo a parte que mais o envergonha. Repare no que ele não esconde.",
+   "contexto": "Paulo fala à multidão no templo, depois de ser preso. Ele começa pelo que todos podiam respeitar: nasceu em Tarso, foi criado em Jerusalém e instruído aos pés de Gamaliel, um mestre muito estimado. Seu zelo por Deus era real (v. 3). Mas esse zelo o levou a prender homens e mulheres, e ele admite que perseguiu \"este Caminho até a morte\" (v. 4). Era assim que os primeiros seguidores de Jesus eram chamados. O livro de Atos já havia mostrado Saulo na morte de Estêvão, junto das testemunhas que deixaram as vestes aos pés dele (At 7:58). Aqui ele conta de novo a cena de Damasco, que também aparece em Atos 9.",
+   "ensinamento": [
+    "A luz cai sobre ele por volta do meio-dia, e a voz faz uma pergunta, não uma sentença: \"Saulo, Saulo, por que você me persegue?\" (v. 7). Saulo achava que perseguia uma seita. Jesus diz que ele persegue a ele mesmo: \"Eu sou Jesus de Nazaré, a quem você persegue\" (v. 8). Saulo responde com duas perguntas curtas: \"Quem és tu, Senhor?\" (v. 8) e \"O que farei, Senhor?\" (v. 10). Um homem tão seguro de si fica sem enxergar e precisa ser conduzido pela mão (v. 11).",
+    "Antes disso, havia outra cena. Estêvão foi apedrejado quando Saulo já aparecia ali, e sua última oração foi: \"Senhor, não lhes imputes este pecado!\" (At 7:60). O texto não diz que aquela oração causou a conversão, e não devemos afirmar mais do que ele diz. Mas é tocante ver que essas palavras foram ditas na presença do futuro apóstolo. Deus não desperdiça nem o sofrimento nem a oração de quem confia nele.",
+    "Quem o recebe em Damasco é Ananias, descrito como homem piedoso, de bom testemunho entre os judeus da cidade (v. 12). Ele chama o perseguidor de \"Irmão Saulo\" (v. 13). A primeira palavra é de família. Depois vem a missão: ser testemunha do que viu e ouviu (v. 15). E vem um convite sem pressão, mas sem adiamento: \"Por que você demora?\" (v. 16). Cristãos de diferentes tradições entendem o batismo de modos distintos. Em comum, o texto mostra Paulo sendo acolhido e chamado a um novo começo."
+   ],
+   "palavra_chave": {
+    "termo": "Caminho (grego hodós)",
+    "texto": "Em Atos, \"este Caminho\" (v. 4) é um nome dos seguidores de Jesus. A palavra grega hodós significa estrada, trajeto. Talvez o nome indique que a fé era vista menos como um sistema de ideias e mais como uma forma de caminhar atrás de Jesus. Vale notar que a virada de Paulo acontece, no relato, a caminho de Damasco."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      9,
+      15,
+      16
+     ],
+     "texto": "O Senhor diz a Ananias que Saulo é \"um instrumento escolhido para levar o meu nome às nações\". A mesma história, contada por outro ângulo, mostra que o chamado de Paulo vem da escolha do Senhor."
+    },
+    {
+     "ref": [
+      "ACT",
+      7,
+      58,
+      60
+     ],
+     "texto": "Saulo aparece pela primeira vez quando as testemunhas deixam as vestes aos pés dele, durante o apedrejamento de Estêvão. Ligar as duas cenas mostra a distância que a graça percorreu: de quem estava presente na morte de um mártir a quem passa a anunciar o mesmo Senhor."
+    },
+    {
+     "ref": [
+      "ACT",
+      9,
+      17,
+      17
+     ],
+     "texto": "Ananias impõe as mãos e também diz \"Irmão Saulo\". A mesma palavra de acolhida aparece nos dois relatos e mostra que o antigo perseguidor foi recebido como irmão."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Saulo e Paulo não são dois homens diferentes, e o texto de Atos não diz que ele mudou de nome ao se converter. Uma explicação comum é que Saulo seria seu nome judeu e Paulo, seu nome romano, mais usado nas viagens entre povos de língua grega. É uma hipótese razoável, mas o texto não a confirma."
+   },
+   "pergunta": "O que você diria a Jesus se ouvisse a pergunta: por que você me persegue?",
+   "pergunta_grupo": "Como a nossa comunidade poderia acolher, como Ananias, alguém cujo passado nos assusta?",
+   "pratica": "Hoje, escreva em poucas linhas uma parte da sua história que Deus transformou. Se puder, conte-a a uma pessoa de confiança, sem enfeitar.",
+   "oracao": "Senhor Jesus, tu me conheces inteiro, inclusive os meus zelos mal dirigidos. Abre os meus olhos onde estou cego. Ensina-me a perdoar como Estêvão e a acolher como Ananias. Conduze-me pela mão, e eu te sigo. Amém.",
+   "frase": "Irmão Saulo, recupere a sua visão! (At 22:13)"
+  },
+  {
+   "titulo": "Aquele que antes nos perseguia",
+   "passagem": [
+    "GAL",
+    1,
+    11,
+    24
+   ],
+   "apoio": [
+    [
+     "1TI",
+     1,
+     12,
+     16
+    ]
+   ],
+   "abertura": "Quase todos nós temos um capítulo do passado que preferiríamos apagar. Paulo tinha um dos piores: perseguiu a igreja. Em vez de escondê-lo, ele o conta aos gálatas. Veja o que ele faz com essa história e o que as igrejas fazem ao ouvi-la.",
+   "contexto": "Paulo escreve aos gálatas porque alguns questionavam a origem e a autoridade do evangelho que ele pregava. Por isso ele conta a própria história, passo a passo. Primeiro, o passado: perseguiu a igreja de modo extremo e era zeloso pelas tradições dos antepassados (v. 13-14). Depois, a virada: Deus se agradou de revelar o seu Filho nele (v. 15-16). Em seguida, os anos discretos: Arábia, Damasco, uma visita a Pedro depois de três anos, e então Síria e Cilícia (v. 17-21). Paulo insiste que o evangelho veio por revelação de Jesus Cristo, e não por ensino de algum homem (v. 12). Ele chega a dizer, diante de Deus, que não está mentindo (v. 20).",
+   "ensinamento": [
+    "Paulo não suaviza o passado. Diz que perseguia a igreja de Deus \"de modo extremo\" e procurava destruí-la (v. 13). Também não o transforma em desculpa. Ele o coloca ao lado da graça: Deus o separou desde o ventre de sua mãe e o chamou pela sua graça (v. 15). O passado não foi apagado, mas deixou de ter a última palavra. Quem chama é Deus, e não o currículo de quem é chamado.",
+    "Depois vem um silêncio. Paulo não corre para se promover. Vai para a Arábia, volta a Damasco, e só depois de três anos sobe a Jerusalém (v. 17-18). As igrejas da Judeia não o conheciam pessoalmente. Sabiam apenas o que se dizia: \"Aquele que antes nos perseguia, agora prega a fé que outrora tentava destruir\" (v. 23). Há tempo de recomeço que passa longe dos holofotes. Mudar de vida costuma ser mais lento e mais discreto do que gostaríamos.",
+    "O final é surpreendente: \"E glorificavam a Deus por minha causa\" (v. 24). Quem tinha motivos para temer Paulo louva a Deus por ele. Na carta a Timóteo, Paulo diz que alcançou misericórdia e que Cristo demonstrou nele toda a sua paciência, como exemplo para os que haveriam de crer (1Tm 1:16). Ele se chama o maior dos pecadores (1Tm 1:15), e essa confissão não o esmaga: faz dele um testemunho. Um passado entregue a Deus pode virar motivo de louvor para outras pessoas, sem culpa e sem vergonha."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      9,
+      1,
+      2
+     ],
+     "texto": "Lucas conta que Saulo ainda respirava ameaças contra os discípulos do Senhor e pediu cartas para prender seguidores do Caminho em Damasco. É o passado que Paulo resume aos gálatas."
+    },
+    {
+     "ref": [
+      "ACT",
+      9,
+      15,
+      15
+     ],
+     "texto": "O Senhor diz a Ananias que Saulo é um instrumento escolhido para levar o nome de Jesus aos gentios. Combina com o propósito que Paulo menciona em Gálatas 1:16."
+    },
+    {
+     "ref": [
+      "1CO",
+      15,
+      9,
+      10
+     ],
+     "texto": "Paulo se diz o menor dos apóstolos, por ter perseguido a igreja de Deus, mas afirma que é o que é pela graça de Deus. O mesmo movimento: reconhecer o passado e atribuir tudo à graça."
+    },
+    {
+     "ref": [
+      "PHP",
+      3,
+      5,
+      6
+     ],
+     "texto": "Paulo lembra seu zelo religioso, a ponto de perseguir a igreja. Ajuda a entender o peso do que ele diz em Gálatas 1:14."
+    },
+    {
+     "ref": [
+      "PSA",
+      103,
+      8,
+      8
+     ],
+     "texto": "O salmo diz que o SENHOR é misericordioso e compassivo, lento para a ira e grande em amor. É o caráter de Deus que a história de Paulo mostra em ação."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Paulo diz que foi para a Arábia, mas não explica o que fez lá. Estudiosos discutem se foi um tempo de retiro e reflexão, de pregação ou de ambos. O texto não decide a questão."
+   },
+   "pergunta": "Que parte da sua história você costuma esconder? O que mudaria se você a entregasse a Deus como testemunho da misericórdia dele?",
+   "pergunta_grupo": "Como a nossa comunidade pode acolher quem tem um passado difícil, sem desconfiança e sem esperar que mude de uma hora para outra?",
+   "pratica": "Escreva em poucas linhas um capítulo do seu passado que ainda pesa. Depois escreva, ao lado, uma coisa em que a graça de Deus agiu nele. Agradeça por isso.",
+   "oracao": "Senhor, tu conheces o meu passado inteiro e não desvias o olhar. Obrigado pela misericórdia que me alcançou. Cura a minha vergonha e ensina-me a esperar o teu tempo. Que a minha história leve outros a glorificar a ti. Amém.",
+   "frase": "Glorificavam a Deus por minha causa. (Gl 1:24)",
+   "chave": [
+    "GAL",
+    1,
+    23
+   ]
+  },
+  {
+   "titulo": "Barnabé abre a porta",
+   "passagem": [
+    "ACT",
+    9,
+    26,
+    31
+   ],
+   "chave": [
+    "ACT",
+    9,
+    27
+   ],
+   "apoio": [],
+   "abertura": "Imagine chegar a um lugar novo querendo recomeçar e encontrar só portas fechadas. Não por maldade sua de hoje, mas pelo que você foi ontem. Saulo viveu isso em Jerusalém. E então alguém decidiu confiar.",
+   "contexto": "Saulo tinha sido perseguidor dos seguidores de Jesus. Depois de encontrar o Senhor no caminho de Damasco, passou a pregar ali com ousadia (At 9:20-22). Quando chega a Jerusalém, a lembrança do que ele fez ainda está fresca. O texto diz que \"todos tinham medo dele, não acreditando que fosse um discípulo\" (v. 26). O medo era compreensível: muitos ali podiam ter perdido amigos ou familiares na perseguição. É nesse cenário que aparece Barnabé, um nome já conhecido na comunidade (At 4:36-37).",
+   "ensinamento": [
+    "O v. 26 é honesto sobre o medo. Os discípulos não são retratados como vilões, e sim como pessoas feridas e cautelosas. Muitas vezes a dificuldade de acolher alguém que mudou não vem de frieza, mas de lembranças reais. A lição não pede que ignoremos isso. Ela mostra o que pode acontecer quando alguém decide dar o primeiro passo.",
+    "Barnabé \"o acolheu, levou-o aos apóstolos e lhes declarou\" o que havia acontecido (v. 27). Repare nos três gestos: acolher, levar e contar. Ele não deu apenas uma opinião vaga. Apresentou fatos: Saulo viu o Senhor, ouviu a voz dele e pregou com ousadia em Damasco. Barnabé se colocou entre o homem temido e a comunidade, e isso tinha um custo, porque a reputação dele ficava em jogo. Depois disso, Saulo \"ficou com eles\" (v. 28).",
+    "A história não termina em final fácil. Saulo discute com os helenistas, e eles procuram matá-lo. Os irmãos o levam a Cesareia e o enviam a Tarso (v. 30). Mesmo assim, o v. 31 registra que as igrejas tinham paz, eram edificadas e se multiplicavam. A porta aberta por Barnabé não resolveu tudo, mas permitiu que um caminho continuasse. Quase sempre, quem muda precisa de alguém que diga: ‘eu vi, eu conheço, venha comigo’."
+   ],
+   "palavra_chave": null,
+   "conexoes": [
+    {
+     "ref": [
+      "ACT",
+      4,
+      36,
+      37
+     ],
+     "texto": "Aqui Barnabé é apresentado. Ele vendeu um campo e entregou o dinheiro aos apóstolos. O texto diz que seu nome significa ‘filho de consolação’, o que combina com o papel que ele exerce com Saulo."
+    },
+    {
+     "ref": [
+      "ACT",
+      9,
+      17,
+      17
+     ],
+     "texto": "Antes de Barnabé, Ananias já tinha acolhido Saulo em Damasco, chamando-o de \"irmão Saulo\". A história de Saulo é cheia de pessoas que, uma a uma, abrem espaço."
+    },
+    {
+     "ref": [
+      "ACT",
+      11,
+      25,
+      26
+     ],
+     "texto": "Barnabé vai buscar Saulo em Tarso e o leva a Antioquia. A aposta dele não terminou em Jerusalém: ele voltou a procurar o amigo quando havia trabalho a fazer."
+    },
+    {
+     "ref": [
+      "ACT",
+      15,
+      37,
+      39
+     ],
+     "texto": "Barnabé quis dar outra chance a João Marcos, mesmo diante de discordância. É o mesmo jeito de agir: apostar em quem já falhou."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "O nome Barnabé aparece em Atos como um apelido dado pelos apóstolos, e o próprio texto o explica como ‘filho de consolação’ (At 4:36). O nome combina com o que ele faz em Atos 9: consola e encoraja alguém que estava sozinho."
+   },
+   "pergunta": "Quem precisa de um Barnabé perto de você, e de quem você poderia ser esse Barnabé?",
+   "pergunta_grupo": "O que ajuda uma comunidade a acolher quem mudou, sem esquecer que o medo das pessoas pode ter motivos reais?",
+   "pratica": "Pense em alguém que está à margem do seu grupo, da sua igreja ou da sua família. Hoje, faça um gesto concreto: uma mensagem, um convite, uma palavra a favor dessa pessoa.",
+   "oracao": "Senhor, obrigado por quem abriu portas para mim quando eu não merecia. Dá-me coragem para fazer o mesmo por outros. Cura meus medos e ensina-me a acolher sem ingenuidade e sem frieza. Amém.",
+   "frase": "Barnabé o acolheu, levou-o aos apóstolos e lhes declarou o que havia acontecido. (At 9:27)"
+  },
+  {
+   "titulo": "Na fraqueza",
+   "passagem": [
+    "2CO",
+    12,
+    1,
+    10
+   ],
+   "apoio": [],
+   "abertura": "Quase todo mundo gostaria de ter uma vida sem pontos frágeis. Paulo, que tinha experiências extraordinárias para contar, escolheu falar de outra coisa: de um espinho que não saiu. Leia esta passagem com calma e repare no que Deus responde.",
+   "contexto": "Paulo escreve aos cristãos de Corinto, onde alguns se impressionavam com líderes que exibiam currículo espiritual. Para responder, ele fala de si mesmo com visível relutância, na terceira pessoa: ‘um homem em Cristo’ que foi arrebatado ao ‘terceiro céu’ e ao Paraíso (v. 2-4). Ele nem sabe dizer se foi no corpo ou fora dele. Depois do relato, volta ao chão: um ‘espinho na carne’ lhe foi dado (v. 7). Ninguém sabe ao certo o que era. Já se pensou em doença, em oposição de pessoas, em outras dores, mas o texto não diz. Talvez essa omissão ajude: qualquer pessoa com um espinho pode se reconhecer ali.",
+   "ensinamento": [
+    "Paulo começa dizendo que gloriar-se ‘não é proveitoso’ (v. 1). Ele conta a experiência, mas a mantém à distância, e diz que, de si mesmo, só se gloriará ‘nas minhas fraquezas’ (v. 5). Para ele, o centro da vida cristã não é a altura das visões. Também não é preciso medir quem viveu mais coisas extraordinárias.",
+    "Então vem o espinho. Paulo escreve que foi dado ‘para que eu não me exaltasse excessivamente’ (v. 7). Ele não esconde a dor nem finge calma: ‘implorei ao Senhor três vezes para que o afastasse de mim’ (v. 8). Orar pedindo alívio não é falta de fé. O texto não diz que o espinho foi tirado, e esta lição não promete que o seu será. Também não diz que Deus se alegra com o sofrimento. Diz que Paulo foi ouvido, e que a resposta foi outra.",
+    "A resposta: ‘A minha graça é suficiente para você, pois o meu poder se aperfeiçoa na fraqueza’ (v. 9). Deus não explica o espinho. Oferece a si mesmo: graça que sustenta, poder que aparece onde não há aparência de força. Por isso Paulo conclui: ‘quando sou fraco, então é que sou forte’ (v. 10). Não é elogio à dor. É a descoberta de que não precisa ser inteiro para ser usado. Cristãos de diferentes tradições leem este texto como convite à dependência de Deus, não à autossuficiência."
+   ],
+   "palavra_chave": {
+    "termo": "Graça (grego cháris)",
+    "texto": "A palavra traduzida por ‘graça’ (v. 9) fala de um favor dado sem ser merecido. Na resposta a Paulo, ela não é um sentimento vago: é o que basta para seguir adiante, hoje, com o espinho ainda ali."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PSA",
+      34,
+      18,
+      18
+     ],
+     "texto": "\"O SENHOR está perto dos que têm o coração quebrantado.\" Se o poder de Deus aparece na fraqueza, o salmo lembra que ele também se aproxima de quem está ferido."
+    },
+    {
+     "ref": [
+      "ISA",
+      40,
+      29,
+      29
+     ],
+     "texto": "Isaías diz que Deus dá força ao cansado e multiplica o vigor de quem não tem energia. É o mesmo movimento de 2 Coríntios 12: a força vem de fora de nós."
+    },
+    {
+     "ref": [
+      "MAT",
+      26,
+      39,
+      39
+     ],
+     "texto": "No Getsêmani, Jesus pediu que o cálice passasse, mas entregou a decisão ao Pai. Também Paulo pediu com sinceridade e acolheu a resposta de Deus."
+    },
+    {
+     "ref": [
+      "2CO",
+      4,
+      7,
+      7
+     ],
+     "texto": "Paulo fala de um tesouro em vasos de barro, para mostrar que o poder extraordinário vem de Deus e não de nós. É a mesma ideia do espinho."
+    },
+    {
+     "ref": [
+      "PHP",
+      4,
+      13,
+      13
+     ],
+     "texto": "Paulo diz que tudo pode ‘naquele que me fortalece’. Lido junto com o espinho, o versículo fala de sustento em qualquer situação, não de uma vida sem limites."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Desde a Antiguidade, leitores sugerem muitos significados para o ‘espinho na carne’: doença nos olhos, enxaqueca, tentação, adversários. Não há consenso, e o próprio Paulo não esclarece. Muitos acham que o silêncio ajuda a aplicar o texto a diferentes dores."
+   },
+   "pergunta": "Que fraqueza sua Deus pode usar sem tirá-la? O que mudaria se você parasse de escondê-la?",
+   "pergunta_grupo": "Como a comunidade pode tratar as fraquezas de seus membros sem escondê-las e sem prometer soluções rápidas?",
+   "pratica": "Escreva em um papel uma fraqueza que você carrega há tempo. Ao lado, copie o v. 9. Hoje, ao pensar nela, repita só: ‘A tua graça me basta’.",
+   "oracao": "Senhor, tu sabes do espinho que eu carrego e de quantas vezes pedi alívio. Ouve o meu pedido e me ensina a ouvir a tua resposta. Que a tua graça me sustente hoje, e que o teu poder apareça onde eu sou frágil. Amém.",
+   "frase": "A minha graça é suficiente para você, pois o meu poder se aperfeiçoa na fraqueza. (2Co 12:9)",
+   "chave": [
+    "2CO",
+    12,
+    9
+   ]
+  },
+  {
+   "titulo": "Despedida em Mileto",
+   "passagem": [
+    "ACT",
+    20,
+    17,
+    35
+   ],
+   "chave": [
+    "ACT",
+    20,
+    24
+   ],
+   "apoio": [],
+   "abertura": "Despedidas dizem muito sobre uma vida. Em Mileto, Paulo chama os líderes de Éfeso e fala sem rodeios: lembra o que viveram juntos, avisa do que vem pela frente e deixa o que mais importa. Ouça como quem está à beira do cais.",
+   "contexto": "Paulo está a caminho de Jerusalém. Em vez de passar por Éfeso, manda chamar os presbíteros da igreja a Mileto, cidade portuária ali perto (v. 17). O capítulo indica que ele tinha pressa em chegar a Jerusalém (v. 16). Éfeso era a cidade onde ele havia passado cerca de três anos, como ele mesmo lembra (v. 31). Este é um dos poucos discursos de Paulo em Atos dirigido a cristãos já formados, não a ouvintes de fora. Por isso ele fala de cuidado, de vigilância e de exemplo. O clima é de despedida: ele diz que não verão mais o seu rosto (v. 25).",
+   "ensinamento": [
+    "Paulo começa pelo caminho que fez com eles: serviu \"com toda a humildade, com muitas lágrimas\" e ensinou \"publicamente e de casa em casa\" (v. 19-20). Não há pose de herói. Há lágrimas, provações e um trabalho paciente. Ele também não esconde o futuro: vai a Jerusalém \"constrangido pelo Espírito\", sem saber ao certo o que o espera, mas sabendo que há prisões e aflições (v. 22-23).",
+    "Daí vem a frase central: \"nem considero a minha própria vida preciosa, contanto que eu possa terminar a minha corrida com alegria\" (v. 24). Isso não é desprezo pela vida, e sim clareza sobre o que a faz valer. Depois vêm os avisos aos presbíteros: cuidem de si mesmos e do rebanho, porque haverá lobos e até gente de dentro desviando outros (v. 28-30). Paulo não os entrega ao medo. Ele os confia \"a Deus e à palavra da sua graça\" (v. 32).",
+    "O último gesto é o exemplo. Paulo lembra que não cobiçou prata, ouro ou roupas de ninguém, e que \"estas mãos supriram as minhas necessidades\" (v. 33-34). Trabalhou para poder ajudar os fracos. E fecha com uma palavra de Jesus que Paulo recorda aqui e que não aparece nesses termos nos evangelhos: \"Mais bem-aventurado é dar do que receber\" (v. 35). O que ele deixa não é dinheiro nem fama. É uma vida que ensinou pelo jeito de viver."
+   ],
+   "palavra_chave": {
+    "termo": "Bispo, supervisor (grego episkopos)",
+    "texto": "No v. 28, a palavra traduzida por \"bispos\" vem do grego episkopos, ligada à ideia de supervisão e cuidado. No mesmo trecho, os líderes são chamados de presbíteros (v. 17) e recebem a tarefa de pastorear (v. 28). Cristãos de diferentes tradições entendem de modos distintos como esses cargos se organizaram depois, mas aqui a ênfase está no cuidado."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "2TI",
+      4,
+      7,
+      7
+     ],
+     "texto": "\"Terminei a corrida.\" Em outra despedida, Paulo volta à imagem da corrida que aparece em Atos 20:24."
+    },
+    {
+     "ref": [
+      "1TH",
+      2,
+      9,
+      9
+     ],
+     "texto": "Paulo lembra aos tessalonicenses que trabalhou noite e dia para não ser peso a ninguém. É o mesmo exemplo de trabalho com as próprias mãos que ele recorda em Mileto."
+    },
+    {
+     "ref": [
+      "1PE",
+      5,
+      2,
+      2
+     ],
+     "texto": "Pedro pede aos presbíteros que pastoreiem o rebanho de Deus, exercendo a supervisão. Mostra que o chamado ao cuidado, dado em Mileto, aparece também em outro líder dos primeiros cristãos."
+    },
+    {
+     "ref": [
+      "ACT",
+      20,
+      38,
+      38
+     ],
+     "texto": "Logo depois do discurso, o texto conta que eles se entristeceram sobretudo por ouvir que não veriam mais o rosto dele. Mostra o laço de afeto que o discurso já deixava ver."
+    }
+   ],
+   "curiosidade": {
+    "tag": "consenso",
+    "texto": "A frase \"Mais bem-aventurado é dar do que receber\" (v. 35) é uma das palavras de Jesus conhecidas fora dos evangelhos. Muitos estudiosos entendem que Paulo recorda um dito que circulava oralmente entre os primeiros cristãos, embora não se possa afirmar com certeza como ele chegou até Paulo."
+   },
+   "pergunta": "Quando as pessoas que caminharam com você olharem para trás, o que você quer que tenham recebido de você?",
+   "pergunta_grupo": "Quais gestos de quem nos ensinou a fé falaram mais alto do que as palavras?",
+   "pratica": "Escolha hoje uma pessoa que caminha com você e faça por ela algo concreto, sem esperar retorno: tempo, ajuda ou uma palavra de ânimo.",
+   "oracao": "Senhor, ensina-me a terminar a minha corrida com alegria. Livra-me de me agarrar ao que passa. Faz de minhas mãos instrumentos de cuidado e de minha vida um exemplo simples para quem caminha comigo. Amém.",
+   "frase": "Mais bem-aventurado é dar do que receber. (At 20:35)"
+  },
+  {
+   "titulo": "Tenham bom ânimo",
+   "passagem": [
+    "ACT",
+    27,
+    13,
+    26
+   ],
+   "chave": [
+    "ACT",
+    27,
+    25
+   ],
+   "apoio": [],
+   "abertura": "Há tempestades que duram tanto que a esperança vai embora antes do vento. Num navio sacudido por dias, ninguém via sol nem estrelas. Foi ali que um prisioneiro se levantou e falou. Repare no que ele diz e em quem ele pensa.",
+   "contexto": "Paulo viaja preso para Roma, onde deve comparecer perante César. O navio segue ao longo de Creta quando o vento sul sopra suavemente, e a tripulação supõe ter alcançado o seu propósito (v. 13). Pouco depois, um vento tempestuoso, chamado Euroclidão, toma o navio, e eles se deixam levar (v. 14-15). Para manter o casco inteiro, usam cabos, baixam a âncora flutuante, jogam a carga e depois o equipamento do navio ao mar (v. 17-19). Sem sol nem estrelas por muitos dias, não havia como se orientar. O texto diz que toda a esperança de serem salvos foi tirada (v. 20). É nesse ponto, com todos sem comer havia muito tempo, que Paulo fala.",
+   "ensinamento": [
+    "Paulo começa com um lembrete direto: eles deveriam tê-lo ouvido e não partido de Creta (v. 21). Não é para humilhar ninguém. É honestidade sobre o que aconteceu, antes de apontar para o que vem. Em seguida, ele muda o tom: \"Agora eu os exorto a terem coragem, pois não haverá perda de vida entre vocês, mas apenas do navio\" (v. 22). Quem estava a bordo perderia o navio, a carga e o equipamento, mas não a vida.",
+    "A fonte dessa coragem não é o temperamento de Paulo. Ele conta o que recebeu: \"esteve ao meu lado um anjo do Deus a quem pertenço e a quem sirvo\" (v. 23). A mensagem começa com \"Não tenha medo, Paulo\" e traz duas coisas: \"Você deve comparecer perante César\" e \"Deus lhe concedeu a vida de todos os que navegam com você\" (v. 24). O destino de Paulo em Roma continua de pé, e a promessa recebida por um prisioneiro alcança soldados, marinheiros e outros presos. O que Deus dá a um, às vezes, é para o bem de muitos.",
+    "Então vem a fala que dá nome à lição: \"tenham bom ânimo! Pois eu creio em Deus, que acontecerá exatamente como me foi dito\" (v. 25). Paulo não promete que será fácil: avisa que eles iriam encalhar numa certa ilha (v. 26). A fé dele não nega a tempestade nem o prejuízo. Ela se apoia numa palavra recebida e é posta a serviço de quem está com medo. Em vez de guardar a paz só para si, ele a reparte com o navio inteiro."
+   ],
+   "palavra_chave": {
+    "termo": "Ter bom ânimo (grego euthymeō)",
+    "texto": "No v. 25, a forma grega euthymeite vem do verbo euthymeō, formado a partir de ‘bem’ e ‘ânimo’. A ideia é de um coração animado, encorajado. Aqui esse ânimo não vem de otimismo, mas da confiança no que Deus disse."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "ISA",
+      43,
+      2,
+      2
+     ],
+     "texto": "\"Quando você passar pelas águas, eu estarei com você\". Isaías promete a presença de Deus no meio das águas, não a ausência delas, como no navio de Paulo."
+    },
+    {
+     "ref": [
+      "PSA",
+      107,
+      28,
+      30
+     ],
+     "texto": "O salmo conta de quem clamou ao SENHOR na angústia e foi levado ao porto desejado. É a mesma esperança de uma tempestade que termina em chão firme."
+    },
+    {
+     "ref": [
+      "JOS",
+      1,
+      9,
+      9
+     ],
+     "texto": "\"Não tenha medo. Não se apavore, pois o SENHOR, seu Deus, está com você por onde quer que você andar.\" Como Paulo, quem ouve esse chamado à coragem recebe junto a razão para tê-la: a companhia de Deus."
+    },
+    {
+     "ref": [
+      "JHN",
+      16,
+      33,
+      33
+     ],
+     "texto": "Jesus diz: \"tenham bom ânimo! Eu venci o mundo.\" Na tradução em português, as palavras são as mesmas que Paulo usa no navio, embora no grego sejam verbos diferentes. Aqui a razão do ânimo está em Cristo, não nas circunstâncias."
+    }
+   ],
+   "curiosidade": {
+    "tag": "tradicao",
+    "texto": "O relato de Atos 27 usa ‘nós’ (v. 15, 20), e a tradição entende que o narrador, identificado com Lucas, estava a bordo. A autoria é debatida entre estudiosos. Quem aceita essa tradição costuma ver nela uma possível explicação para os detalhes de navegação, como o bote, os cabos e a âncora flutuante."
+   },
+   "pergunta": "Quem ao seu redor está numa tempestade e precisa ouvir de você uma palavra de ânimo, apoiada em algo que você de fato recebeu de Deus?",
+   "pergunta_grupo": "Como podemos encorajar alguém sem negar a dificuldade que essa pessoa está vivendo?",
+   "pratica": "Escolha uma pessoa que está passando por um momento difícil. Hoje, mande uma mensagem ou ligue, sem conselhos prontos, só para dizer que você está com ela.",
+   "oracao": "Deus, tu és o Deus a quem pertenço e a quem sirvo. Quando eu não vir sol nem estrelas, lembra-me de tuas palavras. Dá-me um coração firme e boca generosa, para animar quem está comigo no mesmo barco. Amém.",
+   "frase": "Tenham bom ânimo! Pois eu creio em Deus, que acontecerá exatamente como me foi dito. (At 27:25)"
+  },
+  {
+   "titulo": "Terminei a corrida",
+   "passagem": [
+    "2TI",
+    4,
+    6,
+    18
+   ],
+   "chave": [
+    "2TI",
+    4,
+    7
+   ],
+   "apoio": [
+    [
+     "PHP",
+     3,
+     12,
+     14
+    ]
+   ],
+   "abertura": "Quase todos nós já pensamos em como a nossa história vai terminar. Aqui, Paulo escreve de uma prisão, perto do fim, e olha para trás sem fingir que tudo foi fácil. Ele fala de vitória, mas também de abandono, frio e saudade. Leia com calma e repare no que ele guarda e no que ele pede.",
+   "contexto": "Segunda Timóteo costuma ser lida como uma das últimas cartas de Paulo, escrita da prisão, provavelmente em Roma. Timóteo era seu colaborador mais próximo. Muitos leitores supõem que ele estava em Éfeso, mas o texto não diz. Paulo fala em ser \"oferecido\" (v. 6), imagem ligada às ofertas de líquido derramado sobre o altar. Muitos estudiosos entendem que ele sente a morte se aproximar. Por isso a carta mistura despedida e pedidos práticos. Na primeira parte do trecho, ele olha para o sentido de sua vida. Na segunda, fala de pessoas, de lugares e até de objetos.",
+   "ensinamento": [
+    "Paulo resume a vida em três frases curtas: \"Combati o bom combate. Terminei a corrida. Guardei a fé\" (v. 7). Note que ele não diz que foi perfeito. Diz que continuou e que não largou o que recebeu. Em Filipenses, anos antes, ele escrevera que ainda não se considerava \"aperfeiçoado\" e que prosseguia \"para o alvo\" (Fp 3:12-14). Agora o alvo está à vista. A coroa que espera é descrita como dom do Senhor, \"o justo juiz\", dada também a \"todos os que amaram a sua manifestação\" (v. 8). Não é prêmio só para apóstolos.",
+    "Depois vem a parte humana. Demas o abandonou, \"tendo amado este mundo presente\" (v. 10). Na primeira defesa, \"ninguém veio me ajudar\" (v. 16). E ainda assim, nesse mesmo versículo, Paulo diz: \"Que isso não seja levado em conta contra eles\". O quadro não é simples: sobre Alexandre, que lhe fez muito mal, ele diz que o Senhor retribuirá segundo as obras dele (v. 14). Paulo entrega a justiça a Deus e, ao mesmo tempo, pede misericórdia para os amigos que falharam. Ele também pede a capa e os livros (v. 13). O texto não diz por quê; uma possível leitura, que é só inferência, é que pensava no frio e no desejo de continuar lendo. A fé dele não é abstrata: tem corpo, tem estudo. Há pedido de companhia também: Lucas está com ele, e Marcos, que em outro tempo foi motivo de desacordo, agora é \"útil para o serviço\" (v. 11).",
+    "No centro da solidão, aparece a frase que sustenta o resto: \"o Senhor esteve ao meu lado e me fortaleceu\" (v. 17). Paulo não conta uma vida sem perdas, conta uma vida acompanhada. Por isso ele pode olhar para frente com esperança: o Senhor o livrará de toda obra maligna e o preservará para o seu Reino celestial (v. 18). Terminar bem, aqui, não é ter aplausos no fim. É chegar com a fé guardada e com a certeza de que não se correu sozinho."
+   ],
+   "palavra_chave": {
+    "termo": "Combate (grego agōn)",
+    "texto": "A palavra traduzida por \"combate\" (v. 7) vem do mundo dos jogos e das competições atléticas, de onde também vem a nossa palavra ‘agonia’. Ela pode indicar luta, disputa ou esforço intenso. Paulo usa imagens de esporte em outras cartas, o que combina com a corrida citada na mesma frase."
+   },
+   "conexoes": [
+    {
+     "ref": [
+      "PHP",
+      3,
+      12,
+      14
+     ],
+     "texto": "Paulo diz que prossegue \"para o alvo\". Em Filipenses ele ainda corre e se esforça. Em Segunda Timóteo, ele descreve a corrida terminada."
+    },
+    {
+     "ref": [
+      "PSA",
+      22,
+      24,
+      24
+     ],
+     "texto": "O salmo diz que Deus não escondeu o rosto do aflito e o ouviu quando ele clamou. É o mesmo tipo de confiança de Paulo ao dizer que o Senhor esteve ao seu lado."
+    },
+    {
+     "ref": [
+      "LUK",
+      23,
+      34,
+      34
+     ],
+     "texto": "Jesus diz: ‘Pai, perdoa-lhes’, pedindo perdão para quem o feria. Ao pedir que o abandono dos amigos não seja levado em conta, Paulo parece seguir o mesmo caminho do Mestre."
+    },
+    {
+     "ref": [
+      "ACT",
+      20,
+      24,
+      24
+     ],
+     "texto": "Paulo diz a líderes de Éfeso que quer terminar a sua \"corrida\" com alegria, e o ministério recebido do Senhor Jesus. É a mesma imagem de 2Tm 4:7, anos antes, quando a corrida ainda estava em andamento."
+    }
+   ],
+   "curiosidade": {
+    "tag": "debate",
+    "texto": "Muitos estudiosos entendem que Paulo escreveu esta carta pouco antes de morrer, em uma segunda prisão em Roma. Outros discutem a data e a autoria das cartas pastorais. Em qualquer caso, a tradição cristã sempre a leu como as últimas palavras de Paulo."
+   },
+   "pergunta": "Como você quer olhar para trás no fim da sua corrida? O que quer ter guardado até lá?",
+   "pergunta_grupo": "Paulo foi abandonado e ainda assim pediu que isso não fosse levado em conta. O que essa atitude ensina sobre como tratar quem nos decepciona?",
+   "pratica": "Escreva três frases curtas, como as do v. 7, dizendo como você quer olhar para trás um dia. Depois ligue ou mande uma mensagem a alguém que está só.",
+   "oracao": "Senhor, tu ficaste ao lado de Paulo quando todos se foram. Fica ao meu lado também. Fortalece-me para continuar, guardar a fé e perdoar quem me falhou. Que eu chegue ao fim confiando em ti. Amém.",
+   "frase": "O Senhor esteve ao meu lado e me fortaleceu. (2Tm 4:17)"
+  }
+ ],
+ "cover": "subida",
+ "deuterocanonico": false
+}
