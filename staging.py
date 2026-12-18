@@ -38,7 +38,10 @@ def seed(db):
                 ("Estudo bíblico de Romanos", "estudo", 2, 2, -23.5614, -46.6559, "Bela Vista, São Paulo", "Av. Paulista, 900", 1, 0, "Estudo semanal. Traga sua Bíblia."),
                 ("Célula na casa da Ana", "familia", 2, 3, -22.9068, -43.1729, "Botafogo, Rio de Janeiro", "Rua Voluntários da Pátria, 45, apto 3", 0, 0, "Encontro pequeno em casa. O endereço aparece para quem confirmar."),
                 ("Curso de Teologia Básica (online)", "estudo", 3, 4, 0, 0, "Online", "", 1, 1, "Aulas ao vivo pelo YouTube, com material de apoio."))
+        sunday = (6 - day.weekday()) % 7 or 7          # próximo domingo (nunca hoje, para o culto não "começar" já passado)
+        wednesday = (2 - day.weekday()) % 7 or 7
         for title, cat, owner, ahead, lat, lng, place, address, exact, online, text in rows:
+            ahead = {"Culto de domingo": sunday, "Estudo bíblico de Romanos": wednesday}.get(title, ahead)
             start = int((day + timedelta(days=ahead)).timestamp())
             db.execute("INSERT INTO events(user_id,title,description,category,starts_at,place,address,lat,lng,exact,created,online) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",
                        (owner, title, text, cat, start, place, address, lat, lng, exact, int(time.time()), online))
