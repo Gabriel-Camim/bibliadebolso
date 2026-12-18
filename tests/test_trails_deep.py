@@ -46,6 +46,9 @@ class DeepContentTest(TestCase):
         broken["lessons"][0]["contexto"] += " Veja também Salmo 999:1."
         self.assertTrue(any("não existe" in p for p in trails_deep.check(broken)))
         broken = copy.deepcopy(data)
+        broken["lessons"][0]["ensinamento"][0] += ' O pastor "a coloca sobre os ombros, alegrando-se" (15:4).'
+        self.assertTrue(any("atribuída" in p for p in trails_deep.check(broken)))
+        broken = copy.deepcopy(data)
         broken["lessons"][0]["frase"] = "Deus procura — sempre (Lc 15:4)"
         self.assertTrue(any("travessão" in p for p in trails_deep.check(broken)))
 
@@ -172,7 +175,8 @@ class GenerationLoopTest(TestCase):
                 self.rewrite_prompt = request["params"]["messages"][0]["content"]
                 return copy.deepcopy(self.good)
             self.reviews.append(request)
-            return {"nota": 5, "problemas": [], "sugestoes": [], "conexoes": []}
+            return {"nota": 4, "problemas": [{"texto": "vírgula antes da citação", "gravidade": "leve"}],
+                    "sugestoes": [], "conexoes": []}
         self.batches = _FakeBatches(answer)
         self.client = NS(messages=NS(batches=self.batches))
         self.addCleanup(shutil.rmtree, work, True)
@@ -193,6 +197,21 @@ class GenerationLoopTest(TestCase):
         self.assertEqual(state["licoes"]["0"]["situacao"], "aprovada")
         self.assertEqual(trails_deep.check(json.loads((self.work / "rascunhos" / "teste.json").read_text(encoding="utf-8"))), [])
         self.assertGreater(self.lote.spent(), 0)
+
+    def test_grave_problem_after_the_rewrite_goes_to_a_person(self):
+        self.good = copy.deepcopy(self.good)
+        original = self.batches.answer
+
+        def answer(request):
+            if request["custom_id"].startswith("criticar"):
+                return {"nota": 3, "problemas": [{"texto": "o copo foi achado em 44:12", "gravidade": "grave"}],
+                        "sugestoes": [], "conexoes": []}
+            return original(request)
+        self.batches.answer = answer
+        self._run()
+        kinds = [batch[0]["custom_id"].split("__")[0] for batch in self.batches.sent]
+        self.assertEqual(kinds, ["escrever", "criticar", "reescrever", "criticar"])
+        self.assertEqual(self.lote._state("teste")["licoes"]["0"]["situacao"], "revisao_humana")
 
     def test_spending_cap_blocks_new_batches(self):
         with self.assertRaises(SystemExit):

@@ -27,6 +27,7 @@ ABBR = {"Gn": "GEN", "Êx": "EXO", "Lv": "LEV", "Nm": "NUM", "Dt": "DEU", "Js": 
         "Tg": "JAS", "1Pe": "1PE", "2Pe": "2PE", "1Jo": "1JN", "Ap": "REV"}
 INLINE_REF = re.compile(r"\b(" + "|".join(sorted(map(re.escape, ABBR), key=len, reverse=True)) + r") (\d+):(\d+)(?:[-–](\d+))?")
 QUOTE = re.compile(r"\"([^\"]+)\"|“([^”]+)”")
+BARE_REF = re.compile(r"\((\d+):(\d+)(?:[-–](\d+))?\)")
 VERSE_NOTE = re.compile(r"^\s*\(vv?\. (\d+)(?:[-–](\d+))?\)")
 _NAMED = []
 
@@ -87,6 +88,10 @@ def _attributed(field, quote_end, main):
     if note:
         first = int(note[1])
         return (main[0], main[1], first, int(note[2] or first))
+    bare = BARE_REF.match(tail.lstrip())
+    if bare:
+        first = int(bare[2])
+        return (main[0], int(bare[1]), first, int(bare[3] or first))
     if tail.lstrip().startswith("("):
         refs = inline_refs(tail[:tail.find(")") + 1] if ")" in tail else tail)
         if refs:
@@ -109,6 +114,13 @@ def check_lesson(lesson, data=None, n=1):
               (lesson.get("palavra_chave") or {}).get("texto", ""), lesson.get("curiosidade", {}).get("texto", ""), *connections]
     texts = list(refs)
     for field in fields:
+        # ‘(44:12)’ sem o livro = capítulo e versículo do mesmo livro da passagem do dia.
+        for m in BARE_REF.finditer(field):
+            ref = (main[0], int(m[1]), int(m[2]), int(m[3] or m[2]))
+            if not passage(*ref):
+                problems.append(f"{where}: referência citada no texto não existe: {main[0]} {m[1]}:{m[2]}")
+            else:
+                texts.append(ref)
         for book, chapter, first, last, _, _ in inline_refs(field):
             if not passage(book, chapter, first, last):
                 problems.append(f"{where}: referência citada no texto não existe: {book} {chapter}:{first}")

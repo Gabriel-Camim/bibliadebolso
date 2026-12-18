@@ -2,7 +2,8 @@
 
 Configuração aprovada pelo dono: Sonnet 5.5 escreve, Sonnet 5.5 critica, conferidor automático gratuito, e toda
 lição com nota abaixo de 4, problema do conferidor ou conexão que o versículo não sustenta é reescrita sozinha
-e conferida de novo (até 2 rodadas). O que ainda falhar fica marcado para revisão humana.
+e conferida de novo (uma rodada). O que ainda falhar fica marcado para revisão humana. Problemas leves
+(pontuação, escolha de palavra) não bloqueiam; graves, conexões não sustentadas e nota 3 ou menos, sim.
 
 Fluxo (tudo grava em data/trilhas/_trabalho/, nada vai para o site sozinho):
 
@@ -13,6 +14,7 @@ Fluxo (tudo grava em data/trilhas/_trabalho/, nada vai para o site sozinho):
   receber <id-do-lote>          o mesmo que acompanhar faz, para um lote só.
   situacao                      lições aprovadas, em andamento e para revisão humana, e o gasto real até agora.
   reenviar                      manda de novo os pedidos que falharam.
+  reavaliar <slug> [...]        critica de novo, com as regras atuais, o que está em revisão humana.
   publicar <slug> --revisado-por "Nome"   copia para data/trilhas/ se o conferidor não achar nada.
 
 Teto de gasto: nenhum lote novo sai se o gasto real somado (lido do uso de cada resposta) mais a estimativa do
@@ -39,7 +41,7 @@ PRICES = {"claude-sonnet-5-5": (1.0, 5.0, 0.05, 1.25), "claude-haiku-5-5": (0.05
           "claude-opus-5-5": (2.0, 10.0, 0.10, 2.5)}
 WRITER_MODEL = MODELS["sonnet"]
 REVIEWER_MODEL = MODELS["sonnet"]
-MAX_ROUNDS = 2
+MAX_ROUNDS = 1   # uma reescrita; se a nova crítica ainda reprovar, vai para revisão humana
 LIMIT_USD = 20.0
 # Estimativa por pedido (tokens de entrada, de saída) para o teto de gasto, com folga.
 EST = {"escrever": (11000, 4500), "reescrever": (14000, 4500), "criticar": (9000, 2500)}
@@ -75,24 +77,29 @@ Responda SOMENTE com o JSON da lição, sem texto antes ou depois."""
 REVIEW = """Você é o revisor rigoroso de lições de estudo bíblico do bibliadebolso.com. Recebe a lição em JSON e o
 texto real (Bíblia Portuguesa Mundial) de toda passagem que ela usa ou cita. Compare cada afirmação com esse texto.
 
-Conte como PROBLEMA (cada um gera reescrita automática):
+Cada problema tem gravidade. GRAVE (a lição volta para reescrita automática):
 - conexão cujo versículo não diz o que a lição afirma, ou ligação forçada;
-- frase atribuída a um versículo que não está nele, ou citação entre aspas duplas que não é idêntica ao texto;
+- frase ou fato atribuído a um versículo ou capítulo que não o contém (referência trocada);
+- citação entre aspas duplas que muda o sentido ou não existe no texto;
 - fato histórico, número, data, nome ou costume inventado ou apresentado com mais certeza do que tem;
 - curiosidade com marca desonesta (tradição ou debate apresentado como consenso);
-- tomar partido de uma denominação em tema disputado, ou linguagem contra judeus;
-- promessa de prosperidade, culpa, erro de português ou travessão (—).
-Detalhes de estilo e melhorias opcionais vão em "sugestoes", que não geram reescrita.
+- tomar partido de uma denominação em tema disputado, linguagem contra judeus, promessa de prosperidade.
+LEVE (não bloqueia; vai junto se a lição for reescrita por outro motivo): pontuação de citação, escolha de palavra,
+ressalvas como ‘muitos leitores’, frase longa, detalhe de estilo. Melhorias opcionais vão em "sugestoes".
+Não invente problemas: lição correta tem a lista vazia.
 
 Em "conexoes", avalie TODAS as conexões da lição, na ordem: sustenta = true só se o texto real do versículo
-apoia a ligação descrita. Nota de 1 a 5: 5 pronta para publicar; 4 boa com detalhes; 3 ou menos precisa reescrita.
-Cada problema deve dizer onde está e como corrigir, em uma frase."""
+apoia a ligação descrita. Nota de 1 a 5: 5 pronta; 4 boa com detalhes leves; 3 ou menos precisa reescrita.
+Cada problema diz onde está e como corrigir, em uma frase."""
 
 REVIEW_SCHEMA = {
     "type": "object",
     "properties": {
         "nota": {"type": "integer"},
-        "problemas": {"type": "array", "items": {"type": "string"}},
+        "problemas": {"type": "array", "items": {
+            "type": "object",
+            "properties": {"texto": {"type": "string"}, "gravidade": {"type": "string", "enum": ["grave", "leve"]}},
+            "required": ["texto", "gravidade"], "additionalProperties": False}},
         "sugestoes": {"type": "array", "items": {"type": "string"}},
         "conexoes": {"type": "array", "items": {
             "type": "object",
@@ -431,14 +438,21 @@ def _fix_from_outline(slug, index, lesson):
     return lesson
 
 
+def _problem_text(item):
+    return item if isinstance(item, str) else item.get("texto", "")
+
+
 def _verdict(review, checker):
-    """Problemas que mandam a lição para reescrita: os do conferidor, os do crítico e conexões não sustentadas."""
-    problems = list(checker) + list(review.get("problemas", []))
-    problems += [f"conexão {c['ref']} não sustentada pelo texto: {c.get('motivo', '')}"
+    """(bloqueia, problemas). Bloqueia: conferidor, problema grave, conexão não sustentada ou nota 3 ou menos.
+    Problemas leves só vão junto quando a lição já volta por outro motivo."""
+    graves = [_problem_text(p) for p in review.get("problemas", []) if isinstance(p, str) or p.get("gravidade") == "grave"]
+    leves = [_problem_text(p) for p in review.get("problemas", []) if isinstance(p, dict) and p.get("gravidade") != "grave"]
+    blocking = list(checker) + graves
+    blocking += [f"conexão {c['ref']} não sustentada pelo texto: {c.get('motivo', '')}"
                  for c in review.get("conexoes", []) if not c.get("sustenta")]
-    if review.get("nota", 0) < 4 and not problems:
-        problems.append(f"nota {review.get('nota')} do revisor; aplique as sugestões: " + "; ".join(review.get("sugestoes", [])))
-    return problems
+    if review.get("nota", 0) < 4 and not blocking:
+        blocking.append(f"nota {review.get('nota')} do revisor; aplique as sugestões: " + "; ".join(review.get("sugestoes", [])))
+    return bool(blocking), blocking + [f"(leve) {item}" for item in leves]
 
 
 def receive(client, batch_id, limit):
@@ -472,9 +486,9 @@ def receive(client, batch_id, limit):
             next_reviews.append(_review_request(slug, index, lesson, rnd, models["critico"]))
         else:
             entry["critica"] = data
-            problems = _verdict(data, entry.get("conferidor", []))
+            blocked, problems = _verdict(data, entry.get("conferidor", []))
             entry["problemas"] = problems
-            if not problems:
+            if not blocked:
                 entry["situacao"] = "aprovada"
             elif rnd < MAX_ROUNDS:
                 entry["situacao"] = "reescrevendo"
@@ -549,6 +563,26 @@ def cmd_retry(args):
         _submit(client, group, kind, models, args.limite)
 
 
+def cmd_reassess(args):
+    """Critica de novo, com as regras atuais, as lições marcadas para revisão humana (ou todas, com --todas-licoes)."""
+    requests, models = [], None
+    for slug in args.slugs:
+        state = _state(slug)
+        models = state.get("modelos") or {"escritor": WRITER_MODEL, "critico": REVIEWER_MODEL}
+        for index, entry in state["licoes"].items():
+            if not entry.get("licao") or (entry.get("situacao") != "revisao_humana" and not args.todas_licoes):
+                continue
+            i = int(index)
+            entry.update(rodada=0, situacao="criticando", conferidor=trails_deep.check_lesson(entry["licao"], None, i + 1))
+            requests.append(_review_request(slug, i, entry["licao"], 0, models["critico"]))
+        _save(_state_path(slug), state)
+    if not requests:
+        print("Nada para reavaliar.")
+        return
+    _submit(_client(), requests, "criticar", models, args.limite)
+    print("Depois: python tools/trilhas_lote.py acompanhar")
+
+
 def cmd_status(args):
     totals = {}
     for path in sorted((WORK / "rascunhos").glob("*.estado.json")):
@@ -619,6 +653,9 @@ def main(argv=None):
     follow = with_limit(sub.add_parser("acompanhar"))
     follow.add_argument("--intervalo", type=int, default=120, help="segundos entre consultas")
     with_limit(sub.add_parser("reenviar"))
+    reassess = with_limit(sub.add_parser("reavaliar"))
+    reassess.add_argument("slugs", nargs="+")
+    reassess.add_argument("--todas-licoes", action="store_true")
     sub.add_parser("situacao")
     sub.add_parser("validar")
     publish = sub.add_parser("publicar")
@@ -626,7 +663,7 @@ def main(argv=None):
     publish.add_argument("--revisado-por")
     args = parser.parse_args(argv)
     return {"roteiro": cmd_outline, "enviar": cmd_send, "receber": cmd_receive, "acompanhar": cmd_follow,
-            "reenviar": cmd_retry, "situacao": cmd_status, "publicar": cmd_publish, "validar": cmd_validate}[args.cmd](args)
+            "reenviar": cmd_retry, "reavaliar": cmd_reassess, "situacao": cmd_status, "publicar": cmd_publish, "validar": cmd_validate}[args.cmd](args)
 
 
 if __name__ == "__main__":
