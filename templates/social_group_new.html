@@ -1,5 +1,10 @@
 {% extends "_community.html" %}
 {% block title %}Criar {{ 'página' if v.kind == 'pagina' else 'comunidade' }} · bibliadebolso.com{% endblock %}
+{% block community_scripts %}<script>
+document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', () => {
+  document.querySelector('[data-privacy-box]').hidden = r.value === 'pagina' && r.checked;
+}));
+</script>{% endblock %}
 {% block main %}
 <section class="sp">
   <div class="sp-col"><h1>Criar {{ 'página' if v.kind == 'pagina' else 'comunidade' }}</h1>
@@ -8,7 +13,15 @@
         <label class="check"><input type="radio" name="kind" value="comunidade" {{ 'checked' if v.kind != 'pagina' }}> <span><strong>Comunidade.</strong> Todos os membros publicam. Ótimo para célula, jovens, estudo, ministério.</span></label>
         <label class="check"><input type="radio" name="kind" value="pagina" {{ 'checked' if v.kind == 'pagina' }}> <span><strong>Página.</strong> Só você e a equipe publicam; as pessoas seguem. Ótimo para igreja, projeto ou ministério.</span></label></fieldset>
       <label>Nome<input name="name" value="{{ v.name }}" maxlength="60" required placeholder="Ex.: Jovens da Igreja Esperança"></label>
+      <fieldset class="sp-kind" data-privacy-box {{ 'hidden' if v.kind == 'pagina' }}><legend>Quem vê e quem entra</legend>
+        {% for k, label in privacy_options.items() %}<label class="check"><input type="radio" name="privacy" value="{{ k }}" {{ 'checked' if v.privacy == k }}> <span>{{ label }}.</span></label>{% endfor %}
+        <p class="sp-note">Para célula e grupo de oração, recomendamos fechada: pedidos de oração ficam só entre os membros.</p></fieldset>
       <label>Sobre<textarea name="about" rows="4" maxlength="600" placeholder="Para quem é, o que acontece aqui…">{{ v.about }}</textarea></label>
       <button class="button primary">Criar</button></form>
-    <p class="sp-note">Grupos e páginas são públicos e podem ser denunciados. Você é responsável pelo que for publicado por quem você promover a moderador.</p></div></section>
+    <p class="sp-note">Páginas são sempre públicas. Grupos e páginas podem ser denunciados. Você é responsável pelo que for publicado por quem você promover a moderador.</p></div></section>
 {% endblock %}
+{% block community_scripts %}<script>
+document.querySelectorAll('input[name="kind"]').forEach(r => r.addEventListener('change', () => {
+  document.querySelector('[data-privacy-box]').hidden = r.value === 'pagina' && r.checked;
+}));
+</script>{% endblock %}

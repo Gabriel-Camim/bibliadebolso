@@ -8,7 +8,7 @@
     {% if items %}<ul class="sp-people sp-notes">{% for n in items %}<li class="{{ 'is-new' if not n.read_at }}">
       <div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}
         <div class="sp-who"><span>{% if n.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=n.handle) }}">{{ n.name }}</a>{% else %}<strong>{{ n.name }}</strong>{% endif %} {{ n.text }}</span>
-          <span class="sp-meta">{{ n.created|ago }}{% if n.ref %} · <a href="{{ url_for('social.post_page', post_id=n.ref) }}">ver publicação</a>{% elif n.kind == 'pedido' %} · <a href="{{ url_for('friends.friends_page', aba='pedidos') }}">responder</a>{% endif %}</span></div></div></li>{% endfor %}</ul>
+          <span class="sp-meta">{{ n.created|ago }}{% if n.group_slug %} · <a href="{{ url_for('social.group', slug=n.group_slug) }}">{{ n.group_name }}</a>{% elif n.ref and not n.kind.startswith('grupo') %} · <a href="{{ url_for('social.post_page', post_id=n.ref) }}">ver publicação</a>{% elif n.kind == 'pedido' %} · <a href="{{ url_for('friends.friends_page', aba='pedidos') }}">responder</a>{% endif %}</span></div></div></li>{% endfor %}</ul>
     {% else %}<p class="sp-empty">Nenhum aviso ainda. Pedidos de amizade, comentários e Améns aparecem aqui.</p>{% endif %}
   </div>
 </section>

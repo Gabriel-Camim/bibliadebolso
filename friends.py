@@ -72,7 +72,10 @@ def _pair(x, y):
 # ───────── consultas usadas pelo feed, perfis e publicações
 # Visibilidade de uma publicação `p` para o visitante de id `?` (0 = visitante sem conta). Recebe o id 6 vezes.
 VISIBLE_SQL = """(
-    (p.group_id IS NOT NULL OR p.audience='publico' OR p.user_id=?
+    (p.user_id=?
+     OR (p.group_id IS NOT NULL AND (EXISTS (SELECT 1 FROM groups gv WHERE gv.id=p.group_id AND gv.privacy='publica')
+                                     OR EXISTS (SELECT 1 FROM group_members gm WHERE gm.group_id=p.group_id AND gm.user_id=?)))
+     OR (p.group_id IS NULL AND p.audience='publico')
      OR (p.audience='amigos' AND EXISTS (SELECT 1 FROM friend_edges e WHERE e.u=p.user_id AND e.f=?))
      OR (p.audience='fof' AND (EXISTS (SELECT 1 FROM friend_edges e WHERE e.u=p.user_id AND e.f=?)
                               OR EXISTS (SELECT 1 FROM friend_edges e1 JOIN friend_edges e2 ON e2.u=e1.f WHERE e1.u=p.user_id AND e2.f=?))))
@@ -81,7 +84,7 @@ VISIBLE_SQL = """(
 
 
 def visible_args(user):
-    return ((user["id"] if user else 0),) * 6
+    return ((user["id"] if user else 0),) * 7
 
 
 def blocked_between(db, x, y):
@@ -373,7 +376,8 @@ def friend_list(handle):
 
 
 KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de amizade", "comentario": "comentou sua publicação",
-             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido"}
+             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido",
+             "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo"}
 
 
 @bp.get("/comunidade/avisos")
@@ -382,7 +386,8 @@ def notifications_page():
     gate()
     db = get_db()
     me = current_user()
-    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av FROM notifications n
+    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name FROM notifications n
+                         LEFT JOIN groups gr ON n.kind LIKE 'grupo%' AND gr.id=n.ref
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

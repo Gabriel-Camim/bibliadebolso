@@ -229,6 +229,50 @@ class FriendsTest(unittest.TestCase):
         if (soon.month, soon.day) != (2, 29):
             self.assertIn("faz aniversário amanhã", page)
 
+    # ───────── Sprint 3: grupos públicos, fechados e secretos
+    def group_code(self, slug):
+        with self.app.app_context():
+            return get_db().execute("SELECT invite_code FROM groups WHERE slug=?", (slug,)).fetchone()[0]
+
+    def test_closed_group_hides_posts_and_needs_approval(self):
+        self.post("ana", "/comunidade/grupos/novo", kind="comunidade", name="Celula Centro", privacy="fechada")
+        self.post("ana", "/comunidade/publicar", body="orem pela minha prova", kind="oracao", group="celula-centro")
+        self.assertNotIn("minha prova", self.page(None, "/comunidade/g/celula-centro"))
+        self.assertNotIn("minha prova", self.page("beto", "/comunidade"))
+        self.assertIn("Celula Centro", self.page("beto", "/comunidade/grupos"))          # fechado: aparece na lista
+        self.post("beto", "/comunidade/g/celula-centro/entrar")
+        self.assertIn("Pedido enviado", self.page("beto", "/comunidade/g/celula-centro"))
+        self.assertNotIn("minha prova", self.page("beto", "/comunidade/g/celula-centro"))
+        self.assertIn("pediu para entrar", self.page("ana", "/comunidade/avisos"))
+        self.assertEqual(self.post("clara", "/comunidade/g/celula-centro/pedidos/3", acao="aprovar").status_code, 403)
+        self.post("ana", "/comunidade/g/celula-centro/pedidos/3", acao="aprovar")
+        self.assertIn("minha prova", self.page("beto", "/comunidade/g/celula-centro"))
+        self.assertIn("aceitou você no grupo", self.page("beto", "/comunidade/avisos"))
+        self.assertEqual(self.post("beto", "/comunidade/publicar", body="x", group="celula-centro").status_code, 303)
+
+    def test_secret_group_only_with_invite(self):
+        self.post("ana", "/comunidade/grupos/novo", kind="comunidade", name="Oracao Familia", privacy="secreta")
+        self.assertNotIn("Oracao Familia", self.page("beto", "/comunidade/grupos"))
+        self.assertEqual(self.c["beto"].get("/comunidade/g/oracao-familia").status_code, 404)
+        self.assertEqual(self.post("beto", "/comunidade/g/oracao-familia/entrar").status_code, 404)
+        code = self.group_code("oracao-familia")
+        self.assertEqual(self.c["beto"].get(f"/comunidade/g/oracao-familia?convite={code}").status_code, 200)
+        self.post("beto", "/comunidade/g/oracao-familia/entrar", convite=code)
+        self.assertIn("Oracao Familia", self.page("beto", "/comunidade/grupos"))
+        self.assertNotIn("Oracao Familia", self.page("clara", "/comunidade/u/beto?aba=sobre"))   # não vaza no perfil
+        self.post("ana", "/comunidade/g/oracao-familia/convite")
+        self.assertEqual(self.c["clara"].get(f"/comunidade/g/oracao-familia?convite={code}").status_code, 404)  # link antigo morre
+
+    def test_opening_a_group_and_pages_stay_public(self):
+        self.post("ana", "/comunidade/grupos/novo", kind="pagina", name="Igreja Teste", privacy="secreta")
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT privacy FROM groups WHERE slug='igreja-teste'").fetchone()[0], "publica")
+        self.post("ana", "/comunidade/grupos/novo", kind="comunidade", name="Estudo Quarta", privacy="fechada")
+        self.post("beto", "/comunidade/g/estudo-quarta/entrar")
+        self.assertEqual(self.post("beto", "/comunidade/g/estudo-quarta/privacidade", privacy="publica").status_code, 403)
+        self.post("ana", "/comunidade/g/estudo-quarta/privacidade", privacy="publica")
+        self.assertIn("Participando", self.page("beto", "/comunidade/g/estudo-quarta"))     # pedidos pendentes entram
+
 
 if __name__ == "__main__":
     unittest.main()
