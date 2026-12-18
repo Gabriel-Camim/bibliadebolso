@@ -555,7 +555,9 @@ def church_invite(slug):
     user = current_user()
     g, c = _church(db, slug)
     if not _staff(db, g, user):
-        abort(403)
+        # Quem recebeu o endereço desta tela (e não o link do convite) cai na página da igreja, com o caminho para entrar.
+        flash("Esta tela é da equipe da igreja. Para participar, use o botão “Sou membro desta igreja” abaixo.")
+        return redirect(url_for("social.group", slug=slug) + "#igreja", code=303)
     if not g["invite_code"]:
         with db:
             db.execute("UPDATE groups SET invite_code=? WHERE id=?", (secrets.token_urlsafe(9), g["id"]))
@@ -588,7 +590,7 @@ def church_qr(slug):
     db = get_db()
     g, _ = _church(db, slug)
     if not _staff(db, g, current_user()):
-        abort(403)
+        return redirect(url_for("social.group", slug=slug) + "#igreja", code=303)
     svg = _qr_svg(invite_url(g))
     if not svg:
         abort(404)

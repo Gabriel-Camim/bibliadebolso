@@ -108,7 +108,8 @@ class ChurchTest(unittest.TestCase):
             self.assertEqual(db.execute("SELECT role FROM group_members WHERE user_id=3 AND group_id=(SELECT id FROM groups WHERE slug=?)", (slug,)).fetchone()["role"], "mod")
         self.post("ana", f"/comunidade/g/{slug}/igreja/entrar", consentimento="1", convite=code)
         self.assertEqual(self.post("beto", f"/comunidade/g/{slug}/igreja/membros/2", acao="remover").status_code, 403)   # moderador não remove a dona
-        self.assertEqual(self.c["clara"].get(f"/comunidade/g/{slug}/igreja/convite").status_code, 403)
+        r = self.c["clara"].get(f"/comunidade/g/{slug}/igreja/convite")
+        self.assertEqual(r.status_code, 303); self.assertNotIn("convite", r.headers["Location"].split("#")[0].rsplit("/", 1)[-1])
 
     def test_profile_text_suggests_church(self):
         self.create()
