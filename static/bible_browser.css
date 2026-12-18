@@ -214,6 +214,11 @@
 @keyframes paper-turn {from {transform:rotateY(0deg)} to {transform:rotateY(var(--turn-angle))}}
 .turning-sheet .page-facsimile::after {content:"";position:absolute;inset:0;background:#2b1d0a;opacity:0;pointer-events:none;animation:paper-shade .62s ease-in-out both}
 @keyframes paper-shade {50% {opacity:.15}}
+/* Como a capa, a virada de folha não pode ser encurtada pela regra global
+   de menos movimento do site.css: sem ela a página troca de repente. */
+@media (prefers-reduced-motion:reduce) {
+  .turning-sheet,.turning-sheet .page-facsimile::after {animation-duration:.62s!important}
+}
 @media(min-width:761px) and (max-height:850px) {
   .main-shell:has(.scripture) {margin-top:1.05rem}
   .scripture-toolbar {margin-bottom:.8rem}
@@ -301,16 +306,25 @@
     animation-play-state:paused;
   }
 }
+@media (scripting:enabled) and (max-width:760px) {
+  .opening-leaf[data-cover-opening]:not([data-cover-visible]) > .book-intro {
+    animation-play-state:paused;
+  }
+}
 @media(max-width:760px) {
   /* Na edição de uma página, o capítulo já está impresso por baixo. Ao
      passar pela vertical, a capa sai pela margem esquerda, fora da folha. */
   .opening-leaf {display:contents}
   .hinged-volume .volume-sheets {overflow:clip;perspective:var(--cover-perspective);perspective-origin:left center}
+  /* A gravação fica na parte visível da tela, como no computador. Uma
+     perspectiva curta faz a capa girar como porta, e não só encolher. */
+  .hinged-volume {--cover-perspective:900px;--cover-duration:1.7s}
   .book-intro {
     z-index:2;inset:0;border-radius:4px;transform-origin:left center;transform:rotateY(-100deg);
+    align-content:start;grid-template-rows:min(100%,max(12rem,100svh - 18rem));
   }
   .opening-leaf[data-cover-opening] > .book-intro {
-    animation:open-mobile-cover var(--cover-duration) var(--cover-easing) both;
+    animation:open-mobile-cover var(--cover-duration) var(--cover-easing) .6s both;
   }
   .hinged-volume .volume-ribbon {right:24%;z-index:1}
 }
@@ -323,6 +337,13 @@
   /* A projeção paralela mantém as bordas horizontais e a altura da página
      constante. A capa chega ao mesmo encaixe por um único gesto suave. */
   .hinged-volume {--cover-perspective:none;--cover-duration:1.9s;--cover-easing:ease-in-out}
+  /* O site.css encurta toda animação para .01ms com !important quando o
+     sistema pede menos movimento (Windows com "Efeitos de animação"
+     desligado). Isso fazia a capa pular direto para aberta. A abertura
+     suave acima é a versão pensada para esse caso. */
+  .opening-leaf[data-cover-opening],.opening-leaf[data-cover-opening] > .book-intro {
+    animation-duration:var(--cover-duration)!important;
+  }
 }
 
 /* Folheador: barra para ir a qualquer das 8.558 páginas, virando várias folhas enquanto se arrasta. */
