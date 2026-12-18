@@ -14,7 +14,7 @@ from itsdangerous import BadData, URLSafeTimedSerializer
 
 from accounts import current_user, login_required
 from core import defer_write, csrf_token, get_db, query_many, write_one
-from corpus import verse_by_id
+from corpus import BOOKS, verse_by_id
 
 
 bp = Blueprint("library", __name__, url_prefix="/biblioteca")
@@ -162,11 +162,15 @@ def library_date(timestamp):
 @login_required
 def index():
     """A listagem já nasce limitada ao titular. Buscamos o texto no acervo oficial."""
-    tab = request.args.get("aba", "favoritos")
-    if tab not in {"favoritos", "historico"}:
+    tab = request.args.get("aba", "tudo")
+    if tab not in {"tudo", "favoritos", "historico"}:
         abort(404)
     db = get_db()
     user_id = current_user()["id"]
+    if tab == "tudo":
+        filled, empty = overview(db, current_user())
+        return render_template("library.html", tab=tab, sections=filled, invites=empty, entries=[], page=1,
+                               has_more=False, history_enabled=False)
     # Validamos a página antes do OFFSET, inclusive para URLs editadas à mão.
     page = request.args.get("pagina", default=1, type=int)
     if page < 1 or page > 1_000_000_000:
@@ -263,3 +267,282 @@ def clear_history():
         db.execute("DELETE FROM library_history WHERE user_id=?", (current_user()["id"],))
     flash("Seu histórico de leitura foi apagado.")
     return redirect(url_for("library.index", aba="historico"), code=303)
+
+
+# ───────── visão geral: tudo o que a pessoa guardou e fez, por tipo ─────────
+# Cada seção mostra a contagem real, até OVERVIEW_ITEMS itens recentes e o
+# endereço da página dona daquele conteúdo. As leituras vão todas juntas em
+# query_many (uma viagem no Turso) e cada uma é limitada ao titular da sessão.
+OVERVIEW_ITEMS = 3
+
+
+def _epoch(value):
+    """Segundos UTC a partir de inteiro, 'AAAA-MM-DD' ou 'AAAA-MM-DD HH:MM:SS'."""
+    if value is None or value == "":
+        return 0
+    if isinstance(value, (int, float)):
+        return int(value)
+    text = str(value).strip().replace("T", " ")[:19]
+    for pattern in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            moment = datetime.strptime(text, pattern)
+        except ValueError:
+            continue
+        # As datas sem hora são dias de Brasília; as com hora vêm de CURRENT_TIMESTAMP (UTC).
+        zone = BRASILIA if pattern == "%Y-%m-%d" else timezone.utc
+        return int(moment.replace(tzinfo=zone).timestamp())
+    return 0
+
+
+def _clip(text, limit=120):
+    text = " ".join((text or "").split())
+    return text if len(text) <= limit else text[:limit - 1].rstrip(" ,.;:") + "…"
+
+
+@bp.app_template_filter("library_when")
+def library_when(timestamp):
+    """Data curta para a visão geral: hoje, ontem ou dia/mês (com ano se for outro)."""
+    if not timestamp:
+        return ""
+    moment = datetime.fromtimestamp(timestamp, BRASILIA)
+    today = datetime.now(BRASILIA).date()
+    if moment.date() == today:
+        return "hoje"
+    if moment.date() == today - timedelta(days=1):
+        return "ontem"
+    return moment.strftime("%d/%m" if moment.year == today.year else "%d/%m/%Y")
+
+
+def _community_on():
+    try:
+        import community
+        return community.visible()
+    except Exception:       # comunidade fora do ar não derruba a biblioteca
+        return False
+
+
+def overview(db, user):
+    """Seções da aba Tudo, da mais usada recentemente para a menos; vazias à parte."""
+    import friends
+    import notebook_html
+    from achievements import medal
+    from reading_plans import PLANS
+    uid = user["id"]
+    limit = OVERVIEW_ITEMS
+    community_on = _community_on()
+    today_brt = datetime.now(BRASILIA).date().isoformat()
+    statements = {
+        "fav_n": ("SELECT count(*), max(saved_at) FROM library_favorites WHERE user_id=?", (uid,)),
+        "fav": ("""SELECT verse_id, saved_at, drawn_at FROM library_favorites WHERE user_id=?
+                   ORDER BY saved_at DESC, verse_id DESC LIMIT ?""", (uid, limit)),
+        "note_n": ("SELECT count(*), max(updated_at) FROM bible_notes WHERE user_id=?", (uid,)),
+        "note": ("""SELECT id, book, chapter, start_verse, end_verse, title, body, excerpt, color, updated_at
+                    FROM bible_notes WHERE user_id=? ORDER BY updated_at DESC, id DESC LIMIT ?""", (uid, limit)),
+        "page_n": ("SELECT count(*), max(updated) FROM notebook_pages WHERE user_id=?", (uid,)),
+        "page": ("""SELECT id, title, about, substr(content, 1, 1200) AS content, updated FROM notebook_pages
+                    WHERE user_id=? ORDER BY updated DESC, id DESC LIMIT ?""", (uid, limit)),
+        "trail_days": ("SELECT plan_slug, count(*) FROM reading_plan_days WHERE user_id=? GROUP BY plan_slug", (uid,)),
+        "trail_last": ("""SELECT substr(ref, 1, instr(ref, ':') - 1), max(day) FROM journey_events
+                          WHERE user_id=? AND kind='plan_day' GROUP BY 1""", (uid,)),
+        "trail_notes": ("SELECT plan_slug, count(*) FROM trail_notes WHERE user_id=? AND body<>'' GROUP BY plan_slug", (uid,)),
+        "memo_n": ("""SELECT count(*), coalesce(sum(box>=5),0), coalesce(sum(due_day<=?),0), max(added_day)
+                      FROM memo_cards WHERE user_id=?""", (today_brt, uid)),
+        "memo": ("""SELECT verse_id, box, due_day FROM memo_cards WHERE user_id=?
+                    ORDER BY added_day DESC, verse_id DESC LIMIT ?""", (uid, limit)),
+        "study_n": ("""SELECT count(*), max(updated_at) FROM study_chats c WHERE c.user_id=?
+                       AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)""", (uid,)),
+        "study": ("""SELECT c.id, c.reference, c.updated_at,
+                            (SELECT substr(t.question,1,140) FROM study_turns t WHERE t.chat_id=c.id ORDER BY t.id LIMIT 1) AS question,
+                            (SELECT count(*) FROM study_turns t WHERE t.chat_id=c.id) AS turns
+                     FROM study_chats c WHERE c.user_id=? AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)
+                     ORDER BY c.updated_at DESC, c.id DESC LIMIT ?""", (uid, limit)),
+        "prayer_n": ("""SELECT count(*), coalesce(sum(kind='pedido' AND answered_at IS NULL),0),
+                               coalesce(sum(answered_at IS NOT NULL),0), max(created)
+                        FROM prayer_journal WHERE user_id=?""", (uid,)),
+        "prayer": ("""SELECT id, kind, person, body, created, answered_at FROM prayer_journal WHERE user_id=?
+                      ORDER BY created DESC, id DESC LIMIT ?""", (uid, limit)),
+        "medal_n": ("SELECT count(*), max(unlocked_at) FROM user_achievements WHERE user_id=?", (uid,)),
+        "medal": ("""SELECT slug, unlocked_at FROM user_achievements WHERE user_id=?
+                     ORDER BY unlocked_at DESC, slug LIMIT ?""", (uid, limit + 3)),
+        "consent": ("SELECT 1 FROM library_history_consent WHERE user_id=?", (uid,)),
+        "hist_n": ("""SELECT count(*), max(occurred_at) FROM library_history h WHERE h.user_id=?
+                      AND EXISTS(SELECT 1 FROM library_history_consent c WHERE c.user_id=h.user_id)""", (uid,)),
+        "hist": ("""SELECT verse_id, kind, occurred_at FROM library_history h WHERE h.user_id=?
+                    AND EXISTS(SELECT 1 FROM library_history_consent c WHERE c.user_id=h.user_id)
+                    ORDER BY occurred_at DESC, id DESC LIMIT ?""", (uid, limit)),
+    }
+    if community_on:
+        # As mesmas condições de uma publicação aberta: não oculta, grupo visível, público certo e sem bloqueio.
+        visible = ("p.hidden=0 AND (p.group_id IS NULL OR EXISTS(SELECT 1 FROM groups gx WHERE gx.id=p.group_id AND gx.hidden=0)) AND "
+                   + friends.VISIBLE_SQL)
+        args = friends.visible_args(user)
+        statements["saved_n"] = (f"""SELECT count(*), max(s.created) FROM post_saves s JOIN posts p ON p.id=s.post_id
+                                     WHERE s.user_id=? AND {visible}""", (uid, *args))
+        statements["saved"] = (f"""SELECT p.id, p.body, p.verse_id, s.created,
+                                          COALESCE(NULLIF(pr.display_name,''), u.name) AS author
+                                   FROM post_saves s JOIN posts p ON p.id=s.post_id JOIN users u ON u.id=p.user_id
+                                   LEFT JOIN user_profiles pr ON pr.user_id=p.user_id
+                                   WHERE s.user_id=? AND {visible} ORDER BY s.created DESC, p.id DESC LIMIT ?""",
+                               (uid, *args, limit))
+        course_ok = ("c.status<>'rascunho' AND EXISTS(SELECT 1 FROM groups gc WHERE gc.id=c.group_id AND gc.hidden=0)")
+        statements["course_n"] = (f"""SELECT count(*), max(e.created) FROM course_enrollments e JOIN courses c ON c.id=e.course_id
+                                      WHERE e.user_id=? AND {course_ok}""", (uid,))
+        statements["course"] = (f"""SELECT c.id, c.title, e.created, e.finished,
+                                           (SELECT count(*) FROM course_lessons l WHERE l.course_id=c.id) AS lessons,
+                                           (SELECT count(*) FROM course_progress cp WHERE cp.user_id=e.user_id AND cp.course_id=c.id AND cp.done=1) AS done
+                                    FROM course_enrollments e JOIN courses c ON c.id=e.course_id
+                                    WHERE e.user_id=? AND {course_ok} ORDER BY e.created DESC LIMIT ?""", (uid, limit))
+    keys = list(statements)
+    results = dict(zip(keys, query_many(db, statements.values())))
+    one = {k: results[k].fetchone() for k in keys if k.endswith("_n") or k == "consent"}
+    many = {k: results[k].fetchall() for k in keys if k not in one}
+
+    sections = []
+
+    def add(key, title, count, items, more_url, more_label, last, summary="", invite=None):
+        sections.append(dict(key=key, title=title, count=count, rows=items, more_url=more_url,
+                             more_label=more_label, last=_epoch(last), summary=summary, invite=invite))
+
+    # Caderno
+    pages = []
+    for row in many["page"]:
+        lead = notebook_html.plain(row["content"], 140) if row["content"] is not None else _clip(row["about"], 140)
+        pages.append(dict(title=row["title"] or "Página sem título", text=lead,
+                          url=url_for("caderno.page", page_id=row["id"]), when=row["updated"], meta="Editada"))
+    add("caderno", "Caderno", one["page_n"][0], pages, url_for("caderno.index"), "Abrir o caderno", one["page_n"][1],
+        invite=("Escreva sua primeira página", url_for("caderno.index"),
+                "Junte passagens, marcações e respostas das trilhas num texto seu."))
+
+    # Marcações na Bíblia
+    from notebook import chapter_url, reference
+    notes = []
+    for row in many["note"]:
+        if row["book"] not in BOOKS:
+            continue
+        ref = reference(row["book"], row["chapter"], row["start_verse"], row["end_verse"])
+        own = " — ".join(part for part in (row["title"].strip(), row["body"].strip()) if part)
+        notes.append(dict(title=ref, color=row["color"], quote=_clip(row["excerpt"], 150), text=_clip(own, 140),
+                          when=row["updated_at"], meta="Marcada" if row["color"] != "none" else "Marca-página",
+                          url=chapter_url(row["book"], row["chapter"], row["start_verse"])))
+    add("marcacoes", "Marcações na Bíblia", one["note_n"][0], notes, url_for("caderno.marks"), "Ver todas as marcações",
+        one["note_n"][1], invite=("Marque um versículo", url_for("bible.index"),
+                                  "Selecione um trecho na Bíblia para destacar com cor e nota."))
+
+    # Favoritos
+    favorites = []
+    for row in many["fav"]:
+        verse = verse_by_id(row["verse_id"])
+        favorites.append(dict(title=verse["reference"] if verse else "Passagem indisponível nesta edição",
+                              quote=_clip(verse["text"], 160) if verse else "", verse_id=row["verse_id"] if verse else None,
+                              url=url_for("bible.locate", verse_id=row["verse_id"]) if verse else None,
+                              when=row["saved_at"], drawn_at=row["drawn_at"], saved_at=row["saved_at"]))
+    add("favoritos", "Versículos favoritos", one["fav_n"][0], favorites, url_for("library.index", aba="favoritos"),
+        "Ver todos os favoritos", one["fav_n"][1],
+        invite=("Salve um versículo", url_for("reader"), "Na leitura, toque em Favoritar para guardar a passagem aqui."))
+
+    # Trilhas: progresso por trilha, da tocada mais recentemente para a mais antiga.
+    days = {slug: n for slug, n in many["trail_days"] if slug in PLANS}
+    touched = {slug: day for slug, day in many["trail_last"]}
+    answers = {slug: n for slug, n in many["trail_notes"] if slug in PLANS}
+    trails = []
+    for slug in sorted(set(days) | set(answers), key=lambda s: (touched.get(s) or "", days.get(s, 0)), reverse=True):
+        plan = PLANS[slug]
+        done, total = days.get(slug, 0), len(plan.readings)
+        state = "Concluída" if done >= total else f"{done} de {total} dias"
+        extra = f" · {answers[slug]} resposta{'s' if answers[slug] != 1 else ''} no caderno" if answers.get(slug) else ""
+        trails.append(dict(title=plan.title, meta=state + extra, progress=(done, total),
+                           url=url_for("reading_plans.detail", slug=slug), when=_epoch(touched.get(slug))))
+    finished = sum(1 for t in trails if t["progress"][0] >= t["progress"][1])
+    going = sum(1 for t in trails if 0 < t["progress"][0] < t["progress"][1])
+    summary = ", ".join(part for part in (
+        f"{going} em andamento" if going else "", f"{finished} concluída{'s' if finished != 1 else ''}" if finished else "") if part)
+    add("trilhas", "Trilhas", len(trails), trails[:limit],
+        url_for("reading_plans.index", estante="andamento") if going else url_for("reading_plans.index"), "Ver trilhas",
+        max(touched.values(), default=None), summary=summary,
+        invite=("Comece uma trilha", url_for("reading_plans.index"), "Leituras curtas por tema, com pergunta e prática para cada dia."))
+
+    # Memorizar
+    memo_total, memo_known, memo_due, memo_last = one["memo_n"]
+    cards = []
+    for row in many["memo"]:
+        verse = verse_by_id(row["verse_id"])
+        if verse:
+            cards.append(dict(title=verse["reference"], quote=_clip(verse["text"], 120),
+                              meta="Já decorado" if row["box"] >= 5 else ("Revisar hoje" if row["due_day"] <= today_brt else f"Caixa {row['box'] + 1} de 5"),
+                              url=url_for("bible.locate", verse_id=row["verse_id"])))
+    summary = ", ".join(part for part in (
+        f"{memo_due} para revisar hoje" if memo_due else "", f"{memo_known} já decorado{'s' if memo_known != 1 else ''}" if memo_known else "") if part)
+    add("memorizar", "Versículos para memorizar", memo_total, cards, url_for("journey.memorize"),
+        "Revisar agora" if memo_due else "Abrir memorizar", memo_last, summary=summary,
+        invite=("Decore um versículo", url_for("journey.memorize"), "Revisões espaçadas, poucos minutos por dia."))
+
+    # Estudo guiado com IA
+    chats = [dict(title=_clip(row["question"], 90) or row["reference"], meta=f"{row['reference']} · {row['turns']} pergunta{'s' if row['turns'] != 1 else ''}",
+                  url=url_for("study.chat", chat_id=row["id"]), when=_epoch(row["updated_at"])) for row in many["study"]]
+    add("estudo", "Estudos guiados", one["study_n"][0], chats, url_for("study.history"), "Ver todas as conversas",
+        one["study_n"][1], invite=("Estude uma passagem com a IA", url_for("study.index"),
+                                   "Pergunte sobre contexto, significado e aplicação de um versículo."))
+
+    # Publicações salvas na comunidade
+    if community_on:
+        saved = []
+        for row in many["saved"]:
+            verse = verse_by_id(row["verse_id"]) if row["verse_id"] else None
+            text = _clip(row["body"], 140) or (verse["reference"] if verse else "Publicação")
+            saved.append(dict(title=text, meta=f"de {row['author']}", url=url_for("social.post_page", post_id=row["id"]),
+                              when=row["created"]))
+        add("salvos", "Publicações salvas", one["saved_n"][0], saved, url_for("social.feed", aba="salvos"),
+            "Ver todas as salvas", one["saved_n"][1],
+            invite=("Salve publicações da comunidade", url_for("social.feed"), "Toque em Salvar numa publicação para reler depois."))
+        courses = []
+        for row in many["course"]:
+            state = "Concluído" if row["finished"] else f"{row['done']} de {row['lessons']} aulas"
+            courses.append(dict(title=row["title"], meta=state, url=url_for("social.course", course_id=row["id"]),
+                                when=row["created"], progress=(row["done"], row["lessons"] or 0)))
+        add("cursos", "Cursos", one["course_n"][0], courses, courses[0]["url"] if courses else None, "", one["course_n"][1])
+
+    # Diário de oração
+    prayer_total, prayer_open, prayer_answered, prayer_last = one["prayer_n"]
+    kinds = {"pedido": "Pedido", "gratidao": "Gratidão", "nota": "Nota"}
+    prayers = [dict(title=_clip(row["body"], 110),
+                    meta=kinds.get(row["kind"], "Nota") + (f" · por {_clip(row['person'], 40)}" if row["person"] else "")
+                    + (" · respondido" if row["answered_at"] else ""),
+                    url=url_for("prayer.journal"), when=row["created"]) for row in many["prayer"]]
+    summary = ", ".join(part for part in (
+        f"{prayer_open} pedido{'s' if prayer_open != 1 else ''} em aberto" if prayer_open else "",
+        f"{prayer_answered} respondido{'s' if prayer_answered != 1 else ''}" if prayer_answered else "") if part)
+    add("oracao", "Diário de oração", prayer_total, prayers, url_for("prayer.journal"), "Abrir o diário", prayer_last,
+        summary=summary, invite=("Anote um pedido de oração", url_for("prayer.journal"),
+                                 "Pedidos, gratidões e respostas ficam guardados só para você."))
+
+    # Conquistas
+    medals = []
+    for row in many["medal"]:
+        info = medal(row["slug"])
+        if info and len(medals) < limit:
+            medals.append(dict(title=info["title"], meta=info["tier_name"], text=info["text"],
+                               url=url_for("achievements.detail", slug=row["slug"]), when=_epoch(row["unlocked_at"])))
+    add("conquistas", "Conquistas", one["medal_n"][0], medals, url_for("achievements.page"), "Ver todas as conquistas",
+        one["medal_n"][1], invite=("Veja as conquistas", url_for("achievements.page"),
+                                   "Insígnias por constância, leitura, estudo e comunidade."))
+
+    # Histórico de leitura, somente com a autorização registrada.
+    consent = one["consent"] is not None
+    if consent:
+        readings = []
+        for row in many["hist"]:
+            verse = verse_by_id(row["verse_id"])
+            readings.append(dict(title=verse["reference"] if verse else "Passagem indisponível nesta edição",
+                                 meta="Sorteado" if row["kind"] == "draw" else "Aberto no navegador",
+                                 url=url_for("bible.locate", verse_id=row["verse_id"]) if verse else None, when=row["occurred_at"]))
+        add("historico", "Histórico de leitura", one["hist_n"][0], readings, url_for("library.index", aba="historico"),
+            "Ver histórico completo", one["hist_n"][1],
+            invite=("Sorteie um versículo", url_for("reader"), "Suas próximas leituras aparecem aqui."))
+    else:
+        add("historico", "Histórico de leitura", 0, [], None, "", None,
+            invite=("Ativar o histórico de leitura", url_for("library.index", aba="historico"),
+                    "Opcional: só começa a registrar depois da sua autorização."))
+
+    filled = sorted((s for s in sections if s["count"]), key=lambda s: (s["last"], s["count"]), reverse=True)
+    empty = [s for s in sections if not s["count"] and s["invite"]]
+    return filled, empty
