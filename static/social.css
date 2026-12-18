@@ -131,7 +131,9 @@
 .sp-aud { display: inline-flex; align-items: center; gap: .2rem; }
 
 /* perfil */
-.pf-top { border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow: hidden; }
+.pf-top { border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); overflow: visible; }
+.pf-top > .pf-cover { border-radius: calc(1rem - 1px) calc(1rem - 1px) 0 0; overflow: hidden; }
+.pf-top .sp-menu { z-index: 20; }
 .pf-cover { aspect-ratio: 3 / 1; max-height: 15rem; width: 100%; background:
   radial-gradient(120% 140% at 85% 0%, color-mix(in srgb, var(--gold) 45%, transparent), transparent 60%),
   linear-gradient(160deg, var(--forest-2), var(--forest)); }
@@ -748,3 +750,9 @@
 .grp-events a { display: grid; gap: .1rem; padding: .55rem .7rem; border: 1px solid var(--line, #ddd5bc); border-radius: .7rem; color: var(--ink, #1f2a22); text-decoration: none; }
 .grp-events a:hover { border-color: var(--gold, #b07a2a); }
 .grp-events small { color: var(--muted, #5d6455); }
+.pf-friends .sp-menu { right: auto; left: 0; }
+.pf-report { margin: 1.5rem 0 .5rem; font-size: .9rem; color: var(--muted); }
+.pf-report summary { cursor: pointer; text-decoration: underline; width: fit-content; }
+.pf-report form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+.pf-report input { flex: 1 1 12rem; min-width: 0; }
+@media (max-width: 34rem) { .pf-act .sp-more > .sp-menu { right: auto; left: 0; } }

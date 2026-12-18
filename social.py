@@ -124,6 +124,8 @@ def init_social(db):
     notebook.init_social(db)
     import share
     share.init(db)
+    moderation.init(db)
+    hoje_social.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -474,6 +476,8 @@ def feed():
         pinned = _pinned(db, user, "feed", "1=1", ())
     if pinned:
         where, params = "p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='feed')", ()
+    if user and tab != "salvos":         # silenciados somem do feed (continuam no perfil e nos grupos)
+        where, params = (f"({where}) AND " if where else "") + moderation.MUTE_SQL, (*params, user["id"])
     posts, more = _posts(db, user, where, params, before, listing=listing)
     verse = None
     if request.args.get("versiculo", type=int):
@@ -740,7 +744,7 @@ def delete_comment(comment_id):
 @login_required
 def flag(kind, target_id):
     gate()
-    table = {"post": "posts", "comment": "post_comments", "grupo": "groups"}.get(kind)
+    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
     flash("Denúncia recebida. Obrigado por cuidar da comunidade." if report(kind, target_id, request.form.get("reason"), request.form.get("note"))
@@ -804,7 +808,8 @@ def profile(handle):
             import gallery
             albums = gallery.preview(db, "perfil", person["user_id"])
     church_list = churches.churches_of(db, person["user_id"], user)
-    return render_template("social_profile.html", person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
+    is_muted = bool(user and relation != "eu" and moderation.muted(db, user["id"], person["user_id"]))
+    return render_template("social_profile.html", is_muted=is_muted, person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
                            social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos, albums=albums,
                            open_profile=open_profile, journey=journey_box)
@@ -1106,8 +1111,9 @@ def group(slug):
         waiting = db.execute("""SELECT p.id, p.body, p.kind, p.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
                                 LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=2 ORDER BY p.id LIMIT 30""", (g["id"],)).fetchall()
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
+    reports = moderation.group_reports(db, g["id"]) if _staff(member) else []
     can_post = _can_post(g, member, details["post_mode"], _church_member(db, g, user))
-    return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
+    return render_template("social_group.html", reports=reports, grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
                            tab=tab, listing=listing, pinned=pinned,
                            courses_on=g["kind"] == "pagina" and (_staff(member) or courses.has_courses(db, g["id"])),
                            cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
@@ -1272,3 +1278,5 @@ import chat  # noqa: E402,F401  (mensagens diretas entre amigos 16+)
 import notebook  # noqa: E402,F401  (caderno: publicar uma página no feed)
 import share  # noqa: E402,F401  (compartilhar qualquer parte do site no feed)
 import cite  # noqa: E402,F401  (citar o acervo do site no chat)
+import moderation  # noqa: E402  (denúncias para a equipe certa, suspensão e silenciar)
+import hoje_social  # noqa: E402  (o versículo do dia vivido com amigos e grupos)

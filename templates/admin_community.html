@@ -12,15 +12,30 @@
     <button class="button primary" type="submit">Salvar</button>
   </form>
   <h2>Denúncias abertas</h2>
-  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivo</th><th>Quem</th><th></th></tr></thead><tbody>
-    {% for r in reports %}<tr><td>{{ r.created|dia }}</td>
-      <td>{% if r.kind == 'event' %}<a href="{{ url_for('events.detail', event_id=r.target_id) }}">{{ r.event_title or ('evento ' ~ r.target_id) }}</a>{% elif r.kind == 'post' %}<a href="{{ url_for('social.post_page', post_id=r.target_id) }}">Publicação {{ r.target_id }}</a><br><small>{{ r.snippet }}</small>{% elif r.kind == 'comment' %}Comentário {{ r.target_id }}<br><small>{{ r.snippet }}</small>{% elif r.kind == 'mensagem' %}Mensagem privada {{ r.target_id }}<br><small>Só o trecho denunciado aparece abaixo.</small>{% else %}Grupo: {{ r.snippet }}{% endif %}</td>
-      <td>{{ reasons.get(r.reason, r.reason) }}{% if r.note %}<br><small>{{ r.note }}</small>{% endif %}</td><td>{{ r.reporter }}</td>
-      <td><form method="post" style="display:flex;gap:.4rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        {% if r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
-        {% else %}<input type="hidden" name="target" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_{{ r.kind }}">{{ 'Remover' if r.kind == 'mensagem' else 'Ocultar' }}</button>{% endif %}
-        <input type="hidden" name="id" value="{{ r.id }}"><button class="button secondary" name="action" value="resolve">Resolvida</button></form></td></tr>
+  <p>Uma linha por conteúdo. Com 3 denúncias de pessoas diferentes, publicação, comentário ou reflexão some sozinho e espera a sua decisão (marcado como <b>oculto até decidir</b>). Quem denunciou é avisado quando o conteúdo sai.</p>
+  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivos</th><th>Autor</th><th></th></tr></thead><tbody>
+    {% set labels = {'post': 'Publicação', 'comment': 'Comentário', 'reflexao': 'Reflexão do dia', 'grupo': 'Grupo', 'event': 'Evento', 'mensagem': 'Mensagem privada', 'perfil': 'Perfil'} %}
+    {% for r in reports %}<tr><td>{{ r.last|dia }}</td>
+      <td>{% if r.link %}<a href="{{ r.link }}">{{ labels.get(r.kind, r.kind) }}</a>{% else %}{{ labels.get(r.kind, r.kind) }}{% endif %}{% if r.group_name %} · em {{ r.group_name }}{% endif %}
+        {% if r.outcome == 'auto' %}<br><b>oculto até decidir</b>{% endif %}{% if r.snippet %}<br><small>{{ r.snippet }}</small>{% endif %}{% if r.kind == 'mensagem' %}<br><small>Só a mensagem denunciada aparece aqui.</small>{% endif %}</td>
+      <td>{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %}<br><small>{{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.notes %} · {{ r.notes }}{% endif %}</small></td>
+      <td>{{ r.author or '—' }}{% if r.banned %}<br><small>suspenso</small>{% endif %}</td>
+      <td><form method="post" style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
+        {% if r.kind in ('post', 'comment', 'reflexao') %}<button class="button secondary" name="action" value="retirar">Retirar</button>
+        {% elif r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
+        {% elif r.kind == 'mensagem' %}<button class="button secondary" name="action" value="hide_mensagem">Remover</button>
+        {% elif r.kind == 'grupo' %}<button class="button secondary" name="action" value="hide_group">Ocultar grupo</button>{% endif %}
+        <button class="button secondary" name="action" value="manter">{{ 'Devolver e encerrar' if r.outcome == 'auto' else 'Manter' }}</button>
+        {% if r.author_id and not r.banned %}<input type="hidden" name="user" value="{{ r.author_id }}">
+          <select name="dias" aria-label="Prazo da suspensão">{% for k, label in ban_days.items() %}<option value="{{ k }}" {{ 'selected' if k == '7' }}>{{ label }}</option>{% endfor %}</select>
+          <button class="button secondary" name="action" value="suspender" onclick="return confirm('Suspender {{ r.author }}? A pessoa continua lendo, mas não publica, não comenta e não manda mensagens.')">Suspender autor</button>{% endif %}
+      </form></td></tr>
     {% else %}<tr><td colspan="5">Nenhuma denúncia aberta.</td></tr>{% endfor %}</tbody></table></div>
+  <h2>Suspensões em vigor</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Pessoa</th><th>Até</th><th>Motivo</th><th></th></tr></thead><tbody>
+    {% for b in bans %}<tr><td>{{ b.name }}</td><td>{{ 'sem prazo' if b.until == 0 else (b.until|dia) }}</td><td>{{ b.reason or '—' }}</td>
+      <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user" value="{{ b.user_id }}"><button class="button secondary" name="action" value="liberar">Encerrar suspensão</button></form></td></tr>
+    {% else %}<tr><td colspan="4">Ninguém suspenso.</td></tr>{% endfor %}</tbody></table></div>
   <h2>Últimos eventos</h2>
   <div class="card"><table class="admin-table"><thead><tr><th>Data</th><th>Evento</th><th>Organizador</th><th>Confirmados</th><th>Situação</th><th></th></tr></thead><tbody>
     {% for e in events %}<tr><td>{{ e.starts_at|dia }}</td><td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td><td>{{ e.organizer }}</td><td>{{ e.going }}</td>

@@ -2,8 +2,10 @@
 {% block title %}Hoje · bibliadebolso.com{% endblock %}
 {% block description %}Um versículo, três pequenas missões e um minuto de oração por dia para manter o hábito de ler a Bíblia.{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='hoje.css') }}">{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='hoje.css') }}">
+{% if g.user and community_on() %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}">{% endif %}{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>
+{% if g.user and community_on() %}<script defer src="{{ url_for('static', filename='hoje_social.js') }}"></script>{% endif %}{% endblock %}
 {% block content %}
 <div class="page-head">
   <div><span class="tag">{{ icon('calendar',14) }} {{ today.strftime('%d/%m/%Y') }}</span>
@@ -52,6 +54,7 @@
       <p class="muted">Escolha um sentimento e receba passagens para ele, com uma reflexão e um passo pequeno.</p>
       <div class="mood-grid">{% for m in moods %}<a class="mood-chip" href="{{ url_for('journey.mood', slug=m[0]) }}"><span aria-hidden="true">{{ m[2] }}</span>{{ m[1] }}</a>{% endfor %}</div>
     </section>
+    {% if g.user and community_on() %}<div id="hoje-amigos" class="hoje-social-slot" data-hoje-social="{{ url_for('social.hoje_part') }}"></div>{% endif %}
   </div>
 
   <aside class="stack">

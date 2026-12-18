@@ -4,7 +4,7 @@
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
 {% if church %}{% set section = 'igrejas' %}{% endif %}
-{% block community_head %}{% if church and church.c.lat is not none %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}">{% if church and church.c.lat is not none %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}{% endblock %}
 {% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block main %}
 <section class="sp">
@@ -52,7 +52,13 @@
       {% if details.rule_texts %}<details class="gp-rules"><summary>Regras do grupo ({{ details.rule_texts|length }})</summary><ol>{% for r in details.rule_texts %}<li>{{ r }}</li>{% endfor %}</ol></details>{% endif %}
     </section>{% endif %}
     {% if church %}{% include '_church.html' %}{% endif %}
-    {% if staff and (pending or waiting or (grp.kind != 'pagina' and invite)) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
+    {% if staff and (pending or waiting or reports or (grp.kind != 'pagina' and invite)) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
+      {% if reports %}<h2 id="moderacao">Denúncias ({{ reports|length }})</h2>
+        <p class="sp-note">Só o que foi publicado aqui. Retirar esconde o conteúdo e avisa quem denunciou; manter encerra a denúncia.</p>
+        <ul class="sp-people">{% for r in reports %}<li><div class="sp-person"><div class="sp-who"><span class="sp-name">{{ 'Publicação' if r.kind == 'post' else 'Comentário' }} · {{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.outcome == 'auto' %} · oculto até decidir{% endif %}</span>
+          <span class="gp-answer">{{ (r.snippet or '')|truncate(200) }}</span><span class="sp-meta">{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %} · <a href="{{ url_for('social.post_page', post_id=r.post_id) }}">ver</a></span></div>
+          <div class="sp-person-act"><form method="post" action="{{ url_for('social.group_report_action', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
+            <button class="button primary" name="acao" value="retirar">Retirar</button><button class="button secondary" name="acao" value="manter">Manter</button></form></div></div></li>{% endfor %}</ul>{% endif %}
       {% if pending %}<h2>Pedidos para entrar ({{ pending|length }})</h2>
         <ul class="sp-people">{% for x in pending %}<li><div class="sp-person">{{ avatar(x.id, x.name, x.av, 'md') }}<div class="sp-who"><span class="sp-name">{{ x.name }}</span>{% if x.handle %}<span class="sp-meta">@{{ x.handle }}</span>{% endif %}{% for q, a in x.answers %}<span class="gp-answer"><b>{{ q }}</b> {{ a or '(sem resposta)' }}</span>{% endfor %}</div>
           <div class="sp-person-act"><form method="post" action="{{ url_for('social.answer_request', slug=grp.slug, user_id=x.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary" name="acao" value="aprovar">Aprovar</button><button class="button secondary" name="acao" value="recusar">Recusar</button></form></div></div></li>{% endfor %}</ul>{% endif %}
@@ -70,6 +76,14 @@
       {% if agenda %}<ul class="grp-events">{% for ev in agenda %}<li><a href="{{ url_for('events.detail', event_id=ev.id) }}"><small>{{ quando_evento(ev.starts_at) }}</small><strong>{{ ev.title }}</strong><small>{{ 'Online' if ev.online else ev.place }}{% if ev.going %} · {{ ev.going }} confirmado{{ '' if ev.going == 1 else 's' }}{% endif %}</small></a></li>{% endfor %}</ul>
       {% else %}<p class="sp-note">Nenhum evento marcado. Eventos criados em nome {{ 'da igreja' if church else 'do grupo' }} aparecem aqui.</p>{% endif %}
     </section>{% endif %}
+    {% set today_box = group_today(grp.id) if member else None %}
+    {% if today_box %}{% from '_reflection.html' import reflection %}<section class="grp-today" aria-labelledby="grp-today-title">
+      <header><h2 id="grp-today-title">Hoje {{ 'na igreja' if church else 'no grupo' }}</h2><a href="{{ url_for('journey.hoje') }}#hoje-amigos">Abrir o Hoje</a></header>
+      <blockquote>{{ today_box.verse.text|truncate(220) }}<cite>{{ today_box.verse.reference }}</cite></blockquote>
+      <p class="sp-note">{% if today_box.read %}{{ today_box.read }} membro{{ '' if today_box.read == 1 else 's' }} {{ 'leu' if today_box.read == 1 else 'leram' }} o versículo hoje.{% else %}Ninguém {{ 'da igreja' if church else 'do grupo' }} leu o versículo ainda hoje.{% endif %}
+        Escreva sua reflexão no Hoje e escolha mostrar {{ 'à igreja' if church else 'ao grupo' }}.</p>
+      {% if today_box.reflections %}<ul class="hs-list" aria-label="Reflexões de hoje">{% for r in today_box.reflections %}{{ reflection(r, reasons, show_group=False) }}{% endfor %}</ul>{% endif %}
+    </section>{% endif %}
     {% if can_post %}{% include '_composer.html' %}{% if details.post_mode == 'aprovacao' and not staff %}<p class="sp-note">A equipe aprova as publicações antes de aparecerem.</p>{% endif %}
     {% elif church and details.post_mode != 'equipe' %}<p class="sp-note">Os membros confirmados da igreja também publicam aqui. Registre-se como membro no quadro acima.</p>
     {% elif grp.kind == 'pagina' %}<p class="sp-note">Nesta página só a equipe publica. As novidades aparecem aqui e no seu feed, em Amigos e grupos.</p>
@@ -84,4 +98,4 @@
     {% endif %}
   </div></section>
 {% endblock %}
-{% block community_scripts %}{% if church and church.c.lat is not none %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endif %}{% endblock %}
+{% block community_scripts %}<script defer src="{{ url_for('static', filename='hoje_social.js') }}"></script>{% if church and church.c.lat is not none %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endif %}{% endblock %}

@@ -56,7 +56,8 @@ def init_friends(db):
         CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, id DESC);
     """)
     have = {r["name"] for r in db.execute("PRAGMA table_info(social_prefs)")}
-    for column, ddl in (("birthdate", "TEXT"), ("birthday_visibility", "TEXT NOT NULL DEFAULT 'amigos'"), ("cover_media", "TEXT")):
+    for column, ddl in (("birthdate", "TEXT"), ("birthday_visibility", "TEXT NOT NULL DEFAULT 'amigos'"), ("cover_media", "TEXT"),
+                        ("share_today", "INTEGER NOT NULL DEFAULT 1")):
         if column not in have:
             db.execute(f"ALTER TABLE social_prefs ADD COLUMN {column} {ddl}")
 
@@ -118,11 +119,11 @@ def mutual_count(db, x, y):
 def prefs(db, user_id):
     row = db.execute("SELECT * FROM social_prefs WHERE user_id=?", (user_id,)).fetchone()
     return dict(row) if row else {"user_id": user_id, "who_can_request": "todos", "friends_list": "amigos", "allow_followers": 0,
-                                  "birthdate": None, "birthday_visibility": "amigos", "cover_media": None}
+                                  "birthdate": None, "birthday_visibility": "amigos", "cover_media": None, "share_today": 1}
 
 
 def set_pref(db, user_id, column, value):
-    assert column in {"birthdate", "birthday_visibility", "cover_media"}
+    assert column in {"birthdate", "birthday_visibility", "cover_media", "share_today"}
     with db:
         db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (user_id,))
         db.execute(f"UPDATE social_prefs SET {column}=? WHERE user_id=?", (value, user_id))
@@ -404,7 +405,10 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
              "igreja_cargo": "registrou o seu cargo na igreja",
              "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
-             "evento_cancelado": "foi cancelado pela organização."}
+             "evento_cancelado": "foi cancelado pela organização.",
+             "denuncia_ok": "A equipe analisou a sua denúncia e retirou o conteúdo. Obrigado por cuidar da comunidade.",
+             "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
+             "hoje_amem": "disse Amém à sua reflexão de hoje"}
 
 
 @bp.get("/comunidade/avisos")
@@ -482,7 +486,7 @@ def age_page():
     return render_template("social_age.html", blocked=False, error=error, next_url=target, min_age=MIN_AGE)
 
 
-_AGE_FREE = {"friends.age_page", "social.media", "social.media_mini", "social.photo"}
+_AGE_FREE = {"friends.age_page", "social.hoje_part", "social.media", "social.media_mini", "social.photo"}
 
 
 @bp.before_app_request          # roda depois de accounts.load_account (o blueprint de contas é registrado antes)

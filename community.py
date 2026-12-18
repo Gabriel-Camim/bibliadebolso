@@ -68,6 +68,9 @@ def report(kind, target_id, reason, note=""):
     with db:
         cursor = db.execute("INSERT OR IGNORE INTO community_reports(kind,target_id,reporter_id,reason,note,created) VALUES(?,?,?,?,?,?)",
                             (kind, target_id, user["id"], reason, (note or "").strip()[:300], _now()))
+        if cursor.rowcount > 0:
+            import moderation
+            moderation.after_report(db, kind, target_id)
     return cursor.rowcount > 0
 
 
@@ -79,10 +82,14 @@ def init_app(app):
 @admin_required
 def admin():
     db = get_db()
+    import moderation
     if request.method == "POST":
         action = request.form.get("action", "settings")
         with db:
-            if action == "settings":
+            done = moderation.admin_action(db, action, request.form, current_user())
+            if done:
+                flash(done)
+            elif action == "settings":
                 db.execute("INSERT INTO community_settings(key,value) VALUES('enabled',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                            ("1" if request.form.get("enabled") else "0",))
                 flash("Configuração salva.")
@@ -90,32 +97,26 @@ def admin():
                 db.execute("UPDATE community_reports SET resolved=1 WHERE id=?", (request.form.get("id", type=int),))
             elif action == "hide_event":
                 db.execute("UPDATE events SET hidden=1 WHERE id=?", (request.form.get("event", type=int),))
-                db.execute("UPDATE community_reports SET resolved=1 WHERE kind='event' AND target_id=?", (request.form.get("event", type=int),))
+                moderation.close(db, "event", request.form.get("event", type=int), True)
                 flash("Evento ocultado.")
             elif action == "hide_mensagem":
                 target = request.form.get("target", type=int)
                 db.execute("UPDATE dm_messages SET deleted=1, body='', ref=NULL WHERE id=?", (target,))
-                db.execute("UPDATE community_reports SET resolved=1 WHERE kind='mensagem' AND target_id=?", (target,))
+                moderation.close(db, "mensagem", target, True)
                 flash("Mensagem removida da conversa.")
             elif action in ("hide_post", "hide_comment", "hide_group"):
                 kind, table = {"hide_post": ("post", "posts"), "hide_comment": ("comment", "post_comments"), "hide_group": ("grupo", "groups")}[action]
                 target = request.form.get("target", type=int)
                 db.execute(f"UPDATE {table} SET hidden=1 WHERE id=?", (target,))
-                db.execute("UPDATE community_reports SET resolved=1 WHERE kind=? AND target_id=?", (kind, target))
+                moderation.close(db, kind, target, True)
                 flash("Ocultado.")
             elif action == "show_event":
                 db.execute("UPDATE events SET hidden=0 WHERE id=?", (request.form.get("event", type=int),))
         _flag[0] = 0.0
         return redirect(url_for("community.admin"), code=303)
-    reports = db.execute("""SELECT r.*, u.name AS reporter, e.title AS event_title, e.hidden AS event_hidden,
-                            CASE r.kind WHEN 'post' THEN (SELECT substr(body,1,140) FROM posts WHERE id=r.target_id)
-                                        WHEN 'comment' THEN (SELECT substr(body,1,140) FROM post_comments WHERE id=r.target_id)
-                                        WHEN 'grupo' THEN (SELECT name FROM groups WHERE id=r.target_id) END AS snippet
-                            FROM community_reports r LEFT JOIN users u ON u.id=r.reporter_id
-                            LEFT JOIN events e ON r.kind='event' AND e.id=r.target_id
-                            WHERE r.resolved=0 ORDER BY r.created DESC LIMIT 100""").fetchall()
+    reports = moderation.admin_reports(db)
     events = db.execute("""SELECT e.id, e.title, e.starts_at, e.hidden, e.cancelled, u.name AS organizer,
                            (SELECT count(*) FROM event_rsvps WHERE event_id=e.id) AS going
                            FROM events e JOIN users u ON u.id=e.user_id ORDER BY e.created DESC LIMIT 50""").fetchall()
     return render_template("admin_community.html", on=setting(db, "enabled", "0") == "1", reports=reports, events=events,
-                           reasons=REPORT_REASONS)
+                           reasons=REPORT_REASONS, bans=moderation.bans(db), ban_days=moderation.BAN_DAYS)
