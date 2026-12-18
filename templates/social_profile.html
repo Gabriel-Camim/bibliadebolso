@@ -45,7 +45,8 @@
       <ul class="pf-facts">{% if person.church %}<li>{{ icon('users', 16) }}<span>{{ person.church }}</span></li>{% endif %}{% if person.city %}<li>{{ icon('pin', 16) }}<span>{{ person.city }}</span></li>{% endif %}</ul>
     </section>{% endif %}
     {% if mine %}{% include '_composer.html' %}{% endif %}
-    {% for p in posts %}{{ card(p, reasons) }}{% else %}<p class="sp-empty">{{ 'Você ainda não publicou nada.' if mine else person.name.split(' ')[0] ~ ' ainda não publicou nada que você possa ver.' }}</p>{% endfor %}
+    {% for p in pinned %}{{ card(p, reasons) }}{% endfor %}
+    {% for p in posts %}{{ card(p, reasons) }}{% else %}{% if not pinned %}<p class="sp-empty">{{ 'Você ainda não publicou nada.' if mine else person.name.split(' ')[0] ~ ' ainda não publicou nada que você possa ver.' }}</p>{% endif %}{% endfor %}
     {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.profile', handle=h, antes=more) }}">Ver mais antigas</a></p>{% endif %}
 
   {% elif tab == 'sobre' %}

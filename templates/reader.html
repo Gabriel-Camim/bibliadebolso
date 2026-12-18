@@ -55,6 +55,7 @@
         <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
         <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
         <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
+        {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id, _anchor='publicar') }}">{{ icon('users',20) }}<span>Na comunidade</span></a>{% endif %}
         <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
         {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
@@ -70,7 +71,6 @@
         <button type="button" class="vt vact-toggle" aria-expanded="false" aria-controls="vact-more" data-vact-toggle hidden>{{ icon('plus',20) }}<span>Mais</span></button>
       </div>
       <div class="verse-grid vact-more" id="vact-more">
-        {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id) }}">{{ icon('users',20) }}<span>Postar na comunidade</span></a>{% endif %}
         <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
         <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
         <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Ler no capítulo</span></a>

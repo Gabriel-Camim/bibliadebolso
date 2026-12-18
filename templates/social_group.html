@@ -1,5 +1,6 @@
 {% extends "_community.html" %}
 {% from '_post.html' import card %}
+{% from '_listbar.html' import listbar, pager %}
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
 {% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
@@ -31,12 +32,21 @@
         {% if g.user and grp.owner_id != g.user.id %}<details class="sp-more"><summary>Denunciar</summary><form method="post" action="{{ url_for('social.flag', kind='grupo', target_id=grp.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}"><select name="reason">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Enviar</button></form></details>{% endif %}
       </div>
     </header>
-    {% if details.rule_texts or details.meeting or details.site or details.instagram or details.contact or details.area or details.action %}
+    {% if welcome_new and details.welcome %}<p class="gp-welcome" role="note"><b>Boas-vindas</b>{{ details.welcome }}</p>{% endif %}
+    {% if details.rule_texts or details.meeting or details.site or details.instagram or details.contact or details.area or details.action or details.tagline or details.city or details.study or details.tags or details.email or details.whatsapp or details.youtube or details.spotify or details.address or details.hours %}
     <section class="gp-info" aria-label="Sobre o grupo">
+      {% if details.tagline %}<p class="gp-tagline">{{ details.tagline }}</p>{% endif %}
+      {% set facts = [details.audience_label, details.city, details.tradition, ('desde ' ~ details.founded) if details.founded else ''] | select | list %}
+      {% if facts %}<p class="gp-line gp-facts">{{ facts|join(' · ') }}</p>{% endif %}
+      {% if details.study %}<p class="gp-line">{{ icon('book', 16) }}<span><b>Estudando:</b> {{ details.study }}</span></p>{% endif %}
       {% if details.action %}<p class="gp-action">{% if details.action == 'eventos' %}<a class="button primary" href="{{ url_for('events.index') }}">{{ actions[details.action] }}</a>{% elif details.action == 'contato' and details.contact %}<span class="button primary">{{ details.contact }}</span>{% elif details.action_url %}<a class="button primary" href="{{ details.action_url }}" rel="noopener nofollow ugc" target="_blank">{{ actions[details.action] }}</a>{% endif %}</p>{% endif %}
-      {% if details.meeting %}<p class="gp-line">{{ icon('calendar', 16) }}<span><b>Encontro:</b> {{ details.meeting }}{% if details.meet_place and (member or not details.meet_private) %} · {{ details.meet_place }}{% elif details.meet_place %} · local visível para membros{% endif %}</span></p>{% endif %}
+      {% if details.meeting %}<p class="gp-line">{{ icon('calendar', 16) }}<span><b>Encontro:</b> {{ details.meeting }}{% if details.meet_place and (member or not details.meet_private) %} · {{ details.meet_place }}{% elif details.meet_place %} · local visível para membros{% endif %}{% if details.meet_link and (member or not details.meet_private) %} · <a href="{{ details.meet_link }}" rel="noopener nofollow ugc" target="_blank">entrar na chamada</a>{% endif %}</span></p>{% endif %}
+      {% if details.address %}<p class="gp-line">{{ icon('pin', 16) }}<span>{{ details.address }}</span></p>{% endif %}
+      {% if details.hours %}<p class="gp-line">{{ icon('calendar', 16) }}<span>{{ details.hours }}</span></p>{% endif %}
       {% if details.area %}<p class="gp-line">{{ icon('pin', 16) }}<span>{{ details.area }}</span></p>{% endif %}
       {% if details.site or details.instagram or (details.contact and details.action != 'contato') %}<p class="gp-line gp-links">{% if details.site %}<a href="{{ details.site }}" rel="noopener nofollow ugc" target="_blank">{{ details.site.split('://')[1].rstrip('/') }}</a>{% endif %}{% if details.instagram %}<a href="https://instagram.com/{{ details.instagram }}" rel="noopener nofollow ugc" target="_blank">@{{ details.instagram }}</a>{% endif %}{% if details.contact and details.action != 'contato' %}<span>{{ details.contact }}</span>{% endif %}</p>{% endif %}
+      {% if details.email or details.whatsapp or details.youtube or details.spotify %}<p class="gp-line gp-links">{% if details.whatsapp %}<a href="https://wa.me/{{ details.whatsapp if details.whatsapp|length > 11 else '55' ~ details.whatsapp }}" rel="noopener nofollow" target="_blank">WhatsApp</a>{% endif %}{% if details.email %}<a href="mailto:{{ details.email }}">{{ details.email }}</a>{% endif %}{% if details.youtube %}<a href="{{ details.youtube }}" rel="noopener nofollow ugc" target="_blank">YouTube</a>{% endif %}{% if details.spotify %}<a href="{{ details.spotify }}" rel="noopener nofollow ugc" target="_blank">Spotify</a>{% endif %}</p>{% endif %}
+      {% if details.tags %}<p class="gp-tags">{% for t in details.tags %}<a href="{{ url_for('social.groups', q=t) }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
       {% if details.rule_texts %}<details class="gp-rules"><summary>Regras do grupo ({{ details.rule_texts|length }})</summary><ol>{% for r in details.rule_texts %}<li>{{ r }}</li>{% endfor %}</ol></details>{% endif %}
     </section>{% endif %}
     {% if staff %}<section class="sp-manage" aria-label="Gerenciar o grupo">
@@ -53,7 +63,12 @@
     </section>{% endif %}
     {% if can_post %}{% include '_composer.html' %}{% elif grp.kind == 'pagina' %}<p class="sp-note">Nesta página só a equipe publica. As novidades aparecem aqui e no seu feed, em Amigos e grupos.</p>{% endif %}
     {% if not can_read %}<p class="sp-empty">Este grupo é fechado. Só membros veem as publicações.{% if not g.user %} Entre na sua conta para pedir para participar.{% endif %}</p>
-    {% else %}{% for p in posts %}{{ card(p, reasons) }}{% else %}<p class="sp-empty">Ainda não há publicações aqui.</p>{% endfor %}{% endif %}
-    {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.group', slug=grp.slug, antes=more) }}">Ver mais antigas</a></p>{% endif %}
+    {% else %}
+    <div class="sp-tabsrow"><nav class="sp-seg" aria-label="Seções do grupo"><a href="{{ url_for('social.group', slug=grp.slug, convite=code) }}" {% if tab == 'publicacoes' %}aria-current="page"{% endif %}>Publicações</a><a href="{{ url_for('social.group', slug=grp.slug, aba='fixados', convite=code) }}" {% if tab == 'fixados' %}aria-current="page"{% endif %}>Fixados</a>{% if courses_on %}<a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos</a>{% endif %}</nav>
+      {% if tab == 'publicacoes' %}{{ listbar(listing, {'convite': code}) }}{% endif %}</div>
+    {% for p in pinned %}{{ card(p, reasons) }}{% endfor %}
+    {% for p in posts %}{{ card(p, reasons) }}{% else %}{% if not pinned %}<p class="sp-empty">{% if tab == 'fixados' %}Nada fixado ainda.{% if staff %} No menu ⋯ de uma publicação, toque em Fixar no topo do grupo (até 5).{% endif %}{% elif listing.period != 'tudo' %}Nada publicado neste período.{% else %}Ainda não há publicações aqui.{% endif %}</p>{% endif %}{% endfor %}
+    {% if tab == 'publicacoes' %}{{ pager('social.group', more, listing, 'Ver mais', {'slug': grp.slug, 'convite': code}) }}{% endif %}
+    {% endif %}
   </div></section>
 {% endblock %}

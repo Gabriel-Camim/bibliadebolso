@@ -2,7 +2,8 @@
 {% from '_face.html' import avatar, candle %}
 {% macro card(p, reasons, full=False) %}
 {% set mine_or_owner = g.user and (p.user_id == g.user.id or site_owner()) %}
-<article class="sp-card{{ ' sp-prayer' if p.kind == 'oracao' }}{{ ' sp-witness' if p.kind == 'testemunho' }}" id="p{{ p.id }}">
+<article class="sp-card{{ ' sp-prayer' if p.kind == 'oracao' }}{{ ' sp-witness' if p.kind == 'testemunho' }}{{ ' sp-pinned' if p.pinned }}" id="p{{ p.id }}">
+  {% if p.pinned %}<p class="sp-pinmark">{{ icon('pin', 13) }} Fixado</p>{% endif %}
   <header class="sp-head">
     {% if p.as_page %}{{ avatar(p.group_id, p.author, 0, 'md', 'arco') }}{% elif p.handle %}<a href="{{ url_for('social.profile', handle=p.handle) }}" tabindex="-1" aria-hidden="true">{{ avatar(p.user_id, p.user_name, p.av, 'md') }}</a>{% else %}{{ avatar(p.user_id, p.user_name, p.av, 'md') }}{% endif %}
     <div class="sp-who">
@@ -13,6 +14,7 @@
   </header>
   {% if p.body %}<p class="sp-body">{{ p.body }}</p>{% endif %}
   {% if p.verse %}<blockquote class="sp-verse"><p>{{ p.verse.text }}</p><cite><a href="{{ url_for('bible.locate', verse_id=p.verse.id) }}">{{ p.verse.reference }}</a></cite></blockquote>{% endif %}
+  {% if p.course %}<a class="sp-course" href="{{ url_for('social.course', course_id=p.course.id) }}">{% if p.course.cover_media %}<img src="{{ url_for('social.media_mini', media_id=p.course.cover_media) }}" alt="" loading="lazy">{% endif %}<span><small>Curso · {{ p.course.group_name }}</small><b>{{ p.course.title }}</b><small>{{ p.course.lessons }} aula{{ 's' if p.course.lessons != 1 }}</small></span></a>{% endif %}
   {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media_mini', media_id=f.id) if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
   {% if p.embed %}
     {% if p.embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ p.embed[1] }}"></video>
@@ -31,6 +33,10 @@
     {% if g.user %}
     <details class="sp-more"><summary aria-label="Mais opções">⋯</summary>
       <div class="sp-menu">
+        {% set here = request.full_path.rstrip('?') %}
+        <form method="post" action="{{ url_for('social.save_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#p{{ p.id }}"><button class="sp-linkbtn">{{ 'Tirar dos salvos' if p.saved else 'Salvar para depois' }}</button></form>
+        {% if p.pin_here %}<form method="post" action="{{ url_for('social.pin_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}"><button class="sp-linkbtn">{{ 'Desafixar' if p.pin_here in p.pins else ('Fixar no topo do grupo' if p.pin_here == 'grupo' else 'Fixar no meu perfil') }}</button></form>{% endif %}
+        {% if p.pin_feed %}<form method="post" action="{{ url_for('social.pin_post', post_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="onde" value="feed"><input type="hidden" name="voltar" value="{{ here }}"><button class="sp-linkbtn">{{ 'Desafixar do feed geral' if 'feed' in p.pins else 'Fixar no feed para todos' }}</button></form>{% endif %}
         {% if mine_or_owner %}<form method="post" action="{{ url_for('social.delete_post', post_id=p.id) }}" onsubmit="return confirm('Apagar esta publicação?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Apagar publicação</button></form>{% endif %}
         {% if p.user_id != g.user.id %}<form method="post" action="{{ url_for('social.flag', kind='post', target_id=p.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
           <select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Denunciar</button></form>{% endif %}

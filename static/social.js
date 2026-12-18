@@ -107,3 +107,6 @@
     } catch { note.textContent = "Não consegui enviar agora. Tente de novo."; send.disabled = false; }
   });
 })();
+
+// Barra de ordem e período: troca de opção já aplica o filtro
+document.querySelectorAll('select[data-autosubmit]').forEach(select => select.addEventListener('change', () => select.form.submit()));
