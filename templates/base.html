@@ -13,7 +13,7 @@
   <a href="{{ url_for('bible.index') }}" data-nav="biblia" data-tab {% if request.blueprint in ('bible','bible_search','bible_notes') %}aria-current="page"{% endif %}>Bíblia</a>
   <a href="{{ url_for('journey.hoje') }}" data-nav="hoje" data-tab {% if hoje_on %}aria-current="page"{% endif %}>Hoje</a>
   <a href="{{ url_for('reading_plans.index') }}" data-nav="trilhas" {% if request.blueprint=='reading_plans' %}aria-current="page"{% endif %}>Trilhas</a>
-  <a href="{{ url_for('journey.practice') }}" data-nav="praticar" {% if not community_on() %}data-tab{% endif %} {% if praticar_on %}aria-current="page"{% endif %}>Praticar</a>
+  <a href="{{ url_for('journey.practice') }}" data-nav="praticar" data-tab {% if praticar_on %}aria-current="page"{% endif %}>Praticar</a>
   {% if community_on() %}<a href="{{ url_for('social.feed') }}" data-nav="comunidade" data-tab {% if comunidade_on %}aria-current="page"{% endif %}>Comunidade</a>{% endif %}
   <a href="/estudo" data-nav="estudo" data-tab {% if estudo_on %}aria-current="page"{% endif %}>Estudo com IA</a>
   {% if with_shop %}<a href="{{ url_for('shop.home') }}" data-nav="loja" {% if request.blueprint=='shop' %}aria-current="page"{% endif %}>Loja{% if cart_count %} <span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>{% endif %}
@@ -196,8 +196,9 @@
     <a href="{{ url_for('bible.index') }}" {% if request.blueprint in ('bible','bible_search','bible_notes') %}aria-current="page"{% endif %}>{{ icon('book',22) }}<span>Bíblia</span></a>
     <a href="{{ url_for('journey.hoje') }}" {% if hoje_on %}aria-current="page"{% endif %}>{{ icon('flame',22) }}<span>Hoje</span></a>
     {% if community_on() %}<a href="{{ url_for('social.feed') }}" {% if comunidade_on %}aria-current="page"{% endif %}>{{ icon('users',22) }}<span>Comunidade</span>{% if g.user %}{% set unread = site_unread() %}{% if unread %}<b class="tab-badge" aria-label="{{ unread }} aviso{{ 's' if unread > 1 }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}{% endif %}</a>
-    {% else %}<a href="{{ url_for('journey.practice') }}" {% if praticar_on %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>{% endif %}
-    <a href="/estudo" {% if estudo_on %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo com IA</span></a>
+{% endif %}
+    <a href="{{ url_for('journey.practice') }}" {% if praticar_on %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>
+    <a href="/estudo" {% if estudo_on %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo com&nbsp;IA</span></a>
   </nav>
   {% endblock %}
   {# A sacola fica no cabeçalho. O botão flutuante só aparece dentro da loja, onde ajuda a fechar a compra. #}

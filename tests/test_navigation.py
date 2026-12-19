@@ -55,8 +55,8 @@ class NavigationTest(unittest.TestCase):
         self.assertIn('class="shop-launch"', page)
         tabbar = page.split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Comunidade</span>", tabbar)
-        self.assertNotIn("<span>Praticar</span>", tabbar)
-        # sem comunidade, Praticar volta para a barra de abas
+        self.assertIn("<span>Praticar</span>", tabbar)          # Praticar fica sempre na barra do celular
+        # sem comunidade, Praticar continua na barra
         self.set_community(False)
         tabbar = self.ana.get("/hoje").get_data(as_text=True).split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Praticar</span>", tabbar)

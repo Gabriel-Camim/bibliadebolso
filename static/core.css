@@ -598,9 +598,11 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 
 /* Barra de abas: cada rótulo numa linha só ("Estudo com IA" não quebra em 360px); as colunas seguem o tamanho do texto */
 @media (max-width:48rem){
-  .tabbar {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;column-gap:.15rem}
-  .tabbar a {padding-inline:.45rem}
-  .tabbar a span {white-space:nowrap}
+  /* Colunas iguais: cada botão ocupa a mesma largura e o ícone fica no centro dela, qualquer que seja o tamanho do rótulo. */
+  .tabbar {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:.1rem;padding-inline:.25rem}
+  .tabbar a {align-content:start;padding-inline:0;min-width:0}
+  .tabbar a span {text-align:center;font-size:.6rem;line-height:1.05;letter-spacing:0;overflow-wrap:normal;hyphens:none}
+  @media (max-width:23rem) {.tabbar a span {font-size:.56rem}}
 }
 
 /* Faixa de uma área (Estudar): Trilhas · Estudo com IA · Praticar · Memorizar */
