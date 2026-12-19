@@ -591,6 +591,7 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .area-tabs a {flex:none;display:inline-flex;align-items:center;min-height:2.5rem;padding:.45rem .95rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .9rem/1 var(--sans);white-space:nowrap}
 .area-tabs a:hover {border-color:var(--accent)}
 .area-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gp-todo{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--accent,#b8862f);color:#fff;font-size:.72rem;font-weight:700}
 
 /* ── accounts.css ── */
 /* Os formulários de conta compartilham a paleta do leitor. A largura menor

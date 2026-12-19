@@ -32,8 +32,8 @@ class TeamTest(StaffBase):
         self.assertEqual(self.c["beto"].get(self.url + "/equipe/registro").status_code, 403)          # Secretaria não gere a equipe
         self.assertIn("aceitou o convite para a equipe de", self.page("ana", "/comunidade/avisos"))
         self.assertNotIn("Você foi convidado", self.page("beto", self.url))
-        self.assertIn("Painel da equipe", self.page("beto", self.url))
-        self.assertNotIn("Painel da equipe", self.page("eva", self.url))
+        self.assertIn("Gerenciar", self.page("beto", self.url))
+        self.assertNotIn("Gerenciar", self.page("eva", self.url))
         self.assertEqual(self.papeis("beto", acao="aceitar").status_code, 404)                          # não há mais convite para aceitar
 
     def test_declining_and_cancelling_an_invite(self):
