@@ -22,7 +22,7 @@
 .entry:hover {background-color:var(--tone-gold-2)}
 
 /* Estado ativo (abas, filtros, menu): mesma cor de antes, com volume em vez de bloco sólido. */
-.main-nav a[aria-current],.mobile-nav a[aria-current],.cm-tabs a[aria-current],.ag-filter a[aria-current],.mood-chip[aria-current="page"],
+.main-nav a[aria-current],.mobile-nav a[aria-current],.ag-filter a[aria-current],.mood-chip[aria-current="page"],
 .pn-nav a[aria-current="page"],.rp-book-list a[aria-current],.rp-contents nav a[aria-current],.site-menu .menu-group a[aria-current] {
   background-image:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px -6px color-mix(in srgb,var(--accent) 70%,transparent);
 }

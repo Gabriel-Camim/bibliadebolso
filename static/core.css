@@ -246,8 +246,10 @@ code {background:var(--surface-3);padding:.1em .4em;border-radius:.3rem;font-siz
   .tabbar a[aria-current] {color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
   :root[data-theme="night"] .tabbar a[aria-current] {color:var(--gold-ink)}
   .tabbar a[aria-current] svg {transform:translateY(-1px) scale(1.06)}
-  body:has(.chat-desk) .tabbar {display:none}
-  body:has(.chat-desk) .main-shell {margin-bottom:0}
+  /* Estudo com IA: a barra fica visível; só sai do caminho enquanto a pessoa digita (teclado aberto). */
+  body:has(.chat-desk) .main-shell {margin-bottom:calc(4.6rem + env(safe-area-inset-bottom))}
+  body:has(.chat-composer :focus) .tabbar {display:none}
+  body:has(.chat-composer :focus) .main-shell {margin-bottom:0}
 }
 @media (min-width:48.01rem) and (max-width:68rem) {
   .main-nav,.admin-shortcut {display:none}
@@ -450,14 +452,30 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .tabbar a {position:relative}
 .tab-badge {position:absolute;top:.1rem;left:calc(50% + .35rem);display:grid;place-items:center;min-width:1.1rem;height:1.1rem;padding:0 .25rem;border-radius:99px;background:#b3402a;color:#fff;font:700 .64rem/1 var(--sans);box-shadow:0 0 0 2px var(--tab-bg,var(--surface))}
 
-/* Comunidade no celular: as seções numa faixa de abas (rola de lado) e Publicar flutuando acima da barra do site. */
-.cm-tabs,.cm-fab {display:none}
+/* Comunidade no celular: no topo, o título com o que é seu (Amigos, Mensagens, Perfil) e, embaixo, os cinco lugares
+   para explorar num controle que não rola. Publicar flutua acima da barra do site. */
+.cm-mobile,.cm-fab {display:none}
 @media (max-width:48rem) {
-  .cm > .cm-tabs {display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;margin:0 calc(50% - 50vw) 1rem;padding:.1rem calc(50vw - 50%) .2rem;scroll-padding-inline:1rem}
-  .cm > .cm-tabs::-webkit-scrollbar {display:none}
-  .cm-tabs a {position:relative;flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .88rem/1 var(--sans);white-space:nowrap}
-  .cm-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-  .cm-tabs .cm-badge {margin:0;min-width:1.1rem;height:1.1rem;font-size:.64rem}
+  .cm > .cm-mobile {display:block;margin:0 0 1rem}
+  .cm-mhead {display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.6rem}
+  .cm-mtitle {font:400 1.75rem/1.1 var(--serif);color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .cm-mine {display:flex;gap:.15rem}
+  .cm-mine a {position:relative;display:grid;justify-items:center;align-content:center;gap:.15rem;min-width:3.4rem;min-height:2.9rem;padding:.25rem .3rem;border-radius:.8rem;color:var(--ink-2);text-decoration:none;font:600 .66rem/1 var(--sans)}
+  .cm-mine a svg,.cm-mine .av {width:20px;height:20px;font-size:.6rem}
+  .cm-mine a[aria-current] {color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  :root[data-theme="night"] .cm-mine a[aria-current] {color:var(--gold-ink)}
+  .cm-mine .cm-badge {position:absolute;top:0;left:calc(50% + .2rem);margin:0;min-width:1.05rem;height:1.05rem;padding:0 .25rem;font-size:.6rem}
+  .cm-seg {display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;gap:.1rem;padding:.25rem;border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--ink) 4%,var(--surface))}
+  .cm-seg a {display:grid;place-items:center;min-height:2.75rem;padding:0 .55rem;border-radius:.75rem;color:var(--ink-2);text-decoration:none;font:600 .8rem/1 var(--sans);white-space:nowrap}
+  .cm-seg a[aria-current] {background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  :root[data-theme="night"] .cm-seg a[aria-current] {background:color-mix(in srgb,var(--gold-ink) 14%,transparent);color:var(--gold-ink);box-shadow:none}
+  body[data-view="social.feed"] .tl-top .tl-titlerow:not(:has(a)) {display:none}
+}
+@media (max-width:22.5rem) {
+  .cm-seg {overflow-x:auto;scrollbar-width:none;justify-content:start}
+  .cm-seg a {padding:0 .45rem;font-size:.76rem}
+}
+@media (max-width:48rem) {
   .cm-fab {position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5rem);z-index:41;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.22)}
   body:has(.cm-fab) .cookie-box {bottom:calc(4.6rem + env(safe-area-inset-bottom))}
 }
