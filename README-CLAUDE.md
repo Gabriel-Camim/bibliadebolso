@@ -141,3 +141,10 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Retrospectiva** (`retrospective.py`, `/retrospectiva`, `/retrospectiva/<ano>`): o ano da pessoa só com o que ela registrou (dias ativos por mês, melhor sequência, leituras, trilhas, quiz, oração, anotações, humor). Quadro sem dado não aparece; com menos de 3 dias a página convida a começar. Imagem de compartilhar desenhada no navegador. Convite em Hoje e na Jornada de 1º/dez a 31/jan.
 - **Busca rápida** (`static/atalhos.js`, `/atalhos.json`): Ctrl+K, ⌘K ou "/" em qualquer página; vai a destinos do site, trilhas, referências ("jo 3 16", "salmo 23") e palavras na Bíblia. Carrega só no primeiro uso; sem JS o botão segue levando a `/buscar`.
 - **Celular**: aviso de cookies compacto; `/oracao/diario` e as abas da comunidade não vazam mais para o lado.
+
+## Agenda e convites de eventos
+
+- `/eventos/agenda` (em `events.py`, `templates/events_agenda.html`): calendário do mês e lista dos eventos em que a pessoa confirmou presença (`vou`), marcou interesse (`talvez`), espera vaga ou que ela organiza. `?mes=AAAA-MM` troca o mês e `?filtro=` filtra.
+- Convite a amigos: `POST /eventos/<id>/convidar` grava em `event_invites` (um por amigo, por quem convidou; até 60 por evento) e avisa no sino (`evento_convite`). O convite aparece na agenda do convidado até ele responder.
+- `/eventos/<id>.ics` entrega o evento para o calendário do celular. O endereço exato só entra para quem pode vê-lo no site.
+- Tabela nova exige subir `SCHEMA_VERSION` em `app.py` e regravar `tests/schema_fingerprint.txt` (o teste diz o valor).

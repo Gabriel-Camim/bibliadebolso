@@ -157,3 +157,14 @@
       () => say("Não consegui sua localização. Busque por cidade."), {timeout: 8000, maximumAge: 600000});
   });
 })();
+
+// Convidar amigos: filtro por nome na lista.
+(() => {
+  const filter = document.querySelector("[data-invite-filter]");
+  if (!filter) return;
+  const fold = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  filter.addEventListener("input", () => {
+    const wanted = fold(filter.value.trim());
+    filter.closest("form").querySelectorAll(".ev-friend-list li").forEach(li => { li.hidden = !!wanted && !fold(li.dataset.name || "").includes(wanted); });
+  });
+})();
