@@ -16,7 +16,7 @@
     <button class="button primary" name="action" value="teste">Enviar mensagem de teste</button>
     <button class="button secondary" name="action" value="relatorio">Enviar relatório agora</button>
     <button class="button secondary" name="action" value="fila">Enviar fila pendente</button></form>
-  {% else %}<p>Ainda não configurado. Na Render, defina <code>WHATSAPP_TOKEN</code>, <code>WHATSAPP_PHONE_ID</code> e <code>WHATSAPP_TO</code> (seu número com DDI e DDD, só dígitos). O passo a passo está em <code>WHATSAPP.md</code>.</p>{% endif %}
+  {% else %}<p>Ainda não configurado. Na Render, defina <code>WHATSAPP_TOKEN</code>, <code>WHATSAPP_PHONE_ID</code> e <code>WHATSAPP_TO</code> (seu número com DDI e DDD, só dígitos; vários administradores, separados por vírgula). O passo a passo está em <code>WHATSAPP.md</code>.</p>{% endif %}
 </div>
 <div class="card table-card"><h2>Últimos avisos</h2><table class="admin-table"><thead><tr><th>Tipo</th><th>Mensagem</th><th>Quando</th><th>Situação</th></tr></thead><tbody>
 {% for r in recent %}<tr><td>{{ r.kind }}</td><td>{{ r.text }}</td><td>{{ r.when }}</td>

@@ -34,7 +34,7 @@ from flask import (Blueprint, after_this_request, Response, abort, current_app, 
                    render_template, request, session, url_for)
 
 from accounts import admin_required, current_user, login_required
-from core import client_ip, get_db, query_many
+from core import client_ip, get_db, query_many, require_cron_token
 
 bp = Blueprint("shop", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
@@ -1770,10 +1770,8 @@ def resume(order_id):
 
 @bp.get("/loja/tarefas")
 def scheduled_tasks():
-    """Chamada por um agendador (cron) com ?token=. Envia e-mails e lembretes."""
-    expected = os.environ.get("CRON_TOKEN", "")
-    if not expected or not secrets.compare_digest(request.args.get("token", "").encode(), expected.encode()):
-        abort(404)
+    """Chamada por um agendador (cron), com o cabeçalho X-Cron-Token. Envia e-mails e lembretes."""
+    require_cron_token()
     result = dict(emails=flush_emails(), reminders=remind_abandoned())
     try:                                    # avisos da comunidade por e-mail, no mesmo agendador
         import social_mail

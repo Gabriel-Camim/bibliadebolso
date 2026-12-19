@@ -210,6 +210,13 @@ code {background:var(--surface-3);padding:.1em .4em;border-radius:.3rem;font-siz
   .mobile-nav {display:block}
   .site-foot,.cookie-box {align-items:flex-start;flex-direction:column}
   .cookie-box {gap:.7rem;bottom:calc(4.6rem + env(safe-area-inset-bottom))}   /* acima da barra de abas */
+  /* No celular o aviso tomava um terço da tela. Agora é uma faixa curta: o título some (a região já tem nome
+     para leitores de tela) e os dois botões dividem uma linha. */
+  .cookie-box {padding:.7rem .85rem;gap:.5rem}
+  .cookie-box strong {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .cookie-box p {font-size:.8rem;line-height:1.35}
+  .cookie-box form {width:100%;flex-wrap:nowrap}
+  .cookie-box form .button {flex:1 1 0;justify-content:center;text-align:center;min-height:2.5rem}
   body:has(.chat-desk) .cookie-box {bottom:calc(1rem + env(safe-area-inset-bottom))}
   .site-foot nav {gap:.85rem}
   .entry {padding:.42rem .65rem}
@@ -432,7 +439,7 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 /* Comunidade no celular: as seções numa faixa de abas (rola de lado) e Publicar flutuando acima da barra do site. */
 .cm-tabs,.cm-fab {display:none}
 @media (max-width:48rem) {
-  .cm > .cm-tabs {display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * var(--page-pad,1rem)) 1rem;padding:.1rem var(--page-pad,1rem) .2rem;scroll-padding-inline:1rem}
+  .cm > .cm-tabs {display:flex;gap:.35rem;overflow-x:auto;scrollbar-width:none;margin:0 calc(50% - 50vw) 1rem;padding:.1rem calc(50vw - 50%) .2rem;scroll-padding-inline:1rem}
   .cm > .cm-tabs::-webkit-scrollbar {display:none}
   .cm-tabs a {position:relative;flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .88rem/1 var(--sans);white-space:nowrap}
   .cm-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -1132,4 +1139,14 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .mood-trail-cover {flex:none;width:5.5rem;height:4.2rem;border-radius:.4rem;overflow:hidden;background:var(--cloth)}
 .mood-trails strong {display:block;font:500 1.15rem/1.2 var(--serif)}
 .mood-trails small {display:block;color:var(--muted);font-size:.84rem;line-height:1.4;margin-top:.2rem}
+
+/* Convite da retrospectiva do ano (Hoje e Jornada, em dezembro e janeiro). */
+.retro-invite {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin:1rem 0 1.2rem;padding:.9rem 1.1rem;border-radius:1rem;text-decoration:none;color:var(--on-forest);background:var(--forest);box-shadow:var(--shadow-1)}
+.retro-invite-year {font:italic 500 2rem/1 var(--serif);color:#ecd9a9;letter-spacing:-.03em}
+.retro-invite strong {display:block;font:500 1.12rem/1.2 var(--serif);color:var(--on-forest)}
+.retro-invite small {display:block;margin-top:.15rem;color:var(--on-forest-muted);font-size:.86rem;line-height:1.35}
+.retro-invite-go {padding:.45rem .95rem;border-radius:99px;background:#f4ead0;color:#1f3a2f;font-weight:600;font-size:.9rem}
+.retro-invite:hover .retro-invite-go {background:#fff8e4}
+.retro-invite:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:30rem) {.retro-invite {gap:.7rem;padding:.8rem .9rem}.retro-invite-year {font-size:1.5rem}}
 

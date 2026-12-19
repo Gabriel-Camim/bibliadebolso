@@ -110,7 +110,7 @@
 </form>
 {% endblock %}
 {% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>
-<script>
+<script nonce="{{ csp_nonce() }}">
 (() => {
   const form = document.querySelector('.ch-form');
   const maxBytes = {{ max_photo_bytes }}, imgError = form.querySelector('[data-img-error]');

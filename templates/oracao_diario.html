@@ -34,7 +34,7 @@
           <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}" class="pd-answer"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label>Como foi <small>(opcional)</small><textarea name="answer" rows="2" maxlength="600"></textarea></label>
             <button class="button primary small" name="acao" value="respondido">Guardar a resposta</button></form></details>
-        <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}" onsubmit="return confirm('Apagar este pedido?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="pd-link" name="acao" value="apagar">Apagar</button></form>
+        <form method="post" action="{{ url_for('prayer.journal_entry', entry_id=r.id) }}" data-confirm="Apagar este pedido?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="pd-link" name="acao" value="apagar">Apagar</button></form>
       </div></li>{% endfor %}</ul>
     {% else %}<p class="muted">Sua lista está vazia. Escreva acima por quem você quer orar.</p>{% endif %}
   </section>
@@ -59,5 +59,5 @@
 
   <p class="center"><a class="button secondary" href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a> <a class="button secondary" href="{{ url_for('prayer.groups') }}">Grupos de oração</a></p>
 </div>
-<script>(() => { const p = document.querySelector('[data-pd-person]'); document.querySelectorAll('[data-pd-kind]').forEach(r => r.addEventListener('change', () => { p.hidden = r.value !== 'pedido' || !r.checked; })); })();</script>
+<script nonce="{{ csp_nonce() }}">(() => { const p = document.querySelector('[data-pd-person]'); document.querySelectorAll('[data-pd-kind]').forEach(r => r.addEventListener('change', () => { p.hidden = r.value !== 'pedido' || !r.checked; })); })();</script>
 {% endblock %}

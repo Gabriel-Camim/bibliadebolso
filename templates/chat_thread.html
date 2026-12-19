@@ -5,6 +5,7 @@
 {% block title %}{{ other.name }} · Mensagens{% endblock %}
 {% block main %}
 <section class="dm dm-thread" data-poll="{{ url_for('social.poll', handle=other.handle) }}" data-last="{{ last_id }}">
+  <h1 class="visually-hidden">Conversa com {{ other.name }}</h1>
   <header class="dm-top">
     <a class="dm-back" href="{{ url_for('social.messages') }}" aria-label="Voltar às conversas">‹</a>
     <a class="dm-who" href="{{ url_for('social.profile', handle=other.handle) }}">{{ avatar(other.id, other.name, other.av, 'md') }}<span><strong>{{ other.name }}</strong><small>@{{ other.handle }}</small></span></a>

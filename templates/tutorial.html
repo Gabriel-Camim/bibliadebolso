@@ -10,9 +10,15 @@
   'lambJump': url_for('static', filename='personagens/ovelha-salta.webp'),
   'cloud1': url_for('static', filename='personagens/nuvem-creme.webp'),
   'cloud2': url_for('static', filename='personagens/nuvem-ocre.webp'),
-  'hills': url_for('static', filename='colinas-galileia.webp')
+  'hills': url_for('static', filename='colinas-galileia.webp'),
+  'covers': {
+    'paz-para-a-mente': url_for('static', filename='capas/paz-para-a-mente.webp'),
+    'aprender-a-perdoar': url_for('static', filename='capas/aprender-a-perdoar.webp'),
+    'coragem-para-seguir': url_for('static', filename='capas/coragem-para-seguir.webp')
+  }
 } %}
 <dialog class="welcome-tour" id="welcome-tour" aria-label="Tutorial do Bíblia de Bolso"
         data-seen-url="{{ url_for('tutorial.remember') }}" data-token="{{ csrf_token() }}"
         data-script="{{ url_for('static', filename='tour.js') }}" data-style="{{ url_for('static', filename='tour.css') }}"
+        data-community="{{ '1' if community_on() else '0' }}"
         data-art='{{ art|tojson }}'></dialog>

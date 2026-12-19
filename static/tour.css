@@ -140,7 +140,7 @@ html.tour-active {overflow:hidden}
 /* ───────── Trilha de progresso + ovelha ───────── */
 .tz-trail {position:relative;z-index:4;padding:.6rem clamp(1rem,4vw,4rem) .2rem}
 .tz-trail::before {content:"";position:absolute;inset:-1.4rem 0 -6rem;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent,#07100bcc 38%,#07100bf0)}
-.tz-trail ol {position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:0;list-style:none;
+.tz-trail ol {position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:0;padding:0;list-style:none;
   padding-top:2.4rem}
 .tz-track {position:relative}
 .tz-trail ol::before,.tz-trail ol::after {content:"";position:absolute;left:calc(100% / 14);height:4px;border-radius:4px;top:calc(3.125rem - 2px);
@@ -297,7 +297,7 @@ html.tour-active {overflow:hidden}
 .d-chat {display:grid;gap:.6rem}
 .d-chips {display:flex;flex-wrap:wrap;gap:.4rem}
 .d-chip {min-height:34px;padding:0 .7rem;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);font:650 .76rem var(--sans);transition:all .2s}
-.d-chip:hover,.d-chip.on {border-color:var(--gold);background:var(--gold-soft);color:#3a2a08}
+.d-chip:hover,.d-chip.on {border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
 .d-compose {display:flex;align-items:flex-end;gap:.4rem;padding:.4rem .4rem .4rem .8rem;border-radius:1.2rem;border:1px solid var(--line-2);background:var(--surface)}
 .d-compose textarea {flex:1;border:0;background:none;resize:none;font:500 .9rem/1.4 var(--sans);color:var(--ink);padding:.35rem 0;min-height:2.3rem;max-height:5rem}
 .d-compose textarea:focus {outline:0}
@@ -365,7 +365,7 @@ html.tour-active {overflow:hidden}
 .d-badge svg {position:relative;color:#ffe08a;fill:#ffe08a33}
 .d-badge span {position:absolute;bottom:-.55rem;padding:.15rem .6rem;border-radius:99px;background:#fff6dd;color:#3a2705;font:800 .7rem var(--sans);box-shadow:0 4px 10px -4px #0008}
 @keyframes tz-spin-in {from{transform:rotate(-200deg) scale(.2);opacity:0}}
-.d-recap {display:grid;grid-template-columns:repeat(2,1fr);gap:.35rem;margin:.5rem 0 0;padding:0;list-style:none;text-align:left}
+.d-recap {display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.5rem 0 0;padding:0;list-style:none;text-align:left}
 .d-recap li {display:flex;align-items:center;gap:.4rem;padding:.35rem .55rem;border-radius:.6rem;background:var(--surface);border:1px solid var(--line);font:600 .74rem var(--sans);color:var(--ink-2)}
 .d-recap li.yes {border-color:var(--ok)}
 .d-recap li i {font-style:normal;color:var(--muted)}
@@ -406,7 +406,7 @@ html.tour-active {overflow:hidden}
   .tz-find span.long {display:none}
 }
 @media (max-width:52rem) and (max-height:42rem) {.tz-main {grid-template-rows:minmax(0,.22fr) minmax(0,1fr)} .tz-bubble {display:none}}
-@media (max-width:26rem) {.d-tiles {gap:.35rem} .d-tile {font-size:.66rem;min-height:3.5rem} .d-recap {grid-template-columns:1fr}}
+@media (max-width:26rem) {.d-tiles {gap:.35rem} .d-tile {font-size:.66rem;min-height:3.5rem} .d-recap {grid-template-columns:repeat(2,1fr)}}
 
 @media (prefers-reduced-motion:reduce) {
   .welcome-tour[open],.tz-guide,.tz-aura,.tz-clouds img,.tz-next::after,.tz-spot,.d-key svg,.d-flame svg,.d-idle svg {animation:none!important}
@@ -442,3 +442,33 @@ html.tour-active {overflow:hidden}
   .d-book-wrap,.d-book {min-height:10.4rem;height:10rem}
   .d-flame {width:3rem;height:3rem}
 }
+
+/* Etapa Trilhas: capa ilustrada da trilha escolhida e os passos da lição. */
+.d-trail {display:grid;grid-template-columns:7.4rem minmax(0,1fr);align-items:center;gap:.8rem;margin:.7rem 0;padding:.55rem;border-radius:1rem;border:1px solid var(--line);background:var(--surface)}
+.d-trail img {width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:.65rem;background:var(--surface-3)}
+.d-trail small {display:block;color:var(--muted);font:600 .7rem var(--sans)}
+.d-trail strong {display:block;margin:.15rem 0;font:500 1.02rem/1.2 var(--serif);color:var(--ink)}
+.d-trail span {color:var(--ink-2);font:500 .78rem/1.3 var(--sans)}
+/* Etapa Oração: a vela que acende e o pedido. */
+.d-pray {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:.8rem}
+.d-candle {display:grid;justify-items:center;align-content:end;gap:.1rem;min-width:6.4rem;padding:.9rem .7rem .7rem;border-radius:1rem;border:1px solid #2c4034;background:radial-gradient(circle at 50% 30%,#22392d,#10231a);color:#f1e8cd;transition:background .6s}
+.d-candle b {margin-top:.5rem;font:700 .74rem var(--sans)}
+.d-wick {position:relative;display:block;width:2px;height:.5rem;background:#3a2c18}
+.d-wick i {position:absolute;left:50%;bottom:100%;width:.9rem;height:1.5rem;translate:-50%;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff6c9 0,#ffc94d 46%,#f08a2a 78%,transparent 80%);opacity:0;transform:scale(.3);transform-origin:50% 100%;transition:opacity .5s,transform .5s}
+.d-wax {display:block;width:1.5rem;height:3.2rem;border-radius:.3rem .3rem .2rem .2rem;background:linear-gradient(90deg,#e9dcb9,#fff8e1 45%,#d9c79a)}
+.d-candle[aria-pressed="true"] {background:radial-gradient(circle at 50% 26%,#6b5a2a,#1b2c22 62%,#10231a)}
+.d-candle[aria-pressed="true"] .d-wick i {opacity:1;transform:none;animation:d-flicker 1.6s ease-in-out infinite alternate}
+@keyframes d-flicker {to {transform:scale(1.06,.94) rotate(-2deg)}}
+.d-ask {display:grid;align-content:center;gap:.4rem;padding:.8rem .9rem;border-radius:1rem;border:1px solid var(--line);background:var(--surface)}
+.d-ask small {color:var(--muted);font:600 .72rem var(--sans)}
+.d-ask p {margin:0;font:500 1rem/1.35 var(--serif);color:var(--ink)}
+.d-amen {justify-self:start;display:inline-flex;align-items:center;gap:.35rem;min-height:36px;padding:0 .8rem;border-radius:99px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);font:650 .8rem var(--sans);transition:all .2s}
+.d-amen[aria-pressed="true"] {border-color:var(--gold);background:var(--gold-soft);color:var(--ink)}
+.d-amen[aria-pressed="true"] svg {fill:currentColor}
+@media (prefers-reduced-motion:reduce) {.d-candle[aria-pressed="true"] .d-wick i {animation:none}}
+@media (max-width:26rem) {.d-trail {grid-template-columns:5.6rem minmax(0,1fr)}.d-candle {min-width:5.2rem}}
+.d-trail + .d-quests .d-q {padding:.4rem .7rem}
+.d-trail + .d-quests .d-q small {display:none}
+.d-trail + .d-quests .d-q.ok b::after {content:" · feito";font-weight:500;color:var(--ok)}
+.d-badge span {white-space:nowrap}
+.d-ctas .d-cta:last-child:nth-child(even) {grid-column:1/-1}

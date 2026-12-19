@@ -97,3 +97,12 @@
 .pn-logout button {display:flex;align-items:center;gap:.5rem;width:100%;padding:.62rem .85rem;border:0;border-radius:.7rem;background:transparent;color:var(--ink-2);font:600 .92rem/1.2 var(--sans);cursor:pointer;text-align:left}
 .pn-logout button:hover,.pn-logout button:focus-visible {background:var(--surface-3);color:var(--danger,#9b2c2c)}
 @media (max-width:860px){.pn-logout{margin:0;padding:0;border:0;flex:none}.pn-logout button{white-space:nowrap}}
+
+/* Atalho de destaque para as conquistas, no topo do Perfil. */
+a.pn-ach {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;text-decoration:none;color:var(--on-forest);background:var(--forest);border-color:transparent}
+.pn-ach-ic {display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#f4ead0;color:#1f3a2f}
+.pn-ach strong {display:block;font:500 1.15rem/1.2 var(--serif);color:var(--on-forest)}
+.pn-ach small {display:block;margin-top:.15rem;color:var(--on-forest-muted);font-size:.88rem;line-height:1.35}
+.pn-ach-go {padding:.45rem .95rem;border-radius:99px;background:#f4ead0;color:#1f3a2f;font-weight:600;font-size:.9rem}
+a.pn-ach:hover .pn-ach-go {background:#fff8e4}
+a.pn-ach:focus-visible {outline:2px solid var(--gold);outline-offset:3px}

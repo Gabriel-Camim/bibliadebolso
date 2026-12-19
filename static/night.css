@@ -58,7 +58,10 @@
 :root[data-theme="night"] .book-intro{background:linear-gradient(90deg,#17281e,#425342 3%,#28392c 5%,#51604a 6%,transparent 8%),
     radial-gradient(ellipse at 73% 12%,#61715255,transparent 64%),
     repeating-linear-gradient(104deg,#13131308 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(14deg,#0f271707 0 1px,#334936 1px 3px)}
+    repeating-linear-gradient(14deg,#0f271707 0 1px,#334936 1px 3px);
+  /* O atalho "background" zera a cor de fundo; sem ela, as listras quase
+     transparentes deixavam ver o texto de Gênesis através da capa. */
+  background-color:#364d3a}
 :root[data-theme="night"] .book-intro::before,:root[data-theme="night"] .book-intro::after{border:1px solid #5e502f99}
 :root[data-theme="night"] .book-intro::after{border-color:#5f512e4f}
 :root[data-theme="night"] .cover-cross{background:linear-gradient(90deg,#a88c58,#3e361e,#b29b63)}

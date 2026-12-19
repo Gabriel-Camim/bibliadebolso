@@ -28,7 +28,7 @@
         <button class="button secondary" name="action" value="manter">{{ 'Devolver e encerrar' if r.outcome == 'auto' else 'Manter' }}</button>
         {% if r.author_id and not r.banned %}<input type="hidden" name="user" value="{{ r.author_id }}">
           <select name="dias" aria-label="Prazo da suspensão">{% for k, label in ban_days.items() %}<option value="{{ k }}" {{ 'selected' if k == '7' }}>{{ label }}</option>{% endfor %}</select>
-          <button class="button secondary" name="action" value="suspender" onclick="return confirm('Suspender {{ r.author }}? A pessoa continua lendo, mas não publica, não comenta e não manda mensagens.')">Suspender autor</button>{% endif %}
+          <button class="button secondary" name="action" value="suspender" data-confirm="Suspender {{ r.author }}? A pessoa continua lendo, mas não publica, não comenta e não manda mensagens.">Suspender autor</button>{% endif %}
       </form></td></tr>
     {% else %}<tr><td colspan="5">Nenhuma denúncia aberta.</td></tr>{% endfor %}</tbody></table></div>
   <h2>Suspensões em vigor</h2>

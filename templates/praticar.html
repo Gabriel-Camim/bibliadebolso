@@ -4,7 +4,7 @@
 {% block description %}Caminhe pela Bíblia um versículo por dia, da Galileia aos profetas: complete, monte e guarde de cor a palavra de cada parada. {{ total }} paradas, três minutos, sem conta.{% endblock %}
 {% block head %}
 <link rel="stylesheet" href="{{ url_for('static', filename='praticar.css') }}">
-<link rel="preload" as="image" href="{{ url_for('static', filename='colinas-galileia.webp') }}" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)" fetchpriority="high">
 {% endblock %}
 {% macro side(href, glyph, title, text) -%}
   <a class="cw-side-link" href="{{ href }}">{{ icon(glyph, 22) }}<span><b>{{ title }}</b><small>{{ text }}</small></span></a>

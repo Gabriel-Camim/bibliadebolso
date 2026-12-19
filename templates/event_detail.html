@@ -79,7 +79,7 @@
         <p><a class="button secondary" href="{{ url_for('events.edit', event_id=e.id) }}">{{ icon('feather',16) }} Editar</a></p>
         {% if not e.cancelled %}<form method="post" action="{{ url_for('events.cancel', event_id=e.id) }}" class="ev-cancel"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           {% if series|length > 1 %}<label class="check"><input type="checkbox" name="serie" value="proximas"> <span>Cancelar também as próximas datas</span></label>{% endif %}
-          <button class="button secondary" onclick="return confirm('Cancelar? Quem confirmou recebe um aviso.')">Cancelar evento</button></form>{% endif %}
+          <button class="button secondary" data-confirm="Cancelar? Quem confirmou recebe um aviso.">Cancelar evento</button></form>{% endif %}
       </section>
       {% elif g.user %}
       <details class="ev-report"><summary>Denunciar este evento</summary>

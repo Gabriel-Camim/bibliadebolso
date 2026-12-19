@@ -15,8 +15,8 @@
   {% if can_edit or can_remove %}<div class="gl-photo-act">
     {% if can_edit %}<form method="post" class="gl-caption"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>Legenda<input name="caption" maxlength="200" value="{{ p.caption }}"></label><button class="button secondary" name="acao" value="legenda">Salvar legenda</button></form>{% endif %}
-    {% if can_remove %}<form method="post" onsubmit="return confirm('Tirar esta foto do álbum?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" name="acao" value="tirar">Tirar do álbum</button></form>{% endif %}
+    {% if can_remove %}<form method="post" data-confirm="Tirar esta foto do álbum?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" name="acao" value="tirar">Tirar do álbum</button></form>{% endif %}
   </div>{% endif %}
 </div></section>
-<script>document.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; const a = document.querySelector(`[data-key="${e.key}"]`); if (a) location.href = a.href; });</script>
+<script nonce="{{ csp_nonce() }}">document.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; const a = document.querySelector(`[data-key="${e.key}"]`); if (a) location.href = a.href; });</script>
 {% endblock %}

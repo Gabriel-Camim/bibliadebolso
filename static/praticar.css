@@ -44,6 +44,8 @@ body[data-view^="journey.practice"] {overflow-x:clip}
 .cw-paint {position:absolute;inset:0;z-index:-2;background:url(colinas-galileia.webp) 62% 30%/cover no-repeat;filter:var(--cw-mood,brightness(1)) var(--cw-paint);transform:scale(1.04);animation:cw-drift 40s ease-in-out infinite alternate;transition:filter 1.2s ease}
 .cw-paint::after {content:"";position:absolute;inset:0;background:var(--cw-tint,none);transition:opacity 1.2s}
 @keyframes cw-drift {to {transform:scale(1.09) translateX(-1.5%)}}
+/* No celular a pintura vem na versão de 800 px (82 kB em vez de 193 kB). */
+@media (max-width:46rem) {.cw-paint {background-image:url(colinas-galileia-800.webp)}}
 .cw-hero::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 22%,color-mix(in srgb,var(--bg) 55%,transparent) 50%,var(--bg) 84%)}
 :root[data-theme="night"] .cw-hero::before,.cw[data-mood="night"] .cw-hero::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.85;
   background-image:radial-gradient(1.4px 1.4px at 12% 14%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff8e0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 44% 19%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 63% 6%,#fff8e0 50%,transparent 51%),radial-gradient(1.6px 1.6px at 78% 16%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 90% 10%,#fff8e0 50%,transparent 51%),radial-gradient(1px 1px at 52% 27%,#fff8e0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 6% 30%,#fff8e0 50%,transparent 51%),radial-gradient(42px 42px at 84% 12%,#f4ecd2 40%,color-mix(in srgb,#f4ecd2 18%,transparent) 55%,transparent 72%)}

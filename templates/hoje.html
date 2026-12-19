@@ -17,6 +17,7 @@
     {%- if week.streak %} {{ week.streak }} dia{{ '' if week.streak==1 else 's' }} seguido{{ '' if week.streak==1 else 's' }} · {{ week.xp }} pts
     {%- elif week.xp %} Sua jornada · {{ week.xp }} pts{% else %} Sua jornada{% endif %}</a>{% endif %}
 </div>
+{% include '_retro_invite.html' %}
 
 <div class="grid-2 hoje-grid">
   <div class="stack">
@@ -64,7 +65,7 @@
         <div><h2>Missões do dia</h2><p>{% if done == 3 %}Tudo feito. Até amanhã!{% else %}Complete as três e ganhe +15 pontos.{% endif %}</p></div>
       </div>
       <ul class="quests">
-        <li class="{{ 'is-done' if state.read }}"><a href="#daily-title" onclick="document.getElementById('daily-text').scrollIntoView({behavior:'smooth',block:'center'});return false"><span class="dot">{{ icon('check',15) }}</span><span><strong>Ler o versículo do dia</strong><small>Leia e toque em “Li hoje”</small></span><span class="reward">+10</span></a></li>
+        <li class="{{ 'is-done' if state.read }}"><a href="#daily-title" data-scroll-to="daily-text"><span class="dot">{{ icon('check',15) }}</span><span><strong>Ler o versículo do dia</strong><small>Leia e toque em “Li hoje”</small></span><span class="reward">+10</span></a></li>
         <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>Quiz do dia</strong><small>5 perguntas rápidas</small></span><span class="reward">até +35</span></a></li>
         <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Fixe a Palavra na memória</small></span><span class="reward">+5</span></a></li>
       </ul>

@@ -71,7 +71,7 @@
     </div>
   </section>
 </div>
-<script>
+<script nonce="{{ csp_nonce() }}">
 (() => {
   const box = document.querySelector("[data-mo-ai]"), options = document.querySelector("[data-mo-options]");
   if (!box || !options) return;

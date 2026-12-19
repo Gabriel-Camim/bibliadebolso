@@ -107,7 +107,12 @@ class TourBundle(TestCase):
 
     def test_every_chapter_has_a_demo_and_the_dialog_keeps_its_endpoints(self):
         script = (Path(__file__).parent.parent / "static" / "tour.js").read_text(encoding="utf-8")
-        self.assertEqual(script.count("mount(demo, c)"), 7)
+        self.assertEqual(script.count("mount(demo, c)"), 9)          # 8 etapas (com Trilhas e Oração) e a despedida
+        self.assertEqual(script.count("kicker:"), 9)
+        self.assertIn("const LAST = CHAPTERS.length - 1", script)   # nada mais depende de um número fixo de etapas
+        for slug in ("paz-para-a-mente", "aprender-a-perdoar", "coragem-para-seguir"):   # trilhas reais, com capa
+            self.assertIn(slug, script)
+            self.assertTrue((Path(__file__).parent.parent / "static" / "capas" / f"{slug}.webp").is_file())
         self.assertIn("window.BibliaTour", script)
         self.assertIn('data-seen-url', self.client.get("/").get_data(as_text=True))
 
