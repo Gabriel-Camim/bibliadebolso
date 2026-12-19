@@ -685,7 +685,7 @@ def page():
     st = state()
     stats = compute_stats(st["journey"]["events"], journey.today(), _extra_counts(db, current_user()["id"]))
     groups = catalog(stats, st["have"])
-    view = request.args.get("ver") if request.args.get("ver") in VIEWS else "todas"
+    view = request.args.get("ver") if request.args.get("ver") in VIEWS else "faltam"     # abre no que falta: página curta
     today = journey.today().isoformat()
     recent = sorted((dict(medal(s), day=v["day"]) for s, v in st["have"].items() if s in ACHIEVEMENT_BY_SLUG and v["source"] == "ao_vivo"),
                     key=lambda m: m["day"], reverse=True)[:3]
@@ -699,7 +699,7 @@ def page():
                            sharing_on=_community_ready(), shareable=SHAREABLE_TIERS, levels=LEVELS, mascots=MASCOTS)
 
 
-VIEWS = {"todas": "Todas", "alcancadas": "Alcançadas", "faltam": "Faltam"}
+VIEWS = {"faltam": "Faltam", "alcancadas": "Alcançadas", "todas": "Todas"}
 
 
 @bp.get("/jornada/conquistas/<slug>")

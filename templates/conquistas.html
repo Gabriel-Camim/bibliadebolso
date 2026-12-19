@@ -9,7 +9,7 @@
     <h1>Conquistas</h1>
     <p class="ach-level"><b>Nível {{ lv.number }}</b> · {{ eq.title }}</p>
     <div class="ach-level-bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="{{ lv.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ lv.progress }}%"></i></div>
-    <p class="ach-level-note">{{ lv.points }} pontos{% if lv.next_at %} · faltam {{ lv.next_at - lv.points }} para <b>{{ lv.next_title }}</b> e o mascote {{ mascots[lv.next_mascot][0] }}{% else %} · você chegou ao último nível{% endif %}</p>
+    <p class="ach-level-note">{{ lv.points }} pontos de nível{% if lv.next_at %} · faltam {{ lv.next_at - lv.points }} para <b>{{ lv.next_title }}</b> e o mascote {{ mascots[lv.next_mascot][0] }}{% else %} · você chegou ao último nível{% endif %}</p>
   </div>
   <dl class="ach-stats">
     <div><dt>Alcançadas</dt><dd>{{ st.count }}<small> de {{ st.total }}</small></dd></div>
@@ -46,10 +46,10 @@
 
 <nav class="ach-nav" aria-label="Categorias de conquistas">
   <div class="ach-views" role="group" aria-label="Mostrar">
-    {% for slug, name in views.items() %}<a href="{{ url_for('achievements.page', ver=slug) if slug != 'todas' else url_for('achievements.page') }}"{% if view == slug %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
+    {% for slug, name in views.items() %}<a href="{{ url_for('achievements.page', ver=slug) if slug != 'faltam' else url_for('achievements.page') }}"{% if view == slug %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}
   </div>
   <ul class="ach-cats">
-    {% for grp in groups %}<li><a href="#c-{{ grp.slug }}">{{ icon(grp.icon, 16) }} {{ grp.name }} <small>{{ grp.have }}/{{ grp['items']|length }}</small></a></li>{% endfor %}
+    {% for grp in groups %}<li><a href="#c-{{ grp.slug }}" data-open-details="c-{{ grp.slug }}">{{ icon(grp.icon, 16) }} {{ grp.name }} <small>{{ grp.have }}/{{ grp['items']|length }}</small></a></li>{% endfor %}
   </ul>
 </nav>
 
@@ -57,11 +57,12 @@
 {% for grp in groups %}
 {% set ladders = grp.ladders|selectattr('done') |list if view == 'alcancadas' else (grp.ladders|rejectattr('complete')|list if view == 'faltam' else grp.ladders) %}
 {% if ladders %}{% set shown.n = shown.n + 1 %}
-<section class="ach-group" id="c-{{ grp.slug }}" aria-labelledby="g-{{ grp.slug }}">
-  <header>
-    <h2 id="g-{{ grp.slug }}">{{ icon(grp.icon, 20) }} {{ grp.name }}</h2>
-    <p>{{ grp.about }} <span>{{ grp.have }} de {{ grp['items']|length }} · {{ grp.points }} de {{ grp.total_points }} pontos</span></p>
-  </header>
+{# Grupos recolhidos: só o primeiro abre, para a página caber em poucas telas no celular. #}
+<details class="ach-group ach-fold" id="c-{{ grp.slug }}"{% if shown.n == 1 %} open{% endif %}>
+  <summary>
+    <h2 id="g-{{ grp.slug }}">{{ icon(grp.icon, 20) }} {{ grp.name }} <small>{{ ladders|length }}</small></h2>
+    <p>{{ grp.about }} <span>{{ grp.have }} de {{ grp['items']|length }} · {{ grp.points }} de {{ grp.total_points }} pontos de nível</span></p>
+  </summary>
   <ul class="ach-ladders">
     {% for ld in ladders %}{% set i = ld.best if view == 'alcancadas' and ld.best else ld.current %}
     <li><a class="ach-ladder{{ ' have' if i.have }}{{ ' complete' if ld.complete }}" href="{{ url_for('achievements.detail', slug=i.slug) }}"
@@ -77,7 +78,7 @@
     </a></li>
     {% endfor %}
   </ul>
-</section>
+</details>
 {% endif %}
 {% endfor %}
 {% if not shown.n %}<p class="ach-empty">{% if view == 'alcancadas' %}Nenhuma conquista ainda. A primeira sai com a primeira atividade: leia o versículo de hoje.{% else %}Você completou todas as escadas. Que caminhada!{% endif %}</p>{% endif %}

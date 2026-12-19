@@ -494,3 +494,14 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .retro-invite:hover .retro-invite-go {background:#fff8e4}
 .retro-invite:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:30rem) {.retro-invite {gap:.7rem;padding:.8rem .9rem}.retro-invite-year {font-size:1.5rem}}
+
+/* Grupos de conquistas recolhidos (summary com título e resumo) */
+.ach-fold > summary {list-style:none;cursor:pointer;padding:.6rem 0;border-bottom:1px solid var(--line)}
+.ach-fold > summary::-webkit-details-marker {display:none}
+.ach-fold > summary h2 {margin:0}
+.ach-fold > summary h2::after {content:"›";margin-left:.6rem;font:600 1.2rem var(--sans);color:var(--muted);transition:transform .2s}
+.ach-fold[open] > summary h2::after {transform:rotate(90deg)}
+.ach-fold > summary p {margin:.25rem 0 0;color:var(--ink-2);font-size:.92rem}
+.ach-fold > summary p span {color:var(--muted)}
+.ach-fold[open] > summary {margin-bottom:.8rem}
+.ach-fold {margin:0 0 .6rem}
