@@ -177,7 +177,7 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Publicações automáticas** (`staff.AUTOPOST`, ligadas e desligadas no painel): curso publicado, marcos de 10/50/100 conclusões (desligado por padrão) e uma publicação por transmissão, cujo cartão mostra o estado atual (agendada, ao vivo, reprise). Nada pessoal é publicado sozinho: primeira aula e curso concluído só oferecem.
 - **Igrejas**: diretório com busca única, filtros (Hoje, Com transmissão, Tem acessibilidade, denominação), próximo culto no cartão e selo "Ao vivo agora"; faixa "Visite" com "Como chegar" para quem não é membro; "Seguir", "Vou visitar" e "Sou membro" em degraus.
 - Homologação (`STAGING=1`): a Igreja Esperança nasce com Beto na Mídia, Clara convidada para moderar o chat, um curso com 3 aulas, uma transmissão ao vivo e outra agendada (`staging._seed_team_courses_lives`).
-- SCHEMA_VERSION 46.
+- SCHEMA_VERSION 47 (a 46 ficou com outro PR que está na homologação).
 
 ## Navegação leve (comunidade, perfil e conta)
 
