@@ -208,7 +208,7 @@ def avatar_upload():
         db.execute("""INSERT INTO user_avatars(user_id,mime,data_b64,updated_at) VALUES(?,?,?,?)
                       ON CONFLICT(user_id) DO UPDATE SET mime=excluded.mime,data_b64=excluded.data_b64,updated_at=excluded.updated_at""",
                    (g.user["id"], mime, base64.b64encode(data).decode(), stamp))
-        db.execute("UPDATE user_profiles SET avatar_version=avatar_version+1, updated_at=? WHERE user_id=?", (stamp, g.user["id"]))
+        db.execute("UPDATE user_profiles SET avatar_version=MAX(avatar_version+1, ?), updated_at=? WHERE user_id=?", (stamp, stamp, g.user["id"]))
     flash("Foto atualizada.", "toast")
     return redirect(url_for("panel.profile_edit"), code=303)
 

@@ -282,7 +282,7 @@ def save_avatar(db, user_id, upload):
         db.execute("""INSERT INTO user_avatars(user_id,mime,data_b64,updated_at) VALUES(?,?,?,?)
                       ON CONFLICT(user_id) DO UPDATE SET mime=excluded.mime,data_b64=excluded.data_b64,updated_at=excluded.updated_at""",
                    (user_id, mime, base64.b64encode(data).decode(), _now()))
-        db.execute("UPDATE user_profiles SET avatar_version=avatar_version+1, updated_at=? WHERE user_id=?", (_now(), user_id))
+        db.execute("UPDATE user_profiles SET avatar_version=MAX(avatar_version+1, ?), updated_at=? WHERE user_id=?", (_now(), _now(), user_id))
 
 
 # ───────── vídeo por link
