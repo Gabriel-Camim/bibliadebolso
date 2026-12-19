@@ -3,17 +3,11 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
 {% block content %}
 <div class="grp-wrap pd">
-  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Oração</span><h1>Diário de oração</h1>
+  <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('prayer.room') }}">‹ Sala de oração</a></nav>
+  <div class="page-head"><div><h1>Diário de oração</h1>
     <p>Só você vê o que escreve aqui: sua lista de oração, as respostas de Deus e as gratidões do dia.</p></div></div>
 
-  <section class="card pd-guide" aria-labelledby="pd-guide-h">
-    <h2 id="pd-guide-h">Oração guiada</h2>
-    <p>Um roteiro calmo na sala de oração: aquietar, adorar, agradecer, confessar, interceder pela sua lista e entregar.</p>
-    <p class="pd-row">{% for m in guided %}<a class="button {{ 'primary' if m == 10 else 'secondary' }}" href="{{ url_for('prayer.room', guiada=m) }}">{{ m }} minutos</a>{% endfor %}</p>
-    {% if stats.n %}<p class="muted">Este mês: {{ stats.n }} {{ 'oração guiada' if stats.n == 1 else 'orações guiadas' }}, {{ stats.m }} minutos.</p>{% endif %}
-  </section>
-
-  <section class="card grp-form" aria-labelledby="pd-add-h">
+  <section class="pd-write grp-form" aria-labelledby="pd-add-h">
     <h2 id="pd-add-h">Escrever</h2>
     <form method="post" action="{{ url_for('prayer.journal_add') }}" class="pd-add"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <fieldset class="pd-kinds"><legend class="visually-hidden">Tipo</legend>{% for k, label in kinds.items() %}<label><input type="radio" name="kind" value="{{ k }}" {{ 'checked' if loop.first }} data-pd-kind><span>{{ label }}</span></label>{% endfor %}</fieldset>
@@ -39,7 +33,14 @@
     {% else %}<p class="muted">Sua lista está vazia. Escreva acima por quem você quer orar.</p>{% endif %}
   </section>
 
-  <section class="card grp-form" id="lembrete" aria-labelledby="pd-rem-h">
+  <section class="pd-guide" aria-labelledby="pd-guide-h">
+    <h2 id="pd-guide-h">Oração guiada</h2>
+    <p>Um roteiro calmo na sala de oração: aquietar, adorar, agradecer, confessar, interceder pela sua lista e entregar.</p>
+    <p class="pd-row" role="group" aria-label="Duração">{% for m in guided %}<a class="pd-min{{ ' is-main' if m == 10 }}" href="{{ url_for('prayer.room', guiada=m) }}">{{ m }} minutos</a>{% endfor %}</p>
+    {% if stats.n %}<p class="muted">Este mês: {{ stats.n }} {{ 'oração guiada' if stats.n == 1 else 'orações guiadas' }}, {{ stats.m }} minutos.</p>{% endif %}
+  </section>
+
+  <section class="pd-sec pd-rem-sec grp-form" id="lembrete" aria-labelledby="pd-rem-h">
     <h2 id="pd-rem-h">Lembrete diário</h2>
     {% if mail_on %}<form method="post" action="{{ url_for('prayer.reminder') }}" class="pd-rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>Me lembre por e-mail às<select name="hora"><option value="">Não quero lembrete</option>{% for h in hours %}<option value="{{ h }}" {{ 'selected' if reminder == h }}>{{ h }}h</option>{% endfor %}</select></label>
@@ -57,7 +58,7 @@
   {% if notes %}<section class="pd-sec" id="notas" aria-labelledby="pd-notes-h"><h2 id="pd-notes-h">Anotações</h2>
     <ul class="pd-list pd-compact">{% for r in notes %}<li class="card"><p class="pd-body">{{ r.body }}</p><p class="pd-who">{{ r.created|ago }}</p></li>{% endfor %}</ul></section>{% endif %}
 
-  <p class="center"><a class="button secondary" href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a> <a class="button secondary" href="{{ url_for('prayer.groups') }}">Grupos de oração</a></p>
+  <p class="pd-foot"><a href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a><a href="{{ url_for('prayer.groups') }}">Grupos de oração</a></p>
 </div>
 <script nonce="{{ csp_nonce() }}">(() => { const p = document.querySelector('[data-pd-person]'); document.querySelectorAll('[data-pd-kind]').forEach(r => r.addEventListener('change', () => { p.hidden = r.value !== 'pedido' || !r.checked; })); })();</script>
 {% endblock %}

@@ -10,7 +10,7 @@
 {%- endmacro %}
 {% block content %}
 <div class="mo-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('compass',14) }} Para o seu momento</span><h1>O que você está passando?</h1>
+  <div class="page-head"><div><h1>O que você está passando?</h1>
     <p>Escreva em uma frase. Você recebe um plano com passagens, uma oração, uma pergunta para escrever e um passo pequeno para cada dia.</p></div></div>
   <form method="post" class="card mo-form" action="{{ url_for('helpme.create') }}">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

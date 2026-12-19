@@ -2,20 +2,20 @@
 {% from "_avatar.html" import avatar %}
 {% block title %}Minha conta · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='account_panel.css') }}">{% endblock %}
+{% from "_panel_sections.html" import panel_sections %}
 {% block content %}
-<div class="pn">
+{# Painel da conta. No computador, a coluna da esquerda é uma lista simples de seções (sem caixas).
+   No celular a lista mora só na Visão geral (como um índice de ajustes); nas outras seções
+   aparece apenas o link de volta, para o conteúdo começar logo abaixo do título. #}
+<div class="pn{% if section == 'visao' %} pn-is-home{% endif %}">
   <aside class="pn-side" aria-label="Painel da conta">
     <div class="pn-me">
       {{ avatar(profile, profile.display_name or g.user.name, 'lg') }}
       <div><strong>{{ profile.display_name or g.user.name }}</strong>
         <small>{% if profile.handle %}@{{ profile.handle }}{% else %}{{ g.user.email or 'Sem e-mail' }}{% endif %}</small></div>
     </div>
-    <nav class="pn-nav">
-      {% for key, label, endpoint, glyph in [
-        ('visao','Visão geral','accounts.profile','home'), ('perfil','Perfil','panel.profile_edit','user'), ('conquistas','Conquistas','achievements.page','trophy'),
-        ('dados','Conta e dados','panel.account_data','shield'), ('plano','Plano e uso','plans.account_plan','spark'),
-        ('faturas','Pagamentos e pedidos','panel.invoices','book'), ('privacidade','Privacidade e permissões','panel.privacy','lock'),
-        ('suporte','Suporte','panel.support','chat')] %}
+    <nav class="pn-nav" aria-label="Seções da conta">
+      {% for key, label, endpoint, glyph in panel_sections %}
       <a href="{{ url_for(endpoint) }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
       <form method="post" action="{{ url_for('accounts.logout') }}" class="pn-logout">
@@ -24,6 +24,9 @@
       </form>
     </nav>
   </aside>
-  <section class="pn-main">{% block panel %}{% endblock %}</section>
+  <section class="pn-main">
+    {% block panel_up %}{% if section != 'visao' %}<a class="pn-up" href="{{ url_for('accounts.profile') }}">Minha conta</a>{% endif %}{% endblock %}
+    {% block panel %}{% endblock %}
+  </section>
 </div>
 {% endblock %}
