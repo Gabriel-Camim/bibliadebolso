@@ -157,3 +157,13 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Pool HTTPS com 40 vagas** (eram 12 para 16 threads + gravador).
 - **Erros 500 corrigidos**: salvar `/conta/perfil` com o @ vazio apagava o @ e derrubava toda página da comunidade em que a pessoa aparecia para os outros (agora o campo vazio mantém o @, e um perfil sem @ vira link para o início da comunidade); dispensar sugestão de uma conta inexistente.
 - Testes: `tests/test_read_ahead.py` (regras das leituras adiantadas, nova tentativa, blocos, mesmo HTML com e sem) e `tests/test_stability_pass.py`.
+
+## Stories da comunidade (`stories.py`)
+
+- Faixa no topo do feed (Para você e Seguindo): o seu story primeiro, depois amigos e quem você segue. Anel dourado = tem story que você não viu.
+- Três tipos: **foto** (com legenda), **frase** (5 fundos fixos) e **versículo** (o do dia, ou qualquer versículo pela ação "No story" da página inicial). Público: amigos (padrão), amigos de amigos ou público.
+- Fica 24 horas. Publicar um story novo apaga os vencidos e as fotos deles.
+- Visualizador em tela cheia (`/comunidade/stories/<@>`): barras de progresso, toque à esquerda/direita, segurar pausa, setas e Esc no teclado; sem JavaScript cada story tem endereço próprio (`?s=`).
+- Quem publicou vê quem viu e quem disse Amém. Amém avisa no sino uma vez. Responder vira mensagem direta (só entre amigos).
+- Denúncia entra na fila da moderação (`kind='story'`); 3 pessoas diferentes tiram do ar até a análise. Vale a porta de 12 anos, o beta fechado e a suspensão.
+- Limite de 20 stories por dia. Tabelas: `stories`, `story_views`, `story_amens` (SCHEMA_VERSION 44).

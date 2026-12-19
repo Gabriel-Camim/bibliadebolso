@@ -4,13 +4,14 @@
 {% from '_post.html' import card %}
 {% from '_mascots.html' import mascot, medal, flame %}
 {% block title %}{{ person.name }} (@{{ person.handle }}) · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='stories.css') }}">{% endblock %}
 {% block main %}
 {% set h = person.handle %}
 <article class="pf">
   <header class="pf-top">
     <div class="pf-cover">{% if cover %}<img src="{{ url_for('social.media', media_id=cover) }}" alt="" width="1200" height="400">{% endif %}</div>
     <div class="pf-id">
-      <div class="pf-photo">{{ avatar(person.user_id, person.name, person.av, 'xl') }}</div>
+      {% if story_count %}<a class="pf-photo st-ring" href="{{ url_for('social.story_view', handle=h) }}" aria-label="Ver os stories de {{ person.name }} ({{ story_count }})">{{ avatar(person.user_id, person.name, person.av, 'xl') }}</a>{% else %}<div class="pf-photo">{{ avatar(person.user_id, person.name, person.av, 'xl') }}</div>{% endif %}
       <div class="pf-name">
         <h1>{{ person.name }}</h1>
         <p class="pf-handle">@{{ h }}</p>

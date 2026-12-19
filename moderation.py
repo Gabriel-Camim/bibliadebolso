@@ -19,7 +19,7 @@ from core import get_db
 AUTO_HIDE = 3
 BAN_DAYS = {"1": "1 dia", "7": "7 dias", "30": "30 dias", "0": "Sem prazo"}
 # o que cada tipo de denúncia oculta: tabela e coluna de autor
-TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id")}
+TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id"), "story": ("stories", "user_id")}
 # o que uma pessoa suspensa ainda pode fazer
 _FREE = {"social.flag", "friends.block", "social.mute", "friends.age_page", "friends.notifications_page", "events.flag",
          "social.hoje_part", "social.report_profile"}

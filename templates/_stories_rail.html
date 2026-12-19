@@ -1,0 +1,18 @@
+{# Faixa de stories do topo do feed: o seu primeiro (ou o botão de criar), depois amigos e seguidos.
+   Anel dourado = tem story que você ainda não viu; anel cinza = já viu tudo. #}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% set me = community_me() %}
+<nav class="st-rail" aria-label="Stories">
+  <ul>
+    <li>{% if story_rail.me %}<a class="st-item" href="{{ url_for('social.story_view', handle=story_rail.me.handle) }}">
+        <span class="st-face is-seen">{{ avatar(me.user_id, me.name, me.avatar_version, 'lg') }}</span><span class="st-name">Seu story</span></a>
+        <a class="st-add" href="{{ url_for('social.story_new') }}" aria-label="Criar outro story">{{ icon('plus', 14) }}</a>
+      {% else %}<a class="st-item" href="{{ url_for('social.story_new') }}">
+        <span class="st-face is-new">{{ avatar(me.user_id, me.name, me.avatar_version, 'lg') }}<span class="st-plus" aria-hidden="true">{{ icon('plus', 14) }}</span></span><span class="st-name">Criar story</span></a>{% endif %}</li>
+    {% for p in story_rail.people %}<li><a class="st-item" href="{{ url_for('social.story_view', handle=p.handle) }}" aria-label="Story de {{ p.name }}{{ ', novo' if p.unseen }}">
+      <span class="st-face {{ 'is-unseen' if p.unseen else 'is-seen' }}">{{ avatar(p.user_id, p.name, p.av, 'lg') }}</span><span class="st-name">{{ p.name.split(' ')[0] }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% if not story_rail.people %}<p class="st-hint">Stories somem em 24 horas. Uma foto do culto, uma frase, o versículo que tocou você hoje.</p>{% endif %}
+</nav>

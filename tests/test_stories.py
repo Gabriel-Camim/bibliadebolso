@@ -1,0 +1,154 @@
+"""Stories: publicar foto, frase e versículo; quem vê; faixa do feed; visto, Amém, resposta por mensagem;
+vencer em 24 horas; apagar; denunciar; idade mínima."""
+import io
+import time
+import unittest
+
+import test_friends
+from core import get_db
+
+
+def png():
+    from PIL import Image
+    out = io.BytesIO()
+    Image.new("RGB", (60, 100), (40, 90, 60)).save(out, "PNG")
+    out.seek(0)
+    return out
+
+
+class StoriesTest(unittest.TestCase):
+    setUp, client, post, befriend, page = (test_friends.FriendsTest.setUp, test_friends.FriendsTest.client,
+                                           test_friends.FriendsTest.post, test_friends.FriendsTest.befriend, test_friends.FriendsTest.page)
+
+    def db(self, sql, args=()):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                return db.execute(sql, args).fetchall()
+
+    def story(self, who, **data):
+        data.setdefault("kind", "texto")
+        data.setdefault("audience", "amigos")
+        return self.post(who, "/comunidade/stories/novo", **data)
+
+    def test_text_story_reaches_friends_only(self):
+        self.befriend("ana", "beto")
+        r = self.story("beto", body="Deus é fiel todos os dias.", bg="vinho")
+        self.assertEqual(r.status_code, 303)
+        self.assertIn("/comunidade/stories/beto", r.headers["Location"])
+        # faixa do feed: amiga vê o anel novo; quem não é amigo não vê
+        feed = self.page("ana", "/comunidade")
+        self.assertIn('aria-label="Story de Beto Silva, novo"', feed)
+        self.assertNotIn("Story de Beto", self.page("clara", "/comunidade"))
+        # visualizador
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn("Deus é fiel todos os dias.", view)
+        self.assertIn("st-bg-vinho", view)
+        self.assertEqual(self.c["clara"].get("/comunidade/stories/beto").status_code, 303)    # nada visível: volta ao feed
+        # abrir marca como visto; o anel fica cinza e o autor vê quem viu
+        self.assertIn('aria-label="Story de Beto Silva"', self.page("ana", "/comunidade"))
+        own = self.page("beto", "/comunidade/stories/beto")
+        self.assertIn("Visto por 1", own)
+        self.assertIn("Ana Silva", own)
+        # visitante sem conta vai para o login
+        self.assertEqual(self.guest.get("/comunidade/stories/beto").status_code, 302)
+
+    def test_public_story_on_profile_and_audiences(self):
+        self.story("davi", body="Para todos", audience="publico")
+        self.assertIn("st-ring", self.page("clara", "/comunidade/u/davi"))
+        self.assertIn("Para todos", self.page("clara", "/comunidade/stories/davi"))
+        self.assertNotIn("Story de Davi", self.page("clara", "/comunidade"))     # público não entra na faixa de quem não segue
+        # amigos de amigos
+        self.befriend("ana", "beto")
+        self.befriend("beto", "clara")
+        self.story("ana", body="Só para amigos de amigos", audience="fof")
+        self.assertIn("Só para amigos de amigos", self.page("clara", "/comunidade/stories/ana"))
+        self.assertEqual(self.c["davi"].get("/comunidade/stories/ana").status_code, 303)
+        # bloqueio esconde
+        self.post("ana", "/comunidade/u/clara/bloquear")
+        self.assertEqual(self.c["clara"].get("/comunidade/stories/ana").status_code, 303)
+
+    def test_photo_and_verse_story(self):
+        self.befriend("ana", "beto")
+        r = self.c["beto"].post("/comunidade/stories/novo", data={"csrf_token": "tok", "kind": "foto", "audience": "amigos",
+                                                                  "caption": "Culto de domingo", "foto": (png(), "culto.png")},
+                                content_type="multipart/form-data")
+        self.assertEqual(r.status_code, 303)
+        row = self.db("SELECT media_id, body FROM stories")[0]
+        self.assertTrue(row["media_id"])
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn(f"/m/{row['media_id']}", view)
+        self.assertIn("Culto de domingo", view)
+        # foto sem arquivo
+        self.assertIn("Escolha uma foto.", self.story("beto", kind="foto").get_data(as_text=True))
+        # versículo: sem escolher, vai o do dia
+        self.story("beto", kind="versiculo")
+        self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE kind='versiculo' AND verse_id IS NOT NULL")), 1)
+        self.assertIn("st-verse", self.page("ana", "/comunidade/stories/beto"))
+        # o formulário abre com o versículo pedido
+        page = self.page("beto", "/comunidade/stories/novo?versiculo=1")
+        self.assertIn('name="verse" value="1"', page)
+
+    def test_expire_after_24h_and_purge(self):
+        self.befriend("ana", "beto")
+        self.c["beto"].post("/comunidade/stories/novo", data={"csrf_token": "tok", "kind": "foto", "audience": "amigos", "foto": (png(), "a.png")},
+                            content_type="multipart/form-data")
+        media_id = self.db("SELECT media_id FROM stories")[0]["media_id"]
+        self.db("UPDATE stories SET expires=?", (int(time.time()) - 1,))
+        self.assertNotIn("Story de Beto", self.page("ana", "/comunidade"))
+        self.assertEqual(self.c["ana"].get("/comunidade/stories/beto").status_code, 303)
+        self.story("ana", body="novo")             # publicar limpa os vencidos, com a foto
+        self.assertEqual(len(self.db("SELECT 1 FROM stories")), 1)
+        self.assertEqual(len(self.db("SELECT 1 FROM media WHERE id=?", (media_id,))), 0)
+
+    def test_amen_reply_delete_and_report(self):
+        self.befriend("ana", "beto")
+        self.story("beto", body="Orem por mim hoje")
+        sid = self.db("SELECT id FROM stories")[0]["id"]
+        on = self.c["ana"].post(f"/comunidade/stories/{sid}/amem", data={"csrf_token": "tok"}, headers={"X-Requested-With": "fetch"}).get_json()
+        self.assertTrue(on["on"])
+        self.assertIn("disse Amém ao seu story", self.page("beto", "/comunidade/avisos"))
+        self.assertIn("1 Amém", self.page("beto", "/comunidade/stories/beto"))
+        off = self.c["ana"].post(f"/comunidade/stories/{sid}/amem", data={"csrf_token": "tok"}, headers={"X-Requested-With": "fetch"}).get_json()
+        self.assertFalse(off["on"])
+        self.c["ana"].post(f"/comunidade/stories/{sid}/amem", data={"csrf_token": "tok"}, headers={"X-Requested-With": "fetch"})
+        self.assertEqual(len(self.db("SELECT 1 FROM notifications WHERE kind='story_amem'")), 1)     # avisa uma vez
+        # resposta vira mensagem direta
+        r = self.c["ana"].post(f"/comunidade/stories/{sid}/responder", data={"csrf_token": "tok", "body": "Orando!"}, headers={"X-Requested-With": "fetch"})
+        self.assertEqual(r.status_code, 200)
+        msg = self.db("SELECT body, sender_id FROM dm_messages")[0]
+        self.assertIn("Orando!", msg["body"])
+        self.assertIn("Orem por mim hoje", msg["body"])
+        # quem não é amigo nem vê, nem responde
+        self.assertEqual(self.post("clara", f"/comunidade/stories/{sid}/responder", body="oi").status_code, 404)
+        self.assertEqual(self.post("clara", f"/comunidade/stories/{sid}/amem").status_code, 404)
+        # denúncia de 3 pessoas tira do ar
+        self.befriend("clara", "beto")
+        self.befriend("davi", "beto")
+        for who in ("ana", "clara", "davi"):
+            self.post(who, f"/comunidade/story/{sid}/denunciar", reason="ofensivo")
+        self.assertEqual(self.db("SELECT hidden FROM stories WHERE id=?", (sid,))[0]["hidden"], 1)
+        # apagar: só o autor (ou o dono do site)
+        self.story("beto", body="Outro")
+        sid2 = self.db("SELECT max(id) AS id FROM stories")[0]["id"]
+        self.assertEqual(self.post("ana", f"/comunidade/stories/{sid2}/apagar").status_code, 404)
+        self.post("beto", f"/comunidade/stories/{sid2}/apagar")
+        self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE id=?", (sid2,))), 0)
+
+    def test_limits_and_age(self):
+        self.assertIn("Escreva a frase do story.", self.story("ana", body="").get_data(as_text=True))
+        now = int(time.time())
+        for _ in range(20):
+            self.db("INSERT INTO stories(user_id,kind,body,created,expires) VALUES(2,'texto','x',?,?)", (now, now + 86400))
+        self.assertIn("20 stories hoje", self.story("ana", body="mais um").get_data(as_text=True))
+        # menor de 12 anos não entra
+        self.db("UPDATE social_prefs SET birthdate='2020-01-01' WHERE user_id=3")
+        self.assertEqual(self.c["beto"].get("/comunidade/stories/novo").status_code, 403)
+
+    def test_verse_page_offers_story(self):
+        self.assertIn('id="story-link"', self.page("ana", "/"))
+        self.assertNotIn('id="story-link"', self.page(None, "/"))
+
+
+if __name__ == "__main__":
+    unittest.main()

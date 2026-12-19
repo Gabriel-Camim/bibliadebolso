@@ -1,0 +1,59 @@
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% block title %}Novo story · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='stories.css') }}">{% endblock %}
+{% block main %}
+<section class="sp st-new">
+  <div class="sp-col">
+    <div class="tl-top"><div class="tl-titlerow"><h1>Novo story</h1><a href="{{ url_for('social.feed') }}">← Voltar</a></div>
+      <p class="st-lead">Fica no ar por 24 horas e depois some sozinho.</p></div>
+    {% if error %}<p class="st-error" role="alert">{{ error }}</p>{% endif %}
+    <form class="st-form" method="post" enctype="multipart/form-data" action="{{ url_for('social.story_new') }}" data-st-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="st-kinds"><legend class="visually-hidden">Tipo de story</legend>
+        {% for key, label, ic in [('foto', 'Foto', 'camera'), ('texto', 'Frase', 'quote'), ('versiculo', 'Versículo', 'book')] %}
+        <input type="radio" name="kind" id="st-k-{{ key }}" value="{{ key }}" {% if values.kind == key %}checked{% endif %}><label for="st-k-{{ key }}">{{ icon(ic, 18) }}{{ label }}</label>
+        {% endfor %}
+      </fieldset>
+
+      <div class="st-compose">
+        <div class="st-preview" aria-hidden="true" data-st-preview>
+          <div class="st-slide st-k-foto"><div class="st-card"><img class="st-photo" alt="" data-st-img hidden><p class="st-empty-photo" data-st-noimg>{{ icon('image', 28) }}<span>Sua foto aparece aqui</span></p><p class="st-caption" data-st-cap hidden></p></div></div>
+          <div class="st-slide st-k-texto st-bg-{{ values.bg }}" data-st-textcard><div class="st-card"><p class="st-text" data-st-text>{{ values.body or 'Escreva algo que vale a pena guardar por um dia.' }}</p></div></div>
+          <div class="st-slide st-k-versiculo"><div class="st-card"><figure class="st-verse"><blockquote><p>{{ verse.text }}</p></blockquote><figcaption>{{ verse.reference }}</figcaption></figure><p class="st-caption" data-st-cap hidden></p></div></div>
+        </div>
+
+        <div class="st-fields">
+          <div class="st-field st-only-foto">
+            <label for="st-foto">Foto</label>
+            <input id="st-foto" type="file" name="foto" accept="image/jpeg,image/png,image/webp,image/gif" data-st-file>
+            <small>JPG, PNG, WebP ou GIF, até 15 MB. A localização da foto é apagada.</small>
+          </div>
+          <div class="st-field st-only-texto">
+            <label for="st-body">Frase</label>
+            <textarea id="st-body" name="body" rows="4" maxlength="{{ body_max }}" data-st-body>{{ values.body }}</textarea>
+            <small><span data-st-count>{{ values.body|length }}</span>/{{ body_max }}</small>
+          </div>
+          <fieldset class="st-field st-only-texto st-swatches"><legend>Fundo</legend>
+            {% for key, label in backgrounds.items() %}<input type="radio" name="bg" id="st-bg-{{ key }}" value="{{ key }}" {% if values.bg == key %}checked{% endif %}><label for="st-bg-{{ key }}" class="st-bg-{{ key }}" title="{{ label }}"><span class="visually-hidden">{{ label }}</span></label>{% endfor %}
+          </fieldset>
+          <div class="st-field st-only-versiculo">
+            <input type="hidden" name="verse" value="{{ verse.id }}">
+            <p class="st-verse-note">{% if verse.id == daily.id %}Versículo do dia. {% endif %}Para usar outro, na página inicial toque em <strong>Mais › No story</strong> embaixo do versículo.</p>
+          </div>
+          <div class="st-field st-not-texto">
+            <label for="st-cap">Legenda <span class="st-opt">(opcional)</span></label>
+            <input id="st-cap" name="caption" maxlength="{{ caption_max }}" value="{{ values.caption }}" autocomplete="off" data-st-capin>
+          </div>
+          <div class="st-field">
+            <label for="st-aud">Quem vê</label>
+            <select id="st-aud" name="audience">{% for key, label in audiences.items() %}<option value="{{ key }}" {% if values.audience == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+          </div>
+          <button class="button primary st-submit">Publicar story</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='stories.js') }}"></script>{% endblock %}
