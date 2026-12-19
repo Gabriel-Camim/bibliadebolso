@@ -26,7 +26,7 @@
               <button class="button primary">Enviar pedido</button></form></details>
           {% else %}<form method="post" action="{{ url_for('social.join', slug=grp.slug) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if code %}<input type="hidden" name="convite" value="{{ code }}">{% endif %}<button class="button primary">{{ 'Seguir' if grp.kind == 'pagina' else ('Pedir para entrar' if grp.privacy == 'fechada' and not code else 'Participar') }}</button></form>{% endif %}
         {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para {{ 'seguir' if grp.kind == 'pagina' else 'participar' }}</a>{% endif %}
-        {% if member %}<details class="tl-wrap"><summary class="tl-mini tl-bell" data-level="{{ notify_level }}" aria-label="Avisos daqui: {{ NOTIFY_LEVELS[notify_level]|lower }}">{{ icon('bell', 15) }} <span data-level-lab>{{ NOTIFY_LEVELS[notify_level] }}</span></summary>
+        {% if member %}<details class="tl-wrap"><summary class="button secondary tl-bell" data-level="{{ notify_level }}" aria-label="Avisos daqui: {{ NOTIFY_LEVELS[notify_level]|lower }}">{{ icon('bell', 15) }} <span data-level-lab>{{ NOTIFY_LEVELS[notify_level] }}</span></summary>
           <form class="tl-pop" method="post" action="{{ url_for('social.group_notify', slug=grp.slug) }}" data-level-form role="menu"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
             {% for key, label in NOTIFY_LEVELS.items() %}<button type="submit" name="nivel" value="{{ key }}" role="menuitemradio" aria-checked="{{ 'true' if notify_level == key else 'false' }}">{{ label }}<small>{{ NOTIFY_HELP[key] }}</small></button>{% endfor %}</form></details>{% endif %}
         {% if grp.privacy != 'secreta' %}<button type="button" class="button secondary" data-share-sheet data-kind="{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}" data-url="{{ url_for('social.group', slug=grp.slug) }}" data-title="{{ grp.name }}" data-text="{{ (grp.about or '')|truncate(200, True, '…', 0) }}">Compartilhar</button>{% endif %}
@@ -40,17 +40,7 @@
     {% if welcome_new and details.welcome %}<p class="gp-welcome" role="note"><b>Boas-vindas</b>{{ details.welcome }}</p>{% endif %}
     {% if church %}{% include '_church.html' %}{% endif %}
     {% set agenda = group_events(grp.id) if can_read else [] %}
-    {% if not can_read %}<p class="sp-empty">Este grupo é fechado. Só membros veem as publicações.{% if not g.user %} Entre na sua conta para pedir para participar.{% endif %}</p>
-    {% else %}
-    <nav class="tl-tabs tl-gtabs" aria-label="Seções {{ 'da página' if grp.kind == 'pagina' else 'da comunidade' }}">
-      <a href="{{ url_for('social.group', slug=grp.slug, convite=code) }}" {% if tab == 'publicacoes' %}aria-current="page"{% endif %}>Publicações</a>
-      <a href="{{ url_for('social.group', slug=grp.slug, aba='eventos', convite=code) }}" {% if tab == 'eventos' %}aria-current="page"{% endif %}>Eventos{% if agenda %}<b>{{ agenda|length }}</b>{% endif %}</a>
-      <a href="{{ url_for('social.group', slug=grp.slug, aba='membros', convite=code) }}" {% if tab == 'membros' %}aria-current="page"{% endif %}>{{ 'Seguidores' if grp.kind == 'pagina' else 'Membros' }}</a>
-      <a href="{{ url_for('social.group', slug=grp.slug, aba='sobre', convite=code) }}" {% if tab == 'sobre' %}aria-current="page"{% endif %}>Sobre</a>
-      <a href="{{ url_for('social.group', slug=grp.slug, aba='fixados', convite=code) }}" {% if tab == 'fixados' %}aria-current="page"{% endif %}>Fixados</a>
-      {% if courses_on %}<a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos</a>{% endif %}<a href="{{ url_for('social.gallery', scope='grupo', ref=grp.slug) }}">Fotos</a></nav>
-
-    {% if tab == 'sobre' %}
+    {% set info_block %}
     {% if details.rule_texts or details.meeting or details.site or details.instagram or details.contact or details.area or details.action or details.tagline or details.city or details.study or details.tags or details.email or details.whatsapp or details.youtube or details.spotify or details.address or details.hours %}
     <section class="gp-info" aria-label="Sobre o grupo">
       {% if details.tagline %}<p class="gp-tagline">{{ details.tagline }}</p>{% endif %}
@@ -67,6 +57,19 @@
       {% if details.tags %}<p class="gp-tags">{% for t in details.tags %}<a href="{{ url_for('social.groups', q=t) }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
       {% if details.rule_texts %}<details class="gp-rules"><summary>Regras do grupo ({{ details.rule_texts|length }})</summary><ol>{% for r in details.rule_texts %}<li>{{ r }}</li>{% endfor %}</ol></details>{% endif %}
     </section>{% endif %}
+    {% endset %}
+    {% if not can_read %}{{ info_block }}<p class="sp-empty">Este grupo é fechado. Só membros veem as publicações.{% if not g.user %} Entre na sua conta para pedir para participar.{% endif %}</p>
+    {% else %}
+    <nav class="tl-tabs tl-gtabs" aria-label="Seções {{ 'da página' if grp.kind == 'pagina' else 'da comunidade' }}">
+      <a href="{{ url_for('social.group', slug=grp.slug, convite=code) }}" {% if tab == 'publicacoes' %}aria-current="page"{% endif %}>Publicações</a>
+      <a href="{{ url_for('social.group', slug=grp.slug, aba='eventos', convite=code) }}" {% if tab == 'eventos' %}aria-current="page"{% endif %}>Eventos{% if agenda %}<b>{{ agenda|length }}</b>{% endif %}</a>
+      <a href="{{ url_for('social.group', slug=grp.slug, aba='membros', convite=code) }}" {% if tab == 'membros' %}aria-current="page"{% endif %}>{{ 'Seguidores' if grp.kind == 'pagina' else 'Membros' }}</a>
+      <a href="{{ url_for('social.group', slug=grp.slug, aba='sobre', convite=code) }}" {% if tab == 'sobre' %}aria-current="page"{% endif %}>Sobre</a>
+      <a href="{{ url_for('social.group', slug=grp.slug, aba='fixados', convite=code) }}" {% if tab == 'fixados' %}aria-current="page"{% endif %}>Fixados</a>
+      {% if courses_on %}<a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos</a>{% endif %}<a href="{{ url_for('social.gallery', scope='grupo', ref=grp.slug) }}">Fotos</a></nav>
+
+    {% if tab == 'sobre' %}
+    {{ info_block }}
     {% if not (details.rule_texts or details.meeting or details.site or details.tagline or details.city or details.tags or details.address) %}<p class="sp-empty">{{ grp.about or 'Ainda não há mais informações por aqui.' }}{% if staff %} <a href="{{ url_for('social.edit_group', slug=grp.slug) }}">Completar o perfil</a>{% endif %}</p>{% endif %}
 
     {% elif tab == 'eventos' %}
@@ -103,6 +106,7 @@
         <form method="post" action="{{ url_for('social.new_invite', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Trocar o link (o atual para de funcionar)</button></form></details>{% endif %}
     </section>{% endif %}
     {% if tab == 'publicacoes' %}
+    {% if not member or grp.kind == 'pagina' %}{{ info_block }}{% endif %}
     {% if agenda %}{% set ev = agenda[0] %}<a class="tl-nextev" href="{{ url_for('events.detail', event_id=ev.id) }}"><span class="cm-date"><b>{{ ev.starts_at|cm_day }}</b>{{ ev.starts_at|cm_month }}</span><div><small>Próximo encontro</small><strong>{{ ev.title }}</strong>{{ quando_evento(ev.starts_at) }} · {{ 'Online' if ev.online else ev.place }}{% if ev.going %} · {{ ev.going }} confirmado{{ '' if ev.going == 1 else 's' }}{% endif %}</div><span class="tl-mini">Ver evento</span></a>{% endif %}
     {% set today_box = group_today(grp.id) if member else None %}
     {% if today_box %}{% from '_reflection.html' import reflection %}<section class="grp-today" aria-labelledby="grp-today-title">

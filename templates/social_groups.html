@@ -30,13 +30,13 @@
         <div class="tl-pop is-right" role="menu"><a role="menuitem" href="{{ url_for('social.new_group', tipo='comunidade') }}">Comunidade<small>Todos os membros publicam: célula, jovens, estudo</small></a>
           <a role="menuitem" href="{{ url_for('social.new_group', tipo='pagina') }}">Página<small>De igreja ou ministério: só a equipe publica</small></a></div></details>{% endif %}</div></div>
 
-    {% if week %}{% set busy = week|selectattr('events')|list %}
+    {% set busy = week|selectattr('events')|list if week else [] %}{% if busy %}
     <section class="tl-week" aria-label="Sua semana nas comunidades">
       {% for d in week %}<div class="tl-day{{ ' is-today' if loop.first }}{{ ' has-ev' if d.events }}"><small>{{ d.label }}</small><b>{{ d.day }}</b>
         {% for e in d.events[:2] %}<a href="{{ url_for('events.detail', event_id=e.id) }}"><strong>{{ e.title }}</strong><span>{{ e.hour }} · {{ e.group_name }}</span></a>{% endfor %}
         {% if d.events|length > 2 %}<a class="is-more" href="{{ url_for('events.index') }}">+{{ d.events|length - 2 }}</a>{% endif %}</div>{% endfor %}
     </section>
-    {% if not busy %}<p class="tl-lead">Nenhum encontro das suas comunidades nos próximos sete dias.</p>{% endif %}{% endif %}
+    {% endif %}
 
     {% if communities and not filtered %}<header class="tl-sec"><div><h2>Suas comunidades</h2><p>Onde você conversa: todos os membros publicam.</p></div></header>
     <ul class="tl-rows">{% for x in communities %}{{ place(x) }}{% endfor %}</ul>{% endif %}

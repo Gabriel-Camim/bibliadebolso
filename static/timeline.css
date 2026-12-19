@@ -482,3 +482,12 @@ a.tl-nextev:hover .tl-mini { border-color: var(--gold); }
   .tl-filter-row > .tl-mini { flex: 1; justify-content: center; }
 }
 .tl-top, .tl-gtabs { position: static; background: none; backdrop-filter: none; margin: 0; padding: 0; }
+
+/* Abas internas das outras telas da comunidade (amigos, perfil): o mesmo desenho das abas da linha do tempo. */
+.sp-seg { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); background: none; padding: 0; border-radius: 0; }
+.sp-seg::-webkit-scrollbar { display: none; }
+.sp-seg a { position: relative; flex: 0 0 auto; padding: .8rem .9rem; border-radius: 0; background: none; color: var(--muted); font: 600 .92rem/1 var(--sans); text-decoration: none; white-space: nowrap; box-shadow: none; }
+.sp-seg a:hover { background: var(--surface-2); color: var(--ink); }
+.sp-seg a[aria-current="page"] { background: none; color: var(--ink); font-weight: 700; box-shadow: none; }
+.sp-seg a[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 0; width: min(3.4rem, 70%); height: 3px; transform: translateX(-50%); border-radius: 3px 3px 0 0; background: var(--gold); }
+.sp-notes li.is-new { border-left: 3px solid var(--gold); }

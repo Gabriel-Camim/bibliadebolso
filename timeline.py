@@ -335,9 +335,29 @@ def suggest():
 def verses():
     """Busca de versículo do editor, por referência (João 3:16, Salmos 23:1-4) ou por palavras."""
     gate()
-    import cite
     q = social._text(request.args.get("q"), 80)
-    return jsonify(items=[{"id": x["verse"], "ref": x["title"], "text": x["text"]} for x in cite._verses(q)] if len(q) >= 2 else [])
+    return jsonify(items=find_verses(q) if len(q) >= 2 else [])
+
+
+def find_verses(q, limit=6):
+    """Referência exata primeiro. Por palavras, a busca do acervo traz 30 candidatos e aqui sobem os que têm a frase
+    inteira, depois os que têm todas as palavras (sem isso, "não andem ansiosos" trazia vizinhos antes de Filipenses 4:6)."""
+    import notebook
+    try:
+        book, chapter, start, end = notebook.parse_reference(q)
+        return [{"id": v["id"], "ref": f"{corpus.BOOKS[book]} {chapter}:{v['verse']}", "text": v["text"]}
+                for v in notebook.verses(book, chapter, start, min(end, start + limit - 1))]
+    except ValueError:
+        pass
+    phrase = fold(q)
+    words = [w for w in re.findall(r"\w+", phrase) if len(w) > 2] or phrase.split()
+
+    def score(item):
+        text = fold(item[1]["text"])
+        hits = sum(1 for w in words if w in text)
+        return (-(phrase in text), -(hits == len(words)), -hits, item[0])
+    found = sorted(enumerate(corpus.search_passages(q, limit=30)), key=score)
+    return [{"id": v["id"], "ref": v["reference"], "text": v["text"]} for _, v in found[:limit]]
 
 
 # ───────── comunidades: o que há de novo e o sino

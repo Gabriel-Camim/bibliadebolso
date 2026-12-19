@@ -127,7 +127,32 @@ def seed_social(db):
                           VALUES(2,?,?,?,?,1,'igreja',1,?,?,?)""", (uid, status, role, title, now, now, now if status == "ativo" else None))
         db.execute("INSERT OR IGNORE INTO church_links(church_id,group_id,created) VALUES(2,1,?)", (now,))
         db.execute("UPDATE groups SET invite_code='convite-esperanca' WHERE id=2 AND invite_code IS NULL")
+        _seed_timeline(db, now)
     _seed_marco(db)
+
+
+def _seed_timeline(db, now):
+    """Linha do tempo: o dono participa dos dois lugares (com publicações novas esperando), eventos em nome deles,
+    um tema, uma enquete, uma citação e um repost, para a demonstração mostrar tudo funcionando."""
+    for gid in (1, 2):
+        db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created,notify) VALUES(?,1,'membro',?,'tudo')", (gid, now - 7 * 86400))
+    db.execute("UPDATE events SET group_id=2 WHERE title='Culto de domingo'")
+    db.execute("UPDATE events SET group_id=1 WHERE title='Estudo bíblico de Romanos'")
+    db.execute("INSERT OR IGNORE INTO group_details(group_id) VALUES(1),(2)")
+    db.execute("UPDATE group_details SET city='Joinville' WHERE group_id=1")
+    db.execute("UPDATE posts SET body='Que alegria ver essa comunidade nascendo! Deus seja louvado. #gratidão', audience='publico' WHERE id=1")
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(1,'gratidao','gratidão')")
+    db.execute("UPDATE posts SET body='Quem vem para o estudo de quarta? Vamos fechar **Romanos 8**. #estudodequarta' WHERE id=4")
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(4,'estudodequarta','estudodequarta')")
+    db.execute("INSERT INTO polls(post_id,ends_at) VALUES(4,?)", (now + 2 * 86400,))
+    for pos, text in enumerate(("Vou presencial", "Vou online", "Essa semana não consigo")):
+        db.execute("INSERT INTO poll_options(post_id,pos,text) VALUES(4,?,?)", (pos, text))
+    db.execute("INSERT INTO poll_votes(post_id,user_id,option_id,created) VALUES(4,2,1,?),(4,3,2,?)", (now, now))
+    cursor = db.execute("""INSERT INTO posts(user_id,kind,body,created,audience,quote_id) VALUES(3,'post',
+                           'Amém. Li isso hoje cedo, antes de sair para o trabalho, e mudou o meu dia. Obrigado, @ana_souza. #gratidão',?,'publico',1)""", (now - 2400,))
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(?,'gratidao','gratidão')", (cursor.lastrowid,))
+    db.execute("INSERT OR IGNORE INTO post_mentions(post_id,user_id) VALUES(?,2)", (cursor.lastrowid,))
+    db.execute("INSERT OR IGNORE INTO post_reposts(post_id,user_id,created) VALUES(1,4,?)", (now - 2000,))
 
 
 def _seed_journey(db):
