@@ -205,6 +205,19 @@ class StoriesTest(unittest.TestCase):
         self.story("beto", body="Sem editor", layout="{nao e json")
         self.assertEqual(self.db("SELECT layout FROM stories WHERE body='Sem editor'")[0]["layout"], "")
 
+    def test_playback_does_not_return_to_people_already_seen(self):
+        self.befriend("ana", "beto")
+        self.befriend("ana", "clara")
+        self.story("beto", body="Do Beto")
+        self.story("clara", body="Da Clara")
+        first = self.page("ana", "/comunidade/stories/clara")            # a mais nova vem primeiro na faixa
+        self.assertIn('data-next="/comunidade/stories/beto"', first)
+        self.assertIn('data-next=""', self.page("ana", "/comunidade/stories/beto"))   # Clara já foi vista: acaba aqui
+        long = "x" * 200                                                 # texto sobre a foto usa o mesmo limite da frase
+        self.c["beto"].post("/comunidade/stories/novo", content_type="multipart/form-data",
+                            data={"csrf_token": "tok", "kind": "foto", "caption": long, "foto": (png(), "s.png")})
+        self.assertEqual(self.db("SELECT body FROM stories WHERE kind='foto'")[0]["body"], long)
+
     def test_verse_search_for_editor(self):
         found = self.c["ana"].get("/comunidade/stories/versiculos?q=João 3:16").get_json()
         self.assertEqual(found["verses"][0]["reference"], "João 3:16")

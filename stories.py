@@ -25,7 +25,7 @@ bp = social.bp
 LIFETIME = 24 * 3600
 PER_DAY = 20
 BODY_MAX = 220
-CAPTION_MAX = 140
+CAPTION_MAX = BODY_MAX           # o editor mostra o mesmo texto sobre a foto e sobre a cor: um limite só
 REPLY_MAX = 500
 RAIL_MAX = 30
 KINDS = ("foto", "texto", "versiculo")
@@ -214,13 +214,20 @@ def story_view(handle):
         start = next((i for i, s in enumerate(stories) if not s["seen"]), 0) if owner["user_id"] != me else 0
     mine = owner["user_id"] == me
     # vizinhos na faixa, na ordem de antes de marcar como visto (senão a pessoa atual pula para o fim e não há "próxima")
-    order = [p["handle"] for p in rail(db, user)["people"]]
+    people = rail(db, user)["people"]
+    order = [p["handle"] for p in people]
+    fresh = {p["handle"] for p in people if p["unseen"]}
     if mine:
         _owner_extras(db, stories)
     else:
         _mark_seen(db, stories[start]["id"], me)
     pos = order.index(owner["handle"]) if owner["handle"] in order else -1
-    next_handle = order[pos + 1] if 0 <= pos < len(order) - 1 else None
+    # Quem está vendo stories novos segue só para quem ainda tem story novo: a pessoa que acabou de ser vista vai para
+    # o fim da faixa, e sem isso a sequência voltaria nela. Quem abriu alguém já visto segue pela faixa como está.
+    after = order[pos + 1:] if pos >= 0 else []
+    if owner["handle"] in fresh:
+        after = [h for h in after if h in fresh]
+    next_handle = after[0] if after else None
     prev_handle = order[pos - 1] if pos > 0 else None
     import chat
     return render_template("story_view.html", owner=owner, stories=stories, start=start, mine=mine,
