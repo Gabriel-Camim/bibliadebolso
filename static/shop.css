@@ -214,3 +214,10 @@
 /* A classe .step também existe na Jornada (cartão com margem e fundo) e vazava para os botões − e +. */
 .stepper .step {display:grid;place-items:center;margin:0;padding:0;border-radius:0;gap:0}
 .stepper:not(.small) {min-height:2.75rem}
+
+/* Fundo verde clarinho atrás das fotos da Bíblia (a capa preta some no fundo escuro). Fixo nos três temas. */
+.shop {--photo-bg:#edf3ea;--photo-bg-2:#dbe7d6;--photo-line:#c9d9c3}
+.shop-stage {background:radial-gradient(circle at 50% 30%,#f6faf4 0,var(--photo-bg) 45%,var(--photo-bg-2) 100%);border-color:var(--photo-line)}
+.thumb:not(.thumb-play),.cart-line img {background:var(--photo-bg)}
+.thumb:not(.on):not(.thumb-play) {border-color:var(--photo-line)}
+.shop-card img {background:var(--photo-bg);border-radius:1rem;padding:.6rem;box-sizing:content-box}
