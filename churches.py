@@ -361,9 +361,9 @@ def _profile_from_form(form, current=None):
     return c
 
 
-def _render_form(v, d, c, svcs, editing=None, similar_rows=(), error_field="", status=200):
+def _render_form(v, d, c, svcs, editing=None, similar_rows=(), errors=None, status=200):
     import events
-    return render_template("church_form.html", v=v, d=d, c=c, svcs=svcs, editing=editing, similar=similar_rows, error_field=error_field,
+    return render_template("church_form.html", v=v, d=d, c=c, svcs=svcs, editing=editing, similar=similar_rows, errors=errors or {},
                            ufs=UFS, denominations=DENOMINATIONS, kinds=SERVICE_KINDS, weekdays=WEEKDAYS, policies=JOIN_POLICIES,
                            lists=MEMBERS_LIST, map=events._map_attrs(), cover_hint=social.COVER_HINT, icon_hint=social.ICON_HINT,
                            max_photo_bytes=social.MAX_PHOTO_BYTES, max_services=MAX_SERVICES, section="igrejas",
@@ -373,6 +373,65 @@ def _render_form(v, d, c, svcs, editing=None, similar_rows=(), error_field="", s
 
 EMPTY = {"denomination": "", "district": "", "city": "", "uf": "", "address": "", "lat": None, "lng": None, "accessibility": "",
          "join_policy": "aprovacao", "members_list": "membros"}
+
+
+def _raw_services(form):
+    """Os horários como foram digitados, para o formulário voltar com eles quando algum tiver erro."""
+    names = ("day", "time", "kind", "label", "description", "leader", "ministry", "ministry_group", "audience", "place", "stream_url", "access", "id")
+    cols = {n: form.getlist("svc_" + n) for n in names}
+    out = []
+    for i in range(len(cols["day"])):
+        row = {n: (cols[n][i] if i < len(cols[n]) else "") for n in names}
+        day = row.pop("day")
+        row["weekday"] = int(day) if day.isdigit() and int(day) < 7 else None
+        row["id"] = None
+        row["ministry_group"] = None
+        out.append(row)
+    return out[:MAX_SERVICES]
+
+
+def _church_check(db, form, user, d=None):
+    """Confere o cadastro inteiro e devolve (v, d, c, svcs, erros, parecidas) sem gravar nada.
+
+    Os erros vêm todos juntos, {campo: mensagem}, e os valores voltam como foram digitados: o mesmo código serve ao
+    envio final e à conferência de cada passo (/comunidade/igrejas/validar), então nada se perde e o erro aparece no passo dele."""
+    errors = {}
+    v = {"kind": "pagina", "name": social._text(form.get("name"), 80), "about": social._text(form.get("about"), 1200)}
+    c = _profile_from_form(form, EMPTY)
+    c["city"] = social._text(form.get("city"), 60)
+    c["uf"] = form.get("uf") if form.get("uf") in UFS else ""
+    try:
+        svcs = _services_from_form(form)
+    except group_setup.FormError as problem:
+        errors[problem.field] = str(problem)
+        svcs = _raw_services(form)
+    d = group_setup.from_form(form, "pagina", d or dict(group_setup.DEFAULTS), errors=errors)
+    if len(v["name"]) < 3:
+        errors["name"] = "Dê o nome da igreja (pelo menos 3 letras)."
+    if not c["city"]:
+        errors["city"] = "Informe a cidade da igreja."
+    if not c["uf"]:
+        errors["uf"] = "Escolha o estado."
+    found = []
+    if "name" not in errors and c["city"] and c["uf"]:
+        if db.execute("SELECT 1 FROM church_profiles WHERE uf=? AND city_key=? AND name_key=? AND district_key=?",
+                      (c["uf"], key(c["city"], False), key(v["name"]), key(c["district"], False))).fetchone():
+            errors["district"] = "Essa igreja já está cadastrada nesta cidade. Se for outra congregação, informe o bairro."
+        found = similar(db, v["name"], c["city"], c["uf"])
+        if found and not form.get("confirmar") and "district" not in errors:
+            errors["confirmar"] = "Encontramos igrejas parecidas nesta cidade. Se não for nenhuma delas, marque esta opção."
+    if db.execute("SELECT count(*) FROM church_profiles WHERE created_by=? AND created>?", (user["id"], _now() - 86400)).fetchone()[0] >= CHURCHES_PER_DAY:
+        errors.setdefault("name", "Você já cadastrou igrejas demais hoje. Tente amanhã.")
+    return v, d, c, svcs, errors, found
+
+
+@bp.post("/comunidade/igrejas/validar")
+@login_required
+def validate_church():
+    """Conferência de cada passo do cadastro: mesmas regras do envio, sem gravar."""
+    social.gate()
+    errors = _church_check(get_db(), request.form, current_user())[4]
+    return jsonify(errors=errors)
 
 
 @bp.route("/comunidade/igrejas/nova", methods=["GET", "POST"])
@@ -387,27 +446,14 @@ def new_church():
     svcs = [{"weekday": 6, "time": "19:00", "kind": "culto", "label": ""}]
     if request.method == "POST":
         form = request.form
-        v = {"kind": "pagina", "name": social._text(form.get("name"), 80), "about": social._text(form.get("about"), 1200)}
-        c = _profile_from_form(form, EMPTY)
-        c["city"] = social._text(form.get("city"), 60)
-        c["uf"] = form.get("uf") if form.get("uf") in UFS else ""
-        try:
-            svcs = _services_from_form(form)
-            d = group_setup.from_form(form, "pagina", d)
-            if len(v["name"]) < 3:
-                raise group_setup.FormError("Dê o nome da igreja.", "name")
-            if not c["city"] or not c["uf"]:
-                raise group_setup.FormError("Informe a cidade e o estado da igreja.", "city")
-            found = similar(db, v["name"], c["city"], c["uf"])
-            name_key, city_key, district_key = key(v["name"]), key(c["city"], False), key(c["district"], False)
-            if db.execute("SELECT 1 FROM church_profiles WHERE uf=? AND city_key=? AND name_key=? AND district_key=?",
-                          (c["uf"], city_key, name_key, district_key)).fetchone():
-                raise group_setup.FormError("Essa igreja já está cadastrada nesta cidade. Se for outra congregação, informe o bairro.", "district")
-            if found and not form.get("confirmar"):
+        v, d, c, svcs, errors, found = _church_check(db, form, user, d)
+        if errors:
+            if found and set(errors) == {"confirmar"}:
                 flash("Encontramos igrejas parecidas na mesma cidade. Confira antes de criar.")
-                return _render_form(v, d, c, svcs, similar_rows=found, error_field="name", status=409)
-            if db.execute("SELECT count(*) FROM church_profiles WHERE created_by=? AND created>?", (user["id"], _now() - 86400)).fetchone()[0] >= CHURCHES_PER_DAY:
-                raise group_setup.FormError("Você já cadastrou igrejas demais hoje. Tente amanhã.", "name")
+                return _render_form(v, d, c, svcs, similar_rows=found, errors=errors, status=409)
+            return _render_form(v, d, c, svcs, similar_rows=found, errors=errors, status=400)
+        name_key, city_key, district_key = key(v["name"]), key(c["city"], False), key(c["district"], False)
+        try:
             slug = social._slug(f"{v['name']} {c['city']}")
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
                 slug = f"{slug}-{secrets.randbelow(9000) + 1000}"
@@ -426,9 +472,9 @@ def new_church():
                            (gid, name_key, c["denomination"], c["district"], district_key, c["city"], city_key, c["uf"], c["address"], c["lat"], c["lng"],
                             c["accessibility"], c["join_policy"], c["members_list"], user["id"], now))
                 save_services(db, gid, [dict(x, id=None) for x in svcs])
-        except ValueError as problem:
-            flash(str(problem))
-            return _render_form(v, d, c, svcs, error_field=getattr(problem, "field", "") or "capa", status=400)
+        except ValueError as problem:          # imagem inválida (a única coisa que só dá para conferir no envio)
+            field = getattr(problem, "field", "") or "capa"
+            return _render_form(v, d, c, svcs, errors={field: str(problem)}, status=400)
         social.profile_for(db, user)
         flash("Igreja criada. Agora convide a sua igreja pelo link ou pelo QR code.")
         return redirect(url_for("social.church_invite", slug=slug), code=303)

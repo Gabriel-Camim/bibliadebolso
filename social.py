@@ -973,32 +973,53 @@ def _save_group_media(db, user_id, details):
             details[column] = None
 
 
-def _render_group_form(v, d, editing=None, error_field="", **extra):
+def _render_group_form(v, d, editing=None, error_field="", errors=None, **extra):
     return render_template("social_group_form.html", v=v, d=d, editing=editing, section="grupos", privacy_options=PRIVACY,
                            templates=group_setup.TEMPLATES, rules=group_setup.RULES, rule_groups=group_setup.RULE_GROUPS,
                            categories=group_setup.PAGE_CATEGORIES, actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES,
                            weekdays=group_setup.WEEKDAYS, max_questions=group_setup.MAX_QUESTIONS, max_custom=group_setup.MAX_CUSTOM_RULES,
                            audiences=group_setup.AUDIENCES, meet_modes=group_setup.MEET_MODES, cover_hint=COVER_HINT, icon_hint=ICON_HINT,
-                           max_photo_bytes=MAX_PHOTO_BYTES, error_field=error_field, **extra)
+                           max_photo_bytes=MAX_PHOTO_BYTES, error_field=error_field, errors=errors or {}, **extra)
+
+
+def _group_check(kind, d):
+    """Lê o formulário de criar comunidade/página e confere tudo de uma vez: (valores, detalhes, {campo: erro}).
+    Os valores voltam como a pessoa digitou, para nada se perder quando algo precisa de correção."""
+    v = {"kind": kind, "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 1200),
+         "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY and kind == "comunidade" else "publica"}
+    errors = {}
+    d = group_setup.from_form(request.form, kind, d, errors=errors)
+    if len(v["name"]) < 3 or len(_slug(v["name"])) < 3:
+        errors = {"name": "Dê um nome com pelo menos 3 letras.", **errors}
+    return v, d, errors
+
+
+@bp.post("/comunidade/grupos/validar")
+@login_required
+def validate_group():
+    """Conferência de cada passo do formulário em passos: devolve {campo: erro} sem gravar nada."""
+    gate()
+    kind = "pagina" if request.form.get("kind") == "pagina" else "comunidade"
+    _, _, errors = _group_check(kind, _group_form_values(kind)[1])
+    return jsonify(errors=errors)
 
 
 @bp.route("/comunidade/grupos/novo", methods=["GET", "POST"])
 @login_required
 def new_group():
-    """Criar comunidade ou página: um formulário em passos (o JS mostra um passo por vez; sem JS, é uma página só)."""
+    """Criar comunidade ou página: um formulário em passos (o JS mostra um passo por vez e confere cada um no servidor;
+    sem JS, é uma página só). Se algo falhar no fim, tudo volta preenchido e os campos com problema ficam marcados."""
     gate()
     db = get_db()
     user = current_user()
     kind = "pagina" if (request.form.get("kind") or request.args.get("tipo")) == "pagina" else "comunidade"
     v, d = _group_form_values(kind)
     if request.method == "POST":
-        v = {"kind": kind, "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 1200),
-             "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY and kind == "comunidade" else "publica"}
+        v, d, errors = _group_check(kind, d)
+        if errors:
+            return _render_group_form(v, d, error_field=next(iter(errors)), errors=errors), 400
         slug = _slug(v["name"])
         try:
-            d = group_setup.from_form(request.form, kind, d)
-            if len(v["name"]) < 3 or len(slug) < 3:
-                raise group_setup.FormError("Dê um nome com pelo menos 3 letras.", "name")
             if _throttle("groups", user["id"], "owner_id", GROUPS_PER_DAY):
                 raise ValueError("Você já criou grupos demais hoje. Tente amanhã.")
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
@@ -1010,8 +1031,8 @@ def new_group():
                 db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,?,?)", (cursor.lastrowid, user["id"], "dono", _now()))
                 group_setup.save(db, cursor.lastrowid, d)
         except ValueError as problem:
-            flash(str(problem))
-            return _render_group_form(v, d, error_field=getattr(problem, "field", "") or "capa"), 400
+            field = getattr(problem, "field", "") or "capa"
+            return _render_group_form(v, d, error_field=field, errors={field: str(problem)}), 400
         profile_for(db, user)
         flash("Pronto! Agora convide pessoas pelo link de convite." if kind == "comunidade" else "Página criada. Publique a primeira novidade.")
         return redirect(url_for("social.group", slug=slug), code=303)
@@ -1038,15 +1059,18 @@ def edit_group(slug):
                                               (g["id"], user["id"]))]
     if request.method == "POST":
         v.update(name=_text(request.form.get("name"), 60) or g["name"], about=_text(request.form.get("about"), 1200))
+        errors = {}
+        d = group_setup.from_form(request.form, g["kind"], d, errors=errors)
+        if errors:
+            return _render_group_form(v, d, editing=g, error_field=next(iter(errors)), errors=errors, owner=owner, members=members), 400
         try:
-            d = group_setup.from_form(request.form, g["kind"], d)
             with db:
                 _save_group_media(db, user["id"], d)
                 db.execute("UPDATE groups SET name=?, about=? WHERE id=?", (v["name"], v["about"], g["id"]))
                 group_setup.save(db, g["id"], d)
         except ValueError as problem:
-            flash(str(problem))
-            return _render_group_form(v, d, editing=g, error_field=getattr(problem, "field", "") or "capa", owner=owner, members=members), 400
+            field = getattr(problem, "field", "") or "capa"
+            return _render_group_form(v, d, editing=g, error_field=field, errors={field: str(problem)}, owner=owner, members=members), 400
         flash("Alterações salvas.")
         return redirect(url_for("social.group", slug=slug), code=303)
     return _render_group_form(v, d, editing=g, owner=owner, members=members)
