@@ -767,8 +767,15 @@ def flag(kind, target_id):
     table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
-    flash("Denúncia recebida. Obrigado por cuidar da comunidade." if report(kind, target_id, request.form.get("reason"), request.form.get("note"))
-          else "Você já denunciou isto. Vamos analisar.")
+    if kind == "story" and get_db().execute("SELECT 1 FROM stories WHERE id=? AND user_id=?", (target_id, current_user()["id"])).fetchone():
+        abort(400)                                 # o próprio story se apaga, não se denuncia
+    fresh = report(kind, target_id, request.form.get("reason"), request.form.get("note"))
+    message = "Denúncia recebida. Obrigado por cuidar da comunidade." if fresh else "Você já denunciou isto. Vamos analisar."
+    if kind == "story":
+        message += " Você não verá mais este story."
+    if request.headers.get("X-Requested-With") == "fetch":
+        return jsonify(ok=True, message=message)
+    flash(message)
     return redirect(_safe_back(url_for("social.feed")), code=303)
 
 
