@@ -158,7 +158,7 @@ class FriendsTest(unittest.TestCase):
             with db:
                 db.execute("UPDATE social_prefs SET birthdate=? WHERE user_id=?", (value, uid))
 
-    def test_age_gate_asks_birthdate_and_blocks_under_16(self):
+    def test_age_gate_asks_birthdate_and_blocks_under_12(self):
         from datetime import date
         self.set_birth(2, None)
         first = self.c["ana"].get("/comunidade")
@@ -174,11 +174,11 @@ class FriendsTest(unittest.TestCase):
         self.assertEqual(form.status_code, 303)                                        # formulário comum vai para a pergunta de idade
         self.assertIn("/comunidade/idade?next=/eventos", form.headers["Location"])
         self.assertIn("Confira a data", self.post("ana", "/comunidade/idade", birthdate="2999-01-01").get_data(as_text=True))
-        young = date.today().replace(year=date.today().year - 15, day=1).isoformat()
+        young = date.today().replace(year=date.today().year - 11, day=1).isoformat()
         self.post("ana", "/comunidade/idade", birthdate=young, next="/comunidade")
         blocked = self.c["ana"].get("/comunidade")
         self.assertEqual(blocked.status_code, 403)
-        self.assertIn("16 anos ou mais", blocked.get_data(as_text=True))
+        self.assertIn("12 anos ou mais", blocked.get_data(as_text=True))
         self.assertEqual(self.post("ana", "/comunidade/idade", birthdate="1990-01-01").status_code, 403)   # não dá para trocar a data
         self.assertEqual(self.guest.get("/comunidade").status_code, 200)              # visitante sem conta vê o que é público
 

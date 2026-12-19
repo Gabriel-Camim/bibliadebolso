@@ -34,7 +34,7 @@ def _now():
 
 
 def can_join(user):
-    """A parte social da sala é da comunidade: conta, comunidade visível e 16+ (o mesmo critério da porta de idade)."""
+    """A parte social da sala é da comunidade: conta, comunidade visível e 12+ (o mesmo critério da porta de idade)."""
     if not user:
         return False
     from community import visible

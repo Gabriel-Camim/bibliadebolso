@@ -3,7 +3,7 @@
 A galeria junta duas coisas: as fotos que já foram publicadas ali (seguindo a visibilidade de cada publicação)
 e os álbuns, que a equipe (ou a própria pessoa, no perfil) cria. Quem participa pode acrescentar fotos aos álbuns:
 membros da comunidade, membros confirmados da igreja, quem confirmou presença no evento.
-As rotas ficam no blueprint da comunidade, então valem a mesma porta de idade (16+) e o mesmo interruptor.
+As rotas ficam no blueprint da comunidade, então valem a mesma porta de idade (12+) e o mesmo interruptor.
 """
 import time
 

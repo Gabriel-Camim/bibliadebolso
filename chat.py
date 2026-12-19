@@ -1,4 +1,4 @@
-"""Mensagens diretas: conversa só entre amigos, e só entre quem tem 16 anos ou mais (a porta de idade da comunidade
+"""Mensagens diretas: conversa só entre amigos, e só entre quem tem 12 anos ou mais (a porta de idade da comunidade
 vale aqui, porque as rotas ficam no blueprint da comunidade).
 
 Regras
