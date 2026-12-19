@@ -393,3 +393,10 @@ button.cw-stop:hover .mark {transform:scale(1.06)}
   .cw-drop {animation-delay:0s!important}
   .cw-paint {animation:none!important}
 }
+
+/* Atalhos logo abaixo do topo: memorizar, quiz e jogos sem rolar até o fim da página */
+.cw-quick {width:min(1240px,calc(100% - var(--cw-pad)));margin:1rem auto 0;display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:.15rem 0 .35rem}
+.cw-quick::-webkit-scrollbar {display:none}
+.cw-quick a {flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--paper, var(--bg));color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.cw-quick a:hover {border-color:var(--gold)}
+.cw-quick svg {width:18px;height:18px;color:var(--gold)}

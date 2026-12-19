@@ -54,6 +54,7 @@
       <h2>Como você está hoje?</h2>
       <p class="muted">Escolha um sentimento e receba passagens para ele, com uma reflexão e um passo pequeno.</p>
       <div class="mood-grid">{% for m in moods %}<a class="mood-chip" href="{{ url_for('journey.mood', slug=m[0]) }}"><span aria-hidden="true">{{ m[2] }}</span>{{ m[1] }}</a>{% endfor %}</div>
+      <a class="link-quiet" href="{{ url_for('helpme.home') }}">Passando por algo difícil? Ver passagens e uma oração para o seu momento</a>
     </section>
     {% if g.user and community_on() %}<div id="hoje-amigos" class="hoje-social-slot" data-hoje-social="{{ url_for('social.hoje_part') }}"></div>{% endif %}
   </div>
@@ -67,7 +68,7 @@
       <ul class="quests">
         <li class="{{ 'is-done' if state.read }}"><a href="#daily-title" data-scroll-to="daily-text"><span class="dot">{{ icon('check',15) }}</span><span><strong>Ler o versículo do dia</strong><small>Leia e toque em “Li hoje”</small></span><span class="reward">+10</span></a></li>
         <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>Quiz do dia</strong><small>5 perguntas rápidas</small></span><span class="reward">até +35</span></a></li>
-        <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Fixe a Palavra na memória</small></span><span class="reward">+5</span></a></li>
+        <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Memorize, jogue ou ande uma parada do Caminho</small></span><span class="reward">+5</span></a></li>
       </ul>
       {% if week %}
       <div class="hoje-week" aria-labelledby="week-title">

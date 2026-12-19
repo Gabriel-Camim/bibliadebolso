@@ -1,4 +1,4 @@
-{# Linha de uma pessoa. Variáveis: x (id, name, handle, av, reason opcional); actions: 'sugestao' (padrão) | 'pedido' | 'enviado' | 'bloqueado' | 'nenhuma'; compact #}
+{# Linha de uma pessoa. Variáveis: x (id, name, handle, av, reason opcional); actions: 'sugestao' (padrão) | 'pedido' | 'enviado' | 'bloqueado' | 'amigo' | 'nenhuma'; compact #}
 {% from '_face.html' import avatar %}
 {% set act = actions|default('sugestao') %}
 <div class="sp-person{{ ' is-compact' if compact }}">
@@ -10,6 +10,8 @@
       <form method="post" action="{{ url_for('friends.friendship', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="button primary" name="acao" value="aceitar">Aceitar</button><button class="button secondary" name="acao" value="recusar">Recusar</button></form>
     {% elif act == 'enviado' %}
       <form method="post" action="{{ url_for('friends.friendship', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}"><button class="button secondary" name="acao" value="cancelar">Cancelar pedido</button></form>
+    {% elif act == 'amigo' %}
+      <a class="button secondary" href="{{ url_for('social.conversation', handle=x.handle) }}" aria-label="Mandar mensagem para {{ x.name }}">Mensagem</a>
     {% elif act == 'bloqueado' %}
       <form method="post" action="{{ url_for('friends.block', handle=x.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">Desbloquear</button></form>
     {% else %}

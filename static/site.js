@@ -532,3 +532,10 @@ document.addEventListener("focusin", event => {
     if (!still) localStorage.removeItem(sent);
   } catch {}
 })();
+
+// Faixas de abas roláveis (data-scroll-current): a aba atual aparece na tela, mesmo quando fica no fim da faixa.
+document.querySelectorAll("[data-scroll-current]").forEach(strip => {
+  const on = strip.querySelector("[aria-current]");
+  if (!on || strip.scrollWidth <= strip.clientWidth) return;
+  strip.scrollLeft = Math.max(0, on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+});

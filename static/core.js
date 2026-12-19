@@ -534,6 +534,13 @@ document.addEventListener("focusin", event => {
   } catch {}
 })();
 
+// Faixas de abas roláveis (data-scroll-current): a aba atual aparece na tela, mesmo quando fica no fim da faixa.
+document.querySelectorAll("[data-scroll-current]").forEach(strip => {
+  const on = strip.querySelector("[aria-current]");
+  if (!on || strip.scrollWidth <= strip.clientWidth) return;
+  strip.scrollLeft = Math.max(0, on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+});
+
 /* ── share_sheet.js ── */
 /* Folha única de Compartilhar. Qualquer botão com [data-share-sheet] (ou uma chamada a window.shareSheet({...}))
    abre as mesmas opções: publicar no meu feed, mandar por mensagem a um amigo, WhatsApp, copiar o link e os outros apps do aparelho.

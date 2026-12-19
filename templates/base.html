@@ -128,15 +128,25 @@
               <a href="/" data-nav="inicio" data-tab {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>Início</a>
               {{ nav_items() }}
             </nav>
-            <nav class="menu-group" aria-label="Ferramentas">
-              <p class="menu-title">Ferramentas</p>
+            <nav class="menu-group" aria-label="Atalhos">
+              <p class="menu-title">Atalhos</p>
               <a href="{{ url_for('bible_search.index') }}" data-quick-open>{{ icon('search',17) }}Buscar no site e na Bíblia</a>
               <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('book',17) }}Índice da Bíblia</a>
-              <a href="{{ url_for('prayer.room') }}">{{ icon('heart',17) }}Orar</a>
+              <a href="{{ url_for('prayer.room') }}" {% if request.endpoint=='prayer.room' %}aria-current="page"{% endif %}>{{ icon('heart',17) }}Orar</a>
+              <a href="{{ url_for('journey.memorize') }}" {% if request.endpoint=='journey.memorize' %}aria-current="page"{% endif %}>{{ icon('layers',17) }}Memorizar</a>
+              <a href="{{ url_for('helpme.home') }}" {% if request.blueprint=='helpme' %}aria-current="page"{% endif %}>{{ icon('leaf',17) }}O que estou passando</a>
               {% if community_on() %}<a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>{{ icon('pin',17) }}Eventos</a>{% endif %}
-              {% if g.user %}<a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>{% endif %}
-              {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>{% endif %}
             </nav>
+            {% if g.user %}<nav class="menu-group" aria-label="Seus itens">
+              <p class="menu-title">Seus itens</p>
+              <a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>
+              <a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>
+              <a href="{{ url_for('study.history') }}" {% if request.endpoint=='study.history' %}aria-current="page"{% endif %}>{{ icon('spark',17) }}Histórico de estudos</a>
+              <a href="{{ url_for('prayer.journal') }}" {% if request.endpoint=='prayer.journal' %}aria-current="page"{% endif %}>{{ icon('quote',17) }}Diário de oração</a>
+              <a href="{{ url_for('prayer.groups') }}" {% if request.endpoint=='prayer.groups' %}aria-current="page"{% endif %}>{{ icon('users',17) }}Grupos de oração</a>
+              <a href="{{ url_for('journey.journey_page') }}" {% if request.endpoint=='journey.journey_page' %}aria-current="page"{% endif %}>{{ icon('trophy',17) }}Jornada e conquistas</a>
+              <a href="{{ url_for('shop.my_orders') }}" {% if request.endpoint=='shop.my_orders' %}aria-current="page"{% endif %}>{{ icon('bag',17) }}Meus pedidos</a>
+            </nav>{% endif %}
             <div class="menu-group" role="group" aria-label="Ajustes">
               <p class="menu-title">Ajustes</p>
               <div class="theme-choice" role="radiogroup" aria-label="Tema" data-theme-choice hidden>

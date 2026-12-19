@@ -331,7 +331,7 @@ def staff_team(slug):
     my_row = next((p for p in people if p["id"] == user["id"]), None)
     return render_template("staff_team.html", grp=g, perms=mine, manage=manage, boss=boss, roles=all_roles, people=people, invite=invite,
                            my_row=my_row, perm_info=PERMS, max_roles=MAX_ROLES, max_team=MAX_TEAM,
-                           givable=[r for r in all_roles if r["can_edit"]], section="grupos")
+                           givable=[r for r in all_roles if r["can_edit"]], section=social.group_section(get_db(), g))
 
 
 def _team_post(db, g, user, mine, invite):
@@ -517,7 +517,7 @@ def staff_log(slug):
         items.append({"who": (r["name"] or "Alguém").split(" ")[0], "role": role, "text": LOG_TEXT.get(r["action"], r["action"]),
                       "note": r["note"], "created": r["created"]})
     more = rows[LOG_PAGE - 1]["id"] if len(rows) > LOG_PAGE else None
-    return render_template("staff_log.html", grp=g, items=items, more=more, days=LOG_DAYS, section="grupos")
+    return render_template("staff_log.html", grp=g, items=items, more=more, days=LOG_DAYS, section=social.group_section(get_db(), g))
 
 
 # ───────── painel da equipe

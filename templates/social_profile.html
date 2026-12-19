@@ -33,6 +33,7 @@
             {% elif social.relation == 'recebido' %}<button class="button primary" name="acao" value="aceitar">Aceitar pedido</button><button class="button secondary" name="acao" value="recusar">Recusar</button>
             {% elif social.relation == 'amigos' %}<details class="sp-more pf-friends"><summary class="button secondary">Amigos</summary><div class="sp-menu"><button class="sp-linkbtn" name="acao" value="desfazer">Desfazer amizade</button></div></details>{% endif %}
           </form>
+          {% if social.relation == 'amigos' %}<a class="button primary" href="{{ url_for('social.conversation', handle=h) }}">{{ icon('send', 16) }}Mensagem</a>{% endif %}
           {% if social.followers_on or following %}<form method="post" action="{{ url_for('social.follow', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo' if following else 'Seguir' }}</button></form>{% endif %}
           <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
             <form method="post" action="{{ url_for('friends.block', handle=h) }}" data-confirm="Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>

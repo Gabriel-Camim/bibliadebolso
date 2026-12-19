@@ -571,3 +571,8 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   :root[data-theme="night"] {--header-bg:rgb(12,19,16); --tab-bg:rgb(15,23,19);}
   .masthead, .tabbar {-webkit-backdrop-filter:none;backdrop-filter:none;}
 }
+
+/* Caminho de volta curto acima do título (Memorizar, Baralho, Jogos, Quiz) */
+.page-crumb {margin:0 0 .35rem}
+.page-crumb a {display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font:600 .92rem/1 var(--sans)}
+.page-crumb a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:3px}

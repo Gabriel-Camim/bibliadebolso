@@ -19,7 +19,7 @@
   {% endif %}
   {% if order and info.source == 'assinatura' %}
   <form method="post" action="{{ url_for('billing.portal') }}" class="pn-inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="order" value="{{ order.id }}">
-    <button class="button secondary small">Cartão, recibos e cancelamento</button></form>{% endif %}
+    <button class="button secondary small">Gerenciar assinatura</button></form>{% endif %}
 </article>
 
 {% if higher %}
@@ -34,7 +34,7 @@
       {% if p.description %}<p class="pn-small">{{ p.description }}</p>{% endif %}
       <button class="button primary" type="submit"{% if info.source != 'assinatura' %} disabled{% endif %}>Mudar para {{ p.name }}</button>
     </form>{% endfor %}</div>
-  <p class="pn-small">Para reduzir o plano ou cancelar, use o portal de cobrança acima; a mudança vale na próxima renovação.</p>
+  <p class="pn-small">Para reduzir o plano ou cancelar, use “Gerenciar assinatura” acima; a mudança vale na próxima renovação.</p>
 </article>
 {% endif %}
 

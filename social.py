@@ -1424,3 +1424,9 @@ import moderation  # noqa: E402  (denúncias para a equipe certa, suspensão e s
 import hoje_social  # noqa: E402  (o versículo do dia vivido com amigos e grupos)
 import timeline  # noqa: E402  (temas, menções, repostar, citar, enquetes e novidades por comunidade)
 import stories  # noqa: E402  (stories de 24 horas: foto, frase ou versículo)
+
+
+def group_section(db, grp):
+    """Seção acesa no menu da comunidade para as páginas de um grupo: Igrejas quando ele é uma igreja."""
+    from churches import profile
+    return "igrejas" if profile(db, grp["id"]) else "grupos"

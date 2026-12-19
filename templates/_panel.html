@@ -14,7 +14,7 @@
       {% for key, label, endpoint, glyph in [
         ('visao','Visão geral','accounts.profile','home'), ('perfil','Perfil','panel.profile_edit','user'), ('conquistas','Conquistas','achievements.page','trophy'),
         ('dados','Conta e dados','panel.account_data','shield'), ('plano','Plano e uso','plans.account_plan','spark'),
-        ('faturas','Faturas','panel.invoices','book'), ('privacidade','Privacidade e permissões','panel.privacy','lock'),
+        ('faturas','Pagamentos e pedidos','panel.invoices','book'), ('privacidade','Privacidade e permissões','panel.privacy','lock'),
         ('suporte','Suporte','panel.support','chat')] %}
       <a href="{{ url_for(endpoint) }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}

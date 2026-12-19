@@ -74,8 +74,8 @@
     </div>
     <div class="pz-together"><button class="pz-btn" type="button" data-panel-open="pz-guide-pick" aria-haspopup="dialog">{{ icon('play',18) }}<span>Oração guiada</span></button>
       <button class="pz-btn" type="button" id="pz-together" aria-pressed="false" data-count="{{ together }}">{{ icon('heart',18) }}<span id="pz-together-label">Orar junto{% if together %} · {{ together }} agora{% endif %}</span></button>
-      {% if joined %}<button class="pz-btn" type="button" data-panel-open="pz-requests" aria-haspopup="dialog">{{ icon('chat',18) }}<span>Pedidos{% if requests %} · {{ requests|length }}{% endif %}</span></button>
-      {% elif not church %}<a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('user',18) }}<span>Grupos de oração</span></a>{% endif %}
+      {% if joined %}<button class="pz-btn" type="button" data-panel-open="pz-requests" aria-haspopup="dialog">{{ icon('chat',18) }}<span>Pedidos{% if requests %} · {{ requests|length }}{% endif %}</span></button>{% endif %}
+      {% if not church %}<a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('users',18) }}<span>{{ 'Grupos' if joined else 'Grupos de oração' }}</span></a>{% endif %}
       {% if g.user %}<a class="pz-btn" href="{{ url_for('prayer.journal') }}">{{ icon('book',18) }}<span>Diário</span></a>{% endif %}</div>
     <p class="pz-hint" id="pz-hint">Toque nas velas para acendê-las</p>
   </div>

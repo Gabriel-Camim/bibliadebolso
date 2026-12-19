@@ -16,7 +16,7 @@
       <p class="pn-big">Gratuito</p>
       <p class="pn-small">Leitura ilimitada e algumas perguntas ao guia por mês.</p>
     {% endif %}
-    <a class="button secondary small" href="{{ url_for('plans.account_plan') }}">{{ 'Ver plano e uso' if info else 'Conhecer o estudo guiado' }}</a>
+    <a class="button secondary small" href="{{ url_for('plans.account_plan') if info else url_for('billing.offer') }}">{{ 'Ver plano e uso' if info else 'Ver planos do Estudo com IA' }}</a>
   </article>
   <article class="pn-card">
     <h2>Seu estudo</h2>

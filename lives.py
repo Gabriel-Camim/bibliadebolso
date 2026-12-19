@@ -388,7 +388,7 @@ def live_list(slug):
             soon.append(live)
         elif live["video_ref"] and len(past) < 30:
             past.append(live)
-    return render_template("live_list.html", grp=g, on=on, soon=soon, past=past, can_schedule="lives" in perms, section="grupos")
+    return render_template("live_list.html", grp=g, on=on, soon=soon, past=past, can_schedule="lives" in perms, section=social.group_section(get_db(), g))
 
 
 def _services(db, group_id):
@@ -624,7 +624,7 @@ def live_room(live_id):
         when=when_long(live["starts_at"] if live["status"] in ("agendada", "cancelada") else live["started_at"] or live["starts_at"]), soon=starts_in(live["starts_at"], now), due=now >= live["starts_at"],
         show_counts=(counts["online"] + counts["presencial"] >= 5) or bool(perms), last_id=messages[-1]["id"] if messages else 0,
         wait=_wait(counts["watching"]), slow_options=SLOW, chat_modes=CHAT_MODES, video_url=youtube_url(live["video_ref"]),
-        can_pray=bool(user) and allowed and (on or ended), section="grupos", rail=False)
+        can_pray=bool(user) and allowed and (on or ended), section=social.group_section(db, {"id": live["group_id"]}), rail=False)
 
 
 def _may_write(db, live, user, perms, viewer):

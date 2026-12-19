@@ -7,7 +7,7 @@
          data-fresh="{{ url_for('study.start', verse_id=verse.id) }}" data-history="{{ url_for('study.history') }}"
          data-delete-pattern="{{ url_for('study.delete_chat', chat_id=0) }}" data-reference="{{ verse.reference }}">
   <aside class="chat-rail" id="chat-rail" aria-labelledby="threads-title">
-    <div class="rail-topline"><span class="rail-emblem">{{ glyph('passage',19) }}</span><span>Caderno de estudos</span>
+    <div class="rail-topline"><span class="rail-emblem">{{ glyph('passage',19) }}</span><span>Suas conversas</span>
       <button class="rail-close" type="button" aria-label="Fechar conversas" data-close-menu>{{ glyph('close',19) }}</button>
     </div>
     <h2 id="threads-title">Conversas</h2>

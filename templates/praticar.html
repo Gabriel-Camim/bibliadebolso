@@ -33,6 +33,14 @@
     </div>
   </header>
 
+  <nav class="cw-quick" aria-label="Ir direto para">
+    <a href="{{ url_for('journey.memorize') }}">{{ icon('layers', 18) }}Memorizar</a>
+    <a href="{{ url_for('journey.quiz') }}">{{ icon('check', 18) }}Quiz do dia</a>
+    <a href="{{ url_for('journey.memo_game') }}">{{ icon('flame', 18) }}Jogos</a>
+    <a href="{{ url_for('journey.moods') }}">{{ icon('heart', 18) }}Como estou hoje</a>
+    <a href="{{ url_for('helpme.home') }}">{{ icon('compass', 18) }}O que estou passando</a>
+  </nav>
+
   <div class="cw-layout">
     <aside class="cw-aside" aria-labelledby="cw-today-title">
       <div class="cw-today" id="cw-today">
@@ -77,7 +85,7 @@
         <p class="cw-sub">Para quando você quer parar um pouco, sem andar no mapa.</p>
         <nav class="cw-side" aria-label="Outras práticas">
           {{ side(url_for('journey.moods'), 'heart', 'Parar na fonte', 'Como estou hoje: diga como você está e receba passagens para isso.') }}
-          {{ side('/momento', 'compass', 'O que estou passando', 'Uma situação difícil, passagens e uma oração curta.') }}
+          {{ side(url_for('helpme.home'), 'compass', 'O que estou passando', 'Uma situação difícil, passagens e uma oração curta.') }}
           {{ side(url_for('journey.memo_game'), 'flame', 'Fogueira: jogos livres', 'Relâmpago, monte o versículo e revele em partes.') }}
           {{ side(url_for('journey.quiz'), 'check', 'Quiz do dia', 'Cinco perguntas, as mesmas para todo mundo hoje.') }}
           {{ side(url_for('journey.memorize'), 'layers', 'Revisar o baralho', 'Todos os versículos que você guardou, no dia certo de cada um.') }}
