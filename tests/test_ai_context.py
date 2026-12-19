@@ -32,7 +32,7 @@ class AiContextTest(TestCase):
         self.enterContext(patch.object(ai_context, "CONTEXT_FILE", context_file))
         self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=directory / "t.sqlite3",
                                    APP_DATA_DIR=str(directory), OPENAI_API_KEY="sk-teste",
-                                   ELEVENLABS_API_KEY="xi-teste"))
+                                   ELEVENLABS_API_KEY="xi-teste", OWNER_GOOGLE_SUB="a"))
         with self.app.app_context():
             database = get_db()
             with database:
@@ -82,6 +82,26 @@ class AiContextTest(TestCase):
             self.assertEqual(self.client.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "tok"}).status_code, 200)
         with patch("ai_context.requests.post", side_effect=AssertionError("visitante não gera voz")):
             recorded = self.guest.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "gtok"})
+        self.assertEqual((recorded.status_code, recorded.headers["X-Voice-Cache"]), (200, "hit"))
+
+    def test_free_account_hears_only_recorded_audio(self):
+        with self.app.app_context():
+            database = get_db()
+            with database:
+                database.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('b','b@example.invalid','B','+5511987654322')")
+        free = self.app.test_client()
+        with free.session_transaction() as s:
+            s["user_id"] = 2
+            s["_csrf"] = "ftok"
+        with patch("ai_context.requests.post", side_effect=AssertionError("conta grátis não gera voz")):
+            denied = free.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "ftok"})
+            streamed = free.get("/api/voz/fluxo?verse=1")
+        self.assertEqual((denied.status_code, streamed.status_code), (402, 402))
+        self.assertIn("plano", denied.get_json()["message"])
+        with patch("ai_context.requests.post", return_value=FakeResponse()):
+            self.assertEqual(self.client.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "tok"}).status_code, 200)
+        with patch("ai_context.requests.post", side_effect=AssertionError("conta grátis não gera voz")):
+            recorded = free.post("/api/voz/falar", json={"verse_id": 1}, headers={"X-CSRF-Token": "ftok"})
         self.assertEqual((recorded.status_code, recorded.headers["X-Voice-Cache"]), (200, "hit"))
 
     def test_speak_needs_csrf_and_known_verse_and_degrades(self):

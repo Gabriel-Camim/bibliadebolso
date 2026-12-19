@@ -8,6 +8,7 @@ Provedor
 
 Modelo e voz em /ademir/ia > Voz. Se o modelo escolhido recusar, o de reserva é tentado antes de desistir. O áudio
 fica em instance/tts, nomeado por um hash de modelo, voz, ajustes e texto; o mesmo texto nunca é cobrado duas vezes.
+Com o R2 configurado (audio_store.py), cada áudio também vai para o bucket e volta de lá depois de um deploy.
 """
 import hashlib
 import os
@@ -21,6 +22,7 @@ import requests
 from flask import current_app
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 
+import audio_store
 import telemetry
 
 ROOT = Path(__file__).resolve().parent
@@ -161,6 +163,30 @@ def _cache_path(name, text):
     return _audio_dir() / f"{hashlib.sha256(f'{fingerprint}|{text}'.encode()).hexdigest()[:40]}.mp3"
 
 
+def _cached(path):
+    """Áudio já pago: do disco local ou, depois de um deploy que apagou o disco, do R2 (e volta para o disco)."""
+    if path.exists():
+        return path.read_bytes()
+    data = audio_store.get(path.name)
+    if data:
+        _write_local(path, data)
+    return data
+
+
+def _write_local(path, data):
+    try:
+        tmp = path.with_suffix(f".{threading.get_ident()}.part")
+        tmp.write_bytes(data)
+        tmp.replace(path)
+    except OSError:
+        pass
+
+
+def _store(path, data):
+    _write_local(path, data)
+    audio_store.put_later(path.name, data)
+
+
 def split_for_stream(text):
     """Divide em frases: uma fatia inicial curta e depois fatias maiores. Cada uma termina em fim de frase."""
     sentences = re.split(r"(?<=[.!?…])\s+|\n+", text)
@@ -219,10 +245,9 @@ def stream(text, provider=None, cache_only=False):
     order = ["elevenlabs"]
     info = {"cached": False, "model": "", "done": False, "chars": len(text), "spoken": text}
     for name in order:
-        path = _cache_path(name, text)
-        if path.exists():
+        data = _cached(_cache_path(name, text))
+        if data:
             info.update(cached=True, model=telemetry.conf("eleven_model"))
-            data = path.read_bytes()
 
             def whole():
                 info["done"] = True
@@ -274,12 +299,7 @@ def stream(text, provider=None, cache_only=False):
                 pool.shutdown(wait=False, cancel_futures=True)
                 info["done"] = True
                 if ok and collected:
-                    try:
-                        tmp = path.with_suffix(f".{threading.get_ident()}.part")
-                        tmp.write_bytes(b"".join(collected))
-                        tmp.replace(path)
-                    except OSError:
-                        pass
+                    _store(path, b"".join(collected))
         return generate(), info
     raise RuntimeError("tts_failed")
 
@@ -296,15 +316,16 @@ def synthesize(text, provider=None, strict=False, cache_only=False):
         raise RuntimeError("missing_key")
     model = telemetry.conf("eleven_model")
     path = _cache_path("elevenlabs", text)
-    if path.exists():
-        return path.read_bytes(), True, model
+    data = _cached(path)
+    if data:
+        return data, True, model
     if cache_only:
         raise RuntimeError("not_cached")
     try:
         audio, used = _eleven(text)
     except requests.RequestException:
         raise RuntimeError("tts_failed")
-    path.write_bytes(audio)
+    _store(path, audio)
     return audio, False, used
 
 
