@@ -68,7 +68,7 @@ class NavigationTest(unittest.TestCase):
         tabbar = page.split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Bíblia</span>", tabbar)
         self.assertRegex(tabbar, r'aria-current="page">\s*<svg[^>]*>.*?</svg><span>Comunidade</span>'.replace("\\s*", "\\s*"))
-        self.assertIn('class="cm-tabs"', page)
+        self.assertIn('class="cm-tabs cm-seg"', page)
         self.assertIn('class="cm-fab"', page)
         self.assertNotIn('class="cm-bar"', page)
         # Eventos e grupos de oração também acendem a aba Comunidade
