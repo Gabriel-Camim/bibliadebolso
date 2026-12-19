@@ -178,8 +178,8 @@ def after_publish(db, post_id, user, body, form, group, waiting=False):
 
 def notify_group(db, group, user, post_id):
     """Sino da comunidade: 'tudo' recebe cada publicação; 'destaques' só o que a equipe publica."""
-    member = social._member(db, group["id"], user)
-    staff = social._staff(member)
+    import staff as team
+    staff = team.can(db, group["id"], user, "publicar")       # 'destaques' recebe o que a equipe que publica escreve
     levels = ("tudo", "destaques") if staff else ("tudo",)
     marks = ",".join("?" * len(levels))
     rows = db.execute(f"SELECT user_id FROM group_members WHERE group_id=? AND user_id!=? AND notify IN ({marks}) LIMIT ?",
@@ -407,12 +407,18 @@ def places(db, user, limit=40):
         statements.append(("""SELECT id, title, starts_at, online, place FROM events WHERE group_id=? AND hidden=0 AND cancelled=0 AND starts_at>?
                                    ORDER BY starts_at LIMIT 1""", (r["id"], now - 3600)))
     answers = [cursor.fetchone() for cursor in query_many(db, statements)] if statements else []
+    import staff
+    team = staff.perms_map(db, user)
     for index, r in enumerate(rows):
         last, r["event"] = answers[2 * index], answers[2 * index + 1]
         r["last"] = {"who": "" if last["as_page"] else last["name"].split(" ")[0], "text": plain(last["body"], 110) or ("Pedido de oração" if last["kind"] == "oracao" else "Publicação"),
                      "created": last["created"]} if last else None
-        r["staff"] = r["role"] in ("dono", "mod")
-        r["todo"] = (r["requests"] + r["waiting"]) if r["staff"] else 0
+        mine = team.get(r["id"], frozenset())
+        r["staff"] = bool(mine)
+        # cada contagem só aparece para quem pode resolver: pedidos (membros), publicações esperando (moderar)
+        r["requests"] = r["requests"] if "membros" in mine else 0
+        r["waiting"] = r["waiting"] if "moderar" in mine else 0
+        r["todo"] = r["requests"] + r["waiting"]
     return rows
 
 

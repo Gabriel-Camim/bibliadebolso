@@ -21,6 +21,7 @@
       <label>Bairro ou congregação<input name="district" value="{{ c.district }}" maxlength="60"></label>
       <label class="pe-wide">Endereço<input name="address" value="{{ c.address }}" maxlength="160"></label>
       <label class="pe-wide">Acessibilidade<input name="accessibility" value="{{ c.accessibility }}" maxlength="160"></label>
+      <label class="pe-wide">Recado para quem visita<input name="visitor_note" value="{{ c.visitor_note }}" maxlength="{{ note_max }}" placeholder="Ex.: Estacionamento ao lado. Chegue 15 minutos antes."><small class="pe-hint">Aparece na página para quem ainda não é membro. Até {{ note_max }} letras.</small></label>
     </div>
     <p class="pe-hint">{{ c.city }} ({{ c.uf }}). Para mudar a cidade, fale com o suporte: ela identifica a igreja.</p>
     <div class="ev-pick">
