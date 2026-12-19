@@ -6,8 +6,9 @@
 {% set section = 'eventos' %}{% block main %}
 
 <section class="ev ev-form">
-  <header class="ev-head"><div><p class="eyebrow">{{ icon('calendar',16) }} EVENTO</p><h1>{{ 'Editar evento' if editing else 'Criar evento' }}</h1>
-    <p class="lead">{{ 'Confira os dados e salve.' if editing else 'Quatro passos curtos. Cada um é conferido antes de seguir, e o que você digitar fica guardado neste aparelho até publicar.' }} Horários de Brasília.</p></div></header>
+  <p class="ev-back"><a href="{{ url_for('events.detail', event_id=editing.id) if editing else url_for('events.index') }}">← {{ 'Voltar ao evento' if editing else 'Todos os eventos' }}</a></p>
+  <header class="ev-top"><h1>{{ 'Editar evento' if editing else 'Criar evento' }}</h1>
+    <p class="lead">{{ 'Confira os dados e salve.' if editing else 'São quatro passos. O que você digitar fica guardado neste aparelho até publicar.' }} Horários de Brasília.</p></header>
   <form method="post" class="ev-steps" {% if not editing %}data-wizard data-draft="evento"{% endif %} data-validate="{{ url_for('events.validate') }}"{% if errors %} data-errors="{{ errors|tojson|forceescape }}"{% endif %}>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     {% if editing %}<input type="hidden" name="editing" value="{{ editing.id }}">{% endif %}
