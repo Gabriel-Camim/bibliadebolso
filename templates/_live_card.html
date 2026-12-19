@@ -1,1 +1,4 @@
-{# Cartão da transmissão dentro de uma publicação (p.live vem de lives.cards). #}
+{# Cartão da transmissão dentro de uma publicação (p.live vem de lives.cards). Mostra o estado atual: agendada, ao vivo ou reprise.
+   Usa as classes do cartão de curso (social.css), porque o feed não carrega lives.css. #}
+{% set lv = p.live %}
+<a class="sp-course" href="{{ url_for('social.live_room', live_id=lv.id) }}">{% if lv.cover_media %}<img src="{{ url_for('social.media_mini', media_id=lv.cover_media) }}" alt="" loading="lazy">{% endif %}<span><small>Transmissão · {{ lv.group_name }}</small><b>{{ lv.title }}</b>{% if lv.status == 'ao_vivo' %}<small><strong style="display:inline-block;padding:.05rem .5rem;border-radius:999px;background:#b3261e;color:#fff;font-size:.72rem;letter-spacing:.04em">AO VIVO AGORA</strong> Toque para assistir</small>{% elif lv.status == 'encerrada' %}<small>{{ lv.state }}{% if lv.has_video %} · toque para assistir{% endif %}</small>{% else %}<small>{{ lv.when }}</small>{% endif %}</span></a>
