@@ -33,6 +33,7 @@
             {% for key, label in NOTIFY_LEVELS.items() %}<button type="submit" name="nivel" value="{{ key }}" role="menuitemradio" aria-checked="{{ 'true' if notify_level == key else 'false' }}">{{ label }}<small>{{ NOTIFY_HELP[key] }}</small></button>{% endfor %}</form></details>{% endif %}
         {% if grp.privacy != 'secreta' %}<button type="button" class="button secondary" data-share-sheet data-kind="{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}" data-url="{{ url_for('social.group', slug=grp.slug) }}" data-title="{{ grp.name }}" data-text="{{ (grp.about or '')|truncate(200, True, '…', 0) }}">Compartilhar</button>{% endif %}
         {% if perms %}<a class="button secondary" href="{{ url_for('social.group_panel', slug=grp.slug) }}">Painel da equipe</a>{% endif %}
+        {% if 'lives' in perms %}<a class="button secondary" href="{{ url_for('social.live_new', slug=grp.slug) }}">Agendar transmissão</a>{% endif %}
         {% if g.user and grp.owner_id != g.user.id %}<details class="sp-more"><summary>Denunciar</summary><form method="post" action="{{ url_for('social.flag', kind='grupo', target_id=grp.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}"><select name="reason">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Enviar</button></form></details>{% endif %}
       </div>
     </header>
@@ -66,7 +67,7 @@
       <a href="{{ url_for('social.group', slug=grp.slug, aba='membros', convite=code) }}" {% if tab == 'membros' %}aria-current="page"{% endif %}>{{ 'Seguidores' if grp.kind == 'pagina' else 'Membros' }}</a>
       <a href="{{ url_for('social.group', slug=grp.slug, aba='sobre', convite=code) }}" {% if tab == 'sobre' %}aria-current="page"{% endif %}>Sobre</a>
       <a href="{{ url_for('social.group', slug=grp.slug, aba='fixados', convite=code) }}" {% if tab == 'fixados' %}aria-current="page"{% endif %}>Fixados</a>
-      {% if courses_on %}<a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos</a>{% endif %}<a href="{{ url_for('social.gallery', scope='grupo', ref=grp.slug) }}">Fotos</a></nav>
+      <a href="{{ url_for('social.live_list', slug=grp.slug) }}">Ao vivo</a>{% if courses_on %}<a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos</a>{% endif %}<a href="{{ url_for('social.gallery', scope='grupo', ref=grp.slug) }}">Fotos</a></nav>
 
     {% if tab == 'sobre' %}
     {{ info_block }}
