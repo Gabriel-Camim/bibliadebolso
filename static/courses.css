@@ -8,8 +8,8 @@
 .cr-kicker { margin: 0; font: 700 .74rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); }
 .cr-preview { position: sticky; top: .5rem; z-index: 4; display: flex; flex-wrap: wrap; gap: .3rem .9rem; align-items: center; justify-content: space-between; margin: 0; padding: .65rem .95rem; border: 1px dashed var(--gold); border-radius: .9rem; background: color-mix(in srgb, var(--gold-soft) 55%, var(--surface)); color: var(--ink); font-size: .9rem; font-weight: 600; }
 .cr-preview a { color: var(--ink); font-weight: 700; }
-.cr-tabs { border-bottom: 1px solid var(--line); margin-top: -.3rem; }
-.cr-tabs a { flex: 0 0 auto; padding-inline: 1.1rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.cr-tabs { display: flex; }   /* atalho Concluídos / Todos os cursos no cabeçalho */
+.cr-tabs .cm-headact { gap: .45rem; }
 .cr-module { padding: .9rem .2rem .1rem; font: 700 .76rem/1.2 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
 .cr-tag-draft { background: color-mix(in srgb, var(--gold-soft) 70%, var(--surface)); color: var(--ink); }
 .cr-tag-off { background: var(--surface-3, var(--surface-2)); color: var(--muted); }
@@ -22,9 +22,9 @@
 .cr-catalog h2 { margin: .6rem 0 .6rem; }
 .cr-chips { display: flex; gap: .45rem; overflow-x: auto; padding-bottom: .7rem; scrollbar-width: none; }
 .cr-chips::-webkit-scrollbar { display: none; }
-.cr-chips a { flex: none; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .95rem; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); font: 600 .88rem/1 var(--sans); text-decoration: none; white-space: nowrap; }
+.cr-chips a { flex: none; display: inline-flex; align-items: center; min-height: 2.3rem; padding: 0 .85rem; border: 1px solid transparent; background: color-mix(in srgb, var(--ink) 5%, transparent); border-radius: 999px; color: var(--ink); font: 600 .88rem/1 var(--sans); text-decoration: none; white-space: nowrap; }
 .cr-chips a:hover { border-color: var(--gold); }
-.cr-chips a[aria-current] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.cr-chips a[aria-current] { background: color-mix(in srgb, var(--gold) 16%, transparent); border-color: var(--gold); color: var(--ink); }
 .cr-go { display: flex; flex-wrap: wrap; gap: .7rem 1rem; align-items: center; justify-content: space-between; padding: .9rem 1rem; border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); border-radius: 1rem; background: linear-gradient(100deg, color-mix(in srgb, var(--gold-soft) 30%, var(--surface)), var(--surface)); }
 .cr-go-main { flex: 1 1 14rem; min-width: 0; display: grid; gap: .2rem; color: var(--ink); text-decoration: none; }
 .cr-go-main b { font: 400 1.25rem/1.2 var(--serif); }

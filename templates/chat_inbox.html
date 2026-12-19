@@ -19,8 +19,8 @@
     <h2>{{ 'Começar uma conversa' if chats else 'Amigos para conversar' }}</h2>
     <ul class="dm-start">{% for x in start %}<li><a href="{{ url_for('social.conversation', handle=x.handle, **sending) }}">{{ avatar(x.id, x.name, x.av, 'md') }}<span>{{ x.name.split(' ')[0] }}</span></a></li>{% endfor %}</ul>
     {% elif not chats %}
-    <div class="sp-cta"><span>Você ainda não tem amigos na comunidade. As conversas começam a partir de uma amizade.</span>
-      <a class="button primary" href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Encontrar amigos</a></div>
+    <div class="cm-empty"><p class="cm-empty-t">Nenhuma conversa ainda.</p><p>Você ainda não tem amigos na comunidade. As conversas começam a partir de uma amizade.</p>
+      <p class="cm-empty-act"><a class="button primary small" href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Encontrar amigos</a></p></div>
     {% endif %}
   </div>
 </section>

@@ -29,20 +29,21 @@
     <a href="{{ url_for('friends.notifications_page') }}" {% if section == 'avisos' %}aria-current="page"{% endif %} title="Avisos">{{ icon('bell', 20) }}<span>Avisos</span>{% if unread %}<b class="cm-badge" aria-label="{{ unread }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}</a>
     <a class="cm-publish" href="{{ url_for('social.feed') }}#publicar" data-publish-link title="Publicar (tecla N)">{{ icon('feather', 18) }}<span>Publicar</span></a>{% endif %}
   </nav>
-  {# Celular: em vez de uma faixa com tudo misturado, duas peças com papéis diferentes.
-     À direita do título, o que é seu (Amigos, Mensagens, Perfil); embaixo, os lugares para explorar, sem rolagem.
-     Avisos ficam no sino do topo do site e a Sala de oração no Menu (Orar). #}
+  {# Celular: um único nível de navegação. Na linha do título, o que é seu (Amigos, Mensagens, Perfil) em ícones com nome
+     para leitor de tela; embaixo, os cinco lugares numa faixa de abas sublinhadas, sem caixa, que rola de lado se faltar
+     espaço (a aba aberta é trazida para a vista por social.js). Avisos ficam no sino do topo do site e a Sala de oração
+     no Menu (Orar). #}
   {% set friend_n = community_rail_requests() if g.user else 0 %}
-  <div class="cm-mobile">
+  <div class="cm-mobile cm-top">
     <div class="cm-mhead">
       <a class="cm-mtitle" href="{{ url_for('social.feed') }}">Comunidade</a>
       {% if g.user %}<nav class="cm-mine" aria-label="O que é seu">
-        <a href="{{ url_for('friends.friends_page') }}" {% if section == 'amigos' %}aria-current="page"{% endif %}>{{ icon('users', 20) }}<span>Amigos</span>{% if friend_n %}<b class="cm-badge" aria-label="{{ friend_n }} pedido{{ 's' if friend_n > 1 }} de amizade">{{ friend_n }}</b>{% endif %}</a>
-        <a href="{{ url_for('social.messages') }}" {% if section == 'mensagens' %}aria-current="page"{% endif %}>{{ icon('send', 20) }}<span>Mensagens</span>{% if dms %}<b class="cm-badge" aria-label="{{ dms }} conversa{{ 's' if dms > 1 }} com mensagem nova">{{ dms if dms < 100 else '99+' }}</b>{% endif %}</a>
-        <a href="{{ url_for('social.profile', handle=me.handle) if me.handle else url_for('social.edit_profile') }}" {% if section == 'perfil' and mine is defined and mine %}aria-current="page"{% endif %}>{{ avatar(me.user_id, me.name, me.avatar_version, 'xs') }}<span>Perfil</span></a>
-      </nav>{% else %}<a class="button secondary small" href="{{ url_for('accounts.login', next=request.path) }}">Entrar</a>{% endif %}
+        <a href="{{ url_for('friends.friends_page') }}" {% if section == 'amigos' %}aria-current="page"{% endif %} title="Amigos">{{ icon('users', 20) }}<span class="visually-hidden">Amigos</span>{% if friend_n %}<b class="cm-badge" aria-label="{{ friend_n }} pedido{{ 's' if friend_n > 1 }} de amizade">{{ friend_n }}</b>{% endif %}</a>
+        <a href="{{ url_for('social.messages') }}" {% if section == 'mensagens' %}aria-current="page"{% endif %} title="Mensagens">{{ icon('send', 20) }}<span class="visually-hidden">Mensagens</span>{% if dms %}<b class="cm-badge" aria-label="{{ dms }} conversa{{ 's' if dms > 1 }} com mensagem nova">{{ dms if dms < 100 else '99+' }}</b>{% endif %}</a>
+        <a href="{{ url_for('social.profile', handle=me.handle) if me.handle else url_for('social.edit_profile') }}" {% if section == 'perfil' and mine is defined and mine %}aria-current="page"{% endif %} title="Seu perfil">{{ avatar(me.user_id, me.name, me.avatar_version, 'xs') }}<span class="visually-hidden">Seu perfil</span></a>
+      </nav>{% else %}<a class="cm-enter" href="{{ url_for('accounts.login', next=request.path) }}">Entrar</a>{% endif %}
     </div>
-    <nav class="cm-tabs cm-seg" aria-label="Lugares da comunidade">
+    <nav class="cm-tabs cm-strip" aria-label="Lugares da comunidade" data-cm-strip>
       {% for key in ('feed', 'grupos', 'igrejas', 'eventos', 'cursos') %}{% for k, label, href, ic in nav_items if k == key %}<a href="{{ href }}" {% if section == key %}aria-current="page"{% endif %}>{{ {'feed': 'Início', 'grupos': 'Comunidades'}.get(key, label) }}</a>{% endfor %}{% endfor %}
     </nav>
   </div>
