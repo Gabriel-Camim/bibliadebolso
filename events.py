@@ -321,6 +321,7 @@ def pending_invites(db, user_id, limit=20):
                          LEFT JOIN user_profiles pr ON pr.user_id=i.from_id
                          WHERE i.to_id=? AND e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?)>=?
                            AND NOT EXISTS (SELECT 1 FROM event_rsvps r WHERE r.event_id=e.id AND r.user_id=i.to_id)
+                           AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE (b.blocker_id=i.to_id AND b.blocked_id=i.from_id) OR (b.blocker_id=i.from_id AND b.blocked_id=i.to_id))
                          ORDER BY e.starts_at, i.created LIMIT 120""", (user_id, DEFAULT_LEN, _now())).fetchall()
     grouped = {}
     for r in rows:
@@ -603,7 +604,7 @@ def detail(event_id):
     friends_list = invitable_friends(db, user, event_id) if user and open_now else []
     invited_by = [(r["name"] or "").split(" ")[0] for r in db.execute(
         """SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM event_invites i JOIN users u ON u.id=i.from_id AND u.disabled=0
-           LEFT JOIN user_profiles pr ON pr.user_id=i.from_id WHERE i.event_id=? AND i.to_id=? ORDER BY i.created LIMIT 5""",
+           LEFT JOIN user_profiles pr ON pr.user_id=i.from_id WHERE i.event_id=? AND i.to_id=? AND NOT EXISTS (SELECT 1 FROM user_blocks b WHERE (b.blocker_id=i.to_id AND b.blocked_id=i.from_id) OR (b.blocker_id=i.from_id AND b.blocked_id=i.to_id)) ORDER BY i.created LIMIT 5""",
         (event_id, user["id"]))] if user and not mine else []
     return render_template("event_detail.html", e=event, quando=quando, photo_albums=photos, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
                            going=going, maybe=maybe, full=full, is_owner=is_owner, can_live=can_live, position=position, series=series, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),

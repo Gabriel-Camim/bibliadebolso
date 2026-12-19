@@ -249,6 +249,28 @@ class AgendaAndInvitesTest(EventsTest):
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT count(*) FROM event_invites").fetchone()[0], 0)
 
+    def test_blocking_the_inviter_removes_the_invitation(self):
+        self.enable()
+        self.befriend(2, 3)
+        event = self.make(self.ana)
+        self.ana.post(f"/eventos/{event}/convidar", data={"csrf_token": "tok", "amigo": "3"})
+        with self.app.app_context():
+            db = get_db()
+            with db:                                          # bloqueio gravado por fora (dado antigo): as telas já escondem
+                db.execute("INSERT INTO user_blocks(blocker_id,blocked_id,created) VALUES(3,2,1)")
+        self.assertNotIn("Convite para você", self.beto.get("/eventos/agenda").get_data(as_text=True))
+        self.assertNotIn("convidou você para este evento", self.beto.get(f"/eventos/{event}").get_data(as_text=True))
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("DELETE FROM user_blocks")
+                db.execute("INSERT INTO user_profiles(user_id, handle) VALUES(2,'ana') ON CONFLICT(user_id) DO UPDATE SET handle='ana'")
+            route = next(r.rule for r in self.app.url_map.iter_rules() if r.endpoint == "friends.block")
+        self.beto.post(route.replace("<handle>", "ana"), data={"csrf_token": "tok"})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM user_blocks").fetchone()[0], 1)
+            self.assertEqual(get_db().execute("SELECT count(*) FROM event_invites").fetchone()[0], 0)
+
     def test_calendar_file_hides_the_private_address(self):
         self.enable()
         event = self.make(self.ana, privacy="confirmados")

@@ -346,6 +346,8 @@ def block(handle):
             db.execute("DELETE FROM friendships WHERE a=? AND b=?", (a, b))
             db.execute("DELETE FROM follows WHERE (follower_id=? AND target_id=?) OR (follower_id=? AND target_id=?)", (me["id"], other, other, me["id"]))
             db.execute("DELETE FROM notifications WHERE (user_id=? AND actor_id=?) OR (user_id=? AND actor_id=?)", (me["id"], other, other, me["id"]))
+            # Convites para eventos entre os dois também somem: bloquear encerra todo contato.
+            db.execute("DELETE FROM event_invites WHERE (from_id=? AND to_id=?) OR (from_id=? AND to_id=?)", (me["id"], other, other, me["id"]))
     flash("Desbloqueado." if have else "Bloqueado. Vocês não veem mais as publicações um do outro.")
     return redirect(url_for("friends.friends_page", aba="bloqueados") if have else url_for("social.feed"), code=303)
 
