@@ -388,8 +388,9 @@ def overview(db, user):
         statements["course_n"] = (f"""SELECT count(*), max(e.created) FROM course_enrollments e JOIN courses c ON c.id=e.course_id
                                       WHERE e.user_id=? AND {course_ok}""", (uid,))
         statements["course"] = (f"""SELECT c.id, c.title, e.created, e.finished,
-                                           (SELECT count(*) FROM course_lessons l WHERE l.course_id=c.id) AS lessons,
-                                           (SELECT count(*) FROM course_progress cp WHERE cp.user_id=e.user_id AND cp.course_id=c.id) AS done
+                                           (SELECT count(*) FROM course_lessons l WHERE l.course_id=c.id AND l.status='publicada') AS lessons,
+                                           (SELECT count(*) FROM course_progress cp JOIN course_lessons l2 ON l2.id=cp.lesson_id AND l2.status='publicada'
+                                            WHERE cp.user_id=e.user_id AND cp.course_id=c.id) AS done
                                     FROM course_enrollments e JOIN courses c ON c.id=e.course_id
                                     WHERE e.user_id=? AND {course_ok} ORDER BY e.created DESC LIMIT ?""", (uid, limit))
     keys = list(statements)

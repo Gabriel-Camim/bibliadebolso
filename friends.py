@@ -6,10 +6,11 @@ Cada publicação tem um público: público, amigos, amigos de amigos ou só eu.
 """
 import time
 
-from flask import Blueprint, abort, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
 
 from accounts import current_user, login_required
 from community import gate
+import core
 from core import get_db
 
 bp = Blueprint("friends", __name__)
@@ -167,6 +168,7 @@ def notify(db, user_id, kind, actor_id=None, ref=None):
     if actor_id and (actor_id == user_id or blocked_between(db, user_id, actor_id)):
         return
     db.execute("INSERT INTO notifications(user_id,kind,actor_id,ref,created) VALUES(?,?,?,?,?)", (user_id, kind, actor_id, ref, _now()))
+    _unread_cache.pop(user_id, None)          # o número do sino sobe já na próxima página, sem esperar o cache vencer
 
 
 def unread(db, user):
@@ -426,13 +428,36 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido", "oracao_respondida": "contou que o pedido pelo qual você orou foi respondido",
              "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo", "grupo_dono": "passou para você a responsabilidade pelo grupo",
              "curso_concluido": "concluiu o seu curso",
+             "curso_aula_nova": "tem aula nova.", "curso_retomar": "está esperando você. Continue de onde parou.",
+             "live_comecou": "está ao vivo agora.", "live_agendada": "foi agendada.", "live_cancelada": "foi cancelada.",
+             "equipe_convite": "convidou você para a equipe de", "equipe_aceito": "aceitou o convite para a equipe de",
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
              "igreja_cargo": "registrou o seu cargo na igreja",
              "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
              "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
              "denuncia_ok": "A equipe analisou a sua denúncia e retirou o conteúdo. Obrigado por cuidar da comunidade.",
              "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
-             "hoje_amem": "disse Amém à sua reflexão de hoje", "story_amem": "disse Amém ao seu story"}
+             "hoje_amem": "disse Amém à sua reflexão de hoje", "story_amem": "disse Amém ao seu story",
+             "story_mencao": "mencionou você num story",
+             "story_retirado": "A equipe analisou uma denúncia e retirou um story seu por desrespeitar as regras da comunidade."}
+
+
+def _recent_notifications(db, me, limit=60):
+    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
+                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title FROM notifications n
+                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%') AND gr.id=n.ref
+                         LEFT JOIN lives lv ON n.kind LIKE 'live%' AND lv.id=n.ref
+                         LEFT JOIN courses co ON n.kind LIKE 'curso%' AND co.id=n.ref
+                         LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
+                         LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
+                         WHERE n.user_id=? ORDER BY n.id DESC LIMIT ?""", (me["id"], limit)).fetchall()
+    return [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
+
+
+def _mark_read(db, me):
+    with db:
+        db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
+    _unread_cache.pop(me["id"], None)
 
 
 @bp.get("/comunidade/avisos")
@@ -441,17 +466,29 @@ def notifications_page():
     gate()
     db = get_db()
     me = current_user()
-    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
-                         ev.title AS event_title FROM notifications n
-                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
-                         LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
-                         LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
-                         WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
-    items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
-    with db:
-        db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
-    _unread_cache.pop(me["id"], None)
+    items = _recent_notifications(db, me)
+    _mark_read(db, me)
     return render_template("social_notifications.html", items=items, section="avisos")
+
+
+@bp.get("/comunidade/avisos/painel")
+@login_required
+def notifications_panel():
+    """Os avisos mais recentes, para o sino ao lado da conta (no topo de todas as páginas). Não marca como lido."""
+    gate()
+    items = _recent_notifications(get_db(), current_user(), limit=8)
+    response = current_app.make_response(render_template("_notifications_panel.html", items=items))
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+@bp.post("/comunidade/avisos/lidos")
+@login_required
+def notifications_read():
+    """Abrir o sino zera o número; os avisos novos continuam destacados na lista até a próxima vez."""
+    gate()
+    _mark_read(get_db(), current_user())
+    return jsonify(ok=True)
 
 
 def birthdays(db, me, days=7):
@@ -590,7 +627,7 @@ def init_app(app):
     app.jinja_env.globals["community_rail_requests"] = pending_count
     app.jinja_env.filters["cm_day"] = lambda ts: _local(ts).day
     app.jinja_env.filters["cm_month"] = lambda ts: MONTHS[_local(ts).month - 1]
-    app.jinja_env.globals["community_unread"] = lambda: unread(get_db(), current_user())
+    app.jinja_env.globals["community_unread"] = lambda: unread_cached(current_user())
     app.jinja_env.globals["site_unread"] = lambda: unread_cached(current_user())
     app.jinja_env.globals["community_rail"] = lambda: rail(get_db(), current_user())
     app.jinja_env.globals["AUDIENCES"] = AUDIENCES

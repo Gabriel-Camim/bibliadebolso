@@ -1,20 +1,26 @@
 {% extends "_community.html" %}
 {% set rail = false %}
 {% block title %}Criar curso · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
 {% block main %}
-<form method="post" class="pe" enctype="multipart/form-data">
+<form method="post" class="pe cr-panel" enctype="multipart/form-data">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <header class="pe-head"><h1>Criar curso</h1><a href="{{ url_for('social.courses', slug=grp.slug) }}">Voltar aos cursos</a></header>
+  <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.courses', slug=grp.slug) }}">Cursos de {{ grp.name }}</a></p><h1>Criar curso</h1></div></header>
+  {% if error %}<p class="cr-error" role="alert">{{ error }}</p>{% endif %}
   <section class="pe-sec">
-    <h2>O curso</h2>
-    <p class="pe-hint">Ele nasce como rascunho. Depois você monta as aulas e publica quando estiver pronto.</p>
+    <p class="pe-hint">Comece pelo nome. O curso nasce como rascunho e só aparece para os outros quando você publicar.</p>
     <div class="pe-grid">
-      <label class="pe-wide">Título<input name="title" value="{{ c.title }}" maxlength="90" required minlength="3" placeholder="Ex.: As parábolas do Reino"></label>
+      <label class="pe-wide">Título<input name="title" value="{{ c.title }}" maxlength="90" required minlength="3" placeholder="Ex.: As parábolas do Reino" {{ 'autofocus' if not c.title }}></label>
       <label class="pe-wide">Sobre o curso<textarea name="summary" rows="4" maxlength="800" placeholder="O que a pessoa vai estudar e o que leva dele.">{{ c.summary }}</textarea></label>
-      <label>Para quem<input name="audience" value="{{ c.audience }}" maxlength="120" placeholder="Ex.: Novos na fé, líderes de célula"></label>
-      <label>Nível<select name="level">{% for k, label in levels.items() %}<option value="{{ k }}" {{ 'selected' if c.level == k }}>{{ label }}</option>{% endfor %}</select></label>
-      <label class="pe-wide">Capa <small>({{ cover_hint.rec }} px recomendado, até {{ cover_hint.max_mb }} MB)</small><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif"></label>
     </div>
+    <details class="cr-more" {{ 'open' if c.audience or c.level != 'iniciante' }}><summary>Mais detalhes</summary>
+      <div class="pe-grid">
+        <label>Para quem<input name="audience" value="{{ c.audience }}" maxlength="120" placeholder="Ex.: Novos na fé, líderes de célula"></label>
+        <label>Nível<select name="level">{% for k, label in levels.items() %}<option value="{{ k }}" {{ 'selected' if c.level == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label class="pe-wide">Capa <small>({{ cover_hint.rec }} px recomendado, até {{ cover_hint.max_mb }} MB)</small><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      </div>
+      <p class="pe-hint">Tudo isso pode ficar para depois, em Ajustes.</p>
+    </details>
   </section>
   <div class="pe-save"><button class="button primary">Criar e montar as aulas</button></div>
 </form>

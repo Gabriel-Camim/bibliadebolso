@@ -1,0 +1,29 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from 'icons.html' import icon %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">{% endblock %}
+{% block title %}Painel da equipe · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col st">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p>
+    <h1>Painel da equipe</h1>
+    <p class="lead">Você vê aqui o que o seu papel permite cuidar.</p></div>
+    <div class="sp-new"><a class="button secondary" href="{{ url_for('social.group', slug=grp.slug) }}">Ver a página</a></div></header>
+
+  {% if todo %}<section class="st-card st-todo" aria-labelledby="st-todo"><h2 id="st-todo">Para resolver agora</h2>
+    <ul class="st-links">{% for label, url in todo %}<li><a href="{{ url }}"><span><strong>{{ label }}</strong></span><i aria-hidden="true">›</i></a></li>{% endfor %}</ul></section>{% endif %}
+
+  {% if steps %}<section class="st-card" aria-labelledby="st-steps"><h2 id="st-steps">Deixe a página pronta</h2>
+    <ul class="st-links st-steps">{% for label, hint, url, done in steps %}<li><a href="{{ url }}" {% if done %}class="is-done"{% endif %}><b class="st-check" aria-hidden="true">{{ '✓' if done }}</b><span><strong>{{ label }}</strong><small>{{ 'Feito' if done else hint }}</small></span><i aria-hidden="true">›</i></a></li>{% endfor %}</ul></section>{% endif %}
+
+  <section class="st-card" aria-labelledby="st-short"><h2 id="st-short">Atalhos</h2>
+    <ul class="st-links">{% for label, hint, url in links %}<li><a href="{{ url }}"><span><strong>{{ label }}</strong><small>{{ hint }}</small></span><i aria-hidden="true">›</i></a></li>{% endfor %}</ul></section>
+
+  {% if autopost is not none %}<section class="st-card" id="automaticas" aria-labelledby="st-auto"><h2 id="st-auto">Publicações automáticas</h2>
+    <p class="sp-note">A página publica sozinha nestes momentos. Desmarque o que não quiser.</p>
+    <form method="post" action="{{ url_for('social.group_autopost', slug=grp.slug) }}" class="st-roleform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <fieldset class="st-perms"><legend class="visually-hidden">Publicações automáticas</legend>
+        {% for k, info in autopost_info.items() %}<label class="check"><input type="checkbox" name="auto_{{ k }}" value="1" {{ 'checked' if autopost[k] }}><span><b>{{ info[0] }}</b></span></label>{% endfor %}</fieldset>
+      <p class="st-row"><button class="button secondary">Salvar</button></p></form></section>{% endif %}
+</div></section>
+{% endblock %}

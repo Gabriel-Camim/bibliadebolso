@@ -1,0 +1,38 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}{{ 'Editar transmissão' if live else 'Agendar transmissão' }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">{% endblock %}
+{% block main %}
+<form method="post" class="pe lv-form" enctype="multipart/form-data">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <header class="pe-head"><h1>{{ 'Editar transmissão' if live else 'Agendar transmissão' }}</h1>
+    <a href="{{ url_for('social.live_room', live_id=live.id) if live else url_for('social.live_list', slug=grp.slug) }}">Voltar</a></header>
+  <section class="pe-sec">
+    <h2>A transmissão</h2>
+    <p class="pe-hint">A sala fica pronta antes. Quem tocar em "Quero assistir" recebe um aviso quando começar.</p>
+    <div class="pe-grid">
+      <label class="pe-wide">Título<input name="title" value="{{ v.title }}" maxlength="90" required minlength="3" placeholder="Ex.: Culto de domingo"></label>
+      {% if not live or live.status == 'agendada' %}
+      <label>Data<input type="date" name="date" value="{{ v.date }}" required></label>
+      <label>Hora <small>(horário de Brasília)</small><input type="time" name="time" value="{{ v.time }}" required></label>
+      {% endif %}
+      <label class="pe-wide">Link do YouTube <small>(pode ficar vazio e ser colado depois)</small><input name="link" type="url" inputmode="url" value="{{ v.link }}" maxlength="300" placeholder="https://youtube.com/live/..."></label>
+      <label class="pe-wide">Descrição<textarea name="description" rows="4" maxlength="1200" placeholder="Tema, pregador, o que a pessoa precisa saber.">{{ v.description }}</textarea></label>
+      <label class="pe-wide">Capa <small>(opcional, formato 16:9; sem capa usamos a da página; até {{ cover_hint.max_mb }} MB)</small><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      {% if live and live.cover_media %}<label class="lv-check pe-wide"><input type="checkbox" name="sem_capa" value="1"> Tirar a capa atual</label>{% endif %}
+    </div>
+  </section>
+  <section class="pe-sec">
+    <h2>Quem assiste</h2>
+    <div class="pe-grid">
+      <label class="pe-wide">Quem pode assistir<select name="access">
+        <option value="aberto" {{ 'selected' if v.access == 'aberto' }}>Aberto a todos</option>
+        <option value="membros" {{ 'selected' if v.access == 'membros' }}>Só membros da igreja</option></select></label>
+      {% if services %}<label class="pe-wide">Ligar a um horário da agenda <small>(opcional)</small><select name="service_id"><option value="">Nenhum</option>
+        {% for s in services %}<option value="{{ s.id }}" {{ 'selected' if v.service_id == s.id }}>{{ s.name }}</option>{% endfor %}</select></label>{% endif %}
+      <label class="lv-check pe-wide"><input type="checkbox" name="weekly" value="1" {{ 'checked' if v.weekly }}> Repetir toda semana <small>(ao encerrar, a sala da semana seguinte nasce sozinha, sem link)</small></label>
+    </div>
+  </section>
+  <div class="pe-save"><button class="button primary">{{ 'Salvar' if live else 'Agendar transmissão' }}</button></div>
+</form>
+{% endblock %}

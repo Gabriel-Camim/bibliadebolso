@@ -4,6 +4,7 @@ import hashlib
 import os
 import re
 import secrets
+import time
 from ipaddress import ip_address
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -20,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 45
+SCHEMA_VERSION = 47
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -495,13 +496,37 @@ def create_app(config=None):
         response.headers["Content-Encoding"] = "gzip"
         return response
 
+    @app.before_request
+    def start_clock():
+        g.started_at = time.perf_counter()
+
+    @app.after_request
+    def server_timing(response):
+        # Só o dono do site recebe: tempo do servidor e idas ao banco de cada página, para medir a produção
+        # (aba Rede do navegador, coluna "Server Timing"). Ninguém mais vê esses números.
+        started = g.get("started_at")
+        user = getattr(g, "user", None)
+        # Na homologação (dados de ensaio, sem login do Google) vale para qualquer conta aberta.
+        allowed = accounts._is_owner(user) or bool(user is not None and app.config.get("HOMOLOGACAO"))
+        if started is not None and request.endpoint != "static" and allowed:
+            parts = [f"app;dur={(time.perf_counter() - started) * 1000:.0f}"]
+            trips = getattr(g.get("db"), "trips", None)
+            if trips is not None:
+                parts.append(f'db;desc="{trips} idas ao banco"')
+            response.headers["Server-Timing"] = ", ".join(parts)
+        return response
+
     @app.after_request
     def response_headers(response):
         # O navegador deve pedir um novo versículo após o refresh e não deve
         # guardar uma cópia em cache das páginas privadas.
         if request.endpoint != "static":
             # Só respostas que se declaram públicas (mapa de páginas, imagens da loja) mantêm o cache que pediram.
-            if "public" not in response.headers.get("Cache-Control", ""):
+            kept = response.headers.get("Cache-Control", "")
+            # Fotos de perfil: o endereço leva ?v=<versão da foto>, então o navegador pode guardar a imagem (só nele,
+            # "private") em vez de pedi-la de novo a cada página. Trocar a foto muda o endereço.
+            face = request.endpoint in ("social.photo", "panel.avatar") and response.status_code == 200 and "max-age" in kept
+            if "public" not in kept and not face:
                 # Visitante sem conta: a página pode ficar na memória do navegador para o "voltar"
                 # (mantém a rolagem), mas é sempre conferida de novo ao abrir ou recarregar e nunca
                 # fica guardada em servidores no caminho. Com conta aberta, nada fica guardado.

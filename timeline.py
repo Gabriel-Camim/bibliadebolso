@@ -19,6 +19,7 @@ import friends
 import social
 from accounts import current_user, login_required
 from community import REPORT_REASONS, gate
+import core
 from core import get_db, query_many
 
 bp = social.bp
@@ -178,8 +179,8 @@ def after_publish(db, post_id, user, body, form, group, waiting=False):
 
 def notify_group(db, group, user, post_id):
     """Sino da comunidade: 'tudo' recebe cada publicação; 'destaques' só o que a equipe publica."""
-    member = social._member(db, group["id"], user)
-    staff = social._staff(member)
+    import staff as team
+    staff = team.can(db, group["id"], user, "publicar")       # 'destaques' recebe o que a equipe que publica escreve
     levels = ("tudo", "destaques") if staff else ("tudo",)
     marks = ",".join("?" * len(levels))
     rows = db.execute(f"SELECT user_id FROM group_members WHERE group_id=? AND user_id!=? AND notify IN ({marks}) LIMIT ?",
@@ -196,24 +197,34 @@ def decorate(db, user, rows, quotes=True):
     me = user["id"] if user else 0
     ids = [r["id"] for r in rows]
     marks = ",".join("?" * len(ids))
-    reposts = {r["post_id"]: r["n"] for r in db.execute(f"SELECT post_id, count(*) AS n FROM post_reposts WHERE post_id IN ({marks}) GROUP BY post_id", ids)}
-    mine = {r["post_id"] for r in db.execute(f"SELECT post_id FROM post_reposts WHERE user_id=? AND post_id IN ({marks})", (me, *ids))} if me else set()
+    # Reposts, enquetes, opções e votos viajam juntos ao banco remoto (uma ida em vez de até seis).
+    reads = [(f"SELECT post_id, count(*) AS n FROM post_reposts WHERE post_id IN ({marks}) GROUP BY post_id", ids),
+             (f"SELECT * FROM polls WHERE post_id IN ({marks})", ids),
+             (f"""SELECT o.id, o.post_id, o.text, (SELECT count(*) FROM poll_votes v WHERE v.option_id=o.id) AS votes
+                  FROM poll_options o WHERE o.post_id IN ({marks}) ORDER BY o.pos""", ids)]
+    if me:
+        reads += [(f"SELECT post_id FROM post_reposts WHERE user_id=? AND post_id IN ({marks})", (me, *ids)),
+                  (f"""SELECT rp.post_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM post_reposts rp JOIN users u ON u.id=rp.user_id
+                       LEFT JOIN user_profiles pr ON pr.user_id=rp.user_id
+                       WHERE rp.post_id IN ({marks}) AND rp.user_id IN (SELECT f FROM friend_edges WHERE u=?) ORDER BY rp.created DESC""", (*ids, me)),
+                  (f"SELECT post_id, option_id FROM poll_votes WHERE user_id=? AND post_id IN ({marks})", (me, *ids))]
+    got = query_many(db, reads)
+    reposts = {r["post_id"]: r["n"] for r in got[0]}
+    mine = {r["post_id"] for r in got[3]} if me else set()
     by = {}
     if me:
-        for r in db.execute(f"""SELECT rp.post_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM post_reposts rp JOIN users u ON u.id=rp.user_id
-                                LEFT JOIN user_profiles pr ON pr.user_id=rp.user_id
-                                WHERE rp.post_id IN ({marks}) AND rp.user_id IN (SELECT f FROM friend_edges WHERE u=?) ORDER BY rp.created DESC""", (*ids, me)):
+        for r in got[4]:
             by.setdefault(r["post_id"], r["name"])
-    polls = {r["post_id"]: {"ends_at": r["ends_at"], "options": [], "total": 0, "voted": None} for r in db.execute(f"SELECT * FROM polls WHERE post_id IN ({marks})", ids)}
+    polls = {r["post_id"]: {"ends_at": r["ends_at"], "options": [], "total": 0, "voted": None} for r in got[1]}
     if polls:
-        pm = ",".join("?" * len(polls))
-        for r in db.execute(f"""SELECT o.id, o.post_id, o.text, (SELECT count(*) FROM poll_votes v WHERE v.option_id=o.id) AS votes
-                                FROM poll_options o WHERE o.post_id IN ({pm}) ORDER BY o.pos""", list(polls)):
-            polls[r["post_id"]]["options"].append(dict(r))
-            polls[r["post_id"]]["total"] += r["votes"]
+        for r in got[2]:
+            if r["post_id"] in polls:
+                polls[r["post_id"]]["options"].append(dict(r))
+                polls[r["post_id"]]["total"] += r["votes"]
         if me:
-            for r in db.execute(f"SELECT post_id, option_id FROM poll_votes WHERE user_id=? AND post_id IN ({pm})", (me, *polls)):
-                polls[r["post_id"]]["voted"] = r["option_id"]
+            for r in got[5]:
+                if r["post_id"] in polls:
+                    polls[r["post_id"]]["voted"] = r["option_id"]
         now = _now()
         for poll in polls.values():
             poll["closed"] = poll["ends_at"] <= now
@@ -363,8 +374,7 @@ def find_verses(q, limit=6):
 # ───────── comunidades: o que há de novo e o sino
 def mark_seen(db, group_id, user):
     if user:
-        with db:
-            db.execute("UPDATE group_members SET last_seen=? WHERE group_id=? AND user_id=?", (_now(), group_id, user["id"]))
+        core.defer_write("UPDATE group_members SET last_seen=? WHERE group_id=? AND user_id=?", (_now(), group_id, user["id"]))
 
 
 @bp.post("/comunidade/g/<slug>/avisos")
@@ -407,12 +417,18 @@ def places(db, user, limit=40):
         statements.append(("""SELECT id, title, starts_at, online, place FROM events WHERE group_id=? AND hidden=0 AND cancelled=0 AND starts_at>?
                                    ORDER BY starts_at LIMIT 1""", (r["id"], now - 3600)))
     answers = [cursor.fetchone() for cursor in query_many(db, statements)] if statements else []
+    import staff
+    team = staff.perms_map(db, user)
     for index, r in enumerate(rows):
         last, r["event"] = answers[2 * index], answers[2 * index + 1]
         r["last"] = {"who": "" if last["as_page"] else last["name"].split(" ")[0], "text": plain(last["body"], 110) or ("Pedido de oração" if last["kind"] == "oracao" else "Publicação"),
                      "created": last["created"]} if last else None
-        r["staff"] = r["role"] in ("dono", "mod")
-        r["todo"] = (r["requests"] + r["waiting"]) if r["staff"] else 0
+        mine = team.get(r["id"], frozenset())
+        r["staff"] = bool(mine)
+        # cada contagem só aparece para quem pode resolver: pedidos (membros), publicações esperando (moderar)
+        r["requests"] = r["requests"] if "membros" in mine else 0
+        r["waiting"] = r["waiting"] if "moderar" in mine else 0
+        r["todo"] = r["requests"] + r["waiting"]
     return rows
 
 

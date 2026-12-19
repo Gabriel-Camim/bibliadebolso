@@ -1,0 +1,200 @@
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% from '_face.html' import candle %}
+{% set rail = false %}
+{% set here = url_for('social.live_room', live_id=live.id) %}
+{% set is_mod = 'chat' in perms %}
+{% set can_run = 'lives' in perms %}
+{% block title %}{{ live.title }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block description %}{{ 'Ao vivo agora' if on else when }} · {{ grp.name }}{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">{% endblock %}
+
+{# Menu de uma mensagem. O script monta o mesmo menu para as mensagens que chegam depois (static/lives.js). #}
+{% macro menu(m) %}
+{% if g.user and (is_mod or m.uid != g.user.id) and on %}
+<details class="lv-opt"><summary aria-label="Opções da mensagem de {{ m.name }}">⋯</summary><div class="lv-menu">
+  {% if is_mod %}
+  <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}" data-lv-ajax><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="mid" value="{{ m.id }}"><button name="acao" value="apagar">Apagar mensagem</button></form>
+  {% if m.uid != g.user.id %}<form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}" data-lv-ajax><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="uid" value="{{ m.uid }}">
+    <button name="acao" value="silenciar10">Silenciar por 10 minutos</button><button name="acao" value="silenciar">Silenciar nesta página</button></form>{% endif %}
+  {% else %}
+  <form method="post" action="{{ url_for('social.live_flag', message_id=m.id) }}" data-lv-ajax><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Denunciar mensagem</button></form>
+  {% endif %}
+</div></details>{% endif %}
+{% endmacro %}
+
+{% macro message(m) %}
+{% if m.kind == 'oracao' %}
+<li class="lv-msg lv-pray" id="lm{{ m.id }}" data-uid="{{ m.uid }}"><div class="lv-pray-card"><small>{{ candle(14) }} {{ m.name }} pede oração</small><p>{{ m.body }}</p>
+  {% if g.user and m.post %}<form method="post" action="{{ url_for('social.like', post_id=m.post) }}" data-lv-orei><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#lm{{ m.id }}"><button class="button secondary small">Orei</button></form>{% endif %}</div>{{ menu(m) }}</li>
+{% else %}
+<li class="lv-msg" id="lm{{ m.id }}" data-uid="{{ m.uid }}"><p><time>{{ m.at }}</time> <b>{{ m.name }}</b> <span>{{ m.body }}</span></p>{{ menu(m) }}</li>
+{% endif %}
+{% endmacro %}
+
+{# Caixa da equipe: o que cada permissão deixa fazer. Toda ação é conferida de novo no servidor. #}
+{% macro team_box() %}
+{% if is_mod or can_run %}
+<details class="lv-team" id="equipe"{{ ' open' if not on }}><summary>{{ icon('shield', 16) }} Equipe{% if flagged %} <b class="cm-badge">{{ flagged|length }}</b>{% endif %}</summary>
+  <div class="lv-team-body">
+  {% if can_run %}
+    {% if live.status == 'agendada' %}
+    {% if not live.video_ref %}<p class="lv-warn">{{ 'Cole o link do YouTube para começar.' if due else 'Link ainda não informado. Cole o link do YouTube quando tiver.' }}</p>{% endif %}
+    <form method="post" action="{{ url_for('social.live_control', live_id=live.id) }}" class="lv-linkform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Link do YouTube<input name="link" type="url" inputmode="url" value="{{ video_url }}" maxlength="300" placeholder="https://youtube.com/live/..."></label>
+      <div class="btn-row"><button class="button primary" name="acao" value="comecar">Começar agora</button><button class="button secondary" name="acao" value="link">Salvar link</button></div></form>
+    <div class="btn-row">
+      <form method="post" action="{{ url_for('social.live_control', live_id=live.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" name="acao" value="adiar">Adiar 15 minutos</button></form>
+      <a class="button secondary small" href="{{ url_for('social.live_edit', live_id=live.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('social.live_control', live_id=live.id) }}" data-confirm="Cancelar esta transmissão? Quem marcou interesse será avisado."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small lv-danger" name="acao" value="cancelar">Cancelar</button></form>
+    </div>
+    {% elif on %}
+    <div class="btn-row">
+      <form method="post" action="{{ url_for('social.live_control', live_id=live.id) }}" data-confirm="Encerrar a transmissão agora? O vídeo fica como reprise."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary small" name="acao" value="encerrar">Encerrar transmissão</button></form>
+      <a class="button secondary small" href="{{ url_for('social.live_edit', live_id=live.id) }}">Editar</a></div>
+    <details class="lv-sub"><summary>Trocar link</summary><form method="post" action="{{ url_for('social.live_control', live_id=live.id) }}" class="lv-linkform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Link do YouTube<input name="link" type="url" inputmode="url" value="{{ video_url }}" maxlength="300" required></label><button class="button secondary small" name="acao" value="link">Trocar link</button></form></details>
+    {% elif ended %}
+    <div class="btn-row"><a class="button secondary small" href="{{ url_for('social.live_edit', live_id=live.id) }}">Editar</a></div>
+    {% endif %}
+  {% endif %}
+  {% if is_mod and on %}
+    <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}" class="lv-settings" data-lv-ajax><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Modo lento<select name="slow">{% for s in slow_options %}<option value="{{ s }}" {{ 'selected' if live.slow_seconds == s }}>{{ 'Desligado' if not s else s ~ ' s' }}</option>{% endfor %}</select></label>
+      <label>Quem conversa<select name="chat_mode">{% for k, label in chat_modes.items() %}<option value="{{ k }}" {{ 'selected' if live.chat_mode == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label class="lv-wide">Fixar aviso <small>(até 200 letras; vazio tira o aviso)</small><input name="pinned" value="{{ live.pinned }}" maxlength="200"></label>
+      <button class="button secondary small" name="acao" value="ajustes">Salvar ajustes</button></form>
+  {% endif %}
+  {% if is_mod and flagged %}
+    <h3>Mensagens denunciadas</h3>
+    <ul class="lv-mini">{% for m in flagged %}<li><span><b>{{ m.name }}</b> {{ m.body }}</span>
+      <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="mid" value="{{ m.id }}">
+        <button class="sp-linkbtn" name="acao" value="manter">Manter</button><button class="sp-linkbtn" name="acao" value="apagar">Apagar</button></form></li>{% endfor %}</ul>
+  {% endif %}
+  {% if is_mod and muted %}
+    <h3>Silenciados</h3>
+    <ul class="lv-mini">{% for x in muted %}<li><span><b>{{ x.name }}</b> {{ 'nesta página' if not x.until else 'por alguns minutos' }}</span>
+      <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="uid" value="{{ x.user_id }}"><button class="sp-linkbtn" name="acao" value="liberar">Liberar</button></form></li>{% endfor %}</ul>
+  {% endif %}
+  </div>
+</details>{% endif %}
+{% endmacro %}
+
+{% block main %}
+{% if not allowed %}
+<section class="sp lv-gate">
+  <a class="lv-back" href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a>
+  <h1>{{ live.title }}</h1>
+  <p class="lv-when">{{ when }}</p>
+  <p class="sp-empty">{{ icon('lock', 16) }} Esta transmissão é só para membros{{ ' da igreja' if viewer.is_church or grp.kind == 'pagina' }}.{% if not g.user %} <a href="{{ url_for('accounts.login', next=here) }}">Entre na sua conta</a> para assistir.{% endif %}</p>
+</section>
+
+{% elif live.status in ('agendada', 'cancelada') %}
+<section class="sp lv-sched" data-live-wait data-starts="{{ live.starts_at }}" data-poll="{{ url_for('social.live_poll', live_id=live.id) }}">
+  <a class="lv-back" href="{{ url_for('social.live_list', slug=grp.slug) }}">{{ grp.name }} · transmissões</a>
+  <div class="lv-cover">{% if cover %}<img src="{{ url_for('social.media', media_id=cover) }}" alt="">{% else %}<span>{{ icon('play', 40) }}</span>{% endif %}</div>
+  <h1>{{ live.title }}</h1>
+  {% if live.status == 'cancelada' %}<p class="lv-warn">Esta transmissão foi cancelada.</p>{% else %}
+  <p class="lv-when">{{ when }}</p>
+  <p class="lv-soon" data-live-soon>{{ soon }}</p>
+  {% if due and not live.video_ref %}<p class="lv-hint">A transmissão ainda não começou. Esta página abre o vídeo sozinha quando começar.</p>{% endif %}
+  <div class="lv-rsvp" id="aviso">
+    {% if not g.user %}
+    <a class="button primary lv-big" href="{{ url_for('accounts.login', next=here) }}">Quero assistir</a>
+    <p class="lv-hint">Entre na sua conta para receber o aviso quando começar.</p>
+    {% elif viewer.mode %}
+    <p class="lv-ok">{{ icon('check', 18) }} <span><b>{{ 'Você vai assistir daqui.' if viewer.mode == 'online' else 'Você vai presencialmente.' }}</b> Você será avisado quando começar.</span></p>
+    <form method="post" action="{{ url_for('social.live_interest', live_id=live.id) }}" class="btn-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button secondary small" name="acao" value="{{ 'presencial' if viewer.mode == 'online' else 'online' }}">{{ 'Vou presencialmente' if viewer.mode == 'online' else 'Vou assistir daqui' }}</button>
+      <button class="sp-linkbtn" name="acao" value="desmarcar">Desmarcar</button></form>
+    {% else %}
+    <form method="post" action="{{ url_for('social.live_interest', live_id=live.id) }}" class="lv-two"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button primary lv-big" name="acao" value="online">Quero assistir</button>
+      <button class="button secondary lv-big" name="acao" value="presencial">Vou presencialmente</button></form>
+    {% endif %}
+    {% if g.user and viewer.follows %}
+    <form method="post" action="{{ url_for('social.live_interest', live_id=live.id) }}" class="lv-alert" data-lv-auto><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="alerta">
+      <label class="lv-check"><input type="checkbox" name="alerta" value="1" {{ 'checked' if viewer.alert }}> Avisar em todas as transmissões desta {{ 'igreja' if viewer.is_church else 'página' }}</label>
+      <button class="button secondary small" data-lv-nojs>Salvar</button></form>
+    {% endif %}
+  </div>
+  {% if show_counts and (counts.online or counts.presencial) %}<p class="lv-counts">{{ icon('users', 16) }} {{ counts.online }} {{ 'vai' if counts.online == 1 else 'vão' }} assistir · {{ counts.presencial }} {{ 'vai' if counts.presencial == 1 else 'vão' }} ao templo</p>{% endif %}
+  <div class="btn-row lv-extra">
+    <a class="button secondary small" href="{{ url_for('social.live_ics', live_id=live.id) }}">{{ icon('calendar', 16) }} Pôr na agenda</a>
+    <button class="button secondary small" type="button" data-share-sheet data-kind="Transmissão" data-url="{{ here }}" data-title="{{ live.title }}" data-text="{{ when }} · {{ grp.name }}" data-message="{{ live.title }}&#10;{{ when }} · {{ grp.name }}">{{ icon('share', 16) }} Compartilhar</button>
+  </div>
+  {% endif %}
+  {% if live.description %}<div class="lv-about"><h2>Sobre</h2><p>{{ live.description }}</p></div>{% endif %}
+  {{ team_box() }}
+</section>
+
+{% else %}
+<section class="lv-stage{{ ' is-replay' if ended }}" id="sala" data-live-room data-status="{{ live.status }}" data-poll="{{ url_for('social.live_poll', live_id=live.id) }}"
+         data-last="{{ last_id }}" data-wait="{{ wait }}" data-tab="{{ tab }}" data-user="{{ g.user.id if g.user else 0 }}" data-mod="{{ 1 if is_mod else 0 }}"
+         data-lv-moderate="{{ url_for('social.live_moderate', live_id=live.id) }}" data-lv-flag="{{ url_for('social.live_flag', message_id=0) }}"
+         data-lv-like="{{ url_for('social.like', post_id=0) }}" data-video="{{ 1 if embed else 0 }}">
+  <header class="lv-bar"><a class="lv-close" href="{{ url_for('social.group', slug=grp.slug) }}" aria-label="Voltar para {{ grp.name }}">‹</a>
+    <div><strong>{{ live.title }}</strong><small>{{ grp.name }}</small></div></header>
+  <div class="lv-player">{% if embed %}<iframe src="{{ embed }}?{{ 'autoplay=1&' if on }}playsinline=1&rel=0" title="{{ live.title }}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    {% else %}<p>Esta transmissão foi encerrada e não tem vídeo.</p>{% endif %}</div>
+  <p class="lv-meta">{% if on %}<b class="lv-pill">AO VIVO</b> <span><span data-lv-watching>{{ counts.watching }}</span> assistindo aqui</span>{% else %}<b class="lv-pill is-off">REPRISE</b> <span>{{ when }}</span>{% endif %}</p>
+  {% if stats %}<p class="lv-stats">{{ stats.watched }} {{ 'pessoa assistiu' if stats.watched == 1 else 'pessoas assistiram' }} aqui · {{ stats.messages }} {{ 'mensagem' if stats.messages == 1 else 'mensagens' }} · {{ stats.prayers }} {{ 'pedido' if stats.prayers == 1 else 'pedidos' }} de oração · {{ stats.amens }} {{ 'Amém' if stats.amens == 1 else 'Améns' }}</p>{% endif %}
+  <div class="lv-side">
+  <nav class="lv-tabs" aria-label="Partes da sala">
+    <a href="{{ here }}#sala" data-tab="conversa" {{ 'aria-current=true' if tab == 'conversa' }}>Conversa</a>
+    <a href="{{ url_for('social.live_room', live_id=live.id, aba='oracao') }}#sala" data-tab="oracao" {{ 'aria-current=true' if tab == 'oracao' }}>Oração</a>
+    <a href="{{ url_for('social.live_room', live_id=live.id, aba='sobre') }}#sala" data-tab="sobre" {{ 'aria-current=true' if tab == 'sobre' }}>Sobre</a>
+  </nav>
+
+  <div class="lv-panel lv-chat" data-panel="conversa" id="conversa"{{ ' hidden' if tab != 'conversa' }}>
+    {% if on %}{{ team_box() }}{% endif %}
+    <p class="lv-pin" data-lv-pin{{ ' hidden' if not live.pinned or ended }}>{{ icon('pin', 14) }} <span>{{ live.pinned }}</span></p>
+    <ol class="lv-msgs" data-lv-list aria-live="polite" aria-label="Conversa">
+      {% for m in messages %}{{ message(m) }}{% endfor %}
+      {% if not messages %}<li class="lv-empty">{{ 'Ninguém escreveu ainda. Diga de onde você está assistindo.' if on else 'A conversa desta transmissão ficou vazia.' }}</li>{% endif %}
+      <li id="fim" class="lv-end" aria-hidden="true"></li>
+    </ol>
+    {% if on %}
+    <p class="lv-refresh" data-lv-nojs><a href="{{ here }}#fim">Atualizar conversa</a></p>
+    <footer class="lv-foot">
+      <form method="post" action="{{ url_for('social.live_amen', live_id=live.id) }}" class="lv-amen" data-lv-amen><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button secondary" {{ 'disabled' if not g.user }} aria-label="Amém">Amém <b data-lv-amens>{{ live.amens or '' }}</b></button></form>
+      {% if can_write %}
+      <form method="post" action="{{ url_for('social.live_say', live_id=live.id) }}" class="lv-say" data-lv-say><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input name="body" maxlength="200" required autocomplete="off" enterkeyhint="send" placeholder="Escreva uma mensagem" aria-label="Escreva uma mensagem">
+        <button class="button primary">Enviar</button></form>
+      {% endif %}
+      <p class="lv-why" data-lv-why{{ ' hidden' if can_write }}>{% if not g.user %}<a href="{{ url_for('accounts.login', next=here) }}">Entre na sua conta</a> para conversar.{% else %}{{ why }}{% endif %}</p>
+    </footer>
+    {% else %}<p class="lv-why">A transmissão terminou. A conversa fica só para leitura.</p>{% endif %}
+  </div>
+
+  <div class="lv-panel lv-prayer" data-panel="oracao" id="oracao"{{ ' hidden' if tab != 'oracao' }}>
+    {% if can_pray %}
+    <form method="post" action="{{ url_for('social.live_pray', live_id=live.id) }}" class="lv-prayform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Pedir oração <small>(aparece na conversa e na página de {{ grp.name }})</small><textarea name="body" rows="3" maxlength="300" required placeholder="Escreva o seu pedido."></textarea></label>
+      <button class="button primary">Pedir oração</button></form>
+    {% elif not g.user %}<p class="lv-why"><a href="{{ url_for('accounts.login', next=here) }}">Entre na sua conta</a> para pedir oração.</p>{% endif %}
+    <ul class="lv-prayers">{% for r in prayers %}
+      <li><small>{{ candle(14) }} {{ r.name }}</small><p>{{ r.body }}</p>
+        <div class="lv-prayed"><span>{{ r.prayed }} {{ 'pessoa orou' if r.prayed == 1 else 'pessoas oraram' }}</span>
+          {% if g.user %}<form method="post" action="{{ url_for('social.like', post_id=r.post_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ url_for('social.live_room', live_id=live.id, aba='oracao') }}#sala"><button class="button {{ 'primary' if r.mine else 'secondary' }} small">{{ 'Você orou' if r.mine else 'Orei' }}</button></form>{% endif %}</div></li>
+      {% else %}<li class="lv-empty">Nenhum pedido ainda nesta transmissão.</li>{% endfor %}</ul>
+  </div>
+
+  <div class="lv-panel lv-info" data-panel="sobre" id="sobre"{{ ' hidden' if tab != 'sobre' }}>
+    <h1>{{ live.title }}</h1>
+    <p class="lv-when">{{ when }} · <a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p>
+    {% if live.description %}<p class="lv-desc">{{ live.description }}</p>{% endif %}
+    <div class="btn-row">
+      <button class="button secondary small" type="button" data-share-sheet data-kind="Transmissão" data-url="{{ here }}" data-title="{{ live.title }}" data-text="{{ grp.name }}" data-message="{{ live.title }} · {{ grp.name }}">{{ icon('share', 16) }} Compartilhar</button>
+      <a class="button secondary small" href="{{ url_for('social.live_list', slug=grp.slug) }}">Outras transmissões</a>
+      {% if video_url %}<a class="button secondary small" href="{{ video_url }}" target="_blank" rel="noopener noreferrer">Abrir no YouTube</a>{% endif %}
+    </div>
+    {% if ended %}{{ team_box() }}{% endif %}
+  </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='lives.js') }}"></script>{% endblock %}

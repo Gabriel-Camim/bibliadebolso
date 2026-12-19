@@ -26,8 +26,9 @@ class ChurchTest(unittest.TestCase):
     def test_create_church_with_services_and_invite(self):
         r = self.create()
         self.assertEqual(r.status_code, 303)
-        self.assertIn("/igreja/convite", r.headers["Location"])
-        invite = self.page("ana", r.headers["Location"])
+        self.assertIn("/painel", r.headers["Location"])          # quem cria a igreja cai no painel da equipe
+        self.assertIn("Deixe a página pronta", self.page("ana", r.headers["Location"]))
+        invite = self.page("ana", f"/comunidade/g/{self.slug()}/igreja/convite")
         self.assertIn("<svg", invite)
         self.assertIn("wa.me", invite)
         html = self.page(None, f"/comunidade/g/{self.slug()}")
@@ -47,6 +48,24 @@ class ChurchTest(unittest.TestCase):
         self.assertEqual(self.create("clara", name="Igreja Batista Esperança", city="Curitiba", uf="PR").status_code, 303)
         self.assertEqual(self.c["beto"].get("/comunidade/igrejas/parecidas?nome=Esperanca&cidade=Joinville&uf=SC").get_json()["results"][0]["name"],
                          "Igreja Batista Esperança")
+
+    def test_each_step_is_checked_and_nothing_is_lost(self):
+        page = self.page("ana", "/comunidade/igrejas/nova")
+        self.assertIn('data-validate="/comunidade/igrejas/validar"', page)
+        self.assertIn("form_steps.js", page)
+        check = lambda **f: self.c["ana"].post("/comunidade/igrejas/validar", data=dict({"csrf_token": "tok"}, **f)).get_json()["errors"]
+        errors = check(name="Ig", city="", svc_day="6", svc_time="25:00", email="secretaria")
+        self.assertEqual(set(errors) >= {"name", "city", "uf", "svc_time", "email"}, True, errors)
+        self.assertEqual(check(name="Igreja Batista Esperança", city="Joinville", uf="SC", svc_day="6", svc_time="19:00"), {})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM church_profiles").fetchone()[0], 0)
+        bad = self.create(email="secretaria", about="Uma igreja acolhedora", svc_stream_url="nada")
+        self.assertEqual(bad.status_code, 400)
+        html = bad.get_data(as_text=True)
+        for kept in ('value="Igreja Batista Esperança"', "Uma igreja acolhedora", 'value="Rua do Príncipe, 500"', "Culto da família", 'value="secretaria"'):
+            self.assertIn(kept, html)
+        self.assertIn("data-errors=", html)
+        self.assertIn("&#34;email&#34;", html)
 
     def test_membership_needs_consent_approval_and_respects_privacy(self):
         self.create()
@@ -102,6 +121,9 @@ class ChurchTest(unittest.TestCase):
         self.assertIn("Você recebeu o convite", html)
         self.post("beto", f"/comunidade/g/{slug}/igreja/entrar", consentimento="1", convite=code)
         self.post("ana", f"/comunidade/g/{slug}/igreja/membros/3", acao="cargo", cargo="lider", titulo="Líder de jovens", admin="1")
+        with self.app.app_context():       # cargo é só texto: a caixinha antiga "pode administrar" não dá mais poder
+            self.assertEqual(get_db().execute("SELECT role FROM group_members WHERE user_id=3").fetchone()["role"], "membro")
+        self.post("ana", f"/comunidade/g/{slug}/equipe", handle="beto", acao="promover")
         with self.app.app_context():
             db = get_db()
             self.assertEqual(db.execute("SELECT status, role_title FROM church_members WHERE user_id=3").fetchone()["role_title"], "Líder de jovens")

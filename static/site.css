@@ -537,3 +537,37 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .dm-cite-empty { padding: 1.2rem .5rem; color: var(--muted); text-align: center; }
 @media (max-width: 600px) { .dm-cite { width: 100%; max-width: none; height: 85dvh; margin: auto 0 0; border-radius: 1.1rem 1.1rem 0 0; } }
 @media (min-width: 601px) { .dm-cite-types { flex-wrap: wrap; overflow: visible; } }
+
+/* Sino de avisos ao lado da conta (notif.js) */
+.notif-menu {position:relative;flex:none;margin-left:.4rem}
+.notif-menu > summary {position:relative;display:grid;place-items:center;width:2.4rem;height:2.4rem;border:1px solid var(--line-2);border-radius:50%;background:var(--surface);color:var(--ink);cursor:pointer;list-style:none;transition:border-color .18s}
+.notif-menu > summary::-webkit-details-marker {display:none}
+.notif-menu > summary:hover,.notif-menu[open] > summary {border-color:var(--gold)}
+.notif-menu > summary svg {width:18px;height:18px}
+.notif-badge {position:absolute;top:-.3rem;right:-.35rem;display:inline-grid;place-items:center;min-width:1.15rem;height:1.15rem;padding:0 .28rem;border-radius:999px;background:#b3402a;color:#fff;font-size:.68rem;font-weight:750;line-height:1;box-shadow:0 0 0 2px var(--bg,#fff)}
+.notif-panel {position:absolute;left:0;top:calc(100% + 12px);z-index:36;width:min(23rem,calc(100vw - 1.5rem));max-height:calc(100dvh - 6rem);overflow:auto;overscroll-behavior:contain;padding:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;box-shadow:var(--shadow-2)}
+.notif-panel > header {display:flex;justify-content:space-between;align-items:baseline;padding:.35rem .55rem .55rem;border-bottom:1px solid var(--line);margin-bottom:.3rem}
+.notif-panel > header a {font-size:.86rem;font-weight:650;color:var(--gold-ink)}
+.notif-items {list-style:none;margin:0;padding:0;display:grid;gap:.1rem}
+.notif-items a {display:flex;gap:.65rem;align-items:flex-start;padding:.55rem;border-radius:.7rem;text-decoration:none;color:var(--ink);font-size:.9rem;line-height:1.4}
+.notif-items a:hover,.notif-items a:focus-visible {background:var(--surface-2)}
+.notif-items .is-new a {background:color-mix(in srgb,var(--gold-soft) 32%,var(--surface))}
+.notif-items small {display:block;color:var(--muted);font-size:.78rem;margin-top:.1rem}
+.notif-items .av {flex:none}
+.notif-empty {margin:0;padding:.8rem .6rem;color:var(--muted);font-size:.9rem;line-height:1.45}
+.notif-empty a {color:var(--gold-ink);font-weight:650}
+@media (max-width:48rem) {
+  .notif-panel {position:fixed;left:.75rem;right:.75rem;top:4.2rem;width:auto}
+  .notif-menu {margin-left:.3rem}
+}
+.notif-items .av {display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;object-fit:cover;background:var(--forest-2,#3b5a44);color:var(--on-forest,#fff);font:650 .9rem/1 var(--sans)}
+.notif-items .notif-ico {background:var(--gold-wash,rgba(184,146,60,.16));color:var(--gold-ink)}
+
+/* Celular: as duas barras fixas (topo e abas) usavam desfoque do fundo, refeito a cada quadro da rolagem.
+   Ficam opacas, sem desfoque: mesma cor, rolagem bem mais leve em aparelhos medianos. */
+@media (max-width:48rem) {
+  :root {--header-bg:rgb(250,246,234); --tab-bg:rgb(252,249,240);}
+  :root[data-theme="sepia"] {--header-bg:rgb(236,224,193); --tab-bg:rgb(238,226,196);}
+  :root[data-theme="night"] {--header-bg:rgb(12,19,16); --tab-bg:rgb(15,23,19);}
+  .masthead, .tabbar {-webkit-backdrop-filter:none;backdrop-filter:none;}
+}

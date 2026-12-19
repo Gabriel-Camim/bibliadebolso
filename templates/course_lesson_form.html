@@ -1,0 +1,63 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}{{ 'Aula ' ~ number if current else 'Nova aula' }} · {{ c.title }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
+{% block main %}
+<div class="pe cr-panel">
+  <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.edit_course', course_id=c.id) }}">{{ c.title }}</a> · aulas</p><h1>{{ 'Aula ' ~ number if current else 'Nova aula' }}</h1></div>
+    {% if current %}<span class="sp-tag cr-status is-{{ x.status }}">{{ lesson_status[x.status] }}</span>{% endif %}</header>
+  {% if error %}<p class="cr-error" role="alert">{{ error }}</p>{% endif %}
+  {% if full %}<p class="cr-error">Este curso já tem {{ max_lessons }} aulas, que é o limite.</p>{% else %}
+  <form method="post" class="cr-lessonedit" data-draft-form><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="pe-sec">
+      <div class="pe-grid">
+        <label class="pe-wide">Título<input name="title" value="{{ x.title }}" maxlength="90" required minlength="2" placeholder="Ex.: O semeador" {{ 'autofocus' if not current and not x.title }}></label>
+        <label class="pe-wide">Passagem<input name="passage" value="{{ x.passage }}" maxlength="60" placeholder="Ex.: Mateus 13:1-23"><small>O texto bíblico aparece dentro da aula.</small></label>
+        <label class="pe-wide">Link do vídeo <small>(YouTube ou Vimeo)</small><input name="video" value="{{ x.video_url or '' }}" inputmode="url" maxlength="300" placeholder="https://youtu.be/..."></label>
+        <label class="pe-wide">Texto<textarea name="body" rows="10" maxlength="8000" placeholder="Explique a passagem, conte o contexto, traga uma aplicação." data-draft-key="cr-aula-{{ c.id }}-{{ x.id or 'nova' }}">{{ x.body }}</textarea></label>
+        <label class="pe-wide">Pergunta<input name="question" value="{{ x.question }}" maxlength="300" placeholder="Ex.: Que tipo de solo tem sido o seu coração?"><small>A pessoa anota a resposta só para ela. Ninguém da equipe lê.</small></label>
+      </div>
+      <details class="cr-more" {{ 'open' if x.section or x.minutes != 10 }}><summary>Mais opções</summary>
+        <div class="pe-grid">
+          <label>Módulo<input name="section" value="{{ x.section }}" maxlength="60" list="cr-sections" placeholder="Ex.: Parte 1"><small>Aulas seguidas com o mesmo módulo ficam sob um título.</small></label>
+          <label>Duração <small>(minutos)</small><input name="minutes" type="number" min="1" max="180" value="{{ x.minutes or 10 }}"></label>
+        </div>
+        <datalist id="cr-sections">{% for s in sections %}<option value="{{ s }}">{% endfor %}</datalist>
+      </details>
+    </section>
+    {% set tell = live and (not current or x.status == 'rascunho') and facts.waiting and not x.announced %}
+    {% if tell %}<label class="check cr-tell"><input type="checkbox" name="avisar" value="1" checked><span>Avisar {{ 'o 1 inscrito' if facts.waiting == 1 else 'os ' ~ facts.waiting ~ ' inscritos' }} ao publicar<small>Vai um aviso no sino de quem ainda não concluiu. No máximo um por dia.</small></span></label>{% endif %}
+    <div class="cr-savebar">
+      {% if current and x.status != 'rascunho' %}
+        <button class="button primary" name="acao" value="salvar">Salvar aula</button>
+      {% elif live %}
+        <button class="button primary" name="acao" value="publicar">Salvar e publicar aula</button>
+        <button class="button secondary" name="acao" value="rascunho">Salvar rascunho</button>
+      {% else %}
+        <button class="button primary" name="acao" value="publicar">Salvar aula</button>
+        <button class="button secondary" name="acao" value="rascunho">Salvar rascunho</button>
+      {% endif %}
+    </div>
+    <p class="cr-cancelrow"><a class="cr-cancel" href="{{ url_for('social.edit_course', course_id=c.id) }}">Voltar sem salvar</a></p>
+    {% if not current and not live %}<p class="pe-hint">Salvar aula deixa a aula pronta para ir junto quando o curso for publicado. Rascunho fica de fora.</p>{% endif %}
+  </form>
+  {% if current %}
+  <section class="pe-sec cr-lessonmore" aria-labelledby="cr-outras">
+    <h2 id="cr-outras">Outras ações</h2>
+    <form method="post" class="cr-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button secondary" name="acao" value="duplicar">Duplicar</button>
+      {% if x.status != 'rascunho' or live %}<a class="button secondary" href="{{ url_for('social.lesson', course_id=c.id, lesson_id=x.id, previa=1) }}">Ver como aluno</a>{% endif %}
+      {% if x.status == 'oculta' %}<button class="button secondary" name="acao" value="devolver">Devolver ao curso</button>
+      {% elif facts.used %}<button class="button secondary" name="acao" value="tirar" data-confirm="Tirar esta aula do curso? Os alunos deixam de ver. O progresso de quem já fez fica guardado.">Tirar do curso</button>{% endif %}
+    </form>
+    <p class="pe-hint">Duplicar copia a aula salva, como rascunho.</p>
+    {% if facts.used %}<p class="pe-hint">{{ facts.used }} {{ 'pessoa já fez' if facts.used == 1 else 'pessoas já fizeram' }} esta aula, então ela não pode ser apagada.{% if x.status != 'oculta' %} Tirar do curso esconde a aula e guarda o progresso.{% endif %}</p>
+    {% else %}
+    <form method="post" class="cr-delete"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label class="check"><input type="checkbox" name="certeza" value="1" required><span>Tenho certeza<small>A aula some de vez. Ninguém fez esta aula ainda.</small></span></label>
+      <button class="button secondary cr-danger" name="acao" value="apagar">Apagar aula</button></form>{% endif %}
+  </section>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='courses.js') }}" defer></script>{% endblock %}

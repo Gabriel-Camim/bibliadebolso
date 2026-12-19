@@ -2,22 +2,51 @@
 {% set rail = false %}
 {% from 'icons.html' import icon %}
 {% block title %}{{ item.title }} · {{ c.title }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
+{% set pv = 1 if c.preview else None %}
+{% set open = c.status == 'publicado' and not c.preview %}
 {% block main %}
 <article class="cr-lesson">
-  <p class="cr-crumb"><a href="{{ url_for('social.course', course_id=c.id) }}">{{ c.title }}</a> · aula {{ at + 1 }} de {{ lessons|length }}</p>
+  {% if c.preview %}<p class="cr-preview" role="status"><span>Você está vendo como aluno. Nada é gravado.</span> <a href="{{ url_for('social.edit_lesson', course_id=c.id, lesson_id=item.id) }}">Voltar à edição</a></p>{% endif %}
+  <div class="cr-where">
+    <span class="cr-bar cr-bar-thin" role="img" aria-label="Aula {{ at + 1 }} de {{ lessons|length }}"><i style="width: {{ (100 * (at + 1) / lessons|length)|round|int }}%"></i></span>
+    <p class="cr-crumb"><a href="{{ url_for('social.course', course_id=c.id, previa=pv) }}">{{ c.title }}</a> · Aula {{ at + 1 }} de {{ lessons|length }} · {{ item.minutes }} min{% if item.id in prog %} · concluída{% endif %}</p>
+  </div>
+  <details class="cr-toc"><summary>Aulas</summary>
+    <ol>{% for x in lessons %}<li class="{{ 'is-done' if x.id in prog }}{{ ' is-here' if x.id == item.id }}"><a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=x.id, previa=pv) }}" {% if x.id == item.id %}aria-current="page"{% endif %}><span class="cr-n" aria-hidden="true">{{ '✓' if x.id in prog else loop.index }}</span><span>{{ x.title }}{% if x.id in prog %}<span class="visually-hidden"> (concluída)</span>{% endif %}</span></a></li>{% endfor %}</ol></details>
+  {% if offer %}
+  <form method="post" action="{{ url_for('social.share_start', course_id=c.id) }}" class="cr-offer"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}">
+    <p><b>Primeira aula feita.</b> Quer contar aos amigos? Vai para o seu perfil: “Comecei o curso {{ c.title }}, de {{ c.group_name }}. Quem faz comigo?”</p>
+    <p class="cr-row"><button class="button secondary small">Contar aos amigos</button><a href="{{ request.path }}">Agora não</a></p></form>{% endif %}
   <h1>{{ item.title }}</h1>
-  <p class="cr-facts">{{ item.minutes }} min{% if item.id in done %} · concluída{% endif %}</p>
-  {% if verses %}<blockquote class="cr-passage"><p>{% for v in verses %}<sup>{{ v.start_verse }}</sup>{{ v.text }} {% endfor %}</p><cite><a href="{{ passage_link }}">{{ item.passage }}</a></cite></blockquote>{% endif %}
-  {% if embed %}{% if embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ embed[1] }}"></video>
-  {% else %}<div class="sp-embed" data-embed="{{ embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}{% endif %}
+  {% if embed %}<div class="cr-video">{% if embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ embed[1] }}"></video>
+  {% else %}<div class="sp-embed" data-embed="{{ embed[1] }}"><button type="button" class="sp-play" aria-label="Tocar vídeo">{{ icon('play',28) }}<span>Tocar vídeo</span></button></div>{% endif %}
+  <a class="cr-videolink" href="{{ item.video_url }}" target="_blank" rel="noopener noreferrer">Ver o vídeo no {{ 'YouTube' if embed[0] == 'youtube' else 'Vimeo' if embed[0] == 'vimeo' else 'endereço original' }}</a></div>{% endif %}
+  {% if verses %}<blockquote class="cr-passage"><p>{% for v in verses %}<sup>{{ v.start_verse }}</sup>{{ v.text }} {% endfor %}</p><cite>{{ item.passage }} · <a href="{{ passage_link }}">Abrir no capítulo</a></cite></blockquote>{% endif %}
   {% if item.body %}<div class="cr-body">{% for para in item.body.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
-  {% if g.user %}
-  <form method="post" action="{{ url_for('social.finish_lesson', course_id=c.id, lesson_id=item.id) }}" class="cr-finish">
-    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    {% if item.question %}<label><span class="cr-q">{{ item.question }}</span><textarea name="nota" rows="3" maxlength="2000" placeholder="Escreva para você. Só você vê.">{{ note }}</textarea></label>{% endif %}
-    <p class="cr-row"><button class="button primary">{{ ('Salvar resposta' if item.question else 'Concluída') if item.id in done else ('Concluir e seguir' if next else 'Concluir o curso') }}</button></p>
-  </form>
-  {% else %}<p class="sp-cta"><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entre para marcar seu progresso</a></p>{% endif %}
-  <nav class="cr-nav" aria-label="Aulas">{% if prev %}<a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=prev.id) }}">← {{ prev.title }}</a>{% else %}<span></span>{% endif %}{% if next %}<a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=next.id) }}">{{ next.title }} →</a>{% endif %}</nav>
+  {% if item.question %}<aside class="cr-think"><p class="cr-kicker">Para pensar</p><p class="cr-q">{{ item.question }}</p></aside>{% endif %}
+
+  {% if g.user and learner and open %}
+  <form method="post" id="cr-finish" action="{{ url_for('social.finish_lesson', course_id=c.id, lesson_id=item.id) }}" data-draft-form><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"></form>
+  <label class="cr-notefield">Sua anotação <small>Só você vê.</small>
+    <textarea form="cr-finish" name="nota" rows="4" maxlength="2000" placeholder="O que ficou com você desta aula?" data-draft-key="cr-nota-{{ item.id }}">{{ note }}</textarea><small class="cr-draftnote" hidden>Recuperamos o que você tinha escrito neste aparelho.</small></label>
+  {% elif c.preview %}
+  <label class="cr-notefield">Sua anotação <small>Só você vê.</small><textarea rows="4" disabled placeholder="O que ficou com você desta aula?"></textarea></label>
+  {% elif learner and note %}
+  <div class="cr-notefield"><span>Sua anotação <small>Só você vê.</small></span>{% for para in note.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}</div>
+  {% endif %}
+  {% if g.user and not learner and open %}<form method="post" id="cr-enroll" action="{{ url_for('social.enroll', course_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="aula" value="{{ item.id }}"></form>
+  <p class="cr-fine">Ao se inscrever você passa a seguir {{ c.group_name }}. A equipe da página vê seu progresso, nunca suas respostas.</p>{% endif %}
+  {% if c.status == 'arquivado' %}<p class="cr-note">Este curso foi arquivado. Dá para ler, mas não para marcar progresso.</p>{% endif %}
+
+  <div class="cr-actions">
+    {% if prev %}<a class="button secondary" href="{{ url_for('social.lesson', course_id=c.id, lesson_id=prev.id, previa=pv) }}" aria-label="Aula anterior: {{ prev.title }}">Anterior</a>{% else %}<a class="button secondary" href="{{ url_for('social.course', course_id=c.id, previa=pv) }}">Curso</a>{% endif %}
+    {% if not open %}{% if next %}<a class="button primary" href="{{ url_for('social.lesson', course_id=c.id, lesson_id=next.id, previa=pv) }}">Próxima</a>{% else %}<a class="button primary" href="{{ url_for('social.course', course_id=c.id, previa=pv) }}">Voltar ao curso</a>{% endif %}
+    {% elif not g.user %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para marcar progresso</a>
+    {% elif not learner %}<button class="button primary" form="cr-enroll">Fazer o curso</button>
+    {% else %}<button class="button primary" form="cr-finish">{{ label }}</button>{% endif %}
+  </div>
+  {% if learner and open and item.id in prog and next %}<p class="cr-after"><a href="{{ url_for('social.lesson', course_id=c.id, lesson_id=next.id) }}">Próxima aula: {{ next.title }}</a></p>{% endif %}
 </article>
 {% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='courses.js') }}" defer></script>{% endblock %}

@@ -19,7 +19,8 @@ from core import get_db
 bp = Blueprint("community", __name__)
 
 _flag = [0.0, False]          # (instante da leitura, ligada) – evita uma ida ao banco a cada página
-REPORT_REASONS = {"spam": "Spam ou propaganda", "ofensivo": "Conteúdo ofensivo", "falso": "Informação falsa ou golpe",
+REPORT_REASONS = {"spam": "Spam ou propaganda", "ofensivo": "Conteúdo ofensivo", "nudez": "Nudez ou conteúdo sexual",
+                  "violencia": "Violência ou ameaça", "falso": "Informação falsa ou golpe",
                   "perigo": "Local ou pessoa em risco", "outro": "Outro motivo"}
 
 
