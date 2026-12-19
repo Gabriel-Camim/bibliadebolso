@@ -201,6 +201,7 @@ class Connection:
         reread=True marca um pedido só de leitura, sem stream aberto: se o transporte falhar (conexão reaproveitada
         que o servidor já tinha fechado, resposta cortada), tentamos mais uma vez antes de desistir. Ler duas vezes
         não altera nada. tolerant=True devolve None no lugar de cada instrução recusada em vez de levantar o erro."""
+        self.trips = getattr(self, "trips", 0) + 1      # idas ao banco neste pedido (cabeçalho Server-Timing do dono)
         if self._closed:
             raise sqlite3.ProgrammingError("A conexão do banco está encerrada.")
         if close:

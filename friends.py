@@ -10,6 +10,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from accounts import current_user, login_required
 from community import gate
+import core
 from core import get_db
 
 bp = Blueprint("friends", __name__)
@@ -450,9 +451,10 @@ def notifications_page():
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
-    with db:
-        db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
-    _unread_cache.pop(me["id"], None)
+    if any(r["read_at"] is None for r in rows):
+        # Grava em segundo plano (a página não espera o banco); o contador da barra já fica zerado na memória.
+        core.defer_write("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL AND id<=?", (_now(), me["id"], rows[0]["id"]))
+    _unread_cache[me["id"]] = (time.time(), 0)
     return render_template("social_notifications.html", items=items, section="avisos")
 
 
@@ -592,7 +594,7 @@ def init_app(app):
     app.jinja_env.globals["community_rail_requests"] = pending_count
     app.jinja_env.filters["cm_day"] = lambda ts: _local(ts).day
     app.jinja_env.filters["cm_month"] = lambda ts: MONTHS[_local(ts).month - 1]
-    app.jinja_env.globals["community_unread"] = lambda: unread(get_db(), current_user())
+    app.jinja_env.globals["community_unread"] = lambda: unread_cached(current_user())
     app.jinja_env.globals["site_unread"] = lambda: unread_cached(current_user())
     app.jinja_env.globals["community_rail"] = lambda: rail(get_db(), current_user())
     app.jinja_env.globals["AUDIENCES"] = AUDIENCES
