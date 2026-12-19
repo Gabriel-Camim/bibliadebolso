@@ -455,9 +455,12 @@ def _recent_notifications(db, me, limit=60):
 
 
 def _mark_read(db, me):
-    with db:
-        db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
-    _unread_cache.pop(me["id"], None)
+    # Grava em segundo plano: a página (e o sino) não esperam o banco remoto, e as leituras adiantadas da página
+    # não são descartadas por uma escrita no meio. Só o que já existia agora é marcado; o contador da barra
+    # fica zerado na memória na hora.
+    now = _now()
+    core.defer_write("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL AND created<=?", (now, me["id"], now))
+    _unread_cache[me["id"]] = (time.time(), 0)
 
 
 @bp.get("/comunidade/avisos")
