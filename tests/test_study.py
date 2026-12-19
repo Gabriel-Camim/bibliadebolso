@@ -387,3 +387,20 @@ class StudyCitations(TestCase):
         for gone in ("comunidades", "igrejas", "fotos", "videos", "eventos", "paginas"):
             self.assertNotIn(gone, kinds)
         self.assertTrue({"versiculos", "caderno", "trilhas"} <= kinds)
+
+
+class StudyChatUX(TestCase):
+    """Tela do chat: campo vazio, perguntas prontas, parar e copiar."""
+    setUp, login, send = StudyFlow.setUp, StudyFlow.login, StudyFlow.send
+
+    def test_fresh_chat_has_empty_field_and_ready_questions(self):
+        page = self.client.get("/estudar/1").get_data(as_text=True)
+        self.assertIn('placeholder="Pergunte sobre Gênesis 1:1…"></textarea>', page)
+        self.assertEqual(page.count("data-prompt="), 4)
+        self.assertIn("data-stop", page)
+
+    def test_saved_answer_offers_copy(self):
+        finished = self.send(consent="on")
+        page = self.client.get(finished.location).get_data(as_text=True)
+        self.assertIn("data-copy", page)
+        self.assertNotIn("jesus-ensina.png", page)

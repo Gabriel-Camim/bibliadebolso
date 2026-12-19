@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'study_parts.html' import glyph, row, sources, assistant_label with context %}
+{% from 'study_parts.html' import glyph, row, sources, assistant_label, reply_tools with context %}
 {% block title %}{{ verse.reference }} · Estudo guiado · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='study.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='study_voice.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='realtime.css') }}">{% endblock %}
 {% block content %}
@@ -50,19 +50,25 @@
         </details>
         {% if active %}
         <div class="chat-prompts" id="chat-prompts" {% if turns %}hidden{% endif %}>
-          <p>Por onde começar?</p>
-          <button type="button" data-prompt="Qual é o contexto histórico de {{ verse.reference }}?">Contexto histórico {{ glyph('external',12) }}</button>
-          <button type="button" data-prompt="Quais outras passagens dialogam com {{ verse.reference }}?">Passagens relacionadas {{ glyph('external',12) }}</button>
+          <p class="prompts-lead">Pergunte o que quiser sobre <strong>{{ verse.reference }}</strong>. O guia responde e mostra as passagens que consultou.</p>
+          <p class="prompts-title" id="prompts-title">Ou comece por aqui</p>
+          <ul class="prompt-list" aria-labelledby="prompts-title">
+            <li><button type="button" data-prompt="Qual é o contexto histórico de {{ verse.reference }}? Quem escreveu, para quem e quando?"><strong>Contexto</strong><span>Quem escreveu, para quem e quando</span></button></li>
+            <li><button type="button" data-prompt="O que significa {{ verse.reference }}? Explique as palavras mais importantes."><strong>O que significa</strong><span>As palavras mais importantes, explicadas</span></button></li>
+            <li><button type="button" data-prompt="Como posso viver {{ verse.reference }} nesta semana?"><strong>Para a minha semana</strong><span>Um jeito prático de viver o texto</span></button></li>
+            <li><button type="button" data-prompt="Quais outras passagens dialogam com {{ verse.reference }}?"><strong>Passagens ligadas</strong><span>Outros textos que conversam com este</span></button></li>
+          </ul>
         </div>
         {% endif %}
         <div id="chat-transcript">
           {% for turn in turns %}
           <section class="chat-turn">
             <div class="reader-bubble"><span class="visually-concealed">Você escreveu</span><p>{{ turn.question }}</p></div>
-            <div class="assistant-reply">{{ assistant_label() }}<div class="chat-prose">{{ turn.answer|study_markdown }}</div>{{ sources(turn.sources) }}</div>
+            <div class="assistant-reply">{{ assistant_label() }}<div class="chat-prose">{{ turn.answer|study_markdown }}</div>{{ sources(turn.sources) }}{{ reply_tools() }}</div>
           </section>
           {% endfor %}
         </div>
+        <button class="chat-jump" type="button" data-jump hidden aria-label="Ir para a última mensagem">{{ glyph('down',18) }}</button>
       </div>
     </div>
     <div class="compose-dock">
@@ -94,10 +100,14 @@
         <p class="chat-error" id="chat-error" role="alert" {% if not error %}hidden{% endif %}>{{ error or '' }}</p>
         <div class="compose-box">
           <label class="visually-concealed" for="question">Sua mensagem para o guia de estudos</label>
-          <button class="chat-mic" type="button" data-dictate hidden aria-pressed="false" aria-label="Falar em vez de digitar" title="Falar em vez de digitar">{{ glyph('mic',20) }}</button>
-          <button class="chat-mic chat-cite" type="button" data-cite-open aria-haspopup="dialog" aria-label="Citar algo do site" title="Citar algo do site">{{ glyph('quote',19) }}</button>
-          <textarea id="question" name="question" rows="1" maxlength="3000" required placeholder="Pergunte sobre a passagem…">{{ draft }}</textarea>
-          <button class="chat-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">{{ glyph('send',20) }}</button>
+          <textarea id="question" name="question" rows="1" maxlength="3000" required placeholder="Pergunte sobre {{ verse.reference }}…">{{ draft }}</textarea>
+          <div class="compose-tools">
+            <button class="chat-mic" type="button" data-dictate hidden aria-pressed="false" aria-label="Falar em vez de digitar" title="Falar em vez de digitar">{{ glyph('mic',19) }}</button>
+            <button class="chat-mic chat-cite" type="button" data-cite-open aria-haspopup="dialog" aria-label="Citar algo do site" title="Citar um versículo, trilha ou anotação">{{ glyph('quote',18) }}<span>Citar</span></button>
+            <span class="compose-hint" aria-hidden="true">Enter envia · Shift+Enter quebra a linha</span>
+            <button class="chat-send" type="submit" aria-label="Enviar pergunta" title="Enviar pergunta">{{ glyph('send',19) }}</button>
+            <button class="chat-send chat-stop" type="button" data-stop hidden aria-label="Parar a resposta" title="Parar a resposta">{{ glyph('stop',16) }}</button>
+          </div>
         </div>
       </form>
       <dialog class="dm-cite" id="study-cite" aria-labelledby="study-cite-title" data-search="{{ url_for('study.cite_search') }}">
@@ -113,7 +123,8 @@
   <template id="pending-turn">
     <section class="chat-turn"><div class="reader-bubble"><span class="visually-concealed">Você escreveu</span><p></p></div>
       <div class="assistant-reply">{{ assistant_label() }}<div class="chat-prose"></div>
-        <span class="waiting-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="waiting-ink" aria-hidden="true"><i></i><i></i><i></i><em>Lendo as passagens…</em></span>
+        {{ reply_tools(true) }}
       </div>
     </section>
   </template>

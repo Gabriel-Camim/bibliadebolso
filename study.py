@@ -240,7 +240,7 @@ def _compose(verse, chat=None, draft=None, error=None, status=200, *, quota_bloc
         for row in db.execute("SELECT question, answer, sources FROM study_turns WHERE chat_id=? ORDER BY id", (chat["id"],)):
             turns.append({**dict(row), "sources": json.loads(row["sources"])})
     if draft is None:
-        draft = "" if turns else f"Quero estudar {verse['reference']}. Qual é o contexto desta passagem?"
+        draft = ""
     remaining = wallet = None
     # Licença, saldo grátis, aceite e lista lateral numa única viagem ao banco.
     uid, now, mode = g.user["id"], int(time.time()), billing._live_mode()
