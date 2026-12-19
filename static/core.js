@@ -857,8 +857,10 @@ document.querySelectorAll("[data-scroll-current]").forEach(strip => {
     } catch { button.disabled = false; toast("Não foi possível registrar agora."); }
   });
 
-  // Adicionar ao baralho sem sair da página
-  document.querySelectorAll("form[data-memo-add]").forEach(form => form.addEventListener("submit", async event => {
+  // Adicionar ao baralho sem sair da página. Por delegação: a Bíblia troca de folha sem recarregar.
+  document.addEventListener("submit", async event => {
+    const form = event.target.closest?.("form[data-memo-add]");
+    if (!form) return;
     event.preventDefault();
     const button = form.querySelector("button");
     button.disabled = true;
@@ -871,7 +873,15 @@ document.querySelectorAll("[data-scroll-current]").forEach(strip => {
       button.textContent = data.added ? "No baralho ✓" : "Já no baralho";
       if (data.added) { toast("Versículo guardado para memorizar: +5 pontos."); window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"})); }
     } catch { button.disabled = false; form.submit(); }
-  }));
+  });
+
+  // Copiar um versículo (texto e referência) declarado no HTML: data-copy-verse="texto — referência"
+  document.addEventListener("click", async event => {
+    const button = event.target.closest?.("[data-copy-verse]");
+    if (!button) return;
+    try { await navigator.clipboard.writeText(button.dataset.copyVerse); toast("Versículo copiado."); }
+    catch { prompt("Copie:", button.dataset.copyVerse); }
+  });
 
   // Memorizar o versículo que está na tela da página inicial
   document.querySelector("[data-memo-current]")?.addEventListener("click", async event => {

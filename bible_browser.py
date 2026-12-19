@@ -7,7 +7,7 @@ from functools import lru_cache
 from itertools import groupby
 from operator import itemgetter
 
-from flask import Blueprint, abort, g, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, abort, g, jsonify, redirect, render_template, request, session, url_for
 
 import bible_narration
 import corpus
@@ -90,6 +90,10 @@ def _leaf_url(leaf):
 def index():
     """Transforma a busca de uma passagem em um endereço permanente."""
     by_book, _, leaves = _contents()
+    # A aba Bíblia volta para onde a pessoa parou (último capítulo aberto nesta sessão), já aberta.
+    last = session.get("bible_last")
+    if not request.args and last and by_book.get(last[0]) and last[1] in by_book[last[0]]:
+        return redirect(url_for("bible.chapter", book_code=last[0], chapter=last[1]))
     book = request.args.get("livro", leaves[0].book)
     chapters = by_book.get(book)
     if not chapters:
@@ -230,6 +234,8 @@ def chapter(book_code, chapter):
     chapters = by_chapter.get((book_code, chapter))
     if not chapters:
         abort(404)
+    if session.get("bible_last") != [book_code, chapter]:
+        session["bible_last"] = [book_code, chapter]
 
     selected = None
     saved = False

@@ -22,7 +22,7 @@
     <h2>Seu estudo</h2>
     <dl class="pn-facts">
       <div><dt>Versículos favoritos</dt><dd><a href="{{ url_for('library.index') }}">{{ counts.favorites }}</a></dd></div>
-      <div><dt>Anotações na Bíblia</dt><dd><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">{{ counts.notes }}</a></dd></div>
+      <div><dt>Marcações na Bíblia</dt><dd><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">{{ counts.notes }}</a></dd></div>
       <div><dt>Conversas no Estudo com IA</dt><dd><a href="/estudo/historico">{{ counts.chats }}</a></dd></div>
     </dl>
     <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Histórico de leitura</a>

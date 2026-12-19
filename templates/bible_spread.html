@@ -92,14 +92,20 @@
                     <div class="verse-tools">
                       <a class="verse-study ai-attention" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',14) }} Estudar com a IA</a>
                       {% if not g.user %}
-                        <a class="verse-annotate" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',16) }} Anotar</a>
+                        <a class="verse-annotate" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',16) }} Marcar</a>
                       {% elif not g.user.disabled %}
-                        <button class="verse-annotate" type="button" data-note-create aria-haspopup="dialog" aria-controls="bible-note-editor">{{ icon('feather',16) }} Anotar</button>
+                        <button class="verse-annotate" type="button" data-note-create aria-haspopup="dialog" aria-controls="bible-note-editor">{{ icon('feather',16) }} Marcar</button>
                         <form method="post" action="{{ url_for('library.favorite_verse', verse_id=verse.id) }}" data-favorite-form data-verse-id="{{ verse.id }}">
                           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                          <button type="submit" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>{{ icon('bookmark',14) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span></button>
+                          <button type="submit" data-favorite-button aria-pressed="{{ 'true' if saved else 'false' }}" {% if saved %}disabled{% endif %}>{{ icon('heart',14) }} <span data-favorite-label>{{ 'Nos meus favoritos' if saved else 'Favoritar versículo' }}</span></button>
+                        </form>
+                        <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ verse_url(leaf.book, leaf.chapter, verse.start_verse) }}">
+                          <button type="submit">{{ icon('layers',14) }} Memorizar</button>
                         </form>
                       {% endif %}
+                      {% if not g.user %}<a class="verse-annotate" href="{{ url_for('accounts.login', next=verse_url(leaf.book, leaf.chapter, verse.start_verse)) }}">{{ icon('layers',14) }} Memorizar</a>{% endif %}
+                      <button type="button" class="verse-annotate" data-copy-verse="“{{ verse.text }}” ({{ books[leaf.book] }} {{ leaf.chapter }}:{{ verse.verse }})">{{ icon('copy',14) }} Copiar</button>
                     </div>
                   {% endif %}
                 </li>
