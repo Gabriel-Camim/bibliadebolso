@@ -221,10 +221,12 @@
         const fresh = doc.querySelector(`[data-swap="${el.dataset.swap}"]`);
         if (fresh) el.replaceWith(document.importNode(fresh, true));
       }
-      // Campos do formulário de filtros acompanham a página nova (menos o que a pessoa está digitando agora).
+      // Campos do formulário de filtros acompanham a página nova. Só o texto que a pessoa está digitando agora fica como está,
+      // e nem ele ao voltar/avançar no histórico: aí todos os campos precisam bater com os resultados mostrados.
       const freshForm = doc.querySelector("form[data-swap-form]");
       if (form && freshForm) for (const el of form.elements) {
-        if (!el.name || el === document.activeElement) continue;
+        const typing = el === document.activeElement && !["checkbox", "radio"].includes(el.type) && el.tagName !== "SELECT";
+        if (!el.name || (push && typing)) continue;
         const twin = freshForm.elements.namedItem(el.name);
         if (!twin || twin instanceof RadioNodeList) continue;
         if (el.type === "checkbox") el.checked = twin.checked; else el.value = twin.value;
