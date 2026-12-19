@@ -803,22 +803,31 @@ def profile(handle):
     tab = request.args.get("aba") if request.args.get("aba") in ("sobre", "amigos", "fotos", "conquistas") else "publicacoes"
     import achievements
     journey_box = achievements.public_showcase(db, person["user_id"], user) if open_profile or (user and user["id"] == person["user_id"]) else None
-    counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
-                           (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
-    following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
-    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
-                           AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
-                           ORDER BY g.name LIMIT 12""", (person["user_id"], user["id"] if user else 0)).fetchall()
+    # Contagens, "sigo?", grupos, total de amigos e data de entrada viajam juntos ao banco remoto (uma ida em vez de cinco).
+    pid, vid = person["user_id"], (user["id"] if user else 0)
+    got = query_many(db, [
+        ("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
+            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (pid,) * 3),
+        ("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (vid, pid)),
+        ("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
+            AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
+            ORDER BY g.name LIMIT 12""", (pid, vid)),
+        ("SELECT count(*) FROM friend_edges WHERE u=?", (pid,)),
+        ("SELECT created_at FROM users WHERE id=?", (pid,))])
+    counts = got[0].fetchone()
+    following = bool(user and got[1].fetchone())
+    groups = got[2].fetchall()
+    friend_total = got[3].fetchone()[0]
+    since = got[4].fetchone()["created_at"]
     relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
     rules = friends.prefs(db, person["user_id"])
     social = {"relation": relation, "mutual": friends.mutual_count(db, user["id"], person["user_id"]) if user and relation != "eu" else 0,
-              "friends": db.execute("SELECT count(*) FROM friend_edges WHERE u=?", (person["user_id"],)).fetchone()[0],
+              "friends": friend_total,
               "list_ok": friends.can_see_list(db, person["user_id"], user), "followers_on": bool(rules["allow_followers"])}
     birthday = None
     if rules["birthdate"] and rules["birthday_visibility"] == "amigos" and (relation in ("amigos", "eu")):
         b = rules["birthdate"]
         birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
-    since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
     posts, more, people, photos, pinned, albums = [], None, [], [], [], []
     if tab == "publicacoes":
         before = request.args.get("antes", type=int)
