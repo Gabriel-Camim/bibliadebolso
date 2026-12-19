@@ -167,6 +167,18 @@ def write_one(sql, parameters):
         return db.execute(sql, parameters)
 
 
+def page_memo(key, compute):
+    """A mesma pergunta pequena feita várias vezes ao montar UMA página de leitura (preferências de alguém, "há
+    bloqueio entre os dois?") vai ao banco só na primeira. Vale apenas durante um pedido GET: em pedidos que
+    gravam, ou fora de um pedido, sempre pergunta de novo."""
+    if not has_request_context() or request.method != "GET":
+        return compute()
+    memo = g.setdefault("_page_memo", {})
+    if key not in memo:
+        memo[key] = compute()
+    return memo[key]
+
+
 def query_many(db, statements):
     """Várias leituras em uma só viagem quando o banco é remoto; em SQLite local, uma após a outra."""
     statements = list(statements)

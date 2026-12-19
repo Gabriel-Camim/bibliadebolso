@@ -138,6 +138,13 @@ class TursoTransactions(TestCase):
         self.assertIsNone(result.fetchone())
         self.assertFalse(self.transport.streams)
 
+    def test_each_trip_records_who_asked_and_how_long_it_took(self):
+        self.conn.execute("SELECT 1").fetchone()
+        self.assertEqual(self.conn.trips, 1)
+        [(origin, ms)] = self.conn.trip_log
+        self.assertEqual(origin, "test_turso_db.test_each_trip_records_who_asked_and_how_long_it_took")
+        self.assertGreaterEqual(ms, 0)
+
     def test_trigger_returning_transactions_and_unique_constraint(self):
         self.conn.executescript("""
             CREATE TABLE usuarios(id INTEGER PRIMARY KEY, nome TEXT UNIQUE);

@@ -8,6 +8,7 @@ import atexit
 import base64
 import re
 import sqlite3
+import sys
 import time
 from urllib.parse import urlsplit, urlunsplit
 
@@ -195,13 +196,32 @@ class Connection:
         self._http.adapters.pop("https://", None)
         self._http.close()
 
-    def _send(self, operations, *, close=False, reread=False, tolerant=False):
+    def _send(self, operations, **options):
+        # Idas ao banco neste pedido, com quem pediu e quanto demorou (cabeçalho Server-Timing do dono). Andar pela
+        # pilha custa microssegundos; cada ida custa dezenas de milissegundos.
+        self.trips = getattr(self, "trips", 0) + 1
+        log = self.__dict__.setdefault("trip_log", [])
+        if len(log) < 40:
+            frame, origin = sys._getframe(1), "?"
+            while frame is not None:
+                name = frame.f_code.co_filename.rsplit("/", 1)[-1]
+                if name not in ("turso_db.py", "core.py") and frame.f_code.co_name != "<lambda>" and not frame.f_code.co_filename.startswith(sys.prefix):
+                    origin = f"{name[:-3]}.{frame.f_code.co_name}"
+                    break
+                frame = frame.f_back
+        started = time.perf_counter()
+        try:
+            return self._send_once(operations, **options)
+        finally:
+            if len(log) < 40:
+                log.append((origin, (time.perf_counter() - started) * 1000))
+
+    def _send_once(self, operations, *, close=False, reread=False, tolerant=False):
         """Escritas: uma tentativa apenas (repetir um POST após timeout pode duplicar a gravação).
 
         reread=True marca um pedido só de leitura, sem stream aberto: se o transporte falhar (conexão reaproveitada
         que o servidor já tinha fechado, resposta cortada), tentamos mais uma vez antes de desistir. Ler duas vezes
         não altera nada. tolerant=True devolve None no lugar de cada instrução recusada em vez de levantar o erro."""
-        self.trips = getattr(self, "trips", 0) + 1      # idas ao banco neste pedido (cabeçalho Server-Timing do dono)
         if self._closed:
             raise sqlite3.ProgrammingError("A conexão do banco está encerrada.")
         if close:
