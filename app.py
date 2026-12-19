@@ -259,6 +259,8 @@ def create_app(config=None):
     social.init_app(app)
     friends.init_app(app)
     chat.init_app(app)
+    import timeline
+    timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
                       reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp):

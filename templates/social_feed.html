@@ -1,21 +1,30 @@
 {% extends "_community.html" %}
 {% from '_post.html' import card %}
 {% from '_listbar.html' import listbar, pager %}
-{% block title %}Comunidade · bibliadebolso.com{% endblock %}
+{% from '_face.html' import candle %}
+{% block title %}{{ ('#' ~ tema) if tab == 'tema' else 'Comunidade' }} · bibliadebolso.com{% endblock %}
 {% block main %}
-<section class="sp">
+<section class="sp tl">
   <div class="sp-col">
-    <div class="sp-top"><h1>Comunidade</h1>
-    <nav class="sp-seg" aria-label="Filtrar publicações"><a href="{{ url_for('social.feed') }}" {% if tab != 'amigos' %}aria-current="page"{% endif %}>Para todos</a><a href="{{ url_for('social.feed', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Amigos e grupos</a>{% if g.user %}<a href="{{ url_for('social.feed', aba='salvos') }}" {% if tab == 'salvos' %}aria-current="page"{% endif %}>Salvos</a>{% endif %}</nav></div>
+    <div class="tl-top"><div class="tl-titlerow"><h1>{% if tab == 'tema' %}#{{ tema }}{% else %}Comunidade{% endif %}</h1>{% if tab == 'tema' %}<a href="{{ url_for('social.feed') }}">← Voltar ao início</a>{% endif %}</div>
+    {% if tab != 'tema' %}<nav class="tl-tabs" aria-label="Filtrar publicações"><a href="{{ url_for('social.feed') }}" {% if tab == 'todos' %}aria-current="page"{% endif %}>Para você</a>
+      {% if g.user %}<a href="{{ url_for('social.feed', aba='amigos') }}" {% if tab == 'amigos' %}aria-current="page"{% endif %}>Seguindo</a>
+      <a href="{{ url_for('social.feed', aba='oracao') }}" {% if tab == 'oracao' %}aria-current="page"{% endif %}>Oração{% if prayers and prayers.count %}<b aria-label="{{ prayers.count }} pedidos esperando oração">{{ prayers.count }}</b>{% endif %}</a>
+      <a href="{{ url_for('social.feed', aba='mencoes') }}" {% if tab == 'mencoes' %}aria-current="page"{% endif %}>Menções</a>
+      <a href="{{ url_for('social.feed', aba='salvos') }}" {% if tab == 'salvos' %}aria-current="page"{% endif %}>Salvos</a>{% endif %}</nav>{% endif %}</div>
     {% if g.user %}{% include '_composer.html' %}
     {% else %}<div class="sp-cta"><p><strong>Entre para participar.</strong> Publique, ore pelos pedidos dos seus amigos e acompanhe sua igreja.</p> <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
+    {% if prayers and prayers.count and tab == 'todos' %}<a class="tl-pray-strip" href="{{ url_for('social.feed', aba='oracao') }}"><span class="sp-candles" aria-hidden="true">{% for x in range([prayers.count, 3]|min) %}{{ candle(20) }}{% endfor %}</span>
+      <span><strong>{{ prayers.count }} pedido{{ ' espera' if prayers.count == 1 else 's esperam' }} a sua oração</strong><small>{% for x in prayers['items'] %}{{ x.who }}{{ ', ' if not loop.last }}{% endfor %}{% if prayers.count > prayers['items']|length %} e mais {{ prayers.count - prayers['items']|length }}{% endif %}</small></span><span class="tl-mini">Orar agora</span></a>{% endif %}
     {% if people %}<aside class="sp-suggest cm-narrow-only" aria-labelledby="sp-suggest-h"><div class="sp-suggest-head"><h2 id="sp-suggest-h">Pessoas que talvez você conheça</h2><a href="{{ url_for('friends.friends_page', aba='sugestoes') }}">Ver todas</a></div>
       <ul>{% for x in people %}<li>{% include '_person.html' %}</li>{% endfor %}</ul></aside>{% endif %}
-    {{ listbar(listing, {'aba': tab if tab != 'todos' else ''}) }}
+    {% if tab != 'tema' %}{{ listbar(listing, {'aba': tab if tab != 'todos' else ''}) }}{% endif %}
+    <div class="tl-feed">
     {% for p in pinned %}{{ card(p, reasons) }}{% endfor %}
     {% for p in posts %}{{ card(p, reasons) }}
-    {% else %}{% if not pinned %}<p class="sp-empty">{% if listing.period != 'tudo' %}Nada publicado neste período. Tente <a href="{{ url_for('social.feed', aba=(tab if tab != 'todos' else None), ordem=(listing.order if listing.order != 'recentes' else None), periodo='tudo') }}">qualquer data</a>.{% elif tab == 'salvos' %}Você ainda não salvou nada. No menu ⋯ de uma publicação, toque em Salvar para depois.{% elif tab == 'amigos' %}Ainda não há publicações dos seus amigos e grupos. Adicione amigos ou entre num grupo para ver as publicações deles aqui.{% else %}Ainda não há publicações. Seja o primeiro a compartilhar.{% endif %}</p>{% endif %}{% endfor %}
-    {{ pager('social.feed', more, listing, 'Ver mais publicações', {'aba': tab if tab != 'todos' else None}) }}
+    {% else %}{% if not pinned %}<p class="sp-empty">{% if tab == 'tema' %}Nada com este tema por enquanto. Escreva #{{ tema }} numa publicação para começar.{% elif listing.period != 'tudo' %}Nada publicado neste período. Tente <a href="{{ url_for('social.feed', aba=(tab if tab != 'todos' else None), ordem=(listing.order if listing.order != 'recentes' else None), periodo='tudo') }}">qualquer data</a>.{% elif tab == 'salvos' %}Você ainda não salvou nada. Toque no marcador de uma publicação para guardar aqui.{% elif tab == 'mencoes' %}Ninguém mencionou você ainda. Quando alguém escrever @{{ community_me().handle }}, aparece aqui.{% elif tab == 'oracao' %}Nenhum pedido de oração aberto agora.{% elif tab == 'amigos' %}Ainda não há publicações dos seus amigos e comunidades. Adicione amigos ou entre numa comunidade para ver as publicações deles aqui.{% else %}Ainda não há publicações. Seja o primeiro a compartilhar.{% endif %}</p>{% endif %}{% endfor %}
+    </div>
+    {% if tab == 'tema' %}{{ pager('social.tag_page', more, listing, 'Ver mais publicações', {'tag': tema_key}) }}{% else %}{{ pager('social.feed', more, listing, 'Ver mais publicações', {'aba': tab if tab != 'todos' else None}) }}{% endif %}
   </div>
 </section>
 {% endblock %}

@@ -1,29 +1,65 @@
-{# Formulário de publicar. Variáveis: groups (onde pode publicar), group (fixo), verse (versículo anexado), back #}
+{# Editor de publicação, sempre aberto. Variáveis: groups (onde pode publicar), group (fixo), verse (versículo anexado),
+   quote (publicação citada), back. Sem JavaScript funciona como um formulário simples: o texto aceita **negrito**,
+   *itálico*, linhas com "- " (lista) e "> " (citação). Com JavaScript (timeline.js) vira um editor com barra de
+   formatação, busca de versículo, @menção e #tema. #}
 {% from 'icons.html' import icon %}
 {% from '_face.html' import avatar %}
 {% set me = community_me() %}
-<details class="sp-composer" id="publicar" {{ 'open' if verse }}>
-<summary>{{ avatar(me.user_id, me.name, me.avatar_version, 'md') }}<span class="sp-composer-prompt">{{ (('Escreva para a igreja…' if church is defined and church and not staff else 'Escreva algo para a página…') if group.kind == 'pagina' else 'Escreva algo para o grupo…') if group else 'Peça oração ou compartilhe uma palavra' }}</span><span class="sp-composer-icons" aria-hidden="true">{{ icon('image',20) }}{{ icon('heart',20) }}</span></summary>
-<form class="sp-compose" method="post" action="{{ url_for('social.publish') }}" enctype="multipart/form-data" data-compose>
-  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  <input type="hidden" name="voltar" value="{{ back or request.full_path.rstrip('?') }}">
-  {% if verse %}<input type="hidden" name="verse" value="{{ verse.id }}"><blockquote class="sp-verse sp-verse-attached"><p>{{ verse.text }}</p><cite>{{ verse.reference }}</cite></blockquote>{% endif %}
-  <label class="visually-hidden" for="sp-body">Escreva sua publicação</label>
-  <textarea id="sp-body" name="body" rows="3" maxlength="2000" placeholder="Escreva aqui" data-kind-text></textarea>
-  <div class="sp-previews" data-previews></div>
-  <div class="sp-compose-row">
-    <label class="sp-chip"><input type="radio" name="kind" value="post" checked> Palavra</label>
-    <label class="sp-chip"><input type="radio" name="kind" value="oracao"> Pedido de oração</label>
-    <label class="sp-chip"><input type="radio" name="kind" value="testemunho"> Testemunho</label>
-    {% if not verse %}<a class="sp-btn" href="/biblia" title="Abra um versículo na Bíblia e toque em Postar na comunidade"><span>Versículo</span></a>{% endif %}
-    <label class="sp-btn" title="Adicionar fotos">{{ icon('image',18) }}<span>Fotos</span><input type="file" name="fotos" accept="image/*" multiple hidden data-photos></label>
-    <button type="button" class="sp-btn" data-toggle-video>{{ icon('play',18) }}<span>Vídeo</span></button>
-    {% if not group %}<label class="sp-where sp-audience"><span class="visually-hidden">Quem pode ver</span><select name="audience" data-audience>{% for key, label in AUDIENCES.items() %}<option value="{{ key }}" {{ 'selected' if key == 'amigos' }}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
-    {% if group %}<input type="hidden" name="group" value="{{ group.slug }}">
-    {% elif groups %}<label class="sp-where"><span class="visually-hidden">Onde publicar</span><select name="group" data-where><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' else '' }}</option>{% endfor %}</select></label>{% endif %}
-    <button class="button primary sp-send" type="submit">Publicar</button>
+{% set prompt = (('Escreva para a igreja…' if church is defined and church and not staff else 'Escreva em nome da página…') if group.kind == 'pagina' else 'Escreva para ' ~ group.name ~ '…') if group else 'O que Deus tem falado com você?' %}
+<form class="tl-composer" id="publicar" method="post" action="{{ url_for('social.publish') }}" enctype="multipart/form-data" data-composer data-kind="post"
+      data-suggest="{{ url_for('social.suggest') }}" data-verses="{{ url_for('social.verses') }}">
+  {{ avatar(me.user_id, me.name, me.avatar_version, 'md') }}
+  <div class="tl-c-main">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="voltar" value="{{ back or request.path }}">
+    <div class="tl-c-top">
+      {% if group %}<input type="hidden" name="group" value="{{ group.slug }}"><span class="tl-pill is-fixed">{{ icon('users', 14) }} {{ group.name }}</span>
+      {% else %}<label class="tl-pill">{{ icon('home', 14) }}<span class="visually-hidden">Onde publicar</span><select name="group" data-where><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}" data-kind="{{ x.kind }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' }}</option>{% endfor %}</select></label>
+      <label class="tl-pill" data-aud-wrap>{{ icon('lock', 13) }}<span class="visually-hidden">Quem vê</span><select name="audience" data-aud>{% for key, label in AUDIENCES.items() %}<option value="{{ key }}" {{ 'selected' if key == 'amigos' }}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+      <div class="tl-kinds" role="radiogroup" aria-label="Tipo de publicação"><label><input type="radio" name="kind" value="post" checked>Palavra</label><label><input type="radio" name="kind" value="oracao">Pedido de oração</label><label><input type="radio" name="kind" value="testemunho">Testemunho</label></div>
+      <div class="tl-fmt" role="toolbar" aria-label="Formatação" hidden data-fmt>
+        <button type="button" class="tl-tool" data-cmd="bold" aria-label="Negrito" title="Negrito (Ctrl+B)" aria-pressed="false"><b>N</b></button>
+        <button type="button" class="tl-tool" data-cmd="italic" aria-label="Itálico" title="Itálico (Ctrl+I)" aria-pressed="false"><i>I</i></button>
+        <button type="button" class="tl-tool" data-cmd="insertUnorderedList" aria-label="Lista" title="Lista" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11 M9 12h11 M9 18h11 M4.5 6h.01 M4.5 12h.01 M4.5 18h.01"/></svg></button>
+        <button type="button" class="tl-tool" data-cmd="quote" aria-label="Citação" title="Citação" aria-pressed="false">{{ icon('quote', 18) }}</button>
+      </div>
+    </div>
+    <label class="visually-hidden" for="tl-body">Escreva sua publicação</label>
+    <textarea class="tl-plain" id="tl-body" name="body" rows="3" maxlength="2000" placeholder="{{ prompt }}" data-body></textarea>
+    <div class="tl-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Escreva sua publicação" data-ed data-ph="{{ prompt }}" hidden></div>
+    <div class="tl-ac" role="listbox" hidden data-ac></div>
+    <div class="tl-attach" data-attach>
+      {%- if verse %}<blockquote class="tl-verse" data-verse-card><input type="hidden" name="verse" value="{{ verse.id }}"><p>{{ verse.text }}</p><cite>{{ verse.reference }}</cite><button type="button" class="tl-x" aria-label="Tirar o versículo" data-rm>×</button></blockquote>{% endif -%}
+      {%- if quote %}<div class="tl-quote" data-quote-card><input type="hidden" name="quote" value="{{ quote.id }}"><header><b>{{ quote.author }}</b> {{ quote.created|ago }}</header><p>{{ quote.body|plain(220) or (quote.verse.reference if quote.verse else 'Publicação') }}</p><button type="button" class="tl-x" aria-label="Tirar a citação" data-rm>×</button></div>{% endif -%}
+    </div>
+    <div class="tl-vpanel" hidden data-vpanel>
+      <div class="tl-vsearch">{{ icon('book', 18) }}<input type="search" data-vq aria-label="Buscar versículo" placeholder="Referência (João 3:16) ou palavras (não andem ansiosos)" autocomplete="off"><button type="button" data-vclose>Fechar</button></div>
+      <div class="tl-vhint" data-vhint><span>Comece por aqui</span><button type="button">Filipenses 4:6</button><button type="button">Salmos 23:1</button><button type="button">João 3:16</button><button type="button">não temas</button></div>
+      <ul class="tl-vres" data-vres aria-live="polite"></ul>
+    </div>
+    <div class="tl-prev" data-previews></div>
+    <div class="tl-video" hidden data-video-wrap><input name="video" type="url" aria-label="Link do vídeo" placeholder="Cole o link do vídeo (YouTube, Vimeo ou .mp4)" data-video></div>
+    <fieldset class="tl-pollform" hidden disabled data-pollform><legend class="visually-hidden">Enquete</legend>
+      <input type="text" name="poll_option" maxlength="60" placeholder="Opção 1" aria-label="Opção 1">
+      <input type="text" name="poll_option" maxlength="60" placeholder="Opção 2" aria-label="Opção 2">
+      <input type="text" name="poll_option" maxlength="60" placeholder="Opção 3 (opcional)" aria-label="Opção 3" hidden>
+      <input type="text" name="poll_option" maxlength="60" placeholder="Opção 4 (opcional)" aria-label="Opção 4" hidden>
+      <footer><button type="button" data-addopt>+ opção</button><label>Termina em <select name="poll_days"><option value="1">1 dia</option><option value="3" selected>3 dias</option><option value="7">7 dias</option></select></label></footer>
+      <button type="button" class="tl-x" aria-label="Tirar a enquete" data-poll-toggle>×</button>
+    </fieldset>
+    <div class="tl-c-bar">
+      <div class="tl-tools" role="toolbar" aria-label="Anexos">
+        {% if not verse %}<a class="tl-tool is-verse" href="{{ url_for('bible_search.index') }}" data-verse-toggle role="button" aria-expanded="false">{{ icon('book', 17) }} Versículo</a>{% endif %}
+        <label class="tl-tool" title="Fotos (até 6)">{{ icon('image', 18) }}<span class="visually-hidden">Fotos</span><input type="file" name="fotos" accept="image/*" multiple hidden data-photos></label>
+        <button type="button" class="tl-tool" data-video-toggle aria-label="Vídeo" title="Vídeo por link" aria-pressed="false">{{ icon('play', 18) }}</button>
+        <button type="button" class="tl-tool" data-poll-toggle aria-label="Enquete" title="Enquete" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10 M12 20V4 M19 20v-7"/></svg></button>
+        <span class="tl-sep" data-js-only hidden></span>
+        <button type="button" class="tl-tool" data-insert="@" aria-label="Mencionar alguém" title="Mencionar alguém" data-js-only hidden>@</button>
+        <button type="button" class="tl-tool" data-insert="#" aria-label="Marcar um tema" title="Marcar um tema" data-js-only hidden>#</button>
+      </div>
+      <div class="tl-c-send"><span class="tl-ring" data-ring role="status" hidden><span></span></span>
+        <button type="submit" class="tl-send" data-send>Publicar</button></div>
+    </div>
+    <p class="tl-note" data-note role="status">{% if group and group.kind == 'pagina' and staff is defined and staff %}Você publica em nome da página.{% endif %}</p>
   </div>
-  <input class="sp-video" name="video" type="url" placeholder="Cole o link do vídeo (YouTube, Vimeo ou arquivo .mp4)" hidden data-video>
-  <p class="sp-note" data-compose-note role="status">{% if group %}Publicações em grupos e páginas ficam visíveis para todos por enquanto.{% endif %}</p>
 </form>
-</details>

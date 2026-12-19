@@ -1,14 +1,74 @@
 {% extends "_community.html" %}
-{% block title %}Grupos e páginas · bibliadebolso.com{% endblock %}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% block title %}Comunidades e páginas · bibliadebolso.com{% endblock %}
+{# Uma linha por lugar da pessoa: o que chegou de novo, a última publicação, o próximo evento, pendências e o sino. #}
+{% macro place(x) %}
+<li class="tl-row">
+  {% if x.icon_media %}<img class="av av-lg {{ 'av-arch' if x.kind == 'pagina' else 'av-sq' }}" src="{{ url_for('social.media_mini', media_id=x.icon_media) }}" alt="">{% else %}{{ avatar(x.id, x.name, 0, 'lg', 'arco' if x.kind == 'pagina' else 'grupo') }}{% endif %}
+  <div class="tl-row-h"><a href="{{ url_for('social.group', slug=x.slug) }}">{{ x.name }}</a>
+    <small>{% if x.kind == 'pagina' %}{{ 'Igreja' if x.church else 'Página' }} · {{ x.members }} seguidor{{ '' if x.members == 1 else 'es' }}{% else %}{{ {'publica': 'Pública', 'fechada': 'Fechada', 'secreta': 'Secreta'}[x.privacy] }} · {{ x.members }} membro{{ '' if x.members == 1 else 's' }}{% endif %}{% if x.city %} · {{ x.city }}{% endif %}</small></div>
+  <p class="tl-last">{% if x.last %}{% if x.last.who %}<b>{{ x.last.who }}:</b> {% endif %}{{ x.last.text }} <time>· {{ x.last.created|ago }}</time>{% else %}Ainda sem publicações. {{ 'Escreva a primeira.' if x.kind == 'comunidade' or x.staff }}{% endif %}</p>
+  <div class="tl-facts">
+    {% if x.event %}<a class="tl-fact" href="{{ url_for('events.detail', event_id=x.event.id) }}">{{ icon('calendar', 14) }} {{ x.event.title }} · {{ quando_evento(x.event.starts_at) }}</a>{% endif %}
+    {% if x.staff and x.requests %}<a class="tl-fact is-alert" href="{{ url_for('social.group', slug=x.slug) }}">{{ icon('users', 14) }} {{ x.requests }} pedido{{ '' if x.requests == 1 else 's' }} para entrar</a>{% endif %}
+    {% if x.staff and x.waiting %}<a class="tl-fact is-alert" href="{{ url_for('social.group', slug=x.slug) }}">{{ icon('check', 14) }} {{ x.waiting }} publicaç{{ 'ão' if x.waiting == 1 else 'ões' }} para aprovar</a>{% endif %}
+  </div>
+  <div class="tl-row-side">
+    {% if x.unread %}<span class="tl-unread">{{ x.unread if x.unread < 100 else '99+' }} nova{{ '' if x.unread == 1 else 's' }}</span>{% else %}<span class="tl-unread is-zero">em dia</span>{% endif %}
+    <details class="tl-wrap"><summary class="tl-bellbtn" data-level="{{ x.notify }}" aria-label="Avisos daqui: {{ NOTIFY_LEVELS[x.notify]|lower }}" title="Avisos desta {{ 'página' if x.kind == 'pagina' else 'comunidade' }}">{{ icon('bell', 17) }}</summary>
+      <form class="tl-pop is-right" method="post" action="{{ url_for('social.group_notify', slug=x.slug) }}" data-level-form role="menu"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ url_for('social.groups') }}">
+        {% for key, label in NOTIFY_LEVELS.items() %}<button type="submit" name="nivel" value="{{ key }}" role="menuitemradio" aria-checked="{{ 'true' if x.notify == key else 'false' }}">{{ label }}<small>{{ NOTIFY_HELP[key] }}</small></button>{% endfor %}</form></details>
+  </div>
+</li>
+{% endmacro %}
 {% block main %}
-<section class="sp">
+<section class="sp tl">
   <div class="sp-col">
-    <header class="sp-pagehead"><div><h1>Grupos e páginas</h1><p class="lead"><strong>Comunidades</strong> são grupos em que todos os membros publicam (célula, jovens, estudo). <strong>Páginas</strong> são de igrejas e ministérios: só a equipe publica e as pessoas seguem.</p></div>
-      {% if g.user %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_group', tipo='comunidade') }}">Criar comunidade</a> <a class="button secondary" href="{{ url_for('social.new_group', tipo='pagina') }}">Criar página</a></div>{% endif %}</header>
-    <form class="sp-filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Buscar grupo ou página" aria-label="Buscar"><select name="tipo" aria-label="Tipo"><option value="">Todos</option><option value="comunidade" {{ 'selected' if kind == 'comunidade' }}>Comunidades</option><option value="pagina" {{ 'selected' if kind == 'pagina' }}>Páginas</option></select><button class="button secondary">Filtrar</button></form>
-    {% if mine %}<h2>Os meus</h2><div class="sp-grid">{% for x in mine %}<a class="sp-group" href="{{ url_for('social.group', slug=x.slug) }}"><span class="sp-tag">{{ 'Página' if x.kind == 'pagina' else 'Comunidade' }}</span><strong>{{ x.name }}</strong></a>{% endfor %}</div>{% endif %}
-    <h2>Descobrir</h2>
-    <div class="sp-grid">{% for x in rows %}<a class="sp-group" href="{{ url_for('social.group', slug=x.slug) }}"><span class="sp-tag">{{ 'Página' if x.kind == 'pagina' else 'Comunidade' }}</span><strong>{{ x.name }}</strong><span>{{ x.about[:110] }}</span><small>{{ x.members }} {{ 'seguidor' if x.kind == 'pagina' else 'membro' }}{{ '' if x.members == 1 else 'es' if x.kind == 'pagina' else 's' }}</small></a>
-    {% else %}<p class="sp-empty">Nada por aqui ainda. Crie a primeira!</p>{% endfor %}</div>
+    <div class="tl-top is-plain"><div class="tl-titlerow"><h1>Comunidades e páginas</h1>
+      {% if g.user %}<details class="tl-wrap"><summary class="tl-mini is-gold">{{ icon('plus', 15) }} Criar</summary>
+        <div class="tl-pop is-right" role="menu"><a role="menuitem" href="{{ url_for('social.new_group', tipo='comunidade') }}">Comunidade<small>Todos os membros publicam: célula, jovens, estudo</small></a>
+          <a role="menuitem" href="{{ url_for('social.new_group', tipo='pagina') }}">Página<small>De igreja ou ministério: só a equipe publica</small></a></div></details>{% endif %}</div></div>
+
+    {% if week %}{% set busy = week|selectattr('events')|list %}
+    <section class="tl-week" aria-label="Sua semana nas comunidades">
+      {% for d in week %}<div class="tl-day{{ ' is-today' if loop.first }}{{ ' has-ev' if d.events }}"><small>{{ d.label }}</small><b>{{ d.day }}</b>
+        {% for e in d.events[:2] %}<a href="{{ url_for('events.detail', event_id=e.id) }}"><strong>{{ e.title }}</strong><span>{{ e.hour }} · {{ e.group_name }}</span></a>{% endfor %}
+        {% if d.events|length > 2 %}<a class="is-more" href="{{ url_for('events.index') }}">+{{ d.events|length - 2 }}</a>{% endif %}</div>{% endfor %}
+    </section>
+    {% if not busy %}<p class="tl-lead">Nenhum encontro das suas comunidades nos próximos sete dias.</p>{% endif %}{% endif %}
+
+    {% if communities and not filtered %}<header class="tl-sec"><div><h2>Suas comunidades</h2><p>Onde você conversa: todos os membros publicam.</p></div></header>
+    <ul class="tl-rows">{% for x in communities %}{{ place(x) }}{% endfor %}</ul>{% endif %}
+    {% if pages and not filtered %}<header class="tl-sec"><div><h2>Páginas que você segue</h2><p>Onde você acompanha: só a equipe publica.</p></div></header>
+    <ul class="tl-rows">{% for x in pages %}{{ place(x) }}{% endfor %}</ul>{% endif %}
+    {% if g.user and not places and not filtered %}<p class="tl-lead">Você ainda não participa de nenhuma comunidade nem segue páginas. Encontre uma abaixo ou crie a sua.</p>{% endif %}
+
+    <header class="tl-sec" id="descobrir"><div><h2>Descobrir</h2><p>Comunidades e páginas abertas. As secretas só entram por convite.</p></div></header>
+    <form class="tl-filter" method="get" action="{{ url_for('social.groups') }}#descobrir">
+      <div class="tl-filter-row">
+        <label class="tl-search">{{ icon('search', 17) }}<span class="visually-hidden">Nome ou tema</span><input type="search" name="q" value="{{ q }}" placeholder="Nome, tema ou tradição"></label>
+        <label class="tl-search is-loc">{{ icon('pin', 17) }}<span class="visually-hidden">Cidade ou bairro</span><input type="search" name="cidade" value="{{ city }}" placeholder="Cidade ou bairro"></label>
+        <button class="tl-mini is-gold">Buscar</button>
+      </div>
+      <div class="tl-filter-row tl-chips">
+        {% for key, label in (('', 'Tudo'), ('comunidade', 'Comunidades'), ('pagina', 'Páginas'), ('igreja', 'Igrejas')) %}<label class="tl-chip"><input type="radio" name="tipo" value="{{ key }}" {{ 'checked' if kind == key }} data-autosubmit>{{ label }}</label>{% endfor %}
+        <label class="tl-chip">{{ icon('calendar', 14) }}<input type="checkbox" name="eventos" value="1" {{ 'checked' if soon }} data-autosubmit>Com eventos em 14 dias</label>
+        {% if my_city and city|lower != my_city|lower %}<a class="tl-chip" href="{{ url_for('social.groups', cidade=my_city, tipo=kind or None, eventos='1' if soon else None, q=q or None) }}#descobrir">{{ icon('compass', 14) }} Na minha cidade ({{ my_city }})</a>{% endif %}
+        {% if filtered %}<a class="tl-chip is-clear" href="{{ url_for('social.groups') }}#descobrir">Limpar filtros</a>{% endif %}
+      </div>
+    </form>
+    {% set found = rows if filtered else rows|rejectattr('joined')|list %}
+    {% if found %}<p class="tl-count">{{ found|length }} resultado{{ '' if found|length == 1 else 's' }}{% if city %} em “{{ city }}”{% endif %}</p>
+    <div class="tl-disc">{% for x in found %}<article class="tl-dcard">
+      {% if x.icon_media %}<img class="av av-md {{ 'av-arch' if x.kind == 'pagina' else 'av-sq' }}" src="{{ url_for('social.media_mini', media_id=x.icon_media) }}" alt="">{% else %}{{ avatar(x.id, x.name, 0, 'md', 'arco' if x.kind == 'pagina' else 'grupo') }}{% endif %}
+      <strong><a href="{{ url_for('social.group', slug=x.slug) }}">{{ x.name }}</a></strong>
+      <small>{% if x.church %}Igreja{% elif x.kind == 'pagina' %}Página{% else %}Comunidade {{ 'fechada' if x.privacy == 'fechada' else 'pública' if x.privacy == 'publica' else 'secreta' }}{% endif %}{% if x.where %} · {{ x.where }}{% endif %}</small>
+      {% if x.about %}<p>{{ x.about|truncate(120) }}</p>{% endif %}
+      {% if x.event_title %}<div class="tl-facts"><a class="tl-fact" href="{{ url_for('events.detail', event_id=x.event_id) }}">{{ icon('calendar', 14) }} {{ x.event_title }} · {{ quando_evento(x.event_at) }}</a></div>{% endif %}
+      <footer><small>{{ x.members }} {{ ('seguidor' ~ ('' if x.members == 1 else 'es')) if x.kind == 'pagina' else ('membro' ~ ('' if x.members == 1 else 's')) }}</small>
+        {% if x.joined %}<span class="tl-mini is-on">{{ 'Seguindo' if x.kind == 'pagina' else 'Participando' }}</span>{% else %}<a class="tl-mini" href="{{ url_for('social.group', slug=x.slug) }}">{{ 'Ver página' if x.kind == 'pagina' else 'Conhecer' }}</a>{% endif %}</footer>
+    </article>{% endfor %}</div>
+    {% else %}<p class="sp-empty">{% if filtered %}Nada com esses filtros. Tire um filtro ou crie a primeira {{ 'da sua cidade' if city else 'comunidade' }}.{% else %}Você já está em tudo o que existe por aqui. Que tal criar uma comunidade nova?{% endif %}</p>{% endif %}
   </div></section>
 {% endblock %}
