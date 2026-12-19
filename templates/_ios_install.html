@@ -1,0 +1,25 @@
+{# Aviso para instalar no iPhone. O iOS não oferece instalação sozinho (não existe o aviso "Instalar app" do
+   Android), então a página mostra os dois toques. Só aparece em iPhone pelo navegador: aberto pelo ícone da
+   Tela de Início, o CSS esconde (display-mode: standalone). É só texto, sem botão nem pop-up. #}
+{% from 'icons.html' import icon %}
+{% set ua = request.headers.get('User-Agent', '') %}
+{% if 'iPhone' in ua or 'iPod' in ua %}
+{% set in_app = ['FBAN', 'FBAV', 'FB_IAB', 'Instagram', 'TikTok', 'musical_ly', 'Line/', 'Snapchat', 'Pinterest', 'LinkedInApp', 'GSA/']|select('in', ua)|list %}
+{% set other_browser = ['CriOS', 'EdgiOS', 'FxiOS', 'OPiOS']|select('in', ua)|list %}
+<aside class="ios-install" aria-labelledby="ios-install-title">
+  <img class="ios-install-icon" src="{{ url_for('static', filename='icons/apple-touch-icon.png') }}" alt="" width="56" height="56">
+  <div class="ios-install-copy">
+    <h2 id="ios-install-title">Tenha a Bíblia de Bolso como app no seu iPhone</h2>
+    <ol>
+      {% if in_app %}
+      <li>Abra esta página no <strong>Safari</strong>: no menu <span class="ios-key" aria-hidden="true">⋯</span> deste app, escolha <strong>Abrir no navegador</strong>.</li>
+      <li>No Safari, toque em <span class="ios-key">{{ icon('share',15) }} Compartilhar</span> e depois em <span class="ios-key">{{ icon('plus',15) }} Adicionar à Tela de Início</span>.</li>
+      {% else %}
+      <li>Toque em <span class="ios-key">{{ icon('share',15) }} Compartilhar</span>{% if other_browser %}, no alto da tela, ao lado do endereço.{% else %} na barra do Safari. No iOS 26 ele fica dentro do botão <span class="ios-key" aria-label="Mais">⋯</span>.{% endif %}</li>
+      <li>Desça a lista e toque em <span class="ios-key">{{ icon('plus',15) }} Adicionar à Tela de Início</span>.</li>
+      {% endif %}
+    </ol>
+    <p>O ícone fica junto dos seus apps e abre direto no versículo, sem a barra do navegador.</p>
+  </div>
+</aside>
+{% endif %}

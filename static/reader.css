@@ -253,3 +253,23 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
 /* Lado direito do Início: só o resumo de Hoje, que acompanha a leitura no computador. */
 @media (min-width:60.01rem) {.hoje-home {position:sticky;top:calc(64px + 1.25rem)}}
 @media (min-width:560.02px) {.vact .verse-grid {grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr))}}
+
+/* Aviso de instalação no iPhone (_ios_install.html). Fica acima do panorama, como um cartão claro com o
+   ícone do app; some quando o site já foi aberto pela Tela de Início. */
+.ios-install {
+  display:flex;gap:.95rem;align-items:flex-start;margin:0 0 clamp(.8rem,2vw,1.2rem);
+  padding:1rem 1.1rem 1.05rem;border-radius:1.1rem;
+  background:var(--tone-gold);border:1px solid var(--line-gold);box-shadow:var(--shadow-1);color:var(--ink);
+}
+.ios-install-icon {flex:none;width:3.5rem;height:3.5rem;border-radius:.85rem;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.ios-install-copy {min-width:0}
+.ios-install h2 {margin:0 0 .45rem;font:600 1.12rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.ios-install ol {margin:0;padding-left:1.15rem;display:grid;gap:.35rem;font:500 .92rem/1.5 var(--sans);color:var(--ink-2)}
+.ios-install li::marker {font-weight:700;color:var(--gold-ink)}
+.ios-install p {margin:.55rem 0 0;font:.82rem/1.45 var(--sans);color:var(--muted)}
+.ios-key {
+  display:inline-flex;align-items:center;gap:.28rem;padding:.04rem .45rem;border-radius:.45rem;vertical-align:baseline;
+  background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:600;white-space:nowrap;
+}
+.ios-key svg {flex:none;color:var(--accent)}
+@media (display-mode:standalone) {.ios-install {display:none}}
