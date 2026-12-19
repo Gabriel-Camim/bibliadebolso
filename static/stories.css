@@ -241,6 +241,8 @@ body:has(.st-view) .flash, body:has(.st-view) .flashes { position: relative; z-i
 .st-make textarea.st-input::placeholder { color: inherit; opacity: .55; }
 .st-make textarea.st-ot-caixa { background: rgba(10, 14, 12, .82); color: #fff; }
 .st-make textarea.st-ot-papel { background: #f6ecd2; color: #2a2116; }
+/* cor escolhida vale na hora, enquanto se escreve (vence a cor padrão de cada estilo e da foto) */
+.st-make .st-card textarea.st-input.has-color, .st-make .st-card textarea.st-input.has-color::placeholder { color: var(--c); -webkit-text-fill-color: var(--c); }
 .st-count { position: absolute; right: 1rem; bottom: .8rem; color: rgba(255, 255, 255, .8); font: .78rem var(--sans); text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
 
 .st-make-head { top: .55rem; justify-content: space-between; }
