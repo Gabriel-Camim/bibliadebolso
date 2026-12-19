@@ -11,9 +11,11 @@
     {% endfor %}
   </fieldset>
   <h2>Avisos por e-mail</h2>
-  <label class="pn-check"><input type="checkbox" name="notify_account"{% if profile.notify_account %} checked{% endif %}> Avisos da conta e da cobrança (recibos, falhas de pagamento)</label>
-  <label class="pn-check"><input type="checkbox" name="notify_study"{% if profile.notify_study %} checked{% endif %}> Lembretes de estudo e versículo do dia</label>
-  <label class="pn-check"><input type="checkbox" name="notify_news"{% if profile.notify_news %} checked{% endif %}> Novidades e ofertas do site</label>
+  <p class="pn-small">E-mails necessários, como confirmação de pedido e rastreio, chegam sempre. Os demais avisos têm ajuste próprio:</p>
+  <ul class="pn-links">
+    {% if community_on() %}<li><a href="{{ url_for('social.edit_profile', _anchor='avisos-email') }}">E-mails da comunidade</a>: amigos, grupos, eventos e com que frequência.</li>{% endif %}
+    <li><a href="{{ url_for('prayer.journal', _anchor='lembrete') }}">Lembrete de oração por e-mail</a>: escolha o horário ou desligue.</li>
+  </ul>
   <div class="pn-actions"><button class="button primary" type="submit">Salvar preferências</button></div>
 </form>
 

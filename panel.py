@@ -121,6 +121,10 @@ def overview():
 @bp.route("/conta/perfil", methods=["GET", "POST"])
 @login_required
 def profile_edit():
+    # Com a comunidade ligada existe um editor de perfil só: o da comunidade (mesmos campos, mais foto de capa e avisos).
+    from community import visible as community_visible
+    if request.method == "GET" and community_visible():
+        return redirect(url_for("social.edit_profile"))
     db = get_db()
     profile = profile_of(db, g.user["id"])
     if request.method == "POST":
@@ -350,9 +354,8 @@ def privacy():
         form = request.form
         with db:
             profile_of(db, g.user["id"])
-            db.execute("UPDATE user_profiles SET notify_account=?, notify_study=?, notify_news=?, updated_at=? WHERE user_id=?",
-                       (int(form.get("notify_account") == "on"), int(form.get("notify_study") == "on"), int(form.get("notify_news") == "on"),
-                        int(time.time()), g.user["id"]))
+            # As antigas caixas de e-mail saíram da tela: nenhum envio as lia. Os avisos que existem têm o próprio ajuste.
+            db.execute("UPDATE user_profiles SET updated_at=? WHERE user_id=?", (int(time.time()), g.user["id"]))
             if form.get("visibility") in {v[0] for v in VISIBILITY}:
                 profile = profile_of(db, g.user["id"])
                 if form["visibility"] != "private" and not profile["handle"]:

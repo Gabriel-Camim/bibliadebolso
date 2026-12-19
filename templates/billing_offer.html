@@ -93,7 +93,7 @@
         <li><strong>{{ p.credits|creditos }}</strong> créditos de IA por mês</li>
         <li>≈ <strong>{{ eq.questions|creditos }}</strong> perguntas ao Estudo com IA</li>
         <li>ou ≈ <strong>{{ eq.live_minutes }}</strong> min de chat de voz</li>
-        <li>ou ≈ <strong>{{ eq.reads|creditos }}</strong> leituras de versículo em voz alta</li>
+        <li>ou ≈ <strong>{{ eq.reads|creditos }}</strong> respostas da IA lidas em voz alta</li>
         {% if p.plan_ai %}<li><strong>{{ p.plan_ai }}</strong> planos sob medida por mês para o seu momento</li>{% endif %}
         <li>Tudo do plano Grátis{% if not loop.first %}{% if loop.index == 2 %} e do {{ catalog[0].name }}{% else %} e dos planos menores{% endif %}{% endif %}</li>
       </ul>

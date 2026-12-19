@@ -108,3 +108,4 @@ a.pn-ach {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1
 .pn-ach-go {padding:.45rem .95rem;border-radius:99px;background:#f4ead0;color:#1f3a2f;font-weight:600;font-size:.9rem}
 a.pn-ach:hover .pn-ach-go {background:#fff8e4}
 a.pn-ach:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.pn-links {margin:.2rem 0 .8rem;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.92rem;line-height:1.5}

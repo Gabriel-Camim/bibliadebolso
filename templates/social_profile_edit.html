@@ -32,7 +32,9 @@
         {% if church_hint %}<p class="pe-hint"><b>Associar à sua igreja?</b> Encontramos: {% for ch in church_hint %}<a href="{{ url_for('social.group', slug=ch.slug) }}#igreja">{{ ch.name }} ({{ ch.city }}/{{ ch.uf }})</a>{{ ', ' if not loop.last }}{% endfor %}. Na página dela, toque em Sou membro.</p>
         {% elif me.church and not my_churches %}<p class="pe-hint">A sua igreja ainda não tem página aqui. <a href="{{ url_for('social.new_church', nome=me.church) }}">Cadastrar {{ me.church }}</a></p>{% endif %}
       </div>
+      <label>Denominação<input name="denomination" value="{{ me.denomination or '' }}" maxlength="60" placeholder="Opcional"></label>
       <label>Cidade<input name="city" value="{{ me.city or '' }}" maxlength="60" placeholder="Opcional" autocomplete="address-level2"></label>
+      <label class="pe-wide">Versículo preferido<input name="favorite_verse" value="{{ me.favorite_verse or '' }}" maxlength="120" placeholder="Ex.: Salmos 23:1"></label>
       <label class="pe-wide">Bio<textarea name="bio" rows="3" maxlength="280" placeholder="Uma frase sobre você, sua fé ou seu ministério">{{ me.bio or '' }}</textarea></label>
     </div>
   </section>

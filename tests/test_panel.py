@@ -179,7 +179,7 @@ class PanelTest(TestCase):
         self.maria.post("/conta/privacidade", data={"csrf_token": "tok", "notify_study": "on", "visibility": "public"})
         with self.app.app_context():
             row = get_db().execute("SELECT notify_account,notify_study,notify_news,visibility FROM user_profiles WHERE user_id=2").fetchone()
-        self.assertEqual(tuple(row), (0, 1, 0, "public"))
+        self.assertEqual(tuple(row), (1, 0, 0, "public"))   # caixas de e-mail sem efeito saíram; o padrão fica
         self.maria.post("/conta/excluir", data={"csrf_token": "tok", "confirmation": "EXCLUIR"})
         with self.app.app_context():
             db = get_db()
