@@ -229,6 +229,8 @@ def create_app(config=None):
         PRIVACY_CONTACT=os.getenv("PRIVACY_CONTACT", ""),
         CONTROLLER_NAME=os.getenv("CONTROLLER_NAME", ""),
         HOMOLOGACAO=staging,
+        # READ_AHEAD=0 desliga as leituras adiantadas do banco remoto (saída de emergência; veja core._plan_reads).
+        READ_AHEAD=os.getenv("READ_AHEAD", "1") != "0",
     )
     if config:
         app.config.update(config)

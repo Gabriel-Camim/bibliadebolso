@@ -19,7 +19,7 @@ import friends
 import social
 from accounts import current_user, login_required
 from community import REPORT_REASONS, gate
-from core import get_db
+from core import get_db, query_many
 
 bp = social.bp
 
@@ -399,13 +399,18 @@ def places(db, user, limit=40):
                EXISTS (SELECT 1 FROM church_profiles c WHERE c.group_id=g.id) AS church
         FROM group_members m JOIN groups g ON g.id=m.group_id LEFT JOIN group_details d ON d.group_id=g.id
         WHERE m.user_id=? AND g.hidden=0 ORDER BY unread DESC, g.name LIMIT ?""", (user["id"], limit))]
+    # Última publicação e próximo evento de todas as comunidades numa só viagem ao banco (eram duas por comunidade).
+    statements = []
     for r in rows:
-        last = db.execute("""SELECT p.body, p.created, p.kind, p.as_page, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
-                             LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=0 ORDER BY p.id DESC LIMIT 1""", (r["id"],)).fetchone()
+        statements.append(("""SELECT p.body, p.created, p.kind, p.as_page, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
+                             LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=0 ORDER BY p.id DESC LIMIT 1""", (r["id"],)))
+        statements.append(("""SELECT id, title, starts_at, online, place FROM events WHERE group_id=? AND hidden=0 AND cancelled=0 AND starts_at>?
+                                   ORDER BY starts_at LIMIT 1""", (r["id"], now - 3600)))
+    answers = [cursor.fetchone() for cursor in query_many(db, statements)] if statements else []
+    for index, r in enumerate(rows):
+        last, r["event"] = answers[2 * index], answers[2 * index + 1]
         r["last"] = {"who": "" if last["as_page"] else last["name"].split(" ")[0], "text": plain(last["body"], 110) or ("Pedido de oração" if last["kind"] == "oracao" else "Publicação"),
                      "created": last["created"]} if last else None
-        r["event"] = db.execute("""SELECT id, title, starts_at, online, place FROM events WHERE group_id=? AND hidden=0 AND cancelled=0 AND starts_at>?
-                                   ORDER BY starts_at LIMIT 1""", (r["id"], now - 3600)).fetchone()
         r["staff"] = r["role"] in ("dono", "mod")
         r["todo"] = (r["requests"] + r["waiting"]) if r["staff"] else 0
     return rows

@@ -377,6 +377,8 @@ def block(handle):
 def dismiss(user_id):
     gate()
     db = get_db()
+    if not db.execute("SELECT 1 FROM users WHERE id=?", (user_id,)).fetchone():
+        abort(404)               # conta que não existe (ou já excluída): antes era erro 500
     with db:
         db.execute("INSERT OR IGNORE INTO suggestion_dismissals(user_id,target_id,created) VALUES(?,?,?)", (current_user()["id"], user_id, _now()))
     return redirect(_back(url_for("friends.friends_page")), code=303)

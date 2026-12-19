@@ -82,7 +82,11 @@ class LocalPipeline:
             try:
                 if kind == "execute":
                     stmt = operation["stmt"]
-                    cursor = db.execute(stmt["sql"], [_argument(v) for v in stmt.get("args", [])])
+                    if stmt.get("named_args"):
+                        arguments = {item["name"]: _argument(item["value"]) for item in stmt["named_args"]}
+                    else:
+                        arguments = [_argument(v) for v in stmt.get("args", [])]
+                    cursor = db.execute(stmt["sql"], arguments)
                     rows = cursor.fetchall()
                     entry["result"] = {
                         "cols": [{"name": col[0]} for col in cursor.description or []],

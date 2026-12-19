@@ -131,6 +131,9 @@ def profile_edit():
                       city=_clean(form.get("city"), 60), uf=_clean(form.get("uf"), 10).upper(),
                       favorite_verse=_clean(form.get("favorite_verse"), 120), visibility=form.get("visibility", "private"))
         error = None
+        # Campo vazio mantém o @ atual. Apagar o @ de quem já participa da comunidade derrubava (erro 500) toda
+        # página em que a pessoa aparecia para os outros: publicações, amigos, aniversários, mensagens.
+        handle = handle or (profile["handle"] or "")
         if handle and (not HANDLE_RE.fullmatch(handle) or handle in RESERVED):
             error = "O nome de usuário tem de 3 a 24 letras minúsculas, números ou _ e não pode ser um nome reservado."
         elif values["visibility"] not in {v[0] for v in VISIBILITY}:

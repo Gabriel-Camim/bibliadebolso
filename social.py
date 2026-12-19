@@ -1326,6 +1326,14 @@ def init_app(app):
             request.max_content_length = UPLOAD_LIMIT
     app.before_request_funcs.setdefault(None, []).insert(0, raise_limit)
 
+    def person_without_handle(error, endpoint, values):
+        """Perfil sem @ (conta antiga que nunca abriu a comunidade): o link leva ao início da comunidade em vez de
+        derrubar a página inteira de quem está olhando."""
+        if endpoint in ("social.profile", "social.conversation") and not values.get("handle"):
+            return url_for("social.feed")
+        return None
+    app.url_build_error_handlers.append(person_without_handle)
+
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
