@@ -399,7 +399,3 @@
 }
 
 /* Faixa Estudar no histórico: abas de texto, como no catálogo de trilhas (reading_plans.css). */
-.chat-archive .area-tabs { gap:1.4rem; margin:0 0 1.6rem; padding:0; border-bottom:1px solid var(--line); }
-.chat-archive .area-tabs a { min-height:2.75rem; padding:0 0 .1rem; border:0; border-bottom:2px solid transparent; border-radius:0; background:none; color:var(--muted); margin-bottom:-1px; box-shadow:none; }
-.chat-archive .area-tabs a:hover { color:var(--ink); }
-.chat-archive .area-tabs a[aria-current] { background:none; color:var(--ink); border-bottom-color:var(--gold-ink, var(--accent)); }

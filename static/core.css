@@ -283,15 +283,7 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .cm-mine a[aria-current] {color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
   :root[data-theme="night"] .cm-mine a[aria-current] {color:var(--gold-ink)}
   .cm-mine .cm-badge {position:absolute;top:0;left:calc(50% + .2rem);margin:0;min-width:1.05rem;height:1.05rem;padding:0 .25rem;font-size:.6rem}
-  .cm-seg {display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;gap:.1rem;padding:.25rem;border:1px solid var(--line);border-radius:1rem;background:color-mix(in srgb,var(--ink) 4%,var(--surface))}
-  .cm-seg a {display:grid;place-items:center;min-height:2.75rem;padding:0 .55rem;border-radius:.75rem;color:var(--ink-2);text-decoration:none;font:600 .8rem/1 var(--sans);white-space:nowrap}
-  .cm-seg a[aria-current] {background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
-  :root[data-theme="night"] .cm-seg a[aria-current] {background:color-mix(in srgb,var(--gold-ink) 14%,transparent);color:var(--gold-ink);box-shadow:none}
   body[data-view="social.feed"] .tl-top .tl-titlerow:not(:has(a)) {display:none}
-}
-@media (max-width:22.5rem) {
-  .cm-seg {overflow-x:auto;scrollbar-width:none;justify-content:start}
-  .cm-seg a {padding:0 .45rem;font-size:.76rem}
 }
 @media (max-width:48rem) {
   .cm-fab {position:fixed;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 5rem);z-index:41;display:grid;place-items:center;width:3.4rem;height:3.4rem;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 24px rgba(0,0,0,.22)}
@@ -400,11 +392,13 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 
 
 /* Faixa de uma área (Estudar): Trilhas · Estudo com IA · Praticar · Memorizar */
-.area-tabs {display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1rem;padding:.1rem 0 .25rem}
+.area-tabs {display:flex;gap:1.4rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1.4rem;padding:0;border-bottom:1px solid var(--line)}
 .area-tabs::-webkit-scrollbar {display:none}
-.area-tabs a {flex:none;display:inline-flex;align-items:center;min-height:2.5rem;padding:.45rem .95rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .9rem/1 var(--sans);white-space:nowrap}
-.area-tabs a:hover {border-color:var(--accent)}
-.area-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.area-tabs a {position:relative;flex:none;display:inline-flex;align-items:center;min-height:2.75rem;color:var(--muted);text-decoration:none;font:600 .92rem/1 var(--sans);white-space:nowrap}
+.area-tabs a:hover {color:var(--ink)}
+.area-tabs a[aria-current] {color:var(--ink)}
+.area-tabs a[aria-current]::after {content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px 2px 0 0;background:var(--accent)}
+:root[data-theme="night"] .area-tabs a[aria-current]::after {background:var(--gold)}
 .gp-todo{display:inline-grid;place-items:center;min-width:1.25rem;height:1.25rem;padding:0 .3rem;margin-left:.3rem;border-radius:999px;background:var(--accent,#b8862f);color:#fff;font-size:.72rem;font-weight:700}
 
 /* ═════════ Casca do site: topo, menu e barra de abas (refino de dez/2026) ═════════

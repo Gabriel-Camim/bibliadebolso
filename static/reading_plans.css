@@ -345,10 +345,6 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 .rp-head p {margin:0;color:var(--muted);line-height:1.55;max-width:56ch}
 :root[data-theme="night"] .rp-head h1 {color:#c4d9ce}
 :root[data-theme="night"] .rp-head p {color:#b9beb5}
-.rp-catalog .area-tabs {gap:1.4rem;margin:0 0 1.6rem;padding:0;border-bottom:1px solid var(--line)}
-.rp-catalog .area-tabs a {min-height:2.75rem;padding:0 0 .1rem;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-weight:600;margin-bottom:-1px}
-.rp-catalog .area-tabs a:hover {color:var(--ink);border-color:var(--line-2)}
-.rp-catalog .area-tabs a[aria-current] {background:none;color:var(--ink);border-bottom-color:var(--gold-ink, var(--accent));box-shadow:none}
 .rp-toolbar {position:relative;display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin:1.4rem 0 1.6rem;padding-bottom:.2rem}
 .rp-toolbar .rp-shelves {display:flex;gap:1.3rem;margin:0;padding:0;list-style:none;min-width:0}
 .rp-toolbar .rp-shelves a {display:inline-flex;align-items:center;gap:.35rem;min-height:2.75rem;padding:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;box-shadow:none;color:var(--muted);text-decoration:none;font:600 .93rem/1 var(--sans);white-space:nowrap}
