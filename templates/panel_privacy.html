@@ -13,11 +13,25 @@
   <h2>Avisos por e-mail</h2>
   <p class="pn-small">E-mails necessários, como confirmação de pedido e rastreio, chegam sempre. Os demais avisos têm ajuste próprio:</p>
   <ul class="pn-links">
+    <li><a href="#versiculo-email">Versículo do dia por e-mail</a>: escolha a hora logo abaixo.</li>
     {% if community_on() %}<li><a href="{{ url_for('social.edit_profile', _anchor='avisos-email') }}">E-mails da comunidade</a>: amigos, grupos, eventos e com que frequência.</li>{% endif %}
     <li><a href="{{ url_for('prayer.journal', _anchor='lembrete') }}">Lembrete de oração por e-mail</a>: escolha o horário ou desligue.</li>
   </ul>
   <div class="pn-actions"><button class="button primary" type="submit">Salvar preferências</button></div>
 </form>
+
+<article class="pn-card" id="versiculo-email">
+  <h2>Versículo do dia por e-mail</h2>
+  {% if g.user.email %}
+  <p class="pn-small">O mesmo versículo de Hoje, com um link para ler e outro para estudar. Uma vez por dia, no horário de Brasília.</p>
+  <form method="post" action="{{ url_for('panel.verse_mail_save') }}" class="pn-inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label for="vm-hora">Receber às</label>
+    <select id="vm-hora" name="hora"><option value="">Não quero receber</option>{% for h in verse_hours %}<option value="{{ h }}"{% if verse_hour == h %} selected{% endif %}>{{ h }}h</option>{% endfor %}</select>
+    <button class="button secondary small" type="submit">Salvar</button>
+  </form>
+  {% else %}<p class="pn-small">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o versículo do dia.</p>{% endif %}
+</article>
 
 <article class="pn-card">
   <h2>Permissões já dadas</h2>

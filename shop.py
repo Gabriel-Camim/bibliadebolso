@@ -1784,6 +1784,11 @@ def scheduled_tasks():
         result["oracao"] = prayer_personal.flush_reminders()
     except Exception:
         current_app.logger.warning("Falha ao enviar os lembretes de oração.")
+    try:                                    # versículo do dia por e-mail (quem marcou a hora em Privacidade)
+        import verse_mail
+        result["versiculo"] = verse_mail.flush()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o versículo do dia por e-mail.")
     if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]

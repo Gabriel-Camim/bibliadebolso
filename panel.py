@@ -368,7 +368,8 @@ def privacy():
     chats = db.execute("SELECT count(*) FROM study_chats WHERE user_id=?", (g.user["id"],)).fetchone()[0]
     consents = db.execute("SELECT accepted_at FROM account_consents WHERE user_id=? ORDER BY accepted_at DESC LIMIT 1", (g.user["id"],)).fetchone()
     return render_template("panel_privacy.html", visibilities=VISIBILITY, study_consent=study._consented(db), history_consent=history,
-                           chats=chats, account_consent=consents["accepted_at"] if consents else None, **_context("privacidade"))
+                           chats=chats, account_consent=consents["accepted_at"] if consents else None,
+                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS, **_context("privacidade"))
 
 
 # ───────────────────────── Suporte ─────────────────────────
@@ -493,3 +494,6 @@ def admin_ticket(ticket_id):
         return redirect(url_for("panel.admin_ticket", ticket_id=ticket_id))
     messages = db.execute("SELECT * FROM support_messages WHERE ticket_id=? ORDER BY id", (ticket_id,)).fetchall()
     return render_template("admin_ticket.html", t=row, messages=messages, fmt_day=_fmt_day)
+
+
+import verse_mail  # noqa: E402,F401  (versículo do dia por e-mail, no mesmo blueprint)

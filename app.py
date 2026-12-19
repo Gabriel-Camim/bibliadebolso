@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 47
+SCHEMA_VERSION = 48
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -168,6 +168,8 @@ def initialize_database(backend):
     crm.init_crm(db)
     plans.init_plans(db)
     panel.init_panel(db)
+    import verse_mail
+    verse_mail.init(db)
     gifts.init_gifts(db)
     prayer.init_prayer(db)
     helpme.init_helpme(db)
