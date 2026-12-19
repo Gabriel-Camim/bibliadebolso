@@ -756,3 +756,11 @@
 .pf-report form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .pf-report input { flex: 1 1 12rem; min-width: 0; }
 @media (max-width: 34rem) { .pf-act .sp-more > .sp-menu { right: auto; left: 0; } }
+.cm-beta { margin: 0 0 1rem; padding: .7rem .9rem; border: 1px dashed var(--gold); border-radius: .9rem; background: color-mix(in srgb, var(--gold) 8%, var(--surface)); font-size: .9rem; }
+.cm-beta summary { cursor: pointer; list-style: none; color: var(--ink-2); }
+.cm-beta summary::-webkit-details-marker { display: none; }
+.cm-beta summary span { text-decoration: underline; white-space: nowrap; }
+.cm-beta form { display: grid; gap: .5rem; margin-top: .7rem; }
+.cm-beta textarea { width: 100%; box-sizing: border-box; }
+.cm-beta button { justify-self: start; }
+.cm-beta-leave { margin-top: .5rem; } .cm-beta-leave .sp-linkbtn { font-weight: 500; color: var(--muted); }

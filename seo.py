@@ -55,6 +55,9 @@ def sitemap():
     for book_code, chapters in by_book.items():
         for chapter in chapters:
             paths.append(url_for("bible.chapter", book_code=book_code, chapter=chapter))
+    import community
+    from core import get_db
+    paths.extend(community.sitemap_paths(get_db()))
     body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path in dict.fromkeys(paths))
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
     return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})

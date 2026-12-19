@@ -199,9 +199,29 @@ _PERSON = """SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, 
              FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.disabled=0"""
 
 
+_suggest_cache = {}
+SUGGEST_TTL = 180
+
+
 def suggestions(db, me, limit=SUGGESTIONS):
-    """Pessoas que talvez você conheça: amigos de amigos (por amigos em comum), depois quem está nas suas comunidades e,
-    por fim, quem tem perfil não privado na mesma igreja ou cidade. Cada uma vem com o motivo."""
+    """Pessoas que talvez você conheça. O cálculo (amigos de amigos) é o mais caro da comunidade, então fica guardado
+    por alguns minutos por pessoa; quem virou amigo, recebeu pedido, foi bloqueado ou dispensado sai na hora (filtro barato)."""
+    from flask import current_app
+    hit = _suggest_cache.get(me)
+    if hit and hit[0] > time.monotonic() and not current_app.config.get("TESTING"):
+        gone = {r[0] for r in db.execute("""SELECT f FROM friend_edges WHERE u=:me
+                  UNION SELECT CASE WHEN a=:me THEN b ELSE a END FROM friendships WHERE (a=:me OR b=:me) AND status='pendente'
+                  UNION SELECT blocked_id FROM user_blocks WHERE blocker_id=:me UNION SELECT blocker_id FROM user_blocks WHERE blocked_id=:me
+                  UNION SELECT target_id FROM suggestion_dismissals WHERE user_id=:me""", {"me": me})}
+        return _people(db, [x for x in hit[1] if x["id"] not in gone][:limit])
+    out = _compute_suggestions(db, me, max(limit, SUGGESTIONS))
+    if len(_suggest_cache) > 5000:
+        _suggest_cache.clear()
+    _suggest_cache[me] = (time.monotonic() + SUGGEST_TTL, out)
+    return _people(db, out[:limit])
+
+
+def _compute_suggestions(db, me, limit):
     excluded = """SELECT f FROM friend_edges WHERE u=:me
                   UNION SELECT CASE WHEN a=:me THEN b ELSE a END FROM friendships WHERE (a=:me OR b=:me) AND status='pendente'
                   UNION SELECT blocked_id FROM user_blocks WHERE blocker_id=:me
@@ -235,7 +255,7 @@ def suggestions(db, me, limit=SUGGESTIONS):
                 if r["id"] not in seen:
                     out.append({"id": r["id"], "reason": label, "mutual": 0})
                     seen.add(r["id"])
-    return _people(db, out[:limit])
+    return out[:limit]
 
 
 def _people(db, items):
@@ -436,13 +456,17 @@ def birthdays(db, me, days=7):
     """Amigos que fazem aniversário nos próximos dias (só quem mostra o dia aos amigos)."""
     from datetime import date, timedelta
     today = date.today()
-    rows = db.execute(f"""{_PERSON} AND u.id IN (SELECT f FROM friend_edges WHERE u=?)""", (me,)).fetchall()
+    # uma consulta só: amigos que mostram o aniversário, já com a data (antes era uma ida ao banco por amigo)
+    rows = db.execute(f"""{_PERSON} AND u.id IN (SELECT e.f FROM friend_edges e JOIN social_prefs sp ON sp.user_id=e.f
+                                                  WHERE e.u=? AND sp.birthdate IS NOT NULL AND sp.birthday_visibility='amigos')""", (me,)).fetchall()
+    born_of = {r[0]: r[1] for r in db.execute("""SELECT sp.user_id, sp.birthdate FROM social_prefs sp JOIN friend_edges e ON e.f=sp.user_id
+                                                  WHERE e.u=? AND sp.birthdate IS NOT NULL AND sp.birthday_visibility='amigos'""", (me,))}
     out = []
     for r in rows:
-        p = prefs(db, r["id"])
-        if not p["birthdate"] or p["birthday_visibility"] != "amigos":
+        try:
+            born = date.fromisoformat(born_of.get(r["id"]) or "")
+        except ValueError:
             continue
-        born = date.fromisoformat(p["birthdate"])
         for ahead in range(days):
             day = today + timedelta(days=ahead)
             if (day.month, day.day) == (born.month, born.day):

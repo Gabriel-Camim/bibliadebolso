@@ -216,7 +216,8 @@ def forget_user(user_id=None):
 
 
 # Nome, @ e foto do perfil vêm na mesma leitura da conta: o chip "quem está logado" do topo não custa outra ida ao banco.
-_PROFILE_COLUMNS = "pr.display_name AS profile_name, pr.handle AS profile_handle, pr.avatar_version AS profile_av"
+_PROFILE_COLUMNS = ("pr.display_name AS profile_name, pr.handle AS profile_handle, pr.avatar_version AS profile_av, "
+                    "(SELECT 1 FROM community_beta cb WHERE cb.user_id=u.id) AS community_beta")
 
 
 def _read_account(db, user_id, extra, join):
@@ -247,9 +248,9 @@ def load_account():
         try:
             row = _read_account(db, user_id, _PROFILE_COLUMNS, "LEFT JOIN user_profiles pr ON pr.user_id=u.id")
         except Exception as error:          # banco sem a tabela de perfis (apps mínimos de teste): lê só a conta
-            if "user_profiles" not in str(error):
+            if "user_profiles" not in str(error) and "community_beta" not in str(error):
                 raise
-            row = _read_account(db, user_id, "NULL AS profile_name, NULL AS profile_handle, NULL AS profile_av", "")
+            row = _read_account(db, user_id, "NULL AS profile_name, NULL AS profile_handle, NULL AS profile_av, NULL AS community_beta", "")
         g.user = _remember_user(key, row)
     if g.user is None:
         _renew_session()

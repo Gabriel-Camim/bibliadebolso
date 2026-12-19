@@ -36,7 +36,11 @@
     <a href="{{ url_for('social.profile', handle=me.handle) if me.handle else url_for('social.edit_profile') }}" {% if section == 'perfil' and mine is defined and mine %}aria-current="page"{% endif %}>Meu perfil</a>{% endif %}
     <a href="{{ url_for('prayer.room') }}">Sala de oração</a>
   </nav>
-  <div class="cm-main">{% block main %}{% endblock %}</div>
+  <div class="cm-main">{% if community_beta_mode() %}<details class="cm-beta"><summary><b>Beta fechado</b> · você está entre os primeiros. <span>Mandar opinião</span></summary>
+    <form method="post" action="{{ url_for('community.feedback') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="page" value="{{ request.full_path.rstrip('?') }}">
+      <label for="cm-beta-body">O que funcionou, o que travou, o que faltou? A equipe lê tudo.</label>
+      <textarea id="cm-beta-body" name="body" rows="3" maxlength="2000" required></textarea><button class="button primary small">Enviar opinião</button></form>
+    <form method="post" action="{{ url_for('community.beta_leave') }}" class="cm-beta-leave"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" data-confirm="Sair do beta? A comunidade some para você até abrir para todos.">Sair do beta</button></form></details>{% endif %}{% block main %}{% endblock %}</div>
   {% if rail is not defined or rail %}{% set side = community_rail() %}
   <aside class="cm-rail" aria-label="Para você"{% if not (side.requests or side.birthdays or side.events or side.people) %} hidden{% endif %}>
     {% if side.requests and section != 'amigos' %}<section class="cm-box"><header><h2>Pedidos de amizade</h2><a href="{{ url_for('friends.friends_page', aba='pedidos') }}">Ver todos</a></header>

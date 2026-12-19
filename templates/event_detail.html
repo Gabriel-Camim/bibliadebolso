@@ -2,7 +2,7 @@
 {% from 'icons.html' import icon %}
 {% set rail = false %}
 {% block title %}{{ e.title }} · Eventos · bibliadebolso.com{% endblock %}
-{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block community_head %}{% if event_indexable(e) %}<script type="application/ld+json" nonce="{{ csp_nonce() }}">{{ event_ld(e)|tojson }}</script>{% endif %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
 {% set section = 'eventos' %}{% block main %}
 
 <article class="ev ev-detail">
