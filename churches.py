@@ -24,7 +24,8 @@ from flask import Response, abort, flash, jsonify, redirect, render_template, re
 import friends
 import group_setup
 import social
-from accounts import _is_owner, current_user, login_required
+import staff
+from accounts import current_user, login_required
 from core import get_db
 
 bp = social.bp
@@ -89,6 +90,13 @@ def init(db):
             created INTEGER NOT NULL, PRIMARY KEY(church_id, group_id)
         );
     """)
+    have = {r[1] for r in db.execute("PRAGMA table_info(church_profiles)")}
+    for column, ddl in PROFILE_COLUMNS.items():
+        if column not in have:
+            db.execute(f"ALTER TABLE church_profiles ADD COLUMN {column} {ddl}")
+    # igrejas que já existiam: o selo de transmissão vale desde já, sem esperar alguém salvar a agenda de novo
+    db.execute("""UPDATE church_profiles SET has_stream=EXISTS (SELECT 1 FROM church_services s WHERE s.group_id=church_profiles.group_id
+                  AND s.access='aberto' AND s.stream_url!='')""")
     have = {r[1] for r in db.execute("PRAGMA table_info(church_services)")}
     for column, ddl in SERVICE_COLUMNS.items():
         if column not in have:
@@ -103,6 +111,9 @@ def _now():
 SERVICE_COLUMNS = {"description": "TEXT NOT NULL DEFAULT ''", "leader": "TEXT NOT NULL DEFAULT ''", "ministry": "TEXT NOT NULL DEFAULT ''",
                    "ministry_group": "INTEGER REFERENCES groups(id) ON DELETE SET NULL", "audience": "TEXT NOT NULL DEFAULT ''",
                    "place": "TEXT NOT NULL DEFAULT ''", "stream_url": "TEXT NOT NULL DEFAULT ''", "access": "TEXT NOT NULL DEFAULT 'aberto'"}
+# visitor_note: recado para quem visita. has_stream: há culto aberto com link de transmissão (recalculado ao salvar a agenda).
+PROFILE_COLUMNS = {"visitor_note": "TEXT NOT NULL DEFAULT ''", "has_stream": "INTEGER NOT NULL DEFAULT 0"}
+VISITOR_NOTE_MAX = 120
 CHURCH_POST_MODES = {"todos": "Membros confirmados publicam direto", "aprovacao": "Membros publicam, a equipe aprova antes",
                      "equipe": "Só a equipe publica"}
 SERVICE_ACCESS = {"aberto": "Aberto a todos", "membros": "Só para membros da igreja"}
@@ -176,6 +187,8 @@ def save_services(db, group_id, items):
                              (group_id, *values)).lastrowid
         kept.add(sid)
     db.execute(f"DELETE FROM church_services WHERE group_id=? AND id NOT IN ({','.join('?' * len(kept)) or 'NULL'})", (group_id, *kept))
+    db.execute("""UPDATE church_profiles SET has_stream=EXISTS (SELECT 1 FROM church_services s WHERE s.group_id=church_profiles.group_id
+                  AND s.access='aberto' AND s.stream_url!='') WHERE group_id=?""", (group_id,))
 
 
 def next_service(items, now=None):
@@ -207,13 +220,15 @@ def membership(db, group_id, user):
 VISIBLE_SQL = """cm.status='ativo' AND (cm.user_id=? OR cm.visibility='publico'
     OR (cm.visibility IN ('igreja','amigos','publico') AND EXISTS (SELECT 1 FROM church_members x WHERE x.group_id=cm.group_id AND x.user_id=? AND x.status='ativo'))
     OR (cm.visibility='amigos' AND EXISTS (SELECT 1 FROM friend_edges e WHERE e.u=cm.user_id AND e.f=?))
-    OR EXISTS (SELECT 1 FROM group_members a WHERE a.group_id=cm.group_id AND a.user_id=? AND a.role IN ('dono','mod')))
+    OR EXISTS (SELECT 1 FROM group_members a WHERE a.group_id=cm.group_id AND a.user_id=? AND a.role IN ('dono','mod'))
+    OR EXISTS (SELECT 1 FROM staff_members sm JOIN staff_roles sr ON sr.id=sm.role_id WHERE sm.group_id=cm.group_id AND sm.user_id=?
+               AND sm.status='ativo' AND (',' || sr.perms || ',') LIKE '%,membros,%'))
     AND NOT EXISTS (SELECT 1 FROM user_blocks k WHERE (k.blocker_id=? AND k.blocked_id=cm.user_id) OR (k.blocker_id=cm.user_id AND k.blocked_id=?))"""
 
 
 def visible_args(viewer):
     v = viewer["id"] if viewer else -1
-    return (v,) * 6
+    return (v,) * 7
 
 
 def churches_of(db, user_id, viewer):
@@ -224,8 +239,11 @@ def churches_of(db, user_id, viewer):
                                         (user_id, *visible_args(viewer)))]
 
 
-def _staff(db, g, user):
-    return bool(user and (_is_owner(user) or social._staff(social._member(db, g["id"], user))))
+def _insider(db, g, user, mine=None):
+    """Vê as reuniões só para membros: membro confirmado, ou quem cuida dos membros ou dos horários."""
+    if mine is None:
+        mine = membership(db, g["id"], user)
+    return bool((mine and mine["status"] == "ativo") or {"membros", "editar"} & staff.perms(db, g["id"], user))
 
 
 def _church(db, slug, code=None):
@@ -242,59 +260,148 @@ def page_context(db, g, user, code=None):
     if c is None:
         return None
     mine = membership(db, g["id"], user)
-    staff = _staff(db, g, user)
-    count = db.execute("SELECT count(*) FROM church_members WHERE group_id=? AND status='ativo'", (g["id"],)).fetchone()[0]
-    pending = db.execute("SELECT count(*) FROM church_members WHERE group_id=? AND status='pendente'", (g["id"],)).fetchone()[0] if staff else 0
+    perms = staff.perms(db, g["id"], user)
+    can_members = "membros" in perms
+    counts = db.execute("""SELECT (SELECT count(*) FROM church_members WHERE group_id=? AND status='ativo') AS active,
+                                  (SELECT count(*) FROM church_members WHERE group_id=? AND status='pendente') AS pending""", (g["id"], g["id"])).fetchone()
+    count, pending = counts["active"], counts["pending"] if can_members else 0
     leaders = [dict(r) for r in db.execute(f"""SELECT cm.user_id, cm.role, cm.role_title, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av
                                                FROM church_members cm JOIN users u ON u.id=cm.user_id AND u.disabled=0 LEFT JOIN user_profiles pr ON pr.user_id=cm.user_id
                                                WHERE cm.group_id=? AND cm.role IN ('pastor','lider') AND {VISIBLE_SQL}
                                                ORDER BY cm.role='pastor' DESC, cm.approved_at LIMIT 8""", (g["id"], *visible_args(user)))]
     links = [dict(r) for r in db.execute("""SELECT g.slug, g.name, g.privacy, d.template FROM church_links l JOIN groups g ON g.id=l.group_id AND g.hidden=0
                                             LEFT JOIN group_details d ON d.group_id=g.id WHERE l.church_id=? AND g.privacy!='secreta' ORDER BY g.name""", (g["id"],))]
-    insider = staff or bool(mine and mine["status"] == "ativo")
+    insider = _insider(db, g, user, mine)
+    member = bool(mine and mine["status"] == "ativo")
     items = services(db, g["id"], insiders=insider)
+    open_items = [s for s in items if s["access"] == "aberto"]
+    upcoming = next_service(items if member else open_items)
+    place = ", ".join(x for x in (c["address"], c["district"]) if x)
     mine_count = db.execute("SELECT count(*) FROM church_members WHERE user_id=?", (user["id"],)).fetchone()[0] if user else 0
     import events
     import prayer_social
     from prayer import present_count
     live = prayer_social.live_meeting(db, g["id"])
-    return {"live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "staff": staff, "count": count, "show_count": staff or (mine and mine["status"] == "ativo") or count >= MIN_PUBLIC_COUNT,
-            "pending": pending, "leaders": leaders, "links": links, "services": items, "next": next_service(items),
+    return {"live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "count": count,
+            "member": member, "can_members": can_members, "show_count": can_members or member or count >= MIN_PUBLIC_COUNT,
+            "pending": pending, "leaders": leaders, "links": links, "services": items, "next": upcoming,
+            "stream": upcoming["item"]["stream_url"] if upcoming else "", "place": place,
+            "og": " · ".join(x for x in (c["denomination"], f"{c['city']} ({c['uf']})",
+                                         f"Próximo culto: {upcoming['when'].lower()}, {upcoming['time']}" if upcoming else "") if x),
             "invited": bool(code), "full": mine_count >= MAX_CHURCHES and not mine, "map": events._map_attrs(),
             "visibility": VISIBILITY, "roles": ROLES, "consent_version": CONSENT_VERSION,
             "osm": f"https://www.openstreetmap.org/?mlat={c['lat']}&mlon={c['lng']}#map=17/{c['lat']}/{c['lng']}" if c["lat"] is not None else ""}
 
 
 # ───────── diretório
+DIRECTORY_SCAN = 240      # igrejas lidas para ordenar por próximo culto
+DIRECTORY_SHOWN = 60
+
+
+def _home_city(db, user):
+    """A cidade em que o diretório abre: a da igreja principal da pessoa, senão a do perfil. (cidade, uf, city_key) ou None."""
+    row = db.execute("""SELECT c.city, c.uf, c.city_key, 0 AS guess FROM church_members cm JOIN church_profiles c ON c.group_id=cm.group_id
+                        WHERE cm.user_id=? AND cm.is_primary=1
+                        UNION ALL SELECT pr.city, '', '', 1 FROM user_profiles pr WHERE pr.user_id=? AND pr.city!='' ORDER BY guess LIMIT 1""",
+                     (user["id"], user["id"])).fetchone()
+    if row is None:
+        return None
+    if not row["guess"]:
+        return row["city"], row["uf"], row["city_key"]
+    text = (row["city"] or "").split("(")[0].split("/")[0].split(",")[0].split(" - ")[0].strip()
+    return (text, "", key(text, False)) if key(text, False) else None
+
+
+def _directory(db, q="", uf="", city_key="", den="", today=False, stream=False, access=False, now=None):
+    """Igrejas do diretório já com o próximo culto aberto e os selos. Três consultas: igrejas, cultos (num IN) e ao vivo."""
+    from zoneinfo import ZoneInfo
+    import lives
+    local = datetime.fromtimestamp(now or _now(), ZoneInfo("America/Sao_Paulo"))
+    sql = """SELECT g.id, g.slug, g.name, c.denomination, c.district, c.city, c.uf, c.has_stream, d.icon_media,
+             EXISTS (SELECT 1 FROM lives l WHERE l.group_id=g.id AND (l.status='ao_vivo' OR (l.status='agendada' AND l.starts_at>?))) AS has_live
+             FROM church_profiles c JOIN groups g ON g.id=c.group_id AND g.hidden=0 LEFT JOIN group_details d ON d.group_id=g.id
+             WHERE c.status!='suspensa'"""
+    stamp = now or _now()
+    args = [stamp - 3 * 3600]
+    if q:
+        loose, strict = key(q, False), key(q)
+        sql += " AND (g.name LIKE ? OR c.denomination LIKE ? OR c.name_key LIKE ? OR c.city_key LIKE ? OR c.district_key LIKE ?)"
+        args += [f"%{q}%", f"%{q}%", f"%{strict}%", f"%{loose}%", f"%{loose}%"]
+    if uf:
+        sql += " AND c.uf=?"
+        args.append(uf)
+    if city_key:
+        sql += " AND c.city_key=?"
+        args.append(city_key)
+    if den:
+        sql += " AND c.denomination=?"
+        args.append(den)
+    if access:
+        sql += " AND c.accessibility!=''"
+    if stream:
+        sql += " AND (c.has_stream=1 OR EXISTS (SELECT 1 FROM lives l WHERE l.group_id=g.id AND (l.status='ao_vivo' OR (l.status='agendada' AND l.starts_at>?))))"
+        args.append(stamp - 3 * 3600)
+    if today:
+        sql += " AND EXISTS (SELECT 1 FROM church_services s WHERE s.group_id=g.id AND s.access='aberto' AND s.weekday=? AND s.time>=?)"
+        args += [local.weekday(), local.strftime("%H:%M")]
+    rows = [dict(r) for r in db.execute(sql + " ORDER BY g.name LIMIT ?", (*args, DIRECTORY_SCAN))]
+    if not rows:
+        return rows
+    ids = [r["id"] for r in rows]
+    by_church = {}
+    for s in db.execute(f"""SELECT group_id, weekday, time, kind, label FROM church_services
+                            WHERE access='aberto' AND group_id IN ({','.join('?' * len(ids))})""", ids):
+        by_church.setdefault(s["group_id"], []).append(dict(s, day=WEEKDAYS[s["weekday"]], name=s["label"] or SERVICE_KINDS.get(s["kind"], "Culto")))
+    on_air = lives.live_now(db, ids)
+    for r in rows:
+        r["next"] = next_service(by_church.get(r["id"]), stamp)
+        r["live_now"] = r["id"] in on_air
+        r["streams"] = bool(r["has_stream"] or r["has_live"])
+        ahead = 99999
+        if r["next"]:
+            hh, mm = (int(x) for x in r["next"]["time"].split(":"))
+            days = (r["next"]["item"]["weekday"] - local.weekday()) % 7
+            minutes = days * 1440 + hh * 60 + mm - (local.hour * 60 + local.minute)
+            ahead = minutes if minutes >= 0 else minutes + 7 * 1440
+        r["_order"] = (not r["live_now"], ahead, r["name"].lower())
+    rows.sort(key=lambda r: r["_order"])
+    return rows[:DIRECTORY_SHOWN]
+
+
 @bp.get("/comunidade/igrejas")
 def church_list():
     social.gate()
     db = get_db()
     user = current_user()
-    q = social._text(request.args.get("q"), 60)
-    uf = request.args.get("uf") if request.args.get("uf") in UFS else ""
-    city = social._text(request.args.get("cidade"), 60)
-    sql = """SELECT g.slug, g.name, g.about, c.denomination, c.district, c.city, c.uf, d.icon_media,
-             (SELECT count(*) FROM church_members m WHERE m.group_id=g.id AND m.status='ativo') AS members
-             FROM church_profiles c JOIN groups g ON g.id=c.group_id AND g.hidden=0 LEFT JOIN group_details d ON d.group_id=g.id
-             WHERE c.status!='suspensa'"""
-    args = []
-    if q:
-        sql += " AND (g.name LIKE ? OR c.denomination LIKE ? OR c.name_key LIKE ?)"
-        args += [f"%{q}%", f"%{q}%", f"%{key(q)}%"]
-    if uf:
-        sql += " AND c.uf=?"
-        args.append(uf)
-    if city:
-        sql += " AND c.city_key=?"
-        args.append(key(city, False))
-    sql += " ORDER BY members DESC, g.name LIMIT 60"
+    args = request.args
+    q = social._text(args.get("q"), 60)
+    uf = args.get("uf") if args.get("uf") in UFS else ""
+    den = social._text(args.get("den"), 60)
+    city = social._text(args.get("cidade"), 60)
+    today, stream, access = bool(args.get("hoje")), bool(args.get("transmite")), bool(args.get("acessivel"))
+    filtered = bool(q or uf or den or city or today or stream or access)
+    rows, home = None, None
+    if user and not filtered and not args.get("todas"):
+        home = _home_city(db, user)
+        if home:
+            rows = _directory(db, city_key=home[2], uf=home[1])
+            if not rows:
+                rows, home = None, None                 # nenhuma igreja na cidade da pessoa: mostra todas, sem aviso
+    if rows is None:
+        rows = _directory(db, q, uf, key(city, False) if city else "", den, today, stream, access)
     mine = []
     if user:
         mine = [dict(r) for r in db.execute("""SELECT g.slug, g.name, cm.status, cm.is_primary, c.city, c.uf FROM church_members cm JOIN groups g ON g.id=cm.group_id
                                                JOIN church_profiles c ON c.group_id=g.id WHERE cm.user_id=? ORDER BY cm.is_primary DESC""", (user["id"],))]
-    return render_template("church_list.html", rows=[dict(r) for r in db.execute(sql, args)], mine=mine, q=q, uf=uf, city=city, ufs=UFS,
-                           section="igrejas", min_count=MIN_PUBLIC_COUNT)
+    keep = {k: v for k, v in (("q", q), ("uf", uf), ("den", den), ("cidade", city)) if v}
+    chips = [("hoje", "Hoje", today), ("transmite", "Com transmissão", stream), ("acessivel", "Tem acessibilidade", access)]
+    on = {name: 1 for name, _, active in chips if active}
+    chip_links = [{"label": label, "on": active,
+                   "url": url_for("social.church_list", **keep, **{k: v for k, v in on.items() if k != name}, **({} if active else {name: 1}),
+                                  **({"todas": 1} if home or args.get("todas") else {}))}
+                  for name, label, active in chips]
+    return render_template("church_list.html", rows=rows, mine=mine, q=q, uf=uf, city=city, den=den, ufs=UFS, denominations=DENOMINATIONS,
+                           chips=chip_links, on=on, filtered=filtered, home=home, section="igrejas")
 
 
 @bp.get("/comunidade/igrejas/parecidas")
@@ -476,8 +583,8 @@ def new_church():
             field = getattr(problem, "field", "") or "capa"
             return _render_form(v, d, c, svcs, errors={field: str(problem)}, status=400)
         social.profile_for(db, user)
-        flash("Igreja criada. Agora convide a sua igreja pelo link ou pelo QR code.")
-        return redirect(url_for("social.church_invite", slug=slug), code=303)
+        flash("Igreja criada. Este é o painel da equipe: comece por deixar a página pronta.")
+        return redirect(url_for("social.group_panel", slug=slug), code=303)
     return _render_form(v, d, c, svcs)
 
 
@@ -490,22 +597,24 @@ def edit_church(slug):
     db = get_db()
     user = current_user()
     g, c = _church(db, slug)
-    if not _staff(db, g, user):
-        abort(403)
+    staff.require(db, g["id"], user, "editar")
     svcs = services(db, g["id"])
-    mine = [dict(r) for r in db.execute("""SELECT g.id, g.name, g.slug FROM group_members m JOIN groups g ON g.id=m.group_id AND g.hidden=0
-                                           WHERE m.user_id=? AND m.role IN ('dono','mod') AND g.kind='comunidade' ORDER BY g.name""", (user["id"],))]
+    # comunidades que a pessoa pode editar (dono, 'mod' antigo ou papel com 'editar'): só essas ela liga ou desliga
+    editable = sorted(staff.groups_with(db, user, "editar"))[:200]
+    mine = [dict(r) for r in db.execute(f"""SELECT g.id, g.name, g.slug FROM groups g WHERE g.id IN ({','.join('?' * len(editable)) or 'NULL'})
+                                            AND g.hidden=0 AND g.kind='comunidade' ORDER BY g.name""", editable)]
     linked = {r["group_id"] for r in db.execute("SELECT group_id FROM church_links WHERE church_id=?", (g["id"],))}
     links_for_form = linked_groups(db, g["id"])
     if request.method == "POST":
         try:
             new = _profile_from_form(request.form, c)
+            new["visitor_note"] = social._text(request.form.get("visitor_note"), VISITOR_NOTE_MAX).replace("\n", " ")
             new_svcs = _services_from_form(request.form, [x["id"] for x in links_for_form])
             with db:
                 db.execute("""UPDATE church_profiles SET denomination=?, district=?, district_key=?, address=?, lat=?, lng=?, accessibility=?,
-                              join_policy=?, members_list=? WHERE group_id=?""",
+                              join_policy=?, members_list=?, visitor_note=? WHERE group_id=?""",
                            (new["denomination"], new["district"], key(new["district"], False), new["address"], new["lat"], new["lng"],
-                            new["accessibility"], new["join_policy"], new["members_list"], g["id"]))
+                            new["accessibility"], new["join_policy"], new["members_list"], new["visitor_note"], g["id"]))
                 save_services(db, g["id"], new_svcs)
                 if request.form.get("post_mode") in group_setup.POST_MODES:
                     details = group_setup.load(db, g["id"])
@@ -517,13 +626,14 @@ def edit_church(slug):
                         db.execute("INSERT OR IGNORE INTO church_links(church_id,group_id,created) VALUES(?,?,?)", (g["id"], gid, _now()))
                     else:
                         db.execute("DELETE FROM church_links WHERE church_id=? AND group_id=?", (g["id"], gid))
+                staff.log(db, g["id"], user, "igreja_editada")
         except ValueError as problem:
             flash(str(problem))
             return redirect(url_for("social.edit_church", slug=slug), code=303)
         flash("Dados da igreja salvos.")
         return redirect(url_for("social.group", slug=slug), code=303)
     import events
-    return render_template("church_edit.html", grp=g, c=c, svcs=svcs, mine=mine, linked=linked, kinds=SERVICE_KINDS, weekdays=WEEKDAYS,
+    return render_template("church_edit.html", grp=g, c=c, svcs=svcs, note_max=VISITOR_NOTE_MAX, mine=mine, linked=linked, kinds=SERVICE_KINDS, weekdays=WEEKDAYS,
                            policies=JOIN_POLICIES, lists=MEMBERS_LIST, denominations=DENOMINATIONS, map=events._map_attrs(),
                            max_services=MAX_SERVICES, section="igrejas", audiences=group_setup.AUDIENCES, access=SERVICE_ACCESS,
                            ministries=links_for_form, post_modes=CHURCH_POST_MODES, post_mode=group_setup.load(db, g["id"])["post_mode"])
@@ -567,8 +677,9 @@ def join_church(slug):
             _set_primary(db, user["id"], g["id"])
         db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user["id"], now))
         if status == "pendente":
-            for r in db.execute("SELECT user_id FROM group_members WHERE group_id=? AND role IN ('dono','mod')", (g["id"],)).fetchall():
-                friends.notify(db, r["user_id"], "igreja_pedido", user["id"], g["id"])
+            for holder in staff.holders(db, g["id"], "membros"):
+                friends.notify(db, holder, "igreja_pedido", user["id"], g["id"])
+                friends._unread_cache.pop(holder, None)
     flash("Pronto, você é membro." if status == "ativo" else "Pedido enviado. A equipe da igreja confirma em breve.")
     return redirect(back, code=303)
 
@@ -584,6 +695,8 @@ def leave_church(slug):
     if mine:
         with db:
             db.execute("DELETE FROM church_members WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
+            if not social._member(db, g["id"], user):          # não segue nem é membro: não fica na equipe
+                staff.drop(db, g["id"], user["id"])
             if mine["is_primary"]:
                 other = db.execute("SELECT group_id FROM church_members WHERE user_id=? ORDER BY status='ativo' DESC, requested_at LIMIT 1", (user["id"],)).fetchone()
                 if other:
@@ -617,19 +730,18 @@ def church_members(slug):
     db = get_db()
     user = current_user()
     g, c = _church(db, slug)
-    staff = _staff(db, g, user)
+    team = staff.can(db, g["id"], user, "membros")
     mine = membership(db, g["id"], user)
-    if not staff and not (mine and mine["status"] == "ativo" and c["members_list"] == "membros"):
+    if not team and not (mine and mine["status"] == "ativo" and c["members_list"] == "membros"):
         abort(404)
     person = """SELECT cm.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av FROM church_members cm
                 JOIN users u ON u.id=cm.user_id AND u.disabled=0 LEFT JOIN user_profiles pr ON pr.user_id=cm.user_id WHERE cm.group_id=?"""
-    pending = [dict(r) for r in db.execute(person + " AND cm.status='pendente' ORDER BY cm.requested_at", (g["id"],))] if staff else []
-    if staff:
+    pending = [dict(r) for r in db.execute(person + " AND cm.status='pendente' ORDER BY cm.requested_at", (g["id"],))] if team else []
+    if team:
         rows = db.execute(person + " AND cm.status='ativo' ORDER BY cm.role='pastor' DESC, cm.role='lider' DESC, name LIMIT 500", (g["id"],))
     else:
         rows = db.execute(person + f" AND {VISIBLE_SQL} ORDER BY cm.role='pastor' DESC, cm.role='lider' DESC, name LIMIT 500", (g["id"], *visible_args(user)))
-    team = {r["user_id"] for r in db.execute("SELECT user_id FROM group_members WHERE group_id=? AND role IN ('dono','mod')", (g["id"],))}
-    return render_template("church_members.html", grp=g, c=c, staff=staff, pending=pending, rows=[dict(r) for r in rows], roles=ROLES, team=team,
+    return render_template("church_members.html", grp=g, c=c, staff=team, pending=pending, rows=[dict(r) for r in rows], roles=ROLES,
                            visibility=VISIBILITY, section="igrejas")
 
 
@@ -640,7 +752,7 @@ def church_member_action(slug, user_id):
     db = get_db()
     user = current_user()
     g, _ = _church(db, slug)
-    if not _staff(db, g, user) or user_id == user["id"]:
+    if not staff.can(db, g["id"], user, "membros") or user_id == user["id"]:
         abort(403)
     row = db.execute("SELECT * FROM church_members WHERE group_id=? AND user_id=?", (g["id"], user_id)).fetchone()
     if row is None:
@@ -651,17 +763,19 @@ def church_member_action(slug, user_id):
         if action == "aprovar" and row["status"] == "pendente":
             db.execute("UPDATE church_members SET status='ativo', approved_at=?, approved_by=? WHERE group_id=? AND user_id=?", (now, user["id"], g["id"], user_id))
             friends.notify(db, user_id, "igreja_aceito", user["id"], g["id"])
+            staff.log(db, g["id"], user, "membro_confirmado")
         elif action in ("recusar", "remover"):
             if user_id == g["owner_id"]:
                 abort(403)
             db.execute("DELETE FROM church_members WHERE group_id=? AND user_id=?", (g["id"], user_id))     # sem histórico: dado sensível
+            # o registro guarda só que houve a ação e quem fez; nunca quem foi recusado ou removido
+            staff.log(db, g["id"], user, "membro_recusado" if row["status"] == "pendente" else "membro_removido")
         elif action == "cargo" and row["status"] == "ativo":
             role = request.form.get("cargo") if request.form.get("cargo") in ROLES else "membro"
             db.execute("UPDATE church_members SET role=?, role_title=? WHERE group_id=? AND user_id=?",
                        (role, social._text(request.form.get("titulo"), 40), g["id"], user_id))
-            if request.form.get("admin") and g["owner_id"] == user["id"]:
-                db.execute("""INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,'mod',?)
-                              ON CONFLICT(group_id,user_id) DO UPDATE SET role=CASE WHEN role='dono' THEN 'dono' ELSE 'mod' END""", (g["id"], user_id, now))
+            # cargo é só texto público; poder na página vem da equipe (Equipe e papéis)
+            staff.log(db, g["id"], user, "cargo", ROLES[role])
             if role != "membro":
                 friends.notify(db, user_id, "igreja_cargo", user["id"], g["id"])
         else:
@@ -681,9 +795,9 @@ def church_invite(slug):
     db = get_db()
     user = current_user()
     g, c = _church(db, slug)
-    if not _staff(db, g, user):
+    if not staff.can(db, g["id"], user, "membros"):
         # Quem recebeu o endereço desta tela (e não o link do convite) cai na página da igreja, com o caminho para entrar.
-        flash("Esta tela é da equipe da igreja. Para participar, use o botão “Sou membro desta igreja” abaixo.")
+        flash("Esta tela é da equipe da igreja. Para participar, use “Sou membro” abaixo.")
         return redirect(url_for("social.group", slug=slug) + "#igreja", code=303)
     if not g["invite_code"]:
         with db:
@@ -716,7 +830,7 @@ def church_qr(slug):
     social.gate()
     db = get_db()
     g, _ = _church(db, slug)
-    if not _staff(db, g, current_user()):
+    if not staff.can(db, g["id"], current_user(), "membros"):
         return redirect(url_for("social.group", slug=slug) + "#igreja", code=303)
     svg = _qr_svg(invite_url(g))
     if not svg:
@@ -748,8 +862,7 @@ def suggestions_for_text(db, user_id):
 
 # ───────── cada reunião da agenda tem a própria página (e um .ics para o calendário do celular)
 def _service_or_404(db, g, sid, user):
-    mine = membership(db, g["id"], user)
-    insider = _staff(db, g, user) or bool(mine and mine["status"] == "ativo")
+    insider = _insider(db, g, user)
     item = next((x for x in services(db, g["id"], insiders=insider) if x["id"] == sid), None)
     if item is None:
         abort(404)
@@ -766,6 +879,23 @@ def _next_date(item, now=None):
         if day.weekday() == item["weekday"] and day > now:
             return day
     return None
+
+
+def directions_url(c):
+    """Google Maps com a rota até a igreja: pelas coordenadas, senão pelo endereço escrito."""
+    from urllib.parse import quote
+    if c["lat"] is not None and c["lng"] is not None:
+        return f"https://www.google.com/maps/dir/?api=1&destination={c['lat']},{c['lng']}"
+    place = ", ".join(x for x in (c["address"], c["district"], c["city"], c["uf"]) if x)
+    return "https://www.google.com/maps/dir/?api=1&destination=" + quote(place)
+
+
+@bp.get("/comunidade/g/<slug>/igreja/rota")
+def church_route(slug):
+    """Como chegar: manda para o Google Maps já com o destino (o endereço da igreja é público na página)."""
+    social.gate()
+    _, c = _church(get_db(), slug)
+    return redirect(directions_url(c), code=302)
 
 
 @bp.get("/comunidade/g/<slug>/igreja/culto/<int:sid>")

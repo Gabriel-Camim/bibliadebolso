@@ -1,0 +1,69 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from '_face.html' import avatar %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">{% endblock %}
+{% block title %}Equipe · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col st">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a>{% if perms %} · <a href="{{ url_for('social.group_panel', slug=grp.slug) }}">Painel da equipe</a>{% endif %}</p>
+    <h1>Equipe e papéis</h1>
+    <p class="lead">{% if manage %}Convide quem ajuda e escolha o que cada papel pode fazer. Ninguém entra na equipe sem aceitar o convite.{% elif perms %}Quem cuida desta página e o que o seu papel permite.{% else %}Você recebeu um convite para ajudar nesta página.{% endif %}</p></div></header>
+
+  {% if invite %}{% set staff_invite = invite %}{% include '_staff_invite.html' %}{% endif %}
+
+  {% if perms %}
+  <section class="st-card" aria-labelledby="st-team"><h2 id="st-team">Equipe ({{ people|length }})</h2>
+    <ul class="st-people">{% for p in people %}<li>
+      {{ avatar(p.id, p.name, p.av, 'md') }}
+      <div class="st-who"><strong>{% if p.handle %}<a href="{{ url_for('social.profile', handle=p.handle) }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}{{ ' (você)' if p.id == g.user.id }}</strong>
+        <span>{{ p.label }}{% if p.legacy == 'mod' and p.role_name and p.status == 'ativo' %} · {{ p.role_name }}{% endif %}</span>
+        {% if p.invited %}<em class="st-wait">Convite enviado</em>{% endif %}</div>
+      {% if p.can_manage %}
+        {% if p.invited %}<form method="post" class="st-act"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_id" value="{{ p.id }}"><button class="button secondary small" name="acao" value="tirar">Cancelar</button></form>
+        {% else %}<details class="st-more"><summary class="button secondary small">Opções</summary>
+          <div class="st-menu">
+            {% if givable %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_id" value="{{ p.id }}">
+              <label>Trocar papel<select name="papel">{% for r in givable %}<option value="{{ r.id }}" {{ 'selected' if r.id == p.role_id }}>{{ r.name }}</option>{% endfor %}</select></label>
+              <button class="button secondary small" name="acao" value="trocar">Trocar papel</button></form>{% endif %}
+            <form method="post" data-confirm="Tirar {{ p.name.split(' ')[0] }} da equipe?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user_id" value="{{ p.id }}"><button class="sp-linkbtn" name="acao" value="tirar">Tirar da equipe</button></form>
+          </div></details>{% endif %}
+      {% endif %}</li>{% endfor %}</ul>
+    {% if my_row and my_row.status == 'ativo' and not my_row.legacy %}<form method="post" class="st-leave" data-confirm="Sair da equipe desta página?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" name="acao" value="sair">Sair da equipe</button></form>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if manage %}
+  <section class="st-card" aria-labelledby="st-invite"><h2 id="st-invite">Convidar para a equipe</h2>
+    {% if givable %}<form method="post" class="st-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>@ da pessoa<input name="handle" placeholder="ana_souza" required maxlength="40" autocomplete="off" autocapitalize="none"></label>
+      <label>Papel<select name="papel">{% for r in givable %}<option value="{{ r.id }}">{{ r.name }}</option>{% endfor %}</select></label>
+      <button class="button primary" name="acao" value="convidar">Enviar convite</button></form>
+    <p class="sp-note">A pessoa precisa seguir a página ou ser membro. Ela recebe um aviso e só entra na equipe quando aceitar.</p>
+    {% else %}<p class="sp-note">Não há papel que você possa dar. Peça ao responsável pela página.</p>{% endif %}
+  </section>
+
+  <section class="st-card" aria-labelledby="st-roles"><h2 id="st-roles">Papéis ({{ roles|length }})</h2>
+    <p class="sp-note">Cada papel é uma lista do que a pessoa pode fazer. Toque num papel para mudar.</p>
+    {% for r in roles %}<details class="st-role"><summary><span><strong>{{ r.name }}</strong><small>{% for k in r['keys'] %}{{ perm_info[k][0] }}{{ ', ' if not loop.last }}{% endfor %}</small></span><em>{{ r.people }} {{ 'pessoa' if r.people == 1 else 'pessoas' }}</em></summary>
+      {% if r.can_edit %}<form method="post" class="st-roleform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="papel" value="{{ r.id }}">
+        <label>Nome do papel<input name="nome" value="{{ r.name }}" maxlength="40" required></label>
+        <fieldset class="st-perms"><legend>O que este papel pode</legend>
+          {% for k, info in perm_info.items() %}{% if boss or (k != 'equipe' and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}" {{ 'checked' if k in r['keys'] }}><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
+        <p class="st-row"><button class="button primary" name="acao" value="papel_salvar">Salvar papel</button>
+          {% if not r.people %}<button class="sp-linkbtn" name="acao" value="papel_apagar" data-confirm="Apagar o papel {{ r.name }}?">Apagar papel</button>{% endif %}</p>
+        {% if r.people %}<p class="sp-note">Para apagar, troque antes o papel de quem está nele.</p>{% endif %}</form>
+      {% else %}<ul class="st-permlist">{% for k in r['keys'] %}<li><b>{{ perm_info[k][0] }}</b><small>{{ perm_info[k][1] }}</small></li>{% endfor %}</ul>
+        <p class="sp-note">Só o responsável pela página muda este papel.</p>{% endif %}
+    </details>{% endfor %}
+    {% if roles|length < max_roles %}<details class="st-role st-new"><summary><span><strong>Criar papel</strong><small>Um nome e o que ele pode fazer</small></span></summary>
+      <form method="post" class="st-roleform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Nome do papel<input name="nome" maxlength="40" required placeholder="Ex.: Recepção"></label>
+        <fieldset class="st-perms"><legend>O que este papel pode</legend>
+          {% for k, info in perm_info.items() %}{% if boss or (k != 'equipe' and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}"><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
+        <p class="st-row"><button class="button primary" name="acao" value="papel_criar">Criar papel</button></p></form></details>
+    {% else %}<p class="sp-note">O limite é de {{ max_roles }} papéis.</p>{% endif %}
+  </section>
+  <p class="st-foot"><a href="{{ url_for('social.staff_log', slug=grp.slug) }}">Registro da equipe</a></p>
+  {% endif %}
+</div></section>
+{% endblock %}

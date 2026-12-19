@@ -1,0 +1,6 @@
+{# Faixa da transmissão no topo da página do grupo (live_strip vem de lives.page_strip; None = nada). #}
+{% if live_strip %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">
+<a class="lv-strip{{ ' is-on' if live_strip.live }}" href="{{ url_for('social.live_room', live_id=live_strip.id) }}">
+  <span class="lv-strip-text">{% if live_strip.live %}<b class="lv-pill">AO VIVO AGORA</b>{% else %}<b class="lv-strip-when">{{ live_strip.label }}</b>{% endif %}<span>{{ live_strip.title }}</span></span>
+  <span class="button {{ 'primary' if live_strip.live else 'secondary' }} small">{{ live_strip.action }}</span>
+</a>{% endif %}

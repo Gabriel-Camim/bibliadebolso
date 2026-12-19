@@ -1,0 +1,14 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">{% endblock %}
+{% block title %}Registro da equipe · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col st">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a> · <a href="{{ url_for('social.group_panel', slug=grp.slug) }}">Painel da equipe</a></p>
+    <h1>Registro da equipe</h1>
+    <p class="lead">O que a equipe fez nesta página. Fica guardado por {{ days }} dias. Pedidos de membro aparecem sem o nome de quem pediu.</p></div></header>
+  <ul class="st-log">{% for x in items %}<li><p><b>{{ x.who }}</b>{% if x.role %} ({{ x.role }}){% endif %} {{ x.text }}{% if x.note %}: {{ x.note }}{% endif %}</p><time>{{ x.created|ago }}</time></li>
+  {% else %}<li class="sp-empty">Nada registrado ainda.</li>{% endfor %}</ul>
+  {% if more %}<p class="sp-pager"><a class="button secondary" href="{{ url_for('social.staff_log', slug=grp.slug, antes=more) }}">Ver mais antigos</a></p>{% endif %}
+</div></section>
+{% endblock %}

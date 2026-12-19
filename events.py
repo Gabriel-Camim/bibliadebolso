@@ -131,8 +131,12 @@ def staff_groups(db, user):
     """Igrejas, páginas e grupos em que a pessoa é da equipe: pode organizar eventos em nome deles."""
     if not user:
         return []
-    return db.execute("""SELECT g.id, g.slug, g.name, g.kind FROM groups g JOIN group_members m ON m.group_id=g.id
-                         WHERE m.user_id=? AND m.role IN ('dono','mod') AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
+    import staff
+    ids = sorted(staff.groups_with(db, user, "eventos"))[:200]         # dono, 'mod' antigo e quem tem papel com 'eventos'
+    if not ids:
+        return []
+    return db.execute(f"SELECT g.id, g.slug, g.name, g.kind FROM groups g WHERE g.id IN ({','.join('?' * len(ids))}) AND g.hidden=0 ORDER BY g.name",
+                      ids).fetchall()
 
 
 def can_manage(db, event, user, site_owner=True):
@@ -141,8 +145,11 @@ def can_manage(db, event, user, site_owner=True):
         return False
     if user["id"] == event["user_id"] or (site_owner and _is_owner(user)):
         return True
-    return bool(event["group_id"] and db.execute("SELECT 1 FROM group_members WHERE group_id=? AND user_id=? AND role IN ('dono','mod')",
-                                                 (event["group_id"], user["id"])).fetchone())
+    if not event["group_id"]:
+        return False
+    import staff
+    # perms_map não trata o dono do site como equipe de todo grupo: com site_owner=False ele só entra se for da equipe de fato
+    return "eventos" in staff.perms_map(db, user).get(event["group_id"], ())
 
 
 def _shift(start, repeat, n):
@@ -208,7 +215,8 @@ def flush_reminders(now=None, send=None):
                 f"Não quer mais lembretes por e-mail? {base}/comunidade/perfil#avisos-email\n"
                 f"Parar de receber e-mails da comunidade: {base}/comunidade/email/sair/{token}")
         sent += 1 if send(r["email"], f"Lembrete: {r['title']}"[:120], text, f"{base}/comunidade/email/sair/{token}") else 0
-    return {"lembretes": len(rows), "emails": sent}
+    import courses
+    return {"lembretes": len(rows), "emails": sent, "cursos": courses.nudge(db, now)}
 
 
 def group_events(group_id, limit=4):

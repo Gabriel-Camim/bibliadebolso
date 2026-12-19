@@ -64,12 +64,14 @@ def place(db, scope, ref, user):
     if scope == "grupo":
         g = social._group(db, ref)
         member = social._member(db, g["id"], user)
-        staff = social._staff(member) or site_owner
+        import staff as team
+        mine = team.perms(db, g["id"], user)                 # álbuns: quem publica cria, quem modera retira
+        staff = "publicar" in mine or site_owner
         church_member = social._church_member(db, g, user)
         view = g["privacy"] == "publica" or member is not None or site_owner
         participant = staff or church_member or (g["kind"] == "comunidade" and member is not None)
         return {"scope": scope, "ref": ref, "owner_id": g["id"], "name": g["name"], "kind": g["kind"], "group": g,
-                "back": url_for("social.group", slug=ref), "view": view, "create": staff, "add": participant, "moderate": staff,
+                "back": url_for("social.group", slug=ref), "view": view, "create": staff, "add": participant, "moderate": "moderar" in mine or site_owner,
                 "post_where": "p.group_id=?", "post_args": (g["id"],)}
     if scope == "evento":
         import events

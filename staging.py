@@ -129,6 +129,7 @@ def seed_social(db):
         db.execute("UPDATE groups SET invite_code='convite-esperanca' WHERE id=2 AND invite_code IS NULL")
         _seed_timeline(db, now)
     _seed_marco(db)
+    _seed_team_courses_lives(db)
 
 
 def _seed_timeline(db, now):
@@ -191,6 +192,60 @@ def _seed_journey(db):
         db.executemany("INSERT OR IGNORE INTO reading_plan_days(user_id,plan_slug,reading_key) VALUES(?,?,?)", plan_rows)
         db.executemany("INSERT OR IGNORE INTO trail_notes(user_id,plan_slug,reading_key,body,updated) VALUES(?,?,?,?,?)", notes)
         db.execute("INSERT OR IGNORE INTO journey_prefs(user_id, visibility) VALUES(2,'todos')")
+
+
+def _seed_team_courses_lives(db):
+    """Equipe com papéis, um curso com aulas e duas transmissões (uma ao vivo, uma agendada) na Igreja Esperança."""
+    if db.execute("SELECT 1 FROM lives LIMIT 1").fetchone() or not db.execute("SELECT 1 FROM groups WHERE id=2 AND slug='igreja-esperanca'").fetchone():
+        return
+    import staff
+    now = int(time.time())
+    roles = {r["preset"]: r["id"] for r in staff.roles(db, 2)}
+    with db:
+        # Beto cuida da mídia; Clara recebeu convite para moderar o chat e ainda não respondeu.
+        db.execute("INSERT OR IGNORE INTO staff_members(group_id,user_id,role_id,status,invited_by,created) VALUES(2,3,?,'ativo',2,?)", (roles["midia"], now))
+        db.execute("INSERT OR IGNORE INTO staff_members(group_id,user_id,role_id,status,invited_by,created) VALUES(2,4,?,'convidado',2,?)", (roles["chat"], now))
+        db.execute("INSERT INTO notifications(user_id,kind,actor_id,ref,created) VALUES(4,'equipe_convite',2,2,?)", (now,))
+        cur = db.execute("""INSERT INTO courses(group_id,title,summary,audience,level,status,created_by,created,updated,published)
+                            VALUES(2,'As parábolas do Reino','Três histórias que Jesus contou para explicar como Deus age. Uma aula curta por parábola.',
+                            'Quem está começando a ler os evangelhos','iniciante','publicado',2,?,?,?)""", (now - 5 * 86400, now, now - 4 * 86400))
+        course = cur.lastrowid
+        lessons = (("O semeador", "Mateus 13:1-9", "A mesma semente cai em quatro terrenos. A pergunta da parábola não é sobre a semente, é sobre o chão.",
+                    "Que tipo de terreno tem sido o seu coração nesta semana?", "https://youtu.be/dQw4w9WgXcQ"),
+                   ("O grão de mostarda", "Mateus 13:31-32", "O Reino começa pequeno, quase invisível, e cresce até dar abrigo.",
+                    "Que começo pequeno você tem desprezado?", ""),
+                   ("O tesouro escondido", "Mateus 13:44", "Quem acha o tesouro vende tudo com alegria. Não é perda, é troca.",
+                    "O que você seguraria com menos força se enxergasse o tesouro?", ""))
+        from shop import video_ref
+        for pos, (title, passage, body, question, video) in enumerate(lessons, 1):
+            db.execute("""INSERT INTO course_lessons(course_id,pos,title,passage,body,video,question,minutes,status,section)
+                          VALUES(?,?,?,?,?,?,?,10,'publicada','')""", (course, pos, title, passage, body, video_ref(video) if video else "", question))
+        db.execute("INSERT INTO course_enrollments(user_id,course_id,created) VALUES(3,?,?)", (course, now - 2 * 86400))
+        first = db.execute("SELECT id FROM course_lessons WHERE course_id=? ORDER BY pos LIMIT 1", (course,)).fetchone()["id"]
+        db.execute("INSERT INTO course_progress(user_id,lesson_id,course_id,done,note) VALUES(3,?,?,?,'')", (first, course, now - 86400))
+        db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id) VALUES(2,2,1,'post',?,?, 'publico', ?)",
+                   ("Curso novo: As parábolas do Reino. 3 aulas.", now - 4 * 86400, course))
+        # Transmissões: o culto de agora (ao vivo, com conversa) e o de domingo que vem (agendado).
+        from events import BRT
+        day = datetime.now(BRT).replace(hour=18, minute=0, second=0, microsecond=0)
+        sunday = int((day + timedelta(days=(6 - day.weekday()) % 7 or 7)).timestamp())
+        ref = video_ref("https://www.youtube.com/watch?v=jfKfPfyJRdk")
+        for title, starts, status, started in (("Culto da família: A esperança que não decepciona", now - 1200, "ao_vivo", now - 1200),
+                                               ("Culto da família de domingo", sunday, "agendada", None)):
+            cur = db.execute("""INSERT INTO lives(group_id,title,description,video_ref,starts_at,status,started_at,weekly,created_by,created)
+                                VALUES(2,?,?,?,?,?,?,?,2,?)""",
+                             (title, "Louvor, palavra e oração. Participe pela conversa e deixe o seu pedido.", ref, starts, status, started,
+                              1 if status == "agendada" else 0, now))
+            live = cur.lastrowid
+            post = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,live_id) VALUES(2,2,1,'post',?,?, 'publico', ?)",
+                              (f"Transmissão: {title}.", now - 1800, live)).lastrowid
+            db.execute("UPDATE lives SET post_id=? WHERE id=?", (post, live))
+            if status == "ao_vivo":
+                for uid, body, ago in ((2, "Boa noite, igreja! Sejam bem-vindos.", 900), (3, "Boa noite! Assistindo de Joinville.", 700),
+                                       (4, "Que louvor lindo.", 300)):
+                    db.execute("INSERT INTO live_messages(live_id,user_id,kind,body,created) VALUES(?,?,'msg',?,?)", (live, uid, body, now - ago))
+            else:
+                db.execute("INSERT INTO live_interest(live_id,user_id,mode,created) VALUES(?,3,'online',?)", (live, now))
 
 
 def _seed_marco(db):
