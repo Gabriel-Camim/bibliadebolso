@@ -430,7 +430,7 @@ def upgrade_subscription(db, order, target):
     item = subscription["items"]["data"][0]["id"]
     price = _stripe("prices", {
         "currency": "brl", "unit_amount": target["price_cents"], "recurring[interval]": "month",
-        "product_data[name]": "Estudo guiado · " + target["name"], "metadata[plan]": target["code"],
+        "product_data[name]": "Estudo com IA · " + target["name"], "metadata[plan]": target["code"],
     }, idem=f"preco-{mode}-{target['code']}-{target['price_cents']}-{target['revision']}")
     _stripe("subscriptions/" + order["subscription"], {
         "items[0][id]": item, "items[0][price]": price["id"], "proration_behavior": "create_prorations",

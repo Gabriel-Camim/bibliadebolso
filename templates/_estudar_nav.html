@@ -1,0 +1,7 @@
+{# Faixa da área Estudar: as quatro portas lado a lado, com a atual marcada. #}
+<nav class="area-tabs" aria-label="Estudar" data-scroll-current>
+  <a href="{{ url_for('reading_plans.index') }}" {% if request.blueprint == 'reading_plans' %}aria-current="page"{% endif %}>Trilhas</a>
+  <a href="/estudo" {% if request.blueprint == 'study' or request.path == '/assinatura' %}aria-current="page"{% endif %}>Estudo com IA</a>
+  <a href="{{ url_for('journey.practice') }}" {% if request.endpoint in ('journey.practice','journey.practice_walk','journey.quiz','journey.memo_game') %}aria-current="page"{% endif %}>Praticar</a>
+  <a href="{{ url_for('journey.memorize') }}" {% if request.endpoint in ('journey.memorize','journey.deck') %}aria-current="page"{% endif %}>Memorizar</a>
+</nav>

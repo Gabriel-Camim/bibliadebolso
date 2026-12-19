@@ -8,7 +8,7 @@
   <div>
     <p class="jr-eyebrow">Nível {{ lv.number }} · {{ st.count }} de {{ st.total }} conquistas</p>
     <h1 id="jr-title">{{ eq.title }}</h1>
-    <p class="jr-level">{{ lv.points }} pontos de conquista{% if lv.next_at %} · faltam {{ lv.next_at - lv.points }} para {{ lv.next_title }}{% endif %}</p>
+    <p class="jr-level">{% if lv.next_at %}Faltam {{ lv.next_at - lv.points }} pontos de nível para {{ lv.next_title }}{% else %}Você chegou ao último nível{% endif %}</p>
     <div class="xp-bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="{{ lv.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ lv.progress }}%"></i></div>
     <div class="jr-links">
       <a class="button" href="{{ url_for('achievements.page') }}">{{ icon('trophy',17) }} Conquistas</a>

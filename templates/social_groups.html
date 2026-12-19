@@ -28,7 +28,8 @@
     <div class="tl-top is-plain"><div class="tl-titlerow"><h1>Comunidades e páginas</h1>
       {% if g.user %}<details class="tl-wrap"><summary class="tl-mini is-gold">{{ icon('plus', 15) }} Criar</summary>
         <div class="tl-pop is-right" role="menu"><a role="menuitem" href="{{ url_for('social.new_group', tipo='comunidade') }}">Comunidade<small>Todos os membros publicam: célula, jovens, estudo</small></a>
-          <a role="menuitem" href="{{ url_for('social.new_group', tipo='pagina') }}">Página<small>De igreja ou ministério: só a equipe publica</small></a></div></details>{% endif %}</div></div>
+          <a role="menuitem" href="{{ url_for('social.new_group', tipo='pagina') }}">Página<small>De ministério ou projeto: só a equipe publica</small></a>
+          <a role="menuitem" href="{{ url_for('social.new_church') }}">Igreja<small>Cultos, endereço e membros da sua igreja</small></a></div></details>{% endif %}</div></div>
 
     {% set busy = week|selectattr('events')|list if week else [] %}{% if busy %}
     <section class="tl-week" aria-label="Sua semana nas comunidades">

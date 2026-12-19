@@ -3,6 +3,7 @@
 {% block description %}Memorize versículos preenchendo lacunas e revisando no tempo certo, do jeito que a memória aprende.{% endblock %}
 {% block content %}
 <div class="memo-stage">
+  {% include '_estudar_nav.html' %}
   <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Memorização</span><h1>Memorizar</h1>
     <p>Preencha as lacunas e diga o quanto foi fácil. O site agenda a próxima revisão no tempo certo.</p></div>
     <div class="btn-row"><a class="button secondary" href="{{ url_for('journey.memo_game') }}">Jogos</a>{% if not guest %}<a class="button secondary" href="{{ url_for('journey.deck') }}">Meu baralho ({{ total }})</a>{% endif %}</div></div>

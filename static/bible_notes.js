@@ -167,7 +167,7 @@
             jump.dataset.chapterMarks = "";
             passages.insertBefore(jump,passages.firstChild);
           }
-          jump.textContent = marks.length + (marks.length === 1 ? " marca-página" : " marca-páginas") + " ↗";
+          jump.textContent = marks.length + (marks.length === 1 ? " marcação" : " marcações") + " ↗";
         }
         for (const link of passages.querySelectorAll(".verse-grid a")) {
           const verse = Number(link.hash.slice(2));
@@ -409,7 +409,7 @@
     fields.title.value = entry.title || "";
     fields.body.value = entry.body || "";
     fields.color.value = entry.color || "gold";
-    dialog.querySelector("#note-editor-title").textContent = readOnly ? "Marca-página" : entry.id ? "Editar marcação" : "Anotar versículo";
+    dialog.querySelector("#note-editor-title").textContent = readOnly ? "Marcação" : entry.id ? "Editar marcação" : "Marcar versículo";
     fields.title.readOnly = readOnly;
     fields.body.readOnly = readOnly;
     fields.start_verse.disabled = fields.end_verse.disabled = readOnly || Boolean(entry.quick);

@@ -225,3 +225,7 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
 }
 .art-nfc {background:radial-gradient(circle at 30% 20%,#3a3a30,transparent 75%),#1d1d18;color:#e2bd6a}
 .art-nfc::before {content:"";position:absolute;inset:.26rem;border:1px solid #c8b68370;border-radius:inherit}
+
+/* Painel de Hoje no Início (missões, semana, trilha, oração e humor), no lugar do antigo "Explorar" */
+.hoje-home {min-width:0;display:grid;gap:1rem;align-content:start}
+.hoje-home .card {margin:0}

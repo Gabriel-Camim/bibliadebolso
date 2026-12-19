@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Estudo guiado · bibliadebolso.com{% endblock %}
+{% block title %}Estudo com IA · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='billing.css') }}">{% endblock %}
 {% block content %}
 {% set study_url = url_for('study.start', verse_id=verse_id) if verse_id else url_for('study.index') %}
@@ -11,7 +11,7 @@
       <a class="billing-back" href="{{ url_for('bible.locate', verse_id=verse_id) if verse_id else url_for('reader') }}">{{ icon('book',15) }} Voltar à leitura</a>
       <h1>{{ offer.title }}</h1>
       <p>{{ offer.description }}</p>
-      <p class="billing-fine">Um assistente de IA para ler a passagem no contexto do capítulo, comparar trechos e explorar suas dúvidas.</p>
+      <p class="billing-fine">Uma IA para ler a passagem no contexto do capítulo, comparar trechos e explorar suas dúvidas.</p>
       {% if ready and not live %}<p class="billing-status"><strong>Ambiente de teste.</strong> Os pagamentos são simulados.</p>{% endif %}
       {% if manageable %}
         <form method="post" action="{{ url_for('billing.portal') }}">
@@ -52,7 +52,7 @@
         <a class="billing-back" href="{{ url_for('accounts.signup', next=study_url) }}">Criar conta gratuita</a>
       {% endif %}
     </div>
-    <aside class="offer-example" aria-label="Exemplo de conversa com o guia de estudos">
+    <aside class="offer-example" aria-label="Exemplo de conversa no Estudo com IA">
       <div class="example-land"><img src="/static/personagens/jesus-ensina.webp" alt=""><img class="example-lamb" src="/static/personagens/ovelha-passo-2.webp" alt=""></div>
       <div class="example-chat">
         <p class="example-heading">{{ icon('spark',16) }} Conversa de exemplo</p>
@@ -68,13 +68,13 @@
 {% if offer.published and ready and not manageable and catalog %}
 <section class="plan-compare" aria-labelledby="plans-title">
   <h2 id="plans-title">Escolha o seu plano</h2>
-  <p class="plan-compare-lead">Todos usam o mesmo guia de estudos. O que muda é o saldo de créditos de IA por mês: quando acaba, ele volta na renovação, ou você sobe de plano quando quiser.</p>
+  <p class="plan-compare-lead">Todos usam o mesmo Estudo com IA. O que muda é o saldo de créditos de IA por mês: quando acaba, ele volta na renovação, ou você sobe de plano quando quiser.</p>
   <div class="plan-grid" data-plans="{{ catalog|length + 1 }}">
     <article class="plan-card plan-free">
       <h3>Grátis</h3>
       <p class="plan-price">R$ 0 <small>para sempre</small></p>
       <ul>
-        <li>{{ free_questions }} perguntas por mês ao guia de estudos</li>
+        <li>{{ free_questions }} perguntas por mês ao Estudo com IA</li>
         <li>Leitura, busca, trilhas e jornada</li>
         <li>Notas de contexto por versículo</li>
       </ul>
@@ -91,9 +91,9 @@
       {% if firsts.get(p.code) is not none and coupon %}<p class="plan-first">Primeira mensalidade: <strong>{{ firsts[p.code]|brl }}</strong></p>{% endif %}
       <ul>
         <li><strong>{{ p.credits|creditos }}</strong> créditos de IA por mês</li>
-        <li>≈ <strong>{{ eq.questions|creditos }}</strong> perguntas ao guia de estudos</li>
+        <li>≈ <strong>{{ eq.questions|creditos }}</strong> perguntas ao Estudo com IA</li>
         <li>ou ≈ <strong>{{ eq.live_minutes }}</strong> min de chat de voz</li>
-        <li>ou ≈ <strong>{{ eq.reads|creditos }}</strong> leituras de versículo em voz alta</li>
+        <li>ou ≈ <strong>{{ eq.reads|creditos }}</strong> respostas da IA lidas em voz alta</li>
         {% if p.plan_ai %}<li><strong>{{ p.plan_ai }}</strong> planos sob medida por mês para o seu momento</li>{% endif %}
         <li>Tudo do plano Grátis{% if not loop.first %}{% if loop.index == 2 %} e do {{ catalog[0].name }}{% else %} e dos planos menores{% endif %}{% endif %}</li>
       </ul>

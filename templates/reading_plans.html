@@ -6,6 +6,7 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
 {% block content %}
 <section class="rp-catalog" aria-labelledby="plans-title">
+  {% include '_estudar_nav.html' %}
   <header class="rp-intro">
     <h1 id="plans-title">Trilhas de <em>estudo</em></h1>
     <p>Escolha o que você está vivendo e siga um caminho curto, um passo por dia: a passagem, o contexto, uma pergunta e uma prática para levar ao dia.</p>
@@ -23,23 +24,19 @@
   <div class="rp-resume"><div class="rp-resume-text"><strong>{{ finished }} de {{ total }} trilhas concluídas</strong><small>Escolha a próxima abaixo.</small></div></div>
   {% endif %}
   <p class="rp-by-book"><a href="{{ url_for('reading_plans.books_index') }}">{{ icon('book', 16) }} Ver as lições por livro da Bíblia</a></p>
-  <div class="rp-filters">
+  <div class="rp-filters rp-filters-row">
   {% if g.user %}
   <ul class="rp-themes rp-shelves" aria-label="Minha estante">
     <li><a href="{{ url_for('reading_plans.index', tema=theme, familia=family) }}" {% if not shelf %}aria-current="true"{% endif %}>Todas</a></li>
     {% for key, name in shelves.items() %}<li><a href="{{ url_for('reading_plans.index', estante=key, tema=theme, familia=family) }}" {% if shelf == key %}aria-current="true"{% endif %}>{{ name }} <b>{{ shelf_counts[key] }}</b></a></li>{% endfor %}
   </ul>
   {% endif %}
-  {% if families|length > 1 %}
-  <ul class="rp-themes rp-families" aria-label="Tipo de trilha">
-    <li><a href="{{ url_for('reading_plans.index', estante=shelf, tema=theme) }}" {% if not family %}aria-current="true"{% endif %}>Todos os tipos</a></li>
-    {% for key, name, _ in families %}<li><a href="{{ url_for('reading_plans.index', familia=key, estante=shelf, tema=theme) }}" {% if family == key %}aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}
-  </ul>
-  {% endif %}
-  <ul class="rp-themes" aria-label="Filtrar por tema">
-    <li><a href="{{ url_for('reading_plans.index', estante=shelf, familia=family) }}" {% if not theme %}aria-current="true"{% endif %}>Todos os temas</a></li>
-    {% for key, name in categories %}<li><a href="{{ url_for('reading_plans.index', tema=key, estante=shelf, familia=family) }}" {% if theme == key %}aria-current="true"{% endif %}>{{ name }}</a></li>{% endfor %}
-  </ul>
+  <form class="rp-pick" method="get" action="{{ url_for('reading_plans.index') }}" data-submit-on-change>
+    {% if shelf %}<input type="hidden" name="estante" value="{{ shelf }}">{% endif %}
+    {% if families|length > 1 %}<label>Tipo<select name="familia"><option value="">Todos os tipos</option>{% for key, name, _ in families %}<option value="{{ key }}"{% if family == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>{% endif %}
+    <label>Tema<select name="tema"><option value="">Todos os temas</option>{% for key, name in categories %}<option value="{{ key }}"{% if theme == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+    <button class="button secondary small" type="submit" data-hide-with-js>Filtrar</button>
+  </form>
   </div>
   {% if not plans %}<p class="rp-empty">{% if shelf == 'andamento' %}Nenhuma trilha em andamento. Escolha uma em Para começar.{% elif shelf == 'concluidas' %}Você ainda não concluiu uma trilha. A primeira chegada rende a conquista Trilha concluída.{% else %}Nenhuma trilha aqui com esse filtro.{% endif %}</p>{% endif %}
   <ul class="rp-shelf">

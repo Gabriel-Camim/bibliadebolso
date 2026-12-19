@@ -1,9 +1,9 @@
 {# Este painel pertence ao índice do livro. Só o perfil autenticado recebe
    o editor e consulta a coleção particular pelo servidor. #}
-<section class="note-collection" aria-label="Meus marca-páginas">
+<section class="note-collection" aria-label="Minhas marcações">
   {% if g.user %}
   {% if not g.user.disabled %}
-    <button class="note-add" type="button" data-note-create>{{ icon('feather',16) }} Anotar passagem</button>
+    <button class="note-add" type="button" data-note-create>{{ icon('feather',16) }} Marcar passagem</button>
     <a class="note-notebook-link" href="{{ url_for('caderno.index') }}">Abrir meu caderno</a>
   {% else %}
     <p class="note-empty">Você pode consultar e excluir as marcações deste perfil.</p>
@@ -17,8 +17,8 @@
   <div class="note-folders" data-note-folders></div>
   <template id="note-edit-icon">{{ icon('feather',15) }}</template>
   {% else %}
-  <div class="note-guest">{{ icon('bookmark',23) }}<h3>Seus marca-páginas</h3>
-    <p>Entre para grifar passagens e guardar suas anotações neste índice.</p>
+  <div class="note-guest">{{ icon('bookmark',23) }}<h3>Minhas marcações</h3>
+    <p>Entre para grifar passagens e guardar suas marcações neste índice.</p>
     <a href="{{ url_for('accounts.login', next=request.full_path.rstrip('?')) }}">Entrar na minha conta <span aria-hidden="true">→</span></a>
   </div>
   {% endif %}

@@ -292,7 +292,7 @@ def protect_forms():
     Sair dos e-mails da comunidade usa o token secreto do link (o clique único do Gmail chega sem sessão)."""
     if request.endpoint in UPLOAD_LIMITS:          # antes de ler o formulário, senão o teto geral já recusa
         request.max_content_length = UPLOAD_LIMITS[request.endpoint]
-    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe", "prayer.reminder_off"):
+    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe", "prayer.reminder_off", "panel.verse_mail_off"):
         return
     supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
     expected = session.get("_csrf", "")

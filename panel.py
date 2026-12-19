@@ -121,6 +121,10 @@ def overview():
 @bp.route("/conta/perfil", methods=["GET", "POST"])
 @login_required
 def profile_edit():
+    # Com a comunidade ligada existe um editor de perfil só: o da comunidade (mesmos campos, mais foto de capa e avisos).
+    from community import visible as community_visible
+    if request.method == "GET" and community_visible():
+        return redirect(url_for("social.edit_profile"))
     db = get_db()
     profile = profile_of(db, g.user["id"])
     if request.method == "POST":
@@ -350,9 +354,8 @@ def privacy():
         form = request.form
         with db:
             profile_of(db, g.user["id"])
-            db.execute("UPDATE user_profiles SET notify_account=?, notify_study=?, notify_news=?, updated_at=? WHERE user_id=?",
-                       (int(form.get("notify_account") == "on"), int(form.get("notify_study") == "on"), int(form.get("notify_news") == "on"),
-                        int(time.time()), g.user["id"]))
+            # As antigas caixas de e-mail saíram da tela: nenhum envio as lia. Os avisos que existem têm o próprio ajuste.
+            db.execute("UPDATE user_profiles SET updated_at=? WHERE user_id=?", (int(time.time()), g.user["id"]))
             if form.get("visibility") in {v[0] for v in VISIBILITY}:
                 profile = profile_of(db, g.user["id"])
                 if form["visibility"] != "private" and not profile["handle"]:
@@ -365,7 +368,8 @@ def privacy():
     chats = db.execute("SELECT count(*) FROM study_chats WHERE user_id=?", (g.user["id"],)).fetchone()[0]
     consents = db.execute("SELECT accepted_at FROM account_consents WHERE user_id=? ORDER BY accepted_at DESC LIMIT 1", (g.user["id"],)).fetchone()
     return render_template("panel_privacy.html", visibilities=VISIBILITY, study_consent=study._consented(db), history_consent=history,
-                           chats=chats, account_consent=consents["accepted_at"] if consents else None, **_context("privacidade"))
+                           chats=chats, account_consent=consents["accepted_at"] if consents else None,
+                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS, **_context("privacidade"))
 
 
 # ───────────────────────── Suporte ─────────────────────────
@@ -490,3 +494,6 @@ def admin_ticket(ticket_id):
         return redirect(url_for("panel.admin_ticket", ticket_id=ticket_id))
     messages = db.execute("SELECT * FROM support_messages WHERE ticket_id=? ORDER BY id", (ticket_id,)).fetchall()
     return render_template("admin_ticket.html", t=row, messages=messages, fmt_day=_fmt_day)
+
+
+import verse_mail  # noqa: E402,F401  (versículo do dia por e-mail, no mesmo blueprint)

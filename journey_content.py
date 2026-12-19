@@ -53,7 +53,7 @@ MOODS = (
      (("PHP", 4, 13), ("ISA", 40, 29), ("PSA", 46, 1), ("2CO", 12, 9), ("PSA", 121, 1))),
     ("com-duvida", "Com dúvida", "❓", "Perguntas demais, respostas de menos.",
      "Dúvida e fé convivem nas páginas da Bíblia. Há homens e mulheres que perguntam, reclamam e voltam a confiar.",
-     "Anote a pergunta que mais incomoda e leve-a para o Estudo guiado ou para alguém de confiança.",
+     "Anote a pergunta que mais incomoda e leve-a para o Estudo com IA ou para alguém de confiança.",
      (("HEB", 11, 1), ("MRK", 9, 24), ("LAM", 3, 22), ("ROM", 8, 28), ("ROM", 15, 13))),
 )
 MOOD_BY_SLUG = {mood[0]: mood for mood in MOODS}

@@ -172,6 +172,30 @@ class PanelTest(TestCase):
             self.assertEqual(self.maria.get(path).status_code, 200, path)
             self.assertEqual(self.anon.get(path).status_code, 302, path)
 
+    def test_verse_of_the_day_email_hour_sends_once_and_unsubscribes(self):
+        import verse_mail
+        from datetime import datetime
+        from events import BRT
+        self.assertEqual(self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "hora": "7"}).status_code, 303)
+        self.assertIn('id="versiculo-email"', self.maria.get("/conta/privacidade").get_data(as_text=True))
+        sent = []
+        send = lambda *a: sent.append(a) or True
+        with self.app.test_request_context():
+            self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 6, 0, tzinfo=BRT)), 0)
+            self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 7, 5, tzinfo=BRT)), 1)
+            self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 9, 5, tzinfo=BRT)), 0)
+            token = get_db().execute("SELECT token FROM verse_mail WHERE user_id=2").fetchone()["token"]
+        to, subject, text, unsubscribe = sent[0]
+        self.assertEqual(to, "x@example.invalid")
+        self.assertTrue(subject.startswith("Versículo do dia"))
+        self.assertIn("/hoje", text)
+        self.assertIn(token, unsubscribe)
+        self.assertEqual(self.anon.get(f"/versiculo-do-dia/email/sair/{token}").status_code, 200)
+        self.anon.post(f"/versiculo-do-dia/email/sair/{token}")
+        with self.app.app_context():
+            self.assertIsNone(get_db().execute("SELECT 1 FROM verse_mail WHERE user_id=2").fetchone())
+        self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "hora": ""})
+
     def test_privacy_preferences_save_and_account_deletion_removes_everything(self):
         self.save_profile(self.maria)
         self.maria.post("/conta/foto", data={"csrf_token": "tok", "photo": (io.BytesIO(png()), "f.png")}, content_type="multipart/form-data")
@@ -179,7 +203,7 @@ class PanelTest(TestCase):
         self.maria.post("/conta/privacidade", data={"csrf_token": "tok", "notify_study": "on", "visibility": "public"})
         with self.app.app_context():
             row = get_db().execute("SELECT notify_account,notify_study,notify_news,visibility FROM user_profiles WHERE user_id=2").fetchone()
-        self.assertEqual(tuple(row), (0, 1, 0, "public"))
+        self.assertEqual(tuple(row), (1, 0, 0, "public"))   # caixas de e-mail sem efeito saíram; o padrão fica
         self.maria.post("/conta/excluir", data={"csrf_token": "tok", "confirmation": "EXCLUIR"})
         with self.app.app_context():
             db = get_db()

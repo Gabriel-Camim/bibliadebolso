@@ -36,7 +36,7 @@
     <p class="help-actions">{% if whatsapp %}<a class="button secondary small" href="https://wa.me/{{ whatsapp }}?text=Ol%C3%A1%2C%20preciso%20de%20ajuda%20com%20o%20pedido%20%23{{ o.number }}" rel="noopener">WhatsApp</a>{% endif %}
       <a class="button secondary small" href="mailto:{{ support_email }}?subject=Pedido%20%23{{ o.number }}">{{ support_email }}</a>
       <a class="button secondary small" href="{{ url_for('shop.policy') }}">Trocas e garantia</a></p>
-    <p class="shop-fine">Para voltar a esta página depois, use <a href="{{ url_for('shop.track') }}">Acompanhar pedido</a> com o número e o e-mail da compra.</p></aside>
+    <p class="shop-fine">{% if g.user %}Todos os seus pedidos ficam em <a href="{{ url_for('shop.my_orders') }}">Meus pedidos</a>, também no Menu.{% else %}Para voltar a esta página depois, use <a href="{{ url_for('shop.track') }}">Acompanhar pedido</a> com o número e o e-mail da compra.{% endif %}</p></aside>
   {% if o.status in ('shipped','delivered') and not review %}
   <form class="card review-form" method="post" action="{{ url_for('shop.review', order_id=o.id) }}"><h2>Como foi?</h2>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

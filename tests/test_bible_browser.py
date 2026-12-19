@@ -59,6 +59,13 @@ class BibleBrowserFlow(TestCase):
                                "DATABASE": Path(folder) / "leitor.db"})
         self.client = self.app.test_client()
 
+    def test_bible_tab_reopens_the_last_chapter(self):
+        first = self.client.get("/biblia")
+        self.assertIn("/biblia/GEN/1", first.headers["Location"])       # primeira visita: capa no começo
+        self.client.get("/biblia/JHN/3")
+        again = self.client.get("/biblia")
+        self.assertTrue(again.headers["Location"].endswith("/biblia/JHN/3"), again.headers["Location"])
+
     def test_focus_mode_button_and_rules_hide_the_page_chrome_but_keep_the_narrator(self):
         page = self.client.get("/biblia/JHN/3").get_data(as_text=True)
         self.assertIn('data-focus-toggle aria-pressed="false"', page)

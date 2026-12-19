@@ -2,20 +2,23 @@
 {# Destinos principais, com os mesmos nomes e a mesma ordem no topo do computador,
    no menu e na barra de abas do celular. O que não é destino (ajustes, ajuda,
    institucional) fica no painel do menu, agrupado. #}
-{# Onde cada destino fica "aceso": a aba continua marcada nas páginas filhas (Conquistas e Vitrine são de Hoje;
-   amigos, grupos, eventos e grupos de oração são da Comunidade). data-tab marca o que já está na barra de abas
-   do celular, para o painel do menu não repetir. A Loja fica fora do topo do computador (lá ela é a sacola). #}
-{% set hoje_on = request.endpoint in ('journey.hoje','journey.journey_page') or request.blueprint == 'achievements' %}
-{% set praticar_on = request.endpoint in ('journey.practice','journey.practice_walk','journey.quiz','journey.memorize','journey.deck','journey.memo_game','journey.moods','journey.mood') %}
-{% set comunidade_on = request.blueprint in ('social','friends','events') or request.endpoint in ('prayer.groups','prayer.group','prayer.group_join') %}
+{# As cinco áreas: Início, Bíblia, Estudar, Orar e Comunidade. Cada área fica "acesa" nas páginas filhas:
+   Início (Hoje, Jornada, Conquistas), Estudar (Trilhas, Estudo com IA, Praticar, Memorizar, Quiz), Orar (sala,
+   diário, grupos de oração, Como estou hoje, O que estou passando), Comunidade (amigos, grupos, eventos).
+   data-tab marca o que já está na barra de abas do celular, para o painel do menu não repetir.
+   A Loja fica fora do topo do computador (lá ela é a sacola). #}
+{% set inicio_on = request.endpoint in ('reader','journey.hoje','journey.journey_page') or request.blueprint == 'achievements' %}
+{% set praticar_on = request.endpoint in ('journey.practice','journey.practice_walk','journey.quiz','journey.memorize','journey.deck','journey.memo_game') %}
+{% set orar_on = request.blueprint in ('prayer','helpme') or request.endpoint in ('journey.moods','journey.mood') %}
+{% set comunidade_on = request.blueprint in ('social','friends','events') %}
 {% set estudo_on = request.blueprint == 'study' or request.path == '/assinatura' %}
+{% set estudar_on = estudo_on or praticar_on or request.blueprint == 'reading_plans' %}
 {% macro nav_items(with_shop=True) %}
+  <a href="/" data-nav="inicio" data-tab {% if inicio_on %}aria-current="page"{% endif %}>Início</a>
   <a href="{{ url_for('bible.index') }}" data-nav="biblia" data-tab {% if request.blueprint in ('bible','bible_search','bible_notes') %}aria-current="page"{% endif %}>Bíblia</a>
-  <a href="{{ url_for('journey.hoje') }}" data-nav="hoje" data-tab {% if hoje_on %}aria-current="page"{% endif %}>Hoje</a>
-  <a href="{{ url_for('reading_plans.index') }}" data-nav="trilhas" {% if request.blueprint=='reading_plans' %}aria-current="page"{% endif %}>Trilhas</a>
-  <a href="{{ url_for('journey.practice') }}" data-nav="praticar" {% if not community_on() %}data-tab{% endif %} {% if praticar_on %}aria-current="page"{% endif %}>Praticar</a>
+  <a href="{{ url_for('reading_plans.index') }}" data-nav="estudar" data-tab {% if estudar_on %}aria-current="page"{% endif %}>Estudar</a>
+  <a href="{{ url_for('prayer.room') }}" data-nav="orar" data-tab {% if orar_on %}aria-current="page"{% endif %}>Orar</a>
   {% if community_on() %}<a href="{{ url_for('social.feed') }}" data-nav="comunidade" data-tab {% if comunidade_on %}aria-current="page"{% endif %}>Comunidade</a>{% endif %}
-  <a href="/estudo" data-nav="estudo" data-tab {% if estudo_on %}aria-current="page"{% endif %}>Estudo com IA</a>
   {% if with_shop %}<a href="{{ url_for('shop.home') }}" data-nav="loja" {% if request.blueprint=='shop' %}aria-current="page"{% endif %}>Loja{% if cart_count %} <span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>{% endif %}
 {% endmacro %}
 <!doctype html>
@@ -125,18 +128,27 @@
         <details class="mobile-nav site-menu"><summary aria-label="Menu do site">{{ icon('menu',19) }}<span>Menu</span></summary>
           <div class="menu-panel">
             <nav class="menu-group menu-destinations" aria-label="Áreas do site">
-              <a href="/" data-nav="inicio" data-tab {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>Início</a>
               {{ nav_items() }}
             </nav>
-            <nav class="menu-group" aria-label="Ferramentas">
-              <p class="menu-title">Ferramentas</p>
+            <nav class="menu-group" aria-label="Atalhos">
+              <p class="menu-title">Atalhos</p>
               <a href="{{ url_for('bible_search.index') }}" data-quick-open>{{ icon('search',17) }}Buscar no site e na Bíblia</a>
               <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('book',17) }}Índice da Bíblia</a>
-              <a href="{{ url_for('prayer.room') }}">{{ icon('heart',17) }}Orar</a>
+              <a href="/estudo" {% if estudo_on %}aria-current="page"{% endif %}>{{ icon('spark',17) }}Estudo com IA</a>
+              <a href="{{ url_for('journey.memorize') }}" {% if request.endpoint=='journey.memorize' %}aria-current="page"{% endif %}>{{ icon('layers',17) }}Memorizar</a>
+              <a href="{{ url_for('helpme.home') }}" {% if request.blueprint=='helpme' %}aria-current="page"{% endif %}>{{ icon('leaf',17) }}O que estou passando</a>
               {% if community_on() %}<a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>{{ icon('pin',17) }}Eventos</a>{% endif %}
-              {% if g.user %}<a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>{% endif %}
-              {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>{% endif %}
             </nav>
+            {% if g.user %}<nav class="menu-group" aria-label="Seus itens">
+              <p class="menu-title">Seus itens</p>
+              <a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>
+              <a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>
+              <a href="{{ url_for('study.history') }}" {% if request.endpoint=='study.history' %}aria-current="page"{% endif %}>{{ icon('spark',17) }}Histórico de estudos</a>
+              <a href="{{ url_for('prayer.journal') }}" {% if request.endpoint=='prayer.journal' %}aria-current="page"{% endif %}>{{ icon('quote',17) }}Diário de oração</a>
+              <a href="{{ url_for('prayer.groups') }}" {% if request.endpoint=='prayer.groups' %}aria-current="page"{% endif %}>{{ icon('users',17) }}Grupos de oração</a>
+              <a href="{{ url_for('journey.journey_page') }}" {% if request.endpoint=='journey.journey_page' %}aria-current="page"{% endif %}>{{ icon('trophy',17) }}Jornada e conquistas</a>
+              <a href="{{ url_for('shop.my_orders') }}" {% if request.endpoint=='shop.my_orders' %}aria-current="page"{% endif %}>{{ icon('bag',17) }}Meus pedidos</a>
+            </nav>{% endif %}
             <div class="menu-group" role="group" aria-label="Ajustes">
               <p class="menu-title">Ajustes</p>
               <div class="theme-choice" role="radiogroup" aria-label="Tema" data-theme-choice hidden>
@@ -182,12 +194,11 @@
   {# No celular, as cinco áreas principais ficam ao alcance do polegar. #}
 {% block tabbar %}
   <nav class="tabbar" aria-label="Áreas do site">
-    <a href="/" {% if request.endpoint=='reader' %}aria-current="page"{% endif %}>{{ icon('sun',22) }}<span>Início</span></a>
+    <a href="/" {% if inicio_on %}aria-current="page"{% endif %}>{{ icon('sun',22) }}<span>Início</span></a>
     <a href="{{ url_for('bible.index') }}" {% if request.blueprint in ('bible','bible_search','bible_notes') %}aria-current="page"{% endif %}>{{ icon('book',22) }}<span>Bíblia</span></a>
-    <a href="{{ url_for('journey.hoje') }}" {% if hoje_on %}aria-current="page"{% endif %}>{{ icon('flame',22) }}<span>Hoje</span></a>
-    {% if community_on() %}<a href="{{ url_for('social.feed') }}" {% if comunidade_on %}aria-current="page"{% endif %}>{{ icon('users',22) }}<span>Comunidade</span>{% if g.user %}{% set unread = site_unread() %}{% if unread %}<b class="tab-badge" aria-label="{{ unread }} aviso{{ 's' if unread > 1 }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}{% endif %}</a>
-    {% else %}<a href="{{ url_for('journey.practice') }}" {% if praticar_on %}aria-current="page"{% endif %}>{{ icon('target',22) }}<span>Praticar</span></a>{% endif %}
-    <a href="/estudo" {% if estudo_on %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudo IA</span></a>
+    <a href="{{ url_for('reading_plans.index') }}" {% if estudar_on %}aria-current="page"{% endif %}>{{ icon('spark',22) }}<span>Estudar</span></a>
+    <a href="{{ url_for('prayer.room') }}" {% if orar_on %}aria-current="page"{% endif %}>{{ icon('heart',22) }}<span>Orar</span></a>
+    {% if community_on() %}<a href="{{ url_for('social.feed') }}" {% if comunidade_on %}aria-current="page"{% endif %}>{{ icon('users',22) }}<span>Comunidade</span>{% if g.user %}{% set unread = site_unread() %}{% if unread %}<b class="tab-badge" aria-label="{{ unread }} aviso{{ 's' if unread > 1 }} não lido{{ 's' if unread > 1 }}">{{ unread if unread < 100 else '99+' }}</b>{% endif %}{% endif %}</a>{% endif %}
   </nav>
   {% endblock %}
   {# A sacola fica no cabeçalho. O botão flutuante só aparece dentro da loja, onde ajuda a fechar a compra. #}

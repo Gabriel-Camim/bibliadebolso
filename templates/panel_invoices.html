@@ -1,6 +1,6 @@
 {% extends "_panel.html" %}
 {% block panel %}
-<header class="pn-head"><h1>Faturas</h1><p>Cobranças da assinatura e pedidos da loja.</p></header>
+<header class="pn-head"><h1>Pagamentos e pedidos</h1><p>Cobranças da assinatura e pedidos da loja.</p></header>
 
 <article class="pn-card">
   <h2>Assinatura</h2>
@@ -21,7 +21,7 @@
     <label for="bo">Contratação</label>
     <select id="bo" name="order">{% for order in billing_orders %}<option value="{{ order.id }}">{{ order.created|billing_time }}{% if order.sub_status in ('canceled','incomplete_expired') %} · encerrada{% endif %}</option>{% endfor %}</select>
     {% else %}<input type="hidden" name="order" value="{{ billing_orders[0].id }}">{% endif %}
-    <button class="button secondary" type="submit">Recibos, cartão e cancelamento</button>
+    <button class="button secondary" type="submit">Gerenciar assinatura</button>
   </form>
   <p class="pn-small">O portal da Stripe tem os recibos em PDF e permite trocar o cartão ou cancelar.</p>
   {% endif %}

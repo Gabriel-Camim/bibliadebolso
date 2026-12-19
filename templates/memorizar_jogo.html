@@ -2,6 +2,7 @@
 {% block title %}Jogos de memorização · bibliadebolso.com{% endblock %}
 {% block content %}
 <div class="memo-stage">
+  {% include '_estudar_nav.html' %}
   <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Memorização</span><h1>Jogos</h1>
     <p>Três jeitos rápidos de fixar versículos. Jogar uma vez por modo no dia soma pontos na sua jornada.</p></div>
     <a class="button secondary" href="{{ url_for('journey.memorize') }}">Revisão com lacunas</a></div>

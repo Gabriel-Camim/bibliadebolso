@@ -32,7 +32,7 @@ SITE_PAGES = (
     ("Trilhas de leitura", "reading_plans.index", "Planos de leitura por tema."),
     ("Bíblia", "bible.index", "Ler a Bíblia por livro e capítulo."),
     ("Buscar na Bíblia", "bible_search.index", "Procurar palavras e referências."),
-    ("Estudo guiado com IA", "study.index", "Perguntar sobre uma passagem."),
+    ("Estudo com IA", "study.index", "Perguntar sobre uma passagem."),
     ("Sala de oração", "prayer.room", "Orar junto com a comunidade."),
     ("Comunidade", "social.feed", "O feed da rede."),
     ("Comunidades e páginas", "social.groups", "Grupos para participar."),

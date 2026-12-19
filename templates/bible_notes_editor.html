@@ -7,7 +7,7 @@
   data-note-readonly="{{ 'true' if g.user.disabled else 'false' }}">
   <form id="bible-note-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <header class="note-editor-top"><span>{{ icon('bookmark',18) }} Marca-páginas</span>
+    <header class="note-editor-top"><span>{{ icon('bookmark',18) }} Marcação</span>
       <button type="button" data-note-close aria-label="Fechar marca-página">{{ icon('close',18) }}</button>
     </header>
     <h2 id="note-editor-title">Marcar passagem</h2>

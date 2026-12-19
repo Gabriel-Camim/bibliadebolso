@@ -534,6 +534,19 @@ document.addEventListener("focusin", event => {
   } catch {}
 })();
 
+// Faixas de abas roláveis (data-scroll-current): a aba atual aparece na tela, mesmo quando fica no fim da faixa.
+document.querySelectorAll("[data-scroll-current]").forEach(strip => {
+  const on = strip.querySelector("[aria-current]");
+  if (!on || strip.scrollWidth <= strip.clientWidth) return;
+  strip.scrollLeft = Math.max(0, on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
+});
+
+// Formulários de filtro (data-submit-on-change): escolher numa lista já filtra; o botão fica só para quem não tem JavaScript.
+document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
+  form.querySelectorAll("[data-hide-with-js]").forEach(b => { b.hidden = true; });
+  form.addEventListener("change", () => form.requestSubmit ? form.requestSubmit() : form.submit());
+});
+
 /* ── share_sheet.js ── */
 /* Folha única de Compartilhar. Qualquer botão com [data-share-sheet] (ou uma chamada a window.shareSheet({...}))
    abre as mesmas opções: publicar no meu feed, mandar por mensagem a um amigo, WhatsApp, copiar o link e os outros apps do aparelho.
@@ -834,12 +847,26 @@ document.addEventListener("focusin", event => {
     try {
       const result = await post("/hoje/li", {});
       toast(result.gained ? "Leitura registrada: +" + result.gained + " pontos." : "Leitura já registrada hoje.");
-      location.reload();
+      // Sem recarregar: no Início, recarregar sortearia outro versículo.
+      const badge = document.createElement("span");
+      badge.className = "done-badge";
+      badge.textContent = "✓ Lido hoje";
+      button.replaceWith(badge);
+      const quest = document.querySelector('[data-quest="read"]');
+      if (quest && !quest.classList.contains("is-done")) {
+        quest.classList.add("is-done");
+        const ring = document.querySelector(".hoje-quests .ring");
+        const label = ring?.querySelector("strong");
+        const n = label ? Math.min(3, parseInt(label.textContent, 10) + 1) : 0;
+        if (label) { label.textContent = n + "/3"; ring.style.setProperty("--p", Math.round(n * 100 / 3)); }
+      }
     } catch { button.disabled = false; toast("Não foi possível registrar agora."); }
   });
 
-  // Adicionar ao baralho sem sair da página
-  document.querySelectorAll("form[data-memo-add]").forEach(form => form.addEventListener("submit", async event => {
+  // Adicionar ao baralho sem sair da página. Por delegação: a Bíblia troca de folha sem recarregar.
+  document.addEventListener("submit", async event => {
+    const form = event.target.closest?.("form[data-memo-add]");
+    if (!form) return;
     event.preventDefault();
     const button = form.querySelector("button");
     button.disabled = true;
@@ -852,7 +879,15 @@ document.addEventListener("focusin", event => {
       button.textContent = data.added ? "No baralho ✓" : "Já no baralho";
       if (data.added) { toast("Versículo guardado para memorizar: +5 pontos."); window.dispatchEvent(new CustomEvent("biblia:sound", {detail: "spark"})); }
     } catch { button.disabled = false; form.submit(); }
-  }));
+  });
+
+  // Copiar um versículo (texto e referência) declarado no HTML: data-copy-verse="texto — referência"
+  document.addEventListener("click", async event => {
+    const button = event.target.closest?.("[data-copy-verse]");
+    if (!button) return;
+    try { await navigator.clipboard.writeText(button.dataset.copyVerse); toast("Versículo copiado."); }
+    catch { prompt("Copie:", button.dataset.copyVerse); }
+  });
 
   // Memorizar o versículo que está na tela da página inicial
   document.querySelector("[data-memo-current]")?.addEventListener("click", async event => {

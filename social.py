@@ -919,6 +919,10 @@ def edit_profile():
                 db.execute("UPDATE user_profiles SET handle=?, display_name=?, bio=?, city=?, church=?, updated_at=? WHERE user_id=?",
                            (handle, name, _text(request.form.get("bio"), 280), _text(request.form.get("city"), 60),
                             _text(request.form.get("church"), 80), _now(), user["id"]))
+                # Um editor de perfil só: os campos que antes viviam só em /conta/perfil também ficam aqui.
+                for field, size in (("denomination", 60), ("favorite_verse", 120)):
+                    if field in request.form:
+                        db.execute(f"UPDATE user_profiles SET {field}=? WHERE user_id=?", (_text(request.form.get(field), size), user["id"]))
             friends.save_prefs(db, user["id"], request.form)
             if request.form.get("email_mode"):
                 social_mail.save_prefs(db, user["id"], request.form)
@@ -1424,3 +1428,9 @@ import moderation  # noqa: E402  (denúncias para a equipe certa, suspensão e s
 import hoje_social  # noqa: E402  (o versículo do dia vivido com amigos e grupos)
 import timeline  # noqa: E402  (temas, menções, repostar, citar, enquetes e novidades por comunidade)
 import stories  # noqa: E402  (stories de 24 horas: foto, frase ou versículo)
+
+
+def group_section(db, grp):
+    """Seção acesa no menu da comunidade para as páginas de um grupo: Igrejas quando ele é uma igreja."""
+    from churches import profile
+    return "igrejas" if profile(db, grp["id"]) else "grupos"

@@ -403,16 +403,23 @@ def _since_yesterday(user, yesterday_kinds, note_rows, prayer_rows):
 def hoje():
     verse = daily_verse()
     user = current_user()
+    return render_template("hoje.html", verse=verse, prayer=daily_prayer(), moods=MOODS, today=today(), **hoje_context(user))
+
+
+def hoje_context(user, extra=()):
+    """Painel de Hoje (missões, semana, trilha, desde ontem), usado em /hoje e no Início.
+    extra: consultas a mais que viajam na mesma ida ao banco; os resultados voltam em "extra_rows"."""
     state = {"read": False, "quiz": False, "memo": False, "bonus": False}
     due = 0
     total_cards = 0
     week = trail = None
     note_rows = prayer_rows = None
+    extra_rows = []
     yesterday_kinds = set()
     if user:
         # Tudo o que o painel precisa em UMA ida ao banco; os eventos vêm do resumo, que o cabeçalho já carrega.
         now = int(time.time())
-        card_rows, mark_rows, note_rows, prayer_rows = query_many(get_db(), [
+        card_rows, mark_rows, note_rows, prayer_rows, *extra_rows = query_many(get_db(), [
             ("SELECT coalesce(sum(due_day<=?),0), count(*) FROM memo_cards WHERE user_id=?", (today().isoformat(), user["id"])),
             ("SELECT plan_slug, reading_key FROM reading_plan_days WHERE user_id=?", (user["id"],)),
             ("SELECT id, title FROM notebook_pages WHERE user_id=? AND updated>=? ORDER BY updated DESC LIMIT 1",
@@ -422,7 +429,7 @@ def hoje():
                 JOIN prayer_groups pg ON pg.id=r.group_id JOIN users u ON u.id=r.user_id
                 WHERE r.answered_at IS NULL AND r.user_id<>? AND r.created_at>=?
                   AND NOT EXISTS(SELECT 1 FROM prayer_prayed p WHERE p.request_id=r.id AND p.user_id=?)
-                ORDER BY r.created_at DESC LIMIT 2""", (user["id"], user["id"], now - 7 * 86400, user["id"]))])
+                ORDER BY r.created_at DESC LIMIT 2""", (user["id"], user["id"], now - 7 * 86400, user["id"])), *extra])
         journal = summary()
         events = journal["events"]
         todays, yesterdays = today().isoformat(), (today() - timedelta(days=1)).isoformat()
@@ -434,9 +441,8 @@ def hoje():
                 "rest_left": journal["rest_left"], "xp": journal["xp"], "ever": bool(events)}
         trail = _trail_in_progress(mark_rows.fetchall(), events)
     done = sum(state[k] for k in ("read", "quiz", "memo"))
-    return render_template("hoje.html", verse=verse, prayer=daily_prayer(), state=state, done=done,
-                           due=due, total_cards=total_cards, moods=MOODS, today=today(), week=week, trail=trail,
-                           since=_since_yesterday(user, yesterday_kinds, note_rows, prayer_rows))
+    return dict(state=state, done=done, due=due, total_cards=total_cards, week=week, trail=trail,
+                since=_since_yesterday(user, yesterday_kinds, note_rows, prayer_rows), extra_rows=extra_rows)
 
 
 @bp.post("/hoje/li")
