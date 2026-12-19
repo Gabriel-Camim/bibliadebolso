@@ -227,6 +227,9 @@
       question.value = "";
       question.readOnly = false;
       form.querySelector("[type=submit]").disabled = false;
+      form.querySelector("[type=submit]").hidden = false;
+      const stopButton = form.querySelector("[data-stop]");
+      if (stopButton) stopButton.hidden = true;
       form.querySelector("#chat-error").hidden = true;
       fitComposer();
     }
