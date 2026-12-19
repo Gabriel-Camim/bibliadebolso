@@ -246,8 +246,10 @@ code {background:var(--surface-3);padding:.1em .4em;border-radius:.3rem;font-siz
   .tabbar a[aria-current] {color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
   :root[data-theme="night"] .tabbar a[aria-current] {color:var(--gold-ink)}
   .tabbar a[aria-current] svg {transform:translateY(-1px) scale(1.06)}
-  body:has(.chat-desk) .tabbar {display:none}
-  body:has(.chat-desk) .main-shell {margin-bottom:0}
+  /* Estudo com IA: a barra fica visível; só sai do caminho enquanto a pessoa digita (teclado aberto). */
+  body:has(.chat-desk) .main-shell {margin-bottom:calc(4.6rem + env(safe-area-inset-bottom))}
+  body:has(.chat-composer :focus) .tabbar {display:none}
+  body:has(.chat-composer :focus) .main-shell {margin-bottom:0}
 }
 @media (min-width:48.01rem) and (max-width:68rem) {
   .main-nav,.admin-shortcut {display:none}

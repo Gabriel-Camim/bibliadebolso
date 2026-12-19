@@ -56,10 +56,10 @@ class NavigationTest(unittest.TestCase):
         tabbar = page.split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Comunidade</span>", tabbar)
         self.assertNotIn("<span>Praticar</span>", tabbar)
-        # sem comunidade, a barra fica com as outras quatro áreas
+        # sem comunidade, Praticar volta para a barra de abas
         self.set_community(False)
         tabbar = self.ana.get("/hoje").get_data(as_text=True).split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
-        self.assertIn("<span>Estudar</span>", tabbar)          # Praticar fica dentro de Estudar
+        self.assertIn("<span>Praticar</span>", tabbar)
         self.assertNotIn("Comunidade", tabbar)
 
     def test_community_keeps_the_site_tabbar(self):
@@ -77,7 +77,7 @@ class NavigationTest(unittest.TestCase):
 
     def test_achievements_light_up_the_today_tab(self):
         page = self.ana.get("/jornada/conquistas").get_data(as_text=True)
-        self.assertIn('data-nav="inicio" data-tab aria-current="page"', page)
+        self.assertIn('data-nav="hoje" data-tab aria-current="page"', page)
 
     def test_group_post_goes_back_to_its_group(self):
         page = self.guest.get("/comunidade/p/1").get_data(as_text=True)

@@ -159,9 +159,10 @@
 .archive-privacy p { margin:.5rem 0; }
 @media (max-width:800px) {
   .main-shell:has(.chat-desk) { width:100%;margin:.15rem 0 .9rem; }
-  .chat-desk { grid-template-columns:minmax(0,1fr); height:calc(100dvh - 4.5rem); min-height:29rem; max-height:none; border-inline:none;border-radius:0; }
+  .chat-desk { grid-template-columns:minmax(0,1fr); height:calc(100dvh - 4.5rem - 4.6rem - env(safe-area-inset-bottom)); min-height:24rem; max-height:none; border-inline:none;border-radius:0; }
   .chat-bar { padding:.54rem 1rem;gap:.5rem; }
   .chat-rail { position:absolute;inset:0 auto 0 0;width:min(82%,18.5rem);z-index:5;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease, visibility .22s; }
+  body:has(.chat-composer :focus) .chat-desk { height:calc(100dvh - 4.5rem); }
   .chat-desk.menu-open .chat-rail { transform:none;visibility:visible; }
   .chat-scrim { display:block;position:absolute;inset:0;z-index:4;background:#23281dcc; }
   .chat-hamburger,.rail-close { display:grid;place-items:center;width:2.35rem;height:2.35rem;flex:none;border-radius:6px;background:transparent;color:var(--forest); }
