@@ -405,7 +405,7 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
              "igreja_cargo": "registrou o seu cargo na igreja",
              "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
-             "evento_cancelado": "foi cancelado pela organização.",
+             "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
              "denuncia_ok": "A equipe analisou a sua denúncia e retirou o conteúdo. Obrigado por cuidar da comunidade.",
              "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
              "hoje_amem": "disse Amém à sua reflexão de hoje"}

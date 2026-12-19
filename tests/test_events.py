@@ -166,6 +166,102 @@ if __name__ == "__main__":
     unittest.main()
 
 
+class AgendaAndInvitesTest(EventsTest):
+    def befriend(self, a, b):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO friendships(a,b,requested_by,status,created,accepted) VALUES(?,?,?,'amigos',1,1)", (min(a, b), max(a, b), a))
+
+    def make(self, client=None, **kw):
+        (client or self.ana).post("/eventos/novo", data=self.form(**kw))
+        with self.app.app_context():
+            return get_db().execute("SELECT max(id) FROM events").fetchone()[0]
+
+    def test_agenda_lists_confirmed_interested_and_organized(self):
+        self.enable()
+        self.assertEqual(self.guest.get("/eventos/agenda").status_code, 302)
+        culto = self.make(self.ana, title="Culto de celebração")
+        estudo = self.make(self.ana, title="Estudo de Romanos")
+        self.make(self.ana, title="Evento que o Beto ignora")
+        self.beto.post(f"/eventos/{culto}/presenca", data={"csrf_token": "tok", "status": "vou"})
+        self.beto.post(f"/eventos/{estudo}/presenca", data={"csrf_token": "tok", "status": "talvez"})
+        when = datetime.now(BRT) + timedelta(days=2)
+        month = when.strftime("%Y-%m")
+        page = self.beto.get(f"/eventos/agenda?mes={month}").get_data(as_text=True)
+        self.assertIn("Culto de celebração", page)
+        self.assertIn("Estudo de Romanos", page)
+        self.assertNotIn("Evento que o Beto ignora", page)
+        self.assertIn('class="ag-tag ag-vou">Vou', page)
+        self.assertIn('class="ag-tag ag-talvez">Tenho interesse', page)
+        self.assertIn(f'href="#dia-{when.day}"', page)                      # o dia aparece marcado no calendário
+        self.assertIn("Seu próximo evento", page)
+        only = self.beto.get(f"/eventos/agenda?mes={month}&filtro=talvez").get_data(as_text=True)
+        self.assertIn('<li class="ag-item', only)
+        self.assertNotIn("Culto de celebração", only.split('class="ag-days"')[1])
+        mine = self.ana.get(f"/eventos/agenda?mes={month}").get_data(as_text=True)      # quem organiza vê os seus
+        self.assertEqual(mine.count('<li class="ag-item'), 3)
+        empty = self.beto.get("/eventos/agenda?mes=2021-01").get_data(as_text=True)
+        self.assertIn("Nada marcado em janeiro", empty)
+        self.assertEqual(self.beto.get("/eventos/agenda?mes=1999-01").status_code, 404)
+        self.assertIn("Minha agenda", self.beto.get("/eventos").get_data(as_text=True))
+
+    def test_friends_are_invited_once_and_see_the_invitation(self):
+        self.enable()
+        self.befriend(2, 3)
+        event = self.make(self.ana)
+        page = self.ana.get(f"/eventos/{event}").get_data(as_text=True)
+        self.assertIn("Convidar amigos da comunidade", page)
+        self.assertIn('name="amigo" value="3"', page)
+        for _ in range(2):                                                    # repetir não manda outro aviso
+            self.ana.post(f"/eventos/{event}/convidar", data={"csrf_token": "tok", "amigo": ["3", "1", "abc"]})   # 1 não é amigo
+        with self.app.app_context():
+            db = get_db()
+            self.assertEqual([tuple(r) for r in db.execute("SELECT from_id, to_id FROM event_invites")], [(2, 3)])
+            self.assertEqual([tuple(r) for r in db.execute("SELECT user_id, kind, actor_id, ref FROM notifications WHERE kind='evento_convite'")],
+                             [(3, "evento_convite", 2, event)])
+        self.assertIn("convidou você para este evento", self.beto.get(f"/eventos/{event}").get_data(as_text=True))
+        agenda = self.beto.get("/eventos/agenda").get_data(as_text=True)
+        self.assertIn("Convite para você", agenda)
+        self.assertIn("Ana convidou você", agenda)
+        notes = self.beto.get("/comunidade/avisos").get_data(as_text=True)
+        self.assertIn("convidou você para o evento", notes)
+        self.assertIn("responder ao convite", notes)
+        self.beto.post(f"/eventos/{event}/presenca", data={"csrf_token": "tok", "status": "vou"})
+        self.assertNotIn("Convite para você", self.beto.get("/eventos/agenda").get_data(as_text=True))    # respondido
+        self.assertIn('value="3" disabled', self.ana.get(f"/eventos/{event}").get_data(as_text=True))
+
+    def test_no_invites_for_a_cancelled_event_or_from_a_blocked_friend(self):
+        self.enable()
+        self.befriend(2, 3)
+        event = self.make(self.ana)
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO user_blocks(blocker_id,blocked_id,created) VALUES(3,2,1)")
+        self.ana.post(f"/eventos/{event}/convidar", data={"csrf_token": "tok", "amigo": "3"})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM event_invites").fetchone()[0], 0)
+            with get_db() as db:
+                db.execute("DELETE FROM user_blocks")
+        self.ana.post(f"/eventos/{event}/cancelar", data={"csrf_token": "tok"})
+        self.ana.post(f"/eventos/{event}/convidar", data={"csrf_token": "tok", "amigo": "3"})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM event_invites").fetchone()[0], 0)
+
+    def test_calendar_file_hides_the_private_address(self):
+        self.enable()
+        event = self.make(self.ana, privacy="confirmados")
+        body = self.guest.get(f"/eventos/{event}.ics")
+        self.assertEqual(body.mimetype, "text/calendar")
+        text = body.get_data(as_text=True)
+        self.assertIn("SUMMARY:Estudo de Romanos", text)
+        self.assertIn("LOCATION:Centro\\, Joinville", text)
+        self.assertNotIn("Rua das Flores", text)
+        self.beto.post(f"/eventos/{event}/presenca", data={"csrf_token": "tok", "status": "vou"})
+        self.assertIn("Rua das Flores", self.beto.get(f"/eventos/{event}.ics").get_data(as_text=True))
+
+
 class StagingTest(unittest.TestCase):
     def test_inert_without_flag_and_seeds_with_it(self):
         import os, tempfile, pathlib

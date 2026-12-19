@@ -8,6 +8,7 @@
 <article class="ev ev-detail">
   <p class="ev-back"><a href="{{ url_for('events.index') }}">← Todos os eventos</a></p>
   {% if e.cancelled %}<p class="notice">Este evento foi cancelado pelo organizador.</p>{% elif e.hidden %}<p class="notice">Este evento está oculto para o público.</p>{% elif finished %}<p class="notice">Este evento já aconteceu.</p>{% endif %}
+  {% if invited_by %}<p class="ev-invited">{{ icon('heart',16) }} {{ invited_by[:2]|join(' e ') }}{% if invited_by|length > 2 %} e mais {{ invited_by|length - 2 }}{% endif %} {{ 'convidou' if invited_by|length == 1 else 'convidaram' }} você para este evento.</p>{% endif %}
   <header class="ev-head"><div>
     <p class="eyebrow">{{ icon('calendar',16) }} {{ categories.get(e.category, 'Outro')|upper }}</p>
     <h1>{{ e.title }}</h1>
@@ -45,7 +46,7 @@
     </div>
     <aside class="ev-side">
       <section class="ev-card" aria-label="Presença">
-        <h2>{{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% if maybe %} · {{ maybe }} talvez{% endif %}{% if e.capacity %} · {{ e.capacity }} vaga{{ '' if e.capacity == 1 else 's' }}{% endif %}</h2>
+        <h2>{{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% if maybe %} · {{ maybe }} com interesse{% endif %}{% if e.capacity %} · {{ e.capacity }} vaga{{ '' if e.capacity == 1 else 's' }}{% endif %}</h2>
         {% if e.capacity %}{% set left = e.capacity - e.going %}<p class="ev-seats{{ ' is-full' if left <= 0 }}"><span class="ev-seatbar" aria-hidden="true"><b style="width:{{ [100, (100 * e.going / e.capacity)|round|int]|min }}%"></b></span>
           {% if left > 0 %}{{ left }} vaga{{ '' if left == 1 else 's' }} livre{{ '' if left == 1 else 's' }}{% else %}Vagas esgotadas{% if e.waiting %} · {{ e.waiting }} na lista de espera{% endif %}{% endif %}</p>{% endif %}
         {% if mine == 'espera' %}<p class="ev-wait">{{ icon('clock',15) }} Você é o {{ position }}º da lista de espera. Se abrir uma vaga, sua presença é confirmada e você recebe um aviso.</p>{% endif %}
@@ -56,13 +57,38 @@
             {% if mine == 'espera' %}<button class="button secondary" name="status" value="nao">Sair da lista de espera</button>
             {% else %}
             <button class="button {{ 'primary' if mine == 'vou' else 'secondary' }}" name="status" value="vou">{{ 'Eu vou ✓' if mine == 'vou' else ('Entrar na lista de espera' if full else 'Eu vou') }}</button>
-            <button class="button {{ 'primary' if mine == 'talvez' else 'secondary' }}" name="status" value="talvez">{{ 'Talvez ✓' if mine == 'talvez' else 'Talvez' }}</button>
+            <button class="button {{ 'primary' if mine == 'talvez' else 'secondary' }}" name="status" value="talvez">{{ 'Tenho interesse ✓' if mine == 'talvez' else 'Tenho interesse' }}</button>
             {% if mine %}<button class="button secondary" name="status" value="nao">Remover</button>{% endif %}{% endif %}
           </form>
           {% else %}<p><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para confirmar presença</a></p>{% endif %}
         {% endif %}
-        <button type="button" class="button secondary" data-share-sheet data-kind="Evento" data-title="{{ e.title }}" data-text="{{ quando(e.starts_at) }} · {{ e.place }}" data-url="{{ url_for('events.detail', event_id=e.id) }}">{{ icon('share',16) }} Compartilhar</button>
+        {% if mine and g.user %}<p class="ev-links"><a href="{{ url_for('events.agenda') }}">Ver na minha agenda</a>{% if not e.cancelled %} · <a href="{{ url_for('events.ics', event_id=e.id) }}">Adicionar ao calendário do celular</a>{% endif %}</p>{% endif %}
       </section>
+      {% if not e.cancelled and not finished and not e.hidden %}
+      <section class="ev-card ev-invite" id="convidar" aria-labelledby="ev-inv-t">
+        <h2 id="ev-inv-t">Chame alguém para ir com você</h2>
+        <div class="ev-invite-actions">
+          <button type="button" class="button primary" data-share-sheet data-kind="Evento" data-title="{{ e.title }}" data-text="{{ quando(e.starts_at) }} · {{ 'Online' if e.online else e.place }}" data-message="{{ e.title }}&#10;{{ quando(e.starts_at) }} · {{ 'Online' if e.online else e.place }}&#10;Vamos juntos?" data-url="{{ url_for('events.detail', event_id=e.id) }}">{{ icon('share',16) }} Compartilhar</button>
+        </div>
+        <p class="ev-hint">Publique no seu feed, mande por mensagem ou envie pelo WhatsApp.</p>
+        {% if friends_list %}
+        <details class="ev-friends"{% if request.args.get('convidar') %} open{% endif %}>
+          <summary>{{ icon('user',16) }} Convidar amigos da comunidade</summary>
+          <form method="post" action="{{ url_for('events.invite', event_id=e.id) }}" data-invite-form><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            {% if friends_list|length > 6 %}<label class="visually-hidden" for="ev-friend-q">Procurar amigo</label><input id="ev-friend-q" type="search" placeholder="Procurar amigo" data-invite-filter autocomplete="off">{% endif %}
+            <ul class="ev-friend-list">{% for f in friends_list %}
+              <li data-name="{{ f.name|lower }}"><label><input type="checkbox" name="amigo" value="{{ f.id }}"{% if f.invited or f.going in ('vou','espera') %} disabled{% endif %}>
+                <span>{{ f.name }}</span>
+                {% if f.going == 'vou' %}<small>já vai</small>{% elif f.going == 'espera' %}<small>na lista de espera</small>{% elif f.invited %}<small>convidado</small>{% elif f.going == 'talvez' %}<small>tem interesse</small>{% endif %}</label></li>
+            {% endfor %}</ul>
+            <button class="button secondary">Enviar convite</button>
+            <p class="ev-hint">Cada amigo recebe um aviso no sino, uma única vez.</p>
+          </form>
+        </details>
+        {% elif g.user %}<p class="ev-hint">Você ainda não tem amigos na comunidade. <a href="{{ url_for('friends.friends_page') }}">Encontrar pessoas</a></p>
+        {% endif %}
+      </section>
+      {% endif %}
       {% if series|length > 1 %}<section class="ev-card" aria-label="Próximas datas">
         <h2>Próximas datas</h2>
         <ul class="ev-dates">{% for d in series %}<li>{% if d.id == e.id %}<strong aria-current="page">{{ quando(d.starts_at) }}</strong>{% else %}<a href="{{ url_for('events.detail', event_id=d.id) }}">{{ quando(d.starts_at) }}</a>{% endif %}{% if d.cancelled %} <small>cancelada</small>{% endif %}</li>{% endfor %}</ul>

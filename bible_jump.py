@@ -128,6 +128,7 @@ SHORTCUTS = (
     ("Como você está hoje?", "journey.moods", "humor ansioso triste alegre sentimento"),
     ("Estudo com IA", "study.index", "ia guia perguntar chat estudar"),
     ("Ambiente de oração", "prayer.room", "orar oracao vela silencio"),
+    ("Minha agenda de eventos", "events.agenda", "agenda eventos presenca calendario convites"),
     ("Diário de oração", "prayer.journal", "pedidos gratidao oracao diario"),
     ("Minha jornada", "journey.journey_page", "sequencia nivel pontos jornada"),
     ("Conquistas", "achievements.page", "medalhas conquistas trofeus"),

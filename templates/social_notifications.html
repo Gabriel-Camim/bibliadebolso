@@ -12,6 +12,9 @@
       {% elif n.kind == 'hoje_amem' %}<div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}
         <div class="sp-who"><span>{% if n.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=n.handle) }}">{{ n.name }}</a>{% else %}<strong>{{ n.name }}</strong>{% endif %} {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('journey.hoje') }}#hoje-amigos">ver no Hoje</a></span></div></div></li>
+      {% elif n.kind == 'evento_convite' %}<div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}
+        <div class="sp-who"><span>{% if n.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=n.handle) }}">{{ n.name }}</a>{% else %}<strong>{{ n.name }}</strong>{% endif %} {{ n.text }} <a class="sp-name" href="{{ url_for('events.detail', event_id=n.ref) }}">{{ n.event_title or 'da comunidade' }}</a></span>
+          <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('events.detail', event_id=n.ref) }}">responder ao convite</a></span></div></div></li>
       {% elif n.kind.startswith('evento') %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('calendar', 20) }}</span>
         <div class="sp-who"><span>O evento <a class="sp-name" href="{{ url_for('events.detail', event_id=n.ref) }}">{{ n.event_title or 'que você marcou' }}</a> {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('events.detail', event_id=n.ref) }}">ver evento</a></span></div></div></li>{% else %}<div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}

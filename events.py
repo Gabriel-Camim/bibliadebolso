@@ -13,7 +13,7 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import requests
-from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, current_app, flash, jsonify, redirect, render_template, request, url_for
 
 from accounts import _is_owner, current_user, login_required
 from community import gate, report, REPORT_REASONS
@@ -56,6 +56,14 @@ def init_events(db):
             db.execute(f"ALTER TABLE events ADD COLUMN {column} {ddl}")
     if "reminded" not in {r["name"] for r in db.execute("PRAGMA table_info(event_rsvps)")}:
         db.execute("ALTER TABLE event_rsvps ADD COLUMN reminded INTEGER NOT NULL DEFAULT 0")
+    # Convite de um amigo para um evento: um por pessoa convidada, por quem convidou.
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS event_invites (
+            event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE, from_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            to_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, created INTEGER NOT NULL, PRIMARY KEY(event_id, from_id, to_id)
+        );
+        CREATE INDEX IF NOT EXISTS event_invites_to ON event_invites(to_id, event_id);
+    """)
     db.execute("CREATE INDEX IF NOT EXISTS events_series ON events(series_id, starts_at)")
     db.execute("CREATE INDEX IF NOT EXISTS events_group ON events(group_id, starts_at)")
 
@@ -274,6 +282,89 @@ def index():
     return render_template("events.html", mode=request.args.get("modo", ""), events=rows, categories=CATEGORIES, quando=quando, cat=request.args.get("cat", ""),
                            when=request.args.get("quando", ""), map=_map_attrs(), q=request.args.get("q", ""), org=request.args.get("org", ""),
                            meus=bool(request.args.get("meus")))
+
+
+# ───────────────────────── Minha agenda ─────────────────────────
+
+MONTH_NAMES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
+STATUS_LABEL = {"vou": "Vou", "talvez": "Tenho interesse", "espera": "Lista de espera", "organizo": "Organizo"}
+_MINE = _SELECT.replace(" FROM events e JOIN users u", ", my.status AS my_status FROM events e JOIN users u", 1) + \
+    " LEFT JOIN event_rsvps my ON my.event_id=e.id AND my.user_id=?"
+assert "my_status" in _MINE
+
+
+def _month_bounds(year, month):
+    start = datetime(year, month, 1, tzinfo=BRT)
+    end = datetime(year + (month == 12), month % 12 + 1, 1, tzinfo=BRT)
+    return start, end
+
+
+def _mark(row, user_id):
+    """Como este evento entra na agenda da pessoa: a presença dela ou, sem presença, o fato de organizar."""
+    return row["my_status"] if row["my_status"] in ("vou", "talvez", "espera") else ("organizo" if row["user_id"] == user_id else "")
+
+
+def my_events(db, user_id, start_ts, end_ts, only=""):
+    """Eventos da pessoa num intervalo: os que confirmou, marcou interesse, espera vaga ou organiza."""
+    rows = db.execute(_MINE + """ WHERE e.hidden=0 AND e.starts_at>=? AND e.starts_at<?
+                                 AND (my.status IN ('vou','talvez','espera') OR e.user_id=?) ORDER BY e.starts_at LIMIT 300""",
+                      (user_id, start_ts, end_ts, user_id)).fetchall()
+    items = [dict(r, mark=_mark(r, user_id)) for r in rows]
+    return [i for i in items if not only or i["mark"] == only]
+
+
+def pending_invites(db, user_id, limit=20):
+    """Convites de amigos para eventos que ainda vão acontecer e que a pessoa não respondeu."""
+    rows = db.execute("""SELECT e.id, e.title, e.starts_at, e.place, e.online, i.created,
+                                COALESCE(NULLIF(pr.display_name,''), u.name) AS inviter
+                         FROM event_invites i JOIN events e ON e.id=i.event_id JOIN users u ON u.id=i.from_id AND u.disabled=0
+                         LEFT JOIN user_profiles pr ON pr.user_id=i.from_id
+                         WHERE i.to_id=? AND e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?)>=?
+                           AND NOT EXISTS (SELECT 1 FROM event_rsvps r WHERE r.event_id=e.id AND r.user_id=i.to_id)
+                         ORDER BY e.starts_at, i.created LIMIT 120""", (user_id, DEFAULT_LEN, _now())).fetchall()
+    grouped = {}
+    for r in rows:
+        item = grouped.setdefault(r["id"], dict(r, inviters=[]))
+        item["inviters"].append((r["inviter"] or "").split(" ")[0])
+    return list(grouped.values())[:limit]
+
+
+@bp.get("/eventos/agenda")
+@login_required
+def agenda():
+    gate()
+    db = get_db()
+    user = current_user()
+    today = datetime.now(BRT)
+    match = re.fullmatch(r"(\d{4})-(\d{2})", request.args.get("mes", ""))
+    year, month = (int(match[1]), int(match[2])) if match else (today.year, today.month)
+    if not (2020 <= year <= today.year + 3 and 1 <= month <= 12):
+        abort(404)
+    only = request.args.get("filtro", "")
+    only = only if only in STATUS_LABEL else ""
+    start, end = _month_bounds(year, month)
+    everything = my_events(db, user["id"], int(start.timestamp()), int(end.timestamp()))
+    items = [i for i in everything if not only or i["mark"] == only]
+    by_day = {}
+    for item in items:
+        by_day.setdefault(datetime.fromtimestamp(item["starts_at"], BRT).day, []).append(item)
+    # Grade do mês, começando no domingo. Cada célula: (dia ou None, eventos do dia).
+    lead = (start.weekday() + 1) % 7
+    days_in_month = (end - timedelta(days=1)).day
+    cells = [None] * lead + list(range(1, days_in_month + 1))
+    cells += [None] * (-len(cells) % 7)
+    weeks = [[(d, by_day.get(d, []) if d else []) for d in cells[i:i + 7]] for i in range(0, len(cells), 7)]
+    prev_m = (start - timedelta(days=1))
+    now = _now()
+    upcoming = [i for i in my_events(db, user["id"], now - DEFAULT_LEN, now + 366 * 86400) if not i["cancelled"] and _end(i) >= now]
+    counts = {key: sum(1 for i in everything if i["mark"] == key) for key in STATUS_LABEL}
+    return render_template("events_agenda.html", weeks=weeks, by_day=by_day, items=items, year=year, month=month, month_name=MONTH_NAMES[month - 1],
+                           prev=f"{prev_m.year}-{prev_m.month:02d}", next=f"{end.year}-{end.month:02d}",
+                           this_month=f"{today.year}-{today.month:02d}", is_current=(year, month) == (today.year, today.month),
+                           today=today.day if (year, month) == (today.year, today.month) else None, only=only, labels=STATUS_LABEL, counts=counts,
+                           total=len(everything), next_event=upcoming[0] if upcoming else None, invites=pending_invites(db, user["id"]),
+                           quando=quando, now=now, end_of=_end, section="eventos",
+                           hour=lambda ts: quando(ts).split(" · ")[1], weekday=lambda ts: _DOW[datetime.fromtimestamp(ts, BRT).weekday()])
 
 
 @bp.get("/eventos/dados")
@@ -508,9 +599,16 @@ def detail(event_id):
     embed = video_embed(event["live_ref"]) if event["live_ref"] else None
     import gallery
     photos = gallery.preview(db, "evento", event_id, limit=3)
+    open_now = not event["cancelled"] and not event["hidden"] and _end(event) >= _now()
+    friends_list = invitable_friends(db, user, event_id) if user and open_now else []
+    invited_by = [(r["name"] or "").split(" ")[0] for r in db.execute(
+        """SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM event_invites i JOIN users u ON u.id=i.from_id AND u.disabled=0
+           LEFT JOIN user_profiles pr ON pr.user_id=i.from_id WHERE i.event_id=? AND i.to_id=? ORDER BY i.created LIMIT 5""",
+        (event_id, user["id"]))] if user and not mine else []
     return render_template("event_detail.html", e=event, quando=quando, photo_albums=photos, categories=CATEGORIES, see=see, lat=lat, lng=lng, mine=mine["status"] if mine else "",
                            going=going, maybe=maybe, full=full, is_owner=is_owner, can_live=can_live, position=position, series=series, organizer=organizer, embed=embed, live_url=_live_url(event["live_ref"]),
                            watch=see or organizer, finished=_end(event) < _now(), reasons=REPORT_REASONS,
+                           friends_list=friends_list, invited_by=invited_by, invite_room=INVITES_PER_EVENT,
                            map=_map_attrs(), first_name=lambda n: (n or "").split(" ")[0])
 
 
@@ -546,8 +644,99 @@ def rsvp(event_id):
                            (event_id, user["id"], status, _now()))
                 if current and current["status"] == "vou" and status == "talvez":
                     _promote(db, event_id)
-            flash("Presença confirmada." if status == "vou" else "Marcado como “talvez”.")
+            flash("Presença confirmada. O evento está na sua agenda." if status == "vou" else "Interesse marcado. O evento está na sua agenda.")
     return redirect(url_for("events.detail", event_id=event_id), code=303)
+
+
+INVITES_PER_EVENT = 60        # por pessoa que convida: chega para um grupo grande e não vira corrente
+
+
+def invitable_friends(db, user, event_id):
+    """Amigos de quem está logado, com o que já se sabe de cada um neste evento (já vai, já foi convidado por mim)."""
+    import friends
+    people = [dict(r) for r in friends.friends_of(db, user["id"], limit=300)]
+    if not people:
+        return []
+    ids = [p["id"] for p in people]
+    marks = ",".join("?" * len(ids))
+    going = {r["user_id"]: r["status"] for r in db.execute(
+        f"SELECT user_id, status FROM event_rsvps WHERE event_id=? AND user_id IN ({marks})", (event_id, *ids))}
+    invited = {r["to_id"] for r in db.execute("SELECT to_id FROM event_invites WHERE event_id=? AND from_id=?", (event_id, user["id"]))}
+    for p in people:
+        p["going"], p["invited"] = going.get(p["id"], ""), p["id"] in invited
+    return people
+
+
+@bp.post("/eventos/<int:event_id>/convidar")
+@login_required
+def invite(event_id):
+    """Convida amigos para o evento: cada um recebe um aviso no sino, uma única vez por quem convidou."""
+    gate()
+    import friends
+    db = get_db()
+    user = current_user()
+    event = _load(db, event_id)
+    back = redirect(url_for("events.detail", event_id=event_id) + "#convidar", code=303)
+    if event["cancelled"] or event["hidden"] or _end(event) < _now():
+        flash("Este evento não está mais aberto para convites.")
+        return back
+    wanted = []
+    for raw in request.form.getlist("amigo")[:INVITES_PER_EVENT]:
+        if raw.isdigit() and int(raw) != user["id"] and int(raw) not in wanted:
+            wanted.append(int(raw))
+    if not wanted:
+        flash("Escolha pelo menos um amigo para convidar.")
+        return back
+    already = db.execute("SELECT count(*) FROM event_invites WHERE event_id=? AND from_id=?", (event_id, user["id"])).fetchone()[0]
+    room = max(0, INVITES_PER_EVENT - already)
+    sent = 0
+    with db:
+        for friend_id in wanted:
+            if sent >= room:
+                break
+            if not friends.is_friend(db, user["id"], friend_id) or friends.blocked_between(db, user["id"], friend_id):
+                continue
+            if db.execute("SELECT 1 FROM event_rsvps WHERE event_id=? AND user_id=? AND status IN ('vou','espera')", (event_id, friend_id)).fetchone():
+                continue           # já vai: não precisa de convite
+            cursor = db.execute("INSERT INTO event_invites(event_id,from_id,to_id,created) VALUES(?,?,?,?) ON CONFLICT DO NOTHING",
+                                (event_id, user["id"], friend_id, _now()))
+            if getattr(cursor, "rowcount", 1):
+                friends.notify(db, friend_id, "evento_convite", user["id"], event_id)
+                sent += 1
+    if sent:
+        flash("Convite enviado a 1 amigo." if sent == 1 else f"Convite enviado a {sent} amigos.")
+    elif room == 0:
+        flash(f"Você já convidou {INVITES_PER_EVENT} pessoas para este evento. Para chamar mais gente, compartilhe o link.")
+    else:
+        flash("Esses amigos já foram convidados ou já confirmaram presença.")
+    return back
+
+
+@bp.get("/eventos/<int:event_id>.ics")
+def ics(event_id):
+    """O evento para o calendário do celular. O endereço exato só entra para quem pode vê-lo no site."""
+    gate()
+    db = get_db()
+    user = current_user()
+    event = _load(db, event_id)
+    if event["cancelled"]:
+        abort(404)
+    mine = db.execute("SELECT status FROM event_rsvps WHERE event_id=? AND user_id=?", (event_id, user["id"])).fetchone() if user else None
+    see = _can_see_place(event, user, bool(mine and mine["status"] == "vou"))
+
+    def esc(text):
+        return (text or "").replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r", "").replace("\n", "\\n")
+
+    def utc(ts):
+        return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime(int(ts)))
+    place = "Online" if event["online"] else ((event["address"] or event["place"]) if see else event["place"])
+    link = url_for("events.detail", event_id=event_id, _external=True)
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Biblia de Bolso//Eventos//PT", "BEGIN:VEVENT",
+             f"UID:evento-{event_id}@bibliadebolso.com", f"DTSTAMP:{utc(_now())}", f"DTSTART:{utc(event['starts_at'])}", f"DTEND:{utc(_end(event))}",
+             f"SUMMARY:{esc(event['title'])}", f"LOCATION:{esc(place)}", f"DESCRIPTION:{esc((event['description'] or '')[:600])}", f"URL:{link}",
+             "END:VEVENT", "END:VCALENDAR"]
+    return Response("\r\n".join(lines) + "\r\n", mimetype="text/calendar",
+                    headers={"Content-Disposition": f'attachment; filename="evento-{event_id}.ics"', "Cache-Control": "private, no-store"})
 
 
 @bp.post("/eventos/<int:event_id>/transmissao")

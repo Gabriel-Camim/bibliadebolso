@@ -11,7 +11,8 @@
       <h1>Eventos cristãos no mapa</h1>
       <p class="lead">Cultos, estudos bíblicos, oração e encontros perto de você. Qualquer pessoa pode divulgar um evento.</p>
     </div>
-    <a class="button primary" href="{{ url_for('events.create') }}">{{ icon('plus',16) }} Criar evento</a>
+    <div class="btn-row">{% if g.user %}<a class="button secondary" href="{{ url_for('events.agenda') }}">{{ icon('calendar',16) }} Minha agenda</a>{% endif %}
+      <a class="button primary" href="{{ url_for('events.create') }}">{{ icon('plus',16) }} Criar evento</a></div>
   </header>
 
   <form class="ev-tools" method="get" data-ev-filters>
