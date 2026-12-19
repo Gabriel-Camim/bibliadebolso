@@ -48,7 +48,19 @@
       var v = videoOf(slides[index]);
       if (v) {
         if (paused()) { if (!v.paused) v.pause(); }
-        else if (v.paused && !v.ended) v.play().catch(function () {});
+        else if (v.paused && !v.ended && !v.getAttribute("data-trying")) {
+          // o navegador pode recusar tocar sem avisar com erro (economia de dados, autoplay bloqueado): aí fica a capa
+          // pelo tempo de uma foto, em vez de a barra parar para sempre
+          v.setAttribute("data-trying", "1");
+          var tryPlay = v.play();
+          if (tryPlay && tryPlay.then) tryPlay.then(function () { v.removeAttribute("data-trying"); }, function () {
+            v.removeAttribute("data-trying");
+            if (!v.paused) return;
+            v.setAttribute("data-failed", "1");
+            if (v.closest(".st-slide") === slides[index]) { elapsed = 0; last = 0; duration = 6000; if (soundBtn) soundBtn.hidden = true; }
+          });
+          else v.removeAttribute("data-trying");
+        }
         if (v.duration && isFinite(v.duration)) duration = Math.min(v.duration, 61) * 1000;
         elapsed = v.ended ? duration : v.currentTime * 1000;
       } else if (!paused()) elapsed += now - last;

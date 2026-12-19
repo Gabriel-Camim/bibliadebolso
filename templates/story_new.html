@@ -96,7 +96,10 @@
 
       <div class="st-dock">
         <div class="st-shoot" data-st-shoot hidden>
-          <button type="button" class="st-icon st-solid st-big" data-st-open="file" aria-label="Escolher da galeria" title="Galeria">{{ icon('image', 22) }}</button>
+          <span class="st-shoot-side">
+            <button type="button" class="st-icon st-solid st-big" data-st-open="file" aria-label="Escolher da galeria" title="Galeria">{{ icon('image', 22) }}</button>
+            <button type="button" class="st-icon st-solid st-big" data-st-open="vid" aria-label="Gravar vídeo" title="Gravar vídeo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/></svg></button>
+          </span>
           <button type="button" class="st-shutter" data-st-shutter aria-label="Tirar foto"><span></span></button>
           <button type="button" class="st-icon st-solid st-big" data-st-flip aria-label="Virar a câmera" title="Virar a câmera">{{ icon('refresh', 22) }}</button>
         </div>
