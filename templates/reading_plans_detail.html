@@ -108,6 +108,18 @@
         </div>
         {% endif %}
       </section>
+      {% if g.user %}
+      <section class="rp-notebook" id="caderno" aria-labelledby="rp-notebook-title">
+        <h3 id="rp-notebook-title">{{ icon('feather', 16) }} Caderno da trilha</h3>
+        <form method="post" action="{{ url_for('reading_plans.save_note', slug=plan.slug, day=day) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="rp-note">Escreva sua resposta para a pergunta de hoje. Só você vê.</label>
+          <textarea id="rp-note" name="body" rows="4" maxlength="1000" placeholder="O que esta passagem falou com você?">{{ note }}</textarea>
+          <button type="submit" class="button secondary">{{ 'Atualizar anotação' if note else 'Guardar no caderno' }}</button>
+        </form>
+        <p class="rp-notebook-link"><a href="{{ url_for('caderno.trail', slug=plan.slug, _anchor='dia-' ~ day) }}">Ver todas as respostas desta trilha no seu caderno</a></p>
+      </section>
+      {% endif %}
       <section class="rp-practice" aria-labelledby="rp-practice-title">
         <h3 id="rp-practice-title">{{ icon('target', 16) }} Prática de hoje</h3>
         <p>{{ reading.practice }}</p>
@@ -122,18 +134,6 @@
         <a href="{{ url_for('panel.support', categoria='conteudo', assunto='Trilha ' ~ plan.title ~ ', dia ' ~ day) }}">Avisar um erro nesta lição</a>
       </details>
       {% endif %}
-      {% if g.user %}
-      <section class="rp-notebook" id="caderno" aria-labelledby="rp-notebook-title">
-        <h3 id="rp-notebook-title">{{ icon('feather', 16) }} Caderno da trilha</h3>
-        <form method="post" action="{{ url_for('reading_plans.save_note', slug=plan.slug, day=day) }}">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <label for="rp-note">Escreva sua resposta para a pergunta de hoje. Só você vê.</label>
-          <textarea id="rp-note" name="body" rows="4" maxlength="1000" placeholder="O que esta passagem falou com você?">{{ note }}</textarea>
-          <button type="submit" class="button secondary">{{ 'Atualizar anotação' if note else 'Guardar no caderno' }}</button>
-        </form>
-        <p class="rp-notebook-link"><a href="{{ url_for('caderno.trail', slug=plan.slug, _anchor='dia-' ~ day) }}">Ver todas as respostas desta trilha no seu caderno</a></p>
-      </section>
-      {% endif %}
       <div class="rp-mark" id="progresso">
         {% if just_marked and reading.key in completed %}
           <div class="rp-done-note" role="status">
@@ -144,7 +144,7 @@
           </div>
         {% endif %}
         {% if g.user and (reading.key in completed or not g.user.disabled) %}
-          <form method="post" action="{{ url_for('reading_plans.progress', slug=plan.slug, day=day) }}">
+          <form method="post" action="{{ url_for('reading_plans.progress', slug=plan.slug, day=day) }}"{% if reading.key not in completed %} class="rp-sticky"{% endif %}>
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             {% if reading.key in completed %}
               <p class="rp-complete">{{ icon('check', 18) }} Dia {{ day }} lido</p>

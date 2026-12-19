@@ -320,3 +320,19 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 .rp-book-lessons span span {display:block;color:var(--muted);font-size:.86rem}
 .rp-by-book {margin:0 0 .8rem}.rp-by-book a {display:inline-flex;gap:.4rem;align-items:center;color:var(--gold-ink);font-weight:650;font-size:.92rem}
 .rp-notebook-link {margin:.6rem 0 0;font-size:.88rem} .rp-notebook-link a {color:var(--gold-ink);font-weight:600}
+
+/* Uma fileira só de filtros: estante em pílulas, tipo e tema em listas que filtram ao escolher */
+.rp-filters-row {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:1.3rem}
+.rp-filters-row .rp-themes {margin:0}
+.rp-pick {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin:0}
+.rp-pick label {display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--muted)}
+.rp-pick select {min-height:2.75rem;padding:.35rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem}
+@media (max-width:48rem){.rp-filters-row{display:grid;gap:.6rem}.rp-filters-row .rp-shelves{flex-wrap:nowrap}}
+/* "Concluir o dia" sempre ao alcance: gruda no pé da tela até a pessoa chegar ao fim da lição */
+.rp-mark:has(.rp-sticky) {position:sticky;bottom:1rem;z-index:5;padding:.7rem;margin-inline:-.7rem;border-radius:1rem;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+.rp-sticky .rp-consent {margin:.4rem 0 0}
+@media (max-width:48rem){.rp-mark:has(.rp-sticky){bottom:calc(4.6rem + env(safe-area-inset-bottom))}}
+.rp-mark:has(.rp-sticky) {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;padding-block:.55rem}
+.rp-mark:has(.rp-sticky) .rp-sticky {margin:0}
+.rp-mark:has(.rp-sticky) .rp-consent {display:none}
+.rp-mark:has(.rp-sticky) .rp-next {margin:0}

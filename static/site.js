@@ -539,3 +539,9 @@ document.querySelectorAll("[data-scroll-current]").forEach(strip => {
   if (!on || strip.scrollWidth <= strip.clientWidth) return;
   strip.scrollLeft = Math.max(0, on.offsetLeft - strip.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2);
 });
+
+// Formulários de filtro (data-submit-on-change): escolher numa lista já filtra; o botão fica só para quem não tem JavaScript.
+document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
+  form.querySelectorAll("[data-hide-with-js]").forEach(b => { b.hidden = true; });
+  form.addEventListener("change", () => form.requestSubmit ? form.requestSubmit() : form.submit());
+});
