@@ -57,7 +57,7 @@ class ChurchTest(unittest.TestCase):
         self.post("beto", f"/comunidade/g/{slug}/igreja/entrar", visibilidade="igreja", consentimento="1")
         self.assertIn("pediu para ser membro", self.page("ana", "/comunidade/avisos"))
         self.assertIn("Beto Silva", self.page("ana", f"/comunidade/g/{slug}/igreja/membros"))
-        self.assertNotIn("Igreja Batista Esperança", self.page("ana", "/comunidade/u/beto"))      # pendente não aparece
+        self.assertNotIn("Igreja Batista Esperança", self.page("ana", "/comunidade/u/beto").split('<aside class="cm-rail"')[0])      # pendente não aparece no perfil (a lateral lista os lugares de quem olha)
         self.post("ana", f"/comunidade/g/{slug}/igreja/membros/3", acao="aprovar")
         with self.app.app_context():
             row = get_db().execute("SELECT status, consent_version, is_primary FROM church_members WHERE user_id=3").fetchone()

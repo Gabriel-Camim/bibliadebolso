@@ -12,7 +12,7 @@ Os dois plugins ficam em `.claude/settings.json`; o Claude Code pede para instal
 
 ## Regras de CSS
 
-- `static/core.css` e `static/night-all.css` são pacotes gerados. Edite `site.css`, `accounts.css`, `tutorial.css`, `journey.css`, `night.css` e `night-fixes.css`, depois rode `python assets_build.py` (o app também regrava ao iniciar).
+- `static/core.css` e `static/night-all.css` são pacotes gerados. Edite `site.css`, `accounts.css`, `tutorial.css`, `journey.css`, `subtons.css` (profundidade e subtons nos três temas, carregado depois do CSS da página), `night.css` e `night-fixes.css`, depois rode `python assets_build.py` (o app também regrava ao iniciar).
 - Confira as mudanças visuais em 390px (celular), 1024px, 1280px e 1440px, nos temas dia, sépia e noite.
 - Testes: `python -m pytest tests -q`.
 

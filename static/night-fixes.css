@@ -46,3 +46,5 @@
 :root[data-theme="night"] .sp-subtabs a[aria-current="page"]{border-bottom-color:#d8b56a}
 /* Capas ilustradas das trilhas: um pouco menos de brilho no escuro, para não ofuscar */
 :root[data-theme="night"] .cv-img{filter:brightness(.86) saturate(.92)}
+/* Subtons no tema Noite: o filtro escolhido das trilhas é dourado aqui, e também ganha volume. */
+:root[data-theme="night"] .rp-themes a[aria-current=true],:root[data-theme="night"] .aic-btn[aria-pressed=true] {background-image:var(--gloss)}

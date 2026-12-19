@@ -283,7 +283,7 @@ class FriendsTest(unittest.TestCase):
                      ("privacy", "fechada"), ("rules", "respeito"), ("rules", "oracao_fica"), ("custom_rule", "Chegue no horário"),
                      ("question", "Qual sua igreja?"), ("post_mode", "aprovacao"), ("meet_day", "3"), ("meet_time", "20:00"), ("meet_place", "Rua das Flores 120")])
         self.assertEqual(r.status_code, 303)
-        owner_view = self.page("ana", "/comunidade/g/celula-norte")
+        owner_view = self.page("ana", "/comunidade/g/celula-norte?aba=sobre")
         self.assertIn("Chegue no horário", owner_view)
         self.assertIn("Quinta, 20:00 · Rua das Flores 120", owner_view)
         outsider = self.page("beto", "/comunidade/g/celula-norte")

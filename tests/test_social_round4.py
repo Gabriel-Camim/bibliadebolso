@@ -76,7 +76,7 @@ class Round4Test(Base):
                  ("meet_day", "3"), ("meet_mode", "online"), ("meet_link", "meet.google.com/abc-defg-hij")]
         r = self.form("ana", "/comunidade/grupos/novo", pairs)
         self.assertEqual(r.status_code, 303)
-        html = self.page("ana", "/comunidade/g/celula-centro")
+        html = self.page("ana", "/comunidade/g/celula-centro?aba=sobre")
         for text in ("Não publique fotos de outras pessoas", "Traga a Bíblia", "Jovens · Joinville", "#louvor", "Que bom ter você!", "entrar na chamada"):
             self.assertIn(text, html)
         self.assertNotIn("entrar na chamada", self.page("beto", "/comunidade/g/celula-centro"))
