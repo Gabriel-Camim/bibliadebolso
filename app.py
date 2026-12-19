@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 44
+SCHEMA_VERSION = 45
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 

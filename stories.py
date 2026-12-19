@@ -9,13 +9,15 @@ Regras
 - Denúncia segue a fila da moderação; com 3 denúncias de pessoas diferentes o story sai do ar até a análise.
 As rotas ficam no blueprint da comunidade, então valem a porta de idade (12+), o beta fechado e a suspensão.
 """
+import json
 import time
 
-from flask import abort, flash, jsonify, redirect, render_template, request, url_for
+from flask import abort, flash, jsonify, make_response, redirect, render_template, request, url_for
 
 import corpus
 import friends
 import social
+import verse_quality
 from accounts import current_user, login_required
 from core import get_db
 
@@ -27,6 +29,7 @@ CAPTION_MAX = 140
 REPLY_MAX = 500
 RAIL_MAX = 30
 KINDS = ("foto", "texto", "versiculo")
+TEXT_STYLES = ("limpo", "caixa", "papel")
 STORY_AUDIENCES = {k: v for k, v in friends.AUDIENCES.items() if k != "eu"}
 # Fundo dos stories de texto. Cores fixas (o story é um cartão: quem vê no tema noite vê o mesmo que quem publicou).
 BACKGROUNDS = {"oliva": "Oliveira", "vinho": "Vinho", "ouro": "Ouro", "noite": "Noite", "areia": "Areia"}
@@ -55,7 +58,7 @@ def init(db):
             id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             kind TEXT NOT NULL CHECK(kind IN ('foto','texto','versiculo')), media_id TEXT, body TEXT NOT NULL DEFAULT '',
             bg TEXT NOT NULL DEFAULT 'oliva', verse_id INTEGER, audience TEXT NOT NULL DEFAULT 'amigos',
-            created INTEGER NOT NULL, expires INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0
+            created INTEGER NOT NULL, expires INTEGER NOT NULL, hidden INTEGER NOT NULL DEFAULT 0, layout TEXT NOT NULL DEFAULT ''
         );
         CREATE INDEX IF NOT EXISTS stories_user ON stories(user_id, expires);
         CREATE INDEX IF NOT EXISTS stories_expires ON stories(expires);
@@ -68,6 +71,42 @@ def init(db):
             created INTEGER NOT NULL, PRIMARY KEY(story_id, user_id)
         );
     """)
+    if "layout" not in {r[1] for r in db.execute("PRAGMA table_info(stories)")}:      # banco criado antes do editor em tela cheia
+        db.execute("ALTER TABLE stories ADD COLUMN layout TEXT NOT NULL DEFAULT ''")
+
+
+def clean_layout(raw):
+    """Posição do texto e do versículo sobre o story, vinda do editor. Só números dentro do cartão e estilos conhecidos.
+    Devolve JSON compacto, ou '' quando não há nada aproveitável (o story usa então o desenho padrão)."""
+    try:
+        data = json.loads(raw or "")
+    except (TypeError, ValueError):
+        return ""
+    if not isinstance(data, dict):
+        return ""
+
+    def box(item, low, high):
+        if not isinstance(item, dict):
+            return None
+        try:
+            x, y, size = float(item.get("x", .5)), float(item.get("y", .5)), float(item.get("s", 1))
+        except (TypeError, ValueError):
+            return None
+        if not all(v == v and abs(v) < 100 for v in (x, y, size)):                   # recusa NaN e infinito
+            return None
+        return {"x": round(min(max(x, .05), .95), 3), "y": round(min(max(y, .05), .95), 3), "s": round(min(max(size, low), high), 2)}
+    out = {}
+    text = box(data.get("t"), .6, 2.2)
+    if text:
+        style = data["t"].get("k")
+        text["k"] = style if style in TEXT_STYLES else "limpo"
+        out["t"] = text
+    verse = box(data.get("v"), .6, 1.4)
+    if verse:
+        out["v"] = verse
+    if data.get("fit") == 1:                     # foto já recortada em 9:16 pelo editor: preenche o cartão
+        out["fit"] = 1
+    return json.dumps(out, separators=(",", ":")) if out else ""
 
 
 def purge(db):
@@ -117,8 +156,12 @@ def _stories_of(db, owner_id, me):
     out = []
     for r in rows:
         item = dict(r)
-        item["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
+        item["verse"] = _verse(r["verse_id"])
         item["left"] = max(0, r["expires"] - _now())
+        try:
+            item["layout"] = json.loads(r["layout"]) if r["layout"] else {}
+        except ValueError:
+            item["layout"] = {}
         out.append(item)
     return out
 
@@ -131,6 +174,11 @@ def _owner_extras(db, stories):
                                       WHERE v.story_id=? AND v.user_id!=? ORDER BY v.created DESC LIMIT 200""",
                                   (s["id"], s["user_id"])).fetchall()
         s["amens"] = sum(1 for v in s["viewers"] if v["amen"])
+
+
+def _verse(verse_id):
+    """Versículo pronto para o cartão: sem o título de salmo e sem aspas soltas."""
+    return verse_quality.present(corpus.verse_by_id(verse_id)) if verse_id else None
 
 
 def _mark_seen(db, story_id, me):
@@ -323,19 +371,40 @@ def story_delete(story_id):
     return redirect(url_for("social.feed"), code=303)
 
 
+def _verse_card(verse):
+    return {"id": verse["id"], "reference": verse["reference"], "text": verse["text"]}
+
+
+@bp.get("/comunidade/stories/versiculos")
+@login_required
+def story_verses():
+    """Busca de versículo do editor: aceita referência (João 3:16) ou palavras. Sem busca, devolve o versículo do dia."""
+    social.gate()
+    query = " ".join((request.args.get("q") or "").split())[:80]
+    if len(query) < 3:
+        import journey
+        daily = journey.daily_verse()
+        return jsonify(ok=True, verses=[_verse_card(daily)] if daily else [])
+    found = [verse_quality.present(v) for v in corpus.search_passages(query, limit=6) if v.get("text")]
+    return jsonify(ok=True, verses=[_verse_card(v) for v in found])
+
+
 @bp.route("/comunidade/stories/novo", methods=["GET", "POST"])
 @login_required
 def story_new():
+    """Editor em tela cheia. O envio aceita os mesmos campos com ou sem JavaScript; o editor manda a foto já recortada
+    em 9:16 e `layout` com a posição do texto e do versículo. Pedido feito por fetch recebe JSON."""
     social.gate()
     db = get_db()
     user = current_user()
     import journey
     daily = journey.daily_verse()
     asked_verse = request.values.get("versiculo", type=int)
-    verse = corpus.verse_by_id(asked_verse) if asked_verse else None
+    verse = _verse(asked_verse)
     values = {"kind": request.values.get("tipo") if request.values.get("tipo") in KINDS else ("versiculo" if verse else "foto"),
               "body": "", "caption": "", "bg": "oliva", "audience": friends.DEFAULT_AUDIENCE}
     error = ""
+    by_script = request.headers.get("X-Requested-With") == "fetch"
     if request.method == "POST":
         if user["disabled"]:
             abort(403)
@@ -343,39 +412,52 @@ def story_new():
         audience = request.form.get("audience") if request.form.get("audience") in STORY_AUDIENCES else friends.DEFAULT_AUDIENCE
         bg = request.form.get("bg") if request.form.get("bg") in BACKGROUNDS else "oliva"
         body = social._text(request.form.get("body"), BODY_MAX) if kind == "texto" else social._text(request.form.get("caption"), CAPTION_MAX)
+        layout = clean_layout(request.form.get("layout"))
         values.update(kind=kind, audience=audience, bg=bg, body=body if kind == "texto" else "", caption=body if kind != "texto" else "")
         verse_id = None
         upload = request.files.get("foto")
+        has_photo = bool(upload and upload.filename)
         if kind == "versiculo":
             verse_id = request.form.get("verse", type=int)
             verse = corpus.verse_by_id(verse_id) if verse_id else None
             if verse is None:
                 verse = daily
             verse_id = verse["id"] if verse else None
-        if kind == "foto" and not (upload and upload.filename):
-            error = "Escolha uma foto."
+        if kind == "foto" and not has_photo:
+            error = "Tire ou escolha uma foto."
         elif kind == "texto" and not body:
             error = "Escreva a frase do story."
         elif kind == "versiculo" and not verse_id:
             error = "Escolha um versículo."
         elif db.execute("SELECT count(*) FROM stories WHERE user_id=? AND created>?", (user["id"], _now() - 86400)).fetchone()[0] >= PER_DAY:
             error = f"Você já publicou {PER_DAY} stories hoje. Tente de novo amanhã."
+        story_id = None
         if not error:
             try:
                 with db:
-                    media_id = social.save_photos(db, user["id"], [upload], edge=1440)[0] if kind == "foto" else None
-                    if kind == "foto" and not media_id:
-                        raise ValueError("Escolha uma foto.")
+                    media_id = None
+                    if has_photo and kind != "texto":           # foto, ou versículo sobre uma foto
+                        saved = social.save_photos(db, user["id"], [upload], edge=1920)
+                        if not saved:
+                            raise ValueError("Não foi possível ler essa foto. Tente outra.")
+                        media_id = saved[0]
                     now = _now()
-                    db.execute("""INSERT INTO stories(user_id,kind,media_id,body,bg,verse_id,audience,created,expires)
-                                  VALUES(?,?,?,?,?,?,?,?,?)""", (user["id"], kind, media_id, body, bg, verse_id, audience, now, now + LIFETIME))
+                    story_id = db.execute("""INSERT INTO stories(user_id,kind,media_id,body,bg,verse_id,audience,created,expires,layout)
+                                             VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                                          (user["id"], kind, media_id, body, bg, verse_id, audience, now, now + LIFETIME, layout)).lastrowid
                     purge(db)
             except ValueError as problem:
                 error = str(problem)
         if not error:
             handle = social.profile_for(db, user)["handle"]
             flash("Story publicado. Fica no ar por 24 horas.")
-            return redirect(url_for("social.story_view", handle=handle), code=303)
-    return render_template("story_new.html", values=values, error=error, verse=verse or daily, daily=daily,
-                           backgrounds=BACKGROUNDS, audiences=STORY_AUDIENCES, body_max=BODY_MAX, caption_max=CAPTION_MAX,
-                           section="feed", rail=False)
+            target = url_for("social.story_view", handle=handle, s=story_id)
+            return jsonify(ok=True, url=target) if by_script else redirect(target, code=303)
+        if by_script:
+            return jsonify(ok=False, message=error), 400
+    response = make_response(render_template(
+        "story_new.html", values=values, error=error, verse=verse or daily, daily=daily, backgrounds=BACKGROUNDS,
+        audiences=STORY_AUDIENCES, body_max=BODY_MAX, caption_max=CAPTION_MAX, me=social.profile_for(db, user)))
+    # o editor abre a câmera do aparelho; o resto do site segue com a câmera desligada
+    response.headers["Permissions-Policy"] = "camera=(self), geolocation=(), microphone=(), payment=(), usb=()"
+    return response

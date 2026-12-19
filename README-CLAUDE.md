@@ -160,10 +160,11 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 
 ## Stories da comunidade (`stories.py`)
 
-- Faixa no topo do feed (Para você e Seguindo): o seu story primeiro, depois amigos e quem você segue. Anel dourado = tem story que você não viu.
-- Três tipos: **foto** (com legenda), **frase** (5 fundos fixos) e **versículo** (o do dia, ou qualquer versículo pela ação "No story" da página inicial). Público: amigos (padrão), amigos de amigos ou público.
+- Faixa no topo do feed (Para você e Seguindo): **Novo story** primeiro, depois o seu (se houver), amigos e quem você segue. Anel dourado = tem story que você não viu.
+- **Editor em tela cheia** (`/comunidade/stories/novo`, `static/stories.js`): no celular abre a câmera dentro da página (galeria e virar câmera ao lado do disparador); se a câmera for negada, cai para a câmera do aparelho (`capture`) ou a galeria. No computador: escolher, arrastar ou colar a foto, ou usar a webcam. A foto é enquadrada com o dedo (arrastar, pinça, roda do mouse, dois toques) e sai do navegador já recortada em 9:16 (1080×1920). Texto (3 estilos, tamanho) e versículo (busca por referência ou palavra em `/comunidade/stories/versiculos`) vão por cima e são arrastados; a posição fica em `stories.layout` (JSON validado em `clean_layout`). Frase sem foto usa os 5 fundos fixos. Versículo pode ir sobre uma foto. A ação "No story" da página inicial abre o editor com o versículo. Só essa página libera a câmera no `Permissions-Policy`. Sem JavaScript sobra um formulário simples com os mesmos campos. Público: amigos (padrão), amigos de amigos ou público.
 - Fica 24 horas. Publicar um story novo apaga os vencidos e as fotos deles.
 - Visualizador em tela cheia (`/comunidade/stories/<@>`): barras de progresso, toque à esquerda/direita, segurar pausa, setas e Esc no teclado; sem JavaScript cada story tem endereço próprio (`?s=`).
 - Quem publicou vê quem viu e quem disse Amém. Amém avisa no sino uma vez. Responder vira mensagem direta (só entre amigos).
 - Denúncia entra na fila da moderação (`kind='story'`); 3 pessoas diferentes tiram do ar até a análise. Vale a porta de 12 anos, o beta fechado e a suspensão.
-- Limite de 20 stories por dia. Tabelas: `stories`, `story_views`, `story_amens` (SCHEMA_VERSION 44).
+- O cartão do story é sempre 9:16 e as medidas do texto seguem a largura dele (`cqw`), então editor e visualizador mostram a mesma coisa em qualquer tela. **Não testado em aparelho de verdade**: câmera, pinça e teclado do celular foram conferidos só com câmera simulada no Chromium.
+- Limite de 20 stories por dia. Tabelas: `stories`, `story_views`, `story_amens` (SCHEMA_VERSION 45; a 45 acrescenta `stories.layout`).

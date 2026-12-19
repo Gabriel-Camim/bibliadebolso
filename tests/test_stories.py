@@ -91,7 +91,7 @@ class StoriesTest(unittest.TestCase):
         self.db("UPDATE stories SET expires=?", (int(time.time()) + 3600,))
         self.assertIn("Culto de domingo", view)
         # foto sem arquivo
-        self.assertIn("Escolha uma foto.", self.story("beto", kind="foto").get_data(as_text=True))
+        self.assertIn("Tire ou escolha uma foto.", self.story("beto", kind="foto").get_data(as_text=True))
         # versículo: sem escolher, vai o do dia
         self.story("beto", kind="versiculo")
         self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE kind='versiculo' AND verse_id IS NOT NULL")), 1)
@@ -178,6 +178,47 @@ class StoriesTest(unittest.TestCase):
     def test_verse_page_offers_story(self):
         self.assertIn('id="story-link"', self.page("ana", "/"))
         self.assertNotIn('id="story-link"', self.page(None, "/"))
+
+
+    def test_editor_layout_and_verse_over_photo(self):
+        """O editor manda a posição do texto e do versículo; o servidor só guarda números dentro do cartão e estilos conhecidos."""
+        import json
+        self.befriend("ana", "beto")
+        layout = json.dumps({"t": {"x": .3, "y": 7, "s": 99, "k": "<script>"}, "v": {"x": .5, "y": .25, "s": 1}, "fit": 1, "lixo": "x"})
+        r = self.c["beto"].post("/comunidade/stories/novo", headers={"X-Requested-With": "fetch"}, content_type="multipart/form-data",
+                                data={"csrf_token": "tok", "kind": "versiculo", "audience": "amigos", "caption": "Para hoje",
+                                      "layout": layout, "foto": (png(), "story.jpg")})
+        self.assertEqual(r.status_code, 200)
+        row = self.db("SELECT id, media_id, layout, verse_id FROM stories")[0]
+        self.assertEqual(r.get_json(), {"ok": True, "url": f"/comunidade/stories/beto?s={row['id']}"})
+        self.assertTrue(row["media_id"] and row["verse_id"])            # versículo sobre a foto
+        saved = json.loads(row["layout"])
+        self.assertEqual(saved, {"t": {"x": .3, "y": .95, "s": 2.2, "k": "limpo"}, "v": {"x": .5, "y": .25, "s": 1.0}, "fit": 1})
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn('class="st-otext st-ot-limpo" style="--x:0.3;--y:0.95;--s:2.2">Para hoje</p>', view)
+        self.assertIn('style="--x:0.5;--y:0.25;--s:1.0"', view)
+        self.assertIn("has-photo st-fit", view)
+        self.assertNotIn("st-caption", view.split('class="st-card')[1].split("st-tap")[0])
+        # erro pelo editor volta em JSON; layout inválido é ignorado
+        bad = self.c["beto"].post("/comunidade/stories/novo", headers={"X-Requested-With": "fetch"}, data={"csrf_token": "tok", "kind": "texto"})
+        self.assertEqual((bad.status_code, bad.get_json()["message"]), (400, "Escreva a frase do story."))
+        self.story("beto", body="Sem editor", layout="{nao e json")
+        self.assertEqual(self.db("SELECT layout FROM stories WHERE body='Sem editor'")[0]["layout"], "")
+
+    def test_verse_search_for_editor(self):
+        found = self.c["ana"].get("/comunidade/stories/versiculos?q=João 3:16").get_json()
+        self.assertEqual(found["verses"][0]["reference"], "João 3:16")
+        self.assertEqual(set(found["verses"][0]), {"id", "reference", "text"})
+        self.assertEqual(len(self.c["ana"].get("/comunidade/stories/versiculos").get_json()["verses"]), 1)     # sem busca: o do dia
+        self.assertEqual(self.guest.get("/comunidade/stories/versiculos?q=amor").status_code, 302)
+
+    def test_editor_page_allows_camera_only_there(self):
+        page = self.c["ana"].get("/comunidade/stories/novo")
+        self.assertIn("camera=(self)", page.headers["Permissions-Policy"])
+        self.assertIn("camera=()", self.c["ana"].get("/comunidade").headers["Permissions-Policy"])
+        html = page.get_data(as_text=True)
+        self.assertIn('capture="environment"', html)                     # sem câmera na página, o aparelho abre a dele
+        self.assertNotIn(" onclick=", html)
 
 
 if __name__ == "__main__":

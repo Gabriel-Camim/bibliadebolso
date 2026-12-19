@@ -22,12 +22,13 @@
     <section class="st-slide st-k-{{ s.kind }}{{ ' st-bg-' ~ s.bg if s.kind == 'texto' }}" data-id="{{ s.id }}" data-kind="{{ s.kind }}" data-len="{{ (s.body|length) + ((s.verse.text|length) if s.verse else 0) }}"
              data-seen="{{ '' if mine or s.seen else url_for('social.story_seen', story_id=s.id) }}" data-when="{{ s.created|ago }}"
              aria-label="Story {{ i + 1 }} de {{ stories|length }}"{% if i != start %} hidden{% endif %}>
-      <div class="st-card">
-        {% if s.kind == 'foto' and s.media_id %}<img class="st-photo" src="{{ url_for('social.story_photo', story_id=s.id) }}" alt="{{ s.body or ('Foto de ' ~ owner.name) }}" {% if i != start %}loading="lazy"{% endif %}>
-          {% if s.body %}<p class="st-caption">{{ s.body }}</p>{% endif %}
-        {% elif s.kind == 'texto' %}<p class="st-text{{ ' is-long' if s.body|length > 120 }}">{{ s.body }}</p>
-        {% elif s.verse %}<figure class="st-verse"><blockquote><p>{{ s.verse.text }}</p></blockquote><figcaption>{{ s.verse.reference }}</figcaption></figure>
-          {% if s.body %}<p class="st-caption">{{ s.body }}</p>{% endif %}{% endif %}
+      <div class="st-card{{ ' has-photo' if s.media_id }}{{ ' st-fit' if s.layout.fit }}">
+        {% set t = s.layout.t %}{% set v = s.layout.v %}
+        {% if s.media_id %}<img class="st-photo" src="{{ url_for('social.story_photo', story_id=s.id) }}" alt="{{ ('Foto de ' ~ owner.name) if (t or s.verse) else (s.body or ('Foto de ' ~ owner.name)) }}" {% if i != start %}loading="lazy"{% endif %}>{% endif %}
+        {% if s.kind == 'versiculo' and s.verse %}<figure class="st-verse{{ ' is-xlong' if s.verse.text|length > 300 else (' is-long' if s.verse.text|length > 170) }}{{ ' has-quotes' if '“' in s.verse.text }}"{% if v %} style="--x:{{ v.x }};--y:{{ v.y }};--s:{{ v.s }}"{% endif %}><blockquote><p>{{ s.verse.text }}</p></blockquote><figcaption>{{ s.verse.reference }}</figcaption></figure>{% endif %}
+        {% if s.body and t %}<p class="st-otext st-ot-{{ t.k }}{{ ' is-xlong' if s.body|length > 160 else (' is-long' if s.body|length > 90) }}" style="--x:{{ t.x }};--y:{{ t.y }};--s:{{ t.s }}">{{ s.body }}</p>
+        {% elif s.body and s.kind == 'texto' %}<p class="st-text{{ ' is-long' if s.body|length > 120 }}">{{ s.body }}</p>
+        {% elif s.body %}<p class="st-caption">{{ s.body }}</p>{% endif %}
       </div>
       <a class="st-tap st-tap-prev" href="{{ prev_href or url_for('social.story_view', handle=owner.handle, s=s.id) }}" aria-label="Story anterior" data-st-prev></a>
       <a class="st-tap st-tap-next" href="{{ next_href }}" aria-label="Próximo story" data-st-next></a>
