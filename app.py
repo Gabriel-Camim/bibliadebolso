@@ -540,6 +540,9 @@ def create_app(config=None):
             trips = getattr(g.get("db"), "trips", None)
             if trips is not None:
                 parts.append(f'db;desc="{trips} idas ao banco"')
+                # Cada ida com quem a pediu e quanto demorou: diz o que cortar primeiro.
+                for i, (origin, ms) in enumerate(getattr(g.get("db"), "trip_log", ())):
+                    parts.append(f'db{i + 1};dur={ms:.0f};desc="{origin}"')
             response.headers["Server-Timing"] = ", ".join(parts)
         return response
 
