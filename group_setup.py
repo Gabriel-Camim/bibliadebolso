@@ -79,7 +79,7 @@ POST_MODES = {"todos": "Todos os membros publicam", "aprovacao": "Membros public
 WEEKDAYS = ("Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado", "Domingo")
 MAX_RULES, MAX_CUSTOM_RULES, MAX_QUESTIONS, MAX_TAGS = 16, 5, 3, 5
 
-AUDIENCES = {"": "Todas as idades (16+)", "jovens": "Jovens", "adultos": "Adultos", "casais": "Casais", "mulheres": "Mulheres",
+AUDIENCES = {"": "Todas as idades (12+)", "jovens": "Jovens", "adultos": "Adultos", "casais": "Casais", "mulheres": "Mulheres",
              "homens": "Homens", "familias": "Famílias", "lideres": "Líderes e obreiros", "melhor_idade": "Melhor idade"}
 MEET_MODES = {"": "Presencial", "online": "On-line", "hibrido": "Presencial e on-line"}
 

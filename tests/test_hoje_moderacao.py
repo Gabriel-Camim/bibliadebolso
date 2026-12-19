@@ -87,10 +87,11 @@ class HojeModeracaoTest(unittest.TestCase):
         self.group(slug="outro", owner=5, members=())
         self.assertEqual(self.post("beto", "/comunidade/hoje/reflexao", body="x", grupo="outro").status_code, 403)
 
-    def test_under_16_and_without_birthdate(self):
+    def test_under_12_and_without_birthdate(self):
         self.db("UPDATE social_prefs SET birthdate=NULL WHERE user_id=2")
         self.assertIn("Confirmar idade", self.page("ana", "/comunidade/hoje/parte"))
-        self.db("UPDATE social_prefs SET birthdate='2015-01-01' WHERE user_id=2")
+        from datetime import date
+        self.db("UPDATE social_prefs SET birthdate=? WHERE user_id=2", (date.today().replace(year=date.today().year - 10, day=1).isoformat(),))
         self.assertEqual(self.c["ana"].get("/comunidade/hoje/parte").status_code, 204)
         self.assertEqual(self.post("ana", "/comunidade/hoje/reflexao", body="oi").status_code, 403)
 

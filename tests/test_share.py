@@ -89,7 +89,7 @@ class ShareTest(unittest.TestCase):
         self.assertEqual(found["items"][0]["verse"], 1)
         kinds = {k for k, _ in found["types"]}
         self.assertIn("trilhas", kinds)
-        self.assertIn("publicacoes", kinds)                                   # ana tem 16+: vê a comunidade também
+        self.assertIn("publicacoes", kinds)                                   # ana tem 12+: vê a comunidade também
         self.db("UPDATE social_prefs SET birthdate=NULL WHERE user_id=2")
         kinds = {k for k, _ in self.c["ana"].get("/estudo/citar.json").get_json()["types"]}
         self.assertNotIn("publicacoes", kinds)                                # sem idade informada: só o que é dela e do site

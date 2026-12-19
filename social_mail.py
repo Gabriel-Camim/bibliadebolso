@@ -147,7 +147,7 @@ def flush(send=None, now=None):
     send = send or _send
     base = (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/")
     sent = 0
-    # quem tem aviso sem ler, conta ativa e idade informada (a comunidade é 16+)
+    # quem tem aviso sem ler, conta ativa e idade informada (a comunidade é 12+)
     people = db.execute("""SELECT DISTINCT u.id, u.name, u.email FROM notifications n JOIN users u ON u.id=n.user_id AND u.disabled=0
                            JOIN social_prefs sp ON sp.user_id=u.id AND sp.birthdate IS NOT NULL
                            WHERE n.read_at IS NULL AND n.created<=? AND n.created>? LIMIT ?""", (now - QUIET, now - 8 * 86400, BATCH)).fetchall()

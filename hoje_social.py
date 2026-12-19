@@ -50,7 +50,7 @@ def _verse():
 
 
 def _open(db, user):
-    """Pode participar: comunidade visível, data de nascimento informada e 16+."""
+    """Pode participar: comunidade visível, data de nascimento informada e 12+."""
     from community import visible
     if not user or not visible():
         return False

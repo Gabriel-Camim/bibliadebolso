@@ -1,4 +1,4 @@
-"""Mensagens diretas: só entre amigos 16+, leitura privada, não lidas no menu, enviar publicação e versículo, bloqueio e denúncia."""
+"""Mensagens diretas: só entre amigos 12+, leitura privada, não lidas no menu, enviar publicação e versículo, bloqueio e denúncia."""
 import unittest
 from datetime import date
 
@@ -95,9 +95,9 @@ class ChatTest(unittest.TestCase):
         self.befriend("ana", "beto")
         self.post("ana", "/comunidade/u/beto/bloquear")
         self.assertEqual(self.c["beto"].get("/comunidade/mensagens/ana").status_code, 404)
-        # menor de 16 não entra nas mensagens
+        # menor de 12 não entra nas mensagens
         self.befriend("clara", "davi")
-        young = date.today().replace(year=date.today().year - 15, day=1).isoformat()
+        young = date.today().replace(year=date.today().year - 11, day=1).isoformat()
         self.set_birth(5, young)
         self.assertEqual(self.c["davi"].get("/comunidade/mensagens").status_code, 403)
         self.assertEqual(self.send("davi", "clara", body="oi").status_code, 403)

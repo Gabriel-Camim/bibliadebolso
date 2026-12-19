@@ -129,8 +129,8 @@ def set_pref(db, user_id, column, value):
         db.execute(f"UPDATE social_prefs SET {column}=? WHERE user_id=?", (value, user_id))
 
 
-# ───────── idade (ECA Digital): a comunidade é para quem tem 16 anos ou mais
-MIN_AGE = 16
+# ───────── idade: a comunidade é para quem tem 12 anos ou mais (abaixo disso é criança, LGPD art. 14)
+MIN_AGE = 12
 BIRTHDAY_VISIBILITY = {"amigos": "Amigos veem dia e mês", "ninguem": "Ninguém vê"}
 
 
@@ -517,7 +517,7 @@ _AGE_FREE = {"friends.age_page", "social.hoje_part", "social.media", "social.med
 
 @bp.before_app_request          # roda depois de accounts.load_account (o blueprint de contas é registrado antes)
 def _age_gate():
-    """Quem tem conta só participa depois de informar a data de nascimento, e só com 16 anos ou mais.
+    """Quem tem conta só participa depois de informar a data de nascimento, e só com 12 anos ou mais.
     Visitantes sem conta continuam vendo o que é público. Eventos: ver é livre; criar e confirmar presença passa pela regra."""
     bp_name = request.blueprint
     if bp_name not in ("social", "friends", "events") or request.endpoint in _AGE_FREE:

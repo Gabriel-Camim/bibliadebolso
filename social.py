@@ -1331,7 +1331,7 @@ import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blue
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
 import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
 import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)
-import chat  # noqa: E402,F401  (mensagens diretas entre amigos 16+)
+import chat  # noqa: E402,F401  (mensagens diretas entre amigos 12+)
 import notebook  # noqa: E402,F401  (caderno: publicar uma página no feed)
 import share  # noqa: E402,F401  (compartilhar qualquer parte do site no feed)
 import cite  # noqa: E402,F401  (citar o acervo do site no chat)
