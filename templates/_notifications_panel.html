@@ -1,0 +1,11 @@
+{% from '_face.html' import avatar %}
+{% if items %}<ul class="notif-items">{% for n in items %}
+  {% if n.group_slug %}{% set href = url_for('social.group', slug=n.group_slug) %}
+  {% elif n.kind == 'curso_concluido' %}{% set href = url_for('social.course', course_id=n.ref) %}
+  {% elif n.kind == 'pedido' %}{% set href = url_for('friends.friends_page', aba='pedidos') %}
+  {% elif n.kind == 'aceite' and n.handle %}{% set href = url_for('social.profile', handle=n.handle) %}
+  {% elif n.ref and not n.kind.startswith('grupo') %}{% set href = url_for('social.post_page', post_id=n.ref) %}
+  {% else %}{% set href = url_for('friends.notifications_page') %}{% endif %}
+  <li class="{{ 'is-new' if not n.read_at }}"><a href="{{ href }}">{{ avatar(n.actor_id, n.name, n.av, 'sm') }}<span><b>{{ n.name }}</b> {{ n.text }}{% if n.group_name %} · {{ n.group_name }}{% endif %}<small>{{ n.created|ago }}</small></span></a></li>
+{% endfor %}</ul>
+{% else %}<p class="notif-empty">Nenhum aviso ainda. Pedidos de amizade, comentários e Améns aparecem aqui.</p>{% endif %}

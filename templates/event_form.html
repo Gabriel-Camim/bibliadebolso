@@ -7,42 +7,76 @@
 
 <section class="ev ev-form">
   <header class="ev-head"><div><p class="eyebrow">{{ icon('calendar',16) }} EVENTO</p><h1>{{ 'Editar evento' if editing else 'Criar evento' }}</h1>
-    <p class="lead">Preencha os dados e toque no mapa para marcar onde será. Horários de Brasília.</p></div></header>
-  <form method="post" class="ev-grid">
+    <p class="lead">{{ 'Confira os dados e salve.' if editing else 'Quatro passos curtos. Cada um é conferido antes de seguir, e o que você digitar fica guardado neste aparelho até publicar.' }} Horários de Brasília.</p></div></header>
+  <form method="post" class="ev-steps" {% if not editing %}data-wizard data-draft="evento"{% endif %} data-validate="{{ url_for('events.validate') }}"{% if errors %} data-errors="{{ errors|tojson|forceescape }}"{% endif %}>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <div class="ev-fields">
+    {% if editing %}<input type="hidden" name="editing" value="1">{% endif %}
+    {% if errors %}<div class="form-errors" role="alert"><p>{{ 'Falta corrigir um campo' if errors|length == 1 else 'Falta corrigir ' ~ errors|length ~ ' campos' }}. O resto do que você preencheu continua aqui.</p>
+      <ul>{% for field, message in errors.items() %}<li>{{ message }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if not editing %}<p class="gf-progress" data-progress aria-live="polite" hidden></p>{% endif %}
+
+    <section class="ev-step" data-step="O quê e quando" aria-labelledby="ev-s1">
+      <h2 id="ev-s1">O quê e quando</h2>
       <fieldset class="ev-privacy ev-mode"><legend>Como será?</legend>
-        <label class="check"><input type="radio" name="mode" value="presencial" {{ 'checked' if v.mode != 'online' }} data-mode> <span><strong>Presencial.</strong> Marque o local no mapa.</span></label>
+        <label class="check"><input type="radio" name="mode" value="presencial" {{ 'checked' if v.mode != 'online' }} data-mode> <span><strong>Presencial.</strong> Você marca o local no próximo passo.</span></label>
         <label class="check"><input type="radio" name="mode" value="online" {{ 'checked' if v.mode == 'online' }} data-mode> <span><strong>Online.</strong> Culto, aula ou estudo pela internet, com transmissão ao vivo.</span></label>
       </fieldset>
-      <label>Título<input name="title" value="{{ v.title }}" maxlength="90" required placeholder="Ex.: Estudo bíblico de Romanos"></label>
-      <label>Tipo<select name="category">{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if v.category == k }}>{{ label }}</option>{% endfor %}</select></label>
+      <label>Título<input name="title" value="{{ v.title }}" maxlength="90" required minlength="4" placeholder="Ex.: Estudo bíblico de Romanos" data-live="title"></label>
+      <div class="ev-row ev-row-2">
+        <label>Tipo de evento<select name="category">{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if v.category == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label>Tipo de igreja <small>(opcional)</small><select name="church"><option value="">Não informar</option>{% for k, label in churches.items() %}<option value="{{ k }}" {{ 'selected' if v.church == k }}>{{ label }}</option>{% endfor %}</select></label>
+      </div>
       <div class="ev-row">
         <label>Data<input type="date" name="date" value="{{ v.date }}" required></label>
         <label>Início<input type="time" name="time" value="{{ v.time }}" required></label>
-        <label>Término (opcional)<input type="time" name="end_time" value="{{ v.end_time }}"></label>
+        <label>Término <small>(opcional)</small><input type="time" name="end_time" value="{{ v.end_time }}"></label>
       </div>
+    </section>
+
+    <section class="ev-step" data-step="Onde" aria-labelledby="ev-s2">
+      <h2 id="ev-s2">Onde</h2>
+      <label data-online-only hidden>Link da transmissão <small>(YouTube ou Vimeo; pode colocar depois)</small><input name="live_url" type="url" value="{{ v.live_url }}" placeholder="https://youtube.com/live/…"></label>
+      <div class="ev-grid" data-presencial>
+        <div class="ev-fields">
+          <label>Bairro e cidade <small>(aparece para todos)</small><input name="place" value="{{ v.place }}" maxlength="80" required placeholder="Ex.: Centro, Joinville"></label>
+          <label>Endereço completo<input name="address" value="{{ v.address }}" maxlength="160" placeholder="Rua, número, referência"></label>
+          <fieldset class="ev-privacy"><legend>Quem vê o endereço e o pino exato?</legend>
+            <label class="check"><input type="radio" name="privacy" value="todos" {{ 'checked' if v.privacy != 'confirmados' }}> <span><strong>Todos.</strong> Bom para igrejas e eventos abertos.</span></label>
+            <label class="check"><input type="radio" name="privacy" value="confirmados" {{ 'checked' if v.privacy == 'confirmados' }}> <span><strong>Só quem confirmar presença.</strong> Os outros veem apenas a região no mapa. Bom para encontros em casa.</span></label>
+          </fieldset>
+        </div>
+        <div class="ev-pick">
+          <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button></div>
+          <p class="ev-note" data-ev-note role="status"></p>
+          <div class="ev-map ev-map-pick" data-events-map data-mode="pick" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-geocode="{{ url_for('events.geocode') }}" data-lat="{{ v.lat }}" data-lng="{{ v.lng }}" role="region" aria-label="Mapa para marcar o local"></div>
+          <input type="hidden" name="lat" value="{{ v.lat }}" data-ev-lat><input type="hidden" name="lng" value="{{ v.lng }}" data-ev-lng>
+          <p class="ev-hint" data-ev-hint>Toque no mapa ou arraste o pino para marcar o local.</p>
+          <p class="field-error" data-error-for="lat" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ev-step" data-step="Detalhes" aria-labelledby="ev-s3">
+      <h2 id="ev-s3">Detalhes</h2>
       <label>Descrição<textarea name="description" rows="5" maxlength="2000" placeholder="O que vai acontecer, quem pode participar, o que levar…">{{ v.description }}</textarea></label>
-      <label data-online-only hidden>Link da transmissão (YouTube ou Vimeo; pode colocar depois)<input name="live_url" type="url" value="{{ v.live_url }}" placeholder="https://youtube.com/live/…"></label>
-      <label data-presencial>Bairro e cidade (aparece para todos)<input name="place" value="{{ v.place }}" maxlength="80" required placeholder="Ex.: Centro, Joinville"></label>
-      <label data-presencial>Endereço completo<input name="address" value="{{ v.address }}" maxlength="160" placeholder="Rua, número, referência"></label>
-      <fieldset class="ev-privacy" data-presencial><legend>Quem vê o endereço e o pino exato?</legend>
-        <label class="check"><input type="radio" name="privacy" value="todos" {{ 'checked' if v.privacy != 'confirmados' }}> <span><strong>Todos.</strong> Bom para igrejas e eventos abertos.</span></label>
-        <label class="check"><input type="radio" name="privacy" value="confirmados" {{ 'checked' if v.privacy == 'confirmados' }}> <span><strong>Só quem confirmar presença.</strong> Os outros veem apenas a região no mapa. Bom para encontros em casa.</span></label>
-      </fieldset>
-      <label>Limite de vagas (opcional)<input name="capacity" value="{{ v.capacity }}" inputmode="numeric" placeholder="Sem limite"></label>
-    </div>
-    <div class="ev-pick" data-presencial>
-      <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button></div>
-      <p class="ev-note" data-ev-note role="status"></p>
-      <div class="ev-map ev-map-pick" data-events-map data-mode="pick" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-geocode="{{ url_for('events.geocode') }}" data-lat="{{ v.lat }}" data-lng="{{ v.lng }}" role="region" aria-label="Mapa para marcar o local"></div>
-      <input type="hidden" name="lat" value="{{ v.lat }}" data-ev-lat><input type="hidden" name="lng" value="{{ v.lng }}" data-ev-lng>
-      <p class="ev-hint" data-ev-hint>Toque no mapa ou arraste o pino para marcar o local.</p>
-    </div>
-    <div class="ev-actions"><button class="button primary" type="submit">{{ 'Salvar' if editing else 'Publicar evento' }}</button>
-      <a class="button secondary" href="{{ url_for('events.detail', event_id=editing.id) if editing else url_for('events.index') }}">Cancelar</a></div>
+      <label>Limite de vagas <small>(opcional)</small><input name="capacity" value="{{ v.capacity }}" inputmode="numeric" pattern="\d{1,6}" placeholder="Sem limite"></label>
+    </section>
+
+    {% if not editing %}
+    <section class="ev-step" data-step="Revisar" aria-labelledby="ev-s4">
+      <h2 id="ev-s4">Confira antes de publicar</h2>
+      <dl class="ev-review" data-ev-review></dl>
+      <p class="ev-fine">Ao publicar, você confirma que o evento é real e que pode divulgar o local. Eventos podem ser denunciados e ocultados se descumprirem as regras da comunidade.</p>
+    </section>
+    {% endif %}
+
+    <div class="ev-actions pe-save">
+      <button type="button" class="button secondary" data-back hidden>Voltar</button>
+      <button type="button" class="button primary" data-next hidden>Continuar</button>
+      <button class="button primary" type="submit" data-submit>{{ 'Salvar' if editing else 'Publicar evento' }}</button>
+      <a class="button secondary ev-cancel" href="{{ url_for('events.detail', event_id=editing.id) if editing else url_for('events.index') }}">Cancelar</a></div>
   </form>
-  <p class="ev-fine">Ao publicar, você confirma que o evento é real e que pode divulgar o local. Eventos podem ser denunciados e ocultados se descumprirem as regras da comunidade.</p>
+  {% if editing %}<p class="ev-fine">Eventos podem ser denunciados e ocultados se descumprirem as regras da comunidade.</p>{% endif %}
 </section>
 {% endblock %}
-{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script><script src="{{ url_for('static', filename='form_steps.js') }}"></script>{% endblock %}

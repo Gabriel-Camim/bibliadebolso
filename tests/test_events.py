@@ -59,8 +59,9 @@ class EventsTest(unittest.TestCase):
         self.assertIn("data-events-map", page)
         self.assertIn("maplibre-gl.js", page)
         bad = self.ana.post("/eventos/novo", data=self.form(lat="", lng=""))
-        self.assertEqual(bad.status_code, 200)
+        self.assertEqual(bad.status_code, 400)
         self.assertIn("Marque o local", bad.get_data(as_text=True))
+        self.assertIn('value="Estudo de Romanos"', bad.get_data(as_text=True))
         ok = self.ana.post("/eventos/novo", data=self.form())
         self.assertEqual(ok.status_code, 303)
         event = self.guest.get(ok.headers["Location"]).get_data(as_text=True)
@@ -190,3 +191,66 @@ class StagingTest(unittest.TestCase):
             self.assertEqual(c.get("/ademir/comunidade").status_code, 200)       # o dono de homologação é o dono do site
         finally:
             os.environ.pop("STAGING", None)
+
+
+class EventStepsTest(EventsTest):
+    def test_validate_reports_every_field_without_saving(self):
+        self.enable()
+        past = (datetime.now(BRT) - timedelta(days=3)).strftime("%Y-%m-%d")
+        r = self.ana.post("/eventos/validar", data=self.form(title="Oi", date=past, lat="", lng="", place="", capacity="abc",
+                                                              live_url="https://exemplo.com/x"))
+        self.assertEqual(set(r.json["errors"]), {"title", "date", "lat", "place", "capacity", "live_url"})
+        self.assertEqual(self.ana.post("/eventos/validar", data=self.form()).json["errors"], {})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM events").fetchone()[0], 0)
+
+    def test_church_type_saved_and_shown_in_form(self):
+        self.enable()
+        page = self.ana.get("/eventos/novo").get_data(as_text=True)
+        self.assertIn('data-wizard', page)
+        self.assertIn('name="church"', page)
+        loc = self.ana.post("/eventos/novo", data=self.form(church="catolica")).headers["Location"]
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT church FROM events").fetchone()[0], "catolica")
+        self.assertIn('value="catolica" selected', self.ana.get(loc + "/editar").get_data(as_text=True))
+
+
+class EventCalendarTest(EventsTest):
+    def test_month_calendar_with_filters(self):
+        self.enable()
+        when = datetime.now(BRT) + timedelta(days=2)
+        self.ana.post("/eventos/novo", data=self.form(church="catolica"))
+        self.ana.post("/eventos/novo", data=self.form(title="Culto jovem em São Paulo", category="jovens", place="Sé, São Paulo",
+                                                       address="", lat="-23.55", lng="-46.63", church="pentecostal"))
+        mes = when.strftime("%Y-%m")
+        page = self.guest.get(f"/eventos?ver=calendario&mes={mes}").get_data(as_text=True)
+        self.assertIn("ev-cal-grid", page)
+        self.assertIn("Estudo de Romanos", page)
+        self.assertIn("Culto jovem em São Paulo", page)
+        self.assertNotIn("maplibre-gl.js", page)
+        only_sp = self.guest.get(f"/eventos?ver=calendario&mes={mes}&local=sao+paulo").get_data(as_text=True)
+        self.assertIn("Culto jovem em São Paulo", only_sp)
+        self.assertNotIn("Estudo de Romanos", only_sp)
+        catolica = self.guest.get(f"/eventos?ver=calendario&mes={mes}&igreja=catolica").get_data(as_text=True)
+        self.assertIn("Estudo de Romanos", catolica)
+        self.assertNotIn("Culto jovem", catolica)
+        jovens = self.guest.get(f"/eventos?ver=calendario&mes={mes}&cat=jovens").get_data(as_text=True)
+        self.assertNotIn("Estudo de Romanos", jovens)
+        day = self.guest.get(f"/eventos?ver=calendario&mes={mes}&dia={when.strftime('%Y-%m-%d')}").get_data(as_text=True)
+        self.assertIn('aria-current="date"', day)
+        self.assertEqual(self.guest.get("/eventos?ver=calendario&mes=lixo").status_code, 200)
+        # o mapa também respeita o filtro de igreja e de local
+        self.assertEqual([p["title"] for p in self.guest.get("/eventos/dados?igreja=pentecostal").json["pins"]], ["Culto jovem em São Paulo"])
+        self.assertEqual([p["title"] for p in self.guest.get("/eventos/dados?local=joinville").json["pins"]], ["Estudo de Romanos"])
+
+    def test_private_address_does_not_match_place_filter(self):
+        self.enable()
+        when = datetime.now(BRT) + timedelta(days=2)
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Rua Secreta 9"))
+        page = self.guest.get(f"/eventos?ver=calendario&mes={when.strftime('%Y-%m')}&local=secreta").get_data(as_text=True)
+        self.assertNotIn("Estudo de Romanos", page)
+
+    def test_create_from_calendar_day_prefills_date(self):
+        self.enable()
+        day = (datetime.now(BRT) + timedelta(days=5)).strftime("%Y-%m-%d")
+        self.assertIn(f'value="{day}"', self.ana.get(f"/eventos/novo?data={day}").get_data(as_text=True))

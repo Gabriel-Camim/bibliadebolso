@@ -66,7 +66,24 @@ class Round4Test(Base):
         self.assertEqual(r.status_code, 400)
         body = r.get_data(as_text=True)
         self.assertIn("precisa ser do youtube.com", body)
-        self.assertIn('const errorField = "youtube"', body)
+        self.assertIn('data-errors="{&#34;youtube&#34;', body)
+        self.assertIn('value="Banda Luz"', body)          # o que foi digitado volta preenchido
+        self.assertIn('value="vimeo.com/123"', body)
+
+    def test_each_step_is_checked_before_the_last(self):
+        """Conferência por passo: o servidor aponta todos os campos com problema sem gravar nada."""
+        r = self.form("ana", "/comunidade/grupos/validar", [("kind", "pagina"), ("name", "B"), ("email", "sem-arroba"), ("founded", "99"),
+                                                            ("whatsapp", "123"), ("site", "javascript:alert(1)")])
+        self.assertEqual(r.status_code, 200)
+        errors = r.json["errors"]
+        self.assertEqual(set(errors), {"name", "email", "founded", "whatsapp", "site"})
+        ok = self.form("ana", "/comunidade/grupos/validar", [("kind", "comunidade"), ("name", "Célula Norte")])
+        self.assertEqual(ok.json["errors"], {})
+        self.assertEqual(self.form("ana", "/comunidade/grupos/novo", [("kind", "comunidade"), ("name", "C"), ("city", "Joinville"),
+                                                                     ("welcome", "Oi, gente")]).status_code, 400)
+        body = self.form("ana", "/comunidade/grupos/novo", [("kind", "comunidade"), ("name", "C"), ("city", "Joinville"), ("welcome", "Oi, gente")]).get_data(as_text=True)
+        self.assertIn('value="Joinville"', body)
+        self.assertIn("Oi, gente", body)
 
     # regras e detalhes
     def test_community_rules_and_details(self):

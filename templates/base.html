@@ -88,6 +88,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='night-all.css') }}">
   <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":["/hoje","/hoje/*","/biblia","/biblia/*","/trilhas","/trilhas/*","/praticar","/loja","/loja/*","/conta","/conta/*","/jornada","/oracao","/buscar","/biblioteca","/biblioteca/*","/quiz","/memorizar","/humor","/humor/*","/assinatura"]},{"not":{"href_matches":["/biblia/marcacoes*","/*.json","/loja/frete*","/loja/midia/*","/loja/webhook/*","/loja/finalizar*","/loja/pagar*"]}},{"not":{"selector_matches":"[data-no-prefetch], [download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
   <script defer src="{{ url_for('static',filename='core.js') }}"></script>
+  {% if g.user and community_on() %}<script defer src="{{ url_for('static',filename='notif.js') }}"></script>{% endif %}
 </head>
 <body data-view="{{ request.endpoint }}">
   {% if config.HOMOLOGACAO %}<div class="homologacao" role="note" style="position:sticky;top:0;z-index:1000;padding:.35rem 1rem;text-align:center;font:600 .85rem/1.3 system-ui,sans-serif;background:#ffd54a;color:#3a2a00">Homologação · versão de ensaio, os dados podem sumir e nenhum pagamento é real</div>{% endif %}
@@ -143,6 +144,14 @@
             {% if g.user %}<form method="post" action="{{ url_for('accounts.logout') }}" class="mobile-logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">Sair da conta</button></form>{% endif %}
           </div>
         </details>
+        {# Avisos ao lado da conta: o número de não lidos e, ao abrir, os mais recentes (notif.js). Sem JS, leva à página de avisos. #}
+        {% if g.user and community_on() %}{% set n_unread = site_unread() %}<details class="notif-menu" data-notif data-src="{{ url_for('friends.notifications_panel') }}" data-read="{{ url_for('friends.notifications_read') }}">
+          <summary aria-label="Avisos{% if n_unread %}, {{ n_unread }} não lido{{ 's' if n_unread > 1 }}{% endif %}" title="Avisos">{{ icon('bell',18) }}{% if n_unread %}<span class="notif-badge" data-notif-badge>{{ n_unread if n_unread < 100 else '99+' }}</span>{% endif %}</summary>
+          <div class="notif-panel" role="region" aria-label="Avisos recentes">
+            <header><strong>Avisos</strong><a href="{{ url_for('friends.notifications_page') }}">Ver todos</a></header>
+            <div data-notif-body><p class="notif-empty"><a href="{{ url_for('friends.notifications_page') }}">Abrir seus avisos</a></p></div>
+          </div>
+        </details>{% endif %}
         {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
         <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else url_for('accounts.login', next=request.full_path.rstrip('?') if request.method == 'GET' and request.endpoint not in ('accounts.login','accounts.signup') else None) }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
       </div>

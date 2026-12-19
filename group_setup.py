@@ -169,9 +169,26 @@ def _url(value, field="", hosts=None):
     return value
 
 
-def from_form(form, kind, current=None):
-    """Lê o formulário (criar ou editar) e devolve o dicionário validado. Levanta ValueError com a mensagem para a pessoa."""
+def from_form(form, kind, current=None, errors=None):
+    """Lê o formulário (criar ou editar) e devolve o dicionário validado.
+
+    Sem `errors`, levanta FormError no primeiro problema (com a mensagem para a pessoa).
+    Com `errors` (um dict), anota todos os problemas como {campo: mensagem} e devolve o que foi digitado,
+    para o formulário voltar preenchido e cada passo poder ser conferido antes do último."""
     data = dict(current or DEFAULTS)
+
+    def fail(message, field):
+        if errors is None:
+            raise FormError(message, field)
+        errors.setdefault(field, message)
+
+    def url(field, hosts=None, raw=None):
+        try:
+            return _url(form.get(field) if raw is None else raw, field, hosts)
+        except FormError as problem:
+            fail(str(problem), field)
+            return _clean(form.get(field) if raw is None else raw, 200)
+
     template = form.get("template") if form.get("template") in TEMPLATES else data.get("template", "outro")
     data["template"] = template if kind == "comunidade" else "outro"
     data["category"] = form.get("category") if kind == "pagina" and form.get("category") in PAGE_CATEGORIES else ("outra" if kind == "pagina" else "")
@@ -188,7 +205,7 @@ def from_form(form, kind, current=None):
     data["meet_place"] = _clean(form.get("meet_place"), 120)
     data["meet_private"] = 0 if form.get("meet_public") else 1
     data["meet_mode"] = form.get("meet_mode") if form.get("meet_mode") in MEET_MODES else ""
-    data["meet_link"] = _url(form.get("meet_link"), "meet_link") if data["meet_mode"] in ("online", "hibrido") else ""
+    data["meet_link"] = url("meet_link") if data["meet_mode"] in ("online", "hibrido") else ""
     data["audience"] = form.get("audience") if form.get("audience") in AUDIENCES else ""
     data["city"] = _clean(form.get("city"), 60)
     data["welcome"] = _clean(form.get("welcome"), 400)
@@ -203,31 +220,34 @@ def from_form(form, kind, current=None):
     data["tagline"] = _clean(form.get("tagline"), 140)
     year = (form.get("founded") or "").strip()
     if year and not (year.isdigit() and 1500 <= int(year) <= 2100):
-        raise FormError("Informe o ano de fundação com 4 dígitos, por exemplo 1998.", "founded")
-    data["founded"] = int(year) if year else None
+        fail("Informe o ano de fundação com 4 dígitos, por exemplo 1998.", "founded")
+        data["founded"] = year[:4]
+    else:
+        data["founded"] = int(year) if year else None
     email = _clean(form.get("email"), 120)
     if email and not re.match(r"^[^@\s]+@[^@\s]+\.[a-z]{2,}$", email, re.I):
-        raise FormError("Confira o e-mail de contato.", "email")
+        fail("Confira o e-mail de contato.", "email")
     data["email"] = email
     phone = re.sub(r"\D", "", form.get("whatsapp") or "")
     if phone and not 10 <= len(phone) <= 13:
-        raise FormError("O WhatsApp precisa ter DDD e número, por exemplo (47) 99999-0000.", "whatsapp")
+        fail("O WhatsApp precisa ter DDD e número, por exemplo (47) 99999-0000.", "whatsapp")
+        phone = _clean(form.get("whatsapp"), 20)
     data["whatsapp"] = phone
-    data["youtube"] = _url(form.get("youtube"), "youtube", ("youtube.com", "youtu.be"))
-    data["spotify"] = _url(form.get("spotify"), "spotify", ("spotify.com",))
+    data["youtube"] = url("youtube", ("youtube.com", "youtu.be"))
+    data["spotify"] = url("spotify", ("spotify.com",))
     data["address"] = _clean(form.get("address"), 160)
     data["hours"] = _clean(form.get("hours"), 120)
-    data["site"] = _url(form.get("site"), "site")
+    data["site"] = url("site")
     insta = _clean(form.get("instagram"), 40).lstrip("@")
     if insta and not re.match(r"^[A-Za-z0-9._]{1,30}$", insta):
-        raise FormError("O Instagram deve ser só o @, por exemplo igrejaesperanca.", "instagram")
+        fail("O Instagram deve ser só o @, por exemplo igrejaesperanca.", "instagram")
     data["instagram"] = insta
     data["contact"] = _clean(form.get("contact"), 120)
     data["area"] = _clean(form.get("area"), 120)
     data["action"] = form.get("action") if kind == "pagina" and form.get("action") in ACTIONS else ""
-    data["action_url"] = _url(form.get("action_url"), "action_url") if data["action"] in ("inscrever", "ouvir", "site") else ""
+    data["action_url"] = url("action_url") if data["action"] in ("inscrever", "ouvir", "site") else ""
     if data["action"] in ("inscrever", "ouvir") and not data["action_url"]:
-        raise FormError("Informe o link do botão de ação.", "action_url")
+        fail("Informe o link do botão de ação.", "action_url")
     return data
 
 

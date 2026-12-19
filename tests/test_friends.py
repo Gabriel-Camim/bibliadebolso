@@ -54,6 +54,20 @@ class FriendsTest(unittest.TestCase):
         self.post("ana", "/comunidade/u/beto/amizade", acao="desfazer")
         self.assertIn("Adicionar amigo", self.page("ana", "/comunidade/u/beto"))
 
+    def test_bell_next_to_account_shows_recent_and_clears_count(self):
+        self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
+        home = self.page("beto", "/hoje")
+        self.assertIn("data-notif", home)
+        self.assertIn('class="notif-badge" data-notif-badge>1<', home)
+        self.assertLess(home.index("data-notif"), home.index('class="entry"'))     # o sino vem logo antes de "Minha conta"
+        self.assertNotIn("data-notif", self.page(None, "/hoje"))
+        panel = self.page("beto", "/comunidade/avisos/painel")
+        self.assertIn("quer ser seu amigo", panel)
+        self.assertIn("is-new", panel)
+        self.assertEqual(self.post("beto", "/comunidade/avisos/lidos").json, {"ok": True})
+        self.assertNotIn("data-notif-badge", self.page("beto", "/hoje"))
+        self.assertEqual(self.c["beto"].post("/comunidade/avisos/lidos").status_code, 400)   # sem o token CSRF
+
     def test_both_requesting_becomes_friendship(self):
         self.post("ana", "/comunidade/u/beto/amizade", acao="pedir")
         self.post("beto", "/comunidade/u/ana/amizade", acao="pedir")
