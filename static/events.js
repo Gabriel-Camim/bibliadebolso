@@ -19,12 +19,33 @@
     if (!online && window.__evMap) setTimeout(() => window.__evMap.resize(), 50);
   }
   if (document.querySelector("[data-mode]")) sync();
+  // Formulário em passos: o mapa só mede o tamanho quando o passo "Onde" aparece; o último passo mostra o resumo.
+  const stepForm = document.querySelector("form.ev-steps");
+  if (stepForm) stepForm.addEventListener("step-change", e => {
+    if (window.__evMap && e.detail.step.contains(document.querySelector("[data-events-map]"))) setTimeout(() => window.__evMap.resize(), 30);
+    const review = e.detail.step.querySelector("[data-ev-review]");
+    if (review) {
+      const f = stepForm.elements, val = n => (f[n] && f[n].value || "").trim();
+      const pick = n => { const el = f[n]; return el && el.selectedIndex >= 0 ? el.options[el.selectedIndex].text : ""; };
+      const online = (stepForm.querySelector("[data-mode]:checked") || {}).value === "online";
+      const date = val("date") ? new Date(val("date") + "T12:00").toLocaleDateString("pt-BR", {weekday: "long", day: "numeric", month: "long"}) : "";
+      const rows = [["Evento", val("title")], ["Tipo", pick("category")], ["Organizado por", f.group ? pick("group") : ""],
+        ["Quando", [date, val("time") && "às " + val("time"), val("end_time") && "até " + val("end_time")].filter(Boolean).join(" ")],
+        ["Onde", online ? "Online" + (val("live_url") ? " · transmissão já definida" : " · link da transmissão depois") : [val("place"), val("address")].filter(Boolean).join(" · ")],
+        ["Endereço", online ? "" : ((stepForm.querySelector("input[name=privacy]:checked") || {}).value === "confirmados" ? "Só para quem confirmar presença" : "Visível para todos")],
+        ["Repete", val("repeat") ? `${pick("repeat")}, ${val("repeat_count")} datas` : ""], ["Vagas", val("capacity") || "Sem limite"]];
+      review.replaceChildren(...rows.filter(r => r[1]).flatMap(([k, v]) => { const dt = document.createElement("dt"), dd = document.createElement("dd"); dt.textContent = k; dd.textContent = v; return [dt, dd]; }));
+    }
+  });
   const play = document.querySelector(".sp-embed .sp-play");
   if (play) play.addEventListener("click", () => {
     const box = play.closest(".sp-embed");
     const frame = Object.assign(document.createElement("iframe"), {src: box.dataset.embed + "?autoplay=1", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true, title: "Transmissão"});
     box.replaceChildren(frame);
   });
+  // Calendário: trocar um filtro já aplica (o botão Filtrar fica para o campo de cidade e para quem está sem JS)
+  const auto = document.querySelector("[data-ev-autosubmit]");
+  if (auto) auto.addEventListener("change", e => { if (e.target.matches("select")) auto.requestSubmit ? auto.requestSubmit() : auto.submit(); });
   if (!root || !window.maplibregl) return;
 
   const mode = root.dataset.mode;
@@ -77,9 +98,15 @@
     const put = (lng, lat) => {
       marker.setLngLat([lng, lat]).addTo(map);
       latIn.value = lat.toFixed(6); lngIn.value = lng.toFixed(6);
+      latIn.dispatchEvent(new Event("change", {bubbles: true}));
       if (hint) hint.textContent = "Local marcado. Arraste o pino para ajustar.";
     };
     if (hasPoint) put(lng0, lat0);
+    // Rascunho recuperado: recoloca o pino onde a pessoa tinha marcado
+    root.closest("form")?.addEventListener("draft-restored", () => {
+      const la = parseFloat(latIn.value), ln = parseFloat(lngIn.value);
+      if (Number.isFinite(la) && Number.isFinite(ln)) { put(ln, la); map.jumpTo({center: [ln, la], zoom: 15}); }
+    });
     map.on("click", e => put(e.lngLat.lng, e.lngLat.lat));
     marker.on("dragend", () => { const p = marker.getLngLat(); put(p.lng, p.lat); });
     const go = async () => { const hit = await search(searchInput); if (hit) { map.flyTo({center: [hit.lng, hit.lat], zoom: 16}); put(hit.lng, hit.lat); } };

@@ -4,11 +4,13 @@ Qualquer conta cria evento. Privacidade do local: o organizador escolhe entre mo
 confirmar presença; nesse segundo caso o pino público é arredondado (cerca de 1 km) e só o bairro/cidade aparece.
 A localização de quem visita o mapa nunca é enviada nem guardada: "Perto de mim" só centraliza o mapa no navegador.
 """
+import calendar
 import math
 import os
 import re
 import threading
 import time
+import unicodedata
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -116,6 +118,8 @@ def _pin(event, see, going_count):
 
 
 _SELECT = """SELECT e.*, u.name AS organizer, gr.name AS group_name, gr.slug AS group_slug, gr.kind AS group_kind,
+             (SELECT cp.city || ' ' || cp.uf || ' ' || cp.district FROM church_profiles cp WHERE cp.group_id=e.group_id) AS church_city,
+             (SELECT cp.denomination FROM church_profiles cp WHERE cp.group_id=e.group_id) AS church_denomination,
              (SELECT count(*) FROM event_rsvps r WHERE r.event_id=e.id AND r.status='vou') AS going,
              (SELECT count(*) FROM event_rsvps r WHERE r.event_id=e.id AND r.status='espera') AS waiting
              FROM events e JOIN users u ON u.id=e.user_id LEFT JOIN groups gr ON gr.id=e.group_id AND gr.hidden=0"""
@@ -222,13 +226,74 @@ def _window(name):
     return int((start + timedelta(days=days)).timestamp()) if days else None
 
 
-def _upcoming(db, args):
-    sql = _SELECT + " WHERE e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?) >= ?"
-    params = [DEFAULT_LEN, _now()]
+def _filters(sql, params, args):
+    """Filtros que valem no mapa e no calendário: tipo, texto, quem organiza, tipo de igreja, só os meus, presencial/online."""
     category = args.get("cat", "")
     if category in CATEGORIES:
         sql += " AND e.category=?"
         params.append(category)
+    text = " ".join((args.get("q") or "").split())[:60]
+    if text:
+        sql += " AND (e.title LIKE ? OR e.description LIKE ? OR e.place LIKE ? OR gr.name LIKE ?)"
+        params += [f"%{text}%"] * 4
+    org = args.get("org", "")
+    if org == "igreja":
+        sql += " AND e.group_id IN (SELECT group_id FROM church_profiles)"
+    elif org == "grupo":
+        sql += " AND e.group_id IS NOT NULL AND e.group_id NOT IN (SELECT group_id FROM church_profiles)"
+    elif org == "pessoa":
+        sql += " AND e.group_id IS NULL"
+    church = church_type(args)
+    if church:                 # tipo de igreja = denominação da igreja que organiza o evento
+        sql += " AND e.group_id IN (SELECT group_id FROM church_profiles WHERE denomination=?)"
+        params.append(church)
+    user = current_user()
+    if args.get("meus") and user:
+        sql += " AND e.id IN (SELECT event_id FROM event_rsvps WHERE user_id=? AND status IN ('vou','espera','talvez'))"
+        params.append(user["id"])
+    mode = args.get("modo", "")
+    if mode == "online":
+        sql += " AND e.online=1"
+    elif mode == "presencial":
+        sql += " AND e.online=0"
+    return sql, params
+
+
+def church_types():
+    from churches import DENOMINATIONS
+    return DENOMINATIONS
+
+
+def church_type(args):
+    value = args.get("igreja", "")
+    return value if value in church_types() else ""
+
+
+def _fold(text):
+    return unicodedata.normalize("NFKD", text or "").encode("ascii", "ignore").decode().lower()
+
+
+def _by_place(rows, args):
+    """Filtro de localização por palavra inteira, sem acento: "joinville", "SC", "centro sao paulo".
+    Olha só o que é público: bairro/cidade, o endereço quando o organizador o mostra a todos, e a cidade da igreja que organiza.
+    Eventos online valem para qualquer cidade e continuam na lista."""
+    words = re.findall(r"\w+", _fold(_clean(args.get("local"), 60)))
+    if not words:
+        return rows
+    out = []
+    for r in rows:
+        if r["online"]:
+            out.append(r)
+            continue
+        hay = set(re.findall(r"\w+", _fold(" ".join((r["place"] or "", r["address"] if r["exact"] else "", r["church_city"] or "")))))
+        if all(w in hay for w in words):
+            out.append(r)
+    return out
+
+
+def _upcoming(db, args):
+    sql = _SELECT + " WHERE e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?) >= ?"
+    params = [DEFAULT_LEN, _now()]
     limit_ts = _window(args.get("quando", ""))
     if limit_ts:
         sql += " AND e.starts_at < ?"
@@ -242,28 +307,49 @@ def _upcoming(db, args):
             params += [w, e]
     except (KeyError, ValueError):
         pass
-    text = " ".join((args.get("q") or "").split())[:60]
-    if text:
-        sql += " AND (e.title LIKE ? OR e.description LIKE ? OR e.place LIKE ? OR gr.name LIKE ?)"
-        params += [f"%{text}%"] * 4
-    org = args.get("org", "")
-    if org == "igreja":
-        sql += " AND e.group_id IN (SELECT group_id FROM church_profiles)"
-    elif org == "grupo":
-        sql += " AND e.group_id IS NOT NULL AND e.group_id NOT IN (SELECT group_id FROM church_profiles)"
-    elif org == "pessoa":
-        sql += " AND e.group_id IS NULL"
-    user = current_user()
-    if args.get("meus") and user:
-        sql += " AND e.id IN (SELECT event_id FROM event_rsvps WHERE user_id=? AND status IN ('vou','espera','talvez'))"
-        params.append(user["id"])
-    mode = args.get("modo", "")
-    if mode == "online":
-        sql += " AND e.online=1"
-    elif mode == "presencial":
-        sql += " AND e.online=0"
-    sql += " ORDER BY e.starts_at LIMIT 200"
-    return db.execute(sql, params).fetchall()
+    sql, params = _filters(sql, params, args)
+    sql += " ORDER BY e.starts_at LIMIT 400"
+    return _by_place(db.execute(sql, params).fetchall(), args)[:200]
+
+
+_DOW_SUN = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]
+_WEEKDAY_FULL = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+
+def _month_view(db, args):
+    """Calendário do mês de todos os eventos (semanas começando no domingo), com os mesmos filtros do mapa. Funciona sem JavaScript."""
+    today = datetime.now(BRT).date()
+    match = re.fullmatch(r"(\d{4})-(\d{2})", args.get("mes", ""))
+    year, month = (int(match[1]), int(match[2])) if match else (today.year, today.month)
+    if not (2020 <= year <= today.year + 3 and 1 <= month <= 12):
+        year, month = today.year, today.month
+    first, after = _month_bounds(year, month)
+    sql = _SELECT + " WHERE e.hidden=0 AND e.cancelled=0 AND e.starts_at>=? AND e.starts_at<?"
+    sql, params = _filters(sql, [int(first.timestamp()), int(after.timestamp())], args)
+    rows = _by_place(db.execute(sql + " ORDER BY e.starts_at LIMIT 1500", params).fetchall(), args)
+    by_day = {}
+    for r in rows:
+        when = datetime.fromtimestamp(r["starts_at"], BRT)
+        by_day.setdefault(when.day, []).append(dict(r, hour=f"{when.hour}h{when.minute:02d}" if when.minute else f"{when.hour}h"))
+    weeks = [[{"date": d, "iso": d.isoformat(), "day": d.day, "inside": d.month == month, "today": d == today, "past": d < today,
+               "events": by_day.get(d.day, []) if d.month == month else []} for d in week]
+             for week in calendar.Calendar(firstweekday=6).monthdatescalendar(year, month)]
+    try:
+        chosen = datetime.strptime(args.get("dia", ""), "%Y-%m-%d").date()
+        chosen = chosen if (chosen.year, chosen.month) == (year, month) else None
+    except ValueError:
+        chosen = None
+    if chosen:
+        agenda_days = [(chosen, by_day.get(chosen.day, []))]
+    else:
+        start_day = today.day if (year, month) == (today.year, today.month) else 1
+        agenda_days = [(first.date().replace(day=d), by_day[d]) for d in sorted(by_day) if d >= start_day]
+    prev_m, next_m = first - timedelta(days=1), after
+    return {"title": f"{MONTH_NAMES[month - 1]} de {year}", "weeks": weeks, "dows": _DOW_SUN, "agenda": agenda_days, "chosen": chosen,
+            "chosen_past": bool(chosen and chosen < today), "count": len(rows),
+            "prev": f"{prev_m.year}-{prev_m.month:02d}", "next": f"{next_m.year}-{next_m.month:02d}",
+            "this": f"{today.year}-{today.month:02d}", "month": f"{year}-{month:02d}", "is_this": (year, month) == (today.year, today.month),
+            "day_label": lambda d: f"{_WEEKDAY_FULL[d.weekday()]}, {d.day} de {MONTH_NAMES[d.month - 1]}"}
 
 
 def _going_ids(db, user, ids):
@@ -276,12 +362,28 @@ def _going_ids(db, user, ids):
 
 @bp.get("/eventos")
 def index():
+    """Aba Eventos: mapa com lista (padrão) ou calendário do mês (?ver=calendario), com os mesmos filtros."""
     gate()
     db = get_db()
-    rows = _upcoming(db, request.args)
-    return render_template("events.html", mode=request.args.get("modo", ""), events=rows, categories=CATEGORIES, quando=quando, cat=request.args.get("cat", ""),
-                           when=request.args.get("quando", ""), map=_map_attrs(), q=request.args.get("q", ""), org=request.args.get("org", ""),
-                           meus=bool(request.args.get("meus")))
+    args = request.args
+    view = "calendario" if args.get("ver") == "calendario" else "mapa"
+    f = {k: args.get(k, "") for k in ("quando", "modo", "cat", "org", "q", "meus", "local")}
+    f["igreja"] = church_type(args)
+    f["local"] = _clean(f["local"], 60)
+    cal = _month_view(db, args) if view == "calendario" else None
+    rows = [] if cal else _upcoming(db, args)
+
+    def link(**change):
+        """Endereço desta página trocando só alguns parâmetros (os filtros continuam)."""
+        params = {**f, "ver": view if view == "calendario" else "", "mes": args.get("mes", ""), "dia": args.get("dia", ""), **change}
+        if params.get("ver") == "mapa":
+            params["ver"] = ""
+        return url_for("events.index", **{k: v for k, v in params.items() if v})
+
+    active = sum(bool(f[k]) for k in ("modo", "cat", "org", "q", "meus", "local", "igreja")) + bool(view == "mapa" and f["quando"])
+    return render_template("events.html", view=view, cal=cal, link=link, f=f, active=active, mode=f["modo"], events=rows, categories=CATEGORIES,
+                           churches=church_types(), quando=quando, cat=f["cat"], when=f["quando"], map=_map_attrs(), q=f["q"], org=f["org"],
+                           meus=bool(f["meus"]))
 
 
 # ───────────────────────── Minha agenda ─────────────────────────
@@ -385,71 +487,99 @@ def _form_values(form):
                                          "capacity", "privacy", "mode", "live_url", "group", "repeat", "repeat_count")}
 
 
-def _validate(form, editing=False, groups=()):
-    """Devolve (campos, erro). Datas e horas são de Brasília. `groups`: onde a pessoa pode organizar em nome."""
+def _check(form, editing=False, groups=()):
+    """Confere o formulário inteiro e devolve (campos, {campo: erro}). Datas e horas são de Brasília.
+    `groups`: onde a pessoa pode organizar em nome. Todos os problemas voltam juntos, cada um no seu campo,
+    para o formulário em passos avisar no passo certo (e não só no fim)."""
+    errors = {}
     title = _clean(form.get("title"), 90)
     if len(title) < 4:
-        return None, "Dê um título ao evento (pelo menos 4 letras)."
+        errors["title"] = "Dê um título ao evento (pelo menos 4 letras)."
     category = form.get("category") if form.get("category") in CATEGORIES else "outro"
+    start_ts = end_ts = None
     try:
-        starts = datetime.strptime(f"{form.get('date', '')} {form.get('time', '')}", "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
+        start_ts = int(datetime.strptime(f"{form.get('date', '')} {form.get('time', '')}", "%Y-%m-%d %H:%M").replace(tzinfo=BRT).timestamp())
     except ValueError:
-        return None, "Informe a data e o horário de início."
-    start_ts = int(starts.timestamp())
-    if not editing and start_ts < _now() - 3600:
-        return None, "A data do evento já passou."
-    if start_ts > _now() + 400 * 86400:
-        return None, "Só é possível criar eventos para os próximos 12 meses."
-    end_ts = None
-    if form.get("end_time"):
-        try:
-            end = datetime.strptime(f"{form.get('date')} {form.get('end_time')}", "%Y-%m-%d %H:%M").replace(tzinfo=BRT)
-        except ValueError:
-            return None, "O horário de término não é válido."
-        end_ts = int(end.timestamp())
-        if end_ts <= start_ts:
-            end_ts += 86400                # termina depois da meia-noite
+        errors["date" if not form.get("date") else "time"] = "Informe a data e o horário de início."
+    if start_ts is not None:
+        if not editing and start_ts < _now() - 3600:
+            errors["date"] = "A data do evento já passou."
+        elif start_ts > _now() + 400 * 86400:
+            errors["date"] = "Só é possível criar eventos para os próximos 12 meses."
+        if form.get("end_time"):
+            try:
+                end_ts = int(datetime.strptime(f"{form.get('date')} {form.get('end_time')}", "%Y-%m-%d %H:%M").replace(tzinfo=BRT).timestamp())
+                if end_ts <= start_ts:
+                    end_ts += 86400                # termina depois da meia-noite
+            except ValueError:
+                errors["end_time"] = "O horário de término não é válido."
     online = form.get("mode") == "online"
     live_ref = ""
     if form.get("live_url", "").strip():
         try:
             live_ref = _live_ref(form["live_url"])
         except ValueError as error:
-            return None, str(error)
-    if online:
-        lat = lng = 0.0
-        place = "Online"
-    else:
+            errors["live_url"] = str(error)
+    lat = lng = 0.0
+    place = "Online"
+    if not online:
         try:
             lat, lng = float(form.get("lat", "")), float(form.get("lng", ""))
+            if not (math.isfinite(lat) and math.isfinite(lng) and -90 <= lat <= 90 and -180 <= lng <= 180):
+                errors["lat"] = "O local marcado no mapa não é válido."
         except ValueError:
-            return None, "Marque o local do evento no mapa."
-        if not (math.isfinite(lat) and math.isfinite(lng) and -90 <= lat <= 90 and -180 <= lng <= 180):
-            return None, "O local marcado no mapa não é válido."
+            errors["lat"] = "Marque o local do evento no mapa."
         place = _clean(form.get("place"), 80)
         if not place:
-            return None, "Informe o bairro e a cidade (aparece para todos)."
+            errors["place"] = "Informe o bairro e a cidade (aparece para todos)."
     capacity = None
     if form.get("capacity", "").strip():
         if not form["capacity"].strip().isdigit() or not (1 <= int(form["capacity"]) <= 100000):
-            return None, "O limite de vagas deve ser um número entre 1 e 100000."
-        capacity = int(form["capacity"])
+            errors["capacity"] = "O limite de vagas deve ser um número entre 1 e 100000."
+        else:
+            capacity = int(form["capacity"])
     group_id = None
     if form.get("group"):
         match = [g for g in groups if g["slug"] == form["group"]]
-        if not match:
-            return None, "Você só pode organizar em nome de uma igreja ou grupo em que está na equipe."
-        group_id = match[0]["id"]
+        if match:
+            group_id = match[0]["id"]
+        else:
+            errors["group"] = "Você só pode organizar em nome de uma igreja ou grupo em que está na equipe."
     repeat = form.get("repeat") if form.get("repeat") in REPEATS else ""
     count = 1
     if repeat and not editing:
         count = int(form["repeat_count"]) if (form.get("repeat_count") or "").isdigit() else 0
         if not 2 <= count <= MAX_REPEAT:
-            return None, f"Escolha de 2 a {MAX_REPEAT} datas para o evento que se repete."
+            errors["repeat_count"] = f"Escolha de 2 a {MAX_REPEAT} datas para o evento que se repete."
+    if errors:
+        return None, errors
     return {"group_id": group_id, "repeat": repeat, "count": count,
             "title": title, "description": _clean(form.get("description"), 2000), "category": category, "starts_at": start_ts,
             "ends_at": end_ts, "place": place, "address": "" if online else _clean(form.get("address"), 160), "lat": round(lat, 6), "lng": round(lng, 6),
-            "exact": 0 if (form.get("privacy") == "confirmados" and not online) else 1, "capacity": capacity, "online": int(online), "live_ref": live_ref}, None
+            "exact": 0 if (form.get("privacy") == "confirmados" and not online) else 1, "capacity": capacity, "online": int(online), "live_ref": live_ref}, {}
+
+
+def _validate(form, editing=False, groups=()):
+    """Compatível com o código antigo: (campos, primeiro erro)."""
+    fields, errors = _check(form, editing, groups)
+    return fields, next(iter(errors.values()), None)
+
+
+@bp.post("/eventos/validar")
+@login_required
+def validate():
+    """Conferência de cada passo do formulário de evento: devolve {campo: erro} sem gravar nada."""
+    gate()
+    db = get_db()
+    user = current_user()
+    groups = list(staff_groups(db, user))
+    editing = request.form.get("editing", type=int)
+    if editing:            # quem edita um evento da igreja continua podendo manter a igreja como organizadora
+        row = db.execute(_SELECT + " WHERE e.id=?", (editing,)).fetchone()
+        if row and can_manage(db, row, user) and row["group_id"] and row["group_slug"] and not any(g["id"] == row["group_id"] for g in groups):
+            groups.append({"id": row["group_id"], "slug": row["group_slug"]})
+    _, errors = _check(request.form, editing=bool(editing), groups=groups)
+    return jsonify(errors=errors)
 
 
 def _live_ref(url):
@@ -467,6 +597,12 @@ def _live_url(ref):
 
 def _blank():
     tomorrow = datetime.now(BRT) + timedelta(days=1)
+    try:      # "Criar um evento neste dia", vindo do calendário
+        asked = datetime.strptime(request.args.get("data", ""), "%Y-%m-%d").replace(tzinfo=BRT)
+        if asked.date() >= datetime.now(BRT).date():
+            tomorrow = asked
+    except ValueError:
+        pass
     return {"title": "", "description": "", "category": "culto", "date": tomorrow.strftime("%Y-%m-%d"), "time": "19:00", "end_time": "",
             "place": "", "address": "", "lat": "", "lng": "", "capacity": "", "privacy": "todos", "mode": "presencial", "live_url": "",
             "group": request.args.get("grupo", ""), "repeat": "", "repeat_count": "4"}
@@ -486,12 +622,10 @@ def create():
         # uma série conta como um evento só no limite do dia
         recent = db.execute("SELECT count(DISTINCT coalesce(series_id, id)) AS n FROM events WHERE user_id=? AND created>?",
                             (user["id"], _now() - 86400)).fetchone()["n"]
-        fields, error = _validate(request.form, groups=staff_groups(db, user))
+        fields, errors = _check(request.form, groups=staff_groups(db, user))
         if recent >= MAX_PER_DAY:
-            error = f"Você já criou {MAX_PER_DAY} eventos hoje. Tente de novo amanhã."
-        if error:
-            flash(error)
-        else:
+            errors = {"_": f"Você já criou {MAX_PER_DAY} eventos hoje. Tente de novo amanhã."}
+        if not errors:
             first_id = None
             start = datetime.fromtimestamp(fields["starts_at"], BRT)
             length = (fields["ends_at"] - fields["starts_at"]) if fields["ends_at"] else None
@@ -512,8 +646,10 @@ def create():
             flash(f"Evento criado com {fields['count']} datas. Cada data tem a própria lista de presença." if fields["count"] > 1
                   else "Evento criado. Compartilhe o link com quem você quer convidar.")
             return redirect(url_for("events.detail", event_id=first_id), code=303)
+    else:
+        errors = {}
     return render_template("event_form.html", v=values, categories=CATEGORIES, editing=None, map=_map_attrs(),
-                           groups=staff_groups(db, user), repeats=REPEATS, max_repeat=MAX_REPEAT)
+                           groups=staff_groups(db, user), repeats=REPEATS, max_repeat=MAX_REPEAT, errors=errors), 400 if errors else 200
 
 
 def _load(db, event_id):
@@ -543,12 +679,11 @@ def edit(event_id):
               "capacity": str(event["capacity"] or ""), "privacy": "todos" if event["exact"] else "confirmados",
               "mode": "online" if event["online"] else "presencial", "live_url": _live_url(event["live_ref"]),
               "group": event["group_slug"] or "", "repeat": "", "repeat_count": ""}
+    errors = {}
     if request.method == "POST":
         values = _form_values(request.form)
-        fields, error = _validate(request.form, editing=True, groups=groups)
-        if error:
-            flash(error)
-        else:
+        fields, errors = _check(request.form, editing=True, groups=groups)
+        if not errors:
             following = request.form.get("serie") == "proximas" and event["series_id"]
             with db:
                 db.execute("""UPDATE events SET title=?,description=?,category=?,starts_at=?,ends_at=?,place=?,address=?,lat=?,lng=?,exact=?,capacity=?,online=?,live_ref=?,group_id=?
@@ -568,7 +703,7 @@ def edit(event_id):
             flash("Evento e próximas datas atualizados." if following else "Evento atualizado.")
             return redirect(url_for("events.detail", event_id=event_id), code=303)
     return render_template("event_form.html", v=values, categories=CATEGORIES, editing=event, map=_map_attrs(), groups=groups,
-                           repeats=REPEATS, max_repeat=MAX_REPEAT)
+                           repeats=REPEATS, max_repeat=MAX_REPEAT, errors=errors), 400 if errors else 200
 
 
 @bp.get("/eventos/<int:event_id>")
