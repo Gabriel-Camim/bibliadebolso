@@ -113,12 +113,6 @@ def get_plan(db, code):
     return next((p for p in catalog(db) if p["code"] == (code or BASE)), None)
 
 
-def tier_row(db, code):
-    """Usado pelo checkout: devolve o nível como dicionário, ou None."""
-    plan = get_plan(db, code)
-    return plan
-
-
 # ───────────────────────── Franquia e uso ─────────────────────────
 
 def _add_months(stamp, months):

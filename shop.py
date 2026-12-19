@@ -470,10 +470,6 @@ def _social_count(count):
     return int(count) if count >= setting_int("social_proof_min") else 0
 
 
-def _social_proof(db):
-    return _social_count(db.execute(_SOCIAL_SQL, (_live(),)).fetchone()[0])
-
-
 _REVIEWS_SQL = "SELECT * FROM shop_reviews WHERE product_id=? AND status='approved' ORDER BY created DESC LIMIT 20"
 
 

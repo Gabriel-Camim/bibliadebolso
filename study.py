@@ -36,8 +36,6 @@ STREAM_TYPE = "application/x-ndjson"  # Cada linha é um documento JSON completo
 # Ao ampliar a quantidade de conversa enviada ao provedor, pedimos novo
 # consentimento no próximo envio. Os estudos já salvos continuam acessíveis.
 CONSENT_VERSION = "2026-11-23-contexto-2"
-CONTEXT_PAIRS = 12
-CONTEXT_CHARACTERS = 32000
 FREE_PROMPTS = 5
 STUDY_TIMEZONE = ZoneInfo("America/Sao_Paulo")
 # Usamos a mesma definição de vaga ocupada para exibir o saldo e para
@@ -217,11 +215,6 @@ _CHATS_SQL = """
           AND EXISTS(SELECT 1 FROM study_turns t WHERE t.chat_id=c.id)
         ORDER BY c.updated_at DESC,c.id DESC
     """
-
-
-def _chats(db, owner):
-    """A lista lateral usa a primeira pergunta como título e só lê chats do titular."""
-    return db.execute(_CHATS_SQL, (owner,)).fetchall()
 
 
 def _latest_saved_chat(db, owner):

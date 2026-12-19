@@ -24,7 +24,6 @@ MONTHS_SHORT = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "
 WEEKDAYS = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo")
 MOOD_NAMES = {m[0]: (m[1], m[2]) for m in MOODS}
 MIN_DAYS = 3          # com menos que isso não há história para contar: a página convida a começar
-SEASON = ((12, 1), (1, 31))      # de 1º de dezembro a 31 de janeiro o convite aparece em Hoje e na Jornada
 
 
 def years_with_activity(events):

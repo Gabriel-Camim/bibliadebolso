@@ -146,10 +146,6 @@ def available(path_or_dict, book, chapter):
     return bool(index.get(book, {}).get(str(chapter)))
 
 
-def clean_slug(value):
-    return re.sub(r"[^A-Za-z0-9]", "", value or "")
-
-
 def audio_dir():
     """Pasta com a narração gerada, para testar localmente ou servir de um disco da Render."""
     from flask import current_app
