@@ -3,9 +3,9 @@
 {% block content %}
 <div class="memo-stage">
   {% include '_estudar_nav.html' %}
-  <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Memorização</span><h1>Jogos</h1>
-    <p>Três jeitos rápidos de fixar versículos. Jogar uma vez por modo no dia soma pontos na sua jornada.</p></div>
-    <a class="button secondary" href="{{ url_for('journey.memorize') }}">Revisão com lacunas</a></div>
+  <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('journey.memorize') }}">‹ Memorizar</a></nav>
+  <div class="page-head"><div><h1>Jogos</h1>
+    <p>Três jeitos rápidos de fixar versículos. Jogar uma vez por modo no dia soma pontos na sua jornada.</p></div></div>
   <section class="card game-root" id="game-root" data-end-url="{{ url_for('journey.memo_game_end') }}" data-add-url="{{ url_for('journey.memo_add') }}" data-guest="{{ 'true' if guest else 'false' }}">
     <script type="application/json" id="game-data">{{ {"pool": pool, "inDeck": in_deck}|tojson }}</script>
     <div id="game-menu" class="game-menu">

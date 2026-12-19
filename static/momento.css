@@ -156,3 +156,11 @@ form.mo-fine {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 @media (prefers-reduced-motion:no-preference) {
   .mo-bar i {transition:width .5s ease}
 }
+
+/* Temas prontos: são frases longas, então viram uma lista de leitura (duas colunas no computador), não uma nuvem de pílulas. */
+.mo-chips {display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:0 2rem;border-top:1px solid var(--line)}
+.mo-chips .chip {display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3rem;padding:.6rem .15rem;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-weight:500;font-size:.98rem}
+.mo-chips .chip::after {content:"";flex:none;width:.45rem;height:.45rem;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:.3rem}
+.mo-chips .chip:hover {color:var(--ink);background:linear-gradient(90deg,var(--tone-gold,transparent),transparent 75%)}
+.mo-chips .chip:hover::after {border-color:var(--gold)}
+.mo-chips .chip:focus-visible {outline:2px solid var(--gold);outline-offset:2px;border-radius:.4rem}

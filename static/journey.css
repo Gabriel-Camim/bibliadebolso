@@ -266,32 +266,54 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .medal.is-locked {color:var(--muted)}
 .medal.is-locked .medal-icon {opacity:.45}
 
-/* Jornada: cabeçalho com mascote, título, nível e chama */
-.jr-hero {display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;padding:1.4rem;border:1px solid var(--line);border-radius:1.2rem;background:var(--surface);box-shadow:var(--shadow-1)}
-.jr-hero h1 {margin:.1rem 0 .2rem;font:500 clamp(1.7rem,3.4vw,2.4rem)/1.1 var(--serif);letter-spacing:-.03em;color:var(--ink)}
-.jr-eyebrow {margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--gold-ink)}
-.jr-level {margin:.2rem 0 .55rem;color:var(--muted)}
-.jr-hero .xp-bar {max-width:28rem}
-.jr-links {display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
-.jr-flame {display:grid;justify-items:center;gap:.15rem;min-width:7rem;padding:.9rem;border-radius:1rem;background:var(--flame-soft);color:var(--ink);text-align:center}
-.jr-flame strong {font:700 2rem/1 var(--sans)}
-.jr-flame small {color:var(--muted);font-size:.78rem}
+/* Jornada: cabeçalho com mascote, título e nível, sem caixa. Abaixo, a faixa da sequência
+   (chama, semana e calendário) separada só por fios, e os números numa linha de leitura. */
+.jr-hero {display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:center;margin:1.4rem 0 0}
+.jr-hero h1 {margin:.1rem 0 .25rem;font:500 clamp(2rem,4vw,2.9rem)/1.05 var(--serif);letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
+.jr-eyebrow {margin:0;font:600 .92rem/1.3 var(--sans);color:var(--gold-ink)}
+.jr-level {margin:.2rem 0 .6rem;color:var(--muted)}
+.jr-hero .xp-bar {max-width:26rem;height:.45rem;background:var(--surface-3)}
+.jr-links {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.3rem;margin-top:1.1rem}
+.jr-quiet {display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+.jr-quiet svg {color:var(--gold-ink)}
+.jr-band {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.2rem,4vw,3rem);margin:2.2rem 0 0;padding:1.6rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.jr-streak {display:grid;gap:.2rem;align-content:start}
+.jr-flame {display:flex;align-items:center;gap:.55rem;color:var(--ink)}
+.jr-flame strong {font:500 2.4rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.jr-flame small {color:var(--muted);font-size:.9rem}
+.jr-heat h2 {margin:0 0 .8rem;font:600 .95rem/1.3 var(--sans);color:var(--ink-2)}
 .jr-week {display:flex;gap:.4rem;list-style:none;margin:.9rem 0 0;padding:0}
 .jr-week li {display:grid;justify-items:center;gap:.25rem;font-size:.72rem;color:var(--muted);font-weight:700}
 .jr-week i {display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:2px solid var(--line-2);font-style:normal}
 .jr-week .feito i {background:var(--flame);border-color:var(--flame);color:#fff8ee}
 .jr-week .descanso i {border-style:dashed;border-color:var(--gold);color:var(--gold-ink)}
 .jr-week .hoje i {border-color:var(--flame)}
-.jr-rest {margin:.7rem 0 0;font-size:.88rem;color:var(--muted);line-height:1.5}
-.jr-section {margin:2rem 0 .8rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.jr-rest {margin:.8rem 0 0;font-size:.9rem;color:var(--muted);line-height:1.55;max-width:46ch}
+.jr-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.4rem 0 0}
+.jr-stats div {display:flex;flex-direction:column-reverse;gap:.2rem}
+.jr-stats dd {margin:0;font:500 1.9rem/1 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+.jr-stats dt {color:var(--muted);font-size:.86rem}
+.jr-section {margin:2.6rem 0 .8rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .jr-section h2 {margin:0;font:500 1.6rem/1.2 var(--serif);color:var(--ink)}
+.jr-section h2 small {margin-left:.4rem;font:500 .92rem var(--sans);color:var(--muted)}
 .jr-section a {font-weight:650}
+.jr-more {display:grid;margin:2.6rem 0 0;max-width:40rem}
+.jr-more h2 {margin:0 0 .5rem;font:500 1.6rem/1.2 var(--serif);color:var(--ink)}
+.jr-more a {display:flex;align-items:center;gap:.8rem;min-height:3.2rem;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.jr-more a:first-of-type {border-top:1px solid var(--line)}
+.jr-more a svg {color:var(--gold-ink)}
+.jr-more a::after {content:"";margin-left:auto;width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:.35rem}
+.jr-more a:hover::after {border-color:var(--gold)}
 @media(max-width:52rem){
-  .jr-hero {grid-template-columns:auto 1fr}
-  .jr-flame {grid-column:1 / -1;grid-template-columns:auto auto 1fr;justify-items:start;align-items:center;gap:.6rem;text-align:left}
+  .jr-band {grid-template-columns:1fr}
+  .jr-heat .heat {max-width:19rem;gap:3px}
+  .jr-heat .heat div {gap:3px}
+  .jr-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem 1rem}
 }
 @media(max-width:30rem){
-  .jr-hero {grid-template-columns:1fr;justify-items:start;padding:1.1rem}
+  .jr-hero {grid-template-columns:auto minmax(0,1fr);align-items:start;gap:1rem}
+  .jr-hero > .mascot {width:68px;height:68px}
+  .jr-links {grid-column:1 / -1}
   .jr-week {gap:.25rem}
   .jr-week i {width:1.85rem;height:1.85rem}
 }
@@ -492,3 +514,32 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .ach-fold > summary p span {color:var(--muted)}
 .ach-fold[open] > summary {margin-bottom:.8rem}
 .ach-fold {margin:0 0 .6rem}
+
+/* Conquistas e jornada, refino: menos caixas. O cabeçalho deixa de ser um cartão, os números viram uma linha,
+   "Quase lá" e as escadas viram listas com fio entre os itens, e a barra de filtros perde a moldura.
+   Seletores com dois níveis para vencer os subtons genéricos (subtons.css), que entram depois deste arquivo. */
+.ach-hero {padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:1.4rem 0 2rem}
+.ach-stats {display:flex;flex-wrap:wrap;gap:.5rem 1.8rem;margin-top:1.1rem;padding-top:1rem}
+.ach-stats div {display:flex;flex-direction:column-reverse}
+.ach-stats dd {font:500 1.5rem/1.1 var(--serif)}
+.ach-near ul,.ach-ladders {gap:0 2.2rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+.ach-near li > a,.ach-ladders .ach-ladder {border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:.9rem .2rem;box-shadow:none}
+.ach-near li > a:hover,.ach-ladders .ach-ladder:hover {background:linear-gradient(90deg,var(--tone-gold,transparent),transparent 75%)}
+.ach-ladders .ach-ladder.complete {background:none;border-bottom-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.ach-ladders .ach-ladder.complete strong::after {content:" ✓";color:var(--gold-ink)}
+.ach-near li > a:focus-visible,.ach-ladders .ach-ladder:focus-visible {outline:2px solid var(--gold);outline-offset:2px;border-radius:.4rem}
+.ach-nav {position:static;padding:0;border:0;border-radius:0;background:none;box-shadow:none;gap:.8rem;margin:0 0 1.6rem}
+.ach-views {padding:0;background:none;border-radius:0;gap:1.4rem;border-bottom:1px solid var(--line);display:flex;justify-self:stretch}
+.ach-views a {position:relative;padding:0;border-radius:0;min-height:2.75rem;color:var(--muted)}
+.ach-views a[aria-current] {background:none;color:var(--ink)}
+.ach-views a[aria-current]::after {content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold)}
+.ach-cats a {border-color:transparent;background:var(--surface-2)}
+.ach-grid .ach-tile {border-color:transparent;background:none;box-shadow:none}
+.ach-grid .ach-tile:hover {border-color:var(--line);background:var(--surface)}
+@media(max-width:44rem){.ach-cats {display:none}}
+
+/* Memorizar: atalhos do cabeçalho em texto, não em botões soltos ao lado do título. */
+.memo-links {display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin:.7rem 0 0 !important}
+.memo-links a {display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:var(--ink-2);font-weight:600;text-underline-offset:3px}
+.memo-links span {display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;padding:0 .35rem;border-radius:99px;background:var(--surface-3);font:600 .78rem var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.page-crumb + .page-head {margin-top:0}

@@ -1,17 +1,50 @@
 /* Painel da conta: coluna lateral com as seções e cartões à direita. Usa só as variáveis do tema (dia, sépia, noite). */
-.pn {display:grid;grid-template-columns:16.5rem minmax(0,1fr);gap:clamp(1rem,3vw,2.2rem);max-width:68rem;margin:1.6rem auto 3rem;align-items:start}
-.pn-side {position:sticky;top:5.2rem;display:grid;gap:1rem}
-.pn-me {display:flex;align-items:center;gap:.8rem;padding:.9rem;background:var(--surface);border:1px solid var(--line);border-radius:1.1rem}
+/* Coluna da esquerda: identidade e lista de seções em texto, sem caixas. A seção atual ganha um fio dourado à esquerda.
+   Os seletores com .pn na frente vencem os subtons genéricos (subtons.css), que entram depois deste arquivo. */
+.pn {display:grid;grid-template-columns:14.5rem minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);max-width:66rem;margin:2rem auto 3.5rem;align-items:start}
+.pn-side {position:sticky;top:5.6rem;display:grid;gap:1.4rem}
+.pn .pn-me {display:flex;align-items:center;gap:.8rem;padding:0 0 0 .85rem;background:none;border:0;border-radius:0;box-shadow:none}
 .pn-me strong {display:block;font:650 1rem/1.25 var(--sans);overflow-wrap:anywhere}
-.pn-me small {color:var(--muted);font-size:.8rem;overflow-wrap:anywhere}
-.pn-nav {display:grid;gap:.15rem;padding:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:1.1rem}
-.pn-nav a {padding:.62rem .85rem;border-radius:.7rem;color:var(--ink-2);text-decoration:none;font:600 .92rem/1.2 var(--sans)}
-.pn-nav a:hover {background:var(--surface-3)}
-.pn-nav a[aria-current="page"] {background:var(--accent);color:var(--accent-ink)}
-.pn-main {display:grid;gap:1.1rem;min-width:0}
-.pn-head h1 {margin:0 0 .25rem;font-size:clamp(1.8rem,3.4vw,2.6rem)}
-.pn-head p {margin:0;color:var(--muted);max-width:60ch}
+.pn-me small {color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+.pn .pn-nav {display:grid;gap:0;padding:0;background:none;border:0;border-radius:0;box-shadow:none}
+.pn .pn-nav a {position:relative;padding:.55rem .85rem;border-radius:0;color:var(--muted);text-decoration:none;font:500 .94rem/1.25 var(--sans);background:none;box-shadow:none}
+.pn .pn-nav a:hover {color:var(--ink);background:none}
+.pn .pn-nav a[aria-current="page"] {color:var(--ink);font-weight:650;background:none;box-shadow:none}
+.pn .pn-nav a[aria-current="page"]::before {content:"";position:absolute;left:0;top:.45rem;bottom:.45rem;width:2px;border-radius:2px;background:var(--gold)}
+.pn .pn-nav a:focus-visible {outline:2px solid var(--gold);outline-offset:-2px;border-radius:.4rem}
+.pn-main {display:grid;gap:1.6rem;min-width:0;align-content:start}
+.pn-head h1 {margin:0 0 .3rem;font-size:clamp(1.9rem,3.4vw,2.6rem);text-wrap:balance}
+.pn-head p {margin:0;color:var(--muted);max-width:60ch;line-height:1.55}
+.pn-head + * {margin-top:-.4rem}
 .pn-back {display:inline-block;margin-bottom:.4rem;color:var(--ink-2);font:600 .85rem var(--sans);text-decoration:none}
+/* Link de volta à Visão geral (só no celular; no computador a lista lateral já está à vista). */
+.pn-up {display:none;align-items:center;gap:.4rem;justify-self:start;min-height:44px;margin:-.6rem 0 -1.2rem;color:var(--ink-2);font:600 .9rem var(--sans);text-decoration:none}
+.pn-up::before {content:"";width:.5rem;height:.5rem;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:.15rem}
+.pn-up:hover {color:var(--ink)}
+
+/* Visão geral: índice da conta. Linhas separadas por fio, cada uma com o estado da seção. */
+.pn-index {list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.pn-index li {border-bottom:1px solid var(--line)}
+.pn-index a {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.9rem;padding:.95rem .25rem;color:var(--ink);text-decoration:none;min-height:44px}
+.pn-index a::after {content:"";width:.5rem;height:.5rem;border-right:2px solid var(--muted);border-top:2px solid var(--muted);transform:rotate(45deg);margin-right:.35rem;opacity:.7}
+.pn-index a:hover {background:linear-gradient(90deg,var(--tone-gold,transparent),transparent 70%)}
+.pn-index a:hover::after {border-color:var(--gold);opacity:1}
+.pn-index a:focus-visible {outline:2px solid var(--gold);outline-offset:2px;border-radius:.5rem}
+.pn-ix-ic {display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;color:var(--gold-ink,var(--ink-2));background:var(--surface-2)}
+.pn-ix-txt {display:grid;gap:.2rem;min-width:0}
+.pn-ix-txt strong {font:600 1rem/1.3 var(--sans)}
+.pn-ix-txt small {color:var(--muted);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+.pn-ix-txt .pn-meter {height:.35rem;max-width:16rem;margin-top:.3rem}
+
+.pn-study {display:grid;gap:.8rem}
+.pn-study h2 {margin:0;font-size:1.25rem}
+.pn-counts {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.pn-counts a {display:grid;gap:.15rem;color:var(--ink);text-decoration:none}
+.pn-counts b {font:500 1.8rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.pn-counts span {color:var(--muted);font-size:.86rem;line-height:1.35}
+.pn-counts a:hover span {color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pn-links-row {display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.2rem 0 0;font:600 .92rem var(--sans)}
+.pn-links-row a {color:var(--ink-2);text-underline-offset:3px}
 .pn-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
 .pn-card {background:var(--surface);border:1px solid var(--line);border-radius:1.1rem;padding:clamp(1rem,2.2vw,1.5rem);box-shadow:var(--shadow-1);display:grid;gap:.7rem;align-content:start;min-width:0}
 .pn-card h2 {margin:0;font-size:1.2rem}
@@ -86,26 +119,38 @@
 .pn-bio {max-width:32rem;line-height:1.6;margin:.3rem 0}
 .pn-public .pn-facts {width:100%;text-align:left}
 @media(max-width:52rem){
-  .pn {grid-template-columns:1fr;margin-top:1rem}
+  .pn {grid-template-columns:1fr;margin-top:1.2rem;gap:1.2rem}
   .pn-side {position:static}
-  /* Todas as seções à vista no celular (grade de duas colunas), sem faixa que esconde Plano, Faturas e Suporte */
-  .pn-nav {grid-template-columns:1fr 1fr;gap:.25rem}
-  .pn-nav a {display:flex;align-items:center;min-height:44px;padding:.55rem .75rem}
-  .pn-nav .pn-logout {grid-column:1 / -1}
+  /* Celular: a lista de seções não fica empilhada no topo de cada página. Na Visão geral o índice faz esse papel;
+     nas outras seções aparece só o link de volta. Sair da conta fica no fim da Visão geral. */
+  .pn:not(.pn-is-home) .pn-side {display:none}
+  .pn-up {display:inline-flex}
+  .pn-is-home .pn-me {display:none}
+  .pn-is-home .pn-nav a {display:none}
+  .pn-is-home .pn-side {order:2}
+  .pn-is-home .pn-logout {margin:0;padding:0;border:0}
+  .pn-is-home .pn-logout button {padding:.8rem .25rem;min-height:44px}
+  .pn-counts {grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  .pn-counts li {border-bottom:1px solid var(--line)}
+  .pn-counts a {grid-template-columns:3rem 1fr;align-items:baseline;padding:.7rem .25rem}
+  .pn-counts b {font-size:1.35rem}
   .pn-perms li {flex-direction:column;align-items:flex-start}
 }
 
-.pn-logout {margin:.3rem 0 0;padding-top:.3rem;border-top:1px solid var(--line)}
-.pn-logout button {display:flex;align-items:center;gap:.5rem;width:100%;padding:.62rem .85rem;border:0;border-radius:.7rem;background:transparent;color:var(--ink-2);font:600 .92rem/1.2 var(--sans);cursor:pointer;text-align:left}
-.pn-logout button:hover,.pn-logout button:focus-visible {background:var(--surface-3);color:var(--danger,#9b2c2c)}
-@media (max-width:860px){.pn-logout{margin:0;padding:0;border:0;flex:none}.pn-logout button{white-space:nowrap}}
+.pn-logout {margin:.6rem 0 0;padding-top:.6rem;border-top:1px solid var(--line)}
+.pn-logout button {display:flex;align-items:center;gap:.5rem;width:100%;padding:.55rem .85rem;border:0;border-radius:.5rem;background:transparent;color:var(--muted);font:500 .94rem/1.2 var(--sans);cursor:pointer;text-align:left}
+.pn-logout button:hover,.pn-logout button:focus-visible {color:var(--danger,#9b2c2c)}
 
-/* Atalho de destaque para as conquistas, no topo do Perfil. */
-a.pn-ach {grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;text-decoration:none;color:var(--on-forest);background:var(--forest);border-color:transparent}
-.pn-ach-ic {display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#f4ead0;color:#1f3a2f}
-.pn-ach strong {display:block;font:500 1.15rem/1.2 var(--serif);color:var(--on-forest)}
-.pn-ach small {display:block;margin-top:.15rem;color:var(--on-forest-muted);font-size:.88rem;line-height:1.35}
-.pn-ach-go {padding:.45rem .95rem;border-radius:99px;background:#f4ead0;color:#1f3a2f;font-weight:600;font-size:.9rem}
-a.pn-ach:hover .pn-ach-go {background:#fff8e4}
-a.pn-ach:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+/* Seções das páginas do painel: título e fio no topo, sem caixa em volta. A caixa fica só para o que é escolha (planos). */
+.pn .pn-card {background:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:1.5rem 0 0;gap:.8rem}
+.pn .pn-head + .pn-card,.pn .pn-head + .pn-note + .pn-card {border-top:0;padding-top:.2rem}
+.pn .pn-card.pn-danger {border-top:1px solid color-mix(in srgb, var(--danger) 55%, var(--line))}
+.pn .pn-card.pn-danger h2 {color:var(--danger)}
+.pn-card h2 {font-size:1.25rem}
+.pn-aside {margin:0;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.pn-aside a {color:var(--ink);font-weight:600;text-underline-offset:3px}
 .pn-links {margin:.2rem 0 .8rem;padding-left:1.1rem;display:grid;gap:.45rem;font-size:.92rem;line-height:1.5}
+.pn-aside svg {vertical-align:-3px;margin-right:.25rem;color:var(--gold-ink,var(--ink-2))}
+.pn-index,.pn-study {max-width:48rem}
+.pn-main {max-width:46rem}
+.pn .pn-card > .button,.pn .pn-card > form > .button,.pn .pn-card > a.button {justify-self:start;width:auto}
