@@ -454,12 +454,18 @@ def _recent_notifications(db, me, limit=60):
     return [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
 
 
-def _mark_read(db, me):
-    # Grava em segundo plano: a página (e o sino) não esperam o banco remoto, e as leituras adiantadas da página
-    # não são descartadas por uma escrita no meio. Só o que já existia agora é marcado; o contador da barra
-    # fica zerado na memória na hora.
-    now = _now()
-    core.defer_write("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL AND created<=?", (now, me["id"], now))
+def _mark_read(db, me, upto=None):
+    """Marca os avisos como lidos e zera o contador da barra na hora.
+
+    upto = id do aviso mais novo que a pessoa acabou de ver (página de avisos): a gravação vai para segundo plano,
+    limitada a esse id, para a página não esperar o banco remoto nem descartar as leituras adiantadas, e sem
+    marcar um aviso que chegue enquanto a fila espera. Sem upto (sino), grava na hora, como sempre."""
+    if upto is None:
+        with db:
+            db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL", (_now(), me["id"]))
+        _unread_cache.pop(me["id"], None)
+        return
+    core.defer_write("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL AND id<=?", (_now(), me["id"], upto))
     _unread_cache[me["id"]] = (time.time(), 0)
 
 
@@ -470,7 +476,8 @@ def notifications_page():
     db = get_db()
     me = current_user()
     items = _recent_notifications(db, me)
-    _mark_read(db, me)
+    if any(item["read_at"] is None for item in items):
+        _mark_read(db, me, upto=max(item["id"] for item in items))
     return render_template("social_notifications.html", items=items, section="avisos")
 
 
