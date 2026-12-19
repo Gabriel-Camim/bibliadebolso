@@ -55,18 +55,7 @@
 :root[data-theme="night"] .volume-cover[data-turn="next"] .recto::after,:root[data-theme="night"] .volume-cover[data-turn="previous"] .verso::after{background:linear-gradient(95deg,#4534182f,#2e28162b 43%,transparent 78%)}
 @media (max-width:760px){:root[data-theme="night"] .volume-page.leaf-current{background-image:linear-gradient(90deg,#8d744e44,#463b222e 3%,transparent 10%,#201a0f28 92%,#a189612e),url("papel.png")}}
 :root[data-theme="night"] .turning-sheet .page-facsimile{background:#272113 url(papel.png)}
-:root[data-theme="night"] .book-intro{background:linear-gradient(90deg,#17281e,#425342 3%,#28392c 5%,#51604a 6%,transparent 8%),
-    radial-gradient(ellipse at 73% 12%,#61715255,transparent 64%),
-    repeating-linear-gradient(104deg,#13131308 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(14deg,#0f271707 0 1px,#334936 1px 3px);
-  /* O atalho "background" zera a cor de fundo; sem ela, as listras quase
-     transparentes deixavam ver o texto de Gênesis através da capa. */
-  background-color:#364d3a}
-:root[data-theme="night"] .book-intro::before,:root[data-theme="night"] .book-intro::after{border:1px solid #5e502f99}
-:root[data-theme="night"] .book-intro::after{border-color:#5f512e4f}
-:root[data-theme="night"] .cover-cross{background:linear-gradient(90deg,#a88c58,#3e361e,#b29b63)}
-:root[data-theme="night"] .cover-cross::after{background:linear-gradient(#38311b,#ac925f)}
-:root[data-theme="night"] .cover-flourish::before,:root[data-theme="night"] .cover-flourish::after{background:#5c4e2c}
+/* A capa é o couro preto do chaveiro nos três temas (bible_browser.css). */
 /* bible_index */
 :root[data-theme="night"] .bible-index{color:#c8d1c3;border:1px solid #3d3423;background:#242011}
 :root[data-theme="night"] .index-title svg{color:#b4bea3}

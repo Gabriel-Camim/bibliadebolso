@@ -252,12 +252,12 @@ class PageScrubber(TestCase):
             self.assertIn("data-page-scrub", page)
             self.assertIn(f'max="{len(leaves)}"', page)
 
-    def test_scrubber_sheet_follows_the_finger(self):
+    def test_scrubber_turns_like_the_buttons(self):
         static = Path(__file__).resolve().parents[1] / "static"
         js = (static / "bible_browser.js").read_text(encoding="utf-8")
-        # rumo ao fim do livro a folha vai da esquerda para a direita (animação "previous"), e o contrário rumo ao início
+        # rumo ao fim do livro a barra avança como os botões (animação "next"), e volta rumo ao início
         motion = js.split("function scrubMotion(towardEnd)", 1)[1].split("}", 1)[0]
-        self.assertIn('towardEnd ? "previous" : "next"', motion)
+        self.assertIn('towardEnd ? "next" : "previous"', motion)
         self.assertIn("openBook(url, scrubMotion(page > from))", js)
         self.assertIn("scrubMotion(page >= (scrub.last", js)
         # o gesto na própria página continua como num livro: puxar para a esquerda avança
