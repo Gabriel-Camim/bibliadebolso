@@ -34,6 +34,7 @@ def get_db():
         if current_app.config["DATABASE_BACKEND"] == "turso":
             from turso_db import connect
             db = connect(current_app.config["TURSO_DATABASE_URL"], current_app.config["TURSO_AUTH_TOKEN"])
+            _plan_reads(db)
         else:
             db = sqlite3.connect(current_app.config["DATABASE"], timeout=15)
             db.row_factory = sqlite3.Row  # Permite ler colunas pelo nome, como pessoa["email"].
@@ -46,7 +47,113 @@ def close_db(_error):
     """Libera a conexão mesmo se o visitante sair ou a página apresentar erro."""
     db = g.pop("db", None)
     if db is not None:
-        db.close()
+        try:
+            _learn_reads(db)
+        finally:
+            db.close()
+
+
+# ---- Plano de leituras por página (só no banco remoto) ------------------------------------------------------
+# O banco fica em outro servidor: cada leitura é uma viagem pela rede. Guardamos, por tipo de página, a lista das
+# leituras que ela fez da última vez. Na visita seguinte, a primeira leitura leva a lista inteira na mesma viagem
+# (turso_db.Connection.read_ahead) e a página monta com o que já chegou. O que é guardado aqui é só o formato das
+# perguntas, nunca as respostas: quem pede a página recebe sempre dados lidos naquele pedido, para aquela pessoa.
+# Os valores que mudam de pessoa para pessoa e de endereço para endereço (o id da conta, o trecho do endereço, os
+# campos de ?busca=) entram como marcadores e são trocados pelos valores do pedido atual.
+_read_plans = {}
+_plan_lock = threading.Lock()
+READ_PLANS = 600          # tipos de página lembrados
+
+
+def _plan_context():
+    """(chave da página, {(tipo, valor): marcador}) ou None quando não vale a pena planejar."""
+    if not has_request_context() or request.method != "GET" or not request.endpoint or request.endpoint == "static":
+        return None
+    if not current_app.config.get("READ_AHEAD", True):
+        return None
+    user_id = session.get("user_id")
+    marks = {}
+    for name in sorted(request.args.keys())[:12]:
+        value = request.args.get(name)
+        if value:
+            marks.setdefault((str, value), ("q", name))
+            if value.isascii() and value.isdigit() and len(value) < 18:
+                marks.setdefault((int, int(value)), ("qi", name))
+    for name, value in (request.view_args or {}).items():
+        if isinstance(value, (int, str)) and not isinstance(value, bool):
+            marks[(type(value), value)] = ("v", name)
+    if isinstance(user_id, int):
+        marks[(int, user_id)] = ("u",)
+    key = (request.endpoint, bool(user_id), tuple(sorted(request.args.keys()))[:12])
+    return key, marks
+
+
+def _plan_reads(db):
+    context = _plan_context()
+    if context is None:
+        return
+    key, marks = context
+    db.read_log = []
+    db.plan_context = context      # o pedido já foi desmontado quando a conexão fecha
+    plan = _read_plans.get(key)
+    if not plan:
+        return
+    values = {mark: value for (_kind, value), mark in marks.items()}
+
+    def guesses():
+        out = []
+        for sql, names, molds in plan:
+            params = []
+            for mold in molds:
+                if mold[0] == "=":
+                    params.append(mold[1])
+                elif mold in values:
+                    params.append(values[mold])
+                else:
+                    break
+            else:
+                out.append((sql, dict(zip(names, params)) if names is not None else tuple(params)))
+        return out
+    db.plan = guesses
+
+
+def _learn_reads(db):
+    log = getattr(db, "read_log", None)
+    if not log:
+        return
+    context = getattr(db, "plan_context", None)
+    if context is None:
+        return
+    key, marks = context
+    old = {}
+    seen = {}
+    from turso_db import Named
+    for sql, _names, molds in _read_plans.get(key, ()):
+        position = seen[sql] = seen.get(sql, -1) + 1
+        old[(sql, position)] = molds
+    seen = {}
+    plan = []
+    for sql, params in log:
+        if any(isinstance(v, (bytes, bytearray)) or (isinstance(v, str) and len(v) > 300)
+               for v in (params if not isinstance(params, Named) else [x[1] for x in params])):
+            continue          # textos longos e arquivos não ficam na memória do plano
+        position = seen[sql] = seen.get(sql, -1) + 1
+        before = old.get((sql, position))
+        names = None
+        if isinstance(params, Named):
+            names = tuple(name for name, _value in params)
+            params = tuple(value for _name, value in params)
+        molds = []
+        for index, value in enumerate(params):
+            mark = marks.get((type(value), value))
+            if mark is not None and before is not None and index < len(before) and before[index] == ("=", value):
+                mark = None      # já vimos este mesmo valor com outra pessoa ou outro endereço: é um valor fixo
+            molds.append(mark or ("=", value))
+        plan.append((sql, names, tuple(molds)))
+    with _plan_lock:
+        if len(_read_plans) >= READ_PLANS and key not in _read_plans:
+            _read_plans.clear()
+        _read_plans[key] = tuple(plan)
 
 
 def write_one(sql, parameters):

@@ -8,6 +8,7 @@ import atexit
 import base64
 import re
 import sqlite3
+import time
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
@@ -16,7 +17,13 @@ from requests.adapters import HTTPAdapter
 # As requisições Flask têm transações, cookies e credenciais separados. O que
 # podemos reaproveitar entre elas é o transporte TLS até o mesmo servidor:
 # não é necessário renegociar uma conexão internacional a cada página/consulta.
-_https_pool = HTTPAdapter(pool_connections=8, pool_maxsize=12, max_retries=0)
+# O servidor atende 16 páginas ao mesmo tempo (WEB_THREADS) e o gravador em segundo plano usa mais uma: com menos
+# vagas que isso, a conexão excedente era jogada fora e a página seguinte pagava outro aperto de mão TLS.
+_https_pool = HTTPAdapter(pool_connections=8, pool_maxsize=40, max_retries=0)
+
+# Leituras adiantadas valem só por este tempo dentro da mesma página (veja Connection.read_ahead).
+AHEAD_SECONDS = 4.0
+AHEAD_LIMIT = 160
 atexit.register(_https_pool.close)
 
 
@@ -68,8 +75,14 @@ def _unpack(cell):
     raise ValueError("Tipo de coluna desconhecido.")
 
 
+class Named(tuple):
+    """Parâmetros com nome (:me) como pares ordenados: servem de chave e voltam a ser dict na hora de enviar."""
+
+
 def _execute(sql, params=()):
     statement = {"sql": sql}
+    if isinstance(params, Named):
+        params = dict(params)
     if isinstance(params, dict):
         statement["named_args"] = [{"name": name, "value": _pack(value)} for name, value in params.items()]
     elif params:
@@ -158,6 +171,12 @@ class Connection:
         self._closed = False
         self._transaction = False
         self._timeout = timeout
+        self._ahead = {}          # (sql, parâmetros) -> respostas já trazidas na viagem adiantada
+        self._ahead_until = 0.0
+        self.read_log = None      # lista de (sql, parâmetros) das leituras avulsas, quando alguém pede o registro
+        self.plan = None          # função que devolve as leituras prováveis desta página; consumida no uso
+        self._plan_source = None
+        self._rearms = 0
         self.row_factory = sqlite3.Row
         self._http = requests.Session()
         self._http.mount("https://", _https_pool)
@@ -176,8 +195,12 @@ class Connection:
         self._http.adapters.pop("https://", None)
         self._http.close()
 
-    def _send(self, operations, *, close=False):
-        """Uma tentativa apenas: repetir um POST após timeout pode duplicar escritas."""
+    def _send(self, operations, *, close=False, reread=False, tolerant=False):
+        """Escritas: uma tentativa apenas (repetir um POST após timeout pode duplicar a gravação).
+
+        reread=True marca um pedido só de leitura, sem stream aberto: se o transporte falhar (conexão reaproveitada
+        que o servidor já tinha fechado, resposta cortada), tentamos mais uma vez antes de desistir. Ler duas vezes
+        não altera nada. tolerant=True devolve None no lugar de cada instrução recusada em vez de levantar o erro."""
         if self._closed:
             raise sqlite3.ProgrammingError("A conexão do banco está encerrada.")
         if close:
@@ -189,17 +212,27 @@ class Connection:
                 if operation["type"] in ("execute", "sequence"):
                     target = operation.get("stmt", operation)
                     target["replication_index"] = str(self._replication_index)
+        attempts = 2 if (reread and close and self._baton is None) else 1
         try:
-            result = self._http.post(self._base + "/v3/pipeline",
-                                     json={"baton": self._baton, "requests": operations},
-                                     timeout=self._timeout, allow_redirects=False)
-            if result.status_code != 200:
-                raise ValueError("Status do transporte inesperado.")
-            payload = result.json()
-            replies = payload["results"]
-            baton = payload["baton"]
-            if len(replies) != len(operations):
-                raise ValueError("Resposta parcial do banco.")
+            for attempt in range(attempts):
+                try:
+                    result = self._http.post(self._base + "/v3/pipeline",
+                                             json={"baton": self._baton, "requests": operations},
+                                             timeout=self._timeout, allow_redirects=False)
+                    if result.status_code != 200:
+                        raise ValueError("Status do transporte inesperado.")
+                    payload = result.json()
+                    replies = payload["results"]
+                    baton = payload["baton"]
+                    if len(replies) != len(operations):
+                        raise ValueError("Resposta parcial do banco.")
+                    break
+                except requests.Timeout:
+                    raise                      # quem esperou o prazo inteiro não espera outro
+                except (requests.RequestException, KeyError, TypeError, ValueError):
+                    if attempt + 1 >= attempts:
+                        raise
+                    self._base = self._origin
             if close and baton is not None:
                 raise ValueError("O banco não confirmou o encerramento do stream.")
             if not close and not isinstance(baton, str):
@@ -210,20 +243,128 @@ class Connection:
                 self._transaction = False
             elif payload.get("base_url"):
                 self._base = _base_url(payload["base_url"], self._origin)
+            answers = []
             for op, item in zip(operations, replies):
                 if item["type"] == "error":
+                    if tolerant:
+                        answers.append(None)
+                        continue
                     raise _sql_error(item["error"])
                 if item["type"] != "ok" or item["response"]["type"] != op["type"]:
                     raise ValueError("A resposta do banco não corresponde à operação.")
                 index = item["response"].get("result", {}).get("replication_index")
                 if index is not None:
                     self._replication_index = max(self._replication_index, int(index))
-            return [item["response"] for item in replies]
+                answers.append(item["response"])
+            return answers
         except (requests.RequestException, KeyError, TypeError, ValueError):
             # Sem a próxima baton, o estado é indeterminado. Nunca continuamos
             # a mesma transação em outro stream. O serviço expira o anterior.
             self._discard()
             raise sqlite3.OperationalError("O banco remoto não confirmou a operação.") from None
+
+    # ---- Leituras adiantadas ------------------------------------------------------------------------------
+    # Cada ida ao banco remoto custa dezenas de milissegundos e uma página comum faz dezenas de leituras, uma
+    # depois da outra. Quando a página informa (self.plan) as leituras que costuma fazer, a primeira leitura leva
+    # todas na mesma viagem; as seguintes são atendidas daqui, sem rede. Regras que mantêm o resultado igual ao
+    # de antes: só vale a resposta da MESMA instrução com os MESMOS parâmetros; cada resposta é entregue no máximo
+    # tantas vezes quantas a página perguntou da última vez (quem repete a pergunta para ver se algo mudou vai ao
+    # banco); qualquer escrita ou transação joga fora o que foi adiantado (ler depois de gravar sempre enxerga a
+    # gravação) e a leitura seguinte adianta de novo só o que falta; e nada vale além de AHEAD_SECONDS.
+    @staticmethod
+    def _key(sql, parameters):
+        try:
+            if isinstance(parameters, dict):
+                key = (sql, Named(sorted(parameters.items())))
+            else:
+                key = (sql, tuple(parameters or ()))
+            hash(key)
+        except TypeError:
+            return None
+        return key
+
+    def _forget_ahead(self):
+        if self._ahead:
+            self._ahead = {}
+        if self._plan_source is not None and self._rearms < 4:
+            self._rearms += 1
+            self.plan = self._plan_source      # o que a página ainda vai ler pode viajar junto, já depois da escrita
+        else:
+            self.plan = None
+
+    def _note(self, sql, parameters):
+        if self.read_log is not None and len(self.read_log) < AHEAD_LIMIT:
+            key = self._key(sql, parameters)
+            if key is not None:
+                self.read_log.append(key)
+
+    def _take_ahead(self, sql, parameters):
+        if not self._ahead:
+            return None
+        if time.monotonic() > self._ahead_until:
+            self._ahead = {}
+            return None
+        waiting = self._ahead.get(self._key(sql, parameters))
+        return waiting.pop() if waiting else None
+
+    def read_ahead(self, statements, first=()):
+        """Traz, em UMA viagem, as leituras de `first` (obrigatórias, erros sobem) e as de `statements` (palpites,
+        erros são ignorados). Devolve as respostas de `first`; as demais ficam guardadas para _take_ahead."""
+        first = list(first)
+        guesses, times = [], {}
+        for sql, parameters in statements:
+            key = self._key(sql, parameters)
+            if key is None or _verb(sql) != "SELECT":
+                continue
+            if key in times:
+                times[key] += 1
+            elif len(guesses) < AHEAD_LIMIT:
+                times[key] = 1
+                guesses.append(key)
+        operations = [_execute("PRAGMA foreign_keys=ON"), _execute("PRAGMA foreign_keys")]
+        operations += [_execute(sql, parameters) for sql, parameters in first]
+        operations += [_execute(sql, parameters) for sql, parameters in guesses]
+        replies = self._send(operations, close=True, reread=True, tolerant=True)
+        if replies[0] is None or replies[1] is None:
+            raise sqlite3.OperationalError("O banco remoto não confirmou as chaves estrangeiras.")
+        self._check_keys(replies[1])
+        mine = replies[2:2 + len(first)]
+        if any(reply is None for reply in mine):
+            # Uma das leituras pedidas de verdade falhou: repete só elas, do modo comum, para o erro certo subir.
+            return None
+        self._ahead = {}
+        for key, reply in zip(guesses, replies[2 + len(first):]):
+            if reply is not None:
+                self._ahead[key] = [reply["result"]] * times[key]
+        self._ahead_until = time.monotonic() + AHEAD_SECONDS
+        return mine
+
+    def _planned(self, first):
+        """Na primeira leitura avulsa da página, leva junto as leituras prováveis. None = siga do modo comum."""
+        plan, self.plan = self.plan, None
+        if plan is None:
+            return None
+        self._plan_source = plan
+        try:
+            guesses = list(plan() or ())
+        except Exception:
+            guesses = None
+        if not guesses:
+            return None
+        # Tira do palpite o que esta página já leu, inclusive o que está sendo pedido agora (já está no registro).
+        done = {}
+        for key in (self.read_log if self.read_log is not None else [self._key(*item) for item in first]):
+            done[key] = done.get(key, 0) + 1
+        remaining = []
+        for guess in guesses:
+            key = self._key(*guess)
+            if done.get(key, 0) > 0:
+                done[key] -= 1
+                continue
+            remaining.append(guess)
+        if not remaining:
+            return None
+        return self.read_ahead(remaining, first)
 
     @staticmethod
     def _check_keys(reply):
@@ -233,6 +374,7 @@ class Connection:
             raise sqlite3.OperationalError("O banco remoto não confirmou as chaves estrangeiras.")
 
     def _open_checked(self, begin=None):
+        self._forget_ahead()      # toda escrita e toda transação passam por aqui
         # Só enviamos a primeira escrita de negócio após a confirmação deste
         # PRAGMA. O mesmo stream permanece aberto até o commit, rollback ou close.
         setup = [_execute("PRAGMA foreign_keys=ON")]
@@ -258,6 +400,7 @@ class Connection:
             self._open_checked(sql)
             return Cursor()
         if verb in {"COMMIT", "END", "ROLLBACK"}:
+            self._forget_ahead()
             reply = self._send([statement], close=True)[0]
         elif self.in_transaction or writes:
             if not self.in_transaction:
@@ -266,9 +409,17 @@ class Connection:
         elif verb in {"SELECT", "PRAGMA", "EXPLAIN"}:
             # Leitura avulsa. Uma única ida ao servidor e nenhum stream parado
             # aguardando a próxima página ou a resposta de outra API.
+            self._note(sql, parameters)
+            ready = self._take_ahead(sql, parameters) if verb == "SELECT" else None
+            if ready is not None:
+                return Cursor(ready, self.row_factory)
+            if verb == "SELECT" and self.plan is not None:
+                brought = self._planned([(sql, parameters)])
+                if brought is not None:
+                    return Cursor(brought[0]["result"], self.row_factory)
             replies = self._send(
                 [_execute("PRAGMA foreign_keys=ON"), _execute("PRAGMA foreign_keys"), statement],
-                close=True,
+                close=True, reread=True,
             )
             self._check_keys(replies[1])
             reply = replies[2]
@@ -283,11 +434,24 @@ class Connection:
         statements = list(statements)
         if self.in_transaction:
             return [self.execute(sql, params) for sql, params in statements]
-        operations = [_execute("PRAGMA foreign_keys=ON"), _execute("PRAGMA foreign_keys")]
-        operations += [_execute(sql, params) for sql, params in statements]
-        replies = self._send(operations, close=True)
-        self._check_keys(replies[1])
-        return [Cursor(reply["result"], self.row_factory) for reply in replies[2:2 + len(statements)]]
+        results = [None] * len(statements)
+        for index, (sql, params) in enumerate(statements):
+            self._note(sql, params)
+            if _verb(sql) == "SELECT":
+                results[index] = self._take_ahead(sql, params)
+        missing = [index for index, ready in enumerate(results) if ready is None]
+        if missing:
+            wanted = [statements[index] for index in missing]
+            brought = self._planned(wanted) if self.plan is not None else None
+            if brought is None:
+                operations = [_execute("PRAGMA foreign_keys=ON"), _execute("PRAGMA foreign_keys")]
+                operations += [_execute(sql, params) for sql, params in wanted]
+                replies = self._send(operations, close=True, reread=True)
+                self._check_keys(replies[1])
+                brought = replies[2:2 + len(wanted)]
+            for index, reply in zip(missing, brought):
+                results[index] = reply["result"]
+        return [Cursor(result, self.row_factory) for result in results]
 
     def execute_batch(self, statements):
         """Várias escritas independentes (cada uma atômica) em UMA ida ao Turso. Uso: contadores e histórico."""
@@ -301,9 +465,22 @@ class Connection:
         return [Cursor(reply["result"], self.row_factory, True) for reply in replies[:len(statements)]]
 
     def executemany(self, sql, parameter_sets):
+        """A mesma instrução para várias linhas, em blocos de 200 por viagem (antes era uma viagem por linha,
+        com a transação de escrita aberta o tempo todo e os outros gravadores esperando)."""
         result = Cursor(write=True)
-        for params in parameter_sets:
-            result.rowcount += self.execute(sql, params).rowcount
+        parameter_sets = list(parameter_sets)
+        if not parameter_sets:
+            return result
+        if _verb(sql) not in {"DELETE", "INSERT", "UPDATE", "REPLACE"}:
+            for params in parameter_sets:
+                self.execute(sql, params)
+            return result
+        if not self.in_transaction:
+            self._open_checked("BEGIN DEFERRED")
+        for start in range(0, len(parameter_sets), 200):
+            block = parameter_sets[start:start + 200]
+            for reply in self._send([_execute(sql, params) for params in block]):
+                result.rowcount += int(reply["result"].get("affected_row_count", 0))
         return result
 
     def execute_atomic(self, sql, parameters):
