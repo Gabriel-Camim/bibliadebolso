@@ -37,7 +37,37 @@
              os links que giram sobre a lombada continuam aqui após a abertura. #}
           <div class="opening-leaf" data-cover-opening>
             <div class="book-intro" aria-hidden="true">
-              <div class="cover-imprint"><i class="cover-cross"></i><span>Bíblia<br><em>Sagrada</em></span><i class="cover-flourish">✧</i></div>
+              {# O mesmo desenho do chaveiro 3D (static/shop/capa-frente.svg):
+                 filete com cantos chanfrados do lado de fora, cantoneiras,
+                 título e cruz, em ouro sobre couro preto. #}
+              <div class="cover-frame"><i class="cover-brackets"></i></div>
+              <div class="cover-imprint">
+                <svg class="cover-title" viewBox="0 0 260 150" role="presentation" focusable="false">
+                  <defs>
+                    <linearGradient id="cover-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="150">
+                      <stop offset="0" stop-color="#8a6420"/><stop offset=".16" stop-color="#e9c879"/>
+                      <stop offset=".27" stop-color="#fff2c4"/><stop offset=".4" stop-color="#c8962f"/>
+                      <stop offset=".55" stop-color="#9a6e22"/><stop offset=".7" stop-color="#ecc771"/>
+                      <stop offset=".79" stop-color="#fff5d0"/><stop offset=".9" stop-color="#c0902f"/>
+                      <stop offset="1" stop-color="#7a5719"/>
+                    </linearGradient>
+                    <linearGradient id="cover-gold-lit" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff3c8"/><stop offset=".45" stop-color="#e8c26b"/><stop offset="1" stop-color="#c39331"/>
+                    </linearGradient>
+                    <linearGradient id="cover-gold-shade" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#b8892c"/><stop offset=".6" stop-color="#8e661f"/><stop offset="1" stop-color="#6c4c15"/>
+                    </linearGradient>
+                  </defs>
+                  <text x="130" y="62" text-anchor="middle">Bíblia</text>
+                  <text x="130" y="134" text-anchor="middle">Sagrada</text>
+                </svg>
+                <svg class="cover-cross" viewBox="0 0 44 68" role="presentation" focusable="false">
+                  {# Cruz em bisel: faces de cima e da esquerda pegam a luz. #}
+                  <path fill="url(#cover-gold-shade)" d="M18.3 0h7.4v12.5H44v7.4H25.7V68h-7.4V19.9H0v-7.4h18.3z"/>
+                  <path fill="url(#cover-gold-lit)" d="M18.3 0h7.4L22 3.7V16.2L18.3 12.5zM0 12.5h18.3L22 16.2H3.7zM25.7 12.5H44l-3.7 3.7H22zM18.3 19.9 22 16.2V64.3L18.3 68zM0 12.5l3.7 3.7L0 19.9z"/>
+                </svg>
+              </div>
+              <i class="cover-sheen"></i>
             </div>
           {% endif %}
           <article class="volume-page {{ 'verso' if loop.first else 'recto' }}{{ ' leaf-current' if leaf.number == current.number }}"

@@ -249,26 +249,75 @@
   display:grid;position:relative;min-width:0;z-index:3;
 }
 .hinged-volume .volume-ribbon {right:18%}
+/* Capa: o chaveiro 3D em tamanho de livro. Couro preto granulado
+   (static/couro.webp, relevo em cinza misturado por soft-light), filetes e
+   gravação em ouro. A lombada fica no lado esquerdo do próprio elemento. */
 .book-intro {
   position:absolute;inset:-4px 0 -8px -6px;pointer-events:none;
   border-radius:8px 3px 3px 9px;backface-visibility:hidden;
-  display:grid;place-items:center;border:1px solid #29382e;color:#e9d399;
-  background:linear-gradient(90deg,#17281e,#425342 3%,#28392c 5%,#51604a 6%,transparent 8%),
-    radial-gradient(ellipse at 73% 12%,#61715255,transparent 64%),
-    repeating-linear-gradient(104deg,#ffffff08 0 1px,transparent 1px 3px),
-    repeating-linear-gradient(14deg,#0f271707 0 1px,#334936 1px 3px);
-  background-color:#364d3a;
-  box-shadow:inset -3px 0 4px #12261999,inset 0 2px 1px #e9dab755,3px 2px 2px #322b20;
+  display:grid;place-items:center;border:1px solid #050403;color:#e9c879;
+  --fi:clamp(14px,1.6vw + 8px,30px);   /* margem do filete */
+  --fs:clamp(10px,1.4vw,20px);         /* folga extra junto à lombada */
+  --cr:clamp(22px,2.6vw + 12px,50px);  /* chanfro dos cantos de fora */
+  --gold:linear-gradient(128deg,#7a5718,#e9c879 13%,#fff2c4 21%,#c3922f 33%,#8f6620 45%,#e6c06a 59%,#fff5d0 67%,#b98a2e 80%,#6f4f16);
+  background:
+    linear-gradient(90deg,#000 0,#2b261d 2.2%,#0b0a07 4%,#2e281f 5.2%,#0000 8%),
+    radial-gradient(ellipse 90% 60% at 30% 8%,#ffffff17,#0000 70%),
+    radial-gradient(ellipse at 50% 50%,#0000 55%,#0000004d),
+    url(couro.webp) 0 0/192px 192px;
+  background-color:#1e1a13;
+  background-blend-mode:normal,normal,normal,soft-light;
+  box-shadow:inset -3px 0 4px #000a,inset 0 2px 1px #ffffff14,3px 2px 2px #0f0c08;
 }
-.book-intro::before,.book-intro::after {content:"";position:absolute;inset:5% 6% 5% 10%;border:1px solid #bba67699;border-radius:2px}
-.book-intro::after {inset:6.2% 7.4% 6.2% 11.4%;border-color:#c2ab704f}
-.cover-imprint {position:relative;display:grid;justify-items:center;gap:clamp(.7rem,1.9vw,1.35rem);margin-left:4%;text-align:center}
-.cover-imprint span {font:500 clamp(1.8rem,4vw,3.8rem)/.95 var(--serif);letter-spacing:-.04em;text-shadow:0 1px 1px #1c2318}
-.cover-imprint em {font-weight:400}
-.cover-cross {position:relative;display:block;height:clamp(33px,4vw,55px);width:3px;background:linear-gradient(90deg,#a88c58,#eddba6,#b29b63)}
-.cover-cross::after {content:"";position:absolute;top:29%;left:50%;width:clamp(20px,2.3vw,32px);height:3px;transform:translateX(-50%);background:linear-gradient(#f6e6af,#ac925f)}
-.cover-flourish {display:flex;align-items:center;gap:.5rem;font:1rem/1 var(--serif);color:#ceba83}
-.cover-flourish::before,.cover-flourish::after {content:"";width:1.6rem;height:1px;background:#c7af73}
+/* Os filetes são anéis recortados com polygon(evenodd): o de fora acompanha
+   o chanfro do chaveiro; dentro dele, um fio fino; as cantoneiras ficam só
+   nos quatro cantos (máscara). A sombra do grupo afunda o ouro no couro. */
+.cover-frame {
+  position:absolute;inset:var(--fi) var(--fi) var(--fi) calc(var(--fi) + var(--fs));
+  filter:drop-shadow(0 1px 0 #000d) drop-shadow(0 -.5px 0 #fff3d01f);
+}
+.cover-frame::before,.cover-frame::after,.cover-brackets {
+  content:"";position:absolute;inset:0;background:var(--gold);
+  --la:calc(var(--cr) - .5858 * var(--a));--lb:calc(var(--cr) - .5858 * var(--b));
+  clip-path:polygon(evenodd,
+    var(--a) var(--a),calc(100% - var(--a) - var(--la)) var(--a),calc(100% - var(--a)) calc(var(--a) + var(--la)),
+    calc(100% - var(--a)) calc(100% - var(--a) - var(--la)),calc(100% - var(--a) - var(--la)) calc(100% - var(--a)),
+    var(--a) calc(100% - var(--a)),var(--a) var(--a),
+    var(--b) var(--b),calc(100% - var(--b) - var(--lb)) var(--b),calc(100% - var(--b)) calc(var(--b) + var(--lb)),
+    calc(100% - var(--b)) calc(100% - var(--b) - var(--lb)),calc(100% - var(--b) - var(--lb)) calc(100% - var(--b)),
+    var(--b) calc(100% - var(--b)),var(--b) var(--b));
+}
+.cover-frame::before {--a:0px;--b:3px}
+.cover-frame::after {--a:6px;--b:7px;opacity:.85}
+.cover-brackets {
+  --a:clamp(13px,1vw + 9px,20px);--b:calc(var(--a) + 2px);--arm:clamp(26px,4vw + 10px,64px);
+  -webkit-mask:linear-gradient(90deg,#000 calc(var(--a) + var(--arm)),#0000 0 calc(100% - var(--a) - var(--arm) - var(--cr)),#000 0),
+    linear-gradient(#000 calc(var(--a) + var(--arm)),#0000 0 calc(100% - var(--a) - var(--arm) - var(--cr)),#000 0);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(90deg,#000 calc(var(--a) + var(--arm)),#0000 0 calc(100% - var(--a) - var(--arm) - var(--cr)),#000 0),
+    linear-gradient(#000 calc(var(--a) + var(--arm)),#0000 0 calc(100% - var(--a) - var(--arm) - var(--cr)),#000 0);
+  mask-composite:intersect;
+}
+/* Como no chaveiro: título no alto, logo abaixo do filete, e a cruz grande
+   no centro do espaço que sobra. */
+.cover-imprint {
+  position:relative;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;
+  align-self:stretch;width:100%;min-height:0;box-sizing:border-box;
+  padding:clamp(3.2rem,7vh + 1.4rem,6.5rem) 0 clamp(2.4rem,5vh + 1rem,5rem);margin-left:var(--fs);
+  filter:drop-shadow(0 1.2px 0 #000e) drop-shadow(0 -.6px 0 #fff4d42e);
+}
+.cover-title {display:block;width:min(70%,23rem);height:auto;overflow:visible}
+.cover-title text {font:600 64px/1 var(--serif);letter-spacing:-.5px;fill:url(#cover-gold)}
+.cover-cross {display:block;width:clamp(58px,25%,128px);height:auto;max-height:100%}
+/* Reflexo que passa uma vez pelo ouro antes de a capa abrir. */
+.cover-sheen {
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:overlay;
+  background:linear-gradient(112deg,#0000 38%,#fff8e0c4 50%,#0000 62%) no-repeat;background-size:320% 100%;
+  background-position:110% 0;opacity:0;
+}
+.opening-leaf[data-cover-visible] .cover-sheen {animation:cover-shine 1.5s cubic-bezier(.3,0,.3,1) both}
+@keyframes cover-shine {0% {opacity:0;background-position:110% 0} 15%,80% {opacity:1} 100% {opacity:0;background-position:-10% 0}}
+@media(prefers-reduced-motion:reduce) {.opening-leaf[data-cover-visible] .cover-sheen {animation:none}}
 @media (width > 760px) {
   .volume-cover.hinged-volume {background:none;border-color:transparent;box-shadow:none}
   .hinged-volume .volume-sheets {box-shadow:none;perspective:var(--cover-perspective);perspective-origin:center}
@@ -276,8 +325,8 @@
      esquerda, aparece a mesa de verdade, sem uma máscara recortar o texto. */
   .hinged-volume .volume-sheets::before,.opening-leaf::before {
     content:"";position:absolute;top:-4px;bottom:-8px;pointer-events:none;
-    background:linear-gradient(90deg,#4c3829,#775940 8%,#71533a 92%,#493528);
-    box-shadow:0 3px 0 #34291e,0 10px 15px -6px #1518119c;
+    background:linear-gradient(90deg,#0d0b08,#29241b 8%,#241f17 92%,#0b0907);
+    box-shadow:0 3px 0 #0a0806,0 10px 15px -6px #1518119c;
   }
   .hinged-volume .volume-sheets::before {left:50%;right:-6px;border-radius:0 9px 10px 0}
   .opening-leaf::before {left:-6px;right:0;border-radius:8px 0 0 10px;transform:translateZ(-1px)}
