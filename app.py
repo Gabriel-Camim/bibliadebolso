@@ -4,6 +4,7 @@ import hashlib
 import os
 import re
 import secrets
+import time
 from ipaddress import ip_address
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -493,6 +494,23 @@ def create_app(config=None):
             squeezed[key] = packed
         response.set_data(packed)
         response.headers["Content-Encoding"] = "gzip"
+        return response
+
+    @app.before_request
+    def start_clock():
+        g.started_at = time.perf_counter()
+
+    @app.after_request
+    def server_timing(response):
+        # Só o dono do site recebe: tempo do servidor e idas ao banco de cada página, para medir a produção
+        # (aba Rede do navegador, coluna "Server Timing"). Ninguém mais vê esses números.
+        started = g.get("started_at")
+        if started is not None and request.endpoint != "static" and accounts._is_owner(getattr(g, "user", None)):
+            parts = [f"app;dur={(time.perf_counter() - started) * 1000:.0f}"]
+            trips = getattr(g.get("db"), "trips", None)
+            if trips is not None:
+                parts.append(f'db;desc="{trips} idas ao banco"')
+            response.headers["Server-Timing"] = ", ".join(parts)
         return response
 
     @app.after_request
