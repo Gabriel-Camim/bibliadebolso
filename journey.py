@@ -218,12 +218,6 @@ def streak_detail(days, until=None):
     return {"current": current, "best": best, "rest_left": bank if current else 0, "rest_days": rest_days}
 
 
-def _streaks(days):
-    """Sequência atual (viva se a última atividade foi ontem, ou se os descansos cobrem o intervalo) e a melhor."""
-    detail = streak_detail(days)
-    return detail["current"], detail["best"]
-
-
 def level_for(xp):
     index = max(i for i, (floor, _) in enumerate(LEVELS) if xp >= floor)
     floor, name = LEVELS[index]

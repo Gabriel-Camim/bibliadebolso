@@ -29,7 +29,6 @@ ELEVEN_MODELS = ("eleven_v4", "eleven_v4_turbo", "eleven_multilingual_v2", "elev
 # custar o dobro.
 ELEVEN_FALLBACK_MODEL = "eleven_flash_v2_5"
 DEFAULT_ELEVEN_VOICE = "JBFqnCBsd6RMkjVDRZzb"   # "George", voz padrão da ElevenLabs. Troque por uma voz em português em /ademir/ia.
-PROVIDERS = ("elevenlabs",)
 SPEECH_SALT = "fala-v1"
 MAX_CHARS = 3800
 

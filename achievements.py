@@ -68,7 +68,6 @@ CATALOG_VERSION = 2
 # até um limite diário, para ninguém inflar a conta clicando sem parar.
 OUTSIDE_CHANNELS = {"whatsapp": "WhatsApp", "link": "Copiar link", "apps": "Outros apps"}
 OUTSIDE_PER_DAY = 10
-STUDY_KINDS = None  # todas as ações contam para "dias ativos", como antes
 
 
 def init_achievements(db):
