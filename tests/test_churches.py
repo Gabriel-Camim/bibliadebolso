@@ -48,6 +48,24 @@ class ChurchTest(unittest.TestCase):
         self.assertEqual(self.c["beto"].get("/comunidade/igrejas/parecidas?nome=Esperanca&cidade=Joinville&uf=SC").get_json()["results"][0]["name"],
                          "Igreja Batista Esperança")
 
+    def test_each_step_is_checked_and_nothing_is_lost(self):
+        page = self.page("ana", "/comunidade/igrejas/nova")
+        self.assertIn('data-validate="/comunidade/igrejas/validar"', page)
+        self.assertIn("form_steps.js", page)
+        check = lambda **f: self.c["ana"].post("/comunidade/igrejas/validar", data=dict({"csrf_token": "tok"}, **f)).get_json()["errors"]
+        errors = check(name="Ig", city="", svc_day="6", svc_time="25:00", email="secretaria")
+        self.assertEqual(set(errors) >= {"name", "city", "uf", "svc_time", "email"}, True, errors)
+        self.assertEqual(check(name="Igreja Batista Esperança", city="Joinville", uf="SC", svc_day="6", svc_time="19:00"), {})
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM church_profiles").fetchone()[0], 0)
+        bad = self.create(email="secretaria", about="Uma igreja acolhedora", svc_stream_url="nada")
+        self.assertEqual(bad.status_code, 400)
+        html = bad.get_data(as_text=True)
+        for kept in ('value="Igreja Batista Esperança"', "Uma igreja acolhedora", 'value="Rua do Príncipe, 500"', "Culto da família", 'value="secretaria"'):
+            self.assertIn(kept, html)
+        self.assertIn("data-errors=", html)
+        self.assertIn("&#34;email&#34;", html)
+
     def test_membership_needs_consent_approval_and_respects_privacy(self):
         self.create()
         slug = self.slug()
