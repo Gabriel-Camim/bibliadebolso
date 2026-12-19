@@ -125,7 +125,7 @@ class DirectoryTest(unittest.TestCase):
                     return real(statement, args)
             rows = churches._directory(Spy(), now=NOW)
         self.assertEqual(len(rows), 4)
-        self.assertEqual(len(calls), 2)          # igrejas e cultos; a terceira (ao vivo) é de lives.live_now
+        self.assertEqual(len(calls), 3)          # igrejas, cultos e quem está ao vivo (lives.live_now)
 
     def test_visitor_sees_visit_strip_and_three_steps(self):
         slug = self.make("ana", "Igreja Luz do Mundo", "São Paulo", "SP", [(2, "19:30", "aberto", "youtube.com/@luz"), (4, "20:00", "membros", "")],
