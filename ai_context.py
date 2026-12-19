@@ -30,7 +30,7 @@ import corpus
 import study
 import telemetry
 import voice
-from accounts import current_user, login_required
+from accounts import _is_owner, current_user, login_required
 from core import client_ip, get_db
 
 bp = Blueprint("ai_context", __name__)
@@ -204,20 +204,34 @@ def _log_tts(text, cached, started, status="ok", model="", billable=False):
 LOGIN_FOR_VOICE = "Entre na sua conta para ouvir com a voz natural."
 
 
-def _visitor_reply():
-    """Visitante sem conta só ouve áudio já gravado. Gerar voz nova custa, então pede a entrada na conta
-    (o navegador cai na voz do aparelho). Sem isso, um script gastava a cota da ElevenLabs de todos."""
+PLAN_FOR_VOICE = "Áudios novos com a voz natural fazem parte do plano. Por enquanto, vamos usar a voz do aparelho."
+
+
+def _may_generate(user):
+    """Só quem assina (ou tem licença manual) e o dono geram áudio novo na ElevenLabs. Conta grátis e visitante
+    ouvem à vontade o que já foi gravado: uma conta grátis percorrendo as notas de versículo gastava a franquia
+    do mês inteiro sem descontar crédito nenhum."""
+    import billing
+    return bool(user) and (_is_owner(user) or billing.has_study_license(get_db(), user["id"]))
+
+
+def _visitor_reply(user=None):
+    """Sem áudio gravado e sem direito a gerar: o navegador cai na voz do aparelho.
+    Visitante recebe o convite para entrar; conta grátis, o aviso de que a voz nova é do plano."""
+    if user:
+        return jsonify(message=PLAN_FOR_VOICE, plan=True), 402
     return jsonify(message=LOGIN_FOR_VOICE, login=True), 401
 
 
 def _speak(text, billable=False):
     """Converte em áudio, registra o uso e devolve a resposta HTTP. billable=True: conta na franquia do plano."""
     started = time.monotonic()
+    user = current_user()
     try:
-        audio, cached, model = voice.synthesize(text, cache_only=current_user() is None)
+        audio, cached, model = voice.synthesize(text, cache_only=not _may_generate(user))
     except RuntimeError as error:
         if str(error) == "not_cached":
-            return _visitor_reply()
+            return _visitor_reply(user)
         _log_tts(text, False, started, "error", billable=billable)
         return jsonify(message="A voz está indisponível agora."), 503
     _log_tts(voice.speakable(text), cached, started, model=model, billable=billable)
@@ -230,10 +244,10 @@ def _speak_stream(text, billable=False):
     user = current_user()
     user_id = user["id"] if user else None
     try:
-        chunks, info = voice.stream(text, cache_only=user is None)
+        chunks, info = voice.stream(text, cache_only=not _may_generate(user))
     except RuntimeError as error:
         if str(error) == "not_cached":
-            return _visitor_reply()
+            return _visitor_reply(user)
         _log_tts(text, False, started, "error", billable=billable)
         return jsonify(message="A voz está indisponível agora."), 503
 
