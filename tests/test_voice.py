@@ -59,7 +59,7 @@ class VoiceTest(TestCase):
         return client
 
     def setUp(self):
-        for var in ("ELEVENLABS_API_KEY", "OPENAI_API_KEY"):
+        for var in ("ELEVENLABS_API_KEY", "OPENAI_API_KEY", "R2_ACCOUNT_ID", "R2_TTS_BUCKET", "R2_BUCKET"):
             self.enterContext(patch.dict("os.environ", {var: ""}))
 
     def test_elevenlabs_is_primary_when_keyed_and_cached(self):
@@ -286,3 +286,52 @@ class CheapVoiceTest(TestCase):
         self.assertNotEqual(main, voice.ELEVEN_FALLBACK_MODEL)          # a reserva é outro modelo de verdade
         for model in (main, voice.ELEVEN_FALLBACK_MODEL):
             self.assertLessEqual(prices[model]["per_1k_chars"], prices["eleven_v4"]["per_1k_chars"] / 2, model)
+
+
+class R2CopyTest(TestCase):
+    """Com o R2 configurado, o áudio pago sobrevive ao deploy: volta do bucket em vez de ir de novo à ElevenLabs."""
+    build, setUp = VoiceTest.build, VoiceTest.setUp
+    R2 = {"R2_ACCOUNT_ID": "conta", "R2_ACCESS_KEY_ID": "id", "R2_SECRET_ACCESS_KEY": "segredo", "R2_TTS_BUCKET": "audios"}
+
+    def test_audio_lost_on_deploy_comes_back_from_r2_without_charging_again(self):
+        self.enterContext(patch.dict("os.environ", self.R2))
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
+        bucket = {}
+
+        def r2(method, url, headers=None, data=None, timeout=None):
+            self.assertTrue(url.startswith("https://conta.r2.cloudflarestorage.com/audios/tts/"))
+            self.assertIn("Credential=id/", headers["authorization"])
+            if method == "PUT":
+                bucket[url] = data
+                return Reply(status=200, content=b"")
+            return Reply(status=200, content=bucket[url]) if url in bucket else Reply(status=404, content=b"")
+
+        with app.app_context(), patch("audio_store.requests.request", side_effect=r2), \
+                patch("audio_store.threading.Thread") as thread, patch("voice.requests.post", return_value=Reply()) as post:
+            thread.side_effect = lambda target, args, daemon: type("T", (), {"start": lambda self: target(*args)})()
+            audio, cached, _ = voice.synthesize("Salmos 23:1")
+            self.assertEqual((audio, cached), (b"ID3audio", False))
+            self.assertEqual(len(bucket), 1)
+            for f in voice._audio_dir().glob("*.mp3"):   # o deploy apaga o disco
+                f.unlink()
+            again = voice.synthesize("Salmos 23:1", cache_only=True)
+            restored = len(list(voice._audio_dir().glob("*.mp3")))   # e volta para o disco local
+        self.assertEqual(again[:2], (b"ID3audio", True))
+        self.assertEqual(post.call_count, 1)
+        self.assertEqual(restored, 1)
+
+    def test_r2_down_never_breaks_the_voice(self):
+        self.enterContext(patch.dict("os.environ", self.R2))
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
+        import requests as real
+        with app.app_context(), patch("audio_store.requests.request", side_effect=real.ConnectionError), \
+                patch("audio_store.threading.Thread") as thread, patch("voice.requests.post", return_value=Reply()):
+            thread.side_effect = lambda target, args, daemon: type("T", (), {"start": lambda self: target(*args)})()
+            self.assertEqual(voice.synthesize("Salmos 23:1")[:2], (b"ID3audio", False))
+            self.assertEqual(voice.synthesize("Salmos 23:1")[:2], (b"ID3audio", True))
+
+    def test_without_r2_nothing_is_sent(self):
+        app = self.build(ELEVENLABS_API_KEY="xi-b")
+        with app.app_context(), patch("audio_store.requests.request") as r2, patch("voice.requests.post", return_value=Reply()):
+            voice.synthesize("Salmos 23:1")
+        r2.assert_not_called()
