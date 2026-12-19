@@ -1,23 +1,25 @@
 {% extends "_community.html" %}
 {% block title %}Cursos de {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
 {% block main %}
 <section class="sp">
   <div class="sp-col">
-    <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p><h1>Cursos</h1>
+    <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a> · <a href="{{ url_for('social.course_catalog') }}">Todos os cursos</a></p><h1>Cursos</h1>
       <p class="lead">Estudos em aulas curtas, com passagem bíblica, texto e uma pergunta para pensar. Você marca o que concluiu e retoma de onde parou.</p></div>
       {% if staff %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_course', slug=grp.slug) }}">Criar curso</a></div>{% endif %}</header>
     <ul class="cr-list">
     {% for c in rows %}
       <li class="cr-item">
-        <a href="{{ url_for('social.edit_course', course_id=c.id) if c.status == 'rascunho' else url_for('social.course', course_id=c.id) }}">
+        <a href="{{ url_for('social.edit_course', course_id=c.id) if c.status != 'publicado' else url_for('social.course', course_id=c.id) }}">
           {% if c.cover_media %}<img src="{{ url_for('social.media_mini', media_id=c.cover_media) }}" alt="" loading="lazy">{% else %}<span class="cr-noimg" aria-hidden="true">{{ c.title[0]|upper }}</span>{% endif %}
           <span class="cr-text">
-            {% if c.status == 'rascunho' %}<span class="sp-tag">Rascunho</span>{% endif %}
+            {% if c.status == 'rascunho' %}<span class="sp-tag cr-tag-draft">Rascunho</span>{% elif c.status == 'arquivado' %}<span class="sp-tag cr-tag-off">Arquivado</span>{% endif %}
             <b>{{ c.title }}</b>
             <small>{{ levels[c.level] }} · {{ c.lessons }} aula{{ 's' if c.lessons != 1 }}{% if c.students %} · {{ c.students }} inscrito{{ 's' if c.students != 1 }}{% endif %}</small>
             {% if c.mine_finished %}<small class="cr-done">Concluído</small>{% elif c.mine_done %}<span class="cr-bar" role="img" aria-label="{{ c.mine_done }} de {{ c.lessons }} aulas"><i style="width: {{ (100 * c.mine_done / (c.lessons or 1))|round|int }}%"></i></span>{% endif %}
           </span>
         </a>
+        {% if staff and c.status == 'publicado' %}<a class="cr-itemedit" href="{{ url_for('social.edit_course', course_id=c.id) }}">Painel do curso</a>{% endif %}
       </li>
     {% else %}
       <li class="sp-empty">{{ 'Nenhum curso ainda. Comece por um tema que a página já ensina bem: cinco aulas curtas bastam.' if staff else 'Esta página ainda não publicou cursos.' }}</li>

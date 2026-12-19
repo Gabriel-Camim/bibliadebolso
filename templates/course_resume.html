@@ -1,0 +1,2 @@
+{# Faixa "Continuar" no topo do feed, para quem tem curso em andamento. Estilo no bloco de cursos de social.css. #}
+<a class="cr-resume" href="{{ url_for('social.lesson', course_id=course_resume.id, lesson_id=course_resume.next_id) }}"><span class="cr-resume-t"><small>Continuar o curso · aula {{ course_resume.next_n }} de {{ course_resume.lessons }}</small><strong>{{ course_resume.title }}</strong></span><span class="tl-mini">Continuar</span></a>

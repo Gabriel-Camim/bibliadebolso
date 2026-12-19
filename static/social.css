@@ -497,7 +497,7 @@
 
 /* cursos */
 .cr-crumb { margin: 0 0 .25rem; font-size: .85rem; color: var(--muted); } .cr-crumb a { color: var(--gold-ink); text-decoration: none; font-weight: 600; }
-.cr-list, .cr-syllabus, .cr-lessons { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.cr-list, .cr-syllabus { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
 .cr-item a { display: flex; gap: .9rem; align-items: center; padding: .7rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
 .cr-item a:hover { border-color: var(--gold); }
 .cr-item img, .cr-noimg { width: 7rem; height: 4.4rem; border-radius: .7rem; object-fit: cover; flex: none; }
@@ -529,12 +529,10 @@
 .cr-finish label { display: grid; gap: .5rem; }
 .cr-q { font: 400 1.2rem/1.4 var(--serif); color: var(--ink); }
 .cr-nav { display: flex; justify-content: space-between; gap: 1rem; font-size: .9rem; } .cr-nav a { color: var(--gold-ink); text-decoration: none; font-weight: 600; }
-.cr-lessons details { border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
-.cr-lessons summary { display: flex; gap: .7rem; align-items: center; padding: .7rem .9rem; cursor: pointer; list-style: none; }
-.cr-lessons summary::-webkit-details-marker { display: none; }
-.cr-lessons summary small { margin-left: auto; color: var(--muted); font-size: .82rem; }
-.cr-lessonform { padding: 0 .9rem .9rem; }
-.cr-new { margin-top: .8rem; } .cr-new > summary { list-style: none; display: inline-flex; } .cr-new[open] > summary { margin-bottom: .8rem; }
+.cr-resume { display: flex; align-items: center; gap: .8rem; padding: .7rem 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.cr-resume:hover { border-color: var(--gold); }
+.cr-resume-t { flex: 1; min-width: 0; display: grid; gap: .1rem; } .cr-resume-t small { color: var(--muted); font: 600 .78rem/1.2 var(--sans); }
+.cr-resume-t strong { font: 400 1.08rem/1.25 var(--serif); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-mailoff { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; display: grid; gap: .8rem; }
 .sp-mailoff h1 { font: 400 2.2rem/1.1 var(--serif); margin: 0; }
 @media (max-width: 40rem) {

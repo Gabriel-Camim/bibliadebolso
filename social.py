@@ -507,8 +507,10 @@ def feed():
     people = friends.suggestions(db, user["id"], limit=3) if user else []
     prayers = timeline.open_prayers(db, user) if user and tab in ("todos", "amigos") and not before else None
     story_rail = stories.rail(db, user) if user and tab in ("todos", "amigos") and not before and listing["page"] == 1 else None
+    course_resume = courses.resume(db, user) if user and tab == "todos" and not before and listing["page"] == 1 else None
     return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, quote=quote, reasons=REPORT_REASONS,
-                           section="feed", video_embed=video_embed, people=people, prayers=prayers, story_rail=story_rail, **ctx)
+                           section="feed", video_embed=video_embed, people=people, prayers=prayers, story_rail=story_rail,
+                           course_resume=course_resume, **ctx)
 
 
 @bp.post("/comunidade/publicar")

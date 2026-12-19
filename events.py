@@ -211,7 +211,8 @@ def flush_reminders(now=None, send=None):
                 f"Não quer mais lembretes por e-mail? {base}/comunidade/perfil#avisos-email\n"
                 f"Parar de receber e-mails da comunidade: {base}/comunidade/email/sair/{token}")
         sent += 1 if send(r["email"], f"Lembrete: {r['title']}"[:120], text, f"{base}/comunidade/email/sair/{token}") else 0
-    return {"lembretes": len(rows), "emails": sent}
+    import courses
+    return {"lembretes": len(rows), "emails": sent, "cursos": courses.nudge(db, now)}
 
 
 def group_events(group_id, limit=4):
