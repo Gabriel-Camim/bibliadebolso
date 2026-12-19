@@ -190,3 +190,21 @@ def autopost(db, group_id, key, user_id, body, course_id=None, live_id=None, for
     cur = db.execute("""INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id,live_id)
                         VALUES(?,?,1,'post',?,?, 'publico', ?, ?)""", (user_id, group_id, body[:600], _now(), course_id, live_id))
     return cur.lastrowid
+
+
+# Endereços já combinados com o resto do site (sino, página do grupo e transmissões apontam para eles).
+import social  # noqa: E402
+
+bp = social.bp
+
+
+@bp.get("/comunidade/g/<slug>/painel")
+def group_panel(slug):
+    """Painel da equipe: o que há para resolver agora e os atalhos que o papel da pessoa permite."""
+    abort(404)
+
+
+@bp.route("/comunidade/g/<slug>/equipe/papeis", methods=["GET", "POST"])
+def staff_team(slug):
+    """Equipe e papéis: quem está na equipe, convites, e o que cada papel pode fazer."""
+    abort(404)

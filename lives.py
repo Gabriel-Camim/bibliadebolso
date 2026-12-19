@@ -58,3 +58,28 @@ def cards(db, live_ids):
 def page_strip(db, group_id, user):
     """A transmissão que a página do grupo deve mostrar no topo: a que está ao vivo, senão a próxima agendada. None se não há."""
     return None
+
+
+def live_now(db, group_ids):
+    """Dos grupos dados, quais têm transmissão ao vivo neste momento (para o selo no diretório de igrejas)."""
+    return set()
+
+
+# Endereços já combinados com o resto do site (página do grupo, painel da equipe, sino e cartão do feed apontam para eles).
+@bp.get("/comunidade/g/<slug>/ao-vivo")
+def live_list(slug):
+    """Transmissões da página: ao vivo, agendadas e reprises. A equipe com a permissão 'lives' vê o botão de agendar."""
+    from flask import abort
+    abort(404)
+
+
+@bp.route("/comunidade/g/<slug>/ao-vivo/nova", methods=["GET", "POST"])
+def live_new(slug):
+    from flask import abort
+    abort(404)
+
+
+@bp.get("/comunidade/ao-vivo/<int:live_id>")
+def live_room(live_id):
+    from flask import abort
+    abort(404)
