@@ -166,11 +166,11 @@
 {% if editing and owner %}
 <section class="pe gf-owner" aria-labelledby="gf-dono">
   <h2 id="gf-dono">Área do responsável</h2>
-  {% if not page %}<form method="post" action="{{ url_for('social.group_privacy', slug=editing.slug) }}" class="pe-sec" onsubmit="return this.privacy.value !== 'publica' || confirm('Tornar o grupo público mostra para qualquer pessoa tudo o que já foi publicado nele. Continuar?')">
+  {% if not page %}<form method="post" action="{{ url_for('social.group_privacy', slug=editing.slug) }}" class="pe-sec" data-confirm="Tornar o grupo público mostra para qualquer pessoa tudo o que já foi publicado nele. Continuar?" data-confirm-when="privacy=publica">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h3>Privacidade</h3>
     {% for k, label in privacy_options.items() %}<label class="check"><input type="radio" name="privacy" value="{{ k }}" {{ 'checked' if v.privacy == k }}><span>{{ label }}</span></label>{% endfor %}
     <p><button class="button secondary">Salvar privacidade</button></p></form>{% endif %}
-  <form method="post" action="{{ url_for('social.transfer_group', slug=editing.slug) }}" class="pe-sec" onsubmit="return confirm('Passar a responsabilidade? Você continua na equipe como moderador.')">
+  <form method="post" action="{{ url_for('social.transfer_group', slug=editing.slug) }}" class="pe-sec" data-confirm="Passar a responsabilidade? Você continua na equipe como moderador.">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h3>Passar para outra pessoa</h3>
     {% if members %}<label>Novo responsável<select name="user_id" required>{% for x in members %}<option value="{{ x.id }}">{{ x.name }}{{ ' (@' ~ x.handle ~ ')' if x.handle }}</option>{% endfor %}</select></label>
     <p><button class="button secondary">Transferir</button></p>{% else %}<p class="pe-hint">Ainda não há outros membros.</p>{% endif %}</form>
@@ -182,7 +182,7 @@
 </section>
 {% endif %}
 {% endblock %}
-{% block community_scripts %}<script>
+{% block community_scripts %}<script nonce="{{ csp_nonce() }}">
 (() => {
   const form = document.querySelector('.gf');
   // Prévia de capa e ícone, com o limite de tamanho conferido antes de enviar

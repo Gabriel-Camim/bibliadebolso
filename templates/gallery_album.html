@@ -24,11 +24,11 @@
       <label>Nome<input name="title" maxlength="80" value="{{ a.title }}" required></label>
       <label>Sobre<textarea name="about" maxlength="300" rows="2">{{ a.about }}</textarea></label>
       <p class="cr-row"><button class="button secondary">Salvar</button></p></form>
-    <form method="post" action="{{ url_for('social.album_edit', album_id=a.id) }}" onsubmit="return confirm('Apagar o álbum e as {{ photos|length }} fotos dele?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <form method="post" action="{{ url_for('social.album_edit', album_id=a.id) }}" data-confirm="Apagar o álbum e as {{ photos|length }} fotos dele?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button class="sp-linkbtn" name="acao" value="apagar">Apagar álbum</button></form>
   </details>{% endif %}
 </div></section>
-<script>(() => { const f = document.querySelector('[data-gl-files]'); if (!f) return; const b = document.querySelector('[data-gl-send]');
+<script nonce="{{ csp_nonce() }}">(() => { const f = document.querySelector('[data-gl-files]'); if (!f) return; const b = document.querySelector('[data-gl-send]');
   const l = document.querySelector('[data-gl-label]');
   f.addEventListener('change', () => { const n = f.files.length; b.hidden = !n; b.textContent = n > 1 ? `Enviar ${n} fotos` : 'Enviar foto'; if (n) l.textContent = n > 1 ? `${n} fotos escolhidas` : '1 foto escolhida'; }); })();</script>
 {% endblock %}

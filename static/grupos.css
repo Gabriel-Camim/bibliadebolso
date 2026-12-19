@@ -30,7 +30,8 @@
 .pd-row {display:flex;flex-wrap:wrap;gap:.5rem}
 .pd-kinds {display:flex;flex-wrap:wrap;gap:.4rem;border:0;margin:0;padding:0}
 .pd-kinds label {display:inline-flex !important;font-weight:600}
-.pd-kinds input {position:absolute;opacity:0;pointer-events:none}
+.pd-kinds label {position:relative}
+.pd-kinds input {position:absolute;inset:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .pd-kinds span {padding:.45rem .9rem;border:1.5px solid var(--line-2);border-radius:99px;cursor:pointer}
 .pd-kinds input:checked + span {background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .pd-kinds input:focus-visible + span {outline:2px solid var(--gold);outline-offset:2px}

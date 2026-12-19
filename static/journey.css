@@ -484,3 +484,13 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .mood-trail-cover {flex:none;width:5.5rem;height:4.2rem;border-radius:.4rem;overflow:hidden;background:var(--cloth)}
 .mood-trails strong {display:block;font:500 1.15rem/1.2 var(--serif)}
 .mood-trails small {display:block;color:var(--muted);font-size:.84rem;line-height:1.4;margin-top:.2rem}
+
+/* Convite da retrospectiva do ano (Hoje e Jornada, em dezembro e janeiro). */
+.retro-invite {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin:1rem 0 1.2rem;padding:.9rem 1.1rem;border-radius:1rem;text-decoration:none;color:var(--on-forest);background:var(--forest);box-shadow:var(--shadow-1)}
+.retro-invite-year {font:italic 500 2rem/1 var(--serif);color:#ecd9a9;letter-spacing:-.03em}
+.retro-invite strong {display:block;font:500 1.12rem/1.2 var(--serif);color:var(--on-forest)}
+.retro-invite small {display:block;margin-top:.15rem;color:var(--on-forest-muted);font-size:.86rem;line-height:1.35}
+.retro-invite-go {padding:.45rem .95rem;border-radius:99px;background:#f4ead0;color:#1f3a2f;font-weight:600;font-size:.9rem}
+.retro-invite:hover .retro-invite-go {background:#fff8e4}
+.retro-invite:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+@media (max-width:30rem) {.retro-invite {gap:.7rem;padding:.8rem .9rem}.retro-invite-year {font-size:1.5rem}}

@@ -298,6 +298,19 @@ class ShopTest(TestCase):
 
     ENV = {"WHATSAPP_TOKEN": "tok-secreto", "WHATSAPP_PHONE_ID": "1234567890", "WHATSAPP_TO": "5511999990000"}
 
+    def test_alerts_go_to_every_administrator_listed(self):
+        import notify
+        class Reply:
+            status_code = 200
+            def json(self): return {}
+        many = dict(self.ENV, WHATSAPP_TO="5511999990000, 5521988887777,5511999990000")
+        with patch.dict("os.environ", many), patch("notify.requests.post", return_value=Reply()) as post:
+            self.assertEqual(notify.recipients(), ["5511999990000", "5521988887777"])      # sem repetir
+            self.assertEqual(notify.send_now("oi"), (True, ""))
+            self.assertEqual([c.kwargs["json"]["to"] for c in post.call_args_list], ["5511999990000", "5521988887777"])
+        with patch.dict("os.environ", dict(self.ENV, WHATSAPP_TO="5511999990000,abc")):
+            self.assertFalse(notify.configured())                                             # número errado: o painel acusa
+
     def test_nothing_is_queued_or_sent_when_whatsapp_is_not_configured(self):
         import notify
         with patch.dict("os.environ", {k: "" for k in self.ENV}):

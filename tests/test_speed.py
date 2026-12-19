@@ -35,7 +35,9 @@ class SpeedTest(TestCase):
         plain = client.get("/sobre").get_data()
         packed = client.get("/sobre", headers={"Accept-Encoding": "gzip"})
         self.assertEqual(packed.headers["Content-Encoding"], "gzip")
-        self.assertEqual(gzip.decompress(packed.get_data()), plain)
+        import re
+        same = lambda body: re.sub(rb'nonce="[^"]+"', b'nonce=""', body)      # o nonce muda a cada página, de propósito
+        self.assertEqual(same(gzip.decompress(packed.get_data())), same(plain))
         self.assertLess(len(packed.get_data()), len(plain) // 2)
         css = client.get("/static/site.css", headers={"Accept-Encoding": "gzip"})
         self.assertEqual(css.headers["Content-Encoding"], "gzip")
@@ -143,7 +145,7 @@ class PrefetchTest(TestCase):
     def test_pages_declare_which_links_may_be_prefetched_and_leave_out_side_effects(self):
         page = self.client.get("/trilhas").get_data(as_text=True)
         self.assertIn('type="speculationrules"', page)
-        rules = page.split('type="speculationrules">')[1].split("</script>")[0]
+        rules = page.split('type="speculationrules"')[1].split(">", 1)[1].split("</script>")[0]
         self.assertIn('"eagerness":"moderate"', rules)
         for leaf in ("/loja/frete*", "/loja/webhook/*"):
             self.assertIn(leaf, rules)

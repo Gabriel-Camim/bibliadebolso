@@ -37,7 +37,7 @@
     <details class="nb-pop nb-more"><summary aria-label="Mais opções">⋯</summary>
       <div class="nb-pop-body">
         <form method="post" action="{{ url_for('caderno.edit_page', page_id=page.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <button class="nb-danger" name="acao" value="apagar" onclick="return confirm('Apagar esta página? As marcações e as respostas das trilhas continuam guardadas.')">Apagar página</button></form>
+          <button class="nb-danger" name="acao" value="apagar" data-confirm="Apagar esta página? As marcações e as respostas das trilhas continuam guardadas.">Apagar página</button></form>
       </div>
     </details>
   </div>

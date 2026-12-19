@@ -34,9 +34,9 @@
           </form>
           {% if social.followers_on or following %}<form method="post" action="{{ url_for('social.follow', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo' if following else 'Seguir' }}</button></form>{% endif %}
           <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
-            <form method="post" action="{{ url_for('friends.block', handle=h) }}" onsubmit="return confirm('Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
+            <form method="post" action="{{ url_for('friends.block', handle=h) }}" data-confirm="Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
             <form method="post" action="{{ url_for('social.mute', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Deixar de silenciar' if is_muted else 'Silenciar no feed' }}</button></form>
-            <a class="sp-linkbtn" href="#denunciar" onclick="document.getElementById('denunciar').open=true">Denunciar perfil</a></div></details>
+            <a class="sp-linkbtn" href="#denunciar" data-open-details="denunciar">Denunciar perfil</a></div></details>
         {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para adicionar</a>{% endif %}
       </div>
     </div>
@@ -79,7 +79,7 @@
 
   {% elif tab == 'conquistas' %}
     {% if journey %}<section class="pf-ach">
-      <div class="pf-ach-head">{{ mascot(journey.equipped.mascot, 72, label=journey.equipped.mascot_name) }}<div><b>{{ journey.equipped.title }}</b><p>Nível {{ journey.level.number }} · {{ journey.count }} de {{ journey.total }} conquistas · melhor sequência de {{ journey.best }} dia{{ 's' if journey.best != 1 }}</p>{% if mine %}<a href="{{ url_for('achievements.showcase') }}">Escolher título, mascote e quem vê</a>{% endif %}</div></div>
+      <div class="pf-ach-head">{{ mascot(journey.equipped.mascot, 72, label=journey.equipped.mascot_name) }}<div><b>{{ journey.equipped.title }}</b><p>Nível {{ journey.level.number }} · {{ journey.count }} de {{ journey.total }} conquistas · melhor sequência de {{ journey.best }} dia{{ 's' if journey.best != 1 }}</p>{% if mine %}<a class="button small" href="{{ url_for('achievements.page') }}">Ver todas as conquistas</a> <a href="{{ url_for('achievements.showcase') }}">Escolher título, mascote e quem vê</a>{% endif %}</div></div>
       {% if journey.all %}<ul class="ach-grid">{% for m in journey.all %}<li><div class="ach-tile have">{{ medal(m, 52) }}<span class="ach-tier">{{ m.tier_name }}</span><strong>{{ m.title }}</strong><small>{{ m.day[8:10]|int }}/{{ m.day[5:7] }}/{{ m.day[:4] }}</small></div></li>{% endfor %}</ul>
       {% else %}<p class="sp-empty">Nenhuma conquista ainda.</p>{% endif %}
     </section>{% else %}<p class="sp-empty">{{ person.name.split(' ')[0] }} não mostra a jornada para você.</p>{% endif %}

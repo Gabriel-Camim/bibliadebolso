@@ -98,7 +98,7 @@
     <form method="post" action="{{ url_for('helpme.to_notebook', plan_id=plan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <button class="button secondary small" type="submit">{{ icon('feather',16) }} {{ 'Abrir no caderno' if notebook_page else 'Levar para o caderno' }}</button></form>
     {% if not progress.finished %}<button class="button secondary small" type="button" data-share-sheet data-prepare="{{ url_for('helpme.share_link', plan_id=plan_id) }}" data-kind="Plano de {{ total }} dias" data-title="{{ plan.title }}">{{ icon('share',16) }} Compartilhar o plano</button>{% endif %}
-    <form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" onsubmit="return confirm('Apagar este plano?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar</button></form>
+    <form method="post" action="{{ url_for('helpme.delete', plan_id=plan_id) }}" data-confirm="Apagar este plano?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small" type="submit">Apagar</button></form>
   </section>
   {% if shared_on %}
   <form method="post" class="mo-fine" action="{{ url_for('helpme.share_off', plan_id=plan_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
