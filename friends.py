@@ -90,7 +90,8 @@ def visible_args(user):
 
 
 def blocked_between(db, x, y):
-    return bool(db.execute("SELECT 1 FROM user_blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?)", (x, y, y, x)).fetchone())
+    return core.page_memo(("bloqueio", min(x, y), max(x, y)), lambda: bool(db.execute(
+        "SELECT 1 FROM user_blocks WHERE (blocker_id=? AND blocked_id=?) OR (blocker_id=? AND blocked_id=?)", (x, y, y, x)).fetchone()))
 
 
 def state(db, me, other):
@@ -118,7 +119,7 @@ def mutual_count(db, x, y):
 
 
 def prefs(db, user_id):
-    row = db.execute("SELECT * FROM social_prefs WHERE user_id=?", (user_id,)).fetchone()
+    row = core.page_memo(("social_prefs", user_id), lambda: db.execute("SELECT * FROM social_prefs WHERE user_id=?", (user_id,)).fetchone())
     return dict(row) if row else {"user_id": user_id, "who_can_request": "todos", "friends_list": "amigos", "allow_followers": 0,
                                   "birthdate": None, "birthday_visibility": "amigos", "cover_media": None, "share_today": 1}
 
