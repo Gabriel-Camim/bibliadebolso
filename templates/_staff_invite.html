@@ -1,0 +1,6 @@
+{# Convite de equipe ainda sem resposta. Variáveis: staff_invite (staff.my_invite) e grp. #}
+<section class="st-invite" aria-label="Convite para a equipe">
+  <p>Você foi convidado para ser <b>{{ staff_invite.role_name }}</b> em <b>{{ grp.name }}</b>.</p>
+  <form method="post" action="{{ url_for('social.staff_team', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="button primary" name="acao" value="aceitar">Aceitar</button><button class="button secondary" name="acao" value="recusar">Agora não</button></form>
+</section>

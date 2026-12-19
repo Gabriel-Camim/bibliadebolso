@@ -114,6 +114,10 @@ def init_social(db):
     courses.init(db)
     import churches
     churches.init(db)
+    import staff
+    staff.init(db)
+    import lives
+    lives.init(db)
     import gallery
     gallery.init(db)
     import prayer_social
@@ -345,14 +349,12 @@ def _mark_pins(db, user, rows):
     if not rows:
         return rows
     ids = [r["id"] for r in rows]
-    reads = [(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids)]
-    if user:
-        reads.append(("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],)))
-    got = query_many(db, reads)
     pins = {}
-    for r in got[0]:
+    for r in db.execute(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids):
         pins.setdefault(r["post_id"], set()).add(r["scope"])
-    staff_of = {r["group_id"] for r in got[1]} if user else set()
+    staff_of = set()
+    if user:
+        staff_of = staff.groups_with(db, user, "publicar")        # fixar no grupo: quem publica em nome dele
     owner = bool(user and _is_owner(user))
     for r in rows:
         r["pins"] = pins.get(r["id"], set())
@@ -404,6 +406,8 @@ def _decorate(db, rows):
         for r in got[2]:
             if len(prayed.setdefault(r["post_id"], [])) < 6:
                 prayed[r["post_id"]].append(dict(r))
+    course_cards = courses.course_cards(db, {r["course_id"] for r in rows if r.get("course_id")})
+    live_cards = lives.cards(db, {r["live_id"] for r in rows if r.get("live_id")})
     for r in rows:
         r["prayed"] = prayed.get(r["id"], [])
         r["photos"] = photos.get(r["id"], [])
@@ -411,7 +415,8 @@ def _decorate(db, rows):
         r["embed"] = video_embed(r["video"]) if r["video"] else None
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
-        r["course"] = courses.course_card(db, r["course_id"]) if r.get("course_id") else None
+        r["course"] = course_cards.get(r.get("course_id"))
+        r["live"] = live_cards.get(r.get("live_id"))
         r["notebook"] = notebook.page_card(db, r["notebook_page"]) if r.get("notebook_page") else None
     import achievements
     achievements.decorate_posts(db, rows)
@@ -425,17 +430,23 @@ def _my_groups(db, user):
                          WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
 
 
-def _can_post(group, member, mode="todos", church_member=False):
+def _can_post(group, member, mode="todos", church_member=False, publisher=None):
     """Página: só a equipe, exceto na página de igreja, onde os membros confirmados também publicam (se a igreja não
-    escolheu 'só a equipe'). Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
+    escolheu 'só a equipe'). Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'.
+    publisher: a pessoa tem a permissão 'publicar' (staff.can); sem ele vale o dono e o 'mod' antigo."""
     if group is None:
         return True
-    staff = bool(member and member["role"] in ("dono", "mod"))
+    team = bool(member and member["role"] in ("dono", "mod")) if publisher is None else bool(publisher)
     if mode == "equipe":
-        return staff
+        return team
     if group["kind"] == "pagina":
-        return staff or church_member
+        return team or church_member
     return member is not None
+
+
+def _publisher(db, group, user):
+    """Publica em nome do grupo (permissão 'publicar')."""
+    return bool(group is not None and staff.can(db, group["id"], user, "publicar"))
 
 
 def _church_member(db, group, user):
@@ -455,14 +466,12 @@ def _is_moderator(db, post, user):
         return False
     if user["id"] == post["user_id"] or _is_owner(user):
         return True
-    if post["group_id"]:
-        m = _member(db, post["group_id"], user)
-        return bool(m and m["role"] in ("dono", "mod"))
-    return False
+    return bool(post["group_id"] and staff.can(db, post["group_id"], user, "moderar"))
 
 
 def _compose_context(db, user):
-    return {"groups": [g for g in _my_groups(db, user) if g["kind"] == "comunidade" or g["role"] in ("dono", "mod")]}
+    mine = staff.groups_with(db, user, "publicar")
+    return {"groups": [g for g in _my_groups(db, user) if g["kind"] == "comunidade" or g["id"] in mine]}
 
 
 @bp.get("/comunidade")
@@ -504,8 +513,10 @@ def feed():
     people = friends.suggestions(db, user["id"], limit=3) if user else []
     prayers = timeline.open_prayers(db, user) if user and tab in ("todos", "amigos") and not before else None
     story_rail = stories.rail(db, user) if user and tab in ("todos", "amigos") and not before and listing["page"] == 1 else None
+    course_resume = courses.resume(db, user) if user and tab == "todos" and not before and listing["page"] == 1 else None
     return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, quote=quote, reasons=REPORT_REASONS,
-                           section="feed", video_embed=video_embed, people=people, prayers=prayers, story_rail=story_rail, **ctx)
+                           section="feed", video_embed=video_embed, people=people, prayers=prayers, story_rail=story_rail,
+                           course_resume=course_resume, **ctx)
 
 
 @bp.post("/comunidade/publicar")
@@ -543,7 +554,7 @@ def publish():
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
         mode = group_setup.load(db, group["id"])["post_mode"] if group else "todos"
-        if group is None or not _can_post(group, _member(db, group["id"], user), mode, _church_member(db, group, user)):
+        if group is None or not _can_post(group, _member(db, group["id"], user), mode, _church_member(db, group, user), _publisher(db, group, user)):
             return refuse("Você não pode publicar nesse lugar.")
     files = [f for f in request.files.getlist("fotos") if f and f.filename]
     has_poll = len([x for x in request.form.getlist("poll_option") if x.strip()]) >= 2
@@ -555,9 +566,11 @@ def publish():
         with db:
             media_ids = save_photos(db, user["id"], files)
             # na página, só a equipe fala em nome dela; o membro da igreja publica com o próprio nome
-            as_page = 1 if group and group["kind"] == "pagina" and _staff(_member(db, group["id"], user)) else 0
+            team = staff.perms(db, group["id"], user) if group else frozenset()
+            as_page = 1 if group and group["kind"] == "pagina" and "publicar" in team else 0
             audience = "publico" if group else audience        # no grupo vale a privacidade do grupo
-            waiting = bool(group and mode == "aprovacao" and not _staff(_member(db, group["id"], user)))
+            # quem publica em nome do grupo ou aprova publicações não espera a própria aprovação
+            waiting = bool(group and mode == "aprovacao" and not ({"publicar", "moderar"} & team))
             cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience,hidden) VALUES(?,?,?,?,?,?,?,?,?,?)",
                                 (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now(), audience, 2 if waiting else 0))
             for pos, media_id in enumerate(media_ids):
@@ -662,8 +675,7 @@ def pin_scope(db, post, user):
     if request.form.get("onde") == "feed" and _is_owner(user):
         return "feed"
     if post["group_id"]:
-        member = _member(db, post["group_id"], user)
-        return "grupo" if _staff(member) else None
+        return "grupo" if staff.can(db, post["group_id"], user, "publicar") else None
     return "perfil" if post["user_id"] == user["id"] and not post["as_page"] else None
 
 
@@ -736,10 +748,13 @@ def delete_post(post_id):
     post = db.execute("SELECT * FROM posts WHERE id=?", (post_id,)).fetchone()
     if post is None:
         abort(404)
-    if not _is_moderator(db, post, current_user()):
+    user = current_user()
+    if not _is_moderator(db, post, user):
         abort(403)
     with db:
         db.execute("DELETE FROM posts WHERE id=?", (post_id,))
+        if post["group_id"] and post["user_id"] != user["id"]:
+            staff.log(db, post["group_id"], user, "post_retirado")
     flash("Publicação apagada.")
     # Quem apaga de dentro da própria página da publicação não pode voltar para ela (não existe mais).
     back = _safe_back(url_for("social.feed"))
@@ -758,13 +773,15 @@ def delete_comment(comment_id):
         abort(404)
     user = current_user()
     allowed = user["id"] in (row["user_id"], row["post_user"]) or _is_owner(user)
+    by_team = False
     if row["group_id"] and not allowed:
-        m = _member(db, row["group_id"], user)
-        allowed = bool(m and m["role"] in ("dono", "mod"))
+        allowed = by_team = staff.can(db, row["group_id"], user, "moderar")
     if not allowed:
         abort(403)
     with db:
         db.execute("DELETE FROM post_comments WHERE id=?", (comment_id,))
+        if by_team:
+            staff.log(db, row["group_id"], user, "comentario_retirado")
     return redirect(url_for("social.post_page", post_id=row["post_id"]) + "#comentarios", code=303)
 
 
@@ -997,32 +1014,53 @@ def _save_group_media(db, user_id, details):
             details[column] = None
 
 
-def _render_group_form(v, d, editing=None, error_field="", **extra):
+def _render_group_form(v, d, editing=None, error_field="", errors=None, **extra):
     return render_template("social_group_form.html", v=v, d=d, editing=editing, section="grupos", privacy_options=PRIVACY,
                            templates=group_setup.TEMPLATES, rules=group_setup.RULES, rule_groups=group_setup.RULE_GROUPS,
                            categories=group_setup.PAGE_CATEGORIES, actions=group_setup.ACTIONS, post_modes=group_setup.POST_MODES,
                            weekdays=group_setup.WEEKDAYS, max_questions=group_setup.MAX_QUESTIONS, max_custom=group_setup.MAX_CUSTOM_RULES,
                            audiences=group_setup.AUDIENCES, meet_modes=group_setup.MEET_MODES, cover_hint=COVER_HINT, icon_hint=ICON_HINT,
-                           max_photo_bytes=MAX_PHOTO_BYTES, error_field=error_field, **extra)
+                           max_photo_bytes=MAX_PHOTO_BYTES, error_field=error_field, errors=errors or {}, **extra)
+
+
+def _group_check(kind, d):
+    """Lê o formulário de criar comunidade/página e confere tudo de uma vez: (valores, detalhes, {campo: erro}).
+    Os valores voltam como a pessoa digitou, para nada se perder quando algo precisa de correção."""
+    v = {"kind": kind, "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 1200),
+         "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY and kind == "comunidade" else "publica"}
+    errors = {}
+    d = group_setup.from_form(request.form, kind, d, errors=errors)
+    if len(v["name"]) < 3 or len(_slug(v["name"])) < 3:
+        errors = {"name": "Dê um nome com pelo menos 3 letras.", **errors}
+    return v, d, errors
+
+
+@bp.post("/comunidade/grupos/validar")
+@login_required
+def validate_group():
+    """Conferência de cada passo do formulário em passos: devolve {campo: erro} sem gravar nada."""
+    gate()
+    kind = "pagina" if request.form.get("kind") == "pagina" else "comunidade"
+    _, _, errors = _group_check(kind, _group_form_values(kind)[1])
+    return jsonify(errors=errors)
 
 
 @bp.route("/comunidade/grupos/novo", methods=["GET", "POST"])
 @login_required
 def new_group():
-    """Criar comunidade ou página: um formulário em passos (o JS mostra um passo por vez; sem JS, é uma página só)."""
+    """Criar comunidade ou página: um formulário em passos (o JS mostra um passo por vez e confere cada um no servidor;
+    sem JS, é uma página só). Se algo falhar no fim, tudo volta preenchido e os campos com problema ficam marcados."""
     gate()
     db = get_db()
     user = current_user()
     kind = "pagina" if (request.form.get("kind") or request.args.get("tipo")) == "pagina" else "comunidade"
     v, d = _group_form_values(kind)
     if request.method == "POST":
-        v = {"kind": kind, "name": _text(request.form.get("name"), 60), "about": _text(request.form.get("about"), 1200),
-             "privacy": request.form.get("privacy") if request.form.get("privacy") in PRIVACY and kind == "comunidade" else "publica"}
+        v, d, errors = _group_check(kind, d)
+        if errors:
+            return _render_group_form(v, d, error_field=next(iter(errors)), errors=errors), 400
         slug = _slug(v["name"])
         try:
-            d = group_setup.from_form(request.form, kind, d)
-            if len(v["name"]) < 3 or len(slug) < 3:
-                raise group_setup.FormError("Dê um nome com pelo menos 3 letras.", "name")
             if _throttle("groups", user["id"], "owner_id", GROUPS_PER_DAY):
                 raise ValueError("Você já criou grupos demais hoje. Tente amanhã.")
             if db.execute("SELECT 1 FROM groups WHERE slug=?", (slug,)).fetchone():
@@ -1034,8 +1072,8 @@ def new_group():
                 db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,?,?,?)", (cursor.lastrowid, user["id"], "dono", _now()))
                 group_setup.save(db, cursor.lastrowid, d)
         except ValueError as problem:
-            flash(str(problem))
-            return _render_group_form(v, d, error_field=getattr(problem, "field", "") or "capa"), 400
+            field = getattr(problem, "field", "") or "capa"
+            return _render_group_form(v, d, error_field=field, errors={field: str(problem)}), 400
         profile_for(db, user)
         flash("Pronto! Agora convide pessoas pelo link de convite." if kind == "comunidade" else "Página criada. Publique a primeira novidade.")
         return redirect(url_for("social.group", slug=slug), code=303)
@@ -1045,14 +1083,12 @@ def new_group():
 @bp.route("/comunidade/g/<slug>/editar", methods=["GET", "POST"])
 @login_required
 def edit_group(slug):
-    """Dono e moderadores editam os detalhes; só o dono muda privacidade, transfere ou encerra."""
+    """Quem tem a permissão 'editar' muda os detalhes; só o dono muda privacidade, transfere ou encerra."""
     gate()
     db = get_db()
     user = current_user()
     g = _group(db, slug)
-    member = _member(db, g["id"], user)
-    if not _staff(member):
-        abort(403)
+    staff.require(db, g["id"], user, "editar")
     owner = g["owner_id"] == user["id"]
     v = {"kind": g["kind"], "name": g["name"], "about": g["about"], "privacy": g["privacy"]}
     d = group_setup.load(db, g["id"])
@@ -1062,15 +1098,19 @@ def edit_group(slug):
                                               (g["id"], user["id"]))]
     if request.method == "POST":
         v.update(name=_text(request.form.get("name"), 60) or g["name"], about=_text(request.form.get("about"), 1200))
+        errors = {}
+        d = group_setup.from_form(request.form, g["kind"], d, errors=errors)
+        if errors:
+            return _render_group_form(v, d, editing=g, error_field=next(iter(errors)), errors=errors, owner=owner, members=members), 400
         try:
-            d = group_setup.from_form(request.form, g["kind"], d)
             with db:
                 _save_group_media(db, user["id"], d)
                 db.execute("UPDATE groups SET name=?, about=? WHERE id=?", (v["name"], v["about"], g["id"]))
                 group_setup.save(db, g["id"], d)
+                staff.log(db, g["id"], user, "dados_editados")
         except ValueError as problem:
-            flash(str(problem))
-            return _render_group_form(v, d, editing=g, error_field=getattr(problem, "field", "") or "capa", owner=owner, members=members), 400
+            field = getattr(problem, "field", "") or "capa"
+            return _render_group_form(v, d, editing=g, error_field=field, errors={field: str(problem)}, owner=owner, members=members), 400
         flash("Alterações salvas.")
         return redirect(url_for("social.group", slug=slug), code=303)
     return _render_group_form(v, d, editing=g, owner=owner, members=members)
@@ -1093,6 +1133,7 @@ def transfer_group(slug):
         db.execute("UPDATE groups SET owner_id=? WHERE id=?", (target, g["id"]))
         db.execute("UPDATE group_members SET role='dono' WHERE group_id=? AND user_id=?", (g["id"], target))
         db.execute("UPDATE group_members SET role='mod' WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
+        staff.drop(db, g["id"], target)                    # o responsável não tem papel: já pode tudo
         friends.notify(db, target, "grupo_dono", user["id"], g["id"])
     flash("Pronto. O grupo agora tem um novo responsável, e você segue na equipe.")
     return redirect(url_for("social.group", slug=slug), code=303)
@@ -1122,13 +1163,14 @@ def approve_post(slug, post_id):
     db = get_db()
     user = current_user()
     g = _group(db, slug)
-    if not _staff(_member(db, g["id"], user)):
-        abort(403)
+    staff.require(db, g["id"], user, "moderar")
     with db:
         if request.form.get("acao") == "publicar":
-            db.execute("UPDATE posts SET hidden=0 WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"]))
+            done = db.execute("UPDATE posts SET hidden=0 WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"])).rowcount
         else:
-            db.execute("DELETE FROM posts WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"]))
+            done = db.execute("DELETE FROM posts WHERE id=? AND group_id=? AND hidden=2", (post_id, g["id"])).rowcount
+        if done:
+            staff.log(db, g["id"], user, "post_aprovado" if request.form.get("acao") == "publicar" else "post_descartado")
     return redirect(url_for("social.group", slug=slug), code=303)
 
 
@@ -1176,7 +1218,8 @@ def group(slug):
     import json
     details = group_setup.load(db, g["id"])
     pending, waiting = [], []
-    if _staff(member):
+    perms = staff.perms(db, g["id"], user)
+    if "membros" in perms:
         answers = {r["user_id"]: r["answers"] for r in db.execute("SELECT user_id, answers FROM group_requests WHERE group_id=?", (g["id"],))}
         for r in db.execute(f"""{friends._PERSON} AND u.id IN (SELECT user_id FROM group_requests WHERE group_id=?) LIMIT 50""", (g["id"],)):
             try:
@@ -1184,11 +1227,12 @@ def group(slug):
             except ValueError:
                 got = []
             pending.append(dict(r, answers=list(zip(details["questions"], got))))
+    if "moderar" in perms:
         waiting = db.execute("""SELECT p.id, p.body, p.kind, p.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
                                 LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=2 ORDER BY p.id LIMIT 30""", (g["id"],)).fetchall()
-    invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
-    reports = moderation.group_reports(db, g["id"]) if _staff(member) else []
-    can_post = _can_post(g, member, details["post_mode"], _church_member(db, g, user))
+    invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if "membros" in perms and g["invite_code"] else ""
+    reports = moderation.group_reports(db, g["id"]) if "moderar" in perms else []
+    can_post = _can_post(g, member, details["post_mode"], _church_member(db, g, user), "publicar" in perms)
     people = []
     if tab == "membros" and can_read:
         people = [dict(r) for r in db.execute(f"""SELECT x.*, m.role FROM ({friends._PERSON}) x JOIN group_members m ON m.user_id=x.id AND m.group_id=?
@@ -1198,12 +1242,14 @@ def group(slug):
         timeline.mark_seen(db, g["id"], user)
     return render_template("social_group.html", people=people, notify_level=notify_level, reports=reports, grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
                            tab=tab, listing=listing, pinned=pinned,
-                           courses_on=g["kind"] == "pagina" and (_staff(member) or courses.has_courses(db, g["id"])),
+                           courses_on=g["kind"] == "pagina" and ("cursos" in perms or courses.has_courses(db, g["id"])),
                            cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
-                           invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS,
+                           invite=invite, code=code, privacy_options=PRIVACY, staff="publicar" in perms, actions=group_setup.ACTIONS,
+                           staff_invite=staff.my_invite(db, g["id"], user) if user and not perms else None,
                            welcome_new=bool(member and member["created"] > _now() - 7 * 86400),
-                           church=churches.page_context(db, g, user, code))
+                           church=churches.page_context(db, g, user, code),
+                           perms=perms, live_strip=lives.page_strip(db, g["id"], user))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -1229,8 +1275,9 @@ def join(slug):
             answers = [_text(a, 300) for a in request.form.getlist("resposta")][:group_setup.MAX_QUESTIONS]
             if db.execute("INSERT OR IGNORE INTO group_requests(group_id,user_id,created,answers) VALUES(?,?,?,?)",
                           (g["id"], user["id"], _now(), json.dumps(answers, ensure_ascii=False))).rowcount:
-                for r in db.execute("SELECT user_id FROM group_members WHERE group_id=? AND role IN ('dono','mod')", (g["id"],)).fetchall():
-                    friends.notify(db, r["user_id"], "grupo_pedido", user["id"], g["id"])
+                for holder in staff.holders(db, g["id"], "membros"):
+                    friends.notify(db, holder, "grupo_pedido", user["id"], g["id"])
+                    friends._unread_cache.pop(holder, None)
             flash("Pedido enviado. A equipe do grupo vai responder.")
         else:
             abort(404)
@@ -1246,8 +1293,7 @@ def answer_request(slug, user_id):
     db = get_db()
     user = current_user()
     g = _group(db, slug)
-    if not _staff(_member(db, g["id"], user)):
-        abort(403)
+    staff.require(db, g["id"], user, "membros")
     if not db.execute("SELECT 1 FROM group_requests WHERE group_id=? AND user_id=?", (g["id"], user_id)).fetchone():
         abort(404)
     with db:
@@ -1255,6 +1301,7 @@ def answer_request(slug, user_id):
         if request.form.get("acao") == "aprovar":
             db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created) VALUES(?,?,'membro',?)", (g["id"], user_id, _now()))
             friends.notify(db, user_id, "grupo_aceito", user["id"], g["id"])
+        staff.log(db, g["id"], user, "pedido_aceito" if request.form.get("acao") == "aprovar" else "pedido_recusado")   # sem o nome de quem pediu
     return redirect(url_for("social.group", slug=slug), code=303)
 
 
@@ -1287,10 +1334,10 @@ def new_invite(slug):
     db = get_db()
     user = current_user()
     g = _group(db, slug)
-    if not _staff(_member(db, g["id"], user)):
-        abort(403)
+    staff.require(db, g["id"], user, "membros")
     with db:
         db.execute("UPDATE groups SET invite_code=? WHERE id=?", (secrets.token_urlsafe(9), g["id"]))
+        staff.log(db, g["id"], user, "convite_trocado")
     flash("Link de convite trocado. O anterior não funciona mais.")
     return redirect(url_for("social.group", slug=slug), code=303)
 
@@ -1307,6 +1354,8 @@ def leave(slug):
     else:
         with db:
             db.execute("DELETE FROM group_members WHERE group_id=? AND user_id=?", (g["id"], user["id"]))
+            if not _church_member(db, g, user):            # quem sai do grupo sai também da equipe (membro da igreja continua)
+                staff.drop(db, g["id"], user["id"])
     return redirect(url_for("social.group", slug=slug), code=303)
 
 
@@ -1363,6 +1412,8 @@ def init_app(app):
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
+import staff  # noqa: E402,F401  (equipe: papéis com permissões, registro e publicações automáticas)
+import lives  # noqa: E402,F401  (transmissões ao vivo com sala agendada e chat)
 import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
 import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)
 import chat  # noqa: E402,F401  (mensagens diretas entre amigos 12+)

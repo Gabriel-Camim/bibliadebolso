@@ -4,7 +4,8 @@
 {% set page = v.kind == 'pagina' %}
 {% block title %}{{ ('Editar ' ~ editing.name) if editing else ('Criar página' if page else 'Criar comunidade') }} · bibliadebolso.com{% endblock %}
 {% block main %}
-<form method="post" class="pe gf" enctype="multipart/form-data" {% if not editing %}data-wizard{% endif %}>
+<form method="post" class="pe gf" enctype="multipart/form-data" {% if not editing %}data-wizard data-draft="grupo-{{ v.kind }}"{% endif %}
+      data-validate="{{ url_for('social.validate_group') }}"{% if errors %} data-errors="{{ errors|tojson|forceescape }}"{% endif %}>
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="kind" value="{{ v.kind }}">
   <header class="pe-head">
@@ -12,6 +13,8 @@
     {% if editing %}<a href="{{ url_for('social.group', slug=editing.slug) }}">Voltar ao grupo</a>
     {% else %}<a href="{{ url_for('social.new_group', tipo=('comunidade' if page else 'pagina')) }}">{{ 'Prefere criar uma comunidade?' if page else 'Prefere criar uma página?' }}</a>{% endif %}
   </header>
+  {% if errors %}<div class="form-errors" role="alert"><p>{{ 'Falta corrigir um campo' if errors|length == 1 else 'Falta corrigir ' ~ errors|length ~ ' campos' }}. O resto do que você preencheu continua aqui.</p>
+    <ul>{% for field, message in errors.items() %}<li>{{ message }}</li>{% endfor %}</ul>{% if not editing %}<p class="pe-hint">Fotos de capa e ícone precisam ser escolhidas de novo.</p>{% endif %}</div>{% endif %}
   {% if not editing %}<p class="gf-progress" data-progress aria-live="polite" hidden></p>{% endif %}
 
   {% if not page %}
@@ -56,7 +59,7 @@
     <div class="pe-grid">
       {% if page %}
       <label class="pe-wide">Frase de apresentação<input name="tagline" maxlength="140" value="{{ d.tagline }}" placeholder="Ex.: Levando pão e Palavra às ruas de Joinville desde 2009"></label>
-      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" value="{{ d.founded or '' }}" placeholder="Ex.: 2009"></label>
+      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" title="Use 4 números, por exemplo 2009." value="{{ d.founded or '' }}" placeholder="Ex.: 2009"></label>
       {% else %}
       <label>Para quem é<select name="audience">{% for k, label in audiences.items() %}<option value="{{ k }}" {{ 'selected' if d.audience == k }}>{{ label }}</option>{% endfor %}</select></label>
       <label>Cidade<input name="city" maxlength="60" value="{{ d.city }}" placeholder="Ex.: Joinville (SC) — ou: On-line"></label>
@@ -200,8 +203,8 @@
     else form.querySelector('[data-preview-face-wrap]').innerHTML = '<img class="av av-xl av-sq" alt="" src="' + url + '">';
   }));
   // Modelo escolhido sugere privacidade, regras e quem publica (só ao criar)
-  form.querySelectorAll('input[name="template"]').forEach(r => r.addEventListener('change', () => {
-    if (!r.checked || !form.hasAttribute('data-wizard')) return;
+  form.querySelectorAll('input[name="template"]').forEach(r => r.addEventListener('change', e => {
+    if (!e.isTrusted || !r.checked || !form.hasAttribute('data-wizard')) return;   // rascunho recuperado mantém o que a pessoa ajustou
     const p = form.querySelector(`input[name="privacy"][value="${r.dataset.privacy}"]`); if (p) p.checked = true;
     const rules = r.dataset.rules.split(',');
     form.querySelectorAll('input[name="rules"]').forEach(c => { c.checked = rules.includes(c.value); });
@@ -223,32 +226,5 @@
     add.hidden = !extras().length;
     add.addEventListener('click', () => { const x = extras()[0]; if (x) { x.hidden = false; x.removeAttribute('data-extra'); x.focus(); } add.hidden = !extras().length; });
   });
-  // Passo a passo (sem JS, tudo aparece numa página)
-  if (!form.hasAttribute('data-wizard')) return;
-  const steps = [...form.querySelectorAll('[data-step]')], progress = form.querySelector('[data-progress]');
-  const back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
-  const errorField = {{ error_field|tojson }};
-  let at = Math.max(0, errorField ? steps.findIndex(st => st.querySelector(`[name="${errorField}"]`)) : 0);
-  const show = () => {
-    steps.forEach((s, i) => { s.hidden = i !== at; });
-    progress.hidden = false; progress.textContent = `Passo ${at + 1} de ${steps.length} · ${steps[at].dataset.step}`;
-    back.hidden = at === 0; next.hidden = at === steps.length - 1; submit.hidden = at !== steps.length - 1;
-    steps[at].querySelector('h2')?.focus?.();
-  };
-  steps.forEach(s => s.querySelector('h2')?.setAttribute('tabindex', '-1'));
-  next.addEventListener('click', () => {
-    const bad = [...steps[at].querySelectorAll('input,textarea,select')].find(x => !x.checkValidity());
-    if (bad) { bad.reportValidity(); return; }
-    at = Math.min(at + 1, steps.length - 1); show(); window.scrollTo({top: 0});
-  });
-  back.addEventListener('click', () => { at = Math.max(at - 1, 0); show(); window.scrollTo({top: 0}); });
-  // Enter num campo avança o passo em vez de enviar o formulário pela metade
-  form.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && e.target.matches('input') && at < steps.length - 1) { e.preventDefault(); next.click(); }
-  });
-  // Ao enviar: trava o botão para não mandar duas vezes
-  form.addEventListener('submit', () => { submit.disabled = true; submit.textContent = 'Enviando…'; });
-  show();
-  if (errorField) form.querySelector(`[name="${errorField}"]`)?.focus();
 })();
-</script>{% endblock %}
+</script><script src="{{ url_for('static', filename='form_steps.js') }}"></script>{% endblock %}

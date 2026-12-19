@@ -66,7 +66,24 @@ class Round4Test(Base):
         self.assertEqual(r.status_code, 400)
         body = r.get_data(as_text=True)
         self.assertIn("precisa ser do youtube.com", body)
-        self.assertIn('const errorField = "youtube"', body)
+        self.assertIn('data-errors="{&#34;youtube&#34;', body)
+        self.assertIn('value="Banda Luz"', body)          # o que foi digitado volta preenchido
+        self.assertIn('value="vimeo.com/123"', body)
+
+    def test_each_step_is_checked_before_the_last(self):
+        """Conferência por passo: o servidor aponta todos os campos com problema sem gravar nada."""
+        r = self.form("ana", "/comunidade/grupos/validar", [("kind", "pagina"), ("name", "B"), ("email", "sem-arroba"), ("founded", "99"),
+                                                            ("whatsapp", "123"), ("site", "javascript:alert(1)")])
+        self.assertEqual(r.status_code, 200)
+        errors = r.json["errors"]
+        self.assertEqual(set(errors), {"name", "email", "founded", "whatsapp", "site"})
+        ok = self.form("ana", "/comunidade/grupos/validar", [("kind", "comunidade"), ("name", "Célula Norte")])
+        self.assertEqual(ok.json["errors"], {})
+        self.assertEqual(self.form("ana", "/comunidade/grupos/novo", [("kind", "comunidade"), ("name", "C"), ("city", "Joinville"),
+                                                                     ("welcome", "Oi, gente")]).status_code, 400)
+        body = self.form("ana", "/comunidade/grupos/novo", [("kind", "comunidade"), ("name", "C"), ("city", "Joinville"), ("welcome", "Oi, gente")]).get_data(as_text=True)
+        self.assertIn('value="Joinville"', body)
+        self.assertIn("Oi, gente", body)
 
     # regras e detalhes
     def test_community_rules_and_details(self):
@@ -139,12 +156,12 @@ class Round4Test(Base):
         self.assertEqual(self.post("beto", "/comunidade/g/seminario-luz/cursos/novo", title="X curso").status_code, 403)
         r = self.post("ana", "/comunidade/g/seminario-luz/cursos/novo", title="Parábolas do Reino", summary="Seis parábolas", level="iniciante")
         self.assertEqual(r.status_code, 303)
-        edit = r.headers["Location"]
-        cid = int(edit.split("/curso/")[1].split("/")[0])
+        cid = int(r.headers["Location"].split("/curso/")[1].split("/")[0])
+        edit, new = f"/comunidade/curso/{cid}/editar", f"/comunidade/curso/{cid}/aulas/nova"      # painel do curso e tela da aula (uma por vez)
         self.assertEqual(self.c["beto"].get(f"/comunidade/curso/{cid}").status_code, 404)      # rascunho
-        self.assertEqual(self.post("ana", edit, acao="nova_aula", title="O semeador", passage="Livro Inexistente 3").status_code, 400)
-        self.post("ana", edit, acao="nova_aula", title="O semeador", passage="Mateus 13:1-9", body="Texto", question="Que solo?", minutes="12")
-        self.post("ana", edit, acao="nova_aula", title="O joio", passage="Mateus 13:24-30", body="Texto 2")
+        self.assertEqual(self.post("ana", new, acao="publicar", title="O semeador", passage="Livro Inexistente 3").status_code, 400)
+        self.post("ana", new, acao="publicar", title="O semeador", passage="Mateus 13:1-9", body="Texto", question="Que solo?", minutes="12")
+        self.post("ana", new, acao="publicar", title="O joio", passage="Mateus 13:24-30", body="Texto 2")
         self.post("ana", edit, acao="publicar", anunciar="1", anuncio="Curso novo!")
         self.assertIn("Parábolas do Reino", self.page("ana", "/comunidade/g/seminario-luz"))   # anúncio com o cartão do curso
         page = self.page("beto", f"/comunidade/curso/{cid}")
@@ -159,7 +176,7 @@ class Round4Test(Base):
         self.post("beto", f"/comunidade/curso/{cid}/aula/{lids[0]}/concluir", nota="pedregoso")
         done = self.post("beto", f"/comunidade/curso/{cid}/aula/{lids[1]}/concluir")
         self.assertIn("concluido=1", done.headers["Location"])
-        self.assertIn("Contar no feed?", self.page("beto", f"/comunidade/curso/{cid}"))
+        self.assertIn("Contar no feed?", self.page("beto", done.headers["Location"]))
         self.assertIn("concluiu o seu curso", self.page("ana", "/comunidade/avisos"))
         shared = self.post("beto", f"/comunidade/curso/{cid}/compartilhar", audience="publico")
         self.assertIn("Parábolas do Reino", self.page(None, shared.headers["Location"]))

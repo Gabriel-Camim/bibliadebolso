@@ -90,7 +90,7 @@ def post_targets(db, user):
         if g is None:
             continue
         mode = __import__("group_setup").load(db, gid)["post_mode"]
-        if social._can_post(g, social._member(db, gid, user), mode, social._church_member(db, g, user)):
+        if social._can_post(g, social._member(db, gid, user), mode, social._church_member(db, g, user), social._publisher(db, g, user)):
             out.append({"slug": g["slug"], "name": g["name"]})
     return out
 

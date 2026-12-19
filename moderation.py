@@ -166,17 +166,20 @@ def group_report_action(slug):
     social.gate()
     db = get_db()
     g = social._group(db, slug)
-    if not social._staff(social._member(db, g["id"], current_user())):
-        abort(403)
+    import staff
+    user = current_user()
+    staff.require(db, g["id"], user, "moderar")
     kind, target = request.form.get("kind"), request.form.get("target", type=int)
     if kind not in ("post", "comment") or not target or group_of(db, kind, target) != g["id"]:
         abort(404)
     with db:
         if request.form.get("acao") == "retirar":
             hide(db, kind, target)
+            staff.log(db, g["id"], user, "denuncia_retirar")
             flash("Conteúdo retirado. Quem denunciou recebe um aviso.")
         else:
             restore(db, kind, target)
+            staff.log(db, g["id"], user, "denuncia_manter")
             flash("Denúncia encerrada. O conteúdo continua no grupo.")
     return redirect(url_for("social.group", slug=slug) + "#moderacao", code=303)
 

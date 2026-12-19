@@ -1,0 +1,110 @@
+/* Equipe, papéis, painel da equipe e a parte nova das igrejas (diretório e faixa "Visite").
+   Só usa as variáveis de cor do site, então vale para os temas dia, sépia e noite. */
+.st { display: grid; gap: 1rem; }
+.st-card { display: grid; gap: .7rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.st-card h2 { margin: 0; font: 680 .8rem/1.2 var(--sans); letter-spacing: .04em; color: var(--gold-ink); }
+.st-foot { margin: 0; text-align: center; font-size: .92rem; }
+
+/* listas de toque: cada linha tem pelo menos 48px */
+.st-links { list-style: none; margin: 0 -.4rem; padding: 0; display: grid; }
+.st-links li + li { border-top: 1px solid var(--line); }
+.st-links a { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .6rem .4rem; border-radius: .6rem; color: var(--ink); text-decoration: none; }
+.st-links a:hover, .st-links a:focus-visible { background: var(--paper, transparent); }
+.st-links span { display: grid; gap: .1rem; flex: 1; min-width: 0; }
+.st-links strong { font-weight: 620; font-size: 1rem; line-height: 1.3; }
+.st-links small { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.st-links i { font-style: normal; font-size: 1.3rem; color: var(--muted); }
+.st-todo { border-color: var(--gold); }
+.st-check { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1.5px solid var(--line); border-radius: 50%; font-size: .85rem; color: var(--gold-ink); }
+.st-steps .is-done .st-check { border-color: var(--gold); }
+.st-steps .is-done strong { color: var(--muted); font-weight: 500; }
+
+/* equipe */
+.st-people { list-style: none; margin: 0; padding: 0; display: grid; }
+.st-people li { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .65rem 0; }
+.st-people li + li { border-top: 1px solid var(--line); }
+.st-who { display: grid; gap: .1rem; flex: 1; min-width: 9rem; }
+.st-who strong { font-weight: 620; } .st-who a { color: var(--ink); text-decoration: none; }
+.st-who span { color: var(--ink-2); font-size: .9rem; }
+.st-wait { justify-self: start; font-style: normal; font-size: .8rem; padding: .1rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+.st-act { margin: 0; }
+.st-more > summary { list-style: none; cursor: pointer; } .st-more > summary::-webkit-details-marker { display: none; }
+.st-more[open] { flex-basis: 100%; }
+.st-more[open] > summary { margin-bottom: .6rem; }
+.st-menu { display: grid; gap: .7rem; padding: .8rem; border: 1px solid var(--line); border-radius: .8rem; }
+.st-menu form, .st-form { display: grid; gap: .6rem; margin: 0; }
+.st-menu label, .st-form label, .st-roleform label:not(.check) { display: grid; gap: .3rem; font-size: .9rem; color: var(--ink-2); }
+.st-menu select, .st-form select, .st-form input, .st-roleform input:not([type=checkbox]) { width: 100%; min-height: 2.75rem; }
+.st-leave { margin: 0; }
+@media (min-width: 40rem) { .st-form { grid-template-columns: 1fr 1fr auto; align-items: end; } }
+
+/* papéis */
+.st-role { border-top: 1px solid var(--line); }
+.st-role > summary { display: flex; align-items: center; gap: .75rem; min-height: 3rem; padding: .6rem 0; cursor: pointer; list-style: none; }
+.st-role > summary::-webkit-details-marker { display: none; }
+.st-role > summary span { display: grid; gap: .1rem; flex: 1; min-width: 0; }
+.st-role > summary strong { font-weight: 620; }
+.st-role > summary small { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.st-role > summary em { flex: none; font-style: normal; font-size: .82rem; color: var(--muted); }
+.st-role > summary::after { content: "›"; font-size: 1.3rem; color: var(--muted); transition: transform .15s; }
+.st-role[open] > summary::after { transform: rotate(90deg); }
+.st-new > summary strong { color: var(--gold-ink); }
+.st-roleform { display: grid; gap: .8rem; margin: 0; padding: .2rem 0 1rem; }
+.st-perms { display: grid; gap: .15rem; margin: 0; padding: 0; border: 0; }
+.st-perms legend { padding: 0; margin-bottom: .3rem; font-size: .9rem; color: var(--ink-2); }
+.st-perms .check { display: flex; gap: .7rem; align-items: flex-start; min-height: 3rem; padding: .45rem 0; }
+.st-perms .check input { flex: none; margin-top: .2rem; width: 1.15rem; height: 1.15rem; }
+.st-perms .check span { display: grid; gap: .1rem; }
+.st-perms .check b { font-weight: 600; color: var(--ink); }
+.st-perms .check small, .st-permlist small { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+.st-permlist { list-style: none; margin: 0; padding: 0 0 .6rem; display: grid; gap: .5rem; }
+.st-permlist li { display: grid; gap: .1rem; }
+.st-row { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem; margin: 0; }
+
+/* convite para a equipe (tela da equipe e página do grupo) */
+.st-invite { display: grid; gap: .7rem; padding: 1rem 1.1rem; border: 1px solid var(--gold); border-radius: 1rem; background: var(--surface); }
+.st-invite p { margin: 0; color: var(--ink); line-height: 1.45; }
+.st-invite form { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+
+/* registro */
+.st-log { list-style: none; margin: 0; padding: 0; display: grid; }
+.st-log li { display: flex; gap: .8rem; justify-content: space-between; align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--line); }
+.st-log li:first-child { border-top: 0; }
+.st-log p { margin: 0; color: var(--ink-2); line-height: 1.45; } .st-log b { color: var(--ink); font-weight: 620; }
+.st-log time { flex: none; color: var(--muted); font-size: .84rem; }
+
+/* ───────── igrejas: diretório */
+.cd { display: grid; gap: .9rem; }
+.cd-search { display: grid; gap: .5rem; margin: 0; }
+.cd-q { display: flex; gap: .5rem; } .cd-q input { flex: 1; min-width: 0; min-height: 2.9rem; }
+.cd-more { display: flex; gap: .5rem; } .cd-more select { min-height: 2.75rem; min-width: 0; } .cd-more select:first-child { flex: 1; }
+.cd-chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; padding: .1rem 0; }
+.cd-chips::-webkit-scrollbar { display: none; }
+.cd-chips a { flex: none; display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .95rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: .92rem; text-decoration: none; white-space: nowrap; }
+.cd-chips a[aria-current] { border-color: var(--gold); color: var(--ink); font-weight: 620; box-shadow: inset 0 0 0 1px var(--gold); }
+.cd-home { margin: 0; color: var(--ink-2); font-size: .94rem; }
+.cd h2 { margin: .3rem 0 0; }
+.cd-list a { align-items: flex-start; }
+.cd-list a > .av { flex: none; }
+.cd-list a > span:not(.av) { flex: 1; min-width: 0; gap: .2rem; }
+.cd-next { font: 620 .95rem/1.35 var(--sans); color: var(--gold-ink); }
+.cd-tags { display: flex !important; flex-wrap: wrap; gap: .35rem !important; margin-top: .15rem; }
+.cd-tag { font-style: normal; font-size: .78rem; line-height: 1; padding: .3rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
+.cd-tag.is-live { border-color: #b3261e; color: #b3261e; font-weight: 650; }
+:root[data-theme="night"] .cd-tag.is-live { border-color: #ff8a80; color: #ff8a80; }
+
+/* ───────── igrejas: quadro "Visite" na página */
+.cv { gap: .7rem; }
+.cv-go { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.cv-facts { font-size: .94rem; }
+.cv-note { padding: .6rem .8rem; border-left: 3px solid var(--gold); background: var(--paper, transparent); border-radius: 0 .6rem .6rem 0; color: var(--ink) !important; }
+.cv-all > summary, .cv-place > summary { cursor: pointer; color: var(--ink-2); font-size: .94rem; min-height: 2.5rem; display: flex; align-items: center; }
+.cv-all[open] > summary, .cv-place[open] > summary { margin-bottom: .3rem; }
+.cv-place > summary { font: 680 .78rem/1.2 var(--sans); letter-spacing: .04em; color: var(--gold-ink); min-height: 1.5rem; }
+.cv-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .7rem; }
+.cv-steps li { display: grid; gap: .3rem; align-content: start; }
+.cv-steps form { margin: 0; } .cv-steps .button { width: 100%; justify-content: center; text-align: center; }
+.cv-steps small { color: var(--muted); font-size: .84rem; text-align: center; }
+.cv-done { display: grid; gap: .1rem; min-height: 2.75rem; align-content: center; text-align: center; border: 1px dashed var(--line); border-radius: .8rem; padding: .3rem; }
+.cv-done b { font-weight: 620; color: var(--ink); }
+.cv-join > summary { display: inline-flex; color: var(--ink-2); font-size: .94rem; text-decoration: underline; text-underline-offset: 3px; min-height: 2.5rem; align-items: center; }

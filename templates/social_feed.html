@@ -14,6 +14,7 @@
       <a href="{{ url_for('social.feed', aba='mencoes') }}" {% if tab == 'mencoes' %}aria-current="page"{% endif %}>Menções</a>
       <a href="{{ url_for('social.feed', aba='salvos') }}" {% if tab == 'salvos' %}aria-current="page"{% endif %}>Salvos</a>{% endif %}</nav>{% endif %}</div>
     {% if story_rail %}{% include '_stories_rail.html' %}{% endif %}
+    {% if course_resume %}{% include 'course_resume.html' %}{% endif %}
     {% if g.user %}{% include '_composer.html' %}
     {% else %}<div class="sp-cta"><p><strong>Entre para participar.</strong> Publique, ore pelos pedidos dos seus amigos e acompanhe sua igreja.</p> <a class="button primary" href="{{ url_for('accounts.login', next='/comunidade') }}">Entrar</a></div>{% endif %}
     {% if prayers and prayers.count and tab == 'todos' %}<a class="tl-pray-strip" href="{{ url_for('social.feed', aba='oracao') }}"><span class="sp-candles" aria-hidden="true">{% for x in range([prayers.count, 3]|min) %}{{ candle(20) }}{% endfor %}</span>

@@ -1,6 +1,7 @@
 {% extends "_community.html" %}
 {% set rail = false %}
 {% block title %}{{ s.name }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block og_description %}{{ s.day }}, {{ s.time }} · {{ c.city }} ({{ c.uf }}){% if s.description %} · {{ s.description|truncate(120, True, '…', 0) }}{% endif %}{% endblock %}
 {% block main %}
 <section class="sp"><div class="sp-col ch-svcpage">
   <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}#igreja">{{ grp.name }}</a> · {{ s.kind_label }}</p>
@@ -17,7 +18,7 @@
     <div class="ch-card">
       <h3>Onde</h3>
       <p>{% if s.place %}<b>{{ s.place }}</b><br>{% endif %}{{ c.address ~ ', ' if c.address }}{{ c.district ~ ', ' if c.district }}{{ c.city }} ({{ c.uf }})</p>
-      {% if c.lat is not none %}<p><a href="https://www.openstreetmap.org/?mlat={{ c.lat }}&mlon={{ c.lng }}#map=17/{{ c.lat }}/{{ c.lng }}" target="_blank" rel="noopener">Abrir no mapa</a></p>{% endif %}
+      <p class="cr-row"><a class="button secondary" href="{{ url_for('social.church_route', slug=grp.slug) }}" target="_blank" rel="noopener">Como chegar</a></p>
     </div>
   </div>
   {% if s.description or s.leader or s.ministry or s.ministry_name or s.audience_label %}

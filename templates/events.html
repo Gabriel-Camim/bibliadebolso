@@ -2,32 +2,81 @@
 {% from 'icons.html' import icon %}
 {% set rail = false %}
 {% block title %}Eventos cristãos perto de você · bibliadebolso.com{% endblock %}
-{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block community_head %}{% if view != 'calendario' %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}">{% endif %}<link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
 {% set section = 'eventos' %}{% block main %}
 
 <section class="ev">
   <header class="ev-head">
     <div>
-      <h1>Eventos cristãos no mapa</h1>
+      <h1>{{ 'Agenda de eventos cristãos' if view == 'calendario' else 'Eventos cristãos no mapa' }}</h1>
       <p class="lead">Cultos, estudos bíblicos, oração e encontros perto de você. Qualquer pessoa pode divulgar um evento.</p>
     </div>
     <div class="btn-row">{% if g.user %}<a class="button secondary" href="{{ url_for('events.agenda') }}">{{ icon('calendar',16) }} Minha agenda</a>{% endif %}
       <a class="button primary" href="{{ url_for('events.create') }}">{{ icon('plus',16) }} Criar evento</a></div>
   </header>
 
-  <form class="ev-tools" method="get" data-ev-filters>
+  <nav class="ev-views" aria-label="Como ver os eventos">
+    <a href="{{ link(ver='mapa', mes='', dia='') }}" {% if view == 'mapa' %}aria-current="page"{% endif %}>{{ icon('pin',16) }}<span>Mapa</span></a>
+    <a href="{{ link(ver='calendario') }}" {% if view == 'calendario' %}aria-current="page"{% endif %}>{{ icon('calendar',16) }}<span>Calendário</span></a>
+  </nav>
+
+  <form class="ev-tools" method="get" action="{{ url_for('events.index') }}" {% if view == 'mapa' %}data-ev-filters{% else %}data-ev-autosubmit{% endif %}>
+    {% if view == 'calendario' %}<input type="hidden" name="ver" value="calendario">{% if cal.month != cal.this %}<input type="hidden" name="mes" value="{{ cal.month }}">{% endif %}
+    <div class="ev-search"><label class="visually-hidden" for="ev-local">Cidade, bairro ou estado</label><input id="ev-local" type="search" name="local" value="{{ f.local }}" placeholder="Cidade, bairro ou estado (ex.: Joinville, SC)" autocomplete="address-level2"><button class="button secondary" type="submit">{{ icon('search',16) }}<span>Filtrar</span></button></div>
+    {% else %}{% if f.local %}<input type="hidden" name="local" value="{{ f.local }}">{% endif %}
     <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar cidade ou endereço" aria-label="Buscar cidade ou endereço" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button><button type="button" class="button secondary" data-ev-near>{{ icon('compass',16) }}<span>Perto de mim</span></button></div>
+    {% endif %}
     <div class="ev-chips" role="group" aria-label="Filtros">
       <input type="search" name="q" value="{{ q }}" placeholder="Nome do evento, igreja…" aria-label="Procurar evento por nome" class="ev-q">
-      <select name="quando" aria-label="Quando"><option value="">Qualquer data</option>{% for k, label in (('hoje','Hoje'),('semana','Próximos 7 dias'),('mes','Próximos 30 dias')) %}<option value="{{ k }}" {{ 'selected' if when == k }}>{{ label }}</option>{% endfor %}</select>
-      <select name="modo" aria-label="Presencial ou online"><option value="">Presencial e online</option><option value="presencial" {{ 'selected' if mode == 'presencial' }}>Só presenciais</option><option value="online" {{ 'selected' if mode == 'online' }}>Só online</option></select>
-      <select name="cat" aria-label="Tipo"><option value="">Todos os tipos</option>{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if cat == k }}>{{ label }}</option>{% endfor %}</select>
+      {% if view == 'mapa' %}<select name="quando" aria-label="Quando"><option value="">Qualquer data</option>{% for k, label in (('hoje','Hoje'),('semana','Próximos 7 dias'),('mes','Próximos 30 dias')) %}<option value="{{ k }}" {{ 'selected' if when == k }}>{{ label }}</option>{% endfor %}</select>{% endif %}
+      <select name="cat" aria-label="Tipo de evento"><option value="">Todos os tipos de evento</option>{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if cat == k }}>{{ label }}</option>{% endfor %}</select>
+      <select name="igreja" aria-label="Tipo de igreja"><option value="">Qualquer tipo de igreja</option>{% for d in churches %}<option value="{{ d }}" {{ 'selected' if f.igreja == d }}>{{ d }}</option>{% endfor %}</select>
       <select name="org" aria-label="Quem organiza"><option value="">Qualquer organizador</option>{% for k, label in (('igreja','Igrejas'),('grupo','Grupos e páginas'),('pessoa','Pessoas')) %}<option value="{{ k }}" {{ 'selected' if org == k }}>{{ label }}</option>{% endfor %}</select>
+      <select name="modo" aria-label="Presencial ou online"><option value="">Presencial e online</option><option value="presencial" {{ 'selected' if mode == 'presencial' }}>Só presenciais</option><option value="online" {{ 'selected' if mode == 'online' }}>Só online</option></select>
       {% if g.user %}<label class="ev-mine"><input type="checkbox" name="meus" value="1" {{ 'checked' if meus }}> Só os meus</label>{% endif %}
+      {% if active %}<a class="ev-clear" href="{{ url_for('events.index', ver=('calendario' if view == 'calendario' else None), mes=(cal.month if cal and cal.month != cal.this else None)) }}">Limpar filtros</a>{% endif %}
     </div>
   </form>
-  <p class="ev-note" data-ev-note role="status"></p>
 
+  {% if view == 'calendario' %}
+  <div class="ev-cal-wrap">
+    <div class="ev-cal">
+      <header class="ev-cal-head">
+        <a class="ev-cal-nav" href="{{ link(mes=cal.prev, dia='') }}" aria-label="Mês anterior" rel="prev">‹</a>
+        <h2>{{ cal.title }}</h2>
+        <a class="ev-cal-nav" href="{{ link(mes=cal.next, dia='') }}" aria-label="Próximo mês" rel="next">›</a>
+        {% if not cal.is_this %}<a class="ev-cal-today" href="{{ link(mes='', dia='') }}">Hoje</a>{% endif %}
+      </header>
+      <p class="ev-note" role="status">{{ cal.count }} evento{{ '' if cal.count == 1 else 's' }} neste mês{% if active %} com os filtros escolhidos{% endif %}.</p>
+      <table class="ev-cal-grid">
+        <thead><tr>{% for d in cal.dows %}<th scope="col" abbr="{{ d }}">{{ d }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for week in cal.weeks %}<tr>{% for d in week %}
+          <td class="{{ 'is-out' if not d.inside }}{{ ' is-today' if d.today }}{{ ' is-past' if d.past }}{{ ' has-ev' if d.events }}{{ ' is-chosen' if cal.chosen == d.date }}">
+            {% if d.inside %}<a href="{{ link(dia=d.iso) }}#agenda" aria-label="{{ cal.day_label(d.date) }}{% if d.events %}: {{ d.events|length }} evento{{ '' if d.events|length == 1 else 's' }}{% else %}: nenhum evento{% endif %}"{% if cal.chosen == d.date %} aria-current="date"{% endif %}>
+              <span class="ev-daynum">{{ d.day }}</span>
+              {% if d.events %}<span class="ev-dots" aria-hidden="true">{% for e in d.events[:4] %}<i data-cat="{{ e.category }}"></i>{% endfor %}</span>
+              <span class="ev-daylist" aria-hidden="true">{% for e in d.events[:3] %}<span data-cat="{{ e.category }}"><b>{{ e.hour }}</b> {{ e.title }}</span>{% endfor %}{% if d.events|length > 3 %}<span class="ev-more">+{{ d.events|length - 3 }} mais</span>{% endif %}</span>{% endif %}
+            </a>{% else %}<span class="ev-daynum">{{ d.day }}</span>{% endif %}
+          </td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+    </div>
+
+    <section class="ev-agenda" id="agenda" aria-labelledby="ev-agenda-t">
+      <header><h2 id="ev-agenda-t">{{ cal.day_label(cal.chosen)|capitalize if cal.chosen else ('Próximos neste mês' if cal.is_this else 'Agenda de ' ~ cal.title) }}</h2>
+        {% if cal.chosen %}<a href="{{ link(dia='') }}">Ver o mês inteiro</a>{% endif %}</header>
+      {% for day, items in cal.agenda if items %}
+        {% if not cal.chosen %}<h3>{{ cal.day_label(day)|capitalize }}</h3>{% endif %}
+        <ol class="ev-list">{% for e in items %}
+          <li><a href="{{ url_for('events.detail', event_id=e.id) }}"><span class="ev-when">{{ e.hour }}</span><strong>{{ e.title }}</strong><span class="ev-meta">{% if e.online %}{{ icon('play',14) }} Online{% if e.live_on %} · <b class="ev-live">AO VIVO</b>{% endif %}{% else %}{{ icon('pin',14) }} {{ e.place }}{% endif %} · {{ categories.get(e.category, 'Outro') }}{% if e.group_name %} · por {{ e.group_name }}{% endif %}{% if e.church_denomination %} ({{ e.church_denomination }}){% endif %}{% if e.going %} · {{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% endif %}</span></a></li>
+        {% endfor %}</ol>
+      {% else %}
+        <p class="ev-empty">{% if cal.chosen %}Nenhum evento neste dia{% if active %} com esses filtros{% endif %}.{% else %}Nenhum evento {{ 'daqui até o fim do mês' if cal.is_this else 'neste mês' }}{% if active %} com esses filtros{% endif %}.{% endif %}
+          {% if not cal.chosen_past %}<a href="{{ url_for('events.create', data=(cal.chosen.isoformat() if cal.chosen else None)) }}">Criar um evento{{ ' neste dia' if cal.chosen }}</a>{% endif %}</p>
+      {% endfor %}
+    </section>
+  </div>
+  {% else %}
+  <p class="ev-note" data-ev-note role="status"></p>
   <div class="ev-layout">
     <div class="ev-map" data-events-map data-mode="list" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-data="{{ url_for('events.data') }}" data-geocode="{{ url_for('events.geocode') }}" role="region" aria-label="Mapa de eventos"></div>
     <ol class="ev-list" data-ev-list aria-label="Lista de eventos">
@@ -38,6 +87,7 @@
       {% endfor %}
     </ol>
   </div>
+  {% endif %}
 </section>
 {% endblock %}
-{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}
+{% block community_scripts %}{% if view != 'calendario' %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script>{% endif %}<script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}

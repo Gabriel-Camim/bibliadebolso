@@ -519,3 +519,16 @@ document.addEventListener("focusin", event => {
     event.preventDefault(); open();
   });
 })();
+
+// Rascunho de formulário em passos (form_steps.js): depois do envio, se a página que abriu não tem mais o formulário,
+// o envio foi aceito e o rascunho pode sair do aparelho. Se voltou com erro ou a conexão caiu, ele fica.
+(() => {
+  let sent = null;
+  try { sent = sessionStorage.getItem("rascunho:enviado"); } catch { return; }
+  if (!sent) return;
+  try {
+    sessionStorage.removeItem("rascunho:enviado");
+    const still = [...document.querySelectorAll("form[data-draft]")].some(f => "rascunho:" + f.dataset.draft === sent);
+    if (!still) localStorage.removeItem(sent);
+  } catch {}
+})();

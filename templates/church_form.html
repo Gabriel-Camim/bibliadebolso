@@ -5,9 +5,11 @@
 {% block title %}Cadastrar igreja · bibliadebolso.com{% endblock %}
 {% from '_church_svc.html' import svc_row %}
 {% block main %}
-<form method="post" class="pe gf ch-form" enctype="multipart/form-data" data-wizard data-similar="{{ url_for('social.church_similar') }}">
+<form method="post" class="pe gf ch-form" enctype="multipart/form-data" data-wizard data-draft="igreja" data-validate="{{ url_for('social.validate_church') }}" data-errors="{{ errors|tojson|forceescape }}" data-similar="{{ url_for('social.church_similar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <header class="pe-head"><h1>Cadastrar igreja</h1><a href="{{ url_for('social.church_list') }}">Ver igrejas cadastradas</a></header>
+  {% if errors %}<div class="form-errors" role="alert"><p>{{ 'Falta corrigir um campo' if errors|length == 1 else 'Falta corrigir ' ~ errors|length ~ ' campos' }}. O resto do que você preencheu continua aqui.</p>
+    <ul>{% for field, message in errors.items() %}<li>{{ message }}</li>{% endfor %}</ul><p class="pe-hint">Capa e logo precisam ser escolhidos de novo.</p></div>{% endif %}
   <p class="gf-progress" data-progress aria-live="polite" hidden></p>
 
   <section class="pe-sec" data-step="Igreja" aria-labelledby="ch-id">
@@ -23,7 +25,7 @@
     <div class="ch-similar" data-similar-box {% if not similar %}hidden{% endif %} role="status">
       <p><b>Já existe?</b> Encontramos igrejas parecidas nesta cidade:</p>
       <ul data-similar-list>{% for r in similar %}<li><a href="{{ url_for('social.group', slug=r.slug) }}">{{ r.name }}</a> <small>{{ r.district ~ ' · ' if r.district }}{{ r.city }} ({{ r.uf }})</small></li>{% endfor %}</ul>
-      <label class="check"><input type="checkbox" name="confirmar" value="1"><span>Não é nenhuma destas, é outra igreja</span></label>
+      <label class="check"><input type="checkbox" name="confirmar" value="1" {{ "checked" if request.form.get("confirmar") }}><span>Não é nenhuma destas, é outra igreja</span></label>
     </div>
   </section>
 
@@ -55,7 +57,7 @@
     <div class="pe-grid">
       <label class="pe-wide">Frase curta<input name="tagline" maxlength="140" value="{{ d.tagline }}" placeholder="Ex.: Uma família para quem chega em Joinville"></label>
       <label class="pe-wide">Sobre a igreja<textarea name="about" rows="4" maxlength="1200" data-live="about" placeholder="História, visão, como é o culto, o que esperar na primeira visita.">{{ v.about }}</textarea></label>
-      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" value="{{ d.founded or '' }}" placeholder="Ex.: 1987"></label>
+      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" title="Use 4 números, por exemplo 1987." value="{{ d.founded or '' }}" placeholder="Ex.: 1987"></label>
       <label>Assuntos <small>(até 5)</small><input name="tags" maxlength="140" value="{{ d.tags|join(', ') }}" placeholder="Ex.: família, jovens, missões"></label>
     </div>
     <div class="pe-media">
@@ -152,26 +154,8 @@
     }, 400);
   };
   form.querySelectorAll('[data-sim]').forEach(x => x.addEventListener('input', check));
-  // passos
-  const steps = [...form.querySelectorAll('[data-step]')], progress = form.querySelector('[data-progress]');
-  const back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
-  const errorField = {{ error_field|tojson }};
-  let at = Math.max(0, errorField ? steps.findIndex(st => st.querySelector(`[name="${errorField}"]`)) : 0);
-  const show = () => {
-    steps.forEach((s, i) => { s.hidden = i !== at; });
-    progress.hidden = false; progress.textContent = `Passo ${at + 1} de ${steps.length} · ${steps[at].dataset.step}`;
-    back.hidden = at === 0; next.hidden = at === steps.length - 1; submit.hidden = at !== steps.length - 1;
-    if (window.__evMap) setTimeout(() => window.__evMap.resize(), 60);
-  };
-  next.addEventListener('click', () => {
-    const bad = [...steps[at].querySelectorAll('input,textarea,select')].find(x => !x.checkValidity());
-    if (bad) { bad.reportValidity(); return; }
-    if (at === 0 && !box.hidden && !form.confirmar.checked) { box.querySelector('input').focus(); box.classList.add('is-asking'); return; }
-    at = Math.min(at + 1, steps.length - 1); show(); window.scrollTo({top: 0});
-  });
-  back.addEventListener('click', () => { at = Math.max(at - 1, 0); show(); window.scrollTo({top: 0}); });
-  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input') && at < steps.length - 1) { e.preventDefault(); if (!e.target.matches('[data-ev-search]')) next.click(); } });
-  form.addEventListener('submit', () => { submit.disabled = true; submit.textContent = 'Criando…'; });
-  show();
+  if (!box.hidden || form.name.value) check();      // ao voltar com erro ou rascunho, já mostra as parecidas
+  // os passos, a conferência de cada passo no servidor e o rascunho ficam em form_steps.js
+  form.addEventListener('step-change', () => { if (window.__evMap) setTimeout(() => window.__evMap.resize(), 60); });
 })();
-</script>{% endblock %}
+</script><script src="{{ url_for('static', filename='form_steps.js') }}"></script>{% endblock %}

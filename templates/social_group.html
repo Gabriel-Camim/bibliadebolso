@@ -4,7 +4,8 @@
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
 {% if church %}{% set section = 'igrejas' %}{% endif %}
-{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}">{% if church and church.c.lat is not none %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}{% endblock %}
+{% block og_description %}{% if church and church.og %}{{ church.og }}{% else %}{{ (grp.about or 'Na comunidade da Bíblia de Bolso.')|truncate(180, True, '…', 0) }}{% endif %}{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">{% if church and church.c.lat is not none %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}{% endblock %}
 {% block title %}{{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block main %}
 <section class="sp tl">
@@ -18,6 +19,7 @@
         {% if g.user %}
           {% if member %}
             {% if grp.owner_id != g.user.id %}<form method="post" action="{{ url_for('social.leave', slug=grp.slug) }}" style="display:inline" data-confirm="{{ 'Deixar de seguir esta página?' if grp.kind == 'pagina' else 'Sair deste grupo?' ~ (' Para voltar, você vai precisar de aprovação ou de um convite.' if grp.privacy != 'publica' else '') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo' if grp.kind == 'pagina' else 'Participando' }}</button></form>{% endif %}
+          {% elif church %}{# igreja: Seguir, Vou visitar e Sou membro ficam juntos no quadro "Visite" #}
           {% elif requested %}<span class="button secondary" aria-disabled="true">Pedido enviado</span>
           {% elif grp.privacy == 'fechada' and not code and details.questions %}<details class="gp-ask"><summary class="button primary">Pedir para entrar</summary>
             <form method="post" action="{{ url_for('social.join', slug=grp.slug) }}" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -25,20 +27,18 @@
               {% for q in details.questions %}<label>{{ q }}<input name="resposta" maxlength="300"></label>{% endfor %}
               <button class="button primary">Enviar pedido</button></form></details>
           {% else %}<form method="post" action="{{ url_for('social.join', slug=grp.slug) }}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if code %}<input type="hidden" name="convite" value="{{ code }}">{% endif %}<button class="button primary">{{ 'Seguir' if grp.kind == 'pagina' else ('Pedir para entrar' if grp.privacy == 'fechada' and not code else 'Participar') }}</button></form>{% endif %}
-        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para {{ 'seguir' if grp.kind == 'pagina' else 'participar' }}</a>{% endif %}
+        {% elif not church %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para {{ 'seguir' if grp.kind == 'pagina' else 'participar' }}</a>{% endif %}
         {% if member %}<details class="tl-wrap"><summary class="button secondary tl-bell" data-level="{{ notify_level }}" aria-label="Avisos daqui: {{ NOTIFY_LEVELS[notify_level]|lower }}">{{ icon('bell', 15) }} <span data-level-lab>{{ NOTIFY_LEVELS[notify_level] }}</span></summary>
           <form class="tl-pop" method="post" action="{{ url_for('social.group_notify', slug=grp.slug) }}" data-level-form role="menu"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
             {% for key, label in NOTIFY_LEVELS.items() %}<button type="submit" name="nivel" value="{{ key }}" role="menuitemradio" aria-checked="{{ 'true' if notify_level == key else 'false' }}">{{ label }}<small>{{ NOTIFY_HELP[key] }}</small></button>{% endfor %}</form></details>{% endif %}
         {% if grp.privacy != 'secreta' %}<button type="button" class="button secondary" data-share-sheet data-kind="{{ 'Página' if grp.kind == 'pagina' else 'Comunidade' }}" data-url="{{ url_for('social.group', slug=grp.slug) }}" data-title="{{ grp.name }}" data-text="{{ (grp.about or '')|truncate(200, True, '…', 0) }}">Compartilhar</button>{% endif %}
-        {% if staff %}<a class="button secondary" href="{{ url_for('social.edit_group', slug=grp.slug) }}">Editar</a>{% endif %}
-        {% if g.user and grp.owner_id == g.user.id %}
-        <details class="sp-team"><summary>Equipe</summary><form method="post" action="{{ url_for('social.team', slug=grp.slug) }}" class="sp-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-          <label>@ de um membro<input name="handle" placeholder="ana_souza" required></label><button class="button secondary" name="acao" value="promover">Tornar moderador</button> <button class="button secondary" name="acao" value="remover">Tirar da equipe</button></form></details>{% endif %}
+        {% if perms %}<a class="button secondary" href="{{ url_for('social.group_panel', slug=grp.slug) }}">Painel da equipe</a>{% endif %}
         {% if g.user and grp.owner_id != g.user.id %}<details class="sp-more"><summary>Denunciar</summary><form method="post" action="{{ url_for('social.flag', kind='grupo', target_id=grp.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}"><select name="reason">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select><button class="sp-linkbtn">Enviar</button></form></details>{% endif %}
       </div>
     </header>
     {% if welcome_new and details.welcome %}<p class="gp-welcome" role="note"><b>Boas-vindas</b>{{ details.welcome }}</p>{% endif %}
-    {% if church %}{% include '_church.html' %}{% endif %}
+    {% if staff_invite %}{% include '_staff_invite.html' %}{% endif %}
+    {% if church %}{% include '_church.html' %}{% elif live_strip %}{% include '_live_strip.html' %}{% endif %}
     {% set agenda = group_events(grp.id) if can_read else [] %}
     {% set info_block %}
     {% if details.rule_texts or details.meeting or details.site or details.instagram or details.contact or details.area or details.action or details.tagline or details.city or details.study or details.tags or details.email or details.whatsapp or details.youtube or details.spotify or details.address or details.hours %}
@@ -70,15 +70,15 @@
 
     {% if tab == 'sobre' %}
     {{ info_block }}
-    {% if not (details.rule_texts or details.meeting or details.site or details.tagline or details.city or details.tags or details.address) %}<p class="sp-empty">{{ grp.about or 'Ainda não há mais informações por aqui.' }}{% if staff %} <a href="{{ url_for('social.edit_group', slug=grp.slug) }}">Completar o perfil</a>{% endif %}</p>{% endif %}
+    {% if not (details.rule_texts or details.meeting or details.site or details.tagline or details.city or details.tags or details.address) %}<p class="sp-empty">{{ grp.about or 'Ainda não há mais informações por aqui.' }}{% if 'editar' in perms %} <a href="{{ url_for('social.edit_group', slug=grp.slug) }}">Completar o perfil</a>{% endif %}</p>{% endif %}
 
     {% elif tab == 'eventos' %}
-    {% if agenda or staff %}<section class="grp-agenda" aria-label="Próximos eventos">
-      <header><h2>Próximos eventos</h2>{% if staff %}<a href="{{ url_for('events.create', grupo=grp.slug) }}">Criar evento</a>{% endif %}</header>
+    {% if agenda or 'eventos' in perms %}<section class="grp-agenda" aria-label="Próximos eventos">
+      <header><h2>Próximos eventos</h2>{% if 'eventos' in perms %}<a href="{{ url_for('events.create', grupo=grp.slug) }}">Criar evento</a>{% endif %}</header>
       {% if agenda %}<ul class="grp-events">{% for ev in agenda %}<li><a href="{{ url_for('events.detail', event_id=ev.id) }}"><small>{{ quando_evento(ev.starts_at) }}</small><strong>{{ ev.title }}</strong><small>{{ 'Online' if ev.online else ev.place }}{% if ev.going %} · {{ ev.going }} confirmado{{ '' if ev.going == 1 else 's' }}{% endif %}</small></a></li>{% endfor %}</ul>
       {% else %}<p class="sp-note">Nenhum evento marcado. Eventos criados em nome {{ 'da igreja' if church else 'do grupo' }} aparecem aqui.</p>{% endif %}
     </section>{% endif %}
-    {% if not agenda and not staff %}<p class="sp-empty">Nenhum evento marcado por enquanto.</p>{% endif %}
+    {% if not agenda and 'eventos' not in perms %}<p class="sp-empty">Nenhum evento marcado por enquanto.</p>{% endif %}
 
     {% elif tab == 'membros' %}
     <ul class="tl-members">{% for x in people %}<li>{% if x.handle %}<a href="{{ url_for('social.profile', handle=x.handle) }}" tabindex="-1" aria-hidden="true">{{ avatar(x.id, x.name, x.av, 'md') }}</a>{% else %}{{ avatar(x.id, x.name, x.av, 'md') }}{% endif %}
@@ -87,20 +87,20 @@
     {% if members > people|length %}<p class="sp-note">Mostrando {{ people|length }} de {{ members }}.</p>{% endif %}
 
     {% else %}
-    {% if staff and (pending or waiting or reports or (grp.kind != 'pagina' and invite)) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
+    {% if pending or waiting or reports or (grp.kind != 'pagina' and invite) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
       {% if reports %}<h2 id="moderacao">Denúncias ({{ reports|length }})</h2>
         <p class="sp-note">Só o que foi publicado aqui. Retirar esconde o conteúdo e avisa quem denunciou; manter encerra a denúncia.</p>
         <ul class="sp-people">{% for r in reports %}<li><div class="sp-person"><div class="sp-who"><span class="sp-name">{{ 'Publicação' if r.kind == 'post' else 'Comentário' }} · {{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.outcome == 'auto' %} · oculto até decidir{% endif %}</span>
           <span class="gp-answer">{{ (r.snippet or '')|truncate(200) }}</span><span class="sp-meta">{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %} · <a href="{{ url_for('social.post_page', post_id=r.post_id) }}">ver</a></span></div>
           <div class="sp-person-act"><form method="post" action="{{ url_for('social.group_report_action', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
             <button class="button primary" name="acao" value="retirar">Retirar</button><button class="button secondary" name="acao" value="manter">Manter</button></form></div></div></li>{% endfor %}</ul>{% endif %}
-      {% if pending %}<h2>Pedidos para entrar ({{ pending|length }})</h2>
+      {% if pending %}<h2 id="pedidos">Pedidos para entrar ({{ pending|length }})</h2>
         <ul class="sp-people">{% for x in pending %}<li><div class="sp-person">{{ avatar(x.id, x.name, x.av, 'md') }}<div class="sp-who"><span class="sp-name">{{ x.name }}</span>{% if x.handle %}<span class="sp-meta">@{{ x.handle }}</span>{% endif %}{% for q, a in x.answers %}<span class="gp-answer"><b>{{ q }}</b> {{ a or '(sem resposta)' }}</span>{% endfor %}</div>
           <div class="sp-person-act"><form method="post" action="{{ url_for('social.answer_request', slug=grp.slug, user_id=x.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary" name="acao" value="aprovar">Aprovar</button><button class="button secondary" name="acao" value="recusar">Recusar</button></form></div></div></li>{% endfor %}</ul>{% endif %}
-      {% if waiting %}<h2>Aguardando aprovação ({{ waiting|length }})</h2>
+      {% if waiting %}<h2 id="aprovar">Aguardando aprovação ({{ waiting|length }})</h2>
         <ul class="sp-people">{% for w in waiting %}<li><div class="sp-person"><div class="sp-who"><span class="sp-name">{{ w.name }}{{ ' · pedido de oração' if w.kind == 'oracao' }}</span><span class="gp-answer">{{ w.body|truncate(280) }}</span></div>
           <div class="sp-person-act"><form method="post" action="{{ url_for('social.approve_post', slug=grp.slug, post_id=w.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary" name="acao" value="publicar">Publicar</button><button class="button secondary" name="acao" value="descartar">Descartar</button></form></div></div></li>{% endfor %}</ul>{% endif %}
-      {% if grp.kind != 'pagina' and invite %}<details class="sp-invite"><summary>Link de convite</summary>
+      {% if grp.kind != 'pagina' and invite %}<details class="sp-invite" id="convite"><summary>Link de convite</summary>
         <p class="sp-note">Quem abrir este link entra sem precisar de aprovação{{ ' e encontra o grupo secreto' if grp.privacy == 'secreta' }}. Envie só para quem você quer no grupo.</p>
         <p class="sp-invite-row"><input readonly value="{{ invite }}" aria-label="Link de convite" data-select-all><button type="button" class="button secondary" data-share data-url="{{ invite }}">Copiar</button></p>
         <form method="post" action="{{ url_for('social.new_invite', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Trocar o link (o atual para de funcionar)</button></form></details>{% endif %}
@@ -116,8 +116,8 @@
         Escreva sua reflexão no Hoje e escolha mostrar {{ 'à igreja' if church else 'ao grupo' }}.</p>
       {% if today_box.reflections %}<ul class="hs-list" aria-label="Reflexões de hoje">{% for r in today_box.reflections %}{{ reflection(r, reasons, show_group=False) }}{% endfor %}</ul>{% endif %}
     </section>{% endif %}
-    {% if can_post %}{% include '_composer.html' %}{% if details.post_mode == 'aprovacao' and not staff %}<p class="sp-note">A equipe aprova as publicações antes de aparecerem.</p>{% endif %}
-    {% elif church and details.post_mode != 'equipe' %}<p class="sp-note">Os membros confirmados da igreja também publicam aqui. Registre-se como membro no quadro acima.</p>
+    {% if can_post %}{% include '_composer.html' %}{% if details.post_mode == 'aprovacao' and not ('publicar' in perms or 'moderar' in perms) %}<p class="sp-note">A equipe aprova as publicações antes de aparecerem.</p>{% endif %}
+    {% elif church and details.post_mode != 'equipe' %}<p class="sp-note">Os membros confirmados da igreja também publicam aqui. Se você congrega aqui, toque em “Sou membro” no quadro acima.</p>
     {% elif grp.kind == 'pagina' %}<p class="sp-note">Nesta página só a equipe publica. As novidades aparecem aqui e no seu feed, em Seguindo.</p>
     {% elif g.user and not member and can_read and details.post_mode != 'equipe' %}<p class="sp-note">Participe da comunidade para publicar aqui.</p>{% endif %}
     {{ listbar(listing, {'convite': code}) }}

@@ -1,0 +1,101 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from '_face.html' import avatar %}
+{% block title %}{{ c.title }} · painel do curso · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
+{% block main %}
+<div class="pe cr-panel">
+  <header class="pe-head"><div><p class="cr-crumb"><a href="{{ url_for('social.courses', slug=c.group_slug) }}">Cursos de {{ c.group_name }}</a></p><h1>{{ c.title }}</h1></div>
+    <span class="sp-tag cr-status is-{{ c.status }}">{{ {'rascunho': 'Rascunho', 'publicado': 'Publicado', 'arquivado': 'Arquivado'}[c.status] }}</span></header>
+  <nav class="tl-tabs cr-tabs" aria-label="Painel do curso">
+    <a href="{{ url_for('social.edit_course', course_id=c.id) }}" {% if tab == 'aulas' %}aria-current="page"{% endif %}>Aulas</a>
+    <a href="{{ url_for('social.edit_course', course_id=c.id, aba='alunos') }}" {% if tab == 'alunos' %}aria-current="page"{% endif %}>Alunos{% if c.students %}<b>{{ c.students }}</b>{% endif %}</a>
+    <a href="{{ url_for('social.edit_course', course_id=c.id, aba='ajustes') }}" {% if tab == 'ajustes' %}aria-current="page"{% endif %}>Ajustes</a>
+  </nav>
+  {% if error %}<p class="cr-error" role="alert">{{ error }}</p>{% endif %}
+
+  {% if tab == 'aulas' %}
+  <section class="pe-sec" aria-labelledby="cr-aulas">
+    <div class="cr-sechead"><h2 id="cr-aulas">Aulas <small>{{ lessons|length }} de até {{ max_lessons }}</small></h2>
+      {% if lessons|length < max_lessons %}<a class="button primary small" href="{{ url_for('social.new_lesson', course_id=c.id) }}">Nova aula</a>{% endif %}</div>
+    {% if lessons %}
+    <ol class="cr-rows">{% for x in lessons %}
+      {% if x.section and (loop.first or lessons[loop.index0 - 1].section != x.section) %}<li class="cr-module">{{ x.section }}</li>{% endif %}
+      <li class="cr-rowitem is-{{ x.status }}">
+        <a class="cr-rowlink" href="{{ url_for('social.edit_lesson', course_id=c.id, lesson_id=x.id) }}"><span class="cr-n" aria-hidden="true">{{ loop.index }}</span>
+          <span class="cr-rowtext"><b>{{ x.title }}</b>
+            <small>{% if x.status == 'rascunho' %}<span class="sp-tag cr-tag-draft">Rascunho</span>{% elif x.status == 'oculta' %}<span class="sp-tag cr-tag-off">Fora do curso</span>{% endif %}{% if x.video %}<span class="sp-tag">com vídeo</span>{% endif %}<span>{{ x.passage }}{{ ' · ' if x.passage }}{{ x.minutes }} min</span></small></span></a>
+        <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="aula" value="{{ x.id }}"><button class="cr-move" name="acao" value="subir" aria-label="Subir a aula {{ x.title }}" title="Subir" {{ 'disabled' if loop.first }}>↑</button></form>
+        <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="aula" value="{{ x.id }}"><button class="cr-move" name="acao" value="descer" aria-label="Descer a aula {{ x.title }}" title="Descer" {{ 'disabled' if loop.last }}>↓</button></form>
+      </li>{% endfor %}</ol>
+    {% else %}<p class="pe-hint">Nenhuma aula ainda. Uma boa aula cabe em 10 minutos: uma passagem, uma explicação curta e uma pergunta.</p>
+    <p><a class="button primary" href="{{ url_for('social.new_lesson', course_id=c.id) }}">Escrever a primeira aula</a></p>{% endif %}
+  </section>
+
+  <section class="pe-sec" aria-labelledby="cr-pub">
+    <h2 id="cr-pub">{{ 'Publicar' if c.status != 'publicado' else 'Publicação' }}</h2>
+    {% if c.status != 'publicado' %}
+    <p class="cr-need {{ 'is-ok' if ready }}">{% if not lessons %}Falta para publicar: escrever pelo menos uma aula.{% elif not ready %}Falta para publicar: deixar pelo menos uma aula pronta. Abra uma aula e toque em Salvar aula.{% else %}Pronto para publicar com {{ ready }} aula{{ 's' if ready != 1 }}.{% endif %}{% if ready and drafts %} {{ drafts }} aula{{ ' em rascunho fica' if drafts == 1 else 's em rascunho ficam' }} de fora até você publicar cada uma.{% endif %}</p>
+    <form method="post" class="cr-pubform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if not c.published %}<label class="check"><input type="checkbox" name="anunciar" value="1" {{ 'checked' if autopost_on }}><span>Anunciar na página<small>Aparece na página e no feed de quem segue {{ c.group_name }}.</small></span></label>
+      <label class="cr-field">Texto do anúncio<textarea name="anuncio" rows="2" maxlength="600">Curso novo: {{ c.title }}. {{ ready }} aula{{ 's' if ready != 1 }}.</textarea></label>{% endif %}
+      <p class="cr-row"><button class="button primary" name="acao" value="publicar" {{ 'disabled' if not ready }}>Publicar curso</button>
+        {% if ready %}<a class="button secondary" href="{{ url_for('social.course', course_id=c.id, previa=1) }}">Ver como aluno</a>{% endif %}</p></form>
+    {% else %}
+    <p class="cr-need is-ok">Publicado com {{ ready }} aula{{ 's' if ready != 1 }}.{% if drafts %} {{ drafts }} em rascunho: abra a aula para publicar.{% endif %}</p>
+    <p class="cr-row"><a class="button secondary" href="{{ url_for('social.course', course_id=c.id, previa=1) }}">Ver como aluno</a><a class="button secondary" href="{{ url_for('social.course', course_id=c.id) }}">Abrir a página do curso</a></p>
+    {% endif %}
+  </section>
+
+  {% elif tab == 'alunos' %}
+  <section class="pe-sec" aria-labelledby="cr-alunos">
+    <h2 id="cr-alunos">Alunos</h2>
+    <dl class="cr-stats"><div><dt>Inscritos</dt><dd>{{ students.totals.enrolled }}</dd></div><div><dt>Começaram</dt><dd>{{ students.totals.started }}</dd></div><div><dt>Concluíram</dt><dd>{{ students.totals.finished }}</dd></div></dl>
+    <p class="pe-hint">Você vê o progresso de cada pessoa. As anotações são só de quem escreveu e não aparecem aqui.</p>
+  </section>
+  {% if students.totals.enrolled and students.steps %}
+  <section class="pe-sec" aria-labelledby="cr-onde">
+    <h2 id="cr-onde">Onde param</h2>
+    <ol class="cr-funnel">{% for s in students.steps %}
+      <li class="{{ 'is-drop' if students.drop and students.drop.n == s.n }}"><span class="cr-funnel-t"><b>{{ s.n }}. {{ s.title }}</b><small>{{ s.done }} {{ 'concluiu' if s.done == 1 else 'concluíram' }}</small></span>
+        <span class="cr-bar" role="img" aria-label="{{ s.pct }}% dos inscritos"><i style="width: {{ s.pct }}%"></i></span>
+        {% if students.drop and students.drop.n == s.n %}<small class="cr-dropnote">Maior queda: {{ s.lost }} {{ 'pessoa parou' if s.lost == 1 else 'pessoas pararam' }} antes de concluir esta aula.</small>{% endif %}</li>{% endfor %}</ol>
+  </section>{% endif %}
+  <section class="pe-sec" aria-labelledby="cr-lista">
+    <h2 id="cr-lista">Quem está no curso</h2>
+    {% if students.rows %}<ul class="cr-people">{% for p in students.rows %}
+      <li>{{ avatar(p.user_id, p.name, p.av, 'sm') }}<span class="cr-rowtext"><b>{% if p.handle %}<a href="{{ url_for('social.profile', handle=p.handle) }}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</b>
+        <small>{% if p.finished %}Concluiu{% elif not p.done %}Ainda não começou{% elif p.done >= students.lessons %}Fez todas as aulas{% else %}aula {{ p.done + 1 }} de {{ students.lessons }}{% endif %} · última atividade {{ p.last_at|ago }}</small></span></li>{% endfor %}</ul>
+    {% if students.page > 1 or students.more %}<p class="cr-row">{% if students.page > 1 %}<a class="button secondary small" href="{{ url_for('social.edit_course', course_id=c.id, aba='alunos', pg=students.page - 1) }}">Anteriores</a>{% endif %}{% if students.more %}<a class="button secondary small" href="{{ url_for('social.edit_course', course_id=c.id, aba='alunos', pg=students.page + 1) }}">Ver mais</a>{% endif %}</p>{% endif %}
+    {% else %}<p class="pe-hint">{{ 'Ninguém se inscreveu ainda.' if c.status == 'publicado' else 'Os alunos aparecem aqui depois que o curso for publicado.' }}</p>{% endif %}
+  </section>
+
+  {% else %}
+  <section class="pe-sec" aria-labelledby="cr-dados">
+    <h2 id="cr-dados">Dados do curso</h2>
+    <form method="post" action="{{ url_for('social.edit_course', course_id=c.id, aba='ajustes') }}" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="pe-grid">
+        <label class="pe-wide">Título<input name="title" value="{{ v.title }}" maxlength="90" required minlength="3"></label>
+        <label class="pe-wide">Sobre o curso<textarea name="summary" rows="4" maxlength="800">{{ v.summary }}</textarea></label>
+        <label>Para quem<input name="audience" value="{{ v.audience }}" maxlength="120"></label>
+        <label>Nível<select name="level">{% for k, label in levels.items() %}<option value="{{ k }}" {{ 'selected' if v.level == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label class="pe-wide">{{ 'Trocar capa' if c.cover_media else 'Capa' }} <small>({{ cover_hint.rec }} px, até {{ cover_hint.max_mb }} MB)</small><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+      </div>
+      {% if c.cover_media %}<img class="cr-coverthumb" src="{{ url_for('social.media_mini', media_id=c.cover_media) }}" alt="Capa atual">{% endif %}
+      <p class="cr-row"><button class="button primary" name="acao" value="dados">Salvar dados</button></p></form>
+  </section>
+  <section class="pe-sec" aria-labelledby="cr-estado">
+    <h2 id="cr-estado">Situação do curso</h2>
+    {% if c.status == 'publicado' %}
+    <p class="pe-hint">Arquivar tira o curso das listas. Quem já está inscrito continua abrindo as aulas e as próprias anotações, só para ler.</p>
+    <form method="post" class="cr-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="button secondary" name="acao" value="arquivar" data-confirm="Arquivar este curso? Ele sai das listas. Quem já está inscrito continua lendo.">Arquivar</button>
+      {% if not c.students %}<button class="button secondary" name="acao" value="rascunho">Voltar para rascunho</button>{% endif %}</form>
+    {% elif c.status == 'arquivado' %}
+    <p class="pe-hint">Este curso está arquivado. Publicar de novo devolve o curso às listas, com o progresso de todos como estava.</p>
+    <form method="post" class="cr-row"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary" name="acao" value="publicar">Publicar de novo</button></form>
+    {% else %}<p class="pe-hint">O curso é um rascunho: só a equipe da página vê. Publique na aba Aulas quando estiver pronto.</p>{% endif %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

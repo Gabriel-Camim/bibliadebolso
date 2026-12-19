@@ -88,6 +88,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='night-all.css') }}">
   <script type="speculationrules" nonce="{{ csp_nonce() }}">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":["/hoje","/hoje/*","/biblia","/biblia/*","/trilhas","/trilhas/*","/praticar","/loja","/loja/*","/conta","/conta/*","/jornada","/oracao","/buscar","/biblioteca","/biblioteca/*","/quiz","/memorizar","/humor","/humor/*","/assinatura","/comunidade","/comunidade?*","/comunidade/amigos","/comunidade/amigos?*","/comunidade/grupos","/comunidade/grupos?*","/comunidade/u/*","/comunidade/p/*","/comunidade/tema/*","/eventos","/eventos?*","/eventos/agenda","/eventos/agenda?*"]},{"not":{"href_matches":["/biblia/marcacoes*","/*.json","/loja/frete*","/loja/midia/*","/loja/webhook/*","/loja/finalizar*","/loja/pagar*","/comunidade/avisos*","/comunidade/mensagens*","/comunidade/stories*","/comunidade/idade*","/*.ics","/*.svg","/*/novo","/*/nova","/*/editar","/*convite=*","/comunidade/u/*/*","/comunidade/g/*"]}},{"not":{"selector_matches":"[data-no-prefetch], [download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
   <script defer src="{{ url_for('static',filename='core.js') }}"></script>
+  {% if g.user and community_on() %}<script defer src="{{ url_for('static',filename='notif.js') }}"></script>{% endif %}
 </head>
 <body data-view="{{ request.endpoint }}"{% if g.user %} data-logged{% if community_on() %} data-community{% endif %}{% endif %}{% if narration_on() %} data-verse-clips{% endif %}{% if config.PUBLIC_BASE_URL %} data-public-origin="{{ config.PUBLIC_BASE_URL }}"{% endif %}>
   {% if config.HOMOLOGACAO %}<div class="homologacao" role="note" style="position:sticky;top:0;z-index:1000;padding:.35rem 1rem;text-align:center;font:600 .85rem/1.3 system-ui,sans-serif;background:#ffd54a;color:#3a2a00">Homologação · versão de ensaio, os dados podem sumir e nenhum pagamento é real</div>{% endif %}
@@ -102,6 +103,14 @@
       {% if g.user %}{% set my_chip = community_me() %}<a class="me-chip" href="/conta" title="Você entrou como {{ my_chip.name.split(' ')[0] }}" aria-label="Minha conta, {{ my_chip.name.split(' ')[0] }}">
         {% if my_chip.avatar_version %}<img src="{{ url_for('panel.avatar', user_id=my_chip.user_id, v=my_chip.avatar_version) }}" alt="" width="32" height="32">{% else %}<span class="me-initial" aria-hidden="true">{{ (my_chip.name or '?')[0]|upper }}</span>{% endif %}
         <span class="me-name">{{ my_chip.name.split(' ')[0] }}</span></a>{% endif %}
+      {# Avisos colados no chip de quem está logado: o número de não lidos e, ao abrir, os mais recentes (notif.js). Sem JS, leva à página de avisos. #}
+        {% if g.user and community_on() %}{% set n_unread = site_unread() %}<details class="notif-menu" data-notif data-src="{{ url_for('friends.notifications_panel') }}" data-read="{{ url_for('friends.notifications_read') }}">
+          <summary aria-label="Avisos{% if n_unread %}, {{ n_unread }} não lido{{ 's' if n_unread > 1 }}{% endif %}" title="Avisos">{{ icon('bell',18) }}{% if n_unread %}<span class="notif-badge" data-notif-badge>{{ n_unread if n_unread < 100 else '99+' }}</span>{% endif %}</summary>
+          <div class="notif-panel" role="region" aria-label="Avisos recentes">
+            <header><strong>Avisos</strong><a href="{{ url_for('friends.notifications_page') }}">Ver todos</a></header>
+            <div data-notif-body><p class="notif-empty"><a href="{{ url_for('friends.notifications_page') }}">Abrir seus avisos</a></p></div>
+          </div>
+        </details>{% endif %}
       <nav class="main-nav" aria-label="Principal">{{ nav_items(with_shop=False) }}</nav>
       <div class="nav-account">
         {# Primeira visita: um "?" discreto chama o tutorial. Depois de visto, ele fica só no menu. #}
