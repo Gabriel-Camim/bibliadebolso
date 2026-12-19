@@ -203,8 +203,8 @@
     else form.querySelector('[data-preview-face-wrap]').innerHTML = '<img class="av av-xl av-sq" alt="" src="' + url + '">';
   }));
   // Modelo escolhido sugere privacidade, regras e quem publica (só ao criar)
-  form.querySelectorAll('input[name="template"]').forEach(r => r.addEventListener('change', () => {
-    if (!r.checked || !form.hasAttribute('data-wizard')) return;
+  form.querySelectorAll('input[name="template"]').forEach(r => r.addEventListener('change', e => {
+    if (!e.isTrusted || !r.checked || !form.hasAttribute('data-wizard')) return;   // rascunho recuperado mantém o que a pessoa ajustou
     const p = form.querySelector(`input[name="privacy"][value="${r.dataset.privacy}"]`); if (p) p.checked = true;
     const rules = r.dataset.rules.split(',');
     form.querySelectorAll('input[name="rules"]').forEach(c => { c.checked = rules.includes(c.value); });

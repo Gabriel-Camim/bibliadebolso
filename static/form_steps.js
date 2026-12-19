@@ -174,7 +174,9 @@
       if (showErrors(errors)) { if (submit) { submit.disabled = false; submit.textContent = submit.dataset.label; } return; }
       if (submit) submit.textContent = "Enviando…";
       sending = true;
-      if (draftKey) try { localStorage.removeItem(draftKey); } catch {}
+      // o rascunho só é apagado quando a próxima página abre sem este formulário (envio aceito; ver site.js).
+      // Se a conexão cair no envio, ele continua aqui.
+      if (draftKey) try { sessionStorage.setItem("rascunho:enviado", draftKey); } catch {}
       HTMLFormElement.prototype.submit.call(form);
     });
 

@@ -23,7 +23,7 @@
   <form class="ev-tools" method="get" action="{{ url_for('events.index') }}" {% if view == 'mapa' %}data-ev-filters{% else %}data-ev-autosubmit{% endif %}>
     {% if view == 'calendario' %}<input type="hidden" name="ver" value="calendario">{% if cal.month != cal.this %}<input type="hidden" name="mes" value="{{ cal.month }}">{% endif %}
     <div class="ev-search"><label class="visually-hidden" for="ev-local">Cidade, bairro ou estado</label><input id="ev-local" type="search" name="local" value="{{ f.local }}" placeholder="Cidade, bairro ou estado (ex.: Joinville, SC)" autocomplete="address-level2"><button class="button secondary" type="submit">{{ icon('search',16) }}<span>Filtrar</span></button></div>
-    {% else %}
+    {% else %}{% if f.local %}<input type="hidden" name="local" value="{{ f.local }}">{% endif %}
     <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar cidade ou endereço" aria-label="Buscar cidade ou endereço" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button><button type="button" class="button secondary" data-ev-near>{{ icon('compass',16) }}<span>Perto de mim</span></button></div>
     {% endif %}
     <div class="ev-chips" role="group" aria-label="Filtros">
