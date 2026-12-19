@@ -1,0 +1,174 @@
+/* Transmissões ao vivo: faixa na página, lista, sala agendada, tela ao vivo com conversa e reprise.
+   As cores vêm das variáveis do tema (dia, sépia e noite), então os três temas valem sem regra própria. */
+.lv-pill { display: inline-block; padding: .12rem .55rem; border-radius: 999px; background: #b3261e; color: #fff; font: 800 .7rem/1.5 var(--sans); letter-spacing: .05em; white-space: nowrap; }
+.lv-pill.is-off { background: var(--surface-3); color: var(--ink-2); }
+.lv-back { display: inline-block; color: var(--gold-ink); font-weight: 600; font-size: .92rem; text-decoration: none; }
+.lv-back::before { content: "‹ "; }
+.lv-warn { margin: 0; padding: .55rem .8rem; border-radius: .7rem; background: var(--flame-soft); color: var(--ink); font-size: .92rem; font-weight: 600; }
+small.lv-warn { display: inline-block; padding: .1rem .5rem; font-size: .78rem; }
+.lv-hint { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.45; }
+.lv-check { display: flex; gap: .55rem; align-items: flex-start; font-weight: 500; line-height: 1.4; }
+.lv-check input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .12rem; accent-color: var(--accent); }
+.lv-check small { color: var(--muted); font-weight: 400; }
+.lv-danger { color: var(--danger) !important; }
+
+/* Faixa no topo da página do grupo */
+.lv-strip { display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .7rem .9rem; margin: .2rem 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.lv-strip.is-on { border-color: #b3261e; background: color-mix(in srgb, #b3261e 7%, var(--surface)); }
+.lv-strip-text { display: grid; gap: .2rem; min-width: 0; justify-items: start; }
+.lv-strip-text > span { font-weight: 650; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.lv-strip-when { color: var(--gold-ink); font-size: .8rem; font-weight: 700; letter-spacing: .02em; }
+.lv-strip .button { flex: none; }
+
+/* Lista */
+.lv-list { display: grid; gap: .9rem; }
+.lv-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .8rem; }
+.lv-head h1 { margin: .15rem 0 0; font: 720 clamp(1.5rem, 4vw, 1.9rem)/1.15 var(--sans); letter-spacing: -.02em; }
+.lv-list h2 { margin: .5rem 0 0; font: 700 .82rem/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lv-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.lv-row { display: flex; gap: .85rem; align-items: center; padding: .6rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.lv-row:hover { border-color: var(--gold); }
+.lv-thumb { flex: none; width: 7.2rem; aspect-ratio: 16/9; border-radius: .65rem; overflow: hidden; background: var(--forest); color: var(--on-forest-muted); display: grid; place-items: center; }
+.lv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lv-row-text { display: grid; gap: .2rem; min-width: 0; justify-items: start; }
+.lv-row-text strong { font-size: 1rem; line-height: 1.25; }
+.lv-row-text small { color: var(--muted); font-size: .86rem; }
+
+/* Formulário */
+.lv-form .lv-check { grid-column: 1 / -1; }
+
+/* Sala agendada */
+.lv-sched, .lv-gate { display: grid; gap: .85rem; max-width: 42rem; margin-inline: auto; width: 100%; }
+.lv-sched h1, .lv-gate h1 { margin: 0; font: 720 clamp(1.45rem, 5vw, 2rem)/1.15 var(--sans); letter-spacing: -.02em; }
+.lv-cover { aspect-ratio: 16/9; border-radius: 1rem; overflow: hidden; background: var(--forest); color: var(--on-forest-muted); display: grid; place-items: center; }
+.lv-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lv-when { margin: 0; font-size: 1.05rem; font-weight: 600; color: var(--ink-2); }
+.lv-soon { margin: 0; color: var(--gold-ink); font-weight: 700; }
+.lv-soon.is-clock { font-variant-numeric: tabular-nums; font-size: 1.25rem; }
+.lv-rsvp { display: grid; gap: .7rem; padding: 1rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); }
+.lv-two { display: grid; gap: .6rem; }
+.lv-big { min-height: 3.1rem; font-size: 1.02rem; justify-content: center; text-align: center; width: 100%; }
+.lv-ok { margin: 0; display: flex; gap: .55rem; align-items: flex-start; color: var(--ok); line-height: 1.4; }
+.lv-ok span { color: var(--ink); }
+.lv-ok svg { flex: none; margin-top: .1rem; }
+.lv-alert { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding-top: .7rem; border-top: 1px solid var(--line); }
+.lv-counts { margin: 0; display: flex; gap: .45rem; align-items: center; color: var(--muted); font-size: .93rem; }
+.lv-about h2 { margin: .3rem 0 .3rem; font: 700 1rem/1.2 var(--sans); }
+.lv-about p, .lv-desc { margin: 0; white-space: pre-line; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+@media (min-width: 560px) { .lv-two { grid-template-columns: 1fr 1fr; } }
+
+/* Caixa da equipe */
+.lv-team { border: 1px solid var(--line-2); border-radius: .9rem; background: var(--surface-2); }
+.lv-team > summary { display: flex; gap: .45rem; align-items: center; padding: .55rem .8rem; font-weight: 700; font-size: .9rem; cursor: pointer; list-style: none; }
+.lv-team > summary::-webkit-details-marker { display: none; }
+.lv-team > summary::after { content: "abrir"; margin-left: auto; font-weight: 500; font-size: .8rem; color: var(--muted); }
+.lv-team[open] > summary::after { content: "fechar"; }
+.lv-team-body { display: grid; gap: .75rem; padding: .2rem .8rem .8rem; }
+.lv-team-body h3 { margin: .2rem 0 0; font: 700 .78rem/1.2 var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.lv-team label { display: grid; gap: .25rem; font-size: .86rem; font-weight: 600; }
+.lv-team input:not([type=hidden]), .lv-team select { width: 100%; min-height: 2.5rem; padding: .4rem .6rem; border: 1px solid var(--line-2); border-radius: .6rem; background: var(--surface); color: var(--ink); font: inherit; }
+.lv-team .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 0; }
+.lv-linkform { display: grid; gap: .55rem; }
+.lv-settings { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: end; }
+.lv-settings .lv-wide { grid-column: 1 / -1; }
+.lv-settings button { justify-self: start; }
+.lv-sub > summary { cursor: pointer; font-weight: 600; font-size: .88rem; color: var(--gold-ink); }
+.lv-sub form { margin-top: .5rem; }
+.lv-mini { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.lv-mini li { display: flex; gap: .6rem; justify-content: space-between; align-items: center; font-size: .9rem; }
+.lv-mini li > span { min-width: 0; overflow-wrap: anywhere; }
+.lv-mini form { display: flex; gap: .6rem; flex: none; }
+
+/* Tela ao vivo e reprise */
+.lv-stage { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); }
+.lv-bar { display: flex; gap: .6rem; align-items: center; padding: .45rem .7rem; min-height: 3rem; }
+.lv-bar > div { display: grid; min-width: 0; line-height: 1.2; }
+.lv-bar strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; }
+.lv-bar small { color: var(--muted); font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lv-close { flex: none; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--surface-2); color: var(--ink); text-decoration: none; font-size: 1.5rem; line-height: 1; padding-bottom: .15rem; }
+.lv-player { flex: none; position: relative; aspect-ratio: 16/9; background: #000; color: #e8e2cf; display: grid; place-items: center; text-align: center; }
+.lv-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; color-scheme: normal; }
+.lv-player p { margin: 0; padding: 1rem; }
+.lv-meta { flex: none; margin: 0; display: flex; gap: .55rem; align-items: center; padding: .5rem .8rem; font-size: .88rem; color: var(--ink-2); }
+.lv-stats { flex: none; margin: 0; padding: 0 .8rem .5rem; font-size: .86rem; color: var(--muted); line-height: 1.45; }
+.lv-side { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.lv-tabs { flex: none; display: flex; border-block: 1px solid var(--line); background: var(--surface); }
+.lv-tabs a { flex: 1; padding: .7rem .4rem; text-align: center; color: var(--muted); font-weight: 650; font-size: .93rem; text-decoration: none; border-bottom: 2px solid transparent; }
+.lv-tabs a[aria-current] { color: var(--ink); border-bottom-color: var(--gold); }
+.lv-panel { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.lv-panel[hidden] { display: none; }
+.lv-chat { display: flex; flex-direction: column; overflow: hidden; }
+.lv-chat > .lv-team { flex: none; margin: .5rem .7rem 0; max-height: 60%; overflow-y: auto; }
+.lv-chat > .lv-team > summary { position: sticky; top: 0; z-index: 1; background: var(--surface-2); border-radius: .9rem; }
+.lv-pin { flex: none; margin: .5rem .7rem 0; display: flex; gap: .45rem; align-items: flex-start; padding: .5rem .7rem; border-radius: .7rem; background: var(--tone-gold-2, var(--surface-3)); border: 1px solid var(--line-gold, var(--line-2)); font-size: .9rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.lv-pin[hidden] { display: none; }
+.lv-pin svg { flex: none; margin-top: .15rem; color: var(--gold-ink); }
+.lv-msgs { flex: 1; min-height: 6rem; overflow-y: auto; overscroll-behavior: contain; list-style: none; margin: 0; padding: .5rem .7rem; display: flex; flex-direction: column; gap: .1rem; }
+.lv-msg { display: flex; gap: .3rem; align-items: flex-start; padding: .22rem .3rem; border-radius: .5rem; }
+.lv-msg:hover, .lv-msg:focus-within { background: var(--surface-2); }
+.lv-msg > p { flex: 1; min-width: 0; margin: 0; font-size: .95rem; line-height: 1.42; overflow-wrap: anywhere; }
+.lv-msg time { color: var(--muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+.lv-msg b { color: var(--gold-ink); font-weight: 700; }
+.lv-end { list-style: none; height: 0; }
+.lv-empty { padding: 1.2rem .4rem; color: var(--muted); text-align: center; font-size: .93rem; list-style: none; }
+.lv-pray-card { flex: 1; min-width: 0; display: grid; gap: .35rem; justify-items: start; padding: .6rem .75rem; margin: .2rem 0; border: 1px solid var(--line-gold, var(--line-2)); border-radius: .8rem; background: var(--surface); }
+.lv-pray-card small { display: flex; gap: .3rem; align-items: center; color: var(--gold-ink); font-weight: 700; font-size: .8rem; }
+.lv-pray-card p { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
+.lv-opt { flex: none; position: relative; }
+.lv-opt > summary { list-style: none; display: grid; place-items: center; width: 2rem; height: 1.7rem; border-radius: .5rem; color: var(--muted); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.lv-opt > summary::-webkit-details-marker { display: none; }
+.lv-opt[open] > summary { background: var(--surface-3); color: var(--ink); }
+.lv-menu { position: absolute; right: 0; top: 100%; z-index: 5; min-width: 14.5rem; padding: .3rem; border: 1px solid var(--line-2); border-radius: .8rem; background: var(--surface); box-shadow: 0 10px 28px rgba(0, 0, 0, .22); display: grid; }
+.lv-menu form { display: grid; }
+.lv-menu button { padding: .65rem .7rem; border: 0; border-radius: .55rem; background: none; color: var(--ink); font: 600 .92rem/1.2 var(--sans); text-align: left; cursor: pointer; }
+.lv-menu button:hover { background: var(--surface-2); }
+.lv-msgs > .lv-msg:nth-last-child(-n+2):not(:nth-child(-n+3)) .lv-menu { top: auto; bottom: 100%; }
+.lv-refresh { flex: none; margin: 0; padding: .2rem .8rem; font-size: .86rem; }
+.lv-foot { flex: none; display: flex; gap: .5rem; align-items: center; padding: .5rem .7rem calc(.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.lv-amen { flex: none; }
+.lv-amen button { min-height: 2.75rem; padding-inline: .7rem; gap: .3rem; }
+.lv-amen button b { font-variant-numeric: tabular-nums; color: var(--gold-ink); }
+.lv-amen button.is-sent { opacity: .6; }
+.lv-say { flex: 1; min-width: 0; display: flex; gap: .45rem; }
+.lv-say[hidden] { display: none; }
+.lv-say input { flex: 1; min-width: 0; min-height: 2.75rem; padding: .4rem .75rem; border: 1px solid var(--line-2); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem; }
+.lv-say input::placeholder { font-size: .9rem; }
+.lv-say button { flex: none; min-height: 2.75rem; padding-inline: .85rem; }
+.lv-why { flex: 1; margin: 0; padding: .5rem .2rem; color: var(--muted); font-size: .9rem; line-height: 1.4; }
+.lv-why[hidden] { display: none; }
+.lv-chat > .lv-why { flex: none; padding: .7rem .9rem calc(.7rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.lv-prayer, .lv-info { padding: .9rem .8rem 1.2rem; }
+.lv-info { display: grid; gap: .7rem; align-content: start; }
+.lv-info h1 { margin: 0; font: 720 1.3rem/1.2 var(--sans); }
+.lv-info .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
+.lv-prayform { display: grid; gap: .55rem; justify-items: start; }
+.lv-prayform label { display: grid; gap: .3rem; width: 100%; font-weight: 650; font-size: .93rem; }
+.lv-prayform small { color: var(--muted); font-weight: 400; }
+.lv-prayform textarea { width: 100%; padding: .6rem .75rem; border: 1px solid var(--line-2); border-radius: .8rem; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
+.lv-prayers { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .6rem; }
+.lv-prayers > li:not(.lv-empty) { display: grid; gap: .35rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
+.lv-prayers small { display: flex; gap: .3rem; align-items: center; color: var(--gold-ink); font-weight: 700; font-size: .82rem; }
+.lv-prayers p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.lv-prayed { display: flex; gap: .7rem; align-items: center; justify-content: space-between; color: var(--muted); font-size: .86rem; }
+
+/* Celular: a sala ocupa a tela toda (vídeo fixo em cima, conversa no resto, campo de escrever no pé). */
+@media (max-width: 899px) {
+  .lv-stage { position: fixed; inset: 0; z-index: 900; height: 100dvh; }
+  body:has(.staging-bar) .lv-stage, body:has(.homologacao) .lv-stage { box-sizing: border-box; padding-top: 2.9rem; }   /* faixa da homologação fica por cima */
+  body[data-view="social.live_room"]:has(.lv-stage) { overflow: hidden; }
+  body[data-view="social.live_room"]:has(.lv-stage) .main-shell > .notice { position: fixed; z-index: 950; top: max(3.4rem, env(safe-area-inset-top)); left: .5rem; right: .5rem; margin: 0; padding: .6rem .9rem; font-size: .92rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); animation: lv-notice .4s 5s forwards; }
+  body[data-view="social.live_room"]:has(.lv-stage) .main-shell > .notice ~ .notice { display: none; }
+  @keyframes lv-notice { to { opacity: 0; visibility: hidden; } }
+}
+/* Deitado no celular: o vídeo não pode comer a conversa inteira. */
+@media (max-width: 899px) and (orientation: landscape) { .lv-player { aspect-ratio: auto; height: 46dvh; } }
+
+/* Computador: vídeo à esquerda, conversa à direita com altura da janela. */
+@media (min-width: 900px) {
+  .lv-stage { display: grid; grid-template-columns: minmax(0, 1fr) 23.5rem; grid-template-rows: auto auto auto auto 1fr; column-gap: 1.1rem; align-items: start; background: none; }
+  .lv-bar { grid-column: 1; padding-inline: 0; }
+  .lv-player { grid-column: 1; border-radius: 1rem; overflow: hidden; }
+  .lv-meta, .lv-stats { grid-column: 1; padding-inline: .1rem; }
+  .lv-side { grid-column: 2; grid-row: 1 / -1; position: sticky; top: 5rem; height: min(46rem, calc(100dvh - 9.5rem)); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; background: var(--bg); }
+  .lv-tabs { border-top: 0; }
+}

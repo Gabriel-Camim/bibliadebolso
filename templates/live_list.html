@@ -1,0 +1,22 @@
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% block title %}Transmissões · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">{% endblock %}
+{% macro row(l, state) %}
+<li><a class="lv-row" href="{{ url_for('social.live_room', live_id=l.id) }}">
+  <span class="lv-thumb">{% if l.cover %}<img src="{{ url_for('social.media_mini', media_id=l.cover) }}" alt="" loading="lazy">{% else %}{{ icon('play', 22) }}{% endif %}</span>
+  <span class="lv-row-text">{% if state == 'on' %}<b class="lv-pill">AO VIVO AGORA</b>{% endif %}<strong>{{ l.title }}</strong>
+    <small>{{ l.when }}{% if state == 'soon' %} · {{ l.soon }}{% endif %}</small>
+    {% if state == 'soon' and not l.video_ref and can_schedule %}<small class="lv-warn">Link ainda não informado</small>{% endif %}</span>
+</a></li>
+{% endmacro %}
+{% block main %}
+<section class="sp lv-list">
+  <header class="lv-head"><div><a class="lv-back" href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a><h1>Transmissões</h1></div>
+    {% if can_schedule %}<a class="button primary" href="{{ url_for('social.live_new', slug=grp.slug) }}">{{ icon('plus', 16) }} Agendar transmissão</a>{% endif %}</header>
+  {% if on %}<h2>Ao vivo agora</h2><ul class="lv-rows">{% for l in on %}{{ row(l, 'on') }}{% endfor %}</ul>{% endif %}
+  {% if soon %}<h2>Próximas</h2><ul class="lv-rows">{% for l in soon %}{{ row(l, 'soon') }}{% endfor %}</ul>{% endif %}
+  {% if past %}<h2>Reprises</h2><ul class="lv-rows">{% for l in past %}{{ row(l, 'past') }}{% endfor %}</ul>{% endif %}
+  {% if not (on or soon or past) %}<p class="sp-empty">{% if can_schedule %}Nenhuma transmissão ainda. Agende a primeira: a sala fica pronta antes e as pessoas marcam que querem assistir.{% else %}Esta página ainda não tem transmissões.{% endif %}</p>{% endif %}
+</section>
+{% endblock %}
