@@ -1,10 +1,10 @@
 # Equipe de QA da Bíblia de Bolso
 
-Dez [perfis de projeto do Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents), todos com `gpt-6.3-astra` explícito. Eles são chamados pelo coordenador da sessão. A presença dos perfis no repositório não inicia processos nem adiciona agendamento, workflow de CI, credenciais ou deploy.
+Dez [perfis de projeto do Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents), todos com `gpt-6.2-astra` explícito. Eles são chamados pelo coordenador da sessão. A presença dos perfis no repositório não inicia processos nem adiciona agendamento, workflow de CI, credenciais ou deploy.
 
 ## Rodar a primeira revisão
 
-1. Abra esta branch no Codex Desktop/CLI e verifique se **GPT-6.3 Astra** está disponível na sessão. Não troque de modelo em silêncio se a conta recusar. O reconhecimento/execução dos perfis depende da versão e conta do Codex.
+1. Abra esta branch no Codex Desktop/CLI e verifique se **GPT-6.2 Astra** está disponível na sessão. Não troque de modelo em silêncio se a conta recusar. O reconhecimento/execução dos perfis depende da versão e conta do Codex.
 2. Selecione permissões de **somente leitura** no agente principal, use um checkout limpo, sem segredos e sem acesso externo; desabilite conectores/MCP para a sessão. Na CLI, use `codex --sandbox read-only --ask-for-approval never` (mantenha rede desabilitada no sandbox). Os perfis herdam as permissões do principal; o texto do perfil não cria um sandbox próprio.
 3. Envie o pedido abaixo. Para uma passagem rápida de PR, acione só os perfis relacionados ao diff. Para uma passagem completa, use todos em ondas de até cinco, respeitando o limite real da sessão.
 
