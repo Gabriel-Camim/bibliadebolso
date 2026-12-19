@@ -156,12 +156,18 @@ def has_courses(db, group_id):
     return db.execute("SELECT 1 FROM courses WHERE group_id=? AND status='publicado' LIMIT 1", (group_id,)).fetchone() is not None
 
 
-def course_card(db, course_id):
-    """Resumo do curso para a publicação que o anuncia ou conta a conclusão."""
-    row = db.execute("""SELECT c.id, c.title, c.summary, c.cover_media, c.status, g.name AS group_name, g.slug AS group_slug,
+def course_cards(db, course_ids):
+    """{id: resumo} dos cursos citados em publicações (anúncio ou conclusão), numa consulta só para o feed inteiro."""
+    if not course_ids:
+        return {}
+    marks = ",".join("?" * len(course_ids))
+    return {r["id"]: dict(r) for r in db.execute(f"""SELECT c.id, c.title, c.summary, c.cover_media, c.status, g.name AS group_name, g.slug AS group_slug,
                         (SELECT count(*) FROM course_lessons l WHERE l.course_id=c.id) AS lessons
-                        FROM courses c JOIN groups g ON g.id=c.group_id WHERE c.id=? AND g.hidden=0""", (course_id,)).fetchone()
-    return dict(row) if row and row["status"] == "publicado" else None
+                        FROM courses c JOIN groups g ON g.id=c.group_id WHERE c.id IN ({marks}) AND g.hidden=0 AND c.status='publicado'""", list(course_ids))}
+
+
+def course_card(db, course_id):
+    return course_cards(db, [course_id]).get(course_id)
 
 
 # ───────── páginas

@@ -114,6 +114,10 @@ def init_social(db):
     courses.init(db)
     import churches
     churches.init(db)
+    import staff
+    staff.init(db)
+    import lives
+    lives.init(db)
     import gallery
     gallery.init(db)
     import prayer_social
@@ -396,6 +400,8 @@ def _decorate(db, rows):
                                 WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids):
             if len(prayed.setdefault(r["post_id"], [])) < 6:
                 prayed[r["post_id"]].append(dict(r))
+    course_cards = courses.course_cards(db, {r["course_id"] for r in rows if r.get("course_id")})
+    live_cards = lives.cards(db, {r["live_id"] for r in rows if r.get("live_id")})
     for r in rows:
         r["prayed"] = prayed.get(r["id"], [])
         r["photos"] = photos.get(r["id"], [])
@@ -403,7 +409,8 @@ def _decorate(db, rows):
         r["embed"] = video_embed(r["video"]) if r["video"] else None
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
-        r["course"] = courses.course_card(db, r["course_id"]) if r.get("course_id") else None
+        r["course"] = course_cards.get(r.get("course_id"))
+        r["live"] = live_cards.get(r.get("live_id"))
         r["notebook"] = notebook.page_card(db, r["notebook_page"]) if r.get("notebook_page") else None
     import achievements
     achievements.decorate_posts(db, rows)
@@ -1179,7 +1186,8 @@ def group(slug):
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
                            invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS,
                            welcome_new=bool(member and member["created"] > _now() - 7 * 86400),
-                           church=churches.page_context(db, g, user, code))
+                           church=churches.page_context(db, g, user, code),
+                           perms=staff.perms(db, g["id"], user), live_strip=lives.page_strip(db, g["id"], user))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -1339,6 +1347,8 @@ def init_app(app):
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
+import staff  # noqa: E402,F401  (equipe: papéis com permissões, registro e publicações automáticas)
+import lives  # noqa: E402,F401  (transmissões ao vivo com sala agendada e chat)
 import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
 import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)
 import chat  # noqa: E402,F401  (mensagens diretas entre amigos 12+)
