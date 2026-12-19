@@ -1,0 +1,82 @@
+{# Painel de Hoje: missões do dia, semana, trilha em andamento e "Desde ontem". Usado no Início e em /hoje.
+   read_anchor/read_target: para onde a missão "Ler" leva (o versículo da própria página). #}
+    <section class="card hoje-quests">
+      <div class="quest-head">
+        <div class="ring" style="--p:{{ (done * 100 / 3)|round|int }}"><strong>{{ done }}/3</strong></div>
+        <div><h2>Missões do dia</h2><p>{% if done == 3 %}Tudo feito. Até amanhã!{% else %}Complete as três e ganhe +15 pontos.{% endif %}</p></div>
+      </div>
+      <ul class="quests">
+        <li class="{{ 'is-done' if state.read }}" data-quest="read"><a href="#{{ read_anchor|default('daily-title') }}" data-scroll-to="{{ read_target|default('daily-text') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>Ler o versículo do dia</strong><small>Leia e toque em “Li hoje”</small></span><span class="reward">+10</span></a></li>
+        <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>Quiz do dia</strong><small>5 perguntas rápidas</small></span><span class="reward">até +35</span></a></li>
+        <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',15) }}</span><span><strong>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}</strong><small>Memorize, jogue ou ande uma parada do Caminho</small></span><span class="reward">+5</span></a></li>
+      </ul>
+      {% if week %}
+      <div class="hoje-week" aria-labelledby="week-title">
+        <div class="hoje-week-head">
+          <h3 id="week-title">Seus últimos 7 dias</h3>
+          <p>{% if week.streak %}{{ week.streak }} dia{{ '' if week.streak==1 else 's' }} seguido{{ '' if week.streak==1 else 's' }}{% if week.rest_left %} · {{ week.rest_left }} descanso{{ '' if week.rest_left==1 else 's' }} guardado{{ '' if week.rest_left==1 else 's' }}{% endif %}
+          {%- elif week.best %}Sua melhor sequência foi de {{ week.best }} dia{{ '' if week.best==1 else 's' }}. Hoje dá para recomeçar.
+          {%- else %}Cada missão feita marca o dia aqui.{% endif %}</p>
+        </div>
+        <ol>
+          {% for d in week.days %}
+          <li class="is-{{ d.state }}{{ ' is-today' if d.today }}" style="--p:{{ (d.missions * 100 / 3)|round|int }}">
+            <span class="hoje-day-label" aria-hidden="true">{{ 'hoje' if d.today else d.label }}</span>
+            <span class="hoje-day-dot" aria-hidden="true">{% if d.state == 'full' %}{{ icon('check',13) }}{% endif %}</span>
+            <span class="visually-hidden">{{ d.name }}, {{ d.date.strftime('%d/%m') }}: {% if d.state == 'rest' %}dia de descanso{% elif d.state == 'active' %}atividade fora das missões{% else %}{{ d.missions }} de 3 missões{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+      {% endif %}
+      {% if state.bonus %}<p class="bonus-note done-badge">{{ icon('trophy',16) }} Bônus de +15 pontos garantido hoje.</p>{% endif %}
+      {# Para quem não entrou, o convite fica onde o ganho é visível: ao lado das missões e dos pontos. #}
+      {% if not g.user %}<div class="quest-join">
+        <p>Crie uma conta para guardar a sequência, os pontos e as conquistas.</p>
+        <div class="btn-row"><a class="button primary" href="{{ url_for('accounts.signup', next=request.path) }}">{{ icon('flame',17) }} Criar conta</a>
+        <a class="link-quiet" href="{{ url_for('accounts.login', next=request.path) }}">Já tenho conta</a></div>
+      </div>{% endif %}
+    </section>
+    {% if trail %}{% set r = trail.reading %}
+    <a class="card hoje-trail" href="{{ url_for('reading_plans.detail', slug=trail.plan.slug, day=trail.day) }}">
+      <span class="tag">{{ icon('route',14) }} Sua trilha</span>
+      <h2>{{ trail.plan.title }}</h2>
+      <div class="hoje-bar" role="progressbar" aria-label="Progresso da trilha" aria-valuemin="0" aria-valuemax="{{ trail.total }}" aria-valuenow="{{ trail.count }}"><span style="width:{{ trail.percent }}%"></span></div>
+      <p class="hoje-trail-meta">{{ trail.count }} de {{ trail.total }} dias lidos</p>
+      {% if trail.read_today %}
+      <p>Você já caminhou hoje. O dia {{ trail.day }}, <strong>{{ r.title }}</strong>, fica para amanhã.</p>
+      <span class="link-quiet">Ver o dia {{ trail.day }}</span>
+      {% else %}
+      <p>Dia {{ trail.day }}: <strong>{{ r.title }}</strong> · {{ r.reference }}</p>
+      <span class="button primary small">Continuar a trilha</span>
+      {% endif %}
+    </a>
+    {% else %}
+    <a class="card hoje-link" href="{{ url_for('reading_plans.index') }}">
+      <span class="glyph" aria-hidden="true">{{ icon('path',20) }}</span>
+      <span><strong>Trilhas de estudo</strong><small>Um caminho curto por tema, com contexto e uma prática por dia.</small></span>
+    </a>
+    {% endif %}
+
+    <section class="card hoje-since" aria-labelledby="since-title">
+      <h2 id="since-title">Desde ontem</h2>
+      <ul>
+        {% set yv = since.verse %}
+        <li><a href="{{ url_for('bible.chapter', book_code=yv.book_code, chapter=yv.chapter, versiculo=yv.verse, _anchor='v' ~ yv.verse) }}">
+          <span class="glyph" aria-hidden="true">{{ icon('sun',16) }}</span>
+          <span><small>Versículo de ontem{% if since.verse_read %} · você leu{% endif %}</small>
+          <strong>{{ yv.reference }}</strong>
+          <em>{{ yv.text|truncate(110, true, '…') }}</em></span></a></li>
+        {% if since.note %}
+        <li><a href="{{ url_for('caderno.page', page_id=since.note.id) }}">
+          <span class="glyph" aria-hidden="true">{{ icon('feather',16) }}</span>
+          <span><small>No seu caderno</small><strong>{{ since.note.title }}</strong><em>Continue de onde parou.</em></span></a></li>
+        {% endif %}
+        {% for p in since.prayers %}
+        <li><a href="{{ url_for('prayer.group', code=p.code) }}">
+          <span class="glyph" aria-hidden="true">{{ icon('heart',16) }}</span>
+          <span><small>{{ p.name }} pediu oração · {{ p.group }}</small><em>{{ p.body }}</em></span></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+

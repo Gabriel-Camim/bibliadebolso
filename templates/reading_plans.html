@@ -6,6 +6,7 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='reading_plans.css') }}">{% endblock %}
 {% block content %}
 <section class="rp-catalog" aria-labelledby="plans-title">
+  {% include '_estudar_nav.html' %}
   <header class="rp-intro">
     <h1 id="plans-title">Trilhas de <em>estudo</em></h1>
     <p>Escolha o que você está vivendo e siga um caminho curto, um passo por dia: a passagem, o contexto, uma pergunta e uma prática para levar ao dia.</p>

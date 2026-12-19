@@ -33,8 +33,8 @@
     </div>
   </header>
 
+  <div class="cw-area">{% include '_estudar_nav.html' %}</div>
   <nav class="cw-quick" aria-label="Ir direto para">
-    <a href="{{ url_for('journey.memorize') }}">{{ icon('layers', 18) }}Memorizar</a>
     <a href="{{ url_for('journey.quiz') }}">{{ icon('check', 18) }}Quiz do dia</a>
     <a href="{{ url_for('journey.memo_game') }}">{{ icon('flame', 18) }}Jogos</a>
     <a href="{{ url_for('journey.moods') }}">{{ icon('heart', 18) }}Como estou hoje</a>

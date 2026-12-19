@@ -374,6 +374,12 @@ def create_app(config=None):
         # veio o favorito e a hora em que a leitura foi gerada.
         return verse, library.record_draw(verse)
 
+    def draw_marks_query(verse):
+        owner = accounts.current_user()["id"]
+        key = bible_notes.quick_key(verse["book_code"], verse["chapter"], verse["start_verse"], verse["end_verse"])
+        return ("""SELECT EXISTS(SELECT 1 FROM library_favorites WHERE user_id=? AND verse_id=?),
+                          EXISTS(SELECT 1 FROM bible_notes WHERE user_id=? AND request_id=?)""", (owner, verse["id"], owner, key))
+
     def draw_marks(verse, receipt):
         """Lê os dois estados privados da folha em uma só viagem ao Turso."""
         if not receipt:
@@ -405,16 +411,35 @@ def create_app(config=None):
             return "", 200
         resume = session.pop("saved_reading", None)
         user = accounts.current_user()
+        today = journey.today().isoformat()
+        daily = False
         if resume and user and user["id"] == resume[0]:
             verse, receipt = corpus.verse_by_id(resume[1]), resume[2]
+        elif session.get("daily_seen") != today:
+            # Início e Hoje são uma tela só: a primeira abertura do dia mostra o versículo do dia (o mesmo
+            # para todos e o que o chaveiro promete); as aberturas seguintes e "Novo versículo" sorteiam.
+            verse, daily = journey.daily_verse(), True
+            session["daily_seen"] = today
+            session["last_verse"] = verse["id"]
+            core.record_reading(opened=True)
+            receipt = library.record_draw(verse)
         else:
             verse, receipt = draw_verse(opened=True)
-        saved, bookmarked = draw_marks(verse, receipt)
+        daily = daily or verse["id"] == journey.daily_verse()["id"]
+        # As marcas da folha viajam junto com o painel de Hoje: uma ida só ao banco.
+        marks_query = draw_marks_query(verse) if receipt else None
+        panel = journey.hoje_context(user, extra=[marks_query] if marks_query else ())
+        if marks_query and panel["extra_rows"]:
+            flags = panel["extra_rows"][0].fetchone()
+            saved, bookmarked = bool(flags[0]), bool(flags[1])
+        else:
+            saved, bookmarked = draw_marks(verse, receipt)
         period = scene_time.period()
         return render_template("reader.html", verse=verse, draw_token=receipt, saved=saved,
                                bookmarked=bookmarked, bookmark_index_url=bookmark_index_url(verse),
                                period=period, scene_label=scene_time.LABELS[period],
-                               scene_labels=scene_time.LABELS)
+                               scene_labels=scene_time.LABELS, is_daily=daily, moods=journey.MOODS,
+                               prayer=journey.daily_prayer(), **panel)
 
     @app.post("/leitor/novo")
     def next_verse():

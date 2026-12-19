@@ -2,6 +2,7 @@
 {% block title %}Meu baralho · bibliadebolso.com{% endblock %}
 {% block content %}
 <div class="memo-stage">
+  {% include '_estudar_nav.html' %}
   <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('journey.memorize') }}">‹ Memorizar</a></nav>
   <div class="page-head"><div><span class="tag">{{ icon('layers',14) }} Baralho</span><h1>Meus versículos</h1><p>{{ cards|length }} guardado{{ '' if cards|length==1 else 's' }}. Os pontos mostram o quanto cada um já está firme.</p></div>
     <a class="button" href="{{ url_for('journey.memorize') }}">Revisar agora</a></div>

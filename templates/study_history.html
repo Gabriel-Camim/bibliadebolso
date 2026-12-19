@@ -4,7 +4,7 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='study.css') }}">{% endblock %}
 {% block content %}
 <section class="chat-archive" data-chat-archive>
-  <a class="archive-return" href="{{ url_for('study.index') }}">← Estudo com IA</a>
+  {% include '_estudar_nav.html' %}
   <h1>Histórico de estudos</h1>
   <a href="{{ url_for('study.index') }}">Abrir o Estudo com IA</a>
   <ul class="thread-list" data-thread-list>{% for chat in chats %}{{ row(chat) }}{% endfor %}</ul>

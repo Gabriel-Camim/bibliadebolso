@@ -3,7 +3,7 @@
 {% block description %}Cinco perguntas sobre a Bíblia por dia, as mesmas para todo mundo. Teste o que você sabe e mantenha a sequência.{% endblock %}
 {% block content %}
 <div class="quiz-shell">
-  <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('journey.practice') }}">‹ Praticar</a></nav>
+  {% include '_estudar_nav.html' %}
   <div class="page-head"><div><span class="tag">{{ icon('target',14) }} {{ today.strftime('%d/%m') }}</span><h1>Quiz do dia</h1><p>Cinco perguntas, as mesmas para todo mundo hoje.</p></div></div>
   {% if result %}
   <section class="card" style="text-align:center">

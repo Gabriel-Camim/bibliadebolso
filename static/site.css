@@ -583,3 +583,10 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
   .tabbar a {padding-inline:.45rem}
   .tabbar a span {white-space:nowrap}
 }
+
+/* Faixa de uma área (Estudar): Trilhas · Estudo com IA · Praticar · Memorizar */
+.area-tabs {display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none;margin:0 0 1rem;padding:.1rem 0 .25rem}
+.area-tabs::-webkit-scrollbar {display:none}
+.area-tabs a {flex:none;display:inline-flex;align-items:center;min-height:2.5rem;padding:.45rem .95rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);text-decoration:none;font:600 .9rem/1 var(--sans);white-space:nowrap}
+.area-tabs a:hover {border-color:var(--accent)}
+.area-tabs a[aria-current] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}

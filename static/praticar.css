@@ -400,3 +400,5 @@ button.cw-stop:hover .mark {transform:scale(1.06)}
 .cw-quick a {flex:none;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.5rem .95rem;border:1px solid var(--line);border-radius:999px;background:var(--paper, var(--bg));color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
 .cw-quick a:hover {border-color:var(--gold)}
 .cw-quick svg {width:18px;height:18px;color:var(--gold)}
+.cw-area {width:min(1240px,calc(100% - var(--cw-pad)));margin:1rem auto 0}
+.cw-area .area-tabs {margin:0}
