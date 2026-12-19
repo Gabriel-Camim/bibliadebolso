@@ -51,7 +51,7 @@
       <a class="rp-reference" href="{{ url_for('bible.chapter', book_code=reading.book, chapter=reading.chapter, versiculo=reading.first) }}">{{ icon('book', 17) }} {{ reading.reference }}</a>
       {% set deep = reading.extra %}
       {% if deep and day == 1 and plan.deep.introducao %}
-      <section class="rp-intro" aria-label="Sobre esta trilha">
+      <section class="rp-about" aria-label="Sobre esta trilha">
         <p>{{ plan.deep.introducao }}</p>
         {% if plan.deep.levar %}<h3>O que você leva desta trilha</h3><ul>{% for item in plan.deep.levar %}<li>{{ item }}</li>{% endfor %}</ul>{% endif %}
       </section>
@@ -127,7 +127,7 @@
       {% if deep %}
       {% if deep.oracao %}<section class="rp-prayer" aria-label="Oração"><h3>{{ icon('heart', 16) }} Oração</h3><p>{{ deep.oracao }}</p></section>{% endif %}
       {% if deep.frase %}<p class="rp-takeaway">{{ deep.frase }}</p>{% endif %}
-      {% if day == plan.readings|length and plan.deep.encerramento %}<section class="rp-intro rp-closing" aria-label="Fechamento da trilha"><h3>Fechando a trilha</h3><p>{{ plan.deep.encerramento }}</p></section>{% endif %}
+      {% if day == plan.readings|length and plan.deep.encerramento %}<section class="rp-about rp-closing" aria-label="Fechamento da trilha"><h3>Fechando a trilha</h3><p>{{ plan.deep.encerramento }}</p></section>{% endif %}
       <details class="rp-honest">
         <summary>Como este conteúdo foi feito</summary>
         <p>Texto bíblico da Bíblia Portuguesa Mundial. Reflexões, conexões e curiosidades foram escritas com ajuda de IA e revisadas: toda referência é conferida automaticamente contra a Bíblia do site, e cada curiosidade diz se é consenso, tradição ou tema em debate. Não substitui o estudo com sua igreja.{% if plan.deep.revisao and plan.deep.revisao.data %} Última revisão em {{ plan.deep.revisao.data[8:10] }}/{{ plan.deep.revisao.data[5:7] }}/{{ plan.deep.revisao.data[:4] }}.{% endif %}</p>

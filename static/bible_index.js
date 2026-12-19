@@ -70,49 +70,20 @@
     return el;
   }
   function populateBook(book) {
+    // Um toque no livro mostra a grade de capítulos; cada número já abre o capítulo.
     const children = book.querySelector(".tree-chapters");
-    if (children.querySelector(".tree-chapter")) return;
-    const fragment = document.createDocumentFragment();
+    if (children.querySelector(".chapter-grid")) return;
+    const grid = make("div", undefined, "chapter-grid");
     for (const n of book.dataset.chapters.split(",")) {
-      const chapter = make("details", undefined, "tree-chapter");
-      chapter.dataset.chapter = n;
-      const summary = make("summary");
-      const caret = make("span","›","branch-caret");
-      caret.setAttribute("aria-hidden","true");
-      summary.append(caret, " Capítulo " + n); chapter.append(summary); fragment.append(chapter);
+      const link = make("a");
+      link.append(make("span", n));
+      link.href = book.dataset.chapterUrl.replace(/999$/, n);
+      link.dataset.treeGo = ""; link.dataset.chapter = n;
+      link.setAttribute("aria-label", book.dataset.bookName + " " + n);
+      grid.append(link);
     }
-    children.append(fragment);
+    children.prepend(grid);
     document.dispatchEvent(new Event("bible:index-branch"));
-  }
-  async function populateChapter(chapter) {
-    if (chapter.querySelector(".tree-passages")) return;
-    const book = chapter.closest("[data-tree-book]");
-    const n = chapter.dataset.chapter;
-    const path = book.dataset.chapterUrl.replace(/999$/, n);
-    const content = make("div",undefined,"tree-passages");
-    const entry = make("a","Abrir capítulo ↗","chapter-entry");
-    entry.href = path; entry.dataset.treeGo = "";
-    content.append(entry); chapter.append(content);
-    const status = make("small","Carregando versículos…"); status.setAttribute("role","status"); content.append(status);
-    try {
-      const url = tree.dataset.numberUrl.replace("/BOOK/999", "/" + book.dataset.treeBook + "/" + n);
-      const response = await fetch(url);
-      if (!response.ok) throw new Error();
-      const verses = make("div",undefined,"verse-grid");
-      for (const v of await response.json()) {
-        const link = make("a",v.label);
-        link.href = path + "?versiculo=" + v.number + "#v" + v.number;
-        link.dataset.treeGo = ""; link.setAttribute("aria-label", book.dataset.bookName + " " + n + ":" + v.label);
-        verses.append(link);
-      }
-      status.replaceWith(verses);
-      document.dispatchEvent(new Event("bible:index-branch"));
-    } catch {
-      status.textContent = "Não foi possível carregar os versículos. ";
-      const retry = make("button","Tentar novamente"); retry.type = "button";
-      retry.addEventListener("click", () => { content.remove(); populateChapter(chapter); });
-      status.append(retry);
-    }
   }
   // O evento toggle não borbulha. A captura também atende ramos criados
   // depois que a página carregou.
@@ -120,7 +91,6 @@
     const branch = event.target;
     if (!branch.open) return;
     if (branch.matches(".tree-book")) populateBook(branch);
-    if (branch.matches(".tree-chapter")) populateChapter(branch);
   }, true);
 
   const fold = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -145,7 +115,7 @@
     // Desloca apenas a área rolável do índice. O título do livro continua no
     // campo de visão mesmo quando um link externo abre o último testamento.
     const marker = tree.querySelector('.verse-grid [aria-current="location"]') ||
-                   tree.querySelector(".tree-book[open] .tree-chapter[open] > summary");
+                   tree.querySelector('.tree-book[open] .chapter-grid [aria-current="page"]');
     if (!marker || !tree.clientHeight) return;
     const y = marker.getBoundingClientRect().top - tree.getBoundingClientRect().top;
     if (y < 0 || y > tree.clientHeight - 48) tree.scrollTop += y - tree.clientHeight * .32;
@@ -158,7 +128,7 @@
       if (query) query.value = "";
     } else {
       tree.querySelectorAll('[aria-current="location"]').forEach(el => el.removeAttribute("aria-current"));
-      const branch = tree.querySelector('[data-tree-book="' + current.openBook + '"] [data-chapter="' + current.openChapter + '"]');
+      const branch = tree.querySelector('[data-tree-book="' + current.openBook + '"] .tree-current[data-chapter="' + current.openChapter + '"]');
       const active = branch?.querySelector('[href$="#v' + current.openVerse + '"]');
       if (active) active.setAttribute("aria-current","location");
       if (query?.value) {query.value = "";filterBooks();}
