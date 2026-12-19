@@ -1,0 +1,40 @@
+{% extends "_community.html" %}
+{% block title %}Cursos · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='courses.css') }}">{% endblock %}
+{% macro chip(label, active) %}<a href="{{ url_for('social.course_catalog', **kwargs) }}" {% if active %}aria-current="true"{% endif %}>{{ label }}</a>{% endmacro %}
+{% block main %}
+<section class="sp">
+  <div class="sp-col cr-catalog">
+    <header class="sp-pagehead"><div><h1>Cursos</h1>
+      <p class="lead">Estudos em aulas curtas feitos por páginas e igrejas. Cada aula tem uma passagem, um texto e uma pergunta para pensar.</p></div></header>
+    {% if g.user %}<nav class="tl-tabs cr-tabs" aria-label="Cursos"><a href="{{ url_for('social.course_catalog') }}" {% if tab == 'todos' %}aria-current="page"{% endif %}>Cursos</a><a href="{{ url_for('social.course_catalog', aba='concluidos') }}" {% if tab == 'concluidos' %}aria-current="page"{% endif %}>Concluídos{% if past %}<b>{{ past|length }}</b>{% endif %}</a></nav>{% endif %}
+
+    {% if tab == 'concluidos' %}
+    <ul class="cr-list">{% for c in past %}
+      <li class="cr-item"><a href="{{ url_for('social.course', course_id=c.id) }}">
+        {% if c.cover_media %}<img src="{{ url_for('social.media_mini', media_id=c.cover_media) }}" alt="" loading="lazy">{% else %}<span class="cr-noimg" aria-hidden="true">{{ c.title[0]|upper }}</span>{% endif %}
+        <span class="cr-text">{% if c.status == 'arquivado' %}<span class="sp-tag cr-tag-off">Arquivado, só leitura</span>{% endif %}<b>{{ c.title }}</b><small>{{ c.group_name }} · {{ c.lessons }} aula{{ 's' if c.lessons != 1 }}</small>
+          {% if c.finished %}<small class="cr-done">Concluído {{ c.finished|ago }}</small>{% else %}<small>{{ c.done }} de {{ c.lessons }} aulas feitas</small>{% endif %}</span></a></li>
+    {% else %}<li class="sp-empty">Você ainda não concluiu nenhum curso. Quando concluir, ele fica guardado aqui com as suas anotações.</li>{% endfor %}</ul>
+
+    {% else %}
+    {% if going %}<section class="cr-going" aria-labelledby="cr-cont"><h2 id="cr-cont">Continuar</h2>
+      <ul class="cr-list">{% for c in going %}
+        <li class="cr-go"><a class="cr-go-main" href="{{ url_for('social.course', course_id=c.id) }}"><b>{{ c.title }}</b><small>{{ c.group_name }}</small>
+            <span class="cr-progress"><span class="cr-bar" role="img" aria-label="{{ c.done }} de {{ c.lessons }} aulas concluídas"><i style="width: {{ (100 * c.done / (c.lessons or 1))|round|int }}%"></i></span><small>{{ c.done }} de {{ c.lessons }}</small></span></a>
+          {% if c.next_id %}<a class="button primary small" href="{{ url_for('social.lesson', course_id=c.id, lesson_id=c.next_id) }}">{{ 'Continuar' if c.done else 'Começar' }}: aula {{ c.next_n }}</a>{% endif %}</li>{% endfor %}</ul></section>{% endif %}
+
+    <section aria-labelledby="cr-todos"><h2 id="cr-todos">Todos os cursos</h2>
+      <nav class="cr-chips" aria-label="Filtrar cursos">{{ chip('Todos', not level and not own) }}{% for k, label in levels.items() %}{{ chip(label, level == k, nivel=k, meus=(1 if own else None)) }}{% endfor %}{% if g.user %}{{ chip('Das minhas páginas e igrejas', own, meus=(None if own else 1), nivel=(level or None)) }}{% endif %}</nav>
+      <ul class="cr-list">{% for c in rows %}
+        <li class="cr-item"><a href="{{ url_for('social.course', course_id=c.id) }}">
+          {% if c.cover_media %}<img src="{{ url_for('social.media_mini', media_id=c.cover_media) }}" alt="" loading="lazy">{% else %}<span class="cr-noimg" aria-hidden="true">{{ c.title[0]|upper }}</span>{% endif %}
+          <span class="cr-text"><b>{{ c.title }}</b><small>{{ c.group_name }}</small>
+            <small>{{ levels[c.level] }} · {{ c.lessons }} aula{{ 's' if c.lessons != 1 }}{% if c.students %} · {{ c.students }} inscrito{{ 's' if c.students != 1 }}{% endif %}</small>
+            {% if c.mine_finished %}<small class="cr-done">Concluído</small>{% elif c.mine %}<small class="cr-done">Você está fazendo</small>{% endif %}</span></a></li>
+      {% else %}<li class="sp-empty">{% if level or own %}Nenhum curso com este filtro. <a href="{{ url_for('social.course_catalog') }}">Ver todos</a>.{% else %}Ainda não há cursos publicados. Quem cuida de uma página pode criar o primeiro pela própria página, em Cursos.{% endif %}</li>{% endfor %}</ul>
+      {% if more %}<p class="cr-row cr-morerow"><a class="button secondary" href="{{ url_for('social.course_catalog', nivel=(level or None), meus=(1 if own else None), antes=more) }}">Ver mais</a></p>{% endif %}
+    </section>
+    {% endif %}
+  </div></section>
+{% endblock %}
