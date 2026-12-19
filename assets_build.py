@@ -11,7 +11,7 @@ STATIC = Path(__file__).parent / "static"
 BUNDLES = {
     # A ordem é a da cascata. O CSS da página entra entre "core" e "night" (night.css precisa vir por último).
     "core.css": ["site.css", "accounts.css", "tutorial.css", "journey.css"],   # tutorial.css = só o botão; admin_panels.css entra só nas telas de admin (admin_page no template)
-    "night-all.css": ["night.css", "night-fixes.css"],
+    "night-all.css": ["subtons.css", "night.css", "night-fixes.css"],   # subtons.css vale nos três temas; vem aqui para ficar depois do CSS de cada página
     "core.js": ["site.js", "share_sheet.js", "tutorial.js", "journey.js"],
 }
 

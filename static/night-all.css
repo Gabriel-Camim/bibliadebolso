@@ -1,3 +1,70 @@
+/* ── subtons.css ── */
+/* Subtons e profundidade, nos três temas. Entra no pacote night-all.css para vir depois do CSS de cada página.
+   Só usa as variáveis de site.css (--sheen, --gloss, --tone-*, --line-*): nenhuma cor nova, só meios-tons da paleta.
+   A ideia é uma só: a luz vem de cima, à esquerda (a mesma do --glow), e cada superfície responde a ela. */
+
+/* Cartões e painéis: luz no canto de cima, sombra dourada leve no de baixo, borda de meio-tom. */
+.card,.panel,.notice,.legal,.stat,.practice-card,.ach-tile,.ach-detail,.ach-ladder,.ach-near a,.lv-road li,
+.pn-card,.pn-me,.pn-nav,.pn-public,.pn-msg,.rp-contents,.rp-next-card,.rp-notebook,.rp-closing,.rp-resume,.rp-reread li,
+.ag-item,.ag-cal,.ag-share,.hs-mine,.grp-today,.share-sheet,.cookie-box,.site-menu > .menu-panel,.appearance-controls {
+  background-image:var(--sheen);border-color:var(--line-soft);
+}
+/* Listas de atalhos e itens clicáveis: no toque, o subtom dourado em vez do cinza chapado. */
+.quests a:hover,.ach-steps a:hover,.ach-cats a:hover,.mood-trails a:hover,.rp-book-lessons a:hover,.site-menu .menu-destinations a:hover {
+  background-color:var(--tone-gold);border-color:var(--line-gold);
+}
+
+/* Botões: o principal ganha volume (brilho em cima, peso embaixo); o secundário responde em dourado. */
+.button,.cart-fab,.cm-fab,.cw-go,.cw-primary,.d-cta.main,.d-send,.shop-launch[aria-current] {background-image:var(--gloss)}
+.button.secondary,.button.ghost {background-image:var(--sheen)}
+.button.secondary:hover {background-color:var(--tone-gold-2);border-color:var(--gold)}
+.entry,.theme-toggle,.me-chip {background-image:var(--sheen)}
+.entry:hover {background-color:var(--tone-gold-2)}
+
+/* Estado ativo (abas, filtros, menu): mesma cor de antes, com volume em vez de bloco sólido. */
+.main-nav a[aria-current],.mobile-nav a[aria-current],.cm-tabs a[aria-current],.ag-filter a[aria-current],.mood-chip[aria-current="page"],
+.pn-nav a[aria-current="page"],.rp-book-list a[aria-current],.rp-contents nav a[aria-current],.site-menu .menu-group a[aria-current] {
+  background-image:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px -6px color-mix(in srgb,var(--accent) 70%,transparent);
+}
+.main-nav {background-image:var(--sheen);border-color:var(--line-soft)}
+.main-nav a:hover:not([aria-current]) {background-color:var(--tone-gold-2)}
+
+/* Cabeçalho, rodapé e barra de abas: o fio da borda acende em dourado no meio e some nas pontas. */
+.masthead {border-bottom-color:transparent;background-image:var(--hairline);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat}
+.site-foot {border-top-color:transparent;background-image:var(--hairline);background-size:100% 1px;background-position:0 0;background-repeat:no-repeat}
+.site-foot span {color:var(--gold-ink)}
+
+/* Campos: um degrau para dentro, e o foco em dourado suave. */
+select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color]),textarea {
+  background-color:color-mix(in srgb,var(--surface) 78%,var(--bg));
+}
+select:focus-visible,input:not([type=checkbox]):not([type=radio]):focus-visible,textarea:focus-visible {background-color:var(--surface)}
+
+/* Seleção de texto e barras de rolagem acompanham a paleta. */
+::selection {background:color-mix(in srgb,var(--gold-soft) 82%,var(--surface));color:var(--ink)}
+html {scrollbar-color:var(--line-2) transparent}
+
+/* Moldura da comunidade: caixas da coluna lateral e item atual do menu com subtom (a estrutura fica em social.css). */
+.cm-nav a[aria-current] {background-image:var(--sheen);border-color:var(--line-gold)}
+.cm-nav a:hover:not([aria-current]) {background-color:var(--tone-gold)}
+
+/* Filtros e etiquetas em pílula: descansam num subtom da superfície, aquecem em dourado no toque e ganham volume quando escolhidos. */
+.rp-themes a,.mood-chip,.aic-btn,.vt,.ag-filter a {background-color:var(--surface-0);background-image:var(--sheen);border-color:var(--line-soft)}
+.rp-themes a:hover:not([aria-current=true]),.mood-chip:hover:not([aria-current]),.vt:hover,.ag-filter a:hover:not([aria-current]) {background-color:var(--tone-gold-2);border-color:var(--line-gold)}
+.rp-themes a[aria-current=true] {background-color:var(--forest);background-image:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 4px 12px -6px color-mix(in srgb,var(--forest) 70%,transparent)}
+.mood-chip[aria-current="page"],.ag-filter a[aria-current] {background-color:var(--accent)}
+.aic-btn:hover,.aic-btn[aria-pressed=true] {background-color:var(--accent);background-image:var(--gloss);color:var(--accent-ink)}
+.tag {background-color:var(--tone-gold-2);box-shadow:inset 0 0 0 1px var(--gold-wash)}
+
+/* Atalhos da página inicial e missões do dia. */
+.explore-link,.quests a {background-image:var(--sheen);border-color:var(--line-soft)}
+
+/* Barra de abas do celular: o mesmo fio dourado do cabeçalho, por cima. */
+@media (max-width:63.99rem) {
+  .tabbar {border-top-color:transparent;background-image:var(--hairline);background-size:100% 1px;background-position:0 0;background-repeat:no-repeat}
+  .tabbar a[aria-current] {background-image:var(--sheen);box-shadow:inset 0 0 0 1px var(--gold-wash)}
+}
+
 /* ── night.css ── */
 /* Gerado por tools/make_night.py: tema Noite para os estilos de cada área. */
 /* accounts */
@@ -284,4 +351,6 @@
 :root[data-theme="night"] .sp-subtabs a[aria-current="page"]{border-bottom-color:#d8b56a}
 /* Capas ilustradas das trilhas: um pouco menos de brilho no escuro, para não ofuscar */
 :root[data-theme="night"] .cv-img{filter:brightness(.86) saturate(.92)}
+/* Subtons no tema Noite: o filtro escolhido das trilhas é dourado aqui, e também ganha volume. */
+:root[data-theme="night"] .rp-themes a[aria-current=true],:root[data-theme="night"] .aic-btn[aria-pressed=true] {background-image:var(--gloss)}
 

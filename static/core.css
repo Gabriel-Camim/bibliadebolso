@@ -18,9 +18,20 @@
   --forest:#1f3a2f; --forest-2:#2b4a3c; --on-forest:#fbf3dc; --on-forest-muted:#e3d7b4;
   --focus:#b07a2a; --danger:#8a3a1c; --ok:#2e6a49;
   --header-bg:rgba(250,246,234,.84); --tab-bg:rgba(252,249,240,.92);
-  --shadow-1:0 1px 2px rgba(48,40,20,.06),0 10px 26px -14px rgba(48,40,20,.24);
-  --shadow-2:0 2px 4px rgba(48,40,20,.08),0 26px 56px -24px rgba(48,40,20,.38);
-  --glow:radial-gradient(ellipse at 12% -10%,#fffaf0 0,transparent 62%);
+  --shadow-1:inset 0 1px 0 var(--edge),0 1px 2px rgba(48,40,20,.06),0 10px 26px -14px rgba(72,52,18,.26);
+  --shadow-2:inset 0 1px 0 var(--edge),0 2px 4px rgba(48,40,20,.08),0 26px 56px -24px rgba(72,52,18,.4);
+  --edge:rgba(255,255,255,.72); --hi:rgba(255,255,255,.62); --lo:rgba(168,116,42,.075); --leaf:var(--accent);
+  --glow:radial-gradient(ellipse at 12% -10%,#fffaf0 0,transparent 62%),radial-gradient(ellipse at 104% -4%,color-mix(in srgb,var(--gold-soft) 46%,transparent) 0,transparent 46%),radial-gradient(ellipse at 86% 112%,color-mix(in srgb,var(--accent) 10%,transparent) 0,transparent 56%);
+  /* Subtons: meios-tons derivados da paleta de cada tema (nenhum matiz novo). Servem para dar profundidade sem trocar as cores:
+     superfície 0 (entre o fundo e o cartão), tons dourado e folha sobre a superfície, bordas de meio-tom e a luz que vem de cima à esquerda. */
+  --surface-0:color-mix(in srgb,var(--surface) 55%,var(--bg));
+  --tone-gold:color-mix(in srgb,var(--gold) 8%,var(--surface)); --tone-gold-2:color-mix(in srgb,var(--gold) 16%,var(--surface));
+  --tone-leaf:color-mix(in srgb,var(--leaf) 7%,var(--surface)); --tone-leaf-2:color-mix(in srgb,var(--leaf) 14%,var(--surface));
+  --line-soft:color-mix(in srgb,var(--gold) 14%,var(--line)); --line-faint:color-mix(in srgb,var(--line) 55%,transparent); --line-gold:color-mix(in srgb,var(--gold) 42%,var(--line));
+  --gold-wash:color-mix(in srgb,var(--gold) 12%,transparent); --ink-3:color-mix(in srgb,var(--muted) 72%,var(--bg));
+  --sheen:linear-gradient(158deg,var(--hi) 0,transparent 36%,transparent 58%,var(--lo) 100%);
+  --gloss:linear-gradient(180deg,rgba(255,255,255,.17) 0,rgba(255,255,255,0) 48%,rgba(0,0,0,.1) 100%);
+  --hairline:linear-gradient(90deg,transparent,var(--line) 12%,var(--line-gold) 50%,var(--line) 88%,transparent);
   --paper-img:url(papel.png);
   --theme-color:#f6f1e4;
   --sans:"DM Sans","Segoe UI",system-ui,sans-serif;
@@ -37,9 +48,10 @@
   --forest:#3a2c1c; --forest-2:#4b3924; --on-forest:#f8ecd0; --on-forest-muted:#e0cfa5;
   --focus:#8f5d1a; --danger:#8a3216; --ok:#3d6a40;
   --header-bg:rgba(236,224,193,.86); --tab-bg:rgba(238,226,196,.94);
-  --shadow-1:0 1px 2px rgba(60,40,12,.08),0 10px 26px -14px rgba(60,40,12,.3);
-  --shadow-2:0 2px 4px rgba(60,40,12,.1),0 26px 56px -24px rgba(60,40,12,.42);
-  --glow:radial-gradient(ellipse at 12% -10%,#f6ebcf 0,transparent 62%);
+  --shadow-1:inset 0 1px 0 var(--edge),0 1px 2px rgba(60,40,12,.08),0 10px 26px -14px rgba(60,40,12,.3);
+  --shadow-2:inset 0 1px 0 var(--edge),0 2px 4px rgba(60,40,12,.1),0 26px 56px -24px rgba(60,40,12,.42);
+  --edge:rgba(255,248,226,.55); --hi:rgba(255,247,222,.5); --lo:rgba(143,93,26,.1); --leaf:var(--ok);
+  --glow:radial-gradient(ellipse at 12% -10%,#f6ebcf 0,transparent 62%),radial-gradient(ellipse at 104% -4%,color-mix(in srgb,var(--gold) 13%,transparent) 0,transparent 46%),radial-gradient(ellipse at 86% 112%,color-mix(in srgb,var(--forest) 12%,transparent) 0,transparent 56%);
   --theme-color:#e9dcbd;
 }
 :root[data-theme="night"] {
@@ -52,9 +64,11 @@
   --forest:#0f1d17; --forest-2:#16291f; --on-forest:#f4ead0; --on-forest-muted:#cdbf98;
   --focus:#e6c685; --danger:#f0a07c; --ok:#8fcf9f;
   --header-bg:rgba(12,19,16,.84); --tab-bg:rgba(15,23,19,.94);
-  --shadow-1:0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7);
-  --shadow-2:0 2px 4px rgba(0,0,0,.45),0 30px 60px -24px rgba(0,0,0,.85);
-  --glow:radial-gradient(ellipse at 12% -10%,#1b2b22 0,transparent 62%);
+  --shadow-1:inset 0 1px 0 var(--edge),0 1px 2px rgba(0,0,0,.4),0 12px 28px -14px rgba(0,0,0,.7);
+  --shadow-2:inset 0 1px 0 var(--edge),0 2px 4px rgba(0,0,0,.45),0 30px 60px -24px rgba(0,0,0,.85);
+  --edge:rgba(230,198,133,.12); --hi:rgba(230,198,133,.085); --lo:rgba(0,0,0,.2); --leaf:color-mix(in srgb,var(--ok) 42%,var(--surface-3));
+  --gloss:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,0) 46%,rgba(60,38,0,.16) 100%);
+  --glow:radial-gradient(ellipse at 12% -10%,#1b2b22 0,transparent 62%),radial-gradient(ellipse at 104% -6%,rgba(217,180,106,.085) 0,transparent 44%),radial-gradient(ellipse at 84% 114%,#16291f 0,transparent 58%);
   --theme-color:#0c1310;
 }
 
