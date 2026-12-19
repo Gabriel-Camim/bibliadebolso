@@ -282,3 +282,96 @@
 :root[data-theme="night"] .study-cite-chip { background:#262316; border-color:#4a4430; color:#e8e2c8; }
 :root[data-theme="night"] .study-cite-chip small { color:#d9b85f; }
 :root[data-theme="sepia"] .study-cite-chip { background:#efe1bf; }
+
+/* ───────── Rodada de UX do chat (dez/2026) ─────────
+   Campo de texto em cima e ferramentas embaixo, como nos apps de conversa:
+   no celular a pergunta ganha a largura toda em vez de ficar espremida
+   entre o microfone, o citar e o enviar. */
+.chat-composer .compose-box { display:flex; flex-direction:column; align-items:stretch; gap:.1rem; padding:.45rem .5rem .45rem .5rem; border-radius:1.15rem; }
+.chat-composer .compose-box textarea { padding:.45rem .55rem .25rem; min-height:2.2rem; }
+.compose-tools { display:flex; align-items:center; gap:.35rem; }
+.compose-tools .chat-mic { width:2.3rem; height:2.3rem; margin:0; border:0; }
+.compose-tools .chat-cite { width:auto; padding:0 .75rem 0 .6rem; gap:.35rem; display:inline-flex; border-radius:999px; font-size:.8rem; font-weight:650; }
+.compose-hint { margin-left:auto; margin-right:.4rem; color:#8a8a78; font-size:.7rem; white-space:nowrap; }
+.compose-tools .chat-send { margin-left:auto; width:2.35rem; height:2.35rem; }
+.compose-hint ~ .chat-send { margin-left:0; }
+.compose-tools .chat-send[hidden] { display:none; }
+.chat-stop { background:#5c3a2c; border-color:#5c3a2c; color:#fff3e6; }
+.chat-stop:hover { background:#472b20; }
+@media (pointer:coarse), (max-width:700px) { .compose-hint { display:none; } .compose-hint ~ .chat-send { margin-left:auto; } }
+
+/* Boas-vindas: uma frase sobre o que o guia faz e quatro perguntas prontas. */
+.chat-prompts { display:block; margin:1.4rem 0 .4rem; }
+.chat-prompts .prompts-lead { width:auto; margin:0 0 1.1rem; color:#4b4d3e; font:400 clamp(1.08rem,1.6vw,1.22rem)/1.5 var(--serif); }
+.chat-prompts .prompts-lead strong { font-weight:600; color:#2f3a2c; }
+.chat-prompts .prompts-title { width:auto; margin:0 0 .5rem; color:#6a6c58; font-size:.78rem; font-weight:650; }
+.prompt-list { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.chat-prompts .prompt-list button { width:100%; height:100%; display:grid; gap:.18rem; justify-items:start; text-align:left; padding:.75rem .9rem; border:1px solid #ddd6c2; border-radius:12px; background:#fffdf7; color:#3b4535; line-height:1.3; transition:border-color .15s, background .15s, transform .15s; }
+.chat-prompts .prompt-list button:hover { background:#f5f3e6; border-color:#bfc3a6; transform:translateY(-1px); }
+.chat-prompts .prompt-list button:active { transform:none; }
+.prompt-list strong { font-size:.9rem; font-weight:680; }
+.prompt-list span { font-size:.78rem; color:#6d6e5c; }
+@media (max-width:480px) {
+  .prompt-list { grid-template-columns:minmax(0,1fr); gap:.4rem; }
+  .chat-prompts .prompt-list button { padding:.6rem .8rem; }
+  .chat-prompts .prompts-lead { margin-bottom:.8rem; }
+}
+
+/* Enquanto o guia prepara a resposta, a espera diz o que está acontecendo. */
+.waiting-ink { align-items:center; gap:5px; }
+.waiting-ink em { margin-left:.45rem; color:#6d705e; font-size:.82rem; font-style:normal; }
+.chat-prose.is-streaming > :last-child::after { content:""; display:inline-block; width:.5em; height:1em; margin-left:.12em; vertical-align:-.12em; border-radius:2px; background:#7f8e6a; animation:caret-blink 1s steps(2,start) infinite; }
+@keyframes caret-blink { to { visibility:hidden; } }
+
+/* Ações de cada resposta. */
+.reply-tools { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.75rem; }
+.reply-tools[hidden] { display:none; }
+.chat-desk .reply-copy, .chat-desk .reply-tools .reply-listen { display:inline-flex; align-items:center; gap:.38rem; margin:0; padding:.3rem .7rem; border:1px solid #dcd4bf; border-radius:999px; background:transparent; color:#4f5a45; font-size:.76rem; font-weight:650; }
+.reply-copy:hover, .reply-tools .reply-listen:hover { background:#f1eedd; }
+.reply-copy.is-done { color:#2f6b3a; border-color:#9fbf98; }
+
+/* Volta à última mensagem quando a pessoa sobe para reler. */
+.chat-jump { position:sticky; bottom:.8rem; z-index:2; display:grid; place-items:center; width:2.5rem; height:2.5rem; margin:.6rem auto 0; border:1px solid #d3cbb3; border-radius:50%; background:#fffdf7; color:#3d4b37; box-shadow:0 4px 14px #2e2a1c24; }
+.chat-jump[hidden] { display:none; }
+.chat-jump:hover { background:#f3f0e1; }
+
+/* Saldo: rótulo, barra e número juntos, sem espalhar pela largura. */
+.study-allowance.quota-line { justify-content:flex-start; }
+.quota-line .q-bar { flex:0 1 8rem; }
+
+/* Lixeira só aparece ao passar o mouse ou focar; no toque continua visível. */
+@media (hover:hover) and (pointer:fine) {
+  .chat-rail .thread-delete summary { opacity:0; transition:opacity .15s; }
+  .chat-rail .thread-row:is(:hover,:focus-within) .thread-delete summary, .chat-rail .thread-delete[open] summary { opacity:1; }
+}
+
+/* O aceite ocupa menos altura no celular. */
+@media (max-width:480px) {
+  .chat-consent { font-size:.7rem; line-height:1.35; padding:.5rem .6rem; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .chat-prose.is-streaming > :last-child::after { animation:none; }
+  .chat-prompts .prompt-list button:hover { transform:none; }
+}
+
+/* Sépia */
+:root[data-theme="sepia"] .chat-prompts .prompt-list button,
+:root[data-theme="sepia"] .chat-jump { background:#f8eed7; border-color:#dccaa2; }
+:root[data-theme="sepia"] .chat-prompts .prompt-list button:hover { background:#f1e3c2; }
+
+/* Noite */
+:root[data-theme="night"] .chat-prompts .prompts-lead { color:#d6d2bf; }
+:root[data-theme="night"] .chat-prompts .prompts-lead strong { color:#f0e9d3; }
+:root[data-theme="night"] .chat-prompts .prompts-title { color:#b5b6a3; }
+:root[data-theme="night"] .chat-prompts .prompt-list button { background:#232012; border-color:#3a3522; color:#e3e3d3; }
+:root[data-theme="night"] .chat-prompts .prompt-list button:hover { background:#2a2716; border-color:#4b4630; }
+:root[data-theme="night"] .prompt-list span { color:#b0b1a0; }
+:root[data-theme="night"] .waiting-ink em { color:#b9bba9; }
+:root[data-theme="night"] .reply-copy, :root[data-theme="night"] .reply-tools .reply-listen { border-color:#3d3825; color:#cfd6c2; }
+:root[data-theme="night"] .reply-copy:hover, :root[data-theme="night"] .reply-tools .reply-listen:hover { background:#2a2615; }
+:root[data-theme="night"] .chat-jump { background:#262212; border-color:#423c27; color:#e2e6d3; }
+:root[data-theme="night"] .compose-hint { color:#9c9d8c; }
+:root[data-theme="night"] .chat-stop { background:#8a4a35; border-color:#8a4a35; }
+:root[data-theme="night"] .chat-hamburger { color:#e6e2cc; }
+.chat-desk .bar-share { font-size:.81rem; font-weight:650; }

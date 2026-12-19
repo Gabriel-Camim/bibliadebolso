@@ -113,20 +113,41 @@
       list.append(item);
     }
     details.append(list);
-    parent.append(details);
+    const tools = parent.querySelector(".reply-tools");
+    if (tools) tools.before(details); else parent.append(details);
   }
 
   function setPose(pose) {
     if (!workspace) return;
     const guide = page.querySelector(".study-shepherd");
     const face = page.querySelector("#guide-face");
-    guide.src = "/static/personagens/jesus-" + pose + ".png";
-    face.src = "/static/personagens/jesus-" + (pose === "le" ? "escuta" : pose) + ".png";
+    // As poses existem só em WebP; o caminho antigo em PNG deixava a imagem quebrada.
+    if (guide) guide.src = "/static/personagens/jesus-" + pose + ".webp";
+    if (face) face.src = "/static/personagens/jesus-" + (pose === "le" ? "escuta" : pose) + ".webp";
   }
 
-  function scrollToEnd() {
-    if (scrollport) scrollport.scrollTop = scrollport.scrollHeight;
+  function scrollToEnd(smooth = false) {
+    if (!scrollport) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scrollport.scrollTo({top:scrollport.scrollHeight, behavior:smooth && !still ? "smooth" : "auto"});
   }
+
+  // Copiar a resposta como texto simples, com as listas e títulos em linhas próprias.
+  page.addEventListener("click", async event => {
+    const copy = event.target.closest("[data-copy]");
+    if (!copy) return;
+    const prose = copy.closest(".assistant-reply")?.querySelector(".chat-prose");
+    if (!prose) return;
+    try {
+      await navigator.clipboard.writeText(prose.innerText.trim());
+      const label = copy.querySelector("span");
+      copy.classList.add("is-done");
+      if (label) label.textContent = "Copiado";
+      setTimeout(() => { copy.classList.remove("is-done"); if (label) label.textContent = "Copiar"; }, 1800);
+    } catch {
+      toast("Não foi possível copiar. Selecione o texto e copie manualmente.", true);
+    }
+  });
 
   function fitComposer() {
     if (!question) return;
@@ -203,7 +224,7 @@
     if (form) {
       form.elements.chat_id.value = "";
       form.elements.token.value = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
-      question.value = "Quero estudar " + workspace.dataset.reference + ". Qual é o contexto desta passagem?";
+      question.value = "";
       question.readOnly = false;
       form.querySelector("[type=submit]").disabled = false;
       form.querySelector("#chat-error").hidden = true;
@@ -277,16 +298,33 @@
     else if (!event.shiftKey && document.activeElement === controls.at(-1)) { event.preventDefault(); controls[0].focus(); }
   });
 
-  if (transcript.childElementCount) requestAnimationFrame(scrollToEnd);
+  if (transcript.childElementCount) requestAnimationFrame(() => scrollToEnd());
+
+  // Ao subir para reler, um botão leva de volta à última mensagem.
+  const jump = workspace.querySelector("[data-jump]");
+  const syncJump = () => {
+    if (!jump) return;
+    jump.hidden = scrollport.scrollHeight - scrollport.scrollTop - scrollport.clientHeight < 160;
+  };
+  scrollport?.addEventListener("scroll", syncJump, {passive:true});
+  jump?.addEventListener("click", () => { scrollToEnd(true); question?.focus({preventScroll:true}); });
   if (!form) return;
   fitComposer();
   question.addEventListener("input", () => { fitComposer(); if (!sending) setPose(question.value.trim() ? "escuta" : "le"); });
   prompts?.addEventListener("click", event => {
     const choice = event.target.closest("[data-prompt]");
     if (!choice || sending) return;
+    // A sugestão já é uma pergunta completa: envia direto. Se faltar o
+    // aceite, a validação do navegador aponta a caixa e a pergunta fica no campo.
     question.value = choice.dataset.prompt;
     question.dispatchEvent(new Event("input"));
-    question.focus();
+    form.requestSubmit();
+  });
+  const stop = form.querySelector("[data-stop]");
+  let stoppedByReader = false;
+  stop?.addEventListener("click", () => { stoppedByReader = true; controller?.abort(); });
+  workspace.addEventListener("keydown", event => {
+    if (event.key === "Escape" && sending && !workspace.classList.contains("menu-open")) { stoppedByReader = true; controller?.abort(); }
   });
   question.addEventListener("keydown", event => {
     // Enter envia, Shift+Enter quebra a linha. Teclados IME podem usar
@@ -347,6 +385,7 @@
       const nearEnd = scrollport.scrollHeight - scrollport.scrollTop - scrollport.clientHeight < 100;
       renderAnswer(prose, text, !done);
       if (nearEnd) scrollToEnd();
+      syncJump();
     };
     turn.querySelector(".reader-bubble p").textContent = message;
     transcript.append(turn);
@@ -355,6 +394,9 @@
     errorBox.hidden = true;
     question.value = ""; question.readOnly = true; fitComposer();
     button.disabled = true;
+    stoppedByReader = false;
+    if (stop) { button.hidden = true; stop.hidden = false; }
+    prose.classList.add("is-streaming");
     setPose("le");
     status.textContent = "Consultando as passagens…";
     scrollToEnd();
@@ -386,6 +428,7 @@
           text += chunk.text;
           if (!indicator.hidden) {
             indicator.hidden = true;
+            turn.classList.add("has-text");
             status.textContent = "O guia está respondendo…";
             setPose("ensina");
           }
@@ -399,6 +442,10 @@
           text = chunk.answer ?? text;
           cancelAnimationFrame(frame); paint();
           indicator.remove();
+          prose.classList.remove("is-streaming");
+          const tools = turn.querySelector(".reply-tools");
+          if (tools) tools.hidden = false;
+          if (scrollport.scrollHeight - scrollport.scrollTop - scrollport.clientHeight < 220) scrollToEnd(true);
           addSources(turn.querySelector(".assistant-reply"), chunk.sources);
           form.elements.token.value = chunk.next_token;
           status.textContent = "Resposta concluída.";
@@ -415,12 +462,14 @@
       turn.remove();
       question.value = message;
       if (reachedLimit) openQuotaDialog();
-      else {
+      else if (stoppedByReader) {
+        status.textContent = "Resposta interrompida. Sua pergunta voltou para o campo.";
+      } else {
         if (!errorBox.textContent) errorBox.textContent = failure.name === "TypeError" ? "Não foi possível conectar. Tente novamente." : failure.message;
         errorBox.hidden = false;
       }
       if (prompts && !transcript.childElementCount && !form.hidden) prompts.hidden = false;
-      status.textContent = "";
+      if (!stoppedByReader) status.textContent = "";
     } finally {
       cancelAnimationFrame(frame);
       if (currentRequest === uniqueRequest) {
@@ -428,6 +477,7 @@
         sending = false;
         question.readOnly = false;
         button.disabled = false;
+        if (stop) { stop.hidden = true; button.hidden = false; }
         fitComposer();
         setPose(done ? "ensina" : "escuta");
       }
