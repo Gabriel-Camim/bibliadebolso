@@ -432,7 +432,7 @@
           if (!indicator.hidden) {
             indicator.hidden = true;
             turn.classList.add("has-text");
-            status.textContent = "O guia está respondendo…";
+            status.textContent = "A IA está respondendo…";
             setPose("ensina");
           }
           if (!frame) frame = requestAnimationFrame(paint);
@@ -454,7 +454,7 @@
           status.textContent = "Resposta concluída.";
           document.dispatchEvent(new CustomEvent("study:answer", {detail:{chat_id:chunk.chat_id, form, text}}));
         } else if (chunk.type === "error") {
-          throw Error(chunk.message || "O guia está indisponível. Tente novamente.");
+          throw Error(chunk.message || "O Estudo com IA está indisponível. Tente novamente.");
         }
       });
       if (!done) throw Error("A resposta foi interrompida. Sua pergunta está pronta para tentar novamente.");

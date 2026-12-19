@@ -314,8 +314,8 @@
         return task("Vire o cartão e diga como foi");
       }
     },
-    { pose:"listening", kicker:"Estudo guiado", title:"Pergunte à IA sobre a passagem", copy:"A IA lê o capítulo, consulta a Bíblia do site e responde mostrando as fontes. Todo mês você tem uma cota grátis de IA. Escolha uma pergunta e envie.",
-      says:"Pode perguntar. Eu mostro de onde veio a resposta.", target:"#study-link, .verse-study, .main-nav a[href='/estudo']", spot:"O Estudo guiado começa aqui.",
+    { pose:"listening", kicker:"Estudo com IA", title:"Pergunte à IA sobre a passagem", copy:"A IA lê o capítulo, consulta a Bíblia do site e responde mostrando as fontes. Todo mês você tem uma cota grátis de IA. Escolha uma pergunta e envie.",
+      says:"Pode perguntar. Eu mostro de onde veio a resposta.", target:"#study-link, .verse-study, .main-nav a[href='/estudo']", spot:"O Estudo com IA começa aqui.",
       mount(demo, c) {
         demo.innerHTML = `<div class="d-chat"><div class="d-thread" aria-live="polite"></div>
           <div class="d-chips">${[["ctx", "Contexto histórico"], ["rel", "Passagens relacionadas"], ["app", "Aplicar na vida"]].map(([k, l], i) => `<button type="button" class="d-chip${i ? "" : " on"}" data-k="${k}">${l}</button>`).join("")}</div>

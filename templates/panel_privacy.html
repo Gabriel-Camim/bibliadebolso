@@ -21,8 +21,8 @@
   <h2>Permissões já dadas</h2>
   <ul class="pn-perms">
     <li><div><strong>Termos e privacidade</strong><small>{{ ('Aceitos em ' ~ account_consent) if account_consent else 'Sem registro de aceite.' }}</small></div></li>
-    <li><div><strong>Guia de estudos com IA</strong><small>{% if study_consent %}Suas perguntas são enviadas ao provedor de IA para gerar a resposta. {{ chats }} conversa{{ '' if chats==1 else 's' }} guardada{{ '' if chats==1 else 's' }}.{% else %}Você não autorizou o envio de perguntas.{% endif %}</small></div>
-      {% if study_consent %}<form method="post" action="{{ url_for('study.revoke') }}" data-confirm="Revogar o consentimento e apagar as conversas com o guia?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">Revogar e apagar conversas</button></form>{% endif %}</li>
+    <li><div><strong>Estudo com IA</strong><small>{% if study_consent %}Suas perguntas são enviadas ao provedor de IA para gerar a resposta. {{ chats }} conversa{{ '' if chats==1 else 's' }} guardada{{ '' if chats==1 else 's' }}.{% else %}Você não autorizou o envio de perguntas.{% endif %}</small></div>
+      {% if study_consent %}<form method="post" action="{{ url_for('study.revoke') }}" data-confirm="Revogar o consentimento e apagar as conversas do Estudo com IA?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">Revogar e apagar conversas</button></form>{% endif %}</li>
     <li><div><strong>Histórico de leitura</strong><small>{{ 'O site guarda os versículos que você abre, para você retomar de onde parou.' if history_consent else 'Não estamos guardando seu histórico.' }}</small></div>
       <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Gerenciar</a></li>
     <li><div><strong>Voz e microfone</strong><small>O microfone só liga quando você toca em falar. O áudio é enviado para transcrição e não fica guardado em sua conta. A permissão é controlada pelo navegador.</small></div></li>

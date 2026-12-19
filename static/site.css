@@ -576,3 +576,10 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .page-crumb {margin:0 0 .35rem}
 .page-crumb a {display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font:600 .92rem/1 var(--sans)}
 .page-crumb a:hover {color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+/* Barra de abas: cada rótulo numa linha só ("Estudo com IA" não quebra em 360px); as colunas seguem o tamanho do texto */
+@media (max-width:48rem){
+  .tabbar {grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:auto;justify-content:space-between;column-gap:.15rem}
+  .tabbar a {padding-inline:.45rem}
+  .tabbar a span {white-space:nowrap}
+}

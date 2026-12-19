@@ -735,7 +735,7 @@ def share_chat(chat_id):
             db.execute("UPDATE study_chats SET share_token=? WHERE id=?", (token, chat_id))
     first = db.execute("SELECT question FROM study_turns WHERE chat_id=? ORDER BY id LIMIT 1", (chat_id,)).fetchone()
     return jsonify(url=url_for("study.shared", token=token), title=f"Estudo de {conversation['reference']}",
-                   text=(first["question"][:200] if first else ""), kind="Estudo guiado com IA")
+                   text=(first["question"][:200] if first else ""), kind="Estudo com IA")
 
 
 @bp.get("/estudo/ver/<token>")

@@ -5,9 +5,9 @@
 {% block content %}
 <article class="study-shared">
   <header class="shared-head">
-    <span class="tag">{{ icon('spark',14) }} Estudo guiado com IA</span>
+    <span class="tag">{{ icon('spark',14) }} Estudo com IA</span>
     <h1>Estudo de {{ chat.reference }}</h1>
-    <p>{{ 'Você compartilhou esta conversa.' if mine else owner ~ ' compartilhou esta conversa com você.' }} As respostas são de um assistente de IA: confira sempre no texto bíblico.</p>
+    <p>{{ 'Você compartilhou esta conversa.' if mine else owner ~ ' compartilhou esta conversa com você.' }} As respostas são de uma IA: confira sempre no texto bíblico.</p>
   </header>
   {% if mine %}<div class="shared-owner"><span>Quem tem o link consegue ler as perguntas e as respostas.</span>
     <a class="button secondary small" href="{{ url_for('study.chat', chat_id=chat.id) }}">Voltar à conversa</a>
@@ -21,6 +21,6 @@
   {% else %}<p class="muted">Esta conversa ainda não tem respostas.</p>{% endfor %}
   {% if not mine %}<div class="shared-cta"><span>Quer estudar esta passagem do seu jeito?</span>
     <a class="button primary" href="{{ url_for('study.start', verse_id=chat.verse_id) }}">{{ icon('spark',16) }} Estudar com a IA</a></div>{% endif %}
-  <div class="btn-row" style="margin-top:1rem"><button class="button secondary small" type="button" data-share-sheet data-kind="Estudo guiado com IA" data-url="{{ request.path }}" data-title="Estudo de {{ chat.reference }}" data-text="{{ turns[0].question[:200] if turns else '' }}">{{ icon('share',16) }} Compartilhar</button></div>
+  <div class="btn-row" style="margin-top:1rem"><button class="button secondary small" type="button" data-share-sheet data-kind="Estudo com IA" data-url="{{ request.path }}" data-title="Estudo de {{ chat.reference }}" data-text="{{ turns[0].question[:200] if turns else '' }}">{{ icon('share',16) }} Compartilhar</button></div>
 </article>
 {% endblock %}

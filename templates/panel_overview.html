@@ -14,7 +14,7 @@
       <p class="pn-small">{% if info.unlimited %}Uso ilimitado (conta do proprietário).{% else %}{{ info.left|creditos }} de {{ info.allowance|creditos }} créditos restantes · renova em {{ info.end|dia }}.{% endif %}</p>
     {% else %}
       <p class="pn-big">Gratuito</p>
-      <p class="pn-small">Leitura ilimitada e algumas perguntas ao guia por mês.</p>
+      <p class="pn-small">Leitura ilimitada e algumas perguntas ao Estudo com IA por mês.</p>
     {% endif %}
     <a class="button secondary small" href="{{ url_for('plans.account_plan') if info else url_for('billing.offer') }}">{{ 'Ver plano e uso' if info else 'Ver planos do Estudo com IA' }}</a>
   </article>
@@ -23,7 +23,7 @@
     <dl class="pn-facts">
       <div><dt>Versículos favoritos</dt><dd><a href="{{ url_for('library.index') }}">{{ counts.favorites }}</a></dd></div>
       <div><dt>Anotações na Bíblia</dt><dd><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">{{ counts.notes }}</a></dd></div>
-      <div><dt>Conversas com o guia</dt><dd><a href="/estudo/historico">{{ counts.chats }}</a></dd></div>
+      <div><dt>Conversas no Estudo com IA</dt><dd><a href="/estudo/historico">{{ counts.chats }}</a></dd></div>
     </dl>
     <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Histórico de leitura</a>
   </article>

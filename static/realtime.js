@@ -263,7 +263,7 @@
     els.mute.setAttribute("aria-pressed", String(muted));
     els.mute.querySelector(".lb").textContent = muted ? "Ativar microfone" : "Silenciar";
     els.mute.querySelector(".ic").innerHTML = muted ? MIC_OFF : MIC_ON;
-    note(muted ? "Microfone silenciado. O guia não está te ouvindo." : "");
+    note(muted ? "Microfone silenciado. A IA não está te ouvindo." : "");
   });
   const MIC_ON = els.mute.querySelector(".ic").innerHTML;
   const MIC_OFF = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16M9 9V6a3 3 0 0 1 5.7-1.3M15 10v1a3 3 0 0 1-4.5 2.6M5.5 11a6.5 6.5 0 0 0 10.2 5.3M18.5 11a6.5 6.5 0 0 1-.6 2.7M12 17.5V21"/></svg>';

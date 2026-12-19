@@ -32,7 +32,7 @@
   }
   function consentMissing() {
     const consent = form.querySelector(".chat-consent input");
-    if (consent && !consent.checked) { fail("Marque a autorização acima para falar com o guia."); consent.focus(); return true; }
+    if (consent && !consent.checked) { fail("Marque a autorização acima para falar com a IA."); consent.focus(); return true; }
     return false;
   }
 
