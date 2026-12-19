@@ -395,14 +395,26 @@ class PasswordAccess(TestCase):
             db = get_db()
             with db:
                 db.execute("INSERT INTO users(google_sub,email,name) VALUES('abc','social@example.test','Social')")
-        for email in ("social@example.test", "sem-conta@example.test"):
-            self.assertEqual(self.post("/esqueci-a-senha", {"email": email}).status_code, 303)
-        self.assertEqual(mailbox, [])
+        with self.assertLogs(self.app.logger, level="WARNING") as logs:
+            for email in ("Social@Example.test", "sem-conta@example.test"):
+                self.assertEqual(self.post("/esqueci-a-senha", {"email": email}).status_code, 303)
+        # A conta Google recebe o caminho de volta, sem link de senha. O
+        # endereço sem conta não recebe nada, e o log não traz nenhum dos dois.
+        self.assertEqual(len(mailbox), 1)
+        self.assertEqual(mailbox[0]["to"], ["social@example.test"])
+        self.assertIn("você entra com o Google", mailbox[0]["text"])
+        self.assertIn("https://biblia.example.test/entrar", mailbox[0]["text"])
+        self.assertNotIn("redefinir-senha", mailbox[0]["text"])
+        self.assertIn("conta google", logs.output[0])
+        self.assertIn("sem conta", logs.output[1])
+        self.assertNotIn("social@", " ".join(logs.output).lower())
+        mailbox.clear()
         with (self.assertLogs(self.app.logger, level="WARNING") as logs,
               patch("password_auth.requests.post", return_value=Mock(status_code=403))):
             self.assertEqual(self.post("/esqueci-a-senha", {"email": self.data["email"]}).status_code, 303)
         self.assertIn("HTTP 403", logs.output[0])
         self.assertNotIn("leitor", logs.output[0].lower())
+        self.assertEqual(mailbox, [])
         self.assertNotIn("re_teste", logs.output[0])
         self.assertEqual(self.post("/esqueci-a-senha", {"email":"invalido"}).status_code, 400)
 

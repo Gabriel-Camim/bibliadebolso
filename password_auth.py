@@ -207,38 +207,73 @@ def _mail_settings():
     if (not key or not sender or current_app.config.get("HOMOLOGACAO") or not parsed.hostname or parsed.username or parsed.password
             or parsed.path or parsed.query or parsed.fragment or not (parsed.scheme == "https" or local_http)):
         return None
-    return key, sender, origin + url_for("password_auth.reset")
+    return key, sender, origin + url_for("password_auth.reset"), origin
+
+
+PROVIDER_NAMES = {"google": "Google", "facebook": "Facebook"}
+
+
+def _send_mail(app, key, sender, recipient, subject, body, kind):
+    """Entrega pelo Resend. O log diz só o tipo e o resultado, nunca endereço ou link."""
+    response = requests.post(
+        "https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},
+        json={"from": sender, "to": [recipient], "subject": subject, "text": body},
+        timeout=(4, 10), allow_redirects=False,
+    )
+    receipt = response.json() if response.status_code == 200 else None
+    if not isinstance(receipt, dict) or not receipt.get("id"):
+        app.logger.warning("E-mail de recuperação sem confirmação do provedor (HTTP %d).", response.status_code)
+    else:
+        app.logger.warning("Recuperação: e-mail (%s) aceito pelo provedor.", kind)
+
+
+def _social_reminder(origin, providers):
+    """Conta Google/Facebook não tem senha aqui: o e-mail ensina o caminho de volta."""
+    names = " ou ".join(PROVIDER_NAMES[p] for p in providers)
+    return (f"Recebemos um pedido para redefinir a senha da sua conta na Bíblia de Bolso.\n\n"
+            f"Sua conta não usa senha: você entra com o {names}. Para entrar, abra o link abaixo "
+            f"e toque no botão {names}:\n\n{origin}/entrar\n\n"
+            f"Se você perdeu o acesso à sua conta do {names}, recupere-a pelo próprio {names} "
+            f"ou fale conosco pelo canal de atendimento: {origin}/privacidade#contato\n\n"
+            "Se você não fez o pedido, pode ignorar esta mensagem.")
 
 
 def _deliver_if_registered(app, email, settings):
     """Pesquisa e entrega fora da requisição para manter a resposta pública uniforme."""
     try:
-        key, sender, base = settings
+        key, sender, base, origin = settings
         with app.app_context():
             # A tabela de credenciais contém apenas cadastros por senha. Uma
             # conta de provedor social pode ter o mesmo e-mail e permanece separada.
-            row = get_db().execute("""SELECT p.user_id,p.version,u.email FROM password_credentials p
-                                      JOIN users u ON u.id=p.user_id
-                                      WHERE p.email_key=? AND u.auth_provider='password'""", (email,)).fetchone()
-            if row is None:
-                return
-            token = _reset_signer().dumps([row["user_id"], row["version"], secrets.token_urlsafe(16)])
-            # A comparação aceita variação de caixa no formulário, mas o
-            # destinatário conserva a parte local do e-mail original da conta.
-            recipient = row["email"].split("@")[0] + "@" + email.split("@")[1]
+            db = get_db()
+            row = db.execute("""SELECT p.user_id,p.version,u.email FROM password_credentials p
+                                JOIN users u ON u.id=p.user_id
+                                WHERE p.email_key=? AND u.auth_provider='password'""", (email,)).fetchone()
+            social = [] if row is not None else db.execute(
+                """SELECT auth_provider,email FROM users WHERE lower(email)=?
+                   AND auth_provider IN ('google','facebook') ORDER BY auth_provider DESC""",
+                (email,)).fetchall()
+            if row is not None:
+                token = _reset_signer().dumps([row["user_id"], row["version"], secrets.token_urlsafe(16)])
+                # A comparação aceita variação de caixa no formulário, mas o
+                # destinatário conserva a parte local do e-mail original da conta.
+                recipient = row["email"].split("@")[0] + "@" + email.split("@")[1]
+        if row is None and not social:
+            app.logger.warning("Recuperação: pedido para e-mail sem conta.")
+            return
+        if row is None:
+            # O e-mail vai ao endereço confirmado pelo provedor. Só o dono da
+            # caixa lê; a tela continua igual para qualquer endereço.
+            providers = list(dict.fromkeys(r["auth_provider"] for r in social))
+            _send_mail(app, key, sender, social[0]["email"], "Como entrar na sua conta da Bíblia de Bolso",
+                       _social_reminder(origin, providers), "conta " + "/".join(providers))
+            return
         # O fragmento (#) nunca vai para a URL dos logs HTTP do nosso site.
         # A página coloca o código no formulário e o envia no corpo do POST.
         body = ("Recebemos um pedido para redefinir sua senha na Bíblia de Bolso.\n\n"
                 f"{base}#{token}\n\nAbra o link em até 30 minutos. Se precisar digitar o código, "
                 f"copie a parte após o sinal #.\n\nSe você não fez o pedido, pode ignorar esta mensagem.")
-        response = requests.post(
-            "https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},
-            json={"from": sender, "to": [recipient], "subject": "Redefina sua senha na Bíblia de Bolso", "text": body},
-            timeout=(4, 10), allow_redirects=False,
-        )
-        receipt = response.json() if response.status_code == 200 else None
-        if not isinstance(receipt, dict) or not receipt.get("id"):
-            app.logger.warning("E-mail de recuperação sem confirmação do provedor (HTTP %d).", response.status_code)
+        _send_mail(app, key, sender, recipient, "Redefina sua senha na Bíblia de Bolso", body, "senha")
     except (requests.RequestException, ValueError, sqlite3.Error):
         # Corpos de respostas, e-mail, token de recuperação e chaves não devem
         # aparecer nos logs. Quem não receber a mensagem pode repetir o pedido.
@@ -279,7 +314,7 @@ def forgot():
     if not _consume([(_bucket("recovery-email", email), 3, WINDOW)]) and not _queue_recovery(email, settings):
         return render_template("account_recovery.html", reset=False,
                                error="O serviço está ocupado. Tente novamente em instantes."), 503
-    flash("Se o endereço estiver vinculado a uma conta por senha, você poderá receber um link. "
+    flash("Se o endereço tiver uma conta, você vai receber um e-mail com o próximo passo. "
           "Confira também a pasta de spam.")
     return redirect(url_for("password_auth.forgot"), code=303)
 

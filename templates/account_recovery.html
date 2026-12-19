@@ -16,7 +16,7 @@
       <button type="submit" class="button primary">Salvar nova senha</button>
       <a href="{{ url_for('password_auth.forgot') }}">Solicitar outro link</a>
     {% else %}
-      <p>Informe o e-mail que cadastrou com a sua senha. Para contas Google ou Facebook, use a recuperação de acesso do próprio provedor.</p>
+      <p>Informe o e-mail da sua conta. Se ela entra com Google ou Facebook, o e-mail explica como voltar a entrar.</p>
       <label>E-mail de cadastro<input type="email" name="email" maxlength="254" autocomplete="email" required></label>
       <button type="submit" class="button primary">Solicitar link de recuperação</button>
     {% endif %}
