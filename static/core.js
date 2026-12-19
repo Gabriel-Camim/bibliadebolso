@@ -346,6 +346,8 @@ if (draw) {
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
       const communityLink = document.querySelector("#community-link");
       if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
+      const storyLink = document.querySelector("#story-link");
+      if (storyLink) storyLink.href = "/comunidade/stories/novo?versiculo=" + verse.verse_id;
       const friendLink = document.querySelector("#friend-link");
       if (friendLink) friendLink.href = "/comunidade/mensagens?versiculo=" + verse.verse_id;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante

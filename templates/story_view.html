@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{# Visualizador de stories: tela cheia, barras de progresso, toque à esquerda volta e à direita avança.
+   Sem JavaScript cada story tem endereço próprio (?s=) e as áreas de toque são links comuns. #}
+{% block title %}Stories de {{ owner.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='stories.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+{% set close_url = url_for('social.feed') %}
+<div class="st-view" data-stories data-start="{{ start }}" data-next="{{ next_url or '' }}" data-close="{{ close_url }}" data-mine="{{ '1' if mine else '' }}">
+  <div class="st-stage" role="region" aria-roledescription="stories" aria-label="Stories de {{ owner.name }}">
+    <div class="st-bars" aria-hidden="true">{% for s in stories %}<span class="{{ 'is-done' if loop.index0 < start }}"><i></i></span>{% endfor %}</div>
+    <header class="st-head">
+      <a class="st-who" href="{{ url_for('social.profile', handle=owner.handle) }}">{{ avatar(owner.user_id, owner.name, owner.av, 'sm') }}<span><strong>{{ owner.name }}</strong><small data-st-when>{{ stories[start].created|ago }}</small></span></a>
+      <button type="button" class="st-icon" data-st-pause aria-label="Pausar" hidden>{{ icon('pause', 18) }}</button>
+      <a class="st-icon" href="{{ close_url }}" aria-label="Fechar stories" data-st-close>{{ icon('close', 20) }}</a>
+    </header>
+    {% for s in stories %}
+    {% set i = loop.index0 %}
+    {% set prev_href = url_for('social.story_view', handle=owner.handle, s=stories[i - 1].id) if i > 0 else (prev_url or '') %}
+    {% set next_href = url_for('social.story_view', handle=owner.handle, s=stories[i + 1].id) if i + 1 < stories|length else (next_url or close_url) %}
+    <section class="st-slide st-k-{{ s.kind }}{{ ' st-bg-' ~ s.bg if s.kind == 'texto' }}" data-id="{{ s.id }}" data-kind="{{ s.kind }}" data-len="{{ (s.body|length) + ((s.verse.text|length) if s.verse else 0) }}"
+             data-seen="{{ '' if mine or s.seen else url_for('social.story_seen', story_id=s.id) }}" data-when="{{ s.created|ago }}"
+             aria-label="Story {{ i + 1 }} de {{ stories|length }}"{% if i != start %} hidden{% endif %}>
+      <div class="st-card{{ ' has-photo' if s.media_id }}{{ ' st-fit' if s.layout.fit }}">
+        {% set t = s.layout.t %}{% set v = s.layout.v %}
+        {% if s.media_id %}<img class="st-photo" src="{{ url_for('social.story_photo', story_id=s.id) }}" alt="{{ ('Foto de ' ~ owner.name) if (t or s.verse) else (s.body or ('Foto de ' ~ owner.name)) }}" {% if i != start %}loading="lazy"{% endif %}>{% endif %}
+        {% if s.kind == 'versiculo' and s.verse %}<figure class="st-verse{{ ' is-xlong' if s.verse.text|length > 300 else (' is-long' if s.verse.text|length > 170) }}{{ ' has-quotes' if '“' in s.verse.text }}"{% if v %} style="--x:{{ v.x }};--y:{{ v.y }};--s:{{ v.s }}"{% endif %}><blockquote><p>{{ s.verse.text }}</p></blockquote><figcaption>{{ s.verse.reference }}</figcaption></figure>{% endif %}
+        {% if s.body and t %}<p class="st-otext st-ot-{{ t.k }}{{ ' is-xlong' if s.body|length > 160 else (' is-long' if s.body|length > 90) }}" style="--x:{{ t.x }};--y:{{ t.y }};--s:{{ t.s }}">{{ s.body }}</p>
+        {% elif s.body and s.kind == 'texto' %}<p class="st-text{{ ' is-long' if s.body|length > 120 }}">{{ s.body }}</p>
+        {% elif s.body %}<p class="st-caption">{{ s.body }}</p>{% endif %}
+      </div>
+      <a class="st-tap st-tap-prev" href="{{ prev_href or url_for('social.story_view', handle=owner.handle, s=s.id) }}" aria-label="Story anterior" data-st-prev></a>
+      <a class="st-tap st-tap-next" href="{{ next_href }}" aria-label="Próximo story" data-st-next></a>
+      <footer class="st-foot">
+        {% if mine %}
+          <details class="st-viewers" data-st-hold>
+            <summary>{{ icon('users', 16) }} {% if s.viewers %}Visto por {{ s.viewers|length }}{% if s.amens %} · {{ s.amens }} Amém{% endif %}{% else %}Ninguém viu ainda{% endif %}</summary>
+            {% if s.viewers %}<ul>{% for v in s.viewers %}<li>{{ avatar(v.id, v.name, v.av, 'sm') }}<span>{% if v.handle %}<a href="{{ url_for('social.profile', handle=v.handle) }}">{{ v.name }}</a>{% else %}{{ v.name }}{% endif %}</span>{% if v.amen %}<b class="st-amen-tag">Amém</b>{% endif %}</li>{% endfor %}</ul>{% endif %}
+            <p class="st-meta">Para {{ audiences.get(s.audience, 'Amigos')|lower }} · sai do ar em {{ (s.left // 3600) if s.left >= 3600 else 'menos de 1' }} h</p>
+          </details>
+          <form method="post" action="{{ url_for('social.story_delete', story_id=s.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="st-pill" data-confirm="Apagar este story? Ele some para todos agora.">Apagar</button></form>
+          <a class="st-pill" href="{{ url_for('social.story_new') }}">{{ icon('plus', 14) }} Novo</a>
+        {% else %}
+          {% if can_reply %}<form class="st-reply" method="post" action="{{ url_for('social.story_reply', story_id=s.id) }}" data-st-reply>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="visually-hidden" for="st-reply-{{ s.id }}">Responder a {{ owner.name }}</label>
+            <input id="st-reply-{{ s.id }}" name="body" maxlength="500" autocomplete="off" placeholder="Responder a {{ owner.name.split(' ')[0] }}…" required>
+            <button class="st-icon" aria-label="Enviar resposta">{{ icon('send', 18) }}</button></form>{% endif %}
+          <form method="post" action="{{ url_for('social.story_amen', story_id=s.id) }}" data-st-amen><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="st-amen{{ ' is-on' if s.amened }}" aria-pressed="{{ 'true' if s.amened else 'false' }}">{{ icon('heart', 18) }}<span>Amém</span></button></form>
+          <details class="st-more" data-st-hold><summary aria-label="Mais opções">···</summary>
+            <form method="post" action="{{ url_for('social.flag', kind='story', target_id=s.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <input type="hidden" name="voltar" value="{{ url_for('social.feed') }}">
+              <label for="st-why-{{ s.id }}">Denunciar este story</label>
+              <select id="st-why-{{ s.id }}" name="reason">{% for key, label in reasons.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select>
+              <button class="st-pill">Enviar denúncia</button></form>
+          </details>
+        {% endif %}
+      </footer>
+    </section>
+    {% endfor %}
+    <p class="st-status visually-hidden" role="status" aria-live="polite" data-st-status></p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='stories.js') }}"></script>{% endblock %}

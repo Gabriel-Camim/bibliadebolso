@@ -432,7 +432,7 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
              "denuncia_ok": "A equipe analisou a sua denúncia e retirou o conteúdo. Obrigado por cuidar da comunidade.",
              "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
-             "hoje_amem": "disse Amém à sua reflexão de hoje"}
+             "hoje_amem": "disse Amém à sua reflexão de hoje", "story_amem": "disse Amém ao seu story"}
 
 
 @bp.get("/comunidade/avisos")

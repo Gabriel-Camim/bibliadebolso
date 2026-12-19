@@ -1,0 +1,16 @@
+{# Faixa de stories do topo do feed: criar, o seu (se houver), depois amigos e seguidos.
+   Anel dourado = tem story que você ainda não viu; anel cinza = já viu tudo. #}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% set me = community_me() %}
+<nav class="st-rail" aria-label="Stories">
+  <ul>
+    <li><a class="st-item" href="{{ url_for('social.story_new') }}">
+      <span class="st-face is-new"><span class="st-new-disc" aria-hidden="true">{{ icon('camera', 24) }}</span></span><span class="st-name">Novo story</span></a></li>
+    {% if story_rail.me %}<li><a class="st-item" href="{{ url_for('social.story_view', handle=story_rail.me.handle) }}" aria-label="Seu story, {{ story_rail.me.n }} no ar">
+      <span class="st-face is-mine">{{ avatar(me.user_id, me.name, me.avatar_version, 'lg') }}</span><span class="st-name">Seu story</span></a></li>{% endif %}
+    {% for p in story_rail.people %}<li><a class="st-item" href="{{ url_for('social.story_view', handle=p.handle) }}" aria-label="Story de {{ p.name }}{{ ', novo' if p.unseen }}">
+      <span class="st-face {{ 'is-unseen' if p.unseen else 'is-seen' }}">{{ avatar(p.user_id, p.name, p.av, 'lg') }}</span><span class="st-name">{{ p.name.split(' ')[0] }}</span></a></li>
+    {% endfor %}
+  </ul>
+</nav>

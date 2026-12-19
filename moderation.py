@@ -19,7 +19,7 @@ from core import get_db
 AUTO_HIDE = 3
 BAN_DAYS = {"1": "1 dia", "7": "7 dias", "30": "30 dias", "0": "Sem prazo"}
 # o que cada tipo de denúncia oculta: tabela e coluna de autor
-TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id")}
+TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id"), "story": ("stories", "user_id")}
 # o que uma pessoa suspensa ainda pode fazer
 _FREE = {"social.flag", "friends.block", "social.mute", "friends.age_page", "friends.notifications_page", "events.flag",
          "social.hoje_part", "social.report_profile"}
@@ -273,6 +273,13 @@ def admin_reports(db):
         elif r["kind"] == "reflexao":
             row = db.execute("SELECT substr(body,1,200) FROM daily_reflections WHERE id=?", (r["target_id"],)).fetchone()
             snippet = row[0] if row else ""
+        elif r["kind"] == "story":
+            row = db.execute("SELECT kind, body, verse_id, media_id FROM stories WHERE id=?", (r["target_id"],)).fetchone()
+            if row:
+                import corpus
+                verse = corpus.verse_by_id(row["verse_id"]) if row["verse_id"] else None
+                snippet = " · ".join(x for x in (verse["reference"] if verse else "", row["body"]) if x) or "(foto sem legenda)"
+                link = url_for("social.story_photo", story_id=r["target_id"]) if row["media_id"] else ""
         elif r["kind"] == "grupo":
             row = db.execute("SELECT name, slug FROM groups WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0], url_for("social.group", slug=row[1])) if row else ("", "")

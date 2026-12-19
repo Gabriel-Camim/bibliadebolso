@@ -33,7 +33,7 @@ ICON_HINT = {"max_mb": 15, "rec": "800 × 800", "min": "200 × 200", "ratio": "1
 UPLOAD_LIMIT = 48 * 1024 * 1024
 # Rotas que recebem fotos. Fora delas vale o teto de 1 MiB do site; sem esta lista o servidor recusava a capa
 # de uma comunidade com 1 MB e, atrás do proxy, o navegador ficava reenviando o formulário (o "loop" ao criar página).
-UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group", "social.new_album", "social.album_add"}
+UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group", "social.new_album", "social.album_add", "social.story_new"}
 POSTS_PER_DAY, COMMENTS_PER_DAY, GROUPS_PER_DAY = 30, 80, 3
 HANDLE_RE = re.compile(r"^[a-z0-9_]{3,24}$")
 PRIVACY = {"publica": "Pública: qualquer pessoa vê as publicações",
@@ -127,6 +127,7 @@ def init_social(db):
     moderation.init(db)
     hoje_social.init(db)
     timeline.init(db)
+    stories.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -494,8 +495,9 @@ def feed():
     ctx = _compose_context(db, user) if user else {"groups": []}
     people = friends.suggestions(db, user["id"], limit=3) if user else []
     prayers = timeline.open_prayers(db, user) if user and tab in ("todos", "amigos") and not before else None
+    story_rail = stories.rail(db, user) if user and tab in ("todos", "amigos") and not before and listing["page"] == 1 else None
     return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, quote=quote, reasons=REPORT_REASONS,
-                           section="feed", video_embed=video_embed, people=people, prayers=prayers, **ctx)
+                           section="feed", video_embed=video_embed, people=people, prayers=prayers, story_rail=story_rail, **ctx)
 
 
 @bp.post("/comunidade/publicar")
@@ -762,7 +764,7 @@ def delete_comment(comment_id):
 @login_required
 def flag(kind, target_id):
     gate()
-    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections"}.get(kind)
+    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
     flash("Denúncia recebida. Obrigado por cuidar da comunidade." if report(kind, target_id, request.form.get("reason"), request.form.get("note"))
@@ -834,7 +836,7 @@ def profile(handle):
     return render_template("social_profile.html", is_muted=is_muted, person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
                            social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos, albums=albums,
-                           open_profile=open_profile, journey=journey_box)
+                           open_profile=open_profile, journey=journey_box, story_count=stories.active_count(db, person["user_id"], user) if user else 0)
 
 
 @bp.post("/comunidade/u/<handle>/seguir")
@@ -1346,3 +1348,4 @@ import cite  # noqa: E402,F401  (citar o acervo do site no chat)
 import moderation  # noqa: E402  (denúncias para a equipe certa, suspensão e silenciar)
 import hoje_social  # noqa: E402  (o versículo do dia vivido com amigos e grupos)
 import timeline  # noqa: E402  (temas, menções, repostar, citar, enquetes e novidades por comunidade)
+import stories  # noqa: E402  (stories de 24 horas: foto, frase ou versículo)
