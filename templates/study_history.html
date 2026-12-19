@@ -6,7 +6,7 @@
 <section class="chat-archive" data-chat-archive>
   <a class="archive-return" href="{{ url_for('study.index') }}">← Estudo com IA</a>
   <h1>Histórico de estudos</h1>
-  <a href="{{ url_for('study.index') }}">Começar um estudo novo</a>
+  <a href="{{ url_for('study.index') }}">Abrir o Estudo com IA</a>
   <ul class="thread-list" data-thread-list>{% for chat in chats %}{{ row(chat) }}{% endfor %}</ul>
   <p class="empty-threads" data-empty-threads {% if chats %}hidden{% endif %}>Você ainda não tem conversas salvas.</p>
   {% if consented %}
