@@ -217,7 +217,11 @@ def _ensure_flusher():
                 time.sleep(0.1)
                 waited += 0.1
             app = _flusher["app"]
-            if app is None:          # nenhum app ativo (usado por testes para pausar o gravador)
+            if app is None:          # nenhum app ativo (testes desligam o gravador assim): o thread termina,
+                with _defer_lock:    # e o próximo defer_write começa outro. Sem isso, um gravador antigo
+                    if _flusher["app"] is None:      # continuava gravando no meio dos testes seguintes.
+                        _flusher["thread"] = None
+                        return
                 continue
             try:
                 with app.app_context():

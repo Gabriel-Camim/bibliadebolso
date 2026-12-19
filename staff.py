@@ -117,6 +117,7 @@ def forget(group_id=None, user_id=None):
     """Depois de mudar a equipe na mesma requisição, descarta o que estava guardado."""
     if has_request_context():
         flask_g.pop("_staff_perms", None)
+        flask_g.pop("_perms_map_memo", None)
 
 
 def can(db, group_id, user, perm):
@@ -198,6 +199,12 @@ def perms_map(db, user):
     """{group_id: permissões} de todos os grupos em que a pessoa é da equipe, numa consulta só (listas e feed)."""
     if not user:
         return {}
+    # O feed chama isto uma vez por bloco de publicações (fixadas, feed, citações, orações): em páginas de
+    # leitura a resposta vale para o pedido inteiro, em vez de uma ida ao banco por bloco.
+    from flask import g, has_request_context, request
+    keep = has_request_context() and request.method == "GET"
+    if keep and getattr(g, "_perms_map_memo", (None,))[0] == user["id"]:
+        return g._perms_map_memo[1]
     out = {}
     for r in db.execute("""SELECT group_id, role AS legacy, '' AS perms FROM group_members WHERE user_id=? AND role IN ('dono','mod')
                            UNION ALL
@@ -205,6 +212,8 @@ def perms_map(db, user):
                            WHERE s.user_id=? AND s.status='ativo'""", (user["id"], user["id"])):
         found = ALL if r["legacy"] == "dono" else LEGACY_MOD if r["legacy"] == "mod" else _split(r["perms"])
         out[r["group_id"]] = out.get(r["group_id"], frozenset()) | found
+    if keep:
+        g._perms_map_memo = (user["id"], out)
     return out
 
 
