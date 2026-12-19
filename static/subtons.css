@@ -9,24 +9,22 @@
   background-image:var(--sheen);border-color:var(--line-soft);
 }
 /* Listas de atalhos e itens clicáveis: no toque, o subtom dourado em vez do cinza chapado. */
-.quests a:hover,.ach-steps a:hover,.ach-cats a:hover,.mood-trails a:hover,.rp-book-lessons a:hover,.site-menu .menu-destinations a:hover {
+.quests a:hover,.ach-steps a:hover,.ach-cats a:hover,.mood-trails a:hover,.rp-book-lessons a:hover {
   background-color:var(--tone-gold);border-color:var(--line-gold);
 }
 
 /* Botões: o principal ganha volume (brilho em cima, peso embaixo); o secundário responde em dourado. */
-.button,.cart-fab,.cm-fab,.cw-go,.cw-primary,.d-cta.main,.d-send,.shop-launch[aria-current] {background-image:var(--gloss)}
+.button,.cart-fab,.cm-fab,.cw-go,.cw-primary,.d-cta.main,.d-send {background-image:var(--gloss)}
 .button.secondary,.button.ghost {background-image:var(--sheen)}
 .button.secondary:hover {background-color:var(--tone-gold-2);border-color:var(--gold)}
-.entry,.theme-toggle,.me-chip {background-image:var(--sheen)}
-.entry:hover {background-color:var(--tone-gold-2)}
+/* Topo: os ícones não têm moldura nem volume (site.css, "Casca do site"); "Entrar" ganha o brilho do botão principal. */
+.nav-account .entry {background-image:var(--gloss)}
 
 /* Estado ativo (abas, filtros, menu): mesma cor de antes, com volume em vez de bloco sólido. */
-.main-nav a[aria-current],.mobile-nav a[aria-current],.ag-filter a[aria-current],.mood-chip[aria-current="page"],
-.pn-nav a[aria-current="page"],.rp-book-list a[aria-current],.rp-contents nav a[aria-current],.site-menu .menu-group a[aria-current] {
+.ag-filter a[aria-current],.mood-chip[aria-current="page"],
+.pn-nav a[aria-current="page"],.rp-book-list a[aria-current],.rp-contents nav a[aria-current] {
   background-image:var(--gloss);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 4px 12px -6px color-mix(in srgb,var(--accent) 70%,transparent);
 }
-.main-nav {background-image:var(--sheen);border-color:var(--line-soft)}
-.main-nav a:hover:not([aria-current]) {background-color:var(--tone-gold-2)}
 
 /* Cabeçalho, rodapé e barra de abas: o fio da borda acende em dourado no meio e some nas pontas. */
 .masthead {border-bottom-color:transparent;background-image:var(--hairline);background-size:100% 1px;background-position:0 100%;background-repeat:no-repeat}
@@ -61,7 +59,6 @@ html {scrollbar-color:var(--line-2) transparent}
 /* Barra de abas do celular: o mesmo fio dourado do cabeçalho, por cima. */
 @media (max-width:63.99rem) {
   .tabbar {border-top-color:transparent;background-image:var(--hairline);background-size:100% 1px;background-position:0 0;background-repeat:no-repeat}
-  .tabbar a[aria-current] {background-image:var(--sheen);box-shadow:inset 0 0 0 1px var(--gold-wash)}
 }
 
 /* Comunidade: cartões de versículo, citação, filtros e descoberta recebem a mesma luz. */

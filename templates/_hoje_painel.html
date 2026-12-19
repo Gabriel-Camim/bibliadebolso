@@ -29,6 +29,8 @@
         </ol>
       </div>
       {% endif %}
+      {# Praticar saiu da barra do celular (cinco destinos no máximo): a entrada lógica é aqui, junto das missões. #}
+      <a class="hoje-practice" href="{{ url_for('journey.practice') }}">{{ icon('target',16) }} Mais para praticar: o Caminho e os jogos de memória</a>
       {% if state.bonus %}<p class="bonus-note done-badge">{{ icon('trophy',16) }} Bônus de +15 pontos garantido hoje.</p>{% endif %}
       {# Para quem não entrou, o convite fica onde o ganho é visível: ao lado das missões e dos pontos. #}
       {% if not g.user %}<div class="quest-join">

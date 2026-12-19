@@ -60,7 +60,11 @@ class FriendsTest(unittest.TestCase):
         self.assertIn("data-notif", home)
         self.assertIn('class="notif-badge" data-notif-badge>1<', home)
         self.assertLess(home.index('class="me-chip"'), home.index("data-notif"))      # o sino vem colado no chip de quem está logado
-        self.assertLess(home.index("data-notif"), home.index('class="main-nav"'))
+        # sino e conta ficam juntos no grupo da direita do topo, depois dos destinos
+        account = home.split('<div class="nav-account">', 1)[1].split('<details class="mobile-nav site-menu">', 1)[0]
+        self.assertIn('class="me-chip"', account)
+        self.assertIn("data-notif", account)
+        self.assertLess(home.index('class="main-nav"'), home.index("data-notif"))
         self.assertNotIn("data-notif", self.page(None, "/hoje"))
         panel = self.page("beto", "/comunidade/avisos/painel")
         self.assertIn("quer ser seu amigo", panel)

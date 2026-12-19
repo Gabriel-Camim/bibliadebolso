@@ -7,16 +7,22 @@
 {% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>
 {% if g.user and community_on() %}<script defer src="{{ url_for('static', filename='hoje_social.js') }}"></script>{% endif %}{% endblock %}
 {% block content %}
-<div class="page-head">
-  <div><span class="tag">{{ icon('calendar',14) }} {{ today.strftime('%d/%m/%Y') }}</span>
+{% set dias = ['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'] %}
+{% set meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'] %}
+{# Cabeçalho compacto: data, título e uma linha de apoio (só no computador). A jornada vira um link discreto:
+   a sequência já aparece no topo do site. #}
+<header class="screen-head hoje-head">
+  <div class="screen-head-main">
+    <p class="screen-meta"><time datetime="{{ today.isoformat() }}">{{ dias[today.weekday()] }}, {{ today.day }} de {{ meses[today.month - 1] }}</time></p>
     <h1>Hoje</h1>
-    <p>Um versículo, três pequenas missões e um minuto de oração. O suficiente para manter o hábito vivo.</p></div>
+    <p class="screen-lede screen-lede--wide">Um versículo, três pequenas missões e um minuto de oração.</p>
+  </div>
   {% if week %}
   {# Zerado não é conquista: só mostramos sequência e pontos quando existem. #}
-  <a class="button secondary hoje-journey" href="{{ url_for('journey.journey_page') }}">{{ icon('flame',17) }}
+  <a class="screen-action hoje-journey" href="{{ url_for('journey.journey_page') }}">{{ icon('flame',17) }}
     {%- if week.streak %} {{ week.streak }} dia{{ '' if week.streak==1 else 's' }} seguido{{ '' if week.streak==1 else 's' }} · {{ week.xp }} pts
     {%- elif week.xp %} Sua jornada · {{ week.xp }} pts{% else %} Sua jornada{% endif %}</a>{% endif %}
-</div>
+</header>
 {% include '_retro_invite.html' %}
 
 <div class="grid-2 hoje-grid">
@@ -27,18 +33,20 @@
       <p class="reference" id="daily-ref">{{ verse.reference }}</p>
       {% set in_trail = trail_for_verse(verse.book_code, verse.chapter, verse.verse) %}
       {% if in_trail %}<a class="trail-link" href="{{ url_for('reading_plans.detail', slug=in_trail[0].slug, day=in_trail[1]) }}">{{ icon('route',15) }} Este versículo está na trilha <strong>{{ in_trail[0].title }}</strong>, dia {{ in_trail[1] }}</a>{% endif %}
-      <div class="btn-row">
+      <div class="daily-actions">
         {% if g.user %}
           {% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
           {% else %}<button class="button primary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}
         {% endif %}
-        <button class="button secondary" type="button" data-speak="#daily-text, #daily-ref" data-speak-verse="{{ verse.id }}" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',17) }} Ouvir</button>
-        {% if g.user %}
-        <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
-          <button class="button secondary" type="submit">{{ icon('layers',17) }} Memorizar</button></form>{% endif %}
-        <button class="button secondary" type="button" data-share-sheet data-kind="Versículo do dia" data-verse="{{ verse.id }}" data-url="{{ url_for('bible.locate', verse_id=verse.id) }}" data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',17) }} Compartilhar</button>
-        <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar com a IA</a>
+        <div class="daily-tools">
+          <button class="daily-tool" type="button" data-speak="#daily-text, #daily-ref" data-speak-verse="{{ verse.id }}" data-speak-token="{{ speak_token(verse.text ~ '. ' ~ verse.reference) }}" aria-pressed="false" hidden>{{ icon('headphones',18) }} Ouvir</button>
+          {% if g.user %}
+          <form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
+            <button class="daily-tool" type="submit">{{ icon('layers',18) }} Memorizar</button></form>{% endif %}
+          <button class="daily-tool" type="button" data-share-sheet data-kind="Versículo do dia" data-verse="{{ verse.id }}" data-url="{{ url_for('bible.locate', verse_id=verse.id) }}" data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',18) }} Compartilhar</button>
+          <a class="daily-tool" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',18) }} Estudar com a IA</a>
+        </div>
       </div>
     </section>
     {% include "_ai_context.html" %}

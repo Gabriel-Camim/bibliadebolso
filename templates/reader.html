@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% block head %}<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)"><link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}">{% if g.user and community_on() %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}">{% endif %}<link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>
-{% if g.user and community_on() %}<script defer src="{{ url_for('static', filename='hoje_social.js') }}"></script>{% endif %}{% endblock %}
+{% block head %}<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)"><link rel="stylesheet" href="{{ url_for('static', filename='reader.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='reader_tools.js') }}"></script><script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>{% endblock %}
 {% block content %}
 <header class="reading-heading">
   <div class="reader-heading-copy">
@@ -29,7 +28,7 @@
 <div class="reading-desk">
   <section class="folio" aria-label="Versículo sorteado">
     <div class="folio-heading">
-      <h2 class="edition">{{ icon('book',18) }} Bíblia Sagrada</h2>
+      <h2 class="edition">{{ icon('book',17) }} Bíblia Sagrada</h2>
       <details class="appearance"><summary aria-label="Ajustar leitura"><span class="reader-aa" aria-hidden="true">Aa</span><span>Ajustar leitura</span></summary>
         <div class="appearance-controls"><label>Fonte<select id="reader-face">
           <option value="classic">Clássica</option><option value="serif">Serifada</option><option value="sans">Sem serifa</option>
@@ -43,9 +42,6 @@
       </div>
       <div class="reader-actions">
         <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
-        {% if not g.user or not g.user.disabled %}
-          <a class="button secondary" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',17) }} Marcar</a>
-        {% endif %}
         <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
         {% if g.user and is_daily %}{% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
         {% else %}<button class="button secondary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}{% endif %}
@@ -59,6 +55,7 @@
       <div class="verse-grid">
         <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
         <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
+        {% if not g.user or not g.user.disabled %}<a class="vt" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',20) }}<span>Marcar</span></a>{% endif %}
         <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
         {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id, _anchor='publicar') }}">{{ icon('users',20) }}<span>Na comunidade</span></a>{% endif %}
         <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
@@ -108,20 +105,8 @@
     </div>
   </section>
 
-  <aside class="hoje-home stack" id="hoje" aria-labelledby="hoje-home-title">
-    <h2 id="hoje-home-title" class="visually-hidden">Hoje</h2>
-    {% with read_anchor='reading', read_target='verse-text' %}{% include '_hoje_painel.html' %}{% endwith %}
-    <section class="card prayer">
-      <span class="tag">{{ icon('heart',14) }} {{ prayer.weekday }} · {{ prayer.title }}</span>
-      <p id="prayer-text">{{ prayer.text }}</p>
-      <a class="link-quiet hoje-room" href="{{ url_for('prayer.room') }}">Orar com calma na sala de oração</a>
-    </section>
-    <section class="card hoje-mood">
-      <h2>Como você está hoje?</h2>
-      <div class="mood-grid">{% for m in moods %}<a class="mood-chip" href="{{ url_for('journey.mood', slug=m[0]) }}"><span aria-hidden="true">{{ m[2] }}</span>{{ m[1] }}</a>{% endfor %}</div>
-      <a class="link-quiet" href="{{ url_for('helpme.home') }}">Passando por algo difícil? Ver passagens e uma oração para o seu momento</a>
-    </section>
-    {% if g.user and community_on() %}<div id="hoje-amigos" class="hoje-social-slot" data-hoje-social="{{ url_for('social.hoje_part') }}"></div>{% endif %}
+  <aside class="hoje-home" id="hoje" aria-label="Seu dia">
+    {% include '_hoje_resumo.html' %}
   </aside>
 </div>
 {% endblock %}

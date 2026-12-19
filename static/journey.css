@@ -1,10 +1,5 @@
 /* Jornada: Hoje, Praticar, Quiz, Humor, Memorizar e Jornada. Só usa variáveis de site.css. */
-.streak-chip {display:inline-flex;align-items:center;gap:.28rem;height:2.4rem;padding:0 .75rem;border:1px solid var(--line-2);border-radius:99px;background:var(--surface);color:var(--muted);font:700 .88rem/1 var(--sans);text-decoration:none;transition:border-color .18s,color .18s,background .18s}
-.streak-chip svg {flex:none}
-.streak-chip.is-lit {color:#c4571a;border-color:color-mix(in srgb,#e08a3a 55%,var(--line-2));background:color-mix(in srgb,#f4a340 14%,var(--surface))}
-:root[data-theme="night"] .streak-chip.is-lit {color:#ffb36b}
-.streak-chip:hover {border-color:var(--gold)}
-.streak-chip.is-lit svg {fill:color-mix(in srgb,#f4a340 55%,transparent)}
+/* .streak-chip: o desenho (ícone do topo, sem moldura) fica em site.css, junto do resto do topo. */
 .search-launch {text-decoration:none}
 
 .page-head {display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
@@ -164,7 +159,6 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
   .stat-row {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:48rem) {
-  .search-launch {display:none}
   .practice-more {grid-template-columns:minmax(0,1fr)}
   .hero-stats {grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
 }
@@ -217,13 +211,6 @@ button[data-speak][aria-pressed="true"] {background:var(--gold-soft);border-colo
 .quest-join .btn-row {display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
 
 /* ───── Rodada das conquistas: foguinho por estágio, mascotes, medalhas, conquistas e vitrine ───── */
-.streak-chip.is-lit {color:var(--flame);border-color:color-mix(in srgb,var(--flame) 45%,var(--line-2));background:var(--flame-soft)}
-.streak-chip.is-lit svg {fill:color-mix(in srgb,var(--flame) 35%,transparent)}
-.streak-chip[data-stage="labareda"],.streak-chip[data-stage="fogueira"] {box-shadow:0 0 0 2px var(--flame-soft)}
-.streak-chip[data-stage="lampada"],.streak-chip[data-stage="sarca"] {box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
-.streak-chip[data-stage="lampada"].is-lit,.streak-chip[data-stage="sarca"].is-lit {color:var(--gold-ink);border-color:var(--gold)}
-.streak-chip.is-pending {color:var(--flame);border-style:dashed}
-
 /* Mascotes: cores por personagem, sempre a partir dos tokens do tema. */
 .mascot {display:block;flex:none;overflow:visible}
 .mascot .glow {fill:transparent}

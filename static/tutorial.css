@@ -7,9 +7,6 @@
 .tutorial-launch:hover {background:#eadaae}
 .tutorial-question {display:grid;place-items:center;width:1.15rem;height:1.15rem;border:1.3px solid currentColor;border-radius:50%;font:700 .9rem/1 var(--sans)}
 @media(max-width:28rem) {
-  .nav-account {gap:.25rem}
-  .nav-account .entry {display:grid;place-items:center;width:2.55rem;height:2.65rem;padding:0}
-  .nav-account .entry span {display:none}
   .tutorial-launch {gap:.3rem;padding:.42rem .55rem}
 }
 @media(max-width:23rem) {

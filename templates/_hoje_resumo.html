@@ -1,0 +1,22 @@
+{# Resumo de Hoje no Início: só o que pede uma ação agora (as três missões e a trilha em andamento).
+   O resto do dia (oração, humor, desde ontem, amigos) fica na aba Hoje, para as duas telas não repetirem
+   o mesmo conteúdo. A missão "Ler" leva ao versículo desta própria página. #}
+<section class="hoje-glance" aria-labelledby="glance-title">
+  <header class="hoje-glance-head">
+    <div class="ring" style="--p:{{ (done * 100 / 3)|round|int }}"><strong>{{ done }}/3</strong></div>
+    <div>
+      <h2 id="glance-title">Missões de hoje</h2>
+      <p>{% if done == 3 %}Tudo feito. Até amanhã!
+      {%- elif week and week.streak %}{{ week.streak }} dia{{ '' if week.streak==1 else 's' }} seguido{{ '' if week.streak==1 else 's' }}. Complete as três e ganhe +15 pontos.
+      {%- else %}Complete as três e ganhe +15 pontos.{% endif %}</p>
+    </div>
+  </header>
+  <ul class="hoje-glance-list">
+    <li class="{{ 'is-done' if state.read }}" data-quest="read"><a href="#reading" data-scroll-to="verse-text"><span class="dot">{{ icon('check',13) }}</span>Ler o versículo do dia<span class="reward">+10</span></a></li>
+    <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',13) }}</span>Quiz do dia<span class="reward">até +35</span></a></li>
+    <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',13) }}</span>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}<span class="reward">+5</span></a></li>
+    {% if trail %}<li class="hoje-glance-trail"><a href="{{ url_for('reading_plans.detail', slug=trail.plan.slug, day=trail.day) }}"><span class="dot">{{ icon('route',13) }}</span><span>{{ 'Ver' if trail.read_today else 'Continuar' }} <strong>{{ trail.plan.title }}</strong>, dia {{ trail.day }}</span></a></li>{% endif %}
+  </ul>
+  {% if not g.user %}<p class="hoje-glance-join"><a href="{{ url_for('accounts.signup', next=request.path) }}">Crie uma conta</a> para guardar a sequência e os pontos.</p>{% endif %}
+  <a class="hoje-glance-more" href="{{ url_for('journey.hoje') }}">Oração, humor e o resto do seu dia em Hoje</a>
+</section>

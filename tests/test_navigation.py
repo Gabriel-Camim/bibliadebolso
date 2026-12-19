@@ -55,12 +55,21 @@ class NavigationTest(unittest.TestCase):
         self.assertIn('class="shop-launch"', page)
         tabbar = page.split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Comunidade</span>", tabbar)
-        self.assertIn("<span>Praticar</span>", tabbar)          # Praticar fica sempre na barra do celular
-        # sem comunidade, Praticar continua na barra
+        self.assertLessEqual(tabbar.count("<a "), 5)                  # no máximo cinco destinos no celular
+        # Com a Comunidade, Praticar sai da barra mas não some: fica no menu do celular (sem data-tab, que o esconderia),
+        # no topo do computador e dentro de Hoje; as telas de prática acendem a aba Hoje.
+        self.assertNotIn("<span>Praticar</span>", tabbar)
+        menu = page.split('class="menu-group menu-destinations"', 1)[1].split("</nav>", 1)[0]
+        self.assertRegex(menu, r'href="/praticar" data-nav="praticar" >Praticar</a>|href="/praticar" data-nav="praticar"\s*>Praticar')
+        self.assertIn('href="/praticar"', page.split('<main id="conteudo"', 1)[1])   # "Mais para praticar" em Hoje
+        practice = self.ana.get("/praticar").get_data(as_text=True).split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
+        self.assertRegex(practice, r'aria-current="page">\s*<svg[^>]*>.*?</svg><span>Hoje</span>')
+        # sem comunidade, Praticar volta para a barra
         self.set_community(False)
         tabbar = self.ana.get("/hoje").get_data(as_text=True).split('<nav class="tabbar"', 1)[1].split("</nav>", 1)[0]
         self.assertIn("<span>Praticar</span>", tabbar)
         self.assertNotIn("Comunidade", tabbar)
+        self.assertLessEqual(tabbar.count("<a "), 5)
 
     def test_community_keeps_the_site_tabbar(self):
         """No celular a pessoa nunca fica presa na comunidade: a barra do site continua, com a aba Comunidade marcada."""
