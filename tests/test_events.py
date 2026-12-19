@@ -384,3 +384,61 @@ class EventCalendarTest(EventsTest):
         self.enable()
         day = (datetime.now(BRT) + timedelta(days=5)).strftime("%Y-%m-%d")
         self.assertIn(f'value="{day}"', self.ana.get(f"/eventos/novo?data={day}").get_data(as_text=True))
+
+
+class CalendarNavigationTest(EventsTest):
+    """‹ › e Hoje não podem jogar a pessoa para o topo: sem JavaScript caem no calendário (#calendario); com JavaScript,
+    events.js troca só os blocos data-swap. O servidor garante a âncora, os blocos e o anúncio para leitor de tela."""
+
+    def test_month_links_land_on_the_calendar(self):
+        self.enable()
+        page = self.guest.get("/eventos?ver=calendario&mes=2027-03").get_data(as_text=True)
+        self.assertIn('id="calendario" data-swap="cal"', page)
+        self.assertIn('data-swap-announce="março de 2027: 0 eventos.', page)
+        self.assertIn('aria-live="polite" data-swap-live', page)
+        self.assertIn('href="/eventos?ver=calendario&amp;mes=2027-04#calendario"', page)
+        self.assertIn('href="/eventos?ver=calendario&amp;mes=2027-02#calendario"', page)
+        self.assertIn('href="/eventos?ver=calendario#calendario" data-swap-link data-swap-key="today"', page)
+        self.assertIn("data-swap-form", page)
+        self.assertIn("events.js", page)
+        # os filtros continuam nos links do mês
+        filtered = self.guest.get("/eventos?ver=calendario&mes=2027-03&cat=jovens").get_data(as_text=True)
+        self.assertIn("mes=2027-04", filtered)
+        self.assertRegex(filtered, r'href="/eventos\?[^"]*cat=jovens[^"]*mes=2027-04[^"]*#calendario"')
+
+    def test_agenda_month_links_land_on_the_calendar(self):
+        self.enable()
+        page = self.beto.get("/eventos/agenda?mes=2027-03").get_data(as_text=True)
+        self.assertIn('href="/eventos/agenda?mes=2027-04#calendario"', page)
+        self.assertIn('href="/eventos/agenda?mes=2027-02#calendario"', page)
+        self.assertIn('id="calendario"', page)
+        self.assertIn('data-swap="ag"', page)
+        self.assertIn("events.js", page)
+
+    def test_empty_month_points_to_the_next_event(self):
+        self.enable()
+        when = datetime.now(BRT) + timedelta(days=40)           # sempre em outro mês: o mês atual fica vazio
+        self.ana.post("/eventos/novo", data=self.form(category="jovens", date=when.strftime("%Y-%m-%d")))
+        page = self.guest.get("/eventos?ver=calendario").get_data(as_text=True)
+        self.assertIn("Nenhum evento", page)
+        self.assertIn(f"mes={when.strftime('%Y-%m')}&amp;dia={when.strftime('%Y-%m-%d')}#agenda", page)
+        self.assertIn(f"Próximo: {when.day} de", page)
+        # com um filtro que não acha nada, não há "Próximo", e o vazio oferece limpar os filtros
+        none = self.guest.get("/eventos?ver=calendario&cat=musica").get_data(as_text=True)
+        self.assertIn("Nenhum evento com esses filtros", none)
+        self.assertNotIn("Próximo:", none)
+        self.assertIn("Limpar filtros", none)
+
+    def test_filters_live_in_one_panel_with_labels(self):
+        self.enable()
+        page = self.beto.get("/eventos?ver=calendario&cat=jovens&modo=online").get_data(as_text=True)
+        self.assertIn('<details class="ev-filters"', page)
+        self.assertIn('data-ev-fcount data-swap="fcount">2<', page)    # contador no botão Filtros
+        for label in ("Tipo de evento<select", "Igreja<select", "Quem organiza<select", "Formato<select", "Nome do evento ou igreja<input"):
+            self.assertIn(label, page)
+        self.assertIn('name="meus"', page)
+        mapa = self.beto.get("/eventos").get_data(as_text=True)
+        self.assertIn('name="quando"', mapa)                         # "Quando" só no mapa
+        self.assertIn("data-ev-near", mapa)
+        self.assertIn("Minha agenda", mapa)
+        self.assertIn("Criar evento", mapa)

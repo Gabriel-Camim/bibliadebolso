@@ -353,7 +353,18 @@ def _month_view(db, args):
         start_day = today.day if (year, month) == (today.year, today.month) else 1
         agenda_days = [(first.date().replace(day=d), by_day[d]) for d in sorted(by_day) if d >= start_day]
     prev_m, next_m = first - timedelta(days=1), after
-    return {"title": f"{MONTH_NAMES[month - 1]} de {year}", "weeks": weeks, "dows": _DOW_SUN, "agenda": agenda_days, "chosen": chosen,
+    next_ev = None
+    if not rows:      # mês vazio: aponta o próximo dia com evento (com os mesmos filtros), em vez de deixar a pessoa clicando › às cegas
+        sql = _SELECT + " WHERE e.hidden=0 AND e.cancelled=0 AND e.starts_at>=? AND e.starts_at<?"
+        sql, params = _filters(sql, [max(int(after.timestamp()), int(datetime.combine(today, datetime.min.time(), BRT).timestamp())),
+                                     int(after.timestamp()) + 400 * 86400], args)
+        ahead = _by_place(db.execute(sql + " ORDER BY e.starts_at LIMIT 300", params).fetchall(), args)
+        if ahead:
+            d = datetime.fromtimestamp(ahead[0]["starts_at"], BRT).date()
+            if d.year <= today.year + 3:
+                next_ev = {"iso": d.isoformat(), "month": f"{d.year}-{d.month:02d}",
+                           "label": f"{d.day} de {MONTH_NAMES[d.month - 1]}" + (f" de {d.year}" if d.year != year else "")}
+    return {"next_ev": next_ev, "title": f"{MONTH_NAMES[month - 1]} de {year}", "weeks": weeks, "dows": _DOW_SUN, "agenda": agenda_days, "chosen": chosen,
             "chosen_past": bool(chosen and chosen < today), "count": len(rows),
             "prev": f"{prev_m.year}-{prev_m.month:02d}", "next": f"{next_m.year}-{next_m.month:02d}",
             "this": f"{today.year}-{today.month:02d}", "month": f"{year}-{month:02d}", "is_this": (year, month) == (today.year, today.month),

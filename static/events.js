@@ -43,9 +43,9 @@
     const frame = Object.assign(document.createElement("iframe"), {src: box.dataset.embed + "?autoplay=1", allow: "autoplay; encrypted-media; picture-in-picture; fullscreen", allowFullscreen: true, title: "Transmissão"});
     box.replaceChildren(frame);
   });
-  // Calendário: trocar um filtro já aplica (o botão Filtrar fica para o campo de cidade e para quem está sem JS)
+  // Calendário: trocar um filtro já aplica, sem recarregar (o botão Aplicar fica para quem está sem JS e para fechar o painel)
   const auto = document.querySelector("[data-ev-autosubmit]");
-  if (auto) auto.addEventListener("change", e => { if (e.target.matches("select")) auto.requestSubmit ? auto.requestSubmit() : auto.submit(); });
+  if (auto) auto.addEventListener("change", e => { if (e.target.matches("select, input[type=checkbox]")) auto.requestSubmit ? auto.requestSubmit() : auto.submit(); });
   if (!root || !window.maplibregl) return;
 
   const mode = root.dataset.mode;
@@ -194,4 +194,109 @@
     const wanted = fold(filter.value.trim());
     filter.closest("form").querySelectorAll(".ev-friend-list li").forEach(li => { li.hidden = !!wanted && !fold(li.dataset.name || "").includes(wanted); });
   });
+})();
+
+// Calendário e Minha agenda sem recarregar a página: ‹ › Hoje, dias, filtros e "Limpar" buscam a página nova por fetch e trocam
+// só os blocos marcados com data-swap. A URL muda (voltar/avançar funcionam), o scroll fica onde estava, o foco volta para o
+// botão equivalente e o mês novo é anunciado para leitores de tela. Sem JavaScript os links levam direto ao calendário (#calendario).
+(() => {
+  if (!document.querySelector("[data-swap-announce]") || !window.fetch || !window.DOMParser || !history.pushState) return;
+  const live = document.querySelector("[data-swap-live]");
+  const form = document.querySelector("form[data-swap-form]");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ctl = null;
+  const sameDoc = url => { const u = new URL(url, location.href); return u.origin === location.origin && u.pathname === location.pathname; };
+
+  async function go(url, {push = true, key = "", to = ""} = {}) {
+    if (ctl) ctl.abort();
+    ctl = new AbortController();
+    const regions = [...document.querySelectorAll("[data-swap]")];
+    regions.forEach(el => el.setAttribute("aria-busy", "true"));
+    try {
+      const r = await fetch(url, {signal: ctl.signal, credentials: "same-origin", headers: {Accept: "text/html"}});
+      if (!r.ok || !sameDoc(r.url)) throw new Error("http");
+      const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+      const y = window.scrollY;
+      for (const el of document.querySelectorAll("[data-swap]")) {
+        const fresh = doc.querySelector(`[data-swap="${el.dataset.swap}"]`);
+        if (fresh) el.replaceWith(document.importNode(fresh, true));
+      }
+      // Campos do formulário de filtros acompanham a página nova (menos o que a pessoa está digitando agora).
+      const freshForm = doc.querySelector("form[data-swap-form]");
+      if (form && freshForm) for (const el of form.elements) {
+        if (!el.name || el === document.activeElement) continue;
+        const twin = freshForm.elements.namedItem(el.name);
+        if (!twin || twin instanceof RadioNodeList) continue;
+        if (el.type === "checkbox") el.checked = twin.checked; else el.value = twin.value;
+      }
+      if (doc.title) document.title = doc.title;
+      if (push) history.pushState({swap: true}, "", url);
+      window.scrollTo(0, y);
+      const region = document.querySelector("[data-swap-announce]");
+      if (live && region) { live.textContent = ""; setTimeout(() => { live.textContent = region.dataset.swapAnnounce; }, 60); }
+      // Foco: no botão equivalente (‹ continua em ‹), senão no título do mês; "dia" leva à lista do dia.
+      const target = to ? document.getElementById(to) : null;
+      if (target) {
+        const heading = target.querySelector("h2[tabindex]") || target;
+        heading.focus({preventScroll: true});
+        const top = target.getBoundingClientRect().top;
+        if (top < 70 || top > innerHeight * 0.7) target.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "start"});
+      } else if (key) {
+        const same = document.querySelector(`[data-swap-key="${CSS.escape(key)}"]`) || document.querySelector('[data-swap-key="title"]');
+        if (same) same.focus({preventScroll: true});
+      }
+    } catch (e) {
+      if (e.name !== "AbortError") location.assign(url);
+    } finally {
+      document.querySelectorAll("[aria-busy]").forEach(el => el.removeAttribute("aria-busy"));
+    }
+  }
+
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-swap-link]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !sameDoc(a.href)) return;
+    e.preventDefault();
+    go(a.href, {key: a.dataset.swapKey || "", to: a.dataset.swapTo || ""});
+  });
+
+  if (form) {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const q = new URLSearchParams();
+      for (const [k, v] of new FormData(form)) if (String(v).trim()) q.append(k, v);
+      const details = form.querySelector("details[open]");
+      go(`${form.action}?${q}`, {});
+      // "Aplicar" fecha o painel; trocar um campo mantém o painel aberto para escolher outro.
+      if (e.submitter && e.submitter.matches(".ev-apply") && details) details.open = false;
+    });
+  }
+
+  history.replaceState({swap: true}, "", location.href);
+  addEventListener("popstate", e => { if (e.state && e.state.swap) go(location.href, {push: false}); });
+})();
+
+// Mapa: o contador do botão Filtros e o "Limpar" acompanham as escolhas (o mapa recarrega os pinos sozinho).
+(() => {
+  const form = document.querySelector("form[data-ev-filters]");
+  if (!form) return;
+  const badge = form.querySelector("[data-ev-fcount]"), clear = form.querySelector("[data-ev-clear]");
+  const update = () => {
+    let n = 0;
+    for (const el of form.querySelectorAll(".ev-panel [name]")) n += el.type === "checkbox" ? el.checked : !!el.value.trim();
+    if (badge) { badge.hidden = !n; badge.firstChild.textContent = n; badge.querySelector(".visually-hidden").textContent = n === 1 ? " ativo" : " ativos"; }
+    if (clear) clear.hidden = !n && !form.querySelector("input[type=hidden][name=local]");
+  };
+  form.addEventListener("change", update);
+  form.addEventListener("input", update);
+})();
+
+// Painel de filtros: Esc, toque fora ou "Ver no mapa" fecham e devolvem o foco ao botão Filtros.
+(() => {
+  const box = document.querySelector("details.ev-filters");
+  if (!box) return;
+  const close = () => { if (!box.open) return; box.open = false; box.querySelector("summary").focus({preventScroll: true}); };
+  box.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); close(); } });
+  box.addEventListener("click", e => { if (e.target.closest("[data-ev-close]")) close(); });
+  document.addEventListener("click", e => { if (box.open && !box.contains(e.target)) box.open = false; });
+  box.addEventListener("toggle", () => { if (box.open) { const first = box.querySelector(".ev-panel input, .ev-panel select"); if (first && matchMedia("(pointer:fine)").matches) first.focus({preventScroll: true}); } });
 })();
