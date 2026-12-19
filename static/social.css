@@ -567,8 +567,8 @@
 .ch-people li { display: flex; gap: .6rem; align-items: center; } .ch-people span { display: grid; } .ch-people a { color: var(--ink); font-weight: 650; text-decoration: none; } .ch-people small { color: var(--muted); font-size: .82rem; }
 .ch-links li { display: flex; justify-content: space-between; gap: .5rem; } .ch-links a { color: var(--ink); font-weight: 600; } .ch-links small { color: var(--muted); font-size: .82rem; }
 .ch-admin { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; }
-.ch-list a { display: flex; gap: .8rem; align-items: center; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
-.ch-list a:hover { border-color: var(--gold); } .ch-list span { display: grid; gap: .1rem; } .ch-list b { font: 400 1.2rem/1.25 var(--serif); } .ch-list small { color: var(--muted); font-size: .84rem; }
+.ch-list > li > a { display: flex; gap: .8rem; align-items: center; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); color: var(--ink); text-decoration: none; }
+.ch-list > li > a:hover { border-color: var(--gold); } .ch-list span { display: grid; gap: .1rem; } .ch-list b { font: 400 1.2rem/1.25 var(--serif); } .ch-list small { color: var(--muted); font-size: .84rem; }
 .ch-svc { display: grid; padding: .6rem 0; border-bottom: 1px solid var(--line); }
 .ch-svc label { display: grid; gap: .25rem; font-size: .82rem; }
 .ch-similar { margin-top: .8rem; padding: .9rem 1rem; border-radius: .9rem; border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--line)); background: color-mix(in srgb, var(--gold-soft) 35%, var(--surface)); }
@@ -771,3 +771,152 @@
 .form-errors p { margin: 0; font-weight: 650; } .form-errors ul { margin: .4rem 0 0; padding-left: 1.2rem; } .form-errors .pe-hint { font-weight: 400; margin-top: .4rem; }
 .draft-note { margin: 0; padding: .6rem .9rem; border-radius: .8rem; background: color-mix(in srgb, var(--gold-soft) 30%, var(--surface)); font-size: .9rem; }
 .linklike { border: 0; background: none; padding: 0; font: inherit; font-weight: 650; color: var(--gold-ink); text-decoration: underline; cursor: pointer; }
+
+/* ───────── Comunidade · refino (dez/2026) ─────────
+   Um nível de navegação, menos caixas. No celular o topo da comunidade é uma linha de título com ícones e uma faixa
+   de abas sublinhadas (sem caixa). As páginas de cada aba começam por um cabeçalho compacto e vão direto à ferramenta
+   principal; filtros secundários ficam numa folha que só abre quando pedida; estados vazios dizem o que fazer. */
+@media (max-width: 48rem) {
+  .cm > .cm-top { display: block; margin: 0 0 1.1rem; }
+  .cm-top .cm-mhead { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0 0 .15rem; min-height: 2.75rem; }
+  .cm-top .cm-mtitle { font: 400 1.55rem/1.1 var(--serif); letter-spacing: -.01em; color: var(--ink); text-decoration: none; }
+  .cm-top .cm-mine { display: flex; gap: .1rem; margin-right: -.4rem; }
+  .cm-top .cm-mine a { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; min-width: 0; min-height: 0; padding: 0; border-radius: 50%; color: var(--ink-2); background: none; }
+  .cm-top .cm-mine a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  .cm-top .cm-mine a[aria-current] { color: var(--gold-ink); background: color-mix(in srgb, var(--gold) 16%, transparent); }
+  .cm-top .cm-mine a svg, .cm-top .cm-mine .av { width: 21px; height: 21px; font-size: .62rem; }
+  .cm-top .cm-mine a[aria-current] .av { box-shadow: 0 0 0 2px var(--gold); }
+  .cm-top .cm-mine .cm-badge { position: absolute; top: .2rem; right: .15rem; left: auto; margin: 0; min-width: 1.05rem; height: 1.05rem; padding: 0 .25rem; font-size: .6rem; box-shadow: 0 0 0 2px var(--bg, #fff); }
+  .cm-top .cm-enter { font: 650 .9rem/1 var(--sans); color: var(--gold-ink); text-decoration: none; padding: .7rem .2rem; }
+  .cm-strip { position: relative; display: flex; justify-content: space-between; gap: .9rem; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); padding: 0; margin: 0; background: none; border-radius: 0; }
+  .cm-strip::-webkit-scrollbar { display: none; }
+  .cm-strip[data-more="end"] { mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .cm-strip[data-more="start"] { mask-image: linear-gradient(90deg, transparent, #000 15%); }
+  .cm-strip[data-more="both"] { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .cm-strip a { position: relative; flex: none; display: flex; align-items: center; min-height: 2.75rem; padding: 0 .05rem; color: var(--muted); text-decoration: none; font: 600 .9rem/1 var(--sans); white-space: nowrap; }
+  .cm-strip a:hover { color: var(--ink); }
+  .cm-strip a[aria-current] { color: var(--ink); }
+  .cm-strip a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px 2px 0 0; background: var(--gold); }
+  :root[data-theme="night"] .cm-strip a[aria-current] { color: var(--gold-ink); }
+  /* Segundo nível (abas dentro de uma tela: Início, Amigos, Avisos...): fichas pequenas, para não parecer uma segunda
+     barra de abas igual à de cima. */
+  body[data-view="social.feed"] .tl-top { border-bottom: 0; }
+  .cm-main .tl-tabs, .cm-main .sp-subtabs { gap: .4rem; padding: .1rem 0 .3rem; border-bottom: 0; }
+  .cm-main .sp-subtabs a { margin: 0; border: 0; color: var(--ink-2); }
+  .cm-main .tl-tabs a, .cm-main .tl-tabs button, .cm-main .sp-subtabs a { flex: none; padding: .6rem .85rem; border-radius: 999px; font-size: .85rem; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .cm-main .tl-tabs [aria-current="page"], .cm-main .tl-tabs [aria-selected="true"], .cm-main .sp-subtabs a[aria-current="page"], :root[data-theme="night"] .cm-main .sp-subtabs a[aria-current="page"] { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); box-shadow: inset 0 0 0 1px var(--gold); }
+  .cm-main .tl-tabs [aria-current="page"]::after, .cm-main .tl-tabs [aria-selected="true"]::after { content: none; }
+}
+
+/* Cabeçalho compacto das páginas da comunidade: título, uma linha de contexto e, à direita, a ação da página como link
+   discreto (a ação principal da tela é a busca ou a lista, não o cadastro). */
+.cm-main .sp-pagehead.cm-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 1rem; }
+.cm-main .cm-head > div { display: contents; }
+.cm-main .cm-head h1 { grid-column: 1; grid-row: 1; }
+.cm-main .cm-head .lead { grid-column: 1 / -1; grid-row: 2; }
+.cm-main .cm-head > :not(div) { grid-column: 2; grid-row: 1; }
+.cm-main .cm-head h1 { margin: 0; }
+.cm-main .cm-head .lead { margin: .3rem 0 0; color: var(--ink-2); font-size: .98rem; }
+.cm-headact { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.5rem; padding: 0 .95rem; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink); text-decoration: none; font: 650 .86rem/1 var(--sans); white-space: nowrap; }
+.cm-headact:hover { border-color: var(--gold); }
+.cm-headact svg { color: var(--gold-ink); }
+@media (max-width: 48rem) {
+  .cm-main .sp h1 { font-size: 1.75rem; }
+  .cm-main .cm-head .lead { font-size: .9rem; color: var(--muted); }
+  .cm-headact { min-height: 2.4rem; padding: 0 .8rem; font-size: .82rem; }
+}
+
+/* Estado vazio: texto e próximo passo, sem caixa tracejada. */
+.cm-main .sp-empty { border: 0; border-radius: 0; padding: 1.25rem 0; color: var(--muted); font-size: .95rem; }
+.cm-empty { list-style: none; display: grid; gap: .35rem; justify-items: start; padding: 1.6rem 0 1rem; border-top: 1px solid var(--line); }
+.cm-empty p { margin: 0; color: var(--ink-2); line-height: 1.55; max-width: 46ch; }
+.cm-empty .cm-empty-t { font: 400 1.3rem/1.25 var(--serif); color: var(--ink); }
+.cm-empty .cm-empty-act { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+
+/* Igrejas: um campo de busca com o botão dentro, fichas numa linha e a folha de filtros. */
+.cd .cd-search { gap: 0; }
+.cd .cd-q { position: relative; display: flex; align-items: center; gap: .55rem; padding: .2rem .25rem .2rem .9rem; border: 1px solid var(--line-2); border-radius: 999px; background: var(--surface); color: var(--muted); }
+.cd .cd-q:focus-within { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 22%, transparent); }
+.cd .cd-q svg { flex: none; }
+.cd .cd-q input { flex: 1; min-width: 0; min-height: 2.4rem !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--ink); font: 500 .95rem/1.2 var(--sans); outline: none; text-overflow: ellipsis; }
+.cd .cd-go { flex: none; min-height: 2.3rem; padding: 0 .85rem; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--gold) 18%, transparent); color: var(--ink); font: 650 .88rem/1 var(--sans); cursor: pointer; }
+.cd .cd-go:hover { background: color-mix(in srgb, var(--gold) 30%, transparent); }
+.cd .cd-chips { gap: .4rem; margin-top: -.25rem; }
+@media (max-width: 48rem) { .cd .cd-chips { margin-right: -1rem; padding-right: 1rem; } }
+.cd .cd-chips a, .cd-filterbtn { min-height: 2.3rem; padding: 0 .85rem; border: 1px solid transparent; background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink-2); font: 600 .86rem/1 var(--sans); box-shadow: none; }
+.cd .cd-chips a:hover, .cd-filterbtn:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.cd .cd-chips a[aria-current] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); box-shadow: none; }
+.cd-filterbtn { flex: none; display: inline-flex; align-items: center; gap: .4rem; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.cd-filterbtn svg { color: var(--gold-ink); }
+.cd-filterbtn b { display: inline-grid; place-items: center; min-width: 1.15rem; height: 1.15rem; padding: 0 .3rem; border-radius: 999px; background: var(--gold); color: #1b1a14; font: 700 .7rem/1 var(--sans); }
+.cd-sheet { width: min(26rem, calc(100vw - 2rem)); margin: auto; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: 1.2rem; background: var(--surface); color: var(--ink); box-shadow: 0 24px 60px rgba(20, 14, 6, .3); }
+.cd-sheet:popover-open { display: grid; gap: .85rem; }
+.cd-sheet::backdrop { background: rgba(18, 13, 6, .45); }
+.cd-sheet header { display: flex; align-items: center; justify-content: space-between; }
+.cd-sheet h2 { margin: 0 !important; font: 400 1.35rem/1.2 var(--serif) !important; }
+.cd-sheet label { display: grid; gap: .35rem; font: 600 .86rem/1.2 var(--sans); color: var(--ink-2); }
+.cd-sheet select { width: 100%; min-height: 2.9rem; }
+.cd-sheet footer { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; margin-top: .2rem; }
+.cd-sheet footer a { color: var(--ink-2); font-weight: 600; }
+.cd-x { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-right: -.5rem; border: 0; border-radius: 50%; background: none; color: var(--ink-2); cursor: pointer; }
+.cd-x:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+@media (max-width: 48rem) {
+  .cd-sheet { width: 100%; max-width: none; margin: auto 0 0; padding-bottom: calc(1.2rem + env(safe-area-inset-bottom)); border-radius: 1.2rem 1.2rem 0 0; border-width: 1px 0 0; }
+  .cd-sheet:popover-open { animation: cd-up .22s ease-out; }
+  .cd-sheet footer .button { flex: 1; }
+}
+@keyframes cd-up { from { transform: translateY(1.5rem); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cd-sheet:popover-open { animation: none; } }
+/* Sem suporte a popover, a folha aparece no lugar, como parte do formulário. */
+@supports not selector(:popover-open) { .cd-sheet { position: static; width: auto; margin: .6rem 0 0; box-shadow: none; } .cd-filterbtn, .cd-x { display: none; } }
+
+/* Lista do diretório: linhas separadas por fio, sem um cartão com borda para cada igreja. */
+.cd .cd-list { gap: 0; }
+.cd .cd-list > li:not(.cm-empty) + li { border-top: 1px solid var(--line); }
+.cd .cd-list > li > a { padding: .95rem .2rem; border: 0; border-radius: .6rem; background: none; }
+.cd .cd-list > li > a:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.cd > h2 { margin: .8rem 0 -.4rem; font: 650 .82rem/1.3 var(--sans); color: var(--muted); letter-spacing: .01em; }
+.cd-add { margin: .2rem 0 0; padding-top: .9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
+.cd-add a { color: var(--gold-ink); font-weight: 650; }
+
+/* Comunidades e páginas: título no mesmo tamanho das outras abas e a busca de Descobrir sem caixa em volta. */
+body[data-view="social.groups"] .tl-top.is-plain h1 { margin: 0; }
+body[data-view="social.groups"] .tl-titlerow { align-items: center; }
+body[data-view="social.groups"] .tl-filter { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; gap: .55rem; }
+body[data-view="social.groups"] .tl-filter .tl-search { background: var(--surface); border-color: var(--line-2); padding-block: .6rem; }
+body[data-view="social.groups"] .tl-chip { border-color: transparent; background: color-mix(in srgb, var(--ink) 5%, transparent); min-height: 2.3rem; }
+body[data-view="social.groups"] .tl-chip:has(input:checked) { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--ink); }
+@media (max-width: 48rem) {
+  .cm-main .tl-top h1, body[data-view="social.groups"] .tl-top h1 { font-size: 1.75rem; }
+  body[data-view="social.groups"] .tl-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; }
+  body[data-view="social.groups"] .tl-chips::-webkit-scrollbar { display: none; }
+  body[data-view="social.groups"] .tl-chip { flex: none; white-space: nowrap; }
+}
+body[data-view="social.groups"] .tl-titlerow .tl-mini.is-gold { min-height: 2.5rem; padding: 0 .95rem; border: 1px solid var(--line-2); background: none; background-image: none; color: var(--ink); box-shadow: none; }
+body[data-view="social.groups"] .tl-titlerow .tl-mini.is-gold svg { color: var(--gold-ink); }
+body[data-view="social.groups"] .tl-titlerow .tl-mini.is-gold:hover { border-color: var(--gold); }
+@media (max-width: 48rem) { body[data-view="social.groups"] .tl-sec { margin-top: .9rem; } }
+@media (max-width: 48rem) {
+  body[data-view="social.groups"] .tl-filter-row:first-child { flex-wrap: wrap; }
+  body[data-view="social.groups"] .tl-filter .tl-search:not(.is-loc) { flex: 1 1 100%; }
+  body[data-view="social.groups"] .tl-filter .tl-search.is-loc { flex: 1 1 0; }
+  body[data-view="social.groups"] .tl-filter-row > .tl-mini { flex: none; width: auto; min-height: 2.75rem; padding: 0 1.1rem; }
+}
+
+/* Cursos: o atalho "Concluídos" no cabeçalho, com a contagem. */
+.cm-count { display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; padding: 0 .3rem; border-radius: 999px; background: color-mix(in srgb, var(--gold) 22%, transparent); color: var(--ink); font: 700 .7rem/1 var(--sans); }
+.cr-catalog .cr-chips { margin-top: -.25rem; }
+
+/* Editor de publicação recolhido no celular (social.js marca data-collapsible; abre ao primeiro toque). */
+@media (max-width: 48rem) {
+  .tl-composer[data-collapsible]:not(.is-open) .tl-c-top, .tl-composer[data-collapsible]:not(.is-open) .tl-c-bar { display: none; }
+  .tl-composer[data-collapsible]:not(.is-open) { align-items: center; }
+  .tl-composer[data-collapsible]:not(.is-open) .tl-plain, .tl-composer[data-collapsible]:not(.is-open) .tl-ed { min-height: 0 !important; height: auto; max-height: 2.9rem; overflow: hidden; padding: .7rem 1rem !important; border: 1px solid var(--line-2) !important; border-radius: 999px !important; background: var(--surface) !important; font-size: .95rem; resize: none; }
+}
+/* Ordem e período: dois seletores pequenos alinhados à direita, em vez de dois campos de largura total. */
+@media (max-width: 48rem) {
+  .cm-main .sp-col > .sp-listbar { width: auto; margin: -.3rem 0 -.4rem auto; justify-content: flex-end; gap: .2rem; }
+  .cm-main .sp-listbar label { flex: none; }
+  .cm-main .sp-listbar select { width: auto !important; min-height: 2.5rem; border-color: transparent; background-color: transparent; color: var(--muted); font-size: .84rem; }
+  .cm-main .sp-listbar select:hover, .cm-main .sp-listbar select:focus-visible { color: var(--ink); background-color: color-mix(in srgb, var(--ink) 5%, transparent); }
+}

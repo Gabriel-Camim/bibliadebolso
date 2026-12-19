@@ -126,3 +126,24 @@
 
 // Barra de ordem e período: troca de opção já aplica o filtro
 document.querySelectorAll('select[data-autosubmit]').forEach(select => select.addEventListener('change', () => select.form.submit()));
+
+// Faixa de abas da comunidade no celular: se as abas não couberem, a aba aberta é trazida para a vista
+// (só rolagem lateral da faixa; a página não se mexe).
+document.querySelectorAll('[data-cm-strip]').forEach(strip => {
+  const on = strip.querySelector('[aria-current="page"]');
+  if (on && strip.scrollWidth > strip.clientWidth) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+  const edge = () => { strip.dataset.more = strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 2 ? (strip.scrollLeft > 2 ? 'both' : 'end') : (strip.scrollLeft > 2 ? 'start' : ''); };
+  edge(); strip.addEventListener('scroll', edge, {passive: true});
+});
+
+// Editor de publicação no celular: começa como uma linha ("O que Deus tem falado com você?") e mostra onde publicar,
+// tipo, anexos e o botão Publicar ao primeiro toque. Uma vez aberto, fica aberto. Sem JavaScript, fica sempre aberto.
+document.querySelectorAll('form.tl-composer').forEach(form => {
+  const open = () => form.classList.add('is-open');
+  const text = form.querySelector('textarea');
+  if (location.hash === '#' + form.id || (text && text.value.trim()) || form.querySelector('[data-verse-card], [data-quote-card]')) open();
+  form.dataset.collapsible = '';
+  form.addEventListener('focusin', open);
+  form.addEventListener('pointerdown', open);
+  window.addEventListener('hashchange', () => { if (location.hash === '#' + form.id) open(); });
+});
