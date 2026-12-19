@@ -23,7 +23,7 @@
              data-seen="{{ '' if mine or s.seen else url_for('social.story_seen', story_id=s.id) }}" data-when="{{ s.created|ago }}"
              aria-label="Story {{ i + 1 }} de {{ stories|length }}"{% if i != start %} hidden{% endif %}>
       <div class="st-card">
-        {% if s.kind == 'foto' and s.media_id %}<img class="st-photo" src="{{ url_for('social.media', media_id=s.media_id) }}" alt="{{ s.body or ('Foto de ' ~ owner.name) }}" {% if i != start %}loading="lazy"{% endif %}>
+        {% if s.kind == 'foto' and s.media_id %}<img class="st-photo" src="{{ url_for('social.story_photo', story_id=s.id) }}" alt="{{ s.body or ('Foto de ' ~ owner.name) }}" {% if i != start %}loading="lazy"{% endif %}>
           {% if s.body %}<p class="st-caption">{{ s.body }}</p>{% endif %}
         {% elif s.kind == 'texto' %}<p class="st-text{{ ' is-long' if s.body|length > 120 }}">{{ s.body }}</p>
         {% elif s.verse %}<figure class="st-verse"><blockquote><p>{{ s.verse.text }}</p></blockquote><figcaption>{{ s.verse.reference }}</figcaption></figure>

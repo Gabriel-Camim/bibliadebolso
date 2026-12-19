@@ -273,6 +273,13 @@ def admin_reports(db):
         elif r["kind"] == "reflexao":
             row = db.execute("SELECT substr(body,1,200) FROM daily_reflections WHERE id=?", (r["target_id"],)).fetchone()
             snippet = row[0] if row else ""
+        elif r["kind"] == "story":
+            row = db.execute("SELECT kind, body, verse_id, media_id FROM stories WHERE id=?", (r["target_id"],)).fetchone()
+            if row:
+                import corpus
+                verse = corpus.verse_by_id(row["verse_id"]) if row["verse_id"] else None
+                snippet = " · ".join(x for x in (verse["reference"] if verse else "", row["body"]) if x) or "(foto sem legenda)"
+                link = url_for("social.story_photo", story_id=r["target_id"]) if row["media_id"] else ""
         elif r["kind"] == "grupo":
             row = db.execute("SELECT name, slug FROM groups WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0], url_for("social.group", slug=row[1])) if row else ("", "")

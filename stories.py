@@ -165,12 +165,12 @@ def story_view(handle):
     if start is None:
         start = next((i for i, s in enumerate(stories) if not s["seen"]), 0) if owner["user_id"] != me else 0
     mine = owner["user_id"] == me
+    # vizinhos na faixa, na ordem de antes de marcar como visto (senão a pessoa atual pula para o fim e não há "próxima")
+    order = [p["handle"] for p in rail(db, user)["people"]]
     if mine:
         _owner_extras(db, stories)
     else:
         _mark_seen(db, stories[start]["id"], me)
-    # vizinhos na faixa: ao terminar os stories de alguém, segue para a próxima pessoa
-    order = [p["handle"] for p in rail(db, user)["people"]]
     pos = order.index(owner["handle"]) if owner["handle"] in order else -1
     next_handle = order[pos + 1] if 0 <= pos < len(order) - 1 else None
     prev_handle = order[pos - 1] if pos > 0 else None
@@ -194,6 +194,27 @@ def story_open(story_id):
         flash("Esse story já saiu do ar. Stories ficam 24 horas.")
         return redirect(url_for("social.feed"), code=303)
     return redirect(url_for("social.story_view", handle=row["handle"], s=story_id))
+
+
+@bp.get("/comunidade/stories/<int:story_id>/foto")
+@login_required
+def story_photo(story_id):
+    """Foto do story com a mesma regra de quem vê (público, bloqueio, 24 horas). O dono do site vê para moderar."""
+    social.gate()
+    db = get_db()
+    user = current_user()
+    if social._is_owner(user):
+        row = db.execute("SELECT * FROM stories WHERE id=?", (story_id,)).fetchone()
+    else:
+        row = db.execute(f"SELECT s.* FROM stories s WHERE s.id=? AND {VISIBLE_SQL}", (story_id, *_visible_args(user["id"]))).fetchone()
+    if row is None or not row["media_id"]:
+        abort(404)
+    media = db.execute("SELECT mime, data FROM media WHERE id=?", (row["media_id"],)).fetchone()
+    if media is None:
+        abort(404)
+    from flask import Response
+    # sem "public": o app marca no-store, e a foto não fica em cache depois que o story vence
+    return Response(bytes(media["data"]), mimetype=media["mime"], headers={"X-Content-Type-Options": "nosniff"})
 
 
 @bp.post("/comunidade/stories/<int:story_id>/visto")

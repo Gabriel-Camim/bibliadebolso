@@ -77,7 +77,18 @@ class StoriesTest(unittest.TestCase):
         row = self.db("SELECT media_id, body FROM stories")[0]
         self.assertTrue(row["media_id"])
         view = self.page("ana", "/comunidade/stories/beto")
-        self.assertIn(f"/m/{row['media_id']}", view)
+        sid = self.db("SELECT id FROM stories")[0]["id"]
+        self.assertIn(f"/comunidade/stories/{sid}/foto", view)
+        self.assertNotIn(row["media_id"], view)                     # o id da mídia não vaza
+        ok = self.c["ana"].get(f"/comunidade/stories/{sid}/foto")
+        self.assertEqual(ok.status_code, 200)
+        self.assertNotIn("public", ok.headers["Cache-Control"])
+        self.assertEqual(self.c["clara"].get(f"/comunidade/stories/{sid}/foto").status_code, 404)   # não é amiga
+        self.assertEqual(self.guest.get(f"/comunidade/stories/{sid}/foto").status_code, 302)        # sem conta
+        self.assertEqual(self.c["dono"].get(f"/comunidade/stories/{sid}/foto").status_code, 200)    # moderação
+        self.db("UPDATE stories SET expires=?", (int(time.time()) - 1,))
+        self.assertEqual(self.c["ana"].get(f"/comunidade/stories/{sid}/foto").status_code, 404)     # venceu
+        self.db("UPDATE stories SET expires=?", (int(time.time()) + 3600,))
         self.assertIn("Culto de domingo", view)
         # foto sem arquivo
         self.assertIn("Escolha uma foto.", self.story("beto", kind="foto").get_data(as_text=True))
@@ -134,6 +145,25 @@ class StoriesTest(unittest.TestCase):
         self.assertEqual(self.post("ana", f"/comunidade/stories/{sid2}/apagar").status_code, 404)
         self.post("beto", f"/comunidade/stories/{sid2}/apagar")
         self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE id=?", (sid2,))), 0)
+
+    def test_next_person_after_viewing(self):
+        for who in ("beto", "clara"):
+            self.befriend("ana", who)
+            self.story(who, body=f"story de {who}")
+        first = self.page("ana", "/comunidade")
+        a, b = ("beto", "clara") if first.index("Story de Beto") < first.index("Story de Clara") else ("clara", "beto")
+        self.assertIn(f'data-next="/comunidade/stories/{b}"', self.page("ana", f"/comunidade/stories/{a}"))
+
+    def test_admin_sees_and_removes_reported_story(self):
+        self.befriend("ana", "beto")
+        self.story("beto", body="Texto denunciado")
+        sid = self.db("SELECT id FROM stories")[0]["id"]
+        self.post("ana", f"/comunidade/story/{sid}/denunciar", reason="ofensivo")
+        panel = self.page("dono", "/ademir/comunidade")
+        self.assertIn("Story", panel)
+        self.assertIn("Texto denunciado", panel)
+        self.post("dono", "/ademir/comunidade", action="retirar", kind="story", target=str(sid))
+        self.assertEqual(self.db("SELECT hidden FROM stories WHERE id=?", (sid,))[0]["hidden"], 1)
 
     def test_limits_and_age(self):
         self.assertIn("Escreva a frase do story.", self.story("ana", body="").get_data(as_text=True))
