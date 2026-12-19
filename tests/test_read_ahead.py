@@ -85,6 +85,19 @@ class ReadAheadConnection(TestCase):
             self.conn.execute("SELECT * FROM tabela_que_nao_existe")
         self.assertEqual(self.conn.execute("SELECT count(*) FROM notas").fetchone()[0], 3)   # a conexão segue viva
 
+    def test_a_failed_trip_ahead_falls_back_to_the_plain_read(self):
+        real = self.transport.post
+
+        def refuses_big_trips(url, **options):
+            if len(options["json"]["requests"]) > 4:           # só a viagem adiantada é grande assim
+                raise requests.ConnectionError("o servidor recusou o pacote")
+            return real(url, **options)
+        self.post.side_effect = refuses_big_trips
+        self.conn.plan = lambda: [("SELECT 2", ()), ("SELECT 3", ()), ("SELECT count(*) FROM notas", ())]
+        self.assertEqual(self.conn.execute("SELECT 1").fetchone()[0], 1)
+        self.assertEqual(self.conn.execute("SELECT count(*) FROM notas").fetchone()[0], 3)
+        self.assertIsNone(self.conn.plan)
+
     def test_only_selects_are_ever_sent_ahead(self):
         self.conn.plan = lambda: [("DELETE FROM notas", ()), ("INSERT INTO notas(dono,texto) VALUES(9,'x')", ())]
         self.conn.execute("SELECT 1")

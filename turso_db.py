@@ -260,7 +260,9 @@ class Connection:
         except (requests.RequestException, KeyError, TypeError, ValueError):
             # Sem a próxima baton, o estado é indeterminado. Nunca continuamos
             # a mesma transação em outro stream. O serviço expira o anterior.
-            self._discard()
+            # Uma leitura avulsa não deixa nada aberto no servidor: a conexão segue útil para o resto da página.
+            if not (reread and close and self._baton is None):
+                self._discard()
             raise sqlite3.OperationalError("O banco remoto não confirmou a operação.") from None
 
     # ---- Leituras adiantadas ------------------------------------------------------------------------------
@@ -364,7 +366,12 @@ class Connection:
             remaining.append(guess)
         if not remaining:
             return None
-        return self.read_ahead(remaining, first)
+        try:
+            return self.read_ahead(remaining, first)
+        except sqlite3.Error:
+            # A viagem adiantada é só um atalho: se ela falhar, a página lê do modo comum e não tenta mais adiantar.
+            self._plan_source = None
+            return None
 
     @staticmethod
     def _check_keys(reply):
