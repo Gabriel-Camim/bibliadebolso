@@ -193,9 +193,9 @@ class StoriesTest(unittest.TestCase):
         self.assertEqual(r.get_json(), {"ok": True, "url": f"/comunidade/stories/beto?s={row['id']}"})
         self.assertTrue(row["media_id"] and row["verse_id"])            # versículo sobre a foto
         saved = json.loads(row["layout"])
-        self.assertEqual(saved, {"t": {"x": .3, "y": .95, "s": 2.2, "k": "limpo"}, "v": {"x": .5, "y": .25, "s": 1.0}, "fit": 1})
+        self.assertEqual(saved, {"t": {"x": .3, "y": .95, "s": 3.5, "k": "limpo"}, "v": {"x": .5, "y": .25, "s": 1.0}, "fit": 1})
         view = self.page("ana", "/comunidade/stories/beto")
-        self.assertIn('class="st-otext st-ot-limpo" style="--x:0.3;--y:0.95;--s:2.2">Para hoje</p>', view)
+        self.assertIn('class="st-otext st-ot-limpo" style="--x:0.3;--y:0.95;--s:3.5">Para hoje</p>', view)
         self.assertIn('style="--x:0.5;--y:0.25;--s:1.0"', view)
         self.assertIn("has-photo st-fit", view)
         self.assertNotIn("st-caption", view.split('class="st-card')[1].split("st-tap")[0])
@@ -231,6 +231,128 @@ class StoriesTest(unittest.TestCase):
         self.assertIn("camera=()", self.c["ana"].get("/comunidade").headers["Permissions-Policy"])
         html = page.get_data(as_text=True)
         self.assertIn('capture="environment"', html)                     # sem câmera na página, o aparelho abre a dele
+        self.assertNotIn(" onclick=", html)
+
+    # ───────── editor novo: estilo, giro, fundo sólido, menções, vídeo e moderação
+
+    def test_style_rotation_and_solid_background(self):
+        """Pinça e giro chegam como s e r; cor, fonte, negrito, itálico e alinhamento passam limpos para o visualizador."""
+        import json
+        self.befriend("ana", "beto")
+        layout = json.dumps({"t": {"x": .5, "y": .5, "s": 2.8, "r": 395, "k": "caixa", "c": "#FFAA00", "f": "manuscrita", "b": 1, "i": 1, "a": "l"},
+                             "v": {"x": .5, "y": .3, "s": 1.9, "r": -12, "k": "escuro", "c": "red;background:url(x)", "f": "moderna", "a": "c"}, "cb": 1})
+        self.c["beto"].post("/comunidade/stories/novo", data={"csrf_token": "tok", "kind": "versiculo", "audience": "amigos", "caption": "Força",
+                                                              "bg": "#1F2F4F", "layout": layout})
+        row = self.db("SELECT bg, layout FROM stories")[0]
+        self.assertEqual(row["bg"], "#1f2f4f")
+        saved = json.loads(row["layout"])
+        self.assertEqual(saved["t"], {"x": .5, "y": .5, "s": 2.8, "r": 35.0, "c": "#ffaa00", "f": "manuscrita", "b": 1, "i": 1, "a": "l", "k": "caixa"})
+        self.assertEqual(saved["v"], {"x": .5, "y": .3, "s": 1.9, "r": -12.0, "f": "moderna", "k": "escuro"})   # cor inválida some
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn("st-bg-solid", view)
+        self.assertIn("--bg:#1f2f4f;--ink:#f8f1de", view)                  # fundo escuro: letra clara
+        self.assertIn('st-otext st-ot-caixa st-f-manuscrita st-b st-i st-a-l has-color" style="--x:0.5;--y:0.5;--s:2.8;--r:35.0deg;--c:#ffaa00"', view)
+        self.assertIn("st-vk-escuro st-f-moderna", view)
+        self.assertNotIn("url(x)", view)
+        # fundo que não é tema nem cor vira o padrão
+        self.story("beto", body="Outro", bg="javascript:alert(1)")
+        self.assertEqual(self.db("SELECT bg FROM stories WHERE body='Outro'")[0]["bg"], "oliva")
+
+    def test_mentions_notify_only_who_can_see(self):
+        self.befriend("ana", "beto")
+        self.story("beto", body="Obrigado @ana e @clara pelo culto")       # clara não é amiga: não vê, não é avisada
+        sid = self.db("SELECT id FROM stories")[0]["id"]
+        self.assertEqual([r["user_id"] for r in self.db("SELECT user_id FROM story_mentions WHERE story_id=?", (sid,))], [2])
+        self.assertIn("mencionou você num story", self.page("ana", "/comunidade/avisos"))
+        self.assertEqual(len(self.db("SELECT 1 FROM notifications WHERE kind='story_mencao' AND user_id=4")), 0)
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn('<a class="st-mention" href="/comunidade/u/ana">@ana</a>', view)
+        self.assertNotIn('href="/comunidade/u/clara">@clara', view)       # quem não foi marcado de verdade fica texto
+        self.assertIn("@clara pelo culto", view)
+
+    def test_video_story_is_chunked_and_served_with_range(self):
+        import stories
+        self.befriend("ana", "beto")
+
+        def mp4(seconds, size):
+            head = b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2"
+            mvhd = b"\x00\x00\x00\x6cmvhd\x00\x00\x00\x00" + b"\x00" * 8 + (1000).to_bytes(4, "big") + (seconds * 1000).to_bytes(4, "big")
+            body = head + mvhd
+            return io.BytesIO(body + bytes(range(256)) * ((size - len(body)) // 256 + 1))
+        r = self.c["beto"].post("/comunidade/stories/novo", headers={"X-Requested-With": "fetch"}, content_type="multipart/form-data",
+                                data={"csrf_token": "tok", "kind": "foto", "audience": "amigos", "caption": "Louvor",
+                                      "video": (mp4(12, 2_500_000), "louvor.mp4"), "poster": (png(), "capa.jpg"),
+                                      "layout": '{"vf":"contain"}'})
+        self.assertEqual(r.status_code, 200, r.get_data(as_text=True))
+        row = self.db("SELECT id, video_id, media_id, layout FROM stories")[0]
+        sid = row["id"]
+        self.assertTrue(row["video_id"] and row["media_id"])                 # vídeo e capa
+        video = self.db("SELECT * FROM story_videos")[0]
+        self.assertEqual((video["mime"], round(video["seconds"])), ("video/mp4", 12))
+        self.assertEqual(len(self.db("SELECT 1 FROM story_video_chunks")), -(-video["size"] // stories.VIDEO_CHUNK))
+        view = self.page("ana", "/comunidade/stories/beto")
+        self.assertIn(f'src="/comunidade/stories/{sid}/video"', view)
+        self.assertIn("st-vf-contain", view)
+        self.assertIn(f'poster="/comunidade/stories/{sid}/foto"', view)
+        self.assertIn('data-kind="video"', view)
+        # Range: os bytes certos, atravessando a divisa entre dois pedaços
+        whole = mp4(12, 2_500_000).getvalue()[:video["size"]]
+        at = stories.VIDEO_CHUNK - 10
+        part = self.c["ana"].get(f"/comunidade/stories/{sid}/video", headers={"Range": f"bytes={at}-{at + 99}"})
+        self.assertEqual(part.status_code, 206)
+        self.assertEqual(part.data, whole[at:at + 100])
+        self.assertEqual(part.headers["Content-Range"], f"bytes {at}-{at + 99}/{video['size']}")
+        self.assertEqual(self.c["ana"].get(f"/comunidade/stories/{sid}/video", headers={"Range": "bytes=0-"}).headers["Content-Range"],
+                         f"bytes 0-{4 * stories.VIDEO_CHUNK - 1}/{video['size']}")
+        self.assertEqual(self.c["ana"].get(f"/comunidade/stories/{sid}/video", headers={"Range": "bytes=99999999-"}).status_code, 416)
+        self.assertEqual(self.c["ana"].get(f"/comunidade/stories/{sid}/video").data, whole)
+        self.assertEqual(self.c["clara"].get(f"/comunidade/stories/{sid}/video").status_code, 404)   # não é amiga
+        # longo demais e arquivo que não é vídeo
+        long = self.c["beto"].post("/comunidade/stories/novo", headers={"X-Requested-With": "fetch"}, content_type="multipart/form-data",
+                                   data={"csrf_token": "tok", "kind": "foto", "video": (mp4(95, 4000), "longo.mp4")})
+        self.assertIn("95 segundos", long.get_json()["message"])
+        fake = self.c["beto"].post("/comunidade/stories/novo", headers={"X-Requested-With": "fetch"}, content_type="multipart/form-data",
+                                   data={"csrf_token": "tok", "kind": "foto", "video": (io.BytesIO(b"<html>" * 100), "x.mp4")})
+        self.assertIn("MP4, MOV ou WebM", fake.get_json()["message"])
+        self.assertEqual(len(self.db("SELECT 1 FROM story_videos")), 1)     # recusados não deixam nada para trás
+        # apagar leva o vídeo junto
+        self.post("beto", f"/comunidade/stories/{sid}/apagar")
+        self.assertEqual(len(self.db("SELECT 1 FROM story_video_chunks")), 0)
+
+    def test_report_hides_for_reporter_keeps_for_review_and_tells_author(self):
+        self.befriend("ana", "beto")
+        self.befriend("clara", "beto")
+        self.story("beto", body="Story duvidoso")
+        sid = self.db("SELECT id FROM stories")[0]["id"]
+        self.assertEqual(self.post("beto", f"/comunidade/story/{sid}/denunciar", reason="spam").status_code, 400)   # o próprio, não
+        r = self.c["ana"].post(f"/comunidade/story/{sid}/denunciar", data={"csrf_token": "tok", "reason": "nudez", "note": "foto imprópria"},
+                               headers={"X-Requested-With": "fetch"})
+        self.assertIn("Você não verá mais este story.", r.get_json()["message"])
+        self.assertEqual(self.c["ana"].get("/comunidade/stories/beto").status_code, 303)        # some para quem denunciou
+        self.assertIn("Story duvidoso", self.page("clara", "/comunidade/stories/beto"))       # os outros ainda veem
+        # vencido, mas denunciado e sem decisão: fica guardado para a análise
+        self.db("UPDATE stories SET expires=?", (int(time.time()) - 60,))
+        self.story("davi", body="limpa os vencidos")
+        self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE id=?", (sid,))), 1)
+        # prévia para a moderação: só o dono do site, com o motivo
+        self.assertEqual(self.c["ana"].get(f"/comunidade/stories/{sid}/moderar").status_code, 404)
+        review = self.page("dono", f"/comunidade/stories/{sid}/moderar")
+        self.assertIn("Story duvidoso", review)
+        self.assertIn("Nudez ou conteúdo sexual: foto imprópria", review)
+        self.assertIn(f"/comunidade/stories/{sid}/moderar", self.page("dono", "/ademir/comunidade"))
+        # retirar avisa quem publicou e quem denunciou; depois disso, ao vencer, sai de vez
+        self.post("dono", "/ademir/comunidade", action="retirar", kind="story", target=str(sid))
+        self.assertIn("retirou um story seu", self.page("beto", "/comunidade/avisos"))
+        self.assertIn("retirou o conteúdo", self.page("ana", "/comunidade/avisos"))
+        self.story("davi", body="limpa de novo")
+        self.assertEqual(len(self.db("SELECT 1 FROM stories WHERE id=?", (sid,))), 0)
+
+    def test_editor_page_has_style_tools_and_video(self):
+        html = self.page("ana", "/comunidade/stories/novo")
+        for needle in ('data-st-font="manuscrita"', 'data-st-color="#f0d391"', 'data-st-bg="#111111"', 'data-st-bg="pergaminho"',
+                       'type="color"', 'data-st-bold', 'data-st-italic', 'data-st-align', 'accept="video/*" capture="environment"',
+                       'data-suggest="/comunidade/sugerir.json"', 'name="video"'):
+            self.assertIn(needle, html)
         self.assertNotIn(" onclick=", html)
 
 

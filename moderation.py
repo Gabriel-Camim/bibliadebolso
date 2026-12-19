@@ -122,6 +122,10 @@ def hide(db, kind, target_id):
     table = TARGETS[kind][0]
     db.execute(f"UPDATE {table} SET hidden=1 WHERE id=?", (target_id,))
     close(db, kind, target_id, True)
+    if kind == "story":                            # quem publicou fica sabendo por que o story sumiu
+        author = author_of(db, kind, target_id)
+        if author:
+            friends.notify(db, author, "story_retirado", None, None)
 
 
 def restore(db, kind, target_id):
@@ -279,7 +283,7 @@ def admin_reports(db):
                 import corpus
                 verse = corpus.verse_by_id(row["verse_id"]) if row["verse_id"] else None
                 snippet = " · ".join(x for x in (verse["reference"] if verse else "", row["body"]) if x) or "(foto sem legenda)"
-                link = url_for("social.story_photo", story_id=r["target_id"]) if row["media_id"] else ""
+                link = url_for("social.story_review", story_id=r["target_id"])
         elif r["kind"] == "grupo":
             row = db.execute("SELECT name, slug FROM groups WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0], url_for("social.group", slug=row[1])) if row else ("", "")

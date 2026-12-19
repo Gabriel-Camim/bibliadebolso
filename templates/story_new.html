@@ -1,14 +1,16 @@
 {% extends "base.html" %}
 {% from 'icons.html' import icon %}
 {# Editor de story em tela cheia, no formato do story (9:16). No celular abre na câmera; a galeria fica ao lado do disparador.
-   Texto e versículo vão por cima da foto e são arrastados com o dedo. O que se vê aqui é o que as pessoas veem depois.
+   Texto e versículo vão por cima da foto (ou do vídeo): arrastar move, pinça com dois dedos aumenta e gira, tocar abre
+   o estilo (fonte, cor, negrito, itálico, alinhamento, fundo). O que se vê aqui é o que as pessoas veem depois.
    Sem JavaScript sobra o formulário simples do fim da página, que publica pelos mesmos campos. #}
 {% block title %}Novo story · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='stories.css') }}"><meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 {% set close_url = url_for('social.feed') %}
 <div class="st-view st-make" data-st-make data-kind="{{ values.kind }}" data-bg="{{ values.bg }}" data-close="{{ close_url }}"
-     data-verses="{{ url_for('social.story_verses') }}" data-max="{{ body_max }}" data-backgrounds="{{ backgrounds.keys()|join(',') }}">
+     data-verses="{{ url_for('social.story_verses') }}" data-max="{{ body_max }}" data-backgrounds="{{ backgrounds.keys()|join(',') }}"
+     data-suggest="{{ url_for('social.suggest') }}" data-video-mb="{{ video_max_mb }}" data-video-s="{{ video_max_s }}">
   <form class="st-stage" method="post" enctype="multipart/form-data" action="{{ url_for('social.story_new') }}" data-st-form>
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -17,18 +19,20 @@
         <div class="st-card" data-st-card>
           <canvas class="st-backdrop" data-st-backdrop width="27" height="48" hidden></canvas>
           <img class="st-shot" data-st-shot alt="" draggable="false" hidden>
+          <video class="st-clip" data-st-clip playsinline muted loop hidden></video>
           <video class="st-cam" data-st-cam playsinline muted hidden></video>
 
           <div class="st-pick" data-st-pick hidden>
             <span class="st-pick-icon" aria-hidden="true">{{ icon('camera', 30) }}</span>
-            <p class="st-pick-title" data-st-picktitle>Comece por uma foto</p>
+            <p class="st-pick-title" data-st-picktitle>Comece por uma foto ou um vídeo</p>
             <p class="st-pick-note" data-st-camnote hidden>Tire a foto pelo aparelho ou escolha uma que já está na galeria.</p>
             <div class="st-pick-actions">
               <button type="button" class="st-btn st-btn-gold" data-st-startcam hidden>{{ icon('camera', 18) }} Usar a câmera</button>
               <button type="button" class="st-btn st-btn-gold" data-st-nativecam data-st-open="cam" hidden>{{ icon('camera', 18) }} Abrir a câmera</button>
-              <button type="button" class="st-btn" data-st-open="file">{{ icon('image', 18) }} Escolher foto</button>
+              <button type="button" class="st-btn" data-st-nativevid data-st-open="vid" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="m16 10.5 5-3v9l-5-3z"/></svg> Gravar vídeo</button>
+              <button type="button" class="st-btn" data-st-open="file">{{ icon('image', 18) }} Escolher da galeria</button>
             </div>
-            <p class="st-pick-hint" data-st-drophint>Ou arraste uma foto para cá.</p>
+            <p class="st-pick-hint" data-st-drophint>Ou arraste uma foto ou um vídeo para cá. Vídeo de até {{ video_max_s }} segundos.</p>
           </div>
 
           <figure class="st-verse st-drag" data-st-verse data-id="{{ verse.id }}" tabindex="0" role="button" aria-label="Versículo. Enter troca, setas movem." hidden>
@@ -39,15 +43,44 @@
           <p class="st-tip" data-st-tip aria-hidden="true" hidden>Arraste para enquadrar</p>
 
           <div class="st-editor" data-st-editor hidden>
-            <div class="st-editor-bar">
-              <button type="button" class="st-chip" data-st-style aria-label="Trocar o estilo do texto"><b aria-hidden="true">Aa</b><span data-st-stylename>Limpo</span></button>
-              <label class="st-size"><span class="visually-hidden">Tamanho do texto</span><input type="range" min="0.7" max="1.8" step="0.05" value="1" data-st-size></label>
-              <button type="button" class="st-chip st-chip-done" data-st-done>Concluir</button>
-            </div>
-            <textarea class="st-otext st-input" data-st-input rows="1" maxlength="{{ body_max }}" placeholder="Escreva aqui" aria-label="Texto do story"></textarea>
+            <textarea class="st-otext st-input" data-st-input rows="1" maxlength="{{ body_max }}" placeholder="Escreva aqui. Use @ para marcar alguém" aria-label="Texto do story"></textarea>
             <small class="st-count" aria-hidden="true"><span data-st-count>0</span>/{{ body_max }}</small>
           </div>
         </div>
+      </div>
+
+      {# Estilo do elemento escolhido (texto ou versículo): barra de cima, tamanho na lateral, fontes e cores embaixo #}
+      <div class="st-styler" data-st-styler hidden>
+        <div class="st-styler-bar" role="toolbar" aria-label="Estilo">
+          <button type="button" class="st-icon st-solid" data-st-vswap aria-label="Trocar o versículo" title="Trocar o versículo" hidden>{{ icon('book', 19) }}</button>
+          <button type="button" class="st-chip" data-st-style aria-label="Fundo do texto"><b aria-hidden="true">Aa</b><span data-st-stylename>Limpo</span></button>
+          <button type="button" class="st-icon st-solid" data-st-align aria-label="Alinhamento: centro"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path data-st-alignicon d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+          <button type="button" class="st-icon st-solid st-b" data-st-bold aria-pressed="false" aria-label="Negrito"><b aria-hidden="true">B</b></button>
+          <button type="button" class="st-icon st-solid st-i" data-st-italic aria-pressed="false" aria-label="Itálico"><i aria-hidden="true">I</i></button>
+          <button type="button" class="st-chip st-chip-done" data-st-done>Concluir</button>
+        </div>
+        <label class="st-vsize"><span class="visually-hidden">Tamanho</span><input type="range" min="0.4" max="3.5" step="0.05" value="1" data-st-size></label>
+        <div class="st-trays" data-st-trays>
+          <ul class="st-people" data-st-people aria-label="Marcar alguém" hidden></ul>
+          <div class="st-tray" data-st-fonts role="group" aria-label="Fonte">{% for key, label in fonts.items() %}
+            <button type="button" class="st-fontbtn st-f-{{ key }}" data-st-font="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
+          </div>
+          <div class="st-tray" data-st-colors role="group" aria-label="Cor">
+            <button type="button" class="st-sw st-sw-auto" data-st-color="" aria-pressed="true" aria-label="Cor automática"></button>{% for c in colors %}
+            <button type="button" class="st-sw" data-st-color="{{ c }}" style="--sw:{{ c }}" aria-pressed="false" aria-label="Cor {{ c }}"></button>{% endfor %}
+            <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor</span><input type="color" value="#f0d391" data-st-colorpick></label>
+          </div>
+        </div>
+      </div>
+
+      {# Fundo do story sem foto: temas prontos, cores sólidas e qualquer outra cor #}
+      <div class="st-bgsheet" data-st-bgsheet role="group" aria-label="Fundo" hidden>
+        <div class="st-tray">{% for key, label in backgrounds.items() %}
+          <button type="button" class="st-sw st-dot st-bg-{{ key }}" data-st-bg="{{ key }}" aria-pressed="false" aria-label="Fundo {{ label }}" title="{{ label }}"></button>{% endfor %}
+          {% for c in solids %}<button type="button" class="st-sw" data-st-bg="{{ c }}" style="--sw:{{ c }}" aria-pressed="false" aria-label="Fundo cor {{ c }}"></button>{% endfor %}
+          <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor de fundo</span><input type="color" value="#2f4a3c" data-st-bgpick></label>
+        </div>
+        <button type="button" class="st-chip st-chip-done" data-st-bgdone>Pronto</button>
       </div>
 
       <header class="st-head st-make-head">
@@ -55,9 +88,9 @@
         <div class="st-tools" data-st-tools>
           <button type="button" class="st-icon st-solid" data-st-addtext aria-label="Escrever texto"><b aria-hidden="true">Aa</b></button>
           <button type="button" class="st-icon st-solid" data-st-addverse aria-label="Versículo">{{ icon('book', 20) }}</button>
-          <button type="button" class="st-icon st-solid" data-st-bgbtn aria-label="Trocar a cor do fundo"><span class="st-dot" data-st-dot></span></button>
-          <button type="button" class="st-icon st-solid" data-st-addphoto data-st-open="file" aria-label="Pôr uma foto de fundo" title="Foto de fundo">{{ icon('image', 20) }}</button>
-          <button type="button" class="st-icon st-solid" data-st-clearphoto aria-label="Trocar a foto" title="Trocar a foto">{{ icon('camera', 20) }}</button>
+          <button type="button" class="st-icon st-solid" data-st-bgbtn aria-label="Cor do fundo"><span class="st-dot" data-st-dot></span></button>
+          <button type="button" class="st-icon st-solid" data-st-addphoto data-st-open="file" aria-label="Pôr uma foto ou um vídeo de fundo" title="Foto ou vídeo de fundo">{{ icon('image', 20) }}</button>
+          <button type="button" class="st-icon st-solid" data-st-clearphoto aria-label="Trocar a foto ou o vídeo" title="Trocar a foto ou o vídeo">{{ icon('camera', 20) }}</button>
         </div>
       </header>
 
@@ -88,7 +121,8 @@
       </div>
 
       <p class="st-toast" role="alert" data-st-toast hidden></p>
-      <input class="st-file" type="file" id="st-file" accept="image/*" data-st-file tabindex="-1" aria-hidden="true">
+      <input class="st-file" type="file" id="st-file" accept="image/*,video/mp4,video/quicktime,video/webm" data-st-file tabindex="-1" aria-hidden="true">
+      <input class="st-file" type="file" id="st-file-vid" accept="video/*" capture="environment" data-st-filevid tabindex="-1" aria-hidden="true">
       <input class="st-file" type="file" id="st-file-cam" accept="image/*" capture="environment" data-st-filecam tabindex="-1" aria-hidden="true">
     </div>
 
@@ -101,6 +135,7 @@
         <label><input type="radio" name="kind" value="{{ key }}" {% if values.kind == key %}checked{% endif %}> {{ label }}</label>{% endfor %}
       </fieldset>
       <label>Foto <input type="file" name="foto" accept="image/*" capture="environment"></label>
+      <label>Ou vídeo (até {{ video_max_s }} segundos e {{ video_max_mb }} MB) <input type="file" name="video" accept="video/mp4,video/quicktime,video/webm"></label>
       <label>Frase (para o tipo Frase) <textarea name="body" rows="3" maxlength="{{ body_max }}">{{ values.body }}</textarea></label>
       <label>Legenda (foto ou versículo) <input name="caption" maxlength="{{ caption_max }}" value="{{ values.caption }}" autocomplete="off"></label>
       <input type="hidden" name="verse" value="{{ verse.id }}"><input type="hidden" name="bg" value="{{ values.bg }}">
