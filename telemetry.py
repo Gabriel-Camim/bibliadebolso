@@ -112,7 +112,7 @@ DEFAULT_SETTINGS = {
     "live_provider": "openai",              # openai | elevenlabs (agente de voz da ElevenLabs)
     "eleven_agent_id": os.getenv("ELEVENLABS_AGENT_ID", ""),
     "eleven_live_voice_id": "",             # vazio = usa a voz escolhida em "Voz: leitura em voz alta"
-    "realtime_minutes_paid": 60,            # minutos de conversa ao vivo por mês para quem assina (e o dono)
+    "realtime_minutes_paid": 35,            # minutos de conversa ao vivo por mês para quem assina (e o dono); o crédito do Essencial cobre ~35
     "realtime_minutes_free": 0,
     "realtime_minutes_by_plan": {},         # {"plus": 120}: minutos por mês de cada plano; plano ausente usa "quem assina"
     "realtime_max_session_min": 10,         # teto de cada conversa
@@ -173,6 +173,12 @@ def init_telemetry(db):
             lang TEXT NOT NULL DEFAULT '', affiliate TEXT NOT NULL DEFAULT ''
         );
     """)
+    # Uma vez só (dez/2026): o limite de "quem assina" caiu de 60 para 35 minutos, que é o que o crédito do Essencial
+    # já cobria. Se o painel tinha 60 salvo, vira 35; qualquer outro número escolhido no painel fica como está.
+    if db.execute("SELECT 1 FROM ai_settings WHERE key='_once_live_minutes_35'").fetchone() is None:
+        with db:
+            db.execute("UPDATE ai_settings SET value='35' WHERE key='realtime_minutes_paid' AND value IN ('60', '\"60\"')")
+            db.execute("INSERT OR IGNORE INTO ai_settings(key,value) VALUES('_once_live_minutes_35', '1')")
 
 
 # ───────────────────────── Configuração ─────────────────────────

@@ -186,3 +186,18 @@ class RealtimeTest(TestCase):
             self.assertEqual(self.start(self.owner).status_code, 502)
         page = self.owner.get("/estudar/1").get_data(as_text=True)
         self.assertIn("ElevenLabs", page)
+
+
+class LiveMinutesOnceTest(TestCase):
+    def test_saved_60_becomes_35_once_and_later_choice_is_kept(self):
+        import sqlite3
+        db = sqlite3.connect(":memory:")
+        telemetry.init_telemetry(db)
+        db.execute("DELETE FROM ai_settings")
+        db.execute("INSERT INTO ai_settings(key,value) VALUES('realtime_minutes_paid','60')")
+        telemetry.init_telemetry(db)
+        self.assertEqual(db.execute("SELECT value FROM ai_settings WHERE key='realtime_minutes_paid'").fetchone()[0], "35")
+        db.execute("UPDATE ai_settings SET value='60' WHERE key='realtime_minutes_paid'")   # o dono volta a escolher 60
+        telemetry.init_telemetry(db)
+        self.assertEqual(db.execute("SELECT value FROM ai_settings WHERE key='realtime_minutes_paid'").fetchone()[0], "60")
+        self.assertEqual(telemetry.DEFAULT_SETTINGS["realtime_minutes_paid"], 35)
