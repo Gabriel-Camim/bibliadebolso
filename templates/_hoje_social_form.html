@@ -1,0 +1,9 @@
+<form method="post" action="{{ url_for('social.hoje_reflect') }}" class="hs-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label for="hs-body{{ '-edit' if v }}" class="hs-label">O que {{ verse.reference }} diz para você hoje?</label>
+  <textarea id="hs-body{{ '-edit' if v }}" name="body" rows="2" maxlength="{{ body_max }}" required placeholder="Uma frase basta. Seus amigos podem dizer Amém.">{{ v.body if v }}</textarea>
+  <div class="hs-form-row">
+    {% if groups %}<label class="hs-to">Mostrar para<select name="grupo"><option value="">Meus amigos</option>{% for gr in groups %}<option value="{{ gr.slug }}" {{ 'selected' if v and v.group_id == gr.id }}>Amigos e {{ gr.name }}</option>{% endfor %}</select></label>
+    {% else %}<span class="hs-to muted">Seus amigos veem.</span>{% endif %}
+    <button class="button primary small">{{ 'Salvar' if v else 'Compartilhar' }}</button>
+  </div>
+</form>

@@ -26,7 +26,7 @@
           <p class="cr-row"><button class="button primary" name="acao" value="salvar_aula">Salvar aula</button>
             <button class="button secondary" name="acao" value="subir" formnovalidate {{ 'disabled' if loop.first }}>Subir</button>
             <button class="button secondary" name="acao" value="descer" formnovalidate {{ 'disabled' if loop.last }}>Descer</button>
-            <button class="sp-linkbtn" name="acao" value="apagar_aula" formnovalidate onclick="return confirm('Apagar esta aula? O progresso de quem já fez também sai.')">Apagar</button></p>
+            <button class="sp-linkbtn" name="acao" value="apagar_aula" formnovalidate data-confirm="Apagar esta aula? O progresso de quem já fez também sai.">Apagar</button></p>
         </form></details></li>{% endfor %}</ol>
     {% else %}<p class="pe-hint">Nenhuma aula ainda. Uma boa aula cabe em 10 minutos: uma passagem, uma explicação curta e uma pergunta.</p>{% endif %}
     {% if lessons|length < max_lessons %}

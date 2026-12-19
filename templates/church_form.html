@@ -1,0 +1,177 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from 'icons.html' import icon %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block title %}Cadastrar igreja · bibliadebolso.com{% endblock %}
+{% from '_church_svc.html' import svc_row %}
+{% block main %}
+<form method="post" class="pe gf ch-form" enctype="multipart/form-data" data-wizard data-similar="{{ url_for('social.church_similar') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <header class="pe-head"><h1>Cadastrar igreja</h1><a href="{{ url_for('social.church_list') }}">Ver igrejas cadastradas</a></header>
+  <p class="gf-progress" data-progress aria-live="polite" hidden></p>
+
+  <section class="pe-sec" data-step="Igreja" aria-labelledby="ch-id">
+    <h2 id="ch-id">Qual é a igreja?</h2>
+    <p class="pe-hint">Antes de criar, procuramos se ela já está aqui, para a mesma igreja não aparecer duas vezes.</p>
+    <div class="pe-grid">
+      <label class="pe-wide">Nome da igreja<input name="name" value="{{ v.name }}" maxlength="80" required minlength="3" placeholder="Ex.: Igreja Batista Esperança" data-live="name" data-sim></label>
+      <label>Denominação<input name="denomination" value="{{ c.denomination }}" maxlength="60" list="ch-dens" placeholder="Ex.: Batista"><datalist id="ch-dens">{% for x in denominations %}<option value="{{ x }}">{% endfor %}</datalist></label>
+      <label>Bairro ou congregação <small>(se houver mais de uma)</small><input name="district" value="{{ c.district }}" maxlength="60" placeholder="Ex.: Congregação Vila Nova"></label>
+      <label>Cidade<input name="city" value="{{ c.city }}" maxlength="60" required placeholder="Ex.: Joinville" data-sim></label>
+      <label>Estado<select name="uf" required data-sim><option value="">—</option>{% for u in ufs %}<option {{ 'selected' if c.uf == u }}>{{ u }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="ch-similar" data-similar-box {% if not similar %}hidden{% endif %} role="status">
+      <p><b>Já existe?</b> Encontramos igrejas parecidas nesta cidade:</p>
+      <ul data-similar-list>{% for r in similar %}<li><a href="{{ url_for('social.group', slug=r.slug) }}">{{ r.name }}</a> <small>{{ r.district ~ ' · ' if r.district }}{{ r.city }} ({{ r.uf }})</small></li>{% endfor %}</ul>
+      <label class="check"><input type="checkbox" name="confirmar" value="1"><span>Não é nenhuma destas, é outra igreja</span></label>
+    </div>
+  </section>
+
+  <section class="pe-sec" data-step="Endereço" aria-labelledby="ch-end">
+    <h2 id="ch-end">Endereço e mapa</h2>
+    <div class="pe-grid">
+      <label class="pe-wide">Endereço<input name="address" value="{{ c.address }}" maxlength="160" placeholder="Rua, número, bairro"></label>
+      <label class="pe-wide">Acessibilidade <small>(opcional)</small><input name="accessibility" value="{{ c.accessibility }}" maxlength="160" placeholder="Ex.: rampa na entrada, intérprete de Libras no culto de domingo"></label>
+    </div>
+    <div class="ev-pick">
+      <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button></div>
+      <p class="ev-note" data-ev-note role="status"></p>
+      <div class="ev-map ev-map-pick" data-events-map data-mode="pick" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-geocode="{{ url_for('events.geocode') }}" data-lat="{{ c.lat if c.lat is not none else '' }}" data-lng="{{ c.lng if c.lng is not none else '' }}" role="region" aria-label="Mapa para marcar a igreja"></div>
+      <input type="hidden" name="lat" value="{{ c.lat if c.lat is not none else '' }}" data-ev-lat><input type="hidden" name="lng" value="{{ c.lng if c.lng is not none else '' }}" data-ev-lng>
+      <p class="ev-hint" data-ev-hint>Toque no mapa ou arraste o pino até a porta da igreja. O mapa aparece para todos, porque igreja é lugar público.</p>
+    </div>
+  </section>
+
+  <section class="pe-sec" data-step="Cultos" aria-labelledby="ch-cultos">
+    <h2 id="ch-cultos">Cultos e reuniões da semana</h2>
+    <p class="pe-hint">Viram a agenda da página, com o próximo culto em destaque. Até {{ max_services }} horários.</p>
+    <div data-svc-list>{% for s in svcs %}{{ svc_row(s, weekdays, kinds, audiences, access, ministries) }}{% endfor %}</div>
+    <template data-svc-template>{{ svc_row({'weekday': none, 'kind': 'culto'}, weekdays, kinds, audiences, access, ministries) }}</template>
+    <button type="button" class="button secondary small" data-svc-add>Acrescentar horário</button>
+  </section>
+
+  <section class="pe-sec" data-step="Apresentação" aria-labelledby="ch-apres">
+    <h2 id="ch-apres">Apresentação e imagens</h2>
+    <div class="pe-grid">
+      <label class="pe-wide">Frase curta<input name="tagline" maxlength="140" value="{{ d.tagline }}" placeholder="Ex.: Uma família para quem chega em Joinville"></label>
+      <label class="pe-wide">Sobre a igreja<textarea name="about" rows="4" maxlength="1200" data-live="about" placeholder="História, visão, como é o culto, o que esperar na primeira visita.">{{ v.about }}</textarea></label>
+      <label>Ano de fundação<input name="founded" inputmode="numeric" maxlength="4" pattern="\d{4}" value="{{ d.founded or '' }}" placeholder="Ex.: 1987"></label>
+      <label>Assuntos <small>(até 5)</small><input name="tags" maxlength="140" value="{{ d.tags|join(', ') }}" placeholder="Ex.: família, jovens, missões"></label>
+    </div>
+    <div class="pe-media">
+      <div class="pe-cover"><img alt="" hidden data-preview-cover>
+        <label class="pe-pick pe-pick-cover">{{ icon('camera', 18) }}<span>Adicionar capa</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-preview="cover" data-min-w="960" data-min-h="360"></label></div>
+      <div class="pe-face"><span data-preview-face-wrap><span class="av av-xl av-initial av-arch" aria-hidden="true" data-live-initial>{{ (v.name or '?')[0]|upper }}</span></span>
+        <label class="pe-pick pe-pick-face" aria-label="Escolher o logo">{{ icon('camera', 18) }}<input type="file" name="icone" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-preview="face" data-min-w="200" data-min-h="200"></label></div>
+    </div>
+    <p class="pe-hint">Capa: <b>{{ cover_hint.rec }} px</b>, uma foto da fachada ou do culto. Logo: <b>{{ icon_hint.rec }} px</b>, quadrado. Até {{ cover_hint.max_mb }} MB cada.</p>
+    <p class="gf-error" role="alert" data-img-error hidden></p>
+  </section>
+
+  <section class="pe-sec" data-step="Contato" aria-labelledby="ch-contato">
+    <h2 id="ch-contato">Contato da secretaria</h2>
+    <div class="pe-grid">
+      <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" value="{{ d.whatsapp }}" maxlength="20" placeholder="(47) 99999-0000"></label>
+      <label>E-mail<input name="email" type="email" value="{{ d.email }}" maxlength="120" placeholder="secretaria@igreja.org.br"></label>
+      <label>Site<input name="site" value="{{ d.site }}" maxlength="200" inputmode="url" placeholder="igreja.org.br"></label>
+      <label>Instagram<span class="pe-at"><span aria-hidden="true">@</span><input name="instagram" value="{{ d.instagram }}" maxlength="40" autocapitalize="none" spellcheck="false"></span></label>
+      <label>Canal no YouTube <small>(cultos ao vivo)</small><input name="youtube" value="{{ d.youtube }}" maxlength="200" inputmode="url" placeholder="youtube.com/@suaigreja"></label>
+      <label>Horário da secretaria<input name="hours" value="{{ d.hours }}" maxlength="120" placeholder="Ex.: ter. a sex., 14h às 18h"></label>
+    </div>
+    <p class="pe-hint">Tudo aqui aparece para qualquer pessoa. Não use números pessoais. Doações ficam para igrejas verificadas, quando a verificação existir.</p>
+  </section>
+
+  <section class="pe-sec" data-step="Membros" aria-labelledby="ch-membros">
+    <h2 id="ch-membros">Membros e regras</h2>
+    <fieldset class="pe-radios"><legend>Quem pede para ser membro</legend>
+      {% for k, label in policies.items() %}<label class="check"><input type="radio" name="join_policy" value="{{ k }}" {{ 'checked' if c.join_policy == k }}><span>{{ label }}</span></label>{% endfor %}
+      <small class="pe-hint">Quem entra pelo convite da igreja (link ou QR do culto) entra direto.</small></fieldset>
+    <fieldset class="pe-radios"><legend>Lista de membros</legend>
+      {% for k, label in lists.items() %}<label class="check"><input type="radio" name="members_list" value="{{ k }}" {{ 'checked' if c.members_list == k }}><span>{{ label }}</span></label>{% endfor %}</fieldset>
+    <p class="pe-hint">Quem é de fora nunca vê a lista. Vê só quantos membros a igreja tem no site, a partir de 5.</p>
+    {% for title, items in rule_groups.items() if title != 'Encontros' %}
+    <fieldset class="gf-rules"><legend>{{ title }}</legend>
+      {% for k, text in items.items() %}<label class="check"><input type="checkbox" name="rules" value="{{ k }}" {{ 'checked' if k in d.rules }}><span>{{ text }}</span></label>{% endfor %}
+    </fieldset>{% endfor %}
+  </section>
+
+  <section class="pe-sec" data-step="Revisar" aria-labelledby="ch-rev">
+    <h2 id="ch-rev">Confira antes de criar</h2>
+    <div class="gf-preview" aria-hidden="true"><span class="av av-lg av-initial av-arch" data-live-initial>{{ (v.name or '?')[0]|upper }}</span>
+      <div><b data-live-out="name">{{ v.name or 'Nome da igreja' }}</b><small>Igreja</small><p data-live-out="about">{{ v.about }}</p></div></div>
+    <p class="pe-hint">Você fica como responsável pela página. Depois de criar, você recebe o link e o QR code para convidar a igreja, e pode passar a página para a secretaria ou o pastor.</p>
+  </section>
+
+  <div class="pe-save" data-actions>
+    <button type="button" class="button secondary" data-back hidden>Voltar</button>
+    <button type="button" class="button primary" data-next hidden>Continuar</button>
+    <button class="button primary" data-submit>Criar página da igreja</button>
+  </div>
+</form>
+{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"></script><script src="{{ url_for('static', filename='events.js') }}"></script>
+<script nonce="{{ csp_nonce() }}">
+(() => {
+  const form = document.querySelector('.ch-form');
+  const maxBytes = {{ max_photo_bytes }}, imgError = form.querySelector('[data-img-error]');
+  const say = text => { imgError.textContent = text; imgError.hidden = !text; };
+  form.querySelectorAll('[data-preview]').forEach(input => input.addEventListener('change', () => {
+    const file = input.files[0]; say(''); if (!file) return;
+    if (file.size > maxBytes) { say(`Essa imagem tem ${(file.size / 1048576).toFixed(1)} MB. O máximo é ${Math.round(maxBytes / 1048576)} MB.`); input.value = ''; return; }
+    const url = URL.createObjectURL(file);
+    const probe = new Image(); probe.onload = () => { if (probe.naturalWidth < +input.dataset.minW || probe.naturalHeight < +input.dataset.minH) say(`Essa imagem tem ${probe.naturalWidth} × ${probe.naturalHeight} px e pode ficar borrada.`); }; probe.src = url;
+    if (input.dataset.preview === 'cover') { const img = form.querySelector('[data-preview-cover]'); img.src = url; img.hidden = false; }
+    else form.querySelector('[data-preview-face-wrap]').innerHTML = '<img class="av av-xl av-arch" alt="" src="' + url + '">';
+  }));
+  const live = () => {
+    const name = form.querySelector('[data-live="name"]').value.trim();
+    form.querySelectorAll('[data-live-out="name"]').forEach(x => { x.textContent = name || 'Nome da igreja'; });
+    form.querySelectorAll('[data-live-initial]').forEach(x => { x.textContent = (name || '?')[0].toUpperCase(); });
+    form.querySelectorAll('[data-live-out="about"]').forEach(x => { x.textContent = form.querySelector('[data-live="about"]').value.trim(); });
+  };
+  form.addEventListener('input', live);
+  // horários
+  const list = form.querySelector('[data-svc-list]'), tpl = form.querySelector('[data-svc-template]'), add = form.querySelector('[data-svc-add]');
+  const sync = () => { add.hidden = list.children.length >= {{ max_services }}; };
+  add.addEventListener('click', () => { list.append(tpl.content.cloneNode(true)); sync(); list.lastElementChild.querySelector('select').focus(); });
+  list.addEventListener('click', e => { if (e.target.matches('[data-svc-del]')) { e.target.closest('[data-svc]').remove(); sync(); } });
+  sync();
+  // igrejas parecidas (passo 1)
+  const box = form.querySelector('[data-similar-box]'), out = form.querySelector('[data-similar-list]');
+  let timer;
+  const check = () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      const q = new URLSearchParams({nome: form.name.value, cidade: form.city.value, uf: form.uf.value});
+      if (form.name.value.trim().length < 3 || !form.city.value.trim() || !form.uf.value) return;
+      try {
+        const data = await (await fetch(form.dataset.similar + '?' + q, {headers: {Accept: 'application/json'}})).json();
+        out.replaceChildren(...data.results.map(r => { const li = document.createElement('li'); const a = Object.assign(document.createElement('a'), {href: r.url, textContent: r.name}); const s = Object.assign(document.createElement('small'), {textContent: ' ' + r.where}); li.append(a, s); return li; }));
+        box.hidden = !data.results.length;
+      } catch (e) {}
+    }, 400);
+  };
+  form.querySelectorAll('[data-sim]').forEach(x => x.addEventListener('input', check));
+  // passos
+  const steps = [...form.querySelectorAll('[data-step]')], progress = form.querySelector('[data-progress]');
+  const back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), submit = form.querySelector('[data-submit]');
+  const errorField = {{ error_field|tojson }};
+  let at = Math.max(0, errorField ? steps.findIndex(st => st.querySelector(`[name="${errorField}"]`)) : 0);
+  const show = () => {
+    steps.forEach((s, i) => { s.hidden = i !== at; });
+    progress.hidden = false; progress.textContent = `Passo ${at + 1} de ${steps.length} · ${steps[at].dataset.step}`;
+    back.hidden = at === 0; next.hidden = at === steps.length - 1; submit.hidden = at !== steps.length - 1;
+    if (window.__evMap) setTimeout(() => window.__evMap.resize(), 60);
+  };
+  next.addEventListener('click', () => {
+    const bad = [...steps[at].querySelectorAll('input,textarea,select')].find(x => !x.checkValidity());
+    if (bad) { bad.reportValidity(); return; }
+    if (at === 0 && !box.hidden && !form.confirmar.checked) { box.querySelector('input').focus(); box.classList.add('is-asking'); return; }
+    at = Math.min(at + 1, steps.length - 1); show(); window.scrollTo({top: 0});
+  });
+  back.addEventListener('click', () => { at = Math.max(at - 1, 0); show(); window.scrollTo({top: 0}); });
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input') && at < steps.length - 1) { e.preventDefault(); if (!e.target.matches('[data-ev-search]')) next.click(); } });
+  form.addEventListener('submit', () => { submit.disabled = true; submit.textContent = 'Criando…'; });
+  show();
+})();
+</script>{% endblock %}

@@ -6,7 +6,7 @@
    amigos, grupos, eventos e grupos de oração são da Comunidade). data-tab marca o que já está na barra de abas
    do celular, para o painel do menu não repetir. A Loja fica fora do topo do computador (lá ela é a sacola). #}
 {% set hoje_on = request.endpoint in ('journey.hoje','journey.journey_page') or request.blueprint == 'achievements' %}
-{% set praticar_on = request.endpoint in ('journey.practice','journey.quiz','journey.memorize','journey.deck','journey.memo_game','journey.moods','journey.mood') %}
+{% set praticar_on = request.endpoint in ('journey.practice','journey.practice_walk','journey.quiz','journey.memorize','journey.deck','journey.memo_game','journey.moods','journey.mood') %}
 {% set comunidade_on = request.blueprint in ('social','friends','events') or request.endpoint in ('prayer.groups','prayer.group','prayer.group_join') %}
 {% set estudo_on = request.blueprint == 'study' or request.path == '/assinatura' %}
 {% macro nav_items(with_shop=True) %}
@@ -27,7 +27,7 @@
      escolha só é lembrada entre visitas quando o visitante aceitou as
      preferências. Sem aceite, vale a preferência do aparelho e a escolha
      feita nesta aba. #}
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     (function () {
       var d = document.documentElement, t = null;
       try {
@@ -41,7 +41,7 @@
   </script>
   {# Música ligada: a faixa começa a tocar já no <head>, antes do resto da página carregar, para quase não haver silêncio
      entre uma tela e outra. O sound.js (que carrega depois) assume esse mesmo elemento de áudio. #}
-  <script>
+  <script nonce="{{ csp_nonce() }}">
     (function () {
       try {
         var d = document.documentElement, st = d.dataset.cookies === "preferences" ? localStorage : sessionStorage;
@@ -86,10 +86,10 @@
   {% if admin_page is defined %}<link rel="stylesheet" href="{{ url_for('static',filename='admin_panels.css') }}">{% endif %}
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{{ url_for('static',filename='night-all.css') }}">
-  <script type="speculationrules">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":["/hoje","/hoje/*","/biblia","/biblia/*","/trilhas","/trilhas/*","/praticar","/loja","/loja/*","/conta","/conta/*","/jornada","/oracao","/buscar","/biblioteca","/biblioteca/*","/quiz","/memorizar","/humor","/humor/*","/assinatura"]},{"not":{"href_matches":["/biblia/marcacoes*","/*.json","/loja/frete*","/loja/midia/*","/loja/webhook/*","/loja/finalizar*","/loja/pagar*"]}},{"not":{"selector_matches":"[data-no-prefetch], [download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+  <script type="speculationrules" nonce="{{ csp_nonce() }}">{"prefetch":[{"source":"document","where":{"and":[{"href_matches":["/hoje","/hoje/*","/biblia","/biblia/*","/trilhas","/trilhas/*","/praticar","/loja","/loja/*","/conta","/conta/*","/jornada","/oracao","/buscar","/biblioteca","/biblioteca/*","/quiz","/memorizar","/humor","/humor/*","/assinatura"]},{"not":{"href_matches":["/biblia/marcacoes*","/*.json","/loja/frete*","/loja/midia/*","/loja/webhook/*","/loja/finalizar*","/loja/pagar*"]}},{"not":{"selector_matches":"[data-no-prefetch], [download], [target=_blank]"}}]},"eagerness":"moderate"}]}</script>
   <script defer src="{{ url_for('static',filename='core.js') }}"></script>
 </head>
-<body data-view="{{ request.endpoint }}">
+<body data-view="{{ request.endpoint }}"{% if g.user %} data-logged{% if community_on() %} data-community{% endif %}{% endif %}{% if narration_on() %} data-verse-clips{% endif %}{% if config.PUBLIC_BASE_URL %} data-public-origin="{{ config.PUBLIC_BASE_URL }}"{% endif %}>
   {% if config.HOMOLOGACAO %}<div class="homologacao" role="note" style="position:sticky;top:0;z-index:1000;padding:.35rem 1rem;text-align:center;font:600 .85rem/1.3 system-ui,sans-serif;background:#ffd54a;color:#3a2a00">Homologação · versão de ensaio, os dados podem sumir e nenhum pagamento é real</div>{% endif %}
   {% if staging_on %}<div class="staging-bar" role="note">Demonstração da comunidade · dados de teste, nada aqui é real · <a href="/homologacao">trocar de conta</a></div>{% endif %}
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -99,6 +99,9 @@
         <span class="brand-mark">{{ icon('emblem',24) }}</span>
         <span>bibliadebolso<span class="domain">.com</span></span>
       </a>
+      {% if g.user %}{% set my_chip = community_me() %}<a class="me-chip" href="/conta" title="Você entrou como {{ my_chip.name.split(' ')[0] }}" aria-label="Minha conta, {{ my_chip.name.split(' ')[0] }}">
+        {% if my_chip.avatar_version %}<img src="{{ url_for('panel.avatar', user_id=my_chip.user_id, v=my_chip.avatar_version) }}" alt="" width="32" height="32">{% else %}<span class="me-initial" aria-hidden="true">{{ (my_chip.name or '?')[0]|upper }}</span>{% endif %}
+        <span class="me-name">{{ my_chip.name.split(' ')[0] }}</span></a>{% endif %}
       <nav class="main-nav" aria-label="Principal">{{ nav_items(with_shop=False) }}</nav>
       <div class="nav-account">
         {# Primeira visita: um "?" discreto chama o tutorial. Depois de visto, ele fica só no menu. #}
@@ -106,7 +109,7 @@
           <span class="tutorial-question" aria-hidden="true">?</span><span class="tutorial-word">Tutorial</span>
         </button>{% endif %}
         {% if g.user %}{% set j = journey_chip() %}<a class="streak-chip{% if j.done_today %} is-lit{% elif j.streak %} is-pending{% endif %}" data-stage="{{ j.flame.slug }}" href="{{ url_for('journey.journey_page') }}" title="{{ j.flame.name }}: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}{% if j.streak and not j.done_today %}. Faça uma atividade hoje para manter{% endif %}" aria-label="Sua jornada: sequência de {{ j.streak }} dia{{ '' if j.streak==1 else 's' }}">{{ icon('flame',17) }}<span>{{ j.streak }}</span></a>{% endif %}
-        <a class="theme-toggle search-launch" href="{{ url_for('bible_search.index') }}" aria-label="Buscar na Bíblia" title="Buscar na Bíblia">{{ icon('search',18) }}</a>
+        <a class="theme-toggle search-launch" href="{{ url_for('bible_search.index') }}" aria-label="Buscar" title="Buscar (Ctrl+K)" data-quick-open data-quick-src="{{ url_for('static', filename='atalhos.js') }}" data-quick-css="{{ url_for('static', filename='atalhos.css') }}" aria-keyshortcuts="Control+K Meta+K">{{ icon('search',18) }}</a>
         {# Loja: no computador vira a sacola com nome, ao lado da busca. Com itens no carrinho, o número aparece nela. #}
         <a class="shop-launch" href="{{ url_for('shop.home') }}" title="Loja"{% if request.blueprint=='shop' and not request.path.startswith('/loja/carrinho') %} aria-current="page"{% endif %}>{{ icon('bag',18) }}<span>Loja</span>{% if cart_count %}<span class="cart-badge" aria-label="{{ cart_count }} no carrinho">{{ cart_count }}</span>{% endif %}</a>
         {% if cart_count or request.path.startswith('/loja') %}<a class="theme-toggle cart-launch" href="{{ url_for('shop.cart') }}" aria-label="Carrinho{% if cart_count %}, {{ cart_count }} {{ 'item' if cart_count == 1 else 'itens' }}{% endif %}" title="Carrinho"{% if request.path.startswith('/loja/carrinho') %} aria-current="page"{% endif %}>{{ icon('bag',18) }}{% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}</a>{% endif %}
@@ -118,10 +121,11 @@
             </nav>
             <nav class="menu-group" aria-label="Ferramentas">
               <p class="menu-title">Ferramentas</p>
-              <a href="{{ url_for('bible_search.index') }}">{{ icon('search',17) }}Buscar na Bíblia</a>
+              <a href="{{ url_for('bible_search.index') }}" data-quick-open>{{ icon('search',17) }}Buscar no site e na Bíblia</a>
               <a href="{{ url_for('bible.index', indice=1, _anchor='indice-biblico') }}" data-open-bible-index>{{ icon('book',17) }}Índice da Bíblia</a>
               <a href="{{ url_for('prayer.room') }}">{{ icon('heart',17) }}Orar</a>
               {% if community_on() %}<a href="{{ url_for('events.index') }}" {% if request.blueprint=='events' %}aria-current="page"{% endif %}>{{ icon('pin',17) }}Eventos</a>{% endif %}
+              {% if g.user %}<a href="{{ url_for('caderno.index') }}" {% if request.blueprint=='caderno' %}aria-current="page"{% endif %}>{{ icon('feather',17) }}Meu caderno</a>{% endif %}
               {% if g.user %}<a href="{{ url_for('library.index') }}" {% if request.blueprint=='library' %}aria-current="page"{% endif %}>{{ icon('bookmark',17) }}Biblioteca</a>{% endif %}
             </nav>
             <div class="menu-group" role="group" aria-label="Ajustes">
@@ -144,7 +148,7 @@
           </div>
         </details>
         {% set account_label = 'Minha conta' if g.user else 'Entrar' %}
-        <a class="entry" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else url_for('accounts.login', next=request.full_path.rstrip('?') if request.method == 'GET' and request.endpoint not in ('accounts.login','accounts.signup') else None) }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
+        <a class="entry{{ ' is-me' if g.user }}" aria-label="{{ account_label }}" title="{{ account_label }}" href="{{ '/conta' if g.user else url_for('accounts.login', next=request.full_path.rstrip('?') if request.method == 'GET' and request.endpoint not in ('accounts.login','accounts.signup') else None) }}">{{ icon('user',16) }}<span>{{ account_label }}</span></a>
       </div>
     </div>
   </header>

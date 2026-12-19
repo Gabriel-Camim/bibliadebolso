@@ -1,0 +1,15 @@
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
+{% block title %}Igrejas · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col">
+  <header class="sp-pagehead"><div><h1>Igrejas</h1><p class="lead">Encontre a sua igreja, veja os horários de culto e registre-se como membro. Só você escolhe quem vê esse vínculo.</p></div>
+    {% if g.user %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_church') }}">Cadastrar igreja</a></div>{% endif %}</header>
+  <form class="sp-filter" method="get"><input type="search" name="q" value="{{ q }}" placeholder="Nome ou denominação" aria-label="Nome ou denominação"><input name="cidade" value="{{ city }}" placeholder="Cidade" aria-label="Cidade"><select name="uf" aria-label="Estado"><option value="">UF</option>{% for u in ufs %}<option {{ 'selected' if uf == u }}>{{ u }}</option>{% endfor %}</select><button class="button secondary">Buscar</button></form>
+  {% if mine %}<h2>As minhas</h2><ul class="ch-list">{% for x in mine %}<li><a href="{{ url_for('social.group', slug=x.slug) }}"><b>{{ x.name }}</b><small>{{ x.city }} ({{ x.uf }}){{ ' · principal' if x.is_primary }}{{ ' · aguardando a equipe' if x.status == 'pendente' }}</small></a></li>{% endfor %}</ul>{% endif %}
+  <h2>{{ 'Resultados' if q or city or uf else 'Igrejas na comunidade' }}</h2>
+  <ul class="ch-list">{% for x in rows %}<li><a href="{{ url_for('social.group', slug=x.slug) }}">{% if x.icon_media %}<img class="av av-md av-arch" src="{{ url_for('social.media_mini', media_id=x.icon_media) }}" alt="">{% else %}{{ avatar(loop.index, x.name, 0, 'md', 'arco') }}{% endif %}
+    <span><b>{{ x.name }}</b><small>{{ x.denomination ~ ' · ' if x.denomination }}{{ x.district ~ ', ' if x.district }}{{ x.city }} ({{ x.uf }}){% if x.members >= min_count %} · {{ x.members }} membros{% endif %}</small></span></a></li>
+  {% else %}<li class="sp-empty">{% if q or city or uf %}Não achamos. {% if g.user %}<a href="{{ url_for('social.new_church', nome=q, cidade=city, uf=uf) }}">Cadastre a sua igreja</a>.{% endif %}{% else %}Nenhuma igreja cadastrada ainda.{% endif %}</li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

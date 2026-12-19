@@ -1,0 +1,48 @@
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% set rail = false %}
+{% block title %}{{ other.name }} · Mensagens{% endblock %}
+{% block main %}
+<section class="dm dm-thread" data-poll="{{ url_for('social.poll', handle=other.handle) }}" data-last="{{ last_id }}">
+  <h1 class="visually-hidden">Conversa com {{ other.name }}</h1>
+  <header class="dm-top">
+    <a class="dm-back" href="{{ url_for('social.messages') }}" aria-label="Voltar às conversas">‹</a>
+    <a class="dm-who" href="{{ url_for('social.profile', handle=other.handle) }}">{{ avatar(other.id, other.name, other.av, 'md') }}<span><strong>{{ other.name }}</strong><small>@{{ other.handle }}</small></span></a>
+    <details class="sp-more"><summary aria-label="Opções da conversa">⋯</summary>
+      <form method="post" action="{{ url_for('social.thread_action', handle=other.handle) }}" class="sp-menu">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="sp-linkbtn" name="acao" value="{{ 'ativar' if muted else 'silenciar' }}">{{ 'Voltar a avisar' if muted else 'Silenciar conversa' }}</button>
+        <button class="sp-linkbtn" name="acao" value="limpar">Apagar conversa para mim</button>
+        <a class="sp-linkbtn" href="{{ url_for('social.profile', handle=other.handle) }}">Ver perfil, bloquear</a>
+      </form></details>
+  </header>
+  {% if more %}<p class="dm-more"><a href="{{ url_for('social.conversation', handle=other.handle, antes=rows[0].id) }}">Ver mensagens anteriores</a></p>{% endif %}
+  <ol class="dm-msgs" aria-live="polite">
+    {% if not rows %}<li class="dm-empty">{{ avatar(other.id, other.name, other.av, 'lg') }}<p>Comece a conversa com {{ other.name.split(' ')[0] }}.</p><small>Só vocês dois leem o que for escrito aqui.</small></li>{% endif %}
+    {% with REPORT_REASONS=reasons %}{% include '_chat_messages.html' %}{% endwith %}
+  </ol>
+  <span id="fim"></span>
+  {% if can %}
+  <form class="dm-compose" method="post" action="{{ url_for('social.send', handle=other.handle) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if preview and preview.ok %}<div class="dm-attach">{% if preview.kind == 'link' %}{% for k, v in [('url', preview.card.url), ('titulo', preview.card.title), ('texto', preview.card.text), ('tipo', preview.card.label), ('img', preview.card.img)] %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}{% else %}<input type="hidden" name="{{ preview.kind }}" value="{{ preview.id }}">{% endif %}
+      <span><small>{{ {'post': 'Enviando a publicação', 'versiculo': 'Enviando o versículo', 'caderno': 'Enviando a página do caderno (o link de leitura dela será ligado)', 'link': 'Enviando'}[preview.kind] }}</small>{{ preview.text }}</span>
+      <a href="{{ url_for('social.conversation', handle=other.handle) }}" aria-label="Tirar anexo">×</a></div>{% endif %}
+    <button type="button" class="dm-cite-open" data-cite-open aria-haspopup="dialog" aria-label="Citar algo do site" title="Citar algo do site">{{ icon('quote', 20) }}</button>
+    <label class="visually-hidden" for="dm-body">Mensagem para {{ other.name }}</label>
+    <textarea id="dm-body" name="body" rows="1" maxlength="2000" placeholder="{{ 'Escreva algo junto (opcional)' if preview and preview.ok else 'Escreva uma mensagem' }}" {% if not (preview and preview.ok) %}required{% endif %}></textarea>
+    <button class="dm-send" aria-label="Enviar">{{ icon('send', 20) }}</button>
+  </form>
+  <dialog class="dm-cite" id="dm-cite" aria-labelledby="dm-cite-title" data-search="{{ url_for('social.cite_search') }}">
+    <header><h2 id="dm-cite-title">Citar na conversa</h2><button type="button" class="ss-x" data-cite-close aria-label="Fechar">×</button></header>
+    <label class="dm-cite-q"><span class="visually-hidden">Procurar</span><input type="search" placeholder="Procure um versículo (João 3:16), publicação, trilha, igreja…" autocomplete="off" data-cite-q></label>
+    <div class="dm-cite-types" role="radiogroup" aria-label="Tipo" data-cite-types></div>
+    <ul class="dm-cite-list" data-cite-list aria-live="polite"></ul>
+  </dialog>
+  {% else %}
+  <p class="dm-closed">Vocês não são amigos agora, então a conversa ficou só para leitura.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='chat.js') }}" defer></script>{% endblock %}

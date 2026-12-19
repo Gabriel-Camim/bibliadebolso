@@ -1,0 +1,16 @@
+{# Embutido dentro do texto de uma página do caderno. e: dados de notebook.embed_data; editable: dentro do editor #}
+<figure class="nb-embed nb-e-{{ e.kind }}" data-embed="{{ e.kind }}" data-ref="{{ e.ref }}"{% if e.tone %} data-tone="{{ e.tone }}"{% endif %}{% if editable %} contenteditable="false"{% endif %}>
+  <figcaption>{% if e.url %}<a href="{{ e.url }}">{{ e.label }}</a>{% else %}{{ e.label }}{% endif %}{% if e.passage %} · {{ e.passage }}{% endif %}
+    {% if editable %}<button type="button" class="nb-embed-x" data-embed-remove aria-label="Tirar do texto" title="Tirar do texto">×</button>{% endif %}</figcaption>
+  {% if e.kind == 'passagem' %}
+    <blockquote>{% for v in e.verses %}<sup>{{ v.start_verse }}{% if v.end_verse != v.start_verse %}-{{ v.end_verse }}{% endif %}</sup>{{ v.text }} {% endfor %}</blockquote>
+  {% elif e.kind == 'marcacao' %}
+    {% if e.excerpt %}<blockquote>{{ e.excerpt }}</blockquote>{% endif %}
+    {% if e.title %}<strong>{{ e.title }}</strong>{% endif %}
+    {% if e.text %}<p>{{ e.text }}</p>{% endif %}
+  {% else %}
+    {% if e.question %}<p class="nb-q">{{ e.question }}</p>{% endif %}
+    {% if e.text %}<p>{{ e.text }}</p>{% endif %}
+  {% endif %}
+  {% if e.gone %}<small class="nb-gone">Cópia guardada quando entrou no caderno.</small>{% endif %}
+</figure>

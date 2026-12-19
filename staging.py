@@ -66,16 +66,93 @@ def seed_social(db):
         rows = ((2, None, 0, "post", "Que alegria ver essa comunidade nascendo! Deus seja louvado.", 23, now - 7200),
                 (3, None, 0, "oracao", "Peço oração pela minha mãe, que fará uma cirurgia na quinta-feira.", None, now - 5400),
                 (2, 2, 1, "post", "Culto de domingo às 18h. Traga um amigo!", None, now - 3600),
-                (4, 1, 0, "post", "Quem vem para o estudo de quarta?", None, now - 1800))
+                (4, 1, 0, "post", "Quem vem para o estudo de quarta?", None, now - 1800),
+                (4, 2, 0, "oracao", "Orem pelo meu novo emprego, começo na segunda.", None, now - 9000),
+                (3, 2, 0, "oracao", "Pela viagem missionária dos jovens em janeiro: saúde e recursos.", None, now - 8000),
+                (2, 2, 0, "oracao", "Pela recuperação do irmão Jorge, internado desde sábado.", None, now - 6 * 86400))
         for uid, gid, as_page, kind, body, verse, created in rows:
             db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,created) VALUES(?,?,?,?,?,?,?)", (uid, gid, as_page, kind, body, verse, created))
         db.execute("INSERT INTO post_likes(post_id,user_id,created) VALUES(1,3,?),(1,4,?),(2,2,?),(2,4,?)", (now, now, now, now))
         db.execute("INSERT INTO post_comments(post_id,user_id,body,created) VALUES(2,2,'Estou orando por ela, irmão. Deus no controle!',?)", (now,))
+        # um pedido da igreja já respondido (vira testemunho) e o diário de oração da Ana
+        db.execute("UPDATE posts SET answered_at=?, answer='O Jorge teve alta ontem. Obrigada a todos que oraram!' WHERE body LIKE 'Pela recuperação do irmão Jorge%'", (now - 86400,))
+        db.execute("INSERT INTO post_likes(post_id,user_id,created) SELECT id,3,? FROM posts WHERE body LIKE 'Pela recuperação do irmão Jorge%'", (now,))
+        for kind, person, body, ago in (("pedido", "Minha mãe", "Que a cirurgia de quinta corra bem e a recuperação seja rápida.", 3),
+                                        ("pedido", "Pedro do trabalho", "Que ele encontre paz no casamento.", 9),
+                                        ("pedido", "", "Sabedoria para liderar a reunião de líderes.", 1),
+                                        ("gratidao", "", "Pelo batismo de domingo e pelas doze vidas.", 2)):
+            db.execute("INSERT INTO prayer_journal(user_id,kind,person,body,created) VALUES(2,?,?,?,?)", (kind, person, body, now - ago * 86400))
         # Ana e Beto são amigos, Beto e Clara também; Clara pediu amizade ao dono. Assim aparecem pedidos e amigos de amigos.
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(2,3,2,'amigos',?,?),(3,4,3,'amigos',?,?)", (now,) * 4)
         db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created) VALUES(1,4,4,'pendente',?)", (now,))
         db.execute("INSERT INTO notifications(user_id,kind,actor_id,created) VALUES(1,'pedido',4,?)", (now,))
+        # O dono e a Ana já são amigos e conversam (mensagens diretas): uma conversa com versículo e um pedido enviados.
+        db.execute("INSERT OR IGNORE INTO friendships(a,b,requested_by,status,created,accepted) VALUES(1,2,2,'amigos',?,?)", (now, now))
+        db.execute("INSERT INTO dm_threads(a,b,created,updated) VALUES(1,2,?,?)", (now - 4000, now - 600))
+        for sender, body, kind, ref, ago in ((2, "Oi! Vi que você entrou na comunidade. Seja bem-vindo!", "texto", None, 4000),
+                                             (1, "Obrigado, Ana! Estou conhecendo tudo por aqui.", "texto", None, 3500),
+                                             (2, "Lembrei de você hoje.", "versiculo", 1, 1200),
+                                             (2, "Se puder, ore pela mãe do Beto também.", "post", 2, 600)):
+            db.execute("INSERT INTO dm_messages(thread_id,sender_id,body,kind,ref,created) VALUES(1,?,?,?,?,?)", (sender, body, kind, ref, now - ago))
+        db.execute("INSERT INTO dm_state(thread_id,user_id,last_read) VALUES(1,1,2),(1,2,4)")
+        # Caderno do dono: duas marcações na Bíblia e uma página com texto, marcação e passagem.
+        for book, ch, v, color, title, body in (("JHN", 3, 16, "gold", "O centro de tudo", "Deus amou primeiro, antes de qualquer resposta minha."),
+                                                ("PSA", 23, 1, "sage", "", "Ler em dias difíceis.")):
+            db.execute("""INSERT INTO bible_notes(user_id,book,chapter,start_verse,end_verse,color,title,body,created_at,updated_at)
+                          VALUES(1,?,?,?,?,?,?,?,?,?)""", (book, ch, v, v, color, title, body, now - 7200, now - 7200))
+        content = ("<h2>Nicodemos, de noite</h2>"
+                   "<p>Nicodemos vem de noite. Jesus não começa pela regra, começa pelo <strong>nascer de novo</strong>.</p>"
+                   '<figure data-embed="marcacao" data-ref="1"></figure>'
+                   "<p>O versículo mais conhecido vem logo depois de uma conversa difícil. O amor vem <em>antes</em> da resposta.</p>"
+                   '<figure data-embed="passagem" data-ref="JHN.3.17.18"></figure>'
+                   "<h3>Para o grupo de quarta</h3>"
+                   "<ul><li>O que muda quando o amor vem antes da resposta?</li><li>Onde você se vê na conversa de Nicodemos?</li></ul>"
+                   "<blockquote>Ler em voz alta antes de começar.</blockquote>")
+        db.execute("INSERT INTO notebook_pages(user_id,title,about,content,created,updated) VALUES(1,'Estudo de João 3','Para o grupo de quarta',?,?,?)",
+                   (content, now - 5000, now - 900))
+        # A Igreja Esperança é uma igreja: endereço, cultos e membros (Ana pastora, Beto membro, Clara aguardando).
+        db.execute("""INSERT OR IGNORE INTO church_profiles(group_id,name_key,denomination,district,district_key,city,city_key,uf,address,lat,lng,
+                      join_policy,members_list,created_by,created) VALUES(2,'esperanca','Batista','Centro','centro','Joinville','joinville','SC',
+                      'Rua do Príncipe, 500',-26.3044,-48.8456,'aprovacao','membros',2,?)""", (now,))
+        services = ((6, "09:00", "escola", "Escola bíblica", "Classes por idade. Neste trimestre: o livro de Atos.", "Prof. Marcos", "", None, "", "Salas do anexo", "", "aberto"),
+                    (6, "18:00", "culto", "Culto da família", "Louvor, palavra e ceia no primeiro domingo do mês. Há sala para as crianças.", "Pra. Ana Souza", "", None, "familias", "", "https://youtube.com/@igrejaesperanca", "aberto"),
+                    (2, "20:00", "oracao", "", "Uma hora de oração pelos pedidos da igreja e da cidade.", "", "Ministério de intercessão", None, "", "", "", "aberto"),
+                    (4, "20:00", "jovens", "", "Louvor, estudo e lanche no fim.", "Beto Lima", "Jovens", 1, "jovens", "", "", "aberto"),
+                    (0, "20:00", "lideres", "", "Planejamento do mês e oração pelos líderes de célula.", "Pra. Ana Souza", "", None, "lideres", "Sala pastoral", "", "membros"))
+        for row in services:
+            db.execute("""INSERT INTO church_services(group_id,weekday,time,kind,label,description,leader,ministry,ministry_group,audience,place,stream_url,access)
+                          VALUES(2,?,?,?,?,?,?,?,?,?,?,?,?)""", row)
+        for uid, status, role, title in ((2, "ativo", "pastor", "Pastora"), (3, "ativo", "membro", ""), (4, "pendente", "membro", "")):
+            db.execute("""INSERT OR IGNORE INTO church_members(group_id,user_id,status,role,role_title,is_primary,visibility,consent_version,consent_at,requested_at,approved_at)
+                          VALUES(2,?,?,?,?,1,'igreja',1,?,?,?)""", (uid, status, role, title, now, now, now if status == "ativo" else None))
+        db.execute("INSERT OR IGNORE INTO church_links(church_id,group_id,created) VALUES(2,1,?)", (now,))
+        db.execute("UPDATE groups SET invite_code='convite-esperanca' WHERE id=2 AND invite_code IS NULL")
+        _seed_timeline(db, now)
     _seed_marco(db)
+
+
+def _seed_timeline(db, now):
+    """Linha do tempo: o dono participa dos dois lugares (com publicações novas esperando), eventos em nome deles,
+    um tema, uma enquete, uma citação e um repost, para a demonstração mostrar tudo funcionando."""
+    for gid in (1, 2):
+        db.execute("INSERT OR IGNORE INTO group_members(group_id,user_id,role,created,notify) VALUES(?,1,'membro',?,'tudo')", (gid, now - 7 * 86400))
+    db.execute("UPDATE events SET group_id=2 WHERE title='Culto de domingo'")
+    db.execute("UPDATE events SET group_id=1 WHERE title='Estudo bíblico de Romanos'")
+    db.execute("INSERT OR IGNORE INTO group_details(group_id) VALUES(1),(2)")
+    db.execute("UPDATE group_details SET city='Joinville' WHERE group_id=1")
+    db.execute("UPDATE posts SET body='Que alegria ver essa comunidade nascendo! Deus seja louvado. #gratidão', audience='publico' WHERE id=1")
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(1,'gratidao','gratidão')")
+    db.execute("UPDATE posts SET body='Quem vem para o estudo de quarta? Vamos fechar **Romanos 8**. #estudodequarta' WHERE id=4")
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(4,'estudodequarta','estudodequarta')")
+    db.execute("INSERT INTO polls(post_id,ends_at) VALUES(4,?)", (now + 2 * 86400,))
+    for pos, text in enumerate(("Vou presencial", "Vou online", "Essa semana não consigo")):
+        db.execute("INSERT INTO poll_options(post_id,pos,text) VALUES(4,?,?)", (pos, text))
+    db.execute("INSERT INTO poll_votes(post_id,user_id,option_id,created) VALUES(4,2,1,?),(4,3,2,?)", (now, now))
+    cursor = db.execute("""INSERT INTO posts(user_id,kind,body,created,audience,quote_id) VALUES(3,'post',
+                           'Amém. Li isso hoje cedo, antes de sair para o trabalho, e mudou o meu dia. Obrigado, @ana_souza. #gratidão',?,'publico',1)""", (now - 2400,))
+    db.execute("INSERT OR IGNORE INTO post_tags(post_id,tag,label) VALUES(?,'gratidao','gratidão')", (cursor.lastrowid,))
+    db.execute("INSERT OR IGNORE INTO post_mentions(post_id,user_id) VALUES(?,2)", (cursor.lastrowid,))
+    db.execute("INSERT OR IGNORE INTO post_reposts(post_id,user_id,created) VALUES(1,4,?)", (now - 2000,))
 
 
 def _seed_journey(db):
@@ -128,13 +205,13 @@ def _seed_marco(db):
 
 
 def _seed_birthdates(db):
-    """Ana, Beto e Clara já têm data de nascimento (o aniversário da Ana cai daqui a dois dias, para aparecer na coluna).
-    O dono fica sem, para a demonstração mostrar a pergunta de idade na primeira entrada."""
+    """Todas as contas de exemplo já têm data de nascimento (o aniversário da Ana cai daqui a dois dias, para aparecer na coluna).
+    O banco da homologação é recriado a cada atualização; sem data, o dono teria de responder a pergunta de idade toda vez."""
     from datetime import date, timedelta
     soon = date.today() + timedelta(days=2)
     ana = soon.replace(year=1995) if (soon.month, soon.day) != (2, 29) else date(1995, 3, 1)
     with db:
-        for uid, born in ((2, ana.isoformat()), (3, "1990-06-14"), (4, "1998-09-03")):
+        for uid, born in ((1, "1988-03-21"), (2, ana.isoformat()), (3, "1990-06-14"), (4, "1998-09-03")):
             db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (uid,))
             db.execute("UPDATE social_prefs SET birthdate=? WHERE user_id=? AND birthdate IS NULL", (born, uid))
         db.execute("UPDATE user_profiles SET church='Igreja Esperança' WHERE user_id IN (2,3) AND (church IS NULL OR church='')")

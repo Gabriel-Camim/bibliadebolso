@@ -10,7 +10,7 @@
     <p class="result-score">{{ result.score }}/5</p>
     <p class="result-grid" aria-label="{{ result.score }} de 5 acertos">{{ result.grid }}</p>
     <p class="muted">Você ganhou {{ result.xp }} pontos. As perguntas mudam amanhã.</p>
-    <div class="btn-row" style="justify-content:center"><button class="button" type="button" data-share-text="Quiz do dia · bibliadebolso.com&#10;{{ today.strftime('%d/%m') }} · {{ result.score }}/5&#10;{{ result.grid }}">{{ icon('share',17) }} Compartilhar resultado</button>
+    <div class="btn-row" style="justify-content:center"><button class="button" type="button" data-share-sheet data-kind="Quiz do dia" data-url="{{ url_for('journey.quiz') }}" data-title="Acertei {{ result.score }} de 5 no Quiz do dia" data-text="{{ today.strftime('%d/%m') }} · {{ result.grid }}" data-message="Quiz do dia · bibliadebolso.com&#10;{{ today.strftime('%d/%m') }} · {{ result.score }}/5&#10;{{ result.grid }}">{{ icon('share',17) }} Compartilhar resultado</button>
     <a class="button secondary" href="{{ url_for('journey.memorize') }}">Memorizar agora</a></div>
   </section>
   {% else %}

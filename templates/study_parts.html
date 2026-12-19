@@ -15,7 +15,12 @@
   'mic-off':'M4 4l16 16M9 9V6a3 3 0 0 1 5.7-1.3M15 10v1a3 3 0 0 1-4.5 2.6M5.5 11a6.5 6.5 0 0 0 10.2 5.3M18.5 11a6.5 6.5 0 0 1-.6 2.7M12 17.5V21',
   'keyboard':'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M7.5 14.5h9',
   'listen':'M4 10v4m4-7v10m4-13v16m4-12v8m4-5v2',
-  'stop':'M7 7h10v10H7z'
+  'stop':'M7 7h10v10H7z',
+  'down':'M12 5v14m-6-6 6 6 6-6',
+  'copy':'M9 9h10v11H9zM5 15V4h10',
+  'check':'m5 12.5 4.5 4.5L19 7',
+  'share':'M12 3v12M7 8l5-5 5 5M5 14v5h14v-5',
+  'quote':'M4 17V13c0-4 2-6 5-7l.6 1.4C7.5 8.4 7 10 7 11h3v6z M14 17v-4c0-4 2-6 5-7l.6 1.4C17.5 8.4 17 10 17 11h3v6z'
 } %}
 <svg width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ shapes[name] }}"></path></svg>
 {%- endmacro %}
@@ -42,7 +47,7 @@
 <details class="chat-sources">
   <summary>{{ glyph('passage',14) }} Passagens consultadas <span aria-hidden="true">⌄</span></summary>
   <ul>{% for source in items %}<li>
-    {% if source.id %}<a href="{{ url_for('bible.locate', verse_id=source.id) }}">{{ source.reference }}</a>{% else %}<strong>{{ source.reference }}</strong>{% endif %}
+    {% if source.id %}<a href="{{ url_for('bible.locate', verse_id=source.id) }}">{{ source.reference }}</a>{% elif source.url %}<a href="{{ source.url }}">{{ source.reference }}</a>{% else %}<strong>{{ source.reference }}</strong>{% endif %}
     <p>{{ source.text }}</p>
   </li>{% endfor %}</ul>
 </details>
@@ -51,4 +56,9 @@
 
 {% macro assistant_label() -%}
 <div class="assistant-label"><span aria-hidden="true">{{ glyph('spark',14) }}</span>Guia de estudos <small>IA</small></div>
+{%- endmacro %}
+
+
+{% macro reply_tools(pending=false) -%}
+<div class="reply-tools"{% if pending %} hidden{% endif %}><button class="reply-copy" type="button" data-copy>{{ glyph('copy',15) }}<span>Copiar</span></button></div>
 {%- endmacro %}

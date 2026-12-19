@@ -33,7 +33,7 @@ ICON_HINT = {"max_mb": 15, "rec": "800 × 800", "min": "200 × 200", "ratio": "1
 UPLOAD_LIMIT = 48 * 1024 * 1024
 # Rotas que recebem fotos. Fora delas vale o teto de 1 MiB do site; sem esta lista o servidor recusava a capa
 # de uma comunidade com 1 MB e, atrás do proxy, o navegador ficava reenviando o formulário (o "loop" ao criar página).
-UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group"}
+UPLOAD_ENDPOINTS = {"social.publish", "social.edit_profile", "social.new_group", "social.edit_group", "social.new_album", "social.album_add"}
 POSTS_PER_DAY, COMMENTS_PER_DAY, GROUPS_PER_DAY = 30, 80, 3
 HANDLE_RE = re.compile(r"^[a-z0-9_]{3,24}$")
 PRIVACY = {"publica": "Pública: qualquer pessoa vê as publicações",
@@ -112,6 +112,21 @@ def init_social(db):
     group_setup.init(db)
     import courses
     courses.init(db)
+    import churches
+    churches.init(db)
+    import gallery
+    gallery.init(db)
+    import prayer_social
+    prayer_social.init(db)
+    import chat
+    chat.init(db)
+    import notebook
+    notebook.init_social(db)
+    import share
+    share.init(db)
+    moderation.init(db)
+    hoje_social.init(db)
+    timeline.init(db)
 
 
 MAX_PINS = 5          # fixados por grupo, perfil ou feed geral
@@ -282,7 +297,7 @@ def video_embed(ref):
 
 
 # ───────── leitura de publicações
-def _posts(db, user, where="", params=(), before=None, limit=PAGE, listing=None, pinned_scope=None):
+def _posts(db, user, where="", params=(), before=None, limit=PAGE, listing=None, pinned_scope=None, quotes=True):
     """Publicações visíveis para `user`. `listing` (de _listing) escolhe ordem e período: em 'recentes' a página seguinte
     vem por ?antes=<id>; em 'relevantes' (curtidas/orações + 2× comentários, desempate pelo mais novo) por ?pg=N.
     Devolve (posts, próxima) onde próxima é o id para ?antes= ou o número da próxima página."""
@@ -318,7 +333,7 @@ def _posts(db, user, where="", params=(), before=None, limit=PAGE, listing=None,
         args.append(limit + 1)
     rows = [dict(r) for r in db.execute(sql, args).fetchall()]
     more = len(rows) > limit
-    shown = _mark_pins(db, user, _decorate(db, rows[:limit]))
+    shown = timeline.decorate(db, user, _mark_pins(db, user, _decorate(db, rows[:limit])), quotes)
     if not more:
         return shown, None
     return shown, (listing["page"] + 1 if top else rows[limit - 1]["id"])
@@ -388,6 +403,7 @@ def _decorate(db, rows):
         r["verse"] = corpus.verse_by_id(r["verse_id"]) if r["verse_id"] else None
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
         r["course"] = courses.course_card(db, r["course_id"]) if r.get("course_id") else None
+        r["notebook"] = notebook.page_card(db, r["notebook_page"]) if r.get("notebook_page") else None
     import achievements
     achievements.decorate_posts(db, rows)
     return rows
@@ -400,17 +416,29 @@ def _my_groups(db, user):
                          WHERE m.user_id=? AND g.hidden=0 ORDER BY g.name""", (user["id"],)).fetchall()
 
 
-def _can_post(group, member, mode="todos"):
-    """Página: só a equipe. Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
+def _can_post(group, member, mode="todos", church_member=False):
+    """Página: só a equipe, exceto na página de igreja, onde os membros confirmados também publicam (se a igreja não
+    escolheu 'só a equipe'). Comunidade: membros, a menos que o grupo tenha escolhido 'só a equipe publica'."""
     if group is None:
         return True
-    if group["kind"] == "pagina" or mode == "equipe":
-        return bool(member and member["role"] in ("dono", "mod"))
+    staff = bool(member and member["role"] in ("dono", "mod"))
+    if mode == "equipe":
+        return staff
+    if group["kind"] == "pagina":
+        return staff or church_member
     return member is not None
 
 
+def _church_member(db, group, user):
+    """Membro confirmado (status ativo) da igreja desta página."""
+    if not user or group is None or group["kind"] != "pagina":
+        return False
+    return bool(db.execute("SELECT 1 FROM church_members WHERE group_id=? AND user_id=? AND status='ativo'",
+                           (group["id"], user["id"])).fetchone())
+
+
 def _member(db, group_id, user):
-    return db.execute("SELECT role, created FROM group_members WHERE group_id=? AND user_id=?", (group_id, user["id"])).fetchone() if user else None
+    return db.execute("SELECT role, created, notify, last_seen FROM group_members WHERE group_id=? AND user_id=?", (group_id, user["id"])).fetchone() if user else None
 
 
 def _is_moderator(db, post, user):
@@ -434,14 +462,19 @@ def feed():
     db = get_db()
     user = current_user()
     asked = request.args.get("aba")
-    tab = ("amigos" if asked in ("amigos", "seguindo") else "salvos" if asked == "salvos" else "todos") if user else "todos"
+    tab = ("amigos" if asked in ("amigos", "seguindo") else asked if asked in ("salvos", "oracao", "mencoes") else "todos") if user else "todos"
     before = request.args.get("antes", type=int)
     listing = _listing()
     where, params = "", ()
     if tab == "amigos":
         where = """p.user_id=? OR p.user_id IN (SELECT f FROM friend_edges WHERE u=?) OR p.user_id IN (SELECT target_id FROM follows WHERE follower_id=?)
-                   OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id=?)"""
-        params = (user["id"],) * 4
+                   OR p.group_id IN (SELECT group_id FROM group_members WHERE user_id=?)
+                   OR p.id IN (SELECT post_id FROM post_reposts WHERE user_id=? OR user_id IN (SELECT f FROM friend_edges WHERE u=?))"""
+        params = (user["id"],) * 6
+    elif tab == "oracao":
+        where, params = "p.kind='oracao' AND p.answered_at IS NULL", ()
+    elif tab == "mencoes":
+        where, params = "p.id IN (SELECT post_id FROM post_mentions WHERE user_id=?)", (user["id"],)
     elif tab == "salvos":
         where, params = "p.id IN (SELECT post_id FROM post_saves WHERE user_id=?)", (user["id"],)
     pinned = []
@@ -449,14 +482,20 @@ def feed():
         pinned = _pinned(db, user, "feed", "1=1", ())
     if pinned:
         where, params = "p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='feed')", ()
+    if user and tab not in ("salvos", "mencoes"):         # silenciados somem do feed (continuam no perfil e nos grupos)
+        where, params = (f"({where}) AND " if where else "") + moderation.MUTE_SQL, (*params, user["id"])
     posts, more = _posts(db, user, where, params, before, listing=listing)
-    verse = None
+    verse = quote = None
     if request.args.get("versiculo", type=int):
         verse = corpus.verse_by_id(request.args.get("versiculo", type=int))
+    if user and request.args.get("citar", type=int):
+        found, _ = _posts(db, user, "p.id=?", (request.args.get("citar", type=int),), quotes=False)
+        quote = found[0] if found else None
     ctx = _compose_context(db, user) if user else {"groups": []}
     people = friends.suggestions(db, user["id"], limit=3) if user else []
-    return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, reasons=REPORT_REASONS, section="feed",
-                           video_embed=video_embed, people=people, **ctx)
+    prayers = timeline.open_prayers(db, user) if user and tab in ("todos", "amigos") and not before else None
+    return render_template("social_feed.html", posts=posts, pinned=pinned, more=more, tab=tab, listing=listing, verse=verse, quote=quote, reasons=REPORT_REASONS,
+                           section="feed", video_embed=video_embed, people=people, prayers=prayers, **ctx)
 
 
 @bp.post("/comunidade/publicar")
@@ -494,23 +533,26 @@ def publish():
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
         mode = group_setup.load(db, group["id"])["post_mode"] if group else "todos"
-        if group is None or not _can_post(group, _member(db, group["id"], user), mode):
+        if group is None or not _can_post(group, _member(db, group["id"], user), mode, _church_member(db, group, user)):
             return refuse("Você não pode publicar nesse lugar.")
     files = [f for f in request.files.getlist("fotos") if f and f.filename]
-    if not (body or video or verse_id or files):
+    has_poll = len([x for x in request.form.getlist("poll_option") if x.strip()]) >= 2
+    if not (body or video or verse_id or files or has_poll or request.form.get("quote", type=int)):
         return refuse("Escreva algo, anexe uma foto, um vídeo ou um versículo.")
     if _throttle("posts", user["id"], "user_id", POSTS_PER_DAY):
         return refuse("Você já publicou bastante hoje. Tente de novo amanhã.")
     try:
         with db:
             media_ids = save_photos(db, user["id"], files)
-            as_page = 1 if group and group["kind"] == "pagina" else 0
+            # na página, só a equipe fala em nome dela; o membro da igreja publica com o próprio nome
+            as_page = 1 if group and group["kind"] == "pagina" and _staff(_member(db, group["id"], user)) else 0
             audience = "publico" if group else audience        # no grupo vale a privacidade do grupo
             waiting = bool(group and mode == "aprovacao" and not _staff(_member(db, group["id"], user)))
             cursor = db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,verse_id,video,created,audience,hidden) VALUES(?,?,?,?,?,?,?,?,?,?)",
                                 (user["id"], group["id"] if group else None, as_page, kind, body, verse_id, video, _now(), audience, 2 if waiting else 0))
             for pos, media_id in enumerate(media_ids):
                 db.execute("INSERT INTO post_media(post_id,media_id,pos) VALUES(?,?,?)", (cursor.lastrowid, media_id, pos))
+            timeline.after_publish(db, cursor.lastrowid, user, body, request.form, group, waiting)
     except ValueError as error:
         return refuse(str(error))
     profile_for(db, user)
@@ -667,6 +709,12 @@ def comment(post_id):
             db.execute("INSERT INTO post_comments(post_id,user_id,body,created) VALUES(?,?,?,?)", (post_id, user["id"], body, _now()))
             friends.notify(db, post["user_id"], "comentario", user["id"], post_id)
         profile_for(db, user)
+        if request.headers.get("Accept", "").startswith("application/json"):
+            n = db.execute("SELECT count(*) AS n FROM post_comments WHERE post_id=? AND hidden=0", (post_id,)).fetchone()["n"]
+            return jsonify(ok=True, count=n, name=profile_for(db, user)["name"].split(" ")[0], body=body)
+    if request.headers.get("Accept", "").startswith("application/json"):
+        from flask import get_flashed_messages
+        return jsonify(ok=False, message=" ".join(get_flashed_messages()) or "Não consegui enviar."), 400
     return redirect(url_for("social.post_page", post_id=post_id) + "#comentarios", code=303)
 
 
@@ -714,7 +762,7 @@ def delete_comment(comment_id):
 @login_required
 def flag(kind, target_id):
     gate()
-    table = {"post": "posts", "comment": "post_comments", "grupo": "groups"}.get(kind)
+    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
     flash("Denúncia recebida. Obrigado por cuidar da comunidade." if report(kind, target_id, request.form.get("reason"), request.form.get("note"))
@@ -748,7 +796,7 @@ def profile(handle):
     counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
                            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
     following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
-    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0
+    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
                            AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
                            ORDER BY g.name LIMIT 12""", (person["user_id"], user["id"] if user else 0)).fetchall()
     relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
@@ -761,22 +809,31 @@ def profile(handle):
         b = rules["birthdate"]
         birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
     since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
-    posts, more, people, photos, pinned = [], None, [], [], []
+    posts, more, people, photos, pinned, albums = [], None, [], [], [], []
     if tab == "publicacoes":
         before = request.args.get("antes", type=int)
         if not before:
             pinned = _pinned(db, user, "perfil", "p.user_id=? AND p.group_id IS NULL", (person["user_id"],))
         extra = " AND p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='perfil')" if pinned else ""
-        posts, more = _posts(db, user, "p.user_id=? AND p.as_page=0" + extra, (person["user_id"],), before)
+        posts, more = _posts(db, user, "((p.user_id=? AND p.as_page=0) OR p.id IN (SELECT post_id FROM post_reposts WHERE user_id=?))" + extra,
+                             (person["user_id"],) * 2, before)
+        for p in posts:
+            if p["user_id"] != person["user_id"] or p["as_page"]:
+                p["reposted_by"] = person["name"]
     elif tab == "amigos" and social["list_ok"]:
         mine = {r["f"] for r in db.execute("SELECT f FROM friend_edges WHERE u=?", (user["id"],))} if user else set()
         people = [dict(r, reason="Amigo em comum" if r["id"] in mine else "") for r in friends.friends_of(db, person["user_id"])]
     elif tab == "fotos":
         shown, _ = _posts(db, user, "p.user_id=? AND p.as_page=0 AND EXISTS (SELECT 1 FROM post_media pm WHERE pm.post_id=p.id)", (person["user_id"],), limit=60)
         photos = [dict(f, post_id=p["id"]) for p in shown for f in p["photos"]]
-    return render_template("social_profile.html", person=person, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
+        if open_profile or (user and user["id"] == person["user_id"]):
+            import gallery
+            albums = gallery.preview(db, "perfil", person["user_id"])
+    church_list = churches.churches_of(db, person["user_id"], user)
+    is_muted = bool(user and relation != "eu" and moderation.muted(db, user["id"], person["user_id"]))
+    return render_template("social_profile.html", is_muted=is_muted, person=person, church_list=church_list, posts=posts, pinned=pinned, more=more, counts=counts, following=following, groups=groups,
                            mine=bool(user and user["id"] == person["user_id"]), reasons=REPORT_REASONS, section="perfil", video_embed=video_embed,
-                           social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos,
+                           social=social, tab=tab, cover=rules["cover_media"], birthday=birthday, since=str(since)[:4], people=people, photos=photos, albums=albums,
                            open_profile=open_profile, journey=journey_box)
 
 
@@ -841,28 +898,57 @@ def edit_profile():
             return redirect(url_for("social.profile", handle=handle), code=303)
     return render_template("social_profile_edit.html", me=mine, section="perfil", prefs=friends.prefs(db, user["id"]),
                            who_options=friends.WHO_CAN_REQUEST, list_options=friends.LIST_VISIBILITY,
-                           mail=social_mail.prefs(db, user["id"]), mail_modes=social_mail.MODES, mail_topics=social_mail.TOPICS)
+                           mail=social_mail.prefs(db, user["id"]), mail_modes=social_mail.MODES, mail_topics=social_mail.TOPICS,
+                           church_hint=churches.suggestions_for_text(db, user["id"]), my_churches=churches.churches_of(db, user["id"], user))
 
 
 # ───────── comunidades e páginas
 @bp.get("/comunidade/grupos")
 def groups():
+    """Comunidades e páginas: as da pessoa (com o que há de novo em cada uma) e a descoberta, com filtro por tipo,
+    cidade e "com eventos próximos"."""
     gate()
     db = get_db()
     user = current_user()
-    kind = request.args.get("tipo") if request.args.get("tipo") in ("comunidade", "pagina") else ""
-    sql = """SELECT g.*, (SELECT count(*) FROM group_members m WHERE m.group_id=g.id) AS members FROM groups g WHERE g.hidden=0
+    kind = request.args.get("tipo") if request.args.get("tipo") in ("comunidade", "pagina", "igreja") else ""
+    city = _text(request.args.get("cidade"), 60)
+    soon = request.args.get("eventos") == "1"
+    now = _now()
+    sql = """SELECT g.*, d.icon_media, d.city AS d_city, c.city AS c_city, c.uf AS c_uf, c.district AS c_district, (c.group_id IS NOT NULL) AS church,
+             (SELECT count(*) FROM group_members m WHERE m.group_id=g.id) AS members,
+             EXISTS (SELECT 1 FROM group_members m WHERE m.group_id=g.id AND m.user_id=?) AS joined,
+             (SELECT e.title FROM events e WHERE e.group_id=g.id AND e.hidden=0 AND e.cancelled=0 AND e.starts_at>? ORDER BY e.starts_at LIMIT 1) AS event_title,
+             (SELECT e.starts_at FROM events e WHERE e.group_id=g.id AND e.hidden=0 AND e.cancelled=0 AND e.starts_at>? ORDER BY e.starts_at LIMIT 1) AS event_at,
+             (SELECT e.id FROM events e WHERE e.group_id=g.id AND e.hidden=0 AND e.cancelled=0 AND e.starts_at>? ORDER BY e.starts_at LIMIT 1) AS event_id
+             FROM groups g LEFT JOIN group_details d ON d.group_id=g.id LEFT JOIN church_profiles c ON c.group_id=g.id WHERE g.hidden=0
              AND (g.privacy!='secreta' OR EXISTS (SELECT 1 FROM group_members m WHERE m.group_id=g.id AND m.user_id=?))"""
-    args = [user["id"] if user else 0]
-    if kind:
-        sql += " AND g.kind=?"
+    me = user["id"] if user else 0
+    args = [me, now, now, now, me]
+    if kind == "igreja":
+        sql += " AND c.group_id IS NOT NULL"
+    elif kind:
+        sql += " AND g.kind=? AND c.group_id IS NULL"
         args.append(kind)
     q = _text(request.args.get("q"), 60)
     if q:
-        sql += " AND (g.name LIKE ? OR g.about LIKE ?)"
-        args += [f"%{q}%"] * 2
-    sql += " ORDER BY members DESC, g.id DESC LIMIT 60"
-    return render_template("social_groups.html", rows=db.execute(sql, args).fetchall(), mine=_my_groups(db, user), kind=kind, q=q, section="grupos")
+        sql += " AND (g.name LIKE ? OR g.about LIKE ? OR d.tags LIKE ?)"
+        args += [f"%{q}%"] * 3
+    if city:
+        sql += " AND (d.city LIKE ? OR c.city_key=? OR c.district LIKE ?)"
+        args += [f"%{city}%", churches.key(city, False), f"%{city}%"]
+    if soon:
+        sql += " AND EXISTS (SELECT 1 FROM events e WHERE e.group_id=g.id AND e.hidden=0 AND e.cancelled=0 AND e.starts_at>? AND e.starts_at<?)"
+        args += [now, now + 14 * 86400]
+    sql += " ORDER BY joined, members DESC, g.id DESC LIMIT 60"
+    rows = [dict(r) for r in db.execute(sql, args).fetchall()]
+    for r in rows:
+        r["where"] = ", ".join(x for x in (r["c_district"], f"{r['c_city']} ({r['c_uf']})" if r["c_city"] else "") if x) or r["d_city"] or ""
+    places = timeline.places(db, user)
+    my_city = (profile_for(db, user).get("city") or "").strip() if user else ""
+    filtered = bool(q or kind or city or soon)
+    return render_template("social_groups.html", rows=rows, places=places, communities=[p for p in places if p["kind"] == "comunidade"],
+                           pages=[p for p in places if p["kind"] == "pagina"], week=timeline.week(db, user) if places and not filtered else [],
+                           kind=kind, q=q, city=city, soon=soon, my_city=my_city, filtered=filtered, section="grupos")
 
 
 def _group_form_values(kind, base=None, details=None):
@@ -1044,7 +1130,7 @@ def group(slug):
     g = _group(db, slug, code)
     member = _member(db, g["id"], user)
     can_read = g["privacy"] == "publica" or member is not None or bool(user and _is_owner(user))
-    tab = "fixados" if request.args.get("aba") == "fixados" else "publicacoes"
+    tab = request.args.get("aba") if request.args.get("aba") in ("fixados", "eventos", "membros", "sobre") else "publicacoes"
     listing = _listing()
     before = request.args.get("antes", type=int)
     posts, more, pinned = [], None, []
@@ -1052,7 +1138,7 @@ def group(slug):
         pinned = _pinned(db, user, "grupo", "p.group_id=?", (g["id"],))
         if tab == "fixados":
             posts = pinned
-        else:
+        elif tab == "publicacoes":
             first = not before and listing["order"] == "recentes" and listing["period"] == "tudo" and listing["page"] == 1
             extra = " AND p.id NOT IN (SELECT post_id FROM post_pins WHERE scope='grupo')" if first and pinned else ""
             posts, more = _posts(db, user, "p.group_id=?" + extra, (g["id"],), before, listing=listing)
@@ -1075,14 +1161,23 @@ def group(slug):
         waiting = db.execute("""SELECT p.id, p.body, p.kind, p.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM posts p JOIN users u ON u.id=p.user_id
                                 LEFT JOIN user_profiles pr ON pr.user_id=p.user_id WHERE p.group_id=? AND p.hidden=2 ORDER BY p.id LIMIT 30""", (g["id"],)).fetchall()
     invite = url_for("social.group", slug=g["slug"], convite=g["invite_code"], _external=True) if _staff(member) and g["invite_code"] else ""
-    can_post = _can_post(g, member, details["post_mode"])
-    return render_template("social_group.html", grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
+    reports = moderation.group_reports(db, g["id"]) if _staff(member) else []
+    can_post = _can_post(g, member, details["post_mode"], _church_member(db, g, user))
+    people = []
+    if tab == "membros" and can_read:
+        people = [dict(r) for r in db.execute(f"""SELECT x.*, m.role FROM ({friends._PERSON}) x JOIN group_members m ON m.user_id=x.id AND m.group_id=?
+                                                  ORDER BY (m.role='dono') DESC, (m.role='mod') DESC, x.name LIMIT 200""", (g["id"],))]
+    notify_level = member["notify"] if member else None
+    if member and tab == "publicacoes":
+        timeline.mark_seen(db, g["id"], user)
+    return render_template("social_group.html", people=people, notify_level=notify_level, reports=reports, grp=g, group=g if can_post else None, member=member, can_post=can_post, details=details, waiting=waiting,
                            tab=tab, listing=listing, pinned=pinned,
                            courses_on=g["kind"] == "pagina" and (_staff(member) or courses.has_courses(db, g["id"])),
                            cover=details["cover_media"], group_icon=details["icon_media"], posts=posts, more=more, members=members, team=team,
                            reasons=REPORT_REASONS, section="grupos", video_embed=video_embed, can_read=can_read, requested=requested, pending=pending,
                            invite=invite, code=code, privacy_options=PRIVACY, staff=_staff(member), actions=group_setup.ACTIONS,
-                           welcome_new=bool(member and member["created"] > _now() - 7 * 86400))
+                           welcome_new=bool(member and member["created"] > _now() - 7 * 86400),
+                           church=churches.page_context(db, g, user, code))
 
 
 @bp.post("/comunidade/g/<slug>/entrar")
@@ -1233,3 +1328,13 @@ def init_app(app):
 
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
+import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
+import gallery  # noqa: E402,F401  (galeria: álbuns de perfil, grupo e evento)
+import prayer_social  # noqa: E402,F401  (oração em comunidade: sala, respondido, reunião ao vivo)
+import chat  # noqa: E402,F401  (mensagens diretas entre amigos 16+)
+import notebook  # noqa: E402,F401  (caderno: publicar uma página no feed)
+import share  # noqa: E402,F401  (compartilhar qualquer parte do site no feed)
+import cite  # noqa: E402,F401  (citar o acervo do site no chat)
+import moderation  # noqa: E402  (denúncias para a equipe certa, suspensão e silenciar)
+import hoje_social  # noqa: E402  (o versículo do dia vivido com amigos e grupos)
+import timeline  # noqa: E402  (temas, menções, repostar, citar, enquetes e novidades por comunidade)

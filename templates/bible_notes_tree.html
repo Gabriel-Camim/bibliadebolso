@@ -4,6 +4,7 @@
   {% if g.user %}
   {% if not g.user.disabled %}
     <button class="note-add" type="button" data-note-create>{{ icon('feather',16) }} Anotar passagem</button>
+    <a class="note-notebook-link" href="{{ url_for('caderno.index') }}">Abrir meu caderno</a>
   {% else %}
     <p class="note-empty">Você pode consultar e excluir as marcações deste perfil.</p>
   {% endif %}

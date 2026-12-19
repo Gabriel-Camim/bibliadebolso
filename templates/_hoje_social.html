@@ -1,0 +1,38 @@
+{% from '_face.html' import avatar %}
+{% from '_reflection.html' import reflection %}
+{% from 'icons.html' import icon %}
+<section class="card hoje-social" aria-labelledby="hs-title">
+  <h2 id="hs-title">Hoje com os amigos</h2>
+  {% if ask_age %}
+  <p class="muted">Para ver quem leu o versículo de hoje e trocar reflexões com amigos, confirme sua idade na comunidade (a partir de 16 anos).</p>
+  <p><a class="button secondary small" href="{{ url_for('friends.age_page', next=url_for('journey.hoje')) }}">Confirmar idade</a></p>
+  {% else %}
+  <div class="hs-readers">
+    {% if readers %}<span class="hs-faces" aria-hidden="true">{% for p in readers %}{{ avatar(p.id, p.name, p.av, 'xs') }}{% endfor %}</span>
+    <p>{% set first = readers[0].name.split(' ')[0] %}{% if readers_total == 1 %}<strong>{{ first }}</strong> leu o versículo hoje.
+      {% elif readers_total == 2 %}<strong>{{ first }}</strong> e <strong>{{ readers[1].name.split(' ')[0] }}</strong> leram o versículo hoje.
+      {% else %}<strong>{{ first }}</strong> e mais {{ readers_total - 1 }} amigos leram o versículo hoje.{% endif %}</p>
+    {% elif has_friends %}<p class="muted">Nenhum amigo leu o versículo ainda hoje.{% if not read_today %} Que tal ser o primeiro?{% endif %}</p>
+    {% else %}<p class="muted">Adicione amigos para ver quem leu o versículo hoje e trocar reflexões. <a href="{{ url_for('friends.friends_page') }}">Encontrar amigos</a></p>{% endif %}
+  </div>
+
+  {% if mine %}
+  <div class="hs-mine">
+    <p class="hs-label">Sua reflexão de hoje{% if mine.group_name %} · amigos e {{ mine.group_name }}{% else %} · amigos{% endif %}</p>
+    <p class="hs-ref-text">{{ mine.body }}</p>
+    <p class="hs-mine-act">{% if mine.amens %}<span class="muted">{{ mine.amens }} Amém{{ '' if mine.amens == 1 else 's' }}</span>{% endif %}
+      <details class="hs-edit"><summary>Editar</summary>{% set v = mine %}{% include '_hoje_social_form.html' %}</details>
+      <form method="post" action="{{ url_for('social.hoje_reflect') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="hs-link" name="acao" value="apagar">Apagar</button></form></p>
+  </div>
+  {% else %}
+  {% set v = None %}{% include '_hoje_social_form.html' %}
+  {% endif %}
+
+  {% if reflections %}<ul class="hs-list" aria-label="Reflexões dos amigos">{% for r in reflections %}{{ reflection(r, reasons) }}{% endfor %}</ul>{% endif %}
+
+  <form method="post" action="{{ url_for('social.hoje_privacy') }}" class="hs-privacy"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if sharing %}<span>Seus amigos veem quando você lê o versículo do dia.</span> <button class="hs-link" name="mostrar" value="0">Não mostrar</button>
+    {% else %}<span>Seus amigos não veem quando você lê.</span> <button class="hs-link" name="mostrar" value="1">Mostrar de novo</button>{% endif %}
+  </form>
+  {% endif %}
+</section>

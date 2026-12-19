@@ -286,9 +286,11 @@ def save_note(slug, day):
         import achievements
         achievements.sync()
         flash("Anotação guardada no seu caderno.", "toast")
-    else:
+    elif get_db().execute("SELECT 1 FROM trail_notes WHERE user_id=? AND plan_slug=? AND reading_key=?", (g.user["id"], slug, key)).fetchone():
         write_one("DELETE FROM trail_notes WHERE user_id=? AND plan_slug=? AND reading_key=?", (g.user["id"], slug, key))
         flash("Anotação apagada.", "toast")
+    else:                       # nada escrito e nada guardado: não há o que apagar
+        flash("Escreva algo antes de guardar no caderno.", "toast")
     return redirect(url_for("reading_plans.detail", slug=slug, day=day, _anchor="caderno"), code=303)
 
 

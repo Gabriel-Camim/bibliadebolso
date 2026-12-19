@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 27
+SCHEMA_VERSION = 43
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -28,12 +28,14 @@ load_dotenv(ROOT / ".env")
 # leia a configuração ao ser importado também recebe os valores desta instalação.
 import accounts
 import ai_context
+import caminho
 import affiliates
 import facebook_auth
 import password_auth
 import bible_browser
 import bible_jump
 import bible_notes
+import notebook
 import bible_search
 import billing
 import core
@@ -41,12 +43,14 @@ import corpus
 import journey
 import library
 import reading_plans
+import retrospective
 import robots_guard
 import scene_time
 import seo
 import community
 import social
 import friends
+import chat
 import achievements
 import social_mail
 import staging as staging_demo
@@ -148,6 +152,7 @@ def initialize_database(backend):
     reading_plans.init_reading_plans(db)
     password_auth.init_password_auth(db)
     bible_notes.init_notes(db)
+    notebook.init(db)
     library.init_library(db)
     billing.init_billing(db)
     study.init_study(db)
@@ -170,6 +175,7 @@ def initialize_database(backend):
     friends.init_friends(db)
     achievements.init_achievements(db)   # depois da comunidade: achievement_posts aponta para posts
     social_mail.init(db)
+    caminho.init_caminho(db)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
     if staging_demo.active():
@@ -237,13 +243,27 @@ def create_app(config=None):
     app.before_request(core.protect_forms)
     app.teardown_appcontext(core.close_db)
     app.jinja_env.globals["csrf_token"] = core.csrf_token
+
+    def csp_nonce():
+        """Um valor novo a cada página: só os <script> escritos por nós (que o carregam) podem rodar."""
+        if "csp_nonce" not in g:
+            g.csp_nonce = secrets.token_urlsafe(16)
+        return g.csp_nonce
+    app.jinja_env.globals["csp_nonce"] = csp_nonce
+    # CSP_MODE=report só avisa no console do navegador; CSP_MODE=off desliga (saída de emergência).
+    csp_mode = (options.get("CSP_MODE") or os.getenv("CSP_MODE") or "enforce").strip().lower()
+    import bible_narration
+    app.jinja_env.globals["narration_on"] = lambda: bool(bible_narration.base_url())
     community.init_app(app)
     staging_demo.init_app(app)
     social.init_app(app)
     friends.init_app(app)
+    chat.init_app(app)
+    import timeline
+    timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -265,7 +285,18 @@ def create_app(config=None):
     file_versions = {}
 
     def file_version(filename):
-        """Impressão curta do conteúdo de um arquivo de static/ (lida uma vez por processo)."""
+        """Impressão curta do conteúdo de um arquivo de static/ (lida uma vez por processo).
+
+        Sem RENDER_GIT_COMMIT (desenvolvimento), a data do arquivo também entra na conta: quem edita um arquivo
+        com o site rodando recebe o endereço novo sem reiniciar."""
+        mtime = None
+        if not asset_version and filename in file_versions:
+            try:
+                mtime = (Path(app.static_folder) / filename).stat().st_mtime_ns
+            except (OSError, ValueError):
+                mtime = None
+            if file_versions[filename][1] != mtime:
+                del file_versions[filename]
         if filename not in file_versions:
             stamp = ""
             try:
@@ -273,17 +304,61 @@ def create_app(config=None):
                 path = (root / filename).resolve()
                 if path.is_relative_to(root) and path.is_file():
                     stamp = hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+                    mtime = path.stat().st_mtime_ns if not asset_version else None
             except (OSError, ValueError):
                 stamp = ""
+            if stamp and filename.endswith(".css"):
+                # A folha de estilo vai ao navegador com o endereço completo (com impressão) de cada fonte e imagem
+                # que ela cita; a impressão dela é a do texto já reescrito, então trocar uma imagem renova a folha.
+                stamp = hashlib.sha256(linked_css(filename)).hexdigest()[:12]
             if len(file_versions) > 2000:
                 file_versions.clear()
-            file_versions[filename] = stamp
-        return file_versions[filename] or asset_version
+            file_versions[filename] = (stamp, mtime)
+        return file_versions[filename][0] or asset_version
+
+    css_link = re.compile(r"""url\(\s*(['"]?)([^'")\s]+)\1\s*\)""")
+    linked = {}
+
+    def linked_css(filename):
+        """O CSS com ?v=<impressão> em cada arquivo local citado em url(...).
+
+        Sem isso a fonte e as imagens do CSS eram baixadas duas vezes (a pré-carga pede o endereço com impressão,
+        o CSS pedia sem) e ficavam só um dia no cache do aparelho, em vez de um ano."""
+        root = Path(app.static_folder).resolve()
+        path = (root / filename).resolve()
+        raw = path.read_bytes()
+        key = hashlib.sha256(raw).digest()
+        hit = linked.get(filename)
+        if hit and hit[0] == key and asset_version:
+            return hit[1]
+
+        def stamp_link(match):
+            target = match.group(2)
+            if target.startswith(("data:", "http:", "https:", "/", "#")) or "?" in target:
+                return match.group(0)
+            try:
+                found = (path.parent / target).resolve()
+                if not (found.is_relative_to(root) and found.is_file()):
+                    return match.group(0)
+                version = file_version(found.relative_to(root).as_posix())
+            except (OSError, ValueError):
+                return match.group(0)
+            return f"url({match.group(1)}{target}?v={version}{match.group(1)})" if version else match.group(0)
+        text = css_link.sub(stamp_link, raw.decode("utf-8")).encode("utf-8")
+        if len(linked) > 300:
+            linked.clear()
+        linked[filename] = (key, text)
+        return text
 
     @app.url_defaults
     def version_static_assets(endpoint, values):
-        if asset_version and endpoint == "static" and values.get("filename"):
-            values.setdefault("v", file_version(values["filename"]))
+        # Também sem RENDER_GIT_COMMIT (o site rodando no computador): sem a impressão no endereço, o service
+        # worker serviria para sempre a cópia antiga de um arquivo que mudou. Os cabeçalhos de cache longo
+        # continuam só na publicação (veja response_headers).
+        if endpoint == "static" and values.get("filename"):
+            version = file_version(values["filename"])
+            if version:
+                values.setdefault("v", version)
 
     def draw_verse(opened):
         """Emite o recibo do sorteio junto com o texto que o leitor vai ver."""
@@ -437,6 +512,29 @@ def create_app(config=None):
             elif request.path.endswith((".png", ".jpg", ".ttf", ".woff2", ".webp", ".svg", ".webmanifest", ".m4a", ".mp3")):
                 response.headers["Cache-Control"] = "public, max-age=86400"
         response.headers["X-Content-Type-Options"] = "nosniff"
+        if csp_mode != "off" and response.mimetype == "text/html" and "Content-Security-Policy" not in response.headers:
+            # Política de conteúdo: scripts só os do próprio site ou os que levam o nonce desta página. Um texto
+            # malicioso que escape de algum filtro não consegue rodar código nem mandar a sessão para outro lugar.
+            # Estilos embutidos continuam aceitos (o site usa style="" em vários pontos); imagens, áudio e conexões
+            # aceitam https (CDN do áudio, mapas, OpenAI/ElevenLabs ao vivo). blob: cobre os workers do mapa e da voz.
+            nonce = g.get("csp_nonce")
+            policy = "; ".join((
+                "default-src 'self'",
+                "script-src 'self' blob: 'inline-speculation-rules'" + (f" 'nonce-{nonce}'" if nonce else ""),
+                "style-src 'self' 'unsafe-inline'",
+                "img-src 'self' data: blob: https:",
+                "media-src 'self' data: blob: https:",
+                "font-src 'self' data:",
+                "connect-src 'self' https: wss:",
+                "worker-src 'self' blob:",
+                "child-src 'self' blob:",
+                "frame-src 'self' https:",
+                "object-src 'none'",
+                "base-uri 'self'",
+                "frame-ancestors 'none'",
+            ))
+            response.headers["Content-Security-Policy-Report-Only" if csp_mode == "report" else "Content-Security-Policy"] = policy
+        response.headers.setdefault("Cross-Origin-Opener-Policy", "same-origin-allow-popups")
         if app.config.get("HOMOLOGACAO"):
             response.headers["X-Robots-Tag"] = "noindex, nofollow"
         response.headers["Referrer-Policy"] = "same-origin"
@@ -444,6 +542,21 @@ def create_app(config=None):
         response.headers.setdefault("Permissions-Policy", "camera=(), geolocation=(), microphone=(self), payment=(), usb=()")
         if app.config["SESSION_COOKIE_SECURE"] or request.is_secure:
             response.headers.setdefault("Strict-Transport-Security", "max-age=15552000")   # 180 dias, sem includeSubDomains
+        return response
+
+    @app.after_request
+    def link_css_assets(response):
+        # Registrado por último, roda primeiro: o texto reescrito ainda passa pelos cabeçalhos e pelo gzip.
+        if request.endpoint == "static" and response.status_code == 200 and response.mimetype == "text/css":
+            filename = (request.view_args or {}).get("filename", "")
+            try:
+                body = linked_css(filename)
+            except (OSError, ValueError, UnicodeDecodeError):
+                return response
+            response.direct_passthrough = False
+            response.set_data(body)
+            response.set_etag(hashlib.sha256(body).hexdigest()[:16])
+            response.make_conditional(request)
         return response
 
     @app.errorhandler(OverflowError)
@@ -462,6 +575,11 @@ def create_app(config=None):
 
     @app.errorhandler(HTTPException)
     def readable_error(error):
+        # Pedido feito por script (fetch): responde curto e em JSON. Antes ia a página de erro inteira (18 kB),
+        # que o script não sabia ler, e a pessoa via só "tente de novo" em vez do motivo.
+        if request.headers.get("Sec-Fetch-Dest") == "empty" and "text/html" not in request.headers.get("Accept", ""):
+            reason = error.description if error.description != type(error).description else ""
+            return jsonify(ok=False, message=reason or "Não foi possível continuar.", status=error.code), error.code
         return render_template("error.html", error=error), error.code
 
     return app

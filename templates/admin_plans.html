@@ -44,6 +44,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="offer_mode" value="{{ mode }}"><input type="hidden" name="section" value="base">
       <label>Nome<input name="name" value="{{ p.name }}" maxlength="40"></label>
       <label>Créditos por período<input name="credits" value="{{ p.credits }}" inputmode="numeric"></label>
+      <label>Planos personalizados por período<input name="plan_ai" value="{{ p.plan_ai }}" inputmode="numeric"></label>
       <button class="button secondary small">Salvar</button>
     </form>
     <p class="note">Preço atual: {{ p.price_cents|brl }}/mês · {{ 'publicado' if p.published else 'ainda não publicado' }}. A edição do preço e a publicação ficam na tela de Checkout.</p>
@@ -54,6 +55,7 @@
       <label>Nome<input name="name" value="{{ p.name }}" maxlength="40"></label>
       <label>Preço mensal (R$)<input name="price" value="{{ '%d,%02d' % (p.price_cents // 100, p.price_cents % 100) }}" inputmode="decimal"></label>
       <label>Créditos<input name="credits" value="{{ p.credits }}" inputmode="numeric"></label>
+      <label>Planos personalizados<input name="plan_ai" value="{{ p.plan_ai }}" inputmode="numeric"></label>
       <label>Ordem<input name="sort" value="{{ p.sort }}" inputmode="numeric"></label>
       <label style="flex:1 1 100%">Descrição<input name="description" value="{{ p.description }}" maxlength="200" style="width:100%"></label>
       <label><input type="checkbox" name="published"{% if p.published %} checked{% endif %}> Publicado</label>

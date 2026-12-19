@@ -25,11 +25,12 @@ MODES = {"imediato": "Na hora (no máximo um e-mail a cada 15 minutos)", "diario
          "semanal": "Um resumo por semana, na segunda", "nunca": "Não quero e-mails da comunidade"}
 TOPICS = {"amizade": ("Pedidos e novas amizades", ("pedido", "aceite")),
           "conversa": ("Comentários nas minhas publicações", ("comentario",)),
-          "oracao": ("Orações e améns", ("orei", "amem")),
-          "grupos": ("Meus grupos e páginas", ("grupo_pedido", "grupo_aceito", "grupo_dono")),
-          "cursos": ("Cursos", ("curso_concluido",))}
+          "oracao": ("Orações e améns", ("orei", "amem", "oracao_respondida")),
+          "grupos": ("Meus grupos e páginas", ("grupo_pedido", "grupo_aceito", "grupo_dono", "igreja_pedido", "igreja_aceito", "igreja_cargo")),
+          "cursos": ("Cursos", ("curso_concluido",)),
+          "eventos": ("Lembretes dos eventos que confirmei", ())}      # o lembrete sai na hora, fora do resumo
 DEFAULT_MODE = "diario"
-DEFAULT_TOPICS = ("amizade", "conversa", "oracao", "grupos", "cursos")
+DEFAULT_TOPICS = ("amizade", "conversa", "oracao", "grupos", "cursos", "eventos")
 QUIET = 20 * 60          # aviso precisa ter esta idade e continuar sem ler
 BATCH = 200
 
@@ -38,10 +39,14 @@ def init(db):
     db.executescript("""
         CREATE TABLE IF NOT EXISTS social_mail_prefs (
             user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
-            mode TEXT NOT NULL DEFAULT 'diario', topics TEXT NOT NULL DEFAULT 'amizade,conversa,oracao,grupos,cursos',
+            mode TEXT NOT NULL DEFAULT 'diario', topics TEXT NOT NULL DEFAULT 'amizade,conversa,oracao,grupos,cursos,eventos',
             token TEXT NOT NULL UNIQUE, last_sent INTEGER NOT NULL DEFAULT 0, last_seen_id INTEGER NOT NULL DEFAULT 0
         );
     """)
+    # Lembretes de eventos chegaram depois: quem já tinha preferências ganha o tema uma vez (e pode tirar depois).
+    if "has_events" not in {r[1] for r in db.execute("PRAGMA table_info(social_mail_prefs)")}:
+        db.execute("ALTER TABLE social_mail_prefs ADD COLUMN has_events INTEGER NOT NULL DEFAULT 1")
+        db.execute("UPDATE social_mail_prefs SET topics=topics||',eventos' WHERE instr(topics,'eventos')=0")
 
 
 def _now():
@@ -129,7 +134,7 @@ def pending_for(db, user_id, p, now):
     marks = ",".join("?" * len(kinds))
     return [dict(r) for r in db.execute(f"""SELECT n.id, n.kind, n.ref, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, gr.name AS group_name
                                             FROM notifications n LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
-                                            LEFT JOIN groups gr ON n.kind LIKE 'grupo%' AND gr.id=n.ref
+                                            LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
                                             WHERE n.user_id=? AND n.read_at IS NULL AND n.id>? AND n.created<=? AND n.kind IN ({marks})
                                             ORDER BY n.id DESC LIMIT 50""", (user_id, p["last_seen_id"], now - QUIET, *kinds))]
 
@@ -188,4 +193,5 @@ def scheduled():
     """Para um agendador próprio, com o cabeçalho X-Cron-Token (o /loja/tarefas também chama flush)."""
     require_cron_token()
     from flask import jsonify
-    return jsonify(emails=flush())
+    import events
+    return jsonify(emails=flush(), eventos=events.flush_reminders())

@@ -6,21 +6,60 @@
 {% block content %}
 <section class="shop admin-shop"><div class="ap">{{ nav('community') }}</div>
   <div class="page-head"><div><span class="tag">Administração</span><h1>Comunidade</h1>
-    <p>Eventos com mapa e, em breve, a rede social. Fica desligada para o público até você ligar aqui; você (dono) vê tudo mesmo desligada, para testar.</p></div></div>
+    <p>Rede social, eventos e oração em comunidade. Fica fechada até você abrir aqui. Com o beta ligado, só quem entrou por convite enxerga; você (dono) vê tudo sempre, para testar.</p></div></div>
   <form method="post" class="admin-form card"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="settings">
     <label class="check"><input type="checkbox" name="enabled" {{ 'checked' if on }}> Comunidade aberta ao público</label>
+    <label class="check"><input type="checkbox" name="beta" {{ 'checked' if beta }}> Beta fechado: só convidados enxergam (vale enquanto a comunidade não está aberta)</label>
     <button class="button primary" type="submit">Salvar</button>
   </form>
+  <h2>Beta fechado</h2>
+  <div class="card">
+    <form method="post" class="admin-form" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:end"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="beta_invite">
+      <label>Para quem é o link<input name="note" maxlength="80" placeholder="Ex.: célula de quinta"></label>
+      <label>Vagas<input name="max_uses" type="number" min="1" max="500" value="20" style="width:6rem"></label>
+      <button class="button primary">Criar link de convite</button></form>
+    <table class="admin-table"><thead><tr><th>Link</th><th>Para</th><th>Usado</th><th></th></tr></thead><tbody>
+      {% for i in invites %}<tr><td><input readonly value="{{ url_for('community.beta_join', code=i.code, _external=True) }}" data-select-all aria-label="Link de convite" style="width:100%"></td>
+        <td>{{ i.note or '—' }}</td><td>{{ i.uses }} de {{ i.max_uses }}</td>
+        <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="code" value="{{ i.code }}"><button class="button secondary" name="action" value="beta_revoke">Desativar</button></form></td></tr>
+      {% else %}<tr><td colspan="4">Nenhum link ativo.</td></tr>{% endfor %}</tbody></table>
+    <form method="post" class="admin-form" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-top:1rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="beta_add">
+      <label>Adicionar pelo e-mail da conta<input name="email" type="email" required></label><button class="button secondary">Adicionar</button></form>
+    <p>{{ testers|length }} pessoa{{ '' if testers|length == 1 else 's' }} no beta.</p>
+    {% if testers %}<table class="admin-table"><thead><tr><th>Pessoa</th><th>Entrou</th><th>Por</th><th></th></tr></thead><tbody>
+      {% for t in testers %}<tr><td>{{ t.name }}<br><small>{{ t.email }}</small></td><td>{{ t.created|dia }}</td><td>{{ t.via }}</td>
+        <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user" value="{{ t.user_id }}"><button class="button secondary" name="action" value="beta_remove">Tirar do beta</button></form></td></tr>{% endfor %}</tbody></table>{% endif %}
+  </div>
+  <h2>Opiniões do beta</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>Quem</th><th>Opinião</th><th></th></tr></thead><tbody>
+    {% for f in feedback %}<tr><td>{{ f.created|dia }}</td><td>{{ f.name or '—' }}{% if f.page %}<br><small><a href="{{ f.page }}">{{ f.page }}</a></small>{% endif %}</td><td style="white-space:pre-line">{{ f.body }}</td>
+      <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id" value="{{ f.id }}"><button class="button secondary" name="action" value="feedback_done">Lida</button></form></td></tr>
+    {% else %}<tr><td colspan="4">Nenhuma opinião ainda.</td></tr>{% endfor %}</tbody></table></div>
   <h2>Denúncias abertas</h2>
-  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivo</th><th>Quem</th><th></th></tr></thead><tbody>
-    {% for r in reports %}<tr><td>{{ r.created|dia }}</td>
-      <td>{% if r.kind == 'event' %}<a href="{{ url_for('events.detail', event_id=r.target_id) }}">{{ r.event_title or ('evento ' ~ r.target_id) }}</a>{% elif r.kind == 'post' %}<a href="{{ url_for('social.post_page', post_id=r.target_id) }}">Publicação {{ r.target_id }}</a><br><small>{{ r.snippet }}</small>{% elif r.kind == 'comment' %}Comentário {{ r.target_id }}<br><small>{{ r.snippet }}</small>{% else %}Grupo: {{ r.snippet }}{% endif %}</td>
-      <td>{{ reasons.get(r.reason, r.reason) }}{% if r.note %}<br><small>{{ r.note }}</small>{% endif %}</td><td>{{ r.reporter }}</td>
-      <td><form method="post" style="display:flex;gap:.4rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-        {% if r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
-        {% else %}<input type="hidden" name="target" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_{{ r.kind }}">Ocultar</button>{% endif %}
-        <input type="hidden" name="id" value="{{ r.id }}"><button class="button secondary" name="action" value="resolve">Resolvida</button></form></td></tr>
+  <p>Uma linha por conteúdo. Com 3 denúncias de pessoas diferentes, publicação, comentário ou reflexão some sozinho e espera a sua decisão (marcado como <b>oculto até decidir</b>). Quem denunciou é avisado quando o conteúdo sai.</p>
+  <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivos</th><th>Autor</th><th></th></tr></thead><tbody>
+    {% set labels = {'post': 'Publicação', 'comment': 'Comentário', 'reflexao': 'Reflexão do dia', 'grupo': 'Grupo', 'event': 'Evento', 'mensagem': 'Mensagem privada', 'perfil': 'Perfil'} %}
+    {% for r in reports %}<tr><td>{{ r.last|dia }}</td>
+      <td>{% if r.link %}<a href="{{ r.link }}">{{ labels.get(r.kind, r.kind) }}</a>{% else %}{{ labels.get(r.kind, r.kind) }}{% endif %}{% if r.group_name %} · em {{ r.group_name }}{% endif %}
+        {% if r.outcome == 'auto' %}<br><b>oculto até decidir</b>{% endif %}{% if r.snippet %}<br><small>{{ r.snippet }}</small>{% endif %}{% if r.kind == 'mensagem' %}<br><small>Só a mensagem denunciada aparece aqui.</small>{% endif %}</td>
+      <td>{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %}<br><small>{{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.notes %} · {{ r.notes }}{% endif %}</small></td>
+      <td>{{ r.author or '—' }}{% if r.banned %}<br><small>suspenso</small>{% endif %}</td>
+      <td><form method="post" style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
+        {% if r.kind in ('post', 'comment', 'reflexao') %}<button class="button secondary" name="action" value="retirar">Retirar</button>
+        {% elif r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
+        {% elif r.kind == 'mensagem' %}<button class="button secondary" name="action" value="hide_mensagem">Remover</button>
+        {% elif r.kind == 'grupo' %}<button class="button secondary" name="action" value="hide_group">Ocultar grupo</button>{% endif %}
+        <button class="button secondary" name="action" value="manter">{{ 'Devolver e encerrar' if r.outcome == 'auto' else 'Manter' }}</button>
+        {% if r.author_id and not r.banned %}<input type="hidden" name="user" value="{{ r.author_id }}">
+          <select name="dias" aria-label="Prazo da suspensão">{% for k, label in ban_days.items() %}<option value="{{ k }}" {{ 'selected' if k == '7' }}>{{ label }}</option>{% endfor %}</select>
+          <button class="button secondary" name="action" value="suspender" data-confirm="Suspender {{ r.author }}? A pessoa continua lendo, mas não publica, não comenta e não manda mensagens.">Suspender autor</button>{% endif %}
+      </form></td></tr>
     {% else %}<tr><td colspan="5">Nenhuma denúncia aberta.</td></tr>{% endfor %}</tbody></table></div>
+  <h2>Suspensões em vigor</h2>
+  <div class="card"><table class="admin-table"><thead><tr><th>Pessoa</th><th>Até</th><th>Motivo</th><th></th></tr></thead><tbody>
+    {% for b in bans %}<tr><td>{{ b.name }}</td><td>{{ 'sem prazo' if b.until == 0 else (b.until|dia) }}</td><td>{{ b.reason or '—' }}</td>
+      <td><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="user" value="{{ b.user_id }}"><button class="button secondary" name="action" value="liberar">Encerrar suspensão</button></form></td></tr>
+    {% else %}<tr><td colspan="4">Ninguém suspenso.</td></tr>{% endfor %}</tbody></table></div>
   <h2>Últimos eventos</h2>
   <div class="card"><table class="admin-table"><thead><tr><th>Data</th><th>Evento</th><th>Organizador</th><th>Confirmados</th><th>Situação</th><th></th></tr></thead><tbody>
     {% for e in events %}<tr><td>{{ e.starts_at|dia }}</td><td><a href="{{ url_for('events.detail', event_id=e.id) }}">{{ e.title }}</a></td><td>{{ e.organizer }}</td><td>{{ e.going }}</td>

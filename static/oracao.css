@@ -106,3 +106,42 @@ html,body {margin:0;height:100%;background:#120d0a;overscroll-behavior:none}
 .pz-together {position:absolute;left:0;right:0;bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 1.8rem);display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding-inline:.8rem}
 .pz-together .pz-btn[aria-pressed="true"] {background:#2a1d10ee;border-color:#f6d88a;color:#f6d88a}
 .pz-together .pz-btn[aria-pressed="true"] svg {fill:#f6d88a;stroke:#f6d88a}
+
+/* Igreja e painéis da sala */
+.pz-church {position:absolute;left:50%;top:calc(max(.9rem,env(safe-area-inset-top)) + 3.2rem);transform:translateX(-50%);z-index:5;margin:0;padding:.45rem .9rem;border-radius:99px;background:#120d0acc;border:1px solid #e6bf6a66;color:#f5ecd2;font-size:.84rem;white-space:nowrap;max-width:calc(100vw - 2rem);overflow:hidden;text-overflow:ellipsis;backdrop-filter:blur(8px)}
+.pz-church b {color:#ffe9a8;font-weight:600} .pz-church a {color:#f5ecd2}
+.pz-panel {width:min(34rem,calc(100vw - 1.5rem));max-height:min(80vh,44rem);margin:auto;padding:0;border:1px solid #e6bf6a55;border-radius:1.2rem;background:#1a120dF2;color:#f5ecd2;font:400 1rem/1.45 "DM Sans",system-ui,sans-serif;user-select:text;-webkit-user-select:text;overflow:auto}
+.pz-panel::backdrop {background:#0a0705b3;backdrop-filter:blur(3px)}
+.pz-panel > header {position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.1rem .8rem;background:#1a120d;border-bottom:1px solid #f5ecd21a;z-index:1}
+.pz-panel h2 {margin:0;font:400 1.5rem/1.15 Baskervville,Georgia,serif;color:#fff1cf} .pz-panel h2 small {display:block;font:500 .78rem "DM Sans",system-ui,sans-serif;color:#e6bf6a;margin-top:.2rem}
+.pz-panel h3 {margin:1rem 1.1rem .3rem;font:600 .76rem "DM Sans",system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#e6bf6a}
+.pz-reqs {list-style:none;margin:0;padding:.3rem 1.1rem .6rem;display:grid}
+.pz-reqs li {padding:.85rem 0;border-bottom:1px solid #f5ecd214}
+.pz-req-who {margin:0;font-size:.8rem;color:#f5ecd29e} .pz-req-who b {color:#f5ecd2;font-weight:600}
+.pz-req-body {margin:.3rem 0 .6rem;font:400 1.12rem/1.45 Baskervville,Georgia,serif;color:#fff6e0;white-space:pre-line}
+.pz-reqs form {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem} .pz-reqs small, .pz-req-mine {font-size:.8rem;color:#f5ecd29e} .pz-reqs a {color:#ffe9a8;font-size:.84rem}
+.pz-reqs .pz-btn[aria-pressed=true] {opacity:1}
+.pz-answered .pz-req-body {font-style:italic}
+.pz-empty {margin:1rem 1.1rem;color:#f5ecd2b0}
+.pz-ask {margin:.4rem 1.1rem 1rem;padding:.8rem .9rem;border:1px solid #f5ecd21f;border-radius:.9rem}
+.pz-ask summary {cursor:pointer;font-weight:600;color:#ffe9a8}
+.pz-ask form {display:grid;gap:.6rem;margin-top:.7rem}
+.pz-ask textarea, .pz-ask select {width:100%;padding:.65rem .75rem;border-radius:.7rem;border:1px solid #f5ecd233;background:#0f0a07;color:#fff6e0;font:inherit}
+.pz-ask label {display:grid;gap:.3rem;font-size:.84rem;color:#f5ecd2c0}
+.pz-primary {justify-self:start;background:#e6bf6a;color:#1a120d;border-color:#e6bf6a;font-weight:600} .pz-primary:hover {background:#f6d88a}
+.pz-pick-row {display:flex;flex-wrap:wrap;gap:.5rem;margin:0 1.1rem 1.2rem}
+/* Oração guiada */
+.pz-guide {position:absolute;left:50%;top:calc(max(.9rem,env(safe-area-inset-top)) + 4.4rem);transform:translateX(-50%);z-index:6;width:min(36rem,calc(100vw - 1.5rem));
+  display:grid;gap:.55rem;justify-items:center;text-align:center;padding:1.2rem 1.3rem 1rem;border-radius:1.3rem;background:#120d0ad9;border:1px solid #e6bf6a44;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.pz-guide[hidden] {display:none}
+.pz-guide p {margin:0}
+.pz-guide-step {font:600 .76rem "DM Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#e6bf6a}
+.pz-guide-text {font:400 clamp(1.4rem,4.2vw,2.1rem)/1.2 Baskervville,Georgia,serif;color:#fff1cf;text-shadow:0 2px 18px #000a}
+.pz-guide-sub {font-size:.95rem;color:#f5ecd2c8;max-width:30rem;white-space:pre-line}
+.pz-guide.on .pz-guide-text,.pz-guide.on .pz-guide-sub {animation:pz-fade 1.4s ease both}
+.pz-guide-bar {width:100%;height:3px;border-radius:3px;background:#f5ecd21f;overflow:hidden;margin-top:.3rem}
+.pz-guide-bar i {display:block;height:100%;width:0;background:#e6bf6a;transition:width 1s linear}
+.pz-guide-ctl {display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem}
+.pz[data-guiding] .pz-line, .pz[data-guiding] .pz-church {opacity:0}
+.pz[data-guiding] .pz-guide .pz-btn {opacity:1;pointer-events:auto}
+.pz[data-idle] .pz-panel .pz-btn {opacity:1;pointer-events:auto}

@@ -72,6 +72,7 @@
       </div>
       <div class="verse-grid vact-more" id="vact-more">
         <a class="vt" id="gift-link" href="{{ url_for('gifts.create', v=verse.id) }}">{{ icon('gift',20) }}<span>Presentear</span></a>
+        {% if community_on() and g.user %}<a class="vt" id="friend-link" href="{{ url_for('social.messages', versiculo=verse.id) }}">{{ icon('chat',20) }}<span>Para um amigo</span></a>{% endif %}
         <button type="button" class="vt" data-share-image hidden>{{ icon('image',20) }}<span>Salvar imagem</span></button>
         <a class="vt" id="bible-link" href="{{ url_for('bible.locate', verse_id=verse.id) }}">{{ icon('book',20) }}<span>Ler no capítulo</span></a>
         {% if draw_token %}

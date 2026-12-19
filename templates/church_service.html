@@ -1,0 +1,35 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}{{ s.name }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col ch-svcpage">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}#igreja">{{ grp.name }}</a> · {{ s.kind_label }}</p>
+    <h1>{{ s.name }}</h1>
+    <p class="lead">Toda {{ s.day|lower }}{{ '-feira' if s.weekday < 5 }}, às {{ s.time }}{% if s.access == 'membros' %} · <em class="ch-tag">só membros</em>{% endif %}</p></div></header>
+  <div class="ch-grid">
+    <div class="ch-card">
+      <h3>Próxima</h3>
+      {% if when %}<p class="ch-next"><b>{{ when.day }} de {{ months[when.month - 1] }}</b>, {{ s.time }}</p>{% endif %}
+      <p class="cr-row"><a class="button primary" href="{{ url_for('social.church_service_ics', slug=grp.slug, sid=s.id) }}">Pôr na minha agenda</a>
+        {% if s.stream_url %}<a class="button secondary" href="{{ s.stream_url }}" target="_blank" rel="noopener">Assistir online</a>{% endif %}</p>
+      <p class="pe-hint">A agenda do celular repete toda semana, no horário de Brasília.</p>
+    </div>
+    <div class="ch-card">
+      <h3>Onde</h3>
+      <p>{% if s.place %}<b>{{ s.place }}</b><br>{% endif %}{{ c.address ~ ', ' if c.address }}{{ c.district ~ ', ' if c.district }}{{ c.city }} ({{ c.uf }})</p>
+      {% if c.lat is not none %}<p><a href="https://www.openstreetmap.org/?mlat={{ c.lat }}&mlon={{ c.lng }}#map=17/{{ c.lat }}/{{ c.lng }}" target="_blank" rel="noopener">Abrir no mapa</a></p>{% endif %}
+    </div>
+  </div>
+  {% if s.description or s.leader or s.ministry or s.ministry_name or s.audience_label %}
+  <div class="ch-card">
+    {% if s.description %}<p class="ch-svc-about">{{ s.description }}</p>{% endif %}
+    <dl class="ch-facts">
+      {% if s.leader %}<div><dt>Quem conduz</dt><dd>{{ s.leader }}</dd></div>{% endif %}
+      {% if s.ministry or s.ministry_name %}<div><dt>Ministério</dt><dd>{% if s.ministry_slug %}<a href="{{ url_for('social.group', slug=s.ministry_slug) }}">{{ s.ministry or s.ministry_name }}</a>{% else %}{{ s.ministry }}{% endif %}</dd></div>{% endif %}
+      {% if s.audience_label %}<div><dt>Para quem</dt><dd>{{ s.audience_label }}</dd></div>{% endif %}
+    </dl>
+  </div>{% endif %}
+  {% if others %}<div class="ch-card"><h3>Outras reuniões da semana</h3>
+    <ul class="ch-week">{% for o in others %}<li><span>{{ o.day }}</span><b>{{ o.time }}</b><a href="{{ url_for('social.church_service', slug=grp.slug, sid=o.id) }}">{{ o.name }}</a></li>{% endfor %}</ul></div>{% endif %}
+</div></section>
+{% endblock %}

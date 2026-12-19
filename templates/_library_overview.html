@@ -1,0 +1,56 @@
+{# Aba "Tudo": uma seção por tipo de conteúdo, só com dados da própria conta (library.overview). #}
+{% macro when(ts) %}{% if ts %}<span class="shelf-when">{{ ts|library_when }}</span>{% endif %}{% endmacro %}
+{% if sections %}
+<nav class="library-index" aria-label="Seções da biblioteca">
+  <ul>
+    {% for s in sections %}<li><a href="#{{ s.key }}"><span>{{ s.title }}</span> <b>{{ s.count }}</b></a></li>{% endfor %}
+  </ul>
+</nav>
+<div class="shelves">
+{% for s in sections %}
+<section class="shelf shelf-{{ s.key }}" id="{{ s.key }}" aria-labelledby="shelf-{{ s.key }}">
+  <header class="shelf-head">
+    <h2 id="shelf-{{ s.key }}">{{ s.title }} <span class="shelf-count">{{ s.count }}</span></h2>
+    {% if s.more_url and s.more_label %}<a class="shelf-more" href="{{ s.more_url }}">{{ s.more_label }} <span aria-hidden="true">→</span></a>{% endif %}
+  </header>
+  {% if s.summary %}<p class="shelf-summary">{{ s.summary|capitalize }}.</p>{% endif %}
+  <ul class="shelf-items">
+    {% for item in s.rows %}
+    <li class="shelf-item"{% if item.color %} data-tone="{{ item.color }}"{% endif %}>
+      <p class="shelf-title">{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</p>
+      {% if item.quote %}<blockquote class="shelf-quote">{{ item.quote }}</blockquote>{% endif %}
+      {% if item.text %}<p class="shelf-text">{{ item.text }}</p>{% endif %}
+      {% if item.progress and item.progress[1] %}
+      <span class="shelf-bar" role="img" aria-label="{{ item.progress[0] }} de {{ item.progress[1] }}"><span style="width: {{ (100 * item.progress[0] / item.progress[1])|round|int }}%"></span></span>
+      {% endif %}
+      <p class="shelf-meta">
+        {% if s.key == 'favoritos' %}
+          {% if item.drawn_at is not none %}Sorteado em {{ item.drawn_at|library_date }}{% else %}Salvo em {{ item.saved_at|library_date }}{% endif %}
+          {% if item.verse_id %}· <a href="{{ url_for('study.start', verse_id=item.verse_id) }}">Estudar com IA</a>{% endif %}
+        {% else %}
+          {{ item.meta }}{% if item.meta and item.when %} · {% endif %}{{ when(item.when) }}
+        {% endif %}
+      </p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+</div>
+{% if invites %}
+<aside class="library-invites" aria-labelledby="library-invites-title">
+  <h2 id="library-invites-title">Também pode ficar guardado aqui</h2>
+  <ul>
+    {% for s in invites %}<li><a href="{{ s.invite[1] }}">{{ s.invite[0] }}</a> <span>{{ s.invite[2] }}</span></li>{% endfor %}
+  </ul>
+</aside>
+{% endif %}
+{% else %}
+<section class="library-start" aria-labelledby="library-start-title">
+  <h2 id="library-start-title">Sua biblioteca ainda está vazia</h2>
+  <p>Tudo o que você salvar, marcar, escrever ou estudar no site aparece aqui, separado por tipo. Um bom começo:</p>
+  <ul>
+    {% for s in invites %}<li><a href="{{ s.invite[1] }}">{{ s.invite[0] }}</a> <span>{{ s.invite[2] }}</span></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

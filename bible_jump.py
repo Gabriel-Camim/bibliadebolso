@@ -113,3 +113,65 @@ def locate():
         flash(str(error))
         return redirect(url_for("bible.index", indice=1, _anchor="indice-biblico"))
     return jsonify(url=target) if wants_json else redirect(target)
+
+
+SHORTCUTS = (
+    # (nome, endpoint, palavras que também levam até ele)
+    ("Início: um versículo novo", "reader", "inicio sortear versiculo home"),
+    ("Hoje: versículo, missões e quiz", "journey.hoje", "hoje diario missao sequencia"),
+    ("Bíblia", "bible.index", "ler livro capitulo"),
+    ("Trilhas de estudo", "reading_plans.index", "trilhas planos estudos licoes"),
+    ("Trilhas por livro da Bíblia", "reading_plans.books_index", "livros estudos"),
+    ("Praticar: O Caminho", "journey.practice", "praticar caminhada jogo"),
+    ("Quiz do dia", "journey.quiz", "quiz perguntas"),
+    ("Memorizar versículos", "journey.memorize", "memorizar cartoes decorar"),
+    ("Como você está hoje?", "journey.moods", "humor ansioso triste alegre sentimento"),
+    ("Estudo com IA", "study.index", "ia guia perguntar chat estudar"),
+    ("Ambiente de oração", "prayer.room", "orar oracao vela silencio"),
+    ("Minha agenda de eventos", "events.agenda", "agenda eventos presenca calendario convites"),
+    ("Diário de oração", "prayer.journal", "pedidos gratidao oracao diario"),
+    ("Minha jornada", "journey.journey_page", "sequencia nivel pontos jornada"),
+    ("Conquistas", "achievements.page", "medalhas conquistas trofeus"),
+    ("Retrospectiva do ano", "retro.latest", "retrospectiva ano resumo 2026 2027"),
+    ("Meu caderno", "caderno.index", "caderno anotacoes paginas"),
+    ("Biblioteca: favoritos e histórico", "library.index", "favoritos salvos historico biblioteca"),
+    ("Presentear um versículo", "gifts.create", "presente cartao enviar"),
+    ("Comunidade", "social.feed", "comunidade amigos feed publicacoes"),
+    ("Eventos", "events.index", "eventos cultos mapa agenda"),
+    ("Loja: Bíblia NFC", "shop.home", "loja chaveiro nfc comprar"),
+    ("Acompanhar pedido", "shop.track", "pedido rastreio entrega"),
+    ("Minha conta", "/conta", "conta perfil senha dados plano"),
+    ("Assinatura do Estudo com IA", "billing.offer", "assinar plano preco creditos"),
+    ("Ajude-nos", "donations.donate", "doar doacao contribuir pix"),
+    ("Sobre nós", "donations.about", "sobre quem somos"),
+    ("Privacidade", "/privacidade", "privacidade lgpd dados cookies"),
+)
+
+
+@bp.get("/atalhos.json")
+def shortcuts():
+    """Destinos do site e trilhas para a busca rápida (Ctrl+K). Igual para todos: pode ficar no cache do navegador."""
+    from flask import current_app
+    from werkzeug.routing import BuildError
+    import reading_plans
+    import community
+    pages = []
+    social_on = community.enabled()          # igual para todos (a resposta fica em cache público)
+    for name, endpoint, words in SHORTCUTS:
+        if not social_on and endpoint.split(".")[0] in ("social", "events"):
+            continue
+        if endpoint.startswith("/"):
+            target = endpoint
+        elif endpoint not in current_app.view_functions:
+            continue
+        else:
+            try:
+                target = url_for(endpoint)
+            except BuildError:
+                continue
+        pages.append({"t": name, "u": target, "k": words})
+    trails = [{"t": plan.title, "u": url_for("reading_plans.detail", slug=slug), "k": corpus._fold(f"{plan.need} {plan.collection}")}
+              for slug, plan in reading_plans.PLANS.items()]
+    response = jsonify(pages=pages, trails=trails)
+    response.headers["Cache-Control"] = "public, max-age=600"
+    return response

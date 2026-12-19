@@ -100,7 +100,8 @@
     try { await navigator.clipboard.writeText(input.value); toast("Copiado."); }
     catch { input.select(); }
   }));
-  const share = async text => {
+  const share = async (text, card) => {
+    if (window.shareSheet) { window.shareSheet({...(card || {}), message: text}); return; }
     if (navigator.share) { try { await navigator.share({text}); return; } catch (e) { if (e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(text); toast("Resultado copiado."); } catch { prompt("Copie:", text); }
   };
@@ -185,7 +186,7 @@
           el("p", {className: r.ok ? "is-ok" : "is-bad", textContent: (i + 1) + ". " + (r.ok ? "Acertou" : "Resposta: " + r.answer) + " — " + r.reference})));
         const actions = el("div", {className: "btn-row", style: "justify-content:center"});
         const shareButton = el("button", {type: "button", className: "button", textContent: "Compartilhar resultado"});
-        shareButton.addEventListener("click", () => share(data.share));
+        shareButton.addEventListener("click", () => share(data.share, {kind: "Quiz do dia", url: "/quiz", title: "Acertei " + data.score + " de 5 no Quiz do dia", text: data.grid}));
         actions.append(shareButton, el("a", {className: "button secondary", href: "/memorizar", textContent: "Memorizar agora"}));
         stage.replaceChildren(el("div", {className: "pop", style: "text-align:center"},
           el("p", {className: "result-score", textContent: data.score + "/5"}),
@@ -211,7 +212,12 @@
         stage.replaceChildren(el("div", {className: "pop", style: "text-align:center"},
           el("h2", {textContent: "Sessão concluída"}),
           el("p", {className: "muted", textContent: guest ? "Entre na sua conta para guardar o progresso." : "+" + gained + " pontos hoje. As próximas revisões já foram agendadas."}),
-          el("a", {className: "button", href: "/hoje", textContent: "Voltar para Hoje"})));
+          el("div", {className: "btn-row", style: "justify-content:center"},
+            el("a", {className: "button", href: "/hoje", textContent: "Voltar para Hoje"}),
+            (() => { const b = el("button", {type: "button", className: "button secondary", textContent: "Compartilhar"});
+              const title = "Revisei " + cards.length + (cards.length === 1 ? " versículo" : " versículos") + " de memória";
+              b.addEventListener("click", () => share(title + " · bibliadebolso.com", {kind: "Memorizar", url: "/memorizar", title, text: cards.map(c => c.reference).slice(0, 6).join(" · ")}));
+              return b; })())));
         return;
       }
       practice(cards[position]);

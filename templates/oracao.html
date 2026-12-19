@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static',filename='oracao.css') }}">
 </head>
 <body>
-<main class="pz" id="oracao" data-lit="0" data-csrf="{{ csrf_token() }}" data-presence-url="{{ url_for('prayer.presence') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
+<main class="pz" id="oracao" data-lit="0" data-csrf="{{ csrf_token() }}" data-room="{{ room_key }}" data-presence-url="{{ url_for('prayer.presence') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
   <h1 class="sr">Ambiente de oração</h1>
   <p class="sr" role="status" id="pz-live"></p>
 
@@ -62,6 +62,7 @@
   </div>
 
   <div class="pz-line" aria-hidden="true"><p></p></div>
+  {% if church %}<p class="pz-church">{% if live %}<b>{{ 'Reunião de oração agora' if live.started else 'A reunião de oração começa às ' ~ live.time }}</b>{% else %}<b>Sala de oração</b>{% endif %} · <a href="{{ url_for('social.group', slug=church.slug) }}">{{ church.name }}</a></p>{% endif %}
 
   <div class="pz-ui">
     <a class="pz-btn pz-exit" href="/" data-leave aria-label="Sair do ambiente de oração">{{ icon('close',18) }}<span>Sair</span></a>
@@ -71,12 +72,49 @@
       <button class="pz-btn" type="button" id="pz-timer" aria-label="Marcar um tempo de silêncio"><span class="pz-ring" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle class="pz-arc" cx="12" cy="12" r="10" pathLength="100"/></svg></span><span id="pz-timer-label">Silêncio</span></button>
       <button class="pz-btn pz-icon" type="button" id="pz-full" aria-label="Tela cheia" title="Tela cheia" hidden>{{ icon('expand',18) }}</button>
     </div>
-    <div class="pz-together"><button class="pz-btn" type="button" id="pz-together" aria-pressed="false" data-count="{{ together }}">{{ icon('heart',18) }}<span id="pz-together-label">Orar junto{% if together %} · {{ together }} agora{% endif %}</span></button>
-      <a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('user',18) }}<span>Grupos de oração</span></a></div>
+    <div class="pz-together"><button class="pz-btn" type="button" data-panel-open="pz-guide-pick" aria-haspopup="dialog">{{ icon('play',18) }}<span>Oração guiada</span></button>
+      <button class="pz-btn" type="button" id="pz-together" aria-pressed="false" data-count="{{ together }}">{{ icon('heart',18) }}<span id="pz-together-label">Orar junto{% if together %} · {{ together }} agora{% endif %}</span></button>
+      {% if joined %}<button class="pz-btn" type="button" data-panel-open="pz-requests" aria-haspopup="dialog">{{ icon('chat',18) }}<span>Pedidos{% if requests %} · {{ requests|length }}{% endif %}</span></button>
+      {% elif not church %}<a class="pz-btn" href="{{ url_for('prayer.groups') }}">{{ icon('user',18) }}<span>Grupos de oração</span></a>{% endif %}
+      {% if g.user %}<a class="pz-btn" href="{{ url_for('prayer.journal') }}">{{ icon('book',18) }}<span>Diário</span></a>{% endif %}</div>
     <p class="pz-hint" id="pz-hint">Toque nas velas para acendê-las</p>
   </div>
+  {% if joined %}
+  <dialog class="pz-panel" id="pz-requests" aria-labelledby="pz-req-h">
+    <header><h2 id="pz-req-h">Pedidos de oração{% if church %}<small>{{ church.name }}</small>{% endif %}</h2><button class="pz-btn pz-icon" type="button" data-panel-close aria-label="Fechar">{{ icon('close',18) }}</button></header>
+    {% if requests %}<ul class="pz-reqs">{% for p in requests %}<li>
+      <p class="pz-req-who"><b>{{ p.user_name.split(' ')[0] }}</b>{% if p.group_name and not church %} · {{ p.group_name }}{% endif %} · {{ p.created|ago }}</p>
+      <p class="pz-req-body">{{ p.body }}</p>
+      <form method="post" action="{{ url_for('social.like', post_id=p.id) }}" data-pray><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
+        {% if p.user_id == g.user.id %}<span class="pz-req-mine">Seu pedido{% if p.likes %} · {{ p.likes }} {{ 'pessoa orou' if p.likes == 1 else 'pessoas oraram' }}{% endif %}</span> <a href="{{ url_for('social.post_page', post_id=p.id) }}">Deus respondeu?</a>
+        {% else %}<button class="pz-btn" aria-pressed="{{ 'true' if p.liked else 'false' }}" {{ 'disabled' if p.liked }}>{{ icon('heart',16) }}<span>{{ 'Você orou' if p.liked else 'Orei por isso' }}</span></button>{% if p.likes %}<small>{{ p.likes }} orando</small>{% endif %}{% endif %}</form>
+    </li>{% endfor %}</ul>
+    {% else %}<p class="pz-empty">Nenhum pedido aberto {{ 'nesta igreja' if church else 'nos seus grupos, igrejas e amigos' }} agora.</p>{% endif %}
+    <details class="pz-ask"{{ ' open' if not requests }}><summary>Pedir oração</summary>
+      <form method="post" action="{{ url_for('social.publish') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="oracao"><input type="hidden" name="voltar" value="{{ request.full_path.rstrip('?') }}">
+        <label class="sr" for="pz-ask-body">Seu pedido</label><textarea id="pz-ask-body" name="body" rows="3" maxlength="2000" required placeholder="Pelo que você quer que orem?"></textarea>
+        <label>Quem vê<select name="group">{% if not church %}<option value="">Meus amigos</option>{% endif %}{% for t in targets %}{% if not church or t.slug == church.slug %}<option value="{{ t.slug }}">{{ t.name }}</option>{% endif %}{% endfor %}</select></label>
+        <input type="hidden" name="audience" value="amigos">
+        <button class="pz-btn pz-primary">Pedir oração</button></form></details>
+    {% if answered %}<h3>Deus respondeu</h3><ul class="pz-reqs pz-answered">{% for p in answered %}<li><p class="pz-req-who"><b>{{ p.user_name.split(' ')[0] }}</b> · {{ p.answered_at|ago }}</p><p class="pz-req-body">{{ p.answer or p.body }}</p></li>{% endfor %}</ul>{% endif %}
+  </dialog>{% endif %}
+  <dialog class="pz-panel pz-pick" id="pz-guide-pick" aria-labelledby="pz-pick-h">
+    <header><h2 id="pz-pick-h">Oração guiada</h2><button class="pz-btn pz-icon" type="button" data-panel-close aria-label="Fechar">{{ icon('close',18) }}</button></header>
+    <p class="pz-empty">Aquietar, adorar, agradecer, confessar, interceder e entregar. O texto aparece aos poucos; vá no seu ritmo.{% if not g.user %} Entre na sua conta para orar também pela sua lista e pelos pedidos dos seus grupos.{% endif %}</p>
+    <p class="pz-pick-row">{% for m in guided_options %}<button class="pz-btn{{ ' pz-primary' if m == 10 }}" type="button" data-guide-start="{{ m }}">{{ m }} minutos</button>{% endfor %}</p>
+  </dialog>
+  <section class="pz-guide" id="pz-guide" hidden aria-live="polite" aria-labelledby="pz-guide-step"
+           data-done-url="{{ url_for('prayer.guided_done') if g.user else '' }}" data-autostart="{{ guided or '' }}">
+    <p class="pz-guide-step" id="pz-guide-step"></p>
+    <p class="pz-guide-text" id="pz-guide-text"></p>
+    <p class="pz-guide-sub" id="pz-guide-sub"></p>
+    <div class="pz-guide-bar" aria-hidden="true"><i></i></div>
+    <p class="pz-guide-ctl"><button class="pz-btn" type="button" data-guide="pause">Pausar</button><button class="pz-btn" type="button" data-guide="next">Próximo</button><button class="pz-btn" type="button" data-guide="stop">Encerrar</button></p>
+  </section>
+  <script type="application/json" id="pz-guide-data">{{ guide|tojson }}</script>
   <div class="pz-amen" id="pz-amen" hidden><p>Vá em paz.</p><button class="pz-btn" type="button" id="pz-stay">Ficar mais um pouco</button><a class="pz-btn" href="/" data-leave>Voltar ao site</a></div>
 </main>
 <script defer src="{{ url_for('static',filename='oracao.js') }}"></script>
+<script defer src="{{ url_for('static',filename='oracao_mais.js') }}"></script>
 </body>
 </html>

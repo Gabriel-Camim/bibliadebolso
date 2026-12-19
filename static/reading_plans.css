@@ -319,3 +319,4 @@ html[data-theme=night] .rp-context{background:#ffffff0d}
 .rp-book-lessons strong {display:block;font:500 1.2rem/1.25 var(--serif)}
 .rp-book-lessons span span {display:block;color:var(--muted);font-size:.86rem}
 .rp-by-book {margin:0 0 .8rem}.rp-by-book a {display:inline-flex;gap:.4rem;align-items:center;color:var(--gold-ink);font-weight:650;font-size:.92rem}
+.rp-notebook-link {margin:.6rem 0 0;font-size:.88rem} .rp-notebook-link a {color:var(--gold-ink);font-weight:600}

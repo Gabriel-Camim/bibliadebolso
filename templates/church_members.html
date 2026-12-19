@@ -1,0 +1,26 @@
+{% extends "_community.html" %}
+{% from '_face.html' import avatar %}
+{% block title %}Membros · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p><h1>Membros</h1>
+    <p class="lead">{{ 'Só a equipe vê os pedidos. ' if staff }}Cada membro escolhe quem vê o vínculo dele; a lista respeita essa escolha{{ ' para os outros membros' if staff }}.</p></div></header>
+  {% if staff %}
+  <h2>Pedidos ({{ pending|length }})</h2>
+  {% if pending %}<ul class="sp-people">{% for x in pending %}<li><div class="sp-person">{{ avatar(x.user_id, x.name, x.av, 'md') }}<div class="sp-who"><span class="sp-name">{{ x.name }}</span><span class="sp-meta">{{ '@' ~ x.handle if x.handle }} · pediu {{ x.requested_at|ago }}</span></div>
+    <div class="sp-person-act"><form method="post" action="{{ url_for('social.church_member_action', slug=grp.slug, user_id=x.user_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary" name="acao" value="aprovar">Confirmar</button><button class="button secondary" name="acao" value="recusar">Recusar</button></form></div></div></li>{% endfor %}</ul>
+  {% else %}<p class="sp-empty">Nenhum pedido esperando.</p>{% endif %}
+  {% endif %}
+  <h2>Membros ({{ rows|length }})</h2>
+  <ul class="sp-people ch-roster">{% for x in rows %}<li><div class="sp-person">{{ avatar(x.user_id, x.name, x.av, 'md') }}<div class="sp-who"><a class="sp-name" href="{{ url_for('social.profile', handle=x.handle) if x.handle else '#' }}">{{ x.name }}</a><span class="sp-meta">{{ x.role_title or roles[x.role] }}{{ ' · equipe da página' if x.user_id in team }}{% if staff %} · vínculo: {{ visibility[x.visibility]|lower }}{% endif %}</span></div>
+    {% if staff and x.user_id != g.user.id %}<details class="sp-more"><summary aria-label="Opções">⋯</summary><div class="sp-menu">
+      <form method="post" action="{{ url_for('social.church_member_action', slug=grp.slug, user_id=x.user_id) }}" class="ch-role"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Cargo<select name="cargo">{% for k, label in roles.items() %}<option value="{{ k }}" {{ 'selected' if x.role == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label>Título<input name="titulo" maxlength="40" value="{{ x.role_title }}" placeholder="Ex.: Líder de jovens"></label>
+        {% if grp.owner_id == g.user.id and x.user_id not in team %}<label class="check"><input type="checkbox" name="admin" value="1"><span>Também pode administrar a página</span></label>{% endif %}
+        <button class="button secondary" name="acao" value="cargo">Salvar cargo</button></form>
+      <form method="post" action="{{ url_for('social.church_member_action', slug=grp.slug, user_id=x.user_id) }}" data-confirm="Remover o vínculo desta pessoa com a igreja?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" name="acao" value="remover">Remover da igreja</button></form>
+    </div></details>{% endif %}</div></li>
+  {% else %}<li class="sp-empty">Ninguém confirmado ainda.</li>{% endfor %}</ul>
+</div></section>
+{% endblock %}

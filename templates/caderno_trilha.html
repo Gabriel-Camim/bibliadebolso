@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ plan.title }} · Caderno{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='caderno.css') }}">{% endblock %}
+{% block content %}
+<div class="nb nb-sheet-wrap">
+  <nav class="nb-crumbs"><a href="{{ url_for('caderno.index') }}">‹ Meu caderno</a></nav>
+  <article class="nb-sheet" style="--nb-a: {{ plan.colors[0] }}">
+    <header class="nb-sheet-head nb-trail-head">
+      <span class="nb-eyebrow">Trilha · {{ written }} de {{ days|length }} dias com resposta</span>
+      <h1>{{ plan.title }}</h1>
+      <p><a href="{{ url_for('reading_plans.detail', slug=plan.slug) }}">Continuar a trilha</a></p>
+    </header>
+    <ol class="nb-blocks nb-days">
+      {% for d in days %}<li class="nb-block{{ ' is-empty' if not d.body }}" id="dia-{{ d.day }}">
+        <figure class="nb-answer">
+          <figcaption><a href="{{ url_for('reading_plans.detail', slug=plan.slug, day=d.day, _anchor='caderno') }}">Dia {{ d.day }} · {{ d.reading.title }}</a> · {{ d.reading.reference }}</figcaption>
+          <p class="nb-q">{{ d.reading.question }}</p>
+          {% if d.body %}<p>{{ d.body }}</p>{% else %}<p class="nb-none">Sem resposta ainda.</p>{% endif %}
+        </figure>
+        {% if d.body %}{% with fields={'kind': 'trilha', 'plan': plan.slug, 'key': d.reading.key} %}{% include '_caderno_put.html' %}{% endwith %}{% endif %}
+      </li>{% endfor %}
+    </ol>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='caderno.js') }}" defer></script>{% endblock %}

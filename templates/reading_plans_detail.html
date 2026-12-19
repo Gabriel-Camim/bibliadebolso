@@ -131,6 +131,7 @@
           <textarea id="rp-note" name="body" rows="4" maxlength="1000" placeholder="O que esta passagem falou com você?">{{ note }}</textarea>
           <button type="submit" class="button secondary">{{ 'Atualizar anotação' if note else 'Guardar no caderno' }}</button>
         </form>
+        <p class="rp-notebook-link"><a href="{{ url_for('caderno.trail', slug=plan.slug, _anchor='dia-' ~ day) }}">Ver todas as respostas desta trilha no seu caderno</a></p>
       </section>
       {% endif %}
       <div class="rp-mark" id="progresso">

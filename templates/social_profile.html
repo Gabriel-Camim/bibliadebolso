@@ -34,7 +34,9 @@
           </form>
           {% if social.followers_on or following %}<form method="post" action="{{ url_for('social.follow', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary">{{ 'Seguindo' if following else 'Seguir' }}</button></form>{% endif %}
           <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
-            <form method="post" action="{{ url_for('friends.block', handle=h) }}" onsubmit="return confirm('Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form></div></details>
+            <form method="post" action="{{ url_for('friends.block', handle=h) }}" data-confirm="Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
+            <form method="post" action="{{ url_for('social.mute', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Deixar de silenciar' if is_muted else 'Silenciar no feed' }}</button></form>
+            <a class="sp-linkbtn" href="#denunciar" data-open-details="denunciar">Denunciar perfil</a></div></details>
         {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para adicionar</a>{% endif %}
       </div>
     </div>
@@ -46,9 +48,9 @@
 
   <div class="pf-body">
   {% if tab == 'publicacoes' %}
-    {% if person.bio or person.church or person.city %}<section class="pf-intro" aria-label="Apresentação">
+    {% if person.bio or person.church or person.city or church_list %}<section class="pf-intro" aria-label="Apresentação">
       {% if person.bio %}<p class="pf-bio">{{ person.bio }}</p>{% endif %}
-      <ul class="pf-facts">{% if person.church %}<li>{{ icon('users', 16) }}<span>{{ person.church }}</span></li>{% endif %}{% if person.city %}<li>{{ icon('pin', 16) }}<span>{{ person.city }}</span></li>{% endif %}</ul>
+      <ul class="pf-facts">{% for ch in church_list %}<li>{{ icon('home', 16) }}<span>{{ (ch.role_title or ('Pastor' if ch.role == 'pastor' else 'Líder' if ch.role == 'lider' else 'Membro')) }} na <a href="{{ url_for('social.group', slug=ch.slug) }}">{{ ch.name }}</a></span></li>{% else %}{% if person.church %}<li>{{ icon('users', 16) }}<span>{{ person.church }}</span></li>{% endif %}{% endfor %}{% if person.city %}<li>{{ icon('pin', 16) }}<span>{{ person.city }}</span></li>{% endif %}</ul>
     </section>{% endif %}
     {% if mine %}{% include '_composer.html' %}{% endif %}
     {% for p in pinned %}{{ card(p, reasons) }}{% endfor %}
@@ -60,7 +62,8 @@
       {% if not open_profile %}<p class="sp-empty">{{ person.name.split(' ')[0] }} mantém os dados do perfil privados.</p>{% endif %}
       <dl>
         {% if person.bio %}<div><dt>Sobre</dt><dd>{{ person.bio }}</dd></div>{% endif %}
-        {% if person.church %}<div><dt>Igreja</dt><dd>{{ person.church }}</dd></div>{% endif %}
+        {% if church_list %}<div><dt>Igreja{{ 's' if church_list|length > 1 }}</dt><dd>{% for ch in church_list %}<a href="{{ url_for('social.group', slug=ch.slug) }}">{{ ch.name }}</a>{{ ' (principal)' if ch.is_primary and church_list|length > 1 }}{{ ', ' if not loop.last }}{% endfor %}</dd></div>
+        {% elif person.church %}<div><dt>Igreja</dt><dd>{{ person.church }}</dd></div>{% endif %}
         {% if person.city %}<div><dt>Cidade</dt><dd>{{ person.city }}</dd></div>{% endif %}
         {% if birthday %}<div><dt>Aniversário</dt><dd>{{ birthday }}</dd></div>{% endif %}
         {% if person.favorite_verse %}<div class="pf-verse"><dt>Versículo favorito</dt><dd>{{ person.favorite_verse }}</dd></div>{% endif %}
@@ -76,15 +79,21 @@
 
   {% elif tab == 'conquistas' %}
     {% if journey %}<section class="pf-ach">
-      <div class="pf-ach-head">{{ mascot(journey.equipped.mascot, 72, label=journey.equipped.mascot_name) }}<div><b>{{ journey.equipped.title }}</b><p>Nível {{ journey.level.number }} · {{ journey.count }} de {{ journey.total }} conquistas · melhor sequência de {{ journey.best }} dia{{ 's' if journey.best != 1 }}</p>{% if mine %}<a href="{{ url_for('achievements.showcase') }}">Escolher título, mascote e quem vê</a>{% endif %}</div></div>
+      <div class="pf-ach-head">{{ mascot(journey.equipped.mascot, 72, label=journey.equipped.mascot_name) }}<div><b>{{ journey.equipped.title }}</b><p>Nível {{ journey.level.number }} · {{ journey.count }} de {{ journey.total }} conquistas · melhor sequência de {{ journey.best }} dia{{ 's' if journey.best != 1 }}</p>{% if mine %}<a class="button small" href="{{ url_for('achievements.page') }}">Ver todas as conquistas</a> <a href="{{ url_for('achievements.showcase') }}">Escolher título, mascote e quem vê</a>{% endif %}</div></div>
       {% if journey.all %}<ul class="ach-grid">{% for m in journey.all %}<li><div class="ach-tile have">{{ medal(m, 52) }}<span class="ach-tier">{{ m.tier_name }}</span><strong>{{ m.title }}</strong><small>{{ m.day[8:10]|int }}/{{ m.day[5:7] }}/{{ m.day[:4] }}</small></div></li>{% endfor %}</ul>
       {% else %}<p class="sp-empty">Nenhuma conquista ainda.</p>{% endif %}
     </section>{% else %}<p class="sp-empty">{{ person.name.split(' ')[0] }} não mostra a jornada para você.</p>{% endif %}
 
   {% else %}
+    {% if albums %}<ul class="gl-albums pf-albums">{% for a in albums %}<li><a href="{{ url_for('social.album', album_id=a.id) }}"><img src="{{ url_for('social.media_mini', media_id=a.cover) }}" alt="" loading="lazy"><b>{{ a.title }}</b><small>{{ a.n }} foto{{ 's' if a.n != 1 }}</small></a></li>{% endfor %}</ul>{% endif %}
+    {% if mine or albums %}<p class="pf-gallery-link"><a href="{{ url_for('social.gallery', scope='perfil', ref=person.handle) }}">{{ 'Criar um álbum' if mine and not albums else 'Ver galeria e álbuns' }}</a></p>{% endif %}
     {% if photos %}<ul class="pf-photos">{% for f in photos %}<li><a href="{{ url_for('social.post_page', post_id=f.post_id) }}"><img src="{{ url_for('social.media_mini', media_id=f.id) }}" alt="Foto de uma publicação" loading="lazy"></a></li>{% endfor %}</ul>
     {% else %}<p class="sp-empty">Nenhuma foto publicada{{ ' que você possa ver' if not mine }}.</p>{% endif %}
   {% endif %}
+  {% if g.user and not mine %}<details class="pf-report" id="denunciar"><summary>Denunciar este perfil</summary>
+    <form method="post" action="{{ url_for('social.report_profile', handle=person.handle) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+      <input name="note" maxlength="300" placeholder="Quer explicar? (opcional)" aria-label="Explicação"><button class="button secondary">Enviar denúncia</button></form></details>{% endif %}
   </div>
 </article>
 {% endblock %}

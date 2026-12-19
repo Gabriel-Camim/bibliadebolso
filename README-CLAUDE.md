@@ -90,7 +90,7 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
   - Service worker com *navigation preload* e cache limpo a cada deploy.
 
 ## Tutorial novo ("A jornada")
-- Tela cheia: abertura, 6 etapas em que a pessoa mexe de verdade (aproximar o chaveiro, ações do versículo, abrir o livro e grifar, cartão de memorização, estudo com a IA e conversa ao vivo, missões da jornada) e um final com confete e atalhos. O céu muda de hora a cada etapa, a ovelhinha anda pela trilha, e "Mostrar no site" acende um holofote no botão de verdade.
+- Tela cheia: abertura, 8 etapas em que a pessoa mexe de verdade (aproximar o chaveiro, ações do versículo, abrir o livro e grifar, escolher uma trilha e concluir a lição, cartão de memorização, estudo com a IA e conversa ao vivo, acender a vela e dizer amém, missões da jornada). O número de etapas sai da lista `CHAPTERS` em `static/tour.js`; para acrescentar uma, inclua o capítulo e o nome em `STOPS` e um final com confete e atalhos. O céu muda de hora a cada etapa, a ovelhinha anda pela trilha, e "Mostrar no site" acende um holofote no botão de verdade.
 - Carrega sob demanda: `tutorial.js` (pequeno, vai em todas as páginas) só baixa `tour.js` + `tour.css` quando alguém abre (ou chega perto do botão). Nada do tutorial altera dados; só `POST /tutorial/visto`.
 - No celular pequeno o botão "?" do topo some; o menu ganhou "Tutorial".
 - Teclado: setas, Esc. Respeita `prefers-reduced-motion`. Se mudar `tour.js/tour.css`, nada a regerar (só `core.*` e `night-all.css` são pacotes: `python assets_build.py`).
@@ -130,3 +130,21 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Site: `bible_narration.base_url()` (`BIBLE_AUDIO_BASE_URL` https, ou `instance/biblia-audio`/`BIBLE_AUDIO_DIR` servido por `/biblia/audio/...` com Range). Sem áudio, o botão "Ouvir" nem é renderizado.
 - Player: `static/narrator.js` (barra sticky; destaca `li.narrating`; vira páginas pelo evento `bible:go` ouvido em `bible_browser.js`; segue para o próximo capítulo narrado). O desk traz `data-chapter-leaves` = [[folha local, primeiro, último, número global]].
 - Upload para R2: `tools/enviar_audio_r2.py` (boto3, não testado contra R2 real). Nunca foi chamada a ElevenLabs real daqui; o gerador foi testado com um servidor de mentira.
+
+## Rodada Fable: segurança, velocidade, retrospectiva e busca rápida
+
+- **Política de conteúdo (CSP)** em toda página HTML (`app.py`, `response_headers`): scripts só do próprio site ou com o nonce da página (`{{ csp_nonce() }}`). `CSP_MODE=report` só avisa no console; `CSP_MODE=off` desliga (saída de emergência). Regras para quem edita templates: **nunca** `onclick=`/`onsubmit=` embutido (use `data-confirm="texto"`, `data-confirm-when="campo=valor"`, `data-print`, `data-scroll-to="id"`, `data-open-details="id"`, `data-select-all`, tratados em `site.js`) e todo `<script>` embutido leva `nonce="{{ csp_nonce() }}"`. O teste `tests/test_fable_round.py` falha se alguém esquecer.
+- **Falha corrigida**: confirmações como `onsubmit="return confirm('Bloquear {{ person.name }}?')"` deixavam um nome de perfil virar código (o HTML desfaz o escape antes do JavaScript ler). Agora o texto é só dado (`data-confirm`).
+- **Arquivos do CSS com impressão**: o servidor reescreve `url(...)` de cada CSS com `?v=<impressão>` (`linked_css` em `app.py`). Antes as duas fontes e as imagens do CSS eram baixadas duas vezes na primeira visita e ficavam só 1 dia no cache. Início no celular: de 589 kB para 380 kB; Praticar: de 803 kB para 388 kB (medido aqui, sem cache).
+- **Pedido 404 em toda abertura** de Início e Hoje (`/biblia/narracao/versiculo/<id>`, com 18 kB de página de erro) deixou de existir: sem narrador publicado a página nem pergunta (`data-verse-clips` no `<body>`).
+- **Erros para scripts**: pedido feito por `fetch` recebe JSON curto `{ok:false, message, status}` em vez da página de erro.
+- **Retrospectiva** (`retrospective.py`, `/retrospectiva`, `/retrospectiva/<ano>`): o ano da pessoa só com o que ela registrou (dias ativos por mês, melhor sequência, leituras, trilhas, quiz, oração, anotações, humor). Quadro sem dado não aparece; com menos de 3 dias a página convida a começar. Imagem de compartilhar desenhada no navegador. Convite em Hoje e na Jornada de 1º/dez a 31/jan.
+- **Busca rápida** (`static/atalhos.js`, `/atalhos.json`): Ctrl+K, ⌘K ou "/" em qualquer página; vai a destinos do site, trilhas, referências ("jo 3 16", "salmo 23") e palavras na Bíblia. Carrega só no primeiro uso; sem JS o botão segue levando a `/buscar`.
+- **Celular**: aviso de cookies compacto; `/oracao/diario` e as abas da comunidade não vazam mais para o lado.
+
+## Agenda e convites de eventos
+
+- `/eventos/agenda` (em `events.py`, `templates/events_agenda.html`): calendário do mês e lista dos eventos em que a pessoa confirmou presença (`vou`), marcou interesse (`talvez`), espera vaga ou que ela organiza. `?mes=AAAA-MM` troca o mês e `?filtro=` filtra.
+- Convite a amigos: `POST /eventos/<id>/convidar` grava em `event_invites` (um por amigo, por quem convidou; até 60 por evento) e avisa no sino (`evento_convite`). O convite aparece na agenda do convidado até ele responder.
+- `/eventos/<id>.ics` entrega o evento para o calendário do celular. O endereço exato só entra para quem pode vê-lo no site.
+- Tabela nova exige subir `SCHEMA_VERSION` em `app.py` e regravar `tests/schema_fingerprint.txt` (o teste diz o valor).

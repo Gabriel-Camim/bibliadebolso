@@ -1,0 +1,57 @@
+/* Hoje compartilhado: cartão "Hoje com os amigos" (página Hoje) e bloco "Hoje no grupo" (página do grupo). */
+.hoje-social-slot:empty {display:none}
+/* rostos (as mesmas regras de social.css, que a página Hoje não carrega) */
+.hoje-social {--av-1:#2e4a3a;--av-2:#55623a;--av-3:#8a5a3c;--av-4:#3e5866;--av-5:#6e3f4a;--av-6:#876628;--av-ink:var(--on-forest)}
+:root[data-theme="sepia"] .hoje-social {--av-1:#4b3924;--av-2:#5c5a2e;--av-3:#7a4a2a;--av-4:#4a5358;--av-5:#6a3a34;--av-6:#855a1c}
+:root[data-theme="night"] .hoje-social {--av-1:#2f4a3d;--av-2:#434d2c;--av-3:#5a3a28;--av-4:#2c414c;--av-5:#4c2c33;--av-6:#574519;--av-ink:#f4ead0}
+.hoje-social .av {display:inline-grid;place-items:center;flex:none;border-radius:50%;object-fit:cover;background:var(--surface-3);width:2.25rem;height:2.25rem}
+.hoje-social .av-initial {color:var(--av-ink);font:650 .9rem/1 var(--sans)}
+.hoje-social .av-xs {width:1.75rem;height:1.75rem;font-size:.72rem}
+.hoje-social .av-c1 {background:var(--av-1)} .hoje-social .av-c2 {background:var(--av-2)} .hoje-social .av-c3 {background:var(--av-3)}
+.hoje-social .av-c4 {background:var(--av-4)} .hoje-social .av-c5 {background:var(--av-5)} .hoje-social .av-c6 {background:var(--av-6)}
+.hoje-social h2 {margin:0 0 .6rem;font:650 1.15rem/1.3 var(--sans)}
+.hs-readers {display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.hs-readers p {margin:0;font-size:.95rem}
+.hs-faces {display:flex;flex:none}
+.hs-faces .av {border:2px solid var(--surface);margin-left:-.45rem}
+.hs-faces .av:first-child {margin-left:0}
+.hs-label {display:block;margin:0 0 .35rem;font:650 .86rem/1.35 var(--sans);color:var(--ink-2)}
+.hs-form {display:grid;gap:.5rem}
+.hs-form textarea {width:100%;box-sizing:border-box;resize:vertical;min-height:3.4rem}
+.hs-form-row {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.hs-to {display:flex;align-items:center;gap:.45rem;font-size:.88rem;color:var(--muted)}
+.hs-to select {max-width:14rem;font-size:.88rem;padding:.35rem .5rem}
+.hs-mine {padding:.8rem .9rem;border-radius:.8rem;background:var(--surface-2);border:1px solid var(--line)}
+.hs-mine .hs-ref-text {margin:0 0 .4rem}
+.hs-mine-act {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;margin:0;font-size:.88rem}
+.hs-mine-act form {display:inline}
+.hs-edit[open] {flex-basis:100%}
+.hs-edit summary, .hs-report summary {cursor:pointer;color:var(--muted);text-decoration:underline;list-style:none;font-size:.86rem}
+.hs-edit summary::-webkit-details-marker, .hs-report summary::-webkit-details-marker {display:none}
+.hs-edit .hs-form {margin-top:.5rem}
+.hs-link {border:0;background:none;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:.86rem}
+.hs-list {list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.85rem}
+.hs-ref {display:flex;gap:.65rem;align-items:flex-start}
+.hs-ref-body {min-width:0;flex:1}
+.hs-ref-who {margin:0;font-size:.9rem}
+.hs-ref-who a {color:var(--ink);font-weight:650;text-decoration:none}
+.hs-ref-meta {color:var(--muted);font-size:.84rem}
+.hs-ref-meta a {color:inherit;font-weight:500;text-decoration:underline}
+.hs-ref-text {margin:.15rem 0 .35rem;white-space:pre-line;overflow-wrap:anywhere;font-size:.97rem;line-height:1.5}
+.hs-ref-act {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem}
+.hs-amen {display:inline-flex;align-items:center;gap:.35rem;min-height:2rem;padding:.2rem .75rem;border:1px solid var(--line-2);border-radius:999px;
+  background:transparent;color:var(--ink-2);font:600 .84rem/1 var(--sans);cursor:pointer}
+.hs-amen:hover {border-color:var(--gold)}
+.hs-amen.is-on {background:var(--gold);border-color:var(--gold);color:var(--surface)}
+.hs-amen b:empty {display:none}
+.hs-report form {display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.4rem}
+.hs-report select {font-size:.85rem;padding:.3rem .45rem}
+.hs-privacy {margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+/* bloco no grupo */
+.grp-today {display:grid;gap:.6rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
+.grp-today header {display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem .8rem}
+.grp-today h2 {margin:0;font-size:1.05rem}
+.grp-today blockquote {margin:0;font-family:var(--serif);font-size:1.05rem;line-height:1.5}
+.grp-today blockquote cite {display:block;margin-top:.25rem;font:600 .82rem/1.3 var(--sans);font-style:normal;color:var(--muted)}
+.grp-today .hs-list {margin-top:.2rem}
+.grp-today p {margin:0}

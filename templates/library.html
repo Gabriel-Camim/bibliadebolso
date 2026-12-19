@@ -4,13 +4,16 @@
 {# As ações que alteram a biblioteca exigem POST e o token da sessão atual. #}
 {% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
 {% block content %}
-<section class="library" aria-labelledby="library-title">
+<section class="library{% if tab == 'tudo' %} library-all{% endif %}" aria-labelledby="library-title">
   <h1 id="library-title">Minha biblioteca</h1>
+  {% if tab == 'tudo' %}<p class="library-lede">O que você guardou, escreveu e estudou no site, num só lugar. Só você vê esta página.</p>{% endif %}
   <nav class="library-tabs" aria-label="Coleções da biblioteca">
+    <a href="{{ url_for('library.index') }}" {% if tab == 'tudo' %}aria-current="page"{% endif %}>Tudo</a>
     <a href="{{ url_for('library.index', aba='favoritos') }}" {% if tab == 'favoritos' %}aria-current="page"{% endif %}>Favoritos</a>
     <a href="{{ url_for('library.index', aba='historico') }}" {% if tab == 'historico' %}aria-current="page"{% endif %}>Histórico de leitura</a>
     <a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">Anotações na Bíblia</a>
   </nav>
+  {% if tab == 'tudo' %}{% include "_library_overview.html" %}{% endif %}
   {% if tab == 'historico' %}
     {% if history_enabled %}
     <details class="library-options">

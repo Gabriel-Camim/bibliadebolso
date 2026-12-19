@@ -32,6 +32,8 @@ window.verseNarration = verseId => {
   if (!narrationClips.has(id)) {
     const entry = {done: false, clip: null};
     entry.promise = (async () => {
+      // Sem narrador publicado, o servidor avisa na própria página e nenhum pedido é feito.
+      if (!document.body.hasAttribute("data-verse-clips")) return null;
       try {
         const info = await fetch("/biblia/narracao/versiculo/" + id).then(r => r.ok ? r.json() : null);
         if (!info) return null;
@@ -343,6 +345,8 @@ if (draw) {
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
       const communityLink = document.querySelector("#community-link");
       if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
+      const friendLink = document.querySelector("#friend-link");
+      if (friendLink) friendLink.href = "/comunidade/mensagens?versiculo=" + verse.verse_id;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
       // deste sorteio para que o perfil exiba a data correta ao salvar.
       document.querySelector("#bible-link").href = verse.bible_url;
@@ -451,4 +455,65 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   // Com a música ligada o arquivo carrega já, para a faixa seguir de uma página para outra sem silêncio; só os efeitos esperam o navegador ficar livre.
   if (saved.music) load().catch(() => {});
   else if (saved.sfx) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
+})();
+
+// Confirmações e pequenos gestos declarados no HTML (data-confirm, data-print, data-scroll-to...).
+// Nenhuma página usa mais onclick/onsubmit embutido: o texto vindo de pessoas (nomes) nunca vira código.
+document.addEventListener("submit", event => {
+  const form = event.target;
+  const message = form.dataset && form.dataset.confirm;
+  if (!message) return;
+  const when = form.dataset.confirmWhen;
+  if (when) {
+    const [name, value] = when.split("=");
+    const field = form.elements[name];
+    if (!field || field.value !== value) return;
+  }
+  if (!window.confirm(message)) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+document.addEventListener("click", event => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const ask = target.closest("button[data-confirm], a[data-confirm], input[data-confirm]");
+  if (ask && !window.confirm(ask.dataset.confirm)) { event.preventDefault(); event.stopPropagation(); return; }
+  if (target.closest("[data-print]")) { window.print(); return; }
+  const scroll = target.closest("[data-scroll-to]");
+  if (scroll) {
+    const goal = document.getElementById(scroll.dataset.scrollTo);
+    if (goal) { event.preventDefault(); goal.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); }
+    return;
+  }
+  const opener = target.closest("[data-open-details]");
+  if (opener) { const box = document.getElementById(opener.dataset.openDetails); if (box) box.open = true; }
+}, true);
+document.addEventListener("focusin", event => {
+  if (event.target instanceof HTMLInputElement && event.target.hasAttribute("data-select-all")) event.target.select();
+});
+
+// Busca rápida: Ctrl+K, ⌘K ou "/" abrem uma caixa para ir a qualquer lugar. O arquivo só é baixado no primeiro uso;
+// sem JS (ou sem <dialog>), os mesmos botões continuam levando à página /buscar.
+(() => {
+  const source = document.querySelector("[data-quick-src]");
+  if (!source || !window.HTMLDialogElement) return;
+  let loading = null;
+  const open = () => {
+    if (window.quickSearch) { window.quickSearch(); return; }
+    loading = loading || new Promise((resolve, reject) => {
+      document.head.append(Object.assign(document.createElement("link"), {rel: "stylesheet", href: source.dataset.quickCss}));
+      document.head.append(Object.assign(document.createElement("script"), {src: source.dataset.quickSrc, onload: resolve, onerror: reject}));
+    });
+    loading.then(() => window.quickSearch && window.quickSearch(), () => { loading = null; location.href = source.href; });
+  };
+  document.addEventListener("keydown", event => {
+    const typing = event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]");
+    const combo = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k";
+    // No caderno, Ctrl+K dentro do texto continua sendo "inserir link".
+    if (combo && !(event.target instanceof Element && event.target.closest("[contenteditable]"))) { event.preventDefault(); open(); return; }
+    if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey && !document.querySelector("dialog[open]")) { event.preventDefault(); open(); }
+  });
+  document.addEventListener("click", event => {
+    const link = event.target instanceof Element && event.target.closest("[data-quick-open]");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault(); open();
+  });
 })();

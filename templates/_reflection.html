@@ -1,0 +1,20 @@
+{% from '_face.html' import avatar %}
+{# Uma reflexão do dia (cartão Hoje com os amigos e bloco Hoje no grupo). #}
+{% macro reflection(r, reasons, show_group=True) -%}
+<li class="hs-ref" id="reflexao-{{ r.id }}">
+  {{ avatar(r.user_id, r.name, r.av, 'sm') }}
+  <div class="hs-ref-body">
+    <p class="hs-ref-who">{% if r.handle %}<a href="{{ url_for('social.profile', handle=r.handle) }}">{{ r.name }}</a>{% else %}<strong>{{ r.name }}</strong>{% endif %}
+      {% if show_group and r.group_name %}<span class="hs-ref-meta">em <a href="{{ url_for('social.group', slug=r.group_slug) }}">{{ r.group_name }}</a></span>{% endif %}</p>
+    <p class="hs-ref-text">{{ r.body }}</p>
+    <div class="hs-ref-act">
+      <form method="post" action="{{ url_for('social.hoje_amen', reflection_id=r.id) }}" data-hs-amen><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="hs-amen{{ ' is-on' if r.amened }}" aria-pressed="{{ 'true' if r.amened else 'false' }}">Amém <b data-hs-count>{{ r.amens or '' }}</b></button></form>
+      {% if r.user_id != g.user.id %}<details class="hs-report"><summary>Denunciar</summary>
+        <form method="post" action="{{ url_for('social.flag', kind='reflexao', target_id=r.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+          <button class="button secondary small">Enviar</button></form></details>{% endif %}
+    </div>
+  </div>
+</li>
+{%- endmacro %}

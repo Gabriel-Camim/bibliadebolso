@@ -33,6 +33,8 @@ window.verseNarration = verseId => {
   if (!narrationClips.has(id)) {
     const entry = {done: false, clip: null};
     entry.promise = (async () => {
+      // Sem narrador publicado, o servidor avisa na própria página e nenhum pedido é feito.
+      if (!document.body.hasAttribute("data-verse-clips")) return null;
       try {
         const info = await fetch("/biblia/narracao/versiculo/" + id).then(r => r.ok ? r.json() : null);
         if (!info) return null;
@@ -344,6 +346,8 @@ if (draw) {
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
       const communityLink = document.querySelector("#community-link");
       if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
+      const friendLink = document.querySelector("#friend-link");
+      if (friendLink) friendLink.href = "/comunidade/mensagens?versiculo=" + verse.verse_id;
       // Passagem, favorito e estudo mudam juntos. O recibo preserva o instante
       // deste sorteio para que o perfil exiba a data correta ao salvar.
       document.querySelector("#bible-link").href = verse.bible_url;
@@ -452,6 +456,214 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   // Com a música ligada o arquivo carrega já, para a faixa seguir de uma página para outra sem silêncio; só os efeitos esperam o navegador ficar livre.
   if (saved.music) load().catch(() => {});
   else if (saved.sfx) (window.requestIdleCallback || (fn => setTimeout(fn, 600)))(() => load().catch(() => {}));
+})();
+
+// Confirmações e pequenos gestos declarados no HTML (data-confirm, data-print, data-scroll-to...).
+// Nenhuma página usa mais onclick/onsubmit embutido: o texto vindo de pessoas (nomes) nunca vira código.
+document.addEventListener("submit", event => {
+  const form = event.target;
+  const message = form.dataset && form.dataset.confirm;
+  if (!message) return;
+  const when = form.dataset.confirmWhen;
+  if (when) {
+    const [name, value] = when.split("=");
+    const field = form.elements[name];
+    if (!field || field.value !== value) return;
+  }
+  if (!window.confirm(message)) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+document.addEventListener("click", event => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const ask = target.closest("button[data-confirm], a[data-confirm], input[data-confirm]");
+  if (ask && !window.confirm(ask.dataset.confirm)) { event.preventDefault(); event.stopPropagation(); return; }
+  if (target.closest("[data-print]")) { window.print(); return; }
+  const scroll = target.closest("[data-scroll-to]");
+  if (scroll) {
+    const goal = document.getElementById(scroll.dataset.scrollTo);
+    if (goal) { event.preventDefault(); goal.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"}); }
+    return;
+  }
+  const opener = target.closest("[data-open-details]");
+  if (opener) { const box = document.getElementById(opener.dataset.openDetails); if (box) box.open = true; }
+}, true);
+document.addEventListener("focusin", event => {
+  if (event.target instanceof HTMLInputElement && event.target.hasAttribute("data-select-all")) event.target.select();
+});
+
+// Busca rápida: Ctrl+K, ⌘K ou "/" abrem uma caixa para ir a qualquer lugar. O arquivo só é baixado no primeiro uso;
+// sem JS (ou sem <dialog>), os mesmos botões continuam levando à página /buscar.
+(() => {
+  const source = document.querySelector("[data-quick-src]");
+  if (!source || !window.HTMLDialogElement) return;
+  let loading = null;
+  const open = () => {
+    if (window.quickSearch) { window.quickSearch(); return; }
+    loading = loading || new Promise((resolve, reject) => {
+      document.head.append(Object.assign(document.createElement("link"), {rel: "stylesheet", href: source.dataset.quickCss}));
+      document.head.append(Object.assign(document.createElement("script"), {src: source.dataset.quickSrc, onload: resolve, onerror: reject}));
+    });
+    loading.then(() => window.quickSearch && window.quickSearch(), () => { loading = null; location.href = source.href; });
+  };
+  document.addEventListener("keydown", event => {
+    const typing = event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]");
+    const combo = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k";
+    // No caderno, Ctrl+K dentro do texto continua sendo "inserir link".
+    if (combo && !(event.target instanceof Element && event.target.closest("[contenteditable]"))) { event.preventDefault(); open(); return; }
+    if (event.key === "/" && !typing && !event.ctrlKey && !event.metaKey && !event.altKey && !document.querySelector("dialog[open]")) { event.preventDefault(); open(); }
+  });
+  document.addEventListener("click", event => {
+    const link = event.target instanceof Element && event.target.closest("[data-quick-open]");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault(); open();
+  });
+})();
+
+/* ── share_sheet.js ── */
+/* Folha única de Compartilhar. Qualquer botão com [data-share-sheet] (ou uma chamada a window.shareSheet({...}))
+   abre as mesmas opções: publicar no meu feed, mandar por mensagem a um amigo, WhatsApp, copiar o link e os outros apps do aparelho.
+   Atributos do botão: data-url (caminho do site), data-title, data-text, data-kind (rótulo do cartão, ex.: "Quiz do dia"),
+   e opcionais data-post / data-verse / data-caderno (para o feed e a mensagem levarem o próprio item),
+   data-message (texto que vai para fora, no WhatsApp e nos apps), data-prepare (POST que liga um link e devolve {url,title,text}). */
+(() => {
+  const body = document.body;
+  const logged = body.hasAttribute("data-logged");
+  const community = body.hasAttribute("data-community");
+  const origin = body.dataset.publicOrigin || location.origin;
+  const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
+  const say = message => window.dispatchEvent(new CustomEvent("site:toast", {detail: {message}}));
+  const el = (tag, props = {}, ...kids) => { const node = Object.assign(document.createElement(tag), props); node.append(...kids.filter(k => k != null)); return node; };
+  const AUDIENCES = [["amigos", "Amigos"], ["fof", "Amigos de amigos"], ["publico", "Público"], ["eu", "Só eu"]];
+
+  let dialog;
+  const close = () => dialog?.open && dialog.close();
+  // Conta o compartilhamento para fora nas conquistas (só para quem entrou). Nunca atrapalha o compartilhar.
+  const counted = (canal, path) => {
+    if (!logged) return;
+    try { fetch("/jornada/compartilhei", {method: "POST", keepalive: true, credentials: "same-origin",
+      headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()}, body: JSON.stringify({canal, url: path})}).catch(() => {}); } catch {}
+  };
+
+  const absolute = path => { try { return new URL(path || location.pathname, origin).href; } catch { return origin; } };
+  const internal = path => { try { const u = new URL(path || location.pathname, location.origin); return u.origin === location.origin || u.origin === origin ? u.pathname + u.search + u.hash : null; } catch { return null; } };
+
+  function messageLink(item) {
+    const q = new URLSearchParams();
+    if (item.post) q.set("post", item.post);
+    else if (item.caderno) q.set("caderno", item.caderno);
+    else if (item.verse) q.set("versiculo", item.verse);
+    else { q.set("url", item.path); q.set("titulo", item.title); if (item.text) q.set("texto", item.text.slice(0, 500)); q.set("tipo", item.kind); }
+    return "/comunidade/mensagens?" + q;
+  }
+
+  async function publish(item, form) {
+    const data = new FormData(form);
+    data.set("csrf_token", csrf());
+    if (item.post) { data.set("url", item.path); data.set("titulo", item.title); data.set("texto", item.text || ""); data.set("tipo", item.kind); }
+    else if (item.verse) data.set("versiculo", item.verse);
+    else { data.set("url", item.path); data.set("titulo", item.title); data.set("texto", (item.text || "").slice(0, 500)); data.set("tipo", item.kind); }
+    const button = form.querySelector("button[type=submit]");
+    button.disabled = true; button.textContent = "Publicando…";
+    try {
+      const res = await fetch("/comunidade/compartilhar", {method: "POST", body: data, credentials: "same-origin", headers: {"X-Requested-With": "fetch", "X-CSRF-Token": csrf()}});
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || !out.ok) throw new Error(out.message || (res.status === 403 ? "A comunidade não está disponível para a sua conta." : "Não consegui publicar agora."));
+      close();
+      say("Publicado no seu feed.");
+    } catch (error) {
+      button.disabled = false; button.textContent = "Publicar";
+      form.querySelector(".ss-error").textContent = error.message;
+    }
+  }
+
+  function open(item) {
+    item.path = internal(item.url) || location.pathname;
+    item.title = (item.title || document.title.split(" · ")[0] || "Bíblia de Bolso").trim().slice(0, 140);
+    item.kind = (item.kind || "Do site").slice(0, 40);
+    item.text = (item.text || "").trim();
+    const link = absolute(item.path);
+    const outside = (item.message || [item.title, item.text].filter(Boolean).join("\n")).trim();
+    const outsideFull = outside + "\n\n" + link;
+
+    if (!dialog) {
+      dialog = el("dialog", {className: "share-sheet", ariaLabel: "Compartilhar"});
+      dialog.addEventListener("click", event => { if (event.target === dialog) close(); });
+      body.append(dialog);
+    }
+    const head = el("header", {className: "ss-head"},
+      el("div", {className: "ss-card"}, el("small", {textContent: item.kind}), el("strong", {textContent: item.title}), item.text ? el("span", {textContent: item.text}) : null),
+      el("button", {type: "button", className: "ss-x", ariaLabel: "Fechar", textContent: "×", onclick: close}));
+
+    const inside = el("section", {className: "ss-group"}, el("h2", {textContent: "Na Bíblia de Bolso"}));
+    if (logged && community) {
+      const feedForm = el("form", {className: "ss-feed", hidden: true});
+      feedForm.append(
+        el("label", {className: "visually-hidden", htmlFor: "ss-note", textContent: "Escreva algo junto"}),
+        el("textarea", {id: "ss-note", name: "body", rows: 2, maxLength: 2000, placeholder: "Escreva algo junto (opcional)"}),
+        el("div", {className: "ss-row"},
+          el("label", {className: "ss-aud"}, "Quem vê ", el("select", {name: "audience"}, ...AUDIENCES.map(([v, t]) => el("option", {value: v, textContent: t})))),
+          el("button", {type: "submit", className: "button primary small", textContent: "Publicar"})),
+        el("p", {className: "ss-error", role: "alert"}));
+      feedForm.addEventListener("submit", event => { event.preventDefault(); publish(item, feedForm); });
+      const feedButton = el("button", {type: "button", className: "ss-opt", ariaExpanded: "false"},
+        el("span", {className: "ss-ico ss-ico-feed", ariaHidden: "true"}), el("span", {}, el("b", {textContent: "Publicar no meu feed"}), el("small", {textContent: "Aparece para quem você escolher."})));
+      feedButton.addEventListener("click", () => {
+        feedForm.hidden = !feedForm.hidden;
+        feedButton.setAttribute("aria-expanded", String(!feedForm.hidden));
+        if (!feedForm.hidden) feedForm.querySelector("textarea").focus();
+      });
+      inside.append(feedButton, feedForm,
+        el("a", {className: "ss-opt", href: messageLink(item)}, el("span", {className: "ss-ico ss-ico-dm", ariaHidden: "true"}),
+          el("span", {}, el("b", {textContent: "Mandar por mensagem"}), el("small", {textContent: "Escolha um amigo e envie no chat."}))));
+    } else if (!logged) {
+      inside.append(el("a", {className: "ss-opt", href: "/entrar?next=" + encodeURIComponent(location.pathname + location.search)},
+        el("span", {className: "ss-ico ss-ico-feed", ariaHidden: "true"}), el("span", {}, el("b", {textContent: "Entrar para publicar ou mandar a um amigo"}), el("small", {textContent: "Com conta, dá para pôr no seu feed e no chat."}))));
+    } else inside.hidden = true;
+
+    const copy = el("button", {type: "button", className: "ss-ext"}, el("span", {className: "ss-ico ss-ico-link", ariaHidden: "true"}), el("span", {textContent: "Copiar link"}));
+    copy.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(item.copyText ? outsideFull : link); copy.lastChild.textContent = "Copiado"; counted("link", item.path); setTimeout(close, 700); }
+      catch { prompt("Copie:", outsideFull); }
+    });
+    const external = el("section", {className: "ss-group"}, el("h2", {textContent: "Fora daqui"}),
+      el("div", {className: "ss-exts"},
+        el("a", {className: "ss-ext", href: "https://wa.me/?text=" + encodeURIComponent(outsideFull), target: "_blank", rel: "noopener", onclick: () => { counted("whatsapp", item.path); setTimeout(close, 300); }},
+          el("span", {className: "ss-ico ss-ico-wa", ariaHidden: "true"}), el("span", {textContent: "WhatsApp"})),
+        copy,
+        typeof navigator.share === "function" ? (() => {
+          const more = el("button", {type: "button", className: "ss-ext"}, el("span", {className: "ss-ico ss-ico-more", ariaHidden: "true"}), el("span", {textContent: "Outros apps"}));
+          more.addEventListener("click", async () => { try { await navigator.share({title: item.title, text: outside, url: link}); counted("apps", item.path); close(); } catch {} });
+          return more;
+        })() : null));
+
+    dialog.replaceChildren(head, inside, external);
+    if (!dialog.open) dialog.showModal();
+    (inside.hidden ? external : inside).querySelector("button, a")?.focus();
+  }
+
+  async function fromButton(button) {
+    const d = button.dataset;
+    let item = {url: d.url, title: d.title, text: d.text, kind: d.kind, post: d.post, verse: d.verse, caderno: d.caderno, message: d.message};
+    if (d.prepare) {
+      button.disabled = true;
+      try {
+        const res = await fetch(d.prepare, {method: "POST", credentials: "same-origin", headers: {"X-Requested-With": "fetch", "X-CSRF-Token": csrf()}, body: new URLSearchParams({csrf_token: csrf()})});
+        if (!res.ok) throw new Error();
+        item = {...item, ...(await res.json())};
+      } catch { say("Não consegui preparar o link agora."); return; }
+      finally { button.disabled = false; }
+    }
+    open(item);
+  }
+
+  window.shareSheet = open;
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-share-sheet]");
+    if (!button) return;
+    event.preventDefault();
+    button.closest("details")?.removeAttribute("open");
+    fromButton(button);
+  });
 })();
 
 /* ── tutorial.js ── */
@@ -593,7 +805,8 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     try { await navigator.clipboard.writeText(input.value); toast("Copiado."); }
     catch { input.select(); }
   }));
-  const share = async text => {
+  const share = async (text, card) => {
+    if (window.shareSheet) { window.shareSheet({...(card || {}), message: text}); return; }
     if (navigator.share) { try { await navigator.share({text}); return; } catch (e) { if (e.name === "AbortError") return; } }
     try { await navigator.clipboard.writeText(text); toast("Resultado copiado."); } catch { prompt("Copie:", text); }
   };
@@ -678,7 +891,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
           el("p", {className: r.ok ? "is-ok" : "is-bad", textContent: (i + 1) + ". " + (r.ok ? "Acertou" : "Resposta: " + r.answer) + " — " + r.reference})));
         const actions = el("div", {className: "btn-row", style: "justify-content:center"});
         const shareButton = el("button", {type: "button", className: "button", textContent: "Compartilhar resultado"});
-        shareButton.addEventListener("click", () => share(data.share));
+        shareButton.addEventListener("click", () => share(data.share, {kind: "Quiz do dia", url: "/quiz", title: "Acertei " + data.score + " de 5 no Quiz do dia", text: data.grid}));
         actions.append(shareButton, el("a", {className: "button secondary", href: "/memorizar", textContent: "Memorizar agora"}));
         stage.replaceChildren(el("div", {className: "pop", style: "text-align:center"},
           el("p", {className: "result-score", textContent: data.score + "/5"}),
@@ -704,7 +917,12 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         stage.replaceChildren(el("div", {className: "pop", style: "text-align:center"},
           el("h2", {textContent: "Sessão concluída"}),
           el("p", {className: "muted", textContent: guest ? "Entre na sua conta para guardar o progresso." : "+" + gained + " pontos hoje. As próximas revisões já foram agendadas."}),
-          el("a", {className: "button", href: "/hoje", textContent: "Voltar para Hoje"})));
+          el("div", {className: "btn-row", style: "justify-content:center"},
+            el("a", {className: "button", href: "/hoje", textContent: "Voltar para Hoje"}),
+            (() => { const b = el("button", {type: "button", className: "button secondary", textContent: "Compartilhar"});
+              const title = "Revisei " + cards.length + (cards.length === 1 ? " versículo" : " versículos") + " de memória";
+              b.addEventListener("click", () => share(title + " · bibliadebolso.com", {kind: "Memorizar", url: "/memorizar", title, text: cards.map(c => c.reference).slice(0, 6).join(" · ")}));
+              return b; })())));
         return;
       }
       practice(cards[position]);

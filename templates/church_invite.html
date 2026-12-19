@@ -1,0 +1,17 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Convidar · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col ch-invite">
+  <header class="sp-pagehead"><div><p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p><h1>Convide a sua igreja</h1>
+    <p class="lead">Quem entra por este link ou pelo QR code segue a página e pode se registrar como membro sem esperar aprovação.</p></div></header>
+  <div class="ch-card"><h3>1. Mande no grupo de WhatsApp da igreja</h3>
+    <p class="ch-msg" id="ch-msg">{{ whatsapp }}</p>
+    <p class="cr-row"><a class="button primary" href="https://wa.me/?text={{ whatsapp|urlencode }}" target="_blank" rel="noopener">Abrir no WhatsApp</a><button type="button" class="button secondary" data-share data-url="{{ link }}">Copiar link</button></p></div>
+  <div class="ch-card ch-poster" id="cartaz"><h3 class="ch-noprint">2. Mostre no telão ou imprima para o mural</h3>
+    <div class="ch-qrbox">{% if qr %}<div class="ch-qr">{{ qr|safe }}</div>{% endif %}
+      <div><p class="ch-poster-kicker">Aponte a câmera do celular</p><p class="ch-poster-name">{{ grp.name }}</p><p>Avisos, cultos e pedidos de oração da igreja, na Bíblia de Bolso.</p>{% if next %}<p class="ch-poster-next">Próximo culto: {{ next.when|lower }}, {{ next.time }}</p>{% endif %}</div></div>
+    <p class="cr-row ch-noprint"><button type="button" class="button secondary" data-print>Imprimir cartaz</button><a class="button secondary" href="{{ url_for('social.church_qr', slug=grp.slug) }}">Baixar QR (SVG)</a></p></div>
+  <p class="pe-hint ch-noprint">Se o link vazar para fora da igreja, troque-o na página do grupo: o antigo para de funcionar.</p>
+</div></section>
+{% endblock %}

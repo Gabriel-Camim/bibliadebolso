@@ -110,7 +110,7 @@
     const rand = () => Array.from(crypto.getRandomValues(new Uint8Array(18)), b => (b % 36).toString(36)).join("");
     let token = "", beat = 0;
     const paint = n => { togetherLabel.textContent = together.getAttribute("aria-pressed") === "true" ? (n <= 1 ? "Você está orando junto" : "Orando junto com " + (n - 1) + (n - 1 === 1 ? " pessoa" : " pessoas")) : (n ? "Orar junto · " + n + " agora" : "Orar junto"); };
-    const send = leave => fetch(room.dataset.presenceUrl, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json", "X-CSRF-Token": room.dataset.csrf}, body: JSON.stringify({token, leave: !!leave})})
+    const send = leave => fetch(room.dataset.presenceUrl, {method: "POST", keepalive: true, headers: {"Content-Type": "application/json", "X-CSRF-Token": room.dataset.csrf}, body: JSON.stringify({token, leave: !!leave, room: room.dataset.room || ""})})
       .then(r => r.json()).then(b => { if (!leave) paint(b.n); }).catch(() => {});
     together.addEventListener("click", () => {
       const on = together.getAttribute("aria-pressed") !== "true";

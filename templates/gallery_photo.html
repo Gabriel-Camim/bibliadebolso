@@ -1,0 +1,22 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Foto {{ index + 1 }} de {{ total }} · {{ a.title }} · bibliadebolso.com{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col gl gl-view">
+  <p class="cr-crumb"><a href="{{ url_for('social.album', album_id=a.id) }}">{{ a.title }}</a> · {{ index + 1 }} de {{ total }}</p>
+  <figure class="gl-figure">
+    <img src="{{ url_for('social.media', media_id=p.media_id) }}" alt="{{ p.caption or 'Foto do álbum ' ~ a.title }}" {% if p.w %}width="{{ p.w }}" height="{{ p.h }}"{% endif %}>
+    <figcaption>{% if p.caption %}<span>{{ p.caption }}</span>{% endif %}<small>Enviada por {% if p.by_handle %}<a href="{{ url_for('social.profile', handle=p.by_handle) }}">{{ p.by_name }}</a>{% else %}{{ p.by_name }}{% endif %}</small></figcaption>
+  </figure>
+  <nav class="gl-nav" aria-label="Fotos do álbum">
+    {% if prev %}<a class="button secondary" href="{{ url_for('social.album_photo', album_id=a.id, media_id=prev) }}" rel="prev" data-key="ArrowLeft">Anterior</a>{% else %}<span></span>{% endif %}
+    {% if next %}<a class="button secondary" href="{{ url_for('social.album_photo', album_id=a.id, media_id=next) }}" rel="next" data-key="ArrowRight">Próxima</a>{% endif %}
+  </nav>
+  {% if can_edit or can_remove %}<div class="gl-photo-act">
+    {% if can_edit %}<form method="post" class="gl-caption"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>Legenda<input name="caption" maxlength="200" value="{{ p.caption }}"></label><button class="button secondary" name="acao" value="legenda">Salvar legenda</button></form>{% endif %}
+    {% if can_remove %}<form method="post" data-confirm="Tirar esta foto do álbum?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" name="acao" value="tirar">Tirar do álbum</button></form>{% endif %}
+  </div>{% endif %}
+</div></section>
+<script nonce="{{ csp_nonce() }}">document.addEventListener('keydown', e => { if (e.target.closest('input, textarea')) return; const a = document.querySelector(`[data-key="${e.key}"]`); if (a) location.href = a.href; });</script>
+{% endblock %}

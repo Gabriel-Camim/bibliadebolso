@@ -1,0 +1,86 @@
+{% extends "_community.html" %}
+{% from 'icons.html' import icon %}
+{% set rail = false %}
+{% block title %}Minha agenda · Eventos · bibliadebolso.com{% endblock %}
+{% block community_head %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endblock %}
+{% block main %}
+{% macro tag(mark) %}<span class="ag-tag ag-{{ mark }}">{{ labels[mark] }}</span>{% endmacro %}
+<section class="ev ag">
+  <p class="ev-back"><a href="{{ url_for('events.index') }}">← Todos os eventos</a></p>
+  <header class="ev-head">
+    <div>
+      <h1>Minha agenda</h1>
+      <p class="lead">Os eventos em que você confirmou presença, marcou interesse ou que você organiza.</p>
+    </div>
+    <a class="button secondary" href="{{ url_for('events.index') }}">{{ icon('search',16) }} Procurar eventos</a>
+  </header>
+
+  {% if invites %}
+  <section class="ag-invites" aria-labelledby="ag-inv-t">
+    <h2 id="ag-inv-t">{{ 'Convite para você' if invites|length == 1 else 'Convites para você' }}</h2>
+    <ul>{% for i in invites %}<li>
+      <a class="ag-inv-main" href="{{ url_for('events.detail', event_id=i.id) }}"><strong>{{ i.title }}</strong>
+        <small>{{ quando(i.starts_at) }} · {{ 'Online' if i.online else i.place }}</small>
+        <small>{{ i.inviters[:2]|join(' e ') }}{% if i.inviters|length > 2 %} e mais {{ i.inviters|length - 2 }}{% endif %} {{ 'convidou' if i.inviters|length == 1 else 'convidaram' }} você</small></a>
+      <form method="post" action="{{ url_for('events.rsvp', event_id=i.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="button primary small" name="status" value="vou">Eu vou</button>
+        <button class="button secondary small" name="status" value="talvez">Tenho interesse</button></form>
+    </li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if next_event %}
+  <a class="ag-next" href="{{ url_for('events.detail', event_id=next_event.id) }}">
+    <span class="ag-next-k">{{ 'Acontecendo agora' if next_event.starts_at <= now else 'Seu próximo evento' }}</span>
+    <strong>{{ next_event.title }}</strong>
+    <span>{{ quando(next_event.starts_at) }} · {{ 'Online' if next_event.online else next_event.place }}</span>
+    {{ tag(next_event.mark) }}
+  </a>
+  {% endif %}
+
+  <div class="ag-layout">
+    <section class="ag-cal" aria-label="Calendário de {{ month_name }} de {{ year }}">
+      <header class="ag-cal-head">
+        <a class="ag-step" href="{{ url_for('events.agenda', mes=prev, filtro=only or none) }}" aria-label="Mês anterior">‹</a>
+        <h2>{{ month_name|capitalize }} <span>{{ year }}</span></h2>
+        <a class="ag-step" href="{{ url_for('events.agenda', mes=next, filtro=only or none) }}" aria-label="Próximo mês">›</a>
+      </header>
+      <table class="ag-grid">
+        <thead><tr>{% for d, full in (('D','domingo'),('S','segunda'),('T','terça'),('Q','quarta'),('Q','quinta'),('S','sexta'),('S','sábado')) %}<th scope="col"><abbr title="{{ full }}">{{ d }}</abbr></th>{% endfor %}</tr></thead>
+        <tbody>{% for week in weeks %}<tr>{% for day, evs in week %}
+          <td{% if day == today %} class="is-today"{% endif %}>{% if day %}{% if evs %}<a href="#dia-{{ day }}" aria-label="Dia {{ day }}: {{ evs|length }} evento{{ '' if evs|length == 1 else 's' }}"><b>{{ day }}</b><span class="ag-dots" aria-hidden="true">{% for e in evs[:3] %}<i class="ag-{{ e.mark }}{{ ' is-off' if e.cancelled }}"></i>{% endfor %}</span></a>{% else %}<span><b>{{ day }}</b></span>{% endif %}{% endif %}</td>
+        {% endfor %}</tr>{% endfor %}</tbody>
+      </table>
+      <ul class="ag-legend" aria-label="Legenda">{% for key in ('vou','talvez','espera','organizo') %}<li><i class="ag-{{ key }}" aria-hidden="true"></i>{{ labels[key] }}</li>{% endfor %}</ul>
+      {% if not is_current %}<p class="ag-today"><a href="{{ url_for('events.agenda', filtro=only or none) }}">Voltar para este mês</a></p>{% endif %}
+    </section>
+
+    <section class="ag-list" aria-label="Eventos de {{ month_name }}">
+      {% if total %}
+      <nav class="ag-filter" aria-label="Filtrar">
+        <a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month)) }}"{% if not only %} aria-current="true"{% endif %}>Todos <span>{{ total }}</span></a>
+        {% for key in ('vou','talvez','espera','organizo') %}{% if counts[key] %}<a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month), filtro=key) }}"{% if only == key %} aria-current="true"{% endif %}>{{ labels[key] }} <span>{{ counts[key] }}</span></a>{% endif %}{% endfor %}
+      </nav>
+      {% endif %}
+      {% if items %}
+      <ol class="ag-days">{% for day, evs in by_day|dictsort %}
+        <li id="dia-{{ day }}"><div class="ag-date{{ ' is-today' if day == today }}"><b>{{ day }}</b><span>{{ weekday(evs[0].starts_at) }}</span></div>
+          <ul>{% for e in evs %}<li class="ag-item{{ ' is-off' if e.cancelled }}{{ ' is-past' if end_of(e) < now }}">
+            <a href="{{ url_for('events.detail', event_id=e.id) }}"><span class="ag-hour">{{ hour(e.starts_at) }}</span>
+              <strong>{{ e.title }}</strong>
+              <small>{% if e.online %}{{ icon('play',13) }} Online{% else %}{{ icon('pin',13) }} {{ e.place }}{% endif %}{% if e.group_name %} · {{ e.group_name }}{% endif %}{% if e.going %} · {{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% endif %}</small></a>
+            <div class="ag-side">{% if e.cancelled %}<span class="ag-tag ag-off">Cancelado</span>{% else %}{{ tag(e.mark) }}{% endif %}
+              {% if not e.cancelled and end_of(e) >= now %}<button type="button" class="ag-share" data-share-sheet data-kind="Evento" data-title="{{ e.title }}" data-text="{{ quando(e.starts_at) }} · {{ 'Online' if e.online else e.place }}" data-message="{{ e.title }}&#10;{{ quando(e.starts_at) }} · {{ 'Online' if e.online else e.place }}&#10;Vamos juntos?" data-url="{{ url_for('events.detail', event_id=e.id) }}" aria-label="Compartilhar {{ e.title }}">{{ icon('share',16) }}</button>{% endif %}</div>
+          </li>{% endfor %}</ul></li>
+      {% endfor %}</ol>
+      {% elif total %}
+      <p class="ag-empty">Nenhum evento com esse filtro em {{ month_name }}.</p>
+      {% else %}
+      <div class="ag-empty"><p><strong>Nada marcado em {{ month_name }}.</strong></p>
+        <p>Quando você confirmar presença ou marcar interesse em um evento, ele aparece aqui.</p>
+        <p><a class="button primary" href="{{ url_for('events.index') }}">Ver eventos no mapa</a></p></div>
+      {% endif %}
+    </section>
+  </div>
+</section>
+{% endblock %}

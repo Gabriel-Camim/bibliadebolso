@@ -160,7 +160,8 @@
     const button = Object.assign(document.createElement("button"), {type: "button", className: "reply-listen"});
     button.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4m4-7v10m4-13v16m4-12v8m4-5v2"/></svg> Ouvir resposta';
     button.addEventListener("click", () => speak(chatId));
-    const tools = Object.assign(document.createElement("div"), {className: "reply-tools"});
-    tools.append(button); last.append(tools);
+    let tools = last.querySelector(".reply-tools");
+    if (!tools) { tools = Object.assign(document.createElement("div"), {className: "reply-tools"}); last.append(tools); }
+    tools.prepend(button);
   }
 })();

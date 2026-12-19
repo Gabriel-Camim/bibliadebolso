@@ -1,19 +1,107 @@
 {% extends "base.html" %}
-{% block title %}Praticar · bibliadebolso.com{% endblock %}
-{% block description %}Quiz do dia, memorização de versículos, trilhas de estudo e grupos de oração para treinar a Palavra em poucos minutos.{% endblock %}
+{% from '_mascots.html' import mascot %}
+{% block title %}Praticar · O Caminho · bibliadebolso.com{% endblock %}
+{% block description %}Caminhe pela Bíblia um versículo por dia, da Galileia aos profetas: complete, monte e guarde de cor a palavra de cada parada. {{ total }} paradas, três minutos, sem conta.{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='praticar.css') }}">
+<link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia-800.webp') }}" media="(max-width:46rem)" fetchpriority="high"><link rel="preload" as="image" type="image/webp" href="{{ url_for('static', filename='colinas-galileia.webp') }}" media="(min-width:46.01rem)" fetchpriority="high">
+{% endblock %}
+{% macro side(href, glyph, title, text) -%}
+  <a class="cw-side-link" href="{{ href }}">{{ icon(glyph, 22) }}<span><b>{{ title }}</b><small>{{ text }}</small></span></a>
+{%- endmacro %}
+{% macro route_item(r) -%}
+  {%- set n = r.end - r.start + 1 %}{% set got = [0, [n, reached - r.start + 1]|min]|max %}
+  {%- set st = 'done' if got >= n else ('now' if r.start <= reached + 1 <= r.end else 'later') %}
+  <li class="{{ st }}"{% if st == 'now' %} aria-current="step"{% endif %}><span class="num" aria-hidden="true">{{ '✓' if st == 'done' else r.number }}</span>
+    <span class="txt"><b>{{ r.name }}</b><small>{{ r.span[:1]|upper }}{{ r.span[1:] }}</small><em>{{ 'Feita' if st == 'done' else (got ~ ' de ' ~ n if st == 'now' else n ~ ' paradas') }}</em></span>
+    {% if st == 'now' %}<i class="bar" aria-hidden="true"><i style="width:{{ (got / n * 100)|round(1) }}%"></i></i>{% endif %}</li>
+{%- endmacro %}
 {% block content %}
-<div class="page-head"><div><span class="tag">{{ icon('target',14) }} Praticar</span><h1>Treine a Palavra</h1>
-  <p>Três jeitos curtos de ficar com a Bíblia na cabeça e no coração.</p></div></div>
-<div class="practice-grid">
-  <a class="practice-card" href="{{ url_for('journey.quiz') }}"><span class="glyph">{{ icon('target',24) }}</span><h2>Quiz do dia</h2><p>Cinco perguntas novas por dia, as mesmas para todo mundo. Compartilhe seu resultado.</p><span class="pill">{{ 'Feito hoje ✓' if quiz_done else 'Novo hoje' }}</span></a>
-  <a class="practice-card" href="{{ url_for('journey.memorize') }}"><span class="glyph">{{ icon('layers',24) }}</span><h2>Memorizar</h2><p>Preencha as lacunas e revise no tempo certo, do jeito que a memória funciona.</p><span class="pill">{{ due ~ ' para revisar' if due else 'Escolha versículos' }}</span></a>
-  <a class="practice-card" href="{{ url_for('journey.moods') }}"><span class="glyph">{{ icon('heart',24) }}</span><h2>Como estou hoje</h2><p>Escolha um sentimento e receba passagens, uma reflexão e um passo pequeno.</p><span class="pill">{{ moods|length }} sentimentos</span></a>
-</div>
-<div class="practice-more">
-  <a class="practice-card" href="{{ url_for('helpme.home') }}"><span class="glyph">{{ icon('compass',22) }}</span><h2>O que estou passando</h2><p>Conte em uma frase e receba um plano de 3 dias com passagens, oração e um passo pequeno.</p></a>
-  <a class="practice-card" href="{{ url_for('prayer.groups') }}"><span class="glyph">{{ icon('heart',22) }}</span><h2>Grupos de oração</h2><p>Pedidos de oração com a família, a célula ou os amigos, só para quem você convida.</p></a>
-  <a class="practice-card" href="{{ url_for('journey.memo_game') }}"><span class="glyph">{{ icon('layers',22) }}</span><h2>Jogos de memorização</h2><p>Relâmpago de 60 segundos, monte o versículo e revele em partes.</p></a>
-  <a class="practice-card" href="{{ url_for('reading_plans.index') }}"><span class="glyph">{{ icon('path',22) }}</span><h2>Trilhas de estudo</h2><p>Caminhos por tema, com uma prática por dia.</p></a>
-  <a class="practice-card" href="{{ url_for('study.index') }}"><span class="glyph">{{ icon('spark',22) }}</span><h2>Estudo guiado</h2><p>Converse com a IA sobre o contexto de qualquer passagem.</p></a>
+<div class="cw" id="cw" data-mood="{{ route.mood }}" data-guest="{{ '1' if guest else '0' }}"{% if autostart %} data-autostart="1"{% endif %}
+     data-static="{{ url_for('static', filename='') }}" data-sound-src="{{ url_for('static', filename='sound.js') }}">
+  <script type="application/json" id="cw-data">{{ {"stops": stops, "routes": routes, "state": state, "pals": pals, "icons": icons, "today": today}|tojson }}</script>
+
+  <header class="cw-hero">
+    <div class="cw-paint" aria-hidden="true"></div>
+    <div class="cw-hero-in">
+      <img class="cw-sheep" id="cw-sheep" src="{{ url_for('static', filename='personagens/ovelha-passo-1.webp') }}" alt="" width="344" height="300">
+      <h1 id="cw-title">{{ hero.title }}</h1>
+      <p class="cw-lead" id="cw-lead">{{ hero.lead }}</p>
+      <button class="cw-go" id="cw-go" type="button" data-action="{{ hero.action }}"><span id="cw-go-label">{{ hero.go }}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <span class="cw-go-note" id="cw-note">{{ hero.note }}</span>
+      <noscript><p class="cw-lead">A caminhada precisa de JavaScript. Enquanto isso, o <a href="{{ url_for('journey.quiz') }}">quiz do dia</a> e a <a href="{{ url_for('journey.memorize') }}">memorização</a> funcionam.</p></noscript>
+    </div>
+  </header>
+
+  <div class="cw-layout">
+    <aside class="cw-aside" aria-labelledby="cw-today-title">
+      <div class="cw-today" id="cw-today">
+        <h2 id="cw-today-title">Caminhada de hoje</h2>
+      </div>
+    </aside>
+
+    <div class="cw-mapcol">
+      <section class="cw-routes" aria-labelledby="cw-routes-title">
+        <div class="cw-routes-head"><h2 id="cw-routes-title">O caminho inteiro</h2><span id="cw-total">{{ ('Parada ' ~ (reached + 1) ~ ' de ' ~ total) if reached >= 0 else (total ~ ' paradas no caminho') }}</span></div>
+        <ol class="cw-rlist" id="cw-rlist">{% for r in routes %}{{ route_item(r) }}{% endfor %}</ol>
+      </section>
+
+      <section class="cw-map" aria-labelledby="cw-map-title">
+        <div class="cw-map-head"><div><h2 id="cw-map-title">{{ route.name }}</h2><small id="cw-map-span">Rota {{ route.number }} de {{ routes|length }} · {{ routes[route.number - 1].span[:1]|upper }}{{ routes[route.number - 1].span[1:] }}</small></div><span id="cw-map-count">{{ [0, reached - route.start + 1]|max }} de {{ stop_count }} paradas</span></div>
+        <div class="cw-meter" aria-hidden="true"><i id="cw-meter"></i></div>
+        <div class="cw-board" id="cw-board">
+          <ol class="cw-fallback">
+            {% for s in route_stops %}<li><b>{{ s.name }}</b> · {{ s.scene }}</li>{% endfor %}
+          </ol>
+        </div>
+      </section>
+
+      <section class="cw-block" aria-labelledby="cw-stones-title">
+        <h2 id="cw-stones-title">Pedras de memória</h2>
+        <p class="cw-sub">Cada parada deixa uma pedra com o versículo de lá. Quando ela junta poeira, o versículo volta na sua próxima caminhada, no dia certo para não esquecer.</p>
+        <div id="cw-stones"><p class="cw-empty">Nenhuma pedra ainda. A primeira fica em Nazaré, depois da sua primeira caminhada.</p></div>
+      </section>
+
+      <section class="cw-block" aria-labelledby="cw-pals-title">
+        <h2 id="cw-pals-title">Companheiros de viagem</h2>
+        <p class="cw-sub">Os bichos do site aparecem nas paradas onde a Bíblia fala deles e seguem com você. Quase todos trazem uma ajuda pequena para a caminhada{% if company_note %}; {{ company_note }}{% endif %}.</p>
+        <div class="cw-pals" id="cw-pals">
+          {% for slug, p in pals.items() %}
+          <div class="cw-pal" data-pal="{{ slug }}">{{ mascot(slug, 64, locked=True) }}<div><b>{{ p.name }}</b><small>{{ p.help or 'Só companhia: anda junto, sem mudar nada na caminhada.' }}</small></div></div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="cw-block" aria-labelledby="cw-side-title">
+        <h2 id="cw-side-title">À beira do caminho</h2>
+        <p class="cw-sub">Para quando você quer parar um pouco, sem andar no mapa.</p>
+        <nav class="cw-side" aria-label="Outras práticas">
+          {{ side(url_for('journey.moods'), 'heart', 'Parar na fonte', 'Como estou hoje: diga como você está e receba passagens para isso.') }}
+          {{ side('/momento', 'compass', 'O que estou passando', 'Uma situação difícil, passagens e uma oração curta.') }}
+          {{ side(url_for('journey.memo_game'), 'flame', 'Fogueira: jogos livres', 'Relâmpago, monte o versículo e revele em partes.') }}
+          {{ side(url_for('journey.quiz'), 'check', 'Quiz do dia', 'Cinco perguntas, as mesmas para todo mundo hoje.') }}
+          {{ side(url_for('journey.memorize'), 'layers', 'Revisar o baralho', 'Todos os versículos que você guardou, no dia certo de cada um.') }}
+          {{ side(url_for('reading_plans.index'), 'book', 'Trilhas de estudo', 'Um tema por vários dias, com pergunta e prática.') }}
+          {{ side('/estudar/' ~ study_verse, 'chat', 'Conversar sobre a parada', 'Estudo guiado com IA a partir de ' ~ study_ref ~ '.') }}
+          {{ side(url_for('prayer.groups'), 'users', 'Caminhar em grupo', 'Grupos de oração com quem está no mesmo caminho.') }}
+        </nav>
+      </section>
+    </div>
+  </div>
+
+  <div class="cw-session" id="cw-session" role="dialog" aria-modal="true" aria-label="Caminhada" hidden>
+    <div class="cw-s-top">
+      <button class="cw-icon" id="cw-close" type="button" aria-label="Sair da caminhada"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="cw-trail" id="cw-trail" aria-hidden="true"></div>
+      <button class="cw-icon" id="cw-sound" type="button" aria-pressed="false" aria-label="Som desligado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w1" d="M16.5 9a4 4 0 0 1 0 6"/><path class="x" d="M17 9l4 6M21 9l-4 6"/></svg></button>
+    </div>
+    <p class="visually-hidden" id="cw-progress" aria-live="polite"></p>
+    <div class="cw-stage" id="cw-stage"></div>
+    <div class="cw-feedback" id="cw-fb"><div class="cw-fb-in"><div class="cw-fb-msg" id="cw-fb-msg" role="status"></div><button class="cw-btn cw-primary" id="cw-fb-next" type="button">Continuar</button></div></div>
+    <div class="cw-toast" id="cw-toast" role="status"></div>
+  </div>
+
+  {% for slug in pals %}<template id="cw-m-{{ slug }}">{{ mascot(slug, 64, lit=True) }}</template>{% endfor %}
 </div>
 {% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='praticar.js') }}"></script>{% endblock %}

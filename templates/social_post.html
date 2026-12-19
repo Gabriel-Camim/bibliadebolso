@@ -6,13 +6,17 @@
 <section class="sp">
   
   <div class="sp-col">
+    <h1 class="visually-hidden">Publicação de {{ p.author }}</h1>
     <p class="sp-back">{% if p.group_slug %}<a href="{{ url_for('social.group', slug=p.group_slug) }}">← {{ p.group_name }}</a>{% else %}<a href="{{ url_for('social.feed') }}">← Comunidade</a>{% endif %}</p>
     {{ card(p, reasons, full=True) }}
     <section id="comentarios" class="sp-comments" aria-label="Comentários">
       <h2>Comentários</h2>
       {% for c in comments %}<div class="sp-comment">{{ avatar(c.user_id, c.name, c.av, 'sm') }}<div><a class="sp-name" href="{{ url_for('social.profile', handle=c.handle) if c.handle else '#' }}">{{ c.name }}</a> <span class="sp-meta">{{ c.created|ago }}</span>
         <p>{{ c.body }}</p></div>
-        {% if g.user and (g.user.id == c.user_id or g.user.id == p.user_id or can_moderate) %}<form method="post" action="{{ url_for('social.delete_comment', comment_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" aria-label="Apagar comentário">Apagar</button></form>{% endif %}</div>
+        {% if g.user and (g.user.id == c.user_id or g.user.id == p.user_id or can_moderate) %}<form method="post" action="{{ url_for('social.delete_comment', comment_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn" aria-label="Apagar comentário">Apagar</button></form>
+        {% elif g.user %}<details class="sp-more"><summary aria-label="Denunciar comentário">⋯</summary><form method="post" action="{{ url_for('social.flag', kind='comment', target_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <strong>Denunciar comentário</strong><select name="reason" aria-label="Motivo">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+          <input name="note" maxlength="300" placeholder="Quer explicar? (opcional)" aria-label="Explicação"><button class="button secondary">Enviar denúncia</button></form></details>{% endif %}</div>
       {% else %}<p class="sp-empty">Seja o primeiro a comentar.</p>{% endfor %}
       {% if g.user %}<form method="post" action="{{ url_for('social.comment', post_id=p.id) }}" class="sp-comment-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label class="visually-hidden" for="cbody">Seu comentário</label><textarea id="cbody" name="body" rows="2" maxlength="500" placeholder="Escreva um comentário com carinho…" required></textarea><button class="button primary">Comentar</button></form>

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Convite para a comunidade · bibliadebolso.com{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="age">
+  {% if not invite %}
+  <h1>Este convite não vale mais</h1>
+  <p>O link pode ter sido desativado ou digitado errado. Peça um novo a quem te convidou.</p>
+  <p><a class="button primary" href="{{ url_for('journey.hoje') }}">Ir para o Hoje</a></p>
+  {% elif open %}
+  <h1>A comunidade já está aberta</h1>
+  <p>Não precisa mais de convite. Entre e encontre seus amigos.</p>
+  <p><a class="button primary" href="{{ url_for('social.feed') }}">Abrir a comunidade</a></p>
+  {% elif already %}
+  <h1>Você já está no beta</h1>
+  <p>Obrigado por testar a comunidade com a gente.</p>
+  <p><a class="button primary" href="{{ url_for('social.feed') }}">Abrir a comunidade</a></p>
+  {% elif not usable %}
+  <h1>Este convite já foi usado por todo mundo</h1>
+  <p>Todas as vagas deste link foram preenchidas. Peça um novo a quem te convidou.</p>
+  {% else %}
+  <span class="tag">Beta fechado</span>
+  <h1>Você foi convidado para a comunidade</h1>
+  <p>Amigos, grupos, igrejas, eventos, oração e o versículo do dia vividos juntos. Estamos testando com poucas pessoas antes de abrir para todos, e a sua opinião vai moldar o que vem.</p>
+  <p class="age-note">A comunidade é para quem tem 16 anos ou mais. Você pode sair do beta quando quiser, pelo aviso do beta no topo da comunidade.</p>
+  {% if g.user %}
+  <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary">Entrar no beta</button></form>
+  {% else %}
+  <p class="btn-row"><a class="button primary" href="{{ url_for('accounts.signup', next=request.path) }}">Criar conta e entrar</a>
+    <a class="button secondary" href="{{ url_for('accounts.login', next=request.path) }}">Já tenho conta</a></p>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}

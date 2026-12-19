@@ -16,12 +16,21 @@
         <label class="check"><input type="radio" name="mode" value="online" {{ 'checked' if v.mode == 'online' }} data-mode> <span><strong>Online.</strong> Culto, aula ou estudo pela internet, com transmissão ao vivo.</span></label>
       </fieldset>
       <label>Título<input name="title" value="{{ v.title }}" maxlength="90" required placeholder="Ex.: Estudo bíblico de Romanos"></label>
+      {% if groups %}<label>Organizado por<select name="group"><option value="">Por mim ({{ g.user.name.split(' ')[0] }})</option>{% for gr in groups %}<option value="{{ gr.slug }}" {{ 'selected' if v.group == gr.slug }}>{{ gr.name }}</option>{% endfor %}</select>
+        <small class="ev-hint">Em nome de uma igreja ou grupo, a equipe toda pode editar e o evento aparece na página deles.</small></label>{% endif %}
       <label>Tipo<select name="category">{% for k, label in categories.items() %}<option value="{{ k }}" {{ 'selected' if v.category == k }}>{{ label }}</option>{% endfor %}</select></label>
       <div class="ev-row">
         <label>Data<input type="date" name="date" value="{{ v.date }}" required></label>
         <label>Início<input type="time" name="time" value="{{ v.time }}" required></label>
         <label>Término (opcional)<input type="time" name="end_time" value="{{ v.end_time }}"></label>
       </div>
+      {% if not editing %}<fieldset class="ev-repeat"><legend>Repete?</legend>
+        <div class="ev-row"><label>Frequência<select name="repeat" data-ev-repeat>{% for k, label in repeats.items() %}<option value="{{ k }}" {{ 'selected' if v.repeat == k }}>{{ label }}</option>{% endfor %}</select></label>
+        <label data-ev-repeat-count {% if not v.repeat %}hidden{% endif %}>Quantas datas<input type="number" name="repeat_count" min="2" max="{{ max_repeat }}" value="{{ v.repeat_count or 4 }}"></label></div>
+        <small class="ev-hint">Cria uma data para cada vez, até {{ max_repeat }}. Cada data tem a própria lista de presença e lembrete.</small></fieldset>
+      {% elif editing.series_id %}<fieldset class="ev-repeat"><legend>Este evento se repete</legend>
+        <label class="check"><input type="radio" name="serie" value="esta" checked> <span>Mudar só esta data</span></label>
+        <label class="check"><input type="radio" name="serie" value="proximas"> <span>Mudar esta e as próximas (título, local, vagas e o resto; as datas ficam)</span></label></fieldset>{% endif %}
       <label>Descrição<textarea name="description" rows="5" maxlength="2000" placeholder="O que vai acontecer, quem pode participar, o que levar…">{{ v.description }}</textarea></label>
       <label data-online-only hidden>Link da transmissão (YouTube ou Vimeo; pode colocar depois)<input name="live_url" type="url" value="{{ v.live_url }}" placeholder="https://youtube.com/live/…"></label>
       <label data-presencial>Bairro e cidade (aparece para todos)<input name="place" value="{{ v.place }}" maxlength="80" required placeholder="Ex.: Centro, Joinville"></label>
@@ -30,7 +39,8 @@
         <label class="check"><input type="radio" name="privacy" value="todos" {{ 'checked' if v.privacy != 'confirmados' }}> <span><strong>Todos.</strong> Bom para igrejas e eventos abertos.</span></label>
         <label class="check"><input type="radio" name="privacy" value="confirmados" {{ 'checked' if v.privacy == 'confirmados' }}> <span><strong>Só quem confirmar presença.</strong> Os outros veem apenas a região no mapa. Bom para encontros em casa.</span></label>
       </fieldset>
-      <label>Limite de vagas (opcional)<input name="capacity" value="{{ v.capacity }}" inputmode="numeric" placeholder="Sem limite"></label>
+      <label>Limite de vagas (opcional)<input name="capacity" value="{{ v.capacity }}" inputmode="numeric" placeholder="Sem limite">
+        <small class="ev-hint">Quando as vagas acabam, quem quiser entra numa lista de espera e é chamado por ordem se alguém desistir.</small></label>
     </div>
     <div class="ev-pick" data-presencial>
       <div class="ev-search"><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="button secondary" data-ev-go>{{ icon('search',16) }}<span>Buscar</span></button></div>

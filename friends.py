@@ -56,7 +56,8 @@ def init_friends(db):
         CREATE INDEX IF NOT EXISTS notifications_user ON notifications(user_id, id DESC);
     """)
     have = {r["name"] for r in db.execute("PRAGMA table_info(social_prefs)")}
-    for column, ddl in (("birthdate", "TEXT"), ("birthday_visibility", "TEXT NOT NULL DEFAULT 'amigos'"), ("cover_media", "TEXT")):
+    for column, ddl in (("birthdate", "TEXT"), ("birthday_visibility", "TEXT NOT NULL DEFAULT 'amigos'"), ("cover_media", "TEXT"),
+                        ("share_today", "INTEGER NOT NULL DEFAULT 1")):
         if column not in have:
             db.execute(f"ALTER TABLE social_prefs ADD COLUMN {column} {ddl}")
 
@@ -118,11 +119,11 @@ def mutual_count(db, x, y):
 def prefs(db, user_id):
     row = db.execute("SELECT * FROM social_prefs WHERE user_id=?", (user_id,)).fetchone()
     return dict(row) if row else {"user_id": user_id, "who_can_request": "todos", "friends_list": "amigos", "allow_followers": 0,
-                                  "birthdate": None, "birthday_visibility": "amigos", "cover_media": None}
+                                  "birthdate": None, "birthday_visibility": "amigos", "cover_media": None, "share_today": 1}
 
 
 def set_pref(db, user_id, column, value):
-    assert column in {"birthdate", "birthday_visibility", "cover_media"}
+    assert column in {"birthdate", "birthday_visibility", "cover_media", "share_today"}
     with db:
         db.execute("INSERT OR IGNORE INTO social_prefs(user_id) VALUES(?)", (user_id,))
         db.execute(f"UPDATE social_prefs SET {column}=? WHERE user_id=?", (value, user_id))
@@ -198,9 +199,29 @@ _PERSON = """SELECT u.id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, 
              FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.disabled=0"""
 
 
+_suggest_cache = {}
+SUGGEST_TTL = 180
+
+
 def suggestions(db, me, limit=SUGGESTIONS):
-    """Pessoas que talvez você conheça: amigos de amigos (por amigos em comum), depois quem está nas suas comunidades e,
-    por fim, quem tem perfil não privado na mesma igreja ou cidade. Cada uma vem com o motivo."""
+    """Pessoas que talvez você conheça. O cálculo (amigos de amigos) é o mais caro da comunidade, então fica guardado
+    por alguns minutos por pessoa; quem virou amigo, recebeu pedido, foi bloqueado ou dispensado sai na hora (filtro barato)."""
+    from flask import current_app
+    hit = _suggest_cache.get(me)
+    if hit and hit[0] > time.monotonic() and not current_app.config.get("TESTING"):
+        gone = {r[0] for r in db.execute("""SELECT f FROM friend_edges WHERE u=:me
+                  UNION SELECT CASE WHEN a=:me THEN b ELSE a END FROM friendships WHERE (a=:me OR b=:me) AND status='pendente'
+                  UNION SELECT blocked_id FROM user_blocks WHERE blocker_id=:me UNION SELECT blocker_id FROM user_blocks WHERE blocked_id=:me
+                  UNION SELECT target_id FROM suggestion_dismissals WHERE user_id=:me""", {"me": me})}
+        return _people(db, [x for x in hit[1] if x["id"] not in gone][:limit])
+    out = _compute_suggestions(db, me, max(limit, SUGGESTIONS))
+    if len(_suggest_cache) > 5000:
+        _suggest_cache.clear()
+    _suggest_cache[me] = (time.monotonic() + SUGGEST_TTL, out)
+    return _people(db, out[:limit])
+
+
+def _compute_suggestions(db, me, limit):
     excluded = """SELECT f FROM friend_edges WHERE u=:me
                   UNION SELECT CASE WHEN a=:me THEN b ELSE a END FROM friendships WHERE (a=:me OR b=:me) AND status='pendente'
                   UNION SELECT blocked_id FROM user_blocks WHERE blocker_id=:me
@@ -216,7 +237,7 @@ def suggestions(db, me, limit=SUGGESTIONS):
         seen.add(r["id"])
     if len(out) < limit:
         for r in db.execute(f"""SELECT m2.user_id AS id, min(g.name) AS gname FROM group_members m1 JOIN group_members m2 ON m2.group_id=m1.group_id
-                                JOIN groups g ON g.id=m1.group_id AND g.hidden=0 JOIN users u ON u.id=m2.user_id AND u.disabled=0
+                                JOIN groups g ON g.id=m1.group_id AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles) JOIN users u ON u.id=m2.user_id AND u.disabled=0
                                 WHERE m1.user_id=:me AND m2.user_id NOT IN ({excluded}) GROUP BY m2.user_id LIMIT 40""", {"me": me}):
             if r["id"] not in seen:
                 out.append({"id": r["id"], "reason": f"Também está em {r['gname']}", "mutual": 0})
@@ -234,7 +255,7 @@ def suggestions(db, me, limit=SUGGESTIONS):
                 if r["id"] not in seen:
                     out.append({"id": r["id"], "reason": label, "mutual": 0})
                     seen.add(r["id"])
-    return _people(db, out[:limit])
+    return out[:limit]
 
 
 def _people(db, items):
@@ -345,6 +366,8 @@ def block(handle):
             db.execute("DELETE FROM friendships WHERE a=? AND b=?", (a, b))
             db.execute("DELETE FROM follows WHERE (follower_id=? AND target_id=?) OR (follower_id=? AND target_id=?)", (me["id"], other, other, me["id"]))
             db.execute("DELETE FROM notifications WHERE (user_id=? AND actor_id=?) OR (user_id=? AND actor_id=?)", (me["id"], other, other, me["id"]))
+            # Convites para eventos entre os dois também somem: bloquear encerra todo contato.
+            db.execute("DELETE FROM event_invites WHERE (from_id=? AND to_id=?) OR (from_id=? AND to_id=?)", (me["id"], other, other, me["id"]))
     flash("Desbloqueado." if have else "Bloqueado. Vocês não veem mais as publicações um do outro.")
     return redirect(url_for("friends.friends_page", aba="bloqueados") if have else url_for("social.feed"), code=303)
 
@@ -398,9 +421,16 @@ def friend_list(handle):
 
 
 KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de amizade", "comentario": "comentou sua publicação",
-             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido",
+             "amem": "disse Amém à sua publicação", "orei": "orou pelo seu pedido", "oracao_respondida": "contou que o pedido pelo qual você orou foi respondido",
              "grupo_pedido": "pediu para entrar no grupo", "grupo_aceito": "aceitou você no grupo", "grupo_dono": "passou para você a responsabilidade pelo grupo",
-             "curso_concluido": "concluiu o seu curso"}
+             "curso_concluido": "concluiu o seu curso",
+             "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
+             "igreja_cargo": "registrou o seu cargo na igreja",
+             "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
+             "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
+             "denuncia_ok": "A equipe analisou a sua denúncia e retirou o conteúdo. Obrigado por cuidar da comunidade.",
+             "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
+             "hoje_amem": "disse Amém à sua reflexão de hoje"}
 
 
 @bp.get("/comunidade/avisos")
@@ -409,8 +439,10 @@ def notifications_page():
     gate()
     db = get_db()
     me = current_user()
-    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name FROM notifications n
-                         LEFT JOIN groups gr ON n.kind LIKE 'grupo%' AND gr.id=n.ref
+    rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
+                         ev.title AS event_title FROM notifications n
+                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
+                         LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT 60""", (me["id"],)).fetchall()
     items = [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]
@@ -424,13 +456,17 @@ def birthdays(db, me, days=7):
     """Amigos que fazem aniversário nos próximos dias (só quem mostra o dia aos amigos)."""
     from datetime import date, timedelta
     today = date.today()
-    rows = db.execute(f"""{_PERSON} AND u.id IN (SELECT f FROM friend_edges WHERE u=?)""", (me,)).fetchall()
+    # uma consulta só: amigos que mostram o aniversário, já com a data (antes era uma ida ao banco por amigo)
+    rows = db.execute(f"""{_PERSON} AND u.id IN (SELECT e.f FROM friend_edges e JOIN social_prefs sp ON sp.user_id=e.f
+                                                  WHERE e.u=? AND sp.birthdate IS NOT NULL AND sp.birthday_visibility='amigos')""", (me,)).fetchall()
+    born_of = {r[0]: r[1] for r in db.execute("""SELECT sp.user_id, sp.birthdate FROM social_prefs sp JOIN friend_edges e ON e.f=sp.user_id
+                                                  WHERE e.u=? AND sp.birthdate IS NOT NULL AND sp.birthday_visibility='amigos'""", (me,))}
     out = []
     for r in rows:
-        p = prefs(db, r["id"])
-        if not p["birthdate"] or p["birthday_visibility"] != "amigos":
+        try:
+            born = date.fromisoformat(born_of.get(r["id"]) or "")
+        except ValueError:
             continue
-        born = date.fromisoformat(p["birthdate"])
         for ahead in range(days):
             day = today + timedelta(days=ahead)
             if (day.month, day.day) == (born.month, born.day):
@@ -476,7 +512,7 @@ def age_page():
     return render_template("social_age.html", blocked=False, error=error, next_url=target, min_age=MIN_AGE)
 
 
-_AGE_FREE = {"friends.age_page", "social.media", "social.media_mini", "social.photo"}
+_AGE_FREE = {"friends.age_page", "social.hoje_part", "social.media", "social.media_mini", "social.photo"}
 
 
 @bp.before_app_request          # roda depois de accounts.load_account (o blueprint de contas é registrado antes)
@@ -525,6 +561,9 @@ def me_card():
     user = current_user()
     if not user:
         return None
+    if "_cm_me" not in g and "profile_av" in user:
+        g._cm_me = {"user_id": user["id"], "name": user["profile_name"] or user["name"] or "Você",
+                    "handle": user["profile_handle"], "avatar_version": user["profile_av"] or 0}
     if "_cm_me" not in g:
         r = get_db().execute("""SELECT COALESCE(NULLIF(display_name,''),?) AS name, handle, avatar_version
                                 FROM user_profiles WHERE user_id=?""", (user["name"], user["id"])).fetchone()
