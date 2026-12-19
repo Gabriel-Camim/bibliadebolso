@@ -177,4 +177,4 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Celular.** Barra do topo e barra de abas sem `backdrop-filter` abaixo de 48rem (cor opaca do tema). O desfoque era redesenhado a cada quadro da rolagem.
 - **Salvar publicação** sem recarregar (`data-save` em `_post.html`, tratado em `static/social.js`).
 - Ainda por fazer (maior ganho restante): juntar as ~20 leituras avulsas do perfil (`social.profile`) e da página de grupo, a moldura da comunidade (`_community.html`) em uma leitura só, e carregar o MapLibre (1 MB) só quando o mapa aparece.
-- **Medir a produção.** Com a conta do dono aberta, toda página devolve o cabeçalho `Server-Timing` (`app;dur=` tempo do servidor em ms e `db` com as idas ao banco remoto). Aparece na aba Rede do navegador; ninguém além do dono recebe.
+- **Medir a produção.** Com a conta do dono aberta, toda página devolve o cabeçalho `Server-Timing` (`app;dur=` tempo do servidor em ms e `db` com as idas ao banco remoto). Aparece na aba Rede do navegador; ninguém além do dono recebe. Na homologação (`HOMOLOGACAO=1`) qualquer conta aberta recebe, porque lá não há login do Google.
