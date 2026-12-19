@@ -2,6 +2,22 @@
 (() => {
   const csrf = () => (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
 
+  // Salvar para depois sem recarregar a página (e sem perder a posição da rolagem).
+  document.addEventListener("submit", async event => {
+    const form = event.target.closest("[data-save]");
+    if (!form) return;
+    event.preventDefault();
+    const button = form.querySelector("button");
+    try {
+      const r = await fetch(form.action, {method: "POST", headers: {Accept: "application/json", "X-CSRF-Token": csrf()}});
+      if (!r.ok) throw Error();
+      const j = await r.json(), label = j.saved ? "Tirar dos salvos" : "Salvar para depois";
+      button.setAttribute("aria-pressed", j.saved ? "true" : "false");
+      button.setAttribute("aria-label", label);
+      button.title = label;
+    } catch { form.submit(); }
+  });
+
   document.addEventListener("submit", async event => {
     const form = event.target.closest("[data-like]");
     if (!form) return;

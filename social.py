@@ -15,7 +15,7 @@ from flask import Blueprint, abort, flash, jsonify, redirect, render_template, r
 import corpus
 from accounts import _is_owner, current_user, login_required
 from community import REPORT_REASONS, gate, report
-from core import get_db
+from core import get_db, query_many
 import panel
 import friends
 import group_setup
@@ -282,7 +282,7 @@ def save_avatar(db, user_id, upload):
         db.execute("""INSERT INTO user_avatars(user_id,mime,data_b64,updated_at) VALUES(?,?,?,?)
                       ON CONFLICT(user_id) DO UPDATE SET mime=excluded.mime,data_b64=excluded.data_b64,updated_at=excluded.updated_at""",
                    (user_id, mime, base64.b64encode(data).decode(), _now()))
-        db.execute("UPDATE user_profiles SET avatar_version=avatar_version+1, updated_at=? WHERE user_id=?", (_now(), user_id))
+        db.execute("UPDATE user_profiles SET avatar_version=MAX(avatar_version+1, ?), updated_at=? WHERE user_id=?", (_now(), _now(), user_id))
 
 
 # ───────── vídeo por link
@@ -345,12 +345,14 @@ def _mark_pins(db, user, rows):
     if not rows:
         return rows
     ids = [r["id"] for r in rows]
-    pins = {}
-    for r in db.execute(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids):
-        pins.setdefault(r["post_id"], set()).add(r["scope"])
-    staff_of = set()
+    reads = [(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids)]
     if user:
-        staff_of = {r["group_id"] for r in db.execute("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],))}
+        reads.append(("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],)))
+    got = query_many(db, reads)
+    pins = {}
+    for r in got[0]:
+        pins.setdefault(r["post_id"], set()).add(r["scope"])
+    staff_of = {r["group_id"] for r in got[1]} if user else set()
     owner = bool(user and _is_owner(user))
     for r in rows:
         r["pins"] = pins.get(r["id"], set())
@@ -379,21 +381,27 @@ def _decorate(db, rows):
         return rows
     ids = [r["id"] for r in rows]
     marks = ",".join("?" * len(ids))
+    prayer_ids = [r["id"] for r in rows if r["kind"] == "oracao"]
+    pm = ",".join("?" * len(prayer_ids))
+    # As três leituras viajam juntas ao banco remoto (uma ida em vez de três).
+    reads = [(f"SELECT post_id, media_id, m.w, m.h FROM post_media pm JOIN media m ON m.id=pm.media_id WHERE post_id IN ({marks}) ORDER BY pos", ids),
+             (f"""SELECT c.post_id, c.id, c.body, c.user_id, u.name FROM post_comments c JOIN users u ON u.id=c.user_id
+                  WHERE c.hidden=0 AND c.id IN (SELECT id FROM post_comments c2 WHERE c2.post_id=c.post_id AND c2.hidden=0 ORDER BY id DESC LIMIT 2)
+                  AND c.post_id IN ({marks}) ORDER BY c.id""", ids)]
+    if prayer_ids:
+        reads.append((f"""SELECT l.post_id, l.user_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.avatar_version AS av, pr.handle
+                          FROM post_likes l JOIN users u ON u.id=l.user_id LEFT JOIN user_profiles pr ON pr.user_id=l.user_id
+                          WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids))
+    got = query_many(db, reads)
     photos = {}
-    for r in db.execute(f"SELECT post_id, media_id, m.w, m.h FROM post_media pm JOIN media m ON m.id=pm.media_id WHERE post_id IN ({marks}) ORDER BY pos", ids):
+    for r in got[0]:
         photos.setdefault(r["post_id"], []).append({"id": r["media_id"], "w": r["w"], "h": r["h"]})
     recent = {}
-    for r in db.execute(f"""SELECT c.post_id, c.id, c.body, c.user_id, u.name FROM post_comments c JOIN users u ON u.id=c.user_id
-                            WHERE c.hidden=0 AND c.id IN (SELECT id FROM post_comments c2 WHERE c2.post_id=c.post_id AND c2.hidden=0 ORDER BY id DESC LIMIT 2)
-                            AND c.post_id IN ({marks}) ORDER BY c.id""", ids):
+    for r in got[1]:
         recent.setdefault(r["post_id"], []).append(dict(r))
     prayed = {}
-    prayer_ids = [r["id"] for r in rows if r["kind"] == "oracao"]
     if prayer_ids:
-        pm = ",".join("?" * len(prayer_ids))
-        for r in db.execute(f"""SELECT l.post_id, l.user_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.avatar_version AS av, pr.handle
-                                FROM post_likes l JOIN users u ON u.id=l.user_id LEFT JOIN user_profiles pr ON pr.user_id=l.user_id
-                                WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids):
+        for r in got[2]:
             if len(prayed.setdefault(r["post_id"], [])) < 6:
                 prayed[r["post_id"]].append(dict(r))
     for r in rows:
@@ -795,22 +803,31 @@ def profile(handle):
     tab = request.args.get("aba") if request.args.get("aba") in ("sobre", "amigos", "fotos", "conquistas") else "publicacoes"
     import achievements
     journey_box = achievements.public_showcase(db, person["user_id"], user) if open_profile or (user and user["id"] == person["user_id"]) else None
-    counts = db.execute("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
-                           (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (person["user_id"],) * 3).fetchone()
-    following = bool(user and db.execute("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (user["id"], person["user_id"])).fetchone())
-    groups = db.execute("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
-                           AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
-                           ORDER BY g.name LIMIT 12""", (person["user_id"], user["id"] if user else 0)).fetchall()
+    # Contagens, "sigo?", grupos, total de amigos e data de entrada viajam juntos ao banco remoto (uma ida em vez de cinco).
+    pid, vid = person["user_id"], (user["id"] if user else 0)
+    got = query_many(db, [
+        ("""SELECT (SELECT count(*) FROM follows WHERE target_id=?) AS followers, (SELECT count(*) FROM follows WHERE follower_id=?) AS following,
+            (SELECT count(*) FROM posts WHERE user_id=? AND hidden=0 AND as_page=0) AS posts""", (pid,) * 3),
+        ("SELECT 1 FROM follows WHERE follower_id=? AND target_id=?", (vid, pid)),
+        ("""SELECT g.name, g.slug, g.kind FROM group_members m JOIN groups g ON g.id=m.group_id WHERE m.user_id=? AND g.hidden=0 AND g.id NOT IN (SELECT group_id FROM church_profiles)
+            AND (g.privacy='publica' OR EXISTS (SELECT 1 FROM group_members v WHERE v.group_id=g.id AND v.user_id=?))
+            ORDER BY g.name LIMIT 12""", (pid, vid)),
+        ("SELECT count(*) FROM friend_edges WHERE u=?", (pid,)),
+        ("SELECT created_at FROM users WHERE id=?", (pid,))])
+    counts = got[0].fetchone()
+    following = bool(user and got[1].fetchone())
+    groups = got[2].fetchall()
+    friend_total = got[3].fetchone()[0]
+    since = got[4].fetchone()["created_at"]
     relation = friends.state(db, user["id"], person["user_id"]) if user else "nenhum"
     rules = friends.prefs(db, person["user_id"])
     social = {"relation": relation, "mutual": friends.mutual_count(db, user["id"], person["user_id"]) if user and relation != "eu" else 0,
-              "friends": db.execute("SELECT count(*) FROM friend_edges WHERE u=?", (person["user_id"],)).fetchone()[0],
+              "friends": friend_total,
               "list_ok": friends.can_see_list(db, person["user_id"], user), "followers_on": bool(rules["allow_followers"])}
     birthday = None
     if rules["birthdate"] and rules["birthday_visibility"] == "amigos" and (relation in ("amigos", "eu")):
         b = rules["birthdate"]
         birthday = f"{int(b[8:10])} de {('janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro')[int(b[5:7]) - 1]}"
-    since = db.execute("SELECT created_at FROM users WHERE id=?", (person["user_id"],)).fetchone()["created_at"]
     posts, more, people, photos, pinned, albums = [], None, [], [], [], []
     if tab == "publicacoes":
         before = request.args.get("antes", type=int)

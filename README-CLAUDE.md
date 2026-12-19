@@ -168,3 +168,12 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Denúncia entra na fila da moderação (`kind='story'`); 3 pessoas diferentes tiram do ar até a análise. Vale a porta de 12 anos, o beta fechado e a suspensão.
 - O cartão do story é sempre 9:16 e as medidas do texto seguem a largura dele (`cqw`), então editor e visualizador mostram a mesma coisa em qualquer tela. **Não testado em aparelho de verdade**: câmera, pinça e teclado do celular foram conferidos só com câmera simulada no Chromium.
 - Limite de 20 stories por dia. Tabelas: `stories`, `story_views`, `story_amens` (SCHEMA_VERSION 45; a 45 acrescenta `stories.layout`).
+
+## Navegação leve (comunidade, perfil e conta)
+
+- **Fotos de perfil ficam no navegador.** `/avatar/<id>?v=` e `/comunidade/foto/<id>?v=` mantêm o `Cache-Control: private, max-age=86400` (antes o `response_headers` de `app.py` trocava por `no-store` e cada rosto era pedido de novo, com uma ida ao banco, em toda página). Trocar a foto muda o `?v=`.
+- **Pré-carregamento na comunidade e nos eventos.** As regras de `speculationrules` em `templates/base.html` agora cobrem feed, amigos, lista de grupos, perfis, publicações e eventos. Ficam de fora os endereços cujo GET muda algo (avisos, mensagens, stories e a página de um grupo marcam como visto) e os formulários (`/novo`, `/nova`, `/editar`). Ao criar uma rota GET que grava, acrescente-a à lista `not`.
+- **Menos idas ao banco.** `social._decorate`, `social._mark_pins` e `timeline.decorate` leem em lote (`query_many`); marcar avisos como lidos e `timeline.mark_seen` usam `core.defer_write` (a página não espera a gravação e o plano de leituras adiantadas não é descartado). Medido com o banco remoto simulado: avisos e página de grupo de 5 para 1 ida em visita repetida; feed na primeira visita de 63 para 43.
+- **Celular.** Barra do topo e barra de abas sem `backdrop-filter` abaixo de 48rem (cor opaca do tema). O desfoque era redesenhado a cada quadro da rolagem.
+- **Salvar publicação** sem recarregar (`data-save` em `_post.html`, tratado em `static/social.js`).
+- Ainda por fazer (maior ganho restante): juntar as ~20 leituras avulsas do perfil (`social.profile`) e da página de grupo, a moldura da comunidade (`_community.html`) em uma leitura só, e carregar o MapLibre (1 MB) só quando o mapa aparece.

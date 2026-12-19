@@ -501,7 +501,11 @@ def create_app(config=None):
         # guardar uma cópia em cache das páginas privadas.
         if request.endpoint != "static":
             # Só respostas que se declaram públicas (mapa de páginas, imagens da loja) mantêm o cache que pediram.
-            if "public" not in response.headers.get("Cache-Control", ""):
+            kept = response.headers.get("Cache-Control", "")
+            # Fotos de perfil: o endereço leva ?v=<versão da foto>, então o navegador pode guardar a imagem (só nele,
+            # "private") em vez de pedi-la de novo a cada página. Trocar a foto muda o endereço.
+            face = request.endpoint in ("social.photo", "panel.avatar") and response.status_code == 200 and "max-age" in kept
+            if "public" not in kept and not face:
                 # Visitante sem conta: a página pode ficar na memória do navegador para o "voltar"
                 # (mantém a rolagem), mas é sempre conferida de novo ao abrir ou recarregar e nunca
                 # fica guardada em servidores no caminho. Com conta aberta, nada fica guardado.
