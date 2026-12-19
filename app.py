@@ -505,7 +505,10 @@ def create_app(config=None):
         # Só o dono do site recebe: tempo do servidor e idas ao banco de cada página, para medir a produção
         # (aba Rede do navegador, coluna "Server Timing"). Ninguém mais vê esses números.
         started = g.get("started_at")
-        if started is not None and request.endpoint != "static" and accounts._is_owner(getattr(g, "user", None)):
+        user = getattr(g, "user", None)
+        # Na homologação (dados de ensaio, sem login do Google) vale para qualquer conta aberta.
+        allowed = accounts._is_owner(user) or bool(user is not None and app.config.get("HOMOLOGACAO"))
+        if started is not None and request.endpoint != "static" and allowed:
             parts = [f"app;dur={(time.perf_counter() - started) * 1000:.0f}"]
             trips = getattr(g.get("db"), "trips", None)
             if trips is not None:
