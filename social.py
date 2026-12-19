@@ -15,7 +15,7 @@ from flask import Blueprint, abort, flash, jsonify, redirect, render_template, r
 import corpus
 from accounts import _is_owner, current_user, login_required
 from community import REPORT_REASONS, gate, report
-from core import get_db
+from core import get_db, query_many
 import panel
 import friends
 import group_setup
@@ -345,12 +345,14 @@ def _mark_pins(db, user, rows):
     if not rows:
         return rows
     ids = [r["id"] for r in rows]
-    pins = {}
-    for r in db.execute(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids):
-        pins.setdefault(r["post_id"], set()).add(r["scope"])
-    staff_of = set()
+    reads = [(f"SELECT post_id, scope FROM post_pins WHERE post_id IN ({','.join('?' * len(ids))})", ids)]
     if user:
-        staff_of = {r["group_id"] for r in db.execute("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],))}
+        reads.append(("SELECT group_id FROM group_members WHERE user_id=? AND role IN ('dono','mod')", (user["id"],)))
+    got = query_many(db, reads)
+    pins = {}
+    for r in got[0]:
+        pins.setdefault(r["post_id"], set()).add(r["scope"])
+    staff_of = {r["group_id"] for r in got[1]} if user else set()
     owner = bool(user and _is_owner(user))
     for r in rows:
         r["pins"] = pins.get(r["id"], set())
@@ -379,21 +381,27 @@ def _decorate(db, rows):
         return rows
     ids = [r["id"] for r in rows]
     marks = ",".join("?" * len(ids))
+    prayer_ids = [r["id"] for r in rows if r["kind"] == "oracao"]
+    pm = ",".join("?" * len(prayer_ids))
+    # As três leituras viajam juntas ao banco remoto (uma ida em vez de três).
+    reads = [(f"SELECT post_id, media_id, m.w, m.h FROM post_media pm JOIN media m ON m.id=pm.media_id WHERE post_id IN ({marks}) ORDER BY pos", ids),
+             (f"""SELECT c.post_id, c.id, c.body, c.user_id, u.name FROM post_comments c JOIN users u ON u.id=c.user_id
+                  WHERE c.hidden=0 AND c.id IN (SELECT id FROM post_comments c2 WHERE c2.post_id=c.post_id AND c2.hidden=0 ORDER BY id DESC LIMIT 2)
+                  AND c.post_id IN ({marks}) ORDER BY c.id""", ids)]
+    if prayer_ids:
+        reads.append((f"""SELECT l.post_id, l.user_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.avatar_version AS av, pr.handle
+                          FROM post_likes l JOIN users u ON u.id=l.user_id LEFT JOIN user_profiles pr ON pr.user_id=l.user_id
+                          WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids))
+    got = query_many(db, reads)
     photos = {}
-    for r in db.execute(f"SELECT post_id, media_id, m.w, m.h FROM post_media pm JOIN media m ON m.id=pm.media_id WHERE post_id IN ({marks}) ORDER BY pos", ids):
+    for r in got[0]:
         photos.setdefault(r["post_id"], []).append({"id": r["media_id"], "w": r["w"], "h": r["h"]})
     recent = {}
-    for r in db.execute(f"""SELECT c.post_id, c.id, c.body, c.user_id, u.name FROM post_comments c JOIN users u ON u.id=c.user_id
-                            WHERE c.hidden=0 AND c.id IN (SELECT id FROM post_comments c2 WHERE c2.post_id=c.post_id AND c2.hidden=0 ORDER BY id DESC LIMIT 2)
-                            AND c.post_id IN ({marks}) ORDER BY c.id""", ids):
+    for r in got[1]:
         recent.setdefault(r["post_id"], []).append(dict(r))
     prayed = {}
-    prayer_ids = [r["id"] for r in rows if r["kind"] == "oracao"]
     if prayer_ids:
-        pm = ",".join("?" * len(prayer_ids))
-        for r in db.execute(f"""SELECT l.post_id, l.user_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.avatar_version AS av, pr.handle
-                                FROM post_likes l JOIN users u ON u.id=l.user_id LEFT JOIN user_profiles pr ON pr.user_id=l.user_id
-                                WHERE l.post_id IN ({pm}) ORDER BY l.created DESC""", prayer_ids):
+        for r in got[2]:
             if len(prayed.setdefault(r["post_id"], [])) < 6:
                 prayed[r["post_id"]].append(dict(r))
     for r in rows:

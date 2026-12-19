@@ -233,14 +233,15 @@ def _can_view(profile, viewer):
 @bp.get("/avatar/<int:user_id>")
 def avatar(user_id):
     db = get_db()
-    profile = db.execute("SELECT user_id, visibility FROM user_profiles WHERE user_id=?", (user_id,)).fetchone()
-    row = db.execute("SELECT mime, data_b64 FROM user_avatars WHERE user_id=?", (user_id,)).fetchone()
-    if profile is None or row is None or not _can_view(profile, current_user()):
+    row = profile = db.execute("""SELECT pr.user_id, pr.visibility, a.mime, a.data_b64 FROM user_profiles pr
+                                  JOIN user_avatars a ON a.user_id=pr.user_id WHERE pr.user_id=?""", (user_id,)).fetchone()
+    if row is None or not _can_view(profile, current_user()):
         abort(404)
     response = make_response(base64.b64decode(row["data_b64"]))
     response.headers["Content-Type"] = row["mime"]
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Cache-Control"] = "private, max-age=3600" if profile["visibility"] != "public" else "public, max-age=3600"
+    age = 86400 if request.args.get("v") else 3600        # com ?v= o endereço muda quando a foto muda
+    response.headers["Cache-Control"] = f"private, max-age={age}" if profile["visibility"] != "public" else f"public, max-age={age}"
     response.headers["Content-Security-Policy"] = "default-src 'none'; sandbox"
     return response
 

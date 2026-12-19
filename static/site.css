@@ -537,3 +537,12 @@ body.has-sticky .cart-fab {bottom:calc(env(safe-area-inset-bottom) + 9rem)}
 .dm-cite-empty { padding: 1.2rem .5rem; color: var(--muted); text-align: center; }
 @media (max-width: 600px) { .dm-cite { width: 100%; max-width: none; height: 85dvh; margin: auto 0 0; border-radius: 1.1rem 1.1rem 0 0; } }
 @media (min-width: 601px) { .dm-cite-types { flex-wrap: wrap; overflow: visible; } }
+
+/* Celular: as duas barras fixas (topo e abas) usavam desfoque do fundo, refeito a cada quadro da rolagem.
+   Ficam opacas, sem desfoque: mesma cor, rolagem bem mais leve em aparelhos medianos. */
+@media (max-width:48rem) {
+  :root {--header-bg:rgb(250,246,234); --tab-bg:rgb(252,249,240);}
+  :root[data-theme="sepia"] {--header-bg:rgb(236,224,193); --tab-bg:rgb(238,226,196);}
+  :root[data-theme="night"] {--header-bg:rgb(12,19,16); --tab-bg:rgb(15,23,19);}
+  .masthead, .tabbar {-webkit-backdrop-filter:none;backdrop-filter:none;}
+}
