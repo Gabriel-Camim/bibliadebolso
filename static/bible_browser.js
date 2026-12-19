@@ -271,11 +271,10 @@
     box.classList.remove("on");
     openBook(url, scrubMotion(page > from));
   }
-  // Na barra, a folha acompanha o dedo: arrastar para a direita (rumo ao Apocalipse) leva a folha da esquerda
-  // para a direita, e arrastar para a esquerda a leva da direita para a esquerda. É o contrário do gesto na
-  // página, onde puxar a folha da direita para a esquerda avança, como num livro de verdade.
+  // Na barra, a folha vira no mesmo sentido dos botões e das setas: rumo ao Apocalipse a folha da direita
+  // passa para a esquerda (avançar), rumo ao Gênesis a da esquerda passa para a direita (voltar).
   function scrubMotion(towardEnd) {
-    return towardEnd ? "previous" : "next";
+    return towardEnd ? "next" : "previous";
   }
   reader.addEventListener("pointerdown", event => {
     const input = event.target.closest("[data-page-scrub] input"); if (!input) return;
