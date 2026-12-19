@@ -376,3 +376,26 @@
 :root[data-theme="night"] .chat-stop { background:#8a4a35; border-color:#8a4a35; }
 :root[data-theme="night"] .chat-hamburger { color:#e6e2cc; }
 .chat-desk .bar-share { font-size:.81rem; font-weight:650; }
+
+/* Compositor mais leve: a caixa de texto é o único elemento com borda no rodapé.
+   A cota e o aviso dividem uma linha discreta abaixo dela; o aceite vira texto corrido. */
+.compose-foot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.2rem 1rem; width:min(46rem,calc(100% - clamp(2rem,7vw,6.8rem))); margin:.4rem auto 0; }
+.compose-foot .study-allowance, .compose-foot .guide-disclosure { width:auto; margin:0; }
+.compose-foot .study-allowance.quota-line { gap:.45rem; font-size:.7rem; }
+.compose-foot .quota-line .q-bar { flex:0 0 3.2rem; height:.22rem; }
+.compose-foot .quota-line .q-sub { margin-left:.2rem; padding:.12rem .55rem; }
+.compose-foot .guide-disclosure { justify-content:flex-end; margin-left:auto; }
+.chat-composer .chat-consent { padding:0; border:0; background:none; margin:0 0 .55rem; font-size:.72rem; color:#6b6553; }
+:root[data-theme="night"] .chat-composer .chat-consent { background:none; color:#b9b4a6; }
+@media (max-width:760px) {
+  .compose-foot { width:calc(100% - 2rem); }
+  .compose-foot .guide-disclosure { margin-left:0; }
+}
+@media (max-width:480px) {
+  .compose-foot { width:calc(100% - 1.4rem); }
+  .chat-prompts .prompt-list button { padding:.55rem .8rem; }
+  .chat-prompts .prompt-list span { display:none; }
+  .chat-prompts .prompts-lead { font-size:1rem; }
+}
+
+/* Faixa Estudar no histórico: abas de texto, como no catálogo de trilhas (reading_plans.css). */

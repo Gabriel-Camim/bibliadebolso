@@ -3,7 +3,7 @@
 {% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='gift.css') }}">{% endblock %}
 {% block content %}
 <div class="gift-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('send',14) }} Presente</span><h1>Seu cartão está pronto</h1>
+  <div class="page-head"><div><h1>Seu cartão está pronto</h1>
     <p>Mande o link para quem você quer presentear. Guarde esta página: é por ela que você vê se o cartão já foi aberto.</p></div></div>
   <section class="card gift-ready">
     <blockquote class="gift-verse"><p>{{ verse.text }}</p><footer>{{ verse.reference }}</footer></blockquote>

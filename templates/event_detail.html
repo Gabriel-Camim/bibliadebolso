@@ -10,7 +10,7 @@
   {% if e.cancelled %}<p class="notice">Este evento foi cancelado pelo organizador.</p>{% elif e.hidden %}<p class="notice">Este evento está oculto para o público.</p>{% elif finished %}<p class="notice">Este evento já aconteceu.</p>{% endif %}
   {% if invited_by %}<p class="ev-invited">{{ icon('heart',16) }} {{ invited_by[:2]|join(' e ') }}{% if invited_by|length > 2 %} e mais {{ invited_by|length - 2 }}{% endif %} {{ 'convidou' if invited_by|length == 1 else 'convidaram' }} você para este evento.</p>{% endif %}
   <header class="ev-head"><div>
-    <p class="eyebrow">{{ icon('calendar',16) }} {{ categories.get(e.category, 'Outro')|upper }}</p>
+    <p class="ev-kind" data-cat="{{ e.category }}">{{ categories.get(e.category, 'Outro') }}</p>
     <h1>{{ e.title }}</h1>
     <p class="lead">{{ quando(e.starts_at) }}{% if e.ends_at %} até {{ quando(e.ends_at).split(' · ')[1] }}{% endif %}</p>
     <p class="ev-meta">{{ icon('pin',15) }} {{ e.place }} · organizado por {% if e.group_slug %}<a href="{{ url_for('social.group', slug=e.group_slug) }}">{{ e.group_name }}</a>{% else %}{{ first_name(e.organizer) }}{% endif %}{% if series|length > 1 %} · {{ icon('refresh',14) }} se repete{% endif %}</p>
@@ -35,7 +35,7 @@
   </section>
   {% endif %}
   <div class="ev-detail-grid">
-    <div>
+    <div class="ev-main">
       {% if e.description %}<div class="ev-desc">{% for para in e.description.split('\n\n') %}<p>{{ para }}</p>{% endfor %}</div>{% endif %}
       {% if not e.online %}<section class="ev-card" aria-label="Local">
         <h2>Local</h2>
@@ -44,8 +44,7 @@
         {% if see %}<p class="ev-links"><a href="https://www.openstreetmap.org/?mlat={{ lat }}&mlon={{ lng }}#map=17/{{ lat }}/{{ lng }}" rel="noopener" target="_blank">Abrir no OpenStreetMap</a> · <a href="https://www.google.com/maps/dir/?api=1&destination={{ lat }},{{ lng }}" rel="noopener" target="_blank">Como chegar</a></p>{% endif %}
       </section>{% else %}<section class="ev-card"><h2>Evento online</h2><p>Acontece pela internet. Confirme presença e volte aqui no horário para assistir.</p></section>{% endif %}
     </div>
-    <aside class="ev-side">
-      <section class="ev-card" aria-label="Presença">
+    <section class="ev-card ev-presence" aria-label="Presença">
         <h2>{{ e.going }} confirmado{{ '' if e.going == 1 else 's' }}{% if maybe %} · {{ maybe }} com interesse{% endif %}{% if e.capacity %} · {{ e.capacity }} vaga{{ '' if e.capacity == 1 else 's' }}{% endif %}</h2>
         {% if e.capacity %}{% set left = e.capacity - e.going %}<p class="ev-seats{{ ' is-full' if left <= 0 }}"><span class="ev-seatbar" aria-hidden="true"><b style="width:{{ [100, (100 * e.going / e.capacity)|round|int]|min }}%"></b></span>
           {% if left > 0 %}{{ left }} vaga{{ '' if left == 1 else 's' }} livre{{ '' if left == 1 else 's' }}{% else %}Vagas esgotadas{% if e.waiting %} · {{ e.waiting }} na lista de espera{% endif %}{% endif %}</p>{% endif %}
@@ -58,12 +57,13 @@
             {% else %}
             <button class="button {{ 'primary' if mine == 'vou' else 'secondary' }}" name="status" value="vou">{{ 'Eu vou ✓' if mine == 'vou' else ('Entrar na lista de espera' if full else 'Eu vou') }}</button>
             <button class="button {{ 'primary' if mine == 'talvez' else 'secondary' }}" name="status" value="talvez">{{ 'Tenho interesse ✓' if mine == 'talvez' else 'Tenho interesse' }}</button>
-            {% if mine %}<button class="button secondary" name="status" value="nao">Remover</button>{% endif %}{% endif %}
+            {% if mine %}<button class="ev-unrsvp" name="status" value="nao">{{ 'Desmarcar presença' if mine == 'vou' else 'Desmarcar interesse' }}</button>{% endif %}{% endif %}
           </form>
           {% else %}<p><a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para confirmar presença</a></p>{% endif %}
         {% endif %}
         {% if mine and g.user %}<p class="ev-links"><a href="{{ url_for('events.agenda') }}">Ver na minha agenda</a>{% if not e.cancelled %} · <a href="{{ url_for('events.ics', event_id=e.id) }}">Adicionar ao calendário do celular</a>{% endif %}</p>{% endif %}
-      </section>
+    </section>
+    <aside class="ev-side">
       {% if not e.cancelled and not finished and not e.hidden %}
       <section class="ev-card ev-invite" id="convidar" aria-labelledby="ev-inv-t">
         <h2 id="ev-inv-t">Chame alguém para ir com você</h2>

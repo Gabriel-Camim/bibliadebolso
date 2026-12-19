@@ -3,9 +3,9 @@
 {% block head %}<meta name="robots" content="noindex, nofollow"><link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
 {% block content %}
 <div class="grp-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Grupo de oração</span><h1>{{ group.name }}</h1>
-    <p>{{ people|length }} de {{ max_people }} pessoas: {% for p in people %}{{ first_name(p.name) }}{{ ', ' if not loop.last }}{% endfor %}.</p></div>
-    <a class="button secondary" href="{{ url_for('prayer.groups') }}">Meus grupos</a></div>
+  <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('prayer.groups') }}">‹ Meus grupos</a></nav>
+  <div class="page-head"><div><h1>{{ group.name }}</h1>
+    <p>{{ people|length }} de {{ max_people }} pessoas: {% for p in people %}{{ first_name(p.name) }}{{ ', ' if not loop.last }}{% endfor %}.</p></div></div>
 
   <section class="card grp-form">
     <h2>Fazer um pedido</h2>

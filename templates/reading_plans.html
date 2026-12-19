@@ -7,8 +7,8 @@
 {% block content %}
 <section class="rp-catalog" aria-labelledby="plans-title">
   {% include '_estudar_nav.html' %}
-  <header class="rp-intro">
-    <h1 id="plans-title">Trilhas de <em>estudo</em></h1>
+  <header class="rp-head">
+    <h1 id="plans-title">Trilhas de estudo</h1>
     <p>Escolha o que você está vivendo e siga um caminho curto, um passo por dia: a passagem, o contexto, uma pergunta e uma prática para levar ao dia.</p>
   </header>
   {% if resume %}
@@ -23,21 +23,35 @@
   {% elif g.user and finished %}
   <div class="rp-resume"><div class="rp-resume-text"><strong>{{ finished }} de {{ total }} trilhas concluídas</strong><small>Escolha a próxima abaixo.</small></div></div>
   {% endif %}
-  <p class="rp-by-book"><a href="{{ url_for('reading_plans.books_index') }}">{{ icon('book', 16) }} Ver as lições por livro da Bíblia</a></p>
-  <div class="rp-filters rp-filters-row">
+  {# Uma linha só de controles: estante à esquerda, filtros recolhidos à direita.
+     Com filtro ativo, uma frase abaixo diz o que está valendo e como limpar. #}
+  {% set active_filters = (1 if family else 0) + (1 if theme else 0) %}
+  <div class="rp-toolbar">
   {% if g.user %}
-  <ul class="rp-themes rp-shelves" aria-label="Minha estante">
+  <ul class="rp-shelves" aria-label="Minha estante">
     <li><a href="{{ url_for('reading_plans.index', tema=theme, familia=family) }}" {% if not shelf %}aria-current="true"{% endif %}>Todas</a></li>
     {% for key, name in shelves.items() %}<li><a href="{{ url_for('reading_plans.index', estante=key, tema=theme, familia=family) }}" {% if shelf == key %}aria-current="true"{% endif %}>{{ name }} <b>{{ shelf_counts[key] }}</b></a></li>{% endfor %}
   </ul>
   {% endif %}
-  <form class="rp-pick" method="get" action="{{ url_for('reading_plans.index') }}" data-submit-on-change>
-    {% if shelf %}<input type="hidden" name="estante" value="{{ shelf }}">{% endif %}
-    {% if families|length > 1 %}<label>Tipo<select name="familia"><option value="">Todos os tipos</option>{% for key, name, _ in families %}<option value="{{ key }}"{% if family == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>{% endif %}
-    <label>Tema<select name="tema"><option value="">Todos os temas</option>{% for key, name in categories %}<option value="{{ key }}"{% if theme == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
-    <button class="button secondary small" type="submit" data-hide-with-js>Filtrar</button>
-  </form>
+  <details class="rp-filter">
+    <summary>{{ icon('settings', 16) }} Filtrar{% if active_filters %} <b>{{ active_filters }}</b>{% endif %}</summary>
+    <div class="rp-filter-panel">
+      <form class="rp-pick" method="get" action="{{ url_for('reading_plans.index') }}" data-submit-on-change>
+        {% if shelf %}<input type="hidden" name="estante" value="{{ shelf }}">{% endif %}
+        {% if families|length > 1 %}<label>Tipo<select name="familia"><option value="">Todos os tipos</option>{% for key, name, _ in families %}<option value="{{ key }}"{% if family == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>{% endif %}
+        <label>Tema<select name="tema"><option value="">Todos os temas</option>{% for key, name in categories %}<option value="{{ key }}"{% if theme == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+        <button class="button secondary small" type="submit" data-hide-with-js>Filtrar</button>
+      </form>
+      {% if active_filters %}<a class="rp-clear" href="{{ url_for('reading_plans.index', estante=shelf) }}">Limpar filtros</a>{% endif %}
+      <a class="rp-by-book" href="{{ url_for('reading_plans.books_index') }}">{{ icon('book', 16) }} Ver as lições por livro da Bíblia</a>
+    </div>
+  </details>
   </div>
+  {% if active_filters %}
+  <p class="rp-active">Mostrando
+    {% for key, name, _ in families if key == family %}<strong>{{ name }}</strong>{% endfor %}{% if family and theme %} e {% endif %}{% for key, name in categories if key == theme %}<strong>{{ name }}</strong>{% endfor %}
+    <a href="{{ url_for('reading_plans.index', estante=shelf) }}">Limpar filtros</a></p>
+  {% endif %}
   {% if not plans %}<p class="rp-empty">{% if shelf == 'andamento' %}Nenhuma trilha em andamento. Escolha uma em Para começar.{% elif shelf == 'concluidas' %}Você ainda não concluiu uma trilha. A primeira chegada rende a conquista Trilha concluída.{% else %}Nenhuma trilha aqui com esse filtro.{% endif %}</p>{% endif %}
   <ul class="rp-shelf">
     {% for plan in plans %}
@@ -48,7 +62,7 @@
           {% if count == plan.readings|length %}<span class="rp-stamp-badge" title="Trilha concluída">{{ icon('check', 15) }}</span>{% endif %}
           <div class="rp-jacket-content">
             <span class="rp-collection">{{ plan.family_name if plan.deep else plan.collection }}</span>
-            {% if plan.deep %}<span class="rp-deep-badge">Estudo profundo</span>{% endif %}
+            {% if plan.deep %}<span class="rp-depth">Estudo profundo</span>{% endif %}
             <h2 id="title-{{ plan.slug }}">{{ plan.title }}</h2>
             <span class="rp-art">{{ cover_art(plan.cover, plan.slug, plan.slug) }}</span>
           </div>
@@ -56,7 +70,7 @@
         <div class="rp-caption">
           {# Um texto só no cartão: para quem é a trilha. A descrição completa fica na página dela. #}
           <p class="rp-need" id="desc-{{ plan.slug }}">{{ plan.need }}</p>
-          {% if g.user %}<ol class="rp-segments" aria-hidden="true">{% for item in plan.readings %}<li class="{{ 'on' if item.key in completed[plan.slug] }}"></li>{% endfor %}</ol>{% endif %}
+          {% if g.user and count %}<ol class="rp-segments" aria-hidden="true">{% for item in plan.readings %}<li class="{{ 'on' if item.key in completed[plan.slug] }}"></li>{% endfor %}</ol>{% endif %}
           <div class="rp-card-meta" id="stats-{{ plan.slug }}">
             <span>{{ plan.readings|length }} dias · {{ plan.minutes }} min</span>
             {% if count == plan.readings|length %}<span>{{ icon('check', 16) }} Trilha concluída</span>

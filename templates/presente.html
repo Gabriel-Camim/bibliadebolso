@@ -3,7 +3,7 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='gift.css') }}">{% endblock %}
 {% block content %}
 <div class="gift-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('send',14) }} Presente</span><h1>Presentear um versículo</h1>
+  <div class="page-head"><div><h1>Presentear um versículo</h1>
     <p>Escolha uma passagem, escreva um recado curto e mande o cartão por WhatsApp. Não precisa de conta.</p></div></div>
   {% if error %}<div class="banner gift-error" role="alert"><p>{{ error }}</p></div>{% endif %}
   <form method="post" class="card gift-form" action="{{ url_for('gifts.create') }}">

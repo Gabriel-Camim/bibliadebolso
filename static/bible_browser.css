@@ -457,3 +457,43 @@ html.reading-focus .main-shell { padding-top: .8rem; padding-bottom: .8rem; }
 html.reading-focus .scripture-toolbar { justify-content: flex-end; margin-bottom: .6rem; }
 html.reading-focus .scripture-verses { font-size: calc(var(--reading-size, 2rem) * .76); }
 @media (max-width: 760px) { html.reading-focus .scripture-verses { font-size: calc(var(--reading-size, 1.88rem) * .74); } }
+
+/* Cabeçalho do leitor: um título discreto e as ferramentas agrupadas numa só barra.
+   Antes: título de 4,6rem e quatro botões com borda própria disputando com o livro. */
+.scripture .scripture-toolbar { align-items:center; margin:0 0 1rem; }
+.scripture .scripture-toolbar .scripture-titles h1 { font-size:clamp(1.7rem,2.6vw,2.2rem); letter-spacing:-.04em; }
+.scripture .scripture-tools { gap:0; padding:3px; border:1px solid #d8cfbb; border-radius:999px; background:#fbf8ef; }
+.scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open), .scripture .scripture-tools summary {
+  min-height:38px; padding:.35rem .85rem; border:0; border-radius:999px; background:transparent; color:#403c30; font:600 .82rem var(--sans); box-shadow:none;
+}
+.scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open):hover, .scripture .scripture-tools summary:hover,
+.scripture .scripture-tools details[open] summary { background:#ece6d7; }
+.scripture .scripture-tools .focus-open[aria-pressed="true"], .scripture .scripture-tools .narrate-open.on { background:#b88a2e; color:#fff; }
+.scripture .scripture-tools .type-icon { font-size:1.12rem; }
+html[data-theme="sepia"] .scripture .scripture-tools { background:#f6ecd4; border-color:#dcc9a0; }
+html[data-theme="sepia"] .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open):hover,
+html[data-theme="sepia"] .scripture .scripture-tools summary:hover { background:#ecdcb8; }
+html[data-theme="night"] .scripture .scripture-tools { background:#1d1a0f; border-color:#3a3424; }
+html[data-theme="night"] .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open),
+html[data-theme="night"] .scripture .scripture-tools summary { border:0; background:transparent; color:#d3cfc4; }
+html[data-theme="night"] .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open):hover,
+html[data-theme="night"] .scripture .scripture-tools summary:hover,
+html[data-theme="night"] .scripture .scripture-tools details[open] summary { background:#2e2717; }
+html[data-theme="night"] .scripture .scripture-tools .focus-open[aria-pressed="true"],
+html[data-theme="night"] .scripture .scripture-tools .narrate-open.on { background:#b88a2e; color:#fff; }
+@media(max-width:760px) {
+  .scripture .scripture-toolbar .scripture-titles h1 { font-size:1.55rem; }
+  .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open), .scripture .scripture-tools summary { padding:.35rem .62rem; }
+  /* No telefone a barra do livro fica numa linha: lugar, marcador só com ícone e contagem.
+     As setas de virar continuam embaixo do livro e no gesto de arrastar. */
+  .scripture .volume-legend { flex-wrap:nowrap; }
+  .volume-legend > span { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .volume-legend .bookmark-shortcut span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .volume-legend .bookmark-shortcut:is(a), .volume-legend .bookmark-shortcut button { min-width:36px; justify-content:center; padding:.35rem; }
+  .top-page-turns .leaf-turn { display:none; }
+  .top-page-turns { flex:none; opacity:.85; }
+}
+@media(max-width:390px) {
+  .scripture .scripture-toolbar .scripture-titles h1 { font-size:1.35rem; }
+  .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open) { padding:.35rem .5rem; }
+}

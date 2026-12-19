@@ -67,3 +67,18 @@
   .word-result p {margin:.4rem 0 .65rem}
 }
 @media(prefers-reduced-motion:reduce) {.botanical-plate:hover img {transform:none}}
+
+/* Com resultados na tela, a busca vira uma barra sobre o fundo da página:
+   sem painel verde, sem parágrafo de apresentação. O resultado é o protagonista. */
+.search-intro.compact {background:none;color:var(--ink);border-radius:0;overflow:visible;padding-bottom:1.1rem;border-bottom:1px solid var(--line)}
+.search-intro.compact .search-copy {padding:0}
+.search-intro.compact h1 {margin:0 0 .8rem;font-size:clamp(1.6rem,2.6vw,2.1rem);color:var(--forest);letter-spacing:-.035em}
+.search-intro.compact .search-copy > p {display:none}
+.search-intro.compact .word-form label {color:var(--muted)}
+.search-intro.compact .word-input {border:1px solid var(--line-2, #cfc6b0);background:var(--surface)}
+.search-intro.compact .word-book select {border:1px solid var(--line-2, #cfc6b0);border-radius:.48rem;background:var(--surface);color:var(--ink)}
+.search-intro.compact .word-form .button {background:var(--forest);border-color:var(--forest);color:var(--on-forest)}
+.search-intro.compact + .word-results, .search-intro.compact ~ .direct-passages {margin-top:1.4rem}
+:root[data-theme="night"] .search-intro.compact h1 {color:#c4d9ce}
+:root[data-theme="night"] .search-intro.compact .word-input, :root[data-theme="night"] .search-intro.compact .word-book select {border-color:#3a3424}
+.search-intro .word-input input[type=search] {border:0;background:transparent;box-shadow:none;outline:none;padding-inline:0}

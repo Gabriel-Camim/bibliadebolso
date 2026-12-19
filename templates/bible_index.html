@@ -13,18 +13,18 @@
           {% if code in ['GEN','MAT'] %}<h2 class="tree-division">{{ 'Antigo Testamento' if code=='GEN' else 'Novo Testamento' }}</h2>{% endif %}
           <details class="tree-book" data-tree-book="{{ code }}" data-book-name="{{ name }}" data-chapters="{{ by_book[code]|join(',') }}" data-chapter-url="{{ url_for('bible.chapter', book_code=code, chapter=999) }}"{% if code == book_code %} open{% endif %}>
             <summary><span class="branch-caret" aria-hidden="true">›</span>{{ icon('book',15) }} <span>{{ name }}</span></summary>
+            {# Livro → número do capítulo, sem um nível intermediário de listas.
+               Os versículos aparecem só para o capítulo aberto, logo abaixo da grade. #}
             <div class="tree-chapters">
-              {% if code==book_code %}{% for n in by_book[code] %}
-                <details class="tree-chapter" data-chapter="{{ n }}"{% if n==chapter %} open{% endif %}>
-                  <summary><span class="branch-caret" aria-hidden="true">›</span> Capítulo {{ n }}</summary>
-                  {% if n==chapter %}
-                    <div class="tree-passages">
-                      <a class="chapter-entry" href="{{ url_for('bible.chapter',book_code=code,chapter=n) }}" data-tree-go>Abrir capítulo <span aria-hidden="true">↗</span></a>
-                      <div class="verse-grid">{% for v in numbers %}<a data-tree-go href="{{ verse_url(code,n,v.number) }}" aria-label="{{ name }} {{ n }}:{{ v.label }}"{% if selected and selected.start_verse==v.number %} aria-current="location"{% endif %}>{{ v.label }}</a>{% endfor %}</div>
-                    </div>
-                  {% endif %}
-                </details>
-              {% endfor %}{% endif %}
+              {% if code==book_code %}
+                <div class="chapter-grid">{% for n in by_book[code] %}<a data-tree-go data-chapter="{{ n }}" href="{{ url_for('bible.chapter',book_code=code,chapter=n) }}" aria-label="{{ name }} {{ n }}"{% if n==chapter %} aria-current="page"{% endif %}><span>{{ n }}</span></a>{% endfor %}</div>
+                <div class="tree-current" data-chapter="{{ chapter }}">
+                  <p class="tree-verses-title">Versículos de {{ name }} {{ chapter }}</p>
+                  <div class="tree-passages">
+                    <div class="verse-grid">{% for v in numbers %}<a data-tree-go href="{{ verse_url(code,chapter,v.number) }}" aria-label="{{ name }} {{ chapter }}:{{ v.label }}"{% if selected and selected.start_verse==v.number %} aria-current="location"{% endif %}>{{ v.label }}</a>{% endfor %}</div>
+                  </div>
+                </div>
+              {% endif %}
               <noscript><a href="{{ url_for('bible.chapter',book_code=code,chapter=by_book[code][0]) }}">Abrir {{ name }}</a>{% if code==book_code %}{% for n in by_book[code] %} <a href="{{ url_for('bible.chapter',book_code=code,chapter=n) }}">{{ n }}</a>{% endfor %}{% endif %}</noscript>
             </div>
           </details>

@@ -34,12 +34,7 @@
   </header>
 
   <div class="cw-area">{% include '_estudar_nav.html' %}</div>
-  <nav class="cw-quick" aria-label="Ir direto para">
-    <a href="{{ url_for('journey.quiz') }}">{{ icon('check', 18) }}Quiz do dia</a>
-    <a href="{{ url_for('journey.memo_game') }}">{{ icon('flame', 18) }}Jogos</a>
-    <a href="{{ url_for('journey.moods') }}">{{ icon('heart', 18) }}Como estou hoje</a>
-    <a href="{{ url_for('helpme.home') }}">{{ icon('compass', 18) }}O que estou passando</a>
-  </nav>
+  {# Os atalhos (quiz, jogos, humor, momento) ficam em "À beira do caminho", no fim da página: não repetimos uma segunda faixa de pílulas aqui. #}
 
   <div class="cw-layout">
     <aside class="cw-aside" aria-labelledby="cw-today-title">

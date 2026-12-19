@@ -1,25 +1,38 @@
 {% extends "_community.html" %}
 {% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
 {% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='staff.css') }}">{% endblock %}
 {% block title %}Igrejas · bibliadebolso.com{% endblock %}
+{# Diretório: a busca é a ferramenta principal e a lista aparece logo abaixo. Um campo só; os atalhos (Hoje, transmissão,
+   acessibilidade) numa linha de fichas; denominação e estado numa folha "Filtros" que só aparece quando pedida.
+   Cadastrar fica discreto no topo e volta no fim da lista e no estado vazio, onde faz sentido. #}
+{% set n_filters = (1 if den else 0) + (1 if uf else 0) %}
 {% block main %}
 <section class="sp"><div class="sp-col cd">
-  <header class="sp-pagehead"><div><h1>Igrejas</h1><p class="lead">Ache uma igreja perto de você, veja o próximo culto e como chegar.</p></div>
-    {% if g.user %}<div class="sp-new"><a class="button primary" href="{{ url_for('social.new_church') }}">Cadastrar igreja</a></div>{% endif %}</header>
+  <header class="sp-pagehead cm-head"><div><h1>Igrejas</h1><p class="lead">Ache uma igreja perto de você, veja o próximo culto e como chegar.</p></div>
+    {% if g.user %}<a class="cm-headact" href="{{ url_for('social.new_church') }}">{{ icon('plus', 16) }}<span>Cadastrar igreja</span></a>{% endif %}</header>
   <form class="cd-search" method="get" role="search">
     {% for k in on %}<input type="hidden" name="{{ k }}" value="1">{% endfor %}
-    <div class="cd-q"><input type="search" name="q" value="{{ q or city }}" placeholder="Cidade, bairro ou nome da igreja" aria-label="Cidade, bairro ou nome da igreja"><button class="button primary">Buscar</button></div>
-    <div class="cd-more"><select name="den" aria-label="Denominação"><option value="">Denominação</option>{% for d in denominations %}<option {{ 'selected' if den == d }}>{{ d }}</option>{% endfor %}</select>
-      <select name="uf" aria-label="Estado"><option value="">UF</option>{% for u in ufs %}<option {{ 'selected' if uf == u }}>{{ u }}</option>{% endfor %}</select></div>
+    <div class="cd-q">{{ icon('search', 18) }}<input type="search" name="q" value="{{ q or city }}" placeholder="Cidade, bairro ou nome da igreja" aria-label="Cidade, bairro ou nome da igreja" enterkeyhint="search"><button class="cd-go">Buscar</button></div>
+    <div class="cd-sheet" id="cd-filtros" popover aria-labelledby="cd-filtros-t">
+      <header><h2 id="cd-filtros-t">Filtros</h2><button type="button" class="cd-x" popovertarget="cd-filtros" popovertargetaction="hide" aria-label="Fechar filtros">{{ icon('close', 18) }}</button></header>
+      <label>Denominação<select name="den"><option value="">Todas</option>{% for d in denominations %}<option {{ 'selected' if den == d }}>{{ d }}</option>{% endfor %}</select></label>
+      <label>Estado<select name="uf"><option value="">Todos</option>{% for u in ufs %}<option {{ 'selected' if uf == u }}>{{ u }}</option>{% endfor %}</select></label>
+      <footer>{% if n_filters %}<a href="{{ url_for('social.church_list', q=q or None, **on) }}">Limpar</a>{% endif %}<button class="button primary">Mostrar igrejas</button></footer>
+    </div>
   </form>
-  <nav class="cd-chips" aria-label="Filtros">{% for c in chips %}<a href="{{ c.url }}" {% if c.on %}aria-current="true"{% endif %}>{{ c.label }}</a>{% endfor %}</nav>
+  <nav class="cd-chips" aria-label="Filtros"><button type="button" class="cd-filterbtn" popovertarget="cd-filtros"{% if n_filters %} aria-label="Filtros, {{ n_filters }} ativo{{ 's' if n_filters > 1 }}"{% endif %}>{{ icon('settings', 15) }}Filtros{% if n_filters %}<b>{{ n_filters }}</b>{% endif %}</button>{% for c in chips %}<a href="{{ c.url }}" {% if c.on %}aria-current="true"{% endif %}>{{ c.label }}</a>{% endfor %}</nav>
   {% if home %}<p class="cd-home">Mostrando igrejas em {{ home[0] }}{{ ' (' ~ home[1] ~ ')' if home[1] }}. <a href="{{ url_for('social.church_list', todas=1) }}">Ver todas</a></p>{% endif %}
-  {% if mine %}<h2>As minhas</h2><ul class="ch-list">{% for x in mine %}<li><a href="{{ url_for('social.group', slug=x.slug) }}"><span><b>{{ x.name }}</b><small>{{ x.city }} ({{ x.uf }}){{ ' · principal' if x.is_primary }}{{ ' · aguardando a equipe' if x.status == 'pendente' }}</small></span></a></li>{% endfor %}</ul>{% endif %}
+  {% if mine %}<h2>As minhas</h2><ul class="ch-list cd-list cd-mine">{% for x in mine %}<li><a href="{{ url_for('social.group', slug=x.slug) }}"><span><b>{{ x.name }}</b><small>{{ x.city }} ({{ x.uf }}){{ ' · principal' if x.is_primary }}{{ ' · aguardando a equipe' if x.status == 'pendente' }}</small></span></a></li>{% endfor %}</ul>{% endif %}
   <h2>{{ 'Resultados' if filtered else ('Perto de você' if home else 'Igrejas na comunidade') }}</h2>
   <ul class="ch-list cd-list">{% for x in rows %}<li><a href="{{ url_for('social.group', slug=x.slug) }}">{% if x.icon_media %}<img class="av av-md av-arch" src="{{ url_for('social.media_mini', media_id=x.icon_media) }}" alt="">{% else %}{{ avatar(x.id, x.name, 0, 'md', 'arco') }}{% endif %}
     <span><b>{{ x.name }}</b><small>{{ x.denomination ~ ' · ' if x.denomination }}{{ x.district ~ ', ' if x.district }}{{ x.city }} ({{ x.uf }})</small>
       {% if x.next %}<strong class="cd-next">{{ x.next.when }} {{ x.next.time }} · {{ x.next.item.name }}</strong>{% endif %}
       {% if x.live_now or x.streams %}<span class="cd-tags">{% if x.live_now %}<em class="cd-tag is-live">Ao vivo agora</em>{% endif %}{% if x.streams %}<em class="cd-tag">Transmite on-line</em>{% endif %}</span>{% endif %}</span></a></li>
-  {% else %}<li class="sp-empty">{% if filtered %}Não achamos igreja com essa busca. {% if g.user %}<a href="{{ url_for('social.new_church', nome=q, uf=uf) }}">Cadastre a sua igreja</a>.{% endif %}{% else %}Nenhuma igreja cadastrada ainda.{% endif %}</li>{% endfor %}</ul>
+  {% else %}<li class="cm-empty">{% if filtered %}<p class="cm-empty-t">Não achamos igreja com essa busca.</p><p>Confira a grafia da cidade ou tire um filtro.{% if g.user %} Se a igreja ainda não está aqui, você pode cadastrá-la.{% endif %}</p>
+      <p class="cm-empty-act"><a class="button secondary small" href="{{ url_for('social.church_list', todas=1) }}">Ver todas as igrejas</a>{% if g.user %}<a class="button primary small" href="{{ url_for('social.new_church', nome=q, uf=uf) }}">Cadastre a sua igreja</a>{% endif %}</p>
+    {% else %}<p class="cm-empty-t">Nenhuma igreja cadastrada ainda.</p><p>Quem cadastra informa os cultos e o endereço. A igreja passa a aparecer aqui para quem procura uma perto de casa.</p>
+      <p class="cm-empty-act">{% if g.user %}<a class="button primary small" href="{{ url_for('social.new_church') }}">Cadastrar igreja</a>{% else %}<a class="button primary small" href="{{ url_for('accounts.login', next=url_for('social.new_church')) }}">Entrar para cadastrar</a>{% endif %}</p>{% endif %}</li>{% endfor %}</ul>
+  {% if rows and g.user %}<p class="cd-add">Sua igreja não está na lista? <a href="{{ url_for('social.new_church', nome=q or None, uf=uf or None) }}">Cadastrar igreja</a></p>{% endif %}
 </div></section>
 {% endblock %}

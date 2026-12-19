@@ -1,42 +1,49 @@
 {% extends "_panel.html" %}
 {% block panel %}
-<header class="pn-head"><h1>Olá, {{ (profile.display_name or user.name).split(' ')[0] }}</h1>
-  <p>Seu espaço no bibliadebolso.com: perfil, plano, faturas e preferências.</p></header>
+<header class="pn-head"><h1>Olá, {{ (profile.display_name or user.name).split(' ')[0] }}</h1></header>
 {% if user.disabled %}<p class="pn-note warn" role="status">O acesso aos estudos está suspenso. Você ainda pode consultar e apagar seus dados.</p>{% endif %}
-{% if answered %}<p class="pn-note"><a href="{{ url_for('panel.support') }}">Você tem {{ answered }} resposta{{ '' if answered==1 else 's' }} do suporte.</a></p>{% endif %}
+{% if not user.phone_e164 %}<p class="pn-note">Falta o seu celular. <a href="{{ url_for('accounts.phone') }}">Informar celular</a></p>{% endif %}
 
-<div class="pn-grid">
-  <article class="pn-card">
-    <h2>Plano</h2>
-    {% if info %}
-      <p class="pn-big">{{ info.name }}</p>
-      <div class="pn-meter" role="img" aria-label="{{ info.pct }}% do saldo usado"><i style="width:{{ info.pct }}%"{% if info.pct >= 90 %} class="hot"{% endif %}></i></div>
-      <p class="pn-small">{% if info.unlimited %}Uso ilimitado (conta do proprietário).{% else %}{{ info.left|creditos }} de {{ info.allowance|creditos }} créditos restantes · renova em {{ info.end|dia }}.{% endif %}</p>
-    {% else %}
-      <p class="pn-big">Gratuito</p>
-      <p class="pn-small">Leitura ilimitada e algumas perguntas ao Estudo com IA por mês.</p>
-    {% endif %}
-    <a class="button secondary small" href="{{ url_for('plans.account_plan') if info else url_for('billing.offer') }}">{{ 'Ver plano e uso' if info else 'Ver planos do Estudo com IA' }}</a>
-  </article>
-  <article class="pn-card">
-    <h2>Seu estudo</h2>
-    <dl class="pn-facts">
-      <div><dt>Versículos favoritos</dt><dd><a href="{{ url_for('library.index') }}">{{ counts.favorites }}</a></dd></div>
-      <div><dt>Marcações na Bíblia</dt><dd><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}">{{ counts.notes }}</a></dd></div>
-      <div><dt>Conversas no Estudo com IA</dt><dd><a href="/estudo/historico">{{ counts.chats }}</a></dd></div>
-    </dl>
-    <a class="button secondary small" href="{{ url_for('library.index', aba='historico') }}">Histórico de leitura</a>
-  </article>
-  <article class="pn-card">
-    <h2>Contato</h2>
-    <p class="pn-small">{{ user.name }}{% if user.email %}<br>{{ user.email }}{% endif %}<br>Celular · {{ user.phone_e164 or 'Pendente' }}
-      <a href="{{ url_for('accounts.phone') }}">{{ 'Editar' if user.phone_e164 else 'Informar celular' }}</a></p>
-    <a class="button secondary small" href="{{ url_for('panel.account_data') }}">Conta e dados</a>
-  </article>
-  <article class="pn-card">
-    <h2>Perfil</h2>
-    <p class="pn-small">{% if profile.handle %}@{{ profile.handle }} · {{ {'private':'privado','members':'visível a membros','public':'público'}[profile.visibility] }}{% else %}Complete seu perfil com foto, igreja e versículo preferido. Ele nasce privado.{% endif %}</p>
-    <a class="button secondary small" href="{{ url_for('panel.profile_edit') }}">Editar perfil</a>
-  </article>
-</div>
+{# Índice da conta: cada linha leva a uma seção e já diz o estado dela, em vez de cartões que repetem a navegação. #}
+<ul class="pn-index" aria-label="Seções da conta">
+  <li><a href="{{ url_for('panel.profile_edit') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('user',18) }}</span>
+    <span class="pn-ix-txt"><strong>Perfil</strong>
+      <small>{% if profile.handle %}@{{ profile.handle }} · {{ {'private':'privado','members':'visível a membros','public':'público'}[profile.visibility] }}{% else %}Foto, igreja e versículo preferido. Nasce privado.{% endif %}</small></span></a></li>
+  <li><a href="{{ url_for('achievements.page') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('trophy',18) }}</span>
+    <span class="pn-ix-txt"><strong>Conquistas</strong><small>Medalhas, nível, título e mascote</small></span></a></li>
+  <li><a href="{{ url_for('plans.account_plan') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('spark',18) }}</span>
+    <span class="pn-ix-txt"><strong>Plano e uso</strong>
+      {% if info %}
+        <small>{{ info.name }} · {% if info.unlimited %}uso ilimitado (conta do proprietário){% else %}{{ info.left|creditos }} de {{ info.allowance|creditos }} créditos · renova em {{ info.end|dia }}{% endif %}</small>
+        {% if not info.unlimited %}<span class="pn-meter" role="img" aria-label="{{ info.pct }}% do saldo usado"><i style="width:{{ info.pct }}%"{% if info.pct >= 90 %} class="hot"{% endif %}></i></span>{% endif %}
+      {% else %}
+        <small>Gratuito · leitura ilimitada e algumas perguntas ao Estudo com IA por mês</small>
+      {% endif %}</span></a></li>
+  <li><a href="{{ url_for('panel.account_data') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('shield',18) }}</span>
+    <span class="pn-ix-txt"><strong>Conta e dados</strong>
+      <small>{{ user.email or user.name }}{% if user.phone_e164 %} · {{ user.phone_e164 }}{% endif %}</small></span></a></li>
+  <li><a href="{{ url_for('panel.invoices') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('book',18) }}</span>
+    <span class="pn-ix-txt"><strong>Pagamentos e pedidos</strong><small>Assinatura e pedidos da loja</small></span></a></li>
+  <li><a href="{{ url_for('panel.privacy') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('lock',18) }}</span>
+    <span class="pn-ix-txt"><strong>Privacidade e permissões</strong><small>Quem vê seu perfil e quais e-mails você recebe</small></span></a></li>
+  <li><a href="{{ url_for('panel.support') }}">
+    <span class="pn-ix-ic" aria-hidden="true">{{ icon('chat',18) }}</span>
+    <span class="pn-ix-txt"><strong>Suporte</strong><small>{% if answered %}{{ answered }} resposta{{ '' if answered==1 else 's' }} nova{{ '' if answered==1 else 's' }}{% else %}Fale com a equipe{% endif %}</small></span></a></li>
+</ul>
+
+<section class="pn-study" aria-labelledby="pn-study-h">
+  <h2 id="pn-study-h">Seu estudo</h2>
+  <ul class="pn-counts">
+    <li><a href="{{ url_for('library.index') }}"><b>{{ counts.favorites }}</b><span>versículos favoritos</span></a></li>
+    <li><a href="{{ url_for('bible.index', indice='notas', _anchor='indice-biblico') }}"><b>{{ counts.notes }}</b><span>marcações na Bíblia</span></a></li>
+    <li><a href="/estudo/historico"><b>{{ counts.chats }}</b><span>conversas no Estudo com IA</span></a></li>
+  </ul>
+  <p class="pn-links-row"><a href="{{ url_for('library.index', aba='historico') }}">Histórico de leitura</a>{% if not info %}<a href="{{ url_for('billing.offer') }}">Ver planos do Estudo com IA</a>{% endif %}</p>
+</section>
 {% endblock %}

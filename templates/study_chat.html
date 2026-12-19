@@ -72,22 +72,6 @@
       </div>
     </div>
     <div class="compose-dock">
-      {% if not g.user.disabled %}
-      {% if wallet and not wallet.unlimited %}
-      <div class="study-allowance quota-line{% if wallet.exhausted %} is-empty{% endif %}" role="status">
-        <span class="q-label">{% if wallet.exhausted %}Créditos do plano {{ wallet.name }} esgotados · renovam em {{ wallet.end|dia }}{% else %}Plano {{ wallet.name }}{% endif %}</span>
-        <i class="q-bar" aria-hidden="true"><b style="width:{{ 100 - wallet.pct }}%"></b></i>
-        <strong>{{ 100 - wallet.pct }}%</strong>
-        {% if wallet.exhausted or wallet.pct >= 80 %}<a class="q-sub" href="{{ url_for('plans.account_plan') }}">{{ 'Subir de plano' if wallet.source == 'assinatura' else 'Ver plano' }}</a>{% endif %}
-      </div>
-      {% endif %}
-      <div class="study-allowance quota-line" data-free-allowance {% if remaining is none %}hidden{% endif %}{% if free_pct is not none and free_pct <= 25 %} data-low{% endif %}>
-        <span class="q-label" data-q-label>{% if free_pct == 0 %}Cota gratuita do mês esgotada · renova dia 1º{% else %}Cota gratuita do mês{% endif %}</span>
-        <i class="q-bar" aria-hidden="true"><b data-q-fill style="width:{{ free_pct if free_pct is not none else 0 }}%"></b></i>
-        <strong data-q-pct>{{ free_pct if free_pct is not none else '' }}{% if free_pct is not none %}%{% endif %}</strong>
-        <a class="q-sub" data-q-sub href="{{ url_for('billing.offer', verse_id=verse.id) }}"{% if free_pct is none or free_pct > 60 %} hidden{% endif %}>Assinar</a>
-      </div>
-      {% endif %}
       {% if active %}
       <form method="post" action="{{ url_for('study.send') }}" id="study-form" class="chat-composer">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="token" value="{{ token }}">
@@ -117,7 +101,27 @@
         <ul class="dm-cite-list" data-cite-list aria-live="polite"></ul>
       </dialog>
       {% elif g.user.disabled %}<p class="expired-chat">O envio de perguntas está suspenso. Você pode reler as conversas salvas.</p>{% endif %}
-      <p class="guide-disclosure"><span id="study-status" role="status"></span><a href="/sobre">A IA pode errar. Confira as passagens.</a></p>
+      {# Rodapé do compositor numa linha só: cota à esquerda, aviso à direita.
+         Antes a cota era uma faixa própria acima da caixa de texto. #}
+      <div class="compose-foot">
+      {% if not g.user.disabled %}
+        {% if wallet and not wallet.unlimited %}
+        <div class="study-allowance quota-line{% if wallet.exhausted %} is-empty{% endif %}" role="status">
+          <span class="q-label">{% if wallet.exhausted %}Créditos do plano {{ wallet.name }} esgotados · renovam em {{ wallet.end|dia }}{% else %}Plano {{ wallet.name }}{% endif %}</span>
+          <i class="q-bar" aria-hidden="true"><b style="width:{{ 100 - wallet.pct }}%"></b></i>
+          <strong>{{ 100 - wallet.pct }}%</strong>
+          {% if wallet.exhausted or wallet.pct >= 80 %}<a class="q-sub" href="{{ url_for('plans.account_plan') }}">{{ 'Subir de plano' if wallet.source == 'assinatura' else 'Ver plano' }}</a>{% endif %}
+        </div>
+        {% endif %}
+        <div class="study-allowance quota-line" data-free-allowance {% if remaining is none %}hidden{% endif %}{% if free_pct is not none and free_pct <= 25 %} data-low{% endif %}>
+          <span class="q-label" data-q-label>{% if free_pct == 0 %}Cota gratuita do mês esgotada · renova dia 1º{% else %}Cota gratuita do mês{% endif %}</span>
+          <i class="q-bar" aria-hidden="true"><b data-q-fill style="width:{{ free_pct if free_pct is not none else 0 }}%"></b></i>
+          <strong data-q-pct>{{ free_pct if free_pct is not none else '' }}{% if free_pct is not none %}%{% endif %}</strong>
+          <a class="q-sub" data-q-sub href="{{ url_for('billing.offer', verse_id=verse.id) }}"{% if free_pct is none or free_pct > 60 %} hidden{% endif %}>Assinar</a>
+        </div>
+        {% endif %}
+        <p class="guide-disclosure"><span id="study-status" role="status"></span><a href="/sobre">A IA pode errar. Confira as passagens.</a></p>
+      </div>
     </div>
   </section>
   <template id="pending-turn">

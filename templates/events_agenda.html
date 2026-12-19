@@ -7,12 +7,11 @@
 {% macro tag(mark) %}<span class="ag-tag ag-{{ mark }}">{{ labels[mark] }}</span>{% endmacro %}
 <section class="ev ag">
   <p class="ev-back"><a href="{{ url_for('events.index') }}">← Todos os eventos</a></p>
-  <header class="ev-head">
-    <div>
+  <header class="ev-top">
+    <div class="ev-top-text">
       <h1>Minha agenda</h1>
-      <p class="lead">Os eventos em que você confirmou presença, marcou interesse ou que você organiza.</p>
+      <p class="lead">O que você confirmou, marcou interesse ou organiza.</p>
     </div>
-    <a class="button secondary" href="{{ url_for('events.index') }}">{{ icon('search',16) }} Procurar eventos</a>
   </header>
 
   {% if invites %}
@@ -38,12 +37,14 @@
   </a>
   {% endif %}
 
-  <div class="ag-layout">
-    <section class="ag-cal" aria-label="Calendário de {{ month_name }} de {{ year }}">
+  <p class="visually-hidden" aria-live="polite" data-swap-live></p>
+  <div class="ag-layout" data-swap="ag" data-swap-announce="{{ month_name|capitalize }} de {{ year }}: {{ items|length }} evento{{ '' if items|length == 1 else 's' }}{% if only %} ({{ labels[only] }}){% endif %}.">
+    <section class="ag-cal" id="calendario" aria-label="Calendário de {{ month_name }} de {{ year }}">
       <header class="ag-cal-head">
-        <a class="ag-step" href="{{ url_for('events.agenda', mes=prev, filtro=only or none) }}" aria-label="Mês anterior">‹</a>
-        <h2>{{ month_name|capitalize }} <span>{{ year }}</span></h2>
-        <a class="ag-step" href="{{ url_for('events.agenda', mes=next, filtro=only or none) }}" aria-label="Próximo mês">›</a>
+        <h2 tabindex="-1" data-swap-key="title">{{ month_name|capitalize }} <span>{{ year }}</span></h2>
+        {% if not is_current %}<a class="ev-cal-today" href="{{ url_for('events.agenda', filtro=only or none) }}#calendario" data-swap-link data-swap-key="today">Hoje</a>{% endif %}
+        <a class="ag-step" href="{{ url_for('events.agenda', mes=prev, filtro=only or none) }}#calendario" aria-label="Mês anterior" rel="prev" data-swap-link data-swap-key="prev">{{ icon('down',18) }}</a>
+        <a class="ag-step ev-cal-next" href="{{ url_for('events.agenda', mes=next, filtro=only or none) }}#calendario" aria-label="Próximo mês" rel="next" data-swap-link data-swap-key="next">{{ icon('down',18) }}</a>
       </header>
       <table class="ag-grid">
         <thead><tr>{% for d, full in (('D','domingo'),('S','segunda'),('T','terça'),('Q','quarta'),('Q','quinta'),('S','sexta'),('S','sábado')) %}<th scope="col"><abbr title="{{ full }}">{{ d }}</abbr></th>{% endfor %}</tr></thead>
@@ -52,14 +53,13 @@
         {% endfor %}</tr>{% endfor %}</tbody>
       </table>
       <ul class="ag-legend" aria-label="Legenda">{% for key in ('vou','talvez','espera','organizo') %}<li><i class="ag-{{ key }}" aria-hidden="true"></i>{{ labels[key] }}</li>{% endfor %}</ul>
-      {% if not is_current %}<p class="ag-today"><a href="{{ url_for('events.agenda', filtro=only or none) }}">Voltar para este mês</a></p>{% endif %}
     </section>
 
-    <section class="ag-list" aria-label="Eventos de {{ month_name }}">
+    <section class="ag-list" id="lista" aria-label="Eventos de {{ month_name }}">
       {% if total %}
       <nav class="ag-filter" aria-label="Filtrar">
-        <a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month)) }}"{% if not only %} aria-current="true"{% endif %}>Todos <span>{{ total }}</span></a>
-        {% for key in ('vou','talvez','espera','organizo') %}{% if counts[key] %}<a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month), filtro=key) }}"{% if only == key %} aria-current="true"{% endif %}>{{ labels[key] }} <span>{{ counts[key] }}</span></a>{% endif %}{% endfor %}
+        <a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month)) }}#lista" data-swap-link data-swap-key="filtro-todos"{% if not only %} aria-current="true"{% endif %}>Todos <span>{{ total }}</span></a>
+        {% for key in ('vou','talvez','espera','organizo') %}{% if counts[key] %}<a href="{{ url_for('events.agenda', mes='%d-%02d'|format(year, month), filtro=key) }}#lista" data-swap-link data-swap-key="filtro-{{ key }}"{% if only == key %} aria-current="true"{% endif %}>{{ labels[key] }} <span>{{ counts[key] }}</span></a>{% endif %}{% endfor %}
       </nav>
       {% endif %}
       {% if items %}
@@ -78,9 +78,10 @@
       {% else %}
       <div class="ag-empty"><p><strong>Nada marcado em {{ month_name }}.</strong></p>
         <p>Quando você confirmar presença ou marcar interesse em um evento, ele aparece aqui.</p>
-        <p><a class="button primary" href="{{ url_for('events.index') }}">Ver eventos no mapa</a></p></div>
+        <p class="ag-empty-act"><a class="button primary" href="{{ url_for('events.index') }}">Procurar eventos</a>{% if not is_current %} <a href="{{ url_for('events.agenda') }}#calendario" data-swap-link data-swap-key="today">Voltar para este mês</a>{% endif %}</p></div>
       {% endif %}
     </section>
   </div>
 </section>
 {% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='events.js') }}"></script>{% endblock %}

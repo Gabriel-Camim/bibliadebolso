@@ -122,7 +122,7 @@
       const quest = document.querySelector('[data-quest="read"]');
       if (quest && !quest.classList.contains("is-done")) {
         quest.classList.add("is-done");
-        const ring = document.querySelector(".hoje-quests .ring");
+        const ring = document.querySelector(".hoje-quests .ring, .hoje-glance .ring");
         const label = ring?.querySelector("strong");
         const n = label ? Math.min(3, parseInt(label.textContent, 10) + 1) : 0;
         if (label) { label.textContent = n + "/3"; ring.style.setProperty("--p", Math.round(n * 100 / 3)); }

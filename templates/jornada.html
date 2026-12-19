@@ -3,49 +3,51 @@
 {% block title %}Minha jornada · bibliadebolso.com{% endblock %}
 {% block content %}
 {% set lv = st.level %}{% set eq = st.equipped %}
+{# A página abre no que importa: quem você é na jornada e a chama de hoje. Sem caixas em volta;
+   a sequência e o calendário dividem uma faixa, os números viram uma linha de leitura. #}
 <section class="jr-hero" aria-labelledby="jr-title">
   {{ mascot(eq.mascot, 96, lit=data.done_today, label=eq.mascot_name) }}
-  <div>
-    <p class="jr-eyebrow">Nível {{ lv.number }} · {{ st.count }} de {{ st.total }} conquistas</p>
+  <div class="jr-id">
+    <p class="jr-eyebrow">Nível {{ lv.number }}</p>
     <h1 id="jr-title">{{ eq.title }}</h1>
     <p class="jr-level">{% if lv.next_at %}Faltam {{ lv.next_at - lv.points }} pontos de nível para {{ lv.next_title }}{% else %}Você chegou ao último nível{% endif %}</p>
     <div class="xp-bar" role="progressbar" aria-label="Progresso até o próximo nível" aria-valuenow="{{ lv.progress }}" aria-valuemin="0" aria-valuemax="100"><i style="width:{{ lv.progress }}%"></i></div>
     <div class="jr-links">
-      <a class="button" href="{{ url_for('achievements.page') }}">{{ icon('trophy',17) }} Conquistas</a>
-      <a class="button secondary" href="{{ url_for('achievements.showcase') }}">{{ icon('star',17) }} Título e mascote</a>
+      <a class="button" href="{{ url_for('journey.hoje') }}">{{ icon('flame',17) }} Missões de hoje</a>
+      <a class="jr-quiet" href="{{ url_for('achievements.showcase') }}">{{ icon('star',16) }} Título e mascote</a>
     </div>
-  </div>
-  <div class="jr-flame" aria-label="Sequência de {{ data.streak }} dias">
-    {{ flame(data.flame.slug, 40) }}
-    <strong>{{ data.streak }}</strong>
-    <small>{{ data.flame.name }} · melhor {{ data.best }}</small>
   </div>
 </section>
 {% include '_retro_invite.html' %}
 
-<div class="grid-2" style="margin-top:1.2rem">
-  <section class="card"><h2>Esta semana</h2>
+<section class="jr-band" aria-label="Sequência">
+  <div class="jr-streak">
+    <div class="jr-flame" aria-label="Sequência de {{ data.streak }} dias">
+      {{ flame(data.flame.slug, 36) }}
+      <strong>{{ data.streak }}</strong>
+      <small>{{ 'dia' if data.streak == 1 else 'dias' }} · {{ data.flame.name }}</small>
+    </div>
     <ol class="jr-week" aria-label="Últimos 7 dias">{% for d in strip %}<li class="{{ d.status }}"><i title="{{ d.date }}">{% if d.status == 'feito' %}{{ icon('flame',14) }}{% elif d.status == 'descanso' %}{{ icon('shield',14) }}{% endif %}</i>{{ d.letter }}</li>{% endfor %}</ol>
     <p class="jr-rest">{% if data.done_today %}Hoje já conta na sua sequência.{% elif data.streak %}Faça uma atividade hoje para manter {{ data.streak }} dia{{ 's' if data.streak != 1 }}.{% else %}Qualquer atividade hoje acende a chama.{% endif %}
       {% if rest_left %}Você tem {{ rest_left }} dia{{ 's' if rest_left > 1 }} de descanso guardado{{ 's' if rest_left > 1 }}: se perder um dia, a sequência continua.{% else %}A cada 7 dias seguidos você ganha um dia de descanso. Descansar também faz parte do caminho.{% endif %}</p>
-  </section>
-  <section class="card"><h2>Últimas semanas</h2>
-    <div class="heat" role="img" aria-label="Dias ativos nas últimas 14 semanas">{% for col in grid %}<div>{% for c in col %}<i class="{{ 'on' if c.on }} {{ 'future' if c.future }}" title="{{ c.date }}"></i>{% endfor %}</div>{% endfor %}</div></section>
-</div>
-<div class="stat-row">
-  <div class="stat"><strong>{{ data.best }}</strong><span>melhor sequência</span></div>
-  <div class="stat"><strong>{{ data.stats.days }}</strong><span>dias ativos</span></div>
-  <div class="stat"><strong>{{ data.stats.trails_done }}</strong><span>trilhas concluídas</span></div>
-  <div class="stat"><strong>{{ data.stats.cards }}</strong><span>versículos guardados</span></div>
-</div>
+  </div>
+  <div class="jr-heat"><h2>Últimas semanas</h2>
+    <div class="heat" role="img" aria-label="Dias ativos nas últimas 14 semanas">{% for col in grid %}<div>{% for c in col %}<i class="{{ 'on' if c.on }} {{ 'future' if c.future }}" title="{{ c.date }}"></i>{% endfor %}</div>{% endfor %}</div></div>
+</section>
+<dl class="jr-stats">
+  <div><dt>melhor sequência</dt><dd>{{ data.best }}</dd></div>
+  <div><dt>dias ativos</dt><dd>{{ data.stats.days }}</dd></div>
+  <div><dt>trilhas concluídas</dt><dd>{{ data.stats.trails_done }}</dd></div>
+  <div><dt>versículos guardados</dt><dd>{{ data.stats.cards }}</dd></div>
+</dl>
 
-<div class="jr-section"><h2>Conquistas</h2><a href="{{ url_for('achievements.page') }}">Ver as {{ st.total }}</a></div>
+<div class="jr-section"><h2>Conquistas <small>{{ st.count }} de {{ st.total }}</small></h2><a href="{{ url_for('achievements.page') }}">Ver todas</a></div>
 {% macro tile(i) %}<li><a class="ach-tile{{ ' have' if i.have }}" href="{{ url_for('achievements.detail', slug=i.slug) }}">{{ medal(i, 56, i.have) }}<strong>{{ i.title }}</strong>{% if i.have %}<small>{{ i.day[8:10]|int }}/{{ i.day[5:7] }}/{{ i.day[:4] }}</small>{% else %}<small>{{ i.value }} de {{ i.need }}</small><span class="bar"><i style="width:{{ i.pct }}%"></i></span>{% endif %}</a></li>{% endmacro %}
 {% if recent %}<h3 class="jr-sub">Alcançadas por último</h3><ul class="ach-grid">{% for i in recent %}{{ tile(i) }}{% endfor %}</ul>{% endif %}
 {% if near %}<h3 class="jr-sub">Mais perto de sair</h3><ul class="ach-grid">{% for i in near %}{{ tile(i) }}{% endfor %}</ul>{% endif %}
 
-<section class="card" style="margin-top:1.4rem"><h2>Continue de onde parou</h2><div class="stack">
-  <a class="button" href="{{ url_for('journey.hoje') }}">{{ icon('flame',17) }} Missões de hoje</a>
-  <a class="button secondary" href="{{ url_for('reading_plans.index') }}">{{ icon('route',17) }} Trilhas de estudo</a>
-  <a class="button secondary" href="{{ url_for('journey.memorize') }}">{{ icon('layers',17) }} Memorizar</a></div></section>
+<nav class="jr-more" aria-labelledby="jr-more-h"><h2 id="jr-more-h">Continue de onde parou</h2>
+  <a href="{{ url_for('reading_plans.index') }}">{{ icon('route',18) }}<span>Trilhas de estudo</span></a>
+  <a href="{{ url_for('journey.memorize') }}">{{ icon('layers',18) }}<span>Memorizar</span></a>
+  <a href="{{ url_for('achievements.page') }}">{{ icon('trophy',18) }}<span>Todas as conquistas</span></a></nav>
 {% endblock %}

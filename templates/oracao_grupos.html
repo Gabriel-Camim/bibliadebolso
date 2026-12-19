@@ -3,9 +3,9 @@
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='grupos.css') }}">{% endblock %}
 {% block content %}
 <div class="grp-wrap">
-  <div class="page-head"><div><span class="tag">{{ icon('heart',14) }} Oração</span><h1>Grupos de oração</h1>
-    <p>Um lugar privado para família, célula ou amigos pedirem oração uns pelos outros. Até 10 pessoas por grupo, só entra quem recebe o convite.</p></div>
-    <a class="button secondary" href="{{ url_for('prayer.room') }}">Ir para a sala de oração</a></div>
+  <nav class="page-crumb" aria-label="Voltar"><a href="{{ url_for('prayer.room') }}">‹ Sala de oração</a></nav>
+  <div class="page-head"><div><h1>Grupos de oração</h1>
+    <p>Um lugar privado para família, célula ou amigos pedirem oração uns pelos outros. Até 10 pessoas por grupo, só entra quem recebe o convite.</p></div></div>
   {% if groups %}
   <div class="grp-list">
     {% for g in groups %}
@@ -16,7 +16,7 @@
     {% endfor %}
   </div>
   {% endif %}
-  <section class="card grp-form">
+  <section class="grp-form grp-flat">
     <h2>Criar um grupo</h2>
     <form method="post" action="{{ url_for('prayer.group_new') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -24,7 +24,7 @@
       <button class="button primary" type="submit">Criar grupo</button>
     </form>
   </section>
-  <section class="card grp-form">
+  <section class="grp-form grp-flat">
     <h2>Entrar com um convite</h2>
     <form method="post" action="{{ url_for('prayer.group_join_code') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
