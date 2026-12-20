@@ -1,7 +1,7 @@
 {% extends "_community.html" %}
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
-{% from '_post.html' import card %}
+{% from '_post.html' import card, official_seal %}
 {% from '_mascots.html' import mascot, medal, flame %}
 {% block title %}{{ person.name }} (@{{ person.handle }}) · bibliadebolso.com{% endblock %}
 {% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='stories.css') }}">{% endblock %}
@@ -14,7 +14,7 @@
       {% if story_count %}<a class="pf-photo st-ring" href="{{ url_for('social.story_view', handle=h) }}" aria-label="Ver os stories de {{ person.name }} ({{ story_count }})">{{ avatar(person.user_id, person.name, person.av, 'xl') }}</a>{% else %}<div class="pf-photo">{{ avatar(person.user_id, person.name, person.av, 'xl') }}</div>{% endif %}
       <div class="pf-name">
         <h1>{{ person.name }}</h1>
-        <p class="pf-handle">@{{ h }}</p>
+        <p class="pf-handle">@{{ h }}{% if person.official %} <span class="pf-official">{{ official_seal(14) }} Conta oficial</span>{% endif %}</p>
         <p class="pf-counts">{% if social.list_ok %}<a href="{{ url_for('social.profile', handle=h, aba='amigos') }}"><b>{{ social.friends }}</b> amigo{{ 's' if social.friends != 1 }}</a>{% else %}<span><b>{{ social.friends }}</b> amigo{{ 's' if social.friends != 1 }}</span>{% endif %}
           {% if social.mutual %}<span>{{ social.mutual }} em comum</span>{% endif %}
           {% if social.followers_on or counts.followers %}<span><b>{{ counts.followers }}</b> seguidor{{ 'es' if counts.followers != 1 }}</span>{% endif %}</p>
@@ -26,6 +26,10 @@
       </div>
       <div class="pf-act">
         {% if mine %}<a class="button secondary" href="{{ url_for('social.edit_profile') }}">{{ icon('edit', 16) if false }}Editar perfil</a>
+        {% elif g.user and person.official %}
+          <form method="post" action="{{ url_for('social.follow', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button {{ 'secondary' if following else 'primary' }}">{{ 'Seguindo' if following else 'Seguir' }}</button></form>
+          <details class="sp-more"><summary aria-label="Mais opções">⋯</summary><div class="sp-menu">
+            <form method="post" action="{{ url_for('social.mute', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Deixar de silenciar' if is_muted else 'Silenciar no feed' }}</button></form></div></details>
         {% elif g.user %}
           <form method="post" action="{{ url_for('friends.friendship', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             {% if social.relation == 'nenhum' %}<button class="button primary" name="acao" value="pedir">Adicionar amigo</button>
@@ -39,7 +43,7 @@
             <form method="post" action="{{ url_for('friends.block', handle=h) }}" data-confirm="Bloquear {{ person.name }}? Vocês deixam de ver as publicações um do outro e a amizade é desfeita."><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">Bloquear</button></form>
             <form method="post" action="{{ url_for('social.mute', handle=h) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="sp-linkbtn">{{ 'Deixar de silenciar' if is_muted else 'Silenciar no feed' }}</button></form>
             <a class="sp-linkbtn" href="#denunciar" data-open-details="denunciar">Denunciar perfil</a></div></details>
-        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">Entrar para adicionar</a>{% endif %}
+        {% else %}<a class="button primary" href="{{ url_for('accounts.login', next=request.path) }}">{{ 'Entrar para seguir' if person.official else 'Entrar para adicionar' }}</a>{% endif %}
       </div>
     </div>
     <nav class="pf-tabs" aria-label="Seções do perfil">

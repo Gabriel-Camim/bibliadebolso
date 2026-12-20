@@ -23,6 +23,9 @@
 .tl-pill select:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 .tl-pill option { color: var(--ink); background: var(--surface); }
 .tl-pill.is-fixed { padding-right: .7rem; }
+.tl-pill.tl-as-official { padding-right: .7rem; cursor: pointer; }
+.tl-pill.tl-as-official input { margin: 0; accent-color: var(--gold); }
+.tl-pill.tl-as-official:has(input:checked) { border-color: var(--gold); background: var(--gold-wash); }
 .tl-kinds { display: inline-flex; margin-left: auto; padding: .15rem; border-radius: 999px; background: var(--surface-2); }
 .tl-kinds label { position: relative; padding: .32rem .7rem; border-radius: 999px; font: 600 .8rem/1 var(--sans); color: var(--muted); cursor: pointer; white-space: nowrap; }
 .tl-kinds input { position: absolute; opacity: 0; pointer-events: none; }
@@ -131,6 +134,9 @@
 .tl-h .tl-name { color: var(--ink); font-weight: 700; font-size: .98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tl-h .tl-name:hover { text-decoration: underline; }
 .tl-h .tl-handle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Selo da conta oficial: dourado do tema, com o visto na cor do papel (vale para dia, sépia e noite). */
+.tl-official { display: inline-flex; align-self: center; flex: none; color: var(--gold); --official-check: var(--surface); }
+.tl-official svg { display: block; }
 .tl-h time { white-space: nowrap; }
 .tl-h .tl-menu { margin-left: auto; align-self: center; }
 .tl-kind { display: inline-flex; align-items: center; gap: .25rem; margin: .15rem 0 0; font: 700 .76rem/1 var(--sans); color: var(--gold-ink); }

@@ -15,7 +15,8 @@
     <div class="tl-c-top">
       {% if group %}<input type="hidden" name="group" value="{{ group.slug }}"><span class="tl-pill is-fixed">{{ icon('users', 14) }} {{ group.name }}</span>
       {% else %}<label class="tl-pill">{{ icon('home', 14) }}<span class="visually-hidden">Onde publicar</span><select name="group" data-where><option value="">No meu perfil</option>{% for x in groups %}<option value="{{ x.slug }}" data-kind="{{ x.kind }}">{{ x.name }}{{ ' (página)' if x.kind == 'pagina' }}</option>{% endfor %}</select></label>
-      <label class="tl-pill" data-aud-wrap>{{ icon('lock', 13) }}<span class="visually-hidden">Quem vê</span><select name="audience" data-aud>{% for key, label in AUDIENCES.items() %}<option value="{{ key }}" {{ 'selected' if key == 'amigos' }}>{{ label }}</option>{% endfor %}</select></label>{% endif %}
+      <label class="tl-pill" data-aud-wrap>{{ icon('lock', 13) }}<span class="visually-hidden">Quem vê</span><select name="audience" data-aud>{% for key, label in AUDIENCES.items() %}<option value="{{ key }}" {{ 'selected' if key == 'amigos' }}>{{ label }}</option>{% endfor %}</select></label>
+      {% if site_owner() %}<label class="tl-pill tl-as-official" title="Publica como a conta oficial, sempre pública, no feed geral"><input type="checkbox" name="como" value="oficial">Como @bibliadebolso</label>{% endif %}{% endif %}
       <div class="tl-kinds" role="radiogroup" aria-label="Tipo de publicação"><label><input type="radio" name="kind" value="post" checked>Palavra</label><label><input type="radio" name="kind" value="oracao">Pedido de oração</label><label><input type="radio" name="kind" value="testemunho">Testemunho</label></div>
       <div class="tl-fmt" role="toolbar" aria-label="Formatação" hidden data-fmt>
         <button type="button" class="tl-tool" data-cmd="bold" aria-label="Negrito" title="Negrito (Ctrl+B)" aria-pressed="false"><b>N</b></button>
