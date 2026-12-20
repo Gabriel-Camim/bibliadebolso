@@ -20,10 +20,11 @@
     }
     const prompt = window.__installPrompt;
     if (!prompt) return;
+    // O pedido do Chrome só vale uma vez: a faixa some e volta só se o navegador mandar um novo.
     window.__installPrompt = null;
+    band.hidden = true;
     prompt.prompt();
-    const choice = await prompt.userChoice.catch(() => null);
-    if (choice && choice.outcome === "accepted") band.hidden = true;
+    await prompt.userChoice.catch(() => null);
   });
   // Toque fora da folha fecha, como as folhas do próprio iOS.
   sheet?.addEventListener("click", event => { if (event.target === sheet) sheet.close(); });
