@@ -12,6 +12,24 @@
     <label class="check"><input type="checkbox" name="beta" {{ 'checked' if beta }}> Beta fechado: só convidados enxergam (vale enquanto a comunidade não está aberta)</label>
     <button class="button primary" type="submit">Salvar</button>
   </form>
+  <h2 id="conta-oficial">Conta oficial @bibliadebolso</h2>
+  <div class="card">
+    {% if not official.id %}
+    <p>Uma conta da equipe no feed, com selo de oficial, para novidades, como usar o site e uma dica por dia. Ninguém entra nela: você publica pelo editor do feed marcando "Como @bibliadebolso". Ao criar, ela publica as boas-vindas e fixa no feed.</p>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button primary" name="action" value="oficial_criar">Criar a conta oficial</button></form>
+    {% else %}
+    <p><a href="{{ url_for('social.profile', handle=official.handle) }}">Ver o perfil @{{ official.handle }}</a> · {{ official.followers }} seguidor{{ '' if official.followers == 1 else 'es' }} · {{ official.left }} dica{{ '' if official.left == 1 else 's' }} na fila.
+      Para escrever uma publicação sua como @{{ official.handle }}, use o editor do <a href="{{ url_for('social.feed') }}">feed</a> e marque "Como @{{ official.handle }}".</p>
+    <form method="post" class="admin-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="oficial_auto">
+      <label class="check"><input type="checkbox" name="auto" {{ 'checked' if official.auto }}> Publicar uma dica por dia (a partir das 9 h, pela rotina agendada de /loja/tarefas)</label>
+      <button class="button secondary" type="submit">Salvar</button></form>
+    <table class="admin-table"><thead><tr><th>Publicação</th><th>Tipo</th><th>Situação</th><th></th></tr></thead><tbody>
+      {% for r in official.rows %}<tr><td>{{ r.headline }}{% if r.months %}<br><small>Só em dezembro e janeiro</small>{% endif %}</td><td>{{ r.kind }}</td>
+        <td>{% if r.post_id and r.gone %}Publicada e apagada{% elif r.post_id %}<a href="{{ url_for('social.post_page', post_id=r.post_id) }}">Publicada</a>{% if r.stats %} · {{ r.stats.likes }} amém · {{ r.stats.comments }} comentário{{ '' if r.stats.comments == 1 else 's' }}{% if r.stats.hidden %} · oculta{% endif %}{% endif %}{% elif r.next %}<b>Próxima</b>{% else %}Na fila{% endif %}</td>
+        <td>{% if not r.post_id %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="key" value="{{ r.key }}"><button class="button secondary" name="action" value="oficial_publicar">Publicar agora</button></form>{% endif %}</td></tr>{% endfor %}
+    </tbody></table>
+    {% endif %}
+  </div>
   <h2>Beta fechado</h2>
   <div class="card">
     <form method="post" class="admin-form" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:end"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="beta_invite">

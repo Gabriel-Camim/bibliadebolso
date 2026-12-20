@@ -1789,6 +1789,11 @@ def scheduled_tasks():
         result["versiculo"] = verse_mail.flush()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por e-mail.")
+    try:                                    # dica do dia da conta oficial @bibliadebolso (no máximo uma por dia)
+        import official
+        result["oficial"] = official.flush()
+    except Exception:
+        current_app.logger.warning("Falha ao publicar a dica do dia da conta oficial.")
     if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]

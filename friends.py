@@ -311,6 +311,9 @@ def friendship(handle):
     if action == "pedir":
         if now_state == "bloqueado":
             abort(404)
+        if person["official"]:
+            flash("A conta oficial não recebe pedidos de amizade. Toque em Seguir para ver as novidades no seu feed.")
+            return redirect(back, code=303)
         if now_state == "recebido":
             action = "aceitar"               # os dois pediram: vira amizade
         elif now_state != "nenhum":

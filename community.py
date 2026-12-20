@@ -15,6 +15,7 @@ from flask import Blueprint, abort, flash, redirect, render_template, request, u
 
 from accounts import _is_owner, admin_required, current_user, login_required
 from core import get_db
+import official
 
 bp = Blueprint("community", __name__)
 
@@ -135,6 +136,17 @@ def admin():
                 db.execute("INSERT INTO community_settings(key,value) VALUES('beta',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
                            ("1" if request.form.get("beta") else "0",))
                 flash("Configuração salva.")
+            elif action == "oficial_criar":
+                official.ensure(db)
+                flash("Conta @bibliadebolso pronta. As boas-vindas foram publicadas e fixadas no feed.")
+            elif action == "oficial_auto":
+                official.set_auto(db, bool(request.form.get("auto")))
+                flash("Uma dica por dia ligada." if request.form.get("auto") else "Dica diária desligada. Você ainda pode publicar cada uma pelo botão.")
+            elif action == "oficial_publicar":
+                key = request.form.get("key", "")
+                if official.account_id(db) and key in official.BY_KEY and key not in official.published(db):
+                    official.publish(db, key)
+                    flash("Dica publicada como @bibliadebolso.")
             elif action == "beta_invite":
                 code = secrets.token_urlsafe(9)
                 uses = max(1, min(request.form.get("max_uses", 20, type=int) or 20, 500))
@@ -189,7 +201,7 @@ def admin():
                            FROM events e JOIN users u ON u.id=e.user_id ORDER BY e.created DESC LIMIT 50""").fetchall()
     return render_template("admin_community.html", on=setting(db, "enabled", "0") == "1", reports=reports, events=events,
                            reasons=REPORT_REASONS, bans=moderation.bans(db), ban_days=moderation.BAN_DAYS,
-                           beta=setting(db, "beta", "0") == "1", **beta_panel(db))
+                           beta=setting(db, "beta", "0") == "1", **beta_panel(db), **official.panel(db))
 
 
 def beta_panel(db):

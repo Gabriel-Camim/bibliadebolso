@@ -306,7 +306,7 @@ def _posts(db, user, where="", params=(), before=None, limit=PAGE, listing=None,
     """Publicações visíveis para `user`. `listing` (de _listing) escolhe ordem e período: em 'recentes' a página seguinte
     vem por ?antes=<id>; em 'relevantes' (curtidas/orações + 2× comentários, desempate pelo mais novo) por ?pg=N.
     Devolve (posts, próxima) onde próxima é o id para ?antes= ou o número da próxima página."""
-    sql = """SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS user_name, pr.handle AS handle, pr.avatar_version AS av, g.name AS group_name, g.slug AS group_slug, g.kind AS group_kind,
+    sql = """SELECT p.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS user_name, pr.handle AS handle, pr.avatar_version AS av, (u.auth_provider='sistema') AS official, g.name AS group_name, g.slug AS group_slug, g.kind AS group_kind,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id) AS likes,
              (SELECT count(*) FROM post_comments c WHERE c.post_id=p.id AND c.hidden=0) AS comments,
              (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id AND l.user_id=?) AS liked,
@@ -550,6 +550,9 @@ def publish():
             video = video_ref(request.form["video"])
         except ValueError as error:
             return refuse(str(error))
+    as_official = request.form.get("como") == "oficial" and _is_owner(user)
+    if as_official and request.form.get("group"):
+        return refuse("A conta oficial publica só no feed. Em \"Onde publicar\", escolha \"No meu perfil\".")
     group, mode = None, "todos"
     if request.form.get("group"):
         group = db.execute("SELECT * FROM groups WHERE slug=? AND hidden=0", (request.form["group"],)).fetchone()
@@ -560,6 +563,10 @@ def publish():
     has_poll = len([x for x in request.form.getlist("poll_option") if x.strip()]) >= 2
     if not (body or video or verse_id or files or has_poll or request.form.get("quote", type=int)):
         return refuse("Escreva algo, anexe uma foto, um vídeo ou um versículo.")
+    if as_official:                 # o dono fala como @bibliadebolso: a publicação é da conta oficial e sempre pública
+        import official
+        official.ensure(db)
+        user, audience = dict(official.account(db)), "publico"
     if _throttle("posts", user["id"], "user_id", POSTS_PER_DAY):
         return refuse("Você já publicou bastante hoje. Tente de novo amanhã.")
     try:
@@ -578,9 +585,10 @@ def publish():
             timeline.after_publish(db, cursor.lastrowid, user, body, request.form, group, waiting)
     except ValueError as error:
         return refuse(str(error))
-    profile_for(db, user)
-    import achievements
-    achievements.after_social()
+    if not as_official:
+        profile_for(db, user)
+        import achievements
+        achievements.after_social()
     flash("Enviado. A equipe do grupo aprova antes de aparecer." if waiting else "Publicado.")
     return jsonify(ok=True, go=back) if by_script else redirect(back, code=303)
 
@@ -806,7 +814,7 @@ def flag(kind, target_id):
 
 # ───────── perfis
 def _profile_by_handle(db, handle):
-    row = db.execute("""SELECT pr.user_id, pr.handle, pr.bio, pr.city, pr.church, pr.favorite_verse, pr.avatar_version AS av, pr.visibility, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, u.disabled
+    row = db.execute("""SELECT pr.user_id, pr.handle, pr.bio, pr.city, pr.church, pr.favorite_verse, pr.avatar_version AS av, pr.visibility, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, u.disabled, (u.auth_provider='sistema') AS official
                         FROM user_profiles pr JOIN users u ON u.id=pr.user_id WHERE pr.handle=?""", (handle,)).fetchone()
     if row is None or row["disabled"]:
         abort(404)
