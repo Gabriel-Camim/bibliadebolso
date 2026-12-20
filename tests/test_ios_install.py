@@ -23,12 +23,15 @@ class IosInstallTest(TestCase):
         self.assertEqual(response.status_code, 200)
         return response.get_data(as_text=True)
 
-    def test_safari_on_iphone_shows_the_two_steps(self):
+    def test_safari_on_iphone_shows_band_and_sheet(self):
         page = self.home(SAFARI)
-        self.assertIn('class="ios-install"', page)
-        self.assertIn("Adicionar à Tela de Início", page)
+        self.assertIn("Adicione a Bíblia na sua tela inicial", page)
+        band = page.split("data-app-install")[1].split(">")[0]
+        self.assertIn("data-ios", band)
+        self.assertNotIn("hidden", band)
+        self.assertIn('id="app-install-sheet"', page)
         self.assertIn("barra do Safari", page)
-        self.assertNotIn("<button", page.split('class="ios-install"')[1].split("</aside>")[0])
+        self.assertIn("app_install.js", page)
 
     def test_chrome_on_iphone_points_to_the_top_bar(self):
         page = self.home(CHROME_IOS)
@@ -38,6 +41,10 @@ class IosInstallTest(TestCase):
     def test_in_app_browser_asks_to_open_safari_first(self):
         self.assertIn("Abrir no navegador", self.home(INSTAGRAM))
 
-    def test_hidden_elsewhere(self):
-        self.assertNotIn('class="ios-install"', self.home(ANDROID))
-        self.assertNotIn('class="ios-install"', self.home("Mozilla/5.0 (Windows NT 10.0) Chrome/143.0"))
+    def test_android_band_waits_for_the_browser_install_prompt(self):
+        for ua in (ANDROID, "Mozilla/5.0 (Windows NT 10.0) Chrome/143.0"):
+            page = self.home(ua)
+            band = page.split("data-app-install")[1].split(">")[0]
+            self.assertIn("hidden", band)
+            self.assertNotIn("data-ios", band)
+            self.assertNotIn('id="app-install-sheet"', page)

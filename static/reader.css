@@ -254,22 +254,46 @@ body[data-view="reader"] .main-shell {margin-block:clamp(1rem,2.6vw,2.2rem) clam
 @media (min-width:60.01rem) {.hoje-home {position:sticky;top:calc(64px + 1.25rem)}}
 @media (min-width:560.02px) {.vact .verse-grid {grid-template-columns:repeat(auto-fit,minmax(5.4rem,1fr))}}
 
-/* Aviso de instalação no iPhone (_ios_install.html). Fica acima do panorama, como um cartão claro com o
-   ícone do app; some quando o site já foi aberto pela Tela de Início. */
-.ios-install {
-  display:flex;gap:.95rem;align-items:flex-start;margin:0 0 clamp(.8rem,2vw,1.2rem);
-  padding:1rem 1.1rem 1.05rem;border-radius:1.1rem;
-  background:var(--tone-gold);border:1px solid var(--line-gold);box-shadow:var(--shadow-1);color:var(--ink);
+/* Faixa "Adicione a Bíblia na sua tela inicial" (_ios_install.html, app_install.js). Fina, em degradê vinho-rosa
+   para se destacar do verde e creme do site; o mesmo nos três temas. */
+.app-install {
+  --install-a:#9c1f4f; --install-b:#d9437a;
+  display:grid;grid-template-columns:auto 1fr;column-gap:.65rem;row-gap:.45rem;align-items:center;width:100%;margin:0 0 clamp(.75rem,2vw,1.1rem);
+  padding:.65rem .8rem .6rem;border:0;border-radius:.95rem;cursor:pointer;text-align:left;
+  background:linear-gradient(100deg,var(--install-a),var(--install-b));color:#fff;font-family:var(--sans);
+  box-shadow:0 10px 22px -12px color-mix(in srgb,var(--install-a) 80%,#000);
+  transition:transform .15s ease,box-shadow .15s ease;
 }
-.ios-install-icon {flex:none;width:3.5rem;height:3.5rem;border-radius:.85rem;box-shadow:0 1px 3px rgba(0,0,0,.18)}
-.ios-install-copy {min-width:0}
-.ios-install h2 {margin:0 0 .45rem;font:600 1.12rem/1.25 var(--serif);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
-.ios-install ol {margin:0;padding-left:1.15rem;display:grid;gap:.35rem;font:500 .92rem/1.5 var(--sans);color:var(--ink-2)}
-.ios-install li::marker {font-weight:700;color:var(--gold-ink)}
-.ios-install p {margin:.55rem 0 0;font:.82rem/1.45 var(--sans);color:var(--muted)}
-.ios-key {
-  display:inline-flex;align-items:center;gap:.28rem;padding:.04rem .45rem;border-radius:.45rem;vertical-align:baseline;
-  background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:600;white-space:nowrap;
+.app-install:hover {box-shadow:0 14px 26px -12px color-mix(in srgb,var(--install-a) 85%,#000)}
+.app-install:active {transform:scale(.985)}
+.app-install:focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+.app-install-plus {flex:none;display:grid;place-items:center;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid #fff}
+.app-install-plus svg {stroke-width:2.6}
+.app-install-copy {display:contents}
+.app-install-how {grid-column:1 / -1}
+.app-install strong {font-size:1rem;line-height:1.2;font-weight:700}
+.app-install-how {display:flex;flex-wrap:wrap;gap:.35rem;font-size:.72rem;font-weight:600}
+.app-install-how span {display:inline-flex;align-items:center;gap:.25rem;padding:.12rem .5rem;border-radius:99px;background:#ffffff2e;white-space:nowrap}
+@media (min-width:46.01rem) {.app-install {grid-template-columns:auto auto auto;column-gap:.8rem;width:auto;max-width:100%;padding-right:1.2rem}.app-install-how {grid-column:auto}}
+@media (display-mode:standalone) {.app-install {display:none}}
+@media (prefers-reduced-motion:reduce) {.app-install {transition:none}}
+
+/* Folha do iPhone com os dois passos. Sobe de baixo, perto da barra do Safari onde está o Compartilhar. */
+.app-sheet {
+  width:min(26rem,calc(100% - 1.2rem));max-width:none;margin:auto auto .6rem;padding:1.1rem 1.2rem 1.1rem;
+  border:1px solid var(--line);border-radius:1.4rem;background:var(--surface);color:var(--ink);text-align:center;
+  box-shadow:var(--shadow-2);
 }
-.ios-key svg {flex:none;color:var(--accent)}
-@media (display-mode:standalone) {.ios-install {display:none}}
+.app-sheet::backdrop {background:rgba(10,14,12,.5)}
+.app-sheet[open] {animation:app-sheet-up .22s ease-out}
+@keyframes app-sheet-up {from {transform:translateY(1.5rem);opacity:0}}
+.app-sheet-icon {width:3.4rem;height:3.4rem;border-radius:.8rem}
+.app-sheet h2 {margin:.5rem 0 .85rem;font:600 1.2rem/1.25 var(--serif);color:var(--ink)}
+.app-sheet ol {list-style:none;margin:0;padding:0;display:grid;gap:.55rem;text-align:left}
+.app-sheet li {display:flex;gap:.7rem;align-items:flex-start;padding:.7rem;border-radius:.9rem;background:var(--surface-2);font:.95rem/1.4 var(--sans);color:var(--ink-2)}
+.app-sheet li strong {color:var(--ink)}
+.app-sheet li small {display:block;margin-top:.15rem;color:var(--muted);font-size:.82rem}
+.app-sheet-key {flex:none;display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:.6rem;background:linear-gradient(135deg,#9c1f4f,#d9437a);color:#fff;font-weight:700}
+.app-sheet form {margin:.9rem 0 0}
+.app-sheet-ok {width:100%;justify-content:center}
+@media (prefers-reduced-motion:reduce) {.app-sheet[open] {animation:none}}
