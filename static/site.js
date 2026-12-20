@@ -394,6 +394,13 @@ if (draw) {
 }
 
 // Modo offline: registra o service worker (só arquivos estáticos e uma página de aviso).
+// O Chrome avisa uma vez que o site pode ser instalado; guardamos o aviso para a faixa da página inicial
+// (static/app_install.js) abrir a instalação no toque, mesmo que o script dela carregue depois.
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  window.__installPrompt = event;
+  window.dispatchEvent(new Event("installprompt:ready"));
+});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
