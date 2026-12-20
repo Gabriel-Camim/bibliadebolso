@@ -11,10 +11,10 @@ Como funciona
   - O dono também publica como @bibliadebolso pelo próprio editor do feed (caixa "Como @bibliadebolso").
   - Perfil público, aceita seguidores e não recebe pedido de amizade nem mensagem. Não recebe e-mail.
 
-O estado (dicas já publicadas, data da última, ligado/desligado) fica em community_settings: nenhuma tabela nova.
+O estado fica em community_settings (uma linha 'oficial_dica:<chave>' por dica publicada, 'oficial_ultima' e
+'oficial_auto'): nenhuma tabela nova.
 """
 import base64
-import json
 import time
 from datetime import datetime
 from pathlib import Path
@@ -215,18 +215,19 @@ def ensure(db=None, now=None):
         post_id = publish(db, WELCOME["key"], now=now)
         import social
         with db:
+            if post_id is None:
+                return uid
             if db.execute("SELECT count(*) FROM post_pins WHERE scope='feed'").fetchone()[0] < social.MAX_PINS:
                 db.execute("INSERT OR IGNORE INTO post_pins(post_id,scope,by_user,created) VALUES(?,'feed',NULL,?)", (post_id, now or _now()))
     return uid
 
 
 def published(db):
-    """{chave da dica: id da publicação} das que já saíram."""
-    try:
-        data = json.loads(_setting(db, "oficial_publicadas", "{}") or "{}")
-    except ValueError:
-        data = {}
-    return data if isinstance(data, dict) else {}
+    """{chave da dica: id da publicação} das que já saíram (cada uma tem a sua linha 'oficial_dica:<chave>')."""
+    out = {}
+    for r in db.execute("SELECT key, value FROM community_settings WHERE key LIKE 'oficial_dica:%'"):
+        out[r["key"].split(":", 1)[1]] = int(r["value"]) if str(r["value"]).isdigit() else None
+    return out
 
 
 def auto_on(db):
@@ -239,19 +240,21 @@ def set_auto(db, on):
 
 
 def publish(db, key, now=None):
-    """Publica uma dica (ou as boas-vindas) como @bibliadebolso. Devolve o id da publicação."""
+    """Publica uma dica (ou as boas-vindas) como @bibliadebolso. Devolve o id da publicação, ou None se ela já saiu.
+    A dica é reservada antes de publicar (INSERT OR IGNORE da linha dela): dois pedidos ao mesmo tempo, da rotina ou
+    do painel, nunca publicam a mesma dica duas vezes."""
     tip = BY_KEY[key]
     uid = account_id(db)
     if uid is None:
         raise LookupError("A conta oficial ainda não existe.")
     stamp = now or _now()
     with db:
+        if not db.execute("INSERT OR IGNORE INTO community_settings(key,value) VALUES(?, '')", ("oficial_dica:" + key,)).rowcount:
+            return None
         post_id = db.execute("""INSERT INTO posts(user_id,kind,body,audience,share_url,share_title,share_text,share_kind,created)
                                 VALUES(?,'post',?,'publico',?,?,?,?,?)""",
                              (uid, tip["body"], tip["url"], tip["title"], tip["text"], tip["kind"], stamp)).lastrowid
-        done = published(db)
-        done[key] = post_id
-        _set(db, "oficial_publicadas", json.dumps(done))
+        _set(db, "oficial_dica:" + key, post_id)
         if key != WELCOME["key"]:
             _set(db, "oficial_ultima", stamp)
     return post_id
@@ -284,8 +287,13 @@ def flush(now=None):
     tip = next_tip(db, now)
     if tip is None:
         return 0
-    publish(db, tip["key"], now=now)
-    return 1
+    # Reserva o dia: só um pedido passa por esta troca condicional, mesmo com duas rotinas ao mesmo tempo.
+    with db:
+        db.execute("INSERT OR IGNORE INTO community_settings(key,value) VALUES('oficial_ultima','0')")
+        if not db.execute("UPDATE community_settings SET value=? WHERE key='oficial_ultima' AND CAST(value AS INTEGER) <= ?",
+                          (str(now), now - MIN_GAP)).rowcount:
+            return 0
+    return 1 if publish(db, tip["key"], now=now) else 0
 
 
 def panel(db):
@@ -293,7 +301,7 @@ def panel(db):
     uid = account_id(db)
     done = published(db)
     stats = {}
-    ids = [v for v in done.values() if isinstance(v, int)]
+    ids = [v for v in done.values() if v]
     if ids:
         marks = ",".join("?" * len(ids))
         for r in db.execute(f"""SELECT p.id, p.hidden, (SELECT count(*) FROM post_likes l WHERE l.post_id=p.id) AS likes,

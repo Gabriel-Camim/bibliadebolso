@@ -95,6 +95,19 @@ class OfficialTest(unittest.TestCase):
         with self.app.test_request_context():
             self.assertEqual(official.flush(now=at(24, 10)), 0)
 
+    def test_same_tip_claimed_once(self):
+        """Dois pedidos ao mesmo tempo (rotina e painel) não publicam a mesma dica duas vezes."""
+        uid = self.create()
+        with self.app.test_request_context():
+            db = get_db()
+            self.assertTrue(official.publish(db, "hoje"))
+            self.assertIsNone(official.publish(db, "hoje"))
+            # a reserva do dia vence mesmo se outro pedido já leu a data antiga
+            with db:
+                db.execute("UPDATE community_settings SET value=? WHERE key='oficial_ultima'", (str(at(23, 10)),))
+            self.assertEqual(official.flush(now=at(23, 11)), 0)
+        self.assertEqual(self.one("SELECT count(*) AS n FROM posts WHERE user_id=? AND share_url='/hoje'", (uid,))["n"], 2)   # boas-vindas + dica
+
     def test_seasonal_tip_skipped_out_of_season(self):
         self.create()
         june = int(datetime(2027, 6, 2, 10, tzinfo=telemetry.BRT).timestamp())
