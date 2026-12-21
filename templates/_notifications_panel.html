@@ -19,7 +19,7 @@
   {% elif n.kind == 'aceite' and n.handle %}{% set href = url_for('social.profile', handle=n.handle) %}
   {% elif n.ref and not n.kind.startswith('grupo') and not n.kind.startswith('igreja') %}{% set href = url_for('social.post_page', post_id=n.ref) %}
   {% else %}{% set href = url_for('friends.notifications_page') %}{% endif %}
-  <li class="{{ 'is-new' if not n.read_at }}"><a href="{{ href }}">
+  <li {% if not n.read_at %}data-notif-id="{{ n.id }}" {% endif %}class="{{ 'is-new' if not n.read_at }}"><a href="{{ href }}">
     {% if is_live or is_course %}<span class="av notif-ico" aria-hidden="true">{{ icon('play' if is_live else 'book', 18) }}</span>{% elif system or (is_event and n.kind != 'evento_convite') %}<span class="av notif-ico" aria-hidden="true">{{ icon('shield' if n.kind == 'suspensao' else ('calendar' if is_event else 'check'), 18) }}</span>{% else %}{{ avatar(n.actor_id, n.name, n.av, 'sm') }}{% endif %}
     <span>{% if is_live %}A transmissão <b>{{ n.live_title or 'que você marcou' }}</b> {{ n.text }}{% elif is_course %}O curso <b>{{ n.course_title or 'em que você se inscreveu' }}</b> {{ n.text }}{% elif system %}{{ n.text }}{% elif is_event and n.kind != 'evento_convite' %}O evento <b>{{ n.event_title or 'que você marcou' }}</b> {{ n.text }}{% else %}<b>{{ n.name }}</b> {{ n.text }}{% if n.kind == 'evento_convite' %} <b>{{ n.event_title or 'da comunidade' }}</b>{% elif n.group_name %} · {{ n.group_name }}{% endif %}{% endif %}<small>{{ n.created|ago }}</small></span></a></li>
 {% endfor %}</ul>

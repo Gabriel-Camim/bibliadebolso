@@ -496,10 +496,17 @@ def notifications_panel():
 @bp.post("/comunidade/avisos/lidos")
 @login_required
 def notifications_read():
-    """Abrir o sino zera o número; os avisos novos continuam destacados na lista até a próxima vez."""
+    """Reconhece somente as linhas exibidas neste painel, pertencentes à conta atual."""
     gate()
-    _mark_read(get_db(), current_user())
-    return jsonify(ok=True)
+    ids = request.form.getlist("id")
+    if not 1 <= len(ids) <= 8 or any(not n.isascii() or not n.isdigit() or len(n) > 18 for n in ids):
+        abort(400)
+    db, me = get_db(), current_user()
+    with db:
+        db.execute("UPDATE notifications SET read_at=? WHERE user_id=? AND read_at IS NULL AND id IN (" +
+                   ",".join("?" for _ in ids) + ")", (_now(), me["id"], *ids))
+    _unread_cache.pop(me["id"], None)
+    return jsonify(ok=True, remaining=unread(db, me))
 
 
 def birthdays(db, me, days=7):
