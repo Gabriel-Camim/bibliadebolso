@@ -446,6 +446,7 @@ def create_app(config=None):
         verse, receipt = draw_verse(opened=False)
         saved, bookmarked = draw_marks(verse, receipt)
         return jsonify(text=verse["text"], reference=verse["reference"], verse_id=verse["id"],
+                       is_daily=verse["id"] == journey.daily_verse()["id"],
                        saved=saved, bookmarked=bookmarked, draw_token=receipt,
                        book=verse["book_code"], chapter=verse["chapter"], start_verse=verse["start_verse"],
                        bookmark_index_url=bookmark_index_url(verse),
