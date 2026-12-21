@@ -83,12 +83,17 @@ class ShopTest(TestCase):
         self.assertEqual(uid, 3)
         path = f"/loja/pedido/{order_id}"
         self.stripe_calls.clear()
+        self.assertIn("Todos os seus pedidos ficam em", buyer.get(path).get_data(as_text=True))
+        self.assertIn("Acompanhar pedido", self.partner.get(path).get_data(as_text=True))
         self.assertEqual(self.post(self.partner, path + "/pagar").status_code, 404)
         with self.app.app_context():
             db = get_db()
             with db:
                 db.execute("UPDATE shop_orders SET user_id=NULL WHERE id=?", (order_id,))
         self.assertEqual(self.guest.get(path).status_code, 200)
+        legacy = buyer.get(path).get_data(as_text=True)
+        self.assertIn("Acompanhar pedido", legacy)
+        self.assertNotIn("Todos os seus pedidos ficam em", legacy)
         self.assertEqual(self.post(self.guest, path + "/pagar").status_code, 302)
         self.assertEqual(self.stripe_calls, [])
         self.assertEqual(self.post(buyer, path + "/pagar").status_code, 303)
