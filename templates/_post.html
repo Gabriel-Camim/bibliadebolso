@@ -55,6 +55,7 @@
     {% if p.notebook %}<a class="sp-page" href="{{ p.notebook.url }}"><small>{{ icon('feather', 14) }} Página do caderno</small><b>{{ p.notebook.title }}</b>{% if p.notebook.lead %}<span>{{ p.notebook.lead }}</span>{% endif %}<small>Abrir a página</small></a>{% endif %}
     {% if p.live %}{% include '_live_card.html' %}{% endif %}
     {% if p.course %}<a class="sp-course" href="{{ url_for('social.course', course_id=p.course.id) }}">{% if p.course.cover_media %}<img src="{{ url_for('social.media_mini', media_id=p.course.cover_media) }}" alt="" loading="lazy">{% endif %}<span><small>Curso · {{ p.course.group_name }}</small><b>{{ p.course.title }}</b><small>{{ p.course.lessons }} aula{{ 's' if p.course.lessons != 1 }}</small></span></a>{% endif %}
+    {% if p.campaign %}{% include '_fund_card.html' %}{% endif %}
     {% if p.photos %}<div class="sp-photos n{{ [p.photos|length, 4]|min }}">{% for f in p.photos %}<a href="{{ url_for('social.media', media_id=f.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('social.media_mini', media_id=f.id) if p.photos|length > 1 else url_for('social.media', media_id=f.id) }}" alt="Foto da publicação" loading="lazy" width="{{ f.w }}" height="{{ f.h }}"></a>{% endfor %}</div>{% endif %}
     {% if p.embed %}
       {% if p.embed[0] == 'file' %}<video class="sp-video-el" controls preload="none" src="{{ p.embed[1] }}"></video>

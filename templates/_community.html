@@ -16,6 +16,7 @@
   ('igrejas', 'Igrejas', url_for('social.church_list'), 'emblem'),
   ('eventos', 'Eventos', url_for('events.index'), 'calendar'),
   ('cursos', 'Cursos', url_for('social.course_catalog'), 'book'),
+  ('campanhas', 'Campanhas', url_for('social.campaigns_index'), 'gift'),
   ('oracao', 'Sala de oração', url_for('prayer.room'), 'heart'),
 ] %}
 <div class="cm{{ ' cm-norail' if rail is defined and not rail }}">

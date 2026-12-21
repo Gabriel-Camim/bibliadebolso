@@ -290,6 +290,9 @@ def admin_reports(db):
         elif r["kind"] == "grupo":
             row = db.execute("SELECT name, slug FROM groups WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0], url_for("social.group", slug=row[1])) if row else ("", "")
+        elif r["kind"] == "campanha":
+            row = db.execute("SELECT title FROM fund_campaigns WHERE id=?", (r["target_id"],)).fetchone()
+            snippet, link = (row[0] if row else ""), url_for("social.campaign", campaign_id=r["target_id"])
         elif r["kind"] == "event":
             row = db.execute("SELECT title FROM events WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0] if row else ""), url_for("events.detail", event_id=r["target_id"])

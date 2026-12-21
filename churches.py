@@ -279,10 +279,11 @@ def page_context(db, g, user, code=None):
     place = ", ".join(x for x in (c["address"], c["district"]) if x)
     mine_count = db.execute("SELECT count(*) FROM church_members WHERE user_id=?", (user["id"],)).fetchone()[0] if user else 0
     import events
+    import fundraising
     import prayer_social
     from prayer import present_count
     live = prayer_social.live_meeting(db, g["id"])
-    return {"live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "count": count,
+    return {"campaigns": fundraising.church_campaigns(db, g["id"]), "live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "count": count,
             "member": member, "can_members": can_members, "show_count": can_members or member or count >= MIN_PUBLIC_COUNT,
             "pending": pending, "leaders": leaders, "links": links, "services": items, "next": upcoming,
             "stream": upcoming["item"]["stream_url"] if upcoming else "", "place": place,

@@ -118,6 +118,8 @@ def init_social(db):
     staff.init(db)
     import lives
     lives.init(db)
+    import fundraising
+    fundraising.init(db)
     import gallery
     gallery.init(db)
     import prayer_social
@@ -408,6 +410,7 @@ def _decorate(db, rows):
                 prayed[r["post_id"]].append(dict(r))
     course_cards = courses.course_cards(db, {r["course_id"] for r in rows if r.get("course_id")})
     live_cards = lives.cards(db, {r["live_id"] for r in rows if r.get("live_id")})
+    campaign_cards = fundraising.cards(db, {r["campaign_id"] for r in rows if r.get("campaign_id")})
     for r in rows:
         r["prayed"] = prayed.get(r["id"], [])
         r["photos"] = photos.get(r["id"], [])
@@ -417,6 +420,7 @@ def _decorate(db, rows):
         r["author"] = r["group_name"] if r["as_page"] and r["group_name"] else r["user_name"]
         r["course"] = course_cards.get(r.get("course_id"))
         r["live"] = live_cards.get(r.get("live_id"))
+        r["campaign"] = campaign_cards.get(r.get("campaign_id"))
         r["notebook"] = notebook.page_card(db, r["notebook_page"]) if r.get("notebook_page") else None
     import achievements
     achievements.decorate_posts(db, rows)
@@ -789,7 +793,7 @@ def delete_comment(comment_id):
 @login_required
 def flag(kind, target_id):
     gate()
-    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories"}.get(kind)
+    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories", "campanha": "fund_campaigns"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
     if kind == "story" and get_db().execute("SELECT 1 FROM stories WHERE id=? AND user_id=?", (target_id, current_user()["id"])).fetchone():
@@ -1415,6 +1419,7 @@ def init_app(app):
 
 
 import courses  # noqa: E402,F401  (rotas dos cursos das páginas, no mesmo blueprint)
+import fundraising  # noqa: E402,F401  (campanhas de arrecadação das igrejas, no mesmo blueprint)
 import churches  # noqa: E402,F401  (igrejas: páginas com perfil de igreja e membros)
 import staff  # noqa: E402,F401  (equipe: papéis com permissões, registro e publicações automáticas)
 import lives  # noqa: E402,F401  (transmissões ao vivo com sala agendada e chat)

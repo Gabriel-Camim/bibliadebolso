@@ -10,6 +10,8 @@
   {% elif is_event %}{% set href = url_for('events.detail', event_id=n.ref) %}
   {% elif n.kind.startswith('live') %}{% set href = url_for('social.live_room', live_id=n.ref) %}
   {% elif n.kind in ('curso_aula_nova', 'curso_retomar') %}{% set href = url_for('social.course', course_id=n.ref) %}
+  {% elif n.kind.startswith('campanha') %}{% set href = url_for('social.campaign', campaign_id=n.ref) %}
+  {% elif n.kind.startswith('arrecadacao') and n.group_slug %}{% set href = url_for('social.church_receiving', slug=n.group_slug) %}
   {% elif n.kind.startswith('equipe') and n.group_slug %}{% set href = url_for('social.staff_team', slug=n.group_slug) %}
   {% elif n.kind == 'igreja_pedido' and n.group_slug %}{% set href = url_for('social.church_members', slug=n.group_slug) %}
   {% elif n.group_slug %}{% set href = url_for('social.group', slug=n.group_slug) %}

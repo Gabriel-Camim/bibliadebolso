@@ -812,6 +812,10 @@ def _prepare_event(db, event):
         # de estorno, o conciliador localiza o vínculo pelo Invoice Payment.
         return {"order": order, "charge": charge}
     if kind in ADJUSTMENT_EVENTS and obj.get("currency") == "brl":
+        import fundraising
+        fund_adjustment = fundraising.prepare_adjustment(db, obj)
+        if fund_adjustment:
+            return fund_adjustment
         import shop
         shop_adjustment = shop.prepare_adjustment(db, obj, kind)
         if shop_adjustment:
@@ -857,6 +861,11 @@ def _process_event(db, event, prepared):
     order_id = None
     # Pedidos da loja (Bíblia NFC) usam a mesma conta Stripe, mas outra tabela.
     if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
+            and (obj.get("metadata") or {}).get("fund_donation"):
+        import fundraising
+        fundraising.on_session(db, obj, kind)
+        return
+    if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
             and (obj.get("metadata") or {}).get("donation"):
         import donations
         donations.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)
@@ -865,6 +874,10 @@ def _process_event(db, event, prepared):
             and (obj.get("metadata") or {}).get("shop_order"):
         import shop
         shop.on_session(db, obj, "checkout.session.completed" if kind.endswith("succeeded") else kind)
+        return
+    if kind in ADJUSTMENT_EVENTS and prepared.get("fund_donation"):
+        import fundraising
+        fundraising.on_adjustment(db, prepared["fund_donation"], obj, kind, stamp)
         return
     if kind in ADJUSTMENT_EVENTS and prepared.get("shop_order"):
         import shop
@@ -985,6 +998,11 @@ def webhook():
         shop.flush_emails()
     except Exception:  # e-mail nunca deve fazer a Stripe repetir o evento
         current_app.logger.warning("Falha ao enviar e-mails de pedidos da loja.")
+    try:
+        import fundraising
+        fundraising.flush_emails(db)
+    except Exception:
+        current_app.logger.warning("Falha ao enviar recibos das campanhas.")
     return "", 204
 
 
