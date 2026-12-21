@@ -113,9 +113,9 @@ class FundBase(StaffBase):
     def refund(self, key, amount, status="succeeded", kind="refund.updated", created=None, intent="pi_cs_1"):
         return self.webhook(kind, {"id": key, "amount": amount, "currency": "brl", "status": status, "charge": "ch_1", "payment_intent": intent}, created=created)
 
-    def dispute(self, kind, created=None, amount=10000):
+    def dispute(self, kind, created=None, amount=10000, moves=()):
         return self.webhook("charge.dispute.funds_" + kind, {"id": "dp_1", "amount": amount, "currency": "brl", "status": "x", "charge": "ch_1",
-                                                             "payment_intent": "pi_cs_1"}, created=created)
+                                                             "payment_intent": "pi_cs_1", "balance_transactions": [{"amount": m, "currency": "brl"} for m in moves]}, created=created)
 
     def row(self, donation):
         return dict(self.one("SELECT * FROM fund_donations WHERE id=?", (donation,)))
@@ -531,6 +531,17 @@ class AdjustmentTest(FundBase):
         self.dispute("withdrawn", now)                                       # atrasado
         self.dispute("withdrawn", now + 5)                                   # no mesmo segundo
         self.assertEqual((self.row(donation)["disputed_cents"], self.row(donation)["status"], self.view(self.cid)["raised"]), (0, "paid", 10000))
+
+    def test_dispute_returned_in_part_keeps_the_rest_out(self):
+        donation, now = self.paid(self.cid), int(time.time())
+        self.dispute("withdrawn", now, moves=(-10000,))
+        self.assertEqual((self.row(donation)["disputed_cents"], self.view(self.cid)["raised"]), (10000, 0))
+        self.dispute("reinstated", now + 5, moves=(-10000, 4000))
+        self.assertEqual((self.row(donation)["disputed_cents"], self.row(donation)["status"], self.view(self.cid)["raised"]), (6000, "paid", 4000))
+        self.dispute("withdrawn", now, moves=(-10000,))                      # atrasado
+        self.assertEqual(self.row(donation)["disputed_cents"], 6000)
+        self.dispute("reinstated", now + 9, moves=(-10000, 4000, 6000))
+        self.assertEqual((self.row(donation)["disputed_cents"], self.view(self.cid)["raised"]), (0, 10000))
 
     def test_refund_plus_dispute_never_passes_the_gift(self):
         donation = self.paid(self.cid)
