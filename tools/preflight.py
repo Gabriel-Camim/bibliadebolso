@@ -108,7 +108,7 @@ def main():
     shown = base or "http://127.0.0.1:5055"
     print(f"  Google, URIs de redirecionamento autorizados: {shown}/auth/google/callback")
     print(f"  Facebook, URI de redirecionamento OAuth válido: {shown}/auth/facebook/callback")
-    print(f"  Stripe, destino de webhook: {shown}/webhooks/stripe   (eventos checkout.session.completed e os de assinatura)")
+    print(f"  Stripe, destino de webhook: {shown}/webhooks/stripe   (eventos na lista de STRIPE-PRODUCAO.md)")
     if local:
         print("  Origem JavaScript autorizada no Google (se pedir):", shown)
     failed = sum(level == FAIL for level, _ in rows)

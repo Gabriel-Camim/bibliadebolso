@@ -136,7 +136,7 @@ class TeamTest(StaffBase):
         self.papeis("ana", acao="papel_criar", nome="secretaria", perm="chat")
         self.papeis("ana", acao="papel_criar", nome="Vazio")
         self.papeis("ana", acao="papel_criar", nome="Estranho", perm=["root", "chat"])
-        self.assertEqual(self.one("SELECT count(*) AS n FROM staff_roles WHERE group_id=?", (self.gid,))["n"], 7)
+        self.assertEqual(self.one("SELECT count(*) AS n FROM staff_roles WHERE group_id=?", (self.gid,))["n"], len(staff.PRESETS) + 1)
         self.assertEqual(self.one("SELECT perms FROM staff_roles WHERE name='Estranho'")["perms"], "chat")
         self.papeis("ana", acao="papel_apagar", papel=str(chat))
         self.assertIsNotNone(self.one("SELECT 1 FROM staff_roles WHERE id=?", (chat,)))                # tem gente: não apaga
@@ -238,7 +238,7 @@ class TeamTest(StaffBase):
         # publicações automáticas: grava e respeita a permissão
         self.assertEqual(self.post("clara", self.url + "/painel/automaticas", auto_curso_marco="1").status_code, 303)
         with self.app.app_context():
-            self.assertEqual(staff.autopost_settings(get_db(), self.gid), {"curso_publicado": False, "curso_marco": True, "live": False})
+            self.assertEqual(staff.autopost_settings(get_db(), self.gid), {"curso_publicado": False, "curso_marco": True, "live": False, "campanha": False})
         self.assertEqual(self.post("beto", self.url + "/painel/automaticas", auto_live="1").status_code, 403)
 
     def test_church_request_notifies_only_who_handles_members(self):

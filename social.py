@@ -1159,6 +1159,7 @@ def close_group(slug):
         abort(403)
     with db:
         db.execute("UPDATE groups SET hidden=1 WHERE id=?", (g["id"],))
+        fundraising.close_all(db, g["id"])
     flash(f"{g['name']} foi encerrado.")
     return redirect(url_for("social.groups"), code=303)
 

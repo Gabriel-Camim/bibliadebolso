@@ -1,1 +1,66 @@
-{% extends "base.html" %}{% block content %}fund_receiving{% endblock %}
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Dados de recebimento · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_team.css') }}">{% endblock %}
+{% set status = acc.status if acc else '' %}
+{% set bad = 'legal_name' if 'razão social' in error else 'cnpj' if 'CNPJ' in error else 'contact' if 'e-mail' in error else 'declaro' if error else '' %}
+{% macro invalid(field) %}{% if bad == field %}aria-invalid="true" aria-describedby="ft-error"{% endif %}{% endmacro %}
+{% block main %}
+<div class="pe ft">
+  <header class="ft-head">
+    <p class="cr-crumb"><a href="{{ url_for('social.church_fund', slug=grp.slug) }}">Arrecadação de {{ grp.name }}</a></p>
+    <h1>{{ 'Dados de recebimento' if status in ('aprovada', 'suspensa') else 'Pedir liberação' }}</h1>
+  </header>
+
+  {% if status != 'suspensa' %}
+  {% set at = 3 if acc and acc.ready else 2 if status == 'aprovada' else 1 if status == 'pendente' else 0 %}
+  <ol class="ft-steps">{% for label in ('Pedido da igreja', 'Análise', 'Conta na Stripe') %}
+    <li {% if loop.index0 < at %}class="is-done"{% elif loop.index0 == at %}aria-current="step"{% endif %}><b aria-hidden="true">{{ '✓' if loop.index0 < at else loop.index }}</b><span>{{ label }}{% if loop.index0 < at %}<span class="visually-hidden"> (feito)</span>{% endif %}</span></li>{% endfor %}</ol>
+  {% endif %}
+
+  {% if error %}<p class="ft-error" id="ft-error" role="alert">{{ error }}</p>{% endif %}
+
+  {% if status == 'suspensa' %}<section class="ft-next is-alert"><h2>A arrecadação está suspensa</h2>
+    {% if acc.reason %}<p><b>Motivo:</b> {{ acc.reason }}</p>{% endif %}<p>As campanhas não recebem contribuições enquanto durar a suspensão. Para resolver, use o contato que está em <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p></section>
+  {% elif status == 'aprovada' and acc.ready %}<section class="ft-next"><h2>Tudo pronto para receber</h2>
+    <p>{% if simulated %}Nesta demonstração, o cadastro na Stripe é dispensado e nenhum valor é cobrado.{% else %}A Stripe confirmou a conta. As contribuições vão direto para a igreja.{% endif %}</p>
+    <a class="button primary" href="{{ url_for('social.church_fund', slug=grp.slug) }}">Ir para as campanhas</a></section>
+  {% elif status == 'aprovada' %}<section class="ft-next">
+    {% if acc.details_ok %}<h2>A Stripe está conferindo o cadastro</h2>
+    <p>Os dados foram enviados. Se a Stripe pedir mais algum documento, ele aparece no cadastro.</p>
+    {% else %}<h2>{{ 'Termine o cadastro na Stripe' if acc.stripe_account else 'Cadastre a conta que vai receber' }}</h2>
+    <p>A Stripe é a empresa que processa os pagamentos. Tenha em mãos os dados da conta bancária da igreja e um documento de quem responde por ela.</p>{% endif %}
+    <form method="post" action="{{ url_for('social.church_receiving_stripe', slug=grp.slug) }}" class="ft-actions"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if acc.details_ok %}<a class="button primary" href="{{ url_for('social.church_receiving', slug=grp.slug) }}">Verificar de novo</a><button class="button secondary">Abrir o cadastro</button>
+      {% else %}<button class="button primary">{{ 'Continuar na Stripe' if acc.stripe_account else 'Cadastrar na Stripe' }}</button>{% endif %}</form>
+    <p class="pe-hint">Documentos e conta bancária vão direto para a Stripe. Eles não passam pela Bíblia de Bolso.</p></section>
+  {% elif status == 'pendente' and not error %}<section class="ft-next"><h2>Pedido em análise</h2>
+    <p>Você recebe um aviso no sino quando terminar. Se algum dado estiver errado, corrija abaixo e envie de novo.</p></section>
+  {% elif status == 'recusada' and not error %}<section class="ft-next is-alert"><h2>O pedido não foi aprovado</h2>
+    {% if acc.reason %}<p><b>Motivo:</b> {{ acc.reason }}</p>{% endif %}<p>Corrija os dados abaixo e envie de novo.</p></section>{% endif %}
+
+  {% if status in ('aprovada', 'suspensa') %}
+  <section class="pe-sec" aria-labelledby="ft-data"><h2 id="ft-data">Dados aprovados</h2>
+    <dl class="ft-data"><div><dt>Razão social</dt><dd>{{ acc.legal_name }}</dd></div><div><dt>CNPJ</dt><dd>{{ form.cnpj }}</dd></div>
+      <div><dt>Quem responde</dt><dd>{{ acc.contact_name }}</dd></div><div><dt>E-mail</dt><dd>{{ acc.contact_email }}</dd></div></dl>
+    <p class="pe-hint">Para mudar algum destes dados, use o contato que está em <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p></section>
+  {% else %}
+  <form method="post" class="ft-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="pe-sec" aria-labelledby="ft-church"><h2 id="ft-church">A igreja</h2>
+      <div class="pe-grid">
+        <label class="pe-wide">Razão social<input name="legal_name" value="{{ form.legal_name }}" maxlength="140" minlength="5" required autocomplete="organization" {{ invalid('legal_name') }}><small>O nome que está no cartão do CNPJ.</small></label>
+        <label class="pe-wide">CNPJ<input name="cnpj" value="{{ form.cnpj }}" maxlength="24" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="00.000.000/0000-00" {{ invalid('cnpj') }}></label>
+      </div></section>
+    <section class="pe-sec" aria-labelledby="ft-who"><h2 id="ft-who">Quem responde pela arrecadação</h2>
+      <div class="pe-grid">
+        <label>Nome completo<input name="contact_name" value="{{ form.contact_name }}" maxlength="100" minlength="3" required autocomplete="name" {{ invalid('contact') }}></label>
+        <label>E-mail<input type="email" name="contact_email" value="{{ form.contact_email }}" maxlength="160" required autocomplete="email" {{ invalid('contact') }}></label>
+        <label class="pe-wide">O que a igreja quer arrecadar <small>Opcional. Ajuda na análise.</small><textarea name="note" rows="3" maxlength="600">{{ form.note }}</textarea></label>
+      </div>
+      <label class="check ft-check"><input type="checkbox" name="declaro" value="1" required {{ invalid('declaro') }}><span>Respondo legalmente pela igreja ou tenho autorização dela para arrecadar.</span></label></section>
+    <p class="pe-hint">Não pedimos documentos nem conta bancária aqui. {% if simulated %}Nesta demonstração, o cadastro na Stripe é dispensado.{% else %}Depois da aprovação, eles vão direto para a Stripe, que processa os pagamentos, e não passam pela Bíblia de Bolso.{% endif %}</p>
+    <div class="ft-submit"><button class="button primary">{{ 'Enviar correção' if status == 'pendente' else 'Enviar de novo' if status == 'recusada' else 'Enviar pedido' }}</button></div>
+  </form>{% endif %}
+</div>
+{% endblock %}

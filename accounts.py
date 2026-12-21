@@ -511,6 +511,7 @@ def delete_account():
             # desde a primeira consulta. A segunda leitura fecha essa janela.
             allowed = can_delete_account(user_id)
             if allowed:
+                fundraising.forget_donor(db, user_id)
                 db.execute("DELETE FROM users WHERE id = ?", (user_id,))
                 forget_user(user_id)
     if not allowed:

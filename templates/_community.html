@@ -31,7 +31,7 @@
     <a class="cm-publish" href="{{ url_for('social.feed') }}#publicar" data-publish-link title="Publicar (tecla N)">{{ icon('feather', 18) }}<span>Publicar</span></a>{% endif %}
   </nav>
   {# Celular: um único nível de navegação. Na linha do título, o que é seu (Amigos, Mensagens, Perfil) em ícones com nome
-     para leitor de tela; embaixo, os cinco lugares numa faixa de abas sublinhadas, sem caixa, que rola de lado se faltar
+     para leitor de tela; embaixo, os seis lugares numa faixa de abas sublinhadas, sem caixa, que rola de lado se faltar
      espaço (a aba aberta é trazida para a vista por social.js). Avisos ficam no sino do topo do site e a Sala de oração
      no Menu (Orar). #}
   {% set friend_n = community_rail_requests() if g.user else 0 %}
@@ -45,7 +45,7 @@
       </nav>{% else %}<a class="cm-enter" href="{{ url_for('accounts.login', next=request.path) }}">Entrar</a>{% endif %}
     </div>
     <nav class="cm-tabs cm-strip" aria-label="Lugares da comunidade" data-cm-strip>
-      {% for key in ('feed', 'grupos', 'igrejas', 'eventos', 'cursos') %}{% for k, label, href, ic in nav_items if k == key %}<a href="{{ href }}" {% if section == key %}aria-current="page"{% endif %}>{{ {'feed': 'Início', 'grupos': 'Comunidades'}.get(key, label) }}</a>{% endfor %}{% endfor %}
+      {% for key in ('feed', 'grupos', 'igrejas', 'eventos', 'cursos', 'campanhas') %}{% for k, label, href, ic in nav_items if k == key %}<a href="{{ href }}" {% if section == key %}aria-current="page"{% endif %}>{{ {'feed': 'Início', 'grupos': 'Comunidades'}.get(key, label) }}</a>{% endfor %}{% endfor %}
     </nav>
   </div>
   <div class="cm-main">{% if community_beta_mode() %}<details class="cm-beta"><summary><b>Beta fechado</b> · você está entre os primeiros. <span>Mandar opinião</span></summary>
