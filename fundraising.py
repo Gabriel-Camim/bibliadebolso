@@ -519,7 +519,20 @@ def on_adjustment(db, donation_id, obj, kind, stamp):
     if kind.startswith("refund."):
         _adjust(db, obj["id"], donation_id, "refund", int(obj.get("amount") or 0), obj.get("status") or "pending", stamp)
     else:
-        _adjust(db, obj["id"], donation_id, "dispute", int(obj.get("amount") or 0), "withdrawn" if kind.endswith("withdrawn") else "reinstated", stamp)
+        _adjust(db, obj["id"], donation_id, "dispute", *_dispute_debit(obj, kind.endswith("withdrawn")), stamp)
+
+
+def _dispute_debit(obj, withdrawn):
+    """Quanto a contestação ainda tira do site. A devolução pode ser parcial: o extrato (balance_transactions) diz cada movimento."""
+    moves = [tx["amount"] for tx in obj.get("balance_transactions") or [] if isinstance(tx, dict) and tx.get("currency") == "brl" and tx.get("amount")]
+    total = int(obj.get("amount") or 0)
+    if any(cents < 0 for cents in moves):
+        left = max(0, -sum(moves))
+    elif withdrawn or moves:                    # sem o débito no extrato, vale o valor contestado
+        left = max(0, total - sum(moves))
+    else:                                       # devolução sem extrato: volta tudo
+        left = 0
+    return left, "withdrawn" if withdrawn else "reinstated"
 
 
 def _adjust(db, key, donation_id, kind, amount, status, stamp):
@@ -531,7 +544,7 @@ def _adjust(db, key, donation_id, kind, amount, status, stamp):
                   AND NOT (fund_adjustments.status='reinstated' AND excluded.status='withdrawn' AND excluded.event_time=fund_adjustments.event_time)""", (key, donation_id, kind, amount, status, stamp))
     db.execute("""UPDATE fund_donations SET
                   refunded_cents=MIN(amount_cents,(SELECT COALESCE(SUM(amount),0) FROM fund_adjustments WHERE donation_id=fund_donations.id AND kind='refund' AND status='succeeded')),
-                  disputed_cents=(SELECT COALESCE(SUM(amount),0) FROM fund_adjustments WHERE donation_id=fund_donations.id AND kind='dispute' AND status='withdrawn')
+                  disputed_cents=(SELECT COALESCE(SUM(amount),0) FROM fund_adjustments WHERE donation_id=fund_donations.id AND kind='dispute')
                   WHERE id=?""", (donation_id,))
     db.execute("""UPDATE fund_donations SET disputed_cents=MIN(disputed_cents, amount_cents-refunded_cents) WHERE id=?""", (donation_id,))
     db.execute("""UPDATE fund_donations SET status=CASE WHEN refunded_cents+disputed_cents>=amount_cents THEN 'refunded' ELSE 'paid' END
