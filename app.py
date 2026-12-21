@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 48
+SCHEMA_VERSION = 49
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -56,6 +56,7 @@ import achievements
 import social_mail
 import staging as staging_demo
 import donations
+import fundraising
 import events
 import shop
 import study
@@ -268,7 +269,7 @@ def create_app(config=None):
     timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.admin_bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)

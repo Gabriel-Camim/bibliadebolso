@@ -1,0 +1,120 @@
+/* Arrecadação das igrejas, telas públicas: campanha (.fd-page), catálogo (.fd-list) e resultado da contribuição (.fd-status).
+   A barra .fd-bar e os cartões do feed e da página da igreja ficam em social.css, ao lado de .sp-course. */
+
+/* ── faixa da equipe */
+.fd { display: grid; gap: 1.2rem; }
+.fd-staff { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; align-items: center; justify-content: space-between; padding: .7rem .9rem .7rem 1.1rem; border-radius: 1rem; background: var(--tone-gold-2); color: var(--ink); }
+.fd-staff p { flex: 1 1 16rem; margin: 0; font-size: .93rem; line-height: 1.45; overflow-wrap: anywhere; }
+.fd-staff nav { display: flex; flex-wrap: wrap; gap: .5rem; }
+.fd .button, .fd-status .button, .fd-index .button { min-height: 2.75rem; }
+
+/* ── campanha: uma coluna no celular; no computador, a contribuição à direita da história */
+.fd-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.fd-page h2 { margin: 0 0 .7rem; font: 400 1.5rem/1.2 var(--serif); letter-spacing: -.015em; }
+.fd-head { display: grid; gap: .7rem; align-content: start; }
+.fd-church { margin: 0; }
+.fd-church a { display: inline-flex; gap: .65rem; align-items: center; min-height: 2.75rem; color: var(--ink); text-decoration: none; }
+.fd-church a:hover b { text-decoration: underline; text-decoration-color: var(--gold); }
+.fd-church span:last-child { display: grid; gap: .1rem; } .fd-church b { font-weight: 680; } .fd-church small { color: var(--muted); font-size: .84rem; }
+.cm-main .fd-head h1 { margin: 0; font: 400 clamp(2rem, 1.3rem + 2.9vw, 3.3rem)/1.06 var(--serif); letter-spacing: -.03em; text-wrap: balance; overflow-wrap: anywhere; }
+.fd-summary { margin: 0; max-width: 46ch; color: var(--ink-2); font-size: 1.1rem; line-height: 1.5; overflow-wrap: anywhere; }
+.fd-cover { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 1rem; margin-top: .3rem; }
+
+.fd-side { display: grid; gap: 1.1rem; align-content: start; }
+.fd-money { display: grid; gap: .6rem; }
+.fd-money p { margin: 0; }
+.fd-raised { display: flex; flex-wrap: wrap; gap: .1rem .6rem; align-items: baseline; }
+.fd-raised strong { font: 400 clamp(2.3rem, 1.9rem + 1.6vw, 2.9rem)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: lining-nums; white-space: nowrap; }
+.fd-raised span { color: var(--ink-2); font-size: 1rem; white-space: nowrap; }
+.fd-money .fd-bar { height: .7rem; }
+.fd-facts { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; color: var(--ink-2); font-size: .92rem; }
+.fd-reached { padding: .7rem .9rem; border-radius: .8rem; background: var(--tone-leaf-2); line-height: 1.45; }
+
+.fd-give { padding: 1.15rem; border: 1px solid var(--line-soft); border-radius: 1.1rem; background: var(--surface) var(--sheen); box-shadow: var(--shadow-1); scroll-margin-top: 6rem; }
+.fd-give form { display: grid; gap: 1.05rem; }
+.fd-give fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.fd-give legend { padding: 0; margin-bottom: .5rem; font-weight: 650; font-size: .92rem; }
+.fd-amounts { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.fd-amounts label { position: relative; display: block; } .fd-amounts .fd-any { grid-column: 1 / -1; }
+.fd-amounts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fd-amounts span { display: grid; place-items: center; min-height: 3rem; padding: .3rem; border: 1.5px solid var(--line-2); border-radius: .75rem; font-weight: 650; font-size: 1.05rem; }
+.fd-amounts .fd-any span { min-height: 2.75rem; font-size: .95rem; }
+.fd-amounts input:hover + span { border-color: var(--gold); }
+.fd-amounts input:checked + span { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.fd-amounts input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fd-field { display: grid; gap: .35rem; font-weight: 650; font-size: .92rem; }
+.fd-field input, .fd-field select, .fd-field textarea { width: 100%; min-height: 2.75rem; font-weight: 400; font-size: 1rem; }
+.fd-field small { font-weight: 400; color: var(--muted); font-size: .84rem; }
+.fd-modes label { display: flex; gap: .65rem; align-items: center; min-height: 2.75rem; cursor: pointer; line-height: 1.35; }
+.fd-modes legend { margin-bottom: .1rem; } .fd-modes input { flex: none; margin: 0; }
+/* Os campos que dependem de uma escolha só somem onde o navegador sabe reagir a ela; nos outros ficam sempre à vista. */
+@supports selector(:has(a)) {
+  .fd-give form:not(:has([name="valor"][value="outro"]:checked)) .fd-other, .fd-give form:has([name="mostrar"][value="anonimo"]:checked) .fd-name { display: none; }
+}
+.fd-fee { display: grid; gap: .6rem; padding: .8rem .9rem; border-radius: .8rem; background: var(--tone-gold-2); font-size: .92rem; line-height: 1.45; }
+.fd-fee p { margin: 0; }
+.fd-fee dl { margin: 0; display: grid; gap: .25rem; }
+.fd-fee dl div { display: flex; gap: 1rem; justify-content: space-between; } .fd-fee dd { margin: 0; font-weight: 700; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.fd-give .fd-go { width: 100%; min-height: 3.2rem; font-size: 1.05rem; }
+.fd-fine { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.5; } .fd-fine b { color: var(--ink); }
+.fd-closed { margin: 0 0 .6rem; color: var(--ink-2); line-height: 1.5; } .fd-closed a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold-ink); font-weight: 650; }
+.fd-payee { margin-top: 1.05rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+.fd-payee h3 { margin: 0 0 .25rem; font: 650 .92rem/1.3 var(--sans); letter-spacing: 0; }
+.fd-payee p { margin: 0; color: var(--ink-2); font-size: .92rem; line-height: 1.5; overflow-wrap: anywhere; }
+
+.fd-act { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: flex-start; }
+.fd-flag summary { display: flex; align-items: center; min-height: 2.75rem; padding: 0 .3rem; color: var(--muted); font-size: .9rem; font-weight: 600; text-decoration: underline; list-style: none; }
+.fd-flag summary::-webkit-details-marker { display: none; }
+.fd-flag[open] { flex: 1 1 100%; } .fd-flag form { display: grid; gap: .7rem; justify-items: start; padding-top: .3rem; } .fd-flag .fd-field { width: 100%; }
+
+.fd-body { display: grid; gap: 2.2rem; align-content: start; min-width: 0; }
+.fd-body section { scroll-margin-top: 6rem; }
+.fd-story p, .fd-update p { margin: 0 0 1em; max-width: 62ch; font-size: 1.06rem; line-height: 1.7; overflow-wrap: anywhere; }
+.fd-empty { margin: 0; color: var(--muted); line-height: 1.55; }
+.fd-body .fd-empty { font-size: 1rem; } .fd-empty a { color: var(--gold-ink); font-weight: 650; }
+.fd-update { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.fd-update h3 { margin: 0 0 .4rem; font: 650 .9rem/1.3 var(--sans); letter-spacing: 0; color: var(--gold-ink); }
+.fd-update p { font-size: 1rem; line-height: 1.6; margin-bottom: .7em; }
+.fd-update img { display: block; max-width: 100%; max-height: 30rem; border-radius: .9rem; }
+.fd-update .sp-linkbtn { min-height: 2.75rem; color: var(--muted); font-size: .88rem; font-weight: 600; }
+.fd-write { margin-bottom: 1.1rem; } .fd-write summary { list-style: none; } .fd-write summary::-webkit-details-marker { display: none; }
+.fd-write form { display: grid; gap: .9rem; justify-items: start; padding: 1rem 0 .4rem; } .fd-write .fd-field { width: 100%; max-width: 38rem; }
+.fd-names ul { list-style: none; margin: 0 0 .7rem; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; } .fd-names li { font: 400 1.15rem/1.5 var(--serif); overflow-wrap: anywhere; }
+
+@media (min-width: 56rem) {
+  .fd-page { grid-template-columns: minmax(0, 1fr) minmax(19rem, 22rem); grid-template-rows: auto 1fr; gap: 2rem clamp(1.8rem, 4vw, 3.6rem); }
+  .fd-side { grid-column: 2; grid-row: 1 / span 2; } .fd-body { grid-column: 1; }
+}
+
+/* ── catálogo */
+.fd-index .lead { margin-top: .5rem; }
+.fd-filter { display: flex; flex-wrap: wrap; gap: .7rem; align-items: flex-end; }
+.fd-filter label { display: grid; gap: .3rem; font-weight: 650; font-size: .88rem; flex: 1 1 8rem; max-width: 14rem; min-width: 0; } .fd-filter select { min-height: 2.75rem; width: 100%; font-weight: 400; }
+.fd-filter a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold-ink); font-weight: 650; font-size: .92rem; }
+.fd-list { list-style: none; margin: 0; padding: 0; }
+.fd-list > li:not(.cm-empty) { border-top: 1px solid var(--line); }
+.fd-list > li > a { display: grid; gap: .9rem 1.3rem; padding: 1.3rem 0; color: var(--ink); text-decoration: none; }
+.fd-list > li > a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 1px; }
+.fd-list img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .9rem; }
+.fd-item { display: grid; gap: .45rem; min-width: 0; align-content: start; } .fd-item small { color: var(--muted); font-size: .86rem; line-height: 1.4; }
+.fd-item b { font: 400 1.6rem/1.15 var(--serif); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.fd-itemtext { color: var(--ink-2); line-height: 1.5; max-width: 56ch; } .fd-item .fd-bar { margin-top: .3rem; }
+.fd-itemsum { display: flex; flex-wrap: wrap; gap: 0 .35rem; align-items: baseline; font-size: .95rem; color: var(--ink-2); } .fd-itemsum strong { color: var(--ink); } .fd-itemsum small { margin-left: auto; }
+.fd-invite { padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.fd-invite h2 { margin: 0 0 .3rem; font: 400 1.25rem/1.3 var(--serif); letter-spacing: 0; }
+.fd-invite p { margin: 0; color: var(--ink-2); line-height: 1.5; max-width: 54ch; } .fd-invite ul { list-style: none; margin: 0; padding: 0; }
+.fd-invite a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--gold-ink); font-weight: 650; }
+@media (min-width: 40rem) { .fd-list > li > a:has(img) { grid-template-columns: 13rem minmax(0, 1fr); } }
+
+/* ── resultado da contribuição */
+.fd-status { display: grid; gap: 1.4rem; max-width: 36rem; padding-block: clamp(.5rem, 3vw, 2rem) 2rem; margin-inline: auto; }
+.fd-status header { display: grid; gap: .6rem; } .cm-main .fd-status h1 { margin: 0; font: 400 clamp(2rem, 1.5rem + 2vw, 2.8rem)/1.08 var(--serif); letter-spacing: -.03em; text-wrap: balance; }
+.fd-status header p { margin: 0; color: var(--ink-2); font-size: 1.06rem; line-height: 1.55; }
+.fd-status.is-demo header { padding: 1.1rem 1.2rem; border: 2px dashed var(--gold); border-radius: 1rem; background: var(--tone-gold-2); }
+.fd-receipt { margin: 0; border-top: 1px solid var(--line); }
+.fd-receipt div { display: flex; gap: 1.2rem; justify-content: space-between; align-items: baseline; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+.fd-receipt dt { color: var(--ink-2); font-size: .94rem; } .fd-receipt dd { margin: 0; text-align: right; font-weight: 650; min-width: 0; overflow-wrap: anywhere; font-variant-numeric: lining-nums tabular-nums; }
+.fd-receipt dd small { display: block; color: var(--muted); font-weight: 400; font-size: .86rem; }
+.fd-receipt .fd-total dd { font: 400 1.7rem/1.1 var(--serif); white-space: nowrap; font-variant-numeric: lining-nums; }
+.fd-acts { display: flex; flex-wrap: wrap; gap: .6rem; }
+@media (max-width: 30rem) { .fd-acts .button { flex: 1 1 100%; } }

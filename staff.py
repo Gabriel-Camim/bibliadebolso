@@ -5,7 +5,8 @@ cada papel é uma lista de permissões, e a pessoa só entra na equipe depois de
 
 Regras que mantêm o que já existia funcionando
   - O dono do grupo e o dono do site têm todas as permissões, sempre.
-  - 'mod' antigo (group_members.role='mod') continua podendo tudo o que podia: todas as permissões menos gerir a equipe.
+  - 'mod' antigo (group_members.role='mod') continua podendo tudo o que podia: todas as permissões menos gerir a equipe
+    e cuidar da arrecadação.
   - Quem entra por papel NÃO vira 'mod': os testes antigos (social._staff) continuam negando, e cada tela passa a
     perguntar a permissão certa com staff.can(). Esquecer de trocar um teste nega acesso, nunca dá acesso a mais.
 
@@ -24,11 +25,12 @@ PERMS = {
     "eventos": ("Eventos", "Criar e editar eventos"),
     "cursos": ("Cursos", "Criar e editar cursos e ver o progresso dos alunos"),
     "lives": ("Transmissões", "Agendar, começar e encerrar transmissões"),
+    "arrecadacao": ("Arrecadação", "Criar campanhas, publicar novidades e ver as contribuições"),
     "editar": ("Editar a página", "Dados, horários, endereço, imagens e regras"),
     "equipe": ("Gerir a equipe", "Convidar pessoas, trocar papéis e editar o que cada papel pode"),
 }
 ALL = frozenset(PERMS)
-LEGACY_MOD = ALL - {"equipe"}
+LEGACY_MOD = ALL - {"equipe", "arrecadacao"}      # dinheiro só para quem o responsável escolher
 # Papéis prontos, copiados para o grupo no primeiro uso (a partir daí o dono edita à vontade).
 PRESETS = (
     ("admin", "Administração", tuple(PERMS)),
@@ -37,6 +39,7 @@ PRESETS = (
     ("moderador", "Moderação", ("moderar", "chat")),
     ("chat", "Moderação do chat", ("chat",)),
     ("professor", "Ensino", ("cursos",)),
+    ("tesouraria", "Tesouraria", ("arrecadacao",)),
 )
 MAX_ROLES = 12
 MAX_TEAM = 60
@@ -47,6 +50,7 @@ AUTOPOST = {
     "curso_publicado": ("Quando um curso é publicado", 1),
     "curso_marco": ("Quando um curso chega a 10, 50 e 100 conclusões", 0),
     "live": ("Quando uma transmissão é agendada (a mesma publicação mostra ao vivo e depois a reprise)", 1),
+    "campanha": ("Quando uma campanha de arrecadação é publicada", 1),
 }
 
 
@@ -135,8 +139,8 @@ def require(db, group_id, user, perm):
 
 
 def holders(db, group_id, perm):
-    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' (só dono)."""
-    legacy = ("dono",) if perm == "equipe" else ("dono", "mod")
+    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' e 'arrecadacao' (só dono)."""
+    legacy = ("dono",) if perm not in LEGACY_MOD else ("dono", "mod")
     marks = ",".join("?" * len(legacy))
     ids = {r["user_id"] for r in db.execute(f"SELECT user_id FROM group_members WHERE group_id=? AND role IN ({marks})", (group_id, *legacy))}
     for r in db.execute("""SELECT s.user_id, r.perms FROM staff_members s JOIN staff_roles r ON r.id=s.role_id
@@ -184,12 +188,12 @@ def save_autopost(db, group_id, form):
                       ON CONFLICT(group_id,key) DO UPDATE SET enabled=excluded.enabled""", (group_id, key, 1 if form.get("auto_" + key) else 0))
 
 
-def autopost(db, group_id, key, user_id, body, course_id=None, live_id=None, force=False):
+def autopost(db, group_id, key, user_id, body, course_id=None, live_id=None, force=False, campaign_id=None):
     """Publica em nome da página se o gatilho estiver ligado. Devolve o id da publicação ou None. Dentro de uma transação."""
     if not force and not autopost_on(db, group_id, key):
         return None
-    cur = db.execute("""INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id,live_id)
-                        VALUES(?,?,1,'post',?,?, 'publico', ?, ?)""", (user_id, group_id, body[:600], _now(), course_id, live_id))
+    cur = db.execute("""INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id,live_id,campaign_id)
+                        VALUES(?,?,1,'post',?,?, 'publico', ?, ?, ?)""", (user_id, group_id, body[:600], _now(), course_id, live_id, campaign_id))
     return cur.lastrowid
 
 
@@ -263,6 +267,10 @@ LOG_TEXT = {
     "equipe_aceito": "aceitou o convite da equipe", "equipe_saiu": "saiu da equipe", "equipe_tirou": "tirou uma pessoa da equipe",
     "equipe_trocou": "trocou o papel de uma pessoa", "papel_criado": "criou um papel", "papel_editado": "editou um papel",
     "papel_apagado": "apagou um papel",
+    "arrecadacao_pedido": "pediu a liberação para arrecadar", "campanha_criada": "criou uma campanha", "campanha_publicada": "publicou uma campanha",
+    "campanha_pausada": "pausou uma campanha", "campanha_retomada": "reabriu uma campanha", "campanha_encerrada": "encerrou uma campanha",
+    "campanha_apagada": "apagou o rascunho de uma campanha", "campanha_novidade": "publicou uma novidade numa campanha",
+    "campanha_novidade_apagada": "apagou uma novidade de uma campanha",
 }
 LOG_PAGE = 50
 INVITES_PER_DAY = 30
@@ -607,6 +615,8 @@ def group_panel(slug):
     add("lives", "Transmissões", "Agendar e abrir a sala ao vivo", url_for("social.live_list", slug=slug))
     if g["kind"] == "pagina":
         add("cursos", "Cursos", "Criar, editar e ver o progresso", url_for("social.courses", slug=slug))
+    if church:
+        add("arrecadacao", "Arrecadação", "Campanhas, contribuições e conta de recebimento", url_for("social.church_fund", slug=slug))
     add("eventos", "Eventos", "Criar um evento em nome da página", url_for("events.create", grupo=slug))
     add("equipe", "Registro da equipe", "Quem fez o quê", url_for("social.staff_log", slug=slug))
     if "equipe" not in mine:

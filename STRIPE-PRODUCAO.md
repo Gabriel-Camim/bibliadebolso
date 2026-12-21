@@ -15,3 +15,21 @@ O site continua em **modo de teste**. Este roteiro é para o dia em que você de
 
 Pontos que só a Stripe real confirma (o código foi testado com respostas simuladas): criação do Price no upgrade, cobrança proporcional, `payment_behavior=error_if_incomplete` com cartão recusado, e o formato exato dos eventos de produção.
 Nota fiscal e envio das chaves NFC continuam fora do sistema, como combinado.
+
+## Arrecadação das igrejas (nada disto foi ligado)
+
+O código está pronto, mas nunca falou com a Stripe Connect de verdade. O que só você pode fazer, nesta ordem:
+
+1. **Converse com um contador e um advogado** antes de abrir: se a intermediação de contribuições pede algum registro ou contrato com as igrejas, como emitir nota da taxa e quais impostos incidem sobre ela. Peça também que revisem os trechos sobre contribuições em `/termos` e `/privacidade`.
+2. **Ative o Connect** no painel da Stripe e preencha o perfil de plataforma. O site cria contas Express para as igrejas e recebe a taxa em cada cobrança. No perfil, a plataforma assume reembolsos e contestações. Confirme com a Stripe se arrecadação para igrejas é aceita na sua conta.
+3. **Ligue o Pix** nas formas de pagamento da sua conta e das contas conectadas. O site pede o Pix para cada igreja; se a Stripe não liberar, ela ainda pode receber por cartão.
+4. **Chave da Stripe**: se usar uma chave restrita (`rk_live_...`), ela também precisa de permissão para Connect (contas e links de cadastro), PaymentIntents e reembolsos.
+5. **Webhook**: no mesmo destino `https://SEU-DOMINIO/webhooks/stripe`, com eventos da sua conta, confira se estes estão marcados:
+   - `checkout.session.completed`
+   - `checkout.session.expired`
+   - `checkout.session.async_payment_succeeded`
+   - `refund.created`, `refund.updated`, `refund.failed`
+   - `charge.dispute.funds_withdrawn`, `charge.dispute.funds_reinstated`
+6. **Defina a taxa** em `/ademir/arrecadacao`. Preencha a tarifa da Stripe conforme o seu contrato e veja a coluna "Sobra": a tarifa e as contestações saem do saldo do site. Enquanto a taxa estiver vazia, nada abre. Mudar a taxa depois só vale para campanhas novas.
+7. **Ensaio com valor baixo**: libere uma igreja de confiança, complete o cadastro dela na Stripe, publique uma campanha e contribua uma vez com cartão e outra com Pix. Confira no painel da Stripe quanto foi para a igreja, a taxa e a tarifa. Depois reembolse pelo painel do site e veja se a parte da igreja e a taxa voltaram.
+8. **Só então divulgue.** Antes de aprovar cada igreja, confira o CNPJ no site da Receita e se quem pede responde por ela.

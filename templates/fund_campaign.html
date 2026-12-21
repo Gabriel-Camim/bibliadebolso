@@ -1,0 +1,113 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% from '_face.html' import avatar %}
+{% from 'icons.html' import icon %}
+{% block title %}{{ c.title }} · {{ c.church_name }}{% endblock %}
+{% set pitch = (c.summary or c.story or 'Campanha de arrecadação: ' ~ c.church_name ~ '.')|truncate(180, True, '…', 0) %}
+{% block description %}{{ pitch }}{% endblock %}
+{% block og_description %}{{ pitch }}{% endblock %}
+{% block og_image %}{% if c.cover_media %}{{ url_for('social.media', media_id=c.cover_media) }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund.css') }}">{% if c.hidden or c.status == 'rascunho' %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% set draft = c.status == 'rascunho' %}
+{% set has_fee = c.fee_bps or c.fee_fixed %}
+{% set page_url = url_for('social.campaign', campaign_id=c.id) %}
+{% macro paragraphs(text) %}{% for para in text.split('\n') if para.strip() %}<p>{{ para }}</p>{% endfor %}{% endmacro %}
+{% macro share(cls='secondary') %}<button type="button" class="button {{ cls }}" data-share-sheet data-kind="Campanha" data-url="{{ page_url }}" data-title="{{ c.title }}" data-text="{{ pitch }}">{{ icon('share', 17) }}Compartilhar</button>{% endmacro %}
+{# Ordem da página, igual no celular e no leitor de tela: o que é e de quem, quanto entrou, onde contribuir, e então a história
+   e as novidades. No computador o quadro da contribuição fica à direita, ao lado da história. #}
+{% block main %}
+<section class="sp fd">
+  {% if c.staff %}<div class="fd-staff">
+    <p>{% if c.hidden %}<b>Campanha retirada do ar pela Bíblia de Bolso.</b> Só a equipe vê esta página.{% if c.hidden_reason %} Motivo: {{ c.hidden_reason }}{% endif %}
+      {% elif draft %}<b>Prévia do rascunho.</b> Só a equipe da igreja vê esta página.
+      {% else %}<b>{{ c.status_label }}.</b> Você cuida desta campanha.{% endif %}</p>
+    <nav aria-label="Equipe da campanha"><a class="button secondary" href="{{ url_for('social.campaign_edit', campaign_id=c.id) }}">Editar</a>{% if not draft %}<a class="button secondary" href="{{ url_for('social.campaign_gifts', campaign_id=c.id) }}">Contribuições</a>{% endif %}</nav>
+  </div>{% endif %}
+  <article class="fd-page">
+    <header class="fd-head">
+      <p class="fd-church"><a href="{{ url_for('social.group', slug=c.group_slug) }}">{% if c.church_icon %}<img class="av av-sm av-arch" src="{{ url_for('social.media_mini', media_id=c.church_icon) }}" alt="">{% else %}{{ avatar(c.group_id, c.church_name, 0, 'sm', 'arco') }}{% endif %}<span><b>{{ c.church_name }}</b><small>{{ c.city }} ({{ c.uf }})</small></span></a></p>
+      <h1>{{ c.title }}</h1>
+      {% if c.summary %}<p class="fd-summary">{{ c.summary }}</p>{% endif %}
+      {% if c.cover_media %}<img class="fd-cover" src="{{ url_for('social.media', media_id=c.cover_media) }}" alt="" width="1200" height="675">{% endif %}
+    </header>
+
+    <div class="fd-side">
+      <section class="fd-money" aria-label="Andamento da campanha">
+        <p class="fd-raised"><strong>{{ money(c.raised) }}</strong>{% if c.goal_cents %} <span>arrecadados de {{ money(c.goal_cents) }}</span>{% else %} <span>arrecadados</span>{% endif %}</p>
+        {% if c.goal_cents %}<div class="fd-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.pct }}"><i style="width:{{ c.pct }}%"></i></div>{% endif %}
+        <p class="fd-facts">{% if c.goal_cents %}<span>{{ 'menos de 1%' if c.raised and not c.pct else c.pct ~ '%' }} da meta</span>{% endif %}<span>{% if c.supporters %}{{ c.supporters }} contribuiç{{ 'ão' if c.supporters == 1 else 'ões' }}{% else %}Nenhuma contribuição ainda{% endif %}</span>{% if c.last_day and c.status == 'aberta' and not c.ended and not c.hidden %}<span>Aberta até {{ c.last_day }}</span>{% endif %}</p>
+        {% if c.reached %}<p class="fd-reached">A meta foi alcançada.{% if open %} A campanha segue aberta, e o que entrar a mais também vai para a igreja.{% endif %}</p>{% endif %}
+      </section>
+
+      <section class="fd-give" id="contribuir" aria-labelledby="fd-give-h">
+        {% if open and not minor %}
+        <h2 id="fd-give-h">Contribuir</h2>
+        <form method="post" action="{{ url_for('social.campaign_give', campaign_id=c.id) }}" data-fund data-bps="{{ c.fee_bps }}" data-fixed="{{ c.fee_fixed or 0 }}" data-min="{{ cfg.min_cents }}" data-max="{{ cfg.max_cents }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% set first = presets[1] if presets|length > 1 else presets[0] if presets else None %}
+          <fieldset class="fd-amounts"><legend>Escolha o valor</legend>
+            {% for cents in presets %}<label><input type="radio" name="valor" value="{{ cents }}" {{ 'checked' if cents == first }}><span>{{ money(cents)|replace(',00', '') }}</span></label>{% endfor %}
+            <label class="fd-any"><input type="radio" name="valor" value="outro" {{ 'checked' if first is none }}><span>Outro valor</span></label>
+          </fieldset>
+          <label class="fd-field fd-other"><span>Valor em reais</span><input name="outro" inputmode="decimal" autocomplete="off" maxlength="12" aria-describedby="fd-limits"><small id="fd-limits">Entre {{ money(cfg.min_cents) }} e {{ money(cfg.max_cents) }}.</small></label>
+          <fieldset class="fd-modes"><legend>Seu nome</legend>
+            {% for k, label in name_modes.items() %}<label><input type="radio" name="mostrar" value="{{ k }}" {{ 'checked' if k == 'anonimo' }}><span>{{ label }}</span></label>{% endfor %}
+          </fieldset>
+          <label class="fd-field fd-name"><span>Nome que vai aparecer</span><input name="nome" maxlength="60" autocomplete="name"></label>
+          <div class="fd-fee">
+            {% if has_fee %}<p>De cada contribuição, a Bíblia de Bolso fica com <b>{{ c.fee_label }}</b> pela intermediação. O resto vai para a igreja.</p>
+            {% else %}<p>A Bíblia de Bolso não cobra pela intermediação desta campanha.</p>{% endif %}
+            {% if first %}{% set fee = fee_of(first, c.fee_bps, c.fee_fixed) %}{% endif %}
+            {% if has_fee %}<dl data-fund-split aria-live="polite" hidden>
+              <div><dt>Bíblia de Bolso</dt><dd data-fund-fee>{{ money(fee or 0) }}</dd></div>
+              <div><dt>{{ c.church_name }}</dt><dd data-fund-net>{{ money((first or 0) - (fee or 0)) }}</dd></div></dl>{% endif %}
+          </div>
+          <button class="button primary fd-go" data-fund-go>Contribuir</button>
+          <p class="fd-fine">{% if simulated %}<b>Demonstração: o pagamento é de mentira e nada é cobrado.</b> No site de verdade, você paga na página da Stripe.{% else %}Você paga na página da Stripe.{% endif %} A contribuição é voluntária e não dá produto nem vantagem na sua conta.</p>
+        </form>
+        {% else %}
+        <h2 id="fd-give-h">{% if minor and open %}Peça a um responsável{% elif draft %}Contribuir{% elif c.ended %}Campanha encerrada{% elif c.status == 'pausada' %}Campanha pausada{% else %}Sem contribuições agora{% endif %}</h2>
+        <p class="fd-closed">{% if minor and open %}Para contribuir é preciso ter 18 anos.
+          {% elif draft %}O formulário aparece aqui quando a campanha for publicada.
+          {% elif c.hidden %}Esta campanha não recebe contribuições enquanto estiver fora do ar.
+          {% elif c.ended %}Ela não recebe mais contribuições{% if c.ends_at and c.status != 'encerrada' %} desde {{ c.last_day }}{% endif %}. As novidades continuam nesta página.
+          {% elif c.status == 'pausada' %}A igreja pausou o recebimento. As novidades continuam nesta página.
+          {% else %}Esta campanha não está recebendo contribuições no momento.{% endif %}</p>
+        {% if c.ended or c.status == 'pausada' %}<p class="fd-closed"><a href="{{ url_for('social.campaigns_index') }}">Ver campanhas abertas</a></p>{% endif %}
+        {% endif %}
+        {% if c.legal_name %}<div class="fd-payee"><h3>Quem recebe</h3><p>{{ c.legal_name }}<br>CNPJ {{ c.cnpj_label }}</p></div>{% endif %}
+      </section>
+      {% if not draft and not c.hidden %}<div class="fd-act">{{ share() }}
+        {% if g.user and not c.staff %}<details class="fd-flag"><summary>Denunciar</summary><form method="post" action="{{ url_for('social.flag', kind='campanha', target_id=c.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ request.path }}"><label class="fd-field"><span>Motivo da denúncia</span><select name="reason">{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label><button class="button secondary">Enviar denúncia</button></form></details>{% endif %}</div>{% endif %}
+    </div>
+
+    <div class="fd-body">
+      <section class="fd-story" id="historia" aria-labelledby="fd-story-h">
+        <h2 id="fd-story-h">Para que é o dinheiro</h2>
+        {% if c.story %}{{ paragraphs(c.story) }}{% else %}<p class="fd-empty">A história da campanha ainda não foi escrita.{% if c.staff %} <a href="{{ url_for('social.campaign_edit', campaign_id=c.id) }}">Escrever</a>{% endif %}</p>{% endif %}
+      </section>
+
+      {% if not draft %}<section class="fd-news" id="novidades" aria-labelledby="fd-news-h">
+        <h2 id="fd-news-h">Novidades</h2>
+        {% if c.staff %}<details class="fd-write"{% if not updates %} open{% endif %}><summary class="button secondary">Escrever novidade</summary>
+          <form method="post" action="{{ url_for('social.campaign_update', campaign_id=c.id) }}" enctype="multipart/form-data">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="fd-field"><span>O que mudou desde a última vez</span><textarea name="body" rows="4" minlength="10" maxlength="1500" required></textarea></label>
+            <label class="fd-field"><span>Foto (opcional)</span><input type="file" name="foto" accept="image/*"></label>
+            <button class="button primary">Publicar novidade</button></form></details>{% endif %}
+        {% for u in updates %}<article class="fd-update">
+          <h3><time datetime="{{ (u.created|quando)[6:10] }}-{{ (u.created|quando)[3:5] }}-{{ (u.created|quando)[:2] }}">{{ (u.created|quando)[:10] }}</time></h3>
+          {{ paragraphs(u.body) }}
+          {% if u.media_id %}<img src="{{ url_for('social.media', media_id=u.media_id) }}" alt="Foto da novidade de {{ (u.created|quando)[:10] }}" loading="lazy">{% endif %}
+          {% if c.staff %}<form method="post" action="{{ url_for('social.campaign_update', campaign_id=c.id) }}" data-confirm="Apagar esta novidade?"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="apagar" value="{{ u.id }}"><button class="sp-linkbtn">Apagar novidade</button></form>{% endif %}
+        </article>{% else %}<p class="fd-empty">{% if c.staff %}Conte aqui o que foi comprado e o que já foi feito.{% else %}A igreja ainda não publicou novidades.{% endif %}</p>{% endfor %}
+      </section>{% endif %}
+
+      {% if names %}<section class="fd-names" aria-labelledby="fd-names-h"><h2 id="fd-names-h">Quem deixou o nome</h2>
+        <ul>{% for n in names %}<li>{{ n }}</li>{% endfor %}</ul>
+        <p class="fd-fine">Os mais recentes primeiro. Quem contribui sem mostrar o nome não aparece aqui.</p></section>{% endif %}
+    </div>
+  </article>
+</section>
+{% endblock %}
+{% block community_scripts %}<script defer src="{{ url_for('static', filename='fund.js') }}"></script>{% endblock %}

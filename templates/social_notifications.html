@@ -18,6 +18,10 @@
       {% elif n.kind in ('curso_aula_nova', 'curso_retomar') %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('book', 20) }}</span>
         <div class="sp-who"><span>O curso <a class="sp-name" href="{{ url_for('social.course', course_id=n.ref) }}">{{ n.course_title or 'em que você se inscreveu' }}</a> {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('social.course', course_id=n.ref) }}">continuar</a></span></div></div></li>
+      {% elif n.kind.startswith('campanha') or n.kind.startswith('arrecadacao') %}{% set fund_url = url_for('social.campaign', campaign_id=n.ref) if n.kind.startswith('campanha') else url_for('social.church_receiving', slug=n.group_slug) if n.group_slug else url_for('social.campaigns_index') %}
+        <div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('gift', 20) }}</span>
+        <div class="sp-who"><span>{{ 'A campanha' if n.kind.startswith('campanha') else 'A página' }} <a class="sp-name" href="{{ fund_url }}">{{ n.campaign_title or n.group_name or 'que você cuida' }}</a> {{ n.text }}</span>
+          <span class="sp-meta">{{ n.created|ago }} · <a href="{{ fund_url }}">ver</a></span></div></div></li>
       {% elif n.kind.startswith('equipe') %}<div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}
         <div class="sp-who"><span><strong>{{ n.name }}</strong> {{ n.text }} {% if n.group_slug %}<a class="sp-name" href="{{ url_for('social.group', slug=n.group_slug) }}">{{ n.group_name }}</a>{% endif %}</span>
           <span class="sp-meta">{{ n.created|ago }}{% if n.group_slug %} · <a href="{{ url_for('social.staff_team', slug=n.group_slug) }}">{{ 'responder ao convite' if n.kind == 'equipe_convite' else 'ver equipe' }}</a>{% endif %}</span></div></div></li>
