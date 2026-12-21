@@ -43,6 +43,38 @@ class PasswordAccess(TestCase):
         values = dict(login="leitor.local", password=self.password, next="/biblioteca")
         return self.post("/auth/senha/entrar", {**values, **changes}, client)
 
+    def test_guest_cart_survives_signup_and_login_without_creating_an_order(self):
+        self.post("/loja/carrinho/adicionar", dict(slug="biblia-nfc", qty=2))
+        cart = self.client.get("/loja/carrinho")
+        self.assertIn("Entrar ou criar conta para finalizar", cart.get_data(as_text=True))
+        with patch("billing._stripe") as stripe:
+            for path, method, destination in (
+                ("/loja/finalizar", "get", "/loja/finalizar"),
+                ("/loja/finalizar", "post", "/loja/finalizar"),
+                ("/checkout", "post", "/assinatura"),
+                ("/loja/pedido/antigo/pagar", "post", "/loja/pedido/antigo"),
+            ):
+                response = self.client.get(path) if method == "get" else self.post(path)
+                redirect_url = urlsplit(response.location)
+                self.assertEqual(redirect_url.path, "/entrar")
+                self.assertEqual(parse_qs(redirect_url.query)["next"], [destination])
+            stripe.assert_not_called()
+        with self.app.app_context():
+            self.assertEqual(get_db().execute("SELECT count(*) FROM shop_orders").fetchone()[0], 0)
+        dest = "/loja/finalizar"
+        self.assertEqual(self.signup(next=dest).location, dest)
+        self.assertEqual(self.client.get(dest).status_code, 200)
+        with self.client.session_transaction() as s:
+            self.assertEqual(s["cart"]["biblia-nfc"], 2)
+        self.post("/sair")
+        with self.client.session_transaction() as s:
+            self.assertNotIn("cart", s)
+        self.post("/loja/carrinho/adicionar", dict(slug="biblia-nfc", qty=1))
+        self.assertEqual(self.login(next=dest).location, dest)
+        self.assertEqual(self.client.get(dest).status_code, 200)
+        with self.client.session_transaction() as s:
+            self.assertEqual(s["cart"]["biblia-nfc"], 1)
+
     def test_signup_and_login_by_both_identifiers(self):
         with self.client.session_transaction() as s:
             s["cookie_choice"] = "essential"

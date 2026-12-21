@@ -164,11 +164,12 @@ class OpsTest(TestCase):
         self.assertEqual(self.guest.get("/loja/" + slug).status_code, 302)
 
     def test_lot_order_consumes_base_stock_and_creates_codes(self):
+        buyer = self.client_for(2)
         self.make_lot()
         slug = self.query("SELECT slug FROM shop_products WHERE kind='lote'")[0][0]
-        self.post(self.guest, "/loja/carrinho/adicionar", slug=slug, qty=1)
-        self.post(self.guest, "/loja/carrinho/atualizar", **{"qty_" + slug: "1", "uf": "SP"})
-        response = self.post(self.guest, "/loja/finalizar", **ADDRESS, document="123.456.789-09", company="Igreja Central")
+        self.post(buyer, "/loja/carrinho/adicionar", slug=slug, qty=1)
+        self.post(buyer, "/loja/carrinho/atualizar", **{"qty_" + slug: "1", "uf": "SP"})
+        response = self.post(buyer, "/loja/finalizar", **ADDRESS, document="123.456.789-09", company="Igreja Central")
         self.assertEqual(response.status_code, 303)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.assertEqual(self.query("SELECT channel, company, cost_cents FROM shop_orders"), [("atacado", "Igreja Central", 20000)])
@@ -212,9 +213,10 @@ class OpsTest(TestCase):
 
     # ── CRM: nota, rastreio, e-mail ──
     def paid_order(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/carrinho/atualizar", **{"qty_biblia-nfc": "1", "uf": "SP"})
-        self.post(self.guest, "/loja/finalizar", **ADDRESS)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/carrinho/atualizar", **{"qty_biblia-nfc": "1", "uf": "SP"})
+        self.post(buyer, "/loja/finalizar", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         with self.app.app_context():
             import shop

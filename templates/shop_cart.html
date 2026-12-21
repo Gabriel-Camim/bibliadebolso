@@ -61,7 +61,7 @@
           <dd id="sum-ship">{% if me and not option %}escolha acima{% elif not c.ship %}informe o estado{% elif c.ship[3] %}grátis{% else %}{{ c.shipping|brl }}{% endif %}</dd></div>
         <div class="total"><dt>Total</dt><dd id="sum-total" data-neutral="{{ (c.total - c.shipping)|brl }}">{{ c.total|brl }}</dd></div></dl>
       {% if me and not option %}<p class="shop-fine" id="sum-note">O total final aparece assim que você escolher o frete.</p>{% endif %}
-      <a class="button primary shop-cta" id="go-checkout" href="{{ url_for('shop.checkout') }}">Finalizar compra</a>
+      <a class="button primary shop-cta" id="go-checkout" href="{{ url_for('shop.checkout') }}">{{ "Finalizar compra" if g.user else "Entrar ou criar conta para finalizar" }}</a>
       <ul class="shop-trust compact">
         <li>{{ icon('lock',16) }} Pagamento seguro, no cartão ou PIX</li>
         <li>{{ icon('shield',16) }} <a href="{{ url_for('shop.policy') }}">7 dias para desistir, por lei</a></li>
