@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # cartão (imagem) do versículo do dia já desenhado, para ninguém esperar; não envia nada
+        import verse_card
+        result["cartao_do_dia"] = verse_card.prerender_daily()
+    except Exception:
+        current_app.logger.warning("Falha ao preparar o cartão do versículo do dia.")
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
