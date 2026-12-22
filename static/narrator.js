@@ -60,6 +60,8 @@
     toggle.classList.toggle("on", !bar.hidden && playing);
   }
 
+  const visible = el => !el.closest(".turning-sheet") && el.getClientRects().length > 0;
+
   function verseAt(t) {
     const v = timings && timings.v; if (!v || !v.length) return -1;
     let lo = 0, hi = v.length - 1;
@@ -76,7 +78,10 @@
     last = verse;
     d.querySelectorAll(".narrating").forEach(x => x.classList.remove("narrating"));
     if (verse > 0) {
-      const link = d.querySelector('a[data-note-book="' + now.book + '"][data-note-chapter="' + now.chapter + '"][data-note-start="' + verse + '"]');
+      // No celular a dupla de folhas está inteira na página, mas só a folha atual aparece (a outra fica escondida).
+      // Um versículo da folha escondida não conta como "na tela": aí a página vira até ele, como no computador.
+      const link = [...d.querySelectorAll('a[data-note-book="' + now.book + '"][data-note-chapter="' + now.chapter + '"][data-note-start="' + verse + '"]')]
+        .find(visible);
       const li = link && link.closest("li");
       if (li) {
         li.classList.add("narrating");
@@ -89,7 +94,8 @@
     try { ranges = JSON.parse(d.dataset.chapterLeaves || "[]"); } catch {}
     const hit = ranges.find(r => verse >= r[1] && verse <= r[2]) || ranges[0];
     if (!hit || Date.now() < busyUntil) return;
-    const shown = [...d.querySelectorAll("[data-page-number]")].map(x => Number(x.dataset.pageNumber));
+    const shown = [...d.querySelectorAll("[data-page-number]")].filter(visible).map(x => Number(x.dataset.pageNumber));
+    if (!shown.length) return;
     if (shown.includes(hit[3])) return;
     busyUntil = Date.now() + 1800;
     const url = "/biblia/" + now.book + "/" + now.chapter + (hit[0] > 1 ? "?folha=" + hit[0] : "");
