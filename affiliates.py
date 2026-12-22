@@ -267,7 +267,7 @@ def referral(code):
 def attach_referral():
     """Associa quem acabou de entrar ao afiliado do link, uma única vez e sem pedidos anteriores."""
     # Arquivos públicos não tocam na sessão, para continuarem cacheáveis.
-    if request.endpoint in {"static", "health", "billing.webhook"}:
+    if request.endpoint in {"static", "health", "billing.webhook", "fund_connect.webhook"}:
         return
     user = getattr(g, "user", None)
     code = session.get("ref") if user else None
