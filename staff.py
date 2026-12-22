@@ -5,7 +5,8 @@ cada papel é uma lista de permissões, e a pessoa só entra na equipe depois de
 
 Regras que mantêm o que já existia funcionando
   - O dono do grupo e o dono do site têm todas as permissões, sempre.
-  - 'mod' antigo (group_members.role='mod') continua podendo tudo o que podia: todas as permissões menos gerir a equipe.
+  - 'mod' antigo (group_members.role='mod') continua podendo tudo o que podia: todas as permissões menos gerir a equipe
+    e as duas do dinheiro (arrecadação e tesouraria), que só chegam a quem o responsável escolher.
   - Quem entra por papel NÃO vira 'mod': os testes antigos (social._staff) continuam negando, e cada tela passa a
     perguntar a permissão certa com staff.can(). Esquecer de trocar um teste nega acesso, nunca dá acesso a mais.
 
@@ -24,19 +25,25 @@ PERMS = {
     "eventos": ("Eventos", "Criar e editar eventos"),
     "cursos": ("Cursos", "Criar e editar cursos e ver o progresso dos alunos"),
     "lives": ("Transmissões", "Agendar, começar e encerrar transmissões"),
+    "arrecadacao": ("Arrecadação", "Criar e editar campanhas, publicar novidades, responder comentários e orações e ver os números "
+                    "sem valores individuais"),
+    "tesouraria": ("Tesouraria", "Ver as contribuições, reembolsar, enviar comprovantes, assinar como responsável ou segunda "
+                   "assinatura e exportar a planilha"),
     "editar": ("Editar a página", "Dados, horários, endereço, imagens e regras"),
     "equipe": ("Gerir a equipe", "Convidar pessoas, trocar papéis e editar o que cada papel pode"),
 }
 ALL = frozenset(PERMS)
-LEGACY_MOD = ALL - {"equipe"}
+MONEY = frozenset({"arrecadacao", "tesouraria"})   # só igrejas; só o responsável dá, tira ou edita papel com estas
+LEGACY_MOD = ALL - {"equipe"} - MONEY
 # Papéis prontos, copiados para o grupo no primeiro uso (a partir daí o dono edita à vontade).
 PRESETS = (
-    ("admin", "Administração", tuple(PERMS)),
+    ("admin", "Administração", tuple(k for k in PERMS if k not in MONEY)),
     ("secretaria", "Secretaria", ("membros", "eventos", "editar", "publicar")),
     ("midia", "Mídia", ("publicar", "lives", "chat", "eventos")),
     ("moderador", "Moderação", ("moderar", "chat")),
     ("chat", "Moderação do chat", ("chat",)),
     ("professor", "Ensino", ("cursos",)),
+    ("tesouraria", "Tesouraria", ("arrecadacao", "tesouraria")),
 )
 MAX_ROLES = 12
 MAX_TEAM = 60
@@ -135,8 +142,8 @@ def require(db, group_id, user, perm):
 
 
 def holders(db, group_id, perm):
-    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' (só dono)."""
-    legacy = ("dono",) if perm == "equipe" else ("dono", "mod")
+    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' e nas do dinheiro (só dono)."""
+    legacy = ("dono", "mod") if perm in LEGACY_MOD else ("dono",)
     marks = ",".join("?" * len(legacy))
     ids = {r["user_id"] for r in db.execute(f"SELECT user_id FROM group_members WHERE group_id=? AND role IN ({marks})", (group_id, *legacy))}
     for r in db.execute("""SELECT s.user_id, r.perms FROM staff_members s JOIN staff_roles r ON r.id=s.role_id
@@ -146,13 +153,26 @@ def holders(db, group_id, perm):
     return ids
 
 
+def is_church(db, group_id):
+    """Só igreja arrecada: as permissões do dinheiro e o papel Tesouraria não aparecem em comunidades e páginas."""
+    return db.execute("SELECT 1 FROM church_profiles WHERE group_id=?", (group_id,)).fetchone() is not None
+
+
+def offered(db, group_id):
+    """Permissões que fazem sentido neste grupo (as do dinheiro, só em igreja)."""
+    return dict(PERMS) if is_church(db, group_id) else {k: v for k, v in PERMS.items() if k not in MONEY}
+
+
 def roles(db, group_id):
     """Papéis do grupo. No primeiro uso copia os papéis prontos (chamar dentro de uma transação quando for gravar)."""
     rows = db.execute("""SELECT r.*, (SELECT count(*) FROM staff_members s WHERE s.role_id=r.id) AS people
                          FROM staff_roles r WHERE r.group_id=? ORDER BY r.id""", (group_id,)).fetchall()
     if not rows:
         now = _now()
+        church = is_church(db, group_id)
         for preset, name, keys in PRESETS:
+            if not church and set(keys) <= MONEY:
+                continue
             db.execute("INSERT OR IGNORE INTO staff_roles(group_id,name,perms,preset,created) VALUES(?,?,?,?,?)",
                        (group_id, name, ",".join(keys), preset, now))
         db.commit()
@@ -230,9 +250,9 @@ def is_boss(group, user):
 
 def may_handle(boss, mine, keys):
     """Posso dar, tirar ou editar um papel com estas permissões? O responsável pode tudo; quem tem 'equipe' só mexe
-    em papel sem 'equipe' e que não passa das permissões que ele mesmo tem."""
+    em papel sem 'equipe', sem as do dinheiro e que não passa das permissões que ele mesmo tem."""
     keys = frozenset(keys)
-    return bool(boss or ("equipe" in mine and "equipe" not in keys and keys <= mine))
+    return bool(boss or ("equipe" in mine and "equipe" not in keys and not keys & MONEY and keys <= mine))
 
 
 def my_invite(db, group_id, user):
@@ -289,8 +309,8 @@ def _role_or_404(all_roles, role_id):
     return role
 
 
-def _keys_from_form():
-    return [k for k in PERMS if k in set(request.form.getlist("perm"))]
+def _keys_from_form(allowed=PERMS):
+    return [k for k in allowed if k in set(request.form.getlist("perm"))]
 
 
 def team_rows(db, g):
@@ -339,7 +359,7 @@ def staff_team(slug):
         r["can_edit"] = manage and may_handle(boss, mine, r["keys"])
     my_row = next((p for p in people if p["id"] == user["id"]), None)
     return render_template("staff_team.html", grp=g, perms=mine, manage=manage, boss=boss, roles=all_roles, people=people, invite=invite,
-                           my_row=my_row, perm_info=PERMS, max_roles=MAX_ROLES, max_team=MAX_TEAM,
+                           my_row=my_row, perm_info=offered(db, g["id"]), boss_only=("equipe", *MONEY), max_roles=MAX_ROLES, max_team=MAX_TEAM,
                            givable=[r for r in all_roles if r["can_edit"]], section=social.group_section(get_db(), g))
 
 
@@ -461,7 +481,7 @@ def _team_post(db, g, user, mine, invite):
         return back
 
     if act in ("papel_salvar", "papel_criar"):
-        keys = _keys_from_form()
+        keys = _keys_from_form(offered(db, gid))
         name = social._text(request.form.get("nome"), 40)
         role = _role_or_404(all_roles, request.form.get("papel", type=int)) if act == "papel_salvar" else None
         if not may_handle(boss, mine, keys) or (role and not may_handle(boss, mine, role["keys"])):
