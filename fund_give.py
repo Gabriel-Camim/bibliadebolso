@@ -465,6 +465,8 @@ def step2(cid):
     gift, errors = read_gift(request.args, camp, s["pol"], s["methods"])
     if errors:
         return _render_step2(db, camp, user, gift, errors=errors, status=422)
+    import fund_panel
+    fund_panel.count_sheet(camp, camp.get("role") is not None, gift["de"])      # abriu a folha (o funil do painel, etapa 13)
     return _render_step2(db, camp, user, gift)
 
 
@@ -478,6 +480,9 @@ def live_quote(cid):
     gift, errors = read_gift(request.args, camp, s["pol"], s["methods"])
     if errors:
         return jsonify({"ok": False, "error": next(iter(errors.values())), "field": next(iter(errors))})
+    if request.args.get("abrir") == "1":         # o "Continuar" com script abriu a folha (o funil do painel, etapa 13)
+        import fund_panel
+        fund_panel.count_sheet(camp, camp.get("role") is not None, gift["de"])
     q = gift["quote"]
     amount = money(q["amount"], True)
     out = {"ok": True, "total": money(q["total"]), "summary": f"{money(q['total'])} por {METHODS[q['method']][0]}",

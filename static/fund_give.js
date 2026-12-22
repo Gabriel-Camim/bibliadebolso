@@ -58,9 +58,11 @@
       }
       if (note) note.textContent = out.note || "";
     };
-    const ask = () => {
+    const ask = (opening) => {
       const mine = ++asked;
-      return fetch(step1.dataset.quote + "?" + params(), {headers: {"Accept": "application/json"}, credentials: "same-origin"})
+      const query = params();
+      if (opening) query.set("abrir", "1");          // conta quem abriu a folha (sem pessoa), para o funil do painel
+      return fetch(step1.dataset.quote + "?" + query, {headers: {"Accept": "application/json"}, credentials: "same-origin"})
         .then(r => r.json()).then(out => { if (mine === asked) { last = out; paint(out); } return out; })
         .catch(() => null);
     };
@@ -78,7 +80,7 @@
     if (dialog && typeof dialog.showModal === "function") {
       step1.addEventListener("submit", event => {
         event.preventDefault();
-        ask().then(out => {
+        ask(true).then(out => {
           if (out === null) { step1.submit(); return; }        // sem resposta: segue sem o script, pela página do passo 2
           if (!out.ok) { (other && !other.hidden ? $("input", other) : next).focus(); return; }
           const data = new FormData(step1);

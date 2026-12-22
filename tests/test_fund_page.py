@@ -334,7 +334,7 @@ class ShareTest(PageBase):
         self.caio.get(path + "?de=feed")                                    # conta de fora da equipe conta
         self.assertEqual(self.visits(cid)["feed"], 1)
         cols = {r[1] for r in self.query("PRAGMA table_info(fund_source_daily)")}
-        self.assertEqual(cols, {"campaign_id", "day", "source", "views"})   # nenhuma pessoa, nenhum IP
+        self.assertEqual(cols, {"campaign_id", "day", "source", "views", "sheet_opens"})   # nenhuma pessoa, nenhum IP (sheet_opens: etapa 13)
         with self.app.app_context():
             self.assertEqual(fp.source_counts(get_db(), cid)["whatsapp"], 2)
 
