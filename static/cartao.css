@@ -1,0 +1,51 @@
+/* Página do cartão do versículo (/cartao/<id>): a imagem à esquerda (em cima no celular), o texto e as ações ao lado.
+   Com JavaScript (classe cg-js no <html>), a imagem começa escondida atrás de um cartão "sendo montado" e aparece
+   quando o cartao.js marca .is-ready. Se o script não carregar, a imagem aparece sozinha depois de 4 s. */
+.cg {display:grid;gap:1.5rem;align-items:start;grid-template-columns:minmax(0,1fr);max-width:68rem;margin:0 auto 2.5rem}
+@media (min-width:860px) {.cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:2.5rem}}
+
+.cg-stage {position:relative;margin:0;aspect-ratio:1080/1350;width:100%;max-width:26rem;justify-self:center;
+  border-radius:1.1rem;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-2)}
+.cg-img {display:block;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.cg-loading {position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:.9rem;padding:16% 13%;
+  background:linear-gradient(180deg,var(--surface) 0,var(--surface-3) 100%)}
+.cg-loading-quote {font:700 4.5rem/1 var(--serif);color:var(--gold);opacity:.45;margin-bottom:-.6rem}
+.cg-line {display:block;height:.95rem;border-radius:.5rem;background:var(--line);position:relative;overflow:hidden}
+.cg-line-short {width:62%}
+.cg-loading-ref {display:block;width:38%;height:.75rem;border-radius:.4rem;background:var(--gold-soft);margin:1.4rem auto 0}
+.cg-line::after {content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 80%,transparent),transparent);animation:cg-shine 1.1s ease-in-out infinite}
+.cg-bar {position:absolute;left:13%;right:13%;bottom:9%;height:.3rem;border-radius:1rem;background:var(--line-faint);overflow:hidden}
+.cg-bar span {display:block;height:100%;width:0;background:var(--gold);border-radius:inherit}
+
+.cg-js .cg-stage:not(.is-ready) .cg-loading {display:flex}
+.cg-js .cg-stage:not(.is-ready) .cg-img {opacity:0;transform:scale(.97);animation:cg-failsafe 0s 4s forwards}
+.cg-stage.is-busy .cg-bar span {animation:cg-fill var(--cg-time,1500ms) cubic-bezier(.3,.6,.3,1) forwards}
+
+@keyframes cg-shine {to {transform:translateX(100%)}}
+@keyframes cg-fill {to {width:100%}}
+@keyframes cg-failsafe {to {opacity:1;transform:none}}
+
+.cg-side {display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.cg-verse {margin:0;font-size:clamp(1.25rem,1rem + 1vw,1.6rem);line-height:1.45;color:var(--ink)}
+.cg-ref {font-style:normal;font-weight:600;color:var(--gold-ink)}
+.cg-status {min-height:1.4em;margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
+.cg-actions {margin-top:.2rem}
+
+.cg-styles {margin-top:.6rem}
+.cg-styles-label {margin:0 0 .45rem;font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.cg-styles ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-styles a {display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem .85rem .4rem .45rem;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.cg-styles a:hover {border-color:var(--line-gold)}
+.cg-styles a[aria-current="true"] {border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-wash);font-weight:600}
+.cg-swatch {width:1.7rem;height:1.7rem;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 58%,var(--sw2) 58% 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cg-more {margin:.6rem 0 0;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce) {
+  .cg-img {transition:none}
+  .cg-line::after {animation:none}
+  .cg-stage.is-busy .cg-bar span {animation:none;width:100%}
+  .cg-js .cg-stage:not(.is-ready) .cg-img {transform:none}
+}

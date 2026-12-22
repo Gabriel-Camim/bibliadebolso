@@ -47,6 +47,17 @@
     <article class="card"><h2>Horário de acesso</h2>{{ spark(audience.hours, 'visitas por hora', 56) }}<p class="note">0 h à esquerda, 23 h à direita (horário de Brasília).</p></article>
   </div>
 
+  <article class="card"><h2>Chegadas pela busca do Google</h2>
+    <p class="note">{{ google.start.strftime('%d/%m') }} a {{ google.end.strftime('%d/%m') }} (7 dias completos): <strong>{{ google.visits|num }}</strong> visitas, {{ google.previous|num }} nos 7 dias anteriores. Uma visita é uma pessoa num dia, contada na primeira página que abriu; quem chegou pelo Google e volta outro dia no mesmo navegador conta de novo. Anúncios com UTM ficam de fora.</p>
+    {% if google.visits %}<div class="grid2">
+      <div class="scroll"><table><thead><tr><th>Grupo de página</th><th class="n">Visitas</th></tr></thead><tbody>
+        {% for row in google.groups %}<tr><td>{{ row.label }}</td><td class="n">{{ row.visits|num }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>Página de entrada</th><th class="n">Visitas</th></tr></thead><tbody>
+        {% for row in google.pages %}<tr><td>{{ row.name }}{% if row.name != row.path %} <small class="muted">{{ row.path }}</small>{% endif %}</td><td class="n">{{ row.visits|num }}</td></tr>{% endfor %}
+      </tbody></table></div>
+    </div>{% endif %}</article>
+
   <article class="card"><h2>Custo da IA</h2>
     <dl class="tiles">
       {{ tile('Custo por resposta', ai.cost_per_answer|reais_fino, 'média no período') }}

@@ -1803,12 +1803,19 @@ def scheduled_tasks():
         result["lembrete_leitura"] = reading_reminder.flush()
     except Exception:
         current_app.logger.warning("Falha ao enviar o lembrete de leitura por e-mail.")
+    try:                                    # cartão (imagem) do versículo do dia já desenhado, para ninguém esperar; não envia nada
+        import verse_card
+        result["cartao_do_dia"] = verse_card.prerender_daily()
+    except Exception:
+        current_app.logger.warning("Falha ao preparar o cartão do versículo do dia.")
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
-        result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
+        result["relatorio"], error = notify.send_now(notify.report(get_db(), _live(), now=_brt_today()))
         if result["relatorio"]:
             _mark_report_sent()
+        else:       # só no registro do servidor: a resposta aparece no log público do GitHub
+            current_app.logger.warning("Relatório diário não saiu pelo WhatsApp: %s", error)
     return jsonify(result)
 
 
