@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set admin_page = true %}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Fundos dos cartões · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='admin_card_art.css') }}">{% endblock %}
+{% block content %}
+<section class="ap">{{ nav('cards') }}</section>
+<div class="page-head"><div><span class="tag">Administração</span><h1>Fundos dos cartões</h1>
+  <p>Artes prontas e liberadas para uso comercial (domínio público, CC0 e licença do Pixabay), cada uma com a ficha de onde veio. Só as que você aprovar aparecem no gerador e giram nos versículos.</p></div></div>
+{% if not r2 %}<p class="card notice">O armazenamento permanente (R2) não está configurado: as artes importadas somem no próximo deploy.</p>{% endif %}
+<form method="post" action="{{ url_for('cartao.admin_art_search') }}" class="card admin-form ca-search">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h2>Buscar artes</h2>
+  <label>Fonte <select name="fonte">{% for key, label in fontes.items() %}<option value="{{ key }}"{% if key == 'pixabay' and not pixabay %} disabled{% endif %}>{{ label }}{% if key == 'pixabay' and not pixabay %}: falta a chave{% endif %}</option>{% endfor %}</select></label>
+  <label>O que procurar <input name="termo" maxlength="80" required placeholder="paisagem, céu, mar, flores, luz"></label>
+  <button class="button primary" type="submit">Buscar até {{ por_busca }} artes</button>
+  <p class="muted">Pinturas antigas: tente landscape, sea, sky, flowers, mountains (os museus respondem melhor em inglês). As artes entram como pendentes.</p>
+</form>
+<nav class="ca-tabs" aria-label="Estado">{% for key, label in [('pendente','Para ver'),('aprovada','Aprovadas'),('recusada','Recusadas')] %}
+  <a href="{{ url_for('cartao.admin_art', estado=key) }}"{% if key == status %} aria-current="page"{% endif %}>{{ label }} ({{ counts.get(key, 0) }})</a>{% endfor %}</nav>
+{% if rows %}
+<ul class="ca-grid">
+  {% for row in rows %}
+  <li class="card ca-item" id="arte-{{ row.id }}">
+    <img src="{{ url_for('cartao.admin_art_image', art_id=row.id) }}" alt="{{ row.title }}" loading="lazy" width="480" height="{{ (480 * row.height / row.width)|round|int }}">
+    <p class="ca-credit">{{ row.credito }}</p>
+    <p class="muted"><a href="{{ row.page_url }}" rel="noopener noreferrer" target="_blank">Página de origem</a> · <a href="{{ row.license_url }}" rel="noopener noreferrer" target="_blank">{{ row.license }}</a> · {{ row.width }}×{{ row.height }} · busca “{{ row.search }}”</p>
+    <div class="btn-row">
+      {% for action, label, style in ([('aprovar','Aprovar','primary'),('recusar','Recusar','secondary')] if status == 'pendente' else [('voltar','Voltar para ver','secondary')]) %}
+      <form method="post" action="{{ url_for('cartao.admin_art_decide', art_id=row.id, action=action) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="estado" value="{{ status }}"><button class="button {{ style }} small" type="submit">{{ label }}</button></form>
+      {% endfor %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="muted">Nada aqui ainda.</p>{% endif %}
+{% endblock %}

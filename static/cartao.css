@@ -178,3 +178,7 @@
 .cg-model-list button {min-height:2.5rem;padding:0 .6rem;background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
 .cg-model-form input[type="text"] {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
   background:var(--surface);color:var(--ink);font:inherit}
+
+/* Fase 5: artes do acervo como fundo (miniatura no lugar da bolinha de cor) e o crédito da arte escolhida. */
+.cg-swatch-art {object-fit:cover;background:var(--surface-2)}
+.cg-credit {font-size:.85rem}
