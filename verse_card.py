@@ -902,6 +902,7 @@ FUNDO_DO_TEMA = {"natal": "belem-1", "ano-novo": "luzes-1", "quaresma": "papel-1
                  "pascoa": "aurora-1", "dia-das-maes": "cor-por-do-sol", "pentecostes": "luz-1",
                  "corpus-christi": "pergaminho", "dia-do-pastor": "colinas-1", "dia-dos-pais": "floresta"}
 FORMATO_COLECAO = "retrato"
+ARTES_NO_GERADOR = 12         # artes do acervo mostradas no gerador, a partir da vez do versículo
 TITULO_COLECAO = {"natal": "Cartões de Natal", "ano-novo": "Cartões de Ano Novo", "quaresma": "Cartões para a Quaresma",
                   "sexta-feira-santa": "Cartões da Sexta-feira Santa", "pascoa": "Cartões de Páscoa",
                   "dia-das-maes": "Cartões do Dia das Mães", "pentecostes": "Cartões de Pentecostes",
@@ -1041,6 +1042,15 @@ def page(verse_id):
                          "swatch": hexa(a), "swatch2": hexa(b)}
                         for key, (nome, (a, b)) in card_backgrounds.FAMILIAS.items()]),
     ]
+    # Artes do acervo (aprovadas pelo dono): cada versículo começa por uma diferente (o rodízio).
+    import card_art
+    arts = card_art.rotation(verse_id, ARTES_NO_GERADOR)
+    if current and current[0] == "arte" and all(a["id"] != current[1]["id"] for a in arts):
+        arts = [current[1]] + arts[:-1]
+    if arts:
+        style_groups.append(("Artes", [{"slug": f"arte-{a['id']}", "nome": a["title"] or "Arte do acervo",
+                                         "thumb": url_for("cartao.art_thumb", art_id=a["id"]), "credito": card_art.credit(a),
+                                         "swatch": "#000", "swatch2": "#000"} for a in arts]))
     for _, group in style_groups:
         for item in group:
             item["ext"] = image_ext(item["slug"])
@@ -1081,6 +1091,7 @@ def page(verse_id):
                                     for t in templates_of(g.user["id"])] if getattr(g, "user", None) else None,
                            max_modelos=MAX_MODELOS,
                            variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
+                           credito=card_art.credit(current[1]) if current and current[0] == "arte" else "",
                            partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
                            image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
                            filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.{image_ext(estilo)}",
@@ -1131,6 +1142,8 @@ def short_image(code, ext="png"):
             data = _thumbnail(data, ext)
     except ImportError:
         abort(503)
+    except ValueError:                           # arte do acervo que não está mais disponível
+        abort(404)
     response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
     if request.args.get("v") == VERSAO:
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"

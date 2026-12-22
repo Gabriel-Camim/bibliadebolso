@@ -117,15 +117,16 @@
       <ul>
         {% for s in group %}
         <li><a href="{{ link(estilo=s.slug) }}" rel="nofollow"
-               data-card-style="{{ s.slug }}" data-ext="{{ s.ext }}" {% if s.familia %}data-familia="{{ s.familia }}"{% endif %}
+               data-card-style="{{ s.slug }}" data-ext="{{ s.ext }}" {% if s.familia %}data-familia="{{ s.familia }}"{% endif %}{% if s.credito %} data-credit="{{ s.credito }}"{% endif %}
                {% if s.slug == estilo %}aria-current="true"{% endif %}>
-          <span class="cg-swatch{% if s.familia %} cg-swatch-drawn{% endif %}" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+          {% if s.thumb %}<img class="cg-swatch cg-swatch-art" src="{{ s.thumb }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}<span class="cg-swatch{% if s.familia %} cg-swatch-drawn{% endif %}" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{% endif %}{{ s.nome }}</a></li>
         {% endfor %}
       </ul>
       {% endfor %}
       <p class="cg-variation" data-card-variation {% if not variacao %}hidden{% endif %}>
         <button type="button" class="button secondary small" data-card-next>Outra variação</button>
         <span class="cg-variation-n" data-card-variation-n>{% if variacao %}Variação {{ variacao }} de {{ variacoes }}{% endif %}</span></p>
+      <p class="cg-note cg-credit" data-card-credit {% if not credito %}hidden{% endif %}>Arte: <span data-card-credit-text>{{ credito }}</span>. <a href="{{ url_for('cartao.art_credits') }}">Todas as artes e licenças</a></p>
       <p class="cg-note">Em qualquer fundo a letra fica legível: quando precisa, o cartão ganha um véu suave atrás do texto.</p>
       {# Sua foto: o cartão é montado aqui no aparelho (cartao-foto.js); a foto nunca vai para o site. Sem JavaScript não aparece. #}
       <div class="cg-photo" data-card-photo hidden>

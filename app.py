@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 60
+SCHEMA_VERSION = 61
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -74,6 +74,7 @@ import notify
 import tutorial
 import verse_quality
 import verse_card
+import card_art          # acervo de fundos dos cartões (rotas no blueprint do cartão)
 
 
 CONSENT_COOKIE = "biblia_cookies"          # escolha de cookies (essencial): "essential" ou "preferences"
@@ -183,6 +184,7 @@ def initialize_database(backend):
     social_mail.init(db)
     caminho.init_caminho(db)
     verse_card.init(db)             # receitas do cartão do versículo (endereço curto /c/<código>)
+    card_art.init(db)               # acervo de fundos dos cartões (artes prontas, aprovadas uma a uma)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
     if staging_demo.active():

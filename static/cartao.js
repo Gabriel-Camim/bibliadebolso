@@ -211,14 +211,19 @@
     state.estilo = link.dataset.cardStyle;
     state.ext = link.dataset.ext || "png";
     track("fundo", state.estilo);
-    const drawn = /^([a-z]+)-(\d+)$/.exec(state.estilo);
+    const credit = root.querySelector("[data-card-credit]");
+    if (credit) {
+      credit.hidden = !link.dataset.credit;
+      credit.querySelector("[data-card-credit-text]").textContent = link.dataset.credit || "";
+    }
+    const drawn = /^(?!arte-)([a-z]+)-(\d+)$/.exec(state.estilo);       // arte do acervo não tem variação
     variation.hidden = !drawn;
     if (drawn) variationN.textContent = `Variação ${drawn[2]} de ${variations}`;
   }
 
   root.querySelector("[data-card-next]").addEventListener("click", () => {
     const link = root.querySelector('[data-card-style][aria-current="true"]');
-    const drawn = link && /^([a-z]+)-(\d+)$/.exec(link.dataset.cardStyle);
+    const drawn = link && /^(?!arte-)([a-z]+)-(\d+)$/.exec(link.dataset.cardStyle);
     if (!drawn) return;
     const next = Number(drawn[2]) % variations + 1;
     link.dataset.cardStyle = `${drawn[1]}-${next}`;
