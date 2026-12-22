@@ -865,6 +865,12 @@ class CardPhotoLayerTest(TestCase):
         opaque = [pixels[x, y] for x in range(0, 1080, 3) for y in range(0, 1920, 3) if pixels[x, y][3] > 250]
         self.assertTrue(opaque and sum(sum(p[:3]) / 3 for p in opaque) / len(opaque) > 150)
 
+    def test_photo_script_uses_the_card_size_not_the_screen_size(self):
+        # img.width é o tamanho mostrado (até 26rem); as caixas do texto estão em pixels do cartão
+        script = (Path(verse_card.ROOT) / "static" / "cartao-foto.js").read_text()
+        self.assertIn('getAttribute("width")', script)
+        self.assertNotRegex(script, r"img\.(width|height)\)")
+
     def test_layer_refuses_unknown_code_and_parts(self):
         self.assertEqual(self.client.get("/c/ZZZZZ/camada.png").status_code, 404)
         code = verse_card.recipe_code(PSALM_23_1, "noite", "retrato")
