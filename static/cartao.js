@@ -22,10 +22,11 @@
                  code: root.dataset.code || "", ext: root.dataset.ext || "png",
                  letra: root.dataset.letra || "classica", tamanho: Number(root.dataset.tamanho) || 0, alinhar: root.dataset.alinhar || "centro",
                  cor: root.dataset.cor || "auto", marca: root.dataset.marca || "dourado",
-                 destaque: (root.dataset.destaque || "").split(",").filter(Boolean).map(Number), assinatura: root.dataset.assinatura || ""};
+                 destaque: (root.dataset.destaque || "").split(",").filter(Boolean).map(Number), assinatura: root.dataset.assinatura || "",
+                 ate: root.dataset.ate || ""};
   const DEFAULTS = {estilo: "pergaminho", formato: "retrato", letra: "classica", tamanho: 0, alinhar: "centro", cor: "auto",
-                    marca: "dourado", destaque: "", assinatura: ""};
-  const FIELDS = ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "destaque", "marca", "assinatura"];
+                    marca: "dourado", destaque: "", assinatura: "", ate: ""};
+  const FIELDS = ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "destaque", "marca", "assinatura", "ate"];
   const value = key => key === "destaque" ? state.destaque.join(",") : String(state[key]);
   const choice = () => FIELDS.map(value).join("|");
   const variation = root.querySelector("[data-card-variation]");
@@ -63,7 +64,7 @@
         headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
         body: JSON.stringify({verso: share.dataset.verse, estilo: state.estilo, formato: state.formato,
                               letra: state.letra, tamanho: state.tamanho, alinhar: state.alinhar, cor: state.cor,
-                              destaque: state.destaque, marca: state.marca, assinatura: state.assinatura})});
+                              destaque: state.destaque, marca: state.marca, assinatura: state.assinatura, ate: state.ate})});
       if (!res.ok) return null;
       const data = await res.json();
       const found = {codigo: data.codigo, partes: Number(data.partes) || 1, cores: data.cores || [], escondidas: data.escondidas || [],
@@ -88,7 +89,10 @@
     img.addEventListener("error", onError);
   });
 
+  const photoOn = () => Boolean(root.cardPhoto && root.cardPhoto.active);
+
   async function prepareFiles() {
+    if (photoOn()) return root.cardPhoto.files();          // cartão com a foto da pessoa: montado aqui no aparelho
     const list = sources();
     const key = list.join("|");
     if (key === filesKey && files.length) return files;
@@ -166,9 +170,13 @@
       }
       renderParts();
     }
-    img.src = src();
-    download.href = src();
-    download.setAttribute("download", fileName(state.parte));
+    if (photoOn()) {
+      await root.cardPhoto.refresh();
+    } else {
+      img.src = src();
+      download.href = src();
+      download.setAttribute("download", fileName(state.parte));
+    }
     const page = new URL(location.pathname, location.origin);
     for (const key of FIELDS) {
       if (value(key) !== String(DEFAULTS[key])) page.searchParams.set(key, value(key));
@@ -191,7 +199,7 @@
 
   root.querySelectorAll("[data-card-style]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
-    if (link.getAttribute("aria-current") === "true") return;
+    if (link.getAttribute("aria-current") === "true" && !photoOn()) return;
     pick("[data-card-style]", link);
     chooseStyle(link);
     show(900, true);
@@ -199,6 +207,7 @@
 
   // Fundo escolhido: guarda o formato do arquivo e mostra "Outra variação" só para os desenhados.
   function chooseStyle(link) {
+    if (photoOn()) root.cardPhoto.off(false);
     state.estilo = link.dataset.cardStyle;
     state.ext = link.dataset.ext || "png";
     track("fundo", state.estilo);
@@ -345,6 +354,19 @@
     signForm.addEventListener("submit", event => { event.preventDefault(); applySign(); });
   }
 
+  // Aba Trecho: o texto muda, então a página recarrega, levando as escolhas feitas aqui (não as da primeira carga).
+  // As palavras destacadas ficam de fora, porque as posições mudam com o texto.
+  root.querySelectorAll("[data-card-ate]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    const url = new URL(location.pathname, location.origin);
+    for (const key of FIELDS) {
+      if (["destaque", "marca", "ate"].includes(key)) continue;
+      if (value(key) !== String(DEFAULTS[key])) url.searchParams.set(key, value(key));
+    }
+    if (link.dataset.cardAte) url.searchParams.set("ate", link.dataset.cardAte);
+    location.assign(url.pathname + url.search + "#trecho");
+  }));
+
   // Abas: setas trocam de aba (padrão ARIA de abas); sem JavaScript todas as partes aparecem.
   const tabs = Array.from(root.querySelectorAll("[data-card-tab]"));
   const panels = Array.from(root.querySelectorAll("[data-card-panel]"));
@@ -366,7 +388,9 @@
       else if (event.key === "End") { event.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
     });
   });
-  if (tabs.length) selectTab(tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+  // #trecho (a aba Trecho recarrega a página com o novo texto) abre direto na aba certa.
+  const fromHash = tabs.find(tab => location.hash === "#" + tab.dataset.cardTab);
+  if (tabs.length) selectTab(fromHash || tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
 
   partsList.addEventListener("click", event => {
     const link = event.target.closest("[data-card-part]");
@@ -408,6 +432,71 @@
     }
     openSheet();
   });
+
+  // Guardar como modelo: manda a escolha atual (não o que a página tinha ao abrir).
+  const modelForm = root.querySelector("[data-card-model-form]");
+  const modelList = root.querySelector("[data-card-model-list]");
+  function paintModels(list) {
+    if (!modelList) return;
+    modelList.innerHTML = "";
+    for (const m of list) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      const url = new URL(location.pathname, location.origin);
+      Object.entries(m.query).forEach(([key, val]) => url.searchParams.set(key, val));
+      if (state.ate) url.searchParams.set("ate", state.ate);
+      a.href = url.pathname + url.search;
+      a.rel = "nofollow";
+      a.textContent = m.nome;
+      const form = document.createElement("form");
+      form.method = "post";
+      form.action = `/cartao/modelos/${m.id}/apagar`;
+      form.dataset.cardModelDelete = "";
+      const token = document.createElement("input");
+      token.type = "hidden"; token.name = "csrf_token"; token.value = csrf();
+      const button = document.createElement("button");
+      button.type = "submit"; button.className = "link-quiet"; button.textContent = "Apagar";
+      button.setAttribute("aria-label", `Apagar o modelo ${m.nome}`);
+      form.append(token, button);
+      li.append(a, form);
+      modelList.append(li);
+    }
+    modelList.hidden = !list.length;
+  }
+  async function postModels(url, body) {
+    const res = await fetch(url, {method: "POST", credentials: "same-origin",
+      headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()}, body: JSON.stringify(body)});
+    if (!res.ok) throw new Error("modelo");
+    return res.json();
+  }
+  if (modelForm) {
+    modelForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = modelForm.querySelector('input[name="nome"]');
+      const body = {nome: name.value};
+      for (const key of ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "assinatura"]) body[key] = state[key];
+      try {
+        const data = await postModels(modelForm.action, body);
+        paintModels(data.modelos);
+        name.value = "";
+        status.textContent = "Modelo guardado. Ele aparece aqui em qualquer versículo.";
+      } catch { status.textContent = "Não consegui guardar o modelo agora. Tente de novo em instantes."; }
+    });
+  }
+  if (modelList) {
+    modelList.addEventListener("submit", async event => {
+      const form = event.target.closest("[data-card-model-delete]");
+      if (!form) return;
+      event.preventDefault();
+      try { paintModels((await postModels(form.action, {})).modelos); }
+      catch { status.textContent = "Não consegui apagar o modelo agora."; }
+    });
+  }
+
+  // Para o cartao-foto.js: o estado, o código atual e como refazer o cartão.
+  root.cardApi = {state, track, fileName, show, generate, versao: root.dataset.versao, download, img,
+                  boxes: JSON.parse(root.dataset.boxes || "{}")};
+  root.dispatchEvent(new CustomEvent("card:ready"));
 
   generate(1500);
 })();
