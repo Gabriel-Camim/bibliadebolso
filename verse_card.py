@@ -152,7 +152,7 @@ def init(db):
         CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
         CREATE TABLE IF NOT EXISTS card_templates(
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             nome TEXT NOT NULL,
             spec TEXT NOT NULL,
             created INTEGER NOT NULL);
@@ -1063,7 +1063,9 @@ def save_template():
             db.execute("DELETE FROM card_templates WHERE id=?", (row["id"],))
     if not request.is_json:
         verse_id = request.form.get("verso", type=int)
-        return redirect(url_for("cartao.page", verse_id=verse_id, **template_query(spec)) if verse_id else url_for("journey.hoje"))
+        ate = request.form.get("ate", type=int)                # o trecho não vai para o modelo, mas a pessoa volta a ele
+        return redirect(url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(spec)) if verse_id
+                        else url_for("journey.hoje"))
     return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
 
 

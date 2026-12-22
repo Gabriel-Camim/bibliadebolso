@@ -944,7 +944,19 @@ class CardTemplatesTest(TestCase):
     def test_form_without_javascript_saves_and_returns_to_the_card(self):
         self.login(1)
         reply = self.client.post("/cartao/modelos", data={"csrf_token": "protecao", "nome": "Simples", "verso": PSALM_23_1,
-                                                          "estilo": "noite", "alinhar": "esquerda"}, headers=self.BROWSER)
+                                                          "estilo": "noite", "alinhar": "esquerda", "ate": PSALM_23_1 + 1},
+                                 headers=self.BROWSER)
         self.assertEqual(reply.status_code, 302)
+        self.assertIn(f"ate={PSALM_23_1 + 1}", reply.headers["Location"])
         self.assertIn("estilo=noite", reply.headers["Location"])
         self.assertIn("alinhar=esquerda", reply.headers["Location"])
+
+    def test_templates_leave_with_the_account(self):
+        self.login(1)
+        self.save(nome="Some comigo", assinatura="Ana")
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("DELETE FROM users WHERE id=1")
+            self.assertEqual(db.execute("SELECT count(*) FROM card_templates").fetchone()[0], 0)
