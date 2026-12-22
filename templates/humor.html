@@ -33,6 +33,7 @@
       {% if g.user %}<form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ v.id }}"><input type="hidden" name="next" value="{{ url_for('journey.mood', slug=mood[0]) }}"><button class="button secondary small" type="submit">{{ icon('layers',16) }} Memorizar</button></form>{% endif %}
       <a class="button secondary small" href="{{ url_for('study.start', verse_id=v.id) }}">{{ icon('spark',16) }} Estudar</a>
       <button class="button secondary small" type="button" data-share-sheet data-kind="Versículo para quem está {{ mood[1]|lower }}" data-verse="{{ v.id }}" data-url="{{ url_for('bible.locate', verse_id=v.id) }}" data-title="{{ v.reference }}" data-text="{{ v.text }}" data-message="{{ v.text }}&#10;— {{ v.reference }}">{{ icon('share',16) }} Compartilhar</button>
+      <a class="button secondary small" href="{{ url_for('cartao.page', verse_id=v.id) }}">{{ icon('image',16) }} Criar cartão</a>
       <a class="link-quiet" href="{{ url_for('bible.locate', verse_id=v.id) }}">Ler no capítulo</a>
     </div>
   </article>
