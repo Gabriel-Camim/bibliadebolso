@@ -116,7 +116,8 @@ a.pf-photo.st-ring .av { box-shadow: 0 0 0 3px var(--surface); }
 
 /* ───────── visualizador */
 .st-view { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #070b09; color: #f4ecd6; }
-.st-stage { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); height: 100dvh; overflow: hidden; }
+.st-stage { position: relative; width: min(100vw, calc(100dvh * 9 / 16)); height: 100%; max-height: 100dvh; overflow: hidden; }
+/* 100% da camada fixa, e não 100dvh: no app instalado (modo atalho) o 100dvh pode passar da tela e o centro empurra as bordas para fora */
 @media (min-width: 700px) {
   .st-view { background: radial-gradient(60% 70% at 50% 40%, #16211b 0, #070b09 75%); }
   .st-stage { height: min(92dvh, 56rem); width: calc(min(92dvh, 56rem) * 9 / 16); border-radius: 1.1rem; box-shadow: 0 30px 80px rgba(0, 0, 0, .55); }
