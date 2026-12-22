@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico, err, inv, crop, share_card, mini_card, page %}
+{% block title %}{{ step_name[step] }} · Nova campanha · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}">
+{% if step == 6 %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}
+<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+{% set nxt = step + 1 if step < 7 else None %}
+{% set step_errors = all_errors.get(step, {}) if step in camp.done and step != 1 else {} %}
+{% set pending = steps | map('first') | reject('equalto', step) | select('in', state | dictsort | selectattr(1, 'equalto', 'erro') | map('first') | list) | list %}
+<div class="fw" data-fw data-cid="{{ camp.id }}" data-step="{{ step }}" data-rev="{{ camp.edit_rev }}">
+  <div class="fw-top">
+    <a href="{{ url_for('fund_connect.church_home', slug=g.slug) }}#campanhas">{{ ico('back', 18) }}{{ g.name }}</a>
+    <div class="fw-row">
+      {% if saved %}<span class="fw-saved" role="status">{{ ico('check', 16) }}{{ saved }}</span>{% endif %}
+      {% if step < 7 %}<button class="fw-btn sec sm" form="fw-form" name="acao" value="sair">Salvar e sair</button>{% endif %}
+    </div>
+  </div>
+
+  <div class="fw-wz">
+    <nav class="fw-where" aria-label="Etapas da campanha">
+      <p>Etapa {{ step }} de 7: {{ step_name[step] }}{% if nxt %} <span>· depois: {{ step_name[nxt]|lower }}</span>{% endif %}</p>
+      <div class="fw-pbar" aria-hidden="true">{% for n, _ in steps %}<i class="{{ 'n' if n == step else ('d' if state[n] == 'pronta' else ('e' if state[n] == 'erro' else '')) }}"></i>{% endfor %}</div>
+      {% macro step_list(cls) %}<ol class="{{ cls }}">{% for n, name in steps %}
+        <li class="{{ 'd' if state[n] == 'pronta' and n != step else ('e' if state[n] == 'erro' and n != step else '') }}"><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=n) }}" data-fw-go="{{ n }}"{% if n == step %} aria-current="step"{% endif %}>
+          <span class="n">{% if state[n] == 'pronta' and n != step %}{{ ico('check', 14) }}{% else %}{{ n }}{% endif %}</span>{{ name }}<span class="vh">{% if state[n] == 'pronta' %} (pronta){% elif state[n] == 'erro' %} (falta corrigir){% endif %}</span></a></li>
+      {% endfor %}</ol>{% endmacro %}
+      <details class="fw-steps fw-steps-m"><summary>{{ ico('list', 18) }}Ver todas as etapas</summary>{{ step_list('') }}</details>
+      <div class="fw-steps fw-steps-d">{{ step_list('') }}</div>
+    </nav>
+
+    <form class="fw-form" id="fw-form" method="post" action="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" {% if step in (3, 5) %}enctype="multipart/form-data"{% endif %} novalidate aria-labelledby="f-h" data-fw-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="rev" value="{{ camp.edit_rev }}">
+      {# Enter num campo grava e fica na mesma etapa (sem isto, o primeiro botão do formulário seria "Subir o item 1"). #}
+      <button class="vh" name="acao" value="salvar" tabindex="-1" aria-hidden="true">Salvar</button>
+      <header>
+        <p class="muted">Nova campanha{% if camp.title %} · {{ camp.title }}{% endif %}</p>
+        <h1 id="f-h">{{ step_head[step] }}</h1>
+        {% if step == 1 %}<p class="lede">O que a igreja precisa ter para abrir uma campanha. Você pode preparar o rascunho agora; a campanha só vai para assinatura com a lista toda pronta.</p>
+        {% elif step == 2 %}<p class="lede">O nome e a frase que aparecem na página, no mapa e em todo compartilhamento.</p>
+        {% elif step == 3 %}<p class="lede">A capa é obrigatória. Ela aparece no topo da página, no mapa e em todo compartilhamento. Mostre o lugar como ele está hoje.</p>
+        {% elif step == 4 %}<p class="lede">Conte com as suas palavras o que aconteceu e o que a campanha vai resolver. Quem lê quer saber a necessidade, não ouvir promessas.</p>
+        {% elif step == 5 %}<p class="lede">Liste o que será comprado ou pago, do mais urgente para o menos. Cada item vira um trecho da barra da campanha, entra no termo que o responsável assina e recebe as notas fiscais depois.</p>
+        {% elif step == 6 %}<p class="lede">Quando a campanha começa e termina, onde ela aparece no mapa e como as pessoas participam.</p>
+        {% else %}<p class="lede">Confira tudo antes de mandar para o responsável assinar. Depois da assinatura, meta, plano, sobra, falta e prazo só mudam por aditivo.</p>{% endif %}
+      </header>
+
+      {% if clash %}<div class="fw-note warn" role="alert">{{ ico('alert') }}<div><p><b>{{ 'Você' if clash.user_id == user.id else clash.name }} alterou esta etapa às {{ clash.created | int | fw_hhmm }}{% if clash.user_id == user.id %} em outra aba{% endif %}.</b>
+        <a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" target="_blank" rel="noopener">Ver a versão {{ 'gravada' if clash.user_id == user.id else 'de ' ~ (clash.name.split(' ')[0] if clash.name else 'quem gravou') }}</a> antes de salvar a sua.</p>
+        <p class="help">Nada do que você digitou foi perdido: está aqui embaixo. Se gravar de novo, a sua versão substitui a que está no rascunho.</p></div></div>{% endif %}
+      <p class="fw-note bad" data-fw-offline hidden>{{ ico('wifi') }}<span>Sem conexão. O que você digitou está guardado neste aparelho e vai para o rascunho quando a internet voltar.</span></p>
+      <p class="fw-note" data-fw-restored hidden>{{ ico('info') }}<span>Recuperamos o que você tinha digitado neste aparelho e ainda não estava no rascunho. <button type="button" class="fw-link" data-fw-discard>Descartar e ver o que está gravado</button></span></p>
+      {% if camp.is_ready %}<p class="fw-note ok">{{ ico('ok') }}<span>Pronto para assinatura desde {{ camp.ready_at | fw_when }}. Se alguém mudar uma etapa, o rascunho volta a precisar de revisão.</span></p>{% endif %}
+
+{# ───────────── 1. Antes de começar ───────────── #}
+{% if step == 1 %}
+      <section class="fw-blk" aria-labelledby="b-pre"><h2 id="b-pre" class="vh">O que a igreja já tem</h2>
+        <ul class="fw-chk">{% for i in prereq %}
+          <li>{% if i.ok %}{{ ico('ok', 22, 'y') }}{% elif i.bad %}{{ ico('x', 22, 'x') }}{% else %}{{ ico('clock' if i.blocked else 'info', 22, 'w') }}{% endif %}
+            <span><b>{{ i.title }}</b><span class="vh"> ({{ 'pronto' if i.ok else 'falta' }})</span>{% if i.detail %}<small>{{ i.detail }}</small>{% endif %}{% if not i.ok %}<small class="who">{{ i.who_text }}</small>{% endif %}
+            {% if i.action and not i.ok %}<a class="fw-link" href="{{ i.action[0] }}">{{ i.action[1] }}</a>{% endif %}</span></li>
+        {% endfor %}</ul>
+        {% if waiting_resp and not is_resp %}
+        <div class="fw-note warn">{{ ico('alert') }}<div><p><b>Falta: {{ waiting_resp | map(attribute='title') | map('lower') | join('; ') }}.</b> Só {{ resp_name or 'o responsável' }}, responsável pela página, pode resolver.</p>
+          {% if can_remind %}<div><button class="fw-btn sec sm" formaction="{{ url_for('fund_connect.church_remind', slug=g.slug) }}" name="volta" value="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=1) }}">Avisar {{ owner_first }}</button></div>
+          {% else %}<p class="help">{{ owner_first }} já foi lembrado nas últimas 24 horas.</p>{% endif %}</div></div>
+        {% elif missing and missing | selectattr(0, 'equalto', 1) | list %}
+        <p class="fw-note">{{ ico('info') }}<span>Pode seguir com o rascunho. O que falta aqui só é preciso para enviar a campanha para assinatura.</span></p>
+        {% else %}<p class="fw-note ok">{{ ico('ok') }}<span>Tudo pronto do lado da igreja.</span></p>{% endif %}
+      </section>
+
+{# ───────────── 2. Propósito ───────────── #}
+{% elif step == 2 %}
+      <section class="fw-blk" aria-labelledby="b-prop"><h2 id="b-prop" class="vh">Propósito</h2>
+        <label class="fw-field"><span class="fw-lbl">Título</span>
+          <input name="title" value="{{ v.title }}" maxlength="{{ limits.title[1] }}" autocomplete="off" data-count="t-c" data-live-src="title" placeholder="Ex.: Telhado novo do templo"{{ inv(errors, 'title', 't-h') }}>
+          <span class="fw-count" id="t-c" data-max="{{ limits.title[1] }}">{{ v.title|length }} de {{ limits.title[1] }}</span>
+          <span class="help" id="t-h">De {{ limits.title[0] }} a {{ limits.title[1] }} letras. Diga o que será feito, não um pedido genérico.</span>{{ err(errors, 'title') }}</label>
+        <label class="fw-field"><span class="fw-lbl">Categoria</span>
+          <select name="category"{{ inv(errors, 'category') }}><option value="">Escolha</option>{% for key, name in cats %}<option value="{{ key }}"{% if v.category == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>{{ err(errors, 'category') }}</label>
+        <label class="fw-field"><span class="fw-lbl">Resumo em uma frase</span>
+          <textarea name="summary" maxlength="{{ limits.summary[1] }}" style="min-height:5rem" data-count="s-c" data-live-src="summary"{{ inv(errors, 'summary', 's-h') }}>{{ v.summary }}</textarea>
+          <span class="fw-count" id="s-c" data-max="{{ limits.summary[1] }}">{{ v.summary|length }} de {{ limits.summary[1] }}</span>
+          <span class="help" id="s-h">Aparece embaixo do título e no compartilhamento. Exemplo: “A chuva de outubro abriu goteiras sobre a nave. Vamos trocar telhas e calhas antes de março.”</span>{{ err(errors, 'summary') }}</label>
+        <div class="fw-stack" style="--gap:.5rem"><p class="fw-lbl">Como aparece no WhatsApp</p>{{ share_card(v, g, pics) }}
+          {% if not pics.capa %}<p class="help">A foto entra na etapa 3.</p>{% endif %}</div>
+      </section>
+
+{# ───────────── 3. Fotos ───────────── #}
+{% elif step == 3 %}
+      <section class="fw-blk" id="b-capa" aria-labelledby="h-capa"><h2 id="h-capa">Capa</h2>
+        {% set cp = pics.capa %}
+        {% if cp %}
+        <div class="fw-cover" data-fw-focus="{{ cp.id }}" data-w="{{ cp.w }}" data-h="{{ cp.h }}">
+          <img src="{{ cp.url }}" alt="" style="aspect-ratio:{{ cp.w }}/{{ cp.h }};object-fit:contain"><span class="tag">Capa</span>
+          <span class="dot" data-fw-dot style="left:{{ (cp.fx * 100)|round(1) }}%;top:{{ (cp.fy * 100)|round(1) }}%"></span></div>
+        <p class="help">Arraste com o dedo (ou use os controles abaixo) para escolher o centro da foto. O mesmo enquadramento serve para os dois recortes.</p>
+        <div class="fw-crops"><figure>{{ crop(cp, '43', alt='') }}<figcaption>No celular, 4:3</figcaption></figure><figure>{{ crop(cp, '169', alt='') }}<figcaption>No computador e ao compartilhar, 16:9</figcaption></figure></div>
+        <fieldset class="fw-focus"><legend class="vh">Enquadramento da capa</legend>
+          <label><span>Horizontal</span><input type="range" min="0" max="100" step="1" name="fx_{{ cp.id }}" value="{{ (cp.fx * 100)|round|int }}" data-fw-fx></label>
+          <label><span>Vertical</span><input type="range" min="0" max="100" step="1" name="fy_{{ cp.id }}" value="{{ (cp.fy * 100)|round|int }}" data-fw-fy></label></fieldset>
+        <ul class="fw-checks">
+          <li>{{ ico('check', 18) }}{{ cp.src_w }} × {{ cp.src_h }} pixels{% if cp.src_w >= 1600 %}, boa para telas grandes{% endif %}</li>
+          <li>{{ ico('check', 18) }}Localização e dados do celular tirados da foto</li>
+          {% if cp.dup_campaign_id %}<li class="warn">{{ ico('alert', 18) }}Esta foto já aparece em outra campanha do site. Envie uma foto tirada pela igreja.</li>
+          {% else %}<li>{{ ico('check', 18) }}Foto nova: não aparece em outra campanha do site</li>{% endif %}
+        </ul>
+        <label class="fw-field"><span class="fw-lbl">Descreva a capa para quem não enxerga a tela</span>
+          <textarea name="alt_{{ cp.id }}" maxlength="{{ limits.alt[1] }}" style="min-height:5.5rem" data-count="a-c"{{ inv(errors, 'alt_' ~ cp.id, 'a-h') }}>{{ cp.alt_text }}</textarea>
+          <span class="fw-count" id="a-c" data-max="{{ limits.alt[1] }}">{{ cp.alt_text|length }} de {{ limits.alt[1] }}</span>
+          <span class="help" id="a-h">Obrigatório. Diga o que aparece, não o que você sente. Exemplo: “Crianças sentadas no chão do salão durante a aula”.</span>{{ err(errors, 'alt_' ~ cp.id) }}</label>
+        <label class="fw-file" data-fw-upload>{{ ico('camera', 18) }}<span>Trocar a foto</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp"></label>
+        {% else %}
+        <div class="fw-up">
+          <label class="fw-field"><span class="fw-lbl">Foto de capa</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp" data-fw-upload{{ inv(errors, 'capa', 'c-h') }}>
+            <span class="help" id="c-h">JPG, PNG ou WEBP, com pelo menos {{ limits.photo_min[0] }} × {{ limits.photo_min[1] }} pixels e até 15 MB. A localização e os dados do celular são tirados da foto.</span></label>
+        </div>
+        {% endif %}
+        {{ err(errors, 'capa') }}
+        {% if not cp %}<p>{{ ico('alert', 18) }} <span class="help" style="display:inline">Sem a capa, a campanha não vai para assinatura.</span></p>{% endif %}
+        <p class="fw-up-status help" data-fw-sending hidden role="status">Enviando a foto…</p>
+      </section>
+
+      <section class="fw-blk" id="b-gal" aria-labelledby="h-gal"><h2 id="h-gal">Mais fotos <span class="muted" style="font:400 1rem var(--sans)">(opcional, até {{ limits.gallery }})</span></h2>
+        <p>Goteiras, orçamentos, o lugar em uso. Cada foto também precisa de descrição.</p>
+        <ul class="fw-gal">
+          {% for p in pics.galeria %}{% set k = 'alt_' ~ p.id %}
+          <li class="fw-ph{{ ' bad' if errors.get(k) }}"><span class="img">{{ crop(p, '43', alt='') }}<button class="rm" name="acao" value="tirar:{{ p.id }}" aria-label="Tirar a foto {{ loop.index + 1 }}" data-confirm="Tirar esta foto da campanha?">{{ ico('x', 20) }}</button></span>
+            <label><span class="vh">Descrição da foto {{ loop.index + 1 }}</span><input class="fw-input" name="{{ k }}" value="{{ p.alt_text }}" maxlength="{{ limits.alt[1] }}" placeholder="Descreva esta foto"{{ inv(errors, k) }}></label>
+            {% if errors.get(k) %}<p class="fw-err" id="e-{{ k }}">{{ ico('alert', 18) }}<span>{{ errors[k] }}</span></p>{% endif %}
+            {% if p.dup_campaign_id %}<p class="help">{{ ico('alert', 16) }} Esta foto já aparece em outra campanha do site.</p>{% endif %}</li>
+          {% endfor %}
+          {% if pics.galeria|length < limits.gallery %}
+          <li><label class="fw-add">{{ ico('plus', 22) }}<span>Adicionar fotos</span><input type="file" name="galeria" accept="image/jpeg,image/png,image/webp" multiple data-fw-upload></label></li>
+          {% endif %}
+        </ul>
+        {{ err(errors, 'galeria') }}
+        <div><button class="fw-btn sec sm" name="acao" value="enviar_fotos" data-fw-nojs>Enviar as fotos escolhidas</button></div>
+      </section>
+
+      <fieldset class="fw-kids" id="b-kids"><legend>Aparecem crianças ou adolescentes nas fotos?</legend>
+        <div class="yn"><label class="fw-check"><input type="radio" name="has_minors" value="sim"{% if v.has_minors == 1 %} checked{% endif %} data-fw-toggle="kids-ok"><span>Sim</span></label>
+          <label class="fw-check"><input type="radio" name="has_minors" value="nao"{% if v.has_minors == 0 %} checked{% endif %} data-fw-toggle="kids-ok" data-fw-off><span>Não</span></label></div>
+        {{ err(errors, 'minors') }}
+        <div id="kids-ok"{% if v.has_minors == 0 %} data-fw-start-hidden{% endif %}>
+          <label class="fw-check"><input type="checkbox" name="minors_ok" value="1"{% if v.minors_ok %} checked{% endif %}{{ inv(errors, 'minors_ok') }}><span>Os pais ou responsáveis de cada criança autorizaram o uso da imagem nesta campanha. A igreja guarda essa autorização.</span></label>
+          {{ err(errors, 'minors_ok') }}</div>
+      </fieldset>
+
+{# ───────────── 4. História ───────────── #}
+{% elif step == 4 %}
+      <section class="fw-blk" aria-labelledby="b-hist"><h2 id="b-hist" class="vh">História</h2>
+        <div class="fw-note">{{ ico('info') }}<div><p class="fw-lbl">Perguntas que ajudam</p><ul class="fw-qs">{% for q in questions %}<li>{{ q }}</li>{% endfor %}</ul></div></div>
+        <label class="fw-field"><span class="fw-lbl">A história</span>
+          <textarea class="tall" name="story" maxlength="{{ limits.story_max }}" data-count="h-c" data-count-letters="{{ pol.story_min }}"{{ inv(errors, 'story', 'h-h') }}>{{ v.story }}</textarea>
+          <span class="fw-count" id="h-c">{{ letters(v.story) }} letras · mínimo {{ pol.story_min }}</span>
+          <span class="help" id="h-h">Datas, lugares e números ajudam quem lê a confiar. Não escrevemos por você: a história é da igreja.</span>
+          {{ err(errors, 'story') }}</label>
+      </section>
+
+{# ───────────── 5. Plano de uso e meta ───────────── #}
+{% elif step == 5 %}
+      <section class="fw-blk" id="b-it" aria-labelledby="h-it"><h2 id="h-it">Itens do plano</h2>
+        <input type="hidden" name="n_items" value="{{ items|length }}">
+        <ol class="fw-items" data-fw-items>
+          {% for it in items %}{% set i = loop.index0 %}{% set n = loop.index %}{% set k = 'i' ~ n %}
+          <li class="fw-item"><input type="hidden" name="it{{ i }}_id" value="{{ it.id or '' }}">
+            <div class="fw-item-h"><b>Item {{ n }}</b>
+              <button class="fw-tool" name="acao" value="up:{{ n }}" aria-label="Subir o item {{ n }}"{% if loop.first %} disabled{% endif %}>{{ ico('up') }}</button>
+              <button class="fw-tool" name="acao" value="down:{{ n }}" aria-label="Descer o item {{ n }}"{% if loop.last %} disabled{% endif %}>{{ ico('down') }}</button>
+              <button class="fw-tool" name="acao" value="rm:{{ n }}" aria-label="Remover o item {{ n }}" data-confirm="Remover o item {{ n }} do plano?">{{ ico('trash') }}</button></div>
+            <div class="fw-item-f">
+              <label class="fw-field"><span class="fw-lbl">O que é</span><input name="it{{ i }}_label" value="{{ it.label }}" maxlength="{{ limits.label }}" placeholder="Ex.: Telhas e estrutura de madeira" data-fw-label{{ inv(errors, k ~ '_label') }}>{{ err(errors, k ~ '_label') }}</label>
+              <label class="fw-field"><span class="fw-lbl">Valor</span><span class="fw-pre"><span>R$</span><input name="it{{ i }}_value" value="{{ it.value }}" inputmode="decimal" autocomplete="off" data-fw-money="item"{{ inv(errors, k ~ '_value') }}></span>{{ err(errors, k ~ '_value') }}</label>
+              <label class="fw-field full"><span class="fw-lbl">Detalhe <span class="muted">(opcional)</span></span><input name="it{{ i }}_detail" value="{{ it.detail }}" maxlength="{{ limits.detail }}" placeholder="Quantidade, material, prazo"{{ inv(errors, k ~ '_detail') }}>{{ err(errors, k ~ '_detail') }}</label>
+            </div>
+            <div class="fw-attach">
+              {% if it.quote_id and it.quote_name %}<a class="fw-file" href="{{ url_for('fund_campaigns.quote', cid=camp.id, fid=it.quote_id) }}">{{ ico('file', 18) }}<span>{{ it.quote_name }}</span></a>
+                <button class="fw-link" name="acao" value="rmquote:{{ n }}">Tirar o orçamento</button>
+              {% else %}<label class="fw-file">{{ ico('clip', 18) }}<span>Anexar orçamento (opcional)</span><input type="file" name="it{{ i }}_quote" accept="application/pdf,image/jpeg,image/png,image/webp"></label>{% endif %}
+              <label class="fw-field" style="flex:1 1 12rem"><span class="vh">Fornecedor do item {{ n }}</span><input class="fw-input" name="it{{ i }}_supplier" value="{{ it.supplier }}" maxlength="80" placeholder="Fornecedor (opcional)" style="min-height:44px"></label>
+            </div>
+            {{ err(errors, k ~ '_quote') }}
+          </li>
+          {% endfor %}
+        </ol>
+        {{ err(errors, 'items') }}
+        <div class="fw-row"><button class="fw-btn sec" name="acao" value="add"{% if items|length >= limits['items'] %} disabled{% endif %}>{{ ico('plus', 18) }}Adicionar item</button>
+          <span class="help">Até {{ limits['items'] }} itens, cada um a partir de {{ money(limits.item_min, True) }}.</span></div>
+      </section>
+
+      <section class="fw-blk" id="b-meta" aria-labelledby="h-meta"><h2 id="h-meta">Meta</h2>
+        <label class="fw-field"><span class="fw-lbl">Meta da campanha</span><span class="fw-pre"><span>R$</span><input name="goal" value="{{ v.goal_text }}" inputmode="decimal" autocomplete="off" data-fw-money="goal"{{ inv(errors, 'goal' if errors.get('goal') else 'sum', 'g-hint') }}></span>
+          <span class="help" id="g-hint">{{ goal_hint }}</span></label>
+        <label class="fw-field"><span class="fw-lbl">Reserva para imprevistos <span class="muted">(opcional)</span></span><span class="fw-pre"><span>R$</span><input name="reserve" value="{{ v.reserve_text }}" inputmode="decimal" autocomplete="off" placeholder="0,00" data-fw-money="reserve" data-max-pct="{{ pol.reserve_max_pct }}"{{ inv(errors, 'reserve', 'r-h') }}></span>
+          <span class="help" id="r-h">Até {{ pol.reserve_max_pct }}% da soma dos itens. Aparece como item próprio para quem contribui.</span>{{ err(errors, 'reserve') }}</label>
+        <dl class="fw-sum" aria-live="polite" data-fw-sum>
+          <div><dt>Soma {{ 'do item' if items|length == 1 else 'dos ' ~ items|length ~ ' itens' }}</dt><dd data-fw-out="sum">{{ money(tot.sum) }}</dd></div>
+          <div><dt>Reserva para imprevistos</dt><dd data-fw-out="reserve">{{ money(tot.reserve) }}</dd></div>
+          <div class="tot"><dt>Meta</dt><dd data-fw-out="goal">{{ money(tot.goal) if tot.goal is not none else '—' }}</dd></div>
+          <div class="{{ 'diff' if tot.diff else 'even' }}" data-fw-diffrow{% if tot.goal is none or not items %} hidden{% endif %}><dt data-fw-out="difflabel">{{ 'Falta no plano' if (tot.diff or 0) > 0 else ('Passa da meta' if (tot.diff or 0) < 0 else 'O plano bate com a meta') }}</dt><dd data-fw-out="diff">{{ money((tot.diff or 0)|abs) if tot.diff else '' }}</dd></div>
+        </dl>
+        {{ err(errors, 'goal') }}{{ err(errors, 'sum') }}
+        {% if fixes %}<div class="fw-fixes" data-fw-fixes>{% for act, text in fixes %}<button class="fw-btn sec" name="acao" value="{{ act }}">{{ text }}</button>{% endfor %}</div>{% endif %}
+        {% set planned = items | selectattr('planned_cents') | list %}
+        {% if planned %}<div class="fw-stack" style="--gap:.375rem" aria-hidden="true"><span class="help">Como a barra vai ficar</span>
+          <div class="fw-bar" data-fw-prevbar>{% for it in planned %}<i style="flex:{{ it.planned_cents }}"></i>{% endfor %}{% if tot.reserve %}<i style="flex:{{ tot.reserve }}"></i>{% endif %}{% if (tot.diff or 0) > 0 %}<i class="gap" style="flex:{{ tot.diff }}"></i>{% endif %}</div>
+          <p class="fw-bar-lbl">{% for it in planned %}<span style="flex:{{ it.planned_cents }}">{{ it.label or ('Item ' ~ loop.index) }}</span>{% endfor %}{% if tot.reserve %}<span style="flex:{{ tot.reserve }}">Reserva</span>{% endif %}{% if (tot.diff or 0) > 0 %}<span style="flex:{{ tot.diff }}">?</span>{% endif %}</p></div>{% endif %}
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-et"><h2 id="h-et">Etapas da barra</h2>
+        <p>Cada item é uma etapa, na ordem acima. Quando um item é alcançado, a equipe recebe aviso e pode contar a novidade com um toque.</p>
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-sf"><h2 id="h-sf">Se sobrar ou faltar</h2>
+        <label class="fw-field"><span class="fw-lbl">Se sobrar dinheiro, ele vai para</span><input name="surplus_plan" value="{{ v.surplus_plan }}" maxlength="{{ limits.plan }}" placeholder="Ex.: Pintura do salão de entrada"{{ inv(errors, 'surplus', 'sp-h') }}>
+          <span class="help" id="sp-h">Entra no termo. Mudar depois exige nova assinatura e aviso a quem contribuiu.</span>{{ err(errors, 'surplus') }}</label>
+        <fieldset><legend>Se não alcançarmos a meta, o valor arrecadado vai para</legend><div class="fw-opts">
+          <label class="fw-opt"><input type="radio" name="shortfall_mode" value="ordem"{% if v.shortfall_mode != 'outro' %} checked{% endif %} data-fw-toggle="sf-other" data-fw-off><span>Os itens, na ordem acima<small>O item 1 recebe primeiro. Quando estiver completo, o item 2, e assim por diante.</small></span></label>
+          <label class="fw-opt"><input type="radio" name="shortfall_mode" value="outro"{% if v.shortfall_mode == 'outro' %} checked{% endif %} data-fw-toggle="sf-other"><span>Outro destino<small>Escreva qual. Ele aparece na página antes de a pessoa contribuir.</small></span></label></div></fieldset>
+        <label class="fw-field" id="sf-other"{% if v.shortfall_mode != 'outro' %} data-fw-start-hidden{% endif %}><span class="fw-lbl">Qual destino</span><input name="shortfall_plan" value="{{ v.shortfall_plan }}" maxlength="{{ limits.plan }}"{{ inv(errors, 'shortfall') }}></label>
+        {{ err(errors, 'shortfall') }}
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-val"><h2 id="h-val">Valores sugeridos <span class="muted" style="font:400 1rem var(--sans)">(opcional)</span></h2>
+        <p>Os valores são os da política do site. Diga o que cada um compra, se for verdade para o seu orçamento.</p>
+        <div class="fw-presets">{% for value in pol.presets %}{% set k = 'preset_' ~ value %}
+          <div class="fw-preset"><span aria-hidden="true">{{ money(value, True) }}</span><label class="fw-field"><span class="vh">O que {{ money(value, True) }} compra</span><input name="{{ k }}" value="{{ v.presets.get(value|string, '') }}" maxlength="{{ limits.preset }}" placeholder="Deixe vazio para mostrar só o valor"{{ inv(errors, k) }}>{{ err(errors, k) }}</label></div>
+        {% endfor %}</div>
+        <p class="fw-note">{{ ico('info') }}<span>Escreva “cerca de” quando o preço pode mudar. Promessas como “quem dá recebe em dobro” não são aceitas.</span></p>
+      </section>
+
+{# ───────────── 6. Prazo, local e regras ───────────── #}
+{% elif step == 6 %}
+      <section class="fw-blk" aria-labelledby="h-prazo"><h2 id="h-prazo">Prazo</h2>
+        <div class="fw-two">
+          <label class="fw-field"><span class="fw-lbl">Começa</span><select name="start_mode" data-fw-select="start-date"><option value="aprovada"{% if v.start_mode != 'data' %} selected{% endif %}>Assim que for aprovada</option><option value="data"{% if v.start_mode == 'data' %} selected{% endif %}>Em uma data</option></select></label>
+          <label class="fw-field" id="start-date"{% if v.start_mode != 'data' %} data-fw-start-hidden{% endif %}><span class="fw-lbl">Dia do começo</span><input type="date" name="starts_on" value="{{ v.starts_text }}" min="{{ today.isoformat() }}"{{ inv(errors, 'starts_on') }}>{{ err(errors, 'starts_on') }}</label>
+        </div>
+        <label class="fw-field"><span class="fw-lbl">Termina</span><input type="date" name="ends_on" value="{{ v.ends_text }}" min="{{ first_end.isoformat() }}" max="{{ last_end.isoformat() }}"{{ inv(errors, 'ends_on', 'end-h') }}>
+          <span class="help" id="end-h">De {{ pol.duration_min_days }} a {{ pol.duration_max_days }} dias depois de abrir: entre {{ first_end.strftime('%d/%m/%Y') }} e {{ last_end.strftime('%d/%m/%Y') }}. Termina às 23:59 do dia, no horário de Brasília.</span>{{ err(errors, 'ends_on') }}</label>
+        <fieldset><legend>Quando bater a meta</legend><div class="fw-opts">
+          <label class="fw-opt"><input type="radio" name="on_goal" value="continuar"{% if v.on_goal != 'encerrar' %} checked{% endif %}><span>Continuar até o prazo<small>O que passar da meta vai para a sobra declarada{% if v.surplus_plan %}: {{ v.surplus_plan|lower }}{% endif %}.</small></span></label>
+          <label class="fw-opt"><input type="radio" name="on_goal" value="encerrar"{% if v.on_goal == 'encerrar' %} checked{% endif %}><span>Encerrar na hora<small>Pagamentos já começados ainda podem terminar e contam.</small></span></label></div></fieldset>
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-local"><h2 id="h-local">Local no mapa</h2>
+        <fieldset><legend class="vh">Local no mapa</legend><div class="fw-opts">
+          <label class="fw-opt"><input type="radio" name="place_mode" value="igreja"{% if v.place_mode == 'igreja' %} checked{% endif %} data-fw-toggle="place-other" data-fw-off><span>Endereço da igreja<small>{{ c.address or 'A página da igreja não tem endereço' }}{% if c.district %} · {{ c.district }}{% endif %}{% if c.city %}, {{ c.city }}{% endif %}</small></span></label>
+          <label class="fw-opt"><input type="radio" name="place_mode" value="outro"{% if v.place_mode == 'outro' %} checked{% endif %} data-fw-toggle="place-other"><span>Outro endereço<small>Uma obra fora do templo, um acampamento, um bairro atendido.</small></span></label>
+          <label class="fw-opt"><input type="radio" name="place_mode" value="oculto"{% if v.place_mode == 'oculto' %} checked{% endif %} data-fw-toggle="place-other" data-fw-off><span>Não mostrar no mapa<small>A campanha aparece na lista e na página da igreja.</small></span></label></div></fieldset>
+        {{ err(errors, 'place') }}
+        <div class="fw-stack" id="place-other"{% if v.place_mode != 'outro' %} data-fw-start-hidden{% endif %}>
+          <label class="fw-field"><span class="fw-lbl">Bairro e cidade</span><input name="place_label" value="{{ v.place_label }}" maxlength="120" placeholder="Ex.: Jardim Itatinga, Campinas"{{ inv(errors, 'place_label') }}>{{ err(errors, 'place_label') }}</label>
+          <div class="ev-pick">
+            <div class="ev-search" data-fw-js-only hidden><input type="search" data-ev-search placeholder="Buscar o endereço no mapa" aria-label="Buscar o endereço no mapa" autocomplete="off"><button type="button" class="fw-btn sec sm" data-ev-go>Buscar</button></div>
+            <p class="ev-note help" data-ev-note role="status"></p>
+            <div class="ev-map ev-map-pick" data-events-map data-mode="pick" data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}" data-geocode="{{ url_for('events.geocode') }}" data-lat="{{ v.lat if v.lat is not none else '' }}" data-lng="{{ v.lng if v.lng is not none else '' }}" role="region" aria-label="Mapa para marcar o local" data-fw-js-only hidden></div>
+            <p class="help" data-ev-hint data-fw-js-only hidden>Toque no mapa ou arraste o pino para marcar o local.</p>
+            <div class="fw-two" data-fw-coords><label class="fw-field"><span class="fw-lbl">Latitude</span><input name="lat" value="{{ v.lat if v.lat is not none else '' }}" inputmode="decimal" data-ev-lat></label>
+              <label class="fw-field"><span class="fw-lbl">Longitude</span><input name="lng" value="{{ v.lng if v.lng is not none else '' }}" inputmode="decimal" data-ev-lng></label></div>
+          </div>
+          <label class="fw-sw"><input type="checkbox" name="place_approx" value="1"{% if v.place_approx %} checked{% endif %}><span>Mostrar só a região, com um círculo, e não o ponto exato</span></label>
+        </div>
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-conv"><h2 id="h-conv">Orações e comentários</h2>
+        <label class="fw-sw"><input type="checkbox" name="talk_on" value="1"{% if v.talk_on %} checked{% endif %} data-fw-toggle="talk-review"><span>Abrir orações e comentários</span></label>
+        <label class="fw-sw" id="talk-review"{% if not v.talk_on %} data-fw-start-hidden{% endif %}><input type="checkbox" name="comments_review" value="1"{% if v.comments_review %} checked{% endif %}><span>Aprovar cada comentário antes de aparecer</span></label>
+      </section>
+
+      <section class="fw-blk" aria-labelledby="h-av"><h2 id="h-av">Aviso aos seguidores</h2>
+        {% if pol.notify_followers %}
+        <div class="fw-note ok">{{ ico('bell') }}<div><label class="fw-sw"><input type="checkbox" name="announce" value="1"{% if v.announce %} checked{% endif %}><span><b>Avisar quando a campanha abrir</b></span></label>
+          <p>{% if audience == 0 %}Hoje ninguém receberia o aviso: a página ainda não tem seguidores nem membros confirmados.{% else %}{{ audience }} {{ 'pessoa recebe' if audience == 1 else 'pessoas recebem' }} um aviso no sino: quem segue a página da igreja, os membros confirmados e quem segue {{ 'você' if is_resp else 'você ou ' ~ resp_name }}. Cada pessoa recebe um aviso só.{% endif %}</p>
+          <p class="help">Pela regra do site, cabe um anúncio de campanha nova por igreja a cada {{ pol.announce_cooldown_days }} dias. O número é de hoje e muda até a campanha abrir.</p></div></div>
+        {% else %}<p class="fw-note">{{ ico('info') }}<span>A Bíblia de Bolso desligou por enquanto os avisos de campanha nova. A campanha aparece na página da igreja e no mapa.</span></p>{% endif %}
+      </section>
+
+{# ───────────── 7. Revisão ───────────── #}
+{% else %}
+      <section class="fw-blk" aria-labelledby="h-falta"><h2 id="h-falta">{% if missing %}Falta{{ 'm' if missing|length > 1 }} {{ missing|length }} ponto{{ 's' if missing|length > 1 }}{% else %}Tudo pronto{% endif %}</h2>
+        <ul class="fw-chk">
+          {% for n, name in steps[:6] %}{% set mine = missing | selectattr(0, 'equalto', n) | list %}
+          <li>{% if not mine %}{{ ico('ok', 22, 'y') }}{% else %}{{ ico('x', 22, 'x') }}{% endif %}<span><b>{{ name }}</b><span class="vh"> ({{ 'pronta' if not mine else 'falta' }})</span>
+            {% for _, text in mine[:4] %}<small>{{ text.split(': ', 1)[-1] }}</small>{% endfor %}{% if mine|length > 4 %}<small>E mais {{ mine|length - 4 }}.</small>{% endif %}
+            {% if mine %}<small><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=n) }}">Corrigir</a></small>{% endif %}</span></li>
+          {% endfor %}
+          {% set mine = missing | selectattr(0, 'equalto', 7) | list %}
+          {% if mine %}<li>{{ ico('x', 22, 'x') }}<span><b>Quem assina</b>{% for _, text in mine %}<small>{{ text }}</small>{% endfor %}</span></li>{% endif %}
+        </ul>
+      </section>
+      <section class="fw-blk" aria-labelledby="h-termo"><h2 id="h-termo">O que o termo vai dizer</h2>
+        <p>{% if tot.goal %}A meta é {{ money(tot.goal, True) }} em {{ items|length }} {{ 'item' if items|length == 1 else 'itens' }}{% if tot.reserve %}, com {{ money(tot.reserve, True) }} de reserva para imprevistos{% endif %}.{% else %}A meta ainda não foi definida.{% endif %}
+          {% if v.surplus_plan %}Se sobrar, vai para {{ v.surplus_plan[0]|lower }}{{ v.surplus_plan[1:] }}.{% endif %}
+          Se não alcançar, o valor vai para {% if v.shortfall_mode == 'outro' and v.shortfall_plan %}{{ v.shortfall_plan[0]|lower }}{{ v.shortfall_plan[1:] }}{% else %}os itens, na ordem{% endif %}.
+          {% if proof_until %}Até {{ proof_until.strftime('%d/%m/%Y') }} a igreja apresenta os comprovantes na página.{% endif %}</p>
+      </section>
+      <section class="fw-blk" aria-labelledby="h-quem"><h2 id="h-quem">Quem assina</h2>
+        <p>{{ resp_name or 'O responsável pela página' }}, responsável pela página{% if cosigner %}, e depois {% if treasurers %}{{ treasurers|join(' ou ') }}, da tesouraria{% else %}alguém da equipe com a permissão Tesouraria{% endif %}{% endif %}. {{ 'Os dois recebem' if cosigner else 'O responsável recebe' }} aviso por e-mail quando for a vez de assinar.</p>
+      </section>
+      <section class="fw-blk" aria-labelledby="h-pv"><h2 id="h-pv">Como a página vai ficar</h2>
+        <div class="fw-box flat">{{ page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
+        <a class="fw-btn sec" href="{{ url_for('fund_campaigns.preview', cid=camp.id) }}">{{ ico('eye', 18) }}Ver a página inteira como vai ficar</a>
+      </section>
+{% endif %}
+
+      <div class="fw-nav">
+        {% if step < 7 %}
+          {% set total_missing = (step_errors|length) + (pending|length) %}
+          {% if step_errors %}<p class="help" role="status">Corrija {{ step_errors|length }} ponto{{ 's' if step_errors|length > 1 }} desta etapa para enviar a campanha. Você pode seguir e voltar depois.</p>
+          {% elif pending %}<p class="help">Falta corrigir {{ pending|length }} etapa{{ 's' if pending|length > 1 }} antes de enviar: {{ pending | map('fw_stepname') | join(', ') }}.</p>{% endif %}
+          {% if step > 1 %}<button class="fw-btn sec" name="acao" value="voltar">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[step - 1] }}</button>{% else %}<span></span>{% endif %}
+          <button class="fw-btn" name="acao" value="continuar">Continuar: {{ step_name[nxt]|lower }}</button>
+        {% else %}
+          <button class="fw-btn sec" name="acao" value="voltar">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[6] }}</button>
+          <div class="fw-row">
+            <button class="fw-btn" formaction="{{ url_for('fund_campaigns.send', cid=camp.id) }}"{% if missing %} aria-disabled="true" aria-describedby="rv-h"{% endif %}{% if camp.is_ready %} disabled{% endif %}>{{ 'Pronto para assinatura' if camp.is_ready else 'Enviar para assinatura' }}</button>
+          </div>
+          <p class="help" id="rv-h">{% if missing %}Libera quando a lista acima estiver toda pronta.{% elif camp.is_ready %}A assinatura do responsável é o próximo passo.{% else %}O responsável recebe o termo para assinar. Depois, meta, plano e prazo só mudam por aditivo.{% endif %}</p>
+          <p><button class="fw-link" formaction="{{ url_for('fund_campaigns.delete', cid=camp.id) }}" data-confirm="Apagar este rascunho, com as fotos e os orçamentos? Não dá para desfazer.">Apagar este rascunho</button></p>
+        {% endif %}
+      </div>
+    </form>
+
+    <aside class="fw-aside" aria-labelledby="ap-h">
+      {% if step == 3 %}
+      <div class="fw-box fw-stack"><h2 id="ap-h">Como aparece</h2>{{ crop(pics.capa, '43', alt='') }}<p class="help">No mapa, a capa vira a miniatura do pino. No WhatsApp, o recorte 16:9.</p></div>
+      <div class="fw-box flat fw-stack" style="--gap:.5rem"><h3>Boas fotos</h3><ul><li>Luz do dia, sem filtro.</li><li>O problema de perto e o lugar inteiro de longe.</li><li>Nada de montagem com texto por cima: o título já fica fora da foto.</li></ul></div>
+      {% elif step == 2 %}
+      <div class="fw-box fw-stack"><h2 id="ap-h">Como quem contribui vai ver</h2>{{ mini_card(v, items, tot, pics, money, False) }}{% if v.summary %}<p class="help">{{ v.summary }}</p>{% endif %}</div>
+      <div class="fw-box flat fw-stack" style="--gap:.5rem"><h3>Um bom título</h3><ul><li>Diz o que será feito: “Telhado novo do templo”.</li><li>Evita urgência inventada e pontos de exclamação.</li></ul></div>
+      {% elif step == 4 %}
+      <div class="fw-box flat fw-stack" style="--gap:.5rem"><h2 id="ap-h">Não é permitido</h2><ul>{% for line in pol.prohibited.split('\n') if line.strip() %}<li>{{ line.strip() }}</li>{% endfor %}</ul>
+        <p class="help">O assistente avisa quando encontra um trecho assim. A lista é da política do site e entra no termo.</p></div>
+      {% else %}
+      <div class="fw-box fw-stack"><h2 id="ap-h">Como quem contribui vai ver</h2>{{ mini_card(v, items, tot, pics, money) }}
+        {% if v.surplus_plan or step == 5 %}<p class="help"><b>Se sobrar:</b> {{ v.surplus_plan or '—' }}. <b>Se faltar:</b> {{ 'pela ordem dos itens' if v.shortfall_mode != 'outro' else (v.shortfall_plan or '—') }}.</p>{% endif %}</div>
+      {% if step == 5 %}<div class="fw-box flat fw-stack" style="--gap:.5rem"><h3>Depois de publicar</h3><ul>
+        <li>A meta não pode ficar abaixo do que já foi recebido.</li>
+        <li>Mudar itens, meta, sobra ou prazo pede um aditivo assinado. A mudança fica pública no histórico e quem contribuiu é avisado.</li>
+        <li>Título, história e fotos mudam na hora e ficam no histórico.</li></ul></div>{% endif %}
+      {% endif %}
+    </aside>
+  </div>
+  {% if step == 3 %}{% set fe = all_errors.get(3, {}) if 3 in camp.done else {} %}
+  {% if fe %}<div class="fw-sumbar"><p><b>Falta{{ 'm' if fe|length > 1 }} {{ fe|length }} coisa{{ 's' if fe|length > 1 }}</b>{{ fe.values() | map('fw_short') | join('; ') }}</p><button class="fw-btn" form="fw-form" name="acao" value="continuar">Continuar</button></div>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}{% if step == 6 %}<script src="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}" defer></script><script src="{{ url_for('static', filename='events.js') }}" defer></script>{% endif %}<script defer src="{{ url_for('static', filename='fund_wizard.js') }}"></script>{% endblock %}

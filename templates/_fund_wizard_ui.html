@@ -1,0 +1,96 @@
+{# Peças do assistente de campanha: ícones, prévias e erros de campo. Traço de 1,7, como os ícones do site. #}
+{% macro ico(name, size=20, cls='') -%}
+<svg class="fw-ico{{ ' ' ~ cls if cls }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'check' %}<path d="M5 12.5 10 17.5 19 7"/>
+{%- elif name == 'ok' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M8 12.5l2.7 2.7L16.5 9.5"/>
+{%- elif name == 'x' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9 9l6 6 M15 9l-6 6"/>
+{%- elif name == 'alert' %}<path d="M12 3.5 21 19.5H3z M12 10v4 M12 16.8v.2"/>
+{%- elif name == 'info' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v5 M12 8v.2"/>
+{%- elif name == 'clock' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7.5V12l3 2"/>
+{%- elif name == 'back' %}<path d="M15 5l-7 7 7 7"/>
+{%- elif name == 'next' %}<path d="M9 5l7 7-7 7"/>
+{%- elif name == 'up' %}<path d="M6 15l6-6 6 6"/>
+{%- elif name == 'down' %}<path d="M6 9l6 6 6-6"/>
+{%- elif name == 'trash' %}<path d="M4.5 7h15 M9.5 7V4.5h5V7 M6.5 7l1 12.5h9l1-12.5 M10 11v5 M14 11v5"/>
+{%- elif name == 'plus' %}<path d="M12 5v14 M5 12h14"/>
+{%- elif name == 'file' %}<path d="M7 3.5h7l4 4v13H7z M14 3.5v4h4"/>
+{%- elif name == 'clip' %}<path d="M16.5 8.5 9.8 15.2a2 2 0 0 1-2.8-2.8l7.4-7.4a3.5 3.5 0 0 1 5 5l-7.8 7.8a5 5 0 0 1-7.1-7.1L11 4.2"/>
+{%- elif name == 'camera' %}<path d="M4 8h3.5l1.5-2.5h6L16.5 8H20v11H4z M12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/>
+{%- elif name == 'eye' %}<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/>
+{%- elif name == 'pin' %}<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z M12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"/>
+{%- elif name == 'bell' %}<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 2h-14z M10 20.5h4"/>
+{%- elif name == 'list' %}<path d="M9 6h11 M9 12h11 M9 18h11 M4.5 6h.5 M4.5 12h.5 M4.5 18h.5"/>
+{%- elif name == 'shield' %}<path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6z M9 12l2 2 4-4"/>
+{%- elif name == 'church' %}<path d="M12 3v4 M10 5h4 M5 21V12l7-5 7 5v9 M10 21v-4.5a2 2 0 0 1 4 0V21 M3.5 21h17"/>
+{%- elif name == 'wifi' %}<path d="M3 9a13 13 0 0 1 18 0 M6 12.5a8.5 8.5 0 0 1 12 0 M9 16a4 4 0 0 1 6 0 M12 19.5v.2 M4 4l16 16"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro err(errors, key) %}{% if errors and errors.get(key) %}<p class="fw-err" id="e-{{ key }}">{{ ico('alert', 18) }}<span>{{ errors[key] }}</span></p>{% endif %}{% endmacro %}
+{% macro inv(errors, key, more='') %}{% if errors and errors.get(key) %} aria-invalid="true" aria-describedby="e-{{ key }}{{ ' ' ~ more if more }}"{% elif more %} aria-describedby="{{ more }}"{% endif %}{% endmacro %}
+
+{# A foto num recorte: o mesmo enquadramento do servidor, por object-position. #}
+{% macro crop(p, ratio='43', cls='', alt=None, mini=False) -%}
+{% if p %}<img class="fw-photo {{ 'fw-ph43' if ratio == '43' else 'fw-ph169' }} {{ cls }}" src="{{ p.url }}{{ '?v=mini' if mini }}" alt="{{ p.alt_text if alt is none else alt }}" loading="lazy" decoding="async" style="object-position:{{ p.pos43 if ratio == '43' else p.pos169 }}" data-crop="{{ ratio }}" data-pid="{{ p.id }}">
+{%- else %}<span class="fw-noimg {{ cls }}">{{ ico('camera', 22) }}<span class="vh">Sem foto de capa ainda</span></span>{% endif %}
+{%- endmacro %}
+
+{# Cartão de compartilhamento (WhatsApp, feed): recorte 16:9, título, igreja e o site. #}
+{% macro share_card(v, g, pics) %}
+<div class="fw-share">{{ crop(pics.capa, '169', alt='') }}<p><b data-live="title">{{ v.title or 'Título da campanha' }}</b><small data-live="summary">{{ v.summary }}</small><small>{{ g.name }} · bibliadebolso.com</small></p></div>
+{% endmacro %}
+
+{# Como quem contribui vai ver: capa, título, barra com um trecho por item e os itens. #}
+{% macro mini_card(v, items, tot, pics, money, show_items=True) %}
+<div class="fw-mini">
+  {{ crop(pics.capa, '43', alt='') }}
+  <b>{{ v.title or 'Título da campanha' }}</b>
+  {% set planned = items | selectattr('planned_cents') | list %}
+  <div class="fw-bar thin{{ ' empty' if not planned }}" aria-hidden="true" data-live-bar>{% for it in planned %}<i style="flex:{{ it.planned_cents }}"></i>{% else %}<i style="flex:1"></i>{% endfor %}{% if tot.reserve %}<i style="flex:{{ tot.reserve }}"></i>{% endif %}</div>
+  <small>{% if tot.goal %}Meta {{ money(tot.goal, True) }} · {% endif %}{{ items|length }} {{ 'item' if items|length == 1 else 'itens' }}</small>
+</div>
+{% if show_items and planned %}<ol>{% for it in planned %}<li><span>{{ it.label or ('Item ' ~ loop.index) }}</span><b>{{ money(it.planned_cents, True) }}</b></li>{% endfor %}{% if tot.reserve %}<li><span>Reserva para imprevistos</span><b>{{ money(tot.reserve, True) }}</b></li>{% endif %}</ol>{% endif %}
+{% endmacro %}
+
+{# A página como vai ficar (prévia). A página pública de verdade é a etapa 7 do plano e parte deste mesmo desenho. #}
+{% macro page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) %}
+<article class="fw-pv" aria-label="Prévia da página da campanha">
+  <div class="fw-stack" style="--gap:1.5rem">
+    <div class="fw-stack" style="--gap:.5rem">
+      {{ crop(pics.capa, '169') }}
+      {% if pics.galeria %}<div class="fw-pv-thumbs">{% for p in pics.galeria %}<img src="{{ p.url }}?v=mini" alt="{{ p.alt_text }}" loading="lazy">{% endfor %}</div>{% endif %}
+    </div>
+    <header class="fw-pv-head">
+      <p class="fw-pv-church">{{ ico('church', 18) }}<span>{{ g.name }}{% if c.city %} · {{ c.city }}{% if c.uf %}, {{ c.uf }}{% endif %}{% endif %}</span></p>
+      <h2 style="font-size:clamp(1.75rem,1.4rem + 1.6vw,2.25rem)">{{ v.title or 'Título da campanha' }}</h2>
+      {% if v.summary %}<p class="lede">{{ v.summary }}</p>{% endif %}
+      {% if category_name %}<p class="help">{{ category_name }}</p>{% endif %}
+    </header>
+    <section class="fw-stack" aria-label="Andamento">
+      <p><b>R$ 0</b> de {{ money(tot.goal, True) if tot.goal else 'meta a definir' }}</p>
+      {% set planned = items | selectattr('planned_cents') | list %}
+      <div class="fw-bar empty" aria-hidden="true">{% for it in planned %}<i style="flex:{{ it.planned_cents }}"></i>{% else %}<i style="flex:1"></i>{% endfor %}{% if tot.reserve %}<i style="flex:{{ tot.reserve }}"></i>{% endif %}</div>
+      {% if planned %}<p class="fw-bar-lbl" aria-hidden="true">{% for it in planned %}<span style="flex:{{ it.planned_cents }}">{{ it.label }}</span>{% endfor %}{% if tot.reserve %}<span style="flex:{{ tot.reserve }}">Reserva</span>{% endif %}</p>{% endif %}
+      <p class="help">{% if v.ends_on %}Até {{ show_date(v.ends_on) }}.{% endif %} Ainda sem contribuições: os números aparecem quando a campanha abrir.</p>
+    </section>
+    {% if v.story %}<section class="fw-stack" aria-labelledby="pv-h"><h3 id="pv-h">A história</h3><p class="fw-pv-story">{{ v.story }}</p></section>{% endif %}
+    {% if pics.galeria %}<section class="fw-gal" aria-label="Fotos">{% for p in pics.galeria %}{{ crop(p, '43') }}{% endfor %}</section>{% endif %}
+  </div>
+  <aside class="fw-pv-side fw-stack">
+    <section class="fw-box flat fw-stack" aria-labelledby="pv-plan">
+      <h3 id="pv-plan">Para onde vai o dinheiro</h3>
+      <ol class="fw-pv-plan">
+        {% for it in items %}<li><span>{{ it.label or ('Item ' ~ loop.index) }}</span><b>{{ money(it.planned_cents, True) if it.planned_cents else '—' }}</b>{% if it.detail %}<small>{{ it.detail }}</small>{% endif %}</li>{% endfor %}
+        {% if tot.reserve %}<li><span>Reserva para imprevistos</span><b>{{ money(tot.reserve, True) }}</b></li>{% endif %}
+      </ol>
+      <dl class="fw-kv">
+        <div><dt>Se sobrar dinheiro</dt><dd>{{ v.surplus_plan or '—' }}</dd></div>
+        <div><dt>Se não alcançar a meta</dt><dd>{% if v.shortfall_mode == 'outro' %}{{ v.shortfall_plan or '—' }}{% else %}Os itens, na ordem acima. O item 1 recebe primeiro.{% endif %}</dd></div>
+        {% if proof_until %}<div><dt>Prestação de contas</dt><dd>Até {{ proof_until.strftime('%d/%m/%Y') }}, com as notas na página.</dd></div>{% endif %}
+      </dl>
+    </section>
+    <p class="help">O botão Contribuir aparece quando a campanha abrir. Nada é cobrado nesta prévia.</p>
+  </aside>
+</article>
+{% endmacro %}
