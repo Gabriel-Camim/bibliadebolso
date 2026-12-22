@@ -261,3 +261,15 @@ class SitemapHealth(TestCase):
         with self.app.app_context():
             text = notify.report(get_db(), False, sitemap_health={"checked": 1234, "problems": many})
         self.assertLess(len(text), 900)
+
+    def test_main_pages_cut_by_the_budget_still_come_through_the_rotation(self):
+        """Se o tempo acaba no meio das principais, as que faltaram aparecem pelo rodízio nas semanas seguintes."""
+        self.step = 4.0
+        self.use_paths(MAIN + [f"/teste/certa?x={n}" for n in range(5)])
+        seen = set()
+        for _ in range(6):
+            self.opened.clear()
+            self.check(budget=6)                                 # só dá tempo de 2 das 3 principais
+            seen.update(self.opened)
+        self.assertTrue(set(MAIN) <= seen)
+

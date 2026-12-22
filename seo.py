@@ -186,16 +186,20 @@ def check_sitemap(budget=HEALTH_BUDGET):
     paths = sitemap_paths()
     listed = set(paths)
     main = [p for p in _main_pages() if p in listed]
-    skip = set(main)
-    other = [p for p in paths if not p.startswith("/biblia/") and p not in skip]
+    # As principais também ficam no rodízio das páginas fora da Bíblia: se o tempo acabar antes de todas as
+    # principais, as que faltaram ainda chegam pelo rodízio nas semanas seguintes.
+    other = [p for p in paths if not p.startswith("/biblia/")]
     bible = [p for p in paths if p.startswith("/biblia/")]
     other_at, bible_at = _read_cursor(db)
     client = current_app.test_client()
     started = _clock()
     problems, checked, other_done, bible_done = [], 0, 0, 0
 
+    seen = set()
+
     def run(path):
         nonlocal checked
+        seen.add(path)
         found, _elapsed = _check_page(client, path)
         checked += 1
         if found:
@@ -209,11 +213,16 @@ def check_sitemap(budget=HEALTH_BUDGET):
     # lentas, as outras não ficam paradas para sempre), e cada grupo anda pelo menos uma página por rodada.
     after_main = _clock()
     other_until = after_main + max(0.0, budget - (after_main - started)) * HEALTH_OTHER_SHARE
+    other_run = 0
     for path in _rotated(other, other_at):
-        if other_done and _clock() >= other_until:
+        if path in seen:                         # principal já conferida nesta rodada: só avança o rodízio
+            other_done += 1
+            continue
+        if other_run and _clock() >= other_until:
             break
         run(path)
         other_done += 1
+        other_run += 1
     for path in _rotated(bible, bible_at):
         if bible_done and _clock() - started >= budget:
             break
