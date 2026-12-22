@@ -699,3 +699,39 @@ class ConflictPlanTest(WizardBase):
         self.assertIn('value="8.000,00"', page)
         labels = [x["label"] for x in self.query("SELECT label FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))]
         self.assertEqual(labels[0], "Telhas e estrutura de madeira")
+
+    def test_two_editors_keep_the_quote_nobody_removed(self):
+        """Ana e Beto abrem o plano com um orçamento anexado. Beto grava primeiro; Ana recebe o conflito e grava de novo.
+        O anexo continua, porque ninguém tirou: os itens mantêm o número entre gravações."""
+        cid = self.new_draft()
+        self.staff(3, perms=("arrecadacao",))
+        files = {"it0_quote": [("Orçamento madeireira.pdf", b"%PDF-1.4\n% orcamento\n")]}
+        self.assertEqual(self.post(cid, 5, self.plan(), files=files).status_code, 303)
+        rows = self.query("SELECT id, quote_id FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))
+        quote = rows[0]["quote_id"]
+        self.assertIsNotNone(quote)
+        data = self.plan()                                         # as duas telas trazem os números dos itens
+        for i, r in enumerate(rows):
+            data[f"it{i}_id"] = str(r["id"])
+        old = self.rev(cid)
+        beto = dict(data, it1_value="12.000,00", it2_value="6.000,00")
+        self.assertEqual(self.post(cid, 5, beto, client=self.beto, rev=old).status_code, 303)
+        after = self.query("SELECT id, quote_id FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))
+        self.assertEqual([r["id"] for r in after], [r["id"] for r in rows])     # gravar não troca o número dos itens
+        self.assertEqual(after[0]["quote_id"], quote)
+        ana = dict(data, it0_label="Telhas, madeira e pregos")
+        r = self.post(cid, 5, ana, rev=old)
+        self.assertEqual(r.status_code, 409)
+        page = r.get_data(as_text=True)
+        self.assertIn("Orcamento madeireira.pdf", page)            # a tela de conflito mostra o anexo que está gravado
+        new_rev = re.search(r'name="rev" value="(\d+)"', page).group(1)
+        self.assertEqual(self.post(cid, 5, ana, rev=new_rev).status_code, 303)
+        final = self.query("SELECT id, label, quote_id FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))
+        self.assertEqual(final[0]["label"], "Telhas, madeira e pregos")
+        self.assertEqual(final[0]["quote_id"], quote)
+        self.assertIsNotNone(self.one("SELECT id FROM fund_files WHERE id=?", (quote,)))
+        # Tirar um item continua apagando só ele e o anexo dele
+        self.post(cid, 5, ana, acao="rm:1")
+        left = self.query("SELECT id, quote_id FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))
+        self.assertEqual([r["id"] for r in left], [r["id"] for r in rows[1:]])
+        self.assertIsNone(self.one("SELECT id FROM fund_files WHERE id=?", (quote,)))
