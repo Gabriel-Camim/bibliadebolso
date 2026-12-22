@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # páginas novas ou mudadas para o Bing e os outros buscadores do IndexNow
+        import indexnow                     # (uma vez por dia, só na produção; o Google não usa o IndexNow)
+        result["indexnow"] = indexnow.run(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao avisar o IndexNow.")
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
