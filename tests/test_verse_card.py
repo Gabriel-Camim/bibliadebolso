@@ -47,7 +47,7 @@ class VerseCardTest(TestCase):
         for slug in verse_card.ESTILOS:
             self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?estilo={slug}").status_code, 200)
         self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=../../etc").status_code, 200)
-        self.assertEqual(self.cards(), sorted(f"{PSALM_23_1}-{slug}-v{verse_card.VERSAO}.png" for slug in verse_card.ESTILOS))
+        self.assertEqual(self.cards(), sorted(f"{PSALM_23_1}-{slug}-retrato-1-v{verse_card.VERSAO}.png" for slug in verse_card.ESTILOS))
 
     def test_unknown_verse_is_not_found(self):
         self.assertEqual(self.client.get("/cartao/999999999.png").status_code, 404)
@@ -125,9 +125,10 @@ class VerseCardTest(TestCase):
         send.assert_not_called()
         self.assertTrue(result["cartao_do_dia"]["ok"])
         self.assertEqual(result["cartao_do_dia"]["id"], verse["id"])
-        self.assertEqual(result["cartao_do_dia"]["novos"], len(verse_card.ESTILOS))
+        # conversa e status, em todos os fundos (o versículo do dia cabe num cartão só)
+        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS))
         self.assertEqual(again["cartao_do_dia"]["novos"], 0)              # já estavam no disco
-        self.assertEqual(len(self.cards()), len(verse_card.ESTILOS))
+        self.assertEqual(len(self.cards()), 2 * len(verse_card.ESTILOS))
         with patch("verse_card.render", side_effect=AssertionError("já estava pronto")):
             self.assertEqual(self.client.get(f"/cartao/{verse['id']}.png").status_code, 200)
 
@@ -227,3 +228,113 @@ class CardFunnelTest(TestCase):
         html = owner.get("/ademir/metricas").get_data(as_text=True)
         self.assertIn("Cartão do versículo", html)
         self.assertIn("Tocaram em Compartilhar", html)
+
+
+def contrast(a, b):
+    def lum(color):
+        out = []
+        for v in color[:3]:
+            v /= 255
+            out.append(v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4)
+        return 0.2126 * out[0] + 0.7152 * out[1] + 0.0722 * out[2]
+    high, low = sorted((lum(a), lum(b)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+class CardFormatsTest(TestCase):
+    """Fase 1 do plano dos cartões: formatos de status e quadrado, leitura de 4,5:1 e versículo longo em partes."""
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "formatos.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def test_each_format_has_its_size(self):
+        for slug, spec in verse_card.FORMATOS.items():
+            response = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=noite&formato={slug}&parte=1&v={verse_card.VERSAO}")
+            self.assertEqual(response.status_code, 200, slug)
+            self.assertEqual(Image.open(BytesIO(response.data)).size, spec["size"], slug)
+        # formato desconhecido volta ao de conversa
+        response = self.client.get(f"/cartao/{PSALM_23_1}.png?formato=cartaz")
+        self.assertEqual(Image.open(BytesIO(response.data)).size, (1080, 1350))
+
+    def test_part_out_of_range_is_not_found(self):
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?parte=2").status_code, 404)
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?parte=0").status_code, 404)
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?parte=abc").status_code, 404)
+
+    def test_status_keeps_the_text_away_from_whatsapp_bars(self):
+        spec = verse_card.FORMATOS["status"]
+        top, bottom = spec["box"]
+        self.assertGreaterEqual(min(spec["ornament"], top), 300)          # o alto do status (barra e nome)
+        self.assertLessEqual(max(spec["ref"], spec["site"]) + 30, 1920 - 300)   # o "responder" embaixo
+
+    def test_long_verse_becomes_parts_instead_of_being_cut(self):
+        text = " ".join(f"palavra{i}," if i % 9 == 8 else f"palavra{i}" for i in range(260)) + "."
+        for slug, spec in verse_card.FORMATOS.items():
+            parts = verse_card.split_text(text, slug)
+            self.assertGreater(len(parts), 1, slug)
+            self.assertEqual(" ".join(parts), text, slug)                # nada some, nada se repete
+            width, height = spec["size"][0] - 2 * verse_card.MARGIN, spec["box"][1] - spec["box"][0]
+            for part in parts:
+                self.assertTrue(verse_card._fits(part, width, height, verse_card.PART_MIN), slug)
+            # corta de preferência depois de uma pausa
+            self.assertTrue(all(part.endswith((",", ".")) for part in parts[:-1]), (slug, parts))
+
+    def test_short_verse_stays_in_one_card(self):
+        self.assertEqual(verse_card.split_text("O SENHOR é o meu pastor; nada me faltará.", "quadrado"),
+                         ["O SENHOR é o meu pastor; nada me faltará."])
+
+    def test_parts_get_the_count_in_the_reference_and_route(self):
+        with self.app.test_request_context():
+            verse = verse_card.card_verse(PSALM_23_1)
+        verse["text"] = " ".join(["Bem-aventurado o que confia."] * 60)
+        parts = verse_card.split_text(verse["text"], "retrato")
+        self.assertGreater(len(parts), 1)
+        with patch("verse_card.card_verse", return_value=verse):
+            last = self.client.get(f"/cartao/{PSALM_23_1}.png?parte={len(parts)}")
+            self.assertEqual(last.status_code, 200)
+            self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?parte={len(parts) + 1}").status_code, 404)
+            html = self.client.get(f"/cartao/{PSALM_23_1}").get_data(as_text=True)
+        self.assertIn(f"Este versículo ficou em <span data-card-parts-count>{len(parts)}</span> cartões", html)
+        self.assertIn(f"1 de {len(parts)}", html)
+        self.assertNotRegex(html, r'data-card-parts\s+hidden')
+
+    def test_text_reference_and_address_read_at_4_5_to_1(self):
+        with self.app.test_request_context():
+            verse = verse_card.card_verse(PSALM_23_1)
+        for estilo, style in verse_card.ESTILOS.items():
+            for formato, spec in verse_card.FORMATOS.items():
+                image = Image.open(BytesIO(verse_card.render(verse, estilo, formato))).convert("RGB")
+                w = spec["size"][0]
+                # fundo logo ao lado de cada texto (fora das letras), onde o degradê está mais perto da cor do texto
+                ref_bg = image.getpixel((w // 2 - 330, spec["ref"]))
+                site_bg = image.getpixel((w // 2 - 330, spec["site"]))
+                text_bg = image.getpixel((70, (spec["box"][0] + spec["box"][1]) // 2))
+                self.assertGreaterEqual(contrast(style["ref"], ref_bg), 4.5, (estilo, formato, "referência"))
+                self.assertGreaterEqual(contrast(style["muted"], site_bg), 4.5, (estilo, formato, "endereço"))
+                self.assertGreaterEqual(contrast(style["ink"], text_bg), 4.5, (estilo, formato, "versículo"))
+
+    def test_page_switches_format_without_losing_style(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}?estilo=noite&formato=status").get_data(as_text=True)
+        self.assertIn('data-formato="status"', html)
+        self.assertIn("--cg-w:1080;--cg-h:1920", html)
+        self.assertIn('download="cartao-psa-23-1-status.png"', html)
+        self.assertIn(f"?estilo=noite&amp;formato=status&amp;parte=1&amp;v={verse_card.VERSAO}", html)
+        for slug in verse_card.FORMATOS:
+            self.assertIn(f'data-card-format="{slug}"', html)
+        self.assertRegex(html, r'data-card-parts\s+hidden')               # cabe num cartão só: sem "1 de 2"
+        og = re.search(r'<meta property="og:image" content="([^"]+)"', html).group(1)
+        self.assertIn("formato=retrato", og)                               # a prévia do WhatsApp continua em 4:5
+
+    def test_format_choice_is_measured(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}").get_data(as_text=True)
+        token = re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)
+        reply = self.client.post("/cartao/evento", json={"tipo": "formato", "detalhe": "status", "verso": PSALM_23_1},
+                                 headers={"X-CSRF-Token": token})
+        self.assertEqual(reply.status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            row = get_db().execute("SELECT kind, detail FROM site_events WHERE kind='card_format'").fetchone()
+        self.assertEqual(tuple(row), ("card_format", "status"))
