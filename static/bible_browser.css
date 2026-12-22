@@ -439,6 +439,8 @@
 .nr-play { background: var(--gold, #b88a2e); color: #fff; font-size: 1.05rem; }
 :root[data-theme="night"] .nr-play { color: #1b1507; } /* no tema noite o dourado é claro: branco sobre ele ficava em 2:1 */
 .nr-play:hover { background: var(--gold, #b88a2e); filter: brightness(1.08); }
+/* Com o teclado, o play continua dourado (o fundo claro de foco de .nr-btn apagaria o símbolo escuro da noite). */
+.nr-play:focus-visible { background: var(--gold, #b88a2e); outline: 2px solid var(--gold, #b88a2e); outline-offset: 2px; }
 .nr-speed { font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 0 .5rem; }
 .nr-mid { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; align-items: center; }
 .nr-mid strong { grid-column: 1 / -1; font-size: .82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

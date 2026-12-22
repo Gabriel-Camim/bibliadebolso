@@ -50,6 +50,13 @@ class ReaderToggleContrastTest(unittest.TestCase):
         color = re.search(r"color\s*:\s*(" + HEX + ")", night[0]).group(1)
         self.assertGreaterEqual(contrast(color, "#d9b46a"), 3)
 
+    def test_narrator_play_keeps_gold_when_focused(self):
+        """Com o teclado, o fundo de foco de .nr-btn (dourado translúcido) não pode tomar o lugar do dourado do play:
+        o símbolo escuro da noite sumiria sobre o fundo escuro."""
+        focused = [body for selector, body in rules() if ".nr-play:focus-visible" in selector and ".nr-btn" not in selector]
+        self.assertTrue(focused)
+        self.assertRegex(focused[0], r"background\s*:\s*var\(--gold")
+
 
 if __name__ == "__main__":
     unittest.main()
