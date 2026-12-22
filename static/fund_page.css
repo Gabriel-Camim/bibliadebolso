@@ -159,3 +159,6 @@
   .fp-cp:not(:has(.fp-media)) .fp-main {grid-row:2}
 }
 @media (prefers-reduced-motion:reduce) {.fp * {transition:none!important;animation:none!important}}
+/* Acompanhar a campanha (etapa 10) */
+.fp-follow {margin-top:.75rem}
+.fp-follow .fp-fine {margin:.25rem 0 0}

@@ -466,7 +466,14 @@ def context(db, camp, team, user):
                 proof_until=(term or {}).get("proof_until"), reasons=REPORT_REASONS, money=fundraising.money,
                 category=fundraising.CATEGORY_NAMES.get(camp["category"], ""), when=_when,
                 live=camp["status"] in ("aberta", "pausada", "encerrada", "concluida"), initials=initials(camp["g_name"]),
-                editor=camp.get("role") == "equipe")
+                editor=camp.get("role") == "equipe", **follow_state(db, camp, user))
+
+
+def follow_state(db, camp, user):
+    """O botão Acompanhar (etapa 10): só com o módulo ligado, nos estados em que ainda há aviso a receber."""
+    import fund_notices
+    on = camp["status"] in ("agendada", "aberta", "pausada", "encerrada") and fundraising.is_open(db)
+    return {"follow_on": on, "following": bool(on and user and fund_notices.following(db, camp["id"], user["id"]))}
 
 
 @bp.get("/campanhas/<int:cid>")

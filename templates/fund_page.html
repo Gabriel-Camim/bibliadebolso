@@ -64,6 +64,16 @@
           <a class="fp-btn quiet" href="{{ url_for('fund_page.poster', cid=c.id, formato='telao') }}" data-no-prefetch>{{ ico('screen') }}Telão do culto (16:9)</a>
         </div>
         {% endif %}
+        {% if follow_on %}{# etapa 10: acompanhar (avisos da campanha no sino) #}
+        <form class="fp-follow" id="acompanhar" method="post" action="{{ url_for('fund_notices.follow_route', cid=c.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% if following %}<input type="hidden" name="acao" value="deixar">
+          <button class="fp-btn quiet" aria-pressed="true">{{ ico('bell') }}Deixar de acompanhar</button>
+          <p class="fp-fine">Você recebe os avisos desta campanha no sino.</p>
+          {% elif user %}<button class="fp-btn quiet" aria-pressed="false">{{ ico('bell') }}{{ 'Avise-me quando abrir' if c.status == 'agendada' else 'Acompanhar a campanha' }}</button>
+          {% else %}<a class="fp-btn quiet" href="{{ url_for('accounts.login', next=path ~ '#acompanhar') }}">{{ ico('bell') }}{{ 'Avise-me quando abrir' if c.status == 'agendada' else 'Acompanhar a campanha' }}</a>{% endif %}
+        </form>
+        {% endif %}
       </section>
 
       {% if mode != 'limited' %}
