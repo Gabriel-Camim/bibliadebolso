@@ -188,6 +188,15 @@ class CardFunnelTest(TestCase):
             funnel = metrics.card_funnel(db)
         self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 1, 1])
         self.assertEqual(funnel["channels"], {"arquivo": 1})
+        # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
+        for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
+                        {"tipo": "compartilhar", "detalhe": "arquivo", "verso": PSALM_23_1}):
+            self.assertEqual(self.post(payload, token).status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            funnel = metrics.card_funnel(get_db())
+        self.assertEqual(funnel["channels"], {"arquivo": 1})
+        self.assertEqual([(s["label"], s["n"]) for s in funnel["styles"]], [("noite", 1)])
 
     def test_unknown_values_are_cleaned_or_refused(self):
         token = self.csrf()
