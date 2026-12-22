@@ -187,7 +187,7 @@ class CardFunnelTest(TestCase):
                                                         ("card_download", f"/cartao/{PSALM_23_1}", ""),
                                                         ("card_share", f"/cartao/{PSALM_23_1}", "arquivo")])
             funnel = metrics.card_funnel(db)
-        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 0, 1, 1])      # não trocou o formato
+        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 0, 0, 1, 1])      # não trocou o formato
         self.assertEqual(funnel["channels"], {"arquivo": 1})
         # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
         for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
@@ -833,3 +833,146 @@ class CardPassageTest(TestCase):
                 self.assertEqual(picture.size, size)
             response = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=noite&formato={formato}")
             self.assertEqual(Image.open(BytesIO(response.data)).size, size)
+
+
+class CardPhotoLayerTest(TestCase):
+    """Fase 3: cartão com a foto da pessoa. O site só manda a camada do texto; a foto fica no celular."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "foto.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        self.addCleanup(self.ctx.pop)
+
+    def test_layer_is_transparent_text_at_the_card_size_without_cookie(self):
+        code = verse_card.recipe_code(PSALM_23_1, "noite", "status", verse_card.options({"letra": "manuscrita", "destaque": "1"}))
+        response = self.client.get(f"/c/{code}/camada.png?parte=1&v={verse_card.VERSAO}", headers=self.BROWSER)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("Set-Cookie", response.headers)
+        self.assertIn("immutable", response.headers["Cache-Control"])
+        picture = Image.open(BytesIO(response.data))
+        self.assertEqual((picture.mode, picture.size), ("RGBA", (1080, 1920)))
+        alpha = picture.getchannel("A")
+        self.assertEqual(alpha.getpixel((5, 5)), 0)                   # canto: transparente (a foto aparece)
+        self.assertGreater(alpha.getextrema()[1], 200)                 # o texto é opaco
+        # letra clara: o que é opaco é claro
+        pixels = picture.load()
+        opaque = [pixels[x, y] for x in range(0, 1080, 3) for y in range(0, 1920, 3) if pixels[x, y][3] > 250]
+        self.assertTrue(opaque and sum(sum(p[:3]) / 3 for p in opaque) / len(opaque) > 150)
+
+    def test_photo_script_uses_the_card_size_not_the_screen_size(self):
+        # img.width é o tamanho mostrado (até 26rem); as caixas do texto estão em pixels do cartão
+        script = (Path(verse_card.ROOT) / "static" / "cartao-foto.js").read_text()
+        self.assertIn('getAttribute("width")', script)
+        self.assertNotRegex(script, r"img\.(width|height)\)")
+
+    def test_layer_refuses_unknown_code_and_parts(self):
+        self.assertEqual(self.client.get("/c/ZZZZZ/camada.png").status_code, 404)
+        code = verse_card.recipe_code(PSALM_23_1, "noite", "retrato")
+        self.assertEqual(self.client.get(f"/c/{code}/camada.png?parte=9").status_code, 404)
+
+    def test_page_offers_the_photo_and_records_only_the_choice(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("A foto não sai do seu celular.", html)
+        self.assertIn("cartao-foto.js", html)
+        self.assertIn("data-boxes=", html)
+        token = re.search(r'<meta name="csrf-token" content="([^"]+)"', html).group(1)
+        for detail, kept in (("escolheu", "escolheu"), ("pb", "pb"), ("data:image/png;base64,AAAA", "escolheu")):
+            self.client.post("/cartao/evento", json={"tipo": "foto", "detalhe": detail, "verso": PSALM_23_1},
+                             headers={**self.BROWSER, "X-CSRF-Token": token})
+            from core import get_db
+            last = get_db().execute("SELECT detail FROM site_events WHERE kind='card_photo' ORDER BY id DESC LIMIT 1").fetchone()[0]
+            self.assertEqual(last, kept)
+
+
+class CardTemplatesTest(TestCase):
+    """Fase 3: modelos guardados na conta (o jeito do cartão, para usar em outro versículo)."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "modelos.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.executemany("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)",
+                               [("ana", "ana@example.test", "Ana", "+5511987654321"), ("bia", "bia@example.test", "Bia", "+5511987654322")])
+
+    def login(self, user_id, client=None):
+        with (client or self.client).session_transaction() as saved:
+            saved["user_id"] = user_id
+            saved["_csrf"] = "protecao"
+
+    def save(self, **body):
+        return self.client.post("/cartao/modelos", json=body, headers={**self.BROWSER, "X-CSRF-Token": "protecao"})
+
+    def test_visitor_is_asked_to_sign_in(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("para guardar modelos", html)
+        self.assertNotIn("data-card-model-form", html)
+        with self.client.session_transaction() as saved:
+            saved["_csrf"] = "protecao"
+        self.assertEqual(self.save(nome="x").status_code, 401)
+
+    def test_template_keeps_the_look_not_the_verse(self):
+        self.login(1)
+        data = self.save(nome="  Meu   Natal ", estilo="belem-4", formato="status", letra="manuscrita", cor="creme",
+                         assinatura="Com carinho, Ana", destaque=[1, 2], ate=PSALM_23_1 + 2, verso=PSALM_23_1).get_json()
+        self.assertTrue(data["ok"])
+        [model] = data["modelos"]
+        self.assertEqual(model["nome"], "Meu Natal")
+        self.assertEqual(model["spec"], {"estilo": "belem-4", "formato": "status", "letra": "manuscrita", "tamanho": 0,
+                                         "alinhar": "centro", "cor": "creme", "assinatura": "Com carinho, Ana"})
+        self.assertNotIn("destaque", model["query"])
+        # na página de outro versículo o modelo aparece com o link que aplica o jeito
+        html = self.client.get(f"/cartao/{PSALM_23_1 + 1}", headers=self.BROWSER).get_data(as_text=True)
+        link = re.search(r'href="(/cartao/\d+\?[^"]*)"[^>]*>Meu Natal<', html).group(1).replace("&amp;", "&")
+        for part in ("estilo=belem-4", "formato=status", "letra=manuscrita", "cor=creme", "assinatura=Com"):
+            self.assertIn(part, link)
+        applied = self.client.get(link, headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn('data-letra="manuscrita"', applied)
+
+    def test_only_three_per_account_and_only_the_owner_deletes(self):
+        self.login(1)
+        for n in range(5):
+            data = self.save(nome=f"m{n}").get_json()
+        self.assertEqual([m["nome"] for m in data["modelos"]], ["m2", "m3", "m4"])
+        first = data["modelos"][0]["id"]
+        other = self.app.test_client()
+        self.login(2, other)
+        other.post(f"/cartao/modelos/{first}/apagar", json={}, headers={**self.BROWSER, "X-CSRF-Token": "protecao"})
+        with self.app.app_context():
+            self.assertEqual(len(verse_card.templates_of(1)), 3)
+            self.assertEqual(verse_card.templates_of(2), [])
+        data = self.client.post(f"/cartao/modelos/{first}/apagar", json={},
+                                headers={**self.BROWSER, "X-CSRF-Token": "protecao"}).get_json()
+        self.assertEqual([m["nome"] for m in data["modelos"]], ["m3", "m4"])
+
+    def test_form_without_javascript_saves_and_returns_to_the_card(self):
+        self.login(1)
+        reply = self.client.post("/cartao/modelos", data={"csrf_token": "protecao", "nome": "Simples", "verso": PSALM_23_1,
+                                                          "estilo": "noite", "alinhar": "esquerda", "ate": PSALM_23_1 + 1},
+                                 headers=self.BROWSER)
+        self.assertEqual(reply.status_code, 302)
+        self.assertIn(f"ate={PSALM_23_1 + 1}", reply.headers["Location"])
+        self.assertIn("estilo=noite", reply.headers["Location"])
+        self.assertIn("alinhar=esquerda", reply.headers["Location"])
+
+    def test_templates_leave_with_the_account(self):
+        self.login(1)
+        self.save(nome="Some comigo", assinatura="Ana")
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("DELETE FROM users WHERE id=1")
+            self.assertEqual(db.execute("SELECT count(*) FROM card_templates").fetchone()[0], 0)

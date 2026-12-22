@@ -7,7 +7,8 @@
 <link rel="stylesheet" href="{{ url_for('static', filename='cartao.css') }}">
 {# Marca a página antes da primeira pintura: com JavaScript, a imagem só aparece depois do "gerando". #}
 <script nonce="{{ csp_nonce() }}">document.documentElement.classList.add("cg-js");</script>{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='cartao.js') }}"></script>{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='cartao.js') }}"></script>
+<script defer src="{{ url_for('static', filename='cartao-foto.js') }}"></script>{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Cartão do versículo</h1>
   <p>Uma imagem pronta para mandar no WhatsApp, postar no status ou guardar no celular.</p></div></div>
@@ -16,7 +17,7 @@
      data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
      data-variacoes="{{ variacoes }}" data-letra="{{ opts.letra }}" data-tamanho="{{ opts.tamanho }}" data-alinhar="{{ opts.alinhar }}"
      data-cor="{{ opts.cor }}" data-marca="{{ opts.marca }}" data-destaque="{{ opts.destaque|join(',') }}" data-assinatura="{{ opts.assinatura }}"
-     data-max-destaques="{{ max_destaques }}" data-ate="{{ ate or '' }}">
+     data-max-destaques="{{ max_destaques }}" data-ate="{{ ate or '' }}" data-boxes='{{ boxes|tojson }}'>
   <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
@@ -126,6 +127,31 @@
         <button type="button" class="button secondary small" data-card-next>Outra variação</button>
         <span class="cg-variation-n" data-card-variation-n>{% if variacao %}Variação {{ variacao }} de {{ variacoes }}{% endif %}</span></p>
       <p class="cg-note">Em qualquer fundo a letra fica legível: quando precisa, o cartão ganha um véu suave atrás do texto.</p>
+      {# Sua foto: o cartão é montado aqui no aparelho (cartao-foto.js); a foto nunca vai para o site. Sem JavaScript não aparece. #}
+      <div class="cg-photo" data-card-photo hidden>
+        <p class="cg-group">Sua foto</p>
+        <input type="file" accept="image/*" class="cg-photo-file" id="cg-photo-file" data-card-photo-file>
+        <p class="cg-photo-pick"><label class="button secondary small" for="cg-photo-file" data-card-photo-label>Usar uma foto do celular</label></p>
+        <p class="cg-note cg-tight"><strong>A foto não sai do seu celular.</strong> O cartão é montado aqui no aparelho. O site não recebe nem guarda a foto.</p>
+        <div class="cg-photo-controls" data-card-photo-controls hidden>
+          <label class="cg-range">Escurecer <output data-card-photo-out="escurecer">35%</output>
+            <input type="range" min="0" max="80" step="5" value="35" data-card-photo-range="escurecer"></label>
+          <label class="cg-range">Desfocar <output data-card-photo-out="desfocar">3</output>
+            <input type="range" min="0" max="10" step="1" value="3" data-card-photo-range="desfocar"></label>
+          <label class="cg-range">Enquadrar <output data-card-photo-out="enquadrar">meio</output>
+            <input type="range" min="0" max="100" step="5" value="50" data-card-photo-range="enquadrar"></label>
+          <p class="cg-styles-label">Tom</p>
+          <ul>
+            <li><a href="#" data-card-photo-tone="natural" aria-current="true">Natural</a></li>
+            <li><a href="#" data-card-photo-tone="pb">Preto e branco</a></li>
+            <li><a href="#" data-card-photo-tone="sepia">Sépia</a></li>
+            <li><a href="#" data-card-photo-tone="site">Cores do site</a></li>
+          </ul>
+          <p class="cg-note" data-card-photo-reading></p>
+          <p class="cg-note">O cartão com foto vai como arquivo. Quem abrir o endereço curto vê o mesmo versículo com um fundo do site.</p>
+          <p><button type="button" class="button secondary small" data-card-photo-off>Voltar aos fundos do site</button></p>
+        </div>
+      </div>
     </nav>
 
     <nav class="cg-panel cg-styles cg-formats" id="cg-panel-formato" role="tabpanel" aria-labelledby="cg-tab-formato" aria-label="Formato do cartão" data-card-panel="formato">
@@ -175,6 +201,32 @@
               data-filename="{{ filename }}">{{ icon('share',17) }} Compartilhar</button>
     </div>
 
+
+    {# Modelos: o jeito do cartão (fundo, formato, letra, cor, assinatura) para usar em outro versículo com um toque. #}
+    <section class="cg-models" aria-label="Seus modelos" data-card-models>
+      {% if modelos is not none %}
+      <form method="post" action="{{ url_for('cartao.save_template') }}" class="cg-model-form" data-card-model-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verso" value="{{ verse.id }}">
+        {% for key, value in request.args.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <label class="cg-styles-label" for="cg-model-name">Guardar como modelo</label>
+        <div class="cg-sign-row">
+          <input id="cg-model-name" name="nome" type="text" maxlength="30" placeholder="Meu estilo de Natal" autocomplete="off">
+          <button class="button secondary small" type="submit">Guardar</button>
+        </div>
+        <p class="cg-note cg-tight">O modelo guarda o fundo, a letra e a assinatura para usar em outro versículo com um toque. Cabem {{ max_modelos }}; o mais antigo sai para dar lugar.</p>
+      </form>
+      <ul class="cg-model-list" data-card-model-list {% if not modelos %}hidden{% endif %}>
+        {% for m in modelos %}
+        <li><a href="{{ m.link }}" rel="nofollow">{{ m.nome }}</a>
+          <form method="post" action="{{ url_for('cartao.delete_template', template_id=m.id) }}" data-card-model-delete>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-quiet" aria-label="Apagar o modelo {{ m.nome }}">Apagar</button></form></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="cg-note"><a href="{{ url_for('accounts.login', next=request.full_path.rstrip('?')) }}">Entre na sua conta</a> para guardar modelos e usar o mesmo jeito em outros versículos.</p>
+      {% endif %}
+    </section>
 
     <p class="cg-more"><a class="link-quiet" href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler no capítulo</a>
       · <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar este versículo</a></p>

@@ -132,7 +132,10 @@ _lock = threading.Lock()
 
 CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"     # o mesmo da loja: sem 0/O, 1/I/L, fácil de digitar
 CODE_LEN = 5
-RECIPE_KEEP_DAYS = 400    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
+RECIPE_KEEP_DAYS = 400
+MAX_MODELOS = 3           # modelos guardados por conta (o plano pago, mais adiante, pode liberar mais)
+# O modelo guarda o jeito do cartão, não o versículo: fundo, formato, letra, tamanho, alinhamento, cor, assinatura.
+CAMPOS_MODELO = ("estilo", "formato", "letra", "tamanho", "alinhar", "cor", "assinatura")    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
 
 
 def init(db):
@@ -147,6 +150,13 @@ def init(db):
             last_seen INTEGER NOT NULL,
             opens INTEGER NOT NULL DEFAULT 0);
         CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
+        CREATE TABLE IF NOT EXISTS card_templates(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            nome TEXT NOT NULL,
+            spec TEXT NOT NULL,
+            created INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS card_templates_user ON card_templates(user_id, id);
     """)
 
 
@@ -489,9 +499,11 @@ def _draw_marked(draw, words, marked, font, x, anchor, cy, colors, marca):
             draw.line((start, line_y, start + w, line_y), fill=colors["hi"], width=thick)
 
 
-def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):
+def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opts=None, layer=False):
     """PNG ou JPEG (bytes, ver image_ext) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
-    curto no rodapé ("bibliadebolso.com/c/K7Q2M"); opts: escolhas da aba Texto (options)."""
+    curto no rodapé ("bibliadebolso.com/c/K7Q2M"); opts: escolhas da aba Texto (options).
+    layer: só a camada do texto, em PNG transparente e letra clara, para o celular pôr por cima da foto da pessoa
+    (a foto nunca vem para o site)."""
     from PIL import ImageDraw
     slug = style_or_default(estilo)
     spec = FORMATOS[format_or_default(formato)]
@@ -522,7 +534,17 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opt
     if opts["cor"] != COR_PADRAO and any(c["slug"] == opts["cor"] for c in legible_colors(slug, formato)):
         chosen = CORES_LETRA[opts["cor"]][1]
 
-    if slug in ESTILOS:
+    if layer:
+        from PIL import Image
+        image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        colors = dict(card_backgrounds.LIGHT_INK)
+        wanted = CORES_LETRA.get(opts["cor"], (None, None))[1]
+        if wanted and card_backgrounds._lum(wanted) > .4:            # na foto (sempre escurecida) só letra clara
+            colors["ink"] = wanted
+        accent, ink, muted, ref_color = colors["accent"], colors["ink"], colors["muted"], colors["ref"]
+        frame_base = (0, 0, 0)
+        quote_color = _mix(accent, frame_base, .35)
+    elif slug in ESTILOS:
         style = ESTILOS[slug]
         image = _background(style, verse["id"], spec)
         accent, ink, muted, ref_color, frame_base = style["accent"], style["ink"], style["muted"], style.get("ref", style["accent"]), style["bottom"]
@@ -587,7 +609,9 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opt
     draw.text((cx, spec["site"]), site_text, font=site_font, fill=muted, anchor="mm")
 
     out = BytesIO()
-    if image_ext(slug) == "jpg":
+    if layer:
+        image.save(out, "PNG", optimize=False, compress_level=7)
+    elif image_ext(slug) == "jpg":
         image.save(out, "JPEG", quality=85, optimize=True, progressive=True)
     else:
         image.save(out, "PNG", optimize=False, compress_level=7)
@@ -888,6 +912,10 @@ def page(verse_id):
                            words=words, cores=cores, hidden_colors=hidden_colors, marcas=MARCAS, max_destaques=MAX_DESTAQUES,
                            assinatura_max=ASSINATURA_MAX, following=following_verses(verse_id), ate=ate,
                            first_text=card_verse(verse_id)["text"] if ate else verse["text"], max_trecho=MAX_TRECHO,
+                           boxes={slug: [f["box"][0], f["site"] + 30] for slug, f in FORMATOS.items()},
+                           modelos=[dict(t, link=url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(t["spec"])))
+                                    for t in templates_of(g.user["id"])] if getattr(g, "user", None) else None,
+                           max_modelos=MAX_MODELOS,
                            variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
                            partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
                            image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
@@ -945,6 +973,30 @@ def short_image(code, ext="png"):
     return response.make_conditional(request)
 
 
+@bp.get("/c/<code>/camada.png")
+def text_layer(code):
+    """Camada do texto da receita (PNG transparente) para o cartão com a foto da pessoa, montado no celular."""
+    spec, verse = recipe(code)
+    if spec is None:
+        abort(404)
+    opts = spec_options(spec, verse)
+    try:
+        parte = int(request.args.get("parte") or 1)
+    except ValueError:
+        abort(404)
+    if not 1 <= parte <= len(split_text(verse["text"], spec["formato"], opts["letra"])):
+        abort(404)
+    try:
+        data = render(verse, spec["estilo"], spec["formato"], parte, spec["code"], opts, layer=True)
+    except ImportError:
+        abort(503)
+    response = Response(data, mimetype="image/png")
+    response.headers["Cache-Control"] = ("public, max-age=31536000, immutable" if request.args.get("v") == VERSAO
+                                         else "public, max-age=86400")
+    response.set_etag(hashlib.sha256(f"camada|{spec['code']}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    return response.make_conditional(request)
+
+
 @bp.get("/c/<code>")
 def received(code):
     """Página de quem recebeu o cartão (ou digitou o endereço do rodapé): o cartão, o versículo e "Fazer o meu"."""
@@ -981,10 +1033,72 @@ def received(code):
     return response
 
 
+# ───────────────────────── Modelos ─────────────────────────
+
+def template_spec(data):
+    """Só o jeito do cartão, limpo (sem versículo, trecho nem palavras destacadas)."""
+    opts = options(data)
+    spec = {"estilo": style_or_default(data.get("estilo")), "formato": format_or_default(data.get("formato")),
+            **{key: opts[key] for key in CAMPOS_MODELO if key in opts}}
+    return spec
+
+
+def templates_of(user_id):
+    from core import get_db
+    rows = get_db().execute("SELECT id, nome, spec FROM card_templates WHERE user_id=? ORDER BY id", (user_id,)).fetchall()
+    return [{"id": row["id"], "nome": row["nome"], "spec": json.loads(row["spec"])} for row in rows]
+
+
+def template_query(spec):
+    """Parâmetros de /cartao/<id> que aplicam o modelo (só o que difere do padrão)."""
+    defaults = dict(OPCOES_PADRAO, estilo=PADRAO, formato=FORMATO_PADRAO)
+    return {key: value for key, value in spec.items() if key in defaults and defaults[key] != value}
+
+
+@bp.post("/cartao/modelos")
+def save_template():
+    """Guarda a escolha atual como modelo da conta (até MAX_MODELOS; o mais antigo sai para dar lugar)."""
+    user = getattr(g, "user", None)
+    if not user:
+        return jsonify(ok=False, erro="entrar"), 401
+    data = request.get_json(silent=True) or request.form
+    nome = " ".join(str(data.get("nome") or "").split())[:30] or "Meu modelo"
+    spec = template_spec(data)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("INSERT INTO card_templates(user_id, nome, spec, created) VALUES(?,?,?,?)",
+                   (user["id"], nome, json.dumps(spec, sort_keys=True), int(time.time())))
+        extra = db.execute("SELECT id FROM card_templates WHERE user_id=? ORDER BY id DESC LIMIT -1 OFFSET ?",
+                           (user["id"], MAX_MODELOS)).fetchall()
+        for row in extra:
+            db.execute("DELETE FROM card_templates WHERE id=?", (row["id"],))
+    if not request.is_json:
+        verse_id = request.form.get("verso", type=int)
+        ate = request.form.get("ate", type=int)                # o trecho não vai para o modelo, mas a pessoa volta a ele
+        return redirect(url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(spec)) if verse_id
+                        else url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
+
+
+@bp.post("/cartao/modelos/<int:template_id>/apagar")
+def delete_template(template_id):
+    user = getattr(g, "user", None)
+    if not user:
+        abort(401)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("DELETE FROM card_templates WHERE id=? AND user_id=?", (template_id, user["id"]))
+    if not request.is_json:
+        return redirect(request.referrer or url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
+
+
 # ───────────────────────── Funil ─────────────────────────
 # O que a pessoa faz na página do cartão vira um evento em site_events (sem texto pessoal, sem IP), com as mesmas
 # regras das visitas: não conta robô nem quem pede "Não rastrear". Abrir a página já é contado como visita (kind=view).
-EVENTOS = {"fundo": "card_edit", "formato": "card_format", "texto": "card_text", "baixar": "card_download",
+EVENTOS = {"fundo": "card_edit", "formato": "card_format", "texto": "card_text", "foto": "card_photo", "baixar": "card_download",
            "compartilhar": "card_share"}
 CANAIS = ("arquivo", "folha", "copiar")
 
@@ -1005,6 +1119,8 @@ def event():
         detail = style_or_default(detail)
     elif kind == "card_format":
         detail = format_or_default(detail)
+    elif kind == "card_photo":
+        detail = detail if detail in ("escolheu", "natural", "pb", "sepia", "site") else "escolheu"   # nunca a foto
     elif kind == "card_text":
         field, _, value = detail.partition(":")         # "letra:moderna", "tamanho:1", "cor:creme", "destaque:on"
         if field in ("destaque", "assinatura"):           # nunca guarda quais palavras nem o nome escrito

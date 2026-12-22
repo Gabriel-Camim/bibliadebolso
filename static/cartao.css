@@ -155,3 +155,26 @@
 .cg-trecho ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
 .cg-trecho a {padding-left:.85rem}
 .cg-js .cg-tabs button {font-size:.95rem;padding:0 .2rem}
+
+/* Sua foto (montada no aparelho) */
+.cg-photo[hidden], .cg-photo-controls[hidden] {display:none}
+.cg-photo-file {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cg-photo-file:focus-visible + .cg-photo-pick label {outline:2px solid var(--gold);outline-offset:2px}
+.cg-photo-pick {margin:.2rem 0 .5rem}
+.cg-photo-controls {display:grid;gap:.6rem;margin-top:.4rem}
+.cg-range {display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;font-size:.95rem;color:var(--ink-2)}
+.cg-range input {grid-column:1 / -1;width:100%;accent-color:var(--gold)}
+.cg-range output {color:var(--muted)}
+.cg-photo ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-photo ul a {padding-left:.85rem}
+
+/* Modelos guardados */
+.cg-models {margin-top:.4rem;padding-top:.8rem;border-top:1px solid var(--line-faint, var(--line))}
+.cg-model-list {display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 0;padding:0;list-style:none}
+.cg-model-list[hidden] {display:none}
+.cg-model-list li {display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .3rem .2rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cg-model-list a {color:var(--ink);text-decoration:none;font-weight:600;min-height:2.5rem;display:inline-flex;align-items:center}
+.cg-model-list form {margin:0}
+.cg-model-list button {min-height:2.5rem;padding:0 .6rem;background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
+.cg-model-form input[type="text"] {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
+  background:var(--surface);color:var(--ink);font:inherit}
