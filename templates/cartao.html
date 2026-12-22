@@ -174,9 +174,9 @@
         {% for f in following %}<li class="{{ 'is-in' if ate and f.id <= ate else '' }}"><span class="cg-vn">{{ f.verse }}</span> {{ f.text }}</li>{% endfor %}
       </ol>
       <ul>
-        <li><a href="{{ link(ate=None, destaque=None, marca=None) }}#trecho" rel="nofollow" {% if not ate %}aria-current="true"{% endif %}>Só o versículo {{ verse.start_verse or verse.verse }}</a></li>
+        <li><a href="{{ link(ate=None, destaque=None, marca=None) }}#trecho" rel="nofollow" data-card-ate="" {% if not ate %}aria-current="true"{% endif %}>Só o versículo {{ verse.start_verse or verse.verse }}</a></li>
         {% for f in following %}
-        <li><a href="{{ link(ate=f.id, destaque=None, marca=None) }}#trecho" rel="nofollow" {% if ate == f.id %}aria-current="true"{% endif %}>Do {{ verse.start_verse or verse.verse }} ao {{ f.verse }}</a></li>
+        <li><a href="{{ link(ate=f.id, destaque=None, marca=None) }}#trecho" rel="nofollow" data-card-ate="{{ f.id }}" {% if ate == f.id %}aria-current="true"{% endif %}>Do {{ verse.start_verse or verse.verse }} ao {{ f.verse }}</a></li>
         {% endfor %}
       </ul>
       <p class="cg-note">Quando não cabe com letra boa de ler, o site faz mais de um cartão (1 de 2, 2 de 2), que vão juntos quando você compartilha.</p>
