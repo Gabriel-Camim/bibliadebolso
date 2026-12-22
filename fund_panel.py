@@ -636,18 +636,6 @@ staff.LOG_TEXT.update({"arrecadacao_planilha": "baixou a planilha das contribui�
 
 
 # ───────── links nas outras telas
-@bp.app_template_global("fund_panel_url")
-def _panel_url(camp):
-    """O endereço do painel quando a pessoa pode abrir (página da campanha, página da igreja, assistente); senão ''."""
-    if not camp:
-        return ""
-    db = get_db()
-    row = dict(camp)
-    if "group_id" not in row:
-        return ""
-    return url_for("fund_panel.panel", cid=row["id"]) if can_view(db, row, current_user()) else ""
-
-
 def church_strip(db, feat_id, user):
     """A faixa da equipe na página da igreja: comentários esperando e o link do painel da campanha em destaque."""
     import fund_talk
