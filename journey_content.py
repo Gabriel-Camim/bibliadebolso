@@ -74,7 +74,9 @@ MOOD_SEARCH_TITLES = {
 }
 
 # Páginas por tema em /versiculos-sobre/<slug>: (slug, título, frase curta, introdução, referências).
-# Começa pelo Ano Novo; cada tema novo entra aqui e já vai para o mapa do site.
+# Cada tema novo entra aqui e já vai para o mapa do site. Os temas de datas cristãs (os slugs de
+# datas_cristas.SEASONS) só abrem 30 dias antes da primeira vez que a data acontece e ficam no ar depois.
+# Ordem do calendário: é a ordem das listas, com a data mais próxima destacada na frente.
 THEMES = (
     ("ano-novo", "Versículos para o Ano Novo", "Um ano começa com misericórdias novas.",
      "Estas passagens falam de recomeço, de planos entregues a Deus e da bênção para o tempo que vem. "
@@ -82,6 +84,60 @@ THEMES = (
      (("LAM", 3, 22), ("LAM", 3, 23), ("ISA", 43, 18), ("ISA", 43, 19), ("2CO", 5, 17), ("PHP", 3, 13),
       ("PHP", 3, 14), ("PSA", 65, 11), ("PSA", 90, 12), ("PRO", 16, 3), ("JER", 29, 11), ("ISA", 40, 31),
       ("NUM", 6, 24), ("NUM", 6, 25), ("NUM", 6, 26))),
+    ("quaresma", "Versículos para a Quaresma", "Voltem-se para mim de todo o coração.",
+     "A Quaresma são os quarenta dias de preparação para a Páscoa e começa na Quarta-feira de Cinzas. "
+     "Estas passagens falam de oração, jejum, partilha e volta para Deus, para acompanhar esse tempo dia a dia.",
+     (("JOL", 2, 12), ("JOL", 2, 13), ("GEN", 3, 19), ("PSA", 51, 10), ("PSA", 51, 17), ("ISA", 55, 6),
+      ("ISA", 55, 7), ("ISA", 58, 6), ("ISA", 58, 7), ("MAT", 4, 4), ("MAT", 6, 6), ("MAT", 6, 17),
+      ("MAT", 6, 18), ("2CO", 6, 2), ("LUK", 9, 23))),
+    ("sexta-feira-santa", "Versículos para a Sexta-feira Santa", "O amor que foi até a cruz.",
+     "Na Sexta-feira Santa os cristãos lembram a morte de Jesus na cruz. "
+     "Estas passagens trazem as palavras dele no Calvário e o sentido daquele dia, para ler com calma e em silêncio.",
+     (("ISA", 53, 4), ("ISA", 53, 5), ("ISA", 53, 6), ("LUK", 23, 34), ("LUK", 23, 42), ("LUK", 23, 43),
+      ("LUK", 23, 46), ("JHN", 19, 30), ("MRK", 15, 39), ("JHN", 15, 13), ("ROM", 5, 8), ("2CO", 5, 21),
+      ("GAL", 2, 20), ("PHP", 2, 8), ("1PE", 2, 24))),
+    ("pascoa", "Versículos para a Páscoa", "Ele não está aqui: ressuscitou.",
+     "Na Páscoa os cristãos celebram a ressurreição de Jesus. "
+     "Estas passagens trazem o anúncio do túmulo vazio e a esperança de vida nova, para ler no domingo ou mandar a quem você ama.",
+     (("MAT", 28, 5), ("MAT", 28, 6), ("MRK", 16, 6), ("LUK", 24, 5), ("JHN", 11, 25), ("JHN", 11, 26),
+      ("JHN", 14, 19), ("JHN", 20, 29), ("ROM", 6, 4), ("1CO", 15, 20), ("1CO", 15, 55), ("1CO", 15, 57),
+      ("COL", 3, 1), ("1TH", 4, 14))),
+    ("dia-das-maes", "Versículos para o Dia das Mães", "Como alguém a quem sua mãe consola.",
+     "Estas passagens falam do cuidado de mãe, da sabedoria que ela passa adiante e do amor de Deus, que não se esquece de nenhum filho. "
+     "Servem para escrever no cartão, ler no almoço de domingo ou mandar à sua mãe.",
+     (("PRO", 31, 10), ("PRO", 31, 25), ("PRO", 31, 26), ("PRO", 31, 30), ("ISA", 49, 15), ("ISA", 66, 13),
+      ("EXO", 20, 12), ("PRO", 1, 8), ("PRO", 1, 9), ("PSA", 127, 3), ("PSA", 139, 13), ("1SA", 1, 27),
+      ("LUK", 2, 51), ("JHN", 19, 26), ("JHN", 19, 27))),
+    ("pentecostes", "Versículos para Pentecostes", "O Espírito Santo foi derramado.",
+     "Em Pentecostes os cristãos lembram a vinda do Espírito Santo sobre os discípulos, cinquenta dias depois da Páscoa. "
+     "Estas passagens contam aquele dia e falam do Espírito que consola, ensina e une a igreja.",
+     (("ACT", 2, 1), ("ACT", 2, 2), ("ACT", 2, 3), ("ACT", 2, 4), ("ACT", 1, 8), ("ACT", 2, 17),
+      ("JHN", 14, 16), ("JHN", 14, 17), ("JHN", 14, 26), ("ROM", 8, 26), ("GAL", 5, 22), ("GAL", 5, 23),
+      ("1CO", 12, 4), ("1CO", 12, 7), ("EZK", 36, 26))),
+    ("corpus-christi", "Versículos para Corpus Christi", "Eu sou o pão da vida.",
+     "Em Corpus Christi a Igreja Católica celebra a Eucaristia, o Corpo e o Sangue de Cristo. "
+     "Estas passagens falam do pão da vida e da última ceia, para meditar antes da missa e ao longo do dia.",
+     (("JHN", 6, 35), ("JHN", 6, 51), ("JHN", 6, 54), ("JHN", 6, 56), ("MAT", 26, 26), ("LUK", 22, 19),
+      ("LUK", 22, 20), ("1CO", 11, 23), ("1CO", 11, 24), ("1CO", 11, 25), ("1CO", 11, 26), ("1CO", 10, 16),
+      ("1CO", 10, 17), ("LUK", 24, 30), ("LUK", 24, 31))),
+    ("dia-do-pastor", "Versículos para o Dia do Pastor", "Pastores segundo o meu coração.",
+     "No segundo domingo de junho o Brasil celebra o Dia Nacional da Pastora e do Pastor Evangélico. "
+     "Estas passagens falam do chamado de cuidar do rebanho e da gratidão por quem anuncia a Palavra, para escrever num cartão ou ler no culto.",
+     (("JER", 3, 15), ("ISA", 52, 7), ("JHN", 10, 11), ("JHN", 21, 17), ("ACT", 20, 28), ("ROM", 10, 15),
+      ("1CO", 15, 58), ("1TH", 5, 12), ("1TH", 5, 13), ("1TI", 5, 17), ("HEB", 13, 7), ("1PE", 5, 1),
+      ("1PE", 5, 2), ("1PE", 5, 3), ("1PE", 5, 4))),
+    ("dia-dos-pais", "Versículos para o Dia dos Pais", "Como um pai tem compaixão de seus filhos.",
+     "Estas passagens falam do pai que ensina, corrige com amor e corre ao encontro do filho, e do Pai do céu, que cuida de todos nós. "
+     "Servem para escrever no cartão, ler em família ou mandar ao seu pai.",
+     (("PSA", 103, 13), ("PRO", 20, 7), ("PRO", 23, 24), ("PRO", 17, 6), ("PRO", 3, 11), ("PRO", 3, 12),
+      ("PRO", 14, 26), ("DEU", 6, 6), ("DEU", 6, 7), ("JOS", 24, 15), ("EPH", 6, 4), ("MAL", 4, 6),
+      ("LUK", 15, 20), ("MAT", 7, 11), ("1JN", 3, 1))),
+    ("natal", "Versículos para o Natal", "Deus veio morar entre nós.",
+     "No Natal os cristãos celebram o nascimento de Jesus em Belém. "
+     "Estas passagens contam a promessa, o anúncio dos anjos e a alegria daquela noite, para ler em família ou mandar a quem você ama.",
+     (("ISA", 7, 14), ("ISA", 9, 6), ("MIC", 5, 2), ("LUK", 1, 30), ("LUK", 1, 31), ("MAT", 1, 21),
+      ("MAT", 1, 23), ("LUK", 2, 7), ("LUK", 2, 10), ("LUK", 2, 11), ("LUK", 2, 14), ("MAT", 2, 10),
+      ("JHN", 1, 9), ("JHN", 1, 14), ("1JN", 4, 9))),
 )
 THEME_BY_SLUG = {theme[0]: theme for theme in THEMES}
 

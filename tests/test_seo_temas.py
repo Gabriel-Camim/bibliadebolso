@@ -6,6 +6,7 @@ from unittest import TestCase
 
 from flask import url_for
 
+import datas_cristas
 from app import create_app
 from journey_content import MOOD_SEARCH_TITLES, MOODS, THEMES
 
@@ -49,6 +50,10 @@ class SearchTitles(TestCase):
         self.assertIn(f"<loc>{ORIGIN}/versiculos-sobre</loc>", sitemap)
         for theme in THEMES:
             path = f"/versiculos-sobre/{theme[0]}"
+            if not datas_cristas.published(theme[0]):     # datas cristãs abrem 30 dias antes (test_datas_cristas)
+                self.assertEqual(self.client.get(path).status_code, 404, path)
+                self.assertNotIn(f"<loc>{ORIGIN}{path}</loc>", sitemap)
+                continue
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200, path)
             page = response.get_data(as_text=True)
