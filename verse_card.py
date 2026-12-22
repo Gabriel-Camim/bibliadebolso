@@ -700,20 +700,27 @@ def following_verses(verse_id, n=MAX_TRECHO - 1):
     return _next_records(verse_id, n)
 
 
-def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):
-    """Bytes do cartão: do disco, se já foi desenhado; senão desenha e guarda."""
-    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.{image_ext(estilo)}") if code else cache_path(verse["id"], estilo, formato, parte)
-    try:
-        return path.read_bytes()
-    except OSError:
-        pass
-    import render_gate
-    with render_gate.heavy():
-        try:                                       # outro pedido pode ter desenhado enquanto este esperava a vez
-            return path.read_bytes()
-        except OSError:
-            pass
-        data = render(verse, estilo, formato, parte, code, opts if code else None)   # sem código, só o cartão padrão
+# Cartões já desenhados também vão para o R2 (cartoes/prontos/): o disco da Render se apaga a cada deploy, e sem
+# isso o mesmo cartão era desenhado de novo, com o custo de memória que derrubou o site em 22/12/2026. O nome já traz
+# a VERSAO, então um desenho novo não reaproveita o antigo. Limite de envios por dia, para robôs abrindo variações não
+# encherem o bucket: R2_POR_DIA cartões de ~200 KB são ~0,6 GB por dia no pior caso.
+R2_POR_DIA = 3000
+_r2_sent = {"day": None, "count": 0}
+
+
+def _store_later(name, data):
+    import object_store
+    today = time.strftime("%Y-%m-%d")
+    with _lock:
+        if _r2_sent["day"] != today:
+            _r2_sent.update(day=today, count=0)
+        if _r2_sent["count"] >= R2_POR_DIA:
+            return
+        _r2_sent["count"] += 1
+    object_store.put_later(name, data, "image/jpeg" if name.endswith(".jpg") else "image/png", object_store.PRONTOS)
+
+
+def _save(path, data):
     try:
         tmp = path.with_suffix(f".{threading.get_ident()}.part")
         tmp.write_bytes(data)
@@ -721,6 +728,31 @@ def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None
         _prune(path.parent)
     except OSError:
         current_app.logger.warning("Não consegui guardar o cartão %s no disco.", path.name)
+
+
+def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):
+    """Bytes do cartão: do disco ou do R2, se já foi desenhado; senão desenha e guarda nos dois."""
+    import object_store
+    if (estilo or "").startswith("arte-") and not card_backgrounds.kind(estilo):
+        raise ValueError("arte fora do acervo")    # recusada depois: o cartão guardado não volta a sair
+    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.{image_ext(estilo)}") if code else cache_path(verse["id"], estilo, formato, parte)
+    try:
+        return path.read_bytes()
+    except OSError:
+        pass
+    data = object_store.get(path.name, object_store.PRONTOS)     # fora da vez de desenhar: é só rede, sem memória
+    if data:
+        _save(path, data)
+        return data
+    import render_gate
+    with render_gate.heavy():
+        try:                                       # outro pedido pode ter desenhado enquanto este esperava a vez
+            return path.read_bytes()
+        except OSError:
+            pass
+        data = render(verse, estilo, formato, parte, code, opts if code else None)   # sem código, só o cartão padrão
+    _save(path, data)
+    _store_later(path.name, data)
     return data
 
 
@@ -1059,7 +1091,9 @@ def _page_wait():
     global _page_throttle
     import core
     import robots_guard
-    if getattr(g, "user", None):
+    # Conta só as variações (?estilo=, ?formato=...): a página sem nada é a do mapa do site, sempre a mesma. Quem tem
+    # conta e os buscadores que se identificam (Google, Bing) não entram na conta.
+    if not request.args or getattr(g, "user", None) or _is_robot():
         return 0
     if _page_throttle is None:
         _page_throttle = robots_guard.AuthThrottle(limit=PAGINAS_POR_REDE)
