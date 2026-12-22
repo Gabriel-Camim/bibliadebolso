@@ -2,8 +2,22 @@
 {% block title %}{{ p.name }} · bibliadebolso.com{% endblock %}
 {% block description %}{{ p.tagline }}{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='shop.css') }}">
-<script type="application/ld+json">{{ {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.tagline,
- "offers":{"@type":"Offer","priceCurrency":"BRL","price":'%.2f'|format(p.price_cents/100),"availability":"https://schema.org/InStock" if p.stock>0 else "https://schema.org/OutOfStock"}}|tojson }}</script>{% endblock %}
+{# Dados para o Google mostrar preço, estoque, foto e estrelas no resultado da busca. Tudo vem do que a página já
+   mostra: fotos do anúncio, preço, estoque e as avaliações aprovadas de quem comprou (as mesmas listadas abaixo). #}
+{% set origin = (config.PUBLIC_BASE_URL or '').rstrip('/') %}
+{% set page_url = origin ~ url_for('shop.product', slug=p.slug) %}
+{% set ld_images = [] %}{% for src in images %}{% if ld_images.append(origin ~ src if src.startswith('/') else src) %}{% endif %}{% endfor %}
+{% set ld = {"@context":"https://schema.org","@type":"Product","name":p.name,"description":p.tagline or p.name,
+ "image":ld_images,"url":page_url,"sku":p.slug,
+ "offers":{"@type":"Offer","url":page_url,"priceCurrency":"BRL","price":'%.2f'|format(p.price_cents/100),
+           "availability":"https://schema.org/InStock" if p.stock>0 else "https://schema.org/OutOfStock",
+           "seller":{"@type":"Organization","name":"Bíblia de Bolso"}}} %}
+{% if reviews %}{% set ld_reviews = [] %}{% for r in reviews[:5] %}{% if ld_reviews.append({"@type":"Review","reviewBody":r.body,
+   "reviewRating":{"@type":"Rating","ratingValue":r.rating,"bestRating":5,"worstRating":1},
+   "author":{"@type":"Person","name":r.name}}) %}{% endif %}{% endfor %}
+{% if ld.update({"aggregateRating":{"@type":"AggregateRating","ratingValue":avg,"reviewCount":reviews|length,"bestRating":5,"worstRating":1},
+                 "review":ld_reviews}) %}{% endif %}{% endif %}
+<script type="application/ld+json" nonce="{{ csp_nonce() }}">{{ ld|tojson }}</script>{% endblock %}
 {% block content %}
 <section class="shop shop-product">
   <nav class="shop-crumb" aria-label="Você está em"><a href="{{ url_for('reader') }}">Início</a> / <span>Loja</span></nav>
