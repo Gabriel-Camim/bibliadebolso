@@ -1,0 +1,138 @@
+/* Arrecadação, etapa 12: lista e mapa de campanhas (final/mapa.html), o bloco da página da igreja (final/igreja.html), a
+   lista de todas as campanhas da igreja e a faixa da transmissão. Usa as variáveis de .fp (fund_page.css) e de site.css.
+   Celular primeiro; lista e mapa lado a lado a partir de 64rem. Alvos de 44 px; foco visível com --focus. */
+.fm {display:grid;gap:1rem;padding-inline:max(0px, env(safe-area-inset-left))}
+.fm-head {display:grid;gap:.375rem}
+.fm-lede {color:var(--ink-2);max-width:42rem}
+.fm-top {display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.fm-search {display:flex;gap:.5rem;flex:1 1 20rem;min-width:0}
+.fm-search label {display:flex;align-items:center;gap:.5rem;flex:1;min-width:0;min-height:48px;padding:0 .875rem;border:1px solid var(--fp-field);
+  border-radius:var(--fp-r);background:var(--surface);color:var(--muted)}
+.fm-search label:focus-within {outline:3px solid var(--focus);outline-offset:2px}
+.fm-search input {flex:1;min-width:0;border:0;background:none;color:var(--ink);font:400 1rem/1.4 var(--sans);outline:none}
+.fm-seg {display:inline-flex;padding:3px;border-radius:calc(var(--fp-r) + 3px);background:var(--surface-3)}
+.fm-seg a {display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:0 1rem;border-radius:var(--fp-r);color:var(--ink-2);
+  font:600 .9375rem/1 var(--sans);text-decoration:none}
+.fm-seg a[aria-current="page"] {background:var(--surface);color:var(--ink);box-shadow:var(--fp-shadow)}
+.fm-filters {display:flex;gap:.5rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:thin;scroll-snap-type:x proximity}
+.fm-chip {flex:none;display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:0 1rem;border:1px solid var(--fp-field);border-radius:999px;
+  background:var(--surface);color:var(--ink);font:500 .9375rem/1 var(--sans);white-space:nowrap;scroll-snap-align:start}
+.fp a.fm-chip {color:var(--ink);text-decoration:none}
+.fp a.fm-chip[aria-current="true"] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fm-status:empty {display:none}
+.fm-status {color:var(--muted);font-size:.9375rem}
+.fm-note {display:grid;gap:.75rem;padding:1rem;border-radius:var(--fp-r);background:var(--fp-accent)}
+.fm-uf > summary {list-style:none;width:max-content}
+.fm-uf > summary::-webkit-details-marker {display:none}
+.fm-uf form {display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:.75rem}
+.fm-uf select {min-height:48px;padding:0 .75rem;border:1px solid var(--fp-field);border-radius:var(--fp-r-sm);background:var(--surface);color:var(--ink);font-size:1rem}
+.fm-uf .fp-field {display:grid;gap:.25rem}
+
+/* lista */
+.fm-split {display:grid;gap:1rem}
+.fm-list {display:grid;gap:.75rem;align-content:start}
+.fm-list:focus {outline:none}
+.fm-list h2 {display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem;font:500 1.375rem/1.2 var(--serif)}
+.fm-list h2 small {font:400 .9375rem/1.3 var(--sans);color:var(--muted)}
+.fm-items {display:grid;gap:.75rem}
+.fm-items li[hidden] {display:none}
+.fm-item {display:grid;grid-template-columns:1fr;gap:.75rem;padding:.75rem;border:1px solid var(--line);border-radius:var(--fp-r);background:var(--surface);
+  color:var(--ink);box-shadow:var(--fp-shadow)}
+.fp a.fm-item {color:var(--ink);text-decoration:none}
+.fp a.fm-item:hover {border-color:var(--gold)}
+.fm-photo {display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--fp-r-sm);background:var(--surface-3)}
+.fm-photo.is-none {display:grid;place-items:center;color:var(--muted)}
+.fm-body {display:grid;gap:.375rem;align-content:start;min-width:0}
+.fm-body h3 {font:600 1.0625rem/1.3 var(--sans)}
+.fm-ch {color:var(--ink-2);font-size:.9375rem}
+.fm-f {font-size:.9375rem;color:var(--ink-2)}
+.fm-f b {color:var(--ink)}
+.fp-bar.fm-bar, .fp-bar.thin {height:8px}
+.fm-more {justify-self:start}
+.fm-empty {display:grid;gap:.75rem;justify-items:start;padding:1.25rem;border:1px dashed var(--line-2);border-radius:var(--fp-r);background:var(--surface)}
+@media (min-width:30rem) {
+  .fm-item {grid-template-columns:8.5rem 1fr;align-items:start}
+}
+
+/* mapa */
+.fm-map {position:relative;min-height:22rem;height:min(70dvh,36rem);border-radius:var(--fp-r);overflow:hidden;background:var(--surface-3);border:1px solid var(--line)}
+.fm-map[hidden] {display:none}
+.fm-canvas {position:absolute;inset:0}
+.fm-skip {position:absolute;z-index:5;left:.75rem;top:.75rem;padding:.625rem 1rem;border-radius:var(--fp-r-sm);background:var(--surface);color:var(--ink);
+  transform:translateY(-200%);transition:transform .15s}
+.fm-skip:focus {transform:none}
+.fm-loading {position:absolute;inset:0;display:grid;place-content:center;gap:.5rem;background:var(--surface-3)}
+.fm-loading[hidden] {display:none}
+.fm-loading i {display:block;width:12rem;height:12px;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,var(--surface-3));animation:fm-pulse 1.2s ease-in-out infinite}
+.fm-loading i:nth-child(2) {width:9rem}
+.fm-loading i:nth-child(3) {width:10.5rem}
+@keyframes fm-pulse {50% {opacity:.45}}
+.fm-map-err {position:absolute;inset:auto .75rem .75rem;z-index:4;display:grid;gap:.5rem;justify-items:start;padding:1rem;border-radius:var(--fp-r);
+  background:var(--surface);box-shadow:var(--fp-shadow)}
+.fm-map-err[hidden] {display:none}
+.fm-here {position:absolute;z-index:3;left:50%;top:.75rem;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.375rem;min-height:44px;
+  padding:0 1rem;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .9375rem/1 var(--sans);
+  box-shadow:var(--fp-shadow);cursor:pointer}
+.fm-here[hidden] {display:none}
+.fm-pop {position:absolute;z-index:4;left:.75rem;right:.75rem;bottom:.75rem;display:grid;gap:.375rem;padding:1rem;border-radius:var(--fp-r);
+  background:var(--surface);box-shadow:var(--fp-shadow);max-width:24rem}
+.fm-pop[hidden] {display:none}
+.fm-pop h2 {font:600 1.0625rem/1.3 var(--sans);padding-right:2.5rem}
+.fm-pop p {color:var(--ink-2);font-size:.9375rem}
+.fm-pop .fm-x {position:absolute;right:.25rem;top:.25rem;width:44px;height:44px;border:0;background:none;color:var(--ink-2);font-size:1.5rem;cursor:pointer}
+.fm-pop .fp-btn {justify-self:start;margin-top:.25rem}
+/* pino em gota com a miniatura e a porcentagem */
+.fm-pin {display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 3px 4px;border-radius:14px 14px 14px 2px;background:var(--surface);
+  color:var(--ink);font:700 .75rem/1 var(--sans);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.28);transform:rotate(-45deg) translate(6px,-6px)}
+.fp a.fm-pin {color:var(--ink);text-decoration:none}
+.fm-pin > * {transform:rotate(45deg)}
+.fm-pin img, .fm-pin .fm-dot {display:block;width:36px;height:36px;border-radius:10px;object-fit:cover;background:var(--surface-3)}
+.fm-pin .fm-dot {display:grid;place-items:center;color:var(--accent)}
+.fm-pin[aria-current="true"] {outline:3px solid var(--accent);outline-offset:1px}
+.fm-pin:focus-visible {outline:3px solid var(--focus);outline-offset:2px}
+
+@media (min-width:64rem) {
+  .fm[data-fm-view="mapa"] .fm-split {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+  .fm[data-fm-view="mapa"] .fm-map {order:2;position:sticky;top:5rem;height:calc(100dvh - 7rem);max-height:48rem}
+  .fm[data-fm-view="mapa"] .fm-list {order:1}
+  .fm[data-fm-view="lista"] .fm-items {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:48rem) {
+  /* celular: mapa em quase toda a tela e a lista numa gaveta que sobe por cima da borda de baixo */
+  .fm[data-fm-view="mapa"] .fm-map {height:calc(100dvh - 12rem);min-height:20rem}
+  .fm[data-fm-view="mapa"] .fm-list {position:relative;z-index:2;margin-top:-2.5rem;padding:1rem 1rem 0;border-radius:20px 20px 0 0;background:var(--surface);
+    box-shadow:0 -8px 20px -14px rgba(0,0,0,.35)}
+  .fm[data-fm-view="mapa"] .fm-list::before {content:"";justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--line-2)}
+}
+@media (prefers-reduced-motion:reduce) {.fm-loading i {animation:none}.fm-skip {transition:none}}
+
+/* página da igreja: o bloco de campanhas */
+.fm-church {display:grid;gap:.75rem;margin-block:1rem}
+.fm-church-h {display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.fm-church-h h3 {font:500 1.375rem/1.2 var(--serif)}
+.fm-feat {display:grid;border:1px solid var(--line);border-radius:var(--fp-r);background:var(--surface);overflow:hidden;box-shadow:var(--fp-shadow)}
+.fm-feat > img, .fm-feat > .fm-photo {width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:0}
+.fm-feat .fm-in {display:grid;gap:.625rem;padding:1rem}
+.fm-feat h4 {font:600 1.125rem/1.3 var(--sans)}
+.fm-feat h4 a {color:inherit;text-decoration:none}
+.fm-facts {display:flex;flex-wrap:wrap;gap:.25rem 1rem;color:var(--ink-2);font-size:.9375rem}
+.fm-btns {display:flex;flex-wrap:wrap;gap:.5rem}
+.fm-rows {display:grid;gap:.5rem}
+.fm-rows a {display:grid;grid-template-columns:1fr auto;gap:.25rem .75rem;align-items:center;min-height:44px;padding:.75rem 1rem;border:1px solid var(--line);
+  border-radius:var(--fp-r);background:var(--surface);color:var(--ink);text-decoration:none}
+.fm-rows a small {display:block;color:var(--muted);font-size:.875rem}
+.fm-rows .fp-bar {grid-column:1/-1}
+.fm-rows .v {text-align:right;font-weight:600}
+.fm-sub {font:600 .9375rem/1.3 var(--sans);color:var(--ink-2)}
+
+/* transmissão: faixa da campanha fixada */
+.fm-live {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem .75rem;align-items:center;margin:.75rem 0;padding:.75rem 1rem;
+  border:1px solid var(--line);border-radius:var(--fp-r, 12px);background:var(--surface)}
+.fm-live b {display:block;font:600 1rem/1.3 var(--sans)}
+.fm-live small {display:block;color:var(--muted);font-size:.875rem}
+.fm-live .fp-bar {grid-column:1/-1}
+.fm-pinform {display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin-top:.75rem}
+.fm-pinform label {display:grid;gap:.25rem;flex:1 1 14rem}
+.fm-pinform select {min-height:44px;font-size:1rem}
+.fm-sheet-head {display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.75rem}
+.fm-sheet-head h2 {font:500 1.375rem/1.2 var(--serif)}
