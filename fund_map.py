@@ -60,7 +60,7 @@ UF_NAMES = {"AC": "Acre", "AL": "Alagoas", "AM": "Amazonas", "AP": "Amapá", "BA
             "PA": "Pará", "PB": "Paraíba", "PE": "Pernambuco", "PI": "Piauí", "PR": "Paraná", "RJ": "Rio de Janeiro",
             "RN": "Rio Grande do Norte", "RO": "Rondônia", "RR": "Roraima", "RS": "Rio Grande do Sul", "SC": "Santa Catarina",
             "SE": "Sergipe", "SP": "São Paulo", "TO": "Tocantins"}
-FILTERS = ("q", "cat", "perto", "lat", "lng", "quase", "terminando", "uf", "sigo")
+FILTERS = ("q", "cat", "perto", "lat", "lng", "quase", "terminando", "uf", "sigo", "w", "s", "e", "n")
 
 
 def init(db):
@@ -72,7 +72,7 @@ def init(db):
 def _select():
     import fund_give
     return f"""SELECT c.id, c.slug, c.title, c.category, c.summary, c.status, c.status_at, c.published_at, c.ends_on, c.group_id,
-                      c.place_mode, c.place_label, c.place_approx, c.lat, c.lng,
+                      c.place_mode, c.place_label, c.place_approx, c.lat, c.lng, c.goal_cents, c.reserve_cents,
                       COALESCE(c.goal_cents, (SELECT SUM(i.planned_cents) FROM fund_plan_items i WHERE i.campaign_id=c.id) + c.reserve_cents, 0) AS goal,
                       g.slug AS g_slug, g.name AS g_name, p.city AS g_city, p.uf AS g_uf, p.lat AS g_lat, p.lng AS g_lng,
                       (SELECT f.id FROM fund_photos f WHERE f.campaign_id=c.id AND f.role='capa' LIMIT 1) AS cover_id,
@@ -151,7 +151,7 @@ def card(row, origin=None, today=None):
     return {"id": row["id"], "title": row["title"], "summary": row["summary"], "category": row["category"],
             "category_name": fundraising.CATEGORY_NAMES.get(row["category"], ""), "status": row["status"],
             "path": path, "church": row["g_name"], "church_slug": row["g_slug"], "city": city, "uf": row["g_uf"],
-            "raised": raised, "goal": goal, "pct": pct, "fill": min(pct, 100), "count": row["paid_count"] or 0,
+            "raised": raised, "goal": goal, "reserve": row["reserve_cents"] or 0, "pct": pct, "fill": min(pct, 100), "count": row["paid_count"] or 0,
             "raised_text": short_money(raised), "goal_text": short_money(goal), "left": left_text(row["ends_on"], today),
             "ends_on": row["ends_on"], "published_at": row["published_at"] or 0, "status_at": row["status_at"],
             "cover": (url_for("fund_campaigns.photo", cid=row["id"], pid=row["cover_id"]) if row["cover_id"] else None),
@@ -181,12 +181,13 @@ def read_filters(args, user=None):
     if near and lat is not None and lng is not None and -90 <= lat <= 90 and -180 <= lng <= 180:
         origin = (round(lat, 2), round(lng, 2))
     return {"q": q, "cat": cat, "uf": uf, "perto": near, "origin": origin, "quase": bool(args.get("quase")),
-            "terminando": bool(args.get("terminando")), "sigo": bool(args.get("sigo")) and user is not None}
+            "terminando": bool(args.get("terminando")), "sigo": bool(args.get("sigo")) and user is not None,
+            "box": read_box(args)}
 
 
 def active(f):
     """Algum filtro ligado (a lista deixa de ser a página indexável)."""
-    return bool(f["q"] or f["cat"] or f["uf"] or f["perto"] or f["quase"] or f["terminando"] or f["sigo"])
+    return bool(f["q"] or f["cat"] or f["uf"] or f["perto"] or f["quase"] or f["terminando"] or f["sigo"] or f["box"])
 
 
 def home_uf(db, user):
@@ -240,6 +241,8 @@ def listing(db, f, user=None, today=None):
     if words:
         rows = [r for r in rows if _matches(r, words)]
     items = [card(r, f["origin"], today) for r in rows]
+    if f["box"]:                            # "Buscar nesta área": só o ponto público conta, como em /campanhas/dados
+        items = [i for i in items if i["on_map"] and in_box(i["point"], f["box"])]
     if f["quase"]:
         items = [i for i in items if ALMOST_PCT <= i["pct"] < 100]
     if f["origin"]:
@@ -258,11 +261,12 @@ def in_box(point, box):
 
 
 def read_box(args):
-    """O recorte do mapa (sul, norte, oeste, leste) ou None."""
+    """O recorte do mapa (sul, norte, oeste, leste) ou None. Arredondado a 5 casas (cerca de 1 m), para que a lista, a
+    paginação e os pinos usem exatamente o mesmo recorte."""
     vals = [_float(args.get(k)) for k in ("w", "s", "e", "n")]
     if any(v is None for v in vals):
         return None
-    w, s, e, n = vals
+    w, s, e, n = (round(v, 5) for v in vals)
     return (min(s, n), max(s, n), w, e)
 
 
@@ -308,10 +312,12 @@ def _link(f, view, **change):
               "terminando": 1 if f["terminando"] else None, "sigo": 1 if f["sigo"] else None,
               "perto": 1 if f["perto"] else None, "lat": f["origin"][0] if f["origin"] else None,
               "lng": f["origin"][1] if f["origin"] else None, "ver": "mapa" if view == "mapa" else None}
+    if f["box"]:                            # a área de "Buscar nesta área" continua na paginação e nos filtros
+        params.update(w=f["box"][2], s=f["box"][0], e=f["box"][3], n=f["box"][1])
     params.update(change)
     if not params.get("perto"):
         params["lat"] = params["lng"] = None
-    return url_for("fund_map.index", **{k: v for k, v in params.items() if v})
+    return url_for("fund_map.index", **{k: v for k, v in params.items() if v not in (None, "")})
 
 
 def chips(f, view, user):
@@ -352,7 +358,10 @@ def index():
     indexable = not filtered and view == "lista" and page == 1 and not any(k in args for k in FILTERS + ("pagina", "ver"))
     empty = None
     if not items:
-        if f["origin"]:
+        if f["box"]:
+            empty = {"kind": "area", "text": "Nenhuma campanha nesta área.", "action": "Ver todas as campanhas",
+                     "url": _link(f, view, w=None, s=None, e=None, n=None)}
+        elif f["origin"]:
             empty = {"kind": "perto", "text": "Nenhuma campanha aberta perto daqui.", "action": "Ver as de todo o Brasil",
                      "url": url_for("fund_map.index")}
         elif filtered:
@@ -365,7 +374,8 @@ def index():
                link=lambda **change: _link(f, view, **change),
                lista_url=_link(f, "lista", pagina=None), mapa_url=_link(f, "mapa", pagina=None),
                more_url=_link(f, view, pagina=page + 1) if more else "", data_url=url_for("fund_map.data"),
-               heading=heading(len(items), f))
+               heading=heading(len(items), f),
+               all_area_url=_link(f, view, w=None, s=None, e=None, n=None) if f["box"] else "")
     resp = current_app.make_response(render_template("fund_map.html", **ctx))
     if not indexable:
         _no_index(resp)
@@ -376,7 +386,7 @@ def heading(n, f):
     if not n:
         return "Nenhuma campanha"
     word = "campanha aberta" if n == 1 else "campanhas abertas"
-    where = " perto de você" if f["origin"] else (f" em {UF_NAMES[f['uf']]}" if f["uf"] else "")
+    where = " nesta área" if f["box"] else " perto de você" if f["origin"] else (f" em {UF_NAMES[f['uf']]}" if f["uf"] else "")
     return f"{n} {word}{where}"
 
 
@@ -389,10 +399,7 @@ def data():
     f = read_filters(request.args, user)
     if f["perto"] and not f["origin"] and not f["uf"]:
         f["uf"] = home_uf(db, user)
-    items = [i for i in listing(db, f, user) if i["on_map"]]
-    box = read_box(request.args)
-    if box:
-        items = [i for i in items if in_box(i["point"], box)]
+    items = [i for i in listing(db, f, user) if i["on_map"]]          # o recorte (w, s, e, n) já vem em f["box"]
     resp = jsonify(pins=[pin(i) for i in items], total=len(items))
     resp.headers["Cache-Control"] = "private, no-store" if user else "public, max-age=60"
     return _no_index(resp)
@@ -426,7 +433,7 @@ def church_block(db, grp, user):
         return None
     feat = opened[0]
     camp_items = fund_page.items_of(db, feat["id"])
-    prog = fund_page.progress(camp_items, feat["goal"], 0, feat["raised"], feat["count"])
+    prog = fund_page.progress(camp_items, feat["goal"], feat["reserve"], feat["raised"], feat["count"])
     closed = [dict(i, when=closed_text(i)) for i in items if i["status"] in CLOSED][:CHURCH_CLOSED_SHOWN]
     return {"feat": feat, "prog": prog, "others": opened[1:CHURCH_OPEN_SHOWN], "closed": closed, "count": len(items),
             "all_url": url_for("fund_map.church_all", slug=grp["slug"]), "money": fundraising.money}

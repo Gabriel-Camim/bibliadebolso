@@ -4,7 +4,8 @@
    - o MapLibre (o mesmo dos eventos, static/vendor/maplibre) só baixa quando a pessoa abre o Mapa; carregando, erro;
    - pinos em gota com a miniatura e a porcentagem, na ordem da lista (Tab passa por eles nessa ordem); tocar abre o cartão
      embaixo do mapa; campanha de local aproximado vem com um círculo (o servidor só manda o centro da região);
-   - "Buscar nesta área" depois de mexer no mapa: pede os pinos do recorte e esconde da lista o que ficou fora;
+   - "Buscar nesta área" depois de mexer no mapa: pede os pinos do recorte e a lista do recorte ao servidor (/campanhas com
+     w, s, e, n, a mesma paginação), troca a lista e põe o recorte no endereço;
    - "Perto de mim": pede a posição ao navegador e manda só ela arredondada (cerca de 1 km); negada, a lista mostra o estado;
    - na transmissão, o botão Contribuir da faixa abre a folha de contribuição num <dialog>, sem sair da sala. */
 (() => {
@@ -69,14 +70,11 @@
     event.preventDefault();
     setView(a.dataset.fmTo, true);
   }));
-  const asked = new URL(location.href).searchParams.get("ver");
-  if (asked === "mapa" || (!asked && store.get() === "mapa")) setView("mapa", !asked);
-
   // ── o mapa, sob demanda
   let started = false, map = null, markers = [], ready = false;
   const loading = $("[data-fm-loading]"), error = $("[data-fm-error]"), status = $("[data-fm-map-status]");
-  const here = $("[data-fm-here]"), pop = $("[data-fm-pop]"), count = $("[data-fm-count]");
-  const countText = count ? count.textContent : "";
+  const here = $("[data-fm-here]"), pop = $("[data-fm-pop]");
+  const BOX = ["w", "s", "e", "n"];
   const fail = () => {
     if (loading) loading.hidden = true;
     if (error) error.hidden = false;
@@ -146,19 +144,38 @@
     }
   }
 
-  function showList(pins, area) {
-    const ids = new Set(pins.map(p => String(p.id)));
-    const items = $$("[data-fm-items] > li");
-    let n = 0;
-    items.forEach(li => { li.hidden = area && !ids.has(li.dataset.id); n += li.hidden ? 0 : 1; });
-    if (!count) return;
-    if (!area) { count.textContent = countText; return; }
-    count.textContent = pins.length ? `${pins.length} campanha${pins.length === 1 ? "" : "s"} nesta área` : "Nenhuma campanha nesta área";
+  // A área de "Buscar nesta área", arredondada como o servidor (5 casas), para a lista, os pinos e o endereço baterem.
+  const areaOf = bounds => {
+    const r = v => Math.round(v * 1e5) / 1e5;
+    return {w: r(bounds.getWest()), s: r(bounds.getSouth()), e: r(bounds.getEast()), n: r(bounds.getNorth())};
+  };
+  const urlBox = () => {
+    const q = new URL(location.href).searchParams;
+    const vals = BOX.map(k => parseFloat(q.get(k)));
+    return vals.every(Number.isFinite) ? vals : null;
+  };
+
+  // A lista da área vem pronta do servidor, com o título e a paginação dela; os filtros, as abas e a busca passam a levar a área.
+  async function listFor(url) {
+    const r = await fetch(url, {headers: {Accept: "text/html"}, credentials: "same-origin"});
+    if (!r.ok) throw new Error("lista");
+    const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+    const fresh = $("#lista", doc), list = $("#lista");
+    if (!fresh || !list) throw new Error("lista");
+    list.replaceChildren(...[...fresh.childNodes].map(n => document.importNode(n, true)));
+    for (const sel of [".fm-filters a", ".fm-seg a"]) {
+      const now = $$(sel), next = $$(sel, doc);
+      if (now.length === next.length) now.forEach((a, i) => { a.href = next[i].getAttribute("href"); });
+    }
+    const form = $(".fm-search"), nextForm = $(".fm-search", doc);
+    if (form && nextForm) {
+      $$("input[type=hidden]", form).forEach(el => el.remove());
+      form.prepend(...$$("input[type=hidden]", nextForm).map(n => document.importNode(n, true)));
+    }
   }
 
   async function pins(box) {
-    const extra = box ? {w: box.getWest(), s: box.getSouth(), e: box.getEast(), n: box.getNorth()} : {};
-    const r = await fetch(`${canvas.dataset.data}?${query(extra)}`, {headers: {Accept: "application/json"}, credentials: "same-origin"});
+    const r = await fetch(`${canvas.dataset.data}?${query(box || {})}`, {headers: {Accept: "application/json"}, credentials: "same-origin"});
     if (!r.ok) throw new Error("dados");
     return (await r.json()).pins || [];
   }
@@ -184,7 +201,9 @@
         paint(all);
         if (loading) loading.hidden = true;
         if (status) status.textContent = all.length ? `Mapa com ${all.length} campanha${all.length === 1 ? "" : "s"}.` : "Nenhuma campanha no mapa.";
-        if (all.length) {
+        const area = urlBox();                           // a área que veio no endereço (voltar, recarregar, a página 2)
+        if (area) map.fitBounds([[area[0], area[1]], [area[2], area[3]]], {padding: 0, duration: 0});
+        else if (all.length) {
           const b = new maplibregl.LngLatBounds();
           all.forEach(p => b.extend([p.lng, p.lat]));
           map.fitBounds(b, {padding: 60, maxZoom: 12, duration: 0});
@@ -196,11 +215,20 @@
     if (here) here.addEventListener("click", async () => {
       here.hidden = true;
       try {
-        const found = await pins(map.getBounds());
+        const box = areaOf(map.getBounds());
+        const url = new URL(location.href);
+        url.searchParams.delete("pagina");
+        for (const k of BOX) url.searchParams.set(k, String(box[k]));
+        const [found] = await Promise.all([pins(box), listFor(url)]);
         paint(found);
-        showList(found, true);
+        history.replaceState(history.state, "", url);
         if (status) status.textContent = found.length ? `${found.length} campanha${found.length === 1 ? "" : "s"} nesta área.` : "Nenhuma campanha nesta área.";
       } catch { if (status) status.textContent = "Não consegui buscar nesta área agora."; }
     });
   }
+
+  // ── a vista pedida no endereço ou lembrada neste navegador. Fica no fim: startMap() usa o estado do mapa (started, map…),
+  //    que precisa estar declarado antes (com let/const, usar antes dá ReferenceError e o mapa fica carregando para sempre).
+  const asked = new URL(location.href).searchParams.get("ver");
+  if (asked === "mapa" || (!asked && store.get() === "mapa")) setView("mapa", !asked);
 })();
