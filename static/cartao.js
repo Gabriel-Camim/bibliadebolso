@@ -14,6 +14,7 @@
   const STEPS = ["Escolhendo o fundo…", "Ajustando as letras…", "Dando o acabamento…"];
   let run = 0;
   let file = null;
+  let fileSrc = "";                              // de qual imagem o arquivo preparado veio
 
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
   const loaded = () => new Promise(resolve => {
@@ -31,7 +32,10 @@
       const res = await fetch(src, {credentials: "same-origin"});
       if (!res.ok) return;
       const blob = await res.blob();
-      if (src === img.getAttribute("src")) file = new File([blob], share.dataset.filename || "cartao.png", {type: "image/png"});
+      if (src === img.getAttribute("src")) {
+        file = new File([blob], share.dataset.filename || "cartao.png", {type: "image/png"});
+        fileSrc = src;
+      }
     } catch {}
   }
 
@@ -63,6 +67,8 @@
     root.querySelectorAll("[data-card-style]").forEach(other => other.removeAttribute("aria-current"));
     link.setAttribute("aria-current", "true");
     const slug = link.dataset.cardStyle;
+    file = null;                                 // o arquivo pronto era do fundo anterior
+    fileSrc = "";
     img.src = link.dataset.src;
     download.href = link.dataset.src;
     const page = new URL(location.pathname, location.origin);
@@ -84,7 +90,9 @@
     const d = share.dataset;
     const link = new URL(d.url, origin).href;
     // Arquivo já baixado: o compartilhar sai no mesmo toque (alguns navegadores recusam se esperarmos a rede).
-    const current = file || await (async () => { await prepareFile(img.getAttribute("src")); return file; })();
+    const src = img.getAttribute("src");
+    const ready = file && fileSrc === src ? file : null;
+    const current = ready || await (async () => { await prepareFile(img.getAttribute("src")); return file; })();
     if (current && navigator.canShare && navigator.share) {
       let can = false;
       try { can = navigator.canShare({files: [current]}); } catch {}
