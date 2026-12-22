@@ -117,11 +117,36 @@ def send_template(to, name, params, lang="pt_BR"):
                                      "components": [{"type": "body", "parameters": [{"type": "text", "text": p} for p in clean]}]}})
 
 
+MESSAGE_LIMIT = 900     # o modelo do WhatsApp corta o texto aqui (_post_one); passou disso, vira mais de uma mensagem
+
+
+def _parts(text):
+    """Divide um texto longo em mensagens de até MESSAGE_LIMIT caracteres, sempre entre linhas (como o modelo mostra:
+    linhas juntadas por " · "). A segunda em diante começa com "(2/3)" para o dono saber que é continuação."""
+    lines, parts, current = text.split("\n"), [], []
+    for line in lines:
+        line = line[:MESSAGE_LIMIT - 10]
+        if current and len(" · ".join(current + [line])) > MESSAGE_LIMIT - 10:
+            parts.append(current)
+            current = []
+        current.append(line)
+    parts.append(current)
+    if len(parts) == 1:
+        return ["\n".join(parts[0])]
+    return [("" if i == 1 else f"({i}/{len(parts)}) ") + "\n".join(part) for i, part in enumerate(parts, 1)]
+
+
 def send_now(text):
-    """Envio direto (teste e relatório sob demanda). Devolve (ok, erro)."""
+    """Envio direto (teste e relatório sob demanda). Devolve (ok, erro). Texto longo (o relatório de segunda) sai em
+    mais de uma mensagem; conta como enviado se alguma chegou, e o erro diz quais falharam."""
     if not configured():
         return False, "WhatsApp não configurado."
-    return _post(text)
+    parts = _parts(text)
+    results = [_post(part) for part in parts]
+    if len(results) == 1:
+        return results[0]
+    failed = [f"parte {i}: {error}" for i, (ok, error) in enumerate(results, 1) if not ok]
+    return any(ok for ok, _error in results), "; ".join(failed)[:200]
 
 
 def flush(db, limit=10):
@@ -170,10 +195,22 @@ def report(db, live, now=None, sitemap_health=None):
     lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
     if reviews:
         lines.append(f"Avaliações para aprovar: {reviews}")
-    if now.weekday() == 0:          # segunda-feira: resumo semanal da busca
-        lines += search_lines(db, now)
+    # Segunda-feira: partes semanais. Passando de 900 caracteres o relatório sai em mais de uma mensagem (send_now);
+    # as linhas curtas e que pedem ação (mapa do site, posição no Google) vêm antes da lista mais longa.
     lines += sitemap_health_lines(sitemap_health)
+    lines += search_console_lines(now)
+    if now.weekday() == 0:
+        lines += search_lines(db, now)
     return "\n".join(lines)
+
+
+def search_console_lines(now):
+    """Seção semanal (segunda) do Search Console. Independente das outras seções; nunca derruba o relatório."""
+    try:
+        import search_console
+        return search_console.search_console_lines(now)
+    except Exception:
+        return []
 
 
 def search_lines(db, now):
@@ -185,9 +222,8 @@ def search_lines(db, now):
     except Exception as error:
         current_app.logger.warning("Relatório: falha ao contar as visitas do Google (%s)", type(error).__name__)
         return []
-    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({data['previous']} na semana anterior)",
-             "(1 visita = 1 pessoa num dia, contada na 1ª página que abriu; quem chegou pelo Google e volta outro dia "
-             "no mesmo navegador conta de novo)"]
+    # Como a visita é contada está no painel (/ademir/metricas); aqui só os números, para caber no WhatsApp.
+    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({data['previous']} na semana anterior)"]
     if not data["visits"]:
         return lines
     lines += [f"{g['label']}: {g['visits']}" for g in data["groups"]]

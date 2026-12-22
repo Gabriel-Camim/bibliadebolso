@@ -105,7 +105,7 @@ class GoogleWeekReport(TestCase):
         with patch("metrics.search_arrivals", side_effect=RuntimeError("banco fora")):
             text = self.report(MONDAY)
         self.assertIn("Pedidos pagos hoje", text)
-        self.assertNotIn("Google", text)
+        self.assertNotIn("🔎 Google", text)
 
     def test_source_comes_from_the_session_first_touch(self):
         """A página de entrada leva a origem do Google, e as seguintes da mesma sessão também (sem Referer)."""

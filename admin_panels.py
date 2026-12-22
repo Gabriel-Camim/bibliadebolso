@@ -9,6 +9,7 @@ from flask import Blueprint, Response, current_app, flash, g, jsonify, redirect,
 
 import metrics
 import plans
+import search_console
 import telemetry
 import voice as voice_lib
 from accounts import admin_required
@@ -35,7 +36,8 @@ def overview():
         sources=metrics.breakdown(db, "source", n), mediums=metrics.breakdown(db, "medium", n),
         devices=metrics.breakdown(db, "device", n), browsers=metrics.breakdown(db, "browser", n),
         systems=metrics.breakdown(db, "os", n), langs=metrics.breakdown(db, "lang", n),
-        campaigns=metrics.breakdown(db, "campaign", n), google=metrics.search_arrivals(db, metrics.today()))
+        campaigns=metrics.breakdown(db, "campaign", n), google=metrics.search_arrivals(db, metrics.today()),
+        gsc=search_console.summary())
 
 
 def _profile_rows(db, search, limit, offset):
