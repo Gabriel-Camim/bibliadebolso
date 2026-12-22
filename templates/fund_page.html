@@ -60,7 +60,8 @@
         <p class="fp-bar-lbl" aria-hidden="true">{% for p in prog.parts %}<span style="flex:{{ p.cents }}">{{ (p.n ~ '. ') if p.n }}{{ p.label }}</span>{% endfor %}</p>
         {% if prog.next %}<p class="fp-next">{{ prog.next }}</p>{% endif %}
         <p class="fp-facts"><span>{{ prog.count_text[:1]|upper }}{{ prog.count_text[1:] }}</span>{% if left and c.status in ('aberta', 'pausada', 'agendada') %}<span>{{ left }}{% if until %}, {{ until }}{% endif %}</span>{% endif %}</p>
-        {% if proof_until and live %}<p class="fp-proof">{{ ico('check') }}<span>A igreja apresenta as notas fiscais nesta página até {{ proof_until.strftime('%d/%m/%Y') }}.</span></p>{% endif %}
+        {% if proofs and proofs.line %}<p class="fp-proof">{{ ico('check') }}<span>{{ proofs.line }} <a href="{{ proofs.url }}">Ver as contas</a></span></p>
+        {% elif proof_until and live %}<p class="fp-proof">{{ ico('check') }}<span>A igreja apresenta as notas fiscais nesta página até {{ proof_until.strftime('%d/%m/%Y') }}.{% if proofs %} <a href="{{ proofs.url }}">Ver as contas</a>{% endif %}</span></p>{% endif %}
         {% endif %}
         {% if shareable and mode != 'limited' %}
         <div class="fp-acts">
@@ -103,13 +104,14 @@
         <ol class="fp-plan">
           {% for it in items %}<li><div class="h"><b>{{ it.label }}</b><span class="num">{{ money(it.planned_cents, True) if it.planned_cents else '—' }}</span></div>
             {% if it.detail %}<p class="d">{{ it.detail }}</p>{% endif %}
-            {% if live %}<p class="s">Nenhuma nota fiscal ainda.</p>{% endif %}</li>{% endfor %}
+            {% if proofs %}{% set pi = proofs['items'].get(it.id) %}<p class="s">{% if pi and pi.proven %}{{ money(pi.proven, True) }} comprovados em {{ pi.rows|rejectattr('kind', 'equalto', 'foto')|list|length }} {{ 'comprovante' if (pi.rows|rejectattr('kind', 'equalto', 'foto')|list|length) == 1 else 'comprovantes' }}. <a href="{{ proofs.url }}#item-{{ it.id }}">Ver</a>{% elif pi and pi.rows %}Fotos da obra nas contas. <a href="{{ proofs.url }}#item-{{ it.id }}">Ver</a>{% else %}Nenhuma nota fiscal ainda.{% endif %}</p>
+            {% elif live %}<p class="s">Nenhuma nota fiscal ainda.</p>{% endif %}</li>{% endfor %}
           {% if c.reserve_cents %}<li class="reserve"><div class="h"><b>Reserva para imprevistos</b><span class="num">{{ money(c.reserve_cents, True) }}</span></div></li>{% endif %}
         </ol>
         <div class="fp-ifs">
           <p><b>Se sobrar dinheiro:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }}</p>
           <p><b>Se não alcançarmos a meta:</b> {{ shortfall }}</p>
-          {% if proof_until %}<p><b>Prestação de contas:</b> até {{ proof_until.strftime('%d/%m/%Y') }}, com as notas fiscais nesta página.</p>{% endif %}
+          {% if proof_until %}<p><b>Prestação de contas:</b> até {{ proof_until.strftime('%d/%m/%Y') }}, com as notas fiscais nesta página.{% if proofs %} <a href="{{ proofs.url }}">Prestação de contas e planilha</a>{% endif %}</p>{% endif %}
           {% if live %}<p class="help">Nenhuma mudança no plano desde a abertura.</p>{% endif %}
         </div>
       </section>

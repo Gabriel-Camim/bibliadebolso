@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Prestação de contas pública da campanha (etapa 14, final/contas.html): os três números, a conta inteira, item por item
+   com planejado, recebido e comprovado, e os comprovantes. Arquivo que a igreja não deixou público não aparece (o valor
+   sim); arquivo denunciado sai do ar e a linha diz isso. A tesouraria vê o botão Adicionar comprovante. #}
+{% block title %}Contas: {{ c.title }} · {{ c.g_name }}{% endblock %}
+{% block description %}Para onde foi o dinheiro da campanha {{ c.title }}, da {{ c.g_name }}: o que chegou à igreja e os comprovantes.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_proofs.css') }}">
+{% if not indexable %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% macro proof_row(e) %}
+  <li id="comprovante-{{ e.id }}">
+    <span class="fpc-doc" aria-hidden="true">{{ ico('camera' if e.kind == 'foto' else 'receipt') }}</span>
+    <p>{{ kind_name[e.kind] }}{% if e.supplier %} · {{ e.supplier }}{% endif %}<small>{{ doc_line(e) }}</small>
+      {% if e.hidden %}<small class="fpc-off">Este arquivo saiu do ar depois de uma denúncia. O valor continua na conta acima enquanto a Bíblia de Bolso analisa.</small>
+      {% elif not e.public %}<small>A igreja não publicou o arquivo. O valor entra na conta.</small>
+      {% else %}<a href="{{ file_url(e) }}" data-no-prefetch>{{ 'Ver a foto' if e.kind == 'foto' else ('Ver a nota' if e.kind == 'nota' else 'Ver o recibo') }}<span class="fp-vh"> {{ e.supplier }} de {{ day_text(e.paid_on) }}</span></a>
+        {% if user and e.id not in reported and not team %}
+        <details class="fpc-report"><summary>Denunciar este arquivo</summary>
+          <form method="post" action="{{ url_for('fund_proofs.report', cid=c.id, eid=e.id) }}" class="fp-stack" style="--gap:.75rem">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="fpc-field"><span class="lbl">Motivo</span><select name="reason" required>{% for k, v in reasons.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
+            <p class="help">Com dados pessoais à mostra, o arquivo sai do ar na hora, até a Bíblia de Bolso analisar.</p>
+            <button class="fp-btn sec sm">Enviar a denúncia</button></form></details>
+        {% elif user and e.id in reported %}<small>Você denunciou este arquivo.</small>{% endif %}
+      {% endif %}</p>
+    {% if e.kind == 'foto' %}<span class="fpc-v help">sem valor</span>{% else %}<b class="num">{{ money(e.amount_cents) }}</b>{% endif %}
+  </li>
+{% endmacro %}
+{% block content %}
+<div class="fp fpc">
+  {% if can_send %}<div class="fp-band team" role="note">{{ ico('list') }}<p><b>Você é da tesouraria desta igreja.</b> Só quem tem a permissão de tesouraria envia comprovantes.</p>
+    <a class="fp-btn sm" href="{{ url_for('fund_proofs.team_page', cid=c.id) }}#adicionar">Adicionar comprovante</a></div>{% endif %}
+  <a class="fp-crumb" href="{{ path }}">{{ ico('back') }}{{ c.title }} · {{ c.g_name }}</a>
+
+  <div class="fpc-in fp-stack" style="--gap:2rem">
+    <header class="fp-stack" style="--gap:.75rem"><h1>Para onde foi o dinheiro</h1>
+      {% if note %}{% if note[0] in ('bad', 'ok') %}<p class="fp-note {{ note[0] }}">{{ ico('alert' if note[0] == 'bad' else 'ok') }}<span>{{ note[1] }}</span></p>
+      {% else %}<p class="fp-lede">{{ note[1] }}</p>{% endif %}{% endif %}
+      <p class="help">{% if s.last %}Último comprovante publicado em {{ when(s.last) }}. {% endif %}“Chegou à igreja” é o recebido depois da taxa do site. As tarifas da Stripe entram quando a conciliação com o extrato existir.</p>
+    </header>
+
+    <dl class="fpc-three">
+      <div><dt>Recebido</dt><dd class="num">{{ money(led.kept) }}</dd><small>{{ count_text[:1]|upper }}{{ count_text[1:] }}{% if led.refunded or led.disputed %}, já tirados reembolso e contestação{% endif %}</small></div>
+      <div><dt>Chegou à igreja</dt><dd class="num">{{ money(s.net) }}</dd><small>depois da taxa do site</small></div>
+      <div><dt>Comprovado</dt><dd class="num">{{ money(s.proven) }}</dd><small>{% if s.n_docs %}{{ s.n_docs }} {{ 'comprovante' if s.n_docs == 1 else 'comprovantes' }}, abaixo{% else %}nenhum comprovante ainda{% endif %}</small></div>
+    </dl>
+
+    <section class="fp-stack" aria-labelledby="fl-h"><h2 id="fl-h">A conta inteira</h2>
+      <dl class="fpc-flow fp-box">
+        <div><dt>Recebido</dt><dd class="num">{{ money(led.kept) }}</dd><small>Pagamentos confirmados de {{ money(led.gross) }}{% if led.refunded %}, menos {{ money(led.refunded) }} reembolsados{% endif %}{% if led.disputed %}{{ ' e' if led.refunded else ', menos' }} {{ money(led.disputed) }} em contestação{% endif %}</small></div>
+        <div class="minus"><dt>Taxa da Bíblia de Bolso</dt><dd class="num">{{ money(led.fee_kept) }}</dd><small>{% if fee_text %}{{ fee_text }} de cada contribuição, fixos no termo{% else %}Fixa no termo{% endif %}{% if led.fee_back %}; já sem {{ money(led.fee_back) }} devolvidos em reembolsos{% endif %}</small></div>
+        <div class="minus"><dt>Tarifas da Stripe</dt><dd class="fpc-later">Entram com a conciliação</dd><small>Cobradas da conta da igreja</small></div>
+        <div class="sum"><dt>Chegou à igreja</dt><dd class="num">{{ money(s.net) }}</dd><small>Na conta da igreja na Stripe, que deposita no banco dela</small></div>
+        <div class="minus"><dt>Gastos com comprovante</dt><dd class="num">{{ money(s.proven) }}</dd><small>{% set with_rows = s['items']|selectattr('rows')|list %}{% if with_rows %}{% for i in with_rows %}{{ ('Item ' ~ i.n ~ ', ') if i.n }}{{ i.label|lower if i.n else i.label }}{{ '; ' if not loop.last }}{% endfor %}{% if s.surplus.rows %}; sobra{% endif %}{% elif s.surplus.rows %}Sobra{% else %}Nenhum ainda{% endif %}</small></div>
+        <div class="sum"><dt>Ainda sem comprovante</dt><dd class="num">{{ money(s.missing) }}</dd><small>{% if s.state == 'concluida' %}As contas foram apresentadas.{% elif s.missing %}A igreja ainda vai gastar ou comprovar.{% if s.deadline %} Prazo: {{ s.deadline.strftime('%d/%m/%Y') }}.{% endif %}{% else %}Tudo o que chegou tem comprovante.{% endif %}</small></div>
+      </dl>
+    </section>
+
+    <section class="fp-stack" aria-labelledby="it-h" style="--gap:1.25rem"><h2 id="it-h">Item por item</h2>
+      <ol class="fpc-items">
+        {% for i in s['items'] %}<li class="fp-box" id="item-{{ i.key }}">
+          <div class="fpc-h"><b>{{ (i.n ~ '. ') if i.n }}{{ i.label }}</b><span class="num">{{ money(i.planned, True) }}</span></div>
+          <div class="fpc-pc" role="img" aria-label="Planejado {{ money(i.planned, True) }}, recebido {{ money(i.got, True) }}, comprovado {{ money(i.proven, True) }}">
+            <span>Planejado</span><span class="t"><i class="pl" style="width:100%"></i></span><b class="num">{{ money(i.planned, True) }}</b>
+            <span>Recebido</span><span class="t"><i class="rc" style="width:{{ [i.pct_got, 100]|min }}%"></i></span><b class="num">{{ money(i.got, True) }}</b>
+            <span>Comprovado</span><span class="t"><i class="pr" style="width:{{ i.pct_proven }}%"></i></span><b class="num">{{ money(i.proven, True) }}</b></div>
+          {% if i.rows %}<ul class="fpc-nf">{% for e in i.rows %}{{ proof_row(e) }}{% endfor %}</ul>
+          {% else %}<p class="help">{{ 'Nenhum comprovante ainda. Eles aparecem aqui quando a igreja pagar.' if i.got else 'Ainda não recebeu. Os comprovantes aparecem aqui quando a igreja pagar.' }}</p>{% endif %}
+        </li>{% endfor %}
+      </ol>
+      <p class="help">“Recebido” segue a ordem do plano assinado: o item 1 recebe até completar, depois o item 2.</p>
+    </section>
+
+    <section class="fp-stack" aria-labelledby="sf-h"><h2 id="sf-h">Sobra</h2>
+      <p><b>Se sobrar:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }} Está no termo.{% if s.surplus.got %} Até agora passaram da meta {{ money(s.surplus.got, True) }}.{% endif %}</p>
+      {% if c.surplus_note %}<div class="fp-ifs"><p><b>O que a igreja fez com a sobra:</b></p><p class="fpc-pre">{{ c.surplus_note }}</p></div>
+      {% elif c.status in ('aberta', 'pausada') %}<p class="help">A igreja conta aqui o que foi feito quando a campanha terminar.</p>{% endif %}
+      {% if s.surplus.rows %}<ul class="fpc-nf fp-box">{% for e in s.surplus.rows %}{{ proof_row(e) }}{% endfor %}</ul>{% endif %}
+    </section>
+
+    <div class="fpc-btns">
+      <button class="fp-btn sec" type="button" data-share-sheet data-tag-source data-kind="Contas da campanha" data-url="{{ contas_url }}" data-title="Contas: {{ c.title }}" data-text="{{ money(s.proven, True) }} comprovados de {{ money(s.net, True) }} que chegaram à {{ church }}" data-message="Contas da campanha {{ c.title }}, da {{ c.g_name }}">{{ ico('share') }}Compartilhar as contas</button>
+      <a class="fp-btn sec" href="{{ contas_url }}?formato=csv" data-no-prefetch>{{ ico('download') }}Baixar planilha</a>
+      <a class="fp-btn quiet" href="{{ path }}">Voltar para a campanha</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

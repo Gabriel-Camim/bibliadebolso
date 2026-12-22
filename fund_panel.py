@@ -6,11 +6,13 @@ O que existe nesta etapa
     contribuições (a igreja continua vendo o dinheiro dela, como na tela da tesouraria).
   - Começa por "O que precisa de você", cada item com a ação ao lado: contestação com o prazo da Stripe, pedido de reembolso
     (reembolsar ali mesmo ou recusar com motivo na tela da tesouraria), comentários esperando aprovação, orações e
-    comentários denunciados, pendência no cadastro da Stripe, assinatura do termo. Comprovantes a enviar entram na etapa 14.
+    comentários denunciados, pendência no cadastro da Stripe, assinatura do termo e, com a etapa 14 (fund_proofs), as
+    contas atrasadas e os comprovantes a enviar com o prazo.
   - Dinheiro com a conta fechando na tela: pagamentos confirmados, menos reembolsos e contestações, é o Recebido (o mesmo
     número da barra da página); menos a taxa do site (a que ficou, depois do que voltou em reembolsos). Na conta da igreja,
     em trânsito e tarifas da Stripe dependem da conciliação (etapa 15): até lá a tela diz isso, sem número.
-  - Andamento por item do plano: planejado e recebido, preenchido na ordem do plano (a mesma regra da barra da página).
+  - Andamento por item do plano: planejado, recebido (preenchido na ordem do plano, a mesma regra da barra da página) e
+    comprovado (etapa 14), e a prestação de contas: comprovado contra o que chegou à igreja, prazo e mínimo.
   - Gráficos em SVG e HTML puros (como _admin_ui.html): contribuições por dia, Pix e cartão, origem das visitas e das
     contribuições, funil visitas → abriram a folha → foram ao pagamento → pagaram, com o denominador escrito.
   - Contagem de quem abriu a folha (sheet_opens em fund_source_daily, por dia e origem, sem pessoa, sem cookie e sem IP):
@@ -479,8 +481,9 @@ def sign_todo(db, camp, user):
     return {"mine": mine, "status": camp["status"], "label": fund_states.label(camp["status"])}
 
 
-def todo(db, camp, user, role, chat):
-    """Os itens de "O que precisa de você", na ordem: contestação, reembolso, assinatura, Stripe, moderação."""
+def todo(db, camp, user, role, chat, proofs=None):
+    """Os itens de "O que precisa de você", na ordem: contestação, reembolso, contas atrasadas, assinatura, Stripe,
+    moderação e comprovantes a enviar."""
     import fund_talk
     items = []
     values = role in ("tesouraria", "dono_site")
@@ -499,6 +502,8 @@ def todo(db, camp, user, role, chat):
         if asks:
             what.append(plural(len(asks), "pedido de reembolso", "pedidos de reembolso"))
         items.append({"kind": "money_team", "tone": "warn", "what": _join(what), "due": min(dues) if dues else None})
+    if proofs and proofs["state"] == "atrasada":
+        items.append({"kind": "proofs", "tone": "hot", "p": proofs})
     sign = sign_todo(db, camp, user)
     if sign:
         items.append({"kind": "sign", "tone": "warn" if sign["mine"] else "", "s": sign})
@@ -514,7 +519,8 @@ def todo(db, camp, user, role, chat):
         if chat["reported_comments"]:
             items.append({"kind": "reported", "tone": "", "n": chat["reported_comments"], "what": "comment",
                           "href": fund_talk.report_link(db, "comment", chat["first_comment"])})
-    # etapa 14: comprovantes a enviar, com o prazo, entram aqui.
+    if proofs and proofs["state"] == "em_dia" and proofs["net"] > 0 and proofs["missing"]:     # etapa 14: comprovantes a enviar
+        items.append({"kind": "proofs", "tone": "warn" if proofs["soon"] else "", "p": proofs})
     return items, (stripe or {}).get("ok", False)
 
 
@@ -546,7 +552,9 @@ def context(db, camp, user, role):
     planned = plan(items, camp["reserve_cents"], led["kept"])
     seen = visits(db, camp["id"])
     chat = talk(db, camp["id"])
-    todo_items, stripe_ok = todo(db, camp, user, role, chat)
+    import fund_proofs
+    proofs = fund_proofs.summary(db, camp, led=led, items=items) if camp["status"] in fund_proofs.SEND_STATES else None
+    todo_items, stripe_ok = todo(db, camp, user, role, chat, proofs)
     treasury = role == "tesouraria"
     values = role in ("tesouraria", "dono_site")
     since = fundraising._setting(db, SINCE_KEY)
@@ -565,7 +573,9 @@ def context(db, camp, user, role):
         church_url=url_for("social.group", slug=camp["g_slug"]), home_url=url_for("fund_connect.church_home", slug=camp["g_slug"]),
         state_label=_state_label(camp["status"]), shareable=camp["status"] in ("aberta", "pausada", "encerrada", "concluida", "agendada"),
         share=fund_page.share_item(camp, prog), money=money, small=small, when=when, contributions_text=contributions_text,
-        plural=plural, dashboard_url=_dashboard_url, live=live, now=_now())
+        plural=plural, dashboard_url=_dashboard_url, live=live, now=_now(), proofs=proofs,
+        proofs_url=(url_for("fund_proofs.team_page", cid=camp["id"]) if treasury else ""),
+        contas_url=(fund_proofs.contas_path(camp) if camp["status"] in fund_proofs.PUBLIC_STATES else ""))
 
 
 def _state_label(status):

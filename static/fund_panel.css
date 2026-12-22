@@ -109,3 +109,12 @@
 .pn-recent li {display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;padding:.625rem 0;border-bottom:1px solid var(--line);font-size:.9375rem}
 .pn-recent small {display:block;color:var(--muted);font-size:.8125rem}
 .pn-recent .num {text-align:right}
+
+/* prestação de contas (etapa 14) */
+.pn-meter {display:grid;gap:.5rem}
+.pn-meter .t {height:12px;border-radius:999px;background:var(--fp-bar-bg);overflow:hidden}
+.pn-meter .t i {display:block;height:100%;background:var(--fp-bar);border-radius:999px}
+.pn-meter p {display:flex;flex-wrap:wrap;justify-content:space-between;gap:.25rem 1rem;font-size:.9375rem;color:var(--ink-2)}
+.pn-chk {display:grid;gap:.5rem;font-size:.9375rem;line-height:1.45}
+.pn-chk li {display:flex;gap:.5rem;align-items:flex-start}
+.pn-chk .fw-ico {margin-top:1px;color:var(--ok)}

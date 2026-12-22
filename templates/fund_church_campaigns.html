@@ -10,7 +10,7 @@
 <div class="fp fm">
   <a class="fp-crumb" href="{{ church_url }}">{{ ico('back') }}{{ grp.name }}</a>
   <header class="fm-head"><h1>Campanhas da {{ grp.name }}</h1>
-    <p class="fm-lede">O dinheiro de cada campanha vai direto para a conta da igreja. As encerradas mostram quanto receberam.</p></header>
+    <p class="fm-lede">O dinheiro de cada campanha vai direto para a conta da igreja. As encerradas mostram quanto receberam e as contas.</p></header>
 
   {% if opened %}
   <section class="fm-list" aria-labelledby="ab-h"><h2 id="ab-h">Abertas</h2>
@@ -35,8 +35,10 @@
 
   {% if closed %}
   <section class="fm-list" id="encerradas" aria-labelledby="en-h"><h2 id="en-h">Encerradas</h2>
+    {% set pf = fund_proofs_for(closed|map(attribute='id')|list) %}
     <ul class="fm-rows">{% for o in closed %}
-      <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}</small></span><span class="v num">{{ o.raised_text }}</span></a></li>{% endfor %}</ul>
+      <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}{% if pf[o.id] and pf[o.id].n %} · {{ pf[o.id].n }} {{ 'comprovante' if pf[o.id].n == 1 else 'comprovantes' }}{% endif %}</small></span><span class="v num">{{ o.raised_text }}</span></a>
+        {% if pf[o.id] %}<a class="fp-contas" href="{{ pf[o.id].url }}">Ver as contas<span class="fp-vh"> de {{ o.title }}</span></a>{% endif %}</li>{% endfor %}</ul>
   </section>
   {% endif %}
 </div>

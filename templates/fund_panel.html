@@ -23,6 +23,7 @@
     <nav class="pn-tabs" aria-label="Painel da campanha">
       <a href="{{ url_for('fund_panel.panel', cid=c.id) }}" aria-current="page">Visão geral</a>
       {% if treasury %}<a href="{{ url_for('fund_refunds.treasury', cid=c.id) }}">Contribuições</a>{% endif %}
+      {% if proofs_url or contas_url %}<a href="{{ proofs_url or contas_url }}">Comprovantes{% if proofs and proofs.state == 'atrasada' %} <span class="n"><span aria-hidden="true">!</span><span class="fp-vh">, contas atrasadas</span></span>{% endif %}</a>{% endif %}
       {% if c.talk_on and public_page %}<a href="{{ path }}?aba=comentarios#oracoes">Orações e comentários{% if chat.waiting %} <span class="n"><span aria-hidden="true">{{ chat.waiting }}</span><span class="fp-vh">, {{ plural(chat.waiting, 'esperando', 'esperando') }} aprovação</span></span>{% endif %}</a>{% endif %}
       {% if shareable %}<a href="{{ url_for('fund_page.poster', cid=c.id) }}" data-no-prefetch>Cartaz</a>{% endif %}
       {% if editor %}<a href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Editar</a>{% endif %}
@@ -60,6 +61,17 @@
         <p><b>{{ t.s.title }}.</b>{% if t.s.text %} {{ t.s.text }}{% endif %}
           <span class="when">{% if t.s.paused %}As contribuições estão pausadas até isso ser resolvido. {% endif %}{% if t.s.deadline %}Prazo da Stripe: {{ when(t.s.deadline, '%d/%m/%Y') }}. {% endif %}Quem resolve: o responsável pela página.</span></p>
         <div class="pn-btns"><a class="fp-btn sm" href="{{ home_url }}#stripe">Ver o cadastro na Stripe</a></div>
+      {% elif t.kind == 'proofs' %}{% set p = t.p %}
+        {% if p.state == 'atrasada' %}
+        <p><b>Contas atrasadas: {{ money(p.missing) }} que chegaram à igreja ainda sem comprovante.</b>
+          <span class="when">O prazo acabou em {{ p.deadline.strftime('%d/%m/%Y') }}. Faltam {{ money(p.short) }} para os {{ p.min_pct }}% do termo. Enquanto isso, a página mostra o atraso e a igreja não envia campanha nova.</span></p>
+        {% else %}
+        <p><b>{{ money(p.missing) }} que chegaram à igreja ainda sem comprovante.</b>{% if p.n_docs %} {{ plural(p.n_docs, 'comprovante publicado', 'comprovantes publicados') }}.{% endif %}
+          {% if p.deadline %}<span class="when">Prazo final: {{ p.deadline.strftime('%d/%m/%Y') }}{% if p.soon %} ({{ 'hoje' if p.days == 0 else plural(p.days, 'dia', 'dias') }}){% endif %}, para pelo menos {{ p.min_pct }}% do que chegou.</span>{% endif %}</p>
+        {% endif %}
+        <div class="pn-btns">{% if proofs_url %}<a class="fp-btn {{ '' if p.state == 'atrasada' else 'sec' }} sm" href="{{ proofs_url }}#adicionar">Adicionar comprovante</a>
+          {% elif role == 'dono_site' %}<a class="fp-btn sec sm" href="{{ url_for('fund_proofs.admin_page') }}">Ver em /ademir</a>
+          {% else %}<span class="help">Quem tem a permissão de tesouraria envia os comprovantes.</span>{% endif %}</div>
       {% elif t.kind == 'comments' %}
         <p><b>{{ plural(t.n, 'comentário esperando', 'comentários esperando') }} aprovação.</b>
           {% if t.first %}<span class="when">O mais antigo é de {{ when(t.first) }}.</span>{% endif %}</p>
@@ -158,13 +170,29 @@
     <section class="pn-box" aria-labelledby="pl-h">
       <h2 id="pl-h">Plano de uso</h2>
       {% if plan.rows %}
-      <div class="pn-scroll"><table class="pn-tbl"><thead><tr><th scope="col">Item</th><th scope="col" class="r">Planejado</th><th scope="col" class="r">Recebido</th></tr></thead>
-        <tbody>{% for i in plan.rows %}<tr><td>{{ i.label }}{% if i.full %} <span class="pn-tag">completo</span>{% endif %}</td><td class="r num">{{ money(i.planned, True) }}</td><td class="r num">{{ money(i.got, True) }}</td></tr>{% endfor %}</tbody>
-        <tfoot><tr><td>Total</td><td class="r num">{{ money(plan.planned, True) }}</td><td class="r num">{{ money(plan.got, True) }}</td></tr></tfoot></table></div>
-      {% if plan.extra %}<p class="help">Além do plano: {{ money(plan.extra, True) }}, que vão para o que o termo diz sobre a sobra.</p>{% endif %}
-      <p class="help">“Recebido” segue a ordem do plano assinado: o item 1 recebe até completar, depois o item 2. O comprovado de cada item aparece com a prestação de contas.</p>
+      <div class="pn-scroll"><table class="pn-tbl"><thead><tr><th scope="col">Item</th><th scope="col" class="r">Planejado</th><th scope="col" class="r">Recebido</th>{% if proofs %}<th scope="col" class="r">Comprovado</th>{% endif %}</tr></thead>
+        <tbody>{% for i in plan.rows %}<tr><td>{{ i.label }}{% if i.full %} <span class="pn-tag">completo</span>{% endif %}</td><td class="r num">{{ money(i.planned, True) }}</td><td class="r num">{{ money(i.got, True) }}</td>{% if proofs %}<td class="r num">{{ money(proofs['items'][loop.index0].proven, True) }}</td>{% endif %}</tr>{% endfor %}</tbody>
+        <tfoot><tr><td>Total</td><td class="r num">{{ money(plan.planned, True) }}</td><td class="r num">{{ money(plan.got, True) }}</td>{% if proofs %}<td class="r num">{{ money(proofs.proven - proofs.surplus.proven, True) }}</td>{% endif %}</tr></tfoot></table></div>
+      {% if plan.extra %}<p class="help">Além do plano: {{ money(plan.extra, True) }}, que vão para o que o termo diz sobre a sobra.{% if proofs and proofs.surplus.proven %} Comprovado na sobra: {{ money(proofs.surplus.proven, True) }}.{% endif %}</p>{% endif %}
+      <p class="help">“Recebido” segue a ordem do plano assinado: o item 1 recebe até completar, depois o item 2.{% if not proofs %} O comprovado de cada item aparece com a prestação de contas.{% endif %}</p>
       {% else %}<p class="pn-empty">O plano de uso ainda não tem itens.</p>{% endif %}
     </section>
+
+    {% if proofs %}{% set p = proofs %}
+    <section class="pn-box" id="contas" aria-labelledby="pc-h">
+      <h2 id="pc-h">Prestação de contas</h2>
+      <div class="pn-meter"><div class="t" role="progressbar" aria-label="Comprovado em relação ao que chegou à igreja" aria-valuemin="0" aria-valuemax="{{ p.net // 100 }}" aria-valuenow="{{ [p.proven, p.net]|min // 100 }}" aria-valuetext="{{ money(p.proven, True) }} de {{ money(p.net) }}, {{ p.pct }} por cento"><i style="width:{{ p.pct }}%"></i></div>
+        <p><span><b>{{ money(p.proven, True) }}</b> com comprovante</span><span>de {{ money(p.net) }} que chegaram</span></p></div>
+      <ul class="pn-chk">
+        {% for i in p['items'] if i.rows %}<li>{{ ico('check', 18) }}<span>{{ (i.n ~ '. ') if i.n }}{{ i.label }}: {% if i.n_docs %}{{ plural(i.n_docs, 'comprovante', 'comprovantes') }}{% endif %}{% if i.n_docs and i.n_photos %} e {% endif %}{% if i.n_photos %}{{ plural(i.n_photos, 'foto da obra', 'fotos da obra') }}{% endif %}, o último publicado em {{ when(i.rows|map(attribute='created')|max, '%d/%m') }}.</span></li>{% endfor %}
+        {% if p.state == 'concluida' %}<li>{{ ico('ok', 18) }}<span>Contas apresentadas em {{ when(c.status_at, '%d/%m/%Y') }}.</span></li>
+        {% elif p.deadline %}<li>{{ ico('clock', 18) }}<span>Contas finais até {{ p.deadline.strftime('%d/%m/%Y') }}, com pelo menos {{ p.min_pct }}% do que chegou. Sem elas, a igreja não envia campanha nova.</span></li>{% endif %}
+      </ul>
+      <p class="help">“Chegou” é o recebido depois da taxa do site. As tarifas da Stripe entram quando a conciliação com o extrato existir.</p>
+      <div class="pn-btns">{% if proofs_url %}<a class="fp-btn" href="{{ proofs_url }}#adicionar">Adicionar comprovante</a>{% endif %}
+        {% if contas_url %}<a class="fp-btn sec" href="{{ contas_url }}">Ver as contas públicas</a>{% endif %}</div>
+    </section>
+    {% endif %}
 
     <section class="pn-box" aria-labelledby="pp-h">
       <h2 id="pp-h">Pessoas</h2>

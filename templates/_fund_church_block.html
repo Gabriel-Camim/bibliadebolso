@@ -21,8 +21,9 @@
   {% if fb.others %}<ul class="fm-rows" aria-label="Outra campanha aberta">{% for o in fb.others %}
     <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.raised_text }} de {{ o.goal_text }} · {{ o.left }}</small></span>
       <span class="fp-bar fm-bar" aria-hidden="true"><i><b style="width:{{ o.fill }}%"></b></i></span></a></li>{% endfor %}</ul>{% endif %}
-  {% if fb.closed %}<p class="fm-sub">Encerradas</p>
+  {% if fb.closed %}<p class="fm-sub">Encerradas</p>{% set pf = fund_proofs_for(fb.closed|map(attribute='id')|list) %}
   <ul class="fm-rows" aria-label="Campanhas encerradas">{% for o in fb.closed %}
-    <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}</small></span><span class="v num">{{ o.raised_text }}</span></a></li>{% endfor %}</ul>{% endif %}
+    <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}{% if pf[o.id] and pf[o.id].n %} · {{ pf[o.id].n }} {{ 'comprovante' if pf[o.id].n == 1 else 'comprovantes' }}{% endif %}</small></span><span class="v num">{{ o.raised_text }}</span></a>
+      {% if pf[o.id] %}<a class="fp-contas" href="{{ pf[o.id].url }}">Ver as contas<span class="fp-vh"> de {{ o.title }}</span></a>{% endif %}</li>{% endfor %}</ul>{% endif %}
   <a href="{{ fb.all_url }}">Todas as campanhas da igreja ({{ fb.count }})</a>
 </section>
