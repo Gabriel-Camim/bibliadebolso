@@ -581,7 +581,7 @@ class CardTextOptionsTest(TestCase):
 
     def test_options_are_cleaned(self):
         clean = verse_card.options({"letra": "Moderna ", "tamanho": "9", "alinhar": "diagonal"})
-        self.assertEqual(clean, {"letra": "moderna", "tamanho": 0, "alinhar": "centro"})
+        self.assertEqual({k: clean[k] for k in ("letra", "tamanho", "alinhar")}, {"letra": "moderna", "tamanho": 0, "alinhar": "centro"})
         self.assertEqual(verse_card.options({"tamanho": "-2"})["tamanho"], -2)
         # a letra Forte (caixa alta) só vale para texto curto
         self.assertEqual(verse_card.options({"letra": "forte"}, "x" * 121)["letra"], "classica")
@@ -662,3 +662,100 @@ class CardTextOptionsTest(TestCase):
         from core import get_db
         rows = [r[0] for r in get_db().execute("SELECT detail FROM site_events WHERE kind='card_text' ORDER BY id")]
         self.assertEqual(rows, ["letra:moderna", "alinhar:centro", "letra:classica"])
+
+
+class CardHighlightTest(TestCase):
+    """Fase 3: destaque de palavras, cor da letra que passa no contraste e assinatura curta."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "destaque.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        self.addCleanup(self.ctx.pop)
+
+    def page(self, query=""):
+        return self.client.get(f"/cartao/{PSALM_23_1}{query}", headers=self.BROWSER).get_data(as_text=True)
+
+    def test_signature_keeps_names_and_drops_links_and_phones(self):
+        clean = verse_card.clean_signature
+        self.assertEqual(clean("  Com   carinho,  Ana  "), "Com carinho, Ana")
+        self.assertEqual(clean("x" * 60), "x" * verse_card.ASSINATURA_MAX)
+        for bad in ("Ana www.loja.com", "ana@gmail.com", "Liga 11 98765-4321", "https://x.io", "Ana 1234567"):
+            self.assertEqual(clean(bad), "", bad)
+        self.assertEqual(clean("Família <b>Silva</b>"), "Família Silva")
+
+    def test_highlights_are_limited_and_counted_in_the_whole_verse(self):
+        text = "um dois três quatro cinco"
+        self.assertEqual(verse_card.options({"destaque": "4,0,9,x,1,2"}, text)["destaque"], [0, 1, 2])
+        self.assertEqual(verse_card.options({"destaque": [3]}, text)["destaque"], [3])
+        # sem palavra destacada, o estilo do destaque não entra na receita
+        self.assertEqual(verse_card.changed_options(verse_card.options({"marca": "marca"}, text)), {})
+
+    def test_only_legible_colors_are_offered_and_used(self):
+        dark = [c["slug"] for c in verse_card.legible_colors("noite", "status")]
+        light = [c["slug"] for c in verse_card.legible_colors("pergaminho", "status")]
+        self.assertIn("creme", dark)
+        self.assertNotIn("tinta", dark)
+        self.assertIn("tinta", light)
+        self.assertNotIn("branco", light)
+        self.assertTrue(all(c["ratio"] >= 4.5 for c in verse_card.legible_colors("aurora-2", "retrato")))
+        verse = verse_card.card_verse(PSALM_23_1)
+        base = verse_card.render(verse, "noite", "status", 1, "ABCDE")
+        # cor ilegível neste fundo: o cartão fica como no automático
+        self.assertEqual(base, verse_card.render(verse, "noite", "status", 1, "ABCDE", {"cor": "tinta"}))
+        self.assertNotEqual(base, verse_card.render(verse, "noite", "status", 1, "ABCDE", {"cor": "dourado-claro"}))
+
+    def test_highlight_and_signature_change_the_picture(self):
+        verse = verse_card.card_verse(PSALM_23_1)
+        base = verse_card.render(verse, "pergaminho", "retrato", 1, "ABCDE")
+        seen = {base}
+        for opts in ({"destaque": [1]}, {"destaque": [1], "marca": "marca"}, {"destaque": [1], "marca": "sublinhado"},
+                     {"assinatura": "Com carinho, Ana"}, {"destaque": [0, 2], "letra": "forte", "assinatura": "Ana"}):
+            picture = verse_card.render(verse, "pergaminho", "retrato", 1, "ABCDE", opts)
+            self.assertNotIn(picture, seen, opts)
+            seen.add(picture)
+        for estilo in ("aurora-2", "cor-mar"):
+            for formato in verse_card.FORMATOS:
+                verse_card.render(verse, estilo, formato, 1, "ABCDE", {"assinatura": "Com carinho, Ana e família", "cor": "creme",
+                                                                       "destaque": [0, 1, 2], "marca": "marca"})
+
+    def test_page_lists_words_colors_and_signature(self):
+        html = self.page("?estilo=noite&destaque=1&assinatura=Ana")
+        self.assertIn("Destacar palavras", html)
+        self.assertIn('data-card-word="1" aria-pressed="true"', html)
+        self.assertIn("Cor da letra", html)
+        self.assertIn('data-value="creme"', html)
+        self.assertNotIn('data-value="tinta"', html)
+        self.assertIn("Escondidas neste fundo:", html)
+        self.assertIn('value="Ana"', html)
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        spec, _ = verse_card.recipe(code)
+        self.assertEqual((spec["destaque"], spec["assinatura"]), ([1], "Ana"))
+        self.assertNotIn("marca", spec)
+
+    def test_received_page_does_not_hand_over_the_signature(self):
+        code = verse_card.recipe_code(PSALM_23_1, "noite", "status", verse_card.options({"assinatura": "Ana", "destaque": "2"}))
+        html = self.client.get(f"/c/{code}", headers=self.BROWSER).get_data(as_text=True)
+        own = re.search(r'href="(/cartao/\d+[^"]*)"[^>]*>\s*Fazer o meu', html) or re.search(r'href="(/cartao/\d+\?[^"]*destaque[^"]*)"', html)
+        self.assertIsNotNone(own)
+        self.assertNotIn("assinatura", own.group(1))
+        self.assertIn("destaque=2", own.group(1))
+
+    def test_recipe_endpoint_returns_the_colors_for_the_new_background(self):
+        token = re.search(r'<meta name="csrf-token" content="([^"]+)"', self.page()).group(1)
+        data = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "pergaminho", "assinatura": "Ana www.x.com"},
+                                headers={**self.BROWSER, "X-CSRF-Token": token}).get_json()
+        self.assertIn("tinta", [c["slug"] for c in data["cores"]])
+        self.assertIn("Branco", data["escondidas"])
+        self.assertEqual(data["assinatura"], "")
+        for detail, kept in (("destaque:3,4", "destaque:on"), ("assinatura:Maria", "assinatura:on"), ("cor:creme", "cor:creme")):
+            self.client.post("/cartao/evento", json={"tipo": "texto", "detalhe": detail, "verso": PSALM_23_1},
+                             headers={**self.BROWSER, "X-CSRF-Token": token})
+            from core import get_db
+            last = get_db().execute("SELECT detail FROM site_events WHERE kind='card_text' ORDER BY id DESC LIMIT 1").fetchone()[0]
+            self.assertEqual(last, kept)

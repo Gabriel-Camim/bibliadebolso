@@ -20,9 +20,14 @@
   const STEPS = ["Escolhendo o fundo…", "Ajustando as letras…", "Dando o acabamento…"];
   const state = {estilo: root.dataset.estilo, formato: root.dataset.formato, parte: 1, partes: Number(root.dataset.partes) || 1,
                  code: root.dataset.code || "", ext: root.dataset.ext || "png",
-                 letra: root.dataset.letra || "classica", tamanho: Number(root.dataset.tamanho) || 0, alinhar: root.dataset.alinhar || "centro"};
-  const DEFAULTS = {estilo: "pergaminho", formato: "retrato", letra: "classica", tamanho: 0, alinhar: "centro"};
-  const choice = () => `${state.estilo}|${state.formato}|${state.letra}|${state.tamanho}|${state.alinhar}`;
+                 letra: root.dataset.letra || "classica", tamanho: Number(root.dataset.tamanho) || 0, alinhar: root.dataset.alinhar || "centro",
+                 cor: root.dataset.cor || "auto", marca: root.dataset.marca || "dourado",
+                 destaque: (root.dataset.destaque || "").split(",").filter(Boolean).map(Number), assinatura: root.dataset.assinatura || ""};
+  const DEFAULTS = {estilo: "pergaminho", formato: "retrato", letra: "classica", tamanho: 0, alinhar: "centro", cor: "auto",
+                    marca: "dourado", destaque: "", assinatura: ""};
+  const FIELDS = ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "destaque", "marca", "assinatura"];
+  const value = key => key === "destaque" ? state.destaque.join(",") : String(state[key]);
+  const choice = () => FIELDS.map(value).join("|");
   const variation = root.querySelector("[data-card-variation]");
   const variationN = root.querySelector("[data-card-variation-n]");
   const variations = Number(root.dataset.variacoes) || 12;
@@ -56,10 +61,12 @@
       const res = await fetch("/cartao/receita", {method: "POST", credentials: "same-origin",
         headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
         body: JSON.stringify({verso: share.dataset.verse, estilo: state.estilo, formato: state.formato,
-                              letra: state.letra, tamanho: state.tamanho, alinhar: state.alinhar})});
+                              letra: state.letra, tamanho: state.tamanho, alinhar: state.alinhar, cor: state.cor,
+                              destaque: state.destaque, marca: state.marca, assinatura: state.assinatura})});
       if (!res.ok) return null;
       const data = await res.json();
-      const found = {codigo: data.codigo, partes: Number(data.partes) || 1};
+      const found = {codigo: data.codigo, partes: Number(data.partes) || 1, cores: data.cores || [], escondidas: data.escondidas || [],
+                     assinatura: data.assinatura || ""};
       codes.set(key, found);
       return found;
     } catch { return null; }
@@ -117,7 +124,9 @@
     stage.classList.add("is-ready");
     stage.removeAttribute("aria-busy");
     status.textContent = !ok ? "Não consegui gerar o cartão agora. Tente de novo em instantes."
-      : state.partes > 1 ? `Seus ${state.partes} cartões estão prontos. Compartilhar manda todos.` : "Seu cartão está pronto.";
+      : (status.dataset.note ? status.dataset.note + " " : "") +
+        (state.partes > 1 ? `Seus ${state.partes} cartões estão prontos. Compartilhar manda todos.` : "Seu cartão está pronto.");
+    status.dataset.note = "";
     if (ok) prepareFiles();
   }
 
@@ -149,6 +158,10 @@
       if (found) {                               // a letra muda quantos cartões o versículo precisa
         state.partes = found.partes;
         state.parte = Math.min(state.parte, state.partes);
+        renderColors(found.cores, found.escondidas);
+        if (found.assinatura !== state.assinatura) {
+          status.dataset.note = state.assinatura ? "Tirei da assinatura o que parecia link ou telefone." : "";
+        }
       }
       renderParts();
     }
@@ -156,9 +169,10 @@
     download.href = src();
     download.setAttribute("download", fileName(state.parte));
     const page = new URL(location.pathname, location.origin);
-    for (const key of ["estilo", "formato", "letra", "tamanho", "alinhar"]) {
-      if (String(state[key]) !== String(DEFAULTS[key])) page.searchParams.set(key, state[key]);
+    for (const key of FIELDS) {
+      if (value(key) !== String(DEFAULTS[key])) page.searchParams.set(key, value(key));
     }
+    if (!state.destaque.length) page.searchParams.delete("marca");
     share.dataset.url = state.code ? `/c/${state.code}` : page.pathname + page.search;
     short.hidden = !state.code;
     if (state.code) shortText.textContent = `bibliadebolso.com/c/${state.code}`;
@@ -223,29 +237,112 @@
   // Aba Texto: letra, tamanho (A−, automático, A+) e alinhamento.
   const sizeLabel = root.querySelector("[data-card-size-label]");
   const sizeText = n => n === 0 ? "Automático" : n > 0 ? `Maior +${n}` : `Menor ${n}`;
-  root.querySelectorAll("[data-card-text]").forEach(link => link.addEventListener("click", event => {
+  root.addEventListener("click", event => {
+    const link = event.target.closest("[data-card-text]");
+    if (!link || !root.contains(link)) return;
     event.preventDefault();
+    if (link.getAttribute("aria-disabled") === "true") return;
     const field = link.dataset.cardText;
-    let value;
+    let picked;
     if (field === "tamanho") {
-      value = link.dataset.step ? Math.max(-2, Math.min(2, state.tamanho + Number(link.dataset.step))) : 0;
-      if (value === state.tamanho) return;
-      state.tamanho = value;
-      sizeLabel.textContent = sizeText(value);
-      if (value === 0) sizeLabel.setAttribute("aria-current", "true"); else sizeLabel.removeAttribute("aria-current");
+      picked = link.dataset.step ? Math.max(-2, Math.min(2, state.tamanho + Number(link.dataset.step))) : 0;
+      if (picked === state.tamanho) return;
+      state.tamanho = picked;
+      sizeLabel.textContent = sizeText(picked);
+      if (picked === 0) sizeLabel.setAttribute("aria-current", "true"); else sizeLabel.removeAttribute("aria-current");
       root.querySelectorAll('[data-card-text="tamanho"][data-step]').forEach(step => {
-        const edge = Number(step.dataset.step) < 0 ? value <= -2 : value >= 2;
+        const edge = Number(step.dataset.step) < 0 ? picked <= -2 : picked >= 2;
         if (edge) step.setAttribute("aria-disabled", "true"); else step.removeAttribute("aria-disabled");
       });
     } else {
       if (link.getAttribute("aria-current") === "true") return;
-      value = link.dataset.value;
-      state[field] = value;
+      picked = link.dataset.value;
+      state[field] = picked;
       pick(`[data-card-text="${field}"]`, link);
     }
-    track("texto", `${field}:${value}`);
+    track("texto", `${field}:${picked}`);
     show(700, true);
+  });
+
+  // Destaque: até N palavras; o estilo do destaque aparece quando há alguma.
+  const maxMarks = Number(root.dataset.maxDestaques) || 3;
+  const marks = root.querySelector("[data-card-marks]");
+  const wordLinks = Array.from(root.querySelectorAll("[data-card-word]"));
+  const paintWords = () => {
+    wordLinks.forEach(link => {
+      const on = state.destaque.includes(Number(link.dataset.cardWord));
+      link.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!on && state.destaque.length >= maxMarks) link.setAttribute("aria-disabled", "true"); else link.removeAttribute("aria-disabled");
+    });
+    if (marks) marks.hidden = !state.destaque.length;
+  };
+  wordLinks.forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    const n = Number(link.dataset.cardWord);
+    if (state.destaque.includes(n)) state.destaque = state.destaque.filter(x => x !== n);
+    else if (state.destaque.length < maxMarks) state.destaque = [...state.destaque, n].sort((a, b) => a - b);
+    else return;
+    paintWords();
+    track("texto", "destaque:on");
+    show(600, true);
   }));
+
+  // Cor da letra: a lista muda com o fundo (só as cores legíveis nele).
+  const colorList = root.querySelector("[data-card-colors]");
+  const hiddenColors = root.querySelector("[data-card-hidden-colors]");
+  function renderColors(cores, escondidas) {
+    if (!colorList) return;
+    const pageUrl = slug => { const u = new URL(location.href); u.searchParams.set("cor", slug); return u.pathname + u.search; };
+    colorList.querySelectorAll("li + li").forEach(li => li.remove());
+    for (const c of cores) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = pageUrl(c.slug);
+      a.rel = "nofollow";
+      a.dataset.cardText = "cor";
+      a.dataset.value = c.slug;
+      const dot = document.createElement("span");
+      dot.className = "cg-dot";
+      dot.style.setProperty("--dot", c.hex);
+      dot.setAttribute("aria-hidden", "true");
+      const ratio = document.createElement("small");
+      ratio.textContent = `${String(c.ratio.toFixed(1)).replace(".", ",")} : 1`;
+      a.append(dot, `${c.nome} `, ratio);
+      li.append(a);
+      colorList.append(li);
+    }
+    const current = colorList.querySelector(`[data-value="${state.cor}"]`) || colorList.querySelector('[data-value="auto"]');
+    colorList.querySelectorAll("a").forEach(a => a.removeAttribute("aria-current"));
+    current.setAttribute("aria-current", "true");
+    if (hiddenColors) {
+      hiddenColors.hidden = !escondidas.length;
+      hiddenColors.textContent = escondidas.length ? `Escondidas neste fundo: ${escondidas.join(", ")}.` : "";
+    }
+  }
+
+  // Assinatura: aplica sozinha quando a pessoa para de digitar (o botão só aparece sem JavaScript).
+  const signForm = root.querySelector("[data-card-sign]");
+  const signInput = root.querySelector("[data-card-sign-input]");
+  const signCount = root.querySelector("[data-card-sign-count]");
+  let signTimer = 0;
+  let signTracked = false;
+  const applySign = () => {
+    clearTimeout(signTimer);
+    const typed = signInput.value.replace(/\s+/g, " ").trim();
+    if (typed === state.assinatura) return;
+    state.assinatura = typed;
+    if (!signTracked && typed) { track("texto", "assinatura:on"); signTracked = true; }
+    show(500, true);
+  };
+  if (signInput) {
+    signInput.addEventListener("input", () => {
+      signCount.textContent = `${signInput.value.length} de ${signInput.maxLength}`;
+      clearTimeout(signTimer);
+      signTimer = setTimeout(applySign, 900);
+    });
+    signInput.addEventListener("blur", applySign);
+    signForm.addEventListener("submit", event => { event.preventDefault(); applySign(); });
+  }
 
   // Abas: setas trocam de aba (padrão ARIA de abas); sem JavaScript todas as partes aparecem.
   const tabs = Array.from(root.querySelectorAll("[data-card-tab]"));

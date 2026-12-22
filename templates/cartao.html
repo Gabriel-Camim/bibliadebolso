@@ -14,7 +14,9 @@
 
 <div class="cg" data-card-gen data-base="{{ image_base }}" data-versao="{{ versao }}" data-estilo="{{ estilo }}" data-formato="{{ formato }}"
      data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
-     data-variacoes="{{ variacoes }}" data-letra="{{ opts.letra }}" data-tamanho="{{ opts.tamanho }}" data-alinhar="{{ opts.alinhar }}">
+     data-variacoes="{{ variacoes }}" data-letra="{{ opts.letra }}" data-tamanho="{{ opts.tamanho }}" data-alinhar="{{ opts.alinhar }}"
+     data-cor="{{ opts.cor }}" data-marca="{{ opts.marca }}" data-destaque="{{ opts.destaque|join(',') }}" data-assinatura="{{ opts.assinatura }}"
+     data-max-destaques="{{ max_destaques }}">
   <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
@@ -69,8 +71,43 @@
                {% if slug == opts.alinhar %}aria-current="true"{% endif %}><span class="cg-align cg-align-{{ slug }}" aria-hidden="true"><i></i><i></i><i></i></span>{{ nome }}</a></li>
         {% endfor %}
       </ul>
+      <p class="cg-styles-label">Destacar palavras</p>
+      <p class="cg-note cg-tight">Toque nas palavras (até {{ max_destaques }}).</p>
+      <ul class="cg-words" data-card-words>
+        {% for word in words %}{% set on = loop.index0 in opts.destaque %}
+        <li><a href="{{ link(destaque=(opts.destaque|reject('equalto', loop.index0)|list) if on else (opts.destaque + [loop.index0])) }}" rel="nofollow"
+               data-card-word="{{ loop.index0 }}" aria-pressed="{{ 'true' if on else 'false' }}"
+               {% if not on and opts.destaque|length >= max_destaques %}aria-disabled="true"{% endif %}>{{ word }}</a></li>{% endfor %}
+      </ul>
+      <ul class="cg-marks" data-card-marks {% if not opts.destaque %}hidden{% endif %}>
+        {% for slug, nome in marcas.items() %}
+        <li><a href="{{ link(marca=slug) }}" rel="nofollow" data-card-text="marca" data-value="{{ slug }}"
+               {% if slug == opts.marca %}aria-current="true"{% endif %}><span class="cg-mark cg-mark-{{ slug }}" aria-hidden="true">ab</span>{{ nome }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-styles-label">Cor da letra</p>
+      <p class="cg-note cg-tight">Só aparecem as cores que ficam legíveis neste fundo (4,5 para 1 ou mais).</p>
+      <ul class="cg-colors" data-card-colors>
+        <li><a href="{{ link(cor='auto') }}" rel="nofollow" data-card-text="cor" data-value="auto" {% if opts.cor == 'auto' %}aria-current="true"{% endif %}>
+          <span class="cg-dot cg-dot-auto" aria-hidden="true"></span>Automática</a></li>
+        {% for c in cores %}
+        <li><a href="{{ link(cor=c.slug) }}" rel="nofollow" data-card-text="cor" data-value="{{ c.slug }}" {% if opts.cor == c.slug %}aria-current="true"{% endif %}>
+          <span class="cg-dot" style="--dot:{{ c.hex }}" aria-hidden="true"></span>{{ c.nome }} <small>{{ '%.1f'|format(c.ratio)|replace('.', ',') }} : 1</small></a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-note" data-card-hidden-colors {% if not hidden_colors %}hidden{% endif %}>Escondidas neste fundo: {{ hidden_colors|join(', ') }}.</p>
+      <form class="cg-sign" method="get" action="{{ url_for('cartao.page', verse_id=verse.id) }}" data-card-sign>
+        <label class="cg-styles-label" for="cg-sign">Assinatura (opcional)</label>
+        <p class="cg-note cg-tight" id="cg-sign-help">Sai pequena, na letra Manuscrita. Sem links nem telefone.</p>
+        {% for key, value in request.args.items() if key != 'assinatura' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <div class="cg-sign-row">
+          <input id="cg-sign" name="assinatura" type="text" maxlength="{{ assinatura_max }}" value="{{ opts.assinatura }}"
+                 autocomplete="off" placeholder="Com carinho, Ana" aria-describedby="cg-sign-help cg-sign-count" data-card-sign-input>
+          <button class="button secondary small" type="submit">Pôr no cartão</button>
+        </div>
+        <p class="cg-note cg-tight" id="cg-sign-count" data-card-sign-count>{{ opts.assinatura|length }} de {{ assinatura_max }}</p>
+      </form>
     </section>
-
     <nav class="cg-panel cg-styles" id="cg-panel-fundo" role="tabpanel" aria-labelledby="cg-tab-fundo" aria-label="Fundo do cartão" data-card-panel="fundo">
       <p class="cg-styles-label">Fundo</p>
       {% for title, group in style_groups %}
