@@ -351,6 +351,8 @@ if (draw) {
       if (noteLink) noteLink.href = verse.annotate_url;
       const giftLink = document.querySelector("#gift-link");
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
+      const cardLink = document.querySelector("#card-link");
+      if (cardLink && verse.card_url) cardLink.href = verse.card_url;
       const communityLink = document.querySelector("#community-link");
       if (communityLink) communityLink.href = "/comunidade?versiculo=" + verse.verse_id + "#publicar";
       const storyLink = document.querySelector("#story-link");

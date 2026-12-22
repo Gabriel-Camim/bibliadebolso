@@ -457,6 +457,7 @@ def create_app(config=None):
                        bible_url=url_for("bible.locate", verse_id=verse["id"]),
                        annotate_url=url_for("bible.annotate", verse_id=verse["id"]),
                        gift_url=url_for("gifts.create", v=verse["id"]),
+                       card_url=url_for("cartao.page", verse_id=verse["id"]),
                        study_url=url_for("study.start", verse_id=verse["id"]))
 
     @app.get("/sobre")
