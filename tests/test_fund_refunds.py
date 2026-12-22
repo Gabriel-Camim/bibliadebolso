@@ -66,7 +66,8 @@ class RefundBase(GiveBase):
         return self.cx(kind, self.dispute_obj(token, **kw), created=created)
 
     def church_refund(self, cid, token, client=None, valor="", motivo="Contribuição repetida por engano", expect=303):
-        r = (client or self.beto).post(f"/campanhas/{cid}/reembolsar/{token}", data={"csrf_token": "tok", "valor": valor, "motivo": motivo})
+        receipt = self.row(token)["receipt_no"]                              # a tesouraria age pelo número do recibo
+        r = (client or self.beto).post(f"/campanhas/{cid}/reembolsar/{receipt}", data={"csrf_token": "tok", "valor": valor, "motivo": motivo})
         self.assertEqual(r.status_code, expect)
         return r
 
@@ -163,7 +164,7 @@ class ChurchRefundTest(RefundBase):
         for client in (self.visitor, self.caio, self.owner):
             with self.subTest(client=client):
                 self.assertEqual(self.treasury(cid, client)[0].status_code, 404)
-                self.assertEqual(client.post(f"/campanhas/{cid}/reembolsar/{token}", data={"csrf_token": "tok", "motivo": "Contribuição repetida"}).status_code, 404)
+                self.assertEqual(client.post(f"/campanhas/{cid}/reembolsar/{self.row(token)['receipt_no']}", data={"csrf_token": "tok", "motivo": "Contribuição repetida"}).status_code, 404)
         self.run_sql("INSERT INTO staff_roles(group_id,name,perms,created) VALUES(?,?,?,0)", (self.gid, "Só arrecadação", "arrecadacao"))
         self.run_sql("""INSERT INTO staff_members(group_id,user_id,role_id,status,invited_by,created)
                         SELECT ?,4,id,'ativo',2,0 FROM staff_roles WHERE group_id=? AND name='Só arrecadação'""", (self.gid, self.gid))
@@ -171,7 +172,7 @@ class ChurchRefundTest(RefundBase):
         self.assertEqual(self.treasury(cid, self.caio)[0].status_code, 404)
         self.assertEqual(self.refund_calls(), [])
         other = self.new_draft()
-        self.assertEqual(self.beto.post(f"/campanhas/{other}/reembolsar/{token}", data={"csrf_token": "tok", "motivo": "Contribuição repetida"}).status_code, 404)
+        self.assertEqual(self.beto.post(f"/campanhas/{other}/reembolsar/{self.row(token)['receipt_no']}", data={"csrf_token": "tok", "motivo": "Contribuição repetida"}).status_code, 404)
         r, html = self.treasury(cid, self.ana)
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.headers["X-Robots-Tag"], "noindex")
@@ -631,3 +632,161 @@ class TotalsTest(RefundBase):
         ledger = self.treasury(cid)[1]
         self.assertIn("Pagamentos confirmados (3)", ledger)
         self.assertIn("Reembolsado (1)", ledger)
+
+
+class CodeStaysWithTheDonorTest(RefundBase):
+    """O código da contribuição abre o recibo sem conta (com o e-mail e o primeiro nome de quem contribuiu). Ele nunca vai para a
+    tesouraria, para o /ademir nem para os avisos da equipe: lá a contribuição é o número do recibo, dentro da campanha."""
+
+    def team_mails(self):
+        return [m for m in self.mails if m[0] != "marta@example.invalid"]
+
+    def test_treasury_admin_and_team_notices_never_show_the_code(self):
+        cid = self.opened()
+        asked = self.paid(cid)
+        disputed = self.paid(cid, meio="card")
+        refunded = self.paid(cid, client=self.caio, valor="outro", outro="600,00", meio="card")
+        tokens = (asked, disputed, refunded)
+        self.mails.clear()
+        self.ask_refund(asked)
+        self.run_sql("UPDATE fund_refund_requests SET due_at=? WHERE donation_id=?", (int(time.time()) - 10, asked))
+        self.dispute(disputed)
+        self.church_refund(cid, refunded, valor="550,00")                     # reembolso grande: avisa a responsável
+        self.tick()
+        r, html = self.treasury(cid)
+        admin = self.owner.get("/ademir/arrecadacao/reembolsos").get_data(as_text=True)
+        self.assertIn("Pedido de reembolso de R$ 50,00:", html)
+        self.assertIn("Contestação de R$ 50,00", html)
+        self.assertIn(self.row(refunded)["receipt_no"], html)
+        self.assertIn("Sem resposta da igreja desde", admin)
+        self.assertIn(self.row(asked)["receipt_no"], admin)
+        team = self.team_mails()
+        self.assertTrue(any(m[1].startswith("Pedido de reembolso") for m in team))
+        self.assertTrue(any(m[1].startswith("Contestação de cartão") for m in team))
+        self.assertTrue(any(m[1].startswith("Reembolso de R$ 550,00") for m in team))
+        notices = " ".join(r["text"] for r in self.query("SELECT text FROM notify_outbox"))
+        audit = " ".join(r["detail_json"] for r in self.query("SELECT detail_json FROM fund_audit"))
+        bell = " ".join(str(r["ref"]) for r in self.query("SELECT ref FROM notifications WHERE user_id IN (1,2,3)"))
+        for token in tokens:
+            for where, text in (("tesouraria", html), ("ademir", admin), ("aviso", notices), ("registro", audit), ("sino", bell),
+                                *((f"e-mail {m[0]}", m[2]) for m in team)):
+                with self.subTest(token=token[:4], where=where):
+                    self.assertNotIn(token[:8], text)
+
+    def test_refund_by_receipt_number_inside_the_campaign(self):
+        cid = self.opened()
+        token = self.paid(cid)
+        theirs = self.paid(cid)
+        other = self.new_draft()                                              # outra campanha da mesma igreja
+        self.run_sql("UPDATE fund_donations SET campaign_id=? WHERE id=?", (other, theirs))
+        receipt = self.row(token)["receipt_no"]
+        # o código não serve mais de identificador para a tesouraria
+        self.assertEqual(self.beto.post(f"/campanhas/{cid}/reembolsar/{token}", data={"csrf_token": "tok", "valor": "10,00",
+                                                                                        "motivo": "Contribuição repetida"}).status_code, 404)
+        # recibo de outra campanha (mesma igreja), pela tela desta: 404 e nada na Stripe
+        self.assertEqual(self.beto.post(f"/campanhas/{cid}/reembolsar/{self.row(theirs)['receipt_no']}",
+                                        data={"csrf_token": "tok", "valor": "10,00", "motivo": "Contribuição repetida"}).status_code, 404)
+        self.assertEqual(self.beto.post(f"/campanhas/{cid}/reembolsar/BB-TESTE-0-2026-999999",
+                                        data={"csrf_token": "tok", "valor": "10,00", "motivo": "Contribuição repetida"}).status_code, 404)
+        self.assertEqual(self.refund_calls(), [])
+        r = self.church_refund(cid, token, valor="10,00")
+        self.assertTrue(r.headers["Location"].endswith(f"/campanhas/{cid}/contribuicoes#d-{receipt}"))
+        self.assertEqual(self.refund_calls()[-1]["fields"]["amount"], "1000")
+        self.assertEqual(self.row(token)["refunded_cents"], 1000)
+        self.assertEqual(self.row(theirs)["refunded_cents"], 0)
+        html = self.treasury(cid)[1]
+        self.assertIn(f'action="/campanhas/{cid}/reembolsar/{receipt}"', html)
+        self.assertIn(f'id="d-{receipt}"', html)
+
+
+class MailRetryTest(RefundBase):
+    """O sino é gravado com o aviso; o e-mail que não saiu fica na fila e sai depois, uma vez só."""
+
+    def failing(self, who=None):
+        """_send_mail que falha (para todos ou só para `who`) e guarda o que saiu."""
+        def send(to, subject, text):
+            if who is None or to == who:
+                return False
+            self.mails.append((to, subject, text))
+            return True
+        return patch("fund_sign._send_mail", side_effect=send)
+
+    def of(self, start):
+        return sorted(m[0] for m in self.mails if m[1].startswith(start))
+
+    def test_dispute_mail_that_failed_goes_out_with_the_scheduler_once(self):
+        cid = self.opened()
+        token = self.paid(cid, meio="card")
+        self.mails.clear()
+        with self.failing():
+            self.assertEqual(self.dispute(token), 204)
+            self.tick()
+        for uid in (2, 3):
+            self.assertEqual(self.notes(uid).count("campanha_contestacao"), 1)
+        self.assertEqual(self.adj("dp_1")["told"], 1)
+        self.assertEqual(self.of("Contestação de cartão"), [])
+        self.assertEqual(self.tick()["fila"], 2)                              # o agendador manda o que falhou
+        self.assertEqual(self.of("Contestação de cartão"), ["ana@example.invalid", "beto@example.invalid"])
+        self.tick()
+        self.dispute(token, "charge.dispute.updated", int(time.time()) + 5, status="under_review")
+        self.flush()
+        self.assertEqual(self.of("Contestação de cartão"), ["ana@example.invalid", "beto@example.invalid"])
+        for uid in (2, 3):
+            self.assertEqual(self.notes(uid).count("campanha_contestacao"), 1)
+
+    def test_only_the_person_whose_mail_failed_gets_it_again(self):
+        cid = self.opened()
+        token = self.paid(cid, meio="card")
+        self.mails.clear()
+        with self.failing("beto@example.invalid"):
+            self.dispute(token)
+        self.assertEqual(self.of("Contestação de cartão"), ["ana@example.invalid"])
+        self.tick()
+        self.tick()
+        self.assertEqual(self.of("Contestação de cartão"), ["ana@example.invalid", "beto@example.invalid"])
+
+    def test_request_refusal_and_big_refund_mails_are_tried_again(self):
+        cid = self.opened()
+        token = self.paid(cid, client=self.caio, valor="outro", outro="600,00", meio="card")
+        self.mails.clear()
+        with self.failing():
+            self.assertEqual(self.ask_refund(token, client=self.caio).status_code, 303)
+            req = self.request_row(token)
+            self.beto.post(f"/campanhas/{cid}/pedidos/{req['id']}", data={"csrf_token": "tok", "acao": "recusar",
+                                                                          "motivo": "A contribuição já foi usada na compra das telhas."})
+            self.church_refund(cid, token, valor="550,00")
+        self.assertEqual(self.request_row(token)["status"], "recusado")
+        self.assertEqual(self.mails, [])
+        self.tick()
+        self.tick()
+        self.assertEqual(self.of("Pedido de reembolso"), ["ana@example.invalid", "beto@example.invalid"])
+        self.assertEqual(self.of("Resposta ao seu pedido"), ["marta@example.invalid"])
+        self.assertEqual(self.of("Reembolso de R$ 550,00"), ["ana@example.invalid"])
+
+    def test_mail_that_never_goes_out_stops_after_the_window(self):
+        cid = self.opened()
+        token = self.paid(cid, meio="card")
+        with self.failing():
+            self.dispute(token)
+        self.run_sql("UPDATE fund_mail_out SET created=created-?", ((frf.MAIL_DAYS + 1) * 86400,))
+        self.mails.clear()
+        self.assertEqual(self.tick()["fila"], 0)
+        self.assertEqual(self.mails, [])
+
+    def test_two_senders_at_once_send_once(self):
+        cid = self.opened()
+        token = self.paid(cid, meio="card")
+        with self.failing():
+            self.dispute(token)
+        self.mails.clear()
+        inner = []
+
+        def send(to, subject, text):
+            if not inner:                                       # enquanto o primeiro manda, outro agendador roda
+                inner.append(1)
+                self.tick()
+            self.mails.append((to, subject, text))
+            return True
+        with patch("fund_sign._send_mail", side_effect=send):
+            self.tick()
+        self.assertEqual(self.of("Contestação de cartão"), ["ana@example.invalid", "beto@example.invalid"])

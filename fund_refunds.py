@@ -23,12 +23,18 @@ O que existe nesta etapa
     contestação perdida (fee_dispute_lost) devolvem a taxa pelo site (application_fees/<id>/refunds), na proporção, depois
     de gravar (fee_back_state 'due' → 'done'); o agendador tenta de novo o que falhou.
   - Avisos: e-mail a quem contribuiu quando o reembolso sai (e quando o pedido é recusado, com o motivo); sino e e-mail à
-    tesouraria quando chega pedido ou contestação; WhatsApp ao dono do site em contestação e pedido sem resposta. Para a
-    igreja, nos avisos, nem valor individual nem e-mail de quem contribuiu: o valor aparece só na tela da tesouraria
-    (seção 5 da proposta: a tesouraria vê as contribuições), e o e-mail de quem contribuiu nunca.
+    tesouraria quando chega pedido ou contestação; WhatsApp ao dono do site em contestação e pedido sem resposta. O sino é
+    gravado na transação do que aconteceu; os e-mails da tesouraria, do responsável pela página e da recusa entram na fila
+    fund_mail_out na mesma transação, um por destinatário, e saem depois. O que falhou sai de novo em flush() e no agendador,
+    por até MAIL_DAYS dias; o que já saiu não sai de novo. Para a igreja, nos avisos, nem valor individual nem e-mail de quem
+    contribuiu: o valor aparece só na tela da tesouraria (seção 5 da proposta: a tesouraria vê as contribuições), e o e-mail
+    de quem contribuiu nunca.
+  - O código da contribuição (o endereço do recibo, que abre sem conta) fica só com quem contribuiu. A tesouraria e o
+    /ademir identificam a contribuição pelo número do recibo, dentro da campanha (/campanhas/<id>/reembolsar/<recibo>).
 
 Valores em centavos; instantes em segundos UTC.
 """
+import hashlib
 import json
 import re
 import sqlite3
@@ -59,6 +65,9 @@ REQUEST_DAYS = 90          # [Stripe] o Pix aceita devolução por até 90 dias;
 REASON_MIN, REASON_MAX = 10, 500
 BIG_REFUND = 50_000        # reembolso acima de R$ 500 avisa o responsável pela página (seção 4.4)
 LIST_MAX = 60
+MAIL_DAYS = 7              # um e-mail que não saiu é tentado de novo por até 7 dias
+MAIL_TRIES = 100
+MAIL_CLAIM = 600           # reserva de envio que ficou presa (processo caiu no meio) vale de novo depois de 10 minutos
 SOURCES = ("igreja", "dono", "pedido", "stripe")
 SOURCE_TEXT = {"igreja": "pela tesouraria", "pedido": "a pedido de quem contribuiu", "dono": "pela Bíblia de Bolso",
                "stripe": "no painel da Stripe"}
@@ -100,6 +109,14 @@ def init(db):
         CREATE UNIQUE INDEX IF NOT EXISTS fund_refund_requests_open ON fund_refund_requests(donation_id) WHERE status='aberto';
         CREATE INDEX IF NOT EXISTS fund_refund_requests_campaign ON fund_refund_requests(campaign_id, status);
         CREATE INDEX IF NOT EXISTS fund_refund_requests_due ON fund_refund_requests(status, due_at);
+        -- E-mails dos avisos, um por destinatário (key diz de qual aviso). Entra na mesma transação do aviso e sai depois;
+        -- claimed_at reserva o envio, sent_at marca o que saiu. O que falhou sai de novo (flush, agendador).
+        CREATE TABLE IF NOT EXISTS fund_mail_out (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, key TEXT NOT NULL, email TEXT NOT NULL, subject TEXT NOT NULL, body TEXT NOT NULL,
+            created INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, claimed_at INTEGER, sent_at INTEGER,
+            UNIQUE(key, email)
+        );
+        CREATE INDEX IF NOT EXISTS fund_mail_out_pending ON fund_mail_out(sent_at, created);
     """)
     have = {r[1] for r in db.execute("PRAGMA table_info(fund_donations)")}
     if "charge_id" not in have:
@@ -424,7 +441,7 @@ def refund(db, row, amount, reason, actor, source="igreja", forced=False):
     tries = db.execute("SELECT count(*) FROM fund_adjustments WHERE donation_id=? AND kind='refund'", (row["id"],)).fetchone()[0]
     now = _now()
     if row["simulated"]:
-        result = {"id": f"sim_{row['id'][:12]}_{tries}", "amount": amount, "status": "succeeded", "created": now,
+        result = {"id": f"sim_{_sim_key(row)}_{tries}", "amount": amount, "status": "succeeded", "created": now,
                   "metadata": {"fund_donation": row["id"], "fund_source": source, "fund_fee": "1" if fee_back else "0"}}
     else:
         if not row["payment_intent"]:
@@ -453,14 +470,14 @@ def refund(db, row, amount, reason, actor, source="igreja", forced=False):
                    (reason, actor["id"] if actor else None, source, int(forced), result["id"]))
         recompute(db, row["id"])
         fundraising.audit(db, actor, "reembolso_forcado" if forced else "reembolso",
-                          {"donation": row["id"][:8], "amount": amount, "refund": result["id"], "source": source, "reason": reason},
+                          {"recibo": row["receipt_no"], "amount": amount, "refund": result["id"], "source": source, "reason": reason},
                           group_id=row["group_id"], campaign_id=row["campaign_id"])
         if source != "dono":
             staff.log(db, row["group_id"], actor, "arrecadacao_reembolso", row["campaign_title"][:80])
-    if amount > BIG_REFUND and source != "dono":
-        _mail_page_owner(db, row, actor, amount)
+        if amount > BIG_REFUND and source != "dono":
+            _mail_page_owner(db, row, actor, amount, result["id"])
     try:
-        flush(db)                     # o e-mail a quem contribuiu, quando a Stripe já confirmou
+        flush(db)                     # o e-mail a quem contribuiu, quando a Stripe já confirmou, e a fila de e-mails
     except Exception:
         current_app.logger.warning("Falha ao enviar os avisos de reembolso.")
     status = result.get("status")
@@ -468,18 +485,21 @@ def refund(db, row, amount, reason, actor, source="igreja", forced=False):
             else "Reembolso pedido. O valor sai do total quando a Stripe confirmar."), result["id"]
 
 
-def _mail_page_owner(db, row, actor, amount):
+def _mail_page_owner(db, row, actor, amount, adjustment_id):
     """Mudança sensível (seção 4.4): reembolso acima de R$ 500 avisa o responsável pela página, mesmo que outra pessoa o
-    tenha feito. O responsável é da tesouraria: o valor pode ir."""
+    tenha feito. O responsável é da tesouraria: o valor pode ir. Dentro da transação do reembolso: entra na fila."""
     import fund_connect
     who = fund_connect._owner(db, row["group_id"])
     if not who or (actor and who["owner_id"] == actor["id"]):
         return
     by = fund_give.first_name((actor or {}).get("name") or "") or "Alguém da tesouraria"
-    fund_connect.mail_owner(db, row["group_id"], f"Reembolso de {money(amount)} na campanha {row['campaign_title'][:60]}",
-                            [f"{by} reembolsou {money(amount)} de uma contribuição da campanha “{row['campaign_title']}”.",
-                             "Você recebe este aviso porque reembolsos acima de R$ 500 sempre avisam o responsável pela página.",
-                             f"Veja as contribuições: {fund_sign._base_url()}{url_for('fund_refunds.treasury', cid=row['campaign_id'])}"])
+    found = fund_connect.owner_mail(db, row["group_id"], [
+        f"{by} reembolsou {money(amount)} de uma contribuição da campanha “{row['campaign_title']}”.",
+        "Você recebe este aviso porque reembolsos acima de R$ 500 sempre avisam o responsável pela página.",
+        f"Veja as contribuições: {_treasury_url(row['campaign_id'])}"])
+    if found:
+        queue_mail(db, f"reembolso-grande-{adjustment_id}", found[0],
+                   f"Reembolso de {money(amount)} na campanha {row['campaign_title'][:60]}", found[1])
 
 
 # ───────── pedido de quem contribuiu
@@ -539,19 +559,21 @@ def ask(token):
     days = _rules(db, row["campaign_id"]).get("refund_reply_days") or 7
     try:
         with db:
-            db.execute("""INSERT INTO fund_refund_requests(donation_id,campaign_id,group_id,reason,created,due_at)
-                          VALUES(?,?,?,?,?,?)""", (row["id"], row["campaign_id"], row["group_id"], reason, now, now + days * 86400))
+            rid = db.execute("""INSERT INTO fund_refund_requests(donation_id,campaign_id,group_id,reason,created,due_at)
+                                VALUES(?,?,?,?,?,?)""", (row["id"], row["campaign_id"], row["group_id"], reason, now,
+                                                         now + days * 86400)).lastrowid
+            _mail_treasury(db, row, "pedido", key=f"pedido-{rid}")
             import friends
             for uid in staff.holders(db, row["group_id"], "tesouraria"):
                 friends.notify(db, uid, "campanha_reembolso_pedido", None, row["campaign_id"])
-            fundraising.audit(db, None, "reembolso_pedido", {"donation": row["id"][:8]}, group_id=row["group_id"],
+            fundraising.audit(db, None, "reembolso_pedido", {"recibo": row["receipt_no"]}, group_id=row["group_id"],
                               campaign_id=row["campaign_id"])
     except Exception as error:          # dois envios ao mesmo tempo: o índice deixa um só pedido aberto
         if "UNIQUE" not in str(error):
             raise
         flash("Já existe um pedido de reembolso desta contribuição.")
         return redirect(back, code=303)
-    _mail_treasury(db, row, "pedido")
+    _send_soon(db)
     flash(f"Pedido enviado. A igreja tem até {when(now + days * 86400, '%d/%m/%Y')} para responder. Você recebe a resposta por e-mail.")
     return redirect(back, code=303)
 
@@ -591,9 +613,10 @@ def decide(db, req, action, reason, actor, as_owner=False):
                               group_id=req["group_id"], campaign_id=req["campaign_id"])
             if not as_owner:
                 staff.log(db, req["group_id"], actor, "arrecadacao_pedido_recusado", row["campaign_title"][:80])
+            _mail_refused(db, row, reason, as_owner, f"recusa-{req['id']}")
     if not done:
         raise Refused("Este pedido já foi respondido.")
-    _mail_refused(db, row, reason, as_owner)
+    _send_soon(db)
     return "Pedido recusado. Quem pediu recebe o motivo por e-mail."
 
 
@@ -609,9 +632,10 @@ def _people(db, ids):
     return db.execute(f"SELECT id, email, name FROM users WHERE id IN ({marks})", tuple(ids)).fetchall()
 
 
-def _mail_treasury(db, row, what, due_by=None):
-    """E-mail à tesouraria (e, na contestação, ao responsável pela página, que é da tesouraria): sem valor e sem o e-mail de
-    quem contribuiu. O valor está na tela da tesouraria."""
+def _mail_treasury(db, row, what, due_by=None, *, key):
+    """E-mail à tesouraria (e, na contestação, ao responsável pela página, que é da tesouraria): sem valor, sem o e-mail e sem
+    o código de quem contribuiu. O valor está na tela da tesouraria. Dentro da transação do aviso: entra na fila, um por
+    pessoa, com a chave do aviso (o mesmo aviso não entra duas vezes)."""
     title = row["campaign_title"]
     if what == "pedido":
         days = _rules(db, row["campaign_id"]).get("refund_reply_days") or 7
@@ -632,7 +656,7 @@ def _mail_treasury(db, row, what, due_by=None):
     for p in _people(db, staff.holders(db, row["group_id"], "tesouraria")):
         if fund_sign.email_ok(p["email"]):
             hello = f"Olá, {fund_give.first_name(p['name'])}." if fund_give.first_name(p["name"]) else "Olá."
-            fund_sign._send_mail(p["email"], subject, "\n\n".join([hello] + lines + ["Bíblia de Bolso"]))
+            queue_mail(db, key, p["email"], subject, "\n\n".join([hello] + lines + ["Bíblia de Bolso"]))
 
 
 def _church_of(row):
@@ -654,7 +678,8 @@ def refund_mail(db, row, adj):
     return f"Reembolso da sua contribuição: {row['campaign_title'][:60]}", "\n\n".join(lines)
 
 
-def _mail_refused(db, row, reason, as_owner):
+def _mail_refused(db, row, reason, as_owner, key):
+    """A recusa, com o motivo, para quem contribuiu. Dentro da transação da recusa: entra na fila."""
     if not row["email"] or row["simulated"]:
         return
     hello = f"Olá, {fund_give.first_name(row['name'])}." if fund_give.first_name(row["name"]) else "Olá."
@@ -662,14 +687,56 @@ def _mail_refused(db, row, reason, as_owner):
     body = "\n\n".join([hello, f"{who} o seu pedido de reembolso da contribuição para a campanha “{row['campaign_title']}” "
                         f"(recibo {row['receipt_no']}) e não vai devolver o valor.", f"Motivo: {reason}",
                         f"Veja o recibo: {fund_sign._base_url()}{url_for('fund_give.receipt', token=row['id'])}", "Bíblia de Bolso"])
-    fund_sign._send_mail(row["email"], f"Resposta ao seu pedido de reembolso: {row['campaign_title'][:50]}", body)
+    queue_mail(db, key, row["email"], f"Resposta ao seu pedido de reembolso: {row['campaign_title'][:50]}", body)
+
+
+def queue_mail(db, key, email, subject, body):
+    """Põe um e-mail na fila (dentro da transação do aviso). A mesma chave para a mesma pessoa entra uma vez só."""
+    db.execute("INSERT OR IGNORE INTO fund_mail_out(key, email, subject, body, created) VALUES(?,?,?,?,?)",
+               (key[:120], email, subject[:200], body, _now()))
+
+
+def send_mail_queue(db, limit=40, now=None):
+    """Fora de transação: manda o que está na fila e ainda não saiu. Reserva cada um antes de mandar (dois envios ao mesmo
+    tempo não mandam duas vezes); falha devolve a reserva, e o e-mail sai na próxima vez. Devolve quantos saíram."""
+    now = now or _now()
+    sent = 0
+    for m in db.execute("""SELECT * FROM fund_mail_out WHERE sent_at IS NULL AND created>? AND tries<?
+                           AND (claimed_at IS NULL OR claimed_at<?) ORDER BY id LIMIT ?""",
+                        (now - MAIL_DAYS * 86400, MAIL_TRIES, now - MAIL_CLAIM, limit)).fetchall():
+        with db:
+            if not db.execute("""UPDATE fund_mail_out SET claimed_at=?, tries=tries+1 WHERE id=? AND sent_at IS NULL
+                                 AND (claimed_at IS NULL OR claimed_at<?)""", (now, m["id"], now - MAIL_CLAIM)).rowcount:
+                continue
+        try:
+            ok = bool(fund_sign._send_mail(m["email"], m["subject"], m["body"]))
+        except Exception:
+            ok = False
+        if not ok:
+            current_app.logger.warning("E-mail de aviso da arrecadação não saiu (%s); fica para a próxima vez.", m["key"].split("-")[0])
+        with db:
+            if ok:
+                db.execute("UPDATE fund_mail_out SET sent_at=?, claimed_at=NULL WHERE id=?", (_now(), m["id"]))
+            else:
+                db.execute("UPDATE fund_mail_out SET claimed_at=NULL WHERE id=?", (m["id"],))
+        sent += ok
+    return sent
+
+
+def _send_soon(db):
+    """Depois de gravar um aviso: tenta mandar a fila já. Se falhar, o agendador manda depois."""
+    try:
+        send_mail_queue(db)
+    except Exception:
+        current_app.logger.warning("Falha ao enviar a fila de e-mails da arrecadação.")
 
 
 def flush(db=None):
     """Depois de gravar: e-mail a quem contribuiu pelos reembolsos confirmados, sino e e-mail à tesouraria pelas contestações
-    novas, a taxa do site que volta para a igreja. Reserva antes de enviar; falha devolve a reserva. Devolve o que fez."""
+    novas, a fila de e-mails (o que falhou antes sai de novo), a taxa do site que volta para a igreja. Reserva antes de
+    enviar; falha devolve a reserva. Devolve o que fez."""
     db = db or get_db()
-    out = {"emails": 0, "contestacoes": 0, "taxas": 0}
+    out = {"emails": 0, "contestacoes": 0, "taxas": 0, "fila": 0}
     import friends
     import notify
     for adj in db.execute("""SELECT a.*, d.email, d.simulated FROM fund_adjustments a JOIN fund_donations d ON d.id=a.donation_id
@@ -712,8 +779,10 @@ def flush(db=None):
                 friends.notify(db, uid, "campanha_contestacao", None, row["campaign_id"])
             notify.queue(db, "campanha_contestacao", f"Contestação de {money(adj['gross'])} numa contribuição da campanha "
                          f"“{row['campaign_title'][:80]}”, da {row['church_name'][:60]}.")
+            # O e-mail entra na fila na mesma transação do sino: se não sair agora, sai na próxima vez (há prazo para responder).
+            _mail_treasury(db, row, "contestacao", adj["due_by"], key=f"contestacao-{adj['id']}")
         out["contestacoes"] += 1
-        _mail_treasury(db, row, "contestacao", adj["due_by"])
+    out["fila"] = send_mail_queue(db)
     out["taxas"] = settle_fees(db)
     return out
 
@@ -792,6 +861,40 @@ def shown_name(row):
     return row["name"] if row["name_mode"] in ("igreja", "publico") and row["name"] else "Anônimo"
 
 
+# O código da contribuição (fund_donations.id) é a chave do recibo de quem contribuiu: quem o tem abre /contribuicao/<código>
+# sem conta e vê o e-mail e o primeiro nome. Ele nunca vai para a equipe da igreja nem para o /ademir. Lá, a contribuição é
+# identificada pelo número do recibo (único, nunca muda depois de dado), sempre junto com a campanha.
+STAFF_FIELDS = ("receipt_no", "campaign_id", "campaign_title", "church_name", "total_cents", "refunded_cents", "disputed_cents",
+                "method", "status", "paid_at", "charge_mode")
+
+
+def staff_view(row, **extra):
+    """A contribuição como a tesouraria e o dono do site a veem: sem o código, sem o e-mail e sem a conta de quem contribuiu;
+    o nome só quando a pessoa deixou."""
+    out = {k: row[k] for k in STAFF_FIELDS}
+    out["shown"] = shown_name(row)
+    out.update(extra)
+    return out
+
+
+def _staff_adj(row, **extra):
+    """Um movimento ou pedido sem a ligação com o código da contribuição."""
+    out = {k: row[k] for k in row.keys() if k != "donation_id"}
+    out.update(extra)
+    return out
+
+
+def _sim_key(row):
+    return hashlib.sha256(f"sim:{row['id']}".encode()).hexdigest()[:16]
+
+
+def _by_receipt(db, cid, receipt):
+    """A contribuição da campanha pelo número do recibo (o identificador da tesouraria), ou None."""
+    if not isinstance(receipt, str) or not re.fullmatch(r"[A-Z0-9-]{4,40}", receipt):
+        return None
+    return db.execute("SELECT * FROM fund_donations WHERE campaign_id=? AND receipt_no=?", (cid, receipt)).fetchone()
+
+
 def ledger(db, cid):
     """Os números da tesouraria: pagamentos confirmados, reembolsado, contestado e o que fica na campanha."""
     live = fund_give.live()
@@ -805,14 +908,13 @@ def ledger(db, cid):
 
 
 def _todo(db, cid, now):
-    disputes = [dict(a, d=dict(fund_give.donation(db, a["donation_id"]))) for a in db.execute(
+    disputes = [_staff_adj(a, d=staff_view(fund_give.donation(db, a["donation_id"]))) for a in db.execute(
         """SELECT a.* FROM fund_adjustments a JOIN fund_donations d ON d.id=a.donation_id WHERE d.campaign_id=? AND a.kind='dispute'
            AND a.status NOT IN ('won','lost','warning_closed') ORDER BY a.due_by IS NULL, a.due_by""", (cid,))]
-    asks = [dict(r, d=dict(fund_give.donation(db, r["donation_id"]))) for r in db.execute(
-        "SELECT * FROM fund_refund_requests WHERE campaign_id=? AND status='aberto' ORDER BY created", (cid,))]
-    for a in asks:
-        a["left"] = room(db, a["d"])
-        a["late"] = a["due_at"] <= now
+    asks = []
+    for r in db.execute("SELECT * FROM fund_refund_requests WHERE campaign_id=? AND status='aberto' ORDER BY created", (cid,)):
+        d = fund_give.donation(db, r["donation_id"])
+        asks.append(_staff_adj(r, d=staff_view(d), left=room(db, d), late=r["due_at"] <= now))
     return disputes, asks
 
 
@@ -834,20 +936,19 @@ def treasury(cid):
     if receipt:
         sql += " AND receipt_no LIKE ?"
         args.append(f"%{receipt.replace('%', '').replace('_', '')}%")
-    rows = [dict(r) for r in db.execute(sql + " ORDER BY paid_at DESC LIMIT ?", args + [LIST_MAX + 1])]
-    more = len(rows) > LIST_MAX
-    rows = rows[:LIST_MAX]
+    found = db.execute(sql + " ORDER BY paid_at DESC LIMIT ?", args + [LIST_MAX + 1]).fetchall()
+    more = len(found) > LIST_MAX
+    found = found[:LIST_MAX]
     moves = {}
-    if rows:
-        marks = ",".join("?" * len(rows))
-        for a in db.execute(f"SELECT * FROM fund_adjustments WHERE donation_id IN ({marks}) ORDER BY created", [r["id"] for r in rows]):
-            moves.setdefault(a["donation_id"], []).append(dict(a))
-    for r in rows:
-        r["moves"] = moves.get(r["id"], [])
-        r["left"] = room(db, r)
-        r["shown"] = shown_name(r)
-        r["dispute"] = next((m for m in r["moves"] if m["kind"] == "dispute" and m["status"] not in DISPUTE_FINAL
-                             and not m["status"].startswith("warning")), None)
+    if found:
+        marks = ",".join("?" * len(found))
+        for a in db.execute(f"SELECT * FROM fund_adjustments WHERE donation_id IN ({marks}) ORDER BY created", [r["id"] for r in found]):
+            moves.setdefault(a["donation_id"], []).append(_staff_adj(a))
+    rows = []
+    for r in found:
+        mine = moves.get(r["id"], [])
+        rows.append(staff_view(r, moves=mine, left=room(db, r), dispute=next(
+            (m for m in mine if m["kind"] == "dispute" and m["status"] not in DISPUTE_FINAL and not m["status"].startswith("warning")), None)))
     pol = _rules(db, cid)
     resp = current_app.make_response(render_template(
         "fund_refunds.html", camp=camp, g=g, rows=rows, more=more, receipt=receipt, disputes=disputes, asks=asks, totals=ledger(db, cid),
@@ -859,11 +960,12 @@ def treasury(cid):
     return resp
 
 
-@bp.post("/campanhas/<int:cid>/reembolsar/<token>")
-def church_refund(cid, token):
+@bp.post("/campanhas/<int:cid>/reembolsar/<receipt>")
+def church_refund(cid, receipt):
+    """Reembolso pela tesouraria. A contribuição vem pelo número do recibo, e precisa ser desta campanha."""
     db, user, camp, g = _treasury_or_404(cid)
-    row = fund_give.donation(db, token)
-    if row is None or row["campaign_id"] != cid:
+    row = _by_receipt(db, cid, receipt)
+    if row is None:
         abort(404)
     raw = (request.form.get("valor") or "").strip()
     cents = fundraising.parse_money(raw) if raw else room(db, row)
@@ -872,7 +974,7 @@ def church_refund(cid, token):
     except Refused as no:
         text = no.text
     flash(text)
-    return redirect(url_for("fund_refunds.treasury", cid=cid) + f"#d-{token[:10]}", code=303)
+    return redirect(url_for("fund_refunds.treasury", cid=cid) + f"#d-{row['receipt_no']}", code=303)
 
 
 @bp.post("/campanhas/<int:cid>/pedidos/<int:rid>")
@@ -907,10 +1009,11 @@ def admin_refunds():
         action = request.form.get("acao")
         if action == "lembrar":
             if req["status"] == "aberto":
-                _mail_treasury(db, fund_give.donation(db, req["donation_id"]), "pedido")
                 with db:
+                    _mail_treasury(db, fund_give.donation(db, req["donation_id"]), "pedido", key=f"lembrete-{req['id']}-{_now()}")
                     fundraising.audit(db, user, "reembolso_pedido_lembrete", {"request": req["id"]}, group_id=req["group_id"],
                                       campaign_id=req["campaign_id"])
+                _send_soon(db)
             flash("A tesouraria da igreja recebeu o lembrete por e-mail.")
         else:
             try:
@@ -923,13 +1026,13 @@ def admin_refunds():
     late = []
     for r in db.execute("""SELECT r.*, g.name AS g_name, g.slug AS g_slug FROM fund_refund_requests r LEFT JOIN groups g ON g.id=r.group_id
                            WHERE r.status='aberto' ORDER BY r.due_at""").fetchall():
-        d = dict(fund_give.donation(db, r["donation_id"]))
-        late.append(dict(r, d=d, left=room(db, d), late=r["due_at"] <= now))
-    disputes = [dict(a) for a in db.execute(
+        d = fund_give.donation(db, r["donation_id"])
+        late.append(_staff_adj(r, d=staff_view(d), left=room(db, d), late=r["due_at"] <= now))
+    disputes = [_staff_adj(a) for a in db.execute(
         """SELECT a.*, d.campaign_title, d.church_name, d.campaign_id, d.method, d.paid_at, d.livemode FROM fund_adjustments a
            JOIN fund_donations d ON d.id=a.donation_id WHERE a.kind='dispute' AND a.status NOT IN ('won','lost','warning_closed')
            AND d.livemode=? ORDER BY a.due_by IS NULL, a.due_by LIMIT 100""", (fund_give.live(),))]
-    recent = [dict(r) for r in db.execute(
+    recent = [_staff_adj(r) for r in db.execute(
         """SELECT a.*, d.campaign_title, d.church_name FROM fund_adjustments a JOIN fund_donations d ON d.id=a.donation_id
            WHERE a.kind='refund' AND d.livemode=? ORDER BY a.created DESC LIMIT 20""", (fund_give.live(),))]
     return render_template("admin_fund_refunds.html", subnav=fundraising.subnav("reembolsos"), late=late, disputes=disputes, recent=recent,
