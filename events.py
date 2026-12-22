@@ -306,18 +306,39 @@ def _upcoming(db, args):
     if limit_ts:
         sql += " AND e.starts_at < ?"
         params.append(limit_ts)
+    box = None
     try:
         w, s, e, n = (float(args[k]) for k in ("w", "s", "e", "n"))
         if all(map(math.isfinite, (w, s, e, n))):
+            box = (min(s, n), max(s, n), w, e)
+            # O banco traz o recorte com uma folga; quem decide se o evento entra é _in_box, logo abaixo.
             sql += " AND (e.online=1 OR (e.lat BETWEEN ? AND ?"
-            params += [min(s, n), max(s, n)]
+            params += [box[0] - BOX_PAD, box[1] + BOX_PAD]
             sql += (" AND e.lng BETWEEN ? AND ?))" if w <= e else " AND (e.lng >= ? OR e.lng <= ?)))")
-            params += [w, e]
+            params += [w - BOX_PAD, e + BOX_PAD]
     except (KeyError, ValueError):
         pass
     sql, params = _filters(sql, params, args)
     sql += " ORDER BY e.starts_at LIMIT 400"
-    return _by_place(db.execute(sql, params).fetchall(), args)[:200]
+    rows = db.execute(sql, params).fetchall()
+    if box:
+        rows = [r for r in rows if r["online"] or _in_box(_public_point(r, bool(r["exact"])), box)]
+    return _by_place(rows, args)[:200]
+
+
+# Folga do recorte no banco (graus), maior que o arredondamento de _public_point (0,005 grau).
+BOX_PAD = 0.01
+
+
+def _in_box(point, box):
+    """O ponto está no recorte do mapa? Evento que só mostra o local a quem confirmou presença entra pelo ponto
+    arredondado (o mesmo do pino de quem não confirmou), nunca pelo exato. Antes o recorte usava o ponto exato:
+    bastava ir encolhendo o mapa (w, s, e, n em /eventos/dados) até o evento sumir para achar a porta da casa."""
+    lat, lng = point
+    south, north, west, east = box
+    if not south <= lat <= north:
+        return False
+    return west <= lng <= east if west <= east else (lng >= west or lng <= east)
 
 
 _DOW_SUN = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]

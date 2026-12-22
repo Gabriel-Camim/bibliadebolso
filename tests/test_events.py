@@ -85,6 +85,20 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(self.beto.get("/eventos/dados").json["pins"][0]["lat"], -26.3044)
         self.assertIn("Casa da Ana", self.ana.get(location).get_data(as_text=True))
 
+    def test_private_location_does_not_leak_through_map_box(self):
+        """Encolher o recorte do mapa em volta do ponto exato não pode revelar onde fica um evento de local reservado."""
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana, apto 3", title="Célula na casa"))
+        self.ana.post("/eventos/novo", data=self.form(title="Culto aberto", lat="-26.3044", lng="-48.8487"))
+        titles = lambda q: sorted(p["title"] for p in self.beto.get("/eventos/dados?" + q).json["pins"])
+        # recorte minúsculo em volta da porta (-26.3044, -48.8487): só o evento de local aberto aparece
+        self.assertEqual(titles("w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043"), ["Culto aberto"])
+        # recorte que pega a região arredondada (-26.3, -48.85) mas não a porta: o evento reservado aparece pelo pino público
+        self.assertEqual(titles("w=-48.851&s=-26.301&e=-48.849&n=-26.299"), ["Célula na casa"])
+        # recorte grande: os dois
+        self.assertEqual(titles("w=-50&s=-27&e=-48&n=-26"), ["Culto aberto", "Célula na casa"])
+        self.assertEqual(len(self.guest.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"]), 1)
+
     def test_rsvp_capacity_cancel_and_report(self):
         self.enable()
         location = self.ana.post("/eventos/novo", data=self.form(capacity="1")).headers["Location"]
