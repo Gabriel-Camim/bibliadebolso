@@ -195,7 +195,7 @@ def init(db):
              OR NEW.sha256 IS NOT OLD.sha256 OR NEW.number IS NOT OLD.number OR NEW.kind IS NOT OLD.kind
              OR NEW.requires_reaccept IS NOT OLD.requires_reaccept OR NEW.legal_reviewed_by IS NOT OLD.legal_reviewed_by
              OR NEW.legal_reviewed_at IS NOT OLD.legal_reviewed_at OR NEW.published_at IS NOT OLD.published_at
-             OR NEW.published_by IS NOT OLD.published_by OR NEW.created IS NOT OLD.created
+             OR (NEW.published_by IS NOT OLD.published_by AND NEW.published_by IS NOT NULL) OR NEW.created IS NOT OLD.created
              OR NEW.status NOT IN (OLD.status, 'aposentada') OR (OLD.status = 'aposentada' AND NEW.status != 'aposentada'))
         BEGIN SELECT RAISE(ABORT, 'versao publicada do termo nao muda'); END;
         CREATE TRIGGER IF NOT EXISTS fund_contract_keep BEFORE DELETE ON fund_contract_versions WHEN OLD.status != 'rascunho'
@@ -961,7 +961,11 @@ def adhesion_status(db, group_id):
     """{'current': versão vigente, 'signed': última assinatura de adesão da igreja, 'needs': precisa assinar (de novo)}."""
     cur = current_version(db, "adesao")
     last = db.execute("SELECT * FROM fund_signatures WHERE kind='adesao' AND group_id=? ORDER BY n DESC LIMIT 1", (group_id,)).fetchone()
-    needs = cur is not None and (last is None or (last["contract_version_id"] != cur["id"] and bool(cur["requires_reaccept"])))
+    # Pede de novo se alguma versão publicada depois da assinada exigiu novo aceite, mesmo que a vigente não exija.
+    pending = last is not None and db.execute(
+        "SELECT 1 FROM fund_contract_versions WHERE kind='adesao' AND status!='rascunho' AND requires_reaccept=1 AND id>? LIMIT 1",
+        (last["contract_version_id"],)).fetchone() is not None
+    needs = cur is not None and (last is None or pending)
     return {"current": cur, "signed": last, "needs": needs}
 
 
