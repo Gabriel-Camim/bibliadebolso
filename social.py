@@ -27,6 +27,7 @@ PAGE = 15
 MAX_PHOTOS = 6
 MAX_PHOTO_BYTES = 15 * 1024 * 1024
 MAX_PIXELS = 50_000_000          # 50 megapixels: fotos de celular de 48 Mpx passam; decodificar mais que isso custa memória demais
+MAX_PIXELS_OTHER = 20_000_000    # PNG, WebP e GIF são decodificados no tamanho cheio (até 80 MB); o JPEG sai já reduzido
 # Capa e ícone de comunidades e páginas (também mostrados no formulário)
 COVER_HINT = {"max_mb": 15, "rec": "1920 × 720", "min": "960 × 360", "ratio": "8:3"}
 ICON_HINT = {"max_mb": 15, "rec": "800 × 800", "min": "200 × 200", "ratio": "1:1"}
@@ -195,33 +196,46 @@ def _throttle(table, user_id, column, limit, window=86400):
 # ───────── fotos
 def _process_image(raw, edge=1600):
     """Valida, corrige a orientação, remove EXIF e devolve (grande, miniatura, largura, altura) em WebP; ou None.
-    Imagens acima de MAX_PIXELS levantam ValueError (lê só o cabeçalho antes de decodificar)."""
+    Imagens acima do limite levantam ValueError (lê só o cabeçalho antes de decodificar).
+
+    Memória: o servidor tem 512 MB. Uma foto de celular de 48 Mpx aberta inteira ocupa 144 MB, e a versão antiga ainda
+    fazia mais duas cópias do tamanho original (girar e reduzir): uma foto sozinha passava de 400 MB e derrubava o site.
+    Agora o JPEG é decodificado já reduzido (o próprio decodificador entrega 1/2, 1/4 ou 1/8 do tamanho, nunca menor
+    que o pedido), a redução é feita no lugar e o giro acontece na imagem pequena. Outros formatos não sabem decodificar
+    reduzido, então têm um limite de pixels menor."""
     from PIL import Image, ImageOps
     Image.MAX_IMAGE_PIXELS = MAX_PIXELS * 2
     try:
         image = Image.open(io.BytesIO(raw))
-        if image.width * image.height > MAX_PIXELS:
-            raise ValueError(f"Essa imagem tem {image.width} × {image.height} pixels. O máximo é 50 megapixels.")
+        if image.format not in ("JPEG", "PNG", "WEBP", "GIF", "MPO"):
+            return None
+        jpeg = image.format in ("JPEG", "MPO")
+        limit = MAX_PIXELS if jpeg else MAX_PIXELS_OTHER
+        if image.width * image.height > limit:
+            raise ValueError(f"Essa imagem tem {image.width} × {image.height} pixels. "
+                             f"O máximo é {limit // 1_000_000} megapixels{'' if jpeg else ' (em JPG vão até 50)'}.")
+        longest = max(image.size)
+        if jpeg and longest > edge:
+            # Pede ao decodificador o tamanho final da foto (nunca menos): 48 Mpx viram 2000 × 1500 já na leitura.
+            image.draft("RGB", (max(1, image.width * edge // longest), max(1, image.height * edge // longest)))
         image.load()
     except ValueError:
         raise
     except Exception:
         return None
-    if image.format not in ("JPEG", "PNG", "WEBP", "GIF", "MPO"):
-        return None
-    image = ImageOps.exif_transpose(image)
     if image.mode not in ("RGB", "RGBA"):
         image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+    image.thumbnail((edge, edge))
+    ImageOps.exif_transpose(image, in_place=True)
 
-    def encode(img, edge, quality):
-        copy = img.copy()
-        copy.thumbnail((edge, edge))
+    def encode(img, quality):
         out = io.BytesIO()
-        copy.save(out, "WEBP", quality=quality, method=4)
-        return out.getvalue(), copy.size
-    big, size = encode(image, edge, 82)
-    small, _ = encode(image, 480, 74)
-    return big, small, size[0], size[1]
+        img.save(out, "WEBP", quality=quality, method=4)
+        return out.getvalue()
+    big = encode(image, 82)
+    small = image.copy()
+    small.thumbnail((480, 480))
+    return big, encode(small, 74), image.width, image.height
 
 
 def save_photos(db, user_id, files, edge=1600):
