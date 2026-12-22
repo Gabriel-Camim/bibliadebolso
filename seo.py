@@ -1,11 +1,11 @@
-"""robots.txt, sitemap.xml (e a saúde do mapa), service worker e página offline."""
+"""robots.txt, sitemap.xml (e a saúde do mapa), chave do IndexNow, service worker e página offline."""
 import html
 import re
 import time
 from urllib.parse import urlsplit
 
 from markupsafe import escape
-from flask import g, Blueprint, Response, current_app, render_template, request, url_for
+from flask import g, Blueprint, Response, abort, current_app, render_template, request, url_for
 
 from accounts import admin_required
 
@@ -45,24 +45,37 @@ def _main_pages():
     return paths
 
 
-def sitemap_paths():
-    """Endereços do sitemap.xml, na ordem do mapa e sem repetição. Precisa de um pedido aberto (url_for e banco)."""
+def _version(*parts):
+    """Impressão curta do conteúdo de uma página, para o aviso ao IndexNow saber quando ela mudou."""
+    import hashlib
+    return hashlib.sha256(repr(parts).encode()).hexdigest()[:16]
+
+
+def sitemap_entries():
+    """[(caminho, versão)] de tudo o que vai no sitemap, na ordem dele e sem repetição. A versão muda quando o
+    conteúdo da página muda (trilhas, temas, humores); onde ela seria cara de calcular fica vazia."""
     from reading_plans import PLANS
-    paths = _main_pages()
+    entries = [(path, "") for path in _main_pages()]
     from reading_plans import _by_book
-    paths.append(url_for("reading_plans.books_index"))
+    by_book = _by_book()
+    entries.append((url_for("reading_plans.books_index"), _version(tuple(by_book))))
     for slug, plan in PLANS.items():
-        paths.append(url_for("reading_plans.detail", slug=slug))
+        entries.append((url_for("reading_plans.detail", slug=slug), _version(plan)))
         # Cada lição tem endereço permanente e fica aberta sem cadastro.
-        paths.extend(url_for("reading_plans.detail", slug=slug, day=day) for day in range(1, len(plan.readings) + 1))
-    for book in _by_book():
-        paths.append(url_for("reading_plans.book_page", book=book))
+        entries.extend((url_for("reading_plans.detail", slug=slug, day=day), _version(plan.title, reading))
+                       for day, reading in enumerate(plan.readings, 1))
+    for book, lessons in by_book.items():
+        entries.append((url_for("reading_plans.book_page", book=book),
+                        _version(tuple((p.slug, day, reading.key) for p, day, reading in lessons))))
     from journey_content import MOODS
     for mood in MOODS:
-        paths.append(url_for("journey.mood", slug=mood[0]))
+        entries.append((url_for("journey.mood", slug=mood[0]), _version(mood)))
     from journey_content import THEMES
-    paths.append(url_for("journey.themes"))
-    paths.extend(url_for("journey.theme", slug=theme[0]) for theme in THEMES)
+    import datas_cristas
+    # Páginas de datas cristãs só entram no mapa quando abrem (30 dias antes da data) e não saem mais.
+    live = [theme for theme in THEMES if datas_cristas.published(theme[0])]
+    entries.append((url_for("journey.themes"), _version(tuple(theme[:3] for theme in live))))
+    entries.extend((url_for("journey.theme", slug=theme[0]), _version(theme)) for theme in live)
     # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
     # Um capítulo longo ocupa várias aberturas de livro; cada abertura tem o seu endereço canônico (o mesmo que a
     # página declara), senão só os primeiros versículos de cada capítulo chegam ao Google.
@@ -70,17 +83,25 @@ def sitemap_paths():
     by_book, _, leaves = _contents()
     for book_code, chapters in by_book.items():
         for chapter in chapters:
-            paths.append(url_for("bible.chapter", book_code=book_code, chapter=chapter))
-    paths.extend(_leaf_url(leaf) for leaf in leaves if leaf.local > 1 and _spread_anchor(leaves, leaf) == leaf)
+            entries.append((url_for("bible.chapter", book_code=book_code, chapter=chapter), ""))
+    entries.extend((_leaf_url(leaf), "") for leaf in leaves if leaf.local > 1 and _spread_anchor(leaves, leaf) == leaf)
     import community
     from core import get_db
-    paths.extend(community.sitemap_paths(get_db()))
-    return list(dict.fromkeys(paths))
+    entries.extend((path, "") for path in community.sitemap_paths(get_db()))
+    first = {}
+    for path, version in entries:
+        first.setdefault(path, version)
+    return list(first.items())
+
+
+def sitemap_paths():
+    """Endereços do sitemap.xml, na ordem do mapa e sem repetição."""
+    return [path for path, _ in sitemap_entries()]
 
 
 @bp.get("/sitemap.xml")
 def sitemap():
-    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path in sitemap_paths())
+    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path, _ in sitemap_entries())
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
     return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
@@ -236,6 +257,17 @@ def check_sitemap(budget=HEALTH_BUDGET):
     return {"checked": checked, "total": len(paths), "problems": problems, "seconds": round(_clock() - started, 1),
             "stopped": checked < len(paths), "bible_checked": bible_done, "bible_total": len(bible),
             "bible_from": bible_at % len(bible) if bible else 0}
+
+
+@bp.get("/<string:name>.txt")
+def indexnow_key(name):
+    """Arquivo de verificação do IndexNow: só a chave do site existe; qualquer outro .txt continua 404.
+    /robots.txt tem regra própria e vence esta (regras sem variável têm prioridade)."""
+    import indexnow
+    body = indexnow.key_file(name)
+    if body is None:
+        abort(404)
+    return Response(body, mimetype="text/plain", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @bp.get("/sw.js")

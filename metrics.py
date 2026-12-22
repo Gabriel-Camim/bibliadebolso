@@ -74,6 +74,70 @@ def breakdown(db, column, n=30, kind="view", limit=12):
     return rows
 
 
+# ───────────────────────── Chegadas pela busca do Google ─────────────────────────
+
+# Grupos de página de entrada, na ordem em que aparecem quando empatam. "Outras" fica sempre por último.
+LANDING_GROUPS = (("/versiculos-sobre", "Temas (/versiculos-sobre)"), ("/humor", "Sentimentos (/humor)"),
+                  ("/biblia", "Capítulos (/biblia)"), ("/", "Início (/)"))
+OTHER_GROUP = "Outras"
+
+
+def landing_group(path):
+    for prefix, label in LANDING_GROUPS:
+        if path == prefix or (prefix != "/" and path.startswith(prefix + "/")):
+            return label
+    return OTHER_GROUP
+
+
+def landing_name(path):
+    """Nome curto de uma página de entrada: "/biblia/PSA/91" vira "Salmo 91". Sem nome conhecido, o próprio endereço."""
+    import corpus
+    from journey_content import MOOD_BY_SLUG, MOOD_SEARCH_TITLES, THEME_BY_SLUG
+    parts = path.strip("/").split("/")
+    if path == "/":
+        return "Início"
+    if len(parts) == 3 and parts[0] == "biblia" and parts[1] in corpus.BOOKS and parts[2].isdigit():
+        return ("Salmo" if parts[1] == "PSA" else corpus.BOOKS[parts[1]]) + " " + parts[2]
+    if len(parts) == 2 and parts[0] == "versiculos-sobre" and parts[1] in THEME_BY_SLUG:
+        return THEME_BY_SLUG[parts[1]][1]
+    if len(parts) == 2 and parts[0] == "humor" and parts[1] in MOOD_BY_SLUG:
+        return MOOD_SEARCH_TITLES.get(parts[1]) or MOOD_BY_SLUG[parts[1]][1]
+    return path[:48]
+
+
+def search_arrivals(db, today_date, source="google", days=7, top=5):
+    """Visitas que chegaram pela busca (Google, por padrão) nos `days` dias completos antes de `today_date`, e no período
+    igual anterior, para comparar.
+
+    Como a origem é gravada: cada visualização em site_events leva a origem guardada na sessão do navegador
+    (session["touch"]), que é a PRIMEIRA origem de fora daquela sessão, e não a da própria página. Quem chega pelo Google
+    tem todas as páginas seguintes marcadas como "google", inclusive em outro dia enquanto a sessão durar.
+    Por isso uma visita aqui é uma pessoa (o identificador diário do visitante) num dia, e a página de entrada é a
+    primeira que ela abriu naquele dia. Recarregar ou navegar pelo site não infla o número. Só conta medium='busca'
+    (resultado orgânico); anúncio do Google com utm_source=google fica de fora."""
+    end = today_date
+    start = end - timedelta(days=days)
+    previous_start = start - timedelta(days=days)
+    rows = db.execute("""SELECT e.day, e.path FROM site_events e JOIN (
+                             SELECT min(id) first FROM site_events
+                             WHERE day>=? AND day<? AND kind='view' AND source=? AND medium='busca'
+                             GROUP BY day, visitor) f ON e.id=f.first""",
+                      (previous_start.isoformat(), end.isoformat(), source)).fetchall()
+    cutoff = start.isoformat()
+    current = [row[1] for row in rows if row[0] >= cutoff]
+    groups, pages = {}, {}
+    for path in current:
+        label = landing_group(path)
+        groups[label] = groups.get(label, 0) + 1
+        pages[path] = pages.get(path, 0) + 1
+    order = {label: i for i, (_prefix, label) in enumerate(LANDING_GROUPS)}
+    group_rows = sorted(groups.items(), key=lambda item: (item[0] == OTHER_GROUP, -item[1], order.get(item[0], 99)))
+    page_rows = sorted(pages.items(), key=lambda item: (-item[1], item[0]))[:top]
+    return dict(start=start, end=end - timedelta(days=1), visits=len(current), previous=len(rows) - len(current),
+                groups=[dict(label=label, visits=n) for label, n in group_rows],
+                pages=[dict(path=path, name=landing_name(path), visits=n) for path, n in page_rows])
+
+
 # ───────────────────────── Receita e assinaturas ─────────────────────────
 
 def subscriptions(db):

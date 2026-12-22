@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Lembrete de leitura por e-mail · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
+{% block content %}
+<section class="sp-mailoff">
+  <h1>Lembrete de leitura por e-mail</h1>
+  {% if ask %}<p>Quer parar de receber o lembrete quando passar 3 dias sem ler?</p>
+  <form method="post"><button class="button primary">Parar de receber</button></form>
+  {% else %}<p>Pronto. Você não recebe mais o lembrete de leitura. Dá para ligar de novo em <a href="{{ url_for('panel.privacy', _anchor='lembrete-leitura') }}">Privacidade</a>, na sua conta.</p>{% endif %}
+</section>
+{% endblock %}
