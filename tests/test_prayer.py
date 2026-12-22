@@ -153,10 +153,26 @@ class PrayerTest(TestCase):
         code = self.make_group()
         self.post(self.bruno, f"/oracao/grupos/{code}/entrar")
         self.post(self.carla, f"/oracao/grupos/{code}/entrar")
+        self.post(self.ana, f"/oracao/grupos/{code}/pedido", body="Pela cirurgia do meu pai")
         self.assertEqual(self.post(self.bruno, f"/oracao/grupos/{code}/membro/3/remover").status_code, 403)
-        self.assertEqual(self.post(self.ana, f"/oracao/grupos/{code}/membro/3/remover").status_code, 303)
-        self.assertEqual(self.client(3).get(f"/oracao/grupos/{code}").status_code, 200)   # volta a ver só o convite
+        removed = self.post(self.ana, f"/oracao/grupos/{code}/membro/3/remover")
+        self.assertEqual(removed.status_code, 303)
         self.assertEqual(self.count("prayer_members"), 2)
+        # quem foi tirado não volta com o link antigo: o convite mudou
+        fresh = removed.headers["Location"].rsplit("/", 1)[1]
+        self.assertNotEqual(fresh, code)
+        self.assertEqual(self.carla.get(f"/oracao/grupos/{code}").status_code, 404)
+        self.assertEqual(self.post(self.carla, f"/oracao/grupos/{code}/entrar").status_code, 404)
+        self.assertEqual(self.count("prayer_members"), 2)
+        self.assertNotIn("cirurgia do meu pai", self.carla.get("/oracao/grupos").get_data(as_text=True))
+        # quem ficou continua chegando pela lista de grupos, que já leva ao código novo
+        self.assertIn(f"/oracao/grupos/{fresh}", self.bruno.get("/oracao/grupos").get_data(as_text=True))
+        self.assertIn("cirurgia do meu pai", self.bruno.get(f"/oracao/grupos/{fresh}").get_data(as_text=True))
+        # o link novo, mandado a alguém de novo de propósito, volta a servir para entrar
+        self.assertEqual(self.carla.get(f"/oracao/grupos/{fresh}").status_code, 200)
+        # tirar quem não está no grupo não troca o convite
+        self.post(self.ana, f"/oracao/grupos/{fresh}/membro/4/remover")
+        self.assertEqual(self.bruno.get(f"/oracao/grupos/{fresh}").status_code, 200)
 
     def test_request_rate_limit_and_text_cleaning(self):
         code = self.make_group()
