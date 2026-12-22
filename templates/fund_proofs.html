@@ -11,10 +11,10 @@
 {% macro proof_row(e) %}
   <li id="comprovante-{{ e.id }}">
     <span class="fpc-doc" aria-hidden="true">{{ ico('camera' if e.kind == 'foto' else 'receipt') }}</span>
-    <p>{{ kind_name[e.kind] }}{% if e.supplier %} · {{ e.supplier }}{% endif %}<small>{{ doc_line(e) }}</small>
-      {% if e.hidden %}<small class="fpc-off">Este arquivo saiu do ar depois de uma denúncia. O valor continua na conta acima enquanto a Bíblia de Bolso analisa.</small>
-      {% elif not e.public %}<small>A igreja não publicou o arquivo. O valor entra na conta.</small>
-      {% else %}<a href="{{ file_url(e) }}" data-no-prefetch>{{ 'Ver a foto' if e.kind == 'foto' else ('Ver a nota' if e.kind == 'nota' else 'Ver o recibo') }}<span class="fp-vh"> {{ e.supplier }} de {{ day_text(e.paid_on) }}</span></a>
+    <div><p>{{ kind_name[e.kind] }}{% if e.supplier %} · {{ e.supplier }}{% endif %}<small>{{ doc_line(e) }}</small></p>
+      {% if e.hidden %}<p class="help fpc-off">Este arquivo saiu do ar depois de uma denúncia. O valor continua na conta acima enquanto a Bíblia de Bolso analisa.</p>
+      {% elif not e.public %}<p class="help">A igreja não publicou o arquivo. O valor entra na conta.</p>
+      {% else %}<a class="fpc-open" href="{{ file_url(e) }}" data-no-prefetch>{{ 'Ver a foto' if e.kind == 'foto' else ('Ver a nota' if e.kind == 'nota' else 'Ver o recibo') }}<span class="fp-vh"> {{ e.supplier }} de {{ day_text(e.paid_on) }}</span></a>
         {% if user and e.id not in reported and not team %}
         <details class="fpc-report"><summary>Denunciar este arquivo</summary>
           <form method="post" action="{{ url_for('fund_proofs.report', cid=c.id, eid=e.id) }}" class="fp-stack" style="--gap:.75rem">
@@ -22,8 +22,8 @@
             <label class="fpc-field"><span class="lbl">Motivo</span><select name="reason" required>{% for k, v in reasons.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></label>
             <p class="help">Com dados pessoais à mostra, o arquivo sai do ar na hora, até a Bíblia de Bolso analisar.</p>
             <button class="fp-btn sec sm">Enviar a denúncia</button></form></details>
-        {% elif user and e.id in reported %}<small>Você denunciou este arquivo.</small>{% endif %}
-      {% endif %}</p>
+        {% elif user and e.id in reported %}<p class="help">Você denunciou este arquivo.</p>{% endif %}
+      {% endif %}</div>
     {% if e.kind == 'foto' %}<span class="fpc-v help">sem valor</span>{% else %}<b class="num">{{ money(e.amount_cents) }}</b>{% endif %}
   </li>
 {% endmacro %}

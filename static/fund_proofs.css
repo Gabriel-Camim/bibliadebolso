@@ -44,7 +44,8 @@
 .fpc-doc {display:grid;place-items:center;width:40px;height:40px;border-radius:var(--fp-r-sm);background:var(--surface-2);color:var(--ink-2)}
 .fpc-nf p {line-height:1.45;min-width:0}
 .fpc-nf small {display:block;font-size:.875rem;color:var(--muted)}
-.fpc-nf p > a {display:inline-flex;align-items:center;min-height:44px}
+.fpc-nf .fpc-open, .fpc-nf p a {display:inline-flex;align-items:center;min-height:44px;justify-self:start}
+.fpc-nf > li > div {display:grid;gap:.125rem;min-width:0}
 .fpc-nf .num {font-weight:600;text-align:right}
 .fpc-off {color:var(--danger)!important}
 .fpc-v {text-align:right}
