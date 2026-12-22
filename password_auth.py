@@ -189,6 +189,7 @@ def _start_session(user_id, version):
     session["user_id"] = user_id
     session.permanent = True
     session["password_version"] = version
+    accounts.mark_sign_in("senha")
 
 
 def _reset_signer():

@@ -72,7 +72,7 @@
           <div class="fa-rule"><div class="fa-preview fa-full" data-preview aria-live="polite">{% include "_fund_policy_preview.html" %}</div></div>
           {% elif row.locked %}
           <div class="fa-rule locked"><div><p class="name">{{ row.name }}</p>{% if row.why %}<p class="why">{{ row.why }}</p>{% endif %}</div>
-            <div class="val">{{ icon('lock', 18) }}{{ row.locked }}</div></div>
+            <div class="val">{{ icon('lock', 18) }}{{ terms_now[row.terms] if row.terms else row.locked }}</div></div>
           {% elif row.categories %}
           {% set st = rows[row_id(row)] %}
           <div class="fa-rule{{ ' changed' if st.was }}{{ ' bad' if st.err }}" id="{{ row_id(row) }}" data-row>
