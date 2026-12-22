@@ -102,6 +102,7 @@
   .fm[data-fm-view="mapa"] .fm-map {height:calc(100dvh - 12rem);min-height:20rem}
   .fm[data-fm-view="mapa"] .fm-list {position:relative;z-index:2;margin-top:-2.5rem;padding:1rem 1rem 0;border-radius:20px 20px 0 0;background:var(--surface);
     box-shadow:0 -8px 20px -14px rgba(0,0,0,.35)}
+  .fm[data-fm-view="mapa"] :is(.fm-pop, .fm-map-err) {bottom:3.25rem}          /* acima da borda da gaveta */
   .fm[data-fm-view="mapa"] .fm-list::before {content:"";justify-self:center;width:40px;height:4px;border-radius:2px;background:var(--line-2)}
 }
 @media (prefers-reduced-motion:reduce) {.fm-loading i {animation:none}.fm-skip {transition:none}}

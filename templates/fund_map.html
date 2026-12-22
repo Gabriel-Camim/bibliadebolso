@@ -58,7 +58,7 @@
       <div class="fm-map-err" data-fm-error hidden><p>O mapa não carregou. A lista continua funcionando.</p><a class="fp-btn sec sm" href="{{ lista_url }}" data-fm-to="lista">Mostrar em lista</a></div>
       <noscript><div class="fm-map-err"><p>O mapa precisa de JavaScript. A lista continua funcionando.</p></div></noscript>
       <button class="fm-here" type="button" data-fm-here hidden>{{ icon('refresh', 18) }}Buscar nesta área</button>
-      <div class="fm-pop" data-fm-pop hidden></div>
+      <div class="fm-pop" data-fm-pop hidden aria-live="polite"></div>
     </section>
 
     <section class="fm-list" id="lista" aria-labelledby="fm-h" tabindex="-1">
