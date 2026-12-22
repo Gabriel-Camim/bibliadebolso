@@ -1801,9 +1801,11 @@ def scheduled_tasks():
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
-        result["relatorio"] = notify.send_now(notify.report(get_db(), _live(), now=_brt_today()))[0]
+        result["relatorio"], error = notify.send_now(notify.report(get_db(), _live(), now=_brt_today()))
         if result["relatorio"]:
             _mark_report_sent()
+        else:       # só no registro do servidor: a resposta aparece no log público do GitHub
+            current_app.logger.warning("Relatório diário não saiu pelo WhatsApp: %s", error)
     return jsonify(result)
 
 
