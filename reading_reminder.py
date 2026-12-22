@@ -8,6 +8,8 @@ ela parou: o próximo dia da trilha começada, senão o último capítulo aberto
 - journey_events: toda ação da jornada (versículo de Hoje marcado como lido, dia de trilha, quiz, memorização, oração
   guiada, momento do "Me ajuda"). Grava para toda conta, sem depender de aceite, com o dia de Brasília.
 - library_history: versículos abertos na Bíblia e sorteios, só de quem ligou o histórico de leitura (com horário).
+- reading_reminders.last_read: toda abertura de capítulo na Bíblia de quem ligou o lembrete (touch, no máximo 1/h).
+  Cobre quem não ligou o histórico e quem reabre o mesmo versículo (o histórico junta aberturas seguidas iguais).
 Os eventos de visita (site_events) ficam de fora: são estatística, faltam para quem usa "Não rastrear" (DNT/GPC) e uma
 visita à loja não é leitura.
 
@@ -37,9 +39,21 @@ def init(db):
             user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
             token TEXT NOT NULL UNIQUE,
             consented_at INTEGER NOT NULL,
-            last_sent INTEGER NOT NULL DEFAULT 0
+            last_sent INTEGER NOT NULL DEFAULT 0,
+            last_read INTEGER NOT NULL DEFAULT 0
         );
     """)
+
+
+def touch(db, user_id, now=None):
+    """Marca leitura na Bíblia de quem ligou o lembrete (não grava nada para quem não ligou).
+
+    O histórico de leitura não serve sozinho: só existe para quem o ligou e junta aberturas seguidas do mesmo
+    versículo sem atualizar o horário. No máximo uma escrita por hora por pessoa."""
+    now = int(now if now is not None else time.time())
+    with db:
+        db.execute("UPDATE reading_reminders SET last_read=? WHERE user_id=? AND last_read<?",
+                   (now, user_id, now - 3600))
 
 
 def _brt_now():
@@ -151,7 +165,9 @@ def flush(send=None, now=None, limit=BATCH):
         SELECT * FROM (
             SELECT r.user_id, r.token, r.consented_at, r.last_sent, u.name, u.email,
                    coalesce((SELECT max(j.day) FROM journey_events j WHERE j.user_id=r.user_id), '') AS last_day,
-                   coalesce((SELECT max(h.occurred_at) FROM library_history h WHERE h.user_id=r.user_id), 0) AS last_open
+                   max(r.last_read,
+                       coalesce((SELECT max(h.occurred_at) FROM library_history h WHERE h.user_id=r.user_id), 0)
+                   ) AS last_open
             FROM reading_reminders r JOIN users u ON u.id=r.user_id AND u.disabled=0
             WHERE u.email<>'' AND r.consented_at<? AND r.last_sent<=?
         ) c

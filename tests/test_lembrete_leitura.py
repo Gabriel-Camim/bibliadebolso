@@ -216,3 +216,27 @@ class ReadingReminderTest(TestCase):
         self.opt_in()
         data = self.maria.get("/conta/dados/exportar").get_json()
         self.assertEqual(data["lembrete_de_leitura"], [{"consented_at": CONSENT, "last_sent": 0}])
+
+    def test_reopening_a_chapter_counts_as_reading_even_without_history(self):
+        """O histórico junta aberturas seguidas iguais e só existe para quem o ligou: a abertura de capítulo conta à parte."""
+        self.opt_in()
+        recent = int(datetime(2027, 1, 9, 8, 0, tzinfo=BRT).timestamp())
+        with mock.patch("time.time", return_value=recent):
+            self.assertEqual(self.maria.get("/biblia/PSA/91").status_code, 200)
+        self.assertEqual(self.sql("SELECT last_read FROM reading_reminders WHERE user_id=1")[0][0], recent)
+        self.assertEqual(self.flush(), 0)
+        self.assertEqual(self.sent, [])
+
+    def test_chapter_opens_write_nothing_for_people_without_the_reminder(self):
+        self.assertEqual(self.joao.get("/biblia/PSA/91").status_code, 200)
+        self.assertEqual(self.sql("SELECT count(*) FROM reading_reminders")[0][0], 0)
+
+    def test_touch_writes_at_most_once_an_hour(self):
+        import reading_reminder
+        self.opt_in()
+        with self.app.app_context():
+            reading_reminder.touch(get_db(), 1, now=10_000)
+            reading_reminder.touch(get_db(), 1, now=10_000 + 1800)
+            self.assertEqual(get_db().execute("SELECT last_read FROM reading_reminders").fetchone()[0], 10_000)
+            reading_reminder.touch(get_db(), 1, now=10_000 + 3601)
+            self.assertEqual(get_db().execute("SELECT last_read FROM reading_reminders").fetchone()[0], 13_601)
