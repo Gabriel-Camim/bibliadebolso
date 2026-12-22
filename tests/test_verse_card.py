@@ -187,7 +187,7 @@ class CardFunnelTest(TestCase):
                                                         ("card_download", f"/cartao/{PSALM_23_1}", ""),
                                                         ("card_share", f"/cartao/{PSALM_23_1}", "arquivo")])
             funnel = metrics.card_funnel(db)
-        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 1, 1])      # não trocou o formato
+        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 0, 1, 1])      # não trocou o formato
         self.assertEqual(funnel["channels"], {"arquivo": 1})
         # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
         for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
@@ -556,3 +556,109 @@ class CardBackgroundsTest(TestCase):
         reply = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "aurora-5", "formato": "retrato"},
                                  headers={"X-CSRF-Token": token})
         self.assertTrue(reply.json["imagens"][0].startswith(f"/c/{reply.json['codigo']}.jpg?"))
+
+
+class CardTextOptionsTest(TestCase):
+    """Fase 3 do plano dos cartões: aba Texto do editor (letra, tamanho e alinhamento), guardados na receita."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "texto.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        self.addCleanup(self.ctx.pop)
+
+    def page(self, query=""):
+        return self.client.get(f"/cartao/{PSALM_23_1}{query}", headers=self.BROWSER).get_data(as_text=True)
+
+    def csrf(self):
+        html = self.page()
+        return re.search(r'<meta name="csrf-token" content="([^"]+)"', html).group(1)
+
+    def test_options_are_cleaned(self):
+        clean = verse_card.options({"letra": "Moderna ", "tamanho": "9", "alinhar": "diagonal"})
+        self.assertEqual(clean, {"letra": "moderna", "tamanho": 0, "alinhar": "centro"})
+        self.assertEqual(verse_card.options({"tamanho": "-2"})["tamanho"], -2)
+        # a letra Forte (caixa alta) só vale para texto curto
+        self.assertEqual(verse_card.options({"letra": "forte"}, "x" * 121)["letra"], "classica")
+        self.assertEqual(verse_card.options({"letra": "forte"}, "x" * 120)["letra"], "forte")
+        self.assertEqual(verse_card.changed_options(verse_card.options({"letra": "classica", "alinhar": "esquerda"})),
+                         {"alinhar": "esquerda"})
+
+    def test_default_card_keeps_its_old_recipe(self):
+        plain = verse_card.recipe_code(PSALM_23_1, "noite", "status")
+        same = verse_card.recipe_code(PSALM_23_1, "noite", "status", verse_card.options({}))
+        moved = verse_card.recipe_code(PSALM_23_1, "noite", "status", verse_card.options({"alinhar": "esquerda"}))
+        self.assertEqual(plain, same)
+        self.assertNotEqual(plain, moved)
+        spec, _ = verse_card.recipe(moved)
+        self.assertEqual(spec["alinhar"], "esquerda")
+        self.assertNotIn("letra", spec)
+
+    def test_each_option_changes_the_picture(self):
+        verse = verse_card.card_verse(PSALM_23_1)
+        base = verse_card.render(verse, "noite", "status", 1, "ABCDE")
+        self.assertEqual(base, verse_card.render(verse, "noite", "status", 1, "ABCDE", verse_card.options({})))
+        seen = {base}
+        for opts in ({"letra": "moderna"}, {"letra": "manuscrita"}, {"letra": "forte"}, {"tamanho": 2}, {"tamanho": -2},
+                     {"alinhar": "esquerda"}, {"alinhar": "direita"}):
+            picture = verse_card.render(verse, "noite", "status", 1, "ABCDE", opts)
+            self.assertNotIn(picture, seen, opts)
+            seen.add(picture)
+
+    def test_size_steps_never_leave_the_box(self):
+        long_text = "palavra " * 60
+        spec = verse_card.FORMATOS["status"]
+        width, height = spec["size"][0] - 2 * verse_card.MARGIN, spec["box"][1] - spec["box"][0]
+        for letra in verse_card.LETRAS:
+            for tamanho in verse_card.TAMANHOS:
+                for text in ("Jesus chorou.", long_text):
+                    sizes = verse_card._chosen_sizes([text], width, height, verse_card._sizes(spec), letra, tamanho)
+                    font, lines, step = verse_card._fit(text, width, height, sizes, letra)
+                    self.assertLessEqual(len(lines) * step, height, (letra, tamanho))
+                    self.assertTrue(all(font.getlength(line) <= width for line in lines), (letra, tamanho))
+        auto = verse_card._chosen_sizes(["Jesus chorou."], width, height, verse_card._sizes(spec))[0]
+        bigger = verse_card._chosen_sizes(["Jesus chorou."], width, height, verse_card._sizes(spec), tamanho=2)[0]
+        smaller = verse_card._chosen_sizes(["Jesus chorou."], width, height, verse_card._sizes(spec), tamanho=-2)[0]
+        self.assertLess(smaller, auto)
+        self.assertGreater(bigger, auto)
+
+    def test_page_offers_the_text_tab_and_keeps_choices_in_links(self):
+        html = self.page("?letra=manuscrita&alinhar=esquerda&estilo=noite")
+        for name in ("Clássica", "Moderna", "Manuscrita", "Forte", "Automático", "Esquerda", "Centro", "Direita"):
+            self.assertIn(name, html)
+        self.assertIn('role="tablist"', html)
+        self.assertIn('data-letra="manuscrita"', html)
+        # o link de trocar o fundo leva a letra e o alinhamento junto
+        self.assertRegex(html, r'href="/cartao/\d+\?[^"]*estilo=sepia[^"]*"')
+        link = re.search(r'href="(/cartao/\d+\?[^"]*estilo=sepia[^"]*)"', html).group(1).replace("&amp;", "&")
+        self.assertIn("letra=manuscrita", link)
+        self.assertIn("alinhar=esquerda", link)
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        spec, _ = verse_card.recipe(code)
+        self.assertEqual((spec["letra"], spec["alinhar"], spec["estilo"]), ("manuscrita", "esquerda", "noite"))
+
+    def test_recipe_endpoint_and_received_page_carry_the_options(self):
+        token = self.csrf()
+        reply = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "noite", "letra": "forte", "tamanho": 1},
+                                 headers={**self.BROWSER, "X-CSRF-Token": token})
+        data = reply.get_json()
+        image = self.client.get(data["imagens"][0], headers=self.BROWSER)
+        self.assertEqual(image.status_code, 200)
+        verse = verse_card.card_verse(PSALM_23_1)
+        self.assertEqual(image.data, verse_card.render(verse, "noite", "retrato", 1, data["codigo"], {"letra": "forte", "tamanho": 1}))
+        received = self.client.get(f"/c/{data['codigo']}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertRegex(received, r'href="/cartao/\d+\?[^"]*letra=forte')
+
+    def test_text_event_is_recorded_clean(self):
+        token = self.csrf()
+        for detail in ("letra:moderna", "alinhar:qualquer", "senha:123"):
+            self.assertEqual(self.client.post("/cartao/evento", json={"tipo": "texto", "detalhe": detail, "verso": PSALM_23_1},
+                                              headers={**self.BROWSER, "X-CSRF-Token": token}).status_code, 204)
+        from core import get_db
+        rows = [r[0] for r in get_db().execute("SELECT detail FROM site_events WHERE kind='card_text' ORDER BY id")]
+        self.assertEqual(rows, ["letra:moderna", "alinhar:centro", "letra:classica"])

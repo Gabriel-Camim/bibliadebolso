@@ -67,8 +67,7 @@
   .cg-stage {grid-row:1 / span 4}
   .cg-side {grid-column:2;grid-row:1}
   .cg-parts {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
-  .cg-formats {grid-column:2;grid-row:3;width:auto;justify-self:stretch}
-  .cg-styles:not(.cg-formats) {grid-column:2;grid-row:4;margin-top:0;width:auto;justify-self:stretch}
+  .cg-editor {grid-column:2;grid-row:3 / span 2;margin-top:0;width:auto;justify-self:stretch}
 }
 
 /* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
@@ -92,3 +91,36 @@
 .cg-variation .button {min-height:2.75rem}
 .cg-variation-n {color:var(--muted);font-size:.9rem}
 .cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* Editor em abas (Texto, Fundo, Formato). Sem JavaScript as abas não aparecem e as partes ficam uma embaixo da outra. */
+@font-face {font-family:Caveat;src:url(fonts/Caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:"Bebas Neue";src:url(fonts/Bebas-Neue.woff2) format("woff2");font-display:swap}
+.cg-editor {width:min(100%,26rem);justify-self:center;display:grid;gap:1rem}
+.cg-editor .cg-styles {margin-top:0;width:auto}
+.cg-tabs {display:none}
+.cg-js .cg-tabs {display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.cg-tabs button {flex:1;min-height:2.75rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;cursor:pointer}
+.cg-tabs button[aria-selected="true"] {background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1, 0 1px 3px rgba(0,0,0,.12))}
+.cg-tabs button:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.cg-panel[hidden] {display:none}
+.cg-text .cg-styles-label {margin-top:.9rem}
+.cg-text-lead {margin-top:0}
+.cg-text ul.cg-letters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-letters a, .cg-letters .cg-off {display:flex;align-items:center;gap:.6rem;width:100%;border-radius:.9rem;padding:.5rem .7rem}
+.cg-letters .cg-off {border:1px dashed var(--line);color:var(--muted);min-height:2.75rem;font-size:.95rem}
+.cg-letters strong {display:block;font-size:.95rem}
+.cg-letters small {display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.cg-aa {font-size:1.6rem;line-height:1;min-width:2.2rem;text-align:center}
+.cg-aa-classica {font-family:Baskervville,var(--serif)}
+.cg-aa-moderna {font-family:"DM Sans",var(--sans, sans-serif)}
+.cg-aa-manuscrita {font-family:Caveat,cursive;font-size:1.9rem}
+.cg-aa-forte {font-family:"Bebas Neue",var(--sans, sans-serif);font-size:1.8rem}
+.cg-sizes a {padding:.4rem 1rem;justify-content:center;min-width:3rem}
+.cg-sizes a[aria-disabled="true"] {opacity:.45;pointer-events:none}
+.cg-align {display:inline-flex;flex-direction:column;gap:3px;width:1.2rem}
+.cg-align i {display:block;height:2px;border-radius:2px;background:currentColor}
+.cg-align i:nth-child(2) {width:70%}
+.cg-align i:nth-child(3) {width:85%}
+.cg-align-centro {align-items:center}
+.cg-align-direita {align-items:flex-end}
+.cg-text a {padding-left:.85rem}
