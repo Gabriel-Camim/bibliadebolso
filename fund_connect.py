@@ -550,11 +550,13 @@ def _campaigns_ctx(db, g, user):
         if camp["status"] == "agendada":
             fund_states.refresh(db, camp["id"])
     rows = []
+    treasurer = staff.can(db, g["id"], user, "tesouraria")
     for camp in fcamp.church_campaigns(db, g["id"]):
         cover = db.execute("SELECT id FROM fund_photos WHERE campaign_id=? AND role='capa'", (camp["id"],)).fetchone()
         save = fcamp.last_save(db, camp["id"])
         rows.append(dict(camp, cover=url_for("fund_campaigns.photo", cid=camp["id"], pid=cover["id"]) + "?v=mini" if cover else None,
-                         saved=fcamp.saved_text(save, user), steps_n=len(camp["done"] - {0})))
+                         saved=fcamp.saved_text(save, user), steps_n=len(camp["done"] - {0}),
+                         treasury=treasurer and camp["status"] in ("aberta", "pausada", "encerrada", "concluida", "suspensa")))
     return {"campaigns": rows, "draft_block": fcamp.new_draft_block(db, g)}
 
 
@@ -845,12 +847,15 @@ def _signed_event():
     return event
 
 
-def _apply_event(db, event, row):
+def _apply_event(db, event, row, prepared=None):
     """Dentro da transação. Devolve (nota, mudança para avisar)."""
     kind, obj, stamp = event["type"], event["data"]["object"], event["created"]
     import fund_give
+    import fund_refunds
     if kind in fund_give.CHECKOUT_EVENTS:      # contribuição (etapa 8): vale mesmo com a conta aposentada, o pagamento já aconteceu
         return fund_give.on_connect_event(db, event), ("recibo", None)
+    if kind in fund_refunds.EVENTS:            # reembolso e contestação (etapa 9): idem
+        return fund_refunds.on_connect_event(db, event, prepared), ("reembolso", None)
     if row["retired"]:
         return "conta aposentada", None
     if kind == "account.updated":
@@ -883,17 +888,30 @@ def webhook():
         if row is None or row["livemode"] != int(event["livemode"]) or row["simulated"]:
             current_app.logger.warning("Webhook Connect recusado: conta desconhecida ou de outro ambiente (%s).", event["type"])
             return "", 400
+        import fund_refunds
+        # Reembolso feito no painel da Stripe e aviso que chega antes da confirmação: consultas à Stripe antes do bloqueio.
+        prepared = fund_refunds.prepare(db, event, account=acct) if event["type"] in fund_refunds.EVENTS else None
         db.execute("BEGIN IMMEDIATE")
         change = None
         if not db.execute("SELECT 1 FROM fund_events WHERE id=?", (event["id"],)).fetchone():
             row = _stripe_view(db.execute("SELECT * FROM fund_stripe_accounts WHERE id=?", (acct,)).fetchone())
-            note, change = _apply_event(db, event, row)
+            note, change = _apply_event(db, event, row, prepared)
             db.execute("INSERT INTO fund_events(id,account,type,livemode,created,received,processed,note) VALUES(?,?,?,?,?,?,?,?)",
                        (event["id"], acct, event["type"][:80], int(event["livemode"]), event["created"], _now(), _now(), note))
         db.commit()
+    except billing.StripeUnavailable:      # a Stripe não respondeu, ou o pagamento ainda não foi visto: ela manda de novo
+        db.rollback()
+        return "", 503
     except Exception:
         db.rollback()
         raise
+    if change and change[0] == "reembolso":
+        import fund_refunds
+        try:
+            fund_refunds.flush(db)
+        except Exception:          # e-mail nunca faz a Stripe repetir o evento
+            current_app.logger.warning("Falha ao enviar os avisos de reembolso e contestação.")
+        change = None
     if change and change[0] == "deauthorized":
         mail_owner(db, row["group_id"], "A conta da igreja na Stripe foi desconectada da Bíblia de Bolso",
                    ["A autorização da Bíblia de Bolso na conta da igreja na Stripe foi retirada. As contribuições não chegam a essa conta. "
