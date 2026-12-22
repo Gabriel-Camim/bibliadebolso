@@ -35,6 +35,9 @@ FONTES = {
     "commons": "Wikimedia Commons (CC0 ou domínio público)",
     "pixabay": "Pixabay (licença Pixabay)",
 }
+# Fontes no painel. The Met e Pixabay ficam guardadas no código, mas fora do painel por decisão do dono (22/12):
+# o The Met recusou a busca vinda do servidor e o Pixabay precisa de chave. Para voltar, inclua aqui.
+ATIVAS = ("aic", "commons")
 LICENCAS = {
     "met": ("Domínio público (CC0)", "https://www.metmuseum.org/policies/image-resources"),
     "aic": ("Domínio público (CC0)", "https://www.artic.edu/open-access/open-access-images"),
@@ -96,7 +99,10 @@ def search_met(term, limit):
     for object_id in (found.get("objectIDs") or [])[:limit * 4]:
         if len(out) >= limit:
             break
-        item = _get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{int(object_id)}")
+        try:
+            item = _get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{int(object_id)}")
+        except requests.RequestException:          # uma obra que não abre não derruba a busca inteira
+            continue
         if not item.get("isPublicDomain") or not item.get("primaryImage"):
             continue
         license, url = LICENCAS["met"]
@@ -244,7 +250,12 @@ def import_candidates(source, term, limit=POR_BUSCA, fetch=None, download=None):
     try:
         candidates = fetch(term, limit * 2)
     except (requests.RequestException, ValueError, KeyError) as error:
-        return 0, 0, f"a busca em {FONTES[source]} falhou ({type(error).__name__})"
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        current_app.logger.warning("Acervo dos cartões: busca em %s falhou (%s%s)", source, type(error).__name__,
+                                   f", HTTP {status}" if status else "")
+        reason = f"o site respondeu HTTP {status}" if status else type(error).__name__
+        hint = " (esse acervo recusou o pedido do nosso servidor; tente outra fonte)" if status in (401, 403, 429) else ""
+        return 0, 0, f"a busca em {FONTES[source]} falhou: {reason}{hint}"
     db, made, skipped, failed = get_db(), 0, 0, 0
     for item in candidates:
         if made >= limit:
@@ -326,7 +337,8 @@ def admin_art():
                                         (status, POR_PAGINA, (page - 1) * POR_PAGINA))]
     for row in rows:
         row["credito"] = credit(row)
-    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, fontes=FONTES, page=page, pages=pages,
+    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, page=page, pages=pages,
+                           fontes={key: FONTES[key] for key in ATIVAS},
                            pixabay=bool(pixabay_key()), r2=object_store.enabled(), por_busca=POR_BUSCA)
 
 
@@ -335,7 +347,7 @@ def admin_art():
 def admin_art_search():
     source = request.form.get("fonte")
     term = _clean(request.form.get("termo"), 80)
-    if source not in FONTES or not term:
+    if source not in ATIVAS or not term:
         flash("Escolha a fonte e escreva o que procurar.")
         return redirect(url_for("cartao.admin_art"))
     if source == "pixabay" and not pixabay_key():

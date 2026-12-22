@@ -14,7 +14,7 @@
   <label>Fonte <select name="fonte">{% for key, label in fontes.items() %}<option value="{{ key }}"{% if key == 'pixabay' and not pixabay %} disabled{% endif %}>{{ label }}{% if key == 'pixabay' and not pixabay %}: falta a chave{% endif %}</option>{% endfor %}</select></label>
   <label>O que procurar <input name="termo" maxlength="80" required placeholder="paisagem, céu, mar, flores, luz"></label>
   <button class="button primary" type="submit">Buscar até {{ por_busca }} artes</button>
-  <p class="muted">Pinturas antigas: tente landscape, sea, sky, flowers, mountains (os museus respondem melhor em inglês). As artes entram como pendentes.</p>
+  <p class="muted">Tente em inglês: landscape, sea, sky, flowers, mountains (os acervos respondem melhor assim). As artes entram como pendentes.</p>
 </form>
 <nav class="ca-tabs" aria-label="Estado">{% for key, label in [('pendente','Para ver'),('aprovada','Aprovadas'),('recusada','Recusadas')] %}
   <a href="{{ url_for('cartao.admin_art', estado=key) }}"{% if key == status %} aria-current="page"{% endif %}>{{ label }} ({{ counts.get(key, 0) }})</a>{% endfor %}</nav>
