@@ -1,4 +1,9 @@
-"""robots.txt, sitemap.xml, service worker e página offline."""
+"""robots.txt, sitemap.xml (e a saúde do mapa), service worker e página offline."""
+import html
+import re
+import time
+from urllib.parse import urlsplit
+
 from markupsafe import escape
 from flask import g, Blueprint, Response, current_app, render_template, request, url_for
 
@@ -28,9 +33,8 @@ def robots():
                     headers={"Cache-Control": "public, max-age=3600"})
 
 
-@bp.get("/sitemap.xml")
-def sitemap():
-    from reading_plans import PLANS
+def _main_pages():
+    """Páginas principais do site, as primeiras do mapa (e as que a saúde do mapa confere toda semana)."""
     paths = []
     for endpoint in PUBLIC_PAGES:
         try:
@@ -38,6 +42,13 @@ def sitemap():
         except Exception:   # um endereço ainda inexistente não deve derrubar o mapa
             continue
     paths.extend(INFORMATION_PAGES)
+    return paths
+
+
+def sitemap_paths():
+    """Endereços do sitemap.xml, na ordem do mapa e sem repetição. Precisa de um pedido aberto (url_for e banco)."""
+    from reading_plans import PLANS
+    paths = _main_pages()
     from reading_plans import _by_book
     paths.append(url_for("reading_plans.books_index"))
     for slug, plan in PLANS.items():
@@ -64,9 +75,151 @@ def sitemap():
     import community
     from core import get_db
     paths.extend(community.sitemap_paths(get_db()))
-    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path in dict.fromkeys(paths))
+    return list(dict.fromkeys(paths))
+
+
+@bp.get("/sitemap.xml")
+def sitemap():
+    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path in sitemap_paths())
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
     return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})
+
+
+# ───────────────────────── Saúde do mapa do site ─────────────────────────
+# Uma vez por semana (segunda, no relatório do dono) o servidor abre as páginas do sitemap por dentro, com o cliente de
+# testes do Flask: nada sai pela rede, não gasta banda da hospedagem e não passa pelo Google. Cada página é aberta como um
+# visitante sem conta, com DNT (a telemetria não conta como visita) e uma marca no pedido.
+HEALTH_BUDGET = 20.0          # segundos por rodada: a chamada do agendador tem 90 s no total (curl --max-time 90)
+HEALTH_SLOW = 2.0             # acima disso a página entra como lenta
+HEALTH_OTHER_SHARE = 0.5      # metade do tempo para as páginas fora da Bíblia; o resto (e o que sobrar) para a Bíblia
+HEALTH_CURSOR_KEY = "sitemap_health_cursor"     # onde a última rodada parou ("fora,bíblia"), em shop_settings
+HEALTH_AGENT = "SaudeDoMapa/1.0 (verificador interno do proprio site; fetch)"
+_clock = time.monotonic
+
+_TITLE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.I | re.S)
+_DESCRIPTION = re.compile(r"""<meta\s+name=["']description["']\s+content=["']([^"']*)["']""", re.I)
+_CANONICAL = re.compile(r"""<link\s+rel=["']canonical["']\s+href=["']([^"']*)["']""", re.I)
+
+
+def _seconds(value):
+    return f"{value:.1f}".replace(".", ",") + " s"
+
+
+def _page_problems(path, response, elapsed):
+    """Lista curta do que está errado numa página do mapa (vazia se está tudo certo)."""
+    problems = []
+    status = response.status_code
+    if 300 <= status < 400:
+        target = urlsplit(response.headers.get("Location", ""))
+        where = (target.path or "") + (f"?{target.query}" if target.query else "")
+        problems.append(f"redireciona para {where}" if where else f"redireciona ({status})")
+    elif status != 200:
+        problems.append(f"erro {status}")
+    elif response.mimetype == "text/html":
+        page = response.get_data(as_text=True)
+        title = _TITLE.search(page)
+        if not title or not html.unescape(title.group(1)).strip():
+            problems.append("sem título")
+        description = _DESCRIPTION.search(page)
+        if not description or not html.unescape(description.group(1)).strip():
+            problems.append("sem descrição")
+        canonical = _CANONICAL.search(page)
+        if canonical:
+            href = html.unescape(canonical.group(1)).strip()
+            origin = _origin()
+            own = href.removeprefix(origin) if origin and href.startswith(origin) else href
+            if own != path:
+                problems.append(f"canônico aponta para {own or 'vazio'}")
+    if elapsed > HEALTH_SLOW:
+        problems.append(f"lenta ({_seconds(elapsed)})")
+    return problems
+
+
+def _check_page(client, path):
+    """(problemas, segundos) de uma página aberta por dentro, como visitante sem conta."""
+    # Contexto próprio para cada página: sem ele o pedido de dentro herdaria o `g` (conta, banco, instantâneos) do
+    # pedido do agendador, e o fechamento do banco ao fim da página não aconteceria.
+    with current_app.app_context():
+        started = _clock()
+        try:
+            response = client.get(path, headers={"User-Agent": HEALTH_AGENT, "DNT": "1", "Sec-GPC": "1"},
+                                  environ_overrides={"biblia.health_check": True})
+        except Exception as error:          # nos testes o Flask repassa a exceção em vez de responder 500
+            return [f"erro 500 ({type(error).__name__})"], _clock() - started
+        elapsed = _clock() - started
+        try:
+            return _page_problems(path, response, elapsed), elapsed
+        finally:
+            response.close()
+
+
+def _read_cursor(db):
+    row = db.execute("SELECT value FROM shop_settings WHERE key=?", (HEALTH_CURSOR_KEY,)).fetchone()
+    try:
+        other, bible = (int(part) for part in (row["value"] if row else "0,0").split(","))
+    except ValueError:
+        other, bible = 0, 0
+    return max(other, 0), max(bible, 0)
+
+
+def _save_cursor(db, other, bible):
+    with db:
+        db.execute("INSERT INTO shop_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                   (HEALTH_CURSOR_KEY, f"{other},{bible}"))
+
+
+def _rotated(items, start):
+    start = start % len(items) if items else 0
+    return items[start:] + items[:start]
+
+
+def check_sitemap(budget=HEALTH_BUDGET):
+    """Abre as páginas do sitemap e devolve o que achou. Chamar dentro de um pedido (o agendador).
+
+    Toda rodada confere as páginas principais. O resto do mapa vai de onde a rodada anterior parou: primeiro as
+    páginas fora da Bíblia (até metade do tempo), depois os capítulos e aberturas da Bíblia até acabar o tempo.
+    Assim o mapa inteiro é coberto em algumas semanas, qualquer que seja a velocidade do servidor, e nenhuma rodada
+    passa de `budget` segundos (mais a última página, que já tinha começado)."""
+    from core import get_db
+    db = get_db()
+    paths = sitemap_paths()
+    listed = set(paths)
+    main = [p for p in _main_pages() if p in listed]
+    skip = set(main)
+    other = [p for p in paths if not p.startswith("/biblia/") and p not in skip]
+    bible = [p for p in paths if p.startswith("/biblia/")]
+    other_at, bible_at = _read_cursor(db)
+    client = current_app.test_client()
+    started = _clock()
+    problems, checked, other_done, bible_done = [], 0, 0, 0
+
+    def run(path):
+        nonlocal checked
+        found, _elapsed = _check_page(client, path)
+        checked += 1
+        if found:
+            problems.append((path, found))
+
+    for path in main:
+        if _clock() - started >= budget:
+            break
+        run(path)
+    for path in _rotated(other, other_at):
+        if _clock() - started >= budget * HEALTH_OTHER_SHARE:
+            break
+        run(path)
+        other_done += 1
+    for path in _rotated(bible, bible_at):
+        if _clock() - started >= budget:
+            break
+        run(path)
+        bible_done += 1
+    if other_done or bible_done:
+        _save_cursor(db, (other_at + other_done) % len(other) if other else 0,
+                     (bible_at + bible_done) % len(bible) if bible else 0)
+    return {"checked": checked, "total": len(paths), "problems": problems, "seconds": round(_clock() - started, 1),
+            "stopped": checked < len(paths), "bible_checked": bible_done, "bible_total": len(bible),
+            "bible_from": bible_at % len(bible) if bible else 0}
 
 
 @bp.get("/sw.js")

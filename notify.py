@@ -152,8 +152,9 @@ def _money(cents):
     return "R$ " + f"{cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def report(db, live):
-    """Resumo do dia (fuso de São Paulo) para mandar ao dono."""
+def report(db, live, sitemap_health=None):
+    """Resumo do dia (fuso de São Paulo) para mandar ao dono. `sitemap_health` (só às segundas, pelo agendador) é o
+    resultado de seo.check_sitemap; o botão do painel não passa nada e o relatório sai sem essa parte."""
     now = datetime.now(BRT)
     start = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
     paid = db.execute("SELECT count(*), coalesce(sum(total),0) FROM shop_orders WHERE livemode=? AND paid_at>=?", (live, start)).fetchone()
@@ -168,7 +169,34 @@ def report(db, live):
     lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
     if reviews:
         lines.append(f"Avaliações para aprovar: {reviews}")
+    lines += sitemap_health_lines(sitemap_health)
     return "\n".join(lines)
+
+
+SITEMAP_HEALTH_SHOWN = 5        # páginas com problema listadas; o resto vira "e mais N"
+
+
+def _count(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def sitemap_health_lines(health):
+    """Parte "Mapa do site" do relatório: páginas do sitemap que falham, redirecionam, demoram ou não têm título,
+    descrição ou canônico certo. Curta de propósito: o modelo do WhatsApp corta o texto em 900 caracteres."""
+    if not health:
+        return []
+    if health.get("error"):
+        return [f"🩺 Mapa do site: a conferência falhou ({health['error']})"]
+    checked, problems = health.get("checked", 0), health.get("problems") or []
+    head = f"🩺 Mapa do site: {_count(checked)} páginas conferidas"
+    status = f"{len(problems)} com problema" if problems else "todas ok"
+    lines = [f"{head}, {status}"]
+    for path, found in problems[:SITEMAP_HEALTH_SHOWN]:
+        shown = path if len(path) <= 48 else path[:47] + "…"
+        lines.append(f"· {shown}: {', '.join(found)}"[:110])
+    if len(problems) > SITEMAP_HEALTH_SHOWN:
+        lines.append(f"· e mais {len(problems) - SITEMAP_HEALTH_SHOWN}")
+    return lines
 
 
 def order_paid_text(order, low_stock_lines=()):
