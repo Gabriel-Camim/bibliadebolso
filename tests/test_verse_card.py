@@ -116,6 +116,21 @@ class VerseCardTest(TestCase):
             html = self.client.get("/hoje").get_data(as_text=True)
         self.assertIn(f'href="/cartao/{verse["id"]}"', html)
 
+    def test_create_card_button_on_home_and_bible_reader(self):
+        # o criador de cartões fica à vista nas ações do versículo da página inicial e na leitura
+        html = self.client.get("/").get_data(as_text=True)
+        found = re.search(r'id="card-link" href="/cartao/(\d+)"', html)
+        self.assertIsNotNone(found)
+        self.assertEqual(self.client.get(f"/cartao/{found.group(1)}").status_code, 200)
+        self.assertLess(html.index('id="card-link"'), html.index('data-vact-toggle'))
+        reader = self.client.get("/biblia/PSA/23?versiculo=1").get_data(as_text=True)
+        self.assertIn(f'href="/cartao/{PSALM_23_1}"', reader)
+        self.assertIn("Criar cartão", reader)
+
+    def test_home_card_link_follows_new_verse(self):
+        js = Path("static/site.js").read_text(encoding="utf-8")
+        self.assertIn('cardLink.href = "/cartao/" + verse.verse_id', js)
+
     def test_scheduled_tasks_prerender_todays_card(self):
         day = date(2026, 12, 22)
         with patch("journey.today", return_value=day), patch("notify.send_now") as send:

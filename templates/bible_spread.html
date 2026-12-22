@@ -105,6 +105,7 @@
                         </form>
                       {% endif %}
                       {% if not g.user %}<a class="verse-annotate" href="{{ url_for('accounts.login', next=verse_url(leaf.book, leaf.chapter, verse.start_verse)) }}">{{ icon('layers',14) }} Memorizar</a>{% endif %}
+                      <a class="verse-annotate" href="{{ url_for('cartao.page', verse_id=verse.id) }}">{{ icon('image',14) }} Criar cartão</a>
                       <button type="button" class="verse-annotate" data-copy-verse="“{{ verse.text }}” ({{ books[leaf.book] }} {{ leaf.chapter }}:{{ verse.verse }})">{{ icon('copy',14) }} Copiar</button>
                     </div>
                   {% endif %}

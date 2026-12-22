@@ -47,13 +47,14 @@
       </div>
       <div id="draw-error" role="status"></div>
     </article>
-    {# Cinco ações à vista (ouvir, copiar, WhatsApp, compartilhar, guardar) e o resto
+    {# Ações à vista (ouvir, copiar, criar cartão, marcar, WhatsApp, compartilhar, guardar) e o resto
        atrás de "Mais". Sem JavaScript, a segunda fileira aparece aberta. #}
     <nav class="vact" aria-label="Ações do versículo">
       <p class="vact-label">Fazer mais com este versículo</p>
       <div class="verse-grid">
         <button type="button" class="vt" data-verse-listen aria-pressed="false" hidden>{{ icon('headphones',20) }}<span>Ouvir</span></button>
         <button type="button" class="vt" data-verse-copy hidden>{{ icon('copy',20) }}<span>Copiar</span></button>
+        <a class="vt" id="card-link" href="{{ url_for('cartao.page', verse_id=verse.id) }}">{{ icon('image',20) }}<span>Criar cartão</span></a>
         {% if not g.user or not g.user.disabled %}<a class="vt" id="annotate-link" href="{{ url_for('bible.annotate', verse_id=verse.id) }}">{{ icon('feather',20) }}<span>Marcar</span></a>{% endif %}
         <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
         {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id, _anchor='publicar') }}">{{ icon('users',20) }}<span>Na comunidade</span></a>{% endif %}

@@ -350,6 +350,8 @@ if (draw) {
       document.dispatchEvent(new CustomEvent("verse:changed", {detail:{id:verse.verse_id, study_url:verse.study_url}}));
       const noteLink = document.querySelector("#annotate-link");
       if (noteLink) noteLink.href = verse.annotate_url;
+      const cardLink = document.querySelector("#card-link");
+      if (cardLink) cardLink.href = "/cartao/" + verse.verse_id;
       const giftLink = document.querySelector("#gift-link");
       if (giftLink && verse.gift_url) giftLink.href = verse.gift_url;
       const communityLink = document.querySelector("#community-link");
