@@ -17,7 +17,7 @@ import fund_page as fp
 import fundraising as fr
 from core import get_db
 from test_fund_campaigns import picture
-from test_fund_states import StatesBase
+from test_fund_states import CPF, StatesBase
 
 LD = re.compile(r'<script type="application/ld\+json" nonce="[^"]+">(.*?)</script>', re.S)
 
@@ -142,6 +142,25 @@ class PublicPageTest(PageBase):
         self.assertIn('aria-label="Foto 1, capa: Fachada do templo', html)
         for src in re.findall(r'href="(/campanhas/\d+/fotos/[^"?]+)" data-fp-thumb', html):
             self.assertEqual(self.visitor.get(src).status_code, 200)
+
+    def test_treasurer_without_editing_sees_the_preview_photos(self):
+        """Quem só tem tesouraria assina pela prévia: as fotos de antes de abrir abrem para ela, mas não o orçamento."""
+        cid = self.sent()
+        self.sign(cid, self.ana, "Ana Maria Souza", CPF)
+        self.assertEqual(self.camp(cid)["status"], "aguarda_tesouraria")
+        self.run_sql("UPDATE staff_roles SET perms='tesouraria' WHERE id=(SELECT role_id FROM staff_members WHERE user_id=3 AND group_id=?)",
+                     (self.gid,))
+        html = self.get(self.beto, self.page_url(cid))[1]
+        srcs = re.findall(r'(/campanhas/\d+/fotos/[^"?&]+)', html)
+        self.assertTrue(srcs, html[:4000])
+        for src in set(srcs):
+            r = self.beto.get(src)
+            self.assertEqual(r.status_code, 200, src)
+            self.assertNotIn("public", r.headers.get("Cache-Control", ""))
+            self.assertEqual(self.caio.get(src).status_code, 404)
+            self.assertEqual(self.visitor.get(src).status_code, 404)
+        # ver a prévia não dá direito de editar
+        self.assertNotEqual(self.beto.get(f"/campanhas/{cid}/criar/1").status_code, 200)
 
     def test_one_trip_to_the_database_per_block(self):
         cid = self.opened()
