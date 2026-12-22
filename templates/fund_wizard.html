@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 {% set nxt = step + 1 if step < 7 else None %}
-{% set step_errors = all_errors.get(step, {}) if step in camp.done else {} %}
+{% set step_errors = all_errors.get(step, {}) if step in camp.done and step != 1 else {} %}
 {% set pending = steps | map('first') | reject('equalto', step) | select('in', state | dictsort | selectattr(1, 'equalto', 'erro') | map('first') | list) | list %}
 <div class="fw" data-fw data-cid="{{ camp.id }}" data-step="{{ step }}" data-rev="{{ camp.edit_rev }}">
   <div class="fw-top">

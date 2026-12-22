@@ -1088,10 +1088,12 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
     saved_items = plan_items(db, camp["id"])
     pics = photos(db, camp["id"])
     errors = check(db, camp, saved_items, pics, pol, g, c)
+    prereq = prerequisites(db, g, user, pol)
+    if any(not i["ok"] for i in prereq):          # a etapa 1 só fica pronta com a lista toda pronta
+        errors[1] = {"prereq": "falta algo do lado da igreja"}
     state = steps_state(camp, errors)
-    shown = {} if step not in camp["done"] else dict(errors.get(step, {}))
+    shown = {} if step not in camp["done"] or step == 1 else dict(errors.get(step, {}))
     shown.update(typed_errors or {})
-    prereq = prerequisites(db, g, user, pol) if step in (1, 7) else None
     view_items = items if items is not None else saved_items
     for it in view_items:
         it.setdefault("value", money_input(it.get("planned_cents")))
