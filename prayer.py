@@ -279,8 +279,18 @@ def group_remove_member(code, member_id):
     group, _ = _group_for(code, user)
     if group["owner_id"] != user["id"] or member_id == user["id"]:
         abort(403)
-    write_one("DELETE FROM prayer_members WHERE group_id=? AND user_id=?", (group["id"], member_id))
-    return redirect(url_for("prayer.group", code=code), code=303)
+    db = get_db()
+    fresh = secrets.token_hex(8)
+    with db:
+        removed = db.execute("DELETE FROM prayer_members WHERE group_id=? AND user_id=?", (group["id"], member_id)).rowcount
+        if removed:
+            # Quem foi tirado ainda tem o link antigo: sem trocar o convite, bastaria tocar em "Entrar" para voltar
+            # e ler de novo os pedidos do grupo. Quem continua no grupo chega pela lista de grupos, que usa o código novo.
+            db.execute("UPDATE prayer_groups SET code=? WHERE id=?", (fresh, group["id"]))
+    if not removed:
+        return redirect(url_for("prayer.group", code=code), code=303)
+    flash("Pessoa tirada do grupo. O link de convite mudou: o antigo não funciona mais.")
+    return redirect(url_for("prayer.group", code=fresh), code=303)
 
 
 @bp.post("/oracao/grupos/<code>/apagar")
