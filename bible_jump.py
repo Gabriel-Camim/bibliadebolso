@@ -32,6 +32,12 @@ ALIASES.update({
 })
 
 
+# Capítulo e versículo como as pessoas escrevem: "João 3:16", "Jo 3.16" (o jeito mais comum no Brasil),
+# "Jo 3,16" ou "Jo 3 16", e também um trecho, como "Mt 5:3-12" ou "Rm 8.28 a 30". Um trecho abre no
+# primeiro versículo. O livro vem antes e é o mais curto possível, por isso "1 Co 13 4" é 1 Coríntios 13:4.
+REFERENCE = re.compile(r"(.+?)\s*(\d{1,3})(?:(?:\s*[:.,]\s*|\s+)(\d{1,3})(?:\s*(?:[-–—]|a)\s*\d{1,3})?)?", re.I)
+
+
 def _book(label):
     # A acentuação distingue o livro de Jó da abreviatura de João.
     return "JOB" if label.strip().casefold() == "jó" else ALIASES.get(_key(label))
@@ -55,8 +61,13 @@ def destination(query):
     book = _book(query)
     if book:
         return url_for("bible.chapter", book_code=book, chapter=books[book][0])
-    ref = re.fullmatch(r"(.+?)\s*(\d{1,3})(?:\s*[:,]\s*(\d{1,3}))?", query)
+    ref = REFERENCE.fullmatch(query)
     book = _book(ref[1]) if ref else None
+    titled = _book(f"{ref[1]} {ref[2]}") if ref and ref[3] is not None else None
+    if titled and (titled, int(ref[3])) in chapters:
+        # Livro cujo título termina em número, seguido do capítulo: "Salmo 151 1" é o capítulo 1 de Salmo 151,
+        # não o versículo 1 do Salmo 151 (que não existe).
+        return url_for("bible.chapter", book_code=titled, chapter=int(ref[3]))
     if not book:
         raise ValueError("Use uma referência como João 3:16, o número da página ou uma palavra.")
     chapter = int(ref[2])
