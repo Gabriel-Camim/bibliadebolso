@@ -152,9 +152,9 @@ def _money(cents):
     return "R$ " + f"{cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def report(db, live):
-    """Resumo do dia (fuso de São Paulo) para mandar ao dono."""
-    now = datetime.now(BRT)
+def report(db, live, now=None):
+    """Resumo do dia (fuso de São Paulo) para mandar ao dono. Às segundas, inclui a posição no Google."""
+    now = (now or datetime.now(BRT)).astimezone(BRT)
     start = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
     paid = db.execute("SELECT count(*), coalesce(sum(total),0) FROM shop_orders WHERE livemode=? AND paid_at>=?", (live, start)).fetchone()
     waiting = db.execute("SELECT count(*) FROM shop_orders WHERE livemode=? AND status IN ('paid','preparing')", (live,)).fetchone()[0]
@@ -168,7 +168,17 @@ def report(db, live):
     lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
     if reviews:
         lines.append(f"Avaliações para aprovar: {reviews}")
+    lines += search_console_lines(now)
     return "\n".join(lines)
+
+
+def search_console_lines(now):
+    """Seção semanal (segunda) do Search Console. Independente das outras seções; nunca derruba o relatório."""
+    try:
+        import search_console
+        return search_console.search_console_lines(now)
+    except Exception:
+        return []
 
 
 def order_paid_text(order, low_stock_lines=()):

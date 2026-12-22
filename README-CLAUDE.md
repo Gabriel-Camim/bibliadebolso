@@ -188,3 +188,20 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Salvar publicação** sem recarregar (`data-save` em `_post.html`, tratado em `static/social.js`).
 - Ainda por fazer (maior ganho restante): juntar as ~20 leituras avulsas do perfil (`social.profile`) e da página de grupo, a moldura da comunidade (`_community.html`) em uma leitura só, e carregar o MapLibre (1 MB) só quando o mapa aparece.
 - **Medir a produção.** Com a conta do dono aberta, toda página devolve o cabeçalho `Server-Timing` (`app;dur=` tempo do servidor em ms e `db` com as idas ao banco remoto). Aparece na aba Rede do navegador; ninguém além do dono recebe. Na homologação (`HOMOLOGACAO=1`) qualquer conta aberta recebe, porque lá não há login do Google.
+
+## Posição no Google (Search Console) — `search_console.py`
+
+- Toda **segunda** (Brasília) o relatório diário do WhatsApp ganha a seção 🔎: últimos 7 dias com dados completos (termina 3 dias antes de hoje, porque o Search Console fecha os números com 2 a 3 dias de atraso) contra os 7 dias anteriores — cliques, impressões, posição média, as 3 buscas que mais trouxeram cliques e as buscas acompanhadas (`WATCH`: salmo 91, salmo 23, versículo do dia, bíblia online, versículos sobre ansiedade, versículos para o ano novo), com posição, cliques e ↑/↓. **↑ = melhorou** (para a posição, ↑ quer dizer que o site subiu: número menor). Busca com e sem acento conta junto. O mesmo quadro aparece em `/ademir/metricas` (guardado 6 h; falha, 10 min). Nada vai para os usuários.
+- Sem chave: "falta ligar o Search Console". Qualquer erro vira uma linha curta e o relatório sai igual (pedidos com tempo de 3 s + 8 s, as três consultas em paralelo, teto de 20 s).
+- Variáveis na Render: `GSC_SERVICE_ACCOUNT_JSON` (conteúdo do arquivo JSON da chave; também aceita o arquivo em base64) e, opcional, `GSC_SITE` (padrão `sc-domain:bibliadebolso.com`; se a propriedade for do tipo "prefixo do URL", use `https://bibliadebolso.com/`).
+
+Como ligar (uma vez):
+1. Em https://console.cloud.google.com escolha (ou crie) um projeto. Em **APIs e serviços > Biblioteca**, procure **Google Search Console API** e clique em **Ativar**.
+2. Em **IAM e administrador > Contas de serviço**, **Criar conta de serviço** (nome: `relatorio-search-console`). Não precisa dar papel nenhum no projeto; conclua.
+3. Abra a conta criada > aba **Chaves** > **Adicionar chave > Criar nova chave > JSON**. Um arquivo `.json` é baixado. Guarde-o só com você.
+4. Copie o e-mail da conta de serviço (termina em `.iam.gserviceaccount.com`).
+5. No Search Console (https://search.google.com/search-console), abra a propriedade **bibliadebolso.com** > **Configurações > Usuários e permissões > Adicionar usuário**, cole o e-mail e escolha a permissão **Restrito** (só leitura, já basta para os relatórios de desempenho). Só um proprietário da propriedade consegue adicionar.
+6. Na Render, no serviço do site > **Environment**, crie `GSC_SERVICE_ACCOUNT_JSON` e cole o conteúdo inteiro do arquivo JSON. Salve (a Render reinicia o site).
+7. Para conferir sem esperar a segunda: abra `/ademir/metricas` e veja o quadro "Posição no Google".
+
+Se der "HTTP 403", o e-mail da conta de serviço não foi adicionado à propriedade (ou foi em outra propriedade; confira `GSC_SITE`). Se o Google Cloud não deixar criar a chave JSON, a organização bloqueia chaves de conta de serviço (política `iam.disableServiceAccountKeyCreation`); crie o projeto numa conta pessoal do Google. Não testado contra o Google de verdade daqui: só com respostas simuladas (`tests/test_posicao_google.py`).

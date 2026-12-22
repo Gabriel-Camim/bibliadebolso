@@ -96,6 +96,29 @@
       <p class="note">{{ aff.affiliates }} ativos · {{ aff.clicks|num }} cliques · {{ aff.signups }} cadastros · comissões {{ aff.commissions_cents|brl }} (a pagar {{ aff.pending_cents|brl }}). <a href="{{ url_for('crm.campaigns') }}">Ver campanhas e ROI</a></p></article>
   </div>
 
+  <article class="card" id="posicao-google"><h2>Posição no Google</h2>
+    {% if gsc.ok %}
+      <p class="note">Search Console, {{ gsc.start[8:10] }}/{{ gsc.start[5:7] }} a {{ gsc.end[8:10] }}/{{ gsc.end[5:7] }} (os dados chegam com uns 3 dias de atraso), comparado com os 7 dias anteriores. Posição menor é melhor.</p>
+      {% if gsc.cur %}<dl class="tiles">
+        {{ tile('Cliques', gsc.cur.clicks|num, ('antes ' ~ (gsc.prev.clicks|num)) if gsc.prev else 'sem semana anterior') }}
+        {{ tile('Impressões', gsc.cur.impressions|num, ('antes ' ~ (gsc.prev.impressions|num)) if gsc.prev else 'sem semana anterior') }}
+        {{ tile('Posição média', ('%.1f'|format(gsc.cur.position))|replace('.', ','), ('antes ' ~ ('%.1f'|format(gsc.prev.position))|replace('.', ',')) if gsc.prev else 'sem semana anterior') }}
+      </dl>{% else %}<p class="note">O site não apareceu no Google nesta semana.</p>{% endif %}
+      <div class="scroll"><table><thead><tr><th>Busca acompanhada</th><th class="n">Posição</th><th class="n">Antes</th><th class="n">Cliques</th><th class="n">Antes</th><th class="n">Impressões</th></tr></thead><tbody>
+        {% for w in gsc.watch %}<tr><td>{{ w.term }}</td>
+          {% if w.cur %}<td class="n">{{ ('%.1f'|format(w.cur.position))|replace('.', ',') }}</td>{% else %}<td class="n muted">sem aparições</td>{% endif %}
+          <td class="n">{{ ('%.1f'|format(w.prev.position))|replace('.', ',') if w.prev else '—' }}</td>
+          <td class="n">{{ w.cur.clicks|num if w.cur else 0 }}</td><td class="n">{{ w.prev.clicks|num if w.prev else '—' }}</td>
+          <td class="n">{{ w.cur.impressions|num if w.cur else 0 }}</td></tr>{% endfor %}
+      </tbody></table></div>
+      <h3>Buscas que mais trouxeram cliques</h3>
+      {% for r in gsc.top %}<p class="note">{{ r.query }}: {{ r.clicks|num }} cliques · {{ r.impressions|num }} impressões · posição {{ ('%.1f'|format(r.position))|replace('.', ',') }}</p>{% else %}<p class="note">Nenhuma busca com dados nesta semana.</p>{% endfor %}
+    {% elif gsc.missing %}
+      <p class="note">Falta ligar o Search Console: crie a conta de serviço e cole a chave em <code>GSC_SERVICE_ACCOUNT_JSON</code> na Render (passo a passo no README-CLAUDE.md).</p>
+    {% else %}
+      <p class="note warn">Não consegui ler o Search Console: {{ gsc.reason }}. Tento de novo em alguns minutos.</p>
+    {% endif %}</article>
+
   <article class="card"><h2>Páginas mais vistas</h2>
     <div class="scroll"><table><thead><tr><th>Página</th><th class="n">Visualizações</th><th class="n">Visitantes</th></tr></thead><tbody>
       {% for p in audience.pages %}<tr><td>{{ p.path }}</td><td class="n">{{ p.views|num }}</td><td class="n">{{ p.visitors|num }}</td></tr>{% else %}<tr><td colspan="3" class="muted">As visitas começam a aparecer aqui assim que o site recebe acessos.</td></tr>{% endfor %}
