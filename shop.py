@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # lembrete para voltar à leitura (só quem ligou em Privacidade)
+        import reading_reminder
+        result["lembrete_leitura"] = reading_reminder.flush()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o lembrete de leitura por e-mail.")
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
