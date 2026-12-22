@@ -1803,6 +1803,11 @@ def scheduled_tasks():
         result["avisos_campanhas"] = fund_notices.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha ao mandar os avisos das campanhas.")
+    try:                                    # prestação de contas: concluir, avisos de prazo e o atraso além da tolerância
+        import fund_proofs
+        result["contas"] = fund_proofs.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as prestações de contas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()

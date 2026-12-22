@@ -685,6 +685,8 @@ def prerequisites(db, g, user, pol):
     items.append({"key": "abertas", "title": f"Campanhas abertas: {n} de {limit}", "ok": n < limit, "who": "responsavel",
                   "who_text": "Quem resolve: a equipe da igreja",
                   "detail": "Cabe mais uma." if n < limit else "Encerre uma campanha para abrir outra."})
+    import fund_proofs                    # etapa 14: contas atrasadas de outra campanha bloqueiam o envio
+    items.append(fund_proofs.prerequisite(db, g))
     if not pol["accept_new"]:
         items.append({"key": "pausa", "title": "Novas campanhas", "ok": False, "who": "site", "bad": True, "who_text": "Quem resolve: a Bíblia de Bolso",
                       "detail": "A Bíblia de Bolso pausou o envio de campanhas novas. O rascunho fica guardado."})
@@ -979,7 +981,9 @@ def save_items(db, camp, items, user, files):
     if gone:
         db.execute(f"DELETE FROM fund_plan_items WHERE campaign_id=? AND id IN ({','.join('?' * len(gone))})", (camp["id"], *gone))
     marks = ",".join("?" * len(used)) or "''"
-    db.execute(f"DELETE FROM fund_files WHERE campaign_id=? AND id NOT IN ({marks})", (camp["id"], *used))
+    # os arquivos dos comprovantes (etapa 14, fund_expenses) ficam: só os orçamentos que saíram do plano são apagados
+    db.execute(f"""DELETE FROM fund_files WHERE campaign_id=? AND id NOT IN ({marks})
+                   AND id NOT IN (SELECT file_id FROM fund_expenses WHERE campaign_id=?)""", (camp["id"], *used, camp["id"]))
     return errors
 
 
