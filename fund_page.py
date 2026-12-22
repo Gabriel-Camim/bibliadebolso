@@ -18,6 +18,8 @@ O que existe nesta etapa
   - ?de=: contagem por dia e origem em fund_source_daily (sem cookie, sem pessoa, respeitando DNT e GPC, sem robôs e sem a
     equipe), gravada por core.defer_write para não segurar a página. É o que o painel (etapa 13) vai ler.
   - Denunciar: formulário simples (com conta), uma vez por pessoa, guardado em fund_audit para a etapa 16 tratar.
+  - Orações e comentários (etapa 11): fund_talk.block() monta a seção depois das novidades (render()); quando uma oração
+    ou um comentário é recusado, render() volta a página com o texto digitado e o erro ao lado do campo.
 
 Uma ida ao banco por bloco: campanha com igreja e conta, itens, fotos, assinaturas. Valores em centavos.
 """

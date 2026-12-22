@@ -33,7 +33,7 @@
     <button type="button" data-share-sheet data-tag-source data-kind="Oração da campanha" data-url="{{ path }}#oracao-{{ p.id }}" data-title="Oração pela campanha {{ c.title }}" data-text="{{ p.body|truncate(140) }}">{{ ico('share', 20) }}Compartilhar</button>{% endif %}
     {% if t.uid and p.user_id == t.uid %}<form method="post" action="{{ url_for('fund_talk.prayer_delete', cid=c.id, pid=p.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" data-confirm="Apagar a sua oração? Não dá para desfazer.">{{ ico('trash', 20) }}Apagar</button></form>
-    {% elif t.uid and t.why is none and not p.hidden %}{{ report('oracao_campanha', p.id, 'Denunciar a oração de ' ~ p.name, path ~ '#oracao-' ~ p.id, t.reasons) }}{% endif %}
+    {% elif t.uid and t.why is none and not p.hidden and not t.mod %}{{ report('oracao_campanha', p.id, 'Denunciar a oração de ' ~ p.name, path ~ '#oracao-' ~ p.id, t.reasons) }}{% endif %}
     {% if t.mod %}<form method="post" action="{{ url_for('fund_talk.prayer_hide', cid=c.id, pid=p.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       {% if p.hidden %}<button type="submit" name="acao" value="reexibir">{{ ico('eye', 20) }}Reexibir</button>
