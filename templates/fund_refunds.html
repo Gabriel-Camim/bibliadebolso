@@ -25,10 +25,11 @@
     <h2 id="todo-h">O que precisa de você</h2>
     {% if disputes or asks %}<ul class="fr-todo">
       {% for a in disputes %}<li class="hot">
-        <p><b>Contestação de {{ money(a.gross) }}</b> num pagamento com {{ 'Pix' if a.d.method == 'pix' else 'cartão' }} de {{ when(a.d.paid_at, '%d/%m') }}.
+        <p><b>{{ 'Consulta do banco' if a.status.startswith('warning') else 'Contestação' }} de {{ money(a.gross) }}</b> num pagamento com {{ 'Pix' if a.d.method == 'pix' else 'cartão' }} de {{ when(a.d.paid_at, '%d/%m') }}.
           {% if a.amount %}O valor já saiu do saldo da igreja até a decisão.{% endif %}
-          <span class="when">{% if a.due_by %}Responda na Stripe até {{ when(a.due_by, '%d/%m/%Y') }}. {% endif %}Sem resposta, a igreja perde a contestação.</span></p>
-        <div class="fg-btns"><a class="fp-btn sm" href="{{ dashboard_url(a, live) }}" rel="noopener">Responder na Stripe</a></div></li>
+          {% if a.d.charge_mode == 'destino' %}<span class="when">Nesta campanha a cobrança passa pela conta da Bíblia de Bolso, que responde à contestação na Stripe e avisa a igreja.</span></p></li>
+          {% else %}<span class="when">{% if a.due_by %}Responda na Stripe até {{ when(a.due_by, '%d/%m/%Y') }}. {% endif %}Sem resposta, a igreja perde a contestação.</span></p>
+        <div class="fg-btns"><a class="fp-btn sm" href="{{ dashboard_url(a, live) }}" rel="noopener">Responder na Stripe</a></div></li>{% endif %}
       {% endfor %}
       {% for r in asks %}<li class="warn" id="pedido-{{ r.id }}">
         <p><b>Pedido de reembolso de {{ money(r.left) }}:</b> “{{ r.reason }}”

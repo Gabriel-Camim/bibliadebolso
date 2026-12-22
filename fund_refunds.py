@@ -621,10 +621,13 @@ def _mail_treasury(db, row, what, due_by=None):
                  "para a Bíblia de Bolso."]
     else:
         subject = f"Contestação de cartão na campanha {title[:60]}"
-        lines = [f"Uma contribuição com cartão da campanha “{title}” foi contestada no banco de quem pagou. O valor sai do saldo "
-                 "da igreja até a decisão.",
-                 (f"Responda no painel da Stripe da igreja até {when(due_by, '%d/%m/%Y')}. " if due_by else "Responda no painel da Stripe da igreja. ")
-                 + "Sem resposta, a igreja perde a contestação."]
+        lines = [f"Uma contribuição com cartão da campanha “{title}” foi contestada no banco de quem pagou."]
+        if row["charge_mode"] == "destino":
+            lines.append("Nesta campanha a cobrança passa pela conta da Bíblia de Bolso, que responde à contestação na Stripe e avisa a igreja.")
+        else:
+            lines.append("O valor sai do saldo da igreja até a decisão. " +
+                         (f"Responda no painel da Stripe da igreja até {when(due_by, '%d/%m/%Y')}. " if due_by else
+                          "Responda no painel da Stripe da igreja. ") + "Sem resposta, a igreja perde a contestação.")
     lines.append(f"Veja na página da tesouraria: {_treasury_url(row['campaign_id'])}")
     for p in _people(db, staff.holders(db, row["group_id"], "tesouraria")):
         if fund_sign.email_ok(p["email"]):
@@ -850,7 +853,7 @@ def treasury(cid):
         "fund_refunds.html", camp=camp, g=g, rows=rows, more=more, receipt=receipt, disputes=disputes, asks=asks, totals=ledger(db, cid),
         fee_back=bool(pol.get("fee_refund")), reply_days=pol.get("refund_reply_days") or 7, money=money, when=when,
         money_input=fundraising.money_input, dispute_text=DISPUTE_TEXT, source_text=SOURCE_TEXT, dashboard_url=dashboard_url,
-        live=fund_give.live(), reason_min=REASON_MIN, reason_max=REASON_MAX, now=now, show_cnpj=None))
+        live=fund_give.live(), reason_min=REASON_MIN, reason_max=REASON_MAX, now=now))
     resp.headers["Cache-Control"] = "private, no-store"
     resp.headers["X-Robots-Tag"] = "noindex"
     return resp
