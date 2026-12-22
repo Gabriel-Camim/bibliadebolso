@@ -872,3 +872,79 @@ class CardPhotoLayerTest(TestCase):
             from core import get_db
             last = get_db().execute("SELECT detail FROM site_events WHERE kind='card_photo' ORDER BY id DESC LIMIT 1").fetchone()[0]
             self.assertEqual(last, kept)
+
+
+class CardTemplatesTest(TestCase):
+    """Fase 3: modelos guardados na conta (o jeito do cartão, para usar em outro versículo)."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "modelos.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.executemany("INSERT INTO users(google_sub,email,name,phone_e164) VALUES(?,?,?,?)",
+                               [("ana", "ana@example.test", "Ana", "+5511987654321"), ("bia", "bia@example.test", "Bia", "+5511987654322")])
+
+    def login(self, user_id, client=None):
+        with (client or self.client).session_transaction() as saved:
+            saved["user_id"] = user_id
+            saved["_csrf"] = "protecao"
+
+    def save(self, **body):
+        return self.client.post("/cartao/modelos", json=body, headers={**self.BROWSER, "X-CSRF-Token": "protecao"})
+
+    def test_visitor_is_asked_to_sign_in(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("para guardar modelos", html)
+        self.assertNotIn("data-card-model-form", html)
+        with self.client.session_transaction() as saved:
+            saved["_csrf"] = "protecao"
+        self.assertEqual(self.save(nome="x").status_code, 401)
+
+    def test_template_keeps_the_look_not_the_verse(self):
+        self.login(1)
+        data = self.save(nome="  Meu   Natal ", estilo="belem-4", formato="status", letra="manuscrita", cor="creme",
+                         assinatura="Com carinho, Ana", destaque=[1, 2], ate=PSALM_23_1 + 2, verso=PSALM_23_1).get_json()
+        self.assertTrue(data["ok"])
+        [model] = data["modelos"]
+        self.assertEqual(model["nome"], "Meu Natal")
+        self.assertEqual(model["spec"], {"estilo": "belem-4", "formato": "status", "letra": "manuscrita", "tamanho": 0,
+                                         "alinhar": "centro", "cor": "creme", "assinatura": "Com carinho, Ana"})
+        self.assertNotIn("destaque", model["query"])
+        # na página de outro versículo o modelo aparece com o link que aplica o jeito
+        html = self.client.get(f"/cartao/{PSALM_23_1 + 1}", headers=self.BROWSER).get_data(as_text=True)
+        link = re.search(r'href="(/cartao/\d+\?[^"]*)"[^>]*>Meu Natal<', html).group(1).replace("&amp;", "&")
+        for part in ("estilo=belem-4", "formato=status", "letra=manuscrita", "cor=creme", "assinatura=Com"):
+            self.assertIn(part, link)
+        applied = self.client.get(link, headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn('data-letra="manuscrita"', applied)
+
+    def test_only_three_per_account_and_only_the_owner_deletes(self):
+        self.login(1)
+        for n in range(5):
+            data = self.save(nome=f"m{n}").get_json()
+        self.assertEqual([m["nome"] for m in data["modelos"]], ["m2", "m3", "m4"])
+        first = data["modelos"][0]["id"]
+        other = self.app.test_client()
+        self.login(2, other)
+        other.post(f"/cartao/modelos/{first}/apagar", json={}, headers={**self.BROWSER, "X-CSRF-Token": "protecao"})
+        with self.app.app_context():
+            self.assertEqual(len(verse_card.templates_of(1)), 3)
+            self.assertEqual(verse_card.templates_of(2), [])
+        data = self.client.post(f"/cartao/modelos/{first}/apagar", json={},
+                                headers={**self.BROWSER, "X-CSRF-Token": "protecao"}).get_json()
+        self.assertEqual([m["nome"] for m in data["modelos"]], ["m3", "m4"])
+
+    def test_form_without_javascript_saves_and_returns_to_the_card(self):
+        self.login(1)
+        reply = self.client.post("/cartao/modelos", data={"csrf_token": "protecao", "nome": "Simples", "verso": PSALM_23_1,
+                                                          "estilo": "noite", "alinhar": "esquerda"}, headers=self.BROWSER)
+        self.assertEqual(reply.status_code, 302)
+        self.assertIn("estilo=noite", reply.headers["Location"])
+        self.assertIn("alinhar=esquerda", reply.headers["Location"])
