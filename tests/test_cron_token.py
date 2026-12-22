@@ -72,7 +72,11 @@ class DailyReportOnce(TestCase):
 
     def test_failed_send_tries_again_later(self):
         with patch("notify.send_now", return_value=(False, "fora do ar")):
-            self.assertFalse(self.call(9).json["relatorio"])
+            with self.assertLogs(level="WARNING") as logs:
+                result = self.call(9).json
+            self.assertFalse(result["relatorio"])
+            self.assertNotIn("relatorio_erro", result)
+            self.assertIn("fora do ar", "\n".join(logs.output))
         self.assertTrue(self.call(10).json["relatorio"])
 
     def test_forced_report_still_works(self):
