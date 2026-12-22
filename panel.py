@@ -375,7 +375,7 @@ def privacy():
     return render_template("panel_privacy.html", visibilities=VISIBILITY, study_consent=study._consented(db), history_consent=history,
                            chats=chats, account_consent=consents["accepted_at"] if consents else None,
                            verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS,
-                           verse_channels=verse_mail.channels_for(db, g.user["id"]), verse_whatsapp=verse_mail.whatsapp_on(), **_context("privacidade"))
+                           verse_channels=verse_mail.channels_for(db, g.user["id"], g.user["phone_e164"]), verse_whatsapp=verse_mail.whatsapp_on(), **_context("privacidade"))
 
 
 # ───────────────────────── Suporte ─────────────────────────

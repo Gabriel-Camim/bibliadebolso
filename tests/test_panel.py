@@ -274,6 +274,45 @@ class PanelTest(TestCase):
             self.assertEqual(verse_mail.flush_whatsapp(lambda *a: (True, ""), datetime(2026, 12, 21, 7, 5, tzinfo=BRT)), 0)
             self.assertIsNotNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
 
+    def test_verse_whatsapp_overlapping_runs_never_send_twice(self):
+        from unittest import mock
+        from datetime import datetime
+        import verse_mail
+        from events import BRT
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        when = datetime(2026, 12, 19, 7, 5, tzinfo=BRT)
+        with mock.patch.dict(os.environ, env):
+            for client in (self.maria, self.joao):
+                client.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1"})
+            sent = []
+
+            def send(to, params):          # uma segunda rodada do agendador começa no meio da primeira
+                sent.append(to)
+                if len(sent) == 1:
+                    verse_mail.flush_whatsapp(send, when)
+                return True, ""
+            with self.app.test_request_context():
+                verse_mail.flush_whatsapp(send, when)
+        self.assertEqual(sorted(sent), ["5511987654322", "5511987654323"])
+
+    def test_verse_whatsapp_consent_does_not_follow_a_new_phone(self):
+        from unittest import mock
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        with mock.patch.dict(os.environ, env):
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1", "email": "1"})
+            self.assertIn('name="whatsapp" value="1" checked', self.maria.get("/conta/privacidade").get_data(as_text=True))
+            with self.app.app_context():
+                db = get_db()
+                with db:
+                    db.execute("UPDATE users SET phone_e164='+5511900000000' WHERE id=2")
+            self.assertNotIn('name="whatsapp" value="1" checked', self.maria.get("/conta/privacidade").get_data(as_text=True))
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "8", "email": "1"})
+            with self.app.app_context():
+                self.assertIsNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "8", "whatsapp": "1"})
+            with self.app.app_context():
+                self.assertEqual(get_db().execute("SELECT phone FROM verse_whatsapp WHERE user_id=2").fetchone()["phone"], "+5511900000000")
+
     def test_send_template_builds_the_meta_request_without_line_breaks(self):
         from unittest import mock
         import notify

@@ -57,10 +57,12 @@ def hour_for(db, user_id):
     return row["hour"] if row else None
 
 
-def channels_for(db, user_id):
-    """{'email': bool, 'whatsapp': bool} do que a pessoa marcou."""
+def channels_for(db, user_id, phone=None):
+    """{'email': bool, 'whatsapp': bool} do que a pessoa marcou. O aceite do WhatsApp só vale para o número em que foi
+    dado: se o celular da conta mudou, a caixa aparece desmarcada e é preciso marcar de novo."""
+    wa = db.execute("SELECT phone FROM verse_whatsapp WHERE user_id=?", (user_id,)).fetchone()
     return {"email": db.execute("SELECT 1 FROM verse_mail WHERE user_id=?", (user_id,)).fetchone() is not None,
-            "whatsapp": db.execute("SELECT 1 FROM verse_whatsapp WHERE user_id=?", (user_id,)).fetchone() is not None}
+            "whatsapp": wa is not None and bool(phone) and _digits(wa["phone"]) == _digits(phone)}
 
 
 @bp.post("/conta/versiculo-por-email")
@@ -83,10 +85,13 @@ def verse_mail_save():
         else:
             db.execute("DELETE FROM verse_mail WHERE user_id=?", (user["id"],))
         if by_whatsapp:
+            if not channels_for(db, user["id"], user["phone_e164"])["whatsapp"]:     # aceite novo ou de outro número
+                db.execute("DELETE FROM verse_whatsapp WHERE user_id=?", (user["id"],))
             db.execute("""INSERT INTO verse_whatsapp(user_id,hour,token,phone) VALUES(?,?,?,?)
                           ON CONFLICT(user_id) DO UPDATE SET hour=excluded.hour, phone=excluded.phone""",
                        (user["id"], hour, secrets.token_urlsafe(18), user["phone_e164"]))
-        elif hour is None or (form.get("canais") == "1" and whatsapp_on()):
+        elif hour is None or (form.get("canais") == "1" and whatsapp_on()) or \
+                not channels_for(db, user["id"], user["phone_e164"])["whatsapp"]:
             # Desliga o WhatsApp só quando a pessoa desmarcou de fato. Com a chave desligada a caixa nem aparece, então
             # salvar o e-mail não pode apagar um aceite antigo; o formulário antigo (só a hora) também não mexe nele.
             db.execute("DELETE FROM verse_whatsapp WHERE user_id=?", (user["id"],))
@@ -147,9 +152,10 @@ def flush(send=None, now=None):
     verse = journey.daily_verse(now.date())
     sent = 0
     for r in rows:
-        with db:
-            db.execute("UPDATE verse_mail SET last_day=? WHERE user_id=?", (today, r["user_id"]))
-        if not r["email"] or not verse:
+        with db:            # reserva a linha antes de mandar (duas rodadas ao mesmo tempo não repetem o e-mail)
+            claimed = db.execute("UPDATE verse_mail SET last_day=? WHERE user_id=? AND last_day<>?",
+                                 (today, r["user_id"], today)).rowcount
+        if not claimed or not r["email"] or not verse:
             continue
         subject, text = compose(r, verse, r["token"], base)
         sent += 1 if send(r["email"], subject, text, f"{base}/versiculo-do-dia/email/sair/{r['token']}") else 0
@@ -184,8 +190,11 @@ def flush_whatsapp(send=None, now=None, limit=200):
             with db:
                 db.execute("DELETE FROM verse_whatsapp WHERE user_id=?", (r["user_id"],))
             continue
-        with db:
-            db.execute("UPDATE verse_whatsapp SET last_day=? WHERE user_id=?", (today, r["user_id"]))
+        with db:            # reserva a linha: duas rodadas ao mesmo tempo não mandam a mesma mensagem paga
+            claimed = db.execute("UPDATE verse_whatsapp SET last_day=? WHERE user_id=? AND last_day<>?",
+                                 (today, r["user_id"], today)).rowcount
+        if not claimed:
+            continue
         ok, error = send(_digits(r["phone"]), [verse["reference"], verse["text"], f"{base}/versiculo-do-dia/whatsapp/sair/{r['token']}"])
         if not ok:
             current_app.logger.warning("Versículo por WhatsApp: envio falhou (%s)", error)
