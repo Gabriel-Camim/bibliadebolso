@@ -18,7 +18,7 @@ def _is_reference(query):
         return True
     if re.fullmatch(r"(?:(?:pagina|pag|p)\.?\s*)?[\d.]+", corpus._fold(query)):
         return True
-    ref = re.fullmatch(r"(.+?)\s*\d{1,3}(?:\s*[:,]\s*\d{1,3})?", query)
+    ref = bible_jump.REFERENCE.fullmatch(query)
     return bool(ref and bible_jump._book(ref[1]))
 
 

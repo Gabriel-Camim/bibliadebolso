@@ -299,25 +299,72 @@ def _by_place(rows, args):
     return out
 
 
-def _upcoming(db, args):
+def _upcoming(db, args, user=None):
     sql = _SELECT + " WHERE e.hidden=0 AND e.cancelled=0 AND coalesce(e.ends_at, e.starts_at+?) >= ?"
     params = [DEFAULT_LEN, _now()]
     limit_ts = _window(args.get("quando", ""))
     if limit_ts:
         sql += " AND e.starts_at < ?"
         params.append(limit_ts)
+    box = None
     try:
         w, s, e, n = (float(args[k]) for k in ("w", "s", "e", "n"))
         if all(map(math.isfinite, (w, s, e, n))):
-            sql += " AND (e.online=1 OR (e.lat BETWEEN ? AND ?"
-            params += [min(s, n), max(s, n)]
-            sql += (" AND e.lng BETWEEN ? AND ?))" if w <= e else " AND (e.lng >= ? OR e.lng <= ?)))")
-            params += [w, e]
+            box = (min(s, n), max(s, n), w, e)
+            # O recorte vai inteiro para o banco, antes do LIMIT. Evento de local reservado vem com uma folga do tamanho
+            # do arredondamento do pino (os dois pontos possíveis cabem nela) e quem decide é o filtro abaixo, sempre em
+            # Python: pelo pino público para todos e pelo exato só para quem pode ver o local. Assim o banco nunca usa
+            # outra regra de arredondamento que a do pino.
+            exact, exact_params = _box_sql("e.lat", "e.lng", box)
+            padded, padded_params = _box_sql("e.lat", "e.lng", _padded(box, ROUND_PAD))
+            sql += f" AND (e.online=1 OR (e.exact=1 AND {exact}) OR (e.exact=0 AND {padded}))"
+            params += exact_params + padded_params
     except (KeyError, ValueError):
         pass
     sql, params = _filters(sql, params, args)
     sql += " ORDER BY e.starts_at LIMIT 400"
-    return _by_place(db.execute(sql, params).fetchall(), args)[:200]
+    rows = db.execute(sql, params).fetchall()
+    if box:
+        reserved = [r["id"] for r in rows if not r["online"] and not r["exact"]]
+        going = _going_ids(db, user, reserved)
+        rows = [r for r in rows if r["online"] or r["exact"]
+                or _in_box(_public_point(r, False), box)
+                or (_can_see_place(r, user, r["id"] in going) and _in_box(_public_point(r, True), box))]
+    return _by_place(rows, args)[:200]
+
+
+# Maior diferença entre o ponto exato e o pino arredondado de _public_point (0,005 grau), com sobra.
+ROUND_PAD = 0.006
+
+
+def _padded(box, pad):
+    """O recorte com uma folga em volta. A largura é medida antes (um recorte que passa da linha de 180° vai de
+    oeste a leste dando a volta), e quando a folga fecha o buraco que sobrava o recorte vira o globo inteiro."""
+    south, north, west, east = box
+    span = east - west if west <= east else east - west + 360
+    if span + 2 * pad >= 360:
+        return south - pad, north + pad, -180.0, 180.0
+    wrap = lambda lng: ((lng + 180) % 360) - 180
+    return south - pad, north + pad, wrap(west - pad), wrap(east + pad)
+
+
+def _box_sql(lat, lng, box):
+    """Condição SQL de "ponto dentro do recorte" para as colunas dadas, com o recorte que passa da linha de 180°."""
+    south, north, west, east = box
+    lng_sql = f"{lng} BETWEEN ? AND ?" if west <= east else f"({lng} >= ? OR {lng} <= ?)"
+    return f"{lat} BETWEEN ? AND ? AND {lng_sql}", [south, north, west, east]
+
+
+def _in_box(point, box):
+    """O ponto está no recorte do mapa? Evento que só mostra o local a quem confirmou presença entra pelo ponto
+    arredondado (o mesmo do pino de quem não confirmou); pelo exato, só para quem pode ver o local. Antes o recorte
+    usava o ponto exato para todos: bastava ir encolhendo o mapa (w, s, e, n em /eventos/dados) até o evento sumir
+    para achar a porta da casa."""
+    lat, lng = point
+    south, north, west, east = box
+    if not south <= lat <= north:
+        return False
+    return west <= lng <= east if west <= east else (lng >= west or lng <= east)
 
 
 _DOW_SUN = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"]
@@ -390,7 +437,7 @@ def index():
     f["igreja"] = church_type(args)
     f["local"] = _clean(f["local"], 60)
     cal = _month_view(db, args) if view == "calendario" else None
-    rows = [] if cal else _upcoming(db, args)
+    rows = [] if cal else _upcoming(db, args, current_user())
 
     def link(**change):
         """Endereço desta página trocando só alguns parâmetros (os filtros continuam)."""
@@ -494,7 +541,7 @@ def data():
     gate()
     db = get_db()
     user = current_user()
-    rows = _upcoming(db, request.args)
+    rows = _upcoming(db, request.args, user)
     mine = _going_ids(db, user, [r["id"] for r in rows])
     pins = [_pin(r, _can_see_place(r, user, r["id"] in mine), r["going"]) for r in rows]
     # Evento online não tem pino: entra só na lista, para quem filtra por região também ver as aulas e cultos pela internet.

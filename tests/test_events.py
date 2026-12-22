@@ -85,6 +85,47 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(self.beto.get("/eventos/dados").json["pins"][0]["lat"], -26.3044)
         self.assertIn("Casa da Ana", self.ana.get(location).get_data(as_text=True))
 
+    def test_private_location_does_not_leak_through_map_box(self):
+        """Encolher o recorte do mapa em volta do ponto exato não pode revelar onde fica um evento de local reservado."""
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana, apto 3", title="Célula na casa"))
+        self.ana.post("/eventos/novo", data=self.form(title="Culto aberto", lat="-26.3044", lng="-48.8487"))
+        titles = lambda q: sorted(p["title"] for p in self.beto.get("/eventos/dados?" + q).json["pins"])
+        # recorte minúsculo em volta da porta (-26.3044, -48.8487): só o evento de local aberto aparece
+        self.assertEqual(titles("w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043"), ["Culto aberto"])
+        # recorte que pega a região arredondada (-26.3, -48.85) mas não a porta: o evento reservado aparece pelo pino público
+        self.assertEqual(titles("w=-48.851&s=-26.301&e=-48.849&n=-26.299"), ["Célula na casa"])
+        # recorte grande: os dois
+        self.assertEqual(titles("w=-50&s=-27&e=-48&n=-26"), ["Culto aberto", "Célula na casa"])
+        self.assertEqual(len(self.guest.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"]), 1)
+        # quem pode ver o local (a organizadora) continua achando o evento num recorte em volta do ponto exato
+        mine = sorted(p["title"] for p in self.ana.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"])
+        self.assertEqual(mine, ["Culto aberto", "Célula na casa"])
+
+    def test_private_location_on_rounding_tie_follows_public_pin(self):
+        """Num empate de arredondamento (-26.125), o recorte segue só o pino público: mover a borda sul por cima do
+        ponto exato, sem passar do pino, não pode fazer o evento sumir (isso revelaria o ponto exato)."""
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana", title="Célula",
+                                                       lat="-26.125", lng="-48.85"))
+        titles = lambda south: [p["title"] for p in self.beto.get(f"/eventos/dados?w=-48.9&s={south}&e=-48.8&n=-26.0").json["pins"]]
+        self.assertEqual(titles("-26.126"), ["Célula"])
+        self.assertEqual(titles("-26.124"), ["Célula"])
+
+    def test_map_padding_keeps_wrapped_viewport(self):
+        """Recorte que dá a volta pela linha de 180° e deixa de fora só uma faixa estreita: a folga não pode
+        transformá-lo num recorte minúsculo."""
+        from events import _padded
+        self.assertEqual(_padded((-27, -26, 0.005, 0), 0.006)[2:], (-180.0, 180.0))
+        south, north, west, east = _padded((-27, -26, 179.9, -179.9), 0.006)
+        self.assertAlmostEqual(west, 179.894)
+        self.assertAlmostEqual(east, -179.894)
+        self.assertEqual(_padded((-27, -26, -179.999, 179.999), 0.006)[2:], (-180.0, 180.0))
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana", title="Célula"))
+        pins = self.beto.get("/eventos/dados?w=0.005&s=-27&e=0&n=-26").json["pins"]
+        self.assertEqual([p["title"] for p in pins], ["Célula"])
+
     def test_rsvp_capacity_cancel_and_report(self):
         self.enable()
         location = self.ana.post("/eventos/novo", data=self.form(capacity="1")).headers["Location"]

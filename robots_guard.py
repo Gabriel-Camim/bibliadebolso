@@ -3,6 +3,8 @@
 - robots.txt pede aos robôs que coletam textos para treinar IA que não entrem. Buscadores (Google, Bing, DuckDuckGo)
   e os robôs que só buscam uma página quando alguém pergunta algo a um assistente continuam liberados.
 - Quem ignora o pedido e se identifica como um desses robôs recebe 403 com corpo mínimo, então quase não gasta banda.
+- Telas de entrada e cadastro são só para pessoas: robôs que se declaram robôs levam 403 ali (buscadores e prévias de link
+  continuam vendo a página), e um mesmo IP que abre essas telas mais de 100 vezes em 10 minutos espera alguns minutos.
 - A cada 10 minutos sai uma linha no registro do servidor com os pedidos e os bytes de cada tipo de visitante,
   para saber quem consome a banda. Nada vai para o banco e nenhum IP inteiro é gravado.
 """
@@ -36,7 +38,22 @@ _KNOWN_LOWER = tuple((name.lower(), name) for name in KNOWN_AGENTS)
 _GENERIC_BOT_WORDS = ("bot", "crawl", "spider", "scrap", "fetch", "http", "headless", "python", "java/")
 
 # Endereços que só redirecionam ou pedem login: para um robô são milhares de links novos que não levam a nada.
-EXTRA_DISALLOW = ("/biblia/versiculo/", "/entrar", "/presente", "/leitor/")
+EXTRA_DISALLOW = ("/biblia/versiculo/", "/entrar", "/cadastro", "/presente", "/leitor/")
+
+# Telas que só uma pessoa usa. Robôs que se declaram robôs e não estão na lista abaixo recebem 403 nelas.
+AUTH_PATHS = ("/entrar", "/cadastro")
+AUTH_PREFIXES = ("/auth/",)
+# Buscadores obedecem ao robots.txt e prévias de link (WhatsApp, Facebook...) mostram o convite para criar conta.
+AUTH_ALLOWED = {
+    "Googlebot", "Google-InspectionTool", "GoogleOther", "AdsBot-Google", "Storebot-Google", "bingbot", "BingPreview",
+    "DuckDuckBot", "YandexBot", "Baiduspider", "Applebot", "facebookexternalhit", "WhatsApp", "Twitterbot", "LinkedInBot",
+    "TelegramBot", "Slackbot", "Discordbot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User",
+    "Claude-User", "Claude-SearchBot", "navegador",
+}
+# Quantas vezes um mesmo IP pode abrir /entrar e /cadastro por janela. Uma pessoa abre poucas vezes; um grupo inteiro
+# de igreja no mesmo Wi-Fi criando conta junto ainda cabe com folga.
+AUTH_VIEWS_PER_IP = 100
+AUTH_MAX_IPS = 5000     # memória: acima disso a janela recomeça
 
 WINDOW_SECONDS = 600
 MAX_KEYS = 400          # limite de linhas guardadas por janela, para a memória não crescer com caminhos ou agentes estranhos
@@ -65,6 +82,36 @@ def classify(agent):
     if any(word in low for word in _GENERIC_BOT_WORDS):
         return "outro robô: " + agent[:80], blocked
     return "navegador", blocked
+
+
+def is_auth_path(path):
+    path = path or "/"
+    return path.rstrip("/") in AUTH_PATHS or path.startswith(AUTH_PREFIXES)
+
+
+def auth_refused(name):
+    """Robô que se declara robô (ou nem manda agente) e não é buscador nem prévia de link."""
+    return name not in AUTH_ALLOWED
+
+
+class AuthThrottle:
+    """Conta, só na memória e por janela, quantas vezes cada IP abriu as telas de entrada e cadastro."""
+
+    def __init__(self, limit=AUTH_VIEWS_PER_IP, window=WINDOW_SECONDS, clock=time.monotonic):
+        self.limit, self.window, self.clock = limit, window, clock
+        self.lock = threading.Lock()
+        self.started, self.seen = clock(), {}
+
+    def hit(self, ip):
+        """Soma uma abertura. Devolve os segundos de espera quando passou do limite, ou 0."""
+        with self.lock:
+            now = self.clock()
+            if now - self.started >= self.window or len(self.seen) >= AUTH_MAX_IPS:
+                self.started, self.seen = now, {}
+            count = self.seen[ip] = self.seen.get(ip, 0) + 1
+            if count <= self.limit:
+                return 0
+            return max(1, int(self.window - (now - self.started)))
 
 
 def path_group(path):
@@ -107,7 +154,7 @@ class TrafficCounter:
         self.total = [0, 0]
         self.agents = {}         # nome -> [pedidos, bytes, bloqueados]
         self.paths = {}          # (nome, grupo de caminho) -> pedidos
-        self.browser_nets = {}   # rede -> pedidos, só para 'navegador' (robôs que fingem ser navegador)
+        self.browser_nets = {}   # rede -> pedidos, para 'navegador' e 'outro robô' (robôs sem nome conhecido)
 
     def add(self, name, path, size, blocked=False, ip=""):
         """Conta um pedido. Devolve a linha de resumo se a janela anterior acabou de fechar, ou None."""
@@ -129,7 +176,7 @@ class TrafficCounter:
             key = (name, path_group(path))
             if key in self.paths or len(self.paths) < MAX_KEYS:
                 self.paths[key] = self.paths.get(key, 0) + 1
-            if name == "navegador":
+            if ip and (name == "navegador" or name.startswith("outro robô")):
                 net = ip_block(ip)
                 if net in self.browser_nets or len(self.browser_nets) < MAX_KEYS:
                     self.browser_nets[net] = self.browser_nets.get(net, 0) + 1
@@ -146,9 +193,9 @@ class TrafficCounter:
             where = ", ".join(f"{g} {c}" for g, c in top)
             extra = f", {blocked} bloqueados" if blocked else ""
             parts.append(f"{name}: {count} pedidos, {_human(size)}{extra} ({where})")
-        busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 300), key=lambda item: item[1], reverse=True)[:3]
+        busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 100), key=lambda item: item[1], reverse=True)[:3]
         if busy:
-            parts.append("redes de 'navegador' com muitos pedidos: " + ", ".join(f"{n} {c}" for n, c in busy))
+            parts.append("redes sem nome conhecido com muitos pedidos: " + ", ".join(f"{n} {c}" for n, c in busy))
         return " | ".join(parts)
 
 
@@ -183,6 +230,8 @@ def install(app):
 
     import core
 
+    throttle = app.extensions["auth_throttle"] = AuthThrottle()
+
     @app.before_request
     def refuse_ai_training_bots():
         name, blocked = classify(request.headers.get("User-Agent"))
@@ -190,6 +239,17 @@ def install(app):
         if blocked and request.path != "/robots.txt":
             # Sem cache compartilhado: a mesma URL continua aberta para navegadores e buscadores.
             return Response("", status=403, headers={"Cache-Control": "no-store", "Vary": "User-Agent"})
+        if is_auth_path(request.path):
+            if auth_refused(name):
+                request.environ["biblia.agent"] = (name, True)
+                return Response("", status=403, headers={"Cache-Control": "no-store", "Vary": "User-Agent"})
+            if request.method in ("GET", "HEAD") and request.path.rstrip("/") in AUTH_PATHS:
+                wait = throttle.hit(core.client_ip())
+                if wait:
+                    request.environ["biblia.agent"] = (name, True)
+                    body = "Muitas aberturas desta tela a partir da sua rede. Tente de novo em alguns minutos."
+                    return Response(body, status=429, mimetype="text/plain",
+                                    headers={"Retry-After": str(wait), "Cache-Control": "no-store"})
 
     @app.after_request
     def count_traffic(response):
@@ -197,8 +257,9 @@ def install(app):
             name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
             # HEAD, 304 e 204 só mandam cabeçalhos: o Content-Length ainda fala do arquivo, não do que saiu.
             no_body = request.method == "HEAD" or response.status_code in (204, 304) or response.status_code < 200
-            path, ip = request.path, core.client_ip() if name == "navegador" else ""
-            denied = blocked and response.status_code == 403
+            unnamed = name == "navegador" or name.startswith("outro robô")
+            path, ip = request.path, core.client_ip() if unnamed else ""
+            denied = blocked and response.status_code in (403, 429)
 
             def record(size):
                 try:

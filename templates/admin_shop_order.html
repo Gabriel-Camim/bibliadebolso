@@ -33,9 +33,10 @@
     {% elif me.label %}<p>Etiqueta <code>{{ me.label[:8] }}…</code> · {{ me.status or 'gerada' }}{% if me.cost %} · custo {{ money(me.cost) }}{% endif %} · {{ me.env }}</p>
       <div class="btn-row">{{ act('me_etiqueta','Imprimir etiqueta','primary') }}{{ act('me_rastrear','Atualizar rastreio') }}</div>
     {% elif me.can_buy %}{% if me.service %}<p class="shop-fine">Serviço escolhido pelo cliente: <strong>{{ o.carrier }}</strong>. Ambiente: {{ me.env }}.{% if me.missing %} Falta em Configuração da loja: {{ me.missing|join(', ') }}.{% endif %}</p>
+      {% if me.step %}<p class="shop-fine"><strong>A compra da etiqueta parou no meio</strong> ({{ 'criada, falta pagar' if me.step == 'carrinho' else 'paga, falta gerar' }}). Continuar usa a mesma etiqueta: não compra outra.</p>{% endif %}
       <form method="post" class="admin-form compact"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="me_comprar">
         {% if not o.document %}<label>CPF ou CNPJ do destinatário<input name="document" inputmode="numeric" required></label>{% endif %}
-        <button class="button primary small">Comprar etiqueta (usa o saldo da carteira)</button></form>
+        <button class="button primary small">{% if me.step == 'paga' %}Continuar a compra (só gerar a etiqueta){% elif me.step %}Continuar a compra (usa o saldo da carteira){% else %}Comprar etiqueta (usa o saldo da carteira){% endif %}</button></form>
       {% else %}<p class="shop-fine">Pedido feito com frete da tabela; registre o envio manualmente abaixo.</p>{% endif %}{% endif %}{% endif %}
     {% if track %}<p><a href="{{ track }}" target="_blank" rel="noopener">Acompanhar o rastreio</a></p>{% endif %}</div></div>
 {% if codes %}<div class="card"><h2>Códigos NFC deste pedido</h2>{% for c in codes %}<p><code>{{ base }}/n/{{ c.code }}</code> · {{ c.taps }} toque(s)</p>{% endfor %}</div>{% endif %}

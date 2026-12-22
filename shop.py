@@ -921,6 +921,7 @@ def _checkout_again(db, user, coupon, method, delivery, uf, option, form, errors
 
 
 @bp.route("/loja/finalizar", methods=["GET", "POST"])
+@login_required(post_return=lambda: url_for("shop.checkout"))
 def checkout():
     db = get_db()
     user = current_user()
@@ -929,13 +930,14 @@ def checkout():
         # só leitura: configurações, produtos, fretes, carrinho salvo e endereço salvo numa única viagem
         cursors = prime(db, ([("SELECT cart FROM shop_carts WHERE user_id=?", (user["id"],)), ("SELECT * FROM shop_addresses WHERE user_id=?", (user["id"],))] if user else []))
     coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
+    if request.method == "GET":
+        _restore_cart(cursors[0].fetchone())
     if not cart_items(db, _cart()):
         flash("Seu carrinho está vazio.")
         return redirect(url_for("shop.home"))
     method = "stripe"          # o pagamento é só pela Stripe (cartão ou PIX dentro dela)
     delivery = request.values.get("delivery", "envio")
     if request.method == "GET":
-        _restore_cart(cursors[0].fetchone() if user else None)
         row = cursors[1].fetchone() if user else None
         saved = dict(row) if row else None
         me = me_active()
@@ -1008,7 +1010,7 @@ def checkout():
                       gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
                       reference,buyer_notes,eta_prep,eta_min,eta_max)
                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                   (order_id, _next_number(db), user["id"] if user else None, email, name,
+                   (order_id, _next_number(db), user["id"], email, name,
                     _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
                     complement_full, district, city, uf if delivery == "envio" else "",
                     delivery, method, json.dumps(lines), priced["subtotal"], priced["discount"], priced["pix_discount"],
@@ -1269,10 +1271,12 @@ def _start_stripe(order_id):
 
 
 @bp.post("/loja/pedido/<order_id>/pagar")
+@login_required(post_return=lambda order_id: url_for("shop.order", order_id=order_id))
 def pay_again(order_id):
     db = get_db()
     order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
-    if order is None or order["status"] != "pending" or order["method"] != "stripe":
+    if (order is None or order["status"] != "pending" or order["method"] != "stripe"
+            or (order["user_id"] is not None and order["user_id"] != current_user()["id"])):
         abort(404)
     if (order["reserved_at"] or order["created"]) <= _now() - RESERVE_SECONDS:
         # A reserva de estoque e cupom deste pedido já venceu: confere de novo antes de abrir outro pagamento.
@@ -1959,8 +1963,9 @@ def _me_state(row):
     settings = _me_settings()
     return {"configured": melhor_envio.configured(), "env": melhor_envio.environment(),
             "missing": melhor_envio.missing_sender(settings), "service": row["me_service"],
-            "label": row["me_label_id"], "status": row["me_status"], "cost": row["me_cost_cents"],
-            "can_buy": row["status"] in ("paid", "preparing") and not row["me_label_id"]}
+            "label": row["me_label_id"] if not label_step(row) else "", "status": row["me_status"], "cost": row["me_cost_cents"],
+            "step": label_step(row),
+            "can_buy": row["status"] in ("paid", "preparing") and (not row["me_label_id"] or bool(label_step(row)))}
 
 
 def _order_lines_for_label(db, row):
@@ -1982,7 +1987,7 @@ def _me_action(db, row, action):
     back = redirect(url_for("shop.admin_order", order_id=order_id), code=303)
     try:
         if action == "me_comprar":
-            if row["me_label_id"] or row["status"] not in ("paid", "preparing"):
+            if (row["me_label_id"] and not label_step(row)) or row["status"] not in ("paid", "preparing"):
                 flash("Este pedido não pode comprar etiqueta agora.")
                 return back
             settings = _me_settings()
@@ -1997,14 +2002,10 @@ def _me_action(db, row, action):
             if len(document) not in (11, 14):
                 flash("Informe o CPF ou CNPJ do destinatário (a transportadora exige).")
                 return back
-            lines, entries = _order_lines_for_label(db, row)
-            result = melhor_envio.buy_label(row, lines, _box_for(entries), row["me_service"], document, settings)
-            with db:
-                db.execute("UPDATE shop_orders SET me_label_id=?, me_status=?, me_cost_cents=?, document=? WHERE id=?",
-                           (result["id"], result["status"], result["price"], document, order_id))
+            _buy_label_steps(db, row, document, settings)
             flash("Etiqueta comprada e gerada. Agora é só imprimir.", "toast")
         elif action == "me_etiqueta":
-            if not row["me_label_id"]:
+            if not row["me_label_id"] or label_step(row):
                 flash("Ainda não há etiqueta neste pedido.")
                 return back
             return redirect(melhor_envio.label_url(row["me_label_id"]), code=303)
@@ -2012,8 +2013,47 @@ def _me_action(db, row, action):
             sync_tracking(db, row)
             flash("Rastreio atualizado.", "toast")
     except melhor_envio.MelhorEnvioError as exc:
-        flash("Melhor Envio: " + str(exc))
+        now_row = db.execute("SELECT me_label_id, me_status FROM shop_orders WHERE id=?", (order_id,)).fetchone()
+        hint = {"carrinho": " A etiqueta já foi criada e ainda não foi paga.",
+                "paga": " A etiqueta já foi paga; falta só gerar."}.get(label_step(now_row) if now_row else "", "")
+        flash("Melhor Envio: " + str(exc) + hint + (" Toque em Continuar a compra para seguir com a mesma etiqueta, sem cobrar de novo." if hint else ""))
     return back
+
+
+STEP_PREFIX = "etapa:"      # me_status enquanto a compra da etiqueta não terminou: etapa:carrinho ou etapa:paga
+
+
+def label_step(row):
+    """Em que passo parou a compra da etiqueta: 'carrinho' (criada, falta pagar), 'paga' (falta gerar) ou '' (terminou)."""
+    status = row["me_status"] or ""
+    return status[len(STEP_PREFIX):] if row["me_label_id"] and status.startswith(STEP_PREFIX) else ""
+
+
+def _buy_label_steps(db, row, document, settings):
+    """Compra a etiqueta em três passos e grava cada um assim que dá certo (carrinho → pagamento → geração).
+
+    Se o Melhor Envio falhar no meio (saldo insuficiente, demora, erro na geração), o pedido guarda a etiqueta já criada.
+    Tocar de novo continua DA MESMA etiqueta: nunca cria e paga uma segunda pelo mesmo pedido."""
+    import melhor_envio
+    order_id = row["id"]
+    label, step = row["me_label_id"], label_step(row)
+    if not label:
+        lines, entries = _order_lines_for_label(db, row)
+        added = melhor_envio.label_cart(row, lines, _box_for(entries), row["me_service"], document, settings)
+        label, step = added["id"], "carrinho"
+        with db:
+            db.execute("UPDATE shop_orders SET me_label_id=?, me_status=?, me_cost_cents=?, document=? WHERE id=?",
+                       (label, STEP_PREFIX + step, added["price"], document, order_id))
+    if step == "carrinho":
+        # Numa nova tentativa, a resposta do pagamento anterior pode ter se perdido com o dinheiro já debitado: confere antes.
+        if not (row["me_label_id"] and melhor_envio.label_paid(label)):
+            melhor_envio.label_pay(label)
+        step = "paga"
+        with db:
+            db.execute("UPDATE shop_orders SET me_status=? WHERE id=?", (STEP_PREFIX + step, order_id))
+    melhor_envio.label_generate(label)
+    with db:
+        db.execute("UPDATE shop_orders SET me_status='generated' WHERE id=?", (order_id,))
 
 
 def sync_tracking(db, row):
@@ -2028,8 +2068,15 @@ def apply_tracking(db, order_id, code, status, delivered=False):
     now = _now()
     code = re.sub(r"[^0-9A-Za-z]", "", code or "").upper()[:40]
     with db:
-        if status:
-            db.execute("UPDATE shop_orders SET me_status=? WHERE id=?", (status[:30], order_id))
+        if status or code:
+            # Enquanto a compra da etiqueta não termina, o passo gravado vale mais que um aviso genérico (o painel
+            # continua dele). Mas um aviso de que a etiqueta já foi gerada ou postada, ou um código de rastreio, mostra
+            # que a compra terminou pelo próprio Melhor Envio: aí o passo sai e o painel volta a mostrar a etiqueta.
+            done = bool(code) or status in ("generated", "posted", "delivered", "undelivered")
+            db.execute("UPDATE shop_orders SET me_status=? WHERE id=? AND (me_status NOT LIKE 'etapa:%' OR ?)",
+                       ((status or "posted")[:30], order_id, done))
+            if status == "released":
+                db.execute("UPDATE shop_orders SET me_status='etapa:paga' WHERE id=? AND me_status='etapa:carrinho'", (order_id,))
         if code:
             db.execute("""UPDATE shop_orders SET status='shipped', shipped_at=coalesce(shipped_at,?), tracking=?,
                           carrier=CASE WHEN carrier='' THEN 'Melhor Envio' ELSE carrier END,

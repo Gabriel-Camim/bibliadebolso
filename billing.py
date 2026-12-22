@@ -522,7 +522,7 @@ def _recover_attempt(order):
 
 
 @bp.post("/checkout")
-@login_required
+@login_required(post_return=lambda: url_for("billing.offer"))
 def checkout():
     """Cria ou retoma uma única sessão aberta para esta conta."""
     db = get_db()

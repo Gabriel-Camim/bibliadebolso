@@ -218,6 +218,17 @@ def passage_numbers(book_code, chapter):
         return jsonify(_verse_numbers(db, book_code, chapter))
 
 
+def _spread_anchor(leaves, leaf):
+    """A primeira folha deste capítulo na abertura que contém `leaf`.
+
+    As duas folhas de uma abertura trazem o mesmo texto na página, então as duas apontam para um só endereço
+    canônico. Sem isso, todas as folhas apontavam para o começo do capítulo e o Google só via os primeiros
+    versículos: João 3:16, por exemplo, não estava em nenhuma página que ele guarda.
+    """
+    left = ((leaf.number - 1) // 2) * 2
+    return next(item for item in leaves[left:left + 2] if (item.book, item.chapter) == (leaf.book, leaf.chapter))
+
+
 def _description(reference, text):
     """Resumo próprio de cada capítulo para a busca: a referência e o começo do texto, sem cortar palavra."""
     text = " ".join((text or "").split())
@@ -290,13 +301,29 @@ def chapter(book_code, chapter):
     # mudança de capítulo ainda recebem a página completa com o novo índice.
     fragment = request.headers.get("X-Bible-Chapter") == f"{book_code}/{chapter}"
     template = "bible_spread.html" if fragment else "bible_browser.html"
-    page_title = f"{corpus.BOOKS[book_code]} {chapter}"
+    anchor = _spread_anchor(leaves, current)
+    anchor_verses = next(verses for leaf, verses in spread if leaf.number == anchor.number)
+    # As pessoas procuram "salmo 91", no singular: o título usa a forma da busca.
+    name = "Salmo" if book_code == "PSA" else corpus.BOOKS[book_code]
+    page_title = f"{name} {chapter}"
+    whole_chapter = False
     if selected:
         page_title += f":{selected['verse']}"
-    page_description = _description(page_title, selected["text"] if selected and selected["text"] else
-                                    (quick_target["text"] if quick_target and current.local == 1 else ""))
+    elif anchor.local > 1:
+        # Folha do meio do capítulo: o título diz quais versículos ela traz (João 3:11-22), não só o capítulo.
+        last = max(leaf.last for leaf, _ in spread if (leaf.book, leaf.chapter) == (book_code, chapter))
+        page_title += f":{anchor.first}" + (f"-{last}" if last != anchor.first else "")
+    else:
+        whole_chapter = True
+    lead_verse = next((verse for verse in anchor_verses if verse["text"]), None)
+    page_description = _description(page_title + (" completo" if whole_chapter else ""),
+                                    selected["text"] if selected and selected["text"] else
+                                    (lead_verse["text"] if lead_verse else ""))
+    if whole_chapter:
+        page_title += " completo: leia o capítulo inteiro"
     return render_template(template, books=corpus.BOOKS, by_book=by_book, book_code=book_code,
                            page_title=page_title + " · bibliadebolso.com", page_description=page_description,
+                           canonical_path=_leaf_url(anchor),
                            chapter=chapter, numbers=numbers, current=current, spread=spread,
                            open_cover=open_cover, quick_target=quick_target,
                            selected=selected, saved=saved, verse_url=_verse_url, total_pages=len(leaves),

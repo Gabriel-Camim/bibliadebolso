@@ -49,6 +49,7 @@ class MelhorEnvioTest(TestCase):
             db = get_db()
             with db:
                 db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('dono','dono@example.invalid','Dono','+5511987654321')")
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('comprador','c@example.invalid','Cliente','+5511987654321')")
         self.owner = self.client_for(1)
         self.guest = self.app.test_client()
         self.calls = []
@@ -121,33 +122,36 @@ class MelhorEnvioTest(TestCase):
         self.assertEqual(len([c for c in self.calls if c[1].endswith("/calculate")]), 1)
 
     def test_api_down_falls_back(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         self.fail = 500
-        response = self.guest.get("/loja/frete/opcoes?cep=01001000")
+        response = buyer.get("/loja/frete/opcoes?cep=01001000")
         self.assertEqual(response.status_code, 503)
         self.assertTrue(response.get_json()["fallback"])
         # o checkout segue com a tabela por estado
-        response = self.post(self.guest, "/loja/finalizar", **ADDRESS)
+        response = self.post(buyer, "/loja/finalizar", **ADDRESS)
         self.assertEqual(response.status_code, 303)
         self.assertEqual(self.query("SELECT me_service,carrier FROM shop_orders")[0], (0, ""))
 
     def test_checkout_requires_and_trusts_server_price(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        response = self.post(self.guest, "/loja/finalizar", **ADDRESS)       # sem escolher
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        response = self.post(buyer, "/loja/finalizar", **ADDRESS)       # sem escolher
         self.assertEqual(response.status_code, 422)
         self.assertIn("err-me_service", response.get_data(as_text=True))
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
-        response = self.post(self.guest, "/loja/finalizar", me_service="999", **ADDRESS)
+        response = self.post(buyer, "/loja/finalizar", me_service="999", **ADDRESS)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
-        response = self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        response = self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 1)
         shipping, service, carrier = self.query("SELECT shipping,me_service,carrier FROM shop_orders")[0]
         self.assertEqual((shipping, service), (2150, 1))
         self.assertEqual(carrier, "Correios PAC")
 
     def test_label_flow_and_tracking(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         path = f"/ademir/loja/pedidos/{order_id}"
         self.post(self.owner, path, action="pago")
@@ -178,8 +182,9 @@ class MelhorEnvioTest(TestCase):
         self.assertIn("melhorrastreio.com.br/rastreio/AB123456789BR", self.owner.get(path).get_data(as_text=True))
 
     def test_webhook_signature_and_delivery(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         with self.app.app_context():
@@ -200,9 +205,10 @@ class MelhorEnvioTest(TestCase):
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "delivered")
 
     def test_webhook_accepts_base64_signature_and_the_app_secret(self):
+        buyer = self.client_for(2)
         import base64
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         with self.app.app_context():
@@ -223,8 +229,9 @@ class MelhorEnvioTest(TestCase):
                 self.assertFalse(melhor_envio.valid_signature(body, ""))
 
     def test_registration_ping_gets_200_but_unsigned_news_about_an_order_is_refused(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         with self.app.app_context():
@@ -341,10 +348,11 @@ class MelhorEnvioTest(TestCase):
         self.assertTrue(self.guest.get("/loja/frete/opcoes?cep=01001000").get_json()["enabled"])
 
     def test_checkout_refuses_a_cep_that_no_carrier_serves(self):
+        buyer = self.client_for(2)
         """Sem transportadora para o CEP, o pedido não segue com a tabela por estado nem com o endereço do CEP antigo."""
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         with patch("melhor_envio.requests.request", return_value=Response([])):
-            response = self.post(self.guest, "/loja/finalizar", me_service="1", **{**ADDRESS, "cep": "00000-000"})
+            response = self.post(buyer, "/loja/finalizar", me_service="1", **{**ADDRESS, "cep": "00000-000"})
         # O aviso volta na mesma página, ao lado da escolha do frete.
         self.assertEqual(response.status_code, 422)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 0)
@@ -360,13 +368,15 @@ class MelhorEnvioTest(TestCase):
         self.assertEqual(grab(product, "data-me-quote").group(1), grab(cart, 'id="cart-ship"').group(1))
 
     def test_summary_has_a_neutral_total_for_when_the_quote_is_lost(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/finalizar").get_data(as_text=True))
-        self.assertIn('data-neutral="R$ 49,90"', self.guest.get("/loja/carrinho").get_data(as_text=True))
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.assertIn('data-neutral="R$ 49,90"', buyer.get("/loja/finalizar").get_data(as_text=True))
+        self.assertIn('data-neutral="R$ 49,90"', buyer.get("/loja/carrinho").get_data(as_text=True))
 
     def test_a_payment_that_arrives_after_cancellation_revives_the_order(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        buyer = self.client_for(2)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="cancelar")
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "cancelled")
@@ -377,26 +387,28 @@ class MelhorEnvioTest(TestCase):
         self.assertEqual(self.query("SELECT status FROM shop_orders")[0][0], "paid")
 
     def test_open_orders_hold_stock_so_the_last_unit_is_not_sold_twice(self):
+        buyer = self.client_for(2)
         with self.app.app_context():
             db = get_db()
             with db:
                 db.execute("UPDATE shop_products SET stock=1 WHERE slug='biblia-nfc'")
-        other = self.app.test_client()
+        other = self.client_for(1)
         with other.session_transaction() as session:
             session["_csrf"] = "csrf-other"
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
         self.post(other, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 1)
         self.post(other, "/loja/finalizar", me_service="1", **{**ADDRESS, "email": "outra@example.invalid"})
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 1)       # o segundo não passa
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)              # quem refaz o seu não disputa consigo
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)              # quem refaz o seu não disputa consigo
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders")[0][0], 2)
 
     def test_refund_button_returns_the_money_on_stripe_and_only_then_marks_the_order(self):
+        buyer = self.client_for(2)
         import billing
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", me_service="1", **ADDRESS)
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", me_service="1", **ADDRESS)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         path = f"/ademir/loja/pedidos/{order_id}"
         self.post(self.owner, path, action="pago")

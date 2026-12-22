@@ -6,10 +6,8 @@
 <header class="reading-heading">
   <div class="reader-heading-copy">
     <div class="reading-dateline" data-reading-dateline hidden>{{ icon('sun',16) }} <time></time></div>
-    {% if is_daily %}<h1>Versículo <em>do dia</em></h1>
-    <p>O mesmo para todos hoje. Quer outro? Toque em “Novo versículo”.</p>
-    {% else %}<h1>Seu <em>versículo</em></h1>
-    <p>Uma nova passagem da Bíblia a cada visita.</p>{% endif %}
+    <h1><span data-reader-daily{% if not is_daily %} hidden{% endif %}>Versículo <em>do dia</em></span><span data-reader-other{% if is_daily %} hidden{% endif %}>Seu <em>versículo</em></span></h1>
+    <p><span data-reader-daily{% if not is_daily %} hidden{% endif %}>O mesmo para todos hoje. Quer outro? Toque em “Novo versículo”.</span><span data-reader-other{% if is_daily %} hidden{% endif %}>Uma nova passagem da Bíblia. Toque em “Novo versículo” para sortear outra.</span></p>
   </div>
   {# As figuras têm planos separados para que o desenho responda ao sorteio.
      As palavras ficam sobre a parte escura do panorama também no celular. #}
@@ -44,8 +42,8 @@
       <div class="reader-actions">
         <a class="button primary ai-attention" id="study-link" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',17) }} Estudar com a IA</a>
         <button class="button secondary" id="draw" type="button" data-token="{{ csrf_token() }}">{{ icon('refresh',16) }} Novo versículo</button>
-        {% if g.user and is_daily %}{% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
-        {% else %}<button class="button secondary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}{% endif %}
+        {% if g.user %}<span data-reader-daily{% if not is_daily %} hidden{% endif %}>{% if state.read %}<span class="done-badge">{{ icon('check',17) }} Lido hoje</span>
+        {% else %}<button class="button secondary" type="button" data-mark-read>{{ icon('check',17) }} Li hoje <span class="gain">+10</span></button>{% endif %}</span>{% endif %}
       </div>
       <div id="draw-error" role="status"></div>
     </article>

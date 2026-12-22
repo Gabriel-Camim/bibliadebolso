@@ -418,8 +418,8 @@ def missing_sender(settings):
     return [label for key, label in need.items() if not (settings.get(key) or "").strip()]
 
 
-def buy_label(order, items, box, service, document, settings):
-    """Cart → pagamento com o saldo da carteira → geração. Devolve o que guardar no pedido."""
+def label_cart(order, items, box, service, document, settings):
+    """Passo 1 da etiqueta: põe o envio no carrinho do Melhor Envio. Ainda não cobra nada. Devolve {"id", "price"}."""
     recipient = _party(order["name"], document, order["street"], order["street_no"], order["complement"], order["district"],
                        order["city"], order["uf"], order["cep"], order["phone"] or settings.get("me_from_phone"), order["email"])
     note = " | ".join(part for part in (order["reference"], order["buyer_notes"]) if part)[:200]
@@ -436,10 +436,39 @@ def buy_label(order, items, box, service, document, settings):
     label_id = (added or {}).get("id")
     if not label_id:
         raise MelhorEnvioError("O Melhor Envio não devolveu o código da etiqueta.")
-    price = round(float(added.get("price") or 0) * 100)
+    return {"id": str(label_id), "price": round(float(added.get("price") or 0) * 100)}
+
+
+def label_pay(label_id):
+    """Passo 2: paga ESTA etiqueta com o saldo da carteira. Repetir com o mesmo código nunca cria uma etiqueta nova."""
     _request("POST", "/api/v2/me/shipment/checkout", {"orders": [label_id]})
+
+
+def label_generate(label_id):
+    """Passo 3: gera a etiqueta já paga (pode ser repetido sem nova cobrança)."""
     _request("POST", "/api/v2/me/shipment/generate", {"orders": [label_id]})
-    return {"id": label_id, "price": price, "status": "generated"}
+
+
+PAID_STATUSES = ("released", "generated", "posted", "delivered", "undelivered")
+
+
+def label_paid(label_id):
+    """True quando o Melhor Envio diz que a etiqueta já foi paga; None quando não deu para saber."""
+    try:
+        info = tracking([label_id]).get(label_id) or {}
+    except MelhorEnvioError:
+        return None
+    status = str(info.get("status") or "").lower()
+    return (status in PAID_STATUSES) if status else None
+
+
+def buy_label(order, items, box, service, document, settings):
+    """Os três passos de uma vez (carrinho → pagamento com o saldo da carteira → geração). O painel da loja usa os passos
+    separados e grava cada um, para que uma falha no meio nunca faça comprar uma segunda etiqueta."""
+    added = label_cart(order, items, box, service, document, settings)
+    label_pay(added["id"])
+    label_generate(added["id"])
+    return {"id": added["id"], "price": added["price"], "status": "generated"}
 
 
 def label_url(label_id):

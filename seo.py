@@ -49,12 +49,18 @@ def sitemap():
     from journey_content import MOODS
     for mood in MOODS:
         paths.append(url_for("journey.mood", slug=mood[0]))
+    from journey_content import THEMES
+    paths.append(url_for("journey.themes"))
+    paths.extend(url_for("journey.theme", slug=theme[0]) for theme in THEMES)
     # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
-    from bible_browser import _contents
-    by_book = _contents()[0]
+    # Um capítulo longo ocupa várias aberturas de livro; cada abertura tem o seu endereço canônico (o mesmo que a
+    # página declara), senão só os primeiros versículos de cada capítulo chegam ao Google.
+    from bible_browser import _contents, _leaf_url, _spread_anchor
+    by_book, _, leaves = _contents()
     for book_code, chapters in by_book.items():
         for chapter in chapters:
             paths.append(url_for("bible.chapter", book_code=book_code, chapter=chapter))
+    paths.extend(_leaf_url(leaf) for leaf in leaves if leaf.local > 1 and _spread_anchor(leaves, leaf) == leaf)
     import community
     from core import get_db
     paths.extend(community.sitemap_paths(get_db()))

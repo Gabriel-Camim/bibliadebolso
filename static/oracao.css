@@ -92,7 +92,7 @@ html,body {margin:0;height:100%;background:#120d0a;overscroll-behavior:none}
   .pz-tools {max-width:calc(100vw - 6.2rem)}
   .pz-btn span:not(.pz-ring) {font-size:.8rem}
   .pz-btn {padding:.5rem .8rem}
-  .pz-tools #pz-music span {display:none}
+  .pz-tools #pz-music span {position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0} /* some da vista, fica para o leitor de tela */
   .pz-tools #pz-music {padding:.55rem}
   .pz-candle {--cw:calc(var(--w)*.03)}
 }

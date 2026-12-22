@@ -181,6 +181,9 @@ def _process_image(raw):
         picture = Image.open(io.BytesIO(raw))
         if picture.width * picture.height > 16_000_000:       # lê só o cabeçalho; decodificar 80 Mpx custa ~500 MB de memória
             raise ValueError("Essa imagem é grande demais. Use uma foto de até 16 megapixels.")
+        # JPEG: decodifica já reduzida (nunca menor que o lado da foto de perfil) e só então gira e recorta.
+        # Uma foto de 12 Mpx inteira ocupava ~100 MB de memória num servidor de 512 MB.
+        picture.draft("RGB", (AVATAR_SIDE, AVATAR_SIDE))
         picture.load()
         picture = ImageOps.exif_transpose(picture)
         picture = ImageOps.fit(picture.convert("RGB"), (AVATAR_SIDE, AVATAR_SIDE), Image.LANCZOS)

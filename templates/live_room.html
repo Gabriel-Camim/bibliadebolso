@@ -25,10 +25,10 @@
 
 {% macro message(m) %}
 {% if m.kind == 'oracao' %}
-<li class="lv-msg lv-pray" id="lm{{ m.id }}" data-uid="{{ m.uid }}"><div class="lv-pray-card"><small>{{ candle(14) }} {{ m.name }} pede oração</small><p>{{ m.body }}</p>
+<li class="lv-msg lv-pray" id="lm{{ m.id }}" data-lv-message="{{ m.id }}" data-uid="{{ m.uid }}"><div class="lv-pray-card"><small>{{ candle(14) }} {{ m.name }} pede oração</small><p>{{ m.body }}</p>
   {% if g.user and m.post %}<form method="post" action="{{ url_for('social.like', post_id=m.post) }}" data-lv-orei><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ here }}#lm{{ m.id }}"><button class="button secondary small">Orei</button></form>{% endif %}</div>{{ menu(m) }}</li>
 {% else %}
-<li class="lv-msg" id="lm{{ m.id }}" data-uid="{{ m.uid }}"><p><time>{{ m.at }}</time> <b>{{ m.name }}</b> <span>{{ m.body }}</span></p>{{ menu(m) }}</li>
+<li class="lv-msg" id="lm{{ m.id }}" data-lv-message="{{ m.id }}" data-uid="{{ m.uid }}"><p><time>{{ m.at }}</time> <b>{{ m.name }}</b> <span>{{ m.body }}</span></p>{{ menu(m) }}</li>
 {% endif %}
 {% endmacro %}
 
@@ -67,7 +67,7 @@
   {% endif %}
   {% if is_mod and flagged %}
     <h3>Mensagens denunciadas</h3>
-    <ul class="lv-mini">{% for m in flagged %}<li><span><b>{{ m.name }}</b> {{ m.body }}</span>
+    <ul class="lv-mini">{% for m in flagged %}<li data-lv-flag="{{ m.id }}"><span><b>{{ m.name }}</b> {{ m.body }}</span>
       <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="mid" value="{{ m.id }}">
         <button class="sp-linkbtn" name="acao" value="manter">Manter</button><button class="sp-linkbtn" name="acao" value="apagar">Apagar</button></form></li>{% endfor %}</ul>
   {% endif %}
@@ -176,7 +176,7 @@
       <button class="button primary">Pedir oração</button></form>
     {% elif not g.user %}<p class="lv-why"><a href="{{ url_for('accounts.login', next=here) }}">Entre na sua conta</a> para pedir oração.</p>{% endif %}
     <ul class="lv-prayers">{% for r in prayers %}
-      <li><small>{{ candle(14) }} {{ r.name }}</small><p>{{ r.body }}</p>
+      <li data-lv-message="{{ r.id }}"><small>{{ candle(14) }} {{ r.name }}</small><p>{{ r.body }}</p>
         <div class="lv-prayed"><span>{{ r.prayed }} {{ 'pessoa orou' if r.prayed == 1 else 'pessoas oraram' }}</span>
           {% if g.user %}<form method="post" action="{{ url_for('social.like', post_id=r.post_id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ url_for('social.live_room', live_id=live.id, aba='oracao') }}#sala"><button class="button {{ 'primary' if r.mine else 'secondary' }} small">{{ 'Você orou' if r.mine else 'Orei' }}</button></form>{% endif %}</div></li>
       {% else %}<li class="lv-empty">Nenhum pedido ainda nesta transmissão.</li>{% endfor %}</ul>
