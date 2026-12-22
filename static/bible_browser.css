@@ -426,9 +426,10 @@
 /* ── Narrador ── */
 .narrate-open { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .45rem .8rem; border: 1px solid #c9c0ab; border-radius: 7px; color: #403c30; background: #fbf8ef; font: 600 .82rem var(--sans, inherit); cursor: pointer; }
 .narrate-open[hidden] { display: none; }
-.narrate-open.on { background: #b88a2e; border-color: #b88a2e; color: #fff; }
+/* Botão ligado (Ouvir, Foco): dourado mais escuro, para o texto branco ficar legível (5,3:1; antes 3,1:1). */
+.narrate-open.on { background: #8a6420; border-color: #8a6420; color: #fff; }
 :root[data-theme="night"] .narrate-open { border-color: #413a2a; color: #d3cfc4; background: #211c10; }
-:root[data-theme="night"] .narrate-open.on { background: #b88a2e; color: #fff; }
+:root[data-theme="night"] .narrate-open.on { background: #d9b46a; border-color: #d9b46a; color: #1b1507; }
 .narrator { position: sticky; top: .6rem; z-index: 6; display: flex; align-items: center; gap: .45rem; margin: 0 auto .8rem; max-width: 46rem;
   padding: .45rem .6rem; border: 1px solid rgba(184,138,46,.45); border-radius: 999px; background: color-mix(in srgb, var(--paper, #fffaf0) 94%, transparent);
   box-shadow: 0 8px 26px rgba(40,30,10,.18); backdrop-filter: blur(6px); }
@@ -436,6 +437,7 @@
 .nr-btn { min-width: 2.2rem; height: 2.2rem; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 1rem; cursor: pointer; display: inline-grid; place-items: center; }
 .nr-btn:hover, .nr-btn:focus-visible { background: rgba(184,138,46,.18); }
 .nr-play { background: var(--gold, #b88a2e); color: #fff; font-size: 1.05rem; }
+:root[data-theme="night"] .nr-play { color: #1b1507; } /* no tema noite o dourado é claro: branco sobre ele ficava em 2:1 */
 .nr-play:hover { background: var(--gold, #b88a2e); filter: brightness(1.08); }
 .nr-speed { font-size: .78rem; font-weight: 700; border-radius: 999px; padding: 0 .5rem; }
 .nr-mid { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; column-gap: .6rem; align-items: center; }
@@ -448,9 +450,9 @@
 /* Modo foco: só o livro, com letra maior. O narrador e o botão de sair continuam à vista. */
 .focus-open { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .45rem .8rem; border: 1px solid #c9c0ab; border-radius: 7px; color: #403c30; background: #fbf8ef; font: 600 .82rem var(--sans, inherit); cursor: pointer; }
 .focus-open[hidden] { display: none; }
-.focus-open[aria-pressed="true"] { background: #b88a2e; border-color: #b88a2e; color: #fff; }
+.focus-open[aria-pressed="true"] { background: #8a6420; border-color: #8a6420; color: #fff; }
 :root[data-theme="night"] .focus-open { border-color: #413a2a; color: #d3cfc4; background: #211c10; }
-:root[data-theme="night"] .focus-open[aria-pressed="true"] { background: #b88a2e; color: #fff; }
+:root[data-theme="night"] .focus-open[aria-pressed="true"] { background: #d9b46a; border-color: #d9b46a; color: #1b1507; }
 html.reading-focus :is(.masthead, .tabbar, .site-foot, .cart-fab, .cookie-box, .bible-index, .index-open, .book-guide, .scripture-titles) { display: none !important; }
 html.reading-focus .scripture { display: block; }
 html.reading-focus .main-shell { padding-top: .8rem; padding-bottom: .8rem; }
@@ -468,7 +470,7 @@ html.reading-focus .scripture-verses { font-size: calc(var(--reading-size, 2rem)
 }
 .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open):hover, .scripture .scripture-tools summary:hover,
 .scripture .scripture-tools details[open] summary { background:#ece6d7; }
-.scripture .scripture-tools .focus-open[aria-pressed="true"], .scripture .scripture-tools .narrate-open.on { background:#b88a2e; color:#fff; }
+.scripture .scripture-tools .focus-open[aria-pressed="true"], .scripture .scripture-tools .narrate-open.on { background:#8a6420; color:#fff; }
 .scripture .scripture-tools .type-icon { font-size:1.12rem; }
 html[data-theme="sepia"] .scripture .scripture-tools { background:#f6ecd4; border-color:#dcc9a0; }
 html[data-theme="sepia"] .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open):hover,
@@ -480,7 +482,7 @@ html[data-theme="night"] .scripture .scripture-tools > :is(.narrate-open,.focus-
 html[data-theme="night"] .scripture .scripture-tools summary:hover,
 html[data-theme="night"] .scripture .scripture-tools details[open] summary { background:#2e2717; }
 html[data-theme="night"] .scripture .scripture-tools .focus-open[aria-pressed="true"],
-html[data-theme="night"] .scripture .scripture-tools .narrate-open.on { background:#b88a2e; color:#fff; }
+html[data-theme="night"] .scripture .scripture-tools .narrate-open.on { background:#d9b46a; color:#1b1507; }
 @media(max-width:760px) {
   .scripture .scripture-toolbar .scripture-titles h1 { font-size:1.55rem; }
   .scripture .scripture-tools > :is(.narrate-open,.focus-open,.index-open), .scripture .scripture-tools summary { padding:.35rem .62rem; }
