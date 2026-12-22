@@ -167,8 +167,9 @@ def _renew_session(*, entering=False):
     cookie_choice = session.get("cookie_choice")
     last_verse = session.get("last_verse")
     saw_tutorial = session.get("tutorial_seen")
-    # Preserve only shopping choices when an anonymous reader signs in.
-    shopping = {k: session[k] for k in ("cart", "shop_coupon", "ship", "uf")
+    # Ao entrar, o visitante leva só o carrinho e o link de indicação (/r/):
+    # sem o "ref", a compra feita depois do login perderia a comissão do afiliado.
+    shopping = {k: session[k] for k in ("cart", "shop_coupon", "ship", "uf", "ref")
                 if k in session} if entering and not session.get("user_id") else {}
     forget_user(session.get("user_id"))
     session.clear()

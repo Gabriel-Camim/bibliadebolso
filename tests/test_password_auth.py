@@ -75,6 +75,15 @@ class PasswordAccess(TestCase):
         with self.client.session_transaction() as s:
             self.assertEqual(s["cart"]["biblia-nfc"], 1)
 
+    def test_referral_link_survives_login_like_the_cart(self):
+        self.post("/loja/carrinho/adicionar", dict(slug="biblia-nfc", qty=1))
+        with self.client.session_transaction() as s:
+            s["ref"] = "amigo"
+        self.signup(next="/loja/finalizar")
+        with self.client.session_transaction() as s:
+            self.assertEqual(s.get("ref"), "amigo")
+            self.assertEqual(s["cart"]["biblia-nfc"], 1)
+
     def test_signup_and_login_by_both_identifiers(self):
         with self.client.session_transaction() as s:
             s["cookie_choice"] = "essential"
