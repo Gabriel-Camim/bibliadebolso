@@ -1788,6 +1788,11 @@ def scheduled_tasks():
         result["campanhas"] = fund_states.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha ao abrir as campanhas agendadas.")
+    try:                                    # contribuições: sessões de campanhas que pararam de receber e recibos atrasados
+        import fund_give
+        result["contribuicoes"] = fund_give.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as contribuições abertas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()

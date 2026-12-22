@@ -78,6 +78,7 @@ FIELDS = (
     ("daily_per_person_cents", "Total por pessoa por dia", "money", 1_000_000, 100, 10_000_000, ""),
     ("presets", "Valores sugeridos", "presets", [2000, 5000, 10000, 20000], None, None, ""),
     ("methods", "Meios de pagamento", "methods", ["pix", "card"], None, None, ""),
+    ("gift_message", "Mensagem junto da contribuição", "bool", False, None, None, ""),
     ("goal_min_cents", "Meta mínima", "money", 10_000, 1_000, 1_000_000, ""),
     ("goal_max_cents", "Meta máxima", "money", 50_000_000, 10_000, 500_000_000, ""),
     ("first_goal_max_cents", "Meta máxima da primeira campanha", "money", 3_000_000, 1_000, 500_000_000, ""),
@@ -158,6 +159,8 @@ GROUPS = (
         {"name": "Total por pessoa por dia, somando campanhas", "keys": ("daily_per_person_cents",)},
         {"name": "Valores sugeridos na folha", "why": "Até 6 valores, entre o mínimo e o máximo, separados por vírgula.", "keys": ("presets",)},
         {"name": "Meios de pagamento", "keys": ("methods",)},
+        {"name": "Quem contribui pode deixar uma mensagem", "why": "Até 280 letras, sem links. Só a tesouraria da igreja lê; "
+         "não aparece na página.", "keys": ("gift_message",)},
         {"name": "Menores de 18 anos", "why": "Podem orar, comentar e compartilhar.", "locked": "Não contribuem"},
     )},
     {"id": "s-camp", "title": "Campanhas", "jump": "Campanhas",
@@ -807,6 +810,8 @@ def admin_policies():
             if stopped(db) is None:
                 _set(db, "stop", json.dumps({"at": _now(), "by": user["id"], "reason": reason}, ensure_ascii=False))
                 audit(db, user, "parar_tudo", {"reason": reason})
+        import fund_give                      # as sessões de pagamento abertas expiram na Stripe na hora
+        fund_give.expire_open(db)
         flash("Contribuições suspensas em todo o site.")
         return redirect(url_for("fundraising.admin_policies") + "#s-parar", code=303)
     if action == "retomar":

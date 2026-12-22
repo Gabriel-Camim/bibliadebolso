@@ -9,7 +9,7 @@ O que existe nesta etapa
       aberta, pausada, encerrada e concluída: a página inteira para todos;
       suspensa: o público vê só o cabeçalho e o aviso, sem fotos nem história; a equipe vê tudo com a faixa.
     noindex em tudo o que não é aberta, pausada, encerrada ou concluída.
-  - Andamento: progress() recebe o que entrou (received(); por enquanto R$ 0, a contribuição é a etapa 8) e devolve a barra
+  - Andamento: progress() recebe o que entrou (received(), com as contribuições confirmadas da etapa 8) e devolve a barra
     com um trecho por item do plano, o texto para leitor de tela e a próxima etapa.
   - SEO e cartão: título "{título} · {igreja}", descrição do resumo, canonical sem ?de=, og:image 1200×630 recortada da capa
     no ponto de enquadramento, gerada uma vez com Pillow e guardada (fund_og_images), JSON-LD DonateAction.
@@ -115,13 +115,14 @@ def days_left(ends_on, today=None):
 
 # ───────── leitura (uma ida ao banco por bloco)
 def load(db, cid):
-    """A campanha com a igreja e a conta de recebimento, numa consulta. None se não existe."""
-    row = db.execute("""SELECT c.*, g.slug AS g_slug, g.name AS g_name, g.hidden AS g_hidden, g.owner_id AS g_owner, g.about AS g_about,
+    """A campanha com a igreja, a conta de recebimento e o que entrou (etapa 8), numa consulta. None se não existe."""
+    import fund_give
+    row = db.execute(f"""SELECT c.*, g.slug AS g_slug, g.name AS g_name, g.hidden AS g_hidden, g.owner_id AS g_owner, g.about AS g_about,
                                p.city AS g_city, p.uf AS g_uf, p.denomination AS g_denomination,
-                               a.legal_name AS acc_legal, a.cnpj AS acc_cnpj
+                               a.legal_name AS acc_legal, a.cnpj AS acc_cnpj, {fund_give.TOTALS_SQL}
                         FROM fund_campaigns c JOIN groups g ON g.id=c.group_id
                         LEFT JOIN church_profiles p ON p.group_id=c.group_id LEFT JOIN fund_accounts a ON a.group_id=c.group_id
-                        WHERE c.id=?""", (cid,)).fetchone()
+                        WHERE c.id=?""", (fund_give.live(), fund_give.live(), cid)).fetchone()
     return dict(row) if row else None
 
 
@@ -170,9 +171,11 @@ def signed_term(db, camp):
 
 
 def received(db, camp):
-    """O que entrou na campanha: {'cents', 'count'}. A contribuição chega na etapa 8 e passa a alimentar esta função
-    (uma consulta em fund_donations, pagas menos reembolsos e contestações). Até lá, nada entrou."""
-    return {"cents": 0, "count": 0}
+    """O que entrou na campanha: {'cents', 'count'}. Contribuições confirmadas (etapa 8), menos reembolsos e contestações."""
+    import fund_give
+    if "raised_cents" in camp:          # já veio com a campanha (load), sem outra ida ao banco
+        return {"cents": max(0, camp["raised_cents"] or 0), "count": camp["paid_count"] or 0}
+    return fund_give.totals(db, camp["id"])
 
 
 def updates(db, camp):
@@ -245,13 +248,25 @@ def fcamp_lower(text):
     return text[:1].lower() + text[1:]
 
 
-def give_state(camp):
-    """O espaço do botão Contribuir: (pode contribuir, frase). A folha de contribuição chega na etapa 8."""
-    texts = {"aberta": "As contribuições por esta página ainda não foram liberadas. Você já pode compartilhar a campanha.",
-             "pausada": "Contribuições pausadas pela igreja.", "agendada": "As contribuições começam quando a campanha abrir.",
-             "encerrada": "A campanha terminou e não recebe mais contribuições.", "concluida": "A campanha terminou e as contas foram apresentadas.",
-             "suspensa": "Nada é cobrado enquanto a campanha está suspensa."}
-    return False, texts.get(camp["status"], "A campanha ainda não abriu. Nada é cobrado nesta prévia.")
+def give_names():
+    import fund_give
+    return fund_give.NAME_MODES
+
+
+def give_consent():
+    import fund_give
+    return fund_give.CONSENT_TEXT
+
+
+def give_default_person(db, user):
+    import fund_give
+    return fund_give.default_person(db, user)
+
+
+def give_state(db, camp, user, args=None):
+    """O espaço Contribuir: a folha (etapa 8) quando a campanha recebe, ou a frase do motivo."""
+    import fund_give
+    return fund_give.sheet(db, camp, user, args)
 
 
 def story_parts(story):
@@ -433,7 +448,7 @@ def context(db, camp, team, user):
     church_url = url_for("social.group", slug=camp["g_slug"])
     indexable = camp["status"] in INDEXABLE and not camp["g_hidden"]
     image = (base + url_for("fund_page.card", cid=camp["id"])) if shown and pics["capa"] else ""
-    can_give, give_text = give_state(camp)
+    give = give_state(db, camp, user, request.args)
     band = None
     if team and camp["status"] not in INDEXABLE:
         import fund_states
@@ -443,7 +458,8 @@ def context(db, camp, team, user):
     return dict(camp=camp, team=team, user=user, items=items, pics=pics, term=term, prog=prog, left=left, until=until,
                 lead=lead, rest=rest, path=path, canonical_path=path, church_url=church_url, indexable=indexable,
                 og_image=image, ld=json_ld(camp, base + path, image, base + church_url) if indexable else None,
-                note=state_note(camp, prog, term), can_give=can_give, give_text=give_text, band=band, mode=mode_for(camp, team),
+                note=state_note(camp, prog, term), give=give, give_person=give_default_person(db, user) if give["can"] else None,
+                name_modes=give_names(), consent_text=give_consent(), can_give=give["can"], give_text=give.get("text", ""), band=band, mode=mode_for(camp, team),
                 share=share_item(camp, prog), news=updates(db, camp), shortfall=shortfall_text(camp, items),
                 cnpj=(term or {}).get("cnpj") or fund_connect.show_cnpj(camp["acc_cnpj"] or ""),
                 legal=(term or {}).get("legal_name") or camp["acc_legal"] or camp["g_name"],

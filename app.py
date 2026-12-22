@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 57
+SCHEMA_VERSION = 58
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -62,6 +62,7 @@ import fund_connect
 import fund_campaigns
 import fund_states
 import fund_page
+import fund_give
 import events
 import shop
 import study
@@ -174,6 +175,7 @@ def initialize_database(backend):
     fund_campaigns.init(db)
     fund_states.init(db)
     fund_page.init(db)
+    fund_give.init(db)
     community.init_community(db)
     events.init_events(db)
     melhor_envio.init_oauth(db)
@@ -283,7 +285,7 @@ def create_app(config=None):
     timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, fund_campaigns.bp, fund_states.bp, fund_page.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, fund_campaigns.bp, fund_states.bp, fund_page.bp, fund_give.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -572,7 +574,8 @@ def create_app(config=None):
             # Fotos de perfil: o endereço leva ?v=<versão da foto>, então o navegador pode guardar a imagem (só nele,
             # "private") em vez de pedi-la de novo a cada página. Trocar a foto muda o endereço.
             face = request.endpoint in ("social.photo", "panel.avatar") and response.status_code == 200 and "max-age" in kept
-            if "public" not in kept and not face:
+            # Quem já pediu no-store (páginas com código secreto no endereço, como a volta do pagamento) fica assim.
+            if "public" not in kept and not face and "no-store" not in kept:
                 # Visitante sem conta: a página pode ficar na memória do navegador para o "voltar"
                 # (mantém a rolagem), mas é sempre conferida de novo ao abrir ou recarregar e nunca
                 # fica guardada em servidores no caminho. Com conta aberta, nada fica guardado.
