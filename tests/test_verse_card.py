@@ -25,6 +25,12 @@ class VerseCardTest(TestCase):
                                    APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
         self.client = self.app.test_client()
 
+
+    def test_background_list_comes_right_after_the_card(self):
+        # no celular, sobretudo no app instalado, a pessoa troca o fundo e vê o cartão mudar sem rolar
+        html = self.client.get(f"/cartao/{PSALM_23_1}").get_data(as_text=True)
+        self.assertLess(html.index('data-card-stage'), html.index('class="cg-styles"'))
+        self.assertLess(html.index('class="cg-styles"'), html.index('class="cg-side"'))
     def cards(self):
         return sorted(p.name for p in (self.folder / "cartoes").glob("*.png"))
 

@@ -75,6 +75,9 @@
     if (slug !== "pergaminho") page.searchParams.set("estilo", slug);
     share.dataset.url = page.pathname + page.search;
     try { history.replaceState(history.state, "", page.pathname + page.search); } catch {}
+    // Fundo escolhido lá embaixo: traz o cartão de volta para a tela antes de mostrar a troca
+    const box = stage.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) stage.scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
     generate(900);
   }));
 
