@@ -53,7 +53,8 @@
 
 /* formulário */
 .fw-form {display:grid;gap:1.5rem;min-width:0}
-.fw-form > header {display:grid;gap:.5rem}
+.fw-main {display:grid;gap:1.5rem;min-width:0}
+.fw-main > header {display:grid;gap:.5rem}
 .fw-blk {display:grid;gap:1rem;scroll-margin-top:5rem}
 .fw-blk + .fw-blk {padding-top:1.5rem;border-top:1px solid var(--line)}
 .fw-field {display:grid;gap:.375rem;align-content:start;min-width:0}

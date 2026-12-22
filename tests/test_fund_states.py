@@ -8,6 +8,7 @@ import json
 import re
 import sqlite3
 import time
+from html.parser import HTMLParser
 from datetime import datetime, timedelta
 
 from werkzeug.datastructures import MultiDict
@@ -421,11 +422,150 @@ class SignTest(StatesBase):
         self.assertEqual(self.post(cid, 5, self.plan(goal="50.000,00")).status_code, 409)
         self.assertEqual(self.camp(cid)["goal_cents"], 4_200_000)
 
+    def test_last_signature_during_an_edit_refuses_the_edit(self):
+        """A edição leu a campanha aguardando a tesouraria; a confirmação termina antes de a etapa gravar: nada é gravado."""
+        from unittest.mock import patch
+        cid = self.sent()
+        self.sign(cid, self.ana, "Ana Maria Souza", CPF)
+        before = self.camp(cid)
+        real = fcamp.save_step
+
+        def late(*args, **kw):          # a confirmação do Beto chega entre a leitura da campanha e a gravação
+            self.sign(cid, self.beto, "Beto Lima", CPF_BETO)
+            return real(*args, **kw)
+
+        with patch.object(fcamp, "save_step", late):
+            r = self.post(cid, 5, self.plan(goal="50.000,00", items=(("Telhas e estrutura de madeira", "32.000,00"), ("Mão de obra", "12.500,00"),
+                                                                     ("Calhas, rufos e forro", "5.500,00"))), client=self.ana)
+        self.assertEqual(r.status_code, 303)
+        self.assertTrue(r.headers["Location"].endswith(f"/campanhas/{cid}/criar/7#estado"))
+        row = self.camp(cid)
+        self.assertEqual(row["status"], "em_analise")
+        self.assertEqual((row["goal_cents"], row["edit_rev"]), (4_200_000, before["edit_rev"]))
+        self.assertEqual([r["planned_cents"] for r in self.query("SELECT planned_cents FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))],
+                         [2_400_000, 1_250_000, 550_000])
+        self.assertEqual(self.frozen(cid, 1)["status"], "assinada")
+        with self.app.app_context():
+            db = get_db()
+            camp = fcamp.campaign(db, cid)
+            self.assertFalse(fst.changed(db, camp, fst.current_revision(db, camp)))
+        self.assertIn("As assinaturas terminaram enquanto você editava", self.html(cid, 7))
+
+    def test_edit_and_undo_of_the_send_are_one_write(self):
+        """O envio desfeito vai na mesma transação do conteúdo: se a troca de estado falha, o conteúdo também não grava."""
+        from unittest.mock import patch
+        cid = self.sent()
+        real = fst._transition
+
+        def broken(db, camp, g, action, *a, **kw):
+            if action == "voltar_rascunho":
+                raise RuntimeError("falhou no meio")
+            return real(db, camp, g, action, *a, **kw)
+
+        with patch.object(fst, "_transition", broken), self.assertRaises(RuntimeError):
+            self.post(cid, 4, {"story": STORY + " Obrigado."})
+        row = self.camp(cid)
+        self.assertEqual(row["status"], "aguarda_responsavel")
+        self.assertEqual(row["story"], STORY)
+        self.assertEqual(self.post(cid, 4, {"story": STORY + " Obrigado."}).status_code, 303)
+        self.assertEqual((self.camp(cid)["status"], self.camp(cid)["story"]), ("rascunho", STORY + " Obrigado."))
+
     def test_signing_pages_have_no_inline_handlers(self):
         cid = self.sent()
         for client, url in ((self.ana, self.sign_url(cid)), (self.ana, f"/campanhas/{cid}/criar/7"), (self.owner, "/ademir/arrecadacao/fila")):
             html = client.get(url).get_data(as_text=True)
             self.assertIsNone(re.search(r"\son[a-z]+=", html), url)
+
+
+class _Forms(HTMLParser):
+    """Formulários da página: aninhamento, se ficam dentro de fieldset desabilitado e os botões e campos de cada um."""
+    def __init__(self):
+        super().__init__()
+        self.stack, self.forms, self.nested = [], [], False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "form":
+            if any(t == "form" for t, _ in self.stack):
+                self.nested = True
+            info = {"attrs": a, "in_disabled": any(t == "fieldset" and "disabled" in x for t, x in self.stack), "buttons": [], "inputs": {}}
+            self.forms.append(info)
+            self.stack.append(("form", info))
+        elif tag == "fieldset":
+            self.stack.append(("fieldset", a))
+        elif tag in ("button", "input"):
+            owner = next((x for t, x in reversed(self.stack) if t == "form"), None)
+            disabled = any(t == "fieldset" and "disabled" in x for t, x in self.stack)
+            if owner is not None and tag == "button":
+                owner["buttons"].append((a.get("name"), a.get("value"), a.get("formaction"), disabled))
+            elif owner is not None and a.get("type") in ("hidden", "text"):
+                owner["inputs"][a.get("name")] = a.get("value") or ""
+
+    def handle_endtag(self, tag):
+        if tag in ("form", "fieldset"):
+            for i in range(len(self.stack) - 1, -1, -1):
+                if self.stack[i][0] == tag:
+                    del self.stack[i:]
+                    break
+
+
+class ReviewPanelTest(StatesBase):
+    """Etapa 7: o painel de estado tem formulário próprio, fora do formulário do assistente e do fieldset travado."""
+    def forms(self, cid):
+        parser = _Forms()
+        parser.feed(self.html(cid, 7))
+        return parser
+
+    def state_form(self, parser, cid):
+        found = [f for f in parser.forms if f["attrs"].get("action") == f"/campanhas/{cid}/estado"]
+        self.assertEqual(len(found), 1)
+        return found[0]
+
+    def test_open_campaign_pauses_and_resumes_from_the_review_step(self):
+        self.policy(review="nenhuma")
+        cid = self.sent()
+        self.sign_both(cid)
+        self.assertEqual(self.camp(cid)["status"], "aberta")
+        parser = self.forms(cid)
+        self.assertFalse(parser.nested)
+        wizard = [f for f in parser.forms if f["attrs"].get("id") == "fw-form"]
+        self.assertEqual(len(wizard), 1)
+        form = self.state_form(parser, cid)
+        self.assertFalse(form["in_disabled"])
+        acts = {value: disabled for name, value, _, disabled in form["buttons"] if name == "acao"}
+        self.assertIn("pausar", acts)
+        self.assertFalse(any(acts.values()))
+        # A pausa sai do formulário que a tela gera
+        data = dict(form["inputs"], acao="pausar", reason="Conferindo os orçamentos")
+        r = self.ana.post(form["attrs"]["action"], data=data)
+        self.assertEqual(r.status_code, 303)
+        row = self.camp(cid)
+        self.assertEqual((row["status"], row["pause_reason"]), ("pausada", "Conferindo os orçamentos"))
+        parser = self.forms(cid)
+        self.assertFalse(parser.nested)
+        form = self.state_form(parser, cid)
+        self.assertFalse(form["in_disabled"])
+        self.assertIn(("acao", "retomar"), [(n, v) for n, v, _, d in form["buttons"] if not d])
+        r = self.ana.post(form["attrs"]["action"], data=dict(form["inputs"], acao="retomar"))
+        self.assertEqual(r.status_code, 303)
+        self.assertEqual(self.camp(cid)["status"], "aberta")
+
+    def test_waiting_campaign_keeps_the_resend_button_in_the_wizard_form(self):
+        cid = self.sent()
+        parser = self.forms(cid)
+        self.assertFalse(parser.nested)
+        form = self.state_form(parser, cid)
+        self.assertIn("voltar_rascunho", [v for n, v, _, d in form["buttons"] if n == "acao" and not d])
+        # Voltou ao rascunho: "Enviar de novo" e "Voltar" continuam no formulário do assistente
+        self.assertEqual(self.ana.post(form["attrs"]["action"], data=dict(form["inputs"], acao="voltar_rascunho")).status_code, 303)
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
+        parser = self.forms(cid)
+        self.assertFalse(parser.nested)
+        wizard = next(f for f in parser.forms if f["attrs"].get("id") == "fw-form")
+        self.assertIn(f"/campanhas/{cid}/enviar", [fa for _, _, fa, _ in wizard["buttons"]])
+        self.assertIn(("acao", "voltar"), [(n, v) for n, v, _, _ in wizard["buttons"]])
+        self.assertEqual(self.send(cid).status_code, 303)
+        self.assertEqual(self.camp(cid)["status"], "aguarda_responsavel")
 
 
 class QueueTest(StatesBase):
