@@ -204,6 +204,20 @@ class PolicyTest(TestCase):
         self.assertIn("Outra gravação entrou enquanto você editava", r.get_data(as_text=True))
         self.assertEqual(self.pol()["fee_bps"], 200)
 
+    def test_two_saves_from_the_same_base_only_one_wins(self):
+        # As duas abas leram a mesma versão em vigor; a segunda gravação não pode passar pela conferência.
+        with self.app.app_context():
+            db = get_db()
+            base = fr.policy(db)["version"]
+            draft = dict(fr.policy(db), fee_bps=300)
+            with db:
+                first = fr.save_version(db, None, draft, "Primeira aba", base=base)
+            with db:
+                second = fr.save_version(db, None, dict(draft, fee_bps=400), "Segunda aba", base=base)
+        self.assertEqual(first, base + 1)
+        self.assertIsNone(second)
+        self.assertEqual([v["note"] for v in self.versions()], ["Primeira aba"])
+
     def test_preview_shows_effect_in_reais_and_the_previous_value(self):
         self.assertEqual(self.save(fee_bps="2,5").status_code, 303)
         data = self.live(fee_bps="2")
