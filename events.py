@@ -311,12 +311,14 @@ def _upcoming(db, args, user=None):
         w, s, e, n = (float(args[k]) for k in ("w", "s", "e", "n"))
         if all(map(math.isfinite, (w, s, e, n))):
             box = (min(s, n), max(s, n), w, e)
-            # O recorte vai inteiro para o banco, antes do LIMIT. Evento de local reservado entra pelo ponto
-            # arredondado (o pino público) ou pelo exato; o exato só vale para quem pode ver o local (filtro abaixo).
+            # O recorte vai inteiro para o banco, antes do LIMIT. Evento de local reservado vem com uma folga do tamanho
+            # do arredondamento do pino (os dois pontos possíveis cabem nela) e quem decide é o filtro abaixo, sempre em
+            # Python: pelo pino público para todos e pelo exato só para quem pode ver o local. Assim o banco nunca usa
+            # outra regra de arredondamento que a do pino.
             exact, exact_params = _box_sql("e.lat", "e.lng", box)
-            rounded, rounded_params = _box_sql("round(e.lat, 2)", "round(e.lng, 2)", box)
-            sql += f" AND (e.online=1 OR (e.exact=1 AND {exact}) OR (e.exact=0 AND (({rounded}) OR ({exact}))))"
-            params += exact_params + rounded_params + exact_params
+            padded, padded_params = _box_sql("e.lat", "e.lng", _padded(box, ROUND_PAD))
+            sql += f" AND (e.online=1 OR (e.exact=1 AND {exact}) OR (e.exact=0 AND {padded}))"
+            params += exact_params + padded_params
     except (KeyError, ValueError):
         pass
     sql, params = _filters(sql, params, args)
@@ -329,6 +331,18 @@ def _upcoming(db, args, user=None):
                 or _in_box(_public_point(r, False), box)
                 or (_can_see_place(r, user, r["id"] in going) and _in_box(_public_point(r, True), box))]
     return _by_place(rows, args)[:200]
+
+
+# Maior diferença entre o ponto exato e o pino arredondado de _public_point (0,005 grau), com sobra.
+ROUND_PAD = 0.006
+
+
+def _padded(box, pad):
+    south, north, west, east = box
+    west, east = west - pad, east + pad
+    if east - west >= 360:
+        west, east = -180.0, 180.0
+    return south - pad, north + pad, ((west + 180) % 360) - 180 if west < -180 else west, ((east + 180) % 360) - 180 if east > 180 else east
 
 
 def _box_sql(lat, lng, box):

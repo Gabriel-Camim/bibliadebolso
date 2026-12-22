@@ -102,6 +102,16 @@ class EventsTest(unittest.TestCase):
         mine = sorted(p["title"] for p in self.ana.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"])
         self.assertEqual(mine, ["Culto aberto", "Célula na casa"])
 
+    def test_private_location_on_rounding_tie_follows_public_pin(self):
+        """Num empate de arredondamento (-26.125), o recorte segue só o pino público: mover a borda sul por cima do
+        ponto exato, sem passar do pino, não pode fazer o evento sumir (isso revelaria o ponto exato)."""
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana", title="Célula",
+                                                       lat="-26.125", lng="-48.85"))
+        titles = lambda south: [p["title"] for p in self.beto.get(f"/eventos/dados?w=-48.9&s={south}&e=-48.8&n=-26.0").json["pins"]]
+        self.assertEqual(titles("-26.126"), ["Célula"])
+        self.assertEqual(titles("-26.124"), ["Célula"])
+
     def test_rsvp_capacity_cancel_and_report(self):
         self.enable()
         location = self.ana.post("/eventos/novo", data=self.form(capacity="1")).headers["Location"]
