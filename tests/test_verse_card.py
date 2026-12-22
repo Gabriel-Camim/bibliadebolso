@@ -1225,6 +1225,28 @@ class WhatsAppCardTest(TestCase):
         self.assertRegex(image, r"^https://bibliadebolso\.com/c/[A-Za-z0-9]+\.(png|jpg)\?parte=1&v=")
         self.assertEqual(len(params), 3)
 
+    def test_without_the_card_nobody_is_claimed_and_the_next_round_retries(self):
+        import verse_mail
+        from datetime import datetime
+        from events import BRT
+        calls = []
+        send = lambda *args: calls.append(args) or (True, "")
+        with patch.dict(os.environ, {**self.ENV, "VERSE_WHATSAPP_IMAGE": "1"}), self.app.test_request_context():
+            with patch("verse_card.daily_mail_image", side_effect=OSError("sem fonte")):
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 7, 5, tzinfo=BRT)), 0)
+            from core import get_db
+            self.assertEqual(get_db().execute("SELECT last_day FROM verse_whatsapp").fetchone()[0], "")
+            self.assertEqual(calls, [])
+            self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 8, 5, tzinfo=BRT)), 1)
+        self.assertEqual(len(calls[0]), 3)
+
+    def test_long_verse_still_gets_the_first_card_in_the_header(self):
+        with self.app.test_request_context():
+            verse = {"id": PSALM_23_1, "book_code": "PSA", "chapter": 23, "verse": 1, "reference": "Salmos 23:1",
+                     "text": "palavra " * 120}
+            self.assertIsNone(verse_card.daily_mail_image(verse, date(2026, 12, 22)))
+            self.assertTrue(verse_card.daily_mail_image(verse, date(2026, 12, 22), first_part=True)["src"].startswith("https://"))
+
     def test_meta_request_puts_the_image_in_the_header(self):
         import notify
         captured = {}

@@ -166,11 +166,11 @@ def _html(first, verse, base, leave, image):
 </div></body></html>"""
 
 
-def _mail_image(verse, day):
+def _mail_image(verse, day, first_part=False):
     """Cartão de hoje para o e-mail; se o desenho falhar, o e-mail sai só com o texto."""
     import verse_card
     try:
-        return verse_card.daily_mail_image(verse, day)
+        return verse_card.daily_mail_image(verse, day, first_part)
     except Exception:
         current_app.logger.warning("Versículo por e-mail: sem a imagem do cartão de hoje", exc_info=True)
         return None
@@ -226,8 +226,15 @@ def flush_whatsapp(send=None, now=None, limit=200):
     verse = journey.daily_verse(now.date())
     if not verse:
         return 0
-    image = _mail_image(verse, now.date()) if whatsapp_image_on() else None
-    picture = image["src"] if image and image["src"].startswith("https://") else None
+    picture = None
+    if whatsapp_image_on():
+        # O modelo com cabeçalho de imagem recusa a mensagem sem imagem: sem o cartão, ninguém é marcado e a próxima
+        # rodada do agendador tenta de novo (nenhuma mensagem paga se perde).
+        image = _mail_image(verse, now.date(), first_part=True)
+        picture = image["src"] if image and image["src"].startswith("https://") else None
+        if not picture:
+            current_app.logger.warning("Versículo por WhatsApp: sem o cartão de hoje para o cabeçalho; fica para a próxima rodada")
+            return 0
     sent = 0
     for r in rows:
         if _digits(r["phone"]) != _digits(r["phone_e164"]):     # trocou de número: o aceite era para o número antigo

@@ -880,11 +880,13 @@ def daily_cards(verse, day=None):
     return cards
 
 
-def daily_mail_image(verse, day=None):
+def daily_mail_image(verse, day=None, first_part=False):
     """Imagem do e-mail do versículo do dia: o cartão de hoje no formato de conversa (4:5), pelo endereço curto
-    absoluto. Devolve None se o versículo não cabe num cartão só (o e-mail sai só com o texto)."""
+    absoluto. Devolve None se o versículo não cabe num cartão só (o e-mail sai só com o texto), a não ser com
+    first_part: aí vem a primeira parte (o WhatsApp com cabeçalho de imagem não aceita mensagem sem imagem, e o
+    texto inteiro vai no corpo)."""
     estilo = daily_style(day)
-    if len(split_text(verse["text"], "retrato")) != 1:
+    if len(split_text(verse["text"], "retrato")) != 1 and not first_part:
         return None
     code = _daily_code(verse["id"], estilo, "retrato")
     width, height = FORMATOS["retrato"]["size"]
