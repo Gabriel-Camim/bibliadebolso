@@ -10,7 +10,9 @@
 {% macro keep(skip=()) -%}
   {% for k, v in (('cat', f.cat), ('uf', f.uf), ('quase', 1 if f.quase else ''), ('terminando', 1 if f.terminando else ''), ('sigo', 1 if f.sigo else ''),
                   ('perto', 1 if f.perto else ''), ('lat', f.origin[0] if f.origin else ''), ('lng', f.origin[1] if f.origin else ''),
-                  ('ver', 'mapa' if view == 'mapa' else ''), ('q', f.q)) if v and k not in skip %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+                  ('ver', 'mapa' if view == 'mapa' else ''), ('q', f.q),
+                  ('w', f.box[2]|string if f.box else ''), ('s', f.box[0]|string if f.box else ''),
+                  ('e', f.box[3]|string if f.box else ''), ('n', f.box[1]|string if f.box else '')) if v and k not in skip %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
 {%- endmacro %}
 {% block content %}
 <div class="fp fm" data-fm data-fm-view="{{ view }}">
@@ -63,6 +65,7 @@
 
     <section class="fm-list" id="lista" aria-labelledby="fm-h" tabindex="-1">
       <h2 id="fm-h"><span data-fm-count>{{ heading }}</span>{% if f.origin and items %}<small>mais perto primeiro</small>{% endif %}</h2>
+      {% if all_area_url and items %}<p class="fm-area">Só as campanhas da área escolhida no mapa. <a href="{{ all_area_url }}">Ver todas</a></p>{% endif %}
       {% if empty %}
       <div class="fm-empty" data-fm-empty="{{ empty.kind }}"><p>{{ empty.text }}</p>{% if empty.action %}<a class="fp-btn sec sm" href="{{ empty.url }}">{{ empty.action }}</a>{% endif %}</div>
       {% else %}
