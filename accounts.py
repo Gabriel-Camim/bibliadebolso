@@ -247,7 +247,7 @@ def load_account():
     g.user = None
     # Entregamos esses recursos sem tocar no cookie de autenticação. Assim o
     # cache público de um arquivo estático pode servir todos os visitantes.
-    if request.endpoint in {"static", "health", "billing.webhook"}:
+    if request.endpoint in {"static", "health", "billing.webhook", "fund_connect.webhook"}:
         return
     user_id = session.get("user_id")
     if user_id is None:

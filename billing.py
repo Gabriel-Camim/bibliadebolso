@@ -382,17 +382,23 @@ class StripeUnavailable(Exception):
     """Mensagem interna sem corpo da resposta, credenciais ou dados do cartão."""
 
 
-def _stripe(path, fields=None, *, idem=None, version="2024-06-20"):
+def _stripe(path, fields=None, *, idem=None, version="2024-06-20", account=None):
     """Faz uma chamada HTTPS à Stripe. GET consulta e POST cria ou altera.
 
     O checkout mantém uma versão fixa. A consulta Invoice Payments usa a
     versão Basil, na qual a Stripe passou a oferecer esse recurso.
     Idempotency-Key permite repetir uma criação cujo retorno se perdeu.
+    account (acct_...) manda o cabeçalho Stripe-Account: a chamada vale na
+    conta conectada da igreja (cobrança direta da arrecadação).
     """
     headers = {"Authorization": "Bearer " + _config("STRIPE_SECRET_KEY"),
                "Stripe-Version": version}
     if idem:
         headers["Idempotency-Key"] = idem
+    if account:
+        if not re.fullmatch(r"acct_[A-Za-z0-9]{6,64}", account):
+            raise StripeUnavailable
+        headers["Stripe-Account"] = account
     encoded = None if fields is None else urlencode(fields).encode()
     call = Request("https://api.stripe.com/v1/" + path, data=encoded, headers=headers)
     try:

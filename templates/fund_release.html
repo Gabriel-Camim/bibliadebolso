@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "_fund_sign_ui.html" import icon as fsi, field_error, invalid %}
+{% block title %}Pedir a liberação · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% set status = acc.status if acc else '' %}
+{% block content %}
+<div class="fs">
+  <header class="fs-head">
+    <a class="fs-crumb" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}">{{ fsi('back', 18) }}Antes de começar</a>
+    <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação de {{ g.name }}</span></p>
+    <h1>{{ 'Corrigir o pedido' if status in ('pendente', 'recusada') else 'Pedir a liberação' }}</h1>
+    <p class="lede">A Bíblia de Bolso confere os dados antes de a igreja receber. Não pedimos documentos nem conta bancária aqui: eles vão direto para a Stripe depois.</p>
+  </header>
+
+  {% if errors %}<div class="fs-note bad" role="alert" tabindex="-1" data-fs-alert>{{ fsi('alert') }}<div><b>Confira os campos</b><p>{{ errors|length }} campo{{ 's precisam' if errors|length > 1 else ' precisa' }} de correção. Nada foi enviado.</p></div></div>{% endif %}
+
+  {% if locked %}
+    <div class="fs-note {{ 'bad' if status == 'suspensa' else 'ok' }}">{{ fsi('alert' if status == 'suspensa' else 'check') }}<div>
+      <b>{{ 'A arrecadação da igreja está suspensa.' if status == 'suspensa' else 'A igreja já foi liberada.' }}</b>
+      <p>Razão social e CNPJ só mudam pela Bíblia de Bolso. Use o contato em <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p></div></div>
+  {% elif not signed_ok %}
+    <div class="fs-note warn">{{ fsi('alert') }}<div><b>Primeiro, o termo de adesão.</b>
+      <p>{% if adh.current %}O pedido de liberação vem depois do termo de adesão assinado.{% else %}A Bíblia de Bolso ainda não publicou o termo de adesão.{% endif %}</p>
+      {% if adh.current %}<p><a class="fs-btn sm" href="{{ url_for('fund_sign.adhesion', slug=g.slug) }}">Ler e assinar o termo</a></p>{% endif %}</div></div>
+  {% elif not age_ok %}
+    <div class="fs-note warn">{{ fsi('clock') }}<div><b>A página ainda é nova.</b>
+      <p>A página precisa existir há pelo menos {{ pol.church_min_age_days }} dias. Você pode pedir a partir de {{ since_text }}.</p></div></div>
+  {% else %}
+    {% if status == 'recusada' and not errors %}<div class="fs-note bad">{{ fsi('alert') }}<div><b>O pedido anterior não foi aprovado.</b><p>Motivo: {{ acc.reason }}</p><p>Corrija os dados e envie de novo.</p></div></div>
+    {% elif status == 'pendente' and not errors %}<p class="fs-note">{{ fsi('clock') }}<span>O pedido está em análise desde {{ when(acc.requested, '%d/%m/%Y') }}. Se mudar algum dado, a análise recomeça com os dados novos.</span></p>{% endif %}
+
+  <form method="post" class="fs-stack fs-parts" novalidate data-fund-sign>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <section class="fs-part" aria-labelledby="h-igreja">
+      <header><h2 id="h-igreja">A igreja</h2><p>Como está no cartão do CNPJ.</p></header>
+      <label class="fs-field"><span class="fs-lbl">Razão social</span>
+        <input name="legal_name" value="{{ form.legal_name }}" maxlength="140" autocomplete="organization" required placeholder="Ex.: Igreja Evangélica Esperança de Campinas"{{ invalid(errors, 'legal_name') }}>
+        {{ field_error(errors, 'legal_name') }}</label>
+      <label class="fs-field"><span class="fs-lbl">CNPJ</span>
+        <input name="cnpj" value="{{ form.cnpj }}" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="00.000.000/0000-00" aria-describedby="h-cnpj{{ ' e-cnpj' if errors.cnpj }}"{% if errors.cnpj %} aria-invalid="true"{% endif %}>
+        <span class="help" id="h-cnpj">Com ou sem pontos. Aceita o CNPJ com letras.</span>
+        {{ field_error(errors, 'cnpj') }}</label>
+    </section>
+
+    <section class="fs-part" aria-labelledby="h-quem">
+      <header><h2 id="h-quem">Quem responde pela arrecadação</h2><p>A Bíblia de Bolso escreve para esta pessoa sobre a análise. O e-mail não aparece para quem contribui.</p></header>
+      <div class="fs-grid2">
+        <label class="fs-field"><span class="fs-lbl">Nome completo</span>
+          <input name="contact_name" value="{{ form.contact_name }}" maxlength="100" autocomplete="name" required{{ invalid(errors, 'contact_name') }}>
+          {{ field_error(errors, 'contact_name') }}</label>
+        <label class="fs-field"><span class="fs-lbl">E-mail</span>
+          <input type="email" name="contact_email" value="{{ form.contact_email }}" maxlength="160" autocomplete="email" inputmode="email" required{{ invalid(errors, 'contact_email') }}>
+          {{ field_error(errors, 'contact_email') }}</label>
+      </div>
+      <label class="fs-field"><span class="fs-lbl">O que a igreja quer arrecadar <span class="muted">(opcional)</span></span>
+        <textarea name="note" maxlength="600" rows="3" placeholder="Ex.: reforma do telhado do templo e cestas básicas no inverno.">{{ form.note }}</textarea>
+        <span class="help">Ajuda na análise.</span></label>
+      <label class="fs-check"><input type="checkbox" name="declaro" value="1"{{ ' checked' if form.declaro }}{{ invalid(errors, 'declaro') }}><span>Respondo legalmente pela igreja ou tenho autorização dela para pedir a liberação.</span></label>
+      {{ field_error(errors, 'declaro') }}
+    </section>
+
+    <div class="fs-sign">
+      <p>Depois de liberada, a igreja cadastra a conta de recebimento na Stripe{% if pol.mode == 'aberto' %} (no modo aberto, já pode cadastrar enquanto a análise corre){% endif %}.</p>
+      <div class="fs-btns"><button class="fs-btn">{{ 'Enviar a correção' if status == 'pendente' else ('Enviar de novo' if status == 'recusada' else 'Enviar o pedido') }}</button>
+        <a class="fs-link" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}">Voltar sem enviar</a></div>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='fund_sign.js') }}"></script>{% endblock %}

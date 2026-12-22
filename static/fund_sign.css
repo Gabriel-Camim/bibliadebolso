@@ -138,3 +138,31 @@
   .fs-doc-b {max-height:none;overflow:visible}
   .fs-box {box-shadow:none}
 }
+
+/* Arrecadação da igreja: "Antes de começar" (etapa 4). Mesma lista da etapa 1 do assistente (final/criar.html). */
+.fs-meter {display:grid;gap:.5rem;max-width:24rem}
+.fs-meter p {color:var(--ink-2)}
+.fs-bar {display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.fs-bar i {height:6px;border-radius:3px;background:var(--line-2)}
+.fs-bar i.d {background:var(--ok)}
+.fs-chk {display:grid;gap:0}
+.fs-chk>li {display:grid;grid-template-columns:28px 1fr;gap:.75rem;padding:1rem 0;border-top:1px solid var(--line);scroll-margin-top:5rem}
+.fs-chk>li:first-child {border-top:0;padding-top:0}
+.fs-chk>li:last-child {padding-bottom:0}
+.fs-chk .mark {display:grid;place-items:center;width:28px;height:28px;border-radius:50%;margin-top:-2px}
+.fs-chk .mark i {width:16px;height:16px;border-radius:50%;border:2px solid var(--fs-field)}
+.fs-chk .ok .mark {background:var(--fs-ok);color:var(--ok)}
+.fs-chk .bad .mark {background:var(--fs-bad);color:var(--danger)}
+.fs-chk .wait .mark {color:var(--muted)}
+.fs-chk .body {display:grid;gap:.25rem;min-width:0}
+.fs-chk .t {font-weight:600;line-height:1.35}
+.fs-chk .d {color:var(--ink-2);line-height:1.45;overflow-wrap:anywhere}
+.fs-chk .w {font-size:.875rem;color:var(--muted)}
+.fs-chk .wait .t {color:var(--ink-2)}
+.fs-chk .fs-btns {margin-top:.5rem}
+.fs-chk + .fs-note {margin-top:1rem}
+.fs-state {display:flex;gap:.5rem;align-items:center;font-size:1.0625rem}
+.fs-state.ok .fs-ico {color:var(--ok)}
+.fs-state.bad .fs-ico {color:var(--danger)}
+.fs-list {display:grid;gap:.375rem;margin-top:.5rem !important;padding-left:1.25rem !important;list-style:disc !important}
+.fs a:focus-visible, .fs button:focus-visible {outline:3px solid var(--focus);outline-offset:2px}

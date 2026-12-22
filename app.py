@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 53
+SCHEMA_VERSION = 54
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -58,6 +58,7 @@ import staging as staging_demo
 import donations
 import fundraising
 import fund_sign
+import fund_connect
 import events
 import shop
 import study
@@ -166,6 +167,7 @@ def initialize_database(backend):
     donations.init_donations(db)
     fundraising.init(db)
     fund_sign.init(db)
+    fund_connect.init(db)
     community.init_community(db)
     events.init_events(db)
     melhor_envio.init_oauth(db)
@@ -275,7 +277,7 @@ def create_app(config=None):
     timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)

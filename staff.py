@@ -628,6 +628,10 @@ def group_panel(slug):
     if g["kind"] == "pagina":
         add("cursos", "Cursos", "Criar, editar e ver o progresso", url_for("social.courses", slug=slug))
     add("eventos", "Eventos", "Criar um evento em nome da página", url_for("events.create", grupo=slug))
+    if church and mine & MONEY:
+        import fund_sign
+        if fund_sign.module_visible(db, user):
+            links.append(("Arrecadação", "Liberação, termo de adesão e conta de recebimento", url_for("fund_connect.church_home", slug=slug)))
     add("equipe", "Registro da equipe", "Quem fez o quê", url_for("social.staff_log", slug=slug))
     if "equipe" not in mine:
         links.append(("Equipe", "Quem faz parte e o seu papel", url_for("social.staff_team", slug=slug)))
