@@ -97,8 +97,8 @@
     {% if pending or waiting or reports or (grp.kind != 'pagina' and invite) %}<section class="sp-manage" aria-label="Gerenciar o grupo">
       {% if reports %}<h2 id="moderacao">Denúncias ({{ reports|length }})</h2>
         <p class="sp-note">Só o que foi publicado aqui. Retirar esconde o conteúdo e avisa quem denunciou; manter encerra a denúncia.</p>
-        <ul class="sp-people">{% for r in reports %}<li><div class="sp-person"><div class="sp-who"><span class="sp-name">{{ 'Publicação' if r.kind == 'post' else 'Comentário' }} · {{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.outcome == 'auto' %} · oculto até decidir{% endif %}</span>
-          <span class="gp-answer">{{ (r.snippet or '')|truncate(200) }}</span><span class="sp-meta">{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %} · <a href="{{ url_for('social.post_page', post_id=r.post_id) }}">ver</a></span></div>
+        <ul class="sp-people">{% for r in reports %}<li><div class="sp-person"><div class="sp-who"><span class="sp-name">{{ {'post': 'Publicação', 'oracao_campanha': 'Oração numa campanha'}.get(r.kind, 'Comentário') }} · {{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.outcome == 'auto' %} · oculto até decidir{% endif %}</span>
+          <span class="gp-answer">{{ (r.snippet or '')|truncate(200) }}</span><span class="sp-meta">{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %} · {% if r.link %}<a href="{{ r.link }}">ver</a>{% endif %}</span></div>
           <div class="sp-person-act"><form method="post" action="{{ url_for('social.group_report_action', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
             <button class="button primary" name="acao" value="retirar">Retirar</button><button class="button secondary" name="acao" value="manter">Manter</button></form></div></div></li>{% endfor %}</ul>{% endif %}
       {% if pending %}<h2 id="pedidos">Pedidos para entrar ({{ pending|length }})</h2>

@@ -487,9 +487,17 @@ def page(cid, slug=None):
         query = request.query_string.decode("utf-8", "ignore")
         return redirect(path + ("?" + query if query else ""), code=301)
     count_view(camp, team)
+    return render(db, camp, team, user)
+
+
+def render(db, camp, team, user, talk_draft=None, status=200):
+    """A página inteira. talk_draft: o que a pessoa escreveu numa oração ou comentário recusado (etapa 11), que volta ao
+    campo com o erro ao lado."""
+    import fund_talk
     ctx = context(db, camp, team, user)
-    resp = current_app.make_response(render_template("fund_page.html", **ctx))
-    if team:
+    ctx["talk"] = fund_talk.block(db, camp, user, request.args, talk_draft) if ctx["mode"] == "full" else None
+    resp = current_app.make_response((render_template("fund_page.html", **ctx), status))
+    if team or (user and ctx["talk"]):
         resp.headers["Cache-Control"] = "private, no-store"
     if not ctx["indexable"]:
         _no_index(resp)

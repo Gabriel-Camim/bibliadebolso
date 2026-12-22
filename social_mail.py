@@ -24,7 +24,7 @@ bp = Blueprint("social_mail", __name__)
 MODES = {"imediato": "Na hora (no máximo um e-mail a cada 15 minutos)", "diario": "Um resumo por dia, de manhã",
          "semanal": "Um resumo por semana, na segunda", "nunca": "Não quero e-mails da comunidade"}
 TOPICS = {"amizade": ("Pedidos e novas amizades", ("pedido", "aceite")),
-          "conversa": ("Comentários nas minhas publicações", ("comentario",)),
+          "conversa": ("Comentários nas minhas publicações", ("comentario", "campanha_comentario")),
           "oracao": ("Orações e améns", ("orei", "amem", "oracao_respondida")),
           "grupos": ("Meus grupos e páginas", ("grupo_pedido", "grupo_aceito", "grupo_dono", "igreja_pedido", "igreja_aceito", "igreja_cargo")),
           "cursos": ("Cursos", ("curso_concluido",)),

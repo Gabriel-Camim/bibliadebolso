@@ -546,6 +546,8 @@ def _do_abrir(db, camp, g, actor, now, info, mails):
     db.execute("UPDATE fund_campaigns SET published_at=COALESCE(published_at, ?) WHERE id=?", (now, camp["id"]))
     import fund_notices
     fund_notices.announce(db, camp, now)          # campanha_nova no sino, em massa, na mesma transação (etapa 10)
+    import fund_talk
+    fund_talk.on_open(db, camp, now)              # o post âncora dos comentários (etapa 11)
     mails.append(("equipe", "aberta"))
     return "aberta"
 

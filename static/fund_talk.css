@@ -1,0 +1,73 @@
+/* Arrecadação, etapa 11: orações e comentários na página da campanha (final/campanha.html, aba "Orações e comentários").
+   Usa as variáveis de .fp (fund_page.css) e do tema do site. As abas são rádios irmãos dos painéis: o seletor ~ funciona
+   em qualquer navegador, sem script e sem :has. Alvos de toque de 44 px; foco visível na etiqueta da aba. */
+.ft {gap:1rem}
+.ft-radio {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ft-tabs {display:flex;gap:.25rem;border-bottom:1px solid var(--line);overflow-x:auto}
+.ft-tabs label {display:inline-flex;align-items:center;min-height:48px;padding:0 1rem;margin-bottom:-1px;color:var(--muted);font-weight:600;
+  border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.ft-tabs label:hover {color:var(--ink)}
+#ft-aba-or:checked ~ .ft-tabs label[for="ft-aba-or"], #ft-aba-cm:checked ~ .ft-tabs label[for="ft-aba-cm"] {color:var(--ink);border-color:var(--accent)}
+#ft-aba-or:focus-visible ~ .ft-tabs label[for="ft-aba-or"], #ft-aba-cm:focus-visible ~ .ft-tabs label[for="ft-aba-cm"] {outline:3px solid var(--focus);outline-offset:-3px;border-radius:6px}
+.ft-pane {display:none;gap:1rem;padding-top:.25rem}
+#ft-aba-or:checked ~ .ft-or, #ft-aba-cm:checked ~ .ft-cm {display:grid}
+
+.ft-top {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem;border-radius:var(--fp-r);background:var(--surface-2)}
+.ft-top p {flex:1 1 14rem;line-height:1.45}
+.ft-top .fp-btn[aria-pressed="true"] {background:var(--fp-ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));color:var(--ink)}
+.ft-top .fp-btn[aria-pressed="true"] .fw-ico {color:var(--ok)}
+
+.ft-compose {display:grid;gap:.75rem;padding:1rem;border:1px solid var(--line);border-radius:var(--fp-r);background:var(--surface)}
+.ft-compose textarea[aria-invalid="true"] {border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
+.ft-row {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem 1rem}
+.ft-row.end {justify-content:flex-end}
+.ft-error {display:flex;gap:.5rem;align-items:flex-start;color:var(--danger);font-weight:500;line-height:1.45}
+.ft-seg {display:inline-flex;flex-wrap:wrap;padding:3px;gap:2px;border-radius:var(--fp-r);background:var(--surface-3)}
+.ft-seg label {position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 1rem;border-radius:9px;color:var(--ink-2);font-weight:600;font-size:.9375rem;cursor:pointer}
+.ft-seg input {position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.ft-seg label:has(:checked) {background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ft-seg label:has(:focus-visible) {outline:3px solid var(--focus);outline-offset:1px}
+.ft-check {display:flex;gap:.75rem;align-items:flex-start;min-height:44px;padding-top:.625rem;line-height:1.4;cursor:pointer}
+.ft-check input {flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent)}
+.ft-check:has(:disabled) {color:var(--muted);cursor:not-allowed}
+.ft-hint {color:var(--ink-2);line-height:1.5}
+.ft-empty {color:var(--muted);padding:1rem;border:1px dashed var(--line-2);border-radius:var(--fp-r)}
+
+.ft-list {display:grid;gap:1.25rem}
+.ft-msg {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.75rem;scroll-margin-top:5rem}
+.ft-msg .av {width:40px;height:40px}
+.ft-msg.is-hidden, .ft-msg.is-waiting {padding:.75rem;border-radius:var(--fp-r);background:var(--surface-2);border:1px dashed var(--line-2)}
+.ft-msg:target {outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:6px;border-radius:var(--fp-r)}
+.ft-col {min-width:0}
+.ft-who {display:flex;flex-wrap:wrap;gap:.25rem .5rem;align-items:baseline;font-size:.9375rem}
+.fp .ft-who a.ft-name {color:var(--ink);font-weight:600;text-decoration:none}
+.fp .ft-who a.ft-name:hover {text-decoration:underline}
+.ft-who small {color:var(--muted)}
+.ft-tag {display:inline-flex;align-items:center;gap:.25rem;font-size:.8125rem;font-weight:600;color:var(--gold-ink)}
+.ft-tag.bad {color:var(--danger)}
+.ft-body {margin-top:.25rem;line-height:1.55;overflow-wrap:anywhere}
+p.ft-body {white-space:pre-line}
+.ft-body p + p {margin-top:.5rem}
+.ft-tools {display:flex;flex-wrap:wrap;align-items:center;gap:.25rem;margin-top:.25rem}
+.ft-tools form {display:contents}
+.ft-tools button, .ft-tools a, .ft-count, .ft-report > summary {display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:0 .75rem;
+  border:0;border-radius:999px;background:none;color:var(--ink-2);font:500 .9375rem/1.2 var(--sans);text-decoration:none;cursor:pointer}
+.fp .ft-tools a {color:var(--ink-2);text-decoration:none}
+.ft-count {cursor:default}
+.ft-tools button:hover, .fp .ft-tools a:hover, .ft-report > summary:hover {background:var(--surface-3)}
+.ft-tools [aria-pressed="true"] {background:var(--fp-accent);color:var(--accent)}
+.ft-tools [aria-busy="true"] {opacity:.6}
+.ft-report {position:relative}
+.ft-report > summary {list-style:none;min-width:44px;justify-content:center}
+.ft-report > summary::-webkit-details-marker {display:none}
+.ft-report[open] {flex-basis:100%}
+.ft-report form {margin-top:.5rem;padding:1rem;border:1px solid var(--line);border-radius:var(--fp-r);background:var(--surface)}
+.ft-report select, .ft-report input {width:100%;min-height:44px;padding:.5rem .75rem;border:1px solid var(--fp-field);border-radius:var(--fp-r);
+  background:var(--surface);color:var(--ink);font:400 1rem/1.4 var(--sans)}
+.ft-more {justify-self:start}
+.ft-status:empty {display:none}
+.ft-status {display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;color:var(--ink-2)}
+.ft-status.bad {padding:.75rem 1rem;border-radius:var(--fp-r);background:var(--fp-bad);border:1px solid color-mix(in srgb,var(--danger) 35%,var(--line))}
+.ft-mod {padding:.75rem 1rem;border-radius:var(--fp-r);background:var(--surface-2);border:1px solid var(--line)}
+.ft-mod > summary {display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;cursor:pointer}
+.ft-mod[open] > summary {margin-bottom:.75rem}

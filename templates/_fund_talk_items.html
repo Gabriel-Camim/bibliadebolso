@@ -1,0 +1,63 @@
+{# Um item da lista de orações e um da lista de comentários da campanha (etapa 11). c: campanha; t: fund_talk.block (ou o
+   pedaço dele que a rota de "Ver mais" monta); path: o endereço da página sem âncora. #}
+{% from "_fund_wizard_ui.html" import ico %}
+{% from "_face.html" import avatar %}
+
+{% macro who(x) -%}
+{% if x.handle %}<a class="ft-name" href="{{ url_for('social.profile', handle=x.handle) }}">{{ x.name }}</a>{% else %}<b class="ft-name">{{ x.name }}</b>{% endif %}
+{%- endmacro %}
+
+{% macro report(kind, target, label, back, reasons) -%}
+<details class="ft-report"><summary aria-label="{{ label }}">{{ ico('flag', 18) }}</summary>
+  <form method="post" action="{{ url_for('social.flag', kind=kind, target_id=target) }}" class="fp-stack" style="--gap:.75rem">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="voltar" value="{{ back }}">
+    <p><b>{{ label }}</b></p>
+    <label class="fp-field"><span class="lbl">Motivo</span><select name="reason">{% for k, text in reasons.items() %}<option value="{{ k }}">{{ text }}</option>{% endfor %}</select></label>
+    <label class="fp-field"><span class="lbl">Quer explicar? (opcional)</span><input name="note" maxlength="300"></label>
+    <p class="help">A igreja e a Bíblia de Bolso analisam. Quem escreveu não sabe quem denunciou.</p>
+    <button class="fp-btn sec sm" type="submit">Enviar a denúncia</button>
+  </form></details>
+{%- endmacro %}
+
+{% macro prayer(p, c, t, path) %}
+{% set active = t.can_write and t.why is none and not p.hidden %}
+<li class="ft-msg{{ ' is-hidden' if p.hidden }}" id="oracao-{{ p.id }}">{{ avatar(p.user_id, p.name, p.av, 'md') }}<div class="ft-col">
+  <p class="ft-who">{{ who(p) }}<small>{{ p.created|ago }}</small>{% if p.visibility == 'igreja' %}<span class="ft-tag">{{ ico('lock', 16) }}Só a igreja vê</span>{% endif %}{% if p.hidden %}<span class="ft-tag bad">Oculta: só a equipe vê</span>{% endif %}</p>
+  <p class="ft-body">{{ p.body }}</p>
+  <div class="ft-tools">
+    {% if active %}<form method="post" action="{{ url_for('fund_talk.prayer_amen', cid=c.id, pid=p.id) }}" data-ft-toggle data-label="Orei">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" aria-pressed="{{ 'true' if p.mine else 'false' }}">{{ ico('heart', 20) }}<span data-ft-text>Orei{% if p.amens %} · {{ p.amens }}{% endif %}</span></button></form>
+    {% elif p.amens %}<span class="ft-count">{{ ico('heart', 20) }}Orei · {{ p.amens }}</span>{% endif %}
+    {% if p.visibility == 'publica' and not p.hidden and (p.user_id == t.uid or p.share_ok) %}
+    <button type="button" data-share-sheet data-tag-source data-kind="Oração da campanha" data-url="{{ path }}#oracao-{{ p.id }}" data-title="Oração pela campanha {{ c.title }}" data-text="{{ p.body|truncate(140) }}">{{ ico('share', 20) }}Compartilhar</button>{% endif %}
+    {% if t.uid and p.user_id == t.uid %}<form method="post" action="{{ url_for('fund_talk.prayer_delete', cid=c.id, pid=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" data-confirm="Apagar a sua oração? Não dá para desfazer.">{{ ico('trash', 20) }}Apagar</button></form>
+    {% elif t.uid and t.why is none and not p.hidden %}{{ report('oracao_campanha', p.id, 'Denunciar a oração de ' ~ p.name, path ~ '#oracao-' ~ p.id, t.reasons) }}{% endif %}
+    {% if t.mod %}<form method="post" action="{{ url_for('fund_talk.prayer_hide', cid=c.id, pid=p.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      {% if p.hidden %}<button type="submit" name="acao" value="reexibir">{{ ico('eye', 20) }}Reexibir</button>
+      {% else %}<button type="submit" name="acao" value="ocultar" data-confirm="Ocultar esta oração? Ela some da página e só a equipe continua vendo.">{{ ico('x', 20) }}Ocultar</button>{% endif %}</form>{% endif %}
+  </div></div></li>
+{% endmacro %}
+
+{% macro comment(m, c, t, path) %}
+{% set waiting = m.hidden == 2 %}
+{% set active = t.can_write and t.why is none and not waiting and not t.off %}
+<li class="ft-msg{{ ' is-waiting' if waiting }}" id="comentario-{{ m.id }}">{{ avatar(m.user_id, m.name, m.av, 'md') }}<div class="ft-col">
+  <p class="ft-who">{{ who(m) }}<small>{{ m.created|ago }}</small>{% if waiting %}<span class="ft-tag">Esperando a aprovação da igreja</span>{% endif %}</p>
+  <div class="ft-body">{{ m.html }}</div>
+  <div class="ft-tools">
+    {% if waiting and t.mod %}<form method="post" action="{{ url_for('fund_talk.comment_review', cid=c.id, comment_id=m.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" name="acao" value="aprovar">{{ ico('check', 20) }}Aprovar</button><button type="submit" name="acao" value="recusar">{{ ico('x', 20) }}Recusar</button></form>{% endif %}
+    {% if active %}<form method="post" action="{{ url_for('fund_talk.comment_amen', cid=c.id, comment_id=m.id) }}" data-ft-toggle data-label="Amém">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" aria-pressed="{{ 'true' if m.mine else 'false' }}"><span data-ft-text>Amém{% if m.amens %} · {{ m.amens }}{% endif %}</span></button></form>
+      {% if m.handle %}<a href="{{ path }}?aba=comentarios&amp;responder={{ m.handle }}#comentar" data-ft-reply="{{ m.handle }}" aria-label="Responder a {{ m.name }}">Responder</a>{% endif %}
+    {% elif m.amens and not waiting %}<span class="ft-count">Amém · {{ m.amens }}</span>{% endif %}
+    {% if t.uid and (m.user_id == t.uid or t.mod) %}<form method="post" action="{{ url_for('fund_talk.comment_delete', cid=c.id, comment_id=m.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" data-confirm="Apagar este comentário? Não dá para desfazer.">{{ ico('trash', 20) }}Apagar</button></form>
+    {% elif t.uid and t.why is none and not waiting %}{{ report('comment', m.id, 'Denunciar o comentário de ' ~ m.name, path ~ '?aba=comentarios#comentario-' ~ m.id, t.reasons) }}{% endif %}
+  </div></div></li>
+{% endmacro %}
