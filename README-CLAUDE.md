@@ -235,3 +235,10 @@ Se der "HTTP 403", o e-mail da conta de serviço não foi adicionado à propried
 - "Ler" = qualquer ação em `journey_events` (dia de Brasília) ou abertura no histórico de leitura (`library_history`, só de quem ligou o histórico). Visitas (`site_events`) não contam. Lido por último no dia D: o e-mail sai a partir de D+4 (três dias inteiros sem ler). Quem nunca leu conta a partir do aceite.
 - No máximo um a cada 7 dias e um só por pausa (o próximo exige voltar a ler). Cada envio é reservado antes de sair; se o envio falha, a reserva volta e a rodada para.
 - O e-mail leva ao próximo dia da trilha começada, senão ao último capítulo aberto na Bíblia, senão a `/hoje`. Tabela nova: SCHEMA_VERSION 51.
+
+## Cartão do versículo (`verse_card.py`, `card_backgrounds.py`)
+- Formatos: conversa 4:5, status 9:16 (texto longe das faixas do WhatsApp) e quadrado 1:1. Versículo que não cabe vira 2 ou mais cartões ("1 de 2"), nunca cortado.
+- Fundos: os 4 clássicos, 6 cores e degradês (`cor-vinho`...) e 6 famílias desenhadas por código com 12 variações (`colinas-3`...). A guarda de leitura (`card_backgrounds.guard`) escolhe letra clara ou escura e põe véu atrás do texto até passar de 4,5:1. Desenhos saem em JPEG; o resto em PNG (nunca WebP: o WhatsApp do Android vira figurinha).
+- Endereço curto: cada escolha (versículo, fundo, formato) vira uma receita em `card_recipes` com código de 5 letras; o cartão leva `bibliadebolso.com/c/<código>` no rodapé e `/c/<código>` é a página de quem recebe (noindex, conta a abertura e marca a origem `cartao`). Robôs não criam receitas.
+- Imagens (`/cartao/<id>.png|jpg` e `/c/<código>.png|jpg`) não tocam na sessão (`core.SESSIONLESS_ENDPOINTS`), para a Cloudflare guardar.
+- Funil em `/ademir/metricas` (`metrics.card_funnel`): abriu, trocou fundo e formato, baixou, compartilhou, voltou por um cartão, contas novas.
