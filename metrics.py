@@ -245,14 +245,23 @@ def card_funnel(db, n=30):
     def did(kind):
         return _one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind=? AND day>=?", (kind, first))
 
-    steps = [("Abriram o gerador", opened), ("Trocaram o fundo", did("card_edit")), ("Baixaram", did("card_download")),
-             ("Tocaram em Compartilhar", did("card_share"))]
+    steps = [("Abriram o gerador", opened), ("Trocaram o fundo", did("card_edit")), ("Trocaram o formato", did("card_format")),
+             ("Baixaram", did("card_download")), ("Tocaram em Compartilhar", did("card_share"))]
     out = [dict(label=label, value=value, rate=safe_div(value, opened) if i else None) for i, (label, value) in enumerate(steps)]
+    # A volta: quem abriu um cartão recebido (/c/<código>, inclusive digitando o endereço do rodapé) e as contas novas
+    # cuja primeira origem foi um cartão (telemetry.attach_acquisition).
+    back = dict(
+        opened=_one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND path LIKE '/c/%'", (first,)),
+        made=_one(db, """SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND source='cartao'
+                         AND path LIKE '/cartao/%'""", (first,)),
+        accounts=_one(db, "SELECT count(*) FROM user_acquisition WHERE source='cartao' AND first_seen>=?", (first,)))
     channels = {row[0] or "folha": row[1] for row in db.execute(
         "SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_share' AND day>=? GROUP BY detail", (first,))}
     styles = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_edit' AND day>=?
                           GROUP BY detail ORDER BY n DESC""", (first,))
-    return dict(steps=out, channels=channels, styles=styles)
+    formats = _rows(db, """SELECT detail label, count(*) n FROM site_events WHERE kind='card_format' AND day>=?
+                           GROUP BY detail ORDER BY n DESC""", (first,))
+    return dict(steps=out, channels=channels, styles=styles, formats=formats, back=back)
 
 
 # ───────────────────────── Loja ─────────────────────────

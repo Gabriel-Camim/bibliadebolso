@@ -3,7 +3,7 @@
 {% block description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}). Crie um cartão com este versículo para mandar no WhatsApp ou postar no status.{% endblock %}
 {% block og_description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}){% endblock %}
 {% block og_image %}{{ og_image }}{% endblock %}
-{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/png">
+{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/{{ 'jpeg' if og_image.split('?')[0].endswith('.jpg') else 'png' }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='cartao.css') }}">
 {# Marca a página antes da primeira pintura: com JavaScript, a imagem só aparece depois do "gerando". #}
 <script nonce="{{ csp_nonce() }}">document.documentElement.classList.add("cg-js");</script>{% endblock %}
@@ -12,39 +12,71 @@
 <div class="page-head"><div><h1>Cartão do versículo</h1>
   <p>Uma imagem pronta para mandar no WhatsApp, postar no status ou guardar no celular.</p></div></div>
 
-<div class="cg" data-card-gen>
-  <figure class="cg-stage" data-card-stage>
+<div class="cg" data-card-gen data-base="{{ image_base }}" data-versao="{{ versao }}" data-estilo="{{ estilo }}" data-formato="{{ formato }}"
+     data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
+     data-variacoes="{{ variacoes }}">
+  <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
       <span class="cg-line"></span><span class="cg-line"></span><span class="cg-line cg-line-short"></span>
       <span class="cg-loading-ref"></span>
       <span class="cg-bar"><span></span></span>
     </div>
-    <img class="cg-img" data-card-img src="{{ image }}" width="1080" height="1350" decoding="async"
+    <img class="cg-img" data-card-img src="{{ images[0] }}" width="{{ size[0] }}" height="{{ size[1] }}" decoding="async"
          alt="Cartão com o versículo {{ verse.reference }}: {{ verse.text }}">
   </figure>
 
-  {# Fundos logo abaixo do cartão: no celular a pessoa vê a troca sem rolar a página #}
-  <nav class="cg-styles" aria-label="Fundo do cartão">
-    <p class="cg-styles-label">Fundo</p>
+  {# Versículo longo: em vez de cortar o texto, o cartão vira 2 (ou mais). A pessoa vê cada parte e compartilha todas. #}
+  <nav class="cg-parts" aria-label="Partes do cartão" data-card-parts {% if partes < 2 %}hidden{% endif %}>
+    <p class="cg-styles-label">Este versículo ficou em <span data-card-parts-count>{{ partes }}</span> cartões</p>
+    <ul data-card-parts-list>{% for i in range(1, partes + 1) %}
+      <li><a class="cg-part" href="{{ images[i - 1] }}" data-card-part="{{ i }}" {% if i == 1 %}aria-current="true"{% endif %}>{{ i }} de {{ partes }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+
+  {# Formato e fundos logo abaixo do cartão: no celular a pessoa vê a troca sem rolar a página #}
+  <nav class="cg-styles cg-formats" aria-label="Formato do cartão">
+    <p class="cg-styles-label">Formato</p>
     <ul>
-      {% for s in styles %}
-      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug) }}" rel="nofollow" data-card-style="{{ s.slug }}" data-src="{{ s.url }}"
-             {% if s.slug == estilo %}aria-current="true"{% endif %}>
-        <span class="cg-swatch" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+      {% for f in formats %}
+      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=estilo if estilo != 'pergaminho' else None, formato=f.slug if f.slug != 'retrato' else None) }}" rel="nofollow"
+             data-card-format="{{ f.slug }}" data-w="{{ f.w }}" data-h="{{ f.h }}" data-partes="{{ f.partes }}" title="{{ f.dica }}"
+             {% if f.slug == formato %}aria-current="true"{% endif %}>
+        <span class="cg-shape" style="--sw:{{ f.w }};--sh:{{ f.h }}" aria-hidden="true"></span>{{ f.nome }}</a></li>
       {% endfor %}
     </ul>
+  </nav>
+
+  <nav class="cg-styles" aria-label="Fundo do cartão">
+    <p class="cg-styles-label">Fundo</p>
+    {% for title, group in style_groups %}
+    <p class="cg-group">{{ title }}</p>
+    <ul>
+      {% for s in group %}
+      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug, formato=formato if formato != 'retrato' else None) }}" rel="nofollow"
+             data-card-style="{{ s.slug }}" data-ext="{{ s.ext }}" {% if s.familia %}data-familia="{{ s.familia }}"{% endif %}
+             {% if s.slug == estilo %}aria-current="true"{% endif %}>
+        <span class="cg-swatch{% if s.familia %} cg-swatch-drawn{% endif %}" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+    <p class="cg-variation" data-card-variation {% if not variacao %}hidden{% endif %}>
+      <button type="button" class="button secondary small" data-card-next>Outra variação</button>
+      <span class="cg-variation-n" data-card-variation-n>{% if variacao %}Variação {{ variacao }} de {{ variacoes }}{% endif %}</span></p>
+    <p class="cg-note">Em qualquer fundo a letra fica legível: quando precisa, o cartão ganha um véu suave atrás do texto.</p>
   </nav>
 
   <div class="cg-side">
     <blockquote class="cg-verse">{{ verse.text }}</blockquote>
     <cite class="cg-ref">{{ verse.reference }}</cite>
     <p class="cg-status" role="status" aria-live="polite" data-card-status></p>
+    <p class="cg-short" data-card-short {% if not code %}hidden{% endif %}>O cartão leva no rodapé o endereço
+      <strong data-card-short-text>bibliadebolso.com/c/{{ code or '' }}</strong>. Quem vir no status pode digitar e fazer o próprio.</p>
 
     <div class="btn-row cg-actions">
-      <a class="button primary" href="{{ image }}" download="{{ filename }}" data-card-download>{{ icon('down',17) }} Baixar imagem</a>
+      <a class="button primary" href="{{ images[0] }}" download="{{ filename }}" data-card-download>{{ icon('down',17) }} Baixar imagem</a>
       <button class="button secondary" type="button" data-card-share data-kind="Cartão do versículo" data-verse="{{ verse.id }}"
-              data-url="{{ url_for('cartao.page', verse_id=verse.id, estilo=estilo if estilo != 'pergaminho' else None) }}"
+              data-url="{{ url_for('cartao.received', code=code) if code else url_for('cartao.page', verse_id=verse.id, estilo=estilo if estilo != 'pergaminho' else None, formato=formato if formato != 'retrato' else None) }}"
               data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}"
               data-filename="{{ filename }}">{{ icon('share',17) }} Compartilhar</button>
     </div>
