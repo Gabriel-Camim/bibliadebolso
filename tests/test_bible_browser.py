@@ -94,6 +94,9 @@ class BibleBrowserFlow(TestCase):
         self.assertEqual(from_picker.location, canonical)
         page = self.client.get(canonical).get_data(as_text=True)
         self.assertIn('id="v16" class="bible-selected"', page)
+        # O versículo selecionado oferece o criador de cartões, como a aba Hoje.
+        self.assertIn('href="/cartao/57002016"', page)
+        self.assertEqual(page.count('href="/cartao/'), 1)
         self.assertIn('id="v15"', page)
         printed = PrintedPages(page)
         self.assertIn(printed.current, printed.pages)
