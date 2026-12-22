@@ -1,0 +1,32 @@
+{# Passo 1 da folha de contribuição (etapa 8), dentro do espaço Contribuir da página da campanha. Formulário comum: sem
+   JavaScript, ele leva ao passo 2 em /campanhas/<id>/contribuir; com fund_give.js, o resumo se atualiza com a conta feita no
+   servidor (/contribuir/conta) e o passo 2 abre por cima da página. O navegador nunca manda taxa: só o valor e o meio. #}
+{% from "_fund_wizard_ui.html" import ico %}
+<form class="fp-stack fg-step1" method="get" action="{{ url_for('fund_give.step2', cid=c.id) }}" style="--gap:1rem"
+      data-give data-quote="{{ url_for('fund_give.live_quote', cid=c.id) }}">
+  {% if request.args.get('de') %}<input type="hidden" name="de" value="{{ request.args.get('de')[:12] }}">{% endif %}
+  <fieldset><legend>Valor</legend>
+    <div class="fg-chips">
+      {% for p in give.presets %}<label class="fg-chip"><input type="radio" name="valor" value="{{ p }}"{% if give.pick == p|string %} checked{% endif %}>{{ money(p, True) }}</label>{% endfor %}
+      <label class="fg-chip wide"><input type="radio" name="valor" value="outro"{% if give.pick == 'outro' %} checked{% endif %}>Outro valor</label>
+    </div>
+    <label class="fp-field fg-other" data-give-other><span class="lbl">Outro valor, em reais</span>
+      <input type="text" name="outro" inputmode="decimal" autocomplete="off" value="{{ give.other }}" placeholder="Ex.: 75,00" aria-describedby="fg-limits"></label>
+    <p class="help fg-note" data-give-note aria-live="polite">{{ give.note }}</p>
+  </fieldset>
+  <fieldset><legend>Como pagar</legend>
+    <div class="fg-pay">
+      {% for m in give.methods %}<label class="fg-chip"><input type="radio" name="meio" value="{{ m }}"{% if give.method == m %} checked{% endif %}>{{ ico('pix' if m == 'pix' else 'card') }}<span>{{ give.method_text[m][0] }}<small>{{ give.method_text[m][1] }}</small></span></label>{% endfor %}
+    </div>
+  </fieldset>
+  <dl class="fg-split" aria-live="polite" data-give-split>
+    {% for line in give.lines %}<div{% if line.to %} class="to"{% endif %}><dt>{{ line.label }}</dt><dd>{{ line.value }}</dd></div>{% endfor %}
+  </dl>
+  {% if give.cover_on and give.cover_box %}
+  <label class="fg-check"><input type="checkbox" name="cobrir" value="1"{% if give.cover %} checked{% endif %}>
+    <span data-give-cover>Cobrir as taxas: somar cerca de <b>{{ give.cover_box.amount }}</b> para a igreja receber os {{ give.cover_box.base }} {{ give.cover_box.what }}.<span class="help">{{ give.cover_box.help }}</span></span></label>
+  {% endif %}
+  <p class="fg-err" data-give-error role="alert" hidden></p>
+  <button class="fp-btn block" type="submit" data-give-next>Continuar</button>
+  <p class="fp-fine" id="fg-limits">Mínimo {{ money(give.min, True) }}, máximo {{ money(give.max, True) }}. Contribuições a partir de 18 anos. No próximo passo você escolhe se o seu nome aparece.</p>
+</form>

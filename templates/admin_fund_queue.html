@@ -96,6 +96,14 @@
         {% if st.note %}<p class="fa-note warn"><span>{{ st.note }}</span></p>{% endif %}{% if st.block %}<p class="fa-note bad"><span>{{ st.block }}</span></p>{% endif %}
         {% if st.steps %}{{ timeline(st) }}{% endif %}</section>
       {% endif %}
+      {% if charge_modes %}
+      <section class="fa-box fa-stack" aria-labelledby="h-mode" style="gap:.75rem"><h2 id="h-mode">Modo de cobrança desta campanha</h2>
+        <form method="post" class="fa-stack" style="gap:.5rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% for key, label in charge_modes %}<label class="fa-check"><input type="radio" name="charge_mode" value="{{ key }}"{% if (camp.charge_mode or '') == key %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}
+          <p class="help">Vale para as próximas contribuições. As que já começaram continuam no modo com que foram criadas.</p>
+          <button class="button secondary" name="acao" value="cobranca">Salvar o modo</button></form>
+      </section>
+      {% endif %}
     </aside>
   </div>
 {% endif %}
