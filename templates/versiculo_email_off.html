@@ -1,11 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Versículo do dia por e-mail · bibliadebolso.com{% endblock %}
+{% set channel = channel or "e-mail" %}
+{% block title %}Versículo do dia por {{ channel }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='social.css') }}">{% endblock %}
 {% block content %}
 <section class="sp-mailoff">
-  <h1>Versículo do dia por e-mail</h1>
-  {% if ask %}<p>Quer parar de receber o versículo do dia por e-mail?</p>
+  <h1>Versículo do dia por {{ channel }}</h1>
+  {% if ask %}<p>Quer parar de receber o versículo do dia por {{ channel }}?</p>
   <form method="post"><button class="button primary">Parar de receber</button></form>
-  {% else %}<p>Pronto. Você não recebe mais o versículo do dia por e-mail. Dá para ligar de novo em <a href="{{ url_for('panel.privacy') }}">Privacidade</a>, na sua conta.</p>{% endif %}
+  {% else %}<p>Pronto. Você não recebe mais o versículo do dia por {{ channel }}. Dá para ligar de novo em <a href="{{ url_for('panel.privacy') }}">Privacidade</a>, na sua conta.</p>{% endif %}
 </section>
 {% endblock %}

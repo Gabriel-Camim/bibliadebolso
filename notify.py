@@ -80,6 +80,11 @@ def _post_one(text, to):
                                               "components": [{"type": "body", "parameters": [{"type": "text", "text": text.replace("\n", " · ")[:900]}]}]})
     else:
         body.update(type="text", text={"body": text, "preview_url": False})
+    return _graph_send(body)
+
+
+def _graph_send(body):
+    """(ok, erro) de um envio à API de mensagens. O erro nunca contém o token."""
     try:
         reply = requests.post(f"{GRAPH}/{_env('WHATSAPP_PHONE_ID')}/messages", json=body, timeout=(4, 10), allow_redirects=False,
                               headers={"Authorization": "Bearer " + _env("WHATSAPP_TOKEN")})
@@ -92,6 +97,24 @@ def _post_one(text, to):
     except ValueError:
         detail = ""
     return False, f"HTTP {reply.status_code} {detail}"[:200]
+
+
+def can_message_users():
+    """Token e número da API existem e não é a homologação. Não depende de WHATSAPP_TO (que é a lista dos administradores)."""
+    return _env("HOMOLOGACAO") != "1" and bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID"))
+
+
+def send_template(to, name, params, lang="pt_BR"):
+    """Mensagem de modelo aprovado para um número (só dígitos, com DDI). Devolve (ok, erro).
+    Fora da janela de 24 h a Meta só entrega modelos, e cobra cada um conforme a categoria do modelo."""
+    if not can_message_users():
+        return False, "WhatsApp não configurado."
+    if not re.fullmatch(r"\d{10,15}", to or ""):
+        return False, "Número inválido."
+    clean = [re.sub(r"\s+", " ", str(p)).strip()[:700] for p in params]       # a Meta recusa quebra de linha e tab nas variáveis
+    return _graph_send({"messaging_product": "whatsapp", "to": to, "type": "template",
+                        "template": {"name": name, "language": {"code": lang},
+                                     "components": [{"type": "body", "parameters": [{"type": "text", "text": p} for p in clean]}]}})
 
 
 def send_now(text):
