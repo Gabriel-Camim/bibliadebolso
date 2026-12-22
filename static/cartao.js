@@ -33,7 +33,8 @@
   const variationN = root.querySelector("[data-card-variation-n]");
   const variations = Number(root.dataset.variacoes) || 12;
   const codes = new Map();                       // escolha (fundo|formato|letra|tamanho|alinhamento) -> {código, partes}
-  if (state.code) codes.set(choice(), {codigo: state.code, partes: state.partes});
+  // A escolha com que a página abriu não entra no cache: ao voltar a ela, a receita vem de novo do servidor (o mesmo
+  // código) junto com as cores legíveis daquele fundo.
   let run = 0;
   let picking = 0;
   let files = [];
@@ -159,7 +160,7 @@
       if (found) {                               // a letra muda quantos cartões o versículo precisa
         state.partes = found.partes;
         state.parte = Math.min(state.parte, state.partes);
-        renderColors(found.cores, found.escondidas);
+        if (Array.isArray(found.cores)) renderColors(found.cores, found.escondidas || []);
         if (found.assinatura !== state.assinatura) {
           status.dataset.note = state.assinatura ? "Tirei da assinatura o que parecia link ou telefone." : "";
         }
