@@ -4,6 +4,9 @@
 {% set ft = fb.feat %}
 <section class="fp fm-church" id="campanhas" aria-labelledby="fm-church-h">
   <div class="fm-church-h"><h3 id="fm-church-h">Campanhas</h3><a href="{{ fb.all_url }}">Todas ({{ fb.count }})</a></div>
+  {% if fb.strip %}<div class="fp-band team fm-staff" role="note"><p><b>{{ 'Você administra o site.' if fb.strip.role == 'dono_site' else ('Você é da equipe de arrecadação.' if fb.strip.new_url else 'Você é da tesouraria da igreja.') }}</b>
+    {% if fb.strip.waiting %}A campanha “{{ fb.strip.title }}” tem {{ fb.strip.waiting }} {{ 'comentário esperando' if fb.strip.waiting == 1 else 'comentários esperando' }} aprovação.{% else %}Nada esperando aprovação.{% endif %}</p>
+    <div class="fm-btns">{% if fb.strip.new_url %}<a class="fp-btn sm" href="{{ fb.strip.new_url }}">Nova campanha</a>{% endif %}<a class="fp-btn sec sm" href="{{ fb.strip.url }}">Abrir o painel da campanha</a></div></div>{% endif %}
   <article class="fm-feat" aria-labelledby="fm-feat-h">
     {% if ft.cover %}<img src="{{ ft.cover }}?v=wide" alt="{{ ft.cover_alt }}" width="640" height="360" loading="lazy" decoding="async">{% endif %}
     <div class="fm-in">

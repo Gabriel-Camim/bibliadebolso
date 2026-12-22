@@ -43,6 +43,8 @@
   background:var(--fp-warn);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));line-height:1.45}
 .fp-band > .fw-ico {color:var(--gold-ink)}
 .fp-band p {flex:1 1 16rem}
+.fp-band.team {background:var(--surface-2);border-color:var(--line)}
+.fp-band.team > .fw-ico {color:var(--accent)}
 .fp-crumb {display:inline-flex;align-items:center;gap:.25rem;min-height:44px;color:var(--ink-2);text-decoration:none;font-weight:500}
 .fp .fp-crumb {color:var(--ink-2);text-decoration:none}
 

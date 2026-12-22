@@ -468,7 +468,13 @@ def context(db, camp, team, user):
                 proof_until=(term or {}).get("proof_until"), reasons=REPORT_REASONS, money=fundraising.money,
                 category=fundraising.CATEGORY_NAMES.get(camp["category"], ""), when=_when,
                 live=camp["status"] in ("aberta", "pausada", "encerrada", "concluida"), initials=initials(camp["g_name"]),
-                editor=camp.get("role") == "equipe", **follow_state(db, camp, user))
+                editor=camp.get("role") == "equipe", panel_url=panel_link(db, camp, user, team), **follow_state(db, camp, user))
+
+
+def panel_link(db, camp, user, team):
+    """O painel da campanha (etapa 13) para quem é da equipe e pode abrir; senão ''."""
+    import fund_panel
+    return url_for("fund_panel.panel", cid=camp["id"]) if team and fund_panel.can_view(db, camp, user) else ""
 
 
 def follow_state(db, camp, user):

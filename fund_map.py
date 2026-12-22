@@ -428,8 +428,14 @@ def church_block(db, grp, user):
     camp_items = fund_page.items_of(db, feat["id"])
     prog = fund_page.progress(camp_items, feat["goal"], 0, feat["raised"], feat["count"])
     closed = [dict(i, when=closed_text(i)) for i in items if i["status"] in CLOSED][:CHURCH_CLOSED_SHOWN]
+    strip = None
+    if user:                       # a faixa da equipe (final/igreja.html): comentários esperando, Nova campanha e o painel (etapa 13)
+        import fund_panel
+        strip = fund_panel.church_strip(db, feat["id"], user)
+        if strip:
+            strip["new_url"] = url_for("fund_connect.church_home", slug=grp["slug"]) + "#campanhas" if fcamp.can_edit(db, grp, user) else ""
     return {"feat": feat, "prog": prog, "others": opened[1:CHURCH_OPEN_SHOWN], "closed": closed, "count": len(items),
-            "all_url": url_for("fund_map.church_all", slug=grp["slug"]), "money": fundraising.money}
+            "all_url": url_for("fund_map.church_all", slug=grp["slug"]), "money": fundraising.money, "strip": strip}
 
 
 @bp.app_template_global("fund_church_block")

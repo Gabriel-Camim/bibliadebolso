@@ -21,7 +21,10 @@
 {% set shareable = c.status in ('aberta', 'pausada', 'encerrada', 'concluida', 'agendada') %}
 <div class="fp">
   {% if band %}<div class="fp-band" role="note">{{ ico('eye') }}<p><b>{{ band.text }}</b> Situação: {{ band.label|lower }}.</p>
-    {% if editor %}<a class="fp-btn sec sm" href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Abrir o assistente</a>{% endif %}</div>{% endif %}
+    {% if editor %}<a class="fp-btn sec sm" href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Abrir o assistente</a>{% endif %}
+    {% if panel_url %}<a class="fp-btn sec sm" href="{{ panel_url }}">Abrir o painel da campanha</a>{% endif %}</div>
+  {% elif panel_url %}<div class="fp-band team" role="note">{{ ico('list') }}<p><b>Você é da equipe desta campanha.</b> O painel mostra o que precisa de você e os números.</p>
+    <a class="fp-btn sec sm" href="{{ panel_url }}">Abrir o painel da campanha</a></div>{% endif %}
 
   <a class="fp-crumb" href="{{ church_url }}">{{ ico('back') }}{{ c.g_name }}</a>
 

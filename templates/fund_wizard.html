@@ -44,7 +44,8 @@
         {% else %}<p class="lede">Confira tudo antes de mandar para o responsável assinar. Depois da assinatura, meta, plano, sobra, falta e prazo só mudam por aditivo.</p>{% endif %}
       </header>
       {# O painel de estado tem o próprio formulário (/estado): fica fora do formulário do assistente e do fieldset travado. #}
-      {% if step == 7 and st %}{{ state_panel(st, camp, 'fw') }}{% endif %}
+      {% if step == 7 and st %}{{ state_panel(st, camp, 'fw') }}
+        {% if camp.status not in ('rascunho', 'cancelada') %}<p><a class="fw-link" href="{{ url_for('fund_panel.panel', cid=camp.id) }}">Abrir o painel da campanha</a></p>{% endif %}{% endif %}
       <form class="fw-form" id="fw-form" method="post" action="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" {% if step in (3, 5) %}enctype="multipart/form-data"{% endif %} novalidate aria-labelledby="f-h" data-fw-form>
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="rev" value="{{ camp.edit_rev }}">
       {# Enter num campo grava e fica na mesma etapa (sem isto, o primeiro botão do formulário seria "Subir o item 1"). #}

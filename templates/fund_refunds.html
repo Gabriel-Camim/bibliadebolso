@@ -18,7 +18,8 @@
   <a class="fp-crumb" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}#campanhas">{{ ico('back') }}Campanhas da {{ g.name }}</a>
   <header class="fr-head">
     <h1>{{ camp.title }}</h1>
-    <p class="help">Contribuições e reembolsos. Só a tesouraria vê esta tela. O e-mail de quem contribuiu nunca aparece aqui.</p>
+    <p class="help">Contribuições e reembolsos. Só a tesouraria vê esta tela. O e-mail de quem contribuiu nunca aparece aqui.
+      <a href="{{ url_for('fund_panel.panel', cid=camp.id) }}">Abrir o painel da campanha</a></p>
   </header>
 
   <section class="fr-sec" id="precisa" aria-labelledby="todo-h">
