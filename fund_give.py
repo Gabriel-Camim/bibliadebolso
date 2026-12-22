@@ -93,7 +93,7 @@ def init(db):
             consent_version TEXT NOT NULL, consent_at INTEGER NOT NULL, adult_declared INTEGER NOT NULL DEFAULT 0,
             source TEXT NOT NULL DEFAULT 'direto', livemode INTEGER NOT NULL CHECK(livemode IN (0,1)),
             simulated INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, paid_at INTEGER, ended_at INTEGER, checked INTEGER,
-            mailed INTEGER NOT NULL DEFAULT 0,
+            mailed INTEGER NOT NULL DEFAULT 0, cancel_asked INTEGER,
             CHECK(total_cents = amount_cents + cover_cents), CHECK(fee_cents < total_cents)
         );
         CREATE INDEX IF NOT EXISTS fund_donations_campaign ON fund_donations(campaign_id, livemode, status);
@@ -510,15 +510,17 @@ def give(cid):
         errors["cobrir"] = f"Com as taxas, o valor passa do máximo de {money(pol['gift_max_cents'], True)}. Desmarque a caixa ou diminua o valor."
     if q["total"] > pol["account_above_cents"] and not user:
         errors["valor"] = f"Para contribuir com mais de {money(pol['account_above_cents'], True)}, entre na sua conta."
-    if day_total(db, user, person["email"]) + q["total"] > pol["daily_per_person_cents"]:
-        errors["valor"] = (f"Este valor passa do limite de {money(pol['daily_per_person_cents'], True)} por pessoa em 24 horas, "
-                           "somando as campanhas.")
     if errors:
         return _render_step2(db, camp, user, gift, person, errors, status=422)
     recv = fund_connect.receiver(db, camp["group_id"], camp)
     if not recv:                       # a conta mudou entre a folha e o envio
         return _render_step2(db, camp, user, gift, person, notice=closed_reason(db, camp, False)[1], status=409)
-    donation = create(db, camp, user, q, person, recv, gift["de"])
+    try:
+        donation = create(db, camp, user, q, person, recv, gift["de"], pol["daily_per_person_cents"])
+    except OverDayLimit:
+        errors["valor"] = (f"Este valor passa do limite de {money(pol['daily_per_person_cents'], True)} por pessoa em 24 horas, "
+                           "somando as campanhas.")
+        return _render_step2(db, camp, user, gift, person, errors, status=422)
     if donation is None:
         return _render_step2(db, camp, user, gift, person, notice=GIVE_TEXT.get("pausada"), status=409)
     if recv["simulated"]:
@@ -533,11 +535,21 @@ def give(cid):
     return redirect(sess["url"], code=303)
 
 
-def create(db, camp, user, q, person, recv, source):
-    """Grava a contribuição pendente, só se a campanha ainda estiver aberta. Devolve o código (24 bytes aleatórios)."""
+class OverDayLimit(Exception):
+    """A contribuição passaria do limite por pessoa em 24 horas."""
+
+
+def create(db, camp, user, q, person, recv, source, day_limit=None):
+    """Grava a contribuição pendente, só se a campanha ainda estiver aberta. Devolve o código (24 bytes aleatórios).
+    Com day_limit, a soma do dia e a gravação ficam na mesma transação, com a trava de escrita tomada antes de somar: duas
+    contribuições da mesma pessoa ao mesmo tempo não leem o mesmo total. Passou do limite: OverDayLimit, nada gravado."""
     token = secrets.token_urlsafe(24)
     now = _now()
     with db:
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")
+        if day_limit is not None and day_total(db, user, person["email"]) + q["total"] > day_limit:
+            raise OverDayLimit
         cur = db.execute("""INSERT INTO fund_donations(id,campaign_id,group_id,campaign_title,church_name,legal_name,cnpj,user_id,
                             amount_cents,cover_cents,total_cents,fee_cents,method,name,name_mode,email,message,status,charge_mode,
                             stripe_account,consent_version,consent_at,adult_declared,source,livemode,simulated,created)
@@ -646,8 +658,9 @@ def apply_session(db, row, sess, kind=None, stamp=None):
                           (now, row["id"])).rowcount
         return "pagamento recusado" if done else "sem mudança"
     if kind == "checkout.session.expired" or sess.get("status") == "expired":
-        done = db.execute("UPDATE fund_donations SET status='expired', ended_at=? WHERE id=? AND status IN ('pending','awaiting')",
-                          (now, row["id"])).rowcount
+        # Quem pediu para cancelar (voltou da Stripe sem pagar) fica cancelado; o resto, vencido.
+        done = db.execute("""UPDATE fund_donations SET status=CASE WHEN cancel_asked IS NOT NULL THEN 'cancelled' ELSE 'expired' END,
+                             ended_at=? WHERE id=? AND status IN ('pending','awaiting')""", (now, row["id"])).rowcount
         return "sessão vencida" if done else "sem mudança"
     if sess.get("payment_status") == "paid":
         if sess.get("amount_total") != row["total_cents"] or (sess.get("currency") or "").lower() != "brl":
@@ -749,8 +762,12 @@ def expire_open(db, campaign_id=None, group_id=None, limit=50):
 
 def tick(db):
     """Agendador: expira as sessões de campanhas que deixaram de receber (pausa, suspensão, encerramento, conta da igreja,
-    módulo desligado, "Parar tudo") e manda os recibos que falharam. {'expiradas': n, 'recibos': n}."""
+    módulo desligado, "Parar tudo"), tenta de novo os cancelamentos que a Stripe não confirmou e manda os recibos que
+    falharam. {'expiradas': n, 'recibos': n}."""
     expired = 0
+    for row in db.execute("""SELECT * FROM fund_donations WHERE status='pending' AND cancel_asked IS NOT NULL AND livemode=?
+                             AND created>? ORDER BY created LIMIT 50""", (live(), _now() - 2 * 86400)).fetchall():
+        expired += cancel(db, row)
     for r in db.execute("SELECT DISTINCT campaign_id FROM fund_donations WHERE status='pending' AND livemode=? AND created>?",
                         (live(), _now() - 2 * 86400)).fetchall():
         camp = fcamp.campaign(db, r["campaign_id"])
@@ -851,6 +868,8 @@ def _status_key(row):
     st = row["status"]
     if st in SETTLED:
         return "recebido"
+    if st == "pending" and row["cancel_asked"]:
+        return "confirmando"
     if st == "awaiting" or (st == "pending" and row["method"] == "pix" and row["pix_code"]):
         return "pix"
     if st == "pending":
@@ -885,12 +904,13 @@ def _status_ctx(db, row):
 @bp.get("/contribuicao/<token>")
 def status(token):
     """Volta do pagamento. O endereço tem o código secreto da contribuição. Se o aviso da Stripe atrasou, consulta a sessão;
-    se a pessoa voltou pelo "cancelar" da Stripe, expira a sessão e diz que nada foi cobrado."""
+    se a pessoa voltou pelo "cancelar" da Stripe, expira a sessão e, com a expiração confirmada, diz que nada foi cobrado.
+    Um cancelamento ainda não confirmado é tentado de novo a cada visita."""
     db = get_db()
     row = donation(db, token)
     if row is None:
         abort(404)
-    if request.args.get("cancelou") and row["status"] == "pending":
+    if (request.args.get("cancelou") or row["cancel_asked"]) and row["status"] == "pending":
         row = refresh(db, row, force=True)
         if row["status"] == "pending":
             cancel(db, row)
@@ -902,18 +922,29 @@ def status(token):
 
 
 def cancel(db, row):
-    """A pessoa voltou da Stripe sem pagar: expira a sessão (para não pagar depois sem querer) e marca como cancelada."""
-    if row["session_id"] and not row["simulated"]:
-        account = row["stripe_account"] if row["charge_mode"] == "direta" else None
-        try:
-            sess = billing._stripe(f"checkout/sessions/{row['session_id']}/expire", {}, account=account)
-            with db:
-                apply_session(db, row, sess)
-        except billing.StripeUnavailable:
-            pass
+    """A pessoa voltou da Stripe sem pagar: expira a sessão (para não pagar depois sem querer). Só fica cancelada depois de a
+    Stripe confirmar a expiração. Se a Stripe não responde, ou recusa porque o pagamento terminou logo antes, a contribuição
+    continua pendente, com o pedido anotado (cancel_asked): a volta, o webhook, o refresh e o tick ainda a conferem, e a tela
+    diz que o resultado não está confirmado. Devolve 1 se ficou cancelada agora."""
+    now = _now()
+    if not row["session_id"] or row["simulated"]:      # nada foi aberto na Stripe
+        with db:
+            return db.execute("UPDATE fund_donations SET status='cancelled', ended_at=? WHERE id=? AND status='pending'",
+                              (now, row["id"])).rowcount
+    with db:                                           # o pedido fica anotado antes de chamar a Stripe
+        db.execute("UPDATE fund_donations SET cancel_asked=COALESCE(cancel_asked, ?) WHERE id=? AND status='pending'", (now, row["id"]))
+    account = row["stripe_account"] if row["charge_mode"] == "direta" else None
+    try:
+        sess = billing._stripe(f"checkout/sessions/{row['session_id']}/expire", {}, account=account)
+    except billing.StripeUnavailable:
+        # Tempo esgotado ou recusa (a sessão pode ter acabado de ser paga): consulta a sessão uma vez; o resto fica para
+        # o webhook, a próxima visita e o tick.
+        refresh(db, donation(db, row["id"]), force=True)
+        return 0
     with db:
-        db.execute("UPDATE fund_donations SET status='cancelled', ended_at=? WHERE id=? AND status IN ('pending','expired')",
-                   (_now(), row["id"]))
+        note = apply_session(db, donation(db, row["id"]), sess)
+    flush_receipts(db, row["id"])
+    return int(note == "sessão vencida")
 
 
 @bp.get("/contribuicao/<token>/estado")

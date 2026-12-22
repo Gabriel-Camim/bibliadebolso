@@ -10,6 +10,7 @@ import hmac
 import json
 import re
 import sqlite3
+import threading
 import time
 from datetime import datetime
 from unittest.mock import patch
@@ -252,6 +253,39 @@ class WhoTest(GiveBase):
         self.run_sql("UPDATE fund_campaigns SET policy_version_id=(SELECT max(id) FROM fund_policy_versions) WHERE id=?", (cid,))
         self.refused(cid, client=self.caio, expect=422, valor="outro", outro="2.000,00", meio="card")
 
+    def test_two_gifts_at_once_do_not_pass_the_day_limit(self):
+        """Duas de R$ 60 da mesma pessoa ao mesmo tempo, num limite de R$ 100: a segunda entra entre a leitura do total e a
+        gravação da primeira. Com a soma e a gravação na mesma trava de escrita, ela espera, lê R$ 60 e é recusada."""
+        cid = self.opened()
+        self.policy(daily_per_person_cents=10_000)
+        self.run_sql("UPDATE fund_campaigns SET policy_version_id=(SELECT max(id) FROM fund_policy_versions) WHERE id=?", (cid,))
+        real, second_done, results = fg.day_total, threading.Event(), {}
+        first = threading.get_ident()
+
+        def second():
+            try:
+                results["second"] = self.client(None).post(f"/campanhas/{cid}/contribuir",
+                                                           data=self.gform(valor="outro", outro="60,00", meio="card"))
+            finally:
+                second_done.set()
+        other = threading.Thread(target=second)
+
+        def slow_total(*args):
+            total = real(*args)
+            if threading.get_ident() == first:     # a primeira já leu o total e ainda não gravou: a segunda entra agora
+                other.start()
+                second_done.wait(1.5)              # sem a trava, a segunda termina aqui dentro; com ela, espera a primeira
+            return total
+        with patch.object(fg, "day_total", side_effect=slow_total):
+            results["first"] = self.client(None).post(f"/campanhas/{cid}/contribuir",
+                                                      data=self.gform(valor="outro", outro="60,00", meio="card"))
+            other.join(20)
+        self.assertEqual(results["first"].status_code, 303)
+        self.assertEqual(results["second"].status_code, 422)
+        self.assertIn("Este valor passa do limite de R$ 100 por pessoa em 24 horas", results["second"].get_data(as_text=True))
+        self.assertEqual(self.one("SELECT count(*) AS n FROM fund_donations")["n"], 1)
+        self.assertEqual(self.n_sessions, 1)
+
     def test_too_many_tries_from_one_address(self):
         cid = self.opened()
         fg._hits.clear()
@@ -465,6 +499,109 @@ class ConfirmTest(GiveBase):
         # se mesmo assim o pagamento chegar, conta
         self.assertEqual(self.cx("checkout.session.completed", self.session(token)), 204)
         self.assertEqual(self.row(token)["status"], "paid")
+
+    def stripe_expire_fails(self, path, *args, **kwargs):
+        """A Stripe não confirma a expiração: tempo esgotado ou recusa (a sessão acabou de ser paga). O resto responde."""
+        if path.endswith("/expire"):
+            self.api_calls.append({"path": path, "fields": None, "idem": None, "account": kwargs.get("account")})
+            raise billing.StripeUnavailable
+        return self.stripe(path, *args, **kwargs)
+
+    def assert_unconfirmed(self, html, token):
+        """A volta diz que o resultado não está confirmado, sem dizer que nada foi cobrado e sem oferecer pagar de novo."""
+        self.assertIn("Conferindo o pagamento", html)
+        self.assertIn("Pedimos à Stripe para fechar a página de pagamento de <b>R$ 50,00</b>, mas ela ainda não confirmou.", html)
+        self.assertIn("Não pague de novo enquanto isso.", html)
+        self.assertIn(f'data-give-poll="/contribuicao/{token}/estado" data-give-key="confirmando"', html)
+        for piece in ("Nada foi cobrado", "Tentar de novo", "Voltar para o pagamento", "valor=outro"):
+            self.assertNotIn(piece, html)
+        row = self.row(token)
+        self.assertEqual(row["status"], "pending")
+        self.assertIsNotNone(row["cancel_asked"])
+        self.assertEqual(self.visitor.get(f"/contribuicao/{token}/estado").get_json(), {"key": "confirmando"})
+
+    def test_cancel_with_network_error_stays_open_until_the_webhook_confirms(self):
+        cid = self.opened()
+        token = self.give(cid, meio="card")
+        sid = self.row(token)["session_id"]
+        with patch("billing._stripe", side_effect=self.stripe_expire_fails):
+            html = self.visitor.get(f"/contribuicao/{token}?cancelou=1").get_data(as_text=True)
+        self.assertEqual(len(self.scalls(f"checkout/sessions/{sid}/expire")), 1)
+        self.assert_unconfirmed(html, token)
+        with self.app.test_request_context():     # o agendador tenta de novo; a Stripe continua sem responder
+            with patch("billing._stripe", side_effect=self.stripe_expire_fails):
+                self.assertEqual(fg.tick(get_db())["expiradas"], 0)
+        self.assertEqual(len(self.scalls(f"checkout/sessions/{sid}/expire")), 2)
+        self.assertEqual(self.row(token)["status"], "pending")
+        # a pessoa tinha pagado: o webhook confirma, o recibo sai uma vez
+        self.assertEqual(self.cx("checkout.session.completed", self.session(token)), 204)
+        self.assertEqual(self.row(token)["status"], "paid")
+        self.assertEqual(self.cx("checkout.session.completed", self.session(token)), 204)
+        self.stripe_sessions[sid] = self.session(token)
+        html = self.visitor.get(f"/contribuicao/{token}?cancelou=1").get_data(as_text=True)
+        self.assertIn("Recebido. Obrigado.", html)
+        with self.app.test_request_context():
+            fg.tick(get_db())
+        self.assertEqual(self.row(token)["status"], "paid")
+        self.assertEqual([m[0] for m in self.receipts()], ["marta@example.invalid"])
+        self.assertEqual(self.totals(cid), {"cents": 5000, "count": 1})
+
+    def test_cancel_refused_because_just_paid_is_confirmed_by_refresh(self):
+        cid = self.opened()
+        token = self.give(cid, meio="card")
+        sid = self.row(token)["session_id"]
+        # A Stripe recusa a expiração (a sessão terminou logo antes) e a consulta ainda mostra a sessão aberta.
+        with patch("billing._stripe", side_effect=self.stripe_expire_fails):
+            html = self.visitor.get(f"/contribuicao/{token}?cancelou=1").get_data(as_text=True)
+        self.assert_unconfirmed(html, token)
+        self.assertEqual(self.receipts(), [])
+        self.assertEqual(self.totals(cid), {"cents": 0, "count": 0})
+        # o acompanhamento consulta de novo e vê o pagamento: paga, com recibo, uma vez
+        self.stripe_sessions[sid] = self.session(token)
+        self.run_sql("UPDATE fund_donations SET checked=checked-60 WHERE id=?", (token,))
+        self.assertEqual(self.visitor.get(f"/contribuicao/{token}/estado").get_json(), {"key": "recebido"})
+        row = self.row(token)
+        self.assertEqual((row["status"], row["payment_intent"]), ("paid", "pi_" + sid[3:]))
+        self.assertIn("Recebido. Obrigado.", self.visitor.get(f"/contribuicao/{token}").get_data(as_text=True))
+        self.assertEqual(self.cx("checkout.session.completed", self.session(token)), 204)     # o webhook atrasado não repete
+        self.assertEqual(self.row(token)["receipt_no"], row["receipt_no"])
+        self.assertEqual(len(self.receipts()), 1)
+        self.assertEqual(self.totals(cid), {"cents": 5000, "count": 1})
+
+    def test_cancel_refused_then_refresh_sees_the_payment_at_once(self):
+        cid = self.opened()
+        token = self.give(cid, meio="card")
+        sid = self.row(token)["session_id"]
+        reads = []
+
+        def api(path, *args, **kwargs):      # a primeira consulta vê a sessão aberta; depois da recusa, ela já está paga
+            if "?expand" in path:
+                reads.append(path)
+                if len(reads) > 1:
+                    self.stripe_sessions[sid] = self.session(token)
+            return self.stripe_expire_fails(path, *args, **kwargs)
+        with patch("billing._stripe", side_effect=api):
+            html = self.visitor.get(f"/contribuicao/{token}?cancelou=1").get_data(as_text=True)
+        self.assertEqual(len(reads), 2)
+        self.assertIn("Recebido. Obrigado.", html)
+        self.assertEqual(self.row(token)["status"], "paid")
+        self.assertEqual(len(self.receipts()), 1)
+
+    def test_unconfirmed_cancel_ends_cancelled_when_stripe_confirms(self):
+        cid = self.opened()
+        token = self.give(cid, meio="card")
+        with patch("billing._stripe", side_effect=self.stripe_expire_fails):
+            self.visitor.get(f"/contribuicao/{token}?cancelou=1")
+        self.assertEqual(self.row(token)["status"], "pending")
+        with self.app.test_request_context():     # o agendador tenta de novo e agora a Stripe confirma a expiração
+            self.assertEqual(fg.tick(get_db())["expiradas"], 1)
+        self.assertEqual(self.row(token)["status"], "cancelled")
+        html = self.visitor.get(f"/contribuicao/{token}").get_data(as_text=True)
+        self.assertIn("Você saiu da página da Stripe antes de pagar. Nada foi cobrado.", html)
+        # o aviso de sessão vencida que chega depois não muda nada
+        self.assertEqual(self.cx("checkout.session.expired", self.session(token, paid=False, status="expired")), 204)
+        self.assertEqual(self.row(token)["status"], "cancelled")
+        self.assertEqual(self.receipts(), [])
 
 
 class ReceiptTest(GiveBase):
