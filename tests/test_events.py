@@ -98,6 +98,9 @@ class EventsTest(unittest.TestCase):
         # recorte grande: os dois
         self.assertEqual(titles("w=-50&s=-27&e=-48&n=-26"), ["Culto aberto", "Célula na casa"])
         self.assertEqual(len(self.guest.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"]), 1)
+        # quem pode ver o local (a organizadora) continua achando o evento num recorte em volta do ponto exato
+        mine = sorted(p["title"] for p in self.ana.get("/eventos/dados?w=-48.8488&s=-26.3045&e=-48.8486&n=-26.3043").json["pins"])
+        self.assertEqual(mine, ["Culto aberto", "Célula na casa"])
 
     def test_rsvp_capacity_cancel_and_report(self):
         self.enable()
