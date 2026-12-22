@@ -440,16 +440,22 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
              "hoje_amem": "disse Amém à sua reflexão de hoje", "story_amem": "disse Amém ao seu story",
              "story_mencao": "mencionou você num story",
-             "story_retirado": "A equipe analisou uma denúncia e retirou um story seu por desrespeitar as regras da comunidade."}
+             "story_retirado": "A equipe analisou uma denúncia e retirou um story seu por desrespeitar as regras da comunidade.",
+             # Arrecadação (etapa 9). Sem valor e sem quem contribuiu: a tela da tesouraria mostra o resto.
+             "campanha_reembolso_pedido": "Um pedido de reembolso chegou na campanha",
+             "campanha_contestacao": "Uma contribuição com cartão foi contestada na campanha",
+             "campanha_reembolso": "Você recebeu um reembolso da sua contribuição para a campanha"}
 
 
 def _recent_notifications(db, me, limit=60):
     rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
-                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title FROM notifications n
+                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title, fc.title AS campaign_title
+                         FROM notifications n
                          LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%') AND gr.id=n.ref
                          LEFT JOIN lives lv ON n.kind LIKE 'live%' AND lv.id=n.ref
                          LEFT JOIN courses co ON n.kind LIKE 'curso%' AND co.id=n.ref
                          LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
+                         LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT ?""", (me["id"], limit)).fetchall()
     return [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

@@ -56,7 +56,8 @@
         <div><a href="{{ url_for('fund_campaigns.start', cid=cp.id) }}"><b>{{ cp.title or 'Campanha sem título' }}</b></a>
           <small>{% if cp.status == 'rascunho' %}Rascunho · {{ cp.steps_n }} de 7 etapas{% if cp.revision %} · voltou do envio{% endif %}{% else %}{{ cp.status|fs_state }}{% endif %}</small>
           {% if cp.saved %}<small>{{ cp.saved }}</small>{% endif %}
-          {% if cp.title and cp.status not in ('cancelada',) %}<small><a href="{{ url_for('fund_page.page', cid=cp.id, slug=cp.slug or 'campanha') }}">{{ 'Ver a página' if cp.status in ('aberta', 'pausada', 'encerrada', 'concluida') else 'Ver a prévia da página' }}</a></small>{% endif %}</div></li>
+          {% if cp.title and cp.status not in ('cancelada',) %}<small><a href="{{ url_for('fund_page.page', cid=cp.id, slug=cp.slug or 'campanha') }}">{{ 'Ver a página' if cp.status in ('aberta', 'pausada', 'encerrada', 'concluida') else 'Ver a prévia da página' }}</a></small>{% endif %}
+          {% if cp.treasury %}<small><a href="{{ url_for('fund_refunds.treasury', cid=cp.id) }}">Contribuições e reembolsos</a></small>{% endif %}</div></li>
       {% endfor %}</ul>
     {% else %}<p class="help">Nenhuma campanha ainda.</p>{% endif %}
     {% if draft_block %}<p class="fs-note warn">{{ fsi('alert') }}<span>{{ draft_block }}</span></p>

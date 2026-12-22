@@ -825,6 +825,7 @@ def receipt_mail(db, row):
                  "A tarifa do meio de pagamento é descontada da igreja.")
     lines.append(f"Acompanhe a campanha e a prestação de contas: {_campaign_link(db, row)}")
     lines.append(f"Veja e imprima o recibo: {_receipt_link(row)}")
+    lines.append(f"Precisa de reembolso? Peça pelo recibo: {_receipt_link(row)}#reembolso")
     lines.append(TAX_NOTE)
     lines.append("Bíblia de Bolso")
     return f"Recibo da sua contribuição: {row['campaign_title'][:60]}", "\n\n".join(lines)
@@ -971,7 +972,8 @@ def receipt(token):
         abort(404)
     if row["status"] not in SETTLED or not row["receipt_no"]:
         return redirect(url_for("fund_give.status", token=token), code=303)
-    return _token_page("fund_give_receipt.html", **_status_ctx(db, row), tax_note=TAX_NOTE)
+    import fund_refunds
+    return _token_page("fund_give_receipt.html", **_status_ctx(db, row), tax_note=TAX_NOTE, rf=fund_refunds.receipt_ctx(db, row))
 
 
 @bp.post("/contribuicao/<token>/simular")

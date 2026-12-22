@@ -810,6 +810,10 @@ def _prepare_event(db, event):
     """
     kind = event["type"]
     obj = event["data"]["object"]
+    import fund_refunds
+    fund = fund_refunds.prepare_platform(db, event)      # reembolso ou contestação de contribuição no modo com destino
+    if fund:
+        return fund
     if kind in INVOICE_EVENTS and obj.get("currency") == "brl":
         order = _order_for_invoice(db, obj)
         charge = _id(obj.get("charge"))
@@ -862,6 +866,11 @@ def _process_event(db, event, prepared):
     amount = None
     order_id = None
     # Contribuições das campanhas no modo "cobrança com destino" (as de cobrança direta chegam pelo webhook Connect).
+    if (prepared or {}).get("fund"):
+        if prepared.get("fund_donation"):
+            import fund_refunds
+            fund_refunds.on_platform_event(db, event, prepared)
+        return
     if kind.startswith("checkout.session.") and (obj.get("metadata") or {}).get("fund_donation"):
         import fund_give
         if kind in fund_give.CHECKOUT_EVENTS:
@@ -1000,8 +1009,10 @@ def webhook():
     try:
         import fund_give
         fund_give.flush_receipts(db)
+        import fund_refunds
+        fund_refunds.flush(db)
     except Exception:
-        current_app.logger.warning("Falha ao enviar os recibos das contribuições.")
+        current_app.logger.warning("Falha ao enviar os recibos e os avisos das contribuições.")
     return "", 204
 
 

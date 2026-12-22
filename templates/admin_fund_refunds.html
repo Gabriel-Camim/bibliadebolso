@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% set admin_page = true %}
+{% from "_admin_ui.html" import nav %}
+{% from "_fund_sign_ui.html" import icon as fsi %}
+{# /ademir/arrecadacao/reembolsos (etapa 9): pedidos de reembolso abertos (os sem resposta no prazo primeiro), contestações
+   abertas e os últimos reembolsos. A decisão é da igreja (o dinheiro é dela); o dono do site lembra, reembolsa em caso de
+   fraude (fica marcado como forçado) ou encerra o pedido com motivo. #}
+{% block title %}Reembolsos da arrecadação · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_admin.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="fa">
+  <div class="ap">{{ nav('fund') }}</div>
+  <nav class="fa-subnav" aria-label="Arrecadação">{% for s in subnav %}<a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.label }}{% if s.n %} <span class="n">{{ s.n }}<span class="vh"> esperando</span></span>{% endif %}</a>{% endfor %}</nav>
+  <div class="fa-top">
+    <h1>Reembolsos e contestações</h1>
+    <p class="fa-lede">A igreja responde os pedidos de reembolso no prazo da política. O que passou do prazo aparece aqui primeiro. A decisão é da igreja; reembolse por aqui só em caso de fraude.</p>
+  </div>
+
+  <section class="fa-box fa-stack" aria-labelledby="h-late" style="gap:1rem">
+    <h2 id="h-late">Pedidos de reembolso abertos</h2>
+    {% if not late %}<p>Nenhum pedido aberto.</p>{% else %}
+    <ul class="fa-hist">{% for r in late %}<li>
+      <p><b>{{ r.g_name or r.d.church_name }} · {{ r.d.campaign_title }}</b></p>
+      <p>{{ money(r.left) }} de {{ money(r.d.total_cents) }} ({{ 'Pix' if r.d.method == 'pix' else 'cartão' }}, recibo {{ r.d.receipt_no }}) · “{{ r.reason }}”</p>
+      <small>Chegou em {{ when(r.created) }}. {% if r.late %}<b>Sem resposta da igreja desde {{ when(r.due_at, '%d/%m/%Y') }}.</b>{% else %}A igreja tem até {{ when(r.due_at, '%d/%m/%Y') }}.{% endif %}</small>
+      {% if r.late %}<div class="fa-btns" style="margin-top:.5rem">
+        <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="pedido" value="{{ r.id }}">
+          <button class="button secondary" name="acao" value="lembrar">Lembrar a igreja</button></form>
+        <details><summary class="button secondary">Decidir pela igreja</summary>
+          <form method="post" class="fa-stack" style="gap:.75rem;margin-top:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="pedido" value="{{ r.id }}">
+            <label class="fa-field" for="mo-{{ r.id }}"><span class="lbl">Motivo</span>
+              <textarea id="mo-{{ r.id }}" name="motivo" required minlength="{{ reason_min }}" maxlength="{{ reason_max }}"></textarea>
+              <span class="help">Vai para o registro. Ao encerrar, quem pediu recebe este texto por e-mail.</span></label>
+            <div class="fa-btns">{% if r.left %}<button class="button" name="acao" value="reembolsar" data-confirm="Reembolsar {{ money(r.left) }} pela conta da igreja? Fica marcado como reembolso forçado.">Reembolsar {{ money(r.left) }} (fraude)</button>{% endif %}
+              <button class="button secondary" name="acao" value="encerrar">Encerrar sem reembolso</button></div>
+          </form></details>
+      </div>{% endif %}
+    </li>{% endfor %}</ul>{% endif %}
+  </section>
+
+  <section class="fa-box fa-stack" aria-labelledby="h-disp" style="gap:1rem">
+    <h2 id="h-disp">Contestações abertas</h2>
+    {% if not disputes %}<p>Nenhuma contestação aberta.</p>{% else %}
+    <ul class="fa-hist">{% for a in disputes %}<li>
+      <p><b>{{ a.church_name }} · {{ a.campaign_title }}</b></p>
+      <p>{{ money(a.gross) }} · {{ dispute_text.get(a.status, a.status) }}{% if a.code %} · motivo do banco: {{ a.code }}{% endif %}</p>
+      <small>Pagamento de {{ when(a.paid_at, '%d/%m/%Y') }}{% if a.due_by %} · a igreja responde até {{ when(a.due_by, '%d/%m/%Y') }}{% endif %}</small>
+    </li>{% endfor %}</ul>{% endif %}
+  </section>
+
+  {% if recent %}<section class="fa-box fa-stack" aria-labelledby="h-rec" style="gap:1rem">
+    <h2 id="h-rec">Últimos reembolsos</h2>
+    <ul class="fa-hist">{% for a in recent %}<li>
+      <p><b>{{ money(a.amount) }}</b> · {{ a.church_name }} · {{ a.campaign_title }}</p>
+      <small>{{ when(a.created) }} · {{ source_text.get(a.source, '') }} · {{ {'succeeded': 'feito', 'failed': 'não foi feito', 'canceled': 'cancelado'}.get(a.status, 'esperando a Stripe') }}{% if a.forced %} · forçado{% endif %}{% if a.fee_back_state == 'done' or a.fee_back_state == 'auto' %} · taxa devolvida: {{ money(a.fee_back_cents) }}{% elif a.fee_back_state == 'due' %} · taxa a devolver: {{ money(a.fee_back_cents) }}{% endif %}</small>
+    </li>{% endfor %}</ul></section>{% endif %}
+</div>
+{% endblock %}

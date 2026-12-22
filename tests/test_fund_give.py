@@ -370,7 +370,7 @@ class ConfirmTest(GiveBase):
                                                                                                  "marta@example.invalid", 1))
         self.assertEqual(row["receipt_no"], f"BB-TESTE-{self.gid}-{datetime.fromtimestamp(row['paid_at'], fr.BRT).year}-000001")
         self.assertEqual(self.totals(cid), {"cents": 5000, "count": 1})
-        self.assertEqual(self.one("SELECT note FROM fund_events ORDER BY received DESC LIMIT 1")["note"], "paga")
+        self.assertEqual(self.one("SELECT note FROM fund_events ORDER BY received DESC, rowid DESC LIMIT 1")["note"], "paga")
 
     def test_pix_confirms_with_async_payment_succeeded(self):
         cid = self.opened()

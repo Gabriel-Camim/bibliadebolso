@@ -1,0 +1,43 @@
+/* Arrecadação, etapa 9: tela da tesouraria (contribuições, reembolsos e contestações) e o pedido de reembolso no recibo.
+   Segue "O que precisa de você" e "Dinheiro" de final/painel.html com as variáveis de site.css e de fund_page.css (.fp).
+   Celular primeiro; alvos de 44 px ou mais; foco visível com --focus (de .fp). */
+.fr {display:grid;gap:1.5rem;max-width:48rem;padding-block:.5rem 3rem}
+.fr-head {display:grid;gap:.375rem}
+.fr .fr-head h1 {font-size:clamp(1.75rem,1.4rem + 1.6vw,2.25rem)}
+.fr-sec {display:grid;gap:.75rem}
+.fr-sec h2 {font-size:1.375rem}
+
+/* o que precisa de você */
+.fr-todo {display:grid;gap:.75rem}
+.fr-todo > li {display:grid;gap:.75rem;padding:1rem;border:1px solid var(--line);border-left:4px solid var(--line-2);border-radius:var(--fp-r);
+  background:var(--surface)}
+.fr-todo > li.hot {border-left-color:var(--danger);background:var(--fp-bad)}
+.fr-todo > li.warn {border-left-color:var(--gold);background:var(--fp-warn)}
+.fr-todo p {line-height:1.5}
+.fr-todo .when {display:block;margin-top:.25rem;font-size:.9375rem;color:var(--ink-2)}
+
+/* números */
+.fr-ledger {display:grid;padding:1rem;border:1px solid var(--line);border-radius:var(--fp-r-lg);background:var(--surface)}
+.fr-ledger > div {display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0}
+.fr-ledger .sub {color:var(--ink-2);font-size:.9375rem}
+.fr-ledger .tot {border-top:1px solid var(--line);font-weight:700;margin-top:.25rem;padding-top:.75rem}
+
+/* lista */
+.fr-find {display:flex;flex-wrap:wrap;align-items:flex-end;gap:.5rem}
+.fr-find .fp-field {flex:1 1 16rem}
+.fr-list {display:grid;border-top:1px solid var(--line)}
+.fr-list > li {display:grid;gap:.5rem;padding:.875rem 0;border-bottom:1px solid var(--line)}
+.fr-row {display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.fr-row small {display:block;margin-top:.125rem;color:var(--muted);font-size:.875rem}
+.fr-tag {flex:none;padding:.125rem .5rem;border-radius:999px;background:var(--surface-3);color:var(--ink-2);font-size:.8125rem;font-weight:600}
+.fr-moves {display:grid;gap:.25rem;padding-left:.75rem;border-left:2px solid var(--line);font-size:.9375rem;color:var(--ink-2)}
+.fr-moves small {display:block;color:var(--muted)}
+.fr-more > summary {list-style:none;width:max-content}
+.fr-more > summary::-webkit-details-marker {display:none}
+.fr-more[open] > summary {margin-bottom:.5rem}
+.fr-more form {padding:1rem;border:1px solid var(--line);border-radius:var(--fp-r);background:var(--surface)}
+
+/* pedido no recibo */
+.fr-ask {display:grid;gap:.75rem;padding-top:1rem;border-top:1px solid var(--line)}
+.fr-ask h2 {font-size:1.25rem}
+@media print {.fr-ask {display:none!important}}
