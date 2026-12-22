@@ -99,8 +99,14 @@ class VerseCardTest(TestCase):
         html = self.client.get("/humor").get_data(as_text=True)
         self.assertIn("og-card.jpg", re.search(r'<meta property="og:image" content="([^"]+)"', html).group(1))
 
-    def test_card_page_is_not_in_the_sitemap(self):
-        self.assertNotIn("/cartao/", self.client.get("/sitemap.xml").get_data(as_text=True))
+    def test_only_curated_card_pages_are_in_the_sitemap(self):
+        # Fase 4: só os versículos da lista do versículo do dia (os mais procurados) ganham a página de cartão no mapa.
+        import daily_verses
+        xml = self.client.get("/sitemap.xml").get_data(as_text=True)
+        pages = set(re.findall(r"<loc>[^<]*/cartao/(\d+)</loc>", xml))
+        with self.app.app_context():
+            curated = {str(journey.verse_by_reference(*ref)["id"]) for ref in daily_verses.daily_refs()}
+        self.assertEqual(pages, curated)
 
     def test_create_card_button_on_mood_and_theme_pages(self):
         for path in ("/humor/ansioso", "/versiculos-sobre/ano-novo"):
@@ -1110,3 +1116,71 @@ class DailyMailImageTest(TestCase):
             self.assertTrue(social_mail._send("x@y.test", "s", "t", "https://u", "<p>oi</p>"))
         self.assertNotIn("html", calls[0])
         self.assertEqual((calls[1]["html"], calls[1]["text"]), ("<p>oi</p>", "t"))
+
+
+class CardCollectionsTest(TestCase):
+    """Fase 4: coleções de cartões por data cristã (/cartoes) e cartões no sitemap para o Google Imagens."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+    GOOGLE = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "colecoes.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.enterContext(patch("journey.today", return_value=date(2026, 12, 22)))
+
+    def recipes(self):
+        with self.app.app_context():
+            from core import get_db
+            return get_db().execute("SELECT count(*) FROM card_recipes").fetchone()[0]
+
+    def test_every_theme_has_a_valid_background_and_title(self):
+        from journey_content import THEMES
+        for theme in THEMES:
+            self.assertEqual(verse_card.style_or_default(verse_card.FUNDO_DO_TEMA[theme[0]]), verse_card.FUNDO_DO_TEMA[theme[0]])
+            self.assertIn(theme[0], verse_card.TITULO_COLECAO)
+
+    def test_christmas_collection_shows_cards_with_text_and_editor_links(self):
+        html = self.client.get("/cartoes/natal", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("<h1>Cartões de Natal</h1>", html)
+        minis = re.findall(r'src="(/cartao/\d+\.(?:png|jpg)\?estilo=belem-1&amp;formato=retrato[^"]*mini=1)"', html)
+        self.assertGreaterEqual(len(minis), 10)
+        self.assertIn("estilo=belem-1", html)               # "Usar este cartão" abre o gerador com o fundo de Natal
+        self.assertIn("Lucas", html)                        # o versículo também vai em texto
+        mini = self.client.get(minis[0].replace("&amp;", "&"))
+        self.assertEqual(mini.status_code, 200)
+        self.assertEqual(Image.open(BytesIO(mini.data)).size[0], verse_card.MINI_WIDTH)
+        self.assertEqual(self.recipes(), 0)                 # a coleção não grava receitas (é a mesma para todos)
+
+    def test_index_lists_open_dates_and_hides_closed_ones(self):
+        html = self.client.get("/cartoes", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("/cartoes/natal", html)
+        self.assertIn("/cartoes/ano-novo", html)
+        self.assertNotIn("/cartoes/pascoa", html)           # a Páscoa só abre 30 dias antes
+        self.assertEqual(self.client.get("/cartoes/pascoa").status_code, 404)
+        self.assertEqual(self.client.get("/cartoes/nao-existe").status_code, 404)
+
+    def test_theme_page_links_to_its_cards(self):
+        html = self.client.get("/versiculos-sobre/natal", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn('href="/cartoes/natal"', html)
+
+    def test_sitemap_lists_collections_and_card_pages_with_images(self):
+        xml = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', xml)
+        natal = re.search(r"<url><loc>https://bibliadebolso.com/cartoes/natal</loc>(.*?)</url>", xml)
+        self.assertTrue(natal)
+        self.assertGreaterEqual(natal.group(1).count("<image:loc>"), 10)
+        self.assertIn("estilo=belem-1&amp;formato=retrato", natal.group(1))
+        self.assertIn("<loc>https://bibliadebolso.com/cartoes</loc>", xml)
+        cards = re.findall(r"<url><loc>https://bibliadebolso.com/cartao/(\d+)</loc><image:image><image:loc>https://bibliadebolso.com/cartao/\1\.png", xml)
+        import daily_verses
+        self.assertEqual(len(cards), len(daily_verses.daily_refs()))
+        self.assertNotIn("/cartoes/pascoa", xml)
+
+    def test_search_engines_and_the_map_check_create_no_recipes(self):
+        import seo
+        self.client.get(f"/cartao/{PSALM_23_1}", headers=self.GOOGLE)
+        self.client.get(f"/cartao/{PSALM_23_1}", headers={"User-Agent": seo.HEALTH_AGENT, "DNT": "1"})
+        self.assertEqual(self.recipes(), 0)

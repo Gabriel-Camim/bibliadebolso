@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} com versículos · bibliadebolso.com{% endblock %}
+{% block description %}{{ titulo }}: {{ cards|length }} versículos da Bíblia em cartões da Bíblia, prontos para mandar no WhatsApp ou postar no status. {{ theme[2] }}{% endblock %}
+{% block og_image %}{{ og_image }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='cartoes.css') }}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>{{ titulo }}</h1>
+  {% if date_line %}<p class="theme-date">{{ date_line }}</p>{% endif %}
+  <p>{{ theme[2] }} Toque num cartão para mudar o fundo, a letra ou o formato e mandar para quem você ama.</p></div></div>
+<ul class="cc-grid">
+  {% for card in cards %}
+  <li><figure class="cc-card">
+    <a href="{{ card.editar }}"><img src="{{ card.mini }}" width="{{ mini_w }}" height="{{ mini_h }}" loading="{{ 'eager' if loop.index <= 2 else 'lazy' }}" decoding="async"
+         alt="Cartão com {{ card.verse.reference }}: “{{ card.verse.text|truncate(160, killwords=False, end='…') }}”"></a>
+    <figcaption><span class="cc-text">“{{ card.verse.text }}”</span> <cite>{{ card.verse.reference }}</cite>
+      <a class="button secondary small" href="{{ card.editar }}">{{ icon('image',16) }} Usar este cartão</a></figcaption>
+  </figure></li>
+  {% endfor %}
+</ul>
+<p class="cc-more">Fundo: {{ nome_fundo }}. <a href="{{ url_for('journey.theme', slug=theme[0]) }}">{{ theme[1] }}</a> · <a href="{{ url_for('cartao.collections') }}">Outras datas</a></p>
+{% endblock %}
