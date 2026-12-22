@@ -85,6 +85,7 @@ def init(db):
             id TEXT PRIMARY KEY, group_id INTEGER NOT NULL, livemode INTEGER NOT NULL CHECK(livemode IN (0,1)),
             simulated INTEGER NOT NULL DEFAULT 0, charges_enabled INTEGER NOT NULL DEFAULT 0, payouts_enabled INTEGER NOT NULL DEFAULT 0,
             details_submitted INTEGER NOT NULL DEFAULT 0, capabilities_json TEXT NOT NULL DEFAULT '{}',
+            capabilities_at_json TEXT NOT NULL DEFAULT '{}',
             requirements_json TEXT NOT NULL DEFAULT '{}', disabled_reason TEXT NOT NULL DEFAULT '',
             state_at INTEGER NOT NULL DEFAULT 0, checked INTEGER, created INTEGER NOT NULL,
             created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, retired INTEGER, retired_reason TEXT NOT NULL DEFAULT ''
@@ -149,6 +150,7 @@ def _stripe_view(row):
         return None
     out = dict(row)
     out["capabilities"] = json.loads(row["capabilities_json"] or "{}")
+    out["capabilities_at"] = json.loads(row["capabilities_at_json"] or "{}")
     out["requirements"] = json.loads(row["requirements_json"] or "{}")
     return out
 
@@ -308,23 +310,40 @@ def apply_account(db, row, obj, stamp):
     if stamp < (row["state_at"] or 0):
         return None
     caps = {k: str(v) for k, v in (obj.get("capabilities") or {}).items() if isinstance(v, str)}
+    # Uma capacidade que um capability.updated mais novo que este retrato já mudou fica como está.
+    newer = {k: t for k, t in (row["capabilities_at"] or {}).items() if t > stamp}
+    for name in newer:
+        if name in row["capabilities"]:
+            caps[name] = row["capabilities"][name]
+        else:
+            caps.pop(name, None)
     req, reason = _requirements(obj)
     before = {"charges": bool(row["charges_enabled"]), "past_due": bool((row["requirements"] or {}).get("past_due"))}
     db.execute("""UPDATE fund_stripe_accounts SET charges_enabled=?, payouts_enabled=?, details_submitted=?, capabilities_json=?,
-                  requirements_json=?, disabled_reason=?, state_at=?, checked=? WHERE id=?""",
+                  capabilities_at_json=?, requirements_json=?, disabled_reason=?, state_at=?, checked=? WHERE id=?""",
                (int(bool(obj.get("charges_enabled"))), int(bool(obj.get("payouts_enabled"))), int(bool(obj.get("details_submitted"))),
-                json.dumps(caps, sort_keys=True), json.dumps(req, sort_keys=True), reason, stamp, _now(), row["id"]))
+                json.dumps(caps, sort_keys=True), json.dumps(newer, sort_keys=True), json.dumps(req, sort_keys=True), reason, stamp,
+                _now(), row["id"]))
     after = {"charges": bool(obj.get("charges_enabled")), "past_due": bool(req.get("past_due"))}
     return before, after
 
 
 def apply_capability(db, row, obj, stamp):
-    """capability.updated: só o estado daquela capacidade (cartão, Pix, repasse)."""
-    if stamp < (row["state_at"] or 0) or not isinstance(obj.get("id"), str) or not isinstance(obj.get("status"), str):
+    """capability.updated: só o estado daquela capacidade (cartão, Pix, repasse).
+
+    Cada capacidade guarda o instante do último estado aplicado. Vale o evento que não for mais antigo que esse instante
+    nem que o último retrato completo da conta (state_at); um evento atrasado não volta a capacidade para trás."""
+    if not isinstance(obj.get("id"), str) or not isinstance(obj.get("status"), str):
+        return None
+    name = obj["id"][:40]
+    stamps = dict(row["capabilities_at"] or {})
+    if stamp < max(row["state_at"] or 0, stamps.get(name, 0)):
         return None
     caps = dict(row["capabilities"])
-    caps[obj["id"][:40]] = obj["status"][:20]
-    db.execute("UPDATE fund_stripe_accounts SET capabilities_json=?, checked=? WHERE id=?", (json.dumps(caps, sort_keys=True), _now(), row["id"]))
+    caps[name] = obj["status"][:20]
+    stamps[name] = stamp
+    db.execute("UPDATE fund_stripe_accounts SET capabilities_json=?, capabilities_at_json=?, checked=? WHERE id=?",
+               (json.dumps(caps, sort_keys=True), json.dumps(stamps, sort_keys=True), _now(), row["id"]))
     return True
 
 
@@ -979,15 +998,21 @@ def _decide(db, user, gid, form):
         return "A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", False
     if action == "aprovar" and not adhesion_ok(db, gid)[0]:
         return "A igreja precisa assinar o termo de adesão em vigor antes de ser liberada.", False
+    # A aprovação só vale para o pedido que o dono viu: se a igreja reenviou depois da leitura, o UPDATE não pega nada.
+    same = " AND requested=?" if action == "aprovar" else ""
     with db:
         changed = db.execute(f"""UPDATE fund_accounts SET status=?, reason=?, decided=?, decided_by=?, updated=?
-                                 WHERE group_id=? AND status IN ({','.join('?' * len(olds))})""",
-                             (new, reason if new in ("recusada", "suspensa") else "", _now(), user["id"], _now(), gid, *olds)).rowcount
+                                 WHERE group_id=? AND status IN ({','.join('?' * len(olds))}){same}""",
+                             (new, reason if new in ("recusada", "suspensa") else "", _now(), user["id"], _now(), gid, *olds,
+                              *((seen,) if same else ()))).rowcount
         if changed:
             fundraising.audit(db, user, "liberacao_" + {"aprovar": "aprovada", "recusar": "recusada", "suspender": "suspensa",
                                                         "reativar": "reativada"}[action],
                               {"reason": reason, "from": acc["status"], "requested": acc["requested"]}, group_id=gid)
     if not changed:
+        now_acc = account(db, gid)
+        if action == "aprovar" and now_acc and now_acc["requested"] != seen:
+            return "A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", False
         return "Este pedido já tinha mudado de situação. Confira de novo.", False
     _decision_mail(db, gid, action, reason)
     return DECIDED_TEXT[action], True

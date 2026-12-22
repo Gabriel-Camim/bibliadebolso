@@ -266,6 +266,28 @@ class ReviewTest(ConnectBase):
                         "A arrecadação da igreja foi suspensa", "A arrecadação da igreja voltou"):
             self.assertIn(subject, subjects)
 
+    def test_approval_does_not_pass_to_a_request_resent_during_the_review(self):
+        self.ready_to_ask()
+        self.ask()
+        seen = self.acc()["requested"]
+        real = fc.adhesion_ok
+
+        def resend_in_the_window(db, gid):
+            # A igreja reenvia o pedido depois de o dono ler e antes do UPDATE da aprovação.
+            with db:
+                db.execute("UPDATE fund_accounts SET legal_name='Outra Igreja', requested=requested+1 WHERE group_id=?", (gid,))
+            return real(db, gid)
+
+        with patch("fund_connect.adhesion_ok", side_effect=resend_in_the_window):
+            page = self.owner.post("/ademir/arrecadacao/igrejas", follow_redirects=True,
+                                   data={"csrf_token": "tok", "acao": "aprovar", "group": str(self.gid), "visto": str(seen)})
+        acc = self.acc()
+        self.assertEqual((acc["status"], acc["legal_name"]), ("pendente", "Outra Igreja"))
+        self.assertIn("A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", page.get_data(as_text=True))
+        self.assertNotIn("liberacao_aprovada", self.audit())
+        self.decide("aprovar")                                                    # vendo o pedido novo, aprova
+        self.assertEqual(self.acc()["status"], "aprovada")
+
     def test_suspension_by_the_site_owner_stops_the_money(self):
         self.ready_account()
         self.assertEqual(self.receiver()["account"], ACCT)
@@ -491,6 +513,30 @@ class WebhookTest(ConnectBase):
         self.assertEqual(self.one("SELECT count(*) AS n FROM fund_stripe_accounts WHERE retired IS NULL")["n"], 1)
         self.assertEqual(self.hook("account.updated", self.account_obj()), 204)  # eventos da conta antiga são recebidos e ignorados
         self.assertIsNone(self.receiver())
+
+    def test_late_capability_event_does_not_undo_a_newer_one(self):
+        self.approved()
+        self.connect()
+        t = int(time.time())
+        self.assertEqual(self.hook("account.updated", self.account_obj(), created=t - 100), 204)
+        self.assertTrue(self.receiver())
+        card = {"id": "card_payments", "object": "capability", "account": ACCT}
+        self.hook("capability.updated", dict(card, status="inactive"), created=t + 300)
+        self.assertIsNone(self.receiver())
+        self.hook("capability.updated", dict(card, status="active"), created=t + 200)       # atrasado: chegou depois do mais novo
+        self.assertIsNone(self.receiver())
+        self.assertEqual(self.one("SELECT note FROM fund_events ORDER BY rowid DESC LIMIT 1")["note"], "mais antigo que o estado guardado")
+        # Um retrato completo mais antigo que o evento da capacidade não a sobrescreve; o resto do retrato vale.
+        self.hook("account.updated", self.account_obj(payouts=False), created=t + 250)
+        row = self.one("SELECT capabilities_json, payouts_enabled FROM fund_stripe_accounts")
+        self.assertEqual(json.loads(row["capabilities_json"])["card_payments"], "inactive")
+        self.assertEqual(row["payouts_enabled"], 0)
+        self.assertIsNone(self.receiver())
+        # Um retrato mais novo que o evento vale para tudo.
+        self.hook("account.updated", self.account_obj(), created=t + 400)
+        self.assertTrue(self.receiver())
+        self.hook("capability.updated", dict(card, status="inactive"), created=t + 350)     # mais antigo que o retrato
+        self.assertTrue(self.receiver())
 
     def test_fund_screens_draw_their_own_icons(self):
         """O base.html importa o ícone do site com o mesmo nome; as telas da arrecadação usam o próprio (sem caminho vazio)."""
