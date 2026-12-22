@@ -1798,10 +1798,37 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
-    if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
+    wanted = request.args.get("relatorio")
+    if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
+        if result["relatorio"]:
+            _mark_report_sent()
     return jsonify(result)
+
+
+REPORT_HOUR = 8         # o relatório do dia sai na primeira rotina a partir das 8h de Brasília
+
+
+def _brt_today():
+    return datetime.now(BRASILIA)
+
+
+def _report_due():
+    """Com ?relatorio=auto, o relatório sai uma vez por dia, na primeira rotina depois das 8h de Brasília.
+    O GitHub atrasa ou pula horários do agendador, então não dá para contar com uma chamada exata às 8h."""
+    now = _brt_today()
+    if now.hour < REPORT_HOUR:
+        return False
+    row = get_db().execute("SELECT value FROM shop_settings WHERE key='report_last_day'").fetchone()
+    return not row or row["value"] != now.date().isoformat()
+
+
+def _mark_report_sent():
+    db = get_db()
+    with db:
+        db.execute("INSERT INTO shop_settings(key,value) VALUES('report_last_day',?) "
+                   "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (_brt_today().date().isoformat(),))
 
 
 # ───────────────────────── Atacado e acompanhamento ─────────────────────────
