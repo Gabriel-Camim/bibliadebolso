@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 51
+SCHEMA_VERSION = 59
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -182,6 +182,7 @@ def initialize_database(backend):
     achievements.init_achievements(db)   # depois da comunidade: achievement_posts aponta para posts
     social_mail.init(db)
     caminho.init_caminho(db)
+    verse_card.init(db)             # receitas do cartão do versículo (endereço curto /c/<código>)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
     if staging_demo.active():
@@ -488,8 +489,8 @@ def create_app(config=None):
     @app.before_request
     def restore_cookie_choice():
         # Recupera a escolha guardada quando a sessão é nova (navegador reaberto).
-        # Arquivos estáticos ficam de fora para continuarem sem Set-Cookie e cacheáveis.
-        if request.endpoint != "static" and "cookie_choice" not in session:
+        # Arquivos estáticos e imagens públicas (cartão) ficam de fora para continuarem sem Set-Cookie e cacheáveis.
+        if request.endpoint not in core.SESSIONLESS_ENDPOINTS and "cookie_choice" not in session:
             saved = request.cookies.get(CONSENT_COOKIE)
             if saved in {"essential", "preferences"}:
                 session["cookie_choice"] = saved

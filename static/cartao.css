@@ -4,7 +4,8 @@
 .cg {display:grid;gap:1.5rem;align-items:start;grid-template-columns:minmax(0,1fr);max-width:68rem;margin:0 auto 2.5rem}
 
 
-.cg-stage {position:relative;margin:0;aspect-ratio:1080/1350;width:min(100%,26rem);width:min(100%,26rem,calc((100svh - 12rem) * 1080 / 1350));justify-self:center;
+.cg-stage {--cg-w:1080;--cg-h:1350;position:relative;margin:0;aspect-ratio:var(--cg-w)/var(--cg-h);width:min(100%,26rem);
+  width:min(100%,26rem,calc((100svh - 14rem) * var(--cg-w) / var(--cg-h)));justify-self:center;
   border-radius:1.1rem;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-2)}
 .cg-img {display:block;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .cg-loading {position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:.9rem;padding:16% 13%;
@@ -39,6 +40,16 @@
   border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
 .cg-styles a:hover {border-color:var(--line-gold)}
 .cg-styles a[aria-current="true"] {border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-wash);font-weight:600}
+.cg-formats {margin-top:0}
+.cg-formats + .cg-styles {margin-top:-.6rem}
+.cg-shape {display:inline-block;height:1.5rem;aspect-ratio:var(--sw)/var(--sh);border:2px solid var(--ink-2);border-radius:.3rem;
+  margin-left:.35rem}
+.cg-parts {width:min(100%,26rem);justify-self:center;margin-top:-.6rem}
+.cg-parts[hidden] {display:none}
+.cg-parts ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-part {display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.cg-part[aria-current="true"] {border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-wash);font-weight:600}
 .cg-swatch {width:1.7rem;height:1.7rem;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 58%,var(--sw2) 58% 100%);
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .cg-more {margin:.6rem 0 0;color:var(--muted)}
@@ -52,8 +63,32 @@
 
 /* computador: cartão à esquerda; texto, ações e fundos à direita (vem por último para valer sobre o do celular) */
 @media (min-width:860px) {
-  .cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.2rem 2.5rem}
-  .cg-stage {grid-row:1 / span 2}
-  .cg-styles {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
+  .cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:1.2rem 2.5rem}
+  .cg-stage {grid-row:1 / span 4}
   .cg-side {grid-column:2;grid-row:1}
+  .cg-parts {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
+  .cg-formats {grid-column:2;grid-row:3;width:auto;justify-self:stretch}
+  .cg-styles:not(.cg-formats) {grid-column:2;grid-row:4;margin-top:0;width:auto;justify-self:stretch}
 }
+
+/* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
+.cg-short {margin:0;color:var(--muted);font-size:.95rem}
+.cg-short[hidden] {display:none}
+.cg-short strong {color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.cg-received-cards {display:grid;gap:1rem;justify-items:center}
+.cg-kicker {margin:0;color:var(--gold-ink);font-weight:600}
+@media (min-width:860px) {
+  .cg-received {grid-template-rows:auto}
+  .cg-received .cg-received-cards {grid-column:1;grid-row:1}
+  .cg-received .cg-side {grid-column:2;grid-row:1;align-self:center}
+}
+
+/* Fundos em grupos (do site, cores, desenhados) e "Outra variação" */
+.cg-group {margin:.7rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.cg-styles .cg-group:first-of-type {margin-top:0}
+.cg-swatch-drawn {background:radial-gradient(circle at 30% 30%,var(--sw2) 0 22%,transparent 46%),linear-gradient(160deg,var(--sw1),var(--sw2))}
+.cg-variation {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.8rem 0 0}
+.cg-variation[hidden] {display:none}
+.cg-variation .button {min-height:2.75rem}
+.cg-variation-n {color:var(--muted);font-size:.9rem}
+.cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}

@@ -1,6 +1,7 @@
-/* Página do cartão do versículo: mostra o cartão "sendo gerado" (1,5 s, ou nada com movimento reduzido),
-   troca o fundo sem recarregar e compartilha a própria imagem quando o aparelho aceita arquivos
-   (navigator.canShare({files})). Se não aceitar, abre a folha de Compartilhar do site (share_sheet.js). */
+/* Página do cartão do versículo: mostra o cartão "sendo gerado" (1,5 s, ou nada com movimento reduzido), troca o
+   fundo e o formato sem recarregar, mostra cada parte quando o versículo ficou em mais de um cartão, e compartilha a
+   própria imagem (todas as partes de uma vez) quando o aparelho aceita arquivos (navigator.canShare({files})).
+   Se não aceitar, abre a folha de Compartilhar do site (share_sheet.js). */
 (() => {
   const root = document.querySelector("[data-card-gen]");
   if (!root) return;
@@ -9,14 +10,62 @@
   const status = root.querySelector("[data-card-status]");
   const download = root.querySelector("[data-card-download]");
   const share = root.querySelector("[data-card-share]");
+  const partsNav = root.querySelector("[data-card-parts]");
+  const partsList = root.querySelector("[data-card-parts-list]");
+  const partsCount = root.querySelector("[data-card-parts-count]");
+  const short = root.querySelector("[data-card-short]");
+  const shortText = root.querySelector("[data-card-short-text]");
   const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const origin = document.body.dataset.publicOrigin || location.origin;
   const STEPS = ["Escolhendo o fundo…", "Ajustando as letras…", "Dando o acabamento…"];
+  const state = {estilo: root.dataset.estilo, formato: root.dataset.formato, parte: 1, partes: Number(root.dataset.partes) || 1,
+                 code: root.dataset.code || "", ext: root.dataset.ext || "png"};
+  const variation = root.querySelector("[data-card-variation]");
+  const variationN = root.querySelector("[data-card-variation-n]");
+  const variations = Number(root.dataset.variacoes) || 12;
+  const codes = new Map();                       // escolha (fundo|formato) -> código curto já pedido nesta página
+  if (state.code) codes.set(`${state.estilo}|${state.formato}`, state.code);
   let run = 0;
-  let file = null;
-  let fileSrc = "";                              // de qual imagem o arquivo preparado veio
+  let picking = 0;
+  let files = [];
+  let filesKey = "";                             // de quais imagens os arquivos preparados vieram
 
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Funil do cartão (/ademir/metricas): trocou o fundo ou o formato, baixou, compartilhou. Nunca atrapalha a página.
+  const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
+  const track = (tipo, detalhe = "") => {
+    try {
+      fetch("/cartao/evento", {method: "POST", keepalive: true, credentials: "same-origin",
+        headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
+        body: JSON.stringify({tipo, detalhe, verso: share.dataset.verse})}).catch(() => {});
+    } catch {}
+  };
+  // Com código: a imagem com o endereço curto no rodapé. Sem (robô ou falha): a do gerador, na mesma ordem do
+  // verse_card.image_url, para a Cloudflare guardar um endereço só por cartão.
+  const src = (parte = state.parte) => state.code
+    ? `/c/${state.code}.${state.ext}?parte=${parte}&v=${root.dataset.versao}`
+    : `${root.dataset.base}.${state.ext}?estilo=${state.estilo}&formato=${state.formato}&parte=${parte}&v=${root.dataset.versao}`;
+  async function recipe() {
+    if (!root.dataset.code) return "";           // a página veio sem código (robô): não cria receitas
+    const key = `${state.estilo}|${state.formato}`;
+    if (codes.has(key)) return codes.get(key);
+    try {
+      const res = await fetch("/cartao/receita", {method: "POST", credentials: "same-origin",
+        headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
+        body: JSON.stringify({verso: share.dataset.verse, estilo: state.estilo, formato: state.formato})});
+      if (!res.ok) return "";
+      const data = await res.json();
+      codes.set(key, data.codigo);
+      return data.codigo;
+    } catch { return ""; }
+  }
+  const sources = () => Array.from({length: state.partes}, (_, i) => src(i + 1));
+  const fileName = parte => {
+    let name = root.dataset.name;
+    if (state.formato !== "retrato") name += "-" + state.formato;
+    if (state.partes > 1) name += `-${parte}de${state.partes}`;
+    return name + "." + state.ext;
+  };
   const loaded = () => new Promise(resolve => {
     if (img.complete && img.naturalWidth) return resolve(true);
     const done = ok => { img.removeEventListener("load", onLoad); img.removeEventListener("error", onError); resolve(ok); };
@@ -26,17 +75,22 @@
     img.addEventListener("error", onError);
   });
 
-  async function prepareFile(src) {
-    file = null;
+  async function prepareFiles() {
+    const list = sources();
+    const key = list.join("|");
+    if (key === filesKey && files.length) return files;
     try {
-      const res = await fetch(src, {credentials: "same-origin"});
-      if (!res.ok) return;
-      const blob = await res.blob();
-      if (src === img.getAttribute("src")) {
-        file = new File([blob], share.dataset.filename || "cartao.png", {type: "image/png"});
-        fileSrc = src;
-      }
-    } catch {}
+      const blobs = await Promise.all(list.map(async url => {
+        const res = await fetch(url, {credentials: "same-origin"});
+        if (!res.ok) throw new Error("imagem");
+        return res.blob();
+      }));
+      if (key !== sources().join("|")) return [];          // a pessoa trocou o cartão enquanto baixava
+      const type = state.ext === "jpg" ? "image/jpeg" : "image/png";
+      files = blobs.map((blob, i) => new File([blob], fileName(i + 1), {type}));
+      filesKey = key;
+    } catch { files = []; filesKey = ""; }
+    return files;
   }
 
   async function generate(total) {
@@ -57,32 +111,119 @@
     stage.classList.remove("is-busy");
     stage.classList.add("is-ready");
     stage.removeAttribute("aria-busy");
-    status.textContent = ok ? "Seu cartão está pronto." : "Não consegui gerar o cartão agora. Tente de novo em instantes.";
-    if (ok) prepareFile(img.getAttribute("src"));
+    status.textContent = !ok ? "Não consegui gerar o cartão agora. Tente de novo em instantes."
+      : state.partes > 1 ? `Seus ${state.partes} cartões estão prontos. Compartilhar manda todos.` : "Seu cartão está pronto.";
+    if (ok) prepareFiles();
   }
+
+  function renderParts() {
+    partsNav.hidden = state.partes < 2;
+    partsCount.textContent = state.partes;
+    partsList.innerHTML = "";
+    for (let i = 1; i <= state.partes; i++) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "cg-part";
+      a.href = src(i);
+      a.dataset.cardPart = i;
+      a.textContent = `${i} de ${state.partes}`;
+      if (i === state.parte) a.setAttribute("aria-current", "true");
+      li.append(a);
+      partsList.append(li);
+    }
+  }
+
+  async function show(total, newChoice = false) {
+    files = [];
+    filesKey = "";
+    if (newChoice) {
+      const mine = ++picking;
+      const code = await recipe();
+      if (mine !== picking) return;              // outra troca chegou antes da resposta
+      state.code = code;
+      renderParts();
+    }
+    img.src = src();
+    download.href = src();
+    download.setAttribute("download", fileName(state.parte));
+    const page = new URL(location.pathname, location.origin);
+    if (state.estilo !== "pergaminho") page.searchParams.set("estilo", state.estilo);
+    if (state.formato !== "retrato") page.searchParams.set("formato", state.formato);
+    share.dataset.url = state.code ? `/c/${state.code}` : page.pathname + page.search;
+    short.hidden = !state.code;
+    if (state.code) shortText.textContent = `bibliadebolso.com/c/${state.code}`;
+    try { history.replaceState(history.state, "", page.pathname + page.search); } catch {}
+    // Escolha feita lá embaixo: traz o cartão de volta para a tela antes de mostrar a troca
+    const box = stage.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) stage.scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
+    generate(total);
+  }
+
+  const pick = (selector, link) => {
+    root.querySelectorAll(selector).forEach(other => other.removeAttribute("aria-current"));
+    link.setAttribute("aria-current", "true");
+  };
 
   root.querySelectorAll("[data-card-style]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
     if (link.getAttribute("aria-current") === "true") return;
-    root.querySelectorAll("[data-card-style]").forEach(other => other.removeAttribute("aria-current"));
-    link.setAttribute("aria-current", "true");
-    const slug = link.dataset.cardStyle;
-    file = null;                                 // o arquivo pronto era do fundo anterior
-    fileSrc = "";
-    img.src = link.dataset.src;
-    download.href = link.dataset.src;
-    const page = new URL(location.pathname, location.origin);
-    if (slug !== "pergaminho") page.searchParams.set("estilo", slug);
-    share.dataset.url = page.pathname + page.search;
-    try { history.replaceState(history.state, "", page.pathname + page.search); } catch {}
-    // Fundo escolhido lá embaixo: traz o cartão de volta para a tela antes de mostrar a troca
-    const box = stage.getBoundingClientRect();
-    if (box.top < 0 || box.bottom > innerHeight) stage.scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"});
-    generate(900);
+    pick("[data-card-style]", link);
+    chooseStyle(link);
+    show(900, true);
   }));
+
+  // Fundo escolhido: guarda o formato do arquivo e mostra "Outra variação" só para os desenhados.
+  function chooseStyle(link) {
+    state.estilo = link.dataset.cardStyle;
+    state.ext = link.dataset.ext || "png";
+    track("fundo", state.estilo);
+    const drawn = /^([a-z]+)-(\d+)$/.exec(state.estilo);
+    variation.hidden = !drawn;
+    if (drawn) variationN.textContent = `Variação ${drawn[2]} de ${variations}`;
+  }
+
+  root.querySelector("[data-card-next]").addEventListener("click", () => {
+    const link = root.querySelector('[data-card-style][aria-current="true"]');
+    const drawn = link && /^([a-z]+)-(\d+)$/.exec(link.dataset.cardStyle);
+    if (!drawn) return;
+    const next = Number(drawn[2]) % variations + 1;
+    link.dataset.cardStyle = `${drawn[1]}-${next}`;
+    const page = new URL(link.href, location.origin);
+    page.searchParams.set("estilo", link.dataset.cardStyle);
+    link.href = page.pathname + page.search;
+    chooseStyle(link);
+    show(700, true);
+  });
+
+  root.querySelectorAll("[data-card-format]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    if (link.getAttribute("aria-current") === "true") return;
+    pick("[data-card-format]", link);
+    state.formato = link.dataset.cardFormat;
+    state.partes = Number(link.dataset.partes) || 1;
+    state.parte = 1;
+    stage.style.setProperty("--cg-w", link.dataset.w);
+    stage.style.setProperty("--cg-h", link.dataset.h);
+    img.width = Number(link.dataset.w);
+    img.height = Number(link.dataset.h);
+    track("formato", state.formato);
+    show(900, true);
+  }));
+
+  partsList.addEventListener("click", event => {
+    const link = event.target.closest("[data-card-part]");
+    if (!link) return;
+    event.preventDefault();
+    state.parte = Number(link.dataset.cardPart) || 1;
+    pick("[data-card-part]", link);
+    show(400);
+  });
+
+  download.addEventListener("click", () => track("baixar"));
 
   function openSheet() {
     const d = share.dataset;
+    track("compartilhar", "folha");
     const item = {url: d.url, title: d.title, text: d.text, kind: d.kind, verse: d.verse, message: d.message};
     if (window.shareSheet) return window.shareSheet(item);
     const link = new URL(d.url, origin).href;
@@ -92,16 +233,15 @@
   share.addEventListener("click", async () => {
     const d = share.dataset;
     const link = new URL(d.url, origin).href;
-    // Arquivo já baixado: o compartilhar sai no mesmo toque (alguns navegadores recusam se esperarmos a rede).
-    const src = img.getAttribute("src");
-    const ready = file && fileSrc === src ? file : null;
-    const current = ready || await (async () => { await prepareFile(img.getAttribute("src")); return file; })();
-    if (current && navigator.canShare && navigator.share) {
+    // Arquivos já baixados: o compartilhar sai no mesmo toque (alguns navegadores recusam se esperarmos a rede).
+    const ready = files.length && filesKey === sources().join("|") ? files : await prepareFiles();
+    if (ready.length && navigator.canShare && navigator.share) {
       let can = false;
-      try { can = navigator.canShare({files: [current]}); } catch {}
+      try { can = navigator.canShare({files: ready}); } catch {}
       if (can) {
+        track("compartilhar", "arquivo");                     // conta o toque, como na folha do site
         try {
-          await navigator.share({files: [current], title: d.title, text: d.message + "\n\n" + link});
+          await navigator.share({files: ready, title: d.title, text: d.message + "\n\n" + link});
           return;
         } catch (error) {
           if (error && error.name === "AbortError") return;     // a pessoa fechou a janela do aparelho
