@@ -9,8 +9,10 @@ O que existe nesta etapa
     comentários denunciados, pendência no cadastro da Stripe, assinatura do termo e, com a etapa 14 (fund_proofs), as
     contas atrasadas e os comprovantes a enviar com o prazo.
   - Dinheiro com a conta fechando na tela: pagamentos confirmados, menos reembolsos e contestações, é o Recebido (o mesmo
-    número da barra da página); menos a taxa do site (a que ficou, depois do que voltou em reembolsos). Na conta da igreja,
-    em trânsito e tarifas da Stripe dependem da conciliação (etapa 15): até lá a tela diz isso, sem número.
+    número da barra da página); menos a taxa do site (a que ficou, depois do que voltou em reembolsos); menos as tarifas da
+    Stripe lidas no extrato (etapa 15, fund_recon) é o que chegou à igreja, dividido entre o que já está na conta bancária
+    (saques pagos) e o que está em trânsito, com a hora da última conciliação e o aviso quando ela falhou. Antes da primeira
+    conciliação, a tela diz que esses números aparecem depois dela, sem número. Saques para o banco e saque com falha.
   - Andamento por item do plano: planejado, recebido (preenchido na ordem do plano, a mesma regra da barra da página) e
     comprovado (etapa 14), e a prestação de contas: comprovado contra o que chegou à igreja, prazo e mínimo.
   - Gráficos em SVG e HTML puros (como _admin_ui.html): contribuições por dia, Pix e cartão, origem das visitas e das
@@ -169,7 +171,7 @@ def count_sheet(camp, team, source):
 
 # ───────── os números
 DONATION_SQL = """SELECT d.status, d.method, d.source, d.total_cents, d.fee_cents, d.refunded_cents, d.disputed_cents, d.paid_at,
-                         d.created, d.livemode, d.simulated, d.session_id IS NOT NULL AS opened,
+                         d.created, d.livemode, d.simulated, d.session_id IS NOT NULL AS opened, d.stripe_fee_cents, d.reconciled_at,
                          (SELECT COALESCE(SUM(a.fee_back_cents), 0) FROM fund_adjustments a WHERE a.donation_id=d.id) AS fee_back
                   FROM fund_donations d WHERE d.campaign_id=?"""
 
@@ -180,7 +182,8 @@ def donation_rows(db, cid):
 
 def ledger(rows):
     """A conta do dinheiro, a partir das contribuições confirmadas (pagas, com reembolso ou contestação).
-    Recebido = pagamentos confirmados − reembolsos − contestações; depois da taxa = recebido − taxa do site que ficou."""
+    Recebido = pagamentos confirmados − reembolsos − contestações; chegou à igreja (after_fee) = recebido − taxa do site que
+    ficou − tarifas da Stripe lidas no extrato (etapa 15: a contribuição que ainda não apareceu no extrato entra sem tarifa)."""
     paid = [r for r in rows if r["status"] in fund_give.SETTLED]
     gross = sum(r["total_cents"] for r in paid)
     refunded = sum(r["refunded_cents"] for r in paid)
@@ -189,10 +192,12 @@ def ledger(rows):
     fee_back = min(fee, sum(r["fee_back"] for r in paid))
     kept = max(0, gross - refunded - disputed)
     fee_kept = fee - fee_back
-    return {"n": len(paid), "gross": gross, "refunded": refunded, "disputed": disputed, "kept": kept,
+    stripe_fee = sum(r.get("stripe_fee_cents") or 0 for r in paid)
+    return {"stripe_fee": stripe_fee, "n_reconciled": sum(1 for r in paid if r.get("reconciled_at")),
+            "before_stripe": max(0, kept - fee_kept), "n": len(paid), "gross": gross, "refunded": refunded, "disputed": disputed, "kept": kept,
             "n_refunded": sum(1 for r in paid if r["refunded_cents"]), "n_disputed": sum(1 for r in paid if r["disputed_cents"]),
             "n_kept": sum(1 for r in paid if r["status"] == "paid"), "fee": fee, "fee_back": fee_back, "fee_kept": fee_kept,
-            "after_fee": max(0, kept - fee_kept)}
+            "after_fee": max(0, kept - fee_kept - stripe_fee)}
 
 
 def typical(rows):
@@ -481,7 +486,7 @@ def sign_todo(db, camp, user):
     return {"mine": mine, "status": camp["status"], "label": fund_states.label(camp["status"])}
 
 
-def todo(db, camp, user, role, chat, proofs=None):
+def todo(db, camp, user, role, chat, proofs=None, failed=None):
     """Os itens de "O que precisa de você", na ordem: contestação, reembolso, contas atrasadas, assinatura, Stripe,
     moderação e comprovantes a enviar."""
     import fund_talk
@@ -502,6 +507,8 @@ def todo(db, camp, user, role, chat, proofs=None):
         if asks:
             what.append(plural(len(asks), "pedido de reembolso", "pedidos de reembolso"))
         items.append({"kind": "money_team", "tone": "warn", "what": _join(what), "due": min(dues) if dues else None})
+    if failed:                                   # etapa 15: saque para o banco com falha (valor da igreja, não de quem contribuiu)
+        items.append({"kind": "payout", "tone": "hot", "p": failed})
     if proofs and proofs["state"] == "atrasada":
         items.append({"kind": "proofs", "tone": "hot", "p": proofs})
     sign = sign_todo(db, camp, user)
@@ -554,7 +561,9 @@ def context(db, camp, user, role):
     chat = talk(db, camp["id"])
     import fund_proofs
     proofs = fund_proofs.summary(db, camp, led=led, items=items) if camp["status"] in fund_proofs.SEND_STATES else None
-    todo_items, stripe_ok = todo(db, camp, user, role, chat, proofs)
+    import fund_recon
+    rc = fund_recon.campaign_money(db, camp, led)
+    todo_items, stripe_ok = todo(db, camp, user, role, chat, proofs, failed=rc["failed"])
     treasury = role == "tesouraria"
     values = role in ("tesouraria", "dono_site")
     since = fundraising._setting(db, SINCE_KEY)
@@ -573,7 +582,8 @@ def context(db, camp, user, role):
         church_url=url_for("social.group", slug=camp["g_slug"]), home_url=url_for("fund_connect.church_home", slug=camp["g_slug"]),
         state_label=_state_label(camp["status"]), shareable=camp["status"] in ("aberta", "pausada", "encerrada", "concluida", "agendada"),
         share=fund_page.share_item(camp, prog), money=money, small=small, when=when, contributions_text=contributions_text,
-        plural=plural, dashboard_url=_dashboard_url, live=live, now=_now(), proofs=proofs,
+        plural=plural, dashboard_url=_dashboard_url, live=live, now=_now(), proofs=proofs, rc=rc, hour=fund_recon.hour,
+        payout_url=_payout_url,
         proofs_url=(url_for("fund_proofs.team_page", cid=camp["id"]) if treasury else ""),
         contas_url=(fund_proofs.contas_path(camp) if camp["status"] in fund_proofs.PUBLIC_STATES else ""))
 
@@ -581,6 +591,11 @@ def context(db, camp, user, role):
 def _state_label(status):
     import fund_states
     return fund_states.label(status)
+
+
+def _payout_url(payout_id, livemode):
+    """O saque no painel da Stripe da igreja."""
+    return f"https://dashboard.stripe.com/{'' if livemode else 'test/'}payouts/{payout_id}"
 
 
 def _dashboard_url(adj, livemode):
@@ -599,7 +614,8 @@ def panel(cid):
 
 
 CSV_HEAD = ("recibo", "pago_em", "meio", "origem", "valor_pago_brl", "cobertura_das_taxas_brl", "taxa_do_site_brl",
-            "taxa_devolvida_brl", "reembolsado_brl", "contestado_brl", "recebido_brl", "situacao", "nome")
+            "taxa_devolvida_brl", "reembolsado_brl", "contestado_brl", "recebido_brl", "tarifa_stripe_brl", "liquido_extrato_brl",
+            "saque", "situacao", "nome")
 
 
 def _cell(value):
@@ -624,7 +640,7 @@ def export(cid):
     writer = csv.writer(out)
     writer.writerow(CSV_HEAD)
     for r in db.execute("""SELECT d.receipt_no, d.paid_at, d.method, d.source, d.total_cents, d.cover_cents, d.fee_cents, d.refunded_cents,
-                                  d.disputed_cents, d.status, d.name, d.name_mode,
+                                  d.disputed_cents, d.status, d.name, d.name_mode, d.stripe_fee_cents, d.net_cents, d.payout_id,
                                   (SELECT COALESCE(SUM(a.fee_back_cents), 0) FROM fund_adjustments a WHERE a.donation_id=d.id) AS fee_back
                            FROM fund_donations d WHERE d.campaign_id=? AND d.livemode=? AND d.status IN ('paid','refunded')
                            ORDER BY d.paid_at, d.receipt_no""", (cid, fund_give.live())):
@@ -632,6 +648,9 @@ def export(cid):
                          SOURCE_NAMES.get(r["source"], r["source"]), _brl(r["total_cents"]), _brl(r["cover_cents"]), _brl(r["fee_cents"]),
                          _brl(min(r["fee_back"], r["fee_cents"])), _brl(r["refunded_cents"]), _brl(r["disputed_cents"]),
                          _brl(max(0, r["total_cents"] - r["refunded_cents"] - r["disputed_cents"])),
+                         # etapa 15: o que o extrato da Stripe diz (vazio até a contribuição aparecer numa conciliação)
+                         "" if r["stripe_fee_cents"] is None else _brl(r["stripe_fee_cents"]),
+                         "" if r["net_cents"] is None else _brl(r["net_cents"]), r["payout_id"] or "",
                          "paga" if r["status"] == "paid" else "devolvida", _cell(fund_refunds.shown_name(r))])
     staff.log(db, camp["group_id"], user, "arrecadacao_planilha")
     db.commit()

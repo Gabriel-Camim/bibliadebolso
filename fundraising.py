@@ -736,7 +736,7 @@ def subnav(active):
     items = [("politicas", "Políticas", "fundraising.admin_policies"), ("termos", "Termos", "fund_sign.admin_terms"),
              ("igrejas", "Igrejas", "fund_connect.admin_churches"), ("fila", "Fila", "fund_states.admin_queue"),
              ("reembolsos", "Reembolsos", "fund_refunds.admin_refunds"), ("contas", "Contas", "fund_proofs.admin_page"),
-             ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
+             ("repasses", "Repasses", "fund_recon.admin_page"), ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
     out = [dict(key=k, label=label, url=url_for(endpoint), current=k == active, n=0)
            for k, label, endpoint in items if endpoint in current_app.view_functions]
     for item in out:
@@ -752,6 +752,9 @@ def subnav(active):
         elif item["key"] == "contas":
             import fund_proofs
             item["n"] = fund_proofs.late_count(get_db())
+        elif item["key"] == "repasses":
+            import fund_recon
+            item["n"] = fund_recon.issue_count(get_db()) + fund_recon.failed_count(get_db())
     return out
 
 

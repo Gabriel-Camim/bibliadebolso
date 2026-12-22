@@ -118,3 +118,8 @@
 .pn-chk {display:grid;gap:.5rem;font-size:.9375rem;line-height:1.45}
 .pn-chk li {display:flex;gap:.5rem;align-items:flex-start}
 .pn-chk .fw-ico {margin-top:1px;color:var(--ok)}
+/* etapa 15: situação de cada saque para o banco */
+.pn-tbl .pn-po {font-weight:600}
+.pn-tbl .pn-po.paid {color:var(--ok)}
+.pn-tbl .pn-po.pending, .pn-tbl .pn-po.in_transit {color:var(--gold-ink)}
+.pn-tbl .pn-po.failed, .pn-tbl .pn-po.canceled {color:var(--danger)}

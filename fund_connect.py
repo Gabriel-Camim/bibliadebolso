@@ -17,6 +17,7 @@ O que existe nesta etapa
     por vírgula, para a troca de segredo), ambiente igual ao do servidor, conta conhecida (senão 400) e idempotência por
     fund_events (o mesmo evento não é aplicado duas vezes). account.updated e capability.updated atualizam o estado (um
     evento mais antigo que o estado guardado não volta o relógio); account.application.deauthorized aposenta a conta.
+    Etapas seguintes: checkout.session.* (fund_give), refund e dispute (fund_refunds) e payout.* (fund_recon).
   - receiver(db, group_id, campaign=None): a pergunta que a etapa de contribuição faz. Devolve a conta e o modo só quando a
     igreja está liberada, com a adesão em dia e a conta do ambiente atual pronta. Conta de teste nunca recebe em produção;
     conta simulada só existe e só recebe na homologação (STAGING=1).
@@ -549,7 +550,13 @@ def church_home(slug):
         admin_view=_is_owner(user) and g["owner_id"] != user["id"], module_open=fundraising.is_open(db),
         resp_name=first_name(owner["owner_name"] if owner else "") or "o responsável",
         done=sum(1 for i in items if i["ok"]), mode_text=MODES[charge_mode(acc)], can_remind=_can_remind(db, g, user),
-        stripe=items[-1]["state"], when=fund_sign.when, **_campaigns_ctx(db, g, user)))
+        stripe=items[-1]["state"], when=fund_sign.when, payout_failed=_payout_failed(db, g["id"]), money=fundraising.money,
+        **_campaigns_ctx(db, g, user)))
+
+
+def _payout_failed(db, group_id):
+    import fund_recon
+    return fund_recon.failed_payout(db, group_id)
 
 
 def _campaigns_ctx(db, g, user):
@@ -868,6 +875,9 @@ def _apply_event(db, event, row, prepared=None):
         return fund_give.on_connect_event(db, event), ("recibo", None)
     if kind in fund_refunds.EVENTS:            # reembolso e contestação (etapa 9): idem
         return fund_refunds.on_connect_event(db, event, prepared), ("reembolso", None)
+    import fund_recon
+    if kind in fund_recon.PAYOUT_EVENTS:       # saque para o banco da igreja (etapa 15): idem, o saque da conta aposentada conta
+        return fund_recon.on_payout_event(db, event, row), ("saque", None)
     if row["retired"]:
         return "conta aposentada", None
     if kind == "account.updated":
@@ -923,6 +933,10 @@ def webhook():
             fund_refunds.flush(db)
         except Exception:          # e-mail nunca faz a Stripe repetir o evento
             current_app.logger.warning("Falha ao enviar os avisos de reembolso e contestação.")
+        change = None
+    if change and change[0] == "saque":
+        import fund_refunds
+        fund_refunds._send_soon(db)        # e-mail do saque com falha; o que não sair, sai pelo agendador
         change = None
     if change and change[0] == "deauthorized":
         mail_owner(db, row["group_id"], "A conta da igreja na Stripe foi desconectada da Bíblia de Bolso",

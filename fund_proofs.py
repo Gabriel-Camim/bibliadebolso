@@ -15,8 +15,8 @@ O que existe nesta etapa
     a conta inteira, item por item com planejado, recebido (na ordem do plano, a mesma regra da barra e do painel) e
     comprovado, e os comprovantes. Arquivo não público fica fora da página e do CSV (o valor aparece).
   - Prazo e mínimo vêm do termo assinado (fotografia da revisão: contas_ate e minimo_comprovado_pct) e a tolerância, da
-    versão da política que a campanha guardou. O comprovado é medido contra o que chegou à igreja (depois da taxa do site;
-    as tarifas da Stripe entram com a conciliação, etapa 15).
+    versão da política que a campanha guardou. O comprovado é medido contra o que chegou à igreja (depois da taxa do site e,
+    com a conciliação da etapa 15, das tarifas da Stripe lidas no extrato).
   - Situação das contas: nao_se_aplica (nada a comprovar), em_dia, atrasada (prazo vencido sem o mínimo) e concluida.
     Atrasada bloqueia o envio de nova campanha da igreja (fund_campaigns.prerequisites) e aparece no painel e em
     /ademir/arrecadacao/contas. Passada a tolerância, o dono do site recebe um aviso (WhatsApp, notify.queue), uma vez.
@@ -27,7 +27,7 @@ O que existe nesta etapa
     que a igreja publicou comprovantes (quem deixou de acompanhar fica de fora).
 
 Fica para depois: prestação parcial a cada partial_every_days em campanhas longas, perguntas sobre os gastos, conferência
-das contas pela Bíblia de Bolso, ofertas fora do site (etapa 19) e as tarifas da Stripe no "chegou à igreja" (etapa 15).
+das contas pela Bíblia de Bolso e ofertas fora do site (etapa 19).
 Valores em centavos; datas de calendário AAAA-MM-DD (Brasília); instantes em segundos UTC.
 """
 import csv
