@@ -694,15 +694,10 @@ def prerequisites(db, g, user, pol):
 # ───────── quem seria avisado e quem assina
 def audience(db, g, camp):
     """Quantas pessoas recebem o aviso de campanha nova: quem segue a página, os membros confirmados e quem segue quem
-    criou a campanha ou o responsável. Cada pessoa conta uma vez; o responsável e quem criou ficam de fora."""
-    owner, creator = g["owner_id"], camp["created_by"] or g["owner_id"]
-    row = db.execute("""SELECT count(*) AS n FROM (
-                            SELECT user_id AS uid FROM group_members WHERE group_id=?
-                            UNION SELECT user_id FROM church_members WHERE group_id=? AND status='ativo'
-                            UNION SELECT follower_id FROM follows WHERE target_id IN (?, ?)
-                        ) x JOIN users u ON u.id=x.uid AND u.disabled=0 WHERE x.uid NOT IN (?, ?)""",
-                     (g["id"], g["id"], owner, creator, owner, creator)).fetchone()
-    return row["n"]
+    criou a campanha ou o responsável. Cada pessoa conta uma vez; o responsável e quem criou ficam de fora, e os mesmos
+    filtros do envio valem (bloqueio, conta desativada, menos de 12 anos, quem desligou os avisos de campanhas da igreja)."""
+    import fund_notices
+    return fund_notices.audience_count(db, g, camp)
 
 
 def signers(db, g):

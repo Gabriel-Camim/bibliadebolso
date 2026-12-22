@@ -628,6 +628,11 @@ def mark_paid(db, row, intent=None, email="", stamp=None):
     if not done:
         return False
     _assign_receipt(db, row, paid_at)
+    try:                       # quem contribuiu passa a acompanhar; meta e marcos (etapa 10). Aviso nunca desfaz o pagamento.
+        import fund_notices
+        fund_notices.after_paid(db, row)
+    except Exception:
+        current_app.logger.warning("Falha ao gravar os avisos da contribuição confirmada.")
     return True
 
 

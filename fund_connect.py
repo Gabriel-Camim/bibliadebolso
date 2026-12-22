@@ -397,6 +397,12 @@ def _after_change(db, group_id, change):
     if not acc or acc["status"] != "aprovada":
         return
     if (before["charges"] and not after["charges"]) or (after["past_due"] and not before["past_due"]):
+        try:                                   # o sino do responsável e da tesouraria, ao lado do e-mail (etapa 10)
+            import fund_notices
+            with db:
+                fund_notices.church_bell(db, group_id, "arrecadacao_stripe", "tesouraria")
+        except Exception:
+            current_app.logger.warning("Falha ao gravar o aviso da Stripe no sino.")
         mail_owner(db, group_id, "A Stripe pede dados da igreja para continuar recebendo",
                    ["A Stripe pediu dados da igreja para continuar recebendo as contribuições. Abra a página da arrecadação para ver "
                     "o que falta e continuar o cadastro na Stripe."])
@@ -1063,6 +1069,9 @@ def _decide(db, user, gid, form):
             fundraising.audit(db, user, "liberacao_" + {"aprovar": "aprovada", "recusar": "recusada", "suspender": "suspensa",
                                                         "reativar": "reativada"}[action],
                               {"reason": reason, "from": acc["status"], "requested": acc["requested"]}, group_id=gid)
+            if action in ("aprovar", "recusar"):          # o sino do responsável, ao lado do e-mail (etapa 10)
+                import fund_notices
+                fund_notices.church_bell(db, gid, "arrecadacao_liberada" if action == "aprovar" else "arrecadacao_recusada")
     if not changed:
         now_acc = account(db, gid)
         if action == "aprovar" and now_acc and now_acc["requested"] != seen:
