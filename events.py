@@ -338,11 +338,14 @@ ROUND_PAD = 0.006
 
 
 def _padded(box, pad):
+    """O recorte com uma folga em volta. A largura é medida antes (um recorte que passa da linha de 180° vai de
+    oeste a leste dando a volta), e quando a folga fecha o buraco que sobrava o recorte vira o globo inteiro."""
     south, north, west, east = box
-    west, east = west - pad, east + pad
-    if east - west >= 360:
-        west, east = -180.0, 180.0
-    return south - pad, north + pad, ((west + 180) % 360) - 180 if west < -180 else west, ((east + 180) % 360) - 180 if east > 180 else east
+    span = east - west if west <= east else east - west + 360
+    if span + 2 * pad >= 360:
+        return south - pad, north + pad, -180.0, 180.0
+    wrap = lambda lng: ((lng + 180) % 360) - 180
+    return south - pad, north + pad, wrap(west - pad), wrap(east + pad)
 
 
 def _box_sql(lat, lng, box):

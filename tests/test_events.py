@@ -112,6 +112,20 @@ class EventsTest(unittest.TestCase):
         self.assertEqual(titles("-26.126"), ["Célula"])
         self.assertEqual(titles("-26.124"), ["Célula"])
 
+    def test_map_padding_keeps_wrapped_viewport(self):
+        """Recorte que dá a volta pela linha de 180° e deixa de fora só uma faixa estreita: a folga não pode
+        transformá-lo num recorte minúsculo."""
+        from events import _padded
+        self.assertEqual(_padded((-27, -26, 0.005, 0), 0.006)[2:], (-180.0, 180.0))
+        south, north, west, east = _padded((-27, -26, 179.9, -179.9), 0.006)
+        self.assertAlmostEqual(west, 179.894)
+        self.assertAlmostEqual(east, -179.894)
+        self.assertEqual(_padded((-27, -26, -179.999, 179.999), 0.006)[2:], (-180.0, 180.0))
+        self.enable()
+        self.ana.post("/eventos/novo", data=self.form(privacy="confirmados", address="Casa da Ana", title="Célula"))
+        pins = self.beto.get("/eventos/dados?w=0.005&s=-27&e=0&n=-26").json["pins"]
+        self.assertEqual([p["title"] for p in pins], ["Célula"])
+
     def test_rsvp_capacity_cancel_and_report(self):
         self.enable()
         location = self.ana.post("/eventos/novo", data=self.form(capacity="1")).headers["Location"]
