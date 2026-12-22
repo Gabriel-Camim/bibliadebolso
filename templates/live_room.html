@@ -5,9 +5,13 @@
 {% set here = url_for('social.live_room', live_id=live.id) %}
 {% set is_mod = 'chat' in perms %}
 {% set can_run = 'lives' in perms %}
+{% set fs = fund_live_strip(live) if on and allowed else none %}{# arrecadação, etapa 12: campanha fixada pela equipe #}
+{% set fo = fund_live_options(live) if can_run else none %}
 {% block title %}{{ live.title }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block description %}{{ 'Ao vivo agora' if on else when }} · {{ grp.name }}{% endblock %}
-{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='lives.css') }}">
+{% if fs or fo %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_map.css') }}">{% endif %}
+{% if fs and fs.give.can %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">{% endif %}{% endblock %}
 
 {# Menu de uma mensagem. O script monta o mesmo menu para as mensagens que chegam depois (static/lives.js). #}
 {% macro menu(m) %}
@@ -58,6 +62,7 @@
     <div class="btn-row"><a class="button secondary small" href="{{ url_for('social.live_edit', live_id=live.id) }}">Editar</a></div>
     {% endif %}
   {% endif %}
+  {% if can_run and fo and live.status in ('agendada', 'ao_vivo') %}{% include '_fund_live_pin.html' %}{% endif %}
   {% if is_mod and on %}
     <form method="post" action="{{ url_for('social.live_moderate', live_id=live.id) }}" class="lv-settings" data-lv-ajax><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <label>Modo lento<select name="slow">{% for s in slow_options %}<option value="{{ s }}" {{ 'selected' if live.slow_seconds == s }}>{{ 'Desligado' if not s else s ~ ' s' }}</option>{% endfor %}</select></label>
@@ -139,6 +144,7 @@
     {% else %}<p>Esta transmissão foi encerrada e não tem vídeo.</p>{% endif %}</div>
   <p class="lv-meta">{% if on %}<b class="lv-pill">AO VIVO</b> <span><span data-lv-watching>{{ counts.watching }}</span> assistindo aqui</span>{% else %}<b class="lv-pill is-off">REPRISE</b> <span>{{ when }}</span>{% endif %}</p>
   {% if stats %}<p class="lv-stats">{{ stats.watched }} {{ 'pessoa assistiu' if stats.watched == 1 else 'pessoas assistiram' }} aqui · {{ stats.messages }} {{ 'mensagem' if stats.messages == 1 else 'mensagens' }} · {{ stats.prayers }} {{ 'pedido' if stats.prayers == 1 else 'pedidos' }} de oração · {{ stats.amens }} {{ 'Amém' if stats.amens == 1 else 'Améns' }}</p>{% endif %}
+  {% if fs %}{% include '_fund_live_strip.html' %}{% endif %}
   <div class="lv-side">
   <nav class="lv-tabs" aria-label="Partes da sala">
     <a href="{{ here }}#sala" data-tab="conversa" {{ 'aria-current=true' if tab == 'conversa' }}>Conversa</a>
@@ -197,4 +203,4 @@
 </section>
 {% endif %}
 {% endblock %}
-{% block community_scripts %}<script src="{{ url_for('static', filename='lives.js') }}"></script>{% endblock %}
+{% block community_scripts %}<script src="{{ url_for('static', filename='lives.js') }}"></script>{% if fs and fs.give.can %}<script src="{{ url_for('static', filename='fund_give.js') }}"></script><script src="{{ url_for('static', filename='fund_map.js') }}"></script>{% endif %}{% endblock %}

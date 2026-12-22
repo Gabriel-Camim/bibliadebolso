@@ -4,7 +4,7 @@
 {% from "_fund_wizard_ui.html" import ico %}
 <form class="fp-stack fg-step1" method="get" action="{{ url_for('fund_give.step2', cid=c.id) }}" style="--gap:1rem"
       data-give data-quote="{{ url_for('fund_give.live_quote', cid=c.id) }}">
-  {% if request.args.get('de') %}<input type="hidden" name="de" value="{{ request.args.get('de')[:12] }}">{% endif %}
+  {% set src = give_source if give_source is defined else request.args.get('de') %}{% if src %}<input type="hidden" name="de" value="{{ src[:12] }}">{% endif %}
   <fieldset><legend>Valor</legend>
     <div class="fg-chips">
       {% for p in give.presets %}<label class="fg-chip"><input type="radio" name="valor" value="{{ p }}"{% if give.pick == p|string %} checked{% endif %}>{{ money(p, True) }}</label>{% endfor %}
