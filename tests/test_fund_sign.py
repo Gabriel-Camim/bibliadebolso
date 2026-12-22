@@ -120,6 +120,27 @@ class TermsTest(SignBase):
         t2, _ = fs.render(fs.DEFAULT_BODY["adesao"], dict(values, **{"igreja.nome": "Igreja Esperanca"}))
         self.assertNotEqual(fs.sha256_text(t1), fs.sha256_text(t2))
 
+    def test_skipped_reacceptance_still_required_after_a_newer_minor_version(self):
+        self.open_module()
+        self.publish_adhesion("1.0")
+        self.sign_flow()
+        self.publish_adhesion("2.0", body=fs.DEFAULT_BODY["adesao"] + "\nCláusula nova.", reaccept=True)
+        self.publish_adhesion("2.1", body=fs.DEFAULT_BODY["adesao"] + "\nCláusula nova, revista.", reaccept=False)
+        with self.app.app_context():
+            self.assertTrue(fs.adhesion_status(get_db(), self.gid)["needs"])
+
+    def test_deleting_the_publisher_account_keeps_the_version(self):
+        with self.app.app_context():
+            db = get_db()
+            vid, errors = fs.save_draft(db, {"id": 3}, "adesao", "1.0", fs.DEFAULT_BODY["adesao"], fs.DEFAULT_COMMITMENTS["adesao"], "")
+            self.assertEqual(fs.publish(db, {"id": 3}, vid, "sem revisão", "2026-12-01", False, True), {})
+        self.run_sql("DELETE FROM users WHERE id=3")
+        row = self.one("SELECT published_by, sha256, status FROM fund_contract_versions WHERE id=?", (vid,))
+        self.assertIsNone(row["published_by"])
+        self.assertEqual(row["status"], "vigente")
+        with self.assertRaises(Exception):
+            self.run_sql("UPDATE fund_contract_versions SET published_by=1 WHERE id=?", (vid,))
+
     def test_default_text_is_marked_provisional(self):
         for kind in fs.KINDS:
             self.assertTrue(fs.DEFAULT_BODY[kind].startswith("TEXTO PROVISÓRIO"))
@@ -189,7 +210,8 @@ class CpfTest(SignBase):
             self.assertNotEqual(a, b)                     # nonce novo a cada vez
             self.assertNotIn(CPF_DIGITS, a)
             self.assertEqual(fs.cpf_decrypt(a), CPF_DIGITS)
-            flipped = a[:-3] + ("A" if a[-3] != "A" else "B") + a[-2:]
+            i = len(a) - 20                               # no meio dos dados: um caractere perto do fim pode cair em bits de enchimento
+            flipped = a[:i] + ("A" if a[i] != "A" else "B") + a[i + 1:]
             self.assertIsNone(fs.cpf_decrypt(flipped))
             self.assertEqual(fs.cpf_lookup(CPF), fs.cpf_lookup(CPF_DIGITS))
         self.assertEqual(fs.cpf_masked("725"), "•••.•••.••7-25")
