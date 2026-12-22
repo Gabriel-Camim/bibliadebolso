@@ -212,9 +212,9 @@
       let can = false;
       try { can = navigator.canShare({files: ready}); } catch {}
       if (can) {
+        track("compartilhar", "arquivo");                     // conta o toque, como na folha do site
         try {
           await navigator.share({files: ready, title: d.title, text: d.message + "\n\n" + link});
-          track("compartilhar", "arquivo");
           return;
         } catch (error) {
           if (error && error.name === "AbortError") return;     // a pessoa fechou a janela do aparelho
