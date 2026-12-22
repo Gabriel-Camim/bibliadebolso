@@ -99,8 +99,14 @@ class VerseCardTest(TestCase):
         html = self.client.get("/humor").get_data(as_text=True)
         self.assertIn("og-card.jpg", re.search(r'<meta property="og:image" content="([^"]+)"', html).group(1))
 
-    def test_card_page_is_not_in_the_sitemap(self):
-        self.assertNotIn("/cartao/", self.client.get("/sitemap.xml").get_data(as_text=True))
+    def test_only_curated_card_pages_are_in_the_sitemap(self):
+        # Fase 4: só os versículos da lista do versículo do dia (os mais procurados) ganham a página de cartão no mapa.
+        import daily_verses
+        xml = self.client.get("/sitemap.xml").get_data(as_text=True)
+        pages = set(re.findall(r"<loc>[^<]*/cartao/(\d+)</loc>", xml))
+        with self.app.app_context():
+            curated = {str(journey.verse_by_reference(*ref)["id"]) for ref in daily_verses.daily_refs()}
+        self.assertEqual(pages, curated)
 
     def test_create_card_button_on_mood_and_theme_pages(self):
         for path in ("/humor/ansioso", "/versiculos-sobre/ano-novo"):
@@ -126,11 +132,11 @@ class VerseCardTest(TestCase):
         self.assertTrue(result["cartao_do_dia"]["ok"])
         self.assertEqual(result["cartao_do_dia"]["id"], verse["id"])
         # conversa e status, em todos os fundos (o versículo do dia cabe num cartão só), mais o cartão de hoje do /hoje
-        # em status e papel de parede (endereço curto, fundo desenhado do dia)
-        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS) + 2)
+        # em status e papel de parede e o do e-mail (endereço curto, fundo desenhado do dia)
+        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS) + 3)
         self.assertEqual(again["cartao_do_dia"]["novos"], 0)              # já estavam no disco
         self.assertEqual(len(self.cards()), 2 * len(verse_card.ESTILOS))
-        self.assertEqual(len(list((self.folder / "cartoes").glob("c-*"))), 2)       # o cartão de hoje (status e tela)
+        self.assertEqual(len(list((self.folder / "cartoes").glob("c-*"))), 3)       # o cartão de hoje (status, tela e o do e-mail)
         with patch("verse_card.render", side_effect=AssertionError("já estava pronto")):
             self.assertEqual(self.client.get(f"/cartao/{verse['id']}.png").status_code, 200)
 
@@ -1059,3 +1065,199 @@ class DailyCardTest(TestCase):
             from core import get_db
             funnel = metrics.card_funnel(get_db())
         self.assertGreaterEqual(funnel["daily"].get("status", 0), 1)
+
+
+class DailyMailImageTest(TestCase):
+    """Fase 4: o e-mail do versículo do dia leva o cartão de hoje como imagem."""
+
+    def setUp(self):
+        verse_card._daily_codes.clear()
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "mail.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def test_mail_image_is_the_absolute_short_address_and_opens(self):
+        day = date(2026, 12, 22)
+        with patch("journey.today", return_value=day), self.app.test_request_context():
+            verse = journey.daily_verse(day)
+            image = verse_card.daily_mail_image(verse, day)
+        self.assertTrue(image["src"].startswith("https://bibliadebolso.com/c/"))
+        self.assertEqual((image["width"], image["height"]), verse_card.FORMATOS["retrato"]["size"])
+        response = self.client.get(image["src"].removeprefix("https://bibliadebolso.com"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_html_escapes_the_verse_and_keeps_the_text_version(self):
+        import verse_mail
+        verse = {"id": 1, "text": 'Amor <b>"puro"</b> & paz', "reference": "Teste 1:1"}
+        image = {"src": "https://bibliadebolso.com/c/ABCDE.png?parte=1&v=1", "width": 1080, "height": 1350}
+        subject, text, html = verse_mail.compose({"name": "Ana<x> Souza"}, verse, "tok", "https://bibliadebolso.com", image)
+        self.assertNotIn("<b>", html)
+        self.assertIn("&lt;b&gt;", html)
+        self.assertIn("Ana&lt;x&gt;, o versículo", html)
+        self.assertIn("?parte=1&amp;v=1", html)
+        self.assertIn('Amor <b>"puro"</b> & paz', text)
+        self.assertIsNone(verse_mail.compose({"name": "Ana"}, verse, "tok", "https://x", None)[2])   # sem imagem, só texto
+
+    def test_mail_goes_as_text_when_the_card_fails(self):
+        import verse_mail
+        with self.app.test_request_context(), patch("verse_card.daily_mail_image", side_effect=OSError("sem fonte")):
+            self.assertIsNone(verse_mail._mail_image({"id": PSALM_23_1, "text": "x"}, date(2026, 12, 22)))
+
+    def test_resend_gets_html_only_when_there_is_one(self):
+        import social_mail
+        calls = []
+
+        class Answer:
+            status_code = 200
+        env = {"RESEND_API_KEY": "k", "PASSWORD_EMAIL_FROM": "a@b.test"}
+        with patch.dict(os.environ, env), patch("requests.post", side_effect=lambda *a, **k: calls.append(k["json"]) or Answer()):
+            self.assertTrue(social_mail._send("x@y.test", "s", "t", "https://u"))
+            self.assertTrue(social_mail._send("x@y.test", "s", "t", "https://u", "<p>oi</p>"))
+        self.assertNotIn("html", calls[0])
+        self.assertEqual((calls[1]["html"], calls[1]["text"]), ("<p>oi</p>", "t"))
+
+
+class CardCollectionsTest(TestCase):
+    """Fase 4: coleções de cartões por data cristã (/cartoes) e cartões no sitemap para o Google Imagens."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+    GOOGLE = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "colecoes.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.enterContext(patch("journey.today", return_value=date(2026, 12, 22)))
+
+    def recipes(self):
+        with self.app.app_context():
+            from core import get_db
+            return get_db().execute("SELECT count(*) FROM card_recipes").fetchone()[0]
+
+    def test_every_theme_has_a_valid_background_and_title(self):
+        from journey_content import THEMES
+        for theme in THEMES:
+            self.assertEqual(verse_card.style_or_default(verse_card.FUNDO_DO_TEMA[theme[0]]), verse_card.FUNDO_DO_TEMA[theme[0]])
+            self.assertIn(theme[0], verse_card.TITULO_COLECAO)
+
+    def test_christmas_collection_shows_cards_with_text_and_editor_links(self):
+        html = self.client.get("/cartoes/natal", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("<h1>Cartões de Natal</h1>", html)
+        minis = re.findall(r'src="(/cartao/\d+\.(?:png|jpg)\?estilo=belem-1&amp;formato=retrato[^"]*mini=1)"', html)
+        self.assertGreaterEqual(len(minis), 10)
+        self.assertIn("estilo=belem-1", html)               # "Usar este cartão" abre o gerador com o fundo de Natal
+        self.assertIn("Lucas", html)                        # o versículo também vai em texto
+        mini = self.client.get(minis[0].replace("&amp;", "&"))
+        self.assertEqual(mini.status_code, 200)
+        self.assertEqual(Image.open(BytesIO(mini.data)).size[0], verse_card.MINI_WIDTH)
+        self.assertEqual(self.recipes(), 0)                 # a coleção não grava receitas (é a mesma para todos)
+
+    def test_index_lists_open_dates_and_hides_closed_ones(self):
+        html = self.client.get("/cartoes", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("/cartoes/natal", html)
+        self.assertIn("/cartoes/ano-novo", html)
+        self.assertNotIn("/cartoes/pascoa", html)           # a Páscoa só abre 30 dias antes
+        self.assertEqual(self.client.get("/cartoes/pascoa").status_code, 404)
+        self.assertEqual(self.client.get("/cartoes/nao-existe").status_code, 404)
+
+    def test_theme_page_links_to_its_cards(self):
+        html = self.client.get("/versiculos-sobre/natal", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn('href="/cartoes/natal"', html)
+
+    def test_sitemap_lists_collections_and_card_pages_with_images(self):
+        xml = self.client.get("/sitemap.xml").get_data(as_text=True)
+        self.assertIn('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"', xml)
+        natal = re.search(r"<url><loc>https://bibliadebolso.com/cartoes/natal</loc>(.*?)</url>", xml)
+        self.assertTrue(natal)
+        self.assertGreaterEqual(natal.group(1).count("<image:loc>"), 10)
+        self.assertIn("estilo=belem-1&amp;formato=retrato", natal.group(1))
+        self.assertIn("<loc>https://bibliadebolso.com/cartoes</loc>", xml)
+        cards = re.findall(r"<url><loc>https://bibliadebolso.com/cartao/(\d+)</loc><image:image><image:loc>https://bibliadebolso.com/cartao/\1\.png", xml)
+        import daily_verses
+        self.assertEqual(len(cards), len(daily_verses.daily_refs()))
+        self.assertNotIn("/cartoes/pascoa", xml)
+
+    def test_search_engines_and_the_map_check_create_no_recipes(self):
+        import seo
+        self.client.get(f"/cartao/{PSALM_23_1}", headers=self.GOOGLE)
+        self.client.get(f"/cartao/{PSALM_23_1}", headers={"User-Agent": seo.HEALTH_AGENT, "DNT": "1"})
+        self.assertEqual(self.recipes(), 0)
+
+
+class WhatsAppCardTest(TestCase):
+    """Fase 4: o cartão de hoje no cabeçalho do WhatsApp, pronto mas desligado até VERSE_WHATSAPP_IMAGE=1."""
+
+    ENV = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia",
+           "HOMOLOGACAO": "0", "STAGING": "0"}
+
+    def setUp(self):
+        verse_card._daily_codes.clear()
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "zap.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('ana','ana@example.test','Ana','+5511987654321')")
+                db.execute("INSERT INTO verse_whatsapp(user_id,hour,token,phone) VALUES(1,7,'tok','+5511987654321')")
+
+    def flush(self, env):
+        import verse_mail
+        from datetime import datetime
+        from events import BRT
+        calls = []
+        send = lambda *args: calls.append(args) or (True, "")
+        with patch.dict(os.environ, env), self.app.test_request_context():
+            self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 7, 5, tzinfo=BRT)), 1)
+        return calls
+
+    def test_off_by_default_sends_text_only(self):
+        (call,) = self.flush({**self.ENV, "VERSE_WHATSAPP_IMAGE": ""})
+        self.assertEqual(len(call), 2)                     # número e variáveis, sem imagem
+
+    def test_switch_on_sends_the_card_of_the_day(self):
+        (call,) = self.flush({**self.ENV, "VERSE_WHATSAPP_IMAGE": "1"})
+        to, params, image = call
+        self.assertEqual(to, "5511987654321")
+        self.assertRegex(image, r"^https://bibliadebolso\.com/c/[A-Za-z0-9]+\.(png|jpg)\?parte=1&v=")
+        self.assertEqual(len(params), 3)
+
+    def test_without_the_card_nobody_is_claimed_and_the_next_round_retries(self):
+        import verse_mail
+        from datetime import datetime
+        from events import BRT
+        calls = []
+        send = lambda *args: calls.append(args) or (True, "")
+        with patch.dict(os.environ, {**self.ENV, "VERSE_WHATSAPP_IMAGE": "1"}), self.app.test_request_context():
+            with patch("verse_card.daily_mail_image", side_effect=OSError("sem fonte")):
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 7, 5, tzinfo=BRT)), 0)
+            from core import get_db
+            self.assertEqual(get_db().execute("SELECT last_day FROM verse_whatsapp").fetchone()[0], "")
+            self.assertEqual(calls, [])
+            self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 8, 5, tzinfo=BRT)), 1)
+        self.assertEqual(len(calls[0]), 3)
+
+    def test_long_verse_still_gets_the_first_card_in_the_header(self):
+        with self.app.test_request_context():
+            verse = {"id": PSALM_23_1, "book_code": "PSA", "chapter": 23, "verse": 1, "reference": "Salmos 23:1",
+                     "text": "palavra " * 120}
+            self.assertIsNone(verse_card.daily_mail_image(verse, date(2026, 12, 22)))
+            self.assertTrue(verse_card.daily_mail_image(verse, date(2026, 12, 22), first_part=True)["src"].startswith("https://"))
+
+    def test_meta_request_puts_the_image_in_the_header(self):
+        import notify
+        captured = {}
+
+        class Reply:
+            status_code = 200
+        with patch.dict(os.environ, {"WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "HOMOLOGACAO": "0", "STAGING": "0"}), \
+                patch("notify.requests.post", lambda url, json=None, **k: captured.update(body=json) or Reply()):
+            ok = notify.send_template("5511987654321", "versiculo_do_dia", ["a", "b", "c"], header_image="https://x.test/c/A.png")
+            self.assertEqual(ok, (True, ""))
+            components = captured["body"]["template"]["components"]
+            self.assertEqual(components[0], {"type": "header", "parameters": [{"type": "image", "image": {"link": "https://x.test/c/A.png"}}]})
+            self.assertEqual(components[1]["type"], "body")
+            self.assertFalse(notify.send_template("5511987654321", "v", ["a"], header_image="http://x.test/a.png")[0])

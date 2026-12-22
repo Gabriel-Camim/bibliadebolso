@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Cartões com versículos para cada data · bibliadebolso.com{% endblock %}
+{% block description %}Cartões prontos com versículos da Bíblia para o Natal, o Ano Novo e outras datas. Abra, ajuste e mande no WhatsApp ou poste no status.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='cartoes.css') }}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Cartões com versículos</h1>
+  <p>Cartões prontos para cada data. Toque num deles para mudar o fundo, a letra ou o formato e mandar para quem você ama.</p></div></div>
+{% if items %}
+<ul class="cc-list">
+  {% for item in items %}
+  <li><a class="cc-collection" href="{{ url_for('cartao.collection_page', slug=item.slug) }}">
+    <img src="{{ item.capa.mini }}" width="360" height="450" loading="{{ 'eager' if loop.first else 'lazy' }}" decoding="async" alt="Cartão com {{ item.capa.verse.reference }}">
+    <span class="cc-name">{{ item.titulo }}</span>
+    {% set when = date_line(item.slug) %}{% if when %}<small>{{ when }}</small>{% endif %}
+    <small>{{ item.total }} cartões</small></a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p class="cc-more"><a href="{{ url_for('journey.themes') }}">Versículos por tema</a> · <a href="{{ url_for('journey.hoje') }}">Cartão de hoje</a></p>
+{% endblock %}

@@ -104,17 +104,22 @@ def can_message_users():
     return _env("HOMOLOGACAO") != "1" and bool(_env("WHATSAPP_TOKEN") and _env("WHATSAPP_PHONE_ID"))
 
 
-def send_template(to, name, params, lang="pt_BR"):
+def send_template(to, name, params, lang="pt_BR", header_image=None):
     """Mensagem de modelo aprovado para um número (só dígitos, com DDI). Devolve (ok, erro).
-    Fora da janela de 24 h a Meta só entrega modelos, e cobra cada um conforme a categoria do modelo."""
+    Fora da janela de 24 h a Meta só entrega modelos, e cobra cada um conforme a categoria do modelo.
+    header_image: endereço https público (JPEG ou PNG) para um modelo aprovado com cabeçalho de imagem."""
     if not can_message_users():
         return False, "WhatsApp não configurado."
     if not re.fullmatch(r"\d{10,15}", to or ""):
         return False, "Número inválido."
     clean = [re.sub(r"\s+", " ", str(p)).strip()[:700] for p in params]       # a Meta recusa quebra de linha e tab nas variáveis
+    components = [{"type": "body", "parameters": [{"type": "text", "text": p} for p in clean]}]
+    if header_image:
+        if not str(header_image).startswith("https://"):
+            return False, "Imagem do cabeçalho precisa de endereço https."
+        components.insert(0, {"type": "header", "parameters": [{"type": "image", "image": {"link": header_image}}]})
     return _graph_send({"messaging_product": "whatsapp", "to": to, "type": "template",
-                        "template": {"name": name, "language": {"code": lang},
-                                     "components": [{"type": "body", "parameters": [{"type": "text", "text": p} for p in clean]}]}})
+                        "template": {"name": name, "language": {"code": lang}, "components": components}})
 
 
 MESSAGE_LIMIT = 900     # o modelo do WhatsApp corta o texto aqui (_post_one); passou disso, vira mais de uma mensagem

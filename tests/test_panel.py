@@ -185,11 +185,15 @@ class PanelTest(TestCase):
             self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 7, 5, tzinfo=BRT)), 1)
             self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 9, 5, tzinfo=BRT)), 0)
             token = get_db().execute("SELECT token FROM verse_mail WHERE user_id=2").fetchone()["token"]
-        to, subject, text, unsubscribe = sent[0]
+        to, subject, text, unsubscribe, html = sent[0]
         self.assertEqual(to, "x@example.invalid")
         self.assertTrue(subject.startswith("Versículo do dia"))
         self.assertIn("/hoje", text)
         self.assertIn(token, unsubscribe)
+        # o cartão de hoje vai como imagem (endereço curto absoluto), com o texto do versículo no alt e o link de sair
+        self.assertRegex(html, r'<img src="[^"]*/c/[A-Za-z0-9]+\.(png|jpg)\?parte=1&amp;v=')
+        self.assertIn(token, html)
+        self.assertIn('alt="“', html)
         self.assertEqual(self.anon.get(f"/versiculo-do-dia/email/sair/{token}").status_code, 200)
         self.anon.post(f"/versiculo-do-dia/email/sair/{token}")
         with self.app.app_context():

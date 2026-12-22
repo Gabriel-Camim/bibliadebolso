@@ -113,14 +113,17 @@ def compose(db, user, items, token, base):
     return subject[:120], text
 
 
-def _send(to, subject, text, unsubscribe):
+def _send(to, subject, text, unsubscribe, html=None):
     key, sender = os.environ.get("RESEND_API_KEY"), os.environ.get("PASSWORD_EMAIL_FROM")
     if not key or not sender or os.environ.get("HOMOLOGACAO") == "1" or os.environ.get("STAGING") == "1":
         return False
+    body = {"from": sender, "to": [to], "subject": subject, "text": text,
+            "headers": {"List-Unsubscribe": f"<{unsubscribe}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}}
+    if html:
+        body["html"] = html             # o texto vai junto: quem não abre HTML lê o mesmo e-mail
     try:
         response = requests.post("https://api.resend.com/emails", headers={"Authorization": f"Bearer {key}"},
-                                 json={"from": sender, "to": [to], "subject": subject, "text": text,
-                                       "headers": {"List-Unsubscribe": f"<{unsubscribe}>", "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"}},
+                                 json=body,
                                  timeout=(4, 10), allow_redirects=False)
         return response.status_code == 200
     except requests.RequestException:
