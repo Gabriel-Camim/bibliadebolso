@@ -33,7 +33,8 @@
   const variationN = root.querySelector("[data-card-variation-n]");
   const variations = Number(root.dataset.variacoes) || 12;
   const codes = new Map();                       // escolha (fundo|formato|letra|tamanho|alinhamento) -> {código, partes}
-  if (state.code) codes.set(choice(), {codigo: state.code, partes: state.partes});
+  // A escolha com que a página abriu não entra no cache: ao voltar a ela, a receita vem de novo do servidor (o mesmo
+  // código) junto com as cores legíveis daquele fundo.
   let run = 0;
   let picking = 0;
   let files = [];
@@ -162,7 +163,7 @@
       if (found) {                               // a letra muda quantos cartões o versículo precisa
         state.partes = found.partes;
         state.parte = Math.min(state.parte, state.partes);
-        renderColors(found.cores, found.escondidas);
+        if (Array.isArray(found.cores)) renderColors(found.cores, found.escondidas || []);
         if (found.assinatura !== state.assinatura) {
           status.dataset.note = state.assinatura ? "Tirei da assinatura o que parecia link ou telefone." : "";
         }
@@ -352,6 +353,19 @@
     signInput.addEventListener("blur", applySign);
     signForm.addEventListener("submit", event => { event.preventDefault(); applySign(); });
   }
+
+  // Aba Trecho: o texto muda, então a página recarrega, levando as escolhas feitas aqui (não as da primeira carga).
+  // As palavras destacadas ficam de fora, porque as posições mudam com o texto.
+  root.querySelectorAll("[data-card-ate]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    const url = new URL(location.pathname, location.origin);
+    for (const key of FIELDS) {
+      if (["destaque", "marca", "ate"].includes(key)) continue;
+      if (value(key) !== String(DEFAULTS[key])) url.searchParams.set(key, value(key));
+    }
+    if (link.dataset.cardAte) url.searchParams.set("ate", link.dataset.cardAte);
+    location.assign(url.pathname + url.search + "#trecho");
+  }));
 
   // Abas: setas trocam de aba (padrão ARIA de abas); sem JavaScript todas as partes aparecem.
   const tabs = Array.from(root.querySelectorAll("[data-card-tab]"));

@@ -122,7 +122,9 @@
 
   async function compose(parte) {
     const {state, versao, boxes} = api();
-    const [w, h] = [Number(api().img.width) || 1080, Number(api().img.height) || 1350];
+    // Tamanho real do formato (o atributo), não o tamanho mostrado na tela: as caixas do texto vêm em pixels do cartão.
+    const img = api().img;
+    const [w, h] = [Number(img.getAttribute("width")) || 1080, Number(img.getAttribute("height")) || 1350];
     const canvas = blurred(w, h);
     const ctx = canvas.getContext("2d");
     tone(ctx, w, h);
@@ -159,7 +161,7 @@
     const mine = busy = {};
     const results = [];
     for (let parte = 1; parte <= state.partes; parte++) results.push(await compose(parte));
-    if (busy !== mine) return;
+    if (busy !== mine || !root.cardPhoto.active) return;     // a pessoa trocou de novo ou voltou aos fundos do site
     urls.forEach(u => URL.revokeObjectURL(u));
     made = results.map(r => ({...r, url: URL.createObjectURL(r.blob)}));
     urls = made.map(m => m.url);
@@ -180,6 +182,7 @@
   }
 
   function off(redraw = true) {
+    busy = null;                                  // a montagem que ainda estiver a caminho não sobrepõe o fundo do site
     root.cardPhoto.active = false;
     controls.hidden = true;
     label.textContent = "Usar uma foto do celular";

@@ -787,6 +787,16 @@ class CardPassageTest(TestCase):
         self.assertEqual(verse_card.card_passage(PSALM_23_1, "abc"), first)
         self.assertEqual(len(verse_card.following_verses(PSALM_23_1)), verse_card.MAX_TRECHO - 1)
 
+    def test_passage_walks_past_merged_records(self):
+        # 4 Macabeus 8:28-29 é um registro só (o id seguinte não existe) e fecha o capítulo
+        following = verse_card.following_verses(52007026)
+        self.assertEqual([v["verse"] for v in following], ["27", "28-29"])
+        passage = verse_card.card_passage(52007026, 52007028)
+        self.assertTrue(passage["reference"].endswith("8:26–29"), passage["reference"])
+        # registro sem texto nesta edição (Sirácida 11:15-16): o trecho para antes, sem prometer versículos que faltam
+        self.assertEqual(verse_card.following_verses(43010014), [])
+        self.assertEqual([v["verse"] for v in verse_card.following_verses(43010012)], ["13", "14"])
+
     def test_passage_never_crosses_into_the_next_chapter(self):
         first = verse_card.card_verse(PSALM_23_1)
         last = PSALM_23_1
@@ -854,6 +864,12 @@ class CardPhotoLayerTest(TestCase):
         pixels = picture.load()
         opaque = [pixels[x, y] for x in range(0, 1080, 3) for y in range(0, 1920, 3) if pixels[x, y][3] > 250]
         self.assertTrue(opaque and sum(sum(p[:3]) / 3 for p in opaque) / len(opaque) > 150)
+
+    def test_photo_script_uses_the_card_size_not_the_screen_size(self):
+        # img.width é o tamanho mostrado (até 26rem); as caixas do texto estão em pixels do cartão
+        script = (Path(verse_card.ROOT) / "static" / "cartao-foto.js").read_text()
+        self.assertIn('getAttribute("width")', script)
+        self.assertNotRegex(script, r"img\.(width|height)\)")
 
     def test_layer_refuses_unknown_code_and_parts(self):
         self.assertEqual(self.client.get("/c/ZZZZZ/camada.png").status_code, 404)
