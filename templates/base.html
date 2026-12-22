@@ -177,6 +177,7 @@
     </div>
   </header>
   <div id="site-toasts" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+  {% include '_nfc_launch.html' %}
   <main id="conteudo" class="main-shell">
     {% for category, message in get_flashed_messages(with_categories=true) %}
       <p class="{{ 'toast-flash' if category=='toast' else 'notice' }}" role="status">{{ message }}</p>
