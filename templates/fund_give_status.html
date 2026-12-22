@@ -3,7 +3,7 @@
 {# Volta do pagamento (etapa 8), como no fim de final/campanha.html: recebido, esperando o Pix, pagamento não concluído, Pix
    vencido, recusado. O endereço tem o código secreto da contribuição; a página não vai para buscadores. Esperando o Pix,
    fund_give.js confere a situação a cada 4 segundos por até 10 minutos (sem JavaScript, o botão "Já paguei, conferir"). #}
-{% block title %}{{ {'recebido': 'Contribuição recebida', 'pix': 'Esperando o Pix', 'pendente': 'Falta concluir o pagamento'}.get(key, 'Pagamento não concluído') }} · Bíblia de Bolso{% endblock %}
+{% block title %}{{ {'recebido': 'Contribuição recebida', 'pix': 'Esperando o Pix', 'pendente': 'Falta concluir o pagamento', 'confirmando': 'Conferindo o pagamento'}.get(key, 'Pagamento não concluído') }} · Bíblia de Bolso{% endblock %}
 {% block head %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">
@@ -11,7 +11,7 @@
 {% block content %}
 <div class="fp fg-page">
   {% if camp %}<a class="fp-crumb" href="{{ path }}">{{ ico('back') }}{{ camp.title }}</a>{% endif %}
-  <section class="fp-box fg-box fg-status" aria-labelledby="st-h"{% if key in ('pix', 'pendente') %} data-give-poll="{{ url_for('fund_give.state', token=d.id) }}" data-give-key="{{ key }}"{% endif %}>
+  <section class="fp-box fg-box fg-status" aria-labelledby="st-h"{% if key in ('pix', 'pendente', 'confirmando') %} data-give-poll="{{ url_for('fund_give.state', token=d.id) }}" data-give-key="{{ key }}"{% endif %}>
     {% if key == 'recebido' %}
       <span class="fg-done" aria-hidden="true">{{ ico('check', 28) }}</span>
       <h1 id="st-h" class="fg-title">{% if d.status == 'refunded' and d.refunded_cents %}Contribuição devolvida{% else %}Recebido. Obrigado{{ ', ' ~ first if first }}.{% endif %}</h1>
@@ -40,6 +40,13 @@
       <p>Você ainda não terminou o pagamento de <b>{{ money(d.total_cents) }}</b> na página da Stripe. Nada foi cobrado até agora.</p>
       {% if d.session_url and (not d.expires_at or d.expires_at > now_ts) %}<a class="fp-btn block" href="{{ d.session_url }}">Voltar para o pagamento</a>{% endif %}
       <a class="fp-btn sec block" href="{{ url_for('fund_give.status', token=d.id) }}">Já paguei, conferir</a>
+      <p class="fg-live fp-vh" aria-live="polite" data-give-live></p>
+    {% elif key == 'confirmando' %}
+      <h1 id="st-h" class="fg-title">Conferindo o pagamento</h1>
+      <p>Pedimos à Stripe para fechar a página de pagamento de <b>{{ money(d.total_cents) }}</b>, mas ela ainda não confirmou.
+        Se o pagamento foi feito, ele conta{% if d.email %} e o recibo vai para {{ d.email }}{% endif %}. Se não foi, nada é cobrado.</p>
+      <p>Não pague de novo enquanto isso. Esta tela muda sozinha quando a Stripe responder.</p>
+      <a class="fp-btn sec block" href="{{ url_for('fund_give.status', token=d.id) }}">Conferir agora</a>
       <p class="fg-live fp-vh" aria-live="polite" data-give-live></p>
     {% elif key == 'pix_vencido' %}
       <h1 id="st-h" class="fg-title">Pix vencido</h1>
