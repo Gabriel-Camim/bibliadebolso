@@ -126,13 +126,45 @@ def verse_whatsapp_off(token):
     return _unsubscribe("verse_whatsapp", token, "WhatsApp")
 
 
-def compose(user, verse, token, base):
+def compose(user, verse, token, base, image=None):
+    """Assunto, texto e HTML do e-mail. O HTML só sai com a imagem do cartão de hoje (o texto continua para quem
+    não carrega imagens); o preço do envio é o mesmo, porque a imagem vai por endereço e não anexada."""
     first = (user["name"] or "").split(" ")[0] or "Olá"
+    leave = f"{base}/versiculo-do-dia/email/sair/{token}"
     text = (f"{first}, o versículo de hoje:\n\n“{verse['text']}”\n{verse['reference']}\n\n"
             f"Ler com calma e marcar como lido: {base}/hoje\n"
             f"Estudar esta passagem com a IA: {base}/estudar/{verse['id']}\n\n—\n"
-            f"Você pediu este e-mail em Privacidade, na sua conta. Parar de receber: {base}/versiculo-do-dia/email/sair/{token}")
-    return f"Versículo do dia · {verse['reference']}", text
+            f"Você pediu este e-mail em Privacidade, na sua conta. Parar de receber: {leave}")
+    html = _html(first, verse, base, leave, image) if image else None
+    return f"Versículo do dia · {verse['reference']}", text, html
+
+
+def _html(first, verse, base, leave, image):
+    from markupsafe import escape
+    e = lambda value: str(escape(value))
+    alt = e(f"“{verse['text']}” {verse['reference']}")
+    ink, muted, gold = "#1f2a24", "#5d6660", "#8a6a2b"
+    return f"""<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#f6f1e6">
+<div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:Georgia,'Times New Roman',serif;color:{ink}">
+<p style="margin:0 0 16px;font-size:17px">{e(first)}, o versículo de hoje:</p>
+<a href="{e(base)}/hoje" style="display:block;text-decoration:none">
+<img src="{e(image['src'])}" width="480" alt="{alt}" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border:0;border-radius:12px"></a>
+<p style="margin:20px 0 6px;font-size:19px;line-height:1.45">“{e(verse['text'])}”</p>
+<p style="margin:0 0 22px;font-style:italic;color:{gold}">{e(verse['reference'])}</p>
+<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:15px"><a href="{e(base)}/hoje" style="color:{ink};font-weight:bold">Ler com calma e postar o cartão no status</a></p>
+<p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px"><a href="{e(base)}/estudar/{int(verse['id'])}" style="color:{ink}">Estudar esta passagem com a IA</a></p>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:{muted}">Você pediu este e-mail em Privacidade, na sua conta. <a href="{e(leave)}" style="color:{muted}">Parar de receber</a></p>
+</div></body></html>"""
+
+
+def _mail_image(verse, day):
+    """Cartão de hoje para o e-mail; se o desenho falhar, o e-mail sai só com o texto."""
+    import verse_card
+    try:
+        return verse_card.daily_mail_image(verse, day)
+    except Exception:
+        current_app.logger.warning("Versículo por e-mail: sem a imagem do cartão de hoje", exc_info=True)
+        return None
 
 
 def flush(send=None, now=None):
@@ -150,6 +182,7 @@ def flush(send=None, now=None):
     if not rows:
         return 0
     verse = journey.daily_verse(now.date())
+    image = _mail_image(verse, now.date()) if verse else None
     sent = 0
     for r in rows:
         with db:            # reserva a linha antes de mandar (duas rodadas ao mesmo tempo não repetem o e-mail)
@@ -157,8 +190,8 @@ def flush(send=None, now=None):
                                  (today, r["user_id"], today)).rowcount
         if not claimed or not r["email"] or not verse:
             continue
-        subject, text = compose(r, verse, r["token"], base)
-        sent += 1 if send(r["email"], subject, text, f"{base}/versiculo-do-dia/email/sair/{r['token']}") else 0
+        subject, text, html = compose(r, verse, r["token"], base, image)
+        sent += 1 if send(r["email"], subject, text, f"{base}/versiculo-do-dia/email/sair/{r['token']}", html) else 0
     return sent
 
 

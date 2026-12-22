@@ -247,3 +247,5 @@ Se der "HTTP 403", o e-mail da conta de serviço não foi adicionado à propried
 - Cor da letra: só as de `legible_colors` (4,5:1 no fundo); assinatura limpa por `clean_signature` (sem link, e-mail, telefone) e nunca passa para o "Fazer o meu" de quem recebe.
 - Sua foto: `cartao-foto.js` monta o cartão no aparelho (foto nunca enviada) sobre a camada de texto transparente de `/c/<código>/camada.png`.
 - Modelos (`card_templates`, até 3 por conta): guardam o jeito do cartão, não o versículo.
+- Cartão de hoje (`verse_card.daily_cards`, `static/cartao-dia.js`): no /hoje, status e papel de parede com o fundo desenhado do dia (`daily_style`, igual para todos), miniatura por `?mini=1`. A receita fica na memória do processo; `prerender_daily` deixa status, tela e retrato prontos.
+- E-mail do versículo do dia: leva o cartão de hoje em retrato (`daily_mail_image`) por endereço absoluto, num HTML simples com o texto junto (`verse_mail.compose`). Se o desenho falhar, sai só o texto.

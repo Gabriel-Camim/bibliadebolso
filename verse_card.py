@@ -739,7 +739,7 @@ def prerender_daily(day=None):
                     made += 1
     # Cartão do dia do /hoje (status e papel de parede, com o endereço curto): pronto antes de a primeira pessoa abrir.
     estilo = daily_style(day)
-    for formato in ("status", "tela"):
+    for formato in ("status", "tela", "retrato"):       # retrato: a imagem do e-mail do versículo do dia
         code = recipe_code(verse["id"], estilo, formato)
         for parte in range(1, len(split_text(verse["text"], formato)) + 1):
             if not (_dir() / f"c-{code}-{parte}-v{VERSAO}.{image_ext(estilo)}").exists():
@@ -876,6 +876,18 @@ def daily_cards(verse, day=None):
     cards["nome_arquivo"] = base + "-status." + image_ext(estilo)
     cards["nome_papel"] = base + "-papel-de-parede." + image_ext(estilo)
     return cards
+
+
+def daily_mail_image(verse, day=None):
+    """Imagem do e-mail do versículo do dia: o cartão de hoje no formato de conversa (4:5), pelo endereço curto
+    absoluto. Devolve None se o versículo não cabe num cartão só (o e-mail sai só com o texto)."""
+    estilo = daily_style(day)
+    if len(split_text(verse["text"], "retrato")) != 1:
+        return None
+    code = _daily_code(verse["id"], estilo, "retrato")
+    width, height = FORMATOS["retrato"]["size"]
+    return {"src": short_image_url(code, 1, external=True, estilo=estilo), "width": width, "height": height,
+            "nome": card_backgrounds.name(estilo)}
 
 
 # ───────────────────────── Rotas ─────────────────────────

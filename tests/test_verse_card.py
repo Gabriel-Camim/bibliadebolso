@@ -126,11 +126,11 @@ class VerseCardTest(TestCase):
         self.assertTrue(result["cartao_do_dia"]["ok"])
         self.assertEqual(result["cartao_do_dia"]["id"], verse["id"])
         # conversa e status, em todos os fundos (o versículo do dia cabe num cartão só), mais o cartão de hoje do /hoje
-        # em status e papel de parede (endereço curto, fundo desenhado do dia)
-        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS) + 2)
+        # em status e papel de parede e o do e-mail (endereço curto, fundo desenhado do dia)
+        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS) + 3)
         self.assertEqual(again["cartao_do_dia"]["novos"], 0)              # já estavam no disco
         self.assertEqual(len(self.cards()), 2 * len(verse_card.ESTILOS))
-        self.assertEqual(len(list((self.folder / "cartoes").glob("c-*"))), 2)       # o cartão de hoje (status e tela)
+        self.assertEqual(len(list((self.folder / "cartoes").glob("c-*"))), 3)       # o cartão de hoje (status, tela e o do e-mail)
         with patch("verse_card.render", side_effect=AssertionError("já estava pronto")):
             self.assertEqual(self.client.get(f"/cartao/{verse['id']}.png").status_code, 200)
 
@@ -1059,3 +1059,54 @@ class DailyCardTest(TestCase):
             from core import get_db
             funnel = metrics.card_funnel(get_db())
         self.assertGreaterEqual(funnel["daily"].get("status", 0), 1)
+
+
+class DailyMailImageTest(TestCase):
+    """Fase 4: o e-mail do versículo do dia leva o cartão de hoje como imagem."""
+
+    def setUp(self):
+        verse_card._daily_codes.clear()
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "mail.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def test_mail_image_is_the_absolute_short_address_and_opens(self):
+        day = date(2026, 12, 22)
+        with patch("journey.today", return_value=day), self.app.test_request_context():
+            verse = journey.daily_verse(day)
+            image = verse_card.daily_mail_image(verse, day)
+        self.assertTrue(image["src"].startswith("https://bibliadebolso.com/c/"))
+        self.assertEqual((image["width"], image["height"]), verse_card.FORMATOS["retrato"]["size"])
+        response = self.client.get(image["src"].removeprefix("https://bibliadebolso.com"))
+        self.assertEqual(response.status_code, 200)
+
+    def test_html_escapes_the_verse_and_keeps_the_text_version(self):
+        import verse_mail
+        verse = {"id": 1, "text": 'Amor <b>"puro"</b> & paz', "reference": "Teste 1:1"}
+        image = {"src": "https://bibliadebolso.com/c/ABCDE.png?parte=1&v=1", "width": 1080, "height": 1350}
+        subject, text, html = verse_mail.compose({"name": "Ana<x> Souza"}, verse, "tok", "https://bibliadebolso.com", image)
+        self.assertNotIn("<b>", html)
+        self.assertIn("&lt;b&gt;", html)
+        self.assertIn("Ana&lt;x&gt;, o versículo", html)
+        self.assertIn("?parte=1&amp;v=1", html)
+        self.assertIn('Amor <b>"puro"</b> & paz', text)
+        self.assertIsNone(verse_mail.compose({"name": "Ana"}, verse, "tok", "https://x", None)[2])   # sem imagem, só texto
+
+    def test_mail_goes_as_text_when_the_card_fails(self):
+        import verse_mail
+        with self.app.test_request_context(), patch("verse_card.daily_mail_image", side_effect=OSError("sem fonte")):
+            self.assertIsNone(verse_mail._mail_image({"id": PSALM_23_1, "text": "x"}, date(2026, 12, 22)))
+
+    def test_resend_gets_html_only_when_there_is_one(self):
+        import social_mail
+        calls = []
+
+        class Answer:
+            status_code = 200
+        env = {"RESEND_API_KEY": "k", "PASSWORD_EMAIL_FROM": "a@b.test"}
+        with patch.dict(os.environ, env), patch("requests.post", side_effect=lambda *a, **k: calls.append(k["json"]) or Answer()):
+            self.assertTrue(social_mail._send("x@y.test", "s", "t", "https://u"))
+            self.assertTrue(social_mail._send("x@y.test", "s", "t", "https://u", "<p>oi</p>"))
+        self.assertNotIn("html", calls[0])
+        self.assertEqual((calls[1]["html"], calls[1]["text"]), ("<p>oi</p>", "t"))
