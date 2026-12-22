@@ -37,6 +37,7 @@ bp = Blueprint("fund_notices", __name__)
 
 MARKS = (25, 50, 75)
 FINAL_DAYS = 3
+FINAL_BATCH = 200          # campanhas por rodada do agendador; as já tratadas saem da consulta
 DIGEST_HOUR = 7          # o resumo de ontem sai a partir das 7:00 de Brasília
 SOURCES = ("marcou", "doou", "orou")
 
@@ -326,9 +327,13 @@ def tick(db, now=None):
     today = datetime.fromtimestamp(now, fundraising.BRT).date()
     out = {"reta_final": 0, "resumos": 0}
     end = (today + timedelta(days=FINAL_DAYS)).isoformat()
-    for camp in db.execute("SELECT * FROM fund_campaigns WHERE status='aberta' AND ends_on=? LIMIT 200", (end,)).fetchall():
+    for camp in db.execute("""SELECT * FROM fund_campaigns c WHERE status='aberta' AND ends_on=?
+                              AND NOT EXISTS (SELECT 1 FROM fund_notice_log l WHERE l.campaign_id=c.id AND l.key='reta_final')
+                              ORDER BY id LIMIT ?""", (end, FINAL_BATCH)).fetchall():
         camp = dict(camp)
         if camp["goal_cents"] and fund_give.totals(db, camp["id"])["cents"] >= camp["goal_cents"]:
+            with db:                     # meta alcançada: sem reta final, e a campanha sai das próximas rodadas
+                _once(db, camp, "reta_final", now)
             continue
         with db:
             if not _once(db, camp, "reta_final", now):

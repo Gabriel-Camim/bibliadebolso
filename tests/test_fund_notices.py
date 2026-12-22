@@ -6,6 +6,7 @@ meta e marcos, reta final, resumo do dia, o sino do fluxo de assinatura e da lib
 Campanhas do e-mail. Ana é a responsável pela página; Beto, da equipe com arrecadação e tesouraria. Stripe simulada.
 """
 import time
+from unittest.mock import patch
 from datetime import datetime, timedelta
 
 import fund_campaigns as fcamp
@@ -299,6 +300,26 @@ class GoalTest(NoticeBase):
         self.run_sql("UPDATE fund_campaigns SET ends_on=? WHERE id=?", (end, cid))
         self.ftick(now)
         self.assertEqual(self.notices("campanha_reta_final"), [])
+
+    def test_final_stretch_reaches_every_campaign_past_the_batch(self):
+        """Com mais campanhas no mesmo dia do que cabem numa rodada, as já tratadas (inclusive as que bateram a meta) saem da
+        consulta e as seguintes recebem na rodada depois."""
+        full = self.opened()
+        self.run_sql("UPDATE fund_campaigns SET goal_cents=1000 WHERE id=?", (full,))
+        self.paid(full, valor="2000")
+        with patch.object(type(self), "ready_church", lambda s: None):     # a mesma igreja, já pronta
+            other = self.opened()
+        marta = self.person("Marta Silva")
+        self.client(marta).post(f"/campanhas/{other}/acompanhar", data={"csrf_token": "tok"})
+        now = int(time.time())
+        end = (datetime.fromtimestamp(now, fr.BRT).date() + timedelta(days=3)).isoformat()
+        self.run_sql("UPDATE fund_campaigns SET ends_on=? WHERE id IN (?,?)", (end, full, other))
+        with patch.object(fn, "FINAL_BATCH", 1):
+            self.assertEqual(self.ftick(now)["reta_final"], 0)          # a que bateu a meta ocupa a rodada e sai da fila
+            self.assertEqual(self.ftick(now + 60)["reta_final"], 1)
+            self.assertEqual(self.ftick(now + 120)["reta_final"], 0)
+        self.assertEqual(self.told("campanha_reta_final", other), [marta])
+        self.assertEqual(self.notices("campanha_reta_final") and self.told("campanha_reta_final", full), [])
 
     def test_daily_summary_for_the_treasury(self):
         cid = self.opened()
