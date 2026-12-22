@@ -300,7 +300,7 @@ def require_cron_token():
 
 # Rotas que recebem arquivo maior que o teto geral (MAX_CONTENT_LENGTH, 1 MB). A folga cobre o
 # envelope do formulário (campos, cabeçalhos das partes) além do próprio arquivo.
-UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024}
+UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024, "fund_campaigns.step": 48 * 1024 * 1024 + 64 * 1024}
 
 
 def protect_forms():

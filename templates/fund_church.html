@@ -46,6 +46,23 @@
     {% endif %}
   </section>
 
+  {% if campaigns is not none %}
+  <section class="fs-part" id="campanhas" aria-labelledby="h-camp">
+    <header><h2 id="h-camp">Campanhas</h2>
+      <p>Você pode preparar o rascunho antes de a lista acima ficar pronta. A campanha só vai para assinatura com tudo pronto.</p></header>
+    {% if campaigns %}<ul class="fs-camps">
+      {% for cp in campaigns %}<li class="fs-camp">
+        {% if cp.cover %}<img src="{{ cp.cover }}" alt="" loading="lazy">{% else %}<span class="fs-camp-noimg" aria-hidden="true"></span>{% endif %}
+        <div><a href="{{ url_for('fund_campaigns.start', cid=cp.id) }}"><b>{{ cp.title or 'Campanha sem título' }}</b></a>
+          <small>{% if cp.is_ready %}Pronta para assinatura{% elif cp.status == 'rascunho' %}Rascunho · {{ cp.steps_n }} de 7 etapas{% else %}{{ cp.status|capitalize }}{% endif %}</small>
+          {% if cp.saved %}<small>{{ cp.saved }}</small>{% endif %}</div></li>
+      {% endfor %}</ul>
+    {% else %}<p class="help">Nenhuma campanha ainda.</p>{% endif %}
+    {% if draft_block %}<p class="fs-note warn">{{ fsi('alert') }}<span>{{ draft_block }}</span></p>
+    {% else %}<form method="post" action="{{ url_for('fund_campaigns.new', slug=g.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn">Começar uma campanha</button></form>{% endif %}
+  </section>
+  {% endif %}
+
   {% if stripe.key != 'sem_conta' %}
   <section class="fs-part" id="stripe" aria-labelledby="h-stripe">
     <header><h2 id="h-stripe">Conta de recebimento na Stripe</h2>

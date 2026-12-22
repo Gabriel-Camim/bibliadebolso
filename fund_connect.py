@@ -518,7 +518,21 @@ def church_home(slug):
         admin_view=_is_owner(user) and g["owner_id"] != user["id"], module_open=fundraising.is_open(db),
         resp_name=first_name(owner["owner_name"] if owner else "") or "o responsável",
         done=sum(1 for i in items if i["ok"]), mode_text=MODES[charge_mode(acc)], can_remind=_can_remind(db, g, user),
-        stripe=items[-1]["state"], when=fund_sign.when))
+        stripe=items[-1]["state"], when=fund_sign.when, **_campaigns_ctx(db, g, user)))
+
+
+def _campaigns_ctx(db, g, user):
+    """Rascunhos e campanhas da igreja, para a equipe que cria (etapa 5)."""
+    import fund_campaigns as fcamp
+    if not fcamp.can_edit(db, g, user):
+        return {"campaigns": None, "draft_block": ""}
+    rows = []
+    for camp in fcamp.church_campaigns(db, g["id"]):
+        cover = db.execute("SELECT id FROM fund_photos WHERE campaign_id=? AND role='capa'", (camp["id"],)).fetchone()
+        save = fcamp.last_save(db, camp["id"])
+        rows.append(dict(camp, cover=url_for("fund_campaigns.photo", cid=camp["id"], pid=cover["id"]) + "?v=mini" if cover else None,
+                         saved=fcamp.saved_text(save, user), steps_n=len(camp["done"] - {0})))
+    return {"campaigns": rows, "draft_block": fcamp.new_draft_block(db, g)}
 
 
 def _can_remind(db, g, user):
@@ -540,6 +554,9 @@ def church_remind(slug):
     if not _can_view(db, g, user) or g["owner_id"] == user["id"] or _is_owner(user):
         abort(404)
     back = url_for("fund_connect.church_home", slug=slug)
+    volta = request.form.get("volta", "")
+    if re.fullmatch(r"/campanhas/\d+/criar/\d", volta):        # o botão "Avisar" do assistente volta para a etapa
+        back = volta
     if not _can_remind(db, g, user):
         flash("O responsável já foi lembrado nas últimas 24 horas.")
         return redirect(back, code=303)
