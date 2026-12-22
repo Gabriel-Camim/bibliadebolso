@@ -75,6 +75,8 @@ import tutorial
 import verse_quality
 import verse_card
 import card_art          # acervo de fundos dos cartões (rotas no blueprint do cartão)
+import render_gate
+render_gate.tune()        # menos áreas de memória do malloc: o servidor tem 512 MB e 16 threads
 
 
 CONSENT_COOKIE = "biblia_cookies"          # escolha de cookies (essencial): "essential" ou "preferences"
