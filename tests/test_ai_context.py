@@ -180,7 +180,7 @@ class SeoTest(AiContextTest):
         genesis, psalm = description("/biblia/GEN/1"), description("/biblia/PSA/23")
         self.assertIn("Gênesis 1", genesis)
         self.assertIn("No princípio", genesis)
-        self.assertIn("Salmos 23", psalm)
+        self.assertIn("Salmo 23", psalm)
         self.assertNotEqual(genesis, psalm)
         self.assertLess(len(genesis), 200)
         self.assertIn("João 3:16", description("/biblia/JHN/3?versiculo=16"))

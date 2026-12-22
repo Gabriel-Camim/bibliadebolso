@@ -49,6 +49,9 @@ def sitemap():
     from journey_content import MOODS
     for mood in MOODS:
         paths.append(url_for("journey.mood", slug=mood[0]))
+    from journey_content import THEMES
+    paths.append(url_for("journey.themes"))
+    paths.extend(url_for("journey.theme", slug=theme[0]) for theme in THEMES)
     # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
     # Um capítulo longo ocupa várias aberturas de livro; cada abertura tem o seu endereço canônico (o mesmo que a
     # página declara), senão só os primeiros versículos de cada capítulo chegam ao Google.

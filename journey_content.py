@@ -57,6 +57,33 @@ MOODS = (
      (("HEB", 11, 1), ("MRK", 9, 24), ("LAM", 3, 22), ("ROM", 8, 28), ("ROM", 15, 13))),
 )
 MOOD_BY_SLUG = {mood[0]: mood for mood in MOODS}
+# Como as pessoas procuram cada sentimento no Google. Vira o título e o cabeçalho da página do humor.
+MOOD_SEARCH_TITLES = {
+    "ansioso": "Versículos sobre ansiedade",
+    "cansado": "Versículos sobre cansaço e descanso",
+    "com-medo": "Versículos sobre medo",
+    "sem-rumo": "Versículos sobre direção de Deus",
+    "grato": "Versículos de gratidão",
+    "alegre": "Versículos sobre alegria",
+    "sozinho": "Versículos sobre solidão",
+    "de-luto": "Versículos de consolo no luto",
+    "com-raiva": "Versículos sobre raiva",
+    "culpado": "Versículos sobre perdão e culpa",
+    "sem-forcas": "Versículos de força",
+    "com-duvida": "Versículos para momentos de dúvida",
+}
+
+# Páginas por tema em /versiculos-sobre/<slug>: (slug, título, frase curta, introdução, referências).
+# Começa pelo Ano Novo; cada tema novo entra aqui e já vai para o mapa do site.
+THEMES = (
+    ("ano-novo", "Versículos para o Ano Novo", "Um ano começa com misericórdias novas.",
+     "Estas passagens falam de recomeço, de planos entregues a Deus e da bênção para o tempo que vem. "
+     "Servem para ler na virada, mandar a quem você ama ou guardar para a primeira manhã do ano.",
+     (("LAM", 3, 22), ("LAM", 3, 23), ("ISA", 43, 18), ("ISA", 43, 19), ("2CO", 5, 17), ("PHP", 3, 13),
+      ("PHP", 3, 14), ("PSA", 65, 11), ("PSA", 90, 12), ("PRO", 16, 3), ("JER", 29, 11), ("ISA", 40, 31),
+      ("NUM", 6, 24), ("NUM", 6, 25), ("NUM", 6, 26))),
+)
+THEME_BY_SLUG = {theme[0]: theme for theme in THEMES}
 
 # Uma oração guiada por dia da semana (segunda = 0). Textos curtos para ler em voz alta.
 PRAYERS = (

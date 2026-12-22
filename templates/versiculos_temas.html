@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Versículos por tema · bibliadebolso.com{% endblock %}
+{% block description %}Versículos da Bíblia por tema para ler, ouvir e compartilhar: Ano Novo, ansiedade, medo, gratidão, luto, força e mais.{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Versículos por tema</h1>
+  <p>Escolha um tema e leia, ouça ou compartilhe os versículos.</p></div></div>
+<nav class="mood-themes" aria-label="Temas"><h2>Temas</h2><ul>{% for t in themes %}<li><a href="{{ url_for('journey.theme', slug=t[0]) }}">{{ t[1] }}</a></li>{% endfor %}</ul></nav>
+<nav class="mood-themes" aria-label="Sentimentos"><h2>Para cada sentimento</h2><ul>{% for slug, title in feelings %}<li><a href="{{ url_for('journey.mood', slug=slug) }}">{{ title }}</a></li>{% endfor %}</ul></nav>
+{% endblock %}
