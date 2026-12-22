@@ -570,10 +570,19 @@ def body_of(pol):
     return {k: pol[k] for k in list(FIELD) + ["categories"]}
 
 
-def save_version(db, user, draft, note):
-    """Grava uma versão nova (dentro de uma transação). Devolve o número."""
-    cur = db.execute("INSERT INTO fund_policy_versions(body_json,created_by,created,note) VALUES(?,?,?,?)",
-                     (json.dumps(body_of(draft), ensure_ascii=False, sort_keys=True), user["id"] if user else None, _now(), note))
+def save_version(db, user, draft, note, base=None):
+    """Grava uma versão nova (dentro de uma transação). Devolve o número, ou None se outra gravação entrou depois de `base`.
+
+    A conferência e a gravação são um só comando: duas abas salvando juntas não passam as duas pela mesma versão base."""
+    body = json.dumps(body_of(draft), ensure_ascii=False, sort_keys=True)
+    by, now = (user["id"] if user else None), _now()
+    if base is None:
+        cur = db.execute("INSERT INTO fund_policy_versions(body_json,created_by,created,note) VALUES(?,?,?,?)", (body, by, now, note))
+    else:
+        cur = db.execute("""INSERT INTO fund_policy_versions(body_json,created_by,created,note)
+                            SELECT ?,?,?,? WHERE (SELECT COALESCE(MAX(id),0) FROM fund_policy_versions)=?""", (body, by, now, note, base))
+        if not cur.rowcount:
+            return None
     audit(db, user, "politica_versao", {"version": cur.lastrowid, "note": note})
     _forget()
     return cur.lastrowid
@@ -752,7 +761,14 @@ def admin_policies():
                 errors["_note"] = "Escreva o que mudou e por quê. Vai para o histórico."
             else:
                 with db:
-                    number = save_version(db, user, draft, note)
+                    number = save_version(db, user, draft, note, base=current["version"] if base is None else base)
+                if number is None:
+                    _forget()
+                    current = policy(db)
+                    errors["_base"] = (f"Outra gravação entrou enquanto você editava (agora a versão em vigor é a {current['version']}). "
+                                       "Confira as mudanças de novo antes de salvar.")
+                    ctx = _context(db, current, draft, raw, errors, request.form, note)
+                    return render_template("admin_fund_policies.html", **ctx), 422
                 flash(f"Versão {number} salva. Vale para as campanhas enviadas para assinatura daqui em diante.")
                 return redirect(url_for("fundraising.admin_policies"), code=303)
         ctx = _context(db, current, draft, raw, errors, request.form, note)
