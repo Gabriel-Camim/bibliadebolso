@@ -19,7 +19,10 @@
   const origin = document.body.dataset.publicOrigin || location.origin;
   const STEPS = ["Escolhendo o fundo…", "Ajustando as letras…", "Dando o acabamento…"];
   const state = {estilo: root.dataset.estilo, formato: root.dataset.formato, parte: 1, partes: Number(root.dataset.partes) || 1,
-                 code: root.dataset.code || ""};
+                 code: root.dataset.code || "", ext: root.dataset.ext || "png"};
+  const variation = root.querySelector("[data-card-variation]");
+  const variationN = root.querySelector("[data-card-variation-n]");
+  const variations = Number(root.dataset.variacoes) || 12;
   const codes = new Map();                       // escolha (fundo|formato) -> código curto já pedido nesta página
   if (state.code) codes.set(`${state.estilo}|${state.formato}`, state.code);
   let run = 0;
@@ -40,8 +43,8 @@
   // Com código: a imagem com o endereço curto no rodapé. Sem (robô ou falha): a do gerador, na mesma ordem do
   // verse_card.image_url, para a Cloudflare guardar um endereço só por cartão.
   const src = (parte = state.parte) => state.code
-    ? `/c/${state.code}.png?parte=${parte}&v=${root.dataset.versao}`
-    : `${root.dataset.base}?estilo=${state.estilo}&formato=${state.formato}&parte=${parte}&v=${root.dataset.versao}`;
+    ? `/c/${state.code}.${state.ext}?parte=${parte}&v=${root.dataset.versao}`
+    : `${root.dataset.base}.${state.ext}?estilo=${state.estilo}&formato=${state.formato}&parte=${parte}&v=${root.dataset.versao}`;
   async function recipe() {
     if (!root.dataset.code) return "";           // a página veio sem código (robô): não cria receitas
     const key = `${state.estilo}|${state.formato}`;
@@ -61,7 +64,7 @@
     let name = root.dataset.name;
     if (state.formato !== "retrato") name += "-" + state.formato;
     if (state.partes > 1) name += `-${parte}de${state.partes}`;
-    return name + ".png";
+    return name + "." + state.ext;
   };
   const loaded = () => new Promise(resolve => {
     if (img.complete && img.naturalWidth) return resolve(true);
@@ -83,7 +86,8 @@
         return res.blob();
       }));
       if (key !== sources().join("|")) return [];          // a pessoa trocou o cartão enquanto baixava
-      files = blobs.map((blob, i) => new File([blob], fileName(i + 1), {type: "image/png"}));
+      const type = state.ext === "jpg" ? "image/jpeg" : "image/png";
+      files = blobs.map((blob, i) => new File([blob], fileName(i + 1), {type}));
       filesKey = key;
     } catch { files = []; filesKey = ""; }
     return files;
@@ -164,10 +168,32 @@
     event.preventDefault();
     if (link.getAttribute("aria-current") === "true") return;
     pick("[data-card-style]", link);
-    state.estilo = link.dataset.cardStyle;
-    track("fundo", state.estilo);
+    chooseStyle(link);
     show(900, true);
   }));
+
+  // Fundo escolhido: guarda o formato do arquivo e mostra "Outra variação" só para os desenhados.
+  function chooseStyle(link) {
+    state.estilo = link.dataset.cardStyle;
+    state.ext = link.dataset.ext || "png";
+    track("fundo", state.estilo);
+    const drawn = /^([a-z]+)-(\d+)$/.exec(state.estilo);
+    variation.hidden = !drawn;
+    if (drawn) variationN.textContent = `Variação ${drawn[2]} de ${variations}`;
+  }
+
+  root.querySelector("[data-card-next]").addEventListener("click", () => {
+    const link = root.querySelector('[data-card-style][aria-current="true"]');
+    const drawn = link && /^([a-z]+)-(\d+)$/.exec(link.dataset.cardStyle);
+    if (!drawn) return;
+    const next = Number(drawn[2]) % variations + 1;
+    link.dataset.cardStyle = `${drawn[1]}-${next}`;
+    const page = new URL(link.href, location.origin);
+    page.searchParams.set("estilo", link.dataset.cardStyle);
+    link.href = page.pathname + page.search;
+    chooseStyle(link);
+    show(700, true);
+  });
 
   root.querySelectorAll("[data-card-format]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();

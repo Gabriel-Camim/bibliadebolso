@@ -3,7 +3,7 @@
 {% block description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}). Crie um cartão com este versículo para mandar no WhatsApp ou postar no status.{% endblock %}
 {% block og_description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}){% endblock %}
 {% block og_image %}{{ og_image }}{% endblock %}
-{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/png">
+{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/{{ 'jpeg' if og_image.split('?')[0].endswith('.jpg') else 'png' }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='cartao.css') }}">
 {# Marca a página antes da primeira pintura: com JavaScript, a imagem só aparece depois do "gerando". #}
 <script nonce="{{ csp_nonce() }}">document.documentElement.classList.add("cg-js");</script>{% endblock %}
@@ -13,7 +13,8 @@
   <p>Uma imagem pronta para mandar no WhatsApp, postar no status ou guardar no celular.</p></div></div>
 
 <div class="cg" data-card-gen data-base="{{ image_base }}" data-versao="{{ versao }}" data-estilo="{{ estilo }}" data-formato="{{ formato }}"
-     data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}">
+     data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
+     data-variacoes="{{ variacoes }}">
   <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
@@ -48,13 +49,21 @@
 
   <nav class="cg-styles" aria-label="Fundo do cartão">
     <p class="cg-styles-label">Fundo</p>
+    {% for title, group in style_groups %}
+    <p class="cg-group">{{ title }}</p>
     <ul>
-      {% for s in styles %}
-      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug, formato=formato if formato != 'retrato' else None) }}" rel="nofollow" data-card-style="{{ s.slug }}"
+      {% for s in group %}
+      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug, formato=formato if formato != 'retrato' else None) }}" rel="nofollow"
+             data-card-style="{{ s.slug }}" data-ext="{{ s.ext }}" {% if s.familia %}data-familia="{{ s.familia }}"{% endif %}
              {% if s.slug == estilo %}aria-current="true"{% endif %}>
-        <span class="cg-swatch" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+        <span class="cg-swatch{% if s.familia %} cg-swatch-drawn{% endif %}" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
       {% endfor %}
     </ul>
+    {% endfor %}
+    <p class="cg-variation" data-card-variation {% if not variacao %}hidden{% endif %}>
+      <button type="button" class="button secondary small" data-card-next>Outra variação</button>
+      <span class="cg-variation-n" data-card-variation-n>{% if variacao %}Variação {{ variacao }} de {{ variacoes }}{% endif %}</span></p>
+    <p class="cg-note">Em qualquer fundo a letra fica legível: quando precisa, o cartão ganha um véu suave atrás do texto.</p>
   </nav>
 
   <div class="cg-side">

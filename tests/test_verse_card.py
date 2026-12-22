@@ -465,3 +465,94 @@ class ShortAddressTest(TestCase):
             self.page("?estilo=sepia")
             self.assertEqual(verse_card.purge_recipes(), 1)
             self.assertEqual(db.execute("SELECT count(*) FROM card_recipes").fetchone()[0], 1)
+
+
+class CardBackgroundsTest(TestCase):
+    """Fase 2 do plano dos cartões: cores, fundos desenhados com variações e a guarda de leitura (4,5:1)."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "fundos.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+
+    def test_cache_limit_counts_jpeg_cards_too(self):
+        import os, tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for i, ext in enumerate(["png", "jpg", "jpg", "png", "jpg"]):
+                path = folder / f"{i}.{ext}"
+                path.write_bytes(b"x")
+                os.utime(path, (1000 + i, 1000 + i))
+            with mock.patch.object(verse_card, "MAX_FILES", 2), mock.patch.object(verse_card.random, "random", return_value=0):
+                verse_card._prune(folder)
+            self.assertEqual(sorted(p.name for p in folder.iterdir()), ["3.png", "4.jpg"])
+    def test_style_names_are_checked(self):
+        import card_backgrounds as cb
+        self.assertEqual(verse_card.style_or_default("cor-vinho"), "cor-vinho")
+        self.assertEqual(verse_card.style_or_default("COLINAS-12"), "colinas-12")
+        for bad in ("colinas-13", "colinas-0", "cor-rosa", "vitral-2", "colinas-1; drop", "../x"):
+            self.assertEqual(verse_card.style_or_default(bad), verse_card.PADRAO, bad)
+        self.assertEqual(verse_card.image_ext("luzes-3"), "jpg")
+        self.assertEqual(verse_card.image_ext("cor-mar"), "png")
+        self.assertEqual(verse_card.image_ext("noite"), "png")
+        self.assertEqual(cb.name("belem-4"), "Céu de Belém · variação 4")
+
+    def test_guard_keeps_every_background_readable(self):
+        import card_backgrounds as cb
+        size = (1080, 1920)
+        boxes = {"ink": (200, 700, 880, 1000), "ref": (380, 1370, 700, 1430), "muted": (300, 1505, 780, 1555)}
+        slugs = [f"cor-{key}" for key in cb.CORES] + [f"{key}-{n}" for key in cb.FAMILIAS for n in (1, 7)]
+        for slug in slugs:
+            image, colors, veil = cb.guard(cb.background(slug, size), boxes)
+            light = colors["ink"] == cb.LIGHT_INK["ink"]
+            for key, box in boxes.items():
+                self.assertGreaterEqual(cb.contrast(colors[key], cb._worst(image, box, light)), cb.TARGET, (slug, key, veil))
+
+    def test_same_variation_is_the_same_image_and_another_one_differs(self):
+        import card_backgrounds as cb
+        a = cb.background("colinas-3", (540, 675)).tobytes()
+        self.assertEqual(a, cb.background("colinas-3", (540, 675)).tobytes())
+        self.assertNotEqual(a, cb.background("colinas-4", (540, 675)).tobytes())
+
+    def test_drawn_backgrounds_are_jpeg_and_colors_png(self):
+        drawn = self.client.get(f"/cartao/{PSALM_23_1}.jpg?estilo=luz-2&formato=status&parte=1&v={verse_card.VERSAO}")
+        self.assertEqual(drawn.status_code, 200)
+        self.assertEqual(drawn.mimetype, "image/jpeg")
+        image = Image.open(BytesIO(drawn.data))
+        self.assertEqual((image.format, image.size), ("JPEG", (1080, 1920)))
+        self.assertLess(len(drawn.data), 400 * 1024)
+        color = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=cor-mar&parte=1&v={verse_card.VERSAO}")
+        self.assertEqual((color.status_code, color.mimetype), (200, "image/png"))
+        # um endereço só por cartão: a extensão errada não serve a imagem
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=luz-2").status_code, 404)
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.jpg?estilo=noite").status_code, 404)
+
+    def test_page_groups_backgrounds_and_offers_another_variation(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}?estilo=belem-3&formato=status", headers=self.BROWSER).get_data(as_text=True)
+        for title in ("Do site", "Cores", "Desenhados"):
+            self.assertIn(f'<p class="cg-group">{title}</p>', html)
+        self.assertIn('data-card-style="belem-3" data-ext="jpg" data-familia="belem"', html)
+        self.assertIn('data-card-style="colinas-1"', html)
+        self.assertIn("Variação 3 de 12", html)
+        self.assertNotRegex(html, r"data-card-variation\s+hidden")
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        self.assertIn(f'src="/c/{code}.jpg?parte=1&amp;v={verse_card.VERSAO}"', html)
+        self.assertIn('download="cartao-psa-23-1-status.jpg"', html)
+        image = self.client.get(f"/c/{code}.jpg?parte=1&v={verse_card.VERSAO}")
+        self.assertEqual((image.status_code, image.mimetype), (200, "image/jpeg"))
+        self.assertEqual(self.client.get(f"/c/{code}.png?parte=1").status_code, 404)
+        classic = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertRegex(classic, r"data-card-variation\s+hidden")
+
+    def test_recipe_for_a_drawn_background_points_to_jpeg(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        token = re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)
+        reply = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "aurora-5", "formato": "retrato"},
+                                 headers={"X-CSRF-Token": token})
+        self.assertTrue(reply.json["imagens"][0].startswith(f"/c/{reply.json['codigo']}.jpg?"))

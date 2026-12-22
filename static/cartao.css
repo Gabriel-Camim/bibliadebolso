@@ -82,3 +82,13 @@
   .cg-received .cg-received-cards {grid-column:1;grid-row:1}
   .cg-received .cg-side {grid-column:2;grid-row:1;align-self:center}
 }
+
+/* Fundos em grupos (do site, cores, desenhados) e "Outra variação" */
+.cg-group {margin:.7rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.cg-styles .cg-group:first-of-type {margin-top:0}
+.cg-swatch-drawn {background:radial-gradient(circle at 30% 30%,var(--sw2) 0 22%,transparent 46%),linear-gradient(160deg,var(--sw1),var(--sw2))}
+.cg-variation {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.8rem 0 0}
+.cg-variation[hidden] {display:none}
+.cg-variation .button {min-height:2.75rem}
+.cg-variation-n {color:var(--muted);font-size:.9rem}
+.cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}
