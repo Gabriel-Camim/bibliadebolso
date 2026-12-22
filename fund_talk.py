@@ -22,6 +22,11 @@ O que existe nesta etapa
     verdade: apagar, denunciar (social.flag), esconder sozinho com 3 denúncias, fila da equipe, menções com link
     (timeline.rich) e aviso a quem foi mencionado. Amém em cada comentário (fund_comment_amens) e "Responder", que põe o
     @ da pessoa no campo.
+  - A lista de comentários mostra os COMMENT_PAGE mais novos (do mais antigo para o mais novo) e "Ver comentários
+    anteriores": sem script, ?comentarios_antes=<id>; com script, GET /campanhas/<id>/comentarios?antes=<id>. Os que
+    esperam aprovação ficam numa lista à parte, fora da paginação, para a equipe (todos) e para quem escreveu (os seus).
+  - Links de um item: ?oracao=<id> e ?comentario=<id> (compartilhar, denúncia, voltas dos formulários) trazem o item no
+    alto da lista quando ele não está entre os primeiros, com a mesma regra de quem vê o quê.
   - A equipe desliga os comentários ou passa a aprovar cada um (fund_talk.comments). Isso fica fora do conteúdo assinado
     (fund_states.content): é moderação, não muda o termo. O valor inicial vem do assistente (talk_on, comments_review).
     Com talk_on desligado no assistente, a página não mostra orações nem comentários.
@@ -54,7 +59,8 @@ COMMENT_MAX = 500
 PER_HOUR = 10             # orações (e, à parte, comentários de campanha) por pessoa por hora
 PAGE = 10                 # orações por vez na página
 ALL_PRAYERS = 100         # ?oracoes=todas, o "Ver mais" sem script
-COMMENTS_SHOWN = 100
+COMMENT_PAGE = 30         # comentários por vez: os mais novos; "Ver comentários anteriores" traz os de antes
+WAITING_SHOWN = 200       # comentários que esperam aprovação, numa lista à parte (os mais antigos primeiro)
 LIVE = ("aberta", "pausada", "encerrada", "concluida")     # a seção aparece
 WRITE = ("aberta", "pausada", "encerrada")                 # dá para orar e comentar
 COMMENT_MODES = {"abertos": "Abertos", "aprovacao": "Cada comentário passa pela igreja antes de aparecer", "desligados": "Desligados"}
@@ -241,11 +247,11 @@ def report_link(db, kind, target_id):
     if kind == REPORT_KIND:
         row = db.execute("""SELECT c.id, c.slug, c.title FROM fund_prayers p JOIN fund_campaigns c ON c.id=p.campaign_id WHERE p.id=?""",
                          (target_id,)).fetchone()
-        return f"{fund_page.path_of(row)}#oracao-{target_id}" if row else None
+        return f"{fund_page.path_of(row)}?oracao={target_id}#oracao-{target_id}" if row else None
     if kind == "comment":
         row = db.execute("""SELECT f.id, f.slug, f.title FROM post_comments c JOIN fund_talk t ON t.anchor_post_id=c.post_id
                             JOIN fund_campaigns f ON f.id=t.campaign_id WHERE c.id=?""", (target_id,)).fetchone()
-        return f"{fund_page.path_of(row)}?aba=comentarios#comentario-{target_id}" if row else None
+        return f"{fund_page.path_of(row)}?aba=comentarios&comentario={target_id}#comentario-{target_id}" if row else None
     return None
 
 
@@ -282,25 +288,76 @@ def prayers(db, camp, uid, mod, before=None, limit=PAGE):
     return [dict(r) for r in db.execute(sql + " ORDER BY p.id DESC LIMIT ?", (*args, limit))]
 
 
-def comments(db, anchor, uid, mod):
-    """Os comentários do post âncora, do mais antigo para o mais novo. O que espera aprovação aparece para quem escreveu e
-    para a equipe."""
-    if not anchor:
-        return []
+def prayer_for(db, camp, uid, mod, pid):
+    """Uma oração pelo id (o link compartilhado, ?oracao=<id>), com a mesma regra da lista: oculta e "só a igreja" só para
+    quem pode ver. None quando a pessoa não vê."""
+    if not pid:
+        return None
+    row = db.execute(PRAYER_SELECT + " WHERE " + _prayer_filter(mod) + " AND p.id=?", (uid, *_prayer_args(camp["id"], uid, mod), pid)).fetchone()
+    return dict(row) if row else None
+
+
+COMMENT_SELECT = """SELECT c.id, c.user_id, c.body, c.created, c.hidden, COALESCE(NULLIF(pr.display_name,''), u.name) AS name,
+                           pr.handle, pr.avatar_version AS av,
+                           (SELECT count(*) FROM fund_comment_amens a WHERE a.comment_id=c.id) AS amens,
+                           EXISTS (SELECT 1 FROM fund_comment_amens a WHERE a.comment_id=c.id AND a.user_id=?) AS mine
+                    FROM post_comments c JOIN users u ON u.id=c.user_id AND u.disabled=0 LEFT JOIN user_profiles pr ON pr.user_id=c.user_id"""
+
+
+def _rich(rows):
     import timeline
-    waiting = "1" if mod else "c.user_id=?"
-    rows = db.execute(f"""SELECT c.id, c.user_id, c.body, c.created, c.hidden, COALESCE(NULLIF(pr.display_name,''), u.name) AS name,
-                                 pr.handle, pr.avatar_version AS av,
-                                 (SELECT count(*) FROM fund_comment_amens a WHERE a.comment_id=c.id) AS amens,
-                                 EXISTS (SELECT 1 FROM fund_comment_amens a WHERE a.comment_id=c.id AND a.user_id=?) AS mine
-                          FROM post_comments c JOIN users u ON u.id=c.user_id AND u.disabled=0 LEFT JOIN user_profiles pr ON pr.user_id=c.user_id
-                          WHERE c.post_id=? AND (c.hidden=0 OR (c.hidden={WAITING} AND {waiting})) AND {_not_blocked('c')}
-                          ORDER BY c.id LIMIT {COMMENTS_SHOWN}""", (uid, anchor, *([] if mod else [uid]), uid, uid)).fetchall()
     return [dict(r, html=timeline.rich(r["body"])) for r in rows]
 
 
+def comments(db, anchor, uid, before=None, limit=COMMENT_PAGE):
+    """Os comentários que aparecem, em páginas a partir dos mais novos: (lista do mais antigo para o mais novo, há
+    anteriores). before: só os de id menor (o "Ver comentários anteriores"). Os que esperam aprovação ficam em waiting()."""
+    if not anchor:
+        return [], False
+    sql = COMMENT_SELECT + f" WHERE c.post_id=? AND c.hidden=0 AND {_not_blocked('c')}"
+    args = [uid, anchor, uid, uid]
+    if before:
+        sql += " AND c.id<?"
+        args.append(before)
+    rows = db.execute(sql + " ORDER BY c.id DESC LIMIT ?", (*args, limit + 1)).fetchall()
+    return _rich(reversed(rows[:limit])), len(rows) > limit
+
+
+def waiting(db, anchor, uid, mod):
+    """Os comentários que esperam a aprovação da igreja, à parte da lista paginada para nunca sumirem: a equipe vê todos
+    (até WAITING_SHOWN, os mais antigos primeiro); quem escreveu, os seus."""
+    if not anchor:
+        return []
+    who = "1" if mod else "c.user_id=?"
+    rows = db.execute(COMMENT_SELECT + f" WHERE c.post_id=? AND c.hidden={WAITING} AND {who} AND {_not_blocked('c')} ORDER BY c.id LIMIT ?",
+                      (uid, anchor, *([] if mod else [uid]), uid, uid, WAITING_SHOWN)).fetchall()
+    return _rich(rows)
+
+
+def comment_for(db, anchor, uid, mod, comment_id):
+    """Um comentário pelo id (o link da denúncia ou do aviso, ?comentario=<id>): o que aparece para todos; o que espera
+    aprovação para quem escreveu e a equipe; o escondido pelas denúncias só para a equipe. None quando a pessoa não vê."""
+    if not anchor or not comment_id:
+        return None
+    seen = "1" if mod else f"(c.hidden=0 OR (c.hidden={WAITING} AND c.user_id=?))"
+    row = db.execute(COMMENT_SELECT + f" WHERE c.post_id=? AND c.id=? AND {seen} AND {_not_blocked('c')}",
+                     (uid, anchor, comment_id, *([] if mod else [uid]), uid, uid)).fetchone()
+    return _rich([row])[0] if row else None
+
+
+def _int_arg(args, name):
+    try:
+        n = int(args.get(name) or 0)
+    except (TypeError, ValueError):
+        return 0
+    return n if 0 < n < 2 ** 62 else 0
+
+
 def block(db, camp, user, args, draft=None):
-    """A seção Orações e comentários da página, ou None quando ela não aparece (estado, conversa desligada no assistente)."""
+    """A seção Orações e comentários da página, ou None quando ela não aparece (estado, conversa desligada no assistente).
+    Do endereço: ?aba=comentarios, ?oracoes=todas, ?oracao=<id> (a oração do link, trazida mesmo se for antiga),
+    ?comentario=<id> (idem para um comentário), ?comentarios_antes=<id> (a página de comentários anteriores sem script)
+    e ?responder=<@>."""
     if camp["status"] not in LIVE or not camp["talk_on"]:
         return None
     uid = user["id"] if user else 0
@@ -317,18 +374,31 @@ def block(db, camp, user, args, draft=None):
                      (camp["id"], camp["id"], uid, today, *_prayer_args(camp["id"], uid, mod), conf["anchor"] or 0, conf["anchor"] or 0)).fetchone()
     show_all = (args.get("oracoes") == "todas")
     plist = prayers(db, camp, uid, mod, limit=ALL_PRAYERS if show_all else PAGE) if readable else []
+    linked_prayer = prayer_for(db, camp, uid, mod, _int_arg(args, "oracao")) if readable else None
+    if linked_prayer and any(p["id"] == linked_prayer["id"] for p in plist):
+        linked_prayer = None                     # já está na lista: o endereço só rola até ela
     off = conf["comments"] == "desligados"
-    clist = comments(db, conf["anchor"], uid, mod) if readable and (mod or not off) else []
-    tab = "comentarios" if args.get("aba") == "comentarios" or (draft or {}).get("form") == "comentario" else "oracoes"
+    shows_comments = readable and (mod or not off)
+    before = _int_arg(args, "comentarios_antes")
+    clist, older = comments(db, conf["anchor"], uid, before=before) if shows_comments else ([], False)
+    wlist = waiting(db, conf["anchor"], uid, mod) if shows_comments else []
+    asked = _int_arg(args, "comentario")
+    linked_comment = comment_for(db, conf["anchor"], uid, mod, asked) if shows_comments else None
+    if linked_comment and any(m["id"] == asked for m in clist + wlist):
+        linked_comment = None
+    cm_tab = args.get("aba") == "comentarios" or (draft or {}).get("form") == "comentario" or bool(asked or before)
+    tab = "comentarios" if cm_tab else "oracoes"
     reply = (args.get("responder") or "").strip().lower()
     reply = reply if re.fullmatch(r"[a-z0-9_]{1,24}", reply) else ""
     draft = draft or {}
     return {"mod": mod, "mode": conf["comments"], "modes": COMMENT_MODES, "off": off, "people": row["people"],
             "people_count": people_parts(row["people"])[0], "people_verb": people_parts(row["people"])[1], "prayed_today": bool(row["today"]), "readable": readable,
             "why": why, "why_text": why_text(db, user, why) if why and why not in ("conta", "idade") else "",
-            "can_write": camp["status"] in WRITE, "prayers": plist, "n_prayers": row["n_prayers"],
-            "more": max(0, row["n_prayers"] - len(plist)), "comments": clist, "n_comments": row["n_comments"],
-            "n_waiting": row["n_waiting"] if mod else 0, "tab": tab, "reasons": community.REPORT_REASONS, "uid": uid,
+            "can_write": camp["status"] in WRITE, "prayers": plist, "n_prayers": row["n_prayers"], "linked_prayer": linked_prayer,
+            "more": max(0, row["n_prayers"] - len(plist) - (1 if linked_prayer else 0)),
+            "comments": clist, "older": older, "newer": bool(before), "waiting": wlist, "linked_comment": linked_comment,
+            "n_comments": row["n_comments"], "n_waiting": row["n_waiting"] if mod else 0,
+            "waiting_cut": mod and row["n_waiting"] > len(wlist), "tab": tab, "reasons": community.REPORT_REASONS, "uid": uid,
             "draft": draft, "reply": reply, "prayer_max": PRAYER_MAX, "comment_max": COMMENT_MAX}
 
 
@@ -409,8 +479,14 @@ def _campaign(cid):
 
 
 def _path(camp, tab=None, anchor="oracoes"):
+    """O endereço de volta. Com a âncora de uma oração ou de um comentário, leva também ?oracao=<id> ou ?comentario=<id>,
+    para a página trazer o item mesmo quando ele não está entre os primeiros."""
     import fund_page
-    return fund_page.path_of(camp) + ("?aba=comentarios" if tab == "comentarios" else "") + f"#{anchor}"
+    query = ["aba=comentarios"] if tab == "comentarios" else []
+    item = re.fullmatch(r"(oracao|comentario)-(\d+)", anchor)
+    if item:
+        query.append(f"{item[1]}={item[2]}")
+    return fund_page.path_of(camp) + ("?" + "&".join(query) if query else "") + f"#{anchor}"
 
 
 def _gate(db, camp, user, back):
@@ -560,6 +636,27 @@ def prayer_page(cid):
                                                                    "can_write": camp["status"] in WRITE, "why": why_not(db, user)},
                            items=items, more=more, path=_path(camp).split("#")[0])
     out = jsonify(ok=True, html=resp, more=more, last=items[-1]["id"] if items else None)
+    out.headers["Cache-Control"] = "private, no-store"
+    return out
+
+
+@bp.get("/campanhas/<int:cid>/comentarios")
+def comment_page(cid):
+    """Comentários anteriores (o "Ver comentários anteriores" com script): só os itens, antes de ?antes=<id>."""
+    db, user, camp = _campaign(cid)
+    if not community.visible():
+        abort(404)
+    mod = moderator(db, camp, user)
+    conf = settings(db, camp)
+    off = conf["comments"] == "desligados"
+    if off and not mod:
+        abort(404)
+    uid = user["id"] if user else 0
+    items, older = comments(db, conf["anchor"], uid, before=request.args.get("antes", type=int))
+    html = render_template("_fund_talk_comments.html", c=camp, t={"mod": mod, "uid": uid, "reasons": community.REPORT_REASONS, "off": off,
+                                                                    "can_write": camp["status"] in WRITE, "why": why_not(db, user)},
+                           items=items, path=_path(camp).split("#")[0])
+    out = jsonify(ok=True, html=html, more=older, first=items[0]["id"] if items else None)
     out.headers["Cache-Control"] = "private, no-store"
     return out
 
