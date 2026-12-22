@@ -13,8 +13,10 @@
         <div class="sp-who"><span>{% if n.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=n.handle) }}">{{ n.name }}</a>{% else %}<strong>{{ n.name }}</strong>{% endif %} {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('journey.hoje') }}#hoje-amigos">ver no Hoje</a></span></div></div></li>
       {% elif n.kind.startswith('live') %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('play', 20) }}</span>
-        <div class="sp-who"><span>A transmissão <a class="sp-name" href="{{ url_for('social.live_room', live_id=n.ref) }}">{{ n.live_title or 'que você marcou' }}</a> {{ n.text }}</span>
-          <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('social.live_room', live_id=n.ref) }}">{{ 'assistir' if n.kind == 'live_comecou' else 'ver transmissão' }}</a></span></div></div></li>
+        {% if n.kind == 'live_cancelada' %}{# a sala de uma transmissão cancelada não abre para quem assiste #}<div class="sp-who"><span>A transmissão <strong>{{ n.live_title or 'que você marcou' }}</strong> {{ n.text }}</span>
+          <span class="sp-meta">{{ n.created|ago }}</span></div></div></li>
+        {% else %}<div class="sp-who"><span>A transmissão <a class="sp-name" href="{{ url_for('social.live_room', live_id=n.ref) }}">{{ n.live_title or 'que você marcou' }}</a> {{ n.text }}</span>
+          <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('social.live_room', live_id=n.ref) }}">{{ 'assistir' if n.kind == 'live_comecou' else 'ver transmissão' }}</a></span></div></div></li>{% endif %}
       {% elif n.kind in ('curso_aula_nova', 'curso_retomar') %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('book', 20) }}</span>
         <div class="sp-who"><span>O curso <a class="sp-name" href="{{ url_for('social.course', course_id=n.ref) }}">{{ n.course_title or 'em que você se inscreveu' }}</a> {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('social.course', course_id=n.ref) }}">continuar</a></span></div></div></li>

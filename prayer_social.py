@@ -138,7 +138,10 @@ def answered(post_id):
     with db:
         db.execute("UPDATE posts SET answered_at=COALESCE(answered_at, ?), answer=? WHERE id=?", (_now(), text, post_id))
         if first:
-            for r in db.execute("SELECT user_id FROM post_likes WHERE post_id=? AND user_id<>?", (post_id, user["id"])).fetchall():
+            # Desfazer e marcar de novo não repete o aviso para quem já recebeu.
+            for r in db.execute("""SELECT l.user_id FROM post_likes l WHERE l.post_id=? AND l.user_id<>? AND NOT EXISTS (
+                                    SELECT 1 FROM notifications n WHERE n.user_id=l.user_id AND n.kind='oracao_respondida' AND n.ref=l.post_id)""",
+                                (post_id, user["id"])).fetchall():
                 friends.notify(db, r["user_id"], "oracao_respondida", user["id"], post_id)
     flash("Que alegria! Quem orou com você vai saber." if first else "Testemunho atualizado.")
     return redirect(back, code=303)

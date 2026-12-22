@@ -359,3 +359,35 @@ class FriendsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BellPanelKindsTest(FriendsTest):
+    """O painel do sino abre com qualquer tipo de aviso e leva cada um para uma página que existe."""
+
+    def notify(self, uid, kind, actor=None, ref=None):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO notifications(user_id,kind,actor_id,ref,created) VALUES(?,?,?,?,1)", (uid, kind, actor, ref))
+
+    def url(self, endpoint, **values):
+        from flask import url_for
+        with self.app.test_request_context():
+            return url_for(endpoint, **values)
+
+    def test_story_removed_without_actor_opens_the_panel(self):
+        self.notify(2, "story_retirado", None, 7)
+        panel = self.c["ana"].get("/comunidade/avisos/painel")
+        self.assertEqual(panel.status_code, 200)
+        text = panel.get_data(as_text=True)
+        self.assertNotIn("None", text)
+        self.assertIn(f'href="{self.url("friends.notifications_page")}"', text)
+
+    def test_story_mention_and_cancelled_live_link_to_pages_that_open(self):
+        self.notify(2, "story_mencao", 3, 7)
+        self.notify(2, "live_cancelada", None, 9)
+        panel = self.page("ana", "/comunidade/avisos/painel")
+        self.assertIn(f'href="{self.url("social.story_open", story_id=7)}"', panel)
+        self.assertNotIn(f'href="{self.url("social.post_page", post_id=7)}"', panel)
+        self.assertNotIn(f'href="{self.url("social.live_room", live_id=9)}"', panel)
+        self.assertNotIn(f'href="{self.url("social.live_room", live_id=9)}"', self.page("ana", "/comunidade/avisos"))
