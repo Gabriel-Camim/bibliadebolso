@@ -83,11 +83,12 @@ FIELDS = {
         ("contas.minimo", "Mínimo comprovado para concluir, em %"),
         ("termo.versao", "Número desta versão do termo"),
     ),
-    "campanha": (     # preenchidos pela etapa das campanhas (5 e 6)
-        ("igreja.nome", "Nome da página da igreja"),
+    "campanha": (     # preenchidos no envio para assinatura (fund_states.document)
+        ("igreja.nome", "Razão social da igreja (ou o nome da página, sem liberação)"),
+        ("igreja.cnpj", "CNPJ da igreja"),
         ("campanha.titulo", "Título da campanha"),
         ("campanha.meta", "Meta em reais"),
-        ("campanha.inicio", "Data de abertura"),
+        ("campanha.inicio", "Quando abre: “em 05/12/2026” ou “assim que for aprovada pela Bíblia de Bolso”"),
         ("campanha.fim", "Data de encerramento"),
         ("campanha.itens", "Itens do plano de uso, com valor"),
         ("campanha.sobra", "Destino da sobra"),
@@ -136,10 +137,10 @@ As partes aceitam a assinatura eletrônica no site, com registro de evidências,
     "campanha": PROVISIONAL + """
 
 ## Partes e objeto
-{igreja.nome}, representada por quem assina, publica na Bíblia de Bolso a campanha {campanha.titulo}, para receber contribuições voluntárias na conta da igreja na Stripe, nas condições do termo de adesão assinado em {adesao.data}.
+{igreja.nome}, CNPJ {igreja.cnpj}, representada por quem assina, publica na Bíblia de Bolso a campanha {campanha.titulo}, para receber contribuições voluntárias na conta da igreja na Stripe, nas condições do termo de adesão assinado em {adesao.data}.
 
 ## Plano de uso e meta
-A meta é de {campanha.meta}, de {campanha.inicio} a {campanha.fim}. Os valores serão usados nos itens do plano, na ordem indicada: {campanha.itens}. A sobra vai para {campanha.sobra}. Se a meta não for alcançada, o valor vai para {campanha.falta}. Mudar meta, itens, sobra, falta ou prazo depende de aditivo assinado pelas mesmas funções.
+A meta é de {campanha.meta}. A campanha abre {campanha.inicio} e termina em {campanha.fim}. Os valores serão usados nos itens do plano, na ordem indicada: {campanha.itens}. A sobra vai para {campanha.sobra}. Se a meta não for alcançada, o valor vai para {campanha.falta}. Mudar meta, itens, sobra, falta ou prazo depende de aditivo assinado pelas mesmas funções.
 
 ## Recebimento e taxas
 O dinheiro cai direto na conta da igreja na Stripe. A Bíblia de Bolso retém {taxa} de cada contribuição, fixos durante toda a campanha. A tarifa do meio de pagamento é cobrada da igreja pela Stripe.

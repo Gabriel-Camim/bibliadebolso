@@ -728,16 +728,20 @@ def _terms_now(db):
 
 def subnav(active):
     """Submenu da arrecadação no /ademir. Só entra o que já existe; as etapas seguintes acrescentam as telas delas.
-    Igrejas mostra quantos pedidos esperam análise."""
+    Igrejas mostra quantos pedidos esperam análise; Fila, quantas campanhas."""
     from flask import current_app
     items = [("politicas", "Políticas", "fundraising.admin_policies"), ("termos", "Termos", "fund_sign.admin_terms"),
-             ("igrejas", "Igrejas", "fund_connect.admin_churches"), ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
+             ("igrejas", "Igrejas", "fund_connect.admin_churches"), ("fila", "Fila", "fund_states.admin_queue"),
+             ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
     out = [dict(key=k, label=label, url=url_for(endpoint), current=k == active, n=0)
            for k, label, endpoint in items if endpoint in current_app.view_functions]
     for item in out:
         if item["key"] == "igrejas":
             import fund_connect
             item["n"] = fund_connect.pending_count(get_db())
+        elif item["key"] == "fila":
+            import fund_states
+            item["n"] = fund_states.queue_count(get_db())
     return out
 
 

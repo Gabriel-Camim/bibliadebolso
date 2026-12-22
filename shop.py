@@ -1783,6 +1783,11 @@ def scheduled_tasks():
         result["eventos"] = events.flush_reminders()
     except Exception:
         current_app.logger.warning("Falha ao enviar os lembretes de eventos.")
+    try:                                    # campanhas de arrecadação agendadas cuja hora de abrir chegou
+        import fund_states
+        result["campanhas"] = fund_states.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao abrir as campanhas agendadas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()

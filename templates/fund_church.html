@@ -54,7 +54,7 @@
       {% for cp in campaigns %}<li class="fs-camp">
         {% if cp.cover %}<img src="{{ cp.cover }}" alt="" loading="lazy">{% else %}<span class="fs-camp-noimg" aria-hidden="true"></span>{% endif %}
         <div><a href="{{ url_for('fund_campaigns.start', cid=cp.id) }}"><b>{{ cp.title or 'Campanha sem título' }}</b></a>
-          <small>{% if cp.is_ready %}Pronta para assinatura{% elif cp.status == 'rascunho' %}Rascunho · {{ cp.steps_n }} de 7 etapas{% else %}{{ cp.status|capitalize }}{% endif %}</small>
+          <small>{% if cp.status == 'rascunho' %}Rascunho · {{ cp.steps_n }} de 7 etapas{% if cp.revision %} · voltou do envio{% endif %}{% else %}{{ cp.status|fs_state }}{% endif %}</small>
           {% if cp.saved %}<small>{{ cp.saved }}</small>{% endif %}</div></li>
       {% endfor %}</ul>
     {% else %}<p class="help">Nenhuma campanha ainda.</p>{% endif %}

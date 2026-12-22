@@ -1,0 +1,94 @@
+{# O formulário de assinatura (compromissos, quem assina, código e assinar), comum ao termo de adesão e ao da campanha.
+   Precisa no contexto: v, doc_sha, snap_sha, commitments, filled, err, role_titles, representation, concordo_text, has_email,
+   recent, reauth_minutes, auth, auth_ago, auth_names, code, masked, staging_code, is_signer, sign_label; opcionais: rev, after_sign. #}
+{% from "_fund_sign_ui.html" import icon as fsi, field_error, invalid %}
+{% set errors = err.errors if err else {} %}
+{% macro alert(where) %}{% if err and err.where == where %}
+  <div class="fs-note bad" role="alert" tabindex="-1" data-fs-alert>{{ fsi('alert') }}<div><b>{{ err.title }}</b><p>{{ err.text }}</p>
+    {% if err.code == 'conteudo_mudou' or err.code == 'versao_trocada' %}<p><a href="#resumo">Ler o resumo novo</a></p>{% endif %}</div></div>
+{% endif %}{% endmacro %}
+  <form method="post" class="fs-stack" id="fs-form" novalidate data-fund-sign>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% if rev %}<input type="hidden" name="revisao" value="{{ rev.revision }}">{% endif %}<input type="hidden" name="version_id" value="{{ v.id }}"><input type="hidden" name="doc_sha" value="{{ doc_sha }}"><input type="hidden" name="snap_sha" value="{{ snap_sha }}">
+    {# Enter num campo assina (não pede outro código): o primeiro botão do formulário é o que o navegador usa. #}
+    <button type="submit" name="acao" value="assinar" class="vh" tabindex="-1" aria-hidden="true">Assinar</button>
+    <fieldset class="fs-stack fs-parts"{% if not is_signer %} disabled{% endif %}>
+
+    <section class="fs-part" id="compromissos" aria-labelledby="h-comp">
+      <header><h2 id="h-comp">Os compromissos</h2><p>Marque cada um. Eles estão no texto completo.</p></header>
+      {{ alert('compromissos') }}
+      <fieldset{% if errors.agreed %} aria-describedby="e-agreed"{% endif %}><legend>Concordo que</legend>
+        {% for line in commitments %}<label class="fs-check"><input type="checkbox" name="agreed" value="{{ loop.index0 }}"{{ ' checked' if loop.index0|string in filled.agreed|default([]) }}><span>{{ line }}</span></label>{% endfor %}
+      </fieldset>
+      {{ field_error(errors, 'agreed') }}
+    </section>
+
+    <section class="fs-part" id="quem" aria-labelledby="h-quem">
+      <header><h2 id="h-quem">Quem está assinando</h2></header>
+      {{ alert('quem') }}
+      <div class="fs-grid2">
+        <label class="fs-field"><span class="fs-lbl">Nome completo</span>
+          <input name="full_name" value="{{ filled.full_name }}" autocomplete="name" maxlength="160" required{{ invalid(errors, 'full_name') }}>
+          {{ field_error(errors, 'full_name') }}</label>
+        <label class="fs-field"><span class="fs-lbl">CPF</span>
+          <input name="cpf" value="{{ filled.cpf }}" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="000.000.000-00" required data-cpf aria-describedby="h-cpf{{ ' e-cpf' if errors.cpf }}"{% if errors.cpf %} aria-invalid="true"{% endif %}>
+          <span class="help" id="h-cpf">Guardado cifrado. Nos comprovantes aparece só com os 3 últimos números.</span>
+          {{ field_error(errors, 'cpf') }}</label>
+      </div>
+      <div class="fs-grid2">
+        <label class="fs-field"><span class="fs-lbl">Cargo na igreja</span>
+          <select name="role" required{{ invalid(errors, 'role') }}><option value="">Escolha</option>
+            {% for k, label in role_titles %}<option value="{{ k }}"{{ ' selected' if filled.role == k }}>{{ label }}</option>{% endfor %}</select>
+          {{ field_error(errors, 'role') }}</label>
+        <label class="fs-field"><span class="fs-lbl">Se escolheu Outro, qual cargo</span>
+          <input name="role_other" value="{{ filled.role_other }}" maxlength="80" placeholder="Ex.: Vice-presidente"></label>
+      </div>
+      <fieldset{% if errors.representation %} aria-describedby="e-representation"{% endif %}><legend>Por que você pode assinar pela igreja</legend>
+        <div class="fs-opts">{% for k, label in representation %}<label class="fs-opt"><input type="radio" name="representation" value="{{ k }}"{{ ' checked' if filled.representation == k }}><span>{{ label }}</span></label>{% endfor %}</div>
+      </fieldset>
+      {{ field_error(errors, 'representation') }}
+      <p class="help">O site registra o que você declara aqui. Não confere o estatuto da igreja.</p>
+      <label class="fs-check"><input type="checkbox" name="concordo" value="1"{{ ' checked' if filled.concordo }}{{ invalid(errors, 'concordo') }}><span>{{ concordo_text }}</span></label>
+      {{ field_error(errors, 'concordo') }}
+    </section>
+
+    <section class="fs-part" id="confirmar" aria-labelledby="h-conf">
+      <header><h2 id="h-conf">Confirmar que é você</h2></header>
+      {{ alert('confirmar') }}
+      {% if not has_email %}
+        {% if not (err and err.code == 'sem_email') %}<p class="fs-note bad">{{ fsi('mail') }}<span>Sua conta não tem um e-mail para receber o código. Cadastre um e-mail na <a href="/conta">sua conta</a> e volte aqui.</span></p>{% endif %}
+      {% elif not recent %}
+        {% if not (err and err.code == 'entrada_antiga') %}<div class="fs-note warn">{{ fsi('lock') }}<div><b>Entre de novo para assinar</b>
+          <p>Por segurança, quem assina precisa ter entrado na conta nos últimos {{ reauth_minutes }} minutos. Você volta para esta tela com tudo preenchido.</p></div></div>{% endif %}
+        <div class="fs-btns"><button class="fs-btn" name="acao" value="reentrar" formnovalidate>{{ fsi('user', 18) }}Entrar de novo</button>
+          <span class="help">Pelo Google ou com a sua senha, como você costuma entrar.</span></div>
+      {% else %}
+        <p class="fs-okline">{{ fsi('shield') }}<span>Você entrou na conta há {{ auth_ago }} minuto{{ 's' if auth_ago != 1 }}{% if auth.via in auth_names %}, {{ 'com a sua ' if auth.via == 'senha' else 'pela ' }}{{ auth_names[auth.via] }}{% endif %}.</span></p>
+        {% if code and code.live %}
+          <p>Enviamos um código de 6 números para <b>{{ code.to }}</b> às {{ code.sent }}. Ele vale até {{ code.until }}.</p>
+          {% if staging_code %}<p class="fs-note warn">{{ fsi('alert') }}<span>Homologação: nenhum e-mail sai daqui. O código de teste é <b class="mono">{{ staging_code }}</b>.</span></p>{% endif %}
+          <label class="fs-field"><span class="fs-lbl">Código de 6 números</span>
+            <input class="fs-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" pattern="[0-9 ]*" data-code{{ invalid({'code': 1} if err and err.code in ('codigo_errado','tentativas','codigo_vencido') else {}, 'code') }}></label>
+          <p class="help">Não chegou? Veja o spam. {% if code.left < 5 and not err %}Faltam {{ code.left }} tentativa{{ 's' if code.left != 1 }}.{% endif %}</p>
+          <div class="fs-btns"><button class="fs-btn sec sm" name="acao" value="codigo" formnovalidate data-wait="{{ code.wait }}">Enviar outro código</button></div>
+        {% else %}
+          <p>Vamos mandar um código de 6 números para <b>{{ masked }}</b>. Ele vale por 10 minutos.</p>
+          <div class="fs-btns"><button class="fs-btn" name="acao" value="codigo" formnovalidate{% if code and code.wait %} data-wait="{{ code.wait }}"{% endif %}>{{ fsi('mail', 18) }}Enviar o código</button></div>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <section class="fs-part" id="assinar" aria-labelledby="h-ass">
+      <header><h2 id="h-ass">Assinar</h2></header>
+      {{ alert('assinar') }}
+      <div class="fs-sign">
+        <label class="fs-field"><span class="fs-lbl">Digite seu nome completo como assinatura</span>
+          <input class="fs-sigin" name="typed_name" value="{{ filled.typed_name }}" autocomplete="off" maxlength="160"{{ invalid(errors, 'typed_name') }}>
+          {{ field_error(errors, 'typed_name') }}</label>
+        <button class="fs-btn block" name="acao" value="assinar">{{ sign_label }}</button>
+        <p class="help">Assinatura eletrônica no site, com registro de evidências: o texto exato e o código que o identifica, nome, CPF, cargo, código confirmado, data, hora, endereço IP e navegador. Não é assinatura com certificado ICP-Brasil. Você recebe uma cópia por e-mail.</p>
+        {% if after_sign %}<p class="fs-note">{{ fsi('clock') }}<span>{{ after_sign }}</span></p>{% endif %}
+      </div>
+    </section>
+    </fieldset>
+  </form>

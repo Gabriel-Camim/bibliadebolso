@@ -545,6 +545,10 @@ def _campaigns_ctx(db, g, user):
     import fund_campaigns as fcamp
     if not fcamp.can_edit(db, g, user):
         return {"campaigns": None, "draft_block": ""}
+    import fund_states
+    for camp in fcamp.church_campaigns(db, g["id"]):     # conferência na hora do acesso: abre a agendada cuja hora chegou
+        if camp["status"] == "agendada":
+            fund_states.refresh(db, camp["id"])
     rows = []
     for camp in fcamp.church_campaigns(db, g["id"]):
         cover = db.execute("SELECT id FROM fund_photos WHERE campaign_id=? AND role='capa'", (camp["id"],)).fetchone()

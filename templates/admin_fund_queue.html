@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% set admin_page = true %}
+{% from "_admin_ui.html" import nav %}
+{% from "_fund_sign_ui.html" import icon as fsi, doc_body %}
+{% from "_fund_states_ui.html" import timeline %}
+{% from "_fund_wizard_ui.html" import page %}
+{% block title %}{% if detail %}{{ camp.title }} · {% endif %}Fila da arrecadação · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_admin.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_states.css') }}">
+{% if detail %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}">{% endif %}<meta name="robots" content="noindex">{% endblock %}
+{% macro risk_list(items) %}{% if items %}<ul class="fq-risk">{% for text, bad in items %}<li class="{{ 'bad' if bad }}">{{ text }}{% if bad %}<span class="vh"> (atenção)</span>{% endif %}</li>{% endfor %}</ul>{% endif %}{% endmacro %}
+{% block content %}
+<div class="fa">
+  <div class="ap">{{ nav('fund') }}</div>
+  <nav class="fa-subnav" aria-label="Arrecadação">{% for s in subnav %}<a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.label }}{% if s.n %} <span class="n">{{ s.n }}<span class="vh"> esperando</span></span>{% endif %}</a>{% endfor %}</nav>
+
+{% if not detail %}
+  <div class="fa-top">
+    <h1>Fila de campanhas</h1>
+    <p class="fa-lede">Campanhas com o termo assinado, esperando a sua análise. Aprovar agenda a abertura. Devolver volta a campanha ao rascunho com o motivo, que a igreja lê; as assinaturas ficam no registro, mas não valem para o próximo envio.</p>
+  </div>
+  {% if not rows %}<section class="fa-box"><p>Nenhuma campanha esperando análise.</p></section>
+  {% else %}
+  <ol class="fq-list">{% for r in rows %}
+    <li class="fa-box fq-item">
+      {% if r.cover %}<img src="{{ r.cover }}" alt="" loading="lazy">{% else %}<span class="noimg" aria-hidden="true"></span>{% endif %}
+      <div>
+        <h2><a href="{{ url_for('fund_states.admin_review', cid=r.camp.id) }}">{{ r.camp.title }}</a></h2>
+        <p class="fq-meta">{{ r.g.name }} · {{ r.c.city }} ({{ r.c.uf }}) · meta {{ money(r.camp.goal_cents, True) }} · na fila desde {{ when(r.camp.status_at) }}</p>
+        {% if r.rev and r.rev.reasons %}<p class="help">Por que está aqui: {{ r.rev.reasons | join(' ') }}</p>{% endif %}
+        {{ risk_list(r.risks) }}
+      </div>
+    </li>
+  {% endfor %}</ol>
+  {% endif %}
+  {% if recent %}<section class="fa-box"><h2>Decisões recentes</h2>
+    <ul class="fq-sig" style="margin-top:.75rem">{% for d in recent %}<li><b>{{ 'Aprovada' if d.approved else 'Devolvida' }}: {{ d.title }}</b><small>{{ d.when }}{% if d.reason %} · {{ d.reason }}{% endif %}</small></li>{% endfor %}</ul></section>{% endif %}
+
+{% else %}
+  <div class="fa-top">
+    <a class="fa-row" href="{{ url_for('fund_states.admin_queue') }}">{{ fsi('back', 18) }}Fila</a>
+    <p class="fst-badge {{ camp.status }}">{{ camp.status|fs_state }}</p>
+    <h1>{{ camp.title }}</h1>
+    <p class="fa-lede">{{ g.name }} · {{ c.city }} ({{ c.uf }}){% if rev %} · revisão {{ rev.revision }}, enviada em {{ when(rev.sent_at) }}{% endif %}</p>
+  </div>
+  {% if form_errors._ %}<p class="fa-note bad" role="alert">{{ fsi('alert') }}<span>{{ form_errors._ }}</span></p>{% endif %}
+
+  <div class="fq-grid">
+    <div class="fa-stack">
+      <section class="fa-box fa-stack" aria-labelledby="h-pv" style="gap:1rem">
+        <h2 id="h-pv">Como a página vai ficar</h2>
+        <div class="fw">{{ page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
+      </section>
+      {% if rev %}
+      <section class="fa-box fa-stack" aria-labelledby="h-termo" style="gap:1rem">
+        <h2 id="h-termo">O termo assinado</h2>
+        <ul class="fq-sig">{% for line in summary %}<li>{{ line }}</li>{% endfor %}</ul>
+        <details><summary>Texto completo, versão {{ rev.snapshot.termo.versao }}</summary><div class="fq-doc" tabindex="0" role="region" aria-label="Texto do termo">{{ doc_body(blocks, toc, 'q-') }}</div></details>
+        <p class="help">Código do texto (SHA-256): <span class="mono">{{ hash_blocks(rev.doc_sha256) }}</span></p>
+      </section>
+      {% endif %}
+    </div>
+
+    <aside class="fa-stack fq-side">
+      <section class="fa-box fa-stack" aria-labelledby="h-risk" style="gap:.75rem">
+        <h2 id="h-risk">Sinais para olhar</h2>
+        {% if rev and rev.reasons %}<p class="help">Na fila porque: {{ rev.reasons | join(' ') }}</p>{% endif %}
+        {% if risks %}{{ risk_list(risks) }}{% else %}<p class="help">Nenhum sinal de risco encontrado.</p>{% endif %}
+      </section>
+      {% if rev %}
+      <section class="fa-box fa-stack" aria-labelledby="h-sig" style="gap:.75rem">
+        <h2 id="h-sig">Quem assinou</h2>
+        <ul class="fq-sig">{% for s in (sig1, sig2) if s %}
+          <li><b>{{ s.full_name }}, {{ s.role_title|lower }}</b><small>CPF {{ cpf_masked(s.cpf_last3) }} · {{ representation.get(s.representation, s.representation) }}</small>
+            <small>{{ when(s.signed_at) }} · <a href="{{ url_for('fund_sign.receipt', sid=s.id) }}">Comprovante {{ s.verify_code }}</a></small></li>
+        {% endfor %}</ul>
+        <dl class="fc-kv">
+          <div><dt>Política</dt><dd>Versão {{ rev.policy_version_id }}</dd></div>
+          <div><dt>Taxa congelada</dt><dd>{{ rev.snapshot.politica.taxa_bps | fs_pct }}{% if rev.fee_fixed_cents %} + {{ money(rev.fee_fixed_cents) }}{% endif %}</dd></div>
+        </dl>
+      </section>
+      {% endif %}
+      {% if camp.status == 'em_analise' %}
+      <section class="fa-box fq-decide" aria-labelledby="h-dec">
+        <h2 id="h-dec">Sua decisão</h2>
+        <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="visto" value="{{ camp.revision }}">
+          <p class="help">{% if v.start_mode == 'data' %}Aprovada, a campanha abre em {{ show_date(v.starts_on) }} às 00:00, horário de Brasília.{% else %}Aprovada, a campanha abre logo depois.{% endif %} A equipe recebe aviso por e-mail.</p>
+          <button class="button" name="acao" value="aprovar">Aprovar a campanha</button></form>
+        <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="visto" value="{{ camp.revision }}">
+          <label class="fa-field"><span class="lbl">O que a igreja precisa ajustar (a igreja lê)</span>
+            <textarea name="reason" maxlength="600" rows="3" required minlength="10" placeholder="Ex.: a foto da capa é de outra igreja. Envie uma foto do templo."{% if form_errors.reason %} aria-invalid="true" aria-describedby="e-reason"{% endif %}>{{ reason }}</textarea></label>
+          {% if form_errors.reason %}<p class="err" id="e-reason">{{ fsi('alert', 18) }}<span>{{ form_errors.reason }}</span></p>{% endif %}
+          <button class="button secondary" name="acao" value="devolver">Devolver para ajuste</button></form>
+      </section>
+      {% else %}
+      <section class="fa-box fa-stack" aria-labelledby="h-st" style="gap:.75rem"><h2 id="h-st">Onde a campanha está</h2><p>{{ st.text }}</p>
+        {% if st.note %}<p class="fa-note warn"><span>{{ st.note }}</span></p>{% endif %}{% if st.block %}<p class="fa-note bad"><span>{{ st.block }}</span></p>{% endif %}
+        {% if st.steps %}{{ timeline(st) }}{% endif %}</section>
+      {% endif %}
+    </aside>
+  </div>
+{% endif %}
+</div>
+{% endblock %}
