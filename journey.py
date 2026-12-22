@@ -17,6 +17,7 @@ from datetime import date, datetime, timedelta, timezone
 from flask import Blueprint, abort, current_app, g, jsonify, redirect, render_template, request, url_for
 
 import corpus
+import datas_cristas
 import verse_quality
 from accounts import current_user, login_required
 from core import get_db, query_many, write_one
@@ -469,7 +470,9 @@ def practice_walk():
 
 @bp.get("/humor")
 def moods():
-    return render_template("humor.html", moods=MOODS, mood=None, verses=[], themes=THEMES, search_title=None)
+    themes, soon = datas_cristas.visible(THEMES)
+    return render_template("humor.html", moods=MOODS, mood=None, verses=[], themes=themes, soon=soon,
+                           search_title=None)
 
 
 @bp.get("/humor/<slug>")
@@ -479,7 +482,8 @@ def mood(slug):
         abort(404)
     verses = [v for ref in mood[6] if (v := verse_by_reference(*ref))]
     award("mood", slug)
-    return render_template("humor.html", moods=MOODS, mood=mood, verses=verses, themes=THEMES,
+    themes, soon = datas_cristas.visible(THEMES)
+    return render_template("humor.html", moods=MOODS, mood=mood, verses=verses, themes=themes, soon=soon,
                            search_title=MOOD_SEARCH_TITLES.get(slug))
 
 
@@ -487,16 +491,20 @@ def mood(slug):
 def themes():
     """Índice dos temas: as páginas de tema e as de sentimento, com o nome que as pessoas procuram."""
     feelings = [(m[0], MOOD_SEARCH_TITLES.get(m[0], m[1])) for m in MOODS]
-    return render_template("versiculos_temas.html", themes=THEMES, feelings=feelings)
+    themes, soon = datas_cristas.visible(THEMES)
+    return render_template("versiculos_temas.html", themes=themes, soon=soon, feelings=feelings)
 
 
 @bp.get("/versiculos-sobre/<slug>")
 def theme(slug):
     theme = THEME_BY_SLUG.get(slug)
-    if theme is None:
+    # Página de data cristã só abre 30 dias antes da data (datas_cristas); depois disso fica no ar.
+    if theme is None or not datas_cristas.published(slug):
         abort(404)
     verses = [v for ref in theme[4] if (v := verse_by_reference(*ref))]
-    return render_template("versiculos_tema.html", theme=theme, verses=verses, themes=THEMES)
+    themes, soon = datas_cristas.visible(THEMES)
+    return render_template("versiculos_tema.html", theme=theme, verses=verses, themes=themes, soon=soon,
+                           date_line=datas_cristas.date_line(slug))
 
 
 @bp.get("/quiz")

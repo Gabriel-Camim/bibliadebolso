@@ -1,8 +1,10 @@
 {% extends "base.html" %}
+{% from "_temas.html" import theme_items %}
 {% block title %}{{ theme[1] }} · bibliadebolso.com{% endblock %}
 {% block description %}{{ theme[1] }} para ler, ouvir e compartilhar. {{ theme[2] }}{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>{{ theme[1] }}</h1>
+  {% if date_line %}<p class="theme-date">{{ date_line }}</p>{% endif %}
   <p>{{ theme[3] }}</p></div></div>
 <div class="verse-list">
   {% for v in verses %}
@@ -13,10 +15,11 @@
       {% if g.user %}<form method="post" action="{{ url_for('journey.memo_add') }}" data-memo-add><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ v.id }}"><input type="hidden" name="next" value="{{ url_for('journey.theme', slug=theme[0]) }}"><button class="button secondary small" type="submit">{{ icon('layers',16) }} Memorizar</button></form>{% endif %}
       <a class="button secondary small" href="{{ url_for('study.start', verse_id=v.id) }}">{{ icon('spark',16) }} Estudar</a>
       <button class="button secondary small" type="button" data-share-sheet data-kind="{{ theme[1] }}" data-verse="{{ v.id }}" data-url="{{ url_for('bible.locate', verse_id=v.id) }}" data-title="{{ v.reference }}" data-text="{{ v.text }}" data-message="{{ v.text }}&#10;— {{ v.reference }}">{{ icon('share',16) }} Compartilhar</button>
+      <a class="button secondary small" href="{{ url_for('cartao.page', verse_id=v.id) }}">{{ icon('image',16) }} Criar cartão</a>
       <a class="link-quiet" href="{{ url_for('bible.locate', verse_id=v.id) }}">Ler no capítulo</a>
     </div>
   </article>
   {% endfor %}
 </div>
-<nav class="mood-themes" aria-label="Outros temas"><h2>Outros temas</h2><ul>{% for t in themes if t[0] != theme[0] %}<li><a href="{{ url_for('journey.theme', slug=t[0]) }}">{{ t[1] }}</a></li>{% endfor %}<li><a href="{{ url_for('journey.themes') }}">Todos os temas</a></li><li><a href="{{ url_for('journey.moods') }}">Versículos para cada sentimento</a></li></ul></nav>
+<nav class="mood-themes" aria-label="Outros temas"><h2>Outros temas</h2><ul>{{ theme_items(themes, soon, skip=theme[0]) }}<li><a href="{{ url_for('journey.themes') }}">Todos os temas</a></li><li><a href="{{ url_for('journey.moods') }}">Versículos para cada sentimento</a></li></ul></nav>
 {% endblock %}

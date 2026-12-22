@@ -117,11 +117,36 @@ def send_template(to, name, params, lang="pt_BR"):
                                      "components": [{"type": "body", "parameters": [{"type": "text", "text": p} for p in clean]}]}})
 
 
+MESSAGE_LIMIT = 900     # o modelo do WhatsApp corta o texto aqui (_post_one); passou disso, vira mais de uma mensagem
+
+
+def _parts(text):
+    """Divide um texto longo em mensagens de até MESSAGE_LIMIT caracteres, sempre entre linhas (como o modelo mostra:
+    linhas juntadas por " · "). A segunda em diante começa com "(2/3)" para o dono saber que é continuação."""
+    lines, parts, current = text.split("\n"), [], []
+    for line in lines:
+        line = line[:MESSAGE_LIMIT - 10]
+        if current and len(" · ".join(current + [line])) > MESSAGE_LIMIT - 10:
+            parts.append(current)
+            current = []
+        current.append(line)
+    parts.append(current)
+    if len(parts) == 1:
+        return ["\n".join(parts[0])]
+    return [("" if i == 1 else f"({i}/{len(parts)}) ") + "\n".join(part) for i, part in enumerate(parts, 1)]
+
+
 def send_now(text):
-    """Envio direto (teste e relatório sob demanda). Devolve (ok, erro)."""
+    """Envio direto (teste e relatório sob demanda). Devolve (ok, erro). Texto longo (o relatório de segunda) sai em
+    mais de uma mensagem; conta como enviado se alguma chegou, e o erro diz quais falharam."""
     if not configured():
         return False, "WhatsApp não configurado."
-    return _post(text)
+    parts = _parts(text)
+    results = [_post(part) for part in parts]
+    if len(results) == 1:
+        return results[0]
+    failed = [f"parte {i}: {error}" for i, (ok, error) in enumerate(results, 1) if not ok]
+    return any(ok for ok, _error in results), "; ".join(failed)[:200]
 
 
 def flush(db, limit=10):
@@ -152,9 +177,11 @@ def _money(cents):
     return "R$ " + f"{cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def report(db, live, now=None):
-    """Resumo do dia (fuso de São Paulo) para mandar ao dono. Às segundas, inclui a posição no Google."""
-    now = (now or datetime.now(BRT)).astimezone(BRT)
+def report(db, live, now=None, sitemap_health=None):
+    """Resumo do dia (fuso de São Paulo) para mandar ao dono. Às segundas, acrescenta as chegadas pela busca do Google.
+    `sitemap_health` (só às segundas, pelo agendador) é o resultado de seo.check_sitemap; o botão do painel não passa
+    nada e o relatório sai sem essa parte."""
+    now = now.astimezone(BRT) if now else datetime.now(BRT)
     start = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
     paid = db.execute("SELECT count(*), coalesce(sum(total),0) FROM shop_orders WHERE livemode=? AND paid_at>=?", (live, start)).fetchone()
     waiting = db.execute("SELECT count(*) FROM shop_orders WHERE livemode=? AND status IN ('paid','preparing')", (live,)).fetchone()[0]
@@ -168,7 +195,12 @@ def report(db, live, now=None):
     lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
     if reviews:
         lines.append(f"Avaliações para aprovar: {reviews}")
+    # Segunda-feira: partes semanais. Passando de 900 caracteres o relatório sai em mais de uma mensagem (send_now);
+    # as linhas curtas e que pedem ação (mapa do site, posição no Google) vêm antes da lista mais longa.
+    lines += sitemap_health_lines(sitemap_health)
     lines += search_console_lines(now)
+    if now.weekday() == 0:
+        lines += search_lines(db, now)
     return "\n".join(lines)
 
 
@@ -179,6 +211,51 @@ def search_console_lines(now):
         return search_console.search_console_lines(now)
     except Exception:
         return []
+
+
+def search_lines(db, now):
+    """Linhas semanais: visitas vindas da busca do Google nos 7 dias completos (segunda a domingo), por grupo de página
+    de entrada e as 5 páginas que mais receberam gente. Se a consulta falhar, o relatório sai sem esta parte."""
+    import metrics
+    try:
+        data = metrics.search_arrivals(db, now.date())
+    except Exception as error:
+        current_app.logger.warning("Relatório: falha ao contar as visitas do Google (%s)", type(error).__name__)
+        return []
+    # Como a visita é contada está no painel (/ademir/metricas); aqui só os números, para caber no WhatsApp.
+    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({data['previous']} na semana anterior)"]
+    if not data["visits"]:
+        return lines
+    lines += [f"{g['label']}: {g['visits']}" for g in data["groups"]]
+    lines.append("Páginas que mais receberam gente:")
+    lines += [f"· {p['name']}: {p['visits']}" for p in data["pages"]]
+    return lines
+
+
+SITEMAP_HEALTH_SHOWN = 5        # páginas com problema listadas; o resto vira "e mais N"
+
+
+def _count(n):
+    return f"{n:,}".replace(",", ".")
+
+
+def sitemap_health_lines(health):
+    """Parte "Mapa do site" do relatório: páginas do sitemap que falham, redirecionam, demoram ou não têm título,
+    descrição ou canônico certo. Curta de propósito: o modelo do WhatsApp corta o texto em 900 caracteres."""
+    if not health:
+        return []
+    if health.get("error"):
+        return [f"🩺 Mapa do site: a conferência falhou ({health['error']})"]
+    checked, problems = health.get("checked", 0), health.get("problems") or []
+    head = f"🩺 Mapa do site: {_count(checked)} páginas conferidas"
+    status = f"{len(problems)} com problema" if problems else "todas ok"
+    lines = [f"{head}, {status}"]
+    for path, found in problems[:SITEMAP_HEALTH_SHOWN]:
+        shown = path if len(path) <= 48 else path[:47] + "…"
+        lines.append(f"· {shown}: {', '.join(found)}"[:110])
+    if len(problems) > SITEMAP_HEALTH_SHOWN:
+        lines.append(f"· e mais {len(problems) - SITEMAP_HEALTH_SHOWN}")
+    return lines
 
 
 def order_paid_text(order, low_stock_lines=()):

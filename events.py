@@ -990,12 +990,15 @@ def cancel(event_id):
     if request.form.get("serie") == "proximas" and event["series_id"]:
         ids += [r["id"] for r in db.execute("SELECT id FROM events WHERE series_id=? AND starts_at>? AND cancelled=0",
                                             (event["series_id"], event["starts_at"]))]
+    told = set()            # numa série cancelada, cada pessoa recebe um aviso só, o da primeira data dela
     with db:
         for one in ids:
             db.execute("UPDATE events SET cancelled=1, live_on=0 WHERE id=?", (one,))
             for r in db.execute("SELECT user_id FROM event_rsvps WHERE event_id=? AND status IN ('vou','espera','talvez') AND user_id!=?",
                                 (one, user["id"])).fetchall():
-                _notify(db, r["user_id"], "evento_cancelado", one)
+                if r["user_id"] not in told:
+                    told.add(r["user_id"])
+                    _notify(db, r["user_id"], "evento_cancelado", one)
     flash("Evento e próximas datas cancelados." if len(ids) > 1 else "Evento cancelado. Ele sai do mapa.")
     return redirect(url_for("events.detail", event_id=event_id), code=303)
 

@@ -45,6 +45,7 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
             <button class="daily-tool" type="submit">{{ icon('layers',18) }} Memorizar</button></form>{% endif %}
           <button class="daily-tool" type="button" data-share-sheet data-kind="Versículo do dia" data-verse="{{ verse.id }}" data-url="{{ url_for('bible.locate', verse_id=verse.id) }}" data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',18) }} Compartilhar</button>
+          <a class="daily-tool" href="{{ url_for('cartao.page', verse_id=verse.id) }}">{{ icon('image',18) }} Criar cartão</a>
           <a class="daily-tool" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',18) }} Estudar com a IA</a>
         </div>
       </div>

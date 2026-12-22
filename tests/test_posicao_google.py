@@ -96,7 +96,7 @@ class Section(SearchConsoleBase):
     def test_monday_section_with_arrows(self):
         lines = sc.search_console_lines(MONDAY)
         text = "\n".join(lines)
-        self.assertEqual(lines[0], "🔎 Google 12/12–18/12 (↑ melhorou vs 7 dias antes)")
+        self.assertEqual(lines[0], "📈 Posição no Google 12/12–18/12 (↑ melhorou vs 7 dias antes)")
         self.assertEqual(lines[1], "Cliques 105 ↑35 · impr. 1.750 ↑350 · pos. 18,0 ↑2,0")
         self.assertEqual(lines[2], "Top: salmo 91 (40), salmo 121 (12), oração da noite (12)")
         self.assertIn("salmo 91: 7,3 ↑1,2 · 40 cl. ↑10", lines)
@@ -160,7 +160,7 @@ class Section(SearchConsoleBase):
             sc.reset()
             with patch.dict(os.environ, {"GSC_SERVICE_ACCOUNT_JSON": packed}):
                 self.assertTrue(sc.summary(MONDAY)["ok"])
-                self.assertTrue(sc.search_console_lines(MONDAY)[0].startswith("🔎 Google 12/12"))
+                self.assertTrue(sc.search_console_lines(MONDAY)[0].startswith("📈 Posição no Google 12/12"))
 
     def test_not_on_tuesday(self):
         self.assertEqual(sc.search_console_lines(TUESDAY), [])
@@ -176,33 +176,33 @@ class Section(SearchConsoleBase):
 class Failures(SearchConsoleBase):
     def test_env_missing(self):
         with patch.dict(os.environ, {"GSC_SERVICE_ACCOUNT_JSON": ""}):
-            self.assertEqual(sc.search_console_lines(MONDAY), ["🔎 Posição no Google: falta ligar o Search Console"])
+            self.assertEqual(sc.search_console_lines(MONDAY), ["📈 Posição no Google: falta ligar o Search Console"])
         self.assertEqual(self.post.call_count, 0)
 
     def test_http_error(self):
         self.google.query_status = 403
         lines = sc.search_console_lines(MONDAY)
         self.assertEqual(len(lines), 1)
-        self.assertTrue(lines[0].startswith("🔎 Posição no Google: não consegui ler o Search Console (HTTP 403"), lines[0])
+        self.assertTrue(lines[0].startswith("📈 Posição no Google: não consegui ler o Search Console (HTTP 403"), lines[0])
         self.assertNotIn("tok-123", lines[0])
         self.assertLessEqual(len(lines[0]), 160)
 
     def test_token_refused(self):
         self.google.token_status = 400
         lines = sc.search_console_lines(MONDAY)
-        self.assertEqual(lines, ["🔎 Posição no Google: não consegui ler o Search Console (login recusado (HTTP 400 invalid_grant))"])
+        self.assertEqual(lines, ["📈 Posição no Google: não consegui ler o Search Console (login recusado (HTTP 400 invalid_grant))"])
         self.assertEqual(self.google.calls, [])
 
     def test_network_error(self):
         import requests
         with patch("search_console.requests.post", side_effect=requests.ConnectTimeout("lento")):
             lines = sc.search_console_lines(MONDAY)
-        self.assertEqual(lines, ["🔎 Posição no Google: não consegui ler o Search Console (sem resposta do Google (ConnectTimeout))"])
+        self.assertEqual(lines, ["📈 Posição no Google: não consegui ler o Search Console (sem resposta do Google (ConnectTimeout))"])
 
     def test_bad_json_key(self):
         with patch.dict(os.environ, {"GSC_SERVICE_ACCOUNT_JSON": "{isto não é json"}):
             self.assertEqual(sc.search_console_lines(MONDAY),
-                             ["🔎 Posição no Google: não consegui ler o Search Console (chave JSON inválida)"])
+                             ["📈 Posição no Google: não consegui ler o Search Console (chave JSON inválida)"])
 
     def test_unexpected_error_never_raises(self):
         with patch("search_console.fetch", side_effect=KeyError("x")):
@@ -243,7 +243,7 @@ class Report(SearchConsoleBase):
         self.google.watch_rows = []          # todas "sem aparições": linhas mais compridas
         text = self.report(MONDAY)
         self.assertIn("Pedidos pagos hoje", text)
-        self.assertIn("🔎 Google 12/12–18/12", text)
+        self.assertIn("📈 Posição no Google 12/12–18/12", text)
         self.assertIn("salmo 91: sem aparições", text)
         self.assertLess(len(text), 900, text)
 
@@ -287,3 +287,32 @@ class Report(SearchConsoleBase):
         reply = client.get("/ademir/metricas")
         self.assertEqual(reply.status_code, 200, reply.get_data(as_text=True)[:500])
         return reply.get_data(as_text=True)
+
+
+class LongReportSplits(TestCase):
+    """O relatório de segunda pode passar de 900 caracteres (limite do modelo do WhatsApp): sai em mais de uma mensagem."""
+
+    def test_long_text_goes_in_parts_between_lines(self):
+        import notify
+        text = "\n".join(f"linha {i:03d} " + "x" * 60 for i in range(40))
+        parts = notify._parts(text)
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(p.replace("\n", " · ")) <= notify.MESSAGE_LIMIT for p in parts))
+        self.assertTrue(parts[1].startswith(f"(2/{len(parts)}) "))
+        rejoined = [line for p in parts for line in p.split("\n")]
+        self.assertEqual([line.split(") ", 1)[-1] if line.startswith("(") else line for line in rejoined], text.split("\n"))
+        self.assertEqual(notify._parts("curto\ntexto"), ["curto\ntexto"])
+
+    def test_send_now_posts_every_part(self):
+        import notify
+        sent = []
+        text = "\n".join("y" * 80 for _ in range(30))
+        with patch("notify.configured", return_value=True), \
+                patch("notify._post", side_effect=lambda t: (sent.append(t) or True, "")):
+            self.assertEqual(notify.send_now(text), (True, ""))
+        self.assertEqual(sent, notify._parts(text))
+        with patch("notify.configured", return_value=True), \
+                patch("notify._post", side_effect=[(True, ""), (False, "HTTP 400"), (True, ""), (True, "")]):
+            ok, error = notify.send_now(text)
+        self.assertTrue(ok)
+        self.assertIn("parte 2: HTTP 400", error)

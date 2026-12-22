@@ -273,6 +273,11 @@ def chapter(book_code, chapter):
             if local > len(chapters):
                 abort(404)
             current = chapters[local - 1]
+        if g.user and request.method == "GET":
+            # Lembrete de leitura (só grava algo para quem o ligou em Privacidade).
+            import reading_reminder
+            from core import get_db
+            reading_reminder.touch(get_db(), g.user["id"])
 
         # Na sequência 1-2, 3-4, ... o celular sempre mostra a folha pedida,
         # inclusive quando a referência ficou do lado direito no desktop.

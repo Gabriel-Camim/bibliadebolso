@@ -326,10 +326,10 @@ def format_lines(data):
     """Linhas curtas para WhatsApp. ↑ = melhorou (mais cliques, mais impressões, posição mais alta)."""
     if not data.get("ok"):
         if data.get("missing"):
-            return ["🔎 Posição no Google: falta ligar o Search Console"]
-        return [f"🔎 Posição no Google: não consegui ler o Search Console ({data.get('reason', 'erro')})"[:160]]
+            return ["📈 Posição no Google: falta ligar o Search Console"]
+        return [f"📈 Posição no Google: não consegui ler o Search Console ({data.get('reason', 'erro')})"[:160]]
     cur, prev = data["cur"], data["prev"]
-    lines = [f"🔎 Google {_day(data['start'])}–{_day(data['end'])} (↑ melhorou vs 7 dias antes)"]
+    lines = [f"📈 Posição no Google {_day(data['start'])}–{_day(data['end'])} (↑ melhorou vs 7 dias antes)"]
     if cur:
         if prev:
             lines.append(f"Cliques {_int(cur['clicks'])} {_delta_int(cur['clicks'], prev['clicks'])} · "
@@ -362,4 +362,4 @@ def search_console_lines(now=None):
             return []
         return format_lines(summary(now))
     except Exception:
-        return ["🔎 Posição no Google: não consegui ler o Search Console (erro inesperado)"]
+        return ["📈 Posição no Google: não consegui ler o Search Console (erro inesperado)"]

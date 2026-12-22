@@ -305,11 +305,11 @@ UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024}
 
 def protect_forms():
     """Os webhooks usam a assinatura do provedor (Stripe, Melhor Envio). Os formulários usam o token de sessão.
-    Sair dos e-mails da comunidade usa o token secreto do link (o clique único do Gmail chega sem sessão)."""
+    Sair dos e-mails (comunidade, oração, versículo, lembrete de leitura) usa o token secreto do link (o clique único do Gmail chega sem sessão)."""
     if request.endpoint in UPLOAD_LIMITS:          # antes de ler o formulário, senão o teto geral já recusa
         request.max_content_length = UPLOAD_LIMITS[request.endpoint]
     if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe", "prayer.reminder_off", "panel.verse_mail_off",
-                                                                                     "panel.verse_whatsapp_off"):
+                                                                                     "panel.verse_whatsapp_off", "panel.reading_reminder_off"):
         return
     supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
     expected = session.get("_csrf", "")
@@ -319,6 +319,8 @@ def protect_forms():
 
 def record_reading(*, opened):
     """Soma totais por dia, sem persistir IP, identificador de tag ou lista de leitores."""
+    if has_request_context() and request.environ.get("biblia.health_check"):     # a saúde do mapa (seo.py) não lê
+        return
     today = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
     if current_app.config.get("TESTING") or not current_app.config.get("DEFER_WRITES", True):
         # O incremento acontece dentro do banco para não perder contagens simultâneas.
