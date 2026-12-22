@@ -433,6 +433,9 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "live_comecou": "está ao vivo agora.", "live_agendada": "foi agendada.", "live_cancelada": "foi cancelada.",
              "equipe_convite": "convidou você para a equipe de", "equipe_aceito": "aceitou o convite para a equipe de",
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
+             "arrecadacao_ok": "foi liberada para arrecadar. Falta cadastrar a conta de recebimento.",
+             "arrecadacao_nao": "não está liberada para arrecadar. Veja o motivo.",
+             "campanha_meta": "chegou à meta.",
              "igreja_cargo": "registrou o seu cargo na igreja",
              "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
              "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
@@ -445,8 +448,9 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
 
 def _recent_notifications(db, me, limit=60):
     rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
-                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title FROM notifications n
-                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%') AND gr.id=n.ref
+                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title, fc.title AS campaign_title FROM notifications n
+                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%' OR n.kind LIKE 'arrecada%') AND gr.id=n.ref
+                         LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref
                          LEFT JOIN lives lv ON n.kind LIKE 'live%' AND lv.id=n.ref
                          LEFT JOIN courses co ON n.kind LIKE 'curso%' AND co.id=n.ref
                          LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref

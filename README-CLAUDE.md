@@ -179,6 +179,19 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Homologação (`STAGING=1`): a Igreja Esperança nasce com Beto na Mídia, Clara convidada para moderar o chat, um curso com 3 aulas, uma transmissão ao vivo e outra agendada (`staging._seed_team_courses_lives`).
 - SCHEMA_VERSION 47 (a 46 ficou com outro PR que está na homologação).
 
+## Arrecadação das igrejas (`fundraising.py`)
+
+- **Como o dinheiro anda.** A igreja recebe na conta Stripe dela (Connect, conta Express). Cada contribuição é um "destination charge" com `on_behalf_of` e `application_fee_amount`: o valor vai para a igreja e só a taxa fica no site. A tarifa da Stripe e as contestações saem do saldo do site, não da igreja. Valores sempre em centavos.
+- **A taxa nasce sem valor.** O dono define em `/ademir/arrecadacao` (percentual e, se quiser, um valor fixo). Sem taxa, `fundraising.ready()` é falso e nada publica nem recebe. A campanha guarda a taxa do dia em que foi publicada (`fund_campaigns.fee_bps`, `fee_fixed`); mudar a taxa vale para as próximas.
+- **Liberação.** Só página de igreja arrecada. O responsável envia razão social, CNPJ e contato; o dono aprova, recusa ou suspende no painel; depois a igreja completa o cadastro na própria Stripe. Documentos e dados bancários não passam pelo site.
+- **Permissão `arrecadacao`** em `staff.PERMS` para criar e editar campanhas. O 'mod' antigo não a tem. Os dados de recebimento são só do responsável pela igreja.
+- **Telas.** Públicas: `/comunidade/campanhas`, `/comunidade/campanha/<id>`, `/comunidade/contribuicao/<código>`. Da igreja: `/comunidade/g/<slug>/arrecadacao`, `/recebimento`, `/nova`, e `/comunidade/campanha/<id>/editar` e `/contribuicoes` (com planilha CSV). Do dono: `/ademir/arrecadacao` (`templates/admin_fund.html`): taxa, sobra por valor, igrejas, campanhas e reembolso.
+- **Privacidade.** Contribuir com uma igreja pode revelar religião, então o padrão é anônimo. A igreja só vê o nome de quem deixou e nunca o e-mail. Conta de menor de 18 anos não contribui. Ao apagar a conta, o registro financeiro fica sem ligação com a pessoa.
+- **Total da campanha.** Conta só o que foi confirmado, menos reembolso e contestação. Quem confirma é o webhook de `billing.py` (`on_session`, `on_adjustment`) ou a volta do pagamento; repetir o aviso não muda nada. Teste e produção não se misturam (`livemode`).
+- **Homologação (`STAGING=1`)**: pagamento e reembolso simulados, nada é cobrado. A taxa e as campanhas de exemplo vêm de `staging._seed_fundraising`; não são a decisão do dono.
+- **O que não foi testado:** a Stripe Connect real (criar a conta da igreja, cadastro, repasse, reembolso com `reverse_transfer` e contestação) e o Pix em conta conectada. Faça o ensaio de `STRIPE-PRODUCAO.md` antes de divulgar.
+- Tabelas `fund_settings`, `fund_accounts`, `fund_campaigns`, `fund_updates`, `fund_donations`, `fund_adjustments` e a coluna `posts.campaign_id`. SCHEMA_VERSION 49.
+
 ## Navegação leve (comunidade, perfil e conta)
 
 - **Fotos de perfil ficam no navegador.** `/avatar/<id>?v=` e `/comunidade/foto/<id>?v=` mantêm o `Cache-Control: private, max-age=86400` (antes o `response_headers` de `app.py` trocava por `no-store` e cada rosto era pedido de novo, com uma ida ao banco, em toda página). Trocar a foto muda o `?v=`.

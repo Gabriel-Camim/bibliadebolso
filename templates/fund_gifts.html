@@ -1,0 +1,31 @@
+{% extends "_community.html" %}
+{% set rail = false %}
+{% block title %}Contribuições · {{ c.title }} · bibliadebolso.com{% endblock %}
+{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_team.css') }}">{% endblock %}
+{% block main %}
+<section class="sp"><div class="sp-col ft">
+  <header class="ft-head">
+    <p class="cr-crumb"><a href="{{ url_for('social.church_fund', slug=grp.slug) }}">Arrecadação de {{ grp.name }}</a></p>
+    <h1>Contribuições</h1>
+    <p class="ft-under"><b>{{ c.title }}</b><a href="{{ url_for('social.campaign', campaign_id=c.id) }}">Ver campanha</a></p>
+  </header>
+  {% if rows %}
+  {% include '_fund_totals.html' %}
+  <div class="ft-sechead"><p class="ft-meta">{{ totals.n }} {{ 'contribuição' if totals.n == 1 else 'contribuições' }}</p>
+    <a class="button primary" href="{{ url_for('social.campaign_gifts', campaign_id=c.id, formato='csv') }}" download>Baixar planilha</a></div>
+  <p class="pe-hint">O nome só aparece quando a pessoa deixou. O e-mail nunca é mostrado para a igreja.</p>
+  {# No celular cada linha vira um bloco; os papéis (role) mantêm a leitura como tabela no leitor de tela. #}
+  <table class="ft-table" role="table"><caption class="visually-hidden">Contribuições, da mais nova para a mais antiga</caption>
+    <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Data</th><th role="columnheader" scope="col">Nome</th><th role="columnheader" scope="col">Valor</th><th role="columnheader" scope="col">Taxa</th><th role="columnheader" scope="col">Para a igreja</th></tr></thead>
+    <tbody role="rowgroup">{% for r in rows %}<tr role="row">
+      <td role="cell" class="ft-when">{{ r.when }}</td>
+      <td role="cell" class="ft-name{{ ' is-anon' if not r.name }}">{{ r.name or 'Anônimo' }}{% if r.refunded_cents %}<small class="ft-flag">Reembolso de <span class="ft-nb">{{ money(r.refunded_cents) }}</span></small>{% endif %}{% if r.disputed_cents %}<small class="ft-flag">Contestada no cartão: <span class="ft-nb">{{ money(r.disputed_cents) }}</span></small>{% endif %}</td>
+      <td role="cell" class="ft-num ft-amount">{{ money(r.amount_cents) }}</td>
+      <td role="cell" class="ft-num" data-label="Taxa">{{ money(r.fee) }}</td>
+      <td role="cell" class="ft-num" data-label="Para a igreja">{{ money(r.net) }}</td></tr>{% endfor %}</tbody></table>
+  {% if totals.n > rows|length %}<p class="pe-hint">Aqui estão as {{ rows|length }} mais recentes. A planilha traz todas.</p>{% endif %}
+  {% else %}<section class="ft-next"><h2>Nenhuma contribuição ainda</h2>
+    <p>{{ 'Quando alguém contribuir, o valor e a data aparecem aqui. Envie o link da campanha para a igreja.' if c.accepting else 'Quando a campanha estiver recebendo, as contribuições aparecem aqui.' }}</p>
+    {% if c.staff and c.status == 'rascunho' %}<a class="button primary" href="{{ url_for('social.campaign_edit', campaign_id=c.id) }}">Continuar rascunho</a>{% else %}<a class="button primary" href="{{ url_for('social.campaign', campaign_id=c.id) }}">Ver campanha</a>{% endif %}</section>{% endif %}
+</div></section>
+{% endblock %}

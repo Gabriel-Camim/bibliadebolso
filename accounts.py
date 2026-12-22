@@ -505,6 +505,10 @@ def delete_account():
     # antes de remover a conta, para o cliente manter acesso ao cancelamento.
     # A primeira consulta pode precisar confirmar a expiração de uma sessão
     # na Stripe. Esperamos a rede antes de reservar a escrita no banco local.
+    import fundraising
+    if fundraising.blocks_deletion(db, user_id):
+        flash("Encerre as campanhas de arrecadação da igreja, ou passe a página a outro responsável, antes de excluir a conta.")
+        return redirect(url_for("accounts.profile"))
     with db:
         allowed = can_delete_account(user_id)
     if allowed:
@@ -514,6 +518,7 @@ def delete_account():
             # desde a primeira consulta. A segunda leitura fecha essa janela.
             allowed = can_delete_account(user_id)
             if allowed:
+                fundraising.forget_donor(db, user_id)
                 db.execute("DELETE FROM users WHERE id = ?", (user_id,))
                 forget_user(user_id)
     if not allowed:

@@ -302,6 +302,7 @@ EXPORTS = (   # (nome, SQL com um parâmetro user_id). Nunca inclui senhas, toke
     ("assinaturas", "SELECT created,plan,sub_status,livemode FROM billing_orders WHERE user_id=?"),
     ("faturas", "SELECT i.invoice,i.amount,i.period_end FROM billing_invoices i JOIN billing_orders o ON o.id=i.order_id WHERE o.user_id=?"),
     ("pedidos_da_loja", "SELECT number,created,status,total,items FROM shop_orders WHERE user_id=?"),
+    ("contribuicoes_para_igrejas", "SELECT campaign_title,church_name,amount_cents,refunded_cents,status,created,paid_at FROM fund_donations WHERE user_id=?"),
     ("uso_de_ia", "SELECT ts,kind,model,input_tokens,output_tokens,seconds,chars FROM ai_usage WHERE user_id=?"),
     ("versiculo_por_email", "SELECT hour,last_day FROM verse_mail WHERE user_id=?"),
     ("versiculo_por_whatsapp", "SELECT hour,last_day,phone FROM verse_whatsapp WHERE user_id=?"),

@@ -1,0 +1,6 @@
+{# Totais para a tesouraria: arrecadado, taxa e o que vai para a igreja. Espera `totals` e `money`. #}
+<dl class="ft-totals">
+  <div class="is-net"><dt>Para a igreja</dt><dd>{{ money(totals.net) }}</dd></div>
+  <div><dt>Arrecadado</dt><dd>{{ money(totals.gross) }}</dd></div>
+  <div><dt>Taxa</dt><dd>{{ money(totals.fees) }}</dd></div>
+</dl>

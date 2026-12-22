@@ -1,0 +1,5 @@
+{# Cartão da campanha dentro de uma publicação do feed. Variável: p.campaign (fundraising.cards). O estilo fica em social.css. #}
+{% set fc = p.campaign %}
+<a class="sp-course sp-fund" href="{{ url_for('social.campaign', campaign_id=fc.id) }}">{% if fc.cover_media %}<img src="{{ url_for('social.media_mini', media_id=fc.cover_media) }}" alt="" loading="lazy">{% endif %}<span class="sp-fund-t"><small>Campanha{% if fc.status_label != 'Aberta' %} {{ fc.status_label|lower }}{% endif %} · {{ fc.church_name }}</small><b>{{ fc.title }}</b>
+  <span class="fd-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ fc.pct }}"><i style="width:{{ fc.pct }}%"></i></span>
+  <small><strong>{{ fc.raised|brl }}</strong> de {{ fc.goal_cents|brl }}</small></span></a>
