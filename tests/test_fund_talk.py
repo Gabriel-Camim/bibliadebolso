@@ -276,9 +276,9 @@ class WrittenPrayerTest(TalkBase):
         self.pray(self.client(self.person("João Pedro")), "Que ninguém se machuque.", share=True)
         marta_id, joao_id = (p["id"] for p in self.prayers())
         visitor = self.section(self.page(self.visitor))
-        self.assertIn(f'data-url="{self.path}#oracao-{joao_id}"', visitor)
-        self.assertNotIn(f'data-url="{self.path}#oracao-{marta_id}"', visitor)
-        self.assertIn(f'data-url="{self.path}#oracao-{marta_id}"', self.section(self.page(self.mc)))
+        self.assertIn(f'data-url="{self.path}?oracao={joao_id}#oracao-{joao_id}"', visitor)
+        self.assertNotIn(f'data-url="{self.path}?oracao={marta_id}#oracao-{marta_id}"', visitor)
+        self.assertIn(f'data-url="{self.path}?oracao={marta_id}#oracao-{marta_id}"', self.section(self.page(self.mc)))
 
     def test_orei_on_a_prayer_and_delete_own(self):
         self.pray(self.mc, "Que a obra termine antes das chuvas.")
@@ -357,7 +357,7 @@ class TeamTest(TalkBase):
         self.assertEqual({r["group_id"] for r in rows}, {self.gid})
         church = self.ana.get(f"/comunidade/g/{self.slug}").get_data(as_text=True)
         self.assertIn("Oração numa campanha", church)
-        self.assertIn(f"{self.path}#oracao-{pid}", church)
+        self.assertIn(f"{self.path}?oracao={pid}#oracao-{pid}", church)
         admin = self.owner.get("/ademir/comunidade").get_data(as_text=True)
         self.assertIn("Oração numa campanha", admin)
         # a equipe decide pela fila da página: manter reexibe e fecha as denúncias
@@ -424,7 +424,7 @@ class CommentTest(TalkBase):
         r = self.comment(self.mc, "Meu marido é eletricista, @ana. Posso ajudar?")
         self.assertEqual(r.status_code, 303)
         row = self.one("SELECT * FROM post_comments WHERE post_id=?", (self.anchor(),))
-        self.assertIn(f"?aba=comentarios#comentario-{row['id']}", r.headers["Location"])
+        self.assertIn(f"?aba=comentarios&comentario={row['id']}#comentario-{row['id']}", r.headers["Location"])
         html = self.section(self.page(self.visitor, "?aba=comentarios"))
         self.assertIn("Comentários · 1", html)
         self.assertIn('<a class="sp-tok" href="/comunidade/u/ana">@ana</a>', html)
@@ -449,7 +449,7 @@ class CommentTest(TalkBase):
         self.assertIn(self.path, r.headers["Location"])
         self.assertEqual(self.one("SELECT group_id FROM community_reports WHERE kind='comment'")["group_id"], self.gid)
         church = self.ana.get(f"/comunidade/g/{self.slug}").get_data(as_text=True)
-        self.assertIn(f"{self.path}?aba=comentarios#comentario-{row['id']}", church)
+        self.assertIn(f"{self.path}?aba=comentarios&amp;comentario={row['id']}#comentario-{row['id']}", church)
         # apagar: quem escreveu ou a equipe; outra pessoa não
         url = f"/campanhas/{self.cid}/comentarios/{row['id']}/apagar"
         self.assertEqual(joao.post(url, data={"csrf_token": "tok"}).status_code, 403)
@@ -535,3 +535,184 @@ class UnitTest(TalkBase):
             self.assertTrue(ft.has_link(text), text)
         for text in ("Salmo 23.1", "Às 7.30", "Sr. Jorge", "Atos 2.38-40", "Fé.Esperança.Amor", "e-mail da secretaria"):
             self.assertFalse(ft.has_link(text), text)
+
+
+class LinkAndPagesTest(TalkBase):
+    """O link de uma oração ou de um comentário traz o item mesmo se for antigo; os comentários mostram os mais novos e
+    alcançam os de antes; os que esperam aprovação sempre aparecem para quem pode vê-los."""
+
+    def add_prayers(self, n, start=0):
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                for k in range(start, start + n):
+                    db.execute("INSERT INTO fund_prayers(campaign_id,user_id,body,created) VALUES(?,?,?,?)", (self.cid, self.marta, f"Oração número {k}.", 1000 + k))
+
+    def add_comments(self, n, hidden=0, user=None, label="Comentário"):
+        anchor = self.anchor()
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                for k in range(n):
+                    db.execute("INSERT INTO post_comments(post_id,user_id,body,created,hidden) VALUES(?,?,?,?,?)",
+                               (anchor, user or self.marta, f"{label} número {k}.", 1000 + k, hidden))
+        return [r["id"] for r in self.query("SELECT id FROM post_comments WHERE post_id=? ORDER BY id", (anchor,))]
+
+    def test_link_to_an_old_prayer_shows_it(self):
+        self.pray(self.mc, "A oração antiga do link.", share=True)
+        old = self.prayers()[0]["id"]
+        self.add_prayers(15)
+        plain = self.section(self.page(self.visitor))
+        self.assertNotIn(f'id="oracao-{old}"', plain)                       # fora das 10 primeiras
+        self.assertIn(f'data-url="{self.path}?oracao={old}#oracao-{old}"',
+                      self.section(self.page(self.visitor, "?oracoes=todas")))   # o link compartilhado leva o ?oracao=
+        linked = self.section(self.page(self.visitor, f"?oracao={old}"))
+        self.assertIn(f'id="oracao-{old}"', linked)
+        self.assertIn("A oração antiga do link.", linked)
+        self.assertIn("Oração do link", linked)
+        self.assertRegex(linked, r'id="ft-aba-or"[^>]*checked')
+        self.assertEqual(linked.count(f'id="oracao-{old}"'), 1)
+        self.assertIn("Ver mais 5 orações", linked)                         # 16 - 10 na lista - 1 no alto
+        # uma das primeiras: só rola, sem repetir no alto
+        recent = self.prayers()[-1]["id"]
+        top = self.section(self.page(self.visitor, f"?oracao={recent}"))
+        self.assertNotIn("Oração do link", top)
+        self.assertEqual(top.count(f'id="oracao-{recent}"'), 1)
+        # lixo no endereço não quebra a página
+        for junk in ("abc", "-3", "99999999999999999999999"):
+            self.assertNotIn("Oração do link", self.section(self.page(self.visitor, f"?oracao={junk}")))
+        # o link da denúncia também leva o ?oracao= e a volta depois de "Orei" também
+        with self.app.test_request_context():
+            self.assertTrue(ft.report_link(get_db(), ft.REPORT_KIND, old).endswith(f"?oracao={old}#oracao-{old}"))
+        r = self.client(self.person("João Pedro")).post(f"/campanhas/{self.cid}/oracoes/{old}/orei", data={"csrf_token": "tok"})
+        self.assertTrue(r.headers["Location"].endswith(f"?oracao={old}#oracao-{old}"))
+
+    def test_church_only_or_hidden_prayer_by_link_is_not_shown_to_the_public(self):
+        secret = "Pela saúde do meu pai, só a igreja."
+        self.pray(self.mc, secret, vis="igreja")
+        pid = self.prayers()[0]["id"]
+        self.add_prayers(15)
+        for client in (self.visitor, self.client(self.person("Outra Pessoa")), self.caio):
+            html = self.page(client, f"?oracao={pid}")
+            self.assertNotIn(secret, html)
+            self.assertNotIn(f'id="oracao-{pid}"', html)
+        for client in (self.mc, self.ana, self.beto):
+            self.assertIn(secret, self.section(self.page(client, f"?oracao={pid}")))
+        # oculta pela equipe: some do link para o público, a equipe continua vendo
+        self.pray(self.mc, "Uma oração que a equipe ocultou.")
+        hidden = self.prayers()[-1]["id"]
+        self.add_prayers(12, start=100)
+        self.assertEqual(self.ana.post(f"/campanhas/{self.cid}/oracoes/{hidden}/ocultar", data={"csrf_token": "tok", "acao": "ocultar"}).status_code, 303)
+        self.assertNotIn("Uma oração que a equipe ocultou.", self.page(self.visitor, f"?oracao={hidden}"))
+        team = self.section(self.page(self.ana, f"?oracao={hidden}"))
+        self.assertIn("Uma oração que a equipe ocultou.", team)
+        self.assertIn("Oculta: só a equipe vê", team)
+
+    def test_newest_comments_with_older_pages_with_and_without_script(self):
+        ids = self.add_comments(101)
+        html = self.section(self.page(self.visitor, "?aba=comentarios"))
+        self.assertEqual(html.count('id="comentario-'), ft.COMMENT_PAGE)
+        self.assertIn("Comentário número 100.", html)                      # o mais novo aparece
+        self.assertNotIn("Comentário número 0.", html)
+        self.assertLess(html.find("Comentário número 71."), html.find("Comentário número 100."))   # do mais antigo para o mais novo
+        first = ids[-ft.COMMENT_PAGE]
+        self.assertIn(f"?aba=comentarios&amp;comentarios_antes={first}#comentarios", html)
+        self.assertIn("Ver comentários anteriores", html)
+        # sem script: a página anterior pelo endereço, até chegar ao primeiro
+        seen, before, pages = set(), first, 0
+        while before:
+            part = self.section(self.page(self.visitor, f"?comentarios_antes={before}"))
+            self.assertRegex(part, r'id="ft-aba-cm"[^>]*checked')
+            self.assertIn("Ver os comentários mais recentes", part)
+            found = [int(n) for n in re.findall(r'id="comentario-(\d+)"', part)]
+            self.assertTrue(found and max(found) < before)
+            seen.update(found)
+            m = re.search(r"comentarios_antes=(\d+)", part)
+            before = int(m.group(1)) if m else None
+            pages += 1
+        self.assertEqual(seen, set(ids[:-ft.COMMENT_PAGE]))
+        self.assertEqual(pages, 3)
+        # com script: só os itens, antes de ?antes=
+        answer = self.visitor.get(f"/campanhas/{self.cid}/comentarios?antes={first}").get_json()
+        self.assertEqual(answer["html"].count('id="comentario-'), ft.COMMENT_PAGE)
+        self.assertTrue(answer["more"])
+        self.assertEqual(answer["first"], ids[-2 * ft.COMMENT_PAGE])
+        last = self.visitor.get(f"/campanhas/{self.cid}/comentarios?antes={ids[11]}").get_json()
+        self.assertEqual(last["html"].count('id="comentario-'), 11)
+        self.assertFalse(last["more"])
+        self.assertIn("Comentário número 0.", last["html"])
+        # um comentário novo, depois de 101, aparece na página e na volta do formulário
+        r = self.comment(self.client(self.person("João Pedro")), "O comentário mais novo de todos.")
+        self.assertEqual(r.status_code, 303)
+        self.assertIn("O comentário mais novo de todos.", self.section(self.page(self.visitor, "?aba=comentarios")))
+
+    def test_comments_turned_off_hide_the_older_pages_from_the_public(self):
+        ids = self.add_comments(40)
+        self.assertEqual(self.set_mode(self.ana, "desligados").status_code, 303)
+        self.assertEqual(self.visitor.get(f"/campanhas/{self.cid}/comentarios?antes={ids[-1]}").status_code, 404)
+        self.assertTrue(self.ana.get(f"/campanhas/{self.cid}/comentarios?antes={ids[-1]}").get_json()["ok"])
+
+    def test_waiting_comments_always_show_for_the_team_and_the_author(self):
+        self.add_comments(3, hidden=ft.WAITING, label="Antigo esperando")
+        self.add_comments(101)
+        self.assertEqual(self.set_mode(self.ana, "aprovacao").status_code, 303)
+        self.assertEqual(self.comment(self.mc, "Pendente depois de 104.").status_code, 303)
+        waiting = self.query("SELECT id FROM post_comments WHERE hidden=? ORDER BY id", (ft.WAITING,))
+        self.assertEqual(len(waiting), 4)
+        team = self.section(self.page(self.ana, "?aba=comentarios"))
+        self.assertIn("4 esperam aprovação", team)
+        self.assertIn("Esperam a aprovação da igreja", team)
+        for w in waiting:
+            self.assertIn(f'id="comentario-{w["id"]}"', team)
+            self.assertIn(f"/comentarios/{w['id']}/aprovar", team)
+        self.assertIn("Comentário número 100.", team)
+        mine = self.section(self.page(self.mc, "?aba=comentarios"))
+        self.assertIn("Pendente depois de 104.", mine)                     # quem escreveu vê os seus
+        self.assertIn("Antigo esperando número 0.", mine)                  # (Marta escreveu os antigos também)
+        other = self.section(self.page(self.client(self.person("Outra Pessoa")), "?aba=comentarios"))
+        self.assertNotIn("Antigo esperando", other)
+        self.assertNotIn("Pendente depois de 104.", other)
+        self.assertNotIn("Pendente depois de 104.", self.page(self.visitor, "?aba=comentarios"))
+        # aprovado, um antigo volta pelo link com ?comentario=
+        old = waiting[0]["id"]
+        r = self.ana.post(f"/campanhas/{self.cid}/comentarios/{old}/aprovar", data={"csrf_token": "tok", "acao": "aprovar"})
+        self.assertTrue(r.headers["Location"].endswith(f"comentario={old}#comentario-{old}"))
+        linked = self.section(self.page(self.visitor, f"?comentario={old}"))
+        self.assertIn("Comentário do link", linked)
+        self.assertIn("Antigo esperando número 0.", linked)
+        self.assertRegex(linked, r'id="ft-aba-cm"[^>]*checked')
+
+    def test_link_to_an_old_comment_and_who_sees_it(self):
+        ids = self.add_comments(60)
+        old = ids[0]
+        with self.app.test_request_context():
+            link = ft.report_link(get_db(), "comment", old)
+        self.assertTrue(link.endswith(f"?aba=comentarios&comentario={old}#comentario-{old}"))
+        html = self.section(self.page(self.visitor, link.split(self.path, 1)[1].split("#")[0]))
+        self.assertIn("Comentário do link", html)
+        self.assertIn(f'id="comentario-{old}"', html)
+        self.assertEqual(html.count(f'id="comentario-{old}"'), 1)
+        # o botão de denúncia volta com o ?comentario=
+        self.assertIn(f'value="{self.path}?aba=comentarios&amp;comentario={old}#comentario-{old}"', self.section(self.page(self.client(self.person("Leitora")), f"?comentario={old}")))
+        # escondido pelas denúncias: só a equipe vê pelo link
+        self.run_sql("UPDATE post_comments SET hidden=1 WHERE id=?", (old,))
+        self.assertNotIn(f'id="comentario-{old}"', self.page(self.visitor, f"?comentario={old}"))
+        self.assertNotIn(f'id="comentario-{old}"', self.page(self.mc, f"?comentario={old}"))
+        team = self.section(self.page(self.ana, f"?comentario={old}"))
+        self.assertIn(f'id="comentario-{old}"', team)
+        self.assertIn("Escondido pelas denúncias: só a equipe vê", team)
+        self.assertNotIn(f"/comentarios/{old}/amem", team)
+        # quem espera aprovação, pelo link, não aparece para outra pessoa
+        self.run_sql("UPDATE post_comments SET hidden=? WHERE id=?", (ft.WAITING, ids[1]))
+        self.assertNotIn(f'id="comentario-{ids[1]}"', self.page(self.client(self.person("Outra Pessoa")), f"?comentario={ids[1]}"))
+
+    def test_still_no_inline_handlers(self):
+        self.add_comments(40)
+        self.add_prayers(15)
+        old = self.query("SELECT id FROM post_comments ORDER BY id LIMIT 1")[0]["id"]
+        pid = self.prayers()[0]["id"]
+        for query in ("?aba=comentarios", f"?comentarios_antes={old + 5}", f"?comentario={old}", f"?oracao={pid}"):
+            for client in (self.visitor, self.ana, self.mc):
+                self.assertIsNone(re.search(r"<[a-zA-Z][^<>]*\son[a-z]+\s*=", self.page(client, query)), query)
+        frag = self.visitor.get(f"/campanhas/{self.cid}/comentarios?antes={old + 20}").get_json()["html"]
+        self.assertIsNone(re.search(r"<[a-zA-Z][^<>]*\son[a-z]+\s*=", frag))

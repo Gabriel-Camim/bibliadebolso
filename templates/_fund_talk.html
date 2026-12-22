@@ -1,11 +1,14 @@
 {# Orações e comentários da campanha (etapa 11), como final/campanha.html. As abas são dois botões de rádio irmãos dos
-   painéis: trocam sem script (CSS ~); ?aba=comentarios abre a segunda. fund_talk.js abre a aba do endereço, marca
+   painéis: trocam sem script (CSS ~); ?aba=comentarios abre a segunda. ?oracao=<id> e ?comentario=<id> trazem o item do
+   link no alto da lista quando ele não está entre os primeiros. Os comentários mostram os mais novos; "Ver comentários
+   anteriores" é um link (?comentarios_antes=<id>) que fund_talk.js troca por uma busca sem recarregar. Os que esperam
+   aprovação ficam numa lista à parte, sempre à vista de quem pode vê-los. fund_talk.js abre a aba do endereço, marca
    "Orei"/"Amém" sem recarregar, conta as letras e traz mais orações (com "carregando" e "erro"). Variáveis: c, talk, path. #}
 {% from "_fund_wizard_ui.html" import ico %}
 {% import "_fund_talk_items.html" as ti %}
 {% set t = talk %}
 {% set cm_tab = t.tab == 'comentarios' %}
-<section class="fp-sec ft" id="oracoes" aria-labelledby="talk-h" data-ft data-more-url="{{ url_for('fund_talk.prayer_page', cid=c.id) }}">
+<section class="fp-sec ft" id="oracoes" aria-labelledby="talk-h" data-ft data-more-url="{{ url_for('fund_talk.prayer_page', cid=c.id) }}" data-older-url="{{ url_for('fund_talk.comment_page', cid=c.id) }}">
   <h2 id="talk-h">Orações e comentários</h2>
   <input type="radio" name="ft-aba" id="ft-aba-or" class="ft-radio" aria-controls="ft-p-or"{% if not cm_tab %} checked{% endif %}>
   <input type="radio" name="ft-aba" id="ft-aba-cm" class="ft-radio" aria-controls="comentarios"{% if cm_tab %} checked{% endif %}>
@@ -43,6 +46,7 @@
     {% elif t.can_write and t.why == 'idade' %}<p class="ft-hint">Para orar e comentar, <a href="{{ url_for('friends.age_page', next=path ~ '#orar') }}">informe a sua data de nascimento</a>. A comunidade é para quem tem 12 anos ou mais.</p>{% endif %}
 
     {% if t.readable %}
+    {% if t.linked_prayer %}<div class="ft-linked"><p class="ft-sub">Oração do link</p><ul class="ft-list">{{ ti.prayer(t.linked_prayer, c, t, path) }}</ul></div>{% endif %}
     <ul class="ft-list" data-ft-list>{% for p in t.prayers %}{{ ti.prayer(p, c, t, path) }}{% endfor %}</ul>
     {% if t.more %}<a class="fp-btn sec ft-more" href="{{ path }}?oracoes=todas#oracoes" data-ft-more data-before="{{ t.prayers[-1].id if t.prayers else '' }}" data-left="{{ t.more }}">Ver mais {{ t.more }} {{ 'oração' if t.more == 1 else 'orações' }}</a>{% endif %}
     <div class="ft-status" data-ft-status role="status" aria-live="polite"></div>
@@ -62,8 +66,15 @@
     {% endif %}
     {% if t.off %}<p class="fp-note">{{ ico('info') }}<span>A igreja desligou os comentários desta campanha. As orações continuam abertas.{% if t.mod and t.comments %} Só a equipe vê os comentários que já existiam.{% endif %}</span></p>{% endif %}
     {% if t.readable %}
-    {% if t.comments %}<ul class="ft-list">{% for m in t.comments %}{{ ti.comment(m, c, t, path) }}{% endfor %}</ul>
-    {% elif not t.off %}<p class="ft-empty">Nenhum comentário ainda.</p>{% endif %}
+    {% if t.linked_comment %}<div class="ft-linked"><p class="ft-sub">Comentário do link</p><ul class="ft-list">{{ ti.comment(t.linked_comment, c, t, path) }}</ul></div>{% endif %}
+    {% if t.waiting %}<div class="ft-linked"><p class="ft-sub">{{ 'Esperam a aprovação da igreja' if t.mod else 'Esperando a aprovação da igreja' }}</p>
+      <ul class="ft-list">{% for m in t.waiting %}{{ ti.comment(m, c, t, path) }}{% endfor %}</ul>
+      {% if t.waiting_cut %}<p class="help">Aprove ou recuse estes para ver os próximos.</p>{% endif %}</div>{% endif %}
+    {% if t.older %}<a class="fp-btn sec ft-more" href="{{ path }}?aba=comentarios&amp;comentarios_antes={{ t.comments[0].id }}#comentarios" data-ft-older data-before="{{ t.comments[0].id }}">Ver comentários anteriores</a>{% endif %}
+    <div class="ft-status" data-ft-older-status role="status" aria-live="polite"></div>
+    {% if t.comments %}<ul class="ft-list" data-ft-comments>{% for m in t.comments %}{{ ti.comment(m, c, t, path) }}{% endfor %}</ul>
+    {% elif not t.off and not t.waiting and not t.linked_comment %}<p class="ft-empty">Nenhum comentário ainda.</p>{% endif %}
+    {% if t.newer %}<a class="fp-btn sec ft-more" href="{{ path }}?aba=comentarios#comentarios">Ver os comentários mais recentes</a>{% endif %}
     {% endif %}
     {% if not t.off and t.can_write %}
       {% if t.why is none %}

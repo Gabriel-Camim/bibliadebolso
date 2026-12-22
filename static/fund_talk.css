@@ -71,3 +71,5 @@ p.ft-body {white-space:pre-line}
 .ft-mod {padding:.75rem 1rem;border-radius:var(--fp-r);background:var(--surface-2);border:1px solid var(--line)}
 .ft-mod > summary {display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;cursor:pointer}
 .ft-mod[open] > summary {margin-bottom:.75rem}
+.ft-linked {display:grid;gap:.75rem;padding:1rem;border-radius:var(--fp-r);border:1px solid var(--line);background:var(--surface)}
+.ft-sub {font-size:.875rem;font-weight:600;color:var(--ink-2)}
