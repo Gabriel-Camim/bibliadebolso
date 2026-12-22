@@ -1,0 +1,6 @@
+{# Caixa da equipe na sala (etapa 12): fixar uma campanha aberta da própria igreja. fo vem de fund_map.live_options. #}
+<form method="post" action="{{ url_for('fund_map.live_pin', live_id=live.id) }}" class="fm-pinform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% if fo.options %}<label>Campanha fixada na transmissão<select name="campanha">{% for o in fo.options %}<option value="{{ o.id }}"{% if fo.pinned == o.id %} selected{% endif %}>{{ o.title }}</option>{% endfor %}</select></label>
+  <button class="button secondary small" name="acao" value="fixar">{{ 'Trocar a campanha' if fo.pinned else 'Fixar campanha' }}</button>{% endif %}
+  {% if fo.pinned %}<button class="sp-linkbtn" name="acao" value="tirar">Tirar a campanha</button>{% endif %}
+</form>
