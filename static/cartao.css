@@ -2,9 +2,9 @@
    Com JavaScript (classe cg-js no <html>), a imagem começa escondida atrás de um cartão "sendo montado" e aparece
    quando o cartao.js marca .is-ready. Se o script não carregar, a imagem aparece sozinha depois de 4 s. */
 .cg {display:grid;gap:1.5rem;align-items:start;grid-template-columns:minmax(0,1fr);max-width:68rem;margin:0 auto 2.5rem}
-@media (min-width:860px) {.cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:2.5rem}}
 
-.cg-stage {position:relative;margin:0;aspect-ratio:1080/1350;width:100%;max-width:26rem;justify-self:center;
+
+.cg-stage {position:relative;margin:0;aspect-ratio:1080/1350;width:min(100%,26rem);width:min(100%,26rem,calc((100svh - 12rem) * 1080 / 1350));justify-self:center;
   border-radius:1.1rem;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-2)}
 .cg-img {display:block;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .cg-loading {position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:.9rem;padding:16% 13%;
@@ -32,7 +32,7 @@
 .cg-status {min-height:1.4em;margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
 .cg-actions {margin-top:.2rem}
 
-.cg-styles {margin-top:.6rem}
+.cg-styles {margin-top:-.6rem;width:min(100%,26rem);justify-self:center}
 .cg-styles-label {margin:0 0 .45rem;font-weight:600;font-size:.9rem;color:var(--ink-2)}
 .cg-styles ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
 .cg-styles a {display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem .85rem .4rem .45rem;border:1px solid var(--line);
@@ -48,4 +48,12 @@
   .cg-line::after {animation:none}
   .cg-stage.is-busy .cg-bar span {animation:none;width:100%}
   .cg-js .cg-stage:not(.is-ready) .cg-img {transform:none}
+}
+
+/* computador: cartão à esquerda; texto, ações e fundos à direita (vem por último para valer sobre o do celular) */
+@media (min-width:860px) {
+  .cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);grid-template-rows:auto 1fr;gap:1.2rem 2.5rem}
+  .cg-stage {grid-row:1 / span 2}
+  .cg-styles {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
+  .cg-side {grid-column:2;grid-row:1}
 }

@@ -24,6 +24,18 @@
          alt="Cartão com o versículo {{ verse.reference }}: {{ verse.text }}">
   </figure>
 
+  {# Fundos logo abaixo do cartão: no celular a pessoa vê a troca sem rolar a página #}
+  <nav class="cg-styles" aria-label="Fundo do cartão">
+    <p class="cg-styles-label">Fundo</p>
+    <ul>
+      {% for s in styles %}
+      <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug) }}" rel="nofollow" data-card-style="{{ s.slug }}" data-src="{{ s.url }}"
+             {% if s.slug == estilo %}aria-current="true"{% endif %}>
+        <span class="cg-swatch" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
   <div class="cg-side">
     <blockquote class="cg-verse">{{ verse.text }}</blockquote>
     <cite class="cg-ref">{{ verse.reference }}</cite>
@@ -37,16 +49,6 @@
               data-filename="{{ filename }}">{{ icon('share',17) }} Compartilhar</button>
     </div>
 
-    <nav class="cg-styles" aria-label="Fundo do cartão">
-      <p class="cg-styles-label">Fundo</p>
-      <ul>
-        {% for s in styles %}
-        <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug) }}" rel="nofollow" data-card-style="{{ s.slug }}" data-src="{{ s.url }}"
-               {% if s.slug == estilo %}aria-current="true"{% endif %}>
-          <span class="cg-swatch" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
 
     <p class="cg-more"><a class="link-quiet" href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler no capítulo</a>
       · <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar este versículo</a></p>

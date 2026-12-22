@@ -121,7 +121,7 @@
 .nb-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--gold); }
 .nb-share-social { display: flex; flex-wrap: wrap; gap: .6rem; align-items: start; padding-top: .9rem; border-top: 1px solid var(--line); }
 
-.nb-tools { position: sticky; top: .5rem; z-index: 20; display: flex; align-items: center; gap: .15rem; padding: .35rem; border: 1px solid var(--line); border-radius: .9rem; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); box-shadow: 0 6px 20px -12px #0004; overflow-x: auto; scrollbar-width: none; }
+.nb-tools { position: sticky; top: .5rem; z-index: 20; display: flex; align-items: center; gap: .15rem; padding: .35rem; border: 1px solid var(--line); border-radius: .9rem; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 6px 20px -12px #0004; overflow-x: auto; scrollbar-width: none; }
 .nb-tools::-webkit-scrollbar { display: none; }
 .nb-tools > button, .nb-tools .nb-pop > summary { flex: none; min-width: 2.3rem; height: 2.3rem; padding: 0 .55rem; display: inline-grid; place-items: center; border: 0; border-radius: .55rem; background: none; color: var(--ink-2); font: 600 .95rem/1 var(--sans); cursor: pointer; }
 .nb-tools > button:hover, .nb-tools .nb-pop > summary:hover { background: var(--surface-2); color: var(--ink); }
