@@ -263,9 +263,11 @@ def card_funnel(db, n=30):
                           GROUP BY detail ORDER BY n DESC""", (first,))
     formats = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_format' AND day>=?
                            GROUP BY detail ORDER BY n DESC""", (first,))
+    daily = {row[0]: row[1] for row in db.execute(
+        "SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_daily' AND day>=? GROUP BY detail", (first,))}
     texts = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_text' AND day>=?
                          GROUP BY detail ORDER BY n DESC LIMIT 8""", (first,))
-    return dict(steps=out, channels=channels, styles=styles, formats=formats, texts=texts, back=back)
+    return dict(steps=out, channels=channels, styles=styles, formats=formats, texts=texts, back=back, daily=daily)
 
 
 # ───────────────────────── Loja ─────────────────────────

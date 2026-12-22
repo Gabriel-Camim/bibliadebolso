@@ -125,10 +125,12 @@ class VerseCardTest(TestCase):
         send.assert_not_called()
         self.assertTrue(result["cartao_do_dia"]["ok"])
         self.assertEqual(result["cartao_do_dia"]["id"], verse["id"])
-        # conversa e status, em todos os fundos (o versículo do dia cabe num cartão só)
-        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS))
+        # conversa e status, em todos os fundos (o versículo do dia cabe num cartão só), mais o cartão de hoje do /hoje
+        # em status e papel de parede (endereço curto, fundo desenhado do dia)
+        self.assertEqual(result["cartao_do_dia"]["novos"], 2 * len(verse_card.ESTILOS) + 2)
         self.assertEqual(again["cartao_do_dia"]["novos"], 0)              # já estavam no disco
         self.assertEqual(len(self.cards()), 2 * len(verse_card.ESTILOS))
+        self.assertEqual(len(list((self.folder / "cartoes").glob("c-*"))), 2)       # o cartão de hoje (status e tela)
         with patch("verse_card.render", side_effect=AssertionError("já estava pronto")):
             self.assertEqual(self.client.get(f"/cartao/{verse['id']}.png").status_code, 200)
 
@@ -976,3 +978,84 @@ class CardTemplatesTest(TestCase):
             with db:
                 db.execute("DELETE FROM users WHERE id=1")
             self.assertEqual(db.execute("SELECT count(*) FROM card_templates").fetchone()[0], 0)
+
+
+class DailyCardTest(TestCase):
+    """Fase 4: cartão de hoje no /hoje, pronto para o status e para o papel de parede."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        verse_card._daily_codes.clear()
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "dia.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def test_style_rotates_through_the_drawn_families(self):
+        from datetime import timedelta
+        import card_backgrounds
+        days = [date(2026, 12, 22) + timedelta(days=i) for i in range(len(card_backgrounds.FAMILIAS))]
+        styles = [verse_card.daily_style(d) for d in days]
+        self.assertEqual({s.rsplit("-", 1)[0] for s in styles}, set(card_backgrounds.FAMILIAS))   # uma família por dia
+        self.assertTrue(all(verse_card.style_or_default(s) == s for s in styles))                  # todos válidos
+        self.assertEqual(verse_card.daily_style(days[0]), verse_card.daily_style(days[0]))         # o mesmo para todos
+
+    def test_today_page_shows_the_card_with_status_and_wallpaper(self):
+        day = date(2026, 12, 22)
+        with patch("journey.today", return_value=day):
+            verse = journey.daily_verse()
+            html = self.client.get("/hoje", headers=self.BROWSER).get_data(as_text=True)
+            again = self.client.get("/hoje", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("data-daily-card", html)
+        self.assertIn("Postar no status", html)
+        self.assertIn("Papel de parede", html)
+        self.assertIn("cartao-dia.js", html)
+        estilo = verse_card.daily_style(day)
+        self.assertIn(f"estilo={estilo}", html)                          # "Editar" abre o gerador com o fundo de hoje
+        codes = re.findall(r'data-url="/c/([A-Za-z0-9]+)"', html)
+        self.assertEqual(len(codes), 1)
+        self.assertEqual(codes, re.findall(r'data-url="/c/([A-Za-z0-9]+)"', again))     # mesma receita a cada visita
+        with self.app.app_context():
+            spec, found = verse_card.recipe(codes[0])
+        self.assertEqual((spec["estilo"], spec["formato"], found["id"]), (estilo, "status", verse["id"]))
+        papel = re.search(r'href="(/c/[A-Za-z0-9]+\.(?:png|jpg)\?[^"]+)" download="([^"]+)"', html)
+        self.assertTrue(papel)
+        self.assertTrue(papel.group(2).endswith("-papel-de-parede." + verse_card.image_ext(estilo)))
+        image = self.client.get(papel.group(1).replace("&amp;", "&"))
+        self.assertEqual(image.status_code, 200)
+        self.assertEqual(Image.open(BytesIO(image.data)).size, verse_card.FORMATOS["tela"]["size"])
+
+    def test_today_page_does_not_write_a_recipe_each_visit(self):
+        day = date(2026, 12, 22)
+        with patch("journey.today", return_value=day):
+            self.client.get("/hoje", headers=self.BROWSER)
+            with patch("verse_card.recipe_code", side_effect=AssertionError("foi ao banco de novo")):
+                self.assertEqual(self.client.get("/hoje", headers=self.BROWSER).status_code, 200)
+
+    def test_thumbnail_is_small_and_cached_apart(self):
+        with self.app.app_context(), self.app.test_request_context():
+            code = verse_card.recipe_code(PSALM_23_1, "colinas-1", "status")
+        ext = verse_card.image_ext("colinas-1")
+        full = self.client.get(f"/c/{code}.{ext}?parte=1&v={verse_card.VERSAO}")
+        mini = self.client.get(f"/c/{code}.{ext}?parte=1&v={verse_card.VERSAO}&mini=1")
+        self.assertEqual(mini.status_code, 200)
+        self.assertEqual(Image.open(BytesIO(mini.data)).size[0], verse_card.MINI_WIDTH)
+        self.assertLess(len(mini.data), len(full.data) / 3)
+        self.assertNotEqual(full.headers["ETag"], mini.headers["ETag"])
+
+    def test_daily_events_are_counted_in_the_panel(self):
+        import metrics
+        with self.client.session_transaction() as saved:
+            saved["_csrf"] = "protecao"
+        for detail in ("status", "papel", "status", "outra"):
+            self.client.post("/cartao/evento", json={"tipo": "dia", "detalhe": detail, "verso": PSALM_23_1},
+                             headers={**self.BROWSER, "X-CSRF-Token": "protecao"})
+        with self.app.app_context():
+            from core import get_db
+            rows = get_db().execute("SELECT detail FROM site_events WHERE kind='card_daily'").fetchall()
+        self.assertEqual(sorted(r[0] for r in rows), ["papel", "status", "status", "status"])
+        with self.app.app_context():
+            from core import get_db
+            funnel = metrics.card_funnel(get_db())
+        self.assertGreaterEqual(funnel["daily"].get("status", 0), 1)

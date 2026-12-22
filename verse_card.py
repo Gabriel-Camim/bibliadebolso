@@ -737,6 +737,14 @@ def prerender_daily(day=None):
                 if not cache_path(verse["id"], estilo, formato, parte).exists():
                     png_for(verse, estilo, formato, parte)
                     made += 1
+    # Cartão do dia do /hoje (status e papel de parede, com o endereço curto): pronto antes de a primeira pessoa abrir.
+    estilo = daily_style(day)
+    for formato in ("status", "tela"):
+        code = recipe_code(verse["id"], estilo, formato)
+        for parte in range(1, len(split_text(verse["text"], formato)) + 1):
+            if not (_dir() / f"c-{code}-{parte}-v{VERSAO}.{image_ext(estilo)}").exists():
+                png_for(verse, estilo, formato, parte, code)
+                made += 1
     return {"ok": True, "versiculo": verse["reference"], "id": verse["id"], "novos": made, "receitas_apagadas": purge_recipes()}
 
 
@@ -814,6 +822,60 @@ def _is_robot():
     import gifts
     import telemetry
     return gifts._is_bot() or telemetry.parse_agent(request.headers.get("User-Agent"))[0] == "bot"
+
+
+# ───────────────────────── Cartão do dia (/hoje) ─────────────────────────
+
+MINI_WIDTH = 360          # miniatura do /hoje e das coleções: o cartão inteiro pesa 200 a 300 KB, a miniatura uns 25 KB
+_daily_codes = {}
+
+
+def _thumbnail(data, ext):
+    from PIL import Image
+    image = Image.open(BytesIO(data))
+    image.thumbnail((MINI_WIDTH, MINI_WIDTH * 3))
+    out = BytesIO()
+    if ext == "jpg":
+        image.convert("RGB").save(out, "JPEG", quality=82, optimize=True, progressive=True)
+    else:
+        image.save(out, "PNG", optimize=True)
+    return out.getvalue()
+
+
+def daily_style(day=None):
+    """Fundo do cartão do dia: as famílias desenhadas se revezam a cada dia, e cada volta usa outra variação."""
+    import journey
+    day = day or journey.today()
+    families = list(card_backgrounds.FAMILIAS)
+    n = day.toordinal()
+    return f"{families[n % len(families)]}-{(n // len(families)) % card_backgrounds.VARIACOES + 1}"
+
+
+def _daily_code(verse_id, estilo, formato):
+    key = (int(verse_id), estilo, formato)
+    if key not in _daily_codes:
+        if len(_daily_codes) > 64:
+            _daily_codes.clear()
+        _daily_codes[key] = recipe_code(verse_id, estilo, formato)
+    return _daily_codes[key]
+
+
+def daily_cards(verse, day=None):
+    """Cartão do dia pronto para o /hoje: o mesmo para todos, em status e papel de parede, com o endereço curto.
+    A receita fica guardada na memória do processo para a página não ir ao banco toda vez."""
+    estilo = daily_style(day)
+    cards = {"estilo": estilo, "nome": card_backgrounds.name(estilo),
+             "editar": url_for("cartao.page", verse_id=verse["id"], estilo=estilo, formato="status")}
+    for formato in ("status", "tela"):
+        code = _daily_code(verse["id"], estilo, formato)
+        partes = len(split_text(verse["text"], formato))
+        cards[formato] = {"code": code, "partes": partes,
+                          "images": [short_image_url(code, i, estilo=estilo) for i in range(1, partes + 1)]}
+    cards["mini"] = cards["status"]["images"][0] + "&mini=1"
+    base = f"cartao-{verse['book_code'].lower()}-{verse['chapter']}-{verse['verse']}".replace(" ", "")
+    cards["nome_arquivo"] = base + "-status." + image_ext(estilo)
+    cards["nome_papel"] = base + "-papel-de-parede." + image_ext(estilo)
+    return cards
 
 
 # ───────────────────────── Rotas ─────────────────────────
@@ -960,8 +1022,11 @@ def short_image(code, ext="png"):
     opts = spec_options(spec, verse)
     if not 1 <= parte <= len(split_text(verse["text"], spec["formato"], opts["letra"])):
         abort(404)
+    mini = request.args.get("mini") == "1"
     try:
         data = png_for(verse, spec["estilo"], spec["formato"], parte, spec["code"], opts)
+        if mini:
+            data = _thumbnail(data, ext)
     except ImportError:
         abort(503)
     response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
@@ -969,7 +1034,7 @@ def short_image(code, ext="png"):
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     else:
         response.headers["Cache-Control"] = "public, max-age=86400"
-    response.set_etag(hashlib.sha256(f"c|{spec['code']}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    response.set_etag(hashlib.sha256(f"c|{spec['code']}|{parte}|{VERSAO}|{int(mini)}".encode()).hexdigest()[:16])
     return response.make_conditional(request)
 
 
@@ -1098,7 +1163,7 @@ def delete_template(template_id):
 # ───────────────────────── Funil ─────────────────────────
 # O que a pessoa faz na página do cartão vira um evento em site_events (sem texto pessoal, sem IP), com as mesmas
 # regras das visitas: não conta robô nem quem pede "Não rastrear". Abrir a página já é contado como visita (kind=view).
-EVENTOS = {"fundo": "card_edit", "formato": "card_format", "texto": "card_text", "foto": "card_photo", "baixar": "card_download",
+EVENTOS = {"dia": "card_daily", "fundo": "card_edit", "formato": "card_format", "texto": "card_text", "foto": "card_photo", "baixar": "card_download",
            "compartilhar": "card_share"}
 CANAIS = ("arquivo", "folha", "copiar")
 
@@ -1119,6 +1184,8 @@ def event():
         detail = style_or_default(detail)
     elif kind == "card_format":
         detail = format_or_default(detail)
+    elif kind == "card_daily":
+        detail = detail if detail in ("status", "papel") else "status"
     elif kind == "card_photo":
         detail = detail if detail in ("escolheu", "natural", "pb", "sepia", "site") else "escolheu"   # nunca a foto
     elif kind == "card_text":
