@@ -204,6 +204,24 @@ class CardArtAdminTest(TestCase):
         anon = self.app.test_client()
         self.assertEqual(anon.get("/ademir/cartoes/fundos").status_code, 302)
 
+    def test_failed_search_says_the_status_and_one_bad_object_is_skipped(self):
+        import requests
+
+        class Refused:
+            status_code = 403
+        error = requests.HTTPError("403", response=Refused())
+        with patch("card_art._get", side_effect=error), self.app.app_context():
+            made, skipped, message = card_art.import_candidates("met", "sky", fetch=card_art.search_met)
+        self.assertIn("HTTP 403", message)
+        self.assertIn("tente outra fonte", message)
+
+        def flaky(url, **params):
+            if url.endswith("/11"):
+                raise requests.HTTPError("500", response=Refused())
+            return fake_get(url, **params)
+        with patch("card_art._get", side_effect=flaky), self.app.app_context():
+            self.assertEqual(card_art.search_met("landscape", 5), [])          # 12 e 13 não servem; 11 falhou
+
     def test_failed_search_reports_and_keeps_going(self):
         import requests
         with patch("card_art._get", side_effect=requests.ConnectionError("fora")):

@@ -96,7 +96,10 @@ def search_met(term, limit):
     for object_id in (found.get("objectIDs") or [])[:limit * 4]:
         if len(out) >= limit:
             break
-        item = _get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{int(object_id)}")
+        try:
+            item = _get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{int(object_id)}")
+        except requests.RequestException:          # uma obra que não abre não derruba a busca inteira
+            continue
         if not item.get("isPublicDomain") or not item.get("primaryImage"):
             continue
         license, url = LICENCAS["met"]
@@ -244,7 +247,12 @@ def import_candidates(source, term, limit=POR_BUSCA, fetch=None, download=None):
     try:
         candidates = fetch(term, limit * 2)
     except (requests.RequestException, ValueError, KeyError) as error:
-        return 0, 0, f"a busca em {FONTES[source]} falhou ({type(error).__name__})"
+        status = getattr(getattr(error, "response", None), "status_code", None)
+        current_app.logger.warning("Acervo dos cartões: busca em %s falhou (%s%s)", source, type(error).__name__,
+                                   f", HTTP {status}" if status else "")
+        reason = f"o site respondeu HTTP {status}" if status else type(error).__name__
+        hint = " (esse acervo recusou o pedido do nosso servidor; tente outra fonte)" if status in (401, 403, 429) else ""
+        return 0, 0, f"a busca em {FONTES[source]} falhou: {reason}{hint}"
     db, made, skipped, failed = get_db(), 0, 0, 0
     for item in candidates:
         if made >= limit:
