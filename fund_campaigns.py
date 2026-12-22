@@ -66,6 +66,7 @@ MINI = (480, 360)
 DUP_DISTANCE = 6            # bits diferentes (de 64) para duas fotos contarem como a mesma
 QUOTE_MAX_BYTES = 5 * 1024 * 1024
 OPEN_STATES = ("agendada", "aberta", "pausada")
+PUBLIC_PHOTO_STATES = ("aberta", "pausada", "encerrada", "concluida")     # fotos que o público vê (página da campanha, etapa 7)
 STORY_QUESTIONS = ("Qual é a necessidade? Desde quando?", "Quem usa o lugar ou é atendido?", "O que já foi feito até aqui?",
                    "O que muda quando a meta for alcançada?")
 
@@ -1314,17 +1315,31 @@ def _load_media(db, cid, user):
     return _load(db, cid, user)[0]
 
 
+def _public_photo(db, cid, user):
+    """A campanha no ar (ou encerrada) mostra as fotos a todos, sem conta e com a comunidade fechada."""
+    camp = campaign(db, cid)
+    if camp is None or camp["status"] not in PUBLIC_PHOTO_STATES or not fund_sign.module_visible(db, user):
+        return None
+    g = db.execute("SELECT hidden FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
+    return camp if g is not None and not g["hidden"] else None
+
+
 @bp.get("/campanhas/<int:cid>/fotos/<pid>")
-@login_required
 def photo(cid, pid):
-    """Foto da campanha. Antes de abrir, só para quem edita e para o dono do site. ?v=wide (16:9) ou ?v=mini (4:3 pequena)."""
+    """Foto da campanha. No ar, pública; antes de abrir, só para quem edita e para o dono do site.
+    ?v=wide (16:9) ou ?v=mini (4:3 pequena)."""
     db = get_db()
-    _load_media(db, cid, current_user())
+    user = current_user()
+    public = _public_photo(db, cid, user) is not None
+    if not public:
+        if not user:
+            abort(404)
+        _load_media(db, cid, user)
     column = {"wide": "wide", "mini": "thumb"}.get(request.args.get("v"), "data")
     row = db.execute(f"SELECT mime, {column} AS body FROM fund_photos WHERE id=? AND campaign_id=?", (pid, cid)).fetchone()
     if row is None:
         abort(404)
-    return _media_response(row["body"], row["mime"])
+    return _media_response(row["body"], row["mime"], private=not public)
 
 
 @bp.get("/campanhas/<int:cid>/orcamentos/<fid>")
