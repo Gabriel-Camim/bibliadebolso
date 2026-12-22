@@ -159,3 +159,75 @@ class NoSite(TestCase):
         after = robots_guard.counter.total
         if after[0] == before[0] + 1:
             self.assertEqual(after[1] - before[1], 2000)
+
+
+DISFARCADO = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0 Safari/537.36 (compatible; SiteCrawler/2.0; +https://exemplo.net/bot)"
+
+
+class TelasDeEntrada(TestCase):
+    """/entrar e /cadastro são só para pessoas: robôs que se declaram robôs ficam de fora e um mesmo IP tem limite."""
+
+    def build(self):
+        from app import create_app
+        folder = self.enterContext(TemporaryDirectory())
+        with patch.dict(os.environ, {"HOMOLOGACAO": ""}):
+            return create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=Path(folder) / "site.db"))
+
+    def test_declared_robots_get_403_on_login_and_signup_only(self):
+        client = self.build().test_client()
+        for path in ("/entrar", "/cadastro", "/cadastro/", "/entrar?next=/conta"):
+            page = client.get(path, headers={"User-Agent": DISFARCADO})
+            self.assertEqual(page.status_code, 403, path)
+            self.assertEqual(page.get_data(), b"")
+        self.assertEqual(client.post("/cadastro", headers={"User-Agent": DISFARCADO}).status_code, 403)
+        self.assertEqual(client.get("/entrar", headers={"User-Agent": ""}).status_code, 403)
+        self.assertEqual(client.get("/entrar", headers={"User-Agent": "python-requests/2.32"}).status_code, 403)
+        # O resto do site continua aberto para o mesmo robô.
+        self.assertEqual(client.get("/", headers={"User-Agent": DISFARCADO}).status_code, 200)
+
+    def test_people_search_engines_and_link_previews_still_see_the_pages(self):
+        client = self.build().test_client()
+        for agent in (CHROME, GOOGLEBOT, "WhatsApp/2.24.1 A", "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"):
+            for path in ("/entrar", "/cadastro"):
+                self.assertEqual(client.get(path, headers={"User-Agent": agent}).status_code, 200, (agent, path))
+
+    def test_same_ip_waits_after_too_many_views(self):
+        app = self.build()
+        app.extensions["auth_throttle"].limit = 3
+        client = app.test_client()
+        for _ in range(3):
+            self.assertEqual(client.get("/cadastro", headers={"User-Agent": CHROME}).status_code, 200)
+        page = client.get("/entrar", headers={"User-Agent": CHROME})
+        self.assertEqual(page.status_code, 429)
+        self.assertTrue(int(page.headers["Retry-After"]) > 0)
+        self.assertIn("alguns minutos", page.get_data(as_text=True))
+        # Outro IP (atrás da Cloudflare) continua entrando, e o resto do site segue aberto para o primeiro.
+        other = client.get("/entrar", headers={"User-Agent": CHROME, "CF-Connecting-IP": "198.51.100.7"})
+        self.assertEqual(other.status_code, 200)
+        self.assertEqual(client.get("/", headers={"User-Agent": CHROME}).status_code, 200)
+
+    def test_throttle_window_resets(self):
+        now = [0.0]
+        throttle = robots_guard.AuthThrottle(limit=2, window=600, clock=lambda: now[0])
+        self.assertEqual([throttle.hit("a"), throttle.hit("a"), throttle.hit("b")], [0, 0, 0])
+        self.assertEqual(throttle.hit("a"), 600)
+        now[0] = 450
+        self.assertEqual(throttle.hit("a"), 150)
+        now[0] = 601
+        self.assertEqual(throttle.hit("a"), 0)
+
+    def test_robots_txt_asks_to_skip_signup(self):
+        lines = robots_guard.robots_lines((), "https://exemplo.com/sitemap.xml")
+        star = lines.index("User-agent: *")
+        self.assertIn("Disallow: /cadastro", lines[star:])
+
+    def test_unnamed_robot_networks_show_in_summary(self):
+        now = [0.0]
+        counter = robots_guard.TrafficCounter(window=600, clock=lambda: now[0])
+        name, _ = robots_guard.classify(DISFARCADO)
+        for _ in range(120):
+            counter.add(name, "/cadastro", 10, blocked=True, ip="203.0.113.50")
+        now[0] = 700
+        line = counter.add("navegador", "/", 10)
+        self.assertIn("120 bloqueados", line)
+        self.assertIn("redes sem nome conhecido com muitos pedidos: 203.0.113.0/24 120", line)
