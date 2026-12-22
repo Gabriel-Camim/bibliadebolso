@@ -89,6 +89,8 @@ class ReaderFlow(TestCase):
             third = saved["last_verse"]
         self.assertNotEqual(second, third)
         self.assertEqual(generated.json["study_url"], f"/estudar/{third}")
+        # O "Criar cartão" da página inicial acompanha o versículo sorteado.
+        self.assertEqual(generated.json["card_url"], f"/cartao/{third}")
         landing = self.client.get(generated.json["study_url"], follow_redirects=True)
         self.assertEqual(landing.status_code, 200)
         self.assertEqual(landing.request.path, "/entrar")
@@ -170,3 +172,25 @@ class ReaderFlow(TestCase):
         self.assertIn(drawn["reference"], chapter.get_data(as_text=True))
         with closing(sqlite3.connect(self.database)) as db:
             self.assertEqual(db.execute("SELECT sum(visits),sum(verses) FROM daily_metrics").fetchone(), (1, 2))
+
+
+class CardLinkOnReader(TestCase):
+    """A página inicial oferece o criador de cartões para o versículo à vista, como a aba Hoje."""
+
+    def setUp(self):
+        folder = self.enterContext(TemporaryDirectory())
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="chave-do-teste", DATABASE=Path(folder) / "site.db"))
+        self.client = self.app.test_client()
+
+    def test_home_links_the_card_maker_for_the_verse_shown(self):
+        page = self.client.get("/").get_data(as_text=True)
+        with self.client.session_transaction() as saved:
+            verse_id = saved["last_verse"]
+        self.assertIn(f'id="card-link" href="/cartao/{verse_id}"', page)
+        self.assertIn("Criar cartão", page)
+        self.assertEqual(self.client.get(f"/cartao/{verse_id}").status_code, 200)
+
+    def test_draw_script_updates_the_card_link(self):
+        script = Path(self.app.root_path, "static", "site.js").read_text(encoding="utf-8")
+        self.assertIn('querySelector("#card-link")', script)
+        self.assertIn("verse.card_url", script)
