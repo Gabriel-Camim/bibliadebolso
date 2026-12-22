@@ -136,7 +136,7 @@ class TeamTest(StaffBase):
         self.papeis("ana", acao="papel_criar", nome="secretaria", perm="chat")
         self.papeis("ana", acao="papel_criar", nome="Vazio")
         self.papeis("ana", acao="papel_criar", nome="Estranho", perm=["root", "chat"])
-        self.assertEqual(self.one("SELECT count(*) AS n FROM staff_roles WHERE group_id=?", (self.gid,))["n"], 7)
+        self.assertEqual(self.one("SELECT count(*) AS n FROM staff_roles WHERE group_id=?", (self.gid,))["n"], len(staff.PRESETS) + 1)
         self.assertEqual(self.one("SELECT perms FROM staff_roles WHERE name='Estranho'")["perms"], "chat")
         self.papeis("ana", acao="papel_apagar", papel=str(chat))
         self.assertIsNotNone(self.one("SELECT 1 FROM staff_roles WHERE id=?", (chat,)))                # tem gente: não apaga
