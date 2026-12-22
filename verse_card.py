@@ -31,6 +31,8 @@ import secrets
 import threading
 import time
 from functools import lru_cache
+
+import render_gate
 from io import BytesIO
 from pathlib import Path
 
@@ -463,7 +465,13 @@ def _plain_background(slug, spec):
 def legible_colors(estilo, formato=FORMATO_PADRAO):
     """Cores de letra que passam de 4,5:1 atrás do texto neste fundo e formato: [{"slug","nome","hex","ratio"}].
     Mede o fundo de verdade (a parte mais difícil da caixa do texto), como a guarda de leitura."""
+    import render_gate
     slug, spec = style_or_default(estilo), FORMATOS[format_or_default(formato)]
+    with render_gate.heavy():
+        return _legible_colors(slug, spec)
+
+
+def _legible_colors(slug, spec):
     image = _plain_background(slug, spec)
     box = (_margin(spec), spec["box"][0], spec["size"][0] - _margin(spec), spec["box"][1])
     found = []
@@ -699,7 +707,13 @@ def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None
         return path.read_bytes()
     except OSError:
         pass
-    data = render(verse, estilo, formato, parte, code, opts if code else None)   # sem código, só o cartão padrão
+    import render_gate
+    with render_gate.heavy():
+        try:                                       # outro pedido pode ter desenhado enquanto este esperava a vez
+            return path.read_bytes()
+        except OSError:
+            pass
+        data = render(verse, estilo, formato, parte, code, opts if code else None)   # sem código, só o cartão padrão
     try:
         tmp = path.with_suffix(f".{threading.get_ident()}.part")
         tmp.write_bytes(data)
@@ -833,8 +847,15 @@ _daily_codes = {}
 
 
 def _thumbnail(data, ext):
+    import render_gate
+    with render_gate.heavy():
+        return _thumbnail_now(data, ext)
+
+
+def _thumbnail_now(data, ext):
     from PIL import Image
     image = Image.open(BytesIO(data))
+    image.draft("RGB", (MINI_WIDTH, MINI_WIDTH * 3))
     image.thumbnail((MINI_WIDTH, MINI_WIDTH * 3))
     out = BytesIO()
     if ext == "jpg":
@@ -980,6 +1001,13 @@ def collection_page(slug):
 
 # ───────────────────────── Rotas ─────────────────────────
 
+@bp.app_errorhandler(render_gate.Busy)
+def _render_busy(_error):
+    """Fila dos desenhos cheia: pede para tentar de novo em vez de segurar a thread (e a memória)."""
+    return Response("Muitos cartões sendo desenhados agora. Tente de novo em alguns segundos.", status=503,
+                    mimetype="text/plain", headers={"Retry-After": "10", "Cache-Control": "no-store"})
+
+
 def image_url(verse_id, estilo=PADRAO, external=False, formato=FORMATO_PADRAO, parte=1):
     # Sempre na mesma ordem (estilo, formato, parte, v): o cartao.js monta o mesmo endereço e a Cloudflare guarda um só.
     path = url_for("cartao.image", verse_id=verse_id, ext=image_ext(estilo)) + (
@@ -1020,8 +1048,30 @@ def image(verse_id, ext="png"):
     return response.make_conditional(request)
 
 
+# Gerador aberto sem conta: no máximo tantas páginas por rede (/24) a cada 10 minutos. Cada variação do gerador
+# (fundo, formato, letra...) é um endereço novo, e robôs que se passam por navegador abriam centenas delas (22/12/2026),
+# cada uma medindo cores num desenho novo. Uma pessoa troca de fundo pelo JavaScript, sem abrir página nova.
+PAGINAS_POR_REDE = 120
+_page_throttle = None
+
+
+def _page_wait():
+    global _page_throttle
+    import core
+    import robots_guard
+    if getattr(g, "user", None):
+        return 0
+    if _page_throttle is None:
+        _page_throttle = robots_guard.AuthThrottle(limit=PAGINAS_POR_REDE)
+    return _page_throttle.hit(robots_guard.ip_block(core.client_ip()))
+
+
 @bp.get("/cartao/<int:verse_id>")
 def page(verse_id):
+    wait = _page_wait()
+    if wait:
+        return Response("Muitas páginas de cartão abertas a partir da sua rede. Tente de novo em alguns minutos.", status=429,
+                        mimetype="text/plain", headers={"Retry-After": str(wait), "Cache-Control": "no-store"})
     verse = card_passage(verse_id, request.args.get("ate"))
     if verse is None:
         abort(404)
@@ -1167,7 +1217,9 @@ def text_layer(code):
     if not 1 <= parte <= len(split_text(verse["text"], spec["formato"], opts["letra"])):
         abort(404)
     try:
-        data = render(verse, spec["estilo"], spec["formato"], parte, spec["code"], opts, layer=True)
+        import render_gate
+        with render_gate.heavy():
+            data = render(verse, spec["estilo"], spec["formato"], parte, spec["code"], opts, layer=True)
     except ImportError:
         abort(503)
     response = Response(data, mimetype="image/png")

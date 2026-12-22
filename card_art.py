@@ -219,6 +219,12 @@ def _download(url):
 
 def prepare(data):
     """Reduz a arte para até MAX_LADO px em JPEG. Devolve (bytes, largura, altura) ou levanta ValueError."""
+    import render_gate
+    with render_gate.heavy():
+        return _prepare(data)
+
+
+def _prepare(data):
     from PIL import Image
     Image.MAX_IMAGE_PIXELS = 120_000_000
     image = Image.open(BytesIO(data))
@@ -382,7 +388,7 @@ def admin_art_image(art_id):
     data = image_bytes(art_id)
     if not data:
         abort(404)
-    return Response(_mini(data), mimetype="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
+    return Response(_mini(art_id, data), mimetype="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
 
 
 @bp.get("/cartao/arte/<int:art_id>.jpg")
@@ -393,15 +399,25 @@ def art_thumb(art_id):
     data = image_bytes(art_id)
     if not data:
         abort(404)
-    return Response(_mini(data, 240), mimetype="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
+    return Response(_mini(art_id, data, 240), mimetype="image/jpeg", headers={"Cache-Control": "public, max-age=86400"})
 
 
-def _mini(data, width=480):
+def _mini(art_id, data, width=480):
+    """Miniatura da arte, desenhada uma vez e guardada no disco ao lado da arte."""
+    import render_gate
+    path = _local(art_id).with_name(f"{int(art_id)}-mini{int(width)}.jpg")
+    try:
+        return path.read_bytes()
+    except OSError:
+        pass
     from PIL import Image
-    image = Image.open(BytesIO(data))
-    image.thumbnail((width, width * 2))
-    out = BytesIO()
-    image.convert("RGB").save(out, "JPEG", quality=80)
+    with render_gate.heavy():
+        image = Image.open(BytesIO(data))
+        image.draft("RGB", (width, width * 2))
+        image.thumbnail((width, width * 2))
+        out = BytesIO()
+        image.convert("RGB").save(out, "JPEG", quality=80)
+    path.write_bytes(out.getvalue())
     return out.getvalue()
 
 
