@@ -17,6 +17,15 @@
   let fileSrc = "";                              // de qual imagem o arquivo preparado veio
 
   const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  // Funil do cartão (/ademir/metricas): trocou o fundo, baixou, compartilhou. Nunca atrapalha a página.
+  const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
+  const track = (tipo, detalhe = "") => {
+    try {
+      fetch("/cartao/evento", {method: "POST", keepalive: true, credentials: "same-origin",
+        headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
+        body: JSON.stringify({tipo, detalhe, verso: share.dataset.verse})}).catch(() => {});
+    } catch {}
+  };
   const loaded = () => new Promise(resolve => {
     if (img.complete && img.naturalWidth) return resolve(true);
     const done = ok => { img.removeEventListener("load", onLoad); img.removeEventListener("error", onError); resolve(ok); };
@@ -67,6 +76,7 @@
     root.querySelectorAll("[data-card-style]").forEach(other => other.removeAttribute("aria-current"));
     link.setAttribute("aria-current", "true");
     const slug = link.dataset.cardStyle;
+    track("fundo", slug);
     file = null;                                 // o arquivo pronto era do fundo anterior
     fileSrc = "";
     img.src = link.dataset.src;
@@ -81,8 +91,11 @@
     generate(900);
   }));
 
+  download.addEventListener("click", () => track("baixar"));
+
   function openSheet() {
     const d = share.dataset;
+    track("compartilhar", "folha");
     const item = {url: d.url, title: d.title, text: d.text, kind: d.kind, verse: d.verse, message: d.message};
     if (window.shareSheet) return window.shareSheet(item);
     const link = new URL(d.url, origin).href;
@@ -102,6 +115,7 @@
       if (can) {
         try {
           await navigator.share({files: [current], title: d.title, text: d.message + "\n\n" + link});
+          track("compartilhar", "arquivo");
           return;
         } catch (error) {
           if (error && error.name === "AbortError") return;     // a pessoa fechou a janela do aparelho

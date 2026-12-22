@@ -140,3 +140,90 @@ class VerseCardTest(TestCase):
     def test_font_is_the_site_serif(self):
         with self.app.app_context():
             self.assertTrue(verse_card.font_in_use())
+
+
+class CardFunnelTest(TestCase):
+    """Fase 0 do plano dos cartões: medir antes de mudar, e a imagem nunca sai com cookie (senão a Cloudflare não guarda)."""
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "funil.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def csrf(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}").get_data(as_text=True)
+        return re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)
+
+    def post(self, payload, token):
+        return self.client.post("/cartao/evento", json=payload, headers={"X-CSRF-Token": token})
+
+    def test_image_never_sets_a_cookie(self):
+        from app import CONSENT_COOKIE
+        self.client.set_cookie(CONSENT_COOKIE, "preferences")
+        response = self.client.get(f"/cartao/{PSALM_23_1}.png?v={verse_card.VERSAO}",
+                                   headers={"Referer": "https://www.google.com/"})
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("Set-Cookie", response.headers)
+        self.assertIn("public", response.headers["Cache-Control"])
+
+    def test_page_still_remembers_where_the_visitor_came_from(self):
+        response = self.client.get(f"/cartao/{PSALM_23_1}", headers={"Referer": "https://web.whatsapp.com/"})
+        self.assertIn("Set-Cookie", response.headers)
+
+    def test_events_feed_the_card_funnel(self):
+        import metrics
+        token = self.csrf()
+        for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
+                        {"tipo": "baixar", "verso": PSALM_23_1},
+                        {"tipo": "compartilhar", "detalhe": "arquivo", "verso": PSALM_23_1}):
+            self.assertEqual(self.post(payload, token).status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            rows = db.execute("SELECT kind, path, detail FROM site_events WHERE kind LIKE 'card_%' ORDER BY id").fetchall()
+            self.assertEqual([tuple(r) for r in rows], [("card_edit", f"/cartao/{PSALM_23_1}", "noite"),
+                                                        ("card_download", f"/cartao/{PSALM_23_1}", ""),
+                                                        ("card_share", f"/cartao/{PSALM_23_1}", "arquivo")])
+            funnel = metrics.card_funnel(db)
+        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 1, 1])
+        self.assertEqual(funnel["channels"], {"arquivo": 1})
+
+    def test_unknown_values_are_cleaned_or_refused(self):
+        token = self.csrf()
+        self.assertEqual(self.post({"tipo": "apagar", "verso": PSALM_23_1}, token).status_code, 400)
+        self.assertEqual(self.post({"tipo": "baixar", "verso": "abc"}, token).status_code, 400)
+        self.assertEqual(self.post({"tipo": "baixar", "verso": 999999999}, token).status_code, 400)
+        self.assertEqual(self.post({"tipo": "fundo", "detalhe": "<script>", "verso": PSALM_23_1}, token).status_code, 204)
+        self.assertEqual(self.post({"tipo": "compartilhar", "detalhe": "x" * 500, "verso": PSALM_23_1}, token).status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            details = [r[0] for r in get_db().execute("SELECT detail FROM site_events WHERE kind LIKE 'card_%' ORDER BY id")]
+        self.assertEqual(details, ["pergaminho", "folha"])
+
+    def test_event_needs_the_form_token(self):
+        self.assertEqual(self.client.post("/cartao/evento", json={"tipo": "baixar", "verso": PSALM_23_1}).status_code, 400)
+
+    def test_do_not_track_is_respected(self):
+        token = self.csrf()
+        response = self.client.post("/cartao/evento", json={"tipo": "baixar", "verso": PSALM_23_1},
+                                    headers={"X-CSRF-Token": token, "DNT": "1"})
+        self.assertEqual(response.status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            self.assertEqual(get_db().execute("SELECT count(*) FROM site_events WHERE kind LIKE 'card_%'").fetchone()[0], 0)
+
+    def test_admin_metrics_shows_the_card_funnel(self):
+        app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "dono.db",
+                              APP_DATA_DIR=str(self.folder), OWNER_GOOGLE_SUB="dono"))
+        with app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('dono','dono@example.invalid','Dono','+5511987654321')")
+        owner = app.test_client()
+        with owner.session_transaction() as saved:
+            saved["user_id"] = 1
+        html = owner.get("/ademir/metricas").get_data(as_text=True)
+        self.assertIn("Cartão do versículo", html)
+        self.assertIn("Tocaram em Compartilhar", html)

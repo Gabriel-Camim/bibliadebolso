@@ -31,7 +31,7 @@ def overview():
     telemetry.flush(db)
     return render_template(
         "admin_metrics.html", n=n, periods=PERIODS, audience=metrics.audience(db, n), subs=metrics.subscriptions(db),
-        ai=metrics.ai_summary(db, n), funnel=metrics.funnel(db, n), shop=metrics.shop_summary(db, n),
+        ai=metrics.ai_summary(db, n), funnel=metrics.funnel(db, n), cards=metrics.card_funnel(db, n), shop=metrics.shop_summary(db, n),
         aff=metrics.affiliate_summary(db), top_users=metrics.top_ai_users(db, n),
         sources=metrics.breakdown(db, "source", n), mediums=metrics.breakdown(db, "medium", n),
         devices=metrics.breakdown(db, "device", n), browsers=metrics.breakdown(db, "browser", n),

@@ -38,6 +38,16 @@
         <span>{{ s.value|num }}{% if s.rate is not none %} <small class="muted">({{ s.rate|pct }} da etapa anterior)</small>{% endif %}</span></li>{% endfor %}
     </ol></article>
 
+  <article class="card"><h2>Cartão do versículo</h2>
+    <ol class="funnel">
+      {% set top = cards.steps[0].value or 1 %}
+      {% for s in cards.steps %}<li><span>{{ s.label }}</span><span class="bar"><i style="width:{{ (100 * s.value / top)|round(1) if top else 0 }}%"></i></span>
+        <span>{{ s.value|num }}{% if s.rate is not none %} <small class="muted">({{ s.rate|pct }} de quem abriu)</small>{% endif %}</span></li>{% endfor %}
+    </ol>
+    <p class="note">Compartilhar com a imagem: {{ (cards.channels.get('arquivo') or 0)|num }} · pela folha do site: {{ (cards.channels.get('folha') or 0)|num }}.
+      {% if cards.styles %}Fundos escolhidos: {% for s in cards.styles %}{{ s.label }} {{ s.n|num }}{{ ' · ' if not loop.last }}{% endfor %}.{% endif %}
+      Conta visitantes, não toques; quem pede "Não rastrear" fica de fora.</p></article>
+
   <div class="grid3">
     <article class="card"><h2>Origem do tráfego</h2>{{ bars(sources) }}</article>
     <article class="card"><h2>Meio</h2>{{ bars(mediums) }}<h3>Campanhas (UTM)</h3>{{ bars(campaigns) }}</article>

@@ -488,8 +488,8 @@ def create_app(config=None):
     @app.before_request
     def restore_cookie_choice():
         # Recupera a escolha guardada quando a sessão é nova (navegador reaberto).
-        # Arquivos estáticos ficam de fora para continuarem sem Set-Cookie e cacheáveis.
-        if request.endpoint != "static" and "cookie_choice" not in session:
+        # Arquivos estáticos e imagens públicas (cartão) ficam de fora para continuarem sem Set-Cookie e cacheáveis.
+        if request.endpoint not in core.SESSIONLESS_ENDPOINTS and "cookie_choice" not in session:
             saved = request.cookies.get(CONSENT_COOKIE)
             if saved in {"essential", "preferences"}:
                 session["cookie_choice"] = saved

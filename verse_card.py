@@ -9,7 +9,8 @@ Fontes: as mesmas do site (static/fonts, woff2). O FreeType do Pillow lê woff2 
 (é o caso das rodas oficiais do PyPI). Se não ler, cai para uma TTF do sistema (DejaVu, Liberation) e, por fim,
 para a fonte embutida do Pillow, para o cartão nunca deixar de sair.
 
-Rotas: /cartao/<id>.png (a imagem) e /cartao/<id> (a página que "gera" o cartão na frente da pessoa).
+Rotas: /cartao/<id>.png (a imagem), /cartao/<id> (a página que "gera" o cartão na frente da pessoa) e
+/cartao/evento (o que a pessoa fez na página: trocou o fundo, baixou, compartilhou; vira o funil do /ademir/metricas).
 A rotina diária (shop.scheduled_tasks) chama prerender_daily() para o cartão do versículo do dia já estar pronto.
 """
 import hashlib
@@ -20,7 +21,7 @@ from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 
-from flask import Blueprint, Response, abort, current_app, render_template, request, url_for
+from flask import Blueprint, Response, abort, current_app, g, render_template, request, url_for
 
 import corpus
 import verse_quality
@@ -334,3 +335,33 @@ def page(verse_id):
     return render_template("cartao.html", verse=verse, estilo=estilo, styles=styles, filename=filename,
                            image=image_url(verse_id, estilo), og_image=image_url(verse_id, estilo, external=True),
                            canonical_path=url_for("cartao.page", verse_id=verse_id))
+
+
+# ───────────────────────── Funil ─────────────────────────
+# O que a pessoa faz na página do cartão vira um evento em site_events (sem texto pessoal, sem IP), com as mesmas
+# regras das visitas: não conta robô nem quem pede "Não rastrear". Abrir a página já é contado como visita (kind=view).
+EVENTOS = {"fundo": "card_edit", "baixar": "card_download", "compartilhar": "card_share"}
+CANAIS = ("arquivo", "folha", "copiar")
+
+
+@bp.post("/cartao/evento")
+def event():
+    import telemetry
+    data = request.get_json(silent=True) or {}
+    kind = EVENTOS.get(str(data.get("tipo") or ""))
+    try:
+        verse_id = int(data.get("verso"))
+    except (TypeError, ValueError):
+        verse_id = 0
+    if kind is None or corpus.verse_by_id(verse_id) is None:
+        abort(400)
+    detail = str(data.get("detalhe") or "")
+    if kind == "card_edit":
+        detail = style_or_default(detail)
+    elif kind == "card_share":
+        detail = detail if detail in CANAIS else "folha"
+    else:
+        detail = ""
+    user = getattr(g, "user", None)
+    telemetry.record_event(kind, f"/cartao/{verse_id}", detail, user_id=user["id"] if user else None)
+    return "", 204

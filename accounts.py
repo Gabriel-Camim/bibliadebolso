@@ -23,7 +23,7 @@ from requests.exceptions import RequestException
 from joserfc.errors import JoseError
 import phonenumbers
 
-from core import get_db, session_origin
+from core import SESSIONLESS_ENDPOINTS, get_db, session_origin
 
 
 bp = Blueprint("accounts", __name__)
@@ -241,7 +241,7 @@ def load_account():
     g.user = None
     # Entregamos esses recursos sem tocar no cookie de autenticação. Assim o
     # cache público de um arquivo estático pode servir todos os visitantes.
-    if request.endpoint in {"static", "health", "billing.webhook"}:
+    if request.endpoint in SESSIONLESS_ENDPOINTS:
         return
     user_id = session.get("user_id")
     if user_id is None:

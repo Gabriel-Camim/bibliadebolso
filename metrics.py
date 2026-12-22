@@ -235,6 +235,26 @@ def funnel(db, n=30):
     return out
 
 
+def card_funnel(db, n=30):
+    """Cartão do versículo: quantos visitantes abriram o gerador, trocaram o fundo, baixaram e tocaram em Compartilhar.
+    Conta visitantes distintos (o identificador muda a cada dia), não toques; quem pede "Não rastrear" fica de fora."""
+    first = days_back(n)[0]
+    opened = _one(db, """SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?
+                         AND path LIKE '/cartao/%' AND path NOT LIKE '/cartao/%.png'""", (first,))
+
+    def did(kind):
+        return _one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind=? AND day>=?", (kind, first))
+
+    steps = [("Abriram o gerador", opened), ("Trocaram o fundo", did("card_edit")), ("Baixaram", did("card_download")),
+             ("Tocaram em Compartilhar", did("card_share"))]
+    out = [dict(label=label, value=value, rate=safe_div(value, opened) if i else None) for i, (label, value) in enumerate(steps)]
+    channels = {row[0] or "folha": row[1] for row in db.execute(
+        "SELECT detail, count(*) FROM site_events WHERE kind='card_share' AND day>=? GROUP BY detail", (first,))}
+    styles = _rows(db, """SELECT detail label, count(*) n FROM site_events WHERE kind='card_edit' AND day>=?
+                          GROUP BY detail ORDER BY n DESC""", (first,))
+    return dict(steps=out, channels=channels, styles=styles)
+
+
 # ───────────────────────── Loja ─────────────────────────
 
 def shop_summary(db, n=30):
