@@ -60,8 +60,11 @@ def sitemap_entries():
     for mood in MOODS:
         entries.append((url_for("journey.mood", slug=mood[0]), _version(mood)))
     from journey_content import THEMES
-    entries.append((url_for("journey.themes"), _version(tuple(theme[:3] for theme in THEMES))))
-    entries.extend((url_for("journey.theme", slug=theme[0]), _version(theme)) for theme in THEMES)
+    import datas_cristas
+    # Páginas de datas cristãs só entram no mapa quando abrem (30 dias antes da data) e não saem mais.
+    live = [theme for theme in THEMES if datas_cristas.published(theme[0])]
+    entries.append((url_for("journey.themes"), _version(tuple(theme[:3] for theme in live))))
+    entries.extend((url_for("journey.theme", slug=theme[0]), _version(theme)) for theme in live)
     # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
     # Um capítulo longo ocupa várias aberturas de livro; cada abertura tem o seu endereço canônico (o mesmo que a
     # página declara), senão só os primeiros versículos de cada capítulo chegam ao Google.

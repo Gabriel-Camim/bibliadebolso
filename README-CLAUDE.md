@@ -189,6 +189,13 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - Ainda por fazer (maior ganho restante): juntar as ~20 leituras avulsas do perfil (`social.profile`) e da página de grupo, a moldura da comunidade (`_community.html`) em uma leitura só, e carregar o MapLibre (1 MB) só quando o mapa aparece.
 - **Medir a produção.** Com a conta do dono aberta, toda página devolve o cabeçalho `Server-Timing` (`app;dur=` tempo do servidor em ms e `db` com as idas ao banco remoto). Aparece na aba Rede do navegador; ninguém além do dono recebe. Na homologação (`HOMOLOGACAO=1`) qualquer conta aberta recebe, porque lá não há login do Google.
 
+## Páginas de datas cristãs (`datas_cristas.py`)
+
+- Temas em `journey_content.THEMES` cujo slug está em `datas_cristas.SEASONS`: Ano Novo, Quaresma (Quarta-feira de Cinzas), Sexta-feira Santa, Páscoa, Dia das Mães, Pentecostes, Corpus Christi, Dia do Pastor (Lei 14.970/2024, 2º domingo de junho), Dia dos Pais e Natal. A Páscoa sai do algoritmo anônimo gregoriano; as outras datas móveis contam a partir dela.
+- Cada página abre (rota, índice, `/humor` e mapa do site) 30 dias antes da primeira vez que a data acontece a partir de `LAUNCH_DATE` (22/12/2026) e **não sai mais do ar**. Antes disso, 404.
+- A data mais próxima (hoje ou nos próximos 30 dias) vai primeiro na lista de `/versiculos-sobre`, de `/humor` e de "Outros temas", com "Em breve: …" ou "Hoje é …". A página mostra a próxima ocorrência ("Páscoa de 2027: domingo, 28 de março").
+- O agendador (`/loja/tarefas`) devolve em `datas_cristas` os endereços que abriram no dia. Não grava nada e não avisa ninguém.
+- Testes: `tests/test_datas_cristas.py`.
 ## Aviso de páginas novas (IndexNow)
 
 - `indexnow.py`: uma vez por dia (horário de Brasília), a rotina de `/loja/tarefas` avisa ao IndexNow (`https://api.indexnow.org/indexnow`, que repassa a Bing, Yandex, Seznam, Naver e outros) os endereços do sitemap que são novos ou mudaram. **O Google não usa o IndexNow**: para ele continuam o `sitemap.xml` e o Search Console. A resposta da rotina traz `"indexnow": {"enviadas", "pendentes"}` ou `{"pulado": motivo}`; nunca a chave.

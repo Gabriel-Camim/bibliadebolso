@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # páginas de datas cristãs que abriram hoje (já estão no mapa do site)
+        import datas_cristas
+        result["datas_cristas"] = [url_for("journey.theme", slug=slug) for slug in datas_cristas.became_published()]
+    except Exception:
+        current_app.logger.warning("Falha ao listar as páginas de datas cristãs.")
     try:                                    # páginas novas ou mudadas para o Bing e os outros buscadores do IndexNow
         import indexnow                     # (uma vez por dia, só na produção; o Google não usa o IndexNow)
         result["indexnow"] = indexnow.run(get_db())
