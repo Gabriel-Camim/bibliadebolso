@@ -177,7 +177,7 @@ class CardArtAdminTest(TestCase):
             card_art.prepare(picture((900, 700)))
 
     def test_only_approved_art_is_public(self):
-        self.post("/ademir/cartoes/fundos/buscar", fonte="met", termo="landscape")
+        self.post("/ademir/cartoes/fundos/buscar", fonte="aic", termo="landscape")
         art_id = self.rows()[0]["id"]
         anon = self.app.test_client()
         self.assertEqual(anon.get(f"/cartao/arte/{art_id}.jpg").status_code, 404)
@@ -196,6 +196,17 @@ class CardArtAdminTest(TestCase):
             card_art._local(art_id).unlink()                 # o disco da Render some a cada deploy
             self.assertEqual(card_art.image_bytes(art_id), self.stored[f"{art_id}.jpg"])
             self.assertTrue(card_art._local(art_id).exists())
+
+    def test_panel_offers_only_the_chosen_sources(self):
+        page = self.client.get("/ademir/cartoes/fundos").get_data(as_text=True)
+        self.assertIn('value="aic"', page)
+        self.assertIn('value="commons"', page)
+        self.assertNotIn('value="met"', page)
+        self.assertNotIn('value="pixabay"', page)
+        with patch.dict(os.environ, {"PIXABAY_API_KEY": "chave"}):
+            self.post("/ademir/cartoes/fundos/buscar", fonte="pixabay", termo="céu")
+        self.post("/ademir/cartoes/fundos/buscar", fonte="met", termo="sky")
+        self.assertEqual(self.rows(), [])
 
     def test_pixabay_without_key_is_refused_and_others_need_login(self):
         with patch.dict(os.environ, {"PIXABAY_API_KEY": ""}):
@@ -231,8 +242,9 @@ class CardArtAdminTest(TestCase):
 
     def test_rotation_gives_each_verse_its_own_first_art(self):
         self.post("/ademir/cartoes/fundos/buscar", fonte="commons", termo="céu")
-        self.post("/ademir/cartoes/fundos/buscar", fonte="met", termo="landscape")
         self.post("/ademir/cartoes/fundos/buscar", fonte="aic", termo="sea")
+        with self.app.app_context():
+            card_art.import_candidates("met", "landscape", fetch=card_art.search_met)
         for row in self.rows():
             self.post(f"/ademir/cartoes/fundos/{row['id']}/aprovar")
         with self.app.app_context():

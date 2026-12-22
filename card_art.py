@@ -35,6 +35,9 @@ FONTES = {
     "commons": "Wikimedia Commons (CC0 ou domínio público)",
     "pixabay": "Pixabay (licença Pixabay)",
 }
+# Fontes no painel. The Met e Pixabay ficam guardadas no código, mas fora do painel por decisão do dono (22/12):
+# o The Met recusou a busca vinda do servidor e o Pixabay precisa de chave. Para voltar, inclua aqui.
+ATIVAS = ("aic", "commons")
 LICENCAS = {
     "met": ("Domínio público (CC0)", "https://www.metmuseum.org/policies/image-resources"),
     "aic": ("Domínio público (CC0)", "https://www.artic.edu/open-access/open-access-images"),
@@ -334,7 +337,8 @@ def admin_art():
                                         (status, POR_PAGINA, (page - 1) * POR_PAGINA))]
     for row in rows:
         row["credito"] = credit(row)
-    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, fontes=FONTES, page=page, pages=pages,
+    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, page=page, pages=pages,
+                           fontes={key: FONTES[key] for key in ATIVAS},
                            pixabay=bool(pixabay_key()), r2=object_store.enabled(), por_busca=POR_BUSCA)
 
 
@@ -343,7 +347,7 @@ def admin_art():
 def admin_art_search():
     source = request.form.get("fonte")
     term = _clean(request.form.get("termo"), 80)
-    if source not in FONTES or not term:
+    if source not in ATIVAS or not term:
         flash("Escolha a fonte e escreva o que procurar.")
         return redirect(url_for("cartao.admin_art"))
     if source == "pixabay" and not pixabay_key():
