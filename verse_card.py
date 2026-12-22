@@ -821,7 +821,9 @@ def purge_recipes(now=None):
 def _is_robot():
     import gifts
     import telemetry
-    return gifts._is_bot() or telemetry.parse_agent(request.headers.get("User-Agent"))[0] == "bot"
+    agent = request.headers.get("User-Agent") or ""
+    # A saúde do mapa do site abre as páginas de cartão por dentro: não deve criar receitas.
+    return agent.startswith("SaudeDoMapa/") or gifts._is_bot() or telemetry.parse_agent(agent)[0] == "bot"
 
 
 # ───────────────────────── Cartão do dia (/hoje) ─────────────────────────
@@ -878,16 +880,101 @@ def daily_cards(verse, day=None):
     return cards
 
 
-def daily_mail_image(verse, day=None):
+def daily_mail_image(verse, day=None, first_part=False):
     """Imagem do e-mail do versículo do dia: o cartão de hoje no formato de conversa (4:5), pelo endereço curto
-    absoluto. Devolve None se o versículo não cabe num cartão só (o e-mail sai só com o texto)."""
+    absoluto. Devolve None se o versículo não cabe num cartão só (o e-mail sai só com o texto), a não ser com
+    first_part: aí vem a primeira parte (o WhatsApp com cabeçalho de imagem não aceita mensagem sem imagem, e o
+    texto inteiro vai no corpo)."""
     estilo = daily_style(day)
-    if len(split_text(verse["text"], "retrato")) != 1:
+    if len(split_text(verse["text"], "retrato")) != 1 and not first_part:
         return None
     code = _daily_code(verse["id"], estilo, "retrato")
     width, height = FORMATOS["retrato"]["size"]
     return {"src": short_image_url(code, 1, external=True, estilo=estilo), "width": width, "height": height,
             "nome": card_backgrounds.name(estilo)}
+
+
+# ───────────────────────── Coleções (/cartoes) ─────────────────────────
+# Cartões prontos dos temas de datas cristãs (journey_content.THEMES), com o fundo da data. As imagens vão pelo
+# endereço do versículo (sem receita: robôs e buscadores não gravam nada) e entram no sitemap para o Google Imagens.
+
+FUNDO_DO_TEMA = {"natal": "belem-1", "ano-novo": "luzes-1", "quaresma": "papel-1", "sexta-feira-santa": "noite",
+                 "pascoa": "aurora-1", "dia-das-maes": "cor-por-do-sol", "pentecostes": "luz-1",
+                 "corpus-christi": "pergaminho", "dia-do-pastor": "colinas-1", "dia-dos-pais": "floresta"}
+FORMATO_COLECAO = "retrato"
+TITULO_COLECAO = {"natal": "Cartões de Natal", "ano-novo": "Cartões de Ano Novo", "quaresma": "Cartões para a Quaresma",
+                  "sexta-feira-santa": "Cartões da Sexta-feira Santa", "pascoa": "Cartões de Páscoa",
+                  "dia-das-maes": "Cartões do Dia das Mães", "pentecostes": "Cartões de Pentecostes",
+                  "corpus-christi": "Cartões de Corpus Christi", "dia-do-pastor": "Cartões do Dia do Pastor",
+                  "dia-dos-pais": "Cartões do Dia dos Pais"}
+
+
+def collection_title(slug):
+    from journey_content import THEME_BY_SLUG
+    return TITULO_COLECAO.get(slug) or "Cartões: " + THEME_BY_SLUG[slug][1]
+
+
+def theme_style(slug):
+    return style_or_default(FUNDO_DO_TEMA.get(slug))
+
+
+def collection(slug):
+    """(tema, [cartões]) de uma coleção aberta (data cristã já publicada), ou None. Cada cartão: versículo, imagem
+    inteira, miniatura e o gerador já com o fundo da coleção. Só versículos que cabem num cartão."""
+    import datas_cristas
+    import journey
+    from journey_content import THEME_BY_SLUG
+    theme = THEME_BY_SLUG.get(slug)
+    if theme is None or not datas_cristas.published(slug):
+        return None
+    estilo = theme_style(slug)
+    cards = []
+    for ref in theme[4]:
+        found = journey.verse_by_reference(*ref)
+        verse = card_verse(found["id"]) if found else None
+        if verse is None or len(split_text(verse["text"], FORMATO_COLECAO)) != 1:
+            continue
+        full = image_url(verse["id"], estilo, formato=FORMATO_COLECAO)
+        cards.append({"verse": verse, "image": full, "mini": full + "&mini=1",
+                      "editar": url_for("cartao.page", verse_id=verse["id"], estilo=estilo)})
+    return theme, cards
+
+
+def collection_images(slug):
+    """Endereços absolutos das imagens de uma coleção (para o sitemap)."""
+    found = collection(slug)
+    if not found:
+        return []
+    base = (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/")
+    return [base + card["image"] for card in found[1]]
+
+
+@bp.get("/cartoes")
+def collections():
+    import datas_cristas
+    from journey_content import THEMES
+    themes, soon = datas_cristas.visible(THEMES)
+    items = []
+    for theme in themes:
+        found = collection(theme[0])
+        if found and found[1]:
+            items.append({"slug": theme[0], "titulo": collection_title(theme[0]), "lema": theme[2], "capa": found[1][0], "total": len(found[1])})
+    return render_template("cartoes.html", items=items, soon=soon, date_line=datas_cristas.date_line)
+
+
+@bp.get("/cartoes/<slug>")
+def collection_page(slug):
+    import datas_cristas
+    found = collection(slug)
+    if not found or not found[1]:
+        abort(404)
+    theme, cards = found
+    width, height = FORMATOS[FORMATO_COLECAO]["size"]
+    return render_template("cartoes_colecao.html", theme=theme, cards=cards, date_line=datas_cristas.date_line(slug),
+                           titulo=collection_title(slug),
+                           nome_fundo=card_backgrounds.name(theme_style(slug)) or ESTILOS.get(theme_style(slug), {}).get("nome", ""),
+                           mini_w=MINI_WIDTH, mini_h=round(MINI_WIDTH * height / width),
+                           og_image=image_url(cards[0]["verse"]["id"], theme_style(slug), external=True))
 
 
 # ───────────────────────── Rotas ─────────────────────────
@@ -908,6 +995,7 @@ def image(verse_id, ext="png"):
         abort(404)
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
+    mini = request.args.get("mini") == "1"
     try:
         parte = int(request.args.get("parte") or 1)
         if not 1 <= parte <= MAX_PARTES:
@@ -915,6 +1003,8 @@ def image(verse_id, ext="png"):
         if parte > len(split_text(verse["text"], formato)):
             abort(404)
         data = png_for(verse, estilo, formato, parte)
+        if mini:
+            data = _thumbnail(data, ext)
     except ValueError:
         abort(404)
     except ImportError:                          # sem Pillow no servidor
@@ -925,7 +1015,7 @@ def image(verse_id, ext="png"):
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     else:
         response.headers["Cache-Control"] = "public, max-age=86400"
-    response.set_etag(hashlib.sha256(f"{verse_id}|{estilo}|{formato}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    response.set_etag(hashlib.sha256(f"{verse_id}|{estilo}|{formato}|{parte}|{VERSAO}|{int(mini)}".encode()).hexdigest()[:16])
     return response.make_conditional(request)
 
 

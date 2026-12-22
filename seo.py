@@ -76,6 +76,13 @@ def sitemap_entries():
     live = [theme for theme in THEMES if datas_cristas.published(theme[0])]
     entries.append((url_for("journey.themes"), _version(tuple(theme[:3] for theme in live))))
     entries.extend((url_for("journey.theme", slug=theme[0]), _version(theme)) for theme in live)
+    # Cartões prontos: as coleções das datas abertas e o gerador dos versículos da lista do versículo do dia (as imagens
+    # vão em sitemap_images, para o Google Imagens).
+    import verse_card
+    entries.append((url_for("cartao.collections"), _version(verse_card.VERSAO, tuple(theme[0] for theme in live))))
+    entries.extend((url_for("cartao.collection_page", slug=theme[0]), _version(verse_card.VERSAO, theme))
+                   for theme in live)
+    entries.extend((url_for("cartao.page", verse_id=verse_id), "") for verse_id in _card_verse_ids())
     # Os capítulos são o maior conteúdo público do site: cada um tem endereço próprio.
     # Um capítulo longo ocupa várias aberturas de livro; cada abertura tem o seu endereço canônico (o mesmo que a
     # página declara), senão só os primeiros versículos de cada capítulo chegam ao Google.
@@ -94,6 +101,33 @@ def sitemap_entries():
     return list(first.items())
 
 
+def _card_verse_ids():
+    """Versículos da lista curada do versículo do dia (os mais procurados), que ganham página de cartão no mapa."""
+    import daily_verses
+    import journey
+    ids = []
+    for ref in daily_verses.daily_refs():
+        verse = journey.verse_by_reference(*ref)
+        if verse:
+            ids.append(verse["id"])
+    return ids
+
+
+def sitemap_images():
+    """{caminho: [endereços absolutos das imagens]} para o <image:image> do sitemap."""
+    import datas_cristas
+    import verse_card
+    from journey_content import THEMES
+    base = _origin()
+    images = {}
+    for theme in THEMES:
+        if datas_cristas.published(theme[0]):
+            images[url_for("cartao.collection_page", slug=theme[0])] = verse_card.collection_images(theme[0])
+    for verse_id in _card_verse_ids():
+        images[url_for("cartao.page", verse_id=verse_id)] = [base + verse_card.image_url(verse_id)]
+    return images
+
+
 def sitemap_paths():
     """Endereços do sitemap.xml, na ordem do mapa e sem repetição."""
     return [path for path, _ in sitemap_entries()]
@@ -101,8 +135,14 @@ def sitemap_paths():
 
 @bp.get("/sitemap.xml")
 def sitemap():
-    body = "".join(f"<url><loc>{_origin()}{escape(path)}</loc></url>" for path, _ in sitemap_entries())
-    xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>'
+    images = sitemap_images()
+
+    def url(path):
+        pictures = "".join(f"<image:image><image:loc>{escape(src)}</image:loc></image:image>" for src in images.get(path, ())[:1000])
+        return f"<url><loc>{_origin()}{escape(path)}</loc>{pictures}</url>"
+    body = "".join(url(path) for path, _ in sitemap_entries())
+    xml = ('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{body}</urlset>')
     return Response(xml, mimetype="application/xml", headers={"Cache-Control": "public, max-age=3600"})
 
 

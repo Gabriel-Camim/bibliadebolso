@@ -5,7 +5,8 @@
 {% block content %}
 <div class="page-head"><div><h1>{{ theme[1] }}</h1>
   {% if date_line %}<p class="theme-date">{{ date_line }}</p>{% endif %}
-  <p>{{ theme[3] }}</p></div></div>
+  <p>{{ theme[3] }}</p>
+  <p><a class="button secondary small" href="{{ url_for('cartao.collection_page', slug=theme[0]) }}">{{ icon('image',16) }} Ver como cartões prontos</a></p></div></div>
 <div class="verse-list">
   {% for v in verses %}
   <article class="card verse-card">
