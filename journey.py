@@ -20,7 +20,8 @@ import corpus
 import verse_quality
 from accounts import current_user, login_required
 from core import get_db, query_many, write_one
-from journey_content import BADGES, FAMOUS, LEVELS, MOOD_BY_SLUG, MOODS, PRAYERS, QUIZ_BOOKS
+from journey_content import (BADGES, FAMOUS, LEVELS, MOOD_BY_SLUG, MOOD_SEARCH_TITLES, MOODS, PRAYERS, QUIZ_BOOKS,
+                             THEME_BY_SLUG, THEMES)
 
 bp = Blueprint("journey", __name__)
 BRASILIA = timezone(timedelta(hours=-3))
@@ -468,7 +469,7 @@ def practice_walk():
 
 @bp.get("/humor")
 def moods():
-    return render_template("humor.html", moods=MOODS, mood=None, verses=[])
+    return render_template("humor.html", moods=MOODS, mood=None, verses=[], themes=THEMES, search_title=None)
 
 
 @bp.get("/humor/<slug>")
@@ -478,7 +479,24 @@ def mood(slug):
         abort(404)
     verses = [v for ref in mood[6] if (v := verse_by_reference(*ref))]
     award("mood", slug)
-    return render_template("humor.html", moods=MOODS, mood=mood, verses=verses)
+    return render_template("humor.html", moods=MOODS, mood=mood, verses=verses, themes=THEMES,
+                           search_title=MOOD_SEARCH_TITLES.get(slug))
+
+
+@bp.get("/versiculos-sobre")
+def themes():
+    """Índice dos temas: as páginas de tema e as de sentimento, com o nome que as pessoas procuram."""
+    feelings = [(m[0], MOOD_SEARCH_TITLES.get(m[0], m[1])) for m in MOODS]
+    return render_template("versiculos_temas.html", themes=THEMES, feelings=feelings)
+
+
+@bp.get("/versiculos-sobre/<slug>")
+def theme(slug):
+    theme = THEME_BY_SLUG.get(slug)
+    if theme is None:
+        abort(404)
+    verses = [v for ref in theme[4] if (v := verse_by_reference(*ref))]
+    return render_template("versiculos_tema.html", theme=theme, verses=verses, themes=THEMES)
 
 
 @bp.get("/quiz")

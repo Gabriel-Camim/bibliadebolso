@@ -303,16 +303,24 @@ def chapter(book_code, chapter):
     template = "bible_spread.html" if fragment else "bible_browser.html"
     anchor = _spread_anchor(leaves, current)
     anchor_verses = next(verses for leaf, verses in spread if leaf.number == anchor.number)
-    page_title = f"{corpus.BOOKS[book_code]} {chapter}"
+    # As pessoas procuram "salmo 91", no singular: o título usa a forma da busca.
+    name = "Salmo" if book_code == "PSA" else corpus.BOOKS[book_code]
+    page_title = f"{name} {chapter}"
+    whole_chapter = False
     if selected:
         page_title += f":{selected['verse']}"
     elif anchor.local > 1:
         # Folha do meio do capítulo: o título diz quais versículos ela traz (João 3:11-22), não só o capítulo.
         last = max(leaf.last for leaf, _ in spread if (leaf.book, leaf.chapter) == (book_code, chapter))
         page_title += f":{anchor.first}" + (f"-{last}" if last != anchor.first else "")
+    else:
+        whole_chapter = True
     lead_verse = next((verse for verse in anchor_verses if verse["text"]), None)
-    page_description = _description(page_title, selected["text"] if selected and selected["text"] else
+    page_description = _description(page_title + (" completo" if whole_chapter else ""),
+                                    selected["text"] if selected and selected["text"] else
                                     (lead_verse["text"] if lead_verse else ""))
+    if whole_chapter:
+        page_title += " completo: leia o capítulo inteiro"
     return render_template(template, books=corpus.BOOKS, by_book=by_book, book_code=book_code,
                            page_title=page_title + " · bibliadebolso.com", page_description=page_description,
                            canonical_path=_leaf_url(anchor),
