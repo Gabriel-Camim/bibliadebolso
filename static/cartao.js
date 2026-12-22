@@ -88,7 +88,10 @@
     img.addEventListener("error", onError);
   });
 
+  const photoOn = () => Boolean(root.cardPhoto && root.cardPhoto.active);
+
   async function prepareFiles() {
+    if (photoOn()) return root.cardPhoto.files();          // cartão com a foto da pessoa: montado aqui no aparelho
     const list = sources();
     const key = list.join("|");
     if (key === filesKey && files.length) return files;
@@ -166,9 +169,13 @@
       }
       renderParts();
     }
-    img.src = src();
-    download.href = src();
-    download.setAttribute("download", fileName(state.parte));
+    if (photoOn()) {
+      await root.cardPhoto.refresh();
+    } else {
+      img.src = src();
+      download.href = src();
+      download.setAttribute("download", fileName(state.parte));
+    }
     const page = new URL(location.pathname, location.origin);
     for (const key of FIELDS) {
       if (value(key) !== String(DEFAULTS[key])) page.searchParams.set(key, value(key));
@@ -191,7 +198,7 @@
 
   root.querySelectorAll("[data-card-style]").forEach(link => link.addEventListener("click", event => {
     event.preventDefault();
-    if (link.getAttribute("aria-current") === "true") return;
+    if (link.getAttribute("aria-current") === "true" && !photoOn()) return;
     pick("[data-card-style]", link);
     chooseStyle(link);
     show(900, true);
@@ -199,6 +206,7 @@
 
   // Fundo escolhido: guarda o formato do arquivo e mostra "Outra variação" só para os desenhados.
   function chooseStyle(link) {
+    if (photoOn()) root.cardPhoto.off(false);
     state.estilo = link.dataset.cardStyle;
     state.ext = link.dataset.ext || "png";
     track("fundo", state.estilo);
@@ -410,6 +418,11 @@
     }
     openSheet();
   });
+
+  // Para o cartao-foto.js: o estado, o código atual e como refazer o cartão.
+  root.cardApi = {state, track, fileName, show, generate, versao: root.dataset.versao, download, img,
+                  boxes: JSON.parse(root.dataset.boxes || "{}")};
+  root.dispatchEvent(new CustomEvent("card:ready"));
 
   generate(1500);
 })();

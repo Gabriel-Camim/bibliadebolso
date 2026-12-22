@@ -187,7 +187,7 @@ class CardFunnelTest(TestCase):
                                                         ("card_download", f"/cartao/{PSALM_23_1}", ""),
                                                         ("card_share", f"/cartao/{PSALM_23_1}", "arquivo")])
             funnel = metrics.card_funnel(db)
-        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 0, 1, 1])      # não trocou o formato
+        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 0, 0, 1, 1])      # não trocou o formato
         self.assertEqual(funnel["channels"], {"arquivo": 1})
         # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
         for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
@@ -823,3 +823,52 @@ class CardPassageTest(TestCase):
                 self.assertEqual(picture.size, size)
             response = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=noite&formato={formato}")
             self.assertEqual(Image.open(BytesIO(response.data)).size, size)
+
+
+class CardPhotoLayerTest(TestCase):
+    """Fase 3: cartão com a foto da pessoa. O site só manda a camada do texto; a foto fica no celular."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "foto.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        self.addCleanup(self.ctx.pop)
+
+    def test_layer_is_transparent_text_at_the_card_size_without_cookie(self):
+        code = verse_card.recipe_code(PSALM_23_1, "noite", "status", verse_card.options({"letra": "manuscrita", "destaque": "1"}))
+        response = self.client.get(f"/c/{code}/camada.png?parte=1&v={verse_card.VERSAO}", headers=self.BROWSER)
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("Set-Cookie", response.headers)
+        self.assertIn("immutable", response.headers["Cache-Control"])
+        picture = Image.open(BytesIO(response.data))
+        self.assertEqual((picture.mode, picture.size), ("RGBA", (1080, 1920)))
+        alpha = picture.getchannel("A")
+        self.assertEqual(alpha.getpixel((5, 5)), 0)                   # canto: transparente (a foto aparece)
+        self.assertGreater(alpha.getextrema()[1], 200)                 # o texto é opaco
+        # letra clara: o que é opaco é claro
+        pixels = picture.load()
+        opaque = [pixels[x, y] for x in range(0, 1080, 3) for y in range(0, 1920, 3) if pixels[x, y][3] > 250]
+        self.assertTrue(opaque and sum(sum(p[:3]) / 3 for p in opaque) / len(opaque) > 150)
+
+    def test_layer_refuses_unknown_code_and_parts(self):
+        self.assertEqual(self.client.get("/c/ZZZZZ/camada.png").status_code, 404)
+        code = verse_card.recipe_code(PSALM_23_1, "noite", "retrato")
+        self.assertEqual(self.client.get(f"/c/{code}/camada.png?parte=9").status_code, 404)
+
+    def test_page_offers_the_photo_and_records_only_the_choice(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn("A foto não sai do seu celular.", html)
+        self.assertIn("cartao-foto.js", html)
+        self.assertIn("data-boxes=", html)
+        token = re.search(r'<meta name="csrf-token" content="([^"]+)"', html).group(1)
+        for detail, kept in (("escolheu", "escolheu"), ("pb", "pb"), ("data:image/png;base64,AAAA", "escolheu")):
+            self.client.post("/cartao/evento", json={"tipo": "foto", "detalhe": detail, "verso": PSALM_23_1},
+                             headers={**self.BROWSER, "X-CSRF-Token": token})
+            from core import get_db
+            last = get_db().execute("SELECT detail FROM site_events WHERE kind='card_photo' ORDER BY id DESC LIMIT 1").fetchone()[0]
+            self.assertEqual(last, kept)
