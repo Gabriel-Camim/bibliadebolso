@@ -435,7 +435,7 @@ def _tracking_allowed():
 
 def record_event(kind, path="", detail="", user_id=None):
     """Enfileira um evento. Em testes grava na hora; em produção grava em lote para não atrasar a página."""
-    if not _tracking_allowed():
+    if not _tracking_allowed() or request.environ.get("biblia.health_check"):     # a saúde do mapa (seo.py) não é visita
         return
     device, browser, os_name = parse_agent(request.headers.get("User-Agent"))
     if device == "bot":

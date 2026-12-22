@@ -319,6 +319,8 @@ def protect_forms():
 
 def record_reading(*, opened):
     """Soma totais por dia, sem persistir IP, identificador de tag ou lista de leitores."""
+    if has_request_context() and request.environ.get("biblia.health_check"):     # a saúde do mapa (seo.py) não lê
+        return
     today = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
     if current_app.config.get("TESTING") or not current_app.config.get("DEFER_WRITES", True):
         # O incremento acontece dentro do banco para não perder contagens simultâneas.
