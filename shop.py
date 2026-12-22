@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["reembolsos"] = fund_refunds.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha ao conferir os reembolsos e as contestações.")
+    try:                                    # avisos das campanhas: reta final e o resumo de ontem para a tesouraria
+        import fund_notices
+        result["avisos_campanhas"] = fund_notices.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao mandar os avisos das campanhas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()

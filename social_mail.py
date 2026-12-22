@@ -28,7 +28,11 @@ TOPICS = {"amizade": ("Pedidos e novas amizades", ("pedido", "aceite")),
           "oracao": ("Orações e améns", ("orei", "amem", "oracao_respondida")),
           "grupos": ("Meus grupos e páginas", ("grupo_pedido", "grupo_aceito", "grupo_dono", "igreja_pedido", "igreja_aceito", "igreja_cargo")),
           "cursos": ("Cursos", ("curso_concluido",)),
-          "eventos": ("Lembretes dos eventos que confirmei", ())}      # o lembrete sai na hora, fora do resumo
+          "eventos": ("Lembretes dos eventos que confirmei", ()),      # o lembrete sai na hora, fora do resumo
+          # arrecadação (etapa 10): campanha nova, meta e, quando chegarem, novidades, encerramento e contas. Desligado por padrão.
+          "campanhas": ("Campanhas das igrejas que sigo", ("campanha_nova", "campanha_meta", "campanha_novidade", "campanha_encerrada",
+                                                         "campanha_contas"))}
+OPT_IN = ("campanhas",)          # temas que só aparecem com o módulo ligado e nunca entram ligados
 DEFAULT_MODE = "diario"
 DEFAULT_TOPICS = ("amizade", "conversa", "oracao", "grupos", "cursos", "eventos")
 QUIET = 20 * 60          # aviso precisa ter esta idade e continuar sem ler
@@ -68,7 +72,12 @@ def _ensure(db, user_id):
 
 def save_prefs(db, user_id, form):
     mode = form.get("email_mode") if form.get("email_mode") in MODES else DEFAULT_MODE
-    topics = ",".join(k for k in TOPICS if k in form.getlist("email_topics"))
+    chosen = set(form.getlist("email_topics"))
+    shown = set(form.getlist("email_topics_shown"))
+    for k in OPT_IN:                  # tema escondido (módulo desligado) fica como estava
+        if k not in shown and k in prefs(db, user_id)["topic_set"]:
+            chosen.add(k)
+    topics = ",".join(k for k in TOPICS if k in chosen)
     with db:
         _ensure(db, user_id)
         db.execute("UPDATE social_mail_prefs SET mode=?, topics=? WHERE user_id=?", (mode, topics, user_id))
@@ -97,6 +106,10 @@ def compose(db, user, items, token, base):
     first = (user["name"] or "").split(" ")[0] or "Olá"
     lines = []
     for n in items[:12]:
+        if n["kind"].startswith("campanha"):         # aviso sem autor: a frase inteira vem de fund_notices
+            import fund_notices
+            lines.append(f"• {fund_notices.sentence(n)}")
+            continue
         who = (n["name"] or "Alguém").split(" ")[0]
         what = friends.KIND_TEXT.get(n["kind"], "")
         where = f" {n['group_name']}" if n["group_name"] else ""
@@ -106,6 +119,9 @@ def compose(db, user, items, token, base):
     count = len(items)
     subject = (f"{items[0]['name'].split(' ')[0]} {friends.KIND_TEXT.get(items[0]['kind'], '')}" if count == 1 and items[0]["name"]
                else f"{count} novidades na comunidade")
+    if count == 1 and items[0]["kind"].startswith("campanha"):
+        import fund_notices
+        subject = fund_notices.sentence(items[0]).rstrip(".")
     text = (f"{first}, veja o que aconteceu na comunidade da Bíblia de Bolso:\n\n" + "\n".join(lines) +
             f"\n\nVer tudo: {base}/comunidade/avisos\n\n—\n"
             f"Você recebe este e-mail porque participa da comunidade. Mudar a frequência: {base}/comunidade/perfil#avisos-email\n"
@@ -132,9 +148,11 @@ def pending_for(db, user_id, p, now):
     if not kinds:
         return []
     marks = ",".join("?" * len(kinds))
-    return [dict(r) for r in db.execute(f"""SELECT n.id, n.kind, n.ref, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, gr.name AS group_name
+    return [dict(r) for r in db.execute(f"""SELECT n.id, n.kind, n.ref, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, gr.name AS group_name,
+                                            fc.title AS campaign_title, fg.name AS campaign_church
                                             FROM notifications n LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                                             LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
+                                            LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref LEFT JOIN groups fg ON fg.id=fc.group_id
                                             WHERE n.user_id=? AND n.read_at IS NULL AND n.id>? AND n.created<=? AND n.kind IN ({marks})
                                             ORDER BY n.id DESC LIMIT 50""", (user_id, p["last_seen_id"], now - QUIET, *kinds))]
 

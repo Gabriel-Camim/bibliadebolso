@@ -22,7 +22,8 @@ O que existe nesta etapa
     de um acesso da equipe. Não abre com o módulo desligado, com "Parar tudo", com a igreja suspensa, sem a conta da Stripe
     pronta ou com o prazo vencido: fica agendada e a tela diz o motivo.
   - E-mails de aviso pelo envio do projeto (fund_sign._send_mail, Resend): o responsável deve assinar, a tesouraria deve
-    confirmar, foi para análise, aprovada, devolvida, abriu, e a assinatura deixou de valer. O sino fica para a etapa 10.
+    confirmar, foi para análise, aprovada, devolvida, abriu, e a assinatura deixou de valer. O sino dos mesmos avisos e o
+    anúncio da campanha nova estão em fund_notices (etapa 10).
 
 Valores em centavos, instantes em segundos UTC, datas de calendário em AAAA-MM-DD (Brasília).
 """
@@ -543,6 +544,8 @@ def _guard_abrir(db, camp, g, actor, info):
 
 def _do_abrir(db, camp, g, actor, now, info, mails):
     db.execute("UPDATE fund_campaigns SET published_at=COALESCE(published_at, ?) WHERE id=?", (now, camp["id"]))
+    import fund_notices
+    fund_notices.announce(db, camp, now)          # campanha_nova no sino, em massa, na mesma transação (etapa 10)
     mails.append(("equipe", "aberta"))
     return "aberta"
 
@@ -701,7 +704,14 @@ def _send(db, cid, mails, actor, info):
         subject, lines, link = _message(kind, title, g, camp, rev, who, sig1, info)
         if kind in ("assinar", "confirmar"):
             link = sign_url
-        for p in _people(db, ids):
+        people = _people(db, ids)
+        try:                                      # o mesmo aviso no sino (etapa 10); nunca desfaz nada
+            import fund_notices
+            fund_notices.state_bell(db, camp, kind, [p["id"] for p in people], actor)
+        except Exception:
+            from flask import current_app
+            current_app.logger.warning("Falha ao gravar o aviso da campanha no sino.")
+        for p in people:
             if not fund_sign.email_ok(p["email"]):
                 continue
             body = "\n\n".join([f"Olá, {fund_connect.first_name(p['name']) or 'tudo bem'}."] + lines +
