@@ -1,3 +1,4 @@
+import re
 import pathlib
 import tempfile
 import unittest
@@ -69,8 +70,13 @@ class FriendsTest(unittest.TestCase):
         panel = self.page("beto", "/comunidade/avisos/painel")
         self.assertIn("quer ser seu amigo", panel)
         self.assertIn("is-new", panel)
-        self.assertEqual(self.post("beto", "/comunidade/avisos/lidos").json, {"ok": True})
-        self.assertNotIn("data-notif-badge", self.page("beto", "/hoje"))
+        ids = re.findall(r'data-notif-id="(\d+)"', panel)
+        self.assertEqual(len(ids), 1)
+        self.assertEqual(self.post("beto", "/comunidade/avisos/lidos").status_code, 400)
+        self.post("clara", "/comunidade/u/beto/amizade", acao="pedir")
+        self.assertEqual(self.post("beto", "/comunidade/avisos/lidos", id=ids).json, {"ok": True, "remaining": 1})
+        self.assertIn('data-notif-badge>1<', self.page("beto", "/hoje"))
+        self.assertNotIn('data-notif-id="' + ids[0] + '"', self.page("beto", "/comunidade/avisos/painel"))
         self.assertEqual(self.c["beto"].post("/comunidade/avisos/lidos").status_code, 400)   # sem o token CSRF
 
     def test_both_requesting_becomes_friendship(self):

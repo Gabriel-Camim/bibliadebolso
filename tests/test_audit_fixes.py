@@ -126,11 +126,12 @@ class AuditFixesTest(TestCase):
         self.assertIn("/loja/trocas-e-garantia", self.visitor.get("/").get_data(as_text=True))
 
     def test_checkout_names_the_seller(self):
-        self.visitor.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "x"})
-        with self.visitor.session_transaction() as session:
+        buyer = self.client_for(2)
+        buyer.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "x"})
+        with buyer.session_transaction() as session:
             session["_csrf"] = "t"
-        self.visitor.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "t"})
-        html = self.visitor.get("/loja/finalizar").get_data(as_text=True)
+        buyer.post("/loja/carrinho/adicionar", data={"slug": "biblia-nfc", "qty": 1, "csrf_token": "t"})
+        html = buyer.get("/loja/finalizar").get_data(as_text=True)
         self.assertIn("Vendido por", html)
 
     def test_client_ip_comes_from_cloudflare_not_from_forwarded_for(self):

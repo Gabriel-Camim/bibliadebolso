@@ -14,7 +14,7 @@ class LivesTest(unittest.TestCase):
 
     def setUp(self):
         test_friends.FriendsTest.setUp(self)
-        lives._snap.clear(); lives._seen.clear(); lives._gate.clear()
+        lives._snap.clear(); lives._seen.clear()
         with self.app.app_context():
             db = get_db()
             with db:      # página da Ana (2); Beto (3) segue; Clara (4) é moderadora de chat por papel; Davi (5) não segue
@@ -180,13 +180,11 @@ class LivesTest(unittest.TestCase):
         self.assertEqual(lives._wait(151), 6000)
         self.assertEqual(lives._wait(501), 10000)
 
-    def test_poll_is_shared_for_two_seconds(self):
+    def test_poll_content_is_fresh_across_viewers(self):
         lid = self.go_live()
         self.say("beto", lid, "primeira")
         self.c["davi"].get(f"/comunidade/ao-vivo/{lid}/chat?depois=0")
         self.sql("INSERT INTO live_messages(live_id,user_id,kind,body,created) VALUES(?,3,'msg','por fora',1)", (lid,), write=True)   # outra instância gravou
-        self.assertEqual(len(self.c["clara"].get(f"/comunidade/ao-vivo/{lid}/chat?depois=0").get_json()["messages"]), 1)              # mesma resposta guardada
-        lives._snap.clear()
         self.assertEqual(len(self.c["clara"].get(f"/comunidade/ao-vivo/{lid}/chat?depois=0").get_json()["messages"]), 2)
 
     def test_amen_rate_and_counter(self):
@@ -287,6 +285,68 @@ class LivesTest(unittest.TestCase):
         self.assertIn("pede oração", html)
         self.assertIn(f"/comunidade/p/{post['id']}/amem", html)
         self.assertEqual(r.status_code, 303)
+
+    def test_prayer_projection_uses_only_visible_canonical_post(self):
+        lid = self.go_live()
+        self.post("ana", f"/comunidade/ao-vivo/{lid}/oracao", body="Pedido de exemplo")
+        card = self.sql("SELECT id, post_id, body FROM live_messages WHERE kind='oracao'")[0]
+        self.assertEqual(card["body"], "")
+        room = f"/comunidade/ao-vivo/{lid}"
+        poll = f"{room}/chat?tela={card['id']}"
+        self.sql("UPDATE posts SET body='Texto atual' WHERE id=?", (card["post_id"],), write=True)
+        self.assertIn("Texto atual", self.page("beto", room))
+        self.assertEqual(self.c["davi"].get(poll).get_json()["messages"][0]["body"], "Texto atual")
+        for statement in ("UPDATE posts SET hidden=1 WHERE id=?", "DELETE FROM posts WHERE id=?"):
+            self.sql(statement, (card["post_id"],), write=True)
+            self.assertNotIn("Texto atual", self.page("beto", room))
+            data = self.c["davi"].get(poll).get_json()
+            self.assertEqual((data["messages"], data["gone"]), ([], [card["id"]]))
+        self.post("ana", room + "/controle", acao="encerrar")
+        self.assertNotIn("Texto atual", self.page("beto", room))
+
+    def test_viewer_scope_in_chat_prayer_poll_and_replay(self):
+        lid = self.go_live()
+        room = f"/comunidade/ao-vivo/{lid}"
+        self.say("beto", lid, "Mensagem de exemplo")
+        self.post("ana", room + "/oracao", body="Pedido de exemplo")
+        # Os dois sentidos do bloqueio valem igualmente para Davi.
+        self.sql("INSERT INTO user_blocks VALUES(5,3,1)", write=True)
+        self.sql("INSERT INTO user_blocks VALUES(2,5,1)", write=True)
+        ids = [r["id"] for r in self.sql("SELECT id FROM live_messages ORDER BY id")]
+        poll = room + "/chat?tela=" + ",".join(map(str, ids))
+        for who in ("clara", "davi", "clara"):
+            result = self.c[who].get(poll).get_json()
+            self.assertEqual([m["id"] for m in result["messages"]], [] if who == "davi" else ids)
+            self.assertEqual(result["gone"], ids if who == "davi" else [])
+        for state in ("ao_vivo", "encerrada"):
+            if state == "encerrada":
+                self.post("ana", room + "/controle", acao="encerrar")
+            for who in ("clara", "davi"):
+                html = self.page(who, room)
+                for text in ("Mensagem de exemplo", "Pedido de exemplo"):
+                    self.assertEqual(text in html, who == "clara")
+
+    def test_old_prayer_copies_are_scrubbed_and_flag_queue_uses_current_source(self):
+        lid = self.go_live()
+        room = f"/comunidade/ao-vivo/{lid}"
+        self.post("ana", room + "/oracao", body="Pedido canônico de exemplo")
+        card = self.sql("SELECT id, post_id FROM live_messages WHERE kind='oracao'")[0]
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE live_messages SET body='Cópia antiga', hidden_at=1 WHERE id=?", (card["id"],))
+                db.execute("INSERT INTO live_messages(live_id,user_id,kind,body,created) VALUES(?,2,'oracao','Órfão antigo',1)", (lid,))
+                lives.init(db)
+                lives.init(db)
+        self.assertTrue(all(not r["body"] for r in self.sql("SELECT body FROM live_messages WHERE kind='oracao'")))
+        html = self.page("clara", room)
+        self.assertIn("Pedido canônico de exemplo", html)  # somente a fila da equipe
+        self.assertNotIn("Órfão antigo", html)
+        poll = f"{room}/chat?equipe={card['id']}"
+        self.assertEqual(self.c["clara"].get(poll).get_json()["gone_flags"], [])
+        self.sql("UPDATE posts SET hidden=1 WHERE id=?", (card["post_id"],), write=True)
+        self.assertNotIn("Pedido canônico de exemplo", self.page("clara", room))
+        self.assertEqual(self.c["clara"].get(poll).get_json()["gone_flags"], [card["id"]])
 
     # ── depois que termina
     def test_end_becomes_replay_and_weekly_spawns_next(self):

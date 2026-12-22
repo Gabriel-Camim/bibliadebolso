@@ -31,6 +31,10 @@ class IosInstallTest(TestCase):
         self.assertNotIn("hidden", band)
         self.assertIn('id="app-install-sheet"', page)
         self.assertIn("barra do Safari", page)
+        self.assertIn("layout Compacto do iOS 26", page)
+        self.assertIn("toque direto em Compartilhar", page)
+        self.assertIn("Abrir como App da Web", page)
+        self.assertIn("Confirme em <strong>Adicionar</strong>", page)
         self.assertIn("app_install.js", page)
 
     def test_chrome_on_iphone_points_to_the_top_bar(self):

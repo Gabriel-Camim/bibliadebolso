@@ -12,7 +12,7 @@
     </div>
   </header>
   <ul class="hoje-glance-list">
-    <li class="{{ 'is-done' if state.read }}" data-quest="read"><a href="#reading" data-scroll-to="verse-text"><span class="dot">{{ icon('check',13) }}</span>Ler o versículo do dia<span class="reward">+10</span></a></li>
+    <li class="{{ 'is-done' if state.read }}" data-quest="read"><a data-reader-mission data-daily-url="{{ url_for('journey.hoje', _anchor='daily-title') }}" href="{{ '#reading' if is_daily else url_for('journey.hoje', _anchor='daily-title') }}"{% if is_daily %} data-scroll-to="verse-text"{% endif %}><span class="dot">{{ icon('check',13) }}</span>Ler o versículo do dia<span class="reward">+10</span></a></li>
     <li class="{{ 'is-done' if state.quiz }}"><a href="{{ url_for('journey.quiz') }}"><span class="dot">{{ icon('check',13) }}</span>Quiz do dia<span class="reward">até +35</span></a></li>
     <li class="{{ 'is-done' if state.memo }}"><a href="{{ url_for('journey.memorize') }}"><span class="dot">{{ icon('check',13) }}</span>{% if due %}Revisar {{ due }} versículo{{ '' if due==1 else 's' }}{% else %}Memorizar um versículo{% endif %}<span class="reward">+5</span></a></li>
     {% if trail %}<li class="hoje-glance-trail"><a href="{{ url_for('reading_plans.detail', slug=trail.plan.slug, day=trail.day) }}"><span class="dot">{{ icon('route',13) }}</span><span>{{ 'Ver' if trail.read_today else 'Continuar' }} <strong>{{ trail.plan.title }}</strong>, dia {{ trail.day }}</span></a></li>{% endif %}

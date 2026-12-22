@@ -921,6 +921,7 @@ def _checkout_again(db, user, coupon, method, delivery, uf, option, form, errors
 
 
 @bp.route("/loja/finalizar", methods=["GET", "POST"])
+@login_required(post_return=lambda: url_for("shop.checkout"))
 def checkout():
     db = get_db()
     user = current_user()
@@ -929,13 +930,14 @@ def checkout():
         # só leitura: configurações, produtos, fretes, carrinho salvo e endereço salvo numa única viagem
         cursors = prime(db, ([("SELECT cart FROM shop_carts WHERE user_id=?", (user["id"],)), ("SELECT * FROM shop_addresses WHERE user_id=?", (user["id"],))] if user else []))
     coupon, _ = shop_coupon(session.get("shop_coupon"), user) if session.get("shop_coupon") else (None, "")
+    if request.method == "GET":
+        _restore_cart(cursors[0].fetchone())
     if not cart_items(db, _cart()):
         flash("Seu carrinho está vazio.")
         return redirect(url_for("shop.home"))
     method = "stripe"          # o pagamento é só pela Stripe (cartão ou PIX dentro dela)
     delivery = request.values.get("delivery", "envio")
     if request.method == "GET":
-        _restore_cart(cursors[0].fetchone() if user else None)
         row = cursors[1].fetchone() if user else None
         saved = dict(row) if row else None
         me = me_active()
@@ -1008,7 +1010,7 @@ def checkout():
                       gift_message,status,livemode,created,channel,company,document,cost_cents,carrier,me_service,
                       reference,buyer_notes,eta_prep,eta_min,eta_max)
                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                   (order_id, _next_number(db), user["id"] if user else None, email, name,
+                   (order_id, _next_number(db), user["id"], email, name,
                     _clean(form.get("phone"), 30), cep, street, _clean(form.get("street_no"), 20),
                     complement_full, district, city, uf if delivery == "envio" else "",
                     delivery, method, json.dumps(lines), priced["subtotal"], priced["discount"], priced["pix_discount"],
@@ -1269,10 +1271,12 @@ def _start_stripe(order_id):
 
 
 @bp.post("/loja/pedido/<order_id>/pagar")
+@login_required(post_return=lambda order_id: url_for("shop.order", order_id=order_id))
 def pay_again(order_id):
     db = get_db()
     order = db.execute("SELECT * FROM shop_orders WHERE id=?", (order_id,)).fetchone()
-    if order is None or order["status"] != "pending" or order["method"] != "stripe":
+    if (order is None or order["status"] != "pending" or order["method"] != "stripe"
+            or (order["user_id"] is not None and order["user_id"] != current_user()["id"])):
         abort(404)
     if (order["reserved_at"] or order["created"]) <= _now() - RESERVE_SECONDS:
         # A reserva de estoque e cupom deste pedido já venceu: confere de novo antes de abrir outro pagamento.

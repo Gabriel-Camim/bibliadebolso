@@ -160,15 +160,20 @@ def current_user():
     return getattr(g, "user", None)
 
 
-def _renew_session():
+def _renew_session(*, entering=False):
     """Recomeça a sessão de acesso preservando as escolhas do leitor anônimo."""
     # O aceite de cookies pertence ao navegador. Entrar ou sair da conta não
     # deve reativar cookies opcionais nem fazer reaparecer o pedido de aceite.
     cookie_choice = session.get("cookie_choice")
     last_verse = session.get("last_verse")
     saw_tutorial = session.get("tutorial_seen")
+    # Ao entrar, o visitante leva só o carrinho e o link de indicação (/r/):
+    # sem o "ref", a compra feita depois do login perderia a comissão do afiliado.
+    shopping = {k: session[k] for k in ("cart", "shop_coupon", "ship", "uf", "ref")
+                if k in session} if entering and not session.get("user_id") else {}
     forget_user(session.get("user_id"))
     session.clear()
+    session.update(shopping)
     if cookie_choice in {"essential", "preferences"}:
         session["cookie_choice"] = cookie_choice
     if isinstance(last_verse, int):
@@ -275,8 +280,10 @@ def account_context():
     return {"is_admin": _is_owner(current_user())}
 
 
-def login_required(view):
+def login_required(view=None, *, post_return=None):
     """Protege uma página privada e guarda seu caminho durante a autenticação."""
+    if view is None:
+        return lambda fn: login_required(fn, post_return=post_return)
     @wraps(view)
     def checked(*args, **kwargs):
         user = current_user()
@@ -284,7 +291,7 @@ def login_required(view):
             # Após o login fazemos GET. Um formulário POST anterior não deve
             # ser reenviado automaticamente, especialmente no checkout. Quem tentou
             # uma ação (Amém, comentar, salvar) volta para a página onde estava.
-            next_url = request.full_path.rstrip("?") if request.method == "GET" else _referrer_path() or "/conta"
+            next_url = request.full_path.rstrip("?") if request.method == "GET" else (post_return(**kwargs) if post_return else _referrer_path() or "/conta")
             return redirect(url_for("accounts.login", next=next_url))
         if user["disabled"] and request.endpoint not in {
             "accounts.profile", "accounts.phone", "accounts.delete_account", "billing.portal", "password_auth.change_password",
@@ -429,7 +436,7 @@ def complete_social_login(provider, subject_key, email, display_name, accepted_p
 
     # Descarta a sessão anônima e os dados transitórios do protocolo antes de
     # associar o navegador ao cadastro; o formulário seguinte recebe novo CSRF.
-    _renew_session()
+    _renew_session(entering=True)
     session["user_id"] = user_id
     session.permanent = True              # a sequência diária não pode acabar quando o navegador fecha
     if user and not (user["phone_e164"] or phone):

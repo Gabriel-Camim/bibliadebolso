@@ -24,11 +24,9 @@
   <ol>
     {% if in_app %}
     <li><span class="app-sheet-key" aria-hidden="true">⋯</span><span>Abra esta página no <strong>Safari</strong>: no menu ⋯ deste app, escolha <strong>Abrir no navegador</strong>.</span></li>
-    <li><span class="app-sheet-key" aria-hidden="true">{{ icon('share',18) }}</span><span>No Safari, toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</span></li>
-    {% else %}
-    <li><span class="app-sheet-key" aria-hidden="true">{{ icon('share',18) }}</span><span>Toque em <strong>Compartilhar</strong>{% if other_browser %}, no alto da tela, ao lado do endereço.{% else %} na barra do Safari.<small>No iOS 26, ele fica dentro do botão ⋯</small>{% endif %}</span></li>
-    <li><span class="app-sheet-key" aria-hidden="true">{{ icon('plus',18) }}</span><span>Desça a lista e escolha <strong>Adicionar à Tela de Início</strong>.</span></li>
     {% endif %}
+    <li><span class="app-sheet-key" aria-hidden="true">{{ icon('share',18) }}</span><span>{% if other_browser and not in_app %}Toque em <strong>Compartilhar</strong> ao lado do endereço.{% else %}Toque em <strong>Compartilhar</strong> na barra do Safari. <small>No layout Compacto do iOS 26, toque antes em ⋯. Nos layouts com barra em cima ou embaixo, toque direto em Compartilhar.</small>{% endif %}</span></li>
+    <li><span class="app-sheet-key" aria-hidden="true">{{ icon('plus',18) }}</span><span>Escolha <strong>Adicionar à Tela de Início</strong>. Se aparecer <strong>Abrir como App da Web</strong>, deixe a opção ativada. Confirme em <strong>Adicionar</strong>.</span></li>
   </ol>
   <form method="dialog"><button class="button primary app-sheet-ok">Entendi</button></form>
 </dialog>
