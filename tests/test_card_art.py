@@ -113,7 +113,9 @@ class CardArtAdminTest(TestCase):
         self.enterContext(patch("card_art._download", side_effect=lambda url: self.downloads.append(url) or picture()))
         self.stored = {}
         self.enterContext(patch("object_store.put", side_effect=lambda name, data, content_type="image/jpeg": self.stored.update({name: data}) or True))
-        self.enterContext(patch("object_store.get", side_effect=lambda name: self.stored.get(name)))
+        self.enterContext(patch("object_store.get",                        # só o acervo; cartões prontos: nenhum
+                                side_effect=lambda name, prefix="cartoes/fundos/": self.stored.get(name) if prefix == "cartoes/fundos/" else None))
+        self.enterContext(patch("object_store.put_later"))
         self.enterContext(patch("object_store.enabled", return_value=True))
         with self.app.app_context():
             from core import get_db
