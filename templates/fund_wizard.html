@@ -31,10 +31,7 @@
       <div class="fw-steps fw-steps-d">{{ step_list('') }}</div>
     </nav>
 
-    <form class="fw-form" id="fw-form" method="post" action="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" {% if step in (3, 5) %}enctype="multipart/form-data"{% endif %} novalidate aria-labelledby="f-h" data-fw-form>
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="rev" value="{{ camp.edit_rev }}">
-      {# Enter num campo grava e fica na mesma etapa (sem isto, o primeiro botão do formulário seria "Subir o item 1"). #}
-      <button class="vh" name="acao" value="salvar" tabindex="-1" aria-hidden="true">Salvar</button>
+    <div class="fw-main">
       <header>
         <p class="muted">Nova campanha{% if camp.title %} · {{ camp.title }}{% endif %}</p>
         <h1 id="f-h">{{ step_head[step] }}</h1>
@@ -46,6 +43,12 @@
         {% elif step == 6 %}<p class="lede">Quando a campanha começa e termina, onde ela aparece no mapa e como as pessoas participam.</p>
         {% else %}<p class="lede">Confira tudo antes de mandar para o responsável assinar. Depois da assinatura, meta, plano, sobra, falta e prazo só mudam por aditivo.</p>{% endif %}
       </header>
+      {# O painel de estado tem o próprio formulário (/estado): fica fora do formulário do assistente e do fieldset travado. #}
+      {% if step == 7 and st %}{{ state_panel(st, camp, 'fw') }}{% endif %}
+      <form class="fw-form" id="fw-form" method="post" action="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" {% if step in (3, 5) %}enctype="multipart/form-data"{% endif %} novalidate aria-labelledby="f-h" data-fw-form>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="rev" value="{{ camp.edit_rev }}">
+      {# Enter num campo grava e fica na mesma etapa (sem isto, o primeiro botão do formulário seria "Subir o item 1"). #}
+      <button class="vh" name="acao" value="salvar" tabindex="-1" aria-hidden="true">Salvar</button>
 
       {% if clash %}<div class="fw-note warn" role="alert">{{ ico('alert') }}<div><p><b>{{ 'Você' if clash.user_id == user.id else clash.name }} alterou esta etapa às {{ clash.created | int | fw_hhmm }}{% if clash.user_id == user.id %} em outra aba{% endif %}.</b>
         <a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step) }}" target="_blank" rel="noopener">Ver a versão {{ 'gravada' if clash.user_id == user.id else 'de ' ~ (clash.name.split(' ')[0] if clash.name else 'quem gravou') }}</a> antes de salvar a sua.</p>
@@ -285,7 +288,6 @@
 
 {# ───────────── 7. Revisão ───────────── #}
 {% else %}
-      {% if st %}{{ state_panel(st, camp, 'fw') }}{% endif %}
       <section class="fw-blk" aria-labelledby="h-falta"><h2 id="h-falta">{% if missing %}Falta{{ 'm' if missing|length > 1 }} {{ missing|length }} ponto{{ 's' if missing|length > 1 }}{% else %}Tudo pronto{% endif %}</h2>
         <ul class="fw-chk">
           {% for n, name in steps[:6] %}{% set mine = missing | selectattr(0, 'equalto', n) | list %}
@@ -335,6 +337,7 @@
         {% endif %}
       </div>
     </form>
+    </div>
 
     <aside class="fw-aside" aria-labelledby="ap-h">
       {% if step == 3 %}

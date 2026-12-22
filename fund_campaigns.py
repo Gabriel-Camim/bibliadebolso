@@ -927,9 +927,13 @@ def bump(db, camp, step, user):
     """Nova revisão de edição, registro de quem gravou a etapa e marca de etapa gravada. Desfaz o 'pronto'."""
     rev = camp["edit_rev"] + 1
     done = sorted(camp["done"] | {step})
-    cur = db.execute("UPDATE fund_campaigns SET edit_rev=?, steps_done=?, updated=?, updated_by=? WHERE id=? AND edit_rev=?",
-                     (rev, ",".join(map(str, done)), _now(), user["id"], camp["id"], camp["edit_rev"]))
+    cur = db.execute(f"UPDATE fund_campaigns SET edit_rev=?, steps_done=?, updated=?, updated_by=? WHERE id=? AND edit_rev=? "
+                     f"AND status IN ({','.join('?' * len(EDITABLE))})",
+                     (rev, ",".join(map(str, done)), _now(), user["id"], camp["id"], camp["edit_rev"], *EDITABLE))
     if cur.rowcount != 1:
+        row = db.execute("SELECT status FROM fund_campaigns WHERE id=?", (camp["id"],)).fetchone()
+        if row is None or row["status"] not in EDITABLE:
+            raise NotEditable()
         raise RevisionRace()
     db.execute("INSERT INTO fund_draft_log(campaign_id,step,edit_rev,user_id,created) VALUES(?,?,?,?,?)", (camp["id"], step, rev, user["id"], _now()))
     camp["edit_rev"] = rev
@@ -938,6 +942,10 @@ def bump(db, camp, step, user):
 
 class RevisionRace(Exception):
     """Duas gravações ao mesmo tempo: a segunda desiste e a pessoa grava de novo."""
+
+
+class NotEditable(Exception):
+    """A campanha saiu dos estados editáveis (a última assinatura terminou) entre a leitura e a gravação: nada é gravado."""
 
 
 def save_items(db, camp, items, user, files):
@@ -1029,8 +1037,12 @@ def save_step(db, camp, step, form, files, user, pol):
             msg = apply_item_action(action, items, values)
             if msg:
                 typed_errors["items"] = msg
+    import fund_states
+    mails, undone = [], None
     with db:
-        bump(db, camp, step, user)
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")     # a trava de escrita vem antes de conferir o estado: assinatura nenhuma termina no meio
+        bump(db, camp, step, user)            # só passa com a campanha ainda editável e na revisão de edição que a tela leu
         cols = [k for k in COLUMNS.get(step, ()) if k in values]
         if cols:
             db.execute(f"UPDATE fund_campaigns SET {', '.join(k + '=?' for k in cols)} WHERE id=?",
@@ -1042,7 +1054,11 @@ def save_step(db, camp, step, form, files, user, pol):
             typed_errors.update(photo_errors)
         if step == 5:
             typed_errors.update(save_items(db, camp, items, user, files))
-    return values, typed_errors, notices, items
+        # Na mesma transação: se a campanha esperava assinatura e o conteúdo mudou, o envio é desfeito antes de gravar.
+        undone = fund_states.undo_send_in_edit(db, campaign(db, camp["id"]), user, step, mails)
+    if undone is not None:
+        fund_states.send_after_edit(db, camp["id"], user, mails, undone)
+    return values, typed_errors, notices, items, undone is not None
 
 
 # ───────── telas
@@ -1210,13 +1226,15 @@ def step(cid, etapa):
                 it.setdefault("quote_name", None)
         return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa, values, typed, items, clash))), 409
     try:
-        values, typed, notices, items = save_step(db, camp, etapa, request.form, request.files, user, pol)
+        values, typed, notices, items, undone = save_step(db, camp, etapa, request.form, request.files, user, pol)
     except RevisionRace:
         camp = campaign(db, cid)
         flash("Outra pessoa gravou o rascunho no mesmo instante. Confira e grave de novo.")
         return redirect(url_for("fund_campaigns.step", cid=cid, etapa=etapa), code=303)
-    import fund_states
-    if fund_states.after_edit(db, cid, user, etapa):     # antes de tudo: mesmo com erro de digitação, o que foi gravado conta
+    except NotEditable:
+        flash("As assinaturas terminaram enquanto você editava, e nada foi gravado. Depois de assinada, a campanha só muda por aditivo.")
+        return redirect(url_for("fund_campaigns.step", cid=cid, etapa=7) + "#estado", code=303)
+    if undone:     # antes de tudo: mesmo com erro de digitação, o que foi gravado conta
         flash("A campanha mudou depois do envio e voltou ao rascunho. As assinaturas feitas ficam no registro, mas não valem: "
               "envie de novo para assinatura quando terminar.")
     camp = campaign(db, cid)

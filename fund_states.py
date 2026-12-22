@@ -604,22 +604,28 @@ def apply(db, cid, action, actor, now=None, **info):
     if problem:
         raise Refused("condicao", problem)
     mails = []
-    before, rev_before = camp["status"], camp["revision"]
     try:
         with db:
             if not db.in_transaction:
                 db.execute("BEGIN IMMEDIATE")
-            target = EFFECTS[action](db, camp, g, actor, now, info, mails)
-            cur = db.execute("""UPDATE fund_campaigns SET status=?, prev_status=?, status_at=?, updated=? WHERE id=? AND status=? AND revision=?""",
-                             (target, before, now, now, cid, before, camp["revision"] if action == "enviar" else rev_before))
-            if cur.rowcount != 1:
-                raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
-            fundraising.audit(db, actor, f"campanha_{action}", {"de": before, "para": target, "revisao": camp["revision"],
-                                                                **({"motivo": info["reason"]} if info.get("reason") else {})},
-                              group_id=g["id"], campaign_id=cid)
+            target = _transition(db, camp, g, action, actor, now, info, mails)
     except sqlite3.IntegrityError:          # dois envios ao mesmo tempo disputaram a mesma revisão
         raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
-    _send(db, cid, mails, actor, info)
+    _send(db, camp["id"], mails, actor, info)
+    return target
+
+
+def _transition(db, camp, g, action, actor, now, info, mails):
+    """Efeito da ação, troca de estado (só se o estado ainda for o lido) e registro. Roda dentro da transação de quem chama."""
+    before, rev_before = camp["status"], camp["revision"]
+    target = EFFECTS[action](db, camp, g, actor, now, info, mails)
+    cur = db.execute("""UPDATE fund_campaigns SET status=?, prev_status=?, status_at=?, updated=? WHERE id=? AND status=? AND revision=?""",
+                     (target, before, now, now, camp["id"], before, camp["revision"] if action == "enviar" else rev_before))
+    if cur.rowcount != 1:
+        raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
+    fundraising.audit(db, actor, f"campanha_{action}", {"de": before, "para": target, "revisao": camp["revision"],
+                                                        **({"motivo": info["reason"]} if info.get("reason") else {})},
+                      group_id=g["id"], campaign_id=camp["id"])
     return target
 
 
@@ -744,19 +750,25 @@ def submit(db, cid, user, edit_rev):
     return apply(db, cid, "enviar", user, edit_rev=edit_rev)
 
 
-def after_edit(db, cid, user, step):
-    """O assistente gravou uma etapa. Se a campanha esperava assinatura e o conteúdo mudou, o envio é desfeito."""
-    camp = fcamp.campaign(db, cid)
-    if camp is None or camp["status"] not in SIGNING:
-        return False
-    rev = current_revision(db, camp)
-    if not changed(db, camp, rev):
-        return False
-    try:
-        apply(db, cid, "voltar_rascunho", user, reason=f"{_name(db, user['id']) or 'Alguém da equipe'} alterou a etapa {fcamp.STEP_NAME.get(step, step).lower()}")
-    except Refused:
-        return False
-    return True
+def undo_send_in_edit(db, camp, user, step, mails):
+    """O assistente acabou de gravar uma etapa, na mesma transação (já com a trava de escrita) em que leu o estado.
+    Se a campanha esperava assinatura e o conteúdo mudou, o envio é desfeito ali mesmo: a assinatura não tem como
+    terminar entre a gravação e a invalidação. Devolve o que os avisos precisam (para send_after_edit, depois de gravar)
+    ou None se nada foi desfeito. Os avisos ficam em mails."""
+    if camp["status"] not in SIGNING:
+        return None
+    if not changed(db, camp, current_revision(db, camp)):
+        return None
+    g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
+    now = _now()
+    info = {"now": now, "reason": f"{_name(db, user['id']) or 'Alguém da equipe'} alterou a etapa {fcamp.STEP_NAME.get(step, step).lower()}"}
+    _transition(db, camp, g, "voltar_rascunho", user, now, info, mails)
+    return info
+
+
+def send_after_edit(db, cid, user, mails, info):
+    """Avisos de envio desfeito, depois que a gravação do assistente terminou."""
+    _send(db, cid, mails, user, info or {})
 
 
 # ───────── o que a equipe vê
