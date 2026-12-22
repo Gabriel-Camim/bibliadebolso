@@ -47,6 +47,7 @@
     <p class="note">Compartilhar com a imagem: {{ (cards.channels.get('arquivo') or 0)|num }} · pela folha do site: {{ (cards.channels.get('folha') or 0)|num }}.
       {% if cards.styles %}Fundos escolhidos: {% for s in cards.styles %}{{ s.label }} {{ s.n|num }}{{ ' · ' if not loop.last }}{% endfor %}.{% endif %}
       {% if cards.formats %}Formatos: {% for s in cards.formats %}{{ s.label }} {{ s.n|num }}{{ ' · ' if not loop.last }}{% endfor %}.{% endif %}
+      {% if cards.texts %}Texto: {% for s in cards.texts %}{{ s.label }} {{ s.n|num }}{{ ' · ' if not loop.last }}{% endfor %}.{% endif %}
       Conta visitantes, não toques; quem pede "Não rastrear" fica de fora.</p>
     <h3>A volta pelo endereço curto</h3>
     <p>Abriram um cartão recebido: <strong>{{ cards.back.opened|num }}</strong> · desses, fizeram o próprio: <strong>{{ cards.back.made|num }}</strong>

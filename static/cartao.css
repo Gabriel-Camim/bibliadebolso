@@ -67,8 +67,7 @@
   .cg-stage {grid-row:1 / span 4}
   .cg-side {grid-column:2;grid-row:1}
   .cg-parts {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
-  .cg-formats {grid-column:2;grid-row:3;width:auto;justify-self:stretch}
-  .cg-styles:not(.cg-formats) {grid-column:2;grid-row:4;margin-top:0;width:auto;justify-self:stretch}
+  .cg-editor {grid-column:2;grid-row:3 / span 2;margin-top:0;width:auto;justify-self:stretch}
 }
 
 /* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
@@ -92,3 +91,90 @@
 .cg-variation .button {min-height:2.75rem}
 .cg-variation-n {color:var(--muted);font-size:.9rem}
 .cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* Editor em abas (Texto, Fundo, Formato). Sem JavaScript as abas não aparecem e as partes ficam uma embaixo da outra. */
+@font-face {font-family:Caveat;src:url(fonts/Caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:"Bebas Neue";src:url(fonts/Bebas-Neue.woff2) format("woff2");font-display:swap}
+.cg-editor {width:min(100%,26rem);justify-self:center;display:grid;gap:1rem}
+.cg-editor .cg-styles {margin-top:0;width:auto}
+.cg-tabs {display:none}
+.cg-js .cg-tabs {display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.cg-tabs button {flex:1;min-height:2.75rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;cursor:pointer}
+.cg-tabs button[aria-selected="true"] {background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1, 0 1px 3px rgba(0,0,0,.12))}
+.cg-tabs button:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.cg-panel[hidden] {display:none}
+.cg-text .cg-styles-label {margin-top:.9rem}
+.cg-text-lead {margin-top:0}
+.cg-text ul.cg-letters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-letters a, .cg-letters .cg-off {display:flex;align-items:center;gap:.6rem;width:100%;border-radius:.9rem;padding:.5rem .7rem}
+.cg-letters .cg-off {border:1px dashed var(--line);color:var(--muted);min-height:2.75rem;font-size:.95rem}
+.cg-letters strong {display:block;font-size:.95rem}
+.cg-letters small {display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.cg-aa {font-size:1.6rem;line-height:1;min-width:2.2rem;text-align:center}
+.cg-aa-classica {font-family:Baskervville,var(--serif)}
+.cg-aa-moderna {font-family:"DM Sans",var(--sans, sans-serif)}
+.cg-aa-manuscrita {font-family:Caveat,cursive;font-size:1.9rem}
+.cg-aa-forte {font-family:"Bebas Neue",var(--sans, sans-serif);font-size:1.8rem}
+.cg-sizes a {padding:.4rem 1rem;justify-content:center;min-width:3rem}
+.cg-sizes a[aria-disabled="true"] {opacity:.45;pointer-events:none}
+.cg-align {display:inline-flex;flex-direction:column;gap:3px;width:1.2rem}
+.cg-align i {display:block;height:2px;border-radius:2px;background:currentColor}
+.cg-align i:nth-child(2) {width:70%}
+.cg-align i:nth-child(3) {width:85%}
+.cg-align-centro {align-items:center}
+.cg-align-direita {align-items:flex-end}
+.cg-text a {padding-left:.85rem}
+
+/* Destaque, cor da letra e assinatura */
+.cg-tight {margin:-.2rem 0 .5rem}
+.cg-text ul.cg-words {gap:.35rem}
+.cg-text .cg-words a {min-height:2.5rem;padding:.3rem .7rem;font-family:Baskervville,var(--serif)}
+.cg-words a[aria-pressed="true"] {border-color:var(--gold);background:var(--gold-wash);font-weight:600}
+.cg-words a[aria-disabled="true"] {opacity:.5}
+.cg-marks[hidden] {display:none}
+.cg-text ul.cg-marks {margin-top:.6rem}
+.cg-mark {font-family:Baskervville,var(--serif);font-size:1.1rem;padding:0 .2rem}
+.cg-mark-dourado {color:var(--gold-ink);text-decoration:underline}
+.cg-mark-marca {background:var(--gold-soft);border-radius:.25rem}
+.cg-mark-sublinhado {text-decoration:underline;text-decoration-color:var(--gold)}
+.cg-dot {width:1.5rem;height:1.5rem;border-radius:50%;background:var(--dot);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.cg-dot-auto {background:conic-gradient(#fbf3dc 0 25%,#1f2a22 0 50%,#e8c882 0 75%,#50341a 0)}
+.cg-colors small {color:var(--muted);font-weight:400;font-size:.8rem}
+.cg-sign {margin:.9rem 0 0}
+.cg-sign label {display:block}
+.cg-sign-row {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.cg-sign-row input {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
+  background:var(--surface);color:var(--ink);font:inherit}
+.cg-js .cg-sign-row button {display:none}
+
+/* Aba Trecho */
+.cg-passage {margin:0 0 .8rem;padding:0;list-style:none;display:grid;gap:.4rem;font-family:Baskervville,var(--serif);font-size:1rem;line-height:1.45}
+.cg-passage li {padding:.35rem .6rem;border-radius:.6rem;color:var(--ink-2)}
+.cg-passage li:first-child, .cg-passage li.is-in {background:var(--gold-wash);color:var(--ink)}
+.cg-vn {font:600 .75rem var(--sans);color:var(--gold-ink);vertical-align:super;margin-right:.15rem}
+.cg-trecho ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-trecho a {padding-left:.85rem}
+.cg-js .cg-tabs button {font-size:.95rem;padding:0 .2rem}
+
+/* Sua foto (montada no aparelho) */
+.cg-photo[hidden], .cg-photo-controls[hidden] {display:none}
+.cg-photo-file {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cg-photo-file:focus-visible + .cg-photo-pick label {outline:2px solid var(--gold);outline-offset:2px}
+.cg-photo-pick {margin:.2rem 0 .5rem}
+.cg-photo-controls {display:grid;gap:.6rem;margin-top:.4rem}
+.cg-range {display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;font-size:.95rem;color:var(--ink-2)}
+.cg-range input {grid-column:1 / -1;width:100%;accent-color:var(--gold)}
+.cg-range output {color:var(--muted)}
+.cg-photo ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-photo ul a {padding-left:.85rem}
+
+/* Modelos guardados */
+.cg-models {margin-top:.4rem;padding-top:.8rem;border-top:1px solid var(--line-faint, var(--line))}
+.cg-model-list {display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 0;padding:0;list-style:none}
+.cg-model-list[hidden] {display:none}
+.cg-model-list li {display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .3rem .2rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cg-model-list a {color:var(--ink);text-decoration:none;font-weight:600;min-height:2.5rem;display:inline-flex;align-items:center}
+.cg-model-list form {margin:0}
+.cg-model-list button {min-height:2.5rem;padding:0 .6rem;background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
+.cg-model-form input[type="text"] {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
+  background:var(--surface);color:var(--ink);font:inherit}
