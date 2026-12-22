@@ -265,6 +265,38 @@ class ShopTest(TestCase):
         self.assertIn("compra verificada", buyer.get("/loja/biblia-nfc").get_data(as_text=True))
 
 
+    def product_ld(self):
+        import re
+        page = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
+        tag = re.search(r'<script type="application/ld\+json"([^>]*)>(.*?)</script>', page, re.S)
+        self.assertIn('nonce="', tag.group(1))
+        return json.loads(tag.group(2))
+
+    def test_product_data_for_google_has_photo_address_and_real_reviews_only(self):
+        # Sem foto o Google não mostra o produto nas listas de compras; sem endereço ele não liga a oferta à página.
+        data = self.product_ld()
+        self.assertEqual(data["@type"], "Product")
+        self.assertTrue(data["image"] and all(src.startswith("http://127.0.0.1:5050/") for src in data["image"]), data["image"])
+        self.assertEqual(data["url"], "http://127.0.0.1:5050/loja/biblia-nfc")
+        self.assertEqual(data["offers"]["url"], data["url"])
+        self.assertEqual(data["offers"]["price"], "49.90")
+        self.assertNotIn("aggregateRating", data)                      # nenhuma avaliação aprovada: nenhuma estrela
+        buyer = self.client_for(3)                                     # comprar exige conta
+        self.add(buyer, 1)
+        self.checkout(buyer, method="pix")
+        order_id = self.query("SELECT id FROM shop_orders")[0][0]
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
+        self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="enviar", carrier="Correios", tracking="AA1")
+        self.post(buyer, f"/loja/pedido/{order_id}/avaliar", rating=4, body="Bonito </script><b>e útil</b>")
+        self.assertNotIn("aggregateRating", self.product_ld())          # pendente de aprovação não conta
+        review_id = self.query("SELECT id FROM shop_reviews")[0][0]
+        self.post(self.owner, "/ademir/loja/avaliacoes", id=review_id, action="aprovar")
+        data = self.product_ld()
+        self.assertEqual(data["aggregateRating"]["ratingValue"], 4)
+        self.assertEqual(data["aggregateRating"]["reviewCount"], 1)
+        self.assertEqual(data["review"][0]["reviewRating"]["ratingValue"], 4)
+        self.assertEqual(data["review"][0]["reviewBody"], "Bonito </script><b>e útil</b>")   # texto escapado, não fecha o script
+
     def test_review_of_a_product_removed_from_the_shop_is_explained(self):
         buyer = self.client_for(3)
         self.add(buyer, 1)
