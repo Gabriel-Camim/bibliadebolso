@@ -114,6 +114,7 @@ class CardArtAdminTest(TestCase):
         self.stored = {}
         self.enterContext(patch("object_store.put", side_effect=lambda name, data, content_type="image/jpeg": self.stored.update({name: data}) or True))
         self.enterContext(patch("object_store.get", side_effect=lambda name: self.stored.get(name)))
+        self.enterContext(patch("object_store.enabled", return_value=True))
         with self.app.app_context():
             from core import get_db
             db = get_db()
@@ -145,6 +146,29 @@ class CardArtAdminTest(TestCase):
         self.assertEqual(len(self.rows()), 2)
         page = self.client.get("/ademir/cartoes/fundos").get_data(as_text=True)
         self.assertIn("Céu · Fotógrafa · Wikimedia Commons · CC0", page)
+
+    def test_failed_durable_upload_keeps_nothing(self):
+        with patch("object_store.put", return_value=False):
+            self.post("/ademir/cartoes/fundos/buscar", fonte="commons", termo="céu")
+        self.assertEqual(self.rows(), [])                       # nada aprovável que sumiria no próximo deploy
+        self.post("/ademir/cartoes/fundos/buscar", fonte="commons", termo="céu")
+        self.assertEqual(len(self.rows()), 2)                   # a mesma busca funciona depois
+
+    def test_every_art_is_reachable_through_pages(self):
+        import time
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.executemany("""INSERT INTO card_art(source,source_id,title,license,license_url,page_url,width,height,status,created)
+                                  VALUES('met',?,?,'CC0','x','x',1600,1200,'aprovada',?)""",
+                               [(str(i), f"Arte {i}", int(time.time())) for i in range(130)])
+        first = self.client.get("/ademir/cartoes/fundos?estado=aprovada").get_data(as_text=True)
+        last = self.client.get("/ademir/cartoes/fundos?estado=aprovada&pagina=3").get_data(as_text=True)
+        self.assertIn("Página 1 de 3", first)
+        self.assertIn("Arte 129", first)
+        self.assertIn("Arte 0 ", last.replace("Arte 0 ·", "Arte 0 "))
+        self.assertIn("Página 3 de 3", last)
 
     def test_large_art_is_reduced_and_small_art_is_skipped(self):
         data, width, height = card_art.prepare(picture((4800, 3200)))

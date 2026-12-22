@@ -47,6 +47,7 @@ MAX_LADO = 2400               # guardamos até 2400 px no lado maior: cobre o pa
 MIN_LADO = 1000               # menor que isso fica borrado no cartão de 1080 px
 MAX_BYTES = 30 * 1024 * 1024  # imagem original maior que isso nem é baixada
 POR_BUSCA = 6                 # artes importadas por clique (cada uma é baixada e reduzida)
+POR_PAGINA = 60               # artes por página no painel
 AGENT = "BibliaDeBolso/1.0 (acervo de fundos de cartoes; https://bibliadebolso.com)"
 _approved = {"at": 0.0, "rows": None}
 
@@ -244,7 +245,7 @@ def import_candidates(source, term, limit=POR_BUSCA, fetch=None, download=None):
         candidates = fetch(term, limit * 2)
     except (requests.RequestException, ValueError, KeyError) as error:
         return 0, 0, f"a busca em {FONTES[source]} falhou ({type(error).__name__})"
-    db, made, skipped = get_db(), 0, 0
+    db, made, skipped, failed = get_db(), 0, 0, 0
     for item in candidates:
         if made >= limit:
             break
@@ -262,10 +263,17 @@ def import_candidates(source, term, limit=POR_BUSCA, fetch=None, download=None):
                                 (item["source"], item["source_id"], item["title"], item["author"], item["date_text"],
                                  item["license"], item["license_url"], item["page_url"], width, height, term[:80],
                                  int(time.time()))).lastrowid
+        if object_store.enabled() and not object_store.put(f"{art_id}.jpg", data):
+            # Sem a cópia no R2 a arte sumiria no próximo deploy: desfaz, e a mesma busca tenta de novo depois.
+            with db:
+                db.execute("DELETE FROM card_art WHERE id=?", (art_id,))
+            failed += 1
+            continue
         _local(art_id).write_bytes(data)
-        object_store.put(f"{art_id}.jpg", data)
         made += 1
-    return made, skipped, None
+    if failed and not made:
+        return 0, skipped, "não consegui guardar as artes no armazenamento (R2); tente de novo daqui a pouco"
+    return made, skipped + failed, None
 
 
 # ───────────────────────── Aprovadas ─────────────────────────
@@ -309,10 +317,16 @@ def admin_art():
     status = request.args.get("estado") if request.args.get("estado") in ESTADOS else "pendente"
     db = get_db()
     counts = {row["status"]: row["n"] for row in db.execute("SELECT status, count(*) n FROM card_art GROUP BY status")}
-    rows = [dict(r) for r in db.execute("SELECT * FROM card_art WHERE status=? ORDER BY id DESC LIMIT 120", (status,))]
+    pages = max(1, -(-counts.get(status, 0) // POR_PAGINA))
+    try:
+        page = min(max(1, int(request.args.get("pagina") or 1)), pages)
+    except ValueError:
+        page = 1
+    rows = [dict(r) for r in db.execute("SELECT * FROM card_art WHERE status=? ORDER BY id DESC LIMIT ? OFFSET ?",
+                                        (status, POR_PAGINA, (page - 1) * POR_PAGINA))]
     for row in rows:
         row["credito"] = credit(row)
-    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, fontes=FONTES,
+    return render_template("admin_card_art.html", rows=rows, status=status, counts=counts, fontes=FONTES, page=page, pages=pages,
                            pixabay=bool(pixabay_key()), r2=object_store.enabled(), por_busca=POR_BUSCA)
 
 
@@ -346,7 +360,8 @@ def admin_art_decide(art_id, action):
         abort(404)
     approved(refresh=True)
     back = request.form.get("estado") if request.form.get("estado") in ESTADOS else "pendente"
-    return redirect(url_for("cartao.admin_art", estado=back) + f"#arte-{art_id}")
+    page = request.form.get("pagina") if (request.form.get("pagina") or "").isdigit() else None
+    return redirect(url_for("cartao.admin_art", estado=back, pagina=page) + f"#arte-{art_id}")
 
 
 @bp.get("/ademir/cartoes/fundos/<int:art_id>.jpg")

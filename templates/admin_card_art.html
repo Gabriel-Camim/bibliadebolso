@@ -27,11 +27,13 @@
     <p class="muted"><a href="{{ row.page_url }}" rel="noopener noreferrer" target="_blank">Página de origem</a> · <a href="{{ row.license_url }}" rel="noopener noreferrer" target="_blank">{{ row.license }}</a> · {{ row.width }}×{{ row.height }} · busca “{{ row.search }}”</p>
     <div class="btn-row">
       {% for action, label, style in ([('aprovar','Aprovar','primary'),('recusar','Recusar','secondary')] if status == 'pendente' else [('voltar','Voltar para ver','secondary')]) %}
-      <form method="post" action="{{ url_for('cartao.admin_art_decide', art_id=row.id, action=action) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="estado" value="{{ status }}"><button class="button {{ style }} small" type="submit">{{ label }}</button></form>
+      <form method="post" action="{{ url_for('cartao.admin_art_decide', art_id=row.id, action=action) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="estado" value="{{ status }}"><input type="hidden" name="pagina" value="{{ page }}"><button class="button {{ style }} small" type="submit">{{ label }}</button></form>
       {% endfor %}
     </div>
   </li>
   {% endfor %}
 </ul>
+{% if pages > 1 %}<nav class="ca-tabs" aria-label="Páginas">{% if page > 1 %}<a href="{{ url_for('cartao.admin_art', estado=status, pagina=page - 1) }}">Anterior</a>{% endif %}
+  <span>Página {{ page }} de {{ pages }}</span>{% if page < pages %}<a href="{{ url_for('cartao.admin_art', estado=status, pagina=page + 1) }}">Próxima</a>{% endif %}</nav>{% endif %}
 {% else %}<p class="muted">Nada aqui ainda.</p>{% endif %}
 {% endblock %}
