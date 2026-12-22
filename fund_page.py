@@ -438,8 +438,8 @@ def context(db, camp, team, user):
     if team and camp["status"] not in INDEXABLE:
         import fund_states
         band = {"label": fund_states.label(camp["status"]),
-                "text": ("Prévia: só a equipe vê." if camp["status"] in TEAM_ONLY or camp["status"] == "agendada"
-                         else "Só a equipe vê a página inteira. O público vê só o aviso.")}
+                "text": ("Só a equipe vê a página inteira. O público vê só o aviso." if camp["status"] == "suspensa" else
+                         "Só a equipe vê esta página." if camp["status"] in ("cancelada", "retirada") else "Prévia: só a equipe vê.")}
     return dict(camp=camp, team=team, user=user, items=items, pics=pics, term=term, prog=prog, left=left, until=until,
                 lead=lead, rest=rest, path=path, canonical_path=path, church_url=church_url, indexable=indexable,
                 og_image=image, ld=json_ld(camp, base + path, image, base + church_url) if indexable else None,
