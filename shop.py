@@ -2059,9 +2059,15 @@ def apply_tracking(db, order_id, code, status, delivered=False):
     now = _now()
     code = re.sub(r"[^0-9A-Za-z]", "", code or "").upper()[:40]
     with db:
-        if status:
-            # Enquanto a compra da etiqueta não termina, o passo gravado vale mais que o aviso (o painel continua dele).
-            db.execute("UPDATE shop_orders SET me_status=? WHERE id=? AND me_status NOT LIKE 'etapa:%'", (status[:30], order_id))
+        if status or code:
+            # Enquanto a compra da etiqueta não termina, o passo gravado vale mais que um aviso genérico (o painel
+            # continua dele). Mas um aviso de que a etiqueta já foi gerada ou postada, ou um código de rastreio, mostra
+            # que a compra terminou pelo próprio Melhor Envio: aí o passo sai e o painel volta a mostrar a etiqueta.
+            done = bool(code) or status in ("generated", "posted", "delivered", "undelivered")
+            db.execute("UPDATE shop_orders SET me_status=? WHERE id=? AND (me_status NOT LIKE 'etapa:%' OR ?)",
+                       ((status or "posted")[:30], order_id, done))
+            if status == "released":
+                db.execute("UPDATE shop_orders SET me_status='etapa:paga' WHERE id=? AND me_status='etapa:carrinho'", (order_id,))
         if code:
             db.execute("""UPDATE shop_orders SET status='shipped', shipped_at=coalesce(shipped_at,?), tracking=?,
                           carrier=CASE WHEN carrier='' THEN 'Melhor Envio' ELSE carrier END,

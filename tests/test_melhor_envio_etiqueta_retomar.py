@@ -133,3 +133,24 @@ class LabelResumeTest(TestCase):
         self.assertEqual(self.order()["me_status"], "etapa:paga")   # o aviso não apaga o passo; o painel continua dele
         self.buy()
         self.assertEqual((self.carts, self.paid(), self.order()["me_status"]), (1, 1, "generated"))
+
+    def test_tracking_finishes_an_unfinished_step(self):
+        """A geração deu certo lá, mas a resposta se perdeu, e o envio foi feito pelo painel do Melhor Envio:
+        o rastreio que chega encerra o passo, e o painel volta a mostrar a etiqueta para imprimir."""
+        import shop
+        self.fail_on["/shipment/generate"] = 500
+        self.buy()
+        with self.app.test_request_context():
+            shop.apply_tracking(get_db(), "pedido-1", "BR123456789", "posted")
+        self.assertEqual(self.order()["me_status"], "posted")
+        page = self.owner.get(self.path).get_data(as_text=True)
+        self.assertNotIn("parou no meio", page)
+        self.assertIn("Imprimir etiqueta", page)
+
+    def test_paid_notice_moves_cart_step_forward(self):
+        import shop
+        self.fail_on["/shipment/checkout"] = 500
+        self.buy()
+        with self.app.test_request_context():
+            shop.apply_tracking(get_db(), "pedido-1", "", "released")
+        self.assertEqual(self.order()["me_status"], "etapa:paga")
