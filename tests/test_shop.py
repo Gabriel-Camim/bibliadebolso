@@ -281,12 +281,13 @@ class ShopTest(TestCase):
         self.assertEqual(data["offers"]["url"], data["url"])
         self.assertEqual(data["offers"]["price"], "49.90")
         self.assertNotIn("aggregateRating", data)                      # nenhuma avaliação aprovada: nenhuma estrela
-        self.add(self.guest, 1)
-        self.checkout(self.guest, method="pix")
+        buyer = self.client_for(3)                                     # comprar exige conta
+        self.add(buyer, 1)
+        self.checkout(buyer, method="pix")
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="enviar", carrier="Correios", tracking="AA1")
-        self.post(self.guest, f"/loja/pedido/{order_id}/avaliar", rating=4, body="Bonito </script><b>e útil</b>")
+        self.post(buyer, f"/loja/pedido/{order_id}/avaliar", rating=4, body="Bonito </script><b>e útil</b>")
         self.assertNotIn("aggregateRating", self.product_ld())          # pendente de aprovação não conta
         review_id = self.query("SELECT id FROM shop_reviews")[0][0]
         self.post(self.owner, "/ademir/loja/avaliacoes", id=review_id, action="aprovar")
