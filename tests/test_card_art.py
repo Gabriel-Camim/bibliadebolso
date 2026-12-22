@@ -312,3 +312,19 @@ class CardArtBackgroundTest(CardArtAdminTest):
         response = self.client.get(f"/c/{code}.jpg?parte=1&v={verse_card.VERSAO}")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.client.get(f"/c/{code}.png?parte=1").status_code, 404)
+
+
+class CardArtFilesTest(TestCase):
+    def test_files_are_written_whole_through_a_temporary_name(self):
+        folder = Path(self.enterContext(TemporaryDirectory()))
+        app = create_app(dict(TESTING=True, SECRET_KEY="x", DATABASE=folder / "f.db", APP_DATA_DIR=str(folder)))
+        seen = []
+        real = Path.write_bytes
+
+        def spy(path, data):
+            seen.append(path.name)
+            return real(path, data)
+        with app.app_context(), patch.object(Path, "write_bytes", spy):
+            card_art._mini(7, picture(), 240)
+        self.assertTrue(seen and all(name.endswith(".part") for name in seen))
+        self.assertTrue((folder / "fundos" / "7-mini240.jpg").exists())
