@@ -281,7 +281,7 @@ def _passes(image, boxes, colors, light):
     return all(contrast(colors[key], _worst(image, box, light)) >= TARGET for key, box in boxes.items())
 
 
-def guard(image, boxes):
+def guard(image, boxes, ink=None):
     """Escolhe letra clara ou escura e põe um véu suave atrás do texto até tudo passar de 4,5:1.
 
     boxes: {"ink": caixa do versículo, "ref": caixa da referência, "muted": caixa do endereço}.
@@ -289,14 +289,21 @@ def guard(image, boxes):
     (com o véu já aplicado), não uma estimativa."""
     stat = ImageStat.Stat(image.crop(boxes["ink"]))
     mean, dev = tuple(int(m) for m in stat.mean), sum(stat.stddev) / 3
-    # Letra escura só num fundo claro e calmo (papel, areia); senão letra clara com véu escuro, que fica natural.
-    light = not (_lum(mean) > .42 and dev < 30)
+    if ink is not None:
+        # Cor escolhida pela pessoa (aba Texto): o resto acompanha o lado dela, e o véu entra se precisar.
+        light = _lum(ink) > .4
+        colors = dict(LIGHT_INK if light else DARK_INK, ink=tuple(ink))
+        options = (light,)
+    else:
+        # Letra escura só num fundo claro e calmo (papel, areia); senão letra clara com véu escuro, que fica natural.
+        light = not (_lum(mean) > .42 and dev < 30)
+        options = (light, not light)
     # Se a letra preferida ou a outra já passam sem véu, nada a fazer (num degradê de cor, por exemplo).
-    for option in (light, not light):
-        colors = dict(LIGHT_INK if option else DARK_INK)
-        if _passes(image, boxes, colors, option):
-            return image, colors, 0.0
-    colors = dict(LIGHT_INK if light else DARK_INK)
+    for option in options:
+        candidate = dict(LIGHT_INK if option else DARK_INK, **({"ink": tuple(ink)} if ink is not None else {}))
+        if _passes(image, boxes, candidate, option):
+            return image, candidate, 0.0
+    colors = dict(LIGHT_INK if light else DARK_INK, **({"ink": tuple(ink)} if ink is not None else {}))
     veil = Image.new("RGB", image.size, (0, 0, 0) if light else (255, 255, 255))
     full = _veil_mask(image.size, boxes)
     amount, result = 0.0, image

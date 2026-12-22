@@ -26,6 +26,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import secrets
 import threading
 import time
@@ -74,8 +75,15 @@ FORMATOS = {
                "ornament": 330, "box": (420, 1300), "ref": 1400, "site": 1530, "quote": 280, "bigger": (100, 92)},
     "quadrado": {"nome": "Quadrado", "dica": "1:1, para grupos e o feed", "size": (1080, 1080),
                  "ornament": 118, "box": (190, 790), "ref": 862, "site": 985, "quote": 220},
+    # Tela de bloqueio: o relógio ocupa o terço de cima; o versículo fica do meio para baixo.
+    "tela": {"nome": "Tela do celular", "dica": "papel de parede, deixa o relógio livre", "size": (1080, 2340),
+             "ornament": 860, "box": (940, 1820), "ref": 1910, "site": 2040, "quote": 280, "bigger": (104, 96)},
+    # Telão da igreja (projetor 16:9): margens largas para não encostar na borda da tela.
+    "telao": {"nome": "Telão", "dica": "16:9, para projetar na igreja", "size": (1920, 1080), "margin": 230,
+              "ornament": 110, "box": (180, 800), "ref": 880, "site": 990, "quote": 240, "bigger": (110, 100)},
 }
 FORMATO_PADRAO = "retrato"
+MAX_TRECHO = 4            # versículos seguidos num cartão (aba Trecho)
 SIZES = (86, 80, 74, 68, 60, 56, 52, 48, 45, 42, 39, 36, 34)
 MARGIN = 128
 MAX_PARTES = 8
@@ -96,7 +104,20 @@ ALINHAMENTOS = {"esquerda": "Esquerda", "centro": "Centro", "direita": "Direita"
 ALINHAR_PADRAO = "centro"
 TAMANHOS = (-2, -1, 0, 1, 2)       # passos na lista de letras a partir da escolhida pelo automático; 0 é o automático
 BIG = (124, 112, 100, 92)          # letras maiores que o A+ pode usar quando o texto é curto
-OPCOES_PADRAO = {"letra": LETRA_PADRAO, "tamanho": 0, "alinhar": ALINHAR_PADRAO}
+# Cores de letra que a pessoa pode escolher. Só aparecem as que passam de 4,5:1 no fundo escolhido (legible_colors).
+CORES_LETRA = {
+    "creme": ("Creme", (251, 243, 220)), "branco": ("Branco", (255, 255, 255)), "dourado-claro": ("Dourado claro", (232, 200, 130)),
+    "areia": ("Areia", (236, 220, 190)), "floresta": ("Verde-floresta", (31, 60, 45)), "marrom": ("Marrom", (80, 52, 26)),
+    "dourado-escuro": ("Dourado escuro", (123, 84, 25)), "tinta": ("Tinta", (31, 42, 34)),
+}
+COR_PADRAO = "auto"
+MARCAS = {"dourado": "Dourado", "marca": "Marca-texto", "sublinhado": "Só sublinhado"}
+MARCA_PADRAO = "dourado"
+MAX_DESTAQUES = 3
+ASSINATURA_MAX = 40
+OPCOES_PADRAO = {"letra": LETRA_PADRAO, "tamanho": 0, "alinhar": ALINHAR_PADRAO, "cor": COR_PADRAO, "destaque": [],
+                 "marca": MARCA_PADRAO, "assinatura": ""}
+_SIGN_OK = re.compile(r"[^\w\s.,;:!?'’\-–()&]", re.UNICODE)
 
 SERIF = (FONTS / "Baskervville.woff2", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf",
          "/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf")
@@ -111,7 +132,10 @@ _lock = threading.Lock()
 
 CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"     # o mesmo da loja: sem 0/O, 1/I/L, fácil de digitar
 CODE_LEN = 5
-RECIPE_KEEP_DAYS = 400    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
+RECIPE_KEEP_DAYS = 400
+MAX_MODELOS = 3           # modelos guardados por conta (o plano pago, mais adiante, pode liberar mais)
+# O modelo guarda o jeito do cartão, não o versículo: fundo, formato, letra, tamanho, alinhamento, cor, assinatura.
+CAMPOS_MODELO = ("estilo", "formato", "letra", "tamanho", "alinhar", "cor", "assinatura")    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
 
 
 def init(db):
@@ -126,6 +150,13 @@ def init(db):
             last_seen INTEGER NOT NULL,
             opens INTEGER NOT NULL DEFAULT 0);
         CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
+        CREATE TABLE IF NOT EXISTS card_templates(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            nome TEXT NOT NULL,
+            spec TEXT NOT NULL,
+            created INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS card_templates_user ON card_templates(user_id, id);
     """)
 
 
@@ -139,6 +170,10 @@ def image_ext(estilo):
     """Desenhos com grão saem em JPEG (5 a 10 vezes menores que PNG); o resto em PNG. WebP nunca: no WhatsApp do
     Android a imagem WebP vira figurinha."""
     return "jpg" if card_backgrounds.is_photo_like(style_or_default(estilo)) else "png"
+
+
+def _margin(spec):
+    return spec.get("margin", MARGIN)
 
 
 def format_or_default(value):
@@ -161,12 +196,47 @@ def options(data=None, text=""):
     tamanho = tamanho if tamanho in TAMANHOS else 0
     alinhar = str(data.get("alinhar") or "").strip().lower()
     alinhar = alinhar if alinhar in ALINHAMENTOS else ALINHAR_PADRAO
-    return {"letra": letra, "tamanho": tamanho, "alinhar": alinhar}
+    cor = str(data.get("cor") or "").strip().lower()
+    cor = cor if cor in CORES_LETRA else COR_PADRAO
+    marca = str(data.get("marca") or "").strip().lower()
+    marca = marca if marca in MARCAS else MARCA_PADRAO
+    return {"letra": letra, "tamanho": tamanho, "alinhar": alinhar, "cor": cor,
+            "destaque": _highlights(data.get("destaque"), text), "marca": marca,
+            "assinatura": clean_signature(data.get("assinatura"))}
+
+
+def _highlights(raw, text):
+    """Posições das palavras destacadas (até 3), contadas no versículo inteiro a partir de 0."""
+    if isinstance(raw, str):
+        raw = raw.split(",")
+    total = len(text.split()) if text else 10_000
+    found = set()
+    for item in raw if isinstance(raw, (list, tuple)) else ():
+        try:
+            n = int(item)
+        except (TypeError, ValueError):
+            continue
+        if 0 <= n < total:
+            found.add(n)
+    return sorted(found)[:MAX_DESTAQUES]
+
+
+def clean_signature(value):
+    """Assinatura curta (até 40 letras): sem link, e-mail ou telefone, sem símbolos estranhos. O que não passa some."""
+    import gifts
+    text = " ".join(re.sub(r"<[^>]*>", "", str(value or "")).split())[:ASSINATURA_MAX].strip()
+    if not text or gifts.LINK_LIKE.search(text) or "@" in text or re.search(r"\d{4,}|\d[\d\s().-]{6,}\d", text):
+        return ""
+    return _SIGN_OK.sub("", text).strip()
 
 
 def changed_options(opts):
-    """Só o que difere do padrão (é o que entra na receita e no endereço; cartão sem mudanças fica igual ao de antes)."""
-    return {key: value for key, value in (opts or {}).items() if OPCOES_PADRAO.get(key) != value}
+    """Só o que difere do padrão (é o que entra na receita e no endereço; cartão sem mudanças fica igual ao de antes).
+    O estilo do destaque só conta quando há palavra destacada."""
+    changed = {key: value for key, value in (opts or {}).items() if OPCOES_PADRAO.get(key) != value}
+    if not changed.get("destaque"):
+        changed.pop("marca", None)
+    return changed
 
 
 # ───────────────────────── Fontes ─────────────────────────
@@ -314,7 +384,7 @@ def split_text(text, formato=FORMATO_PADRAO, letra=LETRA_PADRAO):
     """O versículo em pedaços que cabem inteiros no formato: [texto] quando cabe num cartão só."""
     spec = FORMATOS[format_or_default(formato)]
     letra = letra if letra in LETRAS else LETRA_PADRAO
-    width, height = spec["size"][0] - 2 * MARGIN, spec["box"][1] - spec["box"][0]
+    width, height = spec["size"][0] - 2 * _margin(spec), spec["box"][1] - spec["box"][0]
     if _fits(text, width, height, letra=letra):
         return [text]
     words = text.split()
@@ -383,9 +453,57 @@ def _background(style, seed, spec=None):
     return image
 
 
-def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):
+def _plain_background(slug, spec):
+    if slug in ESTILOS:
+        return _background(ESTILOS[slug], 0, spec)
+    return card_backgrounds.background(slug, spec["size"])
+
+
+@lru_cache(maxsize=256)
+def legible_colors(estilo, formato=FORMATO_PADRAO):
+    """Cores de letra que passam de 4,5:1 atrás do texto neste fundo e formato: [{"slug","nome","hex","ratio"}].
+    Mede o fundo de verdade (a parte mais difícil da caixa do texto), como a guarda de leitura."""
+    slug, spec = style_or_default(estilo), FORMATOS[format_or_default(formato)]
+    image = _plain_background(slug, spec)
+    box = (_margin(spec), spec["box"][0], spec["size"][0] - _margin(spec), spec["box"][1])
+    found = []
+    for key, (nome, rgb) in CORES_LETRA.items():
+        light = card_backgrounds._lum(rgb) > .4
+        ratio = card_backgrounds.contrast(rgb, card_backgrounds._worst(image, box, light))
+        if ratio >= card_backgrounds.TARGET:
+            found.append({"slug": key, "nome": nome, "hex": "#%02x%02x%02x" % rgb, "ratio": round(ratio, 1)})
+    return tuple(sorted(found, key=lambda c: -c["ratio"]))
+
+
+def _draw_marked(draw, words, marked, font, x, anchor, cy, colors, marca):
+    """Uma linha com palavras destacadas, palavra por palavra (a linha comum sai inteira, como sempre saiu)."""
+    line = " ".join(words)
+    width = font.getlength(line)
+    left = {"lm": x, "rm": x - width}.get(anchor, x - width / 2)
+    size = getattr(font, "size", 40)
+    spans = []
+    for k, word in enumerate(words):
+        start = left + (font.getlength(" ".join(words[:k]) + " ") if k else 0)
+        spans.append((start, font.getlength(word)))
+    if marca == "marca":
+        for (start, w), on in zip(spans, marked):
+            if on:
+                draw.rounded_rectangle((start - size * .12, cy - size * .36, start + w + size * .12, cy + size * .4),
+                                       radius=round(size * .14), fill=colors["mark"])
+    for (start, w), word, on in zip(spans, words, marked):
+        fill = colors["hi"] if on and marca == "dourado" else colors["ink"]
+        draw.text((start, cy), word, font=font, fill=fill, anchor="lm")
+        if on and marca in ("dourado", "sublinhado"):
+            thick = max(2, round(size / 16))
+            line_y = cy + size * .42
+            draw.line((start, line_y, start + w, line_y), fill=colors["hi"], width=thick)
+
+
+def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opts=None, layer=False):
     """PNG ou JPEG (bytes, ver image_ext) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
-    curto no rodapé ("bibliadebolso.com/c/K7Q2M"); opts: escolhas da aba Texto (options)."""
+    curto no rodapé ("bibliadebolso.com/c/K7Q2M"); opts: escolhas da aba Texto (options).
+    layer: só a camada do texto, em PNG transparente e letra clara, para o celular pôr por cima da foto da pessoa
+    (a foto nunca vem para o site)."""
     from PIL import ImageDraw
     slug = style_or_default(estilo)
     spec = FORMATOS[format_or_default(formato)]
@@ -398,7 +516,8 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opt
 
     # Caixa do texto: entre o ornamento e a referência. Partes do mesmo versículo usam a mesma letra.
     box_top, box_bottom = spec["box"]
-    width, height = w - 2 * MARGIN, box_bottom - box_top
+    margin = _margin(spec)
+    width, height = w - 2 * margin, box_bottom - box_top
     sizes = _chosen_sizes(parts, width, height, _sizes(spec), letra, opts["tamanho"])
     font, lines, step = _fit(parts[parte - 1], width, height, sizes, letra)
     nominal = round(getattr(font, "size", 0) / LETRAS[letra]["scale"])
@@ -408,23 +527,43 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opt
     ref_font = _font("sans", 40, 600)
     site_font = _font("sans", 36 if h > 1500 else 30, 500)       # no status a imagem encolhe mais: letra maior para digitar
     site_text = f"{SITE}/c/{code}" if code else SITE
+    signature = opts["assinatura"]
+    sign_y = (spec["ref"] + spec["site"]) // 2
+    sign_font = _font("hand", 48 if h > 1500 else 44, 500)
+    chosen = None
+    if opts["cor"] != COR_PADRAO and any(c["slug"] == opts["cor"] for c in legible_colors(slug, formato)):
+        chosen = CORES_LETRA[opts["cor"]][1]
 
-    if slug in ESTILOS:
+    if layer:
+        from PIL import Image
+        image = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        colors = dict(card_backgrounds.LIGHT_INK)
+        wanted = CORES_LETRA.get(opts["cor"], (None, None))[1]
+        if wanted and card_backgrounds._lum(wanted) > .4:            # na foto (sempre escurecida) só letra clara
+            colors["ink"] = wanted
+        accent, ink, muted, ref_color = colors["accent"], colors["ink"], colors["muted"], colors["ref"]
+        frame_base = (0, 0, 0)
+        quote_color = _mix(accent, frame_base, .35)
+    elif slug in ESTILOS:
         style = ESTILOS[slug]
         image = _background(style, verse["id"], spec)
         accent, ink, muted, ref_color, frame_base = style["accent"], style["ink"], style["muted"], style.get("ref", style["accent"]), style["bottom"]
         quote_color = _mix(accent, style["top"], .55)
+        ink = chosen or ink
     else:
         # Cor ou desenho: a guarda de leitura escolhe letra clara ou escura e põe véu atrás do texto se precisar.
         image = card_backgrounds.background(slug, (w, h))
         widest = max(font.getlength(line) for line in lines) if lines else width
         half_ref = ref_font.getlength(reference) / 2 + 12
         half_site = site_font.getlength(site_text) / 2 + 12
-        left = {"esquerda": MARGIN, "direita": w - MARGIN - widest}.get(opts["alinhar"], cx - widest / 2)
+        left = {"esquerda": margin, "direita": w - margin - widest}.get(opts["alinhar"], cx - widest / 2)
+        if signature:
+            half_site = max(half_site, sign_font.getlength(signature) / 2 + 12)
         boxes = {"ink": (int(left - 12), y - 8, int(left + widest + 12), y + block + 8),
                  "ref": (int(cx - half_ref), spec["ref"] - 30, int(cx + half_ref), spec["ref"] + 30),
-                 "muted": (int(cx - half_site), spec["site"] - 26, int(cx + half_site), spec["site"] + 26)}
-        image, colors, _ = card_backgrounds.guard(image, boxes)
+                 "muted": (int(cx - half_site), (sign_y - 32) if signature else (spec["site"] - 26), int(cx + half_site),
+                           spec["site"] + 26)}
+        image, colors, _ = card_backgrounds.guard(image, boxes, ink=chosen)
         accent, ink, muted, ref_color = colors["accent"], colors["ink"], colors["muted"], colors["ref"]
         frame_base = _mix(accent, (0, 0, 0) if ink[0] > 128 else (255, 255, 255), .5)
         quote_color = _mix(accent, frame_base, .35)
@@ -444,21 +583,35 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None, opt
     # Com letra Forte (caixa alta) ou texto encostado num lado, as aspas brigariam com o texto: ficam de fora.
     if parte == 1 and nominal >= 56 and letra != "forte" and opts["alinhar"] == "centro":
         quote = _font("serif", spec["quote"])
-        draw.text((MARGIN - 40, max(70, y - 150)), "“", font=quote, fill=quote_color)
+        draw.text((margin - 40, max(70, y - 150)), "“", font=quote, fill=quote_color)
 
-    x, anchor = {"esquerda": (MARGIN, "lm"), "direita": (w - MARGIN, "rm")}.get(opts["alinhar"], (cx, "mm"))
+    x, anchor = {"esquerda": (margin, "lm"), "direita": (w - margin, "rm")}.get(opts["alinhar"], (cx, "mm"))
+    marked_words = set(opts["destaque"])
+    index = sum(len(part.split()) for part in parts[:parte - 1])      # palavras das partes anteriores
+    light_ink = card_backgrounds._lum(ink) > .4
+    marks = {"ink": ink, "hi": ref_color, "mark": _mix(accent, (0, 0, 0) if light_ink else (255, 255, 255), .55)}
     for line in lines:
-        draw.text((x, y + step // 2), line, font=font, fill=ink, anchor=anchor)
+        words = line.split(" ")
+        marked = [index + k in marked_words for k in range(len(words))]
+        if any(marked):
+            _draw_marked(draw, words, marked, font, x, anchor, y + step // 2, marks, opts["marca"])
+        else:
+            draw.text((x, y + step // 2), line, font=font, fill=ink, anchor=anchor)
+        index += len(words)
         y += step
 
     # Referência (com "1 de 2" quando o versículo foi dividido) e endereço.
     ref_y = spec["ref"]
     draw.line((cx - 40, ref_y - 52, cx + 40, ref_y - 52), fill=accent, width=2)
     draw.text((cx, ref_y), reference, font=ref_font, fill=ref_color, anchor="mm")
+    if signature:
+        draw.text((cx, sign_y), signature, font=sign_font, fill=muted, anchor="mm")
     draw.text((cx, spec["site"]), site_text, font=site_font, fill=muted, anchor="mm")
 
     out = BytesIO()
-    if image_ext(slug) == "jpg":
+    if layer:
+        image.save(out, "PNG", optimize=False, compress_level=7)
+    elif image_ext(slug) == "jpg":
         image.save(out, "JPEG", quality=85, optimize=True, progressive=True)
     else:
         image.save(out, "PNG", optimize=False, compress_level=7)
@@ -489,6 +642,54 @@ def card_verse(verse_id):
     if verse is None or not (verse.get("text") or "").strip():
         return None
     return verse_quality.present(verse)
+
+
+def _next_records(verse_id, n):
+    """Os próximos n registros do mesmo capítulo. Versículos juntos num registro só ("11:15–16") deixam um id sem
+    registro logo depois; por isso pula os ids que faltam em vez de parar no primeiro buraco."""
+    first = card_verse(verse_id)
+    found, missing, vid = [], 0, int(verse_id)
+    while first is not None and len(found) < n and missing < 4:
+        vid += 1
+        record = corpus.verse_by_id(vid)
+        if record is None:
+            missing += 1
+            continue
+        verse = card_verse(vid)
+        # registro sem texto nesta edição: o trecho para ali, para a referência não prometer versículos que faltam
+        if verse is None or verse["book_code"] != first["book_code"] or verse["chapter"] != first["chapter"]:
+            break
+        found.append(verse)
+        missing = 0
+    return found
+
+
+def card_passage(verse_id, ate=None):
+    """O versículo, ou um trecho de até MAX_TRECHO versículos seguidos do mesmo capítulo (aba Trecho), pronto para
+    o cartão: texto junto e referência "Lamentações 3:22–25". ate: id do último registro do trecho."""
+    first = card_verse(verse_id)
+    try:
+        ate = int(ate or 0)
+    except (TypeError, ValueError):
+        ate = 0
+    if first is None or ate <= int(verse_id):
+        return first
+    verses = [first]
+    for verse in _next_records(verse_id, MAX_TRECHO - 1):
+        if verse["id"] > ate:
+            break
+        verses.append(verse)
+    if len(verses) == 1:
+        return first
+    last = verses[-1]
+    end = last.get("end_verse") or last["verse"]
+    return dict(first, text=" ".join(v["text"] for v in verses), ate=last["id"], end_verse=end,
+                reference=f"{first['book']} {first['chapter']}:{first.get('start_verse') or first['verse']}–{end}")
+
+
+def following_verses(verse_id, n=MAX_TRECHO - 1):
+    """Os próximos versículos do mesmo capítulo, para a aba Trecho."""
+    return _next_records(verse_id, n)
 
 
 def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):
@@ -541,10 +742,13 @@ def prerender_daily(day=None):
 
 # ───────────────────────── Receitas e endereço curto ─────────────────────────
 
-def _spec(verse_id, estilo, formato, opts=None):
+def _spec(verse_id, estilo, formato, opts=None, ate=None):
     # Só as escolhas que mudam algo entram: a receita de um cartão sem mudanças é a mesma de antes do editor.
-    return {"v": 1, "verso": int(verse_id), "estilo": style_or_default(estilo), "formato": format_or_default(formato),
+    spec = {"v": 1, "verso": int(verse_id), "estilo": style_or_default(estilo), "formato": format_or_default(formato),
             **changed_options(opts)}
+    if ate and int(ate) > int(verse_id):
+        spec["ate"] = int(ate)
+    return spec
 
 
 def spec_options(spec, verse):
@@ -552,11 +756,11 @@ def spec_options(spec, verse):
     return options(spec, verse["text"])
 
 
-def recipe_code(verse_id, estilo, formato, opts=None):
+def recipe_code(verse_id, estilo, formato, opts=None, ate=None):
     """Código curto da receita (cria na primeira vez). A mesma escolha sempre recebe o mesmo código, então a
     imagem fica uma só no cache, e o total de receitas é limitado (versículos x fundos x formatos)."""
     from core import get_db
-    spec = _spec(verse_id, estilo, formato, opts)
+    spec = _spec(verse_id, estilo, formato, opts, ate)
     text = json.dumps(spec, sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(text.encode()).hexdigest()
     db, now = get_db(), int(time.time())
@@ -587,7 +791,7 @@ def recipe(code):
     if row is None:
         return None, None
     spec = json.loads(row["spec"])
-    verse = card_verse(spec["verso"])
+    verse = card_passage(spec["verso"], spec.get("ate"))
     return (dict(spec, code=row["code"], opens=row["opens"]), verse) if verse else (None, None)
 
 
@@ -653,9 +857,10 @@ def image(verse_id, ext="png"):
 
 @bp.get("/cartao/<int:verse_id>")
 def page(verse_id):
-    verse = card_verse(verse_id)
+    verse = card_passage(verse_id, request.args.get("ate"))
     if verse is None:
         abort(404)
+    ate = verse.get("ate")
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
     opts = options(request.args, verse["text"])
@@ -679,23 +884,38 @@ def page(verse_id):
     formats = [{"slug": slug, "nome": f["nome"], "dica": f["dica"], "w": f["size"][0], "h": f["size"][1], "partes": parts[slug]}
                for slug, f in FORMATOS.items()]
     base = f"cartao-{verse['book_code'].lower()}-{verse['chapter']}-{verse['verse']}".replace(" ", "")
+    if ate:
+        base += f"-{verse['end_verse']}"
     size = FORMATOS[formato]["size"]
     # Gente recebe o cartão já com o endereço curto no rodapé; robôs (buscadores, prévias) não criam receitas.
-    code = None if _is_robot() else recipe_code(verse_id, estilo, formato, opts)
+    code = None if _is_robot() else recipe_code(verse_id, estilo, formato, opts, ate)
     images = ([short_image_url(code, i, estilo=estilo) for i in range(1, parts[formato] + 1)] if code else
               [image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)])
+    words = verse["text"].split()
+    cores = legible_colors(estilo, formato)
+    hidden_colors = [nome for key, (nome, _) in CORES_LETRA.items() if not any(c["slug"] == key for c in cores)]
     letras = [{"slug": slug, "nome": l["nome"], "dica": l["dica"],
                "ok": not l.get("max") or len(verse["text"]) <= l["max"]} for slug, l in LETRAS.items()]
     # Links sem JavaScript: cada escolha leva as outras junto (só as que mudam algo).
     def link(**changes):
         current = {"estilo": estilo if estilo != PADRAO else None, "formato": formato if formato != FORMATO_PADRAO else None,
-                   **changed_options(opts)}
+                   "ate": ate, **changed_options(opts)}
         current.update(changes)
         defaults = dict(OPCOES_PADRAO, estilo=PADRAO, formato=FORMATO_PADRAO)
-        merged = {key: value for key, value in current.items() if value is not None and defaults.get(key) != value}
+        merged = {key: (",".join(map(str, value)) if isinstance(value, list) else value) for key, value in current.items()
+                  if value is not None and defaults.get(key) != value}
+        if "destaque" not in merged:
+            merged.pop("marca", None)
         return url_for("cartao.page", verse_id=verse_id, **merged)
     return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, style_groups=style_groups, formats=formats,
                            opts=opts, letras=letras, alinhamentos=ALINHAMENTOS, tamanhos=TAMANHOS, link=link,
+                           words=words, cores=cores, hidden_colors=hidden_colors, marcas=MARCAS, max_destaques=MAX_DESTAQUES,
+                           assinatura_max=ASSINATURA_MAX, following=following_verses(verse_id), ate=ate,
+                           first_text=card_verse(verse_id)["text"] if ate else verse["text"], max_trecho=MAX_TRECHO,
+                           boxes={slug: [f["box"][0], f["site"] + 30] for slug, f in FORMATOS.items()},
+                           modelos=[dict(t, link=url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(t["spec"])))
+                                    for t in templates_of(g.user["id"])] if getattr(g, "user", None) else None,
+                           max_modelos=MAX_MODELOS,
                            variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
                            partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
                            image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
@@ -713,15 +933,19 @@ def make_recipe():
         verse_id = int(data.get("verso"))
     except (TypeError, ValueError):
         abort(400)
-    verse = card_verse(verse_id)
+    verse = card_passage(verse_id, data.get("ate"))
     if verse is None:
         abort(400)
     formato = format_or_default(data.get("formato"))
     opts = options(data, verse["text"])
-    code = recipe_code(verse_id, data.get("estilo"), formato, opts)
+    code = recipe_code(verse_id, data.get("estilo"), formato, opts, verse.get("ate"))
     partes = len(split_text(verse["text"], formato, opts["letra"]))
-    return jsonify(codigo=code, endereco=url_for("cartao.received", code=code),
-                   imagens=[short_image_url(code, i, estilo=data.get("estilo")) for i in range(1, partes + 1)], partes=partes)
+    cores = legible_colors(style_or_default(data.get("estilo")), formato)
+    return jsonify(codigo=code, endereco=url_for("cartao.received", code=code), cores=cores, cor=opts["cor"],
+                   assinatura=opts["assinatura"],
+                   escondidas=[nome for key, (nome, _) in CORES_LETRA.items() if not any(c["slug"] == key for c in cores)],
+                   imagens=[short_image_url(code, i, estilo=data.get("estilo")) for i in range(1, partes + 1)], partes=partes,
+                   referencia=verse["reference"], texto=verse["text"], ate=verse.get("ate"))
 
 
 @bp.get("/c/<code>.<any(png, jpg):ext>")
@@ -749,6 +973,30 @@ def short_image(code, ext="png"):
     return response.make_conditional(request)
 
 
+@bp.get("/c/<code>/camada.png")
+def text_layer(code):
+    """Camada do texto da receita (PNG transparente) para o cartão com a foto da pessoa, montado no celular."""
+    spec, verse = recipe(code)
+    if spec is None:
+        abort(404)
+    opts = spec_options(spec, verse)
+    try:
+        parte = int(request.args.get("parte") or 1)
+    except ValueError:
+        abort(404)
+    if not 1 <= parte <= len(split_text(verse["text"], spec["formato"], opts["letra"])):
+        abort(404)
+    try:
+        data = render(verse, spec["estilo"], spec["formato"], parte, spec["code"], opts, layer=True)
+    except ImportError:
+        abort(503)
+    response = Response(data, mimetype="image/png")
+    response.headers["Cache-Control"] = ("public, max-age=31536000, immutable" if request.args.get("v") == VERSAO
+                                         else "public, max-age=86400")
+    response.set_etag(hashlib.sha256(f"camada|{spec['code']}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    return response.make_conditional(request)
+
+
 @bp.get("/c/<code>")
 def received(code):
     """Página de quem recebeu o cartão (ou digitou o endereço do rodapé): o cartão, o versículo e "Fazer o meu"."""
@@ -771,8 +1019,10 @@ def received(code):
                                 "day": datetime.now(telemetry.BRT).strftime("%Y-%m-%d")}
     opts = spec_options(spec, verse)
     partes = len(split_text(verse["text"], spec["formato"], opts["letra"]))
-    own = url_for("cartao.page", verse_id=verse["id"], estilo=spec["estilo"] if spec["estilo"] != PADRAO else None,
-                  formato=spec["formato"] if spec["formato"] != FORMATO_PADRAO else None, **changed_options(opts))
+    own = url_for("cartao.page", verse_id=verse["id"], estilo=spec["estilo"] if spec["estilo"] != PADRAO else None, ate=spec.get("ate"),
+                  formato=spec["formato"] if spec["formato"] != FORMATO_PADRAO else None,
+                  **{key: (",".join(map(str, value)) if isinstance(value, list) else value)
+                     for key, value in changed_options(opts).items() if key != "assinatura"})     # a assinatura é de quem mandou
     size = FORMATOS[spec["formato"]]["size"]
     response = current_app.make_response(render_template(
         "cartao_recebido.html", verse=verse, code=spec["code"], size=size, partes=partes, own=own,
@@ -783,10 +1033,72 @@ def received(code):
     return response
 
 
+# ───────────────────────── Modelos ─────────────────────────
+
+def template_spec(data):
+    """Só o jeito do cartão, limpo (sem versículo, trecho nem palavras destacadas)."""
+    opts = options(data)
+    spec = {"estilo": style_or_default(data.get("estilo")), "formato": format_or_default(data.get("formato")),
+            **{key: opts[key] for key in CAMPOS_MODELO if key in opts}}
+    return spec
+
+
+def templates_of(user_id):
+    from core import get_db
+    rows = get_db().execute("SELECT id, nome, spec FROM card_templates WHERE user_id=? ORDER BY id", (user_id,)).fetchall()
+    return [{"id": row["id"], "nome": row["nome"], "spec": json.loads(row["spec"])} for row in rows]
+
+
+def template_query(spec):
+    """Parâmetros de /cartao/<id> que aplicam o modelo (só o que difere do padrão)."""
+    defaults = dict(OPCOES_PADRAO, estilo=PADRAO, formato=FORMATO_PADRAO)
+    return {key: value for key, value in spec.items() if key in defaults and defaults[key] != value}
+
+
+@bp.post("/cartao/modelos")
+def save_template():
+    """Guarda a escolha atual como modelo da conta (até MAX_MODELOS; o mais antigo sai para dar lugar)."""
+    user = getattr(g, "user", None)
+    if not user:
+        return jsonify(ok=False, erro="entrar"), 401
+    data = request.get_json(silent=True) or request.form
+    nome = " ".join(str(data.get("nome") or "").split())[:30] or "Meu modelo"
+    spec = template_spec(data)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("INSERT INTO card_templates(user_id, nome, spec, created) VALUES(?,?,?,?)",
+                   (user["id"], nome, json.dumps(spec, sort_keys=True), int(time.time())))
+        extra = db.execute("SELECT id FROM card_templates WHERE user_id=? ORDER BY id DESC LIMIT -1 OFFSET ?",
+                           (user["id"], MAX_MODELOS)).fetchall()
+        for row in extra:
+            db.execute("DELETE FROM card_templates WHERE id=?", (row["id"],))
+    if not request.is_json:
+        verse_id = request.form.get("verso", type=int)
+        ate = request.form.get("ate", type=int)                # o trecho não vai para o modelo, mas a pessoa volta a ele
+        return redirect(url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(spec)) if verse_id
+                        else url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
+
+
+@bp.post("/cartao/modelos/<int:template_id>/apagar")
+def delete_template(template_id):
+    user = getattr(g, "user", None)
+    if not user:
+        abort(401)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("DELETE FROM card_templates WHERE id=? AND user_id=?", (template_id, user["id"]))
+    if not request.is_json:
+        return redirect(request.referrer or url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
+
+
 # ───────────────────────── Funil ─────────────────────────
 # O que a pessoa faz na página do cartão vira um evento em site_events (sem texto pessoal, sem IP), com as mesmas
 # regras das visitas: não conta robô nem quem pede "Não rastrear". Abrir a página já é contado como visita (kind=view).
-EVENTOS = {"fundo": "card_edit", "formato": "card_format", "texto": "card_text", "baixar": "card_download",
+EVENTOS = {"fundo": "card_edit", "formato": "card_format", "texto": "card_text", "foto": "card_photo", "baixar": "card_download",
            "compartilhar": "card_share"}
 CANAIS = ("arquivo", "folha", "copiar")
 
@@ -807,10 +1119,15 @@ def event():
         detail = style_or_default(detail)
     elif kind == "card_format":
         detail = format_or_default(detail)
+    elif kind == "card_photo":
+        detail = detail if detail in ("escolheu", "natural", "pb", "sepia", "site") else "escolheu"   # nunca a foto
     elif kind == "card_text":
-        field, _, value = detail.partition(":")         # "letra:moderna", "tamanho:1", "alinhar:esquerda"
-        clean = options({field: value}) if field in OPCOES_PADRAO else None
-        detail = f"{field}:{clean[field]}" if clean else "letra:" + LETRA_PADRAO
+        field, _, value = detail.partition(":")         # "letra:moderna", "tamanho:1", "cor:creme", "destaque:on"
+        if field in ("destaque", "assinatura"):           # nunca guarda quais palavras nem o nome escrito
+            detail = f"{field}:on"
+        else:
+            clean = options({field: value}) if field in OPCOES_PADRAO else None
+            detail = f"{field}:{clean[field]}" if clean else "letra:" + LETRA_PADRAO
     elif kind == "card_share":
         detail = detail if detail in CANAIS else "folha"
     else:

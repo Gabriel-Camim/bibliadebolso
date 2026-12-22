@@ -247,6 +247,7 @@ def card_funnel(db, n=30):
 
     steps = [("Abriram o gerador", opened), ("Trocaram o fundo", did("card_edit")), ("Trocaram o formato", did("card_format")),
              ("Mexeram no texto", did("card_text")),
+             ("Usaram uma foto", did("card_photo")),
              ("Baixaram", did("card_download")), ("Tocaram em Compartilhar", did("card_share"))]
     out = [dict(label=label, value=value, rate=safe_div(value, opened) if i else None) for i, (label, value) in enumerate(steps)]
     # A volta: quem abriu um cartão recebido (/c/<código>, inclusive digitando o endereço do rodapé) e as contas novas
