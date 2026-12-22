@@ -126,6 +126,7 @@ class WizardBase(ConnectBase):
         self.ready_account()
         self.publish_campaign_terms()
         self.staff(3)     # Beto: tesouraria e arrecadação, a segunda assinatura
+        self.run_sql("UPDATE users SET created_at=datetime('now','-60 days')")     # a segunda chave pede conta com 30 dias
 
     def send(self, cid, client=None):
         return (client or self.ana).post(f"/campanhas/{cid}/enviar", data={"csrf_token": "tok", "rev": self.rev(cid)})
@@ -556,25 +557,25 @@ class SendTest(WizardBase):
         # Sem foto
         self.run_sql("UPDATE fund_photos SET campaign_id=-1 WHERE campaign_id=?", (cid,))
         self.send(cid)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
         self.assertIn("Envie a foto de capa", self.html(cid, 7))
         self.run_sql("UPDATE fund_photos SET campaign_id=? WHERE campaign_id=-1", (cid,))
         # Sem descrição
         self.run_sql("UPDATE fund_photos SET alt_text='' WHERE campaign_id=?", (cid,))
         self.send(cid)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
         self.run_sql("UPDATE fund_photos SET alt_text='Fachada do templo com o telhado velho' WHERE campaign_id=?", (cid,))
         # Plano que não bate com a meta
         self.post(cid, 5, self.plan(goal="45.000,00"))
         self.send(cid)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
         page = self.html(cid, 7)
         self.assertIn("Faltam R$ 3.000,00 para o plano bater com a meta", page)
         self.assertIn('aria-disabled="true"', page)
         # Sem sobra e sem falta
         self.post(cid, 5, self.plan(surplus="", shortfall="outro", other=""))
         self.send(cid)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
         page = self.html(cid, 7)
         self.assertIn("Diga para onde vai o dinheiro que sobrar.", page)
         self.assertIn("Escreva para onde vai o valor se a meta não for alcançada.", page)
@@ -583,18 +584,18 @@ class SendTest(WizardBase):
         r = self.send(cid)
         self.assertEqual(r.status_code, 303)
         row = self.camp(cid)
-        self.assertIsNotNone(row["ready_at"])
-        self.assertEqual(row["status"], "rascunho")                 # a assinatura e os estados são a etapa 6
-        self.assertIn("Pronto para assinatura desde", self.html(cid, 7))
-        # Mudar uma etapa desfaz o pronto
+        self.assertEqual((row["status"], row["revision"]), ("aguarda_responsavel", 1))     # os estados são da etapa 6 (fund_states)
+        self.assertIn("Aguardando a assinatura do responsável", self.html(cid, 7))
+        # Mudar uma etapa desfaz o envio
         self.post(cid, 4, {"story": STORY + " Obrigado."})
-        self.assertNotIn("Pronto para assinatura desde", self.html(cid, 7))
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
+        self.assertIn("Enviar de novo para assinatura", self.html(cid, 7))
 
     def test_cannot_send_before_release(self):
         cid = self.new_draft()
         self.fill_all(cid)
         self.send(cid)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
         page = self.html(cid, 7)
         self.assertIn("Antes de começar", page)
         self.assertIn("Termo de adesão assinado", page)
@@ -625,7 +626,7 @@ class SendTest(WizardBase):
         self.post(cid, 4, {"story": STORY + " Mais um detalhe."}, client=self.beto)
         r = self.ana.post(f"/campanhas/{cid}/enviar", data={"csrf_token": "tok", "rev": old})
         self.assertEqual(r.status_code, 303)
-        self.assertIsNone(self.camp(cid)["ready_at"])
+        self.assertEqual(self.camp(cid)["status"], "rascunho")
 
     def test_delete_draft(self):
         cid = self.new_draft()

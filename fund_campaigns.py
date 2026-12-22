@@ -11,8 +11,9 @@ O que existe nesta etapa
     enquadrar com o dedo, contadores, guardar no aparelho sem conexão).
   - Erros de regra (soma, tetos, frase proibida, foto sem descrição) aparecem na etapa depois da primeira gravação e não
     impedem seguir: só o envio exige tudo pronto. Texto que não dá para ler (valor "abc") segura na mesma etapa.
-  - "Enviar para assinatura" só marca o rascunho como pronto (ready_at, na revisão de edição em que foi marcado). A
-    assinatura, os estados e o congelamento da política e da taxa são a etapa 6.
+  - "Enviar para assinatura" passa a campanha para a máquina de estados da etapa 6 (fund_states): congela a política, a
+    taxa, a fotografia e o termo, e leva às duas assinaturas. Enquanto espera assinatura, o assistente ainda grava; se o
+    conteúdo mudar, o envio é desfeito e a campanha volta a rascunho. Depois das assinaturas, o assistente só mostra.
 
 Quem pode: o responsável pela página (groups.owner_id) e quem tem a permissão arrecadacao na equipe. O dono do site não
 edita campanhas das igrejas. Com o módulo desligado em /ademir, tudo dá 404 para todos menos o dono do site.
@@ -46,7 +47,7 @@ STEPS = ((1, "Antes de começar"), (2, "Propósito"), (3, "Fotos"), (4, "Histór
 STEP_NAME = dict(STEPS)
 STEP_HEAD = {1: "Antes de começar", 2: "O que a campanha quer fazer", 3: "Fotos da campanha", 4: "A história",
              5: "Para onde vai o dinheiro", 6: "Prazo, local e regras", 7: "Revisão"}
-EDITABLE = ("rascunho",)
+EDITABLE = ("rascunho", "aguarda_responsavel", "aguarda_tesouraria")     # depois disso, mudar só por aditivo (etapa 17)
 DRAFTS_MAX = 10
 TITLE_MIN, TITLE_MAX = 5, 70
 SUMMARY_MIN, SUMMARY_MAX = 20, 140
@@ -187,7 +188,6 @@ def campaign(db, cid):
     except ValueError:
         out["presets"] = {}
     out["done"] = {int(x) for x in (row["steps_done"] or "").split(",") if x.isdigit()}
-    out["is_ready"] = bool(row["ready_at"] and row["ready_rev"] == row["edit_rev"])
     return out
 
 
@@ -705,14 +705,10 @@ def audience(db, g, camp):
 
 
 def signers(db, g):
-    """(nome do responsável, nomes de quem tem tesouraria na equipe além dele)."""
+    """(nome do responsável, nomes de quem pode fazer a segunda assinatura: Tesouraria, outra pessoa, conta com 30 dias)."""
+    import fund_states
     owner = fund_connect._owner(db, g["id"])
-    names = [r["name"] for r in db.execute(
-        """SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name, r.perms FROM staff_members s JOIN staff_roles r ON r.id=s.role_id
-           JOIN users u ON u.id=s.user_id AND u.disabled=0 LEFT JOIN user_profiles pr ON pr.user_id=s.user_id
-           WHERE s.group_id=? AND s.status='ativo' AND s.user_id!=?""", (g["id"], g["owner_id"]))
-        if "tesouraria" in staff._split(r["perms"])]
-    return (owner["owner_name"] if owner else ""), names
+    return (owner["owner_name"] if owner else ""), [p["name"] for p in fund_states.cosigners(db, g)]
 
 
 def needs_cosigner(pol, camp):
@@ -738,7 +734,8 @@ def missing_list(db, camp, g, user, pol, errors, prereq):
             out.append((n, f"{STEP_NAME[n]}: {text}"))
     resp, treasurers = signers(db, g)
     if needs_cosigner(pol, camp) and not treasurers:
-        out.append((7, "Ninguém da equipe, além do responsável, tem a permissão Tesouraria para a segunda assinatura."))
+        out.append((7, "Ninguém da equipe pode fazer a segunda assinatura. Precisa ser outra pessoa, com a permissão Tesouraria, "
+                       "conta com mais de 30 dias e e-mail."))
     return out
 
 
@@ -1117,6 +1114,9 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
         import events
         ctx["map"] = events._map_attrs()
         ctx["audience"] = audience(db, g, camp)
+    if camp["status"] != "rascunho" or camp["revision"]:
+        import fund_states
+        ctx["st"] = fund_states.view(db, camp, g, user)
     if step in (1, 7):
         ctx["missing"] = missing_list(db, camp, g, user, pol, errors, prereq)
         ctx["can_remind"] = fund_connect._can_remind(db, g, user)
@@ -1156,7 +1156,7 @@ def new(slug):
 def start(cid):
     db = get_db()
     camp, g, c = _load(db, cid, current_user())
-    first_open = next((n for n, _ in STEPS if n not in camp["done"]), 7)
+    first_open = next((n for n, _ in STEPS if n not in camp["done"]), 7) if camp["status"] == "rascunho" else 7
     return redirect(url_for("fund_campaigns.step", cid=cid, etapa=first_open))
 
 
@@ -1169,6 +1169,10 @@ def step(cid, etapa):
     if etapa not in STEP_NAME:
         abort(404)
     if request.method == "GET":
+        import fund_states
+        if camp["status"] == "agendada":           # conferência na hora do acesso: abre se a hora chegou
+            fund_states.refresh(db, cid)
+            camp = campaign(db, cid)
         return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa)))
 
     if camp["status"] not in EDITABLE:
@@ -1194,6 +1198,10 @@ def step(cid, etapa):
         camp = campaign(db, cid)
         flash("Outra pessoa gravou o rascunho no mesmo instante. Confira e grave de novo.")
         return redirect(url_for("fund_campaigns.step", cid=cid, etapa=etapa), code=303)
+    import fund_states
+    if fund_states.after_edit(db, cid, user, etapa):     # antes de tudo: mesmo com erro de digitação, o que foi gravado conta
+        flash("A campanha mudou depois do envio e voltou ao rascunho. As assinaturas feitas ficam no registro, mas não valem: "
+              "envie de novo para assinatura quando terminar.")
     camp = campaign(db, cid)
     inline = action.split(":")[0] in ("add", "up", "down", "rm", "rmquote", "fixgoal", "fixitem", "tirar", "enviar_fotos", "salvar")
     if typed:
@@ -1223,32 +1231,27 @@ def step(cid, etapa):
 @bp.post("/campanhas/<int:cid>/enviar")
 @login_required
 def send(cid):
-    """Marca o rascunho como pronto para assinatura (a assinatura e os estados vêm na etapa 6)."""
+    """Envia para assinatura: congela política, taxa, fotografia e termo e avisa o responsável (fund_states)."""
+    import fund_states
     db = get_db()
     user = current_user()
     camp, g, c = _load(db, cid, user)
-    if camp["status"] not in EDITABLE:
-        abort(409)
     try:
         rev = int(request.form.get("rev") or 0)
     except ValueError:
         rev = 0
     back = url_for("fund_campaigns.step", cid=cid, etapa=7)
-    if rev != camp["edit_rev"]:
-        flash("O rascunho mudou desde que você abriu a revisão. Confira de novo antes de enviar.")
+    try:
+        fund_states.apply(db, cid, "enviar", user, edit_rev=rev, church=c)
+    except fund_states.Refused as e:
+        if e.code == "estado":
+            abort(409)
+        flash(e.text)
         return redirect(back, code=303)
-    pol = fundraising.policy(db)
-    errors = check(db, camp, plan_items(db, cid), photos(db, cid), pol, g, c)
-    missing = missing_list(db, camp, g, user, pol, errors, prerequisites(db, g, user, pol))
-    if missing:
-        flash(f"Ainda falta{'m' if len(missing) > 1 else ''} {len(missing)} ponto{'s' if len(missing) > 1 else ''} para enviar. A lista está abaixo.")
-        return redirect(back, code=303)
-    with db:
-        db.execute("UPDATE fund_campaigns SET ready_at=?, ready_by=?, ready_rev=? WHERE id=? AND edit_rev=?", (_now(), user["id"], rev, cid, rev))
-        fundraising.audit(db, user, "campanha_pronta", {"edit_rev": rev}, group_id=g["id"], campaign_id=cid)
-        staff.log(db, g["id"], user, "arrecadacao_pronta")
-    flash("Rascunho pronto para assinatura. Se alguém mudar uma etapa, ele volta a ser rascunho e precisa ser revisado de novo.")
-    return redirect(back, code=303)
+    owner = fund_connect.first_name(fund_connect._owner(db, g["id"])["owner_name"] or "")
+    flash("Campanha enviada para assinatura. " + ("Agora é a sua vez de assinar o termo." if g["owner_id"] == user["id"] else
+          f"{owner or 'O responsável'} recebeu o aviso por e-mail para assinar."))
+    return redirect(url_for("fund_states.sign_page", cid=cid) if g["owner_id"] == user["id"] else back + "#estado", code=303)
 
 
 @bp.post("/campanhas/<int:cid>/apagar")
@@ -1286,12 +1289,20 @@ def _media_response(body, mime, private=True):
                                                          "X-Content-Type-Options": "nosniff", "Content-Security-Policy": "default-src 'none'; sandbox"})
 
 
+def _load_media(db, cid, user):
+    """Quem edita vê sempre; o dono do site vê a campanha que já saiu do rascunho (fila e acompanhamento)."""
+    camp = campaign(db, cid)
+    if camp is not None and _is_owner(user) and (camp["status"] != "rascunho" or camp["revision"]):
+        return camp
+    return _load(db, cid, user)[0]
+
+
 @bp.get("/campanhas/<int:cid>/fotos/<pid>")
 @login_required
 def photo(cid, pid):
-    """Foto da campanha. No rascunho, só para quem edita. ?v=wide (16:9) ou ?v=mini (4:3 pequena)."""
+    """Foto da campanha. Antes de abrir, só para quem edita e para o dono do site. ?v=wide (16:9) ou ?v=mini (4:3 pequena)."""
     db = get_db()
-    _load(db, cid, current_user())
+    _load_media(db, cid, current_user())
     column = {"wide": "wide", "mini": "thumb"}.get(request.args.get("v"), "data")
     row = db.execute(f"SELECT mime, {column} AS body FROM fund_photos WHERE id=? AND campaign_id=?", (pid, cid)).fetchone()
     if row is None:
@@ -1303,7 +1314,7 @@ def photo(cid, pid):
 @login_required
 def quote(cid, fid):
     db = get_db()
-    _load(db, cid, current_user())
+    _load_media(db, cid, current_user())
     row = db.execute("SELECT * FROM fund_files WHERE id=? AND campaign_id=?", (fid, cid)).fetchone()
     if row is None:
         abort(404)

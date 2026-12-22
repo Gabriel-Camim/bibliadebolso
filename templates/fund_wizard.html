@@ -1,11 +1,13 @@
 {% extends "base.html" %}
 {% from "_fund_wizard_ui.html" import ico, err, inv, crop, share_card, mini_card, page %}
+{% from "_fund_states_ui.html" import panel as state_panel %}
 {% block title %}{{ step_name[step] }} · Nova campanha · {{ g.name }} · bibliadebolso.com{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}">{% if st %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_states.css') }}">{% endif %}
 {% if step == 6 %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}
 <meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 {% set nxt = step + 1 if step < 7 else None %}
+{% set locked = camp.status not in ('rascunho', 'aguarda_responsavel', 'aguarda_tesouraria') %}
 {% set step_errors = all_errors.get(step, {}) if step in camp.done and step != 1 else {} %}
 {% set pending = steps | map('first') | reject('equalto', step) | select('in', state | dictsort | selectattr(1, 'equalto', 'erro') | map('first') | list) | list %}
 <div class="fw" data-fw data-cid="{{ camp.id }}" data-step="{{ step }}" data-rev="{{ camp.edit_rev }}">
@@ -50,7 +52,11 @@
         <p class="help">Nada do que você digitou foi perdido: está aqui embaixo. Se gravar de novo, a sua versão substitui a que está no rascunho.</p></div></div>{% endif %}
       <p class="fw-note bad" data-fw-offline hidden>{{ ico('wifi') }}<span>Sem conexão. O que você digitou está guardado neste aparelho e vai para o rascunho quando a internet voltar.</span></p>
       <p class="fw-note" data-fw-restored hidden>{{ ico('info') }}<span>Recuperamos o que você tinha digitado neste aparelho e ainda não estava no rascunho. <button type="button" class="fw-link" data-fw-discard>Descartar e ver o que está gravado</button></span></p>
-      {% if camp.is_ready %}<p class="fw-note ok">{{ ico('ok') }}<span>Pronto para assinatura desde {{ camp.ready_at | fw_when }}. Se alguém mudar uma etapa, o rascunho volta a precisar de revisão.</span></p>{% endif %}
+      {% if camp.status in ('aguarda_responsavel', 'aguarda_tesouraria') %}<div class="fw-note warn" role="status">{{ ico('alert') }}<div><p><b>{{ camp.status|fs_state }}.</b> Mudar meta, plano, prazo, textos ou fotos desfaz o envio: a campanha volta ao rascunho e as assinaturas feitas deixam de valer.</p>
+        {% if step != 7 %}<p><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}#estado">Ver onde a campanha está</a></p>{% endif %}</div></div>
+      {% elif locked %}<div class="fw-note" role="status">{{ ico('shield') }}<div><p><b>{{ camp.status|fs_state }}.</b> O assistente mostra o que foi assinado. Depois das assinaturas, meta, plano, sobra, falta e prazo só mudam por aditivo.</p>
+        {% if step != 7 %}<p><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}#estado">Ver onde a campanha está</a></p>{% endif %}</div></div>{% endif %}
+      {% if locked %}<fieldset class="fw-lock" disabled>{% endif %}
 
 {# ───────────── 1. Antes de começar ───────────── #}
 {% if step == 1 %}
@@ -279,6 +285,7 @@
 
 {# ───────────── 7. Revisão ───────────── #}
 {% else %}
+      {% if st %}{{ state_panel(st, camp, 'fw') }}{% endif %}
       <section class="fw-blk" aria-labelledby="h-falta"><h2 id="h-falta">{% if missing %}Falta{{ 'm' if missing|length > 1 }} {{ missing|length }} ponto{{ 's' if missing|length > 1 }}{% else %}Tudo pronto{% endif %}</h2>
         <ul class="fw-chk">
           {% for n, name in steps[:6] %}{% set mine = missing | selectattr(0, 'equalto', n) | list %}
@@ -305,8 +312,12 @@
       </section>
 {% endif %}
 
+      {% if locked %}</fieldset>{% endif %}
       <div class="fw-nav">
-        {% if step < 7 %}
+        {% if locked %}
+          {% if step > 1 %}<a class="fw-btn sec" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step - 1) }}">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[step - 1] }}</a>{% else %}<span></span>{% endif %}
+          {% if step < 7 %}<a class="fw-btn" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step + 1) }}">Ver: {{ step_name[nxt]|lower }}</a>{% endif %}
+        {% elif step < 7 %}
           {% set total_missing = (step_errors|length) + (pending|length) %}
           {% if step_errors %}<p class="help" role="status">Corrija {{ step_errors|length }} ponto{{ 's' if step_errors|length > 1 }} desta etapa para enviar a campanha. Você pode seguir e voltar depois.</p>
           {% elif pending %}<p class="help">Falta corrigir {{ pending|length }} etapa{{ 's' if pending|length > 1 }} antes de enviar: {{ pending | map('fw_stepname') | join(', ') }}.</p>{% endif %}
@@ -314,11 +325,13 @@
           <button class="fw-btn" name="acao" value="continuar">Continuar: {{ step_name[nxt]|lower }}</button>
         {% else %}
           <button class="fw-btn sec" name="acao" value="voltar">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[6] }}</button>
+          {% if camp.status == 'rascunho' %}
           <div class="fw-row">
-            <button class="fw-btn" formaction="{{ url_for('fund_campaigns.send', cid=camp.id) }}"{% if missing %} aria-disabled="true" aria-describedby="rv-h"{% endif %}{% if camp.is_ready %} disabled{% endif %}>{{ 'Pronto para assinatura' if camp.is_ready else 'Enviar para assinatura' }}</button>
+            <button class="fw-btn" formaction="{{ url_for('fund_campaigns.send', cid=camp.id) }}"{% if missing %} aria-disabled="true" aria-describedby="rv-h"{% endif %}>{{ 'Enviar de novo para assinatura' if camp.revision else 'Enviar para assinatura' }}</button>
           </div>
-          <p class="help" id="rv-h">{% if missing %}Libera quando a lista acima estiver toda pronta.{% elif camp.is_ready %}A assinatura do responsável é o próximo passo.{% else %}O responsável recebe o termo para assinar. Depois, meta, plano e prazo só mudam por aditivo.{% endif %}</p>
-          <p><button class="fw-link" formaction="{{ url_for('fund_campaigns.delete', cid=camp.id) }}" data-confirm="Apagar este rascunho, com as fotos e os orçamentos? Não dá para desfazer.">Apagar este rascunho</button></p>
+          <p class="help" id="rv-h">{% if missing %}Libera quando a lista acima estiver toda pronta.{% else %}O envio congela a meta, o plano, a taxa e as regras de hoje e manda o termo para {{ 'você' if is_resp else resp_name or 'o responsável' }} assinar. Depois, meta, plano e prazo só mudam por aditivo.{% endif %}</p>
+          {% if not camp.revision %}<p><button class="fw-link" formaction="{{ url_for('fund_campaigns.delete', cid=camp.id) }}" data-confirm="Apagar este rascunho, com as fotos e os orçamentos? Não dá para desfazer.">Apagar este rascunho</button></p>{% endif %}
+          {% endif %}
         {% endif %}
       </div>
     </form>
