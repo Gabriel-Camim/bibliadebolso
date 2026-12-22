@@ -866,7 +866,7 @@ def _process_event(db, event, prepared):
     amount = None
     order_id = None
     # Contribuições das campanhas no modo "cobrança com destino" (as de cobrança direta chegam pelo webhook Connect).
-    if prepared.get("fund"):
+    if (prepared or {}).get("fund"):
         if prepared.get("fund_donation"):
             import fund_refunds
             fund_refunds.on_platform_event(db, event, prepared)
