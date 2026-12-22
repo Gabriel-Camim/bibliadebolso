@@ -112,8 +112,8 @@
       $$("[data-give-js-err]", form).forEach(el => el.remove());
       $$("input[required]", form).forEach(input => {
         const ok = input.type === "checkbox" ? input.checked : input.checkValidity() && input.value.trim();
-        input.toggleAttribute("aria-invalid", !ok);
-        if (ok) return;
+        if (ok) { input.removeAttribute("aria-invalid"); return; }
+        input.setAttribute("aria-invalid", "true");
         const msg = document.createElement("p");
         msg.className = "fg-err";
         msg.dataset.giveJsErr = "";
