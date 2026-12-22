@@ -8,6 +8,10 @@ WhatsApp fica desligado até a chave VERSE_WHATSAPP=1 na Render. Fora da janela 
 modelo aprovado e cobra cada uma, então também precisa de WHATSAPP_VERSE_TEMPLATE (modelo com três variáveis no corpo:
 {{1}} referência, {{2}} texto, {{3}} link para sair) e, se não for pt_BR, WHATSAPP_VERSE_LANG. Usa o mesmo WHATSAPP_TOKEN
 e WHATSAPP_PHONE_ID dos avisos da loja (notify.py).
+
+Cartão de hoje no WhatsApp: com VERSE_WHATSAPP_IMAGE=1 a mensagem leva o cartão de hoje no cabeçalho. Só ligue depois de
+aprovar na Meta um modelo com cabeçalho de imagem (o nome vai em WHATSAPP_VERSE_TEMPLATE): um modelo sem esse cabeçalho
+recusa a mensagem. A Meta cobra por mensagem de modelo, com ou sem imagem.
 """
 import os
 import re
@@ -44,6 +48,11 @@ def whatsapp_on():
 
 def _template():
     return (os.environ.get("WHATSAPP_VERSE_TEMPLATE") or "").strip()
+
+
+def whatsapp_image_on():
+    """O cartão de hoje no cabeçalho do WhatsApp: desligado até VERSE_WHATSAPP_IMAGE=1 (precisa de modelo com imagem)."""
+    return (os.environ.get("VERSE_WHATSAPP_IMAGE") or "").strip() == "1"
 
 
 def _digits(phone):
@@ -126,13 +135,45 @@ def verse_whatsapp_off(token):
     return _unsubscribe("verse_whatsapp", token, "WhatsApp")
 
 
-def compose(user, verse, token, base):
+def compose(user, verse, token, base, image=None):
+    """Assunto, texto e HTML do e-mail. O HTML só sai com a imagem do cartão de hoje (o texto continua para quem
+    não carrega imagens); o preço do envio é o mesmo, porque a imagem vai por endereço e não anexada."""
     first = (user["name"] or "").split(" ")[0] or "Olá"
+    leave = f"{base}/versiculo-do-dia/email/sair/{token}"
     text = (f"{first}, o versículo de hoje:\n\n“{verse['text']}”\n{verse['reference']}\n\n"
             f"Ler com calma e marcar como lido: {base}/hoje\n"
             f"Estudar esta passagem com a IA: {base}/estudar/{verse['id']}\n\n—\n"
-            f"Você pediu este e-mail em Privacidade, na sua conta. Parar de receber: {base}/versiculo-do-dia/email/sair/{token}")
-    return f"Versículo do dia · {verse['reference']}", text
+            f"Você pediu este e-mail em Privacidade, na sua conta. Parar de receber: {leave}")
+    html = _html(first, verse, base, leave, image) if image else None
+    return f"Versículo do dia · {verse['reference']}", text, html
+
+
+def _html(first, verse, base, leave, image):
+    from markupsafe import escape
+    e = lambda value: str(escape(value))
+    alt = e(f"“{verse['text']}” {verse['reference']}")
+    ink, muted, gold = "#1f2a24", "#5d6660", "#8a6a2b"
+    return f"""<!doctype html><html lang="pt-BR"><body style="margin:0;padding:0;background:#f6f1e6">
+<div style="max-width:560px;margin:0 auto;padding:24px 16px;font-family:Georgia,'Times New Roman',serif;color:{ink}">
+<p style="margin:0 0 16px;font-size:17px">{e(first)}, o versículo de hoje:</p>
+<a href="{e(base)}/hoje" style="display:block;text-decoration:none">
+<img src="{e(image['src'])}" width="480" alt="{alt}" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;border:0;border-radius:12px"></a>
+<p style="margin:20px 0 6px;font-size:19px;line-height:1.45">“{e(verse['text'])}”</p>
+<p style="margin:0 0 22px;font-style:italic;color:{gold}">{e(verse['reference'])}</p>
+<p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:15px"><a href="{e(base)}/hoje" style="color:{ink};font-weight:bold">Ler com calma e postar o cartão no status</a></p>
+<p style="margin:0 0 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px"><a href="{e(base)}/estudar/{int(verse['id'])}" style="color:{ink}">Estudar esta passagem com a IA</a></p>
+<p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:{muted}">Você pediu este e-mail em Privacidade, na sua conta. <a href="{e(leave)}" style="color:{muted}">Parar de receber</a></p>
+</div></body></html>"""
+
+
+def _mail_image(verse, day, first_part=False):
+    """Cartão de hoje para o e-mail; se o desenho falhar, o e-mail sai só com o texto."""
+    import verse_card
+    try:
+        return verse_card.daily_mail_image(verse, day, first_part)
+    except Exception:
+        current_app.logger.warning("Versículo por e-mail: sem a imagem do cartão de hoje", exc_info=True)
+        return None
 
 
 def flush(send=None, now=None):
@@ -150,6 +191,7 @@ def flush(send=None, now=None):
     if not rows:
         return 0
     verse = journey.daily_verse(now.date())
+    image = _mail_image(verse, now.date()) if verse else None
     sent = 0
     for r in rows:
         with db:            # reserva a linha antes de mandar (duas rodadas ao mesmo tempo não repetem o e-mail)
@@ -157,8 +199,8 @@ def flush(send=None, now=None):
                                  (today, r["user_id"], today)).rowcount
         if not claimed or not r["email"] or not verse:
             continue
-        subject, text = compose(r, verse, r["token"], base)
-        sent += 1 if send(r["email"], subject, text, f"{base}/versiculo-do-dia/email/sair/{r['token']}") else 0
+        subject, text, html = compose(r, verse, r["token"], base, image)
+        sent += 1 if send(r["email"], subject, text, f"{base}/versiculo-do-dia/email/sair/{r['token']}", html) else 0
     return sent
 
 
@@ -175,7 +217,7 @@ def flush_whatsapp(send=None, now=None, limit=200):
     now = now or prayer_personal._brt_now()
     today = now.date().isoformat()
     template, lang = _template(), (os.environ.get("WHATSAPP_VERSE_LANG") or "").strip() or "pt_BR"
-    send = send or (lambda to, params: notify.send_template(to, template, params, lang))
+    send = send or (lambda to, params, image=None: notify.send_template(to, template, params, lang, header_image=image))
     base = (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/")
     rows = db.execute("""SELECT r.user_id, r.token, r.phone, u.phone_e164 FROM verse_whatsapp r JOIN users u ON u.id=r.user_id AND u.disabled=0
                          WHERE r.hour<=? AND r.last_day<>? ORDER BY r.hour, r.user_id LIMIT ?""", (now.hour, today, limit)).fetchall()
@@ -184,6 +226,15 @@ def flush_whatsapp(send=None, now=None, limit=200):
     verse = journey.daily_verse(now.date())
     if not verse:
         return 0
+    picture = None
+    if whatsapp_image_on():
+        # O modelo com cabeçalho de imagem recusa a mensagem sem imagem: sem o cartão, ninguém é marcado e a próxima
+        # rodada do agendador tenta de novo (nenhuma mensagem paga se perde).
+        image = _mail_image(verse, now.date(), first_part=True)
+        picture = image["src"] if image and image["src"].startswith("https://") else None
+        if not picture:
+            current_app.logger.warning("Versículo por WhatsApp: sem o cartão de hoje para o cabeçalho; fica para a próxima rodada")
+            return 0
     sent = 0
     for r in rows:
         if _digits(r["phone"]) != _digits(r["phone_e164"]):     # trocou de número: o aceite era para o número antigo
@@ -195,7 +246,8 @@ def flush_whatsapp(send=None, now=None, limit=200):
                                  (today, r["user_id"], today)).rowcount
         if not claimed:
             continue
-        ok, error = send(_digits(r["phone"]), [verse["reference"], verse["text"], f"{base}/versiculo-do-dia/whatsapp/sair/{r['token']}"])
+        params = [verse["reference"], verse["text"], f"{base}/versiculo-do-dia/whatsapp/sair/{r['token']}"]
+        ok, error = send(_digits(r["phone"]), params, picture) if picture else send(_digits(r["phone"]), params)
         if not ok:
             current_app.logger.warning("Versículo por WhatsApp: envio falhou (%s)", error)
             break

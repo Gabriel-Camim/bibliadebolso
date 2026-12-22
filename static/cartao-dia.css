@@ -1,0 +1,10 @@
+/* Cartão de hoje dentro do Versículo do dia (/hoje): miniatura leve (uns 25 KB) e dois botões. */
+.daily-card {display:flex;gap:1rem;align-items:center;margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.daily-card-thumb {flex:0 0 5.5rem;aspect-ratio:9/16;border-radius:.7rem;overflow:hidden;box-shadow:var(--shadow-1);background:var(--surface-2)}
+.daily-card-thumb img {display:block;width:100%;height:100%;object-fit:cover}
+.daily-card-body {min-width:0;display:grid;gap:.35rem}
+.daily-card-title {margin:0;font-weight:700;color:var(--ink)}
+.daily-card-note {margin:0;color:var(--muted);font-size:.9rem}
+.daily-card-actions {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.2rem}
+.daily-card-actions .button {min-height:2.75rem}
+.daily-card-actions .link-quiet {padding:.4rem .2rem}
