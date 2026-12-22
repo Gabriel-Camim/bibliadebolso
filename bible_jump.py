@@ -63,6 +63,11 @@ def destination(query):
         return url_for("bible.chapter", book_code=book, chapter=books[book][0])
     ref = REFERENCE.fullmatch(query)
     book = _book(ref[1]) if ref else None
+    titled = _book(f"{ref[1]} {ref[2]}") if ref and ref[3] is not None else None
+    if titled and (titled, int(ref[3])) in chapters:
+        # Livro cujo título termina em número, seguido do capítulo: "Salmo 151 1" é o capítulo 1 de Salmo 151,
+        # não o versículo 1 do Salmo 151 (que não existe).
+        return url_for("bible.chapter", book_code=titled, chapter=int(ref[3]))
     if not book:
         raise ValueError("Use uma referência como João 3:16, o número da página ou uma palavra.")
     chapter = int(ref[2])

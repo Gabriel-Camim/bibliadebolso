@@ -18,7 +18,7 @@ class BibleJump(TestCase):
                  "Jo 3,16": "/biblia/JHN/3?versiculo=16#v16",
                  "Jó 3:16": "/biblia/JOB/3?versiculo=16#v16",
                  "1 Co 13:4": "/biblia/1CO/13?versiculo=4#v4",
-                 "Salmo 151": "/biblia/PS2/1", "Salmos": "/biblia/PSA/1",
+                 "Salmo 151": "/biblia/PS2/1", "Salmo 151 1": "/biblia/PS2/1", "Salmos": "/biblia/PSA/1",
                  "Êxodo 2": "/biblia/EXO/2"}
         for query, url in cases.items():
             with self.subTest(query=query):
