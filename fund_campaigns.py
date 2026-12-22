@@ -944,26 +944,39 @@ class RevisionRace(Exception):
 
 
 def save_items(db, camp, items, user, files):
-    """Troca os itens do plano pelos do formulário, na nova ordem. Anexos novos entram; os tirados saem."""
-    keep = {}
+    """Grava os itens do plano na nova ordem, mantendo o número de cada item que já existia: atualiza os que ficaram,
+    insere os novos e apaga só os que a pessoa tirou. Assim um anexo nunca some porque outra pessoa gravou antes.
+    Anexos novos entram; um anexo só sai quando a pessoa tira o anexo ou o item dele."""
+    existing = {}
     for r in db.execute("SELECT id, quote_id FROM fund_plan_items WHERE campaign_id=?", (camp["id"],)):
-        keep[str(r["id"])] = r["quote_id"]
-    db.execute("DELETE FROM fund_plan_items WHERE campaign_id=?", (camp["id"],))
+        existing[str(r["id"])] = r["quote_id"]
     errors = {}
-    used = set()
+    used, kept = set(), set()
     for pos, it in enumerate(items, start=1):
-        quote = None if it.get("_drop_quote") else keep.get(it["id"])
+        rid = it.get("id") or ""
+        same = rid in existing and rid not in kept      # um número repetido no formulário vira item novo
+        quote = None if it.get("_drop_quote") else (existing[rid] if same else None)
         upload = files.get(f"it{it['_index']}_quote") if "_index" in it else None
         if upload and upload.filename:
             try:
                 quote = store_quote(db, camp, user, upload) or quote
             except PhotoError as err:
                 errors[f"i{pos}_quote"] = str(err)
-        cur = db.execute("INSERT INTO fund_plan_items(campaign_id,position,label,detail,planned_cents,supplier,quote_id) VALUES(?,?,?,?,?,?,?)",
-                         (camp["id"], pos, it["label"], it["detail"], it["planned_cents"], it["supplier"], quote))
-        it["id"] = str(cur.lastrowid)
+        row = (pos, it["label"], it["detail"], it["planned_cents"], it["supplier"], quote)
+        if same:
+            db.execute("UPDATE fund_plan_items SET position=?, label=?, detail=?, planned_cents=?, supplier=?, quote_id=? WHERE id=? AND campaign_id=?",
+                       (*row, int(rid), camp["id"]))
+            kept.add(rid)
+        else:
+            cur = db.execute("INSERT INTO fund_plan_items(campaign_id,position,label,detail,planned_cents,supplier,quote_id) VALUES(?,?,?,?,?,?,?)",
+                             (camp["id"], *row))
+            it["id"] = str(cur.lastrowid)
+            kept.add(it["id"])
         if quote:
             used.add(quote)
+    gone = [int(i) for i in existing if i not in kept]
+    if gone:
+        db.execute(f"DELETE FROM fund_plan_items WHERE campaign_id=? AND id IN ({','.join('?' * len(gone))})", (camp["id"], *gone))
     marks = ",".join("?" * len(used)) or "''"
     db.execute(f"DELETE FROM fund_files WHERE campaign_id=? AND id NOT IN ({marks})", (camp["id"], *used))
     return errors
@@ -1185,7 +1198,11 @@ def step(cid, etapa):
         values, typed = reader(request.form, camp, pol)
         items = read_items(request.form)[0] if etapa == 5 else None
         if items:
-            for it in items:
+            old = {str(i["id"]): i for i in plan_items(db, camp["id"])}
+            for it in items:     # o anexo que está no banco continua aparecendo na tela de conflito
+                if it["id"] in old:
+                    it["quote_id"] = old[it["id"]]["quote_id"]
+                    it["quote_name"] = old[it["id"]]["quote_name"]
                 it.setdefault("quote_name", None)
         return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa, values, typed, items, clash))), 409
     try:
