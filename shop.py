@@ -1793,6 +1793,11 @@ def scheduled_tasks():
         result["versiculo"] = verse_mail.flush()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por e-mail.")
+    try:                                    # o mesmo versículo por WhatsApp (só com VERSE_WHATSAPP=1 e o modelo aprovado)
+        import verse_mail
+        result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
     if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
         import notify
         result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
