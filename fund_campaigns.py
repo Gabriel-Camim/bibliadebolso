@@ -1342,6 +1342,15 @@ def _public_photo(db, cid, user):
     return camp if g is not None and not g["hidden"] else None
 
 
+def _preview_photo(db, cid, user):
+    """Quem vê a prévia da página (equipe, tesouraria que assina, dono do site) vê as fotos dela, sem poder editar."""
+    import fund_page
+    camp = fund_page.load(db, cid)
+    if camp is None or camp["g_city"] is None:
+        return False
+    return fund_page.team_role(db, camp, user) is not None
+
+
 @bp.get("/campanhas/<int:cid>/fotos/<pid>")
 def photo(cid, pid):
     """Foto da campanha. No ar, pública; antes de abrir, só para quem edita e para o dono do site.
@@ -1352,7 +1361,8 @@ def photo(cid, pid):
     if not public:
         if not user:
             abort(404)
-        _load_media(db, cid, user)
+        if not _preview_photo(db, cid, user):
+            _load_media(db, cid, user)
     column = {"wide": "wide", "mini": "thumb"}.get(request.args.get("v"), "data")
     row = db.execute(f"SELECT mime, {column} AS body FROM fund_photos WHERE id=? AND campaign_id=?", (pid, cid)).fetchone()
     if row is None:
