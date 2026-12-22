@@ -29,7 +29,9 @@ class FakeClock:
         return self.now
 
 
-def page(title="Título", description="Descrição da página.", canonical=None):
+def page(title="Título", description="Descrição da página.", canonical="own"):
+    if canonical == "own":                   # como o base.html: canônico para o próprio endereço
+        canonical = request.path
     head = f"<title>{title}</title>"
     if description is not None:
         head += f'<meta name="description" content="{description}">'
@@ -69,6 +71,7 @@ class SitemapHealth(TestCase):
         self.app.add_url_rule("/teste/sem-titulo", "t_notitle", lambda: page(title="  ", description=None))
         self.app.add_url_rule("/teste/canonico", "t_canon", lambda: page(canonical="/outra"))
         self.app.add_url_rule("/teste/certa", "t_ok", lambda: page(canonical="/teste/certa"))
+        self.app.add_url_rule("/teste/sem-canonico", "t_nocanon", lambda: page(canonical=None))
         self.client = self.app.test_client()
 
     def use_paths(self, paths):
@@ -82,7 +85,8 @@ class SitemapHealth(TestCase):
 
     def test_finds_errors_redirects_slow_pages_and_missing_tags(self):
         self.use_paths(MAIN + ["/teste/quebrada", "/teste/redireciona", "/teste/lenta", "/teste/sem-descricao",
-                               "/teste/sem-titulo", "/teste/canonico", "/teste/certa", "/nao-existe"])
+                               "/teste/sem-titulo", "/teste/canonico", "/teste/certa", "/teste/sem-canonico",
+                               "/nao-existe"])
         health = self.check()
         found = dict(health["problems"])
         self.assertEqual(found["/teste/quebrada"], ["erro 500 (ZeroDivisionError)"])
@@ -91,10 +95,11 @@ class SitemapHealth(TestCase):
         self.assertEqual(found["/teste/sem-descricao"], ["sem descrição"])
         self.assertEqual(found["/teste/sem-titulo"], ["sem título", "sem descrição"])
         self.assertEqual(found["/teste/canonico"], ["canônico aponta para /outra"])
+        self.assertEqual(found["/teste/sem-canonico"], ["sem canônico"])
         self.assertEqual(found["/nao-existe"], ["erro 404"])
         for fine in MAIN + ["/teste/certa"]:
             self.assertNotIn(fine, found)
-        self.assertEqual(health["checked"], 11)
+        self.assertEqual(health["checked"], 12)
         self.assertFalse(health["stopped"])
 
     def test_a_real_500_answer_is_reported_too(self):

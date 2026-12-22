@@ -124,7 +124,9 @@ def _page_problems(path, response, elapsed):
         if not description or not html.unescape(description.group(1)).strip():
             problems.append("sem descrição")
         canonical = _CANONICAL.search(page)
-        if canonical:
+        if not canonical and _origin():            # sem PUBLIC_BASE_URL o site não escreve canônico em página nenhuma
+            problems.append("sem canônico")
+        elif canonical:
             href = html.unescape(canonical.group(1)).strip()
             origin = _origin()
             own = href.removeprefix(origin) if origin and href.startswith(origin) else href
