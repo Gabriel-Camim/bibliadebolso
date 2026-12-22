@@ -13,11 +13,17 @@
   const partsNav = root.querySelector("[data-card-parts]");
   const partsList = root.querySelector("[data-card-parts-list]");
   const partsCount = root.querySelector("[data-card-parts-count]");
+  const short = root.querySelector("[data-card-short]");
+  const shortText = root.querySelector("[data-card-short-text]");
   const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const origin = document.body.dataset.publicOrigin || location.origin;
   const STEPS = ["Escolhendo o fundo…", "Ajustando as letras…", "Dando o acabamento…"];
-  const state = {estilo: root.dataset.estilo, formato: root.dataset.formato, parte: 1, partes: Number(root.dataset.partes) || 1};
+  const state = {estilo: root.dataset.estilo, formato: root.dataset.formato, parte: 1, partes: Number(root.dataset.partes) || 1,
+                 code: root.dataset.code || ""};
+  const codes = new Map();                       // escolha (fundo|formato) -> código curto já pedido nesta página
+  if (state.code) codes.set(`${state.estilo}|${state.formato}`, state.code);
   let run = 0;
+  let picking = 0;
   let files = [];
   let filesKey = "";                             // de quais imagens os arquivos preparados vieram
 
@@ -31,9 +37,25 @@
         body: JSON.stringify({tipo, detalhe, verso: share.dataset.verse})}).catch(() => {});
     } catch {}
   };
-  // Mesma ordem do verse_card.image_url: a Cloudflare guarda um endereço só por cartão.
-  const src = (parte = state.parte) =>
-    `${root.dataset.base}?estilo=${state.estilo}&formato=${state.formato}&parte=${parte}&v=${root.dataset.versao}`;
+  // Com código: a imagem com o endereço curto no rodapé. Sem (robô ou falha): a do gerador, na mesma ordem do
+  // verse_card.image_url, para a Cloudflare guardar um endereço só por cartão.
+  const src = (parte = state.parte) => state.code
+    ? `/c/${state.code}.png?parte=${parte}&v=${root.dataset.versao}`
+    : `${root.dataset.base}?estilo=${state.estilo}&formato=${state.formato}&parte=${parte}&v=${root.dataset.versao}`;
+  async function recipe() {
+    if (!root.dataset.code) return "";           // a página veio sem código (robô): não cria receitas
+    const key = `${state.estilo}|${state.formato}`;
+    if (codes.has(key)) return codes.get(key);
+    try {
+      const res = await fetch("/cartao/receita", {method: "POST", credentials: "same-origin",
+        headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
+        body: JSON.stringify({verso: share.dataset.verse, estilo: state.estilo, formato: state.formato})});
+      if (!res.ok) return "";
+      const data = await res.json();
+      codes.set(key, data.codigo);
+      return data.codigo;
+    } catch { return ""; }
+  }
   const sources = () => Array.from({length: state.partes}, (_, i) => src(i + 1));
   const fileName = parte => {
     let name = root.dataset.name;
@@ -107,16 +129,24 @@
     }
   }
 
-  function show(total) {
+  async function show(total, newChoice = false) {
     files = [];
     filesKey = "";
+    if (newChoice) {
+      const mine = ++picking;
+      state.code = await recipe();
+      if (mine !== picking) return;              // outra troca chegou antes da resposta
+      renderParts();
+    }
     img.src = src();
     download.href = src();
     download.setAttribute("download", fileName(state.parte));
     const page = new URL(location.pathname, location.origin);
     if (state.estilo !== "pergaminho") page.searchParams.set("estilo", state.estilo);
     if (state.formato !== "retrato") page.searchParams.set("formato", state.formato);
-    share.dataset.url = page.pathname + page.search;
+    share.dataset.url = state.code ? `/c/${state.code}` : page.pathname + page.search;
+    short.hidden = !state.code;
+    if (state.code) shortText.textContent = `bibliadebolso.com/c/${state.code}`;
     try { history.replaceState(history.state, "", page.pathname + page.search); } catch {}
     // Escolha feita lá embaixo: traz o cartão de volta para a tela antes de mostrar a troca
     const box = stage.getBoundingClientRect();
@@ -135,8 +165,7 @@
     pick("[data-card-style]", link);
     state.estilo = link.dataset.cardStyle;
     track("fundo", state.estilo);
-    renderParts();
-    show(900);
+    show(900, true);
   }));
 
   root.querySelectorAll("[data-card-format]").forEach(link => link.addEventListener("click", event => {
@@ -151,8 +180,7 @@
     img.width = Number(link.dataset.w);
     img.height = Number(link.dataset.h);
     track("formato", state.formato);
-    renderParts();
-    show(900);
+    show(900, true);
   }));
 
   partsList.addEventListener("click", event => {

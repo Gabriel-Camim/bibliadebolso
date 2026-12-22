@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ verse.reference }} · cartão do versículo · bibliadebolso.com{% endblock %}
+{% block description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}). Faça o seu cartão com este versículo.{% endblock %}
+{% block og_description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}){% endblock %}
+{% block og_image %}{{ og_image }}{% endblock %}
+{% block head %}<meta property="og:image:width" content="{{ og_size[0] }}"><meta property="og:image:height" content="{{ og_size[1] }}"><meta property="og:image:type" content="image/png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ url_for('static', filename='cartao.css') }}">{% endblock %}
+{% block content %}
+{# Quem recebeu um cartão (ou digitou o endereço do rodapé): o cartão, o versículo e um botão só para fazer o seu. #}
+<div class="cg cg-received">
+  <div class="cg-received-cards">
+    {% for src in images %}
+    <figure class="cg-stage is-ready" style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
+      <img class="cg-img" src="{{ src }}" width="{{ size[0] }}" height="{{ size[1] }}" decoding="async"
+           alt="{% if partes > 1 %}Cartão {{ loop.index }} de {{ partes }} {% else %}Cartão {% endif %}com o versículo {{ verse.reference }}">
+    </figure>
+    {% endfor %}
+  </div>
+
+  <div class="cg-side">
+    <p class="cg-kicker">Alguém mandou este versículo para você</p>
+    <blockquote class="cg-verse">{{ verse.text }}</blockquote>
+    <cite class="cg-ref">{{ verse.reference }}</cite>
+    <div class="btn-row cg-actions">
+      <a class="button primary" href="{{ own }}">{{ icon('image',17) }} Fazer o meu</a>
+      <a class="button secondary" href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler no capítulo</a>
+    </div>
+    <p class="cg-more">No bibliadebolso.com você lê a Bíblia, recebe um versículo por dia e faz cartões como este, de graça.
+      <a class="link-quiet" href="{{ url_for('journey.hoje') }}">Ver o versículo de hoje</a></p>
+  </div>
+</div>
+{% endblock %}

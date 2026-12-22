@@ -70,3 +70,15 @@
   .cg-formats {grid-column:2;grid-row:3;width:auto;justify-self:stretch}
   .cg-styles:not(.cg-formats) {grid-column:2;grid-row:4;margin-top:0;width:auto;justify-self:stretch}
 }
+
+/* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
+.cg-short {margin:0;color:var(--muted);font-size:.95rem}
+.cg-short[hidden] {display:none}
+.cg-short strong {color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.cg-received-cards {display:grid;gap:1rem;justify-items:center}
+.cg-kicker {margin:0;color:var(--gold-ink);font-weight:600}
+@media (min-width:860px) {
+  .cg-received {grid-template-rows:auto}
+  .cg-received .cg-received-cards {grid-column:1;grid-row:1}
+  .cg-received .cg-side {grid-column:2;grid-row:1;align-self:center}
+}

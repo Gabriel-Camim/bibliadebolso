@@ -14,17 +14,26 @@ para a fonte embutida do Pillow, para o cartão nunca deixar de sair.
 
 Rotas: /cartao/<id>.png (a imagem), /cartao/<id> (a página que "gera" o cartão na frente da pessoa) e
 /cartao/evento (o que a pessoa fez na página: trocou o fundo, baixou, compartilhou; vira o funil do /ademir/metricas).
+
+Endereço curto: cada combinação de versículo, fundo e formato vira uma receita (card_recipes) com um código de 5
+letras. O cartão que a pessoa baixa ou compartilha leva "bibliadebolso.com/c/K7Q2M" no rodapé: quem vê no status do
+WhatsApp (onde não há link clicável) consegue digitar. /c/<código> é a página de quem recebe, com "Fazer o meu", e
+marca a visita como vinda de um cartão (telemetria e atribuição da conta). A receita guarda só escolhas de listas
+fixas, nunca texto: o versículo vem sempre da Bíblia do site, e o total possível de receitas é limitado.
 A rotina diária (shop.scheduled_tasks) chama prerender_daily() para o cartão do versículo do dia já estar pronto.
 """
 import hashlib
+import json
 import os
 import random
+import secrets
 import threading
+import time
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 
-from flask import Blueprint, Response, abort, current_app, g, render_template, request, url_for
+from flask import Blueprint, Response, abort, current_app, g, jsonify, redirect, render_template, request, session, url_for
 
 import corpus
 import verse_quality
@@ -77,6 +86,25 @@ SANS = (FONTS / "DM-Sans.woff2", "/usr/share/fonts/truetype/dejavu/DejaVuSans.tt
         "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf")
 
 _lock = threading.Lock()
+
+CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"     # o mesmo da loja: sem 0/O, 1/I/L, fácil de digitar
+CODE_LEN = 5
+RECIPE_KEEP_DAYS = 400    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
+
+
+def init(db):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS card_recipes(
+            code TEXT PRIMARY KEY,
+            spec_hash TEXT NOT NULL UNIQUE,
+            spec TEXT NOT NULL,
+            verse_id INTEGER NOT NULL,
+            fmt TEXT NOT NULL,
+            created INTEGER NOT NULL,
+            last_seen INTEGER NOT NULL,
+            opens INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
+    """)
 
 
 def style_or_default(value):
@@ -273,8 +301,9 @@ def _background(style, seed, spec=None):
     return image
 
 
-def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1):
-    """PNG (bytes) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1."""
+def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None):
+    """PNG (bytes) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
+    curto no rodapé ("bibliadebolso.com/c/K7Q2M")."""
     from PIL import ImageDraw
     style = ESTILOS[style_or_default(estilo)]
     spec = FORMATOS[format_or_default(formato)]
@@ -319,8 +348,8 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1):
     ref_y = spec["ref"]
     draw.line((cx - 40, ref_y - 52, cx + 40, ref_y - 52), fill=accent, width=2)
     draw.text((cx, ref_y), reference, font=ref_font, fill=style.get("ref", accent), anchor="mm")
-    site_font = _font("sans", 30, 500)
-    draw.text((cx, spec["site"]), SITE, font=site_font, fill=muted, anchor="mm")
+    site_font = _font("sans", 36 if h > 1500 else 30, 500)       # no status a imagem encolhe mais: letra maior para digitar
+    draw.text((cx, spec["site"]), f"{SITE}/c/{code}" if code else SITE, font=site_font, fill=muted, anchor="mm")
 
     out = BytesIO()
     image.save(out, "PNG", optimize=False, compress_level=7)
@@ -352,14 +381,14 @@ def card_verse(verse_id):
     return verse_quality.present(verse)
 
 
-def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1):
+def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None):
     """Bytes do cartão: do disco, se já foi desenhado; senão desenha e guarda."""
-    path = cache_path(verse["id"], estilo, formato, parte)
+    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.png") if code else cache_path(verse["id"], estilo, formato, parte)
     try:
         return path.read_bytes()
     except OSError:
         pass
-    data = render(verse, estilo, formato, parte)
+    data = render(verse, estilo, formato, parte, code)
     try:
         tmp = path.with_suffix(f".{threading.get_ident()}.part")
         tmp.write_bytes(data)
@@ -397,7 +426,73 @@ def prerender_daily(day=None):
                 if not cache_path(verse["id"], estilo, formato, parte).exists():
                     png_for(verse, estilo, formato, parte)
                     made += 1
-    return {"ok": True, "versiculo": verse["reference"], "id": verse["id"], "novos": made}
+    return {"ok": True, "versiculo": verse["reference"], "id": verse["id"], "novos": made, "receitas_apagadas": purge_recipes()}
+
+
+# ───────────────────────── Receitas e endereço curto ─────────────────────────
+
+def _spec(verse_id, estilo, formato):
+    return {"v": 1, "verso": int(verse_id), "estilo": style_or_default(estilo), "formato": format_or_default(formato)}
+
+
+def recipe_code(verse_id, estilo, formato):
+    """Código curto da receita (cria na primeira vez). A mesma escolha sempre recebe o mesmo código, então a
+    imagem fica uma só no cache, e o total de receitas é limitado (versículos x fundos x formatos)."""
+    from core import get_db
+    spec = _spec(verse_id, estilo, formato)
+    text = json.dumps(spec, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    db, now = get_db(), int(time.time())
+    row = db.execute("SELECT code, last_seen FROM card_recipes WHERE spec_hash=?", (digest,)).fetchone()
+    if row is not None:
+        if now - row["last_seen"] > 86400:        # uma gravação por dia basta para a limpeza saber que está em uso
+            with db:
+                db.execute("UPDATE card_recipes SET last_seen=? WHERE code=?", (now, row["code"]))
+        return row["code"]
+    for _ in range(8):
+        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LEN))
+        with db:
+            db.execute("""INSERT OR IGNORE INTO card_recipes(code,spec_hash,spec,verse_id,fmt,created,last_seen)
+                          VALUES(?,?,?,?,?,?,?)""", (code, digest, text, spec["verso"], spec["formato"], now, now))
+        row = db.execute("SELECT code FROM card_recipes WHERE spec_hash=?", (digest,)).fetchone()
+        if row is not None:                       # a nossa, ou a de quem gravou a mesma escolha ao mesmo tempo
+            return row["code"]
+    raise RuntimeError("Não consegui criar o código do cartão.")
+
+
+def recipe(code):
+    """(receita, versículo) do código, ou (None, None)."""
+    from core import get_db
+    code = (code or "").upper()
+    if len(code) != CODE_LEN or any(ch not in CODE_ALPHABET for ch in code):
+        return None, None
+    row = get_db().execute("SELECT * FROM card_recipes WHERE code=?", (code,)).fetchone()
+    if row is None:
+        return None, None
+    spec = json.loads(row["spec"])
+    verse = card_verse(spec["verso"])
+    return (dict(spec, code=row["code"], opens=row["opens"]), verse) if verse else (None, None)
+
+
+def short_image_url(code, parte=1, external=False):
+    path = url_for("cartao.short_image", code=code) + f"?parte={int(parte)}&v={VERSAO}"
+    if external:
+        return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + path
+    return path
+
+
+def purge_recipes(now=None):
+    from core import get_db
+    db = get_db()
+    limit = int(now or time.time()) - RECIPE_KEEP_DAYS * 86400
+    with db:
+        return db.execute("DELETE FROM card_recipes WHERE last_seen<?", (limit,)).rowcount
+
+
+def _is_robot():
+    import gifts
+    import telemetry
+    return gifts._is_bot() or telemetry.parse_agent(request.headers.get("User-Agent"))[0] == "bot"
 
 
 # ───────────────────────── Rotas ─────────────────────────
@@ -454,13 +549,92 @@ def page(verse_id):
                for slug, f in FORMATOS.items()]
     base = f"cartao-{verse['book_code'].lower()}-{verse['chapter']}-{verse['verse']}".replace(" ", "")
     size = FORMATOS[formato]["size"]
+    # Gente recebe o cartão já com o endereço curto no rodapé; robôs (buscadores, prévias) não criam receitas.
+    code = None if _is_robot() else recipe_code(verse_id, estilo, formato)
+    images = ([short_image_url(code, i) for i in range(1, parts[formato] + 1)] if code else
+              [image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)])
     return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, styles=styles, formats=formats,
-                           partes=parts[formato], size=size, base_name=base, versao=VERSAO,
+                           partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
                            image_base=url_for("cartao.image", verse_id=verse_id),
                            filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.png",
-                           images=[image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)],
+                           images=images,
                            og_image=image_url(verse_id, estilo, external=True),
                            canonical_path=url_for("cartao.page", verse_id=verse_id))
+
+
+@bp.post("/cartao/receita")
+def make_recipe():
+    """Código curto da escolha atual (o cartao.js pede ao trocar fundo ou formato)."""
+    data = request.get_json(silent=True) or {}
+    try:
+        verse_id = int(data.get("verso"))
+    except (TypeError, ValueError):
+        abort(400)
+    verse = card_verse(verse_id)
+    if verse is None:
+        abort(400)
+    formato = format_or_default(data.get("formato"))
+    code = recipe_code(verse_id, data.get("estilo"), formato)
+    partes = len(split_text(verse["text"], formato))
+    return jsonify(codigo=code, endereco=url_for("cartao.received", code=code),
+                   imagens=[short_image_url(code, i) for i in range(1, partes + 1)], partes=partes)
+
+
+@bp.get("/c/<code>.png")
+def short_image(code):
+    spec, verse = recipe(code)
+    if spec is None:
+        abort(404)
+    try:
+        parte = int(request.args.get("parte") or 1)
+    except ValueError:
+        abort(404)
+    if not 1 <= parte <= len(split_text(verse["text"], spec["formato"])):
+        abort(404)
+    try:
+        data = png_for(verse, spec["estilo"], spec["formato"], parte, spec["code"])
+    except ImportError:
+        abort(503)
+    response = Response(data, mimetype="image/png")
+    if request.args.get("v") == VERSAO:
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    else:
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    response.set_etag(hashlib.sha256(f"c|{spec['code']}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    return response.make_conditional(request)
+
+
+@bp.get("/c/<code>")
+def received(code):
+    """Página de quem recebeu o cartão (ou digitou o endereço do rodapé): o cartão, o versículo e "Fazer o meu"."""
+    spec, verse = recipe(code)
+    if spec is None:
+        return redirect(url_for("journey.hoje"), code=302)
+    if code != spec["code"]:
+        return redirect(url_for("cartao.received", code=spec["code"]), code=301)
+    if not _is_robot():
+        from core import get_db
+        db = get_db()
+        with db:
+            db.execute("UPDATE card_recipes SET opens=opens+1, last_seen=? WHERE code=?", (int(time.time()), spec["code"]))
+        # Quem digitou o endereço do status chega sem referência: a visita e a conta que vier depois contam como "cartao".
+        touch = session.get("touch")
+        if touch is None or touch.get("landing") == request.path[:120]:
+            from datetime import datetime
+            import telemetry
+            session["touch"] = {"source": "cartao", "medium": "cartao", "campaign": spec["code"], "landing": request.path[:120],
+                                "day": datetime.now(telemetry.BRT).strftime("%Y-%m-%d")}
+    partes = len(split_text(verse["text"], spec["formato"]))
+    own = url_for("cartao.page", verse_id=verse["id"], estilo=spec["estilo"] if spec["estilo"] != PADRAO else None,
+                  formato=spec["formato"] if spec["formato"] != FORMATO_PADRAO else None)
+    size = FORMATOS[spec["formato"]]["size"]
+    response = current_app.make_response(render_template(
+        "cartao_recebido.html", verse=verse, code=spec["code"], size=size, partes=partes, own=own,
+        images=[short_image_url(spec["code"], i) for i in range(1, partes + 1)],
+        og_image=short_image_url(spec["code"], external=True), og_size=size,
+        canonical_path=url_for("cartao.page", verse_id=verse["id"])))
+    response.headers["X-Robots-Tag"] = "noindex"        # é o cartão de alguém; a página do versículo é /cartao/<id>
+    return response
 
 
 # ───────────────────────── Funil ─────────────────────────
