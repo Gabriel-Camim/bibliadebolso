@@ -187,7 +187,7 @@ class CardFunnelTest(TestCase):
                                                         ("card_download", f"/cartao/{PSALM_23_1}", ""),
                                                         ("card_share", f"/cartao/{PSALM_23_1}", "arquivo")])
             funnel = metrics.card_funnel(db)
-        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 1, 1])
+        self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 1, 1])      # não trocou o formato
         self.assertEqual(funnel["channels"], {"arquivo": 1})
         # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
         for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
@@ -326,7 +326,9 @@ class CardFormatsTest(TestCase):
                 self.assertGreaterEqual(contrast(style["ink"], text_bg), 4.5, (estilo, formato, "versículo"))
 
     def test_page_switches_format_without_losing_style(self):
-        html = self.client.get(f"/cartao/{PSALM_23_1}?estilo=noite&formato=status").get_data(as_text=True)
+        # robô (sem endereço curto): a imagem é a do gerador, com o formato e o fundo no endereço
+        html = self.client.get(f"/cartao/{PSALM_23_1}?estilo=noite&formato=status",
+                               headers={"User-Agent": "Googlebot/2.1"}).get_data(as_text=True)
         self.assertIn('data-formato="status"', html)
         self.assertIn("--cg-w:1080;--cg-h:1920", html)
         self.assertIn('download="cartao-psa-23-1-status.png"', html)
@@ -347,3 +349,210 @@ class CardFormatsTest(TestCase):
             from core import get_db
             row = get_db().execute("SELECT kind, detail FROM site_events WHERE kind='card_format'").fetchone()
         self.assertEqual(tuple(row), ("card_format", "status"))
+
+
+class ShortAddressTest(TestCase):
+    """Fase 1 do plano dos cartões: cada cartão leva bibliadebolso.com/c/<código>, que abre a página de quem recebe."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "link.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+    def db(self):
+        from core import get_db
+        return get_db()
+
+    def page(self, query=""):
+        return self.client.get(f"/cartao/{PSALM_23_1}{query}", headers=self.BROWSER).get_data(as_text=True)
+
+    def test_generator_page_gives_people_a_short_address(self):
+        html = self.page("?estilo=noite&formato=status")
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        self.assertTrue(set(code) <= set(verse_card.CODE_ALPHABET))
+        self.assertIn(f'src="/c/{code}.png?parte=1&amp;v={verse_card.VERSAO}"', html)
+        self.assertIn(f"bibliadebolso.com/c/{code}", html)
+        self.assertIn(f'data-url="/c/{code}"', html)
+        # a mesma escolha recebe sempre o mesmo código (uma imagem só no cache)
+        self.assertIn(f'data-code="{code}"', self.page("?estilo=noite&formato=status"))
+        self.assertNotIn(f'data-code="{code}"', self.page("?estilo=noite"))
+        with self.app.app_context():
+            self.assertEqual(self.db().execute("SELECT count(*) FROM card_recipes").fetchone()[0], 2)
+
+    def test_robots_do_not_create_recipes(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers={"User-Agent": "Googlebot/2.1"}).get_data(as_text=True)
+        self.assertIn('data-code=""', html)
+        with self.app.app_context():
+            self.assertEqual(self.db().execute("SELECT count(*) FROM card_recipes").fetchone()[0], 0)
+
+    def test_recipe_endpoint_and_image_with_the_address(self):
+        html = self.page()
+        token = re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)
+        reply = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "floresta", "formato": "quadrado"},
+                                 headers={"X-CSRF-Token": token})
+        self.assertEqual(reply.status_code, 200)
+        code = reply.json["codigo"]
+        self.assertEqual(reply.json["endereco"], f"/c/{code}")
+        image = self.client.get(reply.json["imagens"][0], headers=self.BROWSER)
+        self.assertEqual(image.status_code, 200)
+        self.assertEqual(Image.open(BytesIO(image.data)).size, (1080, 1080))
+        self.assertIn("immutable", image.headers["Cache-Control"])
+        self.assertNotIn("Set-Cookie", image.headers)
+        # a imagem com endereço é outra, guardada à parte
+        plain = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=floresta&formato=quadrado&parte=1&v={verse_card.VERSAO}")
+        self.assertNotEqual(image.data, plain.data)
+        self.assertEqual(self.client.get(f"/c/{code}.png?parte=2").status_code, 404)
+        self.assertEqual(self.client.post("/cartao/receita", json={"verso": "x"}, headers={"X-CSRF-Token": token}).status_code, 400)
+        self.assertEqual(self.client.post("/cartao/receita", json={"verso": PSALM_23_1}).status_code, 400)   # sem token
+
+    def test_footer_draws_the_short_address(self):
+        with self.app.test_request_context():
+            verse = verse_card.card_verse(PSALM_23_1)
+        with patch("verse_card.ImageDraw", create=True), patch("PIL.ImageDraw.ImageDraw.text", autospec=True) as text:
+            verse_card.render(verse, "noite", "status", 1, "K7Q2M")
+        drawn = [call.args[2] for call in text.call_args_list]
+        self.assertIn("bibliadebolso.com/c/K7Q2M", drawn)
+
+    def test_received_page_counts_and_attributes_the_visit(self):
+        code = re.search(r'data-code="([A-Z0-9]{5})"', self.page("?estilo=noite")).group(1)
+        visitor = self.app.test_client()
+        reply = visitor.get(f"/c/{code}", headers=self.BROWSER)
+        self.assertEqual(reply.status_code, 200)
+        html = reply.get_data(as_text=True)
+        self.assertIn("O SENHOR é o meu pastor", html)
+        self.assertIn("Fazer o meu", html)
+        self.assertIn(f'href="/cartao/{PSALM_23_1}?estilo=noite"', html)
+        self.assertIn('<meta name="robots" content="noindex">', html)
+        self.assertEqual(reply.headers["X-Robots-Tag"], "noindex")
+        self.assertIn(f'<link rel="canonical" href="https://bibliadebolso.com/cartao/{PSALM_23_1}">', html)
+        og = re.search(r'<meta property="og:image" content="([^"]+)"', html).group(1)
+        self.assertTrue(og.startswith(f"https://bibliadebolso.com/c/{code}.png"), og)
+        visitor.get(f"/c/{code.lower()}", headers=self.BROWSER)          # digitado em minúsculas: redireciona
+        visitor.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER)       # e foi fazer o próprio
+        self.client.get(f"/c/{code}", headers={"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1)"})   # robô não conta
+        with self.app.app_context():
+            db = self.db()
+            self.assertEqual(db.execute("SELECT opens FROM card_recipes WHERE code=?", (code,)).fetchone()[0], 1)
+            rows = db.execute("SELECT path, source, campaign FROM site_events WHERE kind='view' AND source='cartao' ORDER BY id").fetchall()
+            self.assertEqual([tuple(r) for r in rows], [(f"/c/{code}", "cartao", code), (f"/cartao/{PSALM_23_1}", "cartao", code)])
+            import metrics
+            back = metrics.card_funnel(db)["back"]
+        self.assertEqual((back["opened"], back["made"]), (1, 1))
+
+    def test_received_page_respects_do_not_track(self):
+        code = re.search(r'data-code="([A-Z0-9]{5})"', self.page()).group(1)
+        visitor = self.app.test_client()
+        self.assertEqual(visitor.get(f"/c/{code}", headers={**self.BROWSER, "Sec-GPC": "1"}).status_code, 200)
+        with visitor.session_transaction() as saved:
+            self.assertNotEqual((saved.get("touch") or {}).get("source"), "cartao")
+
+    def test_unknown_or_malformed_code_goes_to_today(self):
+        for code in ("ZZZZZ", "0OIL1", "abc", "K7Q2MX"):
+            reply = self.client.get(f"/c/{code}", headers=self.BROWSER)
+            self.assertEqual(reply.status_code, 302, code)
+            self.assertIn("/hoje", reply.headers["Location"])
+        self.assertEqual(self.client.get("/c/ZZZZZ.png").status_code, 404)
+
+    def test_old_unused_recipes_are_purged(self):
+        self.page()
+        with self.app.app_context():
+            db = self.db()
+            with db:
+                db.execute("UPDATE card_recipes SET last_seen=last_seen-?", ((verse_card.RECIPE_KEEP_DAYS + 1) * 86400,))
+            self.page("?estilo=sepia")
+            self.assertEqual(verse_card.purge_recipes(), 1)
+            self.assertEqual(db.execute("SELECT count(*) FROM card_recipes").fetchone()[0], 1)
+
+
+class CardBackgroundsTest(TestCase):
+    """Fase 2 do plano dos cartões: cores, fundos desenhados com variações e a guarda de leitura (4,5:1)."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "fundos.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+
+
+    def test_cache_limit_counts_jpeg_cards_too(self):
+        import os, tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for i, ext in enumerate(["png", "jpg", "jpg", "png", "jpg"]):
+                path = folder / f"{i}.{ext}"
+                path.write_bytes(b"x")
+                os.utime(path, (1000 + i, 1000 + i))
+            with mock.patch.object(verse_card, "MAX_FILES", 2), mock.patch.object(verse_card.random, "random", return_value=0):
+                verse_card._prune(folder)
+            self.assertEqual(sorted(p.name for p in folder.iterdir()), ["3.png", "4.jpg"])
+    def test_style_names_are_checked(self):
+        import card_backgrounds as cb
+        self.assertEqual(verse_card.style_or_default("cor-vinho"), "cor-vinho")
+        self.assertEqual(verse_card.style_or_default("COLINAS-12"), "colinas-12")
+        for bad in ("colinas-13", "colinas-0", "cor-rosa", "vitral-2", "colinas-1; drop", "../x"):
+            self.assertEqual(verse_card.style_or_default(bad), verse_card.PADRAO, bad)
+        self.assertEqual(verse_card.image_ext("luzes-3"), "jpg")
+        self.assertEqual(verse_card.image_ext("cor-mar"), "png")
+        self.assertEqual(verse_card.image_ext("noite"), "png")
+        self.assertEqual(cb.name("belem-4"), "Céu de Belém · variação 4")
+
+    def test_guard_keeps_every_background_readable(self):
+        import card_backgrounds as cb
+        size = (1080, 1920)
+        boxes = {"ink": (200, 700, 880, 1000), "ref": (380, 1370, 700, 1430), "muted": (300, 1505, 780, 1555)}
+        slugs = [f"cor-{key}" for key in cb.CORES] + [f"{key}-{n}" for key in cb.FAMILIAS for n in (1, 7)]
+        for slug in slugs:
+            image, colors, veil = cb.guard(cb.background(slug, size), boxes)
+            light = colors["ink"] == cb.LIGHT_INK["ink"]
+            for key, box in boxes.items():
+                self.assertGreaterEqual(cb.contrast(colors[key], cb._worst(image, box, light)), cb.TARGET, (slug, key, veil))
+
+    def test_same_variation_is_the_same_image_and_another_one_differs(self):
+        import card_backgrounds as cb
+        a = cb.background("colinas-3", (540, 675)).tobytes()
+        self.assertEqual(a, cb.background("colinas-3", (540, 675)).tobytes())
+        self.assertNotEqual(a, cb.background("colinas-4", (540, 675)).tobytes())
+
+    def test_drawn_backgrounds_are_jpeg_and_colors_png(self):
+        drawn = self.client.get(f"/cartao/{PSALM_23_1}.jpg?estilo=luz-2&formato=status&parte=1&v={verse_card.VERSAO}")
+        self.assertEqual(drawn.status_code, 200)
+        self.assertEqual(drawn.mimetype, "image/jpeg")
+        image = Image.open(BytesIO(drawn.data))
+        self.assertEqual((image.format, image.size), ("JPEG", (1080, 1920)))
+        self.assertLess(len(drawn.data), 400 * 1024)
+        color = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=cor-mar&parte=1&v={verse_card.VERSAO}")
+        self.assertEqual((color.status_code, color.mimetype), (200, "image/png"))
+        # um endereço só por cartão: a extensão errada não serve a imagem
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=luz-2").status_code, 404)
+        self.assertEqual(self.client.get(f"/cartao/{PSALM_23_1}.jpg?estilo=noite").status_code, 404)
+
+    def test_page_groups_backgrounds_and_offers_another_variation(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}?estilo=belem-3&formato=status", headers=self.BROWSER).get_data(as_text=True)
+        for title in ("Do site", "Cores", "Desenhados"):
+            self.assertIn(f'<p class="cg-group">{title}</p>', html)
+        self.assertIn('data-card-style="belem-3" data-ext="jpg" data-familia="belem"', html)
+        self.assertIn('data-card-style="colinas-1"', html)
+        self.assertIn("Variação 3 de 12", html)
+        self.assertNotRegex(html, r"data-card-variation\s+hidden")
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        self.assertIn(f'src="/c/{code}.jpg?parte=1&amp;v={verse_card.VERSAO}"', html)
+        self.assertIn('download="cartao-psa-23-1-status.jpg"', html)
+        image = self.client.get(f"/c/{code}.jpg?parte=1&v={verse_card.VERSAO}")
+        self.assertEqual((image.status_code, image.mimetype), (200, "image/jpeg"))
+        self.assertEqual(self.client.get(f"/c/{code}.png?parte=1").status_code, 404)
+        classic = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertRegex(classic, r"data-card-variation\s+hidden")
+
+    def test_recipe_for_a_drawn_background_points_to_jpeg(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}", headers=self.BROWSER).get_data(as_text=True)
+        token = re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)
+        reply = self.client.post("/cartao/receita", json={"verso": PSALM_23_1, "estilo": "aurora-5", "formato": "retrato"},
+                                 headers={"X-CSRF-Token": token})
+        self.assertTrue(reply.json["imagens"][0].startswith(f"/c/{reply.json['codigo']}.jpg?"))

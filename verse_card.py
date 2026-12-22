@@ -14,18 +14,28 @@ para a fonte embutida do Pillow, para o cartão nunca deixar de sair.
 
 Rotas: /cartao/<id>.png (a imagem), /cartao/<id> (a página que "gera" o cartão na frente da pessoa) e
 /cartao/evento (o que a pessoa fez na página: trocou o fundo, baixou, compartilhou; vira o funil do /ademir/metricas).
+
+Endereço curto: cada combinação de versículo, fundo e formato vira uma receita (card_recipes) com um código de 5
+letras. O cartão que a pessoa baixa ou compartilha leva "bibliadebolso.com/c/K7Q2M" no rodapé: quem vê no status do
+WhatsApp (onde não há link clicável) consegue digitar. /c/<código> é a página de quem recebe, com "Fazer o meu", e
+marca a visita como vinda de um cartão (telemetria e atribuição da conta). A receita guarda só escolhas de listas
+fixas, nunca texto: o versículo vem sempre da Bíblia do site, e o total possível de receitas é limitado.
 A rotina diária (shop.scheduled_tasks) chama prerender_daily() para o cartão do versículo do dia já estar pronto.
 """
 import hashlib
+import json
 import os
 import random
+import secrets
 import threading
+import time
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
 
-from flask import Blueprint, Response, abort, current_app, g, render_template, request, url_for
+from flask import Blueprint, Response, abort, current_app, g, jsonify, redirect, render_template, request, session, url_for
 
+import card_backgrounds
 import corpus
 import verse_quality
 
@@ -78,10 +88,36 @@ SANS = (FONTS / "DM-Sans.woff2", "/usr/share/fonts/truetype/dejavu/DejaVuSans.tt
 
 _lock = threading.Lock()
 
+CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"     # o mesmo da loja: sem 0/O, 1/I/L, fácil de digitar
+CODE_LEN = 5
+RECIPE_KEEP_DAYS = 400    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
+
+
+def init(db):
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS card_recipes(
+            code TEXT PRIMARY KEY,
+            spec_hash TEXT NOT NULL UNIQUE,
+            spec TEXT NOT NULL,
+            verse_id INTEGER NOT NULL,
+            fmt TEXT NOT NULL,
+            created INTEGER NOT NULL,
+            last_seen INTEGER NOT NULL,
+            opens INTEGER NOT NULL DEFAULT 0);
+        CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
+    """)
+
 
 def style_or_default(value):
+    """Fundo clássico (ESTILOS), cor ("cor-vinho") ou desenho com variação ("colinas-3"); senão o padrão."""
     value = (value or "").strip().lower()
-    return value if value in ESTILOS else PADRAO
+    return value if value in ESTILOS or card_backgrounds.kind(value) else PADRAO
+
+
+def image_ext(estilo):
+    """Desenhos com grão saem em JPEG (5 a 10 vezes menores que PNG); o resto em PNG. WebP nunca: no WhatsApp do
+    Android a imagem WebP vira figurinha."""
+    return "jpg" if card_backgrounds.is_photo_like(style_or_default(estilo)) else "png"
 
 
 def format_or_default(value):
@@ -273,26 +309,16 @@ def _background(style, seed, spec=None):
     return image
 
 
-def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1):
-    """PNG (bytes) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1."""
+def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None):
+    """PNG ou JPEG (bytes, ver image_ext) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
+    curto no rodapé ("bibliadebolso.com/c/K7Q2M")."""
     from PIL import ImageDraw
-    style = ESTILOS[style_or_default(estilo)]
+    slug = style_or_default(estilo)
     spec = FORMATOS[format_or_default(formato)]
     w, h = spec["size"]
+    cx = w // 2
     parts = split_text(verse["text"], formato)
     parte = min(max(1, int(parte)), len(parts))
-    image = _background(style, verse["id"], spec)
-    draw = ImageDraw.Draw(image)
-    accent, ink, muted = style["accent"], style["ink"], style["muted"]
-
-    # Moldura fina, a 44 px da borda.
-    draw.rounded_rectangle((44, 44, w - 45, h - 45), radius=28, outline=_mix(accent, style["bottom"], .45), width=2)
-
-    # Topo: ramo pequeno (linha, losango, linha).
-    cx, top_y = w // 2, spec["ornament"]
-    draw.line((cx - 120, top_y, cx - 18, top_y), fill=accent, width=2)
-    draw.line((cx + 18, top_y, cx + 120, top_y), fill=accent, width=2)
-    draw.polygon(((cx, top_y - 9), (cx + 9, top_y), (cx, top_y + 9), (cx - 9, top_y)), fill=accent)
 
     # Caixa do texto: entre o ornamento e a referência. Partes do mesmo versículo usam a mesma letra.
     box_top, box_bottom = spec["box"]
@@ -302,28 +328,61 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1):
     font, lines, step = _fit(parts[parte - 1], width, height, sizes)
     block = len(lines) * step
     y = box_top + (height - block) // 2
+    reference = verse["reference"] + (f" · {parte} de {len(parts)}" if len(parts) > 1 else "")
+    ref_font = _font("sans", 40, 600)
+    site_font = _font("sans", 36 if h > 1500 else 30, 500)       # no status a imagem encolhe mais: letra maior para digitar
+    site_text = f"{SITE}/c/{code}" if code else SITE
+
+    if slug in ESTILOS:
+        style = ESTILOS[slug]
+        image = _background(style, verse["id"], spec)
+        accent, ink, muted, ref_color, frame_base = style["accent"], style["ink"], style["muted"], style.get("ref", style["accent"]), style["bottom"]
+        quote_color = _mix(accent, style["top"], .55)
+    else:
+        # Cor ou desenho: a guarda de leitura escolhe letra clara ou escura e põe véu atrás do texto se precisar.
+        image = card_backgrounds.background(slug, (w, h))
+        widest = max(font.getlength(line) for line in lines) if lines else width
+        half_ref = ref_font.getlength(reference) / 2 + 12
+        half_site = site_font.getlength(site_text) / 2 + 12
+        boxes = {"ink": (int(cx - widest / 2 - 12), y - 8, int(cx + widest / 2 + 12), y + block + 8),
+                 "ref": (int(cx - half_ref), spec["ref"] - 30, int(cx + half_ref), spec["ref"] + 30),
+                 "muted": (int(cx - half_site), spec["site"] - 26, int(cx + half_site), spec["site"] + 26)}
+        image, colors, _ = card_backgrounds.guard(image, boxes)
+        accent, ink, muted, ref_color = colors["accent"], colors["ink"], colors["muted"], colors["ref"]
+        frame_base = _mix(accent, (0, 0, 0) if ink[0] > 128 else (255, 255, 255), .5)
+        quote_color = _mix(accent, frame_base, .35)
+    draw = ImageDraw.Draw(image)
+
+    # Moldura fina, a 44 px da borda.
+    draw.rounded_rectangle((44, 44, w - 45, h - 45), radius=28, outline=_mix(accent, frame_base, .45), width=2)
+
+    # Topo: ramo pequeno (linha, losango, linha).
+    top_y = spec["ornament"]
+    draw.line((cx - 120, top_y, cx - 18, top_y), fill=accent, width=2)
+    draw.line((cx + 18, top_y, cx + 120, top_y), fill=accent, width=2)
+    draw.polygon(((cx, top_y - 9), (cx + 9, top_y), (cx, top_y + 9), (cx - 9, top_y)), fill=accent)
 
     # Aspas grandes e claras atrás do começo do texto: só na primeira parte e quando a letra é grande (com letra
     # miúda o texto ocupa a largura toda e as aspas encostariam na primeira linha).
     if parte == 1 and getattr(font, "size", 0) >= 56:
         quote = _font("serif", spec["quote"])
-        draw.text((MARGIN - 40, max(70, y - 150)), "“", font=quote, fill=_mix(accent, style["top"], .55))
+        draw.text((MARGIN - 40, max(70, y - 150)), "“", font=quote, fill=quote_color)
 
     for line in lines:
         draw.text((cx, y + step // 2), line, font=font, fill=ink, anchor="mm")
         y += step
 
-    # Referência (com "1 de 2" quando o versículo foi dividido) e assinatura.
-    reference = verse["reference"] + (f" · {parte} de {len(parts)}" if len(parts) > 1 else "")
-    ref_font = _font("sans", 40, 600)
+    # Referência (com "1 de 2" quando o versículo foi dividido) e endereço.
     ref_y = spec["ref"]
     draw.line((cx - 40, ref_y - 52, cx + 40, ref_y - 52), fill=accent, width=2)
-    draw.text((cx, ref_y), reference, font=ref_font, fill=style.get("ref", accent), anchor="mm")
-    site_font = _font("sans", 30, 500)
-    draw.text((cx, spec["site"]), SITE, font=site_font, fill=muted, anchor="mm")
+    draw.text((cx, ref_y), reference, font=ref_font, fill=ref_color, anchor="mm")
+    draw.text((cx, spec["site"]), site_text, font=site_font, fill=muted, anchor="mm")
 
     out = BytesIO()
-    image.save(out, "PNG", optimize=False, compress_level=7)
+    if image_ext(slug) == "jpg":
+        image.save(out, "JPEG", quality=85, optimize=True, progressive=True)
+    else:
+        image.save(out, "PNG", optimize=False, compress_level=7)
     return out.getvalue()
 
 
@@ -341,7 +400,8 @@ def _dir():
 
 
 def cache_path(verse_id, estilo, formato=FORMATO_PADRAO, parte=1):
-    return _dir() / f"{int(verse_id)}-{style_or_default(estilo)}-{format_or_default(formato)}-{int(parte)}-v{VERSAO}.png"
+    return _dir() / (f"{int(verse_id)}-{style_or_default(estilo)}-{format_or_default(formato)}-{int(parte)}-v{VERSAO}"
+                     f".{image_ext(estilo)}")
 
 
 def card_verse(verse_id):
@@ -352,14 +412,14 @@ def card_verse(verse_id):
     return verse_quality.present(verse)
 
 
-def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1):
+def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None):
     """Bytes do cartão: do disco, se já foi desenhado; senão desenha e guarda."""
-    path = cache_path(verse["id"], estilo, formato, parte)
+    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.{image_ext(estilo)}") if code else cache_path(verse["id"], estilo, formato, parte)
     try:
         return path.read_bytes()
     except OSError:
         pass
-    data = render(verse, estilo, formato, parte)
+    data = render(verse, estilo, formato, parte, code)
     try:
         tmp = path.with_suffix(f".{threading.get_ident()}.part")
         tmp.write_bytes(data)
@@ -375,7 +435,7 @@ def _prune(folder):
     if random.random() > .05:
         return
     with _lock:
-        files = sorted(folder.glob("*.png"), key=lambda p: p.stat().st_mtime)
+        files = sorted([*folder.glob("*.png"), *folder.glob("*.jpg")], key=lambda p: p.stat().st_mtime)   # os desenhados saem em JPEG
         for old in files[:max(0, len(files) - MAX_FILES)]:
             try:
                 old.unlink()
@@ -397,24 +457,90 @@ def prerender_daily(day=None):
                 if not cache_path(verse["id"], estilo, formato, parte).exists():
                     png_for(verse, estilo, formato, parte)
                     made += 1
-    return {"ok": True, "versiculo": verse["reference"], "id": verse["id"], "novos": made}
+    return {"ok": True, "versiculo": verse["reference"], "id": verse["id"], "novos": made, "receitas_apagadas": purge_recipes()}
+
+
+# ───────────────────────── Receitas e endereço curto ─────────────────────────
+
+def _spec(verse_id, estilo, formato):
+    return {"v": 1, "verso": int(verse_id), "estilo": style_or_default(estilo), "formato": format_or_default(formato)}
+
+
+def recipe_code(verse_id, estilo, formato):
+    """Código curto da receita (cria na primeira vez). A mesma escolha sempre recebe o mesmo código, então a
+    imagem fica uma só no cache, e o total de receitas é limitado (versículos x fundos x formatos)."""
+    from core import get_db
+    spec = _spec(verse_id, estilo, formato)
+    text = json.dumps(spec, sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    db, now = get_db(), int(time.time())
+    row = db.execute("SELECT code, last_seen FROM card_recipes WHERE spec_hash=?", (digest,)).fetchone()
+    if row is not None:
+        if now - row["last_seen"] > 86400:        # uma gravação por dia basta para a limpeza saber que está em uso
+            with db:
+                db.execute("UPDATE card_recipes SET last_seen=? WHERE code=?", (now, row["code"]))
+        return row["code"]
+    for _ in range(8):
+        code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(CODE_LEN))
+        with db:
+            db.execute("""INSERT OR IGNORE INTO card_recipes(code,spec_hash,spec,verse_id,fmt,created,last_seen)
+                          VALUES(?,?,?,?,?,?,?)""", (code, digest, text, spec["verso"], spec["formato"], now, now))
+        row = db.execute("SELECT code FROM card_recipes WHERE spec_hash=?", (digest,)).fetchone()
+        if row is not None:                       # a nossa, ou a de quem gravou a mesma escolha ao mesmo tempo
+            return row["code"]
+    raise RuntimeError("Não consegui criar o código do cartão.")
+
+
+def recipe(code):
+    """(receita, versículo) do código, ou (None, None)."""
+    from core import get_db
+    code = (code or "").upper()
+    if len(code) != CODE_LEN or any(ch not in CODE_ALPHABET for ch in code):
+        return None, None
+    row = get_db().execute("SELECT * FROM card_recipes WHERE code=?", (code,)).fetchone()
+    if row is None:
+        return None, None
+    spec = json.loads(row["spec"])
+    verse = card_verse(spec["verso"])
+    return (dict(spec, code=row["code"], opens=row["opens"]), verse) if verse else (None, None)
+
+
+def short_image_url(code, parte=1, external=False, estilo=PADRAO):
+    path = url_for("cartao.short_image", code=code, ext=image_ext(estilo)) + f"?parte={int(parte)}&v={VERSAO}"
+    if external:
+        return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + path
+    return path
+
+
+def purge_recipes(now=None):
+    from core import get_db
+    db = get_db()
+    limit = int(now or time.time()) - RECIPE_KEEP_DAYS * 86400
+    with db:
+        return db.execute("DELETE FROM card_recipes WHERE last_seen<?", (limit,)).rowcount
+
+
+def _is_robot():
+    import gifts
+    import telemetry
+    return gifts._is_bot() or telemetry.parse_agent(request.headers.get("User-Agent"))[0] == "bot"
 
 
 # ───────────────────────── Rotas ─────────────────────────
 
 def image_url(verse_id, estilo=PADRAO, external=False, formato=FORMATO_PADRAO, parte=1):
     # Sempre na mesma ordem (estilo, formato, parte, v): o cartao.js monta o mesmo endereço e a Cloudflare guarda um só.
-    path = url_for("cartao.image", verse_id=verse_id) + (
+    path = url_for("cartao.image", verse_id=verse_id, ext=image_ext(estilo)) + (
         f"?estilo={style_or_default(estilo)}&formato={format_or_default(formato)}&parte={int(parte)}&v={VERSAO}")
     if external:
         return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + path
     return path
 
 
-@bp.get("/cartao/<int:verse_id>.png")
-def image(verse_id):
+@bp.get("/cartao/<int:verse_id>.<any(png, jpg):ext>")
+def image(verse_id, ext="png"):
     verse = card_verse(verse_id)
-    if verse is None:
+    if verse is None or ext != image_ext(request.args.get("estilo")):      # um endereço só por cartão
         abort(404)
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
@@ -429,7 +555,7 @@ def image(verse_id):
         abort(404)
     except ImportError:                          # sem Pillow no servidor
         abort(503)
-    response = Response(data, mimetype="image/png")
+    response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
     # O endereço com ?v= da versão atual nunca muda de conteúdo; sem ele, um dia de cache basta.
     if request.args.get("v") == VERSAO:
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
@@ -446,21 +572,113 @@ def page(verse_id):
         abort(404)
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
-    styles = [{"slug": slug, "nome": s["nome"],
-               "swatch": "#%02x%02x%02x" % s["top"], "swatch2": "#%02x%02x%02x" % s["accent"]}
-              for slug, s in ESTILOS.items()]
+    hexa = "#%02x%02x%02x".__mod__
+    current = card_backgrounds.kind(estilo)
+    drawn_now = current[1] if current and current[0] == "desenho" else (None, 1)
+    style_groups = [
+        ("Do site", [{"slug": slug, "nome": s["nome"], "swatch": hexa(s["top"]), "swatch2": hexa(s["accent"])}
+                     for slug, s in ESTILOS.items()]),
+        ("Cores", [{"slug": f"cor-{key}", "nome": nome, "swatch": hexa(top), "swatch2": hexa(bottom)}
+                   for key, (nome, top, bottom) in card_backgrounds.CORES.items()]),
+        ("Desenhados", [{"slug": f"{key}-{drawn_now[1] if drawn_now[0] == key else 1}", "nome": nome, "familia": key,
+                         "swatch": hexa(a), "swatch2": hexa(b)}
+                        for key, (nome, (a, b)) in card_backgrounds.FAMILIAS.items()]),
+    ]
+    for _, group in style_groups:
+        for item in group:
+            item["ext"] = image_ext(item["slug"])
     parts = {slug: len(split_text(verse["text"], slug)) for slug in FORMATOS}
     formats = [{"slug": slug, "nome": f["nome"], "dica": f["dica"], "w": f["size"][0], "h": f["size"][1], "partes": parts[slug]}
                for slug, f in FORMATOS.items()]
     base = f"cartao-{verse['book_code'].lower()}-{verse['chapter']}-{verse['verse']}".replace(" ", "")
     size = FORMATOS[formato]["size"]
-    return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, styles=styles, formats=formats,
-                           partes=parts[formato], size=size, base_name=base, versao=VERSAO,
-                           image_base=url_for("cartao.image", verse_id=verse_id),
-                           filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.png",
-                           images=[image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)],
+    # Gente recebe o cartão já com o endereço curto no rodapé; robôs (buscadores, prévias) não criam receitas.
+    code = None if _is_robot() else recipe_code(verse_id, estilo, formato)
+    images = ([short_image_url(code, i, estilo=estilo) for i in range(1, parts[formato] + 1)] if code else
+              [image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)])
+    return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, style_groups=style_groups, formats=formats,
+                           variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
+                           partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
+                           image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
+                           filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.{image_ext(estilo)}",
+                           images=images,
                            og_image=image_url(verse_id, estilo, external=True),
                            canonical_path=url_for("cartao.page", verse_id=verse_id))
+
+
+@bp.post("/cartao/receita")
+def make_recipe():
+    """Código curto da escolha atual (o cartao.js pede ao trocar fundo ou formato)."""
+    data = request.get_json(silent=True) or {}
+    try:
+        verse_id = int(data.get("verso"))
+    except (TypeError, ValueError):
+        abort(400)
+    verse = card_verse(verse_id)
+    if verse is None:
+        abort(400)
+    formato = format_or_default(data.get("formato"))
+    code = recipe_code(verse_id, data.get("estilo"), formato)
+    partes = len(split_text(verse["text"], formato))
+    return jsonify(codigo=code, endereco=url_for("cartao.received", code=code),
+                   imagens=[short_image_url(code, i, estilo=data.get("estilo")) for i in range(1, partes + 1)], partes=partes)
+
+
+@bp.get("/c/<code>.<any(png, jpg):ext>")
+def short_image(code, ext="png"):
+    spec, verse = recipe(code)
+    if spec is None or ext != image_ext(spec["estilo"]):
+        abort(404)
+    try:
+        parte = int(request.args.get("parte") or 1)
+    except ValueError:
+        abort(404)
+    if not 1 <= parte <= len(split_text(verse["text"], spec["formato"])):
+        abort(404)
+    try:
+        data = png_for(verse, spec["estilo"], spec["formato"], parte, spec["code"])
+    except ImportError:
+        abort(503)
+    response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
+    if request.args.get("v") == VERSAO:
+        response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
+    else:
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    response.set_etag(hashlib.sha256(f"c|{spec['code']}|{parte}|{VERSAO}".encode()).hexdigest()[:16])
+    return response.make_conditional(request)
+
+
+@bp.get("/c/<code>")
+def received(code):
+    """Página de quem recebeu o cartão (ou digitou o endereço do rodapé): o cartão, o versículo e "Fazer o meu"."""
+    spec, verse = recipe(code)
+    if spec is None:
+        return redirect(url_for("journey.hoje"), code=302)
+    if code != spec["code"]:
+        return redirect(url_for("cartao.received", code=spec["code"]), code=301)
+    if not _is_robot():
+        from core import get_db
+        db = get_db()
+        with db:
+            db.execute("UPDATE card_recipes SET opens=opens+1, last_seen=? WHERE code=?", (int(time.time()), spec["code"]))
+        # Quem digitou o endereço do status chega sem referência: a visita e a conta que vier depois contam como "cartao".
+        import telemetry
+        touch = session.get("touch")
+        if telemetry._tracking_allowed() and (touch is None or touch.get("landing") == request.path[:120]):
+            from datetime import datetime
+            session["touch"] = {"source": "cartao", "medium": "cartao", "campaign": spec["code"], "landing": request.path[:120],
+                                "day": datetime.now(telemetry.BRT).strftime("%Y-%m-%d")}
+    partes = len(split_text(verse["text"], spec["formato"]))
+    own = url_for("cartao.page", verse_id=verse["id"], estilo=spec["estilo"] if spec["estilo"] != PADRAO else None,
+                  formato=spec["formato"] if spec["formato"] != FORMATO_PADRAO else None)
+    size = FORMATOS[spec["formato"]]["size"]
+    response = current_app.make_response(render_template(
+        "cartao_recebido.html", verse=verse, code=spec["code"], size=size, partes=partes, own=own,
+        images=[short_image_url(spec["code"], i, estilo=spec["estilo"]) for i in range(1, partes + 1)],
+        og_image=short_image_url(spec["code"], external=True, estilo=spec["estilo"]), og_size=size,
+        canonical_path=url_for("cartao.page", verse_id=verse["id"])))
+    response.headers["X-Robots-Tag"] = "noindex"        # é o cartão de alguém; a página do versículo é /cartao/<id>
+    return response
 
 
 # ───────────────────────── Funil ─────────────────────────

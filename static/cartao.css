@@ -70,3 +70,25 @@
   .cg-formats {grid-column:2;grid-row:3;width:auto;justify-self:stretch}
   .cg-styles:not(.cg-formats) {grid-column:2;grid-row:4;margin-top:0;width:auto;justify-self:stretch}
 }
+
+/* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
+.cg-short {margin:0;color:var(--muted);font-size:.95rem}
+.cg-short[hidden] {display:none}
+.cg-short strong {color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.cg-received-cards {display:grid;gap:1rem;justify-items:center}
+.cg-kicker {margin:0;color:var(--gold-ink);font-weight:600}
+@media (min-width:860px) {
+  .cg-received {grid-template-rows:auto}
+  .cg-received .cg-received-cards {grid-column:1;grid-row:1}
+  .cg-received .cg-side {grid-column:2;grid-row:1;align-self:center}
+}
+
+/* Fundos em grupos (do site, cores, desenhados) e "Outra variação" */
+.cg-group {margin:.7rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.cg-styles .cg-group:first-of-type {margin-top:0}
+.cg-swatch-drawn {background:radial-gradient(circle at 30% 30%,var(--sw2) 0 22%,transparent 46%),linear-gradient(160deg,var(--sw1),var(--sw2))}
+.cg-variation {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.8rem 0 0}
+.cg-variation[hidden] {display:none}
+.cg-variation .button {min-height:2.75rem}
+.cg-variation-n {color:var(--muted);font-size:.9rem}
+.cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}

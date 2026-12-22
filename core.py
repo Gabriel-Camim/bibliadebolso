@@ -284,7 +284,7 @@ def flush_deferred():
 
 # Imagens públicas com endereço fixo (o cartão do versículo): não tocam na sessão, para nunca saírem com Set-Cookie.
 # A Cloudflare não guarda em cache uma resposta com Set-Cookie, e a mesma imagem serve a todos os visitantes.
-SESSIONLESS_ENDPOINTS = frozenset({"static", "health", "billing.webhook", "cartao.image"})
+SESSIONLESS_ENDPOINTS = frozenset({"static", "health", "billing.webhook", "cartao.image", "cartao.short_image"})
 
 
 def csrf_token():
