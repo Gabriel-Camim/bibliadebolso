@@ -442,6 +442,13 @@ class ShortAddressTest(TestCase):
             back = metrics.card_funnel(db)["back"]
         self.assertEqual((back["opened"], back["made"]), (1, 1))
 
+    def test_received_page_respects_do_not_track(self):
+        code = re.search(r'data-code="([A-Z0-9]{5})"', self.page()).group(1)
+        visitor = self.app.test_client()
+        self.assertEqual(visitor.get(f"/c/{code}", headers={**self.BROWSER, "Sec-GPC": "1"}).status_code, 200)
+        with visitor.session_transaction() as saved:
+            self.assertNotEqual((saved.get("touch") or {}).get("source"), "cartao")
+
     def test_unknown_or_malformed_code_goes_to_today(self):
         for code in ("ZZZZZ", "0OIL1", "abc", "K7Q2MX"):
             reply = self.client.get(f"/c/{code}", headers=self.BROWSER)

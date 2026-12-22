@@ -134,8 +134,9 @@
     filesKey = "";
     if (newChoice) {
       const mine = ++picking;
-      state.code = await recipe();
+      const code = await recipe();
       if (mine !== picking) return;              // outra troca chegou antes da resposta
+      state.code = code;
       renderParts();
     }
     img.src = src();
