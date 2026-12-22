@@ -373,13 +373,19 @@ def _home_url(slug):
     return fund_sign._base_url() + url_for("fund_connect.church_home", slug=slug)
 
 
-def mail_owner(db, group_id, subject, lines):
+def owner_mail(db, group_id, lines):
+    """(e-mail, texto) do aviso ao responsável pela página, ou None quando não há para quem mandar."""
     who = _owner(db, group_id)
     if not who or not fund_sign.email_ok(who["email"]):
-        return False
+        return None
     body = "\n\n".join([f"Olá, {first_name(who['owner_name']) or 'tudo bem'}."] + list(lines) +
                        [f"Veja na página da arrecadação: {_home_url(who['slug'])}", "Bíblia de Bolso"])
-    return fund_sign._send_mail(who["email"], subject, body)
+    return who["email"], body
+
+
+def mail_owner(db, group_id, subject, lines):
+    found = owner_mail(db, group_id, lines)
+    return fund_sign._send_mail(found[0], subject, found[1]) if found else False
 
 
 def _after_change(db, group_id, change):

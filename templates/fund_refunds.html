@@ -69,7 +69,7 @@
       <button class="fp-btn sec sm">Procurar</button>{% if receipt %}<a class="fp-btn quiet sm" href="{{ url_for('fund_refunds.treasury', cid=camp.id) }}#contribuicoes">Limpar</a>{% endif %}
     </form>
     {% if rows %}<ul class="fr-list">
-      {% for d in rows %}<li id="d-{{ d.id[:10] }}">
+      {% for d in rows %}<li id="d-{{ d.receipt_no }}">
         <div class="fr-row">
           <p><b class="num">{{ money(d.total_cents) }}</b> · {{ 'Pix' if d.method == 'pix' else 'Cartão' }} · {{ when(d.paid_at) }}
             <small>{{ d.shown }} · recibo <span class="fp-mono">{{ d.receipt_no }}</span></small></p>
@@ -82,13 +82,13 @@
           {% else %}Contestação de {{ money(m.gross) }}: {{ dispute_text.get(m.status, m.status) }}{% if m.due_by and m.status not in ('won', 'lost', 'warning_closed') %} · responder até {{ when(m.due_by, '%d/%m/%Y') }}{% endif %}{% endif %}
         </li>{% endfor %}</ul>{% endif %}
         {% if d.dispute %}<p class="help">Com a contestação aberta, a Stripe não aceita reembolso.</p>
-        {% elif d.left %}<details class="fr-more"><summary class="fp-btn quiet sm">Reembolsar</summary>
-          <form method="post" action="{{ url_for('fund_refunds.church_refund', cid=camp.id, token=d.id) }}" class="fp-stack">
+        {% elif d.left and d.receipt_no %}<details class="fr-more"><summary class="fp-btn quiet sm">Reembolsar</summary>
+          <form method="post" action="{{ url_for('fund_refunds.church_refund', cid=camp.id, receipt=d.receipt_no) }}" class="fp-stack">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <label class="fp-field" for="v-{{ d.id[:10] }}"><span class="lbl">Valor a devolver</span>
-              <input id="v-{{ d.id[:10] }}" name="valor" value="{{ money_input(d.left) }}" inputmode="decimal" autocomplete="off" required aria-describedby="v-{{ d.id[:10] }}-h">
-              <span class="help" id="v-{{ d.id[:10] }}-h">Até {{ money(d.left) }}. Para devolver uma parte, escreva o valor.</span></label>
-            {{ reason_field('m-' ~ d.id[:10], 'Motivo', 'Fica no registro da igreja e da Bíblia de Bolso.') }}
+            <label class="fp-field" for="v-{{ d.receipt_no }}"><span class="lbl">Valor a devolver</span>
+              <input id="v-{{ d.receipt_no }}" name="valor" value="{{ money_input(d.left) }}" inputmode="decimal" autocomplete="off" required aria-describedby="v-{{ d.receipt_no }}-h">
+              <span class="help" id="v-{{ d.receipt_no }}-h">Até {{ money(d.left) }}. Para devolver uma parte, escreva o valor.</span></label>
+            {{ reason_field('m-' ~ d.receipt_no, 'Motivo', 'Fica no registro da igreja e da Bíblia de Bolso.') }}
             {{ fee_note() }}
             <button class="fp-btn sm" data-confirm="Confirmar o reembolso? Não dá para desfazer.">Confirmar o reembolso</button>
           </form></details>{% endif %}
