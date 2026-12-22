@@ -620,9 +620,29 @@ def card_verse(verse_id):
     return verse_quality.present(verse)
 
 
+def _next_records(verse_id, n):
+    """Os próximos n registros do mesmo capítulo. Versículos juntos num registro só ("11:15–16") deixam um id sem
+    registro logo depois; por isso pula os ids que faltam em vez de parar no primeiro buraco."""
+    first = card_verse(verse_id)
+    found, missing, vid = [], 0, int(verse_id)
+    while first is not None and len(found) < n and missing < 4:
+        vid += 1
+        record = corpus.verse_by_id(vid)
+        if record is None:
+            missing += 1
+            continue
+        verse = card_verse(vid)
+        # registro sem texto nesta edição: o trecho para ali, para a referência não prometer versículos que faltam
+        if verse is None or verse["book_code"] != first["book_code"] or verse["chapter"] != first["chapter"]:
+            break
+        found.append(verse)
+        missing = 0
+    return found
+
+
 def card_passage(verse_id, ate=None):
     """O versículo, ou um trecho de até MAX_TRECHO versículos seguidos do mesmo capítulo (aba Trecho), pronto para
-    o cartão: texto junto e referência "Lamentações 3:22–25". ate: id do último versículo do trecho."""
+    o cartão: texto junto e referência "Lamentações 3:22–25". ate: id do último registro do trecho."""
     first = card_verse(verse_id)
     try:
         ate = int(ate or 0)
@@ -631,9 +651,8 @@ def card_passage(verse_id, ate=None):
     if first is None or ate <= int(verse_id):
         return first
     verses = [first]
-    for vid in range(int(verse_id) + 1, min(ate, int(verse_id) + MAX_TRECHO - 1) + 1):
-        verse = card_verse(vid)
-        if verse is None or verse["book_code"] != first["book_code"] or verse["chapter"] != first["chapter"]:
+    for verse in _next_records(verse_id, MAX_TRECHO - 1):
+        if verse["id"] > ate:
             break
         verses.append(verse)
     if len(verses) == 1:
@@ -646,14 +665,7 @@ def card_passage(verse_id, ate=None):
 
 def following_verses(verse_id, n=MAX_TRECHO - 1):
     """Os próximos versículos do mesmo capítulo, para a aba Trecho."""
-    first = card_verse(verse_id)
-    found = []
-    for vid in range(int(verse_id) + 1, int(verse_id) + n + 1):
-        verse = card_verse(vid)
-        if first is None or verse is None or verse["book_code"] != first["book_code"] or verse["chapter"] != first["chapter"]:
-            break
-        found.append(verse)
-    return found
+    return _next_records(verse_id, n)
 
 
 def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None, opts=None):

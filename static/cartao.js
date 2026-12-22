@@ -346,6 +346,19 @@
     signForm.addEventListener("submit", event => { event.preventDefault(); applySign(); });
   }
 
+  // Aba Trecho: o texto muda, então a página recarrega, levando as escolhas feitas aqui (não as da primeira carga).
+  // As palavras destacadas ficam de fora, porque as posições mudam com o texto.
+  root.querySelectorAll("[data-card-ate]").forEach(link => link.addEventListener("click", event => {
+    event.preventDefault();
+    const url = new URL(location.pathname, location.origin);
+    for (const key of FIELDS) {
+      if (["destaque", "marca", "ate"].includes(key)) continue;
+      if (value(key) !== String(DEFAULTS[key])) url.searchParams.set(key, value(key));
+    }
+    if (link.dataset.cardAte) url.searchParams.set("ate", link.dataset.cardAte);
+    location.assign(url.pathname + url.search + "#trecho");
+  }));
+
   // Abas: setas trocam de aba (padrão ARIA de abas); sem JavaScript todas as partes aparecem.
   const tabs = Array.from(root.querySelectorAll("[data-card-tab]"));
   const panels = Array.from(root.querySelectorAll("[data-card-panel]"));
