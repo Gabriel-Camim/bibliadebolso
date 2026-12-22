@@ -78,9 +78,11 @@ class PublicPageTest(PageBase):
                       "Novidades", "A igreja ainda não publicou novidades.", "Quem organiza", "Igreja Evangélica Esperança de Campinas",
                       "CNPJ 11.222.333/0001-81", "Ana Souza, presidente", "Beto Lima, presidente", "Assinado pelos dois em",
                       "/assinaturas/verificar?codigo=BB-ASS-", "A Bíblia de Bolso não guarda o dinheiro. Ele vai direto para a conta da igreja na Stripe.",
-                      "Denunciar a campanha", "entre na sua conta", "As contribuições por esta página ainda não foram liberadas."):
+                      "Denunciar a campanha", "entre na sua conta", "Como pagar", "Continuar"):
             self.assertIn(piece, html)
-        self.assertRegex(html, r'<button class="fp-btn block" type="button" disabled[^>]*>.*?Contribuir</button>')
+        # etapa 8: aberta e com a conta da igreja pronta, a folha de contribuição substitui o botão desabilitado
+        self.assertNotRegex(html, r'<button class="fp-btn block" type="button" disabled[^>]*>.*?Contribuir</button>')
+        self.assertIn(f'action="/campanhas/{cid}/contribuir"', html)
         self.assertLess(html.index("Ana Souza, presidente"), html.index("Beto Lima, presidente"))     # o responsável primeiro
         code = re.search(r"codigo=(BB-ASS-[A-Z0-9-]+)", html).group(1)
         self.assertEqual(self.one("SELECT verify_code FROM fund_signatures ORDER BY n DESC LIMIT 1")["verify_code"], code)
@@ -155,8 +157,16 @@ class PublicPageTest(PageBase):
             camp = fp.load(Spy(), cid)
             ctx = fp.context(Spy(), camp, False, None)
         self.assertEqual(len(ctx["items"]), 3)
-        self.assertEqual(len(calls), 4, calls)        # campanha com igreja e conta, itens, fotos, assinaturas
-        self.assertEqual(len(set(calls)), 4)
+        # campanha com igreja, conta e o que entrou (etapa 8), itens, fotos, assinaturas
+        self.assertTrue(calls[0].startswith("SELECT c.*"), calls)
+        self.assertFalse([c for c in calls if "fund_donations" in c], calls)       # o total vem junto da campanha
+        self.assertTrue(ctx["give"]["can"])
+        # a folha de contribuição (etapa 8) só pergunta, sem gravar: política, "Parar tudo", a versão congelada da
+        # campanha, a liberação da igreja (fund_connect.receiver) e os meios ativos na conta
+        sheet = calls[4:]
+        self.assertLessEqual(len(sheet), 9, sheet)
+        self.assertTrue(all(c.startswith("SELECT") for c in calls), calls)
+        self.assertEqual(len(set(calls)), len(calls))
 
     def test_no_inline_handlers(self):
         cid = self.opened()
