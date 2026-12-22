@@ -5,10 +5,15 @@ não tem conta. As campanhas além da primeira são cópias da linha da primeira
 teste pede. Stripe simulada (GiveBase).
 """
 import json
+import os
 import re
+import shutil
+import subprocess
 import time
 import uuid
 from datetime import timedelta
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 import fund_campaigns as fcamp
 import fund_map as fm
@@ -268,6 +273,121 @@ class MapDataTest(MapBase):
         self.assertTrue(items)
 
 
+class AreaListTest(MapBase):
+    """ "Buscar nesta área" com mais de uma página: a lista vem do servidor com a área (w, s, e, n sobre o ponto público, como
+    /campanhas/dados), e a paginação continua na área."""
+    SP = "w=-46.7&s=-23.6&e=-46.5&n=-23.4"                  # São Paulo, longe da igreja (Campinas)
+    CHURCH = "w=-47.1&s=-22.95&e=-47.0&n=-22.85"            # em volta do endereço da igreja
+
+    def setUp(self):
+        super().setUp()
+        self.copies = [self.copy(title=f"Campanha {i}", slug=f"campanha-{i}") for i in range(31)]     # mais novas que a primeira
+        self.run_sql("UPDATE fund_campaigns SET place_mode='outro', place_approx=0, lat=-23.5, lng=-46.6 WHERE id=?", (self.cid,))
+
+    def query_of(self, href):
+        return {k: v[0] for k, v in parse_qs(urlsplit(href.replace("&amp;", "&")).query).items()}
+
+    def test_area_brings_a_campaign_from_the_second_page(self):
+        _, html = self.page(self.visitor, "/campanhas?ver=mapa")
+        self.assertNotIn(self.cid, self.ids(html))                                        # a 32ª: só na página 2 sem a área
+        self.assertIn("32 campanhas abertas", html)
+        r, html = self.page(self.visitor, "/campanhas?ver=mapa&" + self.SP)
+        self.assertEqual(self.ids(html), [self.cid])
+        self.assertIn("1 campanha aberta nesta área", html)
+        self.assertNotIn("Mostrar mais", html)
+        self.assertEqual(r.headers.get("X-Robots-Tag"), "noindex")
+        self.assertIn('<meta name="robots" content="noindex">', html)
+        # a lista e os pinos da mesma área batem
+        self.assertEqual([p["id"] for p in self.pins("?" + self.SP)[1]["pins"]], [self.cid])
+        # "Ver todas" tira só a área; os filtros, as abas e a busca levam a área
+        all_url = re.search(r'Só as campanhas da área escolhida no mapa\. <a href="([^"]+)">Ver todas</a>', html).group(1)
+        self.assertEqual(self.query_of(all_url), {"ver": "mapa"})
+        quase = re.search(r'<a class="fm-chip" href="([^"]+)">Quase lá</a>', html).group(1)
+        self.assertEqual(self.query_of(quase), {"quase": "1", "ver": "mapa", "w": "-46.7", "s": "-23.6", "e": "-46.5", "n": "-23.4"})
+        lista = re.search(r'<a href="([^"]+)" data-fm-to="lista"', html).group(1)
+        self.assertEqual(self.query_of(lista), {"w": "-46.7", "s": "-23.6", "e": "-46.5", "n": "-23.4"})
+        search = html[html.index('class="fm-search"'):html.index("</form>", html.index('class="fm-search"'))]
+        for k, v in (("w", "-46.7"), ("s", "-23.6"), ("e", "-46.5"), ("n", "-23.4")):
+            self.assertIn(f'<input type="hidden" name="{k}" value="{v}">', search)
+        # área sem campanha: o estado diz isso e oferece todas
+        _, html = self.page(self.visitor, "/campanhas?ver=mapa&w=-60.1&s=-3.2&e=-59.9&n=-3.0")
+        self.assertEqual(self.ids(html), [])
+        self.assertIn("Nenhuma campanha nesta área.", html)
+        self.assertIn('<a class="fp-btn sec sm" href="/campanhas?ver=mapa">Ver todas as campanhas</a>', html)
+
+    def test_pagination_keeps_the_area(self):
+        _, html = self.page(self.visitor, "/campanhas?" + self.CHURCH)
+        first = self.ids(html)
+        self.assertEqual(len(first), fm.PAGE)
+        self.assertNotIn(self.cid, first)
+        self.assertIn("31 campanhas abertas nesta área", html)
+        more = re.search(r'<a class="fp-btn sec fm-more" href="([^"]+)">Mostrar mais 1</a>', html).group(1)
+        self.assertEqual(self.query_of(more), {"w": "-47.1", "s": "-22.95", "e": "-47.0", "n": "-22.85", "pagina": "2"})
+        _, html = self.page(self.visitor, more.replace("&amp;", "&"))
+        second = self.ids(html)
+        self.assertEqual(len(second), 1)
+        self.assertEqual(set(first + second), set(self.copies))                          # a da outra área não entra
+        # sem a área, a página 2 traz a 32ª
+        self.assertIn(self.cid, self.ids(self.page(self.visitor, "/campanhas?pagina=2")[1]))
+
+    def test_area_list_costs_one_trip_and_only_counts_the_public_point(self):
+        approx = self.copy(title="Região", place_mode="outro", place_approx=1, lat=EXACT[0], lng=EXACT[1])
+        with self.app.test_request_context():
+            db = get_db()
+            statements = []
+            db.set_trace_callback(statements.append)
+            try:
+                items = fm.listing(db, fm.read_filters({"w": "-47.0716", "s": "-22.9137", "e": "-47.0708", "n": "-22.9129"}))
+            finally:
+                db.set_trace_callback(None)
+        self.assertEqual(len(statements), 1)
+        self.assertNotIn(approx, [i["id"] for i in items])                              # o recorte em volta do ponto exato não revela
+        _, html = self.page(self.visitor, "/campanhas?w=-47.076&s=-22.926&e=-47.074&n=-22.924")
+        self.assertEqual(self.ids(html), [approx])
+
+
+class MapScriptTest(MapBase):
+    """static/fund_map.js num DOM de mentira (tests/js/mapa_campanhas.js), com o node se houver; e a ordem do arquivo sempre."""
+    ROOT = Path(__file__).resolve().parent
+
+    def test_saved_map_preference_does_not_throw_and_starts_loading(self):
+        node = shutil.which("node") or next((p for p in ("/usr/bin/node", "/opt/node22/bin/node") if os.path.exists(p)), None)
+        if not node:
+            self.skipTest("node não instalado")
+        out = json.loads(subprocess.run([node, str(self.ROOT / "js" / "mapa_campanhas.js"), str(self.ROOT.parent / "static" / "fund_map.js")],
+                                        capture_output=True, text=True, check=True, timeout=60).stdout)
+        for case in ("preferenciaSalva", "pedidoNoEndereco"):
+            got = out[case]
+            self.assertIsNone(got["error"], case)
+            self.assertEqual((got["view"], got["regionHidden"], got["status"]), ("mapa", False, "Carregando o mapa"), case)
+            self.assertEqual(got["head"], ["link /static/vendor/maplibre/maplibre-gl.css", "script /static/vendor/maplibre/maplibre-gl.js"], case)
+        self.assertEqual(out["preferenciaSalva"]["replaced"], ["/campanhas?ver=mapa"])      # a preferência vira o endereço
+        lista = out["preferenciaLista"]
+        self.assertEqual((lista["error"], lista["view"], lista["head"]), (None, "lista", []))  # sem o mapa, nada baixa
+        # com o MapLibre: "Buscar nesta área" pede os pinos e a lista da área e põe a área no endereço
+        got = out["comMapa"]
+        self.assertIsNone(got["error"])
+        self.assertTrue(got["hereShownAfterMove"])
+        area = "w=-47.12346&s=-22.95&e=-47&n=-22.85"
+        self.assertEqual(got["fetched"], ["/campanhas/dados?", f"/campanhas/dados?{area}", f"/campanhas?ver=mapa&{area}"])
+        self.assertEqual(got["replaced"], [f"/campanhas?ver=mapa&{area}"])
+        self.assertEqual(got["listAfter"], ["1 campanha aberta nesta área", "31"])
+        self.assertEqual((got["chipHref"], got["formHidden"]), ("/campanhas?quase=1&w=-47.12346", ["w"]))
+        self.assertEqual(got["status"], "1 campanha nesta área.")
+        # voltar com a área no endereço: os pinos da área e o mapa enquadrado nela
+        back = out["voltaComArea"]
+        self.assertIsNone(back["error"])
+        self.assertEqual(back["fetched"], ["/campanhas/dados?w=-47.2&s=-23&e=-47&n=-22.8"])
+        self.assertEqual(back["fitted"], [[-47.2, -23], [-47, -22.8]])
+
+    def test_view_is_restored_after_the_map_state_is_declared(self):
+        """Sem node: setView("mapa") chama startMap(), que usa `started` (let). Chamar antes da declaração dá ReferenceError."""
+        src = (self.ROOT.parent / "static" / "fund_map.js").read_text()
+        restore = src.index('setView("mapa", !asked)')
+        for decl in ("let started = false", "function startMap()", "function build(", "const loading ="):
+            self.assertLess(src.index(decl), restore, decl)
+
+
 class ModuleOffTest(MapBase):
     def test_everything_disappears_with_the_module_off(self):
         live = self.live_on()
@@ -334,6 +454,26 @@ class ChurchPageTest(MapBase):
             self.assertIn(f"/campanhas/{cid}-", html)
         self.assertIn("Encerrada em", html)
         self.assertNotIn("Rascunho que ninguém vê", html)
+
+    def test_block_bar_counts_the_reserve(self):
+        """R$ 100 de itens e R$ 20 de reserva: com R$ 100, o item enche e a reserva não; a barra não fica cheia."""
+        self.run_sql("DELETE FROM fund_plan_items WHERE campaign_id=? AND position>(SELECT MIN(position) FROM fund_plan_items WHERE campaign_id=?)",
+                     (self.cid, self.cid))
+        self.run_sql("UPDATE fund_plan_items SET planned_cents=10000 WHERE campaign_id=?", (self.cid,))
+        for goal in (12000, None):                           # meta gravada (com a reserva) ou a soma dos itens mais a reserva
+            self.run_sql("UPDATE fund_campaigns SET goal_cents=?, reserve_cents=2000 WHERE id=?", (goal, self.cid))
+            if goal:
+                self.donate(self.cid, 10000)
+            _, html = self.page(self.visitor, f"/comunidade/g/{self.slug}")
+            block = html[html.index('id="campanhas"'):html.index("</section>", html.index('id="campanhas"'))]
+            bar = block[block.index('class="fp-bar"'):block.index("</div>", block.index('class="fp-bar"'))]
+            self.assertIn('<i style="flex:10000" class="full">', bar, goal)
+            self.assertIn('<i style="flex:2000"></i>', bar, goal)                          # a reserva, ainda vazia
+            self.assertIn('aria-valuetext="R$ 100 de R$ 120, 83 por cento."', bar, goal)
+            self.assertIn('<b class="num">R$ 100</b> de R$ 120', block, goal)
+            with self.app.test_request_context():
+                fb = fm.church_block(get_db(), {"id": self.gid, "slug": self.slug, "hidden": 0}, None)
+            self.assertEqual((fb["prog"]["goal"], fb["prog"]["reached"], fb["prog"]["pct"]), (12000, False, 83), goal)
 
     def test_block_disappears_without_an_open_campaign(self):
         self.status(self.cid, "encerrada")
