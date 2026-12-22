@@ -554,7 +554,7 @@ def _do_cancelar(db, camp, g, actor, now, info, mails):
 
 
 def _do_pausar(db, camp, g, actor, now, info, mails):
-    # As sessões de pagamento abertas passam a ser expiradas na Stripe quando a contribuição existir (etapa 8).
+    # As sessões de pagamento abertas são expiradas na Stripe por apply(), depois da transação (fund_give.expire_open).
     db.execute("UPDATE fund_campaigns SET pause_reason=? WHERE id=?", ((info.get("reason") or "")[:PAUSE_MAX], camp["id"]))
     staff.log(db, g["id"], actor, "arrecadacao_pausada")
     return "pausada"
@@ -612,6 +612,9 @@ def apply(db, cid, action, actor, now=None, **info):
     except sqlite3.IntegrityError:          # dois envios ao mesmo tempo disputaram a mesma revisão
         raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
     _send(db, camp["id"], mails, actor, info)
+    if camp["status"] == "aberta" and target != "aberta":     # pausar, suspender, encerrar, retirar: expira as sessões abertas
+        import fund_give
+        fund_give.expire_open(db, campaign_id=camp["id"])
     return target
 
 
@@ -1137,6 +1140,16 @@ def admin_review(cid):
     reason = ""
     if request.method == "POST":
         action = request.form.get("acao")
+        if action == "cobranca":          # etapa 8: modo de cobrança desta campanha (vazio = o da igreja)
+            mode = request.form.get("charge_mode", "")
+            if mode not in ("",) + tuple(fund_connect.MODES):
+                abort(400)
+            with db:
+                db.execute("UPDATE fund_campaigns SET charge_mode=? WHERE id=?", (mode, cid))
+                fundraising.audit(db, user, "campanha_cobranca", {"de": camp.get("charge_mode") or "", "para": mode},
+                                  group_id=camp["group_id"], campaign_id=cid)
+            flash("Modo de cobrança da campanha salvo. Vale para as próximas contribuições.")
+            return redirect(url_for("fund_states.admin_review", cid=cid), code=303)
         if action not in ("aprovar", "devolver"):
             abort(400)
         reason = " ".join((request.form.get("reason") or "").split())[:REASON_MAX]
@@ -1159,6 +1172,8 @@ def admin_review(cid):
     ctx.update(detail=True, rev=rev, sig1=sig1, sig2=sig2, blocks=blocks, toc=fund_sign.clauses(blocks), risks=risks(db, camp, g, c),
                summary=summary(rev["snapshot"], False) if rev else [], form_errors=errors, reason=reason, st=view(db, camp, g, user),
                subnav=fundraising.subnav("fila"), when=fund_sign.when, cpf_masked=fund_sign.cpf_masked, hash_blocks=fund_sign.hash_blocks,
-               representation=dict(fund_sign.REPRESENTATION))
+               representation=dict(fund_sign.REPRESENTATION),
+               charge_modes=[("", "O da igreja (" + fund_connect.MODES[fund_connect.charge_mode(fund_connect.account(db, g["id"]))].lower() + ")")]
+               + list(fund_connect.MODES.items()))
     status = 422 if errors else 200
     return fund_sign._no_store((render_template("admin_fund_queue.html", **ctx), status))

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Volta do pagamento (etapa 8), como no fim de final/campanha.html: recebido, esperando o Pix, pagamento não concluído, Pix
+   vencido, recusado. O endereço tem o código secreto da contribuição; a página não vai para buscadores. Esperando o Pix,
+   fund_give.js confere a situação a cada 4 segundos por até 10 minutos (sem JavaScript, o botão "Já paguei, conferir"). #}
+{% block title %}{{ {'recebido': 'Contribuição recebida', 'pix': 'Esperando o Pix', 'pendente': 'Falta concluir o pagamento'}.get(key, 'Pagamento não concluído') }} · Bíblia de Bolso{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">
+<script defer src="{{ url_for('static', filename='fund_give.js') }}"></script>{% endblock %}
+{% block content %}
+<div class="fp fg-page">
+  {% if camp %}<a class="fp-crumb" href="{{ path }}">{{ ico('back') }}{{ camp.title }}</a>{% endif %}
+  <section class="fp-box fg-box fg-status" aria-labelledby="st-h"{% if key in ('pix', 'pendente') %} data-give-poll="{{ url_for('fund_give.state', token=d.id) }}" data-give-key="{{ key }}"{% endif %}>
+    {% if key == 'recebido' %}
+      <span class="fg-done" aria-hidden="true">{{ ico('check', 28) }}</span>
+      <h1 id="st-h" class="fg-title">Recebido. Obrigado{{ ', ' ~ first if first }}.</h1>
+      <p>A {{ d.church_name if d.church_name.lower().startswith('igreja') else 'igreja ' ~ d.church_name }} recebeu <b>{{ money(d.total_cents) }}</b> para a campanha {{ d.campaign_title }}.
+        {% if d.email %}O recibo {{ d.receipt_no }} foi para {{ d.email }}.{% else %}Recibo {{ d.receipt_no }}.{% endif %}</p>
+      {% if camp %}<a class="fp-btn block" href="{{ path }}">Voltar para a campanha</a>{% endif %}
+      <div class="fg-btns">
+        {% if camp %}<button class="fp-btn sec" type="button" data-share-sheet data-tag-source data-kind="Campanha" data-url="{{ path }}" data-title="{{ share_title }}" data-text="{{ camp.summary }}">{{ ico('share') }}Contar que contribuí</button>{% endif %}
+        <a class="fp-btn quiet" href="{{ url_for('fund_give.receipt', token=d.id) }}">Ver o recibo</a>
+      </div>
+      <p class="fp-fine">“Contar que contribuí” compartilha a campanha sem mostrar o valor.</p>
+    {% elif key == 'pix' %}
+      <h1 id="st-h" class="fg-title">Estamos esperando o Pix</h1>
+      <p>Pague <b>{{ money(d.total_cents) }}</b> no app do seu banco. Esta tela muda sozinha quando o Pix chegar.</p>
+      {% if qr %}<div class="fg-qr">{{ qr|safe }}</div>
+      <label class="fp-field"><span class="lbl">Código Pix (copia e cola)</span>
+        <input type="text" readonly value="{{ d.pix_code }}" id="fg-pix" data-give-pixcode></label>
+      <button class="fp-btn block" type="button" data-give-copy-pix hidden>{{ ico('copy') }}Copiar o código Pix</button>
+      {% elif d.session_url and d.status == 'pending' %}<a class="fp-btn block" href="{{ d.session_url }}">Ver o código Pix na Stripe</a>{% endif %}
+      <a class="fp-btn sec block" href="{{ url_for('fund_give.status', token=d.id) }}">Já paguei, conferir</a>
+      {% if d.pix_expires %}<p class="fg-wait">{{ ico('clock', 18) }}O código vale por 30 minutos, até {{ when(d.pix_expires, '%H:%M') }}.</p>{% endif %}
+      <p class="fg-live fp-vh" aria-live="polite" data-give-live></p>
+    {% elif key == 'pendente' %}
+      <h1 id="st-h" class="fg-title">Falta concluir o pagamento</h1>
+      <p>Você ainda não terminou o pagamento de <b>{{ money(d.total_cents) }}</b> na página da Stripe. Nada foi cobrado até agora.</p>
+      {% if d.session_url and (not d.expires_at or d.expires_at > now_ts) %}<a class="fp-btn block" href="{{ d.session_url }}">Voltar para o pagamento</a>{% endif %}
+      <a class="fp-btn sec block" href="{{ url_for('fund_give.status', token=d.id) }}">Já paguei, conferir</a>
+      <p class="fg-live fp-vh" aria-live="polite" data-give-live></p>
+    {% elif key == 'pix_vencido' %}
+      <h1 id="st-h" class="fg-title">Pix vencido</h1>
+      <p>O código venceu{% if d.pix_expires %} às {{ when(d.pix_expires, '%H:%M') }}{% endif %} sem pagamento. Nada foi cobrado.</p>
+      <div class="fg-btns"><a class="fp-btn sec" href="{{ retry }}">Gerar outro código</a>{% if camp %}<a class="fp-btn quiet" href="{{ path }}">Voltar para a campanha</a>{% endif %}</div>
+    {% elif key == 'vencido' %}
+      <h1 id="st-h" class="fg-title">O tempo para pagar acabou</h1>
+      <p>A página de pagamento venceu sem pagamento. Nada foi cobrado.</p>
+      <div class="fg-btns"><a class="fp-btn" href="{{ retry }}">Tentar de novo</a>{% if camp %}<a class="fp-btn quiet" href="{{ path }}">Voltar para a campanha</a>{% endif %}</div>
+    {% elif key == 'recusado' %}
+      <h1 id="st-h" class="fg-title">Pagamento recusado</h1>
+      <p>O banco recusou o pagamento. Nada foi cobrado. Tente outro cartão ou pague com Pix.</p>
+      <div class="fg-btns"><a class="fp-btn" href="{{ retry }}">Tentar de novo</a>{% if camp %}<a class="fp-btn quiet" href="{{ path }}">Voltar para a campanha</a>{% endif %}</div>
+    {% else %}
+      <h1 id="st-h" class="fg-title">Pagamento não concluído</h1>
+      <p>Você saiu da página da Stripe antes de pagar. Nada foi cobrado.</p>
+      <div class="fg-btns"><a class="fp-btn" href="{{ retry }}">Tentar de novo</a>{% if camp %}<a class="fp-btn quiet" href="{{ path }}">Voltar para a campanha</a>{% endif %}</div>
+    {% endif %}
+    {% if simulated and d.status in ('pending', 'awaiting') %}
+    <form class="fg-sim" method="post" action="{{ url_for('fund_give.simulate', token=d.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <p class="fp-fine">Homologação: nenhum pagamento é real.</p>
+      <div class="fg-btns"><button class="fp-btn sm" name="acao" value="pagar">Simular pagamento</button>
+        <button class="fp-btn sec sm" name="acao" value="vencer">Simular Pix vencido</button>
+        <button class="fp-btn quiet sm" name="acao" value="cancelar">Simular desistência</button></div>
+    </form>
+    {% endif %}
+  </section>
+  <p class="fp-payee">{{ ico('shield') }}<span>Quem recebe é a <b>{{ d.legal_name or d.church_name }}</b>, na conta dela na Stripe.</span></p>
+</div>
+{% endblock %}

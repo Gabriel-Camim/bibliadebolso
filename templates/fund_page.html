@@ -2,7 +2,8 @@
 {% from "_fund_wizard_ui.html" import ico %}
 {# Página pública da campanha (etapa 7). Segue final/campanha.html: capa, igreja, título, andamento com a barra por item do
    plano, Contribuir, plano de uso, história, novidades, quem organiza e o rodapé com a denúncia. A folha de contribuição
-   (etapa 8), as orações e os comentários (etapa 11) e o acompanhar (etapa 10) entram neste mesmo desenho depois. #}
+   (etapa 8) fica no espaço Contribuir (_fund_give_step1.html) e abre o passo 2 num <dialog> (_fund_give_step2.html); as
+   orações e os comentários (etapa 11) e o acompanhar (etapa 10) entram neste mesmo desenho depois. #}
 {% set c = camp %}
 {% block title %}{{ c.title }} · {{ c.g_name }}{% endblock %}
 {% block description %}{{ c.summary }}{% endblock %}
@@ -12,7 +13,8 @@
 {% if og_image %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% if pics.capa %}<meta property="og:image:alt" content="{{ pics.capa.alt_text }}">{% endif %}{% endif %}
 {% if not indexable %}<meta name="robots" content="noindex">{% endif %}
 {% if ld %}<script type="application/ld+json" nonce="{{ csp_nonce() }}">{{ ld|tojson }}</script>{% endif %}
-<script defer src="{{ url_for('static', filename='fund_page.js') }}"></script>{% endblock %}
+<script defer src="{{ url_for('static', filename='fund_page.js') }}"></script>
+{% if give.can %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}"><script defer src="{{ url_for('static', filename='fund_give.js') }}"></script>{% endif %}{% endblock %}
 {% block content %}
 {% set shareable = c.status in ('aberta', 'pausada', 'encerrada', 'concluida', 'agendada') %}
 <div class="fp">
@@ -67,8 +69,12 @@
       {% if mode != 'limited' %}
       <section class="fp-give fp-box" id="contribuir" aria-labelledby="give-h">
         <h2 id="give-h">Contribuir</h2>
+        {% if give.can %}{% include "_fund_give_step1.html" %}
+        {% else %}
         <button class="fp-btn block" type="button" disabled aria-describedby="give-why">{{ ico('heart') }}Contribuir</button>
         <p class="fp-fine" id="give-why">{{ give_text }}</p>
+        {% if give.minor and shareable %}<div class="fp-acts"><button class="fp-btn sec sm" type="button" data-share-sheet data-tag-source data-kind="Campanha" data-url="{{ path }}" data-title="{{ share.title }}" data-text="{{ share.text }}" data-message="{{ share.message }}">{{ ico('share') }}Compartilhar</button></div>{% endif %}
+        {% endif %}
         <p class="fp-payee">{{ ico('shield') }}<span>Quem recebe é a <b>{{ legal }}</b>, na conta dela na Stripe. <a href="#organiza">Quem organiza</a></span></p>
       </section>
       {% endif %}
@@ -136,5 +142,13 @@
       </footer>
     </div>
   </article>
+  {% if give.can %}
+  <div class="fp-dock" data-give-dock><p><b class="num">{{ prog.raised_text }}</b><small>de {{ prog.goal_text }}{% if left %} · {{ left|lower }}{% endif %}</small></p>
+    <a class="fp-btn" href="#contribuir">Contribuir</a></div>
+  <dialog class="fp-sheet" data-give-dialog aria-labelledby="s2-h">
+    {% set gp, ge, gg, gs, in_dialog = give_person, {}, {}, give, True %}
+    {% include "_fund_give_step2.html" %}
+  </dialog>
+  {% endif %}
 </div>
 {% endblock %}

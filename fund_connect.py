@@ -187,7 +187,7 @@ def stripe_ready(row, mode="direta"):
 
 
 def charge_mode(acc, campaign=None):
-    """O modo de cobrança: o da campanha, quando ela tiver um (etapas seguintes), senão o da igreja."""
+    """O modo de cobrança: o da campanha, quando ela tiver um (fund_campaigns.charge_mode, etapa 8), senão o da igreja."""
     chosen = (campaign or {}).get("charge_mode") if campaign else None
     return chosen if chosen in MODES else (acc or {}).get("charge_mode") or "direta"
 
@@ -848,6 +848,9 @@ def _signed_event():
 def _apply_event(db, event, row):
     """Dentro da transação. Devolve (nota, mudança para avisar)."""
     kind, obj, stamp = event["type"], event["data"]["object"], event["created"]
+    import fund_give
+    if kind in fund_give.CHECKOUT_EVENTS:      # contribuição (etapa 8): vale mesmo com a conta aposentada, o pagamento já aconteceu
+        return fund_give.on_connect_event(db, event), ("recibo", None)
     if row["retired"]:
         return "conta aposentada", None
     if kind == "account.updated":
@@ -895,6 +898,12 @@ def webhook():
         mail_owner(db, row["group_id"], "A conta da igreja na Stripe foi desconectada da Bíblia de Bolso",
                    ["A autorização da Bíblia de Bolso na conta da igreja na Stripe foi retirada. As contribuições não chegam a essa conta. "
                     "Se não foi a igreja que fez isso, abra a página da arrecadação e cadastre a conta de novo."])
+    elif change and change[0] == "recibo":
+        import fund_give
+        try:
+            fund_give.flush_receipts(db)
+        except Exception:          # e-mail nunca faz a Stripe repetir o evento
+            current_app.logger.warning("Falha ao enviar os recibos das contribuições.")
     elif change:
         _after_change(db, row["group_id"], change)
     return "", 204
@@ -1035,6 +1044,9 @@ def _decide(db, user, gid, form):
         if action == "aprovar" and now_acc and now_acc["requested"] != seen:
             return "A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", False
         return "Este pedido já tinha mudado de situação. Confira de novo.", False
+    if action == "suspender":       # etapa 8: as sessões de pagamento abertas da igreja expiram na Stripe
+        import fund_give
+        fund_give.expire_open(db, group_id=gid)
     _decision_mail(db, gid, action, reason)
     return DECIDED_TEXT[action], True
 

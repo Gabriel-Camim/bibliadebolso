@@ -861,6 +861,12 @@ def _process_event(db, event, prepared):
     stamp = event["created"]
     amount = None
     order_id = None
+    # Contribuições das campanhas no modo "cobrança com destino" (as de cobrança direta chegam pelo webhook Connect).
+    if kind.startswith("checkout.session.") and (obj.get("metadata") or {}).get("fund_donation"):
+        import fund_give
+        if kind in fund_give.CHECKOUT_EVENTS:
+            fund_give.on_platform_session(db, obj, kind, stamp)
+        return
     # Pedidos da loja (Bíblia NFC) usam a mesma conta Stripe, mas outra tabela.
     if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
             and (obj.get("metadata") or {}).get("donation"):
@@ -991,6 +997,11 @@ def webhook():
         shop.flush_emails()
     except Exception:  # e-mail nunca deve fazer a Stripe repetir o evento
         current_app.logger.warning("Falha ao enviar e-mails de pedidos da loja.")
+    try:
+        import fund_give
+        fund_give.flush_receipts(db)
+    except Exception:
+        current_app.logger.warning("Falha ao enviar os recibos das contribuições.")
     return "", 204
 
 

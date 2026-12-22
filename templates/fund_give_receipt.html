@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Recibo imprimível de uma contribuição confirmada (etapa 8). Mesmo conteúdo do e-mail de recibo. O endereço tem o código
+   secreto da contribuição; a página não vai para buscadores. "Imprimir" usa data-print do site.js. #}
+{% block title %}Recibo {{ d.receipt_no }} · Bíblia de Bolso{% endblock %}
+{% block head %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">{% endblock %}
+{% block content %}
+<div class="fp fg-page fg-receipt">
+  <a class="fp-crumb fg-noprint" href="{{ url_for('fund_give.status', token=d.id) }}">{{ ico('back') }}Voltar</a>
+  <section class="fp-box fg-box" aria-labelledby="rc-h">
+    <h1 id="rc-h" class="fg-title">Recibo de contribuição</h1>
+    <p class="fg-receipt-no">{{ d.receipt_no }}</p>
+    <dl class="fp-kv">
+      <div><dt>Valor</dt><dd class="num">{{ money(d.total_cents) }}{% if d.cover_cents %}<small>Inclui {{ money(d.cover_cents) }} somados para cobrir as taxas.</small>{% endif %}</dd></div>
+      <div><dt>Data e hora</dt><dd>{{ when(d.paid_at) }} (horário de Brasília)</dd></div>
+      <div><dt>Campanha</dt><dd>{{ d.campaign_title }}</dd></div>
+      <div><dt>Quem recebe</dt><dd>{{ d.legal_name or d.church_name }}{% if cnpj %}<small>CNPJ {{ cnpj }} · {{ d.church_name }}</small>{% endif %}</dd></div>
+      <div><dt>Meio de pagamento</dt><dd>{{ 'Pix' if d.method == 'pix' else 'Cartão de crédito' }}</dd></div>
+      <div><dt>Taxa da Bíblia de Bolso</dt><dd class="num">{{ money(d.fee_cents) }}, incluída no valor<small>A tarifa do meio de pagamento é descontada da igreja.</small></dd></div>
+      {% if d.refunded_cents %}<div><dt>Devolvido</dt><dd class="num">{{ money(d.refunded_cents) }}</dd></div>{% endif %}
+    </dl>
+    <p class="fp-fine">{{ tax_note }}</p>
+    <div class="fg-btns fg-noprint"><button class="fp-btn sec" type="button" data-print>{{ ico('printer') }}Imprimir</button>
+      {% if camp %}<a class="fp-btn quiet" href="{{ path }}">Acompanhar a campanha</a>{% endif %}</div>
+  </section>
+</div>
+{% endblock %}
