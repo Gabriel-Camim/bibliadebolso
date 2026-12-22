@@ -759,3 +759,67 @@ class CardHighlightTest(TestCase):
             from core import get_db
             last = get_db().execute("SELECT detail FROM site_events WHERE kind='card_text' ORDER BY id DESC LIMIT 1").fetchone()[0]
             self.assertEqual(last, kept)
+
+
+class CardPassageTest(TestCase):
+    """Fase 3: trecho de até 4 versículos seguidos e os formatos Tela do celular e Telão."""
+
+    BROWSER = {"User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"}
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "trecho.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        self.client = self.app.test_client()
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        self.addCleanup(self.ctx.pop)
+
+    def test_passage_joins_up_to_four_verses_of_the_same_chapter(self):
+        first = verse_card.card_verse(PSALM_23_1)
+        passage = verse_card.card_passage(PSALM_23_1, PSALM_23_1 + 3)
+        self.assertTrue(passage["text"].startswith(first["text"]))
+        self.assertIn("–", passage["reference"])
+        self.assertEqual(passage["ate"], PSALM_23_1 + 3)
+        # pedir mais de 4 para no quarto; pedir para trás ou lixo dá o versículo sozinho
+        self.assertEqual(verse_card.card_passage(PSALM_23_1, PSALM_23_1 + 9)["ate"], PSALM_23_1 + 3)
+        self.assertEqual(verse_card.card_passage(PSALM_23_1, PSALM_23_1 - 1), first)
+        self.assertEqual(verse_card.card_passage(PSALM_23_1, "abc"), first)
+        self.assertEqual(len(verse_card.following_verses(PSALM_23_1)), verse_card.MAX_TRECHO - 1)
+
+    def test_passage_never_crosses_into_the_next_chapter(self):
+        first = verse_card.card_verse(PSALM_23_1)
+        last = PSALM_23_1
+        while True:
+            nxt = verse_card.card_verse(last + 1)
+            if nxt is None or nxt["chapter"] != first["chapter"] or nxt["book_code"] != first["book_code"]:
+                break
+            last += 1
+        self.assertEqual(verse_card.following_verses(last), [])
+        self.assertEqual(verse_card.card_passage(last, last + 3)["id"], last)
+        self.assertNotIn("ate", verse_card.card_passage(last, last + 3))
+
+    def test_passage_recipe_page_and_image(self):
+        html = self.client.get(f"/cartao/{PSALM_23_1}?ate={PSALM_23_1 + 2}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn('data-card-tab="trecho"', html)
+        self.assertIn(f'data-ate="{PSALM_23_1 + 2}"', html)
+        code = re.search(r'data-code="([A-Z0-9]{5})"', html).group(1)
+        spec, verse = verse_card.recipe(code)
+        self.assertEqual(spec["ate"], PSALM_23_1 + 2)
+        self.assertIn("–", verse["reference"])
+        image = self.client.get(f"/c/{code}.png?parte=1", headers=self.BROWSER)
+        self.assertEqual(image.status_code, 200)
+        received = self.client.get(f"/c/{code}", headers=self.BROWSER).get_data(as_text=True)
+        self.assertIn(f"ate={PSALM_23_1 + 2}", received)
+        # o versículo sozinho continua com a receita de antes
+        self.assertEqual(verse_card.recipe_code(PSALM_23_1, "pergaminho", "retrato"),
+                         verse_card.recipe_code(PSALM_23_1, "pergaminho", "retrato", None, PSALM_23_1))
+
+    def test_new_formats_draw_at_their_size(self):
+        verse = verse_card.card_verse(PSALM_23_1)
+        for formato, size in (("tela", (1080, 2340)), ("telao", (1920, 1080))):
+            for estilo in ("pergaminho", "aurora-1"):
+                picture = Image.open(BytesIO(verse_card.render(verse, estilo, formato, 1, "ABCDE")))
+                self.assertEqual(picture.size, size)
+            response = self.client.get(f"/cartao/{PSALM_23_1}.png?estilo=noite&formato={formato}")
+            self.assertEqual(Image.open(BytesIO(response.data)).size, size)

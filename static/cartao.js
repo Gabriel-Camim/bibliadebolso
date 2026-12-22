@@ -22,10 +22,11 @@
                  code: root.dataset.code || "", ext: root.dataset.ext || "png",
                  letra: root.dataset.letra || "classica", tamanho: Number(root.dataset.tamanho) || 0, alinhar: root.dataset.alinhar || "centro",
                  cor: root.dataset.cor || "auto", marca: root.dataset.marca || "dourado",
-                 destaque: (root.dataset.destaque || "").split(",").filter(Boolean).map(Number), assinatura: root.dataset.assinatura || ""};
+                 destaque: (root.dataset.destaque || "").split(",").filter(Boolean).map(Number), assinatura: root.dataset.assinatura || "",
+                 ate: root.dataset.ate || ""};
   const DEFAULTS = {estilo: "pergaminho", formato: "retrato", letra: "classica", tamanho: 0, alinhar: "centro", cor: "auto",
-                    marca: "dourado", destaque: "", assinatura: ""};
-  const FIELDS = ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "destaque", "marca", "assinatura"];
+                    marca: "dourado", destaque: "", assinatura: "", ate: ""};
+  const FIELDS = ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "destaque", "marca", "assinatura", "ate"];
   const value = key => key === "destaque" ? state.destaque.join(",") : String(state[key]);
   const choice = () => FIELDS.map(value).join("|");
   const variation = root.querySelector("[data-card-variation]");
@@ -62,7 +63,7 @@
         headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()},
         body: JSON.stringify({verso: share.dataset.verse, estilo: state.estilo, formato: state.formato,
                               letra: state.letra, tamanho: state.tamanho, alinhar: state.alinhar, cor: state.cor,
-                              destaque: state.destaque, marca: state.marca, assinatura: state.assinatura})});
+                              destaque: state.destaque, marca: state.marca, assinatura: state.assinatura, ate: state.ate})});
       if (!res.ok) return null;
       const data = await res.json();
       const found = {codigo: data.codigo, partes: Number(data.partes) || 1, cores: data.cores || [], escondidas: data.escondidas || [],
@@ -365,7 +366,9 @@
       else if (event.key === "End") { event.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
     });
   });
-  if (tabs.length) selectTab(tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
+  // #trecho (a aba Trecho recarrega a página com o novo texto) abre direto na aba certa.
+  const fromHash = tabs.find(tab => location.hash === "#" + tab.dataset.cardTab);
+  if (tabs.length) selectTab(fromHash || tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0]);
 
   partsList.addEventListener("click", event => {
     const link = event.target.closest("[data-card-part]");

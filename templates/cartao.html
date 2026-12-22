@@ -16,7 +16,7 @@
      data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
      data-variacoes="{{ variacoes }}" data-letra="{{ opts.letra }}" data-tamanho="{{ opts.tamanho }}" data-alinhar="{{ opts.alinhar }}"
      data-cor="{{ opts.cor }}" data-marca="{{ opts.marca }}" data-destaque="{{ opts.destaque|join(',') }}" data-assinatura="{{ opts.assinatura }}"
-     data-max-destaques="{{ max_destaques }}">
+     data-max-destaques="{{ max_destaques }}" data-ate="{{ ate or '' }}">
   <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
@@ -43,6 +43,7 @@
       <button type="button" role="tab" id="cg-tab-texto" aria-controls="cg-panel-texto" aria-selected="false" tabindex="-1" data-card-tab="texto">Texto</button>
       <button type="button" role="tab" id="cg-tab-fundo" aria-controls="cg-panel-fundo" aria-selected="true" data-card-tab="fundo">Fundo</button>
       <button type="button" role="tab" id="cg-tab-formato" aria-controls="cg-panel-formato" aria-selected="false" tabindex="-1" data-card-tab="formato">Formato</button>
+      <button type="button" role="tab" id="cg-tab-trecho" aria-controls="cg-panel-trecho" aria-selected="false" tabindex="-1" data-card-tab="trecho">Trecho</button>
     </div>
     <section class="cg-panel cg-styles cg-text" id="cg-panel-texto" role="tabpanel" aria-labelledby="cg-tab-texto" aria-label="Texto do cartão" data-card-panel="texto">
       <p class="cg-note cg-text-lead">O texto vem da Bíblia do site e não pode ser digitado. Você escolhe como ele aparece.</p>
@@ -139,6 +140,24 @@
       </ul>
     </nav>
 
+    <section class="cg-panel cg-styles cg-trecho" id="cg-panel-trecho" role="tabpanel" aria-labelledby="cg-tab-trecho" aria-label="Trecho do cartão" data-card-panel="trecho">
+      <p class="cg-styles-label">{{ verse.book }} {{ verse.chapter }} · até {{ max_trecho }} versículos seguidos</p>
+      {% if following %}
+      <ol class="cg-passage">
+        <li><span class="cg-vn">{{ verse.start_verse or verse.verse }}</span> {{ first_text }}</li>
+        {% for f in following %}<li class="{{ 'is-in' if ate and f.id <= ate else '' }}"><span class="cg-vn">{{ f.verse }}</span> {{ f.text }}</li>{% endfor %}
+      </ol>
+      <ul>
+        <li><a href="{{ link(ate=None, destaque=None, marca=None) }}#trecho" rel="nofollow" {% if not ate %}aria-current="true"{% endif %}>Só o versículo {{ verse.start_verse or verse.verse }}</a></li>
+        {% for f in following %}
+        <li><a href="{{ link(ate=f.id, destaque=None, marca=None) }}#trecho" rel="nofollow" {% if ate == f.id %}aria-current="true"{% endif %}>Do {{ verse.start_verse or verse.verse }} ao {{ f.verse }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-note">Quando não cabe com letra boa de ler, o site faz mais de um cartão (1 de 2, 2 de 2), que vão juntos quando você compartilha.</p>
+      {% else %}
+      <p class="cg-note">Este é o último versículo do capítulo, então o cartão fica só com ele.</p>
+      {% endif %}
+    </section>
   </section>
 
   <div class="cg-side">
