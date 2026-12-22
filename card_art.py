@@ -17,6 +17,7 @@ import hashlib
 import html
 import os
 import re
+import threading
 import time
 from io import BytesIO
 from pathlib import Path
@@ -245,7 +246,9 @@ def image_bytes(art_id):
         return path.read_bytes()
     data = object_store.get(f"{int(art_id)}.jpg")
     if data:
-        path.write_bytes(data)
+        tmp = path.with_suffix(f".{threading.get_ident()}.part")
+        tmp.write_bytes(data)
+        tmp.replace(path)
     return data
 
 
@@ -286,7 +289,9 @@ def import_candidates(source, term, limit=POR_BUSCA, fetch=None, download=None):
                 db.execute("DELETE FROM card_art WHERE id=?", (art_id,))
             failed += 1
             continue
-        _local(art_id).write_bytes(data)
+        tmp = _local(art_id).with_suffix(f".{threading.get_ident()}.part")
+        tmp.write_bytes(data)
+        tmp.replace(_local(art_id))
         made += 1
     if failed and not made:
         return 0, skipped, "não consegui guardar as artes no armazenamento (R2); tente de novo daqui a pouco"
@@ -417,7 +422,9 @@ def _mini(art_id, data, width=480):
         image.thumbnail((width, width * 2))
         out = BytesIO()
         image.convert("RGB").save(out, "JPEG", quality=80)
-    path.write_bytes(out.getvalue())
+    tmp = path.with_suffix(f".{threading.get_ident()}.part")     # nunca deixa um arquivo pela metade à vista
+    tmp.write_bytes(out.getvalue())
+    tmp.replace(path)
     return out.getvalue()
 
 
