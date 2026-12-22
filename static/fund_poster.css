@@ -1,0 +1,57 @@
+/* Cartaz da campanha (A4 em pé) e telão do culto (16:9). Sempre nas cores do dia de site.css: o papel e o projetor pedem
+   fundo claro. Na impressão some a barra de ferramentas e a folha ocupa a página inteira. */
+@font-face {font-family:Baskervville;src:url(fonts/Baskervville.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:"DM Sans";src:url(fonts/DM-Sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root {--bg:#eee6d0;--surface:#fffdf6;--ink:#1f2a22;--ink-2:#3a463b;--muted:#5d6455;--line:#ddd5bc;--accent:#2e4a3a;--gold-ink:#7b5419;--focus:#b07a2a;
+  --sans:"DM Sans","Segoe UI",system-ui,sans-serif;--serif:Baskervville,"Palatino Linotype",Georgia,serif;color-scheme:light}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1, p {margin:0}
+:focus-visible {outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+svg {flex:none}
+
+.pp-tools {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem;width:min(1120px,100% - 2rem);margin:0 auto;padding:.75rem 0}
+.pp-tools a, .pp-tools button {display:inline-flex;align-items:center;gap:.375rem;min-height:44px;padding:0 .75rem;border-radius:12px;color:var(--ink);
+  font:500 .9375rem/1 var(--sans);text-decoration:none}
+.pp-tools button {border:1px solid var(--accent);background:var(--accent);color:#fbf6e8;font-weight:600;cursor:pointer;padding:0 1rem}
+.pp-seg {display:inline-flex;padding:3px;border-radius:12px;background:#ede4cb;gap:2px}
+.pp-seg a[aria-current] {background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.12);font-weight:600}
+
+.pp-sheet {display:grid;gap:6mm;margin:0 auto 2rem;background:var(--surface);box-shadow:0 2px 4px rgba(48,40,20,.08),0 26px 56px -24px rgba(72,52,18,.4)}
+.pp-photo {display:block;width:100%;object-fit:cover;border-radius:6mm;background:#ede4cb}
+.pp-church {font-weight:600;color:var(--gold-ink)}
+.pp-sheet h1 {font:500 clamp(2rem,6vw,3.25rem)/1.05 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.pp-lede {color:var(--ink-2);font-size:1.25rem;line-height:1.4}
+.pp-goal {font-size:1.25rem}
+.pp-text {display:grid;gap:4mm;align-content:start}
+.pp-qr {display:grid;gap:3mm;justify-items:center;text-align:center}
+.pp-qr svg {width:100%;max-width:62mm;height:auto}
+.pp-qr p {max-width:80mm;line-height:1.35}
+.pp-url {font:600 1rem/1.2 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);word-break:break-all}
+.pp-foot {font-size:.875rem;color:var(--muted);border-top:1px solid var(--line);padding-top:4mm}
+
+/* A4 em pé: foto, texto, QR */
+.pp-a4 .pp-sheet {width:min(210mm,100% - 1rem);aspect-ratio:210/297;padding:14mm;grid-template-rows:auto auto 1fr auto;align-content:start}
+.pp-a4 .pp-photo {aspect-ratio:4/3;max-height:105mm}
+.pp-a4 .pp-qr {align-self:center}
+
+/* telão 16:9: texto à esquerda, QR à direita */
+.pp-wide .pp-sheet {width:min(1280px,100% - 1rem);aspect-ratio:16/9;padding:4%;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr auto;column-gap:5%}
+.pp-wide .pp-photo {grid-column:1;grid-row:1;aspect-ratio:16/9;max-height:42vh}
+.pp-wide .pp-text {grid-column:1;grid-row:2}
+.pp-wide .pp-qr {grid-column:2;grid-row:1/span 2;align-self:center}
+.pp-wide .pp-qr svg {max-width:min(100%,58vh)}
+.pp-wide .pp-foot {grid-column:1/-1}
+.pp-wide:not(:has(.pp-photo)) .pp-text {grid-row:1/span 2;align-self:center}
+@media (max-width:40rem) {.pp-wide .pp-sheet {aspect-ratio:auto;grid-template-columns:1fr}.pp-wide .pp-photo,.pp-wide .pp-text,.pp-wide .pp-qr {grid-column:1;grid-row:auto}}
+
+@page {size:A4 portrait;margin:0}
+@page wide {size:A4 landscape;margin:0}
+.pp-wide .pp-sheet {page:wide}
+@media print {
+  body {background:#fff}
+  .pp-tools {display:none}
+  .pp-sheet {box-shadow:none;margin:0;width:100%}
+  .pp-a4 .pp-sheet {width:210mm;height:297mm;aspect-ratio:auto}
+  .pp-wide .pp-sheet {width:297mm;height:167mm;aspect-ratio:auto}
+}
