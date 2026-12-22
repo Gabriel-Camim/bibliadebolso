@@ -115,14 +115,14 @@ THEMES = (
       ("JHN", 14, 16), ("JHN", 14, 17), ("JHN", 14, 26), ("ROM", 8, 26), ("GAL", 5, 22), ("GAL", 5, 23),
       ("1CO", 12, 4), ("1CO", 12, 7), ("EZK", 36, 26))),
     ("corpus-christi", "Versículos para Corpus Christi", "Eu sou o pão da vida.",
-     "Em Corpus Christi a Igreja Católica celebra a Eucaristia, o Corpo e o Sangue de Cristo. "
-     "Estas passagens falam do pão da vida e da última ceia, para meditar antes da missa e ao longo do dia.",
+     "Celebrado desde o século XIII, Corpus Christi lembra a última ceia, quando Jesus partiu o pão e deu o cálice. "
+     "Estas passagens falam do pão da vida e da ceia, para meditar ao longo do dia.",
      (("JHN", 6, 35), ("JHN", 6, 51), ("JHN", 6, 54), ("JHN", 6, 56), ("MAT", 26, 26), ("LUK", 22, 19),
       ("LUK", 22, 20), ("1CO", 11, 23), ("1CO", 11, 24), ("1CO", 11, 25), ("1CO", 11, 26), ("1CO", 10, 16),
       ("1CO", 10, 17), ("LUK", 24, 30), ("LUK", 24, 31))),
     ("dia-do-pastor", "Versículos para o Dia do Pastor", "Pastores segundo o meu coração.",
-     "No segundo domingo de junho o Brasil celebra o Dia Nacional da Pastora e do Pastor Evangélico. "
-     "Estas passagens falam do chamado de cuidar do rebanho e da gratidão por quem anuncia a Palavra, para escrever num cartão ou ler no culto.",
+     "No segundo domingo de junho o Brasil celebra quem cuida de uma comunidade e anuncia a Palavra. "
+     "Estas passagens falam do chamado de cuidar do rebanho e da gratidão por quem ensina, para escrever num cartão ou ler junto.",
      (("JER", 3, 15), ("ISA", 52, 7), ("JHN", 10, 11), ("JHN", 21, 17), ("ACT", 20, 28), ("ROM", 10, 15),
       ("1CO", 15, 58), ("1TH", 5, 12), ("1TH", 5, 13), ("1TI", 5, 17), ("HEB", 13, 7), ("1PE", 5, 1),
       ("1PE", 5, 2), ("1PE", 5, 3), ("1PE", 5, 4))),
