@@ -1801,7 +1801,7 @@ def scheduled_tasks():
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
-        result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
+        result["relatorio"] = notify.send_now(notify.report(get_db(), _live(), now=_brt_today()))[0]
         if result["relatorio"]:
             _mark_report_sent()
     return jsonify(result)

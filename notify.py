@@ -152,9 +152,9 @@ def _money(cents):
     return "R$ " + f"{cents / 100:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
-def report(db, live):
-    """Resumo do dia (fuso de São Paulo) para mandar ao dono."""
-    now = datetime.now(BRT)
+def report(db, live, now=None):
+    """Resumo do dia (fuso de São Paulo) para mandar ao dono. Às segundas, acrescenta as chegadas pela busca do Google."""
+    now = now.astimezone(BRT) if now else datetime.now(BRT)
     start = int(now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
     paid = db.execute("SELECT count(*), coalesce(sum(total),0) FROM shop_orders WHERE livemode=? AND paid_at>=?", (live, start)).fetchone()
     waiting = db.execute("SELECT count(*) FROM shop_orders WHERE livemode=? AND status IN ('paid','preparing')", (live,)).fetchone()[0]
@@ -168,7 +168,29 @@ def report(db, live):
     lines += [f"Estoque · {r['name']}: {r['stock']}" for r in stock]
     if reviews:
         lines.append(f"Avaliações para aprovar: {reviews}")
+    if now.weekday() == 0:          # segunda-feira: resumo semanal da busca
+        lines += search_lines(db, now)
     return "\n".join(lines)
+
+
+def search_lines(db, now):
+    """Linhas semanais: visitas vindas da busca do Google nos 7 dias completos (segunda a domingo), por grupo de página
+    de entrada e as 5 páginas que mais receberam gente. Se a consulta falhar, o relatório sai sem esta parte."""
+    import metrics
+    try:
+        data = metrics.search_arrivals(db, now.date())
+    except Exception as error:
+        current_app.logger.warning("Relatório: falha ao contar as visitas do Google (%s)", type(error).__name__)
+        return []
+    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({data['previous']} na semana anterior)",
+             "(1 visita = 1 pessoa num dia, contada na 1ª página que abriu; quem chegou pelo Google e volta outro dia "
+             "no mesmo navegador conta de novo)"]
+    if not data["visits"]:
+        return lines
+    lines += [f"{g['label']}: {g['visits']}" for g in data["groups"]]
+    lines.append("Páginas que mais receberam gente:")
+    lines += [f"· {p['name']}: {p['visits']}" for p in data["pages"]]
+    return lines
 
 
 def order_paid_text(order, low_stock_lines=()):
