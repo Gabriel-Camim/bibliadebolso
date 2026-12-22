@@ -35,7 +35,7 @@ def overview():
         sources=metrics.breakdown(db, "source", n), mediums=metrics.breakdown(db, "medium", n),
         devices=metrics.breakdown(db, "device", n), browsers=metrics.breakdown(db, "browser", n),
         systems=metrics.breakdown(db, "os", n), langs=metrics.breakdown(db, "lang", n),
-        campaigns=metrics.breakdown(db, "campaign", n))
+        campaigns=metrics.breakdown(db, "campaign", n), google=metrics.search_arrivals(db, metrics.today()))
 
 
 def _profile_rows(db, search, limit, offset):
