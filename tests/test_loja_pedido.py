@@ -52,8 +52,9 @@ class LojaPedidoTest(TestCase):
                     db.execute("INSERT INTO shop_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, str(value)))
 
     def place_order(self):
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", **ADDRESS)
+        buyer = self.owner
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", **ADDRESS)
         return self.query("SELECT id FROM shop_orders ORDER BY created DESC")[0][0]
 
     # ── prazo ──
@@ -84,9 +85,10 @@ class LojaPedidoTest(TestCase):
             self.assertEqual(shop.estimate(order), "16/12 a 18/12")
 
     def test_pickup_orders_have_no_window(self):
+        buyer = self.owner
         self.set(pickup_enabled=1)
-        self.post(self.guest, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
-        self.post(self.guest, "/loja/finalizar", **{**ADDRESS, "delivery": "retirada"})
+        self.post(buyer, "/loja/carrinho/adicionar", slug="biblia-nfc", qty=1)
+        self.post(buyer, "/loja/finalizar", **{**ADDRESS, "delivery": "retirada"})
         self.assertEqual(self.query("SELECT eta_prep,eta_min,eta_max FROM shop_orders"), [(0, 0, 0)])
 
     # ── FAQ e política ──

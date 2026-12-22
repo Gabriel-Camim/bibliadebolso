@@ -102,6 +102,7 @@
   function build(m) {
     const li = el("li", {className: "lv-msg" + (m.kind === "oracao" ? " lv-pray" : ""), id: "lm" + m.id});
     li.dataset.uid = m.uid;
+    li.dataset.lvMessage = m.id;
     if (m.kind === "oracao") {
       const card = el("div", {className: "lv-pray-card"}, el("small", {textContent: m.name + " pede oração"}), el("p", {textContent: m.body}));
       if (me && m.post) {
@@ -129,7 +130,12 @@
     while (list.children.length > 301) list.firstElementChild.remove();      // a tela não cresce sem fim num culto longo
     return added;
   }
-  const gone = ids => (ids || []).forEach(id => document.getElementById("lm" + id)?.remove());
+  const shown = () => Array.from(room.querySelectorAll("[data-lv-message]"));
+  const flags = () => Array.from(room.querySelectorAll("[data-lv-flag]"));
+  const gone = ids => {
+    const removed = new Set((ids || []).map(String));
+    if (removed.size) shown().forEach(node => { if (removed.has(node.dataset.lvMessage)) node.remove(); });
+  };
 
   const pin = room.querySelector("[data-lv-pin]");
   const why = room.querySelector("[data-lv-why]");
@@ -159,7 +165,7 @@
     if (document.hidden || asking) return;
     asking = true;
     try {
-      const r = await fetch(room.dataset.poll + "?depois=" + last, {credentials: "same-origin", headers: {"X-Requested-With": "fetch"}});
+      const r = await fetch(room.dataset.poll + "?depois=" + last + "&tela=" + [...new Set(shown().map(n => n.dataset.lvMessage))].join(",") + "&equipe=" + flags().map(n => n.dataset.lvFlag).join(","), {credentials: "same-origin", headers: {"X-Requested-With": "fetch"}});
       if (r.status === 404) { location.reload(); return; }
       if (r.ok) {
         const j = await r.json();
@@ -167,8 +173,10 @@
         const added = add(j.messages);
         last = Math.max(last, j.last || 0);
         gone(j.gone);
+        const withdrawn = new Set((j.gone_flags || []).map(String));
+        if (withdrawn.size) flags().forEach(n => { if (withdrawn.has(n.dataset.lvFlag)) n.remove(); });
         apply(j.state);
-        wait = Math.min(Math.max(parseInt(j.wait, 10) || 4000, 2000), 30000);
+        wait = live ? Math.min(Math.max(parseInt(j.wait, 10) || 4000, 2000), 30000) : 30000;
         if (added && stick) toEnd();
       } else { wait = 15000; }
     } catch { wait = 15000; }
@@ -176,12 +184,12 @@
     schedule();
   }
   function schedule() { clearTimeout(timer); timer = setTimeout(poll, wait); }
-  if (live) {
-    toEnd();
+  if (live || shown().length || flags().length) {
+    if (live) toEnd(); else wait = 30000;
     schedule();
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) { hiddenAt = Date.now(); clearTimeout(timer); return; }
-      if (hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) { location.reload(); return; }      // dormiu demais: a lista de apagadas não cobre
+      if (hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000) { location.reload(); return; }      // retoma a sala com dados atuais
       poll();
     });
   }

@@ -185,7 +185,7 @@ def _return_to(endpoint, message, destination, **params):
 
 def _start_session(user_id, version):
     """Uma troca de senha muda a versão e invalida sessões de senha mais antigas."""
-    accounts._renew_session()
+    accounts._renew_session(entering=True)
     session["user_id"] = user_id
     session.permanent = True
     session["password_version"] = version

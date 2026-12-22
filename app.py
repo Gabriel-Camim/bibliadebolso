@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 49
+SCHEMA_VERSION = 50
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -447,6 +447,7 @@ def create_app(config=None):
         verse, receipt = draw_verse(opened=False)
         saved, bookmarked = draw_marks(verse, receipt)
         return jsonify(text=verse["text"], reference=verse["reference"], verse_id=verse["id"],
+                       is_daily=verse["id"] == journey.daily_verse()["id"],
                        saved=saved, bookmarked=bookmarked, draw_token=receipt,
                        book=verse["book_code"], chapter=verse["chapter"], start_verse=verse["start_verse"],
                        bookmark_index_url=bookmark_index_url(verse),

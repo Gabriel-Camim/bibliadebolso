@@ -39,7 +39,7 @@ REPLAY_MAX = 200
 FLAGS_TO_HIDE = 3
 STALE = 6 * 3600            # ao vivo há mais de 6 h sem ninguém encerrar: encerra na próxima leitura
 WATCH_WINDOW = 90
-GONE_WINDOW = 900           # apagadas nos últimos 15 min vão em toda resposta (a aba que dormiu mais que isso recarrega)
+DISPLAY_MAX = 400           # chat (até 301 cartões) + aba de oração (40) por janela
 LIVES_PER_DAY = 10
 PRAYER_MAX = 300
 PRAYER_GAP = 300
@@ -50,9 +50,8 @@ LINK_RE = re.compile(r"(https?://|www\.|\b[\w-]+\.(com|net|org|br|io|ly|me|app|t
 social.UPLOAD_ENDPOINTS.update({"social.live_new", "social.live_edit"})        # a capa passa do limite padrão de 1 MiB
 
 _lock = threading.Lock()
-_snap = {}                  # (live_id, depois) -> (instante, resposta)
+_snap = {}                  # live_id -> (instante, contadores agregados); nunca inclui conteúdo
 _seen = {}                  # (live_id, user_id) -> instante da última gravação de "assistindo"
-_gate = {}                  # (live_id, user_id) -> (instante, pode assistir)
 
 
 def init(db):
@@ -80,6 +79,7 @@ def init(db):
             cleared INTEGER NOT NULL DEFAULT 0
         );
         CREATE INDEX IF NOT EXISTS live_messages_live ON live_messages(live_id, id);
+        CREATE INDEX IF NOT EXISTS live_prayer_legacy ON live_messages(id) WHERE kind='oracao' AND body!='';
         CREATE TABLE IF NOT EXISTS live_mutes (
             group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE, user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
             until INTEGER NOT NULL DEFAULT 0, by_user INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL,
@@ -103,6 +103,9 @@ def init(db):
     for column, ddl in (("hidden_at", "INTEGER"), ("flags", "INTEGER NOT NULL DEFAULT 0"), ("cleared", "INTEGER NOT NULL DEFAULT 0")):
         if column not in have:
             db.execute(f"ALTER TABLE live_messages ADD COLUMN {column} {ddl}")
+
+    # O texto privado existe apenas na publicação. Limpeza idempotente de cópias antigas.
+    db.execute("UPDATE live_messages SET body='' WHERE kind='oracao' AND body!=''")
 
 
 def _now():
@@ -232,8 +235,7 @@ def _open(db, live_id):
 def _forget(live_id):
     """Depois de qualquer escrita na sala, a próxima pergunta lê de novo (neste processo)."""
     with _lock:
-        for key in [k for k in _snap if k[0] == live_id]:
-            _snap.pop(key, None)
+        _snap.pop(live_id, None)
 
 
 # ───────── mudanças de estado
@@ -533,17 +535,31 @@ def live_edit(live_id):
             flash(str(problem))
             return render_template("live_form.html", grp=g, v=values, services=services, live=live, section="grupos", cover_hint=social.COVER_HINT), 400
         _forget(live_id)
-        with _lock:
-            for key in [k for k in _gate if k[0] == live_id]:
-                _gate.pop(key, None)
         flash("Transmissão atualizada.")
         return redirect(url_for("social.live_room", live_id=live_id), code=303)
     return render_template("live_form.html", grp=g, v=values, services=services, live=live, section="grupos", cover_hint=social.COVER_HINT)
 
 
 # ───────── a sala
-_MSG = """SELECT m.id, m.kind, m.body, m.post_id, m.user_id, m.created, m.flags, COALESCE(NULLIF(pr.display_name,''), u.name) AS name
-          FROM live_messages m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id"""
+# O pedido não é uma segunda publicação. A projeção só existe enquanto a
+# publicação canônica da mesma sala e autoria estiver visível para o leitor.
+_MSG_FROM = """ FROM live_messages m JOIN lives l ON l.id=m.live_id
+    JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id
+    LEFT JOIN posts p ON m.kind='oracao' AND p.id=m.post_id AND p.kind='oracao'
+                      AND p.group_id=l.group_id AND p.user_id=m.user_id
+    WHERE m.live_id=? AND m.deleted_by IS NULL
+      AND NOT EXISTS (SELECT 1 FROM user_blocks k WHERE (k.blocker_id=? AND k.blocked_id=m.user_id)
+                       OR (k.blocker_id=m.user_id AND k.blocked_id=?))
+      AND (m.kind!='oracao' OR (p.id IS NOT NULL AND p.hidden=0
+           AND EXISTS(SELECT 1 FROM groups g WHERE g.id=p.group_id AND g.hidden=0)
+           AND """ + friends.VISIBLE_SQL + """))"""
+_MSG_SELECT = """SELECT m.id, m.kind, CASE WHEN m.kind='oracao' THEN p.body ELSE m.body END AS body,
+    m.post_id, m.user_id, m.created, m.flags, COALESCE(NULLIF(pr.display_name,''), u.name) AS name"""
+
+
+def _scope(live_id, user):
+    uid = user["id"] if user else 0
+    return (live_id, uid, uid, *friends.visible_args(user))
 
 
 def _msg(row):
@@ -552,11 +568,13 @@ def _msg(row):
             "at": _clock(row["created"])}
 
 
-def _messages(db, live_id, after=0, limit=PAGE):
+def _messages(db, live_id, user, after=0, limit=PAGE):
+    query = _MSG_SELECT + _MSG_FROM + " AND m.hidden_at IS NULL"
+    args = _scope(live_id, user)
     if after:
-        rows = db.execute(_MSG + " WHERE m.live_id=? AND m.id>? AND m.hidden_at IS NULL ORDER BY m.id LIMIT ?", (live_id, after, limit)).fetchall()
+        rows = db.execute(query + " AND m.id>? ORDER BY m.id LIMIT ?", (*args, after, limit)).fetchall()
     else:
-        rows = list(reversed(db.execute(_MSG + " WHERE m.live_id=? AND m.hidden_at IS NULL ORDER BY m.id DESC LIMIT ?", (live_id, limit)).fetchall()))
+        rows = reversed(db.execute(query + " ORDER BY m.id DESC LIMIT ?", (*args, limit)).fetchall())
     return [_msg(r) for r in rows]
 
 
@@ -599,21 +617,22 @@ def live_room(live_id):
     counts = _counts(db, live_id)
     messages, prayers, muted, flagged, stats = [], [], [], [], None
     if allowed and (on or ended):
-        messages = _messages(db, live_id, limit=PAGE if on else REPLAY_MAX)
-        prayers = [dict(r) for r in db.execute("""SELECT m.id, m.body, m.post_id, m.created, COALESCE(NULLIF(pr.display_name,''), u.name) AS name,
-                                                         (SELECT count(*) FROM post_likes k WHERE k.post_id=m.post_id) AS prayed,
-                                                         EXISTS(SELECT 1 FROM post_likes k WHERE k.post_id=m.post_id AND k.user_id=?) AS mine
-                                                  FROM live_messages m JOIN users u ON u.id=m.user_id LEFT JOIN user_profiles pr ON pr.user_id=m.user_id
-                                                  JOIN posts p ON p.id=m.post_id AND p.hidden=0
-                                                  WHERE m.live_id=? AND m.kind='oracao' AND m.hidden_at IS NULL ORDER BY m.id DESC LIMIT 40""",
-                                               (user["id"] if user else 0, live_id))]
+        messages = _messages(db, live_id, user, limit=PAGE if on else REPLAY_MAX)
+        prayers = [dict(r) for r in db.execute(_MSG_SELECT + """,
+                (SELECT count(*) FROM post_likes k WHERE k.post_id=p.id) AS prayed,
+                EXISTS(SELECT 1 FROM post_likes k WHERE k.post_id=p.id AND k.user_id=?) AS mine"""
+                + _MSG_FROM + " AND m.kind='oracao' AND m.hidden_at IS NULL ORDER BY m.id DESC LIMIT 40",
+                (user["id"] if user else 0, *_scope(live_id, user)))]
     if "chat" in perms and (on or ended):
         muted = [dict(r) for r in db.execute("""SELECT x.user_id, x.until, COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM live_mutes x
                                                 JOIN users u ON u.id=x.user_id LEFT JOIN user_profiles pr ON pr.user_id=x.user_id
-                                                WHERE x.group_id=? AND (x.until=0 OR x.until>?) ORDER BY x.created DESC LIMIT 50""", (live["group_id"], now))]
-        flagged = [dict(r) for r in db.execute(_MSG + " WHERE m.live_id=? AND m.hidden_at IS NOT NULL AND m.deleted_by IS NULL ORDER BY m.id DESC LIMIT 20", (live_id,))]
+                                                WHERE x.group_id=? AND (x.until=0 OR x.until>?)
+                                                AND NOT EXISTS (SELECT 1 FROM user_blocks k WHERE (k.blocker_id=? AND k.blocked_id=x.user_id)
+                                                             OR (k.blocker_id=x.user_id AND k.blocked_id=?))
+                                                ORDER BY x.created DESC LIMIT 50""", (live["group_id"], now, user["id"], user["id"]))]
+        flagged = [dict(r) for r in db.execute(_MSG_SELECT + _MSG_FROM + " AND m.hidden_at IS NOT NULL ORDER BY m.id DESC LIMIT 20", _scope(live_id, user))]
     if ended and perms:
-        row = db.execute("""SELECT count(*) AS messages, sum(kind='oracao') AS prayers FROM live_messages WHERE live_id=? AND deleted_by IS NULL""", (live_id,)).fetchone()
+        row = db.execute("SELECT count(*) AS messages, sum(m.kind='oracao') AS prayers" + _MSG_FROM + " AND m.hidden_at IS NULL", _scope(live_id, user)).fetchone()
         stats = {"watched": counts["watched"], "messages": (row["messages"] or 0) - (row["prayers"] or 0), "prayers": row["prayers"] or 0, "amens": live["amens"]}
     can_write, why = _may_write(db, live, user, perms, viewer) if on and allowed else (False, "")
     tab = request.args.get("aba") if request.args.get("aba") in ("oracao", "sobre") else "conversa"
@@ -661,56 +680,69 @@ def _reply(ok, message="", live_id=None, status=200, anchor="conversa", **extra)
     return redirect(url_for("social.live_room", live_id=live_id, _anchor=anchor), code=303)
 
 
-def _snapshot(db, live_id, after):
-    """A resposta da pergunta periódica, igual para todos na sala: fica 2 s na memória por sala e por 'depois'."""
-    now = time.time()
-    key = (live_id, after)
+def _poll_counts(db, live_id):
+    now = time.monotonic()
     with _lock:
-        hit = _snap.get(key)
+        hit = _snap.get(live_id)
         if hit and now - hit[0] < 2:
             return hit[1]
-    live = _tick(db, _load(db, live_id))
     counts = _counts(db, live_id)
-    messages = _messages(db, live_id, after, POLL_MAX) if live["status"] == "ao_vivo" else []
-    gone = [r["id"] for r in db.execute("SELECT id FROM live_messages WHERE live_id=? AND hidden_at>? ORDER BY id DESC LIMIT 200", (live_id, _now() - GONE_WINDOW))]
-    data = {"messages": messages, "gone": gone, "last": messages[-1]["id"] if messages else after, "wait": _wait(counts["watching"]),
-            "state": {"status": live["status"], "pinned": live["pinned"], "slow": live["slow_seconds"], "chat_mode": live["chat_mode"],
-                      "amens": live["amens"], "watching": counts["watching"], "has_video": bool(live["video_ref"])}}
     with _lock:
         if len(_snap) > 2000:
             _snap.clear()
-        _snap[key] = (now, data)
-    return data
+        _snap[live_id] = (now, counts)
+    return counts
 
 
-def _may_watch(db, live_id, user):
-    """Porta da pergunta periódica: quem pode ler a conversa. Guardada 60 s por pessoa para a pergunta não custar consultas."""
-    key = (live_id, user["id"] if user else 0)
-    now = time.time()
-    with _lock:
-        hit = _gate.get(key)
-        if hit and now - hit[0] < 60:
-            return hit[1]
-    live = _load(db, live_id, user)
-    perms = staff.perms(db, live["group_id"], user)
-    viewer = _viewer(db, live, user)
-    ok = live["status"] != "cancelada" and not (live["group_privacy"] == "secreta" and not perms and not viewer["follows"]) and _allowed(live, viewer, perms, user)
-    with _lock:
-        if len(_gate) > 20000:
-            _gate.clear()
-        _gate[key] = (now, ok)
-    return ok
+def _withdrawn(db, live_id, user, ids, *, flagged=False):
+    if not ids:
+        return []
+    marks = ",".join("?" for _ in ids)
+    moderation = "IS NOT NULL" if flagged else "IS NULL"
+    rows = db.execute("SELECT m.id" + _MSG_FROM + f" AND m.hidden_at {moderation} AND m.id IN ({marks})",
+                      (*_scope(live_id, user), *ids))
+    return sorted(ids.difference(r["id"] for r in rows))
+
+
+def _snapshot(db, live, user, after, displayed, flagged, perms):
+    live_id = live["id"]
+    counts = _poll_counts(db, live_id)
+    messages = _messages(db, live_id, user, after, POLL_MAX) if live["status"] == "ao_vivo" else []
+    # Revalidar somente os cartões presentes na tela (inclusive na aba Oração).
+    # Nenhum ID de terceiros é enumerado na remoção; desaparecimento pode ter
+    # qualquer causa: bloqueio em outro dispositivo, moderação ou exclusão.
+    gone = _withdrawn(db, live_id, user, displayed)
+    gone_flags = _withdrawn(db, live_id, user, flagged, flagged=True) if "chat" in perms else sorted(flagged)
+    return {"messages": messages, "gone": gone, "gone_flags": gone_flags, "last": messages[-1]["id"] if messages else after, "wait": _wait(counts["watching"]),
+            "state": {"status": live["status"], "pinned": live["pinned"], "slow": live["slow_seconds"], "chat_mode": live["chat_mode"],
+                      "amens": live["amens"], "watching": counts["watching"], "has_video": bool(live["video_ref"])}}
+
+
+def _display_ids(raw, limit):
+    if not raw:
+        return set()
+    parts = raw.split(",")
+    if len(parts) > limit or any(not re.fullmatch(r"[0-9]{1,19}", x) for x in parts):
+        abort(400)
+    ids = {int(x) for x in parts}
+    if max(ids) > 2**63 - 1:
+        abort(400)
+    return ids
 
 
 @bp.get("/comunidade/ao-vivo/<int:live_id>/chat")
 def live_poll(live_id):
     gate()
     db = get_db()
-    user = current_user()
-    if not _may_watch(db, live_id, user):
+    live, user, perms, _, allowed = _open(db, live_id)
+    if not allowed or live["status"] == "cancelada":
         abort(404)
     after = max(0, request.args.get("depois", 0, type=int) or 0)
-    data = _snapshot(db, live_id, after)
+    if after > 2**63 - 1:
+        abort(400)
+    displayed = _display_ids(request.args.get("tela", str(after) if after else ""), DISPLAY_MAX)
+    flagged = _display_ids(request.args.get("equipe", ""), 20)
+    data = _snapshot(db, _tick(db, live), user, after, displayed, flagged, perms)
     if user and data["state"]["status"] == "ao_vivo":
         _mark_seen(db, live_id, user["id"])
     response = jsonify(data)
@@ -814,8 +846,8 @@ def live_pray(live_id):
         timeline.after_publish(db, cur.lastrowid, user, body, request.form, group, waiting)
         item = None
         if not waiting:
-            mid = db.execute("INSERT INTO live_messages(live_id,user_id,kind,body,post_id,created) VALUES(?,?,'oracao',?,?,?)",
-                             (live_id, user["id"], body, cur.lastrowid, now)).lastrowid
+            mid = db.execute("INSERT INTO live_messages(live_id,user_id,kind,body,post_id,created) VALUES(?,?,'oracao','',?,?)",
+                             (live_id, user["id"], cur.lastrowid, now)).lastrowid
             name = db.execute("SELECT COALESCE(NULLIF(pr.display_name,''), u.name) AS name FROM users u LEFT JOIN user_profiles pr ON pr.user_id=u.id WHERE u.id=?", (user["id"],)).fetchone()["name"]
             item = {"id": mid, "kind": "oracao", "body": body, "post": cur.lastrowid, "uid": user["id"], "name": name, "at": _clock(now)}
     _forget(live_id)
@@ -1004,7 +1036,9 @@ def live_flag(message_id):
     if row is None:
         abort(404)
     live, user, perms, viewer, allowed = _open(db, row["live_id"])
-    if not allowed:
+    visible = allowed and db.execute("SELECT m.id" + _MSG_FROM + " AND m.id=? AND m.hidden_at IS NULL",
+                                     (*_scope(live["id"], user), message_id)).fetchone()
+    if not visible:
         abort(404)
     if user["disabled"] or row["user_id"] == user["id"]:
         abort(403)

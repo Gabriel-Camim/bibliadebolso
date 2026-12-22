@@ -75,6 +75,30 @@ class ShopTest(TestCase):
         return self.guest.post("/webhooks/stripe", data=body, content_type="application/json",
                                headers={"Stripe-Signature": f"t={stamp},v1={sig}"}).status_code
 
+    def test_payment_retry_preserves_legacy_lookup_and_requires_account(self):
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        self.checkout(buyer)
+        [(order_id, uid)] = self.query("SELECT id,user_id FROM shop_orders")
+        self.assertEqual(uid, 3)
+        path = f"/loja/pedido/{order_id}"
+        self.stripe_calls.clear()
+        self.assertIn("Todos os seus pedidos ficam em", buyer.get(path).get_data(as_text=True))
+        self.assertIn("Acompanhar pedido", self.partner.get(path).get_data(as_text=True))
+        self.assertEqual(self.post(self.partner, path + "/pagar").status_code, 404)
+        with self.app.app_context():
+            db = get_db()
+            with db:
+                db.execute("UPDATE shop_orders SET user_id=NULL WHERE id=?", (order_id,))
+        self.assertEqual(self.guest.get(path).status_code, 200)
+        legacy = buyer.get(path).get_data(as_text=True)
+        self.assertIn("Acompanhar pedido", legacy)
+        self.assertNotIn("Todos os seus pedidos ficam em", legacy)
+        self.assertEqual(self.post(self.guest, path + "/pagar").status_code, 302)
+        self.assertEqual(self.stripe_calls, [])
+        self.assertEqual(self.post(buyer, path + "/pagar").status_code, 303)
+        self.assertEqual(len(self.stripe_calls), 1)
+
     def test_catalog_and_product_page(self):
         page = self.guest.get("/loja").get_data(as_text=True) if self.guest.get("/loja").status_code == 200 else ""
         response = self.guest.get("/loja", follow_redirects=True)
@@ -108,8 +132,9 @@ class ShopTest(TestCase):
         self.assertEqual(self.guest.get("/loja/frete?uf=XX").status_code, 400)
 
     def test_server_recomputes_totals_and_validates_address(self):
-        self.add(self.guest, 1)
-        bad = self.checkout(self.guest, cep="123")
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        bad = self.checkout(buyer, cep="123")
         # O erro volta na mesma página, com o que a pessoa digitou e o campo marcado.
         self.assertEqual(bad.status_code, 422)
         page = bad.get_data(as_text=True)
@@ -118,7 +143,7 @@ class ShopTest(TestCase):
         self.assertIn('aria-invalid="true"', page)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(0,)])
         # Um preço enviado pelo navegador é ignorado.
-        response = self.checkout(self.guest, total="1", price="1")
+        response = self.checkout(buyer, total="1", price="1")
         self.assertEqual(response.status_code, 303)
         self.assertTrue(response.headers["Location"].startswith("https://checkout.stripe.test/"))
         order = self.query("SELECT subtotal,shipping,total,status FROM shop_orders")[0]
@@ -131,8 +156,9 @@ class ShopTest(TestCase):
         self.assertTrue(fields["metadata[shop_order]"])
 
     def test_stripe_payment_marks_paid_creates_nfc_and_reduces_stock(self):
-        self.add(self.guest, 2)
-        self.checkout(self.guest)
+        buyer = self.client_for(3)
+        self.add(buyer, 2)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
         self.assertEqual(self.webhook("evt_1", "checkout.session.completed", obj), 204)
@@ -142,25 +168,26 @@ class ShopTest(TestCase):
         self.assertEqual(self.query("SELECT count(*) FROM shop_nfc"), [(2,)])
 
     def test_payment_is_only_stripe_and_the_owner_still_runs_the_order(self):
-        self.add(self.guest, 1)
-        checkout = self.guest.get("/loja/finalizar").get_data(as_text=True)
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        checkout = buyer.get("/loja/finalizar").get_data(as_text=True)
         self.assertNotIn("PIX manual", checkout)
         self.assertNotIn("pela Stripe", checkout)
         self.assertIn("Cartão ou PIX", checkout)
-        response = self.checkout(self.guest, method="pix")        # um pedido antigo de PIX manual no formulário não vale mais
+        response = self.checkout(buyer, method="pix")        # um pedido antigo de PIX manual no formulário não vale mais
         self.assertEqual(response.status_code, 303)
         self.assertTrue(response.headers["Location"].startswith("https://checkout.stripe.test/"))
         order = self.query("SELECT id,pix_discount,total,status FROM shop_orders")[0]
         self.assertEqual(order[1:], (0, 4990 + 1490, "pending"))
         # Só o dono mexe no pedido.
-        self.assertEqual(self.post(self.guest, f"/ademir/loja/pedidos/{order[0]}", action="pago").status_code in (302, 303, 403, 404), True)
+        self.assertEqual(self.post(buyer, f"/ademir/loja/pedidos/{order[0]}", action="pago").status_code in (302, 303, 403, 404), True)
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("pending",)])
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="pago")
         self.assertEqual(self.query("SELECT status FROM shop_orders"), [("paid",)])
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="enviar", carrier="Correios", tracking="ab123456789br")
         row = self.query("SELECT status,tracking FROM shop_orders")[0]
         self.assertEqual(row, ("shipped", "AB123456789BR"))
-        page = self.guest.get(f"/loja/pedido/{order[0]}").get_data(as_text=True)
+        page = buyer.get(f"/loja/pedido/{order[0]}").get_data(as_text=True)
         self.assertIn("rastreamento.correios.com.br", page)
 
     def test_quantity_stepper_cart_button_and_more_than_three_units(self):
@@ -224,29 +251,31 @@ class ShopTest(TestCase):
         self.assertEqual(self.guest.get("/n/NAOEXISTE").status_code, 302)
 
     def test_review_requires_shipped_order_and_owner_approval(self):
-        self.add(self.guest, 1)
-        self.checkout(self.guest, method="pix")
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        self.checkout(buyer, method="pix")
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
-        self.assertEqual(self.post(self.guest, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito!!").status_code, 404)
+        self.assertEqual(self.post(buyer, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito!!").status_code, 404)
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="enviar", carrier="Correios", tracking="AA1")
-        self.post(self.guest, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito, chegou rápido!")
-        self.assertNotIn("compra verificada", self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
+        self.post(buyer, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito, chegou rápido!")
+        self.assertNotIn("compra verificada", buyer.get("/loja/biblia-nfc").get_data(as_text=True))
         review_id = self.query("SELECT id FROM shop_reviews")[0][0]
         self.post(self.owner, "/ademir/loja/avaliacoes", id=review_id, action="aprovar")
-        self.assertIn("compra verificada", self.guest.get("/loja/biblia-nfc").get_data(as_text=True))
+        self.assertIn("compra verificada", buyer.get("/loja/biblia-nfc").get_data(as_text=True))
 
 
     def test_review_of_a_product_removed_from_the_shop_is_explained(self):
-        self.add(self.guest, 1)
-        self.checkout(self.guest, method="pix")
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        self.checkout(buyer, method="pix")
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="pago")
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="enviar", carrier="Correios", tracking="AA1")
         with self.app.app_context():
             with get_db() as db:
                 db.execute("DELETE FROM shop_products")
-        response = self.post(self.guest, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito, chegou rápido!")
+        response = self.post(buyer, f"/loja/pedido/{order_id}/avaliar", rating=5, body="Muito bonito, chegou rápido!")
         self.assertEqual(response.status_code, 303)
         self.assertEqual(self.query("SELECT count(*) FROM shop_reviews"), [(0,)])
 
@@ -266,12 +295,13 @@ class ShopTest(TestCase):
             shop._cep_cache.update(saved)
 
     def test_shop_coupon_and_affiliate_commission(self):
+        buyer = self.client_for(3)
         self.post(self.partner, "/afiliados", accept="on")
         code = self.query("SELECT code FROM affiliates")[0][0]
-        self.guest.get(f"/r/{code}")
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        self.checkout(self.guest, method="pix")
+        buyer.get(f"/r/{code}")
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        self.checkout(buyer, method="pix")
         order = self.query("SELECT id,discount,coupon,affiliate_id FROM shop_orders")[0]
         self.assertEqual(order[1:], (499, code, 1))
         self.post(self.owner, f"/ademir/loja/pedidos/{order[0]}", action="pago")
@@ -383,8 +413,9 @@ class ShopTest(TestCase):
     # ── Checkout com CPF, reembolso e contestação vindos da Stripe e lembrete de carrinho ──
 
     def pay(self, qty=2):
-        self.add(self.guest, qty)
-        self.checkout(self.guest)
+        buyer = self.client_for(3)
+        self.add(buyer, qty)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders ORDER BY created DESC LIMIT 1")[0][0]
         obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
         self.assertEqual(self.webhook("evt_pago_" + order_id, "checkout.session.completed", obj), 204)
@@ -403,12 +434,13 @@ class ShopTest(TestCase):
         self.assertFalse(shop.valid_document("12.ABC.345/01DE-36"))
 
     def test_wrong_document_keeps_the_form_and_saves_digits_only(self):
-        self.add(self.guest, 1)
-        bad = self.checkout(self.guest, document="529.982.247-24")
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        bad = self.checkout(buyer, document="529.982.247-24")
         self.assertEqual(bad.status_code, 422)
         self.assertIn("err-document", bad.get_data(as_text=True))
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(0,)])
-        self.assertEqual(self.checkout(self.guest, document="529.982.247-25").status_code, 303)
+        self.assertEqual(self.checkout(buyer, document="529.982.247-25").status_code, 303)
         self.assertEqual(self.query("SELECT document FROM shop_orders"), [("52998224725",)])
 
     def test_refund_and_dispute_made_in_stripe_reach_the_order(self):
@@ -494,8 +526,9 @@ class ShopTest(TestCase):
         self.assertNotEqual(self.query("SELECT status FROM shop_orders"), [("refunded",)])
 
     def test_refund_that_arrives_before_the_payment_is_redelivered(self):
-        self.add(self.guest, 1)
-        self.checkout(self.guest)
+        buyer = self.client_for(3)
+        self.add(buyer, 1)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         total = self.query("SELECT total FROM shop_orders")[0][0]
 
@@ -518,9 +551,10 @@ class ShopTest(TestCase):
         self.assertEqual(self.query("SELECT stock FROM shop_products"), [(25,)])
 
     def test_reminder_reaches_checkouts_that_stripe_expired_and_brings_the_cart_back(self):
+        buyer = self.client_for(3)
         import shop
-        self.add(self.guest, 1)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         expired = {"id": "cs_test_1", "payment_status": "unpaid", "metadata": {"shop_order": order_id}}
         self.assertEqual(self.webhook("evt_expirou", "checkout.session.expired", expired), 204)
@@ -544,9 +578,10 @@ class ShopTest(TestCase):
             self.assertEqual(saved["cart"], {"biblia-nfc": 1})
 
     def test_owner_cancellation_gets_no_reminder(self):
+        buyer = self.client_for(3)
         import shop
-        self.add(self.guest, 1)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.post(self.owner, f"/ademir/loja/pedidos/{order_id}", action="cancelar")
         with self.app.app_context():
@@ -574,8 +609,9 @@ class ShopTest(TestCase):
                 db.execute("UPDATE shop_orders SET created=created-?", (seconds,))
 
     def test_pay_again_after_the_hold_expired_checks_stock_first(self):
-        self.add(self.guest, 2)
-        self.checkout(self.guest)
+        buyer = self.client_for(3)
+        self.add(buyer, 2)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         self.age_orders()                                  # a reserva de 35 minutos venceu
         with self.app.app_context():
@@ -583,22 +619,23 @@ class ShopTest(TestCase):
             with db:
                 db.execute("UPDATE shop_products SET stock=1")
         self.stripe_calls.clear()
-        reply = self.post(self.guest, f"/loja/pedido/{order_id}/pagar")
+        reply = self.post(buyer, f"/loja/pedido/{order_id}/pagar")
         self.assertTrue(reply.headers["Location"].endswith(f"/loja/pedido/{order_id}"))
         self.assertNotIn("checkout/sessions", [path for path, _ in self.stripe_calls])
-        page = self.guest.get(f"/loja/pedido/{order_id}").get_data(as_text=True)
+        page = buyer.get(f"/loja/pedido/{order_id}").get_data(as_text=True)
         self.assertIn("Não deu para pagar este pedido agora", page)
         with self.app.app_context():
             db = get_db()
             with db:
                 db.execute("UPDATE shop_products SET stock=25")
-        reply = self.post(self.guest, f"/loja/pedido/{order_id}/pagar")
+        reply = self.post(buyer, f"/loja/pedido/{order_id}/pagar")
         self.assertEqual(reply.headers["Location"], "https://checkout.stripe.test/cs_test_1")
         self.assertIsNotNone(self.query("SELECT reserved_at FROM shop_orders")[0][0])   # a reserva foi renovada
 
     def test_late_payment_without_stock_warns_the_owner(self):
-        self.add(self.guest, 2)
-        self.checkout(self.guest)
+        buyer = self.client_for(3)
+        self.add(buyer, 2)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         with self.app.app_context():
             db = get_db()
@@ -611,28 +648,30 @@ class ShopTest(TestCase):
         self.assertIn("Estoque insuficiente", self.query("SELECT internal_note FROM shop_orders")[0][0])
 
     def test_single_use_coupon_cannot_be_held_twice_by_the_same_email(self):
+        buyer = self.client_for(3)
         code = self.make_coupon()
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        self.checkout(buyer)
         with self.app.app_context():                        # pedido antigo de PIX manual: segura o cupom e não é cancelado sozinho
             db = get_db()
             with db:
                 db.execute("UPDATE shop_orders SET status='awaiting_pix', method='pix'")
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        page = self.checkout(self.guest).get_data(as_text=True)
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        page = self.checkout(buyer).get_data(as_text=True)
         self.assertIn("reservado num pedido em aberto com este e-mail", page)
         self.assertEqual(self.query("SELECT count(*) FROM shop_orders"), [(1,)])
 
     def test_redoing_the_order_with_a_single_use_coupon_releases_the_old_one(self):
+        buyer = self.client_for(3)
         code = self.make_coupon()
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        self.checkout(buyer)
         first = self.query("SELECT id FROM shop_orders")[0][0]
         self.stripe_calls.clear()
-        self.checkout(self.guest)                           # voltou do pagamento e finalizou de novo
+        self.checkout(buyer)                           # voltou do pagamento e finalizou de novo
         rows = dict(self.query("SELECT id,status FROM shop_orders"))
         self.assertEqual(rows.pop(first), "cancelled")
         self.assertEqual(list(rows.values()), ["pending"])
@@ -646,12 +685,13 @@ class ShopTest(TestCase):
         self.assertTrue(any("usado além do limite" in note for note in notes))
 
     def test_another_browser_with_the_same_email_cannot_cancel_a_pending_order(self):
+        buyer = self.client_for(3)
         code = self.make_coupon()
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        self.checkout(buyer)
         first = self.query("SELECT id FROM shop_orders")[0][0]
-        stranger = self.app.test_client()            # outra pessoa que só sabe o e-mail e o cupom
+        stranger = self.client_for(1)            # outra pessoa que só sabe o e-mail e o cupom
         self.add(stranger, 1)
         self.post(stranger, "/loja/carrinho/cupom", code=code)
         self.stripe_calls.clear()
@@ -661,14 +701,15 @@ class ShopTest(TestCase):
         self.assertIn("reservado num pedido em aberto", page)
 
     def test_limited_coupon_is_once_per_email(self):
+        buyer = self.client_for(3)
         code = self.make_coupon(max_uses=5)
-        self.add(self.guest, 1)
-        self.post(self.guest, "/loja/carrinho/cupom", code=code)
-        self.checkout(self.guest)
+        self.add(buyer, 1)
+        self.post(buyer, "/loja/carrinho/cupom", code=code)
+        self.checkout(buyer)
         order_id = self.query("SELECT id FROM shop_orders")[0][0]
         obj = {"id": "cs_test_1", "payment_status": "paid", "metadata": {"shop_order": order_id}}
         self.webhook("evt_c", "checkout.session.completed", obj)
-        other = self.app.test_client()
+        other = self.client_for(1)
         self.add(other, 1)
         self.post(other, "/loja/carrinho/cupom", code=code)
         page = self.checkout(other).get_data(as_text=True)    # outro aparelho, mesmo e-mail

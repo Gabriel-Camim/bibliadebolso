@@ -338,6 +338,14 @@ if (draw) {
       const verse = await response.json();
       document.querySelector("#verse-text").textContent = verse.text;
       document.querySelector("#verse-reference").textContent = verse.reference;
+      document.querySelectorAll("[data-reader-daily]").forEach(el => { el.hidden = !verse.is_daily; });
+      document.querySelectorAll("[data-reader-other]").forEach(el => { el.hidden = verse.is_daily; });
+      const mission = document.querySelector("[data-reader-mission]");
+      if (mission) {
+        mission.href = verse.is_daily ? "#reading" : mission.dataset.dailyUrl;
+        if (verse.is_daily) mission.dataset.scrollTo = "verse-text";
+        else delete mission.dataset.scrollTo;
+      }
       studyLink.href = verse.study_url;
       document.dispatchEvent(new CustomEvent("verse:changed", {detail:{id:verse.verse_id, study_url:verse.study_url}}));
       const noteLink = document.querySelector("#annotate-link");
