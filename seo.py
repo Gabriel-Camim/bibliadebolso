@@ -177,9 +177,10 @@ def check_sitemap(budget=HEALTH_BUDGET):
     """Abre as páginas do sitemap e devolve o que achou. Chamar dentro de um pedido (o agendador).
 
     Toda rodada confere as páginas principais. O resto do mapa vai de onde a rodada anterior parou: primeiro as
-    páginas fora da Bíblia (até metade do tempo), depois os capítulos e aberturas da Bíblia até acabar o tempo.
+    páginas fora da Bíblia (até metade do tempo que sobrou), depois os capítulos e aberturas da Bíblia até acabar o
+    tempo, com pelo menos uma página de cada grupo por rodada.
     Assim o mapa inteiro é coberto em algumas semanas, qualquer que seja a velocidade do servidor, e nenhuma rodada
-    passa de `budget` segundos (mais a última página, que já tinha começado)."""
+    passa de `budget` segundos (mais a última página, que já tinha começado, e a página garantida de cada grupo)."""
     from core import get_db
     db = get_db()
     paths = sitemap_paths()
@@ -204,13 +205,17 @@ def check_sitemap(budget=HEALTH_BUDGET):
         if _clock() - started >= budget:
             break
         run(path)
+    # A parte das páginas fora da Bíblia vem do tempo que sobrou depois das principais (se as principais forem
+    # lentas, as outras não ficam paradas para sempre), e cada grupo anda pelo menos uma página por rodada.
+    after_main = _clock()
+    other_until = after_main + max(0.0, budget - (after_main - started)) * HEALTH_OTHER_SHARE
     for path in _rotated(other, other_at):
-        if _clock() - started >= budget * HEALTH_OTHER_SHARE:
+        if other_done and _clock() >= other_until:
             break
         run(path)
         other_done += 1
     for path in _rotated(bible, bible_at):
-        if _clock() - started >= budget:
+        if bible_done and _clock() - started >= budget:
             break
         run(path)
         bible_done += 1

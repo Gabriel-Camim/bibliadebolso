@@ -119,8 +119,8 @@ class SitemapHealth(TestCase):
         self.assertTrue(health["stopped"])
         self.assertEqual(health["checked"], 20)                  # uma página por segundo, 20 s de orçamento
         self.assertEqual(health["total"], 3 + 30 + 40)
-        # metade do tempo para fora da Bíblia (3 principais + 7), o resto para a Bíblia
-        self.assertEqual(health["bible_checked"], 10)
+        # 3 s nas principais; das 17 s que sobram, metade fora da Bíblia (9 páginas) e o resto na Bíblia (8)
+        self.assertEqual(health["bible_checked"], 8)
 
     def test_bible_rotates_and_the_whole_map_is_covered_over_the_weeks(self):
         self.step = 1.0
@@ -145,7 +145,21 @@ class SitemapHealth(TestCase):
             self.opened.clear()
             self.check(budget=8)
             self.assertEqual(self.opened[:3], MAIN)
-            self.assertEqual(len(self.opened), 4)               # 3 principais + 1 (metade de 8 s)
+            self.assertEqual(len(self.opened), 6)               # 3 principais + 3 (metade dos 5 s que sobram)
+
+    def test_slow_main_pages_never_stall_the_other_groups(self):
+        """Principais lentas não podem comer a parte das outras páginas: cada grupo anda pelo menos uma por rodada."""
+        self.step = 4.0
+        self.use_paths(MAIN + [f"/teste/certa?x={n}" for n in range(30)] + BIBLE)
+        seen = set()
+        for _ in range(3):
+            self.opened.clear()
+            health = self.check(budget=10)
+            others = [p for p in self.opened if p.startswith("/teste/")]
+            self.assertTrue(others)
+            self.assertGreaterEqual(health["bible_checked"], 1)
+            seen.update(others)
+        self.assertEqual(len(seen), 3)                          # o rodízio das outras páginas também avança
 
     # ── nada do visitante é contado ──
 
