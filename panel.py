@@ -181,6 +181,9 @@ def _process_image(raw):
         picture = Image.open(io.BytesIO(raw))
         if picture.width * picture.height > 16_000_000:       # lê só o cabeçalho; decodificar 80 Mpx custa ~500 MB de memória
             raise ValueError("Essa imagem é grande demais. Use uma foto de até 16 megapixels.")
+        # JPEG: decodifica já reduzida (nunca menor que o lado da foto de perfil) e só então gira e recorta.
+        # Uma foto de 12 Mpx inteira ocupava ~100 MB de memória num servidor de 512 MB.
+        picture.draft("RGB", (AVATAR_SIDE, AVATAR_SIDE))
         picture.load()
         picture = ImageOps.exif_transpose(picture)
         picture = ImageOps.fit(picture.convert("RGB"), (AVATAR_SIDE, AVATAR_SIDE), Image.LANCZOS)
@@ -301,6 +304,8 @@ EXPORTS = (   # (nome, SQL com um parâmetro user_id). Nunca inclui senhas, toke
     ("pedidos_da_loja", "SELECT number,created,status,total,items FROM shop_orders WHERE user_id=?"),
     ("contribuicoes_para_igrejas", "SELECT campaign_title,church_name,amount_cents,refunded_cents,status,created,paid_at FROM fund_donations WHERE user_id=?"),
     ("uso_de_ia", "SELECT ts,kind,model,input_tokens,output_tokens,seconds,chars FROM ai_usage WHERE user_id=?"),
+    ("versiculo_por_email", "SELECT hour,last_day FROM verse_mail WHERE user_id=?"),
+    ("versiculo_por_whatsapp", "SELECT hour,last_day,phone FROM verse_whatsapp WHERE user_id=?"),
     ("chamados_de_suporte", "SELECT id,category,subject,status,created FROM support_tickets WHERE user_id=?"),
 )
 
@@ -370,7 +375,8 @@ def privacy():
     consents = db.execute("SELECT accepted_at FROM account_consents WHERE user_id=? ORDER BY accepted_at DESC LIMIT 1", (g.user["id"],)).fetchone()
     return render_template("panel_privacy.html", visibilities=VISIBILITY, study_consent=study._consented(db), history_consent=history,
                            chats=chats, account_consent=consents["accepted_at"] if consents else None,
-                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS, **_context("privacidade"))
+                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS,
+                           verse_channels=verse_mail.channels_for(db, g.user["id"], g.user["phone_e164"]), verse_whatsapp=verse_mail.whatsapp_on(), **_context("privacidade"))
 
 
 # ───────────────────────── Suporte ─────────────────────────

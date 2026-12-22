@@ -51,8 +51,9 @@
     <a class="button primary" target="_blank" rel="noopener" href="https://wa.me/?text={{ ('Entre no nosso grupo de oração: ' ~ invite) | urlencode }}">{{ icon('send',18) }} Convidar por WhatsApp</a>
     {% if is_owner and people|length > 1 %}
     <details class="grp-admin"><summary>Gerenciar pessoas</summary>
+      <p class="muted">Ao tirar alguém, o link de convite muda. Mande o link novo a quem ainda vai entrar.</p>
       {% for p in people if p.id != me.id %}
-      <form method="post" action="{{ url_for('prayer.group_remove_member', code=group.code, member_id=p.id) }}" data-confirm="Tirar {{ first_name(p.name) }} do grupo?">
+      <form method="post" action="{{ url_for('prayer.group_remove_member', code=group.code, member_id=p.id) }}" data-confirm="Tirar {{ first_name(p.name) }} do grupo? O link de convite muda para essa pessoa não voltar; quem já está no grupo continua.">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{{ first_name(p.name) }} <button class="button small secondary" type="submit">Tirar do grupo</button></form>
       {% endfor %}
     </details>

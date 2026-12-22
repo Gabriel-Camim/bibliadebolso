@@ -200,3 +200,30 @@ class NarrationRoutesTest(TestCase):
     def test_fragment_carries_leaf_ranges(self):
         html = self.client.get("/biblia/JHN/1", headers={"X-Bible-Chapter": "JHN/1"}).get_data(as_text=True)
         self.assertIn("data-chapter-leaves=", html)
+
+
+class NarratorTurnsHiddenLeaf(TestCase):
+    """No celular só a folha atual aparece, mas a outra folha da dupla também está na página.
+    Quando a voz chega a um versículo da folha escondida, o narrador vira a página até ele."""
+
+    def run_player(self, layout):
+        import shutil
+        import subprocess
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node não instalado")
+        root = Path(__file__).resolve().parent
+        return json.loads(subprocess.run([node, str(root / "js" / "narrador_vira_folha.js"),
+                                          str(root.parent / "static" / "narrator.js"), layout],
+                                         capture_output=True, text=True, check=True, timeout=30).stdout)
+
+    def test_phone_turns_to_the_hidden_leaf(self):
+        out = self.run_player("mobile")
+        self.assertEqual(out["v5"], {"destacado": "v5", "viradas": 0})
+        self.assertFalse(out["v20"]["folha2Destacada"])
+        self.assertEqual(out["v20"]["viradas"], [["/biblia/GEN/1?folha=2", "next"]])
+
+    def test_computer_keeps_both_pages_without_turning(self):
+        out = self.run_player("desktop")
+        self.assertTrue(out["v20"]["folha2Destacada"])
+        self.assertEqual(out["v20"]["viradas"], [])
