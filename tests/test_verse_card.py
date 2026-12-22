@@ -1184,3 +1184,58 @@ class CardCollectionsTest(TestCase):
         self.client.get(f"/cartao/{PSALM_23_1}", headers=self.GOOGLE)
         self.client.get(f"/cartao/{PSALM_23_1}", headers={"User-Agent": seo.HEALTH_AGENT, "DNT": "1"})
         self.assertEqual(self.recipes(), 0)
+
+
+class WhatsAppCardTest(TestCase):
+    """Fase 4: o cartão de hoje no cabeçalho do WhatsApp, pronto mas desligado até VERSE_WHATSAPP_IMAGE=1."""
+
+    ENV = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia",
+           "HOMOLOGACAO": "0", "STAGING": "0"}
+
+    def setUp(self):
+        verse_card._daily_codes.clear()
+        self.folder = Path(self.enterContext(TemporaryDirectory()))
+        self.app = create_app(dict(TESTING=True, SECRET_KEY="somente-no-teste", DATABASE=self.folder / "zap.db",
+                                   APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
+        with self.app.app_context():
+            from core import get_db
+            db = get_db()
+            with db:
+                db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('ana','ana@example.test','Ana','+5511987654321')")
+                db.execute("INSERT INTO verse_whatsapp(user_id,hour,token,phone) VALUES(1,7,'tok','+5511987654321')")
+
+    def flush(self, env):
+        import verse_mail
+        from datetime import datetime
+        from events import BRT
+        calls = []
+        send = lambda *args: calls.append(args) or (True, "")
+        with patch.dict(os.environ, env), self.app.test_request_context():
+            self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 22, 7, 5, tzinfo=BRT)), 1)
+        return calls
+
+    def test_off_by_default_sends_text_only(self):
+        (call,) = self.flush({**self.ENV, "VERSE_WHATSAPP_IMAGE": ""})
+        self.assertEqual(len(call), 2)                     # número e variáveis, sem imagem
+
+    def test_switch_on_sends_the_card_of_the_day(self):
+        (call,) = self.flush({**self.ENV, "VERSE_WHATSAPP_IMAGE": "1"})
+        to, params, image = call
+        self.assertEqual(to, "5511987654321")
+        self.assertRegex(image, r"^https://bibliadebolso\.com/c/[A-Za-z0-9]+\.(png|jpg)\?parte=1&v=")
+        self.assertEqual(len(params), 3)
+
+    def test_meta_request_puts_the_image_in_the_header(self):
+        import notify
+        captured = {}
+
+        class Reply:
+            status_code = 200
+        with patch.dict(os.environ, {"WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "HOMOLOGACAO": "0", "STAGING": "0"}), \
+                patch("notify.requests.post", lambda url, json=None, **k: captured.update(body=json) or Reply()):
+            ok = notify.send_template("5511987654321", "versiculo_do_dia", ["a", "b", "c"], header_image="https://x.test/c/A.png")
+            self.assertEqual(ok, (True, ""))
+            components = captured["body"]["template"]["components"]
+            self.assertEqual(components[0], {"type": "header", "parameters": [{"type": "image", "image": {"link": "https://x.test/c/A.png"}}]})
+            self.assertEqual(components[1]["type"], "body")
+            self.assertFalse(notify.send_template("5511987654321", "v", ["a"], header_image="http://x.test/a.png")[0])
