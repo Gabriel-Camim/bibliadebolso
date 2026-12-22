@@ -1,5 +1,5 @@
 # Agendador do site: chama /loja/tarefas de hora em hora (e-mails pendentes, carrinhos esquecidos, avisos da
-# comunidade, lembretes de eventos e de oração, fila do WhatsApp) e, uma vez por dia, pede o relatório.
+# comunidade, lembretes de eventos e de oração, fila do WhatsApp) e, uma vez por dia, manda o relatório.
 #
 # Para ligar:
 #   1. Na Render (serviço bibliadebolso), crie a variável CRON_TOKEN com um valor longo e aleatório.
@@ -39,9 +39,10 @@ jobs:
             echo "Segredo CRON_TOKEN não definido: nada foi chamado."
             exit 0
           fi
-          caminho="/loja/tarefas"
-          # 11h UTC = 8h em Brasília: a chamada dessa hora leva o relatório do dia.
-          if [ "$PEDIU_RELATORIO" = "true" ] || [ "$(date -u +%H)" = "11" ]; then
+          # O GitHub atrasa ou pula horários, então o site decide: o relatório do dia sai uma vez,
+          # na primeira chamada a partir das 8h de Brasília.
+          caminho="/loja/tarefas?relatorio=auto"
+          if [ "$PEDIU_RELATORIO" = "true" ]; then
             caminho="/loja/tarefas?relatorio=1"
           fi
           # A hospedagem gratuita dorme: a primeira chamada pode demorar, por isso as tentativas.
