@@ -25,13 +25,35 @@ class BibleJump(TestCase):
                 result = self.client.get("/biblia/localizar", query_string={"q":query})
                 self.assertEqual(result.location, url)
 
+    def test_reference_written_with_dot_space_or_range(self):
+        """"Jo 3.16" (o jeito mais comum no Brasil), "Jo 3 16" e trechos como "Mt 5:3-12" abrem a passagem,
+        no índice da Bíblia e em /buscar, em vez de virar uma busca pela palavra "jo"."""
+        cases = {"Jo 3.16": "/biblia/JHN/3?versiculo=16#v16",
+                 "jo 3 16": "/biblia/JHN/3?versiculo=16#v16",
+                 "1Co 13.4": "/biblia/1CO/13?versiculo=4#v4",
+                 "1 Co 13 4": "/biblia/1CO/13?versiculo=4#v4",
+                 "1 Jo 4 8": "/biblia/1JN/4?versiculo=8#v8",
+                 "Jó 3 16": "/biblia/JOB/3?versiculo=16#v16",
+                 "Mt 5:3-12": "/biblia/MAT/5?versiculo=3#v3",
+                 "Jo 3:16–18": "/biblia/JHN/3?versiculo=16#v16",
+                 "Rm 8.28 a 30": "/biblia/ROM/8?versiculo=28#v28",
+                 "Apocalipse 22.21": "/biblia/REV/22?versiculo=21#v21"}
+        for query, url in cases.items():
+            with self.subTest(query=query):
+                index = self.client.get("/biblia/localizar", query_string={"q":query}, headers={"Accept":"application/json"})
+                self.assertEqual(index.json.get("url"), url)
+                self.assertEqual(self.client.get("/buscar", query_string={"q":query}).location, url)
+        # Números depois de uma palavra comum continuam sendo busca por palavra.
+        words = self.client.get("/biblia/localizar", query_string={"q":"amor 1"}, headers={"Accept":"application/json"})
+        self.assertEqual(words.json["words"], ["amor"])
+
     def test_pages_and_invalid_references(self):
         last = _contents()[2][-1]
         total = f"{last.number:,}".replace(",", ".")
         headers = {"Accept":"application/json"}
         result = self.client.get("/biblia/localizar", query_string={"q":"Página " + total}, headers=headers)
         self.assertEqual(result.json["url"], f"/biblia/{last.book}/{last.chapter}?folha={last.local}")
-        for query in ("Página 0", str(last.number+1), "João 3:170", "João 99", "de"):
+        for query in ("Página 0", str(last.number+1), "João 3:170", "João 99", "de", "Jo 3.170", "Ap 22 22"):
             with self.subTest(query=query):
                 error = self.client.get("/biblia/localizar", query_string={"q":query}, headers=headers)
                 self.assertEqual(error.status_code, 422)
