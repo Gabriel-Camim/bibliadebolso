@@ -250,11 +250,14 @@ def media_mini(media_id):
 @bp.get("/m/<media_id>")
 def media(media_id, mini=False):
     gate()
-    row = get_db().execute("SELECT mime, data, thumb FROM media WHERE id=?", (media_id,)).fetchone()
+    # Só a coluna que vai ser entregue: a miniatura (~60 KB) vinha do banco remoto junto com a foto grande (~800 KB),
+    # e uma grade de 30 miniaturas puxava 24 MB do Turso em vez de 2 MB.
+    column = "thumb" if mini else "data"
+    row = get_db().execute(f"SELECT mime, {column} AS body FROM media WHERE id=?", (media_id,)).fetchone()
     if row is None:
         abort(404)
     from flask import Response
-    body = row["thumb"] if mini else row["data"]
+    body = row["body"]
     return Response(bytes(body), mimetype=row["mime"], headers={"Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"})
 
 
