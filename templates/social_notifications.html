@@ -9,6 +9,9 @@
     {% if items %}<ul class="sp-people sp-notes">{% for n in items %}<li class="{{ 'is-new' if not n.read_at }}">
       {% if n.kind in ('denuncia_ok', 'suspensao', 'story_retirado') %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('check' if n.kind == 'denuncia_ok' else 'shield', 20) }}</span>
         <div class="sp-who"><span>{{ n.text }}</span><span class="sp-meta">{{ n.created|ago }}</span></div></div></li>
+      {% elif n.kind.startswith('campanha') %}{% set camp_href = url_for('fund_page.page', cid=n.ref) if n.kind == 'campanha_reembolso' else url_for('fund_refunds.treasury', cid=n.ref) %}<div class="sp-person"><span class="av av-md sp-note-ico" aria-hidden="true">{{ icon('shield', 20) }}</span>
+        <div class="sp-who"><span>{{ n.text }} <a class="sp-name" href="{{ camp_href }}">{{ n.campaign_title or 'da igreja' }}</a>.</span>
+          <span class="sp-meta">{{ n.created|ago }} · <a href="{{ camp_href }}">{{ 'ver a campanha' if n.kind == 'campanha_reembolso' else 'responder' }}</a></span></div></div></li>
       {% elif n.kind == 'hoje_amem' %}<div class="sp-person">{{ avatar(n.actor_id, n.name, n.av, 'md') }}
         <div class="sp-who"><span>{% if n.handle %}<a class="sp-name" href="{{ url_for('social.profile', handle=n.handle) }}">{{ n.name }}</a>{% else %}<strong>{{ n.name }}</strong>{% endif %} {{ n.text }}</span>
           <span class="sp-meta">{{ n.created|ago }} · <a href="{{ url_for('journey.hoje') }}#hoje-amigos">ver no Hoje</a></span></div></div></li>

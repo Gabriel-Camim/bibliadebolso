@@ -14,7 +14,8 @@
   <section class="fp-box fg-box fg-status" aria-labelledby="st-h"{% if key in ('pix', 'pendente') %} data-give-poll="{{ url_for('fund_give.state', token=d.id) }}" data-give-key="{{ key }}"{% endif %}>
     {% if key == 'recebido' %}
       <span class="fg-done" aria-hidden="true">{{ ico('check', 28) }}</span>
-      <h1 id="st-h" class="fg-title">Recebido. Obrigado{{ ', ' ~ first if first }}.</h1>
+      <h1 id="st-h" class="fg-title">{% if d.status == 'refunded' and d.refunded_cents %}Contribuição devolvida{% else %}Recebido. Obrigado{{ ', ' ~ first if first }}.{% endif %}</h1>
+      {% if d.refunded_cents %}<p class="fp-note">{{ ico('info', 18) }}<span>Devolvido: {{ money(d.refunded_cents) }}, para o mesmo {{ 'Pix' if d.method == 'pix' else 'cartão' }} do pagamento.</span></p>{% endif %}
       <p>A {{ d.church_name if d.church_name.lower().startswith('igreja') else 'igreja ' ~ d.church_name }} recebeu <b>{{ money(d.total_cents) }}</b> para a campanha {{ d.campaign_title }}.
         {% if d.email %}O recibo {{ d.receipt_no }} foi para {{ d.email }}.{% else %}Recibo {{ d.receipt_no }}.{% endif %}</p>
       {% if camp %}<a class="fp-btn block" href="{{ path }}">Voltar para a campanha</a>{% endif %}

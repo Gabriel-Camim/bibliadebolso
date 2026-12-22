@@ -5,7 +5,8 @@
 {% block title %}Recibo {{ d.receipt_no }} · Bíblia de Bolso{% endblock %}
 {% block head %}<meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
-<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">{% endblock %}
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_refunds.css') }}">{% endblock %}
 {% block content %}
 <div class="fp fg-page fg-receipt">
   <a class="fp-crumb fg-noprint" href="{{ url_for('fund_give.status', token=d.id) }}">{{ ico('back') }}Voltar</a>
@@ -19,9 +20,29 @@
       <div><dt>Quem recebe</dt><dd>{{ d.legal_name or d.church_name }}{% if cnpj %}<small>CNPJ {{ cnpj }} · {{ d.church_name }}</small>{% endif %}</dd></div>
       <div><dt>Meio de pagamento</dt><dd>{{ 'Pix' if d.method == 'pix' else 'Cartão de crédito' }}</dd></div>
       <div><dt>Taxa da Bíblia de Bolso</dt><dd class="num">{{ money(d.fee_cents) }}, incluída no valor<small>A tarifa do meio de pagamento é descontada da igreja.</small></dd></div>
-      {% if d.refunded_cents %}<div><dt>Devolvido</dt><dd class="num">{{ money(d.refunded_cents) }}</dd></div>{% endif %}
+      {% if d.refunded_cents or rf.refunds %}<div><dt>Devolvido</dt><dd>{% if d.refunded_cents %}<span class="num">{{ money(d.refunded_cents) }}</span>{% if d.status == 'refunded' and d.refunded_cents >= d.total_cents %}, a contribuição inteira{% endif %}{% else %}Nada ainda{% endif %}
+        {% for r in rf.refunds %}<small>{% if r.status == 'succeeded' %}{{ money(r.amount) }} em {{ when(r.created, '%d/%m/%Y') }}{% else %}{{ money(r.amount) }} a caminho, esperando a confirmação da Stripe{% endif %}</small>{% endfor %}
+        {% if d.refunded_cents %}<small>O valor volta para o mesmo {{ 'Pix' if d.method == 'pix' else 'cartão' }} do pagamento.</small>{% endif %}</dd></div>{% endif %}
+      {% if rf.disputed %}<div><dt>Contestado no cartão</dt><dd class="num">{{ money(rf.disputed) }}<small>O banco de quem pagou decide o que volta.</small></dd></div>{% endif %}
     </dl>
     <p class="fp-fine">{{ tax_note }}</p>
+    <section class="fr-ask fg-noprint" id="reembolso" aria-labelledby="rb-h">
+      <h2 id="rb-h">Precisa de reembolso?</h2>
+      {% set a = rf.ask %}
+      {% if a and a.status == 'aberto' %}<p class="fp-note warn">{{ ico('clock', 18) }}<span>Pedido enviado em {{ when(a.created, '%d/%m/%Y') }}. A igreja responde até {{ when(a.due_at, '%d/%m/%Y') }}; sem resposta, a Bíblia de Bolso analisa. A resposta vai para o seu e-mail.</span></p>
+      {% elif a and a.status == 'recusado' %}<p class="fp-note">{{ ico('info', 18) }}<span>O pedido de {{ when(a.created, '%d/%m/%Y') }} foi recusado{{ ' pela Bíblia de Bolso' if a.decided_as == 'dono' else ' pela igreja' }}: “{{ a.decided_reason }}”</span></p>
+      {% elif a and a.status == 'aceito' %}<p class="fp-note ok">{{ ico('check', 18) }}<span>O pedido de {{ when(a.created, '%d/%m/%Y') }} foi aceito.</span></p>{% endif %}
+      {% if rf.ask_ok %}
+      <p class="help">A igreja recebe o seu motivo, sem o seu e-mail, e tem {{ rf.reply_days }} dias para responder. O valor volta para o mesmo {{ 'Pix' if d.method == 'pix' else 'cartão' }} do pagamento.</p>
+      <form method="post" action="{{ url_for('fund_refunds.ask', token=d.id) }}" class="fp-stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="fp-field" for="rb-motivo"><span class="lbl">Por que você quer o reembolso?</span>
+          <textarea id="rb-motivo" name="motivo" required minlength="{{ rf.reason_min }}" maxlength="{{ rf.reason_max }}" rows="3" aria-describedby="rb-h2"></textarea>
+          <span class="help" id="rb-h2">Por exemplo: contribuí duas vezes por engano. Pelo menos {{ rf.reason_min }} letras.</span></label>
+        <button class="fp-btn sec">Pedir reembolso</button>
+      </form>
+      {% elif rf.ask_why %}<p class="help">{{ rf.ask_why }}</p>{% endif %}
+    </section>
     <div class="fg-btns fg-noprint"><button class="fp-btn sec" type="button" data-print>{{ ico('printer') }}Imprimir</button>
       {% if camp %}<a class="fp-btn quiet" href="{{ path }}">Acompanhar a campanha</a>{% endif %}</div>
   </section>
