@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Todas as campanhas da igreja (etapa 12): as abertas com a barra e as encerradas com o que receberam. Sem campanha aberta,
+   os textos da tela final (final/igreja.html, "Sem campanha aberta"). #}
+{% block title %}Campanhas · {{ grp.name }} · bibliadebolso.com{% endblock %}
+{% block description %}Campanhas da {{ grp.name }}{% if grp.city %}, {{ grp.city }} ({{ grp.uf }}){% endif %}: as abertas e as encerradas.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_map.css') }}">
+{% if not (opened or closed) %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block content %}
+<div class="fp fm">
+  <a class="fp-crumb" href="{{ church_url }}">{{ ico('back') }}{{ grp.name }}</a>
+  <header class="fm-head"><h1>Campanhas da {{ grp.name }}</h1>
+    <p class="fm-lede">O dinheiro de cada campanha vai direto para a conta da igreja. As encerradas mostram quanto receberam.</p></header>
+
+  {% if opened %}
+  <section class="fm-list" aria-labelledby="ab-h"><h2 id="ab-h">Abertas</h2>
+    <ol class="fm-items">{% for i in opened %}
+      <li><a class="fm-item" href="{{ i.path }}?de=igreja">
+        {% if i.cover %}<img class="fm-photo" src="{{ i.cover }}?v=mini" alt="{{ i.cover_alt }}" width="160" height="120" loading="lazy" decoding="async">
+        {% else %}<span class="fm-photo is-none" aria-hidden="true">{{ ico('heart') }}</span>{% endif %}
+        <div class="fm-body"><h3>{{ i.title }}</h3>
+          {% if i.status == 'pausada' %}<p class="fm-ch">Contribuições pausadas pela igreja</p>{% endif %}
+          <div class="fp-bar fm-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ i.goal // 100 }}" aria-valuenow="{{ [i.raised, i.goal]|min // 100 }}" aria-valuetext="{{ i.aria }}"><i><b style="width:{{ i.fill }}%"></b></i></div>
+          <p class="fm-f"><b class="num">{{ i.raised_text }}</b> de {{ i.goal_text }} · {{ i.left }}</p></div></a></li>{% endfor %}
+    </ol>
+  </section>
+  {% else %}
+  <div class="fm-empty">
+    {% if team %}<p>Nenhuma campanha aberta.{% if last %} A última encerrou em {{ last.when }}{% if last.proof %} e tem contas até {{ last.proof.strftime('%d/%m/%Y') }}{% endif %}.{% endif %}</p>
+      <a class="fp-btn sm" href="{{ url_for('fund_connect.church_home', slug=grp.slug) }}">Nova campanha</a>
+    {% else %}<p>A {{ grp.name }} não tem campanha aberta agora.</p>
+      {% if closed %}<a href="#encerradas">Ver as encerradas</a>{% endif %}{% endif %}
+  </div>
+  {% endif %}
+
+  {% if closed %}
+  <section class="fm-list" id="encerradas" aria-labelledby="en-h"><h2 id="en-h">Encerradas</h2>
+    <ul class="fm-rows">{% for o in closed %}
+      <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}</small></span><span class="v num">{{ o.raised_text }}</span></a></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

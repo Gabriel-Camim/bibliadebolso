@@ -88,6 +88,7 @@
 .cd-list a > .av { flex: none; }
 .cd-list a > span:not(.av) { flex: 1; min-width: 0; gap: .2rem; }
 .cd-next { font: 620 .95rem/1.35 var(--sans); color: var(--gold-ink); }
+.cd-fund { font-size: .92rem; line-height: 1.35; color: var(--ink-2); }
 .cd-tags { display: flex !important; flex-wrap: wrap; gap: .35rem !important; margin-top: .15rem; }
 .cd-tag { font-style: normal; font-size: .78rem; line-height: 1; padding: .3rem .55rem; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-2); }
 .cd-tag.is-live { border-color: #b3261e; color: #b3261e; font-weight: 650; }
