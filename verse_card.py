@@ -35,6 +35,7 @@ from pathlib import Path
 
 from flask import Blueprint, Response, abort, current_app, g, jsonify, redirect, render_template, request, session, url_for
 
+import card_backgrounds
 import corpus
 import verse_quality
 
@@ -108,8 +109,15 @@ def init(db):
 
 
 def style_or_default(value):
+    """Fundo clássico (ESTILOS), cor ("cor-vinho") ou desenho com variação ("colinas-3"); senão o padrão."""
     value = (value or "").strip().lower()
-    return value if value in ESTILOS else PADRAO
+    return value if value in ESTILOS or card_backgrounds.kind(value) else PADRAO
+
+
+def image_ext(estilo):
+    """Desenhos com grão saem em JPEG (5 a 10 vezes menores que PNG); o resto em PNG. WebP nunca: no WhatsApp do
+    Android a imagem WebP vira figurinha."""
+    return "jpg" if card_backgrounds.is_photo_like(style_or_default(estilo)) else "png"
 
 
 def format_or_default(value):
@@ -302,26 +310,15 @@ def _background(style, seed, spec=None):
 
 
 def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None):
-    """PNG (bytes) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
+    """PNG ou JPEG (bytes, ver image_ext) do cartão de um versículo já limpo (verse_quality.present). parte conta de 1; code põe o endereço
     curto no rodapé ("bibliadebolso.com/c/K7Q2M")."""
     from PIL import ImageDraw
-    style = ESTILOS[style_or_default(estilo)]
+    slug = style_or_default(estilo)
     spec = FORMATOS[format_or_default(formato)]
     w, h = spec["size"]
+    cx = w // 2
     parts = split_text(verse["text"], formato)
     parte = min(max(1, int(parte)), len(parts))
-    image = _background(style, verse["id"], spec)
-    draw = ImageDraw.Draw(image)
-    accent, ink, muted = style["accent"], style["ink"], style["muted"]
-
-    # Moldura fina, a 44 px da borda.
-    draw.rounded_rectangle((44, 44, w - 45, h - 45), radius=28, outline=_mix(accent, style["bottom"], .45), width=2)
-
-    # Topo: ramo pequeno (linha, losango, linha).
-    cx, top_y = w // 2, spec["ornament"]
-    draw.line((cx - 120, top_y, cx - 18, top_y), fill=accent, width=2)
-    draw.line((cx + 18, top_y, cx + 120, top_y), fill=accent, width=2)
-    draw.polygon(((cx, top_y - 9), (cx + 9, top_y), (cx, top_y + 9), (cx - 9, top_y)), fill=accent)
 
     # Caixa do texto: entre o ornamento e a referência. Partes do mesmo versículo usam a mesma letra.
     box_top, box_bottom = spec["box"]
@@ -331,28 +328,61 @@ def render(verse, estilo=PADRAO, formato=FORMATO_PADRAO, parte=1, code=None):
     font, lines, step = _fit(parts[parte - 1], width, height, sizes)
     block = len(lines) * step
     y = box_top + (height - block) // 2
+    reference = verse["reference"] + (f" · {parte} de {len(parts)}" if len(parts) > 1 else "")
+    ref_font = _font("sans", 40, 600)
+    site_font = _font("sans", 36 if h > 1500 else 30, 500)       # no status a imagem encolhe mais: letra maior para digitar
+    site_text = f"{SITE}/c/{code}" if code else SITE
+
+    if slug in ESTILOS:
+        style = ESTILOS[slug]
+        image = _background(style, verse["id"], spec)
+        accent, ink, muted, ref_color, frame_base = style["accent"], style["ink"], style["muted"], style.get("ref", style["accent"]), style["bottom"]
+        quote_color = _mix(accent, style["top"], .55)
+    else:
+        # Cor ou desenho: a guarda de leitura escolhe letra clara ou escura e põe véu atrás do texto se precisar.
+        image = card_backgrounds.background(slug, (w, h))
+        widest = max(font.getlength(line) for line in lines) if lines else width
+        half_ref = ref_font.getlength(reference) / 2 + 12
+        half_site = site_font.getlength(site_text) / 2 + 12
+        boxes = {"ink": (int(cx - widest / 2 - 12), y - 8, int(cx + widest / 2 + 12), y + block + 8),
+                 "ref": (int(cx - half_ref), spec["ref"] - 30, int(cx + half_ref), spec["ref"] + 30),
+                 "muted": (int(cx - half_site), spec["site"] - 26, int(cx + half_site), spec["site"] + 26)}
+        image, colors, _ = card_backgrounds.guard(image, boxes)
+        accent, ink, muted, ref_color = colors["accent"], colors["ink"], colors["muted"], colors["ref"]
+        frame_base = _mix(accent, (0, 0, 0) if ink[0] > 128 else (255, 255, 255), .5)
+        quote_color = _mix(accent, frame_base, .35)
+    draw = ImageDraw.Draw(image)
+
+    # Moldura fina, a 44 px da borda.
+    draw.rounded_rectangle((44, 44, w - 45, h - 45), radius=28, outline=_mix(accent, frame_base, .45), width=2)
+
+    # Topo: ramo pequeno (linha, losango, linha).
+    top_y = spec["ornament"]
+    draw.line((cx - 120, top_y, cx - 18, top_y), fill=accent, width=2)
+    draw.line((cx + 18, top_y, cx + 120, top_y), fill=accent, width=2)
+    draw.polygon(((cx, top_y - 9), (cx + 9, top_y), (cx, top_y + 9), (cx - 9, top_y)), fill=accent)
 
     # Aspas grandes e claras atrás do começo do texto: só na primeira parte e quando a letra é grande (com letra
     # miúda o texto ocupa a largura toda e as aspas encostariam na primeira linha).
     if parte == 1 and getattr(font, "size", 0) >= 56:
         quote = _font("serif", spec["quote"])
-        draw.text((MARGIN - 40, max(70, y - 150)), "“", font=quote, fill=_mix(accent, style["top"], .55))
+        draw.text((MARGIN - 40, max(70, y - 150)), "“", font=quote, fill=quote_color)
 
     for line in lines:
         draw.text((cx, y + step // 2), line, font=font, fill=ink, anchor="mm")
         y += step
 
-    # Referência (com "1 de 2" quando o versículo foi dividido) e assinatura.
-    reference = verse["reference"] + (f" · {parte} de {len(parts)}" if len(parts) > 1 else "")
-    ref_font = _font("sans", 40, 600)
+    # Referência (com "1 de 2" quando o versículo foi dividido) e endereço.
     ref_y = spec["ref"]
     draw.line((cx - 40, ref_y - 52, cx + 40, ref_y - 52), fill=accent, width=2)
-    draw.text((cx, ref_y), reference, font=ref_font, fill=style.get("ref", accent), anchor="mm")
-    site_font = _font("sans", 36 if h > 1500 else 30, 500)       # no status a imagem encolhe mais: letra maior para digitar
-    draw.text((cx, spec["site"]), f"{SITE}/c/{code}" if code else SITE, font=site_font, fill=muted, anchor="mm")
+    draw.text((cx, ref_y), reference, font=ref_font, fill=ref_color, anchor="mm")
+    draw.text((cx, spec["site"]), site_text, font=site_font, fill=muted, anchor="mm")
 
     out = BytesIO()
-    image.save(out, "PNG", optimize=False, compress_level=7)
+    if image_ext(slug) == "jpg":
+        image.save(out, "JPEG", quality=85, optimize=True, progressive=True)
+    else:
+        image.save(out, "PNG", optimize=False, compress_level=7)
     return out.getvalue()
 
 
@@ -370,7 +400,8 @@ def _dir():
 
 
 def cache_path(verse_id, estilo, formato=FORMATO_PADRAO, parte=1):
-    return _dir() / f"{int(verse_id)}-{style_or_default(estilo)}-{format_or_default(formato)}-{int(parte)}-v{VERSAO}.png"
+    return _dir() / (f"{int(verse_id)}-{style_or_default(estilo)}-{format_or_default(formato)}-{int(parte)}-v{VERSAO}"
+                     f".{image_ext(estilo)}")
 
 
 def card_verse(verse_id):
@@ -383,7 +414,7 @@ def card_verse(verse_id):
 
 def png_for(verse, estilo, formato=FORMATO_PADRAO, parte=1, code=None):
     """Bytes do cartão: do disco, se já foi desenhado; senão desenha e guarda."""
-    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.png") if code else cache_path(verse["id"], estilo, formato, parte)
+    path = (_dir() / f"c-{code}-{int(parte)}-v{VERSAO}.{image_ext(estilo)}") if code else cache_path(verse["id"], estilo, formato, parte)
     try:
         return path.read_bytes()
     except OSError:
@@ -474,8 +505,8 @@ def recipe(code):
     return (dict(spec, code=row["code"], opens=row["opens"]), verse) if verse else (None, None)
 
 
-def short_image_url(code, parte=1, external=False):
-    path = url_for("cartao.short_image", code=code) + f"?parte={int(parte)}&v={VERSAO}"
+def short_image_url(code, parte=1, external=False, estilo=PADRAO):
+    path = url_for("cartao.short_image", code=code, ext=image_ext(estilo)) + f"?parte={int(parte)}&v={VERSAO}"
     if external:
         return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + path
     return path
@@ -499,17 +530,17 @@ def _is_robot():
 
 def image_url(verse_id, estilo=PADRAO, external=False, formato=FORMATO_PADRAO, parte=1):
     # Sempre na mesma ordem (estilo, formato, parte, v): o cartao.js monta o mesmo endereço e a Cloudflare guarda um só.
-    path = url_for("cartao.image", verse_id=verse_id) + (
+    path = url_for("cartao.image", verse_id=verse_id, ext=image_ext(estilo)) + (
         f"?estilo={style_or_default(estilo)}&formato={format_or_default(formato)}&parte={int(parte)}&v={VERSAO}")
     if external:
         return (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + path
     return path
 
 
-@bp.get("/cartao/<int:verse_id>.png")
-def image(verse_id):
+@bp.get("/cartao/<int:verse_id>.<any(png, jpg):ext>")
+def image(verse_id, ext="png"):
     verse = card_verse(verse_id)
-    if verse is None:
+    if verse is None or ext != image_ext(request.args.get("estilo")):      # um endereço só por cartão
         abort(404)
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
@@ -524,7 +555,7 @@ def image(verse_id):
         abort(404)
     except ImportError:                          # sem Pillow no servidor
         abort(503)
-    response = Response(data, mimetype="image/png")
+    response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
     # O endereço com ?v= da versão atual nunca muda de conteúdo; sem ele, um dia de cache basta.
     if request.args.get("v") == VERSAO:
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
@@ -541,9 +572,21 @@ def page(verse_id):
         abort(404)
     estilo = style_or_default(request.args.get("estilo"))
     formato = format_or_default(request.args.get("formato"))
-    styles = [{"slug": slug, "nome": s["nome"],
-               "swatch": "#%02x%02x%02x" % s["top"], "swatch2": "#%02x%02x%02x" % s["accent"]}
-              for slug, s in ESTILOS.items()]
+    hexa = "#%02x%02x%02x".__mod__
+    current = card_backgrounds.kind(estilo)
+    drawn_now = current[1] if current and current[0] == "desenho" else (None, 1)
+    style_groups = [
+        ("Do site", [{"slug": slug, "nome": s["nome"], "swatch": hexa(s["top"]), "swatch2": hexa(s["accent"])}
+                     for slug, s in ESTILOS.items()]),
+        ("Cores", [{"slug": f"cor-{key}", "nome": nome, "swatch": hexa(top), "swatch2": hexa(bottom)}
+                   for key, (nome, top, bottom) in card_backgrounds.CORES.items()]),
+        ("Desenhados", [{"slug": f"{key}-{drawn_now[1] if drawn_now[0] == key else 1}", "nome": nome, "familia": key,
+                         "swatch": hexa(a), "swatch2": hexa(b)}
+                        for key, (nome, (a, b)) in card_backgrounds.FAMILIAS.items()]),
+    ]
+    for _, group in style_groups:
+        for item in group:
+            item["ext"] = image_ext(item["slug"])
     parts = {slug: len(split_text(verse["text"], slug)) for slug in FORMATOS}
     formats = [{"slug": slug, "nome": f["nome"], "dica": f["dica"], "w": f["size"][0], "h": f["size"][1], "partes": parts[slug]}
                for slug, f in FORMATOS.items()]
@@ -551,12 +594,13 @@ def page(verse_id):
     size = FORMATOS[formato]["size"]
     # Gente recebe o cartão já com o endereço curto no rodapé; robôs (buscadores, prévias) não criam receitas.
     code = None if _is_robot() else recipe_code(verse_id, estilo, formato)
-    images = ([short_image_url(code, i) for i in range(1, parts[formato] + 1)] if code else
+    images = ([short_image_url(code, i, estilo=estilo) for i in range(1, parts[formato] + 1)] if code else
               [image_url(verse_id, estilo, formato=formato, parte=i) for i in range(1, parts[formato] + 1)])
-    return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, styles=styles, formats=formats,
+    return render_template("cartao.html", verse=verse, estilo=estilo, formato=formato, style_groups=style_groups, formats=formats,
+                           variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
                            partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
-                           image_base=url_for("cartao.image", verse_id=verse_id),
-                           filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.png",
+                           image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
+                           filename=f"{base}{'' if formato == FORMATO_PADRAO else '-' + formato}.{image_ext(estilo)}",
                            images=images,
                            og_image=image_url(verse_id, estilo, external=True),
                            canonical_path=url_for("cartao.page", verse_id=verse_id))
@@ -577,13 +621,13 @@ def make_recipe():
     code = recipe_code(verse_id, data.get("estilo"), formato)
     partes = len(split_text(verse["text"], formato))
     return jsonify(codigo=code, endereco=url_for("cartao.received", code=code),
-                   imagens=[short_image_url(code, i) for i in range(1, partes + 1)], partes=partes)
+                   imagens=[short_image_url(code, i, estilo=data.get("estilo")) for i in range(1, partes + 1)], partes=partes)
 
 
-@bp.get("/c/<code>.png")
-def short_image(code):
+@bp.get("/c/<code>.<any(png, jpg):ext>")
+def short_image(code, ext="png"):
     spec, verse = recipe(code)
-    if spec is None:
+    if spec is None or ext != image_ext(spec["estilo"]):
         abort(404)
     try:
         parte = int(request.args.get("parte") or 1)
@@ -595,7 +639,7 @@ def short_image(code):
         data = png_for(verse, spec["estilo"], spec["formato"], parte, spec["code"])
     except ImportError:
         abort(503)
-    response = Response(data, mimetype="image/png")
+    response = Response(data, mimetype="image/jpeg" if ext == "jpg" else "image/png")
     if request.args.get("v") == VERSAO:
         response.headers["Cache-Control"] = "public, max-age=31536000, immutable"
     else:
@@ -630,8 +674,8 @@ def received(code):
     size = FORMATOS[spec["formato"]]["size"]
     response = current_app.make_response(render_template(
         "cartao_recebido.html", verse=verse, code=spec["code"], size=size, partes=partes, own=own,
-        images=[short_image_url(spec["code"], i) for i in range(1, partes + 1)],
-        og_image=short_image_url(spec["code"], external=True), og_size=size,
+        images=[short_image_url(spec["code"], i, estilo=spec["estilo"]) for i in range(1, partes + 1)],
+        og_image=short_image_url(spec["code"], external=True, estilo=spec["estilo"]), og_size=size,
         canonical_path=url_for("cartao.page", verse_id=verse["id"])))
     response.headers["X-Robots-Tag"] = "noindex"        # é o cartão de alguém; a página do versículo é /cartao/<id>
     return response
