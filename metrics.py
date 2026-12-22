@@ -256,8 +256,8 @@ def card_funnel(db, n=30):
                          AND path LIKE '/cartao/%'""", (first,)),
         accounts=_one(db, "SELECT count(*) FROM user_acquisition WHERE source='cartao' AND first_seen>=?", (first,)))
     channels = {row[0] or "folha": row[1] for row in db.execute(
-        "SELECT detail, count(*) FROM site_events WHERE kind='card_share' AND day>=? GROUP BY detail", (first,))}
-    styles = _rows(db, """SELECT detail label, count(*) n FROM site_events WHERE kind='card_edit' AND day>=?
+        "SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_share' AND day>=? GROUP BY detail", (first,))}
+    styles = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_edit' AND day>=?
                           GROUP BY detail ORDER BY n DESC""", (first,))
     formats = _rows(db, """SELECT detail label, count(*) n FROM site_events WHERE kind='card_format' AND day>=?
                            GROUP BY detail ORDER BY n DESC""", (first,))

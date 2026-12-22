@@ -189,6 +189,15 @@ class CardFunnelTest(TestCase):
             funnel = metrics.card_funnel(db)
         self.assertEqual([s["value"] for s in funnel["steps"]], [1, 1, 0, 1, 1])      # não trocou o formato
         self.assertEqual(funnel["channels"], {"arquivo": 1})
+        # O mesmo visitante repetindo o toque conta uma vez por canal e por fundo, como os passos do funil.
+        for payload in ({"tipo": "fundo", "detalhe": "noite", "verso": PSALM_23_1},
+                        {"tipo": "compartilhar", "detalhe": "arquivo", "verso": PSALM_23_1}):
+            self.assertEqual(self.post(payload, token).status_code, 204)
+        with self.app.app_context():
+            from core import get_db
+            funnel = metrics.card_funnel(get_db())
+        self.assertEqual(funnel["channels"], {"arquivo": 1})
+        self.assertEqual([(s["label"], s["n"]) for s in funnel["styles"]], [("noite", 1)])
 
     def test_unknown_values_are_cleaned_or_refused(self):
         token = self.csrf()
@@ -432,6 +441,13 @@ class ShortAddressTest(TestCase):
             import metrics
             back = metrics.card_funnel(db)["back"]
         self.assertEqual((back["opened"], back["made"]), (1, 1))
+
+    def test_received_page_respects_do_not_track(self):
+        code = re.search(r'data-code="([A-Z0-9]{5})"', self.page()).group(1)
+        visitor = self.app.test_client()
+        self.assertEqual(visitor.get(f"/c/{code}", headers={**self.BROWSER, "Sec-GPC": "1"}).status_code, 200)
+        with visitor.session_transaction() as saved:
+            self.assertNotEqual((saved.get("touch") or {}).get("source"), "cartao")
 
     def test_unknown_or_malformed_code_goes_to_today(self):
         for code in ("ZZZZZ", "0OIL1", "abc", "K7Q2MX"):

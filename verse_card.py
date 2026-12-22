@@ -662,10 +662,10 @@ def received(code):
         with db:
             db.execute("UPDATE card_recipes SET opens=opens+1, last_seen=? WHERE code=?", (int(time.time()), spec["code"]))
         # Quem digitou o endereço do status chega sem referência: a visita e a conta que vier depois contam como "cartao".
+        import telemetry
         touch = session.get("touch")
-        if touch is None or touch.get("landing") == request.path[:120]:
+        if telemetry._tracking_allowed() and (touch is None or touch.get("landing") == request.path[:120]):
             from datetime import datetime
-            import telemetry
             session["touch"] = {"source": "cartao", "medium": "cartao", "campaign": spec["code"], "landing": request.path[:120],
                                 "day": datetime.now(telemetry.BRT).strftime("%Y-%m-%d")}
     partes = len(split_text(verse["text"], spec["formato"]))
