@@ -435,7 +435,7 @@ def _prune(folder):
     if random.random() > .05:
         return
     with _lock:
-        files = sorted(folder.glob("*.png"), key=lambda p: p.stat().st_mtime)
+        files = sorted([*folder.glob("*.png"), *folder.glob("*.jpg")], key=lambda p: p.stat().st_mtime)   # os desenhados saem em JPEG
         for old in files[:max(0, len(files) - MAX_FILES)]:
             try:
                 old.unlink()

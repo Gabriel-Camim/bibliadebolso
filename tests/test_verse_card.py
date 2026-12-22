@@ -478,6 +478,20 @@ class CardBackgroundsTest(TestCase):
                                    APP_DATA_DIR=str(self.folder), PUBLIC_BASE_URL="https://bibliadebolso.com"))
         self.client = self.app.test_client()
 
+
+    def test_cache_limit_counts_jpeg_cards_too(self):
+        import os, tempfile
+        from pathlib import Path
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as folder:
+            folder = Path(folder)
+            for i, ext in enumerate(["png", "jpg", "jpg", "png", "jpg"]):
+                path = folder / f"{i}.{ext}"
+                path.write_bytes(b"x")
+                os.utime(path, (1000 + i, 1000 + i))
+            with mock.patch.object(verse_card, "MAX_FILES", 2), mock.patch.object(verse_card.random, "random", return_value=0):
+                verse_card._prune(folder)
+            self.assertEqual(sorted(p.name for p in folder.iterdir()), ["3.png", "4.jpg"])
     def test_style_names_are_checked(self):
         import card_backgrounds as cb
         self.assertEqual(verse_card.style_or_default("cor-vinho"), "cor-vinho")
