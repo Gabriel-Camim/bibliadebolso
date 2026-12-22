@@ -19,7 +19,9 @@ from core import get_db
 AUTO_HIDE = 3
 BAN_DAYS = {"1": "1 dia", "7": "7 dias", "30": "30 dias", "0": "Sem prazo"}
 # o que cada tipo de denúncia oculta: tabela e coluna de autor
-TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id"), "story": ("stories", "user_id")}
+TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id"), "story": ("stories", "user_id"),
+           "oracao_campanha": ("fund_prayers", "user_id")}          # oração escrita na página de uma campanha (fund_talk)
+GROUP_KINDS = ("post", "comment", "oracao_campanha")              # o que a equipe da página decide
 # o que uma pessoa suspensa ainda pode fazer
 _FREE = {"social.flag", "friends.block", "social.mute", "friends.age_page", "friends.notifications_page", "events.flag",
          "social.hoje_part", "social.report_profile"}
@@ -88,6 +90,8 @@ def group_of(db, kind, target_id):
         row = db.execute("SELECT group_id FROM posts WHERE id=?", (target_id,)).fetchone()
     elif kind == "comment":
         row = db.execute("SELECT p.group_id FROM post_comments c JOIN posts p ON p.id=c.post_id WHERE c.id=?", (target_id,)).fetchone()
+    elif kind == "oracao_campanha":
+        row = db.execute("SELECT c.group_id FROM fund_prayers p JOIN fund_campaigns c ON c.id=p.campaign_id WHERE p.id=?", (target_id,)).fetchone()
     else:
         return None
     return row[0] if row else None
@@ -150,13 +154,22 @@ def author_of(db, kind, target_id):
 
 
 def group_reports(db, group_id):
-    """Fila da equipe de um grupo: denúncias abertas de publicações e comentários dele, uma linha por alvo."""
-    return db.execute("""SELECT r.kind, r.target_id, count(*) AS n, max(r.created) AS last, group_concat(DISTINCT r.reason) AS reasons, max(r.outcome) AS outcome,
+    """Fila da equipe de um grupo: denúncias abertas de publicações, comentários e orações de campanha dele, uma linha por
+    alvo, com o endereço onde ver (link)."""
+    import fund_talk
+    rows = db.execute("""SELECT r.kind, r.target_id, count(*) AS n, max(r.created) AS last, group_concat(DISTINCT r.reason) AS reasons, max(r.outcome) AS outcome,
                          CASE r.kind WHEN 'post' THEN (SELECT substr(body,1,200) FROM posts WHERE id=r.target_id)
+                                     WHEN 'oracao_campanha' THEN (SELECT substr(body,1,200) FROM fund_prayers WHERE id=r.target_id)
                                      ELSE (SELECT substr(body,1,200) FROM post_comments WHERE id=r.target_id) END AS snippet,
-                         CASE r.kind WHEN 'post' THEN r.target_id ELSE (SELECT post_id FROM post_comments WHERE id=r.target_id) END AS post_id
-                         FROM community_reports r WHERE r.group_id=? AND r.resolved=0 AND r.kind IN ('post','comment')
+                         CASE r.kind WHEN 'post' THEN r.target_id WHEN 'oracao_campanha' THEN NULL
+                                     ELSE (SELECT post_id FROM post_comments WHERE id=r.target_id) END AS post_id
+                         FROM community_reports r WHERE r.group_id=? AND r.resolved=0 AND r.kind IN ('post','comment','oracao_campanha')
                          GROUP BY r.kind, r.target_id ORDER BY last DESC LIMIT 30""", (group_id,)).fetchall()
+    out = []
+    for r in rows:
+        link = fund_talk.report_link(db, r["kind"], r["target_id"]) if r["kind"] != "post" else None
+        out.append(dict(r, link=link or (url_for("social.post_page", post_id=r["post_id"]) if r["post_id"] else "")))
+    return out
 
 
 @social.bp.post("/comunidade/g/<slug>/denuncias")
@@ -170,7 +183,7 @@ def group_report_action(slug):
     user = current_user()
     staff.require(db, g["id"], user, "moderar")
     kind, target = request.form.get("kind"), request.form.get("target", type=int)
-    if kind not in ("post", "comment") or not target or group_of(db, kind, target) != g["id"]:
+    if kind not in GROUP_KINDS or not target or group_of(db, kind, target) != g["id"]:
         abort(404)
     with db:
         if request.form.get("acao") == "retirar":
@@ -275,8 +288,14 @@ def admin_reports(db):
             row = db.execute("SELECT substr(body,1,200), hidden FROM posts WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0] if row else ""), url_for("social.post_page", post_id=r["target_id"])
         elif r["kind"] == "comment":
+            import fund_talk
             row = db.execute("SELECT substr(body,1,200), post_id FROM post_comments WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0] if row else ""), (url_for("social.post_page", post_id=row[1]) + "#comentarios" if row else "")
+            link = fund_talk.report_link(db, "comment", r["target_id"]) or link          # comentário de campanha: a página dela
+        elif r["kind"] == "oracao_campanha":
+            import fund_talk
+            row = db.execute("SELECT substr(body,1,200) FROM fund_prayers WHERE id=?", (r["target_id"],)).fetchone()
+            snippet, link = (row[0] if row else ""), (fund_talk.report_link(db, r["kind"], r["target_id"]) or "")
         elif r["kind"] == "reflexao":
             row = db.execute("SELECT substr(body,1,200) FROM daily_reflections WHERE id=?", (r["target_id"],)).fetchone()
             snippet = row[0] if row else ""

@@ -1,0 +1,85 @@
+{# Orações e comentários da campanha (etapa 11), como final/campanha.html. As abas são dois botões de rádio irmãos dos
+   painéis: trocam sem script (CSS ~); ?aba=comentarios abre a segunda. fund_talk.js abre a aba do endereço, marca
+   "Orei"/"Amém" sem recarregar, conta as letras e traz mais orações (com "carregando" e "erro"). Variáveis: c, talk, path. #}
+{% from "_fund_wizard_ui.html" import ico %}
+{% import "_fund_talk_items.html" as ti %}
+{% set t = talk %}
+{% set cm_tab = t.tab == 'comentarios' %}
+<section class="fp-sec ft" id="oracoes" aria-labelledby="talk-h" data-ft data-more-url="{{ url_for('fund_talk.prayer_page', cid=c.id) }}">
+  <h2 id="talk-h">Orações e comentários</h2>
+  <input type="radio" name="ft-aba" id="ft-aba-or" class="ft-radio" aria-controls="ft-p-or"{% if not cm_tab %} checked{% endif %}>
+  <input type="radio" name="ft-aba" id="ft-aba-cm" class="ft-radio" aria-controls="comentarios"{% if cm_tab %} checked{% endif %}>
+  <div class="ft-tabs"><label for="ft-aba-or">Orações{% if t.n_prayers %} · {{ t.n_prayers }}{% endif %}</label><label for="ft-aba-cm">Comentários{% if t.n_comments and (not t.off or t.mod) %} · {{ t.n_comments }}{% endif %}</label></div>
+
+  <div class="ft-pane ft-or" id="ft-p-or">
+    <div class="ft-top">
+      <p data-ft-people>{% if t.people %}<b>{{ t.people_count }}</b> {{ t.people_verb }} por esta campanha.{% else %}Seja a primeira pessoa a orar por esta campanha.{% endif %}</p>
+      {% if t.can_write and t.why is none %}
+      <form method="post" action="{{ url_for('fund_talk.pray', cid=c.id) }}" data-ft-toggle data-ft-today>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="hoje">
+        <button class="fp-btn sec sm" type="submit" aria-pressed="{{ 'true' if t.prayed_today else 'false' }}"{% if t.prayed_today %} disabled{% endif %}>{{ ico('check' if t.prayed_today else 'heart') }}<span data-ft-text>{{ 'Você orou hoje' if t.prayed_today else 'Orei hoje' }}</span></button>
+      </form>
+      {% elif t.can_write and t.why == 'conta' %}<a class="fp-btn sec sm" href="{{ url_for('accounts.login', next=path ~ '#oracoes') }}">{{ ico('heart') }}Orei hoje</a>
+      {% elif t.can_write and t.why == 'idade' %}<a class="fp-btn sec sm" href="{{ url_for('friends.age_page', next=path ~ '#oracoes') }}">{{ ico('heart') }}Orei hoje</a>{% endif %}
+    </div>
+    {% if t.why_text %}<p class="fp-note">{{ ico('info') }}<span>{{ t.why_text }}</span></p>{% endif %}
+
+    {% if t.can_write and t.why is none %}
+    {% set d = t.draft if t.draft.form == 'oracao' else {} %}
+    <form class="ft-compose" method="post" action="{{ url_for('fund_talk.pray', cid=c.id) }}" id="orar">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="escrever">
+      <label class="fp-field"><span class="lbl">Escrever uma oração</span>
+        <textarea name="body" maxlength="{{ t.prayer_max }}" rows="3" placeholder="Por exemplo: que a obra termine antes das chuvas" data-ft-count-src
+          {% if d.error %}aria-invalid="true" aria-describedby="orar-erro" autofocus{% endif %}>{{ d.body }}</textarea>
+        <span class="help" data-ft-count data-max="{{ t.prayer_max }}">Até {{ t.prayer_max }} letras.</span></label>
+      {% if d.error %}<p class="ft-error" id="orar-erro" role="alert">{{ ico('alert') }}<span>{{ d.error }}</span></p>{% endif %}
+      <fieldset><legend>Quem pode ler</legend><div class="ft-seg">
+        <label><input type="radio" name="vis" value="publica"{% if d.vis != 'igreja' %} checked{% endif %} data-ft-vis>Todos</label>
+        <label><input type="radio" name="vis" value="igreja"{% if d.vis == 'igreja' %} checked{% endif %} data-ft-vis>Só a igreja</label></div></fieldset>
+      <label class="ft-check"><input type="checkbox" name="compartilhar" value="1"{% if d.share %} checked{% endif %} data-ft-share><span>Deixar outras pessoas compartilharem esta oração</span></label>
+      <div class="ft-row"><span class="help">Orações não aceitam links.</span><button class="fp-btn sm" type="submit">Publicar oração</button></div>
+    </form>
+    {% elif t.can_write and t.why == 'conta' %}<p class="ft-hint"><a href="{{ url_for('accounts.login', next=path ~ '#orar') }}">Entre na sua conta</a> para escrever uma oração.</p>
+    {% elif t.can_write and t.why == 'idade' %}<p class="ft-hint">Para orar e comentar, <a href="{{ url_for('friends.age_page', next=path ~ '#orar') }}">informe a sua data de nascimento</a>. A comunidade é para quem tem 12 anos ou mais.</p>{% endif %}
+
+    {% if t.readable %}
+    <ul class="ft-list" data-ft-list>{% for p in t.prayers %}{{ ti.prayer(p, c, t, path) }}{% endfor %}</ul>
+    {% if t.more %}<a class="fp-btn sec ft-more" href="{{ path }}?oracoes=todas#oracoes" data-ft-more data-before="{{ t.prayers[-1].id if t.prayers else '' }}" data-left="{{ t.more }}">Ver mais {{ t.more }} {{ 'oração' if t.more == 1 else 'orações' }}</a>{% endif %}
+    <div class="ft-status" data-ft-status role="status" aria-live="polite"></div>
+    {% endif %}
+  </div>
+
+  <div class="ft-pane ft-cm" id="comentarios">
+    {% if t.mod %}
+    <details class="ft-mod"{% if t.n_waiting %} open{% endif %}><summary>{{ ico('shield', 18) }}Moderação dos comentários{% if t.n_waiting %} · {{ t.n_waiting }} {{ 'espera' if t.n_waiting == 1 else 'esperam' }} aprovação{% endif %}</summary>
+      <form method="post" action="{{ url_for('fund_talk.talk_settings', cid=c.id) }}" class="fp-stack" style="--gap:.75rem">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <fieldset><legend>Comentários desta campanha</legend><div class="fp-opts">
+          {% for key, label in t.modes.items() %}<label class="fp-opt"><input type="radio" name="comentarios" value="{{ key }}"{% if t.mode == key %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div></fieldset>
+        <p class="help">Só a equipe vê esta parte. As orações não mudam.</p>
+        <button class="fp-btn sec sm" type="submit">Salvar</button>
+      </form></details>
+    {% endif %}
+    {% if t.off %}<p class="fp-note">{{ ico('info') }}<span>A igreja desligou os comentários desta campanha. As orações continuam abertas.{% if t.mod and t.comments %} Só a equipe vê os comentários que já existiam.{% endif %}</span></p>{% endif %}
+    {% if t.readable %}
+    {% if t.comments %}<ul class="ft-list">{% for m in t.comments %}{{ ti.comment(m, c, t, path) }}{% endfor %}</ul>
+    {% elif not t.off %}<p class="ft-empty">Nenhum comentário ainda.</p>{% endif %}
+    {% endif %}
+    {% if not t.off and t.can_write %}
+      {% if t.why is none %}
+      {% set d = t.draft if t.draft.form == 'comentario' else {} %}
+      <form class="ft-compose" method="post" action="{{ url_for('fund_talk.comment', cid=c.id) }}" id="comentar">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="fp-field"><span class="lbl">Comentar</span>
+          <textarea name="body" maxlength="{{ t.comment_max }}" rows="3" placeholder="Escreva uma pergunta ou um recado para a igreja" data-ft-count-src data-ft-comment
+            {% if d.error %}aria-invalid="true" aria-describedby="comentar-erro" autofocus{% endif %}>{% if d.body %}{{ d.body }}{% elif t.reply %}@{{ t.reply }} {% endif %}</textarea>
+          <span class="help" data-ft-count data-max="{{ t.comment_max }}">Até {{ t.comment_max }} letras.{% if t.mode == 'aprovacao' and not t.mod %} A igreja aprova cada comentário antes de aparecer.{% endif %}</span></label>
+        {% if d.error %}<p class="ft-error" id="comentar-erro" role="alert">{{ ico('alert') }}<span>{{ d.error }}</span></p>{% endif %}
+        <div class="ft-row end"><button class="fp-btn sm" type="submit">Publicar comentário</button></div>
+      </form>
+      {% elif t.why == 'conta' %}<p class="ft-hint"><a href="{{ url_for('accounts.login', next=path ~ '?aba=comentarios#comentar') }}">Entre na sua conta</a> para comentar.</p>
+      {% elif t.why == 'idade' %}<p class="ft-hint">Para comentar, <a href="{{ url_for('friends.age_page', next=path ~ '?aba=comentarios#comentar') }}">informe a sua data de nascimento</a>.</p>
+      {% elif t.why_text %}<p class="fp-note">{{ ico('info') }}<span>{{ t.why_text }}</span></p>{% endif %}
+    {% endif %}
+  </div>
+</section>

@@ -38,14 +38,14 @@
   <h2>Denúncias abertas</h2>
   <p>Uma linha por conteúdo. Com 3 denúncias de pessoas diferentes, publicação, comentário ou reflexão some sozinho e espera a sua decisão (marcado como <b>oculto até decidir</b>). Quem denunciou é avisado quando o conteúdo sai.</p>
   <div class="card"><table class="admin-table"><thead><tr><th>Quando</th><th>O quê</th><th>Motivos</th><th>Autor</th><th></th></tr></thead><tbody>
-    {% set labels = {'post': 'Publicação', 'comment': 'Comentário', 'reflexao': 'Reflexão do dia', 'story': 'Story', 'grupo': 'Grupo', 'event': 'Evento', 'mensagem': 'Mensagem privada', 'perfil': 'Perfil'} %}
+    {% set labels = {'post': 'Publicação', 'comment': 'Comentário', 'reflexao': 'Reflexão do dia', 'story': 'Story', 'grupo': 'Grupo', 'event': 'Evento', 'mensagem': 'Mensagem privada', 'perfil': 'Perfil', 'oracao_campanha': 'Oração numa campanha'} %}
     {% for r in reports %}<tr><td>{{ r.last|dia }}</td>
       <td>{% if r.link %}<a href="{{ r.link }}">{{ labels.get(r.kind, r.kind) }}</a>{% else %}{{ labels.get(r.kind, r.kind) }}{% endif %}{% if r.group_name %} · em {{ r.group_name }}{% endif %}
         {% if r.outcome == 'auto' %}<br><b>oculto até decidir</b>{% endif %}{% if r.snippet %}<br><small>{{ r.snippet }}</small>{% endif %}{% if r.kind == 'mensagem' %}<br><small>Só a mensagem denunciada aparece aqui.</small>{% endif %}</td>
       <td>{% for k in (r.reasons or '').split(',') %}{{ reasons.get(k, k) }}{{ ', ' if not loop.last }}{% endfor %}<br><small>{{ r.n }} denúncia{{ '' if r.n == 1 else 's' }}{% if r.notes %} · {{ r.notes }}{% endif %}</small></td>
       <td>{{ r.author or '—' }}{% if r.banned %}<br><small>suspenso</small>{% endif %}</td>
       <td><form method="post" style="display:flex;flex-wrap:wrap;gap:.4rem;align-items:center"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="kind" value="{{ r.kind }}"><input type="hidden" name="target" value="{{ r.target_id }}">
-        {% if r.kind in ('post', 'comment', 'reflexao', 'story') %}<button class="button secondary" name="action" value="retirar">Retirar</button>
+        {% if r.kind in ('post', 'comment', 'reflexao', 'story', 'oracao_campanha') %}<button class="button secondary" name="action" value="retirar">Retirar</button>
         {% elif r.kind == 'event' %}<input type="hidden" name="event" value="{{ r.target_id }}"><button class="button secondary" name="action" value="hide_event">Ocultar evento</button>
         {% elif r.kind == 'mensagem' %}<button class="button secondary" name="action" value="hide_mensagem">Remover</button>
         {% elif r.kind == 'grupo' %}<button class="button secondary" name="action" value="hide_group">Ocultar grupo</button>{% endif %}

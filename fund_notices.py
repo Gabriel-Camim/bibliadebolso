@@ -20,8 +20,11 @@ O que existe nesta etapa
   - Texto e destino de cada aviso: parts() e href(), usados pelo painel do sino, pela página de avisos e pelo e-mail do
     resumo (social_mail, tema Campanhas, desligado por padrão).
 
+Etapa 11 (fund_talk): campanha_oracao agrupado por campanha e dia para a equipe (prayed), campanha_comentario e
+campanha_comentario_aprovar para a equipe, campanha_mencao para quem foi mencionado num comentário.
+
 O que fica para depois (PENDING, abaixo): novidade com "avisar" (não há novidades ainda: fund_page.updates() devolve
-lista vazia), orações, contas e prazos, encerramento, aditivo, pausa automática, suspensão e retirada.
+lista vazia), contas e prazos, encerramento, aditivo, pausa automática, suspensão e retirada.
 """
 import time
 from datetime import timedelta
@@ -45,8 +48,6 @@ SOURCES = ("marcou", "doou", "orou")
 PENDING = {
     "campanha_novidade": (10, "novidade com “avisar”, no máximo update_notify_per_week por semana, para quem acompanha. "
                               "Falta a tela de novidades (fund_page.updates() ainda devolve lista vazia)."),
-    "campanha_oracao": (11, "oração pública, agrupada por campanha e dia, para a equipe com arrecadação"),
-    "campanha_comentario": (11, "já existe como 'comentario' no post âncora da campanha"),
     "campanha_contas": (14, "comprovantes publicados, agrupados por dia, para quem contribuiu"),
     "campanha_contas_prazo": (14, "15 e 3 dias antes, no dia e atrasada, para a tesouraria"),
     "campanha_pausa_auto": (16, "pausa automática (Stripe, denúncias, contas), para a equipe e o dono do site"),
@@ -71,6 +72,12 @@ TEXT = {
     "campanha_marco_75": "A campanha {camp} chegou a 75% da meta.",
     "campanha_reta_final": "Faltam 3 dias para o fim da campanha {camp}.",
     "campanha_contribuicoes": "Ontem a campanha {camp} recebeu {count} ({amount}).",
+    # etapa 11: orações e comentários (fund_talk). campanha_oracao é uma linha por campanha por dia; o texto muda com
+    # o número de pessoas (ALT, abaixo).
+    "campanha_oracao": "{who} e mais {others} pessoas oraram pela campanha {camp}.",
+    "campanha_comentario": "{who} comentou na campanha {camp}.",
+    "campanha_comentario_aprovar": "{who} comentou na campanha {camp}. O comentário espera a aprovação da igreja.",
+    "campanha_mencao": "{who} mencionou você num comentário da campanha {camp}.",
     # etapa 9 (o texto é o mesmo de friends.KIND_TEXT, agora com a frase inteira)
     "campanha_reembolso_pedido": "Um pedido de reembolso chegou na campanha {camp}.",
     "campanha_contestacao": "Uma contribuição com cartão foi contestada na campanha {camp}.",
@@ -80,12 +87,24 @@ TEXT = {
     "arrecadacao_recusada": "A Bíblia de Bolso não aprovou a liberação {of_church}. O motivo está na página da arrecadação.",
     "arrecadacao_stripe": "A Stripe pede dados {of_church} para continuar recebendo.",
 }
+# Os textos de campanha_oracao por número de pessoas e os textos sem nome de quem fez (conta apagada).
+ALT = {
+    ("campanha_oracao", 1): "{who} orou pela campanha {camp}.",
+    ("campanha_oracao", 2): "{who} e mais 1 pessoa oraram pela campanha {camp}.",
+    ("campanha_oracao", "sem_nome_1"): "Uma pessoa orou pela campanha {camp}.",
+    ("campanha_oracao", "sem_nome"): "{people} pessoas oraram pela campanha {camp}.",
+    ("campanha_comentario", "sem_nome"): "Há um comentário novo na campanha {camp}.",
+    ("campanha_comentario_aprovar", "sem_nome"): "Um comentário na campanha {camp} espera a aprovação da igreja.",
+    ("campanha_mencao", "sem_nome"): "Mencionaram você num comentário da campanha {camp}.",
+}
+TALK_KINDS = ("campanha_comentario", "campanha_comentario_aprovar", "campanha_mencao")
 TREASURY_KINDS = ("campanha_contribuicoes", "campanha_reembolso_pedido", "campanha_contestacao")
 TEAM_KINDS = ("campanha_assinada", "campanha_assinada_analise", "campanha_analise_ok", "campanha_analise_ajuste",
               "campanha_marco_25", "campanha_marco_50", "campanha_marco_75")
 ICON = {"campanha_contestacao": "shield", "campanha_reembolso_pedido": "shield", "campanha_reembolso": "shield",
         "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
-        "campanha_contribuicoes": "heart", "campanha_reta_final": "clock"}
+        "campanha_contribuicoes": "heart", "campanha_reta_final": "clock", "campanha_comentario": "chat",
+        "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat"}
 
 
 def init(db):
@@ -318,6 +337,32 @@ def after_paid(db, row, now=None):
     return None
 
 
+# ───────── orações e comentários (etapa 11, chamado por fund_talk dentro da transação da gravação)
+def prayed(db, camp, uid, now=None):
+    """Oração para todos: uma linha por campanha por dia de Brasília para a equipe com arrecadação (campanha_oracao), com
+    quem orou primeiro. As orações seguintes do dia só atualizam o número de pessoas (fund_notice_log.people), que o
+    texto do aviso lê na hora: "Ana e mais 4 pessoas oraram pela campanha …"."""
+    import fund_talk
+    now = now or _now()
+    day = fund_talk.day_of(now)
+    key = f"oracao:{day}"
+    start, stop = fund_talk.day_bounds(day)
+    people = db.execute("""SELECT count(DISTINCT user_id) FROM fund_prayers WHERE campaign_id=? AND visibility='publica'
+                           AND created>=? AND created<?""", (camp["id"], start, stop)).fetchone()[0]
+    if _once(db, camp, key, now, people=max(people, 1)):
+        log = db.execute("SELECT id FROM fund_notice_log WHERE campaign_id=? AND key=?", (camp["id"], key)).fetchone()["id"]
+        _notify_each(db, team(db, camp), "campanha_oracao", camp["id"], actor=uid, ref2=log, now=now)
+        return True
+    db.execute("UPDATE fund_notice_log SET people=? WHERE campaign_id=? AND key=?", (max(people, 1), camp["id"], key))
+    _forget(team(db, camp))
+    return False
+
+
+def notify_team(db, camp, kind, actor, now=None):
+    """Um aviso para cada pessoa da equipe com arrecadação (menos quem fez), dentro da transação de quem chama."""
+    _notify_each(db, team(db, camp), kind, camp["id"], actor=actor, now=now)
+
+
 # ───────── agendador
 def tick(db, now=None):
     """Reta final e resumo diário de ontem. {'reta_final': n, 'resumos': n}."""
@@ -419,7 +464,10 @@ def parts(n):
               "a_church": None, "of_church": None, "church": (church, True), "opens": (opens or "na data marcada", False),
               "count": (f"{count} contribuição" if count == 1 else f"{count} contribuições", False),
               "amount": (fr.money(n.get("digest_cents") or 0), False)}
-    template = TEXT.get(kind) or "{camp}"
+    people = max(1, n.get("digest_people") or 1)
+    values["others"] = (f"{people - 1:,}".replace(",", "."), False)
+    values["people"] = (f"{people:,}".replace(",", "."), False)
+    template = _template(kind, bool(n.get("name")), people)
     out = []
     for chunk in _split(template):
         if chunk.startswith("{") and chunk.endswith("}"):
@@ -432,6 +480,17 @@ def parts(n):
         elif chunk:
             out.append((chunk, False))
     return out
+
+
+def _template(kind, named, people):
+    if kind == "campanha_oracao":
+        if not named:
+            return ALT[(kind, "sem_nome_1" if people == 1 else "sem_nome")]
+        if people <= 2:
+            return ALT[(kind, people)]
+    elif not named and (kind, "sem_nome") in ALT:
+        return ALT[(kind, "sem_nome")]
+    return TEXT.get(kind) or "{camp}"
 
 
 def _split(template):
@@ -456,6 +515,10 @@ def href(n):
         return url_for("fund_refunds.treasury", cid=ref)
     if kind in TEAM_KINDS:
         return url_for("fund_campaigns.step", cid=ref, etapa=7)
+    if kind == "campanha_oracao":
+        return url_for("fund_page.page", cid=ref, _anchor="oracoes")
+    if kind in TALK_KINDS:
+        return url_for("fund_page.page", cid=ref, aba="comentarios", _anchor="comentarios")
     return url_for("fund_page.page", cid=ref)
 
 
@@ -473,6 +536,12 @@ def link_text(n):
         return "responder"
     if kind == "campanha_contribuicoes":
         return "ver as contribuições"
+    if kind == "campanha_oracao":
+        return "ver as orações"
+    if kind == "campanha_comentario_aprovar":
+        return "aprovar"
+    if kind in TALK_KINDS:
+        return "ver o comentário"
     if kind.startswith("arrecadacao"):
         return "ver a arrecadação"
     return "ver a campanha"
