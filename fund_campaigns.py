@@ -1348,6 +1348,8 @@ def _preview_photo(db, cid, user):
     camp = fund_page.load(db, cid)
     if camp is None or camp["g_city"] is None:
         return False
+    if camp["status"] == "rascunho" and not camp["revision"]:     # rascunho nunca enviado: só quem edita
+        return False
     return fund_page.team_role(db, camp, user) is not None
 
 
