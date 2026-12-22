@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% set admin_page = true %}
+{% from "_admin_ui.html" import nav %}
+{% from "_fund_sign_ui.html" import icon, doc_body %}
+{% block title %}Termos da arrecadação · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_admin.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}">{% endblock %}
+{% set here = url_for('fund_sign.admin_terms', tipo=kind) %}
+{% macro err(key) %}{% if errors.get(key) %}<p class="err" id="e-{{ key }}">{{ icon('alert', 18) }}<span>{{ errors[key] }}</span></p>{% endif %}{% endmacro %}
+{% macro bad(key) %}{% if errors.get(key) %} aria-invalid="true" aria-describedby="e-{{ key }}"{% endif %}{% endmacro %}
+{% macro diff_list(lines) %}
+  <ol class="ft-diff">{% for tag, line in lines %}<li class="{{ tag }}"><span class="vh">{{ {'add': 'Entrou: ', 'del': 'Saiu: '}.get(tag, '') }}</span>{{ line or ' ' }}</li>{% endfor %}</ol>
+{% endmacro %}
+
+{% block content %}
+<div class="fa">
+  <div class="ap">{{ nav('fund') }}</div>
+  <nav class="fa-subnav" aria-label="Arrecadação">{% for s in subnav %}<a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.label }}</a>{% endfor %}</nav>
+
+  <div class="fa-top">
+    <h1>Termos</h1>
+    <p class="fa-lede">Cada termo tem versões. Publicada, a versão não muda mais: quem assinou fica com o texto exato e o código dele (SHA-256). Para mudar, crie a versão seguinte.</p>
+    <nav class="fa-jump" aria-label="Tipo de termo">{% for k, name in kinds.items() %}<a href="{{ url_for('fund_sign.admin_terms', tipo=k) }}"{% if k == kind %} aria-current="page"{% endif %}>{{ name }}</a>{% endfor %}</nav>
+  </div>
+
+  {% if view %}
+  <section class="fa-box fa-pol" aria-labelledby="h-view">
+    <header><h2 id="h-view">{{ kinds[kind] }}, versão {{ view.number }}</h2>
+      <p>{% if view.status == 'rascunho' %}Rascunho{% else %}Publicada em {{ when(view.published_at) }}{% if view.status == 'aposentada' %}, aposentada em {{ when(view.retired_at) }}{% endif %}{% endif %}. <a href="{{ here }}">Voltar</a></p></header>
+    <p class="help">SHA-256 do texto-modelo: <span class="mono">{{ hash_blocks(view.sha256) }}</span></p>
+    <p class="help">Revisão jurídica: {{ view.legal_reviewed_by or 'não registrada' }}{% if view.legal_reviewed_at %}, em {{ view.legal_reviewed_at }}{% endif %}</p>
+    {% if view_diff %}<details><summary>O que mudou em relação à versão {{ view_prev.number }}</summary>{{ diff_list(view_diff) }}</details>{% endif %}
+    <div class="fs fs-embed"><div class="fs-doc"><div class="fs-doc-b" tabindex="0" role="region" aria-label="Texto da versão {{ view.number }}">{{ doc_body(view_blocks) }}</div></div></div>
+  </section>
+  {% endif %}
+
+  <section class="fa-box fa-pol" aria-labelledby="h-cur">
+    <header><h2 id="h-cur">Em vigor</h2></header>
+    {% if cur %}
+      <p><b>Versão {{ cur.number }}</b>, publicada em {{ when(cur.published_at) }}.{% if cur.requires_reaccept %} Pede nova assinatura de quem assinou a anterior.{% endif %}</p>
+      <p class="help">SHA-256 do texto-modelo: <span class="mono">{{ hash_blocks(cur.sha256) }}</span></p>
+      {% if provisional(cur) %}<p class="fa-note bad">{{ icon('alert') }}<span>Sem revisão jurídica registrada. As telas de assinatura mostram “Texto provisório: aguarda revisão de advogado”.</span></p>
+      {% else %}<p>Revisão jurídica: {{ cur.legal_reviewed_by }}{% if cur.legal_reviewed_at %}, em {{ cur.legal_reviewed_at }}{% endif %}.</p>{% endif %}
+    {% else %}
+      <p class="fa-note warn">{{ icon('alert') }}<span>Nenhuma versão publicada. {% if kind == 'adesao' %}Nenhuma igreja consegue assinar a adesão.{% else %}Nenhuma campanha vai para assinatura.{% endif %}</span></p>
+    {% endif %}
+  </section>
+
+  <form method="post" action="{{ here }}" class="fa-box fa-pol" id="rascunho" aria-labelledby="h-draft" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="tipo" value="{{ kind }}">
+    <header><h2 id="h-draft">{{ 'Rascunho da versão ' ~ draft.number if draft else 'Nova versão' }}</h2>
+      <p>{% if draft %}Salvo em {{ when(draft.updated) }}. Só vale depois de publicado.{% else %}Começa com o texto padrão. Nada é publicado ao salvar.{% endif %}</p></header>
+    {% if not draft %}<p class="fa-note warn">{{ icon('alert') }}<span>O texto padrão é provisório e depende de advogado. Ele já começa com o aviso “TEXTO PROVISÓRIO”. Tire o aviso só quando o advogado revisar.</span></p>{% endif %}
+    <div class="ft-grid">
+      <div class="fa-stack">
+        <label class="fa-field"><span class="lbl">Número da versão</span>
+          <input name="number" value="{{ editing.number }}" maxlength="5" inputmode="decimal" autocomplete="off"{{ bad('number') }}>
+          <span class="help">Formato 1.0, 1.1, 2.0. Maior que a última publicada.</span></label>
+        {{ err('number') }}
+        <label class="fa-field"><span class="lbl">Texto do termo</span>
+          <textarea name="body" rows="22" class="ft-body"{{ bad('body') }}>{{ editing.body }}</textarea>
+          <span class="help">Cada cláusula começa com “## ” e o título. Parágrafos separados por uma linha em branco. Os campos entre chaves são preenchidos com os dados de quem assina.</span></label>
+        {{ err('body') }}
+        {% if draft_unknown and not errors.body %}<p class="err">{{ icon('alert', 18) }}<span>Campos que este termo não conhece: {% for f in draft_unknown %}{{ '{' ~ f ~ '}' }}{{ ', ' if not loop.last }}{% endfor %}.</span></p>{% endif %}
+        <label class="fa-field"><span class="lbl">Compromissos marcados um a um por quem assina</span>
+          <textarea name="commitments" rows="5"{{ bad('commitments') }}>{{ editing.commitments }}</textarea>
+          <span class="help">Um por linha, de 1 a 8. Cada um precisa estar no texto.</span></label>
+        {{ err('commitments') }}
+        <label class="fa-field"><span class="lbl">Nota para o histórico (opcional)</span>
+          <input name="note" value="{{ editing.note }}" maxlength="300" placeholder="Ex.: cláusula de dados revista"></label>
+        <div class="fa-btns"><button class="button" name="acao" value="salvar">Salvar rascunho</button>
+          {% if draft %}<button class="button secondary" name="acao" value="apagar" formnovalidate data-confirm="Apagar o rascunho da versão {{ draft.number }}?">Apagar rascunho</button>{% endif %}</div>
+      </div>
+      <aside class="fa-stack">
+        <div><h3>Campos deste termo</h3>
+          <dl class="ft-fields">{% for key, what in fields %}<div><dt class="mono">{{ '{' ~ key ~ '}' }}</dt><dd>{{ what }}</dd></div>{% endfor %}</dl>
+          {% if kind == 'campanha' %}<p class="help">Os dados da campanha entram quando as campanhas existirem no site. Até lá, a prévia usa exemplos.</p>{% endif %}</div>
+      </aside>
+    </div>
+  </form>
+
+  <section class="fa-box fa-pol" aria-labelledby="h-prev">
+    <header><h2 id="h-prev">Prévia com dados de exemplo</h2><p>Como o termo aparece para quem assina. Os trechos marcados vêm dos campos.</p></header>
+    <div class="fs fs-embed"><div class="fs-doc"><div class="fs-doc-b" tabindex="0" role="region" aria-label="Prévia do termo">{{ doc_body(preview_blocks) }}</div></div></div>
+    <p class="help">SHA-256 deste texto-modelo: <span class="mono">{{ hash_blocks(preview_sha) }}</span>. Uma letra a mais muda o código inteiro.</p>
+    {% if diff %}<details><summary>Comparar com a versão {{ cur.number }}, em vigor</summary>{{ diff_list(diff) }}</details>{% endif %}
+  </section>
+
+  {% if draft %}
+  {% set pf = publish_form or {} %}
+  <form method="post" action="{{ here }}" class="fa-box fa-pol" id="publicar" aria-labelledby="h-pub" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="tipo" value="{{ kind }}">
+    <header><h2 id="h-pub">Publicar a versão {{ draft.number }}</h2><p>Depois de publicada, ela não muda mais e passa a valer para quem assinar daqui em diante.</p></header>
+    {% if errors._ %}<p class="fa-note bad" role="alert">{{ icon('alert') }}<span>{{ errors._ }}</span></p>{% endif %}
+    <div class="ft-grid2">
+      <label class="fa-field"><span class="lbl">Quem revisou (advogado ou escritório)</span>
+        <input name="legal_by" value="{{ pf.get('legal_by', '') }}" maxlength="200" placeholder="Nome, OAB ou “{{ no_review }}”"{{ bad('legal_by') }}></label>
+      <label class="fa-field"><span class="lbl">Data da revisão</span>
+        <input type="date" name="legal_at" value="{{ pf.get('legal_at', '') }}" max="{{ today }}"{{ bad('legal_at') }}></label>
+    </div>
+    {{ err('legal_by') }}{{ err('legal_at') }}
+    <p class="fa-note bad">{{ icon('alert') }}<span>Se escrever “{{ no_review }}”, as telas de assinatura mostram que o texto é provisório e aguarda revisão de advogado. Não use com igrejas reais antes da revisão.</span></p>
+    {% if kind == 'adesao' and cur %}<label class="fa-check"><input type="checkbox" name="reaccept" value="1"{{ ' checked' if pf.get('reaccept') }}><span>Pedir nova assinatura das igrejas que assinaram a versão {{ cur.number }}</span></label>{% endif %}
+    <label class="fa-check"><input type="checkbox" name="confirm" value="1"{{ bad('confirm') }}><span>Entendo que a versão publicada não muda mais.</span></label>
+    {{ err('confirm') }}
+    <div class="fa-btns"><button class="button" name="acao" value="publicar">Publicar a versão {{ draft.number }}</button></div>
+  </form>
+  {% endif %}
+
+  <section class="fa-box fa-pol" aria-labelledby="h-hist">
+    <header><h2 id="h-hist">Versões</h2></header>
+    {% if rows %}
+    <div class="fa-tscroll"><table class="fa-tbl">
+      <thead><tr><th>Versão</th><th>Situação</th><th>Publicada</th><th>Revisão jurídica</th><th class="r">Assinaturas</th><th></th></tr></thead>
+      <tbody>{% for r in rows %}<tr>
+        <td><b>{{ r.number }}</b></td>
+        <td>{{ {'rascunho': 'Rascunho', 'vigente': 'Em vigor', 'aposentada': 'Aposentada'}[r.status] }}</td>
+        <td>{{ when(r.published_at) if r.published_at else '—' }}{% if r.published_at %}<small>por {{ r.by_name }}</small>{% endif %}</td>
+        <td>{% if r.status == 'rascunho' %}—{% elif r.provisional %}<span class="ft-bad">Sem revisão</span>{% else %}{{ r.legal_reviewed_by }}{% endif %}</td>
+        <td class="r">{{ r.signed }}</td>
+        <td><a href="{{ url_for('fund_sign.admin_terms', tipo=kind, ver=r.id) }}">Ver</a></td>
+      </tr>{% endfor %}</tbody></table></div>
+    {% else %}<p class="help">Nenhuma versão ainda.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

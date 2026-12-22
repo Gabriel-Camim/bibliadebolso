@@ -1,0 +1,28 @@
+{# Peças da assinatura de termos: ícones e o texto do termo com sumário por cláusula. #}
+{% macro icon(name, size=20) -%}
+<svg class="fs-ico" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'check' %}<path d="M5 12.5 10 17.5 19 7"/>
+{%- elif name == 'alert' %}<path d="M12 3.5 21 19.5H3z M12 10v4 M12 16.8v.2"/>
+{%- elif name == 'lock' %}<path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>
+{%- elif name == 'mail' %}<path d="M3.5 6h17v12h-17z M4 6.5l8 6.5 8-6.5"/>
+{%- elif name == 'shield' %}<path d="M12 3.5 19 6v5.5c0 4.3-2.9 7.4-7 9-4.1-1.6-7-4.7-7-9V6z M9 12l2 2 4-4"/>
+{%- elif name == 'doc' %}<path d="M7 3.5h7l4 4v13H7z M14 3.5v4h4 M9.5 12h6 M9.5 15.5h6"/>
+{%- elif name == 'clock' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7.5V12l3 2"/>
+{%- elif name == 'print' %}<path d="M7 9V3.5h10V9 M6 17H4V10h16v7h-2 M7 14h10v6.5H7z"/>
+{%- elif name == 'back' %}<path d="M15 5l-7 7 7 7"/>
+{%- elif name == 'user' %}<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/>
+{%- elif name == 'x' %}<path d="M6 6l12 12 M18 6 6 18"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{% macro doc_body(blocks, toc=None, id_prefix='') %}
+  {% if toc %}<nav aria-label="Cláusulas"><ol>{% for t in toc %}<li><a href="#{{ id_prefix }}{{ t.id }}">{{ t.title }}</a></li>{% endfor %}</ol></nav>{% endif %}
+  {% for b in blocks %}
+    {% if b.kind == 'h' %}<h3 id="{{ id_prefix }}{{ b.id }}">{{ b.n }}. {{ b.title }}</h3>
+    {% else %}<p>{% for text, filled in b.segs %}{% if filled %}<mark>{{ text }}</mark>{% else %}{{ text }}{% endif %}{% endfor %}</p>{% endif %}
+  {% endfor %}
+{% endmacro %}
+
+{% macro field_error(errors, key) %}{% if errors and errors.get(key) %}<p class="fs-err" id="e-{{ key }}">{{ icon('alert', 18) }}<span>{{ errors[key] }}</span></p>{% endif %}{% endmacro %}
+{% macro invalid(errors, key) %}{% if errors and errors.get(key) %} aria-invalid="true" aria-describedby="e-{{ key }}"{% endif %}{% endmacro %}

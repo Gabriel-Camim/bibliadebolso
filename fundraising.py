@@ -188,8 +188,8 @@ GROUPS = (
         {"name": "Código para quem assina", "why": "É a prova de que a pessoa controlava o e-mail na hora.", "locked": "Por e-mail, sempre"},
         {"name": "Também por SMS", "why": "Só para quem tem celular confirmado.", "keys": ("otp_sms",)},
         {"name": "Entrada recente exigida para assinar", "keys": ("reauth_minutes",)},
-        {"name": "Termo da campanha em vigor", "why": "Ainda não há termo publicado. Sem termo, nenhuma campanha vai para assinatura.",
-         "locked": "Nenhum publicado"},
+        {"name": "Termo da campanha em vigor", "why": "Sem termo publicado, nenhuma campanha vai para assinatura. As versões ficam em Termos.",
+         "locked": "Nenhum publicado", "terms": "campanha"},
     )},
     {"id": "s-contas", "title": "Prestação de contas", "jump": "Prestação de contas",
      "intro": "Sem comprovantes no prazo, a página mostra o atraso com as datas e a igreja não abre outra campanha.", "rows": (
@@ -709,13 +709,19 @@ def _context(db, current, draft=None, raw=None, errors=None, form=None, note="",
                 history=hist, cmp=cmp, stop=stop, stop_form=stop_form, stop_errors=stop_errors or {}, stop_word=STOP_WORD,
                 open_now=is_open(db, current), when=when, note=note, next_version=current["version"] + 1,
                 current_by=("você" if user and current["created_by"] == user["id"] else _people(db, [current["created_by"]]).get(current["created_by"], "conta apagada")),
-                subnav=subnav("politicas"))
+                subnav=subnav("politicas"), terms_now=_terms_now(db))
+
+
+def _terms_now(db):
+    import fund_sign
+    return fund_sign.terms_now(db)
 
 
 def subnav(active):
     """Submenu da arrecadação no /ademir. Só entra o que já existe; as etapas seguintes acrescentam as telas delas."""
     from flask import current_app
-    items = [("politicas", "Políticas", "fundraising.admin_policies")]
+    items = [("politicas", "Políticas", "fundraising.admin_policies"), ("termos", "Termos", "fund_sign.admin_terms"),
+             ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
     return [dict(key=k, label=label, url=url_for(endpoint), current=k == active)
             for k, label, endpoint in items if endpoint in current_app.view_functions]
 
