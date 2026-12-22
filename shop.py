@@ -1798,6 +1798,11 @@ def scheduled_tasks():
         result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # lembrete para voltar à leitura (só quem ligou em Privacidade)
+        import reading_reminder
+        result["lembrete_leitura"] = reading_reminder.flush()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o lembrete de leitura por e-mail.")
     try:                                    # cartão (imagem) do versículo do dia já desenhado, para ninguém esperar; não envia nada
         import verse_card
         result["cartao_do_dia"] = verse_card.prerender_daily()

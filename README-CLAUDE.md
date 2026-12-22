@@ -188,3 +188,11 @@ O erro `redirect_uri_mismatch` some quando o endereço exato é cadastrado em Go
 - **Salvar publicação** sem recarregar (`data-save` em `_post.html`, tratado em `static/social.js`).
 - Ainda por fazer (maior ganho restante): juntar as ~20 leituras avulsas do perfil (`social.profile`) e da página de grupo, a moldura da comunidade (`_community.html`) em uma leitura só, e carregar o MapLibre (1 MB) só quando o mapa aparece.
 - **Medir a produção.** Com a conta do dono aberta, toda página devolve o cabeçalho `Server-Timing` (`app;dur=` tempo do servidor em ms e `db` com as idas ao banco remoto). Aparece na aba Rede do navegador; ninguém além do dono recebe. Na homologação (`HOMOLOGACAO=1`) qualquer conta aberta recebe, porque lá não há login do Google.
+
+## Lembrete de leitura por e-mail (`reading_reminder.py`)
+
+- Caixa "Me lembrar por e-mail quando eu passar 3 dias sem ler" em `/conta/privacidade#lembrete-leitura`. Desligada para todos, inclusive contas antigas; marcar grava a hora do aceite (`reading_reminders.consented_at`). Sair com um toque: `/lembrete-de-leitura/sair/<token>` (GET pergunta, POST apaga; sem CSRF, como os outros links de sair).
+- Corre no agendador (`/loja/tarefas`, chave `lembrete_leitura`), só das 9h às 20h de Brasília, até 200 por rodada, pelo mesmo envio do Resend (`RESEND_API_KEY` + `PASSWORD_EMAIL_FROM`; na homologação nada sai).
+- "Ler" = qualquer ação em `journey_events` (dia de Brasília) ou abertura no histórico de leitura (`library_history`, só de quem ligou o histórico). Visitas (`site_events`) não contam. Lido por último no dia D: o e-mail sai a partir de D+4 (três dias inteiros sem ler). Quem nunca leu conta a partir do aceite.
+- No máximo um a cada 7 dias e um só por pausa (o próximo exige voltar a ler). Cada envio é reservado antes de sair; se o envio falha, a reserva volta e a rodada para.
+- O e-mail leva ao próximo dia da trilha começada, senão ao último capítulo aberto na Bíblia, senão a `/hoje`. Tabela nova: SCHEMA_VERSION 51.

@@ -14,6 +14,7 @@
   <p class="pn-small">E-mails necessários, como confirmação de pedido e rastreio, chegam sempre. Os demais avisos têm ajuste próprio:</p>
   <ul class="pn-links">
     <li><a href="#versiculo-email">Versículo do dia</a>: escolha a hora e o canal logo abaixo.</li>
+    <li><a href="#lembrete-leitura">Lembrete de leitura</a>: um e-mail se você passar 3 dias sem ler.</li>
     {% if community_on() %}<li><a href="{{ url_for('social.edit_profile', _anchor='avisos-email') }}">E-mails da comunidade</a>: amigos, grupos, eventos e com que frequência.</li>{% endif %}
     <li><a href="{{ url_for('prayer.journal', _anchor='lembrete') }}">Lembrete de oração por e-mail</a>: escolha o horário ou desligue.</li>
   </ul>
@@ -39,6 +40,20 @@
     </div>
   </form>
   {% else %}<p class="pn-small">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o versículo do dia.</p>{% endif %}
+</article>
+
+<article class="pn-card" id="lembrete-leitura">
+  <h2>Lembrete de leitura</h2>
+  {% if g.user.email %}
+  <p class="pn-small">Se você passar 3 dias inteiros sem ler, mandamos um e-mail curto com o ponto em que parou. No máximo um por semana, e cada e-mail traz um link para parar de receber.</p>
+  <form method="post" action="{{ url_for('panel.reading_reminder_save') }}" class="pn-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset class="pn-choices"><legend class="visually-concealed">Lembrete por e-mail</legend>
+      <label class="pn-radio"><input type="checkbox" name="lembrete" value="1"{% if reading_reminder_since %} checked{% endif %}><span><strong>Me lembrar por e-mail quando eu passar 3 dias sem ler</strong><small>{{ g.user.email }}{% if reading_reminder_since %} · ligado em {{ reading_reminder_since }}{% endif %}</small></span></label>
+    </fieldset>
+    <div class="pn-actions"><button class="button secondary small" type="submit">Salvar</button></div>
+  </form>
+  {% else %}<p class="pn-small">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o lembrete de leitura.</p>{% endif %}
 </article>
 
 <article class="pn-card">
