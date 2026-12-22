@@ -132,7 +132,10 @@ _lock = threading.Lock()
 
 CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ"     # o mesmo da loja: sem 0/O, 1/I/L, fácil de digitar
 CODE_LEN = 5
-RECIPE_KEEP_DAYS = 400    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
+RECIPE_KEEP_DAYS = 400
+MAX_MODELOS = 3           # modelos guardados por conta (o plano pago, mais adiante, pode liberar mais)
+# O modelo guarda o jeito do cartão, não o versículo: fundo, formato, letra, tamanho, alinhamento, cor, assinatura.
+CAMPOS_MODELO = ("estilo", "formato", "letra", "tamanho", "alinhar", "cor", "assinatura")    # receita que ninguém abre nem gera há mais de um ano sai na rotina diária
 
 
 def init(db):
@@ -147,6 +150,13 @@ def init(db):
             last_seen INTEGER NOT NULL,
             opens INTEGER NOT NULL DEFAULT 0);
         CREATE INDEX IF NOT EXISTS card_recipes_seen ON card_recipes(last_seen);
+        CREATE TABLE IF NOT EXISTS card_templates(
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+            nome TEXT NOT NULL,
+            spec TEXT NOT NULL,
+            created INTEGER NOT NULL);
+        CREATE INDEX IF NOT EXISTS card_templates_user ON card_templates(user_id, id);
     """)
 
 
@@ -903,6 +913,9 @@ def page(verse_id):
                            assinatura_max=ASSINATURA_MAX, following=following_verses(verse_id), ate=ate,
                            first_text=card_verse(verse_id)["text"] if ate else verse["text"], max_trecho=MAX_TRECHO,
                            boxes={slug: [f["box"][0], f["site"] + 30] for slug, f in FORMATOS.items()},
+                           modelos=[dict(t, link=url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(t["spec"])))
+                                    for t in templates_of(g.user["id"])] if getattr(g, "user", None) else None,
+                           max_modelos=MAX_MODELOS,
                            variacao=drawn_now[1] if drawn_now[0] else None, variacoes=card_backgrounds.VARIACOES,
                            partes=parts[formato], size=size, base_name=base, versao=VERSAO, code=code,
                            image_base=f"/cartao/{verse_id}", ext=image_ext(estilo),
@@ -1018,6 +1031,68 @@ def received(code):
         canonical_path=url_for("cartao.page", verse_id=verse["id"])))
     response.headers["X-Robots-Tag"] = "noindex"        # é o cartão de alguém; a página do versículo é /cartao/<id>
     return response
+
+
+# ───────────────────────── Modelos ─────────────────────────
+
+def template_spec(data):
+    """Só o jeito do cartão, limpo (sem versículo, trecho nem palavras destacadas)."""
+    opts = options(data)
+    spec = {"estilo": style_or_default(data.get("estilo")), "formato": format_or_default(data.get("formato")),
+            **{key: opts[key] for key in CAMPOS_MODELO if key in opts}}
+    return spec
+
+
+def templates_of(user_id):
+    from core import get_db
+    rows = get_db().execute("SELECT id, nome, spec FROM card_templates WHERE user_id=? ORDER BY id", (user_id,)).fetchall()
+    return [{"id": row["id"], "nome": row["nome"], "spec": json.loads(row["spec"])} for row in rows]
+
+
+def template_query(spec):
+    """Parâmetros de /cartao/<id> que aplicam o modelo (só o que difere do padrão)."""
+    defaults = dict(OPCOES_PADRAO, estilo=PADRAO, formato=FORMATO_PADRAO)
+    return {key: value for key, value in spec.items() if key in defaults and defaults[key] != value}
+
+
+@bp.post("/cartao/modelos")
+def save_template():
+    """Guarda a escolha atual como modelo da conta (até MAX_MODELOS; o mais antigo sai para dar lugar)."""
+    user = getattr(g, "user", None)
+    if not user:
+        return jsonify(ok=False, erro="entrar"), 401
+    data = request.get_json(silent=True) or request.form
+    nome = " ".join(str(data.get("nome") or "").split())[:30] or "Meu modelo"
+    spec = template_spec(data)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("INSERT INTO card_templates(user_id, nome, spec, created) VALUES(?,?,?,?)",
+                   (user["id"], nome, json.dumps(spec, sort_keys=True), int(time.time())))
+        extra = db.execute("SELECT id FROM card_templates WHERE user_id=? ORDER BY id DESC LIMIT -1 OFFSET ?",
+                           (user["id"], MAX_MODELOS)).fetchall()
+        for row in extra:
+            db.execute("DELETE FROM card_templates WHERE id=?", (row["id"],))
+    if not request.is_json:
+        verse_id = request.form.get("verso", type=int)
+        ate = request.form.get("ate", type=int)                # o trecho não vai para o modelo, mas a pessoa volta a ele
+        return redirect(url_for("cartao.page", verse_id=verse_id, ate=ate, **template_query(spec)) if verse_id
+                        else url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
+
+
+@bp.post("/cartao/modelos/<int:template_id>/apagar")
+def delete_template(template_id):
+    user = getattr(g, "user", None)
+    if not user:
+        abort(401)
+    from core import get_db
+    db = get_db()
+    with db:
+        db.execute("DELETE FROM card_templates WHERE id=? AND user_id=?", (template_id, user["id"]))
+    if not request.is_json:
+        return redirect(request.referrer or url_for("journey.hoje"))
+    return jsonify(ok=True, modelos=[dict(t, query=template_query(t["spec"])) for t in templates_of(user["id"])])
 
 
 # ───────────────────────── Funil ─────────────────────────

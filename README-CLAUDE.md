@@ -241,4 +241,9 @@ Se der "HTTP 403", o e-mail da conta de serviço não foi adicionado à propried
 - Fundos: os 4 clássicos, 6 cores e degradês (`cor-vinho`...) e 6 famílias desenhadas por código com 12 variações (`colinas-3`...). A guarda de leitura (`card_backgrounds.guard`) escolhe letra clara ou escura e põe véu atrás do texto até passar de 4,5:1. Desenhos saem em JPEG; o resto em PNG (nunca WebP: o WhatsApp do Android vira figurinha).
 - Endereço curto: cada escolha (versículo, fundo, formato) vira uma receita em `card_recipes` com código de 5 letras; o cartão leva `bibliadebolso.com/c/<código>` no rodapé e `/c/<código>` é a página de quem recebe (noindex, conta a abertura e marca a origem `cartao`). Robôs não criam receitas.
 - Imagens (`/cartao/<id>.png|jpg` e `/c/<código>.png|jpg`) não tocam na sessão (`core.SESSIONLESS_ENDPOINTS`), para a Cloudflare guardar.
-- Funil em `/ademir/metricas` (`metrics.card_funnel`): abriu, trocou fundo e formato, baixou, compartilhou, voltou por um cartão, contas novas.
+- Funil em `/ademir/metricas` (`metrics.card_funnel`): abriu, trocou fundo e formato, mexeu no texto, usou foto, baixou, compartilhou, voltou por um cartão, contas novas.
+- Editor em abas (Texto, Fundo, Formato, Trecho). As escolhas do Texto (`verse_card.options`: letra, tamanho, alinhamento, cor, destaque, assinatura) e o trecho (`ate`) entram na receita só quando diferem do padrão, então o cartão sem mudanças mantém a receita e a imagem de antes. A prévia é a própria imagem do servidor.
+- Formatos também Tela do celular (1080x2340) e Telão (1920x1080, margem própria em `FORMATOS[...]["margin"]`).
+- Cor da letra: só as de `legible_colors` (4,5:1 no fundo); assinatura limpa por `clean_signature` (sem link, e-mail, telefone) e nunca passa para o "Fazer o meu" de quem recebe.
+- Sua foto: `cartao-foto.js` monta o cartão no aparelho (foto nunca enviada) sobre a camada de texto transparente de `/c/<código>/camada.png`.
+- Modelos (`card_templates`, até 3 por conta): guardam o jeito do cartão, não o versículo.

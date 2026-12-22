@@ -202,6 +202,32 @@
     </div>
 
 
+    {# Modelos: o jeito do cartão (fundo, formato, letra, cor, assinatura) para usar em outro versículo com um toque. #}
+    <section class="cg-models" aria-label="Seus modelos" data-card-models>
+      {% if modelos is not none %}
+      <form method="post" action="{{ url_for('cartao.save_template') }}" class="cg-model-form" data-card-model-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verso" value="{{ verse.id }}">
+        {% for key, value in request.args.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <label class="cg-styles-label" for="cg-model-name">Guardar como modelo</label>
+        <div class="cg-sign-row">
+          <input id="cg-model-name" name="nome" type="text" maxlength="30" placeholder="Meu estilo de Natal" autocomplete="off">
+          <button class="button secondary small" type="submit">Guardar</button>
+        </div>
+        <p class="cg-note cg-tight">O modelo guarda o fundo, a letra e a assinatura para usar em outro versículo com um toque. Cabem {{ max_modelos }}; o mais antigo sai para dar lugar.</p>
+      </form>
+      <ul class="cg-model-list" data-card-model-list {% if not modelos %}hidden{% endif %}>
+        {% for m in modelos %}
+        <li><a href="{{ m.link }}" rel="nofollow">{{ m.nome }}</a>
+          <form method="post" action="{{ url_for('cartao.delete_template', template_id=m.id) }}" data-card-model-delete>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-quiet" aria-label="Apagar o modelo {{ m.nome }}">Apagar</button></form></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="cg-note"><a href="{{ url_for('accounts.login', next=request.full_path.rstrip('?')) }}">Entre na sua conta</a> para guardar modelos e usar o mesmo jeito em outros versículos.</p>
+      {% endif %}
+    </section>
+
     <p class="cg-more"><a class="link-quiet" href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler no capítulo</a>
       · <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar este versículo</a></p>
   </div>

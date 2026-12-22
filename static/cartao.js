@@ -433,6 +433,66 @@
     openSheet();
   });
 
+  // Guardar como modelo: manda a escolha atual (não o que a página tinha ao abrir).
+  const modelForm = root.querySelector("[data-card-model-form]");
+  const modelList = root.querySelector("[data-card-model-list]");
+  function paintModels(list) {
+    if (!modelList) return;
+    modelList.innerHTML = "";
+    for (const m of list) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      const url = new URL(location.pathname, location.origin);
+      Object.entries(m.query).forEach(([key, val]) => url.searchParams.set(key, val));
+      if (state.ate) url.searchParams.set("ate", state.ate);
+      a.href = url.pathname + url.search;
+      a.rel = "nofollow";
+      a.textContent = m.nome;
+      const form = document.createElement("form");
+      form.method = "post";
+      form.action = `/cartao/modelos/${m.id}/apagar`;
+      form.dataset.cardModelDelete = "";
+      const token = document.createElement("input");
+      token.type = "hidden"; token.name = "csrf_token"; token.value = csrf();
+      const button = document.createElement("button");
+      button.type = "submit"; button.className = "link-quiet"; button.textContent = "Apagar";
+      button.setAttribute("aria-label", `Apagar o modelo ${m.nome}`);
+      form.append(token, button);
+      li.append(a, form);
+      modelList.append(li);
+    }
+    modelList.hidden = !list.length;
+  }
+  async function postModels(url, body) {
+    const res = await fetch(url, {method: "POST", credentials: "same-origin",
+      headers: {"Content-Type": "application/json", "X-Requested-With": "fetch", "X-CSRF-Token": csrf()}, body: JSON.stringify(body)});
+    if (!res.ok) throw new Error("modelo");
+    return res.json();
+  }
+  if (modelForm) {
+    modelForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      const name = modelForm.querySelector('input[name="nome"]');
+      const body = {nome: name.value};
+      for (const key of ["estilo", "formato", "letra", "tamanho", "alinhar", "cor", "assinatura"]) body[key] = state[key];
+      try {
+        const data = await postModels(modelForm.action, body);
+        paintModels(data.modelos);
+        name.value = "";
+        status.textContent = "Modelo guardado. Ele aparece aqui em qualquer versículo.";
+      } catch { status.textContent = "Não consegui guardar o modelo agora. Tente de novo em instantes."; }
+    });
+  }
+  if (modelList) {
+    modelList.addEventListener("submit", async event => {
+      const form = event.target.closest("[data-card-model-delete]");
+      if (!form) return;
+      event.preventDefault();
+      try { paintModels((await postModels(form.action, {})).modelos); }
+      catch { status.textContent = "Não consegui apagar o modelo agora."; }
+    });
+  }
+
   // Para o cartao-foto.js: o estado, o código atual e como refazer o cartão.
   root.cardApi = {state, track, fileName, show, generate, versao: root.dataset.versao, download, img,
                   boxes: JSON.parse(root.dataset.boxes || "{}")};
