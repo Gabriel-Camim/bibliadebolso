@@ -88,7 +88,7 @@
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="sobra">
       <p class="help">O termo diz: {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }}{% if s.surplus.got %} Passaram da meta {{ money(s.surplus.got) }}.{% endif %}{% if s.over_goal %} Com sobra, a campanha só conclui com este texto.{% endif %}</p>
       <label class="fpc-field" for="f-surplus"><span class="lbl">Conte em poucas frases</span>
-        <textarea id="f-surplus" name="surplus_note" maxlength="{{ note_max }}">{{ c.surplus_note }}</textarea>
+        <textarea id="f-surplus" name="surplus_note" maxlength="{{ note_max }}"{% if c.status == 'concluida' and s.over_goal %} required{% endif %}>{{ c.surplus_note }}</textarea>
         <span class="help">Aparece na página das contas. Se a sobra for para outra coisa, isso precisa de aditivo.</span></label>
       <button class="fp-btn sec">Salvar</button>
     </form>

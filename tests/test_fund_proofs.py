@@ -381,6 +381,73 @@ class ConcludeTest(ProofBase):
         self.assertEqual(self.camp(cid)["status"], "concluida")
         self.assertIn("Pintamos o salão de entrada com o que sobrou.", self.contas(cid))
 
+    def test_concluded_over_the_goal_keeps_the_surplus_note(self):
+        cid = self.opened()
+        self.paid(cid, valor="5000")
+        s = self.summary(cid)
+        self.send_proof(cid, amount=fr.money_input(s["net"]))
+        self.run_sql("UPDATE fund_campaigns SET goal_cents=1000, status='encerrada' WHERE id=?", (cid,))
+        note = "Pintamos o salão de entrada com o que sobrou."
+        self.ana.post(f"/campanhas/{cid}/comprovantes", data={"csrf_token": "tok", "acao": "sobra", "surplus_note": note})
+        self.assertEqual(self.camp(cid)["status"], "concluida")
+        html = self.ana.get(f"/campanhas/{cid}/comprovantes").get_data(as_text=True)
+        self.assertRegex(html, r'<textarea id="f-surplus"[^>]* required>')
+        # apagar o texto (ou deixar só espaços) é recusado: as contas concluídas não perdem a explicação da sobra
+        for empty in ("", "   \n  "):
+            r = self.ana.post(f"/campanhas/{cid}/comprovantes", data={"csrf_token": "tok", "acao": "sobra", "surplus_note": empty})
+            self.assertEqual(r.status_code, 303)
+            self.assertIn("não o apague", " ".join(self.flashes(self.ana)))
+            self.assertEqual(self.camp(cid)["surplus_note"], note)
+        self.assertIn(note, self.contas(cid))
+        self.assertEqual(self.one("SELECT count(*) AS n FROM fund_audit WHERE action='contas_sobra' AND campaign_id=?", (cid,))["n"], 1)
+        # corrigir o texto continua valendo
+        self.ana.post(f"/campanhas/{cid}/comprovantes", data={"csrf_token": "tok", "acao": "sobra",
+                                                              "surplus_note": "Pintamos o salão e trocamos a porta da entrada."})
+        self.assertEqual(self.camp(cid)["surplus_note"], "Pintamos o salão e trocamos a porta da entrada.")
+        self.assertEqual(self.camp(cid)["status"], "concluida")
+
+    def test_late_past_grace_concludes_after_a_refund(self):
+        """Depois do aviso da tolerância, a campanha continua no agendador: o reembolso que baixa o que chegou conclui."""
+        cid = self.opened()
+        tokens = [self.paid(cid, valor="5000") for _ in range(2)]
+        self.run_sql("UPDATE fund_campaigns SET status='encerrada', status_at=? WHERE id=?", (int(time.time()), cid))
+        end = self.deadline(cid)
+        s = self.summary(cid)
+        self.send_proof(cid, amount="60,00")
+        self.assertLess(6000, s["need"])
+        grace = s["grace"]
+        self.tick(self.at(end + timedelta(days=grace + 1)))
+        self.assertEqual(self.one("SELECT count(*) AS n FROM fund_notice_log WHERE campaign_id=? AND key='contas_tolerancia'", (cid,))["n"], 1)
+        self.assertEqual(self.camp(cid)["status"], "encerrada")
+        with patch("fund_refunds.conclude_later"):              # sem o atalho do reembolso: o agendador conclui
+            self.church_refund(cid, tokens[0], valor="30,00")
+        self.assertTrue(self.summary(cid)["enough"])
+        self.assertEqual(self.camp(cid)["status"], "encerrada")
+        out = self.tick(self.at(end + timedelta(days=grace + 2)))
+        self.assertEqual(out["concluidas"], 1)
+        self.assertEqual(self.camp(cid)["status"], "concluida")
+        self.assertEqual(self.one("SELECT count(*) AS n FROM fund_notice_log WHERE campaign_id=? AND key='contas_tolerancia'", (cid,))["n"], 1)
+
+    def test_refund_concludes_right_away(self):
+        cid = self.opened()
+        tokens = [self.paid(cid, valor="5000") for _ in range(2)]
+        self.run_sql("UPDATE fund_campaigns SET status='encerrada', status_at=? WHERE id=?", (int(time.time()), cid))
+        self.send_proof(cid, amount="60,00")
+        self.assertEqual(self.camp(cid)["status"], "encerrada")
+        self.church_refund(cid, tokens[0], valor="30,00")              # reembolso confirmado na hora (Stripe simulada)
+        self.assertEqual(self.camp(cid)["status"], "concluida")
+
+    def test_lost_dispute_concludes(self):
+        cid = self.opened()
+        tokens = [self.paid(cid, valor="5000") for _ in range(2)]
+        self.run_sql("UPDATE fund_campaigns SET status='encerrada', status_at=? WHERE id=?", (int(time.time()), cid))
+        self.send_proof(cid, amount="60,00")
+        with patch("fund_refunds.conclude_later") as later:            # contestação aberta não conclui pelo atalho
+            self.dispute(tokens[0], moves=(-5000,))
+        later.assert_not_called()
+        self.dispute(tokens[0], kind="charge.dispute.closed", status="lost", moves=(-5000,))
+        self.assertEqual(self.camp(cid)["status"], "concluida")
+
 
 class NoticeTest(ProofBase):
     def test_deadline_notices_once_each(self):
@@ -423,6 +490,34 @@ class NoticeTest(ProofBase):
         keys = [r["key"] for r in self.query("SELECT key FROM fund_notice_log WHERE campaign_id=? AND key LIKE 'contas%' ORDER BY key", (cid,))]
         self.assertEqual(keys, ["contas15", "contas3"])
         self.assertEqual(len(self.bells("campanha_contas_prazo", cid)), 2)          # contas3 para as duas pessoas, nada do 15
+
+    def test_scheduler_reaches_campaigns_past_the_batch(self):
+        """As campanhas sem nada a fazer não seguram o lote: a rodada seguinte continua de onde a anterior parou."""
+        quiet = [self.opened()]
+        for _ in range(2):
+            new = self.new_draft()
+            self.fill_all(new)
+            self.assertEqual(self.send(new).status_code, 303)
+            self.sign_both(new)
+            quiet.append(new)
+        for one in quiet:                                           # encerradas sem dinheiro: o agendador só passa por elas
+            self.run_sql("UPDATE fund_campaigns SET status='encerrada', status_at=? WHERE id=?", (int(time.time()), one))
+        cid = self.new_draft()
+        self.fill_all(cid)
+        self.assertEqual(self.send(cid).status_code, 303)
+        self.sign_both(cid)
+        self.assertEqual(self.camp(cid)["status"], "aberta")
+        self.ended(cid)
+        self.assertGreater(cid, max(quiet))
+        day = self.deadline(cid) - timedelta(days=15)
+        with patch("fund_proofs.BATCH", 2):
+            self.assertEqual(self.tick(self.at(day))["avisos"], 0)                 # as duas primeiras
+            self.assertEqual(self.tick(self.at(day, 13))["avisos"], 1)             # a terceira e a que precisa do aviso
+            self.assertEqual(self.one("SELECT count(*) AS n FROM fund_notice_log WHERE campaign_id=? AND key='contas15'", (cid,))["n"], 1)
+            for hour in (14, 15, 16):                                              # voltas seguintes: nada repetido
+                self.assertEqual(self.tick(self.at(day, hour))["avisos"], 0)
+        self.assertEqual(len(self.bells("campanha_contas_prazo", cid)), 2)
+        self.assertEqual(self.one("SELECT value FROM fund_settings WHERE key=?", (fpr.CURSOR_KEY,))["value"].isdigit(), True)
 
     def test_published_proofs_tell_who_gave_once_a_day(self):
         cid = self.opened()

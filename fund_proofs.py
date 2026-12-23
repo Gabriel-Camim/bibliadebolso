@@ -71,7 +71,8 @@ IMAGE_MAX = fcamp.PHOTO_MAX_BYTES
 IMAGE_EDGE = 2400                 # lado maior da foto gravada: a nota continua legível
 SOON_DAYS = 15                    # o painel destaca o prazo a partir daqui
 NOTICE_STEPS = (("contas15", 15), ("contas3", 3), ("contas0", 0))
-BATCH = 300
+BATCH = 300                       # campanhas por rodada do agendador; a rodada seguinte continua de onde esta parou
+CURSOR_KEY = "contas_cursor"      # fund_settings: o id da última campanha que o agendador viu
 
 staff.LOG_TEXT.update({"comprovante_publicado": "publicou um comprovante na prestação de contas",
                        "comprovante_retirado": "tirou um comprovante da prestação de contas",
@@ -466,7 +467,9 @@ KEYS = tuple(k for k, _ in NOTICE_STEPS) + ("contas_atrasada",)
 
 def tick(db, now=None):
     """Agendador (dentro de /loja/tarefas): conclui as encerradas que já têm o mínimo, manda os avisos de prazo (uma vez
-    cada) e avisa o dono do site do que passou da tolerância. {'concluidas', 'avisos', 'tolerancia'}."""
+    cada) e avisa o dono do site do que passou da tolerância. {'concluidas', 'avisos', 'tolerancia'}.
+    Vê até BATCH campanhas por rodada, a partir de onde a rodada anterior parou (CURSOR_KEY); ao chegar ao fim, volta ao
+    começo. Assim todas passam pelo agendador, por mais campanhas que haja, e cada rodada custa o mesmo."""
     import fund_notices
     import notify
     now = now or _now()
@@ -474,44 +477,66 @@ def tick(db, now=None):
     today = datetime.fromtimestamp(now, fundraising.BRT).date()
     out = {"concluidas": 0, "avisos": 0, "tolerancia": 0}
     horizon = (today + timedelta(days=NOTICE_STEPS[0][1])).isoformat()
-    rows = db.execute(f"""SELECT c.* FROM fund_campaigns c JOIN fund_revisions r ON r.campaign_id=c.id AND r.revision=c.revision
-                          WHERE c.status IN ({','.join('?' * len(DUE_STATES))})
-                          AND (c.status='encerrada' OR json_extract(r.snapshot_json, '$.regras.contas_ate') <= ?)
-                          AND NOT EXISTS (SELECT 1 FROM fund_notice_log l WHERE l.campaign_id=c.id AND l.key='contas_tolerancia')
-                          ORDER BY c.id LIMIT ?""", (*DUE_STATES, horizon, BATCH)).fetchall()
+    start = _cursor(db)
+    rows = _due(db, horizon, start, BATCH)
+    if len(rows) < BATCH and start:                     # chegou ao fim: volta ao começo, sem passar de onde começou
+        rows += _due(db, horizon, 0, BATCH - len(rows), upto=start)
     queued = False
-    for r in rows:
-        camp = dict(r)
-        if camp["status"] == "encerrada" and not conclusion_block(db, camp) and try_conclude(db, camp["id"]):
-            out["concluidas"] += 1
-            continue
-        s = summary(db, camp, today=today)
-        if s["net"] <= 0 or s["enough"]:
-            continue
-        key = deadline_step(s["days"])
-        if key is None:
-            continue
+    last = start
+    try:
+        for r in rows:
+            camp = dict(r)
+            last = camp["id"]                           # uma campanha que falha não segura as outras na rodada seguinte
+            if camp["status"] == "encerrada" and not conclusion_block(db, camp) and try_conclude(db, camp["id"]):
+                out["concluidas"] += 1
+                continue
+            s = summary(db, camp, today=today)
+            if s["net"] <= 0 or s["enough"]:
+                continue
+            key = deadline_step(s["days"])
+            if key is None:
+                continue
+            with db:
+                for earlier in KEYS[:KEYS.index(key)]:      # o que ficou para trás (o agendador parou) não sai atrasado
+                    fund_notices._once(db, camp, earlier, now)
+                if fund_notices._once(db, camp, key, now, cents=s["missing"]):
+                    log = db.execute("SELECT id FROM fund_notice_log WHERE campaign_id=? AND key=?", (camp["id"], key)).fetchone()["id"]
+                    ids = fund_notices.team(db, camp, "tesouraria")
+                    fund_notices._notify_each(db, ids, "campanha_contas_prazo", camp["id"], ref2=log, now=now)
+                    _deadline_mail(db, camp, key, s, ids)
+                    out["avisos"] += 1
+                    queued = True
+                # Uma vez só (a chave no fund_notice_log); a campanha continua no agendador para concluir depois.
+                if s["past_grace"] and fund_notices._once(db, camp, "contas_tolerancia", now, cents=s["missing"]):
+                    church = db.execute("SELECT name FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
+                    notify.queue(db, "campanha_contas_atrasada",
+                                 f"Contas atrasadas há {s['late_days']} dias na campanha “{camp['title'][:80]}”, da "
+                                 f"{(church['name'] if church else 'igreja')[:60]}: faltam {money(s['short'])} em comprovantes. "
+                                 "Veja em /ademir/arrecadacao/contas.")
+                    out["tolerancia"] += 1
+    finally:
         with db:
-            for earlier in KEYS[:KEYS.index(key)]:          # o que ficou para trás (o agendador parou) não sai atrasado
-                fund_notices._once(db, camp, earlier, now)
-            if fund_notices._once(db, camp, key, now, cents=s["missing"]):
-                log = db.execute("SELECT id FROM fund_notice_log WHERE campaign_id=? AND key=?", (camp["id"], key)).fetchone()["id"]
-                ids = fund_notices.team(db, camp, "tesouraria")
-                fund_notices._notify_each(db, ids, "campanha_contas_prazo", camp["id"], ref2=log, now=now)
-                _deadline_mail(db, camp, key, s, ids)
-                out["avisos"] += 1
-                queued = True
-            if s["past_grace"] and fund_notices._once(db, camp, "contas_tolerancia", now, cents=s["missing"]):
-                church = db.execute("SELECT name FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
-                notify.queue(db, "campanha_contas_atrasada",
-                             f"Contas atrasadas há {s['late_days']} dias na campanha “{camp['title'][:80]}”, da "
-                             f"{(church['name'] if church else 'igreja')[:60]}: faltam {money(s['short'])} em comprovantes. "
-                             "Veja em /ademir/arrecadacao/contas.")
-                out["tolerancia"] += 1
+            fundraising._set(db, CURSOR_KEY, str(last))
     if queued:
         import fund_refunds
         fund_refunds._send_soon(db)
     return out
+
+
+def _cursor(db):
+    raw = fundraising._setting(db, CURSOR_KEY, "0")
+    return int(raw) if str(raw).isdigit() else 0
+
+
+def _due(db, horizon, after, limit, upto=None):
+    """As campanhas que correm prazo de contas (encerradas, ou com o prazo a menos de 15 dias), de id maior que `after`
+    (e até `upto`, na volta ao começo), em ordem de id."""
+    top = " AND c.id<=?" if upto is not None else ""
+    return db.execute(f"""SELECT c.* FROM fund_campaigns c JOIN fund_revisions r ON r.campaign_id=c.id AND r.revision=c.revision
+                          WHERE c.status IN ({','.join('?' * len(DUE_STATES))})
+                          AND (c.status='encerrada' OR json_extract(r.snapshot_json, '$.regras.contas_ate') <= ?)
+                          AND c.id>?{top} ORDER BY c.id LIMIT ?""",
+                      (*DUE_STATES, horizon, after, *([upto] if upto is not None else []), limit)).fetchall()
 
 
 # ───────── quem vê
@@ -821,6 +846,10 @@ def team_page(cid):
         return _remove(db, camp, user, back)
     if action == "sobra":
         text = fcamp.clean(request.form.get("surplus_note"), NOTE_MAX)
+        if camp["status"] == "concluida" and not text.strip() and summary(db, camp)["over_goal"]:
+            # Como em _remove: a conclusão pediu esse texto; apagá-lo deixaria as contas sem a explicação da sobra.
+            flash("A campanha já está concluída e passou da meta. O texto da sobra fica nas contas: corrija-o, mas não o apague.")
+            return redirect(back + "#sobra", code=303)
         with db:
             db.execute("UPDATE fund_campaigns SET surplus_note=? WHERE id=?", (text, cid))
             fundraising.audit(db, user, "contas_sobra", {"texto": text}, group_id=camp["group_id"], campaign_id=cid)

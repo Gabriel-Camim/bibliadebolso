@@ -94,7 +94,8 @@ def init(db):
             id TEXT PRIMARY KEY, account TEXT NOT NULL, group_id INTEGER NOT NULL, livemode INTEGER NOT NULL,
             amount_cents INTEGER NOT NULL, currency TEXT NOT NULL DEFAULT 'brl', status TEXT NOT NULL, arrival_date INTEGER,
             automatic INTEGER NOT NULL DEFAULT 1, failure_code TEXT NOT NULL DEFAULT '', failure_message TEXT NOT NULL DEFAULT '',
-            created INTEGER NOT NULL, state_at INTEGER NOT NULL DEFAULT 0, linked INTEGER, told INTEGER, updated INTEGER NOT NULL
+            created INTEGER NOT NULL, state_at INTEGER NOT NULL DEFAULT 0, linked INTEGER, link_after TEXT, told INTEGER,
+            updated INTEGER NOT NULL
         );
         CREATE INDEX IF NOT EXISTS fund_payouts_group ON fund_payouts(group_id, livemode, created);
         CREATE INDEX IF NOT EXISTS fund_payouts_link ON fund_payouts(account, linked);
@@ -123,6 +124,8 @@ def init(db):
                       ("payout_id", "TEXT"), ("reconciled_at", "INTEGER"), ("transfer_id", "TEXT"), ("dest_payment", "TEXT")):
         if col not in have:
             db.execute(f"ALTER TABLE fund_donations ADD COLUMN {col} {decl}")
+    if "link_after" not in {r[1] for r in db.execute("PRAGMA table_info(fund_payouts)")}:
+        db.execute("ALTER TABLE fund_payouts ADD COLUMN link_after TEXT")
     db.execute("CREATE INDEX IF NOT EXISTS fund_donations_payout ON fund_donations(payout_id)")
     db.execute("CREATE INDEX IF NOT EXISTS fund_donations_dest ON fund_donations(dest_payment)")
 
@@ -181,6 +184,14 @@ def _int(value):
 def _get(path, params, account=None):
     out = billing._stripe(path + "?" + urlencode(params), account=account)
     if not isinstance(out, dict) or not isinstance(out.get("data"), list):
+        raise billing.StripeUnavailable
+    return out
+
+
+def _charge(charge_id):
+    """Uma cobrança da conta do site, pelo id (modo com destino, quando a transferência não trouxe a cobrança expandida)."""
+    out = billing._stripe("charges/" + charge_id)
+    if not isinstance(out, dict) or out.get("id") != charge_id:
         raise billing.StripeUnavailable
     return out
 
@@ -273,14 +284,19 @@ def _link(db, scope, mode, t):
         out["group_id"] = known["group_id"]
         if kind == "repasse":
             charge = src.get("source_transaction")
+            charge_id = _id(charge)
             intent = _id(charge.get("payment_intent")) if isinstance(charge, dict) else None
-            out["related"] = _id(charge) or ""
-            row = _find(db, mode, acct, ids=[_id(charge)] if _id(charge) else (), intent=intent, transfer=src_id)
+            out["related"] = charge_id or ""
+            row = _find(db, mode, acct, ids=[charge_id] if charge_id else (), intent=intent, transfer=src_id)
+            if row is None and charge_id and intent is None and charge_id.startswith(("ch_", "py_")):
+                # a cobrança veio só pelo id (sem a expansão): lê a cobrança na conta do site para achar o PaymentIntent
+                intent = _id(_charge(charge_id).get("payment_intent"))
+                row = _find(db, mode, acct, intent=intent) if intent else None
             if row and row["charge_mode"] == "destino":
                 out["donation"] = row
                 db.execute("""UPDATE fund_donations SET charge_id=COALESCE(charge_id, ?), transfer_id=COALESCE(transfer_id, ?),
                               dest_payment=COALESCE(dest_payment, ?) WHERE id=?""",
-                           (_id(charge), src_id or None, _id(src.get("destination_payment")), row["id"]))
+                           (charge_id, src_id or None, _id(src.get("destination_payment")), row["id"]))
         else:
             charge = _id(src.get("charge"))
             out["related"] = charge or ""
@@ -453,24 +469,34 @@ def _read_payouts(db, acc, since, now):
         if not page.get("has_more") or not page["data"]:
             break
         after = _id(page["data"][-1])
-    for p in db.execute("""SELECT id, status FROM fund_payouts WHERE account=? AND livemode=? AND linked IS NULL
+    for p in db.execute("""SELECT id, status, link_after FROM fund_payouts WHERE account=? AND livemode=? AND linked IS NULL
                            AND status IN ('pending','in_transit','paid') AND automatic=1 ORDER BY created LIMIT 30""",
                         (acc["id"], acc["livemode"])).fetchall():
-        after, ids = None, []
+        # cada página lida fica gravada com o ponto onde parou (link_after); um saque com mais movimentos que MAX_PAGES * PAGE
+        # continua da página seguinte na próxima rodada, e só é marcado como ligado depois da última página
+        after, done = p["link_after"], False
         for _ in range(MAX_PAGES):
             params = [("payout", p["id"]), ("limit", PAGE)] + ([("starting_after", after)] if after else [])
             page = _get("balance_transactions", params, account=acc["id"])
-            ids += [t["id"] for t in page["data"] if isinstance(t, dict) and _id(t.get("id"))]
-            if not page.get("has_more") or not page["data"]:
+            ids = [t["id"] for t in page["data"] if isinstance(t, dict) and _id(t.get("id"))]
+            done = not page.get("has_more") or not page["data"]
+            if page["data"]:
+                after = _id(page["data"][-1]) or after
+            with db:
+                for chunk in range(0, len(ids), 200):
+                    part = ids[chunk:chunk + 200]
+                    db.execute(f"UPDATE fund_ledger SET payout_id=? WHERE scope=? AND id IN ({','.join('?' * len(part))})",
+                               (p["id"], acc["id"], *part))
+                if done:
+                    # o saque pago tem a lista final; o que ainda está a caminho é lido de novo, do começo, na próxima vez
+                    # (a Stripe pode acrescentar)
+                    db.execute("UPDATE fund_payouts SET link_after=NULL, linked=CASE WHEN status='paid' THEN ? ELSE NULL END WHERE id=?",
+                               (now, p["id"]))
+                else:
+                    db.execute("UPDATE fund_payouts SET link_after=? WHERE id=?", (after, p["id"]))
+                _bank(db, p["id"])
+            if done:
                 break
-            after = _id(page["data"][-1])
-        with db:
-            for chunk in range(0, len(ids), 200):
-                part = ids[chunk:chunk + 200]
-                db.execute(f"UPDATE fund_ledger SET payout_id=? WHERE scope=? AND id IN ({','.join('?' * len(part))})", (p["id"], acc["id"], *part))
-            # o saque pago tem a lista final; o que ainda está a caminho é lido de novo na próxima vez (a Stripe pode acrescentar)
-            db.execute("UPDATE fund_payouts SET linked=? WHERE id=? AND status='paid'", (now, p["id"]))
-            _bank(db, p["id"])
 
 
 # ───────── uma leitura
@@ -500,6 +526,8 @@ def run_scope(db, scope, mode, gid=None, start=0, now=None, ttype=None):
             params = [("limit", PAGE), ("created[gte]", rec["run_since"]), ("expand[]", "data.source")]
             if ttype:
                 params.append(("type", ttype))
+            if ttype == "transfer":        # a cobrança de origem, com o PaymentIntent que liga a transferência à contribuição
+                params.append(("expand[]", "data.source.source_transaction"))
             if rec["run_after"]:
                 params.append(("starting_after", rec["run_after"]))
             page = _get("balance_transactions", params, account=account)
@@ -542,6 +570,23 @@ def relink(db, mode):
             row = _find(db, mode, r["scope"], ids=[r["source"]] if r["source"] else ())
         if row:
             n += db.execute("UPDATE fund_ledger SET donation_id=? WHERE id=? AND donation_id IS NULL", (row["id"], r["id"])).rowcount
+    # lado da plataforma: a taxa do site lida antes da transferência que diz qual é o pagamento na conta da igreja (por exemplo,
+    # quando a leitura das transferências falhou e a das taxas não); a transferência cuja contribuição só apareceu depois
+    for r in db.execute("""SELECT id, group_id, kind, source, related FROM fund_ledger WHERE donation_id IS NULL AND livemode=?
+                           AND scope=? AND kind IN ('repasse','taxa_site') AND group_id IS NOT NULL LIMIT 500""", (mode, PLATFORM)).fetchall():
+        for acct in [a["id"] for a in db.execute("SELECT id FROM fund_stripe_accounts WHERE group_id=? AND livemode=? AND simulated=0",
+                                                  (r["group_id"], mode))]:
+            ids = [r["related"]] if r["related"] else ()
+            if r["kind"] == "taxa_site":
+                row = _find(db, mode, acct, ids=ids, fee=r["source"])
+            else:
+                row = _find(db, mode, acct, ids=ids, transfer=r["source"])
+                row = row if row and row["charge_mode"] == "destino" else None
+            if row:
+                n += db.execute("UPDATE fund_ledger SET donation_id=? WHERE id=? AND donation_id IS NULL", (row["id"], r["id"])).rowcount
+                if r["kind"] == "taxa_site":
+                    db.execute("UPDATE fund_donations SET app_fee_id=COALESCE(app_fee_id, ?) WHERE id=?", (r["source"] or None, row["id"]))
+                break
     return n
 
 
