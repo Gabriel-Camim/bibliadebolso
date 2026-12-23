@@ -735,7 +735,7 @@ def subnav(active):
     from flask import current_app
     items = [("politicas", "Políticas", "fundraising.admin_policies"), ("termos", "Termos", "fund_sign.admin_terms"),
              ("igrejas", "Igrejas", "fund_connect.admin_churches"), ("fila", "Fila", "fund_states.admin_queue"),
-             ("reembolsos", "Reembolsos", "fund_refunds.admin_refunds"), ("contas", "Contas", "fund_proofs.admin_page"),
+             ("denuncias", "Denúncias", "fund_moderation.admin_page"), ("reembolsos", "Reembolsos", "fund_refunds.admin_refunds"), ("contas", "Contas", "fund_proofs.admin_page"),
              ("repasses", "Repasses", "fund_recon.admin_page"), ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
     out = [dict(key=k, label=label, url=url_for(endpoint), current=k == active, n=0)
            for k, label, endpoint in items if endpoint in current_app.view_functions]
@@ -746,6 +746,9 @@ def subnav(active):
         elif item["key"] == "fila":
             import fund_states
             item["n"] = fund_states.queue_count(get_db())
+        elif item["key"] == "denuncias":
+            import fund_moderation
+            item["n"] = fund_moderation.open_count(get_db())
         elif item["key"] == "reembolsos":
             import fund_refunds
             item["n"] = fund_refunds.late_count(get_db())

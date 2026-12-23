@@ -71,7 +71,7 @@ def init(db):
 # ───────── leitura
 def _select():
     import fund_give
-    return f"""SELECT c.id, c.slug, c.title, c.category, c.summary, c.status, c.status_at, c.published_at, c.ends_on, c.group_id,
+    return f"""SELECT c.id, c.slug, c.title, c.category, c.summary, c.status, c.status_at, c.published_at, c.ends_on, c.group_id, c.pause_kind,
                       c.place_mode, c.place_label, c.place_approx, c.lat, c.lng, c.goal_cents, c.reserve_cents,
                       COALESCE(c.goal_cents, (SELECT SUM(i.planned_cents) FROM fund_plan_items i WHERE i.campaign_id=c.id) + c.reserve_cents, 0) AS goal,
                       g.slug AS g_slug, g.name AS g_name, p.city AS g_city, p.uf AS g_uf, p.lat AS g_lat, p.lng AS g_lng,
@@ -420,7 +420,7 @@ def closed_text(item):
         return f"Contas apresentadas em {fund_page._when(item['status_at'])}"
     if item["status"] == "encerrada":
         return f"Encerrada em {fund_page._when(item['status_at'])}"
-    return "Contribuições pausadas pela igreja"
+    return "Contribuições pausadas" if item["pause_kind"] else "Contribuições pausadas pela igreja"
 
 
 def church_block(db, grp, user):

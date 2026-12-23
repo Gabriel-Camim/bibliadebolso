@@ -25,6 +25,10 @@ O que existe nesta etapa
     confirmar, foi para análise, aprovada, devolvida, abriu, e a assinatura deixou de valer. O sino dos mesmos avisos e o
     anúncio da campanha nova estão em fund_notices (etapa 10).
 
+  - Etapa 16 (fund_moderation): pausa automática (denúncias, cadastro na Stripe, contas atrasadas) e a volta sozinha,
+    retomada, suspensão (da campanha ou da igreja inteira, com motivo), liberação para o estado anterior e retirada do ar,
+    pelas mesmas apply() e tabela. A equipe não retoma uma pausa automática.
+
 Valores em centavos, instantes em segundos UTC, datas de calendário em AAAA-MM-DD (Brasília).
 """
 import json
@@ -89,17 +93,24 @@ TRANSITIONS = (
     T("cancelar", BEFORE_OPEN, "cancelada", ("equipe",), 6, "Cancelar a campanha"),
     T("pausar", ("aberta",), "pausada", ("equipe",), 6, "Pausar as contribuições"),
     T("retomar", ("pausada",), "aberta", ("equipe",), 6, "Retomar as contribuições"),
-    # As próximas chegam com as etapas seguintes.
-    T("pausa_automatica", ("aberta",), "pausada", ("sistema",), 16, "Pausa automática (Stripe, denúncias, contas atrasadas)"),
-    T("encerrar", LIVE, "encerrada", ("equipe", "sistema"), 17, "Encerrar (prazo, meta ou à mão)"),
     T("concluir", ("encerrada",), "concluida", ("sistema",), 14, "Concluir com as contas apresentadas"),
-    T("suspender", ("agendada", "aberta", "pausada", "encerrada"), "suspensa", ("dono_site",), 16, "Suspender"),
+    # Etapa 16 (moderação, em fund_moderation): a pausa automática (denúncias, cadastro na Stripe, contas atrasadas) e a volta
+    # sozinha quando o cadastro ou as contas se resolvem; a retomada, a suspensão, a liberação e a retirada pelo dono do site.
+    # A pausa por denúncias também vale para a campanha que a equipe já tinha pausado (assim a equipe não a retoma sozinha).
+    T("pausa_automatica", LIVE, "pausada", ("sistema",), 16, "Pausa automática (Stripe, denúncias, contas atrasadas)"),
+    T("retomada_automatica", ("pausada",), "aberta", ("sistema",), 16, "Volta sozinha (cadastro ou contas em dia)"),
+    T("retomar_site", ("pausada",), "aberta", ("dono_site",), 16, "Retomar as contribuições (Bíblia de Bolso)"),
+    T("suspender", ("agendada", "aberta", "pausada", "encerrada", "concluida"), "suspensa", ("dono_site",), 16, "Suspender"),
     T("liberar", ("suspensa",), "*", ("dono_site",), 16, "Liberar a suspensão (volta ao estado anterior)"),
     T("retirar", tuple(s for s in STATES if s not in ("retirada", "cancelada")), "retirada", ("dono_site",), 16, "Retirar do ar"),
+    # A próxima chega com a etapa 17.
+    T("encerrar", LIVE, "encerrada", ("equipe", "sistema"), 17, "Encerrar (prazo, meta ou à mão)"),
 )
 BY_ACTION = {t.action: t for t in TRANSITIONS}
 NOW_STAGE = 6
-READY_STAGES = (6, 14)       # as etapas cujas ações já rodam (14: concluir, com a prestação de contas, em fund_proofs)
+READY_STAGES = (6, 14, 16)   # as etapas cujas ações já rodam (14: concluir, em fund_proofs; 16: moderação, em fund_moderation)
+AUTO_PAUSES = ("denuncias", "stripe", "contas")       # pause_kind da pausa automática ('' é a pausa da equipe)
+LIBERABLE = ("agendada", "aberta", "pausada", "encerrada", "concluida")
 TEAM_ACTIONS = ("voltar_rascunho", "cancelar", "pausar", "retomar")      # o que a tela da equipe pede por /estado
 
 staff.LOG_TEXT.update({"arrecadacao_enviada": "enviou uma campanha para assinatura", "arrecadacao_volta": "voltou uma campanha para o rascunho",
@@ -562,19 +573,117 @@ def _do_cancelar(db, camp, g, actor, now, info, mails):
 
 def _do_pausar(db, camp, g, actor, now, info, mails):
     # As sessões de pagamento abertas são expiradas na Stripe por apply(), depois da transação (fund_give.expire_open).
-    db.execute("UPDATE fund_campaigns SET pause_reason=? WHERE id=?", ((info.get("reason") or "")[:PAUSE_MAX], camp["id"]))
+    db.execute("UPDATE fund_campaigns SET pause_reason=?, pause_kind='' WHERE id=?", ((info.get("reason") or "")[:PAUSE_MAX], camp["id"]))
     staff.log(db, g["id"], actor, "arrecadacao_pausada")
     return "pausada"
 
 
+AUTO_PAUSE_TEAM = {   # por que a equipe não retoma uma pausa automática
+    "denuncias": "As contribuições foram pausadas pela Bíblia de Bolso enquanto ela analisa denúncias. Só a Bíblia de Bolso retoma.",
+    "stripe": "As contribuições voltam sozinhas quando a conta de recebimento da igreja estiver em dia.",
+    "contas": "As contribuições voltam sozinhas quando a igreja enviar os comprovantes atrasados.",
+}
+
+
 def _guard_retomar(db, camp, g, actor, info):
+    if camp.get("pause_kind") in AUTO_PAUSES:
+        return AUTO_PAUSE_TEAM[camp["pause_kind"]]
     return open_block(db, camp)
 
 
 def _do_retomar(db, camp, g, actor, now, info, mails):
-    db.execute("UPDATE fund_campaigns SET pause_reason='' WHERE id=?", (camp["id"],))
+    db.execute("UPDATE fund_campaigns SET pause_reason='', pause_kind='' WHERE id=?", (camp["id"],))
     staff.log(db, g["id"], actor, "arrecadacao_retomada")
     return "aberta"
+
+
+# ───────── etapa 16: moderação (os avisos e as telas estão em fund_moderation)
+def _reason_ok(info):
+    if len(info.get("reason") or "") < REASON_MIN:
+        return f"Escreva o motivo com pelo menos {REASON_MIN} letras. A igreja lê."
+    return ""
+
+
+def _guard_pausa_automatica(db, camp, g, actor, info):
+    why = info.get("motivo")
+    if why not in AUTO_PAUSES:
+        return "Motivo da pausa automática desconhecido."
+    if camp["status"] == "pausada" and (why != "denuncias" or camp.get("pause_kind") == "denuncias"):
+        return "As contribuições já estão pausadas."
+    return ""
+
+
+def _do_pausa_automatica(db, camp, g, actor, now, info, mails):
+    import fund_moderation
+    db.execute("UPDATE fund_campaigns SET pause_kind=? WHERE id=?", (info["motivo"], camp["id"]))
+    fund_moderation.paused_notice(db, camp, g, info["motivo"], now)
+    return "pausada"
+
+
+def _guard_retomada_automatica(db, camp, g, actor, info):
+    if camp.get("pause_kind") not in ("stripe", "contas") or info.get("motivo") != camp.get("pause_kind"):
+        return "Esta pausa não volta sozinha."
+    return open_block(db, camp)
+
+
+def _do_retomada(db, camp, g, actor, now, info, mails):
+    db.execute("UPDATE fund_campaigns SET pause_kind='', pause_reason='' WHERE id=?", (camp["id"],))
+    if actor:
+        import fund_moderation
+        fund_moderation.team_mail(db, camp, g, "retomada", now)
+    return "aberta"
+
+
+def _guard_retomar_site(db, camp, g, actor, info):
+    return open_block(db, camp)
+
+
+def _guard_suspender(db, camp, g, actor, info):
+    if info.get("motivo", "campanha") not in ("campanha", "igreja"):
+        return "Motivo da suspensão desconhecido."
+    return _reason_ok(info)
+
+
+def _do_suspender(db, camp, g, actor, now, info, mails):
+    import fund_moderation
+    db.execute("UPDATE fund_campaigns SET mod_kind=?, mod_reason=?, mod_at=?, mod_by=? WHERE id=?",
+               (info.get("motivo", "campanha"), info["reason"][:REASON_MAX], now, actor["id"] if actor else None, camp["id"]))
+    fund_moderation.suspended_notice(db, camp, g, "campanha_suspensa", info["reason"], now)
+    return "suspensa"
+
+
+def _target_liberar(camp):
+    return camp.get("prev_status") if camp.get("prev_status") in LIBERABLE else ""
+
+
+def _guard_liberar(db, camp, g, actor, info):
+    if not _target_liberar(camp):
+        return "Não dá para saber em que estado a campanha estava antes da suspensão."
+    acc = fund_connect.account(db, camp["group_id"])
+    if acc and acc["status"] == "suspensa":
+        return "A igreja continua suspensa. Reative a igreja em Igrejas para liberar as campanhas dela."
+    return ""
+
+
+def _do_liberar(db, camp, g, actor, now, info, mails):
+    import fund_moderation
+    db.execute("UPDATE fund_campaigns SET mod_kind='', mod_reason='', mod_at=?, mod_by=? WHERE id=?",
+               (now, actor["id"] if actor else None, camp["id"]))
+    fund_moderation.team_mail(db, camp, g, "liberada", now)
+    return _target_liberar(camp)
+
+
+def _guard_retirar(db, camp, g, actor, info):
+    return _reason_ok(info)
+
+
+def _do_retirar(db, camp, g, actor, now, info, mails):
+    import fund_moderation
+    _close_revision(db, camp, "cancelada", actor, now, info["reason"])
+    db.execute("UPDATE fund_campaigns SET mod_kind='retirada', mod_reason=?, mod_at=?, mod_by=?, refund_all_at=? WHERE id=?",
+               (info["reason"][:REASON_MAX], now, actor["id"] if actor else None, now if info.get("reembolsar") else None, camp["id"]))
+    fund_moderation.suspended_notice(db, camp, g, "campanha_retirada", info["reason"], now, refund=bool(info.get("reembolsar")))
+    return "retirada"
 
 
 def _guard_concluir(db, camp, g, actor, info):
@@ -587,11 +696,14 @@ def _do_concluir(db, camp, g, actor, now, info, mails):
 
 
 GUARDS = {"enviar": _guard_enviar, "concluir": _guard_concluir, "assinar_responsavel": _guard_signature, "assinar_tesouraria": _guard_tesouraria,
-          "aprovar": _guard_aprovar, "devolver": _guard_devolver, "abrir": _guard_abrir, "retomar": _guard_retomar}
+          "aprovar": _guard_aprovar, "devolver": _guard_devolver, "abrir": _guard_abrir, "retomar": _guard_retomar,
+          "pausa_automatica": _guard_pausa_automatica, "retomada_automatica": _guard_retomada_automatica, "retomar_site": _guard_retomar_site,
+          "suspender": _guard_suspender, "liberar": _guard_liberar, "retirar": _guard_retirar}
 EFFECTS = {"enviar": _do_enviar, "assinar_responsavel": _do_assinar_responsavel, "assinar_tesouraria": _do_assinar_tesouraria,
            "voltar_rascunho": _do_voltar, "aprovar": _do_aprovar, "devolver": _do_devolver, "abrir": _do_abrir,
            "cancelar": _do_cancelar, "pausar": _do_pausar, "retomar": _do_retomar,
-           "concluir": _do_concluir}
+           "concluir": _do_concluir, "pausa_automatica": _do_pausa_automatica, "retomada_automatica": _do_retomada,
+           "retomar_site": _do_retomada, "suspender": _do_suspender, "liberar": _do_liberar, "retirar": _do_retirar}
 
 
 def apply(db, cid, action, actor, now=None, **info):
@@ -837,6 +949,10 @@ def view(db, camp, g, user, now=None):
         out["steps"] = []
     if status == "agendada":
         out["block"] = open_block(db, camp)
+    import fund_moderation
+    moderation_note = fund_moderation.team_note(db, camp)       # etapa 16: pausa automática, suspensão, retirada, correção pedida
+    if moderation_note:
+        out["note"] = moderation_note["text"]
     if user:
         if status == "aguarda_responsavel" and g["owner_id"] == user["id"]:
             out["can_sign"] = True
@@ -844,6 +960,8 @@ def view(db, camp, g, user, now=None):
             out["can_sign"] = True
         for action in TEAM_ACTIONS:
             t = BY_ACTION[action]
+            if action == "retomar" and camp.get("pause_kind") in AUTO_PAUSES:      # só a Bíblia de Bolso ou o próprio cadastro
+                continue
             if status in t.sources and allowed(db, t.who, camp, g, user):
                 out["actions"].append((action, t.label))
     return out

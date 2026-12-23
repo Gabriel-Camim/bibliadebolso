@@ -17,7 +17,7 @@ O que existe nesta etapa
     cartaz A4 e telão 16:9 com QR (segno) em /campanhas/<id>/cartaz, com ?de=cartaz no QR.
   - ?de=: contagem por dia e origem em fund_source_daily (sem cookie, sem pessoa, respeitando DNT e GPC, sem robôs e sem a
     equipe), gravada por core.defer_write para não segurar a página. É o que o painel (etapa 13) vai ler.
-  - Denunciar: formulário simples (com conta), uma vez por pessoa, guardado em fund_audit para a etapa 16 tratar.
+  - Denunciar: formulário simples (com conta), uma vez por conta; a etapa 16 (fund_moderation) grava, conta e pausa.
   - Orações e comentários (etapa 11): fund_talk.block() monta a seção depois das novidades (render()); quando uma oração
     ou um comentário é recusado, render() volta a página com o texto digitado e o erro ao lado do campo.
 
@@ -32,6 +32,7 @@ from flask import Blueprint, Response, abort, current_app, flash, redirect, rend
 
 import fund_campaigns as fcamp
 import fund_connect
+import fund_moderation
 import fund_sign
 import fundraising
 from accounts import _is_owner, current_user
@@ -46,14 +47,8 @@ TEAM_ONLY = ("rascunho", "aguarda_responsavel", "aguarda_tesouraria", "em_analis
 INDEXABLE = ("aberta", "pausada", "encerrada", "concluida")
 PHOTOS_PUBLIC = fcamp.PUBLIC_PHOTO_STATES
 STORY_LEAD = 520          # letras da história antes de "Ler a história inteira"
-REPORT_REASONS = (
-    ("golpe", "Golpe ou informação falsa"),
-    ("promessa", "Promete bênção, cura ou prosperidade em troca de contribuição"),
-    ("criancas", "Fotos de crianças sem autorização"),
-    ("politica", "Uso político-partidário"),
-    ("outro", "Outro motivo"),
-)
-REPORT_NOTE_MAX = 300
+REPORT_REASONS = fund_moderation.REASONS          # etapa 16: os motivos e a pausa automática estão em fund_moderation
+REPORT_NOTE_MAX = fund_moderation.NOTE_MAX
 
 
 def init(db):
@@ -227,6 +222,8 @@ def state_note(camp, prog, term):
     if st == "agendada":
         at = camp["opens_at"]
         return ("info", f"Abre em {_when(at)} às {_when(at, '%H:%M')}.") if at else ("info", "Abre logo depois da aprovação.")
+    if st == "pausada" and fund_moderation.public_pause_text(camp):         # pausa automática (etapa 16), sem detalhes
+        return ("warn", fund_moderation.public_pause_text(camp))
     if st == "pausada":
         why = (camp["pause_reason"] or "").strip()
         return ("warn", f"Contribuições pausadas pela igreja: “{why}” As novidades continuam aqui." if why else
@@ -567,25 +564,24 @@ def poster(cid):
 
 @bp.post("/campanhas/<int:cid>/denunciar")
 def report(cid):
-    """Denúncia da campanha, com conta. Uma por pessoa; vai para fund_audit, que a etapa 16 (moderação) trata."""
+    """Denúncia da campanha, com conta. Uma por conta e campanha; fund_moderation grava, conta e pausa (etapa 16)."""
+    from core import client_ip
     db = get_db()
     user = current_user()
     camp, team = visible_or_404(db, cid, user)
     back = path_of(camp) + "#denunciar"
     if not user:
         return redirect(url_for("accounts.login", next=path_of(camp)), code=303)
+    if team:
+        flash("A equipe da campanha não denuncia a própria campanha. Para falar com a Bíblia de Bolso, use a ajuda do site.")
+        return redirect(back, code=303)
     reason = request.form.get("reason")
     if reason not in dict(REPORT_REASONS):
         flash("Escolha o motivo da denúncia.")
         return redirect(back, code=303)
     note = " ".join((request.form.get("note") or "").split())[:REPORT_NOTE_MAX]
-    seen = db.execute("SELECT 1 FROM fund_audit WHERE campaign_id=? AND actor_id=? AND action='campanha_denuncia' LIMIT 1",
-                      (cid, user["id"])).fetchone()
-    if seen:
+    if not fund_moderation.report(db, camp, user, reason, note, client_ip()):
         flash("Você já denunciou esta campanha. A Bíblia de Bolso vai analisar.")
         return redirect(back, code=303)
-    with db:
-        fundraising.audit(db, user, "campanha_denuncia", {"reason": reason, "note": note, "status": camp["status"]},
-                          group_id=camp["group_id"], campaign_id=cid)
     flash("Denúncia recebida. A Bíblia de Bolso vai analisar. Obrigado por avisar.")
     return redirect(back, code=303)

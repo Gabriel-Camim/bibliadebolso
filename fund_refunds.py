@@ -160,6 +160,12 @@ def room(db, row):
     return max(0, row["total_cents"] - row["refunded_cents"] - row["disputed_cents"] - moving)
 
 
+# room() em SQL, sobre a contribuição de apelido d: maior que zero quando ainda dá para reembolsar. Mude os dois juntos.
+ROOM_SQL = f"""(d.total_cents - d.refunded_cents - d.disputed_cents
+               - (SELECT COALESCE(SUM(a.amount),0) FROM fund_adjustments a WHERE a.donation_id=d.id AND a.kind='refund'
+                  AND a.status IN ({','.join(repr(s) for s in REFUND_OPEN)})))"""
+
+
 def open_dispute(db, donation_id):
     return db.execute(f"""SELECT * FROM fund_adjustments WHERE donation_id=? AND kind='dispute'
                           AND status NOT IN ({','.join('?' * len(DISPUTE_FINAL))}) AND status NOT LIKE 'warning%'
@@ -701,9 +707,13 @@ def _church_of(row):
 def refund_mail(db, row, adj):
     hello = f"Olá, {fund_give.first_name(row['name'])}." if fund_give.first_name(row["name"]) else "Olá."
     method = "na mesma conta do Pix" if row["method"] == "pix" else "no mesmo cartão"
+    withdrawn = adj["source"] == "dono" and db.execute("SELECT 1 FROM fund_campaigns WHERE id=? AND status='retirada'",
+                                                        (row["campaign_id"],)).fetchone()
     lines = [hello,
-             f"A {_church_of(row)} devolveu {money(adj['amount'])} da sua contribuição para a campanha “{row['campaign_title']}” "
-             f"(recibo {row['receipt_no']}).",
+             (f"A Bíblia de Bolso retirou do ar a campanha “{row['campaign_title']}” e devolveu {money(adj['amount'])} da sua "
+              f"contribuição (recibo {row['receipt_no']}), pela conta da {_church_of(row)}." if withdrawn else
+              f"A {_church_of(row)} devolveu {money(adj['amount'])} da sua contribuição para a campanha “{row['campaign_title']}” "
+              f"(recibo {row['receipt_no']})."),
              f"O valor volta {method} usado no pagamento. O prazo para aparecer depende do seu banco ou da operadora do cartão."]
     if row["status"] == "refunded":
         lines.append("Com isso, a contribuição foi toda devolvida.")

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% set admin_page = true %}
+{% from "_admin_ui.html" import nav %}
+{% from "_fund_sign_ui.html" import icon as fsi %}
+{# /ademir/arrecadacao/denuncias (etapa 16): as denúncias agrupadas por campanha, as campanhas pausadas sozinhas e as
+   suspensas; e /ademir/arrecadacao/denuncias/<id> com as denúncias, o histórico e as decisões. Quem denunciou não aparece:
+   só a idade da conta e se ela contou para a pausa. #}
+{% block title %}{% if detail %}{{ detail.camp.title }} · {% endif %}Denúncias da arrecadação · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_admin.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% macro reason_counts(t) %}{% for k, n in t.reasons.items() %}{{ reasons.get(k, k) }} ({{ n }}){{ ', ' if not loop.last }}{% endfor %}{% endmacro %}
+{% macro reason_field(id, help) %}<label class="fa-field" for="{{ id }}"><span class="lbl">Motivo</span>
+  <textarea id="{{ id }}" name="reason" required minlength="{{ reason_min }}" maxlength="{{ reason_max }}" rows="3">{{ form.get('reason', '') if form }}</textarea>
+  <span class="help">{{ help }}</span></label>{% endmacro %}
+{% block content %}
+<div class="fa">
+  <div class="ap">{{ nav('fund') }}</div>
+  <nav class="fa-subnav" aria-label="Arrecadação">{% for s in subnav %}<a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.label }}{% if s.n %} <span class="n">{{ s.n }}<span class="vh"> esperando</span></span>{% endif %}</a>{% endfor %}</nav>
+
+{% if not detail %}
+  <div class="fa-top">
+    <h1>Denúncias e suspensões</h1>
+    <p class="fa-lede">Com denúncias de {{ pause_at }} contas diferentes, de redes diferentes e com pelo menos {{ min_days }} dias de conta, as contribuições pausam sozinhas e a campanha sobe para o topo. A página continua no ar. Você arquiva, pede correção, suspende ou retira do ar.</p>
+  </div>
+
+  <section class="fa-box fa-stack" aria-labelledby="h-fila" style="gap:1rem">
+    <h2 id="h-fila">Campanhas denunciadas</h2>
+    {% if not rows %}<p>Nenhuma denúncia aberta.</p>{% else %}
+    <ul class="fa-hist">{% for r in rows %}<li>
+      <p><b><a href="{{ url_for('fund_moderation.admin_review', cid=r.camp.id) }}">{{ r.camp.title }}</a></b> · {{ r.church }} · {{ label(r.camp.status) }}</p>
+      <p>{% if r.camp.pause_kind == 'denuncias' %}<b>Contribuições pausadas sozinhas.</b> {% endif %}{{ r.t.n }} denúncia{{ '' if r.t.n == 1 else 's' }} aberta{{ '' if r.t.n == 1 else 's' }}{% if r.t.n %}: {{ reason_counts(r.t) }}{% endif %}.</p>
+      <small>Contam para a pausa: {{ r.t.nets }} de {{ pause_at }}{% if r.last %} · última em {{ when(r.last) }}{% endif %}</small>
+    </li>{% endfor %}</ul>{% endif %}
+  </section>
+
+  {% if watch %}<section class="fa-box fa-stack" aria-labelledby="h-watch" style="gap:1rem">
+    <h2 id="h-watch">Suspensas, pausadas sozinhas e com correção pedida</h2>
+    <ul class="fa-hist">{% for r in watch %}<li>
+      <p><b><a href="{{ url_for('fund_moderation.admin_review', cid=r.camp.id) }}">{{ r.camp.title }}</a></b> · {{ r.church }} · {{ label(r.camp.status) }}</p>
+      {% if r.note %}<small>{{ r.note.text }}</small>{% endif %}
+    </li>{% endfor %}</ul></section>{% endif %}
+
+  {% if recent %}<section class="fa-box fa-stack" aria-labelledby="h-hist" style="gap:1rem">
+    <h2 id="h-hist">Histórico</h2>
+    <ul class="fa-hist">{% for h in recent %}<li><p><b>{{ h.what }}</b> · <a href="{{ url_for('fund_moderation.admin_review', cid=h.cid) }}">{{ h.title }}</a></p>
+      <small>{{ h.when }}{% if h.text %} · {{ h.text }}{% endif %}</small></li>{% endfor %}</ul></section>{% endif %}
+
+{% else %}{% set c = detail.camp %}
+  <div class="fa-top">
+    <a class="fa-row" href="{{ url_for('fund_moderation.admin_page') }}">{{ fsi('back', 18) }}Denúncias</a>
+    <h1>{{ c.title }}</h1>
+    <p class="fa-lede">{{ detail.church }} · {{ label(c.status) }}{% if c.status != 'retirada' %} · <a href="{{ page_url }}">Ver a página</a>{% endif %} · <a href="{{ panel_url }}">Ver o painel</a></p>
+  </div>
+  {% if error %}<p class="fa-note bad" role="alert">{{ error }}</p>{% endif %}
+  {% if detail.note %}<p class="fa-note {{ detail.note.tone }}" role="status">{{ detail.note.text }}</p>{% endif %}
+
+  <section class="fa-box fa-stack" aria-labelledby="h-den" style="gap:1rem">
+    <h2 id="h-den">Denúncias</h2>
+    <p>{{ detail.t.n }} aberta{{ '' if detail.t.n == 1 else 's' }}{% if detail.t.n %}: {{ reason_counts(detail.t) }}{% endif %}. Contam para a pausa: <b>{{ detail.t.nets }} de {{ pause_at }}</b> (contas com {{ min_days }} dias ou mais, uma por rede).</p>
+    <p class="help">{{ paid.n }} contribuiç{{ 'ão' if paid.n == 1 else 'ões' }} paga{{ '' if paid.n == 1 else 's' }} nesta campanha, {{ money(paid.cents) }} ainda com a igreja.</p>
+    {% if reports %}<ul class="fa-hist">{% for r in reports %}<li>
+      <p><b>{{ r.reason }}</b>{% if r.note %} · “{{ r.note }}”{% endif %}</p>
+      <small>{{ r.when }} · conta de {{ r.days }} dia{{ '' if r.days == 1 else 's' }}{% if not r.counted %} (não conta para a pausa){% endif %}{% if not r.open %} · {{ r.outcome or 'decidida' }}{% endif %}</small>
+    </li>{% endfor %}</ul>{% else %}<p>Nenhuma denúncia.</p>{% endif %}
+  </section>
+
+  <section class="fa-box fa-stack" aria-labelledby="h-dec" style="gap:1.25rem">
+    <h2 id="h-dec">Decidir</h2>
+    {% if detail.t.n %}<form method="post" class="fa-stack" style="gap:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Arquivar as denúncias</h3>
+      <p class="help">Nada de errado na campanha.{% if c.pause_kind == 'denuncias' %} As contribuições voltam.{% endif %} Quem denunciou não é avisado.</p>
+      <div class="fa-btns"><button class="button secondary" name="acao" value="arquivar">Arquivar</button></div></form>{% endif %}
+
+    {% if can.corrigir %}<details{% if form and form.get('acao') == 'corrigir' %} open{% endif %}><summary class="button secondary">Pedir correção</summary>
+      <form method="post" class="fa-stack" style="gap:.75rem;margin-top:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {{ reason_field('mo-corr', 'O que a igreja precisa corrigir. A equipe recebe por e-mail e vê no painel.') }}
+        <label class="fa-field" for="dias"><span class="lbl">Prazo</span><select id="dias" name="dias">{% for d in fix_days %}<option value="{{ d }}"{% if d == 7 %} selected{% endif %}>{{ d }} dias</option>{% endfor %}</select></label>
+        <p class="help">A campanha continua no ar e recebendo{% if c.pause_kind == 'denuncias' %} (as contribuições voltam){% endif %}. Se o prazo vencer, você recebe um WhatsApp.</p>
+        <div class="fa-btns"><button class="button" name="acao" value="corrigir">Pedir correção</button></div></form></details>{% endif %}
+
+    {% if can.retomar %}<form method="post" class="fa-stack" style="gap:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Retomar as contribuições</h3>
+      <p class="help">{% if c.pause_kind == 'denuncias' %}As denúncias continuam abertas até você arquivar ou decidir.{% elif c.pause_kind %}A pausa automática volta se o motivo continuar.{% else %}A equipe pausou esta campanha. Retome só se for preciso.{% endif %}</p>
+      <div class="fa-btns"><button class="button secondary" name="acao" value="retomar">Retomar</button></div></form>{% endif %}
+
+    {% if can.suspender %}<details{% if form and form.get('acao') == 'suspender' %} open{% endif %}><summary class="button secondary">Suspender</summary>
+      <form method="post" class="fa-stack" style="gap:.75rem;margin-top:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {{ reason_field('mo-susp', 'A equipe da igreja lê. A página pública mostra só o aviso de suspensão, sem o motivo.') }}
+        <p class="help">Para tudo na hora: as sessões de pagamento abertas expiram na Stripe. O dinheiro já recebido continua na conta da igreja. Quem denunciou recebe aviso.</p>
+        <div class="fa-btns"><button class="button" name="acao" value="suspender">Suspender a campanha</button></div></form></details>{% endif %}
+
+    {% if can.liberar %}<form method="post" class="fa-stack" style="gap:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Liberar a suspensão</h3>
+      <p class="help">A campanha volta a ficar {{ label(c.prev_status)|lower if c.prev_status else 'como estava' }}.{% if c.mod_kind == 'igreja' %} Esta suspensão veio da igreja: reative a igreja em Igrejas.{% endif %}</p>
+      <div class="fa-btns"><button class="button secondary" name="acao" value="liberar">Liberar</button></div></form>{% endif %}
+
+    {% if can.retirar %}<details{% if form and form.get('acao') == 'retirar' %} open{% endif %}><summary class="button secondary">Retirar do ar</summary>
+      <form method="post" class="fa-stack" style="gap:.75rem;margin-top:.75rem"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {{ reason_field('mo-ret', 'A equipe da igreja lê. A página sai do ar para o público, do mapa e da busca; o recibo de quem contribuiu continua.') }}
+        <label class="fa-check"><input type="checkbox" name="reembolsar" value="1"{% if form and form.get('reembolsar') %} checked{% endif %}><span>Reembolsar todas as contribuições pela conta da igreja na Stripe ({{ paid.n }}, {{ money(paid.cents) }})</span></label>
+        <label class="fa-field" for="conf"><span class="lbl">Para reembolsar, digite REEMBOLSAR</span><input id="conf" name="confirmar" autocomplete="off"></label>
+        <p class="help">Cada reembolso volta ao meio original e fica no registro como forçado. Quem contribuiu recebe aviso por e-mail e no sino. Só funciona enquanto houver saldo na conta da igreja.</p>
+        <div class="fa-btns"><button class="button" name="acao" value="retirar" data-confirm="Retirar a campanha do ar? Não dá para desfazer.">Retirar do ar</button></div></form></details>{% endif %}
+  </section>
+
+  <section class="fa-box fa-stack" aria-labelledby="h-hist" style="gap:1rem">
+    <h2 id="h-hist">Histórico</h2>
+    {% if recent %}<ul class="fa-hist">{% for h in recent %}<li><p><b>{{ h.what }}</b>{% if h.text %} · {{ h.text }}{% endif %}</p><small>{{ h.when }}</small></li>{% endfor %}</ul>
+    {% else %}<p>Nada ainda.</p>{% endif %}
+  </section>
+{% endif %}
+</div>
+{% endblock %}

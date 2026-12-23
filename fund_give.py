@@ -288,7 +288,9 @@ def closed_reason(db, camp, recv=None):
     if fundraising.stopped(db) is not None:
         return "parado", "As contribuições estão suspensas em todo o site por enquanto. Nada foi cobrado."
     if camp["status"] != "aberta":
-        return "estado", GIVE_TEXT.get(camp["status"], "A campanha ainda não abriu. Nada é cobrado nesta prévia.")
+        import fund_moderation          # pausa automática (etapa 16): a frase sem detalhes
+        auto = fund_moderation.public_pause_text(camp) if camp["status"] == "pausada" else None
+        return "estado", auto or GIVE_TEXT.get(camp["status"], "A campanha ainda não abriu. Nada é cobrado nesta prévia.")
     if fee_rules(camp) is None:
         return "taxa", "Esta campanha ainda não recebe contribuições."
     recv = recv if recv is not None else receiver(db, camp)

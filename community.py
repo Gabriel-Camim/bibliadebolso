@@ -194,8 +194,9 @@ def admin():
 
 def _admin_reasons():
     """Os motivos para a fila do dono do site, com os do arquivo de comprovante (fund_proofs) que a comunidade não tem."""
+    import fund_moderation
     import fund_proofs
-    return {**fund_proofs.REPORT_REASONS, **REPORT_REASONS}
+    return {**dict(fund_moderation.REASONS), **fund_proofs.REPORT_REASONS, **REPORT_REASONS}
 
 
 def beta_panel(db):
