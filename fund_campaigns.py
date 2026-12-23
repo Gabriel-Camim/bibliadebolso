@@ -921,16 +921,19 @@ def conflict(db, camp, step, rev):
     return dict(row) if row else None
 
 
-def bump(db, camp, step, user):
-    """Nova revisão de edição, registro de quem gravou a etapa e marca de etapa gravada. Desfaz o 'pronto'."""
+def bump(db, camp, step, user, live=False):
+    """Nova revisão de edição, registro de quem gravou a etapa e marca de etapa gravada. Desfaz o 'pronto'. live: mudança
+    livre numa campanha já assinada (etapa 17, fund_amend), que vale também em agendada, aberta e pausada."""
+    import fund_amend
+    states = EDITABLE + (fund_amend.EDIT_STATES if live else ())
     rev = camp["edit_rev"] + 1
     done = sorted(camp["done"] | {step})
     cur = db.execute(f"UPDATE fund_campaigns SET edit_rev=?, steps_done=?, updated=?, updated_by=? WHERE id=? AND edit_rev=? "
-                     f"AND status IN ({','.join('?' * len(EDITABLE))})",
-                     (rev, ",".join(map(str, done)), _now(), user["id"], camp["id"], camp["edit_rev"], *EDITABLE))
+                     f"AND status IN ({','.join('?' * len(states))})",
+                     (rev, ",".join(map(str, done)), _now(), user["id"], camp["id"], camp["edit_rev"], *states))
     if cur.rowcount != 1:
         row = db.execute("SELECT status FROM fund_campaigns WHERE id=?", (camp["id"],)).fetchone()
-        if row is None or row["status"] not in EDITABLE:
+        if row is None or row["status"] not in states:
             raise NotEditable()
         raise RevisionRace()
     db.execute("INSERT INTO fund_draft_log(campaign_id,step,edit_rev,user_id,created) VALUES(?,?,?,?,?)", (camp["id"], step, rev, user["id"], _now()))
@@ -1018,10 +1021,17 @@ def save_photos(db, camp, form, files, user, values):
     return errors, notices
 
 
-def save_step(db, camp, step, form, files, user, pol):
-    """Grava a etapa. Devolve (valores lidos, erros de digitação, avisos). Os erros de regra não impedem gravar."""
+def save_step(db, camp, step, form, files, user, pol, live=None):
+    """Grava a etapa. Devolve (valores lidos, erros de digitação, avisos). Os erros de regra não impedem gravar.
+    live=(grupo, perfil): mudança livre numa campanha já assinada (etapa 17): só os campos que mudam sem aditivo, nada é
+    gravado se quebrar uma regra (levanta fund_amend.LiveRefused) e o que mudou vai para o histórico."""
+    import fund_amend
     reader = READERS.get(step)
     values, typed_errors = reader(form, camp, pol) if reader else ({}, {})
+    if live is not None:
+        free = fund_amend.FREE_COLUMNS.get(step, ())
+        values = {k: v for k, v in values.items() if k in free or k.startswith("_")}
+        typed_errors = {k: v for k, v in typed_errors.items() if step != 6 or k == "place"}
     notices = []
     items = None
     if step == 5:
@@ -1042,7 +1052,8 @@ def save_step(db, camp, step, form, files, user, pol):
     with db:
         if not db.in_transaction:
             db.execute("BEGIN IMMEDIATE")     # a trava de escrita vem antes de conferir o estado: assinatura nenhuma termina no meio
-        bump(db, camp, step, user)            # só passa com a campanha ainda editável e na revisão de edição que a tela leu
+        before = fund_amend.free_state(db, camp["id"], step) if live is not None else None
+        bump(db, camp, step, user, live=live is not None)    # só passa com a campanha ainda editável e na revisão que a tela leu
         cols = [k for k in COLUMNS.get(step, ()) if k in values]
         if cols:
             db.execute(f"UPDATE fund_campaigns SET {', '.join(k + '=?' for k in cols)} WHERE id=?",
@@ -1054,6 +1065,11 @@ def save_step(db, camp, step, form, files, user, pol):
             typed_errors.update(photo_errors)
         if step == 5:
             typed_errors.update(save_items(db, camp, items, user, files))
+        if live is not None:           # a campanha está no ar: regra quebrada não entra; o que mudou fica no histórico
+            broken = dict(fund_amend.free_errors(db, campaign(db, camp["id"]), step, *live), **typed_errors)
+            if broken:
+                raise fund_amend.LiveRefused(broken)
+            fund_amend.record_free(db, camp, step, before, user)
         # Na mesma transação: se a campanha esperava assinatura e o conteúdo mudou, o envio é desfeito antes de gravar.
         undone = fund_states.undo_send_in_edit(db, campaign(db, camp["id"]), user, step, mails)
     if undone is not None:
@@ -1119,6 +1135,9 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
         errors[1] = {"prereq": "falta algo do lado da igreja"}
     state = steps_state(camp, errors)
     shown = {} if step not in camp["done"] or step == 1 else dict(errors.get(step, {}))
+    import fund_amend
+    if fund_amend.live_step(camp, step) and step in (2, 6):     # depois das assinaturas: só os erros do que muda na hora
+        shown = {k: val for k, val in shown.items() if k in ("title", "summary", "place", "place_label")}
     shown.update(typed_errors or {})
     view_items = items if items is not None else saved_items
     for it in view_items:
@@ -1128,7 +1147,10 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
     cap, goal_hint = goal_limit(db, camp, pol)
     first_end, last_end, base = duration_bounds(v, pol)
     resp_name, treasurers = signers(db, g)
+    live = fund_amend.live_step(camp, step)
     ctx = dict(camp=camp, v=v, g=g, c=c, user=user, step=step, steps=STEPS, step_name=STEP_NAME, step_head=STEP_HEAD, state=state,
+               live_edit=live, locked=camp["status"] not in EDITABLE and not live, after_sign=camp["status"] in fund_amend.EDIT_STATES,
+               amend=fund_amend.open_amendment(db, camp["id"]) if camp["status"] in fund_amend.EDIT_STATES else None,
                errors=shown, all_errors=errors, pol=pol, items=view_items, pics=pics, tot=tot, fixes=fixes(view_items, tot),
                goal_hint=goal_hint, goal_cap=cap, cats=categories(pol), prereq=prereq, clash=clash, notices=notices or [],
                saved=saved_text(last_save(db, camp["id"]), user), money=money, money_input=money_input, letters=letters,
@@ -1204,7 +1226,9 @@ def step(cid, etapa):
             camp = campaign(db, cid)
         return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa)))
 
-    if camp["status"] not in EDITABLE:
+    import fund_amend
+    live = fund_amend.live_step(camp, etapa)          # etapa 17: assinada, muda na hora o que não precisa de aditivo
+    if camp["status"] not in EDITABLE and not live:
         abort(409, description="Esta campanha já saiu do rascunho e não muda mais pelo assistente.")
     pol = fundraising.policy(db)
     try:
@@ -1226,7 +1250,11 @@ def step(cid, etapa):
                 it.setdefault("quote_name", None)
         return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa, values, typed, items, clash))), 409
     try:
-        values, typed, notices, items, undone = save_step(db, camp, etapa, request.form, request.files, user, pol)
+        values, typed, notices, items, undone = save_step(db, camp, etapa, request.form, request.files, user, pol, live=(g, c) if live else None)
+    except fund_amend.LiveRefused as e:
+        camp = campaign(db, cid)
+        values, _ = READERS[etapa](request.form, camp, pol)
+        return _no_store(render_template("fund_wizard.html", **context(db, camp, g, c, user, etapa, values, e.errors))), 422
     except RevisionRace:
         camp = campaign(db, cid)
         flash("Outra pessoa gravou o rascunho no mesmo instante. Confira e grave de novo.")
@@ -1246,6 +1274,8 @@ def step(cid, etapa):
     if notices:
         for _, text in notices[:1]:
             flash(text)
+    if live and action not in ("sair",) and not action.startswith("ir:"):
+        flash("Mudança gravada. Ela já aparece na página e fica no histórico da campanha.")
     if action == "sair":
         flash("Rascunho salvo. Você continua de onde parou quando quiser.")
         return redirect(url_for("fund_connect.church_home", slug=g["slug"]) + "#campanhas", code=303)

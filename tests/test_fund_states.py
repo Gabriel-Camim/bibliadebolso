@@ -162,7 +162,8 @@ class TableTest(StatesBase):
     def test_future_transitions_are_listed_but_refused(self):
         cid = self.sent()
         future = [t for t in fst.TRANSITIONS if t.stage not in fst.READY_STAGES]
-        self.assertEqual({t.action for t in future}, {"encerrar"})       # a etapa 16 ligou a moderação
+        self.assertEqual({t.action for t in future}, set())       # a etapa 17 ligou o encerramento: nenhuma ação fica para depois
+        self.assertIn(17, fst.READY_STAGES)
         for t in future:
             self.run_sql("UPDATE fund_campaigns SET status=? WHERE id=?", (t.sources[0], cid))
             with self.assertRaises(fst.Refused) as ctx:
@@ -517,7 +518,9 @@ class ReviewPanelTest(StatesBase):
         return parser
 
     def state_form(self, parser, cid):
-        found = [f for f in parser.forms if f["attrs"].get("action") == f"/campanhas/{cid}/estado"]
+        """O formulário das ações do estado. Encerrar antes do prazo (etapa 17) tem formulário próprio, com o motivo."""
+        found = [f for f in parser.forms if f["attrs"].get("action") == f"/campanhas/{cid}/estado"
+                 and "encerrar" not in [v for n, v, _, d in f["buttons"] if n == "acao"]]
         self.assertEqual(len(found), 1)
         return found[0]
 
