@@ -160,6 +160,12 @@ def room(db, row):
     return max(0, row["total_cents"] - row["refunded_cents"] - row["disputed_cents"] - moving)
 
 
+# room() em SQL, sobre a contribuição de apelido d: maior que zero quando ainda dá para reembolsar. Mude os dois juntos.
+ROOM_SQL = f"""(d.total_cents - d.refunded_cents - d.disputed_cents
+               - (SELECT COALESCE(SUM(a.amount),0) FROM fund_adjustments a WHERE a.donation_id=d.id AND a.kind='refund'
+                  AND a.status IN ({','.join(repr(s) for s in REFUND_OPEN)})))"""
+
+
 def open_dispute(db, donation_id):
     return db.execute(f"""SELECT * FROM fund_adjustments WHERE donation_id=? AND kind='dispute'
                           AND status NOT IN ({','.join('?' * len(DISPUTE_FINAL))}) AND status NOT LIKE 'warning%'
