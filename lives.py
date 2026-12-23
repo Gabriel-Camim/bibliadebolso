@@ -103,9 +103,6 @@ def init(db):
     for column, ddl in (("hidden_at", "INTEGER"), ("flags", "INTEGER NOT NULL DEFAULT 0"), ("cleared", "INTEGER NOT NULL DEFAULT 0")):
         if column not in have:
             db.execute(f"ALTER TABLE live_messages ADD COLUMN {column} {ddl}")
-    # Arrecadação, etapa 12: a campanha da igreja que a equipe fixou na transmissão (fund_map.live_pin).
-    if "fund_campaign_id" not in {r["name"] for r in db.execute("PRAGMA table_info(lives)")}:
-        db.execute("ALTER TABLE lives ADD COLUMN fund_campaign_id INTEGER")
 
     # O texto privado existe apenas na publicação. Limpeza idempotente de cópias antigas.
     db.execute("UPDATE live_messages SET body='' WHERE kind='oracao' AND body!=''")

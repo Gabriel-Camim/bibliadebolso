@@ -569,8 +569,7 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
    abre as mesmas opções: publicar no meu feed, mandar por mensagem a um amigo, WhatsApp, copiar o link e os outros apps do aparelho.
    Atributos do botão: data-url (caminho do site), data-title, data-text, data-kind (rótulo do cartão, ex.: "Quiz do dia"),
    e opcionais data-post / data-verse / data-caderno (para o feed e a mensagem levarem o próprio item),
-   data-message (texto que vai para fora, no WhatsApp e nos apps), data-prepare (POST que liga um link e devolve {url,title,text}),
-   data-tag-source (cada canal leva ?de=whatsapp, ?de=link ou ?de=feed no link, para a contagem por origem das campanhas). */
+   data-message (texto que vai para fora, no WhatsApp e nos apps), data-prepare (POST que liga um link e devolve {url,title,text}). */
 (() => {
   const body = document.body;
   const logged = body.hasAttribute("data-logged");
@@ -591,11 +590,6 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
   };
 
   const absolute = path => { try { return new URL(path || location.pathname, origin).href; } catch { return origin; } };
-  // Com data-tag-source, o link de cada canal leva a origem (?de=...), que a página conta por dia, sem saber quem foi.
-  const tagged = (item, canal) => {
-    if (!item.tag) return item.path;
-    try { const u = new URL(item.path, location.origin); u.searchParams.set("de", canal); return u.pathname + u.search + u.hash; } catch { return item.path; }
-  };
   const internal = path => { try { const u = new URL(path || location.pathname, location.origin); return u.origin === location.origin || u.origin === origin ? u.pathname + u.search + u.hash : null; } catch { return null; } };
 
   function messageLink(item) {
@@ -603,7 +597,7 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
     if (item.post) q.set("post", item.post);
     else if (item.caderno) q.set("caderno", item.caderno);
     else if (item.verse) q.set("versiculo", item.verse);
-    else { q.set("url", tagged(item, "feed")); q.set("titulo", item.title); if (item.text) q.set("texto", item.text.slice(0, 500)); q.set("tipo", item.kind); }
+    else { q.set("url", item.path); q.set("titulo", item.title); if (item.text) q.set("texto", item.text.slice(0, 500)); q.set("tipo", item.kind); }
     return "/comunidade/mensagens?" + q;
   }
 
@@ -612,7 +606,7 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
     data.set("csrf_token", csrf());
     if (item.post) { data.set("url", item.path); data.set("titulo", item.title); data.set("texto", item.text || ""); data.set("tipo", item.kind); }
     else if (item.verse) data.set("versiculo", item.verse);
-    else { data.set("url", tagged(item, "feed")); data.set("titulo", item.title); data.set("texto", (item.text || "").slice(0, 500)); data.set("tipo", item.kind); }
+    else { data.set("url", item.path); data.set("titulo", item.title); data.set("texto", (item.text || "").slice(0, 500)); data.set("tipo", item.kind); }
     const button = form.querySelector("button[type=submit]");
     button.disabled = true; button.textContent = "Publicando…";
     try {
@@ -632,10 +626,9 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
     item.title = (item.title || document.title.split(" · ")[0] || "Bíblia de Bolso").trim().slice(0, 140);
     item.kind = (item.kind || "Do site").slice(0, 40);
     item.text = (item.text || "").trim();
-    const link = absolute(tagged(item, "link"));
+    const link = absolute(item.path);
     const outside = (item.message || [item.title, item.text].filter(Boolean).join("\n")).trim();
     const outsideFull = outside + "\n\n" + link;
-    const whatsapp = outside + "\n\n" + absolute(tagged(item, "whatsapp"));
 
     if (!dialog) {
       dialog = el("dialog", {className: "share-sheet", ariaLabel: "Compartilhar"});
@@ -679,7 +672,7 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
     });
     const external = el("section", {className: "ss-group"}, el("h2", {textContent: "Fora daqui"}),
       el("div", {className: "ss-exts"},
-        el("a", {className: "ss-ext", href: "https://wa.me/?text=" + encodeURIComponent(whatsapp), target: "_blank", rel: "noopener", onclick: () => { counted("whatsapp", item.path); setTimeout(close, 300); }},
+        el("a", {className: "ss-ext", href: "https://wa.me/?text=" + encodeURIComponent(outsideFull), target: "_blank", rel: "noopener", onclick: () => { counted("whatsapp", item.path); setTimeout(close, 300); }},
           el("span", {className: "ss-ico ss-ico-wa", ariaHidden: "true"}), el("span", {textContent: "WhatsApp"})),
         copy,
         typeof navigator.share === "function" ? (() => {
@@ -695,8 +688,7 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
 
   async function fromButton(button) {
     const d = button.dataset;
-    let item = {url: d.url, title: d.title, text: d.text, kind: d.kind, post: d.post, verse: d.verse, caderno: d.caderno, message: d.message,
-                tag: "tagSource" in d};
+    let item = {url: d.url, title: d.title, text: d.text, kind: d.kind, post: d.post, verse: d.verse, caderno: d.caderno, message: d.message};
     if (d.prepare) {
       button.disabled = true;
       try {

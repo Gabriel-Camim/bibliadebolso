@@ -284,8 +284,8 @@ def flush_deferred():
 
 # Imagens públicas com endereço fixo (o cartão do versículo): não tocam na sessão, para nunca saírem com Set-Cookie.
 # A Cloudflare não guarda em cache uma resposta com Set-Cookie, e a mesma imagem serve a todos os visitantes.
-SESSIONLESS_ENDPOINTS = frozenset({"static", "health", "billing.webhook", "fund_connect.webhook", "cartao.image",
-                                   "cartao.short_image", "cartao.text_layer"})
+SESSIONLESS_ENDPOINTS = frozenset({"static", "health", "billing.webhook", "cartao.image", "cartao.short_image",
+                                 "cartao.text_layer"})
 
 
 def csrf_token():
@@ -305,10 +305,8 @@ def require_cron_token():
         abort(404)
 
 # Rotas que recebem arquivo maior que o teto geral (MAX_CONTENT_LENGTH, 1 MB). A folga cobre o
-# envelope do formulário (campos, cabeçalhos das partes) além do próprio arquivo. Os comprovantes
-# (fund_proofs.team_page) aceitam um arquivo por envio: PDF até 5 MB ou foto até 15 MB (fund_proofs.read_file).
-UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024, "fund_campaigns.step": 48 * 1024 * 1024 + 64 * 1024,
-                 "fund_proofs.team_page": 15 * 1024 * 1024 + 64 * 1024}
+# envelope do formulário (campos, cabeçalhos das partes) além do próprio arquivo.
+UPLOAD_LIMITS = {"panel.avatar_upload": 4 * 1024 * 1024 + 64 * 1024}
 
 
 def protect_forms():
@@ -316,7 +314,7 @@ def protect_forms():
     Sair dos e-mails (comunidade, oração, versículo, lembrete de leitura) usa o token secreto do link (o clique único do Gmail chega sem sessão)."""
     if request.endpoint in UPLOAD_LIMITS:          # antes de ler o formulário, senão o teto geral já recusa
         request.max_content_length = UPLOAD_LIMITS[request.endpoint]
-    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "fund_connect.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe", "prayer.reminder_off", "panel.verse_mail_off",
+    if request.method in {"GET", "HEAD", "OPTIONS"} or request.endpoint in ("billing.webhook", "shop.melhor_envio_webhook", "social_mail.unsubscribe", "prayer.reminder_off", "panel.verse_mail_off",
                                                                                      "panel.verse_whatsapp_off", "panel.reading_reminder_off"):
         return
     supplied = request.form.get("csrf_token") or request.headers.get("X-CSRF-Token", "")
