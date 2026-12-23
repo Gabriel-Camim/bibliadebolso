@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "_fund_wizard_ui.html" import ico, page %}
-{% block title %}Prévia · {{ v.title or 'Nova campanha' }} · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block title %}Prévia · {{ v.title or 'Nova campanha' }} · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}"><meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 <div class="fw fw-stack" style="--gap:1.5rem">
   <div class="fw-pv-band" role="note">{{ ico('eye') }}<p style="flex:1 1 16rem"><b>Prévia: só a equipe vê.</b> A campanha ainda é um rascunho e não aparece no site nem nas buscas.</p>
     <a class="fw-btn sec sm" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}">{{ ico('back', 18) }}Voltar para a revisão</a></div>
-  {{ page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) }}
+  {{ page(v, grp, c, items, pics, tot, money, show_date, category_name, proof_until) }}
 </div>
 {% endblock %}

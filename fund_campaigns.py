@@ -1157,7 +1157,7 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
     first_end, last_end, base = duration_bounds(v, pol)
     resp_name, treasurers = signers(db, g)
     live = fund_amend.live_step(camp, step)
-    ctx = dict(camp=camp, v=v, g=g, c=c, user=user, step=step, steps=STEPS, step_name=STEP_NAME, step_head=STEP_HEAD, state=state,
+    ctx = dict(camp=camp, v=v, grp=g, c=c, user=user, step=step, steps=STEPS, step_name=STEP_NAME, step_head=STEP_HEAD, state=state,
                live_edit=live, locked=camp["status"] not in EDITABLE and not live, after_sign=camp["status"] in fund_amend.EDIT_STATES,
                amend=fund_amend.open_amendment(db, camp["id"]) if camp["status"] in fund_amend.EDIT_STATES else None,
                errors=shown, all_errors=errors, pol=pol, items=view_items, pics=pics, tot=tot, fixes=fixes(view_items, tot),

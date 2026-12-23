@@ -556,7 +556,7 @@ def church_home(slug):
     acc = account(db, g["id"])
     owner = _owner(db, g["id"])
     return fund_sign._no_store(render_template(
-        "fund_church.html", g=g, c=c, items=items, acc=acc, pol=pol, is_resp=g["owner_id"] == user["id"],
+        "fund_church.html", grp=g, c=c, items=items, acc=acc, pol=pol, is_resp=g["owner_id"] == user["id"],
         admin_view=_is_owner(user) and g["owner_id"] != user["id"], module_open=fundraising.is_open(db),
         resp_name=first_name(owner["owner_name"] if owner else "") or "o responsável",
         done=sum(1 for i in items if i["ok"]), mode_text=MODES[charge_mode(acc)], can_remind=_can_remind(db, g, user),
@@ -675,7 +675,7 @@ def release(slug):
     signed_ok, adh = adhesion_ok(db, g["id"])
     age_ok, since = church_age_ok(db, g, pol)
     locked = bool(acc and acc["status"] in ("aprovada", "suspensa"))
-    ctx = dict(g=g, c=c, acc=acc, pol=pol, signed_ok=signed_ok, adh=adh, age_ok=age_ok, since=since, locked=locked, errors={},
+    ctx = dict(grp=g, c=c, acc=acc, pol=pol, signed_ok=signed_ok, adh=adh, age_ok=age_ok, since=since, locked=locked, errors={},
                when=fund_sign.when, since_text=datetime.fromtimestamp(since, BRT).strftime("%d/%m/%Y"))
     if request.method == "GET":
         return fund_sign._no_store(render_template("fund_release.html", form=_release_form(acc, user), **ctx))

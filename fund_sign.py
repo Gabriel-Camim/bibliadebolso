@@ -1034,7 +1034,7 @@ def _adhesion_context(db, g, c, user, form=None, err=None, notice=None):
     pol = fundraising.policy(db)
     status = adhesion_status(db, g["id"])
     v = status["current"]
-    ctx = dict(g=g, c=c, pol=pol, status=status, v=v, kinds=KINDS, role_titles=ROLE_TITLES, representation=REPRESENTATION,
+    ctx = dict(grp=g, c=c, pol=pol, status=status, v=v, kinds=KINDS, role_titles=ROLE_TITLES, representation=REPRESENTATION,
                is_signer=g["owner_id"] == user["id"], admin_view=_is_owner(user) and g["owner_id"] != user["id"], when=when, hhmm=hhmm,
                hash_blocks=hash_blocks, err=error_view(err), notice=notice, module_open=fundraising.is_open(db), auth_names=AUTH_NAMES,
                of_church=of_church, is_admin=_is_owner(user))

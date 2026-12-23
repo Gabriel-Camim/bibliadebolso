@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_fund_sign_ui.html" import icon as fsi, doc_body, field_error, invalid %}
-{% block title %}Termo de adesão · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block title %}Termo de adesão · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
 {% set errors = err.errors if err else {} %}
 {% macro alert(where) %}{% if err and err.where == where %}
@@ -11,18 +11,18 @@
 {% block content %}
 <div class="fs">
   <header class="fs-head">
-    <a class="fs-crumb" href="{{ url_for('social.group', slug=g.slug) }}">{{ fsi('back', 18) }}{{ g.name }}</a>
+    <a class="fs-crumb" href="{{ url_for('social.group', slug=grp.slug) }}">{{ fsi('back', 18) }}{{ grp.name }}</a>
     {% if admin_view %}<p class="fs-note warn">{{ fsi('lock') }}<span>Você vê esta tela como dono do site, para conferir. Só o responsável pela página assina.</span></p>{% endif %}
     {% if not module_open %}<p class="fs-note">{{ fsi('lock') }}<span>A arrecadação está desligada no site. Esta tela não aparece para o público.</span></p>{% endif %}
     <p class="fs-ctx">{{ fsi('doc') }}<span>Termo de adesão</span></p>
     <h1>Termo de adesão da igreja</h1>
     {% if v %}
-    <p class="lede">Com este termo, {{ g.name }} aceita as regras da arrecadação na Bíblia de Bolso. Leia o resumo, confirme os compromissos e assine. Leva uns {{ minutes + 3 }} minutos.</p>
+    <p class="lede">Com este termo, {{ grp.name }} aceita as regras da arrecadação na Bíblia de Bolso. Leia o resumo, confirme os compromissos e assine. Leva uns {{ minutes + 3 }} minutos.</p>
     {% set steps = [('Ler', true), ('Concordar', done.concordar), ('Identificar', done.identificar), ('Confirmar que é você', done.confirmar), ('Assinar', false)] %}
     {% set ns = namespace(cur=none) %}{% for name, ok in steps %}{% if not ok and ns.cur is none %}{% set ns.cur = loop.index0 %}{% endif %}{% endfor %}
     <ol class="fs-flow" aria-label="Passos">{% for name, ok in steps %}<li{% if ok %} class="d"{% endif %}{% if loop.index0 == ns.cur %} aria-current="step"{% endif %}>{{ name }}</li>{% endfor %}</ol>
     <dl class="fs-who">
-      <div><dt>Igreja</dt><dd>{{ g.name }}</dd></div>
+      <div><dt>Igreja</dt><dd>{{ grp.name }}</dd></div>
       <div><dt>Cidade</dt><dd>{{ c.city }} ({{ c.uf }})</dd></div>
       <div><dt>Termo</dt><dd>Versão {{ v.number }}</dd></div>
       <div><dt>Assina</dt><dd>{{ 'Você, como responsável' if is_signer else 'O responsável pela página' }}</dd></div>
@@ -54,14 +54,14 @@
         {% if provisional %}<span class="fs-draft">{{ fsi('alert', 18) }}Texto provisório: aguarda revisão de advogado</span>{% endif %}</div>
       <div class="fs-doc-b" tabindex="0" role="region" aria-label="Texto do termo de adesão">{{ doc_body(blocks, toc) }}</div>
       <div class="fs-doc-f">
-        <a class="fs-btn sec sm" href="{{ url_for('fund_sign.adhesion_text', slug=g.slug) }}" download>{{ fsi('doc', 18) }}Baixar o texto</a>
+        <a class="fs-btn sec sm" href="{{ url_for('fund_sign.adhesion_text', slug=grp.slug) }}" download>{{ fsi('doc', 18) }}Baixar o texto</a>
         <button type="button" class="fs-btn sec sm" data-print>{{ fsi('print', 18) }}Imprimir ou salvar em PDF</button>
       </div>
     </div>
     <p class="help">Código do texto (SHA-256): <span class="mono">{{ hash_blocks(doc_sha) }}</span>. É o mesmo que vai no comprovante.</p>
   </section>
 
-  {% set sign_label = 'Assinar o termo em nome ' ~ of_church(g.name) %}
+  {% set sign_label = 'Assinar o termo em nome ' ~ of_church(grp.name) %}
   {% include "_fund_sign_form.html" %}
   {% endif %}
 
