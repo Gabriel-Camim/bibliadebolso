@@ -382,23 +382,17 @@ class StripeUnavailable(Exception):
     """Mensagem interna sem corpo da resposta, credenciais ou dados do cartão."""
 
 
-def _stripe(path, fields=None, *, idem=None, version="2024-06-20", account=None):
+def _stripe(path, fields=None, *, idem=None, version="2024-06-20"):
     """Faz uma chamada HTTPS à Stripe. GET consulta e POST cria ou altera.
 
     O checkout mantém uma versão fixa. A consulta Invoice Payments usa a
     versão Basil, na qual a Stripe passou a oferecer esse recurso.
     Idempotency-Key permite repetir uma criação cujo retorno se perdeu.
-    account (acct_...) manda o cabeçalho Stripe-Account: a chamada vale na
-    conta conectada da igreja (cobrança direta da arrecadação).
     """
     headers = {"Authorization": "Bearer " + _config("STRIPE_SECRET_KEY"),
                "Stripe-Version": version}
     if idem:
         headers["Idempotency-Key"] = idem
-    if account:
-        if not re.fullmatch(r"acct_[A-Za-z0-9]{6,64}", account):
-            raise StripeUnavailable
-        headers["Stripe-Account"] = account
     encoded = None if fields is None else urlencode(fields).encode()
     call = Request("https://api.stripe.com/v1/" + path, data=encoded, headers=headers)
     try:
@@ -810,10 +804,6 @@ def _prepare_event(db, event):
     """
     kind = event["type"]
     obj = event["data"]["object"]
-    import fund_refunds
-    fund = fund_refunds.prepare_platform(db, event)      # reembolso ou contestação de contribuição no modo com destino
-    if fund:
-        return fund
     if kind in INVOICE_EVENTS and obj.get("currency") == "brl":
         order = _order_for_invoice(db, obj)
         charge = _id(obj.get("charge"))
@@ -865,17 +855,6 @@ def _process_event(db, event, prepared):
     stamp = event["created"]
     amount = None
     order_id = None
-    # Contribuições das campanhas no modo "cobrança com destino" (as de cobrança direta chegam pelo webhook Connect).
-    if (prepared or {}).get("fund"):
-        if prepared.get("fund_donation"):
-            import fund_refunds
-            fund_refunds.on_platform_event(db, event, prepared)
-        return
-    if kind.startswith("checkout.session.") and (obj.get("metadata") or {}).get("fund_donation"):
-        import fund_give
-        if kind in fund_give.CHECKOUT_EVENTS:
-            fund_give.on_platform_session(db, obj, kind, stamp)
-        return
     # Pedidos da loja (Bíblia NFC) usam a mesma conta Stripe, mas outra tabela.
     if kind in ("checkout.session.completed", "checkout.session.expired", "checkout.session.async_payment_succeeded") \
             and (obj.get("metadata") or {}).get("donation"):
@@ -1006,13 +985,6 @@ def webhook():
         shop.flush_emails()
     except Exception:  # e-mail nunca deve fazer a Stripe repetir o evento
         current_app.logger.warning("Falha ao enviar e-mails de pedidos da loja.")
-    try:
-        import fund_give
-        fund_give.flush_receipts(db)
-        import fund_refunds
-        fund_refunds.flush(db)
-    except Exception:
-        current_app.logger.warning("Falha ao enviar os recibos e os avisos das contribuições.")
     return "", 204
 
 

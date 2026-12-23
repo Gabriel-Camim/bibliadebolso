@@ -64,7 +64,7 @@
       {% for k, label in mail_modes.items() %}<label class="check"><input type="radio" name="email_mode" value="{{ k }}" {{ 'checked' if mail.mode == k }}><span>{{ label }}</span></label>{% endfor %}
     </fieldset>
     <fieldset class="gf-rules"><legend>Sobre o quê</legend>
-      {% for k, item in mail_topics.items() if k != 'campanhas' or fund_module_on() %}<label class="check"><input type="checkbox" name="email_topics" value="{{ k }}" {{ 'checked' if k in mail.topic_set }}><span>{{ item[0] }}</span></label>{% if k == 'campanhas' %}<input type="hidden" name="email_topics_shown" value="campanhas">{% endif %}{% endfor %}
+      {% for k, item in mail_topics.items() %}<label class="check"><input type="checkbox" name="email_topics" value="{{ k }}" {{ 'checked' if k in mail.topic_set }}><span>{{ item[0] }}</span></label>{% endfor %}
     </fieldset>
   </section>
 

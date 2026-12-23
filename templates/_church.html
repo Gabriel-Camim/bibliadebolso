@@ -11,7 +11,6 @@
   {% if church.live %}<a class="ch-live" href="{{ url_for('prayer.room', igreja=grp.slug) }}"><span class="ch-live-dot" aria-hidden="true"></span>
     <span><b>{{ 'Reunião de oração agora' if church.live.started else 'Reunião de oração às ' ~ church.live.time }}</b><small>{% if church.praying %}{{ church.praying }} orando na sala · {% endif %}Entre na sala e ore com a igreja, de onde estiver</small></span>
     <span class="button primary small">Entrar na sala</span></a>{% endif %}
-  {% set fb = fund_church_block(grp) %}{% if fb %}{% include '_fund_church_block.html' %}{% endif %}{# arrecadação, etapa 12: abaixo do "agora", acima do próximo culto #}
 
   <div class="ch-card cv">
     <h3>{{ 'Próximo culto' if church.member else 'Visite' }}</h3>

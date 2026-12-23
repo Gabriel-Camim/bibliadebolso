@@ -3,7 +3,7 @@
 Atores em cada rodada (uma permissão P por vez):
   ana    responsável pela página (pode tudo)
   dono   dono do site (pode tudo)
-  davi   'mod' antigo (tudo menos gerir a equipe e as duas do dinheiro: arrecadação e tesouraria)
+  davi   'mod' antigo (tudo menos gerir a equipe)
   beto   papel só com P
   clara  papel com TODAS as outras permissões, menos P (prova que nenhuma outra permissão abre a porta de P)
   eva    só segue a página
@@ -239,8 +239,6 @@ class PermissionMatrixTest(StaffBase):
             "equipe": [("registro", log_screen), ("formulário de convite", invite_form), ("criar papel", create_role), ("convidar", invite_person)],
             "chat": [("staff.can chat", can_only("chat"))], "cursos": [("staff.can cursos", can_only("cursos"))],
             "lives": [("staff.can lives", can_only("lives"))],
-            # as telas da arrecadação chegam nas etapas seguintes; por enquanto a prova é a própria permissão
-            "arrecadacao": [("staff.can arrecadacao", can_only("arrecadacao"))], "tesouraria": [("staff.can tesouraria", can_only("tesouraria"))],
         }
 
     def test_each_permission_opens_only_its_own_doors(self):
@@ -255,7 +253,7 @@ class PermissionMatrixTest(StaffBase):
             for name, check in checks:
                 # o dono do site pode tudo nas telas, mas não aparece como organizador de eventos de grupos de que não participa
                 site_owner_counts = name not in ("gerir evento do grupo", "grupo na lista de organizadores")
-                expected = {"ana": True, "dono": site_owner_counts, "davi": perm not in ("equipe", *staff.MONEY), "beto": True, "clara": False, "eva": False}
+                expected = {"ana": True, "dono": site_owner_counts, "davi": perm != "equipe", "beto": True, "clara": False, "eva": False}
                 for who, allowed in expected.items():
                     with self.subTest(perm=perm, action=name, who=who):
                         self.assertEqual(bool(check(who)), allowed)

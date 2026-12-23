@@ -806,8 +806,7 @@ def delete_comment(comment_id):
 @login_required
 def flag(kind, target_id):
     gate()
-    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories",
-             "oracao_campanha": "fund_prayers"}.get(kind)
+    table = {"post": "posts", "comment": "post_comments", "grupo": "groups", "reflexao": "daily_reflections", "story": "stories"}.get(kind)
     if not table or get_db().execute(f"SELECT 1 FROM {table} WHERE id=?", (target_id,)).fetchone() is None:
         abort(404)
     if kind == "story" and get_db().execute("SELECT 1 FROM stories WHERE id=? AND user_id=?", (target_id, current_user()["id"])).fetchone():

@@ -1,2 +1,0 @@
-{# A frase de um aviso da arrecadação no sino e na página de avisos: fund_notices.parts(), com campanha, igreja e pessoa em negrito. #}
-{% macro fund_notice_text(n) %}{% for t, bold in fund_notice_parts(n) %}{% if bold %}<b>{{ t }}</b>{% else %}{{ t }}{% endif %}{% endfor %}{% endmacro %}

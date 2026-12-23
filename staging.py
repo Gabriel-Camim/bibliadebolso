@@ -288,7 +288,6 @@ def enter():
         abort(400)
     accounts._renew_session()
     session["user_id"] = row["id"]
-    accounts.mark_sign_in("homologacao")
     return redirect(request.form.get("next") or url_for("events.index"), code=303)
 
 

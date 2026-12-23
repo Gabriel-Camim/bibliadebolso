@@ -24,7 +24,7 @@ bp = Blueprint("social_mail", __name__)
 MODES = {"imediato": "Na hora (no máximo um e-mail a cada 15 minutos)", "diario": "Um resumo por dia, de manhã",
          "semanal": "Um resumo por semana, na segunda", "nunca": "Não quero e-mails da comunidade"}
 TOPICS = {"amizade": ("Pedidos e novas amizades", ("pedido", "aceite")),
-          "conversa": ("Comentários nas minhas publicações", ("comentario", "campanha_comentario")),
+          "conversa": ("Comentários nas minhas publicações", ("comentario",)),
           "oracao": ("Orações e améns", ("orei", "amem", "oracao_respondida")),
           "grupos": ("Meus grupos e páginas", ("grupo_pedido", "grupo_aceito", "grupo_dono", "igreja_pedido", "igreja_aceito", "igreja_cargo")),
           "cursos": ("Cursos", ("curso_concluido",)),
@@ -32,11 +32,7 @@ TOPICS = {"amizade": ("Pedidos e novas amizades", ("pedido", "aceite")),
           "eventos": ("Lembretes dos eventos que confirmei", ("evento_lembrete",)),
           "mencoes": ("Menções e convites para a equipe de uma página", ("mencao", "equipe_convite")),
           "aovivo": ("Transmissões ao vivo e aulas novas dos meus cursos", ("live_comecou", "curso_aula_nova")),
-          "publicacoes": ("Novidades nos meus grupos e menções em stories", ("grupo_post", "story_mencao")),
-          # arrecadação (etapa 10): campanha nova, meta e, quando chegarem, novidades, encerramento e contas. Desligado por padrão.
-          "campanhas": ("Campanhas das igrejas que sigo", ("campanha_nova", "campanha_meta", "campanha_novidade", "campanha_encerrada",
-                                                         "campanha_contas"))}
-OPT_IN = ("campanhas",)          # temas que só aparecem com o módulo ligado e nunca entram ligados
+          "publicacoes": ("Novidades nos meus grupos e menções em stories", ("grupo_post", "story_mencao"))}
 DEFAULT_MODE = "diario"
 # Menções e convites para a equipe pedem resposta: vêm ligados. Transmissões, aulas, grupos e stories, só se a pessoa marcar.
 DEFAULT_TOPICS = ("amizade", "conversa", "oracao", "grupos", "cursos", "eventos", "mencoes")
@@ -82,12 +78,7 @@ def _ensure(db, user_id):
 
 def save_prefs(db, user_id, form):
     mode = form.get("email_mode") if form.get("email_mode") in MODES else DEFAULT_MODE
-    chosen = set(form.getlist("email_topics"))
-    shown = set(form.getlist("email_topics_shown"))
-    for k in OPT_IN:                  # tema escondido (módulo desligado) fica como estava
-        if k not in shown and k in prefs(db, user_id)["topic_set"]:
-            chosen.add(k)
-    topics = ",".join(k for k in TOPICS if k in chosen)
+    topics = ",".join(k for k in TOPICS if k in form.getlist("email_topics"))
     with db:
         _ensure(db, user_id)
         db.execute("UPDATE social_mail_prefs SET mode=?, topics=? WHERE user_id=?", (mode, topics, user_id))
@@ -143,18 +134,11 @@ def compose(db, user, items, token, base):
     """(assunto, texto) do e-mail. `items` são avisos com nome de quem fez e o texto do tipo."""
     import friends
     first = (user["name"] or "").split(" ")[0] or "Olá"
-    def _text(n):
-        if n["kind"].startswith("campanha"):         # aviso da arrecadação: a frase inteira vem de fund_notices
-            import fund_notices
-            return fund_notices.sentence(n)
-        return _line(n)
-    lines = [f"• {_text(n)}" for n in items[:12]]
+    lines = [f"• {_line(n)}" for n in items[:12]]
     if len(items) > 12:
         lines.append(f"• e mais {len(items) - 12} aviso{'s' if len(items) - 12 > 1 else ''}")
     count = len(items)
-    if count == 1 and items[0]["kind"].startswith("campanha"):
-        subject = _text(items[0]).rstrip(".")
-    elif count == 1 and items[0].get("actor_id") is None and items[0]["kind"] in ACTORLESS:
+    if count == 1 and items[0].get("actor_id") is None and items[0]["kind"] in ACTORLESS:
         subject = _actorless_line(items[0])
     elif count == 1 and items[0]["name"]:
         subject = f"{items[0]['name'].split(' ')[0]} {friends.KIND_TEXT.get(items[0]['kind'], '')}"
@@ -214,15 +198,12 @@ def pending_for(db, user_id, p, now):
         return []
     marks = ",".join("?" * len(kinds))
     return [dict(r) for r in db.execute(f"""SELECT n.id, n.kind, n.ref, n.actor_id, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, gr.name AS group_name,
-                                                   lv.title AS live_title, co.title AS course_title, ev.title AS event_title, ev.starts_at AS event_starts,
-                                                   fc.title AS campaign_title, fg.name AS campaign_church, fl.cents AS digest_cents, fl.key AS digest_key
+                                                   lv.title AS live_title, co.title AS course_title, ev.title AS event_title, ev.starts_at AS event_starts
                                             FROM notifications n LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                                             LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%') AND gr.id=n.ref
                                             LEFT JOIN lives lv ON n.kind LIKE 'live%' AND lv.id=n.ref
                                             LEFT JOIN courses co ON n.kind LIKE 'curso%' AND co.id=n.ref
                                             LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
-                                            LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref LEFT JOIN groups fg ON fg.id=fc.group_id
-                                            LEFT JOIN fund_notice_log fl ON n.kind='campanha_encerrada' AND fl.id=n.ref2
                                             WHERE n.user_id=? AND n.read_at IS NULL AND n.id>? AND n.created<=? AND n.kind IN ({marks})
                                             AND {_still_worth_it(now)}
                                             ORDER BY n.id DESC LIMIT 50""", (user_id, p["last_seen_id"], now - QUIET, *kinds))]
