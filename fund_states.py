@@ -580,7 +580,7 @@ def _do_pausar(db, camp, g, actor, now, info, mails):
 
 AUTO_PAUSE_TEAM = {   # por que a equipe não retoma uma pausa automática
     "denuncias": "As contribuições foram pausadas pela Bíblia de Bolso enquanto ela analisa denúncias. Só a Bíblia de Bolso retoma.",
-    "stripe": "As contribuições voltam sozinhas quando o cadastro da igreja na Stripe estiver em dia.",
+    "stripe": "As contribuições voltam sozinhas quando a conta de recebimento da igreja estiver em dia.",
     "contas": "As contribuições voltam sozinhas quando a igreja enviar os comprovantes atrasados.",
 }
 

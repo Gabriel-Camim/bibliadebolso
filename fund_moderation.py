@@ -61,7 +61,7 @@ REFUND_NOW = 20            # reembolsos forçados na hora da retirada; o agendad
 REFUND_BATCH = 50
 FIX_DAYS = (3, 7, 15, 30)
 PAUSE_CODE = {"stripe": 1, "denuncias": 2, "contas": 3}          # ref2 do aviso campanha_pausa_auto
-PAUSE_WHY = {"stripe": "o cadastro da igreja na Stripe tem pendência", "denuncias": "a campanha recebeu denúncias de contas diferentes",
+PAUSE_WHY = {"stripe": "a conta de recebimento da igreja não pode receber agora (cadastro na Stripe ou termo de adesão)", "denuncias": "a campanha recebeu denúncias de contas diferentes",
              "contas": "a prestação de contas de uma campanha da igreja passou da tolerância"}
 OUTCOMES = {"arquivada": "Arquivadas", "correcao": "Correção pedida", "suspensa": "Campanha suspensa", "retirada": "Campanha retirada"}
 HISTORY = {"campanha_denuncia": "Denúncia", "campanha_pausa_automatica": "Pausa automática", "campanha_retomada_automatica": "Voltou sozinha",
@@ -216,8 +216,8 @@ def paused_notice(db, camp, g, why, now):
     title = camp["title"] or "sem título"
     lines = [f"As contribuições da campanha {title} foram pausadas porque {PAUSE_WHY[why]}.",
              {"denuncias": "A página continua no ar. A Bíblia de Bolso vai analisar e decidir; enquanto isso, só ela retoma as contribuições.",
-              "stripe": "Abra a página da arrecadação da igreja para ver o que a Stripe pede. As contribuições voltam sozinhas quando o cadastro "
-                        "estiver em dia.",
+              "stripe": "Abra a página da arrecadação da igreja para ver o que falta. As contribuições voltam sozinhas quando a conta de "
+                        "recebimento estiver em dia.",
               "contas": "Envie os comprovantes atrasados no painel da campanha. As contribuições voltam sozinhas quando a prestação de contas "
                         "estiver em dia."}[why]]
     _queue_mail(db, camp, ids, f"pausa-{why}-{camp['id']}-{now}", f"Contribuições pausadas: {title[:60]}", lines)
