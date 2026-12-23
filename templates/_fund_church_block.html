@@ -1,6 +1,17 @@
 {# Campanhas no Início da página da igreja (etapa 12, final/igreja.html): até 2 abertas, a mais recente em destaque com
    Contribuir, as encerradas mais recentes e o link para todas. fb vem de fund_map.church_block (None: o bloco some). #}
 <link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_map.css') }}">
+{% if fb.team_only %}
+<section class="fp fm-church" id="campanhas" aria-labelledby="fm-church-h">
+  <div class="fm-church-h"><h3 id="fm-church-h">Campanhas</h3>{% if fb.count %}<a href="{{ fb.all_url }}">Todas ({{ fb.count }})</a>{% endif %}</div>
+  <div class="fp-band team fm-staff" role="note">
+    {% if fb.team_only == 'equipe' %}<p><b>Nenhuma campanha aberta.</b> Só a equipe da igreja vê este aviso.</p>
+    <div class="fm-btns"><a class="fp-btn sm" href="{{ fb.new_url }}">Começar uma campanha</a></div>
+    {% else %}<p><b>Você administra o site.</b> Só a equipe da igreja cria campanhas. A arrecadação desta igreja fica na tela abaixo.</p>
+    <div class="fm-btns"><a class="fp-btn sec sm" href="{{ fb.new_url }}">Ver a arrecadação da igreja</a></div>{% endif %}
+  </div>
+</section>
+{% else %}
 {% set ft = fb.feat %}
 <section class="fp fm-church" id="campanhas" aria-labelledby="fm-church-h">
   <div class="fm-church-h"><h3 id="fm-church-h">Campanhas</h3><a href="{{ fb.all_url }}">Todas ({{ fb.count }})</a></div>
@@ -27,3 +38,4 @@
       {% if pf[o.id] %}<a class="fp-contas" href="{{ pf[o.id].url }}">Ver as contas<span class="fp-vh"> de {{ o.title }}</span></a>{% endif %}</li>{% endfor %}</ul>{% endif %}
   <a href="{{ fb.all_url }}">Todas as campanhas da igreja ({{ fb.count }})</a>
 </section>
+{% endif %}

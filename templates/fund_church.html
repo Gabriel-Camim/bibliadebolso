@@ -7,7 +7,7 @@
 <div class="fs">
   <header class="fs-head">
     <a class="fs-crumb" href="{{ url_for('social.group', slug=g.slug) }}">{{ fsi('back', 18) }}{{ g.name }}</a>
-    {% if admin_view %}<p class="fs-note warn">{{ fsi('lock') }}<span>Você vê esta tela como dono do site, para conferir. Só o responsável pela página pede a liberação e cadastra a conta.</span></p>{% endif %}
+    {% if admin_view %}<p class="fs-note warn">{{ fsi('lock') }}<span>Você vê esta tela como dono do site, para conferir. Só o responsável pela página pede a liberação e cadastra a conta, e só a equipe da igreja cria campanhas.</span></p>{% endif %}
     {% if not module_open %}<p class="fs-note">{{ fsi('lock') }}<span>A arrecadação está desligada no site. Esta tela não aparece para o público.</span></p>{% endif %}
     {% if payout_failed %}<p class="fs-note bad" role="note">{{ fsi('alert') }}<span>O saque de {{ money(payout_failed.amount_cents) }} para a conta bancária falhou. Confira os dados bancários na Stripe. O dinheiro volta para o saldo da igreja na Stripe e sai no próximo saque.</span></p>{% endif %}
     <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação</span></p>

@@ -430,7 +430,7 @@ def church_block(db, grp, user):
     items = [card(r) for r in church_rows(db, grp["id"])]
     opened = [i for i in items if i["status"] == OPEN]
     if not opened:
-        return None
+        return _team_entry(db, grp, user, len(items))
     feat = opened[0]
     camp_items = fund_page.items_of(db, feat["id"])
     prog = fund_page.progress(camp_items, feat["goal"], feat["reserve"], feat["raised"], feat["count"])
@@ -443,6 +443,21 @@ def church_block(db, grp, user):
             strip["new_url"] = url_for("fund_connect.church_home", slug=grp["slug"]) + "#campanhas" if fcamp.can_edit(db, grp, user) else ""
     return {"feat": feat, "prog": prog, "others": opened[1:CHURCH_OPEN_SHOWN], "closed": closed, "count": len(items),
             "all_url": url_for("fund_map.church_all", slug=grp["slug"]), "money": fundraising.money, "strip": strip}
+
+
+def _team_entry(db, grp, user, count):
+    """Sem campanha aberta o bloco some para o público, mas a equipe que cria vê por onde começar, e o dono do site vê
+    onde fica a arrecadação desta igreja. Sem isso, o caminho para criar uma campanha ficava só em Gerenciar."""
+    if not user:
+        return None
+    home = url_for("fund_connect.church_home", slug=grp["slug"])
+    if fcamp.can_edit(db, grp, user):
+        return {"team_only": "equipe", "new_url": home + "#campanhas", "count": count,
+                "all_url": url_for("fund_map.church_all", slug=grp["slug"])}
+    if _is_owner(user):
+        return {"team_only": "dono_site", "new_url": home, "count": count,
+                "all_url": url_for("fund_map.church_all", slug=grp["slug"])}
+    return None
 
 
 @bp.app_template_global("fund_church_block")

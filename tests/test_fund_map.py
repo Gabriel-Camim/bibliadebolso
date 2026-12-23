@@ -490,6 +490,23 @@ class ChurchPageTest(MapBase):
             self.status(self.cid, status)
             self.assertNotIn('id="fm-church-h"', self.page(self.visitor, f"/comunidade/g/{self.slug}")[1], status)
 
+    def test_team_sees_where_to_start_a_campaign_without_an_open_one(self):
+        """Sem campanha aberta, o público não vê o bloco, mas a equipe que cria vê "Começar uma campanha" no Início da
+        página da igreja, e o dono do site vê onde fica a arrecadação da igreja."""
+        self.status(self.cid, "encerrada")
+        home = f"/comunidade/g/{self.slug}/arrecadacao"
+        _, html = self.page(self.ana, f"/comunidade/g/{self.slug}")
+        self.assertIn('id="fm-church-h"', html)
+        self.assertIn(f'href="{home}#campanhas">Começar uma campanha</a>', html)
+        self.assertNotIn("Contribuir", html.split('id="fm-church-h"')[1].split("</section>")[0])
+        _, html = self.page(self.owner, f"/comunidade/g/{self.slug}")
+        self.assertIn(f'href="{home}">Ver a arrecadação da igreja</a>', html)
+        self.assertNotIn("Começar uma campanha", html)
+        for client in (self.visitor, self.caio):
+            self.assertNotIn('id="fm-church-h"', self.page(client, f"/comunidade/g/{self.slug}")[1])
+        # o botão leva ao lugar em que a equipe começa a campanha
+        self.assertIn(">Começar uma campanha</button>", self.page(self.ana, home)[1])
+
     def test_church_list_filter_and_mention(self):
         self.other_church()
         _, html = self.page(self.visitor, "/comunidade/igrejas?todas=1")
