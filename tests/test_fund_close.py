@@ -219,6 +219,7 @@ class CloseTest(CloseBase):
         self.assertIn("antes do prazo pela igreja", html)
         self.assertIn("Motivo: “O telhado foi pago com uma doação da associação do bairro.”", html)
         self.assertIn("A campanha terminou e não recebe mais contribuições.", html)
+        self.assertIn(f'href="{self.page_url(cid)}/contas">Ver as contas</a>', html)          # o estado e o link para as contas
         step7 = self.html(cid, 7)
         self.assertIn("Encerrada em", step7)
         self.assertNotIn('value="encerrar"', step7)                     # encerrada não encerra de novo
