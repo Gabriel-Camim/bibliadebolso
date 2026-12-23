@@ -1085,7 +1085,7 @@ def _sign_context(db, camp, g, c, user, form=None, err=None, amend=None):
         role = fund_amend.sign_role(db, camp, g, user, amend, rev)
         st = fund_amend.sign_view(db, camp, g, user, amend, rev)
         target, signing = fund_amend.sign_target(camp, amend), amend["status"]
-    ctx = dict(camp=camp, g=g, c=c, rev=rev, role=role, st=st, err=fund_sign.error_view(err), when=fund_sign.when, hhmm=fund_sign.hhmm,
+    ctx = dict(camp=camp, grp=g, c=c, rev=rev, role=role, st=st, err=fund_sign.error_view(err), when=fund_sign.when, hhmm=fund_sign.hhmm,
                hash_blocks=fund_sign.hash_blocks, of_church=fund_sign.of_church, role_titles=fund_sign.ROLE_TITLES,
                representation=fund_sign.REPRESENTATION, auth_names=fund_sign.AUTH_NAMES, admin_view=_is_owner(user),
                preparer=_name(db, rev["sent_by"]) if rev else "", is_signer=role is not None, same_person=False, v=None, amend=amend,

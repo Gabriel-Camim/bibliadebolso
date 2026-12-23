@@ -917,7 +917,7 @@ def editor_context(db, camp, g, c, user, prop=None, reason=None, errors=None, va
     rev = revision(db, amend)
     resp_name, treasurers = fcamp.signers(db, g)
     editable = fcamp.can_edit(db, g, user) and camp["status"] in EDIT_STATES and (amend is None or amend["status"] == "rascunho")
-    return dict(camp=camp, g=g, c=c, user=user, amend=amend, rev=rev, prop=prop, reason=reason or "", base=base, cmp=compare(base, prop),
+    return dict(camp=camp, grp=g, c=c, user=user, amend=amend, rev=rev, prop=prop, reason=reason or "", base=base, cmp=compare(base, prop),
                 errors=shown_errors, items=items, v=v, tot=tot, got=got, pol=pol, money=money, label=label, fst_label=fst.label,
                 editable=editable, can_edit=fcamp.can_edit(db, g, user), max_end=max_end(db, camp, pol), today=fcamp.today(),
                 resp_name=resp_name, treasurers=treasurers, when=fund_sign.when, history=history(db, camp["id"]),
@@ -1208,7 +1208,7 @@ def admin_review(aid):
         camp = fcamp.campaign(db, amend["campaign_id"])
     rev = revision(db, amend)
     sig1, sig2 = fst.signatures(db, rev)
-    resp = render_template("admin_fund_amend.html", amend=amend, camp=camp, g=g, rev=rev, sig1=sig1, sig2=sig2, errors=errors, reason=reason,
+    resp = render_template("admin_fund_amend.html", amend=amend, camp=camp, grp=g, rev=rev, sig1=sig1, sig2=sig2, errors=errors, reason=reason,
                            cmp=compare(current_plan(db, camp), amend["proposal"]), label=label, when=fund_sign.when,
                            summary=fst.summary(rev["snapshot"], False), subnav=fundraising.subnav("fila"), cpf_masked=fund_sign.cpf_masked,
                            block=force_block(db, camp, amend) if amend["status"] == "em_analise" else "")

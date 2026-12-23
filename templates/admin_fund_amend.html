@@ -16,7 +16,7 @@
     <a class="fa-row" href="{{ url_for('fund_states.admin_queue') }}">{{ fsi('back', 18) }}Fila</a>
     <p class="fst-badge {{ amend.status }}">{{ label(amend.status) }}</p>
     <h1>Aditivo: {{ camp.title }}</h1>
-    <p class="fa-lede">{{ g.name }} · revisão {{ rev.revision }} (em vigor: {{ amend.base_revision }}), enviada em {{ when(rev.sent_at) }}</p>
+    <p class="fa-lede">{{ grp.name }} · revisão {{ rev.revision }} (em vigor: {{ amend.base_revision }}), enviada em {{ when(rev.sent_at) }}</p>
   </div>
   {% if errors._ %}<p class="fa-note bad" role="alert">{{ fsi('alert') }}<span>{{ errors._ }}</span></p>{% endif %}
   {% if block %}<p class="fa-note bad" role="status">{{ fsi('alert') }}<span>{{ block }}</span></p>{% endif %}

@@ -996,7 +996,7 @@ def treasury(cid):
             (m for m in mine if m["kind"] == "dispute" and m["status"] not in DISPUTE_FINAL and not m["status"].startswith("warning")), None)))
     pol = _rules(db, cid)
     resp = current_app.make_response(render_template(
-        "fund_refunds.html", camp=camp, g=g, rows=rows, more=more, receipt=receipt, disputes=disputes, asks=asks, totals=ledger(db, cid),
+        "fund_refunds.html", camp=camp, grp=g, rows=rows, more=more, receipt=receipt, disputes=disputes, asks=asks, totals=ledger(db, cid),
         fee_back=bool(pol.get("fee_refund")), reply_days=pol.get("refund_reply_days") or 7, money=money, when=when,
         money_input=fundraising.money_input, dispute_text=DISPUTE_TEXT, source_text=SOURCE_TEXT, dashboard_url=dashboard_url,
         live=fund_give.live(), reason_min=REASON_MIN, reason_max=REASON_MAX, now=now))

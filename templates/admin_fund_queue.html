@@ -43,7 +43,7 @@
     <a class="fa-row" href="{{ url_for('fund_states.admin_queue') }}">{{ fsi('back', 18) }}Fila</a>
     <p class="fst-badge {{ camp.status }}">{{ camp.status|fs_state }}</p>
     <h1>{{ camp.title }}</h1>
-    <p class="fa-lede">{{ g.name }} · {{ c.city }} ({{ c.uf }}){% if rev %} · revisão {{ rev.revision }}, enviada em {{ when(rev.sent_at) }}{% endif %}</p>
+    <p class="fa-lede">{{ grp.name }} · {{ c.city }} ({{ c.uf }}){% if rev %} · revisão {{ rev.revision }}, enviada em {{ when(rev.sent_at) }}{% endif %}</p>
   </div>
   {% if form_errors._ %}<p class="fa-note bad" role="alert">{{ fsi('alert') }}<span>{{ form_errors._ }}</span></p>{% endif %}
 
@@ -51,7 +51,7 @@
     <div class="fa-stack">
       <section class="fa-box fa-stack" aria-labelledby="h-pv" style="gap:1rem">
         <h2 id="h-pv">Como a página vai ficar</h2>
-        <div class="fw">{{ page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
+        <div class="fw">{{ page(v, grp, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
       </section>
       {% if rev %}
       <section class="fa-box fa-stack" aria-labelledby="h-termo" style="gap:1rem">
