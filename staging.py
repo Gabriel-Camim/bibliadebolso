@@ -272,6 +272,73 @@ def _seed_birthdates(db):
         db.execute("UPDATE user_profiles SET church='Igreja Esperança' WHERE user_id IN (2,3) AND (church IS NULL OR church='')")
 
 
+FUND_MARK = "homologacao_ligada"      # em fund_settings: a versão da política que este passo gravou (uma vez por banco)
+FUND_NOTE = "Ligada na homologação"
+FUND_TEST_FEE_BPS = 250                 # 2,50%, a taxa dos exemplos da tela de termos; só se a política ainda não tem taxa
+
+
+def fundraising_ready():
+    """Liga a arrecadação só na homologação de verdade: as duas marcas juntas (nunca na produção)."""
+    return os.getenv("HOMOLOGACAO") == "1" and active()
+
+
+def _site_owner(db):
+    """A conta do dono do site (OWNER_GOOGLE_SUB), se existir; senão None (o sistema)."""
+    sub = accounts._setting("OWNER_GOOGLE_SUB")
+    if not sub:
+        return None
+    row = db.execute("SELECT * FROM users WHERE google_sub=? AND auth_provider='google' AND disabled=0", (sub,)).fetchone()
+    return dict(row) if row else None
+
+
+def fundraising_on(db):
+    """Na homologação (HOMOLOGACAO=1 e STAGING=1), deixa a arrecadação nova pronta para o dono ver e mexer.
+
+    - Política desligada e nunca ligada por aqui: grava uma versão nova com o módulo ligado e a nota "Ligada na homologação"
+      (com a taxa de teste se não houver taxa, porque sem taxa o módulo não liga). Se o dono desligar depois, fica desligada.
+    - Sem versão publicada do termo de adesão ou do termo da campanha (e sem rascunho do dono): publica o texto padrão,
+      provisório e "sem revisão", pelo mesmo caminho da tela /ademir/arrecadacao/termos.
+    Dinheiro de verdade não entra: com STAGING=1 a conta da igreja é simulada e o pagamento é de mentira."""
+    if not fundraising_ready():
+        return
+    import fund_sign
+    import fundraising
+    owner = _site_owner(db)
+    pol = fundraising.policy(db)
+    if not pol["enabled"] and not fundraising._setting(db, FUND_MARK, ""):
+        draft = dict(pol, enabled=True)
+        if draft["fee_bps"] is None:
+            draft["fee_bps"] = FUND_TEST_FEE_BPS
+        if not fundraising.validate(draft):
+            with db:
+                number = fundraising.save_version(db, owner, draft, FUND_NOTE)
+                fundraising._set(db, FUND_MARK, str(number))
+    _age_demo(db)
+    actor = owner or {"id": None}           # sem a conta do dono, quem publica é o sistema (published_by vazio)
+    for kind in fund_sign.KINDS:
+        if fund_sign.current_version(db, kind) or fund_sign.draft_version(db, kind):
+            continue
+        vid, errors = fund_sign.save_draft(db, actor, kind, fund_sign.next_number(db, kind), fund_sign.DEFAULT_BODY[kind],
+                                           fund_sign.DEFAULT_COMMITMENTS[kind], FUND_NOTE)
+        if vid and not errors:
+            fund_sign.publish(db, actor, vid, fund_sign.NO_REVIEW, "", False, True)
+
+
+def _age_demo(db):
+    """Uma vez por banco: as contas de exemplo e a página da Igreja Esperança passam a ter 60 dias. Sem isso a igreja não pede a
+    liberação (church_min_age_days, 30 por padrão) e ninguém da equipe faz a segunda assinatura (conta de 30 dias ou mais),
+    e a homologação não chegaria a abrir uma campanha com a política padrão."""
+    import fundraising
+    if fundraising._setting(db, "homologacao_datas", ""):
+        return
+    past = int(time.time()) - 60 * 86400
+    with db:
+        db.execute("UPDATE users SET created_at=datetime('now','-60 days') WHERE google_sub LIKE 'staging-%' "
+                   "AND julianday('now') - julianday(created_at) < 30")
+        db.execute("UPDATE groups SET created=? WHERE slug='igreja-esperanca' AND created>?", (past, past + 30 * 86400))
+        fundraising._set(db, "homologacao_datas", "1")
+
+
 @bp.get("/homologacao")
 def home():
     if not active():

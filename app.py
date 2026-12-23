@@ -164,6 +164,7 @@ def initialize_database(backend):
         if staging_demo.active():
             staging_demo.seed(db)
             staging_demo.seed_social(db)
+        staging_demo.fundraising_on(db)     # só com HOMOLOGACAO=1 e STAGING=1: arrecadação ligada para o dono testar
         return
     db.executescript("""
         CREATE TABLE IF NOT EXISTS site_schema_versions(version INTEGER PRIMARY KEY);
@@ -226,6 +227,7 @@ def initialize_database(backend):
     if staging_demo.active():
         staging_demo.seed(db)
         staging_demo.seed_social(db)
+    staging_demo.fundraising_on(db)         # só com HOMOLOGACAO=1 e STAGING=1: arrecadação ligada para o dono testar
 
 
 def create_app(config=None):
