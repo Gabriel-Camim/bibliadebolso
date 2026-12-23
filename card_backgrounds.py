@@ -48,6 +48,7 @@ FAMILIAS = {
 }
 
 _DRAWN = re.compile(r"^(?P<familia>[a-z]+)-(?P<n>\d{1,2})$")
+_ART = re.compile(r"^arte-(?P<id>\d{1,7})$")
 
 LIGHT_INK = {"ink": (251, 247, 236), "muted": (236, 228, 207), "ref": (240, 214, 150), "accent": (232, 200, 130)}
 DARK_INK = {"ink": (28, 34, 30), "muted": (52, 56, 48), "ref": (96, 62, 14), "accent": (123, 84, 25)}
@@ -55,10 +56,16 @@ TARGET = 4.5
 
 
 def kind(slug):
-    """("cor", nome) | ("desenho", (familia, n)) | None para um slug desconhecido."""
+    """("cor", nome) | ("desenho", (familia, n)) | ("arte", linha do acervo) | None para um slug desconhecido.
+    Uma arte do acervo (card_art) só vale enquanto estiver aprovada."""
     slug = (slug or "").strip().lower()
     if slug.startswith("cor-") and slug[4:] in CORES:
         return "cor", slug[4:]
+    art = _ART.match(slug)
+    if art:
+        import card_art
+        row = card_art.approved_by_id(int(art["id"]))
+        return ("arte", row) if row else None
     match = _DRAWN.match(slug)
     if match and match["familia"] in FAMILIAS and 1 <= int(match["n"]) <= VARIACOES:
         return "desenho", (match["familia"], int(match["n"]))
@@ -71,6 +78,8 @@ def name(slug):
         return ""
     if found[0] == "cor":
         return CORES[found[1]][0]
+    if found[0] == "arte":
+        return found[1]["title"] or "Arte do acervo"
     familia, n = found[1]
     return f"{FAMILIAS[familia][0]} · variação {n}"
 
@@ -78,7 +87,7 @@ def name(slug):
 def is_photo_like(slug):
     """Desenhos têm grão e manchas: saem melhor (e muito menores) em JPEG. Cores lisas ficam em PNG."""
     found = kind(slug)
-    return bool(found and found[0] == "desenho")
+    return bool(found and found[0] in ("desenho", "arte"))
 
 
 # ───────────────────────── Desenho ─────────────────────────
@@ -234,8 +243,20 @@ def background(slug, size):
     if found[0] == "cor":
         _, top, bottom = CORES[found[1]]
         return _vertical(top, bottom, size)
+    if found[0] == "arte":
+        return _art(found[1]["id"], size)
     familia, n = found[1]
     return _DRAW[familia](f"{familia}-{n}-{size[0]}x{size[1]}", size)
+
+
+def _art(art_id, size):
+    """A arte do acervo cobrindo o cartão inteiro (corte central, como uma foto de capa). O véu vem da guarda."""
+    import card_art
+    from io import BytesIO
+    data = card_art.image_bytes(art_id)
+    if not data:
+        raise ValueError(f"arte-{art_id}")
+    return ImageOps.fit(Image.open(BytesIO(data)).convert("RGB"), size, Image.LANCZOS, centering=(.5, .45))
 
 
 # ───────────────────────── Guarda de leitura ─────────────────────────
@@ -281,7 +302,7 @@ def _passes(image, boxes, colors, light):
     return all(contrast(colors[key], _worst(image, box, light)) >= TARGET for key, box in boxes.items())
 
 
-def guard(image, boxes):
+def guard(image, boxes, ink=None):
     """Escolhe letra clara ou escura e põe um véu suave atrás do texto até tudo passar de 4,5:1.
 
     boxes: {"ink": caixa do versículo, "ref": caixa da referência, "muted": caixa do endereço}.
@@ -289,14 +310,21 @@ def guard(image, boxes):
     (com o véu já aplicado), não uma estimativa."""
     stat = ImageStat.Stat(image.crop(boxes["ink"]))
     mean, dev = tuple(int(m) for m in stat.mean), sum(stat.stddev) / 3
-    # Letra escura só num fundo claro e calmo (papel, areia); senão letra clara com véu escuro, que fica natural.
-    light = not (_lum(mean) > .42 and dev < 30)
+    if ink is not None:
+        # Cor escolhida pela pessoa (aba Texto): o resto acompanha o lado dela, e o véu entra se precisar.
+        light = _lum(ink) > .4
+        colors = dict(LIGHT_INK if light else DARK_INK, ink=tuple(ink))
+        options = (light,)
+    else:
+        # Letra escura só num fundo claro e calmo (papel, areia); senão letra clara com véu escuro, que fica natural.
+        light = not (_lum(mean) > .42 and dev < 30)
+        options = (light, not light)
     # Se a letra preferida ou a outra já passam sem véu, nada a fazer (num degradê de cor, por exemplo).
-    for option in (light, not light):
-        colors = dict(LIGHT_INK if option else DARK_INK)
-        if _passes(image, boxes, colors, option):
-            return image, colors, 0.0
-    colors = dict(LIGHT_INK if light else DARK_INK)
+    for option in options:
+        candidate = dict(LIGHT_INK if option else DARK_INK, **({"ink": tuple(ink)} if ink is not None else {}))
+        if _passes(image, boxes, candidate, option):
+            return image, candidate, 0.0
+    colors = dict(LIGHT_INK if light else DARK_INK, **({"ink": tuple(ink)} if ink is not None else {}))
     veil = Image.new("RGB", image.size, (0, 0, 0) if light else (255, 255, 255))
     full = _veil_mask(image.size, boxes)
     amount, result = 0.0, image

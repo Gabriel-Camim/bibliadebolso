@@ -44,12 +44,14 @@ def _sign(key, message):
     return hmac.new(key, message.encode(), hashlib.sha256).digest()
 
 
-def _request(method, name, body=b"", content_type=None, now=None):
-    """Monta e envia uma requisição S3 assinada (SigV4, região auto). Devolve a resposta do requests."""
+def _request(method, name, body=b"", content_type=None, now=None, prefix=None):
+    """Monta e envia uma requisição S3 assinada (SigV4, região auto). Devolve a resposta do requests.
+    prefix: outra pasta do mesmo bucket (o acervo dos cartões usa "cartoes/fundos/")."""
     conf = _conf()
     now = now or datetime.now(timezone.utc)
     stamp, day = now.strftime("%Y%m%dT%H%M%SZ"), now.strftime("%Y%m%d")
-    path = "/" + quote(f"{conf['bucket']}/{conf['prefix']}{name}", safe="/-_.~")
+    folder = conf["prefix"] if prefix is None else prefix
+    path = "/" + quote(f"{conf['bucket']}/{folder}{name}", safe="/-_.~")
     payload = hashlib.sha256(body).hexdigest()
     headers = {"host": conf["host"], "x-amz-content-sha256": payload, "x-amz-date": stamp}
     if content_type:
