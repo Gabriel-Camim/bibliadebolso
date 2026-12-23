@@ -339,6 +339,7 @@ def friendship(handle):
             db.execute("UPDATE friendships SET status='amigos', accepted=? WHERE a=? AND b=?", (_now(), a, b))
             db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (me["id"], other))
             notify(db, other, "aceite", me["id"])
+        _unread_cache.pop(me["id"], None)
         import achievements
         achievements.after_social()          # quem pediu ganha a conquista na próxima ação; quem aceitou, agora
         flash("Agora vocês são amigos.")
@@ -349,6 +350,8 @@ def friendship(handle):
                 db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (other, me["id"]))
             if action == "recusar":
                 db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (me["id"], other))
+        for uid in (me["id"], other):          # os avisos apagados saem do número do sino na hora
+            _unread_cache.pop(uid, None)
     return redirect(back, code=303)
 
 
@@ -374,6 +377,8 @@ def block(handle):
             db.execute("DELETE FROM notifications WHERE (user_id=? AND actor_id=?) OR (user_id=? AND actor_id=?)", (me["id"], other, other, me["id"]))
             # Convites para eventos entre os dois também somem: bloquear encerra todo contato.
             db.execute("DELETE FROM event_invites WHERE (from_id=? AND to_id=?) OR (from_id=? AND to_id=?)", (me["id"], other, other, me["id"]))
+    for uid in (me["id"], other):
+        _unread_cache.pop(uid, None)
     flash("Desbloqueado." if have else "Bloqueado. Vocês não veem mais as publicações um do outro.")
     return redirect(url_for("friends.friends_page", aba="bloqueados") if have else url_for("social.feed"), code=303)
 

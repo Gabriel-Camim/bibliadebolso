@@ -58,6 +58,7 @@
         <button type="button" class="vt" data-verse-whatsapp>{{ icon('send',20) }}<span>WhatsApp</span></button>
         {% if community_on() %}<a class="vt" id="community-link" href="{{ url_for('social.feed', versiculo=verse.id, _anchor='publicar') }}">{{ icon('users',20) }}<span>Na comunidade</span></a>{% endif %}
         <button type="button" class="vt" data-share-verse data-public-origin="{{ config.PUBLIC_BASE_URL }}" hidden>{{ icon('share',20) }}<span>Compartilhar</span></button>
+        <a class="vt" id="card-link" href="{{ url_for('cartao.page', verse_id=verse.id) }}">{{ icon('image',20) }}<span>Criar cartão</span></a>
         {% if draw_token %}
         <form method="post" action="{{ url_for('library.favorite_draw') }}" data-favorite-form data-verse-id="{{ verse.id }}">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

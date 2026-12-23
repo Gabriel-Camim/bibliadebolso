@@ -282,6 +282,12 @@ def flush_deferred():
     telemetry.flush(db)
 
 
+# Imagens públicas com endereço fixo (o cartão do versículo): não tocam na sessão, para nunca saírem com Set-Cookie.
+# A Cloudflare não guarda em cache uma resposta com Set-Cookie, e a mesma imagem serve a todos os visitantes.
+SESSIONLESS_ENDPOINTS = frozenset({"static", "health", "billing.webhook", "fund_connect.webhook", "cartao.image",
+                                   "cartao.short_image", "cartao.text_layer"})
+
+
 def csrf_token():
     """O navegador devolve este valor no formulário para confirmar sua origem."""
     if "_csrf" not in session:
@@ -319,6 +325,8 @@ def protect_forms():
 
 def record_reading(*, opened):
     """Soma totais por dia, sem persistir IP, identificador de tag ou lista de leitores."""
+    if has_request_context() and request.environ.get("biblia.health_check"):     # a saúde do mapa (seo.py) não lê
+        return
     today = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
     if current_app.config.get("TESTING") or not current_app.config.get("DEFER_WRITES", True):
         # O incremento acontece dentro do banco para não perder contagens simultâneas.

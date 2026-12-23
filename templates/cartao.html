@@ -1,52 +1,233 @@
 {% extends "base.html" %}
 {% block title %}Cartão de {{ verse.reference }} · bibliadebolso.com{% endblock %}
-{% block description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}). Crie um cartão com este versículo para mandar no WhatsApp ou postar no status.{% endblock %}
+{% block description %}“{{ verse.text|truncate(95, killwords=False, end='…') }}” ({{ verse.reference }}). Cartão para mandar no WhatsApp ou postar no status.{% endblock %}
 {% block og_description %}“{{ verse.text|truncate(150, killwords=False, end='…') }}” ({{ verse.reference }}){% endblock %}
 {% block og_image %}{{ og_image }}{% endblock %}
-{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/png">
+{% block head %}<meta property="og:image:width" content="1080"><meta property="og:image:height" content="1350"><meta property="og:image:type" content="image/{{ 'jpeg' if og_image.split('?')[0].endswith('.jpg') else 'png' }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='cartao.css') }}">
 {# Marca a página antes da primeira pintura: com JavaScript, a imagem só aparece depois do "gerando". #}
 <script nonce="{{ csp_nonce() }}">document.documentElement.classList.add("cg-js");</script>{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='cartao.js') }}"></script>{% endblock %}
+{% block scripts %}<script defer src="{{ url_for('static', filename='cartao.js') }}"></script>
+<script defer src="{{ url_for('static', filename='cartao-foto.js') }}"></script>{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Cartão do versículo</h1>
   <p>Uma imagem pronta para mandar no WhatsApp, postar no status ou guardar no celular.</p></div></div>
 
-<div class="cg" data-card-gen>
-  <figure class="cg-stage" data-card-stage>
+<div class="cg" data-card-gen data-base="{{ image_base }}" data-versao="{{ versao }}" data-estilo="{{ estilo }}" data-formato="{{ formato }}"
+     data-partes="{{ partes }}" data-name="{{ base_name }}" data-code="{{ code or '' }}" data-ext="{{ ext }}"
+     data-variacoes="{{ variacoes }}" data-letra="{{ opts.letra }}" data-tamanho="{{ opts.tamanho }}" data-alinhar="{{ opts.alinhar }}"
+     data-cor="{{ opts.cor }}" data-marca="{{ opts.marca }}" data-destaque="{{ opts.destaque|join(',') }}" data-assinatura="{{ opts.assinatura }}"
+     data-max-destaques="{{ max_destaques }}" data-ate="{{ ate or '' }}" data-boxes='{{ boxes|tojson }}'>
+  <figure class="cg-stage" data-card-stage style="--cg-w:{{ size[0] }};--cg-h:{{ size[1] }}">
     <div class="cg-loading" aria-hidden="true">
       <span class="cg-loading-quote">“</span>
       <span class="cg-line"></span><span class="cg-line"></span><span class="cg-line cg-line-short"></span>
       <span class="cg-loading-ref"></span>
       <span class="cg-bar"><span></span></span>
     </div>
-    <img class="cg-img" data-card-img src="{{ image }}" width="1080" height="1350" decoding="async"
+    <img class="cg-img" data-card-img src="{{ images[0] }}" width="{{ size[0] }}" height="{{ size[1] }}" decoding="async"
          alt="Cartão com o versículo {{ verse.reference }}: {{ verse.text }}">
   </figure>
+
+  {# Versículo longo: em vez de cortar o texto, o cartão vira 2 (ou mais). A pessoa vê cada parte e compartilha todas. #}
+  <nav class="cg-parts" aria-label="Partes do cartão" data-card-parts {% if partes < 2 %}hidden{% endif %}>
+    <p class="cg-styles-label">Este versículo ficou em <span data-card-parts-count>{{ partes }}</span> cartões</p>
+    <ul data-card-parts-list>{% for i in range(1, partes + 1) %}
+      <li><a class="cg-part" href="{{ images[i - 1] }}" data-card-part="{{ i }}" {% if i == 1 %}aria-current="true"{% endif %}>{{ i }} de {{ partes }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+
+  {# Editor em abas logo abaixo do cartão: no celular a pessoa vê a troca sem rolar a página. Sem JavaScript as abas
+     somem e as três partes aparecem uma embaixo da outra, com links comuns. #}
+  <section class="cg-editor" aria-label="Editar o cartão" data-card-editor>
+    <div class="cg-tabs" role="tablist" aria-label="Editar o cartão">
+      <button type="button" role="tab" id="cg-tab-texto" aria-controls="cg-panel-texto" aria-selected="false" tabindex="-1" data-card-tab="texto">Texto</button>
+      <button type="button" role="tab" id="cg-tab-fundo" aria-controls="cg-panel-fundo" aria-selected="true" data-card-tab="fundo">Fundo</button>
+      <button type="button" role="tab" id="cg-tab-formato" aria-controls="cg-panel-formato" aria-selected="false" tabindex="-1" data-card-tab="formato">Formato</button>
+      <button type="button" role="tab" id="cg-tab-trecho" aria-controls="cg-panel-trecho" aria-selected="false" tabindex="-1" data-card-tab="trecho">Trecho</button>
+    </div>
+    <section class="cg-panel cg-styles cg-text" id="cg-panel-texto" role="tabpanel" aria-labelledby="cg-tab-texto" aria-label="Texto do cartão" data-card-panel="texto">
+      <p class="cg-note cg-text-lead">O texto vem da Bíblia do site e não pode ser digitado. Você escolhe como ele aparece.</p>
+      <p class="cg-styles-label">Letra</p>
+      <ul class="cg-letters">
+        {% for l in letras %}
+        <li>{% if l.ok %}<a href="{{ link(letra=l.slug) }}" rel="nofollow" data-card-text="letra" data-value="{{ l.slug }}"
+               {% if l.slug == opts.letra %}aria-current="true"{% endif %}>{% else %}<span class="cg-off" aria-disabled="true" title="Só para versículos de até 120 letras">{% endif %}
+          <span class="cg-aa cg-aa-{{ l.slug }}" aria-hidden="true">Aa</span><span><strong>{{ l.nome }}</strong><small>{{ l.dica }}</small></span>{% if l.ok %}</a>{% else %}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      <p class="cg-styles-label">Tamanho</p>
+      <ul class="cg-sizes">
+        <li><a href="{{ link(tamanho=[opts.tamanho - 1, tamanhos[0]]|max) }}" rel="nofollow" data-card-text="tamanho" data-step="-1"
+               {% if opts.tamanho == tamanhos[0] %}aria-disabled="true"{% endif %} aria-label="Letra menor">A−</a></li>
+        <li><a href="{{ link(tamanho=0) }}" rel="nofollow" data-card-text="tamanho" data-value="0" {% if opts.tamanho == 0 %}aria-current="true"{% endif %}
+               data-card-size-label>{% if opts.tamanho == 0 %}Automático{% elif opts.tamanho > 0 %}Maior +{{ opts.tamanho }}{% else %}Menor {{ opts.tamanho }}{% endif %}</a></li>
+        <li><a href="{{ link(tamanho=[opts.tamanho + 1, tamanhos[-1]]|min) }}" rel="nofollow" data-card-text="tamanho" data-step="1"
+               {% if opts.tamanho == tamanhos[-1] %}aria-disabled="true"{% endif %} aria-label="Letra maior">A+</a></li>
+      </ul>
+      <p class="cg-note">Automático usa a maior letra que cabe. A+ nunca deixa o texto sair do cartão.</p>
+      <p class="cg-styles-label">Alinhamento</p>
+      <ul>
+        {% for slug, nome in alinhamentos.items() %}
+        <li><a href="{{ link(alinhar=slug) }}" rel="nofollow" data-card-text="alinhar" data-value="{{ slug }}"
+               {% if slug == opts.alinhar %}aria-current="true"{% endif %}><span class="cg-align cg-align-{{ slug }}" aria-hidden="true"><i></i><i></i><i></i></span>{{ nome }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-styles-label">Destacar palavras</p>
+      <p class="cg-note cg-tight">Toque nas palavras (até {{ max_destaques }}).</p>
+      <ul class="cg-words" data-card-words>
+        {% for word in words %}{% set on = loop.index0 in opts.destaque %}
+        <li><a href="{{ link(destaque=(opts.destaque|reject('equalto', loop.index0)|list) if on else (opts.destaque + [loop.index0])) }}" rel="nofollow"
+               data-card-word="{{ loop.index0 }}" aria-pressed="{{ 'true' if on else 'false' }}"
+               {% if not on and opts.destaque|length >= max_destaques %}aria-disabled="true"{% endif %}>{{ word }}</a></li>{% endfor %}
+      </ul>
+      <ul class="cg-marks" data-card-marks {% if not opts.destaque %}hidden{% endif %}>
+        {% for slug, nome in marcas.items() %}
+        <li><a href="{{ link(marca=slug) }}" rel="nofollow" data-card-text="marca" data-value="{{ slug }}"
+               {% if slug == opts.marca %}aria-current="true"{% endif %}><span class="cg-mark cg-mark-{{ slug }}" aria-hidden="true">ab</span>{{ nome }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-styles-label">Cor da letra</p>
+      <p class="cg-note cg-tight">Só aparecem as cores que ficam legíveis neste fundo (4,5 para 1 ou mais).</p>
+      <ul class="cg-colors" data-card-colors>
+        <li><a href="{{ link(cor='auto') }}" rel="nofollow" data-card-text="cor" data-value="auto" {% if opts.cor == 'auto' %}aria-current="true"{% endif %}>
+          <span class="cg-dot cg-dot-auto" aria-hidden="true"></span>Automática</a></li>
+        {% for c in cores %}
+        <li><a href="{{ link(cor=c.slug) }}" rel="nofollow" data-card-text="cor" data-value="{{ c.slug }}" {% if opts.cor == c.slug %}aria-current="true"{% endif %}>
+          <span class="cg-dot" style="--dot:{{ c.hex }}" aria-hidden="true"></span>{{ c.nome }} <small>{{ '%.1f'|format(c.ratio)|replace('.', ',') }} : 1</small></a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-note" data-card-hidden-colors {% if not hidden_colors %}hidden{% endif %}>Escondidas neste fundo: {{ hidden_colors|join(', ') }}.</p>
+      <form class="cg-sign" method="get" action="{{ url_for('cartao.page', verse_id=verse.id) }}" data-card-sign>
+        <label class="cg-styles-label" for="cg-sign">Assinatura (opcional)</label>
+        <p class="cg-note cg-tight" id="cg-sign-help">Sai pequena, na letra Manuscrita. Sem links nem telefone.</p>
+        {% for key, value in request.args.items() if key != 'assinatura' %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <div class="cg-sign-row">
+          <input id="cg-sign" name="assinatura" type="text" maxlength="{{ assinatura_max }}" value="{{ opts.assinatura }}"
+                 autocomplete="off" placeholder="Com carinho, Ana" aria-describedby="cg-sign-help cg-sign-count" data-card-sign-input>
+          <button class="button secondary small" type="submit">Pôr no cartão</button>
+        </div>
+        <p class="cg-note cg-tight" id="cg-sign-count" data-card-sign-count>{{ opts.assinatura|length }} de {{ assinatura_max }}</p>
+      </form>
+    </section>
+    <nav class="cg-panel cg-styles" id="cg-panel-fundo" role="tabpanel" aria-labelledby="cg-tab-fundo" aria-label="Fundo do cartão" data-card-panel="fundo">
+      <p class="cg-styles-label">Fundo</p>
+      {% for title, group in style_groups %}
+      <p class="cg-group">{{ title }}</p>
+      <ul>
+        {% for s in group %}
+        <li><a href="{{ link(estilo=s.slug) }}" rel="nofollow"
+               data-card-style="{{ s.slug }}" data-ext="{{ s.ext }}" {% if s.familia %}data-familia="{{ s.familia }}"{% endif %}{% if s.credito %} data-credit="{{ s.credito }}"{% endif %}
+               {% if s.slug == estilo %}aria-current="true"{% endif %}>
+          {% if s.thumb %}<img class="cg-swatch cg-swatch-art" src="{{ s.thumb }}" alt="" width="56" height="56" loading="lazy" decoding="async">{% else %}<span class="cg-swatch{% if s.familia %} cg-swatch-drawn{% endif %}" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{% endif %}{{ s.nome }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+      <p class="cg-variation" data-card-variation {% if not variacao %}hidden{% endif %}>
+        <button type="button" class="button secondary small" data-card-next>Outra variação</button>
+        <span class="cg-variation-n" data-card-variation-n>{% if variacao %}Variação {{ variacao }} de {{ variacoes }}{% endif %}</span></p>
+      <p class="cg-note cg-credit" data-card-credit {% if not credito %}hidden{% endif %}>Arte: <span data-card-credit-text>{{ credito }}</span>. <a href="{{ url_for('cartao.art_credits') }}">Todas as artes e licenças</a></p>
+      <p class="cg-note">Em qualquer fundo a letra fica legível: quando precisa, o cartão ganha um véu suave atrás do texto.</p>
+      {# Sua foto: o cartão é montado aqui no aparelho (cartao-foto.js); a foto nunca vai para o site. Sem JavaScript não aparece. #}
+      <div class="cg-photo" data-card-photo hidden>
+        <p class="cg-group">Sua foto</p>
+        <input type="file" accept="image/*" class="cg-photo-file" id="cg-photo-file" data-card-photo-file>
+        <p class="cg-photo-pick"><label class="button secondary small" for="cg-photo-file" data-card-photo-label>Usar uma foto do celular</label></p>
+        <p class="cg-note cg-tight"><strong>A foto não sai do seu celular.</strong> O cartão é montado aqui no aparelho. O site não recebe nem guarda a foto.</p>
+        <div class="cg-photo-controls" data-card-photo-controls hidden>
+          <label class="cg-range">Escurecer <output data-card-photo-out="escurecer">35%</output>
+            <input type="range" min="0" max="80" step="5" value="35" data-card-photo-range="escurecer"></label>
+          <label class="cg-range">Desfocar <output data-card-photo-out="desfocar">3</output>
+            <input type="range" min="0" max="10" step="1" value="3" data-card-photo-range="desfocar"></label>
+          <label class="cg-range">Enquadrar <output data-card-photo-out="enquadrar">meio</output>
+            <input type="range" min="0" max="100" step="5" value="50" data-card-photo-range="enquadrar"></label>
+          <p class="cg-styles-label">Tom</p>
+          <ul>
+            <li><a href="#" data-card-photo-tone="natural" aria-current="true">Natural</a></li>
+            <li><a href="#" data-card-photo-tone="pb">Preto e branco</a></li>
+            <li><a href="#" data-card-photo-tone="sepia">Sépia</a></li>
+            <li><a href="#" data-card-photo-tone="site">Cores do site</a></li>
+          </ul>
+          <p class="cg-note" data-card-photo-reading></p>
+          <p class="cg-note">O cartão com foto vai como arquivo. Quem abrir o endereço curto vê o mesmo versículo com um fundo do site.</p>
+          <p><button type="button" class="button secondary small" data-card-photo-off>Voltar aos fundos do site</button></p>
+        </div>
+      </div>
+    </nav>
+
+    <nav class="cg-panel cg-styles cg-formats" id="cg-panel-formato" role="tabpanel" aria-labelledby="cg-tab-formato" aria-label="Formato do cartão" data-card-panel="formato">
+      <p class="cg-styles-label">Formato</p>
+      <ul>
+        {% for f in formats %}
+        <li><a href="{{ link(formato=f.slug) }}" rel="nofollow"
+               data-card-format="{{ f.slug }}" data-w="{{ f.w }}" data-h="{{ f.h }}" data-partes="{{ f.partes }}" title="{{ f.dica }}"
+               {% if f.slug == formato %}aria-current="true"{% endif %}>
+          <span class="cg-shape" style="--sw:{{ f.w }};--sh:{{ f.h }}" aria-hidden="true"></span>{{ f.nome }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <section class="cg-panel cg-styles cg-trecho" id="cg-panel-trecho" role="tabpanel" aria-labelledby="cg-tab-trecho" aria-label="Trecho do cartão" data-card-panel="trecho">
+      <p class="cg-styles-label">{{ verse.book }} {{ verse.chapter }} · até {{ max_trecho }} versículos seguidos</p>
+      {% if following %}
+      <ol class="cg-passage">
+        <li><span class="cg-vn">{{ verse.start_verse or verse.verse }}</span> {{ first_text }}</li>
+        {% for f in following %}<li class="{{ 'is-in' if ate and f.id <= ate else '' }}"><span class="cg-vn">{{ f.verse }}</span> {{ f.text }}</li>{% endfor %}
+      </ol>
+      <ul>
+        <li><a href="{{ link(ate=None, destaque=None, marca=None) }}#trecho" rel="nofollow" data-card-ate="" {% if not ate %}aria-current="true"{% endif %}>Só o versículo {{ verse.start_verse or verse.verse }}</a></li>
+        {% for f in following %}
+        <li><a href="{{ link(ate=f.id, destaque=None, marca=None) }}#trecho" rel="nofollow" data-card-ate="{{ f.id }}" {% if ate == f.id %}aria-current="true"{% endif %}>Do {{ verse.start_verse or verse.verse }} ao {{ f.verse }}</a></li>
+        {% endfor %}
+      </ul>
+      <p class="cg-note">Quando não cabe com letra boa de ler, o site faz mais de um cartão (1 de 2, 2 de 2), que vão juntos quando você compartilha.</p>
+      {% else %}
+      <p class="cg-note">Este é o último versículo do capítulo, então o cartão fica só com ele.</p>
+      {% endif %}
+    </section>
+  </section>
 
   <div class="cg-side">
     <blockquote class="cg-verse">{{ verse.text }}</blockquote>
     <cite class="cg-ref">{{ verse.reference }}</cite>
     <p class="cg-status" role="status" aria-live="polite" data-card-status></p>
+    <p class="cg-short" data-card-short {% if not code %}hidden{% endif %}>O cartão leva no rodapé o endereço
+      <strong data-card-short-text>bibliadebolso.com/c/{{ code or '' }}</strong>. Quem vir no status pode digitar e fazer o próprio.</p>
 
     <div class="btn-row cg-actions">
-      <a class="button primary" href="{{ image }}" download="{{ filename }}" data-card-download>{{ icon('down',17) }} Baixar imagem</a>
+      <a class="button primary" href="{{ images[0] }}" download="{{ filename }}" data-card-download>{{ icon('down',17) }} Baixar imagem</a>
       <button class="button secondary" type="button" data-card-share data-kind="Cartão do versículo" data-verse="{{ verse.id }}"
-              data-url="{{ url_for('cartao.page', verse_id=verse.id, estilo=estilo if estilo != 'pergaminho' else None) }}"
+              data-url="{{ url_for('cartao.received', code=code) if code else link() }}"
               data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}"
               data-filename="{{ filename }}">{{ icon('share',17) }} Compartilhar</button>
     </div>
 
-    <nav class="cg-styles" aria-label="Fundo do cartão">
-      <p class="cg-styles-label">Fundo</p>
-      <ul>
-        {% for s in styles %}
-        <li><a href="{{ url_for('cartao.page', verse_id=verse.id, estilo=s.slug) }}" rel="nofollow" data-card-style="{{ s.slug }}" data-src="{{ s.url }}"
-               {% if s.slug == estilo %}aria-current="true"{% endif %}>
-          <span class="cg-swatch" style="--sw1:{{ s.swatch }};--sw2:{{ s.swatch2 }}" aria-hidden="true"></span>{{ s.nome }}</a></li>
+
+    {# Modelos: o jeito do cartão (fundo, formato, letra, cor, assinatura) para usar em outro versículo com um toque. #}
+    <section class="cg-models" aria-label="Seus modelos" data-card-models>
+      {% if modelos is not none %}
+      <form method="post" action="{{ url_for('cartao.save_template') }}" class="cg-model-form" data-card-model-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verso" value="{{ verse.id }}">
+        {% for key, value in request.args.items() %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+        <label class="cg-styles-label" for="cg-model-name">Guardar como modelo</label>
+        <div class="cg-sign-row">
+          <input id="cg-model-name" name="nome" type="text" maxlength="30" placeholder="Meu estilo de Natal" autocomplete="off">
+          <button class="button secondary small" type="submit">Guardar</button>
+        </div>
+        <p class="cg-note cg-tight">O modelo guarda o fundo, a letra e a assinatura para usar em outro versículo com um toque. Cabem {{ max_modelos }}; o mais antigo sai para dar lugar.</p>
+      </form>
+      <ul class="cg-model-list" data-card-model-list {% if not modelos %}hidden{% endif %}>
+        {% for m in modelos %}
+        <li><a href="{{ m.link }}" rel="nofollow">{{ m.nome }}</a>
+          <form method="post" action="{{ url_for('cartao.delete_template', template_id=m.id) }}" data-card-model-delete>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="link-quiet" aria-label="Apagar o modelo {{ m.nome }}">Apagar</button></form></li>
         {% endfor %}
       </ul>
-    </nav>
+      {% else %}
+      <p class="cg-note"><a href="{{ url_for('accounts.login', next=request.full_path.rstrip('?')) }}">Entre na sua conta</a> para guardar modelos e usar o mesmo jeito em outros versículos.</p>
+      {% endif %}
+    </section>
 
     <p class="cg-more"><a class="link-quiet" href="{{ url_for('bible.locate', verse_id=verse.id) }}">Ler no capítulo</a>
       · <a class="link-quiet" href="{{ url_for('study.start', verse_id=verse.id) }}">Estudar este versículo</a></p>

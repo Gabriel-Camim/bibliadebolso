@@ -3,7 +3,7 @@
 {% macro avatar(user_id, name, av=0, size='md', shape='pessoa') -%}
 {%- set extra = ' av-arch' if shape == 'arco' else (' av-sq' if shape == 'grupo' else '') -%}
 {%- if av %}<img class="av av-{{ size }}{{ extra }}" src="{{ url_for('social.photo', user_id=user_id, v=av) }}" alt="" loading="lazy" width="80" height="80">
-{%- else %}<span class="av av-{{ size }} av-initial av-c{{ ((user_id or (name|length)) % 6) + 1 }}{{ extra }}" aria-hidden="true">{{ (name or '?')[0]|upper }}</span>{% endif -%}
+{%- else %}<span class="av av-{{ size }} av-initial av-c{{ ((user_id or ((name or '')|length)) % 6) + 1 }}{{ extra }}" aria-hidden="true">{{ (name or '?')[0]|upper }}</span>{% endif -%}
 {%- endmacro %}
 
 {# Vela do pedido de oração: corpo, pavio e chama (a chama acende quando a pessoa ora). #}

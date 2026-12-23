@@ -1,0 +1,26 @@
+{# Faixa de lançamento da Bíblia NFC, em todas as páginas fora da loja. Fica no fluxo da página, abaixo do topo,
+   então não cobre conteúdo nem a barra de abas do celular. Quem toca no X não vê mais (guardado no navegador).
+   Começa escondida e só aparece com JavaScript, para quem já fechou nunca ver a faixa piscar. #}
+{% if not request.path.startswith(('/loja', '/ademir', '/admin')) %}
+<aside class="nfc-launch" data-nfc-launch aria-label="Lançamento da Bíblia NFC" hidden>
+  <a class="nfc-launch-link" href="{{ url_for('shop.product', slug='biblia-nfc') }}">
+    <span class="nfc-launch-tag">Lançamento</span>
+    <span class="nfc-launch-icon" aria-hidden="true">{{ icon('nfc', 18) }}</span>
+    <span class="nfc-launch-text"><b>Bíblia NFC · Chaveiro</b><span class="nfc-launch-sub"> A Palavra no seu chaveiro. Encoste o celular e abra o versículo do dia.</span></span>
+    <span class="nfc-launch-cta">Conhecer</span>
+  </a>
+  <button type="button" class="nfc-launch-close" data-nfc-launch-close aria-label="Fechar o anúncio da Bíblia NFC">{{ icon('close', 16) }}</button>
+</aside>
+<script nonce="{{ csp_nonce() }}">(() => {
+  const bar = document.querySelector("[data-nfc-launch]");
+  const KEY = "nfc-launch-fechado";
+  let closed = false;
+  try { closed = localStorage.getItem(KEY) === "1"; } catch (e) {}
+  if (closed) return;
+  bar.hidden = false;
+  bar.querySelector("[data-nfc-launch-close]").addEventListener("click", () => {
+    bar.hidden = true;
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  });
+})();</script>
+{% endif %}

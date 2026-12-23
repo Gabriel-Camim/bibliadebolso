@@ -1,5 +1,6 @@
 # Agendador do site: chama /loja/tarefas de hora em hora (e-mails pendentes, carrinhos esquecidos, avisos da
-# comunidade, lembretes de eventos e de oração, fila do WhatsApp) e, uma vez por dia, manda o relatório.
+# comunidade, lembretes de eventos e de oração, fila do WhatsApp) e, uma vez por dia, manda o relatório (às segundas com a
+# saúde do mapa do site, ~20 s a mais na chamada).
 #
 # Para ligar:
 #   1. Na Render (serviço bibliadebolso), crie a variável CRON_TOKEN com um valor longo e aleatório.

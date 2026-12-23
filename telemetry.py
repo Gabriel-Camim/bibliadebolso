@@ -20,7 +20,7 @@ from zoneinfo import ZoneInfo
 
 from flask import current_app, g, request, session
 
-from core import client_ip, get_db
+from core import SESSIONLESS_ENDPOINTS, client_ip, get_db
 
 BRT = ZoneInfo("America/Sao_Paulo")
 
@@ -435,7 +435,7 @@ def _tracking_allowed():
 
 def record_event(kind, path="", detail="", user_id=None):
     """Enfileira um evento. Em testes grava na hora; em produção grava em lote para não atrasar a página."""
-    if not _tracking_allowed():
+    if not _tracking_allowed() or request.environ.get("biblia.health_check"):     # a saúde do mapa (seo.py) não é visita
         return
     device, browser, os_name = parse_agent(request.headers.get("User-Agent"))
     if device == "bot":
@@ -480,6 +480,8 @@ def install(app):
     @app.before_request
     def capture_touch():
         if request.method != "GET" or request.path.startswith(SKIP_PREFIXES) or not _tracking_allowed():
+            return
+        if request.endpoint in SESSIONLESS_ENDPOINTS:      # imagem do cartão: sem sessão, para a Cloudflare guardar
             return
         if "touch" not in session:
             source, medium, campaign = classify_source(request.args, request.referrer, request.host.split(":")[0])

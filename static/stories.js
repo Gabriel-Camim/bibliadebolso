@@ -795,7 +795,8 @@
   if (window.visualViewport) {
     var keyboard = function () {
       var vv = window.visualViewport, kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
-      make.style.setProperty("--kb", kb + "px");
+      // no app instalado a barra de navegação do Android já separa as duas alturas, sem teclado nenhum
+      make.style.setProperty("--kb", (kb > 120 ? kb : 0) + "px");
     };
     window.visualViewport.addEventListener("resize", keyboard);
     window.visualViewport.addEventListener("scroll", keyboard);

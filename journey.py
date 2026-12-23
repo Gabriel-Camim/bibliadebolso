@@ -405,7 +405,10 @@ def _since_yesterday(user, yesterday_kinds, note_rows, prayer_rows):
 def hoje():
     verse = daily_verse()
     user = current_user()
-    return render_template("hoje.html", verse=verse, prayer=daily_prayer(), moods=MOODS, today=today(), **hoje_context(user))
+    import verse_card
+    daily_card = verse_card.daily_cards(verse) if verse else None      # status e papel de parede de hoje, prontos
+    return render_template("hoje.html", verse=verse, prayer=daily_prayer(), moods=MOODS, today=today(), daily_card=daily_card,
+                           **hoje_context(user))
 
 
 def hoje_context(user, extra=()):

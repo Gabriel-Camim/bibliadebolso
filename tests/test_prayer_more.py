@@ -49,6 +49,9 @@ class PrayerMoreTest(unittest.TestCase):
         self.assertNotIn("Pelo exame da minha filha", self.page("beto", "/oracao").split("Deus respondeu</h3>")[0].split('id="pz-requests"')[-1])
         self.post("ana", f"/comunidade/p/{pid}/respondido", acao="desfazer")
         self.assertIsNone(self.db("SELECT answered_at FROM posts WHERE id=?", (pid,))[0]["answered_at"])
+        # marcar de novo depois de desfazer não repete o aviso para quem orou
+        self.post("ana", f"/comunidade/p/{pid}/respondido", answer="O exame veio limpo.")
+        self.assertEqual(self.db("SELECT count(*) AS n FROM notifications WHERE kind='oracao_respondida'")[0]["n"], 1)
 
     def test_church_prayer_meeting_goes_live(self):
         import prayer_social

@@ -1862,7 +1862,9 @@ def scheduled_tasks():
     wanted = request.args.get("relatorio")
     if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
-        result["relatorio"], error = notify.send_now(notify.report(get_db(), _live(), now=_brt_today()))
+        health = _sitemap_health(result)
+        result["relatorio"], error = notify.send_now(notify.report(get_db(), _live(), now=_brt_today(),
+                                                                   sitemap_health=health))
         if result["relatorio"]:
             _mark_report_sent()
         else:       # só no registro do servidor: a resposta aparece no log público do GitHub
@@ -1885,6 +1887,30 @@ def _report_due():
         return False
     row = get_db().execute("SELECT value FROM shop_settings WHERE key='report_last_day'").fetchone()
     return not row or row["value"] != now.date().isoformat()
+
+
+def _sitemap_health(result):
+    """Às segundas o relatório traz a saúde do mapa do site (seo.check_sitemap, ~20 s de páginas abertas por dentro).
+    Só roda no agendador e com o WhatsApp configurado; se o envio falhar, a rotina seguinte do mesmo dia reaproveita o
+    resultado em vez de conferir tudo de novo. Uma falha aqui nunca segura o relatório."""
+    import notify
+    today = _brt_today()
+    if today.weekday() != 0 or not notify.configured():
+        return None
+    cache = current_app.extensions.setdefault("sitemap_health", {})
+    day = today.date().isoformat()
+    if cache.get("day") != day:
+        try:
+            import seo
+            cache.update(day=day, health=seo.check_sitemap())
+        except Exception as error:
+            current_app.logger.warning("Falha ao conferir o mapa do site: %s", type(error).__name__)
+            return {"error": type(error).__name__}
+    health = cache["health"]
+    # Só números na resposta: ela aparece no log público do GitHub.
+    result["mapa_do_site"] = {"conferidas": health["checked"], "problemas": len(health["problems"]),
+                              "segundos": health["seconds"]}
+    return health
 
 
 def _mark_report_sent():

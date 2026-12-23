@@ -66,19 +66,20 @@
             <button type="button" class="st-fontbtn st-f-{{ key }}" data-st-font="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
           </div>
           <div class="st-tray" data-st-colors role="group" aria-label="Cor">
+            <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor</span><input type="color" value="#f0d391" data-st-colorpick></label>
             <button type="button" class="st-sw st-sw-auto" data-st-color="" aria-pressed="true" aria-label="Cor automática"></button>{% for c in colors %}
             <button type="button" class="st-sw" data-st-color="{{ c }}" style="--sw:{{ c }}" aria-pressed="false" aria-label="Cor {{ c }}"></button>{% endfor %}
-            <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor</span><input type="color" value="#f0d391" data-st-colorpick></label>
           </div>
         </div>
       </div>
 
       {# Fundo do story sem foto: temas prontos, cores sólidas e qualquer outra cor #}
       <div class="st-bgsheet" data-st-bgsheet role="group" aria-label="Fundo" hidden>
-        <div class="st-tray">{% for key, label in backgrounds.items() %}
+        <div class="st-tray">
+          <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor de fundo</span><input type="color" value="#2f4a3c" data-st-bgpick></label>
+          {% for key, label in backgrounds.items() %}
           <button type="button" class="st-sw st-dot st-bg-{{ key }}" data-st-bg="{{ key }}" aria-pressed="false" aria-label="Fundo {{ label }}" title="{{ label }}"></button>{% endfor %}
           {% for c in solids %}<button type="button" class="st-sw" data-st-bg="{{ c }}" style="--sw:{{ c }}" aria-pressed="false" aria-label="Fundo cor {{ c }}"></button>{% endfor %}
-          <label class="st-sw st-sw-pick" title="Outra cor"><span class="visually-hidden">Outra cor de fundo</span><input type="color" value="#2f4a3c" data-st-bgpick></label>
         </div>
         <button type="button" class="st-chip st-chip-done" data-st-bgdone>Pronto</button>
       </div>

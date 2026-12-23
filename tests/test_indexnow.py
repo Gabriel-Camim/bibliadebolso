@@ -137,9 +137,10 @@ class Submissions(IndexNowBase):
         result = self.run_tasks()
         second = self.sent_urls()
         others = [u for u in second if "/biblia/" not in u]
-        # Só o tema novo e a lista de temas (que mudou); o resto que não é da Bíblia já tinha ido.
-        self.assertEqual(sorted(others), [f"{ORIGIN}/versiculos-sobre", f"{ORIGIN}/versiculos-sobre/pascoa-teste"])
-        self.assertEqual(first & set(second), {f"{ORIGIN}/versiculos-sobre"})   # mudou, vai de novo
+        # Só o tema novo, a coleção de cartões dele e as duas listas (que mudaram); o resto que não é da Bíblia já tinha ido.
+        self.assertEqual(sorted(others), [f"{ORIGIN}/cartoes", f"{ORIGIN}/cartoes/pascoa-teste",
+                                          f"{ORIGIN}/versiculos-sobre", f"{ORIGIN}/versiculos-sobre/pascoa-teste"])
+        self.assertEqual(first & set(second), {f"{ORIGIN}/cartoes", f"{ORIGIN}/versiculos-sobre"})   # mudaram, vão de novo
         self.assertEqual(len(second) - len(others), indexnow.BIBLE_PER_DAY)
         self.assertGreater(result["pendentes"], 0)
         # Terceiro dia: o resto da Bíblia.

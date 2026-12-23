@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Artes dos cartões e licenças · bibliadebolso.com{% endblock %}
+{% block description %}De onde vem cada arte usada como fundo nos cartões com versículos: autor, acervo e licença de uso.{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Artes dos cartões</h1>
+  <p>Os fundos de arte dos cartões vêm de acervos abertos e só usamos imagens liberadas para uso comercial: domínio público, CC0 ou a licença do Pixabay. Aqui está a ficha de cada uma.</p></div></div>
+{% if rows %}
+<ul class="credit-list">
+  {% for row in rows %}
+  <li id="arte-{{ row.id }}"><strong>{{ row.title or 'Sem título' }}</strong>{% if row.author %}, {{ row.author }}{% endif %}{% if row.date_text %} ({{ row.date_text }}){% endif %}.
+    {{ fontes[row.source].split(' (')[0] }} · <a href="{{ row.license_url }}" rel="noopener noreferrer">{{ row.license }}</a>{% if row.page_url %} · <a href="{{ row.page_url }}" rel="noopener noreferrer nofollow">página de origem</a>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% else %}<p>Ainda não há artes do acervo nos cartões.</p>{% endif %}
+<p><a href="{{ url_for('cartao.collections') }}">Cartões prontos</a></p>
+{% endblock %}

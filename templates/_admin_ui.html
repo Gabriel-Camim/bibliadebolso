@@ -6,7 +6,7 @@
     ('home','Contas','accounts.admin_home'), ('metrics','Métricas','admin_panels.overview'), ('users','Usuários (ICP)','admin_panels.users'),
     ('ia','IA','admin_panels.ai_panel'), ('shop','Loja','shop.admin_home'), ('crm','CRM','crm.home'),
     ('aff','Afiliados','affiliates.admin_affiliates'), ('coupons','Cupons','affiliates.admin_coupons'), ('campaigns','Campanhas','crm.campaigns'),
-    ('plans','Planos','plans.admin_plans'), ('donations','Doações','donations.admin_donations'), ('fund','Arrecadação','fundraising.admin_home'), ('community','Comunidade','community.admin'), ('support','Suporte','panel.admin_support'), ('billing','Checkout','billing.admin_checkout')] %}
+    ('plans','Planos','plans.admin_plans'), ('donations','Doações','donations.admin_donations'), ('fund','Arrecadação','fundraising.admin_home'), ('community','Comunidade','community.admin'), ('support','Suporte','panel.admin_support'), ('billing','Checkout','billing.admin_checkout'), ('cards','Fundos dos cartões','cartao.admin_art')] %}
   <a href="{{ url_for(endpoint) }}"{% if key == active or (key == 'shop' and active in shop_keys) %} aria-current="page"{% endif %}>{{ label }}</a>
   {% endfor %}
 </nav>

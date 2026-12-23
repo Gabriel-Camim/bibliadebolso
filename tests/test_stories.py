@@ -232,6 +232,11 @@ class StoriesTest(unittest.TestCase):
         html = page.get_data(as_text=True)
         self.assertIn('capture="environment"', html)                     # sem câmera na página, o aparelho abre a dele
         self.assertNotIn(" onclick=", html)
+        # "Outra cor" abre cada fileira, para nunca ficar fora da tela num celular estreito
+        sheet = html.split("data-st-bgsheet", 1)[1]
+        self.assertLess(sheet.index("data-st-bgpick"), sheet.index("data-st-bg="))
+        colors = html.split("data-st-colors", 1)[1]
+        self.assertLess(colors.index("data-st-colorpick"), colors.index("data-st-color="))
 
     # ───────── editor novo: estilo, giro, fundo sólido, menções, vídeo e moderação
 
