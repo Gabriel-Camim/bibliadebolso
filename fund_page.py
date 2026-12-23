@@ -133,8 +133,9 @@ def items_of(db, cid):
 def photos_of(db, cid):
     """Capa e galeria (sem os bytes), com os dois recortes em CSS."""
     out = {"capa": None, "galeria": []}
+    # Foto da galeria sem descrição fica fora até ser descrita (etapa 17: no ar, a foto nova entra na hora, sem a descrição).
     for r in db.execute("""SELECT id, role, position, w, h, fx, fy, alt_text FROM fund_photos WHERE campaign_id=?
-                           ORDER BY role, position, created""", (cid,)):
+                           AND (role='capa' OR length(trim(alt_text))>=?) ORDER BY role, position, created""", (cid, fcamp.ALT_MIN)):
         p = dict(r, pos43=fcamp.object_position(r["w"], r["h"], 4 / 3, r["fx"], r["fy"]),
                  pos169=fcamp.object_position(r["w"], r["h"], 16 / 9, r["fx"], r["fy"]),
                  url=url_for("fund_campaigns.photo", cid=cid, pid=r["id"]))
@@ -151,7 +152,7 @@ def signed_term(db, camp):
     contas), numa consulta. None antes do envio."""
     if not camp["revision"]:
         return None
-    rows = db.execute("""SELECT r.status AS rev_status, json_extract(r.snapshot_json, '$.regras.contas_ate') AS contas_ate,
+    rows = db.execute("""SELECT r.status AS rev_status, r.kind AS rev_kind, json_extract(r.snapshot_json, '$.regras.contas_ate') AS contas_ate,
                                 json_extract(r.snapshot_json, '$.igreja.razao_social') AS legal_name,
                                 json_extract(r.snapshot_json, '$.igreja.cnpj') AS cnpj,
                                 s.id AS sid, s.full_name, s.role_title, s.signed_at, s.verify_code
@@ -164,7 +165,7 @@ def signed_term(db, camp):
               for r in rows if r["sid"]]
     last = people[-1] if people else None          # a segunda assinatura fecha o termo; o código dela confere as duas
     proof = fcamp.parse_date(first["contas_ate"] or "")
-    return {"status": first["rev_status"], "legal_name": first["legal_name"], "cnpj": first["cnpj"], "people": people,
+    return {"status": first["rev_status"], "kind": first["rev_kind"], "legal_name": first["legal_name"], "cnpj": first["cnpj"], "people": people,
             "signed_at": last["at"] if last else None, "code": last["code"] if last else "",
             "proof_until": proof if isinstance(proof, date) else None}
 
@@ -216,7 +217,7 @@ def _when(stamp, fmt="%d/%m/%Y"):
     return datetime.fromtimestamp(stamp, BRT).strftime(fmt) if stamp else ""
 
 
-def state_note(camp, prog, term):
+def state_note(camp, prog, term, items=None):
     """O que substitui o andamento em cada estado (texto da tela final, como fatos com datas). (tom, frase) ou None."""
     st = camp["status"]
     if st == "agendada":
@@ -228,13 +229,9 @@ def state_note(camp, prog, term):
         why = (camp["pause_reason"] or "").strip()
         return ("warn", f"Contribuições pausadas pela igreja: “{why}” As novidades continuam aqui." if why else
                 "Contribuições pausadas pela igreja. As novidades continuam aqui.")
-    if st == "encerrada":
-        text = f"Encerrada em {_when(camp['status_at'])} com {prog['raised_text']} de {prog['count_text']}."
-        if prog["count"] == 0:
-            text = f"Encerrada em {_when(camp['status_at'])}, sem contribuições."
-        if term and term["proof_until"]:
-            text += f" A igreja tem até {term['proof_until']:%d/%m/%Y} para apresentar os comprovantes."
-        return ("info", text)
+    if st == "encerrada":          # etapa 17: como encerrou, a sobra ou a falta pelo termo e o prazo das contas (fund_close)
+        import fund_close
+        return fund_close.page_note(get_db(), camp, prog, items, (term or {}).get("proof_until"))
     if st == "concluida":
         return ("ok", f"Contas apresentadas em {_when(camp['status_at'])}.")
     if st == "suspensa":
@@ -332,6 +329,10 @@ def visible_or_404(db, cid, user):
         import fund_states
         if camp["opens_at"] and camp["opens_at"] <= _now():
             fund_states.refresh(db, cid)
+            camp = load(db, cid)
+    if camp["status"] in ("aberta", "pausada"):     # etapa 17: e encerra se o prazo passou (o agendador faz o mesmo de hora em hora)
+        import fund_close
+        if fund_close.refresh(db, camp):
             camp = load(db, cid)
     role = team_role(db, camp, user)
     team = role is not None
@@ -440,6 +441,8 @@ def context(db, camp, team, user):
     shown = photos_visible(camp, team)
     pics = photos_of(db, camp["id"]) if shown else {"capa": None, "galeria": [], "all": []}
     term = signed_term(db, camp)
+    if term and camp.get("proof_due"):          # encerrada: o prazo das contas conta do dia do encerramento (etapa 17)
+        term = dict(term, proof_until=fcamp.parse_date(camp["proof_due"]) or term["proof_until"])
     got = received(db, camp)
     prog = progress(items, camp["goal_cents"], camp["reserve_cents"], got["cents"], got["count"])
     left, until = days_left(camp["ends_on"])
@@ -452,7 +455,7 @@ def context(db, camp, team, user):
     give = give_state(db, camp, user, request.args)
     import fund_proofs
     proofs = fund_proofs.page_bits(db, camp, items, term) if mode_for(camp, team) == "full" else None     # etapa 14: as contas
-    note = state_note(camp, prog, term)
+    note = state_note(camp, prog, term, items)
     if proofs and proofs["note"]:
         note = proofs["note"]
     band = None

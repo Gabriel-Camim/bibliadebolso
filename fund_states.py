@@ -28,6 +28,9 @@ O que existe nesta etapa
   - Etapa 16 (fund_moderation): pausa automática (denúncias, cadastro na Stripe, contas atrasadas) e a volta sozinha,
     retomada, suspensão (da campanha ou da igreja inteira, com motivo), liberação para o estado anterior e retirada do ar,
     pelas mesmas apply() e tabela. A equipe não retoma uma pausa automática.
+  - Etapa 17 (fund_close): encerrar pelo agendador no fim do prazo (23:59:59 de Brasília) e ao bater a meta, quando a campanha
+    escolheu "encerrar"; pela equipe antes do prazo, com motivo. Os aditivos ficam em fund_amend (tabela própria): a campanha
+    continua no estado em que está, com a revisão anterior, até as duas assinaturas.
 
 Valores em centavos, instantes em segundos UTC, datas de calendário em AAAA-MM-DD (Brasília).
 """
@@ -103,20 +106,24 @@ TRANSITIONS = (
     T("suspender", ("agendada", "aberta", "pausada", "encerrada", "concluida"), "suspensa", ("dono_site",), 16, "Suspender"),
     T("liberar", ("suspensa",), "*", ("dono_site",), 16, "Liberar a suspensão (volta ao estado anterior)"),
     T("retirar", tuple(s for s in STATES if s not in ("retirada", "cancelada")), "retirada", ("dono_site",), 16, "Retirar do ar"),
-    # A próxima chega com a etapa 17.
+    # Etapa 17 (fund_close): o agendador encerra no fim do prazo e, quando a campanha escolheu, ao bater a meta; a equipe
+    # encerra antes do prazo com motivo. Os aditivos (meta, plano, sobra, falta, prazo) não mudam o estado da campanha: têm a
+    # tabela deles em fund_amend.AMEND_TRANSITIONS.
     T("encerrar", LIVE, "encerrada", ("equipe", "sistema"), 17, "Encerrar (prazo, meta ou à mão)"),
 )
 BY_ACTION = {t.action: t for t in TRANSITIONS}
 NOW_STAGE = 6
-READY_STAGES = (6, 14, 16)   # as etapas cujas ações já rodam (14: concluir, em fund_proofs; 16: moderação, em fund_moderation)
+READY_STAGES = (6, 14, 16, 17)   # as etapas cujas ações já rodam (14: concluir, em fund_proofs; 16: moderação, em fund_moderation;
+                                 # 17: encerrar, em fund_close)
 AUTO_PAUSES = ("denuncias", "stripe", "contas")       # pause_kind da pausa automática ('' é a pausa da equipe)
 LIBERABLE = ("agendada", "aberta", "pausada", "encerrada", "concluida")
-TEAM_ACTIONS = ("voltar_rascunho", "cancelar", "pausar", "retomar")      # o que a tela da equipe pede por /estado
+TEAM_ACTIONS = ("voltar_rascunho", "cancelar", "pausar", "retomar", "encerrar")      # o que a tela da equipe pede por /estado
 
 staff.LOG_TEXT.update({"arrecadacao_enviada": "enviou uma campanha para assinatura", "arrecadacao_volta": "voltou uma campanha para o rascunho",
                        "arrecadacao_cancelada": "cancelou uma campanha", "arrecadacao_pausada": "pausou as contribuições de uma campanha",
                        "arrecadacao_retomada": "retomou as contribuições de uma campanha",
-                       "arrecadacao_assinou": "assinou o termo de uma campanha"})
+                       "arrecadacao_assinou": "assinou o termo de uma campanha",
+                       "arrecadacao_encerrada": "encerrou uma campanha antes do prazo"})
 
 
 class Refused(Exception):
@@ -254,11 +261,12 @@ def allowed(db, who, camp, g, user):
 
 
 # ───────── o que o termo cobre
-def content(db, camp):
-    """O que a equipe escreveu e que a assinatura cobre (só muda pelo assistente). Comparado com a fotografia congelada."""
+def content(db, camp, plan=None):
+    """O que a equipe escreveu e que a assinatura cobre (só muda pelo assistente). Comparado com a fotografia congelada.
+    plan: os itens propostos por um aditivo (etapa 17), no lugar dos gravados."""
     cid = camp["id"]
     items = []
-    for it in fcamp.plan_items(db, cid):
+    for it in (fcamp.plan_items(db, cid) if plan is None else plan):
         quote = db.execute("SELECT sha256 FROM fund_files WHERE id=?", (it["quote_id"],)).fetchone() if it["quote_id"] else None
         items.append({"posicao": it["position"], "nome": it["label"], "detalhe": it["detail"], "valor_centavos": it["planned_cents"],
                       "fornecedor": it["supplier"], "orcamento_sha256": quote["sha256"] if quote else None})
@@ -320,11 +328,12 @@ def _br(iso):
     return fcamp.show_date(iso) if iso else ""
 
 
-def document(db, camp, g, c, pol, version_row, number):
-    """(texto final do termo, fotografia) da revisão number, com a política pol e a versão do termo version_row."""
+def document(db, camp, g, c, pol, version_row, number, items=None):
+    """(texto final do termo, fotografia) da revisão number, com a política pol e a versão do termo version_row. items: os
+    itens de um aditivo (etapa 17), no lugar dos gravados."""
     acc = fund_connect.account(db, g["id"]) or {}
     adh = fund_sign.adhesion_status(db, g["id"])["signed"]
-    body = content(db, camp)
+    body = content(db, camp, items)
     bps, fixed, cap = frozen_fee(pol, camp["category"])
     cosign = fcamp.needs_cosigner(pol, camp)
     reasons = review_reasons(db, camp, pol)
@@ -649,6 +658,8 @@ def _do_suspender(db, camp, g, actor, now, info, mails):
     db.execute("UPDATE fund_campaigns SET mod_kind=?, mod_reason=?, mod_at=?, mod_by=? WHERE id=?",
                (info.get("motivo", "campanha"), info["reason"][:REASON_MAX], now, actor["id"] if actor else None, camp["id"]))
     fund_moderation.suspended_notice(db, camp, g, "campanha_suspensa", info["reason"], now)
+    import fund_amend
+    fund_amend.drop_open(db, camp, actor, now, "A Bíblia de Bolso suspendeu a campanha antes de o aditivo valer.")
     return "suspensa"
 
 
@@ -683,7 +694,23 @@ def _do_retirar(db, camp, g, actor, now, info, mails):
     db.execute("UPDATE fund_campaigns SET mod_kind='retirada', mod_reason=?, mod_at=?, mod_by=?, refund_all_at=? WHERE id=?",
                (info["reason"][:REASON_MAX], now, actor["id"] if actor else None, now if info.get("reembolsar") else None, camp["id"]))
     fund_moderation.suspended_notice(db, camp, g, "campanha_retirada", info["reason"], now, refund=bool(info.get("reembolsar")))
+    import fund_amend
+    fund_amend.drop_open(db, camp, actor, now, "A Bíblia de Bolso retirou a campanha do ar antes de o aditivo valer.")
     return "retirada"
+
+
+def _guard_encerrar(db, camp, g, actor, info):
+    import fund_close
+    return fund_close.close_block(db, camp, actor, info)
+
+
+def _do_encerrar(db, camp, g, actor, now, info, mails):
+    import fund_close
+    fund_close.on_close(db, camp, g, actor, now, info)
+    if actor:
+        staff.log(db, g["id"], actor, "arrecadacao_encerrada")
+        mails.append(("responsavel", "encerrada"))       # mudança sensível: o dono da página sabe, mesmo que outra pessoa tenha feito
+    return "encerrada"
 
 
 def _guard_concluir(db, camp, g, actor, info):
@@ -695,7 +722,7 @@ def _do_concluir(db, camp, g, actor, now, info, mails):
     return "concluida"
 
 
-GUARDS = {"enviar": _guard_enviar, "concluir": _guard_concluir, "assinar_responsavel": _guard_signature, "assinar_tesouraria": _guard_tesouraria,
+GUARDS = {"enviar": _guard_enviar, "concluir": _guard_concluir, "encerrar": _guard_encerrar, "assinar_responsavel": _guard_signature, "assinar_tesouraria": _guard_tesouraria,
           "aprovar": _guard_aprovar, "devolver": _guard_devolver, "abrir": _guard_abrir, "retomar": _guard_retomar,
           "pausa_automatica": _guard_pausa_automatica, "retomada_automatica": _guard_retomada_automatica, "retomar_site": _guard_retomar_site,
           "suspender": _guard_suspender, "liberar": _guard_liberar, "retirar": _guard_retirar}
@@ -703,7 +730,8 @@ EFFECTS = {"enviar": _do_enviar, "assinar_responsavel": _do_assinar_responsavel,
            "voltar_rascunho": _do_voltar, "aprovar": _do_aprovar, "devolver": _do_devolver, "abrir": _do_abrir,
            "cancelar": _do_cancelar, "pausar": _do_pausar, "retomar": _do_retomar,
            "concluir": _do_concluir, "pausa_automatica": _do_pausa_automatica, "retomada_automatica": _do_retomada,
-           "retomar_site": _do_retomada, "suspender": _do_suspender, "liberar": _do_liberar, "retirar": _do_retirar}
+           "retomar_site": _do_retomada, "suspender": _do_suspender, "liberar": _do_liberar, "retirar": _do_retirar,
+           "encerrar": _do_encerrar}
 
 
 def apply(db, cid, action, actor, now=None, **info):
@@ -825,7 +853,7 @@ def _send(db, cid, mails, actor, info):
             ids = [sig1["user_id"]] if sig1 else []
         else:
             ids = _team_ids(db, camp, g, rev)
-        if actor and audience == "equipe" and kind in ("agendada", "para_analise"):
+        if actor and (audience == "equipe" and kind in ("agendada", "para_analise") or kind == "encerrada"):
             ids = [i for i in ids if i != actor["id"]]
         subject, lines, link = _message(kind, title, g, camp, rev, who, sig1, info)
         if kind in ("assinar", "confirmar"):
@@ -875,6 +903,12 @@ def _message(kind, title, g, camp, rev, who, sig1, info):
                  "registro, mas não valem para a nova versão."], None)
     if kind == "aberta":
         return (f"A campanha {title} abriu", ["A campanha está no ar e já recebe contribuições."], None)
+    if kind == "encerrada":
+        import fund_close
+        return (f"A campanha {title} foi encerrada antes do prazo",
+                [f"{who or 'Alguém da equipe'} encerrou a campanha {title} antes do prazo. Motivo: {info.get('reason', '').rstrip('.')}.",
+                 "As contribuições pararam. Pagamentos que já tinham começado ainda podem terminar e contam."]
+                + fund_close.mail_lines(camp), None)
     if kind == "invalidada":
         return (f"A campanha {title} mudou depois da sua assinatura",
                 [f"A campanha {title} voltou ao rascunho{(': ' + info['reason'].rstrip('.') + '.') if info.get('reason') else '.'}",
@@ -949,6 +983,12 @@ def view(db, camp, g, user, now=None):
         out["steps"] = []
     if status == "agendada":
         out["block"] = open_block(db, camp)
+    if status == "encerrada" and camp.get("closed_at"):          # etapa 17: como e quando encerrou, e o prazo das contas
+        import fund_close
+        day, due = fund_close.closed_day(camp), fcamp.parse_date(camp.get("proof_due") or "")
+        out["note"] = (f"Encerrada em {day:%d/%m/%Y} {fund_close.KIND_TEXT.get(camp.get('close_kind'), '')}".rstrip() + "."
+                       + (f" Motivo: {camp['close_note'].rstrip('.')}." if camp.get("close_note") else "")
+                       + (f" A prestação de contas vai até {due:%d/%m/%Y}." if isinstance(due, date) else ""))
     import fund_moderation
     moderation_note = fund_moderation.team_note(db, camp)       # etapa 16: pausa automática, suspensão, retirada, correção pedida
     if moderation_note:
@@ -1018,15 +1058,31 @@ def _load_sign(cid, user):
     return db, camp, g, c
 
 
-def _sign_context(db, camp, g, c, user, form=None, err=None):
-    rev = current_revision(db, camp)
-    role = _sign_role(db, camp, g, user, rev)
-    st = view(db, camp, g, user)
+def _sign_context(db, camp, g, c, user, form=None, err=None, amend=None):
+    """A tela de assinatura. amend: um aditivo (etapa 17, fund_amend), assinado na mesma tela com a comparação no topo."""
+    if amend is None:
+        rev = current_revision(db, camp)
+        role = _sign_role(db, camp, g, user, rev)
+        st = view(db, camp, g, user)
+        target, signing = _target(camp), camp["status"]
+    else:
+        import fund_amend
+        rev = fund_amend.revision(db, amend)
+        role = fund_amend.sign_role(db, camp, g, user, amend, rev)
+        st = fund_amend.sign_view(db, camp, g, user, amend, rev)
+        target, signing = fund_amend.sign_target(camp, amend), amend["status"]
     ctx = dict(camp=camp, g=g, c=c, rev=rev, role=role, st=st, err=fund_sign.error_view(err), when=fund_sign.when, hhmm=fund_sign.hhmm,
                hash_blocks=fund_sign.hash_blocks, of_church=fund_sign.of_church, role_titles=fund_sign.ROLE_TITLES,
                representation=fund_sign.REPRESENTATION, auth_names=fund_sign.AUTH_NAMES, admin_view=_is_owner(user),
-               preparer=_name(db, rev["sent_by"]) if rev else "", is_signer=role is not None, same_person=False, v=None)
-    if fcamp.can_edit(db, g, user):
+               preparer=_name(db, rev["sent_by"]) if rev else "", is_signer=role is not None, same_person=False, v=None, amend=amend,
+               text_url=url_for("fund_amend.sign_text", cid=camp["id"]) if amend else url_for("fund_states.sign_text", cid=camp["id"]),
+               signing_status=signing)
+    if amend is not None:
+        import fund_amend
+        base = fund_amend.current_plan(db, camp)
+        ctx.update(cmp=fund_amend.compare(base, amend["proposal"]), back_url=url_for("fund_amend.editor", cid=camp["id"]),
+                   back_label="Aditivo", amend_reason=amend["reason"])
+    elif fcamp.can_edit(db, g, user):
         ctx.update(back_url=url_for("fund_campaigns.step", cid=camp["id"], etapa=7), back_label=camp["title"] or "Campanha")
     elif _is_owner(user) and camp["status"] == "em_analise":
         ctx.update(back_url=url_for("fund_states.admin_review", cid=camp["id"]), back_label="Fila do site")
@@ -1037,7 +1093,6 @@ def _sign_context(db, camp, g, c, user, form=None, err=None):
     v = fund_sign.version(db, rev["contract_version_id"])
     snap = rev["snapshot"]
     blocks = doc_blocks(db, rev)
-    target = _target(camp)
     filled = fund_sign.load_form_draft(db, user, target)
     if form is not None:
         filled = {k: form.get(k, "") for k in ("full_name", "cpf", "role", "role_other", "representation", "typed_name")}
@@ -1053,7 +1108,7 @@ def _sign_context(db, camp, g, c, user, form=None, err=None):
     sig1, sig2 = st["sig1"], st["sig2"]
     current = fund_sign.current_version(db, "campanha")
     legal = snap["igreja"]["razao_social"]
-    concordo = f"Li o termo e concordo com ele em nome {fund_sign.of_church(legal)}."
+    concordo = f"Li o {'aditivo' if amend else 'termo'} e concordo com ele em nome {fund_sign.of_church(legal)}."
     done = {"concordar": bool(filled.get("agreed")), "identificar": bool(filled.get("cpf")), "confirmar": bool(code and code["live"])}
     ctx.update(v=v, snap=snap, text=rev["doc_text"], blocks=blocks, toc=fund_sign.clauses(blocks), minutes=fund_sign.reading_minutes(rev["doc_text"]),
                doc_sha=rev["doc_sha256"], snap_sha=rev["snapshot_sha256"], summary=summary(snap, role is not None), commitments=fund_sign.commitments_of(v),
@@ -1062,8 +1117,9 @@ def _sign_context(db, camp, g, c, user, form=None, err=None):
                reauth_minutes=fund_sign.reauth_seconds(db) // 60, code=code, masked=fund_sign.mask_email(user["email"]),
                has_email=fund_sign.email_ok(user["email"]), staging_code=staging_code["code"] if staging_code else None, done=done,
                concordo_text=concordo, legal=legal, newer=current if current and current["id"] != v["id"] else None,
-               same_person=bool(camp["status"] == "aguarda_tesouraria" and sig1 and sig1["user_id"] == user["id"]),
-               sign_label=("Confirmar e assinar como tesouraria" if role == "tesouraria" else f"Assinar o termo em nome {fund_sign.of_church(legal)}"))
+               same_person=bool(signing == "aguarda_tesouraria" and sig1 and sig1["user_id"] == user["id"]),
+               sign_label=("Confirmar e assinar como tesouraria" if role == "tesouraria" else
+                           f"Assinar o {'aditivo' if amend else 'termo'} em nome {fund_sign.of_church(legal)}"))
     return ctx
 
 
@@ -1166,7 +1222,7 @@ def sign_text(cid):
 @bp.post("/campanhas/<int:cid>/estado")
 @login_required
 def change_state(cid):
-    """Voltar ao rascunho, cancelar, pausar e retomar, pela tela da campanha."""
+    """Voltar ao rascunho, cancelar, pausar, retomar e encerrar antes do prazo (com motivo), pela tela da campanha."""
     user = current_user()
     db, camp, g, c = _load_sign(cid, user)       # equipe, quem assina e o dono do site abrem; apply() confere o papel de cada ação
     action = request.form.get("acao", "")
@@ -1178,10 +1234,16 @@ def change_state(cid):
     reason = " ".join((request.form.get("reason") or "").split())
     if action == "voltar_rascunho":
         reason = f"{_name(db, user['id'])} voltou a campanha ao rascunho" + (f": {reason}" if reason else "")
+    extra = {"motivo": "equipe"} if action == "encerrar" else {}
     try:
-        apply(db, cid, action, user, reason=reason[:REASON_MAX])
+        apply(db, cid, action, user, reason=reason[:REASON_MAX], **extra)
     except Refused as e:
         flash(e.text)
+        back = _back(db, cid, user)
+        return redirect(back.replace("#estado", "#encerrar") if action == "encerrar" else back, code=303)
+    if action == "encerrar":
+        import fund_close
+        flash(fund_close.closed_flash(db, fcamp.campaign(db, cid)))
         return redirect(_back(db, cid, user), code=303)
     flash({"voltar_rascunho": "A campanha voltou ao rascunho. As assinaturas feitas ficam no registro, mas não valem para o próximo envio.",
            "cancelar": "Campanha cancelada.", "pausar": "Contribuições pausadas. A página continua no ar.",
@@ -1199,7 +1261,8 @@ def _back(db, cid, user):
 
 # ───────── fila do site
 def queue_count(db):
-    return db.execute("SELECT count(*) FROM fund_campaigns WHERE status='em_analise'").fetchone()[0]
+    import fund_amend           # etapa 17: os aditivos que pedem análise entram na mesma fila
+    return db.execute("SELECT count(*) FROM fund_campaigns WHERE status='em_analise'").fetchone()[0] + fund_amend.review_count(db)
 
 
 def risks(db, camp, g, c):
@@ -1262,7 +1325,9 @@ def _recent_decisions(db, limit=8):
 @admin_required
 def admin_queue():
     db = get_db()
+    import fund_amend
     return fund_sign._no_store(render_template("admin_fund_queue.html", rows=_queue_rows(db), recent=_recent_decisions(db), detail=None,
+                                               amends=fund_amend.review_rows(db),
                                                subnav=fundraising.subnav("fila"), money=fundraising.money, when=fund_sign.when))
 
 

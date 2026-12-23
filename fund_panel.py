@@ -477,7 +477,16 @@ def stripe_todo(db, camp):
 
 
 def sign_todo(db, camp, user):
+    import fund_amend
     import fund_states
+    if camp["status"] in fund_amend.EDIT_STATES:                # etapa 17: um aditivo esperando assinatura
+        amend = fund_amend.open_amendment(db, camp["id"])
+        if amend is None or amend["status"] not in fund_amend.SIGNING:
+            return None
+        g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
+        rev = fund_amend.revision(db, amend)
+        mine = bool(user and not _is_owner(user) and fund_amend.sign_role(db, camp, g, user, amend, rev))
+        return {"mine": mine, "status": amend["status"], "label": "Aditivo: " + fund_amend.label(amend["status"]).lower(), "amend": True}
     if camp["status"] not in fund_states.SIGNING:
         return None
     g = {"id": camp["group_id"], "owner_id": camp["g_owner"]}

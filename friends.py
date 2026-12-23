@@ -461,7 +461,7 @@ def _recent_notifications(db, me, limit=60):
                          LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
                          LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref
                          LEFT JOIN groups fg ON fg.id=fc.group_id
-                         LEFT JOIN fund_notice_log fl ON n.kind IN ('campanha_contribuicoes','campanha_oracao','campanha_contas_prazo') AND fl.id=n.ref2
+                         LEFT JOIN fund_notice_log fl ON n.kind IN ('campanha_contribuicoes','campanha_oracao','campanha_contas_prazo','campanha_encerrada','campanha_aditivo') AND fl.id=n.ref2
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT ?""", (me["id"], limit)).fetchall()
     return [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

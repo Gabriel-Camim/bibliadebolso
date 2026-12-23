@@ -149,10 +149,11 @@ def pending_for(db, user_id, p, now):
         return []
     marks = ",".join("?" * len(kinds))
     return [dict(r) for r in db.execute(f"""SELECT n.id, n.kind, n.ref, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, gr.name AS group_name,
-                                            fc.title AS campaign_title, fg.name AS campaign_church
+                                            fc.title AS campaign_title, fg.name AS campaign_church, fl.cents AS digest_cents, fl.key AS digest_key
                                             FROM notifications n LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                                             LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%') AND gr.id=n.ref
                                             LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref LEFT JOIN groups fg ON fg.id=fc.group_id
+                                            LEFT JOIN fund_notice_log fl ON n.kind='campanha_encerrada' AND fl.id=n.ref2
                                             WHERE n.user_id=? AND n.read_at IS NULL AND n.id>? AND n.created<=? AND n.kind IN ({marks})
                                             ORDER BY n.id DESC LIMIT 50""", (user_id, p["last_seen_id"], now - QUIET, *kinds))]
 

@@ -72,8 +72,9 @@
       <p class="help">“Recebido” segue a ordem do plano assinado: o item 1 recebe até completar, depois o item 2.</p>
     </section>
 
-    <section class="fp-stack" aria-labelledby="sf-h"><h2 id="sf-h">Sobra</h2>
-      <p><b>Se sobrar:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }} Está no termo.{% if s.surplus.got %} Até agora passaram da meta {{ money(s.surplus.got, True) }}.{% endif %}</p>
+    <section class="fp-stack" aria-labelledby="sf-h"><h2 id="sf-h">Sobra e falta</h2>
+      <p><b>Se sobrar:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }} Está no termo.{% if s.surplus.got and not outcome %} Até agora passaram da meta {{ money(s.surplus.got, True) }}.{% endif %}</p>
+      {% if outcome %}<p><b>{{ 'Ao encerrar' if c.status == 'encerrada' else 'No encerramento' }}:</b> {% if outcome.text %}{{ outcome.text }}{% elif not outcome.raised %}nada entrou na campanha.{% else %}entrou exatamente a meta.{% endif %}</p>{% endif %}
       {% if c.surplus_note %}<div class="fp-ifs"><p><b>O que a igreja fez com a sobra:</b></p><p class="fpc-pre">{{ c.surplus_note }}</p></div>
       {% elif c.status in ('aberta', 'pausada') %}<p class="help">A igreja conta aqui o que foi feito quando a campanha terminar.</p>{% endif %}
       {% if s.surplus.rows %}<ul class="fpc-nf fp-box">{% for e in s.surplus.rows %}{{ proof_row(e) }}{% endfor %}</ul>{% endif %}

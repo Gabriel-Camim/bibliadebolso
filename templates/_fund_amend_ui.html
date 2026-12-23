@@ -1,0 +1,24 @@
+{# A comparação lado a lado de um aditivo (etapa 17): o plano em vigor e o proposto. cmp vem de fund_amend.compare().
+   Usada no aditivo da equipe, na assinatura, na fila do site e na página pública "o que mudou". #}
+{% macro comparison(cmp, before='Em vigor', after='Com o aditivo', id='cmp') %}
+<div class="fam-cmp">
+  <table class="fam-tbl" aria-describedby="{{ id }}-cap">
+    <caption id="{{ id }}-cap" class="fam-vh">O que muda: {{ before|lower }} e {{ after|lower }}, lado a lado</caption>
+    <thead><tr><th scope="col">O quê</th><th scope="col">{{ before }}</th><th scope="col">{{ after }}</th></tr></thead>
+    <tbody>{% for r in cmp.rows %}
+      <tr class="{{ 'chg' if r.changed }}"><th scope="row">{{ r.label }}{% if r.changed %}<span class="fam-tag">muda</span>{% endif %}</th>
+        <td>{{ r.before }}</td><td>{% if r.changed %}<b>{{ r.after }}</b>{% else %}{{ r.after }}{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+  <table class="fam-tbl" aria-describedby="{{ id }}-icap">
+    <caption id="{{ id }}-icap" class="fam-vh">Itens do plano: {{ before|lower }} e {{ after|lower }}, lado a lado</caption>
+    <thead><tr><th scope="col">Item</th><th scope="col">{{ before }}</th><th scope="col">{{ after }}</th></tr></thead>
+    <tbody>{% for i in cmp['items'] %}
+      <tr class="{{ '' if i.change == 'igual' else 'chg' }}"><th scope="row">{{ i.n ~ '.' if i.n else '—' }}{% if i.change != 'igual' %}<span class="fam-tag">{{ {'novo': 'novo', 'tirado': 'sai do plano', 'ordem': 'mudou de lugar'}.get(i.change, 'muda: ' ~ i.change) }}</span>{% endif %}</th>
+        <td>{{ i.before or '—' }}</td><td>{% if i.change != 'igual' and i.after %}<b>{{ i.after }}</b>{% else %}{{ i.after or '—' }}{% endif %}</td></tr>
+    {% endfor %}</tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro lines(cmp) %}{% if cmp.lines %}<ul class="fam-lines">{% for line in cmp.lines %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}{% endmacro %}

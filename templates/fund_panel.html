@@ -26,7 +26,7 @@
       {% if proofs_url or contas_url %}<a href="{{ proofs_url or contas_url }}">Comprovantes{% if proofs and proofs.state == 'atrasada' %} <span class="n"><span aria-hidden="true">!</span><span class="fp-vh">, contas atrasadas</span></span>{% endif %}</a>{% endif %}
       {% if c.talk_on and public_page %}<a href="{{ path }}?aba=comentarios#oracoes">Orações e comentários{% if chat.waiting %} <span class="n"><span aria-hidden="true">{{ chat.waiting }}</span><span class="fp-vh">, {{ plural(chat.waiting, 'esperando', 'esperando') }} aprovação</span></span>{% endif %}</a>{% endif %}
       {% if shareable %}<a href="{{ url_for('fund_page.poster', cid=c.id) }}" data-no-prefetch>Cartaz</a>{% endif %}
-      {% if editor %}<a href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Editar</a>{% endif %}
+      {% if editor %}<a href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Editar</a>{% if c.status in ('agendada', 'aberta', 'pausada') %}<a href="{{ url_for('fund_amend.editor', cid=c.id) }}">Aditivo</a>{% endif %}{% endif %}
     </nav>
   </header>
 
@@ -56,8 +56,10 @@
           <span class="when">{% if t.due %}O prazo mais perto é {{ when(t.due, '%d/%m/%Y') }}. {% endif %}Quem tem a permissão de tesouraria vê os valores e responde.</span></p>
       {% elif t.kind == 'sign' %}
         <p><b>{{ t.s.label }}.</b>
-          <span class="when">{% if t.s.mine %}É a sua vez de assinar o termo da campanha.{% else %}A campanha abre depois das assinaturas.{% endif %}</span></p>
-        <div class="pn-btns"><a class="fp-btn {{ '' if t.s.mine else 'sec' }} sm" href="{{ url_for('fund_states.sign_page', cid=c.id) }}">{{ ('Ler e assinar o termo' if t.s.status == 'aguarda_responsavel' else 'Ler e confirmar o termo') if t.s.mine else 'Ver o termo' }}</a></div>
+          {% if t.s.amend %}<span class="when">{% if t.s.mine %}É a sua vez de assinar o aditivo.{% else %}O plano novo vale depois das assinaturas.{% endif %}</span></p>
+        <div class="pn-btns"><a class="fp-btn {{ '' if t.s.mine else 'sec' }} sm" href="{{ url_for('fund_amend.sign_page', cid=c.id) }}">{{ ('Ler e assinar o aditivo' if t.s.status == 'aguarda_responsavel' else 'Ler e confirmar o aditivo') if t.s.mine else 'Ver o aditivo' }}</a></div>
+          {% else %}<span class="when">{% if t.s.mine %}É a sua vez de assinar o termo da campanha.{% else %}A campanha abre depois das assinaturas.{% endif %}</span></p>
+        <div class="pn-btns"><a class="fp-btn {{ '' if t.s.mine else 'sec' }} sm" href="{{ url_for('fund_states.sign_page', cid=c.id) }}">{{ ('Ler e assinar o termo' if t.s.status == 'aguarda_responsavel' else 'Ler e confirmar o termo') if t.s.mine else 'Ver o termo' }}</a></div>{% endif %}
       {% elif t.kind == 'stripe' %}
         <p><b>{{ t.s.title }}.</b>{% if t.s.text %} {{ t.s.text }}{% endif %}
           <span class="when">{% if t.s.paused %}As contribuições estão pausadas até isso ser resolvido. {% endif %}{% if t.s.deadline %}Prazo da Stripe: {{ when(t.s.deadline, '%d/%m/%Y') }}. {% endif %}Quem resolve: o responsável pela página.</span></p>

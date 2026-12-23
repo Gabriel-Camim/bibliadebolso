@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">{% endblock %}
 {% block content %}
 {% set nxt = step + 1 if step < 7 else None %}
-{% set locked = camp.status not in ('rascunho', 'aguarda_responsavel', 'aguarda_tesouraria') %}
+{# locked e live_edit vêm de fund_campaigns.context: depois das assinaturas, as etapas 2, 3, 4 e 6 mudam na hora (etapa 17). #}
 {% set step_errors = all_errors.get(step, {}) if step in camp.done and step != 1 else {} %}
 {% set pending = steps | map('first') | reject('equalto', step) | select('in', state | dictsort | selectattr(1, 'equalto', 'erro') | map('first') | list) | list %}
 <div class="fw" data-fw data-cid="{{ camp.id }}" data-step="{{ step }}" data-rev="{{ camp.edit_rev }}">
@@ -58,7 +58,10 @@
       <p class="fw-note" data-fw-restored hidden>{{ ico('info') }}<span>Recuperamos o que você tinha digitado neste aparelho e ainda não estava no rascunho. <button type="button" class="fw-link" data-fw-discard>Descartar e ver o que está gravado</button></span></p>
       {% if camp.status in ('aguarda_responsavel', 'aguarda_tesouraria') %}<div class="fw-note warn" role="status">{{ ico('alert') }}<div><p><b>{{ camp.status|fs_state }}.</b> Mudar meta, plano, prazo, textos ou fotos desfaz o envio: a campanha volta ao rascunho e as assinaturas feitas deixam de valer.</p>
         {% if step != 7 %}<p><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}#estado">Ver onde a campanha está</a></p>{% endif %}</div></div>
-      {% elif locked %}<div class="fw-note" role="status">{{ ico('shield') }}<div><p><b>{{ camp.status|fs_state }}.</b> O assistente mostra o que foi assinado. Depois das assinaturas, meta, plano, sobra, falta e prazo só mudam por aditivo.</p>
+      {% elif live_edit %}<div class="fw-note ok" role="status">{{ ico('check') }}<div><p><b>Muda na hora; fica no histórico.</b> {% if step == 6 %}O local no mapa e as orações e comentários mudam na hora. O prazo e o que acontece ao bater a meta só mudam por aditivo.{% elif step == 2 %}O título e o resumo mudam na hora. A categoria fica como foi assinada.{% else %}A mudança aparece na página assim que você gravar.{% endif %}</p>
+        <p><a href="{{ url_for('fund_amend.changes', cid=camp.id) }}">Ver o histórico de mudanças</a></p></div></div>
+      {% elif locked %}<div class="fw-note" role="status">{{ ico('shield') }}<div><p><b>{{ camp.status|fs_state }}.</b> {% if after_sign and step == 5 %}Mudar a meta, os itens, a sobra ou a falta precisa de um aditivo, com nova assinatura de {{ resp_name or 'o responsável' }}{% if cosigner %} e da tesouraria{% endif %}. Quem contribuiu será avisado.{% else %}O assistente mostra o que foi assinado. Depois das assinaturas, meta, plano, sobra, falta e prazo só mudam por aditivo.{% endif %}</p>
+        {% if after_sign %}<p><a class="fw-btn sec sm" href="{{ url_for('fund_amend.editor', cid=camp.id) }}">{{ 'Ver o aditivo em andamento' if amend else 'Propor um aditivo' }}</a></p>{% endif %}
         {% if step != 7 %}<p><a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}#estado">Ver onde a campanha está</a></p>{% endif %}</div></div>{% endif %}
       {% if locked %}<fieldset class="fw-lock" disabled>{% endif %}
 
@@ -86,8 +89,8 @@
           <input name="title" value="{{ v.title }}" maxlength="{{ limits.title[1] }}" autocomplete="off" data-count="t-c" data-live-src="title" placeholder="Ex.: Telhado novo do templo"{{ inv(errors, 'title', 't-h') }}>
           <span class="fw-count" id="t-c" data-max="{{ limits.title[1] }}">{{ v.title|length }} de {{ limits.title[1] }}</span>
           <span class="help" id="t-h">De {{ limits.title[0] }} a {{ limits.title[1] }} letras. Diga o que será feito, não um pedido genérico.</span>{{ err(errors, 'title') }}</label>
-        <label class="fw-field"><span class="fw-lbl">Categoria</span>
-          <select name="category"{{ inv(errors, 'category') }}><option value="">Escolha</option>{% for key, name in cats %}<option value="{{ key }}"{% if v.category == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>{{ err(errors, 'category') }}</label>
+        {% if live_edit %}<fieldset class="fw-lock" disabled>{% endif %}<label class="fw-field"><span class="fw-lbl">Categoria</span>
+          <select name="category"{{ inv(errors, 'category') }}><option value="">Escolha</option>{% for key, name in cats %}<option value="{{ key }}"{% if v.category == key %} selected{% endif %}>{{ name }}</option>{% endfor %}</select>{{ err(errors, 'category') }}</label>{% if live_edit %}</fieldset>{% endif %}
         <label class="fw-field"><span class="fw-lbl">Resumo em uma frase</span>
           <textarea name="summary" maxlength="{{ limits.summary[1] }}" style="min-height:5rem" data-count="s-c" data-live-src="summary"{{ inv(errors, 'summary', 's-h') }}>{{ v.summary }}</textarea>
           <span class="fw-count" id="s-c" data-max="{{ limits.summary[1] }}">{{ v.summary|length }} de {{ limits.summary[1] }}</span>
@@ -119,6 +122,11 @@
           <textarea name="alt_{{ cp.id }}" maxlength="{{ limits.alt[1] }}" style="min-height:5.5rem" data-count="a-c"{{ inv(errors, 'alt_' ~ cp.id, 'a-h') }}>{{ cp.alt_text }}</textarea>
           <span class="fw-count" id="a-c" data-max="{{ limits.alt[1] }}">{{ cp.alt_text|length }} de {{ limits.alt[1] }}</span>
           <span class="help" id="a-h">Obrigatório. Diga o que aparece, não o que você sente. Exemplo: “Crianças sentadas no chão do salão durante a aula”.</span>{{ err(errors, 'alt_' ~ cp.id) }}</label>
+        {% if live_edit %}{# no ar, a capa nova só entra descrita: a descrição vai junto com o arquivo #}
+        <label class="fw-field"><span class="fw-lbl">Para trocar a capa: descreva a foto nova</span>
+          <textarea name="alt_nova_capa" maxlength="{{ limits.alt[1] }}" style="min-height:4.5rem" data-fw-newalt{{ inv(errors, 'alt_nova_capa', 'nc-h') }}>{{ new_cover_alt }}</textarea>
+          <span class="help" id="nc-h">Escreva primeiro, depois escolha a foto. A capa que está na página só muda quando a nova estiver descrita.</span>{{ err(errors, 'alt_nova_capa') }}</label>
+        {% endif %}
         <label class="fw-file" data-fw-upload>{{ ico('camera', 18) }}<span>Trocar a foto</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp"></label>
         {% else %}
         <div class="fw-up">
@@ -242,6 +250,7 @@
 
 {# ───────────── 6. Prazo, local e regras ───────────── #}
 {% elif step == 6 %}
+      {% if live_edit %}<fieldset class="fw-lock" disabled><p class="help">Prazo e meta mudam por aditivo: <a href="{{ url_for('fund_amend.editor', cid=camp.id) }}">propor um aditivo</a>.</p>{% endif %}
       <section class="fw-blk" aria-labelledby="h-prazo"><h2 id="h-prazo">Prazo</h2>
         <div class="fw-two">
           <label class="fw-field"><span class="fw-lbl">Começa</span><select name="start_mode" data-fw-select="start-date"><option value="aprovada"{% if v.start_mode != 'data' %} selected{% endif %}>Assim que for aprovada</option><option value="data"{% if v.start_mode == 'data' %} selected{% endif %}>Em uma data</option></select></label>
@@ -253,6 +262,7 @@
           <label class="fw-opt"><input type="radio" name="on_goal" value="continuar"{% if v.on_goal != 'encerrar' %} checked{% endif %}><span>Continuar até o prazo<small>O que passar da meta vai para a sobra declarada{% if v.surplus_plan %}: {{ v.surplus_plan|lower }}{% endif %}.</small></span></label>
           <label class="fw-opt"><input type="radio" name="on_goal" value="encerrar"{% if v.on_goal == 'encerrar' %} checked{% endif %}><span>Encerrar na hora<small>Pagamentos já começados ainda podem terminar e contam.</small></span></label></div></fieldset>
       </section>
+      {% if live_edit %}</fieldset>{% endif %}
 
       <section class="fw-blk" aria-labelledby="h-local"><h2 id="h-local">Local no mapa</h2>
         <fieldset><legend class="vh">Local no mapa</legend><div class="fw-opts">
@@ -279,13 +289,13 @@
         <label class="fw-sw" id="talk-review"{% if not v.talk_on %} data-fw-start-hidden{% endif %}><input type="checkbox" name="comments_review" value="1"{% if v.comments_review %} checked{% endif %}><span>Aprovar cada comentário antes de aparecer</span></label>
       </section>
 
-      <section class="fw-blk" aria-labelledby="h-av"><h2 id="h-av">Aviso aos seguidores</h2>
+      {% if not live_edit %}<section class="fw-blk" aria-labelledby="h-av"><h2 id="h-av">Aviso aos seguidores</h2>
         {% if pol.notify_followers %}
         <div class="fw-note ok">{{ ico('bell') }}<div><label class="fw-sw"><input type="checkbox" name="announce" value="1"{% if v.announce %} checked{% endif %}><span><b>Avisar quando a campanha abrir</b></span></label>
           <p>{% if audience == 0 %}Hoje ninguém receberia o aviso: a página ainda não tem seguidores nem membros confirmados.{% else %}{{ audience }} {{ 'pessoa recebe' if audience == 1 else 'pessoas recebem' }} um aviso no sino: quem segue a página da igreja, os membros confirmados e quem segue {{ 'você' if is_resp else 'você ou ' ~ resp_name }}. Cada pessoa recebe um aviso só.{% endif %}</p>
           <p class="help">Pela regra do site, cabe um anúncio de campanha nova por igreja a cada {{ pol.announce_cooldown_days }} dias. O número é de hoje e muda até a campanha abrir.</p></div></div>
         {% else %}<p class="fw-note">{{ ico('info') }}<span>A Bíblia de Bolso desligou por enquanto os avisos de campanha nova. A campanha aparece na página da igreja e no mapa.</span></p>{% endif %}
-      </section>
+      </section>{% endif %}
 
 {# ───────────── 7. Revisão ───────────── #}
 {% else %}
@@ -320,6 +330,9 @@
         {% if locked %}
           {% if step > 1 %}<a class="fw-btn sec" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step - 1) }}">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[step - 1] }}</a>{% else %}<span></span>{% endif %}
           {% if step < 7 %}<a class="fw-btn" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step + 1) }}">Ver: {{ step_name[nxt]|lower }}</a>{% endif %}
+        {% elif live_edit %}
+          {% if step > 1 %}<a class="fw-btn sec" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=step - 1) }}">{{ ico('back', 18) }}<span class="vh">Voltar para </span>{{ step_name[step - 1] }}</a>{% else %}<span></span>{% endif %}
+          <button class="fw-btn" name="acao" value="salvar">Gravar a mudança</button>
         {% elif step < 7 %}
           {% set total_missing = (step_errors|length) + (pending|length) %}
           {% if step_errors %}<p class="help" role="status">Corrija {{ step_errors|length }} ponto{{ 's' if step_errors|length > 1 }} desta etapa para enviar a campanha. Você pode seguir e voltar depois.</p>

@@ -32,6 +32,9 @@
     </li>
   {% endfor %}</ol>
   {% endif %}
+  {% if amends %}<section class="fa-box fa-stack" aria-labelledby="h-ad" style="gap:.75rem"><h2 id="h-ad">Aditivos para analisar</h2>
+    <p class="help">Mudança de meta, itens, sobra, falta ou prazo de uma campanha no ar, já assinada pela igreja. Até a sua decisão, a campanha continua com o plano anterior.</p>
+    <ul class="fq-sig">{% for a in amends %}<li><b><a href="{{ url_for('fund_amend.admin_review', aid=a.id) }}">{{ a.title }}</a></b><small>{{ a.g_name }} · na fila desde {{ when(a.status_at) }} · {{ a.reason }}</small></li>{% endfor %}</ul></section>{% endif %}
   {% if recent %}<section class="fa-box"><h2>Decisões recentes</h2>
     <ul class="fq-sig" style="margin-top:.75rem">{% for d in recent %}<li><b>{{ 'Aprovada' if d.approved else 'Devolvida' }}: {{ d.title }}</b><small>{{ d.when }}{% if d.reason %} · {{ d.reason }}{% endif %}</small></li>{% endfor %}</ul></section>{% endif %}
 

@@ -124,7 +124,8 @@ def _date(iso):
 # ───────── as regras da campanha (congeladas no termo)
 def rules(db, camp):
     """{deadline (date ou None), min_pct, grace_days}. Prazo e mínimo da fotografia assinada; tolerância da política que a
-    campanha guardou. Sem revisão (nunca enviada), a política em vigor."""
+    campanha guardou. Sem revisão (nunca enviada), a política em vigor. Depois do encerramento, o prazo conta do dia em que
+    a campanha encerrou (proof_due, gravado por fund_close)."""
     pol = (fundraising.policy_version(db, camp["policy_version_id"]) if camp.get("policy_version_id") else None) or fundraising.policy(db)
     snap = None
     if camp.get("revision"):
@@ -132,6 +133,8 @@ def rules(db, camp):
                                     json_extract(snapshot_json, '$.politica.minimo_comprovado_pct') AS pct
                              FROM fund_revisions WHERE campaign_id=? AND revision=?""", (camp["id"], camp["revision"])).fetchone()
     deadline = _date(snap["until"]) if snap and snap["until"] else fcamp.proof_until(camp, pol)
+    if camp.get("proof_due"):          # etapa 17: encerrada, o prazo conta do dia do encerramento (fund_close)
+        deadline = _date(camp["proof_due"]) or deadline
     pct = int(snap["pct"]) if snap and snap["pct"] is not None else int(pol["proof_min_pct"])
     return {"deadline": deadline, "min_pct": pct, "grace_days": int(pol.get("late_grace_days") or 0)}
 
@@ -534,7 +537,7 @@ def _due(db, horizon, after, limit, upto=None):
     top = " AND c.id<=?" if upto is not None else ""
     return db.execute(f"""SELECT c.* FROM fund_campaigns c JOIN fund_revisions r ON r.campaign_id=c.id AND r.revision=c.revision
                           WHERE c.status IN ({','.join('?' * len(DUE_STATES))})
-                          AND (c.status='encerrada' OR json_extract(r.snapshot_json, '$.regras.contas_ate') <= ?)
+                          AND (c.status='encerrada' OR COALESCE(NULLIF(c.proof_due,''), json_extract(r.snapshot_json, '$.regras.contas_ate')) <= ?)
                           AND c.id>?{top} ORDER BY c.id LIMIT ?""",
                       (*DUE_STATES, horizon, after, *([upto] if upto is not None else []), limit)).fetchall()
 
@@ -583,7 +586,8 @@ def state_text(camp, s):
         return ("ok", f"Contas apresentadas em {at}: {n} {'comprovante cobre' if n == 1 else 'comprovantes cobrem'} {s['pct']}% do que "
                       "chegou à igreja.")
     if s["state"] == "atrasada":
-        end = _date(camp["ends_on"])
+        import fund_close
+        end = fund_close.closed_day(camp) or _date(camp["ends_on"])
         until = f" recebidos até {end:%d/%m/%Y}" if end else ""
         return ("bad", f"A igreja ainda não apresentou comprovantes de {money(s['missing'], True)}{until}. "
                        f"O prazo era {s['deadline']:%d/%m/%Y}.")
@@ -595,8 +599,10 @@ def state_text(camp, s):
         return ("info", "Contas parciais. A campanha está aberta" + (f" até {end:%d/%m/%Y}" if end else "") +
                 f", e a igreja tem até {s['deadline']:%d/%m/%Y} para comprovar {min_text}.")
     if camp["status"] == "encerrada":
-        return ("info", f"A campanha encerrou em {fund_page._when(camp['status_at'])}. A igreja tem até {s['deadline']:%d/%m/%Y} "
-                        f"para comprovar {min_text}.")
+        import fund_close
+        day = fund_close.closed_day(camp)
+        when = f" em {day:%d/%m/%Y}" if day else ""
+        return ("info", f"A campanha encerrou{when}. A igreja tem até {s['deadline']:%d/%m/%Y} para comprovar {min_text}.")
     return None
 
 
@@ -696,7 +702,16 @@ def context(db, camp, team, user):
                 can_send=can_send(db, camp, user), fee_text=fundraising.pct_text(camp["fee_bps"]) if camp["fee_bps"] is not None else "",
                 count_text=fund_page.count_text(led["n_kept"]), indexable=camp["status"] in PUBLIC_STATES and not camp["g_hidden"],
                 share=fund_page.share_item(camp, fund_page.progress([], camp["goal_cents"], 0, led["kept"], led["n_kept"])),
-                church=church_of(camp["g_name"]))
+                church=church_of(camp["g_name"]), outcome=_outcome(db, camp))
+
+
+def _outcome(db, camp):
+    """Etapa 17: a sobra e a falta pelo termo, depois do encerramento (fund_close). None com a campanha no ar."""
+    if camp["status"] not in ("encerrada", "concluida"):
+        return None
+    import fund_close
+    out = fund_close.outcome(db, camp)
+    return dict(out, text=fund_close.outcome_text(out))
 
 
 @bp.get("/campanhas/<int:cid>/contas")
@@ -917,7 +932,7 @@ def late_count(db):
 def _admin_rows(db, only_late=False):
     out = []
     today = _today()
-    late_sql = " AND json_extract(r.snapshot_json, '$.regras.contas_ate') < ?" if only_late else ""
+    late_sql = " AND COALESCE(NULLIF(c.proof_due,''), json_extract(r.snapshot_json, '$.regras.contas_ate')) < ?" if only_late else ""
     for r in db.execute(f"""SELECT c.*, g.name AS g_name, g.slug AS g_slug FROM fund_campaigns c JOIN groups g ON g.id=c.group_id
                             JOIN fund_revisions r ON r.campaign_id=c.id AND r.revision=c.revision
                             WHERE c.status IN ({','.join('?' * len(DUE_STATES))}) AND c.revision>0{late_sql} ORDER BY c.id""",

@@ -25,10 +25,10 @@
 {% endmacro %}
 
 {% macro actions(st, camp, p='fw') %}
-  {% if st.actions %}
+  {% set acts = st.actions | map('first') | list %}
+  {% if acts | reject('equalto', 'encerrar') | list %}
   <form method="post" action="{{ url_for('fund_states.change_state', cid=camp.id) }}" class="fst-acts">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="revisao" value="{{ camp.revision }}">
-    {% set acts = st.actions | map('first') | list %}
     {% if 'pausar' in acts %}<label>Motivo da pausa, que aparece na página (opcional)<input type="text" name="reason" maxlength="200" placeholder="Ex.: conferindo os orçamentos com o fornecedor"></label>{% endif %}
     <div class="row">
       {% for action, label in st.actions %}
@@ -39,5 +39,15 @@
       {% endfor %}
     </div>
   </form>
+  {% endif %}
+  {% if 'encerrar' in acts %}{# etapa 17: encerrar antes do prazo, com motivo que aparece na página #}
+  <details class="fst-close" id="encerrar"><summary>Encerrar a campanha antes do prazo</summary>
+    <form method="post" action="{{ url_for('fund_states.change_state', cid=camp.id) }}" class="fst-acts">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="revisao" value="{{ camp.revision }}">
+      <label>Por que encerrar agora (aparece na página da campanha)<textarea name="reason" rows="3" minlength="10" maxlength="300" required placeholder="Ex.: o telhado foi pago com uma doação da associação do bairro."></textarea></label>
+      <p class="help">As contribuições param na hora. Pagamentos que já começaram ainda podem terminar e contam. O que entrou segue o termo: o que passar da meta vai para a sobra declarada; abaixo da meta, vai para o destino de “se não alcançarmos”. O prazo das contas começa a contar hoje, e o responsável pela página recebe um e-mail.</p>
+      <div class="row"><button class="{{ p }}-btn danger sm" name="acao" value="encerrar" data-confirm="Encerrar a campanha agora? Ela não reabre.">Encerrar a campanha</button></div>
+    </form>
+  </details>
   {% endif %}
 {% endmacro %}

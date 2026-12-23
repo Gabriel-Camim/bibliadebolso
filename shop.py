@@ -1793,6 +1793,11 @@ def scheduled_tasks():
         result["moderacao"] = fund_moderation.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha na moderação das campanhas.")
+    try:                                    # encerramento das campanhas: prazo vencido e meta batida com "encerrar" (etapa 17).
+        import fund_close                   # Antes das contribuições, que expiram as sessões das que encerraram.
+        result["encerramentos"] = fund_close.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao encerrar as campanhas.")
     try:                                    # contribuições: sessões de campanhas que pararam de receber e recibos atrasados
         import fund_give
         result["contribuicoes"] = fund_give.tick(get_db())

@@ -100,7 +100,7 @@
       {% if mode != 'limited' %}
       <section class="fp-sec" id="plano" aria-labelledby="plan-h">
         <header><h2 id="plan-h">Para onde vai o dinheiro</h2>
-          <p>Plano {{ 'assinado pela igreja ao abrir a campanha' if term and term.people else 'que a igreja vai assinar' }}.{% if live %} Cada nota fiscal vai aparecer ligada ao item.{% endif %}</p></header>
+          <p>Plano {{ ('alterado por aditivo assinado pela igreja' if term.kind == 'aditivo' else 'assinado pela igreja ao abrir a campanha') if term and term.people else 'que a igreja vai assinar' }}.{% if live %} Cada nota fiscal vai aparecer ligada ao item.{% endif %}</p></header>
         <ol class="fp-plan">
           {% for it in items %}<li><div class="h"><b>{{ it.label }}</b><span class="num">{{ money(it.planned_cents, True) if it.planned_cents else '—' }}</span></div>
             {% if it.detail %}<p class="d">{{ it.detail }}</p>{% endif %}
@@ -112,7 +112,7 @@
           <p><b>Se sobrar dinheiro:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }}</p>
           <p><b>Se não alcançarmos a meta:</b> {{ shortfall }}</p>
           {% if proof_until %}<p><b>Prestação de contas:</b> até {{ proof_until.strftime('%d/%m/%Y') }}, com as notas fiscais nesta página.{% if proofs %} <a href="{{ proofs.url }}">Prestação de contas e planilha</a>{% endif %}</p>{% endif %}
-          {% if live %}<p class="help">Nenhuma mudança no plano desde a abertura.</p>{% endif %}
+          {% if live %}{% set nch = fund_amend_counts(c.id) %}<p class="help">{% if nch.aditivo or nch.livre %}<a href="{{ path }}/mudancas">Histórico de mudanças</a> ({% if nch.aditivo %}{{ nch.aditivo }} {{ 'aditivo' if nch.aditivo == 1 else 'aditivos' }} ao plano{% if nch.livre %}, {% endif %}{% endif %}{% if nch.livre %}{{ nch.livre }} {{ 'mudança' if nch.livre == 1 else 'mudanças' }} de texto ou fotos{% endif %}){% else %}Histórico de mudanças: nenhuma desde a abertura.{% endif %}</p>{% endif %}
         </div>
       </section>
 

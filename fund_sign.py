@@ -862,6 +862,8 @@ def doc_title(db, row):
     if row["kind"] == "adesao":
         return f"Termo de adesão {of_church(church)}" if church else "Termo de adesão"
     title = (snap.get("campanha") or {}).get("titulo")
+    if row["kind"] == "aditivo":          # etapa 17: o termo da campanha assinado de novo com o plano do aditivo
+        return f"Aditivo ao termo da campanha {title}" if title else "Aditivo ao termo da campanha"
     return f"Termo da campanha {title}" if title else "Termo da campanha"
 
 
@@ -1150,7 +1152,7 @@ def adhesion_text(slug):
 def manifest(db, row):
     snap = json.loads(row["snapshot_json"])
     via = AUTH_NAMES.get(row["auth_method"], "conta")
-    return {"title": doc_title(db, row), "kind": KINDS.get(row["kind"], row["kind"]), "number": row["contract_number"],
+    return {"title": doc_title(db, row), "kind": dict(KINDS, aditivo="Aditivo ao termo da campanha").get(row["kind"], row["kind"]), "number": row["contract_number"],
             "revision": row["revision"], "doc_sha": row["doc_sha256"], "snap_sha": row["snapshot_sha256"],
             "name": row["full_name"], "role": row["role_title"], "cpf": cpf_masked(row["cpf_last3"]),
             "representation": dict(REPRESENTATION).get(row["representation"], row["representation"]),

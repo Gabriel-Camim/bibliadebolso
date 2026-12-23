@@ -26,9 +26,13 @@ campanha_comentario_aprovar para a equipe, campanha_mencao para quem foi mencion
 Etapa 14 (fund_proofs): campanha_contas agrupado por campanha e dia para quem contribuiu, campanha_contas_prazo para a
 tesouraria (15 e 3 dias antes, no dia e atrasada).
 
-O que fica para depois (PENDING, abaixo): novidade com "avisar" (não há novidades ainda: fund_page.updates() devolve
-lista vazia), encerramento e aditivo. A pausa automática, a suspensão e a retirada (etapa 16) são gravadas por
-fund_moderation; o texto delas está aqui.
+Etapa 16 (fund_moderation): a pausa automática, a suspensão e a retirada; o texto delas está aqui.
+
+Etapa 17: campanha_encerrada (closed(), na transação que encerrou: quem acompanha e a equipe, com o valor) e campanha_aditivo
+(amended(), na transação que pôs o aditivo em vigor: quem contribuiu com conta, com o link para "o que mudou").
+
+O que fica para depois (PENDING, abaixo): só a novidade com "avisar" (não há novidades ainda: fund_page.updates() devolve
+lista vazia).
 """
 import time
 from datetime import timedelta
@@ -48,12 +52,12 @@ FINAL_BATCH = 200          # campanhas por rodada do agendador; as já tratadas 
 DIGEST_HOUR = 7          # o resumo de ontem sai a partir das 7:00 de Brasília
 SOURCES = ("marcou", "doou", "orou")
 
-# O que a tabela 10.2 pede e ainda depende de etapas futuras: tipo → (etapa, gatilho). Nada disto é emitido agora.
+# O que a tabela 10.2 pede e ainda não é emitido: tipo → (etapa, gatilho). Nada disto sai agora. Depois da etapa 17 (a última
+# do plano), fica só a novidade: as novidades não estão em nenhuma das 17 etapas da seção 14 (a página tem o lugar, mas
+# fund_page.updates() devolve lista vazia). As etapas 18 (campanhas mensais) e 19 (informe anual) não pedem aviso novo.
 PENDING = {
     "campanha_novidade": (10, "novidade com “avisar”, no máximo update_notify_per_week por semana, para quem acompanha. "
-                              "Falta a tela de novidades (fund_page.updates() ainda devolve lista vazia)."),
-    "campanha_encerrada": (17, "→ encerrada, para quem acompanha e a equipe"),
-    "campanha_aditivo": (17, "aditivo assinado, para quem contribuiu"),
+                              "Falta a tela de novidades, que nenhuma etapa do plano entregou (fund_page.updates() devolve lista vazia)."),
 }
 
 # Texto de cada aviso no sino, na página de avisos e no e-mail. {camp}, {church} e {who} saem em negrito no sino.
@@ -70,6 +74,9 @@ TEXT = {
     "campanha_marco_50": "A campanha {camp} chegou a 50% da meta.",
     "campanha_marco_75": "A campanha {camp} chegou a 75% da meta.",
     "campanha_reta_final": "Faltam 3 dias para o fim da campanha {camp}.",
+    # etapa 17 (fund_close, fund_amend): o valor do encerramento e o número do aditivo vêm do fund_notice_log (ref2)
+    "campanha_encerrada": "A campanha {camp} foi encerrada com {amount}.",
+    "campanha_aditivo": "{a_church} alterou o plano de uso da campanha {camp}. Veja o que mudou.",
     "campanha_contribuicoes": "Ontem a campanha {camp} recebeu {count} ({amount}).",
     # etapa 11: orações e comentários (fund_talk). campanha_oracao é uma linha por campanha por dia; o texto muda com
     # o número de pessoas (ALT, abaixo).
@@ -109,6 +116,7 @@ ALT = {
     ("campanha_contas_prazo", "contas15"): "Faltam 15 dias para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
     ("campanha_contas_prazo", "contas3"): "Faltam 3 dias para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
     ("campanha_contas_prazo", "contas0"): "Hoje é o último dia para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
+    ("campanha_encerrada", "sem_valor"): "A campanha {camp} foi encerrada.",
     ("campanha_contas_prazo", "contas_atrasada"): "As contas da campanha {camp} estão atrasadas: {amount} sem comprovante. "
                                                   "Sem elas, a igreja não envia campanha nova.",
 }
@@ -124,7 +132,8 @@ ICON = {"campanha_contestacao": "shield", "campanha_reembolso_pedido": "shield",
         "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "arrecadacao_saque": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
         "campanha_contribuicoes": "heart", "campanha_reta_final": "clock", "campanha_comentario": "chat",
         "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat", "campanha_contas": "check", "campanha_contas_prazo": "clock",
-        "campanha_pausa_auto": "shield", "campanha_suspensa": "shield", "campanha_retirada": "shield"}
+        "campanha_pausa_auto": "shield", "campanha_suspensa": "shield", "campanha_retirada": "shield",
+        "campanha_encerrada": "check", "campanha_aditivo": "shield"}
 
 
 def init(db):
@@ -230,13 +239,13 @@ def _filter_args(owner, creator, skip):
     return [age_cutoff(), owner, creator, owner, creator, *skip]
 
 
-def _bulk(db, camp, kind, source_sql, source_args, skip, now):
+def _bulk(db, camp, kind, source_sql, source_args, skip, now, ref2=None):
     """Um INSERT ... SELECT DISTINCT para todos de source_sql (uma coluna uid), com os filtros. Devolve os ids avisados."""
     owner, creator = _owners(db, camp)
     skip = sorted({owner, creator, *skip} - {0})
-    db.execute(f"""INSERT INTO notifications(user_id,kind,actor_id,ref,created)
-                   SELECT DISTINCT x.uid, ?, NULL, ?, ? FROM ({source_sql}) x {_filters(skip)}""",
-               (kind, camp["id"], now, *source_args, *_filter_args(owner, creator, skip)))
+    db.execute(f"""INSERT INTO notifications(user_id,kind,actor_id,ref,ref2,created)
+                   SELECT DISTINCT x.uid, ?, NULL, ?, ?, ? FROM ({source_sql}) x {_filters(skip)}""",
+               (kind, camp["id"], ref2, now, *source_args, *_filter_args(owner, creator, skip)))
     told = [r["user_id"] for r in db.execute("SELECT user_id FROM notifications WHERE kind=? AND ref=? AND created=?", (kind, camp["id"], now))]
     _forget(told)
     return told
@@ -339,12 +348,16 @@ def after_paid(db, row, now=None):
     if raised >= camp["goal_cents"]:
         for m in MARKS:                      # a meta fecha os marcos que ficaram para trás
             _once(db, camp, f"marco{m}", now)
+        out = None
         if _once(db, camp, "meta", now):
             crew = team(db, camp)
             _bulk(db, camp, "campanha_meta", FOLLOWERS_SQL, [camp["id"]], crew, now)
             _notify_each(db, crew, "campanha_meta", camp["id"], now=now)
-            return "meta"
-        return None
+            out = "meta"
+        if camp["on_goal"] == "encerrar":    # etapa 17: "encerrar ao bater a meta", na mesma transação da contribuição que passou dela
+            import fund_close
+            fund_close.close_on_goal(db, camp, now)
+        return out
     if not reached:
         return None
     top = reached[-1]
@@ -355,6 +368,48 @@ def after_paid(db, row, now=None):
         _notify_each(db, team(db, camp), f"campanha_marco_{top}", camp["id"], now=now)
         return f"marco{top}"
     return None
+
+
+# ───────── encerramento e aditivo (etapa 17, dentro da transação de quem chama)
+def _log_id(db, camp, key):
+    return db.execute("SELECT id FROM fund_notice_log WHERE campaign_id=? AND key=?", (camp["id"], key)).fetchone()["id"]
+
+
+def closed(db, camp, cents, now=None):
+    """campanha_encerrada: quem acompanha e a equipe com arrecadação, uma vez (fund_notice_log 'encerrada', com o valor do
+    encerramento, que o texto lê por ref2). Devolve quantas pessoas foram avisadas (None se já tinha sido feito)."""
+    now = now or _now()
+    if not _once(db, camp, "encerrada", now, cents=max(0, cents or 0)):
+        return None
+    log = _log_id(db, camp, "encerrada")
+    crew = team(db, camp)
+    told = _bulk(db, camp, "campanha_encerrada", FOLLOWERS_SQL, [camp["id"]], crew, now, ref2=log)
+    _notify_each(db, crew, "campanha_encerrada", camp["id"], ref2=log, now=now)
+    db.execute("UPDATE fund_notice_log SET people=? WHERE id=?", (len(told) + len(crew), log))
+    return len(told) + len(crew)
+
+
+CONTRIBUTORS_SQL = """SELECT DISTINCT user_id AS uid FROM fund_donations WHERE campaign_id=? AND livemode=? AND user_id IS NOT NULL
+                      AND status IN ('paid','refunded')"""
+
+
+def amended(db, camp, number, now=None):
+    """campanha_aditivo: para quem contribuiu com conta (mesmo quem deixou de acompanhar: o aditivo muda o uso do dinheiro
+    que a pessoa deu), uma vez por aditivo (fund_notice_log 'aditivo:N', que o link para "o que mudou" lê por ref2).
+    Conta ativa e sem a equipe; quem contribuiu tem 18 anos ou mais, então a regra de idade do sino não se aplica aqui.
+    Devolve os ids avisados (None se já tinha sido feito)."""
+    import fund_give
+    now = now or _now()
+    key = f"aditivo:{number}"
+    if not _once(db, camp, key, now):
+        return None
+    log = _log_id(db, camp, key)
+    crew = set(team(db, camp))
+    ids = [r["uid"] for r in db.execute(f"SELECT x.uid FROM ({CONTRIBUTORS_SQL}) x JOIN users u ON u.id=x.uid AND u.disabled=0",
+                                        (camp["id"], fund_give.live())) if r["uid"] not in crew]
+    _notify_each(db, ids, "campanha_aditivo", camp["id"], ref2=log, now=now)
+    db.execute("UPDATE fund_notice_log SET people=? WHERE id=?", (len(ids), log))
+    return ids
 
 
 # ───────── orações e comentários (etapa 11, chamado por fund_talk dentro da transação da gravação)
@@ -492,6 +547,8 @@ def parts(n):
         template = ALT.get((kind, n.get("digest_key")), template)
     elif kind == "campanha_pausa_auto":
         template = PAUSE_ALT.get(n.get("ref2"), template)
+    elif kind == "campanha_encerrada" and not n.get("digest_cents"):
+        template = ALT[(kind, "sem_valor")]
     out = []
     for chunk in _split(template):
         if chunk.startswith("{") and chunk.endswith("}"):
@@ -547,6 +604,9 @@ def href(n):
         return url_for("fund_panel.panel", cid=ref)
     if kind == "campanha_oracao":
         return url_for("fund_page.page", cid=ref, _anchor="oracoes")
+    if kind == "campanha_aditivo":
+        number = (n.get("digest_key") or "").partition(":")[2]
+        return url_for("fund_amend.changes", cid=ref, _anchor=f"aditivo-{number}" if number.isdigit() else "aditivos")
     if kind in TALK_KINDS:
         return url_for("fund_page.page", cid=ref, aba="comentarios", _anchor="comentarios")
     return url_for("fund_page.page", cid=ref)
@@ -572,6 +632,8 @@ def link_text(n):
         return "ver as contas"
     if kind == "campanha_contas_prazo":
         return "enviar os comprovantes"
+    if kind == "campanha_aditivo":
+        return "ver o que mudou"
     if kind == "campanha_comentario_aprovar":
         return "aprovar"
     if kind in TALK_KINDS:
