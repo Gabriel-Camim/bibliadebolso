@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Painel da campanha (etapa 13), segue final/painel.html: o que precisa de você primeiro, depois o ritmo, os números, o
+   dinheiro com a conta fechando, os gráficos (SVG e HTML puros), o plano de uso e as pessoas. Quem tem só arrecadação não
+   vê quem contribuiu nem valor individual; a tesouraria vê as últimas contribuições e baixa a planilha. Contagens de
+   contribuições abaixo de 5 aparecem como "menos de 5". #}
+{% set c = camp %}
+{% block title %}Painel · {{ c.title }} · Bíblia de Bolso{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_panel.css') }}">{% endblock %}
+{% macro minus(cents) %}{% if cents %}− {{ money(cents) }}{% else %}{{ money(0) }}{% endif %}{% endmacro %}
+{% macro later() %}<span class="pn-later">Aparece depois da primeira conciliação</span>{% endmacro %}
+{% block content %}
+{% set public_page = c.status in ('aberta', 'pausada', 'encerrada', 'concluida') %}
+<div class="fp pn">
+  <a class="fp-crumb" href="{{ home_url }}#campanhas">{{ ico('back') }}Campanhas da {{ c.g_name }}</a>
+  <header class="pn-head">
+    <h1>{{ c.title }}</h1>
+    <p class="pn-status"><span><b class="pn-st {{ c.status }}">{{ state_label }}</b>{% if c.published_at %} desde {{ when(c.published_at, '%d/%m/%Y') }}{% endif %}</span>
+      {% if left and c.status in ('aberta', 'pausada') %}<span>{{ left }}{% if until %}, {{ until }}{% endif %}</span>{% endif %}
+      {% if c.status not in ('cancelada',) %}<a href="{{ path }}">{{ 'Ver a página pública' if public_page else 'Ver a prévia da página' }}</a>{% endif %}</p>
+    <nav class="pn-tabs" aria-label="Painel da campanha">
+      <a href="{{ url_for('fund_panel.panel', cid=c.id) }}" aria-current="page">Visão geral</a>
+      {% if treasury %}<a href="{{ url_for('fund_refunds.treasury', cid=c.id) }}">Contribuições</a>{% endif %}
+      {% if c.talk_on and public_page %}<a href="{{ path }}?aba=comentarios#oracoes">Orações e comentários{% if chat.waiting %} <span class="n"><span aria-hidden="true">{{ chat.waiting }}</span><span class="fp-vh">, {{ plural(chat.waiting, 'esperando', 'esperando') }} aprovação</span></span>{% endif %}</a>{% endif %}
+      {% if shareable %}<a href="{{ url_for('fund_page.poster', cid=c.id) }}" data-no-prefetch>Cartaz</a>{% endif %}
+      {% if editor %}<a href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Editar</a>{% endif %}
+    </nav>
+  </header>
+
+  {% if test_note %}<p class="fp-note" role="note">{{ ico('info') }}<span>{{ test_note }}</span></p>{% endif %}
+
+  <section class="pn-sec" id="precisa" aria-labelledby="todo-h">
+    <h2 id="todo-h">O que precisa de você</h2>
+    {% if todo %}<ul class="pn-todo">
+      {% for t in todo %}<li class="{{ t.tone }}">
+      {% if t.kind == 'dispute' %}{% set a = t.a %}
+        <p><b>{{ 'Consulta do banco' if a.status.startswith('warning') else 'Contestação' }} de {{ money(a.gross) }}</b> num pagamento com {{ 'Pix' if a.method == 'pix' else 'cartão' }} de {{ when(a.paid_at, '%d/%m') }}.{% if a.amount %} O valor já saiu do saldo da igreja até a decisão.{% endif %}
+          {% if a.charge_mode == 'destino' %}<span class="when">Nesta campanha a cobrança passa pela conta da Bíblia de Bolso, que responde à contestação na Stripe e avisa a igreja.</span>
+          {% else %}<span class="when">{% if a.due_by %}Responda na Stripe até {{ when(a.due_by, '%d/%m/%Y') }}. {% endif %}Sem resposta, a igreja perde a contestação.</span>{% endif %}</p>
+        {% if a.charge_mode != 'destino' and treasury %}<div class="pn-btns"><a class="fp-btn sm" href="{{ dashboard_url(a, live) }}" rel="noopener">Responder na Stripe</a></div>{% endif %}
+      {% elif t.kind == 'request' %}{% set r = t.r %}
+        <p><b>Pedido de reembolso de {{ money(r.left_cents) }}:</b> “{{ r.reason }}”
+          <span class="when">Chegou em {{ when(r.created) }}. {% if t.late %}O prazo acabou em {{ when(r.due_at, '%d/%m') }}; o pedido já está com a Bíblia de Bolso, mas a igreja ainda pode responder.{% else %}Responda até {{ when(r.due_at, '%d/%m') }}; depois disso o pedido vai para a Bíblia de Bolso.{% endif %}</span></p>
+        {% if treasury %}<div class="pn-btns">
+          {% if r.left_cents %}<form method="post" action="{{ url_for('fund_refunds.church_decide', cid=c.id, rid=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="aceitar">
+            <button class="fp-btn sec sm" data-confirm="Reembolsar {{ money(r.left_cents) }} para quem contribuiu? Não dá para desfazer.">Reembolsar {{ money(r.left_cents) }}</button></form>{% endif %}
+          <a class="fp-btn quiet sm" href="{{ url_for('fund_refunds.treasury', cid=c.id) }}#pedido-{{ r.id }}">Recusar com motivo</a></div>
+        {% elif role == 'dono_site' and t.late %}<div class="pn-btns"><a class="fp-btn sec sm" href="{{ url_for('fund_refunds.admin_refunds') }}">Abrir os pedidos sem resposta</a></div>{% endif %}
+      {% elif t.kind == 'money_team' %}
+        <p><b>A tesouraria tem {{ t.what }} para responder.</b>
+          <span class="when">{% if t.due %}O prazo mais perto é {{ when(t.due, '%d/%m/%Y') }}. {% endif %}Quem tem a permissão de tesouraria vê os valores e responde.</span></p>
+      {% elif t.kind == 'sign' %}
+        <p><b>{{ t.s.label }}.</b>
+          <span class="when">{% if t.s.mine %}É a sua vez de assinar o termo da campanha.{% else %}A campanha abre depois das assinaturas.{% endif %}</span></p>
+        <div class="pn-btns"><a class="fp-btn {{ '' if t.s.mine else 'sec' }} sm" href="{{ url_for('fund_states.sign_page', cid=c.id) }}">{{ ('Ler e assinar o termo' if t.s.status == 'aguarda_responsavel' else 'Ler e confirmar o termo') if t.s.mine else 'Ver o termo' }}</a></div>
+      {% elif t.kind == 'stripe' %}
+        <p><b>{{ t.s.title }}.</b>{% if t.s.text %} {{ t.s.text }}{% endif %}
+          <span class="when">{% if t.s.paused %}As contribuições estão pausadas até isso ser resolvido. {% endif %}{% if t.s.deadline %}Prazo da Stripe: {{ when(t.s.deadline, '%d/%m/%Y') }}. {% endif %}Quem resolve: o responsável pela página.</span></p>
+        <div class="pn-btns"><a class="fp-btn sm" href="{{ home_url }}#stripe">Ver o cadastro na Stripe</a></div>
+      {% elif t.kind == 'comments' %}
+        <p><b>{{ plural(t.n, 'comentário esperando', 'comentários esperando') }} aprovação.</b>
+          {% if t.first %}<span class="when">O mais antigo é de {{ when(t.first) }}.</span>{% endif %}</p>
+        <div class="pn-btns"><a class="fp-btn sec sm" href="{{ path }}?aba=comentarios#comentarios">Ver os comentários</a></div>
+      {% elif t.kind == 'reported' %}
+        <p><b>{{ plural(t.n, 'oração denunciada', 'orações denunciadas') if t.what == 'prayer' else plural(t.n, 'comentário denunciado', 'comentários denunciados') }}.</b>
+          <span class="when">Com 3 denúncias, sai do ar sozinho até a equipe decidir.</span></p>
+        {% if t.href %}<div class="pn-btns"><a class="fp-btn sec sm" href="{{ t.href }}">{{ 'Ver a oração' if t.what == 'prayer' else 'Ver o comentário' }}</a></div>{% endif %}
+      {% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="fp-note ok">{{ ico('check', 18) }}<span>Tudo em dia. Nenhuma contestação, pedido ou prazo perto.</span></p>{% endif %}
+    {% if stripe_ok and todo %}<p class="pn-ok">{{ ico('check', 18) }}Cadastro da igreja na Stripe sem pendências.</p>{% endif %}
+  </section>
+
+  <section class="pn-sec" aria-labelledby="ritmo-h"><h2 id="ritmo-h" class="fp-vh">Ritmo</h2>
+    {% if led.n == 0 %}
+      <p class="pn-finding">Ainda não houve contribuições.{% if shareable %} Compartilhe o cartaz no próximo culto.{% endif %}</p>
+    {% elif rhythm %}<p class="pn-finding">{{ rhythm.text }}</p>{% if rhythm.help %}<p class="help">{{ rhythm.help }}</p>{% endif %}{% endif %}
+    {% if shareable %}<div class="pn-btns">
+      <a class="fp-btn{{ ' sec' if led.n }}" href="{{ url_for('fund_page.poster', cid=c.id) }}" data-no-prefetch>{{ ico('printer') }}{{ 'Baixar o cartaz' if led.n == 0 else 'Cartaz para o culto' }}</a>
+      <button class="fp-btn sec" type="button" data-share-sheet data-tag-source data-kind="Campanha" data-url="{{ path }}" data-title="{{ share.title }}" data-text="{{ share.text }}" data-message="{{ share.message }}">{{ ico('share') }}Compartilhar</button>
+      <a class="fp-btn sec" href="{{ path }}">{{ ico('eye') }}Ver como quem contribui</a></div>{% endif %}
+    <dl class="pn-nums">
+      <div><dt>Recebido</dt><dd class="num">{{ money(led.kept, True) }}</dd><small>{{ contributions_text(led.n_kept) if not treasury else plural(led.n_kept, 'contribuição', 'contribuições') }}</small></div>
+      <div><dt>Depois da taxa do site</dt><dd class="num">{{ money(led.after_fee) }}</dd><small>antes das tarifas da Stripe</small></div>
+      <div><dt>Contribuição típica</dt>{% if typical %}<dd class="num">{{ money(typical.median, True) }}</dd><small>mediana · média {{ money(typical.mean, True) }}</small>
+        {% else %}<dd class="pn-dash">—</dd><small>aparece com 5 contribuições ou mais</small>{% endif %}</div>
+      <div><dt>Devolvido</dt><dd class="num">{{ money(led.refunded + led.disputed, True) }}</dd><small>{% if treasury %}{{ plural(led.n_refunded, 'reembolso', 'reembolsos') }} · {{ plural(led.n_disputed, 'contestação', 'contestações') }}{% else %}reembolsos e contestações{% endif %}</small></div>
+    </dl>
+  </section>
+
+  <div class="pn-grid">
+    <section class="pn-box wide" id="dinheiro" aria-labelledby="mo-h">
+      <h2 id="mo-h">Dinheiro<small>A conta das contribuições confirmadas. A conciliação com o extrato da Stripe ainda não existe.</small></h2>
+      <div class="pn-ledger">
+        <div><span>Pagamentos confirmados{% if treasury %} ({{ led.n }}){% endif %}</span><span class="num">{{ money(led.gross) }}</span></div>
+        <div class="sub"><span>Reembolsado{% if treasury %} ({{ led.n_refunded }}){% endif %}</span><span class="num">{{ minus(led.refunded) }}</span></div>
+        <div class="sub"><span>Contestações abertas ou perdidas{% if treasury %} ({{ led.n_disputed }}){% endif %}</span><span class="num">{{ minus(led.disputed) }}</span></div>
+        <div class="tot"><span>Recebido pela campanha{% if treasury %} ({{ led.n_kept }}){% endif %}</span><span class="num">{{ money(led.kept) }}</span></div>
+        <div class="sub"><span>Taxa da Bíblia de Bolso{% if fee_text %} ({{ fee_text }}){% endif %}{% if led.fee_back %}, já sem {{ money(led.fee_back) }} devolvidos{% endif %}</span><span class="num">{{ minus(led.fee_kept) }}</span></div>
+        <div class="sub"><span>Tarifas da Stripe</span>{{ later() }}</div>
+        <div class="tot big"><span>Depois da taxa do site</span><span class="num">{{ money(led.after_fee) }}</span></div>
+        <div class="split"><span>Na conta da igreja</span>{{ later() }}</div>
+        <div class="split"><span>Em trânsito para o banco</span>{{ later() }}</div>
+      </div>
+      <p class="help">Recebido é o mesmo número da barra da página: pagamentos confirmados menos reembolsos e contestações. Contestação ganha pela igreja volta para o total.
+        {% if treasury %}<a href="{{ url_for('fund_panel.export', cid=c.id) }}" data-no-prefetch>{{ ico('file', 18) }}Baixar a planilha das contribuições (CSV)</a>{% endif %}</p>
+    </section>
+
+    <section class="pn-box wide pn-chart" aria-labelledby="ch-h">
+      <h2 id="ch-h">Contribuições por dia{% if chart %}<small>{{ chart.range }} · {{ chart.total }}{{ ', incluindo o reembolsado e o contestado' if chart.money }}{% if chart.cut %} · os últimos 62 dias{% endif %}</small>{% endif %}</h2>
+      {% if chart %}
+      <svg viewBox="0 0 {{ chart.w }} {{ chart.h }}" role="img" aria-labelledby="ch-t ch-d"><title id="ch-t">{{ 'Valor pago por dia' if chart.money else 'Contribuições por dia' }}</title><desc id="ch-d">{{ chart.desc }}</desc>
+        {% for ln in chart.lines %}<line class="gl" x1="{{ chart.left }}" x2="{{ chart.w }}" y1="{{ ln.y }}" y2="{{ ln.y }}"/><text class="ax" x="0" y="{{ ln.y + 4 }}">{{ ln.label }}</text>{% endfor %}
+        {% for b in chart.bars %}{% if b.h %}<rect class="b{{ ' s' if b.sunday }}{{ ' f' if b.few }}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="2"><title>{{ b.title }}</title></rect>{% endif %}{% endfor %}
+        {% for t in chart.axis %}<text class="ax" x="{{ t.x }}" y="190" text-anchor="middle">{{ t.label }}</text>{% endfor %}
+      </svg>
+      <p class="pn-legend"><span><i class="wk" aria-hidden="true"></i>Dias de semana</span><span><i class="su" aria-hidden="true"></i>Domingos</span>
+        {% if not chart.money %}<span>Dias com menos de 5 contribuições têm a mesma barra baixa.</span>{% endif %}</p>
+      <details class="pn-days"><summary>Ver os números por dia</summary>
+        <div class="pn-scroll"><table class="pn-tbl"><thead><tr><th scope="col">Dia</th><th scope="col" class="r">{{ 'Valor pago' if chart.money else 'Contribuições' }}</th></tr></thead>
+          <tbody>{% for b in chart.bars|reverse %}{% if b.n %}<tr><td>{{ b.day.strftime('%d/%m') }}{{ ' (domingo)' if b.sunday }}</td><td class="r num">{{ b.value }}</td></tr>{% endif %}{% endfor %}</tbody></table></div></details>
+      {% else %}<p class="pn-empty">Ainda não houve contribuições.{% if shareable %} Compartilhe o cartaz no próximo culto.{% endif %}</p>{% endif %}
+    </section>
+
+    <section class="pn-box" aria-labelledby="or-h">
+      <h2 id="or-h">De onde vieram as contribuições<small>{{ methods.text|capitalize }}, pelo link usado. Sem o nome de quem compartilhou.</small></h2>
+      {% if origins.rows %}<ul class="pn-hb">{% for o in origins.rows %}
+        <li><span>{{ o.label }}</span><span class="t" aria-hidden="true"><b style="width:{{ o.width }}%"></b></span><span class="v">{{ o.count }}{% if o.pct is not none %} <small>{{ o.pct }}%</small>{% endif %}</span></li>{% endfor %}</ul>
+      {% else %}<p class="pn-empty">Nenhuma contribuição ainda.</p>{% endif %}
+      <h3 id="vi-h">De onde vieram as visitas</h3>
+      {% if visit_origins.rows %}<ul class="pn-hb" aria-labelledby="vi-h">{% for o in visit_origins.rows %}
+        <li><span>{{ o.label }}</span><span class="t" aria-hidden="true"><b style="width:{{ o.width }}%"></b></span><span class="v">{{ o.count }}{% if o.pct is not none %} <small>{{ o.pct }}%</small>{% endif %}</span></li>{% endfor %}</ul>
+      {% else %}<p class="pn-empty">Nenhuma visita contada ainda.</p>{% endif %}
+      <p class="help">Contagens abaixo de 5 aparecem como “menos de 5”, para não identificar ninguém. Visitas da equipe não contam.</p>
+    </section>
+
+    <section class="pn-box" aria-labelledby="pm-h">
+      <h2 id="pm-h">Pix e cartão</h2>
+      {% if methods.total %}
+      {% set shown = methods.rows|selectattr('n')|list %}
+      <div class="pn-stack" role="img" aria-label="{% for m in shown %}{{ m.label }}: {{ m.count }}{% if not m.few %} contribuições, {{ m.pct }} por cento{% endif %}. {% endfor %}">
+        {% for m in shown %}<span class="{{ m.key }}" style="width:{{ m.width }}%" aria-hidden="true">{{ m.label }} · {{ m.count }}</span>{% endfor %}</div>
+      <p class="pn-legend">{% for m in methods.rows %}<span>{{ m.label }}: {% if m.cents is not none %}{{ money(m.cents) }}{% elif m.few %}menos de 5{% elif m.n %}{{ m.count }}{% else %}nenhuma{% endif %}</span>{% endfor %}</p>
+            {% if methods.rows|selectattr('few')|list %}<p class="help">Com menos de 5 num dos meios, os valores por meio não aparecem.</p>{% endif %}
+      {% else %}<p class="pn-empty">Nenhuma contribuição ainda.</p>{% endif %}
+
+      <h2 id="fu-h" class="pn-h2b">Do link ao pagamento</h2>
+      <ol class="pn-funnel" aria-labelledby="fu-h">{% for s in funnel.steps %}
+        <li style="--w:{{ s.width }}%"><span>{{ s.label }}</span><b>{{ s.count }}</b>{% if s.share or s.note %}<small>{{ s.share }}{{ '. ' if s.share and s.note }}{{ s.note }}</small>{% endif %}</li>{% endfor %}</ol>
+      {% if funnel.gap %}<p class="help">{{ funnel.gap }}</p>{% endif %}
+      <p class="help">Porcentagens só aparecem com 5 ou mais nos dois passos.{% if funnel.since %} Quem abriu a folha é contado desde {{ funnel.since }}; antes disso, só as visitas e os pagamentos.{% endif %}</p>
+    </section>
+
+    <section class="pn-box" aria-labelledby="pl-h">
+      <h2 id="pl-h">Plano de uso</h2>
+      {% if plan.rows %}
+      <div class="pn-scroll"><table class="pn-tbl"><thead><tr><th scope="col">Item</th><th scope="col" class="r">Planejado</th><th scope="col" class="r">Recebido</th></tr></thead>
+        <tbody>{% for i in plan.rows %}<tr><td>{{ i.label }}{% if i.full %} <span class="pn-tag">completo</span>{% endif %}</td><td class="r num">{{ money(i.planned, True) }}</td><td class="r num">{{ money(i.got, True) }}</td></tr>{% endfor %}</tbody>
+        <tfoot><tr><td>Total</td><td class="r num">{{ money(plan.planned, True) }}</td><td class="r num">{{ money(plan.got, True) }}</td></tr></tfoot></table></div>
+      {% if plan.extra %}<p class="help">Além do plano: {{ money(plan.extra, True) }}, que vão para o que o termo diz sobre a sobra.</p>{% endif %}
+      <p class="help">“Recebido” segue a ordem do plano assinado: o item 1 recebe até completar, depois o item 2. O comprovado de cada item aparece com a prestação de contas.</p>
+      {% else %}<p class="pn-empty">O plano de uso ainda não tem itens.</p>{% endif %}
+    </section>
+
+    <section class="pn-box" aria-labelledby="pp-h">
+      <h2 id="pp-h">Pessoas</h2>
+      <p class="pn-ppl"><span><b>{{ chat.follows }}</b> {{ 'acompanha' if chat.follows == 1 else 'acompanham' }}</span><span><b>{{ chat.prayed }}</b> {{ 'orou' if chat.prayed == 1 else 'oraram' }}</span><span><b>{{ chat.comments }}</b> {{ 'comentário' if chat.comments == 1 else 'comentários' }}</span></p>
+      {% if treasury %}
+        <p class="help">Você vê os nomes só de quem deixou. Quem tem só a permissão de arrecadação não vê valores individuais.</p>
+        {% if recent %}<h3 id="ul-h">Últimas contribuições</h3>
+        <ul class="pn-recent" aria-labelledby="ul-h">{% for r in recent %}
+          <li><span><b>{{ r.shown }}</b><small>{{ r.method }} · {{ when(r.paid_at, '%d/%m às %H:%M') }} · {{ r.receipt_no }}</small></span>
+            <span class="num">{{ money(r.total) }}{% if r.back %}<small>− {{ money(r.back) }} devolvido</small>{% endif %}</span></li>{% endfor %}</ul>{% endif %}
+        <a class="fp-btn sec" href="{{ url_for('fund_refunds.treasury', cid=c.id) }}">Ver as contribuições</a>
+      {% elif role == 'dono_site' %}
+        <p class="help">A lista de quem contribuiu fica com a tesouraria da igreja. Pedidos sem resposta aparecem em /ademir.</p>
+      {% else %}
+        <p class="help">Quem tem a permissão de tesouraria vê as contribuições, com o nome só de quem deixou. Com a permissão de arrecadação, você vê os números, sem quem contribuiu e sem valores individuais.</p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}
