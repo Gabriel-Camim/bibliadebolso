@@ -300,7 +300,39 @@ def apply(db, row, kind, obj, stamp, prepared=None):
     else:
         note = _dispute_row(db, row, obj, kind, stamp)
     recompute(db, row["id"])
+    if kind in REFUND_EVENTS:
+        items = ((prepared or {}).get("refunds") or []) if kind == "charge.refunded" else [obj]
+        settled = any(isinstance(r, dict) and r.get("status") == "succeeded" for r in items)
+    else:
+        settled = obj.get("status") == "lost"
+    if settled:
+        conclude_later(row["campaign_id"])
     return note
+
+
+_CONCLUDE = set()          # campanhas com reembolso ou contestação perdida confirmados, a conferir em flush()
+
+
+def conclude_later(campaign_id):
+    """O reembolso confirmado (ou a contestação perdida) baixa o que chegou à igreja: com menos para comprovar, a campanha
+    encerrada pode ter chegado ao mínimo. flush(), já fora da transação, tenta concluir."""
+    if campaign_id:
+        _CONCLUDE.add(int(campaign_id))
+
+
+def _conclude_pending(db):
+    import fund_proofs
+    n = 0
+    while _CONCLUDE:
+        try:
+            cid = _CONCLUDE.pop()
+        except KeyError:
+            break
+        try:
+            n += bool(fund_proofs.try_conclude(db, cid))
+        except Exception:
+            current_app.logger.warning("Falha ao concluir a campanha depois de um reembolso.")
+    return n
 
 
 # ───────── de onde vem o aviso
@@ -476,6 +508,8 @@ def refund(db, row, amount, reason, actor, source="igreja", forced=False):
             staff.log(db, row["group_id"], actor, "arrecadacao_reembolso", row["campaign_title"][:80])
         if amount > BIG_REFUND and source != "dono":
             _mail_page_owner(db, row, actor, amount, result["id"])
+    if result.get("status") == "succeeded":
+        conclude_later(row["campaign_id"])
     try:
         flush(db)                     # o e-mail a quem contribuiu, quando a Stripe já confirmou, e a fila de e-mails
     except Exception:
@@ -784,6 +818,7 @@ def flush(db=None):
         out["contestacoes"] += 1
     out["fila"] = send_mail_queue(db)
     out["taxas"] = settle_fees(db)
+    _conclude_pending(db)
     return out
 
 
