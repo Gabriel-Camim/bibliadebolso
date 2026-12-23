@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_fund_sign_ui.html" import icon as fsi, doc_body %}
+{% block title %}Comprovante de assinatura · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<div class="fs">
+  <header class="fs-head">
+    {% if back %}<a class="fs-crumb fs-noprint" href="{{ back[0] }}">{{ fsi('back', 18) }}{{ back[1] }}</a>{% endif %}
+    <p class="fs-ctx">{{ fsi('doc') }}<span>Comprovante de assinatura</span></p>
+  </header>
+
+  <section class="fs-box fs-receipt" aria-labelledby="h-rec">
+    <div class="head"><span class="fs-done{{ ' bad' if not own_ok }}">{{ fsi('check' if own_ok else 'alert', 24) }}</span>
+      <h1 id="h-rec" class="vh">Comprovante</h1>
+      <h2>{{ 'Você assinou o termo' if done else m.title }}</h2></div>
+    {% if not own_ok %}<p class="fs-note bad" role="alert">{{ fsi('alert') }}<span>Este registro não confere com o código guardado. Ele foi alterado depois da assinatura. Fale com a Bíblia de Bolso.</span></p>{% endif %}
+    <dl class="fs-kv side">
+      <div><dt>Documento</dt><dd>{{ m.title }}, versão {{ m.number }}{% if m.revision %}, revisão {{ m.revision }}{% endif %}</dd></div>
+      <div><dt>Código do texto (SHA-256)</dt><dd class="mono">{{ hash_blocks(m.doc_sha) }}</dd></div>
+      <div><dt>Assinou</dt><dd>{{ m.name }}, {{ m.role|lower }} · CPF {{ m.cpf }}</dd></div>
+      <div><dt>Representação</dt><dd>{{ m.representation }}</dd></div>
+      <div><dt>Quando</dt><dd>{{ m.brt }}<small>{{ m.utc }}</small></dd></div>
+      <div><dt>Como confirmou</dt><dd>{{ m.how }}</dd></div>
+      <div><dt>Endereço IP</dt><dd>{{ m.ip }}<small>{{ m.ua }}</small></dd></div>
+      <div><dt>Aceitou</dt><dd><ul class="fs-what">{% for a in m.accepted %}<li>{{ fsi('check', 18) }}<span>{{ a }}</span></li>{% endfor %}</ul></dd></div>
+      <div><dt>Assinatura digitada</dt><dd class="fs-sigin">{{ m.typed }}</dd></div>
+      <div><dt>Verificação</dt><dd>Código <b class="mono">{{ m.code }}</b> em <a href="{{ url_for('fund_sign.verify', codigo=m.code) }}">Conferir uma assinatura</a><small>Qualquer pessoa confere sem ver o CPF.</small></dd></div>
+    </dl>
+    <p class="help">Assinatura eletrônica no site, com registro de evidências. Não é assinatura com certificado ICP-Brasil.</p>
+    <div class="fs-btns">
+      <button type="button" class="fs-btn" data-print>{{ fsi('print', 18) }}Imprimir ou salvar o termo assinado</button>
+      {% if back %}<a class="fs-btn sec" href="{{ back[0] }}">Voltar à página da igreja</a>{% endif %}
+    </div>
+  </section>
+
+  <section class="fs-part" aria-labelledby="h-txt">
+    <header><h2 id="h-txt">Texto assinado</h2><p>Exatamente o texto que recebeu o código acima.</p></header>
+    <div class="fs-doc full"><div class="fs-doc-b" tabindex="0" role="region" aria-label="Texto assinado">{{ doc_body(blocks) }}</div></div>
+  </section>
+</div>
+{% endblock %}

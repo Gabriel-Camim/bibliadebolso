@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% set admin_page = true %}{# carrega admin_panels.css, fora do pacote de todo visitante #}
+{% from "_admin_ui.html" import nav %}
+{% block title %}Políticas da arrecadação · administração{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_admin.css') }}">{% endblock %}
+{% set here = url_for('fundraising.admin_policies') %}
+{% macro faicon(name, size=20) -%}
+<svg class="fa-ico" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{%- if name == 'lock' %}<path d="M6 11h12v9H6z M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>{% elif name == 'alert' %}<path d="M12 3.5 21 19.5H3z M12 10v4 M12 16.8v.2"/>{% elif name == 'pause' %}<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M10 9v6 M14 9v6"/>{% endif -%}
+</svg>
+{%- endmacro %}
+{% macro value(key) -%}{{ raw[key] if key in raw else show_input(key, draft[key]) }}{%- endmacro %}
+{% macro control(key, row, last=true) %}
+{% set f = fields[key] %}{% set kind = f[2] %}{% set bad = key in errors %}
+{% set described = ('e-' ~ row_id(row)) if bad else '' %}
+{% if kind == 'bool' %}
+  <label class="fa-sw"><input type="checkbox" name="{{ key }}" value="1" {{ 'checked' if draft[key] }}><span class="vh">{{ row.name }}</span></label>
+{% elif kind == 'choice' %}
+  <select name="{{ key }}" aria-label="{{ f[1] }}"{% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}>
+    {% for v, label in choices[key] %}<option value="{{ v }}" {{ 'selected' if draft[key] == v }}>{{ label }}</option>{% endfor %}
+  </select>
+{% elif kind in ('money', 'money?') %}
+  <span class="u" aria-hidden="true">R$</span><input name="{{ key }}" value="{{ value(key) }}" inputmode="decimal" autocomplete="off" aria-label="{{ f[1] }} em reais"
+    {% if kind == 'money?' %}placeholder="vazio"{% endif %}{% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}>
+{% elif kind in ('pct', 'pct?') %}
+  <input name="{{ key }}" value="{{ value(key) }}" inputmode="decimal" autocomplete="off" aria-label="{{ f[1] }} em porcentagem"
+    {% if kind == 'pct?' %}placeholder="preencher"{% endif %}{% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}><span class="u" aria-hidden="true">%</span>
+{% elif kind == 'int' %}
+  <input class="s" name="{{ key }}" value="{{ value(key) }}" inputmode="numeric" autocomplete="off" aria-label="{{ f[1] }}{{ ' em ' ~ f[6] if f[6] and not f[6].startswith('%') }}"
+    {% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}>{% set unit = row.unit or f[6] %}{% if unit and last %}<span class="u" aria-hidden="true">{{ unit }}</span>{% endif %}
+{% elif kind == 'presets' %}
+  <input class="w" name="{{ key }}" value="{{ value(key) }}" inputmode="decimal" autocomplete="off" aria-label="{{ f[1] }} em reais"{% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}>
+{% elif kind == 'methods' %}
+  {% for v, label in methods %}<label class="fa-check"><input type="checkbox" name="{{ key }}" value="{{ v }}" {{ 'checked' if v in draft[key] }}>{{ label }}</label>{% endfor %}
+{% elif kind == 'text' %}
+  <textarea name="{{ key }}" rows="5" maxlength="2000" aria-labelledby="n-{{ row_id(row) }}"{% if bad %} aria-invalid="true" aria-describedby="{{ described }}"{% endif %}>{{ value(key) }}</textarea>
+{% endif %}
+{% endmacro %}
+{% macro marks(row) %}{% set st = rows[row_id(row)] %}
+  <p class="was" data-was{% if not st.was %} hidden{% endif %}>{{ st.was }}</p>
+  <p class="err" data-err id="e-{{ row_id(row) }}"{% if not st.err %} hidden{% endif %}>{{ faicon('alert') }}<span>{{ st.err }}</span></p>
+{% endmacro %}
+
+{% block content %}
+<div class="fa" data-fund-policy data-live-url="{{ here }}">
+  <div class="ap">{{ nav('fund') }}</div>
+  {% if subnav|length > 1 %}<nav class="fa-subnav" aria-label="Arrecadação">{% for s in subnav %}<a href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}>{{ s.label }}{% if s.n %} <span class="n">{{ s.n }}<span class="vh"> esperando análise</span></span>{% endif %}</a>{% endfor %}</nav>{% endif %}
+
+  <div class="fa-top">
+    <h1>Políticas da arrecadação</h1>
+    <p class="fa-lede">Cada gravação vira uma versão nova. Cada campanha guarda a versão com que foi enviada para assinatura: o que mudar aqui vale para as próximas. Só “Parar tudo” vale na hora.</p>
+    <p class="fa-row">{% if pol.version %}<span>Em vigor: <b>versão {{ pol.version }}</b>, salva por {{ current_by }} em {{ when(pol.created) }}.</span><a href="#hist">Histórico</a>
+      {% else %}<span>Nenhuma versão salva. Os valores abaixo são os padrões sugeridos; a taxa nasce vazia.</span>{% endif %}</p>
+    {% if open_now %}<p class="fa-live on"><i aria-hidden="true"></i>{{ 'Arrecadação ligada para igrejas convidadas.' if pol.mode == 'convite' else 'Arrecadação ligada para qualquer igreja com página.' }}{% if not pol.accept_new %} Novas campanhas não estão sendo aceitas.{% endif %}</p>
+    {% else %}<p class="fa-live off"><i aria-hidden="true"></i>Arrecadação desligada. Nada aparece ao público.{% if pol.fee_bps is none %} Para ligar, defina a taxa.{% endif %}</p>{% endif %}
+    {% if stop %}<p class="fa-note bad">{{ faicon('pause') }}<span>Contribuições suspensas em todo o site desde {{ stop.when }}, por {{ stop.by_name }}. <a href="#s-parar">Ver e retomar</a></span></p>{% endif %}
+  </div>
+
+  <nav class="fa-jump" aria-label="Seções">{% for grp in groups %}<a href="#{{ grp.id }}">{{ grp.jump }}</a>{% endfor %}<a href="#s-parar">Parar tudo</a></nav>
+
+  {% if errors._base %}<p class="fa-note bad" role="alert">{{ faicon('alert') }}<span>{{ errors._base }}</span></p>{% endif %}
+
+  <div class="fa-layout">
+    <div class="fa-stack">
+      <form id="fa-form" class="fa-stack" method="post" action="{{ here }}" aria-label="Políticas" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="base" value="{{ pol.version }}">
+        {% for grp in groups %}
+        <section class="fa-box fa-pol" id="{{ grp.id }}" aria-labelledby="h-{{ grp.id }}">
+          <header><h2 id="h-{{ grp.id }}">{{ grp.title }}</h2>{% if grp.intro %}<p>{{ grp.intro }}</p>{% endif %}</header>
+          {% for row in grp.rows %}
+          {% if row.preview %}
+          <div class="fa-rule"><div class="fa-preview fa-full" data-preview aria-live="polite">{% include "_fund_policy_preview.html" %}</div></div>
+          {% elif row.locked %}
+          <div class="fa-rule locked"><div><p class="name">{{ row.name }}</p>{% if row.why %}<p class="why">{{ row.why }}</p>{% endif %}</div>
+            <div class="val">{{ faicon('lock', 18) }}{{ terms_now[row.terms] if row.terms else row.locked }}</div></div>
+          {% elif row.categories %}
+          {% set st = rows[row_id(row)] %}
+          <div class="fa-rule{{ ' changed' if st.was }}{{ ' bad' if st.err }}" id="{{ row_id(row) }}" data-row>
+            <div class="fa-full"><p class="name" id="n-{{ row_id(row) }}">{{ row.name }}</p><p class="why">{{ row.why }}</p>{{ marks(row) }}
+              <div class="fa-cats">
+              {% for key, name, on, note, locked in categories %}{% set item = draft.categories[key] %}
+                <div class="fa-cat"><label><input type="checkbox" name="cat_{{ key }}" value="1" {{ 'checked' if item.on }}{{ ' disabled' if locked }}><span>{{ name }}</span></label>
+                  {% if locked %}<span class="fee">desligada</span>
+                  {% else %}{% set fk = 'catfee_' ~ key %}<span class="fee"><input name="{{ fk }}" value="{{ raw[fk] if fk in raw else pct(item.fee_bps) }}" placeholder="padrão" inputmode="decimal" autocomplete="off" aria-label="Taxa de {{ name }} em porcentagem (vazio usa a taxa padrão)"{% if fk in errors %} aria-invalid="true" aria-describedby="e-{{ row_id(row) }}"{% endif %}>%</span>{% endif %}
+                  {% if note %}<small>{{ note }}</small>{% endif %}</div>
+              {% endfor %}
+              </div></div>
+          </div>
+          {% else %}
+          {% set st = rows[row_id(row)] %}
+          <div class="fa-rule{{ ' changed' if st.was }}{{ ' bad' if st.err }}{{ ' wide' if row.wide }}" id="{{ row_id(row) }}" data-row>
+            <div><p class="name" id="n-{{ row_id(row) }}">{{ row.name }}</p>{% if row.why %}<p class="why">{{ row.why }}</p>{% endif %}{% if row.def %}<p class="def">{{ row.def }}</p>{% endif %}{{ marks(row) }}</div>
+            <div class="val">{% for key in row.get('keys', ()) %}{% if not loop.first and row.joiner %}<span class="u" aria-hidden="true">{{ row.joiner }}</span>{% endif %}{{ control(key, row, loop.last) }}{% endfor %}</div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </section>
+        {% endfor %}
+      </form>
+
+      <section class="fa-box fa-pol" id="s-parar" aria-labelledby="h-parar">
+        <header><h2 id="h-parar">Parar tudo</h2><p>Para emergências, como uma fraude em andamento. Vale na hora, sem esperar versão.</p></header>
+        <div class="fa-danger">
+          {% if stop %}
+          <p class="fa-note bad">{{ faicon('pause') }}<span>Contribuições suspensas em todo o site desde {{ stop.when }}, por {{ stop.by_name }}.{% if stop.reason %} Motivo: {{ stop.reason }}{% endif %}</span></p>
+          <form method="post" action="{{ here }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="retomar">
+            <button class="button" type="submit">Retomar as contribuições</button></form>
+          {% else %}
+          <p>Fecha a folha de contribuição de todas as campanhas e expira os pagamentos em aberto na Stripe. O dinheiro já recebido continua nas contas das igrejas. As páginas ficam no ar com o aviso “Contribuições pausadas pela Bíblia de Bolso”.</p>
+          <p><a class="button danger" href="{{ here }}?parar=1#parar" data-stop-open>Suspender todas as contribuições</a></p>
+          <div class="fa-confirm fa-box" id="parar"{% if not stop_form %} hidden{% endif %} data-stop-box>
+            <form method="post" action="{{ here }}" class="fa-stack" data-stop-form>
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="parar">
+              <h3 id="parar-titulo">Suspender todas as contribuições agora?</h3>
+              <p>Todas as campanhas param de receber na hora. O que já foi recebido continua nas contas das igrejas.</p>
+              <label class="fa-field"><span class="lbl">Motivo (as igrejas leem)</span>
+                <textarea name="reason" rows="3" maxlength="500"{% if stop_errors.reason %} aria-invalid="true" aria-describedby="stop-reason-err"{% endif %}>{{ stop_reason or '' }}</textarea></label>
+              {% if stop_errors.reason %}<p class="err" id="stop-reason-err">{{ faicon('alert') }}<span>{{ stop_errors.reason }}</span></p>{% endif %}
+              <label class="fa-field"><span class="lbl">Digite {{ stop_word }} para confirmar</span>
+                <input name="confirm" autocomplete="off" autocapitalize="characters" spellcheck="false" data-stop-word="{{ stop_word }}"{% if stop_errors.confirm %} aria-invalid="true" aria-describedby="stop-confirm-err"{% endif %}></label>
+              {% if stop_errors.confirm %}<p class="err" id="stop-confirm-err">{{ faicon('alert') }}<span>{{ stop_errors.confirm }}</span></p>{% endif %}
+              <div class="fa-btns"><button class="button danger" type="submit" data-stop-submit>Suspender todas</button>
+                <a class="button secondary" href="{{ here }}#s-parar" data-stop-cancel>Cancelar</a></div>
+            </form>
+          </div>
+          {% endif %}
+        </div>
+      </section>
+    </div>
+
+    <aside class="fa-side fa-stack">
+      <section class="fa-box fa-sim" aria-labelledby="h-sim">
+        <h2 id="h-sim">Simular uma contribuição</h2>
+        <p class="help">Usa as regras desta tela, salvas ou não.</p>
+        <div class="two">
+          <label class="fa-field"><span class="lbl">Valor</span><span class="pre"><span aria-hidden="true">R$</span><input name="sim_amount" form="fa-form" value="{{ money(sim.amount)[3:] }}" inputmode="decimal" autocomplete="off"></span></label>
+          <label class="fa-field"><span class="lbl">Meio</span><select name="sim_method" form="fa-form"><option value="card" {{ 'selected' if sim.method == 'card' }}>Cartão</option><option value="pix" {{ 'selected' if sim.method == 'pix' }}>Pix</option></select></label>
+        </div>
+        <label class="fa-field"><span class="lbl">Categoria</span><select name="sim_category" form="fa-form">
+          {% for key, name, on, note, locked in categories %}{% if not locked %}<option value="{{ key }}" {{ 'selected' if sim.category == key }}>{{ name }}</option>{% endif %}{% endfor %}</select></label>
+        <div data-sim aria-live="polite">{% include "_fund_policy_sim.html" %}</div>
+      </section>
+
+      <section class="fa-box" id="hist" aria-labelledby="h-hist">
+        <h2 id="h-hist">Histórico de versões</h2>
+        {% if cmp %}
+        <div class="fa-cmp" id="comparar" tabindex="-1">
+          <h3>{{ 'Versão ' ~ cmp.version ~ ' comparada com a ' ~ cmp.previous if cmp.previous else 'Versão 1 comparada com os padrões' }}</h3>
+          <p class="help">{{ cmp.note }}</p>
+          <ul>{% for key, label, a, b in cmp.changes %}<li>{{ label }}: {{ a }} → {{ b }}</li>{% else %}<li>Nenhuma regra mudou.</li>{% endfor %}</ul>
+          <a href="{{ here }}#hist">Fechar a comparação</a>
+        </div>
+        {% endif %}
+        <ol class="fa-hist">
+          {% for h in history %}<li><b>Versão {{ h.id }}</b><span>{{ h.note }}</span><small>{{ h.when }} · {{ h.by_label }} · <a href="{{ here }}?comparar={{ h.id }}#comparar">{{ 'comparar com a ' ~ (h.id - 1) if h.id > 1 else 'comparar com os padrões' }}</a></small></li>
+          {% else %}<li><span>Nenhuma versão salva ainda.</span></li>{% endfor %}
+        </ol>
+      </section>
+    </aside>
+  </div>
+
+  {% set n = diff|length %}
+  <details class="fa-savebar{{ ' empty' if not n }}" data-savebar{% if n or errors %} open{% endif %}>
+    <summary><span data-count>{% if n %}{{ n }} {{ 'mudança não salva' if n == 1 else 'mudanças não salvas' }}{% else %}Nenhuma mudança{% endif %}</span><span>Mostrar</span></summary>
+    <div class="in">
+      <ul data-changes>{% for key, label, a, b in diff %}<li>{{ label }}: {{ a }} → {{ b }}{% if key in errors %} <b>(com erro)</b>{% endif %}</li>{% endfor %}</ul>
+      <p class="help">Vale para campanhas enviadas para assinatura depois de salvar.{% if pol.version %} As que já foram enviadas continuam na versão {{ pol.version }}.{% endif %}</p>
+      <label class="fa-field"><span class="lbl">O que mudou e por quê (vai para o histórico)</span>
+        <input name="note" form="fa-form" value="{{ note }}" maxlength="300" placeholder="Ex.: taxa menor para o lançamento em fevereiro"{% if errors._note %} aria-invalid="true" aria-describedby="note-err"{% endif %}></label>
+      <p class="err" data-save-err{% if not bad_rows %} hidden{% endif %}>{{ faicon('alert') }}<span>Corrija antes de salvar:
+        {% for b in bad_rows %}<a href="#{{ b.row }}">{{ b.name }}</a>{{ '; ' if not loop.last }}{% endfor %}</span></p>
+      {% if errors._note %}<p class="err" id="note-err" role="alert">{{ faicon('alert') }}<span>{{ errors._note }}</span></p>{% endif %}
+      <div class="fa-btns">
+        <a class="button secondary" href="{{ here }}" data-discard>Descartar</a>
+        <button class="button secondary" type="submit" form="fa-form" name="acao" value="previa" data-nojs>Ver o que muda</button>
+        <button class="button" type="submit" form="fa-form" name="acao" value="salvar" data-save>Salvar versão {{ next_version }}</button>
+      </div>
+    </div>
+  </details>
+  <dialog class="fa-dialog" aria-labelledby="parar-titulo" data-stop-dialog></dialog>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='fund_admin.js') }}" defer></script>{% endblock %}

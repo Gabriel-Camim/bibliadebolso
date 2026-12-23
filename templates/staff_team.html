@@ -44,22 +44,22 @@
 
   <section class="st-card" aria-labelledby="st-roles"><h2 id="st-roles">Papéis ({{ roles|length }})</h2>
     <p class="sp-note">Cada papel é uma lista do que a pessoa pode fazer. Toque num papel para mudar.</p>
-    {% for r in roles %}<details class="st-role"><summary><span><strong>{{ r.name }}</strong><small>{% for k in r['keys'] %}{{ perm_info[k][0] }}{{ ', ' if not loop.last }}{% endfor %}</small></span><em>{{ r.people }} {{ 'pessoa' if r.people == 1 else 'pessoas' }}</em></summary>
+    {% for r in roles %}<details class="st-role"><summary><span><strong>{{ r.name }}</strong><small>{% for k in r['keys'] if k in perm_info %}{{ perm_info[k][0] }}{{ ', ' if not loop.last }}{% endfor %}</small></span><em>{{ r.people }} {{ 'pessoa' if r.people == 1 else 'pessoas' }}</em></summary>
       {% if r.can_edit %}<form method="post" class="st-roleform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="papel" value="{{ r.id }}">
         <label>Nome do papel<input name="nome" value="{{ r.name }}" maxlength="40" required></label>
         <fieldset class="st-perms"><legend>O que este papel pode</legend>
-          {% for k, info in perm_info.items() %}{% if boss or (k != 'equipe' and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}" {{ 'checked' if k in r['keys'] }}><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
+          {% for k, info in perm_info.items() %}{% if boss or (k not in boss_only and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}" {{ 'checked' if k in r['keys'] }}><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
         <p class="st-row"><button class="button primary" name="acao" value="papel_salvar">Salvar papel</button>
           {% if not r.people %}<button class="sp-linkbtn" name="acao" value="papel_apagar" data-confirm="Apagar o papel {{ r.name }}?">Apagar papel</button>{% endif %}</p>
         {% if r.people %}<p class="sp-note">Para apagar, troque antes o papel de quem está nele.</p>{% endif %}</form>
-      {% else %}<ul class="st-permlist">{% for k in r['keys'] %}<li><b>{{ perm_info[k][0] }}</b><small>{{ perm_info[k][1] }}</small></li>{% endfor %}</ul>
+      {% else %}<ul class="st-permlist">{% for k in r['keys'] if k in perm_info %}<li><b>{{ perm_info[k][0] }}</b><small>{{ perm_info[k][1] }}</small></li>{% endfor %}</ul>
         <p class="sp-note">Só o responsável pela página muda este papel.</p>{% endif %}
     </details>{% endfor %}
     {% if roles|length < max_roles %}<details class="st-role st-new"><summary><span><strong>Criar papel</strong><small>Um nome e o que ele pode fazer</small></span></summary>
       <form method="post" class="st-roleform"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <label>Nome do papel<input name="nome" maxlength="40" required placeholder="Ex.: Recepção"></label>
         <fieldset class="st-perms"><legend>O que este papel pode</legend>
-          {% for k, info in perm_info.items() %}{% if boss or (k != 'equipe' and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}"><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
+          {% for k, info in perm_info.items() %}{% if boss or (k not in boss_only and k in perms) %}<label class="check"><input type="checkbox" name="perm" value="{{ k }}"><span><b>{{ info[0] }}</b><small>{{ info[1] }}</small></span></label>{% endif %}{% endfor %}</fieldset>
         <p class="st-row"><button class="button primary" name="acao" value="papel_criar">Criar papel</button></p></form></details>
     {% else %}<p class="sp-note">O limite é de {{ max_roles }} papéis.</p>{% endif %}
   </section>

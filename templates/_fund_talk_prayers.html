@@ -1,0 +1,3 @@
+{# Mais orações (o "Ver mais" com fund_talk.js): só os itens, para entrar no fim da lista. #}
+{% import "_fund_talk_items.html" as ti %}
+{% for p in items %}{{ ti.prayer(p, c, t, path) }}{% endfor %}

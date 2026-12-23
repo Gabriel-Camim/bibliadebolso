@@ -182,6 +182,12 @@ def _renew_session(*, entering=False):
         session["tutorial_seen"] = True
 
 
+def mark_sign_in(via):
+    """Hora e meio da entrada neste navegador. A assinatura de termos pede entrada recente (fund_sign.auth_recent)."""
+    session["auth_at"] = int(time.time())
+    session["auth_via"] = via
+
+
 def _is_owner(user):
     """O 'sub' identifica uma conta Google mesmo quando o e-mail é alterado."""
     owner = _setting("OWNER_GOOGLE_SUB")
@@ -438,6 +444,7 @@ def complete_social_login(provider, subject_key, email, display_name, accepted_p
     # associar o navegador ao cadastro; o formulário seguinte recebe novo CSRF.
     _renew_session(entering=True)
     session["user_id"] = user_id
+    mark_sign_in(provider)
     session.permanent = True              # a sequência diária não pode acabar quando o navegador fecha
     if user and not (user["phone_e164"] or phone):
         return redirect(url_for("accounts.phone", next=destination))

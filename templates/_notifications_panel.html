@@ -1,11 +1,14 @@
 {# Os avisos mais recentes no sino ao lado da conta. Mesmos destinos da página de avisos (social_notifications.html). #}
 {% from '_face.html' import avatar %}
 {% from 'icons.html' import icon %}
+{% from '_fund_notice.html' import fund_notice_text %}
 {% if items %}<ul class="notif-items">{% for n in items %}
   {% set system = n.kind in ('denuncia_ok', 'suspensao', 'story_retirado') %}
   {% set is_event = n.kind.startswith('evento') %}
   {% set is_live = n.kind.startswith('live') %}{% set is_course = n.kind in ('curso_aula_nova', 'curso_retomar') %}
+  {% set is_camp = n.kind.startswith(('campanha', 'arrecadacao')) %}{# arrecadação: frase, ícone e destino em fund_notices #}
   {% if system %}{% set href = url_for('friends.notifications_page') %}
+  {% elif is_camp %}{% set href = fund_notice_href(n) %}
   {% elif n.kind == 'hoje_amem' %}{% set href = url_for('journey.hoje') ~ '#hoje-amigos' %}
   {% elif is_event %}{% set href = url_for('events.detail', event_id=n.ref) %}
   {% elif n.kind == 'live_cancelada' %}{% set href = url_for('friends.notifications_page') %}
@@ -20,8 +23,11 @@
   {% elif n.kind == 'aceite' and n.handle %}{% set href = url_for('social.profile', handle=n.handle) %}
   {% elif n.ref and not n.kind.startswith('grupo') and not n.kind.startswith('igreja') %}{% set href = url_for('social.post_page', post_id=n.ref) %}
   {% else %}{% set href = url_for('friends.notifications_page') %}{% endif %}
+  {% if is_camp %}<li {% if not n.read_at %}data-notif-id="{{ n.id }}" {% endif %}class="{{ 'is-new' if not n.read_at }}"><a href="{{ href }}"><span class="av notif-ico" aria-hidden="true">{{ icon(fund_notice_icon(n), 18) }}</span><span>{{ fund_notice_text(n) }}<small>{{ n.created|ago }}</small></span></a></li>
+  {% else %}
   <li {% if not n.read_at %}data-notif-id="{{ n.id }}" {% endif %}class="{{ 'is-new' if not n.read_at }}"><a href="{{ href }}">
     {% if is_live or is_course %}<span class="av notif-ico" aria-hidden="true">{{ icon('play' if is_live else 'book', 18) }}</span>{% elif system or (is_event and n.kind != 'evento_convite') %}<span class="av notif-ico" aria-hidden="true">{{ icon('shield' if n.kind in ('suspensao', 'story_retirado') else ('calendar' if is_event else 'check'), 18) }}</span>{% else %}{{ avatar(n.actor_id, n.name, n.av, 'sm') }}{% endif %}
     <span>{% if is_live %}A transmissão <b>{{ n.live_title or 'que você marcou' }}</b> {{ n.text }}{% elif is_course %}O curso <b>{{ n.course_title or 'em que você se inscreveu' }}</b> {{ n.text }}{% elif system %}{{ n.text }}{% elif is_event and n.kind != 'evento_convite' %}O evento <b>{{ n.event_title or 'que você marcou' }}</b> {{ n.text }}{% else %}<b>{{ n.name }}</b> {{ n.text }}{% if n.kind == 'evento_convite' %} <b>{{ n.event_title or 'da comunidade' }}</b>{% elif n.group_name %} · {{ n.group_name }}{% endif %}{% endif %}<small>{{ n.created|ago }}</small></span></a></li>
+  {% endif %}
 {% endfor %}</ul>
 {% else %}<p class="notif-empty">Nenhum aviso ainda. Pedidos de amizade, respostas, menções e Améns aparecem aqui.</p>{% endif %}

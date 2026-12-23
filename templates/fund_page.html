@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Página pública da campanha (etapa 7). Segue final/campanha.html: capa, igreja, título, andamento com a barra por item do
+   plano, Contribuir, plano de uso, história, novidades, quem organiza e o rodapé com a denúncia. A folha de contribuição
+   (etapa 8) fica no espaço Contribuir (_fund_give_step1.html) e abre o passo 2 num <dialog> (_fund_give_step2.html); as
+   orações e os comentários (etapa 11, _fund_talk.html) ficam depois das novidades, e o acompanhar (etapa 10) na caixa do
+   andamento. #}
+{% set c = camp %}
+{% block title %}{{ c.title }} · {{ c.g_name }}{% endblock %}
+{% block description %}{{ c.summary }}{% endblock %}
+{% block og_description %}{{ c.summary }}{% endblock %}
+{% block og_image %}{% if og_image %}{{ og_image }}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+{% if og_image %}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% if pics.capa %}<meta property="og:image:alt" content="{{ pics.capa.alt_text }}">{% endif %}{% endif %}
+{% if not indexable %}<meta name="robots" content="noindex">{% endif %}
+{% if ld %}<script type="application/ld+json" nonce="{{ csp_nonce() }}">{{ ld|tojson }}</script>{% endif %}
+<script defer src="{{ url_for('static', filename='fund_page.js') }}"></script>
+{% if talk %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_talk.css') }}"><script defer src="{{ url_for('static', filename='fund_talk.js') }}"></script>{% endif %}
+{% if give.can %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}"><script defer src="{{ url_for('static', filename='fund_give.js') }}"></script>{% endif %}{% endblock %}
+{% block content %}
+{% set shareable = c.status in ('aberta', 'pausada', 'encerrada', 'concluida', 'agendada') %}
+<div class="fp">
+  {% if band %}<div class="fp-band" role="note">{{ ico('eye') }}<p><b>{{ band.text }}</b> Situação: {{ band.label|lower }}.</p>
+    {% if editor %}<a class="fp-btn sec sm" href="{{ url_for('fund_campaigns.start', cid=c.id) }}">Abrir o assistente</a>{% endif %}
+    {% if panel_url %}<a class="fp-btn sec sm" href="{{ panel_url }}">Abrir o painel da campanha</a>{% endif %}</div>
+  {% elif panel_url %}<div class="fp-band team" role="note">{{ ico('list') }}<p><b>Você é da equipe desta campanha.</b> O painel mostra o que precisa de você e os números.</p>
+    <a class="fp-btn sec sm" href="{{ panel_url }}">Abrir o painel da campanha</a></div>{% endif %}
+
+  <a class="fp-crumb" href="{{ church_url }}">{{ ico('back') }}{{ c.g_name }}</a>
+
+  <article class="fp-cp" aria-labelledby="cp-t">
+    {% if mode == 'full' and pics.capa %}
+    {% set n = pics.all|length %}
+    <figure class="fp-media">
+      <img class="fp-photo" src="{{ pics.capa.url }}" alt="{{ pics.capa.alt_text }}" width="{{ pics.capa.w }}" height="{{ pics.capa.h }}" fetchpriority="high" decoding="async"
+           style="--p43:{{ pics.capa.pos43 }};--p169:{{ pics.capa.pos169 }}" data-fp-cover>
+      {% if n > 1 %}<figcaption><span data-fp-count aria-live="polite">Foto 1 de {{ n }}</span></figcaption>
+      <ul class="fp-thumbs" aria-label="Fotos da campanha">
+        {% for p in pics.all %}<li><a href="{{ p.url }}" data-fp-thumb data-alt="{{ p.alt_text }}" data-p43="{{ p.pos43 }}" data-p169="{{ p.pos169 }}" data-n="{{ loop.index }}"
+          {% if loop.first %}aria-current="true"{% endif %} aria-label="Foto {{ loop.index }}{{ ', capa' if loop.first }}: {{ p.alt_text }}"><img src="{{ p.url }}?v=mini" alt="" loading="lazy" decoding="async" width="64" height="48"></a></li>{% endfor %}
+      </ul>{% endif %}
+    </figure>
+    {% endif %}
+
+    <header class="fp-head">
+      <a class="fp-who" href="{{ church_url }}"><span class="fp-avatar" aria-hidden="true">{{ initials }}</span>
+        <span><b>{{ c.g_name }}</b><small>{% if c.g_denomination %}{{ c.g_denomination }} · {% endif %}{{ c.g_city }} ({{ c.g_uf }})</small></span></a>
+      <h1 id="cp-t">{{ c.title }}</h1>
+      <p class="fp-lede">{{ c.summary }}</p>
+    </header>
+
+    <aside class="fp-aside" aria-label="Andamento e contribuição">
+      <section class="fp-prog fp-box" aria-labelledby="prog-h"><h2 id="prog-h" class="fp-vh">Andamento</h2>
+        {% if note %}<p class="fp-note {{ note[0] }}">{{ ico({'ok': 'ok', 'warn': 'clock', 'bad': 'shield', 'info': 'info'}[note[0]]) }}<span>{{ note[1] }}</span></p>{% endif %}
+        {% if mode == 'full' and not (c.status == 'agendada' and not team) %}
+        <p class="fp-raised"><strong class="num">{{ prog.raised_text }}</strong><span>de {{ prog.goal_text }}</span></p>
+        <div class="fp-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ (prog.goal // 100) }}" aria-valuenow="{{ (prog.raised // 100) }}" aria-valuetext="{{ prog.aria }}">
+          {%- for p in prog.parts %}<i class="{{ 'full' if p.full }}" style="flex:{{ p.cents }}">{% if p.fill and not p.full %}<b style="width:{{ p.fill }}%"></b>{% endif %}</i>{% endfor -%}
+        </div>
+        <p class="fp-bar-lbl" aria-hidden="true">{% for p in prog.parts %}<span style="flex:{{ p.cents }}">{{ (p.n ~ '. ') if p.n }}{{ p.label }}</span>{% endfor %}</p>
+        {% if prog.next %}<p class="fp-next">{{ prog.next }}</p>{% endif %}
+        <p class="fp-facts"><span>{{ prog.count_text[:1]|upper }}{{ prog.count_text[1:] }}</span>{% if left and c.status in ('aberta', 'pausada', 'agendada') %}<span>{{ left }}{% if until %}, {{ until }}{% endif %}</span>{% endif %}</p>
+        {% if proofs and proofs.line %}<p class="fp-proof">{{ ico('check') }}<span>{{ proofs.line }} <a href="{{ proofs.url }}">Ver as contas</a></span></p>
+        {% elif proof_until and live %}<p class="fp-proof">{{ ico('check') }}<span>A igreja apresenta as notas fiscais nesta página até {{ proof_until.strftime('%d/%m/%Y') }}.{% if proofs %} <a href="{{ proofs.url }}">Ver as contas</a>{% endif %}</span></p>{% endif %}
+        {% endif %}
+        {% if shareable and mode != 'limited' %}
+        <div class="fp-acts">
+          <button class="fp-btn sec" type="button" data-share-sheet data-tag-source data-kind="Campanha" data-url="{{ path }}" data-title="{{ share.title }}" data-text="{{ share.text }}" data-message="{{ share.message }}">{{ ico('share') }}Compartilhar</button>
+          <a class="fp-btn sec" href="{{ url_for('fund_page.poster', cid=c.id) }}" data-no-prefetch>{{ ico('printer') }}Cartaz</a>
+          <a class="fp-btn quiet" href="{{ url_for('fund_page.poster', cid=c.id, formato='telao') }}" data-no-prefetch>{{ ico('screen') }}Telão do culto (16:9)</a>
+        </div>
+        {% endif %}
+        {% if follow_on %}{# etapa 10: acompanhar (avisos da campanha no sino) #}
+        <form class="fp-follow" id="acompanhar" method="post" action="{{ url_for('fund_notices.follow_route', cid=c.id) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          {% if following %}<input type="hidden" name="acao" value="deixar">
+          <button class="fp-btn quiet" aria-pressed="true">{{ ico('bell') }}Deixar de acompanhar</button>
+          <p class="fp-fine">Você recebe os avisos desta campanha no sino.</p>
+          {% elif user %}<button class="fp-btn quiet" aria-pressed="false">{{ ico('bell') }}{{ 'Avise-me quando abrir' if c.status == 'agendada' else 'Acompanhar a campanha' }}</button>
+          {% else %}<a class="fp-btn quiet" href="{{ url_for('accounts.login', next=path ~ '#acompanhar') }}">{{ ico('bell') }}{{ 'Avise-me quando abrir' if c.status == 'agendada' else 'Acompanhar a campanha' }}</a>{% endif %}
+        </form>
+        {% endif %}
+      </section>
+
+      {% if mode != 'limited' %}
+      <section class="fp-give fp-box" id="contribuir" aria-labelledby="give-h">
+        <h2 id="give-h">Contribuir</h2>
+        {% if give.can %}{% include "_fund_give_step1.html" %}
+        {% else %}
+        <button class="fp-btn block" type="button" disabled aria-describedby="give-why">{{ ico('heart') }}Contribuir</button>
+        <p class="fp-fine" id="give-why">{{ give_text }}</p>
+        {% if give.minor and shareable %}<div class="fp-acts"><button class="fp-btn sec sm" type="button" data-share-sheet data-tag-source data-kind="Campanha" data-url="{{ path }}" data-title="{{ share.title }}" data-text="{{ share.text }}" data-message="{{ share.message }}">{{ ico('share') }}Compartilhar</button></div>{% endif %}
+        {% endif %}
+        <p class="fp-payee">{{ ico('shield') }}<span>Quem recebe é a <b>{{ legal }}</b>, na conta dela na Stripe. <a href="#organiza">Quem organiza</a></span></p>
+      </section>
+      {% endif %}
+    </aside>
+
+    <div class="fp-main">
+      {% if mode != 'limited' %}
+      <section class="fp-sec" id="plano" aria-labelledby="plan-h">
+        <header><h2 id="plan-h">Para onde vai o dinheiro</h2>
+          <p>Plano {{ ('alterado por aditivo assinado pela igreja' if term.kind == 'aditivo' else 'assinado pela igreja ao abrir a campanha') if term and term.people else 'que a igreja vai assinar' }}.{% if live %} Cada nota fiscal vai aparecer ligada ao item.{% endif %}</p></header>
+        <ol class="fp-plan">
+          {% for it in items %}<li><div class="h"><b>{{ it.label }}</b><span class="num">{{ money(it.planned_cents, True) if it.planned_cents else '—' }}</span></div>
+            {% if it.detail %}<p class="d">{{ it.detail }}</p>{% endif %}
+            {% if proofs %}{% set pi = proofs['items'].get(it.id) %}<p class="s">{% if pi and pi.proven %}{{ money(pi.proven, True) }} comprovados em {{ pi.rows|rejectattr('kind', 'equalto', 'foto')|list|length }} {{ 'comprovante' if (pi.rows|rejectattr('kind', 'equalto', 'foto')|list|length) == 1 else 'comprovantes' }}. <a href="{{ proofs.url }}#item-{{ it.id }}">Ver</a>{% elif pi and pi.rows %}Fotos da obra nas contas. <a href="{{ proofs.url }}#item-{{ it.id }}">Ver</a>{% else %}Nenhuma nota fiscal ainda.{% endif %}</p>
+            {% elif live %}<p class="s">Nenhuma nota fiscal ainda.</p>{% endif %}</li>{% endfor %}
+          {% if c.reserve_cents %}<li class="reserve"><div class="h"><b>Reserva para imprevistos</b><span class="num">{{ money(c.reserve_cents, True) }}</span></div></li>{% endif %}
+        </ol>
+        <div class="fp-ifs">
+          <p><b>Se sobrar dinheiro:</b> {{ c.surplus_plan }}{{ '' if c.surplus_plan.endswith('.') else '.' }}</p>
+          <p><b>Se não alcançarmos a meta:</b> {{ shortfall }}</p>
+          {% if proof_until %}<p><b>Prestação de contas:</b> até {{ proof_until.strftime('%d/%m/%Y') }}, com as notas fiscais nesta página.{% if proofs %} <a href="{{ proofs.url }}">Prestação de contas e planilha</a>{% endif %}</p>{% endif %}
+          {% if live %}{% set nch = fund_amend_counts(c.id) %}<p class="help">{% if nch.aditivo or nch.livre %}<a href="{{ path }}/mudancas">Histórico de mudanças</a> ({% if nch.aditivo %}{{ nch.aditivo }} {{ 'aditivo' if nch.aditivo == 1 else 'aditivos' }} ao plano{% if nch.livre %}, {% endif %}{% endif %}{% if nch.livre %}{{ nch.livre }} {{ 'mudança' if nch.livre == 1 else 'mudanças' }} de texto ou fotos{% endif %}){% else %}Histórico de mudanças: nenhuma desde a abertura.{% endif %}</p>{% endif %}
+        </div>
+      </section>
+
+      <section class="fp-sec fp-story" aria-labelledby="story-h"><h2 id="story-h">A história</h2>
+        <div>{% for p in lead %}<p>{{ p }}</p>{% endfor %}
+          {% if rest %}<details><summary>Ler a história inteira</summary>{% for p in rest %}<p>{{ p }}</p>{% endfor %}</details>{% endif %}</div>
+      </section>
+
+      <section class="fp-sec" id="novidades" aria-labelledby="news-h"><h2 id="news-h">Novidades</h2>
+        {% if news %}<ol class="fp-news">
+          {% for u in news %}<li id="novidade-{{ u.id }}"><time datetime="{{ when(u.created, '%Y-%m-%d') }}">{{ when(u.created) }}</time><h3>{{ u.title }}</h3>
+            <p>{{ u.body }}</p>
+            {% if u.photo %}<img class="fp-photo flat" src="{{ u.photo.url }}" alt="{{ u.photo.alt_text }}" loading="lazy">{% endif %}
+            {% if shareable %}<p><button class="fp-linkbtn" type="button" data-share-sheet data-tag-source data-kind="Novidade da campanha" data-url="{{ path }}#novidade-{{ u.id }}" data-title="{{ c.title }}: {{ u.title }}" data-text="{{ c.g_name }}">{{ ico('share', 18) }}Compartilhar esta novidade</button></p>{% endif %}</li>
+          {% endfor %}</ol>
+        {% else %}<p class="fp-empty">A igreja ainda não publicou novidades. Elas aparecem aqui, com fotos, conforme a campanha anda.</p>{% endif %}
+      </section>
+
+      {% if talk %}{% include "_fund_talk.html" %}{% endif %}
+      {% endif %}
+
+      <section class="fp-sec" id="organiza" aria-labelledby="org-h"><h2 id="org-h">Quem organiza</h2>
+        <dl class="fp-kv">
+          <div><dt>Quem recebe</dt><dd>{{ legal }}{% if cnpj %}<small>CNPJ {{ cnpj }} · conta na Stripe em nome da igreja</small>{% endif %}</dd></div>
+          {% if term and term.people %}<div><dt>Responsáveis</dt><dd>{% for p in term.people %}{% if loop.first %}{{ p.name }}, {{ p.role }}{% else %}<small>{{ p.name }}, {{ p.role }}</small>{% endif %}{% endfor %}</dd></div>
+          <div><dt>Termo da campanha</dt><dd>Assinado {{ 'pelos dois' if term.people|length == 2 else 'por ' ~ term.people[0].name }} em {{ when(term.signed_at) }}
+            <small>Código de verificação <span class="fp-mono">{{ term.code }}</span> · <a href="{{ url_for('fund_sign.verify', codigo=term.code) }}">Conferir o termo</a></small></dd></div>
+          {% else %}<div><dt>Termo da campanha</dt><dd>Ainda não assinado.</dd></div>{% endif %}
+          <div><dt>Igreja</dt><dd><a href="{{ church_url }}">Página da {{ c.g_name if c.g_name.lower().startswith('igreja') else 'igreja ' ~ c.g_name }}</a>{% if c.g_city %}<small>{{ c.g_city }} ({{ c.g_uf }})</small>{% endif %}</dd></div>
+        </dl>
+      </section>
+
+      <footer class="fp-foot">
+        <span>A Bíblia de Bolso não guarda o dinheiro. Ele vai direto para a conta da igreja na Stripe.</span>
+        <details class="fp-report" id="denunciar"><summary>{{ ico('flag', 18) }}Denunciar a campanha</summary>
+          {% if user %}
+          <form method="post" action="{{ url_for('fund_page.report', cid=c.id) }}" class="fp-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <fieldset><legend>O que há de errado</legend><div class="fp-opts">
+              {% for key, label in reasons %}<label class="fp-opt"><input type="radio" name="reason" value="{{ key }}" required><span>{{ label }}</span></label>{% endfor %}</div></fieldset>
+            <label class="fp-field"><span class="lbl">Conte mais (opcional)</span><textarea name="note" maxlength="300" rows="3"></textarea><span class="help">A igreja não vê quem denunciou.</span></label>
+            <button class="fp-btn sec sm" type="submit">Enviar a denúncia</button>
+          </form>
+          {% else %}<p>Para denunciar, <a href="{{ url_for('accounts.login', next=path) }}">entre na sua conta</a>. A igreja não vê quem denunciou.</p>{% endif %}
+        </details>
+      </footer>
+    </div>
+  </article>
+  {% if give.can %}
+  <div class="fp-dock" data-give-dock><p><b class="num">{{ prog.raised_text }}</b><small>de {{ prog.goal_text }}{% if left %} · {{ left|lower }}{% endif %}</small></p>
+    <a class="fp-btn" href="#contribuir">Contribuir</a></div>
+  <dialog class="fp-sheet" data-give-dialog aria-labelledby="s2-h">
+    {% set gp, ge, gg, gs, in_dialog = give_person, {}, {}, give, True %}
+    {% include "_fund_give_step2.html" %}
+  </dialog>
+  {% endif %}
+</div>
+{% endblock %}

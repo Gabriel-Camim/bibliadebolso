@@ -1783,6 +1783,47 @@ def scheduled_tasks():
         result["eventos"] = events.flush_reminders()
     except Exception:
         current_app.logger.warning("Falha ao enviar os lembretes de eventos.")
+    try:                                    # campanhas de arrecadação agendadas cuja hora de abrir chegou
+        import fund_states
+        result["campanhas"] = fund_states.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao abrir as campanhas agendadas.")
+    try:                                    # moderação das campanhas: pausa automática (Stripe, contas atrasadas), reembolsos forçados
+        import fund_moderation              # e o prazo de correção vencido. Antes das contribuições, que expiram as sessões.
+        result["moderacao"] = fund_moderation.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na moderação das campanhas.")
+    try:                                    # encerramento das campanhas: prazo vencido e meta batida com "encerrar" (etapa 17).
+        import fund_close                   # Antes das contribuições, que expiram as sessões das que encerraram.
+        result["encerramentos"] = fund_close.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao encerrar as campanhas.")
+    try:                                    # contribuições: sessões de campanhas que pararam de receber e recibos atrasados
+        import fund_give
+        result["contribuicoes"] = fund_give.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as contribuições abertas.")
+    try:                                    # conciliação com o extrato da Stripe das igrejas (uma vez por dia, a partir das 06:00).
+        # Antes dos reembolsos, que mandam a fila de e-mails (o aviso de saque com falha sai na mesma rodada).
+        import fund_recon
+        result["conciliacao"] = fund_recon.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na conciliação das contas das igrejas.")
+    try:                                    # reembolsos: pedidos sem resposta no prazo, avisos e a taxa que volta para a igreja
+        import fund_refunds
+        result["reembolsos"] = fund_refunds.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir os reembolsos e as contestações.")
+    try:                                    # avisos das campanhas: reta final e o resumo de ontem para a tesouraria
+        import fund_notices
+        result["avisos_campanhas"] = fund_notices.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao mandar os avisos das campanhas.")
+    try:                                    # prestação de contas: concluir, avisos de prazo e o atraso além da tolerância
+        import fund_proofs
+        result["contas"] = fund_proofs.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as prestações de contas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()

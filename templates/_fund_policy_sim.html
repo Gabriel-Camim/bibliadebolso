@@ -1,0 +1,12 @@
+{% set fee_label = (pct_text(sim.fee_bps) if sim.fee_bps is not none else 'a definir') ~ ((' + ' ~ money(draft.fee_fixed_cents)) if draft.fee_fixed_cents else '') %}
+<dl>
+  <div><dt>Quem contribui paga</dt><dd class="num">{{ money(sim.amount) }}</dd></div>
+  <div><dt>Tarifa estimada da Stripe</dt><dd class="num">{% if sim.cost is none %}sem estimativa{% else %}− {{ money(sim.cost) }}{% endif %}</dd></div>
+  <div><dt>Taxa do site ({{ fee_label }})</dt><dd class="num">{% if sim.fee is none %}—{% else %}− {{ money(sim.fee) }}{% endif %}</dd></div>
+  <div class="net"><dt>A igreja recebe</dt><dd class="num">{% if sim.net is none %}—{% else %}{{ '' if sim.cost is not none else 'até ' }}{{ money(sim.net) }}{% endif %}</dd></div>
+</dl>
+{% if sim.cost is none %}<p class="help">Sem estimativa do Pix, a folha diz que a Stripe desconta a tarifa da igreja.</p>{% endif %}
+{% if pol.version and sim.old_net is not none and sim.net is not none and sim.old_net != sim.net %}
+{% set delta = sim.net - sim.old_net %}
+<p>Na versão {{ pol.version }}, a igreja recebia {{ money(sim.old_net) }}. Com a mudança, recebe {{ money(delta|abs) }} a {{ 'mais' if delta > 0 else 'menos' }}.</p>
+{% endif %}

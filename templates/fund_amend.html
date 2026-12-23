@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{% from "_fund_amend_ui.html" import comparison, lines %}
+{% from "_fund_states_ui.html" import timeline %}
+{# O aditivo da campanha (etapa 17, seções 4.2 e 9.7 da proposta): meta, itens, sobra, falta, prazo e o que acontece ao bater
+   a meta mudam só depois das duas assinaturas. Mostra o que já entrou (a meta não fica abaixo), os itens com comprovante (não
+   saem), a comparação lado a lado com o plano em vigor, onde o aditivo está e o histórico. Funciona sem JavaScript. #}
+{% block title %}Aditivo · {{ camp.title }} · Bíblia de Bolso{% endblock %}
+{% block head %}<meta name="robots" content="noindex">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_proofs.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_states.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_amend.css') }}">{% endblock %}
+{% macro error(key) %}{% if errors[key] %}<span class="fpc-err" id="e-{{ key }}">{{ ico('alert', 18) }}{{ errors[key] }}</span>{% endif %}{% endmacro %}
+{% macro inv(key) %}{% if errors[key] %} aria-invalid="true" aria-describedby="e-{{ key }}"{% endif %}{% endmacro %}
+{% set signers = (resp_name or 'o responsável') ~ ((' e de ' ~ (treasurers|join(' ou '))) if treasurers else '') %}
+{% block content %}
+<div class="fp fpc">
+  <a class="fp-crumb" href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=7) }}">{{ ico('back') }}{{ camp.title }}</a>
+  <div class="fpc-in fp-stack" style="--gap:2rem">
+    <header class="fp-stack" style="--gap:.75rem">
+      <h1>Aditivo ao plano da campanha</h1>
+      <p class="lede">Meta, itens do plano, sobra, falta, prazo final e o que acontece ao bater a meta só mudam por aditivo. Ele precisa de nova assinatura de {{ signers }}{% if rev and rev.review or (not rev and pol.review != 'nenhuma') %} e pode passar pela análise da Bíblia de Bolso{% endif %}. Até lá, a campanha continua como está. Quem contribuiu será avisado.</p>
+      <p class="fp-note">{{ ico('info') }}<span>Já entrou na campanha: <b class="num">{{ money(got, False) }}</b>. A meta não pode ficar abaixo disso. Título, resumo, fotos, história e local mudam na hora pelo <a href="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=2) }}">assistente</a> e ficam no histórico.</p>
+    </header>
+
+    {% if camp.status not in ('agendada', 'aberta', 'pausada') %}
+    <p class="fp-note">{{ ico('info') }}<span>A campanha está “{{ fst_label(camp.status)|lower }}”: o plano não muda mais por aditivo.</span></p>
+    {% endif %}
+
+    {% if amend and amend.status != 'rascunho' %}
+    <section class="fst" id="estado" aria-labelledby="st-h">
+      <header><p class="fst-badge {{ amend.status }}">{{ label(amend.status) }}</p><h2 id="st-h">Onde o aditivo está</h2>
+        <p>Enviado em {{ when(rev.sent_at) }}. A campanha continua com o plano em vigor até {{ 'as duas assinaturas' if rev.cosigner else 'a assinatura' }}{{ ' e a análise' if rev.review }}.</p></header>
+      {% if can_sign %}<p><a class="fp-btn" href="{{ url_for('fund_amend.sign_page', cid=camp.id) }}">{{ 'Ler e confirmar o aditivo' if amend.status == 'aguarda_tesouraria' else 'Ler e assinar o aditivo' }}</a></p>
+      {% else %}<p><a href="{{ url_for('fund_amend.sign_page', cid=camp.id) }}">Ver o aditivo enviado para assinatura</a></p>{% endif %}
+      {% if can_edit and amend.status in ('aguarda_responsavel', 'aguarda_tesouraria') %}
+      <form method="post" class="fam-btns"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="fp-btn sec sm" name="acao" value="voltar_rascunho" data-confirm="Voltar o aditivo ao rascunho? As assinaturas feitas ficam no registro, mas deixam de valer.">Voltar ao rascunho para mudar</button>
+        <button class="fp-btn sec sm" name="acao" value="desistir" data-confirm="Desistir do aditivo? Nada muda na campanha.">Desistir do aditivo</button></form>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if errors._ %}<p class="fp-note bad" role="alert" tabindex="-1">{{ ico('alert') }}<span>{{ errors._ }}</span></p>{% endif %}
+
+    {% if editable %}
+    <form class="fp-box fp-stack" id="aditivo" method="post" action="{{ url_for('fund_amend.editor', cid=camp.id) }}" aria-labelledby="ad-h" novalidate style="--gap:1.5rem">
+      <h2 id="ad-h">{{ 'Rascunho do aditivo' if amend else 'Propor um aditivo' }}</h2>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if amend %}<input type="hidden" name="edit_rev" value="{{ amend.edit_rev }}">{% endif %}
+      <button class="fam-vh" name="acao" value="salvar" tabindex="-1" aria-hidden="true">Salvar</button>
+      {% set shown = errors | dictsort | rejectattr(0, 'equalto', '_') | list %}
+      {% if shown %}<div class="fp-note bad" role="alert" tabindex="-1">{{ ico('alert') }}<div><p><b>Confira {{ 'o ponto marcado' if shown|length == 1 else 'os ' ~ shown|length ~ ' pontos marcados' }}.</b></p>
+        <ul>{% for k, text in shown %}<li><a href="#f-{{ k }}">{{ text }}</a></li>{% endfor %}</ul></div></div>{% endif %}
+
+      <section class="fp-stack" id="itens" aria-labelledby="it-h" style="--gap:.75rem"><h3 id="it-h">Itens do plano</h3>
+        <p class="help">Na ordem em que o dinheiro enche a barra. Item com comprovante não sai do plano: dá para mudar o nome e o valor, sem ficar abaixo do comprovado.</p>
+        <input type="hidden" name="n_items" value="{{ items|length }}">
+        <ol class="fam-items">{% for it in items %}{% set n = loop.index %}{% set p = 'it' ~ loop.index0 ~ '_' %}
+          <li class="fam-item"><input type="hidden" name="{{ p }}id" value="{{ it.id or '' }}">
+            <label class="fpc-field" id="f-i{{ n }}_label"><span class="lbl">Item {{ n }}</span><input name="{{ p }}label" value="{{ it.label }}" maxlength="{{ limits.label }}"{{ inv('i' ~ n ~ '_label') }}>{{ error('i' ~ n ~ '_label') }}</label>
+            <label class="fpc-field"><span class="lbl">Detalhe <span class="help" style="display:inline">(opcional)</span></span><input name="{{ p }}detail" value="{{ it.detail }}" maxlength="{{ limits.detail }}"{{ inv('i' ~ n ~ '_detail') }}>{{ error('i' ~ n ~ '_detail') }}</label>
+            <label class="fpc-field" id="f-i{{ n }}_value"><span class="lbl">Valor</span><input name="{{ p }}value" value="{{ it.value }}" inputmode="decimal" autocomplete="off"{{ inv('i' ~ n ~ '_value') }}>{{ error('i' ~ n ~ '_value') }}</label>
+            {% if it.has_proofs %}<p class="note">{{ ico('check', 18) }} Tem comprovantes{% if it.proven %} ({{ money(it.proven) }}){% endif %}: não sai do plano.</p>{% endif %}
+            <div class="row">
+              <button class="fp-btn quiet sm" name="acao" value="up:{{ n }}" aria-label="Subir o item {{ n }}"{% if loop.first %} disabled{% endif %}>Subir</button>
+              <button class="fp-btn quiet sm" name="acao" value="down:{{ n }}" aria-label="Descer o item {{ n }}"{% if loop.last %} disabled{% endif %}>Descer</button>
+              {% if not it.has_proofs %}<button class="fp-btn quiet sm" name="acao" value="rm:{{ n }}" aria-label="Tirar o item {{ n }} do plano">Tirar do plano</button>{% endif %}
+            </div></li>
+        {% endfor %}</ol>
+        <span id="f-items"></span>{{ error('items') }}
+        <p><button class="fp-btn sec sm" name="acao" value="add"{% if items|length >= limits['items'] %} disabled{% endif %}>Adicionar item</button></p>
+      </section>
+
+      <section class="fp-stack" aria-labelledby="meta-h" style="--gap:.75rem"><h3 id="meta-h">Meta</h3>
+        <div class="fpc-two">
+          <label class="fpc-field" id="f-goal"><span class="lbl">Meta</span><input name="goal" value="{{ v.goal_text }}" inputmode="decimal" autocomplete="off"{{ inv('goal') }}>{{ error('goal') }}</label>
+          <label class="fpc-field" id="f-reserve"><span class="lbl">Reserva para imprevistos <span class="help" style="display:inline">(opcional)</span></span><input name="reserve" value="{{ v.reserve_text }}" inputmode="decimal" autocomplete="off"{{ inv('reserve') }}>{{ error('reserve') }}</label>
+        </div>
+        <dl class="fam-sum" aria-live="polite">
+          <div><dt>Soma dos itens</dt><dd class="num">{{ money(tot.sum, False) }}</dd></div>
+          <div><dt>Reserva</dt><dd class="num">{{ money(tot.reserve, False) }}</dd></div>
+          <div><dt>Meta</dt><dd class="num">{{ money(tot.goal, False) if tot.goal is not none else '—' }}</dd></div>
+          {% if tot.diff %}<div class="diff"><dt>{{ 'Falta no plano' if tot.diff > 0 else 'Passa da meta' }}</dt><dd class="num">{{ money(tot.diff|abs, False) }}</dd></div>{% endif %}
+        </dl>
+        <span id="f-sum"></span>{{ error('sum') }}
+        {% if fixes %}<div class="fam-btns">{% for act, text in fixes %}<button class="fp-btn sec sm" name="acao" value="{{ act }}">{{ text }}</button>{% endfor %}</div>{% endif %}
+      </section>
+
+      <section class="fp-stack" aria-labelledby="sf-h" style="--gap:.75rem"><h3 id="sf-h">Se sobrar ou faltar</h3>
+        <label class="fpc-field" id="f-surplus"><span class="lbl">Se sobrar dinheiro, ele vai para</span><input name="surplus_plan" value="{{ prop.surplus_plan }}" maxlength="{{ limits.plan }}"{{ inv('surplus') }}>{{ error('surplus') }}</label>
+        <fieldset id="f-shortfall"><legend>Se não alcançarmos a meta, o valor arrecadado vai para</legend><div class="fp-opts">
+          <label class="fp-opt"><input type="radio" name="shortfall_mode" value="ordem"{% if prop.shortfall_mode != 'outro' %} checked{% endif %}><span>Os itens, na ordem acima</span></label>
+          <label class="fp-opt"><input type="radio" name="shortfall_mode" value="outro"{% if prop.shortfall_mode == 'outro' %} checked{% endif %}><span>Outro destino</span></label></div></fieldset>
+        <label class="fpc-field"><span class="lbl">Qual destino (para “outro destino”)</span><input name="shortfall_plan" value="{{ prop.shortfall_plan }}" maxlength="{{ limits.plan }}"{{ inv('shortfall') }}>{{ error('shortfall') }}</label>
+      </section>
+
+      <section class="fp-stack" aria-labelledby="pz-h" style="--gap:.75rem"><h3 id="pz-h">Prazo</h3>
+        <label class="fpc-field" id="f-ends_on"><span class="lbl">Termina em</span><input type="date" name="ends_on" value="{{ prop.ends_on }}" min="{{ today.isoformat() }}" max="{{ max_end.isoformat() }}" aria-describedby="end-h"{{ inv('ends_on') }}>
+          <span class="help" id="end-h">Até {{ max_end.strftime('%d/%m/%Y') }} ({{ pol.duration_max_days }} dias desde a abertura). Termina às 23:59 do dia, no horário de Brasília.</span>{{ error('ends_on') }}</label>
+        <fieldset><legend>Quando bater a meta</legend><div class="fp-opts">
+          {% for key, text in on_goal.items() %}<label class="fp-opt"><input type="radio" name="on_goal" value="{{ key }}"{% if prop.on_goal == key %} checked{% endif %}><span>{{ text }}</span></label>{% endfor %}</div></fieldset>
+      </section>
+
+      <label class="fpc-field" id="f-reason"><span class="lbl">Por que mudar</span><textarea name="reason" maxlength="{{ limits.reason }}" rows="3" placeholder="Ex.: o orçamento das calhas subiu e incluímos a pintura que estava na sobra."{{ inv('reason') }}>{{ reason }}</textarea>
+        <span class="help">Aparece no histórico da campanha e no aviso a quem contribuiu.</span>{{ error('reason') }}</label>
+
+      <div class="fam-btns">
+        <button class="fp-btn sec" name="acao" value="salvar">Salvar e ver a comparação</button>
+        <button class="fp-btn" name="acao" value="enviar">Enviar para assinatura</button>
+      </div>
+      <p class="help">Enviar congela o aditivo e manda o termo com o plano novo para {{ resp_name or 'o responsável' }} assinar. A taxa e as regras da campanha não mudam.</p>
+    </form>
+    {% if amend %}<form method="post" action="{{ url_for('fund_amend.editor', cid=camp.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="fp-btn quiet sm" name="acao" value="desistir" data-confirm="Desistir do aditivo? O rascunho fica no registro e nada muda na campanha.">Desistir do aditivo</button></form>{% endif %}
+    {% endif %}
+
+    {% if cmp.changed %}
+    <section class="fp-box fp-stack" id="comparar" aria-labelledby="cmp-h" style="--gap:1rem"><h2 id="cmp-h">O que muda, lado a lado</h2>
+      {{ lines(cmp) }}
+      {{ comparison(cmp) }}
+    </section>
+    {% elif not amend %}
+    <section class="fp-box fp-stack" aria-labelledby="vig-h" style="--gap:.75rem"><h2 id="vig-h">O plano em vigor</h2>
+      <ol class="fam-lines">{% for it in base['items'] %}<li>{{ it.label }}: {{ money(it.planned_cents) }}</li>{% endfor %}</ol>
+      <p class="help">Meta {{ money(base.goal_cents) }}. Termina em {{ base.ends_on and base.ends_on[8:10] ~ '/' ~ base.ends_on[5:7] ~ '/' ~ base.ends_on[:4] }}.</p></section>
+    {% endif %}
+
+    <p><a href="{{ changes_url }}">Histórico de mudanças da campanha</a>{% if history %} ({{ history|length }}){% endif %}</p>
+  </div>
+</div>
+{% endblock %}
