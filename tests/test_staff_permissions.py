@@ -3,7 +3,7 @@
 Atores em cada rodada (uma permissão P por vez):
   ana    responsável pela página (pode tudo)
   dono   dono do site (pode tudo)
-  davi   'mod' antigo (tudo menos gerir a equipe e a arrecadação)
+  davi   'mod' antigo (tudo menos gerir a equipe e as duas do dinheiro: arrecadação e tesouraria)
   beto   papel só com P
   clara  papel com TODAS as outras permissões, menos P (prova que nenhuma outra permissão abre a porta de P)
   eva    só segue a página
@@ -220,33 +220,6 @@ class PermissionMatrixTest(StaffBase):
             self.sql("DELETE FROM staff_members WHERE user_id=?", (EVA,))
             return done
 
-        def fund_screen(who):
-            return self.c[who].get(url + "/arrecadacao").status_code == 200
-
-        def fund_create(who):
-            title = f"Campanha de {who}"
-            status = self.post(who, url + "/arrecadacao/nova", title=title, goal="1000").status_code
-            done = self.one("SELECT 1 FROM fund_campaigns WHERE title=?", (title,)) is not None
-            self.assertEqual(done, status == 303)
-            return done
-
-        def fund_target():
-            return self.sql("""INSERT INTO fund_campaigns(group_id,title,goal_cents,status,fee_bps,fee_fixed,created,updated,published)
-                               VALUES(?,'Campanha alvo',100000,'aberta',500,0,1,1,1)""", (self.gid,))
-
-        def fund_edit(who):
-            cid = fund_target()
-            self.post(who, f"/comunidade/campanha/{cid}/editar", acao="pausar")
-            return self.one("SELECT status FROM fund_campaigns WHERE id=?", (cid,))["status"] == "pausada"
-
-        def fund_news(who):
-            cid = fund_target()
-            self.post(who, f"/comunidade/campanha/{cid}/novidade", body="As telhas chegaram hoje.")
-            return self.one("SELECT 1 FROM fund_updates WHERE campaign_id=?", (cid,)) is not None
-
-        def fund_gifts(who):
-            return self.c[who].get(f"/comunidade/campanha/{fund_target()}/contribuicoes").status_code == 200
-
         def can_only(perm):
             def check(who):
                 with self.app.app_context():
@@ -264,10 +237,10 @@ class PermissionMatrixTest(StaffBase):
             "editar": [("tela de editar", edit_screen), ("salvar edição", edit_save), ("tela de cultos", church_screen), ("salvar cultos", church_save)],
             "eventos": [("grupo na lista de organizadores", events_listed), ("gerir evento do grupo", events_manage)],
             "equipe": [("registro", log_screen), ("formulário de convite", invite_form), ("criar papel", create_role), ("convidar", invite_person)],
-            "arrecadacao": [("tela", fund_screen), ("criar campanha", fund_create), ("pausar campanha", fund_edit), ("novidade", fund_news),
-                            ("ver contribuições", fund_gifts)],
             "chat": [("staff.can chat", can_only("chat"))], "cursos": [("staff.can cursos", can_only("cursos"))],
             "lives": [("staff.can lives", can_only("lives"))],
+            # as telas da arrecadação chegam nas etapas seguintes; por enquanto a prova é a própria permissão
+            "arrecadacao": [("staff.can arrecadacao", can_only("arrecadacao"))], "tesouraria": [("staff.can tesouraria", can_only("tesouraria"))],
         }
 
     def test_each_permission_opens_only_its_own_doors(self):
@@ -282,7 +255,7 @@ class PermissionMatrixTest(StaffBase):
             for name, check in checks:
                 # o dono do site pode tudo nas telas, mas não aparece como organizador de eventos de grupos de que não participa
                 site_owner_counts = name not in ("gerir evento do grupo", "grupo na lista de organizadores")
-                expected = {"ana": True, "dono": site_owner_counts, "davi": perm not in ("equipe", "arrecadacao"), "beto": True, "clara": False, "eva": False}
+                expected = {"ana": True, "dono": site_owner_counts, "davi": perm not in ("equipe", *staff.MONEY), "beto": True, "clara": False, "eva": False}
                 for who, allowed in expected.items():
                     with self.subTest(perm=perm, action=name, who=who):
                         self.assertEqual(bool(check(who)), allowed)

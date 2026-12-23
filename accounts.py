@@ -23,7 +23,7 @@ from requests.exceptions import RequestException
 from joserfc.errors import JoseError
 import phonenumbers
 
-from core import get_db, session_origin
+from core import SESSIONLESS_ENDPOINTS, get_db, session_origin
 
 
 bp = Blueprint("accounts", __name__)
@@ -182,6 +182,12 @@ def _renew_session(*, entering=False):
         session["tutorial_seen"] = True
 
 
+def mark_sign_in(via):
+    """Hora e meio da entrada neste navegador. A assinatura de termos pede entrada recente (fund_sign.auth_recent)."""
+    session["auth_at"] = int(time.time())
+    session["auth_via"] = via
+
+
 def _is_owner(user):
     """O 'sub' identifica uma conta Google mesmo quando o e-mail é alterado."""
     owner = _setting("OWNER_GOOGLE_SUB")
@@ -241,7 +247,7 @@ def load_account():
     g.user = None
     # Entregamos esses recursos sem tocar no cookie de autenticação. Assim o
     # cache público de um arquivo estático pode servir todos os visitantes.
-    if request.endpoint in {"static", "health", "billing.webhook"}:
+    if request.endpoint in SESSIONLESS_ENDPOINTS:
         return
     user_id = session.get("user_id")
     if user_id is None:
@@ -438,6 +444,7 @@ def complete_social_login(provider, subject_key, email, display_name, accepted_p
     # associar o navegador ao cadastro; o formulário seguinte recebe novo CSRF.
     _renew_session(entering=True)
     session["user_id"] = user_id
+    mark_sign_in(provider)
     session.permanent = True              # a sequência diária não pode acabar quando o navegador fecha
     if user and not (user["phone_e164"] or phone):
         return redirect(url_for("accounts.phone", next=destination))
@@ -505,10 +512,6 @@ def delete_account():
     # antes de remover a conta, para o cliente manter acesso ao cancelamento.
     # A primeira consulta pode precisar confirmar a expiração de uma sessão
     # na Stripe. Esperamos a rede antes de reservar a escrita no banco local.
-    import fundraising
-    if fundraising.blocks_deletion(db, user_id):
-        flash("Encerre as campanhas de arrecadação da igreja, ou passe a página a outro responsável, antes de excluir a conta.")
-        return redirect(url_for("accounts.profile"))
     with db:
         allowed = can_delete_account(user_id)
     if allowed:
@@ -518,7 +521,6 @@ def delete_account():
             # desde a primeira consulta. A segunda leitura fecha essa janela.
             allowed = can_delete_account(user_id)
             if allowed:
-                fundraising.forget_donor(db, user_id)
                 db.execute("DELETE FROM users WHERE id = ?", (user_id,))
                 forget_user(user_id)
     if not allowed:

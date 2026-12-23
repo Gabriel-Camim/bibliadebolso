@@ -13,7 +13,8 @@
   <h2>Avisos por e-mail</h2>
   <p class="pn-small">E-mails necessários, como confirmação de pedido e rastreio, chegam sempre. Os demais avisos têm ajuste próprio:</p>
   <ul class="pn-links">
-    <li><a href="#versiculo-email">Versículo do dia por e-mail</a>: escolha a hora logo abaixo.</li>
+    <li><a href="#versiculo-email">Versículo do dia</a>: escolha a hora e o canal logo abaixo.</li>
+    <li><a href="#lembrete-leitura">Lembrete de leitura</a>: um e-mail se você passar 3 dias sem ler.</li>
     {% if community_on() %}<li><a href="{{ url_for('social.edit_profile', _anchor='avisos-email') }}">E-mails da comunidade</a>: amigos, grupos, eventos e com que frequência.</li>{% endif %}
     <li><a href="{{ url_for('prayer.journal', _anchor='lembrete') }}">Lembrete de oração por e-mail</a>: escolha o horário ou desligue.</li>
   </ul>
@@ -21,16 +22,38 @@
 </form>
 
 <article class="pn-card" id="versiculo-email">
-  <h2>Versículo do dia por e-mail</h2>
-  {% if g.user.email %}
-  <p class="pn-small">O mesmo versículo de Hoje, com um link para ler e outro para estudar. Uma vez por dia, no horário de Brasília.</p>
-  <form method="post" action="{{ url_for('panel.verse_mail_save') }}" class="pn-inline">
+  <h2>Versículo do dia</h2>
+  {% set can_mail = g.user.email %}{% set can_wa = verse_whatsapp and g.user.phone_e164 %}
+  {% if can_mail or can_wa %}
+  <p class="pn-small">O mesmo versículo de Hoje, uma vez por dia, no horário de Brasília. Só chega se você marcar abaixo, e cada mensagem traz um link para parar de receber.</p>
+  <form method="post" action="{{ url_for('panel.verse_mail_save') }}" class="pn-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-    <label for="vm-hora">Receber às</label>
-    <select id="vm-hora" name="hora"><option value="">Não quero receber</option>{% for h in verse_hours %}<option value="{{ h }}"{% if verse_hour == h %} selected{% endif %}>{{ h }}h</option>{% endfor %}</select>
-    <button class="button secondary small" type="submit">Salvar</button>
+    <input type="hidden" name="canais" value="1">
+    <fieldset class="pn-choices"><legend class="visually-concealed">Por onde receber</legend>
+      {% if can_mail %}<label class="pn-radio"><input type="checkbox" name="email" value="1"{% if verse_channels.email %} checked{% endif %}><span><strong>Por e-mail</strong><small>{{ g.user.email }}</small></span></label>{% endif %}
+      {% if can_wa %}<label class="pn-radio"><input type="checkbox" name="whatsapp" value="1"{% if verse_channels.whatsapp %} checked{% endif %}><span><strong>Por WhatsApp</strong><small>No celular da sua conta, final {{ g.user.phone_e164[-4:] }}.</small></span></label>{% endif %}
+    </fieldset>
+    <div class="pn-inline">
+      <label for="vm-hora">Receber às</label>
+      <select id="vm-hora" name="hora"><option value="">Não quero receber</option>{% for h in verse_hours %}<option value="{{ h }}"{% if verse_hour == h %} selected{% endif %}>{{ h }}h</option>{% endfor %}</select>
+      <button class="button secondary small" type="submit">Salvar</button>
+    </div>
   </form>
   {% else %}<p class="pn-small">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o versículo do dia.</p>{% endif %}
+</article>
+
+<article class="pn-card" id="lembrete-leitura">
+  <h2>Lembrete de leitura</h2>
+  {% if g.user.email %}
+  <p class="pn-small">Se você passar 3 dias inteiros sem ler, mandamos um e-mail curto com o ponto em que parou. No máximo um por semana, e cada e-mail traz um link para parar de receber.</p>
+  <form method="post" action="{{ url_for('panel.reading_reminder_save') }}" class="pn-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <fieldset class="pn-choices"><legend class="visually-concealed">Lembrete por e-mail</legend>
+      <label class="pn-radio"><input type="checkbox" name="lembrete" value="1"{% if reading_reminder_since %} checked{% endif %}><span><strong>Me lembrar por e-mail quando eu passar 3 dias sem ler</strong><small>{{ g.user.email }}{% if reading_reminder_since %} · ligado em {{ reading_reminder_since }}{% endif %}</small></span></label>
+    </fieldset>
+    <div class="pn-actions"><button class="button secondary small" type="submit">Salvar</button></div>
+  </form>
+  {% else %}<p class="pn-small">Sua conta não tem e-mail. Entre com uma conta de e-mail para receber o lembrete de leitura.</p>{% endif %}
 </article>
 
 <article class="pn-card">

@@ -279,11 +279,10 @@ def page_context(db, g, user, code=None):
     place = ", ".join(x for x in (c["address"], c["district"]) if x)
     mine_count = db.execute("SELECT count(*) FROM church_members WHERE user_id=?", (user["id"],)).fetchone()[0] if user else 0
     import events
-    import fundraising
     import prayer_social
     from prayer import present_count
     live = prayer_social.live_meeting(db, g["id"])
-    return {"campaigns": fundraising.church_campaigns(db, g["id"]), "live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "count": count,
+    return {"live": live, "praying": present_count(f"igreja:{g['id']}") if live else 0, "c": c, "mine": mine, "count": count,
             "member": member, "can_members": can_members, "show_count": can_members or member or count >= MIN_PUBLIC_COUNT,
             "pending": pending, "leaders": leaders, "links": links, "services": items, "next": upcoming,
             "stream": upcoming["item"]["stream_url"] if upcoming else "", "place": place,
@@ -313,15 +312,21 @@ def _home_city(db, user):
     return (text, "", key(text, False)) if key(text, False) else None
 
 
-def _directory(db, q="", uf="", city_key="", den="", today=False, stream=False, access=False, now=None):
-    """Igrejas do diretório já com o próximo culto aberto e os selos. Três consultas: igrejas, cultos (num IN) e ao vivo."""
+def _directory(db, q="", uf="", city_key="", den="", today=False, stream=False, access=False, now=None, fund=False, campaign=False):
+    """Igrejas do diretório já com o próximo culto aberto e os selos. Três consultas: igrejas, cultos (num IN) e ao vivo.
+    fund (arrecadação ligada, etapa 12): traz o título da campanha aberta mais recente; campaign: só igrejas com uma."""
     from zoneinfo import ZoneInfo
     import lives
     local = datetime.fromtimestamp(now or _now(), ZoneInfo("America/Sao_Paulo"))
     sql = """SELECT g.id, g.slug, g.name, c.denomination, c.district, c.city, c.uf, c.has_stream, d.icon_media,
-             EXISTS (SELECT 1 FROM lives l WHERE l.group_id=g.id AND (l.status='ao_vivo' OR (l.status='agendada' AND l.starts_at>?))) AS has_live
-             FROM church_profiles c JOIN groups g ON g.id=c.group_id AND g.hidden=0 LEFT JOIN group_details d ON d.group_id=g.id
+             EXISTS (SELECT 1 FROM lives l WHERE l.group_id=g.id AND (l.status='ao_vivo' OR (l.status='agendada' AND l.starts_at>?))) AS has_live"""
+    if fund:
+        sql += """, (SELECT f.title FROM fund_campaigns f WHERE f.group_id=g.id AND f.status='aberta'
+                     ORDER BY f.published_at DESC, f.id DESC LIMIT 1) AS fund_title"""
+    sql += """ FROM church_profiles c JOIN groups g ON g.id=c.group_id AND g.hidden=0 LEFT JOIN group_details d ON d.group_id=g.id
              WHERE c.status!='suspensa'"""
+    if fund and campaign:
+        sql += " AND EXISTS (SELECT 1 FROM fund_campaigns f WHERE f.group_id=g.id AND f.status='aberta')"
     stamp = now or _now()
     args = [stamp - 3 * 3600]
     if q:
@@ -380,22 +385,27 @@ def church_list():
     den = social._text(args.get("den"), 60)
     city = social._text(args.get("cidade"), 60)
     today, stream, access = bool(args.get("hoje")), bool(args.get("transmite")), bool(args.get("acessivel"))
-    filtered = bool(q or uf or den or city or today or stream or access)
+    import fund_sign
+    fund = fund_sign.module_visible(db, user)                    # arrecadação (etapa 12): só com o módulo ligado
+    campaign = fund and bool(args.get("campanha"))
+    filtered = bool(q or uf or den or city or today or stream or access or campaign)
     rows, home = None, None
     if user and not filtered and not args.get("todas"):
         home = _home_city(db, user)
         if home:
-            rows = _directory(db, city_key=home[2], uf=home[1])
+            rows = _directory(db, city_key=home[2], uf=home[1], fund=fund)
             if not rows:
                 rows, home = None, None                 # nenhuma igreja na cidade da pessoa: mostra todas, sem aviso
     if rows is None:
-        rows = _directory(db, q, uf, key(city, False) if city else "", den, today, stream, access)
+        rows = _directory(db, q, uf, key(city, False) if city else "", den, today, stream, access, fund=fund, campaign=campaign)
     mine = []
     if user:
         mine = [dict(r) for r in db.execute("""SELECT g.slug, g.name, cm.status, cm.is_primary, c.city, c.uf FROM church_members cm JOIN groups g ON g.id=cm.group_id
                                                JOIN church_profiles c ON c.group_id=g.id WHERE cm.user_id=? ORDER BY cm.is_primary DESC""", (user["id"],))]
     keep = {k: v for k, v in (("q", q), ("uf", uf), ("den", den), ("cidade", city)) if v}
     chips = [("hoje", "Hoje", today), ("transmite", "Com transmissão", stream), ("acessivel", "Tem acessibilidade", access)]
+    if fund:
+        chips.append(("campanha", "Com campanha aberta", campaign))
     on = {name: 1 for name, _, active in chips if active}
     chip_links = [{"label": label, "on": active,
                    "url": url_for("social.church_list", **keep, **{k: v for k, v in on.items() if k != name}, **({} if active else {name: 1}),

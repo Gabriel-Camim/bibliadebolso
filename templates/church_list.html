@@ -28,6 +28,7 @@
   <ul class="ch-list cd-list">{% for x in rows %}<li><a href="{{ url_for('social.group', slug=x.slug) }}">{% if x.icon_media %}<img class="av av-md av-arch" src="{{ url_for('social.media_mini', media_id=x.icon_media) }}" alt="">{% else %}{{ avatar(x.id, x.name, 0, 'md', 'arco') }}{% endif %}
     <span><b>{{ x.name }}</b><small>{{ x.denomination ~ ' · ' if x.denomination }}{{ x.district ~ ', ' if x.district }}{{ x.city }} ({{ x.uf }})</small>
       {% if x.next %}<strong class="cd-next">{{ x.next.when }} {{ x.next.time }} · {{ x.next.item.name }}</strong>{% endif %}
+      {% if x.fund_title %}<span class="cd-fund">Campanha: {{ x.fund_title }}</span>{% endif %}
       {% if x.live_now or x.streams %}<span class="cd-tags">{% if x.live_now %}<em class="cd-tag is-live">Ao vivo agora</em>{% endif %}{% if x.streams %}<em class="cd-tag">Transmite on-line</em>{% endif %}</span>{% endif %}</span></a></li>
   {% else %}<li class="cm-empty">{% if filtered %}<p class="cm-empty-t">Não achamos igreja com essa busca.</p><p>Confira a grafia da cidade ou tire um filtro.{% if g.user %} Se a igreja ainda não está aqui, você pode cadastrá-la.{% endif %}</p>
       <p class="cm-empty-act"><a class="button secondary small" href="{{ url_for('social.church_list', todas=1) }}">Ver todas as igrejas</a>{% if g.user %}<a class="button primary small" href="{{ url_for('social.new_church', nome=q, uf=uf) }}">Cadastre a sua igreja</a>{% endif %}</p>

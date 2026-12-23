@@ -1,0 +1,29 @@
+{# Campanhas no Início da página da igreja (etapa 12, final/igreja.html): até 2 abertas, a mais recente em destaque com
+   Contribuir, as encerradas mais recentes e o link para todas. fb vem de fund_map.church_block (None: o bloco some). #}
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_map.css') }}">
+{% set ft = fb.feat %}
+<section class="fp fm-church" id="campanhas" aria-labelledby="fm-church-h">
+  <div class="fm-church-h"><h3 id="fm-church-h">Campanhas</h3><a href="{{ fb.all_url }}">Todas ({{ fb.count }})</a></div>
+  {% if fb.strip %}<div class="fp-band team fm-staff" role="note"><p><b>{{ 'Você administra o site.' if fb.strip.role == 'dono_site' else ('Você é da equipe de arrecadação.' if fb.strip.new_url else 'Você é da tesouraria da igreja.') }}</b>
+    {% if fb.strip.waiting %}A campanha “{{ fb.strip.title }}” tem {{ fb.strip.waiting }} {{ 'comentário esperando' if fb.strip.waiting == 1 else 'comentários esperando' }} aprovação.{% else %}Nada esperando aprovação.{% endif %}</p>
+    <div class="fm-btns">{% if fb.strip.new_url %}<a class="fp-btn sm" href="{{ fb.strip.new_url }}">Nova campanha</a>{% endif %}<a class="fp-btn sec sm" href="{{ fb.strip.url }}">Abrir o painel da campanha</a></div></div>{% endif %}
+  <article class="fm-feat" aria-labelledby="fm-feat-h">
+    {% if ft.cover %}<img src="{{ ft.cover }}?v=wide" alt="{{ ft.cover_alt }}" width="640" height="360" loading="lazy" decoding="async">{% endif %}
+    <div class="fm-in">
+      <h4 id="fm-feat-h"><a href="{{ ft.path }}?de=igreja">{{ ft.title }}</a></h4>
+      {% if fb.prog.next %}<p>{{ fb.prog.next }}</p>{% elif ft.summary %}<p>{{ ft.summary }}</p>{% endif %}
+      <div class="fp-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ fb.prog.goal // 100 }}" aria-valuenow="{{ [fb.prog.raised, fb.prog.goal]|min // 100 }}" aria-valuetext="{{ fb.prog.aria }}">
+        {% for p in fb.prog.parts %}<i style="flex:{{ p.cents }}"{% if p.full %} class="full"{% endif %}>{% if not p.full and p.fill %}<b style="width:{{ p.fill }}%"></b>{% endif %}</i>{% else %}<i style="flex:1"><b style="width:{{ ft.fill }}%"></b></i>{% endfor %}</div>
+      <p class="fm-facts"><span><b class="num">{{ ft.raised_text }}</b> de {{ ft.goal_text }}</span><span>{{ fb.prog.count_text|capitalize }}</span><span>{{ ft.left|capitalize }}</span></p>
+      <div class="fm-btns"><a class="fp-btn" href="{{ ft.path }}?de=igreja#contribuir">Contribuir</a><a class="fp-btn sec" href="{{ ft.path }}?de=igreja">Ver a campanha</a></div>
+    </div>
+  </article>
+  {% if fb.others %}<ul class="fm-rows" aria-label="Outra campanha aberta">{% for o in fb.others %}
+    <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.raised_text }} de {{ o.goal_text }} · {{ o.left }}</small></span>
+      <span class="fp-bar fm-bar" aria-hidden="true"><i><b style="width:{{ o.fill }}%"></b></i></span></a></li>{% endfor %}</ul>{% endif %}
+  {% if fb.closed %}<p class="fm-sub">Encerradas</p>{% set pf = fund_proofs_for(fb.closed|map(attribute='id')|list) %}
+  <ul class="fm-rows" aria-label="Campanhas encerradas">{% for o in fb.closed %}
+    <li><a href="{{ o.path }}?de=igreja"><span><b>{{ o.title }}</b><small>{{ o.when }}{% if pf[o.id] and pf[o.id].n %} · {{ pf[o.id].n }} {{ 'comprovante' if pf[o.id].n == 1 else 'comprovantes' }}{% endif %}</small></span><span class="v num">{{ o.raised_text }}</span></a>
+      {% if pf[o.id] %}<a class="fp-contas" href="{{ pf[o.id].url }}">Ver as contas<span class="fp-vh"> de {{ o.title }}</span></a>{% endif %}</li>{% endfor %}</ul>{% endif %}
+  <a href="{{ fb.all_url }}">Todas as campanhas da igreja ({{ fb.count }})</a>
+</section>

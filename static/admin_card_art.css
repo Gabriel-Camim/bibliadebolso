@@ -1,0 +1,10 @@
+.ca-search {display:grid;gap:.7rem;max-width:40rem}
+.ca-search label {display:grid;gap:.3rem;font-weight:600}
+.ca-tabs {display:flex;gap:1rem;margin:1.2rem 0 .6rem;flex-wrap:wrap}
+.ca-tabs a[aria-current] {font-weight:700;text-decoration:underline}
+.ca-grid {list-style:none;margin:0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.ca-item {display:grid;gap:.5rem;align-content:start}
+.ca-item img {width:100%;height:auto;border-radius:.6rem;background:var(--surface-2)}
+.ca-credit {margin:0;font-weight:600}
+.ca-item .muted {margin:0;font-size:.85rem}
+.ca-item .btn-row {display:flex;gap:.5rem;flex-wrap:wrap}

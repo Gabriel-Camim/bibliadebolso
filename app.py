@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 50
+SCHEMA_VERSION = 63
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -57,6 +57,22 @@ import social_mail
 import staging as staging_demo
 import donations
 import fundraising
+import fund_sign
+import fund_connect
+import fund_campaigns
+import fund_states
+import fund_page
+import fund_give
+import fund_refunds
+import fund_notices
+import fund_talk
+import fund_map
+import fund_panel
+import fund_proofs
+import fund_recon
+import fund_moderation
+import fund_close
+import fund_amend
 import events
 import shop
 import study
@@ -74,6 +90,10 @@ import helpme
 import notify
 import tutorial
 import verse_quality
+import verse_card
+import card_art          # acervo de fundos dos cartões (rotas no blueprint do cartão)
+import render_gate
+render_gate.tune()        # menos áreas de memória do malloc: o servidor tem 512 MB e 16 threads
 
 
 CONSENT_COOKIE = "biblia_cookies"          # escolha de cookies (essencial): "essential" ou "preferences"
@@ -162,6 +182,23 @@ def initialize_database(backend):
     affiliates.init_affiliates(db)
     shop.init_shop(db)
     donations.init_donations(db)
+    fundraising.init(db)
+    fund_sign.init(db)
+    fund_connect.init(db)
+    fund_campaigns.init(db)
+    fund_states.init(db)
+    fund_page.init(db)
+    fund_give.init(db)
+    fund_refunds.init(db)
+    fund_notices.init(db)
+    fund_talk.init(db)
+    fund_map.init(db)
+    fund_panel.init(db)
+    fund_proofs.init(db)
+    fund_recon.init(db)
+    fund_moderation.init(db)
+    fund_close.init(db)
+    fund_amend.init(db)
     community.init_community(db)
     events.init_events(db)
     melhor_envio.init_oauth(db)
@@ -171,6 +208,8 @@ def initialize_database(backend):
     panel.init_panel(db)
     import verse_mail
     verse_mail.init(db)
+    import reading_reminder
+    reading_reminder.init(db)
     gifts.init_gifts(db)
     prayer.init_prayer(db)
     helpme.init_helpme(db)
@@ -180,6 +219,8 @@ def initialize_database(backend):
     achievements.init_achievements(db)   # depois da comunidade: achievement_posts aponta para posts
     social_mail.init(db)
     caminho.init_caminho(db)
+    verse_card.init(db)             # receitas do cartão do versículo (endereço curto /c/<código>)
+    card_art.init(db)               # acervo de fundos dos cartões (artes prontas, aprovadas uma a uma)
     with db:
         db.execute("INSERT OR IGNORE INTO site_schema_versions(version) VALUES(?)", (SCHEMA_VERSION,))
     if staging_demo.active():
@@ -269,7 +310,7 @@ def create_app(config=None):
     timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.admin_bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, fund_campaigns.bp, fund_states.bp, fund_page.bp, fund_give.bp, fund_refunds.bp, fund_notices.bp, fund_talk.bp, fund_map.bp, fund_panel.bp, fund_proofs.bp, fund_recon.bp, fund_moderation.bp, fund_amend.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
@@ -454,6 +495,7 @@ def create_app(config=None):
                        bible_url=url_for("bible.locate", verse_id=verse["id"]),
                        annotate_url=url_for("bible.annotate", verse_id=verse["id"]),
                        gift_url=url_for("gifts.create", v=verse["id"]),
+                       card_url=url_for("cartao.page", verse_id=verse["id"]),
                        study_url=url_for("study.start", verse_id=verse["id"]))
 
     @app.get("/sobre")
@@ -486,8 +528,8 @@ def create_app(config=None):
     @app.before_request
     def restore_cookie_choice():
         # Recupera a escolha guardada quando a sessão é nova (navegador reaberto).
-        # Arquivos estáticos ficam de fora para continuarem sem Set-Cookie e cacheáveis.
-        if request.endpoint != "static" and "cookie_choice" not in session:
+        # Arquivos estáticos e imagens públicas (cartão) ficam de fora para continuarem sem Set-Cookie e cacheáveis.
+        if request.endpoint not in core.SESSIONLESS_ENDPOINTS and "cookie_choice" not in session:
             saved = request.cookies.get(CONSENT_COOKIE)
             if saved in {"essential", "preferences"}:
                 session["cookie_choice"] = saved
@@ -558,7 +600,8 @@ def create_app(config=None):
             # Fotos de perfil: o endereço leva ?v=<versão da foto>, então o navegador pode guardar a imagem (só nele,
             # "private") em vez de pedi-la de novo a cada página. Trocar a foto muda o endereço.
             face = request.endpoint in ("social.photo", "panel.avatar") and response.status_code == 200 and "max-age" in kept
-            if "public" not in kept and not face:
+            # Quem já pediu no-store (páginas com código secreto no endereço, como a volta do pagamento) fica assim.
+            if "public" not in kept and not face and "no-store" not in kept:
                 # Visitante sem conta: a página pode ficar na memória do navegador para o "voltar"
                 # (mantém a rolagem), mas é sempre conferida de novo ao abrir ou recarregar e nunca
                 # fica guardada em servidores no caminho. Com conta aberta, nada fica guardado.
@@ -627,6 +670,9 @@ def create_app(config=None):
         if request.endpoint == "panel.avatar_upload":        # foto de celular grande: volta ao perfil com o motivo
             flash("A foto passa de 4 MB. Escolha uma menor ou tire um print dela.")
             return redirect(url_for("panel.profile_edit"), code=303)
+        if request.endpoint == "fund_campaigns.step":           # fotos ou orçamento da campanha: volta à etapa com o limite
+            flash("Os arquivos passam do limite deste envio (15 MB cada foto, 48 MB no total). Envie menos de uma vez.")
+            return redirect(request.full_path.rstrip("?"), code=303)
         if (request.endpoint or "").startswith("social."):   # fotos da comunidade: volta ao formulário dizendo o limite
             flash("As imagens passam do limite deste envio (15 MB cada, 48 MB no total). Escolha arquivos menores.")
             return redirect(request.full_path.rstrip("?"), code=303)

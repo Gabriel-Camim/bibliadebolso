@@ -185,16 +185,158 @@ class PanelTest(TestCase):
             self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 7, 5, tzinfo=BRT)), 1)
             self.assertEqual(verse_mail.flush(send, datetime(2026, 12, 19, 9, 5, tzinfo=BRT)), 0)
             token = get_db().execute("SELECT token FROM verse_mail WHERE user_id=2").fetchone()["token"]
-        to, subject, text, unsubscribe = sent[0]
+        to, subject, text, unsubscribe, html = sent[0]
         self.assertEqual(to, "x@example.invalid")
         self.assertTrue(subject.startswith("Versículo do dia"))
         self.assertIn("/hoje", text)
         self.assertIn(token, unsubscribe)
+        # o cartão de hoje vai como imagem (endereço curto absoluto), com o texto do versículo no alt e o link de sair
+        self.assertRegex(html, r'<img src="[^"]*/c/[A-Za-z0-9]+\.(png|jpg)\?parte=1&amp;v=')
+        self.assertIn(token, html)
+        self.assertIn('alt="“', html)
         self.assertEqual(self.anon.get(f"/versiculo-do-dia/email/sair/{token}").status_code, 200)
         self.anon.post(f"/versiculo-do-dia/email/sair/{token}")
         with self.app.app_context():
             self.assertIsNone(get_db().execute("SELECT 1 FROM verse_mail WHERE user_id=2").fetchone())
         self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "hora": ""})
+
+    def test_verse_of_the_day_whatsapp_is_hidden_until_the_switch_is_on(self):
+        from unittest import mock
+        page = self.maria.get("/conta/privacidade").get_data(as_text=True)
+        self.assertNotIn('name="whatsapp"', page)
+        self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "email": "1", "whatsapp": "1"})
+        with self.app.app_context():
+            self.assertIsNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
+            self.assertIsNotNone(get_db().execute("SELECT 1 FROM verse_mail WHERE user_id=2").fetchone())
+        with mock.patch.dict(os.environ, {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1",
+                                          "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}):
+            self.assertIn('name="whatsapp"', self.maria.get("/conta/privacidade").get_data(as_text=True))
+        with mock.patch.dict(os.environ, {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "HOMOLOGACAO": "0"}):
+            self.assertNotIn('name="whatsapp"', self.maria.get("/conta/privacidade").get_data(as_text=True))   # sem modelo, não liga
+
+    def test_verse_of_the_day_whatsapp_opt_in_sends_once_per_day_and_unsubscribes(self):
+        from unittest import mock
+        from datetime import datetime
+        import verse_mail
+        from events import BRT
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        with mock.patch.dict(os.environ, env):
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1"})
+            self.joao.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "email": "1"})
+            with self.app.app_context():
+                db = get_db()
+                self.assertIsNone(db.execute("SELECT 1 FROM verse_mail WHERE user_id=2").fetchone())          # só WhatsApp
+                self.assertIsNone(db.execute("SELECT 1 FROM verse_whatsapp WHERE user_id=3").fetchone())      # só e-mail
+            sent = []
+            send = lambda to, params: sent.append((to, params)) or (True, "")
+            with self.app.test_request_context():
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 19, 6, 0, tzinfo=BRT)), 0)
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 19, 7, 5, tzinfo=BRT)), 1)
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 19, 8, 5, tzinfo=BRT)), 0)   # nada duas vezes no dia
+                self.assertEqual(verse_mail.flush_whatsapp(send, datetime(2026, 12, 20, 7, 5, tzinfo=BRT)), 1)   # no outro dia, sim
+                token = get_db().execute("SELECT token FROM verse_whatsapp WHERE user_id=2").fetchone()["token"]
+            to, (reference, text, leave) = sent[0]
+            self.assertEqual(to, "5511987654322")
+            self.assertTrue(reference and text)
+            self.assertTrue(leave.endswith(f"/versiculo-do-dia/whatsapp/sair/{token}"))
+            self.assertEqual(self.anon.get(f"/versiculo-do-dia/whatsapp/sair/{token}").status_code, 200)
+            self.anon.post(f"/versiculo-do-dia/whatsapp/sair/{token}")
+            with self.app.app_context():
+                self.assertIsNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
+            self.assertEqual(self.anon.post(f"/versiculo-do-dia/whatsapp/sair/{token}").status_code, 404)
+
+    def test_verse_whatsapp_stops_on_failure_and_drops_a_changed_number(self):
+        from unittest import mock
+        from datetime import datetime
+        import verse_mail
+        from events import BRT
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        with mock.patch.dict(os.environ, env):
+            for client in (self.owner, self.maria, self.joao):
+                client.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1"})
+            with self.app.app_context():
+                db = get_db()
+                with db:
+                    db.execute("UPDATE users SET phone_e164='+5511900000000' WHERE id=3")     # João trocou de celular
+            calls = []
+            fail = lambda to, params: calls.append(to) or (False, "HTTP 401")
+            with self.app.test_request_context():
+                self.assertEqual(verse_mail.flush_whatsapp(fail, datetime(2026, 12, 19, 7, 5, tzinfo=BRT)), 0)
+                db = get_db()
+                self.assertEqual(len(calls), 1)                                            # parou no primeiro erro
+                left = db.execute("SELECT count(*) FROM verse_whatsapp WHERE last_day=''").fetchone()[0]
+                self.assertGreaterEqual(left, 1)                                           # o resto fica para a próxima hora
+                self.assertIsNone(db.execute("SELECT 1 FROM verse_whatsapp WHERE user_id=3 AND last_day<>''").fetchone())
+            with self.app.test_request_context():
+                ok = lambda to, params: calls.append(to) or (True, "")
+                verse_mail.flush_whatsapp(ok, datetime(2026, 12, 19, 8, 5, tzinfo=BRT))
+                self.assertIsNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=3").fetchone())
+                self.assertNotIn("5511900000000", calls)
+            # Com a chave desligada nada sai, e salvar só o e-mail não apaga o aceite do WhatsApp.
+        self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "email": "1"})
+        with self.app.test_request_context():
+            self.assertEqual(verse_mail.flush_whatsapp(lambda *a: (True, ""), datetime(2026, 12, 21, 7, 5, tzinfo=BRT)), 0)
+            self.assertIsNotNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
+
+    def test_verse_whatsapp_overlapping_runs_never_send_twice(self):
+        from unittest import mock
+        from datetime import datetime
+        import verse_mail
+        from events import BRT
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        when = datetime(2026, 12, 19, 7, 5, tzinfo=BRT)
+        with mock.patch.dict(os.environ, env):
+            for client in (self.maria, self.joao):
+                client.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1"})
+            sent = []
+
+            def send(to, params):          # uma segunda rodada do agendador começa no meio da primeira
+                sent.append(to)
+                if len(sent) == 1:
+                    verse_mail.flush_whatsapp(send, when)
+                return True, ""
+            with self.app.test_request_context():
+                verse_mail.flush_whatsapp(send, when)
+        self.assertEqual(sorted(sent), ["5511987654322", "5511987654323"])
+
+    def test_verse_whatsapp_consent_does_not_follow_a_new_phone(self):
+        from unittest import mock
+        env = {"VERSE_WHATSAPP": "1", "WHATSAPP_TOKEN": "t", "WHATSAPP_PHONE_ID": "1", "WHATSAPP_VERSE_TEMPLATE": "versiculo_do_dia", "HOMOLOGACAO": "0"}
+        with mock.patch.dict(os.environ, env):
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "7", "whatsapp": "1", "email": "1"})
+            self.assertIn('name="whatsapp" value="1" checked', self.maria.get("/conta/privacidade").get_data(as_text=True))
+            with self.app.app_context():
+                db = get_db()
+                with db:
+                    db.execute("UPDATE users SET phone_e164='+5511900000000' WHERE id=2")
+            self.assertNotIn('name="whatsapp" value="1" checked', self.maria.get("/conta/privacidade").get_data(as_text=True))
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "8", "email": "1"})
+            with self.app.app_context():
+                self.assertIsNone(get_db().execute("SELECT 1 FROM verse_whatsapp WHERE user_id=2").fetchone())
+            self.maria.post("/conta/versiculo-por-email", data={"csrf_token": "tok", "canais": "1", "hora": "8", "whatsapp": "1"})
+            with self.app.app_context():
+                self.assertEqual(get_db().execute("SELECT phone FROM verse_whatsapp WHERE user_id=2").fetchone()["phone"], "+5511900000000")
+
+    def test_send_template_builds_the_meta_request_without_line_breaks(self):
+        from unittest import mock
+        import notify
+        captured = {}
+
+        class Reply:
+            status_code = 200
+
+        def fake_post(url, json=None, **kwargs):
+            captured.update(url=url, body=json, headers=kwargs.get("headers"))
+            return Reply()
+        with mock.patch.dict(os.environ, {"WHATSAPP_TOKEN": "segredo", "WHATSAPP_PHONE_ID": "42", "HOMOLOGACAO": "0"}), \
+                mock.patch("notify.requests.post", fake_post):
+            self.assertEqual(notify.send_template("5511987654322", "versiculo_do_dia", ["Jo 3:16", "Porque Deus\namou", "x"]), (True, ""))
+            self.assertEqual(notify.send_template("+55 11", "versiculo_do_dia", ["a"])[0], False)
+        params = captured["body"]["template"]["components"][0]["parameters"]
+        self.assertEqual(params[1]["text"], "Porque Deus amou")
+        self.assertTrue(captured["url"].endswith("/42/messages"))
+        with mock.patch.dict(os.environ, {"WHATSAPP_TOKEN": "segredo", "WHATSAPP_PHONE_ID": "42", "HOMOLOGACAO": "1"}):
+            self.assertFalse(notify.send_template("5511987654322", "versiculo_do_dia", ["a"])[0])   # homologação nunca envia
 
     def test_privacy_preferences_save_and_account_deletion_removes_everything(self):
         self.save_profile(self.maria)

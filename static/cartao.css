@@ -1,0 +1,184 @@
+/* Página do cartão do versículo (/cartao/<id>): a imagem à esquerda (em cima no celular), o texto e as ações ao lado.
+   Com JavaScript (classe cg-js no <html>), a imagem começa escondida atrás de um cartão "sendo montado" e aparece
+   quando o cartao.js marca .is-ready. Se o script não carregar, a imagem aparece sozinha depois de 4 s. */
+.cg {display:grid;gap:1.5rem;align-items:start;grid-template-columns:minmax(0,1fr);max-width:68rem;margin:0 auto 2.5rem}
+
+
+.cg-stage {--cg-w:1080;--cg-h:1350;position:relative;margin:0;aspect-ratio:var(--cg-w)/var(--cg-h);width:min(100%,26rem);
+  width:min(100%,26rem,calc((100svh - 14rem) * var(--cg-w) / var(--cg-h)));justify-self:center;
+  border-radius:1.1rem;overflow:hidden;background:var(--surface-2);box-shadow:var(--shadow-2)}
+.cg-img {display:block;width:100%;height:100%;object-fit:cover;transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.cg-loading {position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:.9rem;padding:16% 13%;
+  background:linear-gradient(180deg,var(--surface) 0,var(--surface-3) 100%)}
+.cg-loading-quote {font:700 4.5rem/1 var(--serif);color:var(--gold);opacity:.45;margin-bottom:-.6rem}
+.cg-line {display:block;height:.95rem;border-radius:.5rem;background:var(--line);position:relative;overflow:hidden}
+.cg-line-short {width:62%}
+.cg-loading-ref {display:block;width:38%;height:.75rem;border-radius:.4rem;background:var(--gold-soft);margin:1.4rem auto 0}
+.cg-line::after {content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface) 80%,transparent),transparent);animation:cg-shine 1.1s ease-in-out infinite}
+.cg-bar {position:absolute;left:13%;right:13%;bottom:9%;height:.3rem;border-radius:1rem;background:var(--line-faint);overflow:hidden}
+.cg-bar span {display:block;height:100%;width:0;background:var(--gold);border-radius:inherit}
+
+.cg-js .cg-stage:not(.is-ready) .cg-loading {display:flex}
+.cg-js .cg-stage:not(.is-ready) .cg-img {opacity:0;transform:scale(.97);animation:cg-failsafe 0s 4s forwards}
+.cg-stage.is-busy .cg-bar span {animation:cg-fill var(--cg-time,1500ms) cubic-bezier(.3,.6,.3,1) forwards}
+
+@keyframes cg-shine {to {transform:translateX(100%)}}
+@keyframes cg-fill {to {width:100%}}
+@keyframes cg-failsafe {to {opacity:1;transform:none}}
+
+.cg-side {display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.cg-verse {margin:0;font-size:clamp(1.25rem,1rem + 1vw,1.6rem);line-height:1.45;color:var(--ink)}
+.cg-ref {font-style:normal;font-weight:600;color:var(--gold-ink)}
+.cg-status {min-height:1.4em;margin:.2rem 0 0;color:var(--muted);font-size:.95rem}
+.cg-actions {margin-top:.2rem}
+
+.cg-styles {margin-top:-.6rem;width:min(100%,26rem);justify-self:center}
+.cg-styles-label {margin:0 0 .45rem;font-weight:600;font-size:.9rem;color:var(--ink-2)}
+.cg-styles ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-styles a {display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:.4rem .85rem .4rem .45rem;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.cg-styles a:hover {border-color:var(--line-gold)}
+.cg-styles a[aria-current="true"] {border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-wash);font-weight:600}
+.cg-formats {margin-top:0}
+.cg-formats + .cg-styles {margin-top:-.6rem}
+.cg-shape {display:inline-block;height:1.5rem;aspect-ratio:var(--sw)/var(--sh);border:2px solid var(--ink-2);border-radius:.3rem;
+  margin-left:.35rem}
+.cg-parts {width:min(100%,26rem);justify-self:center;margin-top:-.6rem}
+.cg-parts[hidden] {display:none}
+.cg-parts ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-part {display:inline-flex;align-items:center;min-height:2.75rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);text-decoration:none;font-size:.95rem}
+.cg-part[aria-current="true"] {border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-wash);font-weight:600}
+.cg-swatch {width:1.7rem;height:1.7rem;border-radius:50%;background:linear-gradient(135deg,var(--sw1) 0 58%,var(--sw2) 58% 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.cg-more {margin:.6rem 0 0;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce) {
+  .cg-img {transition:none}
+  .cg-line::after {animation:none}
+  .cg-stage.is-busy .cg-bar span {animation:none;width:100%}
+  .cg-js .cg-stage:not(.is-ready) .cg-img {transform:none}
+}
+
+/* computador: cartão à esquerda; texto, ações e fundos à direita (vem por último para valer sobre o do celular) */
+@media (min-width:860px) {
+  .cg {grid-template-columns:minmax(0,26rem) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:1.2rem 2.5rem}
+  .cg-stage {grid-row:1 / span 4}
+  .cg-side {grid-column:2;grid-row:1}
+  .cg-parts {grid-column:2;grid-row:2;margin-top:0;width:auto;justify-self:stretch}
+  .cg-editor {grid-column:2;grid-row:3 / span 2;margin-top:0;width:auto;justify-self:stretch}
+}
+
+/* Endereço curto (rodapé do cartão) e página de quem recebe (/c/<código>) */
+.cg-short {margin:0;color:var(--muted);font-size:.95rem}
+.cg-short[hidden] {display:none}
+.cg-short strong {color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.cg-received-cards {display:grid;gap:1rem;justify-items:center}
+.cg-kicker {margin:0;color:var(--gold-ink);font-weight:600}
+@media (min-width:860px) {
+  .cg-received {grid-template-rows:auto}
+  .cg-received .cg-received-cards {grid-column:1;grid-row:1}
+  .cg-received .cg-side {grid-column:2;grid-row:1;align-self:center}
+}
+
+/* Fundos em grupos (do site, cores, desenhados) e "Outra variação" */
+.cg-group {margin:.7rem 0 .4rem;font-size:.85rem;color:var(--muted)}
+.cg-styles .cg-group:first-of-type {margin-top:0}
+.cg-swatch-drawn {background:radial-gradient(circle at 30% 30%,var(--sw2) 0 22%,transparent 46%),linear-gradient(160deg,var(--sw1),var(--sw2))}
+.cg-variation {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin:.8rem 0 0}
+.cg-variation[hidden] {display:none}
+.cg-variation .button {min-height:2.75rem}
+.cg-variation-n {color:var(--muted);font-size:.9rem}
+.cg-note {margin:.7rem 0 0;color:var(--muted);font-size:.9rem}
+
+/* Editor em abas (Texto, Fundo, Formato). Sem JavaScript as abas não aparecem e as partes ficam uma embaixo da outra. */
+@font-face {font-family:Caveat;src:url(fonts/Caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face {font-family:"Bebas Neue";src:url(fonts/Bebas-Neue.woff2) format("woff2");font-display:swap}
+.cg-editor {width:min(100%,26rem);justify-self:center;display:grid;gap:1rem}
+.cg-editor .cg-styles {margin-top:0;width:auto}
+.cg-tabs {display:none}
+.cg-js .cg-tabs {display:flex;gap:.25rem;padding:.25rem;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.cg-tabs button {flex:1;min-height:2.75rem;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:inherit;font-weight:600;cursor:pointer}
+.cg-tabs button[aria-selected="true"] {background:var(--surface);color:var(--ink);box-shadow:var(--shadow-1, 0 1px 3px rgba(0,0,0,.12))}
+.cg-tabs button:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.cg-panel[hidden] {display:none}
+.cg-text .cg-styles-label {margin-top:.9rem}
+.cg-text-lead {margin-top:0}
+.cg-text ul.cg-letters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cg-letters a, .cg-letters .cg-off {display:flex;align-items:center;gap:.6rem;width:100%;border-radius:.9rem;padding:.5rem .7rem}
+.cg-letters .cg-off {border:1px dashed var(--line);color:var(--muted);min-height:2.75rem;font-size:.95rem}
+.cg-letters strong {display:block;font-size:.95rem}
+.cg-letters small {display:block;color:var(--muted);font-size:.8rem;font-weight:400}
+.cg-aa {font-size:1.6rem;line-height:1;min-width:2.2rem;text-align:center}
+.cg-aa-classica {font-family:Baskervville,var(--serif)}
+.cg-aa-moderna {font-family:"DM Sans",var(--sans, sans-serif)}
+.cg-aa-manuscrita {font-family:Caveat,cursive;font-size:1.9rem}
+.cg-aa-forte {font-family:"Bebas Neue",var(--sans, sans-serif);font-size:1.8rem}
+.cg-sizes a {padding:.4rem 1rem;justify-content:center;min-width:3rem}
+.cg-sizes a[aria-disabled="true"] {opacity:.45;pointer-events:none}
+.cg-align {display:inline-flex;flex-direction:column;gap:3px;width:1.2rem}
+.cg-align i {display:block;height:2px;border-radius:2px;background:currentColor}
+.cg-align i:nth-child(2) {width:70%}
+.cg-align i:nth-child(3) {width:85%}
+.cg-align-centro {align-items:center}
+.cg-align-direita {align-items:flex-end}
+.cg-text a {padding-left:.85rem}
+
+/* Destaque, cor da letra e assinatura */
+.cg-tight {margin:-.2rem 0 .5rem}
+.cg-text ul.cg-words {gap:.35rem}
+.cg-text .cg-words a {min-height:2.5rem;padding:.3rem .7rem;font-family:Baskervville,var(--serif)}
+.cg-words a[aria-pressed="true"] {border-color:var(--gold);background:var(--gold-wash);font-weight:600}
+.cg-words a[aria-disabled="true"] {opacity:.5}
+.cg-marks[hidden] {display:none}
+.cg-text ul.cg-marks {margin-top:.6rem}
+.cg-mark {font-family:Baskervville,var(--serif);font-size:1.1rem;padding:0 .2rem}
+.cg-mark-dourado {color:var(--gold-ink);text-decoration:underline}
+.cg-mark-marca {background:var(--gold-soft);border-radius:.25rem}
+.cg-mark-sublinhado {text-decoration:underline;text-decoration-color:var(--gold)}
+.cg-dot {width:1.5rem;height:1.5rem;border-radius:50%;background:var(--dot);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.cg-dot-auto {background:conic-gradient(#fbf3dc 0 25%,#1f2a22 0 50%,#e8c882 0 75%,#50341a 0)}
+.cg-colors small {color:var(--muted);font-weight:400;font-size:.8rem}
+.cg-sign {margin:.9rem 0 0}
+.cg-sign label {display:block}
+.cg-sign-row {display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.cg-sign-row input {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
+  background:var(--surface);color:var(--ink);font:inherit}
+.cg-js .cg-sign-row button {display:none}
+
+/* Aba Trecho */
+.cg-passage {margin:0 0 .8rem;padding:0;list-style:none;display:grid;gap:.4rem;font-family:Baskervville,var(--serif);font-size:1rem;line-height:1.45}
+.cg-passage li {padding:.35rem .6rem;border-radius:.6rem;color:var(--ink-2)}
+.cg-passage li:first-child, .cg-passage li.is-in {background:var(--gold-wash);color:var(--ink)}
+.cg-vn {font:600 .75rem var(--sans);color:var(--gold-ink);vertical-align:super;margin-right:.15rem}
+.cg-trecho ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-trecho a {padding-left:.85rem}
+.cg-js .cg-tabs button {font-size:.95rem;padding:0 .2rem}
+
+/* Sua foto (montada no aparelho) */
+.cg-photo[hidden], .cg-photo-controls[hidden] {display:none}
+.cg-photo-file {position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.cg-photo-file:focus-visible + .cg-photo-pick label {outline:2px solid var(--gold);outline-offset:2px}
+.cg-photo-pick {margin:.2rem 0 .5rem}
+.cg-photo-controls {display:grid;gap:.6rem;margin-top:.4rem}
+.cg-range {display:grid;grid-template-columns:1fr auto;gap:.2rem .6rem;font-size:.95rem;color:var(--ink-2)}
+.cg-range input {grid-column:1 / -1;width:100%;accent-color:var(--gold)}
+.cg-range output {color:var(--muted)}
+.cg-photo ul {display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0;list-style:none}
+.cg-photo ul a {padding-left:.85rem}
+
+/* Modelos guardados */
+.cg-models {margin-top:.4rem;padding-top:.8rem;border-top:1px solid var(--line-faint, var(--line))}
+.cg-model-list {display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 0;padding:0;list-style:none}
+.cg-model-list[hidden] {display:none}
+.cg-model-list li {display:inline-flex;align-items:center;gap:.3rem;padding:.2rem .3rem .2rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.cg-model-list a {color:var(--ink);text-decoration:none;font-weight:600;min-height:2.5rem;display:inline-flex;align-items:center}
+.cg-model-list form {margin:0}
+.cg-model-list button {min-height:2.5rem;padding:0 .6rem;background:none;border:0;color:var(--muted);cursor:pointer;font:inherit;font-size:.85rem}
+.cg-model-form input[type="text"] {flex:1;min-width:10rem;min-height:2.75rem;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.8rem;
+  background:var(--surface);color:var(--ink);font:inherit}
+
+/* Fase 5: artes do acervo como fundo (miniatura no lugar da bolinha de cor) e o crédito da arte escolhida. */
+.cg-swatch-art {object-fit:cover;background:var(--surface-2)}
+.cg-credit {font-size:.85rem}

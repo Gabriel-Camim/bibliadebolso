@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "_fund_wizard_ui.html" import ico %}
+{# Tesouraria da campanha (etapa 9): o que precisa de resposta (contestação, pedido de reembolso), os números e as
+   contribuições com o reembolso total ou parcial. Segue "O que precisa de você" e "Dinheiro" de final/painel.html. Só quem
+   tem tesouraria na igreja vê esta tela. O e-mail de quem contribuiu nunca aparece; o nome, só quando a pessoa deixou. #}
+{% block title %}Contribuições · {{ camp.title }} · Bíblia de Bolso{% endblock %}
+{% block head %}<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_give.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='fund_refunds.css') }}">{% endblock %}
+{% macro reason_field(id, label, help) %}<label class="fp-field" for="{{ id }}"><span class="lbl">{{ label }}</span>
+  <textarea id="{{ id }}" name="motivo" required minlength="{{ reason_min }}" maxlength="{{ reason_max }}" rows="3" aria-describedby="{{ id }}-h"></textarea>
+  <span class="help" id="{{ id }}-h">{{ help }}</span></label>{% endmacro %}
+{% macro fee_note() %}<p class="help">{% if fee_back %}A taxa da Bíblia de Bolso volta na mesma proporção.{% else %}A taxa da Bíblia de Bolso não volta (regra desta campanha).{% endif %}
+  A tarifa do meio de pagamento, em geral, a Stripe não devolve à igreja. O valor volta para o mesmo Pix ou cartão de quem pagou.</p>{% endmacro %}
+{% block content %}
+<div class="fp fr">
+  <a class="fp-crumb" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}#campanhas">{{ ico('back') }}Campanhas da {{ g.name }}</a>
+  <header class="fr-head">
+    <h1>{{ camp.title }}</h1>
+    <p class="help">Contribuições e reembolsos. Só a tesouraria vê esta tela. O e-mail de quem contribuiu nunca aparece aqui.
+      <a href="{{ url_for('fund_panel.panel', cid=camp.id) }}">Abrir o painel da campanha</a></p>
+  </header>
+
+  <section class="fr-sec" id="precisa" aria-labelledby="todo-h">
+    <h2 id="todo-h">O que precisa de você</h2>
+    {% if disputes or asks %}<ul class="fr-todo">
+      {% for a in disputes %}<li class="hot">
+        <p><b>{{ 'Consulta do banco' if a.status.startswith('warning') else 'Contestação' }} de {{ money(a.gross) }}</b> num pagamento com {{ 'Pix' if a.d.method == 'pix' else 'cartão' }} de {{ when(a.d.paid_at, '%d/%m') }}.
+          {% if a.amount %}O valor já saiu do saldo da igreja até a decisão.{% endif %}
+          {% if a.d.charge_mode == 'destino' %}<span class="when">Nesta campanha a cobrança passa pela conta da Bíblia de Bolso, que responde à contestação na Stripe e avisa a igreja.</span></p></li>
+          {% else %}<span class="when">{% if a.due_by %}Responda na Stripe até {{ when(a.due_by, '%d/%m/%Y') }}. {% endif %}Sem resposta, a igreja perde a contestação.</span></p>
+        <div class="fg-btns"><a class="fp-btn sm" href="{{ dashboard_url(a, live) }}" rel="noopener">Responder na Stripe</a></div></li>{% endif %}
+      {% endfor %}
+      {% for r in asks %}<li class="warn" id="pedido-{{ r.id }}">
+        <p><b>Pedido de reembolso de {{ money(r.left) }}:</b> “{{ r.reason }}”
+          <span class="when">Chegou em {{ when(r.created) }}. {% if r.late %}O prazo acabou em {{ when(r.due_at, '%d/%m') }}; o pedido já está com a Bíblia de Bolso, mas a igreja ainda pode responder.{% else %}Responda até {{ when(r.due_at, '%d/%m') }}; depois disso o pedido vai para a Bíblia de Bolso.{% endif %}</span></p>
+        <div class="fg-btns">
+          {% if r.left %}<form method="post" action="{{ url_for('fund_refunds.church_decide', cid=camp.id, rid=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="aceitar">
+            <button class="fp-btn sec sm" data-confirm="Reembolsar {{ money(r.left) }} para quem contribuiu? Não dá para desfazer.">Reembolsar {{ money(r.left) }}</button></form>{% endif %}
+          <details class="fr-more"><summary class="fp-btn quiet sm">Recusar com motivo</summary>
+            <form method="post" action="{{ url_for('fund_refunds.church_decide', cid=camp.id, rid=r.id) }}" class="fp-stack">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="acao" value="recusar">
+              {{ reason_field('rec-' ~ r.id, 'Motivo da recusa', 'Quem pediu recebe este texto por e-mail.') }}
+              <button class="fp-btn sec sm">Recusar o pedido</button></form></details>
+        </div>
+        {% if r.left %}{{ fee_note() }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="fp-note ok">{{ ico('check', 18) }}<span>Nenhuma contestação nem pedido de reembolso esperando.</span></p>{% endif %}
+  </section>
+
+  <section class="fr-sec" aria-labelledby="mo-h">
+    <h2 id="mo-h">Dinheiro</h2>
+    <div class="fr-ledger">
+      <div><span>Pagamentos confirmados ({{ totals.n }})</span><span class="num">{{ money(totals.gross) }}</span></div>
+      <div class="sub"><span>Reembolsado ({{ totals.n_refunded }})</span><span class="num">− {{ money(totals.refunded) }}</span></div>
+      <div class="sub"><span>Contestado ({{ totals.n_disputed }})</span><span class="num">− {{ money(totals.disputed) }}</span></div>
+      <div class="tot"><span>Recebido pela campanha</span><span class="num">{{ money(totals.kept) }}</span></div>
+    </div>
+    <p class="help">Contestação ganha pela igreja volta para o total. É o mesmo número da barra da página.</p>
+  </section>
+
+  <section class="fr-sec" id="contribuicoes" aria-labelledby="ct-h">
+    <h2 id="ct-h">Contribuições</h2>
+    <form method="get" class="fr-find" role="search">
+      <label class="fp-field" for="fr-recibo"><span class="lbl">Procurar pelo número do recibo</span>
+        <input id="fr-recibo" name="recibo" value="{{ receipt }}" inputmode="text" autocomplete="off" placeholder="BB-0000-2026-000123"></label>
+      <button class="fp-btn sec sm">Procurar</button>{% if receipt %}<a class="fp-btn quiet sm" href="{{ url_for('fund_refunds.treasury', cid=camp.id) }}#contribuicoes">Limpar</a>{% endif %}
+    </form>
+    {% if rows %}<ul class="fr-list">
+      {% for d in rows %}<li id="d-{{ d.receipt_no }}">
+        <div class="fr-row">
+          <p><b class="num">{{ money(d.total_cents) }}</b> · {{ 'Pix' if d.method == 'pix' else 'Cartão' }} · {{ when(d.paid_at) }}
+            <small>{{ d.shown }} · recibo <span class="fp-mono">{{ d.receipt_no }}</span></small></p>
+          {% if d.status == 'refunded' %}<span class="fr-tag">{{ 'Devolvida' if d.refunded_cents else 'Contestada' }}</span>
+          {% elif d.refunded_cents %}<span class="fr-tag">Devolvido {{ money(d.refunded_cents) }}</span>{% endif %}
+        </div>
+        {% if d.moves %}<ul class="fr-moves">{% for m in d.moves %}<li>
+          {% if m.kind == 'refund' %}Reembolso de {{ money(m.amount) }} {{ source_text.get(m.source, '') }}, {{ when(m.created, '%d/%m/%Y') }}:
+            {{ {'succeeded': 'feito', 'pending': 'esperando a Stripe', 'requires_action': 'esperando a Stripe', 'failed': 'não foi feito (o dinheiro continua com a igreja)', 'canceled': 'cancelado'}.get(m.status, m.status) }}{% if m.forced %} · forçado{% endif %}{% if m.reason %}<small>“{{ m.reason }}”</small>{% endif %}
+          {% else %}Contestação de {{ money(m.gross) }}: {{ dispute_text.get(m.status, m.status) }}{% if m.due_by and m.status not in ('won', 'lost', 'warning_closed') %} · responder até {{ when(m.due_by, '%d/%m/%Y') }}{% endif %}{% endif %}
+        </li>{% endfor %}</ul>{% endif %}
+        {% if d.dispute %}<p class="help">Com a contestação aberta, a Stripe não aceita reembolso.</p>
+        {% elif d.left and d.receipt_no %}<details class="fr-more"><summary class="fp-btn quiet sm">Reembolsar</summary>
+          <form method="post" action="{{ url_for('fund_refunds.church_refund', cid=camp.id, receipt=d.receipt_no) }}" class="fp-stack">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="fp-field" for="v-{{ d.receipt_no }}"><span class="lbl">Valor a devolver</span>
+              <input id="v-{{ d.receipt_no }}" name="valor" value="{{ money_input(d.left) }}" inputmode="decimal" autocomplete="off" required aria-describedby="v-{{ d.receipt_no }}-h">
+              <span class="help" id="v-{{ d.receipt_no }}-h">Até {{ money(d.left) }}. Para devolver uma parte, escreva o valor.</span></label>
+            {{ reason_field('m-' ~ d.receipt_no, 'Motivo', 'Fica no registro da igreja e da Bíblia de Bolso.') }}
+            {{ fee_note() }}
+            <button class="fp-btn sm" data-confirm="Confirmar o reembolso? Não dá para desfazer.">Confirmar o reembolso</button>
+          </form></details>{% endif %}
+      </li>{% endfor %}
+    </ul>
+    {% if more %}<p class="help">Mostrando as {{ rows|length }} mais recentes. Procure pelo número do recibo para achar uma mais antiga.</p>{% endif %}
+    {% else %}<p class="fp-empty">{% if receipt %}Nenhuma contribuição com esse recibo.{% else %}Nenhuma contribuição confirmada ainda.{% endif %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

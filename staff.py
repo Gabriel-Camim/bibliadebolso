@@ -6,7 +6,7 @@ cada papel é uma lista de permissões, e a pessoa só entra na equipe depois de
 Regras que mantêm o que já existia funcionando
   - O dono do grupo e o dono do site têm todas as permissões, sempre.
   - 'mod' antigo (group_members.role='mod') continua podendo tudo o que podia: todas as permissões menos gerir a equipe
-    e cuidar da arrecadação.
+    e as duas do dinheiro (arrecadação e tesouraria), que só chegam a quem o responsável escolher.
   - Quem entra por papel NÃO vira 'mod': os testes antigos (social._staff) continuam negando, e cada tela passa a
     perguntar a permissão certa com staff.can(). Esquecer de trocar um teste nega acesso, nunca dá acesso a mais.
 
@@ -25,21 +25,25 @@ PERMS = {
     "eventos": ("Eventos", "Criar e editar eventos"),
     "cursos": ("Cursos", "Criar e editar cursos e ver o progresso dos alunos"),
     "lives": ("Transmissões", "Agendar, começar e encerrar transmissões"),
-    "arrecadacao": ("Arrecadação", "Criar campanhas, publicar novidades e ver as contribuições"),
+    "arrecadacao": ("Arrecadação", "Criar e editar campanhas, publicar novidades, responder comentários e orações e ver os números "
+                    "sem valores individuais"),
+    "tesouraria": ("Tesouraria", "Ver as contribuições, reembolsar, enviar comprovantes, assinar como responsável ou segunda "
+                   "assinatura e exportar a planilha"),
     "editar": ("Editar a página", "Dados, horários, endereço, imagens e regras"),
     "equipe": ("Gerir a equipe", "Convidar pessoas, trocar papéis e editar o que cada papel pode"),
 }
 ALL = frozenset(PERMS)
-LEGACY_MOD = ALL - {"equipe", "arrecadacao"}      # dinheiro só para quem o responsável escolher
+MONEY = frozenset({"arrecadacao", "tesouraria"})   # só igrejas; só o responsável dá, tira ou edita papel com estas
+LEGACY_MOD = ALL - {"equipe"} - MONEY
 # Papéis prontos, copiados para o grupo no primeiro uso (a partir daí o dono edita à vontade).
 PRESETS = (
-    ("admin", "Administração", tuple(PERMS)),
+    ("admin", "Administração", tuple(k for k in PERMS if k not in MONEY)),
     ("secretaria", "Secretaria", ("membros", "eventos", "editar", "publicar")),
     ("midia", "Mídia", ("publicar", "lives", "chat", "eventos")),
     ("moderador", "Moderação", ("moderar", "chat")),
     ("chat", "Moderação do chat", ("chat",)),
     ("professor", "Ensino", ("cursos",)),
-    ("tesouraria", "Tesouraria", ("arrecadacao",)),
+    ("tesouraria", "Tesouraria", ("arrecadacao", "tesouraria")),
 )
 MAX_ROLES = 12
 MAX_TEAM = 60
@@ -50,7 +54,6 @@ AUTOPOST = {
     "curso_publicado": ("Quando um curso é publicado", 1),
     "curso_marco": ("Quando um curso chega a 10, 50 e 100 conclusões", 0),
     "live": ("Quando uma transmissão é agendada (a mesma publicação mostra ao vivo e depois a reprise)", 1),
-    "campanha": ("Quando uma campanha de arrecadação é publicada", 1),
 }
 
 
@@ -139,8 +142,8 @@ def require(db, group_id, user, perm):
 
 
 def holders(db, group_id, perm):
-    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' e 'arrecadacao' (só dono)."""
-    legacy = ("dono",) if perm not in LEGACY_MOD else ("dono", "mod")
+    """Ids de quem tem a permissão (para avisar no sino). Dono e 'mod' antigos entram, menos em 'equipe' e nas do dinheiro (só dono)."""
+    legacy = ("dono", "mod") if perm in LEGACY_MOD else ("dono",)
     marks = ",".join("?" * len(legacy))
     ids = {r["user_id"] for r in db.execute(f"SELECT user_id FROM group_members WHERE group_id=? AND role IN ({marks})", (group_id, *legacy))}
     for r in db.execute("""SELECT s.user_id, r.perms FROM staff_members s JOIN staff_roles r ON r.id=s.role_id
@@ -150,13 +153,26 @@ def holders(db, group_id, perm):
     return ids
 
 
+def is_church(db, group_id):
+    """Só igreja arrecada: as permissões do dinheiro e o papel Tesouraria não aparecem em comunidades e páginas."""
+    return db.execute("SELECT 1 FROM church_profiles WHERE group_id=?", (group_id,)).fetchone() is not None
+
+
+def offered(db, group_id):
+    """Permissões que fazem sentido neste grupo (as do dinheiro, só em igreja)."""
+    return dict(PERMS) if is_church(db, group_id) else {k: v for k, v in PERMS.items() if k not in MONEY}
+
+
 def roles(db, group_id):
     """Papéis do grupo. No primeiro uso copia os papéis prontos (chamar dentro de uma transação quando for gravar)."""
     rows = db.execute("""SELECT r.*, (SELECT count(*) FROM staff_members s WHERE s.role_id=r.id) AS people
                          FROM staff_roles r WHERE r.group_id=? ORDER BY r.id""", (group_id,)).fetchall()
     if not rows:
         now = _now()
+        church = is_church(db, group_id)
         for preset, name, keys in PRESETS:
+            if not church and set(keys) <= MONEY:
+                continue
             db.execute("INSERT OR IGNORE INTO staff_roles(group_id,name,perms,preset,created) VALUES(?,?,?,?,?)",
                        (group_id, name, ",".join(keys), preset, now))
         db.commit()
@@ -188,12 +204,12 @@ def save_autopost(db, group_id, form):
                       ON CONFLICT(group_id,key) DO UPDATE SET enabled=excluded.enabled""", (group_id, key, 1 if form.get("auto_" + key) else 0))
 
 
-def autopost(db, group_id, key, user_id, body, course_id=None, live_id=None, force=False, campaign_id=None):
+def autopost(db, group_id, key, user_id, body, course_id=None, live_id=None, force=False):
     """Publica em nome da página se o gatilho estiver ligado. Devolve o id da publicação ou None. Dentro de uma transação."""
     if not force and not autopost_on(db, group_id, key):
         return None
-    cur = db.execute("""INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id,live_id,campaign_id)
-                        VALUES(?,?,1,'post',?,?, 'publico', ?, ?, ?)""", (user_id, group_id, body[:600], _now(), course_id, live_id, campaign_id))
+    cur = db.execute("""INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,course_id,live_id)
+                        VALUES(?,?,1,'post',?,?, 'publico', ?, ?)""", (user_id, group_id, body[:600], _now(), course_id, live_id))
     return cur.lastrowid
 
 
@@ -234,9 +250,9 @@ def is_boss(group, user):
 
 def may_handle(boss, mine, keys):
     """Posso dar, tirar ou editar um papel com estas permissões? O responsável pode tudo; quem tem 'equipe' só mexe
-    em papel sem 'equipe' e que não passa das permissões que ele mesmo tem."""
+    em papel sem 'equipe', sem as do dinheiro e que não passa das permissões que ele mesmo tem."""
     keys = frozenset(keys)
-    return bool(boss or ("equipe" in mine and "equipe" not in keys and keys <= mine))
+    return bool(boss or ("equipe" in mine and "equipe" not in keys and not keys & MONEY and keys <= mine))
 
 
 def my_invite(db, group_id, user):
@@ -267,10 +283,6 @@ LOG_TEXT = {
     "equipe_aceito": "aceitou o convite da equipe", "equipe_saiu": "saiu da equipe", "equipe_tirou": "tirou uma pessoa da equipe",
     "equipe_trocou": "trocou o papel de uma pessoa", "papel_criado": "criou um papel", "papel_editado": "editou um papel",
     "papel_apagado": "apagou um papel",
-    "arrecadacao_pedido": "pediu a liberação para arrecadar", "campanha_criada": "criou uma campanha", "campanha_publicada": "publicou uma campanha",
-    "campanha_pausada": "pausou uma campanha", "campanha_retomada": "reabriu uma campanha", "campanha_encerrada": "encerrou uma campanha",
-    "campanha_apagada": "apagou o rascunho de uma campanha", "campanha_novidade": "publicou uma novidade numa campanha",
-    "campanha_novidade_apagada": "apagou uma novidade de uma campanha",
 }
 LOG_PAGE = 50
 INVITES_PER_DAY = 30
@@ -297,8 +309,8 @@ def _role_or_404(all_roles, role_id):
     return role
 
 
-def _keys_from_form():
-    return [k for k in PERMS if k in set(request.form.getlist("perm"))]
+def _keys_from_form(allowed=PERMS):
+    return [k for k in allowed if k in set(request.form.getlist("perm"))]
 
 
 def team_rows(db, g):
@@ -347,7 +359,7 @@ def staff_team(slug):
         r["can_edit"] = manage and may_handle(boss, mine, r["keys"])
     my_row = next((p for p in people if p["id"] == user["id"]), None)
     return render_template("staff_team.html", grp=g, perms=mine, manage=manage, boss=boss, roles=all_roles, people=people, invite=invite,
-                           my_row=my_row, perm_info=PERMS, max_roles=MAX_ROLES, max_team=MAX_TEAM,
+                           my_row=my_row, perm_info=offered(db, g["id"]), boss_only=("equipe", *MONEY), max_roles=MAX_ROLES, max_team=MAX_TEAM,
                            givable=[r for r in all_roles if r["can_edit"]], section=social.group_section(get_db(), g))
 
 
@@ -469,7 +481,7 @@ def _team_post(db, g, user, mine, invite):
         return back
 
     if act in ("papel_salvar", "papel_criar"):
-        keys = _keys_from_form()
+        keys = _keys_from_form(offered(db, gid))
         name = social._text(request.form.get("nome"), 40)
         role = _role_or_404(all_roles, request.form.get("papel", type=int)) if act == "papel_salvar" else None
         if not may_handle(boss, mine, keys) or (role and not may_handle(boss, mine, role["keys"])):
@@ -615,9 +627,11 @@ def group_panel(slug):
     add("lives", "Transmissões", "Agendar e abrir a sala ao vivo", url_for("social.live_list", slug=slug))
     if g["kind"] == "pagina":
         add("cursos", "Cursos", "Criar, editar e ver o progresso", url_for("social.courses", slug=slug))
-    if church:
-        add("arrecadacao", "Arrecadação", "Campanhas, contribuições e conta de recebimento", url_for("social.church_fund", slug=slug))
     add("eventos", "Eventos", "Criar um evento em nome da página", url_for("events.create", grupo=slug))
+    if church and mine & MONEY:
+        import fund_sign
+        if fund_sign.module_visible(db, user):
+            links.append(("Arrecadação", "Liberação, termo de adesão e conta de recebimento", url_for("fund_connect.church_home", slug=slug)))
     add("equipe", "Registro da equipe", "Quem fez o quê", url_for("social.staff_log", slug=slug))
     if "equipe" not in mine:
         links.append(("Equipe", "Quem faz parte e o seu papel", url_for("social.staff_team", slug=slug)))

@@ -1,80 +1,109 @@
-{% extends "_community.html" %}
-{% set rail = false %}
-{% block title %}Arrecadação · {{ grp.name }} · bibliadebolso.com{% endblock %}
-{% block community_head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_team.css') }}">{% endblock %}
-{% set receiving = url_for('social.church_receiving', slug=grp.slug) %}
-{% set new = url_for('social.campaign_new', slug=grp.slug) %}
-{% block main %}
-<section class="sp"><div class="sp-col ft">
-  <header class="ft-head">
-    <p class="cr-crumb"><a href="{{ url_for('social.group', slug=grp.slug) }}">{{ grp.name }}</a></p>
-    <h1>Arrecadação</h1>
+{% extends "base.html" %}
+{% from "_fund_sign_ui.html" import icon as fsi %}
+{% block title %}Arrecadação · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
+{% set waiting_resp = items | selectattr('ok', 'equalto', false) | selectattr('who', 'equalto', 'responsavel') | rejectattr('blocked') | list %}
+{% block content %}
+<div class="fs">
+  <header class="fs-head">
+    <a class="fs-crumb" href="{{ url_for('social.group', slug=g.slug) }}">{{ fsi('back', 18) }}{{ g.name }}</a>
+    {% if admin_view %}<p class="fs-note warn">{{ fsi('lock') }}<span>Você vê esta tela como dono do site, para conferir. Só o responsável pela página pede a liberação e cadastra a conta.</span></p>{% endif %}
+    {% if not module_open %}<p class="fs-note">{{ fsi('lock') }}<span>A arrecadação está desligada no site. Esta tela não aparece para o público.</span></p>{% endif %}
+    {% if payout_failed %}<p class="fs-note bad" role="note">{{ fsi('alert') }}<span>O saque de {{ money(payout_failed.amount_cents) }} para a conta bancária falhou. Confira os dados bancários na Stripe. O dinheiro volta para o saldo da igreja na Stripe e sai no próximo saque.</span></p>{% endif %}
+    <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação</span></p>
+    <h1>Antes de começar</h1>
+    <p class="lede">O que {{ g.name }} precisa ter para abrir campanhas e receber contribuições. Cada item diz quem resolve.</p>
+    <div class="fs-meter">
+      <p><b>{{ done }} de {{ items|length }}</b> prontos</p>
+      <div class="fs-bar" aria-hidden="true">{% for i in items %}<i{% if i.ok %} class="d"{% endif %}></i>{% endfor %}</div>
+    </div>
   </header>
 
-  {# Um passo de cada vez: o que falta para a igreja receber. Só o responsável abre o cadastro; os outros sabem a quem pedir. #}
-  <section class="ft-next{{ ' is-alert' if acc and acc.status in ('recusada', 'suspensa') }}" aria-labelledby="ft-next">
-    {% if not acc %}
-      <h2 id="ft-next">Peça a liberação para receber</h2>
-      <p>Antes de abrir uma campanha, a Bíblia de Bolso confere o CNPJ da igreja e quem responde por ela.</p>
-      {% if boss %}<a class="button primary" href="{{ receiving }}">Pedir liberação</a>
-      {% else %}<p class="ft-ask">Só o responsável pela página faz este pedido. Peça a ele que abra a Arrecadação e toque em “Pedir liberação”.</p>{% endif %}
-    {% elif acc.status == 'pendente' %}
-      <h2 id="ft-next">Estamos conferindo os dados da igreja</h2>
-      <p>{{ 'Você recebe' if boss else 'O responsável pela página recebe' }} um aviso no sino quando a análise terminar. Enquanto isso, deixe a campanha pronta como rascunho.</p>
-      <div class="ft-actions"><a class="button primary" href="{{ new }}">Criar rascunho</a>{% if boss %}<a class="button secondary" href="{{ receiving }}">Ver ou corrigir o pedido</a>{% endif %}</div>
-    {% elif acc.status == 'recusada' %}
-      <h2 id="ft-next">O pedido não foi aprovado</h2>
-      {% if acc.reason %}<p><b>Motivo:</b> {{ acc.reason }}</p>{% endif %}
-      {% if boss %}<p>Corrija os dados e envie de novo.</p><a class="button primary" href="{{ receiving }}">Corrigir o pedido</a>
-      {% else %}<p class="ft-ask">Peça ao responsável pela página que corrija os dados e envie de novo.</p>{% endif %}
-    {% elif acc.status == 'suspensa' %}
-      <h2 id="ft-next">A arrecadação está suspensa</h2>
-      {% if acc.reason %}<p><b>Motivo:</b> {{ acc.reason }}</p>{% endif %}
-      <p>As campanhas da igreja não recebem contribuições enquanto durar a suspensão. Para resolver, {{ 'use o contato que está em' if boss else 'o responsável pela página deve usar o contato que está em' }} <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p>
-    {% elif not acc.ready %}
-      <h2 id="ft-next">{{ 'A Stripe está conferindo o cadastro' if acc.details_ok else 'Falta cadastrar a conta que vai receber' }}</h2>
-      <p>{{ 'Os dados já foram enviados. Assim que a Stripe liberar, as campanhas podem ser publicadas.' if acc.details_ok else 'A igreja foi aprovada. O último passo é o cadastro na Stripe, a empresa que processa os pagamentos.' }}</p>
-      {% if boss %}<a class="button primary" href="{{ receiving }}">{{ 'Ver o cadastro' if acc.details_ok else 'Cadastrar a conta' }}</a>
-      {% else %}<p class="ft-ask">{{ 'Só o responsável pela página acompanha este cadastro.' if acc.details_ok else 'Só o responsável pela página faz este cadastro. Peça a ele que abra a Arrecadação.' }}</p>{% endif %}
-    {% elif not ready %}
-      <h2 id="ft-next">A igreja está pronta. Falta a Bíblia de Bolso abrir a arrecadação</h2>
-      <p>Deixe as campanhas como rascunho. Quando a arrecadação abrir, é só publicar.</p>
-      <a class="button primary" href="{{ new }}">Criar rascunho</a>
-    {% else %}
-      <h2 id="ft-next">{{ 'A igreja está pronta para receber' if rows else 'Crie a primeira campanha' }}</h2>
-      <p>{{ 'Para arrecadar para outra finalidade, crie uma campanha.' if rows else 'Conte para que é o dinheiro e quanto falta. Ela começa como rascunho e só aparece quando você publicar.' }}</p>
-      <div class="ft-actions"><a class="button primary" href="{{ new }}">Criar campanha</a>{% if boss %}<a class="button secondary" href="{{ receiving }}">Dados de recebimento</a>{% endif %}</div>
+  <section class="fs-box" aria-labelledby="h-chk">
+    <h2 id="h-chk" class="vh">O que a igreja precisa ter</h2>
+    <ul class="fs-chk">
+      {% for i in items %}
+      <li id="{{ i.key }}" class="{{ 'ok' if i.ok else ('bad' if i.bad else ('wait' if i.blocked else 'todo')) }}">
+        <span class="mark">{% if i.ok %}{{ fsi('check') }}{% elif i.bad %}{{ fsi('alert') }}{% elif i.blocked %}{{ fsi('clock') }}{% else %}<i aria-hidden="true"></i>{% endif %}</span>
+        <div class="body">
+          <p class="t">{{ i.title }}<span class="vh"> ({{ 'pronto' if i.ok else ('precisa de atenção' if i.bad else ('depois do item anterior' if i.blocked else 'falta')) }})</span></p>
+          {% if i.detail %}<p class="d">{{ i.detail }}</p>{% endif %}
+          {% if not i.ok %}<p class="w">{{ i.who_text }}</p>{% endif %}
+          {% if i.action or i.post or i.link %}<div class="fs-btns">
+            {% if i.action %}<a class="fs-btn sm" href="{{ i.action[0] }}">{{ i.action[1] }}</a>{% endif %}
+            {% if i.post %}<form method="post" action="{{ i.post[0] }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn sm">{{ i.post[1] }}</button></form>{% endif %}
+            {% if i.link %}<a class="fs-link" href="{{ i.link[0] }}">{{ i.link[1] }}</a>{% endif %}
+          </div>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if done == items|length %}
+    <p class="fs-note ok" role="status">{{ fsi('check') }}<span>Tudo pronto. As contribuições vão direto para a conta da igreja na Stripe.</span></p>
+    {% elif not is_resp and not admin_view and waiting_resp %}
+    <div class="fs-note warn">{{ fsi('alert') }}<div><p><b>Falta: {{ waiting_resp | map(attribute='title') | map('lower') | join('; ') }}.</b> Só {{ resp_name }}, responsável pela página, pode resolver.</p>
+      {% if can_remind %}<form method="post" action="{{ url_for('fund_connect.church_remind', slug=g.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn sec sm">Avisar {{ resp_name }} por e-mail</button></form>
+      {% else %}<p class="help">{{ resp_name }} já foi lembrado nas últimas 24 horas.</p>{% endif %}</div></div>
     {% endif %}
   </section>
 
-  {% if totals.n %}<section aria-labelledby="ft-sum">
-    <h2 id="ft-sum">Total de todas as campanhas</h2>
-    {% include '_fund_totals.html' %}
-  </section>{% endif %}
-
-  <section aria-labelledby="ft-list">
-    <div class="ft-sechead"><h2 id="ft-list">Campanhas</h2>
-      {% if not acc or acc.status in ('recusada', 'suspensa') or (acc.status == 'aprovada' and not acc.ready) %}<a class="button secondary" href="{{ new }}">Criar rascunho</a>{% endif %}</div>
-    {% if rows %}<ul class="ft-list">{% for c in rows %}
-      <li class="ft-camp">
-        <div class="ft-camphead"><h3>{{ c.title }}</h3><span class="ft-status is-{{ 'oculta' if c.hidden else 'encerrada' if c.ended and c.status != 'rascunho' else c.status }}">{{ 'Fora do ar' if c.hidden else c.status_label }}</span></div>
-        {% if c.status == 'rascunho' %}<p class="ft-meta">Meta de {{ money(c.goal_cents) }}. Só a equipe vê.</p>
-        {% else %}
-          <div class="ft-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ c.pct }}" aria-label="Andamento de {{ c.title }}"><i style="width:{{ c.pct }}%"></i></div>
-          <p class="ft-meta"><span><b>{{ money(c.raised) }}</b> de {{ money(c.goal_cents) }} ({{ c.pct }}%)</span>{% if c.last_day %}<span>{{ 'Prazo encerrado em' if c.ends_at and c.ended and c.days_left is none else 'Até' }} {{ c.last_day }}</span>{% endif %}</p>
-        {% endif %}
-        <nav class="ft-links" aria-label="{{ c.title }}">
-          {% if c.status == 'rascunho' %}<a href="{{ url_for('social.campaign_edit', campaign_id=c.id) }}">Continuar rascunho</a><a href="{{ url_for('social.campaign', campaign_id=c.id) }}">Ver prévia</a>
-          {% else %}<a href="{{ url_for('social.campaign', campaign_id=c.id) }}">Ver campanha</a><a href="{{ url_for('social.campaign_edit', campaign_id=c.id) }}">{{ 'Ver dados' if c.status == 'encerrada' else 'Editar' }}</a><a href="{{ url_for('social.campaign_gifts', campaign_id=c.id) }}">Contribuições</a>{% endif %}
-        </nav>
-      </li>{% endfor %}</ul>
-    {% else %}<p class="ft-empty">Nenhuma campanha ainda.{% if not (acc and acc.ready) %} Você já pode escrever o rascunho. Publicar depende da liberação.{% endif %}</p>{% endif %}
+  {% if campaigns is not none %}
+  <section class="fs-part" id="campanhas" aria-labelledby="h-camp">
+    <header><h2 id="h-camp">Campanhas</h2>
+      <p>Você pode preparar o rascunho antes de a lista acima ficar pronta. A campanha só vai para assinatura com tudo pronto.</p></header>
+    {% if campaigns %}<ul class="fs-camps">
+      {% for cp in campaigns %}<li class="fs-camp">
+        {% if cp.cover %}<img src="{{ cp.cover }}" alt="" loading="lazy">{% else %}<span class="fs-camp-noimg" aria-hidden="true"></span>{% endif %}
+        <div><a href="{{ url_for('fund_campaigns.start', cid=cp.id) }}"><b>{{ cp.title or 'Campanha sem título' }}</b></a>
+          <small>{% if cp.status == 'rascunho' %}Rascunho · {{ cp.steps_n }} de 7 etapas{% if cp.revision %} · voltou do envio{% endif %}{% else %}{{ cp.status|fs_state }}{% endif %}</small>
+          {% if cp.saved %}<small>{{ cp.saved }}</small>{% endif %}
+          {% if cp.title and cp.status not in ('cancelada',) %}<small><a href="{{ url_for('fund_page.page', cid=cp.id, slug=cp.slug or 'campanha') }}">{{ 'Ver a página' if cp.status in ('aberta', 'pausada', 'encerrada', 'concluida') else 'Ver a prévia da página' }}</a></small>{% endif %}
+          {% if cp.status not in ('rascunho', 'cancelada') %}<small><a href="{{ url_for('fund_panel.panel', cid=cp.id) }}">Painel da campanha</a></small>{% endif %}
+          {% if cp.treasury %}<small><a href="{{ url_for('fund_refunds.treasury', cid=cp.id) }}">Contribuições e reembolsos</a></small>{% endif %}</div></li>
+      {% endfor %}</ul>
+    {% else %}<p class="help">Nenhuma campanha ainda.</p>{% endif %}
+    {% if draft_block %}<p class="fs-note warn">{{ fsi('alert') }}<span>{{ draft_block }}</span></p>
+    {% else %}<form method="post" action="{{ url_for('fund_campaigns.new', slug=g.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn">Começar uma campanha</button></form>{% endif %}
   </section>
+  {% endif %}
 
-  <section class="ft-fee" aria-labelledby="ft-fee"><h2 id="ft-fee">Quanto custa</h2>
-    {% if cfg.fee_defined %}<p>A Bíblia de Bolso fica com <b>{{ fee_label }}</b> de cada contribuição. De {{ money(10000) }}, a igreja recebe <span class="ft-nb">{{ money(10000 - fee_example) }}</span>. A tarifa do cartão ou do Pix já está incluída.</p>
-    <p>Cada campanha guarda a taxa do dia em que foi publicada. Se a taxa mudar, as campanhas no ar continuam com a antiga.</p>
-    {% else %}<p>A taxa da Bíblia de Bolso ainda será definida. Você vai ver o valor e confirmar antes de publicar qualquer campanha.</p>{% endif %}
+  {% if stripe.key != 'sem_conta' %}
+  <section class="fs-part" id="stripe" aria-labelledby="h-stripe">
+    <header><h2 id="h-stripe">Conta de recebimento na Stripe</h2>
+      <p>A Stripe processa os pagamentos. A conta é da igreja e o dinheiro cai direto nela.</p></header>
+    <div class="fs-box flat fs-stack">
+      <p class="fs-state {{ 'ok' if stripe.key == 'pronta' else 'bad' }}">{{ fsi('check' if stripe.key == 'pronta' else 'alert') }}<b>{{ stripe.title }}</b></p>
+      {% if stripe.text %}<p>{{ stripe.text }}</p>{% endif %}
+      {% if stripe.missing %}
+        <div><p><b>O que falta na Stripe</b>{% if stripe.deadline %} (prazo: {{ when(stripe.deadline, '%d/%m/%Y') }}){% endif %}</p>
+          <ul class="fs-list">{% for m in stripe.missing %}<li>{{ m[0]|upper }}{{ m[1:] }}.</li>{% endfor %}</ul></div>
+      {% endif %}
+      {% if stripe.verifying and stripe.missing %}<p class="help">A Stripe também está conferindo alguns dados já enviados.</p>{% endif %}
+      {% if stripe.key not in ('desconectada',) %}
+      <dl class="fs-kv side">
+        <div><dt>Cartão de crédito</dt><dd>{{ stripe.card|capitalize }}</dd></div>
+        <div><dt>Pix</dt><dd>{{ stripe.pix|capitalize }}{% if stripe.pix != 'ativo' %}<small>Sem Pix, a igreja recebe por cartão.</small>{% endif %}</dd></div>
+        <div><dt>Saques para o banco</dt><dd>{{ 'Liberados' if stripe.payouts else 'Ainda não liberados' }}<small>O calendário dos saques a igreja escolhe na própria Stripe.</small></dd></div>
+      </dl>
+      {% endif %}
+      <p class="help">Documentos, CPF de quem representa a igreja e conta bancária vão direto para a Stripe. Eles não passam pela Bíblia de Bolso.</p>
+    </div>
   </section>
-</div></section>
+  {% endif %}
+
+  {% if acc and (is_resp or admin_view) %}
+  <section class="fs-part" aria-labelledby="h-pedido">
+    <header><h2 id="h-pedido">Dados do pedido</h2></header>
+    <dl class="fs-kv side fs-box flat">
+      <div><dt>Situação</dt><dd>{{ acc.label }}</dd></div>
+      <div><dt>Razão social</dt><dd>{{ acc.legal_name }}</dd></div>
+      <div><dt>CNPJ</dt><dd>{{ acc.cnpj_text }}</dd></div>
+      <div><dt>Quem responde</dt><dd>{{ acc.contact_name }}<small>{{ acc.contact_email }}</small></dd></div>
+    </dl>
+    {% if acc.status in ('aprovada', 'suspensa') %}<p class="help">Para mudar a razão social ou o CNPJ, fale com a Bíblia de Bolso pelo contato em <a href="{{ url_for('donations.about') }}">Sobre nós</a>.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  <p class="help">A Bíblia de Bolso não guarda o dinheiro. Cada contribuição vai para a conta da igreja na Stripe; o site fica só com a taxa.</p>
+</div>
 {% endblock %}

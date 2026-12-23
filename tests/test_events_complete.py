@@ -58,8 +58,11 @@ class EventsCompleteTest(unittest.TestCase):
                                                                               time=start.strftime("%H:%M"), serie="proximas"))
         titles = [r["title"] for r in self.db("SELECT title FROM events ORDER BY starts_at")]
         self.assertEqual(titles, ["Estudo de Romanos", "Estudo de Gálatas", "Estudo de Gálatas", "Estudo de Gálatas"])
+        for row in rows[2:]:                                                                       # beto vai nas duas últimas datas
+            self.post(self.beto, f"/eventos/{row['id']}/presenca", status="vou")
         self.post(self.ana, f"/eventos/{rows[2]['id']}/cancelar", serie="proximas")
         self.assertEqual([r["cancelled"] for r in self.db("SELECT cancelled FROM events ORDER BY starts_at")], [0, 0, 1, 1])
+        self.assertEqual(self.db("SELECT count(*) n FROM notifications WHERE user_id=3 AND kind='evento_cancelado'")[0]["n"], 1)
         monthly = events._shift(datetime(2027, 1, 31, 19, 0, tzinfo=events.BRT), "mensal", 1)
         self.assertEqual((monthly.month, monthly.day), (2, 28))
 

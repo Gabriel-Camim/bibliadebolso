@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{# Lista e mapa de campanhas (etapa 12), como final/mapa.html. A lista é o conteúdo e vem pronta do servidor; o mapa
+   (fund_map.js) só baixa o MapLibre quando a pessoa abre a aba Mapa. Filtros e busca são links e um formulário GET comuns. #}
+{% block title %}Campanhas das igrejas{% if f.q %} · {{ f.q }}{% endif %} · bibliadebolso.com{% endblock %}
+{% block description %}Campanhas abertas de igrejas: obra, ação social, missões. O dinheiro vai direto para a conta de cada igreja.{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_page.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='fund_map.css') }}">
+{% if not indexable %}<meta name="robots" content="noindex">{% endif %}
+<script defer src="{{ url_for('static', filename='fund_map.js') }}"></script>{% endblock %}
+{% macro keep(skip=()) -%}
+  {% for k, v in (('cat', f.cat), ('uf', f.uf), ('quase', 1 if f.quase else ''), ('terminando', 1 if f.terminando else ''), ('sigo', 1 if f.sigo else ''),
+                  ('perto', 1 if f.perto else ''), ('lat', f.origin[0] if f.origin else ''), ('lng', f.origin[1] if f.origin else ''),
+                  ('ver', 'mapa' if view == 'mapa' else ''), ('q', f.q),
+                  ('w', f.box[2]|string if f.box else ''), ('s', f.box[0]|string if f.box else ''),
+                  ('e', f.box[3]|string if f.box else ''), ('n', f.box[1]|string if f.box else '')) if v and k not in skip %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+{%- endmacro %}
+{% block content %}
+<div class="fp fm" data-fm data-fm-view="{{ view }}">
+  <header class="fm-head">
+    <h1>Campanhas das igrejas</h1>
+    <p class="fm-lede">Igrejas arrecadando agora{{ ' em ' ~ uf_names[f.uf] if f.uf }}. O dinheiro vai direto para a conta de cada igreja.</p>
+  </header>
+
+  <div class="fm-top">
+    <form class="fm-search" method="get" action="{{ url_for('fund_map.index') }}" role="search">
+      {{ keep(('q',)) }}
+      <label><span class="fp-vh">Buscar campanhas</span>{{ icon('search', 20) }}
+        <input type="search" name="q" value="{{ f.q }}" placeholder="Igreja, cidade ou causa" maxlength="60" enterkeyhint="search" autocomplete="off"></label>
+      <button class="fp-btn sm" type="submit">Buscar</button>
+    </form>
+    <nav class="fm-seg" aria-label="Ver como">
+      <a href="{{ lista_url }}" data-fm-to="lista"{% if view == 'lista' %} aria-current="page"{% endif %}>{{ icon('menu', 18) }}Lista</a>
+      <a href="{{ mapa_url }}" data-fm-to="mapa"{% if view == 'mapa' %} aria-current="page"{% endif %}>{{ icon('pin', 18) }}Mapa</a>
+    </nav>
+  </div>
+
+  <nav class="fm-filters" aria-label="Filtros">
+    {% for c in chips %}<a class="fm-chip" href="{{ c.url }}"{% if c.on %} aria-current="true"{% endif %}{% if c.near and not c.on %} data-fm-near{% endif %}>{% if c.near %}{{ icon('compass', 18) }}{% endif %}{{ c.label }}</a>{% endfor %}
+  </nav>
+  <p class="fm-status" data-fm-near-status role="status" aria-live="polite"></p>
+
+  {% if denied %}
+  <div class="fm-note" role="note">
+    <p>{% if f.uf %}Sem a sua localização, mostramos as campanhas de {{ uf_names[f.uf] }}.{% else %}Sem a sua localização, mostramos as campanhas de todo o Brasil.{% endif %}</p>
+    <details class="fm-uf"><summary class="fp-btn sec sm">{{ 'Escolher outro estado' if f.uf else 'Escolher um estado' }}</summary>
+      <form method="get" action="{{ url_for('fund_map.index') }}">{{ keep(('uf', 'lat', 'lng')) }}
+        <label class="fp-field"><span class="lbl">Estado</span><select name="uf">{% for k, name in uf_names|dictsort(by='value') %}<option value="{{ k }}"{% if f.uf == k %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></label>
+        <button class="fp-btn sm" type="submit">Mostrar as campanhas</button></form></details>
+  </div>
+  {% endif %}
+
+  <div class="fm-split">
+    <section class="fm-map" id="mapa" aria-label="Mapa com as campanhas da lista. A lista tem as mesmas campanhas."{% if view != 'mapa' %} hidden{% endif %} data-fm-map>
+      <a class="fm-skip" href="#lista">Pular o mapa</a>
+      <div class="fm-canvas" data-fm-canvas data-style="{{ map.style }}" data-tiles="{{ map.tiles }}" data-attribution="{{ map.attribution }}"
+           data-data="{{ data_url }}" data-lib="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.js') }}"
+           data-lib-css="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"></div>
+      <div class="fm-loading" data-fm-loading aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="fp-vh" data-fm-map-status role="status"></p>
+      <div class="fm-map-err" data-fm-error hidden><p>O mapa não carregou. A lista continua funcionando.</p><a class="fp-btn sec sm" href="{{ lista_url }}" data-fm-to="lista">Mostrar em lista</a></div>
+      <noscript><div class="fm-map-err"><p>O mapa precisa de JavaScript. A lista continua funcionando.</p></div></noscript>
+      <button class="fm-here" type="button" data-fm-here hidden>{{ icon('refresh', 18) }}Buscar nesta área</button>
+      <div class="fm-pop" data-fm-pop hidden aria-live="polite"></div>
+    </section>
+
+    <section class="fm-list" id="lista" aria-labelledby="fm-h" tabindex="-1">
+      <h2 id="fm-h"><span data-fm-count>{{ heading }}</span>{% if f.origin and items %}<small>mais perto primeiro</small>{% endif %}</h2>
+      {% if all_area_url and items %}<p class="fm-area">Só as campanhas da área escolhida no mapa. <a href="{{ all_area_url }}">Ver todas</a></p>{% endif %}
+      {% if empty %}
+      <div class="fm-empty" data-fm-empty="{{ empty.kind }}"><p>{{ empty.text }}</p>{% if empty.action %}<a class="fp-btn sec sm" href="{{ empty.url }}">{{ empty.action }}</a>{% endif %}</div>
+      {% else %}
+      <ol class="fm-items" data-fm-items>
+        {% for i in items %}
+        <li data-id="{{ i.id }}"><a class="fm-item" href="{{ i.path }}?de=mapa">
+          {% if i.cover %}<img class="fm-photo" src="{{ i.cover }}?v=mini" alt="{{ i.cover_alt }}" width="160" height="120" loading="lazy" decoding="async">
+          {% else %}<span class="fm-photo is-none" aria-hidden="true">{{ icon('heart', 28) }}</span>{% endif %}
+          <div class="fm-body">
+            <h3>{{ i.title }}</h3>
+            <p class="fm-ch">{{ i.church }}{% if i.city %} · {{ i.city }}{% endif %}{% if i.km_text %} · {{ i.km_text }}{% endif %}{% if i.approx %} · local aproximado{% endif %}</p>
+            <div class="fp-bar fm-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ i.goal // 100 }}" aria-valuenow="{{ [i.raised, i.goal]|min // 100 }}" aria-valuetext="{{ i.aria }}"><i><b style="width:{{ i.fill }}%"></b></i></div>
+            <p class="fm-f"><b class="num">{{ i.raised_text }}</b> de {{ i.goal_text }} · {{ i.left }}</p>
+          </div></a></li>
+        {% endfor %}
+      </ol>
+      {% if more %}<a class="fp-btn sec fm-more" href="{{ more_url }}">Mostrar mais {{ [more, 30]|min }}</a>{% endif %}
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

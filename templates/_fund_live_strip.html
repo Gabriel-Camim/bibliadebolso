@@ -1,0 +1,26 @@
+{# Faixa da campanha que a equipe fixou na transmissão (etapa 12, final/igreja.html "Na transmissão ao vivo"). Com
+   JavaScript, Contribuir abre a folha de contribuição (etapa 8) num <dialog> por cima da sala; sem ele, a página da campanha
+   abre noutra aba e a transmissão continua. fs vem de fund_map.live_strip. #}
+{% from "_fund_wizard_ui.html" import ico %}
+<div class="fp fm-live" role="region" aria-label="Campanha fixada pela igreja">
+  <div><b>{{ fs.camp.title }}</b><small>{{ fs.raised_text }} de {{ fs.goal_text }} · fixada pela igreja</small></div>
+  {% if fs.give.can %}<a class="fp-btn sm" href="{{ fs.path }}?de=live#contribuir" target="_blank" rel="noopener" data-fm-live-open>Contribuir</a>
+  {% else %}<a class="fp-btn sec sm" href="{{ fs.path }}?de=live" target="_blank" rel="noopener">Ver a campanha</a>{% endif %}
+  <div class="fp-bar fm-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ fs.prog.goal // 100 }}" aria-valuenow="{{ [fs.prog.raised, fs.prog.goal]|min // 100 }}" aria-valuetext="{{ fs.prog.aria }}">
+    {%- for p in fs.prog.parts %}<i class="{{ 'full' if p.full }}" style="flex:{{ p.cents }}">{% if p.fill and not p.full %}<b style="width:{{ p.fill }}%"></b>{% endif %}</i>{% else %}<i style="flex:1"></i>{% endfor -%}
+  </div>
+</div>
+{% if fs.give.can %}
+<div class="fp fm-live-sheets">
+  <dialog class="fp-sheet" data-fm-live-sheet aria-labelledby="fm-live-h">
+    <div class="fm-sheet-head"><div><h2 id="fm-live-h">Contribuir</h2><p class="help">{{ fs.camp.title }} · {{ fs.camp.g_name }}</p></div>
+      <button class="fg-icon-btn" type="button" data-fm-live-close aria-label="Fechar">{{ ico('x') }}</button></div>
+    {% set c, give, money, give_source = fs.camp, fs.give, fs.money, 'live' %}
+    {% include "_fund_give_step1.html" %}
+  </dialog>
+  <dialog class="fp-sheet" data-give-dialog aria-labelledby="s2-h">
+    {% set gp, ge, gg, gs, in_dialog, name_modes, consent_text, path = fs.person, {}, {}, fs.give, True, fs.name_modes, fs.consent_text, fs.path %}
+    {% include "_fund_give_step2.html" %}
+  </dialog>
+</div>
+{% endif %}

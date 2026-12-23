@@ -1,0 +1,26 @@
+/* Arrecadação, etapa 17: o aditivo (comparação lado a lado, formulário, histórico "o que mudou"). Vale dentro de .fp (página
+   da campanha), .fs (assinatura) e .fa (administração), com as variáveis de tema de site.css. Celular primeiro. */
+.fam-vh {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fam-cmp {display:grid;gap:1rem}
+.fam-tbl {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9375rem;line-height:1.4}
+.fam-tbl th, .fam-tbl td {padding:.625rem .5rem;border-bottom:1px solid var(--line, color-mix(in srgb,var(--ink) 14%,var(--surface)));text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fam-tbl thead th {font-size:.8125rem;font-weight:600;color:var(--muted);text-transform:none}
+.fam-tbl tbody th {font-weight:600;width:34%}
+.fam-tbl tr.chg {background:color-mix(in srgb,var(--gold, #c9a227) 10%,var(--surface))}
+.fam-tag {display:block;margin-top:.125rem;font-size:.75rem;font-weight:600;color:var(--ink-2, var(--ink))}
+.fam-lines {display:grid;gap:.375rem;padding-left:1.25rem !important;list-style:disc !important}
+.fam-items {display:grid;gap:.75rem}
+.fam-item {display:grid;gap:.5rem;padding:.875rem;border:1px solid color-mix(in srgb,var(--ink) 16%,var(--surface));border-radius:12px;background:var(--surface)}
+.fam-item .row {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.fam-item .note {font-size:.875rem;color:var(--muted)}
+.fam-sum {display:grid;gap:.25rem;padding:.75rem;border-radius:12px;background:var(--surface-2)}
+.fam-sum div {display:flex;justify-content:space-between;gap:1rem}
+.fam-sum .diff {color:var(--danger);font-weight:600}
+.fam-hist {display:grid;gap:1rem}
+.fam-hist > li {display:grid;gap:.5rem;padding:1rem;border-radius:12px;background:var(--surface);border:1px solid color-mix(in srgb,var(--ink) 12%,var(--surface));scroll-margin-top:5rem}
+.fam-hist time {font-size:.875rem;color:var(--muted)}
+.fam-free {display:grid;gap:.375rem}
+.fam-free details {font-size:.9375rem}
+.fam-free .old {white-space:pre-line;color:var(--muted)}
+.fam-btns {display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+@media (min-width:48rem) {.fam-cmp {grid-template-columns:1fr}}

@@ -1783,6 +1783,47 @@ def scheduled_tasks():
         result["eventos"] = events.flush_reminders()
     except Exception:
         current_app.logger.warning("Falha ao enviar os lembretes de eventos.")
+    try:                                    # campanhas de arrecadação agendadas cuja hora de abrir chegou
+        import fund_states
+        result["campanhas"] = fund_states.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao abrir as campanhas agendadas.")
+    try:                                    # moderação das campanhas: pausa automática (Stripe, contas atrasadas), reembolsos forçados
+        import fund_moderation              # e o prazo de correção vencido. Antes das contribuições, que expiram as sessões.
+        result["moderacao"] = fund_moderation.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na moderação das campanhas.")
+    try:                                    # encerramento das campanhas: prazo vencido e meta batida com "encerrar" (etapa 17).
+        import fund_close                   # Antes das contribuições, que expiram as sessões das que encerraram.
+        result["encerramentos"] = fund_close.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao encerrar as campanhas.")
+    try:                                    # contribuições: sessões de campanhas que pararam de receber e recibos atrasados
+        import fund_give
+        result["contribuicoes"] = fund_give.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as contribuições abertas.")
+    try:                                    # conciliação com o extrato da Stripe das igrejas (uma vez por dia, a partir das 06:00).
+        # Antes dos reembolsos, que mandam a fila de e-mails (o aviso de saque com falha sai na mesma rodada).
+        import fund_recon
+        result["conciliacao"] = fund_recon.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na conciliação das contas das igrejas.")
+    try:                                    # reembolsos: pedidos sem resposta no prazo, avisos e a taxa que volta para a igreja
+        import fund_refunds
+        result["reembolsos"] = fund_refunds.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir os reembolsos e as contestações.")
+    try:                                    # avisos das campanhas: reta final e o resumo de ontem para a tesouraria
+        import fund_notices
+        result["avisos_campanhas"] = fund_notices.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao mandar os avisos das campanhas.")
+    try:                                    # prestação de contas: concluir, avisos de prazo e o atraso além da tolerância
+        import fund_proofs
+        result["contas"] = fund_proofs.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao conferir as prestações de contas.")
     try:                                    # lembrete diário de oração (quem marcou a hora no diário)
         import prayer_personal
         result["oracao"] = prayer_personal.flush_reminders()
@@ -1793,15 +1834,95 @@ def scheduled_tasks():
         result["versiculo"] = verse_mail.flush()
     except Exception:
         current_app.logger.warning("Falha ao enviar o versículo do dia por e-mail.")
+    try:                                    # o mesmo versículo por WhatsApp (só com VERSE_WHATSAPP=1 e o modelo aprovado)
+        import verse_mail
+        result["versiculo_whatsapp"] = verse_mail.flush_whatsapp()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o versículo do dia por WhatsApp.")
+    try:                                    # páginas de datas cristãs que abriram hoje (já estão no mapa do site)
+        import datas_cristas
+        result["datas_cristas"] = [url_for("journey.theme", slug=slug) for slug in datas_cristas.became_published()]
+    except Exception:
+        current_app.logger.warning("Falha ao listar as páginas de datas cristãs.")
+    try:                                    # páginas novas ou mudadas para o Bing e os outros buscadores do IndexNow
+        import indexnow                     # (uma vez por dia, só na produção; o Google não usa o IndexNow)
+        result["indexnow"] = indexnow.run(get_db())
+    except Exception:
+        current_app.logger.warning("Falha ao avisar o IndexNow.")
+    try:                                    # lembrete para voltar à leitura (só quem ligou em Privacidade)
+        import reading_reminder
+        result["lembrete_leitura"] = reading_reminder.flush()
+    except Exception:
+        current_app.logger.warning("Falha ao enviar o lembrete de leitura por e-mail.")
+    try:                                    # cartão (imagem) do versículo do dia já desenhado, para ninguém esperar; não envia nada
+        import verse_card
+        result["cartao_do_dia"] = verse_card.prerender_daily()
+    except Exception:
+        current_app.logger.warning("Falha ao preparar o cartão do versículo do dia.")
     try:                                    # dica do dia da conta oficial @bibliadebolso (no máximo uma por dia)
         import official
         result["oficial"] = official.flush()
     except Exception:
         current_app.logger.warning("Falha ao publicar a dica do dia da conta oficial.")
-    if request.args.get("relatorio") == "1":       # o agendador chama uma vez por dia com este parâmetro
+    wanted = request.args.get("relatorio")
+    if wanted == "1" or (wanted == "auto" and _report_due()):
         import notify
-        result["relatorio"] = notify.send_now(notify.report(get_db(), _live()))[0]
+        health = _sitemap_health(result)
+        result["relatorio"], error = notify.send_now(notify.report(get_db(), _live(), now=_brt_today(),
+                                                                   sitemap_health=health))
+        if result["relatorio"]:
+            _mark_report_sent()
+        else:       # só no registro do servidor: a resposta aparece no log público do GitHub
+            current_app.logger.warning("Relatório diário não saiu pelo WhatsApp: %s", error)
     return jsonify(result)
+
+
+REPORT_HOUR = 8         # o relatório do dia sai na primeira rotina a partir das 8h de Brasília
+
+
+def _brt_today():
+    return datetime.now(BRASILIA)
+
+
+def _report_due():
+    """Com ?relatorio=auto, o relatório sai uma vez por dia, na primeira rotina depois das 8h de Brasília.
+    O GitHub atrasa ou pula horários do agendador, então não dá para contar com uma chamada exata às 8h."""
+    now = _brt_today()
+    if now.hour < REPORT_HOUR:
+        return False
+    row = get_db().execute("SELECT value FROM shop_settings WHERE key='report_last_day'").fetchone()
+    return not row or row["value"] != now.date().isoformat()
+
+
+def _sitemap_health(result):
+    """Às segundas o relatório traz a saúde do mapa do site (seo.check_sitemap, ~20 s de páginas abertas por dentro).
+    Só roda no agendador e com o WhatsApp configurado; se o envio falhar, a rotina seguinte do mesmo dia reaproveita o
+    resultado em vez de conferir tudo de novo. Uma falha aqui nunca segura o relatório."""
+    import notify
+    today = _brt_today()
+    if today.weekday() != 0 or not notify.configured():
+        return None
+    cache = current_app.extensions.setdefault("sitemap_health", {})
+    day = today.date().isoformat()
+    if cache.get("day") != day:
+        try:
+            import seo
+            cache.update(day=day, health=seo.check_sitemap())
+        except Exception as error:
+            current_app.logger.warning("Falha ao conferir o mapa do site: %s", type(error).__name__)
+            return {"error": type(error).__name__}
+    health = cache["health"]
+    # Só números na resposta: ela aparece no log público do GitHub.
+    result["mapa_do_site"] = {"conferidas": health["checked"], "problemas": len(health["problems"]),
+                              "segundos": health["seconds"]}
+    return health
+
+
+def _mark_report_sent():
+    db = get_db()
+    with db:
+        db.execute("INSERT INTO shop_settings(key,value) VALUES('report_last_day',?) "
+                   "ON CONFLICT(key) DO UPDATE SET value=excluded.value", (_brt_today().date().isoformat(),))
 
 
 # ───────────────────────── Atacado e acompanhamento ─────────────────────────

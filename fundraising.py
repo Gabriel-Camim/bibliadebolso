@@ -1,1087 +1,848 @@
-"""Arrecadação das igrejas: campanhas com meta, contribuições pela Stripe e a taxa de intermediação da Bíblia de Bolso.
+"""Arrecadação das igrejas: base e políticas (etapa 2 do plano).
 
-Como o dinheiro anda
-  - A igreja recebe na conta dela. Cada contribuição é um "destination charge" da Stripe Connect: a Stripe entrega o valor à
-    conta conectada da igreja e devolve ao site só a taxa (application_fee_amount). O site nunca guarda dinheiro da igreja.
-  - A tarifa da própria Stripe (cartão, Pix) e as contestações saem do saldo do site, não da igreja. Por isso o painel
-    /ademir/arrecadacao mostra quanto sobra da taxa depois da tarifa.
-  - A taxa nasce sem valor (placeholder): enquanto o dono não a define em /ademir/arrecadacao, nenhuma campanha abre.
-  - A campanha guarda a taxa do dia em que foi publicada. Mudar a taxa vale para as próximas, nunca para as que já estão no ar.
+O que existe nesta etapa
+  - Políticas versionadas. Cada gravação em /ademir/arrecadacao/politicas cria uma versão nova, completa (JSON com todas
+    as regras), com motivo obrigatório, quem e quando. Nada é editado no lugar: a versão em vigor é a de número maior.
+    As campanhas (etapas seguintes) guardam o número da versão com que foram enviadas para assinatura e leem
+    policy_version(db, n); o que mudar aqui vale só para as próximas.
+  - Chave liga e desliga do módulo, dentro da política. Nasce desligada e sem taxa, e não liga enquanto a taxa estiver vazia.
+  - "Parar tudo": suspende todas as contribuições na hora, fora das versões (fund_settings), com motivo, quem e quando.
+    As etapas de contribuição precisam perguntar accepting(db) antes de abrir a folha ou a sessão da Stripe.
+  - Registro (fund_audit) do que o dono fez aqui.
 
-Quem pode
-  - Só igreja (página com church_profiles) arrecada. O responsável pede a liberação com CNPJ; o dono do site aprova; depois a
-    igreja confirma os dados e a conta bancária na Stripe.
-  - Criar e editar campanhas pede a permissão 'arrecadacao' da equipe. O 'mod' antigo não ganha essa permissão.
-  - Quem contribui escolhe se o nome aparece. O padrão é anônimo. Contribuir com uma igreja revela religião (LGPD, art. 11):
-    a igreja nunca vê o e-mail e só vê o nome se a pessoa deixar.
-
-O total só conta contribuição confirmada, menos o que foi reembolsado ou contestado. Valores sempre em centavos.
-Na demonstração (STAGING=1) o pagamento é simulado e nada é cobrado.
+Valores sempre em centavos; percentuais em pontos-base (2,50% = 250); datas em segundos UTC.
 """
-import csv
-import io
+import json
 import re
-import secrets
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from flask import Blueprint, Response, abort, current_app, flash, redirect, render_template, request, url_for
+from flask import Blueprint, abort, flash, g as flask_g, has_request_context, jsonify, redirect, render_template, request, url_for
 
-import churches
-import friends
-import social
-import staff
-from accounts import admin_required, current_user, login_required
-from core import client_ip, get_db
+from accounts import admin_required, current_user
+from core import get_db
 
-bp = social.bp                                     # telas da comunidade: valem a idade mínima, a chave e a suspensão
-admin_bp = Blueprint("fundraising", __name__)      # painel do dono
-social.UPLOAD_ENDPOINTS.update({"social.campaign_new", "social.campaign_edit", "social.campaign_update"})     # foto de celular passa do limite padrão de 1 MiB
+bp = Blueprint("fundraising", __name__)
 
 BRT = ZoneInfo("America/Sao_Paulo")
-CATEGORIES = {"obra": "Obra e reforma", "social": "Ação social", "missoes": "Missões", "equipamento": "Som, vídeo e móveis",
-              "criancas": "Crianças e jovens", "emergencia": "Emergência", "outro": "Outro"}
-STATUS = {"rascunho": "Rascunho", "aberta": "Aberta", "pausada": "Pausada", "encerrada": "Encerrada"}
-ACCOUNT_STATUS = {"pendente": "Em análise", "aprovada": "Aprovada", "recusada": "Recusada", "suspensa": "Suspensa"}
-NAME_MODES = {"anonimo": "Não mostrar meu nome", "igreja": "Só a equipe da igreja vê meu nome", "publico": "Mostrar meu nome na campanha"}
-PRESETS = (2000, 5000, 10000, 20000)
-MAX_OPEN = 5
-MAX_UPDATES = 60
-CREATED_PER_DAY = 10
-GOAL_MIN, GOAL_MAX = 10_000, 1_000_000_000
-STORY_MIN, STORY_MAX = 80, 6000
-PAGE = 12
-DEFAULTS = {"enabled": "0", "fee_bps": "", "fee_fixed": "0", "min_cents": "500", "max_cents": "500000",
-            "cost_bps": "399", "cost_fixed": "39"}
-FEE_BPS_MAX, FEE_FIXED_MAX = 3000, 1000
-HITS_PER_IP = 60             # em 10 minutos. Folgado de propósito: no culto, a igreja inteira contribui pelo mesmo Wi-Fi
-_hits = {}
+FEE_BPS_MAX = 3000          # 30%
+FEE_FIXED_MAX = 1000        # R$ 10,00
+NOTE_MIN, NOTE_MAX = 5, 300
+STOP_REASON_MIN = 10
+STOP_WORD = "SUSPENDER"
+PREVIEW_AMOUNTS = (2000, 5000, 10000, 50000)      # mais a contribuição mínima, onde a taxa pesa mais
+PRESETS_MAX = 6
+# Regras fixas de propósito: aparecem travadas na tela, com o motivo.
+PHOTO_MIN = (1200, 675)
+GALLERY_MAX = 12
+
+CATEGORIES = (   # (chave, nome, ligada por padrão, observação na tela, travada)
+    ("obra", "Obra e reforma", True, "", False),
+    ("social", "Ação social", True, "", False),
+    ("missoes", "Missões", True, "", False),
+    ("equipamentos", "Equipamentos", True, "", False),
+    ("criancas", "Crianças e jovens", True, "", False),
+    ("emergencia", "Emergência", True, "", False),
+    ("pessoa", "Pessoa ou família", True, "Exige análise e termo do beneficiário.", False),
+    ("sustento", "Sustento ministerial", False, "Desligada até haver regra própria.", False),
+    ("mensal", "Manutenção mensal (recorrente)", False, "Desligada até o teste da contribuição mensal com cartão.", True),
+)
+CATEGORY_NAMES = {key: name for key, name, *_ in CATEGORIES}
+
+CHOICES = {
+    "mode": (("convite", "Só igrejas convidadas"), ("aberto", "Qualquer igreja com página")),
+    "review": (("todas", "Todas as campanhas"), ("casos", "Só nos casos abaixo"), ("nenhuma", "Nenhuma")),
+    "cosigner": (("sempre", "Sempre"), ("acima", "Só com meta acima de um valor")),
+}
+METHODS = (("pix", "Pix"), ("card", "Cartão de crédito"))
+
+# Cada regra: (chave, rótulo curto para a lista de mudanças, tipo, padrão, mínimo, máximo, unidade).
+# Tipos: bool, choice, money (centavos), money? (centavos ou vazio), pct (pontos-base), pct? (ou vazio), int, presets, methods, text.
+FIELDS = (
+    ("enabled", "Arrecadação ligada no site", "bool", False, None, None, ""),
+    ("mode", "Quem pode pedir", "choice", "convite", None, None, ""),
+    ("accept_new", "Aceitar novas campanhas", "bool", True, None, None, ""),
+    ("fee_bps", "Taxa padrão", "pct?", None, 0, FEE_BPS_MAX, ""),
+    ("fee_fixed_cents", "Valor fixo por contribuição", "money", 0, 0, FEE_FIXED_MAX, ""),
+    ("fee_cap_cents", "Teto da taxa por contribuição", "money?", None, 1, 100_000, ""),
+    ("fee_refund", "Devolver a taxa em reembolsos", "bool", True, None, None, ""),
+    ("fee_dispute_lost", "Devolver a taxa em contestação perdida", "bool", True, None, None, ""),
+    ("cover_fee_option", "Quem contribui pode cobrir as taxas", "bool", True, None, None, ""),
+    ("stripe_card_bps", "Tarifa estimada no cartão", "pct", 399, 0, 1500, ""),
+    ("stripe_card_fixed_cents", "Fixo estimado no cartão", "money", 39, 0, 500, ""),
+    ("stripe_pix_bps", "Tarifa estimada no Pix", "pct?", None, 0, 1500, ""),
+    ("gift_min_cents", "Contribuição mínima", "money", 500, 100, 10_000, ""),
+    ("gift_max_cents", "Contribuição máxima", "money", 500_000, 1_000, 5_000_000, ""),
+    ("account_above_cents", "Valor que exige conta e e-mail confirmado", "money", 300_000, 100, 5_000_000, ""),
+    ("daily_per_person_cents", "Total por pessoa por dia", "money", 1_000_000, 100, 10_000_000, ""),
+    ("presets", "Valores sugeridos", "presets", [2000, 5000, 10000, 20000], None, None, ""),
+    ("methods", "Meios de pagamento", "methods", ["pix", "card"], None, None, ""),
+    ("gift_message", "Mensagem junto da contribuição", "bool", False, None, None, ""),
+    ("goal_min_cents", "Meta mínima", "money", 10_000, 1_000, 1_000_000, ""),
+    ("goal_max_cents", "Meta máxima", "money", 50_000_000, 10_000, 500_000_000, ""),
+    ("first_goal_max_cents", "Meta máxima da primeira campanha", "money", 3_000_000, 1_000, 500_000_000, ""),
+    ("cap_90d_cents", "Teto dos primeiros 90 dias", "money", 6_000_000, 1_000, 500_000_000, ""),
+    ("duration_min_days", "Duração mínima", "int", 7, 1, 90, "dias"),
+    ("duration_max_days", "Duração máxima", "int", 365, 7, 730, "dias"),
+    ("open_per_church", "Campanhas abertas por igreja", "int", 3, 1, 10, ""),
+    ("story_min", "História com pelo menos", "int", 300, 80, 2000, "letras"),
+    ("reserve_max_pct", "Reserva para imprevistos", "int", 10, 0, 30, "% da soma"),
+    ("review", "Análise da Bíblia de Bolso", "choice", "todas", None, None, ""),
+    ("review_first", "Analisar a primeira campanha", "bool", True, None, None, ""),
+    ("review_goal_above_cents", "Analisar meta acima de", "money", 5_000_000, 1_000, 500_000_000, ""),
+    ("review_person", "Analisar campanha para pessoa ou família", "bool", True, None, None, ""),
+    ("church_min_age_days", "Igreja cadastrada há menos de", "int", 30, 0, 365, "dias"),
+    ("cosigner", "Segunda assinatura", "choice", "sempre", None, None, ""),
+    ("cosigner_above_cents", "Segunda assinatura a partir de", "money", 1_000_000, 1_000, 500_000_000, ""),
+    ("otp_sms", "Código também por SMS", "bool", False, None, None, ""),
+    ("reauth_minutes", "Entrada recente para assinar", "int", 10, 5, 30, "min"),
+    ("proof_deadline_days", "Prazo da prestação de contas", "int", 90, 30, 180, "dias"),
+    ("proof_min_pct", "Mínimo comprovado para concluir", "int", 80, 50, 100, "%"),
+    ("late_grace_days", "Tolerância antes de avisar você", "int", 30, 0, 90, "dias"),
+    ("partial_every_days", "Prestação parcial a cada", "int", 60, 30, 120, "dias"),
+    ("refund_reply_days", "Prazo para responder reembolso", "int", 7, 3, 30, "dias"),
+    ("report_pause_accounts", "Pausar com denúncias de", "int", 3, 2, 20, "contas"),
+    ("report_min_account_days", "Idade mínima da conta que denuncia", "int", 7, 0, 90, "dias"),
+    ("prohibited", "Proibido nas campanhas", "text", "Prometer bênção, cura ou prosperidade em troca de contribuição.\n"
+     "Arrecadar para dívida pessoal de pessoa física.\nFins político-partidários.\nSorteio, rifa ou prêmio.", None, None, ""),
+    ("notify_followers", "Avisar quem segue a igreja", "bool", True, None, None, ""),
+    ("announce_cooldown_days", "Um anúncio de campanha nova a cada", "int", 14, 0, 60, "dias"),
+    ("update_notify_per_week", "Novidades que avisam por semana", "int", 1, 0, 3, ""),
+)
+FIELD = {f[0]: f for f in FIELDS}
+
+
+def _default_categories():
+    return {key: {"on": on, "fee_bps": None} for key, _, on, _, _ in CATEGORIES}
+
+
+def defaults():
+    out = {key: (list(default) if isinstance(default, list) else default) for key, _, _, default, *_ in FIELDS}
+    out["categories"] = _default_categories()
+    return out
+
+
+# A tela, grupo a grupo. Cada linha: nome, explicação, padrão e as regras que ela edita. "locked" é texto fixo.
+GROUPS = (
+    {"id": "s-liga", "title": "Liga e desliga", "jump": "Liga e desliga", "rows": (
+        {"name": "Arrecadação ligada no site", "why": "Desligada, nenhuma campanha aceita contribuição. As páginas e as prestações de "
+         "contas continuam abertas. Não liga com a taxa vazia.", "keys": ("enabled",)},
+        {"name": "Quem pode pedir", "why": "Convidadas: só as igrejas que você liberou podem pedir a conta de recebimento.", "keys": ("mode",)},
+        {"name": "Aceitar novas campanhas", "why": "Desligue para uma pausa sem afetar as campanhas que já estão no ar.", "keys": ("accept_new",)},
+    )},
+    {"id": "s-taxa", "title": "Taxa da Bíblia de Bolso", "jump": "Taxa",
+     "intro": "Sai de cada contribuição direto para a conta do site, pela Stripe. A tarifa do meio de pagamento é cobrada da igreja. "
+              "Quem contribui vê as duas antes de pagar.", "rows": (
+        {"name": "Taxa padrão", "why": "De 0 a 30. Vazia, o módulo não liga. A taxa não pode levar a contribuição mínima inteira.",
+         "keys": ("fee_bps",)},
+        {"name": "Valor fixo por contribuição", "def": "Até R$ 10,00", "keys": ("fee_fixed_cents",)},
+        {"name": "Teto da taxa por contribuição", "why": "Vazio, sem teto. Com teto, nenhuma contribuição paga mais do que ele de taxa.",
+         "keys": ("fee_cap_cents",)},
+        {"name": "Devolver a taxa em reembolsos", "why": "Na mesma proporção do valor devolvido.", "keys": ("fee_refund",)},
+        {"name": "Devolver a taxa quando a igreja perde uma contestação", "keys": ("fee_dispute_lost",)},
+        {"name": "Quem contribui pode cobrir as taxas", "why": "A caixa aparece sempre desmarcada, com o valor estimado.",
+         "keys": ("cover_fee_option",)},
+        {"name": "Tarifa estimada da Stripe no cartão", "why": "Confira na tabela da Stripe. Serve só para as estimativas na tela; "
+         "nunca para cobrar.", "keys": ("stripe_card_bps", "stripe_card_fixed_cents"), "joiner": "+"},
+        {"name": "Tarifa estimada da Stripe no Pix", "why": "Sem valor, a folha não mostra estimativa para o Pix e diz que a Stripe "
+         "desconta da igreja.", "keys": ("stripe_pix_bps",)},
+        {"name": "Gorjeta para a Bíblia de Bolso no pagamento", "why": "Fica desligada de propósito: confunde quem quer dar para a igreja.",
+         "locked": "Desligada"},
+        {"preview": True},
+    )},
+    {"id": "s-contr", "title": "Contribuição", "jump": "Contribuição", "intro": "O que a folha de contribuição aceita.", "rows": (
+        {"name": "Contribuição mínima", "why": "Abaixo disso, robôs testam cartões roubados.", "def": "Padrão: R$ 5,00",
+         "keys": ("gift_min_cents",)},
+        {"name": "Contribuição máxima", "why": "Acima disso, a folha manda falar com a igreja.", "keys": ("gift_max_cents",)},
+        {"name": "Acima deste valor, só com conta e e-mail confirmado", "keys": ("account_above_cents",)},
+        {"name": "Total por pessoa por dia, somando campanhas", "keys": ("daily_per_person_cents",)},
+        {"name": "Valores sugeridos na folha", "why": "Até 6 valores, entre o mínimo e o máximo, separados por vírgula.", "keys": ("presets",)},
+        {"name": "Meios de pagamento", "keys": ("methods",)},
+        {"name": "Quem contribui pode deixar uma mensagem", "why": "Até 280 letras, sem links. Só a tesouraria da igreja lê; "
+         "não aparece na página.", "keys": ("gift_message",)},
+        {"name": "Menores de 18 anos", "why": "Podem orar, comentar e compartilhar.", "locked": "Não contribuem"},
+    )},
+    {"id": "s-camp", "title": "Campanhas", "jump": "Campanhas",
+     "intro": "Limites para criar. Igrejas novas começam com tetos menores até mostrarem prestação de contas.", "rows": (
+        {"name": "Meta", "keys": ("goal_min_cents", "goal_max_cents"), "joiner": "a"},
+        {"name": "Meta máxima da primeira campanha da igreja", "why": "Sobe para a meta geral depois de uma prestação final aprovada.",
+         "keys": ("first_goal_max_cents",)},
+        {"name": "Teto recebido nos primeiros 90 dias da igreja", "keys": ("cap_90d_cents",)},
+        {"name": "Duração", "keys": ("duration_min_days", "duration_max_days"), "joiner": "a"},
+        {"name": "Campanhas abertas ao mesmo tempo por igreja", "keys": ("open_per_church",)},
+        {"name": "História com pelo menos", "keys": ("story_min",)},
+        {"name": "Reserva para imprevistos, no máximo", "keys": ("reserve_max_pct",)},
+        {"name": "Fotos", "why": f"Capa de pelo menos {PHOTO_MIN[0]} × {PHOTO_MIN[1]}, com descrição. Crianças nas fotos pedem a "
+         "autorização dos responsáveis.", "locked": f"Capa obrigatória, até {GALLERY_MAX}"},
+        {"categories": True, "name": "Categorias e taxa por categoria", "why": "Taxa vazia usa a taxa padrão."},
+    )},
+    {"id": "s-anal", "title": "Análise e assinatura", "jump": "Análise e assinatura",
+     "intro": "Quem precisa dizer sim antes de a campanha abrir.", "rows": (
+        {"name": "Análise da Bíblia de Bolso", "why": "No início, todas. Com “Só nos casos abaixo”, valem as quatro regras seguintes.",
+         "keys": ("review",)},
+        {"name": "Primeira campanha da igreja", "keys": ("review_first",)},
+        {"name": "Meta acima de", "keys": ("review_goal_above_cents",)},
+        {"name": "Campanha para uma pessoa ou família", "why": "Pede o termo de consentimento do beneficiário.", "keys": ("review_person",)},
+        {"name": "Igreja cadastrada há menos de", "why": "Antes disso, a igreja não pede conta de recebimento.",
+         "keys": ("church_min_age_days",)},
+        {"name": "Segunda assinatura (tesouraria)", "why": "Precisa ser outra pessoa, com conta de mais de 30 dias e e-mail confirmado. "
+         "O valor ao lado só vale com “Só com meta acima de um valor”.", "keys": ("cosigner", "cosigner_above_cents"), "joiner": "a partir de"},
+        {"name": "Código para quem assina", "why": "É a prova de que a pessoa controlava o e-mail na hora.", "locked": "Por e-mail, sempre"},
+        {"name": "Também por SMS", "why": "Só para quem tem celular confirmado.", "keys": ("otp_sms",)},
+        {"name": "Entrada recente exigida para assinar", "keys": ("reauth_minutes",)},
+        {"name": "Termo da campanha em vigor", "why": "Sem termo publicado, nenhuma campanha vai para assinatura. As versões ficam em Termos.",
+         "locked": "Nenhum publicado", "terms": "campanha"},
+    )},
+    {"id": "s-contas", "title": "Prestação de contas", "jump": "Prestação de contas",
+     "intro": "Sem comprovantes no prazo, a página mostra o atraso com as datas e a igreja não abre outra campanha.", "rows": (
+        {"name": "Prazo depois do encerramento", "keys": ("proof_deadline_days",)},
+        {"name": "Mínimo comprovado para concluir", "keys": ("proof_min_pct",), "unit": "% do que chegou à igreja"},
+        {"name": "Tolerância antes de avisar você", "keys": ("late_grace_days",)},
+        {"name": "Prestação parcial em campanhas longas, a cada", "keys": ("partial_every_days",)},
+        {"name": "Prazo da igreja para responder um pedido de reembolso", "why": "Sem resposta, o pedido vem para você.",
+         "keys": ("refund_reply_days",)},
+    )},
+    {"id": "s-den", "title": "Denúncias e conteúdo proibido", "jump": "Denúncias",
+     "intro": "O texto proibido entra no termo, no aviso do assistente e na lista de motivos de denúncia.", "rows": (
+        {"name": "Pausar contribuições com denúncias de", "why": "Contam só contas diferentes, de redes diferentes. A campanha continua "
+         "no ar e vai para o topo da fila.", "keys": ("report_pause_accounts",)},
+        {"name": "Idade mínima da conta que denuncia", "keys": ("report_min_account_days",)},
+        {"name": "Proibido nas campanhas", "why": "Uma regra por linha.", "keys": ("prohibited",), "wide": True},
+    )},
+    {"id": "s-av", "title": "Avisos aos seguidores", "jump": "Avisos",
+     "intro": "Evita que uma igreja vire excesso de avisos no sino de quem a segue.", "rows": (
+        {"name": "Avisar quem segue a igreja e quem criou", "why": "Um aviso no sino por pessoa, mesmo que siga os dois.",
+         "keys": ("notify_followers",)},
+        {"name": "Um anúncio de campanha nova por igreja a cada", "keys": ("announce_cooldown_days",)},
+        {"name": "Novidades que avisam, por campanha, por semana", "keys": ("update_notify_per_week",)},
+    )},
+)
 
 
 def init(db):
     db.executescript("""
         CREATE TABLE IF NOT EXISTS fund_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL DEFAULT '');
-        CREATE TABLE IF NOT EXISTS fund_accounts (
-            group_id INTEGER PRIMARY KEY REFERENCES groups(id) ON DELETE CASCADE,
-            legal_name TEXT NOT NULL, cnpj TEXT NOT NULL, contact_name TEXT NOT NULL, contact_email TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
-            status TEXT NOT NULL DEFAULT 'pendente' CHECK(status IN ('pendente','aprovada','recusada','suspensa')), reason TEXT NOT NULL DEFAULT '',
-            stripe_account TEXT NOT NULL DEFAULT '', livemode INTEGER NOT NULL DEFAULT 0, details_ok INTEGER NOT NULL DEFAULT 0, can_charge INTEGER NOT NULL DEFAULT 0,
-            requested_by INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL, decided INTEGER, checked INTEGER
+        -- Uma linha por gravação; nunca é alterada nem apagada. O id é o número da versão.
+        CREATE TABLE IF NOT EXISTS fund_policy_versions (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, body_json TEXT NOT NULL,
+            created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL, note TEXT NOT NULL
         );
-        CREATE TABLE IF NOT EXISTS fund_campaigns (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER NOT NULL REFERENCES groups(id) ON DELETE CASCADE,
-            title TEXT NOT NULL, summary TEXT NOT NULL DEFAULT '', story TEXT NOT NULL DEFAULT '', category TEXT NOT NULL DEFAULT 'outro',
-            goal_cents INTEGER NOT NULL DEFAULT 0, cover_media TEXT, ends_at INTEGER,
-            status TEXT NOT NULL DEFAULT 'rascunho' CHECK(status IN ('rascunho','aberta','pausada','encerrada')),
-            hidden INTEGER NOT NULL DEFAULT 0, hidden_reason TEXT NOT NULL DEFAULT '', fee_bps INTEGER, fee_fixed INTEGER, goal_told INTEGER NOT NULL DEFAULT 0,
-            created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL, published INTEGER, closed INTEGER
+        CREATE TABLE IF NOT EXISTS fund_audit (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, group_id INTEGER, campaign_id INTEGER,
+            actor_id INTEGER REFERENCES users(id) ON DELETE SET NULL, action TEXT NOT NULL, detail_json TEXT NOT NULL DEFAULT '{}',
+            created INTEGER NOT NULL
         );
-        CREATE INDEX IF NOT EXISTS fund_campaigns_group ON fund_campaigns(group_id, status);
-        CREATE INDEX IF NOT EXISTS fund_campaigns_open ON fund_campaigns(status, hidden, published DESC);
-        CREATE TABLE IF NOT EXISTS fund_updates (
-            id INTEGER PRIMARY KEY AUTOINCREMENT, campaign_id INTEGER NOT NULL REFERENCES fund_campaigns(id) ON DELETE CASCADE,
-            body TEXT NOT NULL, media_id TEXT, created_by INTEGER REFERENCES users(id) ON DELETE SET NULL, created INTEGER NOT NULL
-        );
-        CREATE INDEX IF NOT EXISTS fund_updates_campaign ON fund_updates(campaign_id, id DESC);
-        -- Registro financeiro: fica mesmo que a campanha, a igreja ou a conta de quem contribuiu sejam apagadas (por isso sem REFERENCES na campanha).
-        CREATE TABLE IF NOT EXISTS fund_donations (
-            id TEXT PRIMARY KEY, campaign_id INTEGER NOT NULL, group_id INTEGER NOT NULL, campaign_title TEXT NOT NULL, church_name TEXT NOT NULL,
-            user_id INTEGER REFERENCES users(id) ON DELETE SET NULL, amount_cents INTEGER NOT NULL, fee_cents INTEGER NOT NULL,
-            refunded_cents INTEGER NOT NULL DEFAULT 0, disputed_cents INTEGER NOT NULL DEFAULT 0,
-            name TEXT NOT NULL DEFAULT '', name_mode TEXT NOT NULL DEFAULT 'anonimo', email TEXT NOT NULL DEFAULT '',
-            status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','paid','cancelled','refunded')),
-            session_id TEXT, payment_intent TEXT, livemode INTEGER NOT NULL DEFAULT 0, simulated INTEGER NOT NULL DEFAULT 0,
-            created INTEGER NOT NULL, paid_at INTEGER, mailed INTEGER NOT NULL DEFAULT 0
-        );
-        CREATE INDEX IF NOT EXISTS fund_donations_campaign ON fund_donations(campaign_id, livemode, status);
-        CREATE INDEX IF NOT EXISTS fund_donations_recent ON fund_donations(livemode, status, created DESC);
-        CREATE INDEX IF NOT EXISTS fund_donations_intent ON fund_donations(payment_intent);
-        CREATE INDEX IF NOT EXISTS fund_donations_user ON fund_donations(user_id);
-        CREATE TABLE IF NOT EXISTS fund_adjustments (
-            id TEXT PRIMARY KEY, donation_id TEXT NOT NULL REFERENCES fund_donations(id), kind TEXT NOT NULL CHECK(kind IN ('refund','dispute')),
-            amount INTEGER NOT NULL, status TEXT NOT NULL, event_time INTEGER NOT NULL
-        );
-        CREATE INDEX IF NOT EXISTS fund_adjustments_donation ON fund_adjustments(donation_id);
+        CREATE INDEX IF NOT EXISTS fund_audit_recent ON fund_audit(id DESC);
+        CREATE INDEX IF NOT EXISTS fund_audit_group ON fund_audit(group_id, id DESC);
     """)
-    if "campaign_id" not in {r["name"] for r in db.execute("PRAGMA table_info(posts)")}:      # publicação que anuncia uma campanha
-        db.execute("ALTER TABLE posts ADD COLUMN campaign_id INTEGER")
 
 
-# ───────── configuração e contas
 def _now():
     return int(time.time())
 
 
-def money(cents):
-    from billing import brl
-    return brl(cents or 0)
-
-
-def simulated():
-    """Só na demonstração (banco SQLite descartável): o pagamento é de mentira e a conta da Stripe não é exigida."""
-    import staging
-    return staging.active()
-
-
-def _mode():
-    from billing import _live_mode
-    return int(_live_mode())
-
-
-def settings(db):
-    raw = dict(DEFAULTS, **{r["key"]: r["value"] for r in db.execute("SELECT key, value FROM fund_settings")})
-    out = {k: int(raw[k] or 0) for k in ("fee_fixed", "min_cents", "max_cents", "cost_bps", "cost_fixed")}
-    out["fee_bps"] = int(raw["fee_bps"]) if raw["fee_bps"] != "" else None
-    out["fee_defined"] = out["fee_bps"] is not None
-    out["enabled"] = raw["enabled"] == "1"
+# ───────── política em vigor
+def _merge(body):
+    """Corpo gravado sobre os padrões: uma regra nova, criada depois da versão, entra com o valor padrão."""
+    out = defaults()
+    for key, value in (body or {}).items():
+        if key == "categories" and isinstance(value, dict):
+            for cat, item in value.items():
+                if cat in out["categories"] and isinstance(item, dict):
+                    out["categories"][cat] = {"on": bool(item.get("on")), "fee_bps": item.get("fee_bps")}
+        elif key in FIELD:
+            out[key] = value
     return out
 
 
-def ready(db, cfg=None):
-    """O módulo aceita campanhas e contribuições: ligado, com taxa definida e com pagamento configurado."""
-    cfg = cfg or settings(db)
-    from billing import _configured
-    return bool(cfg["enabled"] and cfg["fee_defined"] and (simulated() or _configured()))
+def _row_policy(row):
+    out = _merge(json.loads(row["body_json"]))
+    out.update(version=row["id"], created=row["created"], created_by=row["created_by"], note=row["note"])
+    return out
 
 
-def fee_of(amount, bps, fixed):
-    """Taxa em centavos, arredondada para o centavo mais próximo e nunca maior que o valor."""
-    return min(amount, (amount * (bps or 0) + 5000) // 10000 + (fixed or 0))
+def policy(db):
+    """A política em vigor (a versão de número maior). Sem nenhuma gravação: os padrões, versão 0, desligada e sem taxa."""
+    cache = flask_g.setdefault("_fund_policy", {}) if has_request_context() else None
+    if cache is not None and "now" in cache:
+        return cache["now"]
+    row = db.execute("SELECT * FROM fund_policy_versions ORDER BY id DESC LIMIT 1").fetchone()
+    out = _row_policy(row) if row else dict(defaults(), version=0, created=None, created_by=None, note="")
+    if cache is not None:
+        cache["now"] = out
+    return out
 
 
-def fee_text(bps, fixed=0):
-    """5% ou 4,99% + R$ 0,50."""
-    if bps is None:
-        return "a definir"
-    percent = f"{bps / 100:.2f}".rstrip("0").rstrip(".").replace(".", ",") + "%"
-    if fixed and bps:
-        return f"{percent} + {money(fixed)}"
-    return money(fixed) if fixed else percent
+def policy_version(db, n):
+    """Uma versão gravada, como ficou (para a campanha que a guardou). None se não existe."""
+    row = db.execute("SELECT * FROM fund_policy_versions WHERE id=?", (int(n),)).fetchone() if n else None
+    return _row_policy(row) if row else None
 
 
-def account(db, group_id):
-    row = db.execute("SELECT * FROM fund_accounts WHERE group_id=?", (group_id,)).fetchone()
-    return dict(row, ready=_account_ready(row), label=ACCOUNT_STATUS[row["status"]]) if row else None
+def _forget():
+    if has_request_context():
+        flask_g.pop("_fund_policy", None)
 
 
-def _account_ready(acc):
-    if acc["status"] != "aprovada":
-        return False
-    return simulated() or bool(acc["stripe_account"] and acc["can_charge"] and acc["livemode"] == _mode())
+def _setting(db, key, default=""):
+    row = db.execute("SELECT value FROM fund_settings WHERE key=?", (key,)).fetchone()
+    return row["value"] if row else default
 
 
-def _cents(text):
-    from donations import _cents as parse
+def _set(db, key, value):
+    db.execute("INSERT INTO fund_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, value))
+
+
+def stopped(db):
+    """'Parar tudo' em vigor: {at, by, reason} ou None."""
+    raw = _setting(db, "stop", "")
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except ValueError:
+        return {"at": 0, "by": None, "reason": ""}      # gravação estragada ainda conta como parado: o lado seguro
+
+
+def is_open(db, pol=None):
+    """O módulo está ligado e tem taxa (sem taxa ele não abre, mesmo que alguém tenha gravado ligado)."""
+    pol = pol or policy(db)
+    return bool(pol["enabled"] and pol["fee_bps"] is not None)
+
+
+def accepting(db):
+    """Contribuições podem entrar agora: módulo aberto e sem 'Parar tudo'."""
+    return is_open(db) and stopped(db) is None
+
+
+def audit(db, actor, action, detail=None, group_id=None, campaign_id=None):
+    """Dentro da transação da ação."""
+    db.execute("INSERT INTO fund_audit(group_id,campaign_id,actor_id,action,detail_json,created) VALUES(?,?,?,?,?,?)",
+               (group_id, campaign_id, actor["id"] if actor else None, action[:60], json.dumps(detail or {}, ensure_ascii=False), _now()))
+
+
+# ───────── dinheiro e percentuais
+def money(cents, short=False):
+    """R$ 5.000,00 (short: R$ 5.000 quando não há centavos)."""
+    if cents is None:
+        return "—"
+    units, rest = divmod(abs(int(cents)), 100)
+    whole = f"{units:,}".replace(",", ".")
+    text = f"{'-' if cents < 0 else ''}R$ {whole}" + ("" if short and not rest else f",{rest:02}")
+    return text
+
+
+def money_input(cents):
+    """Valor para o campo: 5.000,00."""
+    return "" if cents is None else money(cents)[3:]
+
+
+def pct(bps):
+    return "" if bps is None else f"{bps // 100},{bps % 100:02}"
+
+
+def pct_text(bps):
+    return "vazia" if bps is None else pct(bps) + "%"
+
+
+def parse_money(text):
+    """'5', '5,00', '5.000', '5.000,00', 'R$ 5,5' → centavos. '' → ''. Texto que não é valor → None."""
     text = re.sub(r"[R$\s]", "", text or "")
-    return parse(text.replace(".", "") if re.fullmatch(r"\d{1,3}(\.\d{3})+", text) else text)     # 25.000 são vinte e cinco mil, não 25
+    if not text:
+        return ""
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d{1,2})?", text):        # 5.000 e 5.000,50: ponto separa milhar
+        text = text.replace(".", "")
+    elif "," in text and "." in text:
+        return None
+    text = text.replace(",", ".")
+    match = re.fullmatch(r"(\d{1,9})(?:\.(\d{1,2}))?", text)
+    if not match:
+        return None
+    return int(match.group(1)) * 100 + int((match.group(2) or "0").ljust(2, "0"))
 
 
-def _bps(text):
-    """'4,99' → 499. None se não for percentual entre 0 e o teto."""
+def parse_pct(text):
+    """'2', '2,5', '2,50%' → 250. '' → ''. Inválido → None."""
     text = (text or "").strip().rstrip("%").strip().replace(",", ".")
-    if not re.fullmatch(r"\d{1,2}(\.\d{1,2})?", text):
+    if not text:
+        return ""
+    match = re.fullmatch(r"(\d{1,3})(?:\.(\d{1,2}))?", text)
+    if not match:
         return None
-    whole, _, part = text.partition(".")
-    value = int(whole) * 100 + int(part.ljust(2, "0") or 0)
-    return value if value <= FEE_BPS_MAX else None
+    return int(match.group(1)) * 100 + int((match.group(2) or "0").ljust(2, "0"))
 
 
-def clean_cnpj(text):
-    """CNPJ só com letras e números, ou None. Aceita o formato alfanumérico (12 letras ou números + 2 dígitos verificadores)."""
-    raw = re.sub(r"[.\-/\s]", "", (text or "").upper())
-    if not re.fullmatch(r"[0-9A-Z]{12}[0-9]{2}", raw) or len(set(raw)) == 1:
+def fee_of(amount, pol, category=None):
+    """Taxa do site sobre uma contribuição: percentual + fixo, limitada pelo teto e nunca maior que o valor."""
+    bps = pol["fee_bps"]
+    cat = (pol.get("categories") or {}).get(category) if category else None
+    if cat and cat.get("fee_bps") is not None:
+        bps = cat["fee_bps"]
+    if bps is None:
         return None
-    digits = [ord(ch) - 48 for ch in raw]
-    for size in (12, 13):
-        weights = [(size - 1 - i) % 8 + 2 for i in range(size)]
-        rest = sum(d * w for d, w in zip(digits, weights)) % 11
-        if digits[size] != (0 if rest < 2 else 11 - rest):
+    fee = (amount * bps + 5000) // 10000 + (pol["fee_fixed_cents"] or 0)
+    if pol.get("fee_cap_cents"):
+        fee = min(fee, pol["fee_cap_cents"])
+    return min(amount, fee)
+
+
+def stripe_estimate(amount, pol, method="card"):
+    """Tarifa estimada da Stripe (só para mostrar). None quando o Pix não tem estimativa definida."""
+    if method == "pix":
+        bps = pol["stripe_pix_bps"]
+        return None if bps is None else (amount * bps + 5000) // 10000
+    return (amount * pol["stripe_card_bps"] + 5000) // 10000 + pol["stripe_card_fixed_cents"]
+
+
+def show(key, value):
+    """Valor de uma regra em texto (lista de mudanças, histórico)."""
+    kind = FIELD[key][2]
+    unit = FIELD[key][6]
+    if kind == "bool":
+        return "ligado" if value else "desligado"
+    if kind == "choice":
+        return dict(CHOICES[key]).get(value, value)
+    if kind in ("money", "money?"):
+        return "vazio" if value is None else money(value)
+    if kind in ("pct", "pct?"):
+        return pct_text(value)
+    if kind == "int":
+        return f"{value}%" if unit.startswith("%") else f"{value} {unit}".strip()
+    if kind == "presets":
+        return ", ".join(money(v, short=True)[3:] for v in value) or "nenhum"
+    if kind == "methods":
+        return " e ".join(label for k, label in METHODS if k in value) or "nenhum"
+    if kind == "text":
+        lines = [x for x in (value or "").split("\n") if x.strip()]
+        return f"{len(lines)} {'regra' if len(lines) == 1 else 'regras'}"
+    return str(value)
+
+
+def show_input(key, value):
+    """Valor como vai no campo do formulário."""
+    kind = FIELD[key][2]
+    if kind in ("money", "money?"):
+        return money_input(value)
+    if kind in ("pct", "pct?"):
+        return pct(value)
+    if kind == "presets":
+        return ", ".join(money(v, short=True)[3:] for v in value)
+    if kind == "int":
+        return str(value)
+    return value
+
+
+# ───────── formulário: leitura, validação e diferença
+def read_form(form, base):
+    """(rascunho, textos digitados, erros de digitação). O rascunho parte da política em vigor e troca o que veio no formulário."""
+    draft = json.loads(json.dumps({k: v for k, v in base.items() if k in FIELD or k == "categories"}))
+    raw, errors = {}, {}
+    for key, label, kind, default, low, high, unit in FIELDS:
+        if kind == "bool":
+            draft[key] = bool(form.get(key))
+            continue
+        if kind == "methods":
+            draft[key] = [k for k, _ in METHODS if k in form.getlist(key)]
+            continue
+        text = form.get(key, "")
+        raw[key] = text
+        if kind == "choice":
+            if text not in dict(CHOICES[key]):
+                errors[key] = "Escolha uma das opções."
+            else:
+                draft[key] = text
+        elif kind in ("money", "money?", "pct", "pct?"):
+            value = parse_money(text) if kind.startswith("money") else parse_pct(text)
+            if value == "" and kind.endswith("?"):
+                draft[key] = None
+            elif value == "" or value is None:
+                errors[key] = "Digite um valor em reais, como 5,00." if kind.startswith("money") else "Digite um percentual, como 2,5."
+            elif value < low or value > high:
+                errors[key] = (f"Use de {money(low)} a {money(high)}." if kind.startswith("money")
+                               else f"Use de {pct(low)}% a {pct(high)}%.")
+            else:
+                draft[key] = value
+        elif kind == "int":
+            text = text.strip()
+            if not re.fullmatch(r"\d{1,6}", text):
+                errors[key] = "Digite um número inteiro."
+            elif not low <= int(text) <= high:
+                errors[key] = f"Use de {low} a {high}."
+            else:
+                draft[key] = int(text)
+        elif kind == "presets":
+            parts = [p for p in re.split(r"\s*;\s*|,\s+|\s+", text.strip()) if p]
+            values = [parse_money(p) for p in parts]
+            if not parts or any(v in (None, "") for v in values):
+                errors[key] = "Digite os valores em reais separados por vírgula e espaço, como 20, 50, 100."
+            else:
+                draft[key] = sorted(set(values))
+        elif kind == "text":
+            lines = [" ".join(x.split()) for x in text.replace("\r", "").split("\n")]
+            draft[key] = "\n".join(x[:200] for x in lines if x)[:2000]
+    cats = {}
+    for key, name, on, note, locked in CATEGORIES:
+        current = base["categories"].get(key, {"on": on, "fee_bps": None})
+        if locked:
+            cats[key] = dict(current)
+            continue
+        text = form.get("catfee_" + key, "")
+        raw["catfee_" + key] = text
+        fee = parse_pct(text)
+        if fee is None or (fee != "" and fee > FEE_BPS_MAX):
+            errors["catfee_" + key] = f"Taxa de {name}: use de 0 a 30%, ou deixe vazio para a taxa padrão."
+            fee = current.get("fee_bps")
+        cats[key] = {"on": bool(form.get("cat_" + key)), "fee_bps": None if fee == "" else fee}
+    draft["categories"] = cats
+    return draft, raw, errors
+
+
+def validate(draft, errors=None):
+    """Regras que olham mais de um valor. Devolve {chave: mensagem}, juntando os erros de digitação."""
+    errors = dict(errors or {})
+    def bad(key, message):
+        errors.setdefault(key, message)
+    d = draft
+    if d["enabled"] and d["fee_bps"] is None:
+        bad("enabled", "Defina a taxa padrão antes de ligar a arrecadação.")
+    low, high = d["gift_min_cents"], d["gift_max_cents"]
+    if low >= high:
+        bad("gift_max_cents", "A contribuição máxima precisa ser maior que a mínima.")
+    if not low <= d["account_above_cents"] <= high:
+        bad("account_above_cents", "Use um valor entre a contribuição mínima e a máxima.")
+    if d["daily_per_person_cents"] < high:
+        bad("daily_per_person_cents", "O total por dia não pode ser menor que a contribuição máxima.")
+    if d["fee_cap_cents"] is not None and d["fee_cap_cents"] < d["fee_fixed_cents"]:
+        bad("fee_cap_cents", "O teto não pode ser menor que o valor fixo da taxa.")
+    # A taxa nunca pode levar a contribuição mínima inteira (regra do PR 75), nem junto com a tarifa estimada do cartão.
+    for cat in [None] + [k for k, item in d["categories"].items() if item["on"] and item["fee_bps"] is not None]:
+        fee = fee_of(low, d, cat)
+        if fee is None:
+            continue
+        where = "fee_bps" if cat is None else "catfee_" + cat
+        name = "" if cat is None else f" de {CATEGORY_NAMES[cat]}"
+        if fee >= low:
+            bad(where, f"Com esta taxa{name}, a contribuição mínima de {money(low)} ficaria inteira com o site. "
+                       "Reduza a taxa ou aumente o mínimo.")
+        elif fee + stripe_estimate(low, d) >= low:
+            bad(where, f"Com esta taxa{name} e a tarifa estimada do cartão, a igreja não receberia nada de uma contribuição de "
+                       f"{money(low)}. Reduza a taxa ou aumente o mínimo.")
+    presets = d["presets"]
+    if "presets" not in errors:
+        if not 1 <= len(presets) <= PRESETS_MAX:
+            bad("presets", f"Use de 1 a {PRESETS_MAX} valores.")
+        elif any(not low <= v <= high for v in presets):
+            bad("presets", f"Cada valor sugerido precisa ficar entre {money(low)} e {money(high)}.")
+    if not d["methods"]:
+        bad("methods", "Deixe pelo menos um meio de pagamento.")
+    if d["goal_min_cents"] >= d["goal_max_cents"]:
+        bad("goal_max_cents", "A meta máxima precisa ser maior que a mínima.")
+    first = d["first_goal_max_cents"]
+    if not d["goal_min_cents"] <= first <= d["goal_max_cents"]:
+        bad("first_goal_max_cents", "A meta da primeira campanha precisa ficar entre a meta mínima e a máxima.")
+    if d["cap_90d_cents"] < first:
+        bad("cap_90d_cents", f"O teto de 90 dias ({money(d['cap_90d_cents'], short=True)}) ficou menor que a meta máxima da primeira "
+                             f"campanha ({money(first, short=True)}). Aumente o teto ou reduza a meta.")
+    if d["duration_min_days"] > d["duration_max_days"]:
+        bad("duration_max_days", "A duração máxima precisa ser maior que a mínima.")
+    if not [k for k, item in d["categories"].items() if item["on"]]:
+        bad("categories", "Deixe pelo menos uma categoria ligada.")
+    if not (d["prohibited"] or "").strip():
+        bad("prohibited", "Escreva pelo menos uma regra. Ela entra no termo e nos motivos de denúncia.")
+    return errors
+
+
+def changes(old, new):
+    """Lista do que mudou, em texto: [(chave, rótulo, antes, depois)]."""
+    out = []
+    for key, label, *_ in FIELDS:
+        if old.get(key) != new.get(key):
+            out.append((key, label, show(key, old.get(key)), show(key, new.get(key))))
+    for key, name, *_ in CATEGORIES:
+        a, b = old["categories"].get(key, {}), new["categories"].get(key, {})
+        if bool(a.get("on")) != bool(b.get("on")):
+            out.append(("cat_" + key, f"Categoria {name}", "ligada" if a.get("on") else "desligada", "ligada" if b.get("on") else "desligada"))
+        if a.get("fee_bps") != b.get("fee_bps"):
+            text = lambda v: "taxa padrão" if v is None else pct_text(v)
+            out.append(("catfee_" + key, f"Taxa de {name}", text(a.get("fee_bps")), text(b.get("fee_bps"))))
+    return out
+
+
+def body_of(pol):
+    return {k: pol[k] for k in list(FIELD) + ["categories"]}
+
+
+def save_version(db, user, draft, note, base=None):
+    """Grava uma versão nova (dentro de uma transação). Devolve o número, ou None se outra gravação entrou depois de `base`.
+
+    A conferência e a gravação são um só comando: duas abas salvando juntas não passam as duas pela mesma versão base."""
+    body = json.dumps(body_of(draft), ensure_ascii=False, sort_keys=True)
+    by, now = (user["id"] if user else None), _now()
+    if base is None:
+        cur = db.execute("INSERT INTO fund_policy_versions(body_json,created_by,created,note) VALUES(?,?,?,?)", (body, by, now, note))
+    else:
+        cur = db.execute("""INSERT INTO fund_policy_versions(body_json,created_by,created,note)
+                            SELECT ?,?,?,? WHERE (SELECT COALESCE(MAX(id),0) FROM fund_policy_versions)=?""", (body, by, now, note, base))
+        if not cur.rowcount:
             return None
-    return raw
+    audit(db, user, "politica_versao", {"version": cur.lastrowid, "note": note})
+    _forget()
+    return cur.lastrowid
 
 
-def show_cnpj(raw):
-    return f"{raw[:2]}.{raw[2:5]}.{raw[5:8]}/{raw[8:12]}-{raw[12:]}" if len(raw or "") == 14 else raw or ""
+# ───────── prévia
+def preview_rows(draft, current):
+    """Contribuições de exemplo no cartão: taxa, tarifa estimada, quanto chega à igreja, e quanto chegava na versão em vigor."""
+    low = draft["gift_min_cents"]
+    amounts = sorted({low, *(a for a in PREVIEW_AMOUNTS if low < a <= draft["gift_max_cents"])})
+    rows = []
+    for amount in amounts:
+        fee = fee_of(amount, draft)
+        cost = stripe_estimate(amount, draft)
+        net = None if fee is None else max(0, amount - fee - cost)
+        old_fee = fee_of(amount, current)
+        old_net = None if old_fee is None else max(0, amount - old_fee - stripe_estimate(amount, current))
+        rows.append({"amount": amount, "fee": fee, "cost": cost, "net": net, "was": old_net if old_net != net else None})
+    return rows
 
 
-def _throttled():
-    ip, now = client_ip(), time.time()
-    recent = [t for t in _hits.get(ip, []) if now - t < 600]
-    blocked = len(recent) >= HITS_PER_IP
-    if not blocked:
-        recent.append(now)
-    if len(_hits) > 2000:
-        _hits.clear()
-    _hits[ip] = recent
-    return blocked
+def simulate(draft, current, amount, method, category):
+    fee = fee_of(amount, draft, category)
+    cost = stripe_estimate(amount, draft, method)
+    out = {"amount": amount, "method": method, "category": category, "fee": fee, "cost": cost,
+           "fee_bps": (draft["categories"].get(category) or {}).get("fee_bps") if category else None}
+    if out["fee_bps"] is None:
+        out["fee_bps"] = draft["fee_bps"]
+    out["net"] = None if fee is None else max(0, amount - fee - (cost or 0))
+    old_fee = fee_of(amount, current, category)
+    old_cost = stripe_estimate(amount, current, method)
+    out["old_net"] = None if old_fee is None else max(0, amount - old_fee - (old_cost or 0))
+    return out
 
 
-def _minor(db, user):
-    """Conta de menor de 18 anos: contribuir com dinheiro fica com o responsável."""
-    if not user:
-        return False
-    row = db.execute("SELECT birthdate FROM social_prefs WHERE user_id=?", (user["id"],)).fetchone()
-    return bool(row and row["birthdate"] and friends.age(row["birthdate"]) < 18)
+# ───────── tela
+def _row_keys(row):
+    if row.get("categories"):
+        return ["categories"] + [p + key for key, *_ in CATEGORIES for p in ("cat_", "catfee_")]
+    return list(row.get("keys") or ())
 
 
-# ───────── consultas
-def _sums(alias="c"):
-    """Somas das contribuições confirmadas de uma campanha, no ambiente atual (teste e produção nunca se misturam)."""
-    base = f"FROM fund_donations d WHERE d.campaign_id={alias}.id AND d.livemode={_mode()} AND d.status IN ('paid','refunded')"
-    return (f"(SELECT COALESCE(SUM(d.amount_cents-d.refunded_cents-d.disputed_cents),0) {base}) AS raised, "
-            f"(SELECT count(*) {base} AND d.status='paid') AS supporters")
+def row_id(row):
+    return "r-" + _row_keys(row)[0]
 
 
-_FROM = """FROM fund_campaigns c JOIN groups g ON g.id=c.group_id JOIN church_profiles cp ON cp.group_id=c.group_id
-           LEFT JOIN group_details gd ON gd.group_id=c.group_id LEFT JOIN fund_accounts a ON a.group_id=c.group_id"""
+def row_states(diff, errors):
+    """Por linha da tela: o que mudou ("Alterado: era ...") e o primeiro erro. É o que a tela marca, com ou sem script."""
+    old = {key: (label, before) for key, label, before, _ in diff}
+    out = {}
+    for group in GROUPS:
+        for row in group["rows"]:
+            keys = _row_keys(row)
+            if not keys:
+                continue
+            hit = [k for k in keys if k in old]
+            if not hit:
+                was = ""
+            elif len(keys) == 1:
+                was = f"Alterado: era {old[hit[0]][1]}"
+            else:
+                was = "Alterado: " + "; ".join(f"{old[k][0].lower() if k.startswith('cat') else old[k][0]} era {old[k][1]}" for k in hit)
+            err = next((errors[k] for k in keys if k in errors), "")
+            out[row_id(row)] = {"was": was, "err": err, "bad": [k for k in keys if k in errors]}
+    return out
 
 
-def _select():
-    return (f"SELECT c.*, g.name AS church_name, g.slug AS group_slug, g.hidden AS group_hidden, cp.status AS church_status, cp.city, cp.uf, "
-            f"gd.icon_media AS church_icon, a.status AS acc_status, a.stripe_account, a.can_charge, a.livemode AS acc_live, a.legal_name, a.cnpj, {_sums()} {_FROM}")
+def when(stamp):
+    if not stamp:
+        return ""
+    moment = datetime.fromtimestamp(stamp, BRT)
+    return moment.strftime("%d/%m/%Y às %H:%M")
 
 
-def _view(row, now=None):
-    """Campanha pronta para a tela: andamento, prazo e se aceita contribuição agora."""
-    c, now = dict(row), now or _now()
-    c["pct"] = min(100, c["raised"] * 100 // c["goal_cents"]) if c["goal_cents"] else 0
-    c["reached"] = bool(c["goal_cents"] and c["raised"] >= c["goal_cents"])
-    c["missing"] = max(0, c["goal_cents"] - c["raised"])
-    c["ended"] = c["status"] == "encerrada" or bool(c["ends_at"] and c["ends_at"] <= now)
-    c["days_left"] = None
-    if c["ends_at"] and not c["ended"]:
-        c["days_left"] = (datetime.fromtimestamp(c["ends_at"], BRT).date() - datetime.fromtimestamp(now, BRT).date()).days
-    c["last_day"] = datetime.fromtimestamp(c["ends_at"], BRT).strftime("%d/%m/%Y") if c["ends_at"] else ""
-    c["category_label"] = CATEGORIES.get(c["category"], CATEGORIES["outro"])
-    c["status_label"] = "Encerrada" if c["ended"] and c["status"] != "rascunho" else STATUS[c["status"]]
-    c["fee_label"] = fee_text(c["fee_bps"], c["fee_fixed"] or 0)
-    c["cnpj_label"] = show_cnpj(c["cnpj"])
-    acc_ok = c["acc_status"] == "aprovada" and (simulated() or bool(c["stripe_account"] and c["can_charge"] and c["acc_live"] == _mode()))
-    c["accepting"] = bool(c["status"] == "aberta" and not c["hidden"] and not c["ended"] and not c["group_hidden"]
-                          and c["church_status"] != "suspensa" and acc_ok and c["fee_bps"] is not None)
-    return c
-
-
-# Aparece para qualquer pessoa. Pausada e encerrada continuam abertas para leitura: quem contribuiu acompanha as novidades.
-_PUBLIC = "c.hidden=0 AND c.status!='rascunho' AND g.hidden=0 AND cp.status!='suspensa'"
-
-
-def _open_sql(now):
-    return f"{_PUBLIC} AND c.status='aberta' AND (c.ends_at IS NULL OR c.ends_at>{int(now)}) AND a.status='aprovada'"
-
-
-def _campaign(db, campaign_id, user=None, edit=False):
-    row = db.execute(_select() + " WHERE c.id=?", (campaign_id,)).fetchone()
-    if row is None:
-        abort(404)
-    can = staff.can(db, row["group_id"], user, "arrecadacao")
-    public = row["status"] != "rascunho" and not row["hidden"] and not row["group_hidden"] and row["church_status"] != "suspensa"
-    if edit and not can or not can and not public:
-        abort(404)
-    return dict(_view(row), staff=can)
-
-
-def church_campaigns(db, group_id, limit=3):
-    """Campanhas abertas da igreja, para o bloco na página dela."""
-    if not ready(db):
-        return []
-    rows = db.execute(f"{_select()} WHERE {_open_sql(_now())} AND c.group_id=? ORDER BY c.published DESC LIMIT ?", (group_id, limit))
-    return [_view(r) for r in rows]
-
-
-def cards(db, ids):
-    """{id: resumo} das campanhas anunciadas em publicações, numa consulta só para o feed inteiro."""
+def _people(db, ids):
+    ids = [i for i in set(ids) if i]
     if not ids:
         return {}
-    rows = db.execute(f"{_select()} WHERE {_PUBLIC} AND c.id IN ({','.join('?' * len(ids))})", list(ids))
-    return {r["id"]: _view(r) for r in rows}
+    marks = ",".join("?" * len(ids))
+    return {r["id"]: r["name"] for r in db.execute(
+        f"""SELECT u.id, COALESCE(NULLIF(p.display_name,''), u.name) AS name FROM users u
+            LEFT JOIN user_profiles p ON p.user_id=u.id WHERE u.id IN ({marks})""", ids)}
 
 
-def _updates(db, campaign_id):
-    return [dict(r) for r in db.execute("SELECT id, body, media_id, created FROM fund_updates WHERE campaign_id=? ORDER BY id DESC LIMIT ?", (campaign_id, MAX_UPDATES))]
+def history(db, limit=30):
+    rows = db.execute("SELECT * FROM fund_policy_versions ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+    names = _people(db, [r["created_by"] for r in rows])
+    return [dict(id=r["id"], note=r["note"], created=r["created"], by=r["created_by"], by_name=names.get(r["created_by"], "conta apagada"))
+            for r in rows]
 
 
-# ───────── telas públicas
-@bp.get("/comunidade/campanhas")
-def campaigns_index():
-    social.gate()
-    db = get_db()
-    category = request.args.get("tema") if request.args.get("tema") in CATEGORIES else ""
-    uf = request.args.get("uf") if request.args.get("uf") in churches.UFS else ""
-    page = max(1, min(request.args.get("pg", 1, type=int) or 1, 50))
-    is_ready = ready(db)
-    rows = []
-    if is_ready:
-        where, args = _open_sql(_now()), []
-        for column, value in (("c.category", category), ("cp.uf", uf)):
-            if value:
-                where += f" AND {column}=?"
-                args.append(value)
-        rows = [_view(r) for r in db.execute(f"{_select()} WHERE {where} ORDER BY c.published DESC, c.id DESC LIMIT ? OFFSET ?",
-                                             (*args, PAGE + 1, (page - 1) * PAGE))]
-    user = current_user()
-    mine = [dict(r) for r in db.execute(f"""SELECT g.slug, g.name FROM groups g JOIN church_profiles cp ON cp.group_id=g.id WHERE g.hidden=0
-                                            AND g.id IN ({','.join(str(int(i)) for i in staff.groups_with(db, user, 'arrecadacao')) or 'NULL'}) ORDER BY g.name LIMIT 5""")]
-    return render_template("fund_index.html", rows=rows[:PAGE], more=page + 1 if len(rows) > PAGE else None, category=category, uf=uf, categories=CATEGORIES,
-                           ufs=churches.UFS, ready=is_ready, mine=mine, money=money, section="campanhas")
-
-
-@bp.get("/comunidade/campanha/<int:campaign_id>")
-def campaign(campaign_id):
-    social.gate()
-    db = get_db()
-    user = current_user()
-    c = _campaign(db, campaign_id, user)
-    cfg = settings(db)
-    names = [r["name"] for r in db.execute("""SELECT name FROM fund_donations WHERE campaign_id=? AND livemode=? AND status='paid' AND name_mode='publico'
-                                              AND name!='' ORDER BY paid_at DESC LIMIT 30""", (campaign_id, _mode()))]
-    return render_template("fund_campaign.html", c=c, cfg=cfg, open=c["accepting"] and ready(db, cfg), updates=_updates(db, campaign_id), names=names,
-                           presets=[p for p in PRESETS if cfg["min_cents"] <= p <= cfg["max_cents"]], name_modes=NAME_MODES, minor=_minor(db, user),
-                           fee_of=fee_of, money=money, simulated=simulated(), reasons=social.REPORT_REASONS, section="campanhas")
-
-
-@bp.post("/comunidade/campanha/<int:campaign_id>/contribuir")
-def campaign_give(campaign_id):
-    """Cria a contribuição e leva ao pagamento. Não exige conta. O valor e a taxa são calculados aqui, nunca no navegador."""
-    social.gate()
-    from billing import StripeUnavailable, _origin, _stripe
-    db = get_db()
-    user = current_user()
-    c = _campaign(db, campaign_id, user)
-    cfg = settings(db)
-    back = redirect(url_for("social.campaign", campaign_id=campaign_id) + "#contribuir", code=303)
-    if not (c["accepting"] and ready(db, cfg)):
-        flash("Esta campanha não está recebendo contribuições agora.")
-        return back
-    if _minor(db, user):
-        flash("Para contribuir é preciso ter 18 anos. Peça a um responsável.")
-        return back
-    if _throttled():
-        flash("Muitas tentativas seguidas. Espere alguns minutos e tente de novo.")
-        return back
-    choice = request.form.get("valor", "")
-    cents = _cents(request.form.get("outro")) if choice == "outro" else int(choice) if re.fullmatch(r"[0-9]{1,9}", choice) else None
-    if cents is None or not cfg["min_cents"] <= cents <= cfg["max_cents"]:
-        flash(f"Escolha um valor entre {money(cfg['min_cents'])} e {money(cfg['max_cents'])}.")
-        return back
-    mode = request.form.get("mostrar") if request.form.get("mostrar") in NAME_MODES else "anonimo"
-    name = " ".join(social._text(request.form.get("nome"), 60).split())
-    if mode == "anonimo" or not name:
-        mode, name = "anonimo", ""
-    fee = fee_of(cents, c["fee_bps"], c["fee_fixed"])
-    if fee >= cents:                           # a taxa é a do dia da publicação: o mínimo pode ter baixado depois
-        flash("Este valor não cobre a taxa desta campanha. Escolha um valor maior.")
-        return back
-    demo = simulated()
-    donation = secrets.token_urlsafe(18)
-    with db:
-        db.execute("""INSERT INTO fund_donations(id,campaign_id,group_id,campaign_title,church_name,user_id,amount_cents,fee_cents,name,name_mode,livemode,simulated,created)
-                      VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""", (donation, campaign_id, c["group_id"], c["title"], c["church_name"], user["id"] if user else None,
-                                                            cents, fee, name, mode, _mode(), int(demo), _now()))
-    if demo:
-        return redirect(url_for("social.gift_status", token=donation), code=303)
-    origin = _origin()
-    fields = {"mode": "payment", "submit_type": "donate", "client_reference_id": donation, "locale": "pt-BR",
-              "success_url": origin + url_for("social.gift_status", token=donation), "cancel_url": origin + url_for("social.campaign", campaign_id=campaign_id),
-              "metadata[fund_donation]": donation, "payment_intent_data[metadata][fund_donation]": donation,
-              "payment_intent_data[description]": f"Contribuição: {c['title']}"[:200],
-              "payment_intent_data[on_behalf_of]": c["stripe_account"], "payment_intent_data[transfer_data][destination]": c["stripe_account"],
-              "line_items[0][quantity]": "1", "line_items[0][price_data][currency]": "brl", "line_items[0][price_data][unit_amount]": str(cents),
-              "line_items[0][price_data][product_data][name]": c["title"][:120],
-              "line_items[0][price_data][product_data][description]": f"Contribuição voluntária para {c['church_name']}"[:200],
-              "expires_at": str(_now() + 31 * 60)}
-    if fee:
-        fields["payment_intent_data[application_fee_amount]"] = str(fee)
-    if user and user["email"]:
-        fields["customer_email"] = user["email"]
-    try:
-        sess = _stripe("checkout/sessions", fields, idem=f"fund-{donation}")
-    except StripeUnavailable:
-        flash("O pagamento está temporariamente indisponível. Nada foi cobrado. Tente de novo em instantes.")
-        return back
-    with db:
-        db.execute("UPDATE fund_donations SET session_id=? WHERE id=?", (sess["id"], donation))
-    return redirect(sess["url"], code=303)
-
-
-def _donation(db, token):
-    row = db.execute("SELECT * FROM fund_donations WHERE id=?", (token,)).fetchone()
-    if row is None:
-        abort(404)
-    return row
-
-
-@bp.get("/comunidade/contribuicao/<token>")
-def gift_status(token):
-    """Volta do pagamento. O endereço tem um código que só quem contribuiu conhece. Se o aviso da Stripe atrasar, consulta a sessão."""
-    social.gate()
-    from billing import StripeUnavailable, _stripe
-    db = get_db()
-    d = _donation(db, token)
-    if d["status"] == "pending" and d["session_id"] and d["livemode"] == _mode():
-        try:
-            sess = _stripe("checkout/sessions/" + d["session_id"])
-            if sess.get("payment_status") == "paid":
-                with db:
-                    _settle(db, sess)
-                flush_emails(db, token)
-                d = _donation(db, token)
-        except StripeUnavailable:
-            pass
-    row = db.execute(f"{_select()} WHERE c.id=? AND {_PUBLIC}", (d["campaign_id"],)).fetchone()
-    return render_template("fund_status.html", d=dict(d), c=_view(row) if row else None, money=money, simulated=bool(d["simulated"]) and simulated(), section="campanhas")
-
-
-@bp.post("/comunidade/contribuicao/<token>/simular")
-def gift_simulate(token):
-    """Demonstração: confirma ou cancela um pagamento de mentira. Fora do STAGING=1 este endereço não existe."""
-    if not simulated():
-        abort(404)
-    social.gate()
-    db = get_db()
-    d = _donation(db, token)
-    if not d["simulated"]:
-        abort(404)
-    with db:
-        if request.form.get("acao") == "pagar":
-            _mark_paid(db, token)
-        else:
-            db.execute("UPDATE fund_donations SET status='cancelled' WHERE id=? AND status='pending'", (token,))
-    return redirect(url_for("social.gift_status", token=token), code=303)
-
-
-# ───────── confirmação, reembolso e contestação (chamados pelo webhook de billing.py)
-def _mark_paid(db, donation_id, email="", intent=None, stamp=None):
-    """Idempotente: a mesma confirmação pode chegar pelo webhook e pela volta do pagamento."""
-    done = db.execute("""UPDATE fund_donations SET status='paid', paid_at=?, email=CASE WHEN ?!='' THEN ? ELSE email END, payment_intent=COALESCE(?,payment_intent)
-                         WHERE id=? AND status IN ('pending','cancelled')""", (stamp or _now(), email, email, intent, donation_id)).rowcount
-    if not done:
-        return False
-    row = db.execute(f"{_select()} WHERE c.id=(SELECT campaign_id FROM fund_donations WHERE id=?)", (donation_id,)).fetchone()
-    if row and row["goal_cents"] and row["raised"] >= row["goal_cents"] and not row["goal_told"]:
-        if db.execute("UPDATE fund_campaigns SET goal_told=1 WHERE id=? AND goal_told=0", (row["id"],)).rowcount:
-            for uid in staff.holders(db, row["group_id"], "arrecadacao"):
-                friends.notify(db, uid, "campanha_meta", None, row["id"])
-    return True
-
-
-def _settle(db, sess):
-    """Marca como paga a contribuição de uma sessão paga, se valor, moeda e sessão são os que este servidor criou."""
-    from billing import _id
-    donation_id = (sess.get("metadata") or {}).get("fund_donation")
-    row = db.execute("SELECT * FROM fund_donations WHERE id=? AND livemode=?", (donation_id, _mode())).fetchone()
-    if row is None:
-        return False
-    if (sess.get("amount_total") != row["amount_cents"] or (sess.get("currency") or "").lower() != "brl"
-            or (row["session_id"] and sess.get("id") != row["session_id"])):
-        current_app.logger.error("Contribuição %s: a sessão paga não confere com o registro.", donation_id[:6])
-        return False
-    email = ((sess.get("customer_details") or {}).get("email") or sess.get("customer_email") or "")[:200]
-    return _mark_paid(db, donation_id, email, _id(sess.get("payment_intent")))
-
-
-def on_session(db, obj, kind):
-    """Eventos checkout.session.* de uma contribuição. Pix e cartão confirmam em 'completed'; meio demorado, em 'async_payment_succeeded'."""
-    if kind == "checkout.session.expired":
-        db.execute("UPDATE fund_donations SET status='cancelled' WHERE id=? AND livemode=? AND status='pending'",
-                   ((obj.get("metadata") or {}).get("fund_donation"), _mode()))
-    elif obj.get("payment_status") == "paid":
-        _settle(db, obj)
-
-
-def prepare_adjustment(db, obj):
-    """Acha a contribuição de um reembolso ou contestação, fora da transação. None quando não é daqui."""
-    from billing import _id, _stripe
-    intent, donation_id = _id(obj.get("payment_intent")), (obj.get("metadata") or {}).get("fund_donation")
-    if not (intent or donation_id):
+def compare(db, n):
+    """Mudanças da versão n em relação à anterior. None se a versão não existe."""
+    new = policy_version(db, n)
+    if new is None:
         return None
-    row = db.execute("SELECT id FROM fund_donations WHERE livemode=? AND (id=? OR payment_intent=?)", (_mode(), donation_id, intent)).fetchone()
-    if row:
-        return {"fund_donation": row["id"]}
-    # O reembolso pode chegar antes da confirmação do pagamento, quando ainda não guardamos o PaymentIntent.
-    if intent and db.execute("SELECT 1 FROM fund_donations WHERE livemode=? AND payment_intent IS NULL AND status IN ('pending','cancelled') AND created>? LIMIT 1",
-                             (_mode(), _now() - 7 * 86400)).fetchone():
-        donation_id = (_stripe("payment_intents/" + intent).get("metadata") or {}).get("fund_donation")
-        if donation_id and db.execute("SELECT 1 FROM fund_donations WHERE id=?", (donation_id,)).fetchone():
-            return {"fund_donation": donation_id}
-    return None
+    old = policy_version(db, n - 1) or dict(defaults(), version=0)
+    return {"version": n, "previous": n - 1, "changes": changes(old, new), "note": new["note"], "created": new["created"]}
 
 
-def on_adjustment(db, donation_id, obj, kind, stamp):
-    """Aplica um reembolso ou contestação e refaz o total da contribuição. Repetir o mesmo aviso não muda nada."""
-    from billing import StripeUnavailable
-    row = db.execute("SELECT status FROM fund_donations WHERE id=?", (donation_id,)).fetchone()
-    if row is None:
-        return
-    if row["status"] in ("pending", "cancelled"):
-        raise StripeUnavailable                 # ainda não vimos o pagamento: a Stripe reenvia depois
-    if kind.startswith("refund."):
-        _adjust(db, obj["id"], donation_id, "refund", int(obj.get("amount") or 0), obj.get("status") or "pending", stamp)
-    else:
-        _adjust(db, obj["id"], donation_id, "dispute", *_dispute_debit(obj, kind.endswith("withdrawn")), stamp)
+SIM_DEFAULT = {"amount": 10000, "method": "card", "category": "obra"}
 
 
-def _dispute_debit(obj, withdrawn):
-    """Quanto a contestação ainda tira do site. A devolução pode ser parcial: o extrato (balance_transactions) diz cada movimento."""
-    moves = [tx["amount"] for tx in obj.get("balance_transactions") or [] if isinstance(tx, dict) and tx.get("currency") == "brl" and tx.get("amount")]
-    total = int(obj.get("amount") or 0)
-    if any(cents < 0 for cents in moves):
-        left = max(0, -sum(moves))
-    elif withdrawn or moves:                    # sem o débito no extrato, vale o valor contestado
-        left = max(0, total - sum(moves))
-    else:                                       # devolução sem extrato: volta tudo
-        left = 0
-    return left, "withdrawn" if withdrawn else "reinstated"
+def _sim_args(form):
+    amount = parse_money(form.get("sim_amount", "")) if form else ""
+    method = form.get("sim_method") if form else None
+    category = form.get("sim_category") if form else None
+    return (amount if isinstance(amount, int) and 0 < amount <= 100_000_000 else SIM_DEFAULT["amount"],
+            method if method in ("card", "pix") else SIM_DEFAULT["method"],
+            category if category in CATEGORY_NAMES else SIM_DEFAULT["category"])
 
 
-def _adjust(db, key, donation_id, kind, amount, status, stamp):
-    db.execute("""INSERT INTO fund_adjustments(id,donation_id,kind,amount,status,event_time) VALUES(?,?,?,?,?,?)
-                  ON CONFLICT(id) DO UPDATE SET amount=excluded.amount, status=excluded.status, event_time=excluded.event_time
-                  WHERE excluded.event_time>=fund_adjustments.event_time
-                  AND NOT (fund_adjustments.status IN ('succeeded','failed','canceled') AND excluded.status IN ('pending','requires_action'))
-                  AND NOT (fund_adjustments.status IN ('failed','canceled') AND excluded.status='succeeded')
-                  AND NOT (fund_adjustments.status='reinstated' AND excluded.status='withdrawn' AND excluded.event_time=fund_adjustments.event_time)""", (key, donation_id, kind, amount, status, stamp))
-    db.execute("""UPDATE fund_donations SET
-                  refunded_cents=MIN(amount_cents,(SELECT COALESCE(SUM(amount),0) FROM fund_adjustments WHERE donation_id=fund_donations.id AND kind='refund' AND status='succeeded')),
-                  disputed_cents=(SELECT COALESCE(SUM(amount),0) FROM fund_adjustments WHERE donation_id=fund_donations.id AND kind='dispute')
-                  WHERE id=?""", (donation_id,))
-    db.execute("""UPDATE fund_donations SET disputed_cents=MIN(disputed_cents, amount_cents-refunded_cents) WHERE id=?""", (donation_id,))
-    db.execute("""UPDATE fund_donations SET status=CASE WHEN refunded_cents+disputed_cents>=amount_cents THEN 'refunded' ELSE 'paid' END
-                  WHERE id=? AND status IN ('paid','refunded')""", (donation_id,))
-
-
-def flush_emails(db=None, only=None):
-    """Recibo por e-mail, uma vez por contribuição e fora da transação do webhook. Falha de envio tenta de novo no próximo aviso.
-    only: na volta do pagamento sai só o recibo daquela pessoa, para ela não esperar o envio dos outros."""
-    db = db or get_db()
-    import shop
-    rows = db.execute("SELECT * FROM fund_donations WHERE status='paid' AND mailed=0 AND simulated=0 AND email!='' AND paid_at>? AND (? IS NULL OR id=?) LIMIT 20",
-                      (_now() - 3 * 86400, only, only)).fetchall()
-    for d in rows:
-        # Reserva antes de enviar: dois avisos ao mesmo tempo não mandam o recibo em dobro.
-        with db:
-            if not db.execute("UPDATE fund_donations SET mailed=1 WHERE id=? AND mailed=0", (d["id"],)).rowcount:
-                continue
-        link = (current_app.config.get("PUBLIC_BASE_URL") or "").rstrip("/") + url_for("social.gift_status", token=d["id"])
-        body = (f"{'Olá, ' + d['name'].split(' ')[0] + '!' if d['name'] else 'Olá!'}\n\nSua contribuição de {money(d['amount_cents'])} para a campanha "
-                f"\"{d['campaign_title']}\", de {d['church_name']}, foi confirmada. Obrigado por participar.\n\n"
-                f"Desse valor, {money(d['fee_cents'])} são a taxa de intermediação da Bíblia de Bolso e {money(d['amount_cents'] - d['fee_cents'])} vão para a igreja.\n\n"
-                f"Acompanhe a campanha: {link}\n\nEste e-mail confirma o pagamento e não é recibo para dedução de imposto. "
-                "Para dúvidas sobre o uso do valor, fale com a igreja. Se foi engano, responda este e-mail.\n\nBíblia de Bolso")
-        if not shop._send_mail(d["email"], f"Contribuição confirmada: {d['campaign_title'][:60]}", body):
-            with db:
-                db.execute("UPDATE fund_donations SET mailed=0 WHERE id=?", (d["id"],))
-
-
-# ───────── painel da igreja
-def _church_page(db, slug, user):
-    """A igreja e quem mexe na arrecadação dela. Sem a permissão, 403."""
-    g, _ = churches._church(db, slug)
-    staff.require(db, g["id"], user, "arrecadacao")
-    return g
-
-
-@bp.get("/comunidade/g/<slug>/arrecadacao")
-@login_required
-def church_fund(slug):
-    social.gate()
-    db = get_db()
+def _context(db, current, draft=None, raw=None, errors=None, form=None, note="", compare_n=None, stop_form=False, stop_errors=None):
+    draft = draft or current
+    errors = errors or {}
+    diff = changes(current, draft)
+    changed = {c[0]: c[2] for c in diff}
     user = current_user()
-    g = _church_page(db, slug, user)
-    rows = [_view(r) for r in db.execute(f"{_select()} WHERE c.group_id=? ORDER BY c.status='encerrada', c.status='rascunho', c.id DESC LIMIT 100", (g["id"],))]
-    totals = db.execute(f"""SELECT COALESCE(SUM(amount_cents-refunded_cents),0) AS gross, COALESCE(SUM({_FEE_NET}),0) AS fees, count(*) AS n
-                            FROM fund_donations WHERE group_id=? AND livemode=? AND status IN ('paid','refunded')""", (g["id"], _mode())).fetchone()
-    cfg = settings(db)
-    return render_template("fund_church.html", grp=g, rows=rows, acc=account(db, g["id"]), boss=staff.is_boss(g, user), cfg=cfg, ready=ready(db, cfg),
-                           totals={"gross": totals["gross"], "fees": totals["fees"], "net": totals["gross"] - totals["fees"], "n": totals["n"]},
-                           fee_label=fee_text(cfg["fee_bps"], cfg["fee_fixed"]), fee_example=fee_of(10000, cfg["fee_bps"], cfg["fee_fixed"]), money=money, section="igrejas")
+    stop = stopped(db)
+    if stop:
+        stop = dict(stop, when=when(stop.get("at")), by_name="você" if user and stop.get("by") == user["id"]
+                    else _people(db, [stop.get("by")]).get(stop.get("by"), "conta apagada"))
+    hist = history(db)
+    for h in hist:
+        h["by_label"] = "você" if user and h["by"] == user["id"] else h["by_name"]
+        h["when"] = when(h["created"])
+    cmp = compare(db, compare_n) if compare_n else None
+    states = row_states(diff, errors)
+    bad_rows = [{"row": row_id(r), "name": r["name"]} for grp in GROUPS for r in grp["rows"] if _row_keys(r) and states[row_id(r)]["err"]]
+    return dict(rows=states, bad_rows=bad_rows, row_id=row_id, pol=current, draft=draft, raw=raw or {}, errors=errors, diff=diff, changed=changed, groups=GROUPS, fields=FIELD,
+                choices=CHOICES, methods=METHODS, categories=CATEGORIES, money=money, pct=pct, pct_text=pct_text, show=show,
+                show_input=show_input, preview=preview_rows(draft, current), sim=simulate(draft, current, *_sim_args(form)),
+                history=hist, cmp=cmp, stop=stop, stop_form=stop_form, stop_errors=stop_errors or {}, stop_word=STOP_WORD,
+                open_now=is_open(db, current), when=when, note=note, next_version=current["version"] + 1,
+                current_by=("você" if user and current["created_by"] == user["id"] else _people(db, [current["created_by"]]).get(current["created_by"], "conta apagada")),
+                subnav=subnav("politicas"), terms_now=_terms_now(db))
 
 
-# Reembolso devolve a taxa na mesma proporção (refund_application_fee=true).
-_FEE_NET = "fee_cents - (fee_cents*refunded_cents)/amount_cents"
+def _terms_now(db):
+    import fund_sign
+    return fund_sign.terms_now(db)
 
 
-@bp.route("/comunidade/g/<slug>/arrecadacao/recebimento", methods=["GET", "POST"])
-@login_required
-def church_receiving(slug):
-    """Liberação para receber: dados da igreja (só o responsável), análise do dono do site e cadastro na Stripe."""
-    social.gate()
-    db = get_db()
-    user = current_user()
-    g = _church_page(db, slug, user)
-    if not staff.is_boss(g, user):
-        abort(403)
-    acc = account(db, g["id"])
-    form, error = dict(acc or {"legal_name": "", "cnpj": "", "contact_name": user["name"] or "", "contact_email": user["email"] or "", "note": ""}), ""
-    form["cnpj"] = show_cnpj(form["cnpj"])
-    if request.method == "POST":
-        if acc and acc["status"] in ("aprovada", "suspensa"):
-            abort(409)                         # depois de aprovado, CNPJ e nome só mudam com o dono do site
-        form = {"legal_name": social._text(request.form.get("legal_name"), 140), "cnpj": (request.form.get("cnpj") or "")[:24],
-                "contact_name": social._text(request.form.get("contact_name"), 100), "contact_email": (request.form.get("contact_email") or "").strip()[:160],
-                "note": social._text(request.form.get("note"), 600)}
-        cnpj = clean_cnpj(form["cnpj"])
-        if len(form["legal_name"]) < 5:
-            error = "Informe a razão social, como está no cartão do CNPJ."
-        elif not cnpj:
-            error = "Confira o CNPJ. Os números não batem."
-        elif len(form["contact_name"]) < 3 or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", form["contact_email"]):
-            error = "Informe o nome e o e-mail de quem responde pela arrecadação."
-        elif request.form.get("declaro") != "1":
-            error = "Confirme que você responde legalmente pela igreja ou tem autorização dela."
-        else:
-            with db:
-                db.execute("""INSERT INTO fund_accounts(group_id,legal_name,cnpj,contact_name,contact_email,note,requested_by,created) VALUES(?,?,?,?,?,?,?,?)
-                              ON CONFLICT(group_id) DO UPDATE SET legal_name=excluded.legal_name, cnpj=excluded.cnpj, contact_name=excluded.contact_name,
-                              contact_email=excluded.contact_email, note=excluded.note, requested_by=excluded.requested_by, created=excluded.created,
-                              status='pendente', reason='', decided=NULL WHERE fund_accounts.status IN ('pendente','recusada')""",
-                           (g["id"], form["legal_name"], cnpj, form["contact_name"], form["contact_email"], form["note"], user["id"], _now()))
-                staff.log(db, g["id"], user, "arrecadacao_pedido")
-            flash("Pedido enviado. Você recebe um aviso no sino quando a análise terminar.")
-            return redirect(url_for("social.church_receiving", slug=slug), code=303)
-    elif acc and acc["status"] == "aprovada" and acc["stripe_account"] and not simulated():
-        acc = _sync(db, acc)
-    return render_template("fund_receiving.html", grp=g, acc=acc, form=form, error=error, simulated=simulated(), section="igrejas"), 400 if error else 200
-
-
-def _sync(db, acc):
-    """Pergunta à Stripe se a conta da igreja já pode receber. Sem resposta, fica o que já estava guardado."""
-    from billing import StripeUnavailable, _stripe
-    if acc["livemode"] != _mode():
-        return acc
-    try:
-        remote = _stripe("accounts/" + acc["stripe_account"])
-    except StripeUnavailable:
-        return acc
-    caps = remote.get("capabilities") or {}
-    can = bool(remote.get("charges_enabled") and caps.get("transfers") == "active" and caps.get("card_payments") == "active")
-    with db:
-        db.execute("UPDATE fund_accounts SET details_ok=?, can_charge=?, checked=? WHERE group_id=? AND stripe_account=?",
-                   (int(bool(remote.get("details_submitted"))), int(can), _now(), acc["group_id"], acc["stripe_account"]))
-    return account(db, acc["group_id"])
-
-
-@bp.post("/comunidade/g/<slug>/arrecadacao/recebimento/stripe")
-@login_required
-def church_receiving_stripe(slug):
-    """Cria a conta conectada (uma por igreja e ambiente) e abre o cadastro na própria Stripe: documentos e banco nunca passam por aqui."""
-    social.gate()
-    from billing import StripeUnavailable, _configured, _origin, _stripe
-    db = get_db()
-    user = current_user()
-    g = _church_page(db, slug, user)
-    if not staff.is_boss(g, user):
-        abort(403)
-    acc = account(db, g["id"])
-    back = url_for("social.church_receiving", slug=slug)
-    if not acc or acc["status"] != "aprovada":
-        abort(409)
-    if simulated() or not _configured():
-        flash("O cadastro na Stripe não está disponível neste ambiente.")
-        return redirect(back, code=303)
-    origin, mode = _origin(), _mode()
-    try:
-        number = acc["stripe_account"] if acc["livemode"] == mode else ""
-        if not number:
-            number = _stripe("accounts", {"type": "express", "country": "BR", "email": acc["contact_email"], "default_currency": "brl",
-                                          "capabilities[card_payments][requested]": "true", "capabilities[transfers][requested]": "true",
-                                          "business_profile[name]": g["name"][:100], "business_profile[mcc]": "8661",
-                                          "business_profile[url]": origin + url_for("social.group", slug=g["slug"]),
-                                          "metadata[church]": str(g["id"])}, idem=f"fund-account-{mode}-{g['id']}")["id"]
-            with db:
-                db.execute("UPDATE fund_accounts SET stripe_account=?, livemode=?, details_ok=0, can_charge=0 WHERE group_id=?", (number, mode, g["id"]))
-            try:
-                _stripe(f"accounts/{number}/capabilities/pix_payments", {"requested": "true"})
-            except StripeUnavailable:          # sem Pix a igreja ainda recebe por cartão
-                current_app.logger.warning("A Stripe não liberou o Pix para a conta de uma igreja.")
-        link = _stripe("account_links", {"account": number, "type": "account_onboarding", "refresh_url": origin + back, "return_url": origin + back})
-    except StripeUnavailable:
-        flash("A Stripe não respondeu. Tente de novo em instantes.")
-        return redirect(back, code=303)
-    return redirect(link["url"], code=303)
-
-
-def _raw(form, current=None):
-    data = dict(current or {"cover_media": None})
-    data.update(title=" ".join(social._text(form.get("title"), 90).split()), summary=" ".join(social._text(form.get("summary"), 160).split()),
-                story=social._text(form.get("story"), STORY_MAX), category=form.get("category") if form.get("category") in CATEGORIES else "outro",
-                goal_text=(form.get("goal") or "").strip()[:20], ends_text=(form.get("ends") or "").strip()[:10])
-    return data
-
-
-def _check(data):
-    if len(data["title"]) < 5:
-        raise ValueError("Dê à campanha um título com pelo menos 5 letras.")
-    goal = _cents(data["goal_text"])
-    if goal is None or not GOAL_MIN <= goal <= GOAL_MAX:
-        raise ValueError(f"Informe a meta em reais, a partir de {money(GOAL_MIN)}.")
-    data["goal_cents"], data["ends_at"] = goal, None
-    if data["ends_text"]:
-        try:
-            day = datetime.strptime(data["ends_text"], "%Y-%m-%d")
-        except ValueError:
-            raise ValueError("Confira a data de encerramento.") from None
-        ends = int(day.replace(hour=23, minute=59, second=59, tzinfo=BRT).timestamp())
-        if ends > _now() + 730 * 86400:
-            raise ValueError("Use um prazo de até dois anos.")
-        data["ends_at"] = ends
-
-
-def _publishable(c, db):
-    """O que falta para publicar. Lista vazia: pode ir ao ar."""
-    acc, cfg, missing = account(db, c["group_id"]), settings(db), []
-    if len(c["story"]) < STORY_MIN:
-        missing.append("Conte a história da campanha: para que é o dinheiro e como vai ser usado.")
-    if c["ends_at"] and c["ends_at"] <= _now():
-        missing.append("O prazo já passou. Escolha outra data.")
-    if not (acc and acc["ready"]):
-        missing.append("A igreja ainda não está liberada para receber.")
-    if not ready(db, cfg):
-        missing.append("A arrecadação ainda não foi aberta pela Bíblia de Bolso.")
-    if db.execute("SELECT count(*) FROM fund_campaigns WHERE group_id=? AND status='aberta' AND id!=?", (c["group_id"], c["id"])).fetchone()[0] >= MAX_OPEN:
-        missing.append(f"A igreja já tem {MAX_OPEN} campanhas abertas. Encerre uma antes.")
-    return missing
-
-
-def _form_page(g, c, error="", status=200, **extra):
-    return render_template("fund_form.html", grp=g, c=c, categories=CATEGORIES, error=error, cover_hint=social.COVER_HINT, story_min=STORY_MIN, story_max=STORY_MAX,
-                           goal_min=GOAL_MIN, money=money, section="igrejas", today=datetime.now(BRT).strftime("%Y-%m-%d"),
-                           **{"editing": False, "missing": [], "locked": False, "fee_label": "", "updates": [], **extra}), status
-
-
-def _cover(db, user, current=None):
-    upload = request.files.get("capa")
-    if upload and upload.filename:
-        ids = social.save_photos(db, user["id"], [upload], 2000)
-        return ids[0] if ids else current
-    return current
-
-
-@bp.route("/comunidade/g/<slug>/arrecadacao/nova", methods=["GET", "POST"])
-@login_required
-def campaign_new(slug):
-    social.gate()
-    db = get_db()
-    user = current_user()
-    g = _church_page(db, slug, user)
-    data = {"title": "", "summary": "", "story": "", "category": "obra", "goal_text": "", "ends_text": "", "cover_media": None}
-    if request.method == "POST":
-        data = _raw(request.form)
-        try:
-            _check(data)
-            if db.execute("SELECT count(*) FROM fund_campaigns WHERE group_id=? AND created>?", (g["id"], _now() - 86400)).fetchone()[0] >= CREATED_PER_DAY:
-                raise ValueError("Já foram criadas campanhas demais hoje. Tente amanhã.")
-            with db:
-                now = _now()
-                cid = db.execute("""INSERT INTO fund_campaigns(group_id,title,summary,story,category,goal_cents,cover_media,ends_at,created_by,created,updated)
-                                    VALUES(?,?,?,?,?,?,?,?,?,?,?)""", (g["id"], data["title"], data["summary"], data["story"], data["category"], data["goal_cents"],
-                                                                     _cover(db, user), data["ends_at"], user["id"], now, now)).lastrowid
-                staff.log(db, g["id"], user, "campanha_criada", data["title"])
-        except ValueError as problem:
-            return _form_page(g, data, str(problem), 400)
-        flash("Rascunho salvo. Confira tudo e publique quando estiver pronto.")
-        return redirect(url_for("social.campaign_edit", campaign_id=cid), code=303)
-    return _form_page(g, data)
-
-
-def _paid_count(db, campaign_id):
-    return db.execute("SELECT count(*) FROM fund_donations WHERE campaign_id=? AND status IN ('paid','refunded')", (campaign_id,)).fetchone()[0]
-
-
-@bp.route("/comunidade/campanha/<int:campaign_id>/editar", methods=["GET", "POST"])
-@login_required
-def campaign_edit(campaign_id):
-    social.gate()
-    db = get_db()
-    user = current_user()
-    c = _campaign(db, campaign_id, user, edit=True)
-    g = db.execute("SELECT * FROM groups WHERE id=?", (c["group_id"],)).fetchone()
-    c["goal_text"] = f"{c['goal_cents'] / 100:,.2f}".translate(str.maketrans(",.", ".,"))
-    c["ends_text"] = datetime.fromtimestamp(c["ends_at"], BRT).strftime("%Y-%m-%d") if c["ends_at"] else ""
-    locked = _paid_count(db, campaign_id) > 0       # quem já contribuiu deu para esta finalidade: título e tema não mudam mais
-    cfg = settings(db)
-    extra = {"editing": True, "locked": locked, "updates": _updates(db, campaign_id),
-             "fee_label": c["fee_label"] if c["published"] else fee_text(cfg["fee_bps"], cfg["fee_fixed"]),
-             "fee_seen": f"{cfg['fee_bps']}-{cfg['fee_fixed']}", "fee_example": fee_of(10000, cfg["fee_bps"], cfg["fee_fixed"])}
-    if request.method == "GET":
-        return _form_page(g, c, missing=_publishable(c, db), **extra)
-    action, here = request.form.get("acao", "salvar"), redirect(url_for("social.campaign_edit", campaign_id=campaign_id), code=303)
-    if action in ("salvar", "publicar"):
-        if c["status"] == "encerrada":
-            abort(409)
-        data = _raw(request.form, c)
-        if locked:
-            data["title"], data["category"] = c["title"], c["category"]
-        try:
-            _check(data)
-            if c["status"] != "rascunho" and len(data["story"]) < STORY_MIN:
-                raise ValueError("A campanha já foi publicada. Mantenha a história, com o uso que será feito do dinheiro.")
-            with db:
-                data["cover_media"] = _cover(db, user, c["cover_media"])
-                db.execute("""UPDATE fund_campaigns SET title=?, summary=?, story=?, category=?, goal_cents=?, cover_media=?, ends_at=?, updated=? WHERE id=?""",
-                           (data["title"], data["summary"], data["story"], data["category"], data["goal_cents"], data["cover_media"], data["ends_at"], _now(), campaign_id))
-        except ValueError as problem:
-            return _form_page(g, data, str(problem), 400, missing=_publishable(c, db), **extra)
-        if action == "publicar" and c["status"] == "rascunho":
-            missing = _publishable(data, db)
-            if missing:
-                return _form_page(g, data, "O rascunho foi salvo, mas ainda não dá para publicar. " + missing[0], 400, missing=missing, **extra)
-            if request.form.get("taxa_ok") != "1" or request.form.get("taxa_vista") != f"{cfg['fee_bps']}-{cfg['fee_fixed']}":
-                return _form_page(g, data, "Confirme que a igreja está de acordo com a taxa antes de publicar.", 400, missing=[], **extra)
-            with db:
-                now = _now()
-                if db.execute("UPDATE fund_campaigns SET status='aberta', published=?, updated=?, fee_bps=?, fee_fixed=? WHERE id=? AND status='rascunho'",
-                              (now, now, cfg["fee_bps"], cfg["fee_fixed"], campaign_id)).rowcount:
-                    staff.log(db, g["id"], user, "campanha_publicada", data["title"])
-                    staff.autopost(db, g["id"], "campanha", user["id"], data["summary"] or f"Nova campanha: {data['title']}", campaign_id=campaign_id)
-            flash("Campanha no ar. Compartilhe o link com a igreja.")
-            return redirect(url_for("social.campaign", campaign_id=campaign_id), code=303)
-        flash("Campanha salva.")
-        return here
-    moves = {"pausar": ("aberta", "pausada", "Campanha pausada. Ela continua visível, mas não recebe contribuições."),
-             "retomar": ("pausada", "aberta", "Campanha aberta de novo."),
-             "encerrar": (None, "encerrada", "Campanha encerrada. Continue publicando novidades para mostrar o resultado.")}
-    if action in moves:
-        old, new, message = moves[action]
-        if action == "retomar":
-            missing = _publishable(c, db)
-            if missing:
-                return _form_page(g, c, missing[0], 400, missing=missing, **extra)
-        with db:
-            done = db.execute(f"UPDATE fund_campaigns SET status=?, updated=?, closed=CASE WHEN ?='encerrada' THEN ? ELSE closed END WHERE id=? AND status "
-                              f"{'=?' if old else 'IN (?,?)'}", (new, _now(), new, _now(), campaign_id, *((old,) if old else ("aberta", "pausada")))).rowcount
-            if done:
-                staff.log(db, g["id"], user, {"pausar": "campanha_pausada", "retomar": "campanha_retomada", "encerrar": "campanha_encerrada"}[action], c["title"])
-        flash(message if done else "Esta campanha já tinha mudado de situação.")
-        return here
-    if action == "apagar":
-        if c["status"] != "rascunho" or db.execute("SELECT 1 FROM fund_donations WHERE campaign_id=? LIMIT 1", (campaign_id,)).fetchone():
-            abort(409)                         # campanha que já foi ao ar não some: encerra
-        with db:
-            db.execute("DELETE FROM fund_campaigns WHERE id=? AND status='rascunho'", (campaign_id,))
-            staff.log(db, g["id"], user, "campanha_apagada", c["title"])
-        flash("Rascunho apagado.")
-        return redirect(url_for("social.church_fund", slug=g["slug"]), code=303)
-    abort(400)
-
-
-@bp.post("/comunidade/campanha/<int:campaign_id>/novidade")
-@login_required
-def campaign_update(campaign_id):
-    """Prestação de contas: a igreja conta o que já foi feito. Vale também depois de encerrar."""
-    social.gate()
-    db = get_db()
-    user = current_user()
-    c = _campaign(db, campaign_id, user, edit=True)
-    back = redirect(url_for("social.campaign", campaign_id=campaign_id) + "#novidades", code=303)
-    if c["status"] == "rascunho":
-        abort(409)
-    drop = request.form.get("apagar", type=int)
-    if drop:
-        with db:
-            if db.execute("DELETE FROM fund_updates WHERE id=? AND campaign_id=?", (drop, campaign_id)).rowcount:
-                staff.log(db, c["group_id"], user, "campanha_novidade_apagada", c["title"])
-        return back
-    body = social._text(request.form.get("body"), 1500)
-    if len(body) < 10:
-        flash("Escreva o que há de novo na campanha.")
-        return back
-    if db.execute("SELECT count(*) FROM fund_updates WHERE campaign_id=?", (campaign_id,)).fetchone()[0] >= MAX_UPDATES:
-        flash(f"Esta campanha já tem {MAX_UPDATES} novidades. Apague uma antiga antes.")
-        return back
-    upload = request.files.get("foto")
-    try:
-        with db:
-            photo = social.save_photos(db, user["id"], [upload]) if upload and upload.filename else []
-            db.execute("INSERT INTO fund_updates(campaign_id,body,media_id,created_by,created) VALUES(?,?,?,?,?)",
-                       (campaign_id, body, photo[0] if photo else None, user["id"], _now()))
-            staff.log(db, c["group_id"], user, "campanha_novidade", c["title"])
-    except ValueError as problem:
-        flash(str(problem))
-        return back
-    flash("Novidade publicada.")
-    return back
-
-
-# Sem o id: ele é o código que abre a página de quem contribuiu.
-_GIFTS = f"""SELECT amount_cents, amount_cents-refunded_cents AS kept, {_FEE_NET} AS fee, refunded_cents, disputed_cents, status, paid_at, simulated,
-             CASE WHEN name_mode IN ('igreja','publico') THEN name ELSE '' END AS name FROM fund_donations
-             WHERE campaign_id=? AND livemode=? AND status IN ('paid','refunded') ORDER BY paid_at DESC"""
-
-
-def _stamp(value):
-    return datetime.fromtimestamp(value, BRT).strftime("%d/%m/%Y %H:%M") if value else ""
-
-
-@bp.get("/comunidade/campanha/<int:campaign_id>/contribuicoes")
-@login_required
-def campaign_gifts(campaign_id):
-    """Contribuições para a tesouraria. Nome só de quem deixou, e-mail nunca. ?formato=csv baixa a planilha."""
-    social.gate()
-    db = get_db()
-    user = current_user()
-    c = _campaign(db, campaign_id, user, edit=True)
-    if request.args.get("formato") == "csv":
-        out = io.StringIO()
-        writer = csv.writer(out, delimiter=";")
-        writer.writerow(["data", "nome", "valor", "reembolsado", "contestado", "taxa", "para a igreja"])
-        number = lambda cents: f"{cents / 100:.2f}".replace(".", ",")
-        for r in db.execute(_GIFTS, (campaign_id, _mode())):
-            writer.writerow([_stamp(r["paid_at"]), _sheet(r["name"] or "Anônimo"), number(r["amount_cents"]), number(r["refunded_cents"]), number(r["disputed_cents"]),
-                             number(r["fee"]), number(r["kept"] - r["fee"])])
-        return Response("\ufeff" + out.getvalue(), mimetype="text/csv", headers={
-            "Content-Disposition": f'attachment; filename="contribuicoes-campanha-{campaign_id}.csv"', "Cache-Control": "no-store"})
-    rows = [dict(r, when=_stamp(r["paid_at"]), net=r["kept"] - r["fee"]) for r in db.execute(_GIFTS + " LIMIT 300", (campaign_id, _mode()))]
-    totals = db.execute(f"""SELECT COALESCE(SUM(amount_cents-refunded_cents),0) AS gross, COALESCE(SUM({_FEE_NET}),0) AS fees, count(*) AS n FROM fund_donations
-                            WHERE campaign_id=? AND livemode=? AND status IN ('paid','refunded')""", (campaign_id, _mode())).fetchone()
-    g = db.execute("SELECT * FROM groups WHERE id=?", (c["group_id"],)).fetchone()
-    return render_template("fund_gifts.html", grp=g, c=c, rows=rows, totals={"gross": totals["gross"], "fees": totals["fees"], "net": totals["gross"] - totals["fees"], "n": totals["n"]},
-                           money=money, section="igrejas")
-
-
-def _sheet(text):
-    """Planilha não pode executar um nome que começa com =, +, - ou @."""
-    return "'" + text if text[:1] in "=+-@\t\r" else text
-
-
-def blocks_deletion(db, user_id):
-    """O responsável por uma igreja com campanha no ar encerra antes de apagar a conta: apagar levaria a página junto."""
-    return db.execute("""SELECT 1 FROM fund_campaigns c JOIN groups g ON g.id=c.group_id WHERE g.owner_id=? AND c.status IN ('aberta','pausada') LIMIT 1""",
-                      (user_id,)).fetchone() is not None
-
-
-def forget_donor(db, user_id):
-    """Conta apagada: o registro financeiro fica, mas sem nome nem e-mail, e o nome sai da campanha. Dentro da transação da exclusão."""
-    db.execute("UPDATE fund_donations SET name='', name_mode='anonimo', email='' WHERE user_id=?", (user_id,))
-
-
-def close_all(db, group_id):
-    """Igreja encerrada: as campanhas dela encerram junto. Dentro de uma transação."""
-    db.execute("UPDATE fund_campaigns SET status='encerrada', closed=?, updated=? WHERE group_id=? AND status IN ('aberta','pausada')", (_now(), _now(), group_id))
-
-
-# ───────── painel do dono
-def _margin(cfg, amounts=(2000, 5000, 10000, 50000)):
-    """O que sobra da taxa depois da tarifa estimada da Stripe, por valor de contribuição."""
-    out = []
-    for amount in amounts:
-        fee = fee_of(amount, cfg["fee_bps"], cfg["fee_fixed"])
-        cost = fee_of(amount, cfg["cost_bps"], cfg["cost_fixed"])
-        out.append({"amount": amount, "fee": fee, "church": amount - fee, "cost": cost, "left": fee - cost})
+def subnav(active):
+    """Submenu da arrecadação no /ademir. Só entra o que já existe; as etapas seguintes acrescentam as telas delas.
+    Igrejas mostra quantos pedidos esperam análise; Fila, quantas campanhas."""
+    from flask import current_app
+    items = [("politicas", "Políticas", "fundraising.admin_policies"), ("termos", "Termos", "fund_sign.admin_terms"),
+             ("igrejas", "Igrejas", "fund_connect.admin_churches"), ("fila", "Fila", "fund_states.admin_queue"),
+             ("denuncias", "Denúncias", "fund_moderation.admin_page"), ("reembolsos", "Reembolsos", "fund_refunds.admin_refunds"), ("contas", "Contas", "fund_proofs.admin_page"),
+             ("repasses", "Repasses", "fund_recon.admin_page"), ("assinaturas", "Assinaturas", "fund_sign.admin_signatures")]
+    out = [dict(key=k, label=label, url=url_for(endpoint), current=k == active, n=0)
+           for k, label, endpoint in items if endpoint in current_app.view_functions]
+    for item in out:
+        if item["key"] == "igrejas":
+            import fund_connect
+            item["n"] = fund_connect.pending_count(get_db())
+        elif item["key"] == "fila":
+            import fund_states
+            item["n"] = fund_states.queue_count(get_db())
+        elif item["key"] == "denuncias":
+            import fund_moderation
+            item["n"] = fund_moderation.open_count(get_db())
+        elif item["key"] == "reembolsos":
+            import fund_refunds
+            item["n"] = fund_refunds.late_count(get_db())
+        elif item["key"] == "contas":
+            import fund_proofs
+            item["n"] = fund_proofs.late_count(get_db())
+        elif item["key"] == "repasses":
+            import fund_recon
+            item["n"] = fund_recon.issue_count(get_db()) + fund_recon.failed_count(get_db())
     return out
 
 
-@admin_bp.route("/ademir/arrecadacao", methods=["GET", "POST"])
+@bp.get("/ademir/arrecadacao")
 @admin_required
-def admin():
+def admin_home():
+    """A visão geral chega com as campanhas; por enquanto a arrecadação abre nas políticas."""
+    return redirect(url_for("fundraising.admin_policies"))
+
+
+@bp.route("/ademir/arrecadacao/politicas", methods=["GET", "POST"])
+@admin_required
+def admin_policies():
     db = get_db()
-    if request.method == "POST":
-        return _admin_post(db)
-    cfg, mode = settings(db), _mode()
-    from billing import _configured
-    t = db.execute(f"""SELECT count(*) AS n, COALESCE(SUM(amount_cents-refunded_cents),0) AS gross, COALESCE(SUM({_FEE_NET}),0) AS fees,
-                       COALESCE(SUM(disputed_cents),0) AS disputed, COALESCE(SUM(refunded_cents),0) AS refunded,
-                       COALESCE(SUM((amount_cents*? + 5000)/10000 + ?),0) AS cost
-                       FROM fund_donations WHERE livemode=? AND status IN ('paid','refunded')""", (cfg["cost_bps"], cfg["cost_fixed"], mode)).fetchone()
-    accounts = [dict(r, ready=_account_ready(r), label=ACCOUNT_STATUS[r["status"]], cnpj_label=show_cnpj(r["cnpj"])) for r in db.execute(
-        """SELECT a.*, g.name AS church_name, g.slug, cp.city, cp.uf, cp.created AS church_created,
-           (SELECT count(*) FROM church_members m WHERE m.group_id=a.group_id AND m.status='ativo') AS members
-           FROM fund_accounts a JOIN groups g ON g.id=a.group_id JOIN church_profiles cp ON cp.group_id=a.group_id
-           ORDER BY a.status!='pendente', a.created DESC LIMIT 100""")]
-    campaigns = [_view(r) for r in db.execute(f"{_select()} WHERE c.status!='rascunho' ORDER BY c.published DESC LIMIT 100")]
-    gifts = [dict(r, when=_stamp(r["paid_at"] or r["created"])) for r in db.execute(
-        f"SELECT *, {_FEE_NET} AS fee_net FROM fund_donations WHERE livemode=? AND status!='cancelled' ORDER BY created DESC LIMIT 100", (mode,))]
-    amounts = sorted({cfg["min_cents"], *(a for a in (2000, 5000, 10000, 50000) if cfg["min_cents"] < a <= cfg["max_cents"])})   # o menor valor é onde a taxa mais falha
-    return render_template("admin_fund.html", cfg=cfg, ready=ready(db, cfg), configured=_configured(), live=bool(mode), simulated=simulated(),
-                           totals=dict(t, church=t["gross"] - t["fees"], left=t["fees"] - t["cost"] - t["disputed"]), margin=_margin(cfg, amounts), accounts=accounts,
-                           campaigns=campaigns, gifts=gifts, fee_label=fee_text(cfg["fee_bps"], cfg["fee_fixed"]), money=money)
-
-
-def _fixed(text):
-    """Valor fixo em reais: vazio ou zero vale 0; texto que não é valor, ou acima do teto, volta None em vez de virar 0 calado."""
-    text = (text or "").strip()
-    value = 0 if re.fullmatch(r"(R\$)?\s*(0+([.,]0*)?)?", text) else _cents(text)
-    return value if value is not None and value <= FEE_FIXED_MAX else None
-
-
-def _admin_post(db):
-    action, form = request.form.get("acao"), request.form
-    def done(message, anchor=""):
-        flash(message)
-        return redirect(url_for("fundraising.admin") + anchor, code=303)
-    if action == "salvar":
-        raw = (form.get("fee_percent") or "").strip()
-        fee, fixed = _bps(raw) if raw else None, _fixed(form.get("fee_fixed"))
-        cost, cost_fixed = _bps(form.get("cost_percent")), _fixed(form.get("cost_fixed"))
-        low, high = _cents(form.get("min")), _cents(form.get("max"))
-        if raw and fee is None:
-            return done(f"Informe a taxa como percentual, de 0 a {FEE_BPS_MAX // 100}, por exemplo 5 ou 4,99.")
-        if fixed is None or cost is None or cost_fixed is None:
-            return done("Confira o valor fixo da taxa e a tarifa da Stripe.")
-        if not low or not high or low < 100 or high > 5_000_000 or low + fixed >= high or fixed >= low:
-            return done("Confira o menor e o maior valor de contribuição. O menor precisa ser maior que a taxa fixa.")
-        if fee_of(low, fee, fixed) >= low:
-            return done("No menor valor de contribuição, a taxa levaria tudo. Aumente o menor valor ou reduza a taxa.")
-        if form.get("enabled") and fee is None:
-            return done("Defina a taxa antes de abrir a arrecadação.")
-        values = {"enabled": "1" if form.get("enabled") else "0", "fee_bps": "" if fee is None else str(fee), "fee_fixed": str(fixed),
-                  "min_cents": str(low), "max_cents": str(high), "cost_bps": str(cost), "cost_fixed": str(cost_fixed)}
+    current = policy(db)
+    if request.method == "GET":
+        n = request.args.get("comparar", type=int)
+        return render_template("admin_fund_policies.html", **_context(db, current, compare_n=n, stop_form=request.args.get("parar") == "1"))
+    action = request.form.get("acao", "")
+    user = current_user()
+    if action in ("previa", "salvar"):
+        draft, raw, typed = read_form(request.form, current)
+        errors = validate(draft, typed)
+        note = " ".join((request.form.get("note") or "").split())[:NOTE_MAX]
+        if action == "salvar" and not errors:
+            base = request.form.get("base", type=int)
+            if base is not None and base != current["version"]:
+                errors["_base"] = (f"Outra gravação entrou enquanto você editava (agora a versão em vigor é a {current['version']}). "
+                                   "Confira as mudanças de novo antes de salvar.")
+            elif not changes(current, draft):
+                errors["_note"] = "Nada mudou em relação à versão em vigor."
+            elif len(note) < NOTE_MIN:
+                errors["_note"] = "Escreva o que mudou e por quê. Vai para o histórico."
+            else:
+                with db:
+                    number = save_version(db, user, draft, note, base=current["version"] if base is None else base)
+                if number is None:
+                    _forget()
+                    current = policy(db)
+                    errors["_base"] = (f"Outra gravação entrou enquanto você editava (agora a versão em vigor é a {current['version']}). "
+                                       "Confira as mudanças de novo antes de salvar.")
+                    ctx = _context(db, current, draft, raw, errors, request.form, note)
+                    return render_template("admin_fund_policies.html", **ctx), 422
+                flash(f"Versão {number} salva. Vale para as campanhas enviadas para assinatura daqui em diante.")
+                return redirect(url_for("fundraising.admin_policies"), code=303)
+        ctx = _context(db, current, draft, raw, errors, request.form, note)
+        if request.form.get("formato") == "json":
+            return jsonify(_live(ctx))
+        status = 422 if action == "salvar" else 200
+        return render_template("admin_fund_policies.html", **ctx), status
+    if action == "parar":
+        reason = " ".join((request.form.get("reason") or "").split())[:500]
+        problems = {}
+        if len(reason) < STOP_REASON_MIN:
+            problems["reason"] = "Escreva o motivo com pelo menos 10 letras. As igrejas leem."
+        if (request.form.get("confirm") or "").strip().upper() != STOP_WORD:
+            problems["confirm"] = f"Digite {STOP_WORD} para confirmar."
+        if problems:
+            ctx = _context(db, current, stop_form=True, stop_errors=problems)
+            ctx["stop_reason"] = reason
+            return render_template("admin_fund_policies.html", **ctx), 422
         with db:
-            for key, value in values.items():
-                db.execute("INSERT INTO fund_settings(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value", (key, value))
-        return done("Configuração salva. A taxa nova vale para as próximas campanhas publicadas.")
-    if action in ("conta_aprovar", "conta_recusar", "conta_suspender"):
-        gid = form.get("group", type=int)
-        reason = social._text(form.get("reason"), 300)
-        new, old = {"conta_aprovar": ("aprovada", ("pendente", "suspensa")), "conta_recusar": ("recusada", ("pendente",)),
-                    "conta_suspender": ("suspensa", ("aprovada",))}[action]
-        if new != "aprovada" and len(reason) < 5:
-            return done("Escreva o motivo. A igreja vai ler.", "#igrejas")
-        seen = form.get("visto", type=int)      # a igreja pode ter trocado o CNPJ depois que o dono abriu a tela
-        if seen and db.execute("SELECT 1 FROM fund_accounts WHERE group_id=? AND created!=?", (gid, seen)).fetchone():
-            return done("A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", "#igrejas")
+            if stopped(db) is None:
+                _set(db, "stop", json.dumps({"at": _now(), "by": user["id"], "reason": reason}, ensure_ascii=False))
+                audit(db, user, "parar_tudo", {"reason": reason})
+        import fund_give                      # as sessões de pagamento abertas expiram na Stripe na hora
+        fund_give.expire_open(db)
+        flash("Contribuições suspensas em todo o site.")
+        return redirect(url_for("fundraising.admin_policies") + "#s-parar", code=303)
+    if action == "retomar":
         with db:
-            changed = db.execute(f"UPDATE fund_accounts SET status=?, reason=?, decided=? WHERE group_id=? AND status IN ({','.join('?' * len(old))})",
-                                 (new, "" if new == "aprovada" else reason, _now(), gid, *old)).rowcount
-            owner = db.execute("SELECT owner_id FROM groups WHERE id=?", (gid,)).fetchone()
-            if changed and owner:
-                friends.notify(db, owner["owner_id"], "arrecadacao_ok" if new == "aprovada" else "arrecadacao_nao", None, gid)
-        return done({"aprovada": "Igreja liberada para arrecadar.", "recusada": "Pedido recusado.", "suspensa": "Recebimento suspenso. As campanhas pararam de receber."}[new]
-                    if changed else "Este pedido já tinha mudado de situação.", "#igrejas")
-    if action in ("campanha_bloquear", "campanha_liberar"):
-        reason = social._text(form.get("reason"), 300)
-        if action == "campanha_bloquear" and len(reason) < 5:
-            return done("Escreva o motivo. A igreja vai ler.", "#campanhas")
-        with db:
-            db.execute("UPDATE fund_campaigns SET hidden=?, hidden_reason=? WHERE id=?",
-                       (int(action == "campanha_bloquear"), reason if action == "campanha_bloquear" else "", form.get("campaign", type=int)))
-        return done("Campanha retirada do ar." if action == "campanha_bloquear" else "Campanha de volta ao ar.", "#campanhas")
-    if action == "reembolsar":
-        return done(_refund(db, form.get("donation", "")), "#contribuicoes")
+            was = stopped(db)
+            if was is not None:
+                db.execute("DELETE FROM fund_settings WHERE key='stop'")
+                audit(db, user, "retomar", {"stopped_at": was.get("at")})
+        flash("Contribuições retomadas.")
+        return redirect(url_for("fundraising.admin_policies") + "#s-parar", code=303)
     abort(400)
 
 
-def _refund(db, donation_id):
-    """Devolve o valor inteiro a quem contribuiu: a Stripe busca a parte da igreja e a taxa volta junto."""
-    from billing import StripeUnavailable, _stripe
-    row = db.execute("SELECT * FROM fund_donations WHERE id=? AND livemode=?", (donation_id, _mode())).fetchone()
-    if row is None or row["status"] != "paid" or row["disputed_cents"] or row["refunded_cents"]:
-        return "Só dá para reembolsar por aqui uma contribuição paga, sem reembolso nem contestação."
-    tries = [r["status"] for r in db.execute("SELECT status FROM fund_adjustments WHERE donation_id=? AND kind='refund'", (row["id"],))]
-    if any(status in ("pending", "requires_action") for status in tries):
-        return "O reembolso já foi pedido. O valor sai do total quando a Stripe confirmar."
-    if row["simulated"]:
-        with db:
-            _adjust(db, "sim-" + row["id"], row["id"], "refund", row["amount_cents"], "succeeded", _now())
-        return "Reembolso simulado."
-    if not row["payment_intent"]:
-        return "Ainda falta a confirmação da Stripe para esta contribuição."
-    try:
-        result = _stripe("refunds", {"payment_intent": row["payment_intent"], "reverse_transfer": "true", "refund_application_fee": "true",
-                                     "metadata[fund_donation]": row["id"]}, idem=f"fund-refund-{row['id']}-{len(tries)}")      # reembolso que falhou pede chave nova
-    except StripeUnavailable:
-        return "A Stripe não aceitou o reembolso agora. Confira o pagamento no painel dela."
-    with db:
-        _adjust(db, result["id"], row["id"], "refund", int(result.get("amount") or 0), result.get("status") or "pending", int(result.get("created") or _now()))
-    return "Reembolso feito." if result.get("status") == "succeeded" else "Reembolso pedido. O valor sai do total quando a Stripe confirmar."
+def _live(ctx):
+    """O que o script da tela troca sem recarregar: marcas, erros, lista de mudanças, prévia e simulação."""
+    preview = render_template("_fund_policy_preview.html", **ctx)
+    sim = render_template("_fund_policy_sim.html", **ctx)
+    errors = {k: v for k, v in ctx["errors"].items()}
+    return {"rows": ctx["rows"], "errors": errors, "bad_rows": ctx["bad_rows"],
+            "changes": [{"text": f"{label}: {a} → {b}", "bad": key in errors} for key, label, a, b in ctx["diff"]],
+            "preview": preview, "sim": sim, "can_save": not errors and bool(ctx["diff"])}

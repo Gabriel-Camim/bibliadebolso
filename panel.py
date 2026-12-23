@@ -302,8 +302,10 @@ EXPORTS = (   # (nome, SQL com um parâmetro user_id). Nunca inclui senhas, toke
     ("assinaturas", "SELECT created,plan,sub_status,livemode FROM billing_orders WHERE user_id=?"),
     ("faturas", "SELECT i.invoice,i.amount,i.period_end FROM billing_invoices i JOIN billing_orders o ON o.id=i.order_id WHERE o.user_id=?"),
     ("pedidos_da_loja", "SELECT number,created,status,total,items FROM shop_orders WHERE user_id=?"),
-    ("contribuicoes_para_igrejas", "SELECT campaign_title,church_name,amount_cents,refunded_cents,status,created,paid_at FROM fund_donations WHERE user_id=?"),
     ("uso_de_ia", "SELECT ts,kind,model,input_tokens,output_tokens,seconds,chars FROM ai_usage WHERE user_id=?"),
+    ("versiculo_por_email", "SELECT hour,last_day FROM verse_mail WHERE user_id=?"),
+    ("versiculo_por_whatsapp", "SELECT hour,last_day,phone FROM verse_whatsapp WHERE user_id=?"),
+    ("lembrete_de_leitura", "SELECT consented_at,last_sent FROM reading_reminders WHERE user_id=?"),
     ("chamados_de_suporte", "SELECT id,category,subject,status,created FROM support_tickets WHERE user_id=?"),
 )
 
@@ -349,6 +351,12 @@ def invoices():
 
 # ───────────────────────── Privacidade e permissões ─────────────────────────
 
+def _reminder_since(db):
+    """Dia (dd/mm/aaaa) em que a pessoa ligou o lembrete de leitura, ou None se está desligado."""
+    since = reading_reminder.state_for(db, g.user["id"])
+    return _fmt_day(since) if since else None
+
+
 @bp.route("/conta/privacidade", methods=["GET", "POST"])
 @login_required
 def privacy():
@@ -373,7 +381,9 @@ def privacy():
     consents = db.execute("SELECT accepted_at FROM account_consents WHERE user_id=? ORDER BY accepted_at DESC LIMIT 1", (g.user["id"],)).fetchone()
     return render_template("panel_privacy.html", visibilities=VISIBILITY, study_consent=study._consented(db), history_consent=history,
                            chats=chats, account_consent=consents["accepted_at"] if consents else None,
-                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS, **_context("privacidade"))
+                           verse_hour=verse_mail.hour_for(db, g.user["id"]), verse_hours=verse_mail.HOURS,
+                           verse_channels=verse_mail.channels_for(db, g.user["id"], g.user["phone_e164"]), verse_whatsapp=verse_mail.whatsapp_on(),
+                           reading_reminder_since=_reminder_since(db), **_context("privacidade"))
 
 
 # ───────────────────────── Suporte ─────────────────────────
@@ -501,3 +511,4 @@ def admin_ticket(ticket_id):
 
 
 import verse_mail  # noqa: E402,F401  (versículo do dia por e-mail, no mesmo blueprint)
+import reading_reminder  # noqa: E402,F401  (lembrete de leitura por e-mail, no mesmo blueprint)

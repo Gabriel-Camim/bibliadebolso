@@ -130,7 +130,6 @@ def seed_social(db):
         _seed_timeline(db, now)
     _seed_marco(db)
     _seed_team_courses_lives(db)
-    _seed_fundraising(db)
 
 
 def _seed_timeline(db, now):
@@ -249,49 +248,6 @@ def _seed_team_courses_lives(db):
                 db.execute("INSERT INTO live_interest(live_id,user_id,mode,created) VALUES(?,3,'online',?)", (live, now))
 
 
-def _seed_fundraising(db):
-    """Arrecadação: a Igreja Esperança liberada com uma campanha andando, uma encerrada e um rascunho; outra igreja esperando
-    análise no painel do dono. A taxa de 5% é só exemplo desta demonstração: no site ela nasce sem valor."""
-    if db.execute("SELECT 1 FROM fund_campaigns LIMIT 1").fetchone() or not db.execute("SELECT 1 FROM church_profiles WHERE group_id=2").fetchone():
-        return
-    now, day = int(time.time()), 86400
-    with db:
-        for key, value in (("enabled", "1"), ("fee_bps", "500"), ("fee_fixed", "0")):
-            db.execute("INSERT OR IGNORE INTO fund_settings(key,value) VALUES(?,?)", (key, value))
-        db.execute("""INSERT OR IGNORE INTO fund_accounts(group_id,legal_name,cnpj,contact_name,contact_email,status,requested_by,created,decided)
-                      VALUES(2,'Igreja Esperança (exemplo)','11222333000181','Ana Souza','ana@homologacao.invalid','aprovada',2,?,?)""", (now - 40 * day, now - 39 * day))
-        other = db.execute("INSERT INTO groups(kind,slug,name,about,owner_id,created) VALUES('pagina','igreja-vida-nova','Igreja Vida Nova','Igreja de bairro em Curitiba.',4,?)",
-                           (now - 20 * day,)).lastrowid
-        db.execute("INSERT INTO group_members(group_id,user_id,role,created) VALUES(?,4,'dono',?)", (other, now - 20 * day))
-        db.execute("""INSERT INTO church_profiles(group_id,name_key,denomination,city,city_key,uf,created_by,created)
-                      VALUES(?,'vida-nova','Independente','Curitiba','curitiba','PR',4,?)""", (other, now - 20 * day))
-        db.execute("""INSERT INTO fund_accounts(group_id,legal_name,cnpj,contact_name,contact_email,note,requested_by,created)
-                      VALUES(?,'Igreja Vida Nova (exemplo)','12ABC34501DE35','Clara Ribeiro','clara@homologacao.invalid','Queremos trocar o piso do salão das crianças.',4,?)""", (other, now - day))
-        story = ("O telhado do salão tem mais de trinta anos e, desde o inverno, chove dentro da sala das crianças. Já trocamos telhas duas vezes, e o madeiramento não aguenta outro remendo.\n\n"
-                 "O dinheiro paga a estrutura nova, as telhas e a mão de obra. O mutirão da igreja cuida da retirada do telhado antigo e da pintura.\n\n"
-                 "A cada etapa vamos publicar aqui as fotos e as notas do que foi comprado.")
-        rows = (("Um telhado novo para o salão", "Desde o inverno chove na sala das crianças. Vamos trocar o telhado inteiro.", story, "obra", 1850000, now + 38 * day, "aberta", now - 21 * day),
-                ("Cestas de Natal do bairro", "Sessenta famílias do bairro com a mesa posta no Natal.", "Montamos sessenta cestas com alimentos básicos e um presente para cada criança. As famílias são indicadas pela assistência social do bairro e a entrega é feita pelos jovens da igreja.", "social", 480000, now - 2 * day, "aberta", now - 35 * day),
-                ("Caixa de som para os cultos na praça", "", "", "equipamento", 320000, None, "rascunho", None))
-        ids = []
-        for title, summary, text, category, goal, ends, status, published in rows:
-            ids.append(db.execute("""INSERT INTO fund_campaigns(group_id,title,summary,story,category,goal_cents,ends_at,status,fee_bps,fee_fixed,created_by,created,updated,published)
-                                     VALUES(2,?,?,?,?,?,?,?,?,?,2,?,?,?)""", (title, summary, text, category, goal, ends, status, 500 if published else None, 0 if published else None,
-                                                                             (published or now) - day, now, published)).lastrowid)
-        gifts = ((0, 50000, "Marcos e Júlia", "publico", 19), (0, 10000, "", "anonimo", 18), (0, 200000, "", "anonimo", 15), (0, 15000, "Beto Lima", "publico", 12), (0, 30000, "Dona Lourdes", "igreja", 9),
-                 (0, 5000, "", "anonimo", 6), (0, 350000, "", "anonimo", 4), (0, 25000, "Família Prado", "publico", 2), (0, 2000, "Clara Ribeiro", "publico", 1),
-                 (1, 120000, "", "anonimo", 30), (1, 200000, "", "anonimo", 22), (1, 180000, "Beto Lima", "publico", 10))
-        for n, (which, amount, name, mode, ago) in enumerate(gifts):
-            db.execute("""INSERT INTO fund_donations(id,campaign_id,group_id,campaign_title,church_name,amount_cents,fee_cents,name,name_mode,status,simulated,created,paid_at)
-                          VALUES(?,?,2,?,'Igreja Esperança',?,?,?,?,'paid',1,?,?)""",
-                       (f"exemplo-{n}", ids[which], rows[which][0], amount, amount * 5 // 100, name, mode, now - ago * day, now - ago * day))
-        db.execute("INSERT INTO fund_updates(campaign_id,body,created_by,created) VALUES(?,?,2,?)",
-                   (ids[0], "Fechamos com a madeireira. A estrutura chega na primeira semana de janeiro e o mutirão para tirar o telhado antigo está marcado para o sábado seguinte, às 8h.", now - 5 * day))
-        db.execute("INSERT INTO fund_updates(campaign_id,body,created_by,created) VALUES(?,?,2,?)",
-                   (ids[1], "As sessenta cestas foram montadas no domingo e a entrega começou hoje. Obrigado a cada pessoa que ajudou.", now - 2 * day))
-        db.execute("INSERT INTO posts(user_id,group_id,as_page,kind,body,created,audience,campaign_id) VALUES(2,2,1,'post',?,?,'publico',?)", (rows[0][1], now - 1200, ids[0]))
-
-
 def _seed_marco(db):
     """Um marco no feed: Ana compartilhou a chegada da trilha."""
     if db.execute("SELECT 1 FROM achievement_posts LIMIT 1").fetchone():
@@ -332,6 +288,7 @@ def enter():
         abort(400)
     accounts._renew_session()
     session["user_id"] = row["id"]
+    accounts.mark_sign_in("homologacao")
     return redirect(request.form.get("next") or url_for("events.index"), code=303)
 
 

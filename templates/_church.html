@@ -11,6 +11,7 @@
   {% if church.live %}<a class="ch-live" href="{{ url_for('prayer.room', igreja=grp.slug) }}"><span class="ch-live-dot" aria-hidden="true"></span>
     <span><b>{{ 'Reunião de oração agora' if church.live.started else 'Reunião de oração às ' ~ church.live.time }}</b><small>{% if church.praying %}{{ church.praying }} orando na sala · {% endif %}Entre na sala e ore com a igreja, de onde estiver</small></span>
     <span class="button primary small">Entrar na sala</span></a>{% endif %}
+  {% set fb = fund_church_block(grp) %}{% if fb %}{% include '_fund_church_block.html' %}{% endif %}{# arrecadação, etapa 12: abaixo do "agora", acima do próximo culto #}
 
   <div class="ch-card cv">
     <h3>{{ 'Próximo culto' if church.member else 'Visite' }}</h3>
@@ -25,11 +26,6 @@
     {% if church.services %}<details class="cv-all"><summary>Todos os horários ({{ church.services|length }})</summary>
       <ul class="ch-week">{% for s in church.services %}<li><span>{{ s.day }}</span><b>{{ s.time }}</b><a href="{{ url_for('social.church_service', slug=grp.slug, sid=s.id) }}">{{ s.name }}{% if s.access == 'membros' %} <em class="ch-tag">membros</em>{% endif %}{% if s.leader or s.audience_label %}<small>{{ s.audience_label }}{{ ' · ' if s.leader and s.audience_label }}{{ s.leader }}</small>{% endif %}</a></li>{% endfor %}</ul></details>{% endif %}
   </div>
-
-  {% if church.campaigns %}<div class="ch-card ch-funds"><h3>{{ 'Campanha aberta' if church.campaigns|length == 1 else 'Campanhas abertas' }}</h3>
-    <ul>{% for x in church.campaigns %}<li><a href="{{ url_for('social.campaign', campaign_id=x.id) }}"><b>{{ x.title }}</b>
-      <span class="fd-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ x.pct }}"><i style="width:{{ x.pct }}%"></i></span>
-      <small><strong>{{ x.raised|brl }}</strong> de {{ x.goal_cents|brl }}{% if x.last_day %} · aberta até {{ x.last_day }}{% endif %}</small></a></li>{% endfor %}</ul></div>{% endif %}
 
   {% if not church.member %}
   <div class="ch-card ch-member">

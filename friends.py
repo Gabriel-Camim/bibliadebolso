@@ -61,6 +61,9 @@ def init_friends(db):
                         ("share_today", "INTEGER NOT NULL DEFAULT 1")):
         if column not in have:
             db.execute(f"ALTER TABLE social_prefs ADD COLUMN {column} {ddl}")
+    # Segundo alvo do aviso (arrecadação, etapa 10: o resumo do dia aponta a campanha em ref e o registro do resumo em ref2).
+    if "ref2" not in {r["name"] for r in db.execute("PRAGMA table_info(notifications)")}:
+        db.execute("ALTER TABLE notifications ADD COLUMN ref2 INTEGER")
 
 
 def _now():
@@ -339,6 +342,7 @@ def friendship(handle):
             db.execute("UPDATE friendships SET status='amigos', accepted=? WHERE a=? AND b=?", (_now(), a, b))
             db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (me["id"], other))
             notify(db, other, "aceite", me["id"])
+        _unread_cache.pop(me["id"], None)
         import achievements
         achievements.after_social()          # quem pediu ganha a conquista na próxima ação; quem aceitou, agora
         flash("Agora vocês são amigos.")
@@ -349,6 +353,8 @@ def friendship(handle):
                 db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (other, me["id"]))
             if action == "recusar":
                 db.execute("DELETE FROM notifications WHERE user_id=? AND actor_id=? AND kind='pedido'", (me["id"], other))
+        for uid in (me["id"], other):          # os avisos apagados saem do número do sino na hora
+            _unread_cache.pop(uid, None)
     return redirect(back, code=303)
 
 
@@ -374,6 +380,8 @@ def block(handle):
             db.execute("DELETE FROM notifications WHERE (user_id=? AND actor_id=?) OR (user_id=? AND actor_id=?)", (me["id"], other, other, me["id"]))
             # Convites para eventos entre os dois também somem: bloquear encerra todo contato.
             db.execute("DELETE FROM event_invites WHERE (from_id=? AND to_id=?) OR (from_id=? AND to_id=?)", (me["id"], other, other, me["id"]))
+    for uid in (me["id"], other):
+        _unread_cache.pop(uid, None)
     flash("Desbloqueado." if have else "Bloqueado. Vocês não veem mais as publicações um do outro.")
     return redirect(url_for("friends.friends_page", aba="bloqueados") if have else url_for("social.feed"), code=303)
 
@@ -436,9 +444,6 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "live_comecou": "está ao vivo agora.", "live_agendada": "foi agendada.", "live_cancelada": "foi cancelada.",
              "equipe_convite": "convidou você para a equipe de", "equipe_aceito": "aceitou o convite para a equipe de",
              "igreja_pedido": "pediu para ser membro da igreja", "igreja_aceito": "confirmou você como membro da igreja",
-             "arrecadacao_ok": "foi liberada para arrecadar. Falta cadastrar a conta de recebimento.",
-             "arrecadacao_nao": "não está liberada para arrecadar. Veja o motivo.",
-             "campanha_meta": "chegou à meta.",
              "igreja_cargo": "registrou o seu cargo na igreja",
              "evento_lembrete": "começa em menos de um dia. Você confirmou presença.", "evento_vaga": "abriu uma vaga e sua presença foi confirmada.",
              "evento_cancelado": "foi cancelado pela organização.", "evento_convite": "convidou você para o evento",
@@ -446,17 +451,25 @@ KIND_TEXT = {"pedido": "quer ser seu amigo", "aceite": "aceitou seu pedido de am
              "suspensao": "Sua participação na comunidade foi suspensa pela equipe por desrespeitar as regras. Você continua podendo ler.",
              "hoje_amem": "disse Amém à sua reflexão de hoje", "story_amem": "disse Amém ao seu story",
              "story_mencao": "mencionou você num story",
-             "story_retirado": "A equipe analisou uma denúncia e retirou um story seu por desrespeitar as regras da comunidade."}
+             "story_retirado": "A equipe analisou uma denúncia e retirou um story seu por desrespeitar as regras da comunidade.",
+             # Arrecadação (etapa 9). Sem valor e sem quem contribuiu: a tela da tesouraria mostra o resto.
+             "campanha_reembolso_pedido": "Um pedido de reembolso chegou na campanha",
+             "campanha_contestacao": "Uma contribuição com cartão foi contestada na campanha",
+             "campanha_reembolso": "Você recebeu um reembolso da sua contribuição para a campanha"}
 
 
 def _recent_notifications(db, me, limit=60):
     rows = db.execute("""SELECT n.*, COALESCE(NULLIF(pr.display_name,''), u.name) AS name, pr.handle, pr.avatar_version AS av, gr.slug AS group_slug, gr.name AS group_name,
-                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title, fc.title AS campaign_title FROM notifications n
-                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%' OR n.kind LIKE 'arrecada%') AND gr.id=n.ref
-                         LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref
+                         ev.title AS event_title, lv.title AS live_title, co.title AS course_title, fc.title AS campaign_title,
+                         fc.opens_at AS campaign_opens_at, fg.name AS campaign_church, fl.count AS digest_count, fl.cents AS digest_cents, fl.people AS digest_people, fl.key AS digest_key
+                         FROM notifications n
+                         LEFT JOIN groups gr ON (n.kind LIKE 'grupo%' OR n.kind LIKE 'igreja%' OR n.kind LIKE 'equipe%' OR n.kind LIKE 'arrecadacao%') AND gr.id=n.ref
                          LEFT JOIN lives lv ON n.kind LIKE 'live%' AND lv.id=n.ref
                          LEFT JOIN courses co ON n.kind LIKE 'curso%' AND co.id=n.ref
                          LEFT JOIN events ev ON n.kind LIKE 'evento%' AND ev.id=n.ref
+                         LEFT JOIN fund_campaigns fc ON n.kind LIKE 'campanha%' AND fc.id=n.ref
+                         LEFT JOIN groups fg ON fg.id=fc.group_id
+                         LEFT JOIN fund_notice_log fl ON n.kind IN ('campanha_contribuicoes','campanha_oracao','campanha_contas_prazo','campanha_encerrada','campanha_aditivo') AND fl.id=n.ref2
                          LEFT JOIN users u ON u.id=n.actor_id LEFT JOIN user_profiles pr ON pr.user_id=n.actor_id
                          WHERE n.user_id=? ORDER BY n.id DESC LIMIT ?""", (me["id"], limit)).fetchall()
     return [dict(r, text=KIND_TEXT.get(r["kind"], "")) for r in rows]

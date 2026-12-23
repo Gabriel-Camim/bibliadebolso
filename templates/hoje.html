@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Hoje · bibliadebolso.com{% endblock %}
 {% block description %}Um versículo, três pequenas missões e um minuto de oração por dia para manter o hábito de ler a Bíblia.{% endblock %}
-{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}">
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='ai_context.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='cartao-dia.css') }}">
 
 {% if g.user and community_on() %}<link rel="stylesheet" href="{{ url_for('static', filename='hoje_social.css') }}">{% endif %}{% endblock %}
-{% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script>
+{% block scripts %}<script defer src="{{ url_for('static', filename='ai_context.js') }}"></script><script defer src="{{ url_for('static', filename='cartao-dia.js') }}"></script>
 {% if g.user and community_on() %}<script defer src="{{ url_for('static', filename='hoje_social.js') }}"></script>{% endif %}{% endblock %}
 {% block content %}
 {% set dias = ['segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado','domingo'] %}
@@ -45,9 +45,28 @@
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="verse_id" value="{{ verse.id }}"><input type="hidden" name="next" value="{{ url_for('journey.memorize') }}">
             <button class="daily-tool" type="submit">{{ icon('layers',18) }} Memorizar</button></form>{% endif %}
           <button class="daily-tool" type="button" data-share-sheet data-kind="Versículo do dia" data-verse="{{ verse.id }}" data-url="{{ url_for('bible.locate', verse_id=verse.id) }}" data-title="{{ verse.reference }}" data-text="{{ verse.text }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',18) }} Compartilhar</button>
+          <a class="daily-tool" href="{{ url_for('cartao.page', verse_id=verse.id) }}">{{ icon('image',18) }} Criar cartão</a>
           <a class="daily-tool" href="{{ url_for('study.start', verse_id=verse.id) }}">{{ icon('spark',18) }} Estudar com a IA</a>
         </div>
       </div>
+      {% if daily_card %}
+      {# Cartão do dia: o mesmo para todos, já pronto para o status e para a tela do celular (cartao-dia.js compartilha a imagem). #}
+      <div class="daily-card" data-daily-card data-verse="{{ verse.id }}">
+        <a class="daily-card-thumb" href="{{ daily_card.editar }}" aria-label="Editar o cartão de hoje">
+          <img src="{{ daily_card.mini }}" width="360" height="640" loading="lazy" decoding="async" alt="Cartão de hoje com {{ verse.reference }}, fundo {{ daily_card.nome }}"></a>
+        <div class="daily-card-body">
+          <p class="daily-card-title">Cartão de hoje</p>
+          <p class="daily-card-note">Pronto para o status, com o endereço do site no rodapé.</p>
+          <div class="daily-card-actions">
+            <button class="button primary small" type="button" data-daily-share data-name="{{ daily_card.nome_arquivo }}"
+                    data-srcs='{{ daily_card.status.images|tojson }}' data-url="/c/{{ daily_card.status.code }}"
+                    data-title="{{ verse.reference }}" data-message="{{ verse.text }}&#10;— {{ verse.reference }}">{{ icon('share',16) }} Postar no status</button>
+            <a class="button secondary small" href="{{ daily_card.tela.images[0] }}" download="{{ daily_card.nome_papel }}" data-daily-wallpaper>{{ icon('down',16) }} Papel de parede</a>
+            <a class="link-quiet" href="{{ daily_card.editar }}">Editar</a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
     </section>
     {% include "_ai_context.html" %}
 

@@ -1,0 +1,4 @@
+{# Itens da lista de temas. A data cristã mais próxima (datas_cristas.highlight) vem primeiro, com o dia. #}
+{% macro theme_items(themes, soon, skip=None) -%}
+{% for t in themes if t[0] != skip %}{% if soon and t[0] == soon.slug %}<li class="theme-soon"><a href="{{ url_for('journey.theme', slug=t[0]) }}"><small>{{ soon.label }}</small>{{ t[1] }}</a></li>{% else %}<li><a href="{{ url_for('journey.theme', slug=t[0]) }}">{{ t[1] }}</a></li>{% endif %}{% endfor %}
+{%- endmacro %}
