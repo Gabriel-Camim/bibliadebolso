@@ -26,6 +26,8 @@ class ReconBase(PanelBase):
         self.in_payout = {}        # saque → ids dos movimentos que entraram nele
         self.fail_at = set()       # números das chamadas ao extrato (contadas a partir de 1) que falham
         self.recon_calls = []
+        self.charges = {}          # cobranças da conta do site (modo com destino), lidas por GET charges/<id>
+        self.expand_nested = True  # a lista do extrato expande data.source.source_transaction quando pedido
         self.n_txn = 0
         self.notified = []
         self.enterContext(patch("notify.queue", side_effect=lambda db, kind, text: self.notified.append((kind, text)) or True))
@@ -33,9 +35,15 @@ class ReconBase(PanelBase):
     # ── Stripe simulada: o extrato e os saques
     def stripe(self, path, fields=None, idem=None, account=None, **kw):
         base, _, qs = path.partition("?")
+        if fields is None and account is None and base.startswith("charges/"):
+            self.recon_calls.append({"path": "charges", "q": {"id": base[8:]}, "account": account})
+            if len(self.recon_calls) in self.fail_at:
+                raise billing.StripeUnavailable
+            return dict(self.charges[base[8:]])
         if fields is None and base in ("balance_transactions", "payouts"):
             q = dict(parse_qsl(qs))
-            self.recon_calls.append({"path": base, "q": q, "account": account})
+            expands = [v for k, v in parse_qsl(qs) if k == "expand[]"]
+            self.recon_calls.append({"path": base, "q": q, "expand": expands, "account": account})
             if len(self.recon_calls) in self.fail_at:
                 raise billing.StripeUnavailable
             if base == "payouts":
@@ -51,8 +59,18 @@ class ReconBase(PanelBase):
                 ids = [t["id"] for t in items]
                 items = items[ids.index(q["starting_after"]) + 1:]
             limit = int(q.get("limit", 10))
-            return {"object": "list", "data": items[:limit], "has_more": len(items) > limit}
+            data = items[:limit]
+            if base == "balance_transactions" and self.expand_nested and "data.source.source_transaction" in expands:
+                data = [self.expanded(t) for t in data]
+            return {"object": "list", "data": data, "has_more": len(items) > limit}
         return super().stripe(path, fields, idem, account, **kw)
+
+    def expanded(self, t):
+        """Como a Stripe devolve com expand[]=data.source.source_transaction: a cobrança de origem como objeto."""
+        src = t.get("source")
+        if isinstance(src, dict) and isinstance(src.get("source_transaction"), str) and src["source_transaction"] in self.charges:
+            return dict(t, source=dict(src, source_transaction=dict(self.charges[src["source_transaction"]])))
+        return t
 
     def txn(self, kind, amount, source, account=ACCT, stripe_fee=0, app_fee=0, created=None):
         self.n_txn += 1
@@ -480,6 +498,96 @@ class DestinationTest(ReconBase):
         self.txn("payment", 5000, {"id": "py_igreja2", "object": "charge", "source_transfer": "tr_igreja2"}, app_fee=125)
         self.recon(now=int(time.time()) + 25 * 3600)
         self.assertEqual([(i["kind"], i["field"], i["expected"], i["found"]) for i in self.issues()], [("valor", "taxa_plataforma", 125, 200)])
+
+
+    def destination_paid(self, cid, n):
+        """Uma contribuição com destino paga, e o extrato como a Stripe o mostra: a transferência na conta do site (objeto
+        transfer, com source_transaction = id da cobrança), a taxa do site e o pagamento na conta da igreja."""
+        token = self.give(cid)
+        self.assertEqual(self.platform("checkout.session.completed", self.session(token)), 204)
+        row = self.row(token)
+        self.assertEqual((row["charge_mode"], row["charge_id"], row["transfer_id"]), ("destino", None, None))
+        self.charges[f"ch_dest{n}"] = {"id": f"ch_dest{n}", "object": "charge", "amount": 5000, "payment_intent": row["payment_intent"],
+                                       "transfer": f"tr_dest{n}", "transfer_data": {"destination": ACCT}}
+        self.txn("transfer", -5000, {"id": f"tr_dest{n}", "object": "transfer", "amount": 5000, "currency": "brl", "destination": ACCT,
+                                     "destination_payment": f"py_dest{n}", "source_transaction": f"ch_dest{n}",
+                                     "source_type": "card", "transfer_group": f"group_ch_dest{n}", "reversed": False}, account=None)
+        self.txn("application_fee", 125, {"id": f"fee_dest{n}", "object": "application_fee", "account": ACCT,
+                                          "charge": f"py_dest{n}", "amount": 125}, account=None)
+        self.txn("payment", 5000, {"id": f"py_dest{n}", "object": "charge", "source_transfer": f"tr_dest{n}"}, app_fee=125)
+        return token
+
+    def assert_destination_linked(self, token, n):
+        row = self.row(token)
+        self.assertEqual((row["charge_id"], row["transfer_id"], row["dest_payment"], row["app_fee_id"]),
+                         (f"ch_dest{n}", f"tr_dest{n}", f"py_dest{n}", f"fee_dest{n}"))
+        self.assertEqual((row["stripe_fee_cents"], row["net_cents"]), (0, 4875))
+        self.assertEqual({r["kind"] for r in self.ledger_rows() if r["donation_id"] == token}, {"repasse", "taxa_site", "contribuicao"})
+        self.assertEqual(self.issues(), [])
+
+    def test_transfer_object_links_through_the_expanded_source_charge(self):
+        cid = self.opened()
+        self.owner.post(f"/ademir/arrecadacao/fila/{cid}", data={"csrf_token": "tok", "acao": "cobranca", "charge_mode": "destino"})
+        token = self.destination_paid(cid, 1)
+        self.assertEqual(self.recon()["ok"], 3)
+        transfers = [c for c in self.recon_calls if c["account"] is None and c["q"].get("type") == "transfer"]
+        self.assertEqual(transfers[0]["expand"], ["data.source", "data.source.source_transaction"])
+        fees = [c for c in self.recon_calls if c["account"] is None and c["q"].get("type") == "application_fee"]
+        self.assertEqual(fees[0]["expand"], ["data.source"])
+        self.assertEqual([c for c in self.recon_calls if c["path"] == "charges"], [])     # veio expandida: nenhuma leitura a mais
+        self.assert_destination_linked(token, 1)
+
+    def test_transfer_with_only_the_charge_id_reads_the_charge(self):
+        cid = self.opened()
+        self.owner.post(f"/ademir/arrecadacao/fila/{cid}", data={"csrf_token": "tok", "acao": "cobranca", "charge_mode": "destino"})
+        token = self.destination_paid(cid, 1)
+        self.expand_nested = False                                          # a Stripe devolve só o id da cobrança
+        self.fail_at = {2}                                                  # e a leitura da cobrança falha na primeira vez
+        t = int(time.time())
+        self.assertEqual(self.recon(now=t)["falhou"], 1)
+        self.assertEqual(self.recon_calls[1], {"path": "charges", "q": {"id": "ch_dest1"}, "account": None})
+        self.assertEqual([r for r in self.ledger_rows() if r["kind"] == "repasse"], [])   # a página não ficou pela metade
+        self.fail_at = set()
+        self.recon(now=t + frc.RETRY)
+        self.assert_destination_linked(token, 1)
+        # a próxima leitura (com folga de uma hora) já acha pela cobrança gravada, sem ler a cobrança de novo
+        self.recon_calls.clear()
+        self.recon(now=t + 26 * 3600)
+        self.assertEqual([c for c in self.recon_calls if c["path"] == "charges"], [])
+        self.assert_destination_linked(token, 1)
+
+
+class PayoutPagesTest(ReconBase):
+    def test_long_payout_is_linked_only_after_its_last_page(self):
+        cid = self.opened()
+        t = int(time.time())
+        tokens = [self.paid(cid) for _ in range(6)]
+        txns = [self.charge_txn(token, created=t - 20 * 3600 + i * 7200) for i, token in enumerate(tokens)]
+        self.recon(now=t)                                                   # o extrato do dia, ainda sem saque
+        self.payout("po_longo", txns)                                       # 6 movimentos: 3 páginas de 2
+        with patch("fund_recon.PAGE", 2), patch("fund_recon.MAX_PAGES", 2):
+            self.recon(now=t + 25 * 3600)
+            p = dict(self.one("SELECT * FROM fund_payouts WHERE id='po_longo'"))
+            self.assertIsNone(p["linked"])                                  # faltou uma página: não está ligado
+            self.assertIsNotNone(p["link_after"])
+            banked = [self.row(x)["banked_cents"] for x in tokens]
+            self.assertEqual(sum(1 for b in banked if b), 4)
+            self.recon_calls.clear()
+            self.recon(now=t + 50 * 3600)                                   # a rodada seguinte continua do ponto onde parou
+        reads = [c for c in self.recon_calls if c["q"].get("payout") == "po_longo"]
+        self.assertEqual(len(reads), 1)
+        self.assertEqual(reads[0]["q"]["starting_after"], p["link_after"])
+        p = dict(self.one("SELECT * FROM fund_payouts WHERE id='po_longo'"))
+        self.assertIsNotNone(p["linked"])
+        self.assertIsNone(p["link_after"])
+        self.assertEqual(self.one("SELECT COUNT(*) AS n FROM fund_ledger WHERE payout_id='po_longo'")["n"], 6)
+        for token, txn in zip(tokens, txns):
+            row = self.row(token)
+            self.assertEqual((row["payout_id"], row["banked_cents"]), ("po_longo", txn["net"]))
+        # ligado: não é lido de novo
+        self.recon_calls.clear()
+        self.recon(now=t + 75 * 3600)
+        self.assertEqual([c for c in self.recon_calls if c["q"].get("payout") == "po_longo"], [])
 
 
 class TextTest(ReconBase):
