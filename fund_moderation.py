@@ -58,7 +58,11 @@ REASONS = (
 )
 NOTE_MAX = 300
 REFUND_NOW = 20            # reembolsos forçados na hora da retirada; o agendador leva o resto
-REFUND_BATCH = 50
+REFUND_BATCH = 50          # reembolsos por campanha em cada rodada do agendador
+REFUND_CAMPAIGNS = 20      # campanhas retiradas por rodada; a rodada seguinte continua de onde esta parou
+REFUND_CURSOR = "reembolso_cursor"      # fund_settings: o id da última campanha retirada que o agendador viu
+SWEEP_BATCH = 500          # campanhas abertas ou pausadas por rodada (Stripe e contas atrasadas)
+SWEEP_CURSOR = "moderacao_cursor"       # fund_settings: o id da última campanha que a varredura viu
 FIX_DAYS = (3, 7, 15, 30)
 PAUSE_CODE = {"stripe": 1, "denuncias": 2, "contas": 3}          # ref2 do aviso campanha_pausa_auto
 PAUSE_WHY = {"stripe": "a conta de recebimento da igreja não pode receber agora (cadastro na Stripe ou termo de adesão)", "denuncias": "a campanha recebeu denúncias de contas diferentes",
@@ -348,13 +352,35 @@ def _late_groups(db, gids):
     return {gid: any(s["past_grace"] for _, s in fund_proofs.late_for_group(db, gid)) for gid in gids}
 
 
+def _page(db, key, where, args, limit):
+    """Até `limit` campanhas que atendem `where`, de id maior que o cursor guardado em fund_settings (`key`); ao chegar ao
+    fim, volta ao começo sem passar de onde começou. O cursor já fica no fim da página: uma campanha que falha não segura as
+    outras, e todas passam pelo agendador, por mais campanhas que haja (como fund_proofs.tick)."""
+    raw = fundraising._setting(db, key, "0")
+    start = int(raw) if str(raw).isdigit() else 0
+    sql = f"SELECT * FROM fund_campaigns WHERE {where} AND id>?{{}} ORDER BY id LIMIT ?"
+    rows = db.execute(sql.format(""), (*args, start, limit)).fetchall()
+    if len(rows) < limit and start:
+        rows += db.execute(sql.format(" AND id<=?"), (*args, 0, start, limit - len(rows))).fetchall()
+    if rows:
+        with db:
+            fundraising._set(db, key, str(rows[-1]["id"]))
+    return rows
+
+
 def sweep(db, now=None):
-    """Agendador: a Stripe (se um aviso não chegou) e as contas atrasadas, nas campanhas que recebem ou estão pausadas."""
-    rows = db.execute("SELECT id, group_id, status, pause_kind FROM fund_campaigns WHERE status IN ('aberta','pausada') ORDER BY id LIMIT 500").fetchall()
+    """Agendador: a Stripe (se um aviso não chegou) e as contas atrasadas, nas campanhas que recebem ou estão pausadas.
+    Vê até SWEEP_BATCH campanhas por rodada, a partir de onde a rodada anterior parou (SWEEP_CURSOR)."""
+    ids = [r["id"] for r in _page(db, SWEEP_CURSOR, "status IN ('aberta','pausada')", (), SWEEP_BATCH)]
     out = {"stripe": 0, "contas": 0}
-    for gid in sorted({r["group_id"] for r in rows}):
+    if not ids:
+        return out
+    marks = ",".join("?" * len(ids))
+    for gid in sorted({r[0] for r in db.execute(f"SELECT DISTINCT group_id FROM fund_campaigns WHERE id IN ({marks})", ids)}):
         out["stripe"] += stripe_changed(db, gid, now)
-    rows = db.execute("SELECT id, group_id, status, pause_kind FROM fund_campaigns WHERE status IN ('aberta','pausada') ORDER BY id LIMIT 500").fetchall()
+    # de novo: a Stripe pode ter mudado o estado de alguma
+    rows = db.execute(f"""SELECT id, group_id, status, pause_kind FROM fund_campaigns WHERE id IN ({marks})
+                          AND status IN ('aberta','pausada') ORDER BY id""", ids).fetchall()
     late = _late_groups(db, {r["group_id"] for r in rows})
     for r in rows:
         if r["status"] == "aberta" and late.get(r["group_id"]):
@@ -395,6 +421,17 @@ def refund_all(db, cid, limit=None):
     return out
 
 
+def refund_due(db):
+    """As campanhas retiradas com reembolso que ainda têm o que reembolsar (fund_refunds.room > 0 numa contribuição paga:
+    o resto da retirada, um reembolso que falhou, o Pix que chegou depois, a contestação ganha), até REFUND_CAMPAIGNS por
+    rodada, a partir de onde a rodada anterior parou (REFUND_CURSOR). As que já terminaram não ocupam lugar."""
+    import fund_give
+    import fund_refunds
+    where = f"""status='retirada' AND refund_all_at IS NOT NULL AND EXISTS (SELECT 1 FROM fund_donations d
+                WHERE d.campaign_id=fund_campaigns.id AND d.livemode=? AND d.status='paid' AND {fund_refunds.ROOM_SQL} > 0)"""
+    return _page(db, REFUND_CURSOR, where, (fund_give.live(),), REFUND_CAMPAIGNS)
+
+
 def tick(db, now=None):
     """Agendador (dentro de /loja/tarefas): Stripe e contas atrasadas, reembolsos forçados que faltam e o prazo de correção
     vencido (WhatsApp ao dono do site, uma vez)."""
@@ -403,7 +440,7 @@ def tick(db, now=None):
     now = now or _now()
     out = sweep(db, now)
     out["reembolsos"] = 0
-    for r in db.execute("SELECT id FROM fund_campaigns WHERE status='retirada' AND refund_all_at IS NOT NULL ORDER BY refund_all_at LIMIT 20").fetchall():
+    for r in refund_due(db):
         out["reembolsos"] += refund_all(db, r["id"], REFUND_BATCH)["feitos"]
     today = datetime.fromtimestamp(now, fundraising.BRT).date().isoformat()
     out["correcoes"] = 0

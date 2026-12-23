@@ -357,6 +357,65 @@ class StripeAndProofsPauseTest(ModBase):
             return fm.tick(get_db())
 
 
+class SchedulerCursorTest(ModBase):
+    """O agendador chega a todas as campanhas, por mais que haja: o lote continua de onde a rodada anterior parou."""
+
+    def mtick(self):
+        with patch("billing._stripe", side_effect=self.stripe), self.app.test_request_context():
+            return fm.tick(get_db())
+
+    def pauses(self, cid, action):
+        return len(self.query("SELECT 1 FROM fund_audit WHERE campaign_id=? AND action=?", (cid, action)))
+
+    def test_late_accounts_reach_campaigns_past_the_batch(self):
+        a, b = self.opened(), DecisionTest.second_open(self)
+        self.enterContext(patch.object(fm, "SWEEP_BATCH", 1))
+        with patch("fund_proofs.late_for_group", return_value=[({}, {"past_grace": True})]):
+            self.assertEqual(self.mtick()["contas"], 1)
+            self.assertEqual((self.camp(a)["status"], self.camp(b)["status"]), ("pausada", "aberta"))
+            self.assertEqual(self.mtick()["contas"], 1)                  # a pausada continua na seleção, mas b chega
+            self.assertEqual(self.camp(b)["pause_kind"], "contas")
+            self.assertEqual(self.mtick()["contas"], 0)                  # nada se repete
+        for cid in (a, b):
+            self.assertEqual(self.pauses(cid, "campanha_pausa_automatica"), 1)
+        with patch("fund_proofs.late_for_group", return_value=[]):
+            self.assertEqual([self.mtick()["contas"] for _ in range(3)], [1, 1, 0])
+        for cid in (a, b):
+            self.assertEqual((self.camp(cid)["status"], self.pauses(cid, "campanha_retomada_automatica")), ("aberta", 1))
+
+    def test_forced_refunds_reach_every_withdrawn_campaign(self):
+        a = self.opened()
+        a1, a2 = self.paid(a), self.paid(a)
+        late = self.give(a)                                               # Pix gerado antes da retirada, pago depois
+        self.assertEqual(self.cx("checkout.session.completed", self.session(late, paid=False, status="complete")), 204)
+        b = DecisionTest.second_open(self)
+        b1 = self.paid(b)
+        with patch.object(fm, "REFUND_NOW", 0), patch("billing._stripe", side_effect=self.stripe):
+            for cid in (a, b):
+                self.assertEqual(self.mod(cid, "retirar", reason="Golpe confirmado pela Stripe", reembolsar="1",
+                                          confirmar="REEMBOLSAR").status_code, 303)
+        self.assertEqual(self.refund_calls(), [])
+        self.enterContext(patch.object(fm, "REFUND_CAMPAIGNS", 1))
+        self.enterContext(patch.object(fm, "REFUND_BATCH", 1))
+        self.assertEqual(self.mtick()["reembolsos"], 1)                   # a, a primeira
+        self.assertEqual(self.mtick()["reembolsos"], 1)                   # b, embora a ainda tenha o que reembolsar
+        self.assertEqual(self.row(b1)["status"], "refunded")
+        self.assertEqual(self.mtick()["reembolsos"], 1)                   # a, a segunda
+        self.assertEqual({self.row(t)["status"] for t in (a1, a2)}, {"refunded"})
+        n = len(self.refund_calls())
+        self.assertEqual(self.mtick()["reembolsos"], 0)                   # terminadas: nada se repete
+        self.assertEqual(len(self.refund_calls()), n)
+        with self.app.test_request_context():
+            self.assertEqual(fm.refund_due(get_db()), [])                 # e não ocupam lugar na seleção
+        # o Pix que chega depois da retirada entra de novo na seleção e sai na rodada seguinte
+        self.assertEqual(self.cx("checkout.session.async_payment_succeeded", self.session(late)), 204)
+        self.assertEqual(self.row(late)["status"], "paid")
+        self.assertEqual(self.mtick()["reembolsos"], 1)
+        self.assertEqual(self.row(late)["status"], "refunded")
+        self.assertEqual(self.mtick()["reembolsos"], 0)
+        self.assertEqual(len(self.refund_calls()), n + 1)
+
+
 class TableTest(ModBase):
     """As transições novas da tabela, como as outras: o caminho certo, quem não pode e o estado errado."""
 
