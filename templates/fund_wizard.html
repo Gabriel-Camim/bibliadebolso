@@ -122,6 +122,11 @@
           <textarea name="alt_{{ cp.id }}" maxlength="{{ limits.alt[1] }}" style="min-height:5.5rem" data-count="a-c"{{ inv(errors, 'alt_' ~ cp.id, 'a-h') }}>{{ cp.alt_text }}</textarea>
           <span class="fw-count" id="a-c" data-max="{{ limits.alt[1] }}">{{ cp.alt_text|length }} de {{ limits.alt[1] }}</span>
           <span class="help" id="a-h">Obrigatório. Diga o que aparece, não o que você sente. Exemplo: “Crianças sentadas no chão do salão durante a aula”.</span>{{ err(errors, 'alt_' ~ cp.id) }}</label>
+        {% if live_edit %}{# no ar, a capa nova só entra descrita: a descrição vai junto com o arquivo #}
+        <label class="fw-field"><span class="fw-lbl">Para trocar a capa: descreva a foto nova</span>
+          <textarea name="alt_nova_capa" maxlength="{{ limits.alt[1] }}" style="min-height:4.5rem" data-fw-newalt{{ inv(errors, 'alt_nova_capa', 'nc-h') }}>{{ new_cover_alt }}</textarea>
+          <span class="help" id="nc-h">Escreva primeiro, depois escolha a foto. A capa que está na página só muda quando a nova estiver descrita.</span>{{ err(errors, 'alt_nova_capa') }}</label>
+        {% endif %}
         <label class="fw-file" data-fw-upload>{{ ico('camera', 18) }}<span>Trocar a foto</span><input type="file" name="capa" accept="image/jpeg,image/png,image/webp"></label>
         {% else %}
         <div class="fw-up">

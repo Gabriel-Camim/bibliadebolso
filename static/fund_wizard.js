@@ -138,6 +138,12 @@
   const sending = document.querySelector("[data-fw-sending]");
   document.querySelectorAll('input[type=file][name="capa"], input[type=file][name="galeria"]').forEach(input => input.addEventListener("change", () => {
     if (!input.files.length) return;
+    const newAlt = input.name === "capa" ? document.querySelector("[data-fw-newalt]") : null;
+    if (newAlt && !newAlt.value.trim()) {      // campanha no ar: a capa nova só vai com a descrição
+      if (sending) { sending.hidden = false; sending.textContent = "Descreva a foto nova e toque em “Gravar a mudança”."; }
+      newAlt.focus();
+      return;
+    }
     const many = input.files.length > 1;
     if (sending) { sending.hidden = false; sending.textContent = many ? `Enviando ${input.files.length} fotos…` : "Enviando a foto…"; }
     submit("enviar_fotos");

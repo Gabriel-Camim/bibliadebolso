@@ -58,6 +58,7 @@ PLAN_TEXT_MIN, PLAN_TEXT_MAX = 5, 140
 PRESET_NOTE_MAX = 60
 PLACE_MAX = 120
 ALT_MIN, ALT_MAX = 10, 240
+NEW_COVER_ALT = "Descreva a foto nova antes de trocar a capa. Sem a descrição, a capa no ar continua a mesma."
 PHOTO_MAX_BYTES = 15 * 1024 * 1024
 GALLERY_MIN_EDGE = 800
 PHOTO_EDGE = 1600
@@ -990,8 +991,10 @@ def save_items(db, camp, items, user, files):
     return errors
 
 
-def save_photos(db, camp, form, files, user, values):
-    """Etapa 3: descrições, enquadramento, crianças, fotos novas e fotos tiradas. Devolve (erros por foto, avisos)."""
+def save_photos(db, camp, form, files, user, values, live=False):
+    """Etapa 3: descrições, enquadramento, crianças, fotos novas e fotos tiradas. Devolve (erros por foto, avisos).
+    live: campanha no ar (etapa 17): a capa nova só entra com a descrição que veio junto (alt_nova_capa); sem ela, a capa
+    no ar fica como está."""
     errors, notices = {}, []
     action = form.get("acao", "")
     if action.startswith("tirar:"):
@@ -1001,7 +1004,9 @@ def save_photos(db, camp, form, files, user, values):
     for pid, (fx, fy) in values["_focus"].items():
         set_focus(db, camp["id"], pid, fx, fy)
     cover = files.get("capa")
-    if cover and cover.filename:
+    if cover and cover.filename and live and not one_line(form.get("alt_nova_capa"), ALT_MAX):
+        errors["alt_nova_capa"] = NEW_COVER_ALT
+    elif cover and cover.filename:
         try:
             pid, dup = store_photo(db, camp, user, cover.read(PHOTO_MAX_BYTES + 1), "capa")
             alt = one_line(form.get("alt_nova_capa"), ALT_MAX)
@@ -1061,12 +1066,16 @@ def save_step(db, camp, step, form, files, user, pol, live=None):
             if step == 2:
                 db.execute("UPDATE fund_campaigns SET slug=? WHERE id=?", (slugify(values["title"]), camp["id"]))
         if step == 3:
-            photo_errors, notices = save_photos(db, camp, form, files, user, values)
+            photo_errors, notices = save_photos(db, camp, form, files, user, values, live=live is not None)
             typed_errors.update(photo_errors)
         if step == 5:
             typed_errors.update(save_items(db, camp, items, user, files))
         if live is not None:           # a campanha está no ar: regra quebrada não entra; o que mudou fica no histórico
             broken = dict(fund_amend.free_errors(db, campaign(db, camp["id"]), step, *live), **typed_errors)
+            if step == 3:      # a descrição da capa nova (curta, proibida) aparece no campo em que foi digitada
+                cover = db.execute("SELECT id FROM fund_photos WHERE campaign_id=? AND role='capa'", (camp["id"],)).fetchone()
+                if cover and cover["id"] not in before["_photos"] and "alt_" + cover["id"] in broken:
+                    broken["alt_nova_capa"] = broken.pop("alt_" + cover["id"])
             if broken:
                 raise fund_amend.LiveRefused(broken)
             fund_amend.record_free(db, camp, step, before, user)
@@ -1160,7 +1169,8 @@ def context(db, camp, g, c, user, step, values=None, typed_errors=None, items=No
                items=ITEMS_MAX, item_min=ITEM_MIN_CENTS, alt=(ALT_MIN, ALT_MAX), label=LABEL_MAX, detail=DETAIL_MAX,
                plan=PLAN_TEXT_MAX, preset=PRESET_NOTE_MAX, gallery=fundraising.GALLERY_MAX, photo_min=fundraising.PHOTO_MIN,
                story_max=STORY_MAX), owner_first=fund_connect.first_name(resp_name) or "o responsável",
-               is_resp=g["owner_id"] == user["id"], category_name=dict(categories(pol)).get(v.get("category"), ""))
+               is_resp=g["owner_id"] == user["id"], category_name=dict(categories(pol)).get(v.get("category"), ""),
+               new_cover_alt=((values or {}).get("_alts") or {}).get("nova_capa", ""))
     if step == 6:
         import events
         ctx["map"] = events._map_attrs()

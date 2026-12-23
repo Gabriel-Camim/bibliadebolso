@@ -257,9 +257,20 @@ def read_form(form, base):
             "on_goal": "encerrar" if form.get("on_goal") == "encerrar" else "continuar",
             "items": [{"id": int(i["id"]) if str(i.get("id") or "") in known else None, "label": i["label"], "detail": i["detail"],
                        "planned_cents": i["planned_cents"]} for i in items]}
+    if _repeated(prop["items"]):
+        errors["items"] = REPEATED_ITEM
     values["_raw"] = [i.get("value", "") for i in items]          # o valor como foi digitado, na ordem da tela
     reason = " ".join((form.get("reason") or "").split())[:REASON_MAX]
     return prop, reason, errors, values
+
+
+REPEATED_ITEM = "O mesmo item do plano aparece mais de uma vez. Deixe uma linha só para ele."
+
+
+def _repeated(items):
+    """Um item do plano em vigor em mais de uma linha da proposta (o formulário foi mexido): a meta somaria duas vezes."""
+    ids = [it["id"] for it in items if it["id"]]
+    return len(ids) != len(set(ids))
 
 
 def max_end(db, camp, pol):
@@ -295,6 +306,8 @@ def problems(db, camp, prop, reason, base=None, got=None, today=None, need_reaso
         bad("items", "Liste pelo menos um item: o que será comprado ou pago.")
     if len(items) > fcamp.ITEMS_MAX:
         bad("items", f"O plano pode ter até {fcamp.ITEMS_MAX} itens.")
+    if _repeated(items):
+        bad("items", REPEATED_ITEM)
     for n, it in enumerate(items, start=1):
         key = f"i{n}"
         if len(it["label"] or "") < fcamp.LABEL_MIN:
@@ -527,7 +540,8 @@ def _freeze(db, camp, g, amend, actor, now):
     text, snapshot, values = fst.document(db, merged(camp, amend["proposal"]), g, c, pol, v, number,
                                           items=content_items(db, camp, amend["proposal"]))
     snapshot["documento"] = "aditivo"
-    snapshot["aditivo"] = {"revisao_em_vigor": camp["revision"], "motivo": amend["reason"], "mudancas": cmp["lines"]}
+    snapshot["aditivo"] = {"revisao_em_vigor": camp["revision"], "motivo": amend["reason"], "mudancas": cmp["lines"],
+                           "proposta": amend["proposal"]}       # o que entra em vigor é isto, e só isto
     rules = snapshot["regras"]
     db.execute("""INSERT INTO fund_revisions(campaign_id,revision,kind,snapshot_json,snapshot_sha256,doc_text,doc_sha256,doc_values,
                   contract_version_id,policy_version_id,fee_bps,fee_fixed_cents,fee_cap_cents,cosigner,review,review_reasons,sent_by,sent_at)
@@ -542,6 +556,18 @@ def _freeze(db, camp, g, amend, actor, now):
 def revision(db, amend):
     import fund_states as fst
     return fst.revision(db, amend["campaign_id"], amend["revision"]) if amend and amend["revision"] else None
+
+
+NOT_SIGNED = "O aditivo gravado não é o que foi enviado para assinatura. Volte o aditivo ao rascunho e envie de novo."
+
+
+def signed_proposal(db, amend, rev=None):
+    """A proposta congelada na revisão enviada (a que as assinaturas cobrem), ou None se a linha do aditivo não bate com ela."""
+    rev = rev or revision(db, amend)
+    frozen = ((rev or {}).get("snapshot") or {}).get("aditivo", {}).get("proposta")
+    if frozen is None or fund_sign.canonical(frozen) != fund_sign.canonical(amend["proposal"]):
+        return None
+    return frozen
 
 
 # ───────── a tabela: apply() é a única porta
@@ -591,6 +617,8 @@ def next_after_signature(rev, action):
 def force_block(db, camp, amend, action="aprovar"):
     """Por que o aditivo não pode entrar em vigor agora (quando o próximo passo o poria em vigor), ou ''."""
     rev = revision(db, amend)
+    if signed_proposal(db, amend, rev) is None:
+        return NOT_SIGNED
     if action != "aprovar" and next_after_signature(rev, action) != "vigente":
         return ""
     if amend["base_revision"] != camp["revision"]:
@@ -610,24 +638,31 @@ def apply(db, aid, action, actor, now=None, **info):
         raise Refused("estado", "Ação desconhecida.")
     now = now or _now()
     info["now"] = now
-    amend = amendment(db, aid)
-    if amend is None:
-        raise Refused("estado", "Aditivo não encontrado.")
-    camp = fcamp.campaign(db, amend["campaign_id"])
-    g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone() if camp else None
-    if camp is None or g is None:
-        raise Refused("estado", "A campanha não existe mais.")
-    if amend["status"] not in t.sources:
-        raise Refused("estado", f"O aditivo está “{label(amend['status']).lower()}”: “{t.label.lower()}” não vale agora.")
-    if not _allowed(db, t.who, camp, g, actor):
-        raise Refused("quem", "Você não pode fazer isso neste aditivo.")
-    problem = _guard(db, camp, g, amend, action, actor, info)
-    if problem:
-        raise Refused("condicao", problem)
+    # A trava de escrita vem antes de ler e conferir: uma gravação do rascunho não entra entre a conferência e o congelamento.
+    own = not db.in_transaction
+    if own:
+        db.execute("BEGIN IMMEDIATE")
+    try:
+        amend = amendment(db, aid)
+        if amend is None:
+            raise Refused("estado", "Aditivo não encontrado.")
+        camp = fcamp.campaign(db, amend["campaign_id"])
+        g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone() if camp else None
+        if camp is None or g is None:
+            raise Refused("estado", "A campanha não existe mais.")
+        if amend["status"] not in t.sources:
+            raise Refused("estado", f"O aditivo está “{label(amend['status']).lower()}”: “{t.label.lower()}” não vale agora.")
+        if not _allowed(db, t.who, camp, g, actor):
+            raise Refused("quem", "Você não pode fazer isso neste aditivo.")
+        problem = _guard(db, camp, g, amend, action, actor, info)
+        if problem:
+            raise Refused("condicao", problem)
+    except BaseException:
+        if own:
+            db.rollback()
+        raise
     mails = []
     with db:
-        if not db.in_transaction:
-            db.execute("BEGIN IMMEDIATE")
         target = _transition(db, camp, g, amend, action, actor, now, info, mails)
     _after(db, camp["id"], mails)
     return target
@@ -684,7 +719,8 @@ def _transition(db, camp, g, amend, action, actor, now, info, mails):
         mails.append(("vigente", "vigente", amend["id"]))
     sets.update(status=target, status_at=now, updated=now)
     cols = ", ".join(f"{k}=?" for k in sets)
-    cur = db.execute(f"UPDATE fund_amendments SET {cols} WHERE id=? AND status=?", (*sets.values(), amend["id"], before))
+    cur = db.execute(f"UPDATE fund_amendments SET {cols} WHERE id=? AND status=? AND edit_rev=?",
+                     (*sets.values(), amend["id"], before, amend["edit_rev"]))
     if cur.rowcount != 1:
         raise Refused("corrida", "Outra pessoa mudou o aditivo no mesmo instante. Confira e tente de novo.")
     fundraising.audit(db, actor, f"aditivo_{action}", {"aditivo": amend["id"], "de": before, "para": target,
@@ -697,7 +733,9 @@ def _enter_force(db, camp, amend, actor, now):
     """O aditivo passa a valer (na transação da última assinatura ou da aprovação): a campanha muda de plano e de revisão,
     os itens mantêm o número, o histórico ganha a comparação e quem contribuiu é avisado. Devolve o número público."""
     import fund_notices
-    prop = amend["proposal"]
+    prop = signed_proposal(db, amend)          # exatamente o que foi congelado e assinado
+    if prop is None:
+        raise Refused("condicao", NOT_SIGNED)
     base = current_plan(db, camp)
     cmp = compare(base, prop)
     db.execute("""UPDATE fund_campaigns SET goal_cents=?, reserve_cents=?, surplus_plan=?, shortfall_mode=?, shortfall_plan=?, ends_on=?,
@@ -930,20 +968,27 @@ def editor(cid):
                                                                        "Confira o que está gravado antes de salvar de novo."}, values, status=409)
         return fund_sign._no_store((render_template("fund_amend.html", **ctx), 409))
     with db:
+        if not db.in_transaction:
+            db.execute("BEGIN IMMEDIATE")
         if amend is None:
             aid = db.execute("""INSERT INTO fund_amendments(campaign_id,base_revision,proposal_json,reason,created_by,created,updated_by,updated)
                                 VALUES(?,?,?,?,?,?,?,?)""", (cid, camp["revision"], json.dumps(prop, ensure_ascii=False), reason, user["id"],
                                                              now, user["id"], now)).lastrowid
+            saved_rev = 1
         else:
             aid = amend["id"]
-            db.execute("""UPDATE fund_amendments SET proposal_json=?, reason=?, updated_by=?, updated=?, edit_rev=edit_rev+1
-                          WHERE id=? AND status='rascunho'""", (json.dumps(prop, ensure_ascii=False), reason, user["id"], now, aid))
+            cur = db.execute("""UPDATE fund_amendments SET proposal_json=?, reason=?, updated_by=?, updated=?, edit_rev=edit_rev+1
+                                WHERE id=? AND status='rascunho' AND edit_rev=?""",
+                             (json.dumps(prop, ensure_ascii=False), reason, user["id"], now, aid, amend["edit_rev"]))
+            saved_rev = amend["edit_rev"] + 1 if cur.rowcount == 1 else None
+    if saved_rev is None:            # outra pessoa gravou ou enviou entre a leitura e a gravação: nada foi gravado
+        flash("Outra pessoa da equipe mudou este aditivo agora há pouco. Nada foi gravado: confira o que está gravado.")
+        return redirect(url_for("fund_amend.editor", cid=cid), code=303)
     if action.split(":")[0] in ("add", "up", "down", "rm", "fixgoal", "fixitem"):
         return redirect(url_for("fund_amend.editor", cid=cid) + "#itens", code=303)
     if action == "enviar":
-        amend = amendment(db, aid)
         try:
-            apply(db, aid, "enviar", user, edit_rev=amend["edit_rev"])
+            apply(db, aid, "enviar", user, edit_rev=saved_rev)       # o que esta gravação deixou, não o que estiver lá agora
         except Refused as e:
             ctx = editor_context(db, camp, g, c, user, prop, reason, e.errors or {"_": e.text}, values, status=422)
             return fund_sign._no_store((render_template("fund_amend.html", **ctx), 422))

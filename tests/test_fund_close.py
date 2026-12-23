@@ -505,6 +505,90 @@ class AmendTest(CloseBase):
 
 
 # ───────── mudança livre
+    def test_save_racing_the_send_cannot_slip_between_check_and_freeze(self):
+        """Uma pessoa envia enquanto outra grava o rascunho: a gravação não entra entre a conferência e o congelamento, e o
+        que vale depois das assinaturas é o que foi congelado."""
+        import sqlite3
+        from unittest import mock
+        cid = self.opened_with()
+        self.amend_post(cid, **self.grow(cid))
+        aid = self.open_amend(cid)["id"]
+        other = json.loads(self.one("SELECT proposal_json FROM fund_amendments WHERE id=?", (aid,))["proposal_json"])
+        other["items"][-1]["planned_cents"], other["goal_cents"] = 350_000, 4_550_000       # o plano que ninguém assinou
+        real, seen = fam._guard, []
+
+        def racing(db, camp, g, amend, action, actor, info):     # a outra pessoa grava o rascunho logo depois da conferência
+            out = real(db, camp, g, amend, action, actor, info)
+            amend_id = amend["id"]
+            if action == "enviar" and not seen:
+                con = sqlite3.connect(self.app.config["DATABASE"], timeout=0)
+                try:
+                    with con:
+                        con.execute("UPDATE fund_amendments SET proposal_json=?, edit_rev=edit_rev+1 WHERE id=? AND status='rascunho'",
+                                    (json.dumps(other), amend_id))
+                    seen.append("gravou")
+                except sqlite3.OperationalError:
+                    seen.append("esperou a trava")
+                finally:
+                    con.close()
+            return out
+
+        with mock.patch.object(fam, "_guard", racing):
+            self.amend_post(cid, acao="enviar", **self.grow(cid))
+        self.assertEqual(seen, ["esperou a trava"])
+        amend = self.open_amend(cid)
+        frozen = json.loads(self.frozen(cid, amend["revision"])["snapshot_json"])["aditivo"]["proposta"]
+        self.assertEqual(frozen, json.loads(amend["proposal_json"]))
+        self.assertEqual(frozen["goal_cents"], 4_500_000)
+        self.amend_sign(cid, self.ana, "Ana Maria Souza", CPF)
+        self.amend_sign(cid, self.beto, "Beto Lima", CPF_BETO)
+        self.assertEqual(self.camp(cid)["goal_cents"], 4_500_000)
+        self.assertEqual(self.plan_rows(cid)[-1], ("Pintura do salão de entrada", 300_000))
+
+    def test_only_the_frozen_proposal_enters_into_force(self):
+        """Se a linha do aditivo não bate com a revisão congelada, ninguém assina e nada entra em vigor."""
+        cid = self.opened_with()
+        before = (self.camp(cid)["goal_cents"], self.plan_rows(cid))
+        self.amend_post(cid, **self.grow(cid))
+        self.amend_post(cid, acao="enviar", **self.grow(cid))
+        amend = self.open_amend(cid)
+        other = json.loads(amend["proposal_json"])
+        other["items"][-1]["planned_cents"], other["goal_cents"] = 350_000, 4_550_000
+        self.run_sql("UPDATE fund_amendments SET proposal_json=? WHERE id=?", (json.dumps(other), amend["id"]))
+        self.amend_sign(cid, self.ana, "Ana Maria Souza", CPF)
+        self.assertIsNone(self.frozen(cid, amend["revision"])["sig1_id"])
+        self.assertEqual(self.open_amend(cid)["status"], "aguarda_responsavel")
+        with self.app.test_request_context():
+            db = get_db()
+            with self.assertRaises(fam.Refused) as ctx:
+                fam._enter_force(db, fcamp.campaign(db, cid), fam.amendment(db, amend["id"]), self.user(2), int(time.time()))
+            db.rollback()
+        self.assertEqual(ctx.exception.text, fam.NOT_SIGNED)
+        self.assertEqual((self.camp(cid)["goal_cents"], self.plan_rows(cid)), before)
+
+    def test_same_item_twice_is_refused(self):
+        """O mesmo item do plano em duas linhas: não grava, não envia (a meta somaria o item duas vezes)."""
+        cid = self.opened_with()
+        rows = self.query("SELECT * FROM fund_plan_items WHERE campaign_id=? ORDER BY position", (cid,))
+        items = [(str(r["id"]), r["label"], fcamp.money_input(r["planned_cents"])) for r in rows]
+        items.append((str(rows[0]["id"]), rows[0]["label"], "3.000,00"))
+        r = self.amend_post(cid, items=items, goal="45.000,00", expect=422)
+        self.assertIn(fam.REPEATED_ITEM, r.get_data(as_text=True))
+        self.assertIsNone(self.open_amend(cid))
+        # Um rascunho gravado com o item repetido (formulário mexido) também não segue para assinatura
+        self.amend_post(cid, **self.grow(cid))
+        amend = self.open_amend(cid)
+        prop = json.loads(amend["proposal_json"])
+        prop["items"][-1]["id"] = prop["items"][0]["id"]
+        self.run_sql("UPDATE fund_amendments SET proposal_json=? WHERE id=?", (json.dumps(prop), amend["id"]))
+        with self.app.test_request_context():
+            with self.assertRaises(fam.Refused) as ctx:
+                fam.apply(get_db(), amend["id"], "enviar", self.user(2), edit_rev=amend["edit_rev"])
+        self.assertEqual(ctx.exception.errors.get("items"), fam.REPEATED_ITEM)
+        self.assertEqual(self.open_amend(cid)["status"], "rascunho")
+        self.assertEqual(self.camp(cid)["goal_cents"], 4_200_000)
+
+
 class FreeEditTest(CloseBase):
     def test_title_story_and_place_change_right_away_and_stay_in_the_history(self):
         cid = self.opened_with()
@@ -553,6 +637,35 @@ class FreeEditTest(CloseBase):
         lines = [json.loads(h["lines_json"]) for h in self.query("SELECT lines_json FROM fund_changes WHERE campaign_id=? ORDER BY id", (cid,))]
         self.assertEqual(lines[0][0]["depois"], "1 foto nova")
         self.assertEqual(lines[1][0]["campo"], "Descrição das fotos")
+
+
+    def test_cover_swap_on_an_open_campaign_needs_its_description(self):
+        """A capa troca na hora com a descrição da foto nova; sem ela, a capa no ar fica como está."""
+        from test_fund_campaigns import picture
+        cid = self.opened_with()
+        old = dict(self.one("SELECT id, alt_text FROM fund_photos WHERE campaign_id=? AND role='capa'", (cid,)))
+        self.assertIn('name="alt_nova_capa"', self.html(cid, 3))
+        base = {f"alt_{old['id']}": old["alt_text"], "has_minors": "nao"}
+        r = self.post(cid, 3, base, files={"capa": [("c.jpg", picture(seed=91))]}, acao="enviar_fotos")
+        self.assertEqual(r.status_code, 422)
+        self.assertIn("Descreva a foto nova", r.get_data(as_text=True))
+        now = self.query("SELECT id, alt_text FROM fund_photos WHERE campaign_id=? AND role='capa'", (cid,))
+        self.assertEqual([dict(x) for x in now], [old])
+        r = self.post(cid, 3, dict(base, alt_nova_capa="Telhado"), files={"capa": [("c.jpg", picture(seed=91))]}, acao="enviar_fotos")
+        self.assertEqual(r.status_code, 422)          # curta demais: o erro aparece no campo da foto nova
+        self.assertIn('id="e-alt_nova_capa"', r.get_data(as_text=True))
+        self.assertEqual(self.one("SELECT id FROM fund_photos WHERE campaign_id=? AND role='capa'", (cid,))["id"], old["id"])
+        new_alt = "Telhado novo visto da rua, com as calhas já instaladas."
+        r = self.post(cid, 3, dict(base, alt_nova_capa=new_alt), files={"capa": [("c.jpg", picture(seed=91))]}, acao="enviar_fotos")
+        self.assertEqual(r.status_code, 303, r.get_data(as_text=True)[-2500:])
+        cover = self.one("SELECT id, alt_text FROM fund_photos WHERE campaign_id=? AND role='capa'", (cid,))
+        self.assertNotEqual(cover["id"], old["id"])
+        self.assertEqual(cover["alt_text"], new_alt)
+        page = self.get(self.visitor, self.page_url(cid))[1]
+        self.assertIn(cover["id"], page)
+        self.assertNotIn(old["id"], page)
+        lines = json.loads(self.query("SELECT lines_json FROM fund_changes WHERE campaign_id=? AND kind='livre' ORDER BY id DESC", (cid,))[0]["lines_json"])
+        self.assertIn({"campo": "Foto de capa", "antes": "", "depois": "Trocada"}, lines)
 
 
 # ───────── avisos e telas
