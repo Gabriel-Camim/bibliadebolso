@@ -117,11 +117,13 @@ def days_left(ends_on, today=None):
 
 # ───────── leitura (uma ida ao banco por bloco)
 def load(db, cid):
-    """A campanha com a igreja, a conta de recebimento e o que entrou (etapa 8), numa consulta. None se não existe."""
+    """A campanha com a igreja, a conta de recebimento, o que entrou (etapa 8) e quantos comprovantes publicados há (etapa
+    14), numa consulta. None se não existe."""
     import fund_give
     row = db.execute(f"""SELECT c.*, g.slug AS g_slug, g.name AS g_name, g.hidden AS g_hidden, g.owner_id AS g_owner, g.about AS g_about,
                                p.city AS g_city, p.uf AS g_uf, p.denomination AS g_denomination,
-                               a.legal_name AS acc_legal, a.cnpj AS acc_cnpj, {fund_give.TOTALS_SQL}
+                               a.legal_name AS acc_legal, a.cnpj AS acc_cnpj, {fund_give.TOTALS_SQL},
+                               (SELECT count(*) FROM fund_expenses e WHERE e.campaign_id=c.id AND e.status='publicado') AS n_expenses
                         FROM fund_campaigns c JOIN groups g ON g.id=c.group_id
                         LEFT JOIN church_profiles p ON p.group_id=c.group_id LEFT JOIN fund_accounts a ON a.group_id=c.group_id
                         WHERE c.id=?""", (fund_give.live(), fund_give.live(), cid)).fetchone()
@@ -451,6 +453,11 @@ def context(db, camp, team, user):
     indexable = camp["status"] in INDEXABLE and not camp["g_hidden"]
     image = (base + url_for("fund_page.card", cid=camp["id"])) if shown and pics["capa"] else ""
     give = give_state(db, camp, user, request.args)
+    import fund_proofs
+    proofs = fund_proofs.page_bits(db, camp, items, term) if mode_for(camp, team) == "full" else None     # etapa 14: as contas
+    note = state_note(camp, prog, term)
+    if proofs and proofs["note"]:
+        note = proofs["note"]
     band = None
     if team and camp["status"] not in INDEXABLE:
         import fund_states
@@ -460,7 +467,7 @@ def context(db, camp, team, user):
     return dict(camp=camp, team=team, user=user, items=items, pics=pics, term=term, prog=prog, left=left, until=until,
                 lead=lead, rest=rest, path=path, canonical_path=path, church_url=church_url, indexable=indexable,
                 og_image=image, ld=json_ld(camp, base + path, image, base + church_url) if indexable else None,
-                note=state_note(camp, prog, term), give=give, give_person=give_default_person(db, user) if give["can"] else None,
+                note=note, proofs=proofs, give=give, give_person=give_default_person(db, user) if give["can"] else None,
                 name_modes=give_names(), consent_text=give_consent(), can_give=give["can"], give_text=give.get("text", ""), band=band, mode=mode_for(camp, team),
                 share=share_item(camp, prog), news=updates(db, camp), shortfall=shortfall_text(camp, items),
                 cnpj=(term or {}).get("cnpj") or fund_connect.show_cnpj(camp["acc_cnpj"] or ""),

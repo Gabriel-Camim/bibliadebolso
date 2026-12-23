@@ -74,8 +74,9 @@ FINAL = ("concluida", "retirada", "cancelada")
 # who: equipe (responsável pela página ou permissão arrecadação; o dono do site não), responsavel (o dono da página, 1ª
 # assinatura), tesouraria (2ª assinatura, outra pessoa), assina (responsável ou tesouraria que assinaria agora), dono_site,
 # sistema (agendador ou o próprio site). to: o estado de chegada; "*" quando depende da política congelada.
-# stage: a etapa do plano (seção 14 da proposta) em que a ação passa a valer. Só as da etapa 6 rodam agora; as outras estão
-# na tabela para que os estados existam desde já, e apply() recusa com o código "futura".
+# stage: a etapa do plano (seção 14 da proposta) em que a ação passa a valer. Rodam as das etapas em READY_STAGES (a 6 e,
+# com a prestação de contas, concluir na 14); as outras estão na tabela para que os estados existam desde já, e apply()
+# recusa com o código "futura".
 T = namedtuple("T", "action sources to who stage label")
 TRANSITIONS = (
     T("enviar", ("rascunho",), "aguarda_responsavel", ("equipe",), 6, "Enviar para assinatura"),
@@ -98,6 +99,7 @@ TRANSITIONS = (
 )
 BY_ACTION = {t.action: t for t in TRANSITIONS}
 NOW_STAGE = 6
+READY_STAGES = (6, 14)       # as etapas cujas ações já rodam (14: concluir, com a prestação de contas, em fund_proofs)
 TEAM_ACTIONS = ("voltar_rascunho", "cancelar", "pausar", "retomar")      # o que a tela da equipe pede por /estado
 
 staff.LOG_TEXT.update({"arrecadacao_enviada": "enviou uma campanha para assinatura", "arrecadacao_volta": "voltou uma campanha para o rascunho",
@@ -575,11 +577,21 @@ def _do_retomar(db, camp, g, actor, now, info, mails):
     return "aberta"
 
 
-GUARDS = {"enviar": _guard_enviar, "assinar_responsavel": _guard_signature, "assinar_tesouraria": _guard_tesouraria,
+def _guard_concluir(db, camp, g, actor, info):
+    import fund_proofs
+    return fund_proofs.conclusion_block(db, camp)
+
+
+def _do_concluir(db, camp, g, actor, now, info, mails):
+    return "concluida"
+
+
+GUARDS = {"enviar": _guard_enviar, "concluir": _guard_concluir, "assinar_responsavel": _guard_signature, "assinar_tesouraria": _guard_tesouraria,
           "aprovar": _guard_aprovar, "devolver": _guard_devolver, "abrir": _guard_abrir, "retomar": _guard_retomar}
 EFFECTS = {"enviar": _do_enviar, "assinar_responsavel": _do_assinar_responsavel, "assinar_tesouraria": _do_assinar_tesouraria,
            "voltar_rascunho": _do_voltar, "aprovar": _do_aprovar, "devolver": _do_devolver, "abrir": _do_abrir,
-           "cancelar": _do_cancelar, "pausar": _do_pausar, "retomar": _do_retomar}
+           "cancelar": _do_cancelar, "pausar": _do_pausar, "retomar": _do_retomar,
+           "concluir": _do_concluir}
 
 
 def apply(db, cid, action, actor, now=None, **info):
@@ -588,7 +600,7 @@ def apply(db, cid, action, actor, now=None, **info):
     t = BY_ACTION.get(action)
     if t is None:
         raise Refused("estado", "Ação desconhecida.")
-    if t.stage != NOW_STAGE:
+    if t.stage not in READY_STAGES:
         raise Refused("futura", f"“{t.label}” chega na etapa {t.stage} do plano.")
     now = now or _now()
     info["now"] = now

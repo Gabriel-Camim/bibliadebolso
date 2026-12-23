@@ -188,8 +188,14 @@ def admin():
                            (SELECT count(*) FROM event_rsvps WHERE event_id=e.id) AS going
                            FROM events e JOIN users u ON u.id=e.user_id ORDER BY e.created DESC LIMIT 50""").fetchall()
     return render_template("admin_community.html", on=setting(db, "enabled", "0") == "1", reports=reports, events=events,
-                           reasons=REPORT_REASONS, bans=moderation.bans(db), ban_days=moderation.BAN_DAYS,
+                           reasons=_admin_reasons(), bans=moderation.bans(db), ban_days=moderation.BAN_DAYS,
                            beta=setting(db, "beta", "0") == "1", **beta_panel(db))
+
+
+def _admin_reasons():
+    """Os motivos para a fila do dono do site, com os do arquivo de comprovante (fund_proofs) que a comunidade não tem."""
+    import fund_proofs
+    return {**fund_proofs.REPORT_REASONS, **REPORT_REASONS}
 
 
 def beta_panel(db):

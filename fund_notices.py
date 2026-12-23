@@ -23,8 +23,11 @@ O que existe nesta etapa
 Etapa 11 (fund_talk): campanha_oracao agrupado por campanha e dia para a equipe (prayed), campanha_comentario e
 campanha_comentario_aprovar para a equipe, campanha_mencao para quem foi mencionado num comentário.
 
+Etapa 14 (fund_proofs): campanha_contas agrupado por campanha e dia para quem contribuiu, campanha_contas_prazo para a
+tesouraria (15 e 3 dias antes, no dia e atrasada).
+
 O que fica para depois (PENDING, abaixo): novidade com "avisar" (não há novidades ainda: fund_page.updates() devolve
-lista vazia), contas e prazos, encerramento, aditivo, pausa automática, suspensão e retirada.
+lista vazia), encerramento, aditivo, pausa automática, suspensão e retirada.
 """
 import time
 from datetime import timedelta
@@ -48,8 +51,6 @@ SOURCES = ("marcou", "doou", "orou")
 PENDING = {
     "campanha_novidade": (10, "novidade com “avisar”, no máximo update_notify_per_week por semana, para quem acompanha. "
                               "Falta a tela de novidades (fund_page.updates() ainda devolve lista vazia)."),
-    "campanha_contas": (14, "comprovantes publicados, agrupados por dia, para quem contribuiu"),
-    "campanha_contas_prazo": (14, "15 e 3 dias antes, no dia e atrasada, para a tesouraria"),
     "campanha_pausa_auto": (16, "pausa automática (Stripe, denúncias, contas), para a equipe e o dono do site"),
     "campanha_suspensa": (16, "suspensão pelo dono do site, para a equipe"),
     "campanha_retirada": (16, "retirada pelo dono do site, para a equipe"),
@@ -78,6 +79,10 @@ TEXT = {
     "campanha_comentario": "{who} comentou na campanha {camp}.",
     "campanha_comentario_aprovar": "{who} comentou na campanha {camp}. O comentário espera a aprovação da igreja.",
     "campanha_mencao": "{who} mencionou você num comentário da campanha {camp}.",
+    # etapa 14: prestação de contas (fund_proofs). campanha_contas é uma linha por campanha por dia; campanha_contas_prazo
+    # muda com o momento (a chave do fund_notice_log, em ALT) e leva o que ainda está sem comprovante.
+    "campanha_contas": "{a_church} publicou comprovantes da campanha {camp}.",
+    "campanha_contas_prazo": "Falta apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
     # etapa 9 (o texto é o mesmo de friends.KIND_TEXT, agora com a frase inteira)
     "campanha_reembolso_pedido": "Um pedido de reembolso chegou na campanha {camp}.",
     "campanha_contestacao": "Uma contribuição com cartão foi contestada na campanha {camp}.",
@@ -96,6 +101,11 @@ ALT = {
     ("campanha_comentario", "sem_nome"): "Há um comentário novo na campanha {camp}.",
     ("campanha_comentario_aprovar", "sem_nome"): "Um comentário na campanha {camp} espera a aprovação da igreja.",
     ("campanha_mencao", "sem_nome"): "Mencionaram você num comentário da campanha {camp}.",
+    ("campanha_contas_prazo", "contas15"): "Faltam 15 dias para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
+    ("campanha_contas_prazo", "contas3"): "Faltam 3 dias para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
+    ("campanha_contas_prazo", "contas0"): "Hoje é o último dia para apresentar os comprovantes da campanha {camp} ({amount} sem comprovante).",
+    ("campanha_contas_prazo", "contas_atrasada"): "As contas da campanha {camp} estão atrasadas: {amount} sem comprovante. "
+                                                  "Sem elas, a igreja não envia campanha nova.",
 }
 TALK_KINDS = ("campanha_comentario", "campanha_comentario_aprovar", "campanha_mencao")
 TREASURY_KINDS = ("campanha_contribuicoes", "campanha_reembolso_pedido", "campanha_contestacao")
@@ -104,7 +114,7 @@ TEAM_KINDS = ("campanha_assinada", "campanha_assinada_analise", "campanha_analis
 ICON = {"campanha_contestacao": "shield", "campanha_reembolso_pedido": "shield", "campanha_reembolso": "shield",
         "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
         "campanha_contribuicoes": "heart", "campanha_reta_final": "clock", "campanha_comentario": "chat",
-        "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat"}
+        "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat", "campanha_contas": "check", "campanha_contas_prazo": "clock"}
 
 
 def init(db):
@@ -468,6 +478,8 @@ def parts(n):
     values["others"] = (f"{people - 1:,}".replace(",", "."), False)
     values["people"] = (f"{people:,}".replace(",", "."), False)
     template = _template(kind, bool(n.get("name")), people)
+    if kind == "campanha_contas_prazo":
+        template = ALT.get((kind, n.get("digest_key")), template)
     out = []
     for chunk in _split(template):
         if chunk.startswith("{") and chunk.endswith("}"):
@@ -511,6 +523,10 @@ def href(n):
         return url_for("friends.notifications_page")
     if kind in ("campanha_assinar", "campanha_confirmar"):
         return url_for("fund_states.sign_page", cid=ref)
+    if kind == "campanha_contas_prazo":
+        return url_for("fund_proofs.team_page", cid=ref)
+    if kind == "campanha_contas":
+        return url_for("fund_proofs.page", cid=ref)
     if kind in TREASURY_KINDS:
         return url_for("fund_refunds.treasury", cid=ref)
     if kind in TEAM_KINDS:
@@ -538,6 +554,10 @@ def link_text(n):
         return "ver as contribuições"
     if kind == "campanha_oracao":
         return "ver as orações"
+    if kind == "campanha_contas":
+        return "ver as contas"
+    if kind == "campanha_contas_prazo":
+        return "enviar os comprovantes"
     if kind == "campanha_comentario_aprovar":
         return "aprovar"
     if kind in TALK_KINDS:

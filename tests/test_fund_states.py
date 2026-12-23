@@ -117,7 +117,7 @@ class TableTest(StatesBase):
             self.assertTrue(t.to == "*" or t.to in fst.STATES, t.action)
             for who in t.who:
                 self.assertIn(who, ACTOR, t.action)
-            if t.stage == fst.NOW_STAGE:
+            if t.stage in fst.READY_STAGES:
                 self.assertIn(t.action, fst.EFFECTS, t.action)
             else:
                 self.assertGreater(t.stage, fst.NOW_STAGE)
@@ -127,7 +127,7 @@ class TableTest(StatesBase):
     def test_every_transition_refused_outside_its_states(self):
         cid = self.sent()
         for t in fst.TRANSITIONS:
-            if t.stage != fst.NOW_STAGE:
+            if t.stage not in fst.READY_STAGES:
                 continue
             for state in fst.STATES:
                 if state in t.sources:
@@ -142,7 +142,7 @@ class TableTest(StatesBase):
     def test_every_transition_refused_for_the_wrong_person(self):
         cid = self.sent()
         for t in fst.TRANSITIONS:
-            if t.stage != fst.NOW_STAGE:
+            if t.stage not in fst.READY_STAGES:
                 continue
             outsiders = {OUTSIDER[w] for w in t.who} - {ACTOR[w] for w in t.who}
             for uid in outsiders:
@@ -161,8 +161,8 @@ class TableTest(StatesBase):
 
     def test_future_transitions_are_listed_but_refused(self):
         cid = self.sent()
-        future = [t for t in fst.TRANSITIONS if t.stage != fst.NOW_STAGE]
-        self.assertEqual({t.action for t in future}, {"pausa_automatica", "encerrar", "concluir", "suspender", "liberar", "retirar"})
+        future = [t for t in fst.TRANSITIONS if t.stage not in fst.READY_STAGES]
+        self.assertEqual({t.action for t in future}, {"pausa_automatica", "encerrar", "suspender", "liberar", "retirar"})
         for t in future:
             self.run_sql("UPDATE fund_campaigns SET status=? WHERE id=?", (t.sources[0], cid))
             with self.assertRaises(fst.Refused) as ctx:

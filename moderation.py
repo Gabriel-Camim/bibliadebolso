@@ -20,7 +20,8 @@ AUTO_HIDE = 3
 BAN_DAYS = {"1": "1 dia", "7": "7 dias", "30": "30 dias", "0": "Sem prazo"}
 # o que cada tipo de denúncia oculta: tabela e coluna de autor
 TARGETS = {"post": ("posts", "user_id"), "comment": ("post_comments", "user_id"), "reflexao": ("daily_reflections", "user_id"), "story": ("stories", "user_id"),
-           "oracao_campanha": ("fund_prayers", "user_id")}          # oração escrita na página de uma campanha (fund_talk)
+           "oracao_campanha": ("fund_prayers", "user_id"),          # oração escrita na página de uma campanha (fund_talk)
+           "comprovante_campanha": ("fund_expenses", "created_by")}  # arquivo de um comprovante da prestação de contas (fund_proofs)
 GROUP_KINDS = ("post", "comment", "oracao_campanha")              # o que a equipe da página decide
 # o que uma pessoa suspensa ainda pode fazer
 _FREE = {"social.flag", "friends.block", "social.mute", "friends.age_page", "friends.notifications_page", "events.flag",
@@ -92,6 +93,8 @@ def group_of(db, kind, target_id):
         row = db.execute("SELECT p.group_id FROM post_comments c JOIN posts p ON p.id=c.post_id WHERE c.id=?", (target_id,)).fetchone()
     elif kind == "oracao_campanha":
         row = db.execute("SELECT c.group_id FROM fund_prayers p JOIN fund_campaigns c ON c.id=p.campaign_id WHERE p.id=?", (target_id,)).fetchone()
+    elif kind == "comprovante_campanha":
+        row = db.execute("SELECT group_id FROM fund_expenses WHERE id=?", (target_id,)).fetchone()
     else:
         return None
     return row[0] if row else None
@@ -296,6 +299,9 @@ def admin_reports(db):
             import fund_talk
             row = db.execute("SELECT substr(body,1,200) FROM fund_prayers WHERE id=?", (r["target_id"],)).fetchone()
             snippet, link = (row[0] if row else ""), (fund_talk.report_link(db, r["kind"], r["target_id"]) or "")
+        elif r["kind"] == "comprovante_campanha":
+            import fund_proofs
+            snippet, link = fund_proofs.report_snippet(db, r["target_id"])
         elif r["kind"] == "reflexao":
             row = db.execute("SELECT substr(body,1,200) FROM daily_reflections WHERE id=?", (r["target_id"],)).fetchone()
             snippet = row[0] if row else ""
