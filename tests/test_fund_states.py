@@ -297,6 +297,101 @@ class FreezeTest(StatesBase):
         self.assertIn(("ana@example.invalid", "A campanha Telhado novo do templo abriu"), self.subjects())
 
 
+    # ── corrida entre a conferência e o congelamento (outra pessoa grava o rascunho no mesmo instante)
+    def _racing_guard(self, action, write):
+        """Troca a conferência de `action` por uma que, logo depois de conferir, tenta gravar por outra conexão."""
+        real, seen = fst.GUARDS[action], []
+
+        def racing(db, camp, g, actor, info):
+            out = real(db, camp, g, actor, info)
+            if not seen:
+                con = sqlite3.connect(self.app.config["DATABASE"], timeout=0)
+                try:
+                    with con:
+                        write(con)
+                    seen.append("gravou")
+                except sqlite3.OperationalError:
+                    seen.append("esperou a trava")
+                finally:
+                    con.close()
+            return out
+        return racing, seen
+
+    def test_save_racing_the_send_cannot_slip_between_check_and_freeze(self):
+        """A gravação concorrente espera a trava do envio: o que é congelado é exatamente o que está no banco."""
+        from unittest.mock import patch
+        self.ready_church()
+        cid = self.new_draft()
+        self.fill_all(cid)
+        end = (fcamp.today() + timedelta(days=90)).isoformat()
+        racing, seen = self._racing_guard("enviar", lambda con: con.execute(
+            "UPDATE fund_campaigns SET goal_cents=5000000, ends_on=?, edit_rev=edit_rev+1 WHERE id=? AND status='rascunho'", (end, cid)))
+        with patch.dict(fst.GUARDS, {"enviar": racing}):
+            self.assertEqual(self.send(cid).status_code, 303)
+        self.assertEqual(seen, ["esperou a trava"])
+        row = self.camp(cid)
+        snap = json.loads(self.frozen(cid)["snapshot_json"])["campanha"]
+        self.assertEqual(row["status"], "aguarda_responsavel")
+        self.assertEqual((snap["meta_centavos"], snap["fim"]), (row["goal_cents"], row["ends_on"]))
+        self.assertEqual(row["goal_cents"], 4_200_000)
+        with self.app.app_context():
+            db = get_db()
+            camp = fcamp.campaign(db, cid)
+            self.assertFalse(fst.changed(db, camp, fst.current_revision(db, camp)))
+
+    def test_write_that_slips_past_the_check_refuses_the_send(self):
+        """Se uma gravação chegasse entre a conferência e a troca de estado, a troca exige o edit_rev lido e recusa o envio."""
+        from unittest.mock import patch
+        self.ready_church()
+        cid = self.new_draft()
+        self.fill_all(cid)
+        before = self.camp(cid)
+        real = fst.GUARDS["enviar"]
+
+        def slipped(db, camp, g, actor, info):     # a mesma conexão grava: nenhuma trava a separa da conferência
+            out = real(db, camp, g, actor, info)
+            db.execute("UPDATE fund_campaigns SET goal_cents=5000000, edit_rev=edit_rev+1 WHERE id=?", (cid,))
+            return out
+
+        with patch.dict(fst.GUARDS, {"enviar": slipped}):
+            r = self.send(cid)
+        self.assertEqual(r.status_code, 303)
+        self.assertIn("Outra pessoa mudou a campanha no mesmo instante", self.html(cid, 7))
+        row = self.camp(cid)
+        self.assertEqual((row["status"], row["revision"], row["edit_rev"], row["goal_cents"]), ("rascunho", 0, before["edit_rev"], 4_200_000))
+        self.assertIsNone(self.one("SELECT * FROM fund_revisions WHERE campaign_id=?", (cid,)))
+
+    def test_signature_racing_a_content_change_does_not_count(self):
+        """O conteúdo muda (fora do assistente) entre a conferência da tela e a assinatura: sob a trava, a assinatura não vale."""
+        from unittest.mock import patch
+        cid = self.sent()
+        real = fs.sign
+
+        def late(db, *a, **kw):
+            row = real(db, *a, **kw)
+            con = sqlite3.connect(self.app.config["DATABASE"], timeout=0)
+            with con:
+                con.execute("UPDATE fund_campaigns SET summary=? WHERE id=?", ("Outro resumo, que ninguém assinou, para a campanha.", cid))
+            con.close()
+            return row
+
+        with patch.object(fs, "sign", late):
+            r = self.sign(cid, self.ana, "Ana Maria Souza", CPF)
+        self.assertIn("/assinaturas/", r.headers["Location"])
+        self.assertEqual(self.camp(cid)["status"], "aguarda_responsavel")
+        self.assertIsNone(self.frozen(cid)["sig1_id"])
+
+    def test_approval_refuses_content_that_is_not_the_signed_one(self):
+        cid = self.sent()
+        self.sign_both(cid)
+        self.assertEqual(self.camp(cid)["status"], "em_analise")
+        self.run_sql("UPDATE fund_campaigns SET summary=? WHERE id=?", ("Outro resumo, que ninguém assinou, para a campanha.", cid))
+        with self.assertRaises(fst.Refused) as no:
+            self.apply(cid, "aprovar", 1, revision=self.camp(cid)["revision"])
+        self.assertIn("não é mais o que foi assinado", no.exception.text)
+        self.assertEqual(self.camp(cid)["status"], "em_analise")
+
+
 class SignTest(StatesBase):
     def test_signers_and_mails(self):
         cid = self.sent()

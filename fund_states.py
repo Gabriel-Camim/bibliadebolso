@@ -487,6 +487,8 @@ def _guard_signature(db, camp, g, actor, info):
     sig = info.get("signature")
     if not sig or sig["campaign_id"] != camp["id"] or sig["revision"] != camp["revision"] or sig["user_id"] != actor["id"]:
         return "A assinatura não é desta revisão da campanha."
+    if changed(db, camp, current_revision(db, camp)):     # conferido sob a trava: a assinatura vale só para o conteúdo congelado
+        return "A campanha mudou depois do envio. A assinatura não vale para o texto novo."
     return ""
 
 
@@ -531,6 +533,8 @@ def _do_voltar(db, camp, g, actor, now, info, mails):
 def _guard_aprovar(db, camp, g, actor, info):
     if info.get("revision") != camp["revision"]:
         return "A campanha mudou depois que você abriu. Confira de novo antes de decidir."
+    if changed(db, camp, current_revision(db, camp)):
+        return "O conteúdo da campanha não é mais o que foi assinado. Devolva para a igreja enviar de novo."
     end = fcamp.parse_date(camp["ends_on"])
     if isinstance(end, date) and end < fcamp.today():
         return "O prazo da campanha já passou. Devolva para a igreja escolher outra data."
@@ -744,30 +748,38 @@ def apply(db, cid, action, actor, now=None, **info):
         raise Refused("futura", f"“{t.label}” chega na etapa {t.stage} do plano.")
     now = now or _now()
     info["now"] = now
-    camp = fcamp.campaign(db, cid)
-    if camp is None:
-        raise Refused("estado", "Campanha não encontrada.")
-    g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
-    if g is None:
-        raise Refused("estado", "A página da igreja não existe mais.")
-    if camp["status"] not in t.sources:
-        raise Refused("estado", f"A campanha está “{label(camp['status']).lower()}”: “{t.label.lower()}” não vale agora.")
-    if not allowed(db, t.who, camp, g, actor):
-        raise Refused("quem", "Você não pode fazer isso nesta campanha.")
-    if "church" not in info:
-        info["church"] = fcamp.church_of(db, camp["group_id"])[1]
-    guard = GUARDS.get(action)
-    problem = guard(db, camp, g, actor, info) if guard else ""
-    if problem:
-        raise Refused("condicao", problem)
+    # A trava de escrita vem antes de ler e conferir (como em fund_amend.apply): uma gravação do rascunho, uma assinatura
+    # ou uma decisão da análise não entra entre a conferência e o congelamento; o que é conferido é o que é congelado.
+    own = not db.in_transaction
+    if own:
+        db.execute("BEGIN IMMEDIATE")
     mails = []
     try:
+        camp = fcamp.campaign(db, cid)
+        if camp is None:
+            raise Refused("estado", "Campanha não encontrada.")
+        g = db.execute("SELECT * FROM groups WHERE id=?", (camp["group_id"],)).fetchone()
+        if g is None:
+            raise Refused("estado", "A página da igreja não existe mais.")
+        if camp["status"] not in t.sources:
+            raise Refused("estado", f"A campanha está “{label(camp['status']).lower()}”: “{t.label.lower()}” não vale agora.")
+        if not allowed(db, t.who, camp, g, actor):
+            raise Refused("quem", "Você não pode fazer isso nesta campanha.")
+        info["church"] = fcamp.church_of(db, camp["group_id"])[1]       # lido sob a trava, não o que a tela tinha
+        guard = GUARDS.get(action)
+        problem = guard(db, camp, g, actor, info) if guard else ""
+        if problem:
+            raise Refused("condicao", problem)
         with db:
-            if not db.in_transaction:
-                db.execute("BEGIN IMMEDIATE")
             target = _transition(db, camp, g, action, actor, now, info, mails)
     except sqlite3.IntegrityError:          # dois envios ao mesmo tempo disputaram a mesma revisão
+        if own and db.in_transaction:
+            db.rollback()
         raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
+    except BaseException:
+        if own and db.in_transaction:
+            db.rollback()
+        raise
     _send(db, camp["id"], mails, actor, info)
     if camp["status"] == "aberta" and target != "aberta":     # pausar, suspender, encerrar, retirar: expira as sessões abertas
         import fund_give
@@ -777,10 +789,12 @@ def apply(db, cid, action, actor, now=None, **info):
 
 def _transition(db, camp, g, action, actor, now, info, mails):
     """Efeito da ação, troca de estado (só se o estado ainda for o lido) e registro. Roda dentro da transação de quem chama."""
-    before, rev_before = camp["status"], camp["revision"]
+    before, rev_before, edit_before = camp["status"], camp["revision"], camp["edit_rev"]
     target = EFFECTS[action](db, camp, g, actor, now, info, mails)
-    cur = db.execute("""UPDATE fund_campaigns SET status=?, prev_status=?, status_at=?, updated=? WHERE id=? AND status=? AND revision=?""",
-                     (target, before, now, now, camp["id"], before, camp["revision"] if action == "enviar" else rev_before))
+    # Estado, revisão e edit_rev lidos: se o rascunho mudou depois da leitura, nada do que foi congelado vale.
+    cur = db.execute("""UPDATE fund_campaigns SET status=?, prev_status=?, status_at=?, updated=? WHERE id=? AND status=? AND revision=?
+                        AND edit_rev=?""",
+                     (target, before, now, now, camp["id"], before, camp["revision"] if action == "enviar" else rev_before, edit_before))
     if cur.rowcount != 1:
         raise Refused("corrida", "Outra pessoa mudou a campanha no mesmo instante. Confira e tente de novo.")
     fundraising.audit(db, actor, f"campanha_{action}", {"de": before, "para": target, "revisao": camp["revision"],

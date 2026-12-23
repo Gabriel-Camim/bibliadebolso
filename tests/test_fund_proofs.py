@@ -166,6 +166,21 @@ class WhoSendsTest(ProofBase):
         self.send_proof(cid, nonce="envio-1")
         self.assertEqual(len(self.expenses(cid)), n + 1)
 
+    def test_files_past_the_general_ceiling_reach_the_form(self):
+        """O teto geral do site é 1 MB; a tela dos comprovantes aceita o que read_file aceita (PDF até 5 MB, foto até 15 MB)."""
+        cid = self.opened()
+        self.paid(cid)
+        big = PDF + b"0" * (3 * 1024 * 1024)                       # ~3 MB: passa do teto geral e chega ao formulário
+        self.send_proof(cid, raw=big, name="nota-grande.pdf")
+        e = self.expenses(cid)[-1]
+        self.assertEqual(self.one("SELECT length(data) AS n FROM fund_files WHERE id=?", (e["file_id"],))["n"], len(big))
+        # PDF de 6 MB: quem recusa é a regra do comprovante, com a frase dela, não o servidor
+        html = self.send_proof(cid, raw=PDF + b"0" * (6 * 1024 * 1024), name="nota.pdf", expect=400).get_data(as_text=True)
+        self.assertIn("O PDF passa de 5 MB", html)
+        # acima do teto da rota (15 MB e a folga do formulário): recusado antes de ler
+        self.send_proof(cid, raw=PDF + b"0" * (fpr.IMAGE_MAX + 128 * 1024), name="nota.pdf", expect=413)
+        self.assertEqual(len(self.expenses(cid)), 1)
+
     def test_step_five_cleanup_keeps_the_proof_files(self):
         cid = self.opened()
         self.paid(cid)
