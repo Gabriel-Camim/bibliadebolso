@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% from "_fund_sign_ui.html" import icon as fsi, field_error, invalid %}
-{% block title %}Pedir a liberação · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block title %}Pedir a liberação · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
 {% set status = acc.status if acc else '' %}
 {% block content %}
 <div class="fs">
   <header class="fs-head">
-    <a class="fs-crumb" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}">{{ fsi('back', 18) }}Antes de começar</a>
-    <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação de {{ g.name }}</span></p>
+    <a class="fs-crumb" href="{{ url_for('fund_connect.church_home', slug=grp.slug) }}">{{ fsi('back', 18) }}Antes de começar</a>
+    <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação de {{ grp.name }}</span></p>
     <h1>{{ 'Corrigir o pedido' if status in ('pendente', 'recusada') else 'Pedir a liberação' }}</h1>
     <p class="lede">A Bíblia de Bolso confere os dados antes de a igreja receber. Não pedimos documentos nem conta bancária aqui: eles vão direto para a Stripe depois.</p>
   </header>
@@ -21,7 +21,7 @@
   {% elif not signed_ok %}
     <div class="fs-note warn">{{ fsi('alert') }}<div><b>Primeiro, o termo de adesão.</b>
       <p>{% if adh.current %}O pedido de liberação vem depois do termo de adesão assinado.{% else %}A Bíblia de Bolso ainda não publicou o termo de adesão.{% endif %}</p>
-      {% if adh.current %}<p><a class="fs-btn sm" href="{{ url_for('fund_sign.adhesion', slug=g.slug) }}">Ler e assinar o termo</a></p>{% endif %}</div></div>
+      {% if adh.current %}<p><a class="fs-btn sm" href="{{ url_for('fund_sign.adhesion', slug=grp.slug) }}">Ler e assinar o termo</a></p>{% endif %}</div></div>
   {% elif not age_ok %}
     <div class="fs-note warn">{{ fsi('clock') }}<div><b>A página ainda é nova.</b>
       <p>A página precisa existir há pelo menos {{ pol.church_min_age_days }} dias. Você pode pedir a partir de {{ since_text }}.</p></div></div>
@@ -62,7 +62,7 @@
     <div class="fs-sign">
       <p>Depois de liberada, a igreja cadastra a conta de recebimento na Stripe{% if pol.mode == 'aberto' %} (no modo aberto, já pode cadastrar enquanto a análise corre){% endif %}.</p>
       <div class="fs-btns"><button class="fs-btn">{{ 'Enviar a correção' if status == 'pendente' else ('Enviar de novo' if status == 'recusada' else 'Enviar o pedido') }}</button>
-        <a class="fs-link" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}">Voltar sem enviar</a></div>
+        <a class="fs-link" href="{{ url_for('fund_connect.church_home', slug=grp.slug) }}">Voltar sem enviar</a></div>
     </div>
   </form>
   {% endif %}

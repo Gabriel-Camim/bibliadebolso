@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_fund_wizard_ui.html" import ico, err, inv, crop, share_card, mini_card, page %}
 {% from "_fund_states_ui.html" import panel as state_panel %}
-{% block title %}{{ step_name[step] }} · Nova campanha · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block title %}{{ step_name[step] }} · Nova campanha · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_wizard.css') }}">{% if st %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_states.css') }}">{% endif %}
 {% if step == 6 %}<link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre/maplibre-gl.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='events.css') }}">{% endif %}
 <meta name="robots" content="noindex">{% endblock %}
@@ -12,7 +12,7 @@
 {% set pending = steps | map('first') | reject('equalto', step) | select('in', state | dictsort | selectattr(1, 'equalto', 'erro') | map('first') | list) | list %}
 <div class="fw" data-fw data-cid="{{ camp.id }}" data-step="{{ step }}" data-rev="{{ camp.edit_rev }}">
   <div class="fw-top">
-    <a href="{{ url_for('fund_connect.church_home', slug=g.slug) }}#campanhas">{{ ico('back', 18) }}{{ g.name }}</a>
+    <a href="{{ url_for('fund_connect.church_home', slug=grp.slug) }}#campanhas">{{ ico('back', 18) }}{{ grp.name }}</a>
     <div class="fw-row">
       {% if saved %}<span class="fw-saved" role="status">{{ ico('check', 16) }}{{ saved }}</span>{% endif %}
       {% if step < 7 %}<button class="fw-btn sec sm" form="fw-form" name="acao" value="sair">Salvar e sair</button>{% endif %}
@@ -75,7 +75,7 @@
         {% endfor %}</ul>
         {% if waiting_resp and not is_resp %}
         <div class="fw-note warn">{{ ico('alert') }}<div><p><b>Falta: {{ waiting_resp | map(attribute='title') | map('lower') | join('; ') }}.</b> Só {{ resp_name or 'o responsável' }}, responsável pela página, pode resolver.</p>
-          {% if can_remind %}<div><button class="fw-btn sec sm" formaction="{{ url_for('fund_connect.church_remind', slug=g.slug) }}" name="volta" value="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=1) }}">Avisar {{ owner_first }}</button></div>
+          {% if can_remind %}<div><button class="fw-btn sec sm" formaction="{{ url_for('fund_connect.church_remind', slug=grp.slug) }}" name="volta" value="{{ url_for('fund_campaigns.step', cid=camp.id, etapa=1) }}">Avisar {{ owner_first }}</button></div>
           {% else %}<p class="help">{{ owner_first }} já foi lembrado nas últimas 24 horas.</p>{% endif %}</div></div>
         {% elif missing and missing | selectattr(0, 'equalto', 1) | list %}
         <p class="fw-note">{{ ico('info') }}<span>Pode seguir com o rascunho. O que falta aqui só é preciso para enviar a campanha para assinatura.</span></p>
@@ -95,7 +95,7 @@
           <textarea name="summary" maxlength="{{ limits.summary[1] }}" style="min-height:5rem" data-count="s-c" data-live-src="summary"{{ inv(errors, 'summary', 's-h') }}>{{ v.summary }}</textarea>
           <span class="fw-count" id="s-c" data-max="{{ limits.summary[1] }}">{{ v.summary|length }} de {{ limits.summary[1] }}</span>
           <span class="help" id="s-h">Aparece embaixo do título e no compartilhamento. Exemplo: “A chuva de outubro abriu goteiras sobre a nave. Vamos trocar telhas e calhas antes de março.”</span>{{ err(errors, 'summary') }}</label>
-        <div class="fw-stack" style="--gap:.5rem"><p class="fw-lbl">Como aparece no WhatsApp</p>{{ share_card(v, g, pics) }}
+        <div class="fw-stack" style="--gap:.5rem"><p class="fw-lbl">Como aparece no WhatsApp</p>{{ share_card(v, grp, pics) }}
           {% if not pics.capa %}<p class="help">A foto entra na etapa 3.</p>{% endif %}</div>
       </section>
 
@@ -320,7 +320,7 @@
         <p>{{ resp_name or 'O responsável pela página' }}, responsável pela página{% if cosigner %}, e depois {% if treasurers %}{{ treasurers|join(' ou ') }}, da tesouraria{% else %}alguém da equipe com a permissão Tesouraria{% endif %}{% endif %}. {{ 'Os dois recebem' if cosigner else 'O responsável recebe' }} aviso por e-mail quando for a vez de assinar.</p>
       </section>
       <section class="fw-blk" aria-labelledby="h-pv"><h2 id="h-pv">Como a página vai ficar</h2>
-        <div class="fw-box flat">{{ page(v, g, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
+        <div class="fw-box flat">{{ page(v, grp, c, items, pics, tot, money, show_date, category_name, proof_until) }}</div>
         <a class="fw-btn sec" href="{{ url_for('fund_campaigns.preview', cid=camp.id) }}">{{ ico('eye', 18) }}Ver a página inteira como vai ficar</a>
       </section>
 {% endif %}

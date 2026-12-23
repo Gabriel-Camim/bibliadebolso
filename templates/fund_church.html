@@ -1,18 +1,18 @@
 {% extends "base.html" %}
 {% from "_fund_sign_ui.html" import icon as fsi %}
-{% block title %}Arrecadação · {{ g.name }} · bibliadebolso.com{% endblock %}
+{% block title %}Arrecadação · {{ grp.name }} · bibliadebolso.com{% endblock %}
 {% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='fund_sign.css') }}"><meta name="robots" content="noindex">{% endblock %}
 {% set waiting_resp = items | selectattr('ok', 'equalto', false) | selectattr('who', 'equalto', 'responsavel') | rejectattr('blocked') | list %}
 {% block content %}
 <div class="fs">
   <header class="fs-head">
-    <a class="fs-crumb" href="{{ url_for('social.group', slug=g.slug) }}">{{ fsi('back', 18) }}{{ g.name }}</a>
+    <a class="fs-crumb" href="{{ url_for('social.group', slug=grp.slug) }}">{{ fsi('back', 18) }}{{ grp.name }}</a>
     {% if admin_view %}<p class="fs-note warn">{{ fsi('lock') }}<span>Você vê esta tela como dono do site, para conferir. Só o responsável pela página pede a liberação e cadastra a conta, e só a equipe da igreja cria campanhas.</span></p>{% endif %}
     {% if not module_open %}<p class="fs-note">{{ fsi('lock') }}<span>A arrecadação está desligada no site. Esta tela não aparece para o público.</span></p>{% endif %}
     {% if payout_failed %}<p class="fs-note bad" role="note">{{ fsi('alert') }}<span>O saque de {{ money(payout_failed.amount_cents) }} para a conta bancária falhou. Confira os dados bancários na Stripe. O dinheiro volta para o saldo da igreja na Stripe e sai no próximo saque.</span></p>{% endif %}
     <p class="fs-ctx">{{ fsi('shield') }}<span>Arrecadação</span></p>
     <h1>Antes de começar</h1>
-    <p class="lede">O que {{ g.name }} precisa ter para abrir campanhas e receber contribuições. Cada item diz quem resolve.</p>
+    <p class="lede">O que {{ grp.name }} precisa ter para abrir campanhas e receber contribuições. Cada item diz quem resolve.</p>
     <div class="fs-meter">
       <p><b>{{ done }} de {{ items|length }}</b> prontos</p>
       <div class="fs-bar" aria-hidden="true">{% for i in items %}<i{% if i.ok %} class="d"{% endif %}></i>{% endfor %}</div>
@@ -42,7 +42,7 @@
     <p class="fs-note ok" role="status">{{ fsi('check') }}<span>Tudo pronto. As contribuições vão direto para a conta da igreja na Stripe.</span></p>
     {% elif not is_resp and not admin_view and waiting_resp %}
     <div class="fs-note warn">{{ fsi('alert') }}<div><p><b>Falta: {{ waiting_resp | map(attribute='title') | map('lower') | join('; ') }}.</b> Só {{ resp_name }}, responsável pela página, pode resolver.</p>
-      {% if can_remind %}<form method="post" action="{{ url_for('fund_connect.church_remind', slug=g.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn sec sm">Avisar {{ resp_name }} por e-mail</button></form>
+      {% if can_remind %}<form method="post" action="{{ url_for('fund_connect.church_remind', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn sec sm">Avisar {{ resp_name }} por e-mail</button></form>
       {% else %}<p class="help">{{ resp_name }} já foi lembrado nas últimas 24 horas.</p>{% endif %}</div></div>
     {% endif %}
   </section>
@@ -63,7 +63,7 @@
       {% endfor %}</ul>
     {% else %}<p class="help">Nenhuma campanha ainda.</p>{% endif %}
     {% if draft_block %}<p class="fs-note warn">{{ fsi('alert') }}<span>{{ draft_block }}</span></p>
-    {% else %}<form method="post" action="{{ url_for('fund_campaigns.new', slug=g.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn">Começar uma campanha</button></form>{% endif %}
+    {% else %}<form method="post" action="{{ url_for('fund_campaigns.new', slug=grp.slug) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="fs-btn">Começar uma campanha</button></form>{% endif %}
   </section>
   {% endif %}
 

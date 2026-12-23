@@ -670,6 +670,19 @@ class ChurchHomeTest(WizardBase):
         self.staff(3, perms=("tesouraria",))
         self.assertNotIn("Começar uma campanha", self.beto.get(self.home).get_data(as_text=True))
 
+    def test_fund_screens_keep_the_signed_in_header_and_show_the_church(self):
+        """A igreja ia para o modelo com o nome g e escondia o g do Flask: o topo mostrava "Entrar" para quem já
+        tinha entrado, e o nome da igreja sumia da prévia e do cartão de compartilhamento."""
+        name = self.one("SELECT name FROM groups WHERE id=?", (self.gid,))["name"]
+        cid = self.new_draft()
+        self.post(cid, 2, {"title": "Telhado novo do templo"})
+        for path in (self.home, self.home + "/adesao", self.surl(cid, 1), self.surl(cid, 2), f"/campanhas/{cid}/previa"):
+            html = self.ana.get(path).get_data(as_text=True)
+            self.assertIn('aria-label="Minha conta, Ana"', html, path)
+            self.assertNotIn(">Entrar</", html, path)
+        self.assertIn(f"{name} · ", self.ana.get(self.surl(cid, 2)).get_data(as_text=True))
+        self.assertIn(name, self.ana.get(f"/campanhas/{cid}/previa").get_data(as_text=True).split("fw-share")[-1])
+
     def test_team_reminds_the_responsible_from_step_one(self):
         self.publish_adhesion()
         cid = self.new_draft()

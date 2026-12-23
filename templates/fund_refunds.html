@@ -15,7 +15,7 @@
   A tarifa do meio de pagamento, em geral, a Stripe não devolve à igreja. O valor volta para o mesmo Pix ou cartão de quem pagou.</p>{% endmacro %}
 {% block content %}
 <div class="fp fr">
-  <a class="fp-crumb" href="{{ url_for('fund_connect.church_home', slug=g.slug) }}#campanhas">{{ ico('back') }}Campanhas da {{ g.name }}</a>
+  <a class="fp-crumb" href="{{ url_for('fund_connect.church_home', slug=grp.slug) }}#campanhas">{{ ico('back') }}Campanhas da {{ grp.name }}</a>
   <header class="fr-head">
     <h1>{{ camp.title }}</h1>
     <p class="help">Contribuições e reembolsos. Só a tesouraria vê esta tela. O e-mail de quem contribuiu nunca aparece aqui.
