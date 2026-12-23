@@ -91,6 +91,8 @@ TEXT = {
     "arrecadacao_liberada": "{a_church} foi liberada para arrecadar. Falta assinar o termo e cadastrar a conta na Stripe, se ainda não fez.",
     "arrecadacao_recusada": "A Bíblia de Bolso não aprovou a liberação {of_church}. O motivo está na página da arrecadação.",
     "arrecadacao_stripe": "A Stripe pede dados {of_church} para continuar recebendo.",
+    # etapa 15 (fund_recon): saque para o banco com falha, para a tesouraria; ref é o grupo
+    "arrecadacao_saque": "Um saque {of_church} para a conta bancária falhou. Confira os dados bancários na Stripe.",
 }
 # Os textos de campanha_oracao por número de pessoas e os textos sem nome de quem fez (conta apagada).
 ALT = {
@@ -112,7 +114,7 @@ TREASURY_KINDS = ("campanha_contribuicoes", "campanha_reembolso_pedido", "campan
 TEAM_KINDS = ("campanha_assinada", "campanha_assinada_analise", "campanha_analise_ok", "campanha_analise_ajuste",
               "campanha_marco_25", "campanha_marco_50", "campanha_marco_75")
 ICON = {"campanha_contestacao": "shield", "campanha_reembolso_pedido": "shield", "campanha_reembolso": "shield",
-        "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
+        "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "arrecadacao_saque": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
         "campanha_contribuicoes": "heart", "campanha_reta_final": "clock", "campanha_comentario": "chat",
         "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat", "campanha_contas": "check", "campanha_contas_prazo": "clock"}
 

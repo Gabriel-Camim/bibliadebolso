@@ -693,7 +693,9 @@ class ScheduleTest(StatesBase):
         self.run_sql("UPDATE fund_campaigns SET opens_at=? WHERE id=?", (int(time.time()) - 5, cid))
         import os
         from unittest.mock import patch
-        with patch.dict(os.environ, {"CRON_TOKEN": "segredo"}):
+        import billing
+        # nada sai para a Stripe de verdade (a conciliação da etapa 15 roda no mesmo agendador e lê o extrato da conta)
+        with patch.dict(os.environ, {"CRON_TOKEN": "segredo"}), patch("billing._stripe", side_effect=billing.StripeUnavailable):
             r = self.app.test_client().get("/loja/tarefas", headers={"X-Cron-Token": "segredo"})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.get_json()["campanhas"], {"abertas": 1, "esperando": 0})

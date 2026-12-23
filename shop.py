@@ -1793,6 +1793,12 @@ def scheduled_tasks():
         result["contribuicoes"] = fund_give.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha ao conferir as contribuições abertas.")
+    try:                                    # conciliação com o extrato da Stripe das igrejas (uma vez por dia, a partir das 06:00).
+        # Antes dos reembolsos, que mandam a fila de e-mails (o aviso de saque com falha sai na mesma rodada).
+        import fund_recon
+        result["conciliacao"] = fund_recon.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na conciliação das contas das igrejas.")
     try:                                    # reembolsos: pedidos sem resposta no prazo, avisos e a taxa que volta para a igreja
         import fund_refunds
         result["reembolsos"] = fund_refunds.tick(get_db())

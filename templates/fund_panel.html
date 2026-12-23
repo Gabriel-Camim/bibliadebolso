@@ -61,6 +61,10 @@
         <p><b>{{ t.s.title }}.</b>{% if t.s.text %} {{ t.s.text }}{% endif %}
           <span class="when">{% if t.s.paused %}As contribuições estão pausadas até isso ser resolvido. {% endif %}{% if t.s.deadline %}Prazo da Stripe: {{ when(t.s.deadline, '%d/%m/%Y') }}. {% endif %}Quem resolve: o responsável pela página.</span></p>
         <div class="pn-btns"><a class="fp-btn sm" href="{{ home_url }}#stripe">Ver o cadastro na Stripe</a></div>
+      {% elif t.kind == 'payout' %}{% set p = t.p %}
+        <p><b>O saque de {{ money(p.amount_cents) }} para a conta bancária falhou.</b> Confira os dados bancários na Stripe.
+          <span class="when">Falhou em {{ when(p.updated, '%d/%m') }}. O dinheiro volta para o saldo da igreja na Stripe e sai no próximo saque. Quem resolve: o responsável pela página.</span></p>
+        {% if treasury %}<div class="pn-btns"><a class="fp-btn sm" href="{{ payout_url(p.id, live) }}" rel="noopener">Conferir na Stripe</a></div>{% endif %}
       {% elif t.kind == 'proofs' %}{% set p = t.p %}
         {% if p.state == 'atrasada' %}
         <p><b>Contas atrasadas: {{ money(p.missing) }} que chegaram à igreja ainda sem comprovante.</b>
@@ -97,7 +101,8 @@
       <a class="fp-btn sec" href="{{ path }}">{{ ico('eye') }}Ver como quem contribui</a></div>{% endif %}
     <dl class="pn-nums">
       <div><dt>Recebido</dt><dd class="num">{{ money(led.kept, True) }}</dd><small>{{ contributions_text(led.n_kept) if not treasury else plural(led.n_kept, 'contribuição', 'contribuições') }}</small></div>
-      <div><dt>Depois da taxa do site</dt><dd class="num">{{ money(led.after_fee) }}</dd><small>antes das tarifas da Stripe</small></div>
+      {% if rc.state.never %}<div><dt>Depois da taxa do site</dt><dd class="num">{{ money(led.after_fee) }}</dd><small>antes das tarifas da Stripe</small></div>
+      {% else %}<div><dt>Chegou à igreja</dt><dd class="num">{{ money(led.after_fee) }}</dd><small>depois de {{ money(led.fee_kept + led.stripe_fee) }} de taxa e tarifas</small></div>{% endif %}
       <div><dt>Contribuição típica</dt>{% if typical %}<dd class="num">{{ money(typical.median, True) }}</dd><small>mediana · média {{ money(typical.mean, True) }}</small>
         {% else %}<dd class="pn-dash">—</dd><small>aparece com 5 contribuições ou mais</small>{% endif %}</div>
       <div><dt>Devolvido</dt><dd class="num">{{ money(led.refunded + led.disputed, True) }}</dd><small>{% if treasury %}{{ plural(led.n_refunded, 'reembolso', 'reembolsos') }} · {{ plural(led.n_disputed, 'contestação', 'contestações') }}{% else %}reembolsos e contestações{% endif %}</small></div>
@@ -106,18 +111,25 @@
 
   <div class="pn-grid">
     <section class="pn-box wide" id="dinheiro" aria-labelledby="mo-h">
-      <h2 id="mo-h">Dinheiro<small>A conta das contribuições confirmadas. A conciliação com o extrato da Stripe ainda não existe.</small></h2>
+      <h2 id="mo-h">Dinheiro<small>{% if rc.state.never %}A conta das contribuições confirmadas. Ainda não houve conciliação com o extrato da Stripe.{% else %}Conciliado {{ rc.state.ok_text }} com o extrato da conta da igreja na Stripe{% endif %}</small></h2>
+      {% if rc.state.failed %}<p class="fp-note warn" role="note">{{ ico('alert') }}<span>A última conciliação falhou às {{ hour(rc.state.failed) }}.{% if rc.state.retry %} Tentamos de novo às {{ hour(rc.state.retry) }}.{% endif %}{% if not rc.state.never %} Os números abaixo são da conciliação de {{ rc.state.ok_text }}.{% endif %}</span></p>{% endif %}
       <div class="pn-ledger">
         <div><span>Pagamentos confirmados{% if treasury %} ({{ led.n }}){% endif %}</span><span class="num">{{ money(led.gross) }}</span></div>
         <div class="sub"><span>Reembolsado{% if treasury %} ({{ led.n_refunded }}){% endif %}</span><span class="num">{{ minus(led.refunded) }}</span></div>
         <div class="sub"><span>Contestações abertas ou perdidas{% if treasury %} ({{ led.n_disputed }}){% endif %}</span><span class="num">{{ minus(led.disputed) }}</span></div>
         <div class="tot"><span>Recebido pela campanha{% if treasury %} ({{ led.n_kept }}){% endif %}</span><span class="num">{{ money(led.kept) }}</span></div>
         <div class="sub"><span>Taxa da Bíblia de Bolso{% if fee_text %} ({{ fee_text }}){% endif %}{% if led.fee_back %}, já sem {{ money(led.fee_back) }} devolvidos{% endif %}</span><span class="num">{{ minus(led.fee_kept) }}</span></div>
-        <div class="sub"><span>Tarifas da Stripe</span>{{ later() }}</div>
-        <div class="tot big"><span>Depois da taxa do site</span><span class="num">{{ money(led.after_fee) }}</span></div>
+        <div class="sub"><span>Tarifas da Stripe</span>{% if rc.state.never %}{{ later() }}{% else %}<span class="num">{{ minus(led.stripe_fee) }}</span>{% endif %}</div>
+        <div class="tot big"><span>{{ 'Depois da taxa do site' if rc.state.never else 'Chegou à igreja' }}</span><span class="num">{{ money(led.after_fee) }}</span></div>
+        {% if rc.state.never %}
         <div class="split"><span>Na conta da igreja</span>{{ later() }}</div>
         <div class="split"><span>Em trânsito para o banco</span>{{ later() }}</div>
+        {% else %}
+        <div class="split"><span>Já na conta bancária{% if rc.n_payouts %} ({{ plural(rc.n_payouts, 'saque', 'saques') }}){% endif %}</span><span class="num">{{ money(rc.banked) }}</span></div>
+        <div class="split"><span>Em trânsito{% if rc.next_arrival %}: saque previsto para {{ when(rc.next_arrival, '%d/%m') }}{% else %}: ainda no saldo da Stripe{% endif %}</span><span class="num">{{ money(rc.transit) }}</span></div>
+        {% endif %}
       </div>
+      {% if not rc.state.never %}<p class="help">As tarifas são as que a Stripe cobrou de fato, lidas no extrato.{% if rc.unreconciled %} {{ plural(rc.unreconciled, 'contribuição ainda não apareceu', 'contribuições ainda não apareceram') }} no extrato: {{ 'entra' if rc.unreconciled == 1 else 'entram' }} sem tarifa até a próxima conciliação.{% endif %} Última conciliação: {{ rc.state.ok_text }}.</p>{% endif %}
       <p class="help">Recebido é o mesmo número da barra da página: pagamentos confirmados menos reembolsos e contestações. Contestação ganha pela igreja volta para o total.
         {% if treasury %}<a href="{{ url_for('fund_panel.export', cid=c.id) }}" data-no-prefetch>{{ ico('file', 18) }}Baixar a planilha das contribuições (CSV)</a>{% endif %}</p>
     </section>
@@ -188,9 +200,18 @@
         {% if p.state == 'concluida' %}<li>{{ ico('ok', 18) }}<span>Contas apresentadas em {{ when(c.status_at, '%d/%m/%Y') }}.</span></li>
         {% elif p.deadline %}<li>{{ ico('clock', 18) }}<span>Contas finais até {{ p.deadline.strftime('%d/%m/%Y') }}, com pelo menos {{ p.min_pct }}% do que chegou. Sem elas, a igreja não envia campanha nova.</span></li>{% endif %}
       </ul>
-      <p class="help">“Chegou” é o recebido depois da taxa do site. As tarifas da Stripe entram quando a conciliação com o extrato existir.</p>
+      <p class="help">{% if rc.state.never %}“Chegou” é o recebido depois da taxa do site. As tarifas da Stripe entram com a primeira conciliação com o extrato.{% else %}“Chegou” é o recebido depois da taxa do site e das tarifas da Stripe lidas no extrato.{% endif %}</p>
       <div class="pn-btns">{% if proofs_url %}<a class="fp-btn" href="{{ proofs_url }}#adicionar">Adicionar comprovante</a>{% endif %}
         {% if contas_url %}<a class="fp-btn sec" href="{{ contas_url }}">Ver as contas públicas</a>{% endif %}</div>
+    </section>
+    {% endif %}
+
+    {% if rc.payouts %}
+    <section class="pn-box" id="saques" aria-labelledby="rp-h">
+      <h2 id="rp-h">Saques para o banco da igreja<small>A Stripe deposita na conta bancária da igreja, no calendário que a igreja escolheu. A Bíblia de Bolso não move esse dinheiro.</small></h2>
+      <div class="pn-scroll"><table class="pn-tbl"><thead><tr><th scope="col">Data</th><th scope="col">Situação</th><th scope="col" class="r">Valor</th></tr></thead>
+        <tbody>{% for p in rc.payouts %}<tr><td>{{ when(p.arrival_date or p.created, '%d/%m') }}</td><td class="pn-po {{ p.status }}">{{ p.label }}</td><td class="r num">{{ money(p.amount_cents) }}</td></tr>{% endfor %}</tbody></table></div>
+      <p class="help">Cada saque leva o saldo inteiro da conta da igreja na Stripe, inclusive o que não veio do site.</p>
     </section>
     {% endif %}
 

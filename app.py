@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 # O 18 já foi gravado no banco do site principal por deploys de 15 e 16/12
 # (rede social e modo prévia), então não pode ser reusado. O teste
 # tests/test_schema_version.py falha quando o esquema muda sem subir a versão.
-SCHEMA_VERSION = 64
+SCHEMA_VERSION = 65
 # Em produção, as variáveis fornecidas pela hospedagem têm prioridade sobre o .env.
 load_dotenv(ROOT / ".env")
 
@@ -69,6 +69,7 @@ import fund_talk
 import fund_map
 import fund_panel
 import fund_proofs
+import fund_recon
 import events
 import shop
 import study
@@ -188,6 +189,7 @@ def initialize_database(backend):
     fund_map.init(db)
     fund_panel.init(db)
     fund_proofs.init(db)
+    fund_recon.init(db)
     community.init_community(db)
     events.init_events(db)
     melhor_envio.init_oauth(db)
@@ -297,7 +299,7 @@ def create_app(config=None):
     timeline.init_app(app)
     for blueprint in (accounts.bp, facebook_auth.bp, password_auth.bp, billing.bp, study.bp,
                       bible_browser.bp, library.bp, bible_notes.bp, bible_jump.bp, bible_search.bp,
-                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, fund_campaigns.bp, fund_states.bp, fund_page.bp, fund_give.bp, fund_refunds.bp, fund_notices.bp, fund_talk.bp, fund_map.bp, fund_panel.bp, fund_proofs.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
+                      reading_plans.bp, reading_plans.legacy, notebook.bp, tutorial.bp, prayer.bp, gifts.bp, helpme.bp, journey.bp, affiliates.bp, shop.bp, donations.bp, fundraising.bp, fund_sign.bp, fund_connect.bp, fund_campaigns.bp, fund_states.bp, fund_page.bp, fund_give.bp, fund_refunds.bp, fund_notices.bp, fund_talk.bp, fund_map.bp, fund_panel.bp, fund_proofs.bp, fund_recon.bp, community.bp, events.bp, social.bp, friends.bp, social_mail.bp, achievements.bp, staging_demo.bp, ai_context.bp, seo.bp, admin_panels.bp, crm.bp, realtime.bp, plans.bp, panel.bp, caminho.bp, retrospective.bp, verse_card.bp):
         app.register_blueprint(blueprint)
     telemetry.install(app)
     voice.install(app)
