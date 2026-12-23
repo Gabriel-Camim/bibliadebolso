@@ -389,10 +389,20 @@ def mail_owner(db, group_id, subject, lines):
     return fund_sign._send_mail(found[0], subject, found[1]) if found else False
 
 
+def _moderation_sweep(db, group_id):
+    """Etapa 16: a conta deixou de poder receber (pausa automática das abertas) ou voltou (as pausadas por isso voltam)."""
+    try:
+        import fund_moderation
+        fund_moderation.stripe_changed(db, group_id)
+    except Exception:              # o agendador confere de novo; o webhook não repete por causa disto
+        current_app.logger.warning("Falha ao conferir as campanhas depois da mudança na conta da Stripe.")
+
+
 def _after_change(db, group_id, change):
     """Avisa o responsável por e-mail quando a Stripe para os recebimentos ou passa a ter pendência vencida."""
     if not change:
         return
+    _moderation_sweep(db, group_id)
     before, after = change
     acc = account(db, group_id)
     if not acc or acc["status"] != "aprovada":
@@ -939,6 +949,7 @@ def webhook():
         fund_refunds._send_soon(db)        # e-mail do saque com falha; o que não sair, sai pelo agendador
         change = None
     if change and change[0] == "deauthorized":
+        _moderation_sweep(db, row["group_id"])
         mail_owner(db, row["group_id"], "A conta da igreja na Stripe foi desconectada da Bíblia de Bolso",
                    ["A autorização da Bíblia de Bolso na conta da igreja na Stripe foi retirada. As contribuições não chegam a essa conta. "
                     "Se não foi a igreja que fez isso, abra a página da arrecadação e cadastre a conta de novo."])
@@ -1091,6 +1102,12 @@ def _decide(db, user, gid, form):
         if action == "aprovar" and now_acc and now_acc["requested"] != seen:
             return "A igreja mudou o pedido enquanto você analisava. Confira os dados de novo.", False
         return "Este pedido já tinha mudado de situação. Confira de novo.", False
+    if action in ("suspender", "reativar"):        # etapa 16: as campanhas da igreja vão junto (e voltam junto)
+        import fund_moderation
+        if action == "suspender":
+            fund_moderation.church_suspended(db, gid, user, reason)
+        else:
+            fund_moderation.church_reactivated(db, gid, user)
     if action == "suspender":       # etapa 8: as sessões de pagamento abertas da igreja expiram na Stripe
         import fund_give
         fund_give.expire_open(db, group_id=gid)

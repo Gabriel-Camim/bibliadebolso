@@ -27,7 +27,8 @@ Etapa 14 (fund_proofs): campanha_contas agrupado por campanha e dia para quem co
 tesouraria (15 e 3 dias antes, no dia e atrasada).
 
 O que fica para depois (PENDING, abaixo): novidade com "avisar" (não há novidades ainda: fund_page.updates() devolve
-lista vazia), encerramento, aditivo, pausa automática, suspensão e retirada.
+lista vazia), encerramento e aditivo. A pausa automática, a suspensão e a retirada (etapa 16) são gravadas por
+fund_moderation; o texto delas está aqui.
 """
 import time
 from datetime import timedelta
@@ -51,9 +52,6 @@ SOURCES = ("marcou", "doou", "orou")
 PENDING = {
     "campanha_novidade": (10, "novidade com “avisar”, no máximo update_notify_per_week por semana, para quem acompanha. "
                               "Falta a tela de novidades (fund_page.updates() ainda devolve lista vazia)."),
-    "campanha_pausa_auto": (16, "pausa automática (Stripe, denúncias, contas), para a equipe e o dono do site"),
-    "campanha_suspensa": (16, "suspensão pelo dono do site, para a equipe"),
-    "campanha_retirada": (16, "retirada pelo dono do site, para a equipe"),
     "campanha_encerrada": (17, "→ encerrada, para quem acompanha e a equipe"),
     "campanha_aditivo": (17, "aditivo assinado, para quem contribuiu"),
 }
@@ -87,6 +85,11 @@ TEXT = {
     "campanha_reembolso_pedido": "Um pedido de reembolso chegou na campanha {camp}.",
     "campanha_contestacao": "Uma contribuição com cartão foi contestada na campanha {camp}.",
     "campanha_reembolso": "Você recebeu um reembolso da sua contribuição para a campanha {camp}.",
+    # etapa 16 (fund_moderation), para a equipe. campanha_pausa_auto: ref2 diz o motivo (PAUSE_ALT); o motivo da suspensão e
+    # da retirada vai no e-mail e no painel.
+    "campanha_pausa_auto": "As contribuições da campanha {camp} foram pausadas. O motivo está no painel.",
+    "campanha_suspensa": "A Bíblia de Bolso suspendeu a campanha {camp}. O motivo está no painel.",
+    "campanha_retirada": "A Bíblia de Bolso retirou do ar a campanha {camp}. O motivo está no painel.",
     # liberação da igreja (etapa 4): ref é o grupo
     "arrecadacao_liberada": "{a_church} foi liberada para arrecadar. Falta assinar o termo e cadastrar a conta na Stripe, se ainda não fez.",
     "arrecadacao_recusada": "A Bíblia de Bolso não aprovou a liberação {of_church}. O motivo está na página da arrecadação.",
@@ -109,6 +112,10 @@ ALT = {
     ("campanha_contas_prazo", "contas_atrasada"): "As contas da campanha {camp} estão atrasadas: {amount} sem comprovante. "
                                                   "Sem elas, a igreja não envia campanha nova.",
 }
+PAUSE_ALT = {1: "As contribuições da campanha {camp} foram pausadas: cadastro da igreja na Stripe.",
+             2: "As contribuições da campanha {camp} foram pausadas: denúncias em análise pela Bíblia de Bolso.",
+             3: "As contribuições da campanha {camp} foram pausadas: contas atrasadas."}
+MODERATION_KINDS = ("campanha_pausa_auto", "campanha_suspensa", "campanha_retirada")
 TALK_KINDS = ("campanha_comentario", "campanha_comentario_aprovar", "campanha_mencao")
 TREASURY_KINDS = ("campanha_contribuicoes", "campanha_reembolso_pedido", "campanha_contestacao")
 TEAM_KINDS = ("campanha_assinada", "campanha_assinada_analise", "campanha_analise_ok", "campanha_analise_ajuste",
@@ -116,7 +123,8 @@ TEAM_KINDS = ("campanha_assinada", "campanha_assinada_analise", "campanha_analis
 ICON = {"campanha_contestacao": "shield", "campanha_reembolso_pedido": "shield", "campanha_reembolso": "shield",
         "arrecadacao_recusada": "shield", "arrecadacao_stripe": "shield", "arrecadacao_saque": "shield", "campanha_assinar": "check", "campanha_confirmar": "check",
         "campanha_contribuicoes": "heart", "campanha_reta_final": "clock", "campanha_comentario": "chat",
-        "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat", "campanha_contas": "check", "campanha_contas_prazo": "clock"}
+        "campanha_comentario_aprovar": "chat", "campanha_mencao": "chat", "campanha_contas": "check", "campanha_contas_prazo": "clock",
+        "campanha_pausa_auto": "shield", "campanha_suspensa": "shield", "campanha_retirada": "shield"}
 
 
 def init(db):
@@ -482,6 +490,8 @@ def parts(n):
     template = _template(kind, bool(n.get("name")), people)
     if kind == "campanha_contas_prazo":
         template = ALT.get((kind, n.get("digest_key")), template)
+    elif kind == "campanha_pausa_auto":
+        template = PAUSE_ALT.get(n.get("ref2"), template)
     out = []
     for chunk in _split(template):
         if chunk.startswith("{") and chunk.endswith("}"):
@@ -533,6 +543,8 @@ def href(n):
         return url_for("fund_refunds.treasury", cid=ref)
     if kind in TEAM_KINDS:
         return url_for("fund_campaigns.step", cid=ref, etapa=7)
+    if kind in MODERATION_KINDS:
+        return url_for("fund_panel.panel", cid=ref)
     if kind == "campanha_oracao":
         return url_for("fund_page.page", cid=ref, _anchor="oracoes")
     if kind in TALK_KINDS:
@@ -566,6 +578,8 @@ def link_text(n):
         return "ver o comentário"
     if kind.startswith("arrecadacao"):
         return "ver a arrecadação"
+    if kind in MODERATION_KINDS:
+        return "ver o painel"
     return "ver a campanha"
 
 

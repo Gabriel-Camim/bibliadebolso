@@ -19,7 +19,7 @@
         {% if i.cover %}<img class="fm-photo" src="{{ i.cover }}?v=mini" alt="{{ i.cover_alt }}" width="160" height="120" loading="lazy" decoding="async">
         {% else %}<span class="fm-photo is-none" aria-hidden="true">{{ ico('heart') }}</span>{% endif %}
         <div class="fm-body"><h3>{{ i.title }}</h3>
-          {% if i.status == 'pausada' %}<p class="fm-ch">Contribuições pausadas pela igreja</p>{% endif %}
+          {% if i.status == 'pausada' %}<p class="fm-ch">Contribuições pausadas{% if not i.pause_kind %} pela igreja{% endif %}</p>{% endif %}
           <div class="fp-bar fm-bar" role="progressbar" aria-label="Arrecadado da meta" aria-valuemin="0" aria-valuemax="{{ i.goal // 100 }}" aria-valuenow="{{ [i.raised, i.goal]|min // 100 }}" aria-valuetext="{{ i.aria }}"><i><b style="width:{{ i.fill }}%"></b></i></div>
           <p class="fm-f"><b class="num">{{ i.raised_text }}</b> de {{ i.goal_text }} · {{ i.left }}</p></div></a></li>{% endfor %}
     </ol>

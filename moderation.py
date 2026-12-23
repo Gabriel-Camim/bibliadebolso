@@ -44,7 +44,10 @@ def init(db):
         );
     """)
     have = {r[1] for r in db.execute("PRAGMA table_info(community_reports)")}
-    for column, ddl in (("group_id", "INTEGER"), ("outcome", "TEXT NOT NULL DEFAULT ''")):
+    # net e counted: só as denúncias de campanha (fund_moderation) usam: a rede de onde veio (HMAC, nunca o IP) e se a conta
+    # tinha a idade mínima para contar na pausa automática.
+    for column, ddl in (("group_id", "INTEGER"), ("outcome", "TEXT NOT NULL DEFAULT ''"), ("net", "TEXT NOT NULL DEFAULT ''"),
+                        ("counted", "INTEGER NOT NULL DEFAULT 1")):
         if column not in have:
             db.execute(f"ALTER TABLE community_reports ADD COLUMN {column} {ddl}")
     db.execute("CREATE INDEX IF NOT EXISTS community_reports_group ON community_reports(group_id, resolved)")
@@ -95,6 +98,8 @@ def group_of(db, kind, target_id):
         row = db.execute("SELECT c.group_id FROM fund_prayers p JOIN fund_campaigns c ON c.id=p.campaign_id WHERE p.id=?", (target_id,)).fetchone()
     elif kind == "comprovante_campanha":
         row = db.execute("SELECT group_id FROM fund_expenses WHERE id=?", (target_id,)).fetchone()
+    elif kind == "campanha":                                  # a campanha inteira (fund_moderation): quem decide é o dono do site
+        row = db.execute("SELECT group_id FROM fund_campaigns WHERE id=?", (target_id,)).fetchone()
     else:
         return None
     return row[0] if row else None
@@ -245,6 +250,8 @@ def mute(handle):
 def admin_action(db, action, form, me):
     """Ações novas do painel /ademir/comunidade. Devolve a mensagem para o flash ou None se a ação não é daqui."""
     kind, target = form.get("kind"), form.get("target", type=int)
+    if kind == "campanha":                  # denúncia de campanha: a decisão (e a pausa) fica na fila da arrecadação
+        return "Decida as denúncias de campanha em Arrecadação, Denúncias."
     if action == "retirar" and kind in TARGETS and target:
         hide(db, kind, target)
         return "Conteúdo retirado. Quem denunciou recebe um aviso."
@@ -302,6 +309,9 @@ def admin_reports(db):
         elif r["kind"] == "comprovante_campanha":
             import fund_proofs
             snippet, link = fund_proofs.report_snippet(db, r["target_id"])
+        elif r["kind"] == "campanha":
+            row = db.execute("SELECT title FROM fund_campaigns WHERE id=?", (r["target_id"],)).fetchone()
+            snippet, link = (row[0] if row else ""), url_for("fund_moderation.admin_review", cid=r["target_id"])
         elif r["kind"] == "reflexao":
             row = db.execute("SELECT substr(body,1,200) FROM daily_reflections WHERE id=?", (r["target_id"],)).fetchone()
             snippet = row[0] if row else ""

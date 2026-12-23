@@ -1788,6 +1788,11 @@ def scheduled_tasks():
         result["campanhas"] = fund_states.tick(get_db())
     except Exception:
         current_app.logger.warning("Falha ao abrir as campanhas agendadas.")
+    try:                                    # moderação das campanhas: pausa automática (Stripe, contas atrasadas), reembolsos forçados
+        import fund_moderation              # e o prazo de correção vencido. Antes das contribuições, que expiram as sessões.
+        result["moderacao"] = fund_moderation.tick(get_db())
+    except Exception:
+        current_app.logger.warning("Falha na moderação das campanhas.")
     try:                                    # contribuições: sessões de campanhas que pararam de receber e recibos atrasados
         import fund_give
         result["contribuicoes"] = fund_give.tick(get_db())

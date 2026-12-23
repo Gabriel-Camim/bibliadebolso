@@ -30,6 +30,7 @@
     </nav>
   </header>
 
+  {% if moderation %}<p class="fp-note {{ moderation.tone }}" role="status" id="moderacao">{{ ico('alert') }}<span>{{ moderation.text }}</span></p>{% endif %}
   {% if test_note %}<p class="fp-note" role="note">{{ ico('info') }}<span>{{ test_note }}</span></p>{% endif %}
 
   <section class="pn-sec" id="precisa" aria-labelledby="todo-h">

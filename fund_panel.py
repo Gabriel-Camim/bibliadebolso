@@ -472,7 +472,7 @@ def stripe_todo(db, camp):
     text = state.get("text") or ""
     if missing:
         text = (text + " " if text else "") + "A Stripe pede: " + _join(missing) + "."
-    paused = camp["status"] == "aberta"
+    paused = camp["status"] == "aberta" or (camp["status"] == "pausada" and camp.get("pause_kind") == "stripe")
     return {"ok": False, "title": state["title"], "text": text.strip(), "deadline": state.get("deadline"), "paused": paused}
 
 
@@ -583,9 +583,15 @@ def context(db, camp, user, role):
         state_label=_state_label(camp["status"]), shareable=camp["status"] in ("aberta", "pausada", "encerrada", "concluida", "agendada"),
         share=fund_page.share_item(camp, prog), money=money, small=small, when=when, contributions_text=contributions_text,
         plural=plural, dashboard_url=_dashboard_url, live=live, now=_now(), proofs=proofs, rc=rc, hour=fund_recon.hour,
-        payout_url=_payout_url,
+        payout_url=_payout_url, moderation=_moderation_note(db, camp),
         proofs_url=(url_for("fund_proofs.team_page", cid=camp["id"]) if treasury else ""),
         contas_url=(fund_proofs.contas_path(camp) if camp["status"] in fund_proofs.PUBLIC_STATES else ""))
+
+
+def _moderation_note(db, camp):
+    """Etapa 16: pausa automática, suspensão, retirada ou correção pedida, com o motivo (fund_moderation.team_note)."""
+    import fund_moderation
+    return fund_moderation.team_note(db, camp)
 
 
 def _state_label(status):

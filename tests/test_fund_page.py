@@ -384,22 +384,23 @@ class ShareTest(PageBase):
     def test_report_needs_an_account_and_counts_once(self):
         cid = self.opened()
         path = self.page_url(cid)
-        r = self.visitor.post(f"/campanhas/{cid}/denunciar", data={"csrf_token": "tok", "reason": "golpe"})
+        r = self.visitor.post(f"/campanhas/{cid}/denunciar", data={"csrf_token": "tok", "reason": "fraude"})
         self.assertEqual(r.status_code, 303)
         self.assertIn("/entrar", r.headers["Location"])
         html = self.get(self.caio, path)[1]
         self.assertIn(f'action="/campanhas/{cid}/denunciar"', html)
-        self.assertIn("Promete bênção, cura ou prosperidade em troca de contribuição", html)
+        self.assertIn("O dinheiro não está sendo usado como no plano", html)         # os motivos da etapa 16
         r = self.caio.post(f"/campanhas/{cid}/denunciar", data={"csrf_token": "tok", "reason": "inventado"})
         self.assertEqual(r.status_code, 303)
         self.assertIsNone(self.one("SELECT 1 FROM fund_audit WHERE action='campanha_denuncia'"))
         for _ in range(2):
-            r = self.caio.post(f"/campanhas/{cid}/denunciar", data={"csrf_token": "tok", "reason": "golpe", "note": "  Conta   estranha  "})
+            r = self.caio.post(f"/campanhas/{cid}/denunciar", data={"csrf_token": "tok", "reason": "fraude", "note": "  Conta   estranha  "})
             self.assertEqual(r.headers["Location"], path + "#denunciar")
         rows = self.query("SELECT * FROM fund_audit WHERE action='campanha_denuncia'")
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]["actor_id"], rows[0]["campaign_id"], rows[0]["group_id"]), (4, cid, self.gid))
-        self.assertEqual(json.loads(rows[0]["detail_json"]), {"reason": "golpe", "note": "Conta estranha", "status": "aberta"})
+        self.assertEqual(json.loads(rows[0]["detail_json"]), {"reason": "fraude", "note": "Conta estranha", "status": "aberta", "conta": True})
+        self.assertEqual(len(self.query("SELECT 1 FROM community_reports WHERE kind='campanha'")), 1)
 
 
 class ProgressTest(PageBase):

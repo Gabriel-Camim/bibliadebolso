@@ -162,7 +162,7 @@ class TableTest(StatesBase):
     def test_future_transitions_are_listed_but_refused(self):
         cid = self.sent()
         future = [t for t in fst.TRANSITIONS if t.stage not in fst.READY_STAGES]
-        self.assertEqual({t.action for t in future}, {"pausa_automatica", "encerrar", "suspender", "liberar", "retirar"})
+        self.assertEqual({t.action for t in future}, {"encerrar"})       # a etapa 16 ligou a moderação
         for t in future:
             self.run_sql("UPDATE fund_campaigns SET status=? WHERE id=?", (t.sources[0], cid))
             with self.assertRaises(fst.Refused) as ctx:
@@ -669,9 +669,12 @@ class ScheduleTest(StatesBase):
         self.assertIn("A Bíblia de Bolso suspendeu todas as contribuições do site.", page)
         self.owner.post("/ademir/arrecadacao/politicas", data={"csrf_token": "tok", "acao": "retomar"})
         self.decide("suspender", reason="Documentos com problema na análise")
-        self.assertEqual(self.tick(), {"abertas": 0, "esperando": 1})
-        self.assertIn("A arrecadação da igreja está suspensa", self.html(cid, 7))
+        # etapa 16: a suspensão da igreja suspende a campanha agendada; a reativação devolve ao estado anterior
+        self.assertEqual(self.camp(cid)["status"], "suspensa")
+        self.assertEqual(self.tick(), {"abertas": 0, "esperando": 0})
+        self.assertIn("A suspensão é da arrecadação da igreja inteira.", self.html(cid, 7))
         self.decide("reativar")
+        self.assertEqual(self.camp(cid)["status"], "agendada")
         self.assertEqual(self.tick(), {"abertas": 1, "esperando": 0})
         self.assertEqual(self.camp(cid)["status"], "aberta")
 

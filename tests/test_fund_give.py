@@ -327,7 +327,10 @@ class ClosedTest(GiveBase):
         self.assertEqual(self.hook("account.updated", self.account_obj()), 204)
         self.give(cid)
         self.decide("suspender", reason="Documentos em análise")
-        self.assert_closed(cid, "Contribuições pausadas enquanto a igreja resolve um cadastro na Stripe.")
+        # etapa 16: a suspensão da igreja suspende as campanhas dela
+        self.assertEqual(self.camp(cid)["status"], "suspensa")
+        self.refused(cid, expect=409)
+        self.assertIn("Campanha suspensa pela Bíblia de Bolso", self.visitor.get(self.page_url(cid)).get_data(as_text=True))
 
     def test_scheduled_and_ended_campaigns(self):
         cid = self.opened()

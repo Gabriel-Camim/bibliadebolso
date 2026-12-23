@@ -667,9 +667,13 @@ def _church_of(row):
 def refund_mail(db, row, adj):
     hello = f"Olá, {fund_give.first_name(row['name'])}." if fund_give.first_name(row["name"]) else "Olá."
     method = "na mesma conta do Pix" if row["method"] == "pix" else "no mesmo cartão"
+    withdrawn = adj["source"] == "dono" and db.execute("SELECT 1 FROM fund_campaigns WHERE id=? AND status='retirada'",
+                                                        (row["campaign_id"],)).fetchone()
     lines = [hello,
-             f"A {_church_of(row)} devolveu {money(adj['amount'])} da sua contribuição para a campanha “{row['campaign_title']}” "
-             f"(recibo {row['receipt_no']}).",
+             (f"A Bíblia de Bolso retirou do ar a campanha “{row['campaign_title']}” e devolveu {money(adj['amount'])} da sua "
+              f"contribuição (recibo {row['receipt_no']}), pela conta da {_church_of(row)}." if withdrawn else
+              f"A {_church_of(row)} devolveu {money(adj['amount'])} da sua contribuição para a campanha “{row['campaign_title']}” "
+              f"(recibo {row['receipt_no']})."),
              f"O valor volta {method} usado no pagamento. O prazo para aparecer depende do seu banco ou da operadora do cartão."]
     if row["status"] == "refunded":
         lines.append("Com isso, a contribuição foi toda devolvida.")
