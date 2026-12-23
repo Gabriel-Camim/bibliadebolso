@@ -57,7 +57,7 @@ def init_events(db):
         if column not in have:
             db.execute(f"ALTER TABLE events ADD COLUMN {column} {ddl}")
     if "reminded" not in {r["name"] for r in db.execute("PRAGMA table_info(event_rsvps)")}:
-        db.execute("ALTER TABLE event_rsvps ADD COLUMN reminded INTEGER NOT NULL DEFAULT 0")
+        db.execute("ALTER TABLE event_rsvps ADD COLUMN reminded INTEGER NOT NULL DEFAULT 0")   # 0 ainda não, 1 sino e e-mail, 2 só o sino
     # Convite de um amigo para um evento: um por pessoa convidada, por quem convidou.
     db.executescript("""
         CREATE TABLE IF NOT EXISTS event_invites (
@@ -185,6 +185,12 @@ def _notify(db, user_id, kind, event_id):
     friends.notify(db, user_id, kind, None, event_id)
 
 
+def _no_mail(db, rsvp):
+    """reminded=2: o lembrete foi para o sino mas o e-mail não saiu. Só assim o resumo da comunidade o leva depois."""
+    with db:
+        db.execute("UPDATE event_rsvps SET reminded=2 WHERE event_id=? AND user_id=?", (rsvp["event_id"], rsvp["user_id"]))
+
+
 def flush_reminders(now=None, send=None):
     """Lembrete um dia antes para quem confirmou: aviso no sino e, se a pessoa aceita e-mails da comunidade, um e-mail.
     Roda na rotina agendada (/loja/tarefas e /comunidade/tarefas)."""
@@ -204,6 +210,7 @@ def flush_reminders(now=None, send=None):
             _notify(db, r["user_id"], "evento_lembrete", r["event_id"])
         p = social_mail.prefs(db, r["user_id"])
         if not r["email"] or p["mode"] == "nunca" or "eventos" not in p["topic_set"]:
+            _no_mail(db, r)
             continue
         with db:
             social_mail._ensure(db, r["user_id"])
@@ -214,7 +221,10 @@ def flush_reminders(now=None, send=None):
                 f"Ver detalhes: {base}{url_for('events.detail', event_id=r['event_id'])}\n\n—\n"
                 f"Não quer mais lembretes por e-mail? {base}/comunidade/perfil#avisos-email\n"
                 f"Parar de receber e-mails da comunidade: {base}/comunidade/email/sair/{token}")
-        sent += 1 if send(r["email"], f"Lembrete: {r['title']}"[:120], text, f"{base}/comunidade/email/sair/{token}") else 0
+        if send(r["email"], f"Lembrete: {r['title']}"[:120], text, f"{base}/comunidade/email/sair/{token}"):
+            sent += 1
+        else:
+            _no_mail(db, r)
     import courses
     return {"lembretes": len(rows), "emails": sent, "cursos": courses.nudge(db, now)}
 
