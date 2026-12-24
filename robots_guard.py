@@ -39,6 +39,12 @@ _GENERIC_BOT_WORDS = ("bot", "crawl", "spider", "scrap", "fetch", "http", "headl
 
 # Endereços que só redirecionam ou pedem login: para um robô são milhares de links novos que não levam a nada.
 EXTRA_DISALLOW = ("/biblia/versiculo/", "/entrar", "/cadastro", "/presente", "/leitor/")
+# Variações do gerador de cartões (/cartao/<id>?estilo=...&letra=...): cada combinação de fundo, formato, letra,
+# tamanho, cor e destaque é um endereço novo. Em 23/12/2026 o Googlebot abria mais de mil delas a cada 10 minutos, quase
+# todas de um só versículo, e a banda do site foi de ~0,3 GB para ~1,7 GB por dia. A página limpa /cartao/<id> (a do
+# mapa do site, com canônico) continua aberta, e as imagens /cartao/<id>.png?... também (são as do sitemap de imagens e
+# das prévias). Google e Bing usam a regra mais longa que casa, então o Allow das imagens vence o Disallow com "?".
+PATTERN_RULES = ("Disallow: /cartao/*?", "Allow: /cartao/*.png?", "Allow: /cartao/*.jpg?")
 
 # Telas que só uma pessoa usa. Robôs que se declaram robôs e não estão na lista abaixo recebem 403 nelas.
 AUTH_PATHS = ("/entrar", "/cadastro")
@@ -65,6 +71,7 @@ def robots_lines(base_disallow, sitemap_url):
     lines += ["Disallow: /", ""]
     lines.append("User-agent: *")
     lines += [f"Disallow: {path}" for path in tuple(base_disallow) + EXTRA_DISALLOW]
+    lines += list(PATTERN_RULES)
     lines.append(f"Sitemap: {sitemap_url}")
     return lines
 
