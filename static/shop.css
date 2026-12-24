@@ -210,6 +210,11 @@
 /* O campo do seletor de quantidade herdava a borda e o canto arredondado da regra geral de
    formulários (que tem seletor mais forte), e aparecia como uma caixa solta dentro da caixa. */
 .stepper > input:not([type="checkbox"]):not([type="radio"]) {border:0;border-inline:1px solid var(--line);border-radius:0;background:transparent;padding:.6rem 0;box-shadow:none}
+/* A regra acima tira a borda e a sombra que marcavam o foco, e a regra geral de foco dos campos usa outline:none:
+   sem isto, quem usa o teclado não via qual quantidade estava editando. O contorno fica por dentro porque o
+   .stepper corta o que passa da borda (overflow:hidden); os botões − e + ganham o mesmo contorno. */
+.stepper > input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+.stepper > .step:focus-visible {outline:3px solid var(--focus);outline-offset:-3px;border-radius:0}
 .stepper.small > input:not([type="checkbox"]):not([type="radio"]) {padding:.4rem 0}
 /* A classe .step também existe na Jornada (cartão com margem e fundo) e vazava para os botões − e +. */
 .stepper .step {display:grid;place-items:center;margin:0;padding:0;border-radius:0;gap:0}
