@@ -2,6 +2,7 @@
 import hashlib
 import hmac
 import json
+import re
 import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -189,6 +190,20 @@ class ShopTest(TestCase):
         self.assertEqual(row, ("shipped", "AB123456789BR"))
         page = buyer.get(f"/loja/pedido/{order[0]}").get_data(as_text=True)
         self.assertIn("rastreamento.correios.com.br", page)
+
+    def test_quantity_stepper_shows_keyboard_focus(self):
+        """O campo de quantidade tirava a borda e a sombra de foco, e a regra geral dos campos usa outline:none:
+        com o teclado não se via qual quantidade estava selecionada. O contorno precisa ficar por dentro,
+        porque o .stepper corta o que passa da borda."""
+        import pathlib
+        css = re.sub(r"/\*.*?\*/", "", (pathlib.Path(__file__).resolve().parent.parent / "static" / "shop.css").read_text(encoding="utf-8"), flags=re.S)
+        rules = [(m.group(1).strip(), m.group(2)) for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css)]
+        self.assertIn("overflow:hidden", next(body for sel, body in rules if sel == ".stepper"))
+        for target in ('.stepper > input:not([type="checkbox"]):not([type="radio"]):focus-visible', ".stepper > .step:focus-visible"):
+            with self.subTest(seletor=target):
+                body = next(body for sel, body in rules if target in [x.strip() for x in sel.split(",")])
+                self.assertRegex(body, r"outline\s*:\s*3px solid var\(--focus\)")
+                self.assertRegex(body, r"outline-offset\s*:\s*-")
 
     def test_quantity_stepper_cart_button_and_more_than_three_units(self):
         page = self.guest.get("/loja/biblia-nfc").get_data(as_text=True)
