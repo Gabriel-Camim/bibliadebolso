@@ -144,6 +144,15 @@
       <p class="note">Falta ligar o Search Console: crie a conta de serviço e cole a chave em <code>GSC_SERVICE_ACCOUNT_JSON</code> na Render (passo a passo no README-CLAUDE.md).</p>
     {% else %}
       <p class="note warn">Não consegui ler o Search Console: {{ gsc.reason }}. Tento de novo em alguns minutos.</p>
+    {% endif %}
+    {% if not gsc.ok and not gsc.missing %}
+      <details><summary>O Search Console não acha a conta de serviço? Liberar pelo DNS</summary>
+        <p class="note">1. Pegue o registro TXT da conta. 2. Coloque-o no DNS do domínio (Cloudflare, nome @). 3. Volte e verifique: a conta vira proprietária do domínio.</p>
+        <div class="btn-row">
+          <form method="post" action="{{ url_for('admin_panels.search_console_owner', step='codigo') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button secondary small">Pegar o registro TXT</button></form>
+          <form method="post" action="{{ url_for('admin_panels.search_console_owner', step='verificar') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button small">Verificar</button></form>
+        </div>
+      </details>
     {% endif %}</article>
 
   <article class="card"><h2>Páginas mais vistas</h2>

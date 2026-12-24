@@ -40,6 +40,23 @@ def overview():
         gsc=search_console.summary())
 
 
+@bp.post("/ademir/metricas/search-console/<step>")
+@admin_required
+def search_console_owner(step):
+    """Torna a conta de serviço proprietária do domínio pelo DNS (quando o Search Console não acha o e-mail dela)."""
+    back = redirect(url_for("admin_panels.overview") + "#posicao-google")
+    if step not in ("codigo", "verificar"):
+        return back
+    try:
+        if step == "codigo":
+            flash(f"Registro TXT da conta de serviço para {search_console.domain()} (nome @): {search_console.owner_txt()}")
+        else:
+            flash(f"Pronto: {search_console.verify_owner()} agora é proprietária de {search_console.domain()} no Search Console.")
+    except search_console.Failure as error:
+        flash(f"O Google recusou: {error}")
+    return back
+
+
 def _profile_rows(db, search, limit, offset):
     rows = metrics.user_profiles(db, search, limit, offset)
     rate = telemetry.conf("usd_brl")
