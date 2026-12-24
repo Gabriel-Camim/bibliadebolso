@@ -102,7 +102,7 @@ def _b64url(data):
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
-def signed_jwt(creds, now=None):
+def signed_jwt(creds, now=None, scope=SCOPE):
     """JWT do fluxo de conta de serviço (RS256), conforme developers.google.com/identity/protocols/oauth2/service-account."""
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
@@ -110,7 +110,7 @@ def signed_jwt(creds, now=None):
     header = {"alg": "RS256", "typ": "JWT"}
     if creds.get("private_key_id"):
         header["kid"] = creds["private_key_id"]
-    claims = {"iss": creds["client_email"], "scope": SCOPE, "aud": TOKEN_URL, "iat": issued, "exp": issued + 3600}
+    claims = {"iss": creds["client_email"], "scope": scope, "aud": TOKEN_URL, "iat": issued, "exp": issued + 3600}
     signing_input = (_b64url(json.dumps(header, separators=(",", ":")).encode()) + "."
                      + _b64url(json.dumps(claims, separators=(",", ":")).encode()))
     try:
@@ -166,6 +166,90 @@ def _query(token, body):
         return reply.json().get("rows") or []
     except (ValueError, AttributeError) as error:
         raise Failure("resposta inesperada do Google") from error
+
+
+# ───────────────── Conta de serviço como proprietária (verificação por DNS) ─────────────────
+# Quando o Search Console não acha o e-mail da conta de serviço em "Adicionar usuário" (falha do Google com contas
+# novas), a própria conta pode virar proprietária verificada do domínio pela API de verificação de sites:
+#   1. POST siteVerification/v1/token (DNS_TXT) devolve o registro TXT que é desta conta;
+#   2. o dono põe esse TXT no DNS (Cloudflare);
+#   3. POST siteVerification/v1/webResource confere o TXT e torna a conta proprietária do domínio;
+#   4. PUT webmasters/v3/sites/{site} põe a propriedade na lista da conta.
+# Precisa da "Site Verification API" ativada no projeto do Google Cloud da conta. A chave nunca sai do servidor.
+
+VERIFY_SCOPE = "https://www.googleapis.com/auth/siteverification"
+MANAGE_SCOPE = "https://www.googleapis.com/auth/webmasters"
+VERIFY_TOKEN_URL = "https://www.googleapis.com/siteVerification/v1/token"
+VERIFY_RESOURCE_URL = "https://www.googleapis.com/siteVerification/v1/webResource"
+SITE_URL = "https://www.googleapis.com/webmasters/v3/sites/{site}"
+
+
+def domain():
+    """O domínio da propriedade (sc-domain:bibliadebolso.com -> bibliadebolso.com)."""
+    value = site()
+    if value.startswith("sc-domain:"):
+        return value.split(":", 1)[1]
+    return re.sub(r"^https?://", "", value).split("/", 1)[0]
+
+
+def _scoped_token(scope):
+    """Token novo para um escopo só desta operação (não usa nem mexe no token guardado do relatório)."""
+    creds = credentials()
+    try:
+        reply = requests.post(TOKEN_URL, data={"grant_type": GRANT, "assertion": signed_jwt(creds, scope=scope)},
+                              timeout=TIMEOUT, allow_redirects=False)
+    except requests.RequestException as error:
+        raise Failure(f"sem resposta do Google ({type(error).__name__})") from error
+    try:
+        body = reply.json()
+    except ValueError:
+        body = {}
+    if reply.status_code != 200 or not body.get("access_token"):
+        detail = body.get("error", "") if isinstance(body, dict) else ""
+        raise Failure(f"login recusado (HTTP {reply.status_code}{' ' + str(detail)[:40] if detail else ''})")
+    return body["access_token"]
+
+
+def _google(method, url, token, body=None):
+    try:
+        reply = requests.request(method, url, json=body, timeout=TIMEOUT, allow_redirects=False,
+                                 headers={"Authorization": "Bearer " + token})
+    except requests.RequestException as error:
+        raise Failure(f"sem resposta do Google ({type(error).__name__})") from error
+    try:
+        data = reply.json() if reply.content else {}
+    except ValueError:
+        data = {}
+    if reply.status_code not in (200, 204):
+        detail = ((data or {}).get("error") or {}).get("message", "") if isinstance(data, dict) else ""
+        raise Failure(f"HTTP {reply.status_code}{(' ' + str(detail)[:120]) if detail else ''}")
+    return data if isinstance(data, dict) else {}
+
+
+def service_email():
+    return credentials()["client_email"]
+
+
+def owner_txt():
+    """O registro TXT que torna a conta de serviço proprietária do domínio (não é segredo: fica público no DNS)."""
+    token = _scoped_token(VERIFY_SCOPE)
+    data = _google("POST", VERIFY_TOKEN_URL, token, {"site": {"type": "INET_DOMAIN", "identifier": domain()},
+                                                      "verificationMethod": "DNS_TXT"})
+    value = str(data.get("token") or "")
+    if not value.startswith("google-site-verification="):
+        raise Failure("o Google não devolveu o registro TXT")
+    return value
+
+
+def verify_owner():
+    """Confere o TXT no DNS e torna a conta proprietária. Devolve o e-mail da conta. Levanta Failure se o Google recusar."""
+    token = _scoped_token(VERIFY_SCOPE)
+    _google("POST", VERIFY_RESOURCE_URL + "?verificationMethod=DNS_TXT", token,
+            {"site": {"type": "INET_DOMAIN", "identifier": domain()}})
+    manage = _scoped_token(MANAGE_SCOPE)
+    _google("PUT", SITE_URL.format(site=quote(site(), safe="")), manage)
+    reset()
+    return service_email()
 
 
 # ───────────────────────── Datas e contas ─────────────────────────
