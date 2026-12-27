@@ -5,10 +5,13 @@
 - Quem ignora o pedido e se identifica como um desses robôs recebe 403 com corpo mínimo, então quase não gasta banda.
 - Telas de entrada e cadastro são só para pessoas: robôs que se declaram robôs levam 403 ali (buscadores e prévias de link
   continuam vendo a página), e um mesmo IP que abre essas telas mais de 100 vezes em 10 minutos espera alguns minutos.
+- Quem chega a essas telas sem sessão passa antes por uma conferência: uma página mínima que grava o cookie da sessão e
+  recarrega sozinha. Num navegador de verdade é um piscar; um robô que troca de IP e não guarda cookies para ali.
 - A cada 10 minutos sai uma linha no registro do servidor com os pedidos e os bytes de cada tipo de visitante,
   para saber quem consome a banda. Nada vai para o banco e nenhum IP inteiro é gravado.
 """
 import ipaddress
+import os
 import threading
 import time
 
@@ -60,6 +63,28 @@ AUTH_ALLOWED = {
 # de igreja no mesmo Wi-Fi criando conta junto ainda cabe com folga.
 AUTH_VIEWS_PER_IP = 100
 AUTH_MAX_IPS = 5000     # memória: acima disso a janela recomeça
+
+# Em 26/12/2026 um robô abriu /entrar e /cadastro cerca de 32 mil vezes em 20 horas, quase sempre de um IP diferente e com o
+# agente de um navegador comum, então nem o nome nem o limite por IP o seguravam. O que ele não faz é guardar cookies.
+# GATE_KEY marca na sessão (o mesmo cookie do site, nenhum novo) que o navegador já passou pela conferência.
+# AUTH_GATE=0 desliga a conferência sem publicar de novo (saída de emergência).
+GATE_KEY = "porta"
+GATE_PAGE = """<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Bíblia de Bolso</title>
+<style>body{margin:0;min-height:90vh;display:grid;place-content:center;padding:1.5rem;text-align:center;font:1.05rem/1.5 system-ui,sans-serif}
+main{max-width:24rem;animation:aparece .2s 1.5s both}main.agora{animation:none}@keyframes aparece{from{opacity:0}}
+a{display:inline-block;padding:.7rem 1.4rem;border-radius:.7rem;background:#234a3a;color:#fff;text-decoration:none}</style></head>
+<body><main><p id="aviso">Abrindo a página de entrada.</p><p><a href="">Continuar</a></p></main>
+<script nonce="%s">
+(function () {
+  var last = 0;
+  try { last = +sessionStorage.getItem("porta") || 0; sessionStorage.setItem("porta", Date.now()); } catch (e) { last = navigator.cookieEnabled ? 0 : Date.now(); }
+  if (navigator.cookieEnabled && Date.now() - last > 15000) { location.reload(); return; }
+  document.querySelector("main").className = "agora";
+  document.getElementById("aviso").textContent = "Seu navegador não guardou o cookie que mantém você na conta. Libere os cookies deste site e toque em Continuar.";
+})();
+</script></body></html>"""
 
 WINDOW_SECONDS = 600
 MAX_KEYS = 400          # limite de linhas guardadas por janela, para a memória não crescer com caminhos ou agentes estranhos
@@ -161,9 +186,10 @@ class TrafficCounter:
         self.total = [0, 0]
         self.agents = {}         # nome -> [pedidos, bytes, bloqueados]
         self.paths = {}          # (nome, grupo de caminho) -> pedidos
+        self.gate = [0, 0]       # telas de entrada e cadastro: [paradas na conferência, abertas depois dela]
         self.browser_nets = {}   # rede -> pedidos, para 'navegador' e 'outro robô' (robôs sem nome conhecido)
 
-    def add(self, name, path, size, blocked=False, ip=""):
+    def add(self, name, path, size, blocked=False, ip="", gate=""):
         """Conta um pedido. Devolve a linha de resumo se a janela anterior acabou de fechar, ou None."""
         line = None
         with self.lock:
@@ -173,6 +199,8 @@ class TrafficCounter:
                 self._reset(now)
             self.total[0] += 1
             self.total[1] += size
+            if gate:
+                self.gate[0 if gate == "parada" else 1] += 1
             entry = self.agents.get(name)
             if entry is None and len(self.agents) < MAX_KEYS:
                 entry = self.agents[name] = [0, 0, 0]
@@ -200,6 +228,8 @@ class TrafficCounter:
             where = ", ".join(f"{g} {c}" for g, c in top)
             extra = f", {blocked} bloqueados" if blocked else ""
             parts.append(f"{name}: {count} pedidos, {_human(size)}{extra} ({where})")
+        if any(self.gate):
+            parts.append(f"conferência de entrada: {self.gate[0]} paradas, {self.gate[1]} abertas")
         busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 100), key=lambda item: item[1], reverse=True)[:3]
         if busy:
             parts.append("redes sem nome conhecido com muitos pedidos: " + ", ".join(f"{n} {c}" for n, c in busy))
@@ -233,10 +263,12 @@ class _CountedBody:
 def install(app):
     """Liga o bloqueio dos robôs de treino de IA e o resumo de tráfego. Registre antes da compressão,
     porque o Flask roda os after_request de trás para frente e o tamanho contado deve ser o já comprimido."""
-    from flask import Response, request
+    from flask import Response, request, session
 
     import core
 
+    # Nos testes a conferência fica desligada, para cada um abrir /entrar direto; quem a testa liga com AUTH_GATE=True.
+    app.config.setdefault("AUTH_GATE", not app.config.get("TESTING") and os.getenv("AUTH_GATE", "1") != "0")
     throttle = app.extensions["auth_throttle"] = AuthThrottle()
 
     @app.before_request
@@ -257,6 +289,16 @@ def install(app):
                     body = "Muitas aberturas desta tela a partir da sua rede. Tente de novo em alguns minutos."
                     return Response(body, status=429, mimetype="text/plain",
                                     headers={"Retry-After": str(wait), "Cache-Control": "no-store"})
+                # Buscadores e prévias de link têm nome próprio e não passam por aqui.
+                if name == "navegador" and app.config["AUTH_GATE"]:
+                    if session:      # qualquer coisa na sessão prova que este navegador devolve o cookie do site
+                        request.environ["biblia.gate"] = "aberta"
+                    else:
+                        session[GATE_KEY] = 1
+                        request.environ["biblia.gate"] = "parada"
+                        request.environ["biblia.agent"] = (name, True)
+                        body = GATE_PAGE % app.jinja_env.globals["csp_nonce"]()
+                        return Response(body, status=403, mimetype="text/html", headers={"Cache-Control": "no-store"})
 
     @app.after_request
     def count_traffic(response):
@@ -267,10 +309,11 @@ def install(app):
             unnamed = name == "navegador" or name.startswith("outro robô")
             path, ip = request.path, core.client_ip() if unnamed else ""
             denied = blocked and response.status_code in (403, 429)
+            gate = request.environ.get("biblia.gate", "")
 
             def record(size):
                 try:
-                    line = counter.add(name, path, size, blocked=denied, ip=ip)
+                    line = counter.add(name, path, size, blocked=denied, ip=ip, gate=gate)
                     if line:
                         print(line, flush=True)
                 except Exception as error:     # o resumo nunca pode derrubar uma página
