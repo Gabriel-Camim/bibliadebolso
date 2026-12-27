@@ -231,3 +231,73 @@ class TelasDeEntrada(TestCase):
         line = counter.add("navegador", "/", 10)
         self.assertIn("120 bloqueados", line)
         self.assertIn("redes sem nome conhecido com muitos pedidos: 203.0.113.0/24 120", line)
+
+
+class ConferenciaDeEntrada(TestCase):
+    """Um navegador sem sessão recebe antes uma página que grava o cookie e recarrega; robô sem cookies não passa dela."""
+
+    def build(self, **config):
+        from app import create_app
+        folder = self.enterContext(TemporaryDirectory())
+        with patch.dict(os.environ, {"HOMOLOGACAO": ""}):
+            return create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=Path(folder) / "site.db", AUTH_GATE=True, **config))
+
+    def test_robot_without_cookies_never_sees_the_forms(self):
+        app = self.build()
+        for number, path in enumerate(("/entrar?next=/biblia/PSA/23", "/cadastro", "/entrar", "/cadastro/")):
+            client = app.test_client(use_cookies=False)       # cada abertura vem de um IP novo e sem cookie, como o robô
+            page = client.get(path, headers={"User-Agent": CHROME, "CF-Connecting-IP": f"198.51.100.{number + 1}"})
+            self.assertEqual(page.status_code, 403, path)
+            text = page.get_data(as_text=True)
+            self.assertNotIn("<form", text)
+            self.assertNotIn("/cadastro", text)               # nenhum link novo para seguir
+            self.assertLess(len(text), 2500)
+            self.assertEqual(page.headers["Cache-Control"], "no-store")
+
+    def test_browser_passes_on_the_reload_and_stays_in(self):
+        client = self.build().test_client()
+        first = client.get("/entrar?next=/biblia/PSA/23", headers={"User-Agent": CHROME})
+        self.assertEqual(first.status_code, 403)
+        nonce = first.get_data(as_text=True).split('nonce="', 1)[1].split('"', 1)[0]
+        self.assertIn(f"'nonce-{nonce}'", first.headers["Content-Security-Policy"])      # o script pode rodar
+        second = client.get("/entrar?next=/biblia/PSA/23", headers={"User-Agent": CHROME})
+        self.assertEqual(second.status_code, 200)
+        self.assertIn('value="/biblia/PSA/23"', second.get_data(as_text=True))           # o destino continua lá
+        self.assertEqual(client.get("/cadastro", headers={"User-Agent": CHROME}).status_code, 200)
+
+    def test_existing_session_goes_straight_in(self):
+        client = self.build().test_client()
+        with client.session_transaction() as current:
+            current["cart"] = {"1": 1}
+        self.assertEqual(client.get("/cadastro", headers={"User-Agent": CHROME}).status_code, 200)
+
+    def test_search_engines_previews_and_other_pages_are_not_checked(self):
+        app = self.build()
+        for agent in (GOOGLEBOT, "WhatsApp/2.24.1 A", "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"):
+            page = app.test_client(use_cookies=False).get("/entrar", headers={"User-Agent": agent})
+            self.assertEqual(page.status_code, 200, agent)
+        for path in ("/", "/biblia/PSA/23", "/loja"):
+            page = app.test_client(use_cookies=False).get(path, headers={"User-Agent": CHROME})
+            self.assertEqual(page.status_code, 200, path)
+
+    def test_stopped_openings_are_not_counted_as_visits(self):
+        app = self.build()
+        app.test_client(use_cookies=False).get("/entrar", headers={"User-Agent": CHROME})
+        with app.app_context():
+            from core import get_db
+            total = get_db().execute("SELECT count(*) FROM site_events WHERE path='/entrar'").fetchone()[0]
+        self.assertEqual(total, 0)
+
+    def test_can_be_turned_off(self):
+        app = self.build()
+        app.config["AUTH_GATE"] = False
+        self.assertEqual(app.test_client(use_cookies=False).get("/entrar", headers={"User-Agent": CHROME}).status_code, 200)
+
+    def test_summary_shows_the_gate(self):
+        now = [0.0]
+        counter = robots_guard.TrafficCounter(window=600, clock=lambda: now[0])
+        for _ in range(5):
+            counter.add("navegador", "/entrar", 900, blocked=True, gate="parada")
+        counter.add("navegador", "/entrar", 7000, gate="aberta")
+        now[0] = 700
+        self.assertIn("conferência de entrada: 5 paradas, 1 abertas", counter.add("navegador", "/", 10))
