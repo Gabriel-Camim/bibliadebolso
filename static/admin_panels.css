@@ -15,6 +15,7 @@
 .tile small {display:block;margin-top:.2rem;color:var(--muted);font-size:.78rem;line-height:1.35}
 .tile.warn dd {color:var(--danger)}
 .period {display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.period-stack {display:grid;gap:.5rem}
 .period a {padding:.3rem .75rem;border-radius:99px;border:1px solid var(--line-2);text-decoration:none;color:var(--ink-2);font:600 .82rem var(--sans)}
 .period a[aria-current="true"] {background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .hbars {list-style:none;margin:0;padding:0;display:grid;gap:.4rem}

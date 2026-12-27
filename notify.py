@@ -17,7 +17,7 @@ Variáveis na Render (nada é gravado no banco nem aparece no painel)
 import os
 import re
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 import requests
@@ -223,12 +223,18 @@ def search_lines(db, now):
     de entrada e as 5 páginas que mais receberam gente. Se a consulta falhar, o relatório sai sem esta parte."""
     import metrics
     try:
-        data = metrics.search_arrivals(db, now.date())
+        # Só gente, desde que a medição exista: há robô que finge vir do Google (4 mil "visitas" em dez/2026, zero cliques).
+        crowd = metrics.crowd(db, first=(now.date() - timedelta(days=14)).isoformat())
+        counted = crowd["since"] is not None
+        data = metrics.search_arrivals(db, now.date(), who=crowd if counted else None)
     except Exception as error:
         current_app.logger.warning("Relatório: falha ao contar as visitas do Google (%s)", type(error).__name__)
         return []
     # Como a visita é contada está no painel (/ademir/metricas); aqui só os números, para caber no WhatsApp.
-    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({data['previous']} na semana anterior)"]
+    before = f"{data['previous']} na semana anterior"
+    if counted and crowd["partial"]:          # as duas semanas ainda não foram medidas inteiras: não dá para comparar
+        before = f"só gente, medida desde {crowd['since'][8:10]}/{crowd['since'][5:7]}"
+    lines = [f"🔎 Google, últimos 7 dias: {data['visits']} visitas ({before})"]
     if not data["visits"]:
         return lines
     lines += [f"{g['label']}: {g['visits']}" for g in data["groups"]]
