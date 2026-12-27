@@ -79,10 +79,10 @@ a{display:inline-block;padding:.7rem 1.4rem;border-radius:.7rem;background:#234a
 <script nonce="%s">
 (function () {
   var last = 0;
-  try { last = +sessionStorage.getItem("porta") || 0; sessionStorage.setItem("porta", Date.now()); } catch (e) { last = navigator.cookieEnabled ? 0 : Date.now(); }
+  try { last = +sessionStorage.getItem("porta") || 0; sessionStorage.setItem("porta", Date.now()); } catch (e) { last = Date.now(); }
   if (navigator.cookieEnabled && Date.now() - last > 15000) { location.reload(); return; }
   document.querySelector("main").className = "agora";
-  document.getElementById("aviso").textContent = "Seu navegador não guardou o cookie que mantém você na conta. Libere os cookies deste site e toque em Continuar.";
+  document.getElementById("aviso").textContent = "Toque em Continuar. Se esta tela voltar, libere os cookies deste site: é um cookie que mantém você na conta.";
 })();
 </script></body></html>"""
 
