@@ -5,6 +5,10 @@ Princípios de privacidade
   * Visitantes sem conta são contados por um identificador que muda todo dia e vem de um hash (IP + navegador
     + segredo). O IP em si nunca é guardado e nenhum cookie novo é criado para isso.
   * Quem envia o sinal "Do Not Track" ou "Sec-GPC" não gera eventos de visita.
+Gente ou robô
+  * Um robô com nome de navegador comum também abre páginas e vira visita (kind='view'). O que separa gente é o evento
+    kind='human': a própria página avisa (POST /visita) quando alguém toca, digita, rola ou fica 8 segundos com ela na
+    tela. Ele leva só o identificador do dia, sem nada do que a pessoa fez.
 Custos são estimativas calculadas com a tabela de preços editável em /ademir/ia. Confira sempre a fatura da OpenAI.
 """
 import hashlib
@@ -133,6 +137,8 @@ _cache = {"at": 0.0, "values": None}
 _lock = threading.Lock()
 _buffer = []
 _flushed_at = [time.monotonic()]
+_people = set()             # identificadores do dia já confirmados como gente neste processo (evita gravar de novo a cada página)
+PEOPLE_MAX = 20000
 
 
 def init_telemetry(db):
@@ -456,6 +462,21 @@ def record_event(kind, path="", detail="", user_id=None):
         core._ensure_flusher()
 
 
+def record_human():
+    """A página avisou que há alguém usando: grava uma vez por visitante e dia que aquele identificador é de gente."""
+    visitor = _visitor_id()
+    with _lock:
+        if visitor in _people:
+            return
+    if len(_people) >= PEOPLE_MAX:       # o identificador muda todo dia; a lista antiga não serve mais
+        with _lock:
+            _people.clear()
+    user = getattr(g, "user", None)
+    record_event("human", user_id=user["id"] if user else None)
+    with _lock:
+        _people.add(visitor)
+
+
 def flush(db=None):
     with _lock:
         rows = _buffer[:]
@@ -477,6 +498,15 @@ def install(app):
     with _lock:
         _cache["values"] = None      # cada aplicação começa lendo a própria configuração
         _buffer.clear()
+        _people.clear()
+
+    @app.post("/visita")
+    def human_visit():
+        # Passa pela conferência dos formulários (token da sessão): só chega aqui quem abriu a página, guardou o cookie do
+        # site e rodou o script dela. Não mexe na sessão, para nunca disputar o cookie com o que a pessoa está fazendo.
+        record_human()
+        return "", 204
+
     @app.before_request
     def capture_touch():
         if request.method != "GET" or request.path.startswith(SKIP_PREFIXES) or not _tracking_allowed():

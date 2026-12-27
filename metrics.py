@@ -1,4 +1,5 @@
 """Consultas de métricas para o painel do dono. Só leitura; nada aqui altera dados."""
+import json
 import time
 from datetime import datetime, timedelta
 
@@ -38,36 +39,92 @@ def series(db, sql, days, params=()):
     return [found.get(d, 0) or 0 for d in days]
 
 
+# ───────────────────────── Gente, robôs e as visitas do dono ─────────────────────────
+
+# O que só acontece quando alguém usa a página: o aviso dela (telemetry.record_human) e os toques no gerador de cartões.
+HUMAN_KINDS = ("human", "card_daily", "card_edit", "card_format", "card_text", "card_photo", "card_download", "card_share")
+
+
+def house_ids(db):
+    """Contas do dono: a do painel e as que têm o mesmo celular dela (contas de teste)."""
+    from accounts import _setting
+    owner = db.execute("SELECT id, phone_e164 FROM users WHERE google_sub=? AND auth_provider='google'",
+                       (_setting("OWNER_GOOGLE_SUB") or "",)).fetchone()
+    if owner is None:
+        return []
+    if not owner[1]:
+        return [owner[0]]
+    return sorted(row[0] for row in db.execute("SELECT id FROM users WHERE id=? OR phone_e164=?", (owner[0], owner[1])))
+
+
+def crowd(db, n=30, first=None):
+    """Separa os visitantes do período em gente, casa (o dono) e o resto (robôs e quem saiu antes de dar sinal).
+
+    Gente é quem deu um sinal de uso (HUMAN_KINDS) ou entrou numa conta. O identificador já é de um dia só, então basta
+    ele. Casa são os identificadores do dia em que uma conta do dono apareceu, mesmo nas páginas abertas sem login.
+    `people` e `house_users` saem em JSON para as consultas filtrarem com json_each, num parâmetro só."""
+    first = first or days_back(n)[0]
+    house_users = json.dumps(house_ids(db))
+    kinds = ",".join("?" for _ in HUMAN_KINDS)
+    seen, house = set(), set()
+    for visitor, mine in db.execute(f"""SELECT visitor, max(coalesce(user_id IN (SELECT value FROM json_each(?)), 0))
+                                        FROM site_events WHERE day>=? AND (kind IN ({kinds}) OR user_id IS NOT NULL)
+                                        GROUP BY visitor""", (house_users, first, *HUMAN_KINDS)):
+        (house if mine else seen).add(visitor)
+    total = _one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?", (first,))
+    known = seen | house
+    known_views = _one(db, """SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?
+                              AND visitor IN (SELECT value FROM json_each(?))""", (first, json.dumps(sorted(known)))) if known else 0
+    since = db.execute("SELECT min(day) FROM site_events WHERE kind='human'").fetchone()[0]
+    return dict(people=json.dumps(sorted(seen)), house_users=house_users, n_people=len(seen), n_house=len(house),
+                n_other=total - known_views, since=since, partial=since is None or since > first)
+
+
+def _only(who):
+    """Trecho de SQL e parâmetros que deixam só gente em site_events. Sem `who`, conta tudo."""
+    return (" AND visitor IN (SELECT value FROM json_each(?))", (who["people"],)) if who else ("", ())
+
+
+def _guests(who, column):
+    """O mesmo para as tabelas de contas e pedidos: tira as contas do dono."""
+    return (f" AND ({column} IS NULL OR {column} NOT IN (SELECT value FROM json_each(?)))", (who["house_users"],)) if who else ("", ())
+
+
 # ───────────────────────── Audiência ─────────────────────────
 
-def audience(db, n=30):
+def audience(db, n=30, who=None):
+    """Audiência do período. Com `who` (de crowd), só gente e sem as contas do dono."""
     days = days_back(n)
     first = days[0]
-    views = series(db, "SELECT day, count(*) FROM site_events WHERE kind='view' AND day>=? GROUP BY day", days)
-    visitors = series(db, "SELECT day, count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? GROUP BY day", days)
-    signups = series(db, "SELECT substr(created_at,1,10) d, count(*) FROM users WHERE created_at>=? GROUP BY d", days)
-    active = series(db, "SELECT day, count(DISTINCT user_id) FROM site_events WHERE user_id IS NOT NULL AND day>=? GROUP BY day", days)
+    only, ids = _only(who)
+    guest_user, mine = _guests(who, "user_id")
+    guest_account, _ = _guests(who, "id")
+    views = series(db, f"SELECT day, count(*) FROM site_events WHERE kind='view' AND day>=?{only} GROUP BY day", days, ids)
+    visitors = series(db, f"SELECT day, count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?{only} GROUP BY day", days, ids)
+    signups = series(db, f"SELECT substr(created_at,1,10) d, count(*) FROM users WHERE created_at>=?{guest_account} GROUP BY d", days, mine)
+    active = series(db, f"SELECT day, count(DISTINCT user_id) FROM site_events WHERE user_id IS NOT NULL AND day>=?{guest_user} GROUP BY day", days, mine)
     t = today()
 
     def uniq(back):
         start = (t - timedelta(days=back - 1)).isoformat()
-        return _one(db, "SELECT count(DISTINCT user_id) FROM site_events WHERE user_id IS NOT NULL AND day>=?", (start,))
+        return _one(db, f"SELECT count(DISTINCT user_id) FROM site_events WHERE user_id IS NOT NULL AND day>=?{guest_user}", (start, *mine))
 
-    pages = _rows(db, """SELECT path, count(*) views, count(DISTINCT visitor) visitors FROM site_events
-                         WHERE kind='view' AND day>=? GROUP BY path ORDER BY views DESC LIMIT 15""", (first,))
+    pages = _rows(db, f"""SELECT path, count(*) views, count(DISTINCT visitor) visitors FROM site_events
+                          WHERE kind='view' AND day>=?{only} GROUP BY path ORDER BY views DESC LIMIT 15""", (first, *ids))
     hours = [0] * 24
-    for hour, count in db.execute("SELECT hour, count(*) FROM site_events WHERE kind='view' AND day>=? GROUP BY hour", (first,)):
+    for hour, count in db.execute(f"SELECT hour, count(*) FROM site_events WHERE kind='view' AND day>=?{only} GROUP BY hour", (first, *ids)):
         hours[hour] = count
     return dict(days=days, views=views, visitors=visitors, signups=signups, active=active, dau=uniq(1), wau=uniq(7), mau=uniq(30),
-                pages=pages, hours=hours, total_views=sum(views), total_visitors=_one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?", (first,)),
-                total_signups=sum(signups), users_total=_one(db, "SELECT count(*) FROM users"))
+                pages=pages, hours=hours, total_views=sum(views), total_visitors=_one(db, f"SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?{only}", (first, *ids)),
+                total_signups=sum(signups), users_total=_one(db, f"SELECT count(*) FROM users WHERE 1=1{guest_account}", mine))
 
 
-def breakdown(db, column, n=30, kind="view", limit=12):
+def breakdown(db, column, n=30, kind="view", limit=12, who=None):
     assert column in ("source", "medium", "device", "browser", "os", "lang", "campaign")
     first = days_back(n)[0]
+    only, ids = _only(who)
     rows = _rows(db, f"""SELECT {column} label, count(DISTINCT visitor) visitors, count(*) views FROM site_events
-                         WHERE kind=? AND day>=? AND {column}!='' GROUP BY {column} ORDER BY visitors DESC LIMIT ?""", (kind, first, limit))
+                         WHERE kind=? AND day>=? AND {column}!=''{only} GROUP BY {column} ORDER BY visitors DESC LIMIT ?""", (kind, first, *ids, limit))
     total = sum(r["visitors"] for r in rows) or 1
     for r in rows:
         r["share"] = r["visitors"] / total
@@ -105,7 +162,7 @@ def landing_name(path):
     return path[:48]
 
 
-def search_arrivals(db, today_date, source="google", days=7, top=5):
+def search_arrivals(db, today_date, source="google", days=7, top=5, who=None):
     """Visitas que chegaram pela busca (Google, por padrão) nos `days` dias completos antes de `today_date`, e no período
     igual anterior, para comparar.
 
@@ -114,15 +171,18 @@ def search_arrivals(db, today_date, source="google", days=7, top=5):
     tem todas as páginas seguintes marcadas como "google", inclusive em outro dia enquanto a sessão durar.
     Por isso uma visita aqui é uma pessoa (o identificador diário do visitante) num dia, e a página de entrada é a
     primeira que ela abriu naquele dia. Recarregar ou navegar pelo site não infla o número. Só conta medium='busca'
-    (resultado orgânico); anúncio do Google com utm_source=google fica de fora."""
+    (resultado orgânico); anúncio do Google com utm_source=google fica de fora.
+
+    `who` (de crowd, com os dois períodos dentro) deixa só gente: há robô que finge ter vindo do Google."""
     end = today_date
     start = end - timedelta(days=days)
     previous_start = start - timedelta(days=days)
-    rows = db.execute("""SELECT e.day, e.path FROM site_events e JOIN (
-                             SELECT min(id) first FROM site_events
-                             WHERE day>=? AND day<? AND kind='view' AND source=? AND medium='busca'
-                             GROUP BY day, visitor) f ON e.id=f.first""",
-                      (previous_start.isoformat(), end.isoformat(), source)).fetchall()
+    only, ids = _only(who)
+    rows = db.execute(f"""SELECT e.day, e.path FROM site_events e JOIN (
+                              SELECT min(id) first FROM site_events
+                              WHERE day>=? AND day<? AND kind='view' AND source=? AND medium='busca'{only}
+                              GROUP BY day, visitor) f ON e.id=f.first""",
+                      (previous_start.isoformat(), end.isoformat(), source, *ids)).fetchall()
     cutoff = start.isoformat()
     current = [row[1] for row in rows if row[0] >= cutoff]
     groups, pages = {}, {}
@@ -219,14 +279,18 @@ def top_ai_users(db, n=30, limit=15):
 
 # ───────────────────────── Funil ─────────────────────────
 
-def funnel(db, n=30):
+def funnel(db, n=30, who=None):
     first = days_back(n)[0]
-    visitors = _one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?", (first,))
-    signups = _one(db, "SELECT count(*) FROM users WHERE substr(created_at,1,10)>=?", (first,))
-    asked = _one(db, "SELECT count(DISTINCT user_id) FROM ai_usage WHERE kind='chat' AND day>=?", (first,))
-    started = _one(db, "SELECT count(*) FROM billing_orders WHERE created>=strftime('%s',?)", (first,))
-    paid = _one(db, """SELECT count(DISTINCT o.id) FROM billing_orders o JOIN billing_invoices i ON i.order_id=o.id
-                       WHERE o.created>=strftime('%s',?) AND i.amount>0""", (first,))
+    only, ids = _only(who)
+    guest_user, mine = _guests(who, "user_id")
+    guest_account, _ = _guests(who, "id")
+    guest_order, _ = _guests(who, "o.user_id")
+    visitors = _one(db, f"SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?{only}", (first, *ids))
+    signups = _one(db, f"SELECT count(*) FROM users WHERE substr(created_at,1,10)>=?{guest_account}", (first, *mine))
+    asked = _one(db, f"SELECT count(DISTINCT user_id) FROM ai_usage WHERE kind='chat' AND day>=?{guest_user}", (first, *mine))
+    started = _one(db, f"SELECT count(*) FROM billing_orders WHERE created>=strftime('%s',?){guest_user}", (first, *mine))
+    paid = _one(db, f"""SELECT count(DISTINCT o.id) FROM billing_orders o JOIN billing_invoices i ON i.order_id=o.id
+                        WHERE o.created>=strftime('%s',?) AND i.amount>0{guest_order}""", (first, *mine))
     steps = [("Visitantes", visitors), ("Contas criadas", signups), ("Usaram o agente de estudos", asked), ("Iniciaram a assinatura", started), ("Pagaram", paid)]
     out, prev = [], None
     for label, value in steps:
@@ -235,15 +299,16 @@ def funnel(db, n=30):
     return out
 
 
-def card_funnel(db, n=30):
+def card_funnel(db, n=30, who=None):
     """Cartão do versículo: quantos visitantes abriram o gerador, trocaram o fundo, baixaram e tocaram em Compartilhar.
     Conta visitantes distintos (o identificador muda a cada dia), não toques; quem pede "Não rastrear" fica de fora."""
     first = days_back(n)[0]
-    opened = _one(db, """SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?
-                         AND path LIKE '/cartao/%' AND path NOT LIKE '/cartao/%.png'""", (first,))
+    only, ids = _only(who)
+    opened = _one(db, f"""SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=?
+                          AND path LIKE '/cartao/%' AND path NOT LIKE '/cartao/%.png'{only}""", (first, *ids))
 
     def did(kind):
-        return _one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind=? AND day>=?", (kind, first))
+        return _one(db, f"SELECT count(DISTINCT visitor) FROM site_events WHERE kind=? AND day>=?{only}", (kind, first, *ids))
 
     steps = [("Abriram o gerador", opened), ("Trocaram o fundo", did("card_edit")), ("Trocaram o formato", did("card_format")),
              ("Mexeram no texto", did("card_text")),
@@ -253,20 +318,20 @@ def card_funnel(db, n=30):
     # A volta: quem abriu um cartão recebido (/c/<código>, inclusive digitando o endereço do rodapé) e as contas novas
     # cuja primeira origem foi um cartão (telemetry.attach_acquisition).
     back = dict(
-        opened=_one(db, "SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND path LIKE '/c/%'", (first,)),
-        made=_one(db, """SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND source='cartao'
-                         AND path LIKE '/cartao/%'""", (first,)),
+        opened=_one(db, f"SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND path LIKE '/c/%'{only}", (first, *ids)),
+        made=_one(db, f"""SELECT count(DISTINCT visitor) FROM site_events WHERE kind='view' AND day>=? AND source='cartao'
+                          AND path LIKE '/cartao/%'{only}""", (first, *ids)),
         accounts=_one(db, "SELECT count(*) FROM user_acquisition WHERE source='cartao' AND first_seen>=?", (first,)))
     channels = {row[0] or "folha": row[1] for row in db.execute(
-        "SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_share' AND day>=? GROUP BY detail", (first,))}
-    styles = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_edit' AND day>=?
-                          GROUP BY detail ORDER BY n DESC""", (first,))
-    formats = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_format' AND day>=?
-                           GROUP BY detail ORDER BY n DESC""", (first,))
+        f"SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_share' AND day>=?{only} GROUP BY detail", (first, *ids))}
+    styles = _rows(db, f"""SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_edit' AND day>=?{only}
+                          GROUP BY detail ORDER BY n DESC""", (first, *ids))
+    formats = _rows(db, f"""SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_format' AND day>=?{only}
+                           GROUP BY detail ORDER BY n DESC""", (first, *ids))
     daily = {row[0]: row[1] for row in db.execute(
-        "SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_daily' AND day>=? GROUP BY detail", (first,))}
-    texts = _rows(db, """SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_text' AND day>=?
-                         GROUP BY detail ORDER BY n DESC LIMIT 8""", (first,))
+        f"SELECT detail, count(DISTINCT visitor) FROM site_events WHERE kind='card_daily' AND day>=?{only} GROUP BY detail", (first, *ids))}
+    texts = _rows(db, f"""SELECT detail label, count(DISTINCT visitor) n FROM site_events WHERE kind='card_text' AND day>=?{only}
+                         GROUP BY detail ORDER BY n DESC LIMIT 8""", (first, *ids))
     return dict(steps=out, channels=channels, styles=styles, formats=formats, texts=texts, back=back, daily=daily)
 
 

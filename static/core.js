@@ -564,6 +564,23 @@ document.querySelectorAll("form[data-submit-on-change]").forEach(form => {
   form.addEventListener("change", () => form.requestSubmit ? form.requestSubmit() : form.submit());
 });
 
+// Gente ou robô: avisa ao site, uma vez por página, que alguém está usando (toque, tecla, rolagem ou 8 segundos com a
+// página na tela). Vai só o aviso, sem o que foi tocado ou digitado. O painel do dono conta como gente quem deu esse sinal.
+(() => {
+  const token = document.querySelector('meta[name="csrf-token"]')?.content;
+  if (!token || navigator.webdriver || navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const signs = ["pointerdown", "touchstart", "keydown", "wheel"];
+  let seconds = 0;
+  const tell = event => {
+    if (event && !event.isTrusted) return;
+    clearInterval(clock);
+    signs.forEach(name => removeEventListener(name, tell, true));
+    fetch("/visita", {method: "POST", keepalive: true, credentials: "same-origin", headers: {"X-CSRF-Token": token}}).catch(() => {});
+  };
+  const clock = setInterval(() => { if (document.visibilityState === "visible" && ++seconds >= 8) tell(); }, 1000);
+  signs.forEach(name => addEventListener(name, tell, {capture: true, passive: true}));
+})();
+
 /* ── share_sheet.js ── */
 /* Folha única de Compartilhar. Qualquer botão com [data-share-sheet] (ou uma chamada a window.shareSheet({...}))
    abre as mesmas opções: publicar no meu feed, mandar por mensagem a um amigo, WhatsApp, copiar o link e os outros apps do aparelho.

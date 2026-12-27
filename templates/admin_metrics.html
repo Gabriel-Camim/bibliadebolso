@@ -6,17 +6,33 @@
 <section class="ap">
   <div class="page-head"><div><span class="tag">Administração</span><h1>Métricas</h1>
     <p>Visão única do negócio: audiência, aquisição, receita, loja, afiliados e custo da IA. Valores em reais; o custo de IA é uma estimativa que você ajusta em <a href="{{ url_for('admin_panels.ai_panel') }}">IA</a>.</p></div>
-    <div class="period" role="group" aria-label="Período">
-      {% for p in periods %}<a href="?dias={{ p }}"{% if p == n %} aria-current="true"{% endif %}>{{ p }} dias</a>{% endfor %}
+    <div class="period-stack">
+      <div class="period" role="group" aria-label="Período">
+        {% for p in periods %}<a href="?dias={{ p }}{{ '&ver=tudo' if everyone }}"{% if p == n %} aria-current="true"{% endif %}>{{ p }} dias</a>{% endfor %}
+      </div>
+      <div class="period" role="group" aria-label="Quem contar">
+        <a href="?dias={{ n }}"{% if not everyone %} aria-current="true"{% endif %}>Só gente</a>
+        <a href="?dias={{ n }}&ver=tudo"{% if everyone %} aria-current="true"{% endif %}>Tudo, com robôs</a>
+      </div>
     </div></div>
   {{ nav('metrics') }}
 
   {% if not subs.live %}<p class="note warn">Modo de teste da Stripe: os valores de receita vêm de compras de teste e não são dinheiro real.</p>{% endif %}
 
+  <article class="card"><h2>Quem abriu o site</h2>
+    <dl class="tiles">
+      {{ tile('Gente', crowd.n_people|num, 'usou a página ou entrou na conta') }}
+      {{ tile('Você', crowd.n_house|num, 'sua conta e as de teste com o seu celular') }}
+      {{ tile('Robôs e sem sinal de uso', crowd.n_other|num, 'fora das contas de "Só gente"') }}
+    </dl>
+    <p class="note">Gente é quem tocou, digitou, rolou ou ficou 8 segundos com a página na tela. Quem sai antes disso fica com os robôs. Cada visitante conta uma vez por dia, então a mesma pessoa em dois dias, ou no celular e no computador, conta duas vezes. Você só é reconhecido nos dias em que entra na conta.</p>
+    {% if crowd.since is none %}<p class="note warn">A medição de gente ainda não recebeu nenhum sinal. Por enquanto só aparecem as contas que entraram e quem mexeu no gerador de cartões.</p>
+    {% elif crowd.partial %}<p class="note warn">A medição de gente começou em {{ crowd.since[8:10] }}/{{ crowd.since[5:7] }}. Antes disso só aparecem as contas que entraram e quem mexeu no gerador de cartões.</p>{% endif %}</article>
+
   <dl class="tiles">
-    {{ tile('Contas', audience.users_total|num, audience.total_signups|num ~ ' novas em ' ~ n ~ ' dias') }}
+    {{ tile('Contas', audience.users_total|num, audience.total_signups|num ~ ' novas em ' ~ n ~ ' dias' ~ ('' if everyone else ', sem as suas')) }}
     {{ tile('Ativos hoje / 7d / 30d', audience.dau|num ~ ' / ' ~ audience.wau|num ~ ' / ' ~ audience.mau|num, 'contas com login que visitaram') }}
-    {{ tile('Visitantes (' ~ n ~ 'd)', audience.total_visitors|num, audience.total_views|num ~ ' páginas vistas') }}
+    {{ tile('Visitantes (' ~ n ~ 'd)', audience.total_visitors|num, audience.total_views|num ~ ' páginas vistas' ~ (', com robôs' if everyone else ' por gente')) }}
     {{ tile('MRR', subs.mrr_cents|brl, subs.active ~ ' assinaturas ativas') }}
     {{ tile('Pagantes / grátis', (subs.paying_users + subs.manual) ~ ' / ' ~ subs.free_users, 'inclui ' ~ subs.manual ~ ' licenças manuais') }}
     {{ tile('Churn acumulado', subs.churn|pct, subs.canceled ~ ' de ' ~ subs.started ~ ' assinaturas') }}
@@ -64,7 +80,7 @@
   </div>
 
   <article class="card"><h2>Chegadas pela busca do Google</h2>
-    <p class="note">{{ google.start.strftime('%d/%m') }} a {{ google.end.strftime('%d/%m') }} (7 dias completos): <strong>{{ google.visits|num }}</strong> visitas, {{ google.previous|num }} nos 7 dias anteriores. Uma visita é uma pessoa num dia, contada na primeira página que abriu; quem chegou pelo Google e volta outro dia no mesmo navegador conta de novo. Anúncios com UTM ficam de fora.</p>
+    <p class="note">{{ google.start.strftime('%d/%m') }} a {{ google.end.strftime('%d/%m') }} (7 dias completos): <strong>{{ google.visits|num }}</strong> visitas, {{ google.previous|num }} nos 7 dias anteriores. Uma visita é uma pessoa num dia, contada na primeira página que abriu; quem chegou pelo Google e volta outro dia no mesmo navegador conta de novo. Anúncios com UTM ficam de fora.{% if everyone %} Há robôs que fingem vir do Google: compare com os cliques em Posição no Google.{% endif %}</p>
     {% if google.visits %}<div class="grid2">
       <div class="scroll"><table><thead><tr><th>Grupo de página</th><th class="n">Visitas</th></tr></thead><tbody>
         {% for row in google.groups %}<tr><td>{{ row.label }}</td><td class="n">{{ row.visits|num }}</td></tr>{% endfor %}

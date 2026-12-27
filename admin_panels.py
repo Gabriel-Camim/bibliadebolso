@@ -29,14 +29,18 @@ def _period():
 def overview():
     db, n = get_db(), _period()
     telemetry.flush(db)
+    everyone = request.args.get("ver") == "tudo"      # o padrão conta só gente; "tudo" inclui robôs e o próprio dono
+    crowd = metrics.crowd(db, n)
+    who = None if everyone else crowd
+    google_who = None if everyone else metrics.crowd(db, first=metrics.days_back(15)[0])      # duas semanas completas
     return render_template(
-        "admin_metrics.html", n=n, periods=PERIODS, audience=metrics.audience(db, n), subs=metrics.subscriptions(db),
-        ai=metrics.ai_summary(db, n), funnel=metrics.funnel(db, n), cards=metrics.card_funnel(db, n), shop=metrics.shop_summary(db, n),
+        "admin_metrics.html", n=n, periods=PERIODS, everyone=everyone, crowd=crowd, audience=metrics.audience(db, n, who), subs=metrics.subscriptions(db),
+        ai=metrics.ai_summary(db, n), funnel=metrics.funnel(db, n, who), cards=metrics.card_funnel(db, n, who), shop=metrics.shop_summary(db, n),
         aff=metrics.affiliate_summary(db), top_users=metrics.top_ai_users(db, n),
-        sources=metrics.breakdown(db, "source", n), mediums=metrics.breakdown(db, "medium", n),
-        devices=metrics.breakdown(db, "device", n), browsers=metrics.breakdown(db, "browser", n),
-        systems=metrics.breakdown(db, "os", n), langs=metrics.breakdown(db, "lang", n),
-        campaigns=metrics.breakdown(db, "campaign", n), google=metrics.search_arrivals(db, metrics.today()),
+        sources=metrics.breakdown(db, "source", n, who=who), mediums=metrics.breakdown(db, "medium", n, who=who),
+        devices=metrics.breakdown(db, "device", n, who=who), browsers=metrics.breakdown(db, "browser", n, who=who),
+        systems=metrics.breakdown(db, "os", n, who=who), langs=metrics.breakdown(db, "lang", n, who=who),
+        campaigns=metrics.breakdown(db, "campaign", n, who=who), google=metrics.search_arrivals(db, metrics.today(), who=google_who),
         gsc=search_console.summary())
 
 

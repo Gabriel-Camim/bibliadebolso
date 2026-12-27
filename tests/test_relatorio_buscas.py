@@ -137,6 +137,7 @@ class GoogleWeekReport(TestCase):
             with db:
                 db.execute("INSERT INTO users(google_sub,email,name,phone_e164) VALUES('dono','dono@example.invalid','Dono','+5511987654321')")
         self.add(metrics.today() - timedelta(days=1), "a", "/biblia/PSA/23")
+        self.add(metrics.today() - timedelta(days=1), "a", "", kind="human")      # o painel conta só gente
         owner = self.app.test_client()
         with owner.session_transaction() as saved:
             saved["user_id"] = 1
