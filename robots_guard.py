@@ -7,10 +7,12 @@
   continuam vendo a página), e um mesmo IP que abre essas telas mais de 100 vezes em 10 minutos espera alguns minutos.
 - Quem chega a essas telas sem sessão passa antes por uma conferência: uma página mínima que grava o cookie da sessão e
   recarrega sozinha. Num navegador de verdade é um piscar; um robô que troca de IP e não guarda cookies para ali.
+- Redes de servidores alugados de onde só chega robô com nome de navegador (BLOCKED_NETS) recebem 403 no site todo.
 - A cada 10 minutos sai uma linha no registro do servidor com os pedidos e os bytes de cada tipo de visitante,
   para saber quem consome a banda. Nada vai para o banco e nenhum IP inteiro é gravado.
 """
 import ipaddress
+import logging
 import os
 import threading
 import time
@@ -69,6 +71,15 @@ AUTH_MAX_IPS = 5000     # memória: acima disso a janela recomeça
 # GATE_KEY marca na sessão (o mesmo cookie do site, nenhum novo) que o navegador já passou pela conferência.
 # AUTH_GATE=0 desliga a conferência sem publicar de novo (saída de emergência).
 GATE_KEY = "porta"
+
+# Redes de servidores alugados (nuvem) de onde só chega robô com nome de navegador comum. Não são de provedor de
+# internet, então gente de casa ou de celular não sai por elas; quem usa uma VPN hospedada ali lê o aviso curto.
+# 47.79.192.0/18 (Alibaba Cloud): desde 29/12/2026, 13h, um robô guarda cookies, passa pela conferência de entrada e
+# faz uns 1.600 pedidos por hora ao site, em ondas de 40 minutos, espalhados por 47.79.200 a 47.79.207.
+# Outras redes entram sem publicar de novo pela variável BLOCKED_NETS da Render (separadas por vírgula).
+BLOCKED_NETS = ("47.79.192.0/18",)
+BLOCKED_NET_TEXT = ("Esta rede está bloqueada por causa de acessos automáticos. "
+                    "Se você usa uma VPN, desligue-a e abra a página de novo.")
 GATE_PAGE = """<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Bíblia de Bolso</title>
@@ -114,6 +125,35 @@ def classify(agent):
     if any(word in low for word in _GENERIC_BOT_WORDS):
         return "outro robô: " + agent[:80], blocked
     return "navegador", blocked
+
+
+def parse_nets(values):
+    """Lê as redes escritas em texto. Uma escrita errada é ignorada com aviso, para nunca derrubar o site."""
+    nets = []
+    for value in values:
+        value = value.strip()
+        if not value:
+            continue
+        try:
+            net = ipaddress.ip_network(value, strict=False)
+        except ValueError:
+            logging.getLogger(__name__).warning("Rede ignorada em BLOCKED_NETS: %s", value[:50])
+            continue
+        # Uma rede larga demais (0.0.0.0/0 por engano) fecharia o site para todo mundo.
+        if net.prefixlen < (12 if net.version == 4 else 24):
+            logging.getLogger(__name__).warning("Rede larga demais ignorada em BLOCKED_NETS: %s", value[:50])
+            continue
+        nets.append(net)
+    return tuple(nets)
+
+
+def blocked_net(ip, nets):
+    """A rede barrada a que o IP pertence, em texto, ou ''."""
+    try:
+        addr = ipaddress.ip_address((ip or "").strip())
+    except ValueError:
+        return ""
+    return next((str(net) for net in nets if addr.version == net.version and addr in net), "")
 
 
 def is_auth_path(path):
@@ -187,9 +227,10 @@ class TrafficCounter:
         self.agents = {}         # nome -> [pedidos, bytes, bloqueados]
         self.paths = {}          # (nome, grupo de caminho) -> pedidos
         self.gate = [0, 0]       # telas de entrada e cadastro: [paradas na conferência, abertas depois dela]
+        self.refused_nets = {}   # rede barrada -> pedidos recusados
         self.browser_nets = {}   # rede -> pedidos, para 'navegador' e 'outro robô' (robôs sem nome conhecido)
 
-    def add(self, name, path, size, blocked=False, ip="", gate=""):
+    def add(self, name, path, size, blocked=False, ip="", gate="", refused=""):
         """Conta um pedido. Devolve a linha de resumo se a janela anterior acabou de fechar, ou None."""
         line = None
         with self.lock:
@@ -201,6 +242,8 @@ class TrafficCounter:
             self.total[1] += size
             if gate:
                 self.gate[0 if gate == "parada" else 1] += 1
+            if refused:
+                self.refused_nets[refused] = self.refused_nets.get(refused, 0) + 1
             entry = self.agents.get(name)
             if entry is None and len(self.agents) < MAX_KEYS:
                 entry = self.agents[name] = [0, 0, 0]
@@ -230,7 +273,9 @@ class TrafficCounter:
             parts.append(f"{name}: {count} pedidos, {_human(size)}{extra} ({where})")
         if any(self.gate):
             parts.append(f"conferência de entrada: {self.gate[0]} paradas, {self.gate[1]} abertas")
-        busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 100), key=lambda item: item[1], reverse=True)[:3]
+        if self.refused_nets:
+            parts.append("redes barradas: " + ", ".join(f"{n} {c}" for n, c in sorted(self.refused_nets.items())))
+        busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 50), key=lambda item: item[1], reverse=True)[:8]
         if busy:
             parts.append("redes sem nome conhecido com muitos pedidos: " + ", ".join(f"{n} {c}" for n, c in busy))
         return " | ".join(parts)
@@ -269,6 +314,7 @@ def install(app):
 
     # Nos testes a conferência fica desligada, para cada um abrir /entrar direto; quem a testa liga com AUTH_GATE=True.
     app.config.setdefault("AUTH_GATE", not app.config.get("TESTING") and os.getenv("AUTH_GATE", "1") != "0")
+    nets = app.config.setdefault("BLOCKED_NETS", parse_nets(BLOCKED_NETS + tuple(os.getenv("BLOCKED_NETS", "").split(","))))
     throttle = app.extensions["auth_throttle"] = AuthThrottle()
 
     @app.before_request
@@ -278,6 +324,14 @@ def install(app):
         if blocked and request.path != "/robots.txt":
             # Sem cache compartilhado: a mesma URL continua aberta para navegadores e buscadores.
             return Response("", status=403, headers={"Cache-Control": "no-store", "Vary": "User-Agent"})
+        # Buscadores e prévias de link têm nome próprio e quem já entrou na conta tem a sessão: nenhum dos dois é conferido.
+        unnamed = name in ("navegador", "sem agente") or name.startswith("outro robô")
+        if nets and unnamed and request.path != "/robots.txt":
+            net = blocked_net(core.client_ip(), nets)
+            if net and not session.get("user_id"):
+                request.environ["biblia.refused"] = net
+                request.environ["biblia.agent"] = (name, True)
+                return Response(BLOCKED_NET_TEXT, status=403, mimetype="text/plain", headers={"Cache-Control": "no-store"})
         if is_auth_path(request.path):
             if auth_refused(name):
                 request.environ["biblia.agent"] = (name, True)
@@ -306,14 +360,14 @@ def install(app):
             name, blocked = request.environ.get("biblia.agent") or classify(request.headers.get("User-Agent"))
             # HEAD, 304 e 204 só mandam cabeçalhos: o Content-Length ainda fala do arquivo, não do que saiu.
             no_body = request.method == "HEAD" or response.status_code in (204, 304) or response.status_code < 200
+            gate, refused = request.environ.get("biblia.gate", ""), request.environ.get("biblia.refused", "")
             unnamed = name == "navegador" or name.startswith("outro robô")
-            path, ip = request.path, core.client_ip() if unnamed else ""
+            path, ip = request.path, core.client_ip() if unnamed and not refused else ""
             denied = blocked and response.status_code in (403, 429)
-            gate = request.environ.get("biblia.gate", "")
 
             def record(size):
                 try:
-                    line = counter.add(name, path, size, blocked=denied, ip=ip, gate=gate)
+                    line = counter.add(name, path, size, blocked=denied, ip=ip, gate=gate, refused=refused)
                     if line:
                         print(line, flush=True)
                 except Exception as error:     # o resumo nunca pode derrubar uma página
