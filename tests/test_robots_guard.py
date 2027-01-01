@@ -356,3 +356,14 @@ class RedesBarradas(TestCase):
             counter.add("navegador", "/", 120, blocked=True, refused="47.79.192.0/18")
         now[0] = 700
         self.assertIn("redes barradas: 47.79.192.0/18 7", counter.add("navegador", "/", 10))
+
+    def test_summary_shows_where_the_openings_come_from(self):
+        now = [0.0]
+        counter = robots_guard.TrafficCounter(window=600, clock=lambda: now[0])
+        for last in range(6):
+            counter.add("navegador", "/entrar", 7000, ip=f"198.51.100.{last}", gate="aberta")
+        counter.add("navegador", "/entrar", 7000, ip="177.45.10.2", gate="aberta")
+        now[0] = 700
+        line = counter.add("navegador", "/", 10)
+        self.assertIn("redes que abriram: 198.51.100.0/24 6", line)
+        self.assertNotIn("177.45.10", line)

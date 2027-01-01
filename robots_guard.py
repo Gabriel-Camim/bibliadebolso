@@ -227,6 +227,7 @@ class TrafficCounter:
         self.agents = {}         # nome -> [pedidos, bytes, bloqueados]
         self.paths = {}          # (nome, grupo de caminho) -> pedidos
         self.gate = [0, 0]       # telas de entrada e cadastro: [paradas na conferência, abertas depois dela]
+        self.opened_nets = {}    # rede -> telas de entrada e cadastro abertas depois da conferência
         self.refused_nets = {}   # rede barrada -> pedidos recusados
         self.browser_nets = {}   # rede -> pedidos, para 'navegador' e 'outro robô' (robôs sem nome conhecido)
 
@@ -256,6 +257,8 @@ class TrafficCounter:
                 self.paths[key] = self.paths.get(key, 0) + 1
             if ip and (name == "navegador" or name.startswith("outro robô")):
                 net = ip_block(ip)
+                if gate == "aberta" and (net in self.opened_nets or len(self.opened_nets) < MAX_KEYS):
+                    self.opened_nets[net] = self.opened_nets.get(net, 0) + 1
                 if net in self.browser_nets or len(self.browser_nets) < MAX_KEYS:
                     self.browser_nets[net] = self.browser_nets.get(net, 0) + 1
         return line
@@ -273,6 +276,10 @@ class TrafficCounter:
             parts.append(f"{name}: {count} pedidos, {_human(size)}{extra} ({where})")
         if any(self.gate):
             parts.append(f"conferência de entrada: {self.gate[0]} paradas, {self.gate[1]} abertas")
+        # Só as redes que repetem: diz de onde vem o robô que passa, sem registrar a visita de uma pessoa.
+        opened = sorted(((n, c) for n, c in self.opened_nets.items() if c >= 5), key=lambda item: item[1], reverse=True)[:6]
+        if opened:
+            parts.append("redes que abriram: " + ", ".join(f"{n} {c}" for n, c in opened))
         if self.refused_nets:
             parts.append("redes barradas: " + ", ".join(f"{n} {c}" for n, c in sorted(self.refused_nets.items())))
         busy = sorted(((n, c) for n, c in self.browser_nets.items() if c >= 50), key=lambda item: item[1], reverse=True)[:8]
