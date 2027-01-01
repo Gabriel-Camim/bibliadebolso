@@ -301,3 +301,69 @@ class ConferenciaDeEntrada(TestCase):
         counter.add("navegador", "/entrar", 7000, gate="aberta")
         now[0] = 700
         self.assertIn("conferência de entrada: 5 paradas, 1 abertas", counter.add("navegador", "/", 10))
+
+
+class RedesBarradas(TestCase):
+    """Redes de servidores alugados levam 403 no site todo; gente, buscadores e quem já entrou na conta seguem passando."""
+
+    ROBO = {"User-Agent": CHROME, "CF-Connecting-IP": "47.79.201.25"}
+
+    def build(self, env="", **config):
+        from app import create_app
+        folder = self.enterContext(TemporaryDirectory())
+        with patch.dict(os.environ, {"HOMOLOGACAO": "", "BLOCKED_NETS": env}):
+            return create_app(dict(TESTING=True, SECRET_KEY="teste", DATABASE=Path(folder) / "site.db", AUTH_GATE=True, **config))
+
+    def test_robot_with_cookies_is_refused_everywhere(self):
+        client = self.build().test_client()
+        for path in ("/", "/entrar", "/cadastro", "/biblia/PSA/23", "/entrar"):
+            page = client.get(path, headers=self.ROBO)
+            self.assertEqual(page.status_code, 403, path)
+            self.assertLess(len(page.get_data()), 200)
+            self.assertIn("VPN", page.get_data(as_text=True))
+            self.assertEqual(page.headers["Cache-Control"], "no-store")
+        self.assertEqual(client.get("/robots.txt", headers=self.ROBO).status_code, 200)
+
+    def test_every_network_seen_is_covered_and_neighbours_are_not(self):
+        nets = robots_guard.parse_nets(robots_guard.BLOCKED_NETS)
+        for third in (200, 201, 206, 207):
+            self.assertTrue(robots_guard.blocked_net(f"47.79.{third}.9", nets), third)
+        for ip in ("47.79.191.255", "47.80.0.1", "177.45.10.2", "191.36.8.1", "2804:14c::1", "?", ""):
+            self.assertEqual(robots_guard.blocked_net(ip, nets), "", ip)
+
+    def test_people_and_search_engines_pass(self):
+        client = self.build().test_client()
+        self.assertEqual(client.get("/", headers={"User-Agent": CHROME, "CF-Connecting-IP": "177.45.10.2"}).status_code, 200)
+        for agent in (GOOGLEBOT, "WhatsApp/2.24.1 A", "facebookexternalhit/1.1"):
+            self.assertEqual(client.get("/", headers={"User-Agent": agent, "CF-Connecting-IP": "47.79.201.25"}).status_code, 200, agent)
+
+    def test_signed_in_person_is_not_refused(self):
+        client = self.build().test_client()
+        with client.session_transaction() as current:
+            current["user_id"] = 999
+        self.assertNotEqual(client.get("/", headers=self.ROBO).status_code, 403)
+
+    def test_more_networks_by_environment(self):
+        client = self.build(env="203.0.113.0/24, isto-nao-e-rede, 0.0.0.0/0").test_client()
+        self.assertEqual(client.get("/", headers={"User-Agent": CHROME, "CF-Connecting-IP": "203.0.113.9"}).status_code, 403)
+        self.assertEqual(client.get("/", headers=self.ROBO).status_code, 403)
+        self.assertEqual(client.get("/", headers={"User-Agent": CHROME, "CF-Connecting-IP": "177.45.10.2"}).status_code, 200)
+
+    def test_summary_shows_refused_networks(self):
+        now = [0.0]
+        counter = robots_guard.TrafficCounter(window=600, clock=lambda: now[0])
+        for _ in range(7):
+            counter.add("navegador", "/", 120, blocked=True, refused="47.79.192.0/18")
+        now[0] = 700
+        self.assertIn("redes barradas: 47.79.192.0/18 7", counter.add("navegador", "/", 10))
+
+    def test_summary_shows_where_the_openings_come_from(self):
+        now = [0.0]
+        counter = robots_guard.TrafficCounter(window=600, clock=lambda: now[0])
+        for last in range(6):
+            counter.add("navegador", "/entrar", 7000, ip=f"198.51.100.{last}", gate="aberta")
+        counter.add("navegador", "/entrar", 7000, ip="177.45.10.2", gate="aberta")
+        now[0] = 700
+        line = counter.add("navegador", "/", 10)
+        self.assertIn("redes que abriram: 198.51.100.0/24 6", line)
+        self.assertNotIn("177.45.10", line)
